@@ -1,5 +1,5 @@
 /*
- * Xe ủi tuyết (Game9K). Mã 3D lấy từ game "Cozy Plow · 雪かき惑星" của chủ dự án
+ * Xe ủi tuyết (Game9K). Mã 3D lấy từ game "Cozy Plow" của chủ dự án
  * (github.com/xuankhanh1612/3D-Cozy-Snow-Plow-Game, commit cc7ec14), giữ gần như
  * nguyên văn; Game9K gỡ phần nhiều người chơi, dịch chữ sang tiếng Việt, thêm
  * lượt 3 phút, điểm, báo G9K và tự hạ chất lượng.
@@ -958,7 +958,7 @@
      ********************************************************************/
     const PLANET_THEMES = [
       {
-        name: '桜雪星 · Hành tinh Hoa anh đào',
+        name: 'Hành tinh Hoa anh đào',
         skyBg: 'radial-gradient(circle at 50% 62%, rgba(255, 226, 204, 0.50) 0%, rgba(232, 140, 165, 0.24) 36%, rgba(30, 35, 66, 0.0) 72%), linear-gradient(180deg, #1e2342 0%, #3d3566 26%, #9b6b9e 52%, #e88ca5 74%, #f9c29b 90%, #dff4ff 100%)',
         coreBase: 0x3f5e85,
         coreShadow: 0x223552,
@@ -971,7 +971,7 @@
         snowflakeHex: 0xfff8fc
       },
       {
-        name: '抹茶氷星 · Hành tinh Trà xanh',
+        name: 'Hành tinh Trà xanh',
         skyBg: 'radial-gradient(circle at 50% 60%, rgba(163, 240, 216, 0.45) 0%, rgba(72, 201, 176, 0.22) 38%, rgba(19, 42, 56, 0.0) 74%), linear-gradient(180deg, #132a38 0%, #1d4d61 28%, #2e8b88 54%, #48c9b0 76%, #a3f0d8 91%, #e8fbf8 100%)',
         coreBase: 0x2d6978,
         coreShadow: 0x173c47,
@@ -984,7 +984,7 @@
         snowflakeHex: 0xf2fffc
       },
       {
-        name: '星屑シャーベット星 · Hành tinh Cực quang',
+        name: 'Hành tinh Cực quang',
         skyBg: 'radial-gradient(circle at 50% 62%, rgba(220, 246, 250, 0.48) 0%, rgba(199, 157, 215, 0.24) 38%, rgba(28, 27, 58, 0.0) 74%), linear-gradient(180deg, #1c1b3a 0%, #3a3d7a 28%, #6e78c8 54%, #a58bd4 75%, #c79dd7 90%, #dcf6fa 100%)',
         coreBase: 0x3b5985,
         coreShadow: 0x1f3152,
@@ -1838,10 +1838,15 @@
 
     /********************************************************************
      * UPGRADE 2: 18 COZY SNOW-LADEN ALPINE PINE TREES, SNOW-CAPPED
-     * YUKIMI STONE LANTERNS & FROSTED TORII LANDMARKS AROUND THE SPHERE
+     * STREET LAMPS, ICE ARCH, SNOWMAN & WOODEN SIGNPOST AROUND THE SPHERE
      ********************************************************************/
     const snowyLandmarkLanternGlows = [];
     const snowyLandmarkPineGroups = [];
+    const landmarkWoodMat  = createAnimeToonMaterial(0xa0622d, 0x5c3214, 0xffd23f);
+    const landmarkIceMat   = createAnimeToonMaterial(0xbfe9ff, 0x6aa8d6, 0xffffff);
+    const landmarkCarrotMat = createAnimeToonMaterial(0xff8a2a, 0xc0510d, 0xffd23f);
+    const landmarkScarfMat = createAnimeToonMaterial(0xe63956, 0x8c192b, 0xffd23f);
+    const landmarkLampMat  = createAnimeToonMaterial(0xfff1b8, 0xffc94a, 0xffffff);
 
     function buildSnowPineTreeMesh(variantScale = 1.0) {
       const treeGroup = new THREE.Group();
@@ -1909,151 +1914,191 @@
       return treeGroup;
     }
 
-    function buildSnowStoneLanternMesh(variantScale = 1.0) {
-      const lanternGroup = new THREE.Group();
-      const stoneMat = typeof augerSteelMat !== 'undefined' ? augerSteelMat : createAnimeToonMaterial(0xdbe9f6, 0x7b96b8, 0xffffff);
-      const darkStoneMat = typeof darkInkMat !== 'undefined' ? darkInkMat : createAnimeToonMaterial(0x28213d, 0x120d21, 0x4deeea);
-      const snowCapMat = typeof sakuraWhiteMat !== 'undefined' ? sakuraWhiteMat : createAnimeToonMaterial(0xfffdf9, 0xd8d0eb, 0xffffff);
-      const warmLightMat = typeof goldMat !== 'undefined' ? goldMat : createAnimeToonMaterial(0xffd23f, 0xc47700, 0xffffff);
-      const spiritCoreMat = typeof cyanGlowMat !== 'undefined' ? cyanGlowMat : createAnimeToonMaterial(0x4deeea, 0x1e8b99, 0xffffff);
+    // Snow-capped street lamp: dark iron post, warm lamp box, little snowy roof
+    function buildSnowStreetLampMesh(variantScale = 1.0) {
+      const lampGroup = new THREE.Group();
+      const snowCapMat = sakuraWhiteMat;
 
-      // Pillowy basal snow-cushion around the stone lantern legs
-      const baseSnowDrift = new THREE.Mesh(new THREE.SphereGeometry(0.52, 12, 10), snowCapMat);
-      baseSnowDrift.scale.set(1.32, 0.38, 1.32);
-      baseSnowDrift.position.y = 0.07;
+      const baseSnowDrift = new THREE.Mesh(new THREE.SphereGeometry(0.46, 12, 10), snowCapMat);
+      baseSnowDrift.scale.set(1.3, 0.38, 1.3);
+      baseSnowDrift.position.y = 0.06;
       addCartoonOutline(baseSnowDrift, 0.034);
-      lanternGroup.add(baseSnowDrift);
+      lampGroup.add(baseSnowDrift);
 
-      // Carved Hexagonal Stone Pedestal Base & Column Post
-      const stoneFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 0.22, 6), darkStoneMat);
-      stoneFoot.position.y = 0.16;
-      addCartoonOutline(stoneFoot, 0.038);
-      lanternGroup.add(stoneFoot);
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.22, 10), darkInkMat);
+      foot.position.y = 0.14;
+      addCartoonOutline(foot, 0.034);
+      lampGroup.add(foot);
 
-      const stonePost = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.46, 8), stoneMat);
-      stonePost.position.y = 0.46;
-      addCartoonOutline(stonePost, 0.038);
-      lanternGroup.add(stonePost);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 1.5, 10), darkInkMat);
+      post.position.y = 0.95;
+      addCartoonOutline(post, 0.034);
+      lampGroup.add(post);
 
-      // Middle Stone Platform Shelf (Chudai) with Frosted Rim
-      const midShelf = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.28, 0.14, 6), darkStoneMat);
-      midShelf.position.y = 0.72;
-      addCartoonOutline(midShelf, 0.038);
-      lanternGroup.add(midShelf);
+      // Red-and-white candy stripe bands on the post (winter festive touch)
+      [0.55, 0.85, 1.15].forEach((yb) => {
+        const band = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.03, 8, 16), redTrimMat);
+        band.rotation.x = Math.PI / 2;
+        band.position.y = yb;
+        lampGroup.add(band);
+      });
 
-      // Warm Glowing Paper-Screen Firebox (Hibukuro) + Dark Lattice Pillars
-      const fireboxCore = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.34, 6), warmLightMat);
-      fireboxCore.position.y = 0.94;
-      addCartoonOutline(fireboxCore, 0.034);
-      lanternGroup.add(fireboxCore);
+      const lampFrame = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.08, 6), darkInkMat);
+      lampFrame.position.y = 1.72;
+      lampGroup.add(lampFrame);
 
-      const spiritFlame = new THREE.Mesh(new THREE.OctahedronGeometry(0.12, 0), spiritCoreMat);
-      spiritFlame.position.y = 0.94;
-      lanternGroup.add(spiritFlame);
-      snowyLandmarkLanternGlows.push(spiritFlame);
+      const lampGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.16, 0.36, 6), landmarkLampMat);
+      lampGlass.position.y = 1.93;
+      addCartoonOutline(lampGlass, 0.03);
+      lampGroup.add(lampGlass);
 
-      // Hexagonal Pagoda Stone Roof (Kasa)
-      const pagodaRoof = new THREE.Mesh(new THREE.ConeGeometry(0.58, 0.32, 6), darkStoneMat);
-      pagodaRoof.position.y = 1.22;
-      addCartoonOutline(pagodaRoof, 0.042);
-      lanternGroup.add(pagodaRoof);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), goldMat);
+      bulb.position.y = 1.93;
+      lampGroup.add(bulb);
+      snowyLandmarkLanternGlows.push(bulb);
 
-      // Thick, Pillowy White Snow-Cap Dome Draped Over the Pagoda Roof
-      const roofSnowCap = new THREE.Mesh(new THREE.ConeGeometry(0.55, 0.28, 12), snowCapMat);
-      roofSnowCap.scale.set(1.08, 1.05, 1.08);
-      roofSnowCap.position.y = 1.29;
-      addCartoonOutline(roofSnowCap, 0.036);
-      lanternGroup.add(roofSnowCap);
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.22, 6), darkInkMat);
+      roof.position.y = 2.21;
+      addCartoonOutline(roof, 0.034);
+      lampGroup.add(roof);
 
-      // 6 Plump Snow-Cornice Puffs Resting on the Pagoda Eave Corners
-      for (let e = 0; e < 6; e++) {
-        const ang = (e / 6) * Math.PI * 2;
-        const eavePuff = new THREE.Mesh(new THREE.SphereGeometry(0.15, 9, 8), snowCapMat);
-        eavePuff.scale.set(1.25, 0.68, 1.15);
-        eavePuff.position.set(Math.cos(ang) * 0.44, 1.16, Math.sin(ang) * 0.44);
-        addCartoonOutline(eavePuff, 0.026);
-        lanternGroup.add(eavePuff);
-      }
+      const roofSnow = new THREE.Mesh(new THREE.SphereGeometry(0.27, 12, 8), snowCapMat);
+      roofSnow.scale.set(1.15, 0.5, 1.15);
+      roofSnow.position.y = 2.3;
+      addCartoonOutline(roofSnow, 0.03);
+      lampGroup.add(roofSnow);
 
-      // Lotus Jewel Finial (Hoju) Peeking Out of a Top Snow Tuft
-      const hojuSnowRing = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), snowCapMat);
-      hojuSnowRing.scale.set(1.15, 0.65, 1.15);
-      hojuSnowRing.position.y = 1.44;
-      lanternGroup.add(hojuSnowRing);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), goldMat);
+      knob.position.y = 2.44;
+      lampGroup.add(knob);
 
-      const hojuFinial = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 8), stoneMat);
-      hojuFinial.position.y = 1.54;
-      addCartoonOutline(hojuFinial, 0.03);
-      lanternGroup.add(hojuFinial);
-
-      lanternGroup.scale.setScalar(variantScale);
-      return lanternGroup;
+      lampGroup.scale.setScalar(variantScale);
+      return lampGroup;
     }
 
-    function buildSnowToriiGateMesh(variantScale = 1.0) {
-      const toriiGroup = new THREE.Group();
-      const vermilionMat = typeof redTrimMat !== 'undefined' ? redTrimMat : createAnimeToonMaterial(0xe63956, 0x8c192b, 0xffd23f);
-      const darkStoneMat = typeof darkInkMat !== 'undefined' ? darkInkMat : createAnimeToonMaterial(0x28213d, 0x120d21, 0x4deeea);
-      const snowCapMat = typeof sakuraWhiteMat !== 'undefined' ? sakuraWhiteMat : createAnimeToonMaterial(0xfffdf9, 0xd8d0eb, 0xffffff);
-      const plaqueMat = typeof goldMat !== 'undefined' ? goldMat : createAnimeToonMaterial(0xffd23f, 0xc47700, 0xffffff);
-
-      // Twin Pillars (Hashira) with Dark Stone Nemaki Bases & Basal Snowdrifts
-      [-0.48, 0.48].forEach(xOff => {
-        const footDrift = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), snowCapMat);
-        footDrift.scale.set(1.3, 0.45, 1.3);
-        footDrift.position.set(xOff, 0.07, 0);
-        addCartoonOutline(footDrift, 0.03);
-        toriiGroup.add(footDrift);
-
-        const stoneSock = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.28, 10), darkStoneMat);
-        stoneSock.position.set(xOff, 0.14, 0);
-        addCartoonOutline(stoneSock, 0.035);
-        toriiGroup.add(stoneSock);
-
-        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.118, 1.28, 10), vermilionMat);
-        pillar.position.set(xOff, 0.68, 0);
-        addCartoonOutline(pillar, 0.038);
-        toriiGroup.add(pillar);
+    // Ice arch: a half ring of chunky ice blocks with a snow ridge on top
+    function buildSnowIceArchMesh(variantScale = 1.0) {
+      const archGroup = new THREE.Group();
+      const snowCapMat = sakuraWhiteMat;
+      const blocks = 9;
+      const radius = 0.78;
+      for (let i = 0; i < blocks; i++) {
+        const t = i / (blocks - 1);
+        const ang = Math.PI * t;
+        const block = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.26, 0.34), landmarkIceMat);
+        block.position.set(Math.cos(ang) * radius, Math.sin(ang) * radius + 0.12, 0);
+        block.rotation.z = ang - Math.PI / 2;
+        addCartoonOutline(block, 0.03);
+        archGroup.add(block);
+        if (i > 0 && i < blocks - 1) {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.15, 9, 7), snowCapMat);
+          puff.scale.set(1.2, 0.6, 1.2);
+          puff.position.set(Math.cos(ang) * (radius + 0.17), Math.sin(ang) * (radius + 0.17) + 0.12, 0);
+          archGroup.add(puff);
+        }
+      }
+      [-1, 1].forEach((side) => {
+        const drift = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), snowCapMat);
+        drift.scale.set(1.3, 0.45, 1.3);
+        drift.position.set(side * radius, 0.06, 0);
+        addCartoonOutline(drift, 0.03);
+        archGroup.add(drift);
       });
+      const starTop = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), goldMat);
+      starTop.scale.set(1, 1.3, 0.45);
+      starTop.position.y = radius + 0.46;
+      addCartoonOutline(starTop, 0.03);
+      archGroup.add(starTop);
+      archGroup.scale.setScalar(variantScale * 1.15);
+      return archGroup;
+    }
 
-      // Lower Tie Beam (Nuki) + Central Gold Shrine Plaque
-      const nukiBeam = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.12, 0.14), vermilionMat);
-      nukiBeam.position.set(0, 0.98, 0);
-      addCartoonOutline(nukiBeam, 0.036);
-      toriiGroup.add(nukiBeam);
-
-      const tablet = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.26, 0.16), plaqueMat);
-      tablet.position.set(0, 1.12, 0);
-      addCartoonOutline(tablet, 0.032);
-      toriiGroup.add(tablet);
-
-      // Upper Lintel Beam (Kasagi) with Dark-Ink Cap
-      const shimakiBeam = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.13, 0.20), vermilionMat);
-      shimakiBeam.position.set(0, 1.28, 0);
-      addCartoonOutline(shimakiBeam, 0.038);
-      toriiGroup.add(shimakiBeam);
-
-      const kasagiRoof = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.10, 0.26), darkStoneMat);
-      kasagiRoof.position.set(0, 1.37, 0);
-      addCartoonOutline(kasagiRoof, 0.038);
-      toriiGroup.add(kasagiRoof);
-
-      // Thick, Pillowy White Snow-Blanket Ridge Draped Across the Top Kasagi Beam
-      const topSnowRidge = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.16, 0.28), snowCapMat);
-      topSnowRidge.position.set(0, 1.46, 0);
-      addCartoonOutline(topSnowRidge, 0.034);
-      toriiGroup.add(topSnowRidge);
-
-      [-0.62, -0.31, 0.0, 0.31, 0.62].forEach((xPuff, idx) => {
-        const ridgePuff = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), snowCapMat);
-        ridgePuff.scale.set(1.35, 0.68, 1.08);
-        ridgePuff.position.set(xPuff, 1.49 + (idx % 2) * 0.02, 0);
-        addCartoonOutline(ridgePuff, 0.028);
-        toriiGroup.add(ridgePuff);
+    // Snowman: three snowballs, coal eyes, carrot nose, red scarf, twig arms
+    function buildSnowmanMesh(variantScale = 1.0) {
+      const manGroup = new THREE.Group();
+      const snowCapMat = sakuraWhiteMat;
+      [[0.42, 0.34], [0.31, 0.92], [0.23, 1.36]].forEach(([r, y]) => {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), snowCapMat);
+        ball.position.y = y;
+        addCartoonOutline(ball, 0.034);
+        manGroup.add(ball);
       });
+      [-1, 1].forEach((side) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), darkInkMat);
+        eye.position.set(side * 0.08, 1.42, 0.2);
+        manGroup.add(eye);
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.55, 6), landmarkWoodMat);
+        arm.position.set(side * 0.46, 1.04, 0);
+        arm.rotation.z = side * -1.05;
+        addCartoonOutline(arm, 0.02);
+        manGroup.add(arm);
+      });
+      [0.98, 0.82, 0.66].forEach((y) => {
+        const button = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), darkInkMat);
+        button.position.set(0, y, 0.3 - Math.abs(y - 0.92) * 0.25);
+        manGroup.add(button);
+      });
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.22, 8), landmarkCarrotMat);
+      nose.rotation.x = Math.PI / 2;
+      nose.position.set(0, 1.35, 0.3);
+      manGroup.add(nose);
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.06, 8, 18), landmarkScarfMat);
+      scarf.rotation.x = Math.PI / 2;
+      scarf.position.y = 1.16;
+      addCartoonOutline(scarf, 0.025);
+      manGroup.add(scarf);
+      const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.05), landmarkScarfMat);
+      scarfTail.position.set(0.12, 1.0, 0.22);
+      scarfTail.rotation.z = 0.2;
+      manGroup.add(scarfTail);
+      const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.22, 12), darkInkMat);
+      hat.position.y = 1.66;
+      addCartoonOutline(hat, 0.025);
+      manGroup.add(hat);
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.035, 14), darkInkMat);
+      brim.position.y = 1.56;
+      manGroup.add(brim);
+      manGroup.scale.setScalar(variantScale);
+      return manGroup;
+    }
 
-      toriiGroup.scale.setScalar(variantScale);
-      return toriiGroup;
+    // Wooden signpost with two arrow boards, snow on top
+    function buildSnowSignpostMesh(variantScale = 1.0) {
+      const signGroup = new THREE.Group();
+      const snowCapMat = sakuraWhiteMat;
+      const drift = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 8), snowCapMat);
+      drift.scale.set(1.3, 0.4, 1.3);
+      drift.position.y = 0.05;
+      addCartoonOutline(drift, 0.03);
+      signGroup.add(drift);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 1.6, 8), landmarkWoodMat);
+      post.position.y = 0.8;
+      addCartoonOutline(post, 0.03);
+      signGroup.add(post);
+      [[1.32, 1, 0.15], [1.0, -1, -0.25]].forEach(([y, dir, yaw]) => {
+        const board = new THREE.Group();
+        board.position.y = y;
+        board.rotation.y = yaw;
+        signGroup.add(board);
+        const plank = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.2, 0.06), landmarkWoodMat);
+        plank.position.x = dir * 0.36;
+        addCartoonOutline(plank, 0.026);
+        board.add(plank);
+        const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.0, 0.142, 0.06, 4, 1), landmarkWoodMat);
+        tip.rotation.set(Math.PI / 2, 0, dir * Math.PI / 2);
+        tip.rotation.y = Math.PI / 4;
+        tip.position.x = dir * 0.76;
+        board.add(tip);
+        const snowLine = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.07, 0.1), snowCapMat);
+        snowLine.position.set(dir * 0.36, 0.13, 0);
+        board.add(snowLine);
+      });
+      const topSnow = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), snowCapMat);
+      topSnow.scale.set(1.1, 0.65, 1.1);
+      topSnow.position.y = 1.62;
+      signGroup.add(topSnow);
+      signGroup.scale.setScalar(variantScale * 1.05);
+      return signGroup;
     }
 
     function buildSnowyPlanetLandmarks(targetPlanetGroup = planetGroup) {
@@ -2064,28 +2109,28 @@
       const LANDMARK_PLACEMENTS = [
         // North Polar & High-Alpine Crown Ring
         { type: 'PINE',    dir: [ 0.00,  0.97,  0.24], scale: 1.18, yaw: 0.4 },
-        { type: 'LANTERN', dir: [ 0.26,  0.94, -0.22], scale: 1.05, yaw: 1.2 },
+        { type: 'LAMP',    dir: [ 0.26,  0.94, -0.22], scale: 1.05, yaw: 1.2 },
         { type: 'PINE',    dir: [-0.28,  0.93, -0.24], scale: 1.12, yaw: 2.5 },
 
-        // Upper-Mid Scenic Horizon Ring (Interleaved between Kon-Chan, Kuma-Tetsu, Usagi & Gama)
+        // Upper-Mid Scenic Horizon Ring (Interleaved between the 4 pilot spawns)
         { type: 'PINE',    dir: [ 0.56,  0.60,  0.57], scale: 1.22, yaw: 0.9 },
-        { type: 'TORII',   dir: [-0.56,  0.60,  0.57], scale: 1.10, yaw: 0.7 },
+        { type: 'ARCH',    dir: [-0.56,  0.60,  0.57], scale: 1.10, yaw: 0.7 },
         { type: 'PINE',    dir: [ 0.56,  0.60, -0.57], scale: 1.16, yaw: 2.1 },
-        { type: 'LANTERN', dir: [-0.56,  0.60, -0.57], scale: 1.08, yaw: 1.8 },
+        { type: 'LAMP',    dir: [-0.56,  0.60, -0.57], scale: 1.08, yaw: 1.8 },
 
         // Equatorial Alpine Vista Belt
         { type: 'PINE',    dir: [ 0.34,  0.14,  0.93], scale: 1.24, yaw: 1.5 },
-        { type: 'LANTERN', dir: [-0.34,  0.14,  0.93], scale: 1.06, yaw: 2.8 },
-        { type: 'TORII',   dir: [ 0.93,  0.12,  0.34], scale: 1.12, yaw: 1.1 },
+        { type: 'LAMP',    dir: [-0.34,  0.14,  0.93], scale: 1.06, yaw: 2.8 },
+        { type: 'SNOWMAN', dir: [ 0.93,  0.12,  0.34], scale: 1.12, yaw: 1.1 },
         { type: 'PINE',    dir: [ 0.93,  0.12, -0.34], scale: 1.15, yaw: 0.3 },
         { type: 'PINE',    dir: [ 0.34,  0.14, -0.93], scale: 1.20, yaw: 2.4 },
-        { type: 'LANTERN', dir: [-0.34,  0.14, -0.93], scale: 1.04, yaw: 0.6 },
+        { type: 'LAMP',    dir: [-0.34,  0.14, -0.93], scale: 1.04, yaw: 0.6 },
         { type: 'PINE',    dir: [-0.93,  0.12, -0.34], scale: 1.18, yaw: 1.9 },
-        { type: 'TORII',   dir: [-0.93,  0.12,  0.34], scale: 1.08, yaw: 2.7 },
+        { type: 'SIGN',    dir: [-0.93,  0.12,  0.34], scale: 1.08, yaw: 2.7 },
 
-        // Southern Glacial Peaks & Polar Sanctum
+        // Southern Glacial Peaks & Polar Cap
         { type: 'PINE',    dir: [ 0.00, -0.84,  0.54], scale: 1.16, yaw: 0.8 },
-        { type: 'LANTERN', dir: [ 0.00, -0.84, -0.54], scale: 1.08, yaw: 2.2 },
+        { type: 'LAMP',    dir: [ 0.00, -0.84, -0.54], scale: 1.08, yaw: 2.2 },
         { type: 'PINE',    dir: [ 0.00, -0.98,  0.18], scale: 1.25, yaw: 1.4 }
       ];
 
@@ -2104,10 +2149,14 @@
         if (cfg.type === 'PINE') {
           propMesh = buildSnowPineTreeMesh(cfg.scale);
           snowyLandmarkPineGroups.push({ mesh: propMesh, phase: idx * 0.85, baseScale: cfg.scale });
-        } else if (cfg.type === 'LANTERN') {
-          propMesh = buildSnowStoneLanternMesh(cfg.scale);
+        } else if (cfg.type === 'LAMP') {
+          propMesh = buildSnowStreetLampMesh(cfg.scale);
+        } else if (cfg.type === 'ARCH') {
+          propMesh = buildSnowIceArchMesh(cfg.scale);
+        } else if (cfg.type === 'SNOWMAN') {
+          propMesh = buildSnowmanMesh(cfg.scale);
         } else {
-          propMesh = buildSnowToriiGateMesh(cfg.scale);
+          propMesh = buildSnowSignpostMesh(cfg.scale);
         }
 
         anchor.add(propMesh);
@@ -2157,27 +2206,26 @@
       }
       snowflakePosAttr.needsUpdate = true;
 
-      // Subtle cozy winter breeze sway on snow-laden pine trees & warm spirit pulse in stone lanterns
+      // Subtle cozy winter breeze sway on snow-laden pine trees & warm bulb pulse in street lamps
       for (let i = 0; i < snowyLandmarkPineGroups.length; i++) {
         const entry = snowyLandmarkPineGroups[i];
         entry.mesh.rotation.z = Math.sin(elapsed * 1.45 + entry.phase) * 0.028;
         entry.mesh.rotation.x = Math.cos(elapsed * 1.15 + entry.phase) * 0.022;
       }
       for (let i = 0; i < snowyLandmarkLanternGlows.length; i++) {
-        const flame = snowyLandmarkLanternGlows[i];
-        flame.rotation.y = elapsed * 1.8 + i;
-        const pulse = 0.90 + 0.16 * Math.sin(elapsed * 3.2 + i * 1.3);
-        flame.scale.setScalar(pulse);
+        const bulb = snowyLandmarkLanternGlows[i];
+        const pulse = 0.92 + 0.1 * Math.sin(elapsed * 2.4 + i * 1.3);
+        bulb.scale.setScalar(pulse);
       }
     }
 
     /********************************************************************
      * DOMAIN 4 (48-ROUND FACE DE-CLASHING + 96-ROUND BLENDER-TO-THREE.JS
      * 98%-ACCURATE CHARACTERS & MULTI-DOF ANIMATRONICS):
-     *   - Pilot 0: 🦊 KON-CHAN (Kitsune Shrine-Pilot — Agent 01)
+     *   - Pilot 0: 🦊 CHÍP (Game9K fox mascot)
      *   - Pilot 1: 🐻 KUMA-TETSU (Kodiak Beast-Bulldozer — Agent 02)
      *   - Pilot 2: 🐰 USAGI-NOVA (Jackrabbit Cyber-Skater — Agent 03)
-     *   - Pilot 3: 🐸 GAMA-SENNIN (Horned Toad Sage — Agent 04)
+     *   - Pilot 3: 🐸 GAMA-KAZE (Horned Toad Sage — Agent 04)
      ********************************************************************/
 /********************************************************************
  * AGENT 04 (CHARACTER ROUNDS 37-48 OF 48):
@@ -2810,15 +2858,12 @@ function attachPilotBespokeSecondaryRig(
   const bespoke = {
     // Shared Knockback Dizzy Stars Halo
     dizzyHalo: null,
-    // Kon-Chan (id === 0)
-    kitsuneTailRoot: null,
+    // Chíp (id === 0)
+    tailRootGroup: null,
     tailSeg2Group: null,
     tailTipGroup: null,
     leftEarGroup: null,
     rightEarGroup: null,
-    spiritOrbsGroup: null,
-    spiritOrbs: [],
-    shintoBell: null,
     // Kuma-Tetsu (id === 1)
     leftPauldron: null,
     rightPauldron: null,
@@ -2833,10 +2878,10 @@ function attachPilotBespokeSecondaryRig(
     puffTail: null,
     leftThrusterFlame: null,
     rightThrusterFlame: null,
-    // Gama-Sennin (id === 3)
+    // Gama-Kaze (id === 3)
     throatSacMesh: null,
     scarfSegments: [],
-    sacredScrollGroup: null
+    backScrollGroup: null
   };
 
   // Overhead 3D Dizzy Stars Halo (Visible during Knockback / Back-Fall)
@@ -2857,37 +2902,7 @@ function attachPilotBespokeSecondaryRig(
   bespoke.dizzyHalo = dizzyHalo;
 
   if (racerId === 0) {
-    // ----------------------------------------------------------------
-    // PILOT 0: KON-CHAN (3-Segment Kitsune Tail, 3-Part Ears & Spirit Orbs)
-    // ----------------------------------------------------------------
-    const spiritOrbsGroup = new THREE.Group();
-    spiritOrbsGroup.position.set(0, 0.72, -0.45);
-    visualGroup.add(spiritOrbsGroup);
-
-    for (let o = 0; o < 3; o++) {
-      const orbPivot = new THREE.Group();
-      const orbMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.11, 12, 12),
-        o % 2 === 0 ? cyanGlowMat : goldMat
-      );
-      addCartoonOutline(orbMesh, 0.035);
-      const flameTip = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.18, 8), primaryMat);
-      flameTip.position.y = 0.14;
-      orbMesh.add(flameTip);
-      orbPivot.add(orbMesh);
-      spiritOrbsGroup.add(orbPivot);
-      bespoke.spiritOrbs.push({ orbPivot, orbMesh, baseAngle: (o / 3) * Math.PI * 2 });
-    }
-    bespoke.spiritOrbsGroup = spiritOrbsGroup;
-
-    // Bind existing Kon-Chan global nodes if present
-    if (typeof kitsuneTailRoot !== 'undefined') bespoke.kitsuneTailRoot = kitsuneTailRoot;
-    if (typeof tailSeg2Group !== 'undefined') bespoke.tailSeg2Group = tailSeg2Group;
-    if (typeof tailTip !== 'undefined') bespoke.tailTipGroup = tailTip;
-    if (typeof leftEarGroup !== 'undefined') bespoke.leftEarGroup = leftEarGroup;
-    if (typeof rightEarGroup !== 'undefined') bespoke.rightEarGroup = rightEarGroup;
-    if (typeof shintoBell !== 'undefined') bespoke.shintoBell = shintoBell;
-
+    // PILOT 0: CHÍP — tail and ears are bound by buildChipRacerMesh().
   } else if (racerId === 1) {
     // ----------------------------------------------------------------
     // PILOT 1: KUMA-TETSU (Spiked Pauldrons & Smoking Twin Exhaust Stacks)
@@ -3011,7 +3026,7 @@ function attachPilotBespokeSecondaryRig(
 
   } else if (racerId === 3) {
     // ----------------------------------------------------------------
-    // PILOT 3: GAMA-SENNIN (Pulsing Vocal Sac, 4-Segment Scarf & Scroll)
+    // PILOT 3: GAMA-KAZE (Pulsing Vocal Sac, 4-Segment Scarf & Scroll)
     // ----------------------------------------------------------------
     const throatSacMesh = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 14), whiteMat);
     throatSacMesh.scale.set(1.22, 0.72, 1.15);
@@ -3039,23 +3054,23 @@ function attachPilotBespokeSecondaryRig(
       parentScarfNode = segPivot;
     }
 
-    // Levitating Sacred Ninjutsu Back Scroll
-    const sacredScrollGroup = new THREE.Group();
-    sacredScrollGroup.position.set(0, 0.88, -0.38);
+    // Bobbing Back Scroll
+    const backScrollGroup = new THREE.Group();
+    backScrollGroup.position.set(0, 0.88, -0.38);
     const scrollBody = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.88, 14), accentMat);
     scrollBody.rotation.z = Math.PI / 2;
     addCartoonOutline(scrollBody, 0.05);
-    sacredScrollGroup.add(scrollBody);
+    backScrollGroup.add(scrollBody);
 
     [-0.46, 0.46].forEach(sx => {
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.08, 12), darkMat);
       cap.rotation.z = Math.PI / 2;
       cap.position.x = sx;
       addCartoonOutline(cap, 0.035);
-      sacredScrollGroup.add(cap);
+      backScrollGroup.add(cap);
     });
-    visualGroup.add(sacredScrollGroup);
-    bespoke.sacredScrollGroup = sacredScrollGroup;
+    visualGroup.add(backScrollGroup);
+    bespoke.backScrollGroup = backScrollGroup;
   }
 
   return bespoke;
@@ -3067,7 +3082,7 @@ function attachPilotBespokeSecondaryRig(
  *  1. 3D Crescent Slash Wave + Auger Thrust + Spinning Drums/Turbines
  *  2. 3-Stage Knockback Tumble -> Flat Back-Fall + Dizzy Stars -> Kip-Up Handspring
  *  3. Towed Rear Giant Snowball Growth, Telescopic Struts, Leader Crown & Bowling Slam (+Z)
- *  4. All 4 Pilots' Bespoke Secondary Animations (Kon-Chan, Kuma-Tetsu, Usagi-Nova, Gama-Sennin)
+ *  4. All 4 Pilots' Bespoke Secondary Animations (Chíp, Kuma-Tetsu, Usagi-Nova, Gama-Kaze)
  */
 function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
   if (!racer) return;
@@ -3345,8 +3360,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
   const b = racer.bespoke || {};
 
   if (racer.id === 0) {
-    // 🦊 KON-CHAN: 3-Segment Kitsune Tail + 3-Part Fox Ears + Orbiting Foxfire Spirit Orbs
-    const tailRoot = b.kitsuneTailRoot || (typeof kitsuneTailRoot !== 'undefined' ? kitsuneTailRoot : null);
+    // 🦊 CHÍP: Fluffy Fox Tail + Fox Ears
+    const tailRoot = b.tailRootGroup || null;
     const tailMid = b.tailSeg2Group || (typeof tailSeg2Group !== 'undefined' ? tailSeg2Group : null);
     const tailTipNode = b.tailTipGroup || (typeof tailTip !== 'undefined' ? tailTip : null);
     const earL = b.leftEarGroup || (typeof leftEarGroup !== 'undefined' ? leftEarGroup : null);
@@ -3378,23 +3393,6 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       }
     }
 
-    if (b.shintoBell) {
-      b.shintoBell.rotation.z = Math.sin(wc * 2.0) * 0.25;
-    }
-
-    if (b.spiritOrbs && b.spiritOrbs.length > 0) {
-      const orbSpeed = racer.abilityActiveTimer > 0 ? 8.5 : 3.2;
-      const orbRadius = racer.abilityActiveTimer > 0 ? 0.85 : 0.52;
-      for (let o = 0; o < b.spiritOrbs.length; o++) {
-        const item = b.spiritOrbs[o];
-        const ang = item.baseAngle + elapsed * orbSpeed;
-        item.orbPivot.position.set(
-          Math.cos(ang) * orbRadius,
-          Math.sin(elapsed * 4.5 + o * 2.1) * 0.16,
-          Math.sin(ang) * orbRadius
-        );
-      }
-    }
 
   } else if (racer.id === 1) {
     // 🐻 KUMA-TETSU: Heavy Ursine Stomp Body Roll + Pauldron Heave + Smoking Exhaust Stacks
@@ -3443,791 +3441,371 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     }
 
   } else if (racer.id === 3) {
-    // 🐸 GAMA-SENNIN: Pulsing Amphibious Vocal Sac + Billowing Scarf + Levitating Back Scroll
+    // 🐸 GAMA-KAZE: Pulsing Amphibious Vocal Sac + Billowing Scarf + Levitating Back Scroll
     if (b.throatSacMesh) {
       const sacPulse = 1.0 + Math.sin(elapsed * 4.8) * 0.22 + (racer.abilityActiveTimer > 0 ? 0.38 : 0);
       b.throatSacMesh.scale.set(1.22 * sacPulse, 0.72 * sacPulse, 1.15 * sacPulse);
     }
-    if (b.sacredScrollGroup) {
-      b.sacredScrollGroup.position.y = 0.88 + Math.sin(elapsed * 3.8) * 0.06;
-      b.sacredScrollGroup.rotation.x = Math.sin(elapsed * 2.6) * 0.14;
+    if (b.backScrollGroup) {
+      b.backScrollGroup.position.y = 0.88 + Math.sin(elapsed * 3.8) * 0.06;
+      b.backScrollGroup.rotation.x = Math.sin(elapsed * 2.6) * 0.14;
     }
   }
 }
 
-    function buildKonChanRacerMesh(cfg) {
+    function buildChipRacerMesh(cfg) {
       /********************************************************************
-       * AGENT 01: 🦊 KON-CHAN — 48-ROUND DE-CLASHED FACE + 96-ROUND
-       * BLENDER-TO-THREE.JS 98% ACCURACY & MULTI-DOF ANIMATRONICS
-       * Upright (+Y = surface normal, +Z = forward, +X = right, det = +1)
+       * PILOT 0: 🦊 CHÍP — Game9K's fox mascot, built from three.js blocks.
+       * Palette and shapes follow the Chíp brand sheet: orange fur, cream
+       * face mask and belly, dark outline, two cream brow spots, big eyes
+       * with a gold star glint, pink cheeks, blue scarf with a gold star
+       * pin, one fluffy fox tail with a cream tip, brown paws.
+       * Upright (+Y = surface normal, +Z = forward, +X = right).
        ********************************************************************/
       const playerRigGroup = new THREE.Group();
       scene.add(playerRigGroup);
 
-      const kitsuneVisual = new THREE.Group();
-      kitsuneVisual.scale.setScalar(1.22);
-      playerRigGroup.add(kitsuneVisual);
+      const chipVisual = new THREE.Group();
+      chipVisual.scale.setScalar(1.22);
+      playerRigGroup.add(chipVisual);
 
-      // 98%-Accurate Nano Banana Reference Palette (Cel-Shaded Anime Toon Materials)
-      const sakuraWhiteMat = createAnimeToonMaterial(0xfff7f0, 0xd4c8e2, 0xffffff);
-      const crimsonRedMat  = createAnimeToonMaterial(0xc82333, 0x78101c, 0xffd23f);
-      const foxOrangeMat   = createAnimeToonMaterial(0xff8c38, 0xb54b14, 0xffd23f);
-      const darkInkMat     = createAnimeToonMaterial(0x1f1719, 0x0d090a, 0xffffff);
-      const goldMat        = createAnimeToonMaterial(0xf0bc38, 0xb37412, 0xffffff);
-      const amberEyeMat    = createAnimeToonMaterial(0xe8861b, 0x994206, 0xffd23f);
-      const bootBrownMat   = createAnimeToonMaterial(0x7a4726, 0x452410, 0xffd23f);
-      const gloveBrownMat  = createAnimeToonMaterial(0x3b2b25, 0x1c1310, 0xffffff);
-      const blushPinkMat   = createAnimeToonMaterial(0xff9e8a, 0xd46a56, 0xffffff);
-      const steamWhiteMat  = createAnimeToonMaterial(0xeef6fc, 0xb8cde0, 0xffffff);
-      const cyanGlowMat    = createAnimeToonMaterial(0x4deeea, 0x1e8b99, 0xffffff);
+      const chipOrangeMat = createAnimeToonMaterial(0xf97316, 0xc2410c, 0xffd23f);
+      const chipCreamMat  = createAnimeToonMaterial(0xfff7ed, 0xe9d3bd, 0xffffff);
+      const chipBrownMat  = createAnimeToonMaterial(0x7c2d12, 0x45170a, 0xffd23f);
+      const chipBlueMat   = createAnimeToonMaterial(0x2563eb, 0x1e3a8a, 0x93c5fd);
+      const chipGoldMat   = createAnimeToonMaterial(0xfbbf24, 0xd97706, 0xffffff);
+      const chipCoralMat  = createAnimeToonMaterial(0xfb7185, 0xe11d48, 0xffffff);
+      const chipNightMat  = createAnimeToonMaterial(0x1e1b4b, 0x0f0d2a, 0x6366f1);
+      const chipWhiteMat  = createAnimeToonMaterial(0xffffff, 0xf1f5f9, 0xffffff);
+      const darkInkMat    = chipNightMat;
+      const goldMat       = chipGoldMat;
+      const cyanGlowMat   = createAnimeToonMaterial(0x4deeea, 0x1e8b99, 0xffffff);
+
+      // Four-point "ngôi sao chạm" star, as a thin extruded plate (scarf pin)
+      function makeStarGeometry(r, depth) {
+        const k = r * 0.28;
+        const shape = new THREE.Shape();
+        shape.moveTo(0, r);
+        shape.quadraticCurveTo(k, k, r, 0);
+        shape.quadraticCurveTo(k, -k, 0, -r);
+        shape.quadraticCurveTo(-k, -k, -r, 0);
+        shape.quadraticCurveTo(-k, k, 0, r);
+        const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 4 });
+        geo.translate(0, 0, -depth / 2);
+        return geo;
+      }
 
       // ====================================================================
-      // 1. CRIMSON WINTER SHRINE-MAIDEN COAT, PLUSH WHITE SHERPA COLLAR/HEM,
-      //    GOLD PIPING, LEATHER BACKPACK STRAPS & PLEATED WHITE WINTER SKIRT
+      // 1. ROUND CHIBI BODY: ORANGE TORSO + CREAM BELLY
       // ====================================================================
-      const jacketTorso = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.225, 0.375, 0.66, 24),
-        crimsonRedMat
-      );
-      jacketTorso.position.y = 0.75;
-      addCartoonOutline(jacketTorso, 0.052);
-      kitsuneVisual.add(jacketTorso);
+      const torso = new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 16), chipOrangeMat);
+      torso.scale.set(1.0, 1.1, 0.95);
+      torso.position.y = 0.72;
+      addCartoonOutline(torso, 0.05);
+      chipVisual.add(torso);
 
-      // Center-Front White Skirt Triangle Peek-Through + Gold Front Trim Piping
-      const frontSkirtInsert = new THREE.Mesh(
-        new THREE.ConeGeometry(0.105, 0.34, 4),
-        sakuraWhiteMat
-      );
-      frontSkirtInsert.rotation.y = Math.PI / 4;
-      frontSkirtInsert.position.set(0, 0.56, 0.305);
-      kitsuneVisual.add(frontSkirtInsert);
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 14), chipCreamMat);
+      belly.scale.set(1.0, 1.22, 0.5);
+      belly.position.set(0, 0.66, 0.2);
+      chipVisual.add(belly);
 
-      [-1, 1].forEach(side => {
-        // Vertical Gold Front Opening Piping
-        const frontPiping = new THREE.Mesh(
-          new THREE.BoxGeometry(0.018, 0.60, 0.022),
-          goldMat
-        );
-        frontPiping.position.set(side * 0.055, 0.74, 0.302);
-        frontPiping.rotation.x = -0.20;
-        frontPiping.rotation.z = side * -0.09;
-        kitsuneVisual.add(frontPiping);
+      // ====================================================================
+      // 2. BLUE SCARF + GOLD STAR PIN + TWO SWAYING SCARF ENDS
+      // ====================================================================
+      const scarfGroup = new THREE.Group();
+      scarfGroup.position.set(0, 1.03, 0.02);
+      scarfGroup.rotation.x = 0.12;
+      chipVisual.add(scarfGroup);
 
-        // Angled Side Pocket Welts with Gold Trim
-        const pocketWelt = new THREE.Mesh(
-          new THREE.BoxGeometry(0.095, 0.022, 0.022),
-          goldMat
-        );
-        pocketWelt.position.set(side * 0.185, 0.66, 0.285);
-        pocketWelt.rotation.y = side * 0.42;
-        pocketWelt.rotation.z = side * -0.32;
-        kitsuneVisual.add(pocketWelt);
+      const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.078, 12, 26), chipBlueMat);
+      scarfRing.rotation.x = Math.PI / 2;
+      addCartoonOutline(scarfRing, 0.04);
+      scarfGroup.add(scarfRing);
 
-        // Brown Leather Backpack Shoulder Straps + Brass Buckles on Front Chest
-        const shoulderStrap = new THREE.Mesh(
-          new THREE.BoxGeometry(0.052, 0.27, 0.042),
-          bootBrownMat
-        );
-        shoulderStrap.position.set(side * 0.175, 0.88, 0.225);
-        shoulderStrap.rotation.x = -0.22;
-        shoulderStrap.rotation.z = side * 0.05;
-        kitsuneVisual.add(shoulderStrap);
+      const starPin = new THREE.Mesh(makeStarGeometry(0.085, 0.035), chipGoldMat);
+      starPin.position.set(-0.1, -0.02, 0.32);
+      starPin.rotation.y = -0.3;
+      addCartoonOutline(starPin, 0.016);
+      scarfGroup.add(starPin);
 
-        const strapBuckle = new THREE.Mesh(
-          new THREE.TorusGeometry(0.033, 0.0085, 8, 16),
-          goldMat
-        );
-        strapBuckle.position.set(side * 0.175, 0.86, 0.252);
-        strapBuckle.rotation.x = -0.22;
-        kitsuneVisual.add(strapBuckle);
+      const scarfTails = [];
+      [[0.1, 0.27, 0.0], [0.2, 0.2, 0.4]].forEach(([x, z, yaw], idx) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(x, -0.04, z);
+        pivot.rotation.y = yaw;
+        scarfGroup.add(pivot);
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3 - idx * 0.05, 0.045), chipBlueMat);
+        tail.position.y = -0.15 + idx * 0.02;
+        addCartoonOutline(tail, 0.022);
+        pivot.add(tail);
+        scarfTails.push(pivot);
       });
 
-      // Plush White Sherpa Fur Collar Ring + Sculpted Cloud Puffs (NO internal outlines)
-      const collarRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.235, 0.082, 14, 28),
-        sakuraWhiteMat
-      );
-      collarRing.rotation.x = Math.PI / 2;
-      collarRing.position.set(0, 1.05, 0.02);
-      addCartoonOutline(collarRing, 0.045);
-      kitsuneVisual.add(collarRing);
-
-      for (let c = 0; c < 10; c++) {
-        const cAng = (c / 10) * Math.PI * 2;
-        const collarPuff = new THREE.Mesh(
-          new THREE.SphereGeometry(0.088, 12, 10),
-          sakuraWhiteMat
-        );
-        collarPuff.scale.set(1.08, 0.92, 1.08);
-        collarPuff.position.set(
-          Math.cos(cAng) * 0.235,
-          1.05 + (c % 2) * 0.01,
-          Math.sin(cAng) * 0.235 + 0.02
-        );
-        kitsuneVisual.add(collarPuff);
-      }
-
-      // Plush White Sherpa Fur Bottom Coat Hem (Parted at Center Front)
-      const sherpaHemGroup = new THREE.Group();
-      sherpaHemGroup.position.y = 0.45;
-      kitsuneVisual.add(sherpaHemGroup);
-
-      for (let h = 0; h < 14; h++) {
-        const hAng = (h / 14) * Math.PI * 2;
-        if (Math.sin(hAng) > 0.88 && Math.abs(Math.cos(hAng)) < 0.38) continue;
-        const hemPuff = new THREE.Mesh(
-          new THREE.SphereGeometry(0.076, 12, 10),
-          sakuraWhiteMat
-        );
-        hemPuff.scale.set(1.15, 0.88, 1.10);
-        hemPuff.position.set(Math.cos(hAng) * 0.365, 0, Math.sin(hAng) * 0.365);
-        sherpaHemGroup.add(hemPuff);
-      }
-
-      // Golden Shinto Chest Bell (shintoBellGroup) + Red Bow Loops + Twin Swaying Tassels
-      const shintoBellGroup = new THREE.Group();
-      shintoBellGroup.position.set(0, 0.96, 0.295);
-      kitsuneVisual.add(shintoBellGroup);
-
-      const shintoBell = new THREE.Mesh(
-        new THREE.SphereGeometry(0.088, 16, 16),
-        goldMat
-      );
-      addCartoonOutline(shintoBell, 0.048);
-      shintoBellGroup.add(shintoBell);
-
-      const bellRim = new THREE.Mesh(
-        new THREE.TorusGeometry(0.088, 0.014, 8, 18),
-        goldMat
-      );
-      bellRim.rotation.x = Math.PI / 2 - 0.15;
-      shintoBellGroup.add(bellRim);
-
-      const bellSlit = new THREE.Mesh(
-        new THREE.BoxGeometry(0.095, 0.022, 0.045),
-        darkInkMat
-      );
-      bellSlit.position.set(0, -0.042, 0.068);
-      shintoBellGroup.add(bellSlit);
-
-      const bellTassels = [];
-      [-1, 1].forEach(side => {
-        const bowLoop = new THREE.Mesh(
-          new THREE.TorusGeometry(0.054, 0.017, 8, 16),
-          crimsonRedMat
-        );
-        bowLoop.position.set(side * 0.078, -0.01, -0.015);
-        bowLoop.rotation.z = side * -0.35;
-        shintoBellGroup.add(bowLoop);
-
-        const tasselPivot = new THREE.Group();
-        tasselPivot.position.set(side * 0.036, -0.065, 0.01);
-        shintoBellGroup.add(tasselPivot);
-
-        const tasselMesh = new THREE.Mesh(
-          new THREE.ConeGeometry(0.028, 0.17, 10),
-          crimsonRedMat
-        );
-        tasselMesh.position.set(side * 0.01, -0.08, 0);
-        tasselMesh.rotation.z = side * -0.14;
-        tasselPivot.add(tasselMesh);
-
-        const tasselGoldBand = new THREE.Mesh(
-          new THREE.TorusGeometry(0.022, 0.006, 6, 12),
-          goldMat
-        );
-        tasselGoldBand.rotation.x = Math.PI / 2;
-        tasselGoldBand.position.set(side * 0.014, -0.12, 0);
-        tasselPivot.add(tasselGoldBand);
-
-        bellTassels.push(tasselPivot);
-      });
-
-      // Pleated White Winter Skirt (skirtMesh + Crisp Box Pleats)
-      const skirtMesh = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.335, 0.445, 0.25, 24),
-        sakuraWhiteMat
-      );
-      skirtMesh.position.y = 0.36;
-      addCartoonOutline(skirtMesh, 0.048);
-      kitsuneVisual.add(skirtMesh);
-
-      for (let p = 0; p < 12; p++) {
-        const pAng = (p / 12) * Math.PI * 2;
-        const pleatRidge = new THREE.Mesh(
-          new THREE.BoxGeometry(0.048, 0.23, 0.028),
-          sakuraWhiteMat
-        );
-        pleatRidge.position.set(Math.cos(pAng) * 0.395, 0.355, Math.sin(pAng) * 0.395);
-        pleatRidge.rotation.y = -pAng;
-        pleatRidge.rotation.x = 0.32;
-        kitsuneVisual.add(pleatRidge);
-      }
-
       // ====================================================================
-      // 2. BRASS "COZY PLOW" STEAM BOILER BACKPACK (backpackGroup)
-      //    With Pressure Gauge, Spinning Brass Gear, Red Valve & Steam Puffs
-      // ====================================================================
-      const backpackGroup = new THREE.Group();
-      backpackGroup.position.set(-0.14, 0.84, -0.29);
-      kitsuneVisual.add(backpackGroup);
-
-      const boilerCylinder = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.175, 0.175, 0.52, 20),
-        goldMat
-      );
-      addCartoonOutline(boilerCylinder, 0.048);
-      backpackGroup.add(boilerCylinder);
-
-      const boilerTopDome = new THREE.Mesh(
-        new THREE.SphereGeometry(0.175, 18, 14),
-        goldMat
-      );
-      boilerTopDome.scale.set(1, 0.72, 1);
-      boilerTopDome.position.y = 0.25;
-      backpackGroup.add(boilerTopDome);
-
-      const boilerBotCap = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.182, 0.182, 0.05, 20),
-        gloveBrownMat
-      );
-      boilerBotCap.position.y = -0.26;
-      backpackGroup.add(boilerBotCap);
-
-      [-0.14, 0.06, 0.22].forEach(yBand => {
-        const band = new THREE.Mesh(
-          new THREE.TorusGeometry(0.178, 0.014, 8, 22),
-          goldMat
-        );
-        band.rotation.x = Math.PI / 2;
-        band.position.y = yBand;
-        backpackGroup.add(band);
-      });
-
-      const chimneyStack = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.036, 0.044, 0.20, 12),
-        goldMat
-      );
-      chimneyStack.position.set(0, 0.42, 0);
-      addCartoonOutline(chimneyStack, 0.038);
-      backpackGroup.add(chimneyStack);
-
-      const chimneyRim = new THREE.Mesh(
-        new THREE.TorusGeometry(0.046, 0.012, 8, 14),
-        goldMat
-      );
-      chimneyRim.rotation.x = Math.PI / 2;
-      chimneyRim.position.set(0, 0.51, 0);
-      backpackGroup.add(chimneyRim);
-
-      const valveWheel = new THREE.Mesh(
-        new THREE.TorusGeometry(0.058, 0.014, 8, 16),
-        crimsonRedMat
-      );
-      valveWheel.rotation.x = Math.PI / 2;
-      valveWheel.position.set(0, 0.54, 0);
-      backpackGroup.add(valveWheel);
-
-      const pressureGaugeGroup = new THREE.Group();
-      pressureGaugeGroup.position.set(-0.22, 0.28, 0.06);
-      backpackGroup.add(pressureGaugeGroup);
-
-      const gaugePipeVert = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.022, 0.022, 0.16, 10),
-        goldMat
-      );
-      gaugePipeVert.position.set(0.02, -0.08, 0);
-      pressureGaugeGroup.add(gaugePipeVert);
-
-      const gaugePipeHoriz = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.022, 0.022, 0.10, 10),
-        goldMat
-      );
-      gaugePipeHoriz.rotation.z = Math.PI / 2;
-      gaugePipeHoriz.position.set(0.06, -0.15, 0);
-      pressureGaugeGroup.add(gaugePipeHoriz);
-
-      const gaugeBezel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.086, 0.086, 0.044, 18),
-        goldMat
-      );
-      gaugeBezel.rotation.x = Math.PI / 2;
-      addCartoonOutline(gaugeBezel, 0.04);
-      pressureGaugeGroup.add(gaugeBezel);
-
-      const gaugeDialFace = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.068, 0.068, 0.048, 16),
-        sakuraWhiteMat
-      );
-      gaugeDialFace.rotation.x = Math.PI / 2;
-      gaugeDialFace.position.z = 0.004;
-      pressureGaugeGroup.add(gaugeDialFace);
-
-      const gaugeNeedlePivot = new THREE.Group();
-      gaugeNeedlePivot.position.set(0, 0, 0.03);
-      pressureGaugeGroup.add(gaugeNeedlePivot);
-
-      const gaugeNeedle = new THREE.Mesh(
-        new THREE.BoxGeometry(0.012, 0.052, 0.008),
-        darkInkMat
-      );
-      gaugeNeedle.position.y = 0.018;
-      gaugeNeedlePivot.add(gaugeNeedle);
-
-      // Spinning Brass Clockwork Gear on Side of Boiler (boilerGearMesh)
-      const boilerGearMesh = new THREE.Group();
-      boilerGearMesh.position.set(-0.19, -0.10, 0.05);
-      backpackGroup.add(boilerGearMesh);
-
-      const gearRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.088, 0.022, 8, 18),
-        goldMat
-      );
-      boilerGearMesh.add(gearRing);
-
-      const gearHub = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.036, 0.036, 0.045, 12),
-        gloveBrownMat
-      );
-      gearHub.rotation.x = Math.PI / 2;
-      boilerGearMesh.add(gearHub);
-
-      for (let sp = 0; sp < 4; sp++) {
-        const spoke = new THREE.Mesh(
-          new THREE.BoxGeometry(0.16, 0.018, 0.022),
-          goldMat
-        );
-        spoke.rotation.z = (sp / 4) * Math.PI;
-        boilerGearMesh.add(spoke);
-      }
-
-      for (let t = 0; t < 10; t++) {
-        const tAng = (t / 10) * Math.PI * 2;
-        const tooth = new THREE.Mesh(
-          new THREE.BoxGeometry(0.026, 0.034, 0.028),
-          goldMat
-        );
-        tooth.position.set(Math.cos(tAng) * 0.108, Math.sin(tAng) * 0.108, 0);
-        tooth.rotation.z = tAng + Math.PI / 2;
-        boilerGearMesh.add(tooth);
-      }
-
-      const steamPuffs = [];
-      for (let p = 0; p < 4; p++) {
-        const puff = new THREE.Mesh(
-          new THREE.SphereGeometry(0.052 + p * 0.016, 12, 10),
-          steamWhiteMat
-        );
-        puff.position.set(-0.03 * p, 0.60 + p * 0.11, -0.02 * p);
-        puff.userData.puffIndex = p;
-        backpackGroup.add(puff);
-        steamPuffs.push(puff);
-      }
-
-
-
-      // ====================================================================
-      // 3. ORIGINAL EYELESS FOX HEAD WITH PROTRUDING SNOUT & NOSE TIP
-      //    (Restored from index.original.html lines 1838-1910 — ZERO eyes!)
+      // 3. ROUND HEAD: CREAM FACE MASK, CHEEK TUFTS, STAR-GLINT EYES,
+      //    CREAM BROW SPOTS, PINK CHEEKS, SMALL NOSE & "w" MOUTH
       // ====================================================================
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 1.35, 0.04);
-      kitsuneVisual.add(headGroup);
+      chipVisual.add(headGroup);
 
-      // Sculpted Fox Cranium (Slightly wider cheek structure)
-      const headMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.36, 22, 22),
-        foxOrangeMat
-      );
-      headMesh.scale.set(1.02, 0.96, 0.96);
-      addCartoonOutline(headMesh, 0.050);
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 20), chipOrangeMat);
+      headMesh.scale.set(1.08, 0.96, 0.96);
+      addCartoonOutline(headMesh, 0.05);
       headGroup.add(headMesh);
 
-      // Lateral White Kitsune Cheek Ruffs (Left & Right Flared Fur Cones)
-      [-1, 1].forEach(xSign => {
-        const cheekRuff = new THREE.Mesh(
-          new THREE.ConeGeometry(0.16, 0.34, 8),
-          sakuraWhiteMat
-        );
-        cheekRuff.position.set(xSign * 0.32, -0.06, 0.10);
-        cheekRuff.rotation.z = xSign * -1.1;
-        cheekRuff.rotation.y = xSign * 0.4;
-        addCartoonOutline(cheekRuff, 0.04);
-        headGroup.add(cheekRuff);
+      const faceMask = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 14), chipCreamMat);
+      faceMask.scale.set(1.12, 0.6, 0.85);
+      faceMask.position.set(0, -0.12, 0.1);
+      headGroup.add(faceMask);
+
+      [-1, 1].forEach((side) => {
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.26, 10), chipCreamMat);
+        tuft.position.set(side * 0.36, -0.15, 0.05);
+        tuft.rotation.z = side * -1.95;
+        tuft.scale.set(1, 1, 0.7);
+        addCartoonOutline(tuft, 0.035);
+        headGroup.add(tuft);
+
+        const blush = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), chipCoralMat);
+        blush.scale.set(1.3, 0.75, 0.35);
+        blush.position.set(side * 0.22, -0.065, 0.278);
+        blush.rotation.y = side * 0.65;
+        headGroup.add(blush);
       });
 
-      // Protruding Fox Snout (Orange Upper Bridge + White Under-Jaw + Glossy Black Nose Tip)
-      const snoutUpper = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.088, 0.24, 0.46, 16),
-        foxOrangeMat
-      );
-      snoutUpper.rotation.x = Math.PI / 2;
-      snoutUpper.position.set(0, -0.03, 0.32);
-      headGroup.add(snoutUpper);
+      function buildChipEye(side) {
+        const eyeGroup = new THREE.Group();
+        eyeGroup.position.set(side * 0.14, 0.03, 0.3);
+        eyeGroup.rotation.y = side * 0.36;
+        headGroup.add(eyeGroup);
 
-      const snoutLower = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.068, 0.19, 0.42, 14),
-        sakuraWhiteMat
-      );
-      snoutLower.rotation.x = Math.PI / 2;
-      snoutLower.position.set(0, -0.09, 0.31);
-      headGroup.add(snoutLower);
+        const irisGroup = new THREE.Group();
+        eyeGroup.add(irisGroup);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.072, 16, 12), chipNightMat);
+        pupil.scale.set(0.85, 1.1, 0.42);
+        irisGroup.add(pupil);
+        const glint = new THREE.Mesh(makeStarGeometry(0.034, 0.01), chipGoldMat);
+        glint.position.set(0.02, 0.03, 0.031);
+        irisGroup.add(glint);
+        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), chipWhiteMat);
+        dot.position.set(-0.022, -0.032, 0.026);
+        irisGroup.add(dot);
 
-      const foxNose = new THREE.Mesh(
-        new THREE.SphereGeometry(0.058, 12, 12),
-        darkInkMat
-      );
-      foxNose.position.set(0, 0.01, 0.58);
-      headGroup.add(foxNose);
+        const lid = new THREE.Mesh(new THREE.SphereGeometry(0.078, 14, 10), chipOrangeMat);
+        lid.position.set(0, 0.052, 0.006);
+        lid.scale.set(1.1, 0.08, 0.48);
+        lid.visible = false;
+        eyeGroup.add(lid);
 
-      // Zero facial features (no eyes, no eyebrows, no mouth, no bangs)
+        const brow = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 8), chipCreamMat);
+        brow.scale.set(1.35, 0.62, 0.5);
+        brow.position.set(0, 0.112, -0.004);
+        eyeGroup.add(brow);
+
+        return { irisGroup, lid, brow };
+      }
+      const leftEye = buildChipEye(-1);
+      const rightEye = buildChipEye(1);
+      const leftEyelid = leftEye.lid;
+      const rightEyelid = rightEye.lid;
+      const leftBrow = leftEye.brow;
+      const rightBrow = rightEye.brow;
+      const leftIrisGroup = leftEye.irisGroup;
+      const rightIrisGroup = rightEye.irisGroup;
       const hairBangsGroup = null;
       const ahogePivot = null;
-      const leftEyelid = null;
-      const rightEyelid = null;
-      const leftBrow = null;
-      const rightBrow = null;
-      const leftIrisGroup = null;
-      const rightIrisGroup = null;
+
+      const chipNose = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), chipNightMat);
+      chipNose.scale.set(1.3, 0.9, 0.8);
+      chipNose.position.set(0, -0.06, 0.37);
+      headGroup.add(chipNose);
+
+      [-1, 1].forEach((side) => {
+        const mouthArc = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.009, 6, 10, Math.PI), chipNightMat);
+        mouthArc.rotation.z = Math.PI;
+        mouthArc.position.set(side * 0.03, -0.105, 0.355);
+        headGroup.add(mouthArc);
+      });
 
       // ====================================================================
-      // 4. SINGLE PAIR OF LARGE ARTICULATED FOX EARS (leftEarGroup, rightEarGroup)
+      // 4. TALL TRIANGLE EARS: ORANGE, CREAM INSIDE, BROWN TIPS
       // ====================================================================
-      function buildArticulatedFoxEar(side) {
+      function buildChipEar(side) {
         const earGroup = new THREE.Group();
-        earGroup.position.set(side * 0.21, 0.30, -0.02);
+        earGroup.position.set(side * 0.21, 0.27, -0.02);
         earGroup.rotation.z = side * -0.32;
         earGroup.rotation.x = 0.08;
         headGroup.add(earGroup);
 
-        const earOuter = new THREE.Mesh(
-          new THREE.ConeGeometry(0.172, 0.50, 16),
-          foxOrangeMat
-        );
-        earOuter.position.y = 0.22;
-        addCartoonOutline(earOuter, 0.050);
+        const earOuter = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.46, 16), chipOrangeMat);
+        earOuter.scale.set(1, 1, 0.55);
+        earOuter.position.y = 0.2;
+        addCartoonOutline(earOuter, 0.045);
         earGroup.add(earOuter);
 
-        const earInner = new THREE.Mesh(
-          new THREE.ConeGeometry(0.112, 0.40, 14),
-          sakuraWhiteMat
-        );
-        earInner.position.set(0, 0.20, 0.046);
+        const earInner = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 12), chipCreamMat);
+        earInner.scale.set(1, 1, 0.4);
+        earInner.position.set(0, 0.15, 0.06);
         earGroup.add(earInner);
 
-        [-1, 0, 1].forEach(fIdx => {
-          const earFluff = new THREE.Mesh(
-            new THREE.ConeGeometry(0.052, 0.15, 8),
-            sakuraWhiteMat
-          );
-          earFluff.position.set(fIdx * 0.034, 0.09 + Math.abs(fIdx) * 0.02, 0.075);
-          earFluff.rotation.x = 0.32;
-          earFluff.rotation.z = fIdx * -0.25;
-          earGroup.add(earFluff);
-        });
-
-        const earTip = new THREE.Mesh(
-          new THREE.ConeGeometry(0.076, 0.20, 14),
-          darkInkMat
-        );
-        earTip.position.set(0, 0.44, 0.002);
+        const earTip = new THREE.Mesh(new THREE.ConeGeometry(0.074, 0.16, 12), chipBrownMat);
+        earTip.scale.set(1, 1, 0.62);
+        earTip.position.set(0, 0.36, 0.002);
         earGroup.add(earTip);
 
         return earGroup;
       }
+      const leftEarGroup  = buildChipEar(-1);
+      const rightEarGroup = buildChipEar(1);
 
-      const leftEarGroup  = buildArticulatedFoxEar(-1);
-      const rightEarGroup = buildArticulatedFoxEar(1);
-
-      const konDizzyHalo = new THREE.Group();
-      konDizzyHalo.position.set(0, 0.68, 0);
-      konDizzyHalo.visible = false;
+      const chipDizzyHalo = new THREE.Group();
+      chipDizzyHalo.position.set(0, 0.68, 0);
+      chipDizzyHalo.visible = false;
       for (let s = 0; s < 3; s++) {
         const ang = (s / 3) * Math.PI * 2;
         const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.115, 0), goldMat);
         star.position.set(Math.cos(ang) * 0.46, 0, Math.sin(ang) * 0.46);
         addCartoonOutline(star, 0.045);
-        konDizzyHalo.add(star);
+        chipDizzyHalo.add(star);
 
         const sparkAng = ang + Math.PI / 3;
         const spark = new THREE.Mesh(new THREE.OctahedronGeometry(0.06, 0), cyanGlowMat);
         spark.position.set(Math.cos(sparkAng) * 0.42, 0.04, Math.sin(sparkAng) * 0.42);
-        konDizzyHalo.add(spark);
+        chipDizzyHalo.add(spark);
       }
-      headGroup.add(konDizzyHalo);
+      headGroup.add(chipDizzyHalo);
 
       // ====================================================================
-      // 5. LUSH FAN OF 3 ARTICULATED ORANGE-AND-WHITE KITSUNE TAILS
+      // 5. ONE BIG FLUFFY FOX TAIL WITH A CREAM TIP (2-JOINT WAVE)
       // ====================================================================
-      const kitsuneTailRoot = new THREE.Group();
-      kitsuneTailRoot.position.set(0, 0.44, -0.28);
-      kitsuneVisual.add(kitsuneTailRoot);
+      const tailRootGroup = new THREE.Group();
+      tailRootGroup.position.set(0, 0.5, -0.26);
+      chipVisual.add(tailRootGroup);
 
-      const kitsuneTailFan = [];
-      let centerTailMidGroup = null;
-      let centerTailTipMesh = null;
+      const tailSpec = { yaw: 0.0, pitch: 0.42, roll: 0.0 };
+      const tailBasePivot = new THREE.Group();
+      tailBasePivot.rotation.set(tailSpec.pitch, tailSpec.yaw, tailSpec.roll);
+      tailBasePivot.scale.setScalar(1.08);
+      tailRootGroup.add(tailBasePivot);
 
-      const tailFanSpecs = [
-        { yaw: -0.46, pitch: 0.28, roll: -0.18, xOff: -0.10, yOff: 0.08, scale: 0.96 },
-        { yaw:  0.00, pitch: 0.18, roll:  0.00, xOff:  0.00, yOff: 0.04, scale: 1.05 },
-        { yaw:  0.46, pitch: 0.28, roll:  0.18, xOff:  0.10, yOff: 0.08, scale: 0.96 }
-      ];
+      const tailSeg1 = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 14), chipOrangeMat);
+      tailSeg1.scale.set(0.95, 0.95, 1.5);
+      tailSeg1.position.set(0, 0.06, -0.24);
+      addCartoonOutline(tailSeg1, 0.048);
+      tailBasePivot.add(tailSeg1);
 
-      tailFanSpecs.forEach((spec, tIdx) => {
-        const tailBasePivot = new THREE.Group();
-        tailBasePivot.position.set(spec.xOff, spec.yOff, 0);
-        tailBasePivot.rotation.set(spec.pitch, spec.yaw, spec.roll);
-        tailBasePivot.scale.setScalar(spec.scale);
-        kitsuneTailRoot.add(tailBasePivot);
+      const tailMidPivot = new THREE.Group();
+      tailMidPivot.position.set(0, 0.14, -0.46);
+      tailBasePivot.add(tailMidPivot);
 
-        const tailSeg1 = new THREE.Mesh(
-          new THREE.SphereGeometry(0.22, 16, 16),
-          foxOrangeMat
-        );
-        tailSeg1.scale.set(0.92, 0.92, 1.55);
-        tailSeg1.position.set(0, 0.08, -0.28);
-        addCartoonOutline(tailSeg1, 0.050);
-        tailBasePivot.add(tailSeg1);
+      const tailSeg2 = new THREE.Mesh(new THREE.SphereGeometry(0.27, 18, 14), chipOrangeMat);
+      tailSeg2.scale.set(1.0, 1.08, 1.3);
+      tailSeg2.position.set(0, 0.14, -0.16);
+      addCartoonOutline(tailSeg2, 0.048);
+      tailMidPivot.add(tailSeg2);
 
-        const tailMidPivot = new THREE.Group();
-        tailMidPivot.position.set(0, 0.14, -0.52);
-        tailBasePivot.add(tailMidPivot);
+      const tailTipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 12), chipCreamMat);
+      tailTipMesh.scale.set(0.95, 1.05, 1.1);
+      tailTipMesh.position.set(0, 0.3, -0.42);
+      addCartoonOutline(tailTipMesh, 0.048);
+      tailMidPivot.add(tailTipMesh);
 
-        const tailSeg2 = new THREE.Mesh(
-          new THREE.SphereGeometry(0.25, 16, 16),
-          foxOrangeMat
-        );
-        tailSeg2.scale.set(0.98, 0.98, 1.38);
-        tailSeg2.position.set(0, 0.06, -0.20);
-        addCartoonOutline(tailSeg2, 0.050);
-        tailMidPivot.add(tailSeg2);
-
-        [-0.12, 0.12].forEach(xTuft => {
-          const transTuft = new THREE.Mesh(
-            new THREE.ConeGeometry(0.085, 0.22, 8),
-            sakuraWhiteMat
-          );
-          transTuft.rotation.x = -Math.PI / 2 + 0.28;
-          transTuft.rotation.z = xTuft > 0 ? -0.26 : 0.26;
-          transTuft.position.set(xTuft, 0.10, -0.38);
-          tailMidPivot.add(transTuft);
-        });
-
-        const tailTipMesh = new THREE.Mesh(
-          new THREE.ConeGeometry(0.23, 0.52, 16),
-          sakuraWhiteMat
-        );
-        tailTipMesh.rotation.x = -Math.PI / 2 + 0.24;
-        tailTipMesh.position.set(0, 0.15, -0.56);
-        addCartoonOutline(tailTipMesh, 0.050);
-        tailMidPivot.add(tailTipMesh);
-
-        if (tIdx === 1) {
-          centerTailMidGroup = tailMidPivot;
-          centerTailTipMesh = tailTipMesh;
-        }
-
-        kitsuneTailFan.push({
-          basePivot: tailBasePivot,
-          midPivot: tailMidPivot,
-          tipMesh: tailTipMesh,
-          spec
-        });
-      });
-
-      const foxfireOrbs = [];
-      [-1, 1].forEach((side, idx) => {
-        const orbGroup = new THREE.Group();
-        const basePos = new THREE.Vector3(side * 0.62, 0.88, -0.58);
-        orbGroup.position.copy(basePos);
-        kitsuneVisual.add(orbGroup);
-
-        const orbCore = new THREE.Mesh(new THREE.SphereGeometry(0.10, 14, 14), cyanGlowMat);
-        addCartoonOutline(orbCore, 0.045);
-        orbGroup.add(orbCore);
-
-        const orbGoldRing = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.018, 8, 18), goldMat);
-        orbGoldRing.rotation.x = Math.PI / 3;
-        orbGoldRing.rotation.y = side * 0.4;
-        orbGroup.add(orbGoldRing);
-
-        const flameWisp = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.20, 10), cyanGlowMat);
-        flameWisp.position.set(0, 0.13, 0);
-        orbGroup.add(flameWisp);
-
-        foxfireOrbs.push({
-          group: orbGroup,
-          ring: orbGoldRing,
-          wisp: flameWisp,
-          basePos,
-          phaseOffset: idx * Math.PI
-        });
-      });
+      const tailFan = [{ basePivot: tailBasePivot, midPivot: tailMidPivot, tipMesh: tailTipMesh, spec: tailSpec }];
 
       // ====================================================================
-      // 6. ARTICULATED ARMS WITH WIDE CRIMSON SLEEVES, GOLD CUFF PIPING,
-      //    PLUSH WHITE SHERPA CUFFS & WINTER GLOVES (Pose-Compensated)
+      // 6. ARMS: ORANGE FUR, BROWN PAWS (Pose-Compensated on the handlebar)
       // ====================================================================
-      const konArms = [];
+      const chipArms = [];
       [-1, 1].forEach(side => {
         const armGroup = new THREE.Group();
-        armGroup.position.set(side * 0.28, 0.90, 0.08);
+        armGroup.position.set(side * 0.28, 0.9, 0.08);
         armGroup.rotation.x = Math.PI / 3.1;
-        kitsuneVisual.add(armGroup);
+        chipVisual.add(armGroup);
 
         const armPoseCompensation = new THREE.Group();
         armPoseCompensation.rotation.x = -Math.PI / 3.1;
         armGroup.add(armPoseCompensation);
 
-        const sleeveAimGroup = new THREE.Group();
-        sleeveAimGroup.rotation.x = -0.82;
-        sleeveAimGroup.rotation.z = side * 0.12;
-        armPoseCompensation.add(sleeveAimGroup);
+        const armAimGroup = new THREE.Group();
+        armAimGroup.rotation.x = -0.82;
+        armAimGroup.rotation.z = side * 0.12;
+        armPoseCompensation.add(armAimGroup);
 
-        const haoriSleeve = new THREE.Mesh(
-          new THREE.ConeGeometry(0.165, 0.36, 16),
-          crimsonRedMat
-        );
-        haoriSleeve.position.set(0, -0.16, 0);
-        addCartoonOutline(haoriSleeve, 0.050);
-        sleeveAimGroup.add(haoriSleeve);
+        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.34, 14), chipOrangeMat);
+        upperArm.position.set(0, -0.17, 0);
+        addCartoonOutline(upperArm, 0.045);
+        armAimGroup.add(upperArm);
 
-        const sleeveGoldStripe = new THREE.Mesh(
-          new THREE.TorusGeometry(0.142, 0.014, 8, 18),
-          goldMat
-        );
-        sleeveGoldStripe.rotation.x = Math.PI / 2;
-        sleeveGoldStripe.position.set(0, -0.28, 0);
-        sleeveAimGroup.add(sleeveGoldStripe);
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.092, 14, 12), chipBrownMat);
+        paw.scale.set(0.95, 1.1, 0.95);
+        paw.position.set(0, -0.38, 0);
+        addCartoonOutline(paw, 0.045);
+        armAimGroup.add(paw);
 
-        const sherpaCuff = new THREE.Mesh(
-          new THREE.TorusGeometry(0.145, 0.056, 12, 20),
-          sakuraWhiteMat
-        );
-        sherpaCuff.rotation.x = Math.PI / 2;
-        sherpaCuff.position.set(0, -0.34, 0);
-        addCartoonOutline(sherpaCuff, 0.044);
-        sleeveAimGroup.add(sherpaCuff);
-
-        const gloveMitt = new THREE.Mesh(
-          new THREE.SphereGeometry(0.095, 14, 12),
-          gloveBrownMat
-        );
-        gloveMitt.scale.set(0.92, 1.15, 0.95);
-        gloveMitt.position.set(0, -0.44, 0);
-        addCartoonOutline(gloveMitt, 0.046);
-        sleeveAimGroup.add(gloveMitt);
-
-        konArms.push(armGroup);
+        chipArms.push(armGroup);
       });
-      const leftArmGroup  = konArms[0];
-      const rightArmGroup = konArms[1];
+      const leftArmGroup  = chipArms[0];
+      const rightArmGroup = chipArms[1];
 
       // ====================================================================
-      // 7. ORANGE FOX LEGS, WHITE RIBBED KNIT SOCKS & BROWN LACE-UP SNOW BOOTS
+      // 7. SHORT ORANGE LEGS WITH BROWN PAW FEET
       // ====================================================================
-      function createKonChanWinterBootLeg(side) {
+      function createChipLeg(side) {
         const legGroup = new THREE.Group();
         legGroup.position.set(side * 0.16, 0.21, 0.04);
 
-        const upperLeg = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.088, 0.082, 0.20, 14),
-          foxOrangeMat
-        );
-        upperLeg.position.set(0, 0.12, 0);
+        const upperLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.088, 0.24, 14), chipOrangeMat);
+        upperLeg.position.set(0, 0.06, 0);
         addCartoonOutline(upperLeg, 0.045);
         legGroup.add(upperLeg);
 
-        const knitSockCuff = new THREE.Mesh(
-          new THREE.TorusGeometry(0.088, 0.034, 10, 18),
-          sakuraWhiteMat
-        );
-        knitSockCuff.rotation.x = Math.PI / 2;
-        knitSockCuff.position.set(0, 0.04, 0);
-        addCartoonOutline(knitSockCuff, 0.042);
-        legGroup.add(knitSockCuff);
+        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), chipBrownMat);
+        foot.scale.set(1.0, 0.7, 1.3);
+        foot.position.set(0, -0.1, 0.05);
+        addCartoonOutline(foot, 0.048);
+        legGroup.add(foot);
 
-        const lowerBoot = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.092, 0.104, 0.22, 16),
-          bootBrownMat
-        );
-        lowerBoot.position.set(0, -0.06, 0.01);
-        addCartoonOutline(lowerBoot, 0.050);
-        legGroup.add(lowerBoot);
-
-        [-0.08, -0.04, 0.0].forEach((yLace, lIdx) => {
-          const laceCross = new THREE.Mesh(
-            new THREE.BoxGeometry(0.088, 0.016, 0.018),
-            goldMat
-          );
-          laceCross.position.set(0, yLace, 0.098);
-          laceCross.rotation.z = lIdx % 2 === 0 ? 0.28 : -0.28;
-          legGroup.add(laceCross);
-        });
-
-        const bootFoot = new THREE.Mesh(
-          new THREE.SphereGeometry(0.112, 14, 12),
-          bootBrownMat
-        );
-        bootFoot.scale.set(0.96, 0.68, 1.35);
-        bootFoot.position.set(0, -0.15, 0.065);
-        addCartoonOutline(bootFoot, 0.048);
-        legGroup.add(bootFoot);
-
-        const bootSole = new THREE.Mesh(
-          new THREE.BoxGeometry(0.20, 0.036, 0.28),
-          gloveBrownMat
-        );
-        bootSole.position.set(0, -0.195, 0.055);
-        legGroup.add(bootSole);
-
-        kitsuneVisual.add(legGroup);
+        chipVisual.add(legGroup);
         return legGroup;
       }
-
-      const leftBoot  = createKonChanWinterBootLeg(-1);
-      const rightBoot = createKonChanWinterBootLeg(1);
+      const leftBoot  = createChipLeg(-1);
+      const rightBoot = createChipLeg(1);
 
       // ====================================================================
-      // 8. DUAL HANDLEBAR STRUTS, CROSSBAR, AUGER MOUNT & FOXFIRE VFX
+      // 8. DUAL HANDLEBAR STRUTS, CROSSBAR, AUGER MOUNT & ABILITY VFX
       // ====================================================================
       [-0.24, 0.24].forEach(xOff => {
-        const strut = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.038, 0.038, 1.32, 10),
-          darkInkMat
-        );
+        const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.32, 10), darkInkMat);
         strut.rotation.x = Math.PI / 3.0;
         strut.position.set(xOff, 0.54, 0.84);
         addCartoonOutline(strut, 0.042);
-        kitsuneVisual.add(strut);
+        chipVisual.add(strut);
       });
 
-      const handlebarCrossbar = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.036, 0.036, 0.58, 10),
-        goldMat
-      );
+      const handlebarCrossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.58, 10), chipBlueMat);
       handlebarCrossbar.rotation.z = Math.PI / 2;
       handlebarCrossbar.position.set(0, 0.62, 0.52);
       addCartoonOutline(handlebarCrossbar, 0.042);
-      kitsuneVisual.add(handlebarCrossbar);
+      chipVisual.add(handlebarCrossbar);
 
       const augerMount = new THREE.Group();
       augerMount.position.set(0, 0.32, 1.46);
-      kitsuneVisual.add(augerMount);
+      chipVisual.add(augerMount);
 
-      const konAuraGeo = new THREE.RingGeometry(1.15, 1.58, 32);
-      konAuraGeo.rotateX(-Math.PI / 2);
-      const konAuraMat = new THREE.MeshBasicMaterial({
+      const chipAuraGeo = new THREE.RingGeometry(1.15, 1.58, 32);
+      chipAuraGeo.rotateX(-Math.PI / 2);
+      const chipAuraMat = new THREE.MeshBasicMaterial({
         color: 0xffcf33,
         side: THREE.DoubleSide,
         transparent: true,
         opacity: 0.0
       });
-      const konAuraRing = new THREE.Mesh(konAuraGeo, konAuraMat);
-      konAuraRing.position.y = 0.15;
-      kitsuneVisual.add(konAuraRing);
+      const chipAuraRing = new THREE.Mesh(chipAuraGeo, chipAuraMat);
+      chipAuraRing.position.y = 0.15;
+      chipVisual.add(chipAuraRing);
 
-      const konRigData = buildAugerRigsForMount(augerMount, foxOrangeMat);
+      const chipRigData = buildAugerRigsForMount(augerMount, foxOrangeMat);
 
       const arcGeo = new THREE.RingGeometry(1.05, 2.05, 24, 1, -Math.PI * 0.45, Math.PI * 0.90);
       arcGeo.rotateX(-Math.PI / 2);
@@ -4256,7 +3834,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       const overdriveGroup = new THREE.Group();
       overdriveGroup.visible = false;
-      kitsuneVisual.add(overdriveGroup);
+      chipVisual.add(overdriveGroup);
       const overdriveParts = [];
       [0xff5e97, 0xff9f1c, 0xffd23f].forEach((hex, idx) => {
         const tMesh = new THREE.Mesh(
@@ -4271,7 +3849,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       return {
         group: playerRigGroup,
-        visualGroup: kitsuneVisual,
+        visualGroup: chipVisual,
         headGroup,
         hairBangsGroup,
         ahogePivot,
@@ -4283,33 +3861,27 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         rightIrisGroup,
         leftEarGroup,
         rightEarGroup,
-        kitsuneTailRoot,
-        kitsuneTailFan,
-        tailSeg2Group: centerTailMidGroup,
-        tailTip: centerTailTipMesh,
-        backpackGroup,
-        boilerGearMesh,
-        valveWheel,
-        gaugeNeedlePivot,
-        steamPuffs,
-        foxfireOrbs,
-        shintoBellGroup,
-        bellTassels,
+        tailRootGroup,
+        tailFan,
+        tailSeg2Group: tailMidPivot,
+        tailTip: tailTipMesh,
+        scarfGroup,
+        scarfTails,
         leftArm: leftArmGroup,
         rightArm: rightArmGroup,
         leftLeg: leftBoot,
         rightLeg: rightBoot,
-        dizzyHalo: konDizzyHalo,
+        dizzyHalo: chipDizzyHalo,
         augerMount,
-        augerRigs: konRigData.augerRigs,
-        spinningDrums: konRigData.spinningDrums,
-        swathRingMesh: konRigData.swathRingMesh,
+        augerRigs: chipRigData.augerRigs,
+        spinningDrums: chipRigData.spinningDrums,
+        swathRingMesh: chipRigData.swathRingMesh,
         strikeArcMesh,
         strikeArcMat,
         strikeCrossArcMesh,
         strikeCrossArcMat,
-        auraRing: konAuraRing,
-        auraMat: konAuraMat,
+        auraRing: chipAuraRing,
+        auraMat: chipAuraMat,
         overdriveGroup,
         overdriveParts,
         blinkState: {
@@ -4320,28 +3892,19 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           doubleBlinkPending: false
         },
         bespoke: {
-          kitsuneTailRoot,
-          kitsuneTailFan,
-          tailSeg2Group: centerTailMidGroup,
-          tailTipGroup: centerTailTipMesh,
+          tailRootGroup,
+          tailFan,
+          tailSeg2Group: tailMidPivot,
+          tailTipGroup: tailTipMesh,
           leftEarGroup,
           rightEarGroup,
-          shintoBell: shintoBellGroup,
-          bellTassels,
-          boilerGearMesh,
-          valveWheel,
-          gaugeNeedlePivot,
-          steamPuffs,
-          spiritOrbs: foxfireOrbs.map((o, i) => ({
-            orbPivot: o.group,
-            baseAngle: (i / Math.max(1, foxfireOrbs.length)) * Math.PI * 2
-          })),
-          dizzyHalo: konDizzyHalo
+          scarfTails,
+          dizzyHalo: chipDizzyHalo
         }
       };
     }
 
-    function updateKonChanAnimatronics(racer, dt, elapsed) {
+    function updateChipAnimatronics(racer, dt, elapsed) {
       if (!racer || racer.id !== 0) return;
 
       const speed = racer.speed || 0;
@@ -4468,11 +4031,11 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         racer.rightEarGroup.rotation.x = 0.08 - speedRatio * 0.20;
       }
 
-      // 6. 3-TAIL KITSUNE FAN TRAVELING WAVE (kitsuneTailFan)
-      if (racer.kitsuneTailFan && racer.kitsuneTailFan.length > 0) {
+      // 6. FLUFFY TAIL TRAVELING WAVE (tailFan)
+      if (racer.tailFan && racer.tailFan.length > 0) {
         const waveFreq = isMoving ? wc * 1.65 : elapsed * 2.4;
         const waveAmp = isMoving ? 0.28 + speedRatio * 0.12 : 0.14;
-        racer.kitsuneTailFan.forEach((tailItem, tIdx) => {
+        racer.tailFan.forEach((tailItem, tIdx) => {
           const phase = waveFreq - tIdx * 0.65;
           tailItem.basePivot.rotation.y = tailItem.spec.yaw + Math.sin(phase) * waveAmp;
           tailItem.basePivot.rotation.x = tailItem.spec.pitch + Math.cos(phase * 1.2) * (waveAmp * 0.45);
@@ -4483,45 +4046,15 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         });
       }
 
-      // 7. SPINNING BRASS BOILER GEAR, RED VALVE, PRESSURE GAUGE & RISING STEAM PUFFS
-      if (racer.boilerGearMesh) {
-        const gearRate = isSpecial ? 11.0 : (isMoving ? 4.5 + speedRatio * 4.0 : 1.8);
-        racer.boilerGearMesh.rotation.z -= dt * gearRate;
-      }
-      if (racer.valveWheel) {
-        racer.valveWheel.rotation.z += dt * (isMoving ? 3.2 : 1.0);
-      }
-      if (racer.gaugeNeedlePivot) {
-        const basePressureAngle = isSpecial ? -1.1 : (isMoving ? -0.45 - speedRatio * 0.45 : 0.15);
-        const jitter = Math.sin(elapsed * 24.0) * (isMoving ? 0.08 : 0.03);
-        racer.gaugeNeedlePivot.rotation.z = basePressureAngle + jitter;
-      }
-      if (racer.steamPuffs && racer.steamPuffs.length > 0) {
-        const steamSpeed = isSpecial ? 2.6 : (isMoving ? 1.8 : 1.05);
-        racer.steamPuffs.forEach((puff, pIdx) => {
-          const cycle = ((elapsed * steamSpeed + pIdx * 0.25) % 1.0);
-          puff.position.y = 0.56 + cycle * 0.44;
-          puff.position.x = -0.02 - cycle * 0.12 + Math.sin(elapsed * 4.0 + pIdx) * 0.018;
-          puff.position.z = -cycle * 0.10;
-          const s = Math.sin(cycle * Math.PI) * (0.055 + cycle * 0.045) / 0.065;
-          puff.scale.setScalar(Math.max(0.01, s));
-        });
-      }
-
-      // 8. SHINTO CHEST BELL & TWIN RED TASSELS PENDULUM SWAY
-      if (racer.shintoBellGroup) {
-        const bellSwing = isMoving
-          ? Math.sin(wc * 2.0) * (0.18 + speedRatio * 0.08)
-          : Math.sin(elapsed * 2.8) * 0.05;
-        racer.shintoBellGroup.rotation.z = bellSwing;
-        racer.shintoBellGroup.rotation.x = isMoving ? Math.abs(Math.cos(wc)) * 0.12 : 0;
-      }
-      if (racer.bellTassels && racer.bellTassels.length === 2) {
-        const tasselLag = isMoving
-          ? Math.sin(wc * 2.0 - 0.55) * 0.24
-          : Math.sin(elapsed * 2.8 - 0.5) * 0.07;
-        racer.bellTassels[0].rotation.z = 0.12 + tasselLag;
-        racer.bellTassels[1].rotation.z = -0.12 + tasselLag;
+      // 7. BLUE SCARF ENDS FLUTTER (scarfTails)
+      if (racer.scarfTails && racer.scarfTails.length === 2) {
+        const scarfLag = isMoving
+          ? Math.sin(wc * 2.0 - 0.55) * (0.22 + speedRatio * 0.1)
+          : Math.sin(elapsed * 2.8 - 0.5) * 0.06;
+        racer.scarfTails[0].rotation.z = 0.06 + scarfLag;
+        racer.scarfTails[1].rotation.z = 0.14 + scarfLag * 0.8;
+        racer.scarfTails[0].rotation.x = isMoving ? -0.25 - speedRatio * 0.3 : -0.05;
+        racer.scarfTails[1].rotation.x = isMoving ? -0.3 - speedRatio * 0.35 : -0.08;
       }
     }
 
@@ -6119,9 +5652,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     /********************************************************************
      * AGENT 04 (48-ROUND FACE DE-CLASHING + 96-ROUND BLENDER-TO-THREE.JS):
-     * 🐸 GAMA-SENNIN — HORNED TOAD SAGE & FULL ANIMATRONICS
+     * 🐸 GAMA-KAZE — HORNED TOAD SAGE & FULL ANIMATRONICS
      ********************************************************************/
-    function buildGamaSenninRacerMesh(cfg) {
+    function buildGamaKazeRacerMesh(cfg) {
       const rigGroup = new THREE.Group();
       scene.add(rigGroup);
 
@@ -6167,10 +5700,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       addCartoonOutline(obiBelt, 0.040);
       visualGroup.add(obiBelt);
 
-      // Levitating Giant Sacred Ninjutsu Scroll on Back
-      const sacredScrollGroup = new THREE.Group();
-      sacredScrollGroup.position.set(0, 0.88, -0.38);
-      visualGroup.add(sacredScrollGroup);
+      // Giant Map Scroll on Back
+      const backScrollGroup = new THREE.Group();
+      backScrollGroup.position.set(0, 0.88, -0.38);
+      visualGroup.add(backScrollGroup);
 
       const scrollBody = new THREE.Mesh(
         new THREE.CylinderGeometry(0.15, 0.15, 0.88, 16),
@@ -6178,14 +5711,14 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       );
       scrollBody.rotation.z = Math.PI / 2;
       addCartoonOutline(scrollBody, 0.048);
-      sacredScrollGroup.add(scrollBody);
+      backScrollGroup.add(scrollBody);
 
       const scrollCenterBand = new THREE.Mesh(
         new THREE.CylinderGeometry(0.158, 0.158, 0.24, 16),
         creamBellyMat
       );
       scrollCenterBand.rotation.z = Math.PI / 2;
-      sacredScrollGroup.add(scrollCenterBand);
+      backScrollGroup.add(scrollCenterBand);
 
       [-0.46, 0.46].forEach(xEnd => {
         const cap = new THREE.Mesh(
@@ -6195,7 +5728,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         cap.rotation.z = Math.PI / 2;
         cap.position.x = xEnd;
         addCartoonOutline(cap, 0.036);
-        sacredScrollGroup.add(cap);
+        backScrollGroup.add(cap);
       });
 
       // 4-Segment Billowing Crimson Shinobi Scarf
@@ -6311,7 +5844,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const leftArm = arms[0];
       const rightArm = arms[1];
 
-      // 4. Toad Legs & Wooden Tengu Snow-Geta Sandals
+      // 4. Toad Legs & Wooden Snow Sandals
       const legs = [];
       [-1, 1].forEach(side => {
         const legGroup = new THREE.Group();
@@ -6402,7 +5935,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         rightEyelid,
         throatSacMesh,
         scarfSegments,
-        sacredScrollGroup,
+        backScrollGroup,
         kasaGroup,
         leftArm,
         rightArm,
@@ -6423,12 +5956,12 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           dizzyHalo,
           throatSacMesh,
           scarfSegments,
-          sacredScrollGroup
+          backScrollGroup
         }
       };
     }
 
-    function updateGamaSenninAnimatronics(racer, dt, elapsed) {
+    function updateGamaKazeAnimatronics(racer, dt, elapsed) {
       if (!racer || racer.id !== 3) return;
       const blinkPhase = elapsed % 3.9;
       const isBlinking = blinkPhase > 3.70 && blinkPhase < 3.86;
@@ -6452,13 +5985,13 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     const PILOT_CONFIGS = [
       {
         id: 0,
-        name: 'Kon-Chan',
+        name: 'Chíp',
         icon: '🦊',
-        role: 'Xoáy lửa cáo',
+        role: 'Xoáy lửa sưởi',
         abilityName: 'Xoáy lửa',
         abilityIcon: '🔥',
         explainerSpace: 'Ai cũng có. Ném quả bóng tuyết đang kéo về phía trước: bóng càng to đánh càng mạnh, đào hố tuyết càng rộng!',
-        explainerE: 'Chiêu của Kon-Chan: vòng xoáy lửa cáo 360° làm tan cả vùng tuyết rộng và thiêu trùm ở gần!',
+        explainerE: 'Chiêu của Chíp: vòng xoáy lửa sưởi 360° làm tan cả vùng tuyết rộng và đánh trùm ở gần!',
         primaryHex: 0xff6b35,
         accentHex: 0xffd23f,
         primaryMat: foxOrangeMat,
@@ -6500,13 +6033,13 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       },
       {
         id: 3,
-        name: 'Gama-Sennin',
+        name: 'Gama-Kaze',
         icon: '🐸',
         role: 'Lốc xoáy cóc',
         abilityName: 'Lốc cóc',
         abilityIcon: '🌀',
         explainerSpace: 'Ai cũng có. Ném quả bóng tuyết đang kéo về phía trước: bóng càng to đánh càng mạnh, đào hố tuyết càng rộng!',
-        explainerE: 'Chiêu của Gama-Sennin: gọi lốc xoáy hút tuyết xung quanh vào quả bóng của bạn!',
+        explainerE: 'Chiêu của Gama-Kaze: gọi lốc xoáy hút tuyết xung quanh vào quả bóng của bạn!',
         primaryHex: 0x7fd1ae,
         accentHex: 0xffd23f,
         primaryMat: frogMintMat,
@@ -6544,14 +6077,14 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     PILOT_CONFIGS.forEach((cfg, idx) => {
       let meshData = null;
       if (idx === 0) {
-        meshData = buildKonChanRacerMesh(cfg);
+        meshData = buildChipRacerMesh(cfg);
       } else if (idx === 1) {
         meshData = buildKumaTetsuRacerMesh(cfg);
         scene.add(meshData.group);
       } else if (idx === 2) {
         meshData = buildUsagiNovaRacerMesh(cfg);
       } else {
-        meshData = buildGamaSenninRacerMesh(cfg);
+        meshData = buildGamaKazeRacerMesh(cfg);
       }
 
       const towData = buildRearSnowballTowAssembly(
@@ -6622,14 +6155,14 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     });
 
     /********************************************************************
-     * DOMAIN 5: BIPEDAL YOKAI / ONI BOSS MONSTERS ON FOOT
+     * DOMAIN 5: BIPEDAL SNOW-BRUTE BOSS MONSTERS ON FOOT
      * (NO PLOW BLADE, NO AUGER — PURE ARTICULATED ANIME BOSS BRAWLERS)
      ********************************************************************/
     const BOSS_ARCHETYPES = [
-      { name: 'Oni-Dozer',    icon: '👹', variant: 'oni',    baseHp: 2031, bodyHex: 0xd9385a, shadowHex: 0x7a122b, hornHex: 0xffd23f, trimHex: 0x28213d, scale: 2.85 },
-      { name: 'Frost-Golem',  icon: '🧊', variant: 'golem',  baseHp: 2544, bodyHex: 0x5b9bd5, shadowHex: 0x2b578a, hornHex: 0x4deeea, trimHex: 0xfffdf9, scale: 3.00 },
-      { name: 'Kuro-Tengu',   icon: '👺', variant: 'tengu',  baseHp: 3048, bodyHex: 0x28213d, shadowHex: 0x0e0816, hornHex: 0xe63956, trimHex: 0xffd23f, scale: 3.10 },
-      { name: 'Dai-Shogun',   icon: '👑', variant: 'shogun', baseHp: 3656, bodyHex: 0xffd23f, shadowHex: 0xc47700, hornHex: 0xd9385a, trimHex: 0x4deeea, scale: 3.25 }
+      { name: 'Trùm Sừng Đỏ', icon: '🐂', variant: 'brute',  baseHp: 2031, bodyHex: 0xd9385a, shadowHex: 0x7a122b, hornHex: 0xffd23f, trimHex: 0x28213d, scale: 2.85 },
+      { name: 'Khổng Lồ Băng', icon: '🧊', variant: 'golem',  baseHp: 2544, bodyHex: 0x5b9bd5, shadowHex: 0x2b578a, hornHex: 0x4deeea, trimHex: 0xfffdf9, scale: 3.00 },
+      { name: 'Trùm Cánh Bão', icon: '🦅', variant: 'storm',  baseHp: 3048, bodyHex: 0x28213d, shadowHex: 0x0e0816, hornHex: 0xe63956, trimHex: 0xffd23f, scale: 3.10 },
+      { name: 'Đại Tướng Tuyết', icon: '👑', variant: 'shogun', baseHp: 3656, bodyHex: 0xffd23f, shadowHex: 0xc47700, hornHex: 0xd9385a, trimHex: 0x4deeea, scale: 3.25 }
     ];
 
     function buildOniDozerBossMesh(arch) {
@@ -6653,7 +6186,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         oniManeMat, oniCyanMat, oniDarkMat
       ];
 
-      // 1. Bipedal Muscular Oni Legs & Armored War-Sandals (Geta / Greaves)
+      // 1. Bipedal Muscular Legs & Armored War-Sandals (Geta / Greaves)
       const legs = [];
       [-0.35, 0.35].forEach((xSide) => {
         const legGroup = new THREE.Group();
@@ -6697,7 +6230,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const leftLeg = legs[0];
       const rightLeg = legs[1];
 
-      // 2. Broad Muscular Yokai Torso, Tiger-Stripe Loincloth & Sacred Shimenawa Rope Belt
+      // 2. Broad Muscular Torso, Tiger-Stripe Loincloth & Rope Belt
       const torsoGroup = new THREE.Group();
       torsoGroup.position.set(0, 0.92, 0);
       visualGroup.add(torsoGroup);
@@ -6709,7 +6242,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       addCartoonOutline(chestBarrel, 0.056);
       torsoGroup.add(chestBarrel);
 
-      // Variant Chest Details (Frost Crystal Core / Samurai Do / Oni Magatama Bead Necklace)
+      // Variant Chest Details (Frost Crystal Core / Wings / Chunky Knit Scarf)
       if (arch.variant === 'golem') {
         const iceCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), oniCyanMat);
         iceCore.position.set(0, 0.08, 0.48);
@@ -6723,8 +6256,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           addCartoonOutline(backSpire, 0.036);
           torsoGroup.add(backSpire);
         });
-      } else if (arch.variant === 'tengu') {
-        // Feathered Tengu Tempest Wings on Back
+      } else if (arch.variant === 'storm') {
+        // Feathered Tempest Wings on Back
         [-1, 1].forEach((side) => {
           const wing = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.88, 0.08), oniGoldMat);
           wing.position.set(side * 0.54, 0.18, -0.42);
@@ -6734,28 +6267,23 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           torsoGroup.add(wing);
         });
       } else {
-        // Giant Prayer Bead Necklace (Juzu) around Oni Neck/Chest
-        for (let b = 0; b < 8; b++) {
-          const ang = (b / 8) * Math.PI * 2;
-          const bead = new THREE.Mesh(
-            new THREE.SphereGeometry(0.095, 10, 10),
-            b % 2 === 0 ? oniGoldMat : oniObsidMat
-          );
-          bead.position.set(Math.sin(ang) * 0.48, 0.36 - Math.cos(ang) * 0.08, Math.cos(ang) * 0.48);
-          addCartoonOutline(bead, 0.025);
-          torsoGroup.add(bead);
-        }
+        // Chunky Knit Winter Scarf around the Neck
+        const knitScarf = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.11, 10, 24), oniGoldMat);
+        knitScarf.rotation.x = Math.PI / 2 - 0.15;
+        knitScarf.position.set(0, 0.36, 0.02);
+        addCartoonOutline(knitScarf, 0.03);
+        torsoGroup.add(knitScarf);
       }
 
-      // Sacred White Shimenawa Rope Obi Belt & Tiger-Pelted Waist Tassets
-      const shimenawaBelt = new THREE.Mesh(
+      // White Rope Belt & Tiger-Pelted Waist Tassets
+      const ropeBelt = new THREE.Mesh(
         new THREE.TorusGeometry(0.48, 0.085, 10, 24),
         oniManeMat
       );
-      shimenawaBelt.rotation.x = Math.PI / 2;
-      shimenawaBelt.position.y = -0.34;
-      addCartoonOutline(shimenawaBelt, 0.042);
-      torsoGroup.add(shimenawaBelt);
+      ropeBelt.rotation.x = Math.PI / 2;
+      ropeBelt.position.y = -0.34;
+      addCartoonOutline(ropeBelt, 0.042);
+      torsoGroup.add(ropeBelt);
 
       for (let t = 0; t < 6; t++) {
         const ang = (t / 6) * Math.PI * 2;
@@ -6770,7 +6298,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         torsoGroup.add(tasset);
       }
 
-      // 3. Faceless Anime Oni Head, Wild Kabuki Mane & Curved Bull-Horns
+      // 3. Faceless Anime Brute Head, Wild Kabuki Mane & Curved Bull-Horns
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 1.56, 0.06);
       visualGroup.add(headGroup);
@@ -6796,7 +6324,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         headGroup.add(spike);
       });
 
-      // Curved Oni Bull-Horns (Faces Removed)
+      // Curved Bull-Horns (Faces Removed)
       [-1, 1].forEach((side) => {
         const hornPivot = new THREE.Group();
         hornPivot.position.set(side * 0.26, 0.30, 0.14);
@@ -6845,7 +6373,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       }
       headGroup.add(stunHaloGroup);
 
-      // 4. Muscular Oni Arms, Spiked Shoulder Pauldrons & Giant Spiked Iron Kanabo War-Club
+      // 4. Muscular Arms, Spiked Shoulder Pauldrons & Giant Spiked Iron Kanabo War-Club
       const arms = [];
       let kanaboGroup = null;
       [-1, 1].forEach((side) => {
@@ -7631,7 +7159,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
       spawnSnowBurstParticles(impactWorldPos, impactDir, 10, 8.2, 1.25);
 
-      // Check Boss hits within smash reach (scaled for giant 2.85x-3.25x Yokai bosses)
+      // Check Boss hits within smash reach (scaled for giant 2.85x-3.25x bosses)
       const hitCos = Math.cos((smashRadius + 3.4) / PLANET_RADIUS);
       for (let i = 0; i < enemiesList.length; i++) {
         const enemy = enemiesList[i];
@@ -7909,10 +7437,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           }
           syncEntityTransformOnSphere(racer.group, racer.normal, racer.forward, 0.0);
           updateCharacterAnimationSystem(racer, i, dt, rawDt, elapsed);
-          if (racer.id === 0) updateKonChanAnimatronics(racer, dt, elapsed);
+          if (racer.id === 0) updateChipAnimatronics(racer, dt, elapsed);
           else if (racer.id === 1) updateKumaTetsuAnimation(racer, dt, elapsed);
           else if (racer.id === 2) updateUsagiNovaAnimatronics(racer, dt, elapsed);
-          else if (racer.id === 3) updateGamaSenninAnimatronics(racer, dt, elapsed);
+          else if (racer.id === 3) updateGamaKazeAnimatronics(racer, dt, elapsed);
           continue;
         }
         racer.group.visible = true;
@@ -7995,10 +7523,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           syncEntityTransformOnSphere(racer.group, racer.normal, racer.forward, 0.0);
           racer.isPlowingSnow = (racer.speed || 0) > 0.25;
           updateCharacterAnimationSystem(racer, i, dt, rawDt, elapsed);
-          if (racer.id === 0) updateKonChanAnimatronics(racer, dt, elapsed);
+          if (racer.id === 0) updateChipAnimatronics(racer, dt, elapsed);
           else if (racer.id === 1) updateKumaTetsuAnimation(racer, dt, elapsed);
           else if (racer.id === 2) updateUsagiNovaAnimatronics(racer, dt, elapsed);
-          else if (racer.id === 3) updateGamaSenninAnimatronics(racer, dt, elapsed);
+          else if (racer.id === 3) updateGamaKazeAnimatronics(racer, dt, elapsed);
           continue;
         } else if (typeof mpState !== 'undefined' && mpState.connected && !mpState.isHost && mpState.players.length > 1) {
           // Non-host in multiplayer room: smoothly follow host-authoritative AI racer state
@@ -8010,10 +7538,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           syncEntityTransformOnSphere(racer.group, racer.normal, racer.forward, 0.0);
           racer.isPlowingSnow = (racer.speed || 0) > 0.25;
           updateCharacterAnimationSystem(racer, i, dt, rawDt, elapsed);
-          if (racer.id === 0) updateKonChanAnimatronics(racer, dt, elapsed);
+          if (racer.id === 0) updateChipAnimatronics(racer, dt, elapsed);
           else if (racer.id === 1) updateKumaTetsuAnimation(racer, dt, elapsed);
           else if (racer.id === 2) updateUsagiNovaAnimatronics(racer, dt, elapsed);
-          else if (racer.id === 3) updateGamaSenninAnimatronics(racer, dt, elapsed);
+          else if (racer.id === 3) updateGamaKazeAnimatronics(racer, dt, elapsed);
           continue;
         } else {
           // Competitive AI Companion: Active Unplowed-Snow Seeking, Full-Speed Driving & Self-Leveling (Plow + Speed)
@@ -8156,10 +7684,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
         // Update Character Locomotion & Species Animatronics
         updateCharacterAnimationSystem(racer, i, dt, rawDt, elapsed);
-        if (racer.id === 0) updateKonChanAnimatronics(racer, dt, elapsed);
+        if (racer.id === 0) updateChipAnimatronics(racer, dt, elapsed);
         else if (racer.id === 1) updateKumaTetsuAnimation(racer, dt, elapsed);
         else if (racer.id === 2) updateUsagiNovaAnimatronics(racer, dt, elapsed);
-        else if (racer.id === 3) updateGamaSenninAnimatronics(racer, dt, elapsed);
+        else if (racer.id === 3) updateGamaKazeAnimatronics(racer, dt, elapsed);
       }
     }
 
@@ -8243,7 +7771,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
             orthogonalizeForward(enemy.normal, enemy.forward);
           }
 
-          // Bipedal Yokai Stomping Gait & Kanabo Carry Swing
+          // Bipedal Stomping Gait & Kanabo Carry Swing
           enemy.walkCycle = (enemy.walkCycle || 0) + enemy.speed * dt * 2.4;
           const wc = enemy.walkCycle;
           const strideSin = Math.sin(wc);
