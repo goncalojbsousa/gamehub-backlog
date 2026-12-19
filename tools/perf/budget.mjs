@@ -66,6 +66,8 @@ const BUDGETS = {
     // Phòng thí nghiệm quỹ đạo: a 2D canvas (integrator in the page, no network); three.js only after "Xem 3D".
     '/journey/system/lab/page': 185,
     '/friends/[id]/journey/system/lab/page': 185,
+    // Bầu trời hành tinh xa: 2D canvas + timeline in the page; the planet list (JSON, ~114 kB gzip) and three.js load after.
+    '/journey/sky/page': 175,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     '/studio/page': 205,
     '/gamification/page': 170,

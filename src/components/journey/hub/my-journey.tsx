@@ -17,6 +17,7 @@ import { Passport } from './passport';
 import { MomentHost } from './moment-host';
 import { JourneyShare } from './journey-share';
 import { useJourney } from './use-journey';
+import { ExoSkyJourneyCard } from '@/src/components/exo-sky/journey-card';
 import type { StampOut } from './model';
 
 interface ApiGroup {
@@ -71,6 +72,7 @@ export function MyJourney() {
                         <JourneyPanel data={data} base="" passportHref="#passport" />
                         <div className="grid min-w-0 gap-4">
                             <Passport data={data} onShare={data.ship.kind === 'PLAYER' && data.stamps.length ? setSharing : undefined} />
+                            <ExoSkyJourneyCard />
                             <section aria-labelledby="jr-groups" className="rounded-lg border border-border_detail bg-color_sec p-4">
                                 <h2 id="jr-groups" className="font-semibold text-color_text">{t('j3.me.groups')}</h2>
                                 {groups && groups.length ? (

@@ -5742,6 +5742,18 @@ const it: Catalogue = {
         "Chiedi a Chíp di {game}",
     "chipTalk.cardGeneral":
         "Chiedi a Chíp sui giochi",
+    "exo.link":
+        "Pianeti lontani",
+    "exo.next.title":
+        "Oltre il Sistema Solare",
+    "exo.next.body":
+        "Guarda migliaia di pianeti intorno ad altre stelle, secondo l’anno della scoperta.",
+    "exo.card.title":
+        "Cielo dei pianeti lontani",
+    "exo.card.progress":
+        "{n}/{total} piccole sfide",
+    "exo.card.open":
+        "Apri il cielo",
     "owngame.g9k-co-vua-thang-dau.title":
         "Scala degli scacchi",
 };

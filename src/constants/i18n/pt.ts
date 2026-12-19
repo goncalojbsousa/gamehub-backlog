@@ -5742,6 +5742,18 @@ const pt: Catalogue = {
         "Pergunte ao Chíp sobre {game}",
     "chipTalk.cardGeneral":
         "Pergunte ao Chíp sobre jogar",
+    "exo.link":
+        "Planetas distantes",
+    "exo.next.title":
+        "Além do Sistema Solar",
+    "exo.next.body":
+        "Veja milhares de planetas ao redor de outras estrelas, pelo ano em que foram descobertos.",
+    "exo.card.title":
+        "Céu de planetas distantes",
+    "exo.card.progress":
+        "{n}/{total} pequenos desafios",
+    "exo.card.open":
+        "Abrir o céu",
     "owngame.g9k-co-vua-thang-dau.title":
         "Escada de Xadrez",
 };
