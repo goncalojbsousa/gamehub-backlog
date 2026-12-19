@@ -29,6 +29,8 @@ export const PAGES = [
     '/events/mua-giang-sinh',
     // Phòng thí nghiệm quỹ đạo: canvas, sliders, buttons.
     '/journey/system/lab',
+    // Bầu trời hành tinh xa: sky canvas, year bar, challenges, kind filter.
+    '/journey/sky',
     '/games',
     '/daily',
     // Điện thoại của Chíp: chat bubbles, answer buttons, mission card.

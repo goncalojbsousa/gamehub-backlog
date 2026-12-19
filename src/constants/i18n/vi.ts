@@ -5744,6 +5744,18 @@ const vi = {
         "Hỏi Chíp về {game}",
     "chipTalk.cardGeneral":
         "Hỏi Chíp về chơi game",
+    "exo.link":
+        "Hành tinh xa",
+    "exo.next.title":
+        "Ra ngoài Hệ Mặt Trời",
+    "exo.next.body":
+        "Xem hàng nghìn hành tinh quanh các ngôi sao khác, theo năm con người tìm ra.",
+    "exo.card.title":
+        "Bầu trời hành tinh xa",
+    "exo.card.progress":
+        "{n}/{total} thử thách nhỏ",
+    "exo.card.open":
+        "Mở bầu trời",
     "owngame.g9k-co-vua-thang-dau.title":
         "Cờ vua Thang Đấu",
 };

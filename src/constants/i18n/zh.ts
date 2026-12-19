@@ -5742,6 +5742,18 @@ const zh: Catalogue = {
         "问问 Chíp 关于 {game}",
     "chipTalk.cardGeneral":
         "问问 Chíp 关于玩游戏",
+    "exo.link":
+        "遥远的行星",
+    "exo.next.title":
+        "走出太阳系",
+    "exo.next.body":
+        "按人类发现的年份，看看其他恒星周围的数千颗行星。",
+    "exo.card.title":
+        "遥远行星的天空",
+    "exo.card.progress":
+        "{n}/{total} 个小挑战",
+    "exo.card.open":
+        "打开天空",
     "owngame.g9k-co-vua-thang-dau.title":
         "国际象棋天梯",
 };

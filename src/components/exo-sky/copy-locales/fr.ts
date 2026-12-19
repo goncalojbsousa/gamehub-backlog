@@ -1,0 +1,97 @@
+import type { ExoSkyCopy } from '../copy';
+
+// Machine translated with care from the English; to be read by a native speaker.
+const fr: ExoSkyCopy = {
+    "title": "Ciel des planètes lointaines",
+    "lead": "Toutes les planètes confirmées hors du Système solaire, selon l’année de leur découverte. Chaque point lumineux est une vraie planète.",
+    "back": "Voyage",
+    "system": "Système solaire",
+    "chip": "Fais glisser la barre des années pour voir les planètes apparaître. Touche un point lumineux pour lire ses chiffres.",
+    "chipName": "Chíp",
+    "yearLabel": "Année de découverte",
+    "known": "planètes connues",
+    "foundIn": "{n} trouvées en {year}",
+    "noneIn": "Aucune planète trouvée en {year}",
+    "play": "Lecture",
+    "pause": "Pause",
+    "all": "Jusqu’à aujourd’hui",
+    "timeline": "Frise : année de découverte",
+    "timelineNote": "Chaque barre donne le nombre de planètes trouvées en une année.",
+    "view3d": "Voir en 3D",
+    "view2d": "Voir en 2D",
+    "loading": "Ouverture du ciel…",
+    "loadError": "Les données des planètes n’ont pas pu être chargées.",
+    "retry": "Réessayer",
+    "hint3d": "Fais glisser pour tourner, pince ou fais défiler pour zoomer. Le Soleil est au centre ; plus c’est loin, plus c’est à l’extérieur.",
+    "hint2d": "Une carte de tout le ciel : chaque point est placé là où son étoile se trouve dans le ciel.",
+    "map2d": "Carte du ciel : chaque point est une planète, à sa vraie position dans le ciel",
+    "scene3d": "Ciel en 3D : chaque point est une planète, le Soleil au centre",
+    "sun": "Soleil",
+    "ring": "{n} années-lumière",
+    "card": {
+        "empty": "Touche ou survole un point lumineux pour voir cette planète.",
+        "host": "Étoile hôte",
+        "year": "Année de découverte",
+        "method": "Méthode de découverte",
+        "distance": "Distance",
+        "radius": "Rayon",
+        "mass": "Masse",
+        "temp": "Température d’équilibre",
+        "system": "Planètes dans le système",
+        "unknown": "pas encore mesuré",
+        "ly": "{n} années-lumière",
+        "earth": "{n} × la Terre",
+        "kelvin": "{k} K ({c} °C)",
+        "close": "Fermer la fiche",
+        "hidden": "Cette planète a été trouvée après l’année affichée."
+    },
+    "kinds": {
+        "title": "Type de planète (d’après les mesures)",
+        "filter": "Touche un type pour mettre ses planètes en avant.",
+        "giant": "Géante gazeuse",
+        "ice": "Taille de Neptune",
+        "hot": "Très chaude",
+        "rocky": "Rocheuse, taille de la Terre",
+        "temperate": "Tempérée",
+        "unknown": "Taille inconnue",
+        "note": {
+            "giant": "6 fois la Terre ou plus, comme Jupiter.",
+            "ice": "1,75 à 6 fois la Terre, comme Neptune.",
+            "hot": "1 000 K ou plus.",
+            "rocky": "Moins de 1,75 fois la Terre.",
+            "temperate": "Petite, à une température où l’eau pourrait être liquide.",
+            "unknown": "Ni rayon ni masse mesurés pour l’instant."
+        }
+    },
+    "methods": {
+        "Astrometry": "Astrométrie (oscillation de la position de l’étoile)",
+        "Disk Kinematics": "Cinématique du disque",
+        "Eclipse Timing Variations": "Variations du temps d’éclipse",
+        "Imaging": "Imagerie directe",
+        "Microlensing": "Microlentille gravitationnelle",
+        "Orbital Brightness Modulation": "Modulation de luminosité orbitale",
+        "Pulsar Timing": "Chronométrage de pulsar",
+        "Pulsation Timing Variations": "Variations du temps de pulsation",
+        "Radial Velocity": "Vitesse radiale (oscillation de l’étoile)",
+        "Transit": "Transit (passage devant l’étoile)",
+        "Transit Timing Variations": "Variations du temps de transit"
+    },
+    "challenges": {
+        "title": "Petits défis",
+        "count": "{n}/{total}",
+        "saved": "Enregistré dans ton Voyage.",
+        "done": "Fait",
+        "first": "Trouve une planète de la première année de la liste ({year})",
+        "temperate3": "Ouvre les fiches de 3 planètes tempérées ({n}/3)",
+        "busiest": "Trouve l’année où l’on a découvert le plus de planètes",
+        "birthYear": "Trouve une planète découverte l’année de ta naissance",
+        "pick": "Ton année de naissance (ou une année que tu aimes)",
+        "pickNone": "Choisis une année",
+        "pickNote": "Cette année reste sur ton appareil.",
+        "toast": "Défi réussi : {name}"
+    },
+    "credit": "Données : NASA Exoplanet Archive (table pscomppars), lues le {date}, {n} planètes. Les couleurs et les bandes sont dessinées d’après le type déduit des mesures, ce ne sont pas des photos.",
+    "ack": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+};
+
+export default fr;
