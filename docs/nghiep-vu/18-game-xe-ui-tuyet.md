@@ -310,3 +310,52 @@ Một ván 10 phút 4 người qua P2P: **khoảng 2–5 tin Supabase** (cầu b
 
 - PM đồng ý bỏ nhãn "sắp có" (17/12/2026): `src/lib/planet/unlocks.ts` giữ id `soon:multiplayer` (để không đổi id đã lưu) và mức `COOP_XP = 30.000`, nhưng nay **mở theo XP nhóm** như mọi mục; không tính vào tiến độ "mở khoá toàn hành tinh" (là một game, không phải công cụ). Khi mở, nút trong xưởng hành tinh (`src/features/pocket-world/ui/world-panel.tsx`) dẫn tới `COOP_PATH = /play/g9k-snow-plow?room=new`; biểu tượng 🚜 thay 🚧 (`labels.ts`); chữ `workshop.soon.multiplayer`/`workshop.soon.note` đổi ở 12 ngôn ngữ (`tools/i18n/batches/s11-snow-plow-coop-unlock.json`). Hai file trong `pocket-world/ui` là ngoài ranh giới ban đầu của S11, sửa tối thiểu theo yêu cầu của PM.
 - `src/data/own-games.ts`: sau khi S10 gộp, PM nhờ S11 thêm câu "Chơi một mình hoặc chơi cùng tối đa 4 bạn" vào `description` của `g9k-xe-ui-tuyet` (mô tả game nhà làm chỉ nằm trong file này, không có trong i18n).
+
+## 14. Cập nhật 19/12/2026: Chíp thay Kon-Chan, gỡ yếu tố tôn giáo
+
+Chủ dự án yêu cầu: "thay Kon-Chan bằng Chíp". Nhân vật cũ là cáo thần kitsune có chuông Thần đạo, áo khoác kiểu áo miko (người hầu đền), "quả cầu linh hồn" và lửa ma. Cảnh có cổng torii, bảng đền và đèn đá Yukimi có "lửa linh hồn". Tất cả trái luật Game9K: không tôn giáo, không chuyện kỳ bí, ma quỷ (`docs/quy-tac/`).
+
+**Nhân vật lái xe số 0: Chíp** (`buildChipRacerMesh`, `updateChipAnimatronics` trong `snow-plow.js`). Dựng lại hoàn toàn bằng khối three.js theo bản vẽ chuẩn của Chíp (nhánh `claude/linh-vat-cao-chip`, `tools/brand/chip-fox/make.cjs`). Mã chỉ đọc thông số, không chép tệp nào từ nhánh đó.
+- Màu lấy đúng bảng màu của Chíp: lông cam `#F97316`, mặt và bụng kem `#FFF7ED`, đầu tai và bàn chân nâu `#7C2D12`, khăn xanh `#2563EB`, sao vàng `#FBBF24`, má hồng `#FB7185`, viền và mắt màu đêm `#1E1B4B`.
+- Hình khối gồm đầu tròn, mặt nạ kem từ má tới cằm, hai túm lông má và tai tam giác cao (trong kem, chóp nâu). Mắt to có ánh sao vàng 4 cánh và chấm trắng. Trên mắt có hai chấm lông mày kem; mũi nhỏ, miệng hình "w", má hồng.
+- Thân tròn kiểu chibi, bụng kem, tay và chân cam, bàn chân nâu. Khăn quàng xanh có ghim ngôi sao 4 cánh vàng và hai đuôi khăn bay theo gió. Một đuôi cáo lớn đầu trắng.
+- Hoạt hình giữ đủ: chớp mắt (thỉnh thoảng chớp hai lần), mắt liếc, đầu lắc lư, lông mày nhích theo trạng thái, tai giật, đuôi uốn sóng hai khớp. Tay vẫn vung khi lao/ném, chân bước, sao choáng khi bị hất, vòng hào quang khi dùng chiêu và vòng tăng tốc. Chuông và tua đỏ thay bằng hai đuôi khăn bay. Ba lô nồi hơi của Kon-Chan bỏ, vì Chíp không có trong bản vẽ.
+- Chữ hiển thị: thẻ chọn phi công "Chíp", vai trò "Xoáy lửa sưởi · 🔥", lời giải thích "Chiêu của Chíp: vòng xoáy lửa sưởi 360° làm tan cả vùng tuyết rộng và đánh trùm ở gần!". Bỏ chữ "lửa cáo" (hồ hoả là chuyện kỳ bí). Chiêu, sát thương và hồi chiêu không đổi.
+
+**Vật trang trí trên hành tinh** (cùng 18 chỗ đặt như cũ):
+- 5 đèn đá Yukimi đổi thành 5 **cột đèn đường phủ tuyết**: cột sắt sọc đỏ trắng, hộp đèn ấm, mái nhỏ có tuyết. Bóng đèn vàng nhấp nháy nhẹ thay cho "lửa linh hồn" xoay.
+- 3 cổng torii (có bảng đền) đổi thành **cổng vòm băng** có sao trên đỉnh, **người tuyết** (mũi cà rốt, khăn đỏ, mũ đen) và **biển chỉ đường gỗ** phủ tuyết.
+- Cây thông phủ tuyết giữ nguyên.
+
+**Rà thêm cùng đợt**:
+- Tên hành tinh bỏ chữ Nhật: "Hành tinh Hoa anh đào", "Hành tinh Trà xanh", "Hành tinh Cực quang". Dòng đầu tệp đổi thành "Cozy Plow" (bỏ 雪かき惑星).
+- Trùm mang tên yêu quái Nhật được đổi tên và biểu tượng:
+  - Oni-Dozer 👹 → **Trùm Sừng Đỏ** 🐂;
+  - Frost-Golem → **Khổng Lồ Băng** 🧊;
+  - Kuro-Tengu 👺 → **Trùm Cánh Bão** 🦅;
+  - Dai-Shogun → **Đại Tướng Tuyết** 👑.
+
+  Chuỗi tràng hạt (juzu) trên ngực trùm thay bằng khăn len to. Dây "shimenawa" chỉ còn là thắt lưng dây trắng (chỉ đổi tên trong mã). Máu, độ khó và hình dáng trùm không đổi.
+- Phi công số 3 "Gama-Sennin" (sennin là tiên nhân, nhân vật thần tiên) đổi tên thành **Gama-Kaze** (kaze là gió, hợp chiêu lốc xoáy). Hình và chiêu không đổi; cuộn giấy sau lưng chỉ đổi tên biến.
+- Tiếng chuông trong nhạc ("celesta bell", "winter bell") là nhạc cụ, giữ nguyên.
+- Grep `snow-plow.js`, `.html`, `.css`, `-net.js` không còn torii, shrine, spirit, kitsune, shinto, Kon-Chan, foxfire, sennin, yokai, tengu, juzu, sacred hay chữ Nhật. Tên biến nội bộ của trùm còn tiền tố `oni` (như `oniSkinMat`, `buildOniDozerBossMesh`); người chơi không thấy, nên không đổi cho đỡ rủi ro.
+
+**Ảnh bìa** `public/g/covers/snow-plow.png`: chụp lại trong game bằng Playwright (camera đặt trước Chíp, ẩn giao diện), cùng cỡ 600×450, 256 màu. Ảnh vẫn rõ khi thu về 200×150.
+
+**Dung lượng** (byte, `gzip -9` trong ngoặc):
+
+| Tệp | Trước | Sau |
+|---|---|---|
+| `snow-plow.js` | 429.912 (99.526) | 413.885 (96.230) |
+| `snow-plow.html` | 21.844 (5.655) | 21.851 (5.670) |
+| `covers/snow-plow.png` | 50.316 | 35.802 |
+
+Game nhẹ hơn khoảng 16 KB (khoảng 3,3 KB gzip). Chíp có ít khối hơn Kon-Chan vì bỏ ba lô nồi hơi, ba đuôi và quả cầu.
+
+**Ảnh chụp** (`docs/nghiep-vu/anh/`):
+- cận cảnh Chíp: `18-chip-can-canh-1440.webp`, `18-chip-can-canh-390.webp`;
+- toàn cảnh khi lái: `18-chip-toan-canh-1440.webp`, `18-chip-toan-canh-390.webp`;
+- màn chọn phi công: `18-chip-chon-phi-cong-1440.webp`, `18-chip-chon-phi-cong-390.webp`;
+- vật trang trí mới: `18-chip-vat-trang-tri.webp`.
+
+**Chưa đổi**: repo gốc `xuankhanh1612/3D-Cozy-Snow-Plow-Game` vẫn còn Kon-Chan; PM sẽ hỏi chủ dự án. Hai phi công Kuma-Tetsu và Usagi-Nova giữ tên tiếng Nhật trung tính (gấu sắt, thỏ tân tinh). Trùm vẫn có sừng và chày gai, là quái vật tuyết, không gắn với tôn giáo.
