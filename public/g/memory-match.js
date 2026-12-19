@@ -65,6 +65,7 @@
     var round = Round({
         title: T('Lật thẻ trí nhớ', 'Memory Flip'),
         help: T('Lật hai thẻ giống nhau để ghi điểm. Có 3 bàn, càng ít lật sai và càng nhanh thì điểm càng cao.', 'Flip two matching cards. Three boards: fewer misses and less time score more.'),
+        chip: { hint: T('Nhớ cả những thẻ lật sai: lát nữa sẽ cần.', 'Remember the misses too: you will need them soon.') },
         start: function () { run++; level = 0; score = 0; $('score').textContent = '0'; deal(); },
     });
 })();

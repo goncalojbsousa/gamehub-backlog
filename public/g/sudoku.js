@@ -219,7 +219,7 @@
         setTimeout(function () {
             var extra = [T('mức ', 'level: ') + level.name, mistakes + ' ' + T('lỗi', mistakes === 1 ? 'mistake' : 'mistakes')];
             if (hints) extra.push(hints + ' ' + T('gợi ý (+', hints === 1 ? 'hint (+' : 'hints (+') + hints * 30 + T(' giây)', ' s)'));
-            round.end(sec, { shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + extra.join(' · ') });
+            round.end(sec, { chipKey: 'l' + LEVELS.indexOf(level), shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + extra.join(' · ') });
         }, 1300);
         return true;
     }
@@ -281,6 +281,7 @@
     var round = Round({
         title: T('Sudoku', 'Sudoku'),
         help: T('Điền 1–9: không trùng số trong hàng, cột, khối 3×3. Giải càng nhanh càng tốt.', 'Fill in 1–9: no repeats in a row, column or 3×3 box. The faster, the better.'),
+        chip: { lower: true, format: clockText }, // lượt đầu đã có lời dẫn riêng ở chân bàn: không thêm bong bóng
         start: function () {
             var puzzle = sudoku.generate(level.key);
             solution = sudoku.solve(puzzle);

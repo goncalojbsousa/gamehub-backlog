@@ -191,6 +191,7 @@
         title: T('Xếp 5 bi cùng màu', 'Five in a Row Balls'),
         help: T('Chạm bi rồi chạm ô trống để đưa bi tới. Xếp 5 bi cùng màu thẳng hàng để dọn. Bàn đầy là hết lượt.',
             'Tap a ball, then an empty cell. Line up 5 of one colour to clear them. A full board ends the round.'),
+        chip: { hint: T('Mẹo: dọn bi ở giữa bàn trước, để còn đường đi.', 'Tip: clear the middle first to keep paths open.') },
         start: function () {
             grid = new Array(N * N).fill(-1); score = 0; selected = -1; busy = false; cursor = 40;
             next = [0, 1, 2, 3, 4].map(function () { return Math.floor(Math.random() * COLORS.length); });

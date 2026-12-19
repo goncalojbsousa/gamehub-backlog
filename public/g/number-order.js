@@ -56,11 +56,12 @@
                 $('time').textContent = clockText(sec);
                 $('stop').hidden = true;
                 // Best of this visit only (kept in memory); confetti only for a new one.
-                var record = best === undefined || sec < best;
+                var record = best === undefined || sec < best, before = best;
                 if (record) best = sec;
                 if (record) { FX.sound('win'); FX.confetti(); } else FX.sound('good');
                 setTimeout(function () {
                     round.end(sec, {
+                        chipRecord: record, chipBest: before === undefined ? null : before, // Chíp nói cùng giọng với tiêu đề "Kỷ lục mới!"
                         shown: clockText(sec),
                         heading: record ? T('Kỷ lục mới!', 'New best!') : undefined,
                         text: T('Thời gian hoàn thành', 'Finish time') + (misses ? ' · ' + T('gồm ', 'with ') + misses * 2 + T(' giây phạt', ' s penalty') : '') + ' · ' + T('Tốt nhất lần này: ', 'Best this visit: ') + clockText(best),
@@ -116,6 +117,7 @@
     var round = Round({
         title: T('Nối số 1→25', 'Count 1→25'),
         help: T('Chạm các số theo thứ tự 1 → 25 thật nhanh. Bấm sai bị cộng 2 giây.', 'Tap 1 → 25 in order, fast. A wrong tap adds 2 seconds.'),
+        chip: { hint: T('Mẹo: liếc trước số kế tiếp trong lúc chạm số này.', 'Tip: spot the next number while you tap this one.'), lower: true, format: clockText },
         start: function () {
             next = 1; misses = 0;
             $('miss').textContent = '0'; $('time').textContent = '0:00';

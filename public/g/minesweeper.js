@@ -179,7 +179,7 @@
         FX.sound('win');
         FX.confetti();
         setTimeout(function () {
-            round.end(sec, { shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + T('mức ', 'level: ') + level.name });
+            round.end(sec, { chipKey: 'l' + LEVELS.indexOf(level), shown: clockText(sec), text: T('Thời gian hoàn thành', 'Finish time') + ' · ' + T('mức ', 'level: ') + level.name });
         }, 1500);
     }
     function lose(hit) {
@@ -278,6 +278,7 @@
     var round = Round({
         title: T('Dò mìn', 'Mine Finder'),
         help: T('Mở hết ô không có mìn. Mỗi số cho biết có bao nhiêu mìn chạm ô đó.', 'Open every square without a mine. Each number says how many mines touch it.'),
+        chip: { lower: true, format: clockText }, // lượt đầu đã có bài dạy từng bước: không thêm bong bóng
         start: function () {
             state = 'play';
             $('time').textContent = '0:00';
