@@ -3,7 +3,7 @@
  * J4, màn H6). Replaces Vòng 1 "Chip tìm 9 mảnh ký ức" and "Màn Sương Quên" of
  * docs/nghiep-vu/16-mach-truyen.md T1.
  *
- * Chip is the navigator robot of every ship and draws "tấm bản đồ sống" of the universe
+ * Chip (brand name ChipFox) is the navigator fox of every ship and draws "tấm bản đồ sống" of the universe
  * with the players. One chapter per stage, opened when the group's ship reaches that
  * stage; at most 150 words, every sentence of Chip at most 20 words, true to NASA facts
  * (no made-up numbers), told by Chip, then a closing line that leads back to a game.
@@ -47,9 +47,9 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
         title: 'Con tàu tên Trái Đất',
         titleEn: 'A ship called Earth',
         summaryEn:
-            'Chip, the navigator robot of the ship, meets {group}. The first stage is right under our feet: Earth, its wind, rain, forests and villages.',
+            'Chip, the navigator fox of the ship, meets {group}. The first stage is right under our feet: Earth, its wind, rain, forests and villages.',
         lines: [
-            'Bíp bíp! Chào {group}! Mình là Chip, robot hoa tiêu của con tàu này.',
+            'Bíp bíp, bộ đàm của tàu bật rồi! Chào {group}! Mình là Chip, chú cáo hoa tiêu của con tàu này.',
             'Tàu của chúng ta đặc biệt lắm. Nó chính là Trái Đất! Trái Đất tự quay một vòng là hết một ngày đêm.',
             'Mình với các bạn sẽ cùng vẽ tấm bản đồ sống của vũ trụ. Chặng đầu ở ngay dưới chân: gió, mây, mưa, rừng và làng.',
             'Nắng sưởi ấm đất và biển không đều nhau, thế là gió thổi. Các bạn mở thứ gì, mình kể thứ đó chạy ra sao.',
