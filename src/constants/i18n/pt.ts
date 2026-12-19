@@ -5762,6 +5762,16 @@ const pt: Catalogue = {
         "Abrir o céu",
     "owngame.g9k-co-vua-thang-dau.title":
         "Escada de Xadrez",
+    "garage.homeCard":
+        "Garagem",
+    "garage.homeCardLabel":
+        "Abrir a garagem do Chip",
+    "chip.garage.title":
+        "A garagem do Chip",
+    "chip.garage.desc":
+        "Gorros, óculos e cachecóis para o Chip, e peças para a 9KShip. Ganhe jogando e avançando na Jornada, sempre sabendo o que vem a seguir.",
+    "chip.garage.cta":
+        "Abrir a garagem",
 };
 
 export default pt;
