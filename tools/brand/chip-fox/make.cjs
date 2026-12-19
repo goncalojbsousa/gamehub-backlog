@@ -381,8 +381,8 @@ fs.mkdirSync(path.join(DOCS, 'gia-pha'), { recursive: true });
 fs.mkdirSync(PUB, { recursive: true });
 for (const [n, c] of Object.entries({ ...files, ...familyFiles })) fs.writeFileSync(path.join(DOCS, n), c);
 // Only the two pictures the home-card prototype shows are served (no title: the card has its own text).
-fs.writeFileSync(path.join(PUB, 'the-tram-1.svg'), svgDoc(earthScene(), { size: 56 }));
-fs.writeFileSync(path.join(PUB, 'the-dang-bay.svg'), svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', size: 56 }));
+fs.writeFileSync(path.join(PUB, 'card-stage-1.svg'), svgDoc(earthScene(), { size: 56 }));
+fs.writeFileSync(path.join(PUB, 'card-flying.svg'), svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', size: 56 }));
 console.log(`wrote ${Object.keys(files).length + Object.keys(familyFiles).length} files to ${path.relative(ROOT, DOCS)} and 2 to ${path.relative(ROOT, PUB)}`);
 
 module.exports = { files, familyFiles, FAMILY, C };

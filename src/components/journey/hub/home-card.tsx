@@ -43,7 +43,7 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
             <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
                 {/* eslint-disable-next-line @next/next/no-img-element -- a 56 px SVG, nothing to optimise */}
                 <img
-                    src={onEarth ? '/brand/chip-fox/the-tram-1.svg' : '/brand/chip-fox/the-dang-bay.svg'}
+                    src={onEarth ? '/brand/chip-fox/card-stage-1.svg' : '/brand/chip-fox/card-flying.svg'}
                     alt=""
                     width={56}
                     height={56}
