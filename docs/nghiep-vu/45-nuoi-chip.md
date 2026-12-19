@@ -14,13 +14,13 @@ Nghiên cứu nền: [`docs/research/nuoi-thu-ao-chip.md`](../research/nuoi-thu-
 
 | Phần | Ở đâu | Nuôi Chíp dùng gì |
 | --- | --- | --- |
-| Hình Chíp (7 tư thế), tàu Hạt Dẻ, Họ nhà Cún | PR #187, `docs/brand/chip-fox/`, `docs/nghiep-vu/41-linh-vat-cao-chip.md` | Ảnh SVG, bảng màu, tính cách, bộ phận tàu theo chặng |
+| Hình Chíp (7 tư thế), tàu (PR #187 vẽ với tên cũ "Hạt Dẻ"; tên chốt là **9KShip**), Họ nhà Cún | PR #187, `docs/brand/chip-fox/`, `docs/nghiep-vu/41-linh-vat-cao-chip.md` | Ảnh SVG, bảng màu, tính cách, bộ phận tàu theo chặng |
 | Hệ vật phẩm, trang Garage | nhánh `claude/vat-pham-chip` | Chíp đeo phụ kiện đã nhận. Không tạo vật phẩm mới. |
 | Bộ khung Chíp trong game: màn chờ, gợi ý, màn kết quả | nhánh `claude/chip-kit` | Chỉ đưa ra một hàm `chipMood()` để màn kết quả chọn tư thế. Không thêm gì vào lúc chơi. |
 
 ## 1. Ý chính trong một câu
 
-**Chơi game chính là chăm Chíp.** XP và lượt chơi làm Chíp vui, lớn lên và đóng tàu Hạt Dẻ. Ngoài game có vài việc nhỏ dưới 10 giây (cho ăn, vuốt ve, đưa đi ngủ, tắm tuyết, chơi đùa). Nhưng **không làm gì Chíp cũng không sao**: Chíp không đói dần, không buồn vì bạn, không chết, không bỏ đi.
+**Chơi game chính là chăm Chíp.** XP và lượt chơi làm Chíp vui, lớn lên và đóng tàu 9KShip. Ngoài game có vài việc nhỏ dưới 10 giây (cho ăn, vuốt ve, đưa đi ngủ, tắm tuyết, chơi đùa). Nhưng **không làm gì Chíp cũng không sao**: Chíp không đói dần, không buồn vì bạn, không chết, không bỏ đi.
 
 Đây là mô hình Finch và Neko Atsume (thưởng khi có mặt, không phạt khi vắng), không phải mô hình Tamagotchi (bỏ bê thì chết). Lý do ở mục 6–8 của tài liệu nghiên cứu.
 
@@ -314,7 +314,7 @@ Lý do:
 | 3 | Việc nhỏ (cho ăn, vuốt ve…) không cộng XP? | **Đồng ý: không cộng XP.** |
 | 4 | Nhãn "thèm hạt dẻ" thay cho "đói", chỉ hiện trong trang Nhà của Chíp? | **Đồng ý.** |
 | 5 | Đường dẫn trang Nhà của Chíp? | **`/chip/home`.** Chủ dự án chọn trang riêng (không phải thẻ trong `/chip`), và mọi đường dẫn phải là tiếng Anh (skill `game9k-english-urls`). |
-| 6 | Gộp góc Chíp với thẻ Hành trình "Cùng Chíp đóng tàu Hạt Dẻ" thành một thẻ trên trang chủ? | **Đồng ý: một thẻ.** |
+| 6 | Gộp góc Chíp với thẻ Hành trình "Cùng Chíp đóng tàu" (PR #187) thành một thẻ trên trang chủ? | **Đồng ý: một thẻ.** |
 
 **Đường dẫn trong đề xuất (theo `game9k-english-urls`).** Chưa có đường dẫn nào được tạo trong app, nên không cần chuyển hướng 301.
 
@@ -356,7 +356,7 @@ Bốn sợi nối:
 | Sợi | Nối với |
 | --- | --- |
 | **Hành trình 10 chặng** | Chíp lớn theo chặng (mục 4). Chặng mới thì Chíp học kỹ năng mới và tàu lắp thêm một món. |
-| **Con tàu** (Hạt Dẻ theo PR #187; "9KShip" theo nhánh vật phẩm; tên chờ chốt) | Chíp lái tàu. Phụ kiện tàu thuộc hệ vật phẩm. |
+| **Con tàu 9KShip** (tên chủ dự án đã chốt) | Chíp lái tàu. Phụ kiện tàu thuộc hệ vật phẩm. |
 | **Họ nhà Cún** | Mỗi người trong nhà có một Chíp riêng, có thể chọn một **vai** trong Họ nhà Cún (ví dụ Chíp của bà là "bà Cún") khi PR #187 chốt gia phả. Chạm điện thoại là "họ hàng gặp nhau". |
 | **Người thật** | Chíp nhắc nghỉ, vận động, gặp người thân. Mọi phần thưởng "ngoài đời" đều cố định và chỉ đến từ việc **gặp nhau thật**: không GPS, không may rủi. |
 
@@ -551,7 +551,7 @@ Kịch bản soạn sẵn an toàn hơn cho trẻ: phụ huynh xem trước đư
 
 ## 17. Chủ dự án cần quyết (bổ sung mục 11)
 
-1. Câu chuyện cốt lõi ở mục 12 có ổn không? Tên con tàu chốt là **Hạt Dẻ** hay **9KShip**?
+1. Câu chuyện cốt lõi ở mục 12 có ổn không? (Tên tàu đã chốt: **9KShip**.)
 2. Ghép quyết định 2 (một Chíp chung cho nhà) với ý "mỗi điện thoại là một Chíp" theo lưu ý cuối mục 11: một Chíp chung lớn lên cùng nhà, mỗi điện thoại hiện "Chíp của <tên>" có phụ kiện riêng để Chạm Chíp. Đồng ý không?
 3. Trụ 1: đồng ý **không dùng GPS và bản đồ** cho Chíp, chỉ AR tại chỗ, QR sự kiện và Hẹn giờ thiên văn?
 4. Trụ 2:
