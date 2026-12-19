@@ -1,6 +1,6 @@
-# Nghiên cứu mã nguồn mở cho linh vật ChipFox và cây gia phả
+# Nghiên cứu mã nguồn mở cho linh vật ChipFox và cây gia phả Họ nhà Cún
 
-Ngày: 19/12/2026. Đi kèm: [`docs/nghiep-vu/41-linh-vat-cao-chip.md`](../nghiep-vu/41-linh-vat-cao-chip.md), [`docs/nghiep-vu/42-gia-pha-chipfox.md`](../nghiep-vu/42-gia-pha-chipfox.md).
+Ngày: 19/12/2026. Đi kèm: [`docs/nghiep-vu/41-linh-vat-cao-chip.md`](../nghiep-vu/41-linh-vat-cao-chip.md), [`docs/nghiep-vu/42-ho-nha-cun.md`](../nghiep-vu/42-ho-nha-cun.md).
 
 Yêu cầu của chủ dự án (nguyên văn):
 
@@ -84,7 +84,7 @@ Mỗi bộ phận là **một nhóm `<g>` có `id` tiếng Việt không dấu**
     #mieng  (mỗi khẩu hình một nhóm con)
   #tay-truoc     (gốc ở vai)
   #chan-trai, #chan-phai
-  #phu-kien      (kính, mũ: dùng cho nhà ChipFox)
+  #phu-kien      (kính, mũ: dùng cho Họ nhà Cún)
 ```
 
 `make.cjs` đã vẽ theo đúng thứ tự lớp này. Bước 3 của tài liệu 41 chỉ cần bọc từng phần vào nhóm có `id`. Cấu trúc này nhập thẳng được vào Rive hoặc Synfig nếu sau này cần.
@@ -125,7 +125,7 @@ Ghi chú: dòng Poki và CrazyGames là nhận xét khi xem trang, chưa có tà
 1. **Biểu cảm tối thiểu: 6 kiểu.** Cười (mặc định), vui, suy nghĩ, ngạc nhiên, ngủ và chỉ đường. Mỗi kiểu gắn một tình huống (tài liệu 41 mục 4).
 2. **Cỡ nhỏ (dưới 48 px): chỉ dùng chân dung**, không dùng toàn thân hay phương tiện. Dưới 24 px không dùng ChipFox; dùng huy hiệu 9K.
 3. **Vùng trống** quanh ChipFox ít nhất bằng 1/8 chiều cao hình.
-4. **Không:** đổi màu lông hay khăn (trừ người nhà Chíp ở tài liệu 42), kéo méo, xoay quá 15°, thêm bóng đổ dày, đặt trên nền cam trùng màu lông, cho ChipFox cầm tiền, xúc xắc, vé số hay hộp quà bí ẩn (luật A1, A2), đặt vào màn hình đang chơi.
+4. **Không:** đổi màu lông hay khăn (trừ Họ nhà Cún ở tài liệu 42), kéo méo, xoay quá 15°, thêm bóng đổ dày, đặt trên nền cam trùng màu lông, cho ChipFox cầm tiền, xúc xắc, vé số hay hộp quà bí ẩn (luật A1, A2), đặt vào màn hình đang chơi.
 5. **Ghi tên** theo quy tắc ChipFox/Chíp (tài liệu 41 mục 3).
 6. **Hoạt hình** luôn có bản tĩnh khi người dùng chọn giảm chuyển động. Không lặp vô hạn những chuyển động lớn.
 
@@ -142,7 +142,7 @@ Ghi chú: dòng Poki và CrazyGames là nhận xét khi xem trang, chưa có tà
 | elkjs (chỉ để so sánh) | 0.12.2 | **EPL-2.0 hoặc GPL-3.0** (không nằm trong danh sách được phép) | 451 kB | — | Có | 25/11/2026 |
 | Gramps, Webtrees (chỉ học mô hình dữ liệu) | — | GPL (không lấy mã) | — | — | — | — |
 
-**Mô hình dữ liệu:** GEDCOM 7 (chuẩn mở của FamilySearch) lưu người (`INDI`) và gia đình (`FAM`) tách riêng: một `FAM` gồm hai người lớn và danh sách con. Gramps và Webtrees cũng dùng mô hình "gia đình là nút riêng". Nhà ChipFox dùng cùng ý tưởng nhưng rút gọn:
+**Mô hình dữ liệu:** GEDCOM 7 (chuẩn mở của FamilySearch) lưu người (`INDI`) và gia đình (`FAM`) tách riêng: một `FAM` gồm hai người lớn và danh sách con. Gramps và Webtrees cũng dùng mô hình "gia đình là nút riêng". Họ nhà Cún dùng cùng ý tưởng nhưng rút gọn:
 
 ```ts
 type Member = { id: string; gen: 1 | 2 | 3 | 4 };
@@ -151,7 +151,7 @@ type Family = { parents: [string, string?]; children: string[] };
 
 ### Khuyến nghị
 
-Nhà ChipFox là **10 nhân vật cố định**, không đổi theo người chơi. Vì vậy **tự vẽ bằng SVG thuần với toạ độ cố định** là đủ và nhẹ nhất: thêm 0 kB JS, sơ đồ 2,6 kB gzip. `make.cjs` đã làm cách này: `docs/brand/chip-fox/gia-pha/so-do.svg`.
+Họ nhà Cún là **10 nhân vật cố định**, không đổi theo người chơi. Vì vậy **tự vẽ bằng SVG thuần với toạ độ cố định** là đủ và nhẹ nhất: thêm 0 kB JS, sơ đồ 2,6 kB gzip. `make.cjs` đã làm cách này: `docs/brand/chip-fox/gia-pha/so-do.svg`.
 
 - Trên điện thoại (390 px), không thu phóng mà **xếp lại theo đời**: mỗi đời một hàng cuộn ngang, có đường nối đơn giản (tài liệu 42 mục 4).
 - Chỉ khi sau này người chơi tự vẽ gia phả của **gia đình mình** (số người thay đổi) mới cân nhắc `@dagrejs/dagre` (17 kB, MIT) cho bố cục, vẫn vẽ bằng SVG của mình. React Flow (khoảng 104 kB) chỉ đáng dùng nếu cần kéo sửa trực tiếp. Không dùng elkjs (EPL/GPL), không lấy mã Gramps hay Webtrees (GPL).
@@ -165,7 +165,7 @@ Nhà ChipFox là **10 nhân vật cố định**, không đổi theo người ch
 | Hoạt hình có trạng thái phức tạp (sau này) | Rive, chỉ ở trang riêng, tải sau khi bấm, tự đặt tệp WASM | Không nằm trên trang chủ |
 | Video quảng cáo | Synfig hoặc OpenToonz | — |
 | 3D | Blender → glTF → gltf-transform → three.js | Dưới 150 kB, chỉ trang 3D |
-| Cây gia phả nhà Chíp | SVG thuần, toạ độ cố định | 0 kB JS |
+| Cây gia phả Họ nhà Cún | SVG thuần, toạ độ cố định | 0 kB JS |
 
 **Bước tiếp theo:**
 

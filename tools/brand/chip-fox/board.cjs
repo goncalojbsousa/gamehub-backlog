@@ -32,7 +32,7 @@ h1{font-size:28px;margin-bottom:6px}p{opacity:.75;margin-bottom:24px;font-size:1
 .small{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:20px;border-radius:16px;margin-bottom:16px}.small div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}`;
     const doc = (bg, ink, cols, body) => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${css(bg, ink, cols)}</style></head><body>${body}</body></html>`;
     const big = (bg, ink) =>
-        doc(bg, ink, 3, `<h1>ChipFox · linh vật Game9K · bản phác 2</h1><p>Vẽ mới hoàn toàn bằng mã (tools/brand/chip-fox/make.cjs). Mỗi hình 400 px. Nền ${bg === '#FFFFFF' ? 'sáng' : 'tối'}.</p><div class="g">${Object.entries(LABELS)
+        doc(bg, ink, 3, `<h1>ChipFox · linh vật Game9K · bản phác 2</h1><p>Phương tiện ở đây là bản tạm; bản vẽ chính do phiên phương tiện làm (nhánh claude/9kship-art). Vẽ mới hoàn toàn bằng mã (tools/brand/chip-fox/make.cjs). Mỗi hình 400 px. Nền ${bg === '#FFFFFF' ? 'sáng' : 'tối'}.</p><div class="g">${Object.entries(LABELS)
             .map(([f, l]) => `<div class="c">${sized(files[f], 400)}<b>${l}</b></div>`)
             .join('')}</div>`);
     const strip = (entries, b) =>
@@ -51,7 +51,7 @@ h1{font-size:28px;margin-bottom:6px}p{opacity:.75;margin-bottom:24px;font-size:1
         '#FFFFFF',
         '#0F172A',
         5,
-        `<h1>Nhà ChipFox · 4 đời, 10 nhân vật · bản phác 1</h1><p>Cùng hệ hình khối với Chíp; khác nhau ở màu lông, màu khăn và một vật riêng. Chi tiết: docs/nghiep-vu/42-gia-pha-chipfox.md.</p><div class="g">${FAMILY.map(
+        `<h1>Họ nhà Cún (gia đình ChipFox) · 4 đời, 10 nhân vật · bản phác 2</h1><p>Cùng hệ hình khối với Chíp; khác nhau ở màu lông, màu khăn và một vật riêng. Chi tiết: docs/nghiep-vu/42-ho-nha-cun.md.</p><div class="g">${FAMILY.map(
             (m) => `<div class="c">${sized(familyFiles[`gia-pha/${m.id}.svg`], 200)}<b>${m.name}</b><span>Đời ${m.gen}</span></div>`,
         ).join('')}</div>`,
     );

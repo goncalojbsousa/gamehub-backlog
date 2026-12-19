@@ -4,7 +4,7 @@ Ngày: 19/12/2026. Trạng thái: **đề xuất**. Phần đã làm thử gồm
 
 Tài liệu đi kèm:
 
-- Gia phả nhà ChipFox: [`42-gia-pha-chipfox.md`](42-gia-pha-chipfox.md)
+- Họ nhà Cún (gia phả của ChipFox): [`42-ho-nha-cun.md`](42-ho-nha-cun.md)
 - Nghiên cứu mã nguồn mở cho linh vật và cây gia phả: [`docs/research/linh-vat-chip-open-source.md`](../research/linh-vat-chip-open-source.md)
 
 ## 0. Chủ dự án yêu cầu (19/12/2026, nguyên văn đã sửa chính tả nhẹ)
@@ -16,7 +16,7 @@ Góp ý thêm trong ngày:
 - "9kCar, 9KShip giống như SpaceShip của Elon Musk."
 - "Xe ủi tuyết của Chip nữa. ChipFox"
 - "Hãy nghiên cứu thêm open source để làm Linh Vật Chíp cho hiệu quả hơn."
-- "Hệ gia phả cho Linh Vật cún Chip ông bà, bố mẹ, anh chị em, cháu." (xem tài liệu 42)
+- "Hệ gia phả cho Linh Vật cún Chip ông bà, bố mẹ, anh chị em, cháu." Sau đó chủ dự án chốt: "Họ nhà Cún và dùng hình phiên đó đang design đẹp đó" (xem tài liệu 42).
 
 ## 1. Con cáo trong game Xe ủi tuyết: nguồn gốc và giấy phép
 
@@ -117,10 +117,7 @@ Phương tiện dùng thêm màu thép `#E2E8F0`/`#CBD5E1` và xám `#64748B`.
 | `chip-vui-mung.svg` | Xong chặng, nhận huy hiệu, thẻ chia sẻ |
 | `chip-suy-nghi.svg` | Đang tìm game, câu đố khoa học, trang không có kết quả |
 | `chip-ngu.svg` | Nhắc nghỉ, giới hạn giờ chơi của trẻ em, trang trống ban đêm |
-| `9kship.svg`, `chip-trong-9kship.svg` | Tàu đứng trên bệ; Chíp trong tàu đang bay (thẻ từ chặng 2, ảnh "đã tới …") |
-| `chip-lai-9kcar.svg` | Chặng 1, và lúc đáp xuống mỗi hành tinh |
-| `chip-lai-xe-ui-tuyet.svg` | Game Xe ủi tuyết, sự kiện mùa đông, trang Giáng Sinh |
-| `chip-chang-1-trai-dat.svg` | Thẻ Hành trình ở chặng 1 |
+| `9kship.svg`, `chip-trong-9kship.svg`, `chip-lai-9kcar.svg`, `chip-lai-xe-ui-tuyet.svg`, `chip-chang-1-trai-dat.svg` | **Bản tạm** cho thẻ thử; sẽ thay bằng bản vẽ của phiên phương tiện (mục 5) |
 
 Biểu cảm ở mặt dùng chung 5 kiểu: cười (mặc định), vui (mắt cong), suy nghĩ (mắt nhìn lên), ngạc nhiên (mắt to, miệng tròn), ngủ (mắt nhắm). Năm kiểu này khớp với `mood` của `src/components/chat/mascot.tsx` (`vui`, `nghi`, `ngac-nhien`, `ngu`), nên khi thay hình, phần lời Hỏi Chíp không phải đổi.
 
@@ -131,42 +128,60 @@ Biểu cảm ở mặt dùng chung 5 kiểu: cười (mặc định), vui (mắt
 
 ## 5. Bộ phương tiện của Chíp
 
-Tên phương tiện **giữ nguyên ở cả 12 ngôn ngữ**, không dịch.
+> **Bản vẽ phương tiện do phiên phương tiện làm** (nhánh `claude/9kship-art`, PM giao ngày 19/12/2026 sau khi chủ dự án chê bản tàu đầu còn thô). Hình 9KShip, 9KCar và xe ủi tuyết trong `docs/brand/chip-fox/` của PR này chỉ là **bản tạm** để thẻ thử có hình. Khung hình, điểm neo (`ANCHOR`, `DECAL_AT` cho Garage của Chíp, tài liệu 44) sẽ ghi theo bản vẽ của phiên đó.
 
-| Tên | Là gì | Hình (bản phác) | Dùng ở |
-| --- | --- | --- | --- |
-| **9KShip** | Tàu vũ trụ tái sử dụng | Tên lửa ngắn, mập; thân thép bóng; mũi và sọc cam màu Chíp; chữ "9K" trên thân; **một cửa sổ tròn** thấy Chíp ngồi trong; 3 cánh xanh bo tròn kiêm chân đáp; ngôi sao vàng trên ăng-ten | Bay giữa các chặng |
-| **9KCar** | Xe tự hành 6 bánh | Thân xanh có sọc cam, ghế mở với khung bảo vệ cam, tấm pin mặt trời, ăng-ten sao; 3 bánh gần và 3 bánh xa | Trái Đất (chặng 1); đáp xuống hành tinh nào thì thả 9KCar ra khám phá |
-| **Xe ủi tuyết** | Máy kéo bánh xích nhỏ | Thân xanh sọc cam, lưỡi ủi cong màu vàng, kính chắn gió, ống xả phả hơi nước | Game "Xe ủi tuyết", sự kiện mùa đông |
+Tên phương tiện **giữ nguyên ở cả 12 ngôn ngữ**, không dịch. Chủ dự án đã chọn tên **9KShip** cho tàu.
+
+| Tên | Là gì | Dùng ở |
+| --- | --- | --- |
+| **9KShip** | Tàu vũ trụ tái sử dụng, thiết kế riêng của Game9K | Bay giữa các chặng |
+| **9KCar** | Xe tự hành 6 bánh, có chỗ cho Chíp ngồi | Trái Đất; đáp xuống hành tinh nào thì thả ra khám phá. Trong Garage của Chíp: nhận khi xong chặng 2 (tài liệu 44) |
+| **Xe ủi tuyết** | Xe ủi nhỏ có Chíp ngồi lái | Game "Xe ủi tuyết", sự kiện mùa đông |
 
 **Tên cho xe ủi tuyết** (cùng kiểu đặt tên, để chủ dự án chọn):
 
 1. **9KPlow** (khuyến nghị): cùng kiểu với 9KShip và 9KCar, ngắn, "plow" là từ quốc tế chỉ xe ủi.
-2. **9KSnow**: dễ hiểu hơn với trẻ nhỏ, nhưng là tên chất liệu (tuyết), không phải tên xe.
+2. **9KSnow**: dễ hiểu hơn với trẻ nhỏ, nhưng là tên chất liệu, không phải tên xe.
 3. **9KDozer**: gợi xe ủi nói chung, mất nét "mùa đông".
 
-**Cảm hứng thiết kế 9KShip:** tàu tái sử dụng hiện đại. 9KShip **không** chép hình dáng nhận diện của tàu thật nào (không phải thân trụ bạc dài với hai cặp cánh tà), không dùng tên, logo hay chữ của công ty nào. Trong trang và tài liệu công khai không nhắc tên người thật.
+**Hướng thiết kế 9KShip** (để phiên phương tiện theo):
+
+- Cảm hứng từ tàu tái sử dụng hiện đại, thân thép bóng, sọc cam màu Chíp, chữ "9K" trên thân, cửa sổ tròn thấy Chíp ngồi trong.
+- Không chép hình dáng nhận diện của tàu thật nào. Không dùng tên, logo hay chữ của công ty nào. Trong trang và tài liệu công khai không nhắc tên người thật.
+- **Không có dáng đĩa bay hay vành tròn quanh thân**, vì dễ bị hiểu là UFO (luật A8). Vì lý do này, bản tàu tròn có vành của bản phác 1 đã bị gỡ khỏi PR.
+
+**Tên tàu đã cân nhắc rồi bỏ:** Bong Bóng (gợi cảm giác dễ vỡ), Chạm Sao (trẻ nhỏ khó hiểu), và một tên gắn với bản tàu tròn có vành vừa gỡ.
 
 ## 6. Câu chuyện liền mạch
 
 > **ChipFox là chú cáo nhỏ sống ở Trái Đất. Chíp và bạn cùng chơi game để góp XP và cùng xây Trái Đất. Chíp lái 9KCar đi khắp nơi, còn 9KShip chờ trên bệ. Xây xong Trái Đất thì cả hai lên 9KShip, bay tới Mặt Trăng, thả 9KCar xuống khám phá, rồi đi tiếp tới Mặt Trời.**
 
-1. **Chặng 1 · Trái Đất: "Cùng Chíp xây Trái Đất".** Mở cối xay gió, mây, mưa… như hiện nay. Chíp lái 9KCar tới từng chỗ vừa mở. Ở 100% là phim cất cánh 30 giây (tài liệu 23 mục 10): 9KCar chạy vào khoang, 9KShip rời bệ.
-2. **Từ chặng 2:** đáp xuống hành tinh mới, Chíp thả 9KCar ra. Ở mỗi chặng, **9KCar hoặc 9KShip lắp thêm một món** để thích nghi, đúng với khoa học thật (chuyên gia kiểm câu chữ như mọi nội dung khác):
+Bảng món lắp theo chặng dưới đây **lấy theo tài liệu 44** (Hệ vật phẩm của Chíp, PR #192, mục 3.2), là bảng chuẩn PM chốt ngày 19/12/2026.
 
-| Chặng | Lắp thêm | Vì sao (khoa học thật) |
+1. **Chặng 1 · Trái Đất: "Cùng Chíp xây Trái Đất".** Mở cối xay gió, mây, mưa… như hiện nay. Chíp lái 9KCar tới từng chỗ vừa mở. Cùng lúc, thân 9KShip được đóng dần theo mốc XP của chặng:
+
+| Mốc | Món |
+| --- | --- |
+| 25% | Khung tàu |
+| 50% | Vỏ thân |
+| 75% | Động cơ |
+| 100% | Mũi tàu, rồi phim cất cánh 30 giây (tài liệu 23 mục 10) |
+
+2. **Chặng 2 đến 10:** mỗi chặng 9KShip lắp thêm một món, đúng khoa học thật (chuyên gia kiểm câu chữ như mọi nội dung khác):
+
+| Chặng | Món | Vì sao |
 | --- | --- | --- |
-| 2 Mặt Trăng | Bánh 9KCar to, mềm | Trọng lực chỉ bằng 1/6 Trái Đất, bụi mịn |
-| 3 Sao Hỏa | Chổi quét bụi cho tấm pin của 9KCar | Bụi đỏ phủ tấm pin |
-| 4 Sao Kim | Lớp vỏ chịu nóng màu trắng cho 9KShip | Khoảng 465 °C, mây axit dày; 9KCar không xuống |
+| 2 Mặt Trăng | Chân đáp lò xo | Trọng lực bằng 1/6 Trái Đất; đế rộng để không lún bụi |
+| 3 Sao Hỏa | Dù hãm | Không khí rất loãng; tàu đáp bung dù rồi bật động cơ |
+| 4 Sao Kim | Khiên nhiệt | Mặt đất khoảng 465 °C |
 | 5 Sao Thủy | Tấm che nắng | Gần Mặt Trời nhất |
-| 6 Sao Mộc | Ăng-ten lớn | Không có mặt đất để đáp, 9KShip chỉ bay quanh |
-| 7 Sao Thổ | Kính ngắm vành đai | Vành đai băng đá |
-| 8 Sao Thiên Vương | Đèn pha nghiêng | Hành tinh quay nghiêng gần 98° |
-| 9 Sao Hải Vương | Áo ấm cho Chíp | Gió mạnh nhất Hệ Mặt Trời, rất lạnh |
+| 6 Sao Mộc | Cánh pin Mặt Trời | Nắng chỉ khoảng 1/25 Trái Đất |
+| 7 Sao Thổ | Ăng-ten chảo | Tin nhắn về Trái Đất mất hơn một giờ |
+| 8 Sao Thiên Vương | Đèn pha | Trục nghiêng khoảng 98°; mỗi cực có hàng chục năm đêm |
+| 9 Sao Hải Vương | Chăn cách nhiệt vàng | Rất lạnh; tàu thật cũng quấn chăn nhiều lớp |
 | 10 Mặt Trời | Kính lọc sáng | Không bao giờ nhìn thẳng Mặt Trời |
 
-Các món này là **đồ trang trí**, nhận khi xong chặng, không mua được, không ngẫu nhiên, không khoá lại.
+Các món này là **đồ trang trí**, nhận khi xong chặng, không mua được, không ngẫu nhiên, không khoá lại. Bánh xe thuộc về 9KCar, không lắp lên tàu.
 
 3. **Tàu nhóm:** mỗi nhóm cũng có một 9KShip, khác nhau ở màu cờ nhóm và tên nhóm trên thân tàu. Chíp là hoa tiêu của mọi tàu, giống luật hiện nay.
 4. **Xe ủi tuyết** không nằm trên đường 10 chặng. Nó thuộc mùa đông trên Trái Đất (đồ trang trí theo mùa, luật 03) và game "Xe ủi tuyết".
@@ -211,7 +226,7 @@ Các chỗ còn lại, sửa ở bước 3 của kế hoạch nếu được duy
 | --- | --- | --- |
 | Tên gọi | Một Chíp duy nhất, đúng luật "một người dẫn chuyện" | Phải đặt tên mới cho robot và chia ai nói câu nào |
 | Câu chữ cũ "Chíp nói…", "Hỏi Chíp" | Giữ nguyên | Giữ nguyên, nhưng người cũ dễ hỏi "robot Chíp đâu?" |
-| Trẻ em | Dễ nhớ, một nhân vật (cộng nhà Chíp ở tài liệu 42) | Thêm một nhân vật nữa |
+| Trẻ em | Dễ nhớ, một nhân vật (cộng Họ nhà Cún ở tài liệu 42) | Thêm một nhân vật nữa |
 | Di sản robot | Mắt sao vàng, khăn xanh Chíp, sao trên ăng-ten 9KShip và 9KCar đều lấy từ robot, nên người cũ vẫn thấy quen | Giữ nguyên hình robot |
 | Công sức | Thay một component (`Mascot`) là đổi khắp nơi | Thay hình và viết thêm lời cho nhân vật thứ hai |
 
@@ -221,7 +236,7 @@ Các chỗ còn lại, sửa ở bước 3 của kế hoạch nếu được duy
 
 | Bước | Việc | SQL? |
 | --- | --- | --- |
-| 1 (PR này) | Tài liệu 41, 42 và bài nghiên cứu; bộ ảnh phác `docs/brand/chip-fox/` (Chíp, 3 phương tiện, 10 nhân vật nhà Chíp, sơ đồ gia phả); mã vẽ `tools/brand/chip-fox/`; bản thử thẻ trang chủ (ảnh và 2 câu mới × 12 ngôn ngữ) | Không |
+| 1 (PR này) | Tài liệu 41, 42 và bài nghiên cứu; bộ ảnh phác `docs/brand/chip-fox/` (Chíp, 3 phương tiện bản tạm, 10 nhân vật Họ nhà Cún, sơ đồ gia phả); mã vẽ `tools/brand/chip-fox/`; bản thử thẻ trang chủ (ảnh và 2 câu mới × 12 ngôn ngữ) | Không |
 | 2 | Chủ dự án duyệt: hình ChipFox, tên xe ủi tuyết, phương án A/B, gia phả | — |
 | 3 | Thay `src/components/chat/mascot.tsx` bằng ChipFox SVG nội tuyến có hoạt hình CSS (theo kết luận bài nghiên cứu; giữ API `mood`, `talking`, `mouthOpen`; giữ tĩnh khi người dùng chọn giảm chuyển động; dưới 30 kB). Mọi nơi dùng `Mascot`/`ChipAvatar` đổi theo. Sửa các câu "tàu" ở mục 6 cho 12 ngôn ngữ | Không |
 | 4 | Trang /journey: 9KCar ở chặng 1, phim cất cánh, món lắp thêm mỗi chặng (tính từ `JourneyStage.completedAt` đã có) | **Không cần.** Suy ra từ chặng và % đã lưu |
@@ -234,11 +249,11 @@ PR này **không có SQL**.
 
 ## 9. Chủ dự án cần quyết
 
-1. Hình ChipFox (bản phác 2) có ổn không, cần sửa gì?
-2. Hình 9KShip, 9KCar, xe ủi tuyết có ổn không?
+1. Hình ChipFox: chủ dự án đã khen nét vẽ ở bản phác 1 và giữ nguyên mặt (19/12/2026). Còn cần sửa gì không?
+2. (Hình phương tiện do phiên phương tiện trình duyệt.)
 3. Tên xe ủi tuyết: **9KPlow** (khuyến nghị), 9KSnow hay 9KDozer?
 4. Phương án **A** (đổi hẳn sang cáo, khuyến nghị) hay **B** (giữ robot)?
-5. Gia phả (tài liệu 42): xác nhận "cún" trong yêu cầu nghĩa là họ nhà cáo, và duyệt 10 nhân vật.
+5. Họ nhà Cún (tài liệu 42): duyệt 10 nhân vật và nơi hiện.
 6. Có thay Kon-Chan trong game Xe ủi tuyết bằng ChipFox không (việc sau)?
 
 ## Phụ lục: tệp

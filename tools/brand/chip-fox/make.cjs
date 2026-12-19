@@ -21,7 +21,7 @@ const C = {
     night: '#1E1B4B', // outline, eyes, nose
 };
 /** What changes between members of Chíp's family (docs/nghiep-vu/42): fur and scarf colour. */
-const F = { fur: C.orange, scarf: C.blue };
+const F = { fur: C.orange, scarf: C.blue, mask: C.cream, eye: 1 };
 const SW = 3.2; // outline width in a 200-unit box
 const ol = `stroke="${C.night}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
 
@@ -59,7 +59,7 @@ function eyes(mood) {
     }
     const up = mood === 'think';
     const big = mood === 'wow';
-    const rx = big ? 10.5 : 9, ry = big ? 13 : 11.5;
+    const rx = (big ? 10.5 : 9) * F.eye, ry = (big ? 13 : 11.5) * F.eye;
     return [L, R]
         .map((x) => {
             const gx = x + (up ? 3.2 : 2.4), gy = Y - (up ? 5.5 : 4);
@@ -84,7 +84,7 @@ function head(mood = 'smile') {
         ear(-1),
         ear(1),
         `<path d="${skull}" fill="${F.fur}"/>`,
-        `<path d="${mask}" fill="${C.cream}"/>`,
+        `<path d="${mask}" fill="${F.mask}"/>`,
         `<path d="${skull}" fill="none" ${ol}/>`,
         // cream brow spots: a little Game9K mark of their own, no other fox has them
         `<ellipse cx="80" cy="62" rx="6" ry="3.6" fill="${C.cream}" transform="rotate(-14 80 62)"/>`,
@@ -299,8 +299,8 @@ function accessory(kind, color) {
 }
 
 const FAMILY = [
-    { id: 'ong-soi', name: 'Ông Sồi', fur: '#FDBA74', scarf: '#16A34A', acc: 'glasses', accColor: C.night, gen: 1 },
-    { id: 'ba-may', name: 'Bà Mây', fur: '#FDBA74', scarf: '#0EA5E9', acc: 'beret', accColor: '#0EA5E9', gen: 1 },
+    { id: 'ong-soi', name: 'Ông Sồi', elder: true, fur: '#FDBA74', scarf: '#16A34A', acc: 'glasses', accColor: C.night, gen: 1 },
+    { id: 'ba-may', name: 'Bà Mây', elder: true, fur: '#FDBA74', scarf: '#0EA5E9', acc: 'beret', accColor: '#0EA5E9', gen: 1 },
     { id: 'bo-oc', name: 'Bố Ốc', fur: C.orange, scarf: '#D97706', acc: 'hardhat', accColor: C.gold, gen: 2 },
     { id: 'me-gio', name: 'Mẹ Gió', fur: C.orange, scarf: '#EF4444', acc: 'cap', accColor: '#EF4444', gen: 2 },
     { id: 'anh-khoai', name: 'Anh Khoai', fur: '#EA580C', scarf: '#92400E', acc: 'chef', accColor: '#fff', gen: 3 },
@@ -315,7 +315,12 @@ function member(m, mood = 'smile') {
     const keep = { ...F };
     F.fur = m.fur;
     F.scarf = m.scarf;
-    const out = `${scarf({ tail: false })}${head(mood)}${m.acc ? accessory(m.acc, m.accColor) : ''}`;
+    F.mask = m.elder ? '#FFFFFF' : C.cream;
+    F.eye = m.gen === 4 ? 1.18 : 1;
+    const tufts = m.elder
+        ? `<path d="M40 118L30 104L48 106L40 92L56 100Z" fill="#fff" ${ol}/><path d="M160 118L170 104L152 106L160 92L144 100Z" fill="#fff" ${ol}/>`
+        : '';
+    const out = `${scarf({ tail: false })}${head(mood)}${tufts}${m.acc ? accessory(m.acc, m.accColor) : ''}`;
     Object.assign(F, keep);
     return out;
 }
@@ -367,7 +372,7 @@ const files = {
     'chip-chang-1-trai-dat.svg': svgDoc(earthScene(), { box: '0 0 200 200', title: 'ChipFox lái 9KCar trên Trái Đất, 9KShip chờ ở bệ' }),
 };
 const familyFiles = Object.fromEntries(FAMILY.map((m) => [`gia-pha/${m.id}.svg`, svgDoc(member(m), { box: '28 -10 144 156', title: m.name })]));
-familyFiles['gia-pha/so-do.svg'] = svgDoc(familyTree(), { box: '0 0 1080 770', size: 1080, title: 'Gia phả nhà ChipFox' }).replace('height="1080"', 'height="770"');
+familyFiles['gia-pha/so-do.svg'] = svgDoc(familyTree(), { box: '0 0 1080 770', size: 1080, title: 'Họ nhà Cún: gia phả của ChipFox' }).replace('height="1080"', 'height="770"');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 const DOCS = path.join(ROOT, 'docs/brand/chip-fox');
