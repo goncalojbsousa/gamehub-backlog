@@ -26,7 +26,8 @@ const BUDGETS = {
     // frame's placeholder box that ends the play page's layout shift add 0.1–0.6.
     // +1 kB (2026-12-18, rà soát design): main was already over here after the SEO merge (/play/[id] 236.0, planet 187.7, /studio 233.3); per-page translation loaders add 0.1-0.4 kB.
     // 238 (18/12/2026): the game covers the screen by itself when a phone turns sideways (+0.2).
-    '/play/[id]/page': 238,
+    // 239 (19/12/2026): the footer's "Ủng hộ Game9K" link and seo.support.* strings in the Vietnamese catalogue every page carries (238.1).
+    '/play/[id]/page': 239,
     '/search/page': 230,
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
@@ -41,7 +42,8 @@ const BUDGETS = {
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
-    '/friends/[id]/page': 240,
+    // 241 (19/12/2026): main measured 240.4 after the parents' corner on family groups (798d4cc); the footer's "Ủng hộ Game9K" link and its seo.support.* strings add 0.1.
+    '/friends/[id]/page': 241,
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
     // 188 (18/12/2026): the browser-language note (P11) and the clearer lb.rules line in the Vietnamese catalogue every page carries (+0.3).
     // 189 (18/12/2026): the 16 own-game names (owngame.*.title) in the Vietnamese catalogue every page carries (+0.3).
@@ -72,6 +74,8 @@ const BUDGETS = {
     '/studio/page': 236,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
+    // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
+    '/support/page': 215,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { timingSafeEqual } from 'node:crypto';
+import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
+import { runNightlyLinkCheck, type LinkRunSummary } from '@/src/lib/link-health/server';
+import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -11,7 +14,8 @@ export const maxDuration = 60;
  * Vercel sends `Authorization: Bearer $CRON_SECRET`. Without CRON_SECRET set
  * the route refuses every call, so it is never open by accident. The work runs
  * in app_private.nightly: skill scores (B2), quality Q (A2/E3) and, on
- * Mondays, cleanup of idle guests.
+ * Mondays, cleanup of idle guests. Then the game link check (doc 33) uses
+ * the time left: a few hundred embeds a night, the whole catalogue in a week.
  */
 export async function GET(request: Request) {
     const secret = process.env.CRON_SECRET;
@@ -20,17 +24,33 @@ export async function GET(request: Request) {
     }
 
     const started = Date.now();
+    let result: Record<string, unknown> | null = null;
     try {
         const rows = await prisma.$queryRaw<{ result: string }[]>`
             SELECT app_private.nightly(now())::text AS result`;
-        const result = JSON.parse(rows[0].result) as Record<string, unknown>;
+        result = JSON.parse(rows[0].result) as Record<string, unknown>;
         console.info('[cron/nightly]', { ...result, ms: Date.now() - started });
-        return NextResponse.json({ ok: true, ...result, ms: Date.now() - started });
     } catch (error) {
         console.error('[cron/nightly] failed', error);
-        return NextResponse.json({ ok: false, error: 'nightly_failed' }, { status: 500 });
     }
+
+    // The link check never blocks the scores above, and their failure does not stop it.
+    let links: LinkRunSummary | { error: string } | null = null;
+    try {
+        links = await runNightlyLinkCheck(started + (maxDuration - LINK_MARGIN_S) * 1000);
+        if ('demoted' in links && ((links.demoted ?? 0) > 0 || (links.restored ?? 0) > 0)) revalidateTag(CURATION_TAG);
+        console.info('[cron/nightly] links', links);
+    } catch (error) {
+        console.error('[cron/nightly] link check failed', error);
+        links = { error: 'link_check_failed' };
+    }
+
+    if (!result) return NextResponse.json({ ok: false, error: 'nightly_failed', links }, { status: 500 });
+    return NextResponse.json({ ok: true, ...result, links, ms: Date.now() - started });
 }
+
+/** Seconds kept free at the end for recording the results and answering. */
+const LINK_MARGIN_S = 8;
 
 function authorized(given: string | null, expected: string): boolean {
     if (!given) return false;

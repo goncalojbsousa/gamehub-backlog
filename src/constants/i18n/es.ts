@@ -5710,6 +5710,12 @@ const es: Catalogue = {
         "Nuevo",
     "owngame.g9k-co-vua-3d.title":
         "Ajedrez 3D",
+    "footer.support":
+        "Apoya a Game9K",
+    "seo.support.title":
+        "Apoya a Game9K: cuentas claras, jugar siempre gratis",
+    "seo.support.description":
+        "Jugar en Game9K es siempre gratis. Apoyar no desbloquea juegos ni compra victorias. Mira en qué se usaría el dinero y cómo ayudar hoy gratis.",
 };
 
 export default es;

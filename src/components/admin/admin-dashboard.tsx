@@ -12,6 +12,8 @@ import { GrowthStats } from './growth-stats';
 import { CurationPanel } from './curation-panel';
 import { StudioPanel } from './studio-panel';
 import { FeedbackPanel } from './feedback-panel';
+import { LinkHealthPanel } from './link-health-panel';
+import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/feedback/copy';
 import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare } from 'react-icons/fi';
 import Link from 'next/link';
@@ -20,7 +22,7 @@ import Link from 'next/link';
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'curation' | 'studio' | 'feedback' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'studio' | 'links' | 'feedback' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -33,6 +35,7 @@ type TabType = 'curation' | 'studio' | 'feedback' | 'users' | 'reviews' | 'repor
 export const AdminDashboard: React.FC = () => {
   const { t } = useLanguage();
   const feedbackCopy = useFeedbackCopy();
+  const linkCopy = useLinkHealthCopy();
 
   // State management for active tab and loading state
   const [activeTab, setActiveTab] = useState<TabType>('curation');
@@ -49,6 +52,8 @@ export const AdminDashboard: React.FC = () => {
     { id: 'curation', name: t('adm.tabCuration'), icon: <FiCheckSquare /> },
     // E1: studio invites and the QA queue for games studios send.
     { id: 'studio', name: t('adm.tabStudio'), icon: <FiPackage /> },
+    // Doc 33: games the nightly link check took off the shelves.
+    { id: 'links', name: linkCopy.tab, icon: <LinkIcon /> },
     { id: 'feedback', name: feedbackCopy.adm_tab, icon: <FiMessageSquare /> },
     { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
@@ -106,6 +111,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Tab content container */}
       <div className="bg-color_sec rounded-xl border border-border_detail">
         {/* Conditional rendering of tab content based on active tab */}
+        {activeTab === 'links' && <LinkHealthPanel />}
         {activeTab === 'feedback' && <FeedbackPanel />}
         {activeTab === 'users' && <UserManagement />}
         {activeTab === 'reviews' && <ReviewManagement />}
@@ -119,4 +125,14 @@ export const AdminDashboard: React.FC = () => {
       </div>
     </div>
   );
-}; 
+};
+
+/** Inline so the shared react-icons chunk of other pages does not grow (npm run perf:budget). */
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
+  );
+}

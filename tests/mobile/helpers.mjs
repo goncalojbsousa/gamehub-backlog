@@ -37,6 +37,7 @@ export const PAGES = [
     '/universe',
     '/studio',
     '/launchpad',
+    '/support',
     '/roadmap',
     '/about',
     '/parents',

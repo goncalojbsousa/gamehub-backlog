@@ -5710,6 +5710,12 @@ const hi: Catalogue = {
         "नया",
     "owngame.g9k-co-vua-3d.title":
         "3D शतरंज",
+    "footer.support":
+        "Game9K का साथ दें",
+    "seo.support.title":
+        "Game9K का साथ दें: पूरी पारदर्शिता, खेलना हमेशा मुफ़्त",
+    "seo.support.description":
+        "Game9K पर खेलना हमेशा मुफ़्त है। साथ देने से कोई गेम नहीं खुलता और जीत नहीं खरीदी जाती। देखें पैसा कहाँ लगेगा और आज मुफ़्त में कैसे मदद करें।",
 };
 
 export default hi;

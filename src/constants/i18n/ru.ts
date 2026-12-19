@@ -5710,6 +5710,12 @@ const ru: Catalogue = {
         "Новое",
     "owngame.g9k-co-vua-3d.title":
         "Шахматы 3D",
+    "footer.support":
+        "Поддержать Game9K",
+    "seo.support.title":
+        "Поддержать Game9K: всё открыто, играть всегда бесплатно",
+    "seo.support.description":
+        "Играть на Game9K всегда бесплатно. Поддержка ничего не открывает и не даёт купить победу. Узнайте, куда пойдут деньги и как помочь уже сегодня бесплатно.",
 };
 
 export default ru;

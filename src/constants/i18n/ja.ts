@@ -5710,6 +5710,12 @@ const ja: Catalogue = {
         "新着",
     "owngame.g9k-co-vua-3d.title":
         "3Dチェス",
+    "footer.support":
+        "Game9K を応援",
+    "seo.support.title":
+        "Game9K を応援：すべて公開、遊ぶのはずっと無料",
+    "seo.support.description":
+        "Game9K で遊ぶのはずっと無料。応援しても遊べる範囲は変わらず、お金で勝つこともできません。お金の使い道と、今日から無料でできる応援を紹介します。",
 };
 
 export default ja;

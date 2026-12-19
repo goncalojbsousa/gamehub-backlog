@@ -1,0 +1,53 @@
+import type { SupportCopy } from '../copy';
+
+const pt: SupportCopy = {
+    title: 'Apoie o Game9K',
+    lead: 'O Game9K vive graças aos jogadores. Esta página explica o que é apoiar, onde o dinheiro seria usado e como ajudar hoje sem gastar nada.',
+    promiseTitle: 'Três coisas que não mudam',
+    promises: [
+        ['Jogar é sempre grátis', 'Todos os jogos do Game9K são grátis, hoje e no futuro.'],
+        ['Não se paga para ganhar', 'Apoiar não desbloqueia jogos, não dá pontos extras nem sobe você no ranking.'],
+        ['Todos são iguais', 'Sem apoiar, você joga tudo, com amigos e família, como todo mundo.'],
+    ],
+    noMoney: 'O Game9K ainda não aceita dinheiro. Esta página não tem botão de pagamento e nunca pede dados de cartão. Só aceitaremos apoio quando trabalharmos com um provedor de pagamento autorizado.',
+    waysTitle: 'Ajude hoje, de graça',
+    waysLead: 'Esses pequenos gestos ajudam o Game9K mais do que você imagina.',
+    ways: {
+        share: ['Compartilhe o Game9K', 'Mande o link para um amigo ou para o grupo da turma ou do trabalho.', 'Compartilhar'],
+        together: ['Jogue com amigos e família', 'Crie um grupo, envie o código de convite e joguem e subam de nível juntos.', 'Abrir grupos'],
+        feedback: ['Envie sua opinião', 'Algo difícil de usar, um jogo quebrado, algo que você quer: lemos tudo.', 'Escrever opinião'],
+        rate: ['Avalie os jogos que você joga', 'Cada avaliação ajuda o próximo jogador a achar um bom jogo mais rápido.', 'Ver jogos'],
+        studio: ['Apresente um estúdio vietnamita', 'Conhece uma equipe que faz jogos? Convide-a a enviar o jogo ao Game9K para conhecer os primeiros jogadores.', 'Portal de estúdios'],
+    },
+    shareText: 'Game9K: jogos grátis, um toque para jogar.',
+    copied: 'Link copiado. Cole para seus amigos.',
+    costsTitle: 'Onde o dinheiro seria usado',
+    costsLead: 'Estes são os custos reais de um portal de jogos. Não inventamos números: a parte de cada custo estará no primeiro relatório.',
+    costHead: ['Custo', 'Para que serve', 'Parte'],
+    costs: {
+        hosting: ['Servidores e hospedagem', 'Manter o site e as salas de jogo dia e noite.'],
+        database: ['Banco de dados', 'Guardar com segurança seu progresso, grupos e pontuações.'],
+        domain: ['Domínio', 'Manter o endereço game9k.com para todos.'],
+        bandwidth: ['Largura de banda', 'Carregar jogos e imagens rápido, mesmo no 4G.'],
+        relay: ['Retransmissão para jogar junto', 'Servidores de retransmissão que deixam dois jogadores jogar juntos quando as redes não se conectam direto.'],
+        review: ['Revisão de jogos', 'O tempo de testar cada jogo e conferir conteúdo seguro e licença antes de publicar.'],
+        studios: ['Apoio a estúdios vietnamitas', 'Ajudar estúdios pequenos a conhecer os primeiros jogadores e fazer a próxima versão.'],
+    },
+    tbd: 'A publicar',
+    reportTitle: 'Relatório de transparência',
+    reportLead: 'Quando aceitarmos apoio, o Game9K publicará aqui um relatório a cada trimestre, com:',
+    reportItems: ['O total recebido no trimestre', 'O dinheiro gasto em cada custo da tabela', 'A parte destinada a estúdios vietnamitas', 'O que sobrou, levado ao próximo trimestre'],
+    reportEmpty: 'Ainda não há relatório, porque o Game9K não aceita dinheiro. Os relatórios serão publicados a cada trimestre, a partir do primeiro trimestre com apoio.',
+    plusTitle: 'Sobre o Game9K Plus',
+    plusLead: 'O Game9K Plus só abrirá quando trabalharmos com um provedor de pagamento autorizado. Não há data, e não prometemos nada antes.',
+    plusSells: 'O Plus só vende extras, ou coisas que custam dinheiro de verdade',
+    plusItems: ['Salas maiores', 'Torneios', 'Um servidor de retransmissão estável para jogar junto', 'Replays', 'Decorações'],
+    plusNeverTitle: 'O Plus nunca vai',
+    plusNever: ['Bloquear jogar junto', 'Vender vantagem para ganhar', 'Vender tokens, NFTs ou sorteios'],
+    askTitle: 'Ficou alguma dúvida?',
+    askText: 'Sobre dinheiro e como o Game9K o gasta, escreva para nós.',
+    askMail: 'Enviar e-mail',
+    askFeedback: 'Enviar opinião',
+};
+
+export default pt;
