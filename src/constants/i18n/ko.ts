@@ -5808,6 +5808,12 @@ const ko: Catalogue = {
         "큰 Chip",
     "chip.growth.navigator":
         "항해사 Chip",
+    "snowShow.cta":
+        "이 게임 해 봐!",
+    "snowShow.skip":
+        "건너뛰기",
+    "snowShow.label":
+        "Chip이 눈을 치우고 게임을 추천해요",
 };
 
 export default ko;

@@ -5808,6 +5808,12 @@ const ar: Catalogue = {
         "Chip الكبير",
     "chip.growth.navigator":
         "Chip الملّاح",
+    "snowShow.cta":
+        "العب هذه اللعبة!",
+    "snowShow.skip":
+        "تخطٍّ",
+    "snowShow.label":
+        "Chip يزيل الثلج ويقترح ألعابًا",
 };
 
 export default ar;

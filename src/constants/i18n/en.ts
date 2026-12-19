@@ -5808,6 +5808,12 @@ const en: Catalogue = {
         "Big Chip",
     "chip.growth.navigator":
         "Navigator Chip",
+    "snowShow.cta":
+        "Play this game!",
+    "snowShow.skip":
+        "Skip",
+    "snowShow.label":
+        "Chip plows the snow and suggests games",
 };
 
 export default en;

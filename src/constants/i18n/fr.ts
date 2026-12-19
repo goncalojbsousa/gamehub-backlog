@@ -5808,6 +5808,12 @@ const fr: Catalogue = {
         "Grand Chip",
     "chip.growth.navigator":
         "Chip navigateur",
+    "snowShow.cta":
+        "Joue à ce jeu !",
+    "snowShow.skip":
+        "Passer",
+    "snowShow.label":
+        "Chip déneige et propose des jeux",
 };
 
 export default fr;

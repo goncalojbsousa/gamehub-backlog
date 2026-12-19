@@ -5810,6 +5810,12 @@ const vi = {
         "Chip lớn",
     "chip.growth.navigator":
         "Chip hoa tiêu",
+    "snowShow.cta":
+        "Chơi game này nha!",
+    "snowShow.skip":
+        "Bỏ qua",
+    "snowShow.label":
+        "Chip ủi tuyết và gợi ý game",
 };
 
 export type TranslationKey = keyof typeof vi;

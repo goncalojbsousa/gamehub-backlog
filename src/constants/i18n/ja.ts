@@ -5808,6 +5808,12 @@ const ja: Catalogue = {
         "おとなChip",
     "chip.growth.navigator":
         "航海士Chip",
+    "snowShow.cta":
+        "このゲームで遊ぼう！",
+    "snowShow.skip":
+        "スキップ",
+    "snowShow.label":
+        "Chip が雪をどけてゲームをおすすめ",
 };
 
 export default ja;

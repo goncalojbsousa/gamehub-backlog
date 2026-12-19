@@ -5808,6 +5808,12 @@ const zh: Catalogue = {
         "大 Chip",
     "chip.growth.navigator":
         "领航员 Chip",
+    "snowShow.cta":
+        "来玩这个游戏吧！",
+    "snowShow.skip":
+        "跳过",
+    "snowShow.label":
+        "Chip 推雪并推荐游戏",
 };
 
 export default zh;
