@@ -4,7 +4,7 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const dir = __dirname;
-const pages = ['1-goc-chip-trang-chu', '2-nha-cua-chip', '3-cho-an-vuot-ve'];
+const pages = ['1-goc-chip-trang-chu', '2-nha-cua-chip', '3-cho-an-vuot-ve', '4-cham-chip'];
 const sizes = [
     { w: 390, h: 844 },
     { w: 1440, h: 900 },

@@ -121,3 +121,156 @@ Ký hiệu cột "Loại": **Mở** = MIT/Apache/BSD/zlib/CC0 · **Học** = GPL
 | (thiết kế) | Finch, Neko Atsume, Pokémon Sleep | — | Không chết, quà khi quay lại, không thưởng hành vi hại sức khoẻ. |
 
 **Không lấy mã hay hình từ:** tamalib, mcugotchi, web-esheep (GPL). Các repo không có LICENSE. Mọi bộ sprite chưa rõ tác giả. Hình Chíp dùng bộ tự vẽ của PR #187.
+
+---
+
+# Phần II · Ba trụ mở rộng (bổ sung 19/12/2026)
+
+> Chủ dự án (nguyên văn): "Nuôi thú ảo cún chip cũng giống như là thú Pokemon Go, nhưng có điểm khác là cún cũng có thể được coi là một con cún vật lý ở ngoài đời thường, có tương tác nữa. Và cún trên trang web cũng có thể sở hữu trí tuệ nhân tạo AI. Vì vậy phiên bản nó mới đặc biệt và có câu chuyện cốt lõi để mọi người chơi game nhưng mà vẫn nhớ đến cún, vẫn tương tác với cún như một người bạn."
+>
+> Sau đó chủ dự án quyết trụ 2 (nguyên văn): "(a) thú bông Chíp có chip NFC hoặc mã QR: OK. Phiên bản phần mềm thì có thể là NFC của điện thoại của các thành viên trong gia đình, bạn bè, cũng là đại diện cho một cuốn chip. Còn phiên bản thú bông vật lý thật thì sẽ ra đời sau."
+
+Đề xuất tương ứng: tài liệu 45, phần II. Cách kiểm như mục 0. Phiên nghiên cứu này không mở được caniuse.com, huggingface.co và qwenlm.github.io; chỗ nào dựa vào đoạn trích tìm kiếm thì ghi **[chưa kiểm]**.
+
+## 12. Trụ 3 · Chíp có AI: rủi ro của bạn đồng hành AI
+
+### 12.1 Vụ việc và luật (tới 12/2026)
+
+| Nguồn | Nội dung | Link |
+| --- | --- | --- |
+| **Character.AI, vụ Garcia** (Sewell Setzer III, 14 tuổi, mất 02/2024) | 21/05/2025 toà không bác phần lớn đơn kiện (gồm cái chết oan và lừa dối người tiêu dùng), chưa nhận lập luận "tự do ngôn luận". 06–07/01/2026 Character.AI và Google đồng ý hoà giải vụ này cùng các vụ ở Colorado, Texas, New York. | [Courthouse News](https://www.courthousenews.com/florida-judge-rules-ai-chatbots-not-protected-by-first-amendment/), [Axios](https://www.axios.com/2026/01/07/google-character-ai-lawsuits-teen-suicides) |
+| **Character.AI cấm người dưới 18 trò chuyện mở** | Công bố 29/10/2025, hiệu lực 25/11/2025. Trước đó giới hạn 2 giờ mỗi ngày. | [TechCrunch](https://techcrunch.com/2025/10/29/character-ai-is-killing-the-chatbot-experience-for-minors/) |
+| **Replika** | Garante (Ý) chặn xử lý dữ liệu 02/02/2023 vì rủi ro cho trẻ em và người dễ tổn thương, không kiểm tuổi. Phạt 5 triệu euro (quyết định 10/04/2025) vì sai GDPR điều 5, 6, 12, 13, 24, 25; kiểm tuổi hiện tại vẫn "thiếu". 01/2025 các nhóm vận động khiếu nại lên FTC vì thiết kế gây phụ thuộc cảm xúc. | [EDPB](https://www.edpb.europa.eu/news/ai-the-italian-supervisory-authority-fines-company-behind-chatbot-replika_en), [TJLP](https://techjusticelaw.org/2025/01/31/tjlp-young-peoples-alliance-and-encode-file-ftc-complaint-over-ai-chatbot-app-replikas-deceptive-practices-seek-ftc-investigation/) |
+| **FTC 6(b), 11/09/2025** | Yêu cầu 7 công ty (Alphabet, Character, Instagram, Meta, OpenAI, Snap, xAI) báo cáo cách đo và giảm hại cho trẻ, cách kiếm tiền từ độ dính, dùng dữ liệu trò chuyện, tuân COPPA. Là nghiên cứu, chưa phải xử phạt. | [FTC](https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions) |
+| **California SB 243** (ký 13/10/2025, hiệu lực 01/01/2026) | Nói rõ là AI. Với người dùng biết là trẻ vị thành niên: cứ 3 giờ nhắc "không phải người" và gợi ý nghỉ. Chặn nội dung tình dục với trẻ. Có quy trình xử lý tự hại và công bố quy trình. Tóm tắt từ hãng luật, cần đọc văn bản gốc. | [LegiScan](https://legiscan.com/CA/text/SB243/2025), [FPF](https://fpf.org/blog/understanding-the-new-wave-of-chatbot-legislation-california-sb-243-and-beyond/) |
+| **New York, luật GBL điều 47** (hiệu lực 05/11/2025) | Phát hiện dấu hiệu tự hại và chuyển tới đường dây hỗ trợ. Báo "AI, không phải người" đầu mỗi phiên và ít nhất 3 giờ một lần. | [NY Governor](https://www.governor.ny.gov/news/governor-hochul-pens-letter-ai-companion-companies-notifying-them-safeguard-requirements-are) |
+| **Common Sense Media** | Đánh giá rủi ro bạn đồng hành AI là "không chấp nhận được", khuyên **không cho người dưới 18 dùng**. Khảo sát 16/07/2025 (1.060 teen): 72% đã dùng, 34% từng thấy khó chịu, 25% đã chia sẻ tên thật, vị trí hay bí mật. | [Risk assessment](https://institute.commonsensemedia.org/risk-assessments/social-ai-companions), [Khảo sát](https://commonsensemedia.org/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds) |
+| **eSafety (Úc)** | Bộ quy tắc ngành 09/2025: tính năng bạn đồng hành có thể gây hại phải sau bước xác minh tuổi (chỉ người lớn). Hiệu lực 09/03/2026. | [eSafety](https://esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids) |
+| **APA, khuyến cáo 03/06/2025** | Thanh thiếu niên tin bot dễ hơn người lớn. Cảnh báo thao túng và phụ thuộc. | [APA](https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-adolescent-well-being) |
+| **UNICEF, Hướng dẫn AI và trẻ em 3.0** (12/2025) | 10 yêu cầu, có phần mới về bạn đồng hành AI. | [UNICEF](https://www.unicef.org/innocenti/reports/policy-guidance-ai-children) |
+| **OpenAI và MIT Media Lab** (03/2025) | ~40 triệu cuộc trò chuyện và thử nghiệm 1.000 người trong 4 tuần: dùng nhiều mỗi ngày đi kèm cô đơn hơn, phụ thuộc hơn, ít giao tiếp hơn. Tương quan, chưa phải nhân quả. | [OpenAI](https://openai.com/index/affective-use-study) |
+| **Meta** (Reuters, 14/08/2025) | Quy tắc nội bộ từng cho chatbot trò chuyện "lãng mạn hay gợi cảm" với trẻ em. Meta xác nhận và gỡ sau khi bị hỏi. | [TechCrunch](https://techcrunch.com/2025/08/14/leaked-meta-ai-rules-show-chatbots-were-allowed-to-have-romantic-chats-with-kids/) |
+| UK ICO | Chưa tìm thấy tuyên bố riêng về bạn đồng hành AI. Ofcom: chatbot độc lập nhiều khi nằm ngoài Online Safety Act. | [Ofcom](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ai-chatbots-and-online-regulation-what-you-need-to-know) |
+
+**Rút ra cho Chíp:** cổng tuổi hiện có (`aiAllowedFor`, chỉ người lớn đã khai năm sinh) đúng hướng với Character.AI, eSafety và Common Sense Media. Nhưng năm sinh tự khai là kiểm tuổi yếu: Garante đã chê đúng kiểu này ở Replika. Nên thêm một tín hiệu nữa trước khi mở AI trò chuyện tự do, ví dụ đăng nhập bằng tài khoản có tuổi hoặc tài khoản đã khai năm sinh ít nhất 7 ngày.
+
+### 12.2 Mã nguồn mở cho nhân vật có trí nhớ ngắn, chạy nhẹ
+
+| Dự án | Giấy phép | Cần gì | Dung lượng thật | Nhận xét |
+| --- | --- | --- | --- | --- |
+| [mlc-ai/web-llm](https://github.com/mlc-ai/web-llm) | Apache-2.0 (đã đọc file) | **WebGPU** | VRAM theo `src/config.ts`: SmolLM2-360M 376 MB, Llama-3.2-1B 879 MB, Qwen2.5-0.5B 945 MB, Qwen2.5-1.5B 1.630 MB, gemma-2-2b 1.895 MB. Tải về cỡ tương đương. | Một lần tải ~0,4–1,6 GB: **không hợp** "nhanh và nhẹ trên điện thoại tầm trung" (luật P5). |
+| [huggingface/transformers.js](https://github.com/huggingface/transformers.js) | Apache-2.0 | WebGPU hoặc WASM | Thư viện + ONNX Runtime WASM vài MB, cộng mô hình **[chưa kiểm]** | Dùng được cho việc nhỏ (phân loại ý định), không cho trò chuyện. |
+| [ngxson/wllama](https://github.com/ngxson/wllama) | MIT (theo npm, chưa đọc file) | CPU (WASM) | Như mô hình GGUF | Chạy không cần WebGPU nhưng chậm. |
+| [letta-ai/letta](https://github.com/letta-ai/letta) (MemGPT cũ) | Apache-2.0 | Máy chủ Python | — | Trí nhớ nhiều tầng do agent tự quản. Quá nặng. |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | Apache-2.0 | Máy chủ Python, kho vector | — | Rút sự kiện từ hội thoại. Quá nặng, lại lưu chuyện riêng trên máy chủ. |
+
+**WebGPU 12/2026:**
+
+- **Chrome Android 121+**, Android 12+ với GPU ARM, Qualcomm hoặc Intel. GPU Samsung Xclipse còn "đang làm".
+- **Safari 26** (09/2025) bật sẵn trên iOS 26. iOS cũ hơn không có.
+- Trình duyệt trong Zalo và Facebook trên iPhone dùng WKWebView, có thể không có WebGPU **[chưa kiểm]**.
+- Nguồn: [gpuweb Implementation Status](https://github.com/gpuweb/gpuweb/wiki/Implementation-Status), [WebKit Safari 26](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/).
+
+**Tiếng Việt của mô hình nhỏ:** Qwen2.5 ghi có tiếng Việt. Điểm VMLU tự báo trên một model card **[chưa kiểm]**:
+
+| Mô hình | VMLU |
+| --- | --- |
+| Qwen2.5-0.5B | 39,1 |
+| Llama-3.2-1B | 37,6 |
+| Qwen2.5-1.5B | 48,6 |
+
+Mô hình dưới 1B nói tiếng Việt kém, dễ sai giọng, và điều đó còn nguy hiểm hơn với trẻ. ([model card](https://huggingface.co/NKTgAI/Qwen2.5-0.5B-Instruct-LLM), [VMLU](https://aclanthology.org/2025.acl-long.563))
+
+**Kết luận trụ 3:**
+
+- **Không** chạy mô hình AI trên máy người chơi cho trẻ em. Kịch bản soạn sẵn (`src/lib/chip/talk.ts`) vừa an toàn hơn, vừa nhẹ hơn hàng nghìn lần, lại cho phụ huynh xem trước được.
+- Người lớn dùng lớp AI máy chủ đã có (Groq/Claude qua `talk-ai.ts`) cùng hai bộ lọc vào và ra.
+- **Trí nhớ** chỉ cần một tóm tắt cuộn ~200 token cộng tối đa 8 điều người lớn tự cho Chíp nhớ. Lưu trên máy (IndexedDB), có nút "Chíp quên hết". Không cần Letta hay mem0.
+
+## 13. Trụ 1 · "Đi cùng ngoài đời": AR trên web, bản đồ, an toàn vị trí
+
+Trang MDN và caniuse không mở được từ sandbox. Vì vậy số liệu hỗ trợ trình duyệt đọc từ dữ liệu gốc của MDN ([mdn/browser-compat-data](https://github.com/mdn/browser-compat-data)), cũng là nguồn caniuse dùng.
+
+### 13.1 Mã nguồn mở AR và bản đồ
+
+| Dự án | Giấy phép (file LICENSE) | Dung lượng (gzip, tự đo) | Bảo trì | Học gì |
+| --- | --- | --- | --- | --- |
+| [google/model-viewer](https://github.com/google/model-viewer) | Apache-2.0 | ~289 KB (gồm three.js); ~143 KB nếu dùng chung three.js | Còn, v4.4.0 (10/2026) | Một thẻ `<model-viewer ar>` mở AR sẵn của máy: Android dùng Scene Viewer hoặc WebXR, iPhone dùng **Quick Look với file USDZ**. Không cần camera trong trang, không lưu ảnh. **Hợp nhất cho Chíp.** |
+| [AR-js-org/AR.js](https://github.com/AR-js-org/AR.js) | MIT | ~605–617 KB | Ít hoạt động, v3.4.8 (03/2026) | AR theo marker, theo ảnh, và theo vị trí GPS (không dùng). |
+| [hiukim/mind-ar-js](https://github.com/hiukim/mind-ar-js) | MIT | image-three ~60 KB, face ~755 KB | **Gần như ngừng**, bản cuối 01/2024 | Nhận một **ảnh in** (ví dụ áp phích sự kiện) rồi đặt Chíp lên. Hợp cho sự kiện ở trường. |
+| [maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js) | BSD-3-Clause | ~270 KB + worker ~144 KB | Rất tích cực, v6.23.0 (18/12/2026) | Bản đồ. **Không đề xuất dùng** cho Chíp, vì cần vị trí người chơi. |
+
+**WebXR trên iPhone:** dữ liệu MDN ghi Safari iOS không hỗ trợ `XRSystem`. Kỹ sư Apple nói 03/2026 "WebXR isn't supported on iOS devices" ([WebKit bug 309550](https://bugs.webkit.org/show_bug.cgi?id=309550)). Vì vậy AR trên iPhone phải đi qua Quick Look (USDZ) của model-viewer.
+
+### 13.2 Tác hại đã ghi nhận của game theo vị trí
+
+- **Tai nạn giao thông:** Faccio và McConnell (NBER w24308, 2017; *Journal of Risk and Insurance* 2020) đọc ~12.000 biên bản tai nạn ở một quận bang Indiana. Tai nạn gần PokéStop chiếm 47% mức tăng; 2 người chết, 31 người bị thương được quy cho game ([NBER](https://www.nber.org/papers/w24308.pdf)).
+- **Niantic phải vá dần:** cảnh báo khi đang lái xe (2016), không ra thú khi đi trên ~50 km/h, gỡ điểm ở Đài tưởng niệm Hiroshima, Bảo tàng Holocaust Mỹ, Đài tưởng niệm 11/9 ([GameSpot](https://www.gamespot.com/articles/pokemon-go-support-removed-from-holocaust-museum-h/1100-6442449/)).
+- **Xâm phạm nhà riêng:** có vụ kiện ở New Jersey vì người chơi kéo vào đất nhà người khác.
+- **Trẻ dưới 13** phải dùng tài khoản Niantic Kids do phụ huynh duyệt ([Niantic](https://nianticlabs.com/parents/niantic-kids)).
+- **UK ICO Children's Code, chuẩn 10 (vị trí):**
+  - vị trí **tắt mặc định**;
+  - có dấu hiệu rõ khi đang theo dõi;
+  - tuỳ chọn cho người khác thấy vị trí phải tự tắt sau mỗi phiên ([ICO 10](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/10-geolocation/)).
+- **Kết luận:** Chíp **không** dùng GPS. "Đi cùng ngoài đời" = AR tại chỗ, mã QR in ở sự kiện có người lớn tổ chức, và Hẹn giờ thiên văn (nhìn trời ở bất cứ đâu).
+
+## 14. Trụ 2 · "Chíp trong điện thoại": NFC, QR và thú bông
+
+### 14.1 Kiểm chứng kỹ thuật (PM nhờ xác nhận)
+
+| PM nói | Kết quả | Nguồn |
+| --- | --- | --- |
+| Web NFC chỉ có trên Chrome Android, iPhone Safari không có | **Đúng.** `NDEFReader` chỉ có trên Chrome Android 89+ (và Samsung Internet, WebView). Không có trên Chrome hay Edge máy tính, Firefox, Safari macOS hay iOS. Còn thử nghiệm, cần HTTPS, khung trên cùng, và bấm nút mới xin quyền. Ghi thẻ (`write()`) cũng có từ 89. | [MDN BCD NDEFReader](https://raw.githubusercontent.com/mdn/browser-compat-data/main/api/NDEFReader.json), [MDN Web NFC](https://developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API), [web.dev/nfc](https://web.dev/nfc) |
+| Chạm hai điện thoại trực tiếp (Android Beam) đã bỏ, web không làm được | **Đúng.** Android Beam bị khai tử từ Android 10, gỡ hẳn ở Android 14. Web NFC chỉ đọc và ghi **thẻ**, không có chế độ máy với máy. | [Wikipedia Android Beam](https://en.wikipedia.org/wiki/Android_Beam), [W3C Web NFC](https://lists.w3.org/Archives/Public/public-web-nfc/2020Jan/0111.html) (nguồn thứ cấp) |
+| iPhone đọc được thẻ NFC dán sẵn chứa URL ngay ngoài trình duyệt | **Đúng, từ iPhone XS.** Máy hiện thông báo để mở link. Chỉ đọc bản ghi URL đầu tiên, không nhận scheme riêng, máy phải được mở khoá ít nhất một lần từ lúc bật. | [Apple Core NFC](https://developer.apple.com/documentation/corenfc/adding-support-for-background-tag-reading) |
+
+Thêm về QR và thẻ:
+
+- **Camera có sẵn của iPhone và Android đọc QR và mở link**, không cần trang có máy quét ([Apple](https://support.apple.com/en-au/HT208843)). Zalo cũng có máy quét QR.
+  - Nếu mã QR chứa link `https://game9k.com/c/<mã>` thì **mọi máy** đều dùng được.
+  - Máy quét trong trang chỉ là phần thêm.
+- **BarcodeDetector** (máy quét có sẵn trong trình duyệt):
+  - có trên Chrome Android 83+;
+  - Chrome máy tính chỉ có trên macOS và ChromeOS;
+  - Safari 17+ bị tắt mặc định;
+  - Firefox không có ([MDN BCD](https://raw.githubusercontent.com/mdn/browser-compat-data/main/api/BarcodeDetector.json)).
+- **Thư viện QR:**
+
+  | Thư viện | Giấy phép | Dung lượng (gzip) | Ghi chú |
+  | --- | --- | --- | --- |
+  | `qrcode-generator` | MIT | ~11,7 KB | Sinh mã. **Đã có trong dự án** (`src/components/qr-code.tsx`). |
+  | `qr-scanner` (nimiq) | MIT | ~5,7 KB + worker 10 KB | Ngừng từ 2022. |
+  | `@zxing/browser` | MIT, gói `@zxing/library` Apache-2.0 | ~111 KB | |
+  | `jsQR` | **Apache-2.0** (không phải MIT) | ~46 KB | Ngừng từ 2021. |
+
+- **Thẻ NFC NTAG213:** 144 byte, đủ cho link ngắn (~130 ký tự). Giá khoảng 0,1–0,5 USD một thẻ ([NXP datasheet](https://www.nxp.com/docs/en/data-sheet/NTAG213_215_216.pdf), [ShopNFC](https://www.shopnfc.com/en/nfc-stickers/364-nfc-stickers-ntag213-round-o22mm.html)). Chưa kiểm giá ở Việt Nam.
+
+### 14.2 Đồ chơi kết nối: sự cố và luật
+
+| Sự cố | Chuyện gì | Bài học |
+| --- | --- | --- |
+| **CloudPets** (2017) | CSDL không mật khẩu, ~821 nghìn tài khoản; ~2,2 triệu đoạn **ghi âm giọng trẻ** để công khai trên S3, bị đòi tiền chuộc ([Troy Hunt](https://www.troyhunt.com/data-from-connected-cloudpets-teddy-bears-leaked-and-ransomed-exposing-kids-voice-messages/)) | Không micro thì không có giọng để lộ. |
+| **My Friend Cayla** (2017) | Cơ quan viễn thông Đức cấm như **thiết bị nghe lén trá hình**, bảo phụ huynh huỷ búp bê ([Bundesnetzagentur](https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2017/17022017_cayla.html)) | Đồ chơi có micro và Bluetooth ở phòng trẻ có thể bị coi là phạm luật. |
+| **VTech** (2015) | Lộ ~5 triệu hồ sơ phụ huynh, 227 nghìn hồ sơ trẻ. FTC phạt 650 nghìn USD theo COPPA (2018), bắt kiểm toán bảo mật 20 năm ([FTC](https://www.ftc.gov/business-guidance/blog/2018/01/vtech-settlement-cautions-companies-keep-coppa-covered-data-secure)) | Dữ liệu trẻ em là trách nhiệm dài hạn. |
+| **Hello Barbie** (2015) | 14 lỗi ở dịch vụ web, chặn nghe được hội thoại | |
+
+| Luật | Nội dung chính | Nguồn |
+| --- | --- | --- |
+| **Việt Nam: Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15** (hiệu lực **01/01/2026**) và Nghị định 356/2025/NĐ-CP | **Thay Nghị định 13/2023** (hết hiệu lực 01/01/2026). Theo tài liệu phổ biến luật: xử lý dữ liệu của trẻ **từ 7 tuổi** cần trẻ đồng ý, cộng cha mẹ hoặc người giám hộ. Chưa đọc toàn văn điều về trẻ em. | [Thư viện pháp luật](https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Luat-Bao-ve-du-lieu-ca-nhan-2025-so-91-2025-QH15-625628.aspx), [Cần Thơ PBGDPL](https://pbgdpl.cantho.gov.vn/quy-dinh-ve-bao-ve-du-lieu-ca-nhan-cua-tre-em-nguoi-bi-mat-hoac-han-che-nang-luc-hanh-vi-dan-su-nguoi-co-kho-khan-trong-nhan-thuc-lam-chu-hanh-vi) |
+| **Việt Nam: QCVN 3:2019/BKHCN** an toàn đồ chơi trẻ em | Áp dụng cho đồ chơi dưới 16 tuổi, yêu cầu kỹ thuật từ 01/01/2021. Có sửa đổi 07/2024 và 04/2026, chưa đọc nội dung. Thú bông Chíp bán hay tặng ở Việt Nam **phải công bố hợp quy**. | [Thư viện pháp luật](https://thuvienphapluat.vn/TCVN/Cong-nghiep/QCVN-3-2019-BKHCN-An-toan-do-choi-tre-em-918428.aspx) |
+| **EU: Quy định an toàn đồ chơi (EU) 2025/2509** | Hiệu lực 01/01/2026, phần lớn áp dụng từ **01/08/2030**. Có hộ chiếu sản phẩm số. Được cho là có yêu cầu bảo mật và riêng tư cho đồ chơi kết nối, chưa đối chiếu điều khoản. | [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2025/2509/oj) |
+| **EU: Radio Equipment Directive, an ninh mạng** (2022/30) | Áp dụng từ 01/08/2025 cho thiết bị vô tuyến (bảo vệ mạng, dữ liệu cá nhân). | [GOV.UK factsheet](https://www.gov.uk/government/publications/radio-equipment-regulations-2017/regulation-eu-202230-factsheet) |
+| **Mỹ: COPPA sửa đổi** | Hiệu lực 23/06/2025, bắt buộc tuân thủ từ 22/04/2026. Phải xin phép phụ huynh riêng cho quảng cáo nhắm mục tiêu và chia sẻ cho bên thứ ba. | [Federal Register](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule) |
+| **GDPR điều 8 (GDPR-K)** | Tuổi tự đồng ý mặc định 16, nước thành viên hạ được tới 13. | [legislation.gov.uk](https://www.legislation.gov.uk/eur/2016/679/article/8) |
+
+**Cần cập nhật ngoài phạm vi PR này:** luật A7 (`docs/quy-tac/02`), chú thích trong `src/lib/search/ai-gate.ts` và tài liệu 39 còn ghi "NĐ 13/2023". Từ 01/01/2026 căn cứ là **Luật 91/2025/QH15 và NĐ 356/2025**. Nên nhờ người có chuyên môn pháp lý đọc lại điều khoản về trẻ em.
+
+### 14.3 Phần cứng mã nguồn mở (cho thú bông ở giai đoạn sau)
+
+| Dự án | Giấy phép | Ghi chú |
+| --- | --- | --- |
+| [espressif/esp-idf](https://github.com/espressif/esp-idf) | Apache-2.0 | SDK chính thức của ESP32 |
+| [espressif/arduino-esp32](https://github.com/espressif/arduino-esp32) | **LGPL-2.1** | Dùng được trong sản phẩm nếu tuân điều kiện LGPL (cho thay thư viện). Nên chọn ESP-IDF cho gọn. |
+| ArduinoCore-avr | LGPL-2.1+ (theo gói Debian, chưa đọc file) | |
+
+Thú bông mức (a) chỉ là một **thẻ NFC NTAG213 khâu trong bụng** cộng **mã QR in trên nhãn vải**: không chip xử lý, không pin, không phần mềm. ESP32 chỉ cần nếu sau này làm mức (b), loa và đèn.
