@@ -49,6 +49,7 @@ import { StoryLanterns } from '@/src/components/story/story-lanterns';
 import { FamilyPanel } from '../../family/family-panel';
 import { ParentRoom } from '../../family/parent-room';
 import { useFamily } from '../../family/use-family';
+import { MomentRow, MomentSettings, useGroupMoments } from '@/src/components/moments/group-moments';
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 const PlanetSettings = dynamic(() => import('@/src/components/group/planet-settings'), { ssr: false });
@@ -97,6 +98,8 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
     useEffect(() => setCan3d(canRender3d()), []);
     // Family groups: one load for the parents' room (top) and the family panel (side column).
     const family = useFamily(id, status === 'authenticated' && kind === 'FAMILY');
+    // Khoảnh khắc Game9K (doc 48): waiting moments, what I sent, my two settings.
+    const moments = useGroupMoments(id, status === 'authenticated');
 
     const load = useCallback(async () => {
         const r = await api<Board>(`/api/friends/${id}`);
@@ -250,6 +253,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
               column (who gave, log, my settings). The two wrappers are `contents` below lg, so `order-*` sorts
               their blocks into one list on a phone; from lg they are real columns and the order classes do nothing.
             */}
+            {/* Phone: first, before the planet; laptop: at the top of the side column (below). */}
+            <MomentRow groupId={id} data={moments.data} reload={moments.reload} deepLink className="mt-4 lg:hidden" />
+
             <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-5 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
                 <div className="contents lg:block">
                     <div className="order-1 mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:items-start">
@@ -433,6 +439,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                 </div>
 
                 <aside aria-label={t(TITLE[kind])} className="contents lg:block lg:min-w-0">
+                    <div className="hidden lg:block">
+                        <MomentRow groupId={id} data={moments.data} reload={moments.reload} className="mt-4" />
+                    </div>
                     <section aria-labelledby="fr-board" className={`${card} order-2 mt-4`}>
                         <div className="flex items-baseline justify-between gap-3">
                             <h2 id="fr-board" className="font-display text-lg font-semibold text-color_text">{t('s1.givenTitle')}</h2>
@@ -505,6 +514,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                             />
                             {t('friends.pauseLabel')}
                         </label>
+                        <MomentSettings groupId={id} data={moments.data} reload={moments.reload} />
                         <button type="button" className="mt-2 min-h-11 text-sm text-red-600 hover:underline" onClick={() => void leave()}>
                             {t('friends.leave')}
                         </button>

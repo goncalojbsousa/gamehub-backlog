@@ -36,6 +36,8 @@ interface ResultCardProps {
     onPlayAgain: () => void;
     onChallenge: () => void;
     onShare: () => void;
+    /** Khoảnh khắc Game9K (doc 48): opens the "send a moment" sheet; never sends by itself. */
+    onMoment?: () => void;
     /** C2: only a round with a score can be turned into a challenge. */
     canChallenge: boolean;
     /** "Thách lại" when this round answered someone's challenge. */
@@ -257,6 +259,17 @@ export function ResultCard(props: ResultCardProps) {
                             {t('result.share')}
                         </button>
                     </div>
+                    {props.onMoment ? (
+                        <button
+                            type="button"
+                            onClick={props.onMoment}
+                            data-testid="moment-button"
+                            className="rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                        >
+                            <span aria-hidden>📸 </span>
+                            {t('moment.button')}
+                        </button>
+                    ) : null}
                     {props.notice ? (
                         <p role="status" className="text-center text-sm text-color_text_sec">
                             {props.notice}

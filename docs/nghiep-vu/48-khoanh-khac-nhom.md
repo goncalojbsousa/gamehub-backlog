@@ -1,6 +1,8 @@
-# 48 · Khoảnh khắc nhóm
+# 48 · Khoảnh khắc Game9K
 
-Ngày lập: 19/12/2026. Nhánh: `claude/group-moments-doc`. Trạng thái: **bản đề xuất, chưa code, chưa có migration**. Chủ dự án đã đồng ý hướng đi ngày 19/12/2026; các điểm còn mở nằm ở mục 10.
+Ngày lập: 19/12/2026 (nhánh `claude/group-moments-doc`, PR #206). Cập nhật 19/12/2026: chủ dự án **đã chốt** 7 câu hỏi (mục 11). Tính năng **đã code** ở nhánh `claude/group-moments`; migration `20270118090000_group_moments` đã chạy xanh trên PGlite và **chờ chủ dự án nói "Duyệt áp SQL"** rồi mới áp lên Supabase. Bản đã làm và những chỗ khác bản đề xuất: mục 12.
+
+Tên hiển thị: **"Khoảnh khắc Game9K"**. Ở chỗ chật (nút, nhãn ngắn, tiêu đề hàng) ghi "Khoảnh khắc". Ngôn ngữ khác dịch chữ "Khoảnh khắc", giữ nguyên "Game9K".
 
 > **Một câu:** chơi xong một lượt, người chơi tự chọn gửi một "khoảnh khắc" (thẻ điểm, khung hình trong game hoặc Chip đang reo mừng) vào nhóm bạn bè hay gia đình của mình. Mỗi thành viên xem được một lần, sau 24 giờ khoảnh khắc tự xoá. Người nhận bấm **"Thách lại"** để vào chơi đúng game đó.
 
@@ -84,7 +86,7 @@ Nếu chủ dự án muốn lưu ảnh thật cho `SCENE` (câu hỏi Q3): bucke
 
 - Trang nhóm `/friends/[id]` và `/family/[id]` có hàng "Khoảnh khắc" ở đầu: mỗi khoảnh khắc chưa xem là một ô tròn nhỏ có biệt danh người gửi và tên game. Không có chấm đỏ đếm số.
 - Thanh nhóm ở trang chủ (`GroupStripLoader`) **không đổi ở đợt 1** (xem 7.1). Đợt 3 có thể thêm một chữ nhỏ "2 khoảnh khắc mới" do máy chủ dựng sẵn, không thêm JS.
-- **Thông báo đẩy:** chỉ khi người nhận đã tự bật thông báo đẩy, và có một công tắc riêng "Báo khi có khoảnh khắc mới" **mặc định tắt**. Câu trung tính: "An gửi một khoảnh khắc trong nhóm Nhà mình". Không "sắp hết hạn", không nhắc lần hai cho cùng khoảnh khắc. Tối đa 3 thông báo khoảnh khắc mỗi ngày mỗi người, không gửi từ 21:00 đến 08:00 (giờ Việt Nam). (Câu hỏi Q5.)
+- **Thông báo đẩy: không có** (chủ dự án chốt Q5, 19/12/2026). Người chơi thấy khoảnh khắc khi vào trang nhóm. Nếu sau này thêm thì theo phương án (b) ở mục 11 và phải hỏi lại chủ dự án.
 
 ### 3.3 Xem
 
@@ -133,7 +135,7 @@ Dùng luật năm sinh hiện có (`isMinor()` ở `src/lib/player/age.ts`, `Use
 | Ai | Gửi | Nhận, xem | Thách lại |
 |---|---|---|---|
 | Người lớn đã khai năm sinh | Có | Có | Có |
-| Dưới 18 tuổi | Có, chỉ vào nhóm mình đã ở | Có | Có |
+| Dưới 18 tuổi | Chỉ vào **nhóm gia đình** mình đã ở (Q2, đã chốt) | Có, ở mọi nhóm | Có |
 | Đã đăng nhập, chưa khai năm sinh | Phải khai năm sinh trước (bảng khai hiện có) | Có, như trẻ em | Có |
 
 Luật thêm cho người dưới 18 và người chưa rõ tuổi:
@@ -156,7 +158,7 @@ Khách (`Player.status = 'GUEST'`) có thể đã ở trong nhóm qua mã mời.
 |---|---|
 | Nhận và xem khoảnh khắc trong nhóm đã vào | Có. Tuổi chưa rõ, nên theo luật của người dưới 18 ở 3.8 |
 | Thách lại | Có, đúng P3 "một chạm là chơi" |
-| Gửi khoảnh khắc | **Đề xuất: phải đăng nhập và khai năm sinh** (Q1). Nút "Gửi khoảnh khắc" vẫn hiện; bấm vào thì hiện "Đăng nhập để gửi vào nhóm", có nút "Để sau" và vẫn còn nút "Thách bạn" qua link như hiện nay |
+| Gửi khoảnh khắc | **Đã chốt: phải đăng nhập và khai năm sinh** (Q1). Nút "Gửi khoảnh khắc" vẫn hiện; bấm vào thì hiện "Đăng nhập để gửi vào nhóm", có nút "Để sau" và vẫn còn nút "Thách bạn" qua link như hiện nay |
 | Không ở nhóm nào | Không thấy nút "Gửi khoảnh khắc". Nhận link `/c/[code]` qua Zalo như hiện nay |
 
 Lý do khách không gửi: khi bị báo cáo phải có tài khoản để khoá quyền gửi, và cần năm sinh để biết người gửi là trẻ em hay không.
@@ -237,7 +239,7 @@ Người gửi **không** thấy ai đã xem, ai chưa xem (K-3). Chỉ thấy t
 |---|---|---|
 | `FriendGroupMember` | `momentsOff BOOLEAN NOT NULL DEFAULT false` | "Nhận khoảnh khắc trong nhóm này" tắt |
 | `Player` | `momentsBlockedUntil TIMESTAMPTZ NULL` | Admin hoặc luật 3 báo cáo khoá quyền gửi |
-| `PushSubscription` (hoặc bảng cài đặt thông báo hiện có) | `momentPush BOOLEAN NOT NULL DEFAULT false` | Chỉ khi chủ dự án chọn có thông báo (Q5) |
+| `PushSubscription` (hoặc bảng cài đặt thông báo hiện có) | ~~`momentPush`~~ | **Không thêm**: chủ dự án chốt không có thông báo đẩy (Q5) |
 | `ShareLink` | (không thêm cột) | Thêm `'moment'` vào `ShareLink_channel_check` (hiện chỉ cho `zalo, messenger, facebook, tiktok, copy, native, qr`, migration `20261215120000_phase1_player_progress`): `DROP CONSTRAINT` rồi `ADD CONSTRAINT` với danh sách cũ cộng `'moment'`, như cách migration `mua_giang_sinh` sửa `ShareLink_kind_check`. `'moment'` vừa `VARCHAR(10)`. `ShareLink_challenge_check` đòi `expiresAt` cho `CHALLENGE`: dùng cùng hạn với Thách bạn hiện có |
 
 ### 4.2 Hàm trong database
@@ -545,7 +547,7 @@ D1/D7 chỉ tính được trên người lớn đã đồng ý, nên mẫu nh�
 | **Dung lượng** | Thấp | Không lưu ảnh; ~7 MB ở 10.000 khoảnh khắc/ngày |
 | **Chồng chéo với "Gửi game cho người nhà"** (tài liệu 06) | Thấp | Gửi game = gợi ý game cho **một người**, sống tới khi người nhận chơi. Khoảnh khắc = kết quả của **mình** cho **cả nhóm**, sống 24 giờ. Hai nút khác tên, khác chỗ |
 | **Pháp lý** (trẻ em, mạng xã hội) | Chưa rõ | L1–L3; phương án chờ ở Q2 |
-| **Chép nguyên tính năng của Meta** | Thấp | Tên "Khoảnh khắc", không dùng chữ "Instants", không dùng giao diện hay biểu tượng của Instagram |
+| **Chép nguyên tính năng của Meta** | Thấp | Tên "Khoảnh khắc Game9K", không dùng chữ "Instants", không dùng giao diện hay biểu tượng của Instagram |
 
 ## 10. Kế hoạch làm theo đợt
 
@@ -562,43 +564,88 @@ D1/D7 chỉ tính được trên người lớn đã đồng ý, nên mẫu nh�
 
 Đợt 2 và 3 có thể chung một PR hay tách, nhưng **migration chỉ có một**, viết xong ở đợt 1 và chỉ sửa trước khi áp. Nếu sau khi áp mới cần đổi: viết migration mới (CLAUDE.md, luật 4).
 
-## 11. Câu hỏi cần chủ dự án chốt
+## 11. Quyết định đã chốt (chủ dự án, 19/12/2026)
 
-**Q1. Khách chưa đăng nhập có được gửi khoảnh khắc không?**
-- (a) Không: phải đăng nhập và khai năm sinh mới gửi; khách vẫn xem và Thách lại. **Đề xuất.** Có tài khoản để khoá khi bị báo cáo, biết tuổi người gửi.
-- (b) Có, như người dưới 18.
-- (c) Có, nhưng chỉ loại "Chip reo mừng" (không có điểm).
+Chủ dự án duyệt cả 6 đề xuất Q1–Q6 như bản đề xuất, và chọn tên ở Q7.
 
-**Q2. Người dưới 18 tuổi gửi khoảnh khắc trong lúc chờ luật sư trả lời L1?**
-- (a) Gửi được vào mọi nhóm mình đã ở. Nhanh nhất, rủi ro pháp lý chưa rõ.
-- (b) Chỉ gửi được vào **nhóm gia đình**; nhóm bạn bè thì chỉ nhận, xem và Thách lại. **Đề xuất** cho tới khi có câu trả lời L1.
-- (c) Chỉ gửi được khi đã bật "Cho ba mẹ đồng hành" trong một nhóm gia đình.
+| # | Câu hỏi | Đã chốt |
+|---|---|---|
+| Q1 | Khách chưa đăng nhập gửi được không? | **Không.** Phải đăng nhập và khai năm sinh mới gửi. Khách vẫn mở link `/c/[code]` và chơi được |
+| Q2 | Người dưới 18 gửi vào đâu, trong lúc chờ luật sư trả lời L1? | **Chỉ vào nhóm gia đình.** Ở nhóm bạn bè thì nhận, xem và Thách lại được |
+| Q3 | Khung hình lưu thế nào? | **Không lưu ảnh.** Vẽ lại từ dữ liệu; chỉ game tự làm có hàm vẽ |
+| Q4 | Xoá sau 24 giờ bằng gì? | **Lọc lúc đọc, pg_cron mỗi giờ, job đêm dự phòng.** Chủ dự án đồng ý bật pg_cron. Lệnh bật nằm trong migration của tính năng và chỉ áp khi chủ dự án nói "Duyệt áp SQL" |
+| Q5 | Có thông báo đẩy không? | **Không**, ở đợt này |
+| Q6 | Người gửi thấy gì về lượt xem? | **Chỉ tổng** "3 người đã xem", không có tên ai |
+| Q7 | Tên tính năng | **"Khoảnh khắc Game9K"**; chỗ chật ghi "Khoảnh khắc". Ngôn ngữ khác dịch "Khoảnh khắc", giữ "Game9K" |
 
-**Q3. Khung hình trong game lưu thế nào?**
-- (a) Không lưu ảnh: vẽ lại từ dữ liệu, chỉ game tự làm có hàm vẽ. **Đề xuất.** Rẻ, riêng tư, xoá sạch.
-- (b) Lưu ảnh WebP ≤ 60 KB trong bucket Supabase riêng tư, URL ký tên 60 giây, xoá cùng dòng. Đẹp hơn cho game phức tạp, tốn Storage và phải dọn tệp.
-- (c) Bỏ khung hình, chỉ có thẻ điểm và Chip reo mừng.
+Các phương án không chọn vẫn giữ trong lịch sử của PR #206.
 
-**Q4. Xoá sau 24 giờ chạy bằng gì?**
-- (a) Lọc lúc đọc + pg_cron hằng giờ + job đêm dự phòng. **Đề xuất.** Cần bật extension pg_cron trên Supabase nếu chưa bật (thay đổi cài đặt Supabase, cần chủ dự án đồng ý).
-- (b) Lọc lúc đọc + chỉ job đêm hiện có. Không đổi gì trên Supabase, nhưng dữ liệu nằm tới 48 giờ.
-- (c) Lọc lúc đọc + Vercel Cron hằng giờ. Có thể phải đổi gói Vercel.
+## 12. Bản đã làm (19/12/2026, nhánh `claude/group-moments`)
 
-**Q5. Có thông báo đẩy khi có khoảnh khắc mới không?**
-- (a) Không có ở đợt 1–2; người chơi thấy khi vào trang nhóm. **Đề xuất.** Ít áp lực nhất, đo được giá trị thật của tính năng trước.
-- (b) Có, công tắc riêng mặc định tắt, tối đa 3 mỗi ngày, không gửi 21:00–08:00.
-- (c) Có, theo công tắc thông báo đẩy chung đang có.
+### 12.1 Trạng thái theo đợt
 
-**Q6. Người gửi thấy gì về lượt xem?**
-- (a) Chỉ tổng "3 người đã xem". **Đề xuất.** Có chút phản hồi mà không gây áp lực "sao bạn chưa xem".
-- (b) Không thấy gì.
-- (c) Thấy tên từng người đã xem (như Instagram). Không đề xuất: tạo áp lực, trái K-3.
+| Đợt | Trạng thái |
+|---|---|
+| 0. Chốt | Xong (mục 11). L1–L3 còn chờ luật sư |
+| 1. Dữ liệu | Xong. `prisma/migrations/20270118090000_group_moments/migration.sql`, test `tools/db-test/group_moments.test.sql`, `npm run test:db` xanh trên PGlite |
+| 2. Thẻ điểm, Chip reo mừng | Xong: API, bảng gửi, hàng khoảnh khắc ở trang nhóm, lớp phủ xem, Thách lại, ẩn, tắt, thu hồi, gỡ (chủ/phó nhóm), báo cáo, tab admin "Khoảnh khắc", câu chữ 12 ngôn ngữ |
+| 3. Khung hình | Xong cho **Ghép số 2048** và **Cờ caro**. Mê cung Giáng Sinh để đợt sau. Không có thông báo đẩy (Q5). Thanh nhóm trên trang chủ chưa đổi |
+| 4. Áp Supabase | **Chưa.** Chờ chủ dự án nói "Duyệt áp SQL". Khi được duyệt: kiểm pg_cron, `apply_migration` một lần, ghi `_prisma_migrations` với SHA-256 của file |
+| 5. Đo | Sau khi áp và bật |
 
-**Q7. Tên hiển thị của tính năng?**
-- (a) "Khoảnh khắc". **Đề xuất.** Ngắn, không trùng tên sản phẩm của Meta.
-- (b) "Khoảnh khắc nhóm".
-- (c) "Ảnh khoe" hoặc tên khác chủ dự án chọn.
+### 12.2 Khác với bản đề xuất
+
+| Chỗ | Bản đề xuất | Bản đã làm, và vì sao |
+|---|---|---|
+| Khách (3.9) | Khách ở trong nhóm thì xem được | Nhóm chỉ dành cho tài khoản (`friendsRoute` đòi đăng nhập, từ trước tính năng này), nên **khách không bao giờ ở trong nhóm**. Khách thấy nút "Gửi khoảnh khắc"; bấm vào thì hiện "Đăng nhập để gửi vào nhóm" và nút "Để sau" |
+| Nút gửi (3.1) | Chỉ hiện khi đã ở ít nhất một nhóm | Hiện sau mọi lượt có màn kết quả, để trang chơi không phải hỏi máy chủ sau mỗi lượt. Chưa có nhóm thì bảng gửi hiện "Bạn chưa ở nhóm nào…" và nút "Mở Nhóm bạn", không cụt |
+| Một lượt một lần (4.5) | Mỗi lượt chơi chỉ gửi một lần mỗi nhóm | Database không biết "lượt": chặn **cùng game, cùng loại, cùng nhóm trong 2 phút** (`moment.again`) |
+| Điểm (5) | Lấy từ lượt chơi gần nhất | Lượt `ROUND_END` gần nhất máy chủ đã ghi, không bị gắn cờ, **trong 2 giờ**. Không có thì không có kiểu "Thẻ điểm" (`moment.no_score`), vẫn gửi được Chip reo mừng |
+| Tư thế Chip | `cheer, wave, think, wow` | `cheer, wave, point, think`: đúng các SVG có sẵn ở `public/brand/chip-fox/` |
+| Câu soạn sẵn | `BEAT, TOGETHER, FUN, PROUD, RELAX` | Như đề xuất |
+| Ẩn người gửi (4.1) | `mutedPlayerId` → `Player` | Khoá ngoại tới **thành viên nhóm** ở cả hai phía: một trong hai rời nhóm thì dòng ẩn đi theo |
+| Số tổng theo ngày (8) | Bảng tổng hoặc log job đêm | Bảng **`GroupMomentDay`** (ngày gửi, loại, số gửi, mở, Thách lại, thu hồi). Không có người, không có nhóm. `purge_moments` cộng vào trước khi xoá |
+| Khoá quyền gửi | `Player.momentsBlockedUntil` | Như đề xuất. Trigger sau mỗi báo cáo: 3 người khác nhau trong 24 giờ thì khoá 24 giờ |
+| Cột cho thông báo đẩy | `momentPush` | Không thêm (Q5) |
+| Khung hình (2, 7.2) | `G9K.moment(scene)` | Game đăng ký bằng **`G9K.scene(fn)`**. Trang chơi đọc bằng **`G9K.moment()`** (cùng nguồn, chỉ khi bấm mở bảng gửi). Không thêm loại tin `g9k:*` mới. Máy chủ kiểm lại hình dạng: 2048 là 16 số (luỹ thừa của 2); cờ caro là `c` cột × `r` hàng (5–19), chuỗi `.xo`, tối đa 9 ô thắng. Tối đa 2 KB |
+| Thu hồi (3.1) | Nút "Thu hồi" ngay trong bảng gửi | Nằm ở mục "Bạn đã gửi" của trang nhóm. Bảng gửi chỉ báo "Đã gửi vào …" |
+| Mở lại khoảnh khắc đã xem (3.3) | "Bạn đã xem khoảnh khắc này" + "Chơi game này" | Như đề xuất: phản hồi 410 `moment.seen` kèm game. Đã hết hạn thì không còn biết game, nên nút là "Chơi ngay" (`/play`) |
+
+### 12.3 API đã làm
+
+Thay bảng ở mục 5 (đường dẫn tiếng Anh, chữ thường; đã thêm từ vào `tests/player/english-urls.test.ts`). Mọi route đòi đăng nhập (`friendsRoute`), trả `Cache-Control: private, no-store`.
+
+| Phương thức, đường dẫn | Việc |
+|---|---|
+| `GET /api/moments/composer?game={slug}` | Nhóm (biệt danh, số khoảnh khắc đang sống, gửi được không), điểm máy chủ đã ghi, có khung hình không, đã bị khoá chưa |
+| `POST /api/moments` | Gửi. `{ groupIds (1–5), kind, gameSlug, note, chipPose?, scene? }`. **Không nhận điểm từ trình duyệt** |
+| `GET /api/moments/inbox[?group={id}]` | Tiêu đề khoảnh khắc đang chờ (không có điểm, không có cảnh) |
+| `POST /api/moments/{id}/open` | Mở một lần. 410 `moment.seen` (kèm `game`), 410 `moment.expired`, 404 `moment.missing` |
+| `POST /api/moments/{id}/challenge` | Thách lại: `{ url: "/c/{code}" }` cho thẻ điểm, đường dẫn game cho loại khác. Chỉ người đã mở |
+| `POST /api/moments/{id}/mute` | Ẩn khoảnh khắc của người gửi trong nhóm đó; người xem không cần biết id người gửi |
+| `POST /api/moments/{id}/report` | `{ reason: SPAM | MEAN | NOT_ME | OTHER }` |
+| `DELETE /api/moments/{id}` | Thu hồi (người gửi) hoặc gỡ (chủ, phó nhóm) |
+| `GET /api/friends/{id}/moments` | Cho trang nhóm: hàng chờ, "Bạn đã gửi" (kèm số người xem), cài đặt, danh sách đang ẩn. Thay `GET /api/moments/sent` |
+| `PATCH /api/friends/{id}/moment-settings` | `{ momentsOff }` |
+| `DELETE /api/friends/{id}/moment-mutes/{playerId}` | Bỏ ẩn. Danh sách đang ẩn trả id thành viên **chỉ cho chính người đã ẩn**; nội dung khoảnh khắc không bao giờ có id người gửi |
+| `GET`, `PATCH /api/admin/moment-reports` | Admin: danh sách (`?status=all`), xử lý `{ id, status, blockDays? }` |
+
+Link sâu: `/friends/{id}?moment={momentId}` và `/family/{id}?moment={momentId}` mở lớp phủ xem ngay.
+
+### 12.4 Số đo
+
+| Đo | main | Nhánh | Ghi chú |
+|---|---|---|---|
+| JS tải đầu `/` (gzip, `npm run perf:budget`) | 184,9 kB | 184,4 kB | Không đổi, sai khác do cách chia chunk. Test `tests/player/group-moments.test.ts` lần theo mọi import (kể cả `import()`) từ `page.tsx`, `home.tsx`, `layout.tsx`: không tới thư mục `moments/` |
+| `/play/[id]` | 205,8 kB | 206,4 kB | +0,6 kB: một nút và lời gọi `dynamic()`. Bảng gửi tải khi bấm |
+| `/friends/[id]` | 216,3 kB | 217,2 kB | +0,9 kB: hàng khoảnh khắc. Lớp phủ xem tải khi bấm |
+
+### 12.5 Kiểm tra
+
+- `npm run test:db`: `group_moments.test.sql` kiểm xem 1 lần, mở cùng lúc, hết hạn lúc đọc, nội dung không sửa được, 24 giờ không kéo dài được, 3 đang sống, 10 mỗi ngày, 2 phút, báo cáo và tự khoá, xoá và số tổng, job đêm, rời nhóm, RLS.
+- `npm run test:player`: `group-moments.test.ts` kiểm đủ 12 ngôn ngữ, câu cấm (K-3), tên "Chip", tên "Khoảnh khắc Game9K", cảnh hợp lệ, `G9K.scene`/`G9K.moment`, trang chủ không tải gì.
+- `npm run test:mobile`: `tests/mobile/moments.test.mjs` (iPhone SE, Galaxy A55, 390×844, 1440×900, API giả lập). Kiểm: không gửi gì trước khi bấm "Gửi", nút "Gửi" tắt khi chưa chọn nhóm, không tràn ngang, vùng bấm ≥ 24px, lớp phủ phủ kín màn hình, trang sau không cuộn, Esc để đóng, mở lại thì "đã xem" và còn nút vào game, hết hạn thì có "Chơi ngay". `MOMENT_SHOTS=<thư mục>` lưu ảnh.
 
 ---
 
-Sau khi chủ dự án chốt: ghi luật rút gọn (K-1, K-2, K-3 và các lựa chọn Q1–Q6) vào `docs/quy-tac/04-nhom-va-choi-cung.md` kèm ngày, và cập nhật dòng "Cập nhật lần cuối" ở `docs/quy-tac/README.md`.
+Việc còn lại: ghi luật rút gọn (K-1, K-2, K-3 và các quyết định Q1–Q7) vào `docs/quy-tac/04-nhom-va-choi-cung.md`, cập nhật dòng "Cập nhật lần cuối" ở `docs/quy-tac/README.md` (làm trong PR này); áp migration khi chủ dự án duyệt; Mê cung Giáng Sinh; luật sư trả lời L1–L3.

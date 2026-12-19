@@ -5808,6 +5808,164 @@ const ko: Catalogue = {
         "큰 Chip",
     "chip.growth.navigator":
         "항해사 Chip",
+    "moment.name":
+        "Game9K 순간",
+    "moment.button":
+        "순간 보내기",
+    "moment.title":
+        "Game9K 순간 보내기",
+    "moment.kind.SCORE":
+        "점수 카드",
+    "moment.kind.CHEER":
+        "Chip의 환호",
+    "moment.kind.SCENE":
+        "게임 장면",
+    "moment.note.BEAT":
+        "누가 이길 수 있을까?",
+    "moment.note.TOGETHER":
+        "같이 하자",
+    "moment.note.FUN":
+        "이 게임 정말 재밌어",
+    "moment.note.PROUD":
+        "이번엔 해냈어!",
+    "moment.note.RELAX":
+        "쉬어 가기 좋아",
+    "moment.style":
+        "종류",
+    "moment.line":
+        "한마디",
+    "moment.to":
+        "보낼 곳",
+    "moment.members":
+        "{n}명",
+    "moment.rule":
+        "한 사람당 1번 볼 수 있어요. 24시간 뒤 자동으로 지워져요.",
+    "moment.preview":
+        "미리 보기",
+    "moment.send":
+        "보내기",
+    "moment.cancel":
+        "취소",
+    "moment.sending":
+        "보내는 중…",
+    "moment.sent":
+        "{groups}에 보냈어요.",
+    "moment.withdraw":
+        "회수",
+    "moment.withdrawn":
+        "회수함",
+    "moment.takeDown":
+        "내리기",
+    "moment.points":
+        "{score}점",
+    "moment.record":
+        "{name}의 새 기록",
+    "moment.challenge":
+        "도전하기",
+    "moment.playSame":
+        "이 게임 하기",
+    "moment.playTogether":
+        "나도 하기",
+    "moment.more":
+        "더 보기",
+    "moment.mute":
+        "{name}의 순간 숨기기",
+    "moment.muted":
+        "{name}의 순간을 숨겼어요. 그룹 설정에서 다시 볼 수 있어요.",
+    "moment.unmute":
+        "다시 보기",
+    "moment.mutedTitle":
+        "숨긴 사람",
+    "moment.report":
+        "신고",
+    "moment.reportTitle":
+        "왜 신고하나요?",
+    "moment.reason.SPAM":
+        "귀찮음, 너무 많음",
+    "moment.reason.MEAN":
+        "놀림이나 괴롭힘",
+    "moment.reason.NOT_ME":
+        "제가 보낸 게 아니에요",
+    "moment.reason.OTHER":
+        "기타",
+    "moment.reported":
+        "고마워요. Game9K 팀이 살펴볼게요.",
+    "moment.seen":
+        "이미 본 순간이에요.",
+    "moment.expired":
+        "이 순간은 지워졌어요.",
+    "moment.missing":
+        "이 순간을 열 수 없어요.",
+    "moment.signIn":
+        "로그인하고 그룹에 보내기",
+    "moment.later":
+        "나중에",
+    "moment.birthYear":
+        "그룹에 보내기 전에 Game9K에 태어난 해를 알려 주세요.",
+    "moment.noGroup":
+        "아직 그룹이 없어요. 그룹을 만들거나 초대 코드로 들어가요.",
+    "moment.openGroups":
+        "친구 열기",
+    "moment.familyOnly":
+        "18세 미만은 가족 그룹에 보낼 수 있어요.",
+    "moment.blocked":
+        "지금은 순간을 보낼 수 없어요.",
+    "moment.slowDown":
+        "오늘 순간 10개를 보냈어요. 내일 또 보내요.",
+    "moment.again":
+        "이번 판은 이미 그 그룹에 보냈어요.",
+    "moment.noScore":
+        "아직 이번 판 점수가 기록되지 않았어요. Chip의 환호를 보내요.",
+    "moment.oldest":
+        "이 그룹엔 이미 내 순간이 3개 있어요. 더 보내면 가장 오래된 것이 회수돼요.",
+    "moment.error":
+        "보내지 못했어요. 다시 해 볼까요?",
+    "moment.loadError":
+        "불러오지 못했어요. 다시 해 볼까요?",
+    "moment.retry":
+        "다시 시도",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "{time}",
+    "moment.viewers":
+        "{n}명이 봤어요",
+    "moment.rowTitle":
+        "순간",
+    "moment.sentTitle":
+        "내가 보낸 순간",
+    "moment.expiredShort":
+        "만료됨",
+    "moment.receive":
+        "이 그룹의 순간 받기",
+    "moment.close":
+        "닫기",
+    "moment.open":
+        "{name}의 순간 열기, {game}",
+    "moment.empty":
+        "새 순간이 없어요. 한 판 하고 \"순간 보내기\"를 눌러 그룹과 나눠요.",
+    "moment.ownNote":
+        "내가 보낸 순간이에요.",
+    "moment.adm.tab":
+        "순간",
+    "moment.adm.intro":
+        "신고된 순간. 데이터 사본만 있어요(사진 없음). 처리 후 90일 보관.",
+    "moment.adm.pending":
+        "대기 중",
+    "moment.adm.all":
+        "전체",
+    "moment.adm.empty":
+        "신고가 없어요.",
+    "moment.adm.resolve":
+        "처리함",
+    "moment.adm.dismiss":
+        "기각",
+    "moment.adm.block":
+        "처리하고 7일간 보내기 막기",
+    "moment.adm.count":
+        "30일간 이 사람에 대한 신고 {n}건",
+    "moment.adm.blocked":
+        "{time}까지 보내기 막힘",
 };
 
 export default ko;

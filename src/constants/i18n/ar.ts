@@ -5808,6 +5808,164 @@ const ar: Catalogue = {
         "Chip الكبير",
     "chip.growth.navigator":
         "Chip الملّاح",
+    "moment.name":
+        "لحظات Game9K",
+    "moment.button":
+        "أرسل لحظة",
+    "moment.title":
+        "أرسل لحظة Game9K",
+    "moment.kind.SCORE":
+        "بطاقة النقاط",
+    "moment.kind.CHEER":
+        "Chip يحتفل",
+    "moment.kind.SCENE":
+        "مشهد من اللعبة",
+    "moment.note.BEAT":
+        "هل يستطيع أحد التفوق؟",
+    "moment.note.TOGETHER":
+        "العب معي",
+    "moment.note.FUN":
+        "هذه اللعبة ممتعة جدًا",
+    "moment.note.PROUD":
+        "نجحت هذه المرة!",
+    "moment.note.RELAX":
+        "لعبة للاسترخاء",
+    "moment.style":
+        "النوع",
+    "moment.line":
+        "الرسالة",
+    "moment.to":
+        "أرسل إلى",
+    "moment.members":
+        "{n} أشخاص",
+    "moment.rule":
+        "يمكن لكل شخص مشاهدتها مرة واحدة. تُحذف تلقائيًا بعد 24 ساعة.",
+    "moment.preview":
+        "معاينة",
+    "moment.send":
+        "إرسال",
+    "moment.cancel":
+        "إلغاء",
+    "moment.sending":
+        "جارٍ الإرسال…",
+    "moment.sent":
+        "أُرسلت إلى {groups}.",
+    "moment.withdraw":
+        "استرجاع",
+    "moment.withdrawn":
+        "تم الاسترجاع",
+    "moment.takeDown":
+        "إزالة",
+    "moment.points":
+        "{score} نقطة",
+    "moment.record":
+        "رقم قياسي جديد لـ {name}",
+    "moment.challenge":
+        "تحدَّ بالمثل",
+    "moment.playSame":
+        "العب هذه اللعبة",
+    "moment.playTogether":
+        "العب أيضًا",
+    "moment.more":
+        "المزيد",
+    "moment.mute":
+        "إخفاء لحظات {name}",
+    "moment.muted":
+        "تم إخفاء لحظات {name}. أظهرها مجددًا من إعدادات المجموعة.",
+    "moment.unmute":
+        "أظهر مجددًا",
+    "moment.mutedTitle":
+        "مخفية",
+    "moment.report":
+        "إبلاغ",
+    "moment.reportTitle":
+        "لماذا تبلّغ؟",
+    "moment.reason.SPAM":
+        "مزعج، كثير جدًا",
+    "moment.reason.MEAN":
+        "سخرية أو تنمّر",
+    "moment.reason.NOT_ME":
+        "لم أرسل هذا",
+    "moment.reason.OTHER":
+        "سبب آخر",
+    "moment.reported":
+        "شكرًا لك. سيراجعها فريق Game9K.",
+    "moment.seen":
+        "لقد شاهدت هذه اللحظة.",
+    "moment.expired":
+        "حُذفت هذه اللحظة تلقائيًا.",
+    "moment.missing":
+        "تعذّر فتح هذه اللحظة.",
+    "moment.signIn":
+        "سجّل الدخول للإرسال إلى مجموعاتك",
+    "moment.later":
+        "لاحقًا",
+    "moment.birthYear":
+        "أخبر Game9K بسنة ميلادك قبل الإرسال إلى مجموعة.",
+    "moment.noGroup":
+        "لست في أي مجموعة بعد. أنشئ مجموعة أو انضم برمز دعوة.",
+    "moment.openGroups":
+        "افتح الأصدقاء",
+    "moment.familyOnly":
+        "إن كان عمرك أقل من 18 فيمكنك الإرسال إلى مجموعات العائلة.",
+    "moment.blocked":
+        "لا يمكنك إرسال لحظات حاليًا.",
+    "moment.slowDown":
+        "أرسلت 10 لحظات اليوم. أرسل المزيد غدًا.",
+    "moment.again":
+        "أُرسلت هذه الجولة إلى تلك المجموعة بالفعل.",
+    "moment.noScore":
+        "لم يسجّل الخادم نقاط هذه الجولة بعد. أرسل Chip يحتفل بدلًا من ذلك.",
+    "moment.oldest":
+        "في هذه المجموعة 3 لحظات لك. إرسال أخرى يسترجع الأقدم.",
+    "moment.error":
+        "تعذّر الإرسال. حاول مرة أخرى.",
+    "moment.loadError":
+        "تعذّر التحميل. حاول مرة أخرى.",
+    "moment.retry":
+        "أعد المحاولة",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "في {time}",
+    "moment.viewers":
+        "شاهدها {n}",
+    "moment.rowTitle":
+        "لحظات",
+    "moment.sentTitle":
+        "ما أرسلته",
+    "moment.expiredShort":
+        "انتهت",
+    "moment.receive":
+        "تلقّي اللحظات في هذه المجموعة",
+    "moment.close":
+        "إغلاق",
+    "moment.open":
+        "افتح لحظة {name}، {game}",
+    "moment.empty":
+        "لا توجد لحظات جديدة. أنهِ جولة واضغط \"أرسل لحظة\" لمشاركتها مع المجموعة.",
+    "moment.ownNote":
+        "هذه لحظة أرسلتها.",
+    "moment.adm.tab":
+        "لحظات",
+    "moment.adm.intro":
+        "اللحظات المبلَّغ عنها. نسخة من البيانات فقط (لا صور). تُحفظ 90 يومًا بعد المعالجة.",
+    "moment.adm.pending":
+        "قيد الانتظار",
+    "moment.adm.all":
+        "الكل",
+    "moment.adm.empty":
+        "لا توجد بلاغات.",
+    "moment.adm.resolve":
+        "تمت المعالجة",
+    "moment.adm.dismiss":
+        "تجاهل",
+    "moment.adm.block":
+        "عالج وامنع الإرسال 7 أيام",
+    "moment.adm.count":
+        "{n} بلاغات عن هذا الشخص خلال 30 يومًا",
+    "moment.adm.blocked":
+        "ممنوع من الإرسال حتى {time}",
 };
 
 export default ar;

@@ -65,6 +65,8 @@ const BoardPanel = dynamic(() => import('@/src/components/leaderboard/board-pane
     loading: () => <div className="min-h-64 rounded-xl bg-color_sec" aria-hidden />,
 });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
+// Khoảnh khắc Game9K (doc 48): only after "Gửi khoảnh khắc" is pressed.
+const MomentSheet = dynamic(() => import('@/src/components/moments/moment-sheet'), { ssr: false });
 
 const CONTROL_ICON: Record<Control, string> = { arrows: '⬆️', wasd: '⌨️', space: '␣', mouse: '🖱️', touch: '👆', drag: '✋' };
 const CONTROL_KEY = {
@@ -112,6 +114,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const [frameKey, setFrameKey] = useState(0);
     const [notice, setNotice] = useState<string | null>(null);
     const [shareTarget, setShareTarget] = useState<ShareTarget | null>(null);
+    const [momentOpen, setMomentOpen] = useState(false);
     /** C2: the challenge this visit answers (`?c=` from /c/{code}). */
     const [challenge, setChallenge] = useState<{ code: string; score: number; order: 'ASC' | 'DESC'; name: string | null } | null>(null);
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -266,6 +269,18 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
      * is never a second speaker button out of step with it.
      */
     const own = isOwnGame(game.id);
+    /**
+     * Khoảnh khắc Game9K: our own games are on this origin, so the sheet reads the last round's
+     * scene straight from the game (G9K.moment(), public/g/g9k.js); checked again on the server.
+     */
+    const momentScene = useCallback((): unknown => {
+        try {
+            const g9k = (frameRef.current?.contentWindow as (Window & { G9K?: { moment?: () => unknown } }) | null)?.G9K;
+            return typeof g9k?.moment === 'function' ? g9k.moment() : null;
+        } catch {
+            return null; // another origin
+        }
+    }, []);
     const frameDoc = () => {
         try {
             return frameRef.current?.contentDocument ?? null;
@@ -837,6 +852,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     onPlayAgain={playAgain}
                     onChallenge={() => share('challenge')}
                     onShare={() => share('game')}
+                    onMoment={() => setMomentOpen(true)}
                     canChallenge={session.result.score !== null || session.result.best !== null}
                     challengeLabel={challenge ? t('challenge.rematch') : undefined}
                     challengeLine={challengeLine}
@@ -853,6 +869,17 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             ) : null}
 
             {shareTarget ? overStage(<ShareSheet target={shareTarget} surface="A4" onClose={() => setShareTarget(null)} />) : null}
+            {momentOpen
+                ? overStage(
+                      <MomentSheet
+                          gameSlug={game.id}
+                          signedIn={signedIn}
+                          signInHref={signInHref}
+                          getScene={own ? momentScene : undefined}
+                          onClose={() => setMomentOpen(false)}
+                      />
+                  )
+                : null}
         </main>
     );
 }

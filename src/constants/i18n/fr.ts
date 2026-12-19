@@ -5808,6 +5808,164 @@ const fr: Catalogue = {
         "Grand Chip",
     "chip.growth.navigator":
         "Chip navigateur",
+    "moment.name":
+        "Moments Game9K",
+    "moment.button":
+        "Envoyer un moment",
+    "moment.title":
+        "Envoyer un Moment Game9K",
+    "moment.kind.SCORE":
+        "Carte de score",
+    "moment.kind.CHEER":
+        "Chip applaudit",
+    "moment.kind.SCENE":
+        "Scène du jeu",
+    "moment.note.BEAT":
+        "Qui fait mieux ?",
+    "moment.note.TOGETHER":
+        "Joue avec moi",
+    "moment.note.FUN":
+        "Ce jeu est trop bien",
+    "moment.note.PROUD":
+        "Cette fois, j'ai réussi !",
+    "moment.note.RELAX":
+        "Parfait pour se détendre",
+    "moment.style":
+        "Type",
+    "moment.line":
+        "Message",
+    "moment.to":
+        "Envoyer à",
+    "moment.members":
+        "{n} personnes",
+    "moment.rule":
+        "Chacun peut le voir 1 fois. Il s'efface tout seul après 24 heures.",
+    "moment.preview":
+        "Aperçu",
+    "moment.send":
+        "Envoyer",
+    "moment.cancel":
+        "Annuler",
+    "moment.sending":
+        "Envoi…",
+    "moment.sent":
+        "Envoyé à {groups}.",
+    "moment.withdraw":
+        "Retirer",
+    "moment.withdrawn":
+        "Retiré",
+    "moment.takeDown":
+        "Retirer",
+    "moment.points":
+        "{score} points",
+    "moment.record":
+        "Nouveau record de {name}",
+    "moment.challenge":
+        "Relever le défi",
+    "moment.playSame":
+        "Jouer à ce jeu",
+    "moment.playTogether":
+        "Y jouer aussi",
+    "moment.more":
+        "Plus",
+    "moment.mute":
+        "Masquer les moments de {name}",
+    "moment.muted":
+        "Les moments de {name} sont masqués. Réaffichez-les dans les réglages du groupe.",
+    "moment.unmute":
+        "Réafficher",
+    "moment.mutedTitle":
+        "Masqués",
+    "moment.report":
+        "Signaler",
+    "moment.reportTitle":
+        "Pourquoi signaler ?",
+    "moment.reason.SPAM":
+        "Gênant, trop nombreux",
+    "moment.reason.MEAN":
+        "Moquerie ou harcèlement",
+    "moment.reason.NOT_ME":
+        "Je ne l'ai pas envoyé",
+    "moment.reason.OTHER":
+        "Autre",
+    "moment.reported":
+        "Merci. L'équipe Game9K va regarder.",
+    "moment.seen":
+        "Vous avez déjà vu ce moment.",
+    "moment.expired":
+        "Ce moment s'est effacé.",
+    "moment.missing":
+        "Impossible d'ouvrir ce moment.",
+    "moment.signIn":
+        "Connectez-vous pour envoyer à vos groupes",
+    "moment.later":
+        "Plus tard",
+    "moment.birthYear":
+        "Indiquez votre année de naissance à Game9K avant d'envoyer à un groupe.",
+    "moment.noGroup":
+        "Vous n'êtes dans aucun groupe. Créez-en un ou rejoignez-en un avec un code.",
+    "moment.openGroups":
+        "Ouvrir Amis",
+    "moment.familyOnly":
+        "Avant 18 ans, vous pouvez envoyer aux groupes famille.",
+    "moment.blocked":
+        "Vous ne pouvez pas envoyer de moments pour l'instant.",
+    "moment.slowDown":
+        "Vous avez envoyé 10 moments aujourd'hui. À demain pour la suite.",
+    "moment.again":
+        "Cette partie est déjà dans ce groupe.",
+    "moment.noScore":
+        "Le serveur n'a pas encore ce score. Envoyez plutôt Chip qui applaudit.",
+    "moment.oldest":
+        "Ce groupe a déjà 3 de vos moments. En envoyer un autre retire le plus ancien.",
+    "moment.error":
+        "Envoi impossible. Réessayez.",
+    "moment.loadError":
+        "Chargement impossible. Réessayez.",
+    "moment.retry":
+        "Réessayer",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "à {time}",
+    "moment.viewers":
+        "{n} l'ont vu",
+    "moment.rowTitle":
+        "Moments",
+    "moment.sentTitle":
+        "Vos envois",
+    "moment.expiredShort":
+        "Expiré",
+    "moment.receive":
+        "Recevoir les moments de ce groupe",
+    "moment.close":
+        "Fermer",
+    "moment.open":
+        "Ouvrir le moment de {name}, {game}",
+    "moment.empty":
+        "Aucun nouveau moment. Finissez une partie et appuyez sur « Envoyer un moment » pour la partager.",
+    "moment.ownNote":
+        "C'est un moment que vous avez envoyé.",
+    "moment.adm.tab":
+        "Moments",
+    "moment.adm.intro":
+        "Moments signalés. Seulement une copie des données (aucune image). Conservés 90 jours après traitement.",
+    "moment.adm.pending":
+        "En attente",
+    "moment.adm.all":
+        "Tous",
+    "moment.adm.empty":
+        "Aucun signalement.",
+    "moment.adm.resolve":
+        "Traité",
+    "moment.adm.dismiss":
+        "Ignorer",
+    "moment.adm.block":
+        "Traiter et bloquer l'envoi 7 jours",
+    "moment.adm.count":
+        "{n} signalements sur cette personne en 30 jours",
+    "moment.adm.blocked":
+        "Envoi bloqué jusqu'au {time}",
 };
 
 export default fr;

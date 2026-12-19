@@ -35,7 +35,8 @@ const APPROVED = new Set(
     home cheer point sleep think wave garden
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
-    sunshade trophy blossom back build`.split(/\s+/).filter(Boolean),
+    sunshade trophy blossom back build
+    moments moment composer open mute mutes reports`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

@@ -5808,6 +5808,164 @@ const en: Catalogue = {
         "Big Chip",
     "chip.growth.navigator":
         "Navigator Chip",
+    "moment.name":
+        "Game9K Moments",
+    "moment.button":
+        "Send a moment",
+    "moment.title":
+        "Send a Game9K Moment",
+    "moment.kind.SCORE":
+        "Score card",
+    "moment.kind.CHEER":
+        "Chip cheering",
+    "moment.kind.SCENE":
+        "Game scene",
+    "moment.note.BEAT":
+        "Can anyone beat this?",
+    "moment.note.TOGETHER":
+        "Play this with me",
+    "moment.note.FUN":
+        "This game is so fun",
+    "moment.note.PROUD":
+        "I did it this time!",
+    "moment.note.RELAX":
+        "A nice one to relax",
+    "moment.style":
+        "Style",
+    "moment.line":
+        "Message",
+    "moment.to":
+        "Send to",
+    "moment.members":
+        "{n} people",
+    "moment.rule":
+        "Each person can view it once. It deletes itself after 24 hours.",
+    "moment.preview":
+        "Preview",
+    "moment.send":
+        "Send",
+    "moment.cancel":
+        "Cancel",
+    "moment.sending":
+        "Sending…",
+    "moment.sent":
+        "Sent to {groups}.",
+    "moment.withdraw":
+        "Take back",
+    "moment.withdrawn":
+        "Taken back",
+    "moment.takeDown":
+        "Remove",
+    "moment.points":
+        "{score} points",
+    "moment.record":
+        "{name}'s new best",
+    "moment.challenge":
+        "Challenge back",
+    "moment.playSame":
+        "Play this game",
+    "moment.playTogether":
+        "Play it too",
+    "moment.more":
+        "More",
+    "moment.mute":
+        "Hide {name}'s moments",
+    "moment.muted":
+        "{name}'s moments are hidden. Show them again in the group's settings.",
+    "moment.unmute":
+        "Show again",
+    "moment.mutedTitle":
+        "Hidden",
+    "moment.report":
+        "Report",
+    "moment.reportTitle":
+        "Why are you reporting this?",
+    "moment.reason.SPAM":
+        "Annoying, too many",
+    "moment.reason.MEAN":
+        "Teasing or bullying",
+    "moment.reason.NOT_ME":
+        "I didn't send this",
+    "moment.reason.OTHER":
+        "Something else",
+    "moment.reported":
+        "Thank you. The Game9K team will take a look.",
+    "moment.seen":
+        "You've already seen this moment.",
+    "moment.expired":
+        "This moment has deleted itself.",
+    "moment.missing":
+        "This moment can't be opened.",
+    "moment.signIn":
+        "Sign in to send to your groups",
+    "moment.later":
+        "Later",
+    "moment.birthYear":
+        "Tell Game9K your birth year before sending to a group.",
+    "moment.noGroup":
+        "You're not in a group yet. Create one or join with an invite code.",
+    "moment.openGroups":
+        "Open Friends",
+    "moment.familyOnly":
+        "Under 18, you can send to family groups.",
+    "moment.blocked":
+        "You can't send moments for now.",
+    "moment.slowDown":
+        "You've sent 10 moments today. Send more tomorrow.",
+    "moment.again":
+        "This round is already in that group.",
+    "moment.noScore":
+        "The server hasn't recorded this round's score yet. Send Chip cheering instead.",
+    "moment.oldest":
+        "This group already has 3 of your moments. Sending another takes back the oldest.",
+    "moment.error":
+        "Couldn't send. Please try again.",
+    "moment.loadError":
+        "Couldn't load. Please try again.",
+    "moment.retry":
+        "Try again",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "at {time}",
+    "moment.viewers":
+        "{n} viewed",
+    "moment.rowTitle":
+        "Moments",
+    "moment.sentTitle":
+        "You sent",
+    "moment.expiredShort":
+        "Expired",
+    "moment.receive":
+        "Receive moments in this group",
+    "moment.close":
+        "Close",
+    "moment.open":
+        "Open {name}'s moment, {game}",
+    "moment.empty":
+        "No new moments. Finish a round and press \"Send a moment\" to share it with the group.",
+    "moment.ownNote":
+        "This is a moment you sent.",
+    "moment.adm.tab":
+        "Moments",
+    "moment.adm.intro":
+        "Reported moments. Only a copy of the data (there are no pictures). Kept 90 days after handling.",
+    "moment.adm.pending":
+        "Pending",
+    "moment.adm.all":
+        "All",
+    "moment.adm.empty":
+        "No reports.",
+    "moment.adm.resolve":
+        "Resolved",
+    "moment.adm.dismiss":
+        "Dismiss",
+    "moment.adm.block":
+        "Resolve and block sending for 7 days",
+    "moment.adm.count":
+        "{n} reports about this person in 30 days",
+    "moment.adm.blocked":
+        "Blocked from sending until {time}",
 };
 
 export default en;

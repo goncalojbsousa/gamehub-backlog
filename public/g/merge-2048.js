@@ -68,6 +68,8 @@
     });
     $('stop').onclick = function () { round.end(score); };
     grid = new Array(16).fill(0); score = 0; draw([]);
+    // Khoảnh khắc Game9K: the board as numbers, drawn again on the card (no picture).
+    if (window.G9K && G9K.scene) G9K.scene(function () { return grid.some(Boolean) ? { g: grid.slice() } : null; });
     var round = Round({
         title: T('Ghép số 2048', '2048 Merge'),
         help: T('Vuốt hoặc dùng phím mũi tên để dồn ô. Hai ô giống nhau ghép thành một. Hết nước đi là hết lượt.', 'Swipe or use the arrow keys. Equal tiles merge. The round ends when no move is left.'),

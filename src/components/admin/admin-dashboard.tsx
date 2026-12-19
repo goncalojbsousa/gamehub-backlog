@@ -12,6 +12,7 @@ import { GrowthStats } from './growth-stats';
 import { CurationPanel } from './curation-panel';
 import { StudioPanel } from './studio-panel';
 import { FeedbackPanel } from './feedback-panel';
+import { MomentReportsPanel } from './moment-reports-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/feedback/copy';
@@ -22,7 +23,7 @@ import Link from 'next/link';
  * TabType - Available admin dashboard tabs
  * Defines the different sections available in the admin dashboard
  */
-type TabType = 'curation' | 'studio' | 'links' | 'feedback' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
+type TabType = 'curation' | 'studio' | 'links' | 'feedback' | 'moments' | 'users' | 'reviews' | 'reports' | 'stats' | 'growth' | 'security' | 'audit';
 
 /**
  * AdminDashboard component - Main administrative interface
@@ -55,6 +56,7 @@ export const AdminDashboard: React.FC = () => {
     // Doc 33: games the nightly link check took off the shelves.
     { id: 'links', name: linkCopy.tab, icon: <LinkIcon /> },
     { id: 'feedback', name: feedbackCopy.adm_tab, icon: <FiMessageSquare /> },
+    { id: 'moments', name: t('moment.adm.tab'), icon: <FiFlag /> },
     { id: 'users', name: t('adm.tabUsers'), icon: <FiUsers /> },
     { id: 'reviews', name: t('adm.tabReviews'), icon: <FiFileText /> },
     { id: 'reports', name: t('adm.tabReports'), icon: <FiFlag /> },
@@ -115,6 +117,7 @@ export const AdminDashboard: React.FC = () => {
         {/* Conditional rendering of tab content based on active tab */}
         {activeTab === 'links' && <LinkHealthPanel />}
         {activeTab === 'feedback' && <FeedbackPanel />}
+        {activeTab === 'moments' && <MomentReportsPanel />}
         {activeTab === 'users' && <UserManagement />}
         {activeTab === 'reviews' && <ReviewManagement />}
         {activeTab === 'reports' && <ReportManagement />}

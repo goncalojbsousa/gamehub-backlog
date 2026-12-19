@@ -5808,6 +5808,164 @@ const pt: Catalogue = {
         "Chip grande",
     "chip.growth.navigator":
         "Chip navegador",
+    "moment.name":
+        "Momentos Game9K",
+    "moment.button":
+        "Enviar um momento",
+    "moment.title":
+        "Enviar um Momento Game9K",
+    "moment.kind.SCORE":
+        "Cartão de pontos",
+    "moment.kind.CHEER":
+        "Chip comemorando",
+    "moment.kind.SCENE":
+        "Cena do jogo",
+    "moment.note.BEAT":
+        "Alguém consegue superar?",
+    "moment.note.TOGETHER":
+        "Joga comigo",
+    "moment.note.FUN":
+        "Esse jogo é muito divertido",
+    "moment.note.PROUD":
+        "Desta vez eu consegui!",
+    "moment.note.RELAX":
+        "Ótimo para relaxar",
+    "moment.style":
+        "Tipo",
+    "moment.line":
+        "Mensagem",
+    "moment.to":
+        "Enviar para",
+    "moment.members":
+        "{n} pessoas",
+    "moment.rule":
+        "Cada pessoa pode ver 1 vez. Ele se apaga sozinho após 24 horas.",
+    "moment.preview":
+        "Prévia",
+    "moment.send":
+        "Enviar",
+    "moment.cancel":
+        "Cancelar",
+    "moment.sending":
+        "Enviando…",
+    "moment.sent":
+        "Enviado para {groups}.",
+    "moment.withdraw":
+        "Retirar",
+    "moment.withdrawn":
+        "Retirado",
+    "moment.takeDown":
+        "Remover",
+    "moment.points":
+        "{score} pontos",
+    "moment.record":
+        "Novo recorde de {name}",
+    "moment.challenge":
+        "Desafiar de volta",
+    "moment.playSame":
+        "Jogar este jogo",
+    "moment.playTogether":
+        "Jogar também",
+    "moment.more":
+        "Mais",
+    "moment.mute":
+        "Ocultar momentos de {name}",
+    "moment.muted":
+        "Os momentos de {name} estão ocultos. Mostre de novo nas configurações do grupo.",
+    "moment.unmute":
+        "Mostrar de novo",
+    "moment.mutedTitle":
+        "Ocultos",
+    "moment.report":
+        "Denunciar",
+    "moment.reportTitle":
+        "Por que denunciar?",
+    "moment.reason.SPAM":
+        "Incômodo, demais",
+    "moment.reason.MEAN":
+        "Provocação ou bullying",
+    "moment.reason.NOT_ME":
+        "Não fui eu que enviei",
+    "moment.reason.OTHER":
+        "Outro motivo",
+    "moment.reported":
+        "Obrigado. A equipe Game9K vai verificar.",
+    "moment.seen":
+        "Você já viu este momento.",
+    "moment.expired":
+        "Este momento já se apagou.",
+    "moment.missing":
+        "Não foi possível abrir este momento.",
+    "moment.signIn":
+        "Entre para enviar aos seus grupos",
+    "moment.later":
+        "Depois",
+    "moment.birthYear":
+        "Informe ao Game9K seu ano de nascimento antes de enviar a um grupo.",
+    "moment.noGroup":
+        "Você ainda não está em um grupo. Crie um ou entre com um código.",
+    "moment.openGroups":
+        "Abrir Amigos",
+    "moment.familyOnly":
+        "Com menos de 18 anos, você pode enviar para grupos de família.",
+    "moment.blocked":
+        "Você não pode enviar momentos por enquanto.",
+    "moment.slowDown":
+        "Você enviou 10 momentos hoje. Envie mais amanhã.",
+    "moment.again":
+        "Esta rodada já está nesse grupo.",
+    "moment.noScore":
+        "O servidor ainda não registrou a pontuação. Envie o Chip comemorando.",
+    "moment.oldest":
+        "Este grupo já tem 3 momentos seus. Enviar outro retira o mais antigo.",
+    "moment.error":
+        "Não foi possível enviar. Tente de novo.",
+    "moment.loadError":
+        "Não foi possível carregar. Tente de novo.",
+    "moment.retry":
+        "Tentar de novo",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "às {time}",
+    "moment.viewers":
+        "{n} viram",
+    "moment.rowTitle":
+        "Momentos",
+    "moment.sentTitle":
+        "Você enviou",
+    "moment.expiredShort":
+        "Expirado",
+    "moment.receive":
+        "Receber momentos neste grupo",
+    "moment.close":
+        "Fechar",
+    "moment.open":
+        "Abrir o momento de {name}, {game}",
+    "moment.empty":
+        "Nenhum momento novo. Termine uma rodada e toque em \"Enviar um momento\" para compartilhar com o grupo.",
+    "moment.ownNote":
+        "Este é um momento que você enviou.",
+    "moment.adm.tab":
+        "Momentos",
+    "moment.adm.intro":
+        "Momentos denunciados. Só uma cópia dos dados (não há imagens). Guardados 90 dias após o tratamento.",
+    "moment.adm.pending":
+        "Pendentes",
+    "moment.adm.all":
+        "Todos",
+    "moment.adm.empty":
+        "Nenhuma denúncia.",
+    "moment.adm.resolve":
+        "Resolvido",
+    "moment.adm.dismiss":
+        "Descartar",
+    "moment.adm.block":
+        "Resolver e bloquear envios por 7 dias",
+    "moment.adm.count":
+        "{n} denúncias sobre esta pessoa em 30 dias",
+    "moment.adm.blocked":
+        "Envio bloqueado até {time}",
 };
 
 export default pt;
