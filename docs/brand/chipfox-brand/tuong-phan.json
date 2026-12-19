@@ -1,0 +1,137 @@
+{
+  "palette": [
+    {
+      "name": "Cam Chíp",
+      "hex": "#F97316",
+      "use": "Lông, mảng lớn, nút phụ trên nền tối"
+    },
+    {
+      "name": "Cam chữ",
+      "hex": "#C2410C",
+      "use": "Chữ \"Fox\", chữ cam trên nền sáng"
+    },
+    {
+      "name": "Kem",
+      "hex": "#FFF7ED",
+      "use": "Mặt, bụng, chóp đuôi, nền thẻ"
+    },
+    {
+      "name": "Xanh Chíp",
+      "hex": "#2563EB",
+      "use": "Khăn, nút chính (= Game9K)"
+    },
+    {
+      "name": "Vàng sao",
+      "hex": "#FBBF24",
+      "use": "Ghim sao, ánh mắt, ngôi sao chạm"
+    },
+    {
+      "name": "San hô",
+      "hex": "#FB7185",
+      "use": "Má, miệng, lửa tàu; chỉ trang trí"
+    },
+    {
+      "name": "Xanh đêm",
+      "hex": "#1E1B4B",
+      "use": "Viền, chữ, nền tối (= Game9K)"
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "#1E1B4B",
+      "bg": "#FFFFFF",
+      "r": 15.99,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#1E1B4B",
+      "bg": "#FFF7ED",
+      "r": 15.06,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#FFFFFF",
+      "bg": "#1E1B4B",
+      "r": 15.99,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#FFFFFF",
+      "bg": "#0B1026",
+      "r": 18.81,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#C2410C",
+      "bg": "#FFFFFF",
+      "r": 5.18,
+      "grade": "AA"
+    },
+    {
+      "fg": "#C2410C",
+      "bg": "#FFF7ED",
+      "r": 4.88,
+      "grade": "AA"
+    },
+    {
+      "fg": "#F97316",
+      "bg": "#1E1B4B",
+      "r": 5.7,
+      "grade": "AA"
+    },
+    {
+      "fg": "#F97316",
+      "bg": "#0B1026",
+      "r": 6.71,
+      "grade": "AA"
+    },
+    {
+      "fg": "#FBBF24",
+      "bg": "#1E1B4B",
+      "r": 9.58,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#FBBF24",
+      "bg": "#0B1026",
+      "r": 11.27,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#FFFFFF",
+      "bg": "#2563EB",
+      "r": 5.17,
+      "grade": "AA"
+    },
+    {
+      "fg": "#1E1B4B",
+      "bg": "#FBBF24",
+      "r": 9.58,
+      "grade": "AAA"
+    },
+    {
+      "fg": "#1E1B4B",
+      "bg": "#F97316",
+      "r": 5.7,
+      "grade": "AA"
+    },
+    {
+      "fg": "#F97316",
+      "bg": "#FFFFFF",
+      "r": 2.8,
+      "grade": "Không đạt"
+    },
+    {
+      "fg": "#FBBF24",
+      "bg": "#FFFFFF",
+      "r": 1.67,
+      "grade": "Không đạt"
+    },
+    {
+      "fg": "#FB7185",
+      "bg": "#FFFFFF",
+      "r": 2.69,
+      "grade": "Không đạt"
+    }
+  ]
+}

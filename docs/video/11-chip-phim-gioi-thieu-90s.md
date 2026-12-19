@@ -1,0 +1,45 @@
+# 11 · Phim hoạt hình 90 giây: "Chíp giới thiệu Game9K"
+
+**Mục tiêu:** giới thiệu cổng Game9K qua người bạn Chíp (ChipFox): game hay đã chọn lọc, một chạm là chơi, chơi cùng gia đình và bạn bè, Hành trình Hệ Mặt Trời, và tinh thần "Chơi để hiểu thế giới, sống để thương nhau".
+**Dùng cho:** trang Giới thiệu (`/about`), YouTube, buổi gặp đối tác và studio. Bản cắt 60 giây: bỏ cảnh 6, 9, 11 (ghi ở cột cuối).
+**Khung:** gốc 16:9, giữ nhân vật và chữ ở dải giữa để cắt 9:16.
+**Giọng phim:** ấm, vui, tò mò, kiểu hoạt hình gia đình. Chíp là người dẫn chuyện duy nhất (luật 03); có thêm giọng dẫn trung tính ở vài câu.
+**Trạng thái:** kịch bản đề xuất 19/12/2026, chờ duyệt. Theo luật [`docs/quy-tac/02`](../quy-tac/02-noi-dung-an-toan.md) và quy tắc chung ở [`README.md`](README.md). Bản 30 giây: [`10-chip-quang-cao-30s.md`](10-chip-quang-cao-30s.md).
+
+## Cảnh có giao diện thật
+
+Cảnh 3, 4, 5, 8, 10 ghép **quay màn hình thật** của game9k.com (khung điện thoại 390×844) vào hoạt hình: Chíp đứng cạnh hoặc chỉ vào điện thoại. Ảnh bìa game bên thứ ba phải làm mờ (như `tools/film/capture.mjs`). Không để AI vẽ lại giao diện.
+
+## Bảng cảnh
+
+| # | Thời lượng | Hình ảnh | Máy quay | Lời (VI) | Lời (EN) | Chữ trên màn hình | Âm thanh, nhạc | Bản 60s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0–5s | Intro logo Game9K (huy hiệu A) bật vào, vòng sáng (theo file 01). | Thẻ, phóng nhẹ | — | — | **Game9K** | Âm hiệu "pop" + vòng sáng. | Giữ (3s) |
+| 2 | 5–12s | Bình minh trên đồi cỏ. Chíp ngủ cuộn đuôi dưới gốc cây, tỉnh dậy, dụi mắt, vẫy tay ra máy. | Toàn cảnh → trung cảnh | Chíp: "Chào bạn! Mình là Chíp, chú cáo nhỏ ở Trái Đất." | Chip: "Hi! I'm Chip, a little fox from Earth." | — | Nhạc nền vào (tự làm, 108 BPM, marimba, guitar gảy). Chim hót. | Giữ |
+| 3 | 12–20s | Chíp kéo một chiếc điện thoại to bằng mình ra giữa cỏ. Trong máy: **quay màn hình thật** trang chủ Game9K, cuộn kệ game. | Trung cảnh, đẩy vào màn hình | Chíp: "Đây là Game9K. Hơn hai nghìn game hay đã chọn lọc, chơi ngay trên trình duyệt." | Chip: "This is Game9K. Over two thousand hand-picked games, right in your browser." | **2.000+ game tuyển chọn · Miễn phí** | "Vút" khi cuộn. | Giữ |
+| 4 | 20–27s | Ngón tay chạm thẻ "Ghép số 2048", game mở ngay (**quay thật**). Chíp giơ hai tay. | Cận màn hình | Chíp: "Không cài đặt, không phải đăng ký trước. Một chạm là chơi!" | Chip: "No install, no sign-up first. One tap to play!" | **Một chạm là chơi** | "Pop" khi chạm, "ting" khi ghép số. | Giữ |
+| 5 | 27–35s | Phòng khách buổi tối khoảng 8 giờ (hoạt hình): bà, bố, mẹ, hai con. Con gái mở nhóm gia đình, hiện mã QR (**quay thật**), bố quét. Rồi hai điện thoại chạm nhau, Chíp nhảy từ máy này sang máy kia. | Trung cảnh, lia qua mọi người | Chíp: "Rủ cả nhà vào nhóm: quét mã, hay chạm Chíp giữa hai điện thoại." | Chip: "Bring the family: scan the code, or tap Chip between two phones." | **Nhóm gia đình · QR** / **Chạm Chíp (NFC) · Sắp ra mắt** | "Bíp" khi quét, "boing" khi Chíp nhảy. | Giữ |
+| 6 | 35–42s | Cả nhà chơi: bà và cháu chơi Ô ăn quan, bố và con trai đấu Cờ caro. Mỗi ván, ngôi sao vàng bay vào thanh XP chung. | Lia ngang chậm | Dẫn: "Mỗi ván ai chơi cũng góp XP cho cả nhóm." | VO: "Every game anyone plays adds XP for the whole group." | **XP chung của cả nhà** | "Ting" theo nhịp nhạc. | Bỏ |
+| 7 | 42–50s | Trái Đất 3D của nhóm: cối xay gió mới mở bắt đầu quay, mây kéo mưa nhẹ, hàng dừa đung đưa (**cảnh 3D thật** `src/features/pocket-world`). Bên cạnh, giàn giáo 9KShip lắp thêm từng mảnh. | Bay vòng quanh quả cầu nhỏ | Chíp: "XP giúp mình chăm Trái Đất và đóng 9KShip. Nhìn kìa, gió làm cối xay quay đó!" | Chip: "XP helps us care for Earth and build the 9KShip. Look, the wind turns the windmill!" | **Chặng 1 · Trái Đất** / **9KShip · Sắp ra mắt** | Gió thổi nhẹ, mưa lách tách (tự tổng hợp). | Giữ |
+| 8 | 50–56s | Sân trường giờ ra chơi (không tên trường, không biển hiệu): bốn bạn nhỏ vào một phòng chơi Đấu pháo tuyết (**quay thật**). Chíp làm trọng tài, giơ cờ. | Trung cảnh, máy cầm tay nhẹ | Chíp: "Bạn bè thì vào phòng chơi cùng, tới bốn người, miễn phí." | Chip: "Friends can share a room, up to four players, free." | **Phòng chơi 4 người · Miễn phí** | Tiếng cười (tự thu hoặc CC0). | Giữ (4s) |
+| 9 | 56–62s | Chiều tối, Chíp ngáp, chỉ vào đồng hồ trên điện thoại; bạn nhỏ cất máy, ra vườn đá bóng với bố. Chíp nằm ngủ trên ghế. | Trung cảnh tĩnh | Chíp: "Chơi đủ rồi thì nghỉ nhé. Tiến trình vẫn còn, mai mình chơi tiếp." | Chip: "Had enough? Take a break. Your progress is saved." | — | Nhạc lắng, tiếng dế. | Bỏ |
+| 10 | 62–70s | Sáng hôm sau, thanh XP nhóm đầy. 9KShip hoàn thiện; cả nhà và bạn bè vẫy. Đếm ngược, tàu co chân đáp, cất cánh. Chíp ngồi sau cửa sổ tròn. | Máy đứng yên → ngước theo tàu | Mọi người: "Ba, hai, một… bay nào!" | All: "Three, two, one… lift off!" | **9KShip · Sắp ra mắt** | Đếm, động cơ êm, "vút", nhạc cao trào. | Giữ |
+| 11 | 70–77s | Vũ trụ. Bản đồ Hệ Mặt Trời thật (**quay thật** `/journey/system`, chế độ "Dễ nhìn"): đường đi 10 chặng Trái Đất → Mặt Trăng → Sao Hỏa → … → Mặt Trời. 9KShip đáp Mặt Trăng bằng chân lò xo; sang Sao Hỏa, 9KCar sáu bánh lăn ra khỏi khoang. | Lia theo tàu, rồi thu nhỏ ra toàn hệ | Chíp: "Mười chặng, đúng thứ tự, đúng vị trí thật của các hành tinh. Mặt Trăng nhẹ lắm, chỉ bằng một phần sáu Trái Đất!" | Chip: "Ten stages, in order, at the planets' real positions. The Moon pulls only a sixth as hard as Earth!" | **10 chặng Hệ Mặt Trời** / **9KCar · Sắp ra mắt** | Synth bay bổng; không tiếng động trong chân không. | Bỏ |
+| 12 | 77–84s | Mặt Trăng, Trái Đất mọc ở chân trời. Chíp nhìn qua cửa sổ tàu; ghép hình nhỏ: cả nhà ở Trái Đất ngước lên trời, vẫy. | Máy lùi chậm, toàn cảnh | Dẫn: "Chung tay chăm sóc thế giới được trao tặng, và thương yêu nhau. Chơi để hiểu thế giới, sống để thương nhau." | VO: "Let's care for the world we were given, and love one another. Play to understand the world, live to love one another." | **Chơi để hiểu thế giới, sống để thương nhau** | Nhạc dịu, chuông một nốt. | Giữ |
+| 13 | 84–90s | Nền trắng, lockup ChipFox · Game9K; dòng nhỏ "Game9K chỉ đưa ra những gì thật tốt đẹp." | Thẻ kết | Chíp: "Một chạm là chơi. Hẹn bạn ở game9k.com!" | Chip: "One tap to play. See you at game9k.com!" | **Một chạm là chơi · game9k.com** | Âm hiệu "pop", nhạc kết. | Giữ |
+
+Bản 60 giây: cảnh 1 (3s), 2, 3, 4, 5, 7, 8 (4s), 10, 12, 13; tổng khoảng 60 giây.
+
+## Kiểm luật trước khi duyệt
+
+- Tính năng chưa có (đóng 9KShip, chạm Chíp NFC, 9KCar) đều có chữ **"Sắp ra mắt"**.
+- Cảnh 5 lúc 8 giờ tối, cảnh 9 nhắc nghỉ: không trẻ em chơi khuya (file 00 mục 3).
+- Không trích nguyên văn Kinh Thánh, không chữ "Lễ …"; tuyên ngôn nói bằng lời thường (A6).
+- Không người ngoài hành tinh, UFO, chuyện kỳ bí (A8); không bài, xúc xắc, tiền, coin, vòng quay, hộp quà (A1–A3).
+- Không logo, nhân vật hay tàu vũ trụ của hãng khác; 9KShip là thiết kế riêng.
+- Người là nhân vật hoạt hình, không có thật, không tên trường, không địa chỉ.
+- Số liệu: "hơn 2.000 game" theo `docs/video/00` (khoảng 2.177 game, 17/12/2026); trọng lực Mặt Trăng khoảng 1/6 Trái Đất; vị trí hành tinh theo phần tử quỹ đạo JPL (luật 03).
+
+## Nhạc và âm thanh
+
+Như bản 30 giây ([file 10](10-chip-quang-cao-30s.md#nhạc-và-âm-thanh)): nhạc nền và hiệu ứng **tự làm** (tổng hợp bằng mã như `tools/film/audio.py`, hoặc soạn trong LMMS), tiếng người tự thu có giấy đồng ý, hoặc tiếng **CC0** ghi rõ tên file, tác giả và URL trong bảng nguồn của bản dựng. Không dùng nhạc có bản quyền của người khác.
