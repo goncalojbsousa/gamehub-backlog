@@ -282,3 +282,16 @@ export function limitState(minor: boolean, dayMs: number, dayLimitMs: number): L
     if (left <= 0) return 'hit';
     return left <= LIMIT_WARN_MS ? 'warn' : 'ok';
 }
+
+/**
+ * Cầu tâm trạng sang chip-kit (public/g/chip-kit.js, đợt 2): the page writes Chip's mood to
+ * localStorage under this key (same origin as the game frames); the kit reads it on the end
+ * screen and, when Chip is sleepy, adds one line suggesting a break. Only the mood label and
+ * the time go there: nothing about the player.
+ */
+export const MOOD_BRIDGE_KEY = 'g9kc_mood';
+/** The kit ignores a mood older than this. */
+export const MOOD_BRIDGE_MAX_AGE_MS = 3 * 60 * 60_000;
+export function moodBridgeValue(mood: ChipMood, now: Date): string {
+    return JSON.stringify({ m: mood, at: now.getTime() });
+}

@@ -5792,6 +5792,22 @@ const pt: Catalogue = {
         "Gorros, óculos e cachecóis para o Chip, e peças para a 9KShip. Ganhe jogando e avançando na Jornada, sempre sabendo o que vem a seguir.",
     "chip.garage.cta":
         "Abrir a garagem",
+    "badge.chipFriend.name":
+        "Melhor amigo do Chip",
+    "badge.chipFriend.desc":
+        "Cuide do Chip em dias diferentes, não precisam ser seguidos.",
+    "chip.profile.title":
+        "O seu Chip",
+    "chip.profile.tricks":
+        "{n}/{total} truques aprendidos",
+    "chip.growth.baby":
+        "Chip bebê",
+    "chip.growth.kid":
+        "Chip pequeno",
+    "chip.growth.grown":
+        "Chip grande",
+    "chip.growth.navigator":
+        "Chip navegador",
 };
 
 export default pt;

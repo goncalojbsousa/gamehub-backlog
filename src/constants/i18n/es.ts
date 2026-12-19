@@ -5792,6 +5792,22 @@ const es: Catalogue = {
         "Gorros, gafas y bufandas para Chip, y piezas para la 9KShip. Se ganan jugando y avanzando en el Viaje, y siempre sabes qué viene después.",
     "chip.garage.cta":
         "Abrir el garaje",
+    "badge.chipFriend.name":
+        "Mejor amigo de Chip",
+    "badge.chipFriend.desc":
+        "Cuida a Chip en días distintos, no hace falta que sean seguidos.",
+    "chip.profile.title":
+        "Tu Chip",
+    "chip.profile.tricks":
+        "{n}/{total} trucos aprendidos",
+    "chip.growth.baby":
+        "Chip bebé",
+    "chip.growth.kid":
+        "Chip pequeño",
+    "chip.growth.grown":
+        "Chip mayor",
+    "chip.growth.navigator":
+        "Chip navegante",
 };
 
 export default es;

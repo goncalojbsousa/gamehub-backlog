@@ -5794,6 +5794,22 @@ const vi = {
         "Mũ, kính, khăn cho Chip và đồ lắp cho tàu 9KShip. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.",
     "chip.garage.cta":
         "Mở Garage",
+    "badge.chipFriend.name":
+        "Bạn thân của Chip",
+    "badge.chipFriend.desc":
+        "Chăm Chip vào nhiều ngày khác nhau, không cần liền nhau.",
+    "chip.profile.title":
+        "Chip của bạn",
+    "chip.profile.tricks":
+        "{n}/{total} trò đã học",
+    "chip.growth.baby":
+        "Chip bé",
+    "chip.growth.kid":
+        "Chip nhỏ",
+    "chip.growth.grown":
+        "Chip lớn",
+    "chip.growth.navigator":
+        "Chip hoa tiêu",
 };
 
 export type TranslationKey = keyof typeof vi;

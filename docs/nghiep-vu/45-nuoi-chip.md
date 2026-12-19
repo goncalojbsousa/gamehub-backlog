@@ -592,7 +592,7 @@ PR #187 (hình Chip) đã merge, nên phiên này làm **đợt 1 của giai đo
 
 Ảnh chụp trên bản build chạy ở máy, các API cần database được giả lập (Hành trình chặng 1, 12%). Ảnh ban đêm là vì lúc chụp đã sau 21:00 giờ Việt Nam.
 
-### 18.1 Chưa làm, để đợt 2 của giai đoạn 1
+### 18.1 Chưa làm ở đợt 1 (cập nhật: phần lớn đã làm ở đợt 2, mục 19; nút Hỏi Chip đã thành hình cáo ở PR #198; thẻ trang chủ cho người mới vẫn chưa làm)
 
 - **Vườn chung và một Chip chung cho nhóm Gia đình** (quyết định 2): cần API đọc `TrackEvent` `chip_care` của các thành viên, và sổ tay "Bố cho Chip ăn".
 - **Sổ tay của Chip**, **đồ của Chip** (nối hệ vật phẩm/Garage khi nhánh đó vào main), **ô Chip trên hồ sơ**.
@@ -600,6 +600,38 @@ PR #187 (hình Chip) đã merge, nên phiên này làm **đợt 1 của giai đo
 - **`chipMood()` cho màn kết quả của chip-kit**: hàm đã sẵn, chờ nhánh chip-kit.
 - **Đổi nút Hỏi Chip sang hình cáo** (`src/components/chat/mascot.tsx` vẫn là robot), theo bước 3 của tài liệu 41. Phần này thuộc phiên linh vật.
 - **Thẻ trang chủ cho người mới chưa có XP:** thẻ Hành trình chỉ hiện khi đã có XP, nên góc Chip cũng vậy. Người mới vào `/chip/home` từ `/chip` hay link chia sẻ.
+
+## 19. Giai đoạn 1, đợt 2: đã làm (19/12/2026)
+
+Làm trên nhánh `claude/chip-care-2`, sau khi PR #188 (đợt 1) và #192 (Garage) đã vào main. **Không có SQL, không có migration.** Mọi thứ đọc từ bảng có sẵn (`TrackEvent`, `FriendGroup`, `FriendGroupMember`) và từ IndexedDB trên máy.
+
+| Phần | Tệp | Ghi chú |
+| --- | --- | --- |
+| **Vườn chung và sổ tay** (quyết định 2) | `src/lib/chip/garden.ts` (hàm thuần), `garden-server.ts`, `src/app/api/chip/garden/route.ts`, `src/lib/chip/use-garden.ts` | `GET /api/chip/garden`, có xác thực người chơi. Trả về nhóm Gia đình đầu tiên của người chơi, biệt danh các thành viên đang chia sẻ, và sổ tay 7 ngày từ `TrackEvent` `chip_care`. Sổ tay **chỉ ghi ngày, không ghi giờ**; mỗi người, mỗi việc, mỗi ngày một dòng; thành viên đã tắt chia sẻ thì bị bỏ ra; không xếp hạng, không đếm ai chăm nhiều hơn. |
+| **Một Chip chung lớn theo nhóm** | `src/app/chip/home/chip-home.tsx` | Ở trong nhóm Gia đình thì phần "Chip lớn lên" dùng Hành trình **của nhóm** (`/api/journey/group/<id>`). Không có nhóm thì dùng Hành trình riêng. Tâm trạng và việc nhỏ vẫn tính trên từng máy; sổ tay gom lại cho cả nhà. |
+| **Đồ của Chip** (nối Garage) | `src/app/chip/home/chip-home-extras.tsx` | Đọc đồ đang đeo từ Garage trên máy (`chipLoadout:<player>`), lọc lại bằng `cleanLoadout` theo đồ đã có, vẽ Chip bằng các lớp SVG giống Garage, kèm "Đã có x/38 món" và nút "Mở Garage". Không mua, không ngẫu nhiên, giữ đúng luật của tài liệu 44. Phần này tải sau trang. |
+| **Ô Chip trên hồ sơ** | `src/components/chip/profile-chip.tsx`, `src/app/user/[username]/profile.tsx` | **Chỉ chủ hồ sơ thấy, trên máy của chính họ**: Chip theo tâm trạng, dáng (bé, nhỏ, lớn, hoa tiêu), số trò đã học, link Nhà của Chip. Người xem hồ sơ của người khác không thấy gì về Chip của người đó. |
+| **Huy hiệu "Bạn thân của Chip"** | `src/lib/player/badges.ts`, `store.ts` (`chipCareDaysOf`), `badges-panel.tsx` | Đếm số ngày Việt Nam **khác nhau** có `chip_care` trên máy chủ. Mốc 7 ngày, rồi 30 ngày, không cần liền nhau. Không cộng XP. |
+| **Cầu `g9kc_mood` cho chip-kit** | `src/lib/chip/care.ts` (`MOOD_BRIDGE_KEY`, `moodBridgeValue`), `use-chip-care.ts`, `public/g/chip-kit.js` | Trang ghi `{m: tâm trạng, at: thời điểm}` vào localStorage. Màn kết thúc của game tự làm đọc giá trị này: nếu Chip **buồn ngủ hoặc đang ngủ** và giá trị được ghi trong 3 giờ gần nhất, thêm một câu "Mình hơi buồn ngủ rồi, mình nghỉ chút nhé?". Chỉ nhắc nghỉ, không bao giờ giục chơi. |
+| Chữ | `src/app/chip/home/copy*.ts` (15 khoá mới × 12 ngôn ngữ), `tools/i18n/batches/nuoi-chip-2.json`, `nuoi-chip-3.json` | Tên linh vật viết "Chip" ở mọi ngôn ngữ. |
+| Test | `tests/player/nuoi-chip.test.ts` (+3), `tests/player/chip-kit.test.ts` (+1), `english-urls.test.ts` (từ `garden`) | |
+
+Đã chạy:
+
+| Bước | Kết quả |
+| --- | --- |
+| `tsc`, `lint` | qua |
+| `test:player` | 740/740 |
+| `test:db` | qua (84 migration) |
+| `next build` | thành công |
+| `perf:budget` | `/` 184,4; `/chip` 171,7/175; `/chip/home` 166,0/175 kB |
+| `test:mobile` | 119/119 |
+
+| 1440×900 (cả trang) | 390×844 |
+| --- | --- |
+| ![Nhà của Chip có vườn chung và sổ tay](anh/45-dot2-chip-home-1440.webp) | ![Chưa có nhóm Gia đình](anh/45-dot2-no-family-390.webp) |
+
+Cả trang trên điện thoại: `anh/45-dot2-chip-home-390-full.webp`. Hành trình nhóm và sổ tay trong ảnh là dữ liệu giả lập, vì máy chạy thử không có database. **Ô Chip trên hồ sơ chưa chụp được**: trang `/user/<tên>` cần database lúc dựng trang.
 
 ## Phụ lục: bản phác
 

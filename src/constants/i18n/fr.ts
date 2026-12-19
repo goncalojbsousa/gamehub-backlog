@@ -5792,6 +5792,22 @@ const fr: Catalogue = {
         "Bonnets, lunettes et écharpes pour Chip, et pièces pour le 9KShip. On les gagne en jouant et en avançant dans le Voyage, et on sait toujours ce qui vient ensuite.",
     "chip.garage.cta":
         "Ouvrir le garage",
+    "badge.chipFriend.name":
+        "Meilleur ami de Chip",
+    "badge.chipFriend.desc":
+        "Prends soin de Chip plusieurs jours, pas forcément d’affilée.",
+    "chip.profile.title":
+        "Ton Chip",
+    "chip.profile.tricks":
+        "{n}/{total} tours appris",
+    "chip.growth.baby":
+        "Bébé Chip",
+    "chip.growth.kid":
+        "Petit Chip",
+    "chip.growth.grown":
+        "Grand Chip",
+    "chip.growth.navigator":
+        "Chip navigateur",
 };
 
 export default fr;

@@ -5792,6 +5792,22 @@ const ko: Catalogue = {
         "Chip의 모자, 고글, 목도리와 9KShip 부품. 게임을 하고 여정을 따라가면 받을 수 있고, 다음에 무엇을 받을지 늘 알 수 있어요.",
     "chip.garage.cta":
         "차고 열기",
+    "badge.chipFriend.name":
+        "Chip의 단짝",
+    "badge.chipFriend.desc":
+        "여러 날에 걸쳐 Chip을 돌봐 주세요. 연속이 아니어도 돼요.",
+    "chip.profile.title":
+        "나의 Chip",
+    "chip.profile.tricks":
+        "재주 {n}/{total}개 배움",
+    "chip.growth.baby":
+        "아기 Chip",
+    "chip.growth.kid":
+        "꼬마 Chip",
+    "chip.growth.grown":
+        "큰 Chip",
+    "chip.growth.navigator":
+        "항해사 Chip",
 };
 
 export default ko;

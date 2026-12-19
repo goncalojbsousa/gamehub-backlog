@@ -14,7 +14,6 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { authHeaders } from '@/src/lib/player/sync';
 import { useChipCare } from '@/src/lib/chip/use-chip-care';
 import {
     FOODS,
@@ -32,41 +31,28 @@ import {
     type CareAction,
     type Food,
 } from '@/src/lib/chip/care';
-import type { JourneyPayload } from '@/src/components/journey/hub/model';
+import dynamic from 'next/dynamic';
+import { useJourney } from '@/src/components/journey/hub/use-journey';
+import { useGarden } from '@/src/lib/chip/use-garden';
 import { fill, useChipHomeCopy } from './copy';
+
+// Đợt 2: the Garage things and the family garden load after the page (Garage words and catalogue).
+const ChipThings = dynamic(() => import('./chip-home-extras').then((m) => m.ChipThings), { ssr: false });
+const FamilyGarden = dynamic(() => import('./chip-home-extras').then((m) => m.FamilyGarden), { ssr: false });
 
 const FOOD_ICON: Record<Food, string> = { chestnut: '🌰', blueberry: '🫐', apple: '🍎' };
 const STROKES_TO_PET = 4;
 
 type Sheet = null | 'feed' | 'pet';
 
-function useJourney(): { data: JourneyPayload | null; loaded: boolean } {
-    const player = useOptionalPlayer();
-    const identity = player?.identity ?? null;
-    const [state, setState] = useState<{ data: JourneyPayload | null; loaded: boolean }>({ data: null, loaded: false });
-    useEffect(() => {
-        if (!identity) return;
-        if (identity.kind === 'ephemeral' || (identity.kind === 'guest' && !identity.registered)) {
-            setState({ data: null, loaded: true });
-            return;
-        }
-        let live = true;
-        void fetch('/api/journey', { credentials: 'same-origin', cache: 'no-store', headers: identity.kind === 'guest' ? authHeaders(identity) : {} })
-            .then((r) => (r.ok ? (r.json() as Promise<JourneyPayload>) : null))
-            .catch(() => null)
-            .then((d) => live && setState({ data: d, loaded: true }));
-        return () => {
-            live = false;
-        };
-    }, [identity]);
-    return state;
-}
-
 export function ChipHome() {
     const c = useChipHomeCopy();
     const player = useOptionalPlayer();
     const care = useChipCare({ onChipHome: true });
-    const journey = useJourney();
+    const { garden, loaded: gardenLoaded } = useGarden();
+    // Cả nhà nuôi chung một Chip (quyết định 2): in a Family group, Chip grows with the group's Journey.
+    const ship = useJourney(garden.group ? { kind: 'group', id: garden.group.id } : { kind: 'me' });
+    const journey = { data: ship.data, loaded: ship.state !== 'loading' };
     const [sheet, setSheet] = useState<Sheet>(null);
     const [said, setSaid] = useState<string | null>(null);
     const [now, setNow] = useState<Date | null>(null);
@@ -195,9 +181,13 @@ export function ChipHome() {
                             ))}
                         </ul>
                     </section>
+                    <div className="grid gap-4 xl:grid-cols-2 xl:items-start">
+                        <FamilyGarden c={c} garden={garden} loaded={gardenLoaded} />
+                    </div>
                 </div>
 
                 <aside className="flex min-w-0 flex-col gap-4">
+                    <ChipThings c={c} journey={journey.data} />
                     <section aria-labelledby="chip-gifts-title" className="rounded-2xl border border-border_detail bg-color_sec p-4">
                         <h2 id="chip-gifts-title" className="text-lg font-bold text-color_text">
                             {c.giftsTitle}

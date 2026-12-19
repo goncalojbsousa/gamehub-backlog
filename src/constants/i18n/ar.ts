@@ -5792,6 +5792,22 @@ const ar: Catalogue = {
         "قبعات ونظارات وأوشحة لـ Chip، وقطع للمركبة 9KShip. تحصل عليها باللعب والتقدم في الرحلة، وتعرف دائمًا ما الذي سيأتي بعد ذلك.",
     "chip.garage.cta":
         "افتح المرآب",
+    "badge.chipFriend.name":
+        "صديق Chip المقرّب",
+    "badge.chipFriend.desc":
+        "اعتنِ بـChip في أيام مختلفة، ولا يلزم أن تكون متتالية.",
+    "chip.profile.title":
+        "Chip الخاص بك",
+    "chip.profile.tricks":
+        "تعلّم {n}/{total} حيل",
+    "chip.growth.baby":
+        "Chip الرضيع",
+    "chip.growth.kid":
+        "Chip الصغير",
+    "chip.growth.grown":
+        "Chip الكبير",
+    "chip.growth.navigator":
+        "Chip الملّاح",
 };
 
 export default ar;

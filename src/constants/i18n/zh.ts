@@ -5792,6 +5792,22 @@ const zh: Catalogue = {
         "给 Chip 的帽子、护目镜和围巾，还有 9KShip 的零件。玩游戏、走旅程就能获得，下一件是什么一目了然。",
     "chip.garage.cta":
         "打开车库",
+    "badge.chipFriend.name":
+        "Chip 的好朋友",
+    "badge.chipFriend.desc":
+        "在不同的日子照顾 Chip，不需要连续。",
+    "chip.profile.title":
+        "你的 Chip",
+    "chip.profile.tricks":
+        "已学会 {n}/{total} 个本领",
+    "chip.growth.baby":
+        "小宝宝 Chip",
+    "chip.growth.kid":
+        "小 Chip",
+    "chip.growth.grown":
+        "大 Chip",
+    "chip.growth.navigator":
+        "领航员 Chip",
 };
 
 export default zh;

@@ -5792,6 +5792,22 @@ const en: Catalogue = {
         "Hats, goggles and scarves for Chip, and parts for the 9KShip. Earn them by playing and travelling the Journey, and always know what comes next.",
     "chip.garage.cta":
         "Open the Garage",
+    "badge.chipFriend.name":
+        "Chip’s best friend",
+    "badge.chipFriend.desc":
+        "Look after Chip on different days, not necessarily in a row.",
+    "chip.profile.title":
+        "Your Chip",
+    "chip.profile.tricks":
+        "{n}/{total} tricks learned",
+    "chip.growth.baby":
+        "Baby Chip",
+    "chip.growth.kid":
+        "Little Chip",
+    "chip.growth.grown":
+        "Big Chip",
+    "chip.growth.navigator":
+        "Navigator Chip",
 };
 
 export default en;

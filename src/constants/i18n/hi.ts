@@ -5792,6 +5792,22 @@ const hi: Catalogue = {
         "Chip के लिए टोपी, चश्मे और स्कार्फ़, और 9KShip के पुर्ज़े। खेलकर और यात्रा में आगे बढ़कर पाएँ, और हमेशा पता रहे कि आगे क्या मिलेगा।",
     "chip.garage.cta":
         "गैराज खोलें",
+    "badge.chipFriend.name":
+        "Chip का पक्का दोस्त",
+    "badge.chipFriend.desc":
+        "अलग-अलग दिनों में Chip की देखभाल करें, लगातार होना ज़रूरी नहीं।",
+    "chip.profile.title":
+        "आपका Chip",
+    "chip.profile.tricks":
+        "{n}/{total} करतब सीखे",
+    "chip.growth.baby":
+        "नन्हा Chip",
+    "chip.growth.kid":
+        "छोटा Chip",
+    "chip.growth.grown":
+        "बड़ा Chip",
+    "chip.growth.navigator":
+        "नाविक Chip",
 };
 
 export default hi;

@@ -27,6 +27,11 @@ import type { PlayComboCategoryId } from '@/src/data/playcombo';
 import { GameControlerIcon } from '@/src/components/svg/game-controler';
 import { FiAlertTriangle } from 'react-icons/fi';
 import { ProfileHighlights } from './profile-highlights';
+import dynamic from 'next/dynamic';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+
+// Nuôi Chip (doc 45, đợt 2): the owner's Chip box, loaded after the page, never for visitors.
+const ProfileChip = dynamic(() => import('@/src/components/chip/profile-chip').then((m) => m.ProfileChip), { ssr: false });
 import { GroupBadgesView } from '@/src/app/gamification/group-badges/badges-view';
 import type { GroupBadgeItem } from '@/src/app/gamification/group-badges/data';
 import type { ProfileHighlights as ProfileHighlightsData } from '@/src/lib/player/pins';
@@ -73,6 +78,8 @@ interface GameProps {
 
 export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, joinDate, userId, isBanned = false, bio, isProfilePublic = true, isPrivateProfile = false, initialStatusCounts, initialReviewCount, highlights, groupBadges }) => {
     const { userRole } = useUser();
+    const viewer = useOptionalPlayer()?.identity;
+    const isOwner = viewer?.kind === 'account' && viewer.userId === userId;
     const { t, locale } = useLanguage();
     const [imageError, setImageError] = useState(false);
     const [activeTab, setActiveTab] = useState<'games' | 'reviews'>('games');
@@ -425,6 +432,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
             {/* Main Content */}
             <div className="relative z-10">
                 <div className="container mx-auto px-4 lg:px-8 py-4">
+                    {isOwner ? <ProfileChip /> : null}
                     {highlights ? <ProfileHighlights data={highlights} /> : null}
                     {isProfilePublic && groupBadges?.length ? <GroupBadgesView items={groupBadges} className="mb-8 shadow-lg" /> : null}
 

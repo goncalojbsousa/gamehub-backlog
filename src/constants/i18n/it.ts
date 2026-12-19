@@ -5792,6 +5792,22 @@ const it: Catalogue = {
         "Cappelli, occhiali e sciarpe per Chip, e pezzi per la 9KShip. Si ottengono giocando e avanzando nel Viaggio, e sai sempre cosa arriva dopo.",
     "chip.garage.cta":
         "Apri il garage",
+    "badge.chipFriend.name":
+        "Migliore amico di Chip",
+    "badge.chipFriend.desc":
+        "Prenditi cura di Chip in giorni diversi, non per forza di seguito.",
+    "chip.profile.title":
+        "Il tuo Chip",
+    "chip.profile.tricks":
+        "{n}/{total} trucchi imparati",
+    "chip.growth.baby":
+        "Chip cucciolo",
+    "chip.growth.kid":
+        "Chip piccolo",
+    "chip.growth.grown":
+        "Chip grande",
+    "chip.growth.navigator":
+        "Chip navigatore",
 };
 
 export default it;

@@ -85,6 +85,26 @@ const hi: ChipHomeCopy = {
     hideOnHome: "होम पेज पर Chip छिपाएँ",
     promise: "Chip कभी भूखा नहीं रहता, बीमार नहीं पड़ता और कहीं नहीं जाता। कुछ दिन दूर रहने पर Chip बस सोया रहा।",
     loading: "Chip जाग रहा है…",
+    gardenTitle: "साझा बगीचा: {name}",
+    gardenHint: "पूरा परिवार मिलकर एक Chip पालता है। Chip समूह की यात्रा के साथ बड़ा होता है।",
+    gardenNoneTitle: "पूरा परिवार मिलकर Chip की देखभाल करे",
+    gardenNone: "परिवार समूह से जुड़ें ताकि घर के सब लोग मिलकर Chip की देखभाल करें।",
+    gardenJoin: "आपके समूह",
+    diaryTitle: "Chip की डायरी",
+    diaryEmpty: "अभी कुछ नहीं। Chip की थोड़ी देखभाल करें, डायरी में कहानी आ जाएगी।",
+    today: "आज",
+    yesterday: "कल",
+    you: "आप",
+    diary: {
+        feed: "{who} ने Chip को खिलाया",
+        feedFood: "{who} ने Chip को {food} खिलाया",
+        pet: "{who} ने Chip को सहलाया",
+        sleep: "{who} ने Chip को सुलाया",
+    },
+    itemsTitle: "Chip का सामान",
+    itemsHint: "Chip ने अभी ये पहने हैं। गैराज में बदलें।",
+    itemsCount: "{have}/{total} चीज़ें मिलीं",
+    openGarage: "गैराज खोलें",
 };
 
 export default hi;

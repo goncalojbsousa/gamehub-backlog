@@ -32,7 +32,7 @@ const APPROVED = new Set(
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
     mandarin square capturing gomoku chess ladder opponents chain fold kit
-    home cheer point sleep think wave
+    home cheer point sleep think wave garden
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
     sunshade trophy blossom back build`.split(/\s+/).filter(Boolean),
