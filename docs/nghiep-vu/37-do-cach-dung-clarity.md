@@ -64,5 +64,5 @@ Hiện Game9K không gửi CSP. Nếu thêm, cho phép: `script-src https://www.
 
 - Chính sách quyền riêng tư (mục “Đo cách dùng trang”, đủ 12 ngôn ngữ): thu gì, không thu gì, không dùng với trẻ em và dưới 18, cách rút lại, liên kết chính sách của Microsoft.
 - `/parents`: tài khoản trẻ em và dưới 18 không bao giờ bị đo.
-- Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (thay khung của Nghị định 13/2023/NĐ-CP từ 01/01/2026, xem `docs/nghiep-vu/47-luat-du-lieu-ca-nhan-2026.md`): đồng ý rõ ràng, tự nguyện, rút lại được; im lặng không phải là đồng ý. Ô hỏi không có lựa chọn mặc định. Điều khoản cụ thể chưa đối chiếu văn bản gốc.
+- Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (thay khung của Nghị định 13/2023/NĐ-CP từ 01/01/2026, xem `docs/nghiep-vu/47-luat-du-lieu-ca-nhan-2026.md`): đồng ý rõ ràng, tự nguyện, rút lại được; im lặng không phải là đồng ý. Ô hỏi không có lựa chọn mặc định. Căn cứ: Luật 91 Điều 9 khoản 4 (im lặng không phải là đồng ý), NĐ 356/2025/NĐ-CP Điều 6 khoản 3 (không đặt mặc định đồng ý); theo bản OCR, cần đối chiếu PDF gốc. Còn thiếu nhật ký đồng ý (NĐ 356 Điều 6 khoản 2), xem K7 ở tài liệu 47.
 - Lời hứa cũ “không SDK theo dõi khi người chơi chưa đồng ý” (luật studio, chuyên gia) nói về game và vẫn đúng: Clarity không bao giờ chạy trong game.
