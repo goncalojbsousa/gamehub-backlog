@@ -36,7 +36,8 @@ const POSES = [
     ['chip-vui-mung', 'Vui mừng', 'Xong chặng, huy hiệu'],
     ['chip-suy-nghi', 'Suy nghĩ', 'Đang tìm, câu đố'],
     ['chip-ngu', 'Ngủ', 'Nhắc nghỉ, giới hạn giờ'],
-    ['chip-dong-tau', 'Đóng tàu', 'Chặng 1 (bản PR #187)'],
+    ['chip-chang-1-trai-dat', 'Chặng 1', 'Đóng 9KShip trên Trái Đất'],
+    ['chip-trong-9kship', 'Trong 9KShip', 'Ảnh chia sẻ "đã tới …"'],
 ];
 
 module.exports = function book(OUT, PALETTE, rows) {
