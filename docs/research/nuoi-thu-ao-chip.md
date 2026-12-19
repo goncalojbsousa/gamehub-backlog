@@ -227,7 +227,7 @@ Trang MDN và caniuse không mở được từ sandbox. Vì vậy số liệu h
 Thêm về QR và thẻ:
 
 - **Camera có sẵn của iPhone và Android đọc QR và mở link**, không cần trang có máy quét ([Apple](https://support.apple.com/en-au/HT208843)). Zalo cũng có máy quét QR.
-  - Nếu mã QR chứa link `https://game9k.com/c/<mã>` thì **mọi máy** đều dùng được.
+  - Nếu mã QR chứa link `https://game9k.com/chip/meet/<code>` thì **mọi máy** đều dùng được.
   - Máy quét trong trang chỉ là phần thêm.
 - **BarcodeDetector** (máy quét có sẵn trong trình duyệt):
   - có trên Chrome Android 83+;

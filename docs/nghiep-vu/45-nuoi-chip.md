@@ -179,7 +179,7 @@ Chíp lớn theo **Hành trình 10 chặng** và học trò mới theo **9 cấp
 | Nơi | Hiện gì | Ghi chú bố cục |
 | --- | --- | --- |
 | **Trang chủ: góc Chíp** | Thẻ nhỏ: ảnh Chíp, một câu, nhãn tâm trạng, % đóng tàu, nút "Cho ăn" và "Nhà của Chíp" | Điện thoại: **sau hàng game đầu tiên**, không bao giờ trên cùng (P2). Máy tính: cột phụ, trên thẻ thử thách ngày. Có thể gộp với thẻ Hành trình của PR #187 thành một thẻ. |
-| **Trang "Nhà của Chíp"** (`/chip/nha`, hoặc một thẻ trong `/chip` đang có) | Vườn nhà Chíp, việc nhỏ, lớn lên, gia đình, sổ tay, đồ của Chíp, nút "▶ Chơi game cùng Chíp" | Bố cục cột chính + cột phụ 24rem theo skill `game9k-screen-space`. Nút chơi game ở màn đầu điện thoại. |
+| **Trang "Nhà của Chíp"** (`/chip/home`, đã duyệt 19/12/2026) | Vườn nhà Chíp, việc nhỏ, lớn lên, gia đình, sổ tay, đồ của Chíp, nút "▶ Chơi game cùng Chíp" | Bố cục cột chính + cột phụ 24rem theo skill `game9k-screen-space`. Nút chơi game ở màn đầu điện thoại. |
 | **Hồ sơ** | Ảnh Chíp đúng dáng hiện tại, trò đã học | Một ô nhỏ. Hồ sơ riêng tư mặc định (A7). |
 | **Màn kết quả của chip-kit** | Chỉ đổi tư thế theo `chipMood()`: hào hứng khi phá kỷ lục, buồn ngủ khi đã chơi lâu | Thuộc phiên chip-kit. Nuôi Chíp không thêm nút hay việc nhỏ vào đây. |
 | **Lúc đang chơi game** (`/play/*`, khung game, toàn màn hình) | **Không hiện gì** | "Lúc chơi chỉ thấy game." |
@@ -303,14 +303,36 @@ Lý do:
   - Gia đình cần phần vật phẩm và chip-kit ổn định trước.
   - Rive tốn 0,4–1 MB WASM, chỉ đáng khi bản nhỏ chứng minh được giá trị.
 
-## 11. Chủ dự án cần quyết
+## 11. Quyết định của chủ dự án (19/12/2026)
 
-1. **Làm nhỏ giai đoạn 1** sau khi duyệt hình Chíp ở PR #187? (khuyến nghị: có)
-2. Nhóm Gia đình mặc định **một Chíp chung**? (khuyến nghị: có)
-3. Việc nhỏ (cho ăn, vuốt ve…) **không cộng XP**? (khuyến nghị: không cộng)
-4. Dùng nhãn "thèm hạt dẻ" thay cho "đói", và chỉ hiện trong trang Nhà của Chíp? (khuyến nghị: có)
-5. Trang ở `/chip/nha` hay thành một thẻ trong `/chip` (Điện thoại của Chíp) đang có? (khuyến nghị: thẻ trong `/chip`, để một chỗ cho Chíp)
-6. Gộp góc Chíp với thẻ Hành trình "Cùng Chíp đóng tàu Hạt Dẻ" của PR #187 thành **một thẻ** trên trang chủ? (khuyến nghị: gộp, để trang chủ không thêm khối)
+> Chủ dự án (nguyên văn): "ok cả 6. Trang Nhà của Chíp đặt ở /chip/nha: nên nhưng sửa tất cả các link đều phải tiếng English cho đồng bộ SEO quốc tế."
+
+| # | Câu hỏi | Quyết định |
+| --- | --- | --- |
+| 1 | Làm nhỏ giai đoạn 1 sau khi duyệt hình Chíp ở PR #187? | **Đồng ý.** |
+| 2 | Nhóm Gia đình mặc định một Chíp chung? | **Đồng ý.** Xem lưu ý dưới bảng về chỗ nối với "mỗi điện thoại một Chíp" (mục 12.1). |
+| 3 | Việc nhỏ (cho ăn, vuốt ve…) không cộng XP? | **Đồng ý: không cộng XP.** |
+| 4 | Nhãn "thèm hạt dẻ" thay cho "đói", chỉ hiện trong trang Nhà của Chíp? | **Đồng ý.** |
+| 5 | Đường dẫn trang Nhà của Chíp? | **`/chip/home`.** Chủ dự án chọn trang riêng (không phải thẻ trong `/chip`), và mọi đường dẫn phải là tiếng Anh (skill `game9k-english-urls`). |
+| 6 | Gộp góc Chíp với thẻ Hành trình "Cùng Chíp đóng tàu Hạt Dẻ" thành một thẻ trên trang chủ? | **Đồng ý: một thẻ.** |
+
+**Đường dẫn trong đề xuất (theo `game9k-english-urls`).** Chưa có đường dẫn nào được tạo trong app, nên không cần chuyển hướng 301.
+
+| Bản đầu của đề xuất | Dùng |
+| --- | --- |
+| `/chip/nha` | `/chip/home` |
+| `/c/<mã>` (mở bằng QR Chạm Chíp) | `/chip/meet/<code>` |
+| (link trong thẻ NFC, thú bông) | `/chip/tag/<code>` |
+| `/e/<mã sự kiện>` (QR in ở sự kiện) | `/chip/event/<code>` |
+| API | `/api/chip/care`, `/api/chip/meet`, `/api/chip/tag` |
+
+Tên sự kiện outbox (`chip_care`, `chip_meet`, `chip_event`), khoá IndexedDB và tên thư mục `docs/` không phải URL, nên giữ nguyên.
+
+**Lưu ý về quyết định 2.** Sau đó chủ dự án nói thêm "NFC của điện thoại các thành viên trong gia đình, bạn bè, cũng là đại diện cho một cuốn chip". Đề xuất ghép hai ý như sau, **chờ chủ dự án xác nhận** (mục 17, câu 2):
+
+- Cả nhà có **một Chíp chung**: lớn lên theo Hành trình của nhóm Gia đình, sống trong vườn chung, lái tàu chung.
+- Mỗi điện thoại hiện **"Chíp của <tên>"**, là cách Chíp chung đi theo từng người: phụ kiện riêng, dùng để Chạm Chíp.
+- Lớn lên, vườn, tàu và sổ tay vẫn là chung.
 
 
 ---
@@ -338,13 +360,14 @@ Bốn sợi nối:
 | **Họ nhà Cún** | Mỗi người trong nhà có một Chíp riêng, có thể chọn một **vai** trong Họ nhà Cún (ví dụ Chíp của bà là "bà Cún") khi PR #187 chốt gia phả. Chạm điện thoại là "họ hàng gặp nhau". |
 | **Người thật** | Chíp nhắc nghỉ, vận động, gặp người thân. Mọi phần thưởng "ngoài đời" đều cố định và chỉ đến từ việc **gặp nhau thật**: không GPS, không may rủi. |
 
-### 12.1 Sửa mục 5.3 theo quyết định trụ 2
+### 12.1 Một Chíp chung, mỗi điện thoại một "Chíp của tôi" (chờ xác nhận)
 
-Chủ dự án muốn **mỗi điện thoại là một Chíp**. Vì vậy mục 5.3 đổi như sau:
+Đã duyệt (mục 11, câu 2): **nhóm Gia đình dùng chung một Chíp.** Ý sau của chủ dự án là mỗi điện thoại cũng đại diện cho một Chíp. Đề xuất ghép hai ý:
 
-- **Mỗi người một Chíp** (ở điện thoại và hồ sơ), có phụ kiện riêng, tâm trạng riêng.
-- **Cả nhà chung một vườn và một con tàu** (Hành trình của nhóm Gia đình). Vườn là nơi các Chíp của nhà ở cùng nhau. Sổ tay ghi "Chíp của bố cho ăn, Chíp của Minh chơi đùa".
-- Nhóm bạn: mỗi người một Chíp, chung hành tinh nhóm như hiện có.
+- **Chíp chung của nhà:** lớn lên theo Hành trình nhóm, sống trong vườn chung, lái tàu chung. Việc nhỏ của ai cũng chăm cho Chíp này. Sổ tay ghi "Bố cho Chíp ăn, Minh chơi đùa với Chíp".
+- **"Chíp của <tên>" trên mỗi điện thoại:** là Chíp chung đi theo từng người, đeo phụ kiện người đó chọn (từ hệ vật phẩm). Có thể mang một **vai** trong Họ nhà Cún khi PR #187 chốt gia phả. Đây là thứ dùng để Chạm Chíp (mục 14).
+- **Người không ở nhóm Gia đình nào:** có Chíp riêng như mục 2–4.
+- **Nhóm bạn:** mỗi người giữ "Chíp của tôi", chung hành tinh nhóm như hiện có.
 - Cột `FriendGroup.chipMode` trong bản nháp mục 8.3 **không cần nữa**. Chỉ còn `Player.chipName` nếu cho đặt tên.
 
 ## 13. Trụ 1 · Chíp đi cùng ngoài đời, nhưng không cần GPS
@@ -365,7 +388,7 @@ Học **cách làm** của game theo vị trí: ra ngoài, thấy thú ảo tron
 | Cách | Người chơi làm gì | Kỹ thuật | Dữ liệu |
 | --- | --- | --- | --- |
 | **A. "Chíp ở phòng bạn" (AR tại chỗ)** | Ở trang Nhà của Chíp, bấm "Xem Chíp ở đây". Chíp 3D đứng trên bàn, sàn nhà, vẫy tay, làm trò đã học. Có thể chụp ảnh bằng chức năng sẵn của máy, ảnh lưu trong máy người chơi. | `@google/model-viewer` (Apache-2.0), tải lười khi bấm (~143–289 KB + mô hình ~1 MB). iPhone: Quick Look (file USDZ). Android: Scene Viewer hoặc WebXR. | Không. Trang không đụng camera. |
-| **B. "Chíp ở sự kiện" (mã QR in)** | Ở sự kiện có người lớn tổ chức (trường học, ngày hội, quầy Game9K), quét áp phích có mã QR, nhận một sticker cố định "Đã gặp Chíp ở <tên sự kiện>". | Link thường `https://game9k.com/e/<mã sự kiện>`, mở bằng camera có sẵn của máy. Tuỳ chọn: MindAR (MIT) để Chíp hiện lên áp phích; thư viện gần như ngừng, chỉ dùng nếu thật cần. | Một `TrackEvent` `chip_event`. Không vị trí. Mã sự kiện do Game9K tạo, có hạn. |
+| **B. "Chíp ở sự kiện" (mã QR in)** | Ở sự kiện có người lớn tổ chức (trường học, ngày hội, quầy Game9K), quét áp phích có mã QR, nhận một sticker cố định "Đã gặp Chíp ở <tên sự kiện>". | Link thường `https://game9k.com/chip/event/<code>`, mở bằng camera có sẵn của máy. Tuỳ chọn: MindAR (MIT) để Chíp hiện lên áp phích; thư viện gần như ngừng, chỉ dùng nếu thật cần. | Một `TrackEvent` `chip_event`. Không vị trí. Mã sự kiện do Game9K tạo, có hạn. |
 | **C. "Cùng Chíp ngắm trời"** | Vào giờ của Hẹn giờ thiên văn (đã có), Chíp nhắc nhẹ trong trang "ra cửa sổ nhìn Mặt Trăng" và nhận huy hiệu "Tôi đã ở đó" như hiện nay. | Dùng `src/lib/astro` và AstroPresence sẵn có. | Như hiện có. Không vị trí. |
 
 Không đề xuất AR theo vị trí (AR.js chế độ GPS), bản đồ thú ảo hay điểm hẹn ngoài đường.
@@ -380,7 +403,7 @@ Không đề xuất AR theo vị trí (AR.js chế độ GPS), bản đồ thú 
 | Chạm hai điện thoại trực tiếp (Android Beam) đã bỏ, web không làm được | **Đúng.** Gỡ hẳn ở Android 14. Web NFC chỉ đọc và ghi **thẻ**. |
 | iPhone đọc được thẻ NFC dán sẵn chứa URL ngay ngoài trình duyệt | **Đúng**, từ iPhone XS, máy hiện thông báo để mở link. Không ghi được từ web. |
 
-Thêm một điểm làm cách QR mạnh hơn: **camera có sẵn của iPhone và Android, và cả Zalo, đọc QR và mở link luôn.** Nếu QR chứa link `https://game9k.com/c/<mã>` thì người quét **không cần mở Game9K trước**, không cần thư viện quét trong trang. Nút "Quét" trong trang chỉ là phần thêm: dùng `BarcodeDetector` có sẵn trên Chrome Android; máy khác thì nhắc "mở camera của máy".
+Thêm một điểm làm cách QR mạnh hơn: **camera có sẵn của iPhone và Android, và cả Zalo, đọc QR và mở link luôn.** Nếu QR chứa link `https://game9k.com/chip/meet/<code>` thì người quét **không cần mở Game9K trước**, không cần thư viện quét trong trang. Nút "Quét" trong trang chỉ là phần thêm: dùng `BarcodeDetector` có sẵn trên Chrome Android; máy khác thì nhắc "mở camera của máy".
 
 ### 14.2 Cách chạy được trên mọi máy
 
@@ -396,7 +419,7 @@ Thêm một điểm làm cách QR mạnh hơn: **camera có sẵn của iPhone v
 A mở "Chíp của tôi" ─► máy chủ tạo mã CHIPMEET 8 ký tự, sống 5 phút, dùng 1 lần
         │                 (A đồng ý bằng việc tự mở mã)
         ▼
-B quét QR bằng camera / Zalo / nút Quét, hoặc gõ mã ─► mở https://game9k.com/c/<mã>
+B quét QR bằng camera / Zalo / nút Quét, hoặc gõ mã ─► mở https://game9k.com/chip/meet/<code>
         │
         ├─ mã hết hạn hoặc đã dùng ─► "Mã này hết hạn rồi, nhờ bạn mở mã mới nhé" + lối vào game
         ├─ B là khách hoặc không chung nhóm với A ─► chỉ thấy "một Chíp của Game9K" (không tên A)
@@ -510,8 +533,8 @@ Kịch bản soạn sẵn an toàn hơn cho trẻ: phụ huynh xem trước đư
 
 | Giai đoạn | Gồm | Ngày công | Chi phí khác | SQL | Rủi ro chính | Chủ dự án cần quyết |
 | --- | --- | --- | --- | --- | --- | --- |
-| **1 · Chíp trên web** (làm ngay được) | Mục 2–8:<br>• `chipMood`, góc Chíp trang chủ, trang Nhà của Chíp với 3 việc nhỏ, chào lại sau vắng, nút Ẩn, nối giới hạn giờ (cũ 1).<br>• Vườn chung của nhà, sổ tay, nối Garage, ô Chíp trên hồ sơ, `chipMood()` cho màn kết quả chip-kit (cũ 2).<br>• Chíp nhắc nghỉ, uống nước, vận động khi đã chơi lâu, bằng câu soạn sẵn. | 7–9 (làm hai đợt 4–5 và 3–4) | Không | **Không** | Góc Chíp chen kệ game (rào chắn: tỉ lệ bấm vào game không giảm). Câu chữ gây áy náy (test cụm từ cấm). | Duyệt hình Chíp (PR #187). Chọn route (mục 11, câu 5). Gộp thẻ trang chủ (câu 6). |
-| **2 · Chíp trong điện thoại** | Mục 14: "Chíp của tôi" có QR và mã gõ, trang `/c/<mã>`, chào nhau trong nhóm, sticker cố định, nút Quét (`BarcodeDetector` trên Chrome Android), ghi thẻ NFC trên Chrome Android, cổng người dưới 18. | 5–7 | Thẻ NFC nếu Game9K tặng ở sự kiện (0,1–0,5 USD một thẻ) | **Có**, một migration (`ShareLink` thêm `CHIPMEET`, `CHIPTAG`, kênh `nfc`). Bản nháp đã qua PGlite. | Người lạ dùng mã để dò người khác (chặn: mã không có tên, chỉ người cùng nhóm thấy nhau). Trẻ kết nối ngoài gia đình (chặn: cổng phụ huynh). | Có làm thẻ NFC hay chỉ QR. Cho người dưới 18 chạm Chíp với nhóm bạn khi phụ huynh bật? Duyệt SQL. |
+| **1 · Chíp trên web** (làm ngay được) | Mục 2–8:<br>• `chipMood`, góc Chíp trang chủ, trang Nhà của Chíp với 3 việc nhỏ, chào lại sau vắng, nút Ẩn, nối giới hạn giờ (cũ 1).<br>• Vườn chung của nhà, sổ tay, nối Garage, ô Chíp trên hồ sơ, `chipMood()` cho màn kết quả chip-kit (cũ 2).<br>• Chíp nhắc nghỉ, uống nước, vận động khi đã chơi lâu, bằng câu soạn sẵn. | 7–9 (làm hai đợt 4–5 và 3–4) | Không | **Không** | Góc Chíp chen kệ game (rào chắn: tỉ lệ bấm vào game không giảm). Câu chữ gây áy náy (test cụm từ cấm). | Duyệt hình Chíp (PR #187). Đã duyệt: `/chip/home`, gộp thẻ trang chủ, không cộng XP (mục 11). |
+| **2 · Chíp trong điện thoại** | Mục 14: "Chíp của tôi" có QR và mã gõ, trang `/chip/meet/<code>`, chào nhau trong nhóm, sticker cố định, nút Quét (`BarcodeDetector` trên Chrome Android), ghi thẻ NFC trên Chrome Android, cổng người dưới 18. | 5–7 | Thẻ NFC nếu Game9K tặng ở sự kiện (0,1–0,5 USD một thẻ) | **Có**, một migration (`ShareLink` thêm `CHIPMEET`, `CHIPTAG`, kênh `nfc`). Bản nháp đã qua PGlite. | Người lạ dùng mã để dò người khác (chặn: mã không có tên, chỉ người cùng nhóm thấy nhau). Trẻ kết nối ngoài gia đình (chặn: cổng phụ huynh). | Có làm thẻ NFC hay chỉ QR. Cho người dưới 18 chạm Chíp với nhóm bạn khi phụ huynh bật? Duyệt SQL. |
 | **3 · Chíp có AI cho người lớn** | Mục 15: mở rộng Hỏi Chíp sang trò chuyện, trí nhớ trên máy (mặc định tắt), "Chíp quên hết", 20 lượt mỗi ngày, quy trình tự hại, nhắc "mình là AI" đầu phiên và mỗi 3 giờ. Trẻ em: thêm chủ đề kịch bản "Hôm nay của mình". | 3–4 | Phí API Groq/Claude theo lượt (nhỏ với 20 lượt mỗi người lớn mỗi ngày; xem bảng giá hiện tại) | Không | Giả tuổi, AI nói sai về tâm lý, gắn bó quá mức | Cách kiểm tuổi chắc hơn năm sinh tự khai. Số đường dây hỗ trợ cho người lớn. Nhà cung cấp AI không lưu dữ liệu. |
 | **4 · AR "Chíp ở phòng bạn"** | Mục 13: model-viewer tải lười trên trang Nhà, Chíp 3D làm trò đã học; QR sự kiện có sticker; nhắc "Cùng Chíp ngắm trời" theo Hẹn giờ thiên văn. | 4–6 | **Dựng mô hình 3D Chíp** (GLB + USDZ, có hoạt hình vẫy tay, nhảy): chờ báo giá. Bản 2D SVG hiện có không dùng cho AR được. | Không (sticker sự kiện đi qua `TrackEvent`) | Nặng trang (chặn: chỉ tải khi bấm). Rủi ro an toàn ngoài đời gần như không có vì không GPS. | Có thuê dựng 3D không. Có làm quầy QR ở trường, sự kiện không. |
 | *Sau · Thú bông Chíp mức (a)* | Mục 14.6 | 1–2 (trang kích hoạt dùng lại `CHIPTAG`) | Xưởng may, thẻ NTAG213, công bố hợp quy QCVN 3:2019 | Không thêm | Chất lượng và an toàn đồ chơi, kênh bán (không bán gói kèm vật phẩm ngẫu nhiên) | Khi nào làm, bán hay tặng, giá |
@@ -529,7 +552,7 @@ Kịch bản soạn sẵn an toàn hơn cho trẻ: phụ huynh xem trước đư
 ## 17. Chủ dự án cần quyết (bổ sung mục 11)
 
 1. Câu chuyện cốt lõi ở mục 12 có ổn không? Tên con tàu chốt là **Hạt Dẻ** hay **9KShip**?
-2. Đổi mục 5.3 thành **mỗi người một Chíp, cả nhà chung vườn và tàu** (theo ý "mỗi điện thoại là một Chíp")? Mục 11 câu 2 thay bằng câu này.
+2. Ghép quyết định 2 (một Chíp chung cho nhà) với ý "mỗi điện thoại là một Chíp" theo lưu ý cuối mục 11: một Chíp chung lớn lên cùng nhà, mỗi điện thoại hiện "Chíp của <tên>" có phụ kiện riêng để Chạm Chíp. Đồng ý không?
 3. Trụ 1: đồng ý **không dùng GPS và bản đồ** cho Chíp, chỉ AR tại chỗ, QR sự kiện và Hẹn giờ thiên văn?
 4. Trụ 2:
    - Chạm Chíp chỉ cho người **đã cùng nhóm**, còn kết bạn mới đi qua mã mời nhóm có sẵn?
