@@ -2,10 +2,10 @@
  * Cờ vua Thang Đấu: tám đối thủ máy. Viết mới cho Game9K (docs/nghiep-vu/40-co-vua-thang-dau.md).
  * Tên, tính cách, lời thoại và sách khai cuộc đều tự viết; nhân vật hư cấu, không phải người thật.
  *
- * ai: hồ sơ cho Chess.bestMove (co-vua-core.js): depth, quiet, noise (điểm cờ), ms,
+ * ai: hồ sơ cho Chess.bestMove (chess-core.js): depth, quiet, noise (điểm cờ), ms,
  *     wild (xác suất đi bừa), killers, style (hệ số tính cách, xem styleScore).
  * book: các dòng nước từ thế đầu (trắng là người chơi, đen là máy); máy đi theo sách khi gặp đúng thế.
- * face: thông số để vẽ chân dung SVG (co-vua-thang-dau.js).
+ * face: thông số để vẽ chân dung SVG (chess-ladder.js).
  * Elo chỉ là ước lượng độ mạnh để người chơi so sánh, không đo trên hệ xếp hạng nào.
  */
 (function (root) {

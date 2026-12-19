@@ -2,7 +2,7 @@
 
 Lập ngày 18/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`. Chủ dự án hỏi ngày 18/12/2026 về repo WizardChess3D ("có nhẹ để đưa vào game9K không?") rồi yêu cầu "Làm bản nhẹ".
 
-- id `g9k-co-vua-3d`, tên **Cờ vua 3D**, tệp `public/g/co-vua-3d.html` + `co-vua-core.js` (luật, máy đánh) + `co-vua-3d.js` (3D, giao diện), ảnh bìa `public/g/covers/co-vua-3d.png`.
+- id `g9k-co-vua-3d`, tên **Cờ vua 3D**, tệp `public/g/chess-3d.html` + `chess-core.js` (luật, máy đánh) + `chess-3d.js` (3D, giao diện), ảnh bìa `public/g/covers/chess-3d.png`.
 - Migration `prisma/migrations/20270114090000_own_game_co_vua_3d/` (dòng `GameCuration`, kỹ năng LOGIC). Test: `tests/player/co-vua-3d.test.ts`, `tools/db-test/own_game_co_vua_3d.test.sql`.
 
 ## 0. Vì sao không chuyển mã WizardChess3D
@@ -42,7 +42,7 @@ Số liệu:
 - Bảng bên: quân đã ăn của mỗi bên (gộp "×n" khi nhiều), chênh lệch quân, nhật ký nước đi dạng ký hiệu cờ (♘f3, O-O, e8=♕#).
 - Nút **Xin thua** kết thúc ván với 0 điểm.
 
-### Máy đánh (`co-vua-core.js`)
+### Máy đánh (`chess-core.js`)
 
 - Negamax alpha-beta, đào sâu dần, tìm kiếm yên lặng (quiescence) cho nước ăn quân, mở rộng khi bị chiếu, xếp nước theo MVV-LVA, giới hạn thời gian.
 - Đánh giá: giá trị quân (100/320/330/500/900) cộng bảng vị trí; vua dùng bảng tàn cuộc khi ít quân.

@@ -18,8 +18,8 @@ const VIA_ROUND: Record<string, boolean> = {
     'quick-tap': false,
     'five-balls': true,
     'tower-stack': false,
-    caro: true,
-    'o-an-quan': false,
+    gomoku: true,
+    'mandarin-square-capturing': false,
     'number-order': true,
     snake: false,
     'snow-maze': false,
@@ -27,10 +27,10 @@ const VIA_ROUND: Record<string, boolean> = {
     'snow-duel': false,
     sudoku: false,
     minesweeper: false,
-    'co-vua-3d': false,
+    'chess-3d': false,
 };
 /** Không đụng tới: game có giao diện riêng hoặc đang được phiên khác sửa. */
-const NOT_APPLIED = ['snow-plow', 'co-vua-thang-dau'];
+const NOT_APPLIED = ['snow-plow', 'chess-ladder'];
 
 // ─── Một DOM giả vừa đủ cho shell.js và chip-kit.js ─────────────────────────
 type Node = {
@@ -77,7 +77,7 @@ function el(tag: string): Node {
 }
 
 /** A page with g9k.js's round messages counted, shell.js, and the kit loaded when shell asks for it. */
-function page(opts: { lang?: string; store?: Map<string, string> } = {}) {
+function page(opts: { lang?: string; store?: Map<string, string>; path?: string } = {}) {
     const posts: Array<{ type: string; score?: number }> = [];
     const store = opts.store ?? new Map<string, string>();
     let timers: Array<{ f: () => void; at: number }> = [];
@@ -113,12 +113,15 @@ function page(opts: { lang?: string; store?: Map<string, string> } = {}) {
         return c;
     };
     const win: Record<string, unknown> = {
-        document, location: { pathname: '/g/test-game.html' }, navigator: { language: opts.lang ?? 'vi' },
+        document, location: { pathname: opts.path ?? '/g/test-game.html' }, navigator: { language: opts.lang ?? 'vi' },
         matchMedia: () => ({ matches: false }),
         requestAnimationFrame: (f: () => void) => { timers.push({ f, at: now + 16 }); return 1; },
         setTimeout: (f: () => void, ms?: number) => { timers.push({ f, at: now + (ms || 0) }); return timers.length; }, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
         performance: { now: () => now },
-        localStorage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } },
+        localStorage: {
+            getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); },
+            get length() { return store.size; }, key: (i: number) => [...store.keys()][i] ?? null,
+        },
         fetch: block('fetch'), XMLHttpRequest: block('XMLHttpRequest'), WebSocket: block('WebSocket'), EventSource: block('EventSource'),
         Image: block('Image'), Audio: block('Audio'), AudioContext: block('AudioContext'),
         G9K: {
@@ -163,7 +166,7 @@ test('the kit pictures come from the one master drawing (tools/brand/chip-fox/ki
     assert.equal(kit, next, 'chip-kit.js differs from docs/brand/chip-fox: run node tools/brand/chip-fox/kit.cjs');
     for (const pose of Object.keys(POSES)) assert.match(kit, new RegExp(`"${pose}": "<svg`));
     // No game file carries its own copy of Chíp.
-    for (const g of [...Object.keys(VIA_ROUND), 'gap-chuoi', 'shell']) assert.doesNotMatch(read(`public/g/${g}.js`), /chip-fox|chip-(vay-tay|vui-mung|suy-nghi|chan-dung)\.svg/);
+    for (const g of [...Object.keys(VIA_ROUND), 'chain-fold', 'shell']) assert.doesNotMatch(read(`public/g/${g}.js`), /chip-fox|chip-(vay-tay|vui-mung|suy-nghi|chan-dung)\.svg/);
 });
 
 test('chip-kit makes no network request and plays no sound', () => {
@@ -225,7 +228,7 @@ test('every applied game opts in through Round() and keeps its own round calls',
         assert.doesNotMatch(src, /G9KChip\./, `${g} talks to Chíp only through shell.js`);
     }
     // Gấp chuỗi has its own end cover: Chíp goes in it after the round has been reported.
-    const gap = read('public/g/gap-chuoi.js');
+    const gap = read('public/g/chain-fold.js');
     assert.equal(gap.match(/G9K\.roundStart\(\)/g)?.length, 1);
     assert.equal(gap.match(/G9K\.roundEnd\(/g)?.length, 2);
     assert.match(gap, /Chip\(function \(\) \{ return cover === mine; \}, 'result'/);
@@ -306,4 +309,44 @@ test('Chíp wording has no guilt, pressure or chance rewards', () => {
     assert.ok(lines.length >= 20);
     const banned = /đừng bỏ|bỏ lỡ|sắp mất|chỉ còn|nhanh lên|đáng tiếc|thất vọng|thua kém|phần thưởng|quà|may mắn|quay|vòng quay|don't give up|miss out|hurry|disappoint|reward|prize|lucky|spin|loot/i;
     for (const l of lines) assert.doesNotMatch(l, banned, l);
+});
+
+// ─── Trang đổi tên sang tiếng Anh (doc 46): số đã nhớ đi theo ───────────────
+test('a renamed game page keeps the hints seen, rounds played and bests stored under its old name', () => {
+    const store = new Map<string, string>([
+        ['g9kc_hint_co-vua-thang-dau', '2'],
+        ['g9kc_plays_co-vua-thang-dau', '17'],
+        ['g9kc_best_co-vua-thang-dau', '1200'],
+        ['g9kc_best_co-vua-thang-dau_l3', '40'],
+        ['g9kc_best_co-vua-3d', '999'], // another game: stays where it is
+    ]);
+    const p = page({ path: '/g/chess-ladder.html', store });
+    p.run(`Round({ title: 't', help: 'h', chip: {}, start: function () {} })`);
+    p.flush();
+    assert.equal(store.get('g9kc_hint_chess-ladder'), '2');
+    assert.equal(store.get('g9kc_best_chess-ladder'), '1200');
+    assert.equal(store.get('g9kc_best_chess-ladder_l3'), '40');
+    assert.ok(Number(store.get('g9kc_plays_chess-ladder')) >= 17);
+    assert.equal(store.get('g9kc_moved_co-vua-thang-dau'), '1');
+    assert.equal(store.get('g9kc_best_chess-3d'), undefined, 'only this page moves');
+    assert.equal(store.get('g9kc_best_co-vua-thang-dau'), '1200', 'the old key is left alone');
+    // An old best never overwrites one already set under the new name, and the move runs once.
+    const again = new Map<string, string>([['g9kc_best_gap-chuoi', '5'], ['g9kc_best_chain-fold', '9']]);
+    const q = page({ path: '/g/chain-fold.html', store: again });
+    q.run(`Round({ title: 't', help: 'h', chip: {}, start: function () {} })`);
+    q.flush();
+    assert.equal(again.get('g9kc_best_chain-fold'), '9');
+    again.set('g9kc_best_gap-chuoi_x', '7');
+    const r = page({ path: '/g/chain-fold.html', store: again });
+    r.run(`Round({ title: 't', help: 'h', chip: {}, start: function () {} })`);
+    r.flush();
+    assert.equal(again.get('g9kc_best_chain-fold_x'), undefined, 'moved once only');
+});
+
+test('the kit knows every own-game page renamed in doc 46', () => {
+    const src = read(KIT);
+    for (const [from, to] of [['caro', 'gomoku'], ['co-vua-3d', 'chess-3d'], ['co-vua-thang-dau', 'chess-ladder'], ['gap-chuoi', 'chain-fold'], ['o-an-quan', 'mandarin-square-capturing']]) {
+        assert.match(src, new RegExp(`'?${from}'?: '${to}'`));
+        assert.ok(readFileSync(`public/g/${to}.html`), to);
+    }
 });
