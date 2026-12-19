@@ -100,7 +100,7 @@ Không vũ khí chiến tranh, không máu me, không may rủi trả tiền, kh
 ## 6. Luồng màn và điều khiển
 
 ```
-/play/g9k-dau-phao-tuyet (iframe /g/snow-duel.html)
+/play/g9k-snow-duel (iframe /g/snow-duel.html)
   └─ Màn bắt đầu: hình hai người tuyết, 1 câu cách chơi, chọn "Đấu với" (Máy Dễ/Vừa/Khó, 2 người chung máy) và đồi (4 hình thu nhỏ)
        └─ [Bắt đầu] ─► round_start
             └─ Ván: thay phiên ném tới khi một bên hết độ ấm

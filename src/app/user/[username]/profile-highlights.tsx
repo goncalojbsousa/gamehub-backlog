@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { ProfileHighlights as Highlights } from '@/src/lib/player/pins';
 import { levelTitleKey } from '@/src/lib/gamification/rules';
+import { playPath } from '@/src/data/own-games';
 
 export function ProfileHighlights({ data }: { data: Highlights }) {
     const { t, locale } = useLanguage();
@@ -35,7 +36,7 @@ export function ProfileHighlights({ data }: { data: Highlights }) {
                     <ul className="mt-2 grid gap-2 sm:grid-cols-3">
                         {data.pins.map((p) => (
                             <li key={p.gameSlug}>
-                                <Link href={`/play/${p.gameSlug}`} className="block rounded-lg border border-border_detail p-3 hover:bg-color_hover">
+                                <Link href={`${playPath(p.gameSlug)}`} className="block rounded-lg border border-border_detail p-3 hover:bg-color_hover">
                                     <span className="block truncate text-sm font-medium text-color_text">{p.title}</span>
                                     <span className="mt-1 block text-xl font-bold tabular-nums text-color_text">{t('profile.points', { n: nf(p.score) })}</span>
                                 </Link>

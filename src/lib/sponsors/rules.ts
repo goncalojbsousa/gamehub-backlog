@@ -11,7 +11,7 @@ import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 
 /** Events a sponsor can stand behind: the season page and every seasonal event. */
 export const SPONSOR_EVENTS: readonly { slug: string; label: string; path: string }[] = [
-    { slug: 'mua-giang-sinh', label: 'Đêm Giáng Sinh (23/12 – 10/01)', path: '/events/mua-giang-sinh' },
+    { slug: 'mua-giang-sinh', label: 'Đêm Giáng Sinh (23/12 – 10/01)', path: '/events/christmas-season' },
     ...SEASONAL_EVENTS.map((e) => ({ slug: e.slug, label: e.meta.title.replace(/ — Game9K$/, ''), path: `/events/${e.slug}` })),
 ];
 export const isSponsorEvent = (slug: string) => SPONSOR_EVENTS.some((e) => e.slug === slug);

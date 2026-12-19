@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { card, primary, secondary } from '../friends/friends-shared';
 import { put, useFamilyCopy } from './copy';
 import type { Family } from './use-family';
+import { playPath } from '@/src/data/own-games';
 
 export function FamilyPanel({ family }: { family: Family }) {
     const c = useFamilyCopy();
@@ -46,7 +47,7 @@ export function FamilyPanel({ family }: { family: Family }) {
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={g.game!.image} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                             <span className="min-w-0 flex-1">
-                                <Link href={`/play/${g.game!.id}`} className="block truncate font-medium text-color_text hover:underline">{g.game!.title}</Link>
+                                <Link href={`${playPath(g.game!.id)}`} className="block truncate font-medium text-color_text hover:underline">{g.game!.title}</Link>
                                 <span className="block truncate text-xs text-color_text_sec">{put(g.sent ? c.giftTo : c.giftFrom, g.sent ? g.to : g.from)} · {c.notes[g.note]}</span>
                             </span>
                             <span className="shrink-0 text-xs text-color_text_sec">{g.played ? `✓ ${c.played}` : g.closed ? c.away : c.waiting}</span>

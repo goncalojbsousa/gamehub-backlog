@@ -26,7 +26,7 @@ export const PAGES = [
     // Hỏi lại cho rõ (Doc 38): "chơi gì" shows two question cards and a skip button.
     '/search?term=ch%C6%A1i%20g%C3%AC',
     '/events',
-    '/events/mua-giang-sinh',
+    '/events/christmas-season',
     // Phòng thí nghiệm quỹ đạo: canvas, sliders, buttons.
     '/journey/system/lab',
     // Bầu trời hành tinh xa: sky canvas, year bar, challenges, kind filter.

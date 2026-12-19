@@ -74,5 +74,5 @@ Thả 7–21 ngày rồi chấm `E` theo phân vị trong kho. Vì nhu cầu ch�
 
 ## 6. Cần chủ dự án quyết
 
-- **Áp migration lên Supabase** (một dòng `GameCuration`). Chưa áp thì game vẫn mở được ở `/play/g9k-me-cung-giang-sinh` và vẫn có trong kho tĩnh, nhưng chưa có dòng tuyển chọn (kệ, `hasResultSdk`).
+- **Áp migration lên Supabase** (một dòng `GameCuration`). Chưa áp thì game vẫn mở được ở `/play/g9k-snow-maze` và vẫn có trong kho tĩnh, nhưng chưa có dòng tuyển chọn (kệ, `hasResultSdk`).
 - **Có thêm game vào danh sách game mỗi ngày của sự kiện "Giáng Sinh 2026"** (`src/lib/events/seasonal.ts`) không. Chưa thêm, vì đổi danh sách giữa sự kiện sẽ làm lệch lịch game mỗi ngày đã chạy từ 18/12.

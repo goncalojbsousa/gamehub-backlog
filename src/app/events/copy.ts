@@ -1,6 +1,6 @@
 /**
  * Wording of the "Đồng hành cùng sự kiện" block on the event pages (/events, /events/<slug>,
- * /events/mua-giang-sinh): docs/nghiep-vu/36-nha-tai-tro-su-kien.md. Vietnamese and English ship
+ * /events/christmas-season): docs/nghiep-vu/36-nha-tai-tro-su-kien.md. Vietnamese and English ship
  * with the page; the other ten languages are in copy-locales/, loaded when chosen.
  *
  * Rules: the sponsor only lends its name. Say plainly: no prizes, no fees, no betting; the

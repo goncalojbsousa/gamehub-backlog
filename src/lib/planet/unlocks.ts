@@ -108,7 +108,7 @@ const TABLE: [string, number, number][] = [
  */
 export const SOON_XP = 30000;
 export const COOP_XP = SOON_XP;
-export const COOP_PATH = '/play/g9k-xe-ui-tuyet?room=new';
+export const COOP_PATH = '/play/g9k-snow-plow?room=new';
 
 export const UNLOCKS: readonly Unlock[] = [
     ...TABLE.map(([id, pct, legacyXp]) => {
