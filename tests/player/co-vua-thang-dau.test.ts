@@ -9,12 +9,12 @@ import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 // Cờ vua Thang Đấu: thang 8 đối thủ cờ vua có tính cách. docs/nghiep-vu/40-co-vua-thang-dau.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-co-vua-thang-dau';
-const PAGE = 'public/g/co-vua-thang-dau.html';
-const UI = 'public/g/co-vua-thang-dau.js';
-const SCENE = 'public/g/co-vua-thang-dau-3d.js';
-const PEOPLE = 'public/g/co-vua-thang-dau-doi-thu.js';
-const WORKER = 'public/g/co-vua-thang-dau-worker.js';
-const CORE = 'public/g/co-vua-core.js';
+const PAGE = 'public/g/chess-ladder.html';
+const UI = 'public/g/chess-ladder.js';
+const SCENE = 'public/g/chess-ladder-3d.js';
+const PEOPLE = 'public/g/chess-ladder-opponents.js';
+const WORKER = 'public/g/chess-ladder-worker.js';
+const CORE = 'public/g/chess-core.js';
 const MIGRATION = 'prisma/migrations/20270117090000_own_game_co_vua_thang_dau/migration.sql';
 const DOC = 'docs/nghiep-vu/40-co-vua-thang-dau.md';
 const GAME_FILES = [PAGE, UI, SCENE, PEOPLE, WORKER];
@@ -47,7 +47,7 @@ test('Cờ vua Thang Đấu is in the catalogue with page, cover, skill and cont
     const g = ownGames.find((x) => x.id === ID);
     assert.ok(g);
     assert.equal(g.title, 'Cờ vua Thang Đấu');
-    assert.equal(g.url, '/g/co-vua-thang-dau.html');
+    assert.equal(g.url, '/g/chess-ladder.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
     assert.equal(playPath(ID), '/play/g9k-chess-ladder'); // English address, stored id kept (doc 46)
@@ -55,7 +55,7 @@ test('Cờ vua Thang Đấu is in the catalogue with page, cover, skill and cont
     assert.ok(OWN_GAME_PLAY[ID]?.controls.includes('touch'));
     assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
     assert.ok(g.description.length > 40 && g.description.length < 300);
-    for (const f of [...GAME_FILES, DOC, `public${g.image}`, 'public/g/covers/co-vua-thang-dau.webp', 'public/g/covers/co-vua-thang-dau-320.webp']) assert.ok(existsSync(f), f);
+    for (const f of [...GAME_FILES, DOC, `public${g.image}`, 'public/g/covers/chess-ladder.webp', 'public/g/covers/chess-ladder-320.webp']) assert.ok(existsSync(f), f);
     assert.ok(statSync(`public${g.image}`).size < 60_000, 'cover too heavy for a card');
     // A separate game from Cờ vua 3D, which stays in the catalogue.
     assert.ok(ownGames.some((x) => x.id === 'g9k-co-vua-3d'));
@@ -71,7 +71,7 @@ test('light: shared three.js and chess core, pieces turned in code, first load u
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'co-vua-core.js', 'co-vua-thang-dau-doi-thu.js', 'co-vua-thang-dau-3d.js', 'co-vua-thang-dau.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'chess-core.js', 'chess-ladder-opponents.js', 'chess-ladder-3d.js', 'chess-ladder.js']);
     const first = [PAGE, 'public/g/shell.css', WORKER, ...scripts.map((s) => `public/g/${s}`)].reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(first < 1_500_000, `${first} bytes`);
     for (const f of GAME_FILES) assert.doesNotMatch(read(f), /\.(glb|gltf|obj|fbx|b64|png|jpe?g|webp|mp3|ogg|woff2?|ttf)\b/i, f);
@@ -86,9 +86,9 @@ test('light: shared three.js and chess core, pieces turned in code, first load u
 
 test('the computer thinks in a Web Worker, with a capped fallback on the main thread', () => {
     const ui = read(UI);
-    assert.match(ui, /new Worker\('co-vua-thang-dau-worker\.js'\)/);
+    assert.match(ui, /new Worker\('chess-ladder-worker\.js'\)/);
     assert.match(ui, /ms: Math\.min\(o\.ai\.ms, 900\)/);
-    assert.match(read(WORKER), /importScripts\('co-vua-core\.js', 'co-vua-thang-dau-doi-thu\.js'\)/);
+    assert.match(read(WORKER), /importScripts\('chess-core\.js', 'chess-ladder-opponents\.js'\)/);
     for (const o of OPPONENTS) assert.ok(o.ai.ms <= 2500, `${o.id} thinks too long`);
 });
 

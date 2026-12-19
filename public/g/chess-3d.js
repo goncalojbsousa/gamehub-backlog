@@ -1,7 +1,7 @@
 /*
  * Cờ vua 3D đấu với máy. Viết mới cho Game9K: quân cờ đá dựng bằng code (không
  * tải mô hình), bàn cờ dưới trời sao, quân bị ăn vỡ thành mảnh đá.
- * Luật và máy chơi ở co-vua-core.js. three.js r128 dùng chung trong vendor/.
+ * Luật và máy chơi ở chess-core.js. three.js r128 dùng chung trong vendor/.
  */
 (function () {
     'use strict';

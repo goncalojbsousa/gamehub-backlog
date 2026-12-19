@@ -66,19 +66,10 @@ const EXCEPTIONS: Record<string, string> = {
 };
 
 /**
- * Own-game files in public/g/ still named in Vietnamese. They move once the branches that edit
- * them have merged (chip-kit, #187, #189): tools/urls/rename-own-game-files.mjs renames them,
- * adds the redirects and empties this list.
+ * Own-game files in public/g/ still named in Vietnamese. Empty since 19/12/2026: renamed by
+ * tools/urls/rename-own-game-files.mjs (doc 46), which empties this list when it runs.
  */
-const PENDING_GAME_FILES = new Set([
-    'caro.html', 'caro.js', 'caro.png', 'caro.webp', 'caro-320.webp',
-    'co-vua-3d.html', 'co-vua-3d.js', 'co-vua-3d.png', 'co-vua-3d.webp', 'co-vua-3d-320.webp',
-    'co-vua-core.js',
-    'co-vua-thang-dau.html', 'co-vua-thang-dau.js', 'co-vua-thang-dau.png', 'co-vua-thang-dau.webp', 'co-vua-thang-dau-320.webp',
-    'co-vua-thang-dau-3d.js', 'co-vua-thang-dau-doi-thu.js', 'co-vua-thang-dau-worker.js',
-    'gap-chuoi.html', 'gap-chuoi.js', 'gap-chuoi-core.js', 'gap-chuoi.png', 'gap-chuoi.webp', 'gap-chuoi-320.webp',
-    'o-an-quan.html', 'o-an-quan.js', 'o-an-quan.png', 'o-an-quan.webp', 'o-an-quan-320.webp',
-]);
+const PENDING_GAME_FILES = new Set<string>([]);
 
 /** Never in an address, English or not (docs/quy-tac: story names, gambling, religion, aliens). */
 const BANNED = [/three-?body/, /\b3-?body/, /tam-?the/, /trisolar/, /casino/, /gambl/, /\bbet(ting)?\b/, /jackpot/, /\bslot/, /alien/, /\bufo\b/, /church|temple|pagoda/];
