@@ -299,16 +299,16 @@ function accessory(kind, color) {
 }
 
 const FAMILY = [
-    { id: 'ong-soi', name: 'Ông Sồi', elder: true, fur: '#FDBA74', scarf: '#16A34A', acc: 'glasses', accColor: C.night, gen: 1 },
-    { id: 'ba-may', name: 'Bà Mây', elder: true, fur: '#FDBA74', scarf: '#0EA5E9', acc: 'beret', accColor: '#0EA5E9', gen: 1 },
-    { id: 'bo-oc', name: 'Bố Ốc', fur: C.orange, scarf: '#D97706', acc: 'hardhat', accColor: C.gold, gen: 2 },
-    { id: 'me-gio', name: 'Mẹ Gió', fur: C.orange, scarf: '#EF4444', acc: 'cap', accColor: '#EF4444', gen: 2 },
-    { id: 'anh-khoai', name: 'Anh Khoai', fur: '#EA580C', scarf: '#92400E', acc: 'chef', accColor: '#fff', gen: 3 },
-    { id: 'chi-na', name: 'Chị Na', fur: '#FB923C', scarf: '#8B5CF6', acc: 'hairclip', accColor: '#8B5CF6', gen: 3 },
-    { id: 'chip', name: 'Chíp', fur: C.orange, scarf: C.blue, acc: null, gen: 3 },
-    { id: 'em-dau', name: 'Em Đậu', fur: '#EA580C', scarf: '#14B8A6', acc: 'beanie', accColor: '#14B8A6', gen: 3 },
-    { id: 'chau-tieu', name: 'Bé Tiêu', fur: C.orange, scarf: C.coral, acc: 'bow', accColor: C.coral, gen: 4 },
-    { id: 'chau-mit', name: 'Bé Mít', fur: '#FB923C', scarf: '#84CC16', acc: 'pompom', accColor: '#84CC16', gen: 4 },
+    { id: 'ong-soi', slug: 'grandpa', name: 'Ông Sồi', elder: true, fur: '#FDBA74', scarf: '#16A34A', acc: 'glasses', accColor: C.night, gen: 1 },
+    { id: 'ba-may', slug: 'grandma', name: 'Bà Mây', elder: true, fur: '#FDBA74', scarf: '#0EA5E9', acc: 'beret', accColor: '#0EA5E9', gen: 1 },
+    { id: 'bo-oc', slug: 'dad', name: 'Bố Ốc', fur: C.orange, scarf: '#D97706', acc: 'hardhat', accColor: C.gold, gen: 2 },
+    { id: 'me-gio', slug: 'mom', name: 'Mẹ Gió', fur: C.orange, scarf: '#EF4444', acc: 'cap', accColor: '#EF4444', gen: 2 },
+    { id: 'anh-khoai', slug: 'brother-in-law', name: 'Anh Khoai', fur: '#EA580C', scarf: '#92400E', acc: 'chef', accColor: '#fff', gen: 3 },
+    { id: 'chi-na', slug: 'sister', name: 'Chị Na', fur: '#FB923C', scarf: '#8B5CF6', acc: 'hairclip', accColor: '#8B5CF6', gen: 3 },
+    { id: 'chip', slug: 'chip', name: 'Chíp', fur: C.orange, scarf: C.blue, acc: null, gen: 3 },
+    { id: 'em-dau', slug: 'brother', name: 'Em Đậu', fur: '#EA580C', scarf: '#14B8A6', acc: 'beanie', accColor: '#14B8A6', gen: 3 },
+    { id: 'chau-tieu', slug: 'niece', name: 'Bé Tiêu', fur: C.orange, scarf: C.coral, acc: 'bow', accColor: C.coral, gen: 4 },
+    { id: 'chau-mit', slug: 'nephew', name: 'Bé Mít', fur: '#FB923C', scarf: '#84CC16', acc: 'pompom', accColor: '#84CC16', gen: 4 },
 ];
 
 function member(m, mood = 'smile') {
@@ -381,6 +381,9 @@ fs.mkdirSync(path.join(DOCS, 'gia-pha'), { recursive: true });
 fs.mkdirSync(PUB, { recursive: true });
 for (const [n, c] of Object.entries({ ...files, ...familyFiles })) fs.writeFileSync(path.join(DOCS, n), c);
 // Only the two pictures the home-card prototype shows are served (no title: the card has its own text).
+// Họ nhà Cún on /chip and /chip/family (docs/nghiep-vu/42): one portrait per member, English file names.
+fs.mkdirSync(path.join(PUB, 'family'), { recursive: true });
+for (const m of FAMILY) fs.writeFileSync(path.join(PUB, 'family', `${m.slug}.svg`), svgDoc(member(m), { box: '28 -10 144 156', size: 96 }));
 fs.writeFileSync(path.join(PUB, 'card-stage-1.svg'), svgDoc(earthScene(), { size: 56 }));
 fs.writeFileSync(path.join(PUB, 'card-flying.svg'), svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', size: 56 }));
 console.log(`wrote ${Object.keys(files).length + Object.keys(familyFiles).length} files to ${path.relative(ROOT, DOCS)} and 2 to ${path.relative(ROOT, PUB)}`);

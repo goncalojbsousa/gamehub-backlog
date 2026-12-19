@@ -43,6 +43,8 @@ const BUDGETS = {
     '/daily/page': 175,
     // Điện thoại của Chíp (18/12/2026): chat page, script in vi/en, the other ten languages load when chosen.
     '/chip/page': 175,
+    // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
+    '/chip/family/page': 165,
     // Bảng xếp hạng: server-rendered cards, no board script on this page.
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,

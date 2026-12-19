@@ -13,6 +13,7 @@ export const SITEMAP_PAGES = [
     '/play',
     '/daily',
     '/chip',
+    '/chip/family',
     '/events',
     '/events/christmas-season',
     '/leaderboard',
