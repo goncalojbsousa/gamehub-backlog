@@ -22,6 +22,7 @@ import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
 import { useNow, useToday } from '@/src/components/season/use-season';
 import { EventSponsors } from '@/src/components/events/event-sponsors';
 import type { PublicSponsor } from '@/src/lib/sponsors/rules';
+import { playPath } from '@/src/data/own-games';
 
 // T2: the Tết goal of the player's groups, only on the Tết 2027 page.
 const TetGroupGoals = dynamic(() => import('@/src/components/story/tet-group-goals').then((m) => m.TetGroupGoals), { ssr: false });
@@ -126,7 +127,7 @@ function TodayCard({ data, t }: { data: EventData; t: T }) {
     const done = Boolean(c.progress?.done);
     return (
         <section aria-labelledby="event-today" className="mt-6 grid grid-cols-[96px_1fr] gap-4 rounded-lg border border-border_detail bg-color_sec p-4 sm:grid-cols-[200px_1fr] sm:p-6">
-            <Link href={`/play/${game.id}`} className="relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800" tabIndex={-1} aria-hidden="true">
+            <Link href={`${playPath(game.id)}`} className="relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800" tabIndex={-1} aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={cardImageUrl(game.image, 320)} alt="" className="absolute inset-0 h-full w-full object-cover" />
             </Link>
@@ -150,7 +151,7 @@ function TodayCard({ data, t }: { data: EventData; t: T }) {
                     </div>
                 ) : null}
                 <Link
-                    href={`/play/${game.id}`}
+                    href={`${playPath(game.id)}`}
                     className="mt-4 inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                     {t('daily.play')}
@@ -255,7 +256,7 @@ function Calendar({ data, t, event }: { data: EventData; t: T; event: SeasonalEv
                     return (
                         <li key={d.day} aria-current={isToday ? 'date' : undefined} aria-label={`${label}: ${d.done ? '✓' : d.game ? d.game.title : t('event.locked')}`}>
                             {d.game ? (
-                                <Link href={`/play/${d.game.id}`} className={`${cls} hover:border-color_accent`}>
+                                <Link href={`${playPath(d.game.id)}`} className={`${cls} hover:border-color_accent`}>
                                     {body}
                                 </Link>
                             ) : (

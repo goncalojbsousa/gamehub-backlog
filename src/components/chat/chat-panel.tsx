@@ -13,6 +13,7 @@ import { ValueDot, sayKey, searchHref } from '@/src/components/search/finder-box
 import { useReducedMotion } from '@/src/components/season/use-season';
 import { Mascot } from './mascot';
 import { ChipTalkChatEntry } from '@/src/components/chip-talk/chat-entry';
+import { playPath } from '@/src/data/own-games';
 
 type Msg =
     | { id: number; from: 'me'; text: string }
@@ -402,7 +403,7 @@ function BotTurn({
                     {reply.picks.map((p, i) => (
                         <li key={p.id}>
                             <Link
-                                href={`/play/${p.id}`}
+                                href={`${playPath(p.id)}`}
                                 className="group flex items-center gap-3 overflow-hidden rounded-xl border border-border_detail bg-color_sec p-1.5 pr-3 transition hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
                             >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}

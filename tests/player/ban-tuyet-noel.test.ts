@@ -25,7 +25,7 @@ test('Đấu pháo tuyết is on the shelf, with page, cover and skills', () => 
     assert.ok(isOwnGame(ID));
     assert.ok(!RETIRED_OWN_GAMES.has(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
-    assert.equal(playPath(ID), `/play/${ID}`);
+    assert.equal(playPath(ID), '/play/g9k-snow-duel'); // English address, stored id kept (doc 46)
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'MATH']);
     assert.ok(!OWN_GAMES_LOWER_IS_BETTER.has(ID), 'a higher score is better');
     assert.ok(g.description.length > 40 && g.description.length < 300);
