@@ -1,4 +1,4 @@
-# 44 · Hệ vật phẩm của Chíp: Garage của Chíp (đề xuất, chờ duyệt)
+# 44 · Hệ vật phẩm của Chíp: Garage của Chíp (đã duyệt 19/12/2026)
 
 Ngày 19/12/2026. Phụ thuộc PR #187 (`claude/linh-vat-cao-chip`: Chíp cáo và bản gốc ba phương tiện). Nghiên cứu: [`docs/research/he-vat-pham-chip.md`](../research/he-vat-pham-chip.md).
 
@@ -219,6 +219,8 @@ Học từ DiceBear và Open Peeps.
 
 ### 5.2 Thẻ Hành trình (trang chủ và `/journey`)
 
+**Đã làm (lối vào):** nút "Garage" (cao 44 px) ở cuối thẻ Hành trình trang chủ, đứng cạnh link Hành trình (hai link riêng, không lồng nhau). Ở `/chip` có thêm một thẻ "Garage của Chíp" dưới điện thoại của Chíp. Không có mục trên menu chính (mục 7 câu 6).
+
 Việc sau, cùng bước 4 của tài liệu 41.
 - Hình tàu trên thẻ lấy bộ phận đã lắp (`fittedParts(facts)`) và sơn, nhãn đang chọn.
 - Khi xong chặng, khoảnh khắc H3 thêm một dòng "Tàu lắp thêm: Chân đáp lò xo" kèm hình món.
@@ -243,7 +245,7 @@ Việc sau.
 Việc sau.
 - Bộ phận tàu nhóm tính bằng `fittedParts(factsFrom(null, groupJourney, {}, today))`: theo chặng **của nhóm**, không theo từng người.
 - Trên trang nhóm (`/friends/[id]`), sân khấu hiện tàu chung với các bộ phận đó.
-- Sơn và nhãn của tàu nhóm tạm dùng mặc định. Cho nhóm chọn sơn chung thì cần lưu ở máy chủ (mục 4.5).
+- Sơn tàu nhóm (chủ dự án duyệt, mục 7 câu 5): **một màu chung**; người tạo nhóm đổi, thành viên khác đề xuất. Cần lưu ở máy chủ (mục 4.5), gom vào đợt SQL giai đoạn 2. Trước đó tàu nhóm dùng sơn và nhãn mặc định.
 - 390: dưới hành tinh. 1440: cạnh hành tinh, trong phần "sân khấu".
 
 ## 6. So với màn tuỳ biến của game top (tự đánh giá)
@@ -265,14 +267,20 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 
 Ảnh chụp: `docs/brand/chip-items/garage-*.png`. Bảng duyệt hình: `docs/brand/chip-items/board-{sang,toi}.png`.
 
-## 7. Chủ dự án cần quyết
+## 7. Chủ dự án đã quyết (19/12/2026)
 
-1. Danh mục 38 món và điều kiện nhận ở mục 3 có ổn không?
-2. Đồ mùa: "lỡ mùa vẫn nhận được" bằng cấp 4 (khăn len đỏ) và chuỗi 14 ngày (hoa mai). Hay nhận lại khi mùa năm sau quay lại?
-3. Tên trang: "Garage của Chíp" (khuyến nghị) hay "Nhà kho 9K"?
-4. Có cho người khác thấy đồ Chíp của mình trên hồ sơ và ảnh chia sẻ không? Nếu có thì cần lưu loadout ở máy chủ: **một migration nhỏ**, xin duyệt riêng.
-5. Nhóm Gia đình có được chọn sơn chung cho tàu nhóm không? Cần câu 4 trước; ai trong nhóm được đổi?
-6. Lối vào: thêm nút "Garage" ở `/chip`, ở thẻ Hành trình, hay trên menu?
+Chủ dự án trả lời nguyên văn: **"Duyệt cả 6"**, theo đề xuất của PM cho sáu câu hỏi dưới.
+
+| # | Câu hỏi | Quyết định |
+|---|---|---|
+| 1 | Danh mục 38 món và điều kiện nhận | Giữ như PR này (mục 3). |
+| 2 | Đồ mùa bị lỡ | Vẫn nhận lại được bằng đường khác: khăn len đỏ ở **cấp 4**, hoa mai ở **chuỗi 14 ngày**. Như đang làm. |
+| 3 | Tên trang | **"Garage của Chíp"**, đường dẫn `/chip/garage`. |
+| 4 | Hiện đồ Chíp trên hồ sơ và ảnh chia sẻ | **Chưa làm, để sau.** Migration lưu loadout ở máy chủ sẽ gom vào đợt SQL giai đoạn 2. Bây giờ **không viết migration**. Mục 5.3, 5.4 là việc sau. |
+| 5 | Sơn tàu Gia đình | Tàu Gia đình dùng **chung một màu sơn**. **Người tạo nhóm được đổi**; thành viên khác chỉ được **đề xuất** màu. Chỉ ghi quy tắc này ở đây; làm mã khi có tàu Gia đình (mục 5.5). |
+| 6 | Lối vào trang | Một **thẻ ở `/chip`** và một **nút "Garage" trên thẻ Hành trình** ở trang chủ. **Không** thêm vào menu chính. Đủ 12 ngôn ngữ. Đã làm trong PR này. |
+
+Bảng món lắp theo chặng ở mục 3.2 là bảng chuẩn (PM chốt cùng ngày); tài liệu 41 chỉnh theo.
 
 ## 8. Tệp
 
@@ -287,3 +295,6 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 | `tests/player/chip-items.test.ts` | 16 test |
 | `tools/perf/budget.mjs` | Thêm `/chip/garage/page` 175 kB |
 | `tests/mobile/helpers.mjs` | Thêm `/chip/garage` vào `PAGES` |
+| `src/components/chip/garage-entry.tsx`, `src/app/chip/page.tsx` | Thẻ lối vào ở `/chip` |
+| `src/components/journey/hub/home-card.tsx` | Nút "Garage" trên thẻ Hành trình |
+| `src/constants/i18n/*.ts` | 5 khoá mới (`garage.homeCard`, `garage.homeCardLabel`, `chip.garage.*`) × 12 ngôn ngữ |

@@ -5760,6 +5760,16 @@ const vi = {
         "Mở bầu trời",
     "owngame.g9k-co-vua-thang-dau.title":
         "Cờ vua Thang Đấu",
+    "garage.homeCard":
+        "Garage",
+    "garage.homeCardLabel":
+        "Mở Garage của Chíp",
+    "chip.garage.title":
+        "Garage của Chíp",
+    "chip.garage.desc":
+        "Mũ, kính, khăn cho Chíp và đồ lắp cho tàu 9KShip. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.",
+    "chip.garage.cta":
+        "Mở Garage",
 };
 
 export type TranslationKey = keyof typeof vi;

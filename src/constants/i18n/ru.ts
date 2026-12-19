@@ -5758,6 +5758,16 @@ const ru: Catalogue = {
         "Открыть небо",
     "owngame.g9k-co-vua-thang-dau.title":
         "Шахматная лестница",
+    "garage.homeCard":
+        "Гараж",
+    "garage.homeCardLabel":
+        "Открыть гараж Chip",
+    "chip.garage.title":
+        "Гараж Chip",
+    "chip.garage.desc":
+        "Шапки, очки и шарфы для Chip и детали для 9KShip. Их получают за игру и путь по Путешествию, и всегда известно, что будет дальше.",
+    "chip.garage.cta":
+        "Открыть гараж",
 };
 
 export default ru;

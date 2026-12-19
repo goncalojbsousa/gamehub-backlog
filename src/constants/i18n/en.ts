@@ -5758,6 +5758,16 @@ const en: Catalogue = {
         "Open the sky",
     "owngame.g9k-co-vua-thang-dau.title":
         "Chess Ladder",
+    "garage.homeCard":
+        "Garage",
+    "garage.homeCardLabel":
+        "Open Chip's Garage",
+    "chip.garage.title":
+        "Chip's Garage",
+    "chip.garage.desc":
+        "Hats, goggles and scarves for Chip, and parts for the 9KShip. Earn them by playing and travelling the Journey, and always know what comes next.",
+    "chip.garage.cta":
+        "Open the Garage",
 };
 
 export default en;
