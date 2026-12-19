@@ -591,3 +591,19 @@ html[data-season='christmas'][data-theme='dark'] .frost-chat :is(input:not([type
     padding-top: 5rem;
   }
 }
+
+/* Home page: a tapped game tile wiggles while its game opens (src/components/home/snow-plow/tap-feel.tsx). */
+@keyframes g9k-wiggle {
+  0% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-3deg) scale(0.97); }
+  40% { transform: rotate(3deg) scale(0.97); }
+  60% { transform: rotate(-2deg) scale(0.98); }
+  80% { transform: rotate(1.5deg) scale(0.99); }
+  100% { transform: rotate(0) scale(1); }
+}
+.g9k-wiggle {
+  animation: g9k-wiggle 0.42s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .g9k-wiggle { animation: none; }
+}

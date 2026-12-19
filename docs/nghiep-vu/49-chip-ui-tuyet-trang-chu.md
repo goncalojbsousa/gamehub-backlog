@@ -9,6 +9,13 @@ Ngày: 19/12/2026. Ý tưởng của chủ dự án. Nhánh `claude/home-snow-pl
 3. Ô vừa sạch băng hiện bong bóng **"▶ Chơi game này nha!"**. Đây là một đường dẫn thật tới game đó.
 4. Chip ủi tiếp sang ô khác và gợi ý tiếp. Cuối cùng Chip lên phi thuyền 9KShip và bay đi. Cả lượt khoảng 12 giây.
 
+## Chạm vào ô game: lắc lư và rung (chủ dự án, 19/12/2026)
+
+- Chạm vào bất kỳ game nào trên trang chủ (ô đầu trang, hàng game, kệ): ô lắc lư khoảng 0,4 giây và điện thoại rung nhẹ 25 ms, rồi vào game **ngay**. Không chờ hiệu ứng: đường dẫn đi như bình thường, ô lắc trong lúc trang game tải.
+- Rung dùng `navigator.vibrate`, có trên trình duyệt Android. **Safari trên iPhone không cho web rung**, nên trên iPhone chỉ có lắc lư.
+- Người chơi bật giảm chuyển động: không lắc, không rung.
+- Một bộ nghe chung cho cả trang (`snow-plow/tap-feel.tsx`, mọi đường dẫn `/play/…`), nên không phải sửa từng thẻ game. CSS `@keyframes g9k-wiggle` nằm trong `globals.css`.
+
 ## Luật đã giữ
 
 - **Game đi trước (P2).** Mọi lớp hiệu ứng cho chạm xuyên qua (`pointer-events: none`), nên ô đang đóng băng vẫn chạm một lần là vào game. Chỉ bong bóng gợi ý và nút "Bỏ qua" nhận chạm. Test kiểm điều này.
@@ -21,7 +28,7 @@ Ngày: 19/12/2026. Ý tưởng của chủ dự án. Nhánh `claude/home-snow-pl
 
 | | main | Nhánh |
 |---|---|---|
-| JS tải đầu `/` (gzip, `npm run perf:budget`) | 184,9 kB | 184,8 kB |
+| JS tải đầu `/` (gzip, `npm run perf:budget`) | 184,6 kB (main 858c8f9) | 185,3 kB, gồm bộ khởi động và hiệu ứng chạm |
 | Phần diễn hoạt, tải sau | — | 3,3 kB gzip |
 
 ## Tệp

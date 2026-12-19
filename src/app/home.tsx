@@ -31,6 +31,7 @@ const DailyCard = dynamic(() => import("@/src/components/daily/daily-card").then
 });
 import { seasonFeature } from "@/src/lib/events/seasonal";
 import { SnowPlowLoader } from "@/src/components/home/snow-plow/loader";
+import { TapFeel } from "@/src/components/home/snow-plow/tap-feel";
 
 interface HomePageProps {
   /** A1 need-based shelves, built on the server (cached 10 minutes). */
@@ -115,6 +116,8 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} season={mosaicSeason} /> : null}
           {/* Chip's snow plow over the tiles above: a tiny starter; the show loads later, when idle, at most once a day. */}
           {lobby.pick ? <SnowPlowLoader /> : null}
+          {/* A tapped game wiggles and the phone buzzes lightly; the game opens at once. */}
+          <TapFeel />
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;
               loads after the page is up, below the first screen's games. */}
           {/* "Mùa Giáng Sinh" (18/12 → 10/01): one strip under the first games, the page has the rest. */}

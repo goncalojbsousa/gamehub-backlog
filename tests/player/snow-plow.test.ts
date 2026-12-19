@@ -48,3 +48,14 @@ test('the tiles it can visit are marked, and its words exist in all 12 languages
         if (code === 'vi') assert.equal(c['snowShow.cta'], 'Chơi game này nha!');
     }
 });
+
+test('tapping a game: a wiggle and a light buzz, never a wait, none with less motion', () => {
+    const tap = read('src/components/home/snow-plow/tap-feel.tsx');
+    assert.match(read('src/app/home.tsx'), /<TapFeel \/>/);
+    assert.match(tap, /closest\?\.\('a\[href\^="\/play\/"\]'\)/);
+    assert.match(tap, /prefers-reduced-motion: reduce/);
+    assert.match(tap, /navigator\.vibrate\?\.\(25\)/);
+    assert.match(tap, /passive: true/);
+    assert.doesNotMatch(tap, /preventDefault/, 'the link is never held back');
+    assert.match(read('src/app/globals.css'), /@keyframes g9k-wiggle/);
+});

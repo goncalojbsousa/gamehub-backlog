@@ -101,6 +101,38 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('a tapped game wiggles, the phone buzzes once, and the game opens at once', { timeout: 60_000 }, async () => {
+            const phone = PHONES.find((p) => p.name === 'Galaxy A55');
+            const { defaultBrowserType: _d, viewport, ...rest } = phone.device;
+            const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', ...rest });
+            await context.addInitScript(() => {
+                window.__buzz = [];
+                // Record the buzz (also where the browser has none, like iPhone Safari).
+                Object.defineProperty(navigator, 'vibrate', { configurable: true, value: (ms) => (window.__buzz.push(ms), true) });
+                new MutationObserver((list) => {
+                    for (const m of list) if (m.target.classList?.contains('g9k-wiggle')) window.__wiggled = true;
+                }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+            });
+            const page = await context.newPage();
+            await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (route) =>
+                route.request().resourceType() === 'image' ? route.fulfill({ contentType: 'image/svg+xml', body: TILE }) : route.abort(),
+            );
+            await page.route('**/api/auth/session', (route) => route.fulfill({ json: {} }));
+            try {
+                await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 45_000 });
+                const tile = page.locator('a[data-snow-tile]').first();
+                await tile.waitFor();
+                const href = await tile.getAttribute('href');
+                await tile.tap();
+                await page.waitForURL((u) => u.pathname === href, { timeout: 15_000 });
+                const felt = await page.evaluate(() => ({ buzz: window.__buzz, wiggled: Boolean(window.__wiggled) }));
+                assert.ok(felt.wiggled, 'the tile wiggled');
+                assert.deepEqual(felt.buzz, [25], 'one light buzz');
+            } finally {
+                await context.close();
+            }
+        });
+
         test('less motion asked for: no show at all', { timeout: 60_000 }, async () => {
             const { page, context } = await home(browser, { width: 390, height: 844 }, { reducedMotion: 'reduce' });
             try {
