@@ -85,6 +85,26 @@ const pt: ChipHomeCopy = {
     hideOnHome: "Ocultar o Chip na página inicial",
     promise: "O Chip nunca passa fome, nunca adoece e nunca vai embora. Depois de alguns dias fora, o Chip só dormiu.",
     loading: "O Chip está acordando…",
+    gardenTitle: "Jardim da família: {name}",
+    gardenHint: "A família toda cuida de um só Chip. O Chip cresce com a Jornada do grupo.",
+    gardenNoneTitle: "Cuidar do Chip em família",
+    gardenNone: "Entre num grupo Família para que todos em casa cuidem do Chip.",
+    gardenJoin: "Seus grupos",
+    diaryTitle: "O diário do Chip",
+    diaryEmpty: "Nada ainda. Cuide um pouco do Chip e o diário terá uma história.",
+    today: "Hoje",
+    yesterday: "Ontem",
+    you: "Você",
+    diary: {
+        feed: "{who} alimentou o Chip",
+        feedFood: "{who} deu {food} ao Chip",
+        pet: "{who} fez carinho no Chip",
+        sleep: "{who} pôs o Chip para dormir",
+    },
+    itemsTitle: "As coisas do Chip",
+    itemsHint: "O Chip está usando isto. Troque na Garagem.",
+    itemsCount: "{have}/{total} itens conquistados",
+    openGarage: "Abrir a Garagem",
 };
 
 export default pt;

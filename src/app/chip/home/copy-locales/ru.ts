@@ -85,6 +85,26 @@ const ru: ChipHomeCopy = {
     hideOnHome: "Скрыть Chip на главной",
     promise: "Chip никогда не голодает, не болеет и не уходит. Если тебя не было несколько дней, Chip просто спал.",
     loading: "Chip просыпается…",
+    gardenTitle: "Общий сад: {name}",
+    gardenHint: "Вся семья заботится об одном Chip. Chip растёт вместе с Путешествием группы.",
+    gardenNoneTitle: "Заботиться о Chip всей семьёй",
+    gardenNone: "Вступи в группу «Семья», чтобы все дома заботились о Chip вместе.",
+    gardenJoin: "Твои группы",
+    diaryTitle: "Дневник Chip",
+    diaryEmpty: "Пока пусто. Позаботься о Chip, и в дневнике появится история.",
+    today: "Сегодня",
+    yesterday: "Вчера",
+    you: "Ты",
+    diary: {
+        feed: "{who} покормил(а) Chip",
+        feedFood: "{who} угостил(а) Chip: {food}",
+        pet: "{who} погладил(а) Chip",
+        sleep: "{who} уложил(а) Chip спать",
+    },
+    itemsTitle: "Вещи Chip",
+    itemsHint: "Сейчас на Chip это. Поменять можно в Гараже.",
+    itemsCount: "Получено {have}/{total}",
+    openGarage: "Открыть Гараж",
 };
 
 export default ru;

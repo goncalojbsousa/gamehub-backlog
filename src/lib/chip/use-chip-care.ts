@@ -18,6 +18,8 @@ import {
     chipMood,
     emptyCareMeta,
     limitState,
+    MOOD_BRIDGE_KEY,
+    moodBridgeValue,
     parseCareMeta,
     visit,
     type CareAction,
@@ -128,6 +130,16 @@ export function useChipCare(options: { onChipHome: boolean; highlight?: boolean 
             }),
         [now, meta, day, options.highlight, options.onChipHome]
     );
+
+    // Cầu g9kc_mood: the end screen of own games (chip-kit) reads Chip's mood from here.
+    useEffect(() => {
+        if (!ready) return;
+        try {
+            localStorage.setItem(MOOD_BRIDGE_KEY, moodBridgeValue(day.limit === 'hit' ? 'asleep' : mood, now));
+        } catch {
+            // Private mode: the kit just goes without.
+        }
+    }, [ready, mood, now, day.limit]);
 
     const save = useCallback(
         async (next: ChipCareMeta) => {

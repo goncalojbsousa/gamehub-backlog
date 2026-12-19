@@ -85,6 +85,26 @@ const ar: ChipHomeCopy = {
     hideOnHome: "إخفاء Chip في الصفحة الرئيسية",
     promise: "Chip لا يجوع ولا يمرض ولا يرحل أبدًا. إذا غبت بضعة أيام، فقد نام Chip فقط.",
     loading: "Chip يستيقظ…",
+    gardenTitle: "الحديقة المشتركة: {name}",
+    gardenHint: "العائلة كلها تعتني بـChip واحد. يكبر Chip مع رحلة المجموعة.",
+    gardenNoneTitle: "اعتنوا بـChip معًا كعائلة",
+    gardenNone: "انضم إلى مجموعة عائلة ليعتني أهل البيت جميعًا بـChip معًا.",
+    gardenJoin: "مجموعاتك",
+    diaryTitle: "مذكرات Chip",
+    diaryEmpty: "لا شيء بعد. اعتنِ بـChip قليلًا وستجد المذكرات قصة.",
+    today: "اليوم",
+    yesterday: "أمس",
+    you: "أنت",
+    diary: {
+        feed: "{who} أطعم Chip",
+        feedFood: "{who} أعطى Chip {food}",
+        pet: "{who} داعب Chip",
+        sleep: "{who} أنام Chip",
+    },
+    itemsTitle: "أغراض Chip",
+    itemsHint: "هذا ما يرتديه Chip الآن. غيّره في المرآب.",
+    itemsCount: "حصلت على {have}/{total}",
+    openGarage: "افتح المرآب",
 };
 
 export default ar;

@@ -72,12 +72,22 @@ export async function progressSnapshot(playerId: string): Promise<ProgressSnapsh
 }
 
 /** Badge inputs for GET /api/player/me (B4). Three cheap indexed counts. */
+/** "Bạn thân của Chip": different Vietnam days with at least one chip_care event (index name, day). */
+export async function chipCareDaysOf(playerId: string): Promise<number> {
+    try {
+        const rows = await prisma.trackEvent.findMany({ where: { playerId, name: 'chip_care' }, distinct: ['day'], select: { day: true }, take: 400 });
+        return rows.length;
+    } catch {
+        return 0;
+    }
+}
+
 export async function badgeStats(playerId: string): Promise<NonNullable<ProgressSnapshot['stats']>> {
     // C5: a seasonal badge is counted (and listed) once its event has started.
     const today = vnDay();
     const started = SEASONAL_EVENTS.filter((e) => today >= e.start);
     const labStarted = today >= ORBIT_LAB_WINDOW.start;
-    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps] = await Promise.all([
+    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps, chipCareDays] = await Promise.all([
         prisma.playerGameStat.count({ where: { playerId } }),
         prisma.xpLedgerEntry.count({ where: { playerId, eventType: 'PERSONAL_BEST' } }),
         prisma.referral.count({ where: { status: 'QUALIFIED', shareLink: { creatorPlayerId: playerId } } }),
@@ -96,9 +106,11 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         prisma.astroPresence.count({ where: { playerId } }).catch(() => 0),
         // Phòng thí nghiệm quỹ đạo: listed from 03/01/2027 (0 before the migration is applied).
         labStarted ? prisma.orbitLabStep.count({ where: { playerId } }).catch(() => 0) : Promise.resolve(undefined),
+        // Nuôi Chip (doc 45): different days with a chip_care event; no new table.
+        chipCareDaysOf(playerId),
     ]);
     // "Mùa Giáng Sinh": chapters done, once the event has started (0 before the migration is applied).
     const signals = today >= SEASON_START ? { loveSeasonChapters: doneCount(await chaptersOfPlayer(playerId).catch(() => [])) } : {};
     const days = Object.fromEntries(started.map((e, i) => [`${e.badge}Days`, seasonal[i]]));
-    return { gamesPlayed, personalBests, qualifiedReferrals, astroMoments, ...(threeBodySteps === undefined ? {} : { threeBodySteps }), ...days, ...signals };
+    return { gamesPlayed, personalBests, qualifiedReferrals, astroMoments, chipCareDays, ...(threeBodySteps === undefined ? {} : { threeBodySteps }), ...days, ...signals };
 }

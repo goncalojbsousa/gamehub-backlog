@@ -27,9 +27,11 @@ export interface BadgeStats {
     loveSeasonChapters?: number;
     /** Phòng thí nghiệm quỹ đạo: badge steps done of the two (LAB, LIGHT, 03–10/01/2027); absent before 03/01/2027. */
     threeBodySteps?: number;
+    /** Nuôi Chip (doc 45): different days with Chip care (TrackEvent chip_care); no XP. */
+    chipCareDays?: number;
 }
 
-export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'orbitKeeper' | 'loveSeason';
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'orbitKeeper' | 'loveSeason' | 'chipFriend';
 
 export interface DataBadge {
     id: DataBadgeId;
@@ -57,6 +59,8 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     { id: 'orbitKeeper', tiers: [2], metric: 'threeBodySteps' },
     // "Mùa Giáng Sinh": the three chapters; listed once the event has started.
     { id: 'loveSeason', tiers: [3], metric: 'loveSeasonChapters' },
+    // "Bạn thân của Chip" (doc 45): care on 7 different days, not in a row; then 30.
+    { id: 'chipFriend', tiers: [7, 30], metric: 'chipCareDays' },
 ];
 
 export function computeDataBadges(stats: BadgeStats): DataBadge[] {

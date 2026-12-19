@@ -210,6 +210,20 @@
         return { pose: 'think', text: T('Chơi hay đấy!', 'Nice play!') };
     }
 
+    /**
+     * Cầu g9kc_mood (docs/nghiep-vu/45-nuoi-chip.md, đợt 2): Nhà của Chip writes Chip's mood here.
+     * Sleepy or asleep (long play, night, an under-18 limit close) and written in the last 3 hours:
+     * the end screen adds one line suggesting a break. Never a line asking to play more.
+     */
+    function sleepy() {
+        try {
+            var m = JSON.parse(load('mood') || 'null');
+            return !!m && (m.m === 'sleepy' || m.m === 'asleep') && typeof m.at === 'number' && Date.now() - m.at >= 0 && Date.now() - m.at < 3 * 3600000;
+        } catch (e) {
+            return false;
+        }
+    }
+
     function result(o) {
         o = o || {};
         var has = typeof o.score === 'number' && isFinite(o.score);
@@ -227,6 +241,8 @@
             if (isRecord) save(key, o.score);
         }
         var w = words({ score: o.score, has: counts, best: best, isRecord: !!isRecord, won: !!o.won, format: o.format, plays: plays });
+        var rest = sleepy();
+        if (rest) w = { pose: w.pose, text: w.text + ' ' + T('Mình hơi buồn ngủ rồi, mình nghỉ chút nhé?', 'I am a bit sleepy. Shall we take a short break?'), rest: true };
         var el = o.el;
         if (!el) return w;
         style();
