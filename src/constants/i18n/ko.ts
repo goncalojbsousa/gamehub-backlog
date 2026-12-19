@@ -5810,6 +5810,34 @@ const ko: Catalogue = {
         "항해사 Chip",
     "search.finderLine":
         "아래에 도우미가 고른 게임이 있어요.",
+    "navi.label":
+        "Chip의 다음 한 걸음",
+    "navi.record":
+        "기록까지 {n}점",
+    "navi.recordTime":
+        "{n}초 더 빠르면 기록",
+    "navi.daily":
+        "오늘의 도전 · {game}",
+    "navi.dailyMinutes":
+        "오늘의 도전 · {n}분",
+    "navi.dailyCta":
+        "도전하기",
+    "navi.rest":
+        "5분 동안 눈을 쉬어요",
+    "navi.limit":
+        "오늘은 거의 충분히 놀았어요. 5분 동안 눈을 쉬어요",
+    "navi.limitHit":
+        "오늘은 충분히 놀았어요. 내일 만나요",
+    "navi.restCta":
+        "잠깐 쉬기",
+    "navi.suggest":
+        "{game} 해 보기",
+    "navi.suggestCta":
+        "{game} 플레이",
+    "navi.voiceOn":
+        "Chip 목소리 켜기",
+    "navi.voiceOff":
+        "Chip 목소리 끄기",
 };
 
 export default ko;

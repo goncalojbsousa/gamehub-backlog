@@ -184,5 +184,12 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
         setState({ kind: 'ok' });
     }, []);
 
-    return { state, minor, dismissWarn, skipBreak };
+    /** Chip hoa tiêu: under 18, time left today right now (ms); null when no limit applies. */
+    const leftMs = useCallback((): number | null => {
+        if (!minor || !base.current) return null;
+        const played = sessionRef.current.playedMs() - base.current.at;
+        return Math.max(0, timeLeft(base.current.gameMs + played, base.current.dayMs + played, base.current.dayLimitMs).leftMs);
+    }, [minor]);
+
+    return { state, minor, dismissWarn, skipBreak, leftMs };
 }

@@ -5810,6 +5810,34 @@ const en: Catalogue = {
         "Navigator Chip",
     "search.finderLine":
         "The finder picked a few games for you below.",
+    "navi.label":
+        "Chip's next step",
+    "navi.record":
+        "{n} points to your record",
+    "navi.recordTime":
+        "{n} seconds faster beats your record",
+    "navi.daily":
+        "Today's challenge · {game}",
+    "navi.dailyMinutes":
+        "Today's challenge · {n} min",
+    "navi.dailyCta":
+        "Play the challenge",
+    "navi.rest":
+        "Rest your eyes for 5 minutes",
+    "navi.limit":
+        "Nearly enough play for today. Rest your eyes for 5 minutes",
+    "navi.limitHit":
+        "That's enough play for today. See you tomorrow",
+    "navi.restCta":
+        "Take a break",
+    "navi.suggest":
+        "Try {game}",
+    "navi.suggestCta":
+        "Play {game}",
+    "navi.voiceOn":
+        "Turn on Chip's voice",
+    "navi.voiceOff":
+        "Turn off Chip's voice",
 };
 
 export default en;

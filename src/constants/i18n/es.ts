@@ -5810,6 +5810,34 @@ const es: Catalogue = {
         "Chip navegante",
     "search.finderLine":
         "El buscador eligió algunos juegos para ti abajo.",
+    "navi.label":
+        "El siguiente paso de Chip",
+    "navi.record":
+        "{n} puntos para tu récord",
+    "navi.recordTime":
+        "{n} segundos más rápido y es récord",
+    "navi.daily":
+        "Reto de hoy · {game}",
+    "navi.dailyMinutes":
+        "Reto de hoy · {n} min",
+    "navi.dailyCta":
+        "Jugar el reto",
+    "navi.rest":
+        "Descansa la vista 5 minutos",
+    "navi.limit":
+        "Casi has jugado lo de hoy. Descansa la vista 5 minutos",
+    "navi.limitHit":
+        "Suficiente por hoy. Hasta mañana",
+    "navi.restCta":
+        "Tomar un descanso",
+    "navi.suggest":
+        "Prueba {game}",
+    "navi.suggestCta":
+        "Jugar {game}",
+    "navi.voiceOn":
+        "Activar la voz de Chip",
+    "navi.voiceOff":
+        "Desactivar la voz de Chip",
 };
 
 export default es;

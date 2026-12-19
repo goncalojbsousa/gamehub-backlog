@@ -161,6 +161,16 @@ export function shownBest(best: number | null, lowerIsBetter = false): number | 
     return best === null || (!lowerIsBetter && best <= 0) ? null : best;
 }
 
+/**
+ * QA report 2026-12, proposal 2 (Chip hoa tiêu, 19/12/2026): the big centred
+ * result card only for a new record; every other round gets the light card at
+ * the bottom that leaves the game visible.
+ */
+export function isBigResult(r: { score: number | null; previousBest: number | null; personalBest: boolean }, lowerIsBetter = false): boolean {
+    if (r.score === null || !r.personalBest || r.previousBest === null) return false;
+    return lowerIsBetter || r.score !== 0;
+}
+
 export function resultLine(r: { score: number | null; best: number | null; previousBest: number | null; personalBest: boolean }, lowerIsBetter = false): ResultLine {
     if (r.score === null) return null;
     if (r.score === 0 && !lowerIsBetter) return { kind: 'zero' };

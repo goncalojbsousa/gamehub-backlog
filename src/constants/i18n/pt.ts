@@ -5810,6 +5810,34 @@ const pt: Catalogue = {
         "Chip navegador",
     "search.finderLine":
         "O assistente escolheu alguns jogos para você abaixo.",
+    "navi.label":
+        "O próximo passo do Chip",
+    "navi.record":
+        "{n} pontos para bater seu recorde",
+    "navi.recordTime":
+        "{n} segundos mais rápido e é recorde",
+    "navi.daily":
+        "Desafio de hoje · {game}",
+    "navi.dailyMinutes":
+        "Desafio de hoje · {n} min",
+    "navi.dailyCta":
+        "Jogar o desafio",
+    "navi.rest":
+        "Descanse os olhos por 5 minutos",
+    "navi.limit":
+        "Quase o bastante por hoje. Descanse os olhos por 5 minutos",
+    "navi.limitHit":
+        "Já chega por hoje. Até amanhã",
+    "navi.restCta":
+        "Fazer uma pausa",
+    "navi.suggest":
+        "Experimente {game}",
+    "navi.suggestCta":
+        "Jogar {game}",
+    "navi.voiceOn":
+        "Ligar a voz do Chip",
+    "navi.voiceOff":
+        "Desligar a voz do Chip",
 };
 
 export default pt;

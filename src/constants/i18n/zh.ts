@@ -5810,6 +5810,34 @@ const zh: Catalogue = {
         "领航员 Chip",
     "search.finderLine":
         "助手在下方为你挑了几款游戏。",
+    "navi.label":
+        "Chip 的下一步",
+    "navi.record":
+        "再得 {n} 分就破纪录",
+    "navi.recordTime":
+        "再快 {n} 秒就破纪录",
+    "navi.daily":
+        "今日挑战 · {game}",
+    "navi.dailyMinutes":
+        "今日挑战 · {n} 分钟",
+    "navi.dailyCta":
+        "去挑战",
+    "navi.rest":
+        "让眼睛休息 5 分钟吧",
+    "navi.limit":
+        "今天玩得差不多了。让眼睛休息 5 分钟吧",
+    "navi.limitHit":
+        "今天玩够啦，明天见",
+    "navi.restCta":
+        "休息一下",
+    "navi.suggest":
+        "试试 {game}",
+    "navi.suggestCta":
+        "玩 {game}",
+    "navi.voiceOn":
+        "打开 Chip 的声音",
+    "navi.voiceOff":
+        "关闭 Chip 的声音",
 };
 
 export default zh;

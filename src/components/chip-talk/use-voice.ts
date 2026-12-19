@@ -24,8 +24,15 @@ const LANG: Record<LocaleCode, string> = {
  * (speechSynthesis): nothing is downloaded and nothing leaves the device. Off
  * until the player turns it on; the choice is remembered on this device. The
  * mouth opens on each word boundary and closes a moment later.
+ *
+ * `storageKey`: where the on/off choice is kept. The result card's navigator
+ * (Chip hoa tiêu) keeps its own, so turning the voice on in the chat does not
+ * make the result card speak.
+ *
+ * Speaking only: no microphone, no speech recognition (rule A7: Chrome sends
+ * recognised speech to Google's servers). tests/player/chip-navigator.test.ts.
  */
-export function useChipVoice(locale: LocaleCode) {
+export function useChipVoice(locale: LocaleCode, storageKey: string = TALK_VOICE_KEY) {
     const [supported, setSupported] = useState(false);
     const [on, setOn] = useState(false);
     const [speaking, setSpeaking] = useState(false);
@@ -36,7 +43,7 @@ export function useChipVoice(locale: LocaleCode) {
         const ok = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
         setSupported(ok);
         try {
-            setOn(ok && window.localStorage.getItem(TALK_VOICE_KEY) === '1');
+            setOn(ok && window.localStorage.getItem(storageKey) === '1');
         } catch {
             /* storage blocked: stays off */
         }
@@ -44,7 +51,7 @@ export function useChipVoice(locale: LocaleCode) {
             if (ok) window.speechSynthesis.cancel();
             if (close.current) window.clearTimeout(close.current);
         };
-    }, []);
+    }, [storageKey]);
 
     const stop = useCallback(() => {
         if (supported) window.speechSynthesis.cancel();
@@ -81,14 +88,14 @@ export function useChipVoice(locale: LocaleCode) {
         setOn((was) => {
             const next = !was;
             try {
-                window.localStorage.setItem(TALK_VOICE_KEY, next ? '1' : '0');
+                window.localStorage.setItem(storageKey, next ? '1' : '0');
             } catch {
                 /* not remembered, still works for this visit */
             }
             if (!next && supported) window.speechSynthesis.cancel();
             return next;
         });
-    }, [supported]);
+    }, [supported, storageKey]);
 
     return { supported, on, toggle, speak, stop, speaking, mouthOpen: speaking ? mouthOpen : undefined };
 }

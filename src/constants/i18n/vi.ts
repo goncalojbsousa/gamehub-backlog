@@ -5812,6 +5812,34 @@ const vi = {
         "Chip hoa tiêu",
     "search.finderLine":
         "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
+    "navi.label":
+        "Chip chỉ đường",
+    "navi.record":
+        "Còn {n} điểm là phá kỷ lục",
+    "navi.recordTime":
+        "Nhanh hơn {n} giây là phá kỷ lục",
+    "navi.daily":
+        "Thử thách hôm nay · {game}",
+    "navi.dailyMinutes":
+        "Thử thách hôm nay · {n} phút",
+    "navi.dailyCta":
+        "Chơi thử thách",
+    "navi.rest":
+        "Nghỉ mắt 5 phút nhé",
+    "navi.limit":
+        "Gần đủ giờ chơi rồi. Nghỉ mắt 5 phút nhé",
+    "navi.limitHit":
+        "Hôm nay chơi đủ rồi. Mai gặp lại nhé",
+    "navi.restCta":
+        "Nghỉ một chút",
+    "navi.suggest":
+        "Thử {game}",
+    "navi.suggestCta":
+        "Chơi {game}",
+    "navi.voiceOn":
+        "Bật giọng Chip đọc",
+    "navi.voiceOff":
+        "Tắt giọng Chip đọc",
 };
 
 export type TranslationKey = keyof typeof vi;
