@@ -768,6 +768,30 @@ function garageFiles() {
     return files;
 }
 
+// ─────────────────────────────────────────────────────────────── home-page journey card (56 px)
+/**
+ * The two pictures of the journey card on the home page (public/brand/chip-fox/card-*.svg, written
+ * by tools/brand/chip-fox/make.cjs): square, read at 48–56 px.
+ *   stage1: Chip drives 9KCar on Earth while 9KShip waits on its pad (stage 1 of the journey);
+ *   flying: Chip in 9KShip, flames on (stage 2 onwards).
+ */
+function journeyCards() {
+    const car = vehicle(CARS.a, { decal: null });
+    const waiting = ship(SHIP_KEY, { decal: null, site: false, scenery: false, pilot: false });
+    const stage1 = [
+        `<g transform="translate(112 80) scale(0.42)">${waiting}</g>`,
+        `<path d="M-10 200C10 160 190 160 210 200Z" fill="#22C55E"/>`,
+        `<path d="M-10 200C10 168 60 164 92 168C70 180 60 192 58 200Z" fill="#3B82F6"/>`,
+        `<path d="M-10 200C10 160 190 160 210 200" fill="none" ${ol()}/>`,
+        `<g transform="translate(-14 20) scale(0.8)">${car}</g>`,
+    ].join('');
+    const flying = ship(SHIP_KEY, { pose: 'fly', parts: ['part-legs'], decal: null, site: false, scenery: false });
+    return {
+        'card-stage-1.svg': doc(stage1, { box: '0 0 200 200' }),
+        'card-flying.svg': doc(flying, { box: '-30 -16 260 260' }),
+    };
+}
+
 /**
  * Drop-in for ship() of tools/brand/chipfox-brand/lib.cjs (PR #193, the film): same stage names,
  * same 200 × 300 box with the feet at y ≈ 288. Draws direction B. Clip ids get a "k9" prefix and
@@ -786,4 +810,4 @@ function filmShip({ stage = 'ready', pilot = true } = {}) {
     return `<g transform="translate(${100 - 100 * s} ${288 - GROUND * s + lift * s}) scale(${s})">${ship('b', { ...o, scenery: false })}</g>`;
 }
 
-module.exports = { GARAGE, garageFiles, partLayer, paintSuffix, ROOT, C, X, PAINTS, PARTS, BUILD, SHIPS, CARS, PLOWS, DECAL_IDS, GROUND, ship, filmShip, vehicle, oldShip, doc, svg, BOX };
+module.exports = { GARAGE, garageFiles, journeyCards, partLayer, paintSuffix, ROOT, C, X, PAINTS, PARTS, BUILD, SHIPS, CARS, PLOWS, DECAL_IDS, GROUND, ship, filmShip, vehicle, oldShip, doc, svg, BOX };
