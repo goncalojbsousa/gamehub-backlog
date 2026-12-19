@@ -31,7 +31,7 @@ node tools/screens/shot.cjs <thư-mục-ảnh> /@phone /play@desktop!full '/sear
 
 ## 3. Xem gì
 
-- **Điện thoại trước.** Game có lên màn hình đầu không? Có nút nào che chữ hay số không (nút Chíp ở góc phải dưới)?
+- **Điện thoại trước.** Game có lên màn hình đầu không? Có nút nào che chữ hay số không (nút Chip ở góc phải dưới)?
 - **Không trang cụt.** Trạng thái trống, lỗi, chưa đăng nhập đều phải có một lối vào game hoặc nút thử lại.
 - **Chữ:** tiêu đề không xuống dòng xấu, không cắt mất giá trị, không lặp cùng một ý hai lần.
 - **Ghép ảnh** nhiều trang thành một tấm (PIL) để so nhanh.

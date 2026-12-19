@@ -2902,15 +2902,15 @@ const ar: Catalogue = {
     "finder.tryAsking":
         "جرّب أن تسأل",
     "chat.open":
-        "اسأل تشيب",
+        "اسأل Chip",
     "chat.title":
-        "تشيب · المساعد",
+        "Chip · المساعد",
     "chat.subtitle":
         "يختار ألعابًا تناسبك",
     "chat.greeting":
-        "مرحبًا، أنا تشيب! ماذا تريد أن تلعب؟ أخبرني بمزاجك أو كم دقيقة لديك أو مع من تلعب.",
+        "مرحبًا، أنا Chip! ماذا تريد أن تلعب؟ أخبرني بمزاجك أو كم دقيقة لديك أو مع من تلعب.",
     "chat.placeholder":
-        "راسل تشيب…",
+        "راسل Chip…",
     "chat.send":
         "إرسال",
     "chat.close":
@@ -2918,7 +2918,7 @@ const ar: Catalogue = {
     "chat.clear":
         "ابدأ من جديد",
     "chat.thinking":
-        "تشيب يختار الألعاب…",
+        "يختار Chip الألعاب…",
     "chat.titleHits":
         "وجدت ألعابًا باسم مشابه:",
     "chat.nothing":
@@ -3294,7 +3294,7 @@ const ar: Catalogue = {
     "s12.recap.beaten":
         "أرقام محطّمة",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "أنت",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const ar: Catalogue = {
         "حدث خطأ، حاول مرة أخرى.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "قصة تشيب",
+        "قصة Chip",
     "story.chapter":
         "الفصل {n}",
     "story.new":
@@ -3700,7 +3700,7 @@ const ar: Catalogue = {
     "story.lockedText":
         "هذا الفصل بانتظار وصول كوكبكم إلى المستوى {level}.",
     "story.chipAlt":
-        "تشيب، الثعلب الملّاح في محطة 9K",
+        "Chip، الثعلب الملّاح في محطة 9K",
     "story.tet.title":
         "هدف تيت لمجموعة {group}",
     "story.tet.count":
@@ -4366,7 +4366,7 @@ const ar: Catalogue = {
     "earth.systemCount":
         "{done}/{total} عنصرًا",
     "earth.chip":
-        "تشيب",
+        "Chip",
     "earth.chip.raise":
         "تحت الشمس تسخن اليابسة أسرع من البحر. في النهار يهب نسيم من البحر إلى اليابسة.",
     "earth.chip.lower":
@@ -4568,7 +4568,7 @@ const ar: Catalogue = {
     "j2.sunWarn":
         "لا تنظر أبدًا إلى الشمس مباشرة.",
     "j2.chip":
-        "تشيب",
+        "Chip",
     "j2.chip.earth":
         "محور الأرض مائل 23.44 درجة، ولهذا توجد الفصول.",
     "j2.chip.moon":
@@ -4742,9 +4742,9 @@ const ar: Catalogue = {
     "j3.err.retry":
         "أعد المحاولة",
     "j3.home.title":
-        "أنت وتشيب على متن 9KShip",
+        "أنت وChip على متن 9KShip",
     "j3.home.titleEarth":
-        "ابنِ الأرض مع تشيب",
+        "ابنِ الأرض مع Chip",
     "j3.home.line":
         "المرحلة {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -4752,7 +4752,7 @@ const ar: Catalogue = {
     "j3.home.goal":
         "التحدي الحالي",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "تبدأ المجموعة الجديدة رحلتها من الأرض.",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const ar: Catalogue = {
     "lb.zoneLine":
         "أنت في منطقة {zone}",
     "lb.chip":
-        "Chíp: وصلت مركبتك للتو إلى منطقة {zone}! 🚀",
+        "Chip: وصلت مركبتك للتو إلى منطقة {zone}! 🚀",
     "lb.next":
         "{n} نقطة أخرى للوصول إلى {zone}",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const ar: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "طيّ السلسلة",
     "seo.chip.title":
-        "هاتف Chíp: 7 أيام لاكتشاف الأرض",
+        "هاتف Chip: 7 أيام لاكتشاف الأرض",
     "seo.chip.description":
-        "رسالة كل يوم من Chíp، الثعلب الملاح: حقائق عن الرياح والمطر والفصول، اختر إجابة ثم العب لعبة قصيرة. مجانًا.",
+        "رسالة كل يوم من Chip، الثعلب الملاح: حقائق عن الرياح والمطر والفصول، اختر إجابة ثم العب لعبة قصيرة. مجانًا.",
     "seo.chipFamily.title":
-        "عائلة كون: عائلة تشيب",
+        "عائلة كون: عائلة Chip",
     "seo.chipFamily.description":
         "تعرّف إلى أفراد عائلة كون العشرة عبر أربعة أجيال: الجدّان يرويان حكايات الأرض، والأب يبني 9KShip، والأم تقود 9KCar.",
     "chip.open":
-        "رسائل Chíp",
+        "رسائل Chip",
     "chip.new":
         "جديد",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const ar: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "متاهة عيد الميلاد",
     "chipTalk.open":
-        "اسأل Chíp",
+        "اسأل Chip",
     "chipTalk.card":
-        "اسأل Chíp عن {game}",
+        "اسأل Chip عن {game}",
     "chipTalk.cardGeneral":
-        "اسأل Chíp عن اللعب",
+        "اسأل Chip عن اللعب",
     "exo.link":
         "كواكب بعيدة",
     "exo.next.title":

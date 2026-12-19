@@ -87,7 +87,7 @@ const fr = {
     "tb.chip.collision":
         "Deux corps se sont touchés ! Essayez de les écarter un peu.",
     "tb.chip.stopped":
-        "Les corps ont trop tourné de près. Chíp s’arrête pour reposer votre appareil.",
+        "Les corps ont trop tourné de près. Chip s’arrête pour reposer votre appareil.",
     "tb.why.title":
         "Pourquoi les orbites sont-elles difficiles à prévoir ?",
     "tb.why.one":

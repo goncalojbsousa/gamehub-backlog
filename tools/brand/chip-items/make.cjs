@@ -264,7 +264,7 @@ function build() {
     for (const [id, [h, t]] of Object.entries(paints)) files[`${id}-icon.svg`] = svg('0 0 100 100', swatch(h, t));
     // 9KShip, 9KCar, 9KPlow (per paint), the ship's build steps and the nine part layers.
     Object.assign(files, VEHICLES.garageFiles());
-    // The blue scarf is part of Chíp's own drawing: its tile is the scarf cut out of it.
+    // The blue scarf is part of Chip's own drawing: its tile is the scarf cut out of it.
     files['scarf-blue-icon.svg'] = svg('50 112 100 70', [
         `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.blue}" ${ol()}/>`,
         `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="${C.blue}" ${ol()}/>`,

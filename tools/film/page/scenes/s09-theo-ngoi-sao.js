@@ -59,7 +59,7 @@ export default {
             <g clip-path="url(#s9scr)"><rect x="-46" y="-80" width="92" height="160" fill="#05081a"/><svg x="-46" y="-80" width="92" height="160" viewBox="20 240 350 600" preserveAspectRatio="xMidYMid slice"><image href="${frameUrl('lab', f)}" width="390" height="844"/></svg></g></g>`;
         g += person({ x: 960, y: 935, s: 1.6, kind: 'kid', skin: '#F2C9A0', hair: '#2B1D16', hairStyle: 'pony', shirt: C.pink, pants: '#334155', scarf: '#A5F3FC', armF: [150, 10], armB: [20, 20], tilt: -4, eyes: t > tStar ? 'wide' : 'open', mouth: t > tStar ? 'o' : 'smile', look, blink: blinkAt(t, 1.1), holdF: phone });
         g += person({ x: 1180, y: 935, s: 1.5, kind: 'kid', face: -1, skin: '#D9A074', hair: '#1F1410', hairStyle: 'curly', shirt: C.green, pants: '#1E3A8A', scarf: C.coral, armF: [lerp(20, 158, ease.out(seg(t, tStar - 0.2, tStar + 0.4))), 0], armB: [12, 10], tilt: 8, eyes: t > tStar ? 'happy' : 'open', mouth: t > tStar ? 'laugh' : 'smile', look: [5, -5], blink: blinkAt(t, 2.4) });
-        // Chíp bay theo ánh sao.
+        // Chip bay theo ánh sao.
         g += chip(lerp(1560, 1250, ease.inOut(seg(t, tStar, D))), lerp(420, 330, ease.inOut(seg(t, tStar, D))) + bob(t, 10), { s: 1.9, blink: blinkAt(t, 0.4), sparkle: t > tStar ? 1 : 0, t, rot: Math.sin(t * 1.3) * 6 });
         st.g.innerHTML = g;
         st.title.style.opacity = clamp(t / 0.6);

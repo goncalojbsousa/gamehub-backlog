@@ -1,6 +1,6 @@
 # Cốt truyện Game9K: Đa vũ trụ 9K
 
-> **17/12/2026:** mạch "Chíp tìm 9 mảnh ký ức" (mục 1, 3, 4) được thay bằng **Hành trình Hệ Mặt Trời**, 10 chặng cố định, ở [tài liệu 23](23-hanh-trinh-he-mat-troi.md). Chỗ nào hai tài liệu khác nhau thì theo tài liệu 23.
+> **17/12/2026:** mạch "Chip tìm 9 mảnh ký ức" (mục 1, 3, 4) được thay bằng **Hành trình Hệ Mặt Trời**, 10 chặng cố định, ở [tài liệu 23](23-hanh-trinh-he-mat-troi.md). Chỗ nào hai tài liệu khác nhau thì theo tài liệu 23.
 
 > Bản đề xuất, 16/12/2026. Chưa code. Phần nào cần đổi database sẽ làm thành một migration riêng, theo đúng CLAUDE.md.
 >
@@ -8,12 +8,12 @@
 
 ## 1. Một câu
 
-**Chíp, robot hoa tiêu của Trạm 9K, bị vỡ thành 9 mảnh ký ức rơi khắp Đa vũ trụ 9K. Mỗi game bạn chơi thắp lại một chút ánh sáng, giúp Chíp tìm lại ký ức. Mỗi nhóm bạn, mỗi gia đình là một hành tinh nhỏ do chính các bạn cùng vun đắp.**
+**Chip, robot hoa tiêu của Trạm 9K, bị vỡ thành 9 mảnh ký ức rơi khắp Đa vũ trụ 9K. Mỗi game bạn chơi thắp lại một chút ánh sáng, giúp Chip tìm lại ký ức. Mỗi nhóm bạn, mỗi gia đình là một hành tinh nhỏ do chính các bạn cùng vun đắp.**
 
 Vì sao câu chuyện này hợp với Game9K:
 
 - **Không phải viết lại game.** Game9K là kho game HTML5 rời. Câu chuyện là lớp nằm *bên trên* các game, như Plot của Neopets, đảo của Poptropica hay huy hiệu của Kongregate. Người chơi vẫn chơi game của chúng ta, chỉ có thêm lý do để quay lại.
-- **Dùng lại thứ đã có:** thử thách ngày, chuỗi ngày, XP, huy hiệu, sự kiện Giáng Sinh và Tết, nhóm bạn, nhóm gia đình, Chíp.
+- **Dùng lại thứ đã có:** thử thách ngày, chuỗi ngày, XP, huy hiệu, sự kiện Giáng Sinh và Tết, nhóm bạn, nhóm gia đình, Chip.
 - **Hợp với Việt Nam và với gia đình:** Ngũ Hành, 12 Con Giáp, Tết, Trung Thu đã có sẵn trong 35 giao diện của Terrarium.
 - **Sạch:** không quay thưởng, không hộp quà ngẫu nhiên, không tiền ảo mua bán được, không NFT.
 
@@ -21,7 +21,7 @@ Vì sao câu chuyện này hợp với Game9K:
 
 ### 2.1 Bản đồ XYZ
 
-- **(0, 0, 0) là Trạm 9K**, trung tâm của cả cổng game và nhà của Chíp. Mọi người chơi đều xuất phát từ đây.
+- **(0, 0, 0) là Trạm 9K**, trung tâm của cả cổng game và nhà của Chip. Mọi người chơi đều xuất phát từ đây.
 - Mọi điểm trong không gian có toạ độ nguyên `(x, y, z)` trong khối −99…99. Hành tinh chính thức của Game9K nằm sát tâm (bán kính dưới 9). Hành tinh của các nhóm nằm xa hơn, ở toạ độ ngẫu nhiên.
 - **Toạ độ tự kể chuyện:** vị trí của một hành tinh quyết định vẻ ngoài mặc định của nó. Nhờ vậy người chơi khám phá được quy luật, và mỗi hành tinh mới tạo ra đều có "quê hương".
 
@@ -37,7 +37,7 @@ Một hành tinh nhóm ở `(12, −4, 7)` sẽ mang sắc thái của cung, hà
 
 | Loại | Ở đâu | Ai tạo | Có gì |
 |---|---|---|---|
-| **Trạm 9K** | (0,0,0) | Game9K | Trang chủ, thử thách ngày, Chíp, bản đồ |
+| **Trạm 9K** | (0,0,0) | Game9K | Trang chủ, thử thách ngày, Chip, bản đồ |
 | **Hành tinh Câu chuyện** (thay cho "đảo" của Poptropica) | Vòng trong, bán kính 1–8 | Game9K, mỗi mùa một hành tinh | Một mạch truyện chia chương, mỗi chương gắn với một game của thử thách ngày |
 | **Hành tinh Học** | Vòng trong | Game9K | 8 hành tinh Hệ Mặt Trời thật: mỗi hành tinh một bộ game gắn với kiến thức (giờ trên Sao Kim dài hơn năm, Sao Mộc có hơn 90 mặt trăng…), dành cho phụ huynh và thầy cô |
 | **Hành tinh Nhóm** | Toạ độ ngẫu nhiên | Người chơi, bằng "Tạo nhóm mới" | Một quả cầu Terrarium chung của nhóm: thành viên là dân, XP tuần là độ vui, chuỗi ngày là số ngày |
@@ -49,40 +49,40 @@ Hành tinh gia đình **mặc định ẩn khỏi bản đồ chung** vì có tr
 Vũ trụ đang bị phủ bởi **Màn Sương Quên**: nó không đánh nhau, không doạ ai, chỉ làm các hành tinh *quên màu*. Chỗ nào lâu không có tiếng cười thì sương dày lên và màu nhạt dần.
 
 - **Chơi game thắp sáng.** Mỗi ván chơi trọn vẹn đẩy lùi một chút sương.
-- **Nghỉ ngơi cũng thắp sáng.** Đây là điểm khác biệt với các cổng game khác. Khi người chơi dưới 18 tuổi chạm giới hạn giờ, Chíp nói *"Hành tinh của bạn cần một đêm để mọc thêm hoa"*. Sáng hôm sau hành tinh đẹp hơn thật: có thêm một bông hoa vì đã nghỉ đúng giờ. Như vậy câu chuyện **thưởng cho việc dừng chơi đúng lúc** chứ không phạt. Phụ huynh sẽ thích điều này.
+- **Nghỉ ngơi cũng thắp sáng.** Đây là điểm khác biệt với các cổng game khác. Khi người chơi dưới 18 tuổi chạm giới hạn giờ, Chip nói *"Hành tinh của bạn cần một đêm để mọc thêm hoa"*. Sáng hôm sau hành tinh đẹp hơn thật: có thêm một bông hoa vì đã nghỉ đúng giờ. Như vậy câu chuyện **thưởng cho việc dừng chơi đúng lúc** chứ không phạt. Phụ huynh sẽ thích điều này.
 - Không có phe ác và không có bạo lực. Màn Sương là "sự buồn chán", không phải một nhân vật xấu.
 
 ## 3. Nhân vật
 
 | Nhân vật | Vai | Ghi chú |
 |---|---|---|
-| **Chíp** | Robot hoa tiêu của Trạm 9K, người dẫn chuyện | Tên "Chíp" là chơi chữ với *con chip*: 9 mảnh ký ức là 9 con chip. Đã có linh vật và chatbot, chỉ cần thêm lời thoại theo chương |
+| **Chip** | Robot hoa tiêu của Trạm 9K, người dẫn chuyện | Tên "Chip" là chơi chữ với *con chip*: 9 mảnh ký ức là 9 con chip. Đã có linh vật và chatbot, chỉ cần thêm lời thoại theo chương |
 | **Nhà thám hiểm** | Chính là người chơi | Hồ sơ hiện số mảnh ký ức đã giúp tìm, các hành tinh đã ghé |
-| **12 Người giữ cung** | Mỗi Con Giáp là một người bạn của Chíp, gặp lần lượt theo năm âm lịch | Năm 2027 là **Đinh Mùi**: người giữ cung Mùi (Dê, *Cao Nguyên Mây*) dẫn chuyện Tết 2027 |
+| **12 Người giữ cung** | Mỗi Con Giáp là một người bạn của Chip, gặp lần lượt theo năm âm lịch | Năm 2027 là **Đinh Mùi**: người giữ cung Mùi (Dê, *Cao Nguyên Mây*) dẫn chuyện Tết 2027 |
 | **5 Thợ Ngũ Hành** | Mỗi Hành một người thợ dạy cách trang trí hành tinh | Họ "trao" vật trang trí (nhà, cối xay gió, ngọn hải đăng…) khi người chơi hoàn thành nhiệm vụ |
 | **Đội bay** | Nhóm bạn, gia đình | Mỗi nhóm có một hành tinh và một "đèn hiệu" (link thách đấu) |
 
 ## 4. Mạch truyện: 9 Khúc
 
-**9K = 9 Khúc.** Mỗi Khúc là một Hành tinh Câu chuyện, trả lại cho Chíp một mảnh ký ức. Một Khúc kéo dài 1–2 tuần, mỗi ngày mở **một chương** gắn với game của thử thách ngày.
+**9K = 9 Khúc.** Mỗi Khúc là một Hành tinh Câu chuyện, trả lại cho Chip một mảnh ký ức. Một Khúc kéo dài 1–2 tuần, mỗi ngày mở **một chương** gắn với game của thử thách ngày.
 
-| Khúc | Thời gian (dự kiến) | Hành tinh (giao diện Terrarium) | Chíp nhớ lại |
+| Khúc | Thời gian (dự kiến) | Hành tinh (giao diện Terrarium) | Chip nhớ lại |
 |---|---|---|---|
-| 0 · Khởi hành | 24/12/2026 | Trạm 9K, giao diện *Giáng Sinh · Noel* | Lần đầu Chíp thức dậy. Hướng dẫn chơi và tạo hành tinh nhóm |
-| 1 · Mây Đầu Năm | 30/01–12/02/2027 (khớp sự kiện Tết đã có) | *Mùi (Dê) · Cao Nguyên Mây* và *Tết Nguyên Đán* | Chíp được làm ra để làm gì: để mọi người chơi *cùng nhau* |
+| 0 · Khởi hành | 24/12/2026 | Trạm 9K, giao diện *Giáng Sinh · Noel* | Lần đầu Chip thức dậy. Hướng dẫn chơi và tạo hành tinh nhóm |
+| 1 · Mây Đầu Năm | 30/01–12/02/2027 (khớp sự kiện Tết đã có) | *Mùi (Dê) · Cao Nguyên Mây* và *Tết Nguyên Đán* | Chip được làm ra để làm gì: để mọi người chơi *cùng nhau* |
 | 2 · Đảo Hoa Hồng | 14/02/2027 (một tuần ngắn) | *Valentine · Đảo Hoa Hồng* | Tình bạn. Nhiệm vụ: gửi game cho một người trong nhóm |
 | 3 · Mầm Xuân | Tháng 3/2027 | *Mùa Xuân · Hoa Đào*, *Hành Mộc* | Kiên nhẫn: các game xếp hình, trồng cây |
 | 4 · Biển Nắng | Hè (tháng 6–7/2027) | *Mùa Hè · Biển Nắng*, *Hành Thủy* | Tò mò: hè là lúc mở 8 Hành tinh Học |
 | 5 · Mặt Trăng Rằm | Trung Thu (rằm tháng 8 âm lịch 2027) | *Tết Trung Thu* | Gia đình: chương chỉ mở khi chơi cùng nhóm gia đình |
 | 6 · Đêm Bí Ngô | 31/10/2027 | *Halloween · Đêm Bí Ngô* | Dũng cảm (vui, không kinh dị) |
 | 7 · Rừng Lá Đỏ | Tháng 11/2027 | *Mùa Thu*, *Hành Thổ* | Biết ơn: tháng của thầy cô (20/11) |
-| 8 · Băng Tuyết | Giáng Sinh 2027 | *Mùa Đông · Băng Tuyết*, *Hành Kim* | Mảnh cuối: Chíp nhớ ra *ai đã tạo ra mình*: chính là cộng đồng người chơi |
+| 8 · Băng Tuyết | Giáng Sinh 2027 | *Mùa Đông · Băng Tuyết*, *Hành Kim* | Mảnh cuối: Chip nhớ ra *ai đã tạo ra mình*: chính là cộng đồng người chơi |
 
 Sau Khúc 8, năm 2028 (Mậu Thân) mở "Mùa 2" với người giữ cung Thân. Mạch truyện có thể kéo dài 12 năm theo 12 Con Giáp.
 
 **Quy tắc chương:**
 
-1. Mỗi chương gồm 2–4 câu Chíp kể, **một game** của thử thách ngày, và một câu kết.
+1. Mỗi chương gồm 2–4 câu Chip kể, **một game** của thử thách ngày, và một câu kết.
 2. Bỏ lỡ chương **không bị mất**. Chương cũ vẫn chơi được trong *Thư viện truyện* sau khi sự kiện kết thúc. Huy hiệu sự kiện chỉ có trong thời gian sự kiện, nhưng câu chuyện thì luôn đọc được. Như vậy tránh được cảm giác sợ bỏ lỡ (FOMO).
 3. Một chương có thể là "chương nhóm": cần 3 thành viên cùng nhóm chơi trong ngày, như Plot của Neopets nhưng ở quy mô gia đình.
 
@@ -91,9 +91,9 @@ Sau Khúc 8, năm 2028 (Mậu Thân) mở "Mùa 2" với người giữ cung Th�
 | Có được bằng | Nhận gì | Giống |
 |---|---|---|
 | Chơi xong chương | 1 vật trang trí cho hành tinh nhóm (nhà, cây, đèn lồng, cầu vồng… từ 25+ công cụ của Terrarium) | Credits của Poptropica, nhưng không mua bán được |
-| Xong một Khúc | Mảnh ký ức của Chíp, kèm 1 **giao diện hành tinh** mở khoá | — |
+| Xong một Khúc | Mảnh ký ức của Chip, kèm 1 **giao diện hành tinh** mở khoá | — |
 | "Huy hiệu trong ngày": một huy hiệu dễ, đổi mỗi ngày | Gấp đôi XP của game đó trong ngày | Badge of the Day của Kongregate |
-| Chuỗi 7 ngày | 1 trang phục của Chíp theo tuần | Kongpanions của Kongregate |
+| Chuỗi 7 ngày | 1 trang phục của Chip theo tuần | Kongpanions của Kongregate |
 | Nghỉ đúng giờ (dưới 18 tuổi) | 1 bông hoa mọc trên hành tinh sáng hôm sau | Riêng của Game9K |
 
 **Không bao giờ có:** vòng quay, hộp quà ngẫu nhiên, vé cào, tiền ảo đổi được ra tiền thật, NFT, mua vật phẩm bằng tiền thật để vượt người khác. Đây là quy tắc cố định của Game9K: không game bài, không cờ bạc, đỏ đen.
@@ -149,10 +149,10 @@ Sau Khúc 8, năm 2028 (Mậu Thân) mở "Mùa 2" với người giữ cung Th�
 | Giai đoạn | Việc | Ước lượng |
 |---|---|---|
 | 1 | Toạ độ cho hành tinh nhóm (migration, hiển thị, QR có toạ độ và mã) | 1 ngày |
-| 2 | Khúc 0 và Khúc 1: lời thoại Chíp theo chương, gắn vào sự kiện Giáng Sinh và Tết đã có; Thư viện truyện | 2–3 ngày |
+| 2 | Khúc 0 và Khúc 1: lời thoại Chip theo chương, gắn vào sự kiện Giáng Sinh và Tết đã có; Thư viện truyện | 2–3 ngày |
 | 3 | Bản đồ 2D: Trạm 9K, hành tinh câu chuyện, hành tinh bạn bè đã bật hiện | 2 ngày |
 | 4 | Hành tinh nhóm 3D (Terrarium) và vật trang trí mở khoá khi chơi | 1 tuần |
-| 5 | Huy hiệu trong ngày, trang phục Chíp theo tuần, hoa khi nghỉ đúng giờ | 2 ngày |
+| 5 | Huy hiệu trong ngày, trang phục Chip theo tuần, hoa khi nghỉ đúng giờ | 2 ngày |
 | 6 | 8 Hành tinh Học (hè 2027) | 1 tuần |
 
 ## 9. Đo lường

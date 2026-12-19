@@ -20,7 +20,7 @@ const LANG: Record<LocaleCode, string> = {
 };
 
 /**
- * Chíp reads its answers aloud with the voices already on the device
+ * Chip reads its answers aloud with the voices already on the device
  * (speechSynthesis): nothing is downloaded and nothing leaves the device. Off
  * until the player turns it on; the choice is remembered on this device. The
  * mouth opens on each word boundary and closes a moment later.

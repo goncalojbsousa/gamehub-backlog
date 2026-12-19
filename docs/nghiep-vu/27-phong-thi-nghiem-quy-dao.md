@@ -30,7 +30,7 @@
 | 2 | Không tên tác phẩm, tác giả, nền tảng chiếu, nhân vật, thuật ngữ riêng của truyện; không cốt truyện bịa | Test quét mọi file của tính năng, chữ 12 ngôn ngữ, và toàn bộ `src/`, `prisma/`, `docs/nghiep-vu/`, `docs/quy-tac/`, `tools/i18n/`. Tiếng Trung, Nhật, Hàn chỉ dùng trọn thuật ngữ vật lý (三体问题, 三体問題, 삼체 문제) |
 | 3 | Không phí, không giải thưởng vật chất, không may rủi, không cá cược | Phần thưởng duy nhất là huy hiệu "Nhà quỹ đạo", ai làm đủ 2 việc đều có. Code không dùng số ngẫu nhiên (test) |
 | 4 | Vui, hợp cả gia đình (tối đa PEGI 12) | Không chữ xung đột; kết quả gọi là "bay ra xa", "chạm nhau" |
-| 5 | Câu Chíp ngắn | Mỗi câu ≤ 20 chữ (test đếm) |
+| 5 | Câu Chip ngắn | Mỗi câu ≤ 20 chữ (test đếm) |
 
 ## 3. Nội dung
 
@@ -47,7 +47,7 @@
   - Khung nhìn: "Cả hệ" hoặc "Quanh …".
 - **Bắt đầu chạy:** ba vật được đưa về hệ khối tâm, nên đổi khối lượng hay kéo một vật không làm cả hệ trôi khỏi khung. Máy chủ nhận đúng các vật đó.
 - **Kết quả:**
-  - "Cả ba vẫn ở cùng nhau tới cuối". Không vật nào bay đi hay chạm nhau. Đường đi có thể gọn hoặc rối; Chíp mời người chơi tự nhìn, không gọi một quỹ đạo rối là "ổn định".
+  - "Cả ba vẫn ở cùng nhau tới cuối". Không vật nào bay đi hay chạm nhau. Đường đi có thể gọn hoặc rối; Chip mời người chơi tự nhìn, không gọi một quỹ đạo rối là "ổn định".
   - "Một vật bay ra xa".
   - "Hai vật chạm nhau".
   - "Dừng sớm" (quá 400 000 bước).

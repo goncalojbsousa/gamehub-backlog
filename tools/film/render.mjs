@@ -119,7 +119,7 @@ try {
             const out = join(outDir, `game9k-08-${ver}s.mp4`);
             run(FFMPEG, ['-y', '-loglevel', 'error', '-i', video, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]);
             // Phụ đề rời (.srt) để đăng YouTube hoặc thay bằng lời đọc thật.
-            const srt = info.subs.map((s, i) => `${i + 1}\n${tc(s.a)} --> ${tc(s.b)}\n${s.who === 'chip' ? 'Chíp: ' : ''}${s.text}\n`).join('\n');
+            const srt = info.subs.map((s, i) => `${i + 1}\n${tc(s.a)} --> ${tc(s.b)}\n${s.who === 'chip' ? 'Chip: ' : ''}${s.text}\n`).join('\n');
             writeFileSync(join(outDir, `game9k-08-${ver}s.srt`), srt);
             console.log(`→ ${out} (${(statSync(out).size / 1e6).toFixed(1)} MB, ${((Date.now() - t0) / 1000).toFixed(0)}s)`);
             if (ver === '90' && !noPreview) {

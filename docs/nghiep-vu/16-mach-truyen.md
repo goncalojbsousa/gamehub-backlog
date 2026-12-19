@@ -19,7 +19,7 @@ Nguyên tắc nội dung (Doc 11 mục 4, 5.4 "Kinh điển"):
 - Văn hoá của mỗi hành tinh do chính nhóm tạo ra; truyện chỉ gợi ý, không áp đặt.
 - Không lớp học tập bên ngoài: chương chỉ dẫn về game.
 - Không tiền, không lì xì, không quay thưởng, không hộp quà ngẫu nhiên, không vật phẩm mua bán.
-- Chíp không bao giờ trách người chơi vì đã nghỉ; đọc là tuỳ chọn.
+- Chip không bao giờ trách người chơi vì đã nghỉ; đọc là tuỳ chọn.
 
 ## 2. Luồng màn
 
@@ -31,12 +31,12 @@ Trang nhóm /friends/[id] (hoặc /family/[id])
         ├─ bấm thẻ → /friends/[id]/story/[chương mới nhất]
         └─ "Mọi chương" → /friends/[id]/story
 /friends/[id]/story            danh sách chương: đã mở (đã đọc / mới), chưa mở (mở ở cấp N); thẻ mục tiêu Tết của nhóm
-/friends/[id]/story/[chapter]  tấm đọc: Khúc · Chương, Chíp kể 3–5 câu, câu kết, [Chơi game hôm nay], [Để sau]
+/friends/[id]/story/[chapter]  tấm đọc: Khúc · Chương, Chip kể 3–5 câu, câu kết, [Chơi game hôm nay], [Để sau]
 ```
 
 - Chương `n` mở khi `planetLevel >= n` (chương 1 là lời mở đầu, nhóm nào cũng có). S1 tính cấp; S3 chỉ đọc cột này.
 - Đọc dưới 1 phút: mỗi chương tối đa khoảng 120 chữ (test kiểm tra).
-- `{group}` trong lời Chíp được thay bằng tên nhóm. Tên nhóm chỉ hiện cho thành viên, như trang nhóm.
+- `{group}` trong lời Chip được thay bằng tên nhóm. Tên nhóm chỉ hiện cho thành viên, như trang nhóm.
 - Cuối chương luôn có một game: game của thử thách hôm nay (`DailyChallenge` của ngày, chỉ đọc). Ngày chưa có thử thách thì nút dẫn tới `/daily` (trang đó tự chọn game).
 - "Để sau" quay về trang nhóm. Không đọc không mất gì, không có đếm ngược, không nhắc nhở.
 - Ngôn ngữ khác tiếng Việt: tiêu đề và tóm tắt tiếng Anh, kèm dòng "Truyện hiện chỉ có bằng tiếng Việt" và lời kể tiếng Việt (khoá giao diện đủ 12 ngôn ngữ).
@@ -85,7 +85,7 @@ Nội dung chương không ở database: `src/data/story/chapters.ts` (Doc 11 m�
 
 | File | Vai |
 |---|---|
-| `src/data/story/chapters.ts` | 7 chương Vòng 1: số, cấp mở, tiêu đề vi/en, tóm tắt en, lời Chíp (vi), câu kết |
+| `src/data/story/chapters.ts` | 7 chương Vòng 1: số, cấp mở, tiêu đề vi/en, tóm tắt en, lời Chip (vi), câu kết |
 | `src/lib/story/chapters.ts` | Luật thuần: chương mở, chương mới nhất, chương kế, thay `{group}`, kiểm số chữ |
 | `src/lib/story/festival.ts` | Luật thuần T2: ngày đủ người, đếm ngày, lưới 14 ô, còn đèn lồng không |
 | `src/lib/story/http.ts` | Bọc route: đăng nhập, người chơi chính, mã lỗi |

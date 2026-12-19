@@ -112,12 +112,12 @@ p.lead{font-size:17px;line-height:1.6;color:#475569;max-width:760px;margin-botto
 
 <section style="padding-top:0">
   <h2>Màu</h2>
-  <p class="lead">Vàng ánh sao chỉ dùng cho hình và chữ trên nền tối (tương phản 9,58). Trên nền sáng, chữ cam vàng dùng #B45309. Xanh Chíp giữ cho nút bấm.</p>
+  <p class="lead">Vàng ánh sao chỉ dùng cho hình và chữ trên nền tối (tương phản 9,58). Trên nền sáng, chữ cam vàng dùng #B45309. Xanh Chip giữ cho nút bấm.</p>
   <div class="sws">
     ${swatch(NIGHT, 'Xanh trời đêm', 'Màu chính, chữ và hình 9K')}
     ${swatch(DEEP, 'Đêm sâu', 'Nền tối, đầu trang')}
     ${swatch(GOLD, 'Vàng ánh sao', 'Ngôi sao, quỹ đạo, chữ trên nền tối', NIGHT)}
-    ${swatch(CHIP, 'Xanh Chíp', 'Nút bấm và liên kết')}
+    ${swatch(CHIP, 'Xanh Chip', 'Nút bấm và liên kết')}
     ${swatch(CORAL, 'San hô', 'Hình và chữ từ 24 px')}
     ${swatch(CREAM, 'Kem ấm', 'Nền trang', TEXT)}
     ${swatch(AMBER, 'Hổ phách', 'Chữ cam vàng trên nền sáng')}

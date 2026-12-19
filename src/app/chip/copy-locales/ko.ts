@@ -1,11 +1,11 @@
 import type { ChipCopy } from '../copy';
 
 const ko: ChipCopy = {
-    title: 'Chíp의 휴대폰',
+    title: 'Chip의 휴대폰',
     status: '네 우주선의 항해사',
     stage: '지구 구간',
     dayOf: '{n}/{total}일째',
-    typing: 'Chíp이 입력 중…',
+    typing: 'Chip이 입력 중…',
     you: '너',
     missionLabel: '오늘의 미션',
     play: '플레이',
@@ -14,7 +14,7 @@ const ko: ChipCopy = {
     same: '우주 비행사의 {p}%가 너와 같은 걸 골랐어.',
     tomorrow: '다음 메시지는 내일 도착해.',
     noRush: '서두르지 않아도 돼. 언제 들러도 메시지는 여기서 기다리고 있을 거야.',
-    finished: '지구에서의 7일이 끝났어. 네 우주선이 달에 도착하면 Chíp이 다시 메시지를 보낼게.',
+    finished: '지구에서의 7일이 끝났어. 네 우주선이 달에 도착하면 Chip이 다시 메시지를 보낼게.',
     toJourney: '여정 열기',
     sideTitle: '지구에서의 7일',
     sideLocked: '아직이야',
@@ -24,10 +24,10 @@ const ko: ChipCopy = {
     restartConfirm: '1일째부터 다시 읽을까? 이 기기에 저장된 예전 선택은 지워져.',
     days: [
         {
-            title: 'Chíp이 일어났어',
+            title: 'Chip이 일어났어',
             intro: [
                 '어… 거기 누구 있어? 👋',
-                '나는 Chíp, 네 우주선의 항해사 여우야. 방금 막 일어났어.',
+                '나는 Chip, 네 우주선의 항해사 여우야. 방금 막 일어났어.',
                 '우리 우주선은 베트남의 한 해변에 세워져 있어. 그런데 우주선 안 시계가 전부 엉망이야.',
                 '네가 있는 곳은 지금 낮이야, 밤이야?',
             ],

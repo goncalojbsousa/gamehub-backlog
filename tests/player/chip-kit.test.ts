@@ -5,12 +5,12 @@ import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 
-// Bộ khung Chíp cho game tự làm: docs/nghiep-vu/43-bo-khung-chip.md
+// Bộ khung Chip cho game tự làm: docs/nghiep-vu/43-bo-khung-chip.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const KIT = 'public/g/chip-kit.js';
 const BUDGET_GZIP = 30 * 1024;
 
-/** Game đã áp Chíp qua Round() của shell.js → có bong bóng gợi ý hay không. */
+/** Game đã áp Chip qua Round() của shell.js → có bong bóng gợi ý hay không. */
 const VIA_ROUND: Record<string, boolean> = {
     'mental-math': true,
     'merge-2048': true,
@@ -165,7 +165,7 @@ test('the kit pictures come from the one master drawing (tools/brand/chip-fox/ki
     const { kit, next } = build();
     assert.equal(kit, next, 'chip-kit.js differs from docs/brand/chip-fox: run node tools/brand/chip-fox/kit.cjs');
     for (const pose of Object.keys(POSES)) assert.match(kit, new RegExp(`"${pose}": "<svg`));
-    // No game file carries its own copy of Chíp.
+    // No game file carries its own copy of Chip.
     for (const g of [...Object.keys(VIA_ROUND), 'chain-fold', 'shell']) assert.doesNotMatch(read(`public/g/${g}.js`), /chip-fox|chip-(vay-tay|vui-mung|suy-nghi|chan-dung)\.svg/);
 });
 
@@ -191,7 +191,7 @@ test('the kit is loaded lazily, after the first frame', () => {
     assert.deepEqual(p.loaded, [], 'nothing is requested while the game draws its first frame');
     p.flush();
     assert.equal(p.loaded.length, 1);
-    assert.ok(cover(p).children[0].className.includes('g9kc-hello'), 'Chíp waves at the top of the start cover');
+    assert.ok(cover(p).children[0].className.includes('g9kc-hello'), 'Chip waves at the top of the start cover');
     const games = page();
     games.run(`Round({ title: 't', help: 'h', start: function () {} })`);
     games.flush();
@@ -199,7 +199,7 @@ test('the kit is loaded lazily, after the first frame', () => {
 });
 
 // ─── Một lần round_start và một lần round_end mỗi lượt ──────────────────────
-test('with Chíp on, each round still sends round_start and round_end exactly once', () => {
+test('with Chip on, each round still sends round_start and round_end exactly once', () => {
     const p = page();
     p.run(`var r = Round({ title: 't', help: 'h', chip: { hint: 'Mẹo' }, start: function () {} })`);
     p.flush();
@@ -209,7 +209,7 @@ test('with Chíp on, each round still sends round_start and round_end exactly on
         p.run('r.end(' + (100 + i) + ')');
         p.run('r.end(999)'); // a second end is ignored, as before
         p.flush();
-        assert.ok(cover(p).children.some((c) => c.className.includes('g9kc-result')), 'Chíp sits inside the end cover');
+        assert.ok(cover(p).children.some((c) => c.className.includes('g9kc-result')), 'Chip sits inside the end cover');
         assert.equal(cover(p).children.at(-1)!.className, 'go', 'the play-again button stays last');
     }
     assert.deepEqual(p.posts, [
@@ -225,9 +225,9 @@ test('every applied game opts in through Round() and keeps its own round calls',
         assert.match(src, /\bchip: \{/, `${g} has a chip block`);
         assert.equal(/chip: \{[^}\n]*hint:/.test(src), hint, `${g}: hint bubble ${hint ? 'on' : 'off'}`);
         assert.doesNotMatch(src, /G9K\.round(Start|End)\(/, `${g} leaves rounds to shell.js`);
-        assert.doesNotMatch(src, /G9KChip\./, `${g} talks to Chíp only through shell.js`);
+        assert.doesNotMatch(src, /G9KChip\./, `${g} talks to Chip only through shell.js`);
     }
-    // Gấp chuỗi has its own end cover: Chíp goes in it after the round has been reported.
+    // Gấp chuỗi has its own end cover: Chip goes in it after the round has been reported.
     const gap = read('public/g/chain-fold.js');
     assert.equal(gap.match(/G9K\.roundStart\(\)/g)?.length, 1);
     assert.equal(gap.match(/G9K\.roundEnd\(/g)?.length, 2);
@@ -275,7 +275,7 @@ test('a hint that would arrive after its 10 seconds is dropped', () => {
 function say(p: ReturnType<typeof page>, o: string) {
     return p.run(`G9KChip.result(${o})`) as { pose: string; text: string };
 }
-test('Chíp cheers a new best and stays kind otherwise, in the game language', () => {
+test('Chip cheers a new best and stays kind otherwise, in the game language', () => {
     const p = page();
     p.run(`Round({ title: 't', help: 'h', chip: {}, start: function () {} })`);
     p.flush();
@@ -293,7 +293,7 @@ test('Chíp cheers a new best and stays kind otherwise, in the game language', (
     assert.equal(say(p, '{ score: 95, lower: true, key: "l1" }').pose, 'think');
     assert.equal(say(p, '{ score: 80, lower: true, key: "l1" }').pose, 'cheer');
     assert.equal(p.store.get('g9kc_best_test-game_l1'), '80');
-    // A game that keeps its own best: Chíp agrees with it.
+    // A game that keeps its own best: Chip agrees with it.
     assert.equal(say(p, '{ score: 5, best: 3, isRecord: false }').pose, 'think');
 
     const en = page({ lang: 'en' });
@@ -303,7 +303,7 @@ test('Chíp cheers a new best and stays kind otherwise, in the game language', (
     assert.match(say(en, '{}').text, /tricky|Not this time|trips/);
 });
 
-test('Chíp wording has no guilt, pressure or chance rewards', () => {
+test('Chip wording has no guilt, pressure or chance rewards', () => {
     const src = read(KIT).replace(/\/\* ART:BEGIN[\s\S]*ART:END \*\//, '');
     const lines = [...src.matchAll(/'([^'\n]{12,})'/g)].map((m) => m[1]).filter((l) => /[a-zà-ỹ] [a-zà-ỹ]/i.test(l));
     assert.ok(lines.length >= 20);

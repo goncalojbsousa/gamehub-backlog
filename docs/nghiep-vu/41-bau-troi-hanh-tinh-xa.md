@@ -49,7 +49,7 @@ Chủ dự án duyệt 19/12/2026. Màn mới của Hành trình: sau chặng cu
 - **Thanh thời gian** ở đáy bầu trời: một cột mỗi năm (chiều cao theo căn bậc hai để năm ít vẫn thấy), kéo hoặc dùng phím mũi tên; nút ▶ chạy từ năm đầu tới nay (0,32 giây/năm), "Tới hôm nay". Năm lớn, số "đã biết", số "tìm thấy trong năm" và cột đọc chung `yearCounts`/`shownAt`.
 - **Thẻ số liệu** (chạm hoặc rê): loại (vạch màu), tên, sao chủ, năm, cách phát hiện (11 cách, có dịch), khoảng cách (năm ánh sáng), bán kính, khối lượng (lần Trái Đất), nhiệt độ cân bằng (K và °C), số hành tinh trong hệ. Thiếu số: "chưa đo được". Điện thoại: thẻ nằm đè đáy bầu trời; laptop: cột phải.
 - **Lọc theo loại**: chạm một loại trong chú thích để làm nổi hành tinh loại đó (giúp tìm 47 hành tinh ôn hoà).
-- **Phút đầu**: một câu của Chíp lồng trong bầu trời ("Kéo thanh năm để xem hành tinh hiện dần. Chạm một chấm sáng để đọc số liệu."), tắt khi người chơi chạm. Không popup.
+- **Phút đầu**: một câu của Chip lồng trong bầu trời ("Kéo thanh năm để xem hành tinh hiện dần. Chạm một chấm sáng để đọc số liệu."), tắt khi người chơi chạm. Không popup.
 
 ## 4. Thử thách nhỏ (cố định, không ngẫu nhiên, không phần thưởng may rủi)
 

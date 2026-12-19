@@ -279,7 +279,7 @@ export function ExoSkyView() {
                             </button>
                         ) : null}
 
-                        {/* Phút đầu: one line from Chíp, gone once the player has touched the sky or the bar. */}
+                        {/* Phút đầu: one line from Chip, gone once the player has touched the sky or the bar. */}
                         {data && !touched && !planet ? (
                             <p className="pointer-events-none absolute inset-x-3 bottom-3 mx-auto flex max-w-md items-start gap-2 rounded-2xl border border-sky-400/30 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 backdrop-blur sm:bottom-4 lg:bottom-32">
                                 <span aria-hidden className="text-lg leading-none">🤖</span>

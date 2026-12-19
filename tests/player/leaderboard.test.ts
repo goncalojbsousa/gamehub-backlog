@@ -93,7 +93,7 @@ test('next zone: the score at its edge, and nothing at the Sun', () => {
     assert.deepEqual(nextZone('ASC', { rank: 3, score: 60 }, 3, times), { zone: zoneOf(3, 3) + 1, score: 50, gap: 10 });
 });
 
-test('Chíp cheers only when the zone went up', () => {
+test('Chip cheers only when the zone went up', () => {
     assert.equal(zoneCheer(null, 5), null);
     assert.equal(zoneCheer(4, 5), 5);
     assert.equal(zoneCheer(5, 5), null);

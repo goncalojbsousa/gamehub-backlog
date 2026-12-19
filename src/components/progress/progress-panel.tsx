@@ -104,7 +104,7 @@ export function ProgressPanel() {
                 <h3 className="text-lg font-semibold text-color_text">{t('gamif.rules.title')}</h3>
                 <ul className="mt-3 space-y-1.5 pr-10 sm:pr-0">
                     {RULE_BOOK.map((rule) => (
-                        // The XP first, in its own column: easier to scan, and nothing sits on the right edge where Chíp's button floats on a phone.
+                        // The XP first, in its own column: easier to scan, and nothing sits on the right edge where Chip's button floats on a phone.
                         <li key={rule.type} className="flex items-baseline gap-3 text-sm">
                             <span className="w-14 shrink-0 font-semibold tabular-nums text-color_accent">+{rule.xp} XP</span>
                             <span className="min-w-0 text-color_text">

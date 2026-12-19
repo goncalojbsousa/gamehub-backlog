@@ -2902,15 +2902,15 @@ const ko: Catalogue = {
     "finder.tryAsking":
         "이렇게 물어보세요",
     "chat.open":
-        "칩에게 묻기",
+        "Chip에게 묻기",
     "chat.title":
-        "칩 · 게임 찾기",
+        "Chip · 게임 찾기",
     "chat.subtitle":
         "취향에 맞는 게임을 골라요",
     "chat.greeting":
-        "안녕, 나는 칩이야! 오늘 뭐 하고 싶어? 기분이나 남은 시간, 누구랑 하는지 알려 줘.",
+        "안녕, 나는 Chip이야! 오늘 뭐 하고 싶어? 기분이나 남은 시간, 누구랑 하는지 알려 줘.",
     "chat.placeholder":
-        "칩에게 메시지…",
+        "Chip에게 메시지…",
     "chat.send":
         "보내기",
     "chat.close":
@@ -2918,7 +2918,7 @@ const ko: Catalogue = {
     "chat.clear":
         "처음부터",
     "chat.thinking":
-        "칩이 고르는 중…",
+        "Chip이 고르는 중…",
     "chat.titleHits":
         "비슷한 이름의 게임을 찾았어요:",
     "chat.nothing":
@@ -3294,7 +3294,7 @@ const ko: Catalogue = {
     "s12.recap.beaten":
         "기록 경신 횟수",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "나",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const ko: Catalogue = {
         "문제가 생겼어요. 다시 시도해 주세요.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "칩의 이야기",
+        "Chip의 이야기",
     "story.chapter":
         "{n}장",
     "story.new":
@@ -3700,7 +3700,7 @@ const ko: Catalogue = {
     "story.lockedText":
         "이 장은 행성이 {level}레벨이 되기를 기다려요.",
     "story.chipAlt":
-        "9K 기지의 길잡이 여우 칩",
+        "9K 기지의 길잡이 여우 Chip",
     "story.tet.title":
         "{group}의 뗏 목표",
     "story.tet.count":
@@ -4366,7 +4366,7 @@ const ko: Catalogue = {
     "earth.systemCount":
         "{done}/{total}개",
     "earth.chip":
-        "칩",
+        "Chip",
     "earth.chip.raise":
         "햇볕 아래 땅은 바다보다 빨리 데워져요. 낮에는 바다에서 땅으로 시원한 바람이 불어요.",
     "earth.chip.lower":
@@ -4568,7 +4568,7 @@ const ko: Catalogue = {
     "j2.sunWarn":
         "절대 태양을 똑바로 보지 마세요.",
     "j2.chip":
-        "칩",
+        "Chip",
     "j2.chip.earth":
         "지구의 축은 23.44도 기울어져서 계절이 생겨요.",
     "j2.chip.moon":
@@ -4742,9 +4742,9 @@ const ko: Catalogue = {
     "j3.err.retry":
         "다시 시도",
     "j3.home.title":
-        "칩과 함께 9KShip을 타고",
+        "Chip과 함께 9KShip을 타고",
     "j3.home.titleEarth":
-        "칩과 함께 지구 만들기",
+        "Chip과 함께 지구 만들기",
     "j3.home.line":
         "{n}/{total} 단계 · {stage}",
     "j3.home.fresh":
@@ -4752,7 +4752,7 @@ const ko: Catalogue = {
     "j3.home.goal":
         "현재 도전",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "새 그룹은 지구에서 여정을 시작해요.",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const ko: Catalogue = {
     "lb.zoneLine":
         "{zone} 구역에 있어요",
     "lb.chip":
-        "Chíp: 우주선이 방금 {zone} 구역에 도착했어요! 🚀",
+        "Chip: 우주선이 방금 {zone} 구역에 도착했어요! 🚀",
     "lb.next":
         "{n}점 더 내면 {zone} 구역",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const ko: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "사슬 접기",
     "seo.chip.title":
-        "Chíp의 휴대폰: 지구 탐험 7일",
+        "Chip의 휴대폰: 지구 탐험 7일",
     "seo.chip.description":
-        "항해사 여우 Chíp이 매일 보내는 메시지: 바람, 비, 계절에 관한 진짜 이야기를 읽고 답을 고른 뒤 짧은 게임을 해 보세요. 무료.",
+        "항해사 여우 Chip이 매일 보내는 메시지: 바람, 비, 계절에 관한 진짜 이야기를 읽고 답을 고른 뒤 짧은 게임을 해 보세요. 무료.",
     "seo.chipFamily.title":
-        "쿤네 가족: 칩의 가족",
+        "쿤네 가족: Chip의 가족",
     "seo.chipFamily.description":
         "4대 10명의 쿤네 가족을 만나 보세요. 조부모는 지구 이야기를, 아빠는 9KShip을 만들고, 엄마는 9KCar를 운전해요.",
     "chip.open":
-        "Chíp의 메시지",
+        "Chip의 메시지",
     "chip.new":
         "새 메시지",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const ko: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "크리스마스 미로",
     "chipTalk.open":
-        "Chíp에게 묻기",
+        "Chip에게 묻기",
     "chipTalk.card":
-        "{game}에 대해 Chíp에게 묻기",
+        "{game}에 대해 Chip에게 묻기",
     "chipTalk.cardGeneral":
-        "게임에 대해 Chíp에게 묻기",
+        "게임에 대해 Chip에게 묻기",
     "exo.link":
         "먼 행성",
     "exo.next.title":

@@ -28,7 +28,7 @@ Thời gian tải là thời gian tới sự kiện `load`, đo từ máy chủ 
 | Trang | Hào hứng (1–10) | Lan thích | Lan chán | Lỗi / điểm lạ (ảnh) | Tải |
 |---|---|---|---|---|---|
 | `/` laptop | 6 | Hàng chip thể loại, hero lớn, hàng "Hai người chơi chung một máy", "Giải trí 5 phút". Có hàng "Chơi tiếp" sau khi đã chơi. [QS] | Nội dung chỉ rộng ~1216px, hai bên trắng 112px. Mọi hàng là carousel phải bấm ‹ ›, mỗi lần chỉ thấy 5–6 thẻ, không dày như lưới Poki. Game có điểm/thách nằm tận hàng thứ 5. Hàng "Chơi tiếp" sau khi chơi lại nằm dưới khối Giáng Sinh, ngoài màn đầu. Khối "Game đáng chờ (Sắp ra mắt)" toàn game PC/console (Squadron 42, The Wolf Among Us 2…) không chơi được, trái với "một chạm là chơi". [QS lap-home.png, lap-home-full.png, lap-after-home.png] | Sau khi có XP, chip "Cấp độ 1 / 7 XP" chiếm chỗ nên ô tìm kiếm chỉ còn hiện "Tìm gar" (chữ bị cắt) (lap-after-home.png). Dưới thẻ "Kidbash: Super Legend" có số "0" lơ lửng (lap-home-full.png). | 1,15 s |
-| `/` iPhone | 7 | Gọn, một cột, hero + 4 ô, không cuộn ngang (scrollWidth = 390). [QS ip-home.png] | Màn đầu vẫn là game ngoài. Nút robot "Hỏi Chíp" che góc thẻ game. [QS] | – | 1,20 s |
+| `/` iPhone | 7 | Gọn, một cột, hero + 4 ô, không cuộn ngang (scrollWidth = 390). [QS ip-home.png] | Màn đầu vẫn là game ngoài. Nút robot "Hỏi Chip" che góc thẻ game. [QS] | – | 1,20 s |
 | `/events` | 6 | Banner tuyết rơi đẹp, có nút "Tắt tuyết rơi", có lịch Tết Đinh Mùi 2027 (còn 44 ngày). [QS lap-events.png] | Chỉ có 2 sự kiện. Không nói rõ được gì ngoài "huy hiệu". | "CÒN 1 NGÀY NỮA BẮT ĐẦU" đi cùng "Bắt đầu sau 10:33:30": hai con số không khớp nhau. | 0,61 s |
 | `/events/christmas-2026` | 5 | Lịch 14 hộp quà xen đỏ/xanh, cách tính điểm minh bạch ("+100 hoàn thành thử thách ngày, +10/lượt, tối đa +50"), "không cá cược". [QS lap-xmas-full.png] | Trên laptop chỉ là cột 832px giữa màn, hai bên trống ~300px. Trang không liệt kê game nào của sự kiện, cũng không cho "chơi thử ngay". Bảng nhóm bạn chỉ có dòng "Đăng nhập để xem". Phần thưởng chỉ là một huy hiệu, phải 10/14 ngày mới nhận. [QS] | Giống trên (1 ngày ↔ 10 giờ). | 0,55 s (iPhone 0,24 s) |
 | `/play/g9k-memory-match` | 8 | 3 bàn tăng dần, ~50 s một lượt. Thẻ kết quả: "ĐIỂM LƯỢT NÀY 4.145 / KỶ LỤC CÁ NHÂN 4.145 / Kỷ lục đầu tiên". Lượt 2 được 4.115, thẻ hiện kỷ lục 4.145. [QS lap-modal-g9k-memory-match-r1.png, -r2.png] | Lượt 2 thua kỷ lục 30 điểm mà thẻ không nhắc "còn thiếu 30 điểm". "Chơi tiếp" gợi ý BattleBox (không rõ có phải game trí nhớ). [QS/SĐ] | Khung thông tin ghi "Game9K, game chạy từ máy chủ của nhà phát hành" cho game do chính Game9K làm, câu này tự mâu thuẫn (lap-play-g9k-memory-match.png). | 1,13 s |
@@ -99,7 +99,7 @@ Kết luận [SĐ]: vòng lặp **chơi lại một mình** đang tốt (khoản
 
 **Chơi chung nhiều người** [SĐ]: dạng hấp dẫn nhất với Lan là **bất đồng bộ** (cùng một bàn chơi trong ngày, so điểm trong nhóm công ty). Dạng thời gian thực thì giờ nghỉ trưa khó hẹn nhau. Game9K đã có hàng "Hai người chơi chung một máy" và "Chơi cùng bạn", nên tiếp theo là "phòng nhóm công ty" cho mùa sự kiện.
 
-**AI** [SĐ]: chỉ nên dùng ở chỗ người chơi được lợi ngay: "Hỏi Chíp chơi gì" (đã có, chưa thử) gợi ý theo kiểu game vừa chơi, hoặc câu đố mới mỗi ngày cho game Đố vui. Không nên quảng cáo "game AI" như một nhãn mác. Đồng nghiệp của Lan quan tâm game có vui không, không quan tâm game có dùng AI hay không.
+**AI** [SĐ]: chỉ nên dùng ở chỗ người chơi được lợi ngay: "Hỏi Chip chơi gì" (đã có, chưa thử) gợi ý theo kiểu game vừa chơi, hoặc câu đố mới mỗi ngày cho game Đố vui. Không nên quảng cáo "game AI" như một nhãn mác. Đồng nghiệp của Lan quan tâm game có vui không, không quan tâm game có dùng AI hay không.
 
 ---
 
@@ -109,6 +109,6 @@ Kết luận [SĐ]: vòng lặp **chơi lại một mình** đang tốt (khoản
 - Đăng nhập, bảng nhóm bạn, tạo link Thách bạn, trang mở link thách, ảnh chia sẻ: không kiểm vì đây là giới hạn của nhiệm vụ.
 - Sự kiện Giáng Sinh khi đang chạy (mở từ 18/12): lúc kiểm thì sự kiện chưa bắt đầu.
 - Safari iOS thật, Zalo/Facebook in-app, mạng 4G thật: chỉ giả lập Chromium. Thời gian tải đo từ máy chủ nên **không đại diện cho điện thoại thật**.
-- "Hỏi Chíp chơi gì", Ctrl+K tìm kiếm, chế độ tối, đổi ngôn ngữ: chưa thử.
+- "Hỏi Chip chơi gì", Ctrl+K tìm kiếm, chế độ tối, đổi ngôn ngữ: chưa thử.
 - Điểm số là của bot Playwright chơi theo tốc độ người (nghĩ 0,9–1,8 s mỗi câu tính nhẩm, phản xạ ~0,4–0,6 s khi chạm), không phải người thật.
 - `/game/g9k-memory-match` trả về trang "Không tìm thấy game" với mã 200. Đây là URL tôi tự đoán, trang chủ không có link tới URL này, nên không tính là lỗi.

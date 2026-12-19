@@ -2,7 +2,7 @@
 
 /**
  * T1 · `/friends/[id]/story/[chapter]`: the reading sheet. Arc and chapter,
- * Chíp's lines in a speech bubble, the closing line, then today's game and
+ * Chip's lines in a speech bubble, the closing line, then today's game and
  * "Để sau". A closed chapter shows its title and the journey stage that opens it (J4).
  */
 

@@ -26,7 +26,7 @@ import { askModel, provider } from '@/src/lib/ai/provider';
  * word reader: the chat never waits on it.
  */
 
-/* Provider choice and the calls themselves live in src/lib/ai/provider.ts (shared with Hỏi Chíp). */
+/* Provider choice and the calls themselves live in src/lib/ai/provider.ts (shared with Hỏi Chip). */
 
 export const aiEnabled = (): boolean => provider() !== null;
 

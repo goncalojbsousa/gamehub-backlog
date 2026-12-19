@@ -6,7 +6,7 @@
 > - Kongregate không có cốt truyện; Neopets có Plot; Poptropica có các đảo.
 > - Toạ độ XYZ, với (0,0,0) là Trạm 9K. Giữ mã mời và thêm toạ độ.
 > - Mỗi nhóm chỉ có một mã mời.
-> - Cốt truyện Chíp và 9 Khúc (tài liệu 10).
+> - Cốt truyện Chip và 9 Khúc (tài liệu 10).
 > - Hai repo `3DPocketWorldTerrarium` và `Game9KIsland3D`.
 > - Luật không cờ bạc, không NFT.
 >
@@ -21,7 +21,7 @@
 1. **Game thủ chơi trước hết để thư giãn và vui.** Họ chơi cùng người quen, và ngày càng muốn được thể hiện bản thân. Câu chuyện chỉ quan trọng nhất với một nhóm nhỏ. Vì vậy câu chuyện của Game9K là **một lớp nhẹ, không bắt buộc**, nằm trên kho game và trên các hành tinh nhóm. Câu chuyện không phải là cổng chặn.
 2. **Văn hoá do người chơi tạo.** Mỗi nhóm (bạn bè, gia đình, câu lạc bộ, lớp học, cộng đồng tín ngưỡng, fan club…) là một hành tinh. Nhóm tự đặt **bản sắc** cho hành tinh: tên, khẩu hiệu, màu, biểu tượng, kiến trúc, lời chào và ngày hội riêng, ghép từ **bộ công cụ trung tính**. Game9K không tạo nội dung cho riêng tôn giáo nào. Mọi hành tinh có cùng công cụ, cùng luật và cùng cơ hội.
 3. **Mạch truyện luôn mở, gồm ba tầng chồng lên nhau:**
-   - **Trục chính:** Chíp và Màn Sương Quên, chia thành từng Khúc trọn vẹn, có thể thêm mãi.
+   - **Trục chính:** Chip và Màn Sương Quên, chia thành từng Khúc trọn vẹn, có thể thêm mãi.
    - **Lịch hội hằng năm lặp lại.**
    - **Biên niên do chính người chơi viết nên:** các hành tinh, chòm sao và thành tích chung.
 
@@ -120,7 +120,7 @@
 
 | Nguyên tắc | Dựa trên | Hệ quả cho Game9K |
 |---|---|---|
-| **N1. Chơi được ngay, vui trong 10 giây, mỗi lần vào 5–20 phút** | S1, S2, S29, S31, S35 | Mỗi chương truyện gắn với **một ván game sẵn có**; đọc thoại của Chíp dưới 20 giây; bỏ qua được |
+| **N1. Chơi được ngay, vui trong 10 giây, mỗi lần vào 5–20 phút** | S1, S2, S29, S31, S35 | Mỗi chương truyện gắn với **một ván game sẵn có**; đọc thoại của Chip dưới 20 giây; bỏ qua được |
 | **N2. Hành tinh nhóm là trung tâm** | S8–S14 | Trang chủ hiện hành tinh của bạn, rồi đến bạn bè trong nhóm, rồi thử thách chung. Không ghép trận với người lạ |
 | **N3. Bản sắc do người chơi tự tạo** | S3, S4, S15–S17 | Bộ công cụ "Bản sắc hành tinh" trung tính, làm xong trong 5 phút; có nơi trưng bày hành tinh mở cửa |
 | **N4. Sưu tập công bằng** | S5 | Mảnh ký ức, con dấu hành tinh, vật trang trí. Nhận được bằng chơi, **không bao giờ ngẫu nhiên** |
@@ -196,18 +196,18 @@ Học theo cách Roblox xử lý (S37), áp như nhau cho mọi nhóm:
    - Có nút báo cáo ở mọi nơi khách nhìn thấy.
    - Hành tinh nhận đủ báo cáo sẽ tạm ẩn khỏi bản đồ chờ xem xét.
    - Chủ nhóm chịu trách nhiệm cho nội dung hành tinh.
-7. **Chatbot Chíp trung lập:** không bàn đúng sai giữa các niềm tin hay quan điểm chính trị, và lịch sự chuyển sang chủ đề khác.
+7. **Chatbot Chip trung lập:** không bàn đúng sai giữa các niềm tin hay quan điểm chính trị, và lịch sự chuyển sang chủ đề khác.
 
 ---
 
 ## 5. Mạch truyện luôn mở: ba tầng
 
-### 5.1 Tầng 1, trục chính: Chíp và Màn Sương Quên (giữ tài liệu 10, mở rộng cấu trúc)
+### 5.1 Tầng 1, trục chính: Chip và Màn Sương Quên (giữ tài liệu 10, mở rộng cấu trúc)
 
 - **Khung không đổi:**
   - Màn Sương Quên làm vũ trụ nhạt màu; nó là sự chán nản, không phải phe ác.
   - Chơi game, chơi cùng nhau và **nghỉ ngơi đúng lúc** thắp lại màu.
-  - Chíp tìm lại ký ức.
+  - Chip tìm lại ký ức.
 - **Đơn vị kể chuyện là Khúc:**
   - Mỗi Khúc dài 1–3 tuần và **trọn vẹn**: có mở đầu, giữa và kết.
   - Người mới vào được từ bất kỳ Khúc nào, giống mỗi hòn đảo của Poptropica hay mỗi mùa của Sky (S24).
@@ -219,7 +219,7 @@ Học theo cách Roblox xử lý (S37), áp như nhau cho mọi nhóm:
 
 | Khúc | Kiểu chơi chủ đạo | Ví dụ |
 |---|---|---|
-| 0 · Khởi hành (Giáng Sinh 2026) | Hướng dẫn và tạo hành tinh | Chíp thức dậy, cả nhóm dựng bản sắc đầu tiên |
+| 0 · Khởi hành (Giáng Sinh 2026) | Hướng dẫn và tạo hành tinh | Chip thức dậy, cả nhóm dựng bản sắc đầu tiên |
 | 1 · Mây Đầu Năm (Tết) | Thử thách ngày | Mỗi ngày một game của thử thách Tết đã có |
 | 2 · Đảo Hoa Hồng | Kết nối | Gửi một game thách đấu cho bạn trong nhóm |
 | 3 · Mầm Xuân | Giải đố | Chuỗi game giải đố, có bảng điểm kỹ năng |
@@ -231,7 +231,7 @@ Học theo cách Roblox xử lý (S37), áp như nhau cho mọi nhóm:
 
 - **Bí ẩn dài hạn** (để luôn có lý do quay lại):
   - Màn Sương đến từ đâu? Mỗi Vòng hé lộ một mảnh.
-  - Chừa sẵn các "sợi chỉ" để mở rộng mà không phải viết lại phần cũ: tín hiệu lạ từ rìa bản đồ, một robot giống Chíp đã gặp ở Khúc 4, những ngọn hải đăng không ai xây.
+  - Chừa sẵn các "sợi chỉ" để mở rộng mà không phải viết lại phần cũ: tín hiệu lạ từ rìa bản đồ, một robot giống Chip đã gặp ở Khúc 4, những ngọn hải đăng không ai xây.
 
 ### 5.2 Tầng 2, lịch hội hằng năm
 
@@ -249,7 +249,7 @@ Học theo cách Roblox xử lý (S37), áp như nhau cho mọi nhóm:
 - **Huyền thoại hành tinh:**
   - Chủ nhóm viết tiểu sử hành tinh tối đa 280 ký tự, qua bộ lọc.
   - Những mốc thật được ghi tự động vào **Biên niên 9K**, ví dụ "Hành tinh Lớp 7A là hành tinh đầu tiên giữ chuỗi 100 ngày".
-  - Chíp đôi khi nhắc đến các mốc này trong thoại. Người chơi thấy **mình có mặt trong câu chuyện**.
+  - Chip đôi khi nhắc đến các mốc này trong thoại. Người chơi thấy **mình có mặt trong câu chuyện**.
 - **Không có bầu chọn "chọn 1 mất 2"** (S26). Nếu cho cộng đồng chọn, thứ không được chọn sẽ ra sau chứ không bị bỏ.
 
 ### 5.4 Cách thêm nội dung mới mà không phá cái cũ (để mở rộng sau này)
@@ -259,7 +259,7 @@ Học theo cách Roblox xử lý (S37), áp như nhau cho mọi nhóm:
   - Không ai chết.
   - Màn Sương không bao giờ là một người hay một phe.
   - Không nhân vật nào thuộc về tôn giáo hay quốc gia có thật.
-  - Chíp không bao giờ trách người chơi vì đã nghỉ.
+  - Chip không bao giờ trách người chơi vì đã nghỉ.
 - Ai viết thêm cũng đọc trang này trước.
 - Thư viện truyện **giữ mọi Khúc cũ**: chơi lại được, đọc lại được.
 
@@ -300,7 +300,7 @@ Nội dung truyện (Khúc, thoại, kinh điển) để ở **JSON trong repo**
 
 | Giai đoạn | Thời gian | Nội dung | Đo bằng |
 |---|---|---|---|
-| **A · Khúc 0** | đến 24/12/2026 | Thoại Chíp cho Khúc 0; toạ độ XYZ cho nhóm (một migration); bản đồ 2D đơn giản; QR mời mang toạ độ | Số nhóm mới tạo; tỉ lệ người mới vào nhóm trong 7 ngày đầu |
+| **A · Khúc 0** | đến 24/12/2026 | Thoại Chip cho Khúc 0; toạ độ XYZ cho nhóm (một migration); bản đồ 2D đơn giản; QR mời mang toạ độ | Số nhóm mới tạo; tỉ lệ người mới vào nhóm trong 7 ngày đầu |
 | **B · Bản sắc hành tinh** | tháng 1/2027 | Bộ công cụ bản sắc (màu, biểu tượng, khẩu hiệu, ngày hội, nhãn); Luật Vũ Trụ 9K; báo cáo; bộ lọc | Tỉ lệ nhóm dựng bản sắc; số báo cáo trên 1.000 hành tinh |
 | **C · Khúc 1 Tết + Thư viện truyện** | 30/01–12/02/2027 | Gắn với sự kiện Tết đã có | Tỉ lệ quay lại sau 7 ngày (D7) của người chơi có hành tinh, so với người không có |
 | **D · Ghé thăm và trưng bày** | tháng 2–3/2027 | Mở cửa đón khách, thả tim, Hành tinh tuần, chặn hiển thị cho dưới 13 tuổi | Lượt ghé mỗi hành tinh mở cửa |

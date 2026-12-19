@@ -121,7 +121,7 @@ Toàn văn giấy phép MIT nằm ở đầu mỗi tệp.
 2. Liệt kê đủ 9 mục của máy tự kiểm tra, kèm Đạt / Phải sửa / Nên sửa / Bỏ qua cho từng mục.
 3. Chế độ Tự động: ghi rõ phải gọi `G9K.score()` thì mới có điểm, và lượt dưới 10 giây được gộp vào lượt sau. Mục "Bắt đầu và kết thúc xen kẽ" chỉ Đạt khi đã thấy round_end.
 4. Godot 4: xuất bản đơn luồng (tắt Thread Support, vì không có COOP/COEP). Thêm mẫu Godot 3. Mẫu Unity và Godot kiểm tra `window.G9K` trước khi gọi.
-5. Cột phải chừa khoảng trống dưới cùng cho nút "Hỏi Chíp".
+5. Cột phải chừa khoảng trống dưới cùng cho nút "Hỏi Chip".
 6. Địa chỉ SDK theo `SITE_URL`: bộ mã mẫu, lời nhắc của máy kiểm tra (lấy theo địa chỉ trang) và tệp ví dụ hiển thị/tải về.
 
 Thêm `<Manifesto variant="studio" />` dưới tiêu đề trang.

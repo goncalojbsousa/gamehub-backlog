@@ -143,7 +143,7 @@ function ChapterCard({ chapter, now, view, done, t, locale, onShare }: { chapter
                 <p className="mt-3 flex gap-2 rounded-xl bg-indigo-500/10 px-3 py-2 text-sm text-color_text">
                     <span aria-hidden className="text-lg leading-none">🤖</span>
                     <span>
-                        <span className="font-semibold">Chíp: </span>
+                        <span className="font-semibold">Chip: </span>
                         {t(CHIP[chapter.key])}
                     </span>
                 </p>

@@ -2904,15 +2904,15 @@ const vi = {
     "finder.tryAsking":
         "Thử hỏi",
     "chat.open":
-        "Hỏi Chíp chơi gì",
+        "Hỏi Chip chơi gì",
     "chat.title":
-        "Chíp · Trợ lý tìm game",
+        "Chip · Trợ lý tìm game",
     "chat.subtitle":
         "Chọn game theo sở thích của bạn",
     "chat.greeting":
-        "Chào bạn, mình là Chíp! Hôm nay bạn muốn chơi gì? Kể mình nghe tâm trạng, bạn có bao nhiêu phút hay đang chơi cùng ai nhé.",
+        "Chào bạn, mình là Chip! Hôm nay bạn muốn chơi gì? Kể mình nghe tâm trạng, bạn có bao nhiêu phút hay đang chơi cùng ai nhé.",
     "chat.placeholder":
-        "Nhắn cho Chíp…",
+        "Nhắn cho Chip…",
     "chat.send":
         "Gửi",
     "chat.close":
@@ -2920,7 +2920,7 @@ const vi = {
     "chat.clear":
         "Bắt đầu lại",
     "chat.thinking":
-        "Chíp đang chọn game…",
+        "Chip đang chọn game…",
     "chat.titleHits":
         "Mình tìm thấy mấy game có tên gần giống:",
     "chat.nothing":
@@ -3296,7 +3296,7 @@ const vi = {
     "s12.recap.beaten":
         "lần phá kỷ lục",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "Bạn",
     "finder.say.genre.racing":
@@ -3660,7 +3660,7 @@ const vi = {
         "Có trục trặc nhỏ. Bạn thử lại nhé.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "Truyện của Chíp",
+        "Truyện của Chip",
     "story.chapter":
         "Chương {n}",
     "story.new":
@@ -3702,7 +3702,7 @@ const vi = {
     "story.lockedText":
         "Chương này đang chờ hành tinh của nhóm lên cấp {level}.",
     "story.chipAlt":
-        "Chíp, chú cáo hoa tiêu của Trạm 9K",
+        "Chip, chú cáo hoa tiêu của Trạm 9K",
     "story.tet.title":
         "Mục tiêu Tết của {group}",
     "story.tet.count":
@@ -4368,7 +4368,7 @@ const vi = {
     "earth.systemCount":
         "{done}/{total} món",
     "earth.chip":
-        "Chíp",
+        "Chip",
     "earth.chip.raise":
         "Dưới nắng, đất nóng nhanh hơn biển. Ban ngày, gió mát thổi từ biển vào đất.",
     "earth.chip.lower":
@@ -4570,7 +4570,7 @@ const vi = {
     "j2.sunWarn":
         "Không bao giờ nhìn thẳng vào Mặt Trời.",
     "j2.chip":
-        "Chíp",
+        "Chip",
     "j2.chip.earth":
         "Trục Trái Đất nghiêng 23,44 độ, nên mình có mùa.",
     "j2.chip.moon":
@@ -4744,9 +4744,9 @@ const vi = {
     "j3.err.retry":
         "Thử lại",
     "j3.home.title":
-        "Chíp và bạn trên 9KShip",
+        "Chip và bạn trên 9KShip",
     "j3.home.titleEarth":
-        "Cùng Chíp xây Trái Đất",
+        "Cùng Chip xây Trái Đất",
     "j3.home.line":
         "Chặng {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -4754,7 +4754,7 @@ const vi = {
     "j3.home.goal":
         "Thử thách hiện tại",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "Nhóm mới bắt đầu hành trình từ Trái Đất.",
     "j4.settings.family":
@@ -5493,7 +5493,7 @@ const vi = {
     "lb.zoneLine":
         "Bạn đang ở vùng {zone}",
     "lb.chip":
-        "Chíp: Tàu của bạn vừa bay tới vùng {zone}! 🚀",
+        "Chip: Tàu của bạn vừa bay tới vùng {zone}! 🚀",
     "lb.next":
         "Thêm {n} điểm là tới vùng {zone}",
     "lb.nextLower":
@@ -5705,15 +5705,15 @@ const vi = {
     "owngame.g9k-gap-chuoi.title":
         "Gấp chuỗi",
     "seo.chip.title":
-        "Điện thoại của Chíp: 7 ngày khám phá Trái Đất",
+        "Điện thoại của Chip: 7 ngày khám phá Trái Đất",
     "seo.chip.description":
-        "Mỗi ngày một tin nhắn từ Chíp, chú cáo hoa tiêu: chuyện thật về gió, mưa, các mùa, chọn câu trả lời rồi chơi một game nhỏ. Miễn phí.",
+        "Mỗi ngày một tin nhắn từ Chip, chú cáo hoa tiêu: chuyện thật về gió, mưa, các mùa, chọn câu trả lời rồi chơi một game nhỏ. Miễn phí.",
     "seo.chipFamily.title":
-        "Họ nhà Cún: gia đình của Chíp",
+        "Họ nhà Cún: gia đình của Chip",
     "seo.chipFamily.description":
-        "Gặp mười thành viên Họ nhà Cún, gia đình bốn đời của Chíp: ông bà kể chuyện Trái Đất, bố đóng 9KShip, mẹ lái 9KCar, anh chị em dẫn các chặng hành tinh.",
+        "Gặp mười thành viên Họ nhà Cún, gia đình bốn đời của Chip: ông bà kể chuyện Trái Đất, bố đóng 9KShip, mẹ lái 9KCar, anh chị em dẫn các chặng hành tinh.",
     "chip.open":
-        "Tin nhắn của Chíp",
+        "Tin nhắn của Chip",
     "chip.new":
         "Tin mới",
     "owngame.g9k-co-vua-3d.title":
@@ -5745,11 +5745,11 @@ const vi = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "Mê cung Giáng Sinh",
     "chipTalk.open":
-        "Hỏi Chíp",
+        "Hỏi Chip",
     "chipTalk.card":
-        "Hỏi Chíp về {game}",
+        "Hỏi Chip về {game}",
     "chipTalk.cardGeneral":
-        "Hỏi Chíp về chơi game",
+        "Hỏi Chip về chơi game",
     "exo.link":
         "Hành tinh xa",
     "exo.next.title":

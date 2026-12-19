@@ -1,6 +1,6 @@
--- Chạm Chíp (docs/nghiep-vu/45-nuoi-chip.md, mục 14). BẢN NHÁP, chưa duyệt, chưa áp.
--- 1. "ShareLink"."kind" thêm 'CHIPMEET': mã QR "Chíp của tôi", sống tối đa 10 phút, dùng một lần.
--- 2. "ShareLink"."kind" thêm 'CHIPTAG': link Chíp ghi vào thẻ NFC dán ốp lưng; không hết hạn, xoá dòng là thu hồi.
+-- Chạm Chip (docs/nghiep-vu/45-nuoi-chip.md, mục 14). BẢN NHÁP, chưa duyệt, chưa áp.
+-- 1. "ShareLink"."kind" thêm 'CHIPMEET': mã QR "Chip của tôi", sống tối đa 10 phút, dùng một lần.
+-- 2. "ShareLink"."kind" thêm 'CHIPTAG': link Chip ghi vào thẻ NFC dán ốp lưng; không hết hạn, xoá dòng là thu hồi.
 -- 3. "ShareLink"."channel" thêm 'nfc'.
 -- Không lưu vị trí, không lưu người quét: lần gặp ghi bằng "TrackEvent" name 'chip_meet' do máy chủ viết.
 DO $$

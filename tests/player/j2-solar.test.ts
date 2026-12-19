@@ -113,7 +113,7 @@ test("the 2D picture: a lit disc on transparent space; Saturn's rings with the C
 const ROOT = path.resolve(__dirname, '../..');
 const LANGS = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 
-test('every J2 key is in all 12 languages; Chíp says at most 20 words', () => {
+test('every J2 key is in all 12 languages; Chip says at most 20 words', () => {
     const keysOf = (l: string) => {
         const src = readFileSync(path.join(ROOT, `src/constants/i18n/${l}.ts`), 'utf8');
         return new Map([...src.matchAll(/^\s*"(j2\.[^"]+)":\s*\n\s*"((?:[^"\\]|\\.)*)"/gm)].map((m) => [m[1], m[2]]));

@@ -1,8 +1,8 @@
 /**
- * Chíp the fox: Game9K's own mascot, drawn from scratch in code (docs/nghiep-vu/41).
+ * Chip the fox: Game9K's own mascot, drawn from scratch in code (docs/nghiep-vu/41).
  * No shape, path or colour is taken from the snow-plow game's "Kon-Chan" or from any other
- * character: a round chibi fox with big eyes that keep the old robot Chíp's star glint, a
- * Chíp-blue scarf with the brand's gold star pin, one fluffy tail, brown paws.
+ * character: a round chibi fox with big eyes that keep the old robot Chip's star glint, a
+ * Chip-blue scarf with the brand's gold star pin, one fluffy tail, brown paws.
  *
  *   node tools/brand/chip-fox/make.cjs            → docs/brand/chip-fox/*.svg + public/brand/chip-fox/*.svg
  *   node tools/brand/chip-fox/make.cjs --board    → also docs/brand/chip-fox/board*.png (needs Playwright)
@@ -15,12 +15,12 @@ const C = {
     shade: '#EA580C', // fur in shadow (ear backs, far side of the tail)
     cream: '#FFF7ED', // muzzle, belly, tail tip, ear insides
     brown: '#7C2D12', // ear tips, paws, chestnut ship cap
-    blue: '#2563EB', // scarf, ship window ring (= "xanh Chíp" of the logo)
+    blue: '#2563EB', // scarf, ship window ring (= "xanh Chip" of the logo)
     gold: '#FBBF24', // star pin, eye glint, ship orbit ring
     coral: '#FB7185', // cheeks, mouth, flame
     night: '#1E1B4B', // outline, eyes, nose
 };
-/** What changes between members of Chíp's family (docs/nghiep-vu/42): fur and scarf colour. */
+/** What changes between members of Chip's family (docs/nghiep-vu/42): fur and scarf colour. */
 const F = { fur: C.orange, scarf: C.blue, mask: C.cream, eye: 1 };
 const SW = 3.2; // outline width in a 200-unit box
 const ol = `stroke="${C.night}" stroke-width="${SW}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -169,17 +169,17 @@ function portrait(mood = 'smile') {
     return `${scarf({ tail: false })}${head(mood)}`;
 }
 
-// ---------------------------------------------------------------- Chíp's vehicles
+// ---------------------------------------------------------------- Chip's vehicles
 const STEEL = '#E2E8F0', STEEL_DARK = '#CBD5E1', SLATE = '#64748B', GLASS = '#DBEAFE', SNOW = '#F8FAFC';
 const label9k = (x, y, size, fill) =>
     `<text x="${x}" y="${y}" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="${size}" text-anchor="middle" fill="${fill}">9K</text>`;
-/** Chíp's head and scarf, centred on (cx, cy) at scale k (for windows and driver's seats). */
+/** Chip's head and scarf, centred on (cx, cy) at scale k (for windows and driver's seats). */
 const pilotHead = (cx, cy, k, mood = 'happy') => `<g transform="translate(${(cx - 100 * k).toFixed(1)} ${(cy - 80 * k).toFixed(1)}) scale(${k})">${portrait(mood)}</g>`;
 
 /**
  * 9KShip: a short, chubby reusable rocket of Game9K's own design (inspiration: modern
- * reusable rockets, nothing copied): brushed-steel body, orange nose and band in Chíp's
- * colour, "9K" on the side, one round porthole with Chíp inside, three rounded blue fins
+ * reusable rockets, nothing copied): brushed-steel body, orange nose and band in Chip's
+ * colour, "9K" on the side, one round porthole with Chip inside, three rounded blue fins
  * that double as landing legs, the brand's gold star on the nose.
  */
 function ship9k({ pilot = true, flying = true, mood = 'happy' } = {}) {
@@ -213,7 +213,7 @@ function ship9k({ pilot = true, flying = true, mood = 'happy' } = {}) {
     ].join('');
 }
 
-/** 9KCar: Chíp's little six-wheeled rover for the ground (Earth, then every landing). */
+/** 9KCar: Chip's little six-wheeled rover for the ground (Earth, then every landing). */
 function car9k({ mood = 'happy' } = {}) {
     const wheel = (x, y, r, far) =>
         far ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${SLATE}" ${ol}/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.night}"/><circle cx="${x}" cy="${y}" r="${r * 0.42}" fill="${STEEL_DARK}"/>`;
@@ -223,7 +223,7 @@ function car9k({ mood = 'happy' } = {}) {
         // solar panel and antenna behind the seat
         `<path d="M150 70L152 50" stroke="${C.night}" stroke-width="4"/><path d="M128 50L182 42L184 52L130 60Z" fill="#1E3A8A" ${ol}/><path d="M146 48L148 58M164 45L166 55" stroke="${GLASS}" stroke-width="2"/>`,
         `<path d="M196 72L198 34" stroke="${C.night}" stroke-width="3.5" stroke-linecap="round"/><path d="${star(198, 30, 7)}" fill="${C.gold}" stroke="${C.night}" stroke-width="1.6" stroke-linejoin="round"/>`,
-        // roll bar behind Chíp
+        // roll bar behind Chip
         `<path d="M50 74L56 34Q58 28 64 28L104 28Q110 28 112 34L116 74" stroke="${C.night}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M50 74L56 34Q58 28 64 28L104 28Q110 28 112 34L116 74" stroke="${C.orange}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
         pilotHead(84, 48, 0.42, mood),
         `<path d="M28 86Q28 72 42 72L178 72Q200 72 202 92L204 112Q204 124 192 124L40 124Q28 124 28 112Z" fill="${C.blue}"/>`,
@@ -243,7 +243,7 @@ function plow9k({ mood = 'happy' } = {}) {
         // exhaust with a puff of steam
         `<path d="M178 82V44" stroke="${C.night}" stroke-width="9" stroke-linecap="round"/><path d="M178 82V44" stroke="${SLATE}" stroke-width="4" stroke-linecap="round"/><circle cx="184" cy="28" r="9" fill="${SNOW}" ${ol}/><circle cx="198" cy="18" r="6" fill="${SNOW}" ${ol}/>`,
         pilotHead(130, 50, 0.42, mood),
-        // windscreen in front of Chíp
+        // windscreen in front of Chip
         `<path d="M92 84L100 40L110 40L106 84Z" fill="${GLASS}" opacity="0.85" ${ol}/>`,
         `<path d="M62 84Q62 78 70 78L180 78Q190 78 190 88L190 124L62 124Z" fill="${C.blue}" ${ol}/>`,
         `<path d="M62 100H190V108H62Z" fill="${C.orange}"/>`,
@@ -261,7 +261,7 @@ function plow9k({ mood = 'happy' } = {}) {
     ].join('');
 }
 
-/** Stage 1 on the home card: Chíp in 9KCar on Earth, 9KShip waiting on its pad. */
+/** Stage 1 on the home card: Chip in 9KCar on Earth, 9KShip waiting on its pad. */
 function earthScene() {
     return [
         `<g transform="translate(116 10) scale(0.36)">${ship9k({ pilot: false, flying: false })}</g>`,
@@ -272,7 +272,7 @@ function earthScene() {
     ].join('');
 }
 
-// ---------------------------------------------------------------- Chíp's family (docs/nghiep-vu/42)
+// ---------------------------------------------------------------- Chip's family (docs/nghiep-vu/42)
 function accessory(kind, color) {
     const o = ol;
     switch (kind) {
@@ -305,7 +305,7 @@ const FAMILY = [
     { id: 'me-gio', slug: 'mom', name: 'Mẹ Gió', fur: C.orange, scarf: '#EF4444', acc: 'cap', accColor: '#EF4444', gen: 2 },
     { id: 'anh-khoai', slug: 'brother-in-law', name: 'Anh Khoai', fur: '#EA580C', scarf: '#92400E', acc: 'chef', accColor: '#fff', gen: 3 },
     { id: 'chi-na', slug: 'sister', name: 'Chị Na', fur: '#FB923C', scarf: '#8B5CF6', acc: 'hairclip', accColor: '#8B5CF6', gen: 3 },
-    { id: 'chip', slug: 'chip', name: 'Chíp', fur: C.orange, scarf: C.blue, acc: null, gen: 3 },
+    { id: 'chip', slug: 'chip', name: 'Chip', fur: C.orange, scarf: C.blue, acc: null, gen: 3 },
     { id: 'em-dau', slug: 'brother', name: 'Em Đậu', fur: '#EA580C', scarf: '#14B8A6', acc: 'beanie', accColor: '#14B8A6', gen: 3 },
     { id: 'chau-tieu', slug: 'niece', name: 'Bé Tiêu', fur: C.orange, scarf: C.coral, acc: 'bow', accColor: C.coral, gen: 4 },
     { id: 'chau-mit', slug: 'nephew', name: 'Bé Mít', fur: '#FB923C', scarf: '#84CC16', acc: 'pompom', accColor: '#84CC16', gen: 4 },
@@ -346,7 +346,7 @@ function familyTree() {
         const ring = m.id === 'chip' ? C.gold : '#CBD5E1';
         return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#F1F5F9" stroke="${ring}" stroke-width="5"/><clipPath id="n-${m.id}"><circle cx="${x}" cy="${y}" r="${r - 2.5}"/></clipPath><g clip-path="url(#n-${m.id})"><g transform="translate(${(x - 100 * k).toFixed(1)} ${(y - 76 * k).toFixed(1)}) scale(${k})">${member(m)}</g></g><text x="${x}" y="${y + r + 26}" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-weight="700" font-size="21" fill="${C.night}" stroke="#fff" stroke-width="5" paint-order="stroke">${m.name}</text></g>`;
     }).join('');
-    const gens = [['Đời 1 · Ông bà', 110], ['Đời 2 · Bố mẹ', 300], ['Đời 3 · Chíp và anh chị em', 490], ['Đời 4 · Các cháu', 670]]
+    const gens = [['Đời 1 · Ông bà', 110], ['Đời 2 · Bố mẹ', 300], ['Đời 3 · Chip và anh chị em', 490], ['Đời 4 · Các cháu', 670]]
         .map(([t, y]) => `<text x="1056" y="${y + 6}" font-family="system-ui,Arial,sans-serif" font-size="17" fill="#64748B" text-anchor="end">${t}</text>`)
         .join('');
     return `<rect width="1080" height="770" rx="24" fill="#fff"/>${lines}${nodes}${gens}`;

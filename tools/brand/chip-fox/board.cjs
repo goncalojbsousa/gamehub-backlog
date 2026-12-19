@@ -14,9 +14,9 @@ const LABELS = {
     'chip-suy-nghi.svg': 'Suy nghĩ',
     'chip-ngu.svg': 'Ngủ',
     '9kship.svg': '9KShip (đứng trên bệ)',
-    'chip-trong-9kship.svg': 'Chíp trong 9KShip',
-    'chip-lai-9kcar.svg': 'Chíp lái 9KCar (6 bánh)',
-    'chip-lai-xe-ui-tuyet.svg': 'Chíp lái xe ủi tuyết',
+    'chip-trong-9kship.svg': 'Chip trong 9KShip',
+    'chip-lai-9kcar.svg': 'Chip lái 9KCar (6 bánh)',
+    'chip-lai-xe-ui-tuyet.svg': 'Chip lái xe ủi tuyết',
     'chip-chang-1-trai-dat.svg': 'Chặng 1: Trái Đất',
 };
 
@@ -43,7 +43,7 @@ h1{font-size:28px;margin-bottom:6px}p{opacity:.75;margin-bottom:24px;font-size:1
         '#F1F5F9',
         '#0F172A',
         5,
-        `<h1>Cỡ nhỏ: 40 px và 64 px, nền sáng và tối</h1><p>Cỡ nút "Hỏi Chíp" và thẻ Hành trình.</p>${strip(chipEntries, '#FFFFFF')}${strip(chipEntries, '#0B1026')}${strip(famEntries, '#FFFFFF')}${strip(famEntries, '#0B1026')}<div class="row">${Object.entries(C)
+        `<h1>Cỡ nhỏ: 40 px và 64 px, nền sáng và tối</h1><p>Cỡ nút "Hỏi Chip" và thẻ Hành trình.</p>${strip(chipEntries, '#FFFFFF')}${strip(chipEntries, '#0B1026')}${strip(famEntries, '#FFFFFF')}${strip(famEntries, '#0B1026')}<div class="row">${Object.entries(C)
             .map(([n, h]) => `<div class="sw"><i style="background:${h}"></i><b>${n}</b><span>${h}</span></div>`)
             .join('')}</div>`,
     );
@@ -51,7 +51,7 @@ h1{font-size:28px;margin-bottom:6px}p{opacity:.75;margin-bottom:24px;font-size:1
         '#FFFFFF',
         '#0F172A',
         5,
-        `<h1>Họ nhà Cún (gia đình ChipFox) · 4 đời, 10 nhân vật · bản phác 2</h1><p>Cùng hệ hình khối với Chíp; khác nhau ở màu lông, màu khăn và một vật riêng. Chi tiết: docs/nghiep-vu/42-ho-nha-cun.md.</p><div class="g">${FAMILY.map(
+        `<h1>Họ nhà Cún (gia đình ChipFox) · 4 đời, 10 nhân vật · bản phác 2</h1><p>Cùng hệ hình khối với Chip; khác nhau ở màu lông, màu khăn và một vật riêng. Chi tiết: docs/nghiep-vu/42-ho-nha-cun.md.</p><div class="g">${FAMILY.map(
             (m) => `<div class="c">${sized(familyFiles[`gia-pha/${m.id}.svg`], 200)}<b>${m.name}</b><span>Đời ${m.gen}</span></div>`,
         ).join('')}</div>`,
     );

@@ -7,7 +7,7 @@
  *
  * "Nhóm của tôi" comes first, then "Toàn Game9K". The player's own row always
  * shows, with the gap to the row above, the Journey zone (Trái Đất … Mặt
- * Trời) and "vượt chính mình" (last week against this week). Chíp cheers only
+ * Trời) and "vượt chính mình" (last week against this week). Chip cheers only
  * when the player moved up a zone; nothing is ever said when someone passes.
  */
 
@@ -124,7 +124,7 @@ export function BoardPanel({ game, order, refreshKey, openSignal, onChallenge, s
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [url, headers, refreshKey, attempt]);
 
-    // Chíp: only when the zone went up since the player last saw this board.
+    // Chip: only when the zone went up since the player last saw this board.
     const me = data && data.scope === scope && data.period === period ? data.me : null;
     const total = data?.total ?? 0;
     const myZone = me ? zoneOf(me.rank, total) : null;

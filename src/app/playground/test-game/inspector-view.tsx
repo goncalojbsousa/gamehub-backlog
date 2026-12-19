@@ -178,7 +178,7 @@ export function InspectorView({ site, example }: { site: string; example: string
                     )}
                 </div>
 
-                {/* Room at the bottom: the "Hỏi Chíp" button floats over the corner of this column on a laptop. */}
+                {/* Room at the bottom: the "Hỏi Chip" button floats over the corner of this column on a laptop. */}
                 <aside className="space-y-4 lg:pb-24">
                     {game ? <GameScan url={game.url} embedded={events.length > 0 || raw.length > 0} onReport={(r) => setPortal(r.rounds === 'portal')} /> : null}
                     <section aria-labelledby="pg-auto" className={card}>

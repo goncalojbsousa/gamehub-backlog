@@ -171,7 +171,7 @@ test('the workshop page never pulls three.js into its first load: 2D first, 3D o
     }
 });
 
-// ── H2 · Trái Đất: the real sky and Chíp's lines ──
+// ── H2 · Trái Đất: the real sky and Chip's lines ──
 
 
 const minutesApart = (a: Date, iso: string) => Math.abs(a.getTime() - new Date(iso).getTime()) / 60_000;
@@ -232,7 +232,7 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 const sentences = (s: string) => s.split(/(?<=[.!?])\s+/).filter(Boolean);
 const catalog = vi as Record<string, string>;
 
-test('Chíp says one or two short lines for every Earth tool, each sentence at most 20 words', () => {
+test('Chip says one or two short lines for every Earth tool, each sentence at most 20 words', () => {
     for (const tool of TOOL_IDS) {
         const line = catalog[`earth.chip.${tool}`];
         assert.ok(line, tool);

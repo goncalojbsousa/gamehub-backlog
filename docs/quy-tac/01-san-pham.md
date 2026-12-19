@@ -42,6 +42,16 @@
 | P10 | **Tuyên ngôn người sáng lập** (câu sứ mệnh, "Một chạm là chơi"; từ 17/12/2026 không còn câu trích St 1,31) chỉ đặt ở `/about`, chân trang, đầu trang Studio và Playground. Không đặt ở trang chủ, popup hay lúc chơi. Cổng vẫn trung lập. | `docs/north-star-charter.md` |
 | P11 | **Ngôn ngữ theo trình duyệt cho khách lần đầu** (chủ dự án 18/12/2026). Chưa chọn ngôn ngữ thì hiện theo ngôn ngữ trình duyệt (nếu nằm trong 12 ngôn ngữ), kèm một dòng nhỏ có nút "Tiếng Việt" để đổi lại một chạm. Không lưu lựa chọn đoán; máy tìm kiếm luôn thấy tiếng Việt. | `browserLocale` trong `src/constants/locales.ts`, `src/components/language-auto-note.tsx` |
 
+## Tên linh vật: Chip
+
+Chủ dự án, 19/12/2026: "Tên chip thống nhất chung toàn thế giới, không có dấu sắc."
+
+| # | Luật | Ghi chú |
+| --- | --- | --- |
+| P12 | **Linh vật cáo tên là "Chip", chữ Latin, không dấu, ở cả 12 ngôn ngữ.** Không viết "Chíp", không dịch, không phiên âm (không 奇普, チップ, 칩, Чип, चिप, تشيب). Viết hoa toàn bộ là "CHIP". Thương hiệu "ChipFox" giữ nguyên. | Tiếng Nga không biến cách ("у Chip", "спросить Chip", "вместе с Chip"). Tiếng Hàn chọn trợ từ cho âm cuối phụ âm (Chip이, Chip과, Chip에게, Chip의). Tiếng Ả Rập và Hindi chèn "Chip" bằng chữ Latin. |
+| P13 | **Người dùng vẫn có thể gõ "chíp".** Mọi regex khớp chữ người dùng gõ phải khớp cả hai cách, ví dụ `ch[ií]p`. | `src/lib/chip/talk-filter.ts`. Test `tests/player/chip-name.test.ts` chặn "Chíp" và các phiên âm trong `src/` và `public/g/`, trừ ngoại lệ có chú thích. |
+| P14 | **Migration đã áp giữ nguyên chữ cũ** trong comment (sửa sẽ lệch checksum, xem file 06). | Chi tiết tên và cách dùng: `docs/nghiep-vu/41-linh-vat-cao-chip.md`, `docs/brand/chip-fox/README.md`. |
+
 ## Người dùng chính
 
 - Game thủ Việt mọi lứa tuổi, nhiều người chơi bằng điện thoại, trong trình duyệt Zalo/Facebook.

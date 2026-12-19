@@ -74,7 +74,7 @@ export default async function GamePageServer({ params }: { params: Promise<{ slu
     const userGameStatus = game.id ? await getGameStatus(game.id) : null;
     // An IGDB page whose slug is also a catalogue game: offer to play it here.
     const playable = getPlayComboGame(slug);
-    // Hỏi Chíp (doc 39): the mode is the server's CHIP_TALK; who may type is decided by /api/chip/talk.
+    // Hỏi Chip (doc 39): the mode is the server's CHIP_TALK; who may type is decided by /api/chip/talk.
     return (
         <GamePage
             game={game}
