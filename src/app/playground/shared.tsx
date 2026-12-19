@@ -17,7 +17,7 @@ export function PlaygroundShell({ title, lead, wide = false, home = false, child
             <Navbar />
             <div className={`container mx-auto px-4 py-6 ${wide ? 'max-w-6xl' : 'max-w-2xl'}`}>
                 {home ? null : (
-                    <Link href="/playground" className="text-sm text-color_text_sec hover:text-color_text">← {c.back}</Link>
+                    <Link href="/playground" className="inline-flex min-h-11 items-center text-sm text-color_text_sec hover:text-color_text">← {c.back}</Link>
                 )}
                 <h1 className="mt-2 text-2xl font-bold text-color_text sm:text-3xl">{title}</h1>
                 <p className="mt-2 text-color_text_sec">{lead}</p>

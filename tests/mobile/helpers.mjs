@@ -46,6 +46,9 @@ export const PAGES = [
     '/launchpad',
     '/support',
     '/roadmap',
+    // Tự làm game: tool links and the back link were 17–20px tall (QA 19/12/2026).
+    '/playground',
+    '/playground/box-puzzle',
     '/about',
     '/parents',
     '/terms',

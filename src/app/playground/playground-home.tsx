@@ -45,7 +45,7 @@ export function PlaygroundHome() {
                     <ul className="mt-3 divide-y divide-border_detail">
                         {c.engines.map(([name, href, text]) => (
                             <li key={name} className="py-3">
-                                <a href={href} target="_blank" rel="noopener noreferrer" className="font-semibold text-color_accent hover:underline">{name}</a>
+                                <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-color_accent hover:underline">{name}</a>
                                 <p className="text-sm text-color_text_sec">{text}</p>
                             </li>
                         ))}
