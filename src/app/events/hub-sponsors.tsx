@@ -10,7 +10,7 @@ export function HubSponsors({ byEvent }: { byEvent: Record<string, PublicSponsor
     const { t } = useLanguage();
     const groups = Object.entries(byEvent).map(([slug, sponsors]) => {
         const seasonal = findSeasonalEvent(slug);
-        // The only other event is the love-season page, "Đêm Giáng Sinh" (/events/mua-giang-sinh).
+        // The only other event is the love-season page, "Đêm Giáng Sinh" (/events/christmas-season).
         return { label: seasonal ? t(seasonal.copy.title) : t('love.title'), sponsors };
     });
     if (!groups.some((g) => g.sponsors.length)) return null;

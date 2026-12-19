@@ -125,7 +125,7 @@ test('event pages read sponsors on the server, never fail without the table, and
     const server = read('src/lib/sponsors/server.ts');
     assert.equal((server.match(/catch/g) ?? []).length, 2);
     assert.ok(!/player|email|userId/i.test(server.replace(/\/\*\*[\s\S]*?\*\//g, '')), 'no player data near sponsors');
-    for (const p of ['src/app/events/page.tsx', 'src/app/events/[slug]/page.tsx', 'src/app/events/mua-giang-sinh/page.tsx']) assert.match(read(p), /approvedSponsors/);
+    for (const p of ['src/app/events/page.tsx', 'src/app/events/[slug]/page.tsx', 'src/app/events/christmas-season/page.tsx']) assert.match(read(p), /approvedSponsors/);
     assert.ok(!/sponsor/i.test(read('src/app/play/[id]/page.tsx')));
     assert.ok(!/EventSponsor/.test(read('src/app/api/events/[slug]/route.ts')), 'sponsors stay out of the scores API');
 });

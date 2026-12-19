@@ -46,7 +46,7 @@ test('Cờ vua 3D is in the catalogue with page, cover, skill and controls', () 
     assert.equal(g.url, '/g/co-vua-3d.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
-    assert.equal(playPath(ID), `/play/${ID}`);
+    assert.equal(playPath(ID), '/play/g9k-chess-3d'); // English address, stored id kept (doc 46)
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC']);
     assert.ok(OWN_GAME_PLAY[ID]?.controls.includes('touch'));
     assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);

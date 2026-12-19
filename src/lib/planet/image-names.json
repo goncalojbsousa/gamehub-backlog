@@ -1,0 +1,22 @@
+{
+    "kim": "element-metal",
+    "thuy": "element-water",
+    "hoa": "element-fire",
+    "tho": "element-earth",
+    "moc": "element-wood",
+    "noel": "christmas",
+    "tet": "lunar-new-year",
+    "trungthu": "mid-autumn",
+    "ty": "zodiac-rat",
+    "suu": "zodiac-ox",
+    "dan": "zodiac-tiger",
+    "mao": "zodiac-cat",
+    "thin": "zodiac-dragon",
+    "ty_ran": "zodiac-snake",
+    "ngo": "zodiac-horse",
+    "mui": "zodiac-goat",
+    "than": "zodiac-monkey",
+    "dau": "zodiac-rooster",
+    "tuat": "zodiac-dog",
+    "hoi": "zodiac-pig"
+}

@@ -21,6 +21,7 @@ import { REPORT_REASONS, type PlanetVisit, type ReportReason } from '@/src/lib/u
 import { HeartButton } from '@/src/components/universe/heart-button';
 import { Stamps, useStopName } from '@/src/components/universe/stage-road';
 import { UniverseNotice, api, card, secondary, useUniverseError } from '@/src/components/universe/shared';
+import { playPath } from '@/src/data/own-games';
 
 /** Every group's planet is the Earth (J4). */
 const EARTH = PLANET_THEMES.find((x) => x.id === 'earth') ?? groupPlanetTheme('earth');
@@ -152,7 +153,7 @@ export function VisitView({ id }: { id: string }) {
                     <ul className="mt-3 grid grid-cols-3 gap-3">
                         {visit.games.map((g) => (
                             <li key={g.slug} className="min-w-0">
-                                <Link href={`/play/${g.slug}`} className="block overflow-hidden rounded-xl border border-border_detail bg-color_sec">
+                                <Link href={`${playPath(g.slug)}`} className="block overflow-hidden rounded-xl border border-border_detail bg-color_sec">
                                     {/* Catalogue covers come from the game hosts at their own size. */}
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={g.image} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-slate-800 object-cover" />

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * /events/mua-giang-sinh: the event page. Phone first: the lamps and the chapter running now come
+ * /events/christmas-season: the event page. Phone first: the lamps and the chapter running now come
  * first; past chapters fold into a short card; chapters to come show when they open. On a laptop the
  * lamps, the progress and the sky moments stay in a side column next to the chapters.
  *

@@ -13,6 +13,7 @@ import { cardImageUrl } from '@/src/data/playcombo';
 import { Cover, Hero, Icon, Stat, Wrap, ui, type StudioIconName } from '@/src/components/studio-ui';
 import { useLaunchpadCopy } from '../copy';
 import { MilestoneList, RoundPill, RoundProgress } from '../parts';
+import { playPath } from '@/src/data/own-games';
 
 export function RoundPage({ round: r }: { round: RoundView }) {
     const { c, vnd } = useLaunchpadCopy();
@@ -49,7 +50,7 @@ export function RoundPage({ round: r }: { round: RoundView }) {
                     <li className="inline-flex items-center gap-1.5"><Icon name="heart" className="h-4 w-4 text-sui-mute" />{fill(c.supporters, { n: r.supporters })}</li>
                     <li className="inline-flex items-center gap-1.5"><Icon name="flask" className="h-4 w-4 text-sui-mute" />{fill(c.testers, { n: r.testers })}</li>
                 </ul>
-                <Link href={`/play/${r.gameSlug}`} className={`${ui.accent} mt-6`}>
+                <Link href={`${playPath(r.gameSlug)}`} className={`${ui.accent} mt-6`}>
                     <Icon name="play" className="h-4 w-4" />
                     {c.playNow}
                 </Link>

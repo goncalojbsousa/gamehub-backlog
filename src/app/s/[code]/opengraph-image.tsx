@@ -13,7 +13,7 @@ import { momentCopy } from '@/src/lib/astro/copy';
 import { astroImage } from './astro-image';
 import { seasonCopy } from '@/src/lib/love-season/copy';
 import { seasonImage } from './season-image';
-import { orbitOf } from '@/src/lib/astro/three-body-server';
+import { orbitOf } from '@/src/lib/astro/orbit-lab-server';
 import { orbitCopy } from '@/src/lib/astro/orbit-copy';
 import { orbitImage } from './orbit-image';
 

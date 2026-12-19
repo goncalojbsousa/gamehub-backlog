@@ -331,7 +331,7 @@ for (const engine of ENGINES) {
 /**
  * S11 · Xe ủi tuyết: HUD của game vừa khung, không chồng nhau (lỗi tester 17/12/2026: trên laptop
  * 1440×900 chữ đè lên đồng hồ; trên điện thoại 390×844 thanh nâng cấp bị cắt ở mép phải).
- * Chạy trong khung game thật của /play/g9k-xe-ui-tuyet, cần WebGL (SwiftShader) nên chỉ Chromium.
+ * Chạy trong khung game thật của /play/g9k-snow-plow, cần WebGL (SwiftShader) nên chỉ Chromium.
  */
 function hudProbe() {
     const vw = window.innerWidth;
@@ -382,7 +382,7 @@ if (ENGINES.includes('chromium')) {
                           return { context: ctx, page: await ctx.newPage() };
                       })();
                 try {
-                    await page.goto(`${BASE}/play/g9k-xe-ui-tuyet`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+                    await page.goto(`${BASE}/play/g9k-snow-plow`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
                     const frame = await (await page.waitForSelector('iframe', { timeout: 60_000 })).contentFrame();
                     await frame.waitForSelector('#start-mission-btn', { timeout: 60_000 });
                     await frame.click('#start-mission-btn');

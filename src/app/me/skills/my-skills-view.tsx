@@ -123,7 +123,7 @@ export function MySkillsView() {
                         <ul className="mt-4 grid max-w-lg grid-cols-3 gap-3">
                             {report.suggestions.map((g) => (
                                 <li key={g.slug}>
-                                    <Link href={`/play/${g.slug}`} className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+                                    <Link href={`${playPath(g.slug)}`} className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                                         <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-border_detail">
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
                                             <img src={cardImageUrl(g.image, 320)} alt="" loading="lazy" decoding="async" width={320} height={240} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
