@@ -4,6 +4,16 @@
  * as a data URI (each its own SVG document, so clip ids never clash). deviceScaleFactor 2.
  */
 const path = require('path');
+const { execFileSync } = require('child_process');
+
+/** The draft ship of PR #193 (brand book), read from its branch if this clone has it. */
+function draftShip(ROOT) {
+    try {
+        return execFileSync('git', ['show', 'origin/claude/nhan-dien-chip:docs/brand/chipfox-brand/9kship.svg'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    } catch {
+        return null;
+    }
+}
 
 const STAGES = ['Mặt Trăng', 'Sao Hỏa', 'Sao Kim', 'Sao Thủy', 'Sao Mộc', 'Sao Thổ', 'Thiên Vương', 'Hải Vương', 'Mặt Trời'];
 const PART_NAMES = ['Chân đáp lò xo', 'Dù hãm', 'Khiên nhiệt', 'Tấm che nắng', 'Cánh pin', 'Ăng-ten chảo', 'Đèn pha', 'Chăn cách nhiệt', 'Kính lọc sáng'];
@@ -16,8 +26,8 @@ const NOTES = {
         bad: 'Thon nên ô kính nhỏ: ở 56 px khó thấy Chíp.',
     },
     b: {
-        good: 'Chíp to, rõ ở mọi cỡ, kể cả 56 px. Mập mạp, đúng chất hoạt hình, đọc ngay là "tên lửa".',
-        bad: 'Ít "tái sử dụng" hơn A; vây làm chân nên chân đáp lò xo là món phụ.',
+        good: 'Giữ đúng tàu của phim (PR #193), chi tiết hơn nhiều. Chíp to, rõ ở mọi cỡ; đọc ngay là "tên lửa"; 3 chân đáp để bay lại.',
+        bad: 'Ít dáng "tàu thép tái sử dụng" hơn A.',
     },
     c: {
         good: 'Lạ mắt, có cánh nên bóng dáng to ở thẻ nhỏ.',
@@ -27,7 +37,8 @@ const NOTES = {
 
 module.exports = async function board(K, OUT) {
     const { chromium } = require('playwright');
-    const { SHIPS, CARS, PLOWS, PARTS, PAINTS, DECAL_IDS, ship, vehicle, oldShip, doc, BOX } = K;
+    const { ROOT, SHIPS, CARS, PLOWS, PARTS, PAINTS, DECAL_IDS, ship, filmShip, vehicle, oldShip, doc, BOX } = K;
+    const draft = draftShip(ROOT);
     const uri = (s) => `data:image/svg+xml;base64,${Buffer.from(s).toString('base64')}`;
     const img = (inner, w, { box = BOX, h } = {}) => {
         const [, , bw, bh] = box.split(' ').map(Number);
@@ -86,8 +97,18 @@ h1{font-size:30px}h2{font-size:21px;margin:34px 0 12px}p.l{opacity:.78;font-size
         const card = dark ? '#151B3A' : '#F1F5F9';
         return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${css(bg, ink, card)}</style></head><body>
 <h1>9KShip · 3 hướng thiết kế, 9KCar và ChipFox · bản phác 1</h1>
-<p class="l">Vẽ bằng mã (tools/brand/9kship/make.cjs), cùng nét với Chíp: viền đậm, mảng phẳng, một vệt sáng và một vệt bóng, bảng màu chip-fox. Khung 200 × 240 của Garage, mặt đất y 206. Chíp trong ô kính, huy hiệu 9K và nhãn dán là file có sẵn. Không có đĩa bay, không người ngoài hành tinh. Nền ${dark ? 'tối' : 'sáng'}.</p>
+<p class="l">Vẽ bằng mã (tools/brand/9kship/ships.cjs), cùng nét với Chíp: viền đậm, mảng phẳng, một vệt sáng và một vệt bóng, bảng 7 màu của brand book ChipFox (PR #193), viền xanh đêm. Khung 200 × 240 của Garage, mặt đất y 206. Chíp trong ô kính, huy hiệu 9K và nhãn dán là file có sẵn. Không có đĩa bay, không người ngoài hành tinh. Nền ${dark ? 'tối' : 'sáng'}.</p>
 <h2>1 · Ba hướng 9KShip: sẵn sàng, đang bay, đã đáp</h2><div class="dirs">${['a', 'b', 'c'].map(dirCard).join('')}</div>
+<h2>1b · Hướng B nâng cấp tàu nháp của brand book (PR #193) · tỉ lệ đã chốt</h2>
+<div class="dirs" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)"><div class="card" style="display:flex;justify-content:space-around;align-items:flex-end">${draft ? `<figure style="display:flex;flex-direction:column;align-items:center;font-size:13px"><img src="${uri(draft)}" width="160" height="240" alt="">Bản nháp PR #193</figure>` : '<p>Không đọc được nhánh PR #193</p>'}<figure style="display:flex;flex-direction:column;align-items:center;font-size:13px">${img(filmShip(), 160, { box: '0 0 200 300' })}Hướng B, cùng khung phim 200 × 300</figure></div>
+<div class="card"><div style="position:relative;height:250px;border-bottom:3px solid ${ink};margin:8px 20px 0">
+<div style="position:absolute;left:0;right:0;bottom:160px;border-top:2px dashed ${ink};opacity:.5;font-size:12px">người lớn 1,0</div>
+<div style="position:absolute;left:0;right:0;bottom:176px;border-top:2px dashed #F97316;font-size:12px;color:#F97316;text-align:right">9KShip tối thiểu 1,1</div>
+<div style="position:absolute;left:0;right:0;bottom:80px;border-top:2px dashed ${ink};opacity:.35;font-size:12px">Chíp 0,5</div>
+<img src="${uri(require('fs').readFileSync(path.join(ROOT, 'docs/brand/chip-fox/chip-toan-than.svg'), 'utf8'))}" style="position:absolute;left:120px;bottom:0;height:80px" alt="">
+<div style="position:absolute;left:230px;bottom:0;height:206px;width:172px">${img(ship('b', { parts: ['part-legs'], scenery: false }), 172, { box: '0 -4 200 210', h: 206 })}</div>
+${['a', 'c'].map((k, i) => `<div style="position:absolute;left:${430 + i * 190}px;bottom:0;height:206px;width:172px;opacity:.9">${img(ship(k, { parts: ['part-legs'], scenery: false }), 172, { box: '0 -4 200 210', h: 206 })}</div>`).join('')}
+</div><p style="margin-top:8px">Brand book mục 6: Chíp cao khoảng 0,5 người lớn; 9KShip đứng trên chân đáp cao ít nhất 1,1. Ở đây 9KShip khoảng 1,29 (206/160), Chíp vừa ô kính tròn. Thứ tự: Chíp, B, A, C.</p></div></div>
 <h2>2 · Ráp theo Hành trình: chặng 1 (25 → 100%), rồi mỗi chặng thêm một món (cỡ 82 px)</h2>
 <p class="l" style="margin:-4px 0 10px">Khi chưa xong, tàu đứng trong xưởng: giàn cẩu, khung sườn, nét xanh "bản vẽ" cho phần còn thiếu, Chíp đội mũ thợ đứng chờ. Chíp chỉ vào buồng lái khi tàu xong.</p>
 ${['a', 'b', 'c'].map(buildRow).join('')}
@@ -103,7 +124,7 @@ ${['a', 'b', 'c'].map(buildRow).join('')}
 .ba{display:grid;grid-template-columns:1fr 3fr;gap:20px}.ba .card{display:flex;flex-direction:column;align-items:center}.ba .three{display:flex;justify-content:space-around;width:100%}.ba figure{display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:600}</style></head><body>
 <h1>Trước / sau · 9KShip trong Garage của Chíp</h1>
 <p class="l">Cùng 9 món đã lắp (chặng 2 → 10), sơn Trắng xanh, nhãn Ngôi sao. Trái: khung chờ nét đứt hiện tại (PR #192). Phải: ba hướng mới.</p>
-<div class="ba" style="margin-top:20px"><div class="card"><h3>Trước</h3>${img(oldShip(), 300)}<p>Khung chờ + bộ phận vẽ sơ</p></div>
+<div class="ba" style="margin-top:20px"><div class="card"><h3>Trước</h3>${img(oldShip(), 300)}<p>Khung chờ + bộ phận vẽ sơ</p>${draft ? `<img src="${uri(draft)}" width="110" height="165" alt=""><p>Bản nháp brand book (PR #193)</p>` : ''}</div>
 <div class="card"><h3>Sau</h3><div class="three">${['a', 'b', 'c'].map((k) => `<figure>${img(ship(k, { parts: PARTS }), 300)}${SHIPS[k].name}</figure>`).join('')}</div></div></div>
 <div class="ba" style="margin-top:20px"><div class="card"><h3>Trước · cỡ 96 px</h3>${img(oldShip(), 80)}</div><div class="card"><h3>Sau · cỡ 96 px</h3><div class="three">${['a', 'b', 'c'].map((k) => img(ship(k, { parts: PARTS }), 80)).join('')}</div></div></div>
 </body></html>`;

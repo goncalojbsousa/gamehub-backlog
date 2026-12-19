@@ -11,13 +11,19 @@ Chủ dự án nhận xét về Garage của Chíp: "Phi thuyền của phiên b
 - 9KCar là xe thám hiểm.
 - Xe ủi tuyết của Chíp tên là ChipFox.
 
+PM bổ sung (19/12):
+- Hướng B phải là **bản nâng cấp tàu nháp** của brand book ChipFox (PR #193, `docs/brand/chipfox-brand/9kship*.svg`), vì phim 30 giây và 90 giây đang dùng bản đó.
+- Theo tỉ lệ brand book mục 6: Chíp khoảng 0,5 người lớn; 9KShip đứng trên chân đáp ít nhất 1,1; Chíp vừa cửa sổ tròn.
+- Dùng 7 màu của brand book, viền xanh đêm `#1E1B4B`.
+
 Bảng bộ phận theo chặng lấy từ [`docs/nghiep-vu/44-he-vat-pham-chip.md`](../nghiep-vu/44-he-vat-pham-chip.md) §3.2: 4 bước đóng tàu ở chặng 1, rồi mỗi chặng từ 2 đến 10 thêm một món.
 
 ## 1. Luật đã giữ
 
 - **Không đĩa bay, không người ngoài hành tinh.** Không hướng nào tròn dẹt. Hướng B mập nhưng đứng dọc, cao gấp 1,6 lần bề ngang, có mũi nhọn và vây: đọc là tên lửa. Bản tàu "Hạt Dẻ" (`tau-hat-de.svg`) không được dùng lại.
-- **Không chép hình hay mã.** Mọi đường nét vẽ mới trong `tools/brand/9kship/make.cjs`. Từ tàu và xe thật chỉ học tỉ lệ và bộ phận: thân trụ, cánh lái, chân đáp, khung bánh rocker-bogie. Từ emoji và gói mở chỉ học bố cục khối, không chép path.
-- **Không tên, logo, màu đặc trưng** của SpaceX, NASA hay hãng nào. Màu là bảng của Chíp và 4 màu sơn trong danh mục. Chữ trên tàu là huy hiệu Game9K (`docs/brand/live/app-icon.svg`), đặt nguyên như một nhãn dán.
+- **Không chép hình hay mã.** Mọi đường nét vẽ mới trong `tools/brand/9kship/ships.cjs`. Từ tàu và xe thật chỉ học tỉ lệ và bộ phận: thân trụ, cánh lái, chân đáp, khung bánh rocker-bogie. Từ emoji và gói mở chỉ học bố cục khối, không chép path.
+- **Không tên, logo, màu đặc trưng** của SpaceX, NASA hay hãng nào.
+- **Màu:** chỉ 7 màu của brand book (cam `#F97316`, cam chữ `#C2410C`, kem `#FFF7ED`, xanh Chíp `#2563EB`, vàng sao `#FBBF24`, san hô `#FB7185`, xanh đêm `#1E1B4B` làm viền), cộng màu cảnh của brand book (nâu hạt dẻ, nền giấy `#F7F5F2`, trời `#DBEAFE`) và xanh đậm `#1D4ED8` của logo Game9K. Không dùng màu xám: kim loại là xanh Chíp hoặc xanh đêm, bề mặt sáng là kem hoặc giấy. Riêng 2 màu sơn có sẵn trong danh mục (Đêm sao, Tuyết xanh) giữ màu của danh mục. Chữ trên tàu là huy hiệu Game9K (`docs/brand/live/app-icon.svg`), đặt nguyên như một nhãn dán.
 - **Không gọi mạng ra ngoài.** Hình nằm trong `docs/brand/9kship/` để duyệt. Hình chạy trên trang sẽ chép vào `public/brand/` ở bước 5, sau khi chủ dự án chọn hướng.
 
 ## 2. Nguồn tham khảo
@@ -57,12 +63,13 @@ Cả hai đúng ý "lắp món nào thấy món đó". Chưa chụp được ả
 
 ## 3. Ba hướng 9KShip
 
-Bảng: `docs/brand/9kship/board-sang.png`, `board-toi.png`. Trước/sau: `before-after.png`. SVG mẫu của từng hướng: `ship-{a,b,c}-{build-25,build-50,build-75,ready,full,flying,landed}.svg`.
+Bảng: `docs/brand/9kship/board-sang.png`, `board-toi.png`. Trước/sau: `before-after.png`. SVG mẫu của từng hướng: `ship-{a,b,c}-{build-25,build-50,build-75,ready,full,flying,landed}.svg`, cùng `ship-b-film-{ready,flying}.svg` (khung phim).
 
-| | A · Tàu thép Cánh Lái | B · Tên lửa Hạt Đậu | C · Tàu cánh Én Bạc |
+| | A · Tàu thép Cánh Lái | B · Tên lửa Chíp | C · Tàu cánh Én Bạc |
 |---|---|---|---|
-| Dáng | Thân trụ thon, mũi cong, 2 cánh lái trước, 2 cánh lái sau, 3 động cơ | Thân mập hình hạt đậu đứng, mũi màu viền, 3 vây làm chân, 1 động cơ to | Thân nâng, cánh tam giác có cánh đứng ở đầu cánh, mũi chịu nhiệt, 3 động cơ |
-| Ô kính, Chíp | Tròn, r 15 | Tròn, r 25 (to nhất) | Buồng lái kính dài 38 × 22 |
+| Dáng | Thân trụ thon, mũi cong, 2 cánh lái trước, 2 cánh lái sau, 3 động cơ | Nâng cấp tàu nháp PR #193: thân kem dáng viên đạn, mũi cam có sao vàng, dải xanh chữ "9K" (Be Vietnam Pro Black), 3 vây cam (vây giữa cam đậm), 3 chân đáp | Thân nâng, cánh tam giác có cánh đứng ở đầu cánh, mũi chịu nhiệt, 3 động cơ |
+| Ô kính, Chíp | Tròn, r 15 | Tròn, r 24, viền có 8 đinh tán vàng (to nhất) | Buồng lái kính dài 38 × 22 |
+| Hợp brand book §5 | **Lệch:** brand book ghi "không thân thép trơn, không cánh lật" | Đúng | Đúng |
 | Gợi "tái sử dụng" | Rõ nhất | Vừa | Ít |
 | Cỡ 56–96 px | Thấy tàu, khó thấy mặt Chíp | Thấy rõ Chíp | Bóng to, Chíp nhỏ |
 
@@ -88,9 +95,49 @@ Bảng: `docs/brand/9kship/board-sang.png`, `board-toi.png`. Trước/sau: `befo
   | Chăn cách nhiệt | Băng vàng quấn thân |
   | Kính lọc sáng | Vành kính màu phủ 1/3 trên ô kính, vẫn thấy mắt Chíp |
 
-- **4 màu sơn:** chỉ đổi màu thân và màu viền (cánh, mũi hoặc băng). Sơn "Đêm sao" có thân trùng màu viền đen, nên vẽ thân sáng lên một bậc (`#312E81`) để tàu không mất bóng.
+- **4 màu sơn**, mỗi màu có 3 vai trò trên phương tiện: thân, nhấn (mũi, vây, cánh lái, lưỡi ủi) và dải (dải chữ 9K, viền ô kính):
+  - "Trắng xanh" = thân kem, nhấn cam, dải xanh, đúng tàu brand book. Ô màu trong danh mục (`#F8FAFC` / `#2563EB`) nên đổi sang kem và cam ở bước 5.
+  - "Đêm sao" có thân trùng màu viền, nên vẽ thân sáng lên một bậc (`#312E81`).
 - **5 nhãn dán:** dùng nguyên hình `decal-*-icon.svg` của PR #192, đặt ở một điểm cố định trên mỗi hướng.
 - **Tư thế:** "đang bay" (nghiêng 6°, lửa hai lớp, chân gập, vệt tốc độ) và "đã đáp" (mặt Trăng, chân bung, bụi ở chân).
+
+### 3.1 Hướng B so với tàu nháp PR #193
+
+Giữ nguyên: dáng viên đạn, thân kem, mũi cam, dải xanh chữ 9K, ô kính tròn thấy Chíp, 3 vây cam, 3 chân đáp chân xanh, sao vàng trên mũi.
+
+Thêm chi tiết:
+- một vệt sáng và một vệt bóng phẳng (thân tròn hơn);
+- đường ghép tấm, đinh tán;
+- 8 đinh tán vàng quanh ô kính;
+- sọc kem trên vây;
+- sao nhỏ cạnh chữ 9K;
+- chân đáp có lò xo vàng và đế;
+- động cơ có miệng phun;
+- lửa hai lớp;
+- xưởng đóng tàu (giàn cẩu xanh, nét "bản vẽ", Chíp đội mũ thợ);
+- điểm neo cho 9 món, 4 màu sơn, 5 nhãn dán.
+
+**Thay vào phim.** `tools/brand/9kship/ships.cjs` có hàm `filmShip({ stage, pilot })`:
+- cùng tên bước với `ship()` trong `tools/brand/chipfox-brand/lib.cjs`: `frame`, `half`, `ready`, `flying`;
+- cùng khung 200 × 300, chân ở y ≈ 288;
+- id trong hình có tiền tố `k9` và đếm tiếp, nên nhiều tàu trong một khung hình không trùng id;
+- file `ships.cjs` chỉ vẽ, không ghi file.
+
+Phiên phim chỉ cần đổi một dòng trong `lib.cjs`, rồi chạy lại `film.cjs`:
+
+```js
+const { filmShip: ship } = require('../9kship/ships.cjs');
+```
+
+Hai mẫu để xem trước: `docs/brand/9kship/ship-b-film-ready.svg` và `ship-b-film-flying.svg`.
+
+### 3.2 Tỉ lệ (brand book mục 6)
+
+Xem bảng, mục 1b.
+- 9KShip B đứng trên chân đáp cao 206 đơn vị (tính từ sao trên mũi tới đất).
+- Nếu người lớn là 160 thì Chíp là 80. Tàu cao khoảng **1,29 người lớn**, hơn mức tối thiểu 1,1.
+- Muốn giữ ≥ 1,1 khi đặt cạnh Chíp đứng: chiều cao tàu ≥ 2,2 lần chiều cao Chíp. Ở xưởng đóng tàu, Chíp cao 57, tàu khoảng 200 (3,5 lần).
+- Chíp vừa ô kính r 24.
 
 ## 4. 9KCar và ChipFox
 
@@ -121,22 +168,22 @@ So với tiêu chí của game top cùng loại (tuỳ biến phương tiện, g
 
 ## 6. Đề xuất
 
-**Chọn B · Tên lửa Hạt Đậu cho 9KShip.**
+**Chọn B · Tên lửa Chíp cho 9KShip.**
+- Chính là tàu của brand book và phim, nên một hình dùng chung cho phim, Garage, thẻ Hành trình và ảnh chia sẻ.
 - Chíp rõ nhất ở mọi cỡ, kể cả thẻ 56 px. Linh vật là thứ người chơi gắn bó.
 - Dáng hoạt hình đúng tông Game9K, đọc ngay là tên lửa, không gợi đĩa bay.
+- Có 3 chân đáp để bay lại.
 - Đủ món vẫn gọn.
 
-Để giữ ý "tái sử dụng" của chủ dự án, khi nối vào Garage có thể lấy từ A:
-- vạch hàn theo vòng trên thân;
-- hai cánh lái nhỏ gần mũi;
-- chân đáp bung khi đáp (đã có).
-
-Nếu chủ dự án muốn giống tàu thép tái sử dụng nhất thì chọn A. Khi đó nên phóng to ô kính (r 18) và cắt khung ở thẻ nhỏ.
+Nếu chủ dự án muốn giống tàu thép tái sử dụng nhất thì chọn A. Khi đó cần:
+- sửa brand book mục 5 (đang cấm "thân thép trơn, cánh lật");
+- vẽ lại tàu trong phim;
+- phóng to ô kính (r 18).
 
 **Xe:** đề xuất **9KCar A** (giống xe tự hành thật, học được khoa học) và **ChipFox A** (lưỡi ủi dễ hiểu nhất ở cỡ nhỏ, khớp game Xe ủi tuyết).
 
 ## 7. Dựng lại
 
 ```bash
-node tools/brand/9kship/make.cjs --board   # 25 SVG + board-sang.png, board-toi.png, before-after.png (Playwright, deviceScaleFactor 2)
+node tools/brand/9kship/make.cjs --board   # 27 SVG + board-sang.png, board-toi.png, before-after.png (Playwright, deviceScaleFactor 2)
 ```
