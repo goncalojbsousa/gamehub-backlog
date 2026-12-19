@@ -187,6 +187,11 @@ const PUBLIC_SLUGS: Readonly<Record<string, string>> = {
     'g9k-cham-nhanh': 'g9k-quick-tap',
 };
 
+/** The public addresses of own games (tools/catalog/write-play-ids.mjs). */
+export function publicPlaySlugs(): string[] {
+    return Object.values(PUBLIC_SLUGS);
+}
+
 /** `/play/…` address of a game. */
 export function playPath(id: string): string {
     return `/play/${PUBLIC_SLUGS[id] ?? id}`;

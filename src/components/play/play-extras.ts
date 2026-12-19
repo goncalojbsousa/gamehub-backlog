@@ -106,13 +106,8 @@ export function playHref(id: string, title?: string | null): string {
     return `/play/${readableSlug(title)}-${id}`;
 }
 
-/** Candidate ids behind a `/play/…` segment: itself, then the id after the last hyphen. */
-export function idsFromPlayParam(param: string): string[] {
-    const at = param.lastIndexOf('-');
-    if (at <= 0 || at === param.length - 1) return [param];
-    const tail = param.slice(at + 1);
-    return tail.length >= 4 ? [param, tail] : [param];
-}
+/** Candidate ids behind a `/play/…` segment (lives in the catalogue helpers so the middleware can use it). */
+export { idsFromPlayParam } from '@/src/lib/catalog/shared';
 
 // ─── "Xong lượt?" ────────────────────────────────────────────────────────────
 
