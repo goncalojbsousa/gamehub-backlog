@@ -35,6 +35,7 @@ export const PAGES = [
     '/daily',
     // Điện thoại của Chíp: chat bubbles, answer buttons, mission card.
     '/chip',
+    '/chip/garage',
     '/leaderboard',
     '/friends',
     '/family',
