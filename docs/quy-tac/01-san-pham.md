@@ -41,6 +41,7 @@
 | P9 | **Slogan:** "Một thế giới trong tim hay trong đầu". Trong tim là chơi game (trí tưởng tượng), trong đầu là học (hiểu thế giới thật), hai bên song hành. | Không dùng cách gọi "thế giới trong lọ". |
 | P10 | **Tuyên ngôn người sáng lập** (câu sứ mệnh, "Một chạm là chơi"; từ 17/12/2026 không còn câu trích St 1,31) chỉ đặt ở `/about`, chân trang, đầu trang Studio và Playground. Không đặt ở trang chủ, popup hay lúc chơi. Cổng vẫn trung lập. | `docs/north-star-charter.md` |
 | P11 | **Ngôn ngữ theo trình duyệt cho khách lần đầu** (chủ dự án 18/12/2026). Chưa chọn ngôn ngữ thì hiện theo ngôn ngữ trình duyệt (nếu nằm trong 12 ngôn ngữ), kèm một dòng nhỏ có nút "Tiếng Việt" để đổi lại một chạm. Không lưu lựa chọn đoán; máy tìm kiếm luôn thấy tiếng Việt. | `browserLocale` trong `src/constants/locales.ts`, `src/components/language-auto-note.tsx` |
+| P15 | **Chip hoa tiêu: một bước tiếp theo, chỉ giữa các ván** (chủ dự án 19/12/2026). Trên thẻ kết quả Chip đưa đúng một dòng và một nút lớn, theo thứ tự: giờ chơi và nhắc nghỉ, kỷ lục sắp phá (≤ 20%, không phải điểm 0), thử thách ngày chưa chơi, một game còn trên kệ và đúng tuổi. Không hiện khi đang chơi, không tự chuyển game, không đếm ngược, không nút phụ cạnh nút chính, không câu ép. Thẻ kết quả nhẹ (không phủ game) mặc định, thẻ lớn chỉ khi phá kỷ lục. Chip đọc thành tiếng là tuỳ chọn, mặc định tắt, chỉ dùng giọng có sẵn trong máy; **không bao giờ dùng micro hay nhận giọng nói** (A7). | `docs/nghiep-vu/49-chip-hoa-tieu.md`, `src/lib/chip/next-step.ts` |
 
 ## Tên linh vật: Chip
 

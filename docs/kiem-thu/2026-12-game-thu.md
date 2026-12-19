@@ -194,7 +194,7 @@ Không có. Có một điểm nên cân nhắc: khối Mùa Giáng Sinh đếm t
 | 10 | Tiếng Anh "1 results for". | **Đã sửa** |
 | 11 | 42% chữ trên trang chủ điện thoại dưới 14 px. | Đề xuất 3 |
 | 12 | Nút tròn Chip đè chữ và nút (Garage, Nhà của Chip, Thử thách hôm nay ở chữ lớn). | Đề xuất 4 |
-| 13 | Thẻ kết quả bật lên che game sau mọi ván, kể cả ván 5 giây. Nút "Thách bạn", "Chia sẻ" chỉ cao khoảng 40 px. | Đề xuất 2 |
+| 13 | Thẻ kết quả bật lên che game sau mọi ván, kể cả ván 5 giây. Nút "Thách bạn", "Chia sẻ" chỉ cao khoảng 40 px. | **Đã sửa** (thẻ nhẹ, nút 44 px; `docs/nghiep-vu/49-chip-hoa-tieu.md` §3) |
 | 14 | Game tự làm chỉ có vi/en. | Đề xuất 5 |
 | 15 | Finder không hiểu "buổi tối", để lại nhãn rỗng "“buổi”". | Đề xuất 7 |
 | 16 | Xe ủi tuyết: nút bắt đầu xám mờ, chữ 9–11 px; là game đầu tiên được mời dù nặng nhất. | Đề xuất 8 |

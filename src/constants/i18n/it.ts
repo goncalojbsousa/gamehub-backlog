@@ -5816,6 +5816,34 @@ const it: Catalogue = {
         "Chip spala la neve e suggerisce giochi",
     "search.finderLine":
         "L’assistente ha scelto qui sotto alcuni giochi per te.",
+    "navi.label":
+        "Il prossimo passo di Chip",
+    "navi.record":
+        "{n} punti al tuo record",
+    "navi.recordTime":
+        "{n} secondi più veloce ed è record",
+    "navi.daily":
+        "Sfida di oggi · {game}",
+    "navi.dailyMinutes":
+        "Sfida di oggi · {n} min",
+    "navi.dailyCta":
+        "Gioca la sfida",
+    "navi.rest":
+        "Riposa gli occhi 5 minuti",
+    "navi.limit":
+        "Quasi abbastanza per oggi. Riposa gli occhi 5 minuti",
+    "navi.limitHit":
+        "Basta per oggi. A domani",
+    "navi.restCta":
+        "Fai una pausa",
+    "navi.suggest":
+        "Prova {game}",
+    "navi.suggestCta":
+        "Gioca a {game}",
+    "navi.voiceOn":
+        "Attiva la voce di Chip",
+    "navi.voiceOff":
+        "Disattiva la voce di Chip",
 };
 
 export default it;
