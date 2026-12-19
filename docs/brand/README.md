@@ -39,3 +39,7 @@ Góp ý của chủ dự án về bản 1: số 9 trông giống chữ g, logo c
 Bảng so sánh: `drafts-02/board.webp`. Mã vẽ: `tools/brand/drafts-02/make.cjs` (chạy `node tools/brand/drafts-02/make.cjs <thư-mục-ra>`). Các đường chữ được tách sẵn từ font Be Vietnam Pro (SIL OFL), lưu trong `glyphs.json`.
 
 **Đã chọn A · Huy hiệu (18/12/2026)** và thay lên trang: thanh menu, trang đăng nhập, favicon, icon app. Mã vẽ: `tools/brand/logo-a.cjs` (sinh `src/components/svg/logo-paths.ts`, SVG trong `docs/brand/live/` và các icon PNG/ICO). Màu: chữ "Game" theo `--logo-ink`, huy hiệu xanh Chíp #2563EB với bóng #1D4ED8, "9K" trắng, sao vàng #FBBF24.
+
+## Bộ nhận diện linh vật ChipFox (đề xuất 19/12/2026)
+
+Logo, chữ, lockup với Game9K, màu, giọng nói và ứng dụng mẫu của Chip cáo: [`chipfox-brand/`](chipfox-brand/README.md) (xem nhanh `chipfox-brand/index.html`). Phụ thuộc bản vẽ Chip ở `chip-fox/` (PR #187).
