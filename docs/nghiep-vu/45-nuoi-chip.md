@@ -1,6 +1,6 @@
-# 45 · Nuôi Chíp (đề xuất, chờ duyệt)
+# 45 · Nuôi Chíp (đã duyệt hướng đi)
 
-Ngày: 19/12/2026. Trạng thái: **đề xuất**. PR này chỉ có tài liệu và bản phác. Chưa có route, chưa có mã app, chưa có migration thật (chỉ có bản nháp SQL đã thử trên PGlite, mục 14.5).
+Ngày: 19/12/2026. Trạng thái: **đã duyệt hướng đi** (mục 11 và 17, 19/12/2026), chưa làm tính năng. PR này chỉ có tài liệu và bản phác. Chưa có route, chưa có mã app, chưa có migration thật (chỉ có bản nháp SQL đã thử trên PGlite, mục 14.5).
 
 Phần I (mục 1–11): nuôi Chíp trên web. Phần II (mục 12–17): ba trụ mở rộng (đi cùng ngoài đời, Chíp trong điện thoại, Chíp có AI) và lộ trình bốn giai đoạn. **Mục 12.1 sửa mục 5.3; mục 16 thay mục 9.1 và 10.**
 
@@ -360,7 +360,7 @@ Bốn sợi nối:
 | **Họ nhà Cún** | Mỗi người trong nhà có một Chíp riêng, có thể chọn một **vai** trong Họ nhà Cún (ví dụ Chíp của bà là "bà Cún") khi PR #187 chốt gia phả. Chạm điện thoại là "họ hàng gặp nhau". |
 | **Người thật** | Chíp nhắc nghỉ, vận động, gặp người thân. Mọi phần thưởng "ngoài đời" đều cố định và chỉ đến từ việc **gặp nhau thật**: không GPS, không may rủi. |
 
-### 12.1 Một Chíp chung, mỗi điện thoại một "Chíp của tôi" (chờ xác nhận)
+### 12.1 Một Chíp chung, mỗi điện thoại một "Chíp của tôi" (đã duyệt 19/12/2026)
 
 Đã duyệt (mục 11, câu 2): **nhóm Gia đình dùng chung một Chíp.** Ý sau của chủ dự án là mỗi điện thoại cũng đại diện cho một Chíp. Đề xuất ghép hai ý:
 
@@ -441,7 +441,7 @@ B quét QR bằng camera / Zalo / nút Quét, hoặc gõ mã ─► mở https:/
 
 1. **QR chỉ chứa mã ngắn**, không tên, không mã người chơi, không email. Mã hết hạn sau **5 phút** (CHECK ở máy chủ cho tối đa 10), **dùng một lần**.
 2. **Cả hai bên phải đồng ý:** A tự mở mã, B bấm "Chào nhau". Không tự chào khi quét.
-3. **Người dưới 18 chỉ chạm Chíp với người trong nhóm Gia đình của mình**, hoặc trong nhóm bạn khi phụ huynh trong nhóm Gia đình đã bật "cho phép chơi cùng nhóm bạn". Phải kiểm luật vào nhóm bạn hiện có cho người dưới 18; nếu chưa có cổng này thì thêm khi làm.
+3. **Người dưới 18 chỉ chạm Chíp với người trong nhóm Gia đình của mình**, hoặc trong nhóm bạn khi phụ huynh trong nhóm Gia đình đã bật "cho phép chơi cùng nhóm bạn" (**mặc định tắt**, đã duyệt). Phải kiểm luật vào nhóm bạn hiện có cho người dưới 18; nếu chưa có cổng này thì thêm khi làm.
 4. **Không lưu vị trí, không lưu giờ gặp cho người khác xem.** Sổ tay chỉ ghi "Chíp của Minh đã gặp Chíp của Bà", không ghi giờ, không ghi nơi.
 5. **Phần thưởng cố định, không ngẫu nhiên:** sticker "Gặp Chíp của <vai>". Mỗi cặp người nhận một lần, ai gặp cũng có. Không có sticker hiếm, không có bảng xếp hạng số lần gặp.
 6. **Giới hạn:** 20 lần mở mã mỗi ngày mỗi người, để mã không thành công cụ dò tìm.
@@ -514,7 +514,7 @@ Kịch bản soạn sẵn an toàn hơn cho trẻ: phụ huynh xem trước đư
 7. **Giới hạn lượt:** 20 lượt AI mỗi ngày mỗi người lớn, cộng giới hạn theo IP đã có (20 lượt / 10 phút). Hết lượt thì Chíp nói "Hôm nay mình nói nhiều rồi, mai nói tiếp nhé" và gợi ý chơi game hoặc gọi người thân. Không bán thêm lượt.
 8. **Không thông báo đẩy** kiểu "Chíp nhớ bạn", "Chíp có chuyện muốn kể". Chíp chỉ nói khi người dùng mở.
 9. **Không dùng hội thoại để huấn luyện hay quảng cáo.** Chọn nhà cung cấp AI có chế độ không lưu, không huấn luyện (ghi trong chính sách quyền riêng tư).
-10. **Kiểm tuổi chắc hơn năm sinh tự khai** trước khi bật trò chuyện tự do. Ví dụ tài khoản đã khai năm sinh ít nhất 7 ngày và không có trong nhóm Gia đình với vai "con". Chủ dự án quyết cách.
+10. **Kiểm tuổi:** chủ dự án quyết (19/12/2026) **tạm giữ năm sinh tự khai**, kiểm chặt hơn để sau. Khi làm bước chặt hơn, ví dụ: tài khoản đã khai năm sinh ít nhất 7 ngày và không có vai "con" trong nhóm Gia đình.
 
 ### 15.3 Chi phí và rủi ro
 
@@ -549,20 +549,22 @@ Kịch bản soạn sẵn an toàn hơn cho trẻ: phụ huynh xem trước đư
 - **Giai đoạn 4 để cuối.** Cần mô hình 3D, và giá trị chỉ là "dễ thương" chứ không đổi cách chơi.
 - **Thú bông mức (a)** khi giai đoạn 2 đã chạy ổn.
 
-## 17. Chủ dự án cần quyết (bổ sung mục 11)
+## 17. Quyết định của chủ dự án cho phần II (19/12/2026)
 
-1. Câu chuyện cốt lõi ở mục 12 có ổn không? (Tên tàu đã chốt: **9KShip**.)
-2. Ghép quyết định 2 (một Chíp chung cho nhà) với ý "mỗi điện thoại là một Chíp" theo lưu ý cuối mục 11: một Chíp chung lớn lên cùng nhà, mỗi điện thoại hiện "Chíp của <tên>" có phụ kiện riêng để Chạm Chíp. Đồng ý không?
-3. Trụ 1: đồng ý **không dùng GPS và bản đồ** cho Chíp, chỉ AR tại chỗ, QR sự kiện và Hẹn giờ thiên văn?
-4. Trụ 2:
-   - Chạm Chíp chỉ cho người **đã cùng nhóm**, còn kết bạn mới đi qua mã mời nhóm có sẵn?
-   - Có làm thẻ NFC dán ốp lưng không?
-5. Người dưới 18: chỉ chạm Chíp trong nhóm Gia đình, hay thêm "phụ huynh cho phép nhóm bạn"?
-6. Trụ 3:
-   - Kiểm tuổi người lớn bằng gì ngoài năm sinh tự khai?
-   - Trí nhớ AI mặc định **tắt**, có đồng ý không?
-7. Giai đoạn 4: có thuê dựng mô hình 3D Chíp không?
-8. **Pháp lý:** Nghị định 13/2023 đã hết hiệu lực từ 01/01/2026, thay bằng Luật 91/2025/QH15 và NĐ 356/2025. Luật A7, tài liệu 39 và chú thích `ai-gate.ts` còn ghi NĐ 13. Có giao một phiên cập nhật và nhờ người hiểu luật đọc lại điều khoản về trẻ em không?
+> Chủ dự án (nguyên văn): "Đồng ý tất cả" (cho mục 17, theo đề xuất phiên PM gửi kèm).
+
+| # | Câu hỏi | Quyết định |
+| --- | --- | --- |
+| 1 | Câu chuyện cốt lõi, tên tàu | **Giữ như mục 12. Tên tàu 9KShip.** |
+| 2 | Ghép "một Chíp chung" với "mỗi điện thoại một Chíp" | **Đồng ý phương án ghép (mục 12.1):** cả nhà nuôi chung một Chíp (lớn lên, vườn, tàu, sổ tay). Mỗi điện thoại hiện "Chíp của <tên>" với phụ kiện riêng, dùng để Chạm Chíp. |
+| 3 | GPS và bản đồ | **Không dùng GPS, không bản đồ.** |
+| 4 | Phạm vi Chạm Chíp, thẻ NFC | **Chỉ giữa người cùng nhóm. Làm QR trước. Thẻ NFC dán ốp lưng để sau.** (Bản nháp SQL vẫn giữ loại `CHIPTAG`. Khi gom migration giai đoạn 2 có thể bỏ ra, để thêm lúc làm NFC.) |
+| 5 | Người dưới 18 | **Mặc định chỉ Chạm Chíp trong nhóm Gia đình. Chạm trong nhóm bạn cần phụ huynh bật cho phép; mặc định tắt.** |
+| 6 | Kiểm tuổi người lớn, trí nhớ AI | **Tạm giữ năm sinh tự khai; kiểm tuổi chặt hơn để sau. Trí nhớ AI mặc định tắt.** |
+| 7 | Thuê dựng mô hình 3D Chíp | **Quyết khi tới giai đoạn 4 (AR).** |
+| 8 | Pháp lý (Luật 91/2025/QH15, NĐ 356/2025 thay NĐ 13/2023) | **Phiên PM giao một phiên riêng cập nhật.** Tài liệu này không sửa phần đó. |
+
+**Bước tiếp theo:** giai đoạn 1 ("Chíp trên web", mục 16) giao sau khi PR #187 (hình Chíp) được duyệt.
 
 ## Phụ lục: bản phác
 
