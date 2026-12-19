@@ -5738,6 +5738,12 @@ const vi = {
         "Chưa rõ ý nên đây là game nổi bật trong kho.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Mê cung Giáng Sinh",
+    "chipTalk.open":
+        "Hỏi Chíp",
+    "chipTalk.card":
+        "Hỏi Chíp về {game}",
+    "chipTalk.cardGeneral":
+        "Hỏi Chíp về chơi game",
 };
 
 export type TranslationKey = keyof typeof vi;

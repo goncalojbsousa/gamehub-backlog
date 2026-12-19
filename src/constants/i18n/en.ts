@@ -5736,6 +5736,12 @@ const en: Catalogue = {
         "Not sure yet, so here are standout games from the selection. Add a wish below for closer picks.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Christmas Maze",
+    "chipTalk.open":
+        "Ask Chíp",
+    "chipTalk.card":
+        "Ask Chíp about {game}",
+    "chipTalk.cardGeneral":
+        "Ask Chíp about playing games",
 };
 
 export default en;

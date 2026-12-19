@@ -19,15 +19,21 @@ import { FaList, FaPause } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
 import { useLanguage } from "@/src/context/languageContext";
+import { AskChipButton } from "@/src/components/chip-talk/ask-chip-button";
+import type { TalkMode } from "@/src/lib/chip/talk";
 
 interface GamePageProps {
     game: Game;
     userGameStatus: UserGameStatus | null;
     /** The same game in Game9K's own catalogue: the page must not be a dead end (tester report 2026-12). */
     playHref?: string | null;
+    /** Catalogue id of the same game, so Hỏi Chíp can answer from the selection. */
+    playId?: string | null;
+    /** CHIP_TALK on the server (doc 39). */
+    chipTalk?: TalkMode;
 }
 
-export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref }) => {
+export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref, playId = null, chipTalk = 'rules' }) => {
     const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
     const [selectedScreenshot, setSelectedScreenshot] = useState(game.screenshots?.[0] || null);
@@ -134,15 +140,23 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHr
                                         </span>
                                     )}
                                 </div>
-                                {playHref ? (
-                                    <Link
-                                        href={playHref}
-                                        className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-color_accent px-5 py-2.5 font-semibold text-white shadow-lg transition hover:brightness-110"
-                                    >
-                                        <CiPlay1 aria-hidden="true" />
-                                        {t('play.nav')}
-                                    </Link>
-                                ) : null}
+                                <div className="mt-4 flex flex-wrap items-center gap-3">
+                                    {playHref ? (
+                                        <Link
+                                            href={playHref}
+                                            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-color_accent px-5 py-2.5 font-semibold text-white shadow-lg transition hover:brightness-110"
+                                        >
+                                            <CiPlay1 aria-hidden="true" />
+                                            {t('play.nav')}
+                                        </Link>
+                                    ) : null}
+                                    {/* Hỏi Chíp (doc 39): only on the game page, never while playing. */}
+                                    <AskChipButton
+                                        source="game"
+                                        mode={chipTalk}
+                                        target={{ id: playId, name: game.name, genres: (game.genres ?? []).map((g) => g.name), key: `igdb-${game.slug || game.id}` }}
+                                    />
+                                </div>
                             </div>
 
                             {/* Status Selection Buttons */}

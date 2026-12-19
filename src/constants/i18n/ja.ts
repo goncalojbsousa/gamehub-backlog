@@ -5736,6 +5736,12 @@ const ja: Catalogue = {
         "まだはっきりしないので、厳選コーナーの注目ゲームです。下で条件を足すと、もっと合うものを選べます。",
     "owngame.g9k-me-cung-giang-sinh.title":
         "クリスマス迷路",
+    "chipTalk.open":
+        "Chíp に聞く",
+    "chipTalk.card":
+        "{game} について Chíp に聞く",
+    "chipTalk.cardGeneral":
+        "ゲームのことを Chíp に聞く",
 };
 
 export default ja;

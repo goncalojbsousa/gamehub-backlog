@@ -5736,6 +5736,12 @@ const zh: Catalogue = {
         "还不清楚你的想法，先看看精选库里的热门游戏。在下面加个条件，推荐会更贴切。",
     "owngame.g9k-me-cung-giang-sinh.title":
         "圣诞迷宫",
+    "chipTalk.open":
+        "问问 Chíp",
+    "chipTalk.card":
+        "问问 Chíp 关于 {game}",
+    "chipTalk.cardGeneral":
+        "问问 Chíp 关于玩游戏",
 };
 
 export default zh;

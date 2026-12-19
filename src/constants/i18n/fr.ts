@@ -5736,6 +5736,12 @@ const fr: Catalogue = {
         "Pas encore clair : voici des jeux phares de la sélection. Ajoute un souhait ci-dessous pour affiner.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Labyrinthe de Noël",
+    "chipTalk.open":
+        "Demande à Chíp",
+    "chipTalk.card":
+        "Demande à Chíp à propos de {game}",
+    "chipTalk.cardGeneral":
+        "Demande à Chíp comment bien jouer",
 };
 
 export default fr;

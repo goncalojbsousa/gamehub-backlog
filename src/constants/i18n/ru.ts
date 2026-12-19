@@ -5736,6 +5736,12 @@ const ru: Catalogue = {
         "Пока неясно, поэтому вот заметные игры из подборки. Добавьте пожелание ниже, чтобы уточнить.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Рождественский лабиринт",
+    "chipTalk.open":
+        "Спроси Chíp",
+    "chipTalk.card":
+        "Спроси Chíp про {game}",
+    "chipTalk.cardGeneral":
+        "Спроси Chíp об играх",
 };
 
 export default ru;

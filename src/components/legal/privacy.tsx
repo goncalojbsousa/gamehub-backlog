@@ -104,6 +104,10 @@ const Privacy = () => {
                 </p>
 
                 <p className="leading-relaxed">
+                    &ldquo;Ask Chíp about games&rdquo; (a button on game pages and in the chat) is a conversation between you and Chíp only, never with other people. Ready-made questions are answered on Game9K from the game&apos;s information, and nothing is sent outside. Only signed-in adults with a declared birth year get a typing box; what they type is screened for personal details and then sent to Groq or Anthropic Claude to answer, with the game&apos;s name but no name, email or player id. The conversation stays in the open tab (sessionStorage) and Game9K does not keep it. We only count openings and question taps, never the content.
+                </p>
+
+                <p className="leading-relaxed">
                     We do not share your personal information with third parties (Microsoft Clarity, used only with your consent, receives no name, email or player id), except where required by law or to protect our rights. We use a third-party database service to store information, but only we have access to this data, and the database provider does not have access to the content or can share it.
                 </p>
 

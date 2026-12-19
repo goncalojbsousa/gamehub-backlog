@@ -12,6 +12,7 @@ import type { FinderReply } from '@/src/app/api/finder/route';
 import { ValueDot, sayKey, searchHref } from '@/src/components/search/finder-box';
 import { useReducedMotion } from '@/src/components/season/use-season';
 import { Mascot } from './mascot';
+import { ChipTalkChatEntry } from '@/src/components/chip-talk/chat-entry';
 
 type Msg =
     | { id: number; from: 'me'; text: string }
@@ -178,6 +179,9 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
                 <span className="flex-1 truncate">{t('chip.open')}</span>
                 {chipNew ? <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-semibold text-white">{t('chip.new')}</span> : <span aria-hidden="true" className="text-color_text_sec">›</span>}
             </Link>
+
+            {/* Hỏi Chíp về game vừa chơi (doc 39): ready-made questions, opens its own sheet. */}
+            <ChipTalkChatEntry />
 
             <div ref={listRef} data-clarity-mask="true" className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
                 {/* The greeting, and ways to start. */}
