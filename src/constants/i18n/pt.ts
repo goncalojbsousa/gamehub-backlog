@@ -5734,6 +5734,8 @@ const pt: Catalogue = {
         "Pular e sugerir já",
     "finder.ask.skipped":
         "Como ainda não está claro, aqui estão jogos em destaque da seleção. Adicione um desejo abaixo para afinar.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Labirinto de Natal",
 };
 
 export default pt;

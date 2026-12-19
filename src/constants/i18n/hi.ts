@@ -5734,6 +5734,8 @@ const hi: Catalogue = {
         "छोड़ें, सीधे सुझाएँ",
     "finder.ask.skipped":
         "अभी साफ़ नहीं है, इसलिए चुने हुए संग्रह के खास गेम ये रहे। नीचे एक पसंद जोड़ें ताकि सुझाव बेहतर हों।",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "क्रिसमस भूलभुलैया",
 };
 
 export default hi;

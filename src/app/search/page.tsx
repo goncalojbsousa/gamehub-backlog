@@ -18,9 +18,9 @@ interface SearchProps {
         q?: string;
         /** Optional one-line context from whoever shared the plan (design S9). */
         note?: string;
-        /** Doc 37 · "Bỏ qua, gợi ý luôn": answer without asking back. */
+        /** Doc 38 · "Bỏ qua, gợi ý luôn": answer without asking back. */
         skip?: string;
-        /** Doc 37 · the term grew from a clarifying card (for counting only). */
+        /** Doc 38 · the term grew from a clarifying card (for counting only). */
         via?: string;
     }>;
 }
@@ -75,7 +75,7 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
           ])
         : [[], null, null];
 
-    // Doc 37 · a vague question ("chơi gì", "game nhẹ nhàng") gets one or two
+    // Doc 38 · a vague question ("chơi gì", "game nhẹ nhàng") gets one or two
     // short questions with ready answers instead of a guessed list.
     const skip = params.skip === "1";
     const asking = read && !lore && !plan ? clarify(read, { skip }) : null;

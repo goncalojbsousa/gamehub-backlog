@@ -5734,6 +5734,8 @@ const fr: Catalogue = {
         "Passer, suggère direct",
     "finder.ask.skipped":
         "Pas encore clair : voici des jeux phares de la sélection. Ajoute un souhait ci-dessous pour affiner.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Labyrinthe de Noël",
 };
 
 export default fr;

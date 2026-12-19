@@ -1,3 +1,5 @@
+import { ClaritySection } from '@/src/components/clarity/clarity-section';
+
 const Privacy = () => {
     return (
         <div className="prose prose-lg max-w-none">
@@ -89,10 +91,16 @@ const Privacy = () => {
                     We use cookies that are essential to the operation of Game9K. Specifically, we use cookies to store authentication tokens, which allow you to stay logged in and access your account securely. These cookies are necessary for using Game9K and cannot be turned off without losing access to your account.
                 </p>
 
+                <p className="leading-relaxed">
+                    Only if you agree to Microsoft Clarity (see below) does Clarity set its own usage-measurement cookies (such as <code>_clck</code> and <code>_clsk</code>). When you withdraw consent, Game9K deletes them. Before you agree there are no third-party tracking tools on the site, and there never are for children or accounts under 18.
+                </p>
+
+                <ClaritySection />
+
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Data Sharing</h2>
 
                 <p className="leading-relaxed">
-                    We do not share your personal information with third parties, except where required by law or to protect our rights. We use a third-party database service to store information, but only we have access to this data, and the database provider does not have access to the content or can share it.
+                    We do not share your personal information with third parties (Microsoft Clarity, used only with your consent, receives no name, email or player id), except where required by law or to protect our rights. We use a third-party database service to store information, but only we have access to this data, and the database provider does not have access to the content or can share it.
                 </p>
 
                 <p className="leading-relaxed">
@@ -154,7 +162,7 @@ const Privacy = () => {
 
             <div className="mt-12 pt-6 border-t border-border_detail">
                 <p className="text-sm text-color_text_sec">
-                    Last updated: 14/12/2026 (December 14, 2026)
+                    Last updated: 19/12/2026 (December 19, 2026): added the Microsoft Clarity section
                 </p>
             </div>
         </div>

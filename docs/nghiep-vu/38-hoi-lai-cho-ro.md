@@ -1,4 +1,4 @@
-# 37 · Hỏi lại cho rõ: trình tìm game biết hỏi lại
+# 38 · Hỏi lại cho rõ: trình tìm game biết hỏi lại
 
 Ngày viết: 19/12/2026. Áp dụng cho trình tìm game ở `/search`. Chat Chíp vẫn dùng chip "Hỏi thêm" như cũ (xem mục 7).
 
@@ -10,7 +10,7 @@ Khi game thủ gõ một câu còn mơ hồ ("chơi gì", "chán quá, chơi gì
 
 | 390×844 | 1440×900 | Bỏ qua (390×844) |
 | --- | --- | --- |
-| ![Thẻ hỏi lại trên điện thoại](anh/37-hoi-lai-390.webp) | ![Thẻ hỏi lại trên máy tính](anh/37-hoi-lai-1440.webp) | ![Sau khi bỏ qua](anh/37-bo-qua-390.webp) |
+| ![Thẻ hỏi lại trên điện thoại](anh/38-hoi-lai-390.webp) | ![Thẻ hỏi lại trên máy tính](anh/38-hoi-lai-1440.webp) | ![Sau khi bỏ qua](anh/38-bo-qua-390.webp) |
 
 ## 2. Nguồn cảm hứng và giấy phép
 

@@ -25,7 +25,7 @@ export type Genre = (typeof GENRES)[number];
 export interface Ask {
     mood: 'chill' | 'thrill' | null;
     time: 'short' | 'long' | null;
-    /** `solo`: playing alone, said outright or picked on a clarifying card (doc 37). */
+    /** `solo`: playing alone, said outright or picked on a clarifying card (Doc 38). */
     company: 'solo' | 'two' | 'kid' | null;
     /** Age when the question names one ("bé 6 tuổi", "6 year old"). */
     age: number | null;
@@ -116,7 +116,7 @@ const FILLER = new Set(
         'toi minh em anh chi ban muon can tim kiem cho mot vai game games tro choi choi gi do nao de hay vui hom nay bay gio luc nay voi va hoac thi la co duoc nhe nha a oi di i want find me an some something to play the for with and or please good fun today now any phut tuoi minutes min ren hoc luyen tap ca my our nhung loai kieu the loai that su qua lam chung' +
         // S13 · chat words: liking, the device, "is there", "please suggest".
         ' thich ua me ghien nghien khoai khong ko nhau tren dien thoai dt mobile phone may tinh laptop pc ipad tablet nhieu it hon nua ok oke xin goi y gioi thieu chut xiu ma nhung vay day nhe ne cai con dang dua nao ha hem like love enjoy on mobile phone also too but kinda really very' +
-        // Doc 37 · being bored says nothing about the game: "chán quá, chơi gì giờ".
+        // Doc 38 · being bored says nothing about the game: "chán quá, chơi gì giờ".
         ' chan buon gio bored boring'
     ).split(' '),
 );

@@ -31,9 +31,9 @@ interface SearchPageProps {
     season?: boolean;
     /** The finder's answer when the term says more than a title (mood, time, who with). */
     finder?: FinderAnswerData | null;
-    /** Doc 37 · questions to ask back before suggesting, when the term is vague. */
+    /** Doc 38 · questions to ask back before suggesting, when the term is vague. */
     asking?: ClarifyPlan | null;
-    /** Doc 37 · how this answer was reached, for counting taps only. */
+    /** Doc 38 · how this answer was reached, for counting taps only. */
     via?: 'direct' | 'ask' | 'skip';
 }
 

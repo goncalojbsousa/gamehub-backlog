@@ -1,5 +1,5 @@
 /**
- * Hỏi lại cho rõ (docs/nghiep-vu/37-hoi-lai-cho-ro.md): when a question to the
+ * Hỏi lại cho rõ (docs/nghiep-vu/38-hoi-lai-cho-ro.md): when a question to the
  * game finder is still vague ("chơi gì", "game nhẹ nhàng"), the finder asks one
  * or two short questions with ready answers instead of guessing a list.
  *
@@ -7,7 +7,7 @@
  * values of the reading (`ask.ts`) are known and which are missing. A model,
  * when one is configured, may help *read* a sentence; whether to ask stays here.
  *
- * Rules (doc 37):
+ * Rules (Doc 38):
  *  - never more than MAX_CARDS questions in a whole search, counted from what
  *    is already known, so answering a card never brings a third one;
  *  - never when the question is already concrete: a kind of game, a skill, a

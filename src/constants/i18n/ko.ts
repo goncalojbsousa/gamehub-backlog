@@ -5734,6 +5734,8 @@ const ko: Catalogue = {
         "건너뛰고 바로 추천",
     "finder.ask.skipped":
         "아직 잘 모르겠어서 엄선한 게임 중 눈에 띄는 것들을 골랐어요. 아래에서 조건을 더하면 더 잘 맞춰 드려요.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "크리스마스 미로",
 };
 
 export default ko;

@@ -26,7 +26,7 @@ export function FinderAnswer({
     term: string;
     answer: Answer;
     planShown: boolean;
-    /** Doc 37 · one or two questions to ask back instead of guessing a list. */
+    /** Doc 38 · one or two questions to ask back instead of guessing a list. */
     asking?: ClarifyPlan | null;
     via?: 'direct' | 'ask' | 'skip';
 }) {

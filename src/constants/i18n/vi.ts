@@ -5736,6 +5736,8 @@ const vi = {
         "Bỏ qua, gợi ý luôn",
     "finder.ask.skipped":
         "Chưa rõ ý nên đây là game nổi bật trong kho.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Mê cung Giáng Sinh",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -5734,6 +5734,8 @@ const es: Catalogue = {
         "Saltar y sugerir ya",
     "finder.ask.skipped":
         "Como aún no está claro, aquí tienes juegos destacados de la selección. Añade un deseo abajo para afinar.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Laberinto navideño",
 };
 
 export default es;

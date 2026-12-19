@@ -129,7 +129,7 @@ export function answerQuestion(question: string, opts: FinderOptions = {}): Find
 export interface FinderOptions {
     hidden?: readonly string[];
     ratings?: Record<string, string>;
-    /** Doc 37 · "Bỏ qua, gợi ý luôn" with nothing understood: the selection's best, in its own order. */
+    /** Doc 38 · "Bỏ qua, gợi ý luôn" with nothing understood: the selection's best, in its own order. */
     anyway?: boolean;
 }
 

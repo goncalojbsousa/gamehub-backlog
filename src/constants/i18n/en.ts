@@ -5734,6 +5734,8 @@ const en: Catalogue = {
         "Skip, just suggest",
     "finder.ask.skipped":
         "Not sure yet, so here are standout games from the selection. Add a wish below for closer picks.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Christmas Maze",
 };
 
 export default en;

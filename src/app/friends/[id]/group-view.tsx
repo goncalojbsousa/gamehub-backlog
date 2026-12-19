@@ -395,7 +395,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                             <div className="mt-3 flex items-start gap-4 sm:mt-0 sm:flex-none">
                                 <QrCode value={joinUrl} size={120} label={t('friends.qrLabel')} className="flex-none rounded-xl border border-border_detail bg-white p-1.5" />
                                 <div className="min-w-0">
-                                    <p className="inline-block break-all rounded-lg border border-dashed border-border_detail bg-color_hover px-2.5 py-1 font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
+                                    <p data-clarity-mask="true" className="inline-block break-all rounded-lg border border-dashed border-border_detail bg-color_hover px-2.5 py-1 font-mono text-2xl font-bold tracking-[0.2em] text-color_text">{live.code}</p>
                                     <p className="mt-1 text-xs text-color_text_sec">{t('friends.inviteLine', { used: live.uses, max: live.maxUses, time: time(live.expiresAt) })}</p>
                                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
                                         <button
@@ -491,7 +491,7 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                         </summary>
                         <label htmlFor="fr-nick2" className="mt-2 block text-sm text-color_text">{t('friends.nickname')}</label>
                         <div className="mt-1 flex gap-2">
-                            <input id="fr-nick2" className={`${input} min-w-0 flex-1`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} />
+                            <input id="fr-nick2" data-clarity-mask="true" className={`${input} min-w-0 flex-1`} maxLength={24} value={nickname} onChange={(e) => setNickname(e.target.value)} />
                             <button type="button" className={secondary} disabled={busy || !nickname.trim() || nickname === me?.nickname} onClick={() => void run(() => api(`/api/friends/${id}`, { method: 'PATCH', body: JSON.stringify({ nickname }) }))}>
                                 {t('age.save')}
                             </button>

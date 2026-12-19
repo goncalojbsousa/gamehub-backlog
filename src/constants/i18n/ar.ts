@@ -5734,6 +5734,8 @@ const ar: Catalogue = {
         "تخطَّ واقترح الآن",
     "finder.ask.skipped":
         "بما أن الرغبة غير واضحة بعد، هذه ألعاب مميزة من المجموعة المختارة. أضف رغبة بالأسفل لاقتراحات أدق.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "متاهة عيد الميلاد",
 };
 
 export default ar;

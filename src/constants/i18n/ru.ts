@@ -5734,6 +5734,8 @@ const ru: Catalogue = {
         "Пропустить, показать сразу",
     "finder.ask.skipped":
         "Пока неясно, поэтому вот заметные игры из подборки. Добавьте пожелание ниже, чтобы уточнить.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Рождественский лабиринт",
 };
 
 export default ru;

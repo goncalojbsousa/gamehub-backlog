@@ -5734,6 +5734,8 @@ const zh: Catalogue = {
         "跳过，直接推荐",
     "finder.ask.skipped":
         "还不清楚你的想法，先看看精选库里的热门游戏。在下面加个条件，推荐会更贴切。",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "圣诞迷宫",
 };
 
 export default zh;

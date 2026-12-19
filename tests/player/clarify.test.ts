@@ -6,7 +6,7 @@ import { CLARIFY_OPTIONS, MAX_CARDS, clarify, withAnswer } from '../../src/lib/s
 import { answerQuestion, answerRead, readQuestion } from '../../src/lib/search/finder';
 import { translations } from '../../src/constants/translations';
 
-/** Doc 37 · Hỏi lại cho rõ. */
+/** Doc 38 · Hỏi lại cho rõ. */
 const facetsOf = (q: string, skip = false) => clarify(readQuestion(q), { skip }).cards.map((c) => c.facet);
 
 test('a question with nothing understood asks two short questions: who, then mood', () => {
