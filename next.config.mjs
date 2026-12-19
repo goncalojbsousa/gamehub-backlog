@@ -16,7 +16,37 @@ export const MOVED = [
     // 19/12/2026, skill game9k-english-urls (docs/nghiep-vu/46-duong-dan-tieng-anh.md).
     ['/events/mua-giang-sinh', '/events/christmas-season'],
     ['/api/story/tet', '/api/story/lunar-new-year'],
-    // tools/urls/rename-own-game-files.mjs adds the own-game files of public/g/ here.
+    // 2026-12-19: own-game files of public/g/ (doc 46).
+    ['/g/caro.html', '/g/gomoku.html'],
+    ['/g/caro.js', '/g/gomoku.js'],
+    ['/g/co-vua-3d.html', '/g/chess-3d.html'],
+    ['/g/co-vua-3d.js', '/g/chess-3d.js'],
+    ['/g/co-vua-core.js', '/g/chess-core.js'],
+    ['/g/co-vua-thang-dau-3d.js', '/g/chess-ladder-3d.js'],
+    ['/g/co-vua-thang-dau-doi-thu.js', '/g/chess-ladder-opponents.js'],
+    ['/g/co-vua-thang-dau-worker.js', '/g/chess-ladder-worker.js'],
+    ['/g/co-vua-thang-dau.html', '/g/chess-ladder.html'],
+    ['/g/co-vua-thang-dau.js', '/g/chess-ladder.js'],
+    ['/g/gap-chuoi-core.js', '/g/chain-fold-core.js'],
+    ['/g/gap-chuoi.html', '/g/chain-fold.html'],
+    ['/g/gap-chuoi.js', '/g/chain-fold.js'],
+    ['/g/o-an-quan.html', '/g/mandarin-square-capturing.html'],
+    ['/g/o-an-quan.js', '/g/mandarin-square-capturing.js'],
+    ['/g/covers/caro-320.webp', '/g/covers/gomoku-320.webp'],
+    ['/g/covers/caro.png', '/g/covers/gomoku.png'],
+    ['/g/covers/caro.webp', '/g/covers/gomoku.webp'],
+    ['/g/covers/co-vua-3d-320.webp', '/g/covers/chess-3d-320.webp'],
+    ['/g/covers/co-vua-3d.png', '/g/covers/chess-3d.png'],
+    ['/g/covers/co-vua-3d.webp', '/g/covers/chess-3d.webp'],
+    ['/g/covers/co-vua-thang-dau-320.webp', '/g/covers/chess-ladder-320.webp'],
+    ['/g/covers/co-vua-thang-dau.png', '/g/covers/chess-ladder.png'],
+    ['/g/covers/co-vua-thang-dau.webp', '/g/covers/chess-ladder.webp'],
+    ['/g/covers/gap-chuoi-320.webp', '/g/covers/chain-fold-320.webp'],
+    ['/g/covers/gap-chuoi.png', '/g/covers/chain-fold.png'],
+    ['/g/covers/gap-chuoi.webp', '/g/covers/chain-fold.webp'],
+    ['/g/covers/o-an-quan-320.webp', '/g/covers/mandarin-square-capturing-320.webp'],
+    ['/g/covers/o-an-quan.png', '/g/covers/mandarin-square-capturing.png'],
+    ['/g/covers/o-an-quan.webp', '/g/covers/mandarin-square-capturing.webp'],
 ];
 
 /** Whole folders that moved: every path under the old one goes to the same path under the new one. */

@@ -40,7 +40,7 @@ Nguyên tắc chung:
 - tên viết tắt: `og`, `sw`, `fx`, `bg`, `3d`, `exo`;
 - 33 API camelCase cũ. Đây là API nội bộ: người chơi không thấy, không chia sẻ, `/api/` không được lập chỉ mục. Đổi tên phải sửa mọi chỗ gọi cùng lúc, nên để cho một lượt sau.
 
-## 2. Bảng cũ → mới (đã làm trong PR này)
+## 2. Bảng cũ → mới (PR #196)
 
 ### Route và API
 
@@ -104,9 +104,9 @@ Bảng ánh xạ nằm ở `src/lib/planet/image-names.json`. Ba nơi đọc b�
 
 Id chủ đề (`kim`, `tet`…) giữ nguyên, vì nhóm và cảnh 3D đang lưu theo id này.
 
-## 3. Phần còn chờ: file game trong `public/g/`
+## 3. File game trong `public/g/` (19/12/2026, sau khi #191 chip-kit merge)
 
-Ba nhánh đang sửa các file này: `claude/chip-kit`, PR #187 và PR #189. Chờ chúng merge vào main rồi mới chạy:
+Phần này chờ các nhánh đang sửa `public/g/` merge: `claude/chip-kit` (#191), #187 và #189. Sau đó mới chạy:
 
 ```bash
 node tools/urls/rename-own-game-files.mjs --dry-run   # xem trước
@@ -121,7 +121,7 @@ Script làm bốn việc:
 3. thêm redirect `/g/<cũ>` sang `/g/<mới>` cho từng file vào `MOVED`;
 4. xoá danh sách `PENDING_GAME_FILES` trong test.
 
-Đã chạy thử trên một worktree tạm: 696/696 test player qua.
+Script không sửa được tên file viết không đuôi, ví dụ khoá `caro` trong `VIA_ROUND` của `tests/player/chip-kit.test.ts`. Các chỗ này đã sửa tay. Script cũng bỏ qua doc này, để giữ bảng cũ → mới.
 
 | Cũ | Mới |
 |---|---|
@@ -142,15 +142,15 @@ Script làm bốn việc:
 - khoá `localStorage` (ví dụ `g9k-co-vua-thang-dau`) và id điểm là id game, không phải tên file;
 - iframe lấy `url` từ `own-games.ts`, và script sửa luôn `url` này.
 
-**Việc phải làm thêm trước khi chạy script (PM nhắc ngày 19/12):** `chip-kit.js` (PR #191) đặt khoá `localStorage` `g9kc_*` theo `location.pathname`. Vì vậy:
+**Chuyển số đã nhớ của Chíp.** `chip-kit.js` đặt khoá `localStorage` theo tên trang (`location.pathname`): `g9kc_hint_<trang>`, `g9kc_plays_<trang>` và `g9kc_best_<trang>[_<chế độ>]`. Khi đổi tên trang, `chip-kit.js` (bảng `RENAMED`) chép các khoá này một lần từ tên cũ sang tên mới:
 
-- đọc lại mọi khoá `localStorage` và IndexedDB của từng game sẽ đổi tên;
-- khoá nào phụ thuộc tên file hoặc tên trang thì thêm bước chuyển dữ liệu một lần: đọc khoá cũ, ghi sang khoá mới, rồi đánh dấu đã chuyển. Như vậy người chơi không mất kỷ lục, số lần gợi ý hay cài đặt;
-- viết test cho bước chuyển dữ liệu này.
+- không ghi đè số đã có dưới tên mới;
+- để nguyên khoá cũ;
+- đánh dấu `g9kc_moved_<tên cũ>`, để không chép lần thứ hai.
 
-Script hiện chưa làm bước này, vì lúc viết script `chip-kit.js` chưa có trên main. Kỷ lục trên máy chủ (`GameCuration.gameSlug`) không đổi.
+Test nằm ở `tests/player/chip-kit.test.ts`. Các game khác không đặt khoá theo tên trang: khoá riêng của cờ vua thang đấu là id `g9k-co-vua-thang-dau`, không đổi. Kỷ lục trên máy chủ (`GameCuration.gameSlug`) cũng không đổi.
 
-Đổi tên xong, `public/g/snow-plow.js` (nhánh #189) còn `COOP_PLAY_PATH = '/play/g9k-xe-ui-tuyet'`. Link này vẫn chạy nhờ redirect, nhưng nên sửa thành `/play/g9k-snow-plow` trong cùng lượt.
+`COOP_PLAY_PATH` trong `public/g/snow-plow.js` đã đổi thành `/play/g9k-snow-plow`. Link mời cũ vẫn chạy nhờ redirect.
 
 ## 4. Chặn hồi quy
 
