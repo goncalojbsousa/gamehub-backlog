@@ -1,0 +1,124 @@
+/**
+ * Review boards for the 9KShip directions and the two vehicles: board-sang.png, board-toi.png
+ * and before-after.png in docs/brand/9kship/. Offline: system fonts, every picture inlined
+ * as a data URI (each its own SVG document, so clip ids never clash). deviceScaleFactor 2.
+ */
+const path = require('path');
+
+const STAGES = ['Mặt Trăng', 'Sao Hỏa', 'Sao Kim', 'Sao Thủy', 'Sao Mộc', 'Sao Thổ', 'Thiên Vương', 'Hải Vương', 'Mặt Trời'];
+const PART_NAMES = ['Chân đáp lò xo', 'Dù hãm', 'Khiên nhiệt', 'Tấm che nắng', 'Cánh pin', 'Ăng-ten chảo', 'Đèn pha', 'Chăn cách nhiệt', 'Kính lọc sáng'];
+const PAINT_NAMES = { 'paint-classic': 'Trắng xanh', 'paint-sunset': 'Cam hoàng hôn', 'paint-night': 'Đêm sao', 'paint-snow': 'Tuyết xanh' };
+const DECAL_NAMES = { 'decal-star': 'Ngôi sao', 'decal-earth': 'Trái Đất', 'decal-boot': 'Dấu giày', 'decal-rings': 'Vành đai', 'decal-tet': 'Hoa mai' };
+
+const NOTES = {
+    a: {
+        good: 'Gợi rõ tàu tái sử dụng: thân trụ, cánh lái, đáp đứng. Đẹp nhất ở sân khấu lớn.',
+        bad: 'Thon nên ô kính nhỏ: ở 56 px khó thấy Chíp.',
+    },
+    b: {
+        good: 'Chíp to, rõ ở mọi cỡ, kể cả 56 px. Mập mạp, đúng chất hoạt hình, đọc ngay là "tên lửa".',
+        bad: 'Ít "tái sử dụng" hơn A; vây làm chân nên chân đáp lò xo là món phụ.',
+    },
+    c: {
+        good: 'Lạ mắt, có cánh nên bóng dáng to ở thẻ nhỏ.',
+        bad: 'Buồng lái hẹp nên Chíp nhỏ; dáng tàu con thoi ít gợi "tái sử dụng hạ cánh đứng".',
+    },
+};
+
+module.exports = async function board(K, OUT) {
+    const { chromium } = require('playwright');
+    const { SHIPS, CARS, PLOWS, PARTS, PAINTS, DECAL_IDS, ship, vehicle, oldShip, doc, BOX } = K;
+    const uri = (s) => `data:image/svg+xml;base64,${Buffer.from(s).toString('base64')}`;
+    const img = (inner, w, { box = BOX, h } = {}) => {
+        const [, , bw, bh] = box.split(' ').map(Number);
+        return `<img src="${uri(doc(inner, { box }))}" width="${w}" height="${h ?? Math.round((w * bh) / bw)}" alt="">`;
+    };
+    const CAR_BOX = '0 56 200 164';
+
+    const css = (bg, ink, card) => `*{box-sizing:border-box;margin:0}html,body{overflow:hidden}body{background:${bg};color:${ink};font-family:system-ui,"Segoe UI",sans-serif;width:1440px;padding:36px 40px}
+h1{font-size:30px}h2{font-size:21px;margin:34px 0 12px}p.l{opacity:.78;font-size:15px;margin-top:6px;max-width:1100px;line-height:1.45}
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{background:${card};border-radius:18px;padding:16px}
+.card h3{font-size:18px;margin-bottom:4px}.card p{font-size:13.5px;line-height:1.45;opacity:.85}.poses{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:6px 0}
+.poses figure{display:flex;flex-direction:column;align-items:center;font-size:12px;opacity:.95}.ok{color:#16A34A;font-weight:600}.no{color:#E11D48;font-weight:600}
+.row{display:flex;gap:6px;align-items:flex-end;background:${card};border-radius:16px;padding:10px 12px;margin-bottom:10px;overflow:hidden}
+.row .k{width:28px;font-weight:700;font-size:15px;align-self:center;flex:none}.row figure{display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.2;text-align:center;width:86px;flex:none}
+.row figure b{font-size:11px}.cut{width:2px;align-self:stretch;background:${ink};opacity:.15;margin:0 4px}
+.veh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.veh .card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.mini{display:flex;gap:4px;justify-content:center}
+.sizes{display:flex;gap:18px;flex-wrap:wrap}.tile{display:flex;gap:10px;align-items:center;border-radius:14px;padding:10px 14px;background:${card}}
+.tile .t{font-size:13px;line-height:1.35}.tile .t b{display:block;font-size:14px}`;
+
+    const dirCard = (k) => {
+        const s = SHIPS[k];
+        return `<div class="card"><h3>${s.name}</h3><p>${s.short}</p>
+<div class="poses"><figure>${img(ship(k, { parts: [] }), 196)}Sẵn sàng</figure><figure>${img(ship(k, { pose: 'fly', parts: ["part-legs"] }), 106)}Đang bay</figure><figure>${img(ship(k, { pose: "land" }), 106)}Đã đáp</figure></div>
+<p><span class="ok">Được:</span> ${NOTES[k].good}<br><span class="no">Chưa:</span> ${NOTES[k].bad}</p></div>`;
+    };
+
+    const buildRow = (k) => {
+        const frames = [1, 2, 3, 4].map((st) => `<figure>${img(ship(k, { stage: st, pose: st < 4 ? 'build' : 'idle' }), 82)}<b>${st * 25}%</b>${['Khung', 'Vỏ thân', 'Động cơ', 'Mũi · cất cánh'][st - 1]}</figure>`);
+        const adds = PARTS.map((id, i) => `<figure>${img(ship(k, { parts: PARTS.slice(0, i + 1) }), 82)}<b>+ ${PART_NAMES[i]}</b>${i + 2}. ${STAGES[i]}</figure>`);
+        return `<div class="row"><div class="k">${k.toUpperCase()}</div>${frames.join('')}<div class="cut"></div>${adds.join('')}</div>`;
+    };
+
+    const paintRow = (k) => {
+        const paints = Object.keys(PAINTS).map((pid, i) => `<figure>${img(ship(k, { paint: pid, decal: DECAL_IDS[i] }), 112)}<b>${PAINT_NAMES[pid]}</b>${DECAL_NAMES[DECAL_IDS[i]]}</figure>`);
+        const extra = `<figure>${img(ship(k, { paint: 'paint-sunset', decal: 'decal-tet', parts: PARTS }), 112)}<b>Cam + đủ món</b>Hoa mai</figure><figure>${img(ship(k, { paint: 'paint-night', decal: 'decal-rings', parts: PARTS }), 112)}<b>Đêm sao + đủ món</b>Vành đai</figure>`;
+        return `<div class="row"><div class="k">${k.toUpperCase()}</div>${paints.join('')}<div class="cut"></div>${extra}</div>`;
+    };
+
+    const sizeTiles = (bg, ink) =>
+        Object.keys(SHIPS)
+            .map(
+                (k) => `<div class="tile" style="background:${bg};color:${ink}">${img(ship(k, { parts: ['part-legs', 'part-chute'] }), 47, { box: '20 0 160 216', h: 64 })}${img(ship(k, { parts: ['part-legs', 'part-chute'] }), 71, { box: '20 0 160 216', h: 96 })}<div class="t"><b>Hướng ${k.toUpperCase()}</b>Hành trình · chặng 3<br>Sao Hỏa · 42%</div></div>`,
+            )
+            .join('');
+
+    const vehCard = (def, k, kind) => {
+        const big = img(vehicle(def), 290, { box: CAR_BOX });
+        const minis = ['paint-sunset', 'paint-night', 'paint-snow'].map((pid, i) => img(vehicle(def, { paint: pid, decal: DECAL_IDS[i + 1] }), 96, { box: CAR_BOX })).join('');
+        return `<div class="card"><h3>${def.name}</h3>${big}<div class="mini">${minis}</div><p>${def.short}</p><p style="margin-top:4px;opacity:.6;font-size:12px">${kind} · hướng ${k.toUpperCase()}</p></div>`;
+    };
+
+    const page = (dark) => {
+        const bg = dark ? '#0B1026' : '#FFFFFF';
+        const ink = dark ? '#F8FAFC' : '#0F172A';
+        const card = dark ? '#151B3A' : '#F1F5F9';
+        return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${css(bg, ink, card)}</style></head><body>
+<h1>9KShip · 3 hướng thiết kế, 9KCar và ChipFox · bản phác 1</h1>
+<p class="l">Vẽ bằng mã (tools/brand/9kship/make.cjs), cùng nét với Chíp: viền đậm, mảng phẳng, một vệt sáng và một vệt bóng, bảng màu chip-fox. Khung 200 × 240 của Garage, mặt đất y 206. Chíp trong ô kính, huy hiệu 9K và nhãn dán là file có sẵn. Không có đĩa bay, không người ngoài hành tinh. Nền ${dark ? 'tối' : 'sáng'}.</p>
+<h2>1 · Ba hướng 9KShip: sẵn sàng, đang bay, đã đáp</h2><div class="dirs">${['a', 'b', 'c'].map(dirCard).join('')}</div>
+<h2>2 · Ráp theo Hành trình: chặng 1 (25 → 100%), rồi mỗi chặng thêm một món (cỡ 82 px)</h2>
+<p class="l" style="margin:-4px 0 10px">Khi chưa xong, tàu đứng trong xưởng: giàn cẩu, khung sườn, nét xanh "bản vẽ" cho phần còn thiếu, Chíp đội mũ thợ đứng chờ. Chíp chỉ vào buồng lái khi tàu xong.</p>
+${['a', 'b', 'c'].map(buildRow).join('')}
+<h2>3 · 4 màu sơn × 5 nhãn dán</h2>${['a', 'b', 'c'].map(paintRow).join('')}
+<h2>4 · Cỡ nhỏ: thẻ Hành trình 64 px và 96 px</h2>
+<div class="sizes">${sizeTiles(dark ? '#111827' : '#FFFFFF', ink)}</div><div class="sizes" style="margin-top:10px">${sizeTiles(dark ? '#FFFFFF' : '#0B1026', dark ? '#0F172A' : '#F8FAFC')}</div>
+<h2>5 · 9KCar (xe thám hiểm 6 bánh) và ChipFox (xe ủi tuyết): mỗi xe 2 hướng</h2>
+<div class="veh">${vehCard(CARS.a, 'a', '9KCar')}${vehCard(CARS.b, 'b', '9KCar')}${vehCard(PLOWS.a, 'a', 'ChipFox')}${vehCard(PLOWS.b, 'b', 'ChipFox')}</div>
+</body></html>`;
+    };
+
+    const before = () => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${css('#FFFFFF', '#0F172A', '#F1F5F9')}
+.ba{display:grid;grid-template-columns:1fr 3fr;gap:20px}.ba .card{display:flex;flex-direction:column;align-items:center}.ba .three{display:flex;justify-content:space-around;width:100%}.ba figure{display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:600}</style></head><body>
+<h1>Trước / sau · 9KShip trong Garage của Chíp</h1>
+<p class="l">Cùng 9 món đã lắp (chặng 2 → 10), sơn Trắng xanh, nhãn Ngôi sao. Trái: khung chờ nét đứt hiện tại (PR #192). Phải: ba hướng mới.</p>
+<div class="ba" style="margin-top:20px"><div class="card"><h3>Trước</h3>${img(oldShip(), 300)}<p>Khung chờ + bộ phận vẽ sơ</p></div>
+<div class="card"><h3>Sau</h3><div class="three">${['a', 'b', 'c'].map((k) => `<figure>${img(ship(k, { parts: PARTS }), 300)}${SHIPS[k].name}</figure>`).join('')}</div></div></div>
+<div class="ba" style="margin-top:20px"><div class="card"><h3>Trước · cỡ 96 px</h3>${img(oldShip(), 80)}</div><div class="card"><h3>Sau · cỡ 96 px</h3><div class="three">${['a', 'b', 'c'].map((k) => img(ship(k, { parts: PARTS }), 80)).join('')}</div></div></div>
+</body></html>`;
+
+    const browser = await chromium.launch();
+    const p = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    for (const [name, html] of [
+        ['board-sang.png', page(false)],
+        ['board-toi.png', page(true)],
+        ['before-after.png', before()],
+    ]) {
+        await p.setViewportSize({ width: 1440, height: 400 });
+        await p.setContent(html);
+        await p.screenshot({ path: path.join(OUT, name), fullPage: true });
+        console.log('wrote', name);
+    }
+    await browser.close();
+};
