@@ -139,6 +139,9 @@ export const LORE_REMOVED_IDS: ReadonlySet<string> = new Set([
     'haunted-panic',
     'astro-digger',
     'astro-racing',
+    // Owner 19/12/2026: demons are a supernatural theme too (A8); migration 20270116110000.
+    'ninja-hero-cats', // cats fighting through a realm "infested with demons"
+    'jump-into-the-hell-inferno-leap', // a skeleton in hell, dodging demons
 ]);
 
 export function isRemovedGame(game: Pick<PlayComboGame, 'id' | 'category'>): boolean {

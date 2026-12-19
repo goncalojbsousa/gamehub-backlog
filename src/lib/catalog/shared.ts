@@ -4,6 +4,14 @@ export const STUDIO_SLUG_RE = /^st-[a-z0-9]{8}$/;
 export const TRIAL_DAYS = 14;
 export const TRIAL_EXTEND_DAYS = 30;
 
+/** Candidate ids behind a `/play/…` segment: itself, then the id after the last hyphen. */
+export function idsFromPlayParam(param: string): string[] {
+    const at = param.lastIndexOf('-');
+    if (at <= 0 || at === param.length - 1) return [param];
+    const tail = param.slice(at + 1);
+    return tail.length >= 4 ? [param, tail] : [param];
+}
+
 export function isStudioSlug(id: string): boolean {
     return STUDIO_SLUG_RE.test(id);
 }
