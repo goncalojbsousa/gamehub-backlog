@@ -106,7 +106,7 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
 
     const stage = (
         <section className={`${card} p-0 xl:flex xl:items-start`}>
-            <div className="relative mx-auto aspect-square w-full max-w-[min(100%,calc(100dvh-13rem))] flex-none overflow-hidden rounded-2xl bg-slate-950 xl:mx-0 xl:w-[min(100%,calc(100dvh-13rem))]">
+            <div className="relative mx-auto aspect-square w-full max-w-[min(100%,calc(100dvh-13rem))] flex-none overflow-hidden rounded-2xl bg-slate-950 xl:mx-0 xl:w-[min(100%,calc(100dvh-13rem),calc(100%-22rem))]">
                 {at ? (
                     show3d ? (
                         <>
@@ -149,10 +149,17 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                 ) : null}
             </div>
             <div className="min-w-0 space-y-3 p-3 sm:p-4 xl:flex-1">
-                <p className="text-sm text-color_text_sec">{mode === 'true' ? t('j2.mode.trueNote') : t('j2.mode.easyNote')} {t('j2.sizeNote')}</p>
+                <div className="@container overflow-hidden rounded-2xl border border-border_detail">
+                    <ControlRow label={t('j2.mode.label')}>
+                        <ModeSwitch mode={mode} onChange={setMode} />
+                    </ControlRow>
+                    {at ? <AxesReadout at={at} axes={axes} onAxes={setAxes} selected={selected} onSelect={setPicked} names={names} /> : null}
+                </div>
+                <p className="text-xs leading-relaxed text-color_text_sec">
+                    {mode === 'true' ? t('j2.mode.trueNote') : t('j2.mode.easyNote')} {t('j2.sizeNote')} {mode === 'true' ? t('j2.axes.trueNote') : t('j2.axes.easyNote')}
+                    {!show3d ? ` ${t('j2.axes.pickHint')}` : ''}
+                </p>
                 {failed3d ? <p className="text-sm text-color_text_sec">{t('j2.failed3d')}</p> : !can3d && now ? <p className="text-xs text-color_text_sec">{t('j2.no3d')}</p> : null}
-                <ModeSwitch mode={mode} onChange={setMode} />
-                {at ? <AxesReadout at={at} axes={axes} onAxes={setAxes} selected={selected} onSelect={setPicked} names={names} mode={mode} picking={!show3d} /> : null}
                 <TimeControls offset={offset} setOffset={setOffset} playing={playing} setPlaying={setPlaying} dateText={dateText} />
                 <ImageCredit />
             </div>
@@ -219,7 +226,24 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
     );
 }
 
-/** "Trục XYZ" on/off, the chosen body's X, Y, Z in AU, and what the distance mode does to the axes. */
+/** One labelled line of the control panel: the label on the left, its control on the right. */
+function ControlRow({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
+    const text = label.replace(/[:：]\s*$/, '');
+    return (
+        <div className="flex min-h-14 flex-col items-stretch gap-2 border-b border-border_detail px-3 py-2.5 last:border-b-0 @min-[18rem]:flex-row @min-[18rem]:items-center @min-[18rem]:justify-between @min-[18rem]:gap-3 @min-[18rem]:py-1.5 sm:px-4">
+            {htmlFor ? (
+                <label htmlFor={htmlFor} className="min-w-0 text-sm font-medium leading-snug text-color_text">
+                    {text}
+                </label>
+            ) : (
+                <span className="min-w-0 text-sm font-medium leading-snug text-color_text">{text}</span>
+            )}
+            <div className="shrink-0">{children}</div>
+        </div>
+    );
+}
+
+/** "Trục XYZ" on/off, the body to read, and its X, Y, Z in AU. */
 function AxesReadout({
     at,
     axes,
@@ -227,8 +251,6 @@ function AxesReadout({
     selected,
     onSelect,
     names,
-    mode,
-    picking,
 }: {
     at: Date;
     axes: boolean;
@@ -236,54 +258,79 @@ function AxesReadout({
     selected: BodyId;
     onSelect: (id: BodyId) => void;
     names: Record<BodyId, string>;
-    mode: DistanceMode;
-    /** The 2D map is shown: a tap on a planet chooses it. */
-    picking: boolean;
 }) {
     const { t, locale } = useLanguage();
     const nf = useMemo(() => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, signDisplay: 'negative' }), [locale]);
     const p = bodyPosition(selected, at);
+    const cells: [string, number][] = [
+        ['X', p.x],
+        ['Y', p.y],
+        ['Z', p.z],
+        [t('j2.table.dist'), distance(p)],
+    ];
     return (
-        <div className="space-y-2 rounded-2xl border border-border_detail p-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+        <>
+            <ControlRow label={t('j2.axes.toggle')}>
                 <button
                     type="button"
                     role="switch"
                     aria-checked={axes}
+                    aria-label={t('j2.axes.toggle')}
                     onClick={() => onAxes(!axes)}
-                    className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold ${axes ? 'bg-blue-600 text-white' : 'border border-border_detail text-color_text hover:bg-color_hover'}`}
+                    className="-ml-2 inline-flex h-11 w-16 items-center justify-center self-start rounded-full @min-[18rem]:-mr-1 @min-[18rem]:ml-0 @min-[18rem]:self-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
                 >
-                    <span aria-hidden>📐</span> {t('j2.axes.toggle')}
+                    <span className={`relative inline-block h-7 w-12 rounded-full transition-colors ${axes ? 'bg-blue-600' : 'bg-stone-300 dark:bg-white/20'}`}>
+                        <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-[left] motion-reduce:transition-none ${axes ? 'left-[1.375rem]' : 'left-0.5'}`} />
+                    </span>
                 </button>
-                <label className="flex min-h-11 items-center gap-2 text-sm text-color_text">
-                    <span className="text-color_text_sec">{t('j2.axes.body')}</span>
-                    <select value={selected} onChange={(e) => onSelect(e.target.value as BodyId)} className="h-11 rounded-lg border border-border_detail bg-color_sec px-2 text-base text-color_text">
+            </ControlRow>
+            <ControlRow label={t('j2.axes.body')} htmlFor="j2-body">
+                <div className="relative min-w-0">
+                    <select
+                        id="j2-body"
+                        value={selected}
+                        onChange={(e) => onSelect(e.target.value as BodyId)}
+                        className="h-11 w-full appearance-none rounded-xl @min-[18rem]:w-44 @min-[24rem]:w-48 border border-border_detail bg-color_sec pl-3 pr-9 text-base font-medium text-color_text sm:w-48"
+                    >
                         {BY_DISTANCE.map((id) => (
                             <option key={id} value={id}>
                                 {names[id]}
                             </option>
                         ))}
                     </select>
-                </label>
+                    <svg aria-hidden viewBox="0 0 20 20" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-color_text_sec">
+                        <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </div>
+            </ControlRow>
+            <div className="px-3 py-3 sm:px-4" aria-live="polite">
+                {selected === 'sun' ? (
+                    <p className="text-sm text-color_text">{t('j2.axes.origin')}</p>
+                ) : (
+                    <>
+                        <p className="sr-only">{t('j2.axes.picked', { name: names[selected], x: nf.format(p.x), y: nf.format(p.y), z: nf.format(p.z), d: nf.format(distance(p)) })}</p>
+                        <dl aria-hidden className="grid grid-cols-2 gap-1.5 @min-[26rem]:grid-cols-4">
+                            {cells.map(([k, v], i) => (
+                                <div key={k} className={`min-w-0 rounded-xl px-2 py-1.5 ${i === 3 ? 'bg-blue-600/10' : 'bg-black/[.04] dark:bg-white/[.06]'}`}>
+                                    <dt className="truncate text-[11px] font-medium text-color_text_sec">{k}</dt>
+                                    <dd className="truncate text-sm font-semibold tabular-nums text-color_text">
+                                        {nf.format(v)} <span className="text-[11px] font-normal text-color_text_sec">AU</span>
+                                    </dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </>
+                )}
             </div>
-            <p className="text-sm text-color_text" aria-live="polite">
-                {selected === 'sun'
-                    ? t('j2.axes.origin')
-                    : t('j2.axes.picked', { name: names[selected], x: nf.format(p.x), y: nf.format(p.y), z: nf.format(p.z), d: nf.format(distance(p)) })}
-            </p>
-            <p className="text-xs text-color_text_sec">
-                {mode === 'true' ? t('j2.axes.trueNote') : t('j2.axes.easyNote')}
-                {picking ? ` ${t('j2.axes.pickHint')}` : ''}
-            </p>
-        </div>
+        </>
     );
 }
 
+/** "Thật" / "Dễ nhìn" as one segmented control. */
 function ModeSwitch({ mode, onChange }: { mode: DistanceMode; onChange: (m: DistanceMode) => void }) {
     const { t } = useLanguage();
     return (
-        <div role="radiogroup" aria-label={t('j2.mode.label')} className="flex flex-wrap items-center gap-2">
-            <span className="text-sm font-medium text-color_text">{t('j2.mode.label')}</span>
+        <div role="radiogroup" aria-label={t('j2.mode.label')} className="grid grid-cols-2 rounded-full bg-black/[.06] p-1 @min-[18rem]:inline-grid dark:bg-white/10">
             {(['true', 'easy'] as const).map((m) => (
                 <button
                     key={m}
@@ -291,7 +338,7 @@ function ModeSwitch({ mode, onChange }: { mode: DistanceMode; onChange: (m: Dist
                     role="radio"
                     aria-checked={mode === m}
                     onClick={() => onChange(m)}
-                    className={`min-h-11 rounded-full px-4 text-sm font-semibold ${mode === m ? 'bg-blue-600 text-white' : 'border border-border_detail text-color_text hover:bg-color_hover'}`}
+                    className={`h-11 min-w-[5rem] whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors ${mode === m ? 'bg-blue-600 text-white shadow-sm' : 'text-color_text_sec hover:text-color_text'}`}
                 >
                     {m === 'true' ? t('j2.mode.true') : t('j2.mode.easy')}
                 </button>
@@ -315,10 +362,10 @@ function TimeControls({
 }) {
     const { t } = useLanguage();
     const days = Math.round(offset);
-    const btn = 'min-h-11 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover';
+    const btn = 'flex min-h-11 items-center justify-center rounded-xl border border-border_detail px-2 text-center text-sm leading-tight font-medium text-color_text hover:bg-color_hover disabled:opacity-40 disabled:hover:bg-transparent';
     const clamp = (v: number) => Math.max(-RANGE_DAYS, Math.min(RANGE_DAYS, v));
     return (
-        <div>
+        <div className="@container rounded-2xl border border-border_detail p-3 sm:p-4">
             <label htmlFor="j2-time" className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <span className="font-medium text-color_text">{t('j2.time.label')}</span>
                 <span className="tabular-nums text-color_text_sec">
@@ -339,11 +386,16 @@ function TimeControls({
                 }}
                 className="mt-2 h-11 w-full accent-blue-600"
             />
-            <div className="mt-1 flex flex-wrap gap-2">
+            <div className="mt-1 grid grid-cols-2 gap-2 @min-[26rem]:grid-cols-4">
                 <button type="button" className={btn} onClick={() => setOffset((o) => clamp(o - 30))}>
                     {t('j2.time.back')}
                 </button>
-                <button type="button" className={`${btn} font-semibold`} onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>
+                <button
+                    type="button"
+                    className="flex min-h-11 items-center justify-center rounded-xl bg-blue-600 px-2 text-sm font-semibold text-white hover:bg-blue-700"
+                    onClick={() => setPlaying((p) => !p)}
+                    aria-pressed={playing}
+                >
                     {playing ? `❚❚ ${t('j2.time.pause')}` : `▶ ${t('j2.time.play')}`}
                 </button>
                 <button type="button" className={btn} onClick={() => setOffset((o) => clamp(o + 30))}>
