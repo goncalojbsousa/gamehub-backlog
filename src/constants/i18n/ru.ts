@@ -5808,6 +5808,12 @@ const ru: Catalogue = {
         "Большой Chip",
     "chip.growth.navigator":
         "Chip-штурман",
+    "snowShow.cta":
+        "Сыграй в эту игру!",
+    "snowShow.skip":
+        "Пропустить",
+    "snowShow.label":
+        "Chip чистит снег и советует игры",
     "search.finderLine":
         "Помощник подобрал для тебя несколько игр ниже.",
 };

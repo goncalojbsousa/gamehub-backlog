@@ -5810,6 +5810,12 @@ const vi = {
         "Chip lớn",
     "chip.growth.navigator":
         "Chip hoa tiêu",
+    "snowShow.cta":
+        "Chơi game này nha!",
+    "snowShow.skip":
+        "Bỏ qua",
+    "snowShow.label":
+        "Chip ủi tuyết và gợi ý game",
     "search.finderLine":
         "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
 };

@@ -5808,6 +5808,12 @@ const hi: Catalogue = {
         "बड़ा Chip",
     "chip.growth.navigator":
         "नाविक Chip",
+    "snowShow.cta":
+        "यह गेम खेलो!",
+    "snowShow.skip":
+        "छोड़ें",
+    "snowShow.label":
+        "Chip बर्फ़ हटाकर गेम सुझाता है",
     "search.finderLine":
         "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
 };

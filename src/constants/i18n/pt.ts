@@ -5808,6 +5808,12 @@ const pt: Catalogue = {
         "Chip grande",
     "chip.growth.navigator":
         "Chip navegador",
+    "snowShow.cta":
+        "Jogue este jogo!",
+    "snowShow.skip":
+        "Pular",
+    "snowShow.label":
+        "Chip tira a neve e sugere jogos",
     "search.finderLine":
         "O assistente escolheu alguns jogos para você abaixo.",
 };
