@@ -81,9 +81,9 @@ Nếu dùng Blender cho cảnh vũ trụ và Trái Đất 3D có sẵn trong rep
 | Tài sản | Ghi chú |
 | --- | --- |
 | Chíp: miệng 4 hình nói (A, O, E, đóng), mắt nhắm chớp, tay theo khớp, quay ngang 3/4 | Từ hình gốc PR #187, giữ đủ nét nhận diện |
-| Chíp ngồi trong ghế lái 9KShip (thấy cả người qua cửa sổ), ngồi lái 9KCar, xe ủi tuyết | Theo bản chuẩn phương tiện của các phiên khác |
-| 9KShip bản chuẩn: 4 giai đoạn đóng (khung, thân dưới, mũi, hoàn thiện), co và duỗi chân đáp, lửa động | Bản nháp ở `docs/brand/chipfox-brand/9kship*.svg` |
-| 9KCar (xe tự hành 6 bánh), xe ủi tuyết | Bản 90 giây cảnh 11; xe ủi tuyết lấy từ phiên game Xe ủi tuyết |
+| Chíp ngồi trong ghế lái 9KShip (thấy cả người qua cửa sổ), ngồi lái 9KCar, 9KPlow | Theo bản chuẩn phương tiện của các phiên khác |
+| 9KShip bản chuẩn (hướng B "Tên lửa Chíp" đã duyệt, PR #195): 4 giai đoạn đóng (khung, thân dưới, mũi, hoàn thiện), co và duỗi chân đáp, lửa động | Bản nháp ở `docs/brand/chipfox-brand/9kship*.svg` |
+| 9KCar (xe tự hành 6 bánh), 9KPlow (xe ủi tuyết) | Bản 90 giây cảnh 11; lấy bản chuẩn từ phiên phương tiện (PR #195) |
 | Người hoạt hình: bà, bố, mẹ, hai con; bốn bạn nhỏ | Phẳng, đơn giản, đa dạng màu da và tóc; không giống người thật nào |
 | Bối cảnh: đồi cỏ buổi sáng, vườn nhà, phòng khách 8 giờ tối, bãi cỏ/sân chơi không biển hiệu, mặt Trăng, vũ trụ | Không địa danh thật, không chữ trên biển |
 | Khung điện thoại để lồng quay màn hình thật | Dùng lại `tools/film/page/lib.js` (`bigPhone`) |

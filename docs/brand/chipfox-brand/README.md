@@ -112,7 +112,7 @@ Dùng nguyên bộ có sẵn ở [`docs/brand/chip-fox/`](../chip-fox/) (PR #187
 
 `9kship-dang-dong.svg`, `9kship.svg`, `9kship-bay.svg`. Tàu vũ trụ dáng tên lửa **tái sử dụng**, thiết kế riêng của Game9K: thân kem tròn trịa, mũi cam, dải xanh Chíp có chữ "9K" (Be Vietnam Pro Black, OFL), cửa sổ tròn để Chíp nhìn ra, ba vây cam, ba chân đáp để hạ cánh thẳng đứng và bay lại, ngôi sao vàng trên mũi. Không lấy hình hay chi tiết từ tàu vũ trụ có thật của hãng nào (không thân thép trơn, không cánh lật, không tên lửa đẩy phụ).
 
-Bản chuẩn của 9KShip, 9KCar (xe tự hành 6 bánh) và xe ủi tuyết do các phiên làm khung Chíp trong game và game Xe ủi tuyết chốt; tài liệu này chỉ dùng tạm.
+Bản chuẩn của 9KShip, 9KCar (xe tự hành 6 bánh) và 9KPlow (xe ủi tuyết) do các phiên làm khung Chíp trong game và game Xe ủi tuyết chốt; tài liệu này chỉ dùng tạm.
 
 ## 6. Quy tắc dùng
 
@@ -141,7 +141,7 @@ Bản chuẩn của 9KShip, 9KCar (xe tự hành 6 bánh) và xe ủi tuyết do
 | Trẻ em 8–10 tuổi | khoảng 0,72 |
 | Chíp đứng | khoảng 0,5 (ngang hông trẻ em) |
 | 9KShip đứng trên chân đáp | ít nhất 1,1; Chíp ngồi vừa cửa sổ tròn |
-| 9KCar, xe ủi tuyết | Chíp ngồi ghế lái, đầu cao hơn thành xe |
+| 9KCar, 9KPlow (xe ủi tuyết) | Chíp ngồi ghế lái, đầu cao hơn thành xe |
 
 ## 7. Giọng nói của Chíp
 
@@ -211,5 +211,6 @@ Khuyến nghị kèm theo:
 ## 10. Việc còn mở
 
 - Favicon: giữ huy hiệu 9K cho cả trang (khuyến nghị); dùng mặt Chíp cho trang `/chip` hay không, chưa hỏi.
-- Hình chuẩn 9KShip, 9KCar, xe ủi tuyết: phiên phương tiện (`claude/9kship-art`) vẽ; khi chủ dự án chọn xong thì chạy lại `make.cjs` và `film.cjs`.
+- Hình chuẩn phương tiện: chủ dự án đã duyệt 9KShip hướng B "Tên lửa Chíp" (thêm đường hàn và 2 cánh nhỏ phía trước từ hướng A); phiên phương tiện (PR #195) làm bản chính thức. Khi #195 merge, đổi `ship()` trong `tools/brand/chipfox-brand/lib.cjs` sang `filmShip` của `tools/brand/9kship/ships.cjs` rồi chạy lại `make.cjs` và `film.cjs`.
+- Tên: xe ủi tuyết là **9KPlow**; **ChipFox** chỉ là thương hiệu linh vật, không dùng làm tên phương tiện.
 - Khi đưa logo lên trang: tên file trong `public/` phải tiếng Anh, chữ thường, nối gạch ngang (vd. `public/brand/chipfox/logo-mark.svg`).

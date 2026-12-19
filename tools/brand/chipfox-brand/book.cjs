@@ -100,7 +100,7 @@ ul{margin:0;padding-left:20px}.two{display:grid;grid-template-columns:1fr 1fr;ga
 <section><h2>5. Biểu cảm và tư thế <small>bộ có sẵn ở docs/brand/chip-fox</small></h2><div class="poses">${poses}</div></section>
 
 <section><h2>6. Tỉ lệ khi đứng cạnh người chơi và phương tiện</h2><div class="card"><img src="ti-le.svg" alt="Tỉ lệ" style="width:900px"></div>
-<ul style="margin-top:16px"><li>Chíp cao khoảng <b>một nửa</b> người lớn, ngang hông trẻ em 8–10 tuổi.</li><li>9KShip cao ít nhất 1,1 lần người lớn khi đứng trên chân đáp; Chíp ngồi vừa cửa sổ tròn.</li><li>9KCar (xe 6 bánh) và xe ủi tuyết: Chíp ngồi ghế lái, đầu cao hơn thành xe.</li></ul></section>
+<ul style="margin-top:16px"><li>Chíp cao khoảng <b>một nửa</b> người lớn, ngang hông trẻ em 8–10 tuổi.</li><li>9KShip cao ít nhất 1,1 lần người lớn khi đứng trên chân đáp; Chíp ngồi vừa cửa sổ tròn.</li><li>9KCar (xe 6 bánh) và 9KPlow (xe ủi tuyết): Chíp ngồi ghế lái, đầu cao hơn thành xe.</li></ul></section>
 
 <section><h2>7. Quy tắc dùng: nên và không nên</h2><div class="card"><img src="nen-va-khong-nen.svg" alt="Nên và không nên" style="width:100%"></div>
 <div class="two" style="margin-top:20px"><div><h3>Nên</h3><ul><li>Dùng file SVG gốc, giữ tỉ lệ.</li><li>Đặt trên nền đơn sắc hoặc ảnh mờ, đủ tương phản.</li><li>Cho Chíp làm việc tốt: chơi cùng nhau, rủ người thân, giúp bạn, nghỉ ngơi, tò mò khoa học.</li><li>Giữ khăn xanh có ghim sao vàng, mắt có ánh sao, hai chấm lông mày, một đuôi đầu trắng.</li></ul></div>
