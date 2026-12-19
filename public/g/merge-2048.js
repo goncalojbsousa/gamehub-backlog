@@ -71,6 +71,7 @@
     var round = Round({
         title: T('Ghép số 2048', '2048 Merge'),
         help: T('Vuốt hoặc dùng phím mũi tên để dồn ô. Hai ô giống nhau ghép thành một. Hết nước đi là hết lượt.', 'Swipe or use the arrow keys. Equal tiles merge. The round ends when no move is left.'),
+        chip: { hint: T('Mẹo: giữ ô lớn nhất ở một góc cho dễ ghép.', 'Tip: keep your biggest tile in one corner.') },
         start: function () { grid = new Array(16).fill(0); score = 0; draw([add(), add()]); $('board').focus({ preventScroll: true }); },
     });
 })();

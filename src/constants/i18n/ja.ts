@@ -3700,7 +3700,7 @@ const ja: Catalogue = {
     "story.lockedText":
         "この章は惑星がレベル{level}になるのを待っています。",
     "story.chipAlt":
-        "9Kステーションの案内ロボット、チップ",
+        "9Kステーションの案内役のキツネ、チップ",
     "story.tet.title":
         "{group}のテト目標",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const ja: Catalogue = {
     "seo.chip.title":
         "Chíp のスマホ：地球を探る7日間",
     "seo.chip.description":
-        "航海士ロボット Chíp から毎日1通のメッセージ。風や雨、季節の本当の話を読み、答えを選んで、短いゲームで遊ぼう。無料。",
+        "航海士のキツネ Chíp から毎日1通のメッセージ。風や雨、季節の本当の話を読み、答えを選んで、短いゲームで遊ぼう。無料。",
+    "seo.chipFamily.title":
+        "クン一家：チップの家族",
+    "seo.chipFamily.description":
+        "4世代10人のクン一家を紹介。祖父母は地球のお話、お父さんは 9KShip をつくり、お母さんは 9KCar を運転します。",
     "chip.open":
         "Chíp からのメッセージ",
     "chip.new":

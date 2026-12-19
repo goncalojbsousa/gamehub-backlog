@@ -3700,7 +3700,7 @@ const it: Catalogue = {
     "story.lockedText":
         "Questo capitolo aspetta che il pianeta arrivi al livello {level}.",
     "story.chipAlt":
-        "Chíp, il robot navigatore della Stazione 9K",
+        "Chíp, la volpe navigatrice della Stazione 9K",
     "story.tet.title":
         "Obiettivo del Tết di {group}",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const it: Catalogue = {
     "seo.chip.title":
         "Il telefono di Chíp: 7 giorni alla scoperta della Terra",
     "seo.chip.description":
-        "Un messaggio al giorno da Chíp, il robot navigatore: storie vere su vento, pioggia e stagioni, scegli una risposta e gioca a un breve gioco. Gratis.",
+        "Un messaggio al giorno da Chíp, la volpe navigatrice: storie vere su vento, pioggia e stagioni, scegli una risposta e gioca a un breve gioco. Gratis.",
+    "seo.chipFamily.title":
+        "La famiglia Cún: la famiglia di Chíp",
+    "seo.chipFamily.description":
+        "Conosci i dieci membri della famiglia Cún, quattro generazioni: i nonni raccontano la Terra, papà costruisce la 9KShip, mamma guida la 9KCar.",
     "chip.open":
         "Messaggi di Chíp",
     "chip.new":

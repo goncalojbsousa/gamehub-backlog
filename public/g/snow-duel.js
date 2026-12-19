@@ -450,7 +450,7 @@
         if (mode === 3) {
             heading = G.result === 'draw' ? T('Hoà! Cả hai lạnh cóng', 'Draw! Both frozen') : T('Người tuyết ', 'Snowman ') + G.players[G.result].name + T(' thắng!', ' wins!');
             text = T('Chơi 2 người không tính điểm kỷ lục.', 'Two-player games are not scored.');
-            round.end(undefined, { heading: heading, text: text });
+            round.end(undefined, { heading: heading, text: text, chip: false }); // 2 người: Chíp không chọn phe
         } else {
             if (G.result === 0) {
                 // Thắng: nền theo mức + 5 × độ ấm còn lại + 30 × số lượt ném dưới 15.
@@ -467,7 +467,7 @@
                 heading = T('Bạn bị lạnh cóng 🥶', 'You got frozen 🥶');
                 text = T('Điểm là độ lạnh bạn gây cho máy. Thử lại nhé!', 'Score is the chill you dealt. Try again!');
             }
-            round.end(score, { heading: heading, text: text });
+            round.end(score, { heading: heading, text: text, won: G.result === 0, chipKey: 'm' + mode });
         }
         firstMatch = false;
         dressCover(false);
@@ -1039,6 +1039,7 @@
     var round = Round({
         title: T('Đấu pháo tuyết', 'Snowball Duel'),
         help: T('Ném bóng tuyết qua đồi cho người tuyết bên kia lạnh cóng. Nhớ xem gió!', 'Throw snowballs over the hills until the other snowman freezes. Mind the wind!'),
+        chip: {}, // đã có hướng dẫn riêng từng bước: không thêm bong bóng gợi ý
         start: function () {
             newMatch(false);
             hideTip();

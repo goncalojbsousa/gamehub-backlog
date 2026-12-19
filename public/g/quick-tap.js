@@ -47,6 +47,7 @@
     var round = Round({
         title: T('Chạm nhanh', 'Quick Tap'),
         help: T('Chạm vào hình tròn xanh ✓ càng nhanh càng nhiều điểm. Đừng chạm ô đỏ ✕. Một lượt 45 giây.', 'Tap the green ✓ circles: faster is worth more. Leave the red ✕ squares alone. 45 seconds a round.'),
+        chip: {}, // hình hiện khắp bàn và trên đầu là đồng hồ: không có góc trống cho bong bóng
         start: function () {
             score = 0; hits = 0; dot = null; nextAt = 400;
             $('field').innerHTML = ''; $('score').textContent = '0'; $('hits').textContent = '0';
