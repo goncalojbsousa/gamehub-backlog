@@ -85,6 +85,26 @@ const es: ChipHomeCopy = {
     hideOnHome: "Ocultar a Chip en el inicio",
     promise: "Chip nunca pasa hambre, nunca enferma y nunca se va. Si faltas unos días, Chip solo ha dormido.",
     loading: "Chip se está despertando…",
+    gardenTitle: "Jardín compartido: {name}",
+    gardenHint: "Toda la familia cuida a un solo Chip. Chip crece con el Viaje del grupo.",
+    gardenNoneTitle: "Cuidar a Chip en familia",
+    gardenNone: "Únete a un grupo Familia para que todos en casa cuiden a Chip.",
+    gardenJoin: "Tus grupos",
+    diaryTitle: "El diario de Chip",
+    diaryEmpty: "Aún nada. Cuida un poco a Chip y el diario tendrá una historia.",
+    today: "Hoy",
+    yesterday: "Ayer",
+    you: "Tú",
+    diary: {
+        feed: "{who} dio de comer a Chip",
+        feedFood: "{who} dio {food} a Chip",
+        pet: "{who} acarició a Chip",
+        sleep: "{who} acostó a Chip",
+    },
+    itemsTitle: "Las cosas de Chip",
+    itemsHint: "Chip lleva puesto esto. Cámbialo en el Garaje.",
+    itemsCount: "{have}/{total} objetos conseguidos",
+    openGarage: "Abrir el Garaje",
 };
 
 export default es;

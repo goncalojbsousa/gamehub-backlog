@@ -179,3 +179,53 @@ test('every language has the whole page and the same placeholders', async () => 
         assert.equal(c.tricks.length, 9, lang);
     }
 });
+
+// ── Đợt 2: vườn chung, sổ tay, cầu g9kc_mood, huy hiệu Bạn thân ─────────────────────────────
+import { DIARY_MAX, diaryStart, shapeGarden } from '../../src/lib/chip/garden';
+import { MOOD_BRIDGE_KEY, moodBridgeValue } from '../../src/lib/chip/care';
+import { computeDataBadges } from '../../src/lib/player/badges';
+
+test('family diary: day only, one line per person/action/day, paused members left out, no ranking', () => {
+    const members = [
+        { playerId: 'me', nickname: 'Minh', sharePaused: false },
+        { playerId: 'dad', nickname: 'Bố', sharePaused: false },
+        { playerId: 'aunt', nickname: 'Cô Lan', sharePaused: true },
+    ];
+    const rows = [
+        { playerId: 'dad', day: '2027-01-10', props: { action: 'feed', food: 'chestnut' } },
+        { playerId: 'dad', day: '2027-01-10', props: { action: 'feed', food: 'apple' } },
+        { playerId: 'me', day: '2027-01-10', props: { action: 'pet' } },
+        { playerId: 'aunt', day: '2027-01-10', props: { action: 'pet' } },
+        { playerId: 'dad', day: '2027-01-09', props: { action: 'sleep' } },
+        { playerId: 'me', day: '2027-01-09', props: { action: 'hack' } },
+        { playerId: 'stranger', day: '2027-01-09', props: { action: 'pet' } },
+    ];
+    const g = shapeGarden({ id: 'g1', name: 'Nhà mình' }, members, rows, 'me');
+    assert.deepEqual(g.members, [{ nickname: 'Minh', me: true }, { nickname: 'Bố', me: false }]);
+    assert.deepEqual(g.diary, [
+        { day: '2027-01-10', who: 'Bố', me: false, action: 'feed', food: 'chestnut' },
+        { day: '2027-01-10', who: 'Minh', me: true, action: 'pet' },
+        { day: '2027-01-09', who: 'Bố', me: false, action: 'sleep' },
+    ]);
+    for (const l of g.diary) assert.deepEqual(Object.keys(l).filter((k) => /time|at|count|rank/i.test(k)), []);
+    const many = Array.from({ length: 100 }, (_, i) => ({ playerId: 'dad', day: `2027-01-${String((i % 28) + 1).padStart(2, '0')}`, props: { action: ['feed', 'pet', 'sleep'][i % 3] } }));
+    assert.ok(shapeGarden({ id: 'g', name: 'n' }, members, many, 'me').diary.length <= DIARY_MAX);
+    assert.equal(diaryStart('2027-01-10'), '2027-01-04');
+});
+
+test('mood bridge for chip-kit carries the label and the time, nothing else', () => {
+    assert.equal(MOOD_BRIDGE_KEY, 'g9kc_mood');
+    const v = JSON.parse(moodBridgeValue('sleepy', new Date(1000)));
+    assert.deepEqual(v, { m: 'sleepy', at: 1000 });
+});
+
+test('"Bạn thân của Chip" badge: 7 then 30 different days of care', () => {
+    const base = { gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0 };
+    assert.equal(computeDataBadges(base).find((b) => b.id === 'chipFriend'), undefined, 'not listed without the number');
+    const b6 = computeDataBadges({ ...base, chipCareDays: 6 }).find((b) => b.id === 'chipFriend')!;
+    assert.equal(b6.tier, 0);
+    assert.equal(b6.next, 7);
+    const b7 = computeDataBadges({ ...base, chipCareDays: 7 }).find((b) => b.id === 'chipFriend')!;
+    assert.equal(b7.tier, 1);
+    assert.equal(b7.nameKey, 'badge.chipFriend.name');
+});

@@ -350,3 +350,20 @@ test('the kit knows every own-game page renamed in doc 46', () => {
         assert.ok(readFileSync(`public/g/${to}.html`), to);
     }
 });
+
+// ─── Cầu g9kc_mood (Nuôi Chip, đợt 2) ───────────────────────────────────────
+test('a sleepy Chip (from Nhà của Chip, last 3 hours) adds one break line; anything else adds nothing', () => {
+    const at = (mood: string, agoMs: number) => new Map([['g9kc_mood', JSON.stringify({ m: mood, at: Date.now() - agoMs })]]);
+    const run = (store: Map<string, string>, lang?: string) => {
+        const p = page({ store, ...(lang ? { lang } : {}) });
+        p.run(`Round({ title: 't', help: 'h', chip: {}, start: function () {} })`);
+        p.flush();
+        return say(p, '{ score: 50 }');
+    };
+    assert.match(run(at('sleepy', 60_000)).text, /nghỉ chút nhé\?$/);
+    assert.match(run(at('asleep', 60_000), 'en').text, /short break\?$/);
+    assert.doesNotMatch(run(at('sleepy', 4 * 3600_000)).text, /nghỉ chút/, 'an old mood is ignored');
+    assert.doesNotMatch(run(at('happy', 60_000)).text, /nghỉ chút/);
+    assert.doesNotMatch(run(new Map([['g9kc_mood', 'not json']])).text, /nghỉ chút/);
+    assert.equal(run(at('sleepy', 60_000)).pose, 'cheer', 'the pose still follows the round');
+});
