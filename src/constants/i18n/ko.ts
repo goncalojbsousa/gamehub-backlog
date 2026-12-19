@@ -4742,9 +4742,9 @@ const ko: Catalogue = {
     "j3.err.retry":
         "다시 시도",
     "j3.home.title":
-        "칩과 함께 밤톨호를 타고",
+        "칩과 함께 9KShip을 타고",
     "j3.home.titleEarth":
-        "칩과 함께 밤톨호 만들기",
+        "칩과 함께 지구 만들기",
     "j3.home.line":
         "{n}/{total} 단계 · {stage}",
     "j3.home.fresh":
@@ -5758,6 +5758,16 @@ const ko: Catalogue = {
         "하늘 열기",
     "owngame.g9k-co-vua-thang-dau.title":
         "체스 래더",
+    "garage.homeCard":
+        "차고",
+    "garage.homeCardLabel":
+        "Chip의 차고 열기",
+    "chip.garage.title":
+        "Chip의 차고",
+    "chip.garage.desc":
+        "Chip의 모자, 고글, 목도리와 9KShip 부품. 게임을 하고 여정을 따라가면 받을 수 있고, 다음에 무엇을 받을지 늘 알 수 있어요.",
+    "chip.garage.cta":
+        "차고 열기",
 };
 
 export default ko;

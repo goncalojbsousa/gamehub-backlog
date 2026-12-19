@@ -4742,9 +4742,9 @@ const fr: Catalogue = {
     "j3.err.retry":
         "Réessayer",
     "j3.home.title":
-        "Toi et Chip à bord de la Châtaigne",
+        "Toi et Chip à bord du 9KShip",
     "j3.home.titleEarth":
-        "Construis le vaisseau Châtaigne avec Chip",
+        "Construis la Terre avec Chip",
     "j3.home.line":
         "Étape {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5758,6 +5758,16 @@ const fr: Catalogue = {
         "Ouvrir le ciel",
     "owngame.g9k-co-vua-thang-dau.title":
         "Échelle d'échecs",
+    "garage.homeCard":
+        "Garage",
+    "garage.homeCardLabel":
+        "Ouvrir le garage de Chip",
+    "chip.garage.title":
+        "Le garage de Chip",
+    "chip.garage.desc":
+        "Bonnets, lunettes et écharpes pour Chip, et pièces pour le 9KShip. On les gagne en jouant et en avançant dans le Voyage, et on sait toujours ce qui vient ensuite.",
+    "chip.garage.cta":
+        "Ouvrir le garage",
 };
 
 export default fr;

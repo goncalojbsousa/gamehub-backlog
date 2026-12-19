@@ -4742,9 +4742,9 @@ const ar: Catalogue = {
     "j3.err.retry":
         "أعد المحاولة",
     "j3.home.title":
-        "أنت وتشيب على متن مركبة الكستناء",
+        "أنت وتشيب على متن 9KShip",
     "j3.home.titleEarth":
-        "ابنِ مركبة الكستناء مع تشيب",
+        "ابنِ الأرض مع تشيب",
     "j3.home.line":
         "المرحلة {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5758,6 +5758,16 @@ const ar: Catalogue = {
         "افتح السماء",
     "owngame.g9k-co-vua-thang-dau.title":
         "سلّم الشطرنج",
+    "garage.homeCard":
+        "المرآب",
+    "garage.homeCardLabel":
+        "افتح مرآب Chip",
+    "chip.garage.title":
+        "مرآب Chip",
+    "chip.garage.desc":
+        "قبعات ونظارات وأوشحة لـ Chip، وقطع للمركبة 9KShip. تحصل عليها باللعب والتقدم في الرحلة، وتعرف دائمًا ما الذي سيأتي بعد ذلك.",
+    "chip.garage.cta":
+        "افتح المرآب",
 };
 
 export default ar;

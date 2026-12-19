@@ -69,47 +69,55 @@ function laterText(c: GarageCopy, item: ItemDef, f: ItemFacts): string | null {
     return fill(c.later, { cond: conditionText(c, { ...item, unlock: u.later }, f) });
 }
 
-/** Placeholder outline of a vehicle until PR #187's drawing lands: tinted by the paint, plainly dashed. */
-function PendingVehicle({ kind, paint }: { kind: 'ship9k' | 'car9k' | 'plow'; paint: [string, string] }) {
-    const dash = { fill: 'none', stroke: '#64748B', strokeWidth: 3, strokeDasharray: '7 7', strokeLinejoin: 'round' as const };
+/**
+ * The vehicles as PR #187 drew them (public/brand/chip-items/<id>.svg, copied from docs/brand/chip-fox),
+ * each in its own box. A paint other than the original recolours the trim (the orange band, and the
+ * ship's nose); the decal sits on the body. Positions are in the drawing's own units.
+ */
+const VEHICLE: Record<'ship9k' | 'car9k' | 'plow', { box: [number, number, number, number]; trim: string[]; decal: [number, number] }> = {
+    ship9k: {
+        box: [-12, -14, 224, 224],
+        trim: ['M60 138Q100 146 140 138L140 150Q100 158 60 150Z', 'M100 12C112 19 121 30 128 44C118 40 110 38 100 38C90 38 82 40 72 44C79 30 88 19 100 12Z'],
+        decal: [44, 165],
+    },
+    car9k: { box: [14, -4, 200, 156], trim: ['M28 98H203V107H28Z'], decal: [60, 84] },
+    plow: { box: [-10, -4, 232, 166], trim: ['M62 100H190V108H62Z'], decal: [90, 92] },
+};
+
+function Vehicle({ id, paint, parts, decal }: { id: keyof typeof VEHICLE; paint: string | null; parts: ItemDef[]; decal: string | null }) {
+    const v = VEHICLE[id];
+    const [x, y, w, h] = v.box;
+    const trim = paint && paint !== 'paint-classic' ? ITEM_BY_ID.get(paint)?.colors?.[1] : undefined;
     return (
-        <svg viewBox="0 0 200 240" className="absolute inset-0 h-full w-full" aria-hidden>
-            {kind === 'ship9k' ? (
-                <>
-                    <path d="M72 190V60Q72 30 100 18Q128 30 128 60V190Z" fill={paint[0]} opacity={0.75} />
-                    <path d="M72 150H128V164H72Z" fill={paint[1]} opacity={0.8} />
-                    <path d="M72 190V60Q72 30 100 18Q128 30 128 60V190Z" {...dash} />
-                </>
-            ) : kind === 'car9k' ? (
-                <>
-                    <rect x="34" y="132" width="132" height="46" rx="12" fill={paint[0]} opacity={0.75} />
-                    <rect x="34" y="166" width="132" height="8" fill={paint[1]} opacity={0.8} />
-                    <rect x="34" y="132" width="132" height="46" rx="12" {...dash} />
-                    {[54, 100, 146].map((x) => (
-                        <circle key={x} cx={x} cy={192} r={14} {...dash} />
+        <div className="relative mx-auto w-full max-w-[15rem]" style={{ aspectRatio: `${w} / ${h}` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${ART}/${id}.svg`} alt="" width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
+            {trim && (
+                <svg viewBox={`${x} ${y} ${w} ${h}`} className="absolute inset-0 h-full w-full" aria-hidden>
+                    {v.trim.map((d) => (
+                        <path key={d} d={d} fill={trim} />
                     ))}
-                </>
-            ) : (
-                <>
-                    <rect x="66" y="128" width="100" height="50" rx="10" fill={paint[0]} opacity={0.75} />
-                    <rect x="66" y="164" width="100" height="8" fill={paint[1]} opacity={0.8} />
-                    <rect x="66" y="128" width="100" height="50" rx="10" {...dash} />
-                    <path d="M66 142L26 130V196L66 182" {...dash} />
-                    {[92, 142].map((x) => (
-                        <circle key={x} cx={x} cy={194} r={14} {...dash} />
-                    ))}
-                </>
+                </svg>
             )}
-        </svg>
+            {id === 'ship9k' &&
+                parts.map((p) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={p.id} src={`${ART}/${p.id}.svg`} alt="" width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
+                ))}
+            {decal && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    src={`${ART}/${decal}-icon.svg`}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="absolute w-[12%] -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: `${((v.decal[0] - x) / w) * 100}%`, top: `${((v.decal[1] - y) / h) * 100}%` }}
+                />
+            )}
+        </div>
     );
 }
-
-/** Where a decal sits on each vehicle (percent of the 200 × 240 box). */
-const DECAL_AT: Record<string, { left: string; top: string }> = {
-    ship9k: { left: '50%', top: '40%' },
-    car9k: { left: '50%', top: '64%' },
-    plow: { left: '58%', top: '63%' },
-};
 
 export function GarageView() {
     const c = useGarageCopy();
@@ -175,7 +183,6 @@ export function GarageView() {
     const tried = trying ? ITEM_BY_ID.get(trying) : undefined;
     const view: Loadout = tried?.slot ? { ...loadout, [tried.slot]: tried.id } : loadout;
     const vehicle = (view.vehicle ?? 'ship9k') as 'ship9k' | 'car9k' | 'plow';
-    const paint = (ITEM_BY_ID.get(view.paint ?? '')?.colors ?? ['#F8FAFC', '#2563EB']) as [string, string];
     const parts = ITEMS.filter((i) => i.kind === 'shipPart' && (i.stage ?? 1) >= 2 && (owned.has(i.id) || i.id === trying));
     const hullBuilt = ITEMS.filter((i) => i.kind === 'shipPart' && i.stage === 1 && owned.has(i.id)).length;
     const shelf = ITEMS.filter((i) => i.kind === 'display' && (owned.has(i.id) || i.id === trying));
@@ -220,29 +227,11 @@ export function GarageView() {
                             <figcaption className="sr-only">{c.stage.chip}</figcaption>
                         </figure>
                         <figure className="relative m-0 p-2">
-                            <div className="relative mx-auto aspect-[200/240] w-full max-w-[13rem]">
-                                <PendingVehicle kind={vehicle} paint={paint} />
-                                {vehicle === 'ship9k' &&
-                                    parts.map((p) => (
-                                        // eslint-disable-next-line @next/next/no-img-element
-                                        <img key={p.id} src={`${ART}/${p.id}.svg`} alt="" width={200} height={240} decoding="async" className="absolute inset-0 h-full w-full" />
-                                    ))}
-                                {view.decal && (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
-                                        src={`${ART}/${view.decal}-icon.svg`}
-                                        alt=""
-                                        width={40}
-                                        height={40}
-                                        className="absolute w-[16%] -translate-x-1/2 -translate-y-1/2"
-                                        style={DECAL_AT[vehicle]}
-                                    />
-                                )}
+                            <div className="flex min-h-[10rem] items-center">
+                                <Vehicle id={vehicle} paint={view.paint} parts={parts} decal={view.decal} />
                             </div>
                             <figcaption className="text-center text-xs text-color_text_sec">
                                 <span className="font-semibold text-color_text">{c.items[vehicle]?.name}</span>
-                                {' · '}
-                                {c.pending}
                                 {vehicle === 'ship9k' && <span className="block">{fill(c.hullBuilt, { n: hullBuilt })}</span>}
                             </figcaption>
                         </figure>
@@ -372,23 +361,26 @@ export function GarageView() {
                         </ul>
                     )}
 
-                    <div className={`${card} mt-4 flex flex-wrap items-center gap-3 p-4`}>
-                        <p className="min-w-0 flex-1 text-sm text-color_text_sec">
+                    <div className={`${card} mt-4 flex flex-col gap-3 p-4 sm:flex-row sm:items-center`}>
+                        <p className="min-w-0 text-sm text-color_text_sec sm:flex-1">
                             {c.fair}
                             {guest && <span className="mt-1 block text-xs">{c.guestNote}</span>}
                         </p>
-                        <Link
-                            href="/journey"
-                            className="inline-flex min-h-11 items-center rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-semibold text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
-                        >
-                            {c.toJourney}
-                        </Link>
-                        <Link
-                            href="/play"
-                            className="inline-flex min-h-11 items-center rounded-lg bg-color_accent px-4 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent dark:text-background"
-                        >
-                            {c.play}
-                        </Link>
+                        {/* Phones: the two buttons share the full width under the text; from sm they sit beside it. */}
+                        <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                            <Link
+                                href="/journey"
+                                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border_detail bg-color_sec px-4 text-center text-sm font-semibold text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                            >
+                                {c.toJourney}
+                            </Link>
+                            <Link
+                                href="/play"
+                                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-color_accent px-4 text-center text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent dark:text-background"
+                            >
+                                {c.play}
+                            </Link>
+                        </div>
                     </div>
                 </section>
             </div>

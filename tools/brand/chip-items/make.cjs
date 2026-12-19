@@ -9,10 +9,11 @@
  *   - Chíp: every accessory layer uses the box of docs/brand/chip-fox/chip-toan-than.svg
  *     ("6 0 196 206"), so <img> tags stacked in one square line up exactly.
  *     Chíp himself (chip-base.svg) is copied unchanged from that file: this tool does not redraw him.
- *   - 9KShip: parts use the box "0 0 200 240" round a ship that stands at x 72–128, y 18–190.
- *     The ship itself is drawn by the session of PR #187; until it lands the page draws a
- *     labelled placeholder outline (src/app/chip/garage/stage.tsx). Change ANCHOR below if
- *     the real ship stands elsewhere.
+ *   - 9KShip, 9KCar, Xe ủi tuyết: drawn by the session of PR #187 (docs/brand/chip-fox/9kship.svg,
+ *     chip-lai-9kcar.svg, chip-lai-xe-ui-tuyet.svg), copied here unchanged like Chíp.
+ *     Ship parts are drawn round a ship at x 72–128 (ANCHOR) and moved onto 9KShip's wider hull
+ *     (x ≈ 58–142 in its box "-12 -14 224 224") by FIT_TO_SHIP: side parts shift out, middle
+ *     parts widen. Re-check with --board if 9KShip changes shape.
  *   - Every item also gets <id>-icon.svg, cropped for its grid tile.
  *
  *   node tools/brand/chip-items/make.cjs           → public/brand/chip-items/*.svg
@@ -56,7 +57,7 @@ function star(x, y, r) {
 const starPath = (x, y, r, fill = C.gold) => `<path d="${star(x, y, r)}" fill="${fill}" stroke="${C.night}" stroke-width="1.8" stroke-linejoin="round"/>`;
 
 const CHIP_BOX = '6 0 196 206';
-const SHIP_BOX = '0 0 200 240';
+const SHIP_BOX = '-12 -14 224 224'; // = docs/brand/chip-fox/9kship.svg
 
 // ─────────────────────────────────────────────────────────────── Chíp's accessories
 // Landmarks of Chíp standing (chip-fox make.cjs): head 38–162 × 30–130, ear tips (42,10) (158,10),
@@ -175,8 +176,24 @@ const ACC = {
 };
 
 // ─────────────────────────────────────────────────────────────── 9KShip parts
-/** Where the ship stands in SHIP_BOX (placeholder and, later, the real drawing). */
+/** Where the parts below were drawn round (a ship at x 72–128, y 18–190). */
 const ANCHOR = { left: 72, right: 128, top: 18, shoulder: 44, base: 190, mid: 100 };
+/** How each part is moved onto 9KShip (hull x ≈ 58–142, window centre ≈ (100, 79), base ≈ y 186). */
+const FIT_TO_SHIP = {
+    'part-legs': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -8)',
+    'part-chute': 'translate(14 -6)',
+    'part-heatshield': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -4)',
+    // Left side, between the solar wing and the fin.
+    'part-sunshade': 'translate(-20 80) scale(1 0.65)',
+    // At window height, pushed clear of the hull.
+    'part-solar': 'translate(100 0) scale(1.15 1) translate(-100 0) translate(0 -36)',
+    'part-dish': 'translate(10 -10)',
+    // Mirrored to the right side, above the parachute pod.
+    'part-lamp': 'translate(14 -40) translate(200 0) scale(-1 1)',
+    // Under the "9K", above the orange band.
+    'part-foil': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 22)',
+    'part-filter': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 34)',
+};
 
 const PART = {
     // Stage 1: the four steps of building the ship. Icons only: on the ship they ARE the ship (PR #187).
@@ -380,17 +397,6 @@ function swatch(hull, trim) {
     ];
 }
 
-/**
- * Vehicle tiles until PR #187's drawings land: a dashed outline, no colour, no detail, so
- * nobody takes it for the real design.
- */
-function pendingVehicle(kind) {
-    const dash = `fill="none" stroke="${X.steelDark}" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"`;
-    if (kind === 'ship') return [`<path d="M38 82V36Q38 18 50 8Q62 18 62 36V82ZM38 70L28 86H38M62 70L72 86H62" ${dash}/>`];
-    if (kind === 'car') return [`<rect x="16" y="34" width="68" height="30" rx="8" ${dash}/>`, ...[26, 50, 74].map((x) => `<circle cx="${x}" cy="72" r="8" ${dash}/>`)];
-    return [`<rect x="30" y="38" width="54" height="28" rx="6" ${dash}/><path d="M30 46L12 40V72L30 64" ${dash}/>`, ...[44, 72].map((x) => `<circle cx="${x}" cy="74" r="8" ${dash}/>`)];
-}
-
 // ─────────────────────────────────────────────────────────────── files
 const svg = (box, inner, size) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}"${size ? ` width="${size}" height="${size}"` : ''}>${inner.join('')}</svg>\n`;
 
@@ -412,16 +418,22 @@ function build() {
         files[`${id}-icon.svg`] = svg(a.icon, [...a.layer, ...(a.strap ?? [])]);
     }
     for (const [id, p] of Object.entries(PART)) {
-        if (p.layer) files[`${id}.svg`] = svg(SHIP_BOX, p.layer);
+        if (p.layer) files[`${id}.svg`] = svg(SHIP_BOX, [`<g transform="${FIT_TO_SHIP[id] ?? ''}">`, ...p.layer, '</g>']);
         files[`${id}-icon.svg`] = svg(p.icon ? (p.box ?? '0 0 200 240') : p.box, p.icon ?? p.layer);
     }
     for (const [id, d] of Object.entries(DECAL)) files[`${id}-icon.svg`] = svg('0 0 100 100', d);
     for (const [id, d] of Object.entries(DISPLAY)) files[`${id}-icon.svg`] = svg('0 0 100 100', d);
-    const paints = { 'paint-classic': ['#F8FAFC', '#2563EB'], 'paint-sunset': ['#F97316', '#FBBF24'], 'paint-night': ['#1E1B4B', '#FBBF24'], 'paint-snow': ['#E0F2FE', '#0EA5E9'] };
+    const paints = { 'paint-classic': ['#F8FAFC', '#F97316'], 'paint-sunset': ['#F97316', '#FBBF24'], 'paint-night': ['#1E1B4B', '#FBBF24'], 'paint-snow': ['#E0F2FE', '#0EA5E9'] };
     for (const [id, [h, t]] of Object.entries(paints)) files[`${id}-icon.svg`] = svg('0 0 100 100', swatch(h, t));
-    files['ship9k-icon.svg'] = svg('0 0 100 100', pendingVehicle('ship'));
-    files['car9k-icon.svg'] = svg('0 0 100 100', pendingVehicle('car'));
-    files['plow-icon.svg'] = svg('0 0 100 100', pendingVehicle('plow'));
+    // The three vehicles: PR #187's drawings, copied unchanged (layer and tile alike).
+    const vehicles = { ship9k: '9kship.svg', car9k: 'chip-lai-9kcar.svg', plow: 'chip-lai-xe-ui-tuyet.svg' };
+    for (const [id, file] of Object.entries(vehicles)) {
+        const src = path.join(ROOT, 'docs/brand/chip-fox', file);
+        if (!fs.existsSync(src)) throw new Error(`docs/brand/chip-fox/${file} is missing: merge claude/linh-vat-cao-chip first`);
+        const art = fs.readFileSync(src, 'utf8').replace(/ width="\d+" height="\d+"/, '').replace(/ role="img" aria-label="[^"]*"/, '');
+        files[`${id}.svg`] = art;
+        files[`${id}-icon.svg`] = art;
+    }
     // The blue scarf is part of Chíp's own drawing: its tile is the scarf cut out of it.
     files['scarf-blue-icon.svg'] = svg('50 112 100 70', [
         `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.blue}" ${ol()}/>`,

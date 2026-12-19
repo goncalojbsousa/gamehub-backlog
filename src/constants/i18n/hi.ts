@@ -4742,9 +4742,9 @@ const hi: Catalogue = {
     "j3.err.retry":
         "फिर कोशिश करें",
     "j3.home.title":
-        "Chip के साथ चेस्टनट यान पर",
+        "Chip के साथ 9KShip पर",
     "j3.home.titleEarth":
-        "Chip के साथ चेस्टनट यान बनाएँ",
+        "Chip के साथ पृथ्वी बनाएँ",
     "j3.home.line":
         "चरण {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5758,6 +5758,16 @@ const hi: Catalogue = {
         "आकाश खोलो",
     "owngame.g9k-co-vua-thang-dau.title":
         "शतरंज सीढ़ी",
+    "garage.homeCard":
+        "गैराज",
+    "garage.homeCardLabel":
+        "Chip का गैराज खोलें",
+    "chip.garage.title":
+        "Chip का गैराज",
+    "chip.garage.desc":
+        "Chip के लिए टोपी, चश्मे और स्कार्फ़, और 9KShip के पुर्ज़े। खेलकर और यात्रा में आगे बढ़कर पाएँ, और हमेशा पता रहे कि आगे क्या मिलेगा।",
+    "chip.garage.cta":
+        "गैराज खोलें",
 };
 
 export default hi;

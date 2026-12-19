@@ -1,4 +1,4 @@
-# 44 · Hệ vật phẩm của Chíp: Garage của Chíp (đề xuất, chờ duyệt)
+# 44 · Hệ vật phẩm của Chíp: Garage của Chíp (đã duyệt 19/12/2026)
 
 Ngày 19/12/2026. Phụ thuộc PR #187 (`claude/linh-vat-cao-chip`: Chíp cáo và bản gốc ba phương tiện). Nghiên cứu: [`docs/research/he-vat-pham-chip.md`](../research/he-vat-pham-chip.md).
 
@@ -46,12 +46,14 @@ Mã: `src/lib/chip-items/catalog.ts`. Chữ 12 ngôn ngữ: `src/app/chip/garage
 | `car9k` | 9KCar (xe tự hành 6 bánh) | Xong chặng 2 · Mặt Trăng |
 | `plow` | Xe ủi tuyết | Chơi 3 lượt game Xe ủi tuyết |
 
-Bản gốc ba phương tiện **chưa có** trên nhánh PR #187 (nhánh đó hiện có tàu Hạt Dẻ). Trang chỉ vẽ **khung chờ nét đứt**, có ghi "Bản vẽ chính thức đang làm", tô màu sơn đang chọn để xem thử. Khi PR #187 có bản vẽ:
-- thay khung chờ trong `PendingVehicle` (`src/app/chip/garage/garage-view.tsx`) bằng file của họ;
-- chỉnh `ANCHOR` trong `tools/brand/chip-items/make.cjs` và `DECAL_AT` nếu tàu đứng chỗ khác;
-- bỏ cờ `artPending`.
+Bản gốc ba phương tiện do PR #187 vẽ (`docs/brand/chip-fox/9kship.svg`, `chip-lai-9kcar.svg`, `chip-lai-xe-ui-tuyet.svg`), có từ 19/12/2026 chiều. `tools/brand/chip-items/make.cjs` **chép nguyên** sang `public/brand/chip-items/{ship9k,car9k,plow}.svg`, không vẽ lại.
+- Bộ phận tàu vẽ quanh một thân hẹp rồi được dời lên thân 9KShip bằng `FIT_TO_SHIP` (đồ bên hông đẩy ra, đồ giữa thân giãn ngang). 9KShip đổi dáng thì chạy lại `--board` để kiểm.
+- Vị trí nhãn dán và dải màu của từng xe nằm trong `VEHICLE` (`src/app/chip/garage/garage-view.tsx`), theo đơn vị của chính bản vẽ.
+- **Sơn hiện chỉ đổi dải viền** (dải cam và mũi tàu). Muốn đổi cả màu thân thì hàm vẽ của PR #187 cần nhận tham số màu (`ship9k({ hull, trim })`); khi có, `make.cjs` vẽ sẵn mỗi màu một file.
 
 ### 3.2 Bộ phận 9KShip: mỗi chặng một món, đúng khoa học thật
+
+> **Bảng chuẩn** (PM chốt 19/12/2026): bảng món lắp theo chặng ở mục này là bản chuẩn. Tài liệu 41 (PR #187) sẽ được chỉnh cho khớp.
 
 **Chặng 1 · Trái Đất: "Cùng Chíp đóng tàu"**, theo mốc XP của chặng:
 
@@ -78,7 +80,7 @@ Bốn món này **chính là thân tàu** của PR #187, nên ở đây chỉ c�
 | 9 Sao Hải Vương | Chăn cách nhiệt vàng | Rất lạnh; tàu thật cũng quấn chăn nhiều lớp |
 | 10 Mặt Trời | Kính lọc sáng | Không bao giờ nhìn thẳng Mặt Trời |
 
-Khác với bảng ở tài liệu 41 (PR #187):
+Chỗ khác với bản cũ ở tài liệu 41 (PR #187), sẽ sửa bên đó:
 - Sao Hỏa dùng "dù hãm" thay "bánh xe", vì bánh xe thuộc về 9KCar.
 - Sao Mộc dùng "cánh pin Mặt Trời", Sao Thổ dùng "ăng-ten chảo" (theo gợi ý của PM).
 - Sao Hải Vương: "áo ấm" thành phụ kiện cho Chíp (áo phao); tàu nhận "chăn cách nhiệt".
@@ -108,7 +110,7 @@ Mũ len có chỗ cho hai tai; mũ phi hành gia bao trọn đầu. Vì cả hai
 
 | id | Tên | Cách nhận |
 |---|---|---|
-| `paint-classic` | Trắng xanh | Có sẵn |
+| `paint-classic` | Màu gốc (như bản vẽ của PR #187) | Có sẵn |
 | `paint-sunset` | Cam hoàng hôn | Đạt cấp 2 |
 | `paint-night` | Đêm sao | Chuỗi 3 ngày |
 | `paint-snow` | Tuyết xanh | Chơi 10 lượt Xe ủi tuyết |
@@ -187,11 +189,11 @@ Học từ DiceBear và Open Peeps.
 - Thứ tự: `back` (ba lô) → `base` (Chíp, chép nguyên file của PR #187) → `strap` (quai ba lô) → `neck` → `face` → `head`.
 
 **9KShip**
-- Khung `0 0 200 240`; tàu đứng ở x 72–128, y 18–190.
+- Khung `-12 -14 224 224`, đúng khung `9kship.svg` của PR #187; thân tàu x ≈ 58–142.
 
 **Tải trang**
 - Hình là file tĩnh, không phải JS, nên không làm nặng gói tải trang.
-- Mỗi file 0,3–1,5 kB. Cả bộ 58 file khoảng 46 kB, chỉ tải hình đang hiện.
+- Mỗi file 0,3–8 kB. Cả bộ 61 file khoảng 69 kB, chỉ tải hình đang hiện.
 
 ## 5. Hiện ở đâu
 
@@ -217,6 +219,8 @@ Học từ DiceBear và Open Peeps.
 
 ### 5.2 Thẻ Hành trình (trang chủ và `/journey`)
 
+**Đã làm (lối vào):** nút "Garage" (cao 44 px) ở cuối thẻ Hành trình trang chủ, đứng cạnh link Hành trình (hai link riêng, không lồng nhau). Ở `/chip` có thêm một thẻ "Garage của Chíp" dưới điện thoại của Chíp. Không có mục trên menu chính (mục 7 câu 6).
+
 Việc sau, cùng bước 4 của tài liệu 41.
 - Hình tàu trên thẻ lấy bộ phận đã lắp (`fittedParts(facts)`) và sơn, nhãn đang chọn.
 - Khi xong chặng, khoảnh khắc H3 thêm một dòng "Tàu lắp thêm: Chân đáp lò xo" kèm hình món.
@@ -241,7 +245,7 @@ Việc sau.
 Việc sau.
 - Bộ phận tàu nhóm tính bằng `fittedParts(factsFrom(null, groupJourney, {}, today))`: theo chặng **của nhóm**, không theo từng người.
 - Trên trang nhóm (`/friends/[id]`), sân khấu hiện tàu chung với các bộ phận đó.
-- Sơn và nhãn của tàu nhóm tạm dùng mặc định. Cho nhóm chọn sơn chung thì cần lưu ở máy chủ (mục 4.5).
+- Sơn tàu nhóm (chủ dự án duyệt, mục 7 câu 5): **một màu chung**; người tạo nhóm đổi, thành viên khác đề xuất. Cần lưu ở máy chủ (mục 4.5), gom vào đợt SQL giai đoạn 2. Trước đó tàu nhóm dùng sơn và nhãn mặc định.
 - 390: dưới hành tinh. 1440: cạnh hành tinh, trong phần "sân khấu".
 
 ## 6. So với màn tuỳ biến của game top (tự đánh giá)
@@ -258,19 +262,25 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 
 **Chưa bằng**
 - Chưa có hoạt ảnh khi mặc (Rocket League quay xe 360°). Nên thêm: Chíp nhún và lấp lánh khi đổi đồ, tôn trọng giảm chuyển động.
-- Phương tiện còn là khung chờ, nên sân khấu bên phải nhìn chưa "xịn". Sẽ đẹp khi có bản vẽ của PR #187.
+- Sơn mới đổi dải viền, chưa đổi cả thân xe (chờ tham số màu từ PR #187, mục 3.1).
 - Chưa có lọc "đã có / chưa có" và sắp theo "sắp mở". Với 38 món chưa cần; trên 60 món thì nên thêm.
 
 Ảnh chụp: `docs/brand/chip-items/garage-*.png`. Bảng duyệt hình: `docs/brand/chip-items/board-{sang,toi}.png`.
 
-## 7. Chủ dự án cần quyết
+## 7. Chủ dự án đã quyết (19/12/2026)
 
-1. Danh mục 38 món và điều kiện nhận ở mục 3 có ổn không?
-2. Đồ mùa: "lỡ mùa vẫn nhận được" bằng cấp 4 (khăn len đỏ) và chuỗi 14 ngày (hoa mai). Hay nhận lại khi mùa năm sau quay lại?
-3. Tên trang: "Garage của Chíp" (khuyến nghị) hay "Nhà kho 9K"?
-4. Có cho người khác thấy đồ Chíp của mình trên hồ sơ và ảnh chia sẻ không? Nếu có thì cần lưu loadout ở máy chủ: **một migration nhỏ**, xin duyệt riêng.
-5. Nhóm Gia đình có được chọn sơn chung cho tàu nhóm không? Cần câu 4 trước; ai trong nhóm được đổi?
-6. Lối vào: thêm nút "Garage" ở `/chip`, ở thẻ Hành trình, hay trên menu?
+Chủ dự án trả lời nguyên văn: **"Duyệt cả 6"**, theo đề xuất của PM cho sáu câu hỏi dưới.
+
+| # | Câu hỏi | Quyết định |
+|---|---|---|
+| 1 | Danh mục 38 món và điều kiện nhận | Giữ như PR này (mục 3). |
+| 2 | Đồ mùa bị lỡ | Vẫn nhận lại được bằng đường khác: khăn len đỏ ở **cấp 4**, hoa mai ở **chuỗi 14 ngày**. Như đang làm. |
+| 3 | Tên trang | **"Garage của Chíp"**, đường dẫn `/chip/garage`. |
+| 4 | Hiện đồ Chíp trên hồ sơ và ảnh chia sẻ | **Chưa làm, để sau.** Migration lưu loadout ở máy chủ sẽ gom vào đợt SQL giai đoạn 2. Bây giờ **không viết migration**. Mục 5.3, 5.4 là việc sau. |
+| 5 | Sơn tàu Gia đình | Tàu Gia đình dùng **chung một màu sơn**. **Người tạo nhóm được đổi**; thành viên khác chỉ được **đề xuất** màu. Chỉ ghi quy tắc này ở đây; làm mã khi có tàu Gia đình (mục 5.5). |
+| 6 | Lối vào trang | Một **thẻ ở `/chip`** và một **nút "Garage" trên thẻ Hành trình** ở trang chủ. **Không** thêm vào menu chính. Đủ 12 ngôn ngữ. Đã làm trong PR này. |
+
+Bảng món lắp theo chặng ở mục 3.2 là bảng chuẩn (PM chốt cùng ngày); tài liệu 41 chỉnh theo.
 
 ## 8. Tệp
 
@@ -281,7 +291,10 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 | `src/lib/chip-items/facts.ts` | Lấy số liệu |
 | `src/app/chip/garage/` | Trang, chữ 12 ngôn ngữ |
 | `tools/brand/chip-items/make.cjs`, `board.cjs` | Vẽ hình. Chạy `node tools/brand/chip-items/make.cjs --board` |
-| `public/brand/chip-items/` | 58 file SVG |
+| `public/brand/chip-items/` | 61 file SVG (gồm Chíp và ba phương tiện chép nguyên từ PR #187) |
 | `tests/player/chip-items.test.ts` | 16 test |
 | `tools/perf/budget.mjs` | Thêm `/chip/garage/page` 175 kB |
 | `tests/mobile/helpers.mjs` | Thêm `/chip/garage` vào `PAGES` |
+| `src/components/chip/garage-entry.tsx`, `src/app/chip/page.tsx` | Thẻ lối vào ở `/chip` |
+| `src/components/journey/hub/home-card.tsx` | Nút "Garage" trên thẻ Hành trình |
+| `src/constants/i18n/*.ts` | 5 khoá mới (`garage.homeCard`, `garage.homeCardLabel`, `chip.garage.*`) × 12 ngôn ngữ |

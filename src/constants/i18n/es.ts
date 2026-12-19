@@ -4742,9 +4742,9 @@ const es: Catalogue = {
     "j3.err.retry":
         "Reintentar",
     "j3.home.title":
-        "Tú y Chip a bordo de la Castaña",
+        "Tú y Chip a bordo de la 9KShip",
     "j3.home.titleEarth":
-        "Construye la nave Castaña con Chip",
+        "Construye la Tierra con Chip",
     "j3.home.line":
         "Etapa {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -5758,6 +5758,16 @@ const es: Catalogue = {
         "Abrir el cielo",
     "owngame.g9k-co-vua-thang-dau.title":
         "Escalera de ajedrez",
+    "garage.homeCard":
+        "Garaje",
+    "garage.homeCardLabel":
+        "Abrir el garaje de Chip",
+    "chip.garage.title":
+        "El garaje de Chip",
+    "chip.garage.desc":
+        "Gorros, gafas y bufandas para Chip, y piezas para la 9KShip. Se ganan jugando y avanzando en el Viaje, y siempre sabes qué viene después.",
+    "chip.garage.cta":
+        "Abrir el garaje",
 };
 
 export default es;
