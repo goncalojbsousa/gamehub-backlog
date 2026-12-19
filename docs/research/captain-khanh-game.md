@@ -176,3 +176,112 @@ Chủ dự án cho biết lấy mã từ commit [`2a894f5`](https://github.com/x
 6. plugin `g9k.js` và tạm dừng khi ẩn tab;
 7. nén xuống dưới 8 MB;
 8. build HTML5 bằng Solar2D, deploy riêng.
+
+## Bản sạch g9k (19/12/2026)
+
+Chủ dự án xác nhận ngày 19/12/2026: có quyền dùng hình vẽ và âm thanh của Big Deal Studio trong game này. Bản sạch đi theo đường **(a) nộp như game của studio** qua `/studio/submit`, không phải game Game9K tự làm.
+
+- **Repo game:** nhánh [`claude/g9k-ban-sach`](https://github.com/xuankhanh1612/CaptainKhanhGame/tree/claude/g9k-ban-sach) của `xuankhanh1612/CaptainKhanhGame`, tách đúng từ commit `2a894f5` (05/10/2021). Không lấy file nào từ các commit sau. Không đụng `main`, không mở PR.
+- **Tên game mới:** **Tê Giác Vũ Trụ**. Hai tên khác đã cân nhắc: "Tê Giác Du Hành", "Phi Hành Tê Giác". Chọn "Tê Giác Vũ Trụ" vì ngắn, dễ nhớ, nói đúng game, và tách được hai dòng cân nhau cho logo chữ ở menu ("TÊ GIÁC / VŨ TRỤ") như "CAPTAIN / RHINO" cũ. Không chứa "Captain". Chưa tra nhãn hiệu đã đăng ký; nên tra trước khi nộp.
+
+| Menu (ghép tĩnh từ ảnh mới) | Poster thắng và thua | Gợi ý lượt đầu và nút |
+| --- | --- | --- |
+| ![](img/captain-khanh-game/ban-sach-menu.webp) | ![](img/captain-khanh-game/ban-sach-poster.webp) | ![](img/captain-khanh-game/ban-sach-goi-y-va-nut.webp) |
+
+Ba ảnh trên là ảnh ghép từ file ảnh mới, **không phải ảnh chụp game đang chạy** (chưa build được, xem dưới). Ảnh thứ ba đặt bàn tay và dòng chữ gợi ý lên nền ảnh hướng dẫn cũ (trong nền vẫn còn bàn tay gốc).
+
+### Đã làm
+
+1. **Giấy phép:** `LICENSE` (MIT, chỉ cho mã; ghi rõ hình và tiếng không thuộc MIT), `CREDITS.md` (hình và tiếng của Big Deal Studio, chủ dự án xác nhận quyền ngày 19/12/2026; Solar2D MIT; TexturePacker và PhysicsEditor chỉ là công cụ tạo dữ liệu; font OFL).
+2. **Gỡ mua hàng, quảng cáo, theo dõi:**
+   - xoá `libInapp`, `libAdmob`, `libAdmob1`, `libFacebook`, mọi lệnh Flurry, Google Analytics và AdMob, hàm kiểm tra mạng (gọi `google.com`), lắng nghe vị trí ở menu;
+   - xoá ảnh `btnbuy1/2`, `btnrestore`, `menu-buy`, `restore`;
+   - `build.settings` mới: không plugin, không quyền mạng/vị trí/BILLING, bỏ khoá giấy phép Google trong `config.lua`;
+   - mở sẵn cả **50 màn** (bản gốc có 50 màn trong bản đồ, không phải 61 như ghi ở mục 1).
+   - Trong mã không còn lệnh gọi mạng nào.
+3. **Poster thua:** "THE MOTHERLAND WILL NOT FORGET YOU!!!" → "THỬ LẠI NHÉ, PHI HÀNH GIA!!!". Chữ cũ được xoá bằng inpaint, chữ mới cùng màu kem, có hạt nhiễu như giấy in. Poster thắng: "BÁO CÁO: NHIỆM VỤ HOÀN THÀNH RỰC RỠ!!!", giữ độ nghiêng của chữ gốc.
+4. **Tiếng Việt:** vẽ lại 24 ảnh có chữ bằng `tools/lam-anh-tieng-viet.py` (đọc ảnh gốc từ `2a894f5`, chạy lại được). Font có dấu, giấy phép SIL OFL, nằm trong `fonts/` của repo game:
+   - **Anton:** nút, poster;
+   - **Bungee:** logo chữ, chương, "TUYỆT ĐỈNH!!!";
+   - **Oswald:** chữ mảnh.
+
+   | Chữ cũ | Chữ mới |
+   | --- | --- |
+   | BACK, HELP, CLOSE, NEXT, PREV | QUAY LẠI, CÁCH CHƠI, ĐÓNG, TIẾP, TRƯỚC |
+   | QUIT, REPLAY, SETTINGS, LEVEL | THOÁT, CHƠI LẠI, CÀI ĐẶT, MÀN |
+   | TRY AGAIN, NEXT LEVEL | THỬ LẠI, MÀN TIẾP |
+   | LOADING, LOCKED, YOU ARE HERE | ĐANG TẢI, KHOÁ, BẠN Ở ĐÂY |
+   | START GAME, PRESENTS | BẮT ĐẦU, GIỚI THIỆU |
+   | CAPTAIN RHINO | TÊ GIÁC VŨ TRỤ |
+   | CHAPTER 1 / A RECKLESS APPROACH | CHƯƠNG 1 / CÚ PHÓNG LIỀU LĨNH |
+   | MISSION ACCOMPLISHED, PERFECTO!!! | NHIỆM VỤ HOÀN THÀNH RỰC RỠ, TUYỆT ĐỈNH!!! |
+   | HOW TO PLAY và 4 trang hướng dẫn | CÁCH CHƠI, chú thích dịch đủ ý; "LEVEL 36" trong ảnh → "MÀN 36" |
+
+   Giữ logo "bigdeal studio" ở màn mở đầu và dòng "BIGDEAL STUDIO" ở menu (tên studio làm game). Trong mã chỉ còn chữ số (số màn), không còn chữ tiếng Anh nào hiện ra.
+5. **Hướng dẫn:** bỏ popup tự bật ở lượt đầu. Màn 1 hiện bàn tay động (lấy từ hình vẽ gốc) kéo xuống rồi thả, kèm một dòng "KÉO RỒI THẢ ĐỂ PHÓNG". Chạm màn hình là tắt. Bốn trang "Cách chơi" (bỏ trang thứ 5 chỉ có lời chào) vẫn mở được từ nút "?" trong bảng tạm dừng, không bắt đọc.
+6. **Báo lượt chơi Game9K:**
+   - `script/lib/g9k.lua` gọi plugin JS `g9k_js.js` theo cơ chế của Solar2D: `require("g9k_js")` đọc file trong gói `.data` rồi chèn vào trang (đã đọc mã nguồn `Rtt_EmscriptenJSPluginLoader.cpp` để chắc).
+   - `g9k_js.js` mang **bản sao nguyên văn `public/g/g9k.js` (version 3)**, nên không phải tải gì từ host khác. Nếu trang đã có `G9K` thì bản sao tự bỏ qua.
+   - `G9K.ready()` khi menu hiện lần đầu.
+   - `round_start` khi vào màn, chơi lại hoặc sang màn tiếp.
+   - `round_end` đúng một lần mỗi màn. Lua có cờ chặn gửi hai lần, và gửi `0` khi rời màn chưa xong.
+   - Tab ẩn (`visibilitychange`, `pagehide`) hoặc Solar2D bị tạm dừng: tắt tiếng; nếu đang trong màn thì bật bảng tạm dừng. Hiện lại: bật tiếng, màn chờ người chơi bấm Tiếp tục.
+7. **Dung lượng:** xem bảng dưới.
+8. **Chuẩn bị deploy:**
+   - `vercel.json` (`outputDirectory: dist-web`, không bước build, cache 1 giờ cho `.bin`/`.data`, chặn camera/mic/vị trí/thanh toán, không chặn nhúng iframe);
+   - `tools/chuan-bi-dist-web.mjs` chỉ chép `index.html`, `.bin`, `.data` vào `dist-web/`, đặt `lang="vi"` và tiêu đề, báo lỗi nếu có trang khác, tài nguyên từ host ngoài, hoặc quá 10 MB;
+   - `README.md` hướng dẫn từng bước.
+
+### Cách tính điểm
+
+| Kết thúc màn | Điểm `round_end` |
+| --- | --- |
+| Thắng màn N với S sao (0–5) | **N × 10 + S**. Ví dụ màn 7, 3 sao → 73; màn 50, 5 sao → 505 |
+| Thua, hoặc thoát giữa màn | **0** |
+
+Số nguyên, cao hơn là tốt hơn. Vì mọi màn đã mở sẵn, kỷ lục cá nhân phản ánh "màn khó nhất đã qua, và qua đẹp tới đâu". Thua gửi 0 để không bao giờ cao hơn một lần thắng.
+
+### Dung lượng
+
+| | Trước (`2a894f5`) | Sau |
+| --- | --- | --- |
+| Ảnh | 17,15 MB | 2,98 MB |
+| Âm thanh | 11,06 MB | 2,95 MB |
+| Icon và ảnh khởi động iOS/Android | 9,22 MB | 0 (bỏ, chỉ dùng cho bản di động) |
+| Mã Lua và khác | 0,70 MB | 0,52 MB |
+| **Tổng file vào gói `.data`** | **38,1 MB** | **6,45 MB** |
+| Ước tải đầu (cộng engine `.bin` khoảng 0,9 MB) | — | **khoảng 7,4 MB** (dưới 8 MB; cần đo lại sau khi build) |
+
+Cách nén (`tools/nen-tai-nguyen.py`):
+
+- **PNG:** libimagequant rồi oxipng. Ảnh chỉ thay khi nhỏ hơn và PSNR ≥ 34 dB. Không đổi kích thước ảnh nào, vì sprite sheet có toạ độ khung.
+- **Nền vũ trụ `bg.jpg`:** từ 2,1 MB xuống 0,22 MB (JPEG q74, giữ 1024x4096).
+- **MP3:** tất cả chuyển mono 64 kbps. Bỏ `shotgun.mp3` vì trùng hệt `fire.mp3` và không được phát.
+- **Nhạc menu:** bản gốc dài **5 phút 20 giây**. Bản web chỉ giữ **150 giây đầu**, mờ dần 4 giây cuối rồi lặp lại (6,3 MB → 1,2 MB). Đây là thay đổi nội dung duy nhất về âm thanh. Nếu chủ dự án muốn giữ đủ bài thì tải đầu thêm khoảng 1,3 MB, vẫn dưới 9 MB.
+
+### Build: chưa build được trong phiên này
+
+- Proxy của máy chỉ cho đọc mã nguồn qua git. Tải bản phát hành Solar2D từ GitHub (`coronalabs/corona/releases`) bị chặn (HTTP 403), nên không cố lách.
+- Theo mã nguồn Solar2D, bộ build HTML5 (`webPackageApp.lua`) dùng `zip`/`unzip` và gói dựng sẵn `webtemplate.zip` có trong bản Simulator Mac/Windows. Vì vậy cũng chưa chạy thử được bằng Playwright, chưa chụp được màn game thật, và chưa đo lỗi JS, host, cookie trên bản build.
+- Đã kiểm được những gì kiểm được không cần build:
+  - cú pháp toàn bộ Lua (Lua 5.1, 34 file);
+  - logic báo lượt `tools/test-g9k.lua`: ra `ready, start, end:73, start, end:0, start, end:505`, tab ẩn chỉ tắt tiếng một lần;
+  - plugin `g9k_js.js` chạy trong iframe `sandbox="allow-scripts allow-same-origin"` (Playwright): trang cha nhận đúng `g9k:ready`, `g9k:round_start`, `g9k:round_end` kèm `score: 73` và `score: 0`, không gọi host nào khác;
+  - mọi đường dẫn ảnh/tiếng trong mã đều có file. Riêng `failobj.lua` vẫn trỏ tới `image/play/faceplanet1/*`, thư mục không có ngay từ bản gốc; đây là mã chết, không được gọi.
+
+### Việc còn lại cho chủ dự án
+
+1. Trên Mac hoặc Windows có Solar2D: mở `main.lua` → **File → Build → HTML5**, Application Name `TeGiacVuTru`, lưu ra ngoài repo.
+2. `node tools/chuan-bi-dist-web.mjs <thư mục>/TeGiacVuTru.html5` → tạo `dist-web/`. Mở thử bằng `python3 -m http.server -d dist-web`, và trong `/playground/test-game`. Phải thấy `ready`, `round_start`, `round_end` kèm điểm.
+3. Commit `dist-web/` (khoảng 7–8 MB) lên nhánh `claude/g9k-ban-sach` và push.
+4. Tạo **dự án Vercel mới, riêng** từ nhánh này. Không dùng dự án `captain-khanh-game` cũ, vì nó còn trang Angry Bird, NFT và camera.
+5. Chơi thử trên điện thoại thật: bàn tay gợi ý ở màn 1; chữ trên các nút vừa chỗ (vài nút rộng hơn chữ tiếng Anh cũ); tạm dừng và tắt tiếng khi chuyển tab; tiếng có bật lại khi quay lại.
+6. Tra nhãn hiệu cho tên "Tê Giác Vũ Trụ", làm ảnh bìa với tên mới, rồi nộp qua `/studio/submit`.
+
+### Rủi ro
+
+- **Chưa chạy thật lần nào.** Các thay đổi Lua chỉ được kiểm cú pháp và logic tách rời. Lỗi lúc chạy (ví dụ vị trí bàn tay gợi ý, độ rộng nút mới) chỉ lộ ra sau khi build.
+- **Quyền với hình và tiếng** dựa trên xác nhận của chủ dự án ngày 19/12/2026. Chưa có văn bản của Big Deal Studio trong repo. QA Game9K có thể hỏi bằng chứng theo G9K-1.
+- **Nhạc menu bị cắt** còn 150 giây (xem trên).
+- **Mở sẵn 50 màn** làm mất cảm giác "mở khoá dần". Có thể bật lại bằng cách bỏ vòng lặp mở khoá trong `script/class/gData.lua`; không có tường phí nào liên quan.
+- **Bản sao SDK:** `g9k.js` sau này có bản mới thì phải chép lại vào `g9k_js.js`.
