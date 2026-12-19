@@ -32,7 +32,7 @@ Khung gốc 16:9 (1920×1080). Bản 9:16 giữ nhân vật và chữ trong dả
 | 7 | 18–21s | Mọi người vẫy tay ở hai bên. Khói trắng bung ra, 9KShip co chân đáp, lửa san hô và vàng, vụt lên khỏi khung; Chíp ngồi sau cửa sổ tròn. | Máy đứng yên, tàu vụt lên ra khỏi khung | Mọi người: "Ba, hai, một… bay nào!" | All: "Three, two, one… lift off!" | — | Tiếng đếm (giọng trẻ em hoạt hình), tiếng động cơ êm, "vút". Nhạc lên cao trào. |
 | 8 | 21–24s | Vũ trụ xanh đen, sao lấp lánh. Trái Đất nhỏ dần góc dưới trái, Mặt Trăng lớn dần góc trên phải, đường chấm nối hai nơi; 9KShip bay theo đường chấm. | Lia theo tàu | Dẫn: "Tới Mặt Trăng, cách khoảng 384.000 km." | VO: "Off to the Moon, about 384,000 km away." | — | Synth bay bổng, không tiếng động trong không gian (đúng khoa học), chỉ nhạc. |
 | 9 | 24–27s | 9KShip đứng trên mặt Trăng xám có hố. Chíp nhìn ra từ cửa sổ tròn. Trái Đất xanh mọc ở chân trời. | Toàn cảnh, máy lùi chậm | Dẫn: "Chơi để hiểu thế giới, sống để thương nhau." | VO: "Play to understand the world, live to love one another." | **Chơi để hiểu thế giới, sống để thương nhau** | Nhạc dịu xuống, một nốt chuông. |
-| 10 | 27–30s | Nền trắng. Lockup ChipFox · Game9K bật vào (bản 9:16: xếp dọc). | Thẻ kết, logo phóng nhẹ rồi đứng | Dẫn: "Một chạm là chơi. game9k.com" | VO: "One tap to play. game9k.com" | **Một chạm là chơi · game9k.com** | Âm hiệu Game9K: "pop" mềm + vòng sáng. Nhạc kết. |
+| 10 | 27–30s | Nền trắng. Lockup ChipFox · Game9K bật vào (bản 9:16: xếp dọc). | Thẻ kết, logo phóng nhẹ rồi đứng | Dẫn: "Một chạm là chơi. game9k.com/chip" | VO: "One tap to play. game9k.com/chip" | **Một chạm là chơi · game9k.com/chip** | Âm hiệu Game9K: "pop" mềm + vòng sáng. Nhạc kết. |
 
 ## Ghi chú khoa học và luật
 

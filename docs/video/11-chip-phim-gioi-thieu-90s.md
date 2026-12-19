@@ -8,7 +8,7 @@
 
 ## Cảnh có giao diện thật
 
-Cảnh 3, 4, 5, 8, 10 ghép **quay màn hình thật** của game9k.com (khung điện thoại 390×844) vào hoạt hình: Chíp đứng cạnh hoặc chỉ vào điện thoại. Ảnh bìa game bên thứ ba phải làm mờ (như `tools/film/capture.mjs`). Không để AI vẽ lại giao diện.
+Cảnh 3, 4, 5, 8, 10 ghép **quay màn hình thật** của game9k.com/chip (khung điện thoại 390×844) vào hoạt hình: Chíp đứng cạnh hoặc chỉ vào điện thoại. Ảnh bìa game bên thứ ba phải làm mờ (như `tools/film/capture.mjs`). Không để AI vẽ lại giao diện.
 
 ## Bảng cảnh
 
@@ -26,7 +26,7 @@ Cảnh 3, 4, 5, 8, 10 ghép **quay màn hình thật** của game9k.com (khung �
 | 10 | 62–70s | Sáng hôm sau, thanh XP nhóm đầy. 9KShip hoàn thiện; cả nhà và bạn bè vẫy. Đếm ngược, tàu co chân đáp, cất cánh. Chíp ngồi sau cửa sổ tròn. | Máy đứng yên → ngước theo tàu | Mọi người: "Ba, hai, một… bay nào!" | All: "Three, two, one… lift off!" | **9KShip · Sắp ra mắt** | Đếm, động cơ êm, "vút", nhạc cao trào. | Giữ |
 | 11 | 70–77s | Vũ trụ. Bản đồ Hệ Mặt Trời thật (**quay thật** `/journey/system`, chế độ "Dễ nhìn"): đường đi 10 chặng Trái Đất → Mặt Trăng → Sao Hỏa → … → Mặt Trời. 9KShip đáp Mặt Trăng bằng chân lò xo; sang Sao Hỏa, 9KCar sáu bánh lăn ra khỏi khoang. | Lia theo tàu, rồi thu nhỏ ra toàn hệ | Chíp: "Mười chặng, đúng thứ tự, đúng vị trí thật của các hành tinh. Mặt Trăng nhẹ lắm, chỉ bằng một phần sáu Trái Đất!" | Chip: "Ten stages, in order, at the planets' real positions. The Moon pulls only a sixth as hard as Earth!" | **10 chặng Hệ Mặt Trời** / **9KCar · Sắp ra mắt** | Synth bay bổng; không tiếng động trong chân không. | Bỏ |
 | 12 | 77–84s | Mặt Trăng, Trái Đất mọc ở chân trời. Chíp nhìn qua cửa sổ tàu; ghép hình nhỏ: cả nhà ở Trái Đất ngước lên trời, vẫy. | Máy lùi chậm, toàn cảnh | Dẫn: "Chung tay chăm sóc thế giới được trao tặng, và thương yêu nhau. Chơi để hiểu thế giới, sống để thương nhau." | VO: "Let's care for the world we were given, and love one another. Play to understand the world, live to love one another." | **Chơi để hiểu thế giới, sống để thương nhau** | Nhạc dịu, chuông một nốt. | Giữ |
-| 13 | 84–90s | Nền trắng, lockup ChipFox · Game9K; dòng nhỏ "Game9K chỉ đưa ra những gì thật tốt đẹp." | Thẻ kết | Chíp: "Một chạm là chơi. Hẹn bạn ở game9k.com!" | Chip: "One tap to play. See you at game9k.com!" | **Một chạm là chơi · game9k.com** | Âm hiệu "pop", nhạc kết. | Giữ |
+| 13 | 84–90s | Nền trắng, lockup ChipFox · Game9K; dòng nhỏ "Game9K chỉ đưa ra những gì thật tốt đẹp." | Thẻ kết | Chíp: "Một chạm là chơi. Hẹn bạn ở game9k.com/chip!" | Chip: "One tap to play. See you at game9k.com/chip!" | **Một chạm là chơi · game9k.com/chip** | Âm hiệu "pop", nhạc kết. | Giữ |
 
 Bản 60 giây: cảnh 1 (3s), 2, 3, 4, 5, 7, 8 (4s), 10, 12, 13; tổng khoảng 60 giây.
 

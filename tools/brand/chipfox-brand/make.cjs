@@ -140,7 +140,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<text x="70" y="332" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="30" fill="#fff" opacity="0.9">rồi cùng bay tới Mặt Trăng.</text>`,
         `<rect x="70" y="380" width="300" height="64" rx="32" fill="${C.blue}"/><text x="220" y="422" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="26" fill="#fff" text-anchor="middle">Một chạm là chơi</text>`,
         g.svg,
-        `<text x="${r1(70 + g.w + 20)}" y="562" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="26" fill="#fff" opacity="0.85">game9k.com</text>`,
+        `<text x="${r1(70 + g.w + 20)}" y="562" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="26" fill="#fff" opacity="0.85">game9k.com/chip</text>`,
     ].join('');
     files['ung-dung-chia-se-1200x630.svg'] = svgDoc(inner, W, Hh, { title: 'Ảnh chia sẻ ChipFox' });
 }
@@ -194,7 +194,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<g transform="translate(450 110) scale(0.9)">${faceBadge({ ring: C.gold, bg: C.blue })}</g>`,
         `<path d="M640 150a40 40 0 0 1 0 56M656 136a60 60 0 0 1 0 84" stroke="${C.blue}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
         `<text x="540" y="340" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="24" fill="${C.night}" text-anchor="middle">Chạm để chơi cùng</text>`,
-        `<text x="540" y="372" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="600" font-size="18" fill="${C.night}" text-anchor="middle" opacity="0.75">game9k.com</text>`,
+        `<text x="540" y="372" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="600" font-size="18" fill="${C.night}" text-anchor="middle" opacity="0.75">game9k.com/chip</text>`,
         `<text x="540" y="470" font-family="Inter,sans-serif" font-size="14" fill="${C.night}" text-anchor="middle">Thẻ NFC tròn Ø 30 mm · mặt sau in mã QR thay thế</text>`,
         `<text x="540" y="492" font-family="Inter,sans-serif" font-size="14" fill="${C.night}" text-anchor="middle">Thẻ chỉ chứa đường dẫn mời, không chứa dữ liệu cá nhân</text>`,
     ].join('');

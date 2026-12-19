@@ -130,7 +130,7 @@ const SCENES = [
         anims: [['#earth', [{ transform: 'translateY(60px)' }, { transform: 'translateY(0)' }], { duration: 3000, fill: 'both', easing: 'ease-out' }]],
     },
     {
-        t: '27–30s', vi: 'Một chạm là chơi. game9k.com', en: 'One tap to play. game9k.com',
+        t: '27–30s', vi: 'Một chạm là chơi. game9k.com/chip', en: 'One tap to play. game9k.com/chip',
         cam: 'Thẻ kết, logo bật vào',
         svg: () => {
             const logoInner = fs.readFileSync(path.join(L.ROOT, 'docs/brand/chipfox-brand/lockup-game9k-sang.svg'), 'utf8');
@@ -141,10 +141,10 @@ const SCENES = [
             const wm = word('ChipFox', 96, 0, 0, { colors: [C.night, C.night, C.night, C.night, C.orangeInk, C.orangeInk, C.orangeInk] });
             const g = game9k(800 - 150, 560, 70);
             const horiz = `<g class="h"><g id="lockup"><svg x="${(W - w) / 2}" y="200" width="${w}" height="${r1(hh)}" viewBox="${vb.join(' ')}">${body}</svg></g>` +
-                `<text x="800" y="640" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="60" fill="${C.night}" text-anchor="middle">Một chạm là chơi</text><text x="800" y="720" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="44" fill="${C.blue}" text-anchor="middle">game9k.com</text></g>`;
+                `<text x="800" y="640" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="60" fill="${C.night}" text-anchor="middle">Một chạm là chơi</text><text x="800" y="720" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="44" fill="${C.blue}" text-anchor="middle">game9k.com/chip</text></g>`;
             const vert = `<g class="v"><g id="lockupV"><g transform="translate(720 90) scale(0.8)">${L.faceBadge()}</g><g transform="translate(${r1(800 - wm.w / 2)} 360)">${wm.svg}</g>` +
                 `<path d="M700 420H900" stroke="#1E1B4B33" stroke-width="3"/><svg x="${r1(800 - g.w * 0.5)}" y="450" width="${r1(g.w)}" height="70" viewBox="0 0 ${r1(g.w)} 70">${g.svg.replace(/x="[^"]+" y="[^"]+"/, 'x="0" y="0"')}</svg></g>` +
-                `<text x="800" y="640" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="44" fill="${C.night}" text-anchor="middle">Một chạm là chơi</text><text x="800" y="700" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="34" fill="${C.blue}" text-anchor="middle">game9k.com</text></g>`;
+                `<text x="800" y="640" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="44" fill="${C.night}" text-anchor="middle">Một chạm là chơi</text><text x="800" y="700" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="34" fill="${C.blue}" text-anchor="middle">game9k.com/chip</text></g>`;
             return `<rect width="${W}" height="${H}" fill="#fff"/>${horiz}${vert}`;
         },
         anims: [['#lockup, #lockupV', [{ transform: 'scale(0.6)', opacity: 0 }, { transform: 'scale(1.05)', opacity: 1, offset: 0.5 }, { transform: 'scale(1)', opacity: 1 }], { duration: 900, fill: 'both', easing: 'ease-out' }]],

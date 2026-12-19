@@ -167,7 +167,7 @@ Bản chuẩn của 9KShip, 9KCar (xe tự hành 6 bánh) và xe ủi tuyết do
 
 | File | Loại | Ghi chú |
 | --- | --- | --- |
-| `ung-dung-chia-se-1200x630.svg` (+ `.png`) | Ảnh chia sẻ mạng xã hội | Chữ lớn bên trái, Chíp vẫy tay và 9KShip bên phải, logo Game9K + game9k.com |
+| `ung-dung-chia-se-1200x630.svg` (+ `.png`) | Ảnh chia sẻ mạng xã hội | Chữ lớn bên trái, Chíp vẫy tay và 9KShip bên phải, logo Game9K + game9k.com/chip |
 | `ung-dung-sticker.svg` | Sticker | Cắt viền trắng: vui mừng, vẫy tay, ngủ, mặt, chữ, tàu |
 | `ung-dung-ao-thun.svg` | Áo thun | Vải xanh đêm, in Chíp vui mừng + ChipFox + "Chơi để hiểu thế giới, sống để thương nhau" |
 | `ung-dung-the-nfc.svg` | Thẻ NFC dán ốp lưng | Tròn Ø 30 mm, "Chạm để chơi cùng". Thẻ chỉ chứa **đường dẫn mời**, không chứa dữ liệu cá nhân; mặt sau in QR thay thế cho máy không có NFC |
