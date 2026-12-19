@@ -74,13 +74,13 @@ function laterText(c: GarageCopy, item: ItemDef, f: ItemFacts): string | null {
  * each in its own box. A paint other than the original recolours the trim (the orange band, and the
  * ship's nose); the decal sits on the body. Positions are in the drawing's own units.
  */
-const VEHICLE: Record<'ship9k' | 'car9k' | 'plow', { box: [number, number, number, number]; trim: string[]; decal: [number, number] }> = {
-    ship9k: {
+const VEHICLE: Record<'9kship' | '9kcar' | 'plow', { box: [number, number, number, number]; trim: string[]; decal: [number, number] }> = {
+    '9kship': {
         box: [-12, -14, 224, 224],
         trim: ['M60 138Q100 146 140 138L140 150Q100 158 60 150Z', 'M100 12C112 19 121 30 128 44C118 40 110 38 100 38C90 38 82 40 72 44C79 30 88 19 100 12Z'],
         decal: [44, 165],
     },
-    car9k: { box: [14, -4, 200, 156], trim: ['M28 98H203V107H28Z'], decal: [60, 84] },
+    '9kcar': { box: [14, -4, 200, 156], trim: ['M28 98H203V107H28Z'], decal: [60, 84] },
     plow: { box: [-10, -4, 232, 166], trim: ['M62 100H190V108H62Z'], decal: [90, 92] },
 };
 
@@ -99,7 +99,7 @@ function Vehicle({ id, paint, parts, decal }: { id: keyof typeof VEHICLE; paint:
                     ))}
                 </svg>
             )}
-            {id === 'ship9k' &&
+            {id === '9kship' &&
                 parts.map((p) => (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img key={p.id} src={`${ART}/${p.id}.svg`} alt="" width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
@@ -182,7 +182,7 @@ export function GarageView() {
     // What the stage shows: the loadout, with the item being tried on put in its place.
     const tried = trying ? ITEM_BY_ID.get(trying) : undefined;
     const view: Loadout = tried?.slot ? { ...loadout, [tried.slot]: tried.id } : loadout;
-    const vehicle = (view.vehicle ?? 'ship9k') as 'ship9k' | 'car9k' | 'plow';
+    const vehicle = (view.vehicle ?? '9kship') as '9kship' | '9kcar' | 'plow';
     const parts = ITEMS.filter((i) => i.kind === 'shipPart' && (i.stage ?? 1) >= 2 && (owned.has(i.id) || i.id === trying));
     const hullBuilt = ITEMS.filter((i) => i.kind === 'shipPart' && i.stage === 1 && owned.has(i.id)).length;
     const shelf = ITEMS.filter((i) => i.kind === 'display' && (owned.has(i.id) || i.id === trying));
@@ -232,7 +232,7 @@ export function GarageView() {
                             </div>
                             <figcaption className="text-center text-xs text-color_text_sec">
                                 <span className="font-semibold text-color_text">{c.items[vehicle]?.name}</span>
-                                {vehicle === 'ship9k' && <span className="block">{fill(c.hullBuilt, { n: hullBuilt })}</span>}
+                                {vehicle === '9kship' && <span className="block">{fill(c.hullBuilt, { n: hullBuilt })}</span>}
                             </figcaption>
                         </figure>
                     </div>

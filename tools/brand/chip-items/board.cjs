@@ -13,7 +13,7 @@ module.exports = async function board(files) {
     fs.mkdirSync(OUT, { recursive: true });
     const uri = (n) => `data:image/svg+xml;base64,${Buffer.from(files[n]).toString('base64')}`;
     const stack = (names) => `<div class="stack">${names.map((n) => `<img src="${uri(n)}">`).join('')}</div>`;
-    const acc = ['hat-builder', 'beanie', 'helmet', 'headband', 'goggles', 'sunglasses', 'scarf-xmas', 'parka', 'backpack'];
+    const acc = ['hat-builder', 'beanie', 'helmet', 'headband', 'goggles', 'sunglasses', 'scarf-winter', 'parka', 'backpack'];
     const chip = acc
         .map((id) => {
             const back = id === 'backpack' ? ['backpack.svg', 'chip-base.svg', 'backpack-strap.svg'] : ['chip-base.svg', `${id}.svg`];
@@ -22,8 +22,8 @@ module.exports = async function board(files) {
         .join('');
     const outfit = `<figure>${stack(['backpack.svg', 'chip-base.svg', 'backpack-strap.svg', 'parka.svg', 'goggles.svg', 'beanie.svg'])}<figcaption>parka + goggles + beanie + backpack</figcaption></figure>`;
     const parts = Object.keys(files).filter((n) => /^part-[a-z]+\.svg$/.test(n));
-    const ship = `<figure><div class="stack sq"><img src="${uri('ship9k.svg')}">${parts.map((n) => `<img src="${uri(n)}">`).join('')}</div><figcaption>9KShip (PR #187) + 9 món lắp thêm</figcaption></figure>`;
-    const rides = ['car9k', 'plow'].map((id) => `<figure><img style="width:100%" src="${uri(`${id}.svg`)}"><figcaption>${id} (PR #187)</figcaption></figure>`).join('');
+    const ship = `<figure><div class="stack sq"><img src="${uri('9kship.svg')}">${parts.map((n) => `<img src="${uri(n)}">`).join('')}</div><figcaption>9KShip (PR #187) + 9 món lắp thêm</figcaption></figure>`;
+    const rides = ['9kcar', 'plow'].map((id) => `<figure><img style="width:100%" src="${uri(`${id}.svg`)}"><figcaption>${id} (PR #187)</figcaption></figure>`).join('');
     const icons = Object.keys(files)
         .filter((n) => n.endsWith('-icon.svg'))
         .map((n) => `<figure class="ic"><img src="${uri(n)}"><figcaption>${n.replace('-icon.svg', '')}</figcaption></figure>`)

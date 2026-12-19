@@ -131,7 +131,7 @@ const ACC = {
         icon: '40 62 120 40',
     },
     /** Khăn len đỏ mùa đông ("Mùa Giáng Sinh 2026"): replaces the blue scarf, same cut, knitted stripes. */
-    'scarf-xmas': {
+    'scarf-winter': {
         layer: [
             `<path d="M124 130L138 166L124 170L114 136Z" fill="${X.red}" ${ol()}/>`,
             `<path d="M120 146L132 142M124 156L135 152" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
@@ -182,7 +182,7 @@ const ANCHOR = { left: 72, right: 128, top: 18, shoulder: 44, base: 190, mid: 10
 const FIT_TO_SHIP = {
     'part-legs': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -8)',
     'part-chute': 'translate(14 -6)',
-    'part-heatshield': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -4)',
+    'part-heat-shield': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -4)',
     // Left side, between the solar wing and the fin.
     'part-sunshade': 'translate(-20 80) scale(1 0.65)',
     // At window height, pushed clear of the hull.
@@ -267,7 +267,7 @@ const PART = {
         box: '20 40 160 152',
     },
     /** Sao Kim: a white heat shield under the ship (about 465 °C at the ground). */
-    'part-heatshield': {
+    'part-heat-shield': {
         layer: [
             `<path d="M60 188Q100 176 140 188L136 200Q100 212 64 200Z" fill="#F1F5F9" ${ol()}/>`,
             `<path d="M76 186L78 204M92 183L93 206M108 183L107 206M124 186L122 204" stroke="${X.steel}" stroke-width="2"/>`,
@@ -356,7 +356,7 @@ const DECAL = {
         `<path d="M8 62A42 12 -14 0 0 92 42" fill="none" stroke="${C.night}" stroke-width="1.6" opacity="0.5"/>`,
     ],
     /** Hoa mai (Tết): five yellow petals. */
-    'decal-tet': [
+    'decal-blossom': [
         ...[0, 72, 144, 216, 288].map((a) => `<ellipse cx="50" cy="30" rx="13" ry="18" fill="#FDE047" ${ol(2.6)} transform="rotate(${a} 50 50)"/>`),
         `<circle cx="50" cy="50" r="10" fill="${C.orange}" ${ol(2.6)}/>`,
         ...[0, 72, 144, 216, 288].map((a) => `<path d="M50 50L50 40" stroke="${C.brown}" stroke-width="2" transform="rotate(${a + 36} 50 50)"/>`),
@@ -379,7 +379,7 @@ const DISPLAY = {
         `<path d="${star(50, 40, 8)}" fill="#fff" opacity="0.9"/>`,
     ],
     /** Mẫu đá Mặt Trăng (a cast copy on a plinth, like the ones in museums). */
-    'shelf-moonrock': [
+    'shelf-moon-rock': [
         `<rect x="24" y="74" width="52" height="18" rx="3" fill="${C.brown}" ${ol()}/>`,
         `<path d="M30 74Q26 52 40 44Q50 34 62 42Q76 46 72 62Q72 72 68 74Z" fill="${X.rock}" ${ol()}/>`,
         `<circle cx="44" cy="56" r="4" fill="${X.steelDark}" opacity="0.6"/><circle cx="58" cy="50" r="3" fill="${X.steelDark}" opacity="0.6"/><circle cx="60" cy="64" r="2.4" fill="${X.steelDark}" opacity="0.6"/>`,
@@ -426,7 +426,7 @@ function build() {
     const paints = { 'paint-classic': ['#F8FAFC', '#F97316'], 'paint-sunset': ['#F97316', '#FBBF24'], 'paint-night': ['#1E1B4B', '#FBBF24'], 'paint-snow': ['#E0F2FE', '#0EA5E9'] };
     for (const [id, [h, t]] of Object.entries(paints)) files[`${id}-icon.svg`] = svg('0 0 100 100', swatch(h, t));
     // The three vehicles: PR #187's drawings, copied unchanged (layer and tile alike).
-    const vehicles = { ship9k: '9kship.svg', car9k: 'chip-lai-9kcar.svg', plow: 'chip-lai-xe-ui-tuyet.svg' };
+    const vehicles = { '9kship': '9kship.svg', '9kcar': 'chip-lai-9kcar.svg', plow: 'chip-lai-xe-ui-tuyet.svg' };
     for (const [id, file] of Object.entries(vehicles)) {
         const src = path.join(ROOT, 'docs/brand/chip-fox', file);
         if (!fs.existsSync(src)) throw new Error(`docs/brand/chip-fox/${file} is missing: merge claude/linh-vat-cao-chip first`);

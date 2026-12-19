@@ -42,14 +42,15 @@ Mã: `src/lib/chip-items/catalog.ts`. Chữ 12 ngôn ngữ: `src/app/chip/garage
 
 | id | Tên | Cách nhận |
 |---|---|---|
-| `ship9k` | 9KShip | Có sẵn từ đầu |
-| `car9k` | 9KCar (xe tự hành 6 bánh) | Xong chặng 2 · Mặt Trăng |
+| `9kship` | 9KShip | Có sẵn từ đầu |
+| `9kcar` | 9KCar (xe tự hành 6 bánh) | Xong chặng 2 · Mặt Trăng |
 | `plow` | Xe ủi tuyết | Chơi 3 lượt game Xe ủi tuyết |
 
-Bản gốc ba phương tiện do PR #187 vẽ (`docs/brand/chip-fox/9kship.svg`, `chip-lai-9kcar.svg`, `chip-lai-xe-ui-tuyet.svg`), có từ 19/12/2026 chiều. `tools/brand/chip-items/make.cjs` **chép nguyên** sang `public/brand/chip-items/{ship9k,car9k,plow}.svg`, không vẽ lại.
+Bản gốc ba phương tiện do PR #187 vẽ (`docs/brand/chip-fox/9kship.svg`, `chip-lai-9kcar.svg`, `chip-lai-xe-ui-tuyet.svg`), có từ 19/12/2026 chiều. `tools/brand/chip-items/make.cjs` **chép nguyên** sang `public/brand/chip-items/{9kship,9kcar,plow}.svg`, không vẽ lại.
 - Bộ phận tàu vẽ quanh một thân hẹp rồi được dời lên thân 9KShip bằng `FIT_TO_SHIP` (đồ bên hông đẩy ra, đồ giữa thân giãn ngang). 9KShip đổi dáng thì chạy lại `--board` để kiểm.
 - Vị trí nhãn dán và dải màu của từng xe nằm trong `VEHICLE` (`src/app/chip/garage/garage-view.tsx`), theo đơn vị của chính bản vẽ.
-- **Sơn hiện chỉ đổi dải viền** (dải cam và mũi tàu). Muốn đổi cả màu thân thì hàm vẽ của PR #187 cần nhận tham số màu (`ship9k({ hull, trim })`); khi có, `make.cjs` vẽ sẵn mỗi màu một file.
+- **Sơn hiện chỉ đổi dải viền** (dải cam và mũi tàu).
+- **Hình chính thức sẽ đến từ PR #195** (nhánh `claude/9kship-art`, phiên phương tiện; PM báo 19/12/2026). Bản vẽ của #187 dùng ở đây chỉ là bản tạm. #195 có sẵn sơn 3 vai trò (thân, nhấn, dải) và điểm neo cho 9 món và 5 nhãn dán; phiên đó sẽ thay hình trong Garage, cập nhật `VEHICLE`, `FIT_TO_SHIP` và ô màu `paint-classic`.
 
 ### 3.2 Bộ phận 9KShip: mỗi chặng một món, đúng khoa học thật
 
@@ -100,7 +101,7 @@ Chuyên gia cần kiểm lại câu chữ khoa học như mọi nội dung khác
 | `beanie` | Mũ len | đầu | Chuỗi 7 ngày chơi |
 | `helmet` | Mũ phi hành gia | đầu | Xong chặng 1 |
 | `headband` | Băng đô kỷ lục | đầu | Phá 5 kỷ lục của chính mình |
-| `scarf-xmas` | Khăn len đỏ | cổ | **Mùa Giáng Sinh 2026**: xong 1 chặng (tới 31/12). **Lỡ mùa:** đạt cấp 4, bất cứ lúc nào |
+| `scarf-winter` | Khăn len đỏ | cổ | **Mùa Giáng Sinh 2026**: xong 1 chặng (tới 31/12). **Lỡ mùa:** đạt cấp 4, bất cứ lúc nào |
 | `sunglasses` | Kính lọc nắng | mặt | Xong chặng 10 |
 | `parka` | Áo phao | cổ | Xong chặng 9 |
 
@@ -118,7 +119,7 @@ Mũ len có chỗ cho hai tai; mũ phi hành gia bao trọn đầu. Vì cả hai
 | `decal-earth` | Trái Đất | Xong chặng 1 |
 | `decal-boot` | Dấu giày Mặt Trăng | Xong chặng 2 |
 | `decal-rings` | Vành đai Sao Thổ | Xong chặng 7 |
-| `decal-tet` | Hoa mai | **Tết 2027**: 10 ngày thử thách (tới 20/02/2027). **Lỡ mùa:** chuỗi 14 ngày |
+| `decal-blossom` | Hoa mai | **Tết 2027**: 10 ngày thử thách (tới 20/02/2027). **Lỡ mùa:** chuỗi 14 ngày |
 
 Sơn chỉ là hai màu, thân và viền (học từ livery của OpenTTD): thêm màu không cần vẽ thêm.
 
@@ -127,7 +128,7 @@ Sơn chỉ là hai màu, thân và viền (học từ livery của OpenTTD): th�
 | id | Tên | Cách nhận |
 |---|---|---|
 | `shelf-globe` | Quả địa cầu | Đạt cấp 2 |
-| `shelf-moonrock` | Mẫu đá Mặt Trăng (bản đúc) | Xong chặng 2 |
+| `shelf-moon-rock` | Mẫu đá Mặt Trăng (bản đúc) | Xong chặng 2 |
 | `shelf-trophy` | Cúp kỷ lục | Phá 20 kỷ lục của chính mình |
 
 Đồ trưng bày và bộ phận tàu **không cần chọn**: có là hiện, như hiện vật trong bảo tàng.
@@ -262,7 +263,7 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 
 **Chưa bằng**
 - Chưa có hoạt ảnh khi mặc (Rocket League quay xe 360°). Nên thêm: Chíp nhún và lấp lánh khi đổi đồ, tôn trọng giảm chuyển động.
-- Sơn mới đổi dải viền, chưa đổi cả thân xe (chờ tham số màu từ PR #187, mục 3.1).
+- Sơn mới đổi dải viền, chưa đổi cả thân xe (chờ hình chính thức của PR #195, mục 3.1).
 - Chưa có lọc "đã có / chưa có" và sắp theo "sắp mở". Với 38 món chưa cần; trên 60 món thì nên thêm.
 
 Ảnh chụp: `docs/brand/chip-items/garage-*.png`. Bảng duyệt hình: `docs/brand/chip-items/board-{sang,toi}.png`.

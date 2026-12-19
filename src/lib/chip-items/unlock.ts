@@ -112,7 +112,7 @@ export type Loadout = Record<Slot, string | null>;
 
 /** Chíp as drawn: the ship, the blue scarf, the classic paint and the star. */
 export const DEFAULT_LOADOUT: Loadout = {
-    vehicle: 'ship9k',
+    vehicle: '9kship',
     head: null,
     face: null,
     neck: 'scarf-blue',
