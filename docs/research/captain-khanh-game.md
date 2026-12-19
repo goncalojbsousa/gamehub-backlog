@@ -52,7 +52,7 @@ Kết luận cổng 2: **chưa đạt**. Nếu bỏ hết ảnh người thật 
 | `zlib.js` trong `index.html` | imaya/zlib.js | MIT | Đạt. |
 | `physicsData` (`script/class/body.lua`) | Sinh bằng PhysicsEditor | Là dữ liệu do công cụ tạo, thuộc người làm game | Đạt. |
 | Hình vẽ gốc (tê giác, poster, hành tinh, nút, font vẽ sẵn) | Có vẻ là của Big Deal Studio | Không ghi | Cần chủ repo xác nhận quyền. |
-| **Ảnh người thật**: `image/play/character1.png`, `image/play/idel/*`, `image/control/win-illo.png`, `image/control/fail-illo.png`, mặt cạnh chữ "RHINO" ở menu | Ảnh chụp | Không có giấy đồng ý | **Trượt.** Có ít nhất 4–5 người khác nhau, trong đó có người mặc trang phục hầu gái. Cần sự đồng ý bằng văn bản của từng người, hoặc gỡ. |
+| **Ảnh người thật**: `image/play/character1.png`, `image/play/idel/*`, `image/control/win-illo.png`, `image/control/fail-illo.png`, mặt cạnh chữ "RHINO" ở menu | Ảnh chụp | Không có giấy đồng ý | **Trượt.** Có ít nhất 4–5 người khác nhau. Cần sự đồng ý bằng văn bản của từng người, hoặc gỡ. |
 | Ảnh thực phẩm, vitamin, giày, bình nước trên bản đồ màn | Không ghi; trông như ảnh stock hoặc ảnh do AI tạo | Không rõ | Trượt (luật 05: "không rõ nguồn ảnh"). Đôi giày chạy có sọc giống mẫu giày có thương hiệu, cần kiểm. |
 | Logo "Racing Cars" trên hành tinh màn 1 | Không rõ | Không rõ | Có thể là logo của đơn vị khác. Gỡ. |
 | 15 file `audio/*.mp3` | Không ghi | Không rõ | Cần chủ repo khai nguồn, hoặc thay bằng tiếng CC0. |
