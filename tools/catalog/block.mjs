@@ -6,6 +6,6 @@ export const BLOCK = [
   ['adult/violence', /\b(sexy|sex|kiss\w*|dating|girlfriend|boyfriend|bikini|pregnan\w*|surgery|blood\w*|gore|murder|kill(?:er|ing)?|torture|horror|scary|creepy|backrooms|zombie\w*|serial|drunk|drink\w*|love test\w*|handgun|gun simulator|rob a bank|robbery|heist|assassin\w*|evil inside|beer|alcohol|vodka|cigarette|smok\w*|weapon shop|prank|toilet|slap|crush love|love tester|wedding night|nightclub|strip)\b/i],
   ['wrong language', /\b(t[aä]gliche\w*|dagelijkse|b[uú]squeda|palabra|woordzoeker|l[uü]ckenkreuzwort|arabic|la boutique|bullee|eclateurs|paspuzzel)\b/i],
   // Owner rule 18/12/2026: no aliens, UFOs or unverified mysterious phenomena (docs/quy-tac A8).
-  ['unverified lore', /\b(aliens?|ufos?|extra-?terrestrials?|martians?|flying saucers?|abduct\w*|area ?51|roswell|bermuda triangle|bigfoot|yeti|loch ness|nessie|crop circles?|paranormal|haunted|poltergeists?|psychic)\b/i],
+  ['unverified lore', /\b(aliens?|ufos?|extra-?terrestrials?|martians?|flying saucers?|abduct\w*|area ?51|roswell|bermuda triangle|bigfoot|yeti|loch ness|nessie|crop circles?|paranormal|haunted|poltergeists?|psychic|demons?|demonic|devils?|satan\w*)\b/i],
   ['online multiplayer', /\b(multiplayer|online pvp|\.io\b|io game|chat)\b/i],
 ];

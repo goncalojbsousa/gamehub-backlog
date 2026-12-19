@@ -185,7 +185,7 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
                                     {t('daily.play')}
                                 </Link>
                                 {compact ? (
-                                    <Link href="/daily" className="text-sm text-color_text_sec underline-offset-2 hover:underline">
+                                    <Link href="/daily" className="inline-flex min-h-11 items-center px-1 text-sm text-color_text_sec underline-offset-2 hover:underline">
                                         {t('daily.open')}
                                     </Link>
                                 ) : null}
@@ -235,7 +235,7 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
                                 {t('daily.play')}
                             </Link>
                             {compact ? (
-                                <Link href="/daily" className="text-sm text-color_text_sec underline-offset-2 hover:underline">
+                                <Link href="/daily" className="inline-flex min-h-11 items-center px-1 text-sm text-color_text_sec underline-offset-2 hover:underline">
                                     {t('daily.open')}
                                 </Link>
                             ) : null}
