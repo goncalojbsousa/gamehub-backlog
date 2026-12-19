@@ -5782,6 +5782,16 @@ const zh: Catalogue = {
         "我有点困了。休息一下吧？",
     "chip.card.say.asleep":
         "Chip 睡着了。明天见！",
+    "garage.homeCard":
+        "车库",
+    "garage.homeCardLabel":
+        "打开 Chip 的车库",
+    "chip.garage.title":
+        "Chip 的车库",
+    "chip.garage.desc":
+        "给 Chip 的帽子、护目镜和围巾，还有 9KShip 的零件。玩游戏、走旅程就能获得，下一件是什么一目了然。",
+    "chip.garage.cta":
+        "打开车库",
 };
 
 export default zh;

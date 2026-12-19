@@ -5782,6 +5782,16 @@ const es: Catalogue = {
         "Tengo un poco de sueño. ¿Descansamos?",
     "chip.card.say.asleep":
         "Chip está dormido. ¡Hasta mañana!",
+    "garage.homeCard":
+        "Garaje",
+    "garage.homeCardLabel":
+        "Abrir el garaje de Chip",
+    "chip.garage.title":
+        "El garaje de Chip",
+    "chip.garage.desc":
+        "Gorros, gafas y bufandas para Chip, y piezas para la 9KShip. Se ganan jugando y avanzando en el Viaje, y siempre sabes qué viene después.",
+    "chip.garage.cta":
+        "Abrir el garaje",
 };
 
 export default es;

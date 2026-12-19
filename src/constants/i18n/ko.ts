@@ -5782,6 +5782,16 @@ const ko: Catalogue = {
         "조금 졸려. 잠깐 쉴까?",
     "chip.card.say.asleep":
         "Chip은 자고 있어. 내일 만나!",
+    "garage.homeCard":
+        "차고",
+    "garage.homeCardLabel":
+        "Chip의 차고 열기",
+    "chip.garage.title":
+        "Chip의 차고",
+    "chip.garage.desc":
+        "Chip의 모자, 고글, 목도리와 9KShip 부품. 게임을 하고 여정을 따라가면 받을 수 있고, 다음에 무엇을 받을지 늘 알 수 있어요.",
+    "chip.garage.cta":
+        "차고 열기",
 };
 
 export default ko;

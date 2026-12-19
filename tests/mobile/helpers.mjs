@@ -37,6 +37,7 @@ export const PAGES = [
     '/chip',
     // Nhà của Chíp (doc 45): garden, care buttons, growth card.
     '/chip/home',
+    '/chip/garage',
     '/leaderboard',
     '/friends',
     '/family',

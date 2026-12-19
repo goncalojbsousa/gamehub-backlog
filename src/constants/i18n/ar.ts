@@ -5782,6 +5782,16 @@ const ar: Catalogue = {
         "أنا نعسان قليلًا. هل نستريح؟",
     "chip.card.say.asleep":
         "Chip نائم. نلتقي غدًا!",
+    "garage.homeCard":
+        "المرآب",
+    "garage.homeCardLabel":
+        "افتح مرآب Chip",
+    "chip.garage.title":
+        "مرآب Chip",
+    "chip.garage.desc":
+        "قبعات ونظارات وأوشحة لـ Chip، وقطع للمركبة 9KShip. تحصل عليها باللعب والتقدم في الرحلة، وتعرف دائمًا ما الذي سيأتي بعد ذلك.",
+    "chip.garage.cta":
+        "افتح المرآب",
 };
 
 export default ar;

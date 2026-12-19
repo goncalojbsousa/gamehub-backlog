@@ -5782,6 +5782,16 @@ const ja: Catalogue = {
         "ちょっとねむいな。ひと休みしよう？",
     "chip.card.say.asleep":
         "Chipはねています。また明日ね！",
+    "garage.homeCard":
+        "ガレージ",
+    "garage.homeCardLabel":
+        "Chip のガレージを開く",
+    "chip.garage.title":
+        "Chip のガレージ",
+    "chip.garage.desc":
+        "Chip の帽子やゴーグル、マフラー、そして 9KShip のパーツ。ゲームで遊んで旅を進めるともらえて、次に何がもらえるかいつでも分かります。",
+    "chip.garage.cta":
+        "ガレージを開く",
 };
 
 export default ja;

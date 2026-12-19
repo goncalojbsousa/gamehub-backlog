@@ -5782,6 +5782,16 @@ const ru: Catalogue = {
         "Я немного хочу спать. Отдохнём?",
     "chip.card.say.asleep":
         "Chip спит. До завтра!",
+    "garage.homeCard":
+        "Гараж",
+    "garage.homeCardLabel":
+        "Открыть гараж Chip",
+    "chip.garage.title":
+        "Гараж Chip",
+    "chip.garage.desc":
+        "Шапки, очки и шарфы для Chip и детали для 9KShip. Их получают за игру и путь по Путешествию, и всегда известно, что будет дальше.",
+    "chip.garage.cta":
+        "Открыть гараж",
 };
 
 export default ru;

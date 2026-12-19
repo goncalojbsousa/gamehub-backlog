@@ -45,6 +45,8 @@ const BUDGETS = {
     '/chip/page': 175,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
     '/chip/home/page': 175,
+    // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
+    '/chip/garage/page': 175,
     // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
     '/chip/family/page': 165,
     // Bảng xếp hạng: server-rendered cards, no board script on this page.

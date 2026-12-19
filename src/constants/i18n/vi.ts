@@ -5784,6 +5784,16 @@ const vi = {
         "Mình hơi buồn ngủ. Nghỉ chút nhé?",
     "chip.card.say.asleep":
         "Chip đang ngủ. Mai gặp nhé!",
+    "garage.homeCard":
+        "Garage",
+    "garage.homeCardLabel":
+        "Mở Garage của Chip",
+    "chip.garage.title":
+        "Garage của Chip",
+    "chip.garage.desc":
+        "Mũ, kính, khăn cho Chip và đồ lắp cho tàu 9KShip. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.",
+    "chip.garage.cta":
+        "Mở Garage",
 };
 
 export type TranslationKey = keyof typeof vi;

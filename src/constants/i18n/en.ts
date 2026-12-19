@@ -5782,6 +5782,16 @@ const en: Catalogue = {
         "I’m a bit sleepy. Shall we rest?",
     "chip.card.say.asleep":
         "Chip is asleep. See you tomorrow!",
+    "garage.homeCard":
+        "Garage",
+    "garage.homeCardLabel":
+        "Open Chip's Garage",
+    "chip.garage.title":
+        "Chip's Garage",
+    "chip.garage.desc":
+        "Hats, goggles and scarves for Chip, and parts for the 9KShip. Earn them by playing and travelling the Journey, and always know what comes next.",
+    "chip.garage.cta":
+        "Open the Garage",
 };
 
 export default en;
