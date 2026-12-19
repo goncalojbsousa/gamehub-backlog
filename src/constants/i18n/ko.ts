@@ -5966,6 +5966,12 @@ const ko: Catalogue = {
         "30일간 이 사람에 대한 신고 {n}건",
     "moment.adm.blocked":
         "{time}까지 보내기 막힘",
+    "snowShow.cta":
+        "이 게임 해 봐!",
+    "snowShow.skip":
+        "건너뛰기",
+    "snowShow.label":
+        "Chip이 눈을 치우고 게임을 추천해요",
     "search.finderLine":
         "아래에 도우미가 고른 게임이 있어요.",
 };

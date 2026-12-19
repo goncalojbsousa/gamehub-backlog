@@ -5966,6 +5966,12 @@ const ja: Catalogue = {
         "30日間でこの人への報告 {n} 件",
     "moment.adm.blocked":
         "{time} まで送信停止中",
+    "snowShow.cta":
+        "このゲームで遊ぼう！",
+    "snowShow.skip":
+        "スキップ",
+    "snowShow.label":
+        "Chip が雪をどけてゲームをおすすめ",
     "search.finderLine":
         "下でアシスタントがあなたに合うゲームを選びました。",
 };

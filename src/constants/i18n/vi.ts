@@ -5968,6 +5968,12 @@ const vi = {
         "{n} báo cáo về người này trong 30 ngày",
     "moment.adm.blocked":
         "Đang khoá gửi tới {time}",
+    "snowShow.cta":
+        "Chơi game này nha!",
+    "snowShow.skip":
+        "Bỏ qua",
+    "snowShow.label":
+        "Chip ủi tuyết và gợi ý game",
     "search.finderLine":
         "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
 };

@@ -5966,6 +5966,12 @@ const pt: Catalogue = {
         "{n} denúncias sobre esta pessoa em 30 dias",
     "moment.adm.blocked":
         "Envio bloqueado até {time}",
+    "snowShow.cta":
+        "Jogue este jogo!",
+    "snowShow.skip":
+        "Pular",
+    "snowShow.label":
+        "Chip tira a neve e sugere jogos",
     "search.finderLine":
         "O assistente escolheu alguns jogos para você abaixo.",
 };

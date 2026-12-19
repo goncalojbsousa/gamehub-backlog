@@ -5966,6 +5966,12 @@ const es: Catalogue = {
         "{n} denuncias sobre esta persona en 30 días",
     "moment.adm.blocked":
         "Envíos bloqueados hasta {time}",
+    "snowShow.cta":
+        "¡Juega a este!",
+    "snowShow.skip":
+        "Saltar",
+    "snowShow.label":
+        "Chip quita la nieve y sugiere juegos",
     "search.finderLine":
         "El buscador eligió algunos juegos para ti abajo.",
 };

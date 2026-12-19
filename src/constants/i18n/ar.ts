@@ -5966,6 +5966,12 @@ const ar: Catalogue = {
         "{n} بلاغات عن هذا الشخص خلال 30 يومًا",
     "moment.adm.blocked":
         "ممنوع من الإرسال حتى {time}",
+    "snowShow.cta":
+        "العب هذه اللعبة!",
+    "snowShow.skip":
+        "تخطٍّ",
+    "snowShow.label":
+        "Chip يزيل الثلج ويقترح ألعابًا",
     "search.finderLine":
         "اختار المساعد لك بعض الألعاب في الأسفل.",
 };

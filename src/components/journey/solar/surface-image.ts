@@ -15,8 +15,11 @@ import type { Texture } from './textures';
 
 export const SOLAR_DIR = '/planets/solar';
 
-/** Credit line the pages show under the pictures (CC BY 4.0 asks for it). */
-export const IMAGE_CREDIT = 'Ảnh bề mặt: Solar System Scope (CC BY 4.0) · NASA';
+/**
+ * Credit line the pages show under the pictures (CC BY 4.0 asks for it). Names and licence only,
+ * no Vietnamese label: the line shows as is in all 12 languages (QA 19/12/2026).
+ */
+export const IMAGE_CREDIT = '© Solar System Scope (CC BY 4.0) · NASA';
 export const IMAGE_CREDIT_URL = 'https://www.solarsystemscope.com/textures/';
 
 /** The large pictures (2048 px) only where they show: a wide or dense screen. */

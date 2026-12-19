@@ -5966,6 +5966,12 @@ const hi: Catalogue = {
         "30 दिनों में इस व्यक्ति पर {n} रिपोर्ट",
     "moment.adm.blocked":
         "{time} तक भेजना बंद",
+    "snowShow.cta":
+        "यह गेम खेलो!",
+    "snowShow.skip":
+        "छोड़ें",
+    "snowShow.label":
+        "Chip बर्फ़ हटाकर गेम सुझाता है",
     "search.finderLine":
         "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
 };

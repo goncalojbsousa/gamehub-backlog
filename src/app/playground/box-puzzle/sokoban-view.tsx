@@ -188,7 +188,7 @@ export function SokobanView({ m = null, t: targetParam = null }: { m?: string | 
     const size = (label: string, value: number, set: (n: number) => void) => (
         <label className="flex items-center gap-2 text-sm text-color_text">
             {label}
-            <select value={value} onChange={(e) => set(Number(e.target.value))} className="rounded-lg border border-border_detail bg-color_main px-2 py-2">
+            <select value={value} onChange={(e) => set(Number(e.target.value))} className="min-h-11 rounded-lg border border-border_detail bg-color_main px-2 py-2 text-base sm:text-sm">
                 {Array.from({ length: MAX_SIDE - MIN_SIDE + 1 }, (_, i) => MIN_SIDE + i).map((n) => (
                     <option key={n} value={n}>{n}</option>
                 ))}

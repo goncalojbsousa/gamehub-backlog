@@ -5966,6 +5966,12 @@ const zh: Catalogue = {
         "30 天内关于此人的举报：{n}",
     "moment.adm.blocked":
         "禁止发送至 {time}",
+    "snowShow.cta":
+        "来玩这个游戏吧！",
+    "snowShow.skip":
+        "跳过",
+    "snowShow.label":
+        "Chip 推雪并推荐游戏",
     "search.finderLine":
         "助手在下方为你挑了几款游戏。",
 };

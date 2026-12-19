@@ -5966,6 +5966,12 @@ const ru: Catalogue = {
         "Жалоб на этого человека за 30 дней: {n}",
     "moment.adm.blocked":
         "Отправка запрещена до {time}",
+    "snowShow.cta":
+        "Сыграй в эту игру!",
+    "snowShow.skip":
+        "Пропустить",
+    "snowShow.label":
+        "Chip чистит снег и советует игры",
     "search.finderLine":
         "Помощник подобрал для тебя несколько игр ниже.",
 };
