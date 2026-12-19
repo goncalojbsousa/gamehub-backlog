@@ -5716,6 +5716,8 @@ const it: Catalogue = {
         "Sostieni Game9K: conti chiari, gioco sempre gratis",
     "seo.support.description":
         "Giocare su Game9K è sempre gratis. Il sostegno non sblocca nulla e non compra vittorie. Scopri dove andrebbero i soldi e come aiutare oggi, gratis.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Labirinto di Natale",
 };
 
 export default it;

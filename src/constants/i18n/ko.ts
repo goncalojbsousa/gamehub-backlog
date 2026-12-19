@@ -5716,6 +5716,8 @@ const ko: Catalogue = {
         "Game9K 후원: 투명하게, 게임은 언제나 무료",
     "seo.support.description":
         "Game9K에서 게임은 언제나 무료입니다. 후원해도 잠금 해제나 돈으로 이기는 일은 없습니다. 돈이 어디에 쓰일지, 오늘 무료로 돕는 방법을 확인하세요.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "크리스마스 미로",
 };
 
 export default ko;

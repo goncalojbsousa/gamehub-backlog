@@ -5716,6 +5716,8 @@ const en: Catalogue = {
         "Support Game9K: open books, always free to play",
     "seo.support.description":
         "Playing on Game9K is always free. Support unlocks nothing and wins nothing. See where the money would go, and how to help today for free.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Christmas Maze",
 };
 
 export default en;

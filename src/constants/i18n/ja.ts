@@ -5716,6 +5716,8 @@ const ja: Catalogue = {
         "Game9K を応援：すべて公開、遊ぶのはずっと無料",
     "seo.support.description":
         "Game9K で遊ぶのはずっと無料。応援しても遊べる範囲は変わらず、お金で勝つこともできません。お金の使い道と、今日から無料でできる応援を紹介します。",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "クリスマス迷路",
 };
 
 export default ja;
