@@ -12,6 +12,10 @@ import { modelFor, type Provider } from './finder-model';
  * produces, plus one friendly line. Games are still picked by `finder.ts` from
  * the selection, so it cannot invent a game.
  *
+ * Only a signed-in adult's question is sent here (ai-gate.ts, checked by
+ * /api/finder): guests, accounts without a birth year and minors stay on the
+ * word reader, so their text never leaves Game9K.
+ *
  * Providers, chosen by which key is set (or forced with FINDER_AI=groq|claude):
  *  - Groq, free tier, no credit card (GROQ_API_KEY from console.groq.com):
  *    OpenAI-compatible endpoint, default model `openai/gpt-oss-120b`, the

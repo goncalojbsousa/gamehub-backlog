@@ -100,6 +100,10 @@ const Privacy = () => {
                 <h2 className="text-2xl font-semibold mt-8 mb-4 text-color_text">Data Sharing</h2>
 
                 <p className="leading-relaxed">
+                    The game finder (the question box on Search and Chíp) reads what you type on Game9K&apos;s own server. Only when you are signed in and your declared birth year shows you are 18 or over may a longer question (3 words or more) be sent to a language model (Groq or Anthropic Claude) to understand it, with nothing but the question itself: no name, email or player id. Game9K does not keep what you type. Questions from guests, accounts without a birth year and anyone under 18 are never sent outside Game9K.
+                </p>
+
+                <p className="leading-relaxed">
                     We do not share your personal information with third parties (Microsoft Clarity, used only with your consent, receives no name, email or player id), except where required by law or to protect our rights. We use a third-party database service to store information, but only we have access to this data, and the database provider does not have access to the content or can share it.
                 </p>
 
@@ -162,7 +166,7 @@ const Privacy = () => {
 
             <div className="mt-12 pt-6 border-t border-border_detail">
                 <p className="text-sm text-color_text_sec">
-                    Last updated: 19/12/2026 (December 19, 2026): added the Microsoft Clarity section
+                    Last updated: 19/12/2026 (December 19, 2026): added the Microsoft Clarity section and the game finder note
                 </p>
             </div>
         </div>
