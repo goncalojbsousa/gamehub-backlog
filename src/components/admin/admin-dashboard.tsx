@@ -15,7 +15,7 @@ import { FeedbackPanel } from './feedback-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/feedback/copy';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare } from 'react-icons/fi';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart } from 'react-icons/fi';
 import Link from 'next/link';
 
 /**
@@ -105,6 +105,8 @@ export const AdminDashboard: React.FC = () => {
           <Link href="/admin/expert" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiAward /></span><span>{t('xp.tab')}</span></Link>
           {/* S7: planet reports from the 9K map (docs/nghiep-vu/20-noi-con-lai-v5.md §2). */}
           <Link href="/admin/planets" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiFlag /></span><span>{t('s7.admin.planetsTab')}</span></Link>
+          {/* Doc 36: sponsors that lend their name to a seasonal event (admin tool, Vietnamese). */}
+          <Link href="/admin/sponsors" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiHeart /></span><span>Nhà tài trợ</span></Link>
         </div>
       </div>
 

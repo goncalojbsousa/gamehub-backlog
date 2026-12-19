@@ -8,6 +8,7 @@ import { vnDay } from '@/src/lib/player/ids';
 import { EventView } from './event-view';
 import { pageMeta } from '@/src/lib/seo/meta';
 import { SeasonParentLink } from '@/src/components/love-season/season-banner';
+import { approvedSponsors } from '@/src/lib/sponsors/server';
 
 /** Every event is known at build time; its numbers load in the browser. */
 export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ slug }));
@@ -32,6 +33,8 @@ export default async function EventPage({ params }: PageProps) {
     if (!event) notFound();
     // The headline game only if it is still playable (an admin can hide any game).
     const featureTitle = event.featured ? (await playableGames()).find((g) => g.id === event.featured?.id)?.title : undefined;
+    // Doc 36 · approved sponsors of this event ([] before the migration or without a database).
+    const sponsors = await approvedSponsors(slug);
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
@@ -41,7 +44,7 @@ export default async function EventPage({ params }: PageProps) {
                     <SeasonParentLink />
                 </div>
             ) : null}
-            <EventView slug={slug} initialDay={vnDay()} featureTitle={featureTitle} />
+            <EventView slug={slug} initialDay={vnDay()} featureTitle={featureTitle} sponsors={sponsors} />
             <div className="mt-16">
                 <Footer />
             </div>
