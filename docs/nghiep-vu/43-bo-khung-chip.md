@@ -142,7 +142,7 @@ Ghi theo hiểu biết của nhóm về Poki và CrazyGames, chưa mở lại tr
 | Cờ vua 3D | co-vua-3d | ✅ | — | ✅ | Bàn 3D kín khung; `won`, theo mức |
 | Gấp chuỗi | gap-chuoi | — | — | ✅ | Màn kết thúc riêng: Chíp đặt vào đó. Không có màn chờ. Đã có lời dẫn (coach) riêng. |
 | Cờ vua Thang Đấu | co-vua-thang-dau | — | — | — | **Chưa áp.** Có 8 đối thủ biết nói, bong bóng lời thoại và màn kết thúc riêng. Thêm Chíp thì hai nhân vật nói cùng lúc. Nếu muốn, chỉ nên đặt Chíp ở đầu bảng thang đấu. |
-| Xe ủi tuyết | snow-plow | — | — | — | **Chưa áp, làm sau.** Một phiên khác đang sửa game này (nhánh `claude/xe-ui-tuyet-chip`), không đụng vào để tránh xung đột. Game cũng không dùng `shell.js`, nên khi làm sẽ gọi `G9KChip` trực tiếp. |
+| Xe ủi tuyết | snow-plow | — | — | — | **Chưa áp, làm sau.** Lúc làm bộ khung, một phiên khác đang sửa game này (nhánh `claude/xe-ui-tuyet-chip`, nay đã vào main), nên không đụng vào để tránh xung đột. Game không dùng `shell.js`: khi áp thì tải `chip-kit.js` và gọi `G9KChip` trực tiếp, trong một việc riêng. |
 
 ## Test
 
