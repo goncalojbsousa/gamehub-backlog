@@ -41,7 +41,8 @@ const BUDGETS = {
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
-    '/friends/[id]/page': 240,
+    // 241 (19/12/2026): the parents' corner on family groups (798d4cc) and the shared catalogue strings since then; main measured 240.4.
+    '/friends/[id]/page': 241,
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
     // 188 (18/12/2026): the browser-language note (P11) and the clearer lb.rules line in the Vietnamese catalogue every page carries (+0.3).
     // 189 (18/12/2026): the 16 own-game names (owngame.*.title) in the Vietnamese catalogue every page carries (+0.3).
