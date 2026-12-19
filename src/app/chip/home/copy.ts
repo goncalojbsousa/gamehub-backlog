@@ -1,20 +1,20 @@
 /**
- * Wording of "Nhà của Chíp" (/chip/home, docs/nghiep-vu/45-nuoi-chip.md). Vietnamese and
+ * Wording of "Nhà của Chip" (/chip/home, docs/nghiep-vu/45-nuoi-chip.md). Vietnamese and
  * English ship with the page; the other ten languages are in copy-locales/, loaded when chosen.
  *
  * Writing rules (mục 7, tested in tests/player/nuoi-chip.test.ts):
- * - Chíp says "mình" and calls the player "bạn"; every sentence at most 20 words.
- * - Never guilt: no "Chíp misses you", "Chíp is sad you left", "Chíp is starving",
- *   no countdown, no "one more game". Chíp suggests a break, never more play.
+ * - Chip says "mình" and calls the player "bạn"; every sentence at most 20 words.
+ * - Never guilt: no "Chip misses you", "Chip is sad you left", "Chip is starving",
+ *   no countdown, no "one more game". Chip suggests a break, never more play.
  * - Food never runs out and is never sold. Care gives no XP.
  */
 import { useLanguage } from '@/src/context/languageContext';
 import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
 const vi = {
-    title: 'Nhà của Chíp',
-    mine: 'Chíp của bạn',
-    growth: { baby: 'Chíp bé', kid: 'Chíp nhỏ', grown: 'Chíp lớn', navigator: 'Chíp hoa tiêu' },
+    title: 'Nhà của Chip',
+    mine: 'Chip của bạn',
+    growth: { baby: 'Chip bé', kid: 'Chip nhỏ', grown: 'Chip lớn', navigator: 'Chip hoa tiêu' },
     mood: { happy: 'Vui', excited: 'Hào hứng', curious: 'Tò mò', full: 'No bụng', craving: 'Thèm hạt dẻ', sleepy: 'Buồn ngủ', asleep: 'Đang ngủ' },
     say: {
         happy: 'Hôm nay mình chơi gì nhỉ?',
@@ -23,16 +23,16 @@ const vi = {
         full: 'No căng rồi, cảm ơn bạn!',
         craving: 'Hạt dẻ thơm quá, bạn cho mình một hạt nhé?',
         sleepy: 'Mình hơi buồn ngủ. Mình nghỉ chút, uống nước nhé?',
-        asleep: 'Chíp đang ngủ. Mai gặp nhé!',
+        asleep: 'Chip đang ngủ. Mai gặp nhé!',
     },
-    limitAsleep: 'Hôm nay mình chơi đủ rồi. Chíp đi ngủ đây, mai gặp nhé!',
-    careTitle: 'Chăm Chíp một chút',
+    limitAsleep: 'Hôm nay mình chơi đủ rồi. Chip đi ngủ đây, mai gặp nhé!',
+    careTitle: 'Chăm Chip một chút',
     careHint: 'Mỗi việc vài giây. Không làm cũng không sao.',
-    careResting: 'Chíp đang ngủ nên việc chăm cũng nghỉ. Mai mình chơi tiếp nhé.',
+    careResting: 'Chip đang ngủ nên việc chăm cũng nghỉ. Mai mình chơi tiếp nhé.',
     feed: 'Cho ăn',
     pet: 'Vuốt ve',
     sleep: 'Đi ngủ',
-    sleepWhen: 'khi Chíp buồn ngủ',
+    sleepWhen: 'khi Chip buồn ngủ',
     doneToday: 'Hôm nay rồi',
     food: { chestnut: 'Hạt dẻ', blueberry: 'Việt quất', apple: 'Táo' },
     fed: {
@@ -41,26 +41,26 @@ const vi = {
         apple: 'Táo giòn quá, cảm ơn bạn!',
     },
     feedHint: 'Chạm một món. Đồ ăn không bao giờ hết, không bán.',
-    petHint: 'Vuốt qua đầu Chíp vài lần, hoặc bấm nút Vuốt.',
+    petHint: 'Vuốt qua đầu Chip vài lần, hoặc bấm nút Vuốt.',
     petButton: 'Vuốt',
     petDone: 'Hihi, nhột quá! Cảm ơn bạn.',
     sleepDone: 'Chúc ngủ ngon. Mình gặp lại sau nhé!',
     close: 'Đóng',
-    play: 'Chơi game cùng Chíp',
-    playHint: 'Mỗi lượt chơi giúp Chíp đóng tàu 9KShip.',
-    growTitle: 'Chíp lớn lên',
+    play: 'Chơi game cùng Chip',
+    playHint: 'Mỗi lượt chơi giúp Chip đóng tàu 9KShip.',
+    growTitle: 'Chip lớn lên',
     growNext: '{next} ở chặng {stage}',
-    growDone: 'Chíp đã thành hoa tiêu!',
+    growDone: 'Chip đã thành hoa tiêu!',
     stageLine: 'Chặng {n}/10 · đóng tàu {percent}%',
     seasonDone: 'Đã đi hết 10 chặng',
-    noJourney: 'Chơi một lượt game để Chíp bắt đầu đóng tàu.',
-    tricksTitle: 'Trò Chíp đã học',
-    tricksHint: 'Mỗi cấp bậc, Chíp học thêm một trò.',
+    noJourney: 'Chơi một lượt game để Chip bắt đầu đóng tàu.',
+    tricksTitle: 'Trò Chip đã học',
+    tricksHint: 'Mỗi cấp bậc, Chip học thêm một trò.',
     tricks: ['Vẫy tay', 'Nhảy tại chỗ', 'Lộn một vòng', 'Cầm bản đồ', 'Tưới cây', 'Thắp đèn lồng', 'Chỉ đường bằng sao', 'Vẽ chòm sao', 'Thả đèn trời'],
     welcomeTitle: 'A, bạn đây rồi!',
     welcomeLine: 'Mình vừa ngủ một giấc thật đã. Đi chơi tiếp nhé?',
-    welcomeGift: 'Lúc bạn đi vắng, Chíp làm xong {gift}.',
-    welcomeOk: 'Cảm ơn Chíp!',
+    welcomeGift: 'Lúc bạn đi vắng, Chip làm xong {gift}.',
+    welcomeOk: 'Cảm ơn Chip!',
     gifts: {
         scarf: 'một chiếc khăn mới',
         drawing: 'một bức vẽ tàu 9KShip',
@@ -69,16 +69,16 @@ const vi = {
         'snow-globe': 'một quả cầu tuyết',
         'star-map': 'một tấm bản đồ sao',
     },
-    giftsTitle: 'Quà Chíp làm',
-    giftsEmpty: 'Chưa có quà. Khi bạn đi vắng vài ngày, Chíp sẽ làm quà chờ bạn.',
-    friend: 'Bạn thân của Chíp: {n}/7 ngày chăm',
+    giftsTitle: 'Quà Chip làm',
+    giftsEmpty: 'Chưa có quà. Khi bạn đi vắng vài ngày, Chip sẽ làm quà chờ bạn.',
+    friend: 'Bạn thân của Chip: {n}/7 ngày chăm',
     friendHint: 'Không cần liền nhau.',
-    friendDone: 'Bạn là bạn thân của Chíp!',
+    friendDone: 'Bạn là bạn thân của Chip!',
     homeTitle: 'Trên trang chủ',
-    showOnHome: 'Hiện Chíp trên trang chủ',
-    hideOnHome: 'Ẩn Chíp trên trang chủ',
-    promise: 'Chíp không bao giờ đói lả, ốm hay bỏ đi. Vắng vài ngày thì Chíp chỉ ngủ.',
-    loading: 'Chíp đang dậy…',
+    showOnHome: 'Hiện Chip trên trang chủ',
+    hideOnHome: 'Ẩn Chip trên trang chủ',
+    promise: 'Chip không bao giờ đói lả, ốm hay bỏ đi. Vắng vài ngày thì Chip chỉ ngủ.',
+    loading: 'Chip đang dậy…',
 };
 
 export type ChipHomeCopy = typeof vi;

@@ -1,17 +1,17 @@
 /**
- * Nuôi Chíp · giai đoạn 1 (docs/nghiep-vu/45-nuoi-chip.md, mục 2–8): the rules of
- * Chíp's mood and of the small care actions, as pure functions, plus the shape kept
+ * Nuôi Chip · giai đoạn 1 (docs/nghiep-vu/45-nuoi-chip.md, mục 2–8): the rules of
+ * Chip's mood and of the small care actions, as pure functions, plus the shape kept
  * on the device. No words here (they live in src/app/chip/home/copy.ts), so the
  * home card can import this without the page's wording.
  *
  * Hard rules this file enforces (mục 7):
  * - Nothing gets worse with time. There is no hunger meter, no dirt, no illness, and
  *   no mood that depends on how long the player was away, except "asleep".
- * - Two days or more away: Chíp has slept; the player is greeted and gets ONE small
+ * - Two days or more away: Chip has slept; the player is greeted and gets ONE small
  *   gift, the next one in a fixed list (no luck; 3 days or 30 days away give the same one gift).
- * - A care action counts once per Vietnam day; more taps only make Chíp react.
+ * - A care action counts once per Vietnam day; more taps only make Chip react.
  * - Care actions give no XP (quyết định 3, mục 11).
- * - Under-18 limit reached: Chíp is asleep and care rests too (luật 7).
+ * - Under-18 limit reached: Chip is asleep and care rests too (luật 7).
  */
 import { vnDay } from '@/src/lib/player/ids';
 import type { TrackEventBody } from '@/src/lib/player/types';
@@ -25,20 +25,20 @@ export type Food = (typeof FOODS)[number];
 export const MOODS = ['happy', 'excited', 'curious', 'full', 'craving', 'sleepy', 'asleep'] as const;
 export type ChipMood = (typeof MOODS)[number];
 
-/** Gifts Chíp made while the player was away, handed out in this order, then round again. */
+/** Gifts Chip made while the player was away, handed out in this order, then round again. */
 export const GIFTS = ['scarf', 'drawing', 'pinecone', 'lantern', 'snow-globe', 'star-map'] as const;
 export type Gift = (typeof GIFTS)[number];
 
-/** Days apart (Vietnam calendar) from which Chíp has had a long sleep. */
+/** Days apart (Vietnam calendar) from which Chip has had a long sleep. */
 export const AWAY_DAYS = 2;
-/** Played this long today (any device the store knows): Chíp gets sleepy and suggests a break. */
+/** Played this long today (any device the store knows): Chip gets sleepy and suggests a break. */
 export const LONG_PLAY_MS = 45 * 60_000;
 /** Night in Vietnam: from 21:00 to 06:00. */
 export const NIGHT_FROM_HOUR = 21;
 export const NIGHT_TO_HOUR = 6;
-/** A daytime nap, when Chíp was sleepy and was put to bed. */
+/** A daytime nap, when Chip was sleepy and was put to bed. */
 export const NAP_MS = 60 * 60_000;
-/** "Bạn thân của Chíp" counts this many different days (not in a row). */
+/** "Bạn thân của Chip" counts this many different days (not in a row). */
 export const FRIEND_DAYS = 7;
 
 export const CARE_META_PREFIX = 'chipCare:';
@@ -46,14 +46,14 @@ export const careMetaKey = (playerId: string) => `${CARE_META_PREFIX}${playerId}
 
 export interface ChipCareMeta {
     v: 1;
-    /** Last time a Chíp page was opened (ISO). */
+    /** Last time a Chip page was opened (ISO). */
     lastSeenAt: string | null;
-    /** Chíp was put to bed at (ISO); asleep until `wakeAt`. */
+    /** Chip was put to bed at (ISO); asleep until `wakeAt`. */
     sleptAt: string | null;
     wakeAt: string | null;
     /** Care action → the Vietnam day it last counted. */
     doneOn: Partial<Record<CareAction, string>>;
-    /** Food of the last meal, for Chíp's line. */
+    /** Food of the last meal, for Chip's line. */
     lastFood: Food | null;
     /** Different days with any care, at most FRIEND_DAYS kept. */
     careDays: string[];
@@ -61,7 +61,7 @@ export interface ChipCareMeta {
     giftIndex: number;
     /** Gifts received, in order (ids from GIFTS). */
     gifts: Gift[];
-    /** The player chose "Ẩn Chíp" on the home page. */
+    /** The player chose "Ẩn Chip" on the home page. */
     hidden: boolean;
 }
 
@@ -141,11 +141,11 @@ export interface MoodInput {
     highlight: boolean;
     /** A game tried for the first time today, or a new stage started. */
     newThing: boolean;
-    /** The player is on /chip/home: only there may Chíp crave a chestnut. */
+    /** The player is on /chip/home: only there may Chip crave a chestnut. */
     onChipHome: boolean;
 }
 
-/** Chíp's one mood label. The first rule that holds wins (mục 3.1). */
+/** Chip's one mood label. The first rule that holds wins (mục 3.1). */
 export function chipMood(input: MoodInput): ChipMood {
     const { now, meta } = input;
     const today = vnDay(now);
@@ -164,19 +164,19 @@ export function careDoneToday(meta: ChipCareMeta, action: CareAction, now: Date)
     return meta.doneOn[action] === vnDay(now);
 }
 
-/** Bed is allowed at night, when Chíp is sleepy, or when the under-18 limit is near. */
+/** Bed is allowed at night, when Chip is sleepy, or when the under-18 limit is near. */
 export function canPutToBed(mood: ChipMood): boolean {
     return mood === 'sleepy';
 }
 
-/** Care may be given unless the under-18 day limit is reached (Chíp is asleep then). */
+/** Care may be given unless the under-18 day limit is reached (Chip is asleep then). */
 export function careOpen(limit: LimitState): boolean {
     return limit !== 'hit';
 }
 
 export interface CareResult {
     meta: ChipCareMeta;
-    /** False when the action had already counted today: Chíp still reacts, nothing is recorded. */
+    /** False when the action had already counted today: Chip still reacts, nothing is recorded. */
     counted: boolean;
 }
 
@@ -202,7 +202,7 @@ export interface Welcome {
 }
 
 /**
- * A visit to a Chíp page: remembers the time and, after two days or more away,
+ * A visit to a Chip page: remembers the time and, after two days or more away,
  * greets the player with the next gift of the fixed list. The first visit ever
  * has no greeting (nothing was missed).
  */
@@ -214,13 +214,13 @@ export function visit(meta: ChipCareMeta, now: Date): { meta: ChipCareMeta; welc
     const gift = GIFTS[meta.giftIndex % GIFTS.length];
     next.giftIndex = meta.giftIndex + 1;
     next.gifts = [...meta.gifts, gift];
-    // A long sleep is over: Chíp is awake to say hello.
+    // A long sleep is over: Chip is awake to say hello.
     next.sleptAt = null;
     next.wakeAt = null;
     return { meta: next, welcome: { away, gift } };
 }
 
-/** "Bạn thân của Chíp": care given on FRIEND_DAYS different days. */
+/** "Bạn thân của Chip": care given on FRIEND_DAYS different days. */
 export function isChipFriend(meta: ChipCareMeta): boolean {
     return meta.careDays.length >= FRIEND_DAYS;
 }
@@ -229,7 +229,7 @@ export const GROWTH = ['baby', 'kid', 'grown', 'navigator'] as const;
 export type Growth = (typeof GROWTH)[number];
 
 /**
- * Chíp grows with the Journey and never shrinks (mục 4): stages 1–2 baby, 3–5 kid,
+ * Chip grows with the Journey and never shrinks (mục 4): stages 1–2 baby, 3–5 kid,
  * 6–9 grown, the season done navigator. `stage` is the current stage, or null when
  * all ten are done.
  */
@@ -240,7 +240,7 @@ export function growthFor(stage: number | null): Growth {
     return 'baby';
 }
 
-/** First stage of the next growth step, for "Chíp nhỏ ở chặng 3"; null at the top. */
+/** First stage of the next growth step, for "Chip nhỏ ở chặng 3"; null at the top. */
 export function nextGrowthStage(growth: Growth): number | null {
     return growth === 'baby' ? 3 : growth === 'kid' ? 6 : growth === 'grown' ? 11 : null;
 }
@@ -252,7 +252,7 @@ export function tricksKnown(level: number | null | undefined): number {
     return Math.min(TRICK_COUNT, Math.max(1, n));
 }
 
-/** The picture of Chíp for a mood (files in public/brand/chip-fox/). */
+/** The picture of Chip for a mood (files in public/brand/chip-fox/). */
 export const POSE_FOR_MOOD: Record<ChipMood, string> = {
     happy: 'chip-wave',
     excited: 'chip-cheer',
@@ -272,7 +272,7 @@ export function careEvent(action: CareAction, food?: Food): TrackEventBody {
     return { kind: 'track', name: CARE_EVENT, props };
 }
 
-/** Minutes left before the under-18 day limit at which Chíp gets sleepy (same as the play page's warning). */
+/** Minutes left before the under-18 day limit at which Chip gets sleepy (same as the play page's warning). */
 export const LIMIT_WARN_MS = 10 * 60_000;
 
 /** Under-18 day limit state from today's play time; adults and guests are always 'ok'. */

@@ -5761,13 +5761,13 @@ const vi = {
     "owngame.g9k-co-vua-thang-dau.title":
         "Cờ vua Thang Đấu",
     "seo.chipHome.title":
-        "Nhà của Chíp",
+        "Nhà của Chip",
     "seo.chipHome.description":
-        "Ghé thăm Chíp, chú cáo hoa tiêu của Game9K: cho ăn, vuốt ve, xem Chíp lớn lên khi bạn chơi game. Miễn phí, không bán gì.",
+        "Ghé thăm Chip, chú cáo hoa tiêu của Game9K: cho ăn, vuốt ve, xem Chip lớn lên khi bạn chơi game. Miễn phí, không bán gì.",
     "chip.card.home":
-        "Nhà của Chíp",
+        "Nhà của Chip",
     "chip.card.hide":
-        "Ẩn Chíp trên trang chủ",
+        "Ẩn Chip trên trang chủ",
     "chip.card.say.happy":
         "Hôm nay mình chơi gì nhỉ?",
     "chip.card.say.excited":
@@ -5779,7 +5779,7 @@ const vi = {
     "chip.card.say.sleepy":
         "Mình hơi buồn ngủ. Nghỉ chút nhé?",
     "chip.card.say.asleep":
-        "Chíp đang ngủ. Mai gặp nhé!",
+        "Chip đang ngủ. Mai gặp nhé!",
 };
 
 export type TranslationKey = keyof typeof vi;

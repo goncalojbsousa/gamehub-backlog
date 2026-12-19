@@ -5759,13 +5759,13 @@ const ko: Catalogue = {
     "owngame.g9k-co-vua-thang-dau.title":
         "체스 래더",
     "seo.chipHome.title":
-        "칩의 집",
+        "Chip의 집",
     "seo.chipHome.description":
-        "Game9K의 여우 항해사 칩을 만나 보세요. 밥을 주고 쓰다듬고, 게임을 할수록 자라는 칩을 지켜보세요. 무료이며 파는 것은 없어요.",
+        "Game9K의 여우 항해사 Chip을 만나 보세요. 밥을 주고 쓰다듬고, 게임을 할수록 자라는 Chip을 지켜보세요. 무료이며 파는 것은 없어요.",
     "chip.card.home":
-        "칩의 집",
+        "Chip의 집",
     "chip.card.hide":
-        "홈에서 칩 숨기기",
+        "홈에서 Chip 숨기기",
     "chip.card.say.happy":
         "오늘은 뭐 하고 놀까?",
     "chip.card.say.excited":
@@ -5777,7 +5777,7 @@ const ko: Catalogue = {
     "chip.card.say.sleepy":
         "조금 졸려. 잠깐 쉴까?",
     "chip.card.say.asleep":
-        "칩은 자고 있어. 내일 만나!",
+        "Chip은 자고 있어. 내일 만나!",
 };
 
 export default ko;

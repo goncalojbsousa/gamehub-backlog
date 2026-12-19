@@ -1,14 +1,14 @@
 'use client';
 
 /**
- * Nhà của Chíp (/chip/home, docs/nghiep-vu/45-nuoi-chip.md, giai đoạn 1).
+ * Nhà của Chip (/chip/home, docs/nghiep-vu/45-nuoi-chip.md, giai đoạn 1).
  *
- * Chíp in the garden with 9KShip, one mood label and one line, three small care actions
- * (feed, pet, bedtime), how Chíp grows with the Journey and the ranks, gifts, and the
+ * Chip in the garden with 9KShip, one mood label and one line, three small care actions
+ * (feed, pet, bedtime), how Chip grows with the Journey and the ranks, gifts, and the
  * "show on the home page" switch. The main button leads back to the games.
  *
  * Nothing here is ever shown on a game page. Care gives no XP; a day away costs nothing;
- * the under-18 day limit puts Chíp (and care) to bed.
+ * the under-18 day limit puts Chip (and care) to bed.
  */
 
 import Link from 'next/link';

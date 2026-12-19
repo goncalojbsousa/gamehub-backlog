@@ -5759,13 +5759,13 @@ const ru: Catalogue = {
     "owngame.g9k-co-vua-thang-dau.title":
         "Шахматная лестница",
     "seo.chipHome.title":
-        "Дом Чипа",
+        "Дом Chip",
     "seo.chipHome.description":
-        "Загляни к Чипу, лису-штурману Game9K: корми, гладь и смотри, как он растёт, пока ты играешь. Бесплатно, ничего не продаётся.",
+        "Загляни к Chip, лису-штурману Game9K: корми, гладь и смотри, как он растёт, пока ты играешь. Бесплатно, ничего не продаётся.",
     "chip.card.home":
-        "Дом Чипа",
+        "Дом Chip",
     "chip.card.hide":
-        "Скрыть Чипа на главной",
+        "Скрыть Chip на главной",
     "chip.card.say.happy":
         "Во что сыграем сегодня?",
     "chip.card.say.excited":
@@ -5777,7 +5777,7 @@ const ru: Catalogue = {
     "chip.card.say.sleepy":
         "Я немного хочу спать. Отдохнём?",
     "chip.card.say.asleep":
-        "Чип спит. До завтра!",
+        "Chip спит. До завтра!",
 };
 
 export default ru;

@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * Nuôi Chíp on the device: reads the care record (IndexedDB `meta`, key chipCare:<player>),
- * today's play (LocalDay) and the under-18 limit, works out Chíp's mood with chipMood(),
+ * Nuôi Chip on the device: reads the care record (IndexedDB `meta`, key chipCare:<player>),
+ * today's play (LocalDay) and the under-18 limit, works out Chip's mood with chipMood(),
  * and applies care actions. A counted action also goes to the outbox as a `chip_care`
  * track event (no XP). Without IndexedDB (private mode) everything stays in memory.
  */

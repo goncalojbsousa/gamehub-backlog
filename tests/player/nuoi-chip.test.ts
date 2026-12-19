@@ -111,7 +111,7 @@ test('a long sleep ends with the greeting', () => {
     assert.equal(v.meta.wakeAt, null);
 });
 
-test('Bạn thân của Chíp: 7 different days, not in a row', () => {
+test('Bạn thân của Chip: 7 different days, not in a row', () => {
     let m = emptyCareMeta();
     const days = ['2027-01-01', '2027-01-03', '2027-01-09', '2027-02-01', '2027-02-14', '2027-03-01', '2027-05-01'];
     days.forEach((d, i) => {
@@ -158,10 +158,10 @@ const strings = (v: unknown): string[] =>
     typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
 
 /** Guilt, pressure and money, in the two languages the rules are written in. */
-const BANNED_VI = /nhớ bạn|buồn vì|đói lắm|đói lả quá|bỏ (mình|chíp)|đừng đi|chơi thêm|chỉ còn|sắp mất|mua |nạp |trả tiền/i;
+const BANNED_VI = /nhớ bạn|buồn vì|đói lắm|đói lả quá|bỏ (mình|chip)|đừng đi|chơi thêm|chỉ còn|sắp mất|mua |nạp |trả tiền/i;
 const BANNED_EN = /miss(es)? you|sad (that|because)|starving|don'?t (go|leave)|one more (game|round)|play more|only \d|hurry|buy |pay /i;
 
-test('Chíp never guilts, presses or sells, in Vietnamese and English', () => {
+test('Chip never guilts, presses or sells, in Vietnamese and English', () => {
     for (const s of strings(CHIP_HOME_VI)) assert.doesNotMatch(s, BANNED_VI, s);
     for (const s of strings(CHIP_HOME_EN)) assert.doesNotMatch(s, BANNED_EN, s);
     for (const s of strings(CHIP_HOME_VI)) assert.ok(longestSentence(s) <= 20, `too long: ${s}`);

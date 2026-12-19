@@ -5759,13 +5759,13 @@ const hi: Catalogue = {
     "owngame.g9k-co-vua-thang-dau.title":
         "शतरंज सीढ़ी",
     "seo.chipHome.title":
-        "चिप का घर",
+        "Chip का घर",
     "seo.chipHome.description":
-        "Game9K के लोमड़ी नाविक चिप से मिलें: खिलाएँ, सहलाएँ और गेम खेलते हुए चिप को बड़ा होते देखें। मुफ़्त, कुछ भी बिक्री के लिए नहीं।",
+        "Game9K के लोमड़ी नाविक Chip से मिलें: खिलाएँ, सहलाएँ और गेम खेलते हुए Chip को बड़ा होते देखें। मुफ़्त, कुछ भी बिक्री के लिए नहीं।",
     "chip.card.home":
-        "चिप का घर",
+        "Chip का घर",
     "chip.card.hide":
-        "होम पेज पर चिप छिपाएँ",
+        "होम पेज पर Chip छिपाएँ",
     "chip.card.say.happy":
         "आज हम क्या खेलें?",
     "chip.card.say.excited":
@@ -5777,7 +5777,7 @@ const hi: Catalogue = {
     "chip.card.say.sleepy":
         "मुझे थोड़ी नींद आ रही है। आराम करें?",
     "chip.card.say.asleep":
-        "चिप सो रहा है। कल मिलते हैं!",
+        "Chip सो रहा है। कल मिलते हैं!",
 };
 
 export default hi;

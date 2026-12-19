@@ -5759,13 +5759,13 @@ const ar: Catalogue = {
     "owngame.g9k-co-vua-thang-dau.title":
         "سلّم الشطرنج",
     "seo.chipHome.title":
-        "بيت تشيب",
+        "بيت Chip",
     "seo.chipHome.description":
-        "زر تشيب، الثعلب الملّاح في Game9K: أطعمه وداعبه وشاهده يكبر وأنت تلعب. مجاني ولا شيء للبيع.",
+        "زر Chip، الثعلب الملّاح في Game9K: أطعمه وداعبه وشاهده يكبر وأنت تلعب. مجاني ولا شيء للبيع.",
     "chip.card.home":
-        "بيت تشيب",
+        "بيت Chip",
     "chip.card.hide":
-        "إخفاء تشيب في الصفحة الرئيسية",
+        "إخفاء Chip في الصفحة الرئيسية",
     "chip.card.say.happy":
         "ماذا نلعب اليوم؟",
     "chip.card.say.excited":
@@ -5777,7 +5777,7 @@ const ar: Catalogue = {
     "chip.card.say.sleepy":
         "أنا نعسان قليلًا. هل نستريح؟",
     "chip.card.say.asleep":
-        "تشيب نائم. نلتقي غدًا!",
+        "Chip نائم. نلتقي غدًا!",
 };
 
 export default ar;

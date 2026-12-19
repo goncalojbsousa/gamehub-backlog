@@ -5759,13 +5759,13 @@ const ja: Catalogue = {
     "owngame.g9k-co-vua-thang-dau.title":
         "チェス・ラダー",
     "seo.chipHome.title":
-        "チップのおうち",
+        "Chipのおうち",
     "seo.chipHome.description":
-        "Game9K のキツネの航海士チップに会いに行こう。ごはんをあげたり、なでたり、ゲームで遊ぶほど育つ姿を見守れます。無料で、何も売っていません。",
+        "Game9K のキツネの航海士Chipに会いに行こう。ごはんをあげたり、なでたり、ゲームで遊ぶほど育つ姿を見守れます。無料で、何も売っていません。",
     "chip.card.home":
-        "チップのおうち",
+        "Chipのおうち",
     "chip.card.hide":
-        "ホームのチップを隠す",
+        "ホームのChipを隠す",
     "chip.card.say.happy":
         "今日は何で遊ぼうか？",
     "chip.card.say.excited":
@@ -5777,7 +5777,7 @@ const ja: Catalogue = {
     "chip.card.say.sleepy":
         "ちょっとねむいな。ひと休みしよう？",
     "chip.card.say.asleep":
-        "チップはねています。また明日ね！",
+        "Chipはねています。また明日ね！",
 };
 
 export default ja;
