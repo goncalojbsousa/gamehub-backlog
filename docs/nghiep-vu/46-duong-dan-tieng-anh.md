@@ -142,7 +142,7 @@ Script không sửa được tên file viết không đuôi, ví dụ khoá `car
 - khoá `localStorage` (ví dụ `g9k-co-vua-thang-dau`) và id điểm là id game, không phải tên file;
 - iframe lấy `url` từ `own-games.ts`, và script sửa luôn `url` này.
 
-**Chuyển số đã nhớ của Chíp.** `chip-kit.js` đặt khoá `localStorage` theo tên trang (`location.pathname`): `g9kc_hint_<trang>`, `g9kc_plays_<trang>` và `g9kc_best_<trang>[_<chế độ>]`. Khi đổi tên trang, `chip-kit.js` (bảng `RENAMED`) chép các khoá này một lần từ tên cũ sang tên mới:
+**Chuyển số đã nhớ của Chip.** `chip-kit.js` đặt khoá `localStorage` theo tên trang (`location.pathname`): `g9kc_hint_<trang>`, `g9kc_plays_<trang>` và `g9kc_best_<trang>[_<chế độ>]`. Khi đổi tên trang, `chip-kit.js` (bảng `RENAMED`) chép các khoá này một lần từ tên cũ sang tên mới:
 
 - không ghi đè số đã có dưới tên mới;
 - để nguyên khoá cũ;
