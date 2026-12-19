@@ -1,7 +1,7 @@
 /**
- * "Hỏi Chíp về game" (docs/nghiep-vu/39-hoi-chip-ve-game.md): a player asks
- * Chíp about one game, or about playing games in general, and only ever talks
- * to Chíp, never to another person.
+ * "Hỏi Chip về game" (docs/nghiep-vu/39-hoi-chip-ve-game.md): a player asks
+ * Chip about one game, or about playing games in general, and only ever talks
+ * to Chip, never to another person.
  *
  * This module is pure and client-safe: the question list, the access rule and
  * the answers built by rule from data we already have (the game's category,
@@ -10,7 +10,7 @@
  * server did not hand over in `TalkFacts`.
  */
 
-/** Chíp's face for an answer: the SVG changes only its eyes and mouth (mascot.tsx). */
+/** Chip's face for an answer: the SVG changes only its eyes and mouth (mascot.tsx). */
 export const MOODS = ['vui', 'nghi', 'ngac-nhien', 'ngu'] as const;
 export type Mood = (typeof MOODS)[number];
 
@@ -31,7 +31,7 @@ export const TALK_SKILLS = ['MEMORY', 'LOGIC', 'REFLEX', 'LANGUAGE', 'MATH', 'CR
 export type TalkSkill = (typeof TALK_SKILLS)[number];
 
 /**
- * CHIP_TALK on the server: `off` hides Hỏi Chíp, `rules` gives everyone the
+ * CHIP_TALK on the server: `off` hides Hỏi Chip, `rules` gives everyone the
  * ready-made questions only, `ai` also lets signed-in adults type (when a model
  * key is set). Unset means `rules`: typing is opt-in.
  */
@@ -50,7 +50,7 @@ export function canTypeFor(mode: TalkMode, adult: boolean, aiOn: boolean): boole
     return mode === 'ai' && adult && aiOn;
 }
 
-/** One game Chíp may point to: always from the selection, chosen by the server. */
+/** One game Chip may point to: always from the selection, chosen by the server. */
 export interface TalkGame {
     id: string;
     title: string;
@@ -170,7 +170,7 @@ export function everyAnswer(words: TalkWords): Array<{ q: QuestionId; variant: s
 
 /** The visit's conversation, kept in sessionStorage only (closing the tab forgets it). */
 export const TALK_STORE = 'g9k:chip-talk';
-/** "Tắt Hỏi Chíp trên máy này" from /family, kept in localStorage. */
+/** "Tắt Hỏi Chip trên máy này" from /family, kept in localStorage. */
 export const TALK_OFF_KEY = 'g9k:chip-talk-off';
 /** Read-aloud choice, kept in localStorage; off unless the player turns it on. */
 export const TALK_VOICE_KEY = 'g9k:chip-voice';

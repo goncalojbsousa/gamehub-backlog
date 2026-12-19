@@ -155,7 +155,7 @@ export function edgePositions(total: number): number[] {
 }
 
 /**
- * Chíp's cheer when a player moved up a zone since they last looked at this
+ * Chip's cheer when a player moved up a zone since they last looked at this
  * board (the zone is remembered on the device). Never a word when it went down.
  */
 export function zoneCheer(previous: number | null, now: number): number | null {

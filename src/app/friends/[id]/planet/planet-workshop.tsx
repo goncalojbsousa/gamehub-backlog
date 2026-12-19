@@ -3,7 +3,7 @@
 /**
  * H2 · Trái Đất và xưởng (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md mục 4a, 7, 9; tài liệu 22):
  * the group's planet is the Earth. Its 24 tools sit in five systems and open by share of the
- * stage 1 target; Chíp says one or two short lines about each when it is chosen or newly open.
+ * stage 1 target; Chip says one or two short lines about each when it is chosen or newly open.
  *
  *  - 2D first: the NASA globe lit by the Sun where it really is now, and why there are seasons
  *    (axis tilted 23.44°). No three.js, about 55 kB of picture.
@@ -46,7 +46,7 @@ const EarthGlobe2d = dynamic(() => import('@/src/components/planet/earth-globe-2
         </div>
     ),
 });
-// Chíp's picture shows only in the hint bubbles, after the page.
+// Chip's picture shows only in the hint bubbles, after the page.
 const Mascot = dynamic(() => import('@/src/components/chat/mascot').then((m) => m.Mascot), { ssr: false, loading: () => <span aria-hidden="true" className="inline-block h-10 w-10 flex-none" /> });
 // The seasons diagram is the second block (below the globe on a phone): it loads right after the page,
 // in a box of its own size, so the workshop stays in its first-load budget (skill game9k-fast-load).
@@ -160,7 +160,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
     const openRef = useRef(open);
     openRef.current = open;
 
-    // Chíp greets tools that opened since this device last looked (members only, once each).
+    // Chip greets tools that opened since this device last looked (members only, once each).
     useEffect(() => {
         if (!data || data.role !== 'member') return;
         const openTools = TOOL_IDS.filter((tl) => isUnlocked(`tool:${tl}`, data.progress));
@@ -174,7 +174,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
         try {
             window.localStorage.setItem(seenKey(id), JSON.stringify(openTools));
         } catch {
-            /* private mode: Chíp just stays quiet */
+            /* private mode: Chip just stays quiet */
         }
         const fresh = seen ? openTools.filter((tl) => !seen.includes(tl)) : openTools.slice(-1);
         if (fresh.length) setChip({ tool: fresh[fresh.length - 1], fresh: true, more: fresh.length - 1 });
@@ -328,7 +328,7 @@ export function PlanetWorkshop({ id }: { id: string }) {
         if (!name) world?.setWorldTheme(EARTH, true);
     };
 
-    // Chíp's line stays long enough to read, then steps aside; notices fade on their own.
+    // Chip's line stays long enough to read, then steps aside; notices fade on their own.
     useEffect(() => {
         if (!chip) return;
         const timer = window.setTimeout(() => setChip(null), 14000);

@@ -7,7 +7,7 @@
 >
 > 17/12/2026 bổ sung mục 18 "Hẹn giờ thiên văn" theo luật chủ dự án đã duyệt: "biến thiên văn thành cuộc hẹn, không phải xổ số".
 >
-> Tài liệu này **thay** mạch "Chíp tìm 9 mảnh ký ức" (tài liệu 10 mục 4, tài liệu 16 phần T1). Mục tiêu Tết của nhóm (tài liệu 16 phần T2) giữ nguyên.
+> Tài liệu này **thay** mạch "Chip tìm 9 mảnh ký ức" (tài liệu 10 mục 4, tài liệu 16 phần T1). Mục tiêu Tết của nhóm (tài liệu 16 phần T2) giữ nguyên.
 
 ## 0. Kim chỉ nam: Game9K là cổng game
 
@@ -20,7 +20,7 @@ Mọi quyết định trong tài liệu này phải giúp **nhiều game thủ v
 | Trong sáng, có kiểm duyệt | Như Netflix: chỉ game đã tuyển chọn, không game bài, không cờ bạc, không máu me, không quay thưởng, không mua bằng tiền. |
 | Game theo mùa nổi bật | Mỗi chặng gắn với sự kiện theo mùa đã có (Tết, Trung Thu, Giáng Sinh) và một kệ game hợp chủ đề. |
 | Tặng một thế giới mở | Mỗi người, mỗi nhóm có hành tinh riêng để tự xây tự do (xưởng hành tinh, tài liệu 22). Hành trình thêm kiến thức, không lấy mất sự tự do đó. |
-| Câu chuyện mạch lạc | Một con đường, một người dẫn chuyện (Chíp), mỗi chặng có đầu có cuối. |
+| Câu chuyện mạch lạc | Một con đường, một người dẫn chuyện (Chip), mỗi chặng có đầu có cuối. |
 
 **Thước đo kim chỉ nam:** hành trình chỉ được giữ nếu số lượt chơi mỗi người và số người chơi quay lại **tăng**, và tỉ lệ bấm vào game trên trang chủ **không giảm** (mục 15).
 
@@ -36,7 +36,7 @@ Câu của chủ dự án, thay cho mọi cách gọi kiểu "một thế giới
 - **Trong đầu là học.** Những gì thấy trong game gặp trí óc, và người chơi hiểu thêm thế giới thật.
 - **Hai bên luôn song hành.** Tưởng tượng kết hợp với trí óc tạo ra một con người có nhiều góc nhìn hơn.
 
-Câu này đứng đầu trang hành tinh và trên thẻ chia sẻ khi xong chặng. Trong mỗi chặng, phần "tim" là chơi game để góp XP, phần "đầu" là xem hiện tượng 3D chạy cùng Chíp.
+Câu này đứng đầu trang hành tinh và trên thẻ chia sẻ khi xong chặng. Trong mỗi chặng, phần "tim" là chơi game để góp XP, phần "đầu" là xem hiện tượng 3D chạy cùng Chip.
 
 ## 2. Hệ Mặt Trời có bao nhiêu hành tinh
 
@@ -99,7 +99,7 @@ Hiện có 2 nhóm, nhiều nhất 89 XP (17/12/2026), nên đổi bảng mở k
 
 ## 6. Ba lăng kính học: vật lý, địa lý, hoá học
 
-Mỗi chặng dạy qua ba lăng kính, luôn bằng hình 3D chuyển động và một câu ngắn của Chíp.
+Mỗi chặng dạy qua ba lăng kính, luôn bằng hình 3D chuyển động và một câu ngắn của Chip.
 
 | Lăng kính | Trên Trái Đất | Ở các chặng sau |
 | --- | --- | --- |
@@ -190,13 +190,13 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 - **Vị trí của chính nhóm** (mục 18, luật 1): tàu nhóm nằm đúng chỗ thiên thể của chặng đang đi, cùng hệ toạ độ này.
 - **Hình ảnh thật** (19/12/2026, `docs/research/he-mat-troi-dep.md`): bề mặt các thiên thể là ảnh thật (Solar System Scope CC BY 4.0 từ dữ liệu NASA; Trái Đất NASA Blue Marble), nằm trong `public/planets/solar/`, hai cỡ 1024/2048, bản vẽ bằng mã làm dự phòng. 3D có khí quyển ở nửa ngày, quầng Mặt Trời, vành Sao Thổ thật, nền Ngân Hà và sao Yale đúng vị trí, quỹ đạo màu mờ dần phía sau hành tinh. 2D và con dấu hộ chiếu dùng quả cầu dựng sẵn từ cùng ảnh, nửa tối quay ra xa Mặt Trời. Ghi công hiện dưới hình.
 
-## 10. Chíp: câu chuyện mới
+## 10. Chip: câu chuyện mới
 
-- **Chíp là robot hoa tiêu của mỗi con tàu**, cùng người chơi vẽ "tấm bản đồ sống" của vũ trụ. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
-- **Mở một hiện tượng:** Chíp nói 1–2 câu, mỗi câu không quá 20 chữ, đúng cái đang hiện. Ví dụ, khi mở mưa: *"Mây nặng nước quá rồi! Mưa rơi xuống rừng, rồi chảy thành sông."*
-- **Kết một chặng:** phim bay 3D khoảng 30 giây qua mọi thứ đã mở, một câu kết của Chíp, rồi tín hiệu nhấp nháy từ chặng sau.
+- **Chip là robot hoa tiêu của mỗi con tàu**, cùng người chơi vẽ "tấm bản đồ sống" của vũ trụ. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
+- **Mở một hiện tượng:** Chip nói 1–2 câu, mỗi câu không quá 20 chữ, đúng cái đang hiện. Ví dụ, khi mở mưa: *"Mây nặng nước quá rồi! Mưa rơi xuống rừng, rồi chảy thành sông."*
+- **Kết một chặng:** phim bay 3D khoảng 30 giây qua mọi thứ đã mở, một câu kết của Chip, rồi tín hiệu nhấp nháy từ chặng sau.
 - **Chương truyện:** mỗi chặng một chương, không quá 150 chữ, dùng lại cơ chế chương của tài liệu 16 với mã chương mới.
-- **Chatbot Chíp:** chỉ trả lời theo nội dung các chặng đã mở và không bịa số liệu.
+- **Chatbot Chip:** chỉ trả lời theo nội dung các chặng đã mở và không bịa số liệu.
 
 ## 11. So sánh và chia sẻ
 
@@ -246,7 +246,7 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 
 | Đợt | Việc |
 | --- | --- |
-| H1 | Bộ máy hành trình (tàu một người, tàu nhóm, mục tiêu theo người, con dấu, migration); Trái Đất với 5 hệ thống và quả địa cầu NASA; Chíp mới; thẻ chia sẻ; thẻ hành trình trên trang chủ |
+| H1 | Bộ máy hành trình (tàu một người, tàu nhóm, mục tiêu theo người, con dấu, migration); Trái Đất với 5 hệ thống và quả địa cầu NASA; Chip mới; thẻ chia sẻ; thẻ hành trình trên trang chủ |
 | H2 | Mặt Trăng (thuỷ triều), danh hiệu Tiên phong, kệ game theo chặng |
 | H3 trở đi | Mỗi 4–6 tuần một chặng theo đúng thứ tự; phần chuyển mùa qua Vành đai Kuiper và Diêm Vương Tinh |
 
@@ -255,7 +255,7 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 | Rủi ro | Cách giữ |
 | --- | --- |
 | Hành trình làm trang chủ rối, ít người bấm vào game | Chỉ một thẻ trên trang chủ; đo tỉ lệ bấm vào game (mục 15); giảm thì thu thẻ lại |
-| Sai kiến thức | Chuyên gia kiểm từng câu theo nguồn NASA; Chíp không tự bịa |
+| Sai kiến thức | Chuyên gia kiểm từng câu theo nguồn NASA; Chip không tự bịa |
 | Lẫn văn hoá với khoa học, hoặc mất trung lập | Lớp văn hoá ghi nhãn riêng, kể nhiều nền văn hoá ngang nhau, không giảng giáo lý |
 | Áp lực so sánh với trẻ em | Không bảng xếp hạng tốc độ, không đếm ngược, không mất con dấu |
 | Làm nội dung chậm hơn tàu nhanh | "Tàu đang được chế tạo"; XP không mất |

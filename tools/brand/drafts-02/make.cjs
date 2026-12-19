@@ -100,7 +100,7 @@ h2{margin:0;font-size:22px}section p{margin:4px 0 14px;color:#475569;font-size:1
 .nav{flex:1;display:flex;align-items:center;gap:22px;border:1px solid #E2E8F0;border-radius:12px;padding:10px 16px;font-weight:600;font-size:16px}.navlogo{height:36px;margin-right:12px}
 .ic{border-radius:22%}
 </style><h1>Logo Game9K, bản phác 2</h1><p>Số 9 giờ là chữ số in hoa: cao bằng chữ K, đứng trên cùng đường chân chữ, không còn đuôi thò xuống như chữ g.</p>
-${card('A · Huy hiệu', 'Chữ "Game" đậm nghiêng, "9K" trắng trong huy hiệu xanh Chíp, sao vàng ở góc. Dễ nhận ra nhất khi thu nhỏ.', 'a')}
+${card('A · Huy hiệu', 'Chữ "Game" đậm nghiêng, "9K" trắng trong huy hiệu xanh Chip, sao vàng ở góc. Dễ nhận ra nhất khi thu nhỏ.', 'a')}
 ${card('B · Sticker game', 'Cả chữ viền đậm, đổ bóng 3D như logo game arcade; "9K" màu vàng. Vui và nổi bật nhất.', 'b')}
 ${card('C · Quỹ đạo', 'Giữ ý hành tinh: vòng quỹ đạo vàng quay quanh số 9 xanh. Gần bản hiện tại nhất.', 'c')}`);
 console.log('ok', a.w, b.w, c.w);

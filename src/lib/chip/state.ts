@@ -1,5 +1,5 @@
 /**
- * Where the player is in Chíp's messages, kept on the device (localStorage), and
+ * Where the player is in Chip's messages, kept on the device (localStorage), and
  * the rules that open the next day. Pure functions plus two small storage
  * helpers; the chat launcher imports this to show its dot, so it holds no words.
  *

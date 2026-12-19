@@ -44,7 +44,7 @@ Game9K xử lý dữ liệu cá nhân ở những chỗ sau. Dữ liệu trẻ e
 |---|---|---|
 | Tài khoản (email, tên, ảnh từ Google/Discord/Steam), năm sinh tự khai, tiến trình, giờ chơi | Supabase Postgres, vùng Singapore (`docs/nghiep-vu/01-kien-truc-du-lieu.md`) | Mọi người, kể cả trẻ em |
 | Trang web, log máy chủ | Vercel | Mọi người |
-| Câu gõ vào trợ lý tìm game và "Hỏi Chíp" | Groq hoặc Anthropic (ngoài Việt Nam) | Chỉ người lớn đã đăng nhập và đã khai năm sinh (`src/lib/search/ai-gate.ts`) |
+| Câu gõ vào trợ lý tìm game và "Hỏi Chip" | Groq hoặc Anthropic (ngoài Việt Nam) | Chỉ người lớn đã đăng nhập và đã khai năm sinh (`src/lib/search/ai-gate.ts`) |
 | Đo cách dùng trang | Microsoft Clarity | Chỉ người lớn đã đăng nhập và tự bấm đồng ý (`docs/nghiep-vu/37-do-cach-dung-clarity.md`) |
 | Nhóm gia đình: vai ba mẹ, giờ chơi của con | Supabase | Con tự bật "Cho ba mẹ đồng hành" (`docs/nghiep-vu/06-nhom-gia-dinh.md`) |
 

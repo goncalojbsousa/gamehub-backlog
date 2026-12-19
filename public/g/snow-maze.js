@@ -27,7 +27,7 @@
         title: T('Mê cung Giáng Sinh', 'Christmas Maze'),
         help: T('Vuốt hoặc bấm phím mũi tên để đưa chim cánh cụt qua mê cung tuyết. Nhặt chữ dọc đường cho đủ từ, rồi tới cây thông. 6 màn, mỗi lượt một mê cung mới.',
             'Swipe or use the arrow keys to guide the penguin through the snow maze. Pick up the letters on the way to spell the word, then reach the tree. 6 levels, a new maze every time.'),
-        chip: {}, // chim cánh cụt là nhân vật chính: Chíp chỉ ở màn chờ và màn kết quả
+        chip: {}, // chim cánh cụt là nhân vật chính: Chip chỉ ở màn chờ và màn kết quả
         start: startRun,
     });
 

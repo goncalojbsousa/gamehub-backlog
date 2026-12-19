@@ -93,7 +93,7 @@ export default {
             p += inv.svg;
             g += `<g opacity="${fadeIn(a1 - 0.2).toFixed(2)}">${p}</g>`;
         }
-        // Chíp nói suốt cảnh.
+        // Chip nói suốt cảnh.
         const cx = t < a1 ? 1600 : lerp(1600, 1450, ease.inOut(seg(t, a1, a1 + 0.8)));
         g += chip(cx, 330 + bob(t, 12), { s: 2.3, blink: blinkAt(t, 0.9), mouth: talk(t, st.subs), t, rot: Math.sin(t * 1.4) * 6 });
         st.g.innerHTML = g;

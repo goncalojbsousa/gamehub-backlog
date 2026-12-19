@@ -266,18 +266,18 @@
 "Sei nella zona {zone}"
 ],
 "lb.chip": [
-"Chíp: Tàu của bạn vừa bay tới vùng {zone}! 🚀",
-"Chíp: Your ship just reached the {zone} zone! 🚀",
-"Chíp：你的飞船刚抵达{zone}区域！🚀",
-"Chíp: ¡Tu nave acaba de llegar a la zona {zone}! 🚀",
-"Chíp: आपका यान अभी {zone} क्षेत्र में पहुँचा! 🚀",
-"Chíp: وصلت مركبتك للتو إلى منطقة {zone}! 🚀",
-"Chíp : Votre vaisseau vient d’atteindre la zone {zone} ! 🚀",
-"Chíp: Sua nave acabou de chegar à zona {zone}! 🚀",
-"Chíp: Ваш корабль долетел до зоны «{zone}»! 🚀",
-"Chíp：船が{zone}ゾーンに着いたよ！🚀",
-"Chíp: 우주선이 방금 {zone} 구역에 도착했어요! 🚀",
-"Chíp: La tua nave è appena arrivata nella zona {zone}! 🚀"
+"Chip: Tàu của bạn vừa bay tới vùng {zone}! 🚀",
+"Chip: Your ship just reached the {zone} zone! 🚀",
+"Chip：你的飞船刚抵达{zone}区域！🚀",
+"Chip: ¡Tu nave acaba de llegar a la zona {zone}! 🚀",
+"Chip: आपका यान अभी {zone} क्षेत्र में पहुँचा! 🚀",
+"Chip: وصلت مركبتك للتو إلى منطقة {zone}! 🚀",
+"Chip : Votre vaisseau vient d’atteindre la zone {zone} ! 🚀",
+"Chip: Sua nave acabou de chegar à zona {zone}! 🚀",
+"Chip: Ваш корабль долетел до зоны «{zone}»! 🚀",
+"Chip：船が{zone}ゾーンに着いたよ！🚀",
+"Chip: 우주선이 방금 {zone} 구역에 도착했어요! 🚀",
+"Chip: La tua nave è appena arrivata nella zona {zone}! 🚀"
 ],
 "lb.next": [
 "Thêm {n} điểm là tới vùng {zone}",

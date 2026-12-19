@@ -2902,15 +2902,15 @@ const ja: Catalogue = {
     "finder.tryAsking":
         "聞いてみて",
     "chat.open":
-        "チップに聞く",
+        "Chipに聞く",
     "chat.title":
-        "チップ · ゲームさがし",
+        "Chip · ゲームさがし",
     "chat.subtitle":
         "好みに合うゲームを選びます",
     "chat.greeting":
-        "やあ、チップだよ！今日は何で遊ぶ？気分や時間、誰と遊ぶかを教えてね。",
+        "やあ、Chipだよ！今日は何で遊ぶ？気分や時間、誰と遊ぶかを教えてね。",
     "chat.placeholder":
-        "チップにメッセージ…",
+        "Chipにメッセージ…",
     "chat.send":
         "送信",
     "chat.close":
@@ -2918,7 +2918,7 @@ const ja: Catalogue = {
     "chat.clear":
         "最初から",
     "chat.thinking":
-        "チップが選んでいます…",
+        "Chipが選んでいます…",
     "chat.titleHits":
         "似た名前のゲームがあったよ：",
     "chat.nothing":
@@ -3294,7 +3294,7 @@ const ja: Catalogue = {
     "s12.recap.beaten":
         "記録更新の回数",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "あなた",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const ja: Catalogue = {
         "エラーが発生しました。もう一度お試しください。",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "チップの物語",
+        "Chipの物語",
     "story.chapter":
         "第{n}章",
     "story.new":
@@ -3700,7 +3700,7 @@ const ja: Catalogue = {
     "story.lockedText":
         "この章は惑星がレベル{level}になるのを待っています。",
     "story.chipAlt":
-        "9Kステーションの案内役のキツネ、チップ",
+        "9Kステーションの案内役のキツネ、Chip",
     "story.tet.title":
         "{group}のテト目標",
     "story.tet.count":
@@ -4366,7 +4366,7 @@ const ja: Catalogue = {
     "earth.systemCount":
         "{done}/{total}個",
     "earth.chip":
-        "チップ",
+        "Chip",
     "earth.chip.raise":
         "日なたでは陸が海より早く温まる。昼は海から陸へ涼しい風が吹く。",
     "earth.chip.lower":
@@ -4568,7 +4568,7 @@ const ja: Catalogue = {
     "j2.sunWarn":
         "太陽を直接見てはいけません。",
     "j2.chip":
-        "チップ",
+        "Chip",
     "j2.chip.earth":
         "地球の軸は23.44度傾いていて、だから季節がある。",
     "j2.chip.moon":
@@ -4742,9 +4742,9 @@ const ja: Catalogue = {
     "j3.err.retry":
         "もう一度",
     "j3.home.title":
-        "チップといっしょに 9KShip で",
+        "Chipといっしょに 9KShip で",
     "j3.home.titleEarth":
-        "チップと地球をつくろう",
+        "Chipと地球をつくろう",
     "j3.home.line":
         "ステージ {n}/{total}・{stage}",
     "j3.home.fresh":
@@ -4752,7 +4752,7 @@ const ja: Catalogue = {
     "j3.home.goal":
         "いまのチャレンジ",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "新しいグループは地球から旅を始めます。",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const ja: Catalogue = {
     "lb.zoneLine":
         "あなたは{zone}ゾーンにいます",
     "lb.chip":
-        "Chíp：船が{zone}ゾーンに着いたよ！🚀",
+        "Chip：船が{zone}ゾーンに着いたよ！🚀",
     "lb.next":
         "あと {n} 点で{zone}へ",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const ja: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "チェーン折り",
     "seo.chip.title":
-        "Chíp のスマホ：地球を探る7日間",
+        "Chip のスマホ：地球を探る7日間",
     "seo.chip.description":
-        "航海士のキツネ Chíp から毎日1通のメッセージ。風や雨、季節の本当の話を読み、答えを選んで、短いゲームで遊ぼう。無料。",
+        "航海士のキツネ Chip から毎日1通のメッセージ。風や雨、季節の本当の話を読み、答えを選んで、短いゲームで遊ぼう。無料。",
     "seo.chipFamily.title":
-        "クン一家：チップの家族",
+        "クン一家：Chipの家族",
     "seo.chipFamily.description":
         "4世代10人のクン一家を紹介。祖父母は地球のお話、お父さんは 9KShip をつくり、お母さんは 9KCar を運転します。",
     "chip.open":
-        "Chíp からのメッセージ",
+        "Chip からのメッセージ",
     "chip.new":
         "新着",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const ja: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "クリスマス迷路",
     "chipTalk.open":
-        "Chíp に聞く",
+        "Chip に聞く",
     "chipTalk.card":
-        "{game} について Chíp に聞く",
+        "{game} について Chip に聞く",
     "chipTalk.cardGeneral":
-        "ゲームのことを Chíp に聞く",
+        "ゲームのことを Chip に聞く",
     "exo.link":
         "遠くの惑星",
     "exo.next.title":

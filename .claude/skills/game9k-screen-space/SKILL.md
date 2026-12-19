@@ -46,7 +46,7 @@ Poki và CrazyGames không để chỗ trống: trên laptop lưới chạy gầ
 ## 4. Cột phụ (sidebar) laptop
 
 - Chứa những thứ đọc lướt và hành động phụ: bảng xếp hạng/thành viên, nhật ký, cài đặt của tôi. Trang chơi game: "Game giống thế này".
-- Cột phụ và cột chính phải **dài xấp xỉ nhau**. Cột nào ngắn hẳn thì chuyển một khối sang. Trang nhóm: thẻ mời bạn (QR) để trong cột phụ thì cột phụ dài hơn cột chính ~350px ở 1440; chuyển nó sang cột chính thành thẻ ngang (chữ bên trái, QR + mã bên phải: `sm:flex sm:items-start sm:gap-6`) thì hai cột cân, và QR không nằm dưới nút Chíp ở góc phải.
+- Cột phụ và cột chính phải **dài xấp xỉ nhau**. Cột nào ngắn hẳn thì chuyển một khối sang. Trang nhóm: thẻ mời bạn (QR) để trong cột phụ thì cột phụ dài hơn cột chính ~350px ở 1440; chuyển nó sang cột chính thành thẻ ngang (chữ bên trái, QR + mã bên phải: `sm:flex sm:items-start sm:gap-6`) thì hai cột cân, và QR không nằm dưới nút Chip ở góc phải.
 - Không dùng `grid-row-span` để đặt cột phụ cạnh nhiều hàng của cột chính: hàng bị kéo cao theo cột phụ và sinh khoảng trống giữa các khối của cột chính. Dùng hai thẻ bọc cột (mục 5).
 
 ## 5. Điện thoại: một cột, có thứ tự ưu tiên
@@ -113,7 +113,7 @@ Kiểm ở 1440×900 và 1920×1080:
 
 - Chỉ dính khối **ngắn hơn màn hình**: thanh công cụ trang chơi, thanh lọc của lưới game, nút chính dưới đáy màn hình điện thoại ở trang chỉ có một việc.
 - Không dính cột phụ dài (bảng 50 thành viên): phần dưới sẽ không bao giờ thấy được. Không dùng cột phụ cuộn riêng (`overflow-y-auto` lồng nhau) trừ khi đó là danh sách thuần.
-- Thanh dính đáy trên điện thoại phải chừa `env(safe-area-inset-bottom)` và không che nút Chíp ở góc phải dưới.
+- Thanh dính đáy trên điện thoại phải chừa `env(safe-area-inset-bottom)` và không che nút Chip ở góc phải dưới.
 - Đích cuộn dưới thanh điều hướng cố định: `scroll-mt-24`.
 
 ## 10. Cách kiểm

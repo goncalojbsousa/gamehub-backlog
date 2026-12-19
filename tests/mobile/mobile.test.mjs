@@ -215,7 +215,7 @@ for (const engine of ENGINES) {
                     }
                 });
 
-                test("Chíp's phone: a dot on Chíp's button, an answer brings the reply and today's game, and it is kept", async () => {
+                test("Chip's phone: a dot on Chip's button, an answer brings the reply and today's game, and it is kept", async () => {
                     const { page, context, errors } = await phonePage(browser, phone);
                     try {
                         await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -244,7 +244,7 @@ for (const engine of ENGINES) {
                         const probe = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
                         assert.ok(probe);
                         // This test navigates three times. WebKit reports a same-origin
-                        // player or Chíp request cut short by a navigation as "… due to access
+                        // player or Chip request cut short by a navigation as "… due to access
                         // control checks", although the app catches it.
                         const cutByNavigation = /localhost:\d+\/api\/(player|chip)\/\S+ due to access control checks/;
                         assert.deepEqual(errors.filter((m) => !cutByNavigation.test(m)), [], 'uncaught JavaScript errors');
@@ -256,7 +256,7 @@ for (const engine of ENGINES) {
                     }
                 });
 
-                test('chat with Chíp: no keyboard on open, and the whole panel stays above the keyboard', async () => {
+                test('chat with Chip: no keyboard on open, and the whole panel stays above the keyboard', async () => {
                     const { page, context, errors } = await phonePage(browser, phone);
                     try {
                         await installFakeViewport(page);
@@ -279,7 +279,7 @@ for (const engine of ENGINES) {
                             .then(() => true, () => false);
                         assert.ok(sheet, 'the chat never became the phone sheet that follows the keyboard');
                         const focused = await page.evaluate(() => document.activeElement?.id ?? null);
-                        assert.notEqual(focused, 'chat-input', 'the keyboard pops up over Chíp\'s suggestions as soon as the chat opens');
+                        assert.notEqual(focused, 'chat-input', 'the keyboard pops up over Chip\'s suggestions as soon as the chat opens');
                         const input = page.locator('#chat-input');
                         const px = await input.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
                         assert.ok(px >= MIN_INPUT_PX, `chat box is ${px}px: iPhone zooms in on focus`);
@@ -304,7 +304,7 @@ for (const engine of ENGINES) {
                             },
                             (f) => f.title[0] >= f.visible[0] - 1 && f.field[1] <= f.visible[1] + 1,
                         );
-                        assert.ok(fit.title[0] >= fit.visible[0] - 1, `Chíp's header slid off the top: ${JSON.stringify(fit)}`);
+                        assert.ok(fit.title[0] >= fit.visible[0] - 1, `Chip's header slid off the top: ${JSON.stringify(fit)}`);
                         assert.ok(fit.field[1] <= fit.visible[1] + 1, `the chat box is under the keyboard: ${JSON.stringify(fit)}`);
                         assert.ok(fit.locked, 'the page behind the chat still scrolls');
                         // Keyboard closes: the sheet goes back under the site header.

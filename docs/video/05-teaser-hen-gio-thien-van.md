@@ -6,7 +6,7 @@
 | # | Thời gian | Hình | Lời đọc | Chữ |
 | --- | --- | --- | --- | --- |
 | 1 | 0–4s | Bầu trời đêm thật, một chấm đỏ sáng (Sao Hỏa). Đồng hồ đếm ngược hiện ra: ngày – giờ – phút – giây. | "Bầu trời có những cuộc hẹn chính xác tới từng giây." | — |
-| 2 | 4–10s | Cảnh 3D Hệ Mặt Trời: Trái Đất trượt tới đúng giữa Mặt Trời và Sao Hỏa (xung đối). Chíp chỉ tay. | Chíp: "Sao Hỏa xung đối! Mở Game9K đúng giờ là bạn có mặt." | **Sao Hỏa xung đối · giữa tháng 2/2027** |
+| 2 | 4–10s | Cảnh 3D Hệ Mặt Trời: Trái Đất trượt tới đúng giữa Mặt Trời và Sao Hỏa (xung đối). Chip chỉ tay. | Chip: "Sao Hỏa xung đối! Mở Game9K đúng giờ là bạn có mặt." | **Sao Hỏa xung đối · giữa tháng 2/2027** |
 | 3 | 10–15s | Nhiều điện thoại cùng mở cảnh 3D ở khắp Việt Nam (bản đồ chấm sáng). Huy hiệu "Tôi đã ở đó" xoay sáng. | "Ai hẹn đúng giờ đều nhận huy hiệu 'Tôi đã ở đó'." | **Ai đến đúng giờ đều nhận** |
 | 4 | 15–20s | Logo Game9K. | "Hẹn giờ thiên văn. Sắp ra mắt trên Game9K." | **SẮP RA MẮT** |
 
@@ -16,5 +16,5 @@ Bản cho nhật thực toàn phần: đổi cảnh 2 thành Mặt Trăng che M�
 
 ## Prompt tiếng Anh
 
-- Cảnh 2: *Scientific 3D visualization of Mars at opposition: the Sun, Earth and Mars aligned in a line, Earth between them, thin orbit lines, deep navy space, the friendly blue robot Chíp points at Mars, glowing red planet, cinematic, 9:16.*
+- Cảnh 2: *Scientific 3D visualization of Mars at opposition: the Sun, Earth and Mars aligned in a line, Earth between them, thin orbit lines, deep navy space, the friendly blue robot Chip points at Mars, glowing red planet, cinematic, 9:16.*
 - Cảnh 3: *Stylized night map of Vietnam with many small glowing dots lighting up at the same moment, each dot a phone screen opening a 3D space scene, a shiny round badge reading nothing (no text) spins in the center, magical but clean, no money or prizes.*

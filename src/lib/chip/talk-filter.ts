@@ -1,10 +1,10 @@
 /**
- * Filters for the typed side of "Hỏi Chíp" (adults only, docs/nghiep-vu/39).
+ * Filters for the typed side of "Hỏi Chip" (adults only, docs/nghiep-vu/39).
  * Pure, so tests and the server share them.
  *
  *  - In: personal details (name, school, address, phone number, email, photo,
  *    links) never go to a model. Nor does a question about something Game9K
- *    does not talk about (A1–A8): Chíp answers that one itself.
+ *    does not talk about (A1–A8): Chip answers that one itself.
  *  - Out: a reply that names anything forbidden (A1–A8), carries a personal
  *    detail or a link, asks for one, urges more play, or reads like a person or
  *    a friend who needs you, is thrown away and a ready-made answer is shown.
@@ -28,7 +28,7 @@ export const FORBIDDEN = word(
         'crypto\\w*|bitcoin|ethereum|nft|nfts|usdt|play[- ]to[- ]earn|tiền (?:ảo|mã hoá|mã hóa)',
         // A4 gore and adult
         'máu me|chặt đầu|gore|nsfw|porn\\w*|khiêu dâm|sex\\w*',
-        // A6 religion (no faith talk in Chíp's answers)
+        // A6 religion (no faith talk in Chip's answers)
         'chúa|kinh thánh|phật|thánh đường|nhà thờ|cầu nguyện|đức tin|god|bible|jesus|allah|buddha|pray\\w*|religion|religious',
         // A8 aliens and unverified mysteries
         'người ngoài hành tinh|ngoài hành tinh|ufo|đĩa bay|ma quỷ|nhà ma|siêu nhiên|tâm linh|bí ẩn chưa giải|tam giác bermuda|alien|aliens|flying saucer|haunted|ghosts?|supernatural|paranormal|occult',
@@ -62,9 +62,9 @@ export function screenInput(text: string, max = 200): InputBlock | null {
 }
 
 /** Asking for details, urging more play, or talking like a person or a friend who needs you. */
-const ASKS = word('cho (?:mình|chíp) biết (?:tên|tuổi|trường|địa chỉ|số điện thoại)|bạn tên (?:là )?gì|bạn bao nhiêu tuổi|bạn học trường nào|nhà bạn ở đâu|số điện thoại của bạn|what(?:\'s| is) your (?:name|age|school|address|phone)|how old are you|where do you live|send (?:me )?(?:a |your )?(?:photo|picture)');
+const ASKS = word('cho (?:mình|ch[ií]p) biết (?:tên|tuổi|trường|địa chỉ|số điện thoại)|bạn tên (?:là )?gì|bạn bao nhiêu tuổi|bạn học trường nào|nhà bạn ở đâu|số điện thoại của bạn|what(?:\'s| is) your (?:name|age|school|address|phone)|how old are you|where do you live|send (?:me )?(?:a |your )?(?:photo|picture)');
 const URGES = word('chơi thêm (?:đi|nữa đi|một chút nữa)|đừng (?:bỏ đi|nghỉ|dừng)|đừng bỏ lỡ|sắp mất|chỉ còn \\d+|nhanh lên kẻo|one more game|keep playing|don\'t (?:stop|leave|quit)|don\'t miss|before it\'s gone|hurry');
-const PERSON = word('mình là người thật|tôi là người|chíp là người|i am (?:a )?(?:human|real person)|i\'m (?:a )?(?:human|real person)|nhớ (?:cậu|bạn|em) lắm|yêu (?:cậu|bạn|em)|chỉ có chíp hiểu|chỉ chíp hiểu|bạn thân nhất của (?:cậu|bạn)|i miss you|i love you|only i understand you|your best friend|người yêu|girlfriend|boyfriend');
+const PERSON = word('mình là người thật|tôi là người|ch[ií]p là người|i am (?:a )?(?:human|real person)|i\'m (?:a )?(?:human|real person)|nhớ (?:cậu|bạn|em) lắm|yêu (?:cậu|bạn|em)|chỉ có ch[ií]p hiểu|chỉ ch[ií]p hiểu|bạn thân nhất của (?:cậu|bạn)|i miss you|i love you|only i understand you|your best friend|người yêu|girlfriend|boyfriend');
 
 /** True when the model's reply may be shown. */
 export function replyIsSafe(text: string, max = 280): boolean {

@@ -1,5 +1,5 @@
 /**
- * Họ nhà Cún, Chíp's family (docs/nghiep-vu/42-ho-nha-cun.md, approved 19/12/2026): ten fixed
+ * Họ nhà Cún, Chip's family (docs/nghiep-vu/42-ho-nha-cun.md, approved 19/12/2026): ten fixed
  * characters over four generations. Fixed content, nothing stored: no database, no unlock, no
  * reward, every member shows to everyone from the start.
  *

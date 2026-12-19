@@ -1,4 +1,4 @@
--- Điện thoại của Chíp (20270113090000_chip_phone): một câu trả lời mỗi người mỗi ngày, không sửa
+-- Điện thoại của Chip (20270113090000_chip_phone): một câu trả lời mỗi người mỗi ngày, không sửa
 -- được, database đặt giờ, chặn ngày và lựa chọn sai, xoá người chơi thì xoá câu trả lời.
 DO $$
 DECLARE

@@ -3294,7 +3294,7 @@ const it: Catalogue = {
     "s12.recap.beaten":
         "record battuti",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "Tu",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const it: Catalogue = {
         "Qualcosa è andato storto, riprova.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "La storia di Chíp",
+        "La storia di Chip",
     "story.chapter":
         "Capitolo {n}",
     "story.new":
@@ -3700,7 +3700,7 @@ const it: Catalogue = {
     "story.lockedText":
         "Questo capitolo aspetta che il pianeta arrivi al livello {level}.",
     "story.chipAlt":
-        "Chíp, la volpe navigatrice della Stazione 9K",
+        "Chip, la volpe navigatrice della Stazione 9K",
     "story.tet.title":
         "Obiettivo del Tết di {group}",
     "story.tet.count":
@@ -4568,7 +4568,7 @@ const it: Catalogue = {
     "j2.sunWarn":
         "Non guardare mai direttamente il Sole.",
     "j2.chip":
-        "Chíp",
+        "Chip",
     "j2.chip.earth":
         "L'asse della Terra è inclinato di 23,44 gradi, per questo ci sono le stagioni.",
     "j2.chip.moon":
@@ -4752,7 +4752,7 @@ const it: Catalogue = {
     "j3.home.goal":
         "Sfida attuale",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "Un nuovo gruppo inizia il viaggio dalla Terra.",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const it: Catalogue = {
     "lb.zoneLine":
         "Sei nella zona {zone}",
     "lb.chip":
-        "Chíp: La tua nave è appena arrivata nella zona {zone}! 🚀",
+        "Chip: La tua nave è appena arrivata nella zona {zone}! 🚀",
     "lb.next":
         "Altri {n} punti per arrivare a {zone}",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const it: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "Piega la catena",
     "seo.chip.title":
-        "Il telefono di Chíp: 7 giorni alla scoperta della Terra",
+        "Il telefono di Chip: 7 giorni alla scoperta della Terra",
     "seo.chip.description":
-        "Un messaggio al giorno da Chíp, la volpe navigatrice: storie vere su vento, pioggia e stagioni, scegli una risposta e gioca a un breve gioco. Gratis.",
+        "Un messaggio al giorno da Chip, la volpe navigatrice: storie vere su vento, pioggia e stagioni, scegli una risposta e gioca a un breve gioco. Gratis.",
     "seo.chipFamily.title":
-        "La famiglia Cún: la famiglia di Chíp",
+        "La famiglia Cún: la famiglia di Chip",
     "seo.chipFamily.description":
         "Conosci i dieci membri della famiglia Cún, quattro generazioni: i nonni raccontano la Terra, papà costruisce la 9KShip, mamma guida la 9KCar.",
     "chip.open":
-        "Messaggi di Chíp",
+        "Messaggi di Chip",
     "chip.new":
         "Nuovo",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const it: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "Labirinto di Natale",
     "chipTalk.open":
-        "Chiedi a Chíp",
+        "Chiedi a Chip",
     "chipTalk.card":
-        "Chiedi a Chíp di {game}",
+        "Chiedi a Chip di {game}",
     "chipTalk.cardGeneral":
-        "Chiedi a Chíp sui giochi",
+        "Chiedi a Chip sui giochi",
     "exo.link":
         "Pianeti lontani",
     "exo.next.title":

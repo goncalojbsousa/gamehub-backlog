@@ -38,11 +38,11 @@
 - Không trẻ em chơi một mình đêm khuya; cảnh gia đình nên ở giờ sinh hoạt bình thường.
 - Không nói "Hẹn giờ thiên văn" như đã có. Tính năng này phải ghi "Sắp ra mắt".
 
-## 4. Nhân vật: Chíp
+## 4. Nhân vật: Chip
 
-- **Chíp là robot hoa tiêu** của mỗi con tàu Game9K, người dẫn chuyện duy nhất. Tên chơi chữ với "con chip".
-- **Ngoại hình** (theo `src/components/chat/mascot.tsx`, vẽ lại 17/12/2026 để Chíp là của riêng Game9K, cùng ý với logo hướng A):
-  - thân là **một hành tinh tròn** màu **xanh Chíp #2563EB**, nửa dưới đậm hơn #1D4ED8, một vệt sáng nhỏ phía trên bên trái;
+- **Chip là robot hoa tiêu** của mỗi con tàu Game9K, người dẫn chuyện duy nhất. Tên chơi chữ với "con chip".
+- **Ngoại hình** (theo `src/components/chat/mascot.tsx`, vẽ lại 17/12/2026 để Chip là của riêng Game9K, cùng ý với logo hướng A):
+  - thân là **một hành tinh tròn** màu **xanh Chip #2563EB**, nửa dưới đậm hơn #1D4ED8, một vệt sáng nhỏ phía trên bên trái;
   - **vòng quỹ đạo vàng ánh sao #FBBF24** nghiêng nhẹ quanh thân, chạy sau lưng và vòng ra trước bụng; trên vòng có **hai chấm nhỏ** (san hô #FB7185 và kem #FFF7D6) là ý "cùng nhau";
   - mặt là **kính màu trời đêm #1E1B4B** bo tròn; hai mắt bầu dục màu kem #FFF7D6, trong mỗi mắt có **một ngôi sao bốn cánh vàng** lấp lánh;
   - má san hô #FB7185; miệng cười cong màu kem;
@@ -52,9 +52,9 @@
 - **Tính cách:** tò mò, ấm áp, hài hước nhẹ, không lên lớp. Nói câu ngắn.
 - Phong cách 3D gợi ý: đồ chơi vinyl bóng nhẹ, ánh sáng mềm, kiểu phim hoạt hình gia đình. Không giống robot của thương hiệu khác.
 
-**Prompt tiếng Anh mô tả Chíp (dán vào AI tạo hình/video):**
+**Prompt tiếng Anh mô tả Chip (dán vào AI tạo hình/video):**
 
-> Chíp, a tiny friendly navigator who is a little planet with a face: a round glossy planet body in bright blue (#2563EB), slightly darker blue underside (#1D4ED8), a tilted golden orbit ring (#FBBF24) circling the body like a small Saturn ring with two tiny round beads on it (one coral #FB7185, one cream #FFF7D6), a rounded night-blue visor face (#1E1B4B) with two big cream oval eyes that each hold a small golden four-point star sparkle, soft coral cheeks, a gentle cream smile, and one short curved antenna topped with a golden four-point star. Soft vinyl-toy 3D style, smooth rounded shapes, warm studio lighting, family animation feel. No robot ears, no text, no other logos, no halo.
+> Chip, a tiny friendly navigator who is a little planet with a face: a round glossy planet body in bright blue (#2563EB), slightly darker blue underside (#1D4ED8), a tilted golden orbit ring (#FBBF24) circling the body like a small Saturn ring with two tiny round beads on it (one coral #FB7185, one cream #FFF7D6), a rounded night-blue visor face (#1E1B4B) with two big cream oval eyes that each hold a small golden four-point star sparkle, soft coral cheeks, a gentle cream smile, and one short curved antenna topped with a golden four-point star. Soft vinyl-toy 3D style, smooth rounded shapes, warm studio lighting, family animation feel. No robot ears, no text, no other logos, no halo.
 
 ## 5. Nhận diện hình ảnh
 
@@ -88,11 +88,11 @@
 | Trang nhóm: hành tinh Trái Đất, mục tiêu XP chung | `/friends/<mã nhóm>` | điện thoại |
 | Hệ Mặt Trời 3D | `/journey/system` | điện thoại / máy tính |
 | Bảng chia sẻ có mã QR | nút Chia sẻ trên trang game | điện thoại |
-| Ô tìm kiếm "Hỏi Chíp chơi gì" | `/search` | điện thoại |
+| Ô tìm kiếm "Hỏi Chip chơi gì" | `/search` | điện thoại |
 
 Ảnh thiết kế tham khảo: `docs/design/v5/*.jpg`. Ảnh bìa game tự làm: `public/g/covers/`.
 
 ## 7. Giọng đọc
 
-- Tiếng Việt chuẩn, giọng nữ hoặc nam trẻ, ấm, rõ, tốc độ vừa. Có thể có giọng Chíp: hơi cao, vui, kiểu robot nhẹ nhưng vẫn dễ nghe.
+- Tiếng Việt chuẩn, giọng nữ hoặc nam trẻ, ấm, rõ, tốc độ vừa. Có thể có giọng Chip: hơi cao, vui, kiểu robot nhẹ nhưng vẫn dễ nghe.
 - Câu ngắn, dùng "bạn", không dùng từ lóng phản cảm.

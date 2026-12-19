@@ -31,7 +31,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 /**
  * Phones: with `resizes-content`, Android Chrome shrinks the page when the
- * soft keyboard opens, so fixed sheets (Chíp's chat) stay above it instead of
+ * soft keyboard opens, so fixed sheets (Chip's chat) stay above it instead of
  * being scrolled off the top. iPhone ignores it; there useVisibleBox does the job.
  */
 export const viewport: Viewport = {

@@ -1,16 +1,16 @@
 /**
- * Bộ khung Chíp dùng chung cho game Game9K tự làm (docs/nghiep-vu/43-bo-khung-chip.md).
- * Lúc chơi chỉ thấy game: Chíp chỉ ở màn chờ, một bong bóng gợi ý nhỏ ở góc trong
+ * Bộ khung Chip dùng chung cho game Game9K tự làm (docs/nghiep-vu/43-bo-khung-chip.md).
+ * Lúc chơi chỉ thấy game: Chip chỉ ở màn chờ, một bong bóng gợi ý nhỏ ở góc trong
  * 10 giây đầu của vài lượt đầu, và trong màn kết thúc sẵn có của game.
  *
  * shell.js tải tệp này sau khung hình đầu tiên. Không gọi mạng, không âm thanh, không
  * gửi gì về đâu; chỉ nhớ vài con số trên máy (localStorage, khoá bắt đầu bằng g9kc_).
  *
- *   G9KChip.loading(el)                 Chíp vẫy tay ở đầu màn chờ el
+ *   G9KChip.loading(el)                 Chip vẫy tay ở đầu màn chờ el
  *   G9KChip.hint(text, { at, lift })    bong bóng ở góc (at: 'bottom' mặc định | 'top'; lift: chừa px),
  *                                       tự ẩn sau 10 giây, chạm là tắt, mỗi game 3 lượt đầu
  *   G9KChip.result({ el, score, best, isRecord, won, lower, key, format })
- *                                       Chíp và một câu trong màn kết thúc el, trước nút chơi lại.
+ *                                       Chip và một câu trong màn kết thúc el, trước nút chơi lại.
  *                                       best/isRecord bỏ trống thì tự so với kỷ lục trên máy này
  *                                       (lower: điểm càng nhỏ càng tốt, key: tách kỷ lục theo mức).
  *   G9KChip.hide()                      tắt bong bóng gợi ý
@@ -44,7 +44,7 @@
 
     var CSS =
         '.g9kc-pic{display:block;flex:none;line-height:0}.g9kc-pic svg{width:100%;height:100%;overflow:visible}' +
-        // Vầng sáng sau lưng: viền tím than của Chíp vẫn rõ trên nền tối của game.
+        // Vầng sáng sau lưng: viền tím than của Chip vẫn rõ trên nền tối của game.
         '.g9kc-halo{border-radius:50%;background:radial-gradient(closest-side,rgba(255,247,237,.95),rgba(255,247,237,.75) 72%,rgba(255,247,237,0))}' +
         '.g9kc-hello{width:92px;height:92px;padding:6px;transform-origin:50% 90%}' +
         '.g9kc-hello.g9kc-in{animation:g9kc-sway 1.1s ease-in-out 3}' +
@@ -74,7 +74,7 @@
         doc.head.appendChild(s);
     }
 
-    /** Hình Chíp (trang trí, trình đọc màn hình bỏ qua; câu chữ đi kèm mới là nội dung). */
+    /** Hình Chip (trang trí, trình đọc màn hình bỏ qua; câu chữ đi kèm mới là nội dung). */
     function pic(pose, cls) {
         var d = doc.createElement('span');
         d.className = 'g9kc-pic g9kc-halo' + (cls ? ' ' + cls : '');
@@ -148,14 +148,14 @@
 
     // ─── Màn kết thúc ────────────────────────────────────────────────────────
     function pick(list, n) { return list[Math.abs(n | 0) % list.length]; }
-    /** Câu của Chíp. Không trách, không giục, không doạ mất gì: chỉ ghi nhận và rủ chơi tiếp nếu muốn. */
+    /** Câu của Chip. Không trách, không giục, không doạ mất gì: chỉ ghi nhận và rủ chơi tiếp nếu muốn. */
     function words(r) {
         var f = r.format || num;
         var n = (r.plays | 0);
         if (r.isRecord && r.best !== undefined && r.best !== null) {
             return { pose: 'cheer', text: pick([
                 T('Kỷ lục mới của bạn! Lần trước tốt nhất là ' + f(r.best) + '.', 'A new personal best! Your best before was ' + f(r.best) + '.'),
-                T('Vượt mốc ' + f(r.best) + ' rồi! Chíp ghi nhớ kỷ lục mới này.', 'Past ' + f(r.best) + '! Chíp will remember this new best.'),
+                T('Vượt mốc ' + f(r.best) + ' rồi! Chip ghi nhớ kỷ lục mới này.', 'Past ' + f(r.best) + '! Chip will remember this new best.'),
             ], n) };
         }
         if (r.isRecord) {
@@ -164,14 +164,14 @@
         if (r.won) {
             return { pose: 'cheer', text: pick([
                 T('Thắng rồi! Ván này bạn chơi chắc tay lắm.', 'You won! A steady game.'),
-                T('Thắng gọn! Chíp xem mà thích.', 'A clean win! Chíp enjoyed watching.'),
+                T('Thắng gọn! Chip xem mà thích.', 'A clean win! Chip enjoyed watching.'),
             ], n) };
         }
         if (!r.has) {
             return { pose: 'think', text: pick([
                 T('Ván này khó thật. Lúc nào muốn thì mình thử lại nhé.', 'A tricky one. Try again whenever you like.'),
                 T('Chưa được lần này cũng không sao, ván sau sẽ khác.', 'Not this time, and that is fine. Every game is new.'),
-                T('Chíp cũng hay vấp chỗ này. Nghỉ chút rồi thử lại cũng được.', 'Chíp trips here too. A short break helps.'),
+                T('Chip cũng hay vấp chỗ này. Nghỉ chút rồi thử lại cũng được.', 'Chip trips here too. A short break helps.'),
             ], n) };
         }
         if (r.best !== undefined && r.best !== null) {

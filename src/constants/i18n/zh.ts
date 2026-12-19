@@ -3294,7 +3294,7 @@ const zh: Catalogue = {
     "s12.recap.beaten":
         "打破纪录次数",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "你",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const zh: Catalogue = {
         "出错了，请稍后再试。",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "奇普的故事",
+        "Chip 的故事",
     "story.chapter":
         "第 {n} 章",
     "story.new":
@@ -3700,7 +3700,7 @@ const zh: Catalogue = {
     "story.lockedText":
         "本章等待你们的星球达到 {level} 级。",
     "story.chipAlt":
-        "奇普，9K 站的领航小狐狸",
+        "Chip，9K 站的领航小狐狸",
     "story.tet.title":
         "{group} 的春节目标",
     "story.tet.count":
@@ -4366,7 +4366,7 @@ const zh: Catalogue = {
     "earth.systemCount":
         "{done}/{total} 件",
     "earth.chip":
-        "奇普",
+        "Chip",
     "earth.chip.raise":
         "阳光下，陆地比海洋升温快。白天，凉风从海上吹向陆地。",
     "earth.chip.lower":
@@ -4568,7 +4568,7 @@ const zh: Catalogue = {
     "j2.sunWarn":
         "永远不要直视太阳。",
     "j2.chip":
-        "奇普",
+        "Chip",
     "j2.chip.earth":
         "地轴倾斜 23.44 度，所以有四季。",
     "j2.chip.moon":
@@ -4752,7 +4752,7 @@ const zh: Catalogue = {
     "j3.home.goal":
         "当前挑战",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "新小组从地球开始旅程。",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const zh: Catalogue = {
     "lb.zoneLine":
         "你在{zone}区域",
     "lb.chip":
-        "Chíp：你的飞船刚抵达{zone}区域！🚀",
+        "Chip：你的飞船刚抵达{zone}区域！🚀",
     "lb.next":
         "再得 {n} 分到达{zone}",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const zh: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "折叠链条",
     "seo.chip.title":
-        "Chíp 的手机：7 天探索地球",
+        "Chip 的手机：7 天探索地球",
     "seo.chip.description":
-        "导航小狐狸 Chíp 每天发来一条消息：关于风、雨和季节的真实故事，选一个回答，再玩一个小游戏。免费。",
+        "导航小狐狸 Chip 每天发来一条消息：关于风、雨和季节的真实故事，选一个回答，再玩一个小游戏。免费。",
     "seo.chipFamily.title":
         "Cún 一家：Chip 的家人",
     "seo.chipFamily.description":
         "认识 Cún 一家四代十口：爷爷奶奶讲地球故事，爸爸造 9KShip，妈妈开 9KCar，兄弟姐妹带领各个行星站。",
     "chip.open":
-        "Chíp 的消息",
+        "Chip 的消息",
     "chip.new":
         "新消息",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const zh: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "圣诞迷宫",
     "chipTalk.open":
-        "问问 Chíp",
+        "问问 Chip",
     "chipTalk.card":
-        "问问 Chíp 关于 {game}",
+        "问问 Chip 关于 {game}",
     "chipTalk.cardGeneral":
-        "问问 Chíp 关于玩游戏",
+        "问问 Chip 关于玩游戏",
     "exo.link":
         "遥远的行星",
     "exo.next.title":

@@ -45,7 +45,7 @@ Bốn tester nhập vai, chạy trên https://game9khub.vercel.app (bản produc
 3. **Cho khách xem trước:** bảng nhóm và bảng sự kiện dùng dữ liệu mẫu hoặc ẩn danh; mỗi trang /me/... có một hành động làm được ngay. (cả 4)
 4. **Thẻ kết quả có ngữ cảnh:** "top X% hôm nay", nhắc khi thua kỷ lục, điểm 0 không được khen "kỷ lục đầu tiên", "Chơi lại" chỉ một lần bấm. (Lan, Minh)
 5. **Game hành động cho tuổi teen:** tìm "bắn súng" ra 0 game, Đua xe chỉ có 20 game. Cần thêm game đua xe và hành động không bạo lực máu me qua cổng chọn game. (Minh)
-6. **Chíp hiểu câu dài:** "thích đua xe với bắn nhau" bị hiểu thành "Hai người một máy". (Minh)
+6. **Chip hiểu câu dài:** "thích đua xe với bắn nhau" bị hiểu thành "Hai người một máy". (Minh)
 7. **Lỗi nhỏ:**
    - ô tìm kiếm bị cắt thành "Tìm gar";
    - "Còn 1 ngày" đi cùng "Bắt đầu sau 10 giờ";

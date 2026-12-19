@@ -4,7 +4,7 @@ import { resolveWriter } from '@/src/lib/player/server';
 import { CHIP_CHOICES, isChipChoice, isChipDay, type ChipChoice } from '@/src/lib/chip/days';
 
 /**
- * Điện thoại của Chíp (docs/nghiep-vu/31-dien-thoai-cua-chip.md).
+ * Điện thoại của Chip (docs/nghiep-vu/31-dien-thoai-cua-chip.md).
  *
  * GET  /api/chip/choices?day=3  → how many players picked each answer that day.
  * POST /api/chip/choices {day, choice} with the player's credentials → records the

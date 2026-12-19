@@ -4,7 +4,7 @@ Ngày: 19/12/2026. Đi kèm: [`docs/nghiep-vu/41-linh-vat-cao-chip.md`](../nghie
 
 Yêu cầu của chủ dự án (nguyên văn):
 
-- "Hãy nghiên cứu thêm open source để làm Linh Vật Chíp cho hiệu quả hơn."
+- "Hãy nghiên cứu thêm open source để làm Linh Vật Chip cho hiệu quả hơn."
 - "Hãy nghiên cứu thêm open source để làm: Hệ gia phả cho Linh Vật cún Chip ông bà, bố mẹ, anh chị em, cháu."
 
 ## Cách đo
@@ -27,7 +27,7 @@ Luật lọc mã đưa vào dự án: chỉ **MIT, Apache-2.0, BSD, zlib, CC0**.
 | **Motion** (React) | `motion/react` | MIT | 57 kB | — | như trên | Không |
 | **SVG + CSS / WAAPI tự viết** | — | của mình | **0 kB** thêm; hình ChipFox chân dung 0,8 kB gzip sau SVGO | — | — | Không |
 
-Robot Chíp hiện tại đã theo cách cuối: `src/components/chat/mascot.tsx` là SVG vẽ trong mã, thở, chớp mắt, mấp máy miệng bằng CSS, và tĩnh khi người dùng chọn giảm chuyển động.
+Robot Chip hiện tại đã theo cách cuối: `src/components/chat/mascot.tsx` là SVG vẽ trong mã, thở, chớp mắt, mấp máy miệng bằng CSS, và tĩnh khi người dùng chọn giảm chuyển động.
 
 ### Độ mượt trên điện thoại tầm trung
 
@@ -40,7 +40,7 @@ Robot Chíp hiện tại đã theo cách cuối: `src/components/chat/mascot.tsx
 
 Blog kỹ thuật của Duolingo mô tả cách dựng khẩu hình nhân vật thành một bộ trạng thái miệng chạy song song với trạng thái thân ([blog.duolingo.com/world-character-visemes](https://blog.duolingo.com/world-character-visemes)). Rive có bài kể Duolingo dùng Rive cho nhân vật Lily ([rive.app/blog](https://rive.app/blog/duolingo-s-ai-powered-video-call-brings-lily-to-life)). Bài học rút ra: **tách mắt, miệng, thân thành các lớp riêng, mỗi lớp có trạng thái riêng.** Cách tách này áp dụng được cho cả SVG + CSS.
 
-### Khuyến nghị cho các biểu cảm của Chíp
+### Khuyến nghị cho các biểu cảm của Chip
 
 **SVG nội tuyến + CSS (keyframes) cho mọi chuyển động thường ngày.** Để Rive làm phương án mở rộng sau.
 
@@ -53,9 +53,9 @@ Blog kỹ thuật của Duolingo mô tả cách dựng khẩu hình nhân vật 
 | Suy nghĩ | Đổi mắt nhìn lên, 3 chấm hiện lần lượt bằng `opacity` | |
 | Ngủ | Mắt nhắm, thở chậm `scale` 1.02, chữ "z" bay lên | |
 
-- Ngân sách: **dưới 30 kB cho nút Hỏi Chíp** (mục tiêu của PM). Thực tế ChipFox SVG + CSS chỉ khoảng **2–4 kB gzip**. Rive (khoảng 450 kB cả WASM) và dotLottie (khoảng 505 kB) **vượt ngân sách hơn 15 lần**. Hai thư viện này cũng phá ngân sách trang chủ trong `perf:budget` (183,3/190 kB).
+- Ngân sách: **dưới 30 kB cho nút Hỏi Chip** (mục tiêu của PM). Thực tế ChipFox SVG + CSS chỉ khoảng **2–4 kB gzip**. Rive (khoảng 450 kB cả WASM) và dotLottie (khoảng 505 kB) **vượt ngân sách hơn 15 lần**. Hai thư viện này cũng phá ngân sách trang chủ trong `perf:budget` (183,3/190 kB).
 - Chỉ dùng Rive nếu sau này cần khẩu hình theo giọng đọc hoặc mắt nhìn theo con trỏ, và chỉ ở trang riêng (ví dụ /chip), tải sau khi bấm. Khi đó phải tự đặt tệp WASM, không để thư viện tải từ CDN.
-- Không cần Motion: hoạt hình nào của Chíp cũng làm được bằng CSS.
+- Không cần Motion: hoạt hình nào của Chip cũng làm được bằng CSS.
 
 ## 2. Công cụ vẽ và dựng nhân vật 2D/SVG
 
@@ -126,7 +126,7 @@ Ghi chú: dòng Poki và CrazyGames là nhận xét khi xem trang, chưa có tà
 2. **Cỡ nhỏ (dưới 48 px): chỉ dùng chân dung**, không dùng toàn thân hay phương tiện. Dưới 24 px không dùng ChipFox; dùng huy hiệu 9K.
 3. **Vùng trống** quanh ChipFox ít nhất bằng 1/8 chiều cao hình.
 4. **Không:** đổi màu lông hay khăn (trừ Họ nhà Cún ở tài liệu 42), kéo méo, xoay quá 15°, thêm bóng đổ dày, đặt trên nền cam trùng màu lông, cho ChipFox cầm tiền, xúc xắc, vé số hay hộp quà bí ẩn (luật A1, A2), đặt vào màn hình đang chơi.
-5. **Ghi tên** theo quy tắc ChipFox/Chíp (tài liệu 41 mục 3).
+5. **Ghi tên** theo quy tắc ChipFox/Chip (tài liệu 41 mục 3).
 6. **Hoạt hình** luôn có bản tĩnh khi người dùng chọn giảm chuyển động. Không lặp vô hạn những chuyển động lớn.
 
 ## 5. Vẽ cây gia phả trên web
@@ -161,7 +161,7 @@ Họ nhà Cún là **10 nhân vật cố định**, không đổi theo người 
 | Việc | Chọn | Ngân sách |
 | --- | --- | --- |
 | Hình gốc | SVG sinh bằng `tools/brand/chip-fox/make.cjs`, chỉnh tay bằng Inkscape nếu cần, tối ưu bằng SVGO | Chân dung dưới 1 kB gzip |
-| Hoạt hình trên trang (Hỏi Chíp, thẻ, thông báo) | SVG nội tuyến + CSS keyframes, tôn trọng giảm chuyển động | **Dưới 30 kB** (thực tế khoảng 2–4 kB) cho nút Hỏi Chíp |
+| Hoạt hình trên trang (Hỏi Chip, thẻ, thông báo) | SVG nội tuyến + CSS keyframes, tôn trọng giảm chuyển động | **Dưới 30 kB** (thực tế khoảng 2–4 kB) cho nút Hỏi Chip |
 | Hoạt hình có trạng thái phức tạp (sau này) | Rive, chỉ ở trang riêng, tải sau khi bấm, tự đặt tệp WASM | Không nằm trên trang chủ |
 | Video quảng cáo | Synfig hoặc OpenToonz | — |
 | 3D | Blender → glTF → gltf-transform → three.js | Dưới 150 kB, chỉ trang 3D |

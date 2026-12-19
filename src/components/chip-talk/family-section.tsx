@@ -8,9 +8,9 @@ import { Mascot } from '@/src/components/chat/mascot';
 import { useChipTalkCopy } from './copy';
 
 /**
- * /family · Hỏi Chíp for parents (doc 39): what Chíp says, every ready-made
+ * /family · Hỏi Chip for parents (doc 39): what Chip says, every ready-made
  * question and answer (children only ever see these, so nothing needs to be
- * logged), and a switch that turns Hỏi Chíp off in this browser.
+ * logged), and a switch that turns Hỏi Chip off in this browser.
  */
 export function ChipTalkFamilySection() {
     const { t } = useLanguage();

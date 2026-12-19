@@ -2,8 +2,8 @@
  * Wording of Họ nhà Cún (end of /chip and /chip/family). Vietnamese and English ship with the
  * page; the other ten languages are in copy-locales/, loaded when chosen.
  *
- * Names: the given name (Sồi, Mây, Ốc…) stays the same in every language, like "Chíp" (written in
- * the local script where the catalogue already does so for Chíp: ru, ja, ko); the kinship word
+ * Names: the given name (Sồi, Mây, Ốc…) stays the same in every language, like "Chip" (written in
+ * the local script where the catalogue already does so for Chip: ru, ja, ko); the kinship word
  * (Ông, Bà, Bố…) is translated. No line ever guilt-trips a player ("grandma is sad
  * you did not play") or counts days away (docs/nghiep-vu/42 mục 2, luật P6).
  */
@@ -31,10 +31,10 @@ export interface FamilyCopy {
 
 const vi: FamilyCopy = {
     title: 'Họ nhà Cún',
-    intro: 'Gia đình của Chíp: bốn đời, mười thành viên, ai cũng mê khám phá và chơi cùng nhau.',
-    gens: ['Ông bà', 'Bố mẹ', 'Chíp và anh chị em', 'Các cháu'],
+    intro: 'Gia đình của Chip: bốn đời, mười thành viên, ai cũng mê khám phá và chơi cùng nhau.',
+    gens: ['Ông bà', 'Bố mẹ', 'Chip và anh chị em', 'Các cháu'],
     seeAll: 'Xem gia phả Họ nhà Cún',
-    back: 'Về Điện thoại của Chíp',
+    back: 'Về Điện thoại của Chip',
     treeLabel: 'Gia phả Họ nhà Cún, bốn đời',
     members: {
         grandpa: { name: 'Ông Sồi', trait: 'Chậm rãi, biết tên mọi loài cây, thích kể chuyện ngày xưa.', role: 'Kể chuyện rừng, gió, mưa ở chặng Trái Đất.' },
@@ -43,7 +43,7 @@ const vi: FamilyCopy = {
         mom: { name: 'Mẹ Gió', trait: 'Nhanh nhẹn, thích lái xe và đi xa.', role: 'Lái 9KCar, dẫn phần đáp xuống hành tinh.' },
         brotherInLaw: { name: 'Anh Khoai', trait: 'Vui tính, nấu ăn ngon.', role: 'Nhắc cả nhà nghỉ giải lao, uống nước.' },
         sister: { name: 'Chị Na', trait: 'Chị cả, mê bản đồ và các hành tinh đá.', role: 'Dẫn chặng Mặt Trăng, Sao Hỏa, Sao Kim, Sao Thủy.' },
-        chip: { name: 'Chíp', trait: 'Tò mò, ấm áp, mê lái xe.', role: 'Hoa tiêu, người dẫn chuyện chính và trợ lý Hỏi Chíp.' },
+        chip: { name: 'Chip', trait: 'Tò mò, ấm áp, mê lái xe.', role: 'Hoa tiêu, người dẫn chuyện chính và trợ lý Hỏi Chip.' },
         brother: { name: 'Em Đậu', trait: 'Em út, mê các hành tinh khí khổng lồ.', role: 'Dẫn chặng Sao Mộc, Sao Thổ, Sao Thiên Vương, Sao Hải Vương.' },
         niece: { name: 'Bé Tiêu', trait: 'Lanh lợi, hỏi "vì sao" liên tục.', role: 'Chơi trong giờ cho phép và đi ngủ đúng giờ.' },
         nephew: { name: 'Bé Mít', trait: 'Nhút nhát, thích vẽ và xếp hình.', role: 'Rủ ông bà chơi cùng trong nhóm Gia đình.' },
@@ -52,10 +52,10 @@ const vi: FamilyCopy = {
 
 const en: FamilyCopy = {
     title: 'The Cún family',
-    intro: 'Chíp’s family: four generations, ten members, all of them love to explore and play together.',
-    gens: ['Grandparents', 'Parents', 'Chíp and siblings', 'The little ones'],
+    intro: 'Chip’s family: four generations, ten members, all of them love to explore and play together.',
+    gens: ['Grandparents', 'Parents', 'Chip and siblings', 'The little ones'],
     seeAll: 'See the Cún family tree',
-    back: 'Back to Chíp’s phone',
+    back: 'Back to Chip’s phone',
     treeLabel: 'The Cún family tree, four generations',
     members: {
         grandpa: { name: 'Grandpa Sồi', trait: 'Calm, knows the name of every tree, loves telling old stories.', role: 'Tells about forests, wind and rain on the Earth stage.' },
@@ -64,7 +64,7 @@ const en: FamilyCopy = {
         mom: { name: 'Mom Gió', trait: 'Quick, loves driving and going far.', role: 'Drives 9KCar and leads every landing.' },
         brotherInLaw: { name: 'Khoai', trait: 'Cheerful and a great cook.', role: 'Reminds everyone to take a break and drink water.' },
         sister: { name: 'Sister Na', trait: 'The eldest, loves maps and rocky planets.', role: 'Leads the Moon, Mars, Venus and Mercury stages.' },
-        chip: { name: 'Chíp', trait: 'Curious, warm, loves driving.', role: 'Navigator, main storyteller and the Ask Chíp helper.' },
+        chip: { name: 'Chip', trait: 'Curious, warm, loves driving.', role: 'Navigator, main storyteller and the Ask Chip helper.' },
         brother: { name: 'Little brother Đậu', trait: 'The youngest, loves the giant gas planets.', role: 'Leads the Jupiter, Saturn, Uranus and Neptune stages.' },
         niece: { name: 'Little Tiêu', trait: 'Bright, always asking “why?”.', role: 'Plays within the allowed time and goes to bed on time.' },
         nephew: { name: 'Little Mít', trait: 'Shy, loves drawing and puzzles.', role: 'Invites the grandparents to play in the Family group.' },

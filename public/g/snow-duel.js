@@ -450,7 +450,7 @@
         if (mode === 3) {
             heading = G.result === 'draw' ? T('Hoà! Cả hai lạnh cóng', 'Draw! Both frozen') : T('Người tuyết ', 'Snowman ') + G.players[G.result].name + T(' thắng!', ' wins!');
             text = T('Chơi 2 người không tính điểm kỷ lục.', 'Two-player games are not scored.');
-            round.end(undefined, { heading: heading, text: text, chip: false }); // 2 người: Chíp không chọn phe
+            round.end(undefined, { heading: heading, text: text, chip: false }); // 2 người: Chip không chọn phe
         } else {
             if (G.result === 0) {
                 // Thắng: nền theo mức + 5 × độ ấm còn lại + 30 × số lượt ném dưới 15.

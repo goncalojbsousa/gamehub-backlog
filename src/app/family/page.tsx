@@ -13,7 +13,7 @@ export default function FamilyPage() {
             <Suspense>
                 <FriendsView kind="FAMILY" />
             </Suspense>
-            {/* Hỏi Chíp for parents (doc 39): preview every answer, turn it off on this device. */}
+            {/* Hỏi Chip for parents (doc 39): preview every answer, turn it off on this device. */}
             <ChipTalkFamily />
             <div className="mt-16">
                 <Footer />

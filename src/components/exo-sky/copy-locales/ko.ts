@@ -7,7 +7,7 @@ const ko: ExoSkyCopy = {
     "back": "여정",
     "system": "태양계",
     "chip": "연도 막대를 끌면 행성이 하나씩 나타나요. 빛나는 점을 누르면 자료를 볼 수 있어요.",
-    "chipName": "Chíp",
+    "chipName": "Chip",
     "yearLabel": "발견 연도",
     "known": "개의 알려진 행성",
     "foundIn": "{year}년에 {n}개 발견",

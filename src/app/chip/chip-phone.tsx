@@ -1,9 +1,9 @@
 'use client';
 
 /**
- * "Điện thoại của Chíp" (docs/nghiep-vu/31-dien-thoai-cua-chip.md): Chíp's
+ * "Điện thoại của Chip" (docs/nghiep-vu/31-dien-thoai-cua-chip.md): Chip's
  * messages of the day arrive one by one, the player answers with one of two
- * buttons, Chíp replies, sends today's game, and leaves a small puzzle for
+ * buttons, Chip replies, sends today's game, and leaves a small puzzle for
  * tomorrow. Earlier days stay above, like a phone's conversation.
  *
  * Everything is kept on the device (src/lib/chip/state.ts). The only thing
@@ -72,7 +72,7 @@ function dayItems(n: number, c: ChipCopy, state: ChipState, gameName: (id: strin
     return items;
 }
 
-/** How long Chíp "types" before a message: longer for longer messages, never long. */
+/** How long Chip "types" before a message: longer for longer messages, never long. */
 const typingTime = (item: Item | undefined) => (item?.k === 'bot' ? Math.min(1800, 450 + item.text.length * 16) : 300);
 
 export function ChipPhone() {

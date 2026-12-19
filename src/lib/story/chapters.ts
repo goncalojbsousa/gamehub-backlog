@@ -12,7 +12,7 @@ export type { StoryChapter };
 
 /** Reading speed for Vietnamese is about 200 syllables a minute: keep chapters under it. */
 export const MAX_CHAPTER_WORDS = 150;
-/** Every sentence Chíp says stays short. */
+/** Every sentence Chip says stays short. */
 export const MAX_SENTENCE_WORDS = 20;
 
 export function findChapter(n: number, chapters: readonly StoryChapter[] = STORY_CHAPTERS): StoryChapter | null {
@@ -47,7 +47,7 @@ export function parseChapterNumber(text: string): number | null {
     return Number(text);
 }
 
-/** Put the group's name into Chíp's lines. */
+/** Put the group's name into Chip's lines. */
 export function fillGroup(text: string, groupName: string): string {
     return text.split('{group}').join(groupName);
 }

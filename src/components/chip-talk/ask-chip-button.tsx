@@ -11,7 +11,7 @@ import type { TalkTarget } from './chip-talk-panel';
 const ChipTalkPanel = dynamic(() => import('./chip-talk-panel').then((m) => m.ChipTalkPanel), { ssr: false });
 
 /**
- * The "Hỏi Chíp" door: a button on the game page, or a card in the chat panel.
+ * The "Hỏi Chip" door: a button on the game page, or a card in the chat panel.
  * Hidden when CHIP_TALK=off or when a parent turned it off on this device
  * (/family). Never shown while playing (/play has neither the button nor the chat).
  */

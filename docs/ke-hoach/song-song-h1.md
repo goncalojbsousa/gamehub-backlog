@@ -28,11 +28,11 @@ Không luồng nào sửa các file phần nền ở trên. Cần thêm hàm th�
 | J1 Trái Đất và xưởng | H2 | `claude/g9k-j1-trai-dat` |
 | J2 Hệ Mặt Trời và xem lại | H4, H5 | `claude/g9k-j2-he-mat-troi` |
 | J3 Trang hành trình, khoảnh khắc, chia sẻ, trang chủ | H1, H3, hộ chiếu, thẻ chia sẻ, thẻ trang chủ, tàu một người | `claude/g9k-j3-hanh-trinh` |
-| J4 Bản đồ 9K, cài đặt, Chíp | H6 (gỡ theme, toạ độ), N9/N11 sửa, Chíp và chương truyện mới | `claude/g9k-j4-ban-do-chip` |
+| J4 Bản đồ 9K, cài đặt, Chip | H6 (gỡ theme, toạ độ), N9/N11 sửa, Chip và chương truyện mới | `claude/g9k-j4-ban-do-chip` |
 
 ### J1 · Trái Đất và xưởng (H2)
 - Bảng mở khoá (`src/lib/planet/unlocks.ts`): đổi từ XP tuyệt đối sang **% mục tiêu chặng 1** của nhóm (1.500 × số người tính, 2..6). Bỏ hẳn: theme, vành, ô đặt thêm hành tinh (`GroupSpacePlanet`), menu toạ độ. Món đã mở thì không bao giờ khoá lại (so với cách tính cũ, lấy cái có lợi hơn cho nhóm).
-- 24 công cụ xếp vào **5 hệ thống** của Trái Đất (tài liệu 23 mục 7). Mỗi món khi mở có 1–2 câu của Chíp, mỗi câu không quá 20 chữ, đúng khoa học (dữ liệu chữ trong thư mục của J1).
+- 24 công cụ xếp vào **5 hệ thống** của Trái Đất (tài liệu 23 mục 7). Mỗi món khi mở có 1–2 câu của Chip, mỗi câu không quá 20 chữ, đúng khoa học (dữ liệu chữ trong thư mục của J1).
 - Hành tinh của nhóm luôn là **Trái Đất** (theme `earth`), không còn chọn. Mùa và ngày đêm theo **ngày giờ thật** ở Việt Nam; trục nghiêng 23,44°.
 - 2D là mặc định (ảnh nhẹ), bấm "Xem 3D" mới tải three.js.
 - Quả địa cầu NASA: mạng của phiên không vào được nasa.gov. Thử nguồn công cộng qua npm (registry.npmjs.org được phép), kiểm giấy phép; không có thì giữ hình hiện tại và ghi vào báo cáo.
@@ -46,17 +46,17 @@ Không luồng nào sửa các file phần nền ở trên. Cần thêm hàm th�
 ### J3 · Trang hành trình, khoảnh khắc, chia sẻ, trang chủ (H1, H3)
 - Trang nhóm (`/friends/[id]`): khối hero thành Hành trình (H1): Trái Đất của nhóm, 10 chặng, thử thách hiện tại có XP và mục tiêu, bộ sưu tập, nút "Xem Hệ Mặt Trời đúng toạ độ". Bỏ hiển thị toạ độ (12, −4, 7) và tên theme trên trang nhóm.
 - Tàu một người: `/journey` (không cần tài khoản cũng có, theo người chơi khách).
-- Khoảnh khắc thu nạp (H3): hiện một lần cho mỗi thành viên ở lần mở trang kế tiếp, không bao giờ ở trang chơi; bỏ qua được; giảm chuyển động thì hiện thẳng cảnh cuối. Câu của Chíp tối đa 20 chữ.
+- Khoảnh khắc thu nạp (H3): hiện một lần cho mỗi thành viên ở lần mở trang kế tiếp, không bao giờ ở trang chơi; bỏ qua được; giảm chuyển động thì hiện thẳng cảnh cuối. Câu của Chip tối đa 20 chữ.
 - Hộ chiếu 10 con dấu; thẻ chia sẻ khi xong chặng qua `/s/[code]` (chỉ tạo khi người chơi bấm; nhóm gia đình không bao giờ hiện tên).
 - Thẻ hành trình trên trang chủ: **một** thẻ, không đẩy game xuống; tỉ lệ bấm game trên trang chủ không được giảm.
 - Được sửa: `src/app/friends/[id]/page.tsx`, `src/app/friends/[id]/group-view.tsx`, `src/app/friends/[id]/journey/page.tsx`, `src/app/journey/page.tsx`, `src/app/api/journey/**`, `src/components/journey/hub/**`, phần chia sẻ hành trình trong `src/lib/share/**` và `src/app/s/**`, thẻ trang chủ (một file thẻ mới + một dòng chèn vào trang chủ), `tests/player/j3-*.test.ts`.
 
-### J4 · Bản đồ 9K, cài đặt, Chíp (H6)
+### J4 · Bản đồ 9K, cài đặt, Chip (H6)
 - Bỏ toạ độ tự chọn và theme theo nhóm: nhóm mới không còn nhận toạ độ hay theme; `planet-settings` bỏ mục Giao diện và Toạ độ (giữ Lời chào, Hiện trên bản đồ, Phó nhóm). Giữ các cột cũ trong database (không xoá cột, không đổi kiểu `PlanetView` theo cách làm vỡ J3; chỉ thêm hoặc đánh dấu không dùng).
 - Bản đồ 9K (`/universe`): "các nhóm đang ở chặng nào" trên đường 10 chặng, dùng `stageTotals()`; nhóm bạn bè đã bật hiện thì hiện tên và con dấu; nhóm gia đình không bao giờ.
 - Theme lễ hội thành đồ trang trí theo mùa đặt trên Trái Đất trong thời gian sự kiện (Noel, Tết, Trung Thu), tự cất sau đó: J4 làm dữ liệu và luật thời gian trong `src/lib/friends/**`; cách vẽ trong 3D ghi vào báo cáo cho J1 hoặc PM.
-- Chíp: bỏ "9 mảnh ký ức" và "Màn Sương Quên"; chương truyện mới cho chặng 1 và 2 (mỗi chương không quá 150 chữ, mã chương mới); chatbot Chíp chỉ nói theo các chặng đã mở.
-- Được sửa: `src/lib/friends/**` (trừ những gì J3 cần đọc), `src/app/api/friends/**`, `src/components/group/planet-settings.tsx`, `src/components/group/planet-bits.tsx`, `src/app/universe/**`, `src/app/api/universe/**`, `src/lib/universe/**`, `src/components/universe/**`, `src/app/friends/[id]/story/**`, `src/lib/story/**`, `src/data/story/**`, `src/components/story/**`, phần nội dung Chíp của chatbot, `tests/player/s1-planet.test.ts`, `s2-universe.test.ts`, `s3-story.test.ts`, `j4-*.test.ts`.
+- Chip: bỏ "9 mảnh ký ức" và "Màn Sương Quên"; chương truyện mới cho chặng 1 và 2 (mỗi chương không quá 150 chữ, mã chương mới); chatbot Chip chỉ nói theo các chặng đã mở.
+- Được sửa: `src/lib/friends/**` (trừ những gì J3 cần đọc), `src/app/api/friends/**`, `src/components/group/planet-settings.tsx`, `src/components/group/planet-bits.tsx`, `src/app/universe/**`, `src/app/api/universe/**`, `src/lib/universe/**`, `src/components/universe/**`, `src/app/friends/[id]/story/**`, `src/lib/story/**`, `src/data/story/**`, `src/components/story/**`, phần nội dung Chip của chatbot, `tests/player/s1-planet.test.ts`, `s2-universe.test.ts`, `s3-story.test.ts`, `j4-*.test.ts`.
 
 ## 3. Luật chung cho mọi luồng
 

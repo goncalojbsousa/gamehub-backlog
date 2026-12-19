@@ -1,5 +1,5 @@
 // Cảnh 2: đêm Đông chí. Trong nhà, cả nhà treo ngôi sao giấy bên cửa sổ; ngoài trời ngôi sao
-// đầu tiên sáng lên (tiếng "ting"); Chíp bay cạnh cửa sổ, mắt lấp lánh.
+// đầu tiên sáng lên (tiếng "ting"); Chip bay cạnh cửa sổ, mắt lấp lánh.
 import { C, el, svgLayer, seg, ease, star4, star5, starField, chip, person, shadow, blinkAt, bob, lerp, clamp, fade } from '../lib.js';
 
 const WIN = { x: 600, y: 200, w: 720, h: 440 };
@@ -80,7 +80,7 @@ export default {
           <path d="${star5(0, 0, 74)}" fill="${lit > 0.1 ? '#FFD45C' : '#F3C14A'}" stroke="#E29A12" stroke-width="5" stroke-linejoin="round"/>
           <path d="${star5(0, 0, 40, 18)}" fill="#FFF3C4" opacity="${(0.4 + 0.6 * lit).toFixed(2)}"/>
           <path d="M-10 70 Q-14 110 -6 140 M10 70 Q16 110 8 135" stroke="${C.coral}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
-        // Chíp bay cạnh cửa sổ (ngoài kính).
+        // Chip bay cạnh cửa sổ (ngoài kính).
         const cIn = ease.out(seg(t, 0.12 * D, 0.4 * D));
         const cx = lerp(1560, 1420, cIn), cy = 330 + bob(t, 12);
         g += chip(cx, cy, { s: 2.6, blink: blinkAt(t, 1.1), sparkle: t > tStar ? 1 : 0, t, rot: Math.sin(t * 1.3) * 5, glow: t > tStar ? 1 : 0 });

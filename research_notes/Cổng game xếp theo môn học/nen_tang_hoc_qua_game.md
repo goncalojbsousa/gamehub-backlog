@@ -141,7 +141,7 @@ Bằng chứng có nhưng phần lớn do chính công ty đặt hàng hoặc l�
 - Roblox: dữ liệu kết quả học còn mỏng; chưa rõ tiến độ trong game có chuyển thành điểm thi hay không — [EdWeek 05/2023](https://www.edweek.org/teaching-learning/roblox-makes-its-move-into-stem-education-what-are-the-risks-for-schools/2023/05)
 
 ### Inferences
-- Hiệu ứng tốt nhất được báo cáo khi game gắn chặt vào bài học (Legends of Learning chơi theo bài, Kahoot! dùng để ôn), chứ không phải khi game đứng một mình. Với Game9K, phần "học" nên là lớp kiến thức ngắn gắn với từng vật phẩm/chặng (như ý tưởng Chíp giải thích gió, mưa, sinh thái), không phải bài giảng dài.
+- Hiệu ứng tốt nhất được báo cáo khi game gắn chặt vào bài học (Legends of Learning chơi theo bài, Kahoot! dùng để ôn), chứ không phải khi game đứng một mình. Với Game9K, phần "học" nên là lớp kiến thức ngắn gắn với từng vật phẩm/chặng (như ý tưởng Chip giải thích gió, mưa, sinh thái), không phải bài giảng dài.
 - Vì phần lớn bằng chứng là do công ty tài trợ, Game9K nên tránh hứa hẹn "tăng điểm" mà chỉ nói "khám phá, hiểu thêm", trừ khi có nghiên cứu riêng.
 
 ### Gaps

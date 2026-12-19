@@ -2902,15 +2902,15 @@ const ru: Catalogue = {
     "finder.tryAsking":
         "Попробуйте",
     "chat.open":
-        "Спросить Чипа",
+        "Спросить Chip",
     "chat.title":
-        "Чип · Подбор игр",
+        "Chip · Подбор игр",
     "chat.subtitle":
         "Подберёт игры по вкусу",
     "chat.greeting":
-        "Привет, я Чип! Во что хочется поиграть? Расскажите о настроении, сколько у вас минут или с кем играете.",
+        "Привет, я Chip! Во что хочется поиграть? Расскажите о настроении, сколько у вас минут или с кем играете.",
     "chat.placeholder":
-        "Напишите Чипу…",
+        "Сообщение для Chip…",
     "chat.send":
         "Отправить",
     "chat.close":
@@ -2918,7 +2918,7 @@ const ru: Catalogue = {
     "chat.clear":
         "Заново",
     "chat.thinking":
-        "Чип подбирает игры…",
+        "Chip подбирает игры…",
     "chat.titleHits":
         "Нашёл игры с похожим названием:",
     "chat.nothing":
@@ -3294,7 +3294,7 @@ const ru: Catalogue = {
     "s12.recap.beaten":
         "побитых рекордов",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "Вы",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const ru: Catalogue = {
         "Что-то пошло не так, попробуйте ещё раз.",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "История Чипа",
+        "История Chip",
     "story.chapter":
         "Глава {n}",
     "story.new":
@@ -3700,7 +3700,7 @@ const ru: Catalogue = {
     "story.lockedText":
         "Эта глава ждёт, когда планета достигнет уровня {level}.",
     "story.chipAlt":
-        "Чип, лисёнок-штурман Станции 9K",
+        "Chip, лисёнок-штурман Станции 9K",
     "story.tet.title":
         "Цель Тета группы {group}",
     "story.tet.count":
@@ -4366,7 +4366,7 @@ const ru: Catalogue = {
     "earth.systemCount":
         "{done}/{total} предметов",
     "earth.chip":
-        "Чип",
+        "Chip",
     "earth.chip.raise":
         "На солнце суша нагревается быстрее моря. Днём бриз дует с моря на сушу.",
     "earth.chip.lower":
@@ -4568,7 +4568,7 @@ const ru: Catalogue = {
     "j2.sunWarn":
         "Никогда не смотрите прямо на Солнце.",
     "j2.chip":
-        "Чип",
+        "Chip",
     "j2.chip.earth":
         "Ось Земли наклонена на 23,44 градуса, поэтому есть времена года.",
     "j2.chip.moon":
@@ -4742,9 +4742,9 @@ const ru: Catalogue = {
     "j3.err.retry":
         "Повторить",
     "j3.home.title":
-        "Вы и Чип на борту 9KShip",
+        "Вы и Chip на борту 9KShip",
     "j3.home.titleEarth":
-        "Строим Землю вместе с Чипом",
+        "Строим Землю вместе с Chip",
     "j3.home.line":
         "Этап {n}/{total} · {stage}",
     "j3.home.fresh":
@@ -4752,7 +4752,7 @@ const ru: Catalogue = {
     "j3.home.goal":
         "Текущее задание",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "Новая группа начинает путешествие с Земли.",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const ru: Catalogue = {
     "lb.zoneLine":
         "Вы в зоне «{zone}»",
     "lb.chip":
-        "Chíp: Ваш корабль долетел до зоны «{zone}»! 🚀",
+        "Chip: Ваш корабль долетел до зоны «{zone}»! 🚀",
     "lb.next":
         "Ещё {n} очков до зоны «{zone}»",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const ru: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "Сложи цепочку",
     "seo.chip.title":
-        "Телефон Chíp: 7 дней открытий на Земле",
+        "Телефон Chip: 7 дней открытий на Земле",
     "seo.chip.description":
-        "Каждый день сообщение от Chíp, лисёнка-штурмана: правда о ветре, дожде и временах года, выбери ответ и сыграй в короткую игру. Бесплатно.",
+        "Каждый день сообщение от Chip, лисёнка-штурмана: правда о ветре, дожде и временах года, выбери ответ и сыграй в короткую игру. Бесплатно.",
     "seo.chipFamily.title":
-        "Семья Кун: семья Чипа",
+        "Семья Кун: семья Chipа",
     "seo.chipFamily.description":
         "Познакомься с десятью членами семьи Кун, четыре поколения: бабушка и дедушка рассказывают о Земле, папа строит 9KShip, мама водит 9KCar.",
     "chip.open":
-        "Сообщения от Chíp",
+        "Сообщения от Chip",
     "chip.new":
         "Новое",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const ru: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "Рождественский лабиринт",
     "chipTalk.open":
-        "Спроси Chíp",
+        "Спроси Chip",
     "chipTalk.card":
-        "Спроси Chíp про {game}",
+        "Спроси Chip про {game}",
     "chipTalk.cardGeneral":
-        "Спроси Chíp об играх",
+        "Спроси Chip об играх",
     "exo.link":
         "Далёкие планеты",
     "exo.next.title":

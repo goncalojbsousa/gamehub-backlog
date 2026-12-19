@@ -27,7 +27,7 @@ interface GamePageProps {
     userGameStatus: UserGameStatus | null;
     /** The same game in Game9K's own catalogue: the page must not be a dead end (tester report 2026-12). */
     playHref?: string | null;
-    /** Catalogue id of the same game, so Hỏi Chíp can answer from the selection. */
+    /** Catalogue id of the same game, so Hỏi Chip can answer from the selection. */
     playId?: string | null;
     /** CHIP_TALK on the server (doc 39). */
     chipTalk?: TalkMode;
@@ -150,7 +150,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHr
                                             {t('play.nav')}
                                         </Link>
                                     ) : null}
-                                    {/* Hỏi Chíp (doc 39): only on the game page, never while playing. */}
+                                    {/* Hỏi Chip (doc 39): only on the game page, never while playing. */}
                                     <AskChipButton
                                         source="game"
                                         mode={chipTalk}

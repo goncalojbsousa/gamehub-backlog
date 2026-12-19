@@ -114,11 +114,11 @@ test('the public stages route sends totals only and the map never shows a family
     }
 });
 
-// ── Chíp ──
+// ── Chip ──
 
 const allChipText = () => [...STORY_CHAPTERS.flatMap((c) => [...c.lines, c.closing]), ...Object.values(CHIP_LINES).flatMap((l) => [...(l ?? [])])];
 
-test('every sentence Chíp says is at most 20 words', () => {
+test('every sentence Chip says is at most 20 words', () => {
     assert.deepEqual(sentences('Một hai. Ba bốn! Năm?'), ['Một hai.', 'Ba bốn!', 'Năm?']);
     for (const line of allChipText()) assert.ok(longestSentence(line) <= MAX_SENTENCE_WORDS, `too long: ${line}`);
 });
@@ -129,7 +129,7 @@ test('no more "9 mảnh ký ức" or "Màn Sương Quên"', () => {
     for (const t of allChipText()) assert.doesNotMatch(t, /ký ức|Sương Quên/i);
 });
 
-test('Chíp only talks about stages the ship has opened and that are out', () => {
+test('Chip only talks about stages the ship has opened and that are out', () => {
     assert.deepEqual(chipLinesFor(0).map((x) => x.stage), ['earth']);
     assert.deepEqual(chipLinesFor(1).map((x) => x.stage), ['earth', 'moon']);
     // A fast ship waiting at an unreleased stage hears nothing about it.
@@ -140,7 +140,7 @@ test('Chíp only talks about stages the ship has opened and that are out', () =>
 // ── Strings ──
 
 test('every J4 key exists in all 12 languages, right under the J4 marker', () => {
-    const marker = '// ── J4 Bản đồ 9K, cài đặt, Chíp';
+    const marker = '// ── J4 Bản đồ 9K, cài đặt, Chip';
     const vi = readFileSync('src/constants/i18n/vi.ts', 'utf8');
     const keys = [...vi.matchAll(/^\s+"(j4\.[^"]+)":/gm)].map((m) => m[1]);
     assert.ok(keys.length >= 40);

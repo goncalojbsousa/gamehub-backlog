@@ -40,7 +40,7 @@ Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein
 
 ## 3. Nhân vật và hình ảnh
 
-- **Chíp:** hoa tiêu nhỏ, bay lơ lửng, người dẫn chuyện (hình mới 17/12/2026, vẽ sẵn trong `src/components/chat/mascot.tsx`).
+- **Chip:** hoa tiêu nhỏ, bay lơ lửng, người dẫn chuyện (hình mới 17/12/2026, vẽ sẵn trong `src/components/chat/mascot.tsx`).
   - Thân là một hành tinh tròn xanh #2563EB, nửa dưới đậm #1D4ED8.
   - Vòng quỹ đạo vàng #FBBF24 nghiêng quanh thân, trên vòng có hai chấm nhỏ (san hô và kem): ý "cùng nhau".
   - Mặt là kính màu trời đêm #1E1B4B; hai mắt kem, trong mỗi mắt một ngôi sao bốn cánh vàng; má san hô; miệng cười.
@@ -60,18 +60,18 @@ Hình mẫu có thật: năm 2011, người chơi một trò chơi gấp protein
 
 ## 4. Kịch bản 90 giây
 
-| # | Thời gian | Hình | Lời đọc (Dẫn = giọng dẫn, Chíp = giọng Chíp) | Chữ trên màn hình |
+| # | Thời gian | Hình | Lời đọc (Dẫn = giọng dẫn, Chip = giọng Chip) | Chữ trên màn hình |
 | --- | --- | --- | --- | --- |
 | 1 | 0–5s | Intro logo Game9K: ô logo tím bật lên kèm tiếng "pop" mềm, vòng sáng toả ra. | — | GAME9K |
-| 2 | 5–14s | Đêm Đông chí. Ngoài cửa sổ trời tối sớm; trong nhà một gia đình thắp ngôi sao giấy. Trên trời, ngôi sao đầu tiên sáng lên. Chíp bay cạnh cửa sổ, mắt lấp lánh. | Dẫn: "Đêm dài nhất năm rồi cũng qua. Ánh sáng đến cho mọi người." | **Đông chí 22/12 · Giáng Sinh** |
-| 3 | 14–24s | Một bạn nhỏ ngáp bên chồng sách dày dưới đèn bàn; trang sách bay lên, biến thành những ô game sáng màu xoay quanh bạn ấy. Bạn nhỏ mở to mắt, mỉm cười. | Chíp: "Thế giới đẹp và rộng lắm. Muốn hiểu nó, mình học." Dẫn: "Mà học vui nhất là khi được chơi." | — |
+| 2 | 5–14s | Đêm Đông chí. Ngoài cửa sổ trời tối sớm; trong nhà một gia đình thắp ngôi sao giấy. Trên trời, ngôi sao đầu tiên sáng lên. Chip bay cạnh cửa sổ, mắt lấp lánh. | Dẫn: "Đêm dài nhất năm rồi cũng qua. Ánh sáng đến cho mọi người." | **Đông chí 22/12 · Giáng Sinh** |
+| 3 | 14–24s | Một bạn nhỏ ngáp bên chồng sách dày dưới đèn bàn; trang sách bay lên, biến thành những ô game sáng màu xoay quanh bạn ấy. Bạn nhỏ mở to mắt, mỉm cười. | Chip: "Thế giới đẹp và rộng lắm. Muốn hiểu nó, mình học." Dẫn: "Mà học vui nhất là khi được chơi." | — |
 | 4 | 24–36s | Dựng nhanh 4 cảnh, mỗi cảnh 3 giây. (a) Tính nhẩm 60 giây, con số bay lên khi đúng. (b) Trái Đất 3D: gió quay cối xay, mây kéo mưa. (c) Hệ Mặt Trời 3D với quỹ đạo thật. (d) Chuỗi hạt cam và xanh tự gấp gọn trên lưới. | Dẫn: "Trong tim là trò chơi. Trong đầu là cả thế giới thật." | **Một thế giới trong tim hay trong đầu** · cảnh (d) ghi **Sắp ra mắt** |
 | 5 | 36–48s | **Chuyện có thật.** Hình minh hoạ chung (không logo, không giao diện của game khác): dải protein dạng ruy băng xoắn lơ lửng; hàng nghìn chấm sáng (người chơi khắp thế giới) cùng gấp nó lại cho tới khi khớp. Bảng lịch lật nhanh "hơn 10 năm", rồi dừng ở "3 tuần". | Dẫn: "Năm 2011, game thủ một trò chơi gấp protein đã giúp các nhà khoa học giải một bài toán về virus. Họ đã bế tắc hơn mười năm. Game thủ làm được trong ba tuần." | **Chuyện có thật · 2011** · chữ nhỏ: *Nguồn: Nature Structural & Molecular Biology, 2011* |
 | 6 | 48–56s | Quay màn hình thật trang chủ Game9K trên điện thoại: kệ game, chip thể loại. Ngón tay chạm một thẻ, game mở ngay. | Dẫn: "Game9K chọn những game thật hay, game để vui và game để học. Miễn phí, không cần cài." | **Một chạm là chơi** |
-| 7 | 56–68s | Cháu dạy bà chạm màn hình, cả nhà cười. Hai bạn chụm đầu qua một màn khó rồi đập tay. Trên bản đồ Việt Nam ban đêm, một ngôi sao nhỏ mời hai, hai mời bốn, sáng dần khắp nơi. | Chíp: "Thương nhau đâu chỉ bằng lời. Rủ ông bà chơi cùng, giúp bạn qua màn, vậy là thương rồi!" | **Thương nhau bằng việc làm** |
+| 7 | 56–68s | Cháu dạy bà chạm màn hình, cả nhà cười. Hai bạn chụm đầu qua một màn khó rồi đập tay. Trên bản đồ Việt Nam ban đêm, một ngôi sao nhỏ mời hai, hai mời bốn, sáng dần khắp nơi. | Chip: "Thương nhau đâu chỉ bằng lời. Rủ ông bà chơi cùng, giúp bạn qua màn, vậy là thương rồi!" | **Thương nhau bằng việc làm** |
 | 8 | 68–75s | Một bạn trẻ bên laptop trong phòng nhỏ bấm "Nộp game". Trên bản đồ, chấm người chơi đầu tiên sáng lên, rồi nhiều chấm nữa. Bạn ấy ôm đầu vui sướng. | Dẫn: "Studio Việt làm game hay. Game9K mang người chơi tới." | **Cổ vũ studio Việt** |
 | 9 | 75–84s | Ba bạn nhỏ ra sân đêm, cầm ống nhòm và điện thoại mở phòng thí nghiệm quỹ đạo; đường bay của các hành tinh vẽ lên trời. Một ngôi sao sáng dẫn đường. | Dẫn: "Người khôn ngoan ngước nhìn bầu trời, rồi lên đường tìm hiểu. Hiểu rồi thì biết quý, biết giữ gìn." | **Theo ngôi sao · 03/01** |
-| 10 | 84–90s | Ngôi sao của các nhóm sáng khắp bản đồ. Chíp bay vào giữa khung, nháy mắt. Logo Game9K, slogan, đường dẫn. | Chíp: "Chơi để hiểu thế giới. Sống để thương nhau!" | **GAME9K** · **Mùa Giáng Sinh 21/12 → 10/01** · **Sắp ra mắt** · game9khub.vercel.app |
+| 10 | 84–90s | Ngôi sao của các nhóm sáng khắp bản đồ. Chip bay vào giữa khung, nháy mắt. Logo Game9K, slogan, đường dẫn. | Chip: "Chơi để hiểu thế giới. Sống để thương nhau!" | **GAME9K** · **Mùa Giáng Sinh 21/12 → 10/01** · **Sắp ra mắt** · game9khub.vercel.app |
 
 ### Bản 30 giây (cắt từ bản 90s)
 Cảnh 2 (5s) → 3 (5s) → 4 (6s) → 7 (6s) → 9 (4s) → 10 (4s).
@@ -108,7 +108,7 @@ Cảnh 2 (4s) → 7 (5s) → 10 (6s).
 - **Cảnh 5:** *An abstract protein ribbon structure floating in soft light, thousands of tiny glowing dots representing players around the world gently pulling and folding it until it clicks into a compact shape, elegant scientific visualization, hopeful, no logos, no user interface, no text.*
 - **Cảnh 7:** *A grandchild teaching a grandmother to tap a phone game, the whole family laughing on a sofa; then a night map of Vietnam where small warm stars light up one by one, one lights two, two light four, deep navy background, stylized and heartwarming.*
 - **Cảnh 9:** *Three children in a backyard at night with binoculars and a phone showing planet orbits, thin glowing orbit lines drawn across the starry sky, one bright guiding star above, wonder and curiosity, soft 3D family animation style, no text.*
-- **Chíp:** dùng prompt mô tả Chíp ở mục 4 file `00-boi-canh-thuong-hieu.md`.
+- **Chip:** dùng prompt mô tả Chip ở mục 4 file `00-boi-canh-thuong-hieu.md`.
 
 **Không dùng trong prompt:** tên phim hay truyện, tên trò chơi của hãng khác, "alien", "invasion", "doomsday", "countdown", "war", "explosion", "monster", "casino", "coins", "preacher", "Bible verse".
 

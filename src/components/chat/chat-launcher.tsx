@@ -19,7 +19,7 @@ export const CHAT_OPEN_EVENT = 'g9k:chat-open';
 
 /**
  * The game finder as a chat, one tap away on every page: a small button with
- * Chíp's face; the conversation opens only when asked for.
+ * Chip's face; the conversation opens only when asked for.
  */
 export function ChatLauncher() {
     const { t } = useLanguage();
@@ -27,7 +27,7 @@ export function ChatLauncher() {
     const [open, setOpen] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const [tucked, setTucked] = useState(false);
-    // A small dot while Chíp's message of the day is waiting (/chip), like a phone.
+    // A small dot while Chip's message of the day is waiting (/chip), like a phone.
     const [unread, setUnread] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
 

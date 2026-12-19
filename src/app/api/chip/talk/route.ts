@@ -13,7 +13,7 @@ import { answerTyped, type TypedResult } from '@/src/lib/chip/talk-core';
 import { talkWithModel } from '@/src/lib/chip/talk-ai';
 
 /**
- * "Hỏi Chíp về game" (docs/nghiep-vu/39-hoi-chip-ve-game.md).
+ * "Hỏi Chip về game" (docs/nghiep-vu/39-hoi-chip-ve-game.md).
  *
  * GET  /api/chip/talk?game=<catalogue id>  or  ?genres=Puzzle,Racing&seed=<slug>
  *      The facts the ready-made answers are built from, and whether this
