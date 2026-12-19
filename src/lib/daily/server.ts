@@ -11,6 +11,7 @@
 
 import { minAge } from '@/src/data/age-ratings';
 import { prisma } from '@/src/lib/prisma';
+import { linkDownSlugs } from '@/src/lib/link-health/down';
 import { gameLookup, isStudioSlug } from '@/src/lib/catalog/studio';
 import { isSelectedGame } from '@/src/data/playcombo-games';
 import { vnDay } from '@/src/lib/player/ids';
@@ -66,10 +67,15 @@ export async function pickChallengeGame(day: string): Promise<{ gameSlug: string
     });
     const used = new Set(recent.map((r) => r.gameSlug));
 
-    const pool = await prisma.gameCuration.findMany({
-        where: { shelf: { in: ['FEATURED', 'SHELF'] }, ageRating: 'ALL' },
-        select: { gameSlug: true, primarySkill: true },
-    });
+    const [curated, down] = await Promise.all([
+        prisma.gameCuration.findMany({
+            where: { shelf: { in: ['FEATURED', 'SHELF'] }, ageRating: 'ALL' },
+            select: { gameSlug: true, primarySkill: true },
+        }),
+        linkDownSlugs(), // doc 33: never a game whose link is down
+    ]);
+    const off = new Set(down);
+    const pool = curated.filter((g) => !off.has(g.gameSlug));
     // Only games that open today: a built-in game taken out of the catalogue
     // or a studio game taken down can still have a curation row.
     const games = await gameLookup();

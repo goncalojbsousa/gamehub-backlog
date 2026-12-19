@@ -1678,3 +1678,44 @@ model ChipChoice {
   @@id([playerId, day])
   @@index([day, choice], name: "idx_chip_choice_day")
 }
+
+/// Kiểm link game hằng đêm (docs/nghiep-vu/33-kiem-link-game.md). One row per checked game; written only by
+/// app_private.game_link_record() / game_link_restore(). demotedAt set = off every shelf (like HIDDEN), never deleted.
+/// restoredById → User (SET NULL) lives in SQL so the User model is not touched.
+model GameLinkHealth {
+  gameSlug            String    @id @db.VarChar(64)
+  url                 String    @db.VarChar(500)
+  lastCheckedAt       DateTime? @db.Timestamptz
+  lastResult          String    @default("NEW") @db.VarChar(8) // NEW | OK | UNCLEAR | DEAD
+  lastStatus          Int?      @db.SmallInt
+  lastError           String?   @db.VarChar(40)
+  lastMs              Int?
+  lastOkAt            DateTime? @db.Timestamptz
+  consecutiveFailures Int       @default(0) @db.SmallInt
+  checks              Int       @default(0)
+  demotedAt           DateTime? @db.Timestamptz
+  demotedReason       String?   @db.VarChar(200)
+  restoredAt          DateTime? @db.Timestamptz
+  restoredById        String?   @db.Uuid
+  updatedAt           DateTime  @default(now()) @db.Timestamptz
+
+  @@index([demotedAt], name: "idx_game_link_health_demoted")
+  @@index([restoredById], name: "idx_game_link_health_restored_by")
+}
+
+/// One row per nightly link check: note over_cap = more than 2% would have gone, nothing was demoted.
+model GameLinkCheckRun {
+  id        BigInt   @id @default(autoincrement())
+  ranAt     DateTime @default(now()) @db.Timestamptz
+  catalogue Int
+  checked   Int
+  ok        Int
+  unclear   Int
+  dead      Int
+  demoted   Int
+  restored  Int
+  held      Int      @default(0)
+  note      String?  @db.VarChar(40)
+
+  @@index([ranAt(sort: Desc)], name: "idx_game_link_check_run_ran")
+}
