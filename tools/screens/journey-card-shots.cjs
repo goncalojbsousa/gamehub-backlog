@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * The journey card on the home page (H1, src/components/journey/hub/home-card.tsx), cut out of the
- * page at 390×844 and 1440×900, light and dark, on stage 1 (Chip in 9KCar on Earth, 9KShip on its
- * pad) and stage 2 (Chip in 9KShip, flying). Offline, with a made-up player (mock-player.cjs).
+ * The journey card on the home page (H1, src/components/journey/hub/home-card.tsx), with the
+ * Garage link and the Chip corner, cut out of the page at 390×844 and 1440×900, light and dark,
+ * on stage 1 (Chip in 9KCar on Earth, 9KShip on its pad) and stage 2 (Chip in 9KShip, flying).
+ * Offline, with a made-up player (mock-player.cjs).
  *
  *   npx next start -p 3086 &
  *   SHOT_BASE=http://localhost:3086 node tools/screens/journey-card-shots.cjs docs/brand/chip-fox
@@ -35,10 +36,10 @@ fs.mkdirSync(out, { recursive: true });
                 const card = page.getByTestId('journey-card');
                 await card.waitFor({ timeout: 15000 });
                 await card.scrollIntoViewIfNeeded();
-                await page.waitForTimeout(600);
-                // The card row: the journey link and the Garage link beside it.
+                await page.waitForTimeout(1500); // the Chip corner (Nuôi Chip) joins the card a moment later
+                // The whole card: the journey link, the Garage link and the Chip corner.
                 const box = await card.evaluate((el) => {
-                    const r = (el.parentElement ?? el).getBoundingClientRect();
+                    const r = (el.closest('.mb-6') ?? el.parentElement ?? el).getBoundingClientRect();
                     return { x: r.x, y: r.y, width: r.width, height: r.height };
                 });
                 const pad = 12;
