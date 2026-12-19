@@ -5718,6 +5718,8 @@ const vi = {
         "Ủng hộ Game9K: minh bạch, chơi luôn miễn phí",
     "seo.support.description":
         "Chơi game trên Game9K luôn miễn phí. Ủng hộ không mở khoá việc chơi, không mua để thắng. Xem tiền sẽ dùng vào đâu và cách giúp ngay hôm nay không tốn tiền.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Mê cung Giáng Sinh",
 };
 
 export type TranslationKey = keyof typeof vi;

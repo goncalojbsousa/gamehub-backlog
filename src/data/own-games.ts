@@ -10,7 +10,8 @@ import type { PlayComboGame } from './playcombo';
  * 20261226090000_own_games_batch2 (docs/nghiep-vu/21-game-tu-lam-dot-2.md).
  * 'g9k-dau-phao-tuyet' has its row in 20261231100000_own_game_snow_duel and
  * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md),
- * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md).
+ * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md),
+ * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -60,6 +61,14 @@ export const ownGames: PlayComboGame[] = [
         image: '/g/covers/snow-duel.png',
         description: 'Hai người tuyết ném bóng tuyết qua đồi theo lượt: canh góc, lực và gió, chọn sáu kiểu ném từ chùm bông tuyết tới tuyết lăn. Đấu máy ba mức hoặc hai người chung máy. Turn-based snowball duel.',
         category: 'arcade',
+    },
+    {
+        id: 'g9k-me-cung-giang-sinh',
+        title: 'Mê cung Giáng Sinh',
+        url: '/g/snow-maze.html',
+        image: '/g/covers/snow-maze.png',
+        description: 'Vuốt để đưa chim cánh cụt qua mê cung tuyết, nhặt chữ dọc đường cho đủ một từ Giáng Sinh rồi tới cây thông. 6 màn, mê cung mới mỗi lượt, bông tuyết thưởng điểm. Christmas word maze.',
+        category: 'puzzle',
     },
     {
         id: 'g9k-xay-thap',
@@ -202,6 +211,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-cham-nhanh': ['REFLEX'],
     'g9k-xe-ui-tuyet': ['REFLEX', 'LOGIC'],
     'g9k-dau-phao-tuyet': ['LOGIC', 'MATH'],
+    'g9k-me-cung-giang-sinh': ['LOGIC'],
     'g9k-xay-thap': ['REFLEX'],
     'g9k-ban-sao': ['REFLEX'],
     'g9k-sudoku': ['LOGIC', 'MATH'],

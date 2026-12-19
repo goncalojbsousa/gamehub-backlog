@@ -49,6 +49,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-o-an-quan': { controls: ['arrows', 'touch', 'mouse'] },
     'g9k-co-caro': { controls: ['arrows', 'touch', 'mouse'] },
     'g9k-co-vua-3d': { controls: ['arrows', 'touch', 'mouse'] },
+    'g9k-me-cung-giang-sinh': { controls: ['arrows', 'touch'] },
     'g9k-xep-bi': { controls: ['arrows', 'touch', 'mouse'] },
     'g9k-ran-san-moi': { controls: ['arrows', 'touch'] },
     'g9k-do-min': { controls: ['arrows', 'touch', 'mouse'] },

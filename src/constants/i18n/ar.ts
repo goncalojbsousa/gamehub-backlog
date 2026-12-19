@@ -5716,6 +5716,8 @@ const ar: Catalogue = {
         "ادعم Game9K: شفافية تامة واللعب مجاني دائمًا",
     "seo.support.description":
         "اللعب على Game9K مجاني دائمًا. الدعم لا يفتح الألعاب ولا يشتري الفوز. اعرف أين ستُصرف الأموال وكيف تساعد اليوم مجانًا.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "متاهة عيد الميلاد",
 };
 
 export default ar;

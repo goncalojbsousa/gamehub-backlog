@@ -5716,6 +5716,8 @@ const fr: Catalogue = {
         "Soutenir Game9K : comptes clairs, jeu toujours gratuit",
     "seo.support.description":
         "Jouer sur Game9K est toujours gratuit. Le soutien ne débloque rien et n’achète aucune victoire. Voyez où irait l’argent et comment aider dès aujourd’hui, gratuitement.",
+    "owngame.g9k-me-cung-giang-sinh.title":
+        "Labyrinthe de Noël",
 };
 
 export default fr;
