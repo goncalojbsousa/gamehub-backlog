@@ -2255,7 +2255,9 @@ const spinningParts = [];
  *  - Lv.3: Heavy Alpine V-Wedge Highway Snowplow + Twin Snow-Curls
  *  - Lv.4: Cryo-Thermal Blizzard Melter + Twin 6-Fin Rotary Turbines
  */
-function buildAugerRigsForMount(targetMount, primaryMat = crimsonRedMat, accentMat = goldMat) {
+// buildTier1Rig (optional): a pilot's own tier-1 tool, e.g. Chip's curved 9KPlow
+// blade. It receives registerSpinner and returns a THREE.Group; tiers 2-6 stay shared.
+function buildAugerRigsForMount(targetMount, primaryMat = crimsonRedMat, accentMat = goldMat, buildTier1Rig = null) {
   const mountRigs = [];
   const mountSpinningDrums = [];
 
@@ -2281,64 +2283,65 @@ function buildAugerRigsForMount(targetMount, primaryMat = crimsonRedMat, accentM
   // ==================================================================
   // RIG LV.1 (ROUND 37): CURVED ALPINE DOZER BLADE + TUMBLING SNOW-CURL
   // ==================================================================
-  const rig1 = new THREE.Group();
+  const rig1 = buildTier1Rig ? buildTier1Rig(registerSpinner) : new THREE.Group();
+  if (!buildTier1Rig) {
+    // Central Concave Dozer Moldboard
+    const bladeCenter1 = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.56, 0.14), accentMat);
+    bladeCenter1.position.set(0, 0.14, 0.10);
+    addCartoonOutline(bladeCenter1, 0.055);
+    rig1.add(bladeCenter1);
 
-  // Central Concave Dozer Moldboard
-  const bladeCenter1 = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.56, 0.14), accentMat);
-  bladeCenter1.position.set(0, 0.14, 0.10);
-  addCartoonOutline(bladeCenter1, 0.055);
-  rig1.add(bladeCenter1);
+    // Upper Spill-Guard Lip & Lower Hardened Scraper Edge
+    const topSpillLip1 = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.10, 0.22), primaryMat);
+    topSpillLip1.position.set(0, 0.42, 0.16);
+    topSpillLip1.rotation.x = 0.28;
+    addCartoonOutline(topSpillLip1, 0.045);
+    rig1.add(topSpillLip1);
 
-  // Upper Spill-Guard Lip & Lower Hardened Scraper Edge
-  const topSpillLip1 = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.10, 0.22), primaryMat);
-  topSpillLip1.position.set(0, 0.42, 0.16);
-  topSpillLip1.rotation.x = 0.28;
-  addCartoonOutline(topSpillLip1, 0.045);
-  rig1.add(topSpillLip1);
+    const scraperEdge1 = new THREE.Mesh(new THREE.BoxGeometry(1.50, 0.09, 0.18), darkInkMat);
+    scraperEdge1.position.set(0, -0.12, 0.18);
+    addCartoonOutline(scraperEdge1, 0.04);
+    rig1.add(scraperEdge1);
 
-  const scraperEdge1 = new THREE.Mesh(new THREE.BoxGeometry(1.50, 0.09, 0.18), darkInkMat);
-  scraperEdge1.position.set(0, -0.12, 0.18);
-  addCartoonOutline(scraperEdge1, 0.04);
-  rig1.add(scraperEdge1);
+    // Twin Rear Hydraulic Push-Cylinders
+    [-0.42, 0.42].forEach(xOff => {
+      const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.36, 10), darkInkMat);
+      piston.rotation.x = Math.PI / 2;
+      piston.position.set(xOff, 0.08, -0.08);
+      addCartoonOutline(piston, 0.035);
+      rig1.add(piston);
+    });
 
-  // Twin Rear Hydraulic Push-Cylinders
-  [-0.42, 0.42].forEach(xOff => {
-    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.36, 10), darkInkMat);
-    piston.rotation.x = Math.PI / 2;
-    piston.position.set(xOff, 0.08, -0.08);
-    addCartoonOutline(piston, 0.035);
-    rig1.add(piston);
-  });
+    // Angled Side Collector Wings
+    [-0.70, 0.70].forEach(xOff => {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.58, 0.28), primaryMat);
+      wing.position.set(xOff, 0.14, 0.22);
+      wing.rotation.y = xOff > 0 ? -0.38 : 0.38;
+      addCartoonOutline(wing, 0.055);
+      rig1.add(wing);
+    });
 
-  // Angled Side Collector Wings
-  [-0.70, 0.70].forEach(xOff => {
-    const wing = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.58, 0.28), primaryMat);
-    wing.position.set(xOff, 0.14, 0.22);
-    wing.rotation.y = xOff > 0 ? -0.38 : 0.38;
-    addCartoonOutline(wing, 0.055);
-    rig1.add(wing);
-  });
+    // Tumbling 3D Snow-Curl Cylinder + Spiral Snow Ribs inside the Blade Curve
+    const snowRollGroup1 = new THREE.Group();
+    snowRollGroup1.position.set(0, 0.06, 0.30);
+    const snowRoll1 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.30, 14), sakuraWhiteMat);
+    snowRoll1.rotation.z = Math.PI / 2;
+    addCartoonOutline(snowRoll1, 0.045);
+    snowRollGroup1.add(snowRoll1);
 
-  // Tumbling 3D Snow-Curl Cylinder + Spiral Snow Ribs inside the Blade Curve
-  const snowRollGroup1 = new THREE.Group();
-  snowRollGroup1.position.set(0, 0.06, 0.30);
-  const snowRoll1 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.30, 14), sakuraWhiteMat);
-  snowRoll1.rotation.z = Math.PI / 2;
-  addCartoonOutline(snowRoll1, 0.045);
-  snowRollGroup1.add(snowRoll1);
-
-  [-0.42, 0, 0.42].forEach((rx, rIdx) => {
-    const curlRib = new THREE.Mesh(
-      new THREE.TorusGeometry(0.25, 0.045, 8, 14),
-      rIdx === 1 ? cyanGlowMat : sakuraWhiteMat
-    );
-    curlRib.rotation.y = Math.PI / 2 + 0.22;
-    curlRib.position.x = rx;
-    addCartoonOutline(curlRib, 0.03);
-    snowRollGroup1.add(curlRib);
-  });
-  rig1.add(snowRollGroup1);
-  registerSpinner(snowRollGroup1, 'x', 18);
+    [-0.42, 0, 0.42].forEach((rx, rIdx) => {
+      const curlRib = new THREE.Mesh(
+        new THREE.TorusGeometry(0.25, 0.045, 8, 14),
+        rIdx === 1 ? cyanGlowMat : sakuraWhiteMat
+      );
+      curlRib.rotation.y = Math.PI / 2 + 0.22;
+      curlRib.position.x = rx;
+      addCartoonOutline(curlRib, 0.03);
+      snowRollGroup1.add(curlRib);
+    });
+    rig1.add(snowRollGroup1);
+    registerSpinner(snowRollGroup1, 'x', 18);
+  }
 
   mountRigs.push(rig1);
   targetMount.add(rig1);
@@ -3453,14 +3456,97 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
   }
 }
 
+    /**
+     * Merges meshes that share one material into a single geometry, so a
+     * part built from many toon pieces costs one draw call (plus one for its
+     * outline). Each mesh's own position/rotation/scale is baked in. Keeps
+     * position, normal and uv (the toon shader reads all three).
+     */
+    function mergeToonParts(meshes) {
+      const pos = [], nor = [], uv = [], idx = [];
+      let offset = 0;
+      meshes.forEach((m) => {
+        m.updateMatrix();
+        const g = m.geometry.clone();
+        g.applyMatrix4(m.matrix);
+        const p = g.attributes.position, n = g.attributes.normal, t = g.attributes.uv;
+        for (let i = 0; i < p.count; i++) {
+          pos.push(p.getX(i), p.getY(i), p.getZ(i));
+          nor.push(n.getX(i), n.getY(i), n.getZ(i));
+          uv.push(t ? t.getX(i) : 0, t ? t.getY(i) : 0);
+        }
+        if (g.index) {
+          for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i) + offset);
+        } else {
+          for (let i = 0; i < p.count; i++) idx.push(i + offset);
+        }
+        offset += p.count;
+        g.dispose();
+        m.geometry.dispose();
+      });
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      merged.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+      merged.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      merged.setIndex(idx);
+      return merged;
+    }
+
+    /**
+     * Extrudes a side-profile shape (u = forward +Z, v = up +Y) across the X
+     * axis, centred on x = 0, with a small rounded bevel for the toon look.
+     */
+    function extrudeSideProfile(shape, width, bevel = 0.035) {
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: width - bevel * 2,
+        bevelEnabled: bevel > 0,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelOffset: -bevel,
+        bevelSegments: 2,
+        curveSegments: 6
+      });
+      geo.rotateY(-Math.PI / 2);
+      geo.translate(width / 2 - bevel, 0, 0);
+      return geo;
+    }
+
+    function roundedProfile(u0, v0, u1, v1, rTop, rBottom = 0) {
+      const s = new THREE.Shape();
+      s.moveTo(u0 + rBottom, v0);
+      s.lineTo(u1 - rBottom, v0);
+      if (rBottom) s.quadraticCurveTo(u1, v0, u1, v0 + rBottom);
+      s.lineTo(u1, v1 - rTop);
+      s.quadraticCurveTo(u1, v1, u1 - rTop, v1);
+      s.lineTo(u0 + rTop, v1);
+      s.quadraticCurveTo(u0, v1, u0, v1 - rTop);
+      s.lineTo(u0, v0 + rBottom);
+      if (rBottom) s.quadraticCurveTo(u0, v0, u0 + rBottom, v0);
+      return s;
+    }
+
     function buildChipRacerMesh(cfg) {
       /********************************************************************
-       * PILOT 0: 🦊 CHIP — Game9K's fox mascot, built from three.js blocks.
-       * Palette and shapes follow the Chip brand sheet: orange fur, cream
-       * face mask and belly, dark outline, two cream brow spots, big eyes
-       * with a gold star glint, pink cheeks, blue scarf with a gold star
-       * pin, one fluffy fox tail with a cream tip, brown paws.
-       * Upright (+Y = surface normal, +Z = forward, +X = right).
+       * PILOT 0: 🦊 CHIP DRIVING 9KPLOW (hướng A "Xe Ủi Lưỡi Cong").
+       *
+       * Vehicle: the approved 2D drawing PLOWS.a (tools/brand/9kship/ships.cjs,
+       * public/brand/chip-items/plow.svg) turned into a toy-like 3D tracked
+       * dozer: two night tracks with cream road wheels and a blue sprocket,
+       * cream cab at the back with fox ears on the roof, cream hood with the
+       * blue 9K badge and an exhaust stack, a fox-tail flag on a blue pole and
+       * a curved Chip-orange blade pushing a pile of snow. Classic paint:
+       * cream hull, orange trim, blue band. Chip stands in the roof hatch so
+       * the high chase camera always sees Chip, ears, scarf and tail.
+       *
+       * Chip: the approved fox avatar (src/components/chat/mascot.tsx,
+       * public/brand/chip-fox/*.svg): wide head (1.24 : 1), cream mask with two
+       * lobes under the eyes, pointed cream cheek tufts, tall ears with cream
+       * insides and brown tips, big night eyes with a gold star glint, cream
+       * brow spots, coral cheeks, blue scarf with the gold star pin, fluffy
+       * tail with a cream tip, brown paws.
+       *
+       * Upright (+Y = surface normal, +Z = forward, +X = right). Static parts
+       * are merged per material to keep draw calls low on phones.
        ********************************************************************/
       const playerRigGroup = new THREE.Group();
       scene.add(playerRigGroup);
@@ -3477,11 +3563,13 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const chipCoralMat  = createAnimeToonMaterial(0xfb7185, 0xe11d48, 0xffffff);
       const chipNightMat  = createAnimeToonMaterial(0x1e1b4b, 0x0f0d2a, 0x6366f1);
       const chipWhiteMat  = createAnimeToonMaterial(0xffffff, 0xf1f5f9, 0xffffff);
-      const darkInkMat    = chipNightMat;
+      const plowHullMat   = createAnimeToonMaterial(0xfff7ed, 0xdcc6b0, 0xffffff);
+      const plowGlassMat  = createAnimeToonMaterial(0xdbeafe, 0x93c5fd, 0xffffff);
+      const plowSnowMat   = createAnimeToonMaterial(0xffffff, 0xc7d7ee, 0xffffff);
       const goldMat       = chipGoldMat;
       const cyanGlowMat   = createAnimeToonMaterial(0x4deeea, 0x1e8b99, 0xffffff);
 
-      // Four-point "ngôi sao chạm" star, as a thin extruded plate (scarf pin)
+      // Four-point "ngôi sao chạm" star, as a thin extruded plate (scarf pin, badge)
       function makeStarGeometry(r, depth) {
         const k = r * 0.28;
         const shape = new THREE.Shape();
@@ -3495,35 +3583,196 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         return geo;
       }
 
+      // Collects static pieces by material, then merges them into one mesh each.
+      const plowParts = new Map();
+      function plowPart(mat, geo, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(x, y, z);
+        m.rotation.set(rx, ry, rz);
+        m.scale.set(sx, sy, sz);
+        if (!plowParts.has(mat)) plowParts.set(mat, []);
+        plowParts.get(mat).push(m);
+        return m;
+      }
+      function flushPlowParts(parent, outlines) {
+        plowParts.forEach((meshes, mat) => {
+          const mesh = new THREE.Mesh(mergeToonParts(meshes), mat);
+          const t = outlines.get(mat);
+          if (t) addCartoonOutline(mesh, t);
+          parent.add(mesh);
+        });
+        plowParts.clear();
+      }
+
       // ====================================================================
+      // A. 9KPLOW CHASSIS: TWIN TRACKS, ROAD WHEELS, SPROCKETS
+      // ====================================================================
+      const TRACK_X = 0.5, TRACK_W = 0.28, TRACK_Z0 = -0.95, TRACK_Z1 = 1.0, TRACK_H = 0.44;
+      const trackShape = roundedProfile(TRACK_Z0, 0, TRACK_Z1, TRACK_H, TRACK_H / 2, TRACK_H / 2);
+      [-1, 1].forEach((side) => {
+        const g = extrudeSideProfile(trackShape, TRACK_W, 0.03);
+        g.translate(side * TRACK_X, 0, 0);
+        plowPart(chipNightMat, g);
+        // cream road wheels + blue drive sprocket on the outer face (2D: x 40..136, 158)
+        [-0.7, -0.29, 0.12, 0.53].forEach((z) => {
+          plowPart(plowHullMat, new THREE.CylinderGeometry(0.105, 0.105, 0.05, 12), side * (TRACK_X + TRACK_W / 2 + 0.005), 0.22, z, 0, 0, Math.PI / 2);
+        });
+        plowPart(chipBlueMat, new THREE.CylinderGeometry(0.15, 0.15, 0.06, 16), side * (TRACK_X + TRACK_W / 2 + 0.01), 0.22, 0.81, 0, 0, Math.PI / 2);
+      });
+      // chassis deck between the tracks
+      plowPart(chipNightMat, new THREE.BoxGeometry(0.76, 0.26, 1.8), 0, 0.3, 0.02);
+
+      // Moving tread cleats on the top run (one merged mesh, slides +Z while driving)
+      const cleatGeos = [];
+      [-1, 1].forEach((side) => {
+        for (let z = -0.72; z <= 0.62; z += 0.16) {
+          const c = new THREE.Mesh(new THREE.BoxGeometry(TRACK_W - 0.02, 0.035, 0.055));
+          c.position.set(side * TRACK_X, TRACK_H + 0.012, z);
+          cleatGeos.push(c);
+        }
+      });
+      const trackCleats = new THREE.Mesh(mergeToonParts(cleatGeos), chipBlueMat);
+      chipVisual.add(trackCleats);
+
+      // ====================================================================
+      // B. CREAM CAB (BACK) WITH ROOF HATCH, WINDOWS AND FOX EARS
+      // ====================================================================
+      const CAB_Z0 = -0.92, CAB_Z1 = 0.12, CAB_Y0 = 0.4, CAB_Y1 = 1.24, CAB_W = 1.1;
+      const HATCH_Z = -0.4;
+      plowPart(plowHullMat, extrudeSideProfile(roundedProfile(CAB_Z0, CAB_Y0, CAB_Z1, CAB_Y1, 0.2), CAB_W, 0.05));
+
+      // Window panes + blue frames (front window faces the hood, one per side)
+      const frontPane = roundedProfile(-0.34, -0.15, 0.34, 0.15, 0.1, 0.1);
+      const paneGeo = new THREE.ShapeGeometry(frontPane, 6);
+      const frameShape = roundedProfile(-0.4, -0.21, 0.4, 0.21, 0.15, 0.15);
+      frameShape.holes.push(roundedProfile(-0.33, -0.14, 0.33, 0.14, 0.09, 0.09));
+      const frameGeo = new THREE.ExtrudeGeometry(frameShape, { depth: 0.05, bevelEnabled: false, curveSegments: 6 });
+      plowPart(plowGlassMat, paneGeo.clone(), 0, 0.88, CAB_Z1 + 0.006);
+      plowPart(chipBlueMat, frameGeo.clone(), 0, 0.88, CAB_Z1 - 0.02);
+      [-1, 1].forEach((side) => {
+        plowPart(plowGlassMat, paneGeo.clone(), side * (CAB_W / 2 + 0.006), 0.88, HATCH_Z, 0, side * Math.PI / 2, 0, 0.92, 1, 1);
+        plowPart(chipBlueMat, frameGeo.clone(), side * (CAB_W / 2 - 0.02), 0.88, HATCH_Z, 0, side * Math.PI / 2, 0, 0.92, 1, 1);
+      });
+
+      // Roof hatch: blue ring around a dark opening Chip stands up through
+      plowPart(chipNightMat, new THREE.CylinderGeometry(0.34, 0.34, 0.03, 24), 0, CAB_Y1 + 0.005, HATCH_Z);
+      plowPart(chipBlueMat, new THREE.TorusGeometry(0.37, 0.06, 8, 28), 0, CAB_Y1 + 0.02, HATCH_Z, Math.PI / 2, 0, 0);
+
+      // Fox ears on the cab roof (outer orange, cream inside, brown tip). They
+      // splay out and lean back so the high chase camera sees their faces.
+      [-1, 1].forEach((side) => {
+        const base = new THREE.Vector3(side * 0.4, CAB_Y1 - 0.03, -0.74);
+        const rot = new THREE.Euler(-0.5, 0, side * -0.5);
+        const at = (y, z) => new THREE.Vector3(0, y, z).applyEuler(rot).add(base);
+        const ear = (mat, geo, y, z, sz) => {
+          const p = at(y, z);
+          plowPart(mat, geo, p.x, p.y, p.z, rot.x, rot.y, rot.z, 1, 1, sz);
+        };
+        ear(chipOrangeMat, new THREE.ConeGeometry(0.21, 0.54, 4), 0.26, 0, 0.5);
+        ear(chipCreamMat, new THREE.ConeGeometry(0.12, 0.33, 4), 0.2, 0.045, 0.5);
+        ear(chipBrownMat, new THREE.ConeGeometry(0.088, 0.18, 4), 0.45, 0, 0.56);
+      });
+
+      // ====================================================================
+      // C. CREAM HOOD (FRONT): GRILLE LINES, 9K BADGE, HEADLIGHTS, EXHAUST
+      // ====================================================================
+      const HOOD_Z0 = 0.08, HOOD_Z1 = 0.95, HOOD_Y1 = 0.84, HOOD_W = 0.98;
+      plowPart(plowHullMat, extrudeSideProfile(roundedProfile(HOOD_Z0, CAB_Y0, HOOD_Z1, HOOD_Y1, 0.14), HOOD_W, 0.045));
+      [-1, 1].forEach((side) => {
+        [0.6, 0.69].forEach((y) => {
+          plowPart(chipNightMat, new THREE.BoxGeometry(0.02, 0.028, 0.62), side * (HOOD_W / 2 + 0.006), y, 0.5);
+        });
+        plowPart(goldMat, new THREE.SphereGeometry(0.07, 12, 8), side * 0.3, 0.66, HOOD_Z1 + 0.01, 0, 0, 0, 1, 1, 0.55);
+      });
+      // 9K badge on the hood: the blue app-icon square with its gold star
+      plowPart(chipBlueMat, new THREE.BoxGeometry(0.3, 0.04, 0.3), 0, HOOD_Y1 + 0.02, 0.56);
+      plowPart(goldMat, makeStarGeometry(0.1, 0.03), 0, HOOD_Y1 + 0.05, 0.56, -Math.PI / 2, 0, 0);
+      // exhaust stack (2D bar at x 126)
+      plowPart(chipNightMat, new THREE.CylinderGeometry(0.055, 0.06, 0.4, 10), 0.3, HOOD_Y1 + 0.18, 0.26);
+      plowPart(chipNightMat, new THREE.CylinderGeometry(0.085, 0.085, 0.05, 10), 0.3, HOOD_Y1 + 0.38, 0.26);
+
+      // ====================================================================
+      // D. FOX-TAIL FLAG ON A BLUE POLE (BACK LEFT), WAVES IN THE WIND
+      // ====================================================================
+      const POLE_X = -0.44, POLE_Z = -0.84, POLE_TOP = 2.2;
+      plowPart(chipBlueMat, new THREE.CylinderGeometry(0.03, 0.035, POLE_TOP - CAB_Y1 + 0.05, 8), POLE_X, (POLE_TOP + CAB_Y1) / 2, POLE_Z);
+      plowPart(goldMat, new THREE.SphereGeometry(0.055, 10, 8), POLE_X, POLE_TOP + 0.02, POLE_Z);
+
+      flushPlowParts(chipVisual, new Map([
+        [chipNightMat, 0.03],
+        [plowHullMat, 0.04],
+        [chipBlueMat, 0.025],
+        [chipOrangeMat, 0.035],
+        [chipBrownMat, 0.03],
+        [goldMat, 0.02]
+      ]));
+
+      const tailFlagPivot = new THREE.Group();
+      tailFlagPivot.position.set(POLE_X, POLE_TOP - 0.12, POLE_Z);
+      chipVisual.add(tailFlagPivot);
+      // the cloth streams half flat, so the high chase camera sees the fox tail
+      const tailFlagCloth = new THREE.Group();
+      tailFlagCloth.rotation.z = 0.75;
+      tailFlagPivot.add(tailFlagCloth);
+      {
+        // 2D path: M34 66C10 60 0 76 8 86C16 80 26 78 34 78Z, cream tip M8 86C2 78 6 68 14 65C12 72 12 78 8 86Z
+        const s = 0.022, P = (x, y) => [(34 - x) * s, (72 - y) * s];
+        const flag = new THREE.Shape();
+        flag.moveTo(...P(34, 66));
+        flag.bezierCurveTo(...P(10, 60), ...P(0, 76), ...P(8, 86));
+        flag.bezierCurveTo(...P(16, 80), ...P(26, 78), ...P(34, 78));
+        flag.closePath();
+        const tip = new THREE.Shape();
+        tip.moveTo(...P(8, 86));
+        tip.bezierCurveTo(...P(2, 78), ...P(6, 68), ...P(14, 65));
+        tip.bezierCurveTo(...P(12, 72), ...P(12, 78), ...P(8, 86));
+        const flagGeo = (shape, depth) => {
+          const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 1, curveSegments: 10 });
+          g.translate(0, 0, -depth / 2);
+          g.rotateY(Math.PI / 2);
+          return g;
+        };
+        const flagMesh = new THREE.Mesh(flagGeo(flag, 0.04), chipOrangeMat);
+        addCartoonOutline(flagMesh, 0.02);
+        tailFlagCloth.add(flagMesh);
+        const flagTip = new THREE.Mesh(flagGeo(tip, 0.06), chipCreamMat);
+        addCartoonOutline(flagTip, 0.015);
+        tailFlagCloth.add(flagTip);
+      }
+
+      // ====================================================================
+      // E. CHIP, STANDING IN THE ROOF HATCH (rig keeps its own coordinates:
+      //    feet at y 0, head at y 1.35, so the animatronics stay unchanged)
+      // ====================================================================
+      const chipBody = new THREE.Group();
+      chipBody.position.set(0, 0.45, HATCH_Z);
+      chipVisual.add(chipBody);
+
       // 1. ROUND CHIBI BODY: ORANGE TORSO + CREAM BELLY
-      // ====================================================================
       const torso = new THREE.Mesh(new THREE.SphereGeometry(0.33, 20, 16), chipOrangeMat);
-      torso.scale.set(1.0, 1.1, 0.95);
-      torso.position.y = 0.72;
+      torso.scale.set(0.98, 1.08, 0.92);
+      torso.position.y = 0.74;
       addCartoonOutline(torso, 0.05);
-      chipVisual.add(torso);
+      chipBody.add(torso);
 
-      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 14), chipCreamMat);
-      belly.scale.set(1.0, 1.22, 0.5);
-      belly.position.set(0, 0.66, 0.2);
-      chipVisual.add(belly);
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), chipCreamMat);
+      belly.scale.set(1.0, 1.18, 0.5);
+      belly.position.set(0, 0.8, 0.2);
+      chipBody.add(belly);
 
-      // ====================================================================
       // 2. BLUE SCARF + GOLD STAR PIN + TWO SWAYING SCARF ENDS
-      // ====================================================================
       const scarfGroup = new THREE.Group();
-      scarfGroup.position.set(0, 1.03, 0.02);
+      scarfGroup.position.set(0, 1.04, 0.02);
       scarfGroup.rotation.x = 0.12;
-      chipVisual.add(scarfGroup);
+      chipBody.add(scarfGroup);
 
-      const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.078, 12, 26), chipBlueMat);
+      const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.078, 10, 24), chipBlueMat);
       scarfRing.rotation.x = Math.PI / 2;
       addCartoonOutline(scarfRing, 0.04);
       scarfGroup.add(scarfRing);
 
-      const starPin = new THREE.Mesh(makeStarGeometry(0.085, 0.035), chipGoldMat);
-      starPin.position.set(-0.1, -0.02, 0.32);
+      const starPin = new THREE.Mesh(makeStarGeometry(0.09, 0.035), chipGoldMat);
+      starPin.position.set(-0.11, -0.02, 0.32);
       starPin.rotation.y = -0.3;
       addCartoonOutline(starPin, 0.016);
       scarfGroup.add(starPin);
@@ -3541,55 +3790,70 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         scarfTails.push(pivot);
       });
 
-      // ====================================================================
-      // 3. ROUND HEAD: CREAM FACE MASK, CHEEK TUFTS, STAR-GLINT EYES,
-      //    CREAM BROW SPOTS, PINK CHEEKS, SMALL NOSE & "w" MOUTH
-      // ====================================================================
+      // 3. WIDE HEAD (avatar head is 1.24 : 1): CREAM MASK WITH TWO LOBES,
+      //    POINTED CHEEK TUFTS, STAR-GLINT EYES, BROW SPOTS, CORAL CHEEKS,
+      //    ROUNDED NOSE AND "w" MOUTH
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 1.35, 0.04);
-      chipVisual.add(headGroup);
+      chipBody.add(headGroup);
 
-      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 20), chipOrangeMat);
-      headMesh.scale.set(1.08, 0.96, 0.96);
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 26, 20), chipOrangeMat);
+      headMesh.scale.set(1.17, 0.94, 0.97);
       addCartoonOutline(headMesh, 0.05);
       headGroup.add(headMesh);
 
-      const faceMask = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 14), chipCreamMat);
-      faceMask.scale.set(1.12, 0.6, 0.85);
-      faceMask.position.set(0, -0.12, 0.1);
+      // Cream mask: a low band plus one lobe under each eye (avatar path
+      // M48 102C58 90 80 88 100 100C120 88 142 90 152 102), merged.
+      const maskPieces = [];
+      const maskBand = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 12));
+      maskBand.scale.set(1.22, 0.5, 0.9);
+      maskBand.position.set(0, -0.155, 0.085);
+      maskPieces.push(maskBand);
+      [-1, 1].forEach((side) => {
+        const lobe = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12));
+        lobe.scale.set(1.3, 0.78, 0.6);
+        lobe.position.set(side * 0.16, -0.09, 0.255);
+        maskPieces.push(lobe);
+      });
+      const faceMask = new THREE.Mesh(mergeToonParts(maskPieces), chipCreamMat);
       headGroup.add(faceMask);
 
+      const cheekPieces = [];
+      const blushPieces = [];
       [-1, 1].forEach((side) => {
-        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.26, 10), chipCreamMat);
-        tuft.position.set(side * 0.36, -0.15, 0.05);
-        tuft.rotation.z = side * -1.95;
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.27, 10));
+        tuft.position.set(side * 0.4, -0.16, 0.04);
+        tuft.rotation.z = side * -2.0;
         tuft.scale.set(1, 1, 0.7);
-        addCartoonOutline(tuft, 0.035);
-        headGroup.add(tuft);
+        cheekPieces.push(tuft);
 
-        const blush = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), chipCoralMat);
-        blush.scale.set(1.3, 0.75, 0.35);
-        blush.position.set(side * 0.22, -0.065, 0.278);
-        blush.rotation.y = side * 0.65;
-        headGroup.add(blush);
+        const blush = new THREE.Mesh(new THREE.SphereGeometry(0.062, 12, 8));
+        blush.scale.set(1.35, 0.7, 0.3);
+        blush.position.set(side * 0.262, -0.112, 0.302);
+        blush.rotation.y = side * 0.62;
+        blushPieces.push(blush);
       });
+      const cheekTufts = new THREE.Mesh(mergeToonParts(cheekPieces), chipCreamMat);
+      addCartoonOutline(cheekTufts, 0.035);
+      headGroup.add(cheekTufts);
+      headGroup.add(new THREE.Mesh(mergeToonParts(blushPieces), chipCoralMat));
 
       function buildChipEye(side) {
         const eyeGroup = new THREE.Group();
-        eyeGroup.position.set(side * 0.14, 0.03, 0.3);
-        eyeGroup.rotation.y = side * 0.36;
+        eyeGroup.position.set(side * 0.15, -0.01, 0.305);
+        eyeGroup.rotation.y = side * 0.38;
         headGroup.add(eyeGroup);
 
         const irisGroup = new THREE.Group();
         eyeGroup.add(irisGroup);
-        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.072, 16, 12), chipNightMat);
-        pupil.scale.set(0.85, 1.1, 0.42);
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.084, 16, 12), chipNightMat);
+        pupil.scale.set(0.84, 1.08, 0.42);
         irisGroup.add(pupil);
-        const glint = new THREE.Mesh(makeStarGeometry(0.034, 0.01), chipGoldMat);
-        glint.position.set(0.02, 0.03, 0.031);
+        const glint = new THREE.Mesh(makeStarGeometry(0.036, 0.01), chipGoldMat);
+        glint.position.set(0.022, 0.036, 0.034);
         irisGroup.add(glint);
         const dot = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), chipWhiteMat);
-        dot.position.set(-0.022, -0.032, 0.026);
+        dot.position.set(-0.027, -0.038, 0.029);
         irisGroup.add(dot);
 
         const lid = new THREE.Mesh(new THREE.SphereGeometry(0.078, 14, 10), chipOrangeMat);
@@ -3599,8 +3863,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         eyeGroup.add(lid);
 
         const brow = new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 8), chipCreamMat);
-        brow.scale.set(1.35, 0.62, 0.5);
-        brow.position.set(0, 0.112, -0.004);
+        brow.scale.set(1.4, 0.6, 0.5);
+        brow.position.set(0, 0.112, -0.006);
         eyeGroup.add(brow);
 
         return { irisGroup, lid, brow };
@@ -3616,43 +3880,48 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const hairBangsGroup = null;
       const ahogePivot = null;
 
-      const chipNose = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), chipNightMat);
-      chipNose.scale.set(1.3, 0.9, 0.8);
-      chipNose.position.set(0, -0.06, 0.37);
-      headGroup.add(chipNose);
-
+      // Rounded-triangle nose (wider on top) and the small "w" mouth, merged
+      const facePieces = [];
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.065, 3));
+      nose.rotation.set(Math.PI / 2 + 0.25, Math.PI, Math.PI);
+      nose.scale.set(1.35, 1, 0.75);
+      nose.position.set(0, -0.098, 0.37);
+      facePieces.push(nose);
       [-1, 1].forEach((side) => {
-        const mouthArc = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.009, 6, 10, Math.PI), chipNightMat);
+        const mouthArc = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 6, 10, Math.PI));
         mouthArc.rotation.z = Math.PI;
-        mouthArc.position.set(side * 0.03, -0.105, 0.355);
-        headGroup.add(mouthArc);
+        mouthArc.position.set(side * 0.028, -0.148, 0.352);
+        facePieces.push(mouthArc);
       });
+      headGroup.add(new THREE.Mesh(mergeToonParts(facePieces), chipNightMat));
 
-      // ====================================================================
-      // 4. TALL TRIANGLE EARS: ORANGE, CREAM INSIDE, BROWN TIPS
-      // ====================================================================
+      // 4. TALL TRIANGLE EARS (avatar: tip leans out ~0.5 rad, brown last third)
       function buildChipEar(side) {
         const earGroup = new THREE.Group();
-        earGroup.position.set(side * 0.21, 0.27, -0.02);
+        earGroup.position.set(side * 0.21, 0.22, -0.02);
         earGroup.rotation.z = side * -0.32;
         earGroup.rotation.x = 0.08;
         headGroup.add(earGroup);
 
-        const earOuter = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.46, 16), chipOrangeMat);
+        const earLean = new THREE.Group();
+        earLean.rotation.z = side * -0.14;
+        earGroup.add(earLean);
+
+        const earOuter = new THREE.Mesh(new THREE.ConeGeometry(0.165, 0.46, 16), chipOrangeMat);
         earOuter.scale.set(1, 1, 0.55);
         earOuter.position.y = 0.2;
         addCartoonOutline(earOuter, 0.045);
-        earGroup.add(earOuter);
+        earLean.add(earOuter);
 
         const earInner = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 12), chipCreamMat);
         earInner.scale.set(1, 1, 0.4);
-        earInner.position.set(0, 0.15, 0.06);
-        earGroup.add(earInner);
+        earInner.position.set(0, 0.14, 0.06);
+        earLean.add(earInner);
 
-        const earTip = new THREE.Mesh(new THREE.ConeGeometry(0.074, 0.16, 12), chipBrownMat);
+        const earTip = new THREE.Mesh(new THREE.ConeGeometry(0.078, 0.17, 12), chipBrownMat);
         earTip.scale.set(1, 1, 0.62);
-        earTip.position.set(0, 0.36, 0.002);
-        earGroup.add(earTip);
+        earTip.position.set(0, 0.35, 0.002);
+        earLean.add(earTip);
 
         return earGroup;
       }
@@ -3676,17 +3945,16 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       }
       headGroup.add(chipDizzyHalo);
 
-      // ====================================================================
-      // 5. ONE BIG FLUFFY FOX TAIL WITH A CREAM TIP (2-JOINT WAVE)
-      // ====================================================================
+      // 5. ONE BIG FLUFFY FOX TAIL WITH A CREAM TIP (2-JOINT WAVE), rising
+      //    out of the hatch behind Chip
       const tailRootGroup = new THREE.Group();
-      tailRootGroup.position.set(0, 0.5, -0.26);
-      chipVisual.add(tailRootGroup);
+      tailRootGroup.position.set(0, 0.84, -0.24);
+      chipBody.add(tailRootGroup);
 
-      const tailSpec = { yaw: 0.0, pitch: 0.42, roll: 0.0 };
+      const tailSpec = { yaw: 0.0, pitch: 0.5, roll: 0.0 };
       const tailBasePivot = new THREE.Group();
       tailBasePivot.rotation.set(tailSpec.pitch, tailSpec.yaw, tailSpec.roll);
-      tailBasePivot.scale.setScalar(1.08);
+      tailBasePivot.scale.setScalar(1.02);
       tailRootGroup.add(tailBasePivot);
 
       const tailSeg1 = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 14), chipOrangeMat);
@@ -3705,41 +3973,39 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       addCartoonOutline(tailSeg2, 0.048);
       tailMidPivot.add(tailSeg2);
 
-      const tailTipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 12), chipCreamMat);
-      tailTipMesh.scale.set(0.95, 1.05, 1.1);
+      const tailTipMesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), chipCreamMat);
+      tailTipMesh.scale.set(0.95, 1.05, 1.12);
       tailTipMesh.position.set(0, 0.3, -0.42);
       addCartoonOutline(tailTipMesh, 0.048);
       tailMidPivot.add(tailTipMesh);
 
       const tailFan = [{ basePivot: tailBasePivot, midPivot: tailMidPivot, tipMesh: tailTipMesh, spec: tailSpec }];
 
-      // ====================================================================
-      // 6. ARMS: ORANGE FUR, BROWN PAWS (Pose-Compensated on the handlebar)
-      // ====================================================================
+      // 6. ARMS: ORANGE FUR, BROWN PAWS GRIPPING THE FRONT OF THE HATCH RING
       const chipArms = [];
       [-1, 1].forEach(side => {
         const armGroup = new THREE.Group();
-        armGroup.position.set(side * 0.28, 0.9, 0.08);
+        armGroup.position.set(side * 0.28, 0.92, 0.06);
         armGroup.rotation.x = Math.PI / 3.1;
-        chipVisual.add(armGroup);
+        chipBody.add(armGroup);
 
         const armPoseCompensation = new THREE.Group();
         armPoseCompensation.rotation.x = -Math.PI / 3.1;
         armGroup.add(armPoseCompensation);
 
         const armAimGroup = new THREE.Group();
-        armAimGroup.rotation.x = -0.82;
-        armAimGroup.rotation.z = side * 0.12;
+        armAimGroup.rotation.x = -1.25;
+        armAimGroup.rotation.z = side * 0.18;
         armPoseCompensation.add(armAimGroup);
 
-        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.34, 14), chipOrangeMat);
-        upperArm.position.set(0, -0.17, 0);
+        const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.072, 0.3, 12), chipOrangeMat);
+        upperArm.position.set(0, -0.15, 0);
         addCartoonOutline(upperArm, 0.045);
         armAimGroup.add(upperArm);
 
-        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.092, 14, 12), chipBrownMat);
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 12), chipBrownMat);
         paw.scale.set(0.95, 1.1, 0.95);
-        paw.position.set(0, -0.38, 0);
+        paw.position.set(0, -0.34, 0);
         addCartoonOutline(paw, 0.045);
         armAimGroup.add(paw);
 
@@ -3749,49 +4015,51 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       const rightArmGroup = chipArms[1];
 
       // ====================================================================
-      // 7. SHORT ORANGE LEGS WITH BROWN PAW FEET
+      // F. CURVED 9KPLOW BLADE (TIER 1) ON PUSH ARMS, ABILITY VFX
       // ====================================================================
-      function createChipLeg(side) {
-        const legGroup = new THREE.Group();
-        legGroup.position.set(side * 0.16, 0.21, 0.04);
-
-        const upperLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.088, 0.24, 14), chipOrangeMat);
-        upperLeg.position.set(0, 0.06, 0);
-        addCartoonOutline(upperLeg, 0.045);
-        legGroup.add(upperLeg);
-
-        const foot = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), chipBrownMat);
-        foot.scale.set(1.0, 0.7, 1.3);
-        foot.position.set(0, -0.1, 0.05);
-        addCartoonOutline(foot, 0.048);
-        legGroup.add(foot);
-
-        chipVisual.add(legGroup);
-        return legGroup;
-      }
-      const leftBoot  = createChipLeg(-1);
-      const rightBoot = createChipLeg(1);
-
-      // ====================================================================
-      // 8. DUAL HANDLEBAR STRUTS, CROSSBAR, AUGER MOUNT & ABILITY VFX
-      // ====================================================================
-      [-0.24, 0.24].forEach(xOff => {
-        const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 1.32, 10), darkInkMat);
-        strut.rotation.x = Math.PI / 3.0;
-        strut.position.set(xOff, 0.54, 0.84);
-        addCartoonOutline(strut, 0.042);
-        chipVisual.add(strut);
-      });
-
-      const handlebarCrossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.58, 10), chipBlueMat);
-      handlebarCrossbar.rotation.z = Math.PI / 2;
-      handlebarCrossbar.position.set(0, 0.62, 0.52);
-      addCartoonOutline(handlebarCrossbar, 0.042);
-      chipVisual.add(handlebarCrossbar);
-
       const augerMount = new THREE.Group();
-      augerMount.position.set(0, 0.32, 1.46);
+      augerMount.position.set(0, 0.32, 1.42);
       chipVisual.add(augerMount);
+
+      // Push arms + lift ram stay with every tier, sliding out of the hood on dash.
+      [-1, 1].forEach((side) => {
+        plowPart(chipNightMat, new THREE.CylinderGeometry(0.055, 0.055, 1.3, 10), side * 0.36, 0.1, -0.68, Math.PI / 2, 0, 0);
+      });
+      plowPart(goldMat, new THREE.CylinderGeometry(0.05, 0.05, 0.62, 10), 0, 0.42, -0.36, Math.PI / 2 - 0.12, 0, 0);
+      flushPlowParts(augerMount, new Map([[chipNightMat, 0.03], [goldMat, 0.025]]));
+
+      function build9KPlowBlade(registerSpinner) {
+        const rig = new THREE.Group();
+        // 2D blade M162 116Q200 124 198 170Q196 198 180 206H166Q184 172 166 124Z,
+        // u forward from the blade root, v up from the ground (mount sits 0.32 up).
+        const s = 0.0096, P = (x, y) => [(x - 170) * s, (206 - y) * s - 0.32];
+        const blade = new THREE.Shape();
+        blade.moveTo(...P(162, 116));
+        blade.quadraticCurveTo(...P(200, 124), ...P(198, 170));
+        blade.quadraticCurveTo(...P(196, 198), ...P(180, 206));
+        blade.lineTo(...P(166, 206));
+        blade.quadraticCurveTo(...P(184, 172), ...P(166, 124));
+        blade.closePath();
+        const bladeMesh = new THREE.Mesh(extrudeSideProfile(blade, 1.62, 0.012), chipOrangeMat);
+        addCartoonOutline(bladeMesh, 0.045);
+        rig.add(bladeMesh);
+
+        // blue cutting edge (2D: M170 204H180) and a blue brace across the back
+        const [eu] = P(173, 206);
+        plowPart(chipBlueMat, new THREE.BoxGeometry(1.66, 0.05, 0.16), 0, -0.3, eu);
+        plowPart(chipBlueMat, new THREE.BoxGeometry(1.2, 0.09, 0.09), 0, 0.1, 0.0);
+        flushPlowParts(rig, new Map([[chipBlueMat, 0.025]]));
+
+        // Snow pile pushed in front of the blade (2D: three round lumps)
+        const pileGroup = new THREE.Group();
+        pileGroup.position.set(0, -0.32, 0.34);
+        const lumps = [[-0.55, 0.1, 0.0, 0.17], [-0.25, 0.14, 0.05, 0.21], [0.08, 0.12, 0.0, 0.2], [0.4, 0.13, 0.04, 0.22], [0.66, 0.09, -0.02, 0.15], [-0.08, 0.27, -0.04, 0.15], [0.3, 0.28, -0.03, 0.13]];
+        lumps.forEach(([x, y, z, r]) => plowPart(plowSnowMat, new THREE.SphereGeometry(r, 10, 7), x, y, z, 0, 0, 0, 1, 0.82, 1));
+        flushPlowParts(pileGroup, new Map([[plowSnowMat, 0.03]]));
+        rig.add(pileGroup);
+        rig.userData.snowPile = pileGroup;
+        return rig;
+      }
 
       const chipAuraGeo = new THREE.RingGeometry(1.15, 1.58, 32);
       chipAuraGeo.rotateX(-Math.PI / 2);
@@ -3805,7 +4073,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       chipAuraRing.position.y = 0.15;
       chipVisual.add(chipAuraRing);
 
-      const chipRigData = buildAugerRigsForMount(augerMount, foxOrangeMat);
+      const chipRigData = buildAugerRigsForMount(augerMount, chipOrangeMat, goldMat, build9KPlowBlade);
+      const bladeSnowPile = chipRigData.augerRigs[0].userData.snowPile || null;
 
       const arcGeo = new THREE.RingGeometry(1.05, 2.05, 24, 1, -Math.PI * 0.45, Math.PI * 0.90);
       arcGeo.rotateX(-Math.PI / 2);
@@ -3869,8 +4138,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         scarfTails,
         leftArm: leftArmGroup,
         rightArm: rightArmGroup,
-        leftLeg: leftBoot,
-        rightLeg: rightBoot,
+        // Chip stands in the hatch: no legs to swing (the shared gait code skips null legs).
+        leftLeg: null,
+        rightLeg: null,
         dizzyHalo: chipDizzyHalo,
         augerMount,
         augerRigs: chipRigData.augerRigs,
@@ -3884,6 +4154,9 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         auraMat: chipAuraMat,
         overdriveGroup,
         overdriveParts,
+        plowTrackCleats: trackCleats,
+        plowTailFlag: tailFlagPivot,
+        plowSnowPile: bladeSnowPile,
         blinkState: {
           timer: 2.4,
           duration: 0.15,
@@ -4055,6 +4328,23 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         racer.scarfTails[1].rotation.z = 0.14 + scarfLag * 0.8;
         racer.scarfTails[0].rotation.x = isMoving ? -0.25 - speedRatio * 0.3 : -0.05;
         racer.scarfTails[1].rotation.x = isMoving ? -0.3 - speedRatio * 0.35 : -0.08;
+      }
+
+      // 8. 9KPLOW: TREAD CLEATS ROLL, FOX-TAIL FLAG FLUTTERS, SNOW PILE GROWS WHILE PLOWING
+      if (racer.plowTrackCleats) {
+        racer.plowTrackPhase = ((racer.plowTrackPhase || 0) + speed * dt * 0.42) % 0.16;
+        racer.plowTrackCleats.position.z = racer.plowTrackPhase;
+      }
+      if (racer.plowTailFlag) {
+        const flagWave = isMoving ? 0.22 + speedRatio * 0.16 : 0.12;
+        racer.plowTailFlag.rotation.y = Math.sin(elapsed * (isMoving ? 7.5 : 3.2)) * flagWave;
+        racer.plowTailFlag.rotation.x = isMoving ? -0.08 - speedRatio * 0.1 : 0;
+      }
+      if (racer.plowSnowPile) {
+        const pileTarget = (racer.isPlowingSnow || isMoving) ? 1.0 : 0.55;
+        const pile = racer.plowSnowPile;
+        const s = THREE.MathUtils.lerp(pile.scale.x, pileTarget, Math.min(1, dt * 3.0));
+        pile.scale.set(s, s * (1.0 + (isMoving ? Math.sin(elapsed * 14.0) * 0.05 : 0)), s);
       }
     }
 
