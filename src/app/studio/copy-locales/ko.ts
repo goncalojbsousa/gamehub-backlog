@@ -58,6 +58,8 @@ const ko: StudioCopy = {
     errOwner: '스튜디오 소유자만 게임을 내릴 수 있어요.',
     withdraw: '게임 내리기',
     launchpad: '다음 버전 계획하기',
+    insights: '시장 숫자',
+    insightsLead: '장르, 플레이 시간대, 1일·7일 재방문율: 합계만, 개인 정보 없음.',
     membersTitle: '멤버',
     membersLead: '소유자는 스튜디오 정보를 수정하고 사람을 초대해요. 멤버는 게임을 보내고 결과를 확인해요.',
     memberYou: '나',

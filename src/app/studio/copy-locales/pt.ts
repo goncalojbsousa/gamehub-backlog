@@ -58,6 +58,8 @@ const pt: StudioCopy = {
     errOwner: 'Só o dono do estúdio pode retirar um jogo.',
     withdraw: 'Retirar jogo',
     launchpad: 'Planejar a próxima versão',
+    insights: 'Números do mercado',
+    insightsLead: 'Gêneros, horários de jogo, retorno no dia 1 e 7: só totais, sem dados pessoais.',
     membersTitle: 'Membros',
     membersLead: 'Os donos editam o estúdio e convidam pessoas. Os membros enviam jogos e acompanham os resultados.',
     memberYou: 'você',
