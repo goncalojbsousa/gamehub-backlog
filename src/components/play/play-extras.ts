@@ -146,6 +146,21 @@ export type ResultLine =
  * The one line under the score: a new record, how far from the record, or a
  * plain nudge for a zero. A zero is never cheered as a record.
  */
+/**
+ * C2 · Only a score worth beating becomes a challenge. A lost round of Cờ caro,
+ * Ô ăn quan or Cờ vua scores 0: "beat my 0" is no challenge, so the card
+ * offers to share the game instead. Timed games (fewer is better) always can.
+ */
+export function canChallengeWith(r: { score: number | null; best: number | null }, lowerIsBetter = false): boolean {
+    const n = r.best ?? r.score;
+    return n !== null && (lowerIsBetter || n > 0);
+}
+
+/** The record shown on the card: a best of 0 in a game where more is better is no record yet. */
+export function shownBest(best: number | null, lowerIsBetter = false): number | null {
+    return best === null || (!lowerIsBetter && best <= 0) ? null : best;
+}
+
 export function resultLine(r: { score: number | null; best: number | null; previousBest: number | null; personalBest: boolean }, lowerIsBetter = false): ResultLine {
     if (r.score === null) return null;
     if (r.score === 0 && !lowerIsBetter) return { kind: 'zero' };

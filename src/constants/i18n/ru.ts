@@ -2838,7 +2838,7 @@ const ru: Catalogue = {
     "finder.say.mood.thrill":
         "Быстро и азартно",
     "finder.say.time.short":
-        "Всего 5 минут",
+        "Всего несколько минут",
     "finder.say.time.long":
         "Весь вечер",
     "finder.say.company.two":
@@ -5814,6 +5814,8 @@ const ru: Catalogue = {
         "Пропустить",
     "snowShow.label":
         "Chip чистит снег и советует игры",
+    "search.finderLine":
+        "Помощник подобрал для тебя несколько игр ниже.",
 };
 
 export default ru;

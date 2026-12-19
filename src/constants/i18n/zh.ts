@@ -2838,7 +2838,7 @@ const zh: Catalogue = {
     "finder.say.mood.thrill":
         "紧张刺激",
     "finder.say.time.short":
-        "只有5分钟",
+        "只玩几分钟",
     "finder.say.time.long":
         "玩一整晚",
     "finder.say.company.two":
@@ -5814,6 +5814,8 @@ const zh: Catalogue = {
         "跳过",
     "snowShow.label":
         "Chip 推雪并推荐游戏",
+    "search.finderLine":
+        "助手在下方为你挑了几款游戏。",
 };
 
 export default zh;

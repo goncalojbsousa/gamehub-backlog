@@ -2838,7 +2838,7 @@ const ar: Catalogue = {
     "finder.say.mood.thrill":
         "سريع وحماسي",
     "finder.say.time.short":
-        "5 دقائق فقط",
+        "بضع دقائق فقط",
     "finder.say.time.long":
         "طوال المساء",
     "finder.say.company.two":
@@ -5814,6 +5814,8 @@ const ar: Catalogue = {
         "تخطٍّ",
     "snowShow.label":
         "Chip يزيل الثلج ويقترح ألعابًا",
+    "search.finderLine":
+        "اختار المساعد لك بعض الألعاب في الأسفل.",
 };
 
 export default ar;

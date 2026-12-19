@@ -55,7 +55,7 @@ async function playPage(browser, viewport, { signedIn = false, ...options } = {}
         await page.route('**/api/auth/session', (route) => route.fulfill({ json: { user: { name: 'Minh', id: 'u1' }, expires: '2099-01-01T00:00:00.000Z' } }));
         await page.route('**/api/player/link', (route) => route.fulfill({ json: { playerId: PLAYER, merged: false } }));
     } else {
-        await page.route('**/api/auth/session', (route) => route.fulfill({ json: {} }));
+        await page.route('**/api/auth/session', (route) => route.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
     }
     await page.route(`**/api/leaderboard/${GAME}?*`, (route) => {
         const scope = new URL(route.request().url()).searchParams.get('scope');

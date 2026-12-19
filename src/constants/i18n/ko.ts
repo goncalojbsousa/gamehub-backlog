@@ -2838,7 +2838,7 @@ const ko: Catalogue = {
     "finder.say.mood.thrill":
         "빠르고 짜릿하게",
     "finder.say.time.short":
-        "딱 5분",
+        "몇 분만",
     "finder.say.time.long":
         "저녁 내내",
     "finder.say.company.two":
@@ -5814,6 +5814,8 @@ const ko: Catalogue = {
         "건너뛰기",
     "snowShow.label":
         "Chip이 눈을 치우고 게임을 추천해요",
+    "search.finderLine":
+        "아래에 도우미가 고른 게임이 있어요.",
 };
 
 export default ko;

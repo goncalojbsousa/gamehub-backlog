@@ -130,7 +130,7 @@ const en: Catalogue = {
     "search.button":
         "Search",
     "search.resultsFor":
-        "{count} results for “{term}”",
+        "Results for “{term}”: {count}",
     "search.noResultsLine":
         "Search finished — no games match “{term}” yet",
     "search.noGamesTitle":
@@ -2838,7 +2838,7 @@ const en: Catalogue = {
     "finder.say.mood.thrill":
         "Fast and intense",
     "finder.say.time.short":
-        "Only 5 minutes",
+        "Just a few minutes",
     "finder.say.time.long":
         "The whole evening",
     "finder.say.company.two":
@@ -5814,6 +5814,8 @@ const en: Catalogue = {
         "Skip",
     "snowShow.label":
         "Chip plows the snow and suggests games",
+    "search.finderLine":
+        "The finder picked a few games for you below.",
 };
 
 export default en;
