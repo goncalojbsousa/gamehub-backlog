@@ -186,7 +186,17 @@ function nineK(size, x0, base) {
  *          'flying' = legs folded, flame on
  *   pilot: show Chip's face in the porthole
  */
-function ship({ stage = 'ready', pilot = true } = {}) {
+/**
+ * 9KShip for the brand kit and film: the approved direction B "Tên lửa Chip" (PR #195), drawn by
+ * filmShip in tools/brand/9kship/ships.cjs. Same name and options as before, so callers (and the
+ * film session's tools/brand/chip-film) need no change.
+ */
+function ship(opts = {}) {
+    return require('../9kship/ships.cjs').filmShip(opts);
+}
+
+/** The first draft from this kit (before PR #195), kept for comparison only. */
+function shipDraft({ stage = 'ready', pilot = true } = {}) {
     const ol = `stroke="${C.night}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
     const hull = 'M100 22C128 46 140 92 140 140L140 214C140 230 128 240 100 240C72 240 60 230 60 214L60 140C60 92 72 46 100 22Z';
     const lower = 'M60 150L140 150L140 214C140 230 128 240 100 240C72 240 60 230 60 214Z';
@@ -285,4 +295,4 @@ function contrast(a, b) {
 const svgDoc = (inner, w, h, { title, box } = {}) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box || `0 0 ${r1(w)} ${r1(h)}`}" width="${r1(w)}" height="${r1(h)}"${title ? ` role="img" aria-label="${title}"` : ''}>${inner}</svg>\n`;
 
-module.exports = { ROOT, C, r1, star, fox, game9k, word, stickerize, faceBadge, faceTiny, tileTiny, ship, placePerson, phone, ripples, contrast, svgDoc, G };
+module.exports = { ROOT, C, r1, star, fox, game9k, word, stickerize, faceBadge, faceTiny, tileTiny, ship, shipDraft, placePerson, phone, ripples, contrast, svgDoc, G };

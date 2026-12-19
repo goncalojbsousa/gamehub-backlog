@@ -12,7 +12,7 @@ Cho kịch bản [`10-chip-quang-cao-30s.md`](../10-chip-quang-cao-30s.md) (30 g
 | `chip-30s-16x9.mp4` | Animatic quay bằng Playwright, 1280 × 720, 25 khung/giây, khoảng 1,6 MB, **không tiếng** |
 | `chip-30s-9x16.mp4` | Như trên, khung dọc 720 × 1280 |
 
-Mọi hình Chip lấy nguyên từ `docs/brand/chip-fox/*.svg` (PR #187). 9KShip, người minh hoạ và cảnh vẽ bằng mã trong `tools/brand/chipfox-brand/lib.cjs`.
+Mọi hình Chip lấy nguyên từ `docs/brand/chip-fox/*.svg` (PR #187). 9KShip lấy từ `tools/brand/9kship/ships.cjs` (hướng B, PR #195); người minh hoạ và cảnh vẽ bằng mã trong `tools/brand/chipfox-brand/lib.cjs`.
 
 ## Tự dựng lại
 
@@ -30,7 +30,7 @@ Cần Playwright và Chromium có sẵn trong máy (không chạy `playwright in
 - **Không tiếng:** chưa có lời đọc, nhạc, hiệu ứng. Phụ đề VI/EN hiện ở dưới khung.
 - Chuyển động chỉ là đẩy máy nhẹ, nhún, bay, mờ dần; chưa có diễn xuất (chớp mắt, miệng nói, tay vẫy theo khớp).
 - Bản 9:16 cắt dải giữa: cảnh 3, 5, 8 bị mất bớt người hoặc Trái Đất (xem ghi chú trong kịch bản 10).
-- 9KShip là bản nháp; bản chuẩn do phiên làm khung Chip trong game chốt.
+- 9KShip đã là hình chuẩn hướng B (PR #195, qua `ship()` của `lib.cjs`). Cảnh 90 giây có 9KCar và 9KPlow chưa đưa vào animatic.
 
 ## Kế hoạch sản xuất bản đẹp
 

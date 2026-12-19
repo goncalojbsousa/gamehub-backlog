@@ -116,7 +116,7 @@ ul{margin:0;padding-left:20px}.two{display:grid;grid-template-columns:1fr 1fr;ga
 <p><b>Favicon:</b> không khuyến nghị cho cả trang (huy hiệu 9K đã duyệt). Bản thử <img src="favicon-chip-thu.svg" width="32" height="32" alt="" style="vertical-align:middle"> chỉ hợp cho trang riêng của Chip (vd. Điện thoại của Chip) nếu chủ dự án muốn.</p></section>
 
 <section><h2>10. 9KShip</h2><div class="row"><div class="card"><img src="9kship-dang-dong.svg" height="260" alt="Đang đóng"></div><div class="card"><img src="9kship.svg" height="260" alt="Sẵn sàng"></div><div class="card dark"><img src="9kship-bay.svg" height="260" alt="Đang bay"></div></div>
-<p>Tàu vũ trụ dáng tên lửa tái sử dụng, thiết kế riêng của Game9K: thân kem tròn trịa, mũi cam, dải xanh Chip có chữ "9K", cửa sổ tròn để Chip nhìn ra, ba chân đáp để hạ cánh thẳng đứng và bay lại, ngôi sao vàng trên mũi. Bản nháp để dựng phim; bản chuẩn do phiên làm khung Chip trong game chốt.</p></section>
+<p>9KShip hướng B "Tên lửa Chip", chủ dự án duyệt 19/12/2026 (thêm đường hàn và 2 cánh nhỏ phía trước từ hướng A). Hình lấy từ tools/brand/9kship/ships.cjs (PR #195). Phương tiện khác: 9KCar (xe tự hành 6 bánh), 9KPlow (xe ủi tuyết).</p></section>
 
 <footer style="padding:24px 6vw;font-size:13px;opacity:.7">Nguồn vẽ: tools/brand/chipfox-brand/ (make.cjs, lib.cjs). Font: Baloo 2, Be Vietnam Pro (SIL OFL 1.1). Không dùng tài sản bên thứ ba.</footer>
 </body></html>

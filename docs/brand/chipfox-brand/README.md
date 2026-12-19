@@ -110,11 +110,11 @@ Màu phụ cho cảnh: nâu hạt dẻ `#7C2D12` (chóp tai, bàn chân), nền 
 
 Dùng nguyên bộ có sẵn ở [`docs/brand/chip-fox/`](../chip-fox/) (PR #187): chân dung, toàn thân, vẫy tay, chỉ đường, vui mừng, suy nghĩ, ngủ, đóng tàu. Năm biểu cảm mặt: cười, vui, suy nghĩ, ngạc nhiên, ngủ. Bộ này không vẽ lại ở đây; khi PR #187 cập nhật hình, chạy lại `make.cjs` để mọi logo và ứng dụng đổi theo.
 
-## 5. 9KShip (bản nháp để dựng phim)
+## 5. 9KShip
 
-`9kship-dang-dong.svg`, `9kship.svg`, `9kship-bay.svg`. Tàu vũ trụ dáng tên lửa **tái sử dụng**, thiết kế riêng của Game9K: thân kem tròn trịa, mũi cam, dải xanh Chip có chữ "9K" (Be Vietnam Pro Black, OFL), cửa sổ tròn để Chip nhìn ra, ba vây cam, ba chân đáp để hạ cánh thẳng đứng và bay lại, ngôi sao vàng trên mũi. Không lấy hình hay chi tiết từ tàu vũ trụ có thật của hãng nào (không thân thép trơn, không cánh lật, không tên lửa đẩy phụ).
+`9kship-dang-dong.svg`, `9kship.svg`, `9kship-bay.svg`: hình **9KShip hướng B "Tên lửa Chip"** chủ dự án đã duyệt (19/12/2026), có thêm đường hàn và 2 cánh nhỏ phía trước lấy từ hướng A. Hình vẽ bằng `filmShip` trong `tools/brand/9kship/ships.cjs` (PR #195); `ship()` trong `tools/brand/chipfox-brand/lib.cjs` gọi thẳng hàm đó, nên logo, ứng dụng mẫu, storyboard và animatic luôn dùng cùng một con tàu. Bản phác đầu tiên của bộ này vẫn giữ ở `shipDraft()` để so sánh.
 
-Bản chuẩn của 9KShip, 9KCar (xe tự hành 6 bánh) và 9KPlow (xe ủi tuyết) do các phiên làm khung Chip trong game và game Xe ủi tuyết chốt; tài liệu này chỉ dùng tạm.
+Phương tiện khác: **9KCar** (xe tự hành 6 bánh) và **9KPlow** (xe ủi tuyết) cũng ở `tools/brand/9kship/` (PR #195).
 
 ## 6. Quy tắc dùng
 

@@ -97,9 +97,9 @@ for (const dark of [false, true]) {
 }
 
 // ------------------------------------------------------------------ 9KShip
-files['9kship.svg'] = svgDoc(ship({ stage: 'ready', pilot: true }), 200, 300, { title: '9KShip' });
-files['9kship-dang-dong.svg'] = svgDoc(ship({ stage: 'half' }), 200, 300, { title: '9KShip đang đóng' });
-files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 320, { title: '9KShip đang bay', box: '0 0 200 320' });
+files['9kship.svg'] = svgDoc(ship({ stage: 'ready', pilot: true }), 240, 300, { title: '9KShip', box: '-20 0 240 300' });
+files['9kship-dang-dong.svg'] = svgDoc(ship({ stage: 'half' }), 240, 300, { title: '9KShip đang đóng', box: '-20 0 240 300' });
+files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 240, 320, { title: '9KShip đang bay', box: '-20 0 240 320' });
 
 // ------------------------------------------------------------------ scale with people and ship
 {
