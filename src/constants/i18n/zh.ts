@@ -5754,6 +5754,8 @@ const zh: Catalogue = {
         "{n}/{total} 个小挑战",
     "exo.card.open":
         "打开天空",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "国际象棋天梯",
 };
 
 export default zh;

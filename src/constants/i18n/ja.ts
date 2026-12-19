@@ -5754,6 +5754,8 @@ const ja: Catalogue = {
         "小さなチャレンジ {n}/{total}",
     "exo.card.open":
         "空をひらく",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "チェス・ラダー",
 };
 
 export default ja;

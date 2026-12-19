@@ -5754,6 +5754,8 @@ const it: Catalogue = {
         "{n}/{total} piccole sfide",
     "exo.card.open":
         "Apri il cielo",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Scala degli scacchi",
 };
 
 export default it;

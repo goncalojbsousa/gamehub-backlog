@@ -5754,6 +5754,8 @@ const pt: Catalogue = {
         "{n}/{total} pequenos desafios",
     "exo.card.open":
         "Abrir o céu",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Escada de Xadrez",
 };
 
 export default pt;

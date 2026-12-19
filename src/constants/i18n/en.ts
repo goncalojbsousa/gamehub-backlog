@@ -5754,6 +5754,8 @@ const en: Catalogue = {
         "{n}/{total} small challenges",
     "exo.card.open":
         "Open the sky",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Chess Ladder",
 };
 
 export default en;

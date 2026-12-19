@@ -5754,6 +5754,8 @@ const ko: Catalogue = {
         "작은 도전 {n}/{total}",
     "exo.card.open":
         "하늘 열기",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "체스 래더",
 };
 
 export default ko;

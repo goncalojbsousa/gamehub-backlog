@@ -5756,6 +5756,8 @@ const vi = {
         "{n}/{total} thử thách nhỏ",
     "exo.card.open":
         "Mở bầu trời",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Cờ vua Thang Đấu",
 };
 
 export type TranslationKey = keyof typeof vi;

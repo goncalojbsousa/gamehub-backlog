@@ -5754,6 +5754,8 @@ const ru: Catalogue = {
         "{n}/{total} небольших заданий",
     "exo.card.open":
         "Открыть небо",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Шахматная лестница",
 };
 
 export default ru;

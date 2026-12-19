@@ -5754,6 +5754,8 @@ const ar: Catalogue = {
         "{n}/{total} تحديات صغيرة",
     "exo.card.open":
         "افتح السماء",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "سلّم الشطرنج",
 };
 
 export default ar;

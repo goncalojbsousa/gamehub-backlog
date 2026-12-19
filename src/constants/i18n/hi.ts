@@ -5754,6 +5754,8 @@ const hi: Catalogue = {
         "{n}/{total} छोटी चुनौतियाँ",
     "exo.card.open":
         "आकाश खोलो",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "शतरंज सीढ़ी",
 };
 
 export default hi;
