@@ -36,6 +36,7 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
             { href: '/parents', label: 'footer.forParents' },
             { href: '/studio', label: 'footer.forStudios' },
             { href: '/launchpad', label: 'footer.launchpad' },
+            { href: '/support', label: 'footer.support' },
             { href: '/feedback', label: 'footer.feedback' },
         ],
     },

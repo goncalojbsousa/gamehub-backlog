@@ -5712,6 +5712,12 @@ const vi = {
         "Tin mới",
     "owngame.g9k-co-vua-3d.title":
         "Cờ vua 3D",
+    "footer.support":
+        "Ủng hộ Game9K",
+    "seo.support.title":
+        "Ủng hộ Game9K: minh bạch, chơi luôn miễn phí",
+    "seo.support.description":
+        "Chơi game trên Game9K luôn miễn phí. Ủng hộ không mở khoá việc chơi, không mua để thắng. Xem tiền sẽ dùng vào đâu và cách giúp ngay hôm nay không tốn tiền.",
 };
 
 export type TranslationKey = keyof typeof vi;
