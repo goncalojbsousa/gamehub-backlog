@@ -4,7 +4,7 @@ Chủ dự án duyệt làm bản thử ngày 18/12/2026, sau khi xem đề xu�
 
 ## Ý tưởng
 
-Mỗi ngày Chip, robot hoa tiêu của con tàu người chơi, gửi một loạt tin nhắn ngắn như điện thoại thật:
+Mỗi ngày Chip, chú cáo hoa tiêu của con tàu người chơi, gửi một loạt tin nhắn ngắn như điện thoại thật:
 
 1. Tin nhắn hiện từng cái, có dấu "đang nhập".
 2. Chip hỏi một câu, người chơi bấm **một trong hai nút** (không gõ chữ, nên không cần kiểm duyệt và an toàn cho trẻ em).

@@ -4,7 +4,7 @@ Ngày viết: 19/12/2026. Chủ dự án duyệt phương án 19/12/2026 (bản 
 
 ## 1. Ý tưởng
 
-Người chơi hỏi **Chip** (trợ lý robot hành tinh của Game9K) về một game: chơi sao, mẹo màn đầu, game dạy gì, game nào giống, chơi bao lâu thì nghỉ.
+Người chơi hỏi **Chip** (chú cáo hoa tiêu, trợ lý của Game9K) về một game: chơi sao, mẹo màn đầu, game dạy gì, game nào giống, chơi bao lâu thì nghỉ.
 
 **Nguyên tắc lõi: chỉ người với Chip, không bao giờ người với người.** Không phòng chat, không tin nhắn riêng, không hiện tên hay tin của người khác.
 
@@ -57,7 +57,7 @@ Mã: `src/lib/chip/talk.ts` (`answerFor`, thuần, chạy trong trình duyệt).
 | Mẹo qua màn đầu? | Game | Mẹo theo loại game | nghĩ |
 | Game này dạy mình điều gì? | Game | Kỹ năng của game (`OWN_GAME_SKILLS` cho game nhà làm, `CATEGORY_SKILLS` theo kệ) | ngạc nhiên |
 | Chơi bao lâu thì nghỉ? | Game, chung | Trẻ em/khách: nghỉ mắt 5 phút mỗi 30 phút; dưới 18 tối đa 60 phút mỗi game, 180 phút mỗi ngày (NĐ 147, `age.ts`); mệt là nghỉ. Người lớn: nghỉ 5 phút mỗi 30–45 phút, mệt thì dừng | ngủ |
-| Chip là ai? | Game, chung | "Mình là Chip, một robot hành tinh, trợ lý của Game9K. Mình không phải người…" | vui |
+| Chip là ai? | Game, chung | "Mình là Chip, một chú cáo hoạt hình, trợ lý của Game9K. Mình không phải người…" | vui |
 | Chơi game học được gì? | Chung | Câu chung về kỹ năng | ngạc nhiên |
 | Chơi an toàn thế nào? | Chung | Không chia sẻ tên, trường, địa chỉ, SĐT, ảnh; ở Game9K chỉ nói chuyện với Chip; thấy lạ thì kể người lớn | nghĩ |
 
@@ -79,7 +79,7 @@ Mã: `src/lib/chip/talk-filter.ts`, dùng chung cho máy chủ và test.
 | Vào (chỉ người lớn gõ) | Email; số điện thoại (VN, có dấu cách/chấm/gạch, hoặc 9+ chữ số); "tên mình là…", "my name is"; trường ("trường tiểu học/THCS/THPT…", "học lớp 5A"); địa chỉ ("địa chỉ", "số nhà", "nhà mình ở", "phường…", "I live at"); ảnh ("ảnh của mình", "selfie"); link; chủ đề cấm A1–A8 | Không gửi AI. Chip trả câu soạn sẵn ("Bạn đừng gửi tên, trường…", "Game9K không có chuyện đó…") |
 | Ra (câu AI) | A1–A8 (cờ bạc, hộp quà may rủi, crypto/NFT, máu me, người lớn, tôn giáo, người ngoài hành tinh và chuyện kỳ bí); email, SĐT, link; xin thông tin ("bạn tên gì", "bạn học trường nào"); giục chơi ("chơi thêm đi", "đừng bỏ đi", "one more game"); đóng vai người hay gắn bó ("mình là người thật", "nhớ cậu lắm", "i love you"); dài quá 280 ký tự | Bỏ câu AI, hiện câu soạn sẵn |
 
-Prompt (`src/lib/chip/talk-ai.ts`) cũng cấm đúng những điều trên, bắt Chip nói rõ mình là trợ lý robot của Game9K, chỉ nói chuyện game và học qua chơi, khuyên nghỉ 30–45 phút.
+Prompt (`src/lib/chip/talk-ai.ts`) cũng cấm đúng những điều trên, bắt Chip nói rõ mình là trợ lý AI của Game9K, vẽ thành chú cáo, không phải người, chỉ nói chuyện game và học qua chơi, khuyên nghỉ 30–45 phút.
 
 Mọi câu soạn sẵn ở cả 12 ngôn ngữ được test: không từ cấm, không câu giục chơi hay câu tình cảm, câu "Chip là ai?" có "Chip" và "Game9K".
 

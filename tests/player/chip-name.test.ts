@@ -49,3 +49,18 @@ test('the guard catches every old spelling and leaves other words alone', () => 
     for (const t of fine) assert.deepEqual(wrongChipNames(t), [], t);
     assert.equal(CHIP_NAME_WRONG.length, 7);
 });
+
+// Chip là chú cáo hoa tiêu (ChipFox), không phải máy (chủ dự án 19/12/2026, docs/nghiep-vu/41).
+const ROBOT = /robot|robô|ロボット|机器人|機器人|로봇|робот|रोबोट|روبوت/iu;
+
+test('no line in src/, public/g/ or the translation batches calls Chip a robot', () => {
+    const bad: string[] = [];
+    for (const file of [...ROOTS, 'tools/i18n/batches'].flatMap((r) => walk(r))) {
+        readFileSync(file, 'utf8')
+            .split('\n')
+            .forEach((line, i) => {
+                if (/\bChip\b/.test(line) && ROBOT.test(line)) bad.push(`${file}:${i + 1}: ${line.trim().slice(0, 120)}`);
+            });
+    }
+    assert.deepEqual(bad, [], `Chip là chú cáo hoa tiêu, không phải robot:\n${bad.join('\n')}`);
+});

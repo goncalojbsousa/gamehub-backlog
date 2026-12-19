@@ -192,7 +192,7 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 
 ## 10. Chip: câu chuyện mới
 
-- **Chip là robot hoa tiêu của mỗi con tàu**, cùng người chơi vẽ "tấm bản đồ sống" của vũ trụ. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
+- **Chip là chú cáo hoa tiêu (ChipFox) của mỗi con tàu** (đổi từ robot ngày 19/12/2026, `docs/nghiep-vu/41`), cùng người chơi vẽ "tấm bản đồ sống" của vũ trụ. Bỏ "9 mảnh ký ức" và "Màn Sương Quên".
 - **Mở một hiện tượng:** Chip nói 1–2 câu, mỗi câu không quá 20 chữ, đúng cái đang hiện. Ví dụ, khi mở mưa: *"Mây nặng nước quá rồi! Mưa rơi xuống rừng, rồi chảy thành sông."*
 - **Kết một chặng:** phim bay 3D khoảng 30 giây qua mọi thứ đã mở, một câu kết của Chip, rồi tín hiệu nhấp nháy từ chặng sau.
 - **Chương truyện:** mỗi chặng một chương, không quá 150 chữ, dùng lại cơ chế chương của tài liệu 16 với mã chương mới.
