@@ -4,7 +4,7 @@
 
 > Chủ dự án duyệt 17/12/2026, theo sứ mệnh (`docs/quy-tac/01-san-pham.md`: "Chung tay chăm sóc thế giới con người được trao tặng, và thương yêu nhau."), bảng tên mốc hiển thị ở file 01 (commit a2b6469) và luật A6 (`docs/quy-tac/02-noi-dung-an-toan.md`). Thay hai bản trước của chiến dịch này (đã bỏ hẳn, không dùng lại chữ hay truyện nào của chúng; tên tạm "Mùa Yêu Thương" cũng đã bỏ).
 >
-> Code (tên thư mục nội bộ `love-season`, bảng `LoveSeason*`): `src/lib/love-season/*`, `src/components/love-season/*`, trang `/events/mua-giang-sinh`, API `/api/love-season` và `/api/love-season/quiz`. Dữ liệu: migration `20270107090000_mua_giang_sinh`. Test: `tests/player/love-season.test.ts`, `tools/db-test/mua_giang_sinh.test.sql`. Chữ 12 ngôn ngữ: `tools/i18n/batches/love-season.py`.
+> Code (tên thư mục nội bộ `love-season`, bảng `LoveSeason*`): `src/lib/love-season/*`, `src/components/love-season/*`, trang `/events/christmas-season`, API `/api/love-season` và `/api/love-season/quiz`. Dữ liệu: migration `20270107090000_mua_giang_sinh`. Test: `tests/player/love-season.test.ts`, `tools/db-test/mua_giang_sinh.test.sql`. Chữ 12 ngôn ngữ: `tools/i18n/batches/love-season.py`.
 
 ## 1. Ý chính
 
@@ -50,7 +50,7 @@ Chặng đã xong không bao giờ mất. Dữ liệu của mỗi chặng chỉ 
 
 ## 4. Giao diện
 
-- `/events/mua-giang-sinh`: ba ngọn đèn quanh ngôi sao, tiến độ từng nhóm và của riêng mình, lời nhắn và câu khoa học của Chíp mỗi chặng, chặng đang chạy đứng đầu trên điện thoại, chặng sau khoá kèm giờ mở, hẹn giờ trên trời (không bắt buộc), nguồn số liệu. Máy tính: cột trái (đèn, tiến độ, hẹn giờ) dính khi cuộn, cột phải là các chặng.
+- `/events/christmas-season`: ba ngọn đèn quanh ngôi sao, tiến độ từng nhóm và của riêng mình, lời nhắn và câu khoa học của Chíp mỗi chặng, chặng đang chạy đứng đầu trên điện thoại, chặng sau khoá kèm giờ mở, hẹn giờ trên trời (không bắt buộc), nguồn số liệu. Máy tính: cột trái (đèn, tiến độ, hẹn giờ) dính khi cuộn, cột phải là các chặng.
 - Băng sự kiện ở trang chủ (dưới lưới game đầu tiên). Trên `/events`, Mùa Giáng Sinh là **thẻ chính** (18/12 → 10/01) và sự kiện "Giáng Sinh 2026" (`christmas-2026`, 18–31/12, game mỗi ngày) hiện bên dưới.
 - **Không tạo trùng với "Giáng Sinh 2026"**: trên trang Mùa Giáng Sinh nó là ô "Game mỗi ngày của Mùa Giáng Sinh" (tới 31/12) trỏ sang `/events/christmas-2026`; trang đó có dòng trỏ ngược về Mùa Giáng Sinh. Ngày, slug và huy hiệu `christmas2026` của sự kiện cũ không đổi. Lượt chơi game mỗi ngày cũng tính đốm sáng chặng 1.
 - Thẻ trên trang nhóm (chỉ thành viên): ba ngọn đèn của nhóm, số của tuần này, ngôi sao khi đủ. Hiện tới 17/01.

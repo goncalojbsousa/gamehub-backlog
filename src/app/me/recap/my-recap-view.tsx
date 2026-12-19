@@ -18,6 +18,7 @@ import type { WeekRecap, YearRecap } from '@/src/lib/recap/window';
 import type { TranslationKey } from '@/src/constants/translations';
 import { vnDay } from '@/src/lib/player/ids';
 import { thisWeek, weekDays, type ThisWeek } from './this-week';
+import { playPath } from '@/src/data/own-games';
 
 interface Payload {
     week: WeekRecap;
@@ -138,7 +139,7 @@ export function MyRecapView() {
                                     <ol className="mt-1 list-decimal pl-5 text-sm text-color_text">
                                         {year.topGames.map((g) => (
                                             <li key={g.slug}>
-                                                <Link href={`/play/${g.slug}`} className="hover:underline">{g.title}</Link>
+                                                <Link href={`${playPath(g.slug)}`} className="hover:underline">{g.title}</Link>
                                             </li>
                                         ))}
                                     </ol>
@@ -221,7 +222,7 @@ function Week({
                     {week.topGame ? (
                         <p className="mt-4 text-sm text-color_text">
                             <span className="text-color_text_sec">{t('recap.topGame')}: </span>
-                            <Link href={`/play/${week.topGame.slug}`} className="font-semibold hover:underline">{week.topGame.title}</Link>
+                            <Link href={`${playPath(week.topGame.slug)}`} className="font-semibold hover:underline">{week.topGame.title}</Link>
                         </p>
                     ) : null}
                     {week.improvedSkill ? (
