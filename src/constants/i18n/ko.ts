@@ -5742,6 +5742,8 @@ const ko: Catalogue = {
         "{game}에 대해 Chíp에게 묻기",
     "chipTalk.cardGeneral":
         "게임에 대해 Chíp에게 묻기",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "체스 래더",
 };
 
 export default ko;

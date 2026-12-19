@@ -5742,6 +5742,8 @@ const ja: Catalogue = {
         "{game} について Chíp に聞く",
     "chipTalk.cardGeneral":
         "ゲームのことを Chíp に聞く",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "チェス・ラダー",
 };
 
 export default ja;

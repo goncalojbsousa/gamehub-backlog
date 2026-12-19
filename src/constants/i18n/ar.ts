@@ -5742,6 +5742,8 @@ const ar: Catalogue = {
         "اسأل Chíp عن {game}",
     "chipTalk.cardGeneral":
         "اسأل Chíp عن اللعب",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "سلّم الشطرنج",
 };
 
 export default ar;

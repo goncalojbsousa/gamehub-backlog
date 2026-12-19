@@ -5744,6 +5744,8 @@ const vi = {
         "Hỏi Chíp về {game}",
     "chipTalk.cardGeneral":
         "Hỏi Chíp về chơi game",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Cờ vua Thang Đấu",
 };
 
 export type TranslationKey = keyof typeof vi;

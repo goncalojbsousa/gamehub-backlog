@@ -5742,6 +5742,8 @@ const zh: Catalogue = {
         "问问 Chíp 关于 {game}",
     "chipTalk.cardGeneral":
         "问问 Chíp 关于玩游戏",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "国际象棋天梯",
 };
 
 export default zh;

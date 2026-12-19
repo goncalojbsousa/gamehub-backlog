@@ -5742,6 +5742,8 @@ const it: Catalogue = {
         "Chiedi a Chíp di {game}",
     "chipTalk.cardGeneral":
         "Chiedi a Chíp sui giochi",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Scala degli scacchi",
 };
 
 export default it;
