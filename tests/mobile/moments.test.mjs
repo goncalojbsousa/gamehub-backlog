@@ -135,9 +135,17 @@ async function sendFlow(page, posts, viewport, shotName) {
     assert.ok(box.scrollWidth <= box.innerWidth, `page is ${box.scrollWidth}px on a ${box.innerWidth}px screen`);
     assert.deepEqual(box.small, [], 'buttons under 24×24 in the sheet');
     if (shotName) await page.screenshot({ path: path.join(SHOTS, `${shotName}-send.png`) });
+    await page.waitForFunction(() => {
+        const b = [...document.querySelectorAll('[data-testid="moment-sheet"] button')].find((x) => x.textContent?.trim() === 'Gửi');
+        return b && !b.disabled;
+    });
     await send.scrollIntoViewIfNeeded();
     await send.click();
-    await sheet.locator('[role="status"]').waitFor({ timeout: 10_000 });
+    const outcome = await Promise.race([
+        sheet.locator('[role="status"]').waitFor({ timeout: 10_000 }).then(() => 'sent'),
+        sheet.locator('[role="alert"]').waitFor({ timeout: 10_000 }).then(async () => `alert: ${await sheet.locator('[role="alert"]').innerText()}`),
+    ]).catch(async () => `nothing after "Gửi" (sheet open: ${await sheet.count()}, posts: ${JSON.stringify(posts)})`);
+    assert.equal(outcome, 'sent');
     assert.deepEqual(posts, ['/api/moments'], 'one send, after "Gửi"');
 }
 
@@ -153,10 +161,8 @@ async function viewFlow(page, shotName) {
     assert.ok(rect.width >= vp.width - 1 && rect.height >= vp.height - 1, 'the viewer covers the screen');
     const box = await fits(page, '[data-testid="moment-viewer"]');
     assert.deepEqual(box.small, [], 'buttons under 24×24 in the viewer');
-    const before = await page.evaluate(() => window.scrollY);
-    await page.mouse.wheel(0, 600);
-    await page.waitForTimeout(200);
-    assert.equal(await page.evaluate(() => window.scrollY), before, 'the page behind does not scroll');
+    // The page behind is locked (mobile WebKit has no mouse wheel to try it with).
+    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).overflow), 'hidden', 'the page behind does not scroll');
     if (shotName) await page.screenshot({ path: path.join(SHOTS, `${shotName}-view.png`) });
     await page.keyboard.press('Escape');
     await viewer.waitFor({ state: 'detached', timeout: 5_000 });
