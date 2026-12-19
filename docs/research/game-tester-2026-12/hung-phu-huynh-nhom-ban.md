@@ -39,7 +39,7 @@ Thời gian tải đo từ máy chủ đám mây, chưa phải mạng 4G thật.
 | `/games?category=adventure` | 7/10 | Phần lớn là mô phỏng nhẹ nhàng: ngựa, máy bay, siêu thị, sở thú. [QS] | Knights vs Dragons Battle Simulator (12+), Bad Cat Simulator. Còn lại không có gì đáng lo. [QS] | — | 1062/1243 (laptop) |
 | `/play/studio-dda3…` "campus 3D 4.0.0" (thấy ở mục Đua xe) | 1/10 | — | Trông như bản thử của studio bị đưa lên kệ: tên có số phiên bản, tóm tắt chỉ là "campus 3D 4.0.0 đua xe". Không chơi thử được vì proxy chặn host `khanh-campus-3d.vercel.app`. [QS] | (`gp_play_studio_dda3ef34_52d8_4447_b0f4_9536d464b522.png`) | ~491 (laptop) |
 | `/terms`, `/privacy` (đọc lướt) | 7/10 | Viết dễ hiểu. Có nhắc Nghị định 147. Nói rõ khách chơi thì dùng mã ngẫu nhiên, không có tên hay email. [QS] | Cả hai trang ghi "đang chờ luật sư rà soát". Trung thực, nhưng phụ huynh khó tính sẽ chưa yên tâm. [QS] | — | 814 / 576 (laptop) |
-| Trợ lý "Hỏi Chíp chơi gì" | 7/10 | Có các lựa chọn nhanh "Cho bé chơi", "Hai người một máy", "Chỉ có 5 phút". Ghi "Chỉ lưu trên thiết bị này". [QS] | Chưa thử gửi câu hỏi (theo giới hạn không gửi form). [QS] | (`chip-m.png`) | — |
+| Trợ lý "Hỏi Chip chơi gì" | 7/10 | Có các lựa chọn nhanh "Cho bé chơi", "Hai người một máy", "Chỉ có 5 phút". Ghi "Chỉ lưu trên thiết bị này". [QS] | Chưa thử gửi câu hỏi (theo giới hạn không gửi form). [QS] | (`chip-m.png`) | — |
 
 Không trang nào bị trượt ngang trên cả 390 px lẫn 1440 px [QS].
 
@@ -91,7 +91,7 @@ Ghi chú: 4 game khiêu dâm và 5 game kinh dị kể trên tìm được khi c
 - **Hành tinh của nhóm:** ý tưởng hay để giữ chân người chơi lâu dài (nhóm có "nhà" chung), nhưng **khách hiện không thấy gì** nên không đánh giá được [QS]. Đề xuất: hành tinh lớn dần theo XP mùa của cả nhóm, và có thể chia sẻ ảnh hành tinh qua Zalo [SĐ].
 - **Chơi chung nhiều người:** đây là **chỗ thiếu lớn nhất** [QS]. Hiện chỉ có đua XP không đồng bộ, link thách đấu (chưa thử được vì cần đăng nhập và không tạo link) và game hai người một máy. Nhóm bạn cũ cần một tối thứ Sáu cùng vào một phòng. Không cần chat: dùng biểu tượng cảm xúc có sẵn là đủ và vẫn an toàn cho trẻ [SĐ].
 - **3D nhẹ:** Xe ủi tuyết cho thấy Game9K làm được 3D dễ thương, chạy trong trình duyệt và tải dưới 1,2 giây ở môi trường test [QS]. Nên dùng game này làm game "chủ soái" của mùa đông và cho cả nhóm cùng dọn một hành tinh [SĐ].
-- **AI:** Chíp có các lựa chọn nhanh "Cho bé chơi" và "Hai người một máy", hướng đi này hợp lý [QS]. Với trẻ em, nên để AI chỉ **gợi ý game**, không trò chuyện tự do, và không dùng AI để tạo nội dung hiển thị cho trẻ khi chưa có người duyệt [SĐ]. "Theo trend AI" không phải điều khiến Hùng hào hứng; điều khiến anh hào hứng là chơi cùng bạn và cùng con [SĐ].
+- **AI:** Chip có các lựa chọn nhanh "Cho bé chơi" và "Hai người một máy", hướng đi này hợp lý [QS]. Với trẻ em, nên để AI chỉ **gợi ý game**, không trò chuyện tự do, và không dùng AI để tạo nội dung hiển thị cho trẻ khi chưa có người duyệt [SĐ]. "Theo trend AI" không phải điều khiến Hùng hào hứng; điều khiến anh hào hứng là chơi cùng bạn và cùng con [SĐ].
 
 ---
 
@@ -100,5 +100,5 @@ Ghi chú: 4 game khiêu dâm và 5 game kinh dị kể trên tìm được khi c
 - Mọi tính năng cần đăng nhập: tạo hoặc vào nhóm, bảng nhóm, "Cho ba mẹ đồng hành", gửi game cho con, giới hạn 60/180 phút, khóa game quá tuổi, link thách đấu, hành tinh và `/universe/<id>` (không tìm thấy link công khai nào).
 - Quảng cáo bên trong game nhà phát hành: proxy của môi trường test chặn `api.gamepix.com`, `games.assets.gamepix.com`, `games.builds.gamepix.com`, `www.htmlgames.com`, `images.igdb.com`, `www.googletagmanager.com`, `cdn.iubenda.com`, `cs.iubenda.com`, `www.sketchupbox.com` và `khanh-campus-3d.vercel.app`. Vì vậy không thấy được game GamePix chạy thật, cũng không biết màn chờ "TenTrix" có phải lỗi thật hay không.
 - Hiệu năng 3D thật: máy test không có GPU. Cần đo lại trên điện thoại tầm trung.
-- Gửi câu hỏi cho Chíp, tìm kiếm và gửi đánh giá: không làm, theo giới hạn không gửi form.
+- Gửi câu hỏi cho Chip, tìm kiếm và gửi đánh giá: không làm, theo giới hạn không gửi form.
 - Mới quét 2/14 trang của `/pc/upcoming`. Ảnh bìa IGDB không tải được nên chưa xem được ảnh.

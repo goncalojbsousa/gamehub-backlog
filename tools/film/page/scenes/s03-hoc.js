@@ -1,5 +1,5 @@
 // Cảnh 3: bạn nhỏ ngáp bên chồng sách dày dưới đèn bàn; trang sách bay lên, hoá thành ô game
-// sáng màu xoay quanh. Bạn nhỏ mở to mắt, mỉm cười. Chíp nói câu đầu, giọng dẫn câu sau.
+// sáng màu xoay quanh. Bạn nhỏ mở to mắt, mỉm cười. Chip nói câu đầu, giọng dẫn câu sau.
 import { C, el, svgLayer, seg, ease, star4, chip, person, blinkAt, bob, lerp, clamp, rnd, talk } from '../lib.js';
 
 const TILES = [
@@ -91,7 +91,7 @@ export default {
                ${km < 0.5 ? [0, 1, 2, 3, 4].map((l) => `<rect x="${-size / 2 + 14}" y="${-size * 0.45 + l * 18}" width="${size - 28 - (l % 2) * 20}" height="5" rx="2" fill="#B9AE98"/>`).join('') : `<g transform="translate(0 ${-size * 0.12}) scale(1.2)">${icon(tl.ic)}</g>`}
                ${km > 0.5 ? `<circle r="${size * 0.75}" fill="${tl.c}" opacity="${(0.18 * km).toFixed(2)}"/>` : ''}</g>`;
         });
-        // Chíp.
+        // Chip.
         const cIn = ease.out(seg(t, 0.02 * D, 0.2 * D));
         g += chip(lerp(1980, 1560, cIn), 330 + bob(t, 12), { s: 2.4, blink: blinkAt(t, 0.7), mouth: talk(t, st.subs), t, rot: Math.sin(t * 1.2) * 6, sparkle: wow ? 1 : 0 });
         st.g.innerHTML = g;

@@ -2222,7 +2222,7 @@
     /********************************************************************
      * DOMAIN 4 (48-ROUND FACE DE-CLASHING + 96-ROUND BLENDER-TO-THREE.JS
      * 98%-ACCURATE CHARACTERS & MULTI-DOF ANIMATRONICS):
-     *   - Pilot 0: 🦊 CHÍP (Game9K fox mascot)
+     *   - Pilot 0: 🦊 CHIP (Game9K fox mascot)
      *   - Pilot 1: 🐻 KUMA-TETSU (Kodiak Beast-Bulldozer — Agent 02)
      *   - Pilot 2: 🐰 USAGI-NOVA (Jackrabbit Cyber-Skater — Agent 03)
      *   - Pilot 3: 🐸 GAMA-KAZE (Horned Toad Sage — Agent 04)
@@ -2858,7 +2858,7 @@ function attachPilotBespokeSecondaryRig(
   const bespoke = {
     // Shared Knockback Dizzy Stars Halo
     dizzyHalo: null,
-    // Chíp (id === 0)
+    // Chip (id === 0)
     tailRootGroup: null,
     tailSeg2Group: null,
     tailTipGroup: null,
@@ -2902,7 +2902,7 @@ function attachPilotBespokeSecondaryRig(
   bespoke.dizzyHalo = dizzyHalo;
 
   if (racerId === 0) {
-    // PILOT 0: CHÍP — tail and ears are bound by buildChipRacerMesh().
+    // PILOT 0: CHIP — tail and ears are bound by buildChipRacerMesh().
   } else if (racerId === 1) {
     // ----------------------------------------------------------------
     // PILOT 1: KUMA-TETSU (Spiked Pauldrons & Smoking Twin Exhaust Stacks)
@@ -3082,7 +3082,7 @@ function attachPilotBespokeSecondaryRig(
  *  1. 3D Crescent Slash Wave + Auger Thrust + Spinning Drums/Turbines
  *  2. 3-Stage Knockback Tumble -> Flat Back-Fall + Dizzy Stars -> Kip-Up Handspring
  *  3. Towed Rear Giant Snowball Growth, Telescopic Struts, Leader Crown & Bowling Slam (+Z)
- *  4. All 4 Pilots' Bespoke Secondary Animations (Chíp, Kuma-Tetsu, Usagi-Nova, Gama-Kaze)
+ *  4. All 4 Pilots' Bespoke Secondary Animations (Chip, Kuma-Tetsu, Usagi-Nova, Gama-Kaze)
  */
 function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
   if (!racer) return;
@@ -3360,7 +3360,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
   const b = racer.bespoke || {};
 
   if (racer.id === 0) {
-    // 🦊 CHÍP: Fluffy Fox Tail + Fox Ears
+    // 🦊 CHIP: Fluffy Fox Tail + Fox Ears
     const tailRoot = b.tailRootGroup || null;
     const tailMid = b.tailSeg2Group || (typeof tailSeg2Group !== 'undefined' ? tailSeg2Group : null);
     const tailTipNode = b.tailTipGroup || (typeof tailTip !== 'undefined' ? tailTip : null);
@@ -3455,8 +3455,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     function buildChipRacerMesh(cfg) {
       /********************************************************************
-       * PILOT 0: 🦊 CHÍP — Game9K's fox mascot, built from three.js blocks.
-       * Palette and shapes follow the Chíp brand sheet: orange fur, cream
+       * PILOT 0: 🦊 CHIP — Game9K's fox mascot, built from three.js blocks.
+       * Palette and shapes follow the Chip brand sheet: orange fur, cream
        * face mask and belly, dark outline, two cream brow spots, big eyes
        * with a gold star glint, pink cheeks, blue scarf with a gold star
        * pin, one fluffy fox tail with a cream tip, brown paws.
@@ -5985,13 +5985,13 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     const PILOT_CONFIGS = [
       {
         id: 0,
-        name: 'Chíp',
+        name: 'Chip',
         icon: '🦊',
         role: 'Xoáy lửa sưởi',
         abilityName: 'Xoáy lửa',
         abilityIcon: '🔥',
         explainerSpace: 'Ai cũng có. Ném quả bóng tuyết đang kéo về phía trước: bóng càng to đánh càng mạnh, đào hố tuyết càng rộng!',
-        explainerE: 'Chiêu của Chíp: vòng xoáy lửa sưởi 360° làm tan cả vùng tuyết rộng và đánh trùm ở gần!',
+        explainerE: 'Chiêu của Chip: vòng xoáy lửa sưởi 360° làm tan cả vùng tuyết rộng và đánh trùm ở gần!',
         primaryHex: 0xff6b35,
         accentHex: 0xffd23f,
         primaryMat: foxOrangeMat,

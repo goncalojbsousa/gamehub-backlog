@@ -1667,7 +1667,7 @@ model Feedback {
   @@index([senderKey, createdAt], name: "idx_feedback_sender")
 }
 
-/// Điện thoại của Chíp: one answer per player per day (a or b), final. Only for "x% chose like you".
+/// Điện thoại của Chip: one answer per player per day (a or b), final. Only for "x% chose like you".
 model ChipChoice {
   playerId  String   @db.Uuid
   day       Int      @db.SmallInt

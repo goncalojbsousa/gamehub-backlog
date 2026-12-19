@@ -1,4 +1,4 @@
-// Hỏi Chíp về game (doc 39) on phones: opened from the chat card ("Hỏi về game
+// Hỏi Chip về game (doc 39) on phones: opened from the chat card ("Hỏi về game
 // vừa chơi"), ready-made questions are thumb-sized and answered at once; only an
 // adult (faked here: the facts route says canType) gets a typing box, and the
 // whole sheet stays above the keyboard. The parent switch on /family hides it.
@@ -53,7 +53,7 @@ function measure() {
 }
 
 for (const engine of ENGINES) {
-    describe(`${engine}: Hỏi Chíp`, () => {
+    describe(`${engine}: Hỏi Chip`, () => {
         let browser;
         before(async () => {
             browser = await launch(engine);
@@ -126,12 +126,12 @@ for (const engine of ENGINES) {
                             },
                             (f) => f.title >= f.visible[0] - 1 && f.field <= f.visible[1] + 1,
                         );
-                        assert.ok(fit.title >= fit.visible[0] - 1, `Chíp's header slid off the top: ${JSON.stringify(fit)}`);
+                        assert.ok(fit.title >= fit.visible[0] - 1, `Chip's header slid off the top: ${JSON.stringify(fit)}`);
                         assert.ok(fit.field <= fit.visible[1] + 1, `the typing box is under the keyboard: ${JSON.stringify(fit)}`);
                         await input.fill('mẹo chơi cho điểm cao?');
                         await panel.getByRole('button', { name: 'Gửi' }).click();
                         // The real server still decides: here (a guest, no CHIP_TALK=ai) it refuses,
-                        // whatever the browser was told, and Chíp answers with a ready-made line.
+                        // whatever the browser was told, and Chip answers with a ready-made line.
                         await panel.getByText('Ô gõ chữ chỉ dành cho người lớn đã đăng nhập.', { exact: false }).waitFor();
                         await fakeKeyboard(page, 0, 0);
                         assert.deepEqual(real(errors), []);
@@ -145,7 +145,7 @@ for (const engine of ENGINES) {
             });
         }
 
-        test('parent switch on /family turns Hỏi Chíp off on this device', async () => {
+        test('parent switch on /family turns Hỏi Chip off on this device', async () => {
             const { page, context, errors } = await phonePage(browser, PHONES[0]);
             try {
                 await playedBefore(page);
@@ -153,14 +153,14 @@ for (const engine of ENGINES) {
                 const off = page.getByTestId('chip-talk-off');
                 await off.waitFor({ timeout: 15_000 });
                 await off.click();
-                await page.getByText('Hỏi Chíp đang tắt trên máy này.').waitFor();
+                await page.getByText('Hỏi Chip đang tắt trên máy này.').waitFor();
                 await page.getByRole('button', { name: 'Xem trước mọi câu hỏi và câu trả lời' }).click();
                 await page.getByText('Mẹo: làm phần dễ trước', { exact: false }).waitFor();
                 await open(page, '/');
                 await page.getByTestId('chat-open').click();
                 await page.getByTestId('chat-panel').waitFor();
                 await page.waitForTimeout(1500);
-                assert.equal(await page.getByTestId('chip-talk-card').count(), 0, 'Hỏi Chíp still offered after the parent turned it off');
+                assert.equal(await page.getByTestId('chip-talk-card').count(), 0, 'Hỏi Chip still offered after the parent turned it off');
                 assert.deepEqual(real(errors), []);
             } catch (error) {
                 await shotOnFailure(page, `${engine}-family-chip-talk`);

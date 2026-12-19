@@ -7,7 +7,7 @@ const ja: ExoSkyCopy = {
     "back": "旅",
     "system": "太陽系",
     "chip": "年のバーをドラッグすると惑星が少しずつ現れるよ。光の点をタップするとデータが読めるよ。",
-    "chipName": "Chíp",
+    "chipName": "Chip",
     "yearLabel": "発見の年",
     "known": "個の既知の惑星",
     "foundIn": "{year}年に{n}個発見",

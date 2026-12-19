@@ -1,10 +1,10 @@
 'use client';
 
 /**
- * Họ nhà Cún, Chíp's family (docs/nghiep-vu/42-ho-nha-cun.md).
+ * Họ nhà Cún, Chip's family (docs/nghiep-vu/42-ho-nha-cun.md).
  *
  * - `section`: the block at the end of /chip: four generation rows of small portraits and a link
- *   to the full page. Lazy-loaded below Chíp's phone, so the phone's first screen is unchanged.
+ *   to the full page. Lazy-loaded below Chip's phone, so the phone's first screen is unchanged.
  * - `page`: /chip/family. On laptops the tree drawing sits in a sticky column beside everyone's
  *   card; on phones the tree is left out (too small to read at 390 px) and the cards stack by
  *   generation, two per row, nothing scrolls sideways.

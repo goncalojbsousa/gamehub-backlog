@@ -1,4 +1,4 @@
-// Chụp bản phác "Nuôi Chíp" ở 390x844 và 1440x900. Chạy: node docs/brand/nuoi-chip/chup.cjs
+// Chụp bản phác "Nuôi Chip" ở 390x844 và 1440x900. Chạy: node docs/brand/nuoi-chip/chup.cjs
 // Không gọi mạng: chỉ mở các tệp HTML tĩnh trong thư mục này.
 const path = require('path');
 const { chromium } = require('playwright');

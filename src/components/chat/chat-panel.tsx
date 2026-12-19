@@ -90,7 +90,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
 
     useEffect(() => {
         if (!open) return;
-        // Phones: no keyboard until the player taps the box, so Chíp's suggestions stay in view.
+        // Phones: no keyboard until the player taps the box, so Chip's suggestions stay in view.
         if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus();
         const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
         window.addEventListener('keydown', onKey);
@@ -142,7 +142,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
             style={phoneBox(box)}
             className="fixed inset-x-0 bottom-0 top-14 z-50 flex flex-col overflow-hidden rounded-t-2xl border border-border_detail bg-color_main shadow-2xl sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[min(40rem,calc(100dvh-6rem))] sm:w-[24rem] sm:rounded-2xl"
         >
-            {/* Header: Chíp, and what it is for. */}
+            {/* Header: Chip, and what it is for. */}
             <div className="flex items-center gap-3 border-b border-border_detail bg-color_sec px-4 py-3">
                 <Mascot size={44} talking={typing !== null} />
                 <div className="min-w-0 flex-1">
@@ -170,7 +170,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
                 </button>
             </div>
 
-            {/* Chíp's messages of the day (/chip), one tap away. */}
+            {/* Chip's messages of the day (/chip), one tap away. */}
             <Link
                 href="/chip"
                 data-testid="chat-chip-link"
@@ -181,7 +181,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
                 {chipNew ? <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-semibold text-white">{t('chip.new')}</span> : <span aria-hidden="true" className="text-color_text_sec">›</span>}
             </Link>
 
-            {/* Hỏi Chíp về game vừa chơi (doc 39): ready-made questions, opens its own sheet. */}
+            {/* Hỏi Chip về game vừa chơi (doc 39): ready-made questions, opens its own sheet. */}
             <ChipTalkChatEntry />
 
             <div ref={listRef} data-clarity-mask="true" className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
@@ -277,7 +277,7 @@ function Chip({ value, label, onClick, plus = false }: { value: AskValue; label:
     );
 }
 
-/** Writes a line out a few letters at a time while Chíp "talks". */
+/** Writes a line out a few letters at a time while Chip "talks". */
 function Typed({ text, on, onDone }: { text: string; on: boolean; onDone: () => void }) {
     const [shown, setShown] = useState(on ? 0 : text.length);
     const done = useRef(onDone);

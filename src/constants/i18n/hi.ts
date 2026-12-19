@@ -3294,7 +3294,7 @@ const hi: Catalogue = {
     "s12.recap.beaten":
         "तोड़े गए रिकॉर्ड",
 
-    // ── S13 Khách xem trước và Chíp: thêm khoá của S13 ngay dưới dòng này ──
+    // ── S13 Khách xem trước và Chip: thêm khoá của S13 ngay dưới dòng này ──
     "s13.board.you":
         "आप",
     "finder.say.genre.racing":
@@ -3658,7 +3658,7 @@ const hi: Catalogue = {
         "कुछ गड़बड़ हुई, फिर कोशिश करें।",
     // ── S3 Mạch truyện: thêm khoá của S3 ngay dưới dòng này ──
     "story.title":
-        "चिप की कहानी",
+        "Chip की कहानी",
     "story.chapter":
         "अध्याय {n}",
     "story.new":
@@ -3700,7 +3700,7 @@ const hi: Catalogue = {
     "story.lockedText":
         "यह अध्याय आपके ग्रह के स्तर {level} तक पहुँचने का इंतज़ार कर रहा है।",
     "story.chipAlt":
-        "चिप, स्टेशन 9K की नेविगेटर लोमड़ी",
+        "Chip, स्टेशन 9K की नेविगेटर लोमड़ी",
     "story.tet.title":
         "{group} का टेट लक्ष्य",
     "story.tet.count":
@@ -4366,7 +4366,7 @@ const hi: Catalogue = {
     "earth.systemCount":
         "{done}/{total} चीज़ें",
     "earth.chip":
-        "चिप",
+        "Chip",
     "earth.chip.raise":
         "धूप में ज़मीन समुद्र से जल्दी गर्म होती है। दिन में ठंडी हवा समुद्र से ज़मीन की ओर चलती है।",
     "earth.chip.lower":
@@ -4568,7 +4568,7 @@ const hi: Catalogue = {
     "j2.sunWarn":
         "सूर्य को कभी सीधे मत देखो।",
     "j2.chip":
-        "चिप",
+        "Chip",
     "j2.chip.earth":
         "पृथ्वी की अक्ष 23.44 डिग्री झुकी है, इसलिए ऋतुएँ होती हैं।",
     "j2.chip.moon":
@@ -4752,7 +4752,7 @@ const hi: Catalogue = {
     "j3.home.goal":
         "मौजूदा चुनौती",
 
-    // ── J4 Bản đồ 9K, cài đặt, Chíp: thêm khoá của J4 ngay dưới dòng này ──
+    // ── J4 Bản đồ 9K, cài đặt, Chip: thêm khoá của J4 ngay dưới dòng này ──
     "j4.friends.newEarth":
         "नया समूह अपनी यात्रा पृथ्वी से शुरू करता है।",
     "j4.settings.family":
@@ -5491,7 +5491,7 @@ const hi: Catalogue = {
     "lb.zoneLine":
         "आप {zone} क्षेत्र में हैं",
     "lb.chip":
-        "Chíp: आपका यान अभी {zone} क्षेत्र में पहुँचा! 🚀",
+        "Chip: आपका यान अभी {zone} क्षेत्र में पहुँचा! 🚀",
     "lb.next":
         "{zone} तक पहुँचने के लिए {n} अंक और",
     "lb.nextLower":
@@ -5703,15 +5703,15 @@ const hi: Catalogue = {
     "owngame.g9k-gap-chuoi.title":
         "चेन मोड़ो",
     "seo.chip.title":
-        "Chíp का फ़ोन: 7 दिन पृथ्वी की खोज",
+        "Chip का फ़ोन: 7 दिन पृथ्वी की खोज",
     "seo.chip.description":
-        "नेविगेटर लोमड़ी Chíp से हर दिन एक संदेश: हवा, बारिश और मौसम की सच्ची बातें, एक जवाब चुनें, फिर एक छोटा गेम खेलें। मुफ़्त।",
+        "नेविगेटर लोमड़ी Chip से हर दिन एक संदेश: हवा, बारिश और मौसम की सच्ची बातें, एक जवाब चुनें, फिर एक छोटा गेम खेलें। मुफ़्त।",
     "seo.chipFamily.title":
         "कुन परिवार: Chip का परिवार",
     "seo.chipFamily.description":
         "कुन परिवार की चार पीढ़ियों के दस सदस्यों से मिलें: दादा-दादी पृथ्वी की कहानियाँ सुनाते हैं, पापा 9KShip बनाते हैं, मम्मी 9KCar चलाती हैं।",
     "chip.open":
-        "Chíp के संदेश",
+        "Chip के संदेश",
     "chip.new":
         "नया",
     "owngame.g9k-co-vua-3d.title":
@@ -5743,11 +5743,11 @@ const hi: Catalogue = {
     "owngame.g9k-me-cung-giang-sinh.title":
         "क्रिसमस भूलभुलैया",
     "chipTalk.open":
-        "Chíp से पूछो",
+        "Chip से पूछो",
     "chipTalk.card":
-        "{game} के बारे में Chíp से पूछो",
+        "{game} के बारे में Chip से पूछो",
     "chipTalk.cardGeneral":
-        "खेलने के बारे में Chíp से पूछो",
+        "खेलने के बारे में Chip से पूछो",
     "exo.link":
         "दूर के ग्रह",
     "exo.next.title":

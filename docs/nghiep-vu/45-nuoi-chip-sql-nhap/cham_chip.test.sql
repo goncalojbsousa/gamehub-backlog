@@ -1,4 +1,4 @@
--- Bản nháp Chạm Chíp: kiểm các CHECK của ShareLink.
+-- Bản nháp Chạm Chip: kiểm các CHECK của ShareLink.
 DO $$
 DECLARE
     p uuid := gen_random_uuid();

@@ -85,8 +85,8 @@ const FALLBACK_KEY: Record<Extract<TypedResult, { kind: 'fallback' }>['reason'],
 };
 
 /**
- * "Hỏi Chíp về game" (doc 39): a sheet where a player asks Chíp, and only
- * Chíp, about one game. Ready-made questions for everyone, answered here from
+ * "Hỏi Chip về game" (doc 39): a sheet where a player asks Chip, and only
+ * Chip, about one game. Ready-made questions for everyone, answered here from
  * the facts the server sends; a typing box only when the server says this is a
  * signed-in adult (and CHIP_TALK=ai with a model key). The conversation lives
  * in sessionStorage for the visit. Downloaded on the first tap, never before.

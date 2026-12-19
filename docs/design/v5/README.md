@@ -229,14 +229,14 @@ Truyện chung nối các nhóm với nhau
 - Đợt: B
 - Ai dùng: Thành viên nhóm
 - Tài liệu: Doc 10, Doc 11
-- Căn cứ: Doc 10: 9 Khúc mỗi vòng, mỗi Khúc 1–2 tuần, Chíp tìm lại ký ức. Doc 11: truyện luôn mở, mọi nhóm cùng một mạch nên có chuyện chung để nói với nhau.
+- Căn cứ: Doc 10: 9 Khúc mỗi vòng, mỗi Khúc 1–2 tuần, Chip tìm lại ký ức. Doc 11: truyện luôn mở, mọi nhóm cùng một mạch nên có chuyện chung để nói với nhau.
 
 1. Chương riêng của nhóm mở khi nhóm đạt mục tiêu tuần. Đọc dưới 1 phút.
 2. Khúc chung mở cho mọi người khi cả vũ trụ đạt mục tiêu (xem N9).
 3. Cuối chương luôn có một game để chơi, gắn với thử thách hôm nay.
 4. Đọc là tuỳ chọn. Không đọc vẫn chơi game bình thường, không mất gì.
 
-**Câu hỏi:** Chíp kể bằng chữ hay có giọng đọc?
+**Câu hỏi:** Chip kể bằng chữ hay có giọng đọc?
 
 **Đề xuất (đặc tả):** Đợt B chỉ chữ (nhẹ, đọc nhanh). Giọng đọc tiếng Việt thu sẵn để sau khi có số liệu người đọc.
 

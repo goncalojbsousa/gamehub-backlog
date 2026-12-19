@@ -1,5 +1,5 @@
 /**
- * The facts a "Hỏi Chíp" answer is built from, worked out on the server so
+ * The facts a "Hỏi Chip" answer is built from, worked out on the server so
  * the catalogue never reaches the browser (skill game9k-fast-load). Pure: the
  * route passes the catalogue, the hidden list and the age ratings in, and the
  * tests pass their own.

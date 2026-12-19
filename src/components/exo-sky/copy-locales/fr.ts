@@ -7,7 +7,7 @@ const fr: ExoSkyCopy = {
     "back": "Voyage",
     "system": "Système solaire",
     "chip": "Fais glisser la barre des années pour voir les planètes apparaître. Touche un point lumineux pour lire ses chiffres.",
-    "chipName": "Chíp",
+    "chipName": "Chip",
     "yearLabel": "Année de découverte",
     "known": "planètes connues",
     "foundIn": "{n} trouvées en {year}",

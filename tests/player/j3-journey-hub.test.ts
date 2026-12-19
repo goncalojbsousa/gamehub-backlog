@@ -79,7 +79,7 @@ test('every J3 key is in all 12 catalogues, right under the J3 line, with the sa
     }
 });
 
-test("Chíp: one line a stage, at most 20 words, no quiz", () => {
+test("Chip: one line a stage, at most 20 words, no quiz", () => {
     const vi = catalogue('vi');
     for (const s of STAGES) {
         const line = vi.get(`j3.chip.${s.id}`);

@@ -9,7 +9,7 @@ import { longestSentence } from '../../src/lib/story/chapters';
 const allLines = (c: ChipCopy) =>
     c.days.flatMap((d) => [...d.intro, ...d.mission, ...d.outro, ...d.choices.flatMap((ch) => [ch.label, ...ch.reply, ch.link ?? ''])]).filter(Boolean);
 
-test('Chíp has one script per day, two answers each, Vietnamese and English alike', () => {
+test('Chip has one script per day, two answers each, Vietnamese and English alike', () => {
     for (const c of [CHIP_COPY_VI, CHIP_COPY_EN]) {
         assert.equal(c.days.length, CHIP_DAY_COUNT);
         c.days.forEach((d, i) => {
@@ -29,7 +29,7 @@ test('Chíp has one script per day, two answers each, Vietnamese and English ali
     });
 });
 
-test('Chíp speaks in short sentences (at most 20 words), 5 to 8 messages before the question', () => {
+test('Chip speaks in short sentences (at most 20 words), 5 to 8 messages before the question', () => {
     for (const line of allLines(CHIP_COPY_VI)) assert.ok(longestSentence(line) <= 20, `too long: ${line}`);
     for (const d of CHIP_COPY_VI.days) assert.ok(d.intro.length <= 8);
 });
@@ -43,7 +43,7 @@ test('every mission is an own game still on the shelves', () => {
     assert.deepEqual(CHIP_DAYS.map((d) => d.n), [1, 2, 3, 4, 5, 6, 7]);
 });
 
-test('nothing forbidden in what Chíp says (A1–A8, P10 wording)', () => {
+test('nothing forbidden in what Chip says (A1–A8, P10 wording)', () => {
     const forbidden = /người ngoài hành tinh|UFO|đĩa bay|ma quỷ|bí ẩn|siêu nhiên|cờ bạc|đặt cược|trúng thưởng|xổ số|crypto|Chúa|Kinh Thánh|\bLễ\b|nạp tiền|mua ngay/i;
     for (const line of allLines(CHIP_COPY_VI)) assert.doesNotMatch(line, forbidden, line);
     const forbiddenEn = /alien|UFO|mystery|supernatural|gambl|\bbet\b|lottery|jackpot|crypto|bible|\bGod\b|buy now/i;

@@ -62,13 +62,13 @@ const PrivacyVi = () => (
                 dõi nào của bên thứ ba; với trẻ em và tài khoản dưới 18 tuổi thì không bao giờ có (xem mục “Đo cách dùng trang”).
             </p>
             <p className="leading-relaxed">
-                Trợ lý tìm game (ô hỏi ở trang Tìm kiếm và Chíp) đọc câu bạn gõ ngay trên máy chủ Game9K. Chỉ khi bạn đã đăng nhập và năm sinh đã khai cho thấy
+                Trợ lý tìm game (ô hỏi ở trang Tìm kiếm và Chip) đọc câu bạn gõ ngay trên máy chủ Game9K. Chỉ khi bạn đã đăng nhập và năm sinh đã khai cho thấy
                 bạn từ 18 tuổi, câu hỏi dài (từ 3 chữ) mới có thể được gửi tới một mô hình ngôn ngữ (Groq hoặc Anthropic Claude) để hiểu ý, kèm duy nhất nội dung
                 câu hỏi: không gửi tên, email hay mã người chơi. Game9K không lưu câu bạn gõ. Khách, tài khoản chưa khai năm sinh và người dưới 18 tuổi không bao giờ
                 bị gửi câu hỏi ra ngoài.
             </p>
             <p className="leading-relaxed">
-                “Hỏi Chíp về game” (nút ở trang game và trong khung chat) chỉ là trò chuyện giữa bạn và Chíp, không có chat với người khác. Câu hỏi chọn sẵn được trả lời
+                “Hỏi Chip về game” (nút ở trang game và trong khung chat) chỉ là trò chuyện giữa bạn và Chip, không có chat với người khác. Câu hỏi chọn sẵn được trả lời
                 ngay trên Game9K từ thông tin game, không gửi gì ra ngoài. Chỉ người lớn đã đăng nhập và khai năm sinh mới có ô gõ chữ; câu gõ được lọc thông tin cá nhân rồi
                 mới gửi tới Groq hoặc Anthropic Claude để trả lời, kèm tên game, không kèm tên, email hay mã người chơi. Lời hỏi đáp chỉ nằm trong tab đang mở (sessionStorage),
                 Game9K không lưu. Chúng tôi chỉ đếm số lần mở và bấm câu hỏi, không ghi nội dung.
@@ -128,7 +128,7 @@ const PrivacyVi = () => (
             </p>
         </div>
         <div className="mt-12 pt-6 border-t border-border_detail">
-            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity, trợ lý tìm game và Hỏi Chíp về game).</p>
+            <p className="text-sm text-color_text_sec">Bản nháp ngày 16/12/2026, cập nhật 19/12/2026 (thêm mục về Microsoft Clarity, trợ lý tìm game và Hỏi Chip về game).</p>
         </div>
     </div>
 );

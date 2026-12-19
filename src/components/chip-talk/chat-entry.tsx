@@ -8,7 +8,7 @@ import { AskChipButton } from './ask-chip-button';
 /**
  * "Hỏi về game vừa chơi" in the chat panel: the last game played on this
  * device (kept in the browser only), or general questions when there is none.
- * Asks the server once, when the chat opens, whether Hỏi Chíp is on.
+ * Asks the server once, when the chat opens, whether Hỏi Chip is on.
  */
 export function ChipTalkChatEntry() {
     const [state, setState] = useState<{ facts: TalkFacts; id: string | null } | null>(null);

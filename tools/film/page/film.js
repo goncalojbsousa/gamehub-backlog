@@ -67,7 +67,7 @@ async function frame(t) {
     await new Promise((r) => requestAnimationFrame(() => r()));
 }
 
-/** Phụ đề theo giờ cảnh, cho các cảnh dùng để mấp máy miệng Chíp. */
+/** Phụ đề theo giờ cảnh, cho các cảnh dùng để mấp máy miệng Chip. */
 export function sceneSubs(seg) { return subs.filter((s) => s.seg === seg).map((s) => s.local); }
 
 window.FILM = { setup, frame, ready: document.fonts.ready.then(() => true) };

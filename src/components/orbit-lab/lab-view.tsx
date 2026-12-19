@@ -549,7 +549,7 @@ export function LabView({ groupId }: { groupId?: string }) {
             </header>
 
             <div className="mt-4 flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start xl:grid-cols-[minmax(0,1fr)_28rem]">
-                {/* Phone: presets and Chíp, then the picture, then the controls. Laptop: picture left, the rest right. */}
+                {/* Phone: presets and Chip, then the picture, then the controls. Laptop: picture left, the rest right. */}
                 <div className="order-2 lg:order-1 lg:min-w-0">{stage}</div>
 
                 <aside className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-4">

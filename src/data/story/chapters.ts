@@ -1,17 +1,17 @@
 /**
  * Storyline, Mùa 1 · Hệ Mặt Trời (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md mục 10;
- * J4, màn H6). Replaces Vòng 1 "Chíp tìm 9 mảnh ký ức" and "Màn Sương Quên" of
+ * J4, màn H6). Replaces Vòng 1 "Chip tìm 9 mảnh ký ức" and "Màn Sương Quên" of
  * docs/nghiep-vu/16-mach-truyen.md T1.
  *
- * Chíp is the navigator robot of every ship and draws "tấm bản đồ sống" of the universe
+ * Chip is the navigator robot of every ship and draws "tấm bản đồ sống" of the universe
  * with the players. One chapter per stage, opened when the group's ship reaches that
- * stage; at most 150 words, every sentence of Chíp at most 20 words, true to NASA facts
- * (no made-up numbers), told by Chíp, then a closing line that leads back to a game.
+ * stage; at most 150 words, every sentence of Chip at most 20 words, true to NASA facts
+ * (no made-up numbers), told by Chip, then a closing line that leads back to a game.
  *
  * Chapter codes are new (stage n → chapter 10 + n), so a read mark of an old Vòng 1
  * chapter never marks a new chapter read. Codes stay within 1..99 (StoryChapterRead check).
  *
- * Canon: nobody dies; no real religion, faith or country; no money, no prizes; Chíp never
+ * Canon: nobody dies; no real religion, faith or country; no money, no prizes; Chip never
  * blames anyone for taking a break. Text is Vietnamese; titleEn/summaryEn are shown to the
  * other 11 languages. `{group}` is replaced with the group's name (members only see it).
  */
@@ -27,7 +27,7 @@ export interface StoryChapter {
     title: string;
     titleEn: string;
     summaryEn: string;
-    /** What Chíp says, one paragraph each. */
+    /** What Chip says, one paragraph each. */
     lines: readonly string[];
     /** The last line, leading to today's game. */
     closing: string;
@@ -47,9 +47,9 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
         title: 'Con tàu tên Trái Đất',
         titleEn: 'A ship called Earth',
         summaryEn:
-            'Chíp, the navigator robot of the ship, meets {group}. The first stage is right under our feet: Earth, its wind, rain, forests and villages.',
+            'Chip, the navigator robot of the ship, meets {group}. The first stage is right under our feet: Earth, its wind, rain, forests and villages.',
         lines: [
-            'Bíp bíp! Chào {group}! Mình là Chíp, robot hoa tiêu của con tàu này.',
+            'Bíp bíp! Chào {group}! Mình là Chip, robot hoa tiêu của con tàu này.',
             'Tàu của chúng ta đặc biệt lắm. Nó chính là Trái Đất! Trái Đất tự quay một vòng là hết một ngày đêm.',
             'Mình với các bạn sẽ cùng vẽ tấm bản đồ sống của vũ trụ. Chặng đầu ở ngay dưới chân: gió, mây, mưa, rừng và làng.',
             'Nắng sưởi ấm đất và biển không đều nhau, thế là gió thổi. Các bạn mở thứ gì, mình kể thứ đó chạy ra sao.',
@@ -64,7 +64,7 @@ export const STORY_CHAPTERS: readonly StoryChapter[] = [
         title: 'Người bạn đồng hành',
         titleEn: 'Our travelling companion',
         summaryEn:
-            'A signal blinks from the next stage: the Moon. Chíp tells {group} why we always see the same face, why its craters last, and how it pulls the tides.',
+            'A signal blinks from the next stage: the Moon. Chip tells {group} why we always see the same face, why its craters last, and how it pulls the tides.',
         lines: [
             '{group} ơi, nhìn lên kìa! Tín hiệu nhấp nháy từ chặng sau chính là Mặt Trăng.',
             'Mặt Trăng luôn quay một mặt về phía Trái Đất. Vì thế từ dưới này, ta chỉ thấy đúng mặt đó.',

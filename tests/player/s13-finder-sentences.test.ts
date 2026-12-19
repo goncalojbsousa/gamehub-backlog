@@ -5,7 +5,7 @@ import { answerQuestion, genreFit } from '../../src/lib/search/finder';
 import { getPlayComboGame, playComboGames } from '../../src/data/playcombo-games';
 
 /**
- * S13 · Tester mục 6: Chíp và ô tìm kiếm hiểu câu dài nhiều ý.
+ * S13 · Tester mục 6: Chip và ô tìm kiếm hiểu câu dài nhiều ý.
  * "thích đua xe với bắn nhau" từng thành "Hai người một máy" vì "với bắn"
  * bỏ dấu trùng "với bạn". Mỗi dòng: câu người chơi gõ, các ý phải hiểu
  * (đúng thứ tự hiển thị), và các ý tuyệt đối không được hiểu.

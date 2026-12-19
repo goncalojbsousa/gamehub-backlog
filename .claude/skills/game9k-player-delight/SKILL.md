@@ -48,7 +48,7 @@ Mọi trạng thái trống, lỗi, chưa đăng nhập, 404 đều có **một 
 - Nhắc và thông báo đẩy: người chơi tự bật, nói **mục tiêu nhỏ và phần thưởng** ("một mục tiêu nhỏ, +20 XP"), không nói về mất mát. Hai loại nhắc không được nói ngược nhau.
 - Thách bạn qua link điểm số; nhóm bạn và gia đình đua XP tuần, không nhắn tin, không ai thấy giờ chơi của người khác.
 
-## Tìm game và trợ lý Chíp
+## Tìm game và trợ lý Chip
 
 - Luôn trả về game **có thật trong kho tuyển chọn**, kèm lý do; mô hình AI chỉ đọc câu hỏi, không tự đặt tên game.
 - Hiện những gì đã hiểu thành nhãn bỏ được; luôn có gợi ý hỏi tiếp.

@@ -75,7 +75,7 @@ export function starField(n, seed, t, { x0 = 0, y0 = 0, w = W, h = H, max = 2.4,
 }
 
 /**
- * Chíp (theo src/components/chat/mascot.tsx), vẽ trong ô 64×64 rồi đặt tại (x, y) là tâm thân.
+ * Chip (theo src/components/chat/mascot.tsx), vẽ trong ô 64×64 rồi đặt tại (x, y) là tâm thân.
  * o: { s: tỉ lệ (1 = 64px), blink 0..1, mouth 0..1 (miệng mở khi nói), wink: nháy một mắt 0..1,
  *      sparkle 0..1 (mắt lấp lánh), rot (độ), ring: dịch hai chấm trên vòng }
  */

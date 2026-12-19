@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { wrongChipNames } from './chip-name.mjs';
 
 const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -32,6 +33,14 @@ for (const [key, values] of Object.entries(batch)) {
         console.error(`bad entry for ${key}: need ${LOCALES.length} strings`);
         process.exit(1);
     }
+    // Bảng thuật ngữ: "Chip" không dịch, không phiên âm, không dấu (tools/i18n/chip-name.mjs).
+    values.forEach((v, i) => {
+        const wrong = wrongChipNames(v);
+        if (wrong.length) {
+            console.error(`${key} [${LOCALES[i]}]: tên linh vật viết sai (${wrong.join(', ')}). Viết "Chip": ${v}`);
+            process.exit(1);
+        }
+    });
 }
 
 let added = 0;

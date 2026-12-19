@@ -103,7 +103,7 @@ export function discStyle(id: StageId): string {
     return `radial-gradient(circle at 32% 30%, ${a} 0%, ${b} 55%, ${c} 100%)`;
 }
 
-/** Words in a line, as players read them (for Chíp's 20-word rule). */
+/** Words in a line, as players read them (for Chip's 20-word rule). */
 export function wordCount(line: string): number {
     return line.trim().split(/\s+/).filter(Boolean).length;
 }

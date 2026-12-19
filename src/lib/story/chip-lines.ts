@@ -1,7 +1,7 @@
 /**
- * J4 · What Chíp may say about the journey (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md
+ * J4 · What Chip may say about the journey (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md
  * mục 10): only about stages the ship has opened, never made-up numbers. Pure and safe
- * on the client, for the chatbot and any page where Chíp talks.
+ * on the client, for the chatbot and any page where Chip talks.
  *
  * Every line is one or two short sentences (at most 20 words each), checked against NASA
  * facts listed in tài liệu 23 mục 6–7. Add a stage's lines in the same release as the stage.
@@ -27,7 +27,7 @@ export const CHIP_LINES: Readonly<Partial<Record<StageId, readonly string[]>>> =
 };
 
 /**
- * Lines Chíp may use for a ship with `done` completed stages: the stages it has opened
+ * Lines Chip may use for a ship with `done` completed stages: the stages it has opened
  * (done + 1 at most) and whose content is out. Nothing about stages ahead.
  */
 export function chipLinesFor(done: number): { stage: StageId; lines: readonly string[] }[] {

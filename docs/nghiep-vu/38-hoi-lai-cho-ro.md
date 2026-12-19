@@ -1,6 +1,6 @@
 # 38 · Hỏi lại cho rõ: trình tìm game biết hỏi lại
 
-Ngày viết: 19/12/2026. Áp dụng cho trình tìm game ở `/search`. Chat Chíp vẫn dùng chip "Hỏi thêm" như cũ (xem mục 7).
+Ngày viết: 19/12/2026. Áp dụng cho trình tìm game ở `/search`. Chat Chip vẫn dùng chip "Hỏi thêm" như cũ (xem mục 7).
 
 ## 1. Ý tưởng
 
@@ -99,7 +99,7 @@ GROUP BY day ORDER BY day DESC;
 
 ## 7. Phần chưa làm và lý do
 
-- **Chat Chíp:** đã có chip "Hỏi thêm" (`nextValues`) dưới mỗi câu trả lời, gần giống thẻ hỏi lại. Chưa đổi để giữ phạm vi nhỏ. Bước tiếp theo nếu số liệu tốt là dùng chung `clarify()` để chọn chip và thêm một dòng câu hỏi.
+- **Chat Chip:** đã có chip "Hỏi thêm" (`nextValues`) dưới mỗi câu trả lời, gần giống thẻ hỏi lại. Chưa đổi để giữ phạm vi nhỏ. Bước tiếp theo nếu số liệu tốt là dùng chung `clarify()` để chọn chip và thêm một dòng câu hỏi.
 - **Trợ lý điền brief khi studio nộp game (`/studio/submit`): chưa làm, sau khi cân nhắc.** Lý do:
   - Form đã có những gì trợ lý định làm: 4 cam kết QA là ô tick **bắt buộc** (không tick thì không gửi được), `GameScan` tự kiểm link khi dán, khung "Cần chuẩn bị" bên cạnh, và đội Game9K duyệt QA từng game, có trả lại kèm mã luật.
   - "Độ dài phiên" chưa có trường nào. Muốn hỏi thì phải thêm cột và migration, vượt phạm vi việc này.

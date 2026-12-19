@@ -1,11 +1,11 @@
 import type { ChipCopy } from '../copy';
 
 const zh: ChipCopy = {
-    title: 'Chíp 的手机',
+    title: 'Chip 的手机',
     status: '你的飞船领航员',
     stage: '地球站',
     dayOf: '第 {n}/{total} 天',
-    typing: 'Chíp 正在输入…',
+    typing: 'Chip 正在输入…',
     you: '你',
     missionLabel: '今日任务',
     play: '开始玩',
@@ -14,7 +14,7 @@ const zh: ChipCopy = {
     same: '{p}% 的宇航员和你选的一样。',
     tomorrow: '下一条消息明天到。',
     noRush: '不用着急：你哪天来，消息都会在这里等你。',
-    finished: '地球上的 7 天结束啦。等你的飞船到达月球，Chíp 会再给你发消息。',
+    finished: '地球上的 7 天结束啦。等你的飞船到达月球，Chip 会再给你发消息。',
     toJourney: '打开旅程',
     sideTitle: '地球上的 7 天',
     sideLocked: '还没到',
@@ -24,10 +24,10 @@ const zh: ChipCopy = {
     restartConfirm: '从第 1 天重新读？这台设备上你之前的选择会被清除。',
     days: [
         {
-            title: 'Chíp 醒来了',
+            title: 'Chip 醒来了',
             intro: [
                 '呃……有人在吗？👋',
-                '我是 Chíp，你飞船上的领航小狐狸。我刚刚睡醒。',
+                '我是 Chip，你飞船上的领航小狐狸。我刚刚睡醒。',
                 '我们的飞船停在越南的一片海滩上。可是船上的钟全都不准了。',
                 '你那里现在是白天还是晚上？',
             ],

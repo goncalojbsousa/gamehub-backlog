@@ -1,5 +1,5 @@
 /**
- * The typed side of "Hỏi Chíp", without the server around it, so tests can
+ * The typed side of "Hỏi Chip", without the server around it, so tests can
  * check the order of the gates with fakes: mode and key, then the age check on
  * the server, then the input filter, then the rate limit, and only then the
  * model; its reply goes through the output filter. Any "no" is a fallback
