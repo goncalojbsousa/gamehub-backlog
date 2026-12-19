@@ -4,6 +4,11 @@
  * H1 · The home card (≤ 80 px, like the group strip): the player's ship, the stage it is on and
  * its XP towards the target; one link to /journey. When a stage has just been collected it says
  * so (the moment itself plays on /journey, never here and never on a game page).
+ *
+ * Bản thử linh vật cáo (docs/nghiep-vu/41): on stage 1 Chíp is still on Earth building the
+ * ship "Hạt Dẻ", so the card says that and shows Chíp beside the half-built ship; from stage 2
+ * on it shows Chíp in the ship with the stage's planet as a small badge. Two small SVGs from
+ * /public (≈ 5–7 kB each), loaded only with this card.
  */
 
 import Link from 'next/link';
@@ -19,6 +24,8 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
     const fresh = pickMoment(data.moments);
     const current = data.current;
     const id = fresh ? stageId(fresh.stage) : current ? stageId(current) : 'sun';
+    // Still on Earth: the ship is being built, nobody has flown yet.
+    const onEarth = !fresh && current === 1;
     const line = fresh
         ? t('j3.home.fresh', { stage: t(stageKey(id)) })
         : current === null
@@ -33,9 +40,24 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
             data-testid="journey-card"
             className="mb-6 flex h-[72px] items-center gap-3 overflow-hidden rounded-xl border border-border_detail bg-color_sec px-3 shadow transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:mb-8 sm:h-20 sm:gap-5 sm:px-4"
         >
-            <StageDisc id={id} className="h-11 w-11 sm:h-12 sm:w-12" />
+            <span className="relative h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a 56 px SVG, nothing to optimise */}
+                <img
+                    src={onEarth ? '/brand/chip-fox/the-tram-1.svg' : '/brand/chip-fox/the-dang-bay.svg'}
+                    alt=""
+                    width={56}
+                    height={56}
+                    decoding="async"
+                    className="h-full w-full"
+                />
+                {onEarth ? null : (
+                    <span className="absolute -bottom-1 -right-1 rounded-full bg-color_sec p-0.5">
+                        <StageDisc id={id} className="block h-5 w-5 sm:h-6 sm:w-6" />
+                    </span>
+                )}
+            </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:w-72 sm:flex-none">
-                <span className="truncate text-base font-bold text-color_text">{t('j3.home.title')}</span>
+                <span className="truncate text-base font-bold text-color_text">{t(onEarth ? 'j3.home.titleEarth' : 'j3.home.title')}</span>
                 <span className="truncate text-xs text-color_text_sec">{line}</span>
                 {current !== null && !fresh ? (
                     <span aria-hidden className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-zinc-200 sm:hidden dark:bg-zinc-700">

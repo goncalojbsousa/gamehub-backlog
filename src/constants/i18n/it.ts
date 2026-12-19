@@ -4742,7 +4742,9 @@ const it: Catalogue = {
     "j3.err.retry":
         "Riprova",
     "j3.home.title":
-        "La tua nave · Viaggio nel Sistema solare",
+        "Tu e Chip a bordo della Castagna",
+    "j3.home.titleEarth":
+        "Costruisci la nave Castagna con Chip",
     "j3.home.line":
         "Tappa {n}/{total} · {stage}",
     "j3.home.fresh":

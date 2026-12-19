@@ -4742,7 +4742,9 @@ const fr: Catalogue = {
     "j3.err.retry":
         "Réessayer",
     "j3.home.title":
-        "Votre vaisseau · Voyage dans le système solaire",
+        "Toi et Chip à bord de la Châtaigne",
+    "j3.home.titleEarth":
+        "Construis le vaisseau Châtaigne avec Chip",
     "j3.home.line":
         "Étape {n}/{total} · {stage}",
     "j3.home.fresh":

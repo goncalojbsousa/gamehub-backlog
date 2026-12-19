@@ -4742,7 +4742,9 @@ const ko: Catalogue = {
     "j3.err.retry":
         "다시 시도",
     "j3.home.title":
-        "나의 우주선 · 태양계 여행",
+        "칩과 함께 밤톨호를 타고",
+    "j3.home.titleEarth":
+        "칩과 함께 밤톨호 만들기",
     "j3.home.line":
         "{n}/{total} 단계 · {stage}",
     "j3.home.fresh":

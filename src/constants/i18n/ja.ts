@@ -4742,7 +4742,9 @@ const ja: Catalogue = {
     "j3.err.retry":
         "もう一度",
     "j3.home.title":
-        "あなたの船・太陽系の旅",
+        "チップといっしょにマロン号で",
+    "j3.home.titleEarth":
+        "チップとマロン号をつくろう",
     "j3.home.line":
         "ステージ {n}/{total}・{stage}",
     "j3.home.fresh":
