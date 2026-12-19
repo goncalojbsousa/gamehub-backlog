@@ -5742,6 +5742,8 @@ const ru: Catalogue = {
         "Спроси Chíp про {game}",
     "chipTalk.cardGeneral":
         "Спроси Chíp об играх",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Шахматная лестница",
 };
 
 export default ru;

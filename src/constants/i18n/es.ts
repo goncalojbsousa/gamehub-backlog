@@ -5742,6 +5742,8 @@ const es: Catalogue = {
         "Pregunta a Chíp sobre {game}",
     "chipTalk.cardGeneral":
         "Pregunta a Chíp sobre jugar",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "Escalera de ajedrez",
 };
 
 export default es;

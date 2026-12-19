@@ -5742,6 +5742,8 @@ const hi: Catalogue = {
         "{game} के बारे में Chíp से पूछो",
     "chipTalk.cardGeneral":
         "खेलने के बारे में Chíp से पूछो",
+    "owngame.g9k-co-vua-thang-dau.title":
+        "शतरंज सीढ़ी",
 };
 
 export default hi;
