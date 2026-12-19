@@ -15,7 +15,7 @@ Lập ngày 19/12/2026. Bộ tài liệu này để **chủ dự án tự đăng
 2. **Chỉ nói điều sản phẩm đang có** (bảng ở đầu [bai-mau-vi.md](bai-mau-vi.md)). Không nói "hơn 2.000 game", không hứa chơi realtime, không nói "không có quảng cáo nào".
 3. **Không spam:** tối đa 2–3 nơi mỗi ngày, mỗi nơi một bài viết lại theo giọng nhóm đó, cách nhau ít nhất vài giờ. Không đăng lại cùng nhóm trong 30 ngày trừ khi luật nhóm cho phép.
 4. **Luật cứng của Game9K** (`docs/quy-tac/02`): không game bài, cờ bạc, crypto, hộp quà may rủi; không người ngoài hành tinh, chuyện kỳ bí; không đưa nội dung tôn giáo vào bài; không giật tít sai sự thật.
-5. **Nhóm phụ huynh:** viết cho ba mẹ, không kêu gọi trẻ em. Luôn nói: dưới 18 tuổi không có chat AI tự do, Chíp chỉ trả lời theo kịch bản; không có chat giữa người với người.
+5. **Nhóm phụ huynh:** viết cho ba mẹ, không kêu gọi trẻ em. Luôn nói: dưới 18 tuổi không có chat AI tự do, Chip chỉ trả lời theo kịch bản; không có chat giữa người với người.
 6. **Riêng tư:** không ghi email, số điện thoại cá nhân. Liên hệ qua game9k.com/feedback hoặc game9k.com/support.
 7. Mỗi link có **UTM** để biết nơi nào mang người chơi thật về (mẫu ở hai file bài mẫu).
 

@@ -13,7 +13,7 @@ Dùng cho nhóm Facebook, Voz, Tinhte, Spiderum, Discord Việt. Mỗi loại c�
 | Nhóm bạn và nhóm gia đình vào bằng mã mời (hết hạn sau 24 giờ), "Thách bạn" bằng một đường link | `/parents`, `src/constants/i18n/vi.ts` |
 | Dưới 18 tuổi (khi đã khai năm sinh): tối đa 60 phút mỗi game, 180 phút mỗi ngày; ba mẹ đặt được mức thấp hơn | `/parents` |
 | Không có chat, không tin nhắn riêng giữa người với người | `/parents`, `docs/nghiep-vu/39-hoi-chip-ve-game.md` |
-| Chíp (trợ lý robot): trẻ em, dưới 18 và khách chỉ bấm câu hỏi soạn sẵn, Chíp trả lời theo kịch bản, không gửi gì ra ngoài | `docs/nghiep-vu/39-hoi-chip-ve-game.md`, `src/lib/search/ai-gate.ts` |
+| Chip (trợ lý robot): trẻ em, dưới 18 và khách chỉ bấm câu hỏi soạn sẵn, Chip trả lời theo kịch bản, không gửi gì ra ngoài | `docs/nghiep-vu/39-hoi-chip-ve-game.md`, `src/lib/search/ai-gate.ts` |
 | 12 ngôn ngữ | `src/constants/locales.ts`, trang `/about` |
 | Studio nộp game miễn phí ở `/studio/submit` (cần đăng nhập, mở studio), Game9K duyệt theo bộ quy tắc G9K | `src/app/studio/`, `docs/quy-tac/05` |
 
@@ -48,7 +48,7 @@ https://game9k.com/?utm_source=<nguồn>&utm_medium=<loại>&utm_campaign=launch
 | Ảnh chia sẻ mặc định (khung 1200×630) | `public/og-default.jpg` |
 | Thanh menu thật trên điện thoại / máy tính | `docs/brand/live/nav-phone.png`, `docs/brand/live/nav-desk.png` |
 | Bìa game tự làm (vuông) | `public/g/covers/o-an-quan.webp`, `caro.webp`, `merge-2048.webp`, `minesweeper.webp`, `memory-match.webp`, `mental-math.webp` |
-| Chíp | `docs/brand/chip-fox/chip-chan-dung.svg`, `public/brand/chip-fox/card-flying.svg` |
+| Chip | `docs/brand/chip-fox/chip-chan-dung.svg`, `public/brand/chip-fox/card-flying.svg` |
 | Trang nhóm bạn (ảnh thiết kế) | `docs/design/v5/N4-trang-nhom.jpg`, `docs/screens/group-redesign/after/` |
 | Video ngắn | Dựng theo `docs/video/02-quang-cao-15s-mot-cham-la-choi.md` (15 giây) hoặc phim `docs/video/film-08/` (bản 15s/30s) |
 
@@ -98,7 +98,7 @@ Không nhắm vào trẻ em. Bài viết **cho ba mẹ**, nói rõ giới hạn 
 > Chào các ba mẹ, mình là người làm trang game **Game9K**, xin phép admin chia sẻ một công cụ cho ba mẹ có con hay đòi chơi game điện thoại.
 >
 > • Không game bài, cờ bạc, không hộp quà may rủi; game bắn súng có nhãn 12+/16+.
-> • Không có chat, không tin nhắn riêng giữa người với người. Trợ lý Chíp với trẻ dưới 18 chỉ cho bấm câu hỏi soạn sẵn và trả lời theo kịch bản, không chat AI tự do.
+> • Không có chat, không tin nhắn riêng giữa người với người. Trợ lý Chip với trẻ dưới 18 chỉ cho bấm câu hỏi soạn sẵn và trả lời theo kịch bản, không chat AI tự do.
 > • Con dưới 18 (khai năm sinh khi tạo tài khoản): tối đa 60 phút mỗi game, 180 phút mỗi ngày, ba mẹ đặt mức thấp hơn được.
 >
 > Ba mẹ đọc trang dành cho phụ huynh trước khi cho con chơi nhé: [link /parents UTM]
@@ -115,7 +115,7 @@ Không nhắm vào trẻ em. Bài viết **cho ba mẹ**, nói rõ giới hạn 
 >
 > **2. Chơi bao lâu?** Khi tài khoản khai đúng năm sinh và dưới 18: tối đa 60 phút mỗi game, 180 phút mỗi ngày, báo trước 10 phút, hết giờ là dừng, không có nút "chơi thêm". Trong nhóm gia đình ba mẹ đặt được mức thấp hơn và xem hôm nay con chơi game gì, bao lâu (khi con cùng ba mẹ bật "Cho ba mẹ đồng hành"). Nếu con chơi không đăng nhập thì chỉ được nhắc nghỉ, không bị dừng.
 >
-> **3. Ai liên lạc được với con?** Không có chat, không tin nhắn riêng. Nhóm chỉ vào bằng mã mời, mã hết hạn sau 24 giờ. Trợ lý Chíp với trẻ dưới 18 và khách chỉ cho bấm câu hỏi soạn sẵn, trả lời theo kịch bản, không gửi lời hỏi ra ngoài.
+> **3. Ai liên lạc được với con?** Không có chat, không tin nhắn riêng. Nhóm chỉ vào bằng mã mời, mã hết hạn sau 24 giờ. Trợ lý Chip với trẻ dưới 18 và khách chỉ cho bấm câu hỏi soạn sẵn, trả lời theo kịch bản, không gửi lời hỏi ra ngoài.
 >
 > **4. Trang biết gì về con?** Chỉ hỏi năm sinh, không bán dữ liệu. Tài khoản dưới 18 không bị đo cách dùng trang.
 >
@@ -226,7 +226,7 @@ Spiderum không hợp bài quảng cáo ngắn. Chỉ đăng **bản dài** dạ
 1. **Mở:** chuyện con nhỏ cầm điện thoại cha mẹ, mở game là gặp quảng cáo, game bài, hòm may rủi. Câu hỏi: có làm được một chỗ chơi sạch mà vẫn vui không? (Mình là người làm Game9K, nói ngay từ đầu.)
 2. **Lọc thế nào:** điểm người chơi chấm, đọc tên, mô tả, ảnh bìa; luật cứng không đỏ đen, không crypto, không máu me; nhãn tuổi 12+/16+. Thừa nhận: chưa chơi hết từng game.
 3. **Một chạm là chơi:** vì sao không bắt đăng ký; vì sao ưu tiên điện thoại tầm trung.
-4. **Trẻ em và ba mẹ:** giới hạn giờ theo luật Việt Nam cho người dưới 18, không chat giữa người với người, trợ lý Chíp chỉ trả lời theo kịch bản với trẻ.
+4. **Trẻ em và ba mẹ:** giới hạn giờ theo luật Việt Nam cho người dưới 18, không chat giữa người với người, trợ lý Chip chỉ trả lời theo kịch bản với trẻ.
 5. **Cái chưa làm được:** quảng cáo của nhà phát hành trong khung game, chưa có doanh thu, chưa có phòng chơi realtime.
 6. **Kết:** mời đọc góp ý, link `game9k.com/about` có UTM.
 

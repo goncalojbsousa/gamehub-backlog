@@ -25,10 +25,10 @@ Nguyên tắc: **không cãi**, không hứa tính năng chưa làm, không đư
 ## 3. "Trẻ em chơi được không?"
 
 **VI:**
-> Được, nhưng mình khuyên ba mẹ đọc trang game9k.com/parents trước. Tóm tắt: không game bài, cờ bạc, hòm may rủi; game bắn súng có nhãn 12+/16+ và tài khoản chưa đủ tuổi không mở được. Không có chat hay tin nhắn giữa người với người. Trợ lý Chíp với trẻ dưới 18 chỉ cho bấm câu hỏi soạn sẵn và trả lời theo kịch bản, không chat AI tự do. Khi tài khoản khai năm sinh dưới 18: tối đa 60 phút mỗi game, 180 phút mỗi ngày, ba mẹ đặt mức thấp hơn được trong nhóm gia đình. Một điều cần biết: chơi không đăng nhập thì chỉ được nhắc nghỉ chứ không bị dừng. Bọn mình chưa chơi hết từng game, nên thấy game nào không hợp thì báo giúp.
+> Được, nhưng mình khuyên ba mẹ đọc trang game9k.com/parents trước. Tóm tắt: không game bài, cờ bạc, hòm may rủi; game bắn súng có nhãn 12+/16+ và tài khoản chưa đủ tuổi không mở được. Không có chat hay tin nhắn giữa người với người. Trợ lý Chip với trẻ dưới 18 chỉ cho bấm câu hỏi soạn sẵn và trả lời theo kịch bản, không chat AI tự do. Khi tài khoản khai năm sinh dưới 18: tối đa 60 phút mỗi game, 180 phút mỗi ngày, ba mẹ đặt mức thấp hơn được trong nhóm gia đình. Một điều cần biết: chơi không đăng nhập thì chỉ được nhắc nghỉ chứ không bị dừng. Bọn mình chưa chơi hết từng game, nên thấy game nào không hợp thì báo giúp.
 
 **EN:**
-> Yes, but please read game9k.com/parents first. In short: no card games, gambling or loot boxes; shooting games are labelled 12+/16+ and blocked for younger accounts. There's no chat between people. Our assistant Chíp only offers pre-written questions and scripted answers to under-18s — no free AI chat. Under-18 accounts get 60 min per game and 180 min a day, and parents can set less in a family group. Without signing in there's only a rest reminder, not a hard stop. We haven't played every game to the end, so please flag anything unsuitable.
+> Yes, but please read game9k.com/parents first. In short: no card games, gambling or loot boxes; shooting games are labelled 12+/16+ and blocked for younger accounts. There's no chat between people. Our assistant Chip only offers pre-written questions and scripted answers to under-18s — no free AI chat. Under-18 accounts get 60 min per game and 180 min a day, and parents can set less in a family group. Without signing in there's only a rest reminder, not a hard stop. We haven't played every game to the end, so please flag anything unsuitable.
 
 ## 4. "Khác Poki/CrazyGames thế nào?"
 
