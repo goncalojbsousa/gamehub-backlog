@@ -19,7 +19,9 @@ import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { rememberPlayed } from '@/src/lib/recentlyPlayed';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { ResultCard } from '@/src/components/play/result-card';
+import { ResultCard, type NavigatorInput } from '@/src/components/play/result-card';
+import { isGoneGame, knownAge, maxAgeFor } from '@/src/lib/chip/next-step';
+import { safeAge } from '@/src/lib/player/age';
 import { useTimeGuard } from '@/src/components/play/use-time-guard';
 import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
@@ -85,6 +87,8 @@ export interface GameSuggestion {
     id: string;
     title: string;
     image: string;
+    /** Minimum age of the game (src/data/age-ratings.ts), when the page knows it. */
+    age?: number;
 }
 
 /**
@@ -412,6 +416,27 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const signInToSave = () => {
         session.acceptSavePrompt();
         router.push(signInHref);
+    };
+
+    /**
+     * Chip hoa tiêu: what the result card's one next step is chosen from, read
+     * when the round ends. Age: the account's birth year, else an under-18
+     * answer a guest gave on this device ("Hỏi tuổi khách", doc 50).
+     */
+    const navigatorInput = (): NavigatorInput => {
+        const birthYear = player?.progress?.age?.birthYear;
+        const age = knownAge(birthYear == null ? null : safeAge(birthYear), guard.guestAge);
+        return {
+            time: {
+                hit: guard.state.kind === 'hit',
+                leftMs: guard.leftMs(),
+                continuousMs: session.continuousMs(),
+                breakDue: guard.state.kind === 'nudge',
+            },
+            candidates: more,
+            maxAge: maxAgeFor(age),
+            isGone: isGoneGame,
+        };
     };
 
     const closeResult = useCallback(() => {
@@ -845,7 +870,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     onSaveLater={() => void session.dismissSavePrompt()}
                     reviewPrompt={session.reviewPrompt && !hasReviewed ? { signedIn, onWrite: writeReview, onLater: reviewLater } : null}
                     pinSlug={session.result.best !== null ? game.id : undefined}
-                    next={more[0] ?? null}
+                    navigator={navigatorInput()}
                     lowerIsBetter={lowerIsBetter}
                     gameSlug={game.id}
                     onOpenBoard={board ? openBoard : undefined}

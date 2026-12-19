@@ -5808,6 +5808,12 @@ const hi: Catalogue = {
         "बड़ा Chip",
     "chip.growth.navigator":
         "नाविक Chip",
+    "snowShow.cta":
+        "यह गेम खेलो!",
+    "snowShow.skip":
+        "छोड़ें",
+    "snowShow.label":
+        "Chip बर्फ़ हटाकर गेम सुझाता है",
     "search.finderLine":
         "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
     "guestAge.title":
@@ -5840,6 +5846,34 @@ const hi: Catalogue = {
         "आपकी उम्र",
     "time.nudge":
         "Chip की याद: आप लगातार 60 मिनट खेल चुके हैं। आँखों को थोड़ा आराम दें।",
+    "navi.label":
+        "Chip का अगला कदम",
+    "navi.record":
+        "रिकॉर्ड से {n} अंक दूर",
+    "navi.recordTime":
+        "{n} सेकंड तेज़ और रिकॉर्ड टूटेगा",
+    "navi.daily":
+        "आज की चुनौती · {game}",
+    "navi.dailyMinutes":
+        "आज की चुनौती · {n} मिनट",
+    "navi.dailyCta":
+        "चुनौती खेलो",
+    "navi.rest":
+        "5 मिनट आँखों को आराम दो",
+    "navi.limit":
+        "आज का खेल लगभग पूरा। 5 मिनट आँखों को आराम दो",
+    "navi.limitHit":
+        "आज के लिए काफ़ी खेल लिया। कल मिलते हैं",
+    "navi.restCta":
+        "थोड़ा आराम करो",
+    "navi.suggest":
+        "{game} आज़माओ",
+    "navi.suggestCta":
+        "{game} खेलो",
+    "navi.voiceOn":
+        "Chip की आवाज़ चालू करो",
+    "navi.voiceOff":
+        "Chip की आवाज़ बंद करो",
 };
 
 export default hi;

@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     // Arcade slugs are validated against the shipped catalogue, so a review can
     // only ever land on a game the arcade can actually render.
     const target = targetFrom(validatedData);
-    if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
+    if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
       return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
 

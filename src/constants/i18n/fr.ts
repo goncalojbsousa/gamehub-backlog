@@ -5808,6 +5808,12 @@ const fr: Catalogue = {
         "Grand Chip",
     "chip.growth.navigator":
         "Chip navigateur",
+    "snowShow.cta":
+        "Joue à ce jeu !",
+    "snowShow.skip":
+        "Passer",
+    "snowShow.label":
+        "Chip déneige et propose des jeux",
     "search.finderLine":
         "L’assistant a choisi quelques jeux pour toi ci-dessous.",
     "guestAge.title":
@@ -5840,6 +5846,34 @@ const fr: Catalogue = {
         "Ton âge",
     "time.nudge":
         "Chip te le rappelle : 60 minutes de jeu d'affilée. Repose un peu tes yeux.",
+    "navi.label":
+        "La prochaine étape de Chip",
+    "navi.record":
+        "{n} points pour battre ton record",
+    "navi.recordTime":
+        "{n} secondes plus vite pour ton record",
+    "navi.daily":
+        "Défi du jour · {game}",
+    "navi.dailyMinutes":
+        "Défi du jour · {n} min",
+    "navi.dailyCta":
+        "Jouer le défi",
+    "navi.rest":
+        "Repose tes yeux 5 minutes",
+    "navi.limit":
+        "Presque assez joué pour aujourd'hui. Repose tes yeux 5 minutes",
+    "navi.limitHit":
+        "Assez joué pour aujourd'hui. À demain",
+    "navi.restCta":
+        "Faire une pause",
+    "navi.suggest":
+        "Essaie {game}",
+    "navi.suggestCta":
+        "Jouer à {game}",
+    "navi.voiceOn":
+        "Activer la voix de Chip",
+    "navi.voiceOff":
+        "Couper la voix de Chip",
 };
 
 export default fr;

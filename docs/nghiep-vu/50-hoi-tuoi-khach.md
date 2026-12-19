@@ -1,4 +1,4 @@
-# 49 · Hỏi tuổi khách
+# 50 · Hỏi tuổi khách
 
 Ngày lập: 19/12/2026. Nhánh: `claude/guest-age-check`. Trạng thái: **đã làm**. Chủ dự án duyệt thiết kế ngày 19/12/2026.
 

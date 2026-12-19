@@ -5,7 +5,7 @@
  *  - warn: a small banner over the frame ("Còn 10 phút cho hôm nay");
  *  - hit: the break screen that replaces the game, with no "play more";
  *  - nudge (guests of unknown age, 60 minutes on): one quiet line from Chip;
- *    the game is not covered and not stopped (D3b, doc 49).
+ *    the game is not covered and not stopped (D3b, doc 50).
  */
 
 import Link from 'next/link';

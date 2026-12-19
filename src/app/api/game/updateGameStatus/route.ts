@@ -75,7 +75,7 @@ export async function POST(request: Request) {
   // Arcade slugs are checked against the shipped catalogue, so an unknown id
   // cannot create a row for a game the site has no page for.
   const target = targetFrom(validatedInput);
-  if (!target || (target.source === 'PLAYCOMBO' && !isPlayComboId(target.playComboId))) {
+  if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
     return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
   }
 

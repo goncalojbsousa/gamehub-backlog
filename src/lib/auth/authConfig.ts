@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+import { readSteamLink } from '@/src/lib/auth/steam-link';
 import Nodemailer from "next-auth/providers/nodemailer";
 import Discord from "next-auth/providers/discord";
 import SteamProvider from "authjs-steam-provider";
@@ -206,7 +207,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
                     // Read target user from cookie set by /api/auth/link/steam
                     const cookieHeader = (req as Request | undefined)?.headers?.get?.('cookie') ?? '';
                     const match = /(?:^|;\s*)steam_link_user_id=([^;]+)/.exec(cookieHeader);
-                    const targetUserIdFromCookie = match ? decodeURIComponent(match[1]) : undefined;
+                    // Signed by /api/auth/link/steam: a forged or bare id is ignored (QA 19/12/2026).
+                    const targetUserIdFromCookie = readSteamLink(match ? decodeURIComponent(match[1]) : undefined);
                     const targetUserId = targetUserIdFromCookie || user?.id;
 
                     if (!steamId || !targetUserId) {

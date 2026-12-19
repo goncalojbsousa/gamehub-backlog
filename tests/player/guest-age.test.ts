@@ -1,5 +1,5 @@
 /**
- * D3b · Hỏi tuổi khách (docs/nghiep-vu/49-hoi-tuoi-khach.md).
+ * D3b · Hỏi tuổi khách (docs/nghiep-vu/50-hoi-tuoi-khach.md).
  *
  * 1. When to ask: 10 minutes of play, at a break; again only ≥ 24 hours later,
  *    after the first round of a new day; 3 times in all.

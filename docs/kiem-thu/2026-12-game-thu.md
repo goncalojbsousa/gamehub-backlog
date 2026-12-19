@@ -183,7 +183,7 @@ Không có. Có một điểm nên cân nhắc: khối Mùa Giáng Sinh đếm t
 | 4 | /search ghi "chưa có game nào khớp" ngay trên 8 game hợp ý; "10 phút" thành nhãn "Chỉ có 5 phút". | `/search` | **Đã sửa** + test |
 | 5 | Công cụ chụp ảnh và test điện thoại giả "chưa đăng nhập" bằng `{}`, NextAuth coi là đã đăng nhập: ảnh và test của trang studio, nhóm sai trạng thái. | `tools/screens/*`, `tests/mobile/*` | **Đã sửa** |
 | 6 | Ở cỡ chữ lớn, nút tài khoản biến khỏi thanh trên; nhãn đè tên game ở thẻ nổi bật. | thanh trên, thẻ nổi bật trang chủ | Đề xuất 3 |
-| 7 | Khách nhỏ tuổi không khai được tuổi nên không có giới hạn giờ. | toàn trang | **Đã làm** 19/12/2026: hỏi tuổi khách, `docs/nghiep-vu/49-hoi-tuoi-khach.md` |
+| 7 | Khách nhỏ tuổi không khai được tuổi nên không có giới hạn giờ. | toàn trang | **Đã làm** 19/12/2026: hỏi tuổi khách, `docs/nghiep-vu/50-hoi-tuoi-khach.md` |
 | 8 | Game studio từ GamePix tải thêm Google Tag Manager và iubenda bên trong khung game; trên máy thử, mọi game GamePix hiện màn chờ "TenTrix · OK, PLAY NOW!" thay vì game. Có thể do máy thử chặn build; cần Đội Kỹ thuật kiểm trên trang thật (dữ liệu trẻ em, luật A7). | trang chơi game studio | Chuyển Đội Kỹ thuật |
 
 ### P2
@@ -194,7 +194,7 @@ Không có. Có một điểm nên cân nhắc: khối Mùa Giáng Sinh đếm t
 | 10 | Tiếng Anh "1 results for". | **Đã sửa** |
 | 11 | 42% chữ trên trang chủ điện thoại dưới 14 px. | Đề xuất 3 |
 | 12 | Nút tròn Chip đè chữ và nút (Garage, Nhà của Chip, Thử thách hôm nay ở chữ lớn). | Đề xuất 4 |
-| 13 | Thẻ kết quả bật lên che game sau mọi ván, kể cả ván 5 giây. Nút "Thách bạn", "Chia sẻ" chỉ cao khoảng 40 px. | Đề xuất 2 |
+| 13 | Thẻ kết quả bật lên che game sau mọi ván, kể cả ván 5 giây. Nút "Thách bạn", "Chia sẻ" chỉ cao khoảng 40 px. | **Đã sửa** (thẻ nhẹ, nút 44 px; `docs/nghiep-vu/49-chip-hoa-tieu.md` §3) |
 | 14 | Game tự làm chỉ có vi/en. | Đề xuất 5 |
 | 15 | Finder không hiểu "buổi tối", để lại nhãn rỗng "“buổi”". | Đề xuất 7 |
 | 16 | Xe ủi tuyết: nút bắt đầu xám mờ, chữ 9–11 px; là game đầu tiên được mời dù nặng nhất. | Đề xuất 8 |

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * D3b · "Bạn bao nhiêu tuổi?" for guests (docs/nghiep-vu/49-hoi-tuoi-khach.md).
+ * D3b · "Bạn bao nhiêu tuổi?" for guests (docs/nghiep-vu/50-hoi-tuoi-khach.md).
  *
  *  - `card`: a block on the result card, at a break only (the session decides when).
  *  - `sheet`: opened from the menu entry "Tuổi của bạn", to tell or change the band.

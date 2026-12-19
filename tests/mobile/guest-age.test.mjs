@@ -1,4 +1,4 @@
-// Hỏi tuổi khách (doc 49) on phones, 390x844 first:
+// Hỏi tuổi khách (doc 50) on phones, 390x844 first:
 //  - after 10 minutes of play, the result card asks "Bạn bao nhiêu tuổi?":
 //    six thumb-sized buttons of one size, text ≥ 14px, no sideways scroll;
 //  - the answer stays in localStorage: no request (URL or body) carries it,

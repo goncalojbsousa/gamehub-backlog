@@ -1,5 +1,5 @@
 /**
- * D3b · Hỏi tuổi khách (docs/nghiep-vu/49-hoi-tuoi-khach.md).
+ * D3b · Hỏi tuổi khách (docs/nghiep-vu/50-hoi-tuoi-khach.md).
  *
  * A guest may tell their age band once they have played a while, so an
  * under-18 guest gets the same play limits as an under-18 account (Nghị định

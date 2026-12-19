@@ -5808,6 +5808,12 @@ const ja: Catalogue = {
         "おとなChip",
     "chip.growth.navigator":
         "航海士Chip",
+    "snowShow.cta":
+        "このゲームで遊ぼう！",
+    "snowShow.skip":
+        "スキップ",
+    "snowShow.label":
+        "Chip が雪をどけてゲームをおすすめ",
     "search.finderLine":
         "下でアシスタントがあなたに合うゲームを選びました。",
     "guestAge.title":
@@ -5840,6 +5846,34 @@ const ja: Catalogue = {
         "あなたの年齢",
     "time.nudge":
         "Chipから：60分続けて遊んだよ。少し目を休めよう。",
+    "navi.label":
+        "Chip のつぎの一歩",
+    "navi.record":
+        "あと {n} 点で自己ベスト",
+    "navi.recordTime":
+        "あと {n} 秒速ければ自己ベスト",
+    "navi.daily":
+        "今日のチャレンジ · {game}",
+    "navi.dailyMinutes":
+        "今日のチャレンジ · {n} 分",
+    "navi.dailyCta":
+        "チャレンジする",
+    "navi.rest":
+        "5 分間、目を休めよう",
+    "navi.limit":
+        "今日はそろそろ十分。5 分間、目を休めよう",
+    "navi.limitHit":
+        "今日はここまで。また明日ね",
+    "navi.restCta":
+        "ひと休みする",
+    "navi.suggest":
+        "{game} をやってみよう",
+    "navi.suggestCta":
+        "{game} で遊ぶ",
+    "navi.voiceOn":
+        "Chip の声をオン",
+    "navi.voiceOff":
+        "Chip の声をオフ",
 };
 
 export default ja;

@@ -12,7 +12,7 @@
  *
  * A parent in a family group may set a shorter day; it comes with both answers.
  *
- * Guests (D3b, docs/nghiep-vu/49-hoi-tuoi-khach.md), by the band they told
+ * Guests (D3b, docs/nghiep-vu/50-hoi-tuoi-khach.md), by the band they told
  * on this device (src/lib/player/guest-age.ts):
  *  - under 18: the same limits, counted from this device's IndexedDB day only.
  *    No request is made for them: even asking the server would tell it the
@@ -212,5 +212,18 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
         setState((s) => (s.kind === 'nudge' ? { kind: 'ok' } : s));
     }, []);
 
-    return { state, minor, dismissWarn, dismissNudge };
+    /** Chip hoa tiêu: under 18, time left today right now (ms); null when no limit applies. */
+    const leftMs = useCallback((): number | null => {
+        if (!minor || !base.current) return null;
+        const played = sessionRef.current.playedMs() - base.current.at;
+        return Math.max(0, timeLeft(base.current.gameMs + played, base.current.dayMs + played, base.current.dayLimitMs).leftMs);
+    }, [minor]);
+
+    /**
+     * D3b: a guest's own answer as an age for Chip hoa tiêu's age cap (knownAge),
+     * on the safe side; under 18 only, so a guest saying 18+ keeps the general shelf.
+     */
+    const guestAge = !userId && band && bandIsMinor(band) ? bandAge(band) : null;
+
+    return { state, minor, dismissWarn, dismissNudge, leftMs, guestAge };
 }

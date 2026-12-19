@@ -36,6 +36,8 @@ test('the pages credit Solar System Scope (CC BY 4.0) and NASA', () => {
     assert.match(IMAGE_CREDIT, /Solar System Scope/);
     assert.match(IMAGE_CREDIT, /CC BY 4\.0/);
     assert.match(IMAGE_CREDIT, /NASA/);
+    // Shown untranslated in every language: no Vietnamese words in it (QA 19/12/2026).
+    assert.doesNotMatch(IMAGE_CREDIT, /[À-ỹ]/);
     for (const f of ['src/components/journey/solar/solar-system-view.tsx', 'src/components/journey/solar/planet-review-view.tsx', 'src/components/journey/hub/passport.tsx', 'src/components/orbit-lab/lab-view.tsx']) {
         assert.match(readFileSync(f, 'utf8'), /ImageCredit/, f);
     }
