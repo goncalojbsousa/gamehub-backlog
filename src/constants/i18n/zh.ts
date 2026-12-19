@@ -5710,6 +5710,12 @@ const zh: Catalogue = {
         "新消息",
     "owngame.g9k-co-vua-3d.title":
         "3D国际象棋",
+    "footer.support":
+        "支持 Game9K",
+    "seo.support.title":
+        "支持 Game9K：公开透明，游戏永远免费",
+    "seo.support.description":
+        "在 Game9K 玩游戏永远免费。支持不会解锁游戏，也不能花钱取胜。看看钱会用在哪里，以及今天就能免费帮忙的方式。",
 };
 
 export default zh;

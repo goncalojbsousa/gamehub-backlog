@@ -1,0 +1,53 @@
+import type { SupportCopy } from '../copy';
+
+const fr: SupportCopy = {
+    title: 'Soutenir Game9K',
+    lead: 'Game9K vit grâce à ses joueurs. Cette page dit clairement ce que veut dire soutenir, où irait l’argent, et comment aider dès aujourd’hui sans rien dépenser.',
+    promiseTitle: 'Trois choses qui ne changent pas',
+    promises: [
+        ['Jouer reste gratuit', 'Tous les jeux de Game9K sont gratuits, aujourd’hui comme demain.'],
+        ['On n’achète pas la victoire', 'Le soutien ne débloque aucun jeu, ne donne aucun point et ne fait pas monter au classement.'],
+        ['Tout le monde est égal', 'Sans soutenir, tu joues à tous les jeux, avec tes amis et ta famille, comme tout le monde.'],
+    ],
+    noMoney: 'Game9K ne prend pas encore d’argent. Cette page n’a aucun bouton de paiement et ne demande jamais de carte. Nous n’accepterons un soutien qu’avec un prestataire de paiement agréé.',
+    waysTitle: 'Aider aujourd’hui, gratuitement',
+    waysLead: 'Ces petits gestes aident Game9K plus que tu ne le crois.',
+    ways: {
+        share: ['Partager Game9K', 'Envoie le lien à un ami, ou dans le groupe de ta classe ou de ton travail.', 'Partager'],
+        together: ['Jouer avec amis et famille', 'Crée un groupe, envoie le code d’invitation, puis jouez et progressez ensemble.', 'Ouvrir les groupes'],
+        feedback: ['Donner ton avis', 'Un truc pénible, un jeu cassé, une envie : nous lisons tout.', 'Écrire un avis'],
+        rate: ['Noter les jeux joués', 'Chaque note aide le joueur suivant à trouver un bon jeu plus vite.', 'Voir les jeux'],
+        studio: ['Présenter un studio vietnamien', 'Tu connais une équipe qui fait des jeux ? Invite-la à envoyer son jeu sur Game9K pour trouver ses premiers joueurs.', 'Portail studio'],
+    },
+    shareText: 'Game9K : des jeux gratuits, un toucher pour jouer.',
+    copied: 'Lien copié. Colle-le pour tes amis.',
+    costsTitle: 'Où irait l’argent',
+    costsLead: 'Voici les vrais coûts d’un portail de jeux. Nous ne devinons pas de chiffres : la part de chaque poste sera dans le premier rapport.',
+    costHead: ['Poste', 'À quoi il sert', 'Part'],
+    costs: {
+        hosting: ['Serveurs et hébergement', 'Faire tourner le site et les salons de jeu jour et nuit.'],
+        database: ['Base de données', 'Garder en sécurité ta progression, tes groupes et tes scores.'],
+        domain: ['Nom de domaine', 'Garder l’adresse game9k.com pour tous.'],
+        bandwidth: ['Bande passante', 'Charger jeux et images vite, même en 4G.'],
+        relay: ['Relais pour jouer ensemble', 'Des serveurs relais pour jouer à deux quand les réseaux ne se connectent pas directement.'],
+        review: ['Vérification des jeux', 'Le temps de tester chaque jeu et de vérifier contenu sûr et licence avant sa mise en ligne.'],
+        studios: ['Aide aux studios vietnamiens', 'Aider les petits studios à trouver leurs premiers joueurs et à faire la version suivante.'],
+    },
+    tbd: 'À publier',
+    reportTitle: 'Rapport de transparence',
+    reportLead: 'Dès que nous accepterons un soutien, Game9K publiera ici un rapport chaque trimestre, avec :',
+    reportItems: ['Le total reçu dans le trimestre', 'L’argent dépensé pour chaque poste du tableau', 'La part donnée aux studios vietnamiens', 'Le reste, reporté au trimestre suivant'],
+    reportEmpty: 'Pas encore de rapport, car Game9K ne prend pas d’argent. Les rapports seront publiés chaque trimestre, dès le premier trimestre de soutien.',
+    plusTitle: 'À propos de Game9K Plus',
+    plusLead: 'Game9K Plus n’ouvrira qu’avec un prestataire de paiement agréé. Il n’y a pas de date, et nous ne promettons rien à l’avance.',
+    plusSells: 'Plus ne vend que des extras, ou ce qui coûte vraiment',
+    plusItems: ['Des salons plus grands', 'Des tournois', 'Un serveur relais stable pour jouer ensemble', 'Les rediffusions', 'Des décorations'],
+    plusNeverTitle: 'Plus ne fera jamais',
+    plusNever: ['Bloquer le jeu à plusieurs', 'Vendre un avantage pour gagner', 'Vendre des tokens, des NFT ou des tirages au sort'],
+    askTitle: 'Une question ?',
+    askText: 'Tout ce qui touche à l’argent et à la façon dont Game9K le dépense : écris-nous.',
+    askMail: 'Envoyer un e-mail',
+    askFeedback: 'Donner un avis',
+};
+
+export default fr;

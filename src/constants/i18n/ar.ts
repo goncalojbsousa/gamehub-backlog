@@ -5710,6 +5710,12 @@ const ar: Catalogue = {
         "جديد",
     "owngame.g9k-co-vua-3d.title":
         "شطرنج ثلاثي الأبعاد",
+    "footer.support":
+        "ادعم Game9K",
+    "seo.support.title":
+        "ادعم Game9K: شفافية تامة واللعب مجاني دائمًا",
+    "seo.support.description":
+        "اللعب على Game9K مجاني دائمًا. الدعم لا يفتح الألعاب ولا يشتري الفوز. اعرف أين ستُصرف الأموال وكيف تساعد اليوم مجانًا.",
 };
 
 export default ar;
