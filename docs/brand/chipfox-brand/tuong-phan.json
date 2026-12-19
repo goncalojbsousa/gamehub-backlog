@@ -1,7 +1,7 @@
 {
   "palette": [
     {
-      "name": "Cam Chíp",
+      "name": "Cam Chip",
       "hex": "#F97316",
       "use": "Lông, mảng lớn, nút phụ trên nền tối"
     },
@@ -16,7 +16,7 @@
       "use": "Mặt, bụng, chóp đuôi, nền thẻ"
     },
     {
-      "name": "Xanh Chíp",
+      "name": "Xanh Chip",
       "hex": "#2563EB",
       "use": "Khăn, nút chính (= Game9K)"
     },

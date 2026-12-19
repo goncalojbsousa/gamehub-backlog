@@ -22,8 +22,8 @@ Dùng cho ChatGPT (Sora), Google Veo, Kling, Runway, CapCut AI hoặc người d
 | [07-phim-60s-bon-tin-hieu.md](07-phim-60s-bon-tin-hieu.md) | Phim chiến dịch "Bốn tín hiệu: Khối Lạnh" (21/12 → 17/01) | 60 giây (+ bản 15s) | **Đã bỏ** (17/12) |
 | [08-phim-gia-tri-cot-loi.md](08-phim-gia-tri-cot-loi.md) | **Phim giá trị cốt lõi** "Chơi để hiểu thế giới, sống để thương nhau": bảy giá trị, mốc có thật trong năm, không trích nguyên văn Kinh Thánh (file tự đủ, gửi thẳng cho người dựng) | 90 giây (+ 30s, 15s) | Phần lớn là tính năng có thật; game gấp chuỗi và Mùa Yêu Thương ghi **Sắp ra mắt** |
 | [09-brief-logo-nhan-dien.md](09-brief-logo-nhan-dien.md) | **Brief logo và bộ nhận diện** hướng A "Ngôi sao chạm": tông giọng, logo, màu, chữ, biến thể mùa (bản đầy đủ trên Claude Doc) | — | Chờ designer phác thảo |
-| [10-chip-quang-cao-30s.md](10-chip-quang-cao-30s.md) | Phim hoạt hình **Chíp (ChipFox)** "Cùng Chíp đóng 9KShip", 9:16 và 16:9. Storyboard và animatic: [`chip-animatic/`](chip-animatic/README.md) | 30 giây | Đề xuất 19/12; đóng tàu và chạm NFC ghi **Sắp ra mắt** |
-| [11-chip-phim-gioi-thieu-90s.md](11-chip-phim-gioi-thieu-90s.md) | Phim hoạt hình **Chíp giới thiệu Game9K** (cắt được 60 giây) | 90 giây | Đề xuất 19/12; phần lớn tính năng có thật |
+| [10-chip-quang-cao-30s.md](10-chip-quang-cao-30s.md) | Phim hoạt hình **Chip (ChipFox)** "Cùng Chip đóng 9KShip", 9:16 và 16:9. Storyboard và animatic: [`chip-animatic/`](chip-animatic/README.md) | 30 giây | Đề xuất 19/12; đóng tàu và chạm NFC ghi **Sắp ra mắt** |
+| [11-chip-phim-gioi-thieu-90s.md](11-chip-phim-gioi-thieu-90s.md) | Phim hoạt hình **Chip giới thiệu Game9K** (cắt được 60 giây) | 90 giây | Đề xuất 19/12; phần lớn tính năng có thật |
 
 Bản phim 08 dựng bằng code (motion graphics, 90s/30s/15s, chưa lời đọc): [`film-08/`](film-08/README.md), mã ở `tools/film/`.
 

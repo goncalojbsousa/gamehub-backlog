@@ -1,12 +1,12 @@
 /**
- * Storyboard và animatic cho phim 30 giây "Chíp và 9KShip" (docs/video/10-chip-quang-cao-30s.md).
+ * Storyboard và animatic cho phim 30 giây "Chip và 9KShip" (docs/video/10-chip-quang-cao-30s.md).
  *
  *   node tools/brand/chipfox-brand/film.cjs
  *     → docs/video/chip-animatic/khung-01.svg … khung-10.svg (storyboard 1600 × 1020)
  *     → docs/video/chip-animatic/animatic.html (một file, chạy thẳng trong trình duyệt, Web Animations)
  *   node tools/brand/chipfox-brand/record.cjs   → quay animatic thành video (Playwright recordVideo)
  *
- * Mọi hình Chíp lấy từ docs/brand/chip-fox/*.svg; 9KShip và người minh hoạ vẽ trong lib.cjs.
+ * Mọi hình Chip lấy từ docs/brand/chip-fox/*.svg; 9KShip và người minh hoạ vẽ trong lib.cjs.
  * Người trong phim là nhân vật hoạt hình tự vẽ, không có thật, không có địa điểm thật.
  */
 const fs = require('fs');
@@ -36,8 +36,8 @@ const tiles = (x, y, s) => {
  */
 const SCENES = [
     {
-        t: '0–3s', vi: 'Chào bạn! Mình là Chíp.', en: "Hi! I'm Chip.",
-        cam: 'Toàn cảnh, đẩy máy chậm vào Chíp',
+        t: '0–3s', vi: 'Chào bạn! Mình là Chip.', en: "Hi! I'm Chip.",
+        cam: 'Toàn cảnh, đẩy máy chậm vào Chip',
         svg: () => skyDay + sun + cloud(260, 150) + cloud(980, 110, 0.8) + hill(700) + at(1060, 250, 2, ship({ stage: 'frame' })) + fox('chip-vay-tay', 420, 300, 520, { id: 'chip' }),
         anims: [['#chip', [{ transform: 'translateY(0)' }, { transform: 'translateY(-26px)' }, { transform: 'translateY(0)' }], { duration: 900, iterations: 3, easing: 'ease-in-out' }]],
     },
@@ -166,7 +166,7 @@ const frames = SCENES.map((s, i) => {
 // ------------------------------------------------------------------ animatic.html
 const html = `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animatic · Chíp và 9KShip · 30 giây</title>
+<title>Animatic · Chip và 9KShip · 30 giây</title>
 <!-- Sinh bởi tools/brand/chipfox-brand/film.cjs. Bản dựng nháp, không tiếng. ?r=916 xem khung dọc 9:16; ?auto=0 để chờ bấm. -->
 <style>
 html,body{margin:0;height:100%;background:#000;font-family:"Be Vietnam Pro",Inter,system-ui,sans-serif}

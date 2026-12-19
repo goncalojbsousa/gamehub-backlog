@@ -1,5 +1,5 @@
 /**
- * Shared drawing helpers for the ChipFox brand kit and the Chíp intro film (docs/brand/chipfox-brand).
+ * Shared drawing helpers for the ChipFox brand kit and the Chip intro film (docs/brand/chipfox-brand).
  *
  * The fox itself is never redrawn here: every pose comes from the canonical SVGs that
  * tools/brand/chip-fox/make.cjs writes into docs/brand/chip-fox/ (PR #187), embedded as nested
@@ -13,7 +13,7 @@ const ROOT = path.join(__dirname, '..', '..', '..');
 const FOX_DIR = path.join(ROOT, 'docs/brand/chip-fox');
 const LIVE_DIR = path.join(ROOT, 'docs/brand/live');
 
-/** Palette: the 7 colours of Chíp (docs/nghiep-vu/41) and the Game9K night/blue. */
+/** Palette: the 7 colours of Chip (docs/nghiep-vu/41) and the Game9K night/blue. */
 const C = {
     orange: '#F97316',
     orangeInk: '#C2410C', // orange for text on light backgrounds (WCAG AA)
@@ -50,7 +50,7 @@ function readSvg(file) {
 }
 const cache = {};
 /**
- * Place one of the canonical Chíp drawings (file name without .svg) at x, y with width w.
+ * Place one of the canonical Chip drawings (file name without .svg) at x, y with width w.
  * `flip` mirrors it. Ids inside are made unique so a frame can hold several copies.
  */
 function fox(name, x, y, w, { flip = false, id } = {}) {
@@ -178,13 +178,13 @@ function nineK(size, x0, base) {
 
 /**
  * 9KShip in a 200 × 300 box (nose at y≈18, feet at y≈288): a chubby, rounded reusable rocket
- * of Game9K's own design: cream hull, Chíp-blue band with "9K", porthole, orange fins, three
+ * of Game9K's own design: cream hull, Chip-blue band with "9K", porthole, orange fins, three
  * landing legs it stands on after every flight, gold star on the nose.
  *   stage: 'frame'  = scaffold and dashed outline (chặng 1, đang đóng)
  *          'half'   = lower hull built, nose still missing
  *          'ready'  = finished, standing on its legs
  *          'flying' = legs folded, flame on
- *   pilot: show Chíp's face in the porthole
+ *   pilot: show Chip's face in the porthole
  */
 function ship({ stage = 'ready', pilot = true } = {}) {
     const ol = `stroke="${C.night}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
@@ -261,7 +261,7 @@ function placePerson(x, y, h, opts) {
     return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(s * 1000) / 1000})${opts && opts.flip ? ' translate(100 0) scale(-1 1)' : ''}">${p.inner}</g>`;
 }
 
-/** A phone front with Chíp's face on screen (w × 2w). */
+/** A phone front with Chip's face on screen (w × 2w). */
 function phone(x, y, w, { face = true, glow = false } = {}) {
     const h = w * 2;
     return `<g transform="translate(${r1(x)} ${r1(y)})"><rect width="${r1(w)}" height="${r1(h)}" rx="${r1(w * 0.18)}" fill="${C.night}"/><rect x="${r1(w * 0.07)}" y="${r1(w * 0.12)}" width="${r1(w * 0.86)}" height="${r1(h - w * 0.24)}" rx="${r1(w * 0.1)}" fill="${glow ? C.sky : '#EFF6FF'}"/>${face ? fox('chip-chan-dung', w * 0.12, h * 0.3, w * 0.76) : ''}</g>`;

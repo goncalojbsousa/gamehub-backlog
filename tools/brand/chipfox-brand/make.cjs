@@ -1,12 +1,12 @@
 /**
- * Bộ nhận diện ChipFox (Chíp) — vẽ bằng mã, không tải gì từ mạng.
+ * Bộ nhận diện ChipFox (Chip) — vẽ bằng mã, không tải gì từ mạng.
  *
- *   node tools/brand/chip-fox/make.cjs           # (nhánh PR #187) tạo bộ hình Chíp gốc
+ *   node tools/brand/chip-fox/make.cjs           # (nhánh PR #187) tạo bộ hình Chip gốc
  *   node tools/brand/chipfox-brand/make.cjs      # logo, lockup, ứng dụng mẫu → docs/brand/chipfox-brand/*.svg
  *   node tools/brand/chipfox-brand/make.cjs --png  # thêm ảnh PNG (bảng nhận diện, cỡ nhỏ, ứng dụng); cần Playwright
  *
  * Chữ: Baloo 2 ExtraBold (SIL OFL 1.1), tách sẵn thành đường trong glyphs.json (glyphs.py).
- * Màu: lib.cjs `C`. Hình Chíp: lấy nguyên từ docs/brand/chip-fox/*.svg.
+ * Màu: lib.cjs `C`. Hình Chip: lấy nguyên từ docs/brand/chip-fox/*.svg.
  */
 const fs = require('fs');
 const path = require('path');
@@ -28,7 +28,7 @@ function wordmarkChipFox(dark, x0 = 0, base = SIZE * ASC) {
 }
 function wordmarkChip(dark, x0 = 0, base = SIZE * ASC) {
     const ink = dark ? C.white : C.night;
-    return word('Chíp', SIZE, x0, base, { ink });
+    return word('Chip', SIZE, x0, base, { ink });
 }
 
 const H = SIZE * (ASC + DESC);
@@ -37,7 +37,7 @@ for (const dark of [false, true]) {
     const a = wordmarkChipFox(dark);
     files[`wordmark-chipfox-${t}.svg`] = svgDoc(a.svg, a.w + 8, H, { title: 'ChipFox' });
     const b = wordmarkChip(dark);
-    files[`wordmark-chip-${t}.svg`] = svgDoc(b.svg, b.w + 8, H, { title: 'Chíp' });
+    files[`wordmark-chip-${t}.svg`] = svgDoc(b.svg, b.w + 8, H, { title: 'Chip' });
 }
 
 // Sticker wordmark (white + night outline, reads on any photo)
@@ -48,9 +48,9 @@ for (const dark of [false, true]) {
 }
 
 // ------------------------------------------------------------------ icon (face)
-files['bieu-tuong-mat.svg'] = svgDoc(faceBadge(), 200, 200, { title: 'Chíp' });
-files['bieu-tuong-mat-toi.svg'] = svgDoc(faceBadge({ ring: C.gold, bg: C.blue }), 200, 200, { title: 'Chíp' });
-files['bieu-tuong-nho.svg'] = svgDoc(tileTiny(), 100, 100, { title: 'Chíp' });
+files['bieu-tuong-mat.svg'] = svgDoc(faceBadge(), 200, 200, { title: 'Chip' });
+files['bieu-tuong-mat-toi.svg'] = svgDoc(faceBadge({ ring: C.gold, bg: C.blue }), 200, 200, { title: 'Chip' });
+files['bieu-tuong-nho.svg'] = svgDoc(tileTiny(), 100, 100, { title: 'Chip' });
 
 // ------------------------------------------------------------------ logo (icon + wordmark)
 /** Primary horizontal logo: face badge + ChipFox, height = icon height. */
@@ -113,9 +113,9 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         placePerson(240, ground - 300, 300, { kind: 'child', shirt: C.grass, hair: '#5B3A29' }),
         fox('chip-toan-than', 350, ground - fox.height('chip-toan-than', 150) + 8, 150),
         `<g transform="translate(560 ${ground - 330}) scale(1.1)">${ship({ stage: 'ready', pilot: false })}</g>`,
-        `<g font-family="Inter,sans-serif" font-size="15" fill="${C.night}" text-anchor="middle"><text x="160" y="${Hh - 14}">Người lớn 1,0</text><text x="290" y="${Hh - 14}">Trẻ em 0,72</text><text x="425" y="${Hh - 14}">Chíp ≈ 0,5</text><text x="670" y="${Hh - 14}">9KShip ≥ 1,1 (đứng trên chân đáp)</text></g>`,
+        `<g font-family="Inter,sans-serif" font-size="15" fill="${C.night}" text-anchor="middle"><text x="160" y="${Hh - 14}">Người lớn 1,0</text><text x="290" y="${Hh - 14}">Trẻ em 0,72</text><text x="425" y="${Hh - 14}">Chip ≈ 0,5</text><text x="670" y="${Hh - 14}">9KShip ≥ 1,1 (đứng trên chân đáp)</text></g>`,
     ].join('');
-    files['ti-le.svg'] = svgDoc(inner, W, Hh, { title: 'Tỉ lệ Chíp, người chơi, 9KShip' });
+    files['ti-le.svg'] = svgDoc(inner, W, Hh, { title: 'Tỉ lệ Chip, người chơi, 9KShip' });
 }
 
 // ------------------------------------------------------------------ applications
@@ -134,7 +134,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<path d="M560 630C600 470 1200 450 1200 630Z" fill="${C.grass}"/><path d="M560 630C600 470 1200 450 1200 630" fill="none" stroke="${C.night}" stroke-width="4"/>`,
         `<g transform="translate(900 150) scale(1.3)">${ship({ stage: 'ready', pilot: false })}</g>`,
         fox('chip-vay-tay', 600, 250, 300),
-        `<text x="70" y="150" font-family="'Baloo 2',Inter,sans-serif" font-weight="800" font-size="64" fill="#fff">Cùng Chíp</text>`,
+        `<text x="70" y="150" font-family="'Baloo 2',Inter,sans-serif" font-weight="800" font-size="64" fill="#fff">Cùng Chip</text>`,
         `<text x="70" y="222" font-family="'Baloo 2',Inter,sans-serif" font-weight="800" font-size="64" fill="${C.gold}">đóng 9KShip</text>`,
         `<text x="70" y="290" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="30" fill="#fff" opacity="0.9">Chơi game nhỏ, góp từng mảnh tàu,</text>`,
         `<text x="70" y="332" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="30" fill="#fff" opacity="0.9">rồi cùng bay tới Mặt Trăng.</text>`,
@@ -157,7 +157,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         cut(fox('chip-ngu', 0, 0, 200), 560, 40, 1.1),
         cut(faceBadge(), 60, 300, 1),
         `<g transform="translate(300 320)">${stickerize(word('ChipFox', 92, 0, 92, { colors: [C.night, C.night, C.night, C.night, C.orange, C.orange, C.orange] }).svg, { white: 14, night: 4 })}</g>`,
-        `<g transform="translate(330 430)">${stickerize(word('Chíp', 80, 0, 80, { ink: C.blue }).svg, { white: 14, night: 4 })}</g>`,
+        `<g transform="translate(330 430)">${stickerize(word('Chip', 80, 0, 80, { ink: C.blue }).svg, { white: 14, night: 4 })}</g>`,
         cut(`<g transform="scale(0.5)">${ship({ stage: 'ready', pilot: true })}</g>`, 730, 330, 1.1),
     ].join('');
     files['ung-dung-sticker.svg'] = svgDoc(inner, W, Hh, { title: 'Sticker ChipFox' });
@@ -188,7 +188,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<rect x="70" y="40" width="260" height="480" rx="42" fill="#CBD5E1" stroke="${C.night}" stroke-width="4"/>`,
         `<rect x="96" y="66" width="92" height="92" rx="24" fill="#94A3B8"/><circle cx="124" cy="96" r="18" fill="${C.night}"/><circle cx="160" cy="130" r="18" fill="${C.night}"/>`,
         `<g transform="translate(130 250) scale(0.7)">${faceBadge({ ring: C.gold, bg: C.blue })}</g>`,
-        `<text x="200" y="420" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="20" fill="${C.night}" text-anchor="middle">Chạm Chíp</text>`,
+        `<text x="200" y="420" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="20" fill="${C.night}" text-anchor="middle">Chạm Chip</text>`,
         // the tag itself, large
         `<circle cx="540" cy="250" r="170" fill="#fff" stroke="${C.night}" stroke-width="4"/>`,
         `<g transform="translate(450 110) scale(0.9)">${faceBadge({ ring: C.gold, bg: C.blue })}</g>`,
@@ -198,7 +198,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<text x="540" y="470" font-family="Inter,sans-serif" font-size="14" fill="${C.night}" text-anchor="middle">Thẻ NFC tròn Ø 30 mm · mặt sau in mã QR thay thế</text>`,
         `<text x="540" y="492" font-family="Inter,sans-serif" font-size="14" fill="${C.night}" text-anchor="middle">Thẻ chỉ chứa đường dẫn mời, không chứa dữ liệu cá nhân</text>`,
     ].join('');
-    files['ung-dung-the-nfc.svg'] = svgDoc(inner, W, Hh, { title: 'Thẻ NFC Chíp' });
+    files['ung-dung-the-nfc.svg'] = svgDoc(inner, W, Hh, { title: 'Thẻ NFC Chip' });
 }
 
 // 5. Event poster (A-series, 2:2.83)
@@ -211,7 +211,7 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<rect width="${W}" height="${Hh}" fill="url(#ps)"/>`, stars,
         `<circle cx="540" cy="270" r="30" fill="#E5E7EB"/>`,
         `<text x="300" y="66" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="800" font-size="20" fill="${C.gold}" text-anchor="middle" letter-spacing="3">CHẶNG 1 · TRÁI ĐẤT</text>`,
-        `<text x="300" y="140" font-family="'Baloo 2',Inter,sans-serif" font-weight="800" font-size="62" fill="#fff" text-anchor="middle">Cùng Chíp</text>`,
+        `<text x="300" y="140" font-family="'Baloo 2',Inter,sans-serif" font-weight="800" font-size="62" fill="#fff" text-anchor="middle">Cùng Chip</text>`,
         `<text x="300" y="204" font-family="'Baloo 2',Inter,sans-serif" font-weight="800" font-size="62" fill="${C.gold}" text-anchor="middle">đóng 9KShip</text>`,
         `<path d="M-20 848C40 600 560 600 620 848Z" fill="${C.grass}" stroke="${C.night}" stroke-width="4"/>`,
         `<g transform="translate(320 300) scale(1.25)">${ship({ stage: 'half' })}</g>`,
@@ -222,11 +222,11 @@ files['9kship-bay.svg'] = svgDoc(ship({ stage: 'flying', pilot: true }), 200, 32
         `<text x="300" y="766" font-family="'Be Vietnam Pro',Inter,sans-serif" font-weight="600" font-size="16" fill="${C.night}" text-anchor="middle">Ai làm đủ đều nhận huy hiệu</text>`,
         `<g transform="translate(${r1(300 - g.w / 2)} 790)">${g.svg}</g>`,
     ].join('');
-    files['ung-dung-poster.svg'] = svgDoc(inner, W, Hh, { title: 'Poster sự kiện Chíp' });
+    files['ung-dung-poster.svg'] = svgDoc(inner, W, Hh, { title: 'Poster sự kiện Chip' });
 }
 
-// 6. Favicon test (only for Chíp's own pages; the site favicon stays the 9K badge)
-files['favicon-chip-thu.svg'] = svgDoc(tileTiny(), 32, 32, { box: '0 0 100 100', title: 'Chíp' });
+// 6. Favicon test (only for Chip's own pages; the site favicon stays the 9K badge)
+files['favicon-chip-thu.svg'] = svgDoc(tileTiny(), 32, 32, { box: '0 0 100 100', title: 'Chip' });
 
 // ------------------------------------------------------------------ do / don't
 {
@@ -249,10 +249,10 @@ files['favicon-chip-thu.svg'] = svgDoc(tileTiny(), 32, 32, { box: '0 0 100 100',
 
 // ------------------------------------------------------------------ palette
 const PALETTE = [
-    { name: 'Cam Chíp', hex: C.orange, use: 'Lông, mảng lớn, nút phụ trên nền tối' },
+    { name: 'Cam Chip', hex: C.orange, use: 'Lông, mảng lớn, nút phụ trên nền tối' },
     { name: 'Cam chữ', hex: C.orangeInk, use: 'Chữ "Fox", chữ cam trên nền sáng' },
     { name: 'Kem', hex: C.cream, use: 'Mặt, bụng, chóp đuôi, nền thẻ' },
-    { name: 'Xanh Chíp', hex: C.blue, use: 'Khăn, nút chính (= Game9K)' },
+    { name: 'Xanh Chip', hex: C.blue, use: 'Khăn, nút chính (= Game9K)' },
     { name: 'Vàng sao', hex: C.gold, use: 'Ghim sao, ánh mắt, ngôi sao chạm' },
     { name: 'San hô', hex: C.coral, use: 'Má, miệng, lửa tàu; chỉ trang trí' },
     { name: 'Xanh đêm', hex: C.night, use: 'Viền, chữ, nền tối (= Game9K)' },

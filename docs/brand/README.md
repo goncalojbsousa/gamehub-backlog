@@ -42,4 +42,4 @@ Bảng so sánh: `drafts-02/board.webp`. Mã vẽ: `tools/brand/drafts-02/make.c
 
 ## Bộ nhận diện linh vật ChipFox (đề xuất 19/12/2026)
 
-Logo, chữ, lockup với Game9K, màu, giọng nói và ứng dụng mẫu của Chíp cáo: [`chipfox-brand/`](chipfox-brand/README.md) (xem nhanh `chipfox-brand/index.html`). Phụ thuộc bản vẽ Chíp ở `chip-fox/` (PR #187).
+Logo, chữ, lockup với Game9K, màu, giọng nói và ứng dụng mẫu của Chip cáo: [`chipfox-brand/`](chipfox-brand/README.md) (xem nhanh `chipfox-brand/index.html`). Phụ thuộc bản vẽ Chip ở `chip-fox/` (PR #187).
