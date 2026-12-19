@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản phác 3 · Cho ăn, vuốt ve, chào lại</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    body { background: #0f172a; min-height: 100dvh; }
+    .dim { position: fixed; inset: 0; background: linear-gradient(#cbd5e1, #94a3b8); opacity: .5; }
+    .wrap { position: relative; padding: 16px; display: grid; gap: 14px; min-height: 100dvh; align-content: end; }
+    .wrap.all { align-content: start; }
+    @media (min-width: 1024px) { .wrap { min-height: 0; align-content: start; max-width: 1320px; margin: 0 auto; padding: 32px 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 20px; } }
+    .panel { background: var(--card); border-radius: 22px; padding: 16px; box-shadow: 0 20px 50px rgba(15, 23, 42, .3); }
+    .panel h2 { display: flex; align-items: center; justify-content: space-between; }
+    .x { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #f1f5f9; font-size: 18px; }
+    .tabs { display: flex; gap: 6px; margin: 10px 0 12px; }
+    .tabs span { flex: 1; text-align: center; padding: 10px 4px; min-height: 44px; border-radius: 12px; border: 1px solid var(--line); font-weight: 600; font-size: 13.5px; }
+    .tabs span.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .scene { position: relative; height: 230px; border-radius: 18px; background: radial-gradient(circle at 50% 75%, #fde68a 0, #fff7ed 45%, #ffedd5 100%); display: grid; place-items: end center; overflow: hidden; }
+    .scene img { width: 190px; margin-bottom: -6px; }
+    .scene .say { position: absolute; top: 12px; left: 12px; right: 12px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 7px 11px; font-weight: 600; font-size: 14px; }
+    .food { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .food a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 14px; background: #f8f9fc; font-weight: 700; font-size: 13px; min-height: 76px; }
+    .food a b { font-size: 28px; line-height: 1; }
+    .food a.pick { outline: 3px solid var(--accent); background: #eff6ff; }
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+    .flying { position: absolute; left: 58%; top: 46%; font-size: 30px; }
+    .hearts { position: absolute; inset: 0; pointer-events: none; }
+    .hearts i { position: absolute; font-style: normal; font-size: 22px; color: #fb7185; }
+    .stroke { position: absolute; left: 30%; top: 44%; width: 40%; height: 26px; border-top: 4px dotted rgba(37, 99, 235, .7); border-radius: 50%; }
+    .meter { display: flex; gap: 4px; justify-content: center; margin-top: 10px; }
+    .meter i { width: 26px; height: 8px; border-radius: 99px; background: #fecdd3; }
+    .meter i.on { background: #fb7185; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    .row .btn { flex: 1; }
+    .tag { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .gift { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; margin-top: 12px; font-size: 13.5px; }
+    .gift b { font-size: 26px; }
+    @media (max-width: 1023px) { .p2, .p3 { display: none; } .wrap.all .p2, .wrap.all .p3 { display: block; } }
+</style>
+</head>
+<body>
+<div class="dim" aria-hidden="true"></div>
+<div class="wrap">
+<script>if (location.search.includes("all")) document.currentScript.parentElement.classList.add("all");</script>
+    <section class="panel p1" aria-label="Cho Chip ăn">
+        <div class="tag">A · Cho ăn (≈ 5 giây)</div>
+        <h2>Cho Chip ăn <span class="x" aria-label="Đóng">✕</span></h2>
+        <div class="tabs"><span class="on">🌰 Cho ăn</span><span>🤲 Vuốt ve</span><span>⛄ Tắm tuyết</span></div>
+        <div class="scene">
+            <div class="say">“Hạt dẻ nướng! Món mình thích nhất.”</div>
+            <span class="flying" aria-hidden="true">🌰</span>
+            <img src="chip/chip-vay-tay.svg" alt="Chip chờ ăn">
+        </div>
+        <div class="food">
+            <a class="pick"><b>🌰</b>Hạt dẻ</a>
+            <a><b>🫐</b>Việt quất</a>
+            <a><b>🍎</b>Táo</a>
+        </div>
+        <div class="hint">Chạm món ăn hoặc kéo vào miệng Chip. Đồ ăn không bao giờ hết, không mua.</div>
+    </section>
+
+    <section class="panel p2" aria-label="Vuốt ve Chip">
+        <div class="tag">B · Vuốt ve (≈ 6 giây)</div>
+        <h2>Vuốt ve Chip <span class="x" aria-label="Đóng">✕</span></h2>
+        <div class="tabs"><span>🌰 Cho ăn</span><span class="on">🤲 Vuốt ve</span><span>⛄ Tắm tuyết</span></div>
+        <div class="scene">
+            <div class="say">“Hihi, nhột quá!”</div>
+            <div class="stroke" aria-hidden="true"></div>
+            <div class="hearts" aria-hidden="true"><i style="left:22%;top:38%">♥</i><i style="left:70%;top:30%">♥</i><i style="left:64%;top:52%;font-size:16px">♥</i></div>
+            <img src="chip/chip-vui-mung.svg" alt="Chip vui">
+        </div>
+        <div class="meter" aria-label="Đã vuốt 3 trên 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="hint">Vuốt qua đầu Chip vài lần. Có nút “Vuốt” cho ai khó vuốt (hỗ trợ tiếp cận).</div>
+        <div class="row"><a class="btn">🤲 Vuốt</a><a class="btn main">Xong</a></div>
+    </section>
+
+    <section class="panel p3" aria-label="Chào lại và nhắc nghỉ">
+        <div class="tag">C · Quay lại sau 5 ngày</div>
+        <div class="scene" style="background:radial-gradient(circle at 50% 80%, #c7d2fe 0, #e0e7ff 50%, #eef2ff 100%)">
+            <div class="say">“A, bạn đây rồi! Mình vừa ngủ một giấc thật đã. Đi chơi tiếp nhé?”</div>
+            <img src="chip/chip-vay-tay.svg" alt="Chip vẫy tay chào">
+        </div>
+        <div class="gift"><b>🧣</b><div>Trong lúc bạn đi vắng, Chip đan xong <strong>khăn mới</strong>. Không mất gì cả.</div></div>
+        <div class="tag" style="margin-top:16px">D · Người dưới 18 hết giờ hôm nay</div>
+        <div class="gift" style="background:#eef2ff;border-color:#c7d2fe"><img src="chip/chip-ngu.svg" alt="" style="width:56px"><div>“Hôm nay mình chơi đủ rồi. Chip đi ngủ đây, mai gặp nhé!” <br><span class="muted" style="font-size:12px">Thao tác chăm Chip cũng nghỉ theo giờ chơi.</span></div></div>
+    </section>
+</div>
+</body>
+</html>

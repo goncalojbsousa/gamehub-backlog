@@ -9,10 +9,17 @@
  * 9KShip waits on its pad, so the card says "build Earth with Chip"; from stage 2 on it shows
  * Chip in 9KShip with the stage's planet as a small badge. Two small SVGs from /public
  * (≈ 5–8 kB each), loaded only with this card.
+ *
+ * Nuôi Chip (docs/nghiep-vu/45-nuoi-chip.md, quyết định 6): the Chip corner is part of this
+ * same card, not a second block: Chip's picture for its mood, one short line, and a link to
+ * /chip/home. "✕" hides that part on this device and the card is the journey card again.
+ * Chip here never craves food and never asks to play more.
  */
 
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
+import { useChipCare } from '@/src/lib/chip/use-chip-care';
+import { POSE_FOR_MOOD, poseSrc } from '@/src/lib/chip/care';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { pickMoment, stageId, type JourneyPayload } from './model';
 import { StageDisc } from './stage-disc';
@@ -26,6 +33,10 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
     const id = fresh ? stageId(fresh.stage) : current ? stageId(current) : 'sun';
     // Still on Earth: the ship is being built, nobody has flown yet.
     const onEarth = !fresh && current === 1;
+    const care = useChipCare({ onChipHome: false, highlight: Boolean(fresh) });
+    const showChip = care.ready && !care.meta.hidden;
+    // On the home card Chip is never "craving": that label lives on /chip/home only.
+    const mood = care.mood === 'craving' ? 'happy' : care.mood;
     const line = fresh
         ? t('j3.home.fresh', { stage: t(stageKey(id)) })
         : current === null
@@ -35,8 +46,10 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
             : t('j3.home.line', { n: current, total: STAGE_COUNT, stage: t(stageKey(id)) });
 
     return (
-        // Two links side by side (never one inside the other): the journey, and Chip's Garage (docs/nghiep-vu/44 §7).
-        <div className="mb-6 flex h-[72px] items-center gap-2 overflow-hidden rounded-xl border border-border_detail bg-color_sec pr-2 shadow sm:mb-8 sm:h-20 sm:gap-3 sm:pr-3">
+        // One card: the journey row (journey link and Chip's Garage side by side, never one inside the
+        // other, docs/nghiep-vu/44 §7), then the Chip corner (doc 45): below on phones, on the right from lg.
+        <div className="mb-6 flex flex-col overflow-hidden rounded-xl border border-border_detail bg-color_sec shadow sm:mb-8 lg:flex-row">
+        <div className="flex h-[72px] min-w-0 flex-1 items-center gap-2 pr-2 sm:h-20 sm:gap-3 sm:pr-3">
             <Link
                 href="/journey"
                 data-testid="journey-card"
@@ -99,6 +112,31 @@ export function JourneyHomeCard({ data }: { data: JourneyPayload }) {
                 <img src="/brand/chip-items/hat-builder-icon.svg" alt="" width={24} height={24} decoding="async" className="h-6 w-6" />
                 <span className="hidden sm:inline">{t('garage.homeCard')}</span>
             </Link>
+        </div>
+            {showChip ? (
+                <div data-testid="chip-corner" className="flex items-center border-t border-border_detail lg:w-80 lg:shrink-0 lg:border-l lg:border-t-0">
+                    <Link
+                        href="/chip/home"
+                        className="flex min-h-14 min-w-0 flex-1 items-center gap-3 px-3 py-1 transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-color_accent sm:px-4"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- a 44 px SVG */}
+                        <img src={poseSrc(POSE_FOR_MOOD[mood])} alt="" width={44} height={44} decoding="async" className="h-11 w-11 shrink-0" />
+                        <span className="flex min-w-0 flex-col">
+                            <span className="truncate text-sm font-semibold text-color_text">{t(`chip.card.say.${mood}`)}</span>
+                            <span className="truncate text-xs text-color_accent">{t('chip.card.home')} ›</span>
+                        </span>
+                    </Link>
+                    <button
+                        type="button"
+                        onClick={() => void care.setHidden(true)}
+                        aria-label={t('chip.card.hide')}
+                        title={t('chip.card.hide')}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center text-color_text_sec hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                    >
+                        <span aria-hidden>✕</span>
+                    </button>
+                </div>
+            ) : null}
         </div>
     );
 }

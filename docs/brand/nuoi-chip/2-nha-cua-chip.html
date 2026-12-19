@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản phác 2 · Nhà của Chip</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .layout { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+    @media (min-width: 1024px) { .layout { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; gap: 20px; } }
+    @media (min-width: 1280px) { .layout { grid-template-columns: minmax(0, 1fr) 24rem; } }
+    .col-main, .col-side { display: contents; min-width: 0; }
+    @media (min-width: 1024px) { .col-main, .col-side { display: flex; flex-direction: column; gap: 16px; } }
+    .stage-wrap { order: 1; } .acts { order: 2; } .grow { order: 3; } .family { order: 4; } .diary { order: 5; } .garage { order: 6; }
+    @media (min-width: 1024px) { .stage-wrap, .acts, .grow, .family, .diary, .garage { order: 0; } }
+
+    .top { display: grid; gap: 14px; }
+    @media (min-width: 1280px) { .top { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } }
+
+    /* Sân khấu: vườn nhà Chip */
+    .stage { position: relative; border-radius: 20px; overflow: hidden; height: 300px; background: linear-gradient(#bfdbfe 0%, #e0f2fe 55%, #bbf7d0 56%, #86efac 100%); border: 1px solid var(--line); }
+    @media (min-width: 1024px) { .stage { height: 420px; } }
+    .stage .sun { position: absolute; top: 22px; right: 28px; width: 46px; height: 46px; border-radius: 50%; background: #fde68a; box-shadow: 0 0 0 10px rgba(253, 230, 138, .35); }
+    .stage .house { position: absolute; left: 6%; bottom: 40%; width: 110px; height: 80px; background: #fed7aa; border: 3px solid var(--ink); border-radius: 8px; }
+    .stage .house::before { content: ""; position: absolute; left: -12px; right: -12px; top: -46px; height: 50px; background: #9a3412; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+    .stage .house::after { content: ""; position: absolute; left: 40px; bottom: 0; width: 28px; height: 42px; background: #7c2d12; border-radius: 14px 14px 0 0; }
+    @media (max-width: 639px) { .stage .house { display: none; } }
+    .stage .ship { position: absolute; right: 6%; bottom: 26%; width: 150px; opacity: .95; }
+    @media (min-width: 1024px) { .stage .ship { width: 210px; } }
+    .stage .chip { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); width: 170px; }
+    @media (min-width: 1024px) { .stage .chip { width: 240px; } }
+    .stage .bubble { position: absolute; left: 14px; top: 14px; max-width: 62%; background: #fff; border: 2px solid var(--ink); border-radius: 16px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+    .stage .mood { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; flex-wrap: wrap; max-width: 46%; }
+    .stage .mood span { background: rgba(255,255,255,.9); }
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .head h1 { font-size: 22px; }
+
+    .acts { padding: 14px; }
+    .actgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    @media (min-width: 640px) { .actgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (min-width: 1280px) { .actgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .act { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 76px; border-radius: 14px; border: 1px solid var(--line); background: #f8f9fc; font-weight: 700; font-size: 13px; text-align: center; }
+    .act b { font-size: 24px; line-height: 1; }
+    .act small { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+    .act.done { opacity: .55; }
+    .play { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .play .btn.main { flex: 1 1 auto; }
+
+    .grow, .family, .diary, .garage { padding: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; margin: 12px 0 8px; }
+    .steps i { height: 10px; border-radius: 99px; background: #e5e7eb; }
+    .steps i.on { background: var(--green); }
+    .steps i.now { background: linear-gradient(90deg, var(--green) 38%, #e5e7eb 38%); }
+    .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .skills span { font-size: 12.5px; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line); }
+    .skills span.lock { color: var(--muted); }
+    .fam { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .avs { display: flex; }
+    .avs i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; color: #fff; }
+    .avs i:first-child { margin-left: 0; }
+    .seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 10px; }
+    .seg span { flex: 1; text-align: center; padding: 10px 6px; font-size: 13px; font-weight: 600; min-height: 44px; }
+    .seg span.on { background: var(--ink); color: #fff; }
+    .diary ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+    .diary li { display: flex; gap: 8px; }
+    .diary li time { color: var(--muted); font-size: 12.5px; min-width: 52px; }
+    .garage .items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .garage .items div { aspect-ratio: 1; border-radius: 12px; background: #f1f5f9; display: grid; place-items: center; font-size: 26px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header class="nav">
+    <div class="logo"><b>9K</b>Game9K</div>
+    <div class="search">Tìm game…</div>
+    <div class="xp">Cấp 3 · Người Tập Sự</div>
+</header>
+<main class="page">
+    <div class="layout">
+        <div class="col-main">
+            <div class="top stage-wrap">
+                <div>
+                    <div class="head" style="margin-bottom:10px"><h1>Nhà của Chip</h1><span class="muted" style="font-size:13px">Chip của Minh · Chip bé</span></div>
+                    <div class="stage" role="img" aria-label="Vườn nhà Chip, tàu 9KShip đang đóng dở">
+                        <div class="sun"></div>
+                        <div class="house"></div>
+                        <img class="ship" src="chip/tau-9kship.svg" alt="">
+                        <img class="chip" src="chip/chip-vui-mung.svg" alt="Chip vui mừng">
+                        <div class="bubble">“Hôm qua bạn phá kỷ lục Rắn săn mồi. Mình nhảy cẫng lên luôn!”</div>
+                        <div class="mood"><span class="chip-tag">😊 Vui</span><span class="chip-tag">🔍 Tò mò</span></div>
+                    </div>
+                </div>
+                <section class="card acts">
+                    <h2>Chăm Chip một chút</h2>
+                    <div class="muted" style="font-size:13px">Mỗi việc vài giây. Không làm cũng không sao.</div>
+                    <div class="actgrid">
+                        <a class="act"><b>🌰</b>Cho ăn<small>hạt dẻ</small></a>
+                        <a class="act"><b>🤲</b>Vuốt ve</a>
+                        <a class="act"><b>⛄</b>Tắm tuyết</a>
+                        <a class="act"><b>🧶</b>Chơi đùa</a>
+                        <a class="act done"><b>🌙</b>Đi ngủ<small>sau 21:00</small></a>
+                        <a class="act"><b>📸</b>Chụp ảnh</a>
+                    </div>
+                    <div class="play">
+                        <a class="btn main">▶ Chơi game cùng Chip</a>
+                        <span class="muted" style="font-size:12.5px">Mỗi lượt chơi giúp Chip đóng tàu.</span>
+                    </div>
+                </section>
+            </div>
+            <section class="card grow">
+                <div class="head"><h2>Chip lớn lên</h2><span class="chip-tag">Chip bé → Chip nhỏ ở chặng 3</span></div>
+                <div class="steps" aria-label="Chặng 1 trên 10"><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="muted" style="font-size:13px">Chặng 1 · Trái Đất · đóng tàu 38% (khung ✓, cửa sổ ✓, vòng quỹ đạo, ăng-ten)</div>
+                <div class="skills">
+                    <span>✓ Vẫy tay chào</span><span>✓ Đoán thời tiết</span><span class="lock">🔒 Lái tàu (chặng 2)</span><span class="lock">🔒 Nhảy trọng lực thấp (Mặt Trăng)</span><span class="lock">🔒 Ngắm vành đai (Sao Thổ)</span>
+                </div>
+            </section>
+        </div>
+        <aside class="col-side">
+            <section class="card family">
+                <h2>Vườn chung của nhà mình</h2>
+                <div class="fam">
+                    <div class="avs"><i style="background:#2563eb">B</i><i style="background:#16a34a">M</i><i style="background:#f97316">Mi</i></div>
+                    <div style="font-size:13.5px">Mỗi người một Chip, cả nhà chung vườn và tàu. Hôm nay: Chip của Bố được ăn, Chip của Minh chơi đùa.</div>
+                </div>
+                <div class="seg" role="radiogroup" aria-label="Xem">
+                    <span class="on">Cả vườn</span><span>Chip của tôi</span>
+                </div>
+            </section>
+            <section class="card diary">
+                <h2>Sổ tay của Chip</h2>
+                <ul>
+                    <li><time>Hôm nay</time>Bố cho mình ăn hạt dẻ. Ngon ghê!</li>
+                    <li><time>Hôm qua</time>Minh phá kỷ lục Rắn săn mồi.</li>
+                    <li><time>16/12</time>Mình ngủ một giấc dài, giờ khoẻ re.</li>
+                    <li><time>15/12</time>Lắp xong cửa sổ tàu 9KShip.</li>
+                </ul>
+            </section>
+            <section class="card garage">
+                <div class="head"><h2>Đồ của Chip</h2><a class="muted" style="font-size:13px">Garage ›</a></div>
+                <div class="items"><div>🧣</div><div>🎿</div><div>🚜</div><div style="color:#94a3b8">🔒</div></div>
+                <div class="muted" style="font-size:12.5px;margin-top:8px">Nhận bằng chặng và huy hiệu. Không bán, không ngẫu nhiên.</div>
+            </section>
+        </aside>
+    </div>
+    <p class="note">Bản phác 2 · Trang “Nhà của Chip” (/chip/home). Không có thanh “đói/buồn” tụt về 0: tâm trạng chỉ là nhãn vui, tò mò, buồn ngủ, no bụng. Việc đã làm hôm nay mờ đi, không có điểm phạt. Sổ tay chỉ ghi chuyện vui, không ghi “bạn đã bỏ Chip 3 ngày”.</p>
+</main>
+</body>
+</html>

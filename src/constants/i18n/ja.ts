@@ -5762,6 +5762,26 @@ const ja: Catalogue = {
         "空をひらく",
     "owngame.g9k-co-vua-thang-dau.title":
         "チェス・ラダー",
+    "seo.chipHome.title":
+        "Chipのおうち",
+    "seo.chipHome.description":
+        "Game9K のキツネの航海士Chipに会いに行こう。ごはんをあげたり、なでたり、ゲームで遊ぶほど育つ姿を見守れます。無料で、何も売っていません。",
+    "chip.card.home":
+        "Chipのおうち",
+    "chip.card.hide":
+        "ホームのChipを隠す",
+    "chip.card.say.happy":
+        "今日は何で遊ぼうか？",
+    "chip.card.say.excited":
+        "自己ベスト更新！うれしいな！",
+    "chip.card.say.curious":
+        "新しいゲーム？気になる！",
+    "chip.card.say.full":
+        "おなかいっぱい、ありがとう！",
+    "chip.card.say.sleepy":
+        "ちょっとねむいな。ひと休みしよう？",
+    "chip.card.say.asleep":
+        "Chipはねています。また明日ね！",
     "garage.homeCard":
         "ガレージ",
     "garage.homeCardLabel":
