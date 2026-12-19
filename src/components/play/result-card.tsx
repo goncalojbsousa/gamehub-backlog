@@ -299,7 +299,7 @@ export function ResultCard(props: ResultCardProps) {
                             type="button"
                             onClick={props.onMoment}
                             data-testid="moment-button"
-                            className="rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                            className="min-h-11 rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                         >
                             <span aria-hidden>📸 </span>
                             {t('moment.button')}
