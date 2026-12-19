@@ -5974,6 +5974,34 @@ const ru: Catalogue = {
         "Chip чистит снег и советует игры",
     "search.finderLine":
         "Помощник подобрал для тебя несколько игр ниже.",
+    "navi.label":
+        "Следующий шаг от Chip",
+    "navi.record":
+        "{n} очков до рекорда",
+    "navi.recordTime":
+        "На {n} с быстрее — и рекорд",
+    "navi.daily":
+        "Задание дня · {game}",
+    "navi.dailyMinutes":
+        "Задание дня · {n} мин",
+    "navi.dailyCta":
+        "Играть задание",
+    "navi.rest":
+        "Дай глазам отдохнуть 5 минут",
+    "navi.limit":
+        "На сегодня почти хватит. Дай глазам отдохнуть 5 минут",
+    "navi.limitHit":
+        "На сегодня хватит. До завтра",
+    "navi.restCta":
+        "Сделать перерыв",
+    "navi.suggest":
+        "Попробуй {game}",
+    "navi.suggestCta":
+        "Играть в {game}",
+    "navi.voiceOn":
+        "Включить голос Chip",
+    "navi.voiceOff":
+        "Выключить голос Chip",
 };
 
 export default ru;

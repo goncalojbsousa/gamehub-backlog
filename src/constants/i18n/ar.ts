@@ -5974,6 +5974,34 @@ const ar: Catalogue = {
         "Chip يزيل الثلج ويقترح ألعابًا",
     "search.finderLine":
         "اختار المساعد لك بعض الألعاب في الأسفل.",
+    "navi.label":
+        "الخطوة التالية من Chip",
+    "navi.record":
+        "{n} نقطة لكسر رقمك القياسي",
+    "navi.recordTime":
+        "أسرع بـ {n} ثانية لكسر رقمك القياسي",
+    "navi.daily":
+        "تحدي اليوم · {game}",
+    "navi.dailyMinutes":
+        "تحدي اليوم · {n} دقائق",
+    "navi.dailyCta":
+        "العب التحدي",
+    "navi.rest":
+        "أرح عينيك 5 دقائق",
+    "navi.limit":
+        "اقترب وقت اللعب اليوم من نهايته. أرح عينيك 5 دقائق",
+    "navi.limitHit":
+        "يكفي لعب اليوم. نراك غدًا",
+    "navi.restCta":
+        "خذ استراحة",
+    "navi.suggest":
+        "جرّب {game}",
+    "navi.suggestCta":
+        "العب {game}",
+    "navi.voiceOn":
+        "شغّل صوت Chip",
+    "navi.voiceOff":
+        "أوقف صوت Chip",
 };
 
 export default ar;

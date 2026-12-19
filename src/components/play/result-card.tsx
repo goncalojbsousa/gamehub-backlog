@@ -8,15 +8,38 @@
  * numbers win on the profile. Only compares the player with themselves.
  *
  * Spec: docs/nghiep-vu/02-nghiep-vu-giai-doan-1.md A4, A8.
+ *
+ * Chip hoa tiêu (docs/nghiep-vu/49-chip-hoa-tieu.md, 19/12/2026): the card is
+ * light by default, anchored at the bottom without dimming the game, and
+ * becomes the big centred card only for a new record (QA report 2026-12,
+ * proposal 2). Chip offers one next step, loaded with the card, never during
+ * a round.
  */
 
-import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { playHref, resultLine, shownBest, topPercent } from '@/src/components/play/play-extras';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { isBigResult, resultLine, shownBest, topPercent } from '@/src/components/play/play-extras';
 import { useLanguage } from '@/src/context/languageContext';
+import { earlyStep, type NextStepGame, type TimeFacts } from '@/src/lib/chip/next-step';
 import { PinButton } from '@/src/components/play/pin-button';
 import { GroupContribution } from '@/src/components/group/group-contribution';
+
+// Chip hoa tiêu: its own chunk, fetched when a round ends, never with the game.
+const ChipNavigator = dynamic(() => import('@/src/components/play/chip-navigator').then((m) => m.ChipNavigator), {
+    ssr: false,
+    loading: () => <div className="mt-4 min-h-[4.5rem] rounded-xl bg-color_sec" aria-hidden />,
+});
+const NAVI_LINE_ID = 'chip-navigator-line';
+
+/** What Chip hoa tiêu needs from the play screen (read when the round ends). */
+export interface NavigatorInput {
+    time: TimeFacts;
+    /** Games to suggest, best first; the page already keeps them on the shelf and age-fit for this game. */
+    candidates: readonly NextStepGame[];
+    /** Oldest game age the player may be offered (maxAgeFor). */
+    maxAge: number;
+    isGone: (id: string) => boolean;
+}
 
 export interface RoundResult {
     score: number | null;
@@ -51,8 +74,8 @@ interface ResultCardProps {
     reviewPrompt?: { signedIn: boolean; onWrite: () => void; onLater: () => void } | null;
     /** B1: signed-in players can pin this game's record from here. */
     pinSlug?: string;
-    /** A game of the same kind to go on with: offered, never started by itself. */
-    next?: { id: string; title: string; image: string } | null;
+    /** Chip hoa tiêu: one next step (a game to go on with is offered there, never started by itself). */
+    navigator?: NavigatorInput | null;
     /** Timed games: fewer is better (S10). */
     lowerIsBetter?: boolean;
     /** S12: asks the day's board for "top X% today". */
@@ -104,23 +127,36 @@ export function ResultCard(props: ResultCardProps) {
 
     const line = resultLine(result, props.lowerIsBetter);
     const rank = useTodayRank(props.gameSlug, result.score);
+    const big = isBigResult(result, props.lowerIsBetter);
+    // Rules 1-2 of Chip hoa tiêu, fixed when the card opens (the line never changes under the thumb).
+    const nav = props.navigator ?? null;
+    const [early] = useState(() => (nav ? earlyStep({ round: result, lowerIsBetter: props.lowerIsBetter, time: nav.time }) : null));
+    // Chip says "N points to the record" itself; the card does not say it twice.
+    const shownLine = early?.kind === 'record' && line?.kind === 'toBest' ? null : line;
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 backdrop-blur-sm sm:items-center"
-            onClick={props.onClose}
+            data-testid="result-card"
+            data-size={big ? 'big' : 'light'}
+            className={
+                big
+                    ? 'fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 backdrop-blur-sm sm:items-center'
+                    : // Light: the game stays visible and nothing dims it; only the card takes taps.
+                      'pointer-events-none fixed inset-x-0 bottom-0 z-50 flex max-h-[100dvh] justify-center p-3 sm:p-4'
+            }
+            onClick={big ? props.onClose : undefined}
         >
             <div
                 role="dialog"
-                aria-modal="true"
+                aria-modal={big ? 'true' : 'false'}
                 aria-labelledby="result-card-title"
                 onClick={(event) => event.stopPropagation()}
-                className="w-full max-w-md rounded-2xl border border-border_detail bg-color_main p-6 shadow-2xl"
+                className={`pointer-events-auto w-full max-w-md overflow-y-auto rounded-2xl border border-border_detail bg-color_main shadow-2xl ${big ? 'max-h-[calc(100dvh-2rem)] p-6' : 'max-h-[calc(100dvh-1.5rem)] p-4'}`}
             >
                 <div className="flex items-start justify-between gap-4">
                     <div>
                         <p className="text-sm text-color_text_sec">{props.gameTitle}</p>
-                        <h2 id="result-card-title" className="text-xl font-bold text-color_text">
+                        <h2 id="result-card-title" className={`${big ? 'text-xl' : 'text-lg'} font-bold text-color_text`}>
                             {result.personalBest && result.previousBest !== null ? t('result.newBest') : t('result.title')}
                         </h2>
                     </div>
@@ -128,41 +164,41 @@ export function ResultCard(props: ResultCardProps) {
                         type="button"
                         onClick={props.onClose}
                         aria-label={t('result.close')}
-                        className="rounded-lg px-2 py-1 text-color_text_sec hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-color_text_sec hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                     >
                         ✕
                     </button>
                 </div>
 
                 {result.score !== null ? (
-                    <div className="mt-5 grid grid-cols-2 gap-3">
-                        <div className="rounded-xl bg-color_sec p-4">
-                            <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('result.score')}</p>
+                    <div className={`grid grid-cols-2 ${big ? 'mt-5 gap-3' : 'mt-3 gap-2'}`}>
+                        <div className={`rounded-xl bg-color_sec ${big ? 'p-4' : 'px-3 py-2'}`}>
+                            <p className="text-sm text-color_text_sec">{t('result.score')}</p>
                             <p
-                                className={`mt-1 text-3xl font-bold text-color_text ${
+                                className={`mt-1 ${big ? 'text-3xl' : 'text-2xl'} font-bold text-color_text ${
                                     result.personalBest ? 'motion-safe:animate-[pulse_1.2s_ease-in-out_2]' : ''
                                 }`}
                             >
                                 {fmt(result.score)}
                             </p>
                         </div>
-                        <div className="rounded-xl bg-color_sec p-4">
-                            <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('result.best')}</p>
-                            <p className="mt-1 text-3xl font-bold text-color_text">
+                        <div className={`rounded-xl bg-color_sec ${big ? 'p-4' : 'px-3 py-2'}`}>
+                            <p className="text-sm text-color_text_sec">{t('result.best')}</p>
+                            <p className={`mt-1 ${big ? 'text-3xl' : 'text-2xl'} font-bold text-color_text`}>
                                 {shownBest(result.best, props.lowerIsBetter) !== null ? fmt(result.best as number) : '—'}
                             </p>
                         </div>
-                        {line ? (
+                        {shownLine ? (
                             <p
                                 data-testid="result-line"
-                                className={`col-span-2 text-sm font-medium ${line.kind === 'firstBest' || line.kind === 'overBest' ? 'text-color_success' : 'text-color_text'}`}
+                                className={`col-span-2 text-sm font-medium ${shownLine.kind === 'firstBest' || shownLine.kind === 'overBest' ? 'text-color_success' : 'text-color_text'}`}
                             >
-                                {line.kind === 'overBest'
-                                    ? t('result.overBest', { delta: fmt(line.delta) })
-                                    : line.kind === 'firstBest'
+                                {shownLine.kind === 'overBest'
+                                    ? t('result.overBest', { delta: fmt(shownLine.delta) })
+                                    : shownLine.kind === 'firstBest'
                                       ? t('result.firstBest')
-                                      : line.kind === 'toBest'
-                                        ? t(props.lowerIsBetter ? 's12.result.toBestTime' : 's12.result.toBest', { n: fmt(line.gap) })
+                                      : shownLine.kind === 'toBest'
+                                        ? t(props.lowerIsBetter ? 's12.result.toBestTime' : 's12.result.toBest', { n: fmt(shownLine.gap) })
                                         : t('s12.result.zero')}
                             </p>
                         ) : null}
@@ -188,7 +224,7 @@ export function ResultCard(props: ResultCardProps) {
                         ) : null}
                     </div>
                 ) : (
-                    <p className="mt-5 rounded-xl bg-color_sec p-4 text-sm text-color_text_sec">{t('result.noScore')}</p>
+                    <p className={`${big ? 'mt-5 p-4' : 'mt-3 px-3 py-2'} rounded-xl bg-color_sec text-sm text-color_text_sec`}>{t('result.noScore')}</p>
                 )}
 
                 {props.challengeLine ? (
@@ -218,35 +254,34 @@ export function ResultCard(props: ResultCardProps) {
                 {/* N6: XP this round gave to the group nearest its goal (signed in only; hides itself with no group). */}
                 {props.pinSlug ? <GroupContribution /> : null}
 
-                <div className="mt-6 flex flex-col gap-2">
+                {nav ? (
+                    <ChipNavigator
+                        early={early}
+                        gameSlug={props.gameSlug ?? ''}
+                        candidates={nav.candidates}
+                        maxAge={nav.maxAge}
+                        isGone={nav.isGone}
+                        lineId={NAVI_LINE_ID}
+                    />
+                ) : null}
+
+                <div className={`${big ? 'mt-6' : 'mt-4'} flex flex-col gap-2`}>
                     <button
                         ref={playAgainRef}
                         type="button"
+                        data-testid="result-play-again"
+                        aria-describedby={early?.kind === 'record' ? NAVI_LINE_ID : undefined}
                         onClick={props.onPlayAgain}
                         className="w-full rounded-xl bg-color_accent px-4 py-3 text-lg font-bold text-white dark:text-background transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                     >
                         {t('result.playAgain')}
                     </button>
-                    {props.next ? (
-                        <Link
-                            href={playHref(props.next.id, props.next.title)}
-                            className="flex items-center gap-3 rounded-xl border border-border_detail p-2 pr-4 text-left text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
-                        >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={cardImageUrl(props.next.image, 120)} alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 rounded-lg object-cover" />
-                            <span className="min-w-0 flex-1">
-                                <span className="block text-xs text-color_text_sec">{t('result.next')}</span>
-                                <span className="block truncate font-semibold">{props.next.title}</span>
-                            </span>
-                            <span aria-hidden className="text-color_text_sec">→</span>
-                        </Link>
-                    ) : null}
                     <div className={`grid gap-2 ${props.canChallenge ? 'grid-cols-2' : 'grid-cols-1'}`}>
                         {props.canChallenge ? (
                             <button
                                 type="button"
                                 onClick={props.onChallenge}
-                                className="rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                                className="min-h-11 rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                             >
                                 {props.challengeLabel ?? t('result.challenge')}
                             </button>
@@ -254,7 +289,7 @@ export function ResultCard(props: ResultCardProps) {
                         <button
                             type="button"
                             onClick={props.onShare}
-                            className="rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
+                            className="min-h-11 rounded-xl border border-border_detail px-4 py-2 font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text"
                         >
                             {t('result.share')}
                         </button>
