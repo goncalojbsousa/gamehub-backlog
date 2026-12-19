@@ -12,7 +12,7 @@ import { roadOf, stampDate, type JourneyPayload, type StampOut } from './model';
 import { StageDisc } from './stage-disc';
 import { ImageCredit } from '@/src/components/journey/solar/image-credit';
 import { stageKey } from './journey-panel';
-import { LightShort } from '@/src/components/three-body/signal-line';
+import { LightShort } from '@/src/components/orbit-lab/signal-line';
 
 export function Passport({ data, onShare, headingId = 'jr-passport' }: { data: JourneyPayload; onShare?: (stamp: StampOut) => void; headingId?: string }) {
     const { t, locale } = useLanguage();

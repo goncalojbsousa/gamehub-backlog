@@ -16,6 +16,7 @@ import { getJson, groupHref, storyHref } from '@/src/components/story/use-story'
 import { useStopName } from '@/src/components/universe/stage-name';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { StoryNotice, wrap } from '../story-shared';
+import { playPath } from '@/src/data/own-games';
 
 export function ChapterView({ groupId, chapter }: { groupId: string; chapter: string }) {
     const { t, locale } = useLanguage();
@@ -84,7 +85,7 @@ export function ChapterView({ groupId, chapter }: { groupId: string; chapter: st
                             {data.closing}
                         </p>
                         <Link
-                            href={data.todayGame ? `/play/${data.todayGame.id}` : '/daily'}
+                            href={data.todayGame ? `${playPath(data.todayGame.id)}` : '/daily'}
                             className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-5 text-base font-semibold text-white hover:bg-blue-700"
                         >
                             <span aria-hidden="true">▶</span>

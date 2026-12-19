@@ -39,7 +39,7 @@ const BUDGETS = {
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
     '/events/sky/[id]/page': 180,
     // "Mùa Giáng Sinh": SVG lamps and text, the share sheet only on "Chia sẻ".
-    '/events/mua-giang-sinh/page': 175,
+    '/events/christmas-season/page': 175,
     '/daily/page': 175,
     // Điện thoại của Chíp (18/12/2026): chat page, script in vi/en, the other ten languages load when chosen.
     '/chip/page': 175,

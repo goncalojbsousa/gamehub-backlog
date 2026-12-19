@@ -5,6 +5,7 @@
  */
 
 import type { TranslationKey } from '@/src/constants/translations';
+import IMAGE_NAMES from './image-names.json';
 
 export type PlanetCategory = 'seasons' | 'elements' | 'planets' | 'holidays' | 'zodiac';
 
@@ -76,7 +77,15 @@ export function groupPlanetTheme(groupId: string): PlanetTheme {
 
 /** HD picture of a planet, rendered from the 3D scene by tools/planets/shoot.cjs. */
 export function planetImage(themeId: string, size: 600 | 1200 = 600): string {
-    return `/planets/${themeId}-${size}.webp`;
+    return `/planets/${planetImageName(themeId)}-${size}.webp`;
+}
+
+/**
+ * The English file name of a theme's picture (doc 46: every address is English). Theme ids such
+ * as 'kim' or 'tet' stay: groups and the 3D scene store them; only the file in public/ is renamed.
+ */
+export function planetImageName(themeId: string): string {
+    return (IMAGE_NAMES as Record<string, string>)[themeId] ?? themeId;
 }
 
 /**

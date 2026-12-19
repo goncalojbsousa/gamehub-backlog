@@ -3,7 +3,7 @@
  * send no language) and the card picture. Never a real name: the player's own username or "Bạn của bạn".
  */
 
-import type { Outcome, PresetId } from './three-body';
+import type { Outcome, PresetId } from './orbit-sim';
 
 export const ORBIT_MOTTO = 'Phòng thí nghiệm quỹ đạo: Newton, Poincaré và bạn';
 

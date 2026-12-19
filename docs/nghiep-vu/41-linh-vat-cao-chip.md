@@ -260,5 +260,5 @@ PR này **không có SQL**.
 
 - Mã vẽ: `tools/brand/chip-fox/make.cjs`. Bảng duyệt: `tools/brand/chip-fox/board.cjs`. Chạy `node tools/brand/chip-fox/make.cjs --board` (cần Playwright, không gọi mạng).
 - Ảnh phác: `docs/brand/chip-fox/*.svg`, `docs/brand/chip-fox/gia-pha/*.svg`. Bảng duyệt: `board-sang.png`, `board-toi.png`, `board-nho.png`, `gia-pha/board.png`, `gia-pha/so-do.png`.
-- Hình cho thẻ thử: `public/brand/chip-fox/the-tram-1.svg` (chặng 1, khoảng 7 kB) và `the-dang-bay.svg` (từ chặng 2, khoảng 5 kB). Chỉ tải cùng thẻ Hành trình.
+- Hình cho thẻ thử: `public/brand/chip-fox/card-stage-1.svg` (chặng 1, khoảng 7 kB) và `card-flying.svg` (từ chặng 2, khoảng 5 kB). Chỉ tải cùng thẻ Hành trình.
 - Ảnh chụp thẻ trên trang: `docs/brand/chip-fox/the-trang-chu-*.png`.

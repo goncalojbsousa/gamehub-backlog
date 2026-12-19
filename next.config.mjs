@@ -13,13 +13,41 @@ export const MOVED = [
     ['/g/tinh-nham.html', '/g/mental-math.html'],
     ['/g/so-2048.html', '/g/merge-2048.html'],
     ['/g/cham-nhanh.html', '/g/quick-tap.html'],
+    // 19/12/2026, skill game9k-english-urls (docs/nghiep-vu/46-duong-dan-tieng-anh.md).
+    ['/events/mua-giang-sinh', '/events/christmas-season'],
+    ['/api/story/tet', '/api/story/lunar-new-year'],
+    // tools/urls/rename-own-game-files.mjs adds the own-game files of public/g/ here.
 ];
+
+/** Whole folders that moved: every path under the old one goes to the same path under the new one. */
+export const MOVED_TREES = [
+    // A word the content rules keep off every address (docs/quy-tac); POST keeps its method on a 308.
+    ['/api/three-body', '/api/orbit-lab'],
+];
+
+/** Planet pictures in public/planets/ were named after Vietnamese theme ids: [theme id, English file name]. */
+export const PLANET_IMAGES = Object.entries(JSON.parse(fs.readFileSync(new URL('./src/lib/planet/image-names.json', import.meta.url), 'utf8')));
 
 /** Own games whose stored id is Vietnamese: [id, public slug]. Same pairs as src/data/own-games.ts. */
 export const OWN_GAME_SLUGS = [
     ['g9k-lat-the', 'g9k-memory-match'],
     ['g9k-tinh-nham', 'g9k-mental-math'],
     ['g9k-cham-nhanh', 'g9k-quick-tap'],
+    // 19/12/2026 (docs/nghiep-vu/46-duong-dan-tieng-anh.md): every other own game.
+    ['g9k-xe-ui-tuyet', 'g9k-snow-plow'],
+    ['g9k-dau-phao-tuyet', 'g9k-snow-duel'],
+    ['g9k-me-cung-giang-sinh', 'g9k-snow-maze'],
+    ['g9k-xay-thap', 'g9k-tower-stack'],
+    ['g9k-ban-sao', 'g9k-star-raid'],
+    ['g9k-o-an-quan', 'g9k-mandarin-square-capturing'],
+    ['g9k-co-caro', 'g9k-gomoku'],
+    ['g9k-co-vua-3d', 'g9k-chess-3d'],
+    ['g9k-co-vua-thang-dau', 'g9k-chess-ladder'],
+    ['g9k-xep-bi', 'g9k-five-balls'],
+    ['g9k-ran-san-moi', 'g9k-snake'],
+    ['g9k-do-min', 'g9k-minesweeper'],
+    ['g9k-noi-so', 'g9k-number-order'],
+    ['g9k-gap-chuoi', 'g9k-chain-fold'],
 ];
 
 /**
@@ -143,6 +171,8 @@ const nextConfig = {
             // B4: the Explorer Passport now lives on the level page.
             { source: '/passport', destination: '/gamification#badges', permanent: true },
             ...MOVED.map(([source, destination]) => ({ source, destination, permanent: true })),
+            ...MOVED_TREES.map(([source, destination]) => ({ source: `${source}/:path*`, destination: `${destination}/:path*`, permanent: true })),
+            ...PLANET_IMAGES.flatMap(([id, name]) => [600, 1200].map((size) => ({ source: `/planets/${id}-${size}.webp`, destination: `/planets/${name}-${size}.webp`, permanent: true }))),
             // 17/12/2026: no more PC/console lists; the home page's "Game đáng chờ" shelf went on 18/12/2026.
             { source: '/pc', destination: '/', permanent: true },
             { source: '/pc/:list*', destination: '/', permanent: true },
