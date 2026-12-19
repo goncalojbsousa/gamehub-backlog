@@ -46,10 +46,10 @@ Mã: `src/lib/chip-items/catalog.ts`. Chữ 12 ngôn ngữ: `src/app/chip/garage
 | `car9k` | 9KCar (xe tự hành 6 bánh) | Xong chặng 2 · Mặt Trăng |
 | `plow` | Xe ủi tuyết | Chơi 3 lượt game Xe ủi tuyết |
 
-Bản gốc ba phương tiện **chưa có** trên nhánh PR #187 (nhánh đó hiện có tàu Hạt Dẻ). Trang chỉ vẽ **khung chờ nét đứt**, có ghi "Bản vẽ chính thức đang làm", tô màu sơn đang chọn để xem thử. Khi PR #187 có bản vẽ:
-- thay khung chờ trong `PendingVehicle` (`src/app/chip/garage/garage-view.tsx`) bằng file của họ;
-- chỉnh `ANCHOR` trong `tools/brand/chip-items/make.cjs` và `DECAL_AT` nếu tàu đứng chỗ khác;
-- bỏ cờ `artPending`.
+Bản gốc ba phương tiện do PR #187 vẽ (`docs/brand/chip-fox/9kship.svg`, `chip-lai-9kcar.svg`, `chip-lai-xe-ui-tuyet.svg`), có từ 19/12/2026 chiều. `tools/brand/chip-items/make.cjs` **chép nguyên** sang `public/brand/chip-items/{ship9k,car9k,plow}.svg`, không vẽ lại.
+- Bộ phận tàu vẽ quanh một thân hẹp rồi được dời lên thân 9KShip bằng `FIT_TO_SHIP` (đồ bên hông đẩy ra, đồ giữa thân giãn ngang). 9KShip đổi dáng thì chạy lại `--board` để kiểm.
+- Vị trí nhãn dán và dải màu của từng xe nằm trong `VEHICLE` (`src/app/chip/garage/garage-view.tsx`), theo đơn vị của chính bản vẽ.
+- **Sơn hiện chỉ đổi dải viền** (dải cam và mũi tàu). Muốn đổi cả màu thân thì hàm vẽ của PR #187 cần nhận tham số màu (`ship9k({ hull, trim })`); khi có, `make.cjs` vẽ sẵn mỗi màu một file.
 
 ### 3.2 Bộ phận 9KShip: mỗi chặng một món, đúng khoa học thật
 
@@ -110,7 +110,7 @@ Mũ len có chỗ cho hai tai; mũ phi hành gia bao trọn đầu. Vì cả hai
 
 | id | Tên | Cách nhận |
 |---|---|---|
-| `paint-classic` | Trắng xanh | Có sẵn |
+| `paint-classic` | Màu gốc (như bản vẽ của PR #187) | Có sẵn |
 | `paint-sunset` | Cam hoàng hôn | Đạt cấp 2 |
 | `paint-night` | Đêm sao | Chuỗi 3 ngày |
 | `paint-snow` | Tuyết xanh | Chơi 10 lượt Xe ủi tuyết |
@@ -189,11 +189,11 @@ Học từ DiceBear và Open Peeps.
 - Thứ tự: `back` (ba lô) → `base` (Chíp, chép nguyên file của PR #187) → `strap` (quai ba lô) → `neck` → `face` → `head`.
 
 **9KShip**
-- Khung `0 0 200 240`; tàu đứng ở x 72–128, y 18–190.
+- Khung `-12 -14 224 224`, đúng khung `9kship.svg` của PR #187; thân tàu x ≈ 58–142.
 
 **Tải trang**
 - Hình là file tĩnh, không phải JS, nên không làm nặng gói tải trang.
-- Mỗi file 0,3–1,5 kB. Cả bộ 58 file khoảng 46 kB, chỉ tải hình đang hiện.
+- Mỗi file 0,3–8 kB. Cả bộ 61 file khoảng 69 kB, chỉ tải hình đang hiện.
 
 ## 5. Hiện ở đâu
 
@@ -262,7 +262,7 @@ So với Fortnite Locker, Rocket League Garage và Mario Kart 8 (chọn bộ ph�
 
 **Chưa bằng**
 - Chưa có hoạt ảnh khi mặc (Rocket League quay xe 360°). Nên thêm: Chíp nhún và lấp lánh khi đổi đồ, tôn trọng giảm chuyển động.
-- Phương tiện còn là khung chờ, nên sân khấu bên phải nhìn chưa "xịn". Sẽ đẹp khi có bản vẽ của PR #187.
+- Sơn mới đổi dải viền, chưa đổi cả thân xe (chờ tham số màu từ PR #187, mục 3.1).
 - Chưa có lọc "đã có / chưa có" và sắp theo "sắp mở". Với 38 món chưa cần; trên 60 món thì nên thêm.
 
 Ảnh chụp: `docs/brand/chip-items/garage-*.png`. Bảng duyệt hình: `docs/brand/chip-items/board-{sang,toi}.png`.
@@ -291,7 +291,7 @@ Bảng món lắp theo chặng ở mục 3.2 là bảng chuẩn (PM chốt cùng
 | `src/lib/chip-items/facts.ts` | Lấy số liệu |
 | `src/app/chip/garage/` | Trang, chữ 12 ngôn ngữ |
 | `tools/brand/chip-items/make.cjs`, `board.cjs` | Vẽ hình. Chạy `node tools/brand/chip-items/make.cjs --board` |
-| `public/brand/chip-items/` | 58 file SVG |
+| `public/brand/chip-items/` | 61 file SVG (gồm Chíp và ba phương tiện chép nguyên từ PR #187) |
 | `tests/player/chip-items.test.ts` | 16 test |
 | `tools/perf/budget.mjs` | Thêm `/chip/garage/page` 175 kB |
 | `tests/mobile/helpers.mjs` | Thêm `/chip/garage` vào `PAGES` |
