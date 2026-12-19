@@ -36,9 +36,10 @@ async function gamePage(browser, { daily = false, bigText = false } = {}) {
                     },
             });
         }
+        // A whole stand-in: WebKit ignores a method replaced on its own speechSynthesis object.
         if ('speechSynthesis' in window) {
-            window.speechSynthesis.speak = (u) => window.__spoken.push(u.text);
-            window.speechSynthesis.cancel = () => undefined;
+            const fake = { speak: (u) => window.__spoken.push(u.text), cancel: () => undefined, getVoices: () => [] };
+            Object.defineProperty(window, 'speechSynthesis', { configurable: true, get: () => fake });
         }
         if (big) document.addEventListener('DOMContentLoaded', () => (document.documentElement.style.fontSize = '150%'));
     }, bigText);
