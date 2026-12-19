@@ -5710,6 +5710,12 @@ const it: Catalogue = {
         "Nuovo",
     "owngame.g9k-co-vua-3d.title":
         "Scacchi 3D",
+    "footer.support":
+        "Sostieni Game9K",
+    "seo.support.title":
+        "Sostieni Game9K: conti chiari, gioco sempre gratis",
+    "seo.support.description":
+        "Giocare su Game9K è sempre gratis. Il sostegno non sblocca nulla e non compra vittorie. Scopri dove andrebbero i soldi e come aiutare oggi, gratis.",
 };
 
 export default it;

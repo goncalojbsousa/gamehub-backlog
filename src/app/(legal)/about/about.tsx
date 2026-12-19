@@ -95,7 +95,8 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                             <p className="mt-6 text-sm text-color_text_sec">
                                 {c.note}{' '}
                                 <Link href="/launchpad" className="text-color_accent underline">{t('footer.launchpad')}</Link>{' · '}
-                                <Link href="/roadmap" className="text-color_accent underline">{t('footer.roadmap')}</Link>
+                                <Link href="/roadmap" className="text-color_accent underline">{t('footer.roadmap')}</Link>{' · '}
+                                <Link href="/support" className="text-color_accent underline">{t('footer.support')}</Link>
                             </p>
                         </section>
 

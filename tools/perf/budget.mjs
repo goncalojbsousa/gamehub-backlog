@@ -41,7 +41,7 @@ const BUDGETS = {
     '/games/v/[list]/[sort]/[page]/page': 240,
     '/me/time/page': 240,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
-    // 241 (19/12/2026): the parents' corner on family groups (798d4cc) and the shared catalogue strings since then; main measured 240.4.
+    // 241 (19/12/2026): main measured 240.4 after the parents' corner on family groups (798d4cc); the footer's "Ủng hộ Game9K" link and its seo.support.* strings add 0.1.
     '/friends/[id]/page': 241,
     // 187 (18/12/2026): no new imports; the Vietnamese catalogue every page carries gained the level titles, Game Plan and design-review strings (185.5).
     // 188 (18/12/2026): the browser-language note (P11) and the clearer lb.rules line in the Vietnamese catalogue every page carries (+0.3).
@@ -73,6 +73,8 @@ const BUDGETS = {
     '/studio/page': 236,
     '/gamification/page': 210,
     '/(legal)/parents/page': 210,
+    // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
+    '/support/page': 215,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');
