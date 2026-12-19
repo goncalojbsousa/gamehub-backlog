@@ -40,6 +40,32 @@
 
     function load(k) { try { return localStorage.getItem('g9kc_' + k); } catch (e) { return null; } }
     function save(k, v) { try { localStorage.setItem('g9kc_' + k, String(v)); } catch (e) { /* chế độ riêng tư */ } }
+    /**
+     * Trang game đổi tên sang tiếng Anh ngày 19/12/2026 (docs/nghiep-vu/46-duong-dan-tieng-anh.md).
+     * Số đã nhớ (gợi ý đã xem, số ván, kỷ lục) được lưu theo tên trang, nên chép một lần từ tên cũ
+     * sang tên mới; khoá cũ để nguyên, không ghi đè số đã có dưới tên mới.
+     */
+    var RENAMED = { caro: 'gomoku', 'co-vua-3d': 'chess-3d', 'co-vua-thang-dau': 'chess-ladder', 'gap-chuoi': 'chain-fold', 'o-an-quan': 'mandarin-square-capturing' };
+    function moveRenamed() {
+        for (var old in RENAMED) {
+            if (RENAMED[old] !== GAME || load('moved_' + old) !== null) continue;
+            try {
+                var s = localStorage, keys = ['g9kc_hint_' + old, 'g9kc_plays_' + old, 'g9kc_best_' + old], i, n = Number(s.length) || 0;
+                // Kỷ lục theo chế độ chơi có đuôi (best_<trang>_<chế độ>): đọc hết khoá nếu trình duyệt cho.
+                for (i = 0; i < n && typeof s.key === 'function'; i++) if (keys.indexOf(s.key(i)) < 0) keys.push(s.key(i));
+                for (i = 0; i < keys.length; i++) {
+                    var m = /^g9kc_(hint|plays|best)_(.+)$/.exec(keys[i] || '');
+                    if (!m || (m[2] !== old && (m[1] !== 'best' || m[2].indexOf(old + '_') !== 0))) continue;
+                    var v = s.getItem(keys[i]);
+                    var to = 'g9kc_' + m[1] + '_' + GAME + m[2].slice(old.length);
+                    if (v !== null && s.getItem(to) === null) s.setItem(to, v);
+                }
+            } catch (e) { /* chế độ riêng tư: không có gì để chép */ }
+            save('moved_' + old, 1);
+        }
+    }
+    moveRenamed();
+
     function num(n) { return Number(n).toLocaleString(vi ? 'vi-VN' : 'en-US'); }
 
     var CSS =

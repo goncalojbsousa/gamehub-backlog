@@ -5762,6 +5762,16 @@ const ar: Catalogue = {
         "افتح السماء",
     "owngame.g9k-co-vua-thang-dau.title":
         "سلّم الشطرنج",
+    "garage.homeCard":
+        "المرآب",
+    "garage.homeCardLabel":
+        "افتح مرآب Chip",
+    "chip.garage.title":
+        "مرآب Chip",
+    "chip.garage.desc":
+        "قبعات ونظارات وأوشحة لـ Chip، وقطع للمركبة 9KShip. تحصل عليها باللعب والتقدم في الرحلة، وتعرف دائمًا ما الذي سيأتي بعد ذلك.",
+    "chip.garage.cta":
+        "افتح المرآب",
 };
 
 export default ar;

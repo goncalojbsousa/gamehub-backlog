@@ -8628,7 +8628,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     const COOP_WORLD_MS = 1000;
     const COOP_TICK_SPOTS = 40;
     const COOP_INIT_SPOTS = 900;
-    const COOP_PLAY_PATH = '/play/g9k-xe-ui-tuyet';
+    const COOP_PLAY_PATH = '/play/g9k-snow-plow';
     // Chỉ cho test đo lưu lượng (tests/coop): ?net=local&draw=0 bỏ bước vẽ, mọi logic game vẫn chạy.
     // Không có tác dụng với Supabase thật.
     const COOP_BUSY_TEXT = 'Phòng chơi chung đang đông, bạn chơi tiếp một mình nhé';
@@ -9388,7 +9388,7 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       }
       window.addEventListener('pagehide', () => { if (mpState.room) mpState.room.leave(); });
       window.setInterval(coopNetTick, 50);
-      // Link mời (/play/g9k-xe-ui-tuyet?room=XXXXXXXX) hoặc nút "Chơi cùng bạn" của trang chủ (?room=new).
+      // Link mời (/play/g9k-snow-plow?room=XXXXXXXX) hoặc nút "Chơi cùng bạn" của trang chủ (?room=new).
       if (coopNet.room) {
         const wanted = coopNet.room.toLowerCase() === 'new' ? '' : coopNet.room;
         window.setTimeout(() => coopOpen(wanted), 300);

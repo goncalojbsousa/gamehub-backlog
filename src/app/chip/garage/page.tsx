@@ -1,0 +1,19 @@
+import { Navbar } from '@/src/components/navbar/navbar';
+import { Footer } from '@/src/components/footer';
+import { GarageView } from './garage-view';
+
+export const metadata = {
+    title: 'Garage của Chip — Game9K',
+    description: 'Đồ cho Chip, tàu 9KShip và xe: nhận bằng cách chơi game và đi Hành trình, biết trước sẽ nhận gì. Không hộp quà may rủi, không bán bằng tiền.',
+};
+
+/** Garage của Chip (docs/nghiep-vu/44-he-vat-pham-chip.md): Chip's items, earned by play, cosmetic only. */
+export default function GaragePage() {
+    return (
+        <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+            <Navbar />
+            <GarageView />
+            <Footer />
+        </main>
+    );
+}

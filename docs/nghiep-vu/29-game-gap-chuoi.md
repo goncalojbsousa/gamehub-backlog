@@ -2,7 +2,7 @@
 
 Lập ngày 17/12/2026. Nhánh `claude/folding-game`. Chủ dự án yêu cầu trực tiếp ngày 17/12/2026, theo Sứ mệnh mới ở `docs/quy-tac/01-san-pham.md` ("học bằng cách chơi game", hình mẫu Foldit).
 
-- id `g9k-gap-chuoi`, tên **Gấp chuỗi**, tệp `public/g/gap-chuoi.html` + `gap-chuoi-core.js` (luật) + `gap-chuoi.js` (giao diện), ảnh bìa `public/g/covers/gap-chuoi.png`.
+- id `g9k-gap-chuoi`, tên **Gấp chuỗi**, tệp `public/g/chain-fold.html` + `chain-fold-core.js` (luật) + `chain-fold.js` (giao diện), ảnh bìa `public/g/covers/chain-fold.png`.
 - Không dùng tên "Foldit" hay tên game khác trong game. Foldit và EternaJS không phải mã nguồn mở (Foldit theo giấy phép Rosetta), nên Game9K tự làm trên mã MIT.
 
 ## 1. Vì sao làm game này (cổng 1: đèn xanh)
@@ -69,7 +69,7 @@ Năm màn khởi động có năng lượng tối ưu được **máy duyệt h�
 ### Kiểm năng lượng tối ưu
 
 - Nguồn của chuỗi và mức năng lượng: R. Unger & J. Moult, "Genetic algorithms for protein folding simulations", *J. Mol. Biol.* 231:75–81 (1993), doi:10.1006/jmbi.1993.1258; bảng 1 của A. Shmygelska & H. H. Hoos, "An ant colony optimisation algorithm for the 2D and 3D hydrophobic polar protein folding problem", *BMC Bioinformatics* 6:30 (2005), doi:10.1186/1471-2105-6-30 ([bảng trên PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC555464/table/T1)). Nước kéo: N. Lesh, M. Mitzenmacher & S. Whitesides, RECOMB 2003, doi:10.1145/640075.640108.
-- Mạng của phiên làm việc không mở được trang PMC (máy chủ bị chặn), nên mức năng lượng được đối chiếu theo trích dẫn ở trên và **tự kiểm bằng máy**: một thuật toán trao đổi bản sao (replica exchange) trên nước kéo, chạy với đúng luật của game (`gap-chuoi-core.js`), đã tìm được nếp gấp đạt **đúng** −9, −9, −8, −14, −23, −21. Mã của sáu nếp gấp này nằm trong test (`BENCH_FOLDS`); test kiểm chúng hợp lệ, không tự cắt và cho đúng năng lượng. Như vậy mọi mục tiêu đều chơi tới được trong game. Máy không chứng minh được không có nếp nào tốt hơn với chuỗi dài; tài liệu khoa học coi đó là mức tốt nhất đã biết, nên game ghi "tốt nhất từng tìm được", không ghi "kỷ lục thế giới".
+- Mạng của phiên làm việc không mở được trang PMC (máy chủ bị chặn), nên mức năng lượng được đối chiếu theo trích dẫn ở trên và **tự kiểm bằng máy**: một thuật toán trao đổi bản sao (replica exchange) trên nước kéo, chạy với đúng luật của game (`chain-fold-core.js`), đã tìm được nếp gấp đạt **đúng** −9, −9, −8, −14, −23, −21. Mã của sáu nếp gấp này nằm trong test (`BENCH_FOLDS`); test kiểm chúng hợp lệ, không tự cắt và cho đúng năng lượng. Như vậy mọi mục tiêu đều chơi tới được trong game. Máy không chứng minh được không có nếp nào tốt hơn với chuỗi dài; tài liệu khoa học coi đó là mức tốt nhất đã biết, nên game ghi "tốt nhất từng tìm được", không ghi "kỷ lục thế giới".
 
 ## 4. Lượt chơi, điểm, kỷ lục, Thách bạn
 
@@ -94,7 +94,7 @@ Nút **3D** chỉ tải `public/g/vendor/three-r128.min.js` (đã có sẵn, MIT
 
 ## 7. Giấy phép (cổng 3)
 
-- Mã nền: [Protein Origami](https://github.com/kraewon7422/protein-origami) (`protein-origami.html`, nhánh main, tải ngày 17/12/2026), **MIT, Copyright (c) 2026 kraewon7422**. Game9K dùng lại phần lưới, năng lượng, nước kéo, xoay, gợi ý, duyệt hết, lò xo khi vẽ và cách kéo theo ngón tay; toàn văn giấy phép MIT ở đầu `gap-chuoi-core.js` và `gap-chuoi.js`.
+- Mã nền: [Protein Origami](https://github.com/kraewon7422/protein-origami) (`protein-origami.html`, nhánh main, tải ngày 17/12/2026), **MIT, Copyright (c) 2026 kraewon7422**. Game9K dùng lại phần lưới, năng lượng, nước kéo, xoay, gợi ý, duyệt hết, lò xo khi vẽ và cách kéo theo ngón tay; toàn văn giấy phép MIT ở đầu `chain-fold-core.js` và `chain-fold.js`.
 - Đã bỏ khỏi bản gốc: font Google (gọi mạng ngoài), localStorage, nhập chuỗi qua địa chỉ `?seq=`, chữ tiếng Anh.
 - Game9K tự làm thêm: nhân vật hạt có nét mặt theo độ "chạm nước", màn 8 hạt, màn chuỗi chuẩn 50, chữ tiếng Việt, âm thanh và hạt bung qua `fx.js`, SDK `g9k.js`, màn kết quả, chọn màn, 3D, ảnh bìa (chụp từ chính game).
 - three.js r128: MIT (`public/g/vendor/three-r128.LICENSE.txt`).

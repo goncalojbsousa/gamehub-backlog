@@ -83,7 +83,8 @@ const self = path.normalize('tools/urls/rename-own-game-files.mjs');
 const texts = ['src', 'public/g', 'tests', 'tools', 'docs/nghiep-vu', '.claude/skills']
     .filter(existsSync)
     .flatMap((d) => walk(d))
-    .filter((f) => path.normalize(f) !== self && !f.endsWith('english-urls.test.ts'));
+    // The test lists the old names on purpose, and doc 46 keeps the old → new table.
+    .filter((f) => path.normalize(f) !== self && !f.endsWith('english-urls.test.ts') && !f.endsWith('46-duong-dan-tieng-anh.md'));
 
 const edits = [];
 for (const f of texts) {
