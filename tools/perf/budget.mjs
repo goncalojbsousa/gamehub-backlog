@@ -26,7 +26,8 @@ const BUDGETS = {
     // frame's placeholder box that ends the play page's layout shift add 0.1–0.6.
     // +1 kB (2026-12-18, rà soát design): main was already over here after the SEO merge (/play/[id] 236.0, planet 187.7, /studio 233.3); per-page translation loaders add 0.1-0.4 kB.
     // 238 (18/12/2026): the game covers the screen by itself when a phone turns sideways (+0.2).
-    '/play/[id]/page': 238,
+    // 239 (19/12/2026): the footer's "Ủng hộ Game9K" link and seo.support.* strings in the Vietnamese catalogue every page carries (238.1).
+    '/play/[id]/page': 239,
     '/search/page': 230,
     '/events/page': 240,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".
