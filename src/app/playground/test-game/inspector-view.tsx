@@ -17,7 +17,13 @@ import { EXAMPLE_PATH } from './example';
 import { SdkExample } from './sdk-example';
 import { SdkKit } from './sdk-kit';
 
-const FRAMES = { phone: [360, 640], wide: [640, 360], tablet: [768, 1024], full: [0, 640] } as const;
+/**
+ * Viewports of real devices in CSS pixels (19/12/2026: 360x640 was a 9:16 phone of 2014 and made
+ * today's games look squat). Phone: iPhone 12-16 and most Android phones, 390x844 (about 9:19.5).
+ * Tablet: iPad Air / 10th gen, 820x1180. The game always gets this exact viewport; on a smaller
+ * screen the whole frame is scaled down, never squeezed, so what the studio sees keeps its shape.
+ */
+const FRAMES = { phone: [390, 844], wide: [844, 390], tablet: [820, 1180], full: [0, 640] } as const;
 type FrameId = keyof typeof FRAMES;
 const BADGE: Record<CheckState, string> = {
     pass: 'bg-emerald-200 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-50',
@@ -47,7 +53,24 @@ export function InspectorView({ site, example }: { site: string; example: string
     const [raw, setRaw] = useState<Array<{ at: number; origin: string; text: string }>>([]);
     const [portal, setPortal] = useState(false);
     const frameRef = useRef<HTMLIFrameElement>(null);
+    const boxRef = useRef<HTMLDivElement>(null);
     const openedAt = useRef(0);
+    // Room for the frame: the box's inner width, and the window's height less the header and buttons.
+    const [room, setRoom] = useState<{ w: number; h: number } | null>(null);
+
+    useEffect(() => {
+        const box = boxRef.current;
+        if (!box) return;
+        const measure = () => setRoom({ w: box.clientWidth - 16, h: Math.max(420, window.innerHeight - 160) });
+        measure();
+        const ro = new ResizeObserver(measure);
+        ro.observe(box);
+        window.addEventListener('resize', measure);
+        return () => {
+            ro.disconnect();
+            window.removeEventListener('resize', measure);
+        };
+    }, [game]);
 
     useEffect(() => {
         if (!game) return;
@@ -90,6 +113,8 @@ export function InspectorView({ site, example }: { site: string; example: string
 
     const result = game ? inspect(game.url, loadMs, events) : null;
     const [w, h] = FRAMES[frame];
+    // Scaled as one piece (transform), so the game still lays out at w x h and keeps its proportions.
+    const scale = w && room ? Math.min(1, room.w / w, room.h / h) : 1;
 
     return (
         <PlaygroundShell title={c.testTitle} lead={c.testLead} wide>
@@ -124,20 +149,27 @@ export function InspectorView({ site, example }: { site: string; example: string
                                     </button>
                                 ))}
                             </div>
-                            <div className="mt-3 overflow-x-auto rounded-lg border border-border_detail bg-color_sec p-2">
-                                <iframe
-                                    key={game.run}
-                                    ref={frameRef}
-                                    src={game.url}
-                                    title={c.testTitle}
-                                    onLoad={() => setLoadMs((ms) => ms ?? Math.round(performance.now() - openedAt.current))}
-                                    allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
-                                    allowFullScreen
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
-                                    className="mx-auto block border-0 bg-white"
-                                    style={{ width: w || '100%', height: h }}
-                                />
+                            <div ref={boxRef} className="mt-3 overflow-hidden rounded-lg border border-border_detail bg-color_sec p-2">
+                                {w && scale < 1 ? (
+                                    <p className="mb-2 text-center text-xs text-color_text_sec">
+                                        {w}×{h} · {Math.round(scale * 100)}%
+                                    </p>
+                                ) : null}
+                                <div className="mx-auto overflow-hidden" style={w ? { width: Math.floor(w * scale), height: Math.floor(h * scale) } : undefined}>
+                                    <iframe
+                                        key={game.run}
+                                        ref={frameRef}
+                                        src={game.url}
+                                        title={c.testTitle}
+                                        onLoad={() => setLoadMs((ms) => ms ?? Math.round(performance.now() - openedAt.current))}
+                                        allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+                                        allowFullScreen
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
+                                        className="block border-0 bg-white"
+                                        style={w ? { width: w, height: h, transform: `scale(${scale})`, transformOrigin: '0 0' } : { width: '100%', height: h }}
+                                    />
+                                </div>
                             </div>
                             <p className="mt-2 text-xs text-color_text_sec">{c.blankNote}</p>
                         </>
