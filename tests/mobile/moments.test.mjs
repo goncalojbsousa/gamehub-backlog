@@ -42,7 +42,10 @@ const BOARD = {
 };
 
 async function setup(browser, viewport, options = {}) {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', ...options });
+    // serviceWorkers: 'block'. Once public/sw.js (registered for every visitor when idle) claims the page,
+    // WebKit sends requests through it and page.route no longer answers them: the send went to the real,
+    // database-less server and showed "Chưa gửi được" (CI, Galaxy A55 on WebKit, 19/12/2026).
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', serviceWorkers: 'block', ...options });
     const page = await context.newPage();
     const errors = [];
     const posts = [];
