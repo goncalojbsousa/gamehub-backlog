@@ -1,8 +1,8 @@
 /*
  * Cờ vua Thang Đấu. Viết mới cho Game9K (docs/nghiep-vu/40-co-vua-thang-dau.md).
- * Thang 8 đối thủ máy: thắng người này mở khoá người kế. Luật và máy ở co-vua-core.js,
- * tính cách ở co-vua-thang-dau-doi-thu.js, máy nghĩ trong co-vua-thang-dau-worker.js.
- * Cảnh 3D ở co-vua-thang-dau-3d.js; máy không có WebGL thì chơi bản 2D vẽ bằng canvas.
+ * Thang 8 đối thủ máy: thắng người này mở khoá người kế. Luật và máy ở chess-core.js,
+ * tính cách ở chess-ladder-opponents.js, máy nghĩ trong chess-ladder-worker.js.
+ * Cảnh 3D ở chess-ladder-3d.js; máy không có WebGL thì chơi bản 2D vẽ bằng canvas.
  * Thành tích chỉ lưu trên máy người chơi (localStorage), không gửi đi đâu.
  */
 (function () {
@@ -289,7 +289,7 @@
     var view = null, s = null, oi = 0, busy = true, over = true, selected = -1, legal = [], lastMove = null;
     var myMoves = 0, moveLog = [], undo = [], undos = 0, captured = [], cursor = 12, showCursor = false, askId = 0;
     var worker = null;
-    try { worker = new Worker('co-vua-thang-dau-worker.js'); } catch (e) { worker = null; }
+    try { worker = new Worker('chess-ladder-worker.js'); } catch (e) { worker = null; }
     var pending = {};
     if (worker) {
         worker.onmessage = function (e) { var cb = pending[e.data.id]; delete pending[e.data.id]; if (cb) cb(e.data.uci); };
