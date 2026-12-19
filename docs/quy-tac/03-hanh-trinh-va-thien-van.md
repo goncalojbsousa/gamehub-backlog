@@ -38,3 +38,7 @@ Thiên văn biết trước được chính xác, nên sự kiện là **cuộc 
 ## Sự kiện "Đêm Giáng Sinh" (duyệt 17/12/2026; đổi tên và dời ngày bắt đầu 18/12/2026)
 
 23/12/2026 → 10/01/2027 (chủ dự án 18/12/2026: tên cũ "Mùa Giáng Sinh", trước bắt đầu 21/12; tên "Mùa Giáng Sinh 2026" nay là sự kiện 14 game mỗi ngày 18–31/12), ba chặng: **Ánh sáng** (23–27/12, Đêm Giáng Sinh 24/12), **Thương nhau** (năm mới), **Theo ngôi sao** (từ 03/01, cận nhật). Tên hiển thị theo bảng ở file 01; không dùng tên lễ, "Chúa", "Kinh Thánh" trong chữ người chơi thấy. Tiến độ tính bằng việc làm (chơi cùng nhau, rủ người thân), mời mọi người, không hỏi hay chấm điểm đức tin, không trích nguyên văn Kinh Thánh (luật A6, file 02). Miễn phí, chỉ huy hiệu và đồ trang trí, ai làm đủ cũng đạt, không cần thức khuya; mốc thiên văn lấy từ `src/lib/astro`. Không có truyện hư cấu. Chi tiết: `docs/nghiep-vu/28-mua-giang-sinh.md`.
+
+## Bầu trời hành tinh xa (duyệt 19/12/2026)
+
+`/journey/sky`: mọi hành tinh ngoài Hệ Mặt Trời đã được xác nhận, dữ liệu thật của NASA Exoplanet Archive (bảng `pscomppars`) chụp một lần vào `public/planets/exo/`, không gọi NASA lúc chơi; ghi lời cảm ơn NASA trên trang. Năm, số đếm và thẻ đọc chung một bảng nên luôn khớp. Thiếu số thì ghi "chưa đo được". Hành tinh ôn hoà chỉ nói "nhiệt độ có thể cho nước ở thể lỏng", không nói về sự sống (A8). Thử thách cố định, ghi qua outbox (`track` `exo_sky_challenge`), không bảng mới. Chi tiết: `docs/nghiep-vu/41-bau-troi-hanh-tinh-xa.md`.

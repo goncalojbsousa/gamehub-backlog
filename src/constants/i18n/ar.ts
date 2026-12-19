@@ -5742,6 +5742,18 @@ const ar: Catalogue = {
         "اسأل Chíp عن {game}",
     "chipTalk.cardGeneral":
         "اسأل Chíp عن اللعب",
+    "exo.link":
+        "كواكب بعيدة",
+    "exo.next.title":
+        "ما وراء النظام الشمسي",
+    "exo.next.body":
+        "شاهد آلاف الكواكب حول نجوم أخرى، حسب سنة اكتشافها.",
+    "exo.card.title":
+        "سماء الكواكب البعيدة",
+    "exo.card.progress":
+        "{n}/{total} تحديات صغيرة",
+    "exo.card.open":
+        "افتح السماء",
 };
 
 export default ar;

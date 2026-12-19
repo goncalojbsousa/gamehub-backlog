@@ -133,6 +133,12 @@ export function PlanetReviewView({ ship: ref, body }: { ship: ShipRef; body: Bod
                         <Link href={`${base}/system`} className="flex min-h-11 items-center justify-center rounded-full border border-border_detail px-5 text-sm font-semibold text-color_text hover:bg-color_hover">
                             {t('j2.review.inSystem')}
                         </Link>
+                        {/* The last stage: the way out, to the planets of other stars. */}
+                        {body === 'sun' ? (
+                            <Link href="/journey/sky" prefetch={false} className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-sky-400/60 bg-sky-500/10 px-5 text-sm font-semibold text-color_text hover:bg-sky-500/20">
+                                <span aria-hidden>🌌</span> {t('exo.next.title')} →
+                            </Link>
+                        ) : null}
                         <PlayLink />
                     </div>
                     {others.length ? (

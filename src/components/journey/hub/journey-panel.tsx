@@ -58,6 +58,21 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
             {/* Phòng thí nghiệm quỹ đạo · "Ánh sáng đi bao lâu": light from the ship's stage, today's true distance. */}
             <SignalLine id={current ? stageId(current) : 'sun'} group={group} />
 
+            {/* After the last stage (the Sun): the way out of the Solar System, to the planets of other stars. */}
+            {current === null ? (
+                <Link
+                    href="/journey/sky"
+                    prefetch={false}
+                    className="mt-3 flex min-h-12 items-center gap-3 rounded-lg border border-sky-400/50 bg-sky-500/10 px-3 py-2 text-color_text hover:bg-sky-500/20"
+                >
+                    <span aria-hidden className="text-2xl">🌌</span>
+                    <span className="min-w-0">
+                        <span className="block font-semibold">{t('exo.next.title')} →</span>
+                        <span className="block text-xs text-color_text_sec">{t('exo.next.body')}</span>
+                    </span>
+                </Link>
+            ) : null}
+
             {current !== null ? (
                 <div className="mt-3">
                     <div className="flex items-baseline justify-between gap-3 text-sm">
@@ -134,6 +149,9 @@ export function JourneyPanel({ data, base, passportHref, playHref = '/daily', he
                 </Link>
                 <Link href={`${base}/journey/system/lab`} prefetch={false} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
                     <span aria-hidden>🧪</span> {t('tb.lab.short')}
+                </Link>
+                <Link href="/journey/sky" prefetch={false} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
+                    <span aria-hidden>🌌</span> {t('exo.link')}
                 </Link>
                 <Link href={passportHref} prefetch={false} className="inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium text-color_accent hover:underline">
                     <span aria-hidden>🛂</span> {t('j3.hub.passport')}

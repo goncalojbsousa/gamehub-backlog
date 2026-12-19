@@ -5742,6 +5742,18 @@ const hi: Catalogue = {
         "{game} के बारे में Chíp से पूछो",
     "chipTalk.cardGeneral":
         "खेलने के बारे में Chíp से पूछो",
+    "exo.link":
+        "दूर के ग्रह",
+    "exo.next.title":
+        "सौरमंडल से आगे",
+    "exo.next.body":
+        "दूसरे तारों के चारों ओर हज़ारों ग्रह देखो, उस साल के अनुसार जब लोगों ने उन्हें खोजा।",
+    "exo.card.title":
+        "दूर के ग्रहों का आकाश",
+    "exo.card.progress":
+        "{n}/{total} छोटी चुनौतियाँ",
+    "exo.card.open":
+        "आकाश खोलो",
 };
 
 export default hi;

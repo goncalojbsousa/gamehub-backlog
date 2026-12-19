@@ -1,0 +1,97 @@
+import type { ExoSkyCopy } from '../copy';
+
+// Machine translated with care from the English; to be read by a native speaker.
+const ja: ExoSkyCopy = {
+    "title": "遠い惑星の空",
+    "lead": "太陽系の外で確認されたすべての惑星を、見つかった年の順に。光の点ひとつひとつが本物の惑星です。",
+    "back": "旅",
+    "system": "太陽系",
+    "chip": "年のバーをドラッグすると惑星が少しずつ現れるよ。光の点をタップするとデータが読めるよ。",
+    "chipName": "Chíp",
+    "yearLabel": "発見の年",
+    "known": "個の既知の惑星",
+    "foundIn": "{year}年に{n}個発見",
+    "noneIn": "{year}年に見つかった惑星はありません",
+    "play": "再生",
+    "pause": "一時停止",
+    "all": "今日まで",
+    "timeline": "タイムライン：発見の年",
+    "timelineNote": "棒の高さは、その年に見つかった惑星の数です。",
+    "view3d": "3Dで見る",
+    "view2d": "2Dで見る",
+    "loading": "空をひらいています…",
+    "loadError": "惑星のデータを読み込めませんでした。",
+    "retry": "もう一度",
+    "hint3d": "ドラッグで回転、ピンチかスクロールで拡大。太陽が中心で、遠いほど外側にあります。",
+    "hint2d": "空全体の地図：それぞれの点は、その恒星が空にある位置に置かれています。",
+    "map2d": "空の地図：それぞれの点が惑星で、空の本当の位置にあります",
+    "scene3d": "3Dの空：それぞれの点が惑星、太陽は中心",
+    "sun": "太陽",
+    "ring": "{n}光年",
+    "card": {
+        "empty": "光の点をタップするかマウスを重ねると、その惑星が見られます。",
+        "host": "主星",
+        "year": "発見の年",
+        "method": "発見方法",
+        "distance": "距離",
+        "radius": "半径",
+        "mass": "質量",
+        "temp": "平衡温度",
+        "system": "系の惑星の数",
+        "unknown": "まだ測られていない",
+        "ly": "{n}光年",
+        "earth": "地球の{n}倍",
+        "kelvin": "{k} K（{c} °C）",
+        "close": "カードを閉じる",
+        "hidden": "この惑星は表示中の年より後に見つかりました。"
+    },
+    "kinds": {
+        "title": "惑星の種類（測定から推定）",
+        "filter": "種類をタップすると、その惑星が目立ちます。",
+        "giant": "巨大ガス惑星",
+        "ice": "海王星サイズ",
+        "hot": "とても高温",
+        "rocky": "岩石、地球サイズ",
+        "temperate": "温暖",
+        "unknown": "大きさ不明",
+        "note": {
+            "giant": "地球の6倍以上、木星のよう。",
+            "ice": "地球の1.75〜6倍、海王星のよう。",
+            "hot": "1000 K以上。",
+            "rocky": "地球の1.75倍より小さい。",
+            "temperate": "小さく、水が液体でいられるかもしれない温度。",
+            "unknown": "半径も質量もまだ測られていない。"
+        }
+    },
+    "methods": {
+        "Astrometry": "アストロメトリ（恒星の位置のゆれ）",
+        "Disk Kinematics": "円盤の運動",
+        "Eclipse Timing Variations": "食のタイミングの変化",
+        "Imaging": "直接撮像",
+        "Microlensing": "重力マイクロレンズ",
+        "Orbital Brightness Modulation": "軌道による明るさの変化",
+        "Pulsar Timing": "パルサーのタイミング",
+        "Pulsation Timing Variations": "脈動のタイミングの変化",
+        "Radial Velocity": "視線速度（恒星のゆれ）",
+        "Transit": "トランジット（恒星の前を通る）",
+        "Transit Timing Variations": "トランジットのタイミングの変化"
+    },
+    "challenges": {
+        "title": "小さなチャレンジ",
+        "count": "{n}/{total}",
+        "saved": "あなたの旅に記録しました。",
+        "done": "達成",
+        "first": "リストの最初の年（{year}）の惑星を見つけよう",
+        "temperate3": "温暖な惑星3つのカードをひらこう（{n}/3）",
+        "busiest": "いちばん多くの惑星が見つかった年を見つけよう",
+        "birthYear": "あなたが生まれた年に見つかった惑星を見つけよう",
+        "pick": "生まれた年（または好きな年）",
+        "pickNone": "年をえらぶ",
+        "pickNote": "この年はあなたの端末にだけ保存されます。",
+        "toast": "チャレンジ達成：{name}"
+    },
+    "credit": "データ：NASA Exoplanet Archive（pscomppars表）、{date}に取得、惑星{n}個。色としま模様は測定から推定した種類で描いたもので、写真ではありません。",
+    "ack": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+};
+
+export default ja;
