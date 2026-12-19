@@ -1,0 +1,551 @@
+/* Ô ăn quan, người chơi đấu với máy. Luật dân gian, viết mới cho Game9K.
+   Ô đánh số theo vòng ngược chiều kim đồng hồ: 0 = quan, 1..5 = dân của người chơi,
+   6 = quan, 7..11 = dân của máy. Bàn ngang: 0 bên trái, hàng người chơi ở dưới.
+   Bàn dọc (màn đứng): xoay ngược chiều kim đồng hồ, 6 ở trên, hàng người chơi bên phải. */
+(function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    var ME = 0, AI = 1, QUAN = 10, MAX_TURNS = 240;
+    var ROWS = [[1, 2, 3, 4, 5], [7, 8, 9, 10, 11]];
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var STEP = reduce ? 35 : 130;
+    var LEVELS = [T('Dễ', 'Easy'), T('Khó', 'Hard')];
+    var level = 0, s, turn = -1, turns, busy = true, sel = null, hint = false, timers = [], finishAnim = null;
+
+    $('l1').textContent = T('Bạn', 'You');
+    $('l2').textContent = T('Máy', 'Computer');
+    $('l3').textContent = T('Lượt', 'Turn');
+    $('fast').textContent = T('Tua nhanh ⏩', 'Fast forward ⏩');
+    $('stop').textContent = T('Kết thúc lượt', 'End round');
+    $('help').textContent = T('Luật chơi', 'Rules');
+
+    // ─── Luật (thuần, dùng chung cho ván thật và cho máy tính toán) ──────────
+    function fresh() {
+        var d = [];
+        for (var i = 0; i < 12; i++) d.push(i % 6 ? 5 : 0);
+        return { d: d, q: { 0: true, 6: true }, sc: [0, 0], debt: [0, 0], qk: [0, 0] };
+    }
+    function clone(x) { return { d: x.d.slice(), q: { 0: x.q[0], 6: x.q[6] }, sc: x.sc.slice(), debt: x.debt.slice(), qk: x.qk.slice() }; }
+    function isQ(i) { return i === 0 || i === 6; }
+    function nx(i, dir) { return (i + dir + 12) % 12; }
+    function has(x, i) { return x.d[i] > 0 || (isQ(i) && x.q[i]); }
+    function rowSum(x, side) { return ROWS[side].reduce(function (a, i) { return a + x.d[i]; }, 0); }
+    function over(x) { return !x.q[0] && !x.q[6] && x.d[0] === 0 && x.d[6] === 0; }
+
+    function stop(rec, x, i, why) { if (rec) rec(x, i, 'stop', why); }
+    /** Đi một nước: bốc ô cell rải theo dir. rec(x, ô, kiểu) ghi từng bước để vẽ. */
+    function play(x, side, cell, dir, rec) {
+        var n = x.d[cell], pos = cell, picks = 0;
+        x.d[cell] = 0;
+        if (rec) rec(x, cell, 'pick');
+        for (;;) {
+            while (n > 0) { pos = nx(pos, dir); x.d[pos]++; n--; if (rec) rec(x, pos, 'drop'); }
+            var a = nx(pos, dir);
+            if (isQ(a) && has(x, a)) return stop(rec, x, a, 'quan'); // gặp ô quan: mất lượt
+            if (x.d[a] > 0) { // bốc tiếp
+                if (++picks > 80) return stop(rec, x, a, 'long');
+                n = x.d[a]; x.d[a] = 0; pos = a;
+                if (rec) rec(x, a, 'pick');
+                continue;
+            }
+            var b = nx(a, dir);
+            while (has(x, b)) { // ăn liên hoàn
+                if (isQ(b) && x.q[b] && x.d[b] < 5) return stop(rec, x, b, 'non'); // quan non
+                x.sc[side] += x.d[b] + (isQ(b) && x.q[b] ? QUAN : 0);
+                x.d[b] = 0; if (isQ(b) && x.q[b]) { x.q[b] = false; x.qk[side]++; }
+                if (rec) rec(x, b, 'cap', side);
+                a = nx(b, dir);
+                if (has(x, a)) return stop(rec, x, a, 'full');
+                b = nx(a, dir);
+            }
+            return stop(rec, x, b, 'empty');
+        }
+    }
+    /** Đầu lượt: hàng trống thì rải lại 5 dân (vay nếu thiếu). false = không thể đi, hết ván. */
+    function prepare(x, side) {
+        if (rowSum(x, side) > 0) return true;
+        var other = 1 - side, own = Math.min(5, Math.max(0, x.sc[side])), borrow = 5 - own;
+        if (borrow > Math.max(0, x.sc[other])) return false;
+        x.sc[side] -= own; x.sc[other] -= borrow; x.debt[side] += borrow;
+        ROWS[side].forEach(function (i) { x.d[i] = 1; });
+        return true;
+    }
+    /** Hết quan, tàn dân: mỗi bên thu dân trên hàng mình, rồi trả nợ. */
+    function finish(x) {
+        [ME, AI].forEach(function (side) {
+            ROWS[side].forEach(function (i) { x.sc[side] += x.d[i]; x.d[i] = 0; });
+        });
+        [ME, AI].forEach(function (side) { x.sc[side] -= x.debt[side]; x.sc[1 - side] += x.debt[side]; x.debt[side] = 0; });
+    }
+    function moves(x, side) {
+        var list = [];
+        ROWS[side].forEach(function (i) { if (x.d[i] > 0) { list.push([i, 1]); list.push([i, -1]); } });
+        return list;
+    }
+
+    // ─── Máy: thử mọi nước, nhìn trước bằng minimax ─────────────────────────
+    function value(x) {
+        var v = (x.sc[AI] - x.debt[AI]) - (x.sc[ME] - x.debt[ME]);
+        return over(x) ? v + rowSum(x, AI) - rowSum(x, ME) : v + 0.2 * (rowSum(x, AI) - rowSum(x, ME));
+    }
+    function search(x, side, depth) {
+        if (over(x)) { var y = clone(x); finish(y); return y.sc[AI] - y.sc[ME]; }
+        if (depth === 0) return value(x);
+        var z = clone(x);
+        if (!prepare(z, side)) { finish(z); return z.sc[AI] - z.sc[ME]; }
+        var best = side === AI ? -1e9 : 1e9;
+        moves(z, side).forEach(function (m) {
+            var y = clone(z);
+            play(y, side, m[0], m[1]);
+            var v = search(y, 1 - side, depth - 1);
+            best = side === AI ? Math.max(best, v) : Math.min(best, v);
+        });
+        return best;
+    }
+    function choose(x) {
+        var hard = level === 1;
+        var list = moves(x, AI).map(function (m) {
+            var y = clone(x);
+            play(y, AI, m[0], m[1]);
+            // Khó: nhìn trước 2 nước nữa. Dễ: chỉ nhìn nước của mình, nhiễu lớn.
+            return { m: m, v: hard ? search(y, ME, 2) + Math.random() * 0.8 : value(y) + Math.random() * 7 };
+        });
+        list.sort(function (a, b) { return b.v - a.v; });
+        if (!hard && Math.random() < 0.35) return list[Math.floor(Math.random() * list.length)].m;
+        // Thỉnh thoảng chọn nước nhì nếu gần bằng, để máy không cứng nhắc.
+        if (list.length > 1 && list[0].v - list[1].v < 1.5 && Math.random() < 0.25) return list[1].m;
+        return list[0].m;
+    }
+
+    // ─── Bố cục và vẽ (canvas, nét theo devicePixelRatio ≤ 2) ─────────────────
+    var cv = $('cv'), ctx = cv.getContext('2d'), bg = document.createElement('canvas'), L = null;
+    var view = null, flights = [], pulses = {}, hand = null, raf = 0;
+    var PEB = [['#fffaf0', '#d2b48c'], ['#f8fafc', '#94a3b8'], ['#e0f2fe', '#6b9cc4'], ['#ecfccb', '#86a95a'], ['#ffe4e6', '#d28b98'], ['#ede9fe', '#9d8fd6']];
+
+    function rr(g, x, y, w, h, r) {
+        if (typeof r === 'number') r = [r, r, r, r];
+        g.beginPath();
+        g.moveTo(x + r[0], y); g.lineTo(x + w - r[1], y); g.arcTo(x + w, y, x + w, y + r[1], r[1]);
+        g.lineTo(x + w, y + h - r[2]); g.arcTo(x + w, y + h, x + w - r[2], y + h, r[2]);
+        g.lineTo(x + r[3], y + h); g.arcTo(x, y + h, x, y + h - r[3], r[3]);
+        g.lineTo(x, y + r[0]); g.arcTo(x, y, x + r[0], y, r[0]);
+        g.closePath();
+    }
+    function layout() {
+        var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+        if (!W || !H) return;
+        cv.width = bg.width = Math.round(W * dpr); cv.height = bg.height = Math.round(H * dpr);
+        var vert = H > W * 1.2, cw, ch, qd, n = { W: W, H: H, dpr: dpr, vert: vert, rects: [], slots: [] }, i;
+        if (vert) {
+            ch = Math.min(H / 8.5, 120); cw = Math.min((W - 0.4 * ch) / 2, ch * 1.8); qd = 0.85 * ch;
+        } else {
+            ch = cw = Math.min(W / 7.2, H / 3.7, 180); qd = 0.9 * cw;
+        }
+        var pad = 0.14 * ch, bw = vert ? 2 * cw : 5 * cw + 2 * qd, bh = vert ? 5 * ch + 2 * qd : 2 * ch;
+        var th = (vert ? 0.62 : 0.5) * ch, gap = 0.16 * ch, fw = bw + 2 * pad, fh = bh + 2 * pad;
+        var fx = (W - fw) / 2, fy = (H - fh) / 2, bx = fx + pad, by = fy + pad;
+        n.frame = [fx, fy, fw, fh, Math.min(fw, fh) * 0.22];
+        n.trays = [[fx, fy + fh + gap, fw, th], [fx, fy - gap - th, fw, th]];
+        n.unit = Math.min(cw, ch);
+        for (i = 0; i < 12; i++) {
+            var x, y, w, h, shape = null;
+            if (!vert) {
+                if (i === 0) { x = bx; y = by; w = qd; h = bh; shape = 'L'; }
+                else if (i === 6) { x = bx + qd + 5 * cw; y = by; w = qd; h = bh; shape = 'R'; }
+                else if (i < 6) { x = bx + qd + (i - 1) * cw; y = by + ch; w = cw; h = ch; }
+                else { x = bx + qd + (11 - i) * cw; y = by; w = cw; h = ch; }
+            } else {
+                if (i === 6) { x = bx; y = by; w = bw; h = qd; shape = 'T'; }
+                else if (i === 0) { x = bx; y = by + qd + 5 * ch; w = bw; h = qd; shape = 'B'; }
+                else if (i < 6) { x = bx + cw; y = by + qd + (5 - i) * ch; w = cw; h = ch; }
+                else { x = bx; y = by + qd + (i - 7) * ch; w = cw; h = ch; }
+            }
+            n.rects.push({ x: x, y: y, w: w, h: h, shape: shape, cx: x + w / 2, cy: y + h / 2 });
+        }
+        n.r = Math.max(4, n.unit * 0.1);
+        n.R = n.unit * 0.25;
+        n.rects.forEach(function (c, i) { n.slots.push(slotsFor(c, n)); });
+        n.fs = Math.max(13, Math.min(16, n.trays[0][3] * 0.28));
+        ctx.font = '700 ' + n.fs + 'px system-ui, sans-serif';
+        n.lw = Math.max(ctx.measureText(T('Kho của bạn', 'Your store')).width, ctx.measureText(T('Kho của máy', "Computer's store")).width) + n.fs;
+        L = n;
+        paintBoard();
+        placeArrows();
+        draw();
+    }
+    /** Chỗ cố định cho từng viên trong ô (viên thứ k luôn nằm ở chỗ k, không nhảy). */
+    function slotsFor(c, n) {
+        var out = [], qx = c.cx, qy = c.cy, rx = c.w * 0.36, ry = c.h * 0.34;
+        if (c.shape === 'L') qx = c.x + c.w * 0.58; else if (c.shape === 'R') qx = c.x + c.w * 0.42;
+        else if (c.shape === 'T') qy = c.y + c.h * 0.58; else if (c.shape === 'B') qy = c.y + c.h * 0.42;
+        if (c.shape) { c.qx = qx; c.qy = qy; }
+        for (var k = 0; out.length < 40 && k < 400; k++) {
+            var t = Math.sqrt(((k % 26) + 2.5) / 28.5) * (k >= 26 ? 0.8 : 1), a = k * 2.39996 + (k >= 26 ? 1.2 : 0);
+            var x = c.cx + Math.cos(a) * t * rx * (c.shape === 'L' || c.shape === 'R' ? 0.9 : 1), y = c.cy + Math.sin(a) * t * ry;
+            if (c.shape && Math.hypot(x - qx, y - qy) < n.R + n.r * 0.6) continue;
+            out.push([x, y]);
+        }
+        return out;
+    }
+    function shapeRadii(c) {
+        var k = Math.min(c.w, c.h) * 0.5;
+        return c.shape === 'L' ? [k * 1.4, 6, 6, k * 1.4] : c.shape === 'R' ? [6, k * 1.4, k * 1.4, 6] : c.shape === 'T' ? [k * 1.4, k * 1.4, 6, 6] : c.shape === 'B' ? [6, 6, k * 1.4, k * 1.4] : 10;
+    }
+    function wood(g, x, y, w, h, a, b, seed) {
+        var gr = g.createLinearGradient(x, y, x + w * 0.3, y + h);
+        gr.addColorStop(0, a); gr.addColorStop(1, b);
+        g.fillStyle = gr; g.fill();
+        g.save(); g.clip();
+        g.strokeStyle = 'rgba(146, 84, 34, .16)'; g.lineWidth = 1.2;
+        var horiz = w >= h;
+        for (var k = 0; k < 22; k++) {
+            var off = (k + 0.5) / 22, ph = (seed + k) * 1.7;
+            g.beginPath();
+            for (var t = 0; t <= 1.001; t += 0.05) {
+                var wob = Math.sin(t * 7 + ph) * 3 + Math.sin(t * 17 + ph * 2) * 1.2;
+                var px = horiz ? x + t * w : x + off * w + wob, py = horiz ? y + off * h + wob : y + t * h;
+                if (t === 0) g.moveTo(px, py); else g.lineTo(px, py);
+            }
+            g.stroke();
+        }
+        g.restore();
+    }
+    function paintBoard() {
+        var g = bg.getContext('2d'), f = L.frame;
+        g.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+        g.clearRect(0, 0, L.W, L.H);
+        // Khay (kho) của hai bên.
+        L.trays.forEach(function (t, side) {
+            g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 5;
+            rr(g, t[0], t[1], t[2], t[3], t[3] / 2); g.fillStyle = '#d89b5b'; g.fill(); g.restore();
+            rr(g, t[0], t[1], t[2], t[3], t[3] / 2); wood(g, t[0], t[1], t[2], t[3], '#e7b47a', '#cf8f4f', side * 9);
+            rr(g, t[0] + 5, t[1] + 5, t[2] - 10, t[3] - 10, (t[3] - 10) / 2);
+            var ig = g.createLinearGradient(0, t[1], 0, t[1] + t[3]);
+            ig.addColorStop(0, '#c98a4c'); ig.addColorStop(0.35, '#f0c995'); ig.addColorStop(1, '#f6d7aa');
+            g.fillStyle = ig; g.fill();
+        });
+        // Khung bàn gỗ.
+        g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24; g.shadowOffsetY = 10;
+        rr(g, f[0], f[1], f[2], f[3], f[4]); g.fillStyle = '#d08f4e'; g.fill(); g.restore();
+        rr(g, f[0], f[1], f[2], f[3], f[4]); wood(g, f[0], f[1], f[2], f[3], '#f0bf82', '#cc8a48', 3);
+        rr(g, f[0] + 1.5, f[1] + 1.5, f[2] - 3, f[3] - 3, f[4]); g.strokeStyle = 'rgba(255,240,210,.55)'; g.lineWidth = 2; g.stroke();
+        // Hố khắc.
+        L.rects.forEach(function (c, i) {
+            var m = Math.max(3, L.unit * 0.06), x = c.x + m, y = c.y + m, w = c.w - 2 * m, h = c.h - 2 * m;
+            var rad = shapeRadii({ w: w, h: h, shape: c.shape });
+            rr(g, x, y, w, h, rad);
+            var gr = g.createRadialGradient(c.cx, c.cy, Math.min(w, h) * 0.1, c.cx, c.cy, Math.max(w, h) * 0.7);
+            var mine = i >= 1 && i <= 5;
+            gr.addColorStop(0, mine ? '#fde9c8' : '#f6e0bd'); gr.addColorStop(1, mine ? '#e8b77c' : '#dcab73');
+            g.fillStyle = gr; g.fill();
+            g.save(); rr(g, x, y, w, h, rad); g.clip();
+            g.shadowColor = 'rgba(110,60,20,.55)'; g.shadowBlur = 8; g.shadowOffsetX = 2; g.shadowOffsetY = 3;
+            rr(g, x - 20, y - 20, w + 40, h + 40, 0); rr(g, x, y, w, h, rad);
+            g.strokeStyle = 'rgba(110,60,20,.6)'; g.lineWidth = 3; g.stroke();
+            g.restore();
+        });
+    }
+    function pebble(x, y, r, k) {
+        ctx.beginPath(); ctx.ellipse(x + r * 0.22, y + r * 0.38, r * 1.02, r * 0.85, 0, 0, 7);
+        ctx.fillStyle = 'rgba(90,45,10,.28)'; ctx.fill();
+        var c = PEB[k % PEB.length], gr = ctx.createRadialGradient(x - r * 0.4, y - r * 0.45, r * 0.1, x, y, r * 1.1);
+        gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.4, c[0]); gr.addColorStop(1, c[1]);
+        ctx.beginPath(); ctx.ellipse(x, y, r, r * 0.92, (k % 5) * 0.6, 0, 7); ctx.fillStyle = gr; ctx.fill();
+    }
+    function bigStone(x, y, R) {
+        ctx.beginPath(); ctx.ellipse(x + R * 0.15, y + R * 0.3, R * 1.02, R * 0.88, 0, 0, 7);
+        ctx.fillStyle = 'rgba(90,30,10,.35)'; ctx.fill();
+        var gr = ctx.createRadialGradient(x - R * 0.4, y - R * 0.45, R * 0.1, x, y, R * 1.1);
+        gr.addColorStop(0, '#fecaca'); gr.addColorStop(0.35, '#f43f5e'); gr.addColorStop(1, '#9f1239');
+        ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fillStyle = gr; ctx.fill();
+        ctx.lineWidth = Math.max(2, R * 0.12); ctx.strokeStyle = '#fcd34d'; ctx.stroke();
+    }
+    function badge(x, y, text, strong) {
+        var fs = Math.max(13, Math.min(22, L.unit * 0.24));
+        ctx.font = '800 ' + fs + 'px system-ui, sans-serif';
+        var w = Math.max(fs * 1.4, ctx.measureText(text).width + fs * 0.8);
+        rr(ctx, x - w / 2, y - fs * 0.7, w, fs * 1.4, fs * 0.7);
+        ctx.fillStyle = strong ? 'rgba(180,83,9,.92)' : 'rgba(67,40,18,.72)'; ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y + 1);
+    }
+    function traySlot(side, k) {
+        var t = L.trays[side], r = L.r * 0.9, step = r * 2.1, cols = Math.max(4, Math.floor((t[2] - t[3] * 1.6 - L.lw - 2 * r) / step)), rows = Math.max(1, Math.min(5, Math.floor((t[3] - 10) / (r * 1.7))));
+        var kk = k % (cols * rows), layer = Math.floor(k / (cols * rows));
+        return [t[0] + t[3] * 0.5 + L.lw + r + (kk % cols) * step + (Math.floor(kk / cols) % 2) * r + layer * 3, t[1] + t[3] / 2 + [0, -1, 1, -2, 2][Math.floor(kk / cols) % 5] * r * 1.6 - layer * 2];
+    }
+    function trayInfo(x, side) {
+        var net = x.sc[side];
+        var qn = Math.min(x.qk[side], Math.max(0, Math.floor(net / QUAN)));
+        return { q: qn, p: Math.max(0, Math.min(80, net - qn * QUAN)) };
+    }
+    function draw() {
+        raf = 0;
+        if (!L) return;
+        var now = performance.now(), x = view || s, live = false;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(bg, 0, 0);
+        ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+        L.rects.forEach(function (c, i) {
+            var mine = i >= 1 && i <= 5, can = mine && turn === ME && !busy && x.d[i] > 0;
+            var glow = i === sel ? 1 : can && hint ? 0.35 + 0.35 * Math.sin(now / 260) : 0;
+            var p = pulses[i] ? 1 - (now - pulses[i].t) / 450 : 0;
+            if (p > 0) { glow = Math.max(glow, p); live = true; } else delete pulses[i];
+            if (hint && can) live = true;
+            if (glow > 0) {
+                var m = Math.max(3, L.unit * 0.06);
+                rr(ctx, c.x + m, c.y + m, c.w - 2 * m, c.h - 2 * m, shapeRadii({ w: c.w - 2 * m, h: c.h - 2 * m, shape: c.shape }));
+                ctx.fillStyle = 'rgba(253,224,71,' + (0.28 * glow) + ')'; ctx.fill();
+                ctx.lineWidth = 3; ctx.strokeStyle = (pulses[i] && pulses[i].c) || 'rgba(245,158,11,' + glow + ')'; ctx.stroke();
+            }
+            if (c.shape && x.q[i]) bigStone(c.qx, c.qy, L.R);
+            var sl = L.slots[i];
+            for (var k = 0; k < x.d[i]; k++) { var pt = sl[k % sl.length]; pebble(pt[0] + (k >= sl.length ? 2 : 0), pt[1] - (k >= sl.length ? 2 : 0), L.r, k + i); }
+            var bxp = c.shape === 'L' ? c.x + c.w * 0.62 : c.shape === 'R' ? c.x + c.w * 0.38 : c.cx;
+            var byp = c.shape === 'T' ? c.y + c.h * 0.2 : c.shape === 'B' ? c.y + c.h * 0.8 : c.shape ? c.y + c.h - L.unit * 0.3 : c.y + c.h - L.unit * 0.2;
+            if (c.shape) { badge(bxp, byp, x.q[i] ? QUAN + x.d[i] + '' : x.d[i] + '', x.q[i]); }
+            else badge(c.x + c.w - L.unit * 0.22, byp, x.d[i] + '', false);
+        });
+        [ME, AI].forEach(function (side) {
+            var t = L.trays[side], info = trayInfo(x, side), k;
+            for (k = 0; k < info.p; k++) { var p = traySlot(side, k); pebble(p[0], p[1], L.r * 0.9, k); }
+            for (k = 0; k < info.q; k++) bigStone(t[0] + t[2] - t[3] * (0.5 + k * 0.7), t[1] + t[3] / 2, t[3] * 0.3);
+            ctx.font = '700 ' + L.fs + 'px system-ui, sans-serif';
+            ctx.fillStyle = 'rgba(92,51,18,.85)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(side === ME ? T('Kho của bạn', 'Your store') : T('Kho của máy', "Computer's store"), t[0] + t[3] * 0.45, t[1] + t[3] / 2);
+        });
+        if (hand && hand.n > 0) {
+            var hc = L.rects[hand.i], hy = hc.cy - L.unit * 0.15;
+            ctx.save(); ctx.globalAlpha = 0.95;
+            for (var j = 0; j < Math.min(hand.n, 6); j++) pebble(hc.cx - L.r * 1.8 + (j % 3) * L.r * 1.8, hy - L.unit * 0.25 - Math.floor(j / 3) * L.r * 1.4, L.r * 1.05, j);
+            ctx.restore();
+            badge(hc.cx, hy - L.unit * 0.62, '✋ ' + hand.n, true);
+        }
+        flights = flights.filter(function (f) {
+            var p = Math.min(1, (now - f.t0) / f.dur), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            var fxp = f.a[0] + (f.b[0] - f.a[0]) * e, fyp = f.a[1] + (f.b[1] - f.a[1]) * e - f.h * 4 * e * (1 - e);
+            if (f.big) bigStone(fxp, fyp, L.R * (1 + 0.25 * Math.sin(Math.PI * e))); else pebble(fxp, fyp, L.r * (1 + 0.35 * Math.sin(Math.PI * e)), f.k);
+            return p < 1;
+        });
+        if (flights.length || live) request();
+    }
+    function request() { if (!raf) raf = requestAnimationFrame(draw); }
+    function fly(a, b, dur, k, big, delay) {
+        var h = Math.max(L.unit * 0.5, Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.35);
+        flights.push({ a: a, b: b, t0: performance.now() + (delay || 0), dur: dur, k: k, big: big, h: h });
+        request();
+    }
+    function screenPoint(i) {
+        var box = cv.getBoundingClientRect(), c = L.rects[i];
+        return [box.left + c.cx, box.top + c.cy];
+    }
+    function placeArrows() {
+        var a = $('arrows');
+        if (sel === null || !L) { a.hidden = true; return; }
+        var c = L.rects[sel], B = 58, G = 8;
+        a.classList.toggle('v', L.vert);
+        $('goA').textContent = L.vert ? '▲' : '◀';
+        $('goB').textContent = L.vert ? '▼' : '▶';
+        $('goA').setAttribute('aria-label', T('Rải hướng này', 'Sow this way') + ' ' + $('goA').textContent);
+        $('goB').setAttribute('aria-label', T('Rải hướng này', 'Sow this way') + ' ' + $('goB').textContent);
+        var off = cv.offsetLeft, top = cv.offsetTop;
+        if (L.vert) { a.style.left = (off + c.x - B - G) + 'px'; a.style.top = (top + c.cy - B - G / 2) + 'px'; }
+        else { a.style.left = (off + c.cx - B - G / 2) + 'px'; a.style.top = (top + c.y - B - G) + 'px'; }
+        a.hidden = false;
+    }
+    function dirOf(btn) { return L.vert ? (btn === 'A' ? 1 : -1) : (btn === 'A' ? -1 : 1); }
+
+    function say(text) { $('msg').textContent = text; }
+    function hud() {
+        var x = view || s;
+        $('me').textContent = num(Math.max(0, x.sc[ME] - x.debt[ME]));
+        $('ai').textContent = num(Math.max(0, x.sc[AI] - x.debt[AI]));
+        $('debt').textContent = x.debt[ME] ? T('nợ ', 'owes ') + x.debt[ME] : '';
+        $('turn').textContent = turn === ME ? T('Bạn', 'You') : turn === AI ? T('Máy', 'CPU') : '-';
+        $('hMe').classList.toggle('on', turn === ME);
+        $('hAi').classList.toggle('on', turn === AI);
+    }
+    function show(x) { view = x; hud(); request(); }
+
+    // ─── Hoạt ảnh một nước ───────────────────────────────────────────────────
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function animate(side, frames, done) {
+        busy = true;
+        $('fast').hidden = false;
+        var k = 1, caps = 0, why = null;
+        finishAnim = function () {
+            timers.forEach(clearTimeout); timers = []; flights = []; hand = null;
+            $('fast').hidden = true; finishAnim = null;
+            show(null); busy = false;
+            if (!caps && why) say(why);
+            done();
+        };
+        show(frames[0].x);
+        (function step() {
+            if (!round.playing()) return;
+            if (k >= frames.length) return finishAnim();
+            var f = frames[k], prev = frames[k - 1].x, i = f.i, wait = STEP;
+            k++;
+            if (f.kind === 'pick') {
+                hand = { i: i, n: prev.d[i] }; pulses[i] = { t: performance.now() };
+                show(f.x); FX.sound('tap'); wait = STEP * 2;
+            } else if (f.kind === 'drop') {
+                var from = hand ? hand.i : i, sl = L.slots[i];
+                fly([L.rects[from].cx, L.rects[from].cy - L.unit * 0.3], sl[(f.x.d[i] - 1) % sl.length], STEP * 0.95, f.x.d[i] + i);
+                if (hand) hand.n--;
+                later(function () { if (hand) hand.i = i; show(f.x); FX.sound('drop'); }, STEP);
+                wait = STEP * 1.05;
+            } else if (f.kind === 'cap') {
+                caps++;
+                var gain = (f.x.sc[f.side] - prev.sc[f.side]), info = trayInfo(prev, f.side), cell = L.rects[i], mix = clone(prev);
+                mix.d[i] = 0; mix.q[i] = f.x.q[i];
+                hand = null; show(mix);
+                pulses[i] = { t: performance.now(), c: '#34d399' };
+                for (var j = 0; j < Math.min(prev.d[i], 24); j++) fly(L.slots[i][j % L.slots[i].length], traySlot(f.side, info.p + j), STEP * 4, j, false, j * 25);
+                if (cell.shape && prev.q[i]) fly([cell.qx, cell.qy], [L.trays[f.side][0] + L.trays[f.side][2] - L.trays[f.side][3] * 0.5, L.trays[f.side][1] + L.trays[f.side][3] / 2], STEP * 4.5, 0, true);
+                var sp = screenPoint(i);
+                FX.float(sp[0], sp[1] - 10, '+' + gain, f.side === ME ? '#34d399' : '#fb7185', 28);
+                FX.burst(sp[0], sp[1], f.side === ME ? '#fde047' : '#fda4af', 14);
+                FX.sound(f.side === ME ? 'good' : 'bad');
+                later(function () { show(f.x); }, STEP * 4.6);
+                wait = STEP * 5.2;
+            } else if (f.kind === 'stop') {
+                hand = null; show(f.x);
+                why = f.why === 'quan' ? T('Gặp ô quan: hết lượt.', 'A lord square is next: turn over.')
+                    : f.why === 'non' ? T('Quan non (dưới 5 dân): chưa ăn được.', 'Lord square has under 5 stones: cannot capture yet.')
+                    : f.why === 'empty' ? T('Hai ô trống liền: hết lượt.', 'Two empty squares: turn over.') : null;
+                if (f.why === 'non' || (f.why !== 'empty' && !caps)) pulses[i] = { t: performance.now(), c: '#fb7185' };
+                wait = STEP * 2;
+            }
+            later(step, wait);
+        })();
+    }
+    function move(side, cell, dir) {
+        sel = null; hint = false; placeArrows(); say('');
+        var frames = [{ x: clone(s), i: cell, kind: 'start' }];
+        play(s, side, cell, dir, function (x, i, kind, extra) {
+            frames.push({ x: clone(x), i: i, kind: kind, side: extra, why: extra });
+        });
+        animate(side, frames, function () { turns++; next(1 - side); });
+    }
+
+    // ─── Ván ─────────────────────────────────────────────────────────────────
+    function end(early) {
+        if (!early) finish(s);
+        turn = -1; show(null);
+        // Điểm gửi đi không bao giờ âm: một người mới vay dân nhiều lần có thể bị âm,
+        // mà số âm làm hỏng bảng kỷ lục và thử thách giữa bạn bè.
+        var me = Math.max(0, early ? s.sc[ME] - s.debt[ME] : s.sc[ME]), ai = Math.max(0, s.sc[AI] - (early ? s.debt[AI] : 0));
+        var head = early ? T('Hết lượt', 'Round over') : me > ai ? T('Bạn thắng!', 'You win!') : me < ai ? T('Máy thắng', 'The computer wins') : T('Hoà', 'Draw');
+        if (!early) { if (me > ai) { FX.confetti(); FX.sound('win'); } else if (me < ai) FX.sound('lose'); }
+        later(function () {
+            round.end(me, { won: !early && me > ai, chipKey: 'l' + level, heading: head, text: T('Mức ', 'Level ') + LEVELS[level] + ' · ' + T('Bạn ', 'You ') + me + ' – ' + T('Máy ', 'Computer ') + ai });
+            addLevels();
+        }, early ? 0 : 700);
+    }
+    function next(side) {
+        if (!round.playing()) return;
+        turn = side;
+        if (over(s) || turns >= MAX_TURNS) return end();
+        var had = rowSum(s, side) > 0;
+        if (!prepare(s, side)) return end();
+        if (!had) {
+            say(side === ME ? T('Hàng bạn hết dân: lấy 5 điểm trong kho rải lại.', 'Your row is empty: 5 points from your store are put back.') : T('Hàng máy hết dân: máy rải lại 5 dân.', "Computer's row is empty: 5 stones put back."));
+            ROWS[side].forEach(function (i) { pulses[i] = { t: performance.now() }; });
+        }
+        show(null);
+        if (side === AI) {
+            busy = true;
+            later(function () {
+                if (!round.playing()) return;
+                var m = choose(s);
+                pulses[m[0]] = { t: performance.now() };
+                request();
+                later(function () { move(AI, m[0], m[1]); }, reduce ? 60 : 260);
+            }, reduce ? 120 : 420);
+        } else {
+            busy = false;
+            if (turns < 2) { hint = true; say(T('Chạm một ô sáng của bạn để bốc sỏi.', 'Tap one of your glowing squares.')); }
+            else if (had && !$('msg').textContent) say('');
+            request();
+        }
+    }
+    function cellAt(e) {
+        var box = cv.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+        for (var i = 0; i < 12; i++) { var c = L.rects[i]; if (x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h) return i; }
+        return -1;
+    }
+    function choosePit(i) {
+        if (turn !== ME || busy || !round.playing()) return;
+        if (i < 1 || i > 5 || !s.d[i]) {
+            if (i >= 0) { FX.shake(cv); FX.sound('bad'); say(i >= 7 ? T('Đó là hàng của máy. Chọn ô của bạn.', "That is the computer's row. Pick your own.") : T('Ô này trống. Chọn ô có sỏi.', 'This square is empty.')); }
+            sel = null; placeArrows(); request(); return;
+        }
+        sel = sel === i ? null : i; hint = false;
+        pulses[i] = { t: performance.now() }; FX.sound('tap');
+        placeArrows(); request();
+        if (sel !== null) say(L.vert ? T('Chọn hướng rải: ▲ hoặc ▼ (phím mũi tên).', 'Pick a direction: ▲ or ▼ (arrow keys).') : T('Chọn hướng rải: ◀ hoặc ▶ (phím ←/→).', 'Pick a direction: ◀ or ▶ (keys ←/→).'));
+    }
+    cv.addEventListener('pointerdown', function (e) { if (L) choosePit(cellAt(e)); });
+    function go(dir) {
+        if (sel === null || turn !== ME || busy) return;
+        move(ME, sel, dir);
+    }
+    $('goA').onclick = function () { go(dirOf('A')); };
+    $('goB').onclick = function () { go(dirOf('B')); };
+    $('fast').onclick = function () { if (finishAnim) finishAnim(); };
+    $('stop').onclick = function () {
+        if (!round.playing()) return;
+        timers.forEach(clearTimeout); timers = []; flights = []; hand = null; finishAnim = null;
+        $('fast').hidden = true; sel = null; placeArrows();
+        end(true);
+    };
+    $('help').onclick = function () { $('rules').hidden = false; $('rules').querySelector('button').focus({ preventScroll: true }); };
+    $('rules').innerHTML = '<h2>' + T('Luật chơi', 'Rules') + '</h2><ul>' + [
+        T('Chọn một ô dân của bạn và hướng rải: bốc hết, rải mỗi ô một viên (đi qua cả ô quan).', 'Pick one of your squares and a direction: take all stones, drop one per square (lord squares too).'),
+        T('Ô kế tiếp có sỏi: bốc lên rải tiếp.', 'Next square has stones: pick them up and keep sowing.'),
+        T('Ô kế trống, ô sau có sỏi: ăn hết ô đó; lại trống – có sỏi thì ăn tiếp.', 'Next is empty and the one after has stones: capture it; repeat for chains.'),
+        T('Gặp ô quan hoặc hai ô trống liền: hết lượt.', 'A lord square or two empty squares: turn over.'),
+        T('Quan non: ô quan còn quan mà dưới 5 dân thì chưa ăn được.', 'A lord square with its lord and under 5 stones cannot be captured.'),
+        T('Hàng hết dân: lấy 5 điểm trong kho rải lại (thiếu thì vay máy, trả cuối ván).', 'Empty row: put back 5 points from your store (borrow if short, repay at the end).'),
+        T('Hết cả hai quan: mỗi bên thu sỏi trên hàng mình. Quan 10 điểm, dân 1 điểm.', 'Both lords gone: each side takes the stones on its row. Lord 10, stone 1.'),
+    ].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button class="go">' + T('Đã hiểu', 'Got it') + '</button>';
+    $('rules').querySelector('button').onclick = function () { $('rules').hidden = true; };
+    addEventListener('keydown', function (e) {
+        if (!round.playing() || !$('rules').hidden) return;
+        if (finishAnim && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); finishAnim(); return; }
+        var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: L && L.vert ? 1 : 0, ArrowDown: L && L.vert ? -1 : 0 }[e.key];
+        if (sel !== null && d) { e.preventDefault(); go(d); return; }
+        if (e.key === 'Escape') { sel = null; placeArrows(); request(); }
+        if (/^[1-5]$/.test(e.key)) choosePit(+e.key);
+    });
+    addEventListener('resize', layout);
+    function addLevels() {
+        var cover = document.querySelector('.cover'), box = document.createElement('div');
+        box.className = 'levels';
+        LEVELS.forEach(function (name, k) {
+            var b = document.createElement('button');
+            b.textContent = name;
+            b.setAttribute('aria-pressed', String(k === level));
+            b.onclick = function () { level = k; box.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-pressed', String(j === k)); }); };
+            box.appendChild(b);
+        });
+        cover.insertBefore(box, cover.querySelector('.go'));
+    }
+
+    s = fresh(); turns = 0;
+    var round = Round({
+        title: T('Ô ăn quan', 'O An Quan'),
+        help: T('Bốc sỏi ở hàng của bạn, rải quanh bàn và ăn quân của máy. Nhiều điểm hơn là thắng.', 'Sow stones around the board and capture. More points wins.'),
+        chip: {}, // bàn kín khung và game đã có dòng chỉ dẫn từng lượt: không thêm bong bóng
+        start: function () {
+            s = fresh(); turns = 0; sel = null; flights = []; hand = null; view = null; pulses = {};
+            say(''); layout();
+            next(ME);
+        },
+    });
+    addLevels();
+    FX.soundButton($('foot'));
+    layout();
+})();

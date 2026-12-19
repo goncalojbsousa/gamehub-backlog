@@ -3702,7 +3702,7 @@ const vi = {
     "story.lockedText":
         "Chương này đang chờ hành tinh của nhóm lên cấp {level}.",
     "story.chipAlt":
-        "Chíp, robot hoa tiêu của Trạm 9K",
+        "Chíp, chú cáo hoa tiêu của Trạm 9K",
     "story.tet.title":
         "Mục tiêu Tết của {group}",
     "story.tet.count":
@@ -5707,7 +5707,11 @@ const vi = {
     "seo.chip.title":
         "Điện thoại của Chíp: 7 ngày khám phá Trái Đất",
     "seo.chip.description":
-        "Mỗi ngày một tin nhắn từ Chíp, robot hoa tiêu: chuyện thật về gió, mưa, các mùa, chọn câu trả lời rồi chơi một game nhỏ. Miễn phí.",
+        "Mỗi ngày một tin nhắn từ Chíp, chú cáo hoa tiêu: chuyện thật về gió, mưa, các mùa, chọn câu trả lời rồi chơi một game nhỏ. Miễn phí.",
+    "seo.chipFamily.title":
+        "Họ nhà Cún: gia đình của Chíp",
+    "seo.chipFamily.description":
+        "Gặp mười thành viên Họ nhà Cún, gia đình bốn đời của Chíp: ông bà kể chuyện Trái Đất, bố đóng 9KShip, mẹ lái 9KCar, anh chị em dẫn các chặng hành tinh.",
     "chip.open":
         "Tin nhắn của Chíp",
     "chip.new":
@@ -5760,6 +5764,16 @@ const vi = {
         "Mở bầu trời",
     "owngame.g9k-co-vua-thang-dau.title":
         "Cờ vua Thang Đấu",
+    "garage.homeCard":
+        "Garage",
+    "garage.homeCardLabel":
+        "Mở Garage của Chip",
+    "chip.garage.title":
+        "Garage của Chip",
+    "chip.garage.desc":
+        "Mũ, kính, khăn cho Chip và đồ lắp cho tàu 9KShip. Chơi game, đi Hành trình là nhận, biết trước sẽ nhận gì.",
+    "chip.garage.cta":
+        "Mở Garage",
 };
 
 export type TranslationKey = keyof typeof vi;

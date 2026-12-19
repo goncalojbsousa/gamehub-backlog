@@ -3700,7 +3700,7 @@ const ar: Catalogue = {
     "story.lockedText":
         "هذا الفصل بانتظار وصول كوكبكم إلى المستوى {level}.",
     "story.chipAlt":
-        "تشيب، الروبوت الملّاح في محطة 9K",
+        "تشيب، الثعلب الملّاح في محطة 9K",
     "story.tet.title":
         "هدف تيت لمجموعة {group}",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const ar: Catalogue = {
     "seo.chip.title":
         "هاتف Chíp: 7 أيام لاكتشاف الأرض",
     "seo.chip.description":
-        "رسالة كل يوم من Chíp، الروبوت الملاح: حقائق عن الرياح والمطر والفصول، اختر إجابة ثم العب لعبة قصيرة. مجانًا.",
+        "رسالة كل يوم من Chíp، الثعلب الملاح: حقائق عن الرياح والمطر والفصول، اختر إجابة ثم العب لعبة قصيرة. مجانًا.",
+    "seo.chipFamily.title":
+        "عائلة كون: عائلة تشيب",
+    "seo.chipFamily.description":
+        "تعرّف إلى أفراد عائلة كون العشرة عبر أربعة أجيال: الجدّان يرويان حكايات الأرض، والأب يبني 9KShip، والأم تقود 9KCar.",
     "chip.open":
         "رسائل Chíp",
     "chip.new":
@@ -5758,6 +5762,16 @@ const ar: Catalogue = {
         "افتح السماء",
     "owngame.g9k-co-vua-thang-dau.title":
         "سلّم الشطرنج",
+    "garage.homeCard":
+        "المرآب",
+    "garage.homeCardLabel":
+        "افتح مرآب Chip",
+    "chip.garage.title":
+        "مرآب Chip",
+    "chip.garage.desc":
+        "قبعات ونظارات وأوشحة لـ Chip، وقطع للمركبة 9KShip. تحصل عليها باللعب والتقدم في الرحلة، وتعرف دائمًا ما الذي سيأتي بعد ذلك.",
+    "chip.garage.cta":
+        "افتح المرآب",
 };
 
 export default ar;

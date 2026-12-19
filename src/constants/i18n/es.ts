@@ -3700,7 +3700,7 @@ const es: Catalogue = {
     "story.lockedText":
         "Este capítulo espera a que el planeta llegue al nivel {level}.",
     "story.chipAlt":
-        "Chíp, el robot navegante de la Estación 9K",
+        "Chíp, el zorro navegante de la Estación 9K",
     "story.tet.title":
         "Meta de Tết de {group}",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const es: Catalogue = {
     "seo.chip.title":
         "El teléfono de Chíp: 7 días explorando la Tierra",
     "seo.chip.description":
-        "Un mensaje al día de Chíp, el robot navegante: historias reales sobre el viento, la lluvia y las estaciones; elige una respuesta y juega un minijuego. Gratis.",
+        "Un mensaje al día de Chíp, el zorro navegante: historias reales sobre el viento, la lluvia y las estaciones; elige una respuesta y juega un minijuego. Gratis.",
+    "seo.chipFamily.title":
+        "La familia Cún: la familia de Chíp",
+    "seo.chipFamily.description":
+        "Conoce a los diez miembros de la familia Cún, cuatro generaciones: los abuelos cuentan historias de la Tierra, papá construye la 9KShip, mamá conduce el 9KCar.",
     "chip.open":
         "Mensajes de Chíp",
     "chip.new":
@@ -5758,6 +5762,16 @@ const es: Catalogue = {
         "Abrir el cielo",
     "owngame.g9k-co-vua-thang-dau.title":
         "Escalera de ajedrez",
+    "garage.homeCard":
+        "Garaje",
+    "garage.homeCardLabel":
+        "Abrir el garaje de Chip",
+    "chip.garage.title":
+        "El garaje de Chip",
+    "chip.garage.desc":
+        "Gorros, gafas y bufandas para Chip, y piezas para la 9KShip. Se ganan jugando y avanzando en el Viaje, y siempre sabes qué viene después.",
+    "chip.garage.cta":
+        "Abrir el garaje",
 };
 
 export default es;

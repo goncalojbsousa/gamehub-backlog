@@ -3700,7 +3700,7 @@ const hi: Catalogue = {
     "story.lockedText":
         "यह अध्याय आपके ग्रह के स्तर {level} तक पहुँचने का इंतज़ार कर रहा है।",
     "story.chipAlt":
-        "चिप, स्टेशन 9K का नेविगेटर रोबोट",
+        "चिप, स्टेशन 9K की नेविगेटर लोमड़ी",
     "story.tet.title":
         "{group} का टेट लक्ष्य",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const hi: Catalogue = {
     "seo.chip.title":
         "Chíp का फ़ोन: 7 दिन पृथ्वी की खोज",
     "seo.chip.description":
-        "नेविगेटर रोबोट Chíp से हर दिन एक संदेश: हवा, बारिश और मौसम की सच्ची बातें, एक जवाब चुनें, फिर एक छोटा गेम खेलें। मुफ़्त।",
+        "नेविगेटर लोमड़ी Chíp से हर दिन एक संदेश: हवा, बारिश और मौसम की सच्ची बातें, एक जवाब चुनें, फिर एक छोटा गेम खेलें। मुफ़्त।",
+    "seo.chipFamily.title":
+        "कुन परिवार: Chip का परिवार",
+    "seo.chipFamily.description":
+        "कुन परिवार की चार पीढ़ियों के दस सदस्यों से मिलें: दादा-दादी पृथ्वी की कहानियाँ सुनाते हैं, पापा 9KShip बनाते हैं, मम्मी 9KCar चलाती हैं।",
     "chip.open":
         "Chíp के संदेश",
     "chip.new":
@@ -5758,6 +5762,16 @@ const hi: Catalogue = {
         "आकाश खोलो",
     "owngame.g9k-co-vua-thang-dau.title":
         "शतरंज सीढ़ी",
+    "garage.homeCard":
+        "गैराज",
+    "garage.homeCardLabel":
+        "Chip का गैराज खोलें",
+    "chip.garage.title":
+        "Chip का गैराज",
+    "chip.garage.desc":
+        "Chip के लिए टोपी, चश्मे और स्कार्फ़, और 9KShip के पुर्ज़े। खेलकर और यात्रा में आगे बढ़कर पाएँ, और हमेशा पता रहे कि आगे क्या मिलेगा।",
+    "chip.garage.cta":
+        "गैराज खोलें",
 };
 
 export default hi;
