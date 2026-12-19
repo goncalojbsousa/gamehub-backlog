@@ -2838,7 +2838,7 @@ const ar: Catalogue = {
     "finder.say.mood.thrill":
         "سريع وحماسي",
     "finder.say.time.short":
-        "5 دقائق فقط",
+        "بضع دقائق فقط",
     "finder.say.time.long":
         "طوال المساء",
     "finder.say.company.two":
@@ -5808,6 +5808,8 @@ const ar: Catalogue = {
         "Chip الكبير",
     "chip.growth.navigator":
         "Chip الملّاح",
+    "search.finderLine":
+        "اختار المساعد لك بعض الألعاب في الأسفل.",
 };
 
 export default ar;

@@ -12,7 +12,14 @@ import { idsFromPlayParam, isStudioSlug } from './shared';
  * game's address or a studio slug (studio games live in the database; the page
  * itself decides those). A malformed segment counts as unknown.
  */
+/**
+ * Routes that sit beside `/play/[id]` (src/app/play/<name>/route.ts): never a game, never a 404.
+ * Without this the soft-404 answered 404 to /play/random, the 🎲 button under every game.
+ */
+export const PLAY_STATIC_ROUTES: ReadonlySet<string> = new Set(['random']);
+
 export function playParamKnown(segment: string, known: ReadonlySet<string>): boolean {
+    if (PLAY_STATIC_ROUTES.has(segment)) return true;
     let param: string;
     try {
         param = decodeURIComponent(segment);
