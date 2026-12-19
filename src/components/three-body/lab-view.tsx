@@ -34,8 +34,23 @@ import {
     type Sim,
 } from '@/src/lib/astro/three-body';
 import { useTbFetch, useWindowSteps } from './use-tb';
+import { ballUrl } from '@/src/components/journey/solar/surface-image';
+import { ImageCredit } from '@/src/components/journey/solar/image-credit';
 import { LightTimeCard } from './light-time-card';
 import { BADGE_STEPS, ORBIT_LAB_WINDOW, STEPS } from '@/src/lib/astro/orbit-lab-window';
+
+/** A soft round glow (stars, the Sun) of radius `r` in an "r,g,b" colour. */
+function glow(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rgb: string) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},0.55)`);
+    g.addColorStop(0.3, `rgba(${rgb},0.18)`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+}
+const hexRgb = (h: string) => `${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)}`;
 
 const Lab3d = dynamic(() => import('./lab-3d'), { ssr: false });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
@@ -93,6 +108,8 @@ export function LabView({ groupId }: { groupId?: string }) {
     const [frame3d, setFrame3d] = useState(0);
 
     const canvas = useRef<HTMLCanvasElement>(null);
+    /** The real Sun, Earth and Moon (64 px balls, surface-image.ts), drawn once they have loaded. */
+    const balls = useRef<Record<string, HTMLImageElement>>({});
     const sim = useRef<Sim | null>(null);
     const e0 = useRef(0);
     const trail = useRef<Float64Array[]>([]);
@@ -155,7 +172,10 @@ export function LabView({ groupId }: { groupId?: string }) {
         const ctx = el.getContext('2d');
         if (!ctx) return;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = '#020617';
+        const bg = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.75);
+        bg.addColorStop(0, '#0b1430');
+        bg.addColorStop(1, '#01030b');
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
         const f = frameOf();
         const k = Math.min(W, H) / 2 / f.radius;
@@ -245,13 +265,35 @@ export function LabView({ groupId }: { groupId?: string }) {
                 ctx.lineTo(px + Math.cos(a - 2.5) * 8, py + Math.sin(a - 2.5) * 8);
                 ctx.fill();
             } else {
-                ctx.fillStyle = look.color;
-                ctx.shadowColor = look.color;
-                ctx.shadowBlur = i === picked && status === 'setup' ? 14 : 6;
-                ctx.beginPath();
-                ctx.arc(px, py, look.px, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.shadowBlur = 0;
+                const ball = balls.current[look.key];
+                if (ball?.complete && ball.naturalWidth) {
+                    // A real body: its picture, a glow for the Sun, the night side away from the Sun (body 0).
+                    const r = look.px * (look.key === 'sun' ? 1.6 : 1.5);
+                    if (look.key === 'sun') glow(ctx, px, py, r * 4.5, '255,200,90');
+                    ctx.drawImage(ball, px - r * 1.08, py - r * 1.08, r * 2.16, r * 2.16);
+                    if (look.key !== 'sun' && p.looks[0].key === 'sun') {
+                        const a = Math.atan2(py - sy(x[1]), px - sx(x[0]));
+                        const g = ctx.createLinearGradient(px - Math.cos(a) * r, py - Math.sin(a) * r, px + Math.cos(a) * r, py + Math.sin(a) * r);
+                        g.addColorStop(0, 'rgba(1,3,11,0)');
+                        g.addColorStop(0.46, 'rgba(1,3,11,0)');
+                        g.addColorStop(0.6, 'rgba(1,3,11,0.72)');
+                        g.addColorStop(1, 'rgba(1,3,11,0.9)');
+                        ctx.fillStyle = g;
+                        ctx.beginPath();
+                        ctx.arc(px, py, r + 0.3, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                } else {
+                    // A star (or a body whose picture has not come): a glowing point in its colour.
+                    glow(ctx, px, py, look.px * 3.2, hexRgb(look.color));
+                    ctx.fillStyle = look.color;
+                    ctx.shadowColor = look.color;
+                    ctx.shadowBlur = i === picked && status === 'setup' ? 14 : 6;
+                    ctx.beginPath();
+                    ctx.arc(px, py, look.px, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
                 if (i === picked && status === 'setup') {
                     ctx.strokeStyle = '#ffffff';
                     ctx.lineWidth = 1.5;
@@ -264,7 +306,7 @@ export function LabView({ groupId }: { groupId?: string }) {
             if (i !== f.follow || !axes) {
                 ctx.font = '600 13px system-ui, sans-serif';
                 const w = ctx.measureText(name).width;
-                const g = look.px + 5;
+                const g = look.px * (balls.current[look.key]?.naturalWidth ? 1.6 : 1) + 5;
                 const spot = [
                     { x: px + g, y: py - g - 14 },
                     { x: px - g - w, y: py - g - 14 },
@@ -281,6 +323,18 @@ export function LabView({ groupId }: { groupId?: string }) {
             }
         }
     }, [positionsNow, frameOf, axes, p, picked, status, t]);
+
+    // Load the three real bodies once; draw again as each arrives.
+    useEffect(() => {
+        for (const key of ['sun', 'earth', 'moon'] as const) {
+            if (balls.current[key]) continue;
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => draw();
+            img.src = ballUrl(key);
+            balls.current[key] = img;
+        }
+    }, [draw]);
 
     useEffect(() => {
         draw();
@@ -480,6 +534,7 @@ export function LabView({ groupId }: { groupId?: string }) {
                     <p className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6 text-center text-xs text-white/90">{t('tb.lab.dragHint')}</p>
                 ) : null}
             </div>
+            {preset === 'sun-earth-moon' ? <ImageCredit className="px-3 pb-2 pt-1" /> : null}
         </section>
     );
 

@@ -22,7 +22,7 @@ import { BY_DISTANCE, isOwned, bodyName, bodyPosition, bodyState, canReview, sta
 import { SolarMap2d } from './solar-map-2d';
 import { useAstroPresence } from '@/src/components/astro/use-presence';
 import { shipBase, useShip, type ShipRef } from './use-ship';
-import { ChipLine, Notice, PlayLink, ShipHeader, StateBadge, pageWrap, card } from './ui';
+import { ChipLine, ImageCredit, Notice, PlayLink, ShipHeader, StateBadge, pageWrap, card } from './ui';
 
 const Solar3d = dynamic(() => import('./solar-3d'), { ssr: false });
 
@@ -110,7 +110,7 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                 {at ? (
                     show3d ? (
                         <>
-                            <Solar3d at={at} mode={mode} states={states} label={t('j2.system.title')} axes={axes} selected={selected} onReady={on3dReady} onFail={on3dFail} />
+                            <Solar3d at={at} mode={mode} states={states} names={names} label={t('j2.system.title')} axes={axes} selected={selected} onReady={on3dReady} onFail={on3dFail} />
                             {!ready3d ? <p className="absolute inset-0 flex items-center justify-center text-sm text-white/80">{t('j2.loading3d')}</p> : null}
                         </>
                     ) : (
@@ -154,6 +154,7 @@ export function SolarSystemView({ ship: ref }: { ship: ShipRef }) {
                 <ModeSwitch mode={mode} onChange={setMode} />
                 {at ? <AxesReadout at={at} axes={axes} onAxes={setAxes} selected={selected} onSelect={setPicked} names={names} mode={mode} picking={!show3d} /> : null}
                 <TimeControls offset={offset} setOffset={setOffset} playing={playing} setPlaying={setPlaying} dateText={dateText} />
+                <ImageCredit />
             </div>
         </section>
     );

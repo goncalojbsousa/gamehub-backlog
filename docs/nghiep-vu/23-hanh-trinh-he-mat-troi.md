@@ -188,6 +188,7 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 - **Nút "Trục XYZ"** (mặc định bật, cả 2D và 3D): trục X đỏ, Y xanh lá, Z xanh dương đi qua Mặt Trời, ghi "0, 0, 0" ở gốc, nửa âm vẽ mờ, có vạch 1, 5, 10, 20, 30 AU. Chọn một thiên thể (bấm vào hành tinh hoặc chọn trong danh sách; mặc định là hành tinh tàu đang tới) để đọc X, Y, Z và khoảng cách tới Mặt Trời bằng AU; trên hình có đường chiếu của nó xuống trục (2D) hoặc xuống mặt phẳng hoàng đạo rồi về gốc (3D). Ảnh hưởng của chế độ: "Thật" thì các vạch AU cách đều; "Dễ nhìn" thì trục bị nén như quỹ đạo nên vạch sít dần ra ngoài. Hướng, dấu và con số toạ độ không đổi theo chế độ.
 - **Trang nhóm** có menu "Hệ toạ độ X·Y·Z" (thay bảng toạ độ của nguyên mẫu): đọc toạ độ thật hôm nay của Mặt Trời, Trái Đất và hành tinh đang tới, và mở Hệ Mặt Trời có trục. Không có ô nhập toạ độ.
 - **Vị trí của chính nhóm** (mục 18, luật 1): tàu nhóm nằm đúng chỗ thiên thể của chặng đang đi, cùng hệ toạ độ này.
+- **Hình ảnh thật** (19/12/2026, `docs/research/he-mat-troi-dep.md`): bề mặt các thiên thể là ảnh thật (Solar System Scope CC BY 4.0 từ dữ liệu NASA; Trái Đất NASA Blue Marble), nằm trong `public/planets/solar/`, hai cỡ 1024/2048, bản vẽ bằng mã làm dự phòng. 3D có khí quyển ở nửa ngày, quầng Mặt Trời, vành Sao Thổ thật, nền Ngân Hà và sao Yale đúng vị trí, quỹ đạo màu mờ dần phía sau hành tinh. 2D và con dấu hộ chiếu dùng quả cầu dựng sẵn từ cùng ảnh, nửa tối quay ra xa Mặt Trời. Ghi công hiện dưới hình.
 
 ## 10. Chíp: câu chuyện mới
 

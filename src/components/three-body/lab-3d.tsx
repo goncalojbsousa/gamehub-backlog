@@ -9,7 +9,11 @@
 import { useEffect, useRef } from 'react';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { PRESETS, type PresetId } from '@/src/lib/astro/three-body';
-import { THREE, disposeTree, makeRenderer } from '@/src/components/journey/solar/three-bits';
+import { THREE, animate, atmosphere, disposeTree, makeRenderer, realSky, realSurface, sunGlow, surfaceTexture } from '@/src/components/journey/solar/three-bits';
+import { preferBig } from '@/src/components/journey/solar/surface-image';
+
+/** The bodies with a real picture; the others (other stars, the figure-eight's three) are glowing points. */
+const REAL = new Set(['sun', 'earth', 'moon']);
 import { axesGroup } from '@/src/components/journey/solar/solar-3d';
 
 const EDGE = 100;
@@ -35,7 +39,13 @@ interface Scene {
 function build(box: HTMLDivElement, preset: PresetId, originLabel: string): Scene {
     const renderer = makeRenderer(box);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020617);
+    scene.background = new THREE.Color(0x01030b);
+    // Hệ Mặt Trời đẹp: the real sky behind, kept round the camera.
+    const sky = realSky(1800, preferBig());
+    scene.add(sky);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+    const sunLight = new THREE.PointLight(0xfff4e0, 2.6, 0, 0);
+    scene.add(sunLight);
     const camera = new THREE.PerspectiveCamera(45, box.clientWidth / Math.max(1, box.clientHeight), 0.1, 4000);
     camera.up.set(0, 0, 1);
     camera.position.set(-60, -230, 150);
@@ -49,19 +59,41 @@ function build(box: HTMLDivElement, preset: PresetId, originLabel: string): Scen
         scene.add(line);
         return line;
     });
+    const airs: ReturnType<typeof atmosphere>[] = [];
     const balls = looks.map((l) => {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(l.px * 0.7, 20, 14), new THREE.MeshBasicMaterial({ color: l.color }));
+        const r = l.px * 0.7;
+        let m: THREE.Mesh;
+        if (REAL.has(l.key)) {
+            const id = l.key as 'sun' | 'earth' | 'moon';
+            const mat = id === 'sun' ? new THREE.MeshBasicMaterial({ map: surfaceTexture('sun', 128) }) : new THREE.MeshLambertMaterial({ map: surfaceTexture(id, 128) });
+            realSurface(id, false, mat);
+            m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 16), mat);
+            if (id === 'sun') m.add(sunGlow(r, 8));
+            if (id === 'earth') {
+                const a = atmosphere(r, 0x6aa8ff, 1.3);
+                m.add(a);
+                airs.push(a);
+            }
+        } else {
+            m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 14), new THREE.MeshBasicMaterial({ color: l.color }));
+            const glow = sunGlow(r, 6);
+            (glow.material as THREE.SpriteMaterial).color.set(l.color);
+            m.add(glow);
+        }
         scene.add(m);
         return m;
     });
-    let live = true;
-    const tick = () => {
-        if (!live) return;
+    const sunIndex = looks.findIndex((l) => l.key === 'sun');
+    sunLight.visible = sunIndex >= 0;
+    const stop = animate(() => {
         controls.update();
+        sky.position.copy(camera.position);
+        if (sunIndex >= 0) {
+            sunLight.position.copy(balls[sunIndex].position);
+            for (const a of airs) a.userData.sun.copy(sunLight.position).sub(a.parent!.position).normalize();
+        }
         renderer.render(scene, camera);
-        requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+    });
     const ro = new ResizeObserver(() => {
         const w = box.clientWidth, h = box.clientHeight;
         renderer.setSize(w, h);
@@ -89,7 +121,7 @@ function build(box: HTMLDivElement, preset: PresetId, originLabel: string): Scen
             if (now) balls.forEach((b, i) => b.position.set(...at(now, i, 1)));
         },
         dispose() {
-            live = false;
+            stop();
             ro.disconnect();
             controls.dispose();
             disposeTree(scene);

@@ -10,6 +10,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { roadOf, stampDate, type JourneyPayload, type StampOut } from './model';
 import { StageDisc } from './stage-disc';
+import { ImageCredit } from '@/src/components/journey/solar/image-credit';
 import { stageKey } from './journey-panel';
 import { LightShort } from '@/src/components/three-body/signal-line';
 
@@ -60,6 +61,7 @@ export function Passport({ data, onShare, headingId = 'jr-passport' }: { data: J
                     );
                 })}
             </ol>
+            <ImageCredit className="mt-2" />
         </section>
     );
 }
