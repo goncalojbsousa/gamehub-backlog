@@ -440,7 +440,7 @@
         var head = early ? T('Hết lượt', 'Round over') : me > ai ? T('Bạn thắng!', 'You win!') : me < ai ? T('Máy thắng', 'The computer wins') : T('Hoà', 'Draw');
         if (!early) { if (me > ai) { FX.confetti(); FX.sound('win'); } else if (me < ai) FX.sound('lose'); }
         later(function () {
-            round.end(me, { heading: head, text: T('Mức ', 'Level ') + LEVELS[level] + ' · ' + T('Bạn ', 'You ') + me + ' – ' + T('Máy ', 'Computer ') + ai });
+            round.end(me, { won: !early && me > ai, chipKey: 'l' + level, heading: head, text: T('Mức ', 'Level ') + LEVELS[level] + ' · ' + T('Bạn ', 'You ') + me + ' – ' + T('Máy ', 'Computer ') + ai });
             addLevels();
         }, early ? 0 : 700);
     }
@@ -538,6 +538,7 @@
     var round = Round({
         title: T('Ô ăn quan', 'O An Quan'),
         help: T('Bốc sỏi ở hàng của bạn, rải quanh bàn và ăn quân của máy. Nhiều điểm hơn là thắng.', 'Sow stones around the board and capture. More points wins.'),
+        chip: {}, // bàn kín khung và game đã có dòng chỉ dẫn từng lượt: không thêm bong bóng
         start: function () {
             s = fresh(); turns = 0; sel = null; flights = []; hand = null; view = null; pulses = {};
             say(''); layout();

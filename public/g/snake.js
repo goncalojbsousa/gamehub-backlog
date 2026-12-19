@@ -150,6 +150,7 @@
     var round = Round({
         title: T('Rắn săn mồi', 'Snake'),
         help: T('Ăn táo để dài ra, đừng đâm tường hay cắn vào mình.', 'Eat apples to grow; don\'t hit a wall or yourself.'),
+        chip: {}, // lượt đầu đã có dòng chỉ cách vuốt giữa bàn: không thêm bong bóng
         start: function () {
             var mid = Math.floor(N / 2);
             snake = [[mid, mid], [mid - 1, mid], [mid - 2, mid]];

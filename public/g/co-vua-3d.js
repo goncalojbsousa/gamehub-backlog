@@ -573,7 +573,7 @@
         var line = T('Mức ', 'Level ') + LEVELS[level].name + ' · ' + myMoves + T(' nước của bạn', ' moves by you');
         $('msg').textContent = '';
         setTimeout(function () {
-            round.end(score, { heading: head, text: result === 'draw' ? DRAW_WHY[st] + ' ' + line : line });
+            round.end(score, { won: result === 'win', chipKey: 'l' + level, heading: head, text: result === 'draw' ? DRAW_WHY[st] + ' ' + line : line });
             addLevels();
         }, result === 'quit' ? 0 : 1100);
     }
@@ -607,6 +607,7 @@
         title: T('Cờ vua 3D', 'Chess 3D'),
         help: T('Bạn cầm quân trắng. Chạm một quân rồi chạm ô sáng để đi. Chiếu hết vua đen để thắng; thắng càng nhanh, điểm càng cao. Kéo để xoay bàn.',
             'You play White. Tap a piece, then a glowing square. Checkmate the black king to win; faster wins score more. Drag to turn the board.'),
+        chip: {}, // chỉ màn chờ và màn kết quả: bàn 3D kín khung, bong bóng sẽ che quân
         start: function () {
             s = C.start(); over = false; busy = false; selected = -1; legal = []; lastMove = null; myMoves = 0; moveLog = [];
             az = 0; el = baseEl();

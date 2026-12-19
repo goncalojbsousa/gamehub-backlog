@@ -459,6 +459,7 @@
         title: T('Xây tháp', 'Tower Stack'),
         help: T('Chạm để thả khối nhà, chồng tháp thật cao. Rơi hỏng 3 khối là hết lượt.',
             'Tap to drop each block and stack the tallest tower. Drop 3 and the round is over.'),
+        chip: {}, // chạm đâu cũng là thả khối, và game đã có dòng "Chạm để thả": không thêm bong bóng
         start: function () {
             tower = []; cur = null; lives = MAX_LIVES; combo = 0; best = 0; t = 0; swayX = 0;
             hardMode = false; ropeF = 0.4; waitT = 0.2; endT = -1; flash = 0; pops = []; parts = []; rings = []; dropped = 0; over = false;
