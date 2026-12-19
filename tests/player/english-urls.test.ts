@@ -34,7 +34,7 @@ const APPROVED = new Set(
     mandarin square capturing gomoku chess ladder opponents chain fold kit
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
-    sunshade trophy blossom`.split(/\s+/).filter(Boolean),
+    sunshade trophy blossom back build`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

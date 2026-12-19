@@ -9,11 +9,10 @@
  *   - Chip: every accessory layer uses the box of docs/brand/chip-fox/chip-toan-than.svg
  *     ("6 0 196 206"), so <img> tags stacked in one square line up exactly.
  *     Chip himself (chip-base.svg) is copied unchanged from that file: this tool does not redraw him.
- *   - 9KShip, 9KCar, Xe ủi tuyết: drawn by the session of PR #187 (docs/brand/chip-fox/9kship.svg,
- *     chip-lai-9kcar.svg, chip-lai-xe-ui-tuyet.svg), copied here unchanged like Chip.
- *     Ship parts are drawn round a ship at x 72–128 (ANCHOR) and moved onto 9KShip's wider hull
- *     (x ≈ 58–142 in its box "-12 -14 224 224") by FIT_TO_SHIP: side parts shift out, middle
- *     parts widen. Re-check with --board if 9KShip changes shape.
+ *   - 9KShip, 9KCar, 9KPlow and the nine 9KShip parts come from tools/brand/9kship/ships.cjs
+ *     (PR #195): one picture per vehicle and paint in the box "0 0 200 240" (ground y 206),
+ *     9kship-build-25/50/75 while the hull is not done, and each part as <id>.svg (in front of
+ *     the ship) and/or <id>-back.svg (behind it). The page stacks them (garage-view.tsx, VEHICLE).
  *   - Every item also gets <id>-icon.svg, cropped for its grid tile.
  *
  *   node tools/brand/chip-items/make.cjs           → public/brand/chip-items/*.svg
@@ -57,7 +56,6 @@ function star(x, y, r) {
 const starPath = (x, y, r, fill = C.gold) => `<path d="${star(x, y, r)}" fill="${fill}" stroke="${C.night}" stroke-width="1.8" stroke-linejoin="round"/>`;
 
 const CHIP_BOX = '6 0 196 206';
-const SHIP_BOX = '-12 -14 224 224'; // = docs/brand/chip-fox/9kship.svg
 
 // ─────────────────────────────────────────────────────────────── Chip's accessories
 // Landmarks of Chip standing (chip-fox make.cjs): head 38–162 × 30–130, ear tips (42,10) (158,10),
@@ -175,167 +173,10 @@ const ACC = {
     },
 };
 
-// ─────────────────────────────────────────────────────────────── 9KShip parts
-/** Where the parts below were drawn round (a ship at x 72–128, y 18–190). */
-const ANCHOR = { left: 72, right: 128, top: 18, shoulder: 44, base: 190, mid: 100 };
-/** How each part is moved onto 9KShip (hull x ≈ 58–142, window centre ≈ (100, 79), base ≈ y 186). */
-const FIT_TO_SHIP = {
-    'part-legs': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -8)',
-    'part-chute': 'translate(14 -6)',
-    'part-heat-shield': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 -4)',
-    // Left side, between the solar wing and the fin.
-    'part-sunshade': 'translate(-20 80) scale(1 0.65)',
-    // At window height, pushed clear of the hull.
-    'part-solar': 'translate(100 0) scale(1.15 1) translate(-100 0) translate(0 -36)',
-    'part-dish': 'translate(10 -10)',
-    // Mirrored to the right side, above the parachute pod.
-    'part-lamp': 'translate(14 -40) translate(200 0) scale(-1 1)',
-    // Under the "9K", above the orange band.
-    'part-foil': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 22)',
-    'part-filter': 'translate(100 0) scale(1.5 1) translate(-100 0) translate(0 34)',
-};
-
-const PART = {
-    // Stage 1: the four steps of building the ship. Icons only: on the ship they ARE the ship (PR #187).
-    'part-frame': {
-        icon: [
-            `<path d="M70 196V58L100 22L130 58V196" fill="none" ${ol()}/>`,
-            `<path d="M70 196L130 150L70 104L130 58M130 196L70 150L130 104L70 58" stroke="${X.steelDark}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
-            `<path d="M66 150H134M66 104H134M66 58H134" stroke="${C.night}" stroke-width="4" stroke-linecap="round"/>`,
-            `<path d="M54 200H146" stroke="${C.night}" stroke-width="6" stroke-linecap="round"/>`,
-        ],
-        box: '40 10 120 200',
-    },
-    'part-hull': {
-        icon: [
-            `<path d="M62 40Q100 26 138 40V180Q100 194 62 180Z" fill="${C.cream}" ${ol()}/>`,
-            `<path d="M62 86Q100 100 138 86M62 134Q100 148 138 134" stroke="${C.night}" stroke-width="2.6" fill="none"/>`,
-            ...[52, 98, 146].flatMap((y) => [76, 100, 124].map((x) => `<circle cx="${x}" cy="${y + (x === 100 ? 6 : 0)}" r="3" fill="${X.steelDark}"/>`)),
-            `<path d="M74 50Q86 44 98 44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>`,
-        ],
-        box: '44 20 112 180',
-    },
-    'part-engines': {
-        icon: [
-            `<rect x="56" y="40" width="88" height="40" rx="10" fill="${X.steel}" ${ol()}/>`,
-            ...[78, 122].map((x) => `<path d="M${x - 12} 80L${x - 22} 140H${x + 22}L${x + 12} 80Z" fill="${X.steelDark}" ${ol()}/><ellipse cx="${x}" cy="140" rx="22" ry="6" fill="${C.night}"/>`),
-            `<path d="M66 50H134" stroke="#fff" stroke-width="4" opacity="0.6" stroke-linecap="round"/>`,
-            starPath(100, 60, 8),
-        ],
-        box: '40 30 120 124',
-    },
-    'part-nose': {
-        icon: [
-            `<path d="M62 160C62 100 80 50 100 26C120 50 138 100 138 160Z" fill="${C.cream}" ${ol()}/>`,
-            `<path d="M70 120Q100 130 130 120" stroke="${C.blue}" stroke-width="8" fill="none"/>`,
-            `<circle cx="100" cy="88" r="16" fill="${X.sky}" stroke="${C.blue}" stroke-width="6"/><circle cx="100" cy="88" r="19" fill="none" ${ol()}/>`,
-            `<path d="M100 26V12" stroke="${C.night}" stroke-width="4" stroke-linecap="round"/>`,
-            starPath(100, 9, 8),
-        ],
-        box: '44 0 112 170',
-    },
-    // Stage 2..10: one part each, fitted on the ship; the science is in doc 44 §3.
-    /** Mặt Trăng: spring landing legs with wide pads (1/6 gravity, soft dust). */
-    'part-legs': {
-        layer: [
-            ...[
-                [80, 172, 48, 224],
-                [120, 172, 152, 224],
-            ].map(
-                ([x1, y1, x2, y2]) =>
-                    `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${C.night}" stroke-width="${7 + SW * 2}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${X.steel}" stroke-width="7" stroke-linecap="round"/>` +
-                    `<path d="M${x1 + (x2 - x1) * 0.35} ${y1 + (y2 - y1) * 0.35}l${x2 > x1 ? 8 : -8} 2l${x2 > x1 ? -10 : 10} 5l${x2 > x1 ? 8 : -8} 3l${x2 > x1 ? -10 : 10} 5" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-                    `<ellipse cx="${x2}" cy="${y2 + 4}" rx="16" ry="5.5" fill="${X.steelDark}" ${ol()}/>`
-            ),
-        ],
-        box: '26 160 148 76',
-    },
-    /** Sao Hỏa: a parachute pod (thin air: landers slow down with a chute, then rockets). */
-    'part-chute': {
-        layer: [
-            `<rect x="126" y="140" width="20" height="34" rx="6" fill="${C.cream}" ${ol()}/>`,
-            `<path d="M126 150H146M126 162H146" stroke="${X.red}" stroke-width="4"/>`,
-            `<path d="M128 140Q136 130 144 140" fill="${X.red}" ${ol(2.4)}/>`,
-        ],
-        icon: [
-            `<path d="M30 92C30 46 170 46 170 92Q152 84 135 92Q118 84 100 92Q82 84 65 92Q48 84 30 92Z" fill="${X.red}" ${ol()}/>`,
-            `<path d="M65 92C66 70 80 56 100 52C120 56 134 70 135 92Q118 84 100 92Q82 84 65 92Z" fill="#fff"/>`,
-            `<path d="M65 92C66 70 80 56 100 52C120 56 134 70 135 92" fill="none" stroke="${C.night}" stroke-width="2"/>`,
-            `<path d="M30 92L94 168M65 92L97 168M135 92L103 168M170 92L106 168" stroke="${C.night}" stroke-width="2" opacity="0.7"/>`,
-            `<rect x="88" y="164" width="24" height="22" rx="5" fill="${C.cream}" ${ol()}/>`,
-        ],
-        box: '20 40 160 152',
-    },
-    /** Sao Kim: a white heat shield under the ship (about 465 °C at the ground). */
-    'part-heat-shield': {
-        layer: [
-            `<path d="M60 188Q100 176 140 188L136 200Q100 212 64 200Z" fill="#F1F5F9" ${ol()}/>`,
-            `<path d="M76 186L78 204M92 183L93 206M108 183L107 206M124 186L122 204" stroke="${X.steel}" stroke-width="2"/>`,
-            `<path d="M62 194Q100 182 138 194" stroke="${X.steel}" stroke-width="2" fill="none"/>`,
-        ],
-        box: '52 168 96 48',
-    },
-    /** Sao Thủy: a sunshade on a strut (closest to the Sun). */
-    'part-sunshade': {
-        layer: [
-            `<path d="M72 70H58" stroke="${C.night}" stroke-width="${5 + SW * 2}" stroke-linecap="round"/><path d="M72 70H58" stroke="${X.steel}" stroke-width="5" stroke-linecap="round"/>`,
-            `<path d="M58 34Q40 70 58 106L48 108Q28 70 48 32Z" fill="#F8FAFC" ${ol()}/>`,
-            `<path d="M52 44Q42 70 52 96" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-        ],
-        box: '24 24 56 92',
-    },
-    /** Sao Mộc: two big solar wings (sunlight there is about 1/25 of Earth's). */
-    'part-solar': {
-        layer: [
-            `<path d="M72 112H66M128 112H134" stroke="${C.night}" stroke-width="${5 + SW * 2}" stroke-linecap="round"/><path d="M72 112H66M128 112H134" stroke="${X.steel}" stroke-width="5"/>`,
-            ...[
-                [6, 66],
-                [134, 194],
-            ].map(
-                ([a, b]) =>
-                    `<rect x="${a}" y="100" width="${b - a}" height="24" rx="3" fill="${X.cell}" ${ol()}/>` +
-                    `<path d="M${a + (b - a) / 4} 100V124M${a + (b - a) / 2} 100V124M${a + (3 * (b - a)) / 4} 100V124M${a} 112H${b}" stroke="#93C5FD" stroke-width="1.6"/>` +
-                    `<path d="M${a + 4} 104L${a + 14} 104" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>`
-            ),
-        ],
-        box: '0 92 200 40',
-    },
-    /** Sao Thổ: a high-gain dish antenna (very far from Earth: messages take over an hour). */
-    'part-dish': {
-        layer: [
-            `<path d="M122 62L150 40" stroke="${C.night}" stroke-width="${4 + SW * 2}" stroke-linecap="round"/><path d="M122 62L150 40" stroke="${X.steel}" stroke-width="4" stroke-linecap="round"/>`,
-            `<path d="M134 22Q164 18 176 46Q150 58 134 22Z" fill="#F8FAFC" ${ol()}/>`,
-            `<path d="M155 34L172 18" stroke="${C.night}" stroke-width="2.6" stroke-linecap="round"/><circle cx="173" cy="17" r="3.6" fill="${C.gold}" ${ol(2)}/>`,
-        ],
-        box: '116 8 70 62',
-    },
-    /** Sao Thiên Vương: a headlamp (it spins tipped over, each pole has decades of night). */
-    'part-lamp': {
-        layer: [
-            `<path d="M58 150L6 176L6 132Z" fill="${C.gold}" opacity="0.35"/>`,
-            `<path d="M72 142H62V158H72" fill="${X.steel}" ${ol()}/>`,
-            `<path d="M62 140Q52 150 62 160Z" fill="${C.gold}" ${ol()}/>`,
-        ],
-        box: '0 124 80 60',
-    },
-    /** Sao Hải Vương: gold insulation blanket round the middle (very cold, far from the Sun). */
-    'part-foil': {
-        layer: [
-            `<path d="M70 128H130V150H70Z" fill="${C.gold}" ${ol()}/>`,
-            `<path d="M76 132L82 146M90 130L86 148M100 132L104 146M112 130L110 148M122 132L126 146" stroke="#B45309" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>`,
-            `<path d="M74 132H96" stroke="#fff" stroke-width="2.4" opacity="0.7" stroke-linecap="round"/>`,
-        ],
-        box: '60 118 80 42',
-    },
-    /** Mặt Trời: a light filter over the windows (never look at the Sun directly). */
-    'part-filter': {
-        layer: [
-            `<path d="M80 36Q100 28 120 36L124 50Q100 42 76 50Z" fill="#78350F" opacity="0.9" ${ol(2.6)}/>`,
-            `<path d="M84 39Q92 36 100 35" stroke="${C.gold}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`,
-        ],
-        box: '66 22 68 36',
-    },
-};
+// ─────────────────────────────────────────────────────────────── vehicles and 9KShip parts
+// Drawn by tools/brand/9kship/ships.cjs (PR #195, directions approved 19/12/2026): 9KShip B,
+// 9KCar A, 9KPlow A, one file per paint, and the nine fitted parts as layers placed on 9KShip.
+const VEHICLES = require('../9kship/ships.cjs');
 
 // ─────────────────────────────────────────────────────────────── decals and paints (tile icons)
 const DECAL = {
@@ -417,24 +258,13 @@ function build() {
         if (a.strap) files[`${id}-strap.svg`] = svg(CHIP_BOX, a.strap);
         files[`${id}-icon.svg`] = svg(a.icon, [...a.layer, ...(a.strap ?? [])]);
     }
-    for (const [id, p] of Object.entries(PART)) {
-        if (p.layer) files[`${id}.svg`] = svg(SHIP_BOX, [`<g transform="${FIT_TO_SHIP[id] ?? ''}">`, ...p.layer, '</g>']);
-        files[`${id}-icon.svg`] = svg(p.icon ? (p.box ?? '0 0 200 240') : p.box, p.icon ?? p.layer);
-    }
     for (const [id, d] of Object.entries(DECAL)) files[`${id}-icon.svg`] = svg('0 0 100 100', d);
     for (const [id, d] of Object.entries(DISPLAY)) files[`${id}-icon.svg`] = svg('0 0 100 100', d);
-    const paints = { 'paint-classic': ['#F8FAFC', '#F97316'], 'paint-sunset': ['#F97316', '#FBBF24'], 'paint-night': ['#1E1B4B', '#FBBF24'], 'paint-snow': ['#E0F2FE', '#0EA5E9'] };
+    const paints = { 'paint-classic': ['#FFF7ED', '#F97316'], 'paint-sunset': ['#F97316', '#FBBF24'], 'paint-night': ['#1E1B4B', '#FBBF24'], 'paint-snow': ['#E0F2FE', '#0EA5E9'] };
     for (const [id, [h, t]] of Object.entries(paints)) files[`${id}-icon.svg`] = svg('0 0 100 100', swatch(h, t));
-    // The three vehicles: PR #187's drawings, copied unchanged (layer and tile alike).
-    const vehicles = { '9kship': '9kship.svg', '9kcar': 'chip-lai-9kcar.svg', plow: 'chip-lai-xe-ui-tuyet.svg' };
-    for (const [id, file] of Object.entries(vehicles)) {
-        const src = path.join(ROOT, 'docs/brand/chip-fox', file);
-        if (!fs.existsSync(src)) throw new Error(`docs/brand/chip-fox/${file} is missing: merge claude/linh-vat-cao-chip first`);
-        const art = fs.readFileSync(src, 'utf8').replace(/ width="\d+" height="\d+"/, '').replace(/ role="img" aria-label="[^"]*"/, '');
-        files[`${id}.svg`] = art;
-        files[`${id}-icon.svg`] = art;
-    }
-    // The blue scarf is part of Chip's own drawing: its tile is the scarf cut out of it.
+    // 9KShip, 9KCar, 9KPlow (per paint), the ship's build steps and the nine part layers.
+    Object.assign(files, VEHICLES.garageFiles());
+    // The blue scarf is part of Chíp's own drawing: its tile is the scarf cut out of it.
     files['scarf-blue-icon.svg'] = svg('50 112 100 70', [
         `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.blue}" ${ol()}/>`,
         `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="${C.blue}" ${ol()}/>`,
@@ -450,6 +280,6 @@ for (const [n, c] of Object.entries(files)) fs.writeFileSync(path.join(OUT, n), 
 const bytes = Object.values(files).reduce((s, c) => s + c.length, 0);
 console.log(`wrote ${Object.keys(files).length} files (${(bytes / 1024).toFixed(1)} kB) to ${path.relative(ROOT, OUT)}`);
 
-module.exports = { files, C, X, ACC, PART, DECAL, DISPLAY, ANCHOR, CHIP_BOX, SHIP_BOX };
+module.exports = { files, C, X, ACC, DECAL, DISPLAY, CHIP_BOX };
 
 if (process.argv.includes('--board')) require('./board.cjs')(files);
