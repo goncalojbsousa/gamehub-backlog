@@ -85,6 +85,26 @@ const ja: ChipHomeCopy = {
     hideOnHome: "ホームのChipを隠す",
     promise: "Chipはおなかをすかせて弱ったり、病気になったり、いなくなったりしません。何日か来なくても、Chipはねていただけです。",
     loading: "Chipが起きているところ…",
+    gardenTitle: "みんなの庭：{name}",
+    gardenHint: "家族みんなで1匹のChipを育てます。Chipはグループの旅と一緒に成長します。",
+    gardenNoneTitle: "家族みんなでChipのお世話",
+    gardenNone: "家族グループに入ると、家のみんなでChipのお世話ができます。",
+    gardenJoin: "あなたのグループ",
+    diaryTitle: "Chipの日記",
+    diaryEmpty: "まだ何もありません。Chipのお世話をすると日記にお話が増えます。",
+    today: "今日",
+    yesterday: "きのう",
+    you: "あなた",
+    diary: {
+        feed: "{who}がChipにごはんをあげた",
+        feedFood: "{who}がChipに{food}をあげた",
+        pet: "{who}がChipをなでた",
+        sleep: "{who}がChipを寝かせた",
+    },
+    itemsTitle: "Chipの持ち物",
+    itemsHint: "Chipが今つけているもの。ガレージで変えられます。",
+    itemsCount: "{have}/{total} 個を入手",
+    openGarage: "ガレージを開く",
 };
 
 export default ja;

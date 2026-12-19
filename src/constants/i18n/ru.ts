@@ -5792,6 +5792,22 @@ const ru: Catalogue = {
         "Шапки, очки и шарфы для Chip и детали для 9KShip. Их получают за игру и путь по Путешествию, и всегда известно, что будет дальше.",
     "chip.garage.cta":
         "Открыть гараж",
+    "badge.chipFriend.name":
+        "Лучший друг Chip",
+    "badge.chipFriend.desc":
+        "Заботься о Chip в разные дни, не обязательно подряд.",
+    "chip.profile.title":
+        "Твой Chip",
+    "chip.profile.tricks":
+        "Выучено трюков: {n}/{total}",
+    "chip.growth.baby":
+        "Малыш Chip",
+    "chip.growth.kid":
+        "Маленький Chip",
+    "chip.growth.grown":
+        "Большой Chip",
+    "chip.growth.navigator":
+        "Chip-штурман",
 };
 
 export default ru;

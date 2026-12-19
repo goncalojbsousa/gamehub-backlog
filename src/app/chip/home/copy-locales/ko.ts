@@ -85,6 +85,26 @@ const ko: ChipHomeCopy = {
     hideOnHome: "홈에서 Chip 숨기기",
     promise: "Chip은 굶거나 아프거나 떠나지 않아요. 며칠 오지 않으면 Chip은 그냥 잠을 잤을 뿐이에요.",
     loading: "Chip이 깨어나는 중…",
+    gardenTitle: "함께 쓰는 정원: {name}",
+    gardenHint: "온 가족이 Chip 한 마리를 함께 키워요. Chip은 그룹의 여정과 함께 자라요.",
+    gardenNoneTitle: "온 가족이 함께 Chip 돌보기",
+    gardenNone: "가족 그룹에 들어가면 집안 모두가 함께 Chip을 돌볼 수 있어요.",
+    gardenJoin: "내 그룹",
+    diaryTitle: "Chip의 일기",
+    diaryEmpty: "아직 아무것도 없어요. Chip을 조금 돌봐 주면 일기에 이야기가 생겨요.",
+    today: "오늘",
+    yesterday: "어제",
+    you: "나",
+    diary: {
+        feed: "{who}이(가) Chip에게 밥을 줬어요",
+        feedFood: "{who}이(가) Chip에게 {food}을(를) 줬어요",
+        pet: "{who}이(가) Chip을 쓰다듬었어요",
+        sleep: "{who}이(가) Chip을 재웠어요",
+    },
+    itemsTitle: "Chip의 물건",
+    itemsHint: "Chip이 지금 하고 있는 것들이에요. 차고에서 바꿀 수 있어요.",
+    itemsCount: "{have}/{total}개 얻음",
+    openGarage: "차고 열기",
 };
 
 export default ko;

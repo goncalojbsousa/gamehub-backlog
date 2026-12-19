@@ -85,6 +85,26 @@ const zh: ChipHomeCopy = {
     hideOnHome: "在首页隐藏 Chip",
     promise: "Chip 永远不会挨饿、生病或离开。你离开几天，Chip 只是睡了一觉。",
     loading: "Chip 正在醒来…",
+    gardenTitle: "共同的花园：{name}",
+    gardenHint: "全家一起养一只 Chip。Chip 随小组的旅程一起长大。",
+    gardenNoneTitle: "全家一起照顾 Chip",
+    gardenNone: "加入一个家庭小组，全家就能一起照顾 Chip。",
+    gardenJoin: "你的小组",
+    diaryTitle: "Chip 的日记",
+    diaryEmpty: "还没有内容。照顾一下 Chip，日记就有故事了。",
+    today: "今天",
+    yesterday: "昨天",
+    you: "你",
+    diary: {
+        feed: "{who}喂了 Chip",
+        feedFood: "{who}给 Chip 吃了{food}",
+        pet: "{who}摸了摸 Chip",
+        sleep: "{who}哄 Chip 睡觉",
+    },
+    itemsTitle: "Chip 的物品",
+    itemsHint: "Chip 正戴着这些。可以在车库里更换。",
+    itemsCount: "已有 {have}/{total} 件",
+    openGarage: "打开车库",
 };
 
 export default zh;

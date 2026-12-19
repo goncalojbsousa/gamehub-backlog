@@ -79,6 +79,26 @@ const vi = {
     hideOnHome: 'Ẩn Chip trên trang chủ',
     promise: 'Chip không bao giờ đói lả, ốm hay bỏ đi. Vắng vài ngày thì Chip chỉ ngủ.',
     loading: 'Chip đang dậy…',
+    gardenTitle: "Vườn chung: {name}",
+    gardenHint: "Cả nhà nuôi chung một Chip. Chip lớn theo Hành trình của nhóm.",
+    gardenNoneTitle: "Nuôi Chip cùng cả nhà",
+    gardenNone: "Vào một nhóm Gia đình để cả nhà cùng nuôi Chip.",
+    gardenJoin: "Nhóm của bạn",
+    diaryTitle: "Sổ tay của Chip",
+    diaryEmpty: "Chưa có dòng nào. Chăm Chip một chút là sổ tay có chuyện để kể.",
+    today: "Hôm nay",
+    yesterday: "Hôm qua",
+    you: "Bạn",
+    diary: {
+        feed: "{who} cho Chip ăn",
+        feedFood: "{who} cho Chip ăn {food}",
+        pet: "{who} vuốt ve Chip",
+        sleep: "{who} đưa Chip đi ngủ",
+    },
+    itemsTitle: "Đồ của Chip",
+    itemsHint: "Chip đang đeo những món này. Đổi đồ trong Garage.",
+    itemsCount: "Đã có {have}/{total} món",
+    openGarage: "Mở Garage",
 };
 
 export type ChipHomeCopy = typeof vi;
@@ -151,6 +171,26 @@ const en: typeof vi = {
     hideOnHome: 'Hide Chip on the home page',
     promise: 'Chip never starves, falls ill or runs away. After a few days away, Chip has just slept.',
     loading: 'Chip is waking up…',
+    gardenTitle: "Shared garden: {name}",
+    gardenHint: "The whole family looks after one Chip. Chip grows with the group’s Journey.",
+    gardenNoneTitle: "Look after Chip together",
+    gardenNone: "Join a Family group so everyone at home can look after Chip together.",
+    gardenJoin: "Your groups",
+    diaryTitle: "Chip’s diary",
+    diaryEmpty: "Nothing yet. Look after Chip a little and the diary will have a story.",
+    today: "Today",
+    yesterday: "Yesterday",
+    you: "You",
+    diary: {
+        feed: "{who} fed Chip",
+        feedFood: "{who} fed Chip {food}",
+        pet: "{who} petted Chip",
+        sleep: "{who} put Chip to bed",
+    },
+    itemsTitle: "Chip’s things",
+    itemsHint: "Chip is wearing these. Change them in the Garage.",
+    itemsCount: "{have}/{total} items owned",
+    openGarage: "Open the Garage",
 };
 
 const loaders: CopyLoaders<ChipHomeCopy> = {

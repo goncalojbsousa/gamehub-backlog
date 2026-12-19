@@ -5792,6 +5792,22 @@ const ja: Catalogue = {
         "Chip の帽子やゴーグル、マフラー、そして 9KShip のパーツ。ゲームで遊んで旅を進めるともらえて、次に何がもらえるかいつでも分かります。",
     "chip.garage.cta":
         "ガレージを開く",
+    "badge.chipFriend.name":
+        "Chipの親友",
+    "badge.chipFriend.desc":
+        "別々の日にChipのお世話をしよう。続けてでなくて大丈夫。",
+    "chip.profile.title":
+        "あなたのChip",
+    "chip.profile.tricks":
+        "{n}/{total} 個のわざを覚えた",
+    "chip.growth.baby":
+        "赤ちゃんChip",
+    "chip.growth.kid":
+        "ちびChip",
+    "chip.growth.grown":
+        "おとなChip",
+    "chip.growth.navigator":
+        "航海士Chip",
 };
 
 export default ja;
