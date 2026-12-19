@@ -1,19 +1,24 @@
 import { cachedRead } from '@/src/lib/cachedRead';
 import { prisma } from '@/src/lib/prisma';
 import { CURATION_TAG } from './tags';
+import { linkDownSlugs } from '@/src/lib/link-health/down';
 
 /**
- * A2 · Slugs an admin took off the shelf (GameCuration HIDDEN / REMOVED).
+ * A2 · Slugs an admin took off the shelf (GameCuration HIDDEN / REMOVED), and
+ * games the nightly link check took down (GameLinkHealth.demotedAt, doc 33).
  * Cached 10 minutes like the shelves; a database hiccup keeps the last list.
  */
 export const hiddenSlugs = cachedRead(
     'hiddenSlugs',
     async (): Promise<string[]> => {
-        const rows = await prisma.gameCuration.findMany({
-            where: { shelf: { in: ['HIDDEN', 'REMOVED'] } },
-            select: { gameSlug: true },
-        });
-        return rows.map((r) => r.gameSlug);
+        const [rows, down] = await Promise.all([
+            prisma.gameCuration.findMany({
+                where: { shelf: { in: ['HIDDEN', 'REMOVED'] } },
+                select: { gameSlug: true },
+            }),
+            linkDownSlugs(),
+        ]);
+        return [...new Set([...rows.map((r) => r.gameSlug), ...down])];
     },
     () => [],
     ['hidden-slugs-v2'],
