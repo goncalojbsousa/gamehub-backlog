@@ -3700,7 +3700,7 @@ const pt: Catalogue = {
     "story.lockedText":
         "Este capítulo espera o planeta chegar ao nível {level}.",
     "story.chipAlt":
-        "Chíp, o robô navegador da Estação 9K",
+        "Chíp, a raposa navegadora da Estação 9K",
     "story.tet.title":
         "Meta do Tết de {group}",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const pt: Catalogue = {
     "seo.chip.title":
         "O telefone do Chíp: 7 dias explorando a Terra",
     "seo.chip.description":
-        "Uma mensagem por dia do Chíp, o robô navegador: histórias reais sobre vento, chuva e estações; escolha uma resposta e jogue um joguinho. Grátis.",
+        "Uma mensagem por dia do Chíp, a raposa navegadora: histórias reais sobre vento, chuva e estações; escolha uma resposta e jogue um joguinho. Grátis.",
+    "seo.chipFamily.title":
+        "A família Cún: a família do Chíp",
+    "seo.chipFamily.description":
+        "Conheça os dez membros da família Cún, quatro gerações: os avós contam histórias da Terra, papai constrói a 9KShip, mamãe dirige o 9KCar.",
     "chip.open":
         "Mensagens do Chíp",
     "chip.new":

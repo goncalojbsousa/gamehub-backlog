@@ -3700,7 +3700,7 @@ const es: Catalogue = {
     "story.lockedText":
         "Este capítulo espera a que el planeta llegue al nivel {level}.",
     "story.chipAlt":
-        "Chíp, el robot navegante de la Estación 9K",
+        "Chíp, el zorro navegante de la Estación 9K",
     "story.tet.title":
         "Meta de Tết de {group}",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const es: Catalogue = {
     "seo.chip.title":
         "El teléfono de Chíp: 7 días explorando la Tierra",
     "seo.chip.description":
-        "Un mensaje al día de Chíp, el robot navegante: historias reales sobre el viento, la lluvia y las estaciones; elige una respuesta y juega un minijuego. Gratis.",
+        "Un mensaje al día de Chíp, el zorro navegante: historias reales sobre el viento, la lluvia y las estaciones; elige una respuesta y juega un minijuego. Gratis.",
+    "seo.chipFamily.title":
+        "La familia Cún: la familia de Chíp",
+    "seo.chipFamily.description":
+        "Conoce a los diez miembros de la familia Cún, cuatro generaciones: los abuelos cuentan historias de la Tierra, papá construye la 9KShip, mamá conduce el 9KCar.",
     "chip.open":
         "Mensajes de Chíp",
     "chip.new":

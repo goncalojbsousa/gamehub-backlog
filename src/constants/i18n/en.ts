@@ -3700,7 +3700,7 @@ const en: Catalogue = {
     "story.lockedText":
         "This chapter is waiting for your planet to reach level {level}.",
     "story.chipAlt":
-        "Chíp, the navigator robot of Station 9K",
+        "Chíp, the navigator fox of Station 9K",
     "story.tet.title":
         "{group}'s Tết goal",
     "story.tet.count":
@@ -5705,7 +5705,11 @@ const en: Catalogue = {
     "seo.chip.title":
         "Chíp’s phone: 7 days exploring Earth",
     "seo.chip.description":
-        "One message a day from Chíp, the navigator robot: true stories about wind, rain and seasons, pick an answer, then play a short game. Free.",
+        "One message a day from Chíp, the navigator fox: true stories about wind, rain and seasons, pick an answer, then play a short game. Free.",
+    "seo.chipFamily.title":
+        "The Cún family: Chíp’s family",
+    "seo.chipFamily.description":
+        "Meet the ten members of the Cún family, Chíp’s four generations: grandparents tell Earth stories, Dad builds 9KShip, Mom drives 9KCar, siblings lead the planet stages.",
     "chip.open":
         "Messages from Chíp",
     "chip.new":
