@@ -49,7 +49,7 @@ const vi = {
     items: {
         '9kship': { name: '9KShip', desc: 'Tàu vũ trụ của cậu và Chip, đi đủ 10 chặng.' },
         '9kcar': { name: '9KCar', desc: 'Xe tự hành 6 bánh, chạy trên mặt đất các hành tinh.' },
-        plow: { name: 'Xe ủi tuyết', desc: 'Chiếc xe của game Xe ủi tuyết.' },
+        plow: { name: '9KPlow', desc: 'Chiếc xe của game Xe ủi tuyết.' },
         'part-frame': { name: 'Khung tàu', desc: 'Bộ khung thép, bước đầu đóng tàu.' },
         'part-hull': { name: 'Vỏ thân', desc: 'Các tấm vỏ ghép kín thân tàu.' },
         'part-engines': { name: 'Động cơ', desc: 'Hai động cơ đẩy tàu lên khỏi mặt đất.' },
@@ -126,7 +126,7 @@ const en: typeof vi = {
     items: {
         '9kship': { name: '9KShip', desc: 'The spaceship you and Chip fly through all 10 stages.' },
         '9kcar': { name: '9KCar', desc: 'A six-wheeled self-driving rover for planet surfaces.' },
-        plow: { name: 'Snow Plow', desc: 'The truck from the Snow Plow game.' },
+        plow: { name: '9KPlow', desc: 'The truck from the Snow Plow game.' },
         'part-frame': { name: 'Ship frame', desc: 'The steel frame, the first step of the build.' },
         'part-hull': { name: 'Hull panels', desc: 'Panels that close up the body of the ship.' },
         'part-engines': { name: 'Engines', desc: 'Two engines that lift the ship off the ground.' },

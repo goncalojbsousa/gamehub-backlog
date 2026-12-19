@@ -38,7 +38,7 @@ const zh: GarageCopy = {
     items: {
         '9kship': { name: '9KShip', desc: '你和 Chip 一起飞完 10 站的宇宙飞船。' },
         '9kcar': { name: '9KCar', desc: '六轮自动驾驶探测车，在行星表面行驶。' },
-        plow: { name: '扫雪车', desc: '游戏《扫雪车》里的那辆车。' },
+        plow: { name: '9KPlow', desc: '游戏《扫雪车》里的那辆车。' },
         'part-frame': { name: '船体框架', desc: '钢铁框架，造船的第一步。' },
         'part-hull': { name: '船壳板', desc: '把飞船船身封起来的板子。' },
         'part-engines': { name: '发动机', desc: '两台把飞船推离地面的发动机。' },

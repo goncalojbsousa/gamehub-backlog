@@ -38,7 +38,7 @@ const ko: GarageCopy = {
     items: {
         '9kship': { name: '9KShip', desc: '너와 Chip이 10개 구간을 모두 날아가는 우주선.' },
         '9kcar': { name: '9KCar', desc: '행성 표면을 달리는 바퀴 6개짜리 자율 주행 탐사차.' },
-        plow: { name: '눈 치우는 차', desc: '게임 「눈 치우는 차」의 트럭.' },
+        plow: { name: '9KPlow', desc: '게임 「눈 치우는 차」의 트럭.' },
         'part-frame': { name: '우주선 뼈대', desc: '강철 뼈대, 우주선 만들기의 첫걸음.' },
         'part-hull': { name: '선체 패널', desc: '우주선 몸체를 꼭 닫아 주는 패널.' },
         'part-engines': { name: '엔진', desc: '우주선을 땅에서 들어 올리는 엔진 두 개.' },
