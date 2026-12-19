@@ -1,5 +1,5 @@
 /*!
- * Gấp chuỗi · giao diện, Game9K. Luật nằm ở gap-chuoi-core.js (MIT, © 2026 kraewon7422).
+ * Gấp chuỗi · giao diện, Game9K. Luật nằm ở chain-fold-core.js (MIT, © 2026 kraewon7422).
  * Cách kéo hạt theo nước kéo, lò xo và đường viền chuỗi được chuyển từ
  * Protein Origami, https://github.com/kraewon7422/protein-origami (commit main, 12/2026).
  *

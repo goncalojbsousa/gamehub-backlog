@@ -3,7 +3,7 @@
  * Nhận { id, fen, hist, opponent }; trả { id, uci } (uci rỗng khi hết nước).
  */
 /* global importScripts, Chess, LADDER */
-importScripts('co-vua-core.js', 'co-vua-thang-dau-doi-thu.js');
+importScripts('chess-core.js', 'chess-ladder-opponents.js');
 var books = {};
 self.onmessage = function (e) {
     var d = e.data, o = LADDER.OPPONENTS[d.opponent];

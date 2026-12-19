@@ -2,7 +2,7 @@
 
 Lập ngày 19/12/2026. Nhánh `claude/co-vua-thang-dau`. Chủ dự án gửi mẫu web Framer "Boxwood 3D Chess Sim" và chọn "Làm game cờ riêng" (không nâng cấp Cờ vua 3D).
 
-- id `g9k-co-vua-thang-dau`, tên **Cờ vua Thang Đấu**, tệp `public/g/co-vua-thang-dau.html` + `co-vua-thang-dau.js` (giao diện, thang đấu, bản 2D, lưu thành tích) + `co-vua-thang-dau-3d.js` (cảnh 3D) + `co-vua-thang-dau-doi-thu.js` (8 đối thủ: tính cách, sách khai cuộc) + `co-vua-thang-dau-worker.js` (máy nghĩ trong Web Worker), luật và máy đánh dùng chung `co-vua-core.js`. Ảnh bìa `public/g/covers/co-vua-thang-dau.png`.
+- id `g9k-co-vua-thang-dau`, tên **Cờ vua Thang Đấu**, tệp `public/g/chess-ladder.html` + `chess-ladder.js` (giao diện, thang đấu, bản 2D, lưu thành tích) + `chess-ladder-3d.js` (cảnh 3D) + `chess-ladder-opponents.js` (8 đối thủ: tính cách, sách khai cuộc) + `chess-ladder-worker.js` (máy nghĩ trong Web Worker), luật và máy đánh dùng chung `chess-core.js`. Ảnh bìa `public/g/covers/chess-ladder.png`.
 - Migration `prisma/migrations/20270117090000_own_game_co_vua_thang_dau/` (dòng `GameCuration`, kỹ năng LOGIC), **chưa áp lên Supabase**. Test: `tests/player/co-vua-thang-dau.test.ts`, `tools/db-test/own_game_co_vua_thang_dau.test.sql`.
 
 ## 0. Ranh giới với Boxwood (mẫu thương mại, giấy phép Single-Use)
@@ -29,7 +29,7 @@ Game9K tự thiết kế phần còn lại: bối cảnh **phòng cờ buổi t�
 | Máy nghĩ | Trên luồng chính, tối đa 1,4 giây | Trong **Web Worker**, tối đa 2,5 giây, giao diện không đứng |
 | Máy yếu | Cần WebGL | Tự chuyển **bản 2D** khi không có WebGL; có nút đổi 2D/3D |
 
-Hai game dùng chung `co-vua-core.js`. Phần mở rộng (hồ sơ tính cách, sách khai cuộc, nước "sát thủ") chỉ chạy khi gọi máy bằng một hồ sơ; ba mức cũ của Cờ vua 3D đi đúng đường cũ, test `tests/player/co-vua-3d.test.ts` vẫn qua.
+Hai game dùng chung `chess-core.js`. Phần mở rộng (hồ sơ tính cách, sách khai cuộc, nước "sát thủ") chỉ chạy khi gọi máy bằng một hồ sơ; ba mức cũ của Cờ vua 3D đi đúng đường cũ, test `tests/player/co-vua-3d.test.ts` vẫn qua.
 
 ## 2. Vì sao làm game này (cổng 1: đèn xanh)
 
@@ -72,7 +72,7 @@ Nhân vật hư cấu, tên và lời thoại tự viết (tiếng Việt và ti
 
 ## 4. Luật, điều khiển
 
-- Luật đủ của `co-vua-core.js` (đã kiểm perft): nhập thành, bắt tốt qua đường, phong cấp (chọn Hậu/Xe/Tượng/Mã), chiếu hết, hết nước, không đủ quân, 50 nước, lặp ba lần.
+- Luật đủ của `chess-core.js` (đã kiểm perft): nhập thành, bắt tốt qua đường, phong cấp (chọn Hậu/Xe/Tượng/Mã), chiếu hết, hết nước, không đủ quân, 50 nước, lặp ba lần.
 - Người chơi cầm quân trắng, đi trước. Chạm một quân (chấm xanh là nước đi, vòng đỏ đất là nước ăn), chạm ô để đi. Kéo để xoay bàn (giới hạn góc). Phím mũi tên và Enter.
 - **Bảng ghi nước** ký hiệu đại số chuẩn (e4, Nf3, O-O, exd5, e8=Q#). Điện thoại: dải ngang dưới bàn. Máy tính: bảng ba cột bên phải.
 - **Đi lại** tối đa 3 lần mỗi ván, chỉ khi tới lượt mình; mỗi lần trừ 100 điểm nếu thắng. **Xin thua** chạm hai lần (chống bấm nhầm).
@@ -90,7 +90,7 @@ Nhân vật hư cấu, tên và lời thoại tự viết (tiếng Việt và ti
 ## 6. Kỹ thuật và độ nhẹ
 
 - **Mở rộng core, không làm hỏng Cờ vua 3D.** `bestMove(thế, hồ sơ)` nhận thêm một hồ sơ (độ sâu, nhiễu, thời gian, `wild`, `killers`, `style`, `book`). Gọi bằng số 0–2 như Cờ vua 3D thì đi đúng đường cũ: `tests/player/co-vua-3d.test.ts` vẫn qua đủ 10 test. Thêm: `styleScore` (hệ số tính cách: attack, shelter, trade, pawns, queen, develop, grab), nước "sát thủ" (killer moves) cho bậc cao, `buildBook`/`bookMove` (sách khai cuộc tự viết dạng `e2e4 e7e5`), `uci`/`fromUci`.
-- **Không treo điện thoại**: máy nghĩ trong `co-vua-thang-dau-worker.js` (Web Worker), giới hạn thời gian từng bậc (0,25–2,5 giây). Không tạo được Worker thì nghĩ trên luồng chính, giới hạn 0,9 giây.
+- **Không treo điện thoại**: máy nghĩ trong `chess-ladder-worker.js` (Web Worker), giới hạn thời gian từng bậc (0,25–2,5 giây). Không tạo được Worker thì nghĩ trên luồng chính, giới hạn 0,9 giây.
 - **Tải đầu** (đo 19/12/2026): 750 KB chưa nén, **197 KB gzip**, trong đó three r128 dùng chung 603 KB (149 KB gzip, có sẵn trong cache nếu đã mở Cờ vua 3D, Gấp chuỗi hay Ủi tuyết). Mã riêng của game khoảng 93 KB (27 KB gzip). Không mô hình, không ảnh, không phông tải về.
 - 3D: quân `LatheGeometry` với dáng tự vẽ, ngựa `ExtrudeGeometry`; vân gỗ, ngà vẽ bằng canvas lúc chạy; đèn bàn tiện xoay; không shadow map (bóng là đĩa mờ). Chỉ vẽ lại khi có chuyển động. Màn cảm ứng: tỉ lệ điểm ảnh tối đa 1,5, ít mặt hơn, vật liệu đơn giản hơn (không clearcoat).
 - **Chiều sâu trường ảnh nhẹ**: căn phòng (kệ sách, cửa sổ đêm, rèm, quầng đèn) vẽ một lần lên canvas phía sau rồi làm mờ bằng CSS, bàn cờ phía trước sắc nét. Không tốn thêm lượt vẽ WebGL.

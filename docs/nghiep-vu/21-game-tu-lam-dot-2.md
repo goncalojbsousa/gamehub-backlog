@@ -15,8 +15,8 @@ Danh sách duyệt ban đầu có 10 game; game thứ 10 "Đập bong bóng" ch�
 | `g9k-xay-thap` | Xây tháp | `tower-stack.html/.js` | số tầng đặt được, hết 3 mạng là hết lượt | DESC | REFLEX | chuyển thể `iamkun/tower_game` (MIT) |
 | `g9k-ban-sao` | Bắn sao trong vòng tròn | `star-raid.html/.js` | điểm bắn hạ như gốc (mỗi loại 5–65), hết máu là hết lượt | DESC | REFLEX | chuyển thể `jackrugile/radius-raid-js13k` (MIT) |
 | `g9k-sudoku` | Sudoku 4 mức | `sudoku.html/.js`, `vendor/sudoku.js` | số giây giải xong (Dễ/Vừa/Khó/Rất khó) | **ASC** | LOGIC, MATH | tạo đề bằng `robatron/sudoku.js` (MIT), giao diện tự viết |
-| `g9k-o-an-quan` | Ô ăn quan | `o-an-quan.html/.js` | tổng quân ăn được cả ván (dân 1, quan 10) | DESC | LOGIC, MATH | tự viết theo luật dân gian |
-| `g9k-co-caro` | Cờ caro | `caro.html/.js` | thắng: 1000/2000/3000 theo mức + max(0, 60 − số nước) × 20; hoà 100; thua 0 | DESC | LOGIC | tự viết |
+| `g9k-o-an-quan` | Ô ăn quan | `mandarin-square-capturing.html/.js` | tổng quân ăn được cả ván (dân 1, quan 10) | DESC | LOGIC, MATH | tự viết theo luật dân gian |
+| `g9k-co-caro` | Cờ caro | `gomoku.html/.js` | thắng: 1000/2000/3000 theo mức + max(0, 60 − số nước) × 20; hoà 100; thua 0 | DESC | LOGIC | tự viết |
 | `g9k-xep-bi` | Xếp 5 bi cùng màu | `five-balls.html/.js` | dọn n ≥ 5 bi: 10 + (n − 5)(n + 2) | DESC | LOGIC | tự viết (thể loại dọn bi màu; không dùng tên/hình của game nào) |
 | `g9k-ran-san-moi` | Rắn săn mồi | `snake.html/.js` | độ dài con rắn | DESC | REFLEX | tự viết |
 | `g9k-do-min` | Dò mìn | `minesweeper.html/.js` | số giây mở hết ô (3 mức) | **ASC** | LOGIC | tự viết, giao diện riêng (ô bo tròn, không mặt cười, không ô xám 3D) |

@@ -9,9 +9,9 @@ import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 // Cờ vua 3D: cờ vua đấu máy, quân đá dựng bằng code. docs/nghiep-vu/32-co-vua-3d.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-co-vua-3d';
-const PAGE = 'public/g/co-vua-3d.html';
-const CORE = 'public/g/co-vua-core.js';
-const UI = 'public/g/co-vua-3d.js';
+const PAGE = 'public/g/chess-3d.html';
+const CORE = 'public/g/chess-core.js';
+const UI = 'public/g/chess-3d.js';
 const MIGRATION = 'prisma/migrations/20270114090000_own_game_co_vua_3d/migration.sql';
 const DOC = 'docs/nghiep-vu/32-co-vua-3d.md';
 
@@ -43,7 +43,7 @@ test('Cờ vua 3D is in the catalogue with page, cover, skill and controls', () 
     const g = ownGames.find((x) => x.id === ID);
     assert.ok(g);
     assert.equal(g.title, 'Cờ vua 3D');
-    assert.equal(g.url, '/g/co-vua-3d.html');
+    assert.equal(g.url, '/g/chess-3d.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
     assert.equal(playPath(ID), '/play/g9k-chess-3d'); // English address, stored id kept (doc 46)
@@ -65,7 +65,7 @@ test('light: no model files, the shared three.js, first load under 1 MB', () => 
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'co-vua-core.js', 'co-vua-3d.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'chess-core.js', 'chess-3d.js']);
     const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)].reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(first < 1_000_000, `${first} bytes`);
     // Pieces are built in code: nothing else is fetched.
