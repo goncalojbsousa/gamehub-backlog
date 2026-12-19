@@ -76,7 +76,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                     {challenge && todayGame ? (
                         <div className="mt-4 flex max-w-xl items-center gap-3 rounded-lg bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-sm">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={cardImageUrl(todayGame.image, 160)} alt="" width={80} height={60} className="h-[60px] w-20 shrink-0 rounded-md object-cover" />
+                            <img src={cardImageUrl(todayGame.image, 160)} alt="" width={80} height={60} loading="lazy" decoding="async" className="h-[60px] w-20 shrink-0 rounded-md object-cover" />
                             <div className="min-w-0 flex-1">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">{t('event.today')}</p>
                                 <p className="truncate font-semibold">

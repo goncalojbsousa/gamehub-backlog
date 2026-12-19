@@ -8,8 +8,7 @@ import type { HomeShelves as HomeShelvesData } from "@/src/lib/shelves/home";
 import type { Lobby } from "@/src/lib/shelves/lobby";
 import type { PlayComboCategoryId } from "@/src/data/playcombo";
 import { useLanguage } from "@/src/context/languageContext";
-import { DailyCard } from "@/src/components/daily/daily-card";
-import { FamilyInbox } from "@/src/components/home/family-inbox";
+import { DailySkeleton } from "@/src/components/daily/daily-skeleton";
 import { FeaturedMosaic } from "@/src/components/home/featured-mosaic";
 import { CategoryStrip } from "@/src/components/home/category-strip";
 import { SeasonRail } from "@/src/components/season/season-rail";
@@ -17,10 +16,19 @@ import { SeasonBanner } from "@/src/components/love-season/season-banner";
 import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
-import { GroupStripLoader } from "@/src/components/home/group-strip-loader";
 import dynamic from "next/dynamic";
+import { Suspense } from "react";
 // H1 · J3: the journey card and its loader load after the page, never in the first bundle.
 const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub/home-card-loader").then((m) => m.JourneyHomeCardLoader), { ssr: false });
+// Parts that show nothing in the prebuilt page (they wait for the session or an
+// API) load after it too (giảm nặng trang chủ, 19/12/2026): family gifts, the
+// group strip, and the daily card, whose placeholder is in the HTML as before.
+const FamilyInbox = dynamic(() => import("@/src/components/home/family-inbox").then((m) => m.FamilyInbox), { ssr: false });
+const GroupStripLoader = dynamic(() => import("@/src/components/home/group-strip-loader").then((m) => m.GroupStripLoader), { ssr: false });
+const DailyCard = dynamic(() => import("@/src/components/daily/daily-card").then((m) => m.DailyCard), {
+  ssr: false,
+  loading: () => <DailySkeleton compact />,
+});
 import { seasonFeature } from "@/src/lib/events/seasonal";
 
 interface HomePageProps {
@@ -110,11 +118,20 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           <GroupStripLoader />
           <JourneyHomeCardLoader />
           {/* One event block: the season's games with the season's button in its header; the plain strip only when there is no row. */}
-          <SeasonRail picks={seasonPicks} initialDay={today} fallback={<SeasonBanner initialDay={today} className="mb-6 sm:mb-8" />} />
+          {/* Each <Suspense> below is a point where React may pause while it wakes
+              the prebuilt page up, so a phone's main thread is not held in one
+              long task (TBT). Nothing is ever suspended: the content is in the HTML. */}
+          <Suspense>
+            <SeasonRail picks={seasonPicks} initialDay={today} fallback={<SeasonBanner initialDay={today} className="mb-6 sm:mb-8" />} />
+          </Suspense>
           {/* S5 · N1: newest expert-verified games, after the event row. */}
-          <VerifiedRail games={verifiedGames} />
+          <Suspense>
+            <VerifiedRail games={verifiedGames} />
+          </Suspense>
           <div className="mb-8 sm:mb-16">
-            <HomeShelves data={shelves} lobby={lobby} daily={<DailyCard compact />} />
+            <Suspense>
+              <HomeShelves data={shelves} lobby={lobby} daily={<DailyCard compact />} />
+            </Suspense>
           </div>
 
         </div>
@@ -137,7 +154,9 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
       </div>
 
       <div className="mt-16">
-        <Footer />
+        <Suspense>
+          <Footer />
+        </Suspense>
       </div>
     </main>
   );

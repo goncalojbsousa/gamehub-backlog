@@ -12,6 +12,7 @@ import ja from './i18n/ja';
 import ko from './i18n/ko';
 import it from './i18n/it';
 import type { Catalogue } from './i18n/vi';
+import { addViStrings } from './i18n/vi-strings';
 
 export type { TranslationKey } from './i18n/vi';
 
@@ -78,3 +79,7 @@ export type { TranslationKey } from './i18n/vi';
 export const translations: Record<LocaleCode, Catalogue> = {
     vi, en, zh, es, hi, ar, fr, pt, ru, ja, ko, it,
 };
+
+// Server code that reaches this module knows every Vietnamese string, so the
+// client-safe helpers that check for a key (categoryLabel, gameTitle) work there.
+addViStrings(vi);

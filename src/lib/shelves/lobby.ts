@@ -42,7 +42,8 @@ const ROW_SIZE = 12;
 
 /** Only games with numbers behind them can be ranked; the hand-picked classics and our own have none. */
 const isRanked = (g: PlayComboGame) => g.url.startsWith('https://play.gamepix.com/');
-const trim = (g: PlayComboGame): PlayComboGame => ({ ...g, description: '' });
+/** A game for a card: no description (cards do not show it, and it would ride along in the page's data). */
+export const trim = (g: PlayComboGame): PlayComboGame => ({ ...g, description: '' });
 
 export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(), ratings: Record<string, string> = {}): Lobby {
     const ranked = playComboGames.filter((g) => isRanked(g) && !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id));

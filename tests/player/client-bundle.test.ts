@@ -12,7 +12,10 @@ import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '../..');
 // love-season/quiz-bank.ts holds the chapter 3 answers: they leave the server only after a pick.
-const HEAVY = ['src/data/playcombo-games.ts', 'src/data/playcombo-games.json', 'src/data/player-votes.json', 'src/lib/love-season/quiz-bank.ts'];
+// The string catalogues: client code reads Vietnamese from vi-strings.ts (each file's own
+// groups, tools/i18n/vi-split.cjs) and other languages through load.ts, on demand.
+const CATALOGUES = ['translations', ...['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'].map((l) => `i18n/${l}`)].map((f) => `src/constants/${f}.ts`);
+const HEAVY = ['src/data/playcombo-games.ts', 'src/data/playcombo-games.json', 'src/data/player-votes.json', 'src/lib/love-season/quiz-bank.ts', ...CATALOGUES];
 
 function files(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
@@ -41,7 +44,7 @@ function imports(file: string): string[] {
     return specs;
 }
 
-test('no client component reaches the full game catalogue', () => {
+test('no client component reaches the full game catalogue or a whole string catalogue', () => {
     const clients = files(path.join(ROOT, 'src')).filter((f) => /^\s*['"]use client['"]/.test(readFileSync(f, 'utf8')));
     assert.ok(clients.length > 50, 'found the client components');
     const heavy = new Set(HEAVY.map((h) => path.join(ROOT, h)));

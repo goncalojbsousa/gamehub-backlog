@@ -27,6 +27,12 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 - Dữ liệu cho client đi qua props đã cắt gọn (`brief()`, `trim()`: bỏ mô tả) hoặc qua `/api/arcade`.
 - Test `tests/player/client-bundle.test.ts` (chạy trong CI) lần theo mọi import từ các file `'use client'` và báo lỗi kèm chuỗi import nếu chạm tới kho. Thêm module dữ liệu nặng mới thì thêm vào danh sách `HEAVY` của test.
 
+## 1b. Chữ tiếng Việt theo trang (19/12/2026)
+
+- Client **không** import `src/constants/i18n/vi.ts` hay `translations.ts`: test `client-bundle` báo lỗi. Đọc chữ qua `useLanguage().t`; cần kiểm tra khoá có tồn tại thì dùng `hasViString` (`src/constants/i18n/vi-strings.ts`).
+- Lúc build, `tools/i18n/vi-split.cjs` cho mỗi file mang đúng nhóm chữ nó nhắc tới. Khoá ghép lúc chạy thì viết phần đầu bằng chữ: `` t(`play.category.${id}`) ``, không `` `${PREFIX}.category.${id}` ``. Nếu không, trang tải cả vi.ts lúc chạy và in `[i18n]` trong console.
+- Số đo và cách làm: `docs/research/giam-nang-trang-chu.md`.
+
 ## 2. Hâm nóng kết nối tới host game
 
 - `warmGame(url)` (`src/lib/perf/warm.ts`) gọi `preconnect` của React tới origin của game khi trỏ, focus hoặc chạm vào thẻ; trang `/play/[id]` preconnect ngay từ server.
@@ -54,6 +60,8 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 
 ## 5. Phần nặng tải khi cần
 
+- Phần không hiện trong HTML dựng sẵn (chờ session hay API) cũng nạp lười, giữ khung chờ trong HTML nếu có: xem `FamilyInbox`, `GroupStripLoader`, `DailyCard` trong `src/app/home.tsx`.
+- Trang dài nhiều kệ: bọc từng khối lớn trong `<Suspense>` để React hydrate từng khối (TBT "/" giảm khoảng một nửa).
 - Panel chỉ mở khi bấm (chat, bảng chia sẻ...) dùng `dynamic(() => import(...), { ssr: false })` và chỉ render sau lần bấm đầu: xem `src/components/chat/chat-launcher.tsx`.
 - Hành tinh 3D (`src/features/pocket-world`, three.js khoảng 200 kB gzip) không bao giờ nằm trong lần tải đầu: trang hiện ảnh HD `public/planets/<chủ đề>-600.webp` / `-1200.webp`, chỉ máy đủ mạnh (`canRender3d()`: WebGL 2, ≥ 4 GB RAM, ≥ 4 nhân, không tiết kiệm dữ liệu) mới có nút "Xem 3D" và chỉ tải cảnh 3D khi bấm. Đổi cảnh hay chủ đề thì chạy lại `node tools/planets/shoot.mjs`.
 - Trang tĩnh được thì để tĩnh (`○` trong bảng build) hoặc `revalidate`; phần riêng của người chơi tải ở trình duyệt sau.
