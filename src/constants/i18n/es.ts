@@ -2838,7 +2838,7 @@ const es: Catalogue = {
     "finder.say.mood.thrill":
         "Rápido e intenso",
     "finder.say.time.short":
-        "Solo 5 minutos",
+        "Solo unos minutos",
     "finder.say.time.long":
         "Toda la tarde",
     "finder.say.company.two":
@@ -5966,6 +5966,8 @@ const es: Catalogue = {
         "{n} denuncias sobre esta persona en 30 días",
     "moment.adm.blocked":
         "Envíos bloqueados hasta {time}",
+    "search.finderLine":
+        "El buscador eligió algunos juegos para ti abajo.",
 };
 
 export default es;

@@ -47,7 +47,7 @@ function parse(arg) {
             if (type === 'document') return r.fulfill({ contentType: 'text/html', body: STUB });
             return r.abort();
         });
-        await page.route('**/api/auth/session', (r) => r.fulfill({ json: {} }));
+        await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
         await page.goto(BASE + route, { waitUntil: 'networkidle' }).catch(() => {});
         await page.waitForTimeout(1200);
         const name = `${route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}-${size}.png`;

@@ -32,7 +32,7 @@ async function clip(browser, name, fn, seconds) {
         if (type === 'image') return r.fulfill({ contentType: 'image/svg+xml', body: TILE(COLS[k++ % COLS.length]) });
         return r.abort();
     });
-    await ctx.route('**/api/auth/session', (r) => r.fulfill({ json: {} }));
+    await ctx.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
     const page = await ctx.newPage();
     const t0 = Date.now();
     const start = await fn(page); // trả về số giây (tính từ lúc mở trang) bắt đầu lấy

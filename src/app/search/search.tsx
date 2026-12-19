@@ -81,7 +81,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                                             ? t('search.resultsFor', { count: arcadeCount, term })
                                             : plan
                                               ? t('search.plan.readyLine')
-                                              : t('search.noResultsLine', { term })}
+                                              : finder && finder.picks.length > 0
+                                                ? t('search.finderLine')
+                                                : t('search.noResultsLine', { term })}
                                     </p>
                                 ) : null
                             }

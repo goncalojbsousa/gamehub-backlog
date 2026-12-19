@@ -2838,7 +2838,7 @@ const ar: Catalogue = {
     "finder.say.mood.thrill":
         "سريع وحماسي",
     "finder.say.time.short":
-        "5 دقائق فقط",
+        "بضع دقائق فقط",
     "finder.say.time.long":
         "طوال المساء",
     "finder.say.company.two":
@@ -5966,6 +5966,8 @@ const ar: Catalogue = {
         "{n} بلاغات عن هذا الشخص خلال 30 يومًا",
     "moment.adm.blocked":
         "ممنوع من الإرسال حتى {time}",
+    "search.finderLine":
+        "اختار المساعد لك بعض الألعاب في الأسفل.",
 };
 
 export default ar;

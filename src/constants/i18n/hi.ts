@@ -2838,7 +2838,7 @@ const hi: Catalogue = {
     "finder.say.mood.thrill":
         "तेज़ और रोमांचक",
     "finder.say.time.short":
-        "बस 5 मिनट",
+        "बस कुछ मिनट",
     "finder.say.time.long":
         "पूरी शाम",
     "finder.say.company.two":
@@ -5966,6 +5966,8 @@ const hi: Catalogue = {
         "30 दिनों में इस व्यक्ति पर {n} रिपोर्ट",
     "moment.adm.blocked":
         "{time} तक भेजना बंद",
+    "search.finderLine":
+        "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
 };
 
 export default hi;

@@ -12,7 +12,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { playHref, resultLine, topPercent } from '@/src/components/play/play-extras';
+import { playHref, resultLine, shownBest, topPercent } from '@/src/components/play/play-extras';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
 import { PinButton } from '@/src/components/play/pin-button';
@@ -149,7 +149,7 @@ export function ResultCard(props: ResultCardProps) {
                         <div className="rounded-xl bg-color_sec p-4">
                             <p className="text-xs uppercase tracking-wide text-color_text_sec">{t('result.best')}</p>
                             <p className="mt-1 text-3xl font-bold text-color_text">
-                                {result.best !== null ? fmt(result.best) : '—'}
+                                {shownBest(result.best, props.lowerIsBetter) !== null ? fmt(result.best as number) : '—'}
                             </p>
                         </div>
                         {line ? (

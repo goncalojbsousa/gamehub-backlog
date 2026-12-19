@@ -13,6 +13,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { readGameStat } from '@/src/lib/player/record';
 import { levelTitleKey } from '@/src/lib/gamification/rules';
+import { shownBest } from '@/src/components/play/play-extras';
 
 interface OwnGameStripProps {
     gameSlug: string;
@@ -33,12 +34,12 @@ export function OwnGameStrip({ gameSlug, roundKey, lowerIsBetter, onChallenge, s
         if (!playerId) return;
         let live = true;
         readGameStat(playerId, gameSlug)
-            .then((stat) => live && setBest(stat?.bestScore ?? null))
+            .then((stat) => live && setBest(shownBest(stat?.bestScore ?? null, lowerIsBetter)))
             .catch(() => undefined);
         return () => {
             live = false;
         };
-    }, [playerId, gameSlug, roundKey]);
+    }, [playerId, gameSlug, roundKey, lowerIsBetter]);
 
     const progress = player?.progress ?? null;
     const guest = player?.identity?.kind !== 'account';

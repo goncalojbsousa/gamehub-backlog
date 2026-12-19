@@ -2840,7 +2840,7 @@ const vi = {
     "finder.say.mood.thrill":
         "Kịch tính, tốc độ",
     "finder.say.time.short":
-        "Chỉ có 5 phút",
+        "Chơi nhanh vài phút",
     "finder.say.time.long":
         "Chơi cả buổi tối",
     "finder.say.company.two":
@@ -5968,6 +5968,8 @@ const vi = {
         "{n} báo cáo về người này trong 30 ngày",
     "moment.adm.blocked":
         "Đang khoá gửi tới {time}",
+    "search.finderLine":
+        "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -41,6 +41,13 @@ export interface FinderAnswer {
 
 /** Chip phrases in every language, so a chip tapped in any language reads back. */
 const EXTRA: Array<[AskValue, string]> = [];
+/**
+ * The short-time chip said "Chỉ có 5 phút" in every language until 19/12/2026; it now says
+ * "a few minutes" (someone with 10 minutes was shown "5"). Old links and history still read back.
+ */
+for (const phrase of ['Chỉ có 5 phút', 'Only 5 minutes', '只有5分钟', 'Solo 5 minutos', 'बस 5 मिनट', '5 دقائق فقط', 'Juste 5 minutes', 'Só 5 minutos', 'Всего 5 минут', '5分だけ', '딱 5분', 'Solo 5 minuti']) {
+    EXTRA.push(['time.short', phrase]);
+}
 for (const table of Object.values(translations)) {
     for (const value of ASK_VALUES) {
         const phrase = (table as Record<string, string>)[`finder.say.${value}`];

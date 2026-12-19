@@ -2838,7 +2838,7 @@ const ko: Catalogue = {
     "finder.say.mood.thrill":
         "빠르고 짜릿하게",
     "finder.say.time.short":
-        "딱 5분",
+        "몇 분만",
     "finder.say.time.long":
         "저녁 내내",
     "finder.say.company.two":
@@ -5966,6 +5966,8 @@ const ko: Catalogue = {
         "30일간 이 사람에 대한 신고 {n}건",
     "moment.adm.blocked":
         "{time}까지 보내기 막힘",
+    "search.finderLine":
+        "아래에 도우미가 고른 게임이 있어요.",
 };
 
 export default ko;

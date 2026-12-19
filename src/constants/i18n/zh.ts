@@ -2838,7 +2838,7 @@ const zh: Catalogue = {
     "finder.say.mood.thrill":
         "紧张刺激",
     "finder.say.time.short":
-        "只有5分钟",
+        "只玩几分钟",
     "finder.say.time.long":
         "玩一整晚",
     "finder.say.company.two":
@@ -5966,6 +5966,8 @@ const zh: Catalogue = {
         "30 天内关于此人的举报：{n}",
     "moment.adm.blocked":
         "禁止发送至 {time}",
+    "search.finderLine":
+        "助手在下方为你挑了几款游戏。",
 };
 
 export default zh;

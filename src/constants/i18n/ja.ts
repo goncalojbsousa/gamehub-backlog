@@ -2838,7 +2838,7 @@ const ja: Catalogue = {
     "finder.say.mood.thrill":
         "スリル満点",
     "finder.say.time.short":
-        "5分だけ",
+        "数分だけ",
     "finder.say.time.long":
         "一晩じっくり",
     "finder.say.company.two":
@@ -5966,6 +5966,8 @@ const ja: Catalogue = {
         "30日間でこの人への報告 {n} 件",
     "moment.adm.blocked":
         "{time} まで送信停止中",
+    "search.finderLine":
+        "下でアシスタントがあなたに合うゲームを選びました。",
 };
 
 export default ja;

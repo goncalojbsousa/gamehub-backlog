@@ -80,7 +80,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                             <div className="min-w-0 flex-1">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">{t('event.today')}</p>
                                 <p className="truncate font-semibold">
-                                    {t(`daily.goal.${challenge.goal}` as TranslationKey, { target: challenge.target, game: todayGame.title })}
+                                    {t(`daily.goal.${challenge.goal}` as TranslationKey, { target: challenge.target, game: gameTitle(todayGame, t) })}
                                 </p>
                                 <div
                                     className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/20"
