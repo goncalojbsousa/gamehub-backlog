@@ -116,7 +116,23 @@ export function ringAlpha(r: number): number {
 }
 
 /** Draw `id` into an RGBA buffer `size` × `size`. Pixels outside the body (and rings) stay transparent. */
-export function renderBody(out: Uint8ClampedArray, size: number, id: BodyId, tex: Texture, frame: BodyFrame, view: View): void {
+/** Colour of a thin atmosphere seen edge-on, on the day side (Rayleigh blue on the Earth). */
+const ATMOSPHERE: Partial<Record<BodyId, [number, number, number, number]>> = {
+    earth: [110, 165, 255, 0.85],
+    venus: [255, 232, 190, 0.5],
+    mars: [240, 170, 130, 0.3],
+    jupiter: [250, 230, 205, 0.25],
+    saturn: [250, 235, 200, 0.25],
+    uranus: [175, 235, 240, 0.4],
+    neptune: [120, 160, 255, 0.4],
+};
+
+/**
+ * Draw `id` into an RGBA buffer `size` × `size`. Pixels outside the body (and rings) stay transparent.
+ * `ring`: Saturn's ring picture (one row, colour and see-through from the inner edge out); without
+ * it the rings are drawn from the measured ring radii (ringAlpha).
+ */
+export function renderBody(out: Uint8ClampedArray, size: number, id: BodyId, tex: Texture, frame: BodyFrame, view: View, ring?: Texture | null): void {
     const ext = extentOf(id);
     const rings = LOOKS[id].rings;
     const { eye, right, up } = view;
@@ -138,26 +154,47 @@ export function renderBody(out: Uint8ClampedArray, size: number, id: BodyId, tex
                 const lon = Math.atan2(dot(n, frame.b), dot(n, frame.a));
                 const [tr, tg, tb] = sample(tex, lat, lon);
                 let k: number;
-                if (frame.light) k = 0.07 + 0.93 * Math.max(0, dot(n, frame.light));
-                else k = 0.45 + 0.55 * Math.pow(t, 0.6); // the Sun: darker towards the limb
+                let day = 1;
+                if (frame.light) {
+                    const d = dot(n, frame.light);
+                    // A soft terminator and a little darkening towards the limb; the night side stays just visible.
+                    day = Math.max(0, Math.min(1, (d + 0.08) / 0.3));
+                    k = 0.045 + 1.02 * Math.pow(Math.max(0, d), 0.8) * (0.8 + 0.2 * t);
+                } else k = 0.5 + 0.55 * Math.pow(t, 0.5); // the Sun: darker towards the limb
                 r = tr * k;
                 g = tg * k;
                 b = tb * k;
+                const atm = ATMOSPHERE[id];
+                if (atm && frame.light) {
+                    const w = atm[3] * Math.pow(1 - t, 2.6) * day;
+                    r = r * (1 - w) + atm[0] * w;
+                    g = g * (1 - w) + atm[1] * w;
+                    b = b * (1 - w) + atm[2] * w;
+                }
+                if (r > 255) r = 255;
+                if (g > 255) g = 255;
+                if (b > 255) b = 255;
                 alpha = Math.max(0, Math.min(1, (1 - Math.sqrt(rr)) / px + 0.5));
             }
             if (rings && Math.abs(sDotEye) > 1e-4) {
                 const tr = -dot(p0, frame.s) / sDotEye;
                 const hit = add(p0, eye, tr);
                 const rho = Math.hypot(hit.x, hit.y, hit.z);
-                const ra = ringAlpha(rho);
+                let ra = ringAlpha(rho);
+                let rc: [number, number, number] = [rho > 2.025 ? 200 : 222, (rho > 2.025 ? 200 : 222) * 0.92, (rho > 2.025 ? 200 : 222) * 0.78];
+                if (ring && rho >= rings[0] && rho <= rings[1]) {
+                    const ri = Math.min(ring.w - 1, Math.floor(((rho - rings[0]) / (rings[1] - rings[0])) * ring.w)) * 4;
+                    ra = ring.data[ri + 3] / 255;
+                    rc = [ring.data[ri], ring.data[ri + 1], ring.data[ri + 2]];
+                }
                 if (ra > 0 && (tSphere === -Infinity || tr > tSphere)) {
                     // Rings are in front of the planet here (or there is no planet behind).
                     const lit = frame.light ? 0.55 + 0.45 * Math.abs(dot(frame.s, frame.light)) * 2 : 1;
-                    const shadowed = frame.light && inPlanetShadow(hit, frame.light) ? 0.35 : 1;
-                    const tone = (rho > 2.025 ? 200 : 222) * Math.min(1, lit) * shadowed;
-                    r = r * (1 - ra) + tone * ra;
-                    g = g * (1 - ra) + tone * 0.92 * ra;
-                    b = b * (1 - ra) + tone * 0.78 * ra;
+                    const shadowed = frame.light && inPlanetShadow(hit, frame.light) ? 0.3 : 1;
+                    const k = Math.min(1, lit) * shadowed;
+                    r = r * (1 - ra) + rc[0] * k * ra;
+                    g = g * (1 - ra) + rc[1] * k * ra;
+                    b = b * (1 - ra) + rc[2] * k * ra;
                     alpha = alpha + ra * (1 - alpha);
                 }
             }

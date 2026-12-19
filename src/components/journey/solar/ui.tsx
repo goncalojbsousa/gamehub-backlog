@@ -95,3 +95,5 @@ export function Notice({ title, text, signInNext, back }: { title: string; text:
         </div>
     );
 }
+
+export { ImageCredit } from './image-credit';

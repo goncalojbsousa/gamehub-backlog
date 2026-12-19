@@ -17,7 +17,7 @@ import { STAGE_IDS } from '@/src/lib/journey/stages';
 import { bodyName, bodyPosition, bodyState, canReview, stageNumber, type BodyId } from './bodies';
 import { Globe2d } from './globe-2d';
 import { shipBase, useShip, type ShipRef } from './use-ship';
-import { ChipLine, Notice, PlayLink, ShipHeader, card, pageWrap } from './ui';
+import { ChipLine, Notice, PlayLink, ShipHeader, card, pageWrap, ImageCredit } from './ui';
 import type { TranslationKey } from '@/src/constants/translations';
 
 const Planet3d = dynamic(() => import('./planet-3d'), { ssr: false });
@@ -113,6 +113,7 @@ export function PlanetReviewView({ ship: ref, body }: { ship: ShipRef; body: Bod
                             <p>{t('j2.review.lead')}</p>
                             {body !== 'sun' ? <p>{t('j2.review.axisNote')} {show3d ? t('j2.review.spinNote') : ''}</p> : <p className="font-semibold text-color_text">{t('j2.sunWarn')}</p>}
                             {failed3d ? <p>{t('j2.failed3d')}</p> : !can3d && now ? <p className="text-xs">{t('j2.no3d')}</p> : null}
+                            <ImageCredit />
                         </div>
                     </section>
                 </div>

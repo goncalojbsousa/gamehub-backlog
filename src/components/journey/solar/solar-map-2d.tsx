@@ -11,9 +11,10 @@
  */
 
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { PLANETS, type DistanceMode } from '@/src/lib/journey/ephemeris';
+import { FACTS, PLANETS, type DistanceMode, type PlanetId } from '@/src/lib/journey/ephemeris';
 import { placeLabels, type Rect } from './labels';
-import { BY_DISTANCE, LOOKS, axisMarks, bodyPosition, drawRadius, moonOffset, orbitPath, scaled, type BodyId, type BodyState } from './bodies';
+import { BY_DISTANCE, LOOKS, axisMarks, bodyPosition, drawRadius, moonOffset, orbitPath, scaled, spinAxis, type BodyId, type BodyState } from './bodies';
+import { ballUrl } from './surface-image';
 
 const EDGE = 380;
 
@@ -41,24 +42,72 @@ const STARS = Array.from({ length: 70 }, (_, i) => {
     return { x: ((a - Math.floor(a)) * 2 - 1) * 410, y: ((b - Math.floor(b)) * 2 - 1) * 410, r: i % 7 === 0 ? 1.3 : 0.7 };
 });
 
-function Orbits({ orbitsAt, mode }: { orbitsAt: Date; mode: DistanceMode }) {
-    const paths = useMemo(
+const ORBIT_N = 180;
+/** How much of an orbit the bright trail covers behind a planet, and in how many steps it fades. */
+const TRAIL = 0.3;
+const TRAIL_STEPS = 10;
+
+type Pt = { x: number; y: number };
+
+function useOrbitPoints(orbitsAt: Date, mode: DistanceMode) {
+    return useMemo(
         () =>
             PLANETS.map((id) => {
-                const pts = orbitPath(id, orbitsAt, 180).map((p) => toSvg(scaled(p, mode, EDGE)));
-                return { id, d: `M${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('L')}Z` };
+                const pts = orbitPath(id, orbitsAt, ORBIT_N).map((p) => toSvg(scaled(p, mode, EDGE)));
+                return { id, pts, d: `M${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('L')}Z` };
             }),
         [orbitsAt, mode]
     );
+}
+
+/** Each orbit faint in its planet's colour. */
+function Orbits({ orbits }: { orbits: { id: PlanetId; d: string }[] }) {
     return (
-        <g fill="none" stroke="rgba(148,163,184,0.35)" strokeWidth={0.9}>
-            {paths.map((p) => (
-                <path key={p.id} d={p.d} />
+        <g fill="none" strokeWidth={0.9}>
+            {orbits.map((p) => (
+                <path key={p.id} d={p.d} stroke={LOOKS[p.id].color} strokeOpacity={0.22} />
             ))}
         </g>
     );
 }
+
+/** The stretch of each orbit just behind its planet, fading out backwards (planets go anticlockwise). */
+function Trails({ orbits, at, orbitsAt }: { orbits: { id: PlanetId; pts: Pt[] }[]; at: Date; orbitsAt: Date }) {
+    const out: { key: string; d: string; color: string; o: number }[] = [];
+    for (const { id, pts } of orbits) {
+        const days = FACTS[id].orbitDays ?? 365;
+        const along = ORBIT_N / 2 + ((at.getTime() - orbitsAt.getTime()) / (days * 86_400_000)) * ORBIT_N;
+        const len = ORBIT_N * TRAIL;
+        for (let k = 0; k < TRAIL_STEPS; k++) {
+            const a = along - (k * len) / TRAIL_STEPS;
+            const b = along - ((k + 1) * len) / TRAIL_STEPS;
+            const seg: Pt[] = [];
+            for (let f = a; f >= b - 1e-6; f -= 1) seg.push(pointAt(pts, f));
+            seg.push(pointAt(pts, b));
+            seg.unshift(pointAt(pts, a));
+            out.push({ key: `${id}-${k}`, d: `M${seg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join('L')}`, color: LOOKS[id].color, o: 0.75 * (1 - k / TRAIL_STEPS) ** 1.5 });
+        }
+    }
+    return (
+        <g fill="none" strokeWidth={1.6} strokeLinecap="round">
+            {out.map((s) => (
+                <path key={s.key} d={s.d} stroke={s.color} strokeOpacity={s.o} />
+            ))}
+        </g>
+    );
+}
+
+/** A point along an orbit's samples at a fractional index (wrapping round). */
+function pointAt(pts: Pt[], f: number): Pt {
+    const n = pts.length - 1;
+    const w = ((f % n) + n) % n;
+    const i = Math.floor(w);
+    const t = w - i;
+    const p = pts[i], q = pts[i + 1];
+    return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t };
+}
 const OrbitsMemo = memo(Orbits);
+const deg = (r: number) => (r * 180) / Math.PI;
 
 function SolarMap2dInner({ at, orbitsAt, mode, states, names, label, axes, selected, onSelect }: Props) {
     // "True": the inner planets sit within 20 px of the Sun, so every dot is drawn smaller.
@@ -115,6 +164,13 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label, axes, selec
 
     const opacity = (id: BodyId) => (states[id] === 'collected' || states[id] === 'home' ? 1 : 0.38);
 
+    const orbits = useOrbitPoints(orbitsAt, mode);
+    // Saturn's rings seen from above the ecliptic: an ellipse squeezed along its spin axis's direction.
+    const sat = spinAxis('saturn', orbitsAt);
+    const ringTilt = deg(Math.atan2(-sat.y, sat.x)) - 90;
+    const ringSqueeze = Math.max(0.12, Math.abs(sat.z));
+    const sunR = small ? 3 : 13;
+
     return (
         <svg ref={svg} viewBox="-420 -420 840 840" role="group" aria-label={label} className="block h-auto w-full select-none">
             <defs>
@@ -123,35 +179,57 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label, axes, selec
                     <stop offset="55%" stopColor="#fbbf24" />
                     <stop offset="100%" stopColor="#f97316" />
                 </radialGradient>
+                <radialGradient id="j2-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#ffe9a8" stopOpacity={0.75} />
+                    <stop offset="22%" stopColor="#fbbf24" stopOpacity={0.35} />
+                    <stop offset="55%" stopColor="#f97316" stopOpacity={0.08} />
+                    <stop offset="100%" stopColor="#f97316" stopOpacity={0} />
+                </radialGradient>
+                {/* Night side: left of the box faces the Sun, the right half is in shadow (rotated per body). */}
+                <linearGradient id="j2-night" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#01030b" stopOpacity={0} />
+                    <stop offset="46%" stopColor="#01030b" stopOpacity={0} />
+                    <stop offset="60%" stopColor="#01030b" stopOpacity={0.72} />
+                    <stop offset="100%" stopColor="#01030b" stopOpacity={0.9} />
+                </linearGradient>
+                <radialGradient id="j2-space" cx="50%" cy="50%" r="70%">
+                    <stop offset="0%" stopColor="#0b1430" />
+                    <stop offset="100%" stopColor="#01030b" />
+                </radialGradient>
                 <marker id="j2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                     <path d="M0,0L10,5L0,10Z" fill="rgba(226,232,240,0.7)" />
                 </marker>
             </defs>
-            <rect x={-420} y={-420} width={840} height={840} fill="#020617" />
+            <rect x={-420} y={-420} width={840} height={840} fill="url(#j2-space)" />
             <g fill="#e2e8f0" opacity={0.5}>
                 {STARS.map((s, i) => (
                     <circle key={i} cx={s.x} cy={s.y} r={s.r} />
                 ))}
             </g>
             {axes ? <Axes mode={mode} font={font} /> : null}
-            <OrbitsMemo orbitsAt={orbitsAt} mode={mode} />
+            <OrbitsMemo orbits={orbits} />
+            <Trails orbits={orbits} at={at} orbitsAt={orbitsAt} />
             {axes && selectedPoint ? (
                 <g stroke="#fde68a" strokeWidth={1.2} strokeDasharray="4 3" opacity={0.85} fill="none">
                     <line x1={selectedPoint.x} y1={selectedPoint.y} x2={selectedPoint.x} y2={0} />
                     <line x1={selectedPoint.x} y1={selectedPoint.y} x2={0} y2={selectedPoint.y} />
                 </g>
             ) : null}
-            <circle r={small ? 3 : 13} fill="url(#j2-sun)" />
-            {bodies.map((b) => {
-                const st = states[b.id];
-                return (
-                    <g key={b.id} opacity={opacity(b.id)}>
-                        {b.id === 'saturn' ? <ellipse cx={b.x} cy={b.y} rx={b.r * 2} ry={b.r * 0.7} fill="none" stroke={LOOKS.saturn.color} strokeWidth={1.4} /> : null}
-                        <circle cx={b.x} cy={b.y} r={b.r} fill={LOOKS[b.id].color} stroke={opacity(b.id) < 1 ? '#e2e8f0' : 'none'} strokeDasharray="2 2" strokeWidth={0.8} />
-                    </g>
-                );
-            })}
-            <circle cx={moon.x} cy={moon.y} r={moon.r} fill={LOOKS.moon.color} opacity={opacity('moon')} />
+            <circle r={sunR * 5} fill="url(#j2-glow)" />
+            <circle r={sunR} fill="url(#j2-sun)" />
+            <image href={ballUrl('sun')} x={-sunR * 1.08} y={-sunR * 1.08} width={sunR * 2.16} height={sunR * 2.16} />
+            {[...bodies, moon].map((b) => (
+                <g key={b.id} opacity={opacity(b.id)}>
+                    {b.id === 'saturn' ? (
+                        <g transform={`rotate(${ringTilt.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)})`} fill="none">
+                            <ellipse cx={b.x} cy={b.y} rx={b.r * 1.75} ry={b.r * 1.75 * ringSqueeze} stroke="#e7d3a6" strokeOpacity={0.55} strokeWidth={b.r * 0.95} />
+                            <ellipse cx={b.x} cy={b.y} rx={b.r * 1.99} ry={b.r * 1.99 * ringSqueeze} stroke="#01030b" strokeOpacity={0.5} strokeWidth={b.r * 0.07} />
+                        </g>
+                    ) : null}
+                    <Ball id={b.id} x={b.x} y={b.y} r={b.r} />
+                    {opacity(b.id) < 1 ? <circle cx={b.x} cy={b.y} r={b.r + 0.6} fill="none" stroke="#e2e8f0" strokeDasharray="2 2" strokeWidth={0.8} /> : null}
+                </g>
+            ))}
             {[...bodies, moon]
                 .filter((b) => states[b.id] === 'current' || states[b.id] === 'waiting')
                 .map((b) =>
@@ -193,6 +271,22 @@ function SolarMap2dInner({ at, orbitsAt, mode, states, names, label, axes, selec
                 </circle>
             ))}
         </svg>
+    );
+}
+
+/**
+ * One body: its colour underneath, its real picture on top, and the night side turned away from the
+ * Sun (at the origin of the map).
+ */
+function Ball({ id, x, y, r }: { id: BodyId; x: number; y: number; r: number }) {
+    const away = deg(Math.atan2(y, x));
+    const k = r * 1.08; // the ball fills 1/1.08 of its picture
+    return (
+        <>
+            <circle cx={x} cy={y} r={r} fill={LOOKS[id].color} />
+            <image href={ballUrl(id)} x={x - k} y={y - k} width={k * 2} height={k * 2} />
+            <circle cx={x} cy={y} r={r + 0.2} fill="url(#j2-night)" transform={`rotate(${away.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`} />
+        </>
     );
 }
 
