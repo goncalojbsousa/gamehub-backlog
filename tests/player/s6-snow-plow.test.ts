@@ -122,7 +122,7 @@ test('the own-games entry is valid and has skills', () => {
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['REFLEX', 'LOGIC']);
-    assert.equal(playPath(ID), `/play/${ID}`);
+    assert.equal(playPath(ID), '/play/g9k-snow-plow'); // English address, stored id kept (doc 46)
     assert.ok(g.description.length > 40 && g.description.length < 300);
     // The migration that puts it on the shelf.
     const sql = read('prisma/migrations/20261224090000_own_game_snow_plow/migration.sql');

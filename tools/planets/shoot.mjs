@@ -7,7 +7,8 @@
  *   node tools/planets/shoot.mjs            # every theme
  *   node tools/planets/shoot.mjs tet moc    # some themes
  *
- * Writes <theme>-1200.webp (1200×750) and <theme>-600.webp (600×375).
+ * Writes <name>-1200.webp (1200×750) and <name>-600.webp (600×375), <name> the theme's English
+ * file name from src/lib/planet/image-names.json.
  * PLANETS_OUT, PLANETS_ZOOM (camera step, 1 = as the scene opens) and PLANETS_TIME (day | twilight | night) try other frames. Chromium draws WebGL in software here
  * (SwiftShader), about 10 seconds a planet.
  */
@@ -30,6 +31,8 @@ const ZOOM = Number(process.env.PLANETS_ZOOM || 1);
 const TIME = process.env.PLANETS_TIME || 'day';
 const source = readFileSync(join(root, 'src/features/pocket-world/types/themes.ts'), 'utf8');
 const all = [...source.slice(source.indexOf('export const WORLD_THEMES')).matchAll(/\n    id: '([a-z_]+)',\n    category:/g)].map((m) => m[1]);
+// Files are named in English (doc 46); the theme ids stay as the scene stores them.
+const fileName = JSON.parse(readFileSync(join(root, 'src/lib/planet/image-names.json'), 'utf8'));
 const wanted = process.argv.slice(2);
 for (const w of wanted) if (!all.includes(w)) throw new Error(`Unknown theme ${w}`);
 const themes = wanted.length ? wanted : all;
@@ -69,8 +72,8 @@ try {
         if (errors.length) throw new Error(`${theme}: ${errors.join(' | ')}`);
         const png = await page.screenshot();
         await page.close();
-        await sharp(png).resize(1200, 750).webp({ quality: 82 }).toFile(join(out, `${theme}-1200.webp`));
-        await sharp(png).resize(600, 375).webp({ quality: 80 }).toFile(join(out, `${theme}-600.webp`));
+        await sharp(png).resize(1200, 750).webp({ quality: 82 }).toFile(join(out, `${fileName[theme] ?? theme}-1200.webp`));
+        await sharp(png).resize(600, 375).webp({ quality: 80 }).toFile(join(out, `${fileName[theme] ?? theme}-600.webp`));
         console.log(theme);
     }
 } finally {

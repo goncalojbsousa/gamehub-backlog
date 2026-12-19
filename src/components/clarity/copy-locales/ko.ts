@@ -24,7 +24,7 @@ const ko: ClarityCopy = {
     kids: '어린이와 18세 미만 계정에는 절대 사용하지 않아요. 로그인하지 않은 방문자, 출생 연도를 입력하지 않은 계정, 18세 미만 계정은 질문을 받지 않고 측정되지도 않아요. 또한 부모, 가족, 로그인, Studio, 관리자 페이지에서는 Clarity가 절대 작동하지 않아요.',
     signal: '브라우저가 Global Privacy Control 또는 Do Not Track 신호를 보내면 Game9K는 거절한 것으로 보고 묻지 않아요.',
     withdraw: '아래 버튼으로 언제든 동의를 철회할 수 있어요. 페이지가 새로고침되고 Clarity는 바로 멈춰요. 선택은 6개월 동안 기억되고, 그 뒤 Game9K가 한 번 더 물어봐요.',
-    law: '이는 개인정보 보호에 관한 베트남 시행령 13/2023/ND-CP를 따라요: 명확하고 자발적이며 철회할 수 있는 동의. Microsoft는 자체 정책에 따라 Clarity 데이터를 처리해요.',
+    law: '이는 베트남 개인정보 보호법(제91/2025/QH15호)을 따라요: 동의는 명확하고 자발적이며 철회할 수 있어요. Microsoft는 자체 정책에 따라 Clarity 데이터를 처리해요.',
     msLink: 'Microsoft 개인정보처리방침',
     statusTitle: '내 선택',
     statusOn: '동의하셨어요. Clarity 작동이 허용되어 있어요.',

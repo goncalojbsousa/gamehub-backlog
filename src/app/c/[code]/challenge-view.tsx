@@ -9,6 +9,7 @@ import { cardImageUrl } from '@/src/data/playcombo';
 import { authHeaders } from '@/src/lib/player/sync';
 import type { ShareView } from '@/src/lib/share/server';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
+import { playPath } from '@/src/data/own-games';
 
 type Attempt = { bestScore: number | null; rounds: number } | null;
 
@@ -45,7 +46,7 @@ export function ChallengeView({ link, game }: { link: ShareView | null; game: { 
     const name = link.nickname ?? t('challenge.friend');
     const fmt = (n: number) => n.toLocaleString(locale);
     const daysLeft = link.expiresAt ? Math.max(0, Math.ceil((new Date(link.expiresAt).getTime() - Date.now()) / 86_400_000)) : null;
-    const playHref = `/play/${game.id}?c=${link.code}`;
+    const playHref = `${playPath(game.id)}?c=${link.code}`;
 
     const accept = async () => {
         if (!identity || identity.ephemeral || busy) return;
@@ -106,7 +107,7 @@ export function ChallengeView({ link, game }: { link: ShareView | null; game: { 
                         {link.expired ? (
                             <>
                                 <p className="w-full text-sm text-color_text_sec">{t('challenge.expired')}</p>
-                                <Link href={`/play/${game.id}`} className="rounded-md bg-color_accent px-5 py-2.5 font-semibold text-white">
+                                <Link href={`${playPath(game.id)}`} className="rounded-md bg-color_accent px-5 py-2.5 font-semibold text-white">
                                     {t('challenge.playGame')}
                                 </Link>
                             </>

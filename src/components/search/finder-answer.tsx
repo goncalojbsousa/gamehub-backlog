@@ -10,6 +10,7 @@ import { nextValues, type AskValue } from '@/src/lib/search/ask';
 import type { FinderAnswer as Answer, FinderWhy } from '@/src/lib/search/finder';
 import { withAnswer, type ClarifyFacet, type ClarifyPlan } from '@/src/lib/search/clarify';
 import { ValueDot, sayKey, searchHref } from './finder-box';
+import { playPath } from '@/src/data/own-games';
 
 /**
  * The finder's answer, laid out as one turn of a conversation: the question
@@ -161,7 +162,7 @@ export function FinderAnswer({
 
                             {/* The best fit, large: one tap from the answer to the game. */}
                             <Link
-                                href={`/play/${lead.game.id}`}
+                                href={`${playPath(lead.game.id)}`}
                                 onClick={() => count('finder_pick', { gameSlug: lead.game.id, position: 0, via })}
                                 className="group mt-3 flex flex-col overflow-hidden rounded-xl border border-border_detail bg-color_main transition hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:flex-row"
                             >
@@ -191,7 +192,7 @@ export function FinderAnswer({
                                     {rest.map((pick, i) => (
                                         <li key={pick.game.id}>
                                             <Link
-                                                href={`/play/${pick.game.id}`}
+                                                href={`${playPath(pick.game.id)}`}
                                                 onClick={() => count('finder_pick', { gameSlug: pick.game.id, position: i + 1, via })}
                                                 className="group block h-full overflow-hidden rounded-lg border border-border_detail bg-color_main transition-transform duration-200 hover:-translate-y-1 hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transition-none"
                                             >

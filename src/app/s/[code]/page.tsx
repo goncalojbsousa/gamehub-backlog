@@ -9,7 +9,7 @@ import { journeyCard } from '@/src/lib/share/journey';
 import { momentOf } from '@/src/lib/astro/server';
 import { momentCopy } from '@/src/lib/astro/copy';
 import { seasonCopy } from '@/src/lib/love-season/copy';
-import { orbitOf } from '@/src/lib/astro/three-body-server';
+import { orbitOf } from '@/src/lib/astro/orbit-lab-server';
 import { orbitCopy } from '@/src/lib/astro/orbit-copy';
 
 interface PageProps {

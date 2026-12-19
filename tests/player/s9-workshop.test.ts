@@ -108,7 +108,7 @@ test('S11 · the snow-plow group room keeps its XP rule and is not part of the E
     assert.equal(isUnlocked('soon:multiplayer', at(COOP_XP - 1, 2, { done: true })), false);
     assert.equal(isUnlocked('soon:multiplayer', at(COOP_XP)), true);
     assert.equal(COOP_XP, 30000);
-    assert.equal(COOP_PATH, '/play/g9k-xe-ui-tuyet?room=new');
+    assert.equal(COOP_PATH, '/play/g9k-snow-plow?room=new');
     assert.ok(nextUnlocks(at(0), 50).every((u) => u.kind !== 'soon'));
     assert.deepEqual(nextUnlocks(at(3000), 3), []);
     assert.equal(nextUnlocks(at(70), 1)[0].id, 'tool:flower');

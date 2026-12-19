@@ -14,7 +14,7 @@ export const SITEMAP_PAGES = [
     '/daily',
     '/chip',
     '/events',
-    '/events/mua-giang-sinh',
+    '/events/christmas-season',
     '/leaderboard',
     '/gamification',
     '/playground',

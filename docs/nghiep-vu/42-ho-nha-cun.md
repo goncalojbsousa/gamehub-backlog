@@ -75,7 +75,7 @@ Chặng 10 Mặt Trời do cả Họ nhà Cún cùng dẫn: một phim kết mù
 
 1. (Đã chốt: tên "Họ nhà Cún", giữ nét vẽ Chíp.)
 2. Duyệt 10 nhân vật: tên, vật đặc trưng, vai trò. Có muốn bớt cho gọn không (ví dụ bỏ Anh Khoai và để hai cháu là con của Chị Na)?
-3. Chỗ hiện: cuối trang `/chip`, hay một trang riêng `/chip/nha`?
+3. Chỗ hiện: cuối trang `/chip`, hay một trang riêng `/chip/family`?
 
 ## 6. Triển khai (sau khi duyệt)
 
