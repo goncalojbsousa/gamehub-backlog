@@ -8504,6 +8504,28 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     const _toSbVec = new THREE.Vector3();
     const _closestPt = new THREE.Vector3();
 
+    /**
+     * Driving camera presets (docs/brand/chip-fox/snow-plow-camera.md). All keep the
+     * screen-relative controls: up on the stick drives up the screen.
+     * - near (default): about 45 degrees, half the old height, so the vehicles read
+     *   as vehicles (tracks, curved blade, cab ears) and the snow ahead stays in view.
+     * - high: the old near top-down view (whole hemisphere, tiny vehicles).
+     * - chase: low and behind, the frame slowly turns to follow the heading. Only for
+     *   comparison: a 180-degree turn spins the whole planet on screen.
+     * Pick one for play-testing with ?cam=near|high|chase.
+     */
+    const CAMERA_PRESETS = {
+      high:  { height: 17.8, heightPerBall: 3.6, back: 9.2,  backPerBall: 0.85, lookUp: 1.05, lookAhead: 1.35, follow: 0 },
+      near:  { height: 10.6, heightPerBall: 3.0, back: 6.4,  backPerBall: 0.9,  lookUp: 1.0,  lookAhead: 1.6,  follow: 0 },
+      chase: { height: 6.2,  heightPerBall: 2.4, back: 9.6,  backPerBall: 1.2,  lookUp: 1.1,  lookAhead: 3.4,  follow: 1.6 }
+    };
+    const cameraPresetName = (() => {
+      const m = /[?&]cam=(near|high|chase)\b/.exec(location.search);
+      return m ? m[1] : 'near';
+    })();
+    const cameraPreset = CAMERA_PRESETS[cameraPresetName];
+    document.documentElement.dataset.cam = cameraPresetName;
+
     function updateCamera(dt, elapsed) {
       const player = racersList[activeRacerIdx];
       if (!player) return;
@@ -8516,11 +8538,17 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       // Parallel-Transported 3/4 Overhead Spherical Follow Camera:
       // Views from a stable elevated South-Tangent angle (-_camTangentUp) so W/A/S/D directions
       // never flip or spin, and pressing [S] cleanly turns the pilot around to drive Down on screen!
+      if (cameraPreset.follow > 0 && matchState === 'PLAYING' && (player.speed || 0) > 0.6) {
+        // chase preset: swing the screen frame toward the heading (never for a turn-around)
+        if (pForward.dot(_camTangentUp) > -0.35) {
+          _camTangentUp.lerp(pForward, Math.min(1.0, dt * cameraPreset.follow));
+        }
+      }
       syncCameraTangentBasis(pNormal);
 
       const vScale = player.visualSbScale || 0.85;
-      const heightDist = 17.8 + vScale * 3.6;
-      const southDist  = 9.2  + vScale * 0.85;
+      const heightDist = cameraPreset.height + vScale * cameraPreset.heightPerBall;
+      const southDist  = cameraPreset.back + vScale * cameraPreset.backPerBall;
 
       if (matchState === 'SELECT') {
         // Close-up 3D Character Showcase in the open center of the transparent menu
@@ -8541,8 +8569,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
           .addScaledVector(_camTangentRight, sideOffset);
 
         _camDesiredLook.copy(playerSurfacePos)
-          .addScaledVector(pNormal, 1.05)
-          .addScaledVector(pForward, 1.35);
+          .addScaledVector(pNormal, cameraPreset.lookUp)
+          .addScaledVector(pForward, cameraPreset.lookAhead);
 
         // Ray-Sphere Anti-Occlusion Guard between Camera and Pilot Torso
         if (player.snowballAnchor) {

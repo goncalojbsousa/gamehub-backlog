@@ -2838,7 +2838,7 @@ const zh: Catalogue = {
     "finder.say.mood.thrill":
         "紧张刺激",
     "finder.say.time.short":
-        "只有5分钟",
+        "只玩几分钟",
     "finder.say.time.long":
         "玩一整晚",
     "finder.say.company.two":
@@ -5808,6 +5808,8 @@ const zh: Catalogue = {
         "大 Chip",
     "chip.growth.navigator":
         "领航员 Chip",
+    "search.finderLine":
+        "助手在下方为你挑了几款游戏。",
 };
 
 export default zh;

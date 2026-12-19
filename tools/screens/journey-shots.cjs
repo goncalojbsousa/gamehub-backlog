@@ -40,7 +40,7 @@ async function open(browser, w, h, route) {
         imageBytes += len;
     });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-    await page.route('**/api/auth/session', (r) => r.fulfill({ json: {} }));
+    await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
     await page.goto(BASE + route, { waitUntil: 'networkidle' }).catch(() => {});
     await page.waitForTimeout(1500);
     return { page, errors, images: () => imageBytes };

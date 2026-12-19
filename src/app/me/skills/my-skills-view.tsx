@@ -15,19 +15,16 @@ import { authHeaders } from '@/src/lib/player/sync';
 import { SKILL_PLAN_TERMS, recentWeeks, type SkillReport, type SkillSeries } from '@/src/lib/player/skillMeta';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { ownGames, playPath } from '@/src/data/own-games';
+import { SKILL_START_GAME } from '@/src/data/own-game-picks';
 import type { TranslationKey } from '@/src/constants/translations';
 
 /**
  * S13 · One game per skill to start from, so an empty chart is one tap from
- * its first point: Game9K's own games (they report every round). Skills with
- * no own game go to the finder's plan for that skill.
+ * its first point: Game9K's own games on the shelves (they report every round;
+ * retired ones are not offered). Skills with no such game go to the finder's
+ * plan for that skill.
  */
-const SKILL_GAME: Partial<Record<SkillSeries['skill'], string>> = {
-    MEMORY: 'g9k-lat-the',
-    LOGIC: 'g9k-sudoku',
-    MATH: 'g9k-tinh-nham',
-    REFLEX: 'g9k-cham-nhanh',
-};
+const SKILL_GAME = SKILL_START_GAME;
 const startOf = (skill: SkillSeries['skill']) => {
     const game = ownGames.find((g) => g.id === SKILL_GAME[skill]);
     return game ? { href: playPath(game.id), game: game.title } : { href: `/search?term=${encodeURIComponent(SKILL_PLAN_TERMS[skill])}`, game: null };

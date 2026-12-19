@@ -34,7 +34,7 @@ async function open(browser, base, route, [w, h], dark, done, percent) {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-    await page.route('**/api/auth/session', (r) => r.fulfill({ json: {} }));
+    await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
     await page.route('**/api/player/me', (r) => r.fulfill({ json: progress('shot') }));
     await page.route('**/api/journey', (r) => r.fulfill({ json: journey(done, percent) }));
     await page.addInitScript((d) => localStorage.setItem('darkMode', String(d)), dark);

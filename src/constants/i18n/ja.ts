@@ -2838,7 +2838,7 @@ const ja: Catalogue = {
     "finder.say.mood.thrill":
         "スリル満点",
     "finder.say.time.short":
-        "5分だけ",
+        "数分だけ",
     "finder.say.time.long":
         "一晩じっくり",
     "finder.say.company.two":
@@ -5808,6 +5808,8 @@ const ja: Catalogue = {
         "おとなChip",
     "chip.growth.navigator":
         "航海士Chip",
+    "search.finderLine":
+        "下でアシスタントがあなたに合うゲームを選びました。",
 };
 
 export default ja;

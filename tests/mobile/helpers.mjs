@@ -90,7 +90,7 @@ export async function phonePage(browser, phone, { keepFullscreen = false, reject
         if (type === 'document') return r.fulfill({ contentType: 'text/html', body: STUB });
         return r.abort();
     });
-    await page.route('**/api/auth/session', (r) => r.fulfill({ json: {} }));
+    await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
     return { page, context, errors };
 }
 

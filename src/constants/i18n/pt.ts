@@ -2838,7 +2838,7 @@ const pt: Catalogue = {
     "finder.say.mood.thrill":
         "Rápido e intenso",
     "finder.say.time.short":
-        "Só 5 minutos",
+        "Só alguns minutos",
     "finder.say.time.long":
         "A noite toda",
     "finder.say.company.two":
@@ -5808,6 +5808,8 @@ const pt: Catalogue = {
         "Chip grande",
     "chip.growth.navigator":
         "Chip navegador",
+    "search.finderLine":
+        "O assistente escolheu alguns jogos para você abaixo.",
 };
 
 export default pt;

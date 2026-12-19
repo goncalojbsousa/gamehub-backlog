@@ -2838,7 +2838,7 @@ const ko: Catalogue = {
     "finder.say.mood.thrill":
         "빠르고 짜릿하게",
     "finder.say.time.short":
-        "딱 5분",
+        "몇 분만",
     "finder.say.time.long":
         "저녁 내내",
     "finder.say.company.two":
@@ -5808,6 +5808,8 @@ const ko: Catalogue = {
         "큰 Chip",
     "chip.growth.navigator":
         "항해사 Chip",
+    "search.finderLine":
+        "아래에 도우미가 고른 게임이 있어요.",
 };
 
 export default ko;
