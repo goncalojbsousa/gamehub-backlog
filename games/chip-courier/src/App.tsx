@@ -123,7 +123,7 @@ export default function App() {
     greenWaveTimer: 0,
     nextStopIndex: 1,
     nextCustomerName: 'Maya',
-    nextParcelLabel: t('Hộp trà xanh', 'Matcha Pocket Tin'),
+    nextParcelLabel: t('city.matchaPocketTin'),
     nextParcelKind: ParcelKind.Small,
     nextVipRole: 'none',
     thermalPct: 0,

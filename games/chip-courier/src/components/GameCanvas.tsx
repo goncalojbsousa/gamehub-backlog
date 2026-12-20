@@ -960,8 +960,8 @@ export function GameCanvas({
         nextStopIndex: activeStop
           ? activeStop.index
           : currentCity.stops.length,
-        nextCustomerName: activeStop ? activeStop.customerName : t('Giao xong!', 'All Delivered!'),
-        nextParcelLabel: activeStop ? activeStop.parcelLabel : t('Hết đơn', 'Route Complete'),
+        nextCustomerName: activeStop ? activeStop.customerName : t('event.allDelivered'),
+        nextParcelLabel: activeStop ? activeStop.parcelLabel : t('event.routeComplete'),
         nextParcelKind: activeStop ? activeStop.parcelKind : ParcelKind.Small,
         nextVipRole: activeStop ? activeStop.vipRole : 'none',
         thermalPct,
@@ -1783,25 +1783,25 @@ export function GameCanvas({
       refreshForwardRoadPath();
 
       const dropLabel = activeStop.isBoomerangTrigger
-        ? t('Thưởng giao vòng lại!', 'Boomerang Rush Bonus!')
+        ? t('event.boomerangRushBonus')
         : isBullseye
-          ? t('Ném trúng tâm!', 'Bullseye Perfect Toss!')
+          ? t('event.bullseyePerfectToss')
           : reward.thermalBonus > 0
-            ? t('Đồ còn nóng hổi!', 'Piping-Hot Express!')
+            ? t('event.pipingHotExpress')
             : reward.vipBonus > 0
-              ? t('Thưởng khách quen!', 'VIP Priority Bonus!')
+              ? t('event.vipPriorityBonus')
               : activeStop.parcelKind === ParcelKind.Large
-                ? t('Đã dỡ thùng nặng!', 'Heavy Crate Unloaded!')
+                ? t('event.heavyCrateUnloaded')
                 : reward.pristineBonus > 0
-                  ? t('Hàng dễ vỡ còn nguyên!', 'Pristine Fragile Bonus!')
+                  ? t('event.pristineFragileBonus')
                   : viaExpressToss
-                    ? t('Ném tốc hành!', 'Express Toss!')
-                    : t('Giao tận cửa!', 'Curbside Drop!');
+                    ? t('event.expressToss')
+                    : t('event.curbsideDrop');
 
       bannerEvent = {
         id: ++bannerSeq,
         label: dropLabel,
-        detail: t(`+${reward.pointsAwarded + boomerangBonusPts} điểm · +${reward.stampsAwarded} tem`, `+${reward.pointsAwarded + boomerangBonusPts} pts · +${reward.stampsAwarded} Stamps`),
+        detail: t('event.ptsStamps', { n: reward.pointsAwarded + boomerangBonusPts, stampsAwarded: reward.stampsAwarded }),
         tone:
           isBullseye || reward.isFever || reward.pristineBonus > 0 || viaExpressToss
             ? 'emerald'
@@ -2032,16 +2032,16 @@ export function GameCanvas({
               comboTimer = COMBO_WINDOW_SEC;
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Xe tải nhỏ · ném trúng tâm!', 'Kei Truck · Bullseye Rush!'),
-                detail: t('Ném hàng và nhân đôi điểm', 'Curbside Toss & 2x Fever Showcase'),
+                label: t('event.keiTruckBullseyeRush'),
+                detail: t('event.curbsideToss2xFever'),
                 tone: 'emerald',
               };
               bannerTimer = 1.5;
             } else if (demoOut.changedScene === 'scene3_canal_jump') {
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Xe ba bánh · nhảy qua kênh!', 'Zippy Trike · Canal Stunt!'),
-                detail: t('Canh dốc nhảy màu vàng!', 'Lining Up on Yellow Jump Ramp!'),
+                label: t('event.zippyTrikeCanalStunt'),
+                detail: t('event.liningUpOnYellow'),
                 tone: 'amber',
               };
               bannerTimer = 1.4;
@@ -2051,8 +2051,8 @@ export function GameCanvas({
               comboTimer = 0;
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Xe thùng · giờ cao điểm!', 'Step-Van · Rush-Hour Clash!'),
-                detail: t('Va chạm và trạm sửa xe', '3D Traffic Impact & Shield Pit-Stop'),
+                label: t('event.stepVanRushHour'),
+                detail: t('event.3dTrafficImpactShield'),
                 tone: 'amber',
               };
               bannerTimer = 1.45;
@@ -2061,8 +2061,8 @@ export function GameCanvas({
               pendingOutcome = OutcomeKind.None;
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Kiện cuối cùng!', 'Final Parcel · Stage Finale!'),
-                detail: t('Đang giao kiện cuối!', 'Delivering Last Package!'),
+                label: t('event.finalParcelStageFinale'),
+                detail: t('event.deliveringLastPackage'),
                 tone: 'emerald',
               };
               bannerTimer = 1.4;
@@ -2076,8 +2076,8 @@ export function GameCanvas({
             chipAudio.playMechanicWrench();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Trạm sửa xe!', 'Wrench Pit-Stop!'),
-              detail: t('Xe đã sửa, có khiên chắn!', 'Hull Repaired & Bumper Shield Ready!'),
+              label: t('event.wrenchPitStop'),
+              detail: t('event.hullRepairedBumperShield'),
               tone: 'emerald',
             };
             bannerTimer = 1.75;
@@ -2209,8 +2209,8 @@ export function GameCanvas({
               );
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Xuất phát tên lửa!', 'Rocket Start!'),
-                detail: t(`+${ROCKET_START_POINTS} điểm · lao vút đi!`, `+${ROCKET_START_POINTS} pts · Turbo Launch!`),
+                label: t('hud.rocketStart'),
+                detail: t('event.ptsTurboLaunch', { ROCKET_START_POINTS }),
                 tone: 'emerald',
               };
               bannerTimer = 1.95;
@@ -2218,8 +2218,8 @@ export function GameCanvas({
               chipAudio.playEngineSputter();
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Đạp ga sớm quá!', 'Early Gas Sputter!'),
-                detail: t('Lần sau giữ ga lúc số "1" nhé!', 'Hold Gas on "1" Next Time!'),
+                label: t('event.earlyGasSputter'),
+                detail: t('event.holdGasOn1'),
                 tone: 'amber',
               };
               bannerTimer = 1.45;
@@ -2312,9 +2312,9 @@ export function GameCanvas({
                   id: ++bannerSeq,
                   label:
                     hornRes.calmedScooters > 0
-                      ? t('Bíp! Xe máy chậm lại!', 'Honk! Scooters Calmed!')
-                      : t('Cạc! Vịt đi nhanh lên!', 'Quack! Ducks Hurrying!'),
-                  detail: t('Còi thân thiện', 'Friendly Musical Horn'),
+                      ? t('event.honkScootersCalmed')
+                      : t('event.quackDucksHurrying'),
+                  detail: t('event.friendlyMusicalHorn'),
                   tone: 'emerald',
                 };
                 bannerTimer = 1.45;
@@ -2460,9 +2460,9 @@ export function GameCanvas({
             bannerEvent = {
               id: ++bannerSeq,
               label: isWrongWayTicket
-                ? t('Phạt đi ngược chiều!', 'Wrong-Way Ticket!')
-                : t('Phạt vượt đèn đỏ!', 'Red-Light Ticket!'),
-              detail: t(`-${penaltyPts} điểm · -3 giây`, `-${penaltyPts} pts · -3s`),
+                ? t('event.wrongWayTicket')
+                : t('event.redLightTicket'),
+              detail: t('event.pts3s', { penaltyPts }),
               tone: 'rose',
             };
             bannerTimer = 2.35;
@@ -2474,8 +2474,8 @@ export function GameCanvas({
             cameraTrauma = Math.max(cameraTrauma, 0.28);
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Nhảy qua kênh!', 'Canal Ramp Jump!'),
-              detail: t('+80 điểm · bay trên không!', '+80 pts · Air Stunt!'),
+              label: t('event.canalRampJump'),
+              detail: t('event.80PtsAirStunt'),
               tone: 'emerald',
             };
             bannerTimer = 1.65;
@@ -2493,8 +2493,8 @@ export function GameCanvas({
             chipAudio.playCoffeePickup();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Làn sóng xanh!', 'Green-Wave Transponder!'),
-              detail: t('+75 điểm · đèn xanh 7,5 giây', '+75 pts · Signals Cleared 7.5s'),
+              label: t('event.greenWaveTransponder'),
+              detail: t('event.75PtsSignalsCleared'),
               tone: 'emerald',
             };
             bannerTimer = 1.85;
@@ -2554,13 +2554,13 @@ export function GameCanvas({
               bannerEvent = {
                 id: ++bannerSeq,
                 label: physEvents.absorbedCurbWithShock
-                  ? t('Giảm xóc giữ hàng an toàn!', 'Shock-Absorber Saved Cargo!')
+                  ? t('event.shockAbsorberSavedCargo')
                   : wallEv.label,
                 detail: physEvents.absorbedCurbWithShock
-                  ? t('Giảm xóc xe thùng', 'Step-Van Heavy Suspension')
+                  ? t('event.stepVanHeavySuspension')
                   : wallEv.kind === 'gate'
-                    ? t('Chờ cầu hạ hoặc đi dốc nhảy!', 'Wait for Bridge or Hit Ramp!')
-                    : t('Bật lại!', 'Bumper Rebound!'),
+                    ? t('event.waitForBridgeOr')
+                    : t('event.bumperRebound'),
                 tone: wallEv.severity === 'crash' ? 'rose' : 'amber',
               };
               bannerTimer = 1.45;
@@ -2570,8 +2570,8 @@ export function GameCanvas({
             chipAudio.playCurbBump();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Giảm xóc giữ hàng dễ vỡ!', 'Shock-Absorber Saved Fragile!'),
-              detail: t('Giảm xóc xe thùng', 'Step-Van Heavy Suspension'),
+              label: t('event.shockAbsorberSavedFragile'),
+              detail: t('event.stepVanHeavySuspension'),
               tone: 'amber',
             };
             bannerTimer = 1.4;
@@ -2595,8 +2595,8 @@ export function GameCanvas({
             chipAudio.playCoffeePickup();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Cà phê tiếp sức!', 'Espresso Boost!'),
-              detail: t('+65 điểm · +3 giây, đầy tăng tốc', '+65 pts · +3s & Full Turbo'),
+              label: t('event.espressoBoost'),
+              detail: t('event.65Pts3sFull'),
               tone: 'emerald',
             };
             bannerTimer = 1.95;
@@ -2623,8 +2623,8 @@ export function GameCanvas({
             chipAudio.playMechanicWrench();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Trạm sửa xe!', 'Wrench Pit-Stop!'),
-              detail: t('+1 máu và khiên chắn', '+1 Hull HP & Bumper Shield'),
+              label: t('event.wrenchPitStop'),
+              detail: t('event.1HullHpBumper'),
               tone: 'emerald',
             };
             bannerTimer = 1.95;
@@ -2651,8 +2651,8 @@ export function GameCanvas({
             chipAudio.playDuckQuack();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Nhường đường cho vịt!', 'Polite Duck Yield!'),
-              detail: t('+95 điểm · +30 tem', '+95 pts · +30 Stamps'),
+              label: t('event.politeDuckYield'),
+              detail: t('event.95Pts30Stamps'),
               tone: 'emerald',
             };
             bannerTimer = 1.85;
@@ -2672,8 +2672,8 @@ export function GameCanvas({
             chipAudio.playRewardChime();
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Thắng Zoomy Blitz!', 'Beat Zoomy Blitz!'),
-              detail: t('+250 điểm · +75 tem thưởng', '+250 pts · +75 Bonus Stamps'),
+              label: t('event.beatZoomyBlitz'),
+              detail: t('event.250Pts75Bonus'),
               tone: 'emerald',
             };
             bannerTimer = 2.15;
@@ -2752,8 +2752,8 @@ export function GameCanvas({
             cameraTrauma = Math.max(cameraTrauma, 0.38);
             bannerEvent = {
               id: ++bannerSeq,
-              label: t('Khiên chắn đã đỡ!', 'Bumper Shield Saved You!'),
-              detail: t('Giữ nguyên combo và máu', 'Combo & Hull Preserved'),
+              label: t('event.bumperShieldSavedYou'),
+              detail: t('event.comboHullPreserved'),
               tone: 'amber',
             };
             bannerTimer = 1.75;
@@ -2776,8 +2776,8 @@ export function GameCanvas({
             comboTimer = 0;
             bannerEvent = {
               id: ++bannerSeq,
-              label: playerCrashEv?.label ?? t('Va chạm!', 'Traffic Crash!'),
-              detail: t(`Xe còn ${truckState.health}/${truckState.maxHealth} máu`, `${truckState.health}/${truckState.maxHealth} Van Hull`),
+              label: playerCrashEv?.label ?? t('event.trafficCrash'),
+              detail: t('event.vanHull', { health: truckState.health, maxHealth: truckState.maxHealth }),
               tone: 'rose',
             };
             bannerTimer = 1.8;
@@ -2794,8 +2794,8 @@ export function GameCanvas({
               label: playerCrashEv.label,
               detail:
                 playerCrashEv.kind === 'rival'
-                  ? t('Cọ xe với đối thủ!', 'Trading Paint with Rival!')
-                  : t('Bật cản!', 'Solid Bumper Bounce!'),
+                  ? t('event.tradingPaintWithRival')
+                  : t('event.solidBumperBounce'),
               tone: 'amber',
             };
             bannerTimer = 1.45;
@@ -2809,8 +2809,8 @@ export function GameCanvas({
             if (!bannerEvent || bannerTimer < 0.6) {
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Lách sát!', 'Slipstream Near-Miss!'),
-                detail: t(`+${pts} điểm · nạp tăng tốc`, `+${pts} pts · +Turbo Charge`),
+                label: t('event.slipstreamNearMiss'),
+                detail: t('event.ptsTurboCharge', { pts }),
                 tone: 'emerald',
               };
               bannerTimer = 1.25;
@@ -2874,8 +2874,8 @@ export function GameCanvas({
               );
               bannerEvent = {
                 id: ++bannerSeq,
-                label: t('Qua màn!', 'Stage Complete!'),
-                detail: t('Đã giao hết hàng!', 'All Parcels Delivered!'),
+                label: t('event.stageComplete'),
+                detail: t('event.allParcelsDelivered'),
                 tone: 'emerald',
               };
               bannerTimer = 1.6;
@@ -3715,7 +3715,7 @@ export function GameCanvas({
     <div
       ref={mountRef}
       className="fixed inset-0 w-full h-full overflow-hidden"
-      aria-label={t('Thị trấn đồ chơi 3D của Chip Giao Hàng', 'Chip Parcel 3D Toy City Viewport')}
+      aria-label={t('event.chipParcel3dToy')}
     />
   );
 }

@@ -61,6 +61,11 @@ const EXCEPTIONS: Record<string, string> = {
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
     '2d': 'Two-dimensional (chess-board-2d.js, the flat chess board).',
+    // Mã ngôn ngữ ISO 639-1 (chuẩn web, như tiền tố /en, /ja của trang): bảng chữ tải riêng của game tự làm,
+    // vd. public/g/chip-courier/locales/ja.js (docs/nghiep-vu/59-chip-giao-hang.md, mục "Đa ngôn ngữ").
+    ...Object.fromEntries(
+        ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'].map((c) => [c, 'ISO 639-1 language code of a game text file (locales/<code>.js).']),
+    ),
 };
 
 /**
