@@ -55,6 +55,28 @@ const fr: InsightsCopy = {
         'Retour à J7 : pareil, en rouvrant le jeu le jour N+7. Seules comptent les personnes ayant joué pour la première fois au moins 7 jours avant le dernier jour, donc l’échantillon est plus petit.',
         'Percentile : la part des jeux du genre dont le chiffre est inférieur au tien (les égalités comptent pour moitié).',
     ],
+    via: {
+        title: 'Le lien de ton studio',
+        lead: 'Partage ce lien pour amener des joueurs vers ton jeu. Les joueurs arrivés par ce lien sont comptés à part : ce décompte servira de base pour les revenus venant des joueurs que ton studio a amenés lui-même, quand Game9K commencera à partager les revenus (voir les conditions pour les studios).',
+        studio: 'Studio {name}',
+        copy: 'Copier le lien',
+        copied: 'Copié',
+        window: '{days} derniers jours : {from} – {to}, heure du Vietnam.',
+        colGame: 'Jeu',
+        colOpens: 'Ouvertures du lien',
+        colSessions: 'Sessions',
+        colMinutes: 'Minutes jouées',
+        colPerSession: 'Minutes / session',
+        privacy: 'Seuls des totaux par jour sont comptés : pas de cookie, et aucun clic individuel n’est enregistré. Les navigateurs avec Global Privacy Control ou Do Not Track activé ne sont pas comptés. Toute case sous {k} affiche « pas assez de données ».',
+        rules: 'Pas de clics payés, ni cadeaux, points ou objets offerts aux joueurs pour avoir cliqué sur le lien. Les aperçus générés par des robots et des applis de messagerie ne sont pas comptés.',
+        how: [
+            'Ouvertures du lien : nombre de fois où la page de jeu a été ouverte avec ?via=<code>, au plus 5 par appareil, par jeu et par jour.',
+            'Sessions : une personne qui joue au jeu un jour donné, quand la première ouverture du jeu ce jour-là est venue du lien.',
+            'Minutes jouées : temps de jeu envoyé depuis une page ouverte via le lien, dans les 6 heures après la partie.',
+        ],
+        none: 'Ton studio n’a pas encore de jeu en ligne sur Game9K. Dès qu’un jeu est approuvé, son lien s’affiche ici.',
+        notAvailable: 'Pas encore de chiffres pour le lien du studio. Reviens plus tard.',
+    },
 };
 
 export default fr;

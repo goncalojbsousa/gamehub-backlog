@@ -60,6 +60,28 @@ const vi = {
         'Quay lại ngày 7: như trên, mở lại đúng vào ngày N+7. Chỉ tính người chơi lần đầu từ 7 ngày trở lên trước ngày cuối, nên mẫu nhỏ hơn.',
         'Phân vị: phần trăm game cùng thể loại có số thấp hơn game của bạn (bằng nhau tính một nửa).',
     ],
+    via: {
+        title: 'Link riêng của studio',
+        lead: 'Chia sẻ link này để mời người chơi tới game của bạn. Người chơi tới từ link riêng được đếm tách riêng, làm căn cứ cho phần doanh thu từ người chơi do studio tự mang tới khi Game9K mở chia doanh thu (xem điều khoản studio).',
+        studio: 'Studio {name}',
+        copy: 'Chép link',
+        copied: 'Đã chép',
+        window: '{days} ngày gần nhất: {from} – {to}, giờ Việt Nam.',
+        colGame: 'Game',
+        colOpens: 'Lượt mở link',
+        colSessions: 'Phiên chơi',
+        colMinutes: 'Phút chơi',
+        colPerSession: 'Phút / phiên',
+        privacy: 'Chỉ đếm tổng theo ngày: không cookie, không lưu ai đã bấm link. Trình duyệt bật Global Privacy Control hoặc Do Not Track thì không được đếm. Ô nào dưới {k} thì ghi "chưa đủ dữ liệu".',
+        rules: 'Không mua lượt bấm, không tặng quà, điểm hay vật phẩm cho người chơi vì bấm link. Lượt xem trước của robot và ứng dụng chat không được tính.',
+        how: [
+            'Lượt mở link: số lần trang chơi được mở bằng link có ?via=<mã>, mỗi máy tối đa 5 lần một game một ngày.',
+            'Phiên chơi: một người chơi game trong một ngày, khi lần mở game đầu tiên của ngày đó đến từ link.',
+            'Phút chơi: thời gian chơi được gửi từ trang đã mở bằng link, trong 6 giờ kể từ lúc chơi.',
+        ],
+        none: 'Studio chưa có game đang chạy trên Game9K. Khi game được duyệt, link riêng hiện ở đây.',
+        notAvailable: 'Chưa có số từ link riêng. Hãy quay lại sau.',
+    },
 };
 
 const en: typeof vi = {
@@ -117,6 +139,28 @@ const en: typeof vi = {
         'Day-7 return: the same, opening it again on day N+7. Only people who first played at least 7 days before the last day count, so the sample is smaller.',
         'Percentile: the share of games in the genre with a lower figure than yours (ties count half).',
     ],
+    via: {
+        title: 'Your studio link',
+        lead: 'Share this link to bring players to your game. Players who arrive through it are counted separately, as the basis for the revenue from players your studio brought itself once Game9K starts sharing revenue (see the studio terms).',
+        studio: 'Studio {name}',
+        copy: 'Copy link',
+        copied: 'Copied',
+        window: 'Last {days} days: {from} – {to}, Vietnam time.',
+        colGame: 'Game',
+        colOpens: 'Link opens',
+        colSessions: 'Sessions',
+        colMinutes: 'Minutes played',
+        colPerSession: 'Minutes / session',
+        privacy: 'Only daily totals are counted: no cookie, and nobody’s click is stored. Browsers with Global Privacy Control or Do Not Track on are not counted. Any cell under {k} reads "not enough data".',
+        rules: 'No paid clicks, and no gifts, points or items for players for clicking the link. Previews by robots and chat apps are not counted.',
+        how: [
+            'Link opens: times the play page was opened with ?via=<code>, at most 5 per device, game and day.',
+            'Sessions: one person playing the game on one day, when that day’s first open of the game came from the link.',
+            'Minutes played: play time sent from a page opened through the link, within 6 hours of playing.',
+        ],
+        none: 'Your studio has no game live on Game9K yet. Once a game is approved, its link shows here.',
+        notAvailable: 'No studio-link numbers yet. Please come back later.',
+    },
 };
 
 export type InsightsCopy = typeof vi;
