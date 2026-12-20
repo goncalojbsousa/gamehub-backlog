@@ -6133,13 +6133,13 @@ const vi = {
     "studio.err.rights":
         "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
     "chipShip.label":
-        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
+        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, kéo càng dài sao bay càng xa; hoặc dùng phím mũi tên, + / − để đổi tầm và Enter",
     "chipShip.fold":
         "Thu gọn 9KShip",
     "chipShip.unfold":
         "Mở 9KShip của Chip",
     "chipShip.game.hint":
-        "Kéo ngược phi thuyền rồi thả: ngôi sao bay theo đường chấm tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, Enter để phóng sao.",
+        "Kéo ngược phi thuyền rồi thả: kéo càng dài, sao bay càng xa, vượt qua các ô gần để tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, + / − để bay xa hơn hay gần hơn, Enter để phóng sao.",
     "chipShip.game.empty":
         "Chưa thấy ô game nào trên màn hình. Cuộn tới các ô game rồi thử lại nhé.",
     "chipShip.game.aim":

@@ -6131,13 +6131,13 @@ const zh: Catalogue = {
     "studio.err.rights":
         "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
     "chipShip.label":
-        "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，或使用方向键和 Enter",
+        "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，拉得越长飞得越远；也可以用方向键、+ / − 调整距离，再按 Enter",
     "chipShip.fold":
         "收起 9KShip",
     "chipShip.unfold":
         "打开 Chip 的 9KShip",
     "chipShip.game.hint":
-        "把飞船向后拉再松手：星星会沿着虚线飞向发光的游戏格。键盘：方向键选择游戏格，Enter 送出星星。",
+        "把飞船向后拉再松手：拉得越长，星星飞得越远，会越过近处的格子，落到发光的游戏格。键盘：方向键选择游戏格，+ / − 让它飞远或飞近，Enter 送出星星。",
     "chipShip.game.empty":
         "屏幕上还没有游戏格。滚动到游戏处再试一次吧。",
     "chipShip.game.aim":

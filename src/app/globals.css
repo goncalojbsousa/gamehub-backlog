@@ -628,19 +628,35 @@ html[data-kid] li:has(> * > [data-tp]) {
  */
 /* Plain classes rather than Tailwind in the component: the button is in the first load of /,
    whose JS budget is nearly full, and CSS here costs it nothing. */
+/* The ship stands off the corner so a thumb has room to pull it back (owner 20/12/2026): its centre is
+   108px from the left and 108px from the bottom on a 390×844 phone, more than PULL_MAX (96px, aim.ts)
+   both ways, so a full-power pull left or down stays on the screen and clear of the home bar. */
+:root {
+  --ship-left: calc(max(12px, env(safe-area-inset-left)) + 68px);
+  --ship-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px);
+}
 .chip-ship-dock {
   position: fixed;
   z-index: 30;
-  left: max(12px, env(safe-area-inset-left));
-  bottom: max(16px, env(safe-area-inset-bottom));
+  left: var(--ship-left);
+  bottom: var(--ship-bottom);
   width: 56px;
   height: 56px;
   pointer-events: none;
 }
-/* A bar or note in the ship's corner (data-corner-busy) lifts the ship above it, never hides it
-   (owner 20/12/2026: the daily reminder hid the ship on every visit). chip-ship.tsx sets --ship-lift. */
+/* A bar or note that reaches the ship (data-corner-busy) lifts the ship above it, never hides it
+   (owner 20/12/2026: the daily reminder hid the ship on every visit). chip-ship.tsx sets --ship-lift;
+   a low bar never pulls the ship down below its own spot. */
 html[data-ship-lifted] .chip-ship-dock {
-  bottom: var(--ship-lift);
+  bottom: max(var(--ship-bottom), var(--ship-lift));
+}
+/* Tucked away: a small round button back in the very corner, out of the way. */
+.chip-ship-dock[data-tucked] {
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+html[data-ship-lifted] .chip-ship-dock[data-tucked] {
+  bottom: max(max(16px, env(safe-area-inset-bottom)), var(--ship-lift));
 }
 .chip-ship-btn {
   pointer-events: auto;
@@ -674,8 +690,9 @@ html[data-ship-lifted] .chip-ship-dock {
   width: 26px;
   height: 30px;
 }
-/* The tuck button: a 44px tab on the ship's right side, level with the ship and under its rim,
-   so the two read as one shape and nothing sits over the page above the ship. */
+/* The tuck button: a 44px tab on the ship's left side (owner 20/12/2026: it was on the right), level
+   with the ship and under its rim, so the two read as one shape and nothing sits over the page above
+   the ship. Its "‹" points at the edge it tucks the ship into. */
 .chip-ship-btn {
   z-index: 1;
 }
@@ -683,16 +700,16 @@ html[data-ship-lifted] .chip-ship-dock {
   pointer-events: auto;
   position: absolute;
   top: 6px;
-  left: 42px;
+  right: 42px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   width: 44px;
   height: 44px;
-  padding-right: 10px;
+  padding-left: 10px;
   border: 1px solid var(--border_detail);
-  border-left: 0;
-  border-radius: 0 9999px 9999px 0;
+  border-right: 0;
+  border-radius: 9999px 0 0 9999px;
   background: var(--color_sec);
   box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.3);
   color: var(--color_text_sec);
@@ -710,14 +727,15 @@ html[data-ship-lifted] .chip-ship-dock {
 @media (prefers-reduced-motion: reduce) {
   .chip-ship-btn { transition: none; }
 }
-/* Its note above the ship: never under Chip's chat button on the right. */
+/* Its note just above the ship (68px over the dock's bottom), from the left edge so it keeps its width;
+   never under Chip's chat button on the right. */
 .chip-ship-bubble {
   left: max(12px, env(safe-area-inset-left));
-  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
+  bottom: calc(var(--ship-bottom) + 68px);
   width: min(20rem, calc(100vw - 6rem));
 }
 html[data-ship-lifted] .chip-ship-bubble {
-  bottom: calc(var(--ship-lift) + 68px);
+  bottom: calc(max(var(--ship-bottom), var(--ship-lift)) + 68px);
 }
 @keyframes chip-ship-wave {
   0%, 100% { transform: rotate(0); }

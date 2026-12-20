@@ -1,10 +1,12 @@
 // 9KShip ở góc (20/12/2026) on / and /play: Chip on the 9KShip in the
 // bottom-left corner. On a 390×844 phone the ship is a thumb-sized button
-// clear of the chat button and the sides; a finger pulls it back without
+// clear of the chat button, standing off the edge with room for a full pull
+// left and down, its tuck tab on its left; a finger pulls it back without
 // scrolling the page, a star flies to the tile on the aim line, the tile
 // glows and "Chơi game này" / "Phóng lại" appear, the page never moves on by
 // itself. Tucked away is remembered. Reduced motion lists the tiles as links.
 // Under 18, no GamePix tile. Never with the snow plow. Not on a game page.
+// A weak pull lands on a near tile, a strong one on a tile behind it.
 // On a 1440×900 laptop the keys aim and launch.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,6 +14,8 @@ import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
 
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#0ea5e9"/></svg>';
 const STUB = '<!doctype html><title>game</title><h1>game</h1>';
+/** aim.ts: a pull this long is full power. */
+const PULL_MAX = 96;
 
 async function newPage(browser, { phone = true, reducedMotion = 'no-preference', snow = false, kid = false } = {}) {
     const context = await browser.newContext({
@@ -58,11 +62,11 @@ const plan = (page) =>
         const o = { x: b.left + 28, y: b.top + 28 };
         const tiles = [...document.querySelectorAll('[data-snow-tile]')]
             .map((e) => ({ r: e.getBoundingClientRect(), href: (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href') }))
-            .filter(({ r }) => r.width > 30 && r.top > 120 && r.bottom < innerHeight - 120 && r.left > 80);
+            .filter(({ r }) => r.width > 30 && r.top > 120 && r.bottom < innerHeight - 120 && r.left > 80 && r.right < innerWidth);
         tiles.sort((a, c) => Math.abs(a.r.top + a.r.height / 2 - innerHeight / 2) - Math.abs(c.r.top + c.r.height / 2 - innerHeight / 2));
         const t = tiles[0];
         const c = { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 };
-        // The star stops at the first tile on the line (it may be one in front of the one aimed at).
+        // A short pull lands on a near tile on the line (it may be one in front of the one aimed at).
         const len = Math.hypot(c.x - o.x, c.y - o.y);
         const d = { x: (c.x - o.x) / len, y: (c.y - o.y) / len };
         const enter = (r) => {
@@ -129,9 +133,14 @@ for (const engine of ENGINES) {
                     const ship = await open(page, route);
                     const box = await ship.boundingBox();
                     assert.ok(box.width >= 44 && box.height >= 44, `ship ${box.width}×${box.height}`);
-                    assert.ok(box.x >= 8 && box.x < 40 && box.y + box.height <= 844 - 12 && box.y > 700, `bottom-left: ${JSON.stringify(box)}`);
+                    assert.ok(box.x < 120 && box.y > 600, `bottom-left: ${JSON.stringify(box)}`);
+                    // Room for a full-power pull (PULL_MAX, aim.ts) to the left and below the ship's centre.
+                    const cx = box.x + box.width / 2;
+                    const cy = box.y + box.height / 2;
+                    assert.ok(cx >= PULL_MAX + 8 && 844 - cy >= PULL_MAX + 8, `room to pull: ${cx}px left, ${844 - cy}px below`);
                     const tuck = await page.getByTestId('chip-ship-tuck').boundingBox();
                     assert.ok(tuck.width >= 44 && tuck.height >= 44, 'the tuck button is a 44px target');
+                    assert.ok(tuck.x >= 0 && tuck.x < box.x && tuck.x + tuck.width > box.x, `the tab is on the ship's left: ${JSON.stringify(tuck)}`);
                     // Level with the ship, never above it: a ✕ above the ship sat on the text of the buttons below it.
                     assert.ok(tuck.y >= box.y && tuck.y + tuck.height <= box.y + box.height, `tuck ${JSON.stringify(tuck)} within the ship's height ${JSON.stringify(box)}`);
                     const chat = await page.getByTestId('chat-open').boundingBox().catch(() => null);
@@ -185,6 +194,61 @@ for (const engine of ENGINES) {
                 assert.deepEqual(errors, []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-again-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('phone: a weak pull lands on a near tile, a strong pull flies over it to one behind', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                await open(page, '/play');
+                // Two tiles one behind the other on a line from the ship.
+                const lane = await page.evaluate(() => {
+                    const b = document.querySelector('[data-testid=chip-ship]').parentElement.getBoundingClientRect();
+                    const o = { x: b.left + 28, y: b.top + 28 };
+                    const tiles = [...document.querySelectorAll('[data-snow-tile]')]
+                        .map((e) => ({ r: e.getBoundingClientRect(), href: (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href') }))
+                        .filter(({ r }) => r.width > 30 && r.top > 90 && r.bottom < innerHeight && r.right < innerWidth && r.left >= 0)
+                        .map((t) => ({ ...t, c: { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 } }))
+                        .filter((t) => t.c.y < o.y - 60);
+                    const crosses = (d, r) => {
+                        let t0 = 0;
+                        let t1 = Infinity;
+                        for (const [p, v, lo, hi] of [[o.x, d.x, r.left, r.right], [o.y, d.y, r.top, r.bottom]]) {
+                            if (Math.abs(v) < 1e-9) { if (p < lo || p > hi) return false; continue; }
+                            t0 = Math.max(t0, Math.min((lo - p) / v, (hi - p) / v));
+                            t1 = Math.min(t1, Math.max((lo - p) / v, (hi - p) / v));
+                            if (t0 > t1) return false;
+                        }
+                        return true;
+                    };
+                    const dist = (t) => Math.hypot(t.c.x - o.x, t.c.y - o.y);
+                    for (const far of tiles.sort((a, c) => dist(c) - dist(a))) {
+                        const len = dist(far);
+                        const d = { x: (far.c.x - o.x) / len, y: (far.c.y - o.y) / len };
+                        const near = tiles.filter((t) => t !== far && dist(t) < len - 60 && crosses(d, t.r)).sort((a, c) => dist(a) - dist(c))[0];
+                        if (near) return { o, far: { ...far.c, href: far.href }, near: near.href, dist: Object.fromEntries(tiles.map((t) => [t.href, dist(t)])) };
+                    }
+                    return null;
+                });
+                assert.ok(lane, 'two tiles on one line');
+                await pull(page, lane.o, lane.far, 22);
+                const hit = page.getByTestId('chip-ship-hit');
+                await hit.waitFor({ timeout: 6_000 });
+                const weak = await hit.getByRole('link').first().getAttribute('href');
+                // A weak pull: the near tile (or one even nearer, just off the line within the aim's slack).
+                assert.ok(lane.dist[weak] <= lane.dist[lane.near] + 1, `weak ${weak} (${lane.dist[weak]}) vs near ${lane.near} (${lane.dist[lane.near]})`);
+                await page.getByTestId('chip-ship-again').click();
+                await pull(page, lane.o, lane.far, PULL_MAX + 10);
+                await hit.waitFor({ timeout: 6_000 });
+                const strong = await hit.getByRole('link').first().getAttribute('href');
+                // A full pull flies over the near tile to the far one (or one farther still on that line).
+                assert.ok(lane.dist[strong] >= lane.dist[lane.far.href] - 1, `strong ${strong} (${lane.dist[strong]}) vs far ${lane.far.href} (${lane.dist[lane.far.href]})`);
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-ship-power-${engine}`);
                 throw e;
             } finally {
                 await context.close();
@@ -344,10 +408,12 @@ for (const engine of ENGINES) {
             try {
                 const ship = await open(page, '/play');
                 const box = await ship.boundingBox();
-                assert.ok(box.x < 40 && box.y > 900 - 90, `bottom-left at 1440×900: ${JSON.stringify(box)}`);
+                assert.ok(box.x < 120 && box.y > 900 - 170, `bottom-left at 1440×900: ${JSON.stringify(box)}`);
                 await ship.focus();
                 await page.keyboard.press('ArrowUp');
                 await page.keyboard.press('ArrowUp');
+                // + / − change the distance along the same line; − then + puts it back near where it was.
+                for (const k of ['+', '+', '-', '-', 'PageUp', 'PageDown']) await page.keyboard.press(k);
                 await page.keyboard.press('Enter');
                 const hit = page.getByTestId('chip-ship-hit');
                 await hit.waitFor({ timeout: 6_000 });

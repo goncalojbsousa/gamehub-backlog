@@ -35,5 +35,5 @@ export const CHIP_SHIP_KEY = 'g9k:chip-ship';
 export const SHIP_BUSY_ATTR = 'data-chip-ship';
 export const SHIP_EVENT = 'g9k:chip-ship';
 
-/** Keys the ship answers to (the rest are left to the page). */
-export const SHIP_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' ', 'Escape'];
+/** Keys the ship answers to (the rest are left to the page). + / − and PageUp / PageDown change how far the star flies. */
+export const SHIP_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' ', 'Escape', '+', '=', '-', 'PageUp', 'PageDown'];

@@ -6131,13 +6131,13 @@ const es: Catalogue = {
     "studio.err.rights":
         "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
     "chipShip.label":
-        "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego, o usa las flechas y Enter",
+        "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego; cuanto más tiras, más lejos llega. O usa las flechas, + / − para cambiar la distancia y Enter",
     "chipShip.fold":
         "Recoger la 9KShip",
     "chipShip.unfold":
         "Mostrar la 9KShip de Chip",
     "chipShip.game.hint":
-        "Tira de la nave hacia atrás y suelta: la estrella sigue la línea de puntos hasta el juego que brilla. Teclado: flechas para elegir, Enter para lanzar la estrella.",
+        "Tira de la nave hacia atrás y suelta: cuanto más tiras, más lejos vuela la estrella, por encima de los juegos cercanos, hasta el que brilla. Teclado: flechas para elegir, + / − para más lejos o más cerca, Enter para lanzar la estrella.",
     "chipShip.game.empty":
         "Aún no hay juegos en la pantalla. Desplázate hasta los juegos y vuelve a intentarlo.",
     "chipShip.game.aim":
