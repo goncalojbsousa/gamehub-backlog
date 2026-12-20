@@ -42,3 +42,6 @@ certificates
 # phim 08: cache dựng phim và video xuất ra (lớn)
 /tools/film/.cache/
 /tools/film/out/
+
+# Biến môi trường chép ra để chuyển dự án Vercel (có bí mật)
+.environment
