@@ -4,6 +4,7 @@ import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { findGame } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * Admin scheduling of daily challenges (B3): GET lists the next 30 days,
@@ -38,6 +39,8 @@ export async function GET() {
 }
 
 export async function PUT(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const parsed = bodySchema.safeParse(await request.json().catch(() => null));

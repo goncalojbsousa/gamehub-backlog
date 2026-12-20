@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { playerError, resolveWriter } from '@/src/lib/player/server';
 import { playerIds } from '@/src/lib/player/time';
 import { listPins, MAX_PINS, PinError, setPin } from '@/src/lib/player/pins';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const body = z.object({
     gameSlug: z.string().min(1).max(64).regex(/^[a-z0-9][a-z0-9-]*$/),
@@ -19,6 +20,8 @@ export async function GET(request: Request) {
 
 /** POST /api/player/pins { gameSlug, pinned } — pin needs sign-in, a synced record and a free slot. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return playerError(400, 'pin.invalid', 'Invalid pin');
     const writer = await resolveWriter(request, request.headers.get('x-player-id'));

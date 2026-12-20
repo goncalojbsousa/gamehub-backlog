@@ -22,6 +22,7 @@ import { useNow, useSeason } from '@/src/components/season/use-season';
 import { useSeasonTimer } from '@/src/components/season/season-hero';
 import { SeasonChip } from '@/src/components/love-season/season-banner';
 import type { ReactNode } from 'react';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 
 /**
  * `initialDay` is the Vietnam day the page was prebuilt for: the row is in the
@@ -107,6 +108,7 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                     // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.
                     <li key={g.id} className={i >= 4 ? 'hidden lg:block' : undefined}>
                         <Link
+                            {...minorCardAttr(g.url)}
                             href={playHref(g.id, g.title)}
                             onClick={() => track(g, i + 1)}
                             data-snow-tile=""

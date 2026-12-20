@@ -5,9 +5,12 @@ import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction } from '@/src/utils/adminLogger';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 import { curationPatchSchema, needsReason } from '@/src/lib/admin/curation';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** PATCH /api/admin/curation/{slug} — E5: change one game's shelf, age, skills or panel score. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
 

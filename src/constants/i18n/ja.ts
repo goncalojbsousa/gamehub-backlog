@@ -6032,6 +6032,12 @@ const ja: Catalogue = {
         "Chip の声をオン",
     "navi.voiceOff":
         "Chip の声をオフ",
+    "play.kidBlocked.title":
+        "このゲームはまだあなた向けではありません",
+    "play.kidBlocked.text":
+        "このゲームは別の配信元のサイトで動いていて、その配信元の計測ツールが入っています。Game9K のゲームを遊んでみよう：",
+    "play.kidBlocked.more":
+        "Game9K のゲームをもっと見る",
 };
 
 export default ja;

@@ -6034,6 +6034,12 @@ const vi = {
         "Bật giọng Chip đọc",
     "navi.voiceOff":
         "Tắt giọng Chip đọc",
+    "play.kidBlocked.title":
+        "Game này chưa dành cho bạn",
+    "play.kidBlocked.text":
+        "Game này chạy trên trang của một nhà phát hành khác, có công cụ đo của họ. Thử một game của Game9K nhé:",
+    "play.kidBlocked.more":
+        "Xem thêm game của Game9K",
 };
 
 export type TranslationKey = keyof typeof vi;

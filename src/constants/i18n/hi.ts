@@ -6032,6 +6032,12 @@ const hi: Catalogue = {
         "Chip की आवाज़ चालू करो",
     "navi.voiceOff":
         "Chip की आवाज़ बंद करो",
+    "play.kidBlocked.title":
+        "यह गेम अभी आपके लिए नहीं है",
+    "play.kidBlocked.text":
+        "यह गेम किसी दूसरे प्रकाशक की साइट पर चलता है, जिसमें उनके अपने ट्रैकिंग टूल हैं। इसके बजाय Game9K का कोई गेम आज़माएँ:",
+    "play.kidBlocked.more":
+        "Game9K के और गेम",
 };
 
 export default hi;

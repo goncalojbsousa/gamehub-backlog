@@ -48,9 +48,10 @@ test('no server, AI or tracking code came along; the only storage is the nicknam
         }
     }
     const js = read('public/g/snow-plow.js');
-    // S11: one same-origin read (is the player in a friend group?) and one stored value (their nickname).
-    assert.deepEqual([...js.matchAll(/\bfetch\s*\(\s*'([^']+)'/g)].map((m) => m[1]), ['/api/friends']);
-    assert.equal(js.match(/\bfetch\s*\(/g)?.length, 1);
+    // S11: same-origin reads only: may this player use online rooms (adults, owner 20/12/2026)
+    // and is the player in a friend group? One stored value (their nickname).
+    assert.deepEqual([...js.matchAll(/\bfetch\s*\(\s*'([^']+)'/g)].map((m) => m[1]), ['/api/coop/allowed', '/api/friends']);
+    assert.equal(js.match(/\bfetch\s*\(/g)?.length, 2);
     assert.deepEqual([...new Set([...js.matchAll(/localStorage\.(?:get|set)Item\((\w+)/g)].map((m) => m[1]))], ['COOP_NAME_KEY']);
 });
 

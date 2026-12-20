@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 // Use shared Prisma client (singleton) to avoid opening too many DB connections in dev/HMR
 
@@ -22,6 +23,8 @@ const createReportSchema = z.object({
  * - targetUrl (admin redirect to deep link the review)
  */
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     // Authenticate and obtain the reporter ID
     const reporterId = await getUserId();

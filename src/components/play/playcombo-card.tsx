@@ -1,6 +1,7 @@
 'use client'
 
 import { playHref } from '@/src/components/play/play-extras';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import Link from 'next/link';
 import { useState } from 'react';
 import { IoGameControllerOutline } from 'react-icons/io5';
@@ -101,6 +102,7 @@ export function PlayComboCard({
 
     return (
         <div
+            {...minorCardAttr(game.url)}
             // Chip's snow plow on the home page freezes and clears the whole card (show.ts finds its link).
             data-snow-tile=""
             data-snow-title={gameTitle(game, t)}

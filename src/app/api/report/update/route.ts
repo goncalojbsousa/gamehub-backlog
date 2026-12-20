@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { auth } from '@/src/lib/auth/authConfig';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 // use shared prisma
 
@@ -12,6 +13,8 @@ const updateSchema = z.object({
 });
 
 export async function PATCH(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     const session = await auth();
     const user = session?.user;

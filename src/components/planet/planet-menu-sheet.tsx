@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { DAILY_CAP } from '@/src/lib/planet/progress';
 import { COOP_PATH, missingXp, unlockOf, type EarthProgress } from '@/src/lib/planet/unlocks';
+import { useOnlineCoop } from '@/src/components/coop/use-online-coop';
 import type { Gate } from '@/src/features/pocket-world/ui/gate';
 import { unlockIcon, unlockLabel, type Translate } from '@/src/features/pocket-world/ui/labels';
 import { LockTag, formatXp } from '@/src/features/pocket-world/ui/lock';
@@ -56,6 +57,8 @@ export default function PlanetMenuSheet({
     setNotice: (n: MenuNotice | null) => void;
 }) {
     const t = gate.t;
+    // Online rooms: a signed-in adult with a birth year only (src/lib/coop/online.ts).
+    const online = useOnlineCoop();
     const router = useRouter();
     const closeRef = useRef<HTMLButtonElement>(null);
     const base = `/friends/${groupId}`;
@@ -133,7 +136,7 @@ export default function PlanetMenuSheet({
                     ) : menu === 'coop' ? (
                         <div className="space-y-3 text-sm">
                             <p>{t('workshop.soon.note')}</p>
-                            {gate.open('soon:multiplayer') ? (
+                            {gate.open('soon:multiplayer') && online ? (
                                 <a href={COOP_PATH} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-terra-moss px-4 font-semibold text-terra-raised">
                                     🚜 {t('workshop.soon.multiplayer')}
                                 </a>

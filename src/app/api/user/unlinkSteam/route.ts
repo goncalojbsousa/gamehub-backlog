@@ -4,9 +4,12 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 export async function POST() {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   const isAuthenticated = await checkIsAuthenticated();
   if (!isAuthenticated) {
     return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });

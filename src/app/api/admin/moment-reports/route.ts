@@ -4,6 +4,7 @@ import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { listReports, resolveReport } from '@/src/lib/moments/server';
 import { FriendsError } from '@/src/lib/friends/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** Khoảnh khắc bị báo cáo (doc 48 §3.7): GET lists them (pending first), PATCH handles one. Admins only. */
 async function requireAdmin(): Promise<string | NextResponse> {
@@ -28,6 +29,8 @@ const bodySchema = z.object({
 });
 
 export async function PATCH(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const parsed = bodySchema.safeParse(await request.json().catch(() => null));
