@@ -8,7 +8,7 @@
  *  - light: only the button is in the first load, the game is import()ed;
  *  - reduced motion gives links; under 18 never aims at a `data-tp` tile;
  *  - never at the same time as Chip's snow plow; out of the way of the
- *    bars and notes that hold the bottom-left corner.
+ *    bars and notes that hold the bottom-left corner (lifted above them).
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -80,10 +80,12 @@ test('on the home page and /play, never on a game page; the old card left /play'
     assert.match(read('src/app/[lang]/chip/home/chip-home.tsx'), /<ChipLaunch/);
 });
 
-test('bottom-left, clear of the safe areas; steps aside for the bars and notes in that corner', () => {
+test('bottom-left, clear of the safe areas; lifted above the bars and notes in that corner, never hidden', () => {
     const css = read('src/app/globals.css');
     assert.match(css, /\.chip-ship-dock \{[^}]*left: max\(12px, env\(safe-area-inset-left\)\);[^}]*bottom: max\(16px, env\(safe-area-inset-bottom\)\);/);
-    assert.match(css, /html:has\(\[data-corner-busy\]\) \.chip-ship-dock \{\s*display: none;/);
+    assert.doesNotMatch(css, /\[data-corner-busy\][^{]*\.chip-ship-dock \{\s*display: none;/);
+    assert.match(css, /html\[data-ship-lifted\] \.chip-ship-dock \{\s*bottom: var\(--ship-lift\);/);
+    assert.match(read('src/components/play/chip-ship/chip-ship.tsx'), /querySelectorAll\('\[data-corner-busy\]'\)/);
     for (const f of ['src/components/daily/daily-reminder.tsx', 'src/components/language-auto-note-bar.tsx', 'src/components/clarity/consent-prompt.tsx']) {
         assert.match(read(f), /data-corner-busy=""/, f);
     }
