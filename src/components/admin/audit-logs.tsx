@@ -122,7 +122,7 @@ export const AuditLogs: React.FC = () => {
         ...(filters.endDate && { endDate: filters.endDate })
       });
 
-      const response = await fetch(`/api/admin/getLogs?${params}`);
+      const response = await fetch(`/api/admin/logs?${params}`);
       if (response.ok) {
         const data: LogsResponse = await response.json();
         setLogs(data.logs);

@@ -55,6 +55,48 @@ export const MOVED_TREES = [
     ['/api/three-body', '/api/orbit-lab'],
 ];
 
+/**
+ * URL-1 (20/12/2026): the 33 camelCase API routes became lowercase and hyphenated. The old
+ * address is rewritten to the new one inside the server (no redirect: method, body, cookies
+ * and query string reach the route unchanged), so old clients, cached pages and bookmarks
+ * keep working. Keep at least until 12/2027 (docs/nghiep-vu/46-duong-dan-tieng-anh.md).
+ */
+export const API_RENAMES = [
+    ['/api/admin/getLogs', '/api/admin/logs'],
+    ['/api/admin/getReviews', '/api/admin/reviews'],
+    ['/api/admin/getStats', '/api/admin/stats'],
+    ['/api/admin/getUserLogs', '/api/admin/user-logs'],
+    ['/api/admin/getUsers', '/api/admin/users'],
+    ['/api/admin/testSecurity', '/api/admin/security-test'],
+    ['/api/game/checkUserHasGames', '/api/game/user-has-games'],
+    ['/api/game/getAllGameStatusByUserId', '/api/game/user-statuses'],
+    ['/api/game/getGameByIds', '/api/game/by-ids'],
+    ['/api/game/getGameRating', '/api/game/rating'],
+    ['/api/game/getGameStatus', '/api/game/status'],
+    ['/api/game/getMultipleGameStatus', '/api/game/statuses'],
+    ['/api/game/removeGameStatus', '/api/game/remove-status'],
+    ['/api/game/updateGameStatus', '/api/game/update-status'],
+    ['/api/profile/getInitialData', '/api/profile/initial-data'],
+    ['/api/review/createReview', '/api/review/create'],
+    ['/api/review/deleteReview', '/api/review/delete'],
+    ['/api/review/getGameReviews', '/api/review/game-reviews'],
+    ['/api/review/getUserReview', '/api/review/user-review'],
+    ['/api/review/getUserReviewCount', '/api/review/user-review-count'],
+    ['/api/review/getUserReviews', '/api/review/user-reviews'],
+    ['/api/review/updateReview', '/api/review/update'],
+    ['/api/user/banUser', '/api/user/ban'],
+    ['/api/user/checkBanStatus', '/api/user/ban-status'],
+    ['/api/user/checkUsername', '/api/user/check-username'],
+    ['/api/user/completeSteamLink', '/api/user/complete-steam-link'],
+    ['/api/user/getCurrentUser', '/api/user/current'],
+    ['/api/user/getUserByUsername', '/api/user/by-username'],
+    ['/api/user/getUserData', '/api/user/data'],
+    ['/api/user/getUserRole', '/api/user/role'],
+    ['/api/user/unbanUser', '/api/user/unban'],
+    ['/api/user/unlinkSteam', '/api/user/unlink-steam'],
+    ['/api/user/updateProfile', '/api/user/update-profile'],
+];
+
 /** Planet pictures in public/planets/ were named after Vietnamese theme ids: [theme id, English file name]. */
 export const PLANET_IMAGES = Object.entries(JSON.parse(fs.readFileSync(new URL('./src/lib/planet/image-names.json', import.meta.url), 'utf8')));
 
@@ -210,7 +252,11 @@ const nextConfig = {
         ];
     },
     async rewrites() {
-        return [...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${slug}`, destination: `/play/${id}` })), ...GAMES_REWRITES];
+        return [
+            ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${slug}`, destination: `/play/${id}` })),
+            ...GAMES_REWRITES,
+            ...API_RENAMES.map(([source, destination]) => ({ source, destination })),
+        ];
     },
 };
 

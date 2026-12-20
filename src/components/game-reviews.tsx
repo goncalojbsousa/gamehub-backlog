@@ -44,7 +44,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
 
   const fetchReviews = useCallback(async () => {
     try {
-      const response = await fetch(`/api/review/getGameReviews?${targetQueryString}`);
+      const response = await fetch(`/api/review/game-reviews?${targetQueryString}`);
       if (response.ok) {
         const data = await response.json();
         setReviews(data);
@@ -60,7 +60,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
     if (!isAuthenticated) return;
 
     try {
-      const response = await fetch(`/api/review/getUserReview?${targetQueryString}`);
+      const response = await fetch(`/api/review/user-review?${targetQueryString}`);
       if (response.ok) {
         const data = await response.json();
         setUserReview(data);
@@ -74,7 +74,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
     if (!isAuthenticated) return;
 
     try {
-      const response = await fetch("/api/user/getUserRole");
+      const response = await fetch("/api/user/role");
       if (response.ok) {
         const data = await response.json();
         setUserRole(data.role);
@@ -100,7 +100,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
 
   const handleCreateReview = async (rating: number, content: string) => {
     try {
-      const response = await fetch("/api/review/createReview", {
+      const response = await fetch("/api/review/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -132,7 +132,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
 
   const handleUpdateReview = async (rating: number, content: string) => {
     try {
-      const response = await fetch("/api/review/updateReview", {
+      const response = await fetch("/api/review/update", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -170,7 +170,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
       
       if (userRole === 'ADMIN' && reviewId) {
         // Admin needs to pass reviewId in body
-        response = await fetch(`/api/review/deleteReview?${targetQueryString}`, {
+        response = await fetch(`/api/review/delete?${targetQueryString}`, {
           method: "DELETE",
           headers: {
             'Content-Type': 'application/json',
@@ -179,7 +179,7 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
         });
       } else {
         // Regular user doesn't need body
-        response = await fetch(`/api/review/deleteReview?${targetQueryString}`, {
+        response = await fetch(`/api/review/delete?${targetQueryString}`, {
           method: "DELETE",
         });
       }

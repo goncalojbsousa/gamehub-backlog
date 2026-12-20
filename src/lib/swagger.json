@@ -858,7 +858,7 @@
         }
       }
     },
-    "/api/user/completeSteamLink": {
+    "/api/user/complete-steam-link": {
       "post": {
         "tags": [
           "Authentication"
@@ -899,7 +899,7 @@
         }
       }
     },
-    "/api/user/unlinkSteam": {
+    "/api/user/unlink-steam": {
       "post": {
         "tags": [
           "Authentication"
@@ -1007,7 +1007,7 @@
         }
       }
     },
-    "/api/user/getCurrentUser": {
+    "/api/user/current": {
       "get": {
         "tags": [
           "User"
@@ -1043,7 +1043,7 @@
         }
       }
     },
-    "/api/user/updateProfile": {
+    "/api/user/update-profile": {
       "post": {
         "tags": [
           "User"
@@ -1142,7 +1142,7 @@
         }
       }
     },
-    "/api/user/checkUsername": {
+    "/api/user/check-username": {
       "post": {
         "tags": [
           "User"
@@ -1217,7 +1217,7 @@
         }
       }
     },
-    "/api/user/getUserByUsername": {
+    "/api/user/by-username": {
       "get": {
         "tags": [
           "User"
@@ -1269,7 +1269,7 @@
         }
       }
     },
-    "/api/user/getUserData": {
+    "/api/user/data": {
       "get": {
         "tags": [
           "User"
@@ -1316,7 +1316,7 @@
         }
       }
     },
-    "/api/user/getUserRole": {
+    "/api/user/role": {
       "get": {
         "tags": [
           "User"
@@ -1361,7 +1361,7 @@
         }
       }
     },
-    "/api/user/checkBanStatus": {
+    "/api/user/ban-status": {
       "get": {
         "tags": [
           "User"
@@ -1402,7 +1402,7 @@
         }
       }
     },
-    "/api/user/banUser": {
+    "/api/user/ban": {
       "post": {
         "tags": [
           "Admin"
@@ -1498,7 +1498,7 @@
         }
       }
     },
-    "/api/user/unbanUser": {
+    "/api/user/unban": {
       "post": {
         "tags": [
           "Admin"
@@ -1588,7 +1588,7 @@
         }
       }
     },
-    "/api/game/getGameStatus": {
+    "/api/game/status": {
       "get": {
         "tags": [
           "Games"
@@ -1654,7 +1654,7 @@
         }
       }
     },
-    "/api/game/getAllGameStatusByUserId": {
+    "/api/game/user-statuses": {
       "get": {
         "tags": [
           "Games"
@@ -1739,7 +1739,7 @@
         }
       }
     },
-    "/api/game/checkUserHasGames": {
+    "/api/game/user-has-games": {
       "get": {
         "tags": [
           "Games"
@@ -1796,7 +1796,7 @@
         }
       }
     },
-    "/api/game/getMultipleGameStatus": {
+    "/api/game/statuses": {
       "post": {
         "tags": [
           "Games"
@@ -1866,7 +1866,7 @@
         }
       }
     },
-    "/api/game/updateGameStatus": {
+    "/api/game/update-status": {
       "post": {
         "tags": [
           "Games"
@@ -1944,7 +1944,7 @@
         }
       }
     },
-    "/api/game/removeGameStatus": {
+    "/api/game/remove-status": {
       "delete": {
         "tags": [
           "Games"
@@ -2008,7 +2008,7 @@
         }
       }
     },
-    "/api/game/getGameRating": {
+    "/api/game/rating": {
       "get": {
         "tags": [
           "Games"
@@ -2071,7 +2071,7 @@
         }
       }
     },
-    "/api/game/getGameByIds": {
+    "/api/game/by-ids": {
       "post": {
         "tags": [
           "Games"
@@ -2128,7 +2128,7 @@
         }
       }
     },
-    "/api/review/getGameReviews": {
+    "/api/review/game-reviews": {
       "get": {
         "tags": [
           "Reviews"
@@ -2183,7 +2183,7 @@
         }
       }
     },
-    "/api/review/getUserReviews": {
+    "/api/review/user-reviews": {
       "get": {
         "tags": [
           "Reviews"
@@ -2271,7 +2271,7 @@
         }
       }
     },
-    "/api/review/getUserReviewCount": {
+    "/api/review/user-review-count": {
       "get": {
         "tags": [
           "Reviews"
@@ -2318,7 +2318,7 @@
         }
       }
     },
-    "/api/review/getUserReview": {
+    "/api/review/user-review": {
       "get": {
         "tags": [
           "Reviews"
@@ -2389,7 +2389,7 @@
         }
       }
     },
-    "/api/review/createReview": {
+    "/api/review/create": {
       "post": {
         "tags": [
           "Reviews"
@@ -2477,7 +2477,7 @@
         }
       }
     },
-    "/api/review/updateReview": {
+    "/api/review/update": {
       "put": {
         "tags": [
           "Reviews"
@@ -2565,7 +2565,7 @@
         }
       }
     },
-    "/api/review/deleteReview": {
+    "/api/review/delete": {
       "delete": {
         "tags": [
           "Reviews"
@@ -2650,7 +2650,7 @@
         }
       }
     },
-    "/api/profile/getInitialData": {
+    "/api/profile/initial-data": {
       "get": {
         "tags": [
           "Profile"
@@ -3080,7 +3080,7 @@
         }
       }
     },
-    "/api/admin/getUsers": {
+    "/api/admin/users": {
       "get": {
         "tags": [
           "Admin"
@@ -3134,7 +3134,7 @@
         }
       }
     },
-    "/api/admin/getReviews": {
+    "/api/admin/reviews": {
       "get": {
         "tags": [
           "Admin"
@@ -3188,7 +3188,7 @@
         }
       }
     },
-    "/api/admin/getStats": {
+    "/api/admin/stats": {
       "get": {
         "tags": [
           "Admin"
@@ -3256,7 +3256,7 @@
         }
       }
     },
-    "/api/admin/getLogs": {
+    "/api/admin/logs": {
       "get": {
         "tags": [
           "Admin"
@@ -3380,7 +3380,7 @@
         }
       }
     },
-    "/api/admin/getUserLogs": {
+    "/api/admin/user-logs": {
       "get": {
         "tags": [
           "Admin"
@@ -3504,7 +3504,7 @@
         }
       }
     },
-    "/api/admin/testSecurity": {
+    "/api/admin/security-test": {
       "post": {
         "tags": [
           "Admin"

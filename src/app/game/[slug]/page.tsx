@@ -36,7 +36,7 @@ async function getGameStatus(gameId: number) {
         }
 
         // Direct one-row read: the old path made a self-HTTP call to
-        // /api/game/getGameStatus - a full round trip (and a second lambda)
+        // /api/game/status - a full round trip (and a second lambda)
         // for a single status column. Same predicate the route used.
         return await prisma.userGameStatus.findFirst({
             where: { userId, ...targetWhere({ source: 'IGDB', gameId }) },

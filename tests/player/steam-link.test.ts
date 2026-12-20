@@ -44,7 +44,7 @@ test('a cookie signed with another secret is refused', () => {
 });
 
 test('every reader of the cookie goes through readSteamLink', () => {
-    for (const f of ['src/app/api/user/completeSteamLink/route.ts', 'src/lib/auth/authConfig.ts']) {
+    for (const f of ['src/app/api/user/complete-steam-link/route.ts', 'src/lib/auth/authConfig.ts']) {
         assert.match(readFileSync(f, 'utf8'), /readSteamLink\(/, f);
     }
     assert.match(readFileSync('src/app/api/auth/link/steam/route.ts', 'utf8'), /signSteamLink\(/);
