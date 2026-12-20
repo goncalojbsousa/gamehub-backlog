@@ -5968,8 +5968,6 @@ const ja: Catalogue = {
         "{time} まで送信停止中",
     "snowShow.cta":
         "このゲームで遊ぼう！",
-    "snowShow.skip":
-        "スキップ",
     "snowShow.label":
         "Game9K で雪かきする Chip",
     "search.finderLine":
