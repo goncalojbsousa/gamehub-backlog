@@ -1,7 +1,7 @@
 /**
  * A1 · Home shelf types and constants shared by the server (`home.ts`) and the
  * client (`home-shelves.tsx`, `taste.ts`). No catalogue import here: the
- * catalogue (2,000+ games) stays on the server.
+ * catalogue (1,970+ games) stays on the server.
  */
 
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
