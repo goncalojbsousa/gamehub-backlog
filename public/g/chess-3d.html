@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Cờ vua 3D</title>
-<link rel="preload" href="vendor/three-r128.min.js" as="script">
 <link rel="stylesheet" href="shell.css">
 <style>
 body { background: radial-gradient(130% 90% at 50% 8%, #2a2f6b 0%, #191c46 45%, #0d0f29 100%); }
@@ -22,8 +21,10 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opa
 .hud b { font-weight: 800; font-size: 20px; }
 .stage { padding: 0 8px 4px; gap: 0; }
 .view { position: relative; flex: 1; align-self: stretch; min-width: 0; }
-.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; outline: none; }
-.view canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+.view { touch-action: none; cursor: pointer; outline: none; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.view:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
+.flat .view { cursor: default; }
 .caps { position: absolute; left: 6px; right: 6px; top: 4px; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; font-size: 20px; line-height: 1; z-index: 2; }
 .caps span { background: rgba(13, 15, 41, .55); border-radius: 999px; padding: 4px 10px; min-height: 28px; display: inline-flex; align-items: center; gap: 4px; }
 .caps span:empty { visibility: hidden; }
@@ -58,15 +59,16 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opa
 <body>
 <div class="hud"><div><small id="l1"></small><b id="lvl">-</b></div><div><small id="l2"></small><b id="moves">0</b></div><div id="hT"><small id="l3"></small><b id="turn">-</b></div></div>
 <div class="stage" id="stage">
-  <div class="view" id="view"><canvas id="board" tabindex="0"></canvas><div class="caps" aria-hidden="true"><span class="b" id="capMe"></span><span class="w" id="capCpu"></span></div><div class="promo" id="promo" hidden><p id="promoText"></p><div id="promoBtns"></div></div></div>
+  <div class="view" id="view" tabindex="0" role="application"><div class="caps" aria-hidden="true"><span class="b" id="capMe"></span><span class="w" id="capCpu"></span></div><div class="promo" id="promo" hidden><p id="promoText"></p><div id="promoBtns"></div></div></div>
   <aside class="side" id="side"><div class="card"><small id="sb1"></small><div id="tally"></div></div><div class="card"><small id="sb2"></small><ol id="log"></ol></div></aside>
 </div>
-<div class="foot" id="foot"><span id="msg" role="status"></span><button class="link" id="stop"></button></div>
+<div class="foot" id="foot"><span id="msg" role="status"></span><button class="link" id="mode" hidden></button><button class="link" id="stop"></button></div>
 <script src="g9k.js"></script>
 <script src="shell.js"></script>
 <script src="fx.js"></script>
-<script src="vendor/three-r128.min.js"></script>
 <script src="chess-core.js"></script>
+<script src="chess-board-2d.js"></script>
+<script src="chess-3d-scene.js"></script>
 <script src="chess-3d.js"></script>
 </body>
 </html>

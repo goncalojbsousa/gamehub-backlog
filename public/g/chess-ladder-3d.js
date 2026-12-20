@@ -4,31 +4,12 @@
  * bàn gỗ phong và óc chó vẽ bằng canvas, đèn bàn bằng đồng. Không tải mô hình hay ảnh.
  * Quân bị ăn trượt ra khay cạnh bàn. Chỉ vẽ lại khi có chuyển động.
  *
- * window.PIECE_SHAPES: dáng quân (bán kính, độ cao) dùng chung cho bản 2D, không cần three.js.
+ * Dáng quân lấy từ window.PIECE_SHAPES (chess-board-2d.js), dùng chung với bàn 2D.
  * window.Board3D(host, opts): trả về khung nhìn 3D, hoặc null khi máy không có WebGL.
  */
 (function () {
     'use strict';
-    // ─── Dáng quân: các điểm [bán kính, độ cao], một ô = 1 ───────────────────
-    function foot(w) { return [[0, 0], [0.34 * w, 0], [0.352 * w, 0.025], [0.34 * w, 0.055], [0.29 * w, 0.075], [0.3 * w, 0.1], [0.25 * w, 0.125]]; }
-    function round(cx, cy, r, a0, a1, n, ry) {
-        var out = [];
-        for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * (ry || r)]); }
-        return out;
-    }
-    var SHAPES = {
-        1: foot(0.84).concat([[0.16, 0.19], [0.105, 0.3], [0.095, 0.36], [0.165, 0.38], [0.165, 0.405], [0.085, 0.425]], round(0, 0.53, 0.125, -1.0, Math.PI / 2, 10)),
-        2: foot(0.95).concat([[0.23, 0.17], [0.19, 0.2], [0.24, 0.22], [0, 0.22]]),
-        3: foot(0.94).concat([[0.19, 0.18], [0.12, 0.3], [0.09, 0.47], [0.18, 0.5], [0.18, 0.53], [0.1, 0.55]], round(0, 0.69, 0.13, -1.2, 1.25, 12, 0.165), round(0, 0.89, 0.04, -Math.PI / 2, Math.PI / 2, 6)),
-        4: foot(1.02).concat([[0.22, 0.17], [0.18, 0.26], [0.165, 0.5], [0.225, 0.53], [0.25, 0.57], [0.25, 0.7], [0.205, 0.7], [0.205, 0.66], [0, 0.66]]),
-        5: foot(1.04).concat([[0.21, 0.19], [0.13, 0.36], [0.1, 0.58], [0.2, 0.62], [0.2, 0.65], [0.12, 0.67], [0.11, 0.72], [0.2, 0.86], [0.19, 0.885], [0.09, 0.885]], round(0, 0.95, 0.06, -1.1, Math.PI / 2, 8)),
-        6: foot(1.08).concat([[0.22, 0.19], [0.14, 0.36], [0.11, 0.62], [0.21, 0.66], [0.21, 0.69], [0.13, 0.71], [0.13, 0.76], [0.2, 0.89], [0.19, 0.915], [0.07, 0.93],
-            // Chóp vua là núm tiện tròn, không mang biểu tượng tôn giáo.
-            [0.05, 0.95], [0.075, 1.0], [0.04, 1.05], [0.06, 1.09], [0, 1.15]]),
-    };
-    /** Đầu ngựa (nhìn ngang), toạ độ [x, y]: dùng cho cả khối đùn 3D và hình 2D. */
-    var HORSE = [[-0.2, 0.2], [0.2, 0.2], [0.19, 0.3], [0.11, 0.41], [0.15, 0.47], [0.26, 0.51], [0.33, 0.535], [0.355, 0.58], [0.33, 0.63], [0.23, 0.685], [0.15, 0.74], [0.13, 0.8], [0.09, 0.9], [0.05, 0.83], [0.01, 0.87], [-0.04, 0.78], [-0.12, 0.74], [-0.2, 0.64], [-0.25, 0.5], [-0.26, 0.36], [-0.22, 0.26]];
-    window.PIECE_SHAPES = { lathe: SHAPES, horse: HORSE };
+    var SHAPES = window.PIECE_SHAPES; // chess-board-2d.js, nạp trước tệp này
 
     window.Board3D = function (host, opts) {
         if (!window.THREE) return null;
@@ -174,41 +155,7 @@
         scene.add(pool);
 
         // ─── Quân ────────────────────────────────────────────────────────────
-        var SEG = coarse ? 28 : 44;
-        function latheGeo(t) { return new THREE.LatheGeometry(SHAPES[t].map(V2), SEG); }
-        function rookTop() {
-            var out = [];
-            for (var i = 0; i < 5; i++) {
-                var m = new THREE.BoxGeometry(0.11, 0.09, 0.08), a = i * Math.PI * 2 / 5;
-                m.rotateY(-a); m.translate(Math.cos(a) * 0.215, 0.74, Math.sin(a) * 0.215);
-                out.push(m);
-            }
-            return out;
-        }
-        function queenTop() {
-            var out = [];
-            for (var i = 0; i < 9; i++) {
-                var b = new THREE.SphereGeometry(0.032, 10, 8), a = i * Math.PI * 2 / 9;
-                b.translate(Math.cos(a) * 0.19, 0.895, Math.sin(a) * 0.19);
-                out.push(b);
-            }
-            return out;
-        }
-        function horse() {
-            var sh = new THREE.Shape();
-            HORSE.forEach(function (p, i) { if (i) sh.lineTo(p[0], p[1]); else sh.moveTo(p[0], p[1]); });
-            var g = new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 3, curveSegments: 6 });
-            g.translate(0, 0, -0.08);
-            // Bờm: dãy hạt tròn dọc gáy.
-            var out = [g];
-            for (var i = 0; i < 5; i++) {
-                var b = new THREE.SphereGeometry(0.045, 8, 6);
-                b.translate(-0.08 - i * 0.035, 0.8 - i * 0.075, 0);
-                out.push(b);
-            }
-            return out;
-        }
-        var GEO = [null, [latheGeo(1)], [latheGeo(2)].concat(horse()), [latheGeo(3)], [latheGeo(4)].concat(rookTop()), [latheGeo(5)].concat(queenTop()), [latheGeo(6)]];
+        var GEO = SHAPES.geometry(THREE, coarse ? 28 : 44);
         var Mat = coarse ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial;
         var MAT = {
             w: new Mat({ color: 0xefe3c8, roughness: 0.38, metalness: 0, map: boneTex }),
@@ -353,12 +300,13 @@
         function resetView() { az = 0; el = baseEl(); place(); }
 
         // ─── Vòng vẽ theo yêu cầu ────────────────────────────────────────────
-        var tweens = [], raf = 0, frames = 0;
+        var tweens = [], raf = 0, frames = 0, dead = false;
         function request() { if (!raf) raf = requestAnimationFrame(frame); }
         function tween(dur, step, done) { tweens.push({ t0: performance.now(), dur: Math.max(1, dur), step: step, done: done }); request(); }
         function ease(k) { return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
         function frame() {
             raf = 0;
+            if (dead) return;
             var now = performance.now();
             tweens.slice().forEach(function (tw) {
                 var k = Math.min(1, (now - tw.t0) / tw.dur);
@@ -421,7 +369,8 @@
             var v = p.project(camera), box = canvas.getBoundingClientRect();
             return [box.left + (v.x + 1) / 2 * box.width, box.top + (1 - v.y) / 2 * box.height];
         }
-        if (window.ResizeObserver) new ResizeObserver(function () { el = Math.max(el, 0); place(); }).observe(host);
+        var ro = null;
+        if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!dead) place(); }); ro.observe(host); }
         else addEventListener('resize', place);
         place();
         return {
@@ -430,7 +379,14 @@
             orbit: orbit, view: function () { return { az: az, el: el }; }, resetView: resetView, resize: place,
             frames: function () { return frames; },
             spin: function (ms) { var a0 = az; tween(ms, function (k) { az = a0 + Math.sin(k * Math.PI * 2) * 0.5; place(); }, function () { az = a0; place(); }); },
-            dispose: function () { renderer.dispose(); canvas.remove(); },
+            dispose: function () {
+                // Đổi sang bàn 2D giữa lúc quân đang chạy: cho mọi chuyển động tới đích để ván đi tiếp.
+                while (tweens.length) { var tw = tweens.shift(); tw.step(1); if (tw.done) tw.done(); }
+                dead = true;
+                if (raf) cancelAnimationFrame(raf);
+                if (ro) ro.disconnect(); else removeEventListener('resize', place);
+                renderer.dispose(); renderer.forceContextLoss(); canvas.remove();
+            },
         };
     };
 })();
