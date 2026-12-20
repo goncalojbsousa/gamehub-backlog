@@ -77,7 +77,7 @@ Chiều điểm: **DESC** (cao hơn tốt hơn), khớp `GameCuration.scoreOrder
 
 | Tệp | Trước (bản gốc build) | Sau |
 |---|---|---|
-| JS | 1.066 kB, **295 kB gzip** | `game.js` 897 kB, **242 kB gzip** (từ mục 7; 10 ngôn ngữ thêm là tệp riêng 5–6 kB gzip) |
+| JS | 1.066 kB, **295 kB gzip** | `game.js` 897 kB, **236 kB gzip** (từ mục 7; 10 ngôn ngữ thêm là tệp riêng 5–6 kB gzip) |
 | CSS | 46 kB, 8,4 kB gzip | `game.css` 47 kB, 8,8 kB gzip |
 | Font | Google Fonts (3 họ, ngoài site) | 6 tệp woff2, **56 kB** (trình duyệt chỉ tải phần cần) |
 | Tổng tải đầu | ~305 kB + CDN ngoài | **~302 kB**, tất cả trên site |
@@ -133,7 +133,15 @@ Cập nhật 20/12/2026, nhánh `claude/chip-courier-i18n`. Chủ dự án yêu 
 | Font | `src/index.css` | Không tải font ngoài. Baloo 2 và Plus Jakarta Sans (chỉ Latin, Việt) vẫn đứng đầu; chữ Hán, Nhật, Hàn, Devanagari, Ả Rập rơi về font hệ thống hợp từng chữ viết (PingFang/Microsoft YaHei/Noto CJK, Hiragino/Yu Gothic, Apple SD Gothic Neo/Malgun Gothic, Kohinoor/Nirmala UI, Geeza Pro/Segoe UI/Noto Arabic…). |
 | Tên linh vật | mọi bảng chữ | Luôn là **Chip** chữ Latin (luật P12), kể cả trong tiếng Nhật, Hàn, Trung, Hindi, Ả Rập, Nga; đối thủ "Zoomy Blitz" và tên khách giữ chữ Latin. |
 
-**Kích thước:** `game.js` **242 kB gzip** (trước 237 kB: thêm bảng chữ vi, en và phần chọn ngôn ngữ), vẫn dưới mức 260 kB của test. Mỗi tệp `locales/<mã>.js` 12–20 kB, **5,4–6,2 kB gzip**, chỉ người chơi ngôn ngữ đó tải. Không thêm tệp font. `npm run perf:budget` đạt (game không nằm trong bundle Next.js).
+**Nguồn bản dịch.** Repo gốc [`khanhlegood11/CourierFieldGiaoHang`](https://github.com/khanhlegood11/CourierFieldGiaoHang) là repo của chủ dự án Game9K, dùng với sự đồng ý của chủ dự án (20/12/2026, như mục 0). Commit `92deda1` "feat: add internationalization support to game HUD and modals" thêm đa ngôn ngữ cho bản gốc (`src/i18n/translations.ts`: en, vi, ja, ko, zh, es, fr, de, pt, th). Theo yêu cầu bổ sung của chủ dự án cùng ngày:
+
+- **zh, ja, ko, es, fr, pt:** lấy câu chữ của bản gốc cho chuỗi tương ứng (144 chuỗi cùng nguyên văn tiếng Anh, 12 chuỗi chỉ thêm phần `· +{điểm}`; chuỗi khác chữ nhưng cùng ý như tên xe, đồ trang trí, nhiệm vụ, luật lúc tạm dừng thì theo cách gọi của bản gốc), chỉnh theo luật Game9K. Chuỗi Game9K có mà bản gốc không có thì tự dịch, cùng thuật ngữ với bản gốc.
+- **Không lấy:** mọi chuỗi Lucky Spin, quay thưởng, jackpot, lượt quay, demo tự lái, nút đổi ngôn ngữ (Game9K chọn ngôn ngữ ở trang ngoài), và "coins/xu" (Game9K dùng **tem giao hàng**). Bỏ de và th vì không thuộc 12 ngôn ngữ của Game9K.
+- **hi, ar, ru, it:** bản gốc không có, Game9K tự dịch.
+- **vi:** giữ bản tiếng Việt của Game9K đã có từ trước (mục 2), vì bản gốc dùng "Xu", "Vòng quay", "ca trực".
+- Tên linh vật luôn là "Chip" chữ Latin, không dấu.
+
+**Kích thước:** `game.js` **236 kB gzip** đo như test (trước 232 kB; thêm bảng chữ vi, en và phần chọn ngôn ngữ), vẫn dưới mức 260 kB của test. Mỗi tệp `locales/<mã>.js` 12–20 kB, **5,3–6,1 kB gzip**, chỉ người chơi ngôn ngữ đó tải. Không thêm tệp font. `npm run perf:budget` đạt (game không nằm trong bundle Next.js).
 
 **Test** `tests/player/chip-courier-i18n.test.ts`: 12 ngôn ngữ khớp `localeCodes`; mỗi ngôn ngữ đủ mọi khoá, không rỗng, cùng biến `{…}` với tiếng Anh; 11 ngôn ngữ ngoài tiếng Việt không còn chữ chỉ tiếng Việt có; "Chip" đúng tên (`tools/i18n/chip-name.mjs`); nhãn nút và HUD đủ ngắn; mọi khoá trong mã có chữ, không khoá thừa, không còn `t(vi, en)` cũ; cách phát hiện ngôn ngữ giữ nguyên, mã lạ ra tiếng Anh; tiếng Ả Rập `rtl` nhưng hàng bàn đạp `ltr`; không font ngoài; mỗi tệp ngôn ngữ nhỏ, không gọi mạng, chữ Nhật không lọt vào `game.js`. Test cũ `tests/player/chip-courier.test.ts` vẫn giữ SDK `ready`, `round_start`, `round_end` như trước.
 
