@@ -6032,6 +6032,36 @@ const hi: Catalogue = {
         "Chip की आवाज़ चालू करो",
     "navi.voiceOff":
         "Chip की आवाज़ बंद करो",
+    "play.launch.title":
+        "Chip उड़कर Game9K खोजे",
+    "play.launch.hint":
+        "निशाना लगाने के लिए रॉकेट को पीछे खींचें और छोड़ दें। छोटे ग्रह रास्ता मोड़ते हैं; Chip जिस गेम पर उतरे, वही खेलें।",
+    "play.launch.keys":
+        "कीबोर्ड: ← → निशाना, ↑ ↓ ज़ोर, Enter उड़ाने के लिए।",
+    "play.launch.still":
+        "नीचे से एक गेम चुनें।",
+    "play.launch.miss":
+        "Chip घूमकर लॉन्च पैड पर लौट आया। फिर से निशाना लगाएँ!",
+    "play.launch.landed":
+        "Chip {title} पर उतरा!",
+    "play.launch.skip":
+        "छोड़ें, अभी खेलें",
+    "play.launch.collapse":
+        "छिपाएँ",
+    "play.launch.expand":
+        "खोलें",
+    "play.launch.other":
+        "दूसरे गेम",
+    "play.launch.stage":
+        "Chip का लॉन्च पैड: निशाना लगाने के लिए खींचें या तीर कुंजियाँ दबाएँ, उड़ाने के लिए छोड़ें या Enter दबाएँ।",
+    "play.launch.loading":
+        "Chip लॉन्च पैड तैयार कर रहा है…",
+    "play.launch.empty":
+        "इस श्रेणी में अभी कोई गेम नहीं है।",
+    "play.launch.close":
+        "बंद करें",
+    "nav.chipFly":
+        "Chip उड़कर Game9K खोजे",
     "play.kidBlocked.title":
         "यह गेम अभी आपके लिए नहीं है",
     "play.kidBlocked.text":

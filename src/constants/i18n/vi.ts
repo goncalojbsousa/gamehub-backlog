@@ -6034,6 +6034,36 @@ const vi = {
         "Bật giọng Chip đọc",
     "navi.voiceOff":
         "Tắt giọng Chip đọc",
+    "play.launch.title":
+        "Chip bay tìm Game9K",
+    "play.launch.hint":
+        "Kéo ngược tên lửa để ngắm rồi thả. Hành tinh nhỏ sẽ kéo cong đường bay; Chip đáp xuống game nào thì vào chơi game đó.",
+    "play.launch.keys":
+        "Bàn phím: ← → để ngắm, ↑ ↓ chỉnh lực, Enter để bay.",
+    "play.launch.still":
+        "Chọn một game bên dưới để chơi.",
+    "play.launch.miss":
+        "Chip bay vòng về bệ. Ngắm lại nhé!",
+    "play.launch.landed":
+        "Chip đáp xuống {title}!",
+    "play.launch.skip":
+        "Bỏ qua, chơi ngay",
+    "play.launch.collapse":
+        "Thu gọn",
+    "play.launch.expand":
+        "Mở",
+    "play.launch.other":
+        "Đổi bộ game",
+    "play.launch.stage":
+        "Bệ phóng của Chip: kéo hoặc dùng phím mũi tên để ngắm, thả hoặc Enter để bay.",
+    "play.launch.loading":
+        "Chip đang chuẩn bị bệ phóng…",
+    "play.launch.empty":
+        "Mục này chưa có game để phóng tới.",
+    "play.launch.close":
+        "Đóng",
+    "nav.chipFly":
+        "Chip bay tìm Game9K",
     "play.kidBlocked.title":
         "Game này chưa dành cho bạn",
     "play.kidBlocked.text":

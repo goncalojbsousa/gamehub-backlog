@@ -6032,6 +6032,36 @@ const ja: Catalogue = {
         "Chip の声をオン",
     "navi.voiceOff":
         "Chip の声をオフ",
+    "play.launch.title":
+        "Chip が飛んで Game9K をさがす",
+    "play.launch.hint":
+        "ロケットを後ろに引いてねらい、指をはなそう。小さな惑星が進路を曲げるよ。Chip が着地したゲームで遊べるよ。",
+    "play.launch.keys":
+        "キーボード：← → でねらう、↑ ↓ で強さ、Enter で発射。",
+    "play.launch.still":
+        "下のゲームから一つ選んでね。",
+    "play.launch.miss":
+        "Chip は発射台にもどったよ。もう一度ねらおう！",
+    "play.launch.landed":
+        "Chip が {title} に着地！",
+    "play.launch.skip":
+        "スキップして遊ぶ",
+    "play.launch.collapse":
+        "しまう",
+    "play.launch.expand":
+        "開く",
+    "play.launch.other":
+        "ほかのゲーム",
+    "play.launch.stage":
+        "Chip の発射台：ドラッグか矢印キーでねらい、はなすか Enter で発射。",
+    "play.launch.loading":
+        "Chip が発射台を準備中…",
+    "play.launch.empty":
+        "このカテゴリにはまだゲームがないよ。",
+    "play.launch.close":
+        "閉じる",
+    "nav.chipFly":
+        "Chip が飛んで Game9K をさがす",
     "play.kidBlocked.title":
         "このゲームはまだあなた向けではありません",
     "play.kidBlocked.text":

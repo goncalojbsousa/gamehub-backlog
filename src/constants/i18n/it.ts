@@ -6032,6 +6032,36 @@ const it: Catalogue = {
         "Attiva la voce di Chip",
     "navi.voiceOff":
         "Disattiva la voce di Chip",
+    "play.launch.title":
+        "Chip vola a cercare Game9K",
+    "play.launch.hint":
+        "Tira indietro il razzo per mirare, poi lascia. I pianetini curvano il volo; giochi al gioco dove atterra Chip.",
+    "play.launch.keys":
+        "Tastiera: ← → per mirare, ↑ ↓ per la forza, Invio per lanciare.",
+    "play.launch.still":
+        "Scegli uno di questi giochi.",
+    "play.launch.miss":
+        "Chip torna alla rampa. Mira di nuovo!",
+    "play.launch.landed":
+        "Chip è atterrato su {title}!",
+    "play.launch.skip":
+        "Salta, gioca ora",
+    "play.launch.collapse":
+        "Nascondi",
+    "play.launch.expand":
+        "Apri",
+    "play.launch.other":
+        "Altri giochi",
+    "play.launch.stage":
+        "Rampa di Chip: trascina o usa le frecce per mirare, lascia o premi Invio per lanciare.",
+    "play.launch.loading":
+        "Chip sta preparando la rampa…",
+    "play.launch.empty":
+        "Ancora nessun gioco in questa categoria.",
+    "play.launch.close":
+        "Chiudi",
+    "nav.chipFly":
+        "Chip vola a cercare Game9K",
     "play.kidBlocked.title":
         "Questo gioco non è ancora per te",
     "play.kidBlocked.text":

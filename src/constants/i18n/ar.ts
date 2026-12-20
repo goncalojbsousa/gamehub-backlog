@@ -6032,6 +6032,36 @@ const ar: Catalogue = {
         "شغّل صوت Chip",
     "navi.voiceOff":
         "أوقف صوت Chip",
+    "play.launch.title":
+        "Chip يطير ليجد Game9K",
+    "play.launch.hint":
+        "اسحب الصاروخ إلى الخلف للتصويب ثم أفلته. الكواكب الصغيرة تحني المسار؛ اللعبة التي يهبط عليها Chip هي التي تلعبها.",
+    "play.launch.keys":
+        "لوحة المفاتيح: ← → للتصويب، ↑ ↓ للقوة، Enter للإطلاق.",
+    "play.launch.still":
+        "اختر إحدى هذه الألعاب.",
+    "play.launch.miss":
+        "عاد Chip إلى منصة الإطلاق. صوّب مرة أخرى!",
+    "play.launch.landed":
+        "هبط Chip على {title}!",
+    "play.launch.skip":
+        "تخطَّ، العب الآن",
+    "play.launch.collapse":
+        "إخفاء",
+    "play.launch.expand":
+        "فتح",
+    "play.launch.other":
+        "ألعاب أخرى",
+    "play.launch.stage":
+        "منصة إطلاق Chip: اسحب أو استخدم مفاتيح الأسهم للتصويب، ثم أفلت أو اضغط Enter للإطلاق.",
+    "play.launch.loading":
+        "Chip يجهّز منصة الإطلاق…",
+    "play.launch.empty":
+        "لا توجد ألعاب في هذه الفئة بعد.",
+    "play.launch.close":
+        "إغلاق",
+    "nav.chipFly":
+        "Chip يطير ليجد Game9K",
     "play.kidBlocked.title":
         "هذه اللعبة ليست لك بعد",
     "play.kidBlocked.text":

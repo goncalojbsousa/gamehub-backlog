@@ -6032,6 +6032,36 @@ const pt: Catalogue = {
         "Ligar a voz do Chip",
     "navi.voiceOff":
         "Desligar a voz do Chip",
+    "play.launch.title":
+        "Chip voa para achar Game9K",
+    "play.launch.hint":
+        "Puxe o foguete para trás para mirar e solte. Os planetinhas curvam o voo; você joga o jogo onde o Chip pousar.",
+    "play.launch.keys":
+        "Teclado: ← → para mirar, ↑ ↓ para a força, Enter para lançar.",
+    "play.launch.still":
+        "Escolha um destes jogos.",
+    "play.launch.miss":
+        "O Chip voltou para a base. Mire de novo!",
+    "play.launch.landed":
+        "O Chip pousou em {title}!",
+    "play.launch.skip":
+        "Pular, jogar já",
+    "play.launch.collapse":
+        "Ocultar",
+    "play.launch.expand":
+        "Abrir",
+    "play.launch.other":
+        "Outros jogos",
+    "play.launch.stage":
+        "Base do Chip: arraste ou use as setas para mirar; solte ou aperte Enter para lançar.",
+    "play.launch.loading":
+        "O Chip está preparando a base…",
+    "play.launch.empty":
+        "Ainda não há jogos nesta categoria.",
+    "play.launch.close":
+        "Fechar",
+    "nav.chipFly":
+        "Chip voa para achar Game9K",
     "play.kidBlocked.title":
         "Este jogo ainda não é para você",
     "play.kidBlocked.text":

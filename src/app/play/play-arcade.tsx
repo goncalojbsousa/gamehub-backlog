@@ -8,6 +8,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
 import { GameRail } from '@/src/components/home/game-rail';
+import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -124,6 +125,13 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     above the fold - and it renders nothing at all until they
                     have actually opened a game. */}
                 <RecentlyPlayed />
+
+                {/* Chip bay tìm Game9K (20/12/2026): just before "Chơi ngẫu nhiên",
+                    above the rail so the rail keeps scrolling as one row. Same
+                    games as the button (same category), chosen by aim. Folded
+                    by default on phones and a low strip on laptops: the games
+                    come first. */}
+                <ChipLaunch category={active === 'all' ? null : active} className="mb-3" />
 
                 {/* Category chips: the one chooser, on every screen. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">
