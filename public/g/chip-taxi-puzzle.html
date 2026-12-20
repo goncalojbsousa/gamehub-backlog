@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip Taxi Xếp Xe</title>
+<!-- Chip Taxi Xếp Xe · Game9K tự viết (luật, bộ giải, 40 màn, hình và tiếng). Ý tưởng thể loại câu đố trượt xe;
+     không dùng mã, màn, mô hình hay nhạc của game nào khác. docs/nghiep-vu/60-chip-taxi-xep-xe.md -->
+<link rel="preload" href="../brand/chip-fox/chip-taxi-top.svg" as="image">
+<link rel="stylesheet" href="shell.css">
+<style>
+:root { --bg: #0d1a33; --panel: rgba(255, 255, 255, .08); --line: rgba(255, 255, 255, .13); --ink: #f1f5ff; --soft: #a9bddb; --accent: #fbbf24; --ok: #4ade80; --tint: #2dd4bf; }
+body { background: radial-gradient(110% 60% at 15% -5%, #1e3a6b 0, rgba(30, 58, 107, 0) 60%), radial-gradient(80% 50% at 110% 105%, #3b1d5e 0, rgba(59, 29, 94, 0) 60%), linear-gradient(180deg, #11234a, #0a1428); }
+.app { flex: 1; min-height: 0; display: flex; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.side { display: none; }
+.top { display: flex; align-items: stretch; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 10px 0; }
+.pill { display: flex; flex-direction: column; justify-content: center; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 6px 12px; min-height: 52px; min-width: 0; box-shadow: 0 6px 18px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .08); }
+button.pill { flex: 1 1 0; transition: transform .15s; }
+button.pill:active { transform: scale(.97); }
+.pill small { font-size: 14px; color: var(--soft); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pick b::after { content: ' ▾'; color: var(--soft); font-size: 14px; }
+.count { flex: 0 0 auto; align-items: flex-end; text-align: right; min-width: 118px; }
+.count .row { display: flex; align-items: baseline; gap: 6px; }
+.count .val { font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; display: inline-block; }
+.count .val.bump { animation: bump .4s cubic-bezier(.34, 1.56, .64, 1); }
+.count .goal { font-size: 14px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+.live { display: flex; gap: 2px; font-size: 14px; line-height: 1; margin-top: 3px; letter-spacing: 1px; }
+.live i { font-style: normal; color: var(--accent); transition: color .3s, transform .3s; }
+.live i.off { color: rgba(255, 255, 255, .2); transform: scale(.85); }
+@keyframes bump { 40% { transform: scale(1.25); } }
+.top .fx-sound { position: static; flex: none; align-self: center; background: var(--panel); border: 1px solid var(--line); }
+.coach { margin: 6px 12px 0; min-height: 22px; text-align: center; font-size: 15px; font-weight: 600; color: #dbe7ff; transition: opacity .3s; }
+.coach b { color: var(--accent); }
+.stage { padding: 0; }
+#board { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; cursor: grab; outline: none; }
+#board.grabbing { cursor: grabbing; }
+#board[hidden] { display: none; }
+#board:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); border-radius: 12px; }
+#view3d { position: absolute; inset: 0; }
+#view3d[hidden] { display: none; }
+#view3d canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.bar { display: flex; justify-content: center; gap: 6px; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); }
+.bar button { flex: 1 1 0; max-width: 120px; padding: 0 2px; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; border-radius: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .06)); border: 1px solid var(--line); font-size: 14px; font-weight: 700; box-shadow: 0 4px 0 rgba(0, 0, 0, .28); transition: transform .08s, box-shadow .08s, opacity .2s; }
+.bar button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .28); }
+.bar button:disabled { opacity: .4; }
+.bar button[hidden] { display: none; }
+.bar button i { font-style: normal; font-size: 20px; line-height: 1; }
+.bar button.gold { background: linear-gradient(180deg, #ffd766, #f5a524); color: #2a1606; border-color: transparent; box-shadow: 0 4px 0 #a2620a; }
+.cover { position: fixed; z-index: 20; background: rgba(8, 16, 36, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cover .score { color: var(--accent); }
+.cover .stat { color: var(--ink); font-weight: 700; }
+.cover .note { color: var(--soft); font-size: 14px; }
+.cover .go { background: linear-gradient(180deg, #ffd766, #f5a524); color: #2a1606; box-shadow: 0 5px 0 #a2620a; min-height: 52px; }
+.cover .go:active { transform: translateY(3px); box-shadow: 0 2px 0 #a2620a; }
+.cover .link { min-height: 44px; }
+.stars { display: flex; gap: 6px; font-size: 34px; }
+.stars span { filter: grayscale(1) opacity(.3); }
+.stars span.on { filter: none; animation: cover-in .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.stars span:nth-child(2) { animation-delay: .14s; } .stars span:nth-child(3) { animation-delay: .28s; }
+.sheet { position: absolute; inset: 0; z-index: 7; background: rgba(8, 16, 36, .96); display: flex; flex-direction: column; padding: 14px; gap: 10px; overflow: auto; }
+.sheet[hidden] { display: none; }
+.sheet header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sheet h2 { margin: 0; font-size: 22px; }
+.sheet .x { width: 44px; height: 44px; border-radius: 50%; background: var(--panel); font-size: 20px; flex: none; }
+.sheet .lead { margin: 0; color: var(--soft); font-size: 14px; }
+.chapter h3 { margin: 6px 0 8px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.chapter h3 i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.chapter h3 small { color: var(--soft); font-weight: 600; font-size: 14px; }
+.levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.lv { min-height: 58px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-weight: 800; font-size: 18px; transition: transform .15s; }
+.lv:active:not(:disabled) { transform: scale(.94); }
+.lv small { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
+.lv small.none { color: rgba(255, 255, 255, .25); }
+.lv.cur { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(251, 191, 36, .35); }
+.lv:disabled { opacity: .45; cursor: default; }
+.banner { position: absolute; left: 50%; top: 40%; z-index: 3; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 26px; border-radius: 20px; background: linear-gradient(180deg, rgba(255, 215, 102, .96), rgba(245, 165, 36, .96)); color: #2a1606; box-shadow: 0 12px 40px rgba(0, 0, 0, .4); pointer-events: none; opacity: 0; white-space: nowrap; }
+.banner b { font-size: 26px; font-weight: 800; }
+.banner small { font-size: 15px; font-weight: 700; color: #5a3300; }
+.banner.show { animation: banner 1.5s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes banner { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 18% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } 28% { transform: translate(-50%, -50%) scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -62%) scale(.96); } }
+.strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 12px 4px; min-height: 48px; padding: 6px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+.strip .nm { color: var(--tint, var(--accent)); white-space: nowrap; }
+.strip .dots { display: flex; gap: 5px; flex: 1; justify-content: center; }
+.strip .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .16); transition: transform .3s; }
+.strip .dots i.ok { background: var(--accent); }
+.strip .dots i.cur { box-shadow: 0 0 0 2px var(--ink); transform: scale(1.2); }
+.strip .st { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stage.enter canvas { animation: enter .5s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes enter { from { opacity: 0; transform: translateX(40px) scale(.97); } }
+@media (min-width: 880px) {
+  .strip { display: none; }
+  .side { display: flex; flex-direction: column; gap: 12px; flex: 0 0 300px; min-height: 0; overflow: auto; margin: 14px 14px 16px 0; padding: 16px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 26px rgba(0, 0, 0, .28); }
+  .side h2 { margin: 0; font-size: 20px; }
+  .prog p { margin: 6px 0 0; color: var(--soft); font-size: 14px; font-weight: 600; }
+  .bar2 { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+  .bar2 i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #f59e0b, #fde68a); transition: width .6s cubic-bezier(.2, .9, .3, 1); }
+  .rec { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 12px; border-radius: 14px; background: rgba(0, 0, 0, .2); }
+  .rec small { color: var(--soft); font-size: 14px; font-weight: 600; }
+  .rec b { font-size: 22px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .side .levels { gap: 6px; }
+  .side .lv { min-height: 48px; font-size: 16px; }
+  .side .lv small { font-size: 11px; }
+  .keys { margin: 0; font-size: 14px; color: var(--soft); }
+  .keys kbd { font: 700 12px/1 system-ui, sans-serif; padding: 3px 6px; border-radius: 6px; background: rgba(255, 255, 255, .12); color: var(--ink); }
+}
+@media (min-width: 1280px) { .side { flex-basis: 340px; } }
+@media (min-width: 900px) {
+  .top { padding: 14px 18px 0; gap: 12px; }
+  button.pill { flex: 0 1 340px; }
+  .top .spacer { flex: 1; }
+  .count { min-width: 190px; }
+  .count .val { font-size: 36px; }
+  .coach { font-size: 16px; margin-top: 8px; }
+  .bar { gap: 10px; padding-bottom: 16px; }
+  .bar button { flex-direction: row; gap: 8px; max-width: 170px; min-height: 52px; font-size: 15px; }
+}
+@media (max-width: 359px) { .bar button { font-size: 13px; } .count { min-width: 104px; } }
+</style>
+</head>
+<body>
+<div class="app">
+<main class="main">
+<div class="top">
+  <button class="pill" id="pick" type="button" aria-haspopup="dialog"><small id="lvNum">Màn 1/40</small><b id="lvName">Phố nhỏ</b></button>
+  <div class="spacer"></div>
+  <div class="pill count" aria-live="polite"><small id="mLabel">Nước đi</small><div class="row"><span class="val" id="mVal">0</span><span class="goal" id="mGoal">/ 2</span></div><div class="live" id="live" aria-hidden="true"><i>★</i><i>★</i><i>★</i></div></div>
+</div>
+<p class="coach" id="coach"></p>
+<div class="stage" id="stage"><canvas id="board" tabindex="0" role="application" aria-roledescription="bãi đỗ xe"></canvas>
+  <div id="view3d" hidden></div>
+  <div class="sheet" id="levels" role="dialog" aria-labelledby="lvTitle" hidden>
+    <header><h2 id="lvTitle">Chọn màn</h2><button class="x" type="button" data-close aria-label="Đóng">✕</button></header>
+    <p class="lead" id="lvLead"></p>
+    <div id="lvGrid"></div>
+  </div>
+  <div class="banner" id="banner" aria-hidden="true"><b></b><small></small></div>
+</div>
+<button class="strip" id="strip" type="button" aria-haspopup="dialog"></button>
+<div class="bar">
+  <button type="button" id="bUndo"><i aria-hidden="true">↶</i><span id="tUndo">Đi lùi</span></button>
+  <button type="button" id="bReset"><i aria-hidden="true">⟲</i><span id="tReset">Làm lại</span></button>
+  <button type="button" id="bHint" class="gold"><i aria-hidden="true">💡</i><span id="tHint">Gợi ý</span></button>
+  <button type="button" id="bView" hidden><i aria-hidden="true">🧊</i><span id="tView">3D</span></button>
+</div>
+</main>
+<aside class="side" id="side" aria-labelledby="sideTitle">
+  <h2 id="sideTitle">Tiến độ</h2>
+  <div class="prog"><div class="bar2"><i id="progBar"></i></div><p id="progText"></p></div>
+  <div class="rec"><small id="recLabel">Kỷ lục trên máy này</small><b id="recVal">0</b></div>
+  <div id="sideGrid"></div>
+  <p class="keys" id="keys"></p>
+</aside>
+</div>
+<script src="g9k.js"></script>
+<script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="chip-taxi-puzzle-core.js"></script>
+<script src="chip-taxi-puzzle.js"></script>
+</body>
+</html>

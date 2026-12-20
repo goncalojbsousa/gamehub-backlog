@@ -6278,6 +6278,8 @@ const en: Catalogue = {
         "The automatic check found",
     "devlog.admin.failed":
         "That did not work: someone may have handled it. The list was reloaded.",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Taxi Puzzle",
 };
 
 export default en;

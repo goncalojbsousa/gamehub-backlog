@@ -6280,6 +6280,8 @@ const vi = {
         "Máy kiểm tra thấy",
     "devlog.admin.failed":
         "Không làm được: có thể người khác đã xử lý. Danh sách đã tải lại.",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Taxi Xếp Xe",
 };
 
 export type TranslationKey = keyof typeof vi;

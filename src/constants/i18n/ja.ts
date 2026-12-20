@@ -6278,6 +6278,8 @@ const ja: Catalogue = {
         "自動チェックで検出",
     "devlog.admin.failed":
         "できませんでした。他の人が処理した可能性があります。一覧を再読み込みしました。",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip タクシー パズル",
 };
 
 export default ja;

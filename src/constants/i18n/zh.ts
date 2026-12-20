@@ -6278,6 +6278,8 @@ const zh: Catalogue = {
         "自动检查发现",
     "devlog.admin.failed":
         "操作失败：可能已有他人处理。列表已刷新。",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip 出租车挪车",
 };
 
 export default zh;

@@ -7,7 +7,7 @@
  *   FX.float(x, y, '+20', '#34d399') chữ bay lên rồi mờ
  *   FX.shake(element)                 rung nhẹ một phần tử (và rung máy nếu có)
  *   FX.confetti()                     pháo giấy khi thắng / kỷ lục
- *   FX.sound('tap'|'good'|'bad'|'win'|'lose'|'drop')
+ *   FX.sound('tap'|'good'|'bad'|'win'|'lose'|'drop'|'horn'|'vroom')
  *   FX.soundButton(parent)            nút 🔊/🔇; lựa chọn được nhớ (cookie g9k_sound)
  */
 (function () {
@@ -80,6 +80,8 @@
         bad: [[200, 0.14, 'sawtooth', 0.08], [150, 0.16, 'sawtooth', 0.06]],
         win: [[523, 0.1, 'triangle', 0.16], [659, 0.1, 'triangle', 0.16], [784, 0.1, 'triangle', 0.16], [1047, 0.22, 'triangle', 0.16]],
         lose: [[392, 0.14, 'triangle', 0.14], [330, 0.14, 'triangle', 0.14], [262, 0.26, 'triangle', 0.14]],
+        horn: [[466, 0.09, 'square', 0.05], [0, 0.05, 'sine', 0], [466, 0.13, 'square', 0.05]],
+        vroom: [[70, 0.18, 'sawtooth', 0.07], [95, 0.18, 'sawtooth', 0.07], [130, 0.3, 'sawtooth', 0.06]],
     };
 
     window.FX = {

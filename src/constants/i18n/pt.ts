@@ -6278,6 +6278,8 @@ const pt: Catalogue = {
         "A verificação automática encontrou",
     "devlog.admin.failed":
         "Não deu certo: talvez alguém já tenha tratado. A lista foi recarregada.",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Táxi: quebra-cabeça de carros",
 };
 
 export default pt;

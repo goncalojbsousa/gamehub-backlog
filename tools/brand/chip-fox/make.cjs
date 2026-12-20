@@ -392,6 +392,6 @@ for (const [name, svg] of Object.entries(require('../9kship/ships.cjs').journeyC
 }
 console.log(`wrote ${Object.keys(files).length + Object.keys(familyFiles).length} files to ${path.relative(ROOT, DOCS)} and 2 to ${path.relative(ROOT, PUB)}`);
 
-module.exports = { files, familyFiles, FAMILY, C };
+module.exports = { files, familyFiles, FAMILY, C, portrait };
 
 if (process.argv.includes('--board')) require('./board.cjs')(files, familyFiles, FAMILY, C, DOCS);

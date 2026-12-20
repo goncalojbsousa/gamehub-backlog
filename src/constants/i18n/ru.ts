@@ -6278,6 +6278,8 @@ const ru: Catalogue = {
         "Автопроверка нашла",
     "devlog.admin.failed":
         "Не получилось: возможно, кто-то уже обработал. Список обновлён.",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Такси: головоломка с машинами",
 };
 
 export default ru;
