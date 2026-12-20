@@ -94,7 +94,7 @@ Nhân vật hư cấu, tên và lời thoại tự viết (tiếng Việt và ti
 - **Tải đầu** (đo 19/12/2026): 750 KB chưa nén, **197 KB gzip**, trong đó three r128 dùng chung 603 KB (149 KB gzip, có sẵn trong cache nếu đã mở Cờ vua 3D, Gấp chuỗi hay Ủi tuyết). Mã riêng của game khoảng 93 KB (27 KB gzip). Không mô hình, không ảnh, không phông tải về.
 - 3D: quân `LatheGeometry` với dáng tự vẽ, ngựa `ExtrudeGeometry`; vân gỗ, ngà vẽ bằng canvas lúc chạy; đèn bàn tiện xoay; không shadow map (bóng là đĩa mờ). Chỉ vẽ lại khi có chuyển động. Màn cảm ứng: tỉ lệ điểm ảnh tối đa 1,5, ít mặt hơn, vật liệu đơn giản hơn (không clearcoat).
 - **Chiều sâu trường ảnh nhẹ**: căn phòng (kệ sách, cửa sổ đêm, rèm, quầng đèn) vẽ một lần lên canvas phía sau rồi làm mờ bằng CSS, bàn cờ phía trước sắc nét. Không tốn thêm lượt vẽ WebGL.
-- **Bản 2D**: máy không có WebGL thì tự vẽ bàn 2D bằng canvas, quân là hình nhìn ngang lấy từ cùng dáng tiện xoay. Nút "Bàn 2D/Bàn 3D" để đổi, lựa chọn được nhớ. `?view=2d` để kiểm.
+- **Bản 2D**: máy không có WebGL thì tự vẽ bàn 2D bằng canvas, quân là hình nhìn ngang lấy từ cùng dáng tiện xoay. Nút "Bàn 2D/Bàn 3D" để đổi, lựa chọn được nhớ. `?view=2d` để kiểm. Từ 20/12/2026 bàn 2D, hình quân SVG và dáng quân nằm ở `chess-board-2d.js`, dùng chung với Cờ vua 3D (tài liệu 32, mục 7).
 - Không gọi mạng, không quảng cáo, không cờ bạc, không hộp quà; mọi tài nguyên trong `public/g/`.
 
 ## 7. Giao diện (cổng 2)
