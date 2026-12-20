@@ -6033,7 +6033,7 @@ const en: Catalogue = {
     "navi.voiceOff":
         "Turn off Chip's voice",
     "play.launch.title":
-        "Launch Chip to pick a game",
+        "Chip flies to find Game9K",
     "play.launch.hint":
         "Pull the rocket back to aim, then let go. The little planets bend the path; whichever game Chip lands on is the one you play.",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const en: Catalogue = {
         "Chip is getting the pad ready…",
     "play.launch.empty":
         "No games to fly to in this category yet.",
+    "play.launch.close":
+        "Close",
+    "nav.chipFly":
+        "Chip flies to find Game9K",
 };
 
 export default en;

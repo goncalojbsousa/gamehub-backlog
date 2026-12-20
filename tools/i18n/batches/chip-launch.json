@@ -1,17 +1,17 @@
 {
   "play.launch.title": [
-    "Phóng Chip chọn game",
-    "Launch Chip to pick a game",
-    "发射 Chip 选游戏",
-    "Lanza a Chip para elegir juego",
-    "Chip को उड़ाकर गेम चुनें",
-    "أطلِق Chip لاختيار لعبة",
-    "Lance Chip pour choisir un jeu",
-    "Lance o Chip para escolher um jogo",
-    "Запусти Chip и выбери игру",
-    "Chip を飛ばしてゲームを選ぼう",
-    "Chip을 쏘아 게임 고르기",
-    "Lancia Chip per scegliere un gioco"
+    "Chip bay tìm Game9K",
+    "Chip flies to find Game9K",
+    "Chip 飞去找 Game9K",
+    "Chip vuela a buscar Game9K",
+    "Chip उड़कर Game9K खोजे",
+    "Chip يطير ليجد Game9K",
+    "Chip s'envole vers Game9K",
+    "Chip voa para achar Game9K",
+    "Chip летит искать Game9K",
+    "Chip が飛んで Game9K をさがす",
+    "Chip이 날아서 Game9K 찾기",
+    "Chip vola a cercare Game9K"
   ],
   "play.launch.hint": [
     "Kéo ngược tên lửa để ngắm rồi thả. Hành tinh nhỏ sẽ kéo cong đường bay; Chip đáp xuống game nào thì vào chơi game đó.",
@@ -180,5 +180,33 @@
     "このカテゴリにはまだゲームがないよ。",
     "이 분류에는 아직 게임이 없어요.",
     "Ancora nessun gioco in questa categoria."
+  ],
+  "play.launch.close": [
+    "Đóng",
+    "Close",
+    "关闭",
+    "Cerrar",
+    "बंद करें",
+    "إغلاق",
+    "Fermer",
+    "Fechar",
+    "Закрыть",
+    "閉じる",
+    "닫기",
+    "Chiudi"
+  ],
+  "nav.chipFly": [
+    "Chip bay tìm Game9K",
+    "Chip flies to find Game9K",
+    "Chip 飞去找 Game9K",
+    "Chip vuela a buscar Game9K",
+    "Chip उड़कर Game9K खोजे",
+    "Chip يطير ليجد Game9K",
+    "Chip s'envole vers Game9K",
+    "Chip voa para achar Game9K",
+    "Chip летит искать Game9K",
+    "Chip が飛んで Game9K をさがす",
+    "Chip이 날아서 Game9K 찾기",
+    "Chip vola a cercare Game9K"
   ]
 }

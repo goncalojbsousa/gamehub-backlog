@@ -6033,7 +6033,7 @@ const ar: Catalogue = {
     "navi.voiceOff":
         "أوقف صوت Chip",
     "play.launch.title":
-        "أطلِق Chip لاختيار لعبة",
+        "Chip يطير ليجد Game9K",
     "play.launch.hint":
         "اسحب الصاروخ إلى الخلف للتصويب ثم أفلته. الكواكب الصغيرة تحني المسار؛ اللعبة التي يهبط عليها Chip هي التي تلعبها.",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const ar: Catalogue = {
         "Chip يجهّز منصة الإطلاق…",
     "play.launch.empty":
         "لا توجد ألعاب في هذه الفئة بعد.",
+    "play.launch.close":
+        "إغلاق",
+    "nav.chipFly":
+        "Chip يطير ليجد Game9K",
 };
 
 export default ar;

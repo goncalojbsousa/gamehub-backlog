@@ -75,6 +75,8 @@ const SIZES = [
     { name: 'phone 390', w: 334, h: 210, n: 4 },
     { name: 'laptop 1440', w: 880, h: 270, n: 6 },
     { name: 'Nhà của Chip column', w: 440, h: 210, n: 4 },
+    { name: 'dialog 1440', w: 630, h: 260, n: 4 },
+    { name: 'narrowest six', w: 720, h: 270, n: 6 },
 ];
 
 for (const s of SIZES) {
@@ -158,7 +160,7 @@ test('the copy never speaks of luck or prizes, in any language', () => {
     for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
         const src = read(`src/constants/i18n/${code}.ts`);
         const entries = [...src.matchAll(/"(play\.launch\.[\w.]+)":\s*\n?\s*"((?:[^"\\]|\\.)*)"/g)];
-        assert.equal(entries.length, 13, `${code}: every string`);
+        assert.equal(entries.length, 14, `${code}: every string`);
         for (const [, key, value] of entries) {
             assert.doesNotMatch(value, banned, `${code} ${key}: ${value}`);
             if (/Chip/.test(value)) assert.doesNotMatch(value, /Chíp/, `${code} ${key}`);
@@ -192,4 +194,50 @@ test('loaded lazily, still with reduced motion, a skip link always there', () =>
 test('no flying saucer: Chip rides the 9KShip rocket', () => {
     for (const f of launchFiles) assert.doesNotMatch(read(f), /ufo|saucer|đĩa bay|alien|ngoài hành tinh/i, f);
     assert.match(read(`${LAUNCH_DIR}/stage.tsx`), /chip-in-ship\.svg/);
+});
+
+// ── "Chip bay tìm Game9K" after every search box ──────────────────────────
+
+test('the 🚀 button sits right after each search box, hidden while playing', () => {
+    const nav = read('src/components/navbar/search/navbar-search.tsx');
+    assert.match(nav, /<\/form>\s*<ChipFlyButton hideWhilePlaying/);
+    assert.match(read('src/components/search/finder-box.tsx'), /\{t\('search\.button'\)\}\s*<\/button>\s*<ChipFlyButton/);
+    assert.match(read('src/app/play/play-arcade.tsx'), /fill-color_icons" \/>\s*<\/div>\s*<ChipFlyButton/);
+    assert.match(read('src/components/not-found-view.tsx'), /<\/form>\s*<ChipFlyButton/);
+    const button = read(`${LAUNCH_DIR}/fly-button.tsx`);
+    assert.match(button, /const PLAYING = /);
+    assert.ok(/^\/play\/(?!random(?:\/|$))[^/]+/.test('/play/g9k-2048'));
+    assert.ok(!/^\/play\/(?!random(?:\/|$))[^/]+/.test('/play/random'));
+    assert.ok(!/^\/play\/(?!random(?:\/|$))[^/]+/.test('/play'));
+    assert.match(button, /aria-label=\{label\}/);
+    assert.match(button, /title=\{label\}/);
+    assert.match(button, /min-h-11 min-w-11/);
+});
+
+test('the button is only a button: the dialog, card and canvas load on the first press', () => {
+    const button = read(`${LAUNCH_DIR}/fly-button.tsx`);
+    assert.match(button, /import\('\.\/fly-dialog'\)/);
+    assert.doesNotMatch(button, /from '\.\/chip-launch'|from '\.\/stage'|from '\.\/physics'/);
+    const dialog = read(`${LAUNCH_DIR}/fly-dialog.tsx`);
+    assert.match(dialog, /'Escape'/);
+    assert.match(dialog, /role="dialog"/);
+    assert.match(dialog, /aria-modal="true"/);
+    assert.match(dialog, /useVisibleBox\(open\)/);
+    assert.match(dialog, /useScrollLock\(open\)/);
+    // From a search box: the whole allowed catalogue, no category.
+    assert.match(dialog, /<ChipLaunch variant="dialog" onClose=\{onClose\} \/>/);
+});
+
+test('covers never overlap, titles included, at any stage size the card uses', () => {
+    for (const [w, h, n] of [[334, 210, 4], [440, 210, 4], [630, 260, 4], [719, 270, 4], [720, 270, 6], [880, 270, 6], [1050, 270, 6]] as const) {
+        const t = arena(w, h, n).targets;
+        for (let i = 0; i < t.length; i += 1)
+            for (let j = i + 1; j < t.length; j += 1) {
+                const a = t[i];
+                const b = t[j];
+                // Each cover plus its 14px title line below.
+                const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h + 14 <= b.y || b.y + b.h + 14 <= a.y;
+                assert.ok(apart, `${w}×${h}: covers ${i} and ${j} overlap`);
+            }
+    }
 });

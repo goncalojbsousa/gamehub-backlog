@@ -6033,7 +6033,7 @@ const ko: Catalogue = {
     "navi.voiceOff":
         "Chip 목소리 끄기",
     "play.launch.title":
-        "Chip을 쏘아 게임 고르기",
+        "Chip이 날아서 Game9K 찾기",
     "play.launch.hint":
         "로켓을 뒤로 당겨 조준하고 놓으세요. 작은 행성이 길을 휘게 해요. Chip이 내려앉은 게임을 플레이해요.",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const ko: Catalogue = {
         "Chip이 발사대를 준비하고 있어요…",
     "play.launch.empty":
         "이 분류에는 아직 게임이 없어요.",
+    "play.launch.close":
+        "닫기",
+    "nav.chipFly":
+        "Chip이 날아서 Game9K 찾기",
 };
 
 export default ko;

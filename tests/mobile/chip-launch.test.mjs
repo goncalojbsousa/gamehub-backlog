@@ -34,7 +34,7 @@ async function newPage(browser, { phone = true, reducedMotion = 'no-preference' 
 
 async function openPlay(page) {
     await page.goto(BASE + '/play', { waitUntil: 'networkidle', timeout: 60_000 });
-    const card = page.locator('section[aria-labelledby=chip-launch-title]');
+    const card = page.locator('[data-testid=chip-launch-card]');
     await card.scrollIntoViewIfNeeded();
     return card;
 }
@@ -161,16 +161,16 @@ for (const engine of ENGINES) {
             try {
                 const card = await openPlay(page);
                 await card.getByRole('button', { name: 'Thu gọn ▴' }).click();
-                assert.equal(await page.locator('#chip-launch-body').isVisible(), false);
+                assert.equal(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible(), false);
                 await page.goto(BASE + '/play', { waitUntil: 'domcontentloaded' });
                 // Read before React runs as far as possible: the boot script already folded it.
-                const hidden = await page.evaluate(() => getComputedStyle(document.getElementById('chip-launch-body')).display === 'none');
+                const hidden = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-card] [data-testid=chip-launch-body]')).display === 'none');
                 assert.ok(hidden, 'folded on arrival');
                 await page.waitForLoadState('networkidle');
-                const open = page.locator('section[aria-labelledby=chip-launch-title]').getByRole('button', { name: 'Mở trò phóng Chip ▾' });
+                const open = page.locator('[data-testid=chip-launch-card]').getByRole('button', { name: 'Mở trò phóng Chip ▾' });
                 assert.ok((await open.boundingBox()).height >= 44);
                 await open.click();
-                assert.ok(await page.locator('#chip-launch-body').isVisible());
+                assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible());
                 assert.equal(await page.evaluate(() => localStorage.getItem('g9k:chip-launch')), 'open');
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-fold-${engine}`);
@@ -187,7 +187,7 @@ for (const engine of ENGINES) {
                 const still = page.getByTestId('chip-launch-still');
                 await still.waitFor({ timeout: 20_000 });
                 assert.equal(await page.getByTestId('chip-launch-stage').count(), 0, 'no canvas game');
-                assert.equal(await page.locator('section[aria-labelledby=chip-launch-title] canvas').count(), 0);
+                assert.equal(await page.locator('[data-testid=chip-launch-card] canvas').count(), 0);
                 const href = await still.locator('a').first().getAttribute('href');
                 await still.locator('a').first().click();
                 await page.waitForURL((u) => u.pathname === href, { timeout: 20_000 });

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -29,11 +29,30 @@ const Stage = dynamic(() => import('./stage'), { ssr: false });
 type Picks = { key: string; games: LaunchPick[] | null; failed: boolean };
 
 /**
- * `inline`: inside another card (Nhà của Chip), no frame of its own and one
- * column at every width.
+ * `variant`:
+ *  - `card` (default, /play): its own frame, two columns on a laptop, foldable;
+ *  - `inline`: inside another card (Nhà của Chip), no frame, one column, foldable;
+ *  - `dialog`: inside the "Chip bay tìm Game9K" dialog (fly-dialog.tsx), one
+ *    column, never folded, a close button where the fold button would be.
  */
-export function ChipLaunch({ category = null, className = '', inline = false }: { category?: string | null; className?: string; inline?: boolean }) {
-    const wide = !inline;
+export function ChipLaunch({
+    category = null,
+    className = '',
+    variant = 'card',
+    onClose,
+}: {
+    category?: string | null;
+    className?: string;
+    variant?: 'card' | 'inline' | 'dialog';
+    onClose?: () => void;
+}) {
+    const wide = variant === 'card';
+    const foldable = variant !== 'dialog';
+    /** Hidden while folded: only for the foldable variants (the dialog ignores the fold). */
+    const fold = foldable ? 'in-data-[chip-launch=closed]:hidden' : '';
+    const uid = useId();
+    const titleId = `chip-launch-title${uid}`;
+    const bodyId = `chip-launch-body${uid}`;
     const { t } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -47,12 +66,13 @@ export function ChipLaunch({ category = null, className = '', inline = false }: 
 
     // The fold, as the boot script already applied it.
     useEffect(() => {
-        setOpen(document.documentElement.dataset.chipLaunch !== 'closed');
+        setOpen(!foldable || document.documentElement.dataset.chipLaunch !== 'closed');
         const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
         const sync = () => setReduced(mq.matches);
         sync();
         mq.addEventListener('change', sync);
         return () => mq.removeEventListener('change', sync);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     // Load the game only when the card is about to be seen.
@@ -96,10 +116,11 @@ export function ChipLaunch({ category = null, className = '', inline = false }: 
 
     const play = useCallback(
         (pick: LaunchPick, via: 'shot' | 'tap') => {
-            void player?.record({ kind: 'track', name: 'random_game', props: { where: 'launch', gameSlug: pick.id, via } });
+            void player?.record({ kind: 'track', name: 'random_game', props: { where: 'launch', gameSlug: pick.id, via, from: variant } });
+            onClose?.();
             router.push(pick.href);
         },
-        [player, router]
+        [player, router, variant, onClose]
     );
 
     const games = picks.key === key ? picks.games : null;
@@ -108,8 +129,9 @@ export function ChipLaunch({ category = null, className = '', inline = false }: 
     return (
         <section
             ref={root}
-            aria-labelledby="chip-launch-title"
-            className={`${inline ? '' : 'rounded-2xl border border-border_detail bg-color_sec p-3 sm:p-4'} ${className}`}
+            aria-labelledby={titleId}
+            data-testid={`chip-launch-${variant}`}
+            className={`${wide ? 'rounded-2xl border border-border_detail bg-color_sec p-3 sm:p-4' : ''} ${className}`}
             onPointerDown={() => setNear(true)}
         >
             <div className={`flex flex-col gap-3 ${wide ? 'lg:flex-row lg:items-stretch' : ''}`}>
@@ -117,22 +139,35 @@ export function ChipLaunch({ category = null, className = '', inline = false }: 
                     <div className="flex items-center gap-2">
                         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
                         <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={36} height={41} className="h-10 w-9 shrink-0" />
-                        <h2 id="chip-launch-title" className="min-w-0 flex-1 text-base font-bold text-color_text sm:text-lg">
+                        <h2 id={titleId} className="min-w-0 flex-1 text-base font-bold text-color_text sm:text-lg">
                             {t('play.launch.title')}
                         </h2>
-                        <button
-                            type="button"
-                            onClick={toggle}
-                            aria-expanded={open}
-                            aria-controls="chip-launch-body"
-                            className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border_detail bg-color_sec px-3 text-sm font-medium text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
-                        >
-                            {/* Both labels are rendered: the boot script may fold the card before React runs. */}
-                            <span className="in-data-[chip-launch=closed]:hidden">{t('play.launch.collapse')} ▴</span>
-                            <span className="hidden in-data-[chip-launch=closed]:inline">{t('play.launch.expand')} ▾</span>
-                        </button>
+                        {foldable ? (
+                            <button
+                                type="button"
+                                onClick={toggle}
+                                aria-expanded={open}
+                                aria-controls={bodyId}
+                                className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border_detail bg-color_sec px-3 text-sm font-medium text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                            >
+                                {/* Both labels are rendered: the boot script may fold the card before React runs. */}
+                                <span className="in-data-[chip-launch=closed]:hidden">{t('play.launch.collapse')} ▴</span>
+                                <span className="hidden in-data-[chip-launch=closed]:inline">{t('play.launch.expand')} ▾</span>
+                            </button>
+                        ) : onClose ? (
+                            <button
+                                type="button"
+                                onClick={onClose}
+                                aria-label={t('play.launch.close')}
+                                title={t('play.launch.close')}
+                                data-autofocus
+                                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border_detail bg-color_sec text-xl text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                            >
+                                <span aria-hidden>✕</span>
+                            </button>
+                        ) : null}
                     </div>
-                    <div className={`${wide ? 'contents' : 'hidden'} in-data-[chip-launch=closed]:hidden`}>
+                    <div className={`${wide ? 'contents' : 'hidden'} ${fold}`}>
                         <p className="hidden text-sm text-color_text_sec lg:block">{reduced ? t('play.launch.still') : t('play.launch.hint')}</p>
                         <p className="hidden text-xs text-color_text_sec lg:block">{reduced ? null : t('play.launch.keys')}</p>
                         <div className="mt-auto hidden flex-col gap-2 lg:flex">
@@ -141,8 +176,8 @@ export function ChipLaunch({ category = null, className = '', inline = false }: 
                     </div>
                 </div>
 
-                <div id="chip-launch-body" className="flex min-w-0 flex-1 flex-col gap-2 in-data-[chip-launch=closed]:hidden">
-                    <div className={`relative h-[210px] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_110%,#4338CA_0%,#1E1B4B_55%,#0F0B2E_100%)] ${wide ? 'lg:h-[270px]' : ''}`}>
+                <div id={bodyId} data-testid="chip-launch-body" className={`flex min-w-0 flex-1 flex-col gap-2 ${fold}`}>
+                    <div className={`relative h-[210px] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_110%,#4338CA_0%,#1E1B4B_55%,#0F0B2E_100%)] ${wide ? 'lg:h-[270px]' : variant === 'dialog' ? 'sm:h-[260px]' : ''}`}>
                         {games && games.length > 0 ? (
                             reduced ? (
                                 <StillCovers games={games} onPick={(p) => play(p, 'tap')} />
@@ -168,7 +203,7 @@ export function ChipLaunch({ category = null, className = '', inline = false }: 
                         {status || <span className={wide ? 'lg:hidden' : ''}>{reduced ? t('play.launch.still') : t('play.launch.hint')}</span>}
                     </p>
                     <div className={`flex flex-wrap gap-2 ${wide ? 'lg:hidden' : ''}`}>
-                        <Actions primary={wide} skip={t('play.launch.skip')} other={t('play.launch.other')} skipHref={skipHref} onOther={() => setRound((r) => r + 1)} />
+                        <Actions primary={variant !== 'inline'} skip={t('play.launch.skip')} other={t('play.launch.other')} skipHref={skipHref} onOther={() => setRound((r) => r + 1)} />
                     </div>
                 </div>
             </div>

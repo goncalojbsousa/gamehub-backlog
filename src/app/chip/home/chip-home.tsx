@@ -128,7 +128,7 @@ export function ChipHome() {
                             {sheet === 'feed' ? <FeedPanel c={c} onPick={(f) => void act('feed', f).then(() => setSheet(null))} onClose={() => setSheet(null)} /> : null}
                             {sheet === 'pet' ? <PetPanel c={c} pose={pose} onDone={() => void act('pet').then(() => setSheet(null))} onClose={() => setSheet(null)} /> : null}
                             {/* Phóng Chip chọn game (20/12/2026): just before the random button, same games. */}
-                            <ChipLaunch inline className="mt-4 border-t border-border_detail pt-4" />
+                            <ChipLaunch variant="inline" className="mt-4 border-t border-border_detail pt-4" />
                             <div className="mt-4 flex flex-col gap-1.5">
                                 {/* A plain <a>: /play/random must not be prefetched (it picks a game on each visit). */}
                                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- see above */}

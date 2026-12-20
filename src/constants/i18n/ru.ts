@@ -6033,7 +6033,7 @@ const ru: Catalogue = {
     "navi.voiceOff":
         "Выключить голос Chip",
     "play.launch.title":
-        "Запусти Chip и выбери игру",
+        "Chip летит искать Game9K",
     "play.launch.hint":
         "Оттяни ракету назад, прицелься и отпусти. Маленькие планеты изгибают путь; на какую игру сядет Chip, в ту и играешь.",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const ru: Catalogue = {
         "Chip готовит стартовую площадку…",
     "play.launch.empty":
         "В этой категории пока нет игр.",
+    "play.launch.close":
+        "Закрыть",
+    "nav.chipFly":
+        "Chip летит искать Game9K",
 };
 
 export default ru;

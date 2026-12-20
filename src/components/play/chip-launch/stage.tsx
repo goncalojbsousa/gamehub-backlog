@@ -75,7 +75,7 @@ export default function Stage({
     const cb = useRef({ onStatus, onPick, games });
     cb.current = { onStatus, onPick, games };
 
-    const count = Math.min(games.length, size.w && size.w < 480 ? 4 : 6);
+    const count = Math.min(games.length, size.w && size.w < 720 ? 4 : 6);
     const shown = games.slice(0, count);
     const layout = useMemo(() => (size.w && count ? arena(size.w, size.h, count) : null), [size.w, size.h, count]);
 

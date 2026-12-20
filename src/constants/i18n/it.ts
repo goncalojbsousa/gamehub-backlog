@@ -6033,7 +6033,7 @@ const it: Catalogue = {
     "navi.voiceOff":
         "Disattiva la voce di Chip",
     "play.launch.title":
-        "Lancia Chip per scegliere un gioco",
+        "Chip vola a cercare Game9K",
     "play.launch.hint":
         "Tira indietro il razzo per mirare, poi lascia. I pianetini curvano il volo; giochi al gioco dove atterra Chip.",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const it: Catalogue = {
         "Chip sta preparando la rampa…",
     "play.launch.empty":
         "Ancora nessun gioco in questa categoria.",
+    "play.launch.close":
+        "Chiudi",
+    "nav.chipFly":
+        "Chip vola a cercare Game9K",
 };
 
 export default it;

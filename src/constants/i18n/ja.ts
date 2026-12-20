@@ -6033,7 +6033,7 @@ const ja: Catalogue = {
     "navi.voiceOff":
         "Chip の声をオフ",
     "play.launch.title":
-        "Chip を飛ばしてゲームを選ぼう",
+        "Chip が飛んで Game9K をさがす",
     "play.launch.hint":
         "ロケットを後ろに引いてねらい、指をはなそう。小さな惑星が進路を曲げるよ。Chip が着地したゲームで遊べるよ。",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const ja: Catalogue = {
         "Chip が発射台を準備中…",
     "play.launch.empty":
         "このカテゴリにはまだゲームがないよ。",
+    "play.launch.close":
+        "閉じる",
+    "nav.chipFly":
+        "Chip が飛んで Game9K をさがす",
 };
 
 export default ja;

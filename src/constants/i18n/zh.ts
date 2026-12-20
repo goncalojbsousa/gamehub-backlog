@@ -6033,7 +6033,7 @@ const zh: Catalogue = {
     "navi.voiceOff":
         "关闭 Chip 的声音",
     "play.launch.title":
-        "发射 Chip 选游戏",
+        "Chip 飞去找 Game9K",
     "play.launch.hint":
         "向后拉火箭瞄准，然后松手。小行星会让航线弯曲；Chip 落在哪个游戏上，就玩哪个。",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const zh: Catalogue = {
         "Chip 正在准备发射台…",
     "play.launch.empty":
         "这个分类还没有可以飞去的游戏。",
+    "play.launch.close":
+        "关闭",
+    "nav.chipFly":
+        "Chip 飞去找 Game9K",
 };
 
 export default zh;

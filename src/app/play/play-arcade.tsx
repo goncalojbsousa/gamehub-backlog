@@ -10,6 +10,7 @@ import RecentlyPlayed from '@/src/components/play/recently-played';
 import { GameRail } from '@/src/components/home/game-rail';
 import { SearchIcon } from '@/src/components/svg/search-icon';
 import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
+import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -171,6 +172,7 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                         />
                         <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
                     </div>
+                    <ChipFlyButton className="min-h-12" labelClass="hidden xl:inline" />
                     {/* Phones get the chip rail below instead: same choice, one tap. */}
                     <div className="relative hidden sm:block sm:w-auto sm:shrink-0">
                         <select

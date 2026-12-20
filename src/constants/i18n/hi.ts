@@ -6033,7 +6033,7 @@ const hi: Catalogue = {
     "navi.voiceOff":
         "Chip की आवाज़ बंद करो",
     "play.launch.title":
-        "Chip को उड़ाकर गेम चुनें",
+        "Chip उड़कर Game9K खोजे",
     "play.launch.hint":
         "निशाना लगाने के लिए रॉकेट को पीछे खींचें और छोड़ दें। छोटे ग्रह रास्ता मोड़ते हैं; Chip जिस गेम पर उतरे, वही खेलें।",
     "play.launch.keys":
@@ -6058,6 +6058,10 @@ const hi: Catalogue = {
         "Chip लॉन्च पैड तैयार कर रहा है…",
     "play.launch.empty":
         "इस श्रेणी में अभी कोई गेम नहीं है।",
+    "play.launch.close":
+        "बंद करें",
+    "nav.chipFly":
+        "Chip उड़कर Game9K खोजे",
 };
 
 export default hi;

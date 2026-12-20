@@ -6035,7 +6035,7 @@ const vi = {
     "navi.voiceOff":
         "Tắt giọng Chip đọc",
     "play.launch.title":
-        "Phóng Chip chọn game",
+        "Chip bay tìm Game9K",
     "play.launch.hint":
         "Kéo ngược tên lửa để ngắm rồi thả. Hành tinh nhỏ sẽ kéo cong đường bay; Chip đáp xuống game nào thì vào chơi game đó.",
     "play.launch.keys":
@@ -6060,6 +6060,10 @@ const vi = {
         "Chip đang chuẩn bị bệ phóng…",
     "play.launch.empty":
         "Mục này chưa có game để phóng tới.",
+    "play.launch.close":
+        "Đóng",
+    "nav.chipFly":
+        "Chip bay tìm Game9K",
 };
 
 export type TranslationKey = keyof typeof vi;
