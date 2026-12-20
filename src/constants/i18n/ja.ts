@@ -6038,6 +6038,12 @@ const ja: Catalogue = {
         "このゲームは別の配信元のサイトで動いていて、その配信元の計測ツールが入っています。Game9K のゲームを遊んでみよう：",
     "play.kidBlocked.more":
         "Game9K のゲームをもっと見る",
+    "footer.press":
+        "プレス",
+    "seo.press.title":
+        "プレスキット",
+    "seo.press.description":
+        "Game9K の概要、ロゴ、マスコットの Chip、スクリーンショット、紹介文、プレスリリース。Game9K はベトナム発の無料 HTML5 ゲームポータルです。",
 };
 
 export default ja;

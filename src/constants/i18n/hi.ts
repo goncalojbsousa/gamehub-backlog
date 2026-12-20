@@ -6038,6 +6038,12 @@ const hi: Catalogue = {
         "यह गेम किसी दूसरे प्रकाशक की साइट पर चलता है, जिसमें उनके अपने ट्रैकिंग टूल हैं। इसके बजाय Game9K का कोई गेम आज़माएँ:",
     "play.kidBlocked.more":
         "Game9K के और गेम",
+    "footer.press":
+        "प्रेस",
+    "seo.press.title":
+        "प्रेस किट",
+    "seo.press.description":
+        "Game9K के बारे में तथ्य, लोगो, शुभंकर Chip, स्क्रीनशॉट, तैयार परिचय और प्रेस विज्ञप्ति। Game9K वियतनाम का मुफ़्त HTML5 गेम पोर्टल है।",
 };
 
 export default hi;

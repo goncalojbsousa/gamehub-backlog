@@ -6040,6 +6040,12 @@ const vi = {
         "Game này chạy trên trang của một nhà phát hành khác, có công cụ đo của họ. Thử một game của Game9K nhé:",
     "play.kidBlocked.more":
         "Xem thêm game của Game9K",
+    "footer.press":
+        "Báo chí",
+    "seo.press.title":
+        "Bộ tài liệu báo chí",
+    "seo.press.description":
+        "Thông tin nhanh, logo, linh vật Chip, ảnh chụp màn hình, đoạn giới thiệu sẵn và thông cáo báo chí về Game9K, cổng game HTML5 miễn phí cho người Việt.",
 };
 
 export type TranslationKey = keyof typeof vi;

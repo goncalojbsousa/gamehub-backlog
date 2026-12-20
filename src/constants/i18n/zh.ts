@@ -6038,6 +6038,12 @@ const zh: Catalogue = {
         "这款游戏运行在其他发行商的网站上，并带有他们的统计工具。来试试 Game9K 的游戏吧：",
     "play.kidBlocked.more":
         "更多 Game9K 游戏",
+    "footer.press":
+        "媒体资料",
+    "seo.press.title":
+        "媒体资料包",
+    "seo.press.description":
+        "Game9K 的基本信息、标志、吉祥物 Chip、截图、现成介绍文字和新闻稿。Game9K 是来自越南的免费 HTML5 游戏门户。",
 };
 
 export default zh;

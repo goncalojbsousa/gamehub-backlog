@@ -38,7 +38,8 @@ const APPROVED = new Set(
     sunshade trophy blossom back build
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
-    complete current role unlink`.split(/\s+/).filter(Boolean),
+    complete current role unlink
+    press screenshots desktop phone dark texts release boilerplate`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -57,6 +58,9 @@ const EXCEPTIONS: Record<string, string> = {
     fx: 'Effects helper public/g/fx.js.',
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
+    game9k: 'The brand name itself, in the press kit file names (public/press/game9k-logo-light.svg…).',
+    vi: 'Language code (ISO 639-1) of a press text, public/press/texts/*-vi.txt.',
+    en: 'Language code (ISO 639-1) of a press text, public/press/texts/*-en.txt.',
 };
 
 /**
@@ -71,7 +75,7 @@ const BANNED = [/three-?body/, /\b3-?body/, /tam-?the/, /trisolar/, /casino/, /g
 const CLEAN = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** File types: the extension is not a word. */
-const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg)$/;
+const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|zip)$/;
 
 function words(segment: string): string[] {
     return segment.replace(EXTENSION, '').split(/[-.]/).filter((w) => w && !/^\d+$/.test(w));

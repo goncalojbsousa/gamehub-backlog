@@ -27,6 +27,7 @@ export const SEO_PAGES = {
     studio: { title: 'seo.studio.title', description: 'seo.studio.description' },
     launchpad: { title: 'seo.launchpad.title', description: 'seo.launchpad.description' },
     support: { title: 'seo.support.title', description: 'seo.support.description' },
+    press: { title: 'seo.press.title', description: 'seo.press.description' },
 } as const satisfies Record<string, { title: TranslationKey; description: TranslationKey }>;
 
 export type SeoPage = keyof typeof SEO_PAGES;
@@ -53,6 +54,7 @@ export const SEO_PATHS: Record<SeoPage, string> = {
     studio: '/studio',
     launchpad: '/launchpad',
     support: '/support',
+    press: '/press',
 };
 
 export const BRAND = 'Game9K';

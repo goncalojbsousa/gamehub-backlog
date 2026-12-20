@@ -6038,6 +6038,12 @@ const ko: Catalogue = {
         "이 게임은 다른 배급사의 사이트에서 실행되고, 그곳의 추적 도구가 들어 있어. 대신 Game9K 게임을 해 봐:",
     "play.kidBlocked.more":
         "Game9K 게임 더 보기",
+    "footer.press":
+        "언론",
+    "seo.press.title":
+        "보도 자료 키트",
+    "seo.press.description":
+        "Game9K 기본 정보, 로고, 마스코트 Chip, 스크린샷, 소개 문구와 보도 자료. Game9K는 베트남의 무료 HTML5 게임 포털입니다.",
 };
 
 export default ko;

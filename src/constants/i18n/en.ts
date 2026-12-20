@@ -6038,6 +6038,12 @@ const en: Catalogue = {
         "This game runs on another publisher's site, with their own tracking tools. Try a Game9K game instead:",
     "play.kidBlocked.more":
         "More Game9K games",
+    "footer.press":
+        "Press",
+    "seo.press.title":
+        "Press kit",
+    "seo.press.description":
+        "Fact sheet, logo, Chip the mascot, screenshots, ready-made descriptions and a press release about Game9K, a free HTML5 game portal made in Vietnam.",
 };
 
 export default en;

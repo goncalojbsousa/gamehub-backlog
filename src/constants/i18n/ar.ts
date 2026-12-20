@@ -6038,6 +6038,12 @@ const ar: Catalogue = {
         "تعمل هذه اللعبة على موقع ناشر آخر وفيها أدوات تتبع خاصة به. جرّب لعبة من Game9K بدلًا منها:",
     "play.kidBlocked.more":
         "المزيد من ألعاب Game9K",
+    "footer.press":
+        "الصحافة",
+    "seo.press.title":
+        "الملف الصحفي",
+    "seo.press.description":
+        "معلومات سريعة وشعار وتميمة Chip ولقطات شاشة ونصوص تعريفية جاهزة وبيان صحفي عن Game9K، بوابة ألعاب HTML5 مجانية من فيتنام.",
 };
 
 export default ar;

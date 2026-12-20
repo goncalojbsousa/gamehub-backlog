@@ -6038,6 +6038,12 @@ const it: Catalogue = {
         "Questo gioco gira sul sito di un altro editore, con i suoi strumenti di tracciamento. Prova un gioco di Game9K:",
     "play.kidBlocked.more":
         "Altri giochi di Game9K",
+    "footer.press":
+        "Stampa",
+    "seo.press.title":
+        "Cartella stampa",
+    "seo.press.description":
+        "Scheda informativa, logo, la mascotte Chip, screenshot, testi di presentazione e un comunicato su Game9K, un portale di giochi HTML5 gratuito nato in Vietnam.",
 };
 
 export default it;

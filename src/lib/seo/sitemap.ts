@@ -32,6 +32,7 @@ export const SITEMAP_PAGES = [
     '/studio/terms',
     '/launchpad',
     '/support',
+    '/press',
     '/privacy',
     '/terms',
     '/copyright',
