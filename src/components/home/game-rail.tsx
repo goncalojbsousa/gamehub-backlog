@@ -112,9 +112,10 @@ export function GameRail({
         // view (content-visibility): the home page has about 2,800 elements and phones spent
         // seconds laying out rows nobody had scrolled to. `auto` keeps the real height once seen.
         <section aria-labelledby={`rail-${id}`} className="mb-5 last:mb-0 sm:mb-8 [content-visibility:auto] [contain-intrinsic-size:auto_300px]">
-            <div className="mb-2 flex items-end justify-between gap-3 sm:mb-3">
-                <div className="min-w-0">
-                    <h2 id={`rail-${id}`} className={`text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>
+            {/* Owner 20/12/2026: name, count and ‹/› share one line, to give the games the room. */}
+            <div className="mb-2 flex items-center justify-between gap-3 sm:mb-3">
+                <div className="flex min-w-0 items-baseline gap-2">
+                    <h2 id={`rail-${id}`} className={`shrink-0 text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>
                         {href ? (
                             <Link href={href} className={`inline-flex min-h-11 items-center underline-offset-4 hover:underline ${tone === 'dark' ? 'hover:text-amber-200' : 'hover:text-color_accent'}`}>
                                 {title}
@@ -124,7 +125,11 @@ export function GameRail({
                             title
                         )}
                     </h2>
-                    {subtitle ? <p className={`text-sm ${tone === 'dark' ? 'text-zinc-200' : 'text-color_text_sec'}`}>{subtitle}</p> : null}
+                    {subtitle ? (
+                        <p title={subtitle} className={`min-w-0 truncate text-sm ${tone === 'dark' ? 'text-zinc-200' : 'text-color_text_sec'}`}>
+                            {subtitle}
+                        </p>
+                    ) : null}
                 </div>
                 <div className={`hidden shrink-0 items-center gap-2 ${pagerBelow ? '' : 'sm:flex'} ${grid ? 'lg:hidden' : ''}`}>
                     <button type="button" onClick={() => scrollBy(-1)} aria-label={t('play.scrollPrev')} className={arrow}>
