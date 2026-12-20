@@ -132,6 +132,8 @@ for (const engine of ENGINES) {
                     assert.ok(box.x >= 8 && box.x < 40 && box.y + box.height <= 844 - 12 && box.y > 700, `bottom-left: ${JSON.stringify(box)}`);
                     const tuck = await page.getByTestId('chip-ship-tuck').boundingBox();
                     assert.ok(tuck.width >= 44 && tuck.height >= 44, 'the tuck button is a 44px target');
+                    // Level with the ship, never above it: a ✕ above the ship sat on the text of the buttons below it.
+                    assert.ok(tuck.y >= box.y && tuck.y + tuck.height <= box.y + box.height, `tuck ${JSON.stringify(tuck)} within the ship's height ${JSON.stringify(box)}`);
                     const chat = await page.getByTestId('chat-open').boundingBox().catch(() => null);
                     if (chat) assert.ok(box.x + box.width < chat.x && tuck.x + tuck.width < chat.x, 'not over the chat button');
                     assert.equal(await page.locator('[data-testid=chip-launch-card]').count(), 0, 'the old card is gone');

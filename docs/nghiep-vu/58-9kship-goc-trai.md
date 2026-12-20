@@ -5,7 +5,7 @@ Chủ dự án duyệt 20/12/2026: bỏ thẻ "Chip bay tìm Game9K / Phóng Chi
 ## Ở đâu
 
 - `/` và `/play`: nút tròn 56px, cách mép trái 12px, mép dưới 16px, cộng thêm vùng an toàn của iPhone (`env(safe-area-inset-*)`). Ngón cái trái chạm tới; không đè nút chat của Chip (góc phải).
-- Nút ✕ nhỏ ở góc trên bên phải phi thuyền (vùng chạm 44px) để **thu gọn** thành một nút tròn 44px; lựa chọn nhớ trên máy (`localStorage` `g9k:chip-ship`), áp cho cả hai trang.
+- Tai "‹" liền bên phải phi thuyền (vùng chạm 44px, ngang hàng với phi thuyền) để **thu gọn** thành một nút tròn 44px; lựa chọn nhớ trên máy (`localStorage` `g9k:chip-ship`), áp cho cả hai trang.
 - Phi thuyền **tự nhường góc** khi một thanh hay lời nhắn cần chỗ đó: nhắc thử thách ngày, dòng đổi ngôn ngữ, hỏi đồng ý đo cách dùng (các khối này mang `data-corner-busy`).
 - **Không** có ở trang đang chơi (`/play/<id>`): khi chơi chỉ có game.
 - **Giữ nguyên** nút 🚀 "Chip bay tìm Game9K" cạnh ô tìm kiếm, hộp thoại của nó, và thẻ trong Nhà của Chip (`/chip/home`). Xem `51-phong-chip-chon-game.md`.
@@ -61,3 +61,14 @@ Trang chủ và `/play`, 390×844 và 1440×900: lúc nghỉ, lúc nhắm, lúc 
 | `/play` 1440 | ![](anh/58-9kship-play-1440-1-rest.webp) | ![](anh/58-9kship-play-1440-2-aim.webp) | ![](anh/58-9kship-play-1440-3-hit.webp) |
 
 Test: `tests/player/chip-ship.test.ts`, `tests/mobile/chip-ship.test.mjs` (thẻ cũ: `tests/mobile/chip-launch.test.mjs` nay chạy ở `/chip/home`).
+
+## Sửa 20/12/2026: nút thu gọn không đè chữ
+
+Bản đầu đặt dấu ✕ thu gọn ở góc trên bên phải phi thuyền, nhô lên trên; trên điện thoại nó đè lên chữ của nút nằm ngay đó ("⭐ Đêm Giáng Sinh" ở trang chủ). Nay nút thu gọn là một **tai "‹" liền với phi thuyền, ngang hàng và nằm dưới vành phi thuyền** (vùng chạm vẫn 44px, cao không quá phi thuyền), nên không còn gì nhô lên trên trang. Test: `tests/mobile/chip-ship.test.mjs` kiểm nút thu gọn nằm trong chiều cao của phi thuyền.
+
+| Trước | Sau |
+| --- | --- |
+| ![](anh/58-9kship-tuck-home-390-before.webp) | ![](anh/58-9kship-tuck-home-390-after.webp) |
+| ![](anh/58-9kship-tuck-play-390-before.webp) | ![](anh/58-9kship-tuck-play-390-after.webp) |
+
+Cận cảnh góc trái (trái: trước, phải: sau): ![](anh/58-9kship-tuck-home-390-compare.webp)

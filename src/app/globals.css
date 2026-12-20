@@ -669,34 +669,32 @@ html[data-kid] li:has(> * > [data-tp]) {
   width: 26px;
   height: 30px;
 }
-/* The tuck button: a 44px target on the ship's top-right corner around a small round mark. */
+/* The tuck button: a 44px tab on the ship's right side, level with the ship and under its rim,
+   so the two read as one shape and nothing sits over the page above the ship. */
+.chip-ship-btn {
+  z-index: 1;
+}
 .chip-ship-tuck {
   pointer-events: auto;
   position: absolute;
-  top: -24px;
-  left: 46px;
+  top: 6px;
+  left: 42px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   width: 44px;
   height: 44px;
-  border-radius: 9999px;
-  color: var(--color_text_sec);
-}
-.chip-ship-tuck span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 9999px;
+  padding-right: 10px;
   border: 1px solid var(--border_detail);
+  border-left: 0;
+  border-radius: 0 9999px 9999px 0;
   background: var(--color_sec);
-  font-size: 11px;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.3);
+  color: var(--color_text_sec);
+  font-size: 18px;
   line-height: 1;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
 }
-.chip-ship-tuck:hover span {
+.chip-ship-tuck:hover {
   color: var(--color_text);
 }
 .chip-ship-btn:focus-visible,
