@@ -5808,6 +5808,164 @@ const ja: Catalogue = {
         "おとなChip",
     "chip.growth.navigator":
         "航海士Chip",
+    "moment.name":
+        "Game9K モーメント",
+    "moment.button":
+        "モーメントを送る",
+    "moment.title":
+        "Game9K モーメントを送る",
+    "moment.kind.SCORE":
+        "スコアカード",
+    "moment.kind.CHEER":
+        "Chip が大よろこび",
+    "moment.kind.SCENE":
+        "ゲームの場面",
+    "moment.note.BEAT":
+        "誰か超えられる？",
+    "moment.note.TOGETHER":
+        "一緒に遊ぼう",
+    "moment.note.FUN":
+        "このゲーム楽しい！",
+    "moment.note.PROUD":
+        "今回はできた！",
+    "moment.note.RELAX":
+        "ほっと一息に",
+    "moment.style":
+        "種類",
+    "moment.line":
+        "ひとこと",
+    "moment.to":
+        "送り先",
+    "moment.members":
+        "{n}人",
+    "moment.rule":
+        "1人1回だけ見られます。24時間後に自動で消えます。",
+    "moment.preview":
+        "プレビュー",
+    "moment.send":
+        "送る",
+    "moment.cancel":
+        "やめる",
+    "moment.sending":
+        "送信中…",
+    "moment.sent":
+        "{groups} に送りました。",
+    "moment.withdraw":
+        "取り消す",
+    "moment.withdrawn":
+        "取り消し済み",
+    "moment.takeDown":
+        "外す",
+    "moment.points":
+        "{score} 点",
+    "moment.record":
+        "{name} の新記録",
+    "moment.challenge":
+        "挑戦し返す",
+    "moment.playSame":
+        "このゲームで遊ぶ",
+    "moment.playTogether":
+        "自分も遊ぶ",
+    "moment.more":
+        "その他",
+    "moment.mute":
+        "{name} のモーメントを非表示",
+    "moment.muted":
+        "{name} のモーメントを非表示にしました。グループの設定で戻せます。",
+    "moment.unmute":
+        "再表示",
+    "moment.mutedTitle":
+        "非表示中",
+    "moment.report":
+        "報告する",
+    "moment.reportTitle":
+        "報告の理由は？",
+    "moment.reason.SPAM":
+        "迷惑・多すぎる",
+    "moment.reason.MEAN":
+        "からかい・いじめ",
+    "moment.reason.NOT_ME":
+        "自分は送っていない",
+    "moment.reason.OTHER":
+        "その他",
+    "moment.reported":
+        "ありがとうございます。Game9K チームが確認します。",
+    "moment.seen":
+        "このモーメントはもう見ました。",
+    "moment.expired":
+        "このモーメントは消えました。",
+    "moment.missing":
+        "このモーメントは開けません。",
+    "moment.signIn":
+        "ログインしてグループに送る",
+    "moment.later":
+        "あとで",
+    "moment.birthYear":
+        "グループに送る前に、Game9K に生まれた年を教えてください。",
+    "moment.noGroup":
+        "まだグループに入っていません。作るか、招待コードで参加しましょう。",
+    "moment.openGroups":
+        "フレンドを開く",
+    "moment.familyOnly":
+        "18歳未満は家族グループに送れます。",
+    "moment.blocked":
+        "今はモーメントを送れません。",
+    "moment.slowDown":
+        "今日は10件送りました。続きは明日に。",
+    "moment.again":
+        "この回はもうそのグループに送りました。",
+    "moment.noScore":
+        "まだスコアが記録されていません。Chip の大よろこびを送りましょう。",
+    "moment.oldest":
+        "このグループにはもう3件あります。送ると一番古いものが取り消されます。",
+    "moment.error":
+        "送れませんでした。もう一度お試しください。",
+    "moment.loadError":
+        "読み込めませんでした。もう一度お試しください。",
+    "moment.retry":
+        "もう一度",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "{time}",
+    "moment.viewers":
+        "{n}人が見ました",
+    "moment.rowTitle":
+        "モーメント",
+    "moment.sentTitle":
+        "送ったもの",
+    "moment.expiredShort":
+        "期限切れ",
+    "moment.receive":
+        "このグループのモーメントを受け取る",
+    "moment.close":
+        "閉じる",
+    "moment.open":
+        "{name} のモーメントを開く：{game}",
+    "moment.empty":
+        "新しいモーメントはありません。1回遊んで「モーメントを送る」を押すとグループに共有できます。",
+    "moment.ownNote":
+        "あなたが送ったモーメントです。",
+    "moment.adm.tab":
+        "モーメント",
+    "moment.adm.intro":
+        "報告されたモーメント。データのコピーのみ（画像なし）。対応後90日間保存。",
+    "moment.adm.pending":
+        "未対応",
+    "moment.adm.all":
+        "すべて",
+    "moment.adm.empty":
+        "報告はありません。",
+    "moment.adm.resolve":
+        "対応済み",
+    "moment.adm.dismiss":
+        "却下",
+    "moment.adm.block":
+        "対応して7日間送信を停止",
+    "moment.adm.count":
+        "30日間でこの人への報告 {n} 件",
+    "moment.adm.blocked":
+        "{time} まで送信停止中",
     "snowShow.cta":
         "このゲームで遊ぼう！",
     "snowShow.skip":

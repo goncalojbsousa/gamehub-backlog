@@ -47,6 +47,7 @@
     var framed = window.parent !== window;
     var playing = false;
     var lastScore; // set by G9K.score(), used when a round ends by itself
+    var sceneOf = null; // set by G9K.scene(): the last round as data for a moment
     var isReady = false;
     var lastPct = -1;
     var errorsSent = 0;
@@ -114,6 +115,18 @@
         /** The score so far; used by a round that ends without its own number. */
         score: function (score) {
             lastScore = score;
+        },
+        /**
+         * Khoảnh khắc Game9K (doc 48): a game that can describe its last round as plain data
+         * (never a picture) registers how here, e.g. G9K.scene(function () { return { g: grid }; }).
+         * Game9K's play page reads it with G9K.moment() on the same origin, only when the player
+         * opens "Gửi khoảnh khắc", and checks its shape on the server.
+         */
+        scene: function (fn) {
+            sceneOf = typeof fn === 'function' ? fn : null;
+        },
+        moment: function () {
+            try { return sceneOf ? sceneOf() : null; } catch (e) { return null; }
         },
     };
     window.G9K = G9K;

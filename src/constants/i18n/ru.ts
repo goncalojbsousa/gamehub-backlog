@@ -5808,6 +5808,164 @@ const ru: Catalogue = {
         "Большой Chip",
     "chip.growth.navigator":
         "Chip-штурман",
+    "moment.name":
+        "Моменты Game9K",
+    "moment.button":
+        "Отправить момент",
+    "moment.title":
+        "Отправить момент Game9K",
+    "moment.kind.SCORE":
+        "Карточка очков",
+    "moment.kind.CHEER":
+        "Chip радуется",
+    "moment.kind.SCENE":
+        "Кадр из игры",
+    "moment.note.BEAT":
+        "Кто побьёт?",
+    "moment.note.TOGETHER":
+        "Сыграй со мной",
+    "moment.note.FUN":
+        "Очень весёлая игра",
+    "moment.note.PROUD":
+        "На этот раз получилось!",
+    "moment.note.RELAX":
+        "Чтобы расслабиться",
+    "moment.style":
+        "Вид",
+    "moment.line":
+        "Сообщение",
+    "moment.to":
+        "Кому",
+    "moment.members":
+        "человек: {n}",
+    "moment.rule":
+        "Каждый может посмотреть 1 раз. Через 24 часа момент удалится сам.",
+    "moment.preview":
+        "Предпросмотр",
+    "moment.send":
+        "Отправить",
+    "moment.cancel":
+        "Отмена",
+    "moment.sending":
+        "Отправляем…",
+    "moment.sent":
+        "Отправлено: {groups}.",
+    "moment.withdraw":
+        "Отозвать",
+    "moment.withdrawn":
+        "Отозван",
+    "moment.takeDown":
+        "Убрать",
+    "moment.points":
+        "очков: {score}",
+    "moment.record":
+        "Новый рекорд: {name}",
+    "moment.challenge":
+        "Принять вызов",
+    "moment.playSame":
+        "Играть в эту игру",
+    "moment.playTogether":
+        "Сыграть тоже",
+    "moment.more":
+        "Ещё",
+    "moment.mute":
+        "Скрыть моменты {name}",
+    "moment.muted":
+        "Моменты {name} скрыты. Вернуть можно в настройках группы.",
+    "moment.unmute":
+        "Показать снова",
+    "moment.mutedTitle":
+        "Скрыты",
+    "moment.report":
+        "Пожаловаться",
+    "moment.reportTitle":
+        "Почему жалуетесь?",
+    "moment.reason.SPAM":
+        "Мешает, слишком много",
+    "moment.reason.MEAN":
+        "Насмешка или травля",
+    "moment.reason.NOT_ME":
+        "Это отправил не я",
+    "moment.reason.OTHER":
+        "Другое",
+    "moment.reported":
+        "Спасибо. Команда Game9K посмотрит.",
+    "moment.seen":
+        "Вы уже смотрели этот момент.",
+    "moment.expired":
+        "Этот момент уже удалился.",
+    "moment.missing":
+        "Не удалось открыть этот момент.",
+    "moment.signIn":
+        "Войдите, чтобы отправлять в группы",
+    "moment.later":
+        "Потом",
+    "moment.birthYear":
+        "Укажите год рождения в Game9K, прежде чем отправлять в группу.",
+    "moment.noGroup":
+        "Вы пока не в группе. Создайте её или войдите по коду приглашения.",
+    "moment.openGroups":
+        "Открыть «Друзья»",
+    "moment.familyOnly":
+        "До 18 лет можно отправлять в семейные группы.",
+    "moment.blocked":
+        "Пока вы не можете отправлять моменты.",
+    "moment.slowDown":
+        "Сегодня вы отправили 10 моментов. Продолжите завтра.",
+    "moment.again":
+        "Этот раунд уже в той группе.",
+    "moment.noScore":
+        "Сервер ещё не записал очки этого раунда. Отправьте, как Chip радуется.",
+    "moment.oldest":
+        "В этой группе уже 3 ваших момента. Новый заменит самый старый.",
+    "moment.error":
+        "Не удалось отправить. Попробуйте ещё раз.",
+    "moment.loadError":
+        "Не удалось загрузить. Попробуйте ещё раз.",
+    "moment.retry":
+        "Повторить",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "в {time}",
+    "moment.viewers":
+        "просмотров: {n}",
+    "moment.rowTitle":
+        "Моменты",
+    "moment.sentTitle":
+        "Вы отправили",
+    "moment.expiredShort":
+        "Истёк",
+    "moment.receive":
+        "Получать моменты в этой группе",
+    "moment.close":
+        "Закрыть",
+    "moment.open":
+        "Открыть момент {name}: {game}",
+    "moment.empty":
+        "Новых моментов нет. Сыграйте раунд и нажмите «Отправить момент», чтобы поделиться с группой.",
+    "moment.ownNote":
+        "Это момент, который отправили вы.",
+    "moment.adm.tab":
+        "Моменты",
+    "moment.adm.intro":
+        "Моменты с жалобами. Только копия данных (картинок нет). Хранятся 90 дней после разбора.",
+    "moment.adm.pending":
+        "Ожидают",
+    "moment.adm.all":
+        "Все",
+    "moment.adm.empty":
+        "Жалоб нет.",
+    "moment.adm.resolve":
+        "Разобрано",
+    "moment.adm.dismiss":
+        "Отклонить",
+    "moment.adm.block":
+        "Разобрать и запретить отправку на 7 дней",
+    "moment.adm.count":
+        "Жалоб на этого человека за 30 дней: {n}",
+    "moment.adm.blocked":
+        "Отправка запрещена до {time}",
     "snowShow.cta":
         "Сыграй в эту игру!",
     "snowShow.skip":

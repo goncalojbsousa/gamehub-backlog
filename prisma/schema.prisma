@@ -82,7 +82,8 @@ model User {
   reviewedRounds          VersionRound[]          @relation("VersionRoundReviewer")
   roundSupports           RoundSupport[]
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
-  sponsorsApproved        EventSponsor[] @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
+  sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
+  momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
 }
 
 // Account model - OAuth provider connections
@@ -460,15 +461,16 @@ model FamilyDismissal {
 // GUEST (no user, secretHash set) | LINKED (primary player of a user) |
 // MERGED (guest folded into mergedIntoId). One LINKED row per user.
 model Player {
-  id           String    @id @db.Uuid
-  status       String    @default("GUEST") @db.VarChar(10)
-  userId       String?   @db.Uuid
-  mergedIntoId String?   @db.Uuid
-  secretHash   String?   @db.Char(64) // sha256(device secret) hex; guests only
-  createdAt    DateTime  @default(now()) @db.Timestamptz
-  lastSeenAt   DateTime  @default(now()) @db.Timestamptz
-  linkedAt     DateTime? @db.Timestamptz
-  mergedAt     DateTime? @db.Timestamptz
+  id                  String    @id @db.Uuid
+  status              String    @default("GUEST") @db.VarChar(10)
+  userId              String?   @db.Uuid
+  mergedIntoId        String?   @db.Uuid
+  secretHash          String?   @db.Char(64) // sha256(device secret) hex; guests only
+  createdAt           DateTime  @default(now()) @db.Timestamptz
+  lastSeenAt          DateTime  @default(now()) @db.Timestamptz
+  linkedAt            DateTime? @db.Timestamptz
+  mergedAt            DateTime? @db.Timestamptz
+  momentsBlockedUntil DateTime? @db.Timestamptz // Khoảnh khắc (doc 48): admin or 3 reports block sending until then
 
   user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   mergedInto Player?  @relation("PlayerMerge", fields: [mergedIntoId], references: [id], onDelete: Cascade)
@@ -495,6 +497,9 @@ model Player {
   groupInvites      FriendGroupInvite[]
   pushSubscriptions PushSubscription[]
   chipChoices       ChipChoice[]
+  momentViews       GroupMomentView[]
+  momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
+  momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
 
   @@index([userId], name: "idx_player_user")
   @@index([mergedIntoId], name: "idx_player_merged_into")
@@ -681,6 +686,7 @@ model ShareLink {
   creator   Player             @relation(fields: [creatorPlayerId], references: [id], onDelete: Cascade)
   referrals Referral[]
   attempts  ChallengeAttempt[]
+  moments   GroupMoment[]
 
   @@index([creatorPlayerId, createdAt(sort: Desc)], name: "idx_share_link_creator")
 }
@@ -739,6 +745,7 @@ model FriendGroup {
   owner          Player               @relation(fields: [ownerPlayerId], references: [id], onDelete: Cascade)
   members        FriendGroupMember[]
   invites        FriendGroupInvite[]
+  momentReports  GroupMomentReport[]
   planetWeeks    GroupPlanetWeek[]
   planetLevelUps GroupPlanetLevelUp[]
   planetLog      GroupPlanetLog[]
@@ -761,11 +768,15 @@ model FriendGroupMember {
   guardian     Boolean @default(false) // FAMILY: an adult the owner named as a parent
   guided       Boolean @default(false) // FAMILY: this under-18 member lets guardians see play time and set dailyMinutes
   dailyMinutes Int?    @db.SmallInt // 30 | 60 | 90 | 120 | 180, counts only while guided
+  momentsOff   Boolean @default(false) // Khoảnh khắc (doc 48): "receive moments in this group" turned off
 
-  group         FriendGroup      @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  player        Player           @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  giftsSent     FamilyGameGift[] @relation("GiftFrom")
-  giftsReceived FamilyGameGift[] @relation("GiftTo")
+  group         FriendGroup       @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  player        Player            @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  giftsSent     FamilyGameGift[]  @relation("GiftFrom")
+  giftsReceived FamilyGameGift[]  @relation("GiftTo")
+  momentsSent   GroupMoment[]
+  momentMutes   GroupMomentMute[] @relation("MomentMuter")
+  momentMutedBy GroupMomentMute[] @relation("MomentMuted")
 
   @@id([groupId, playerId])
   @@index([playerId], name: "idx_friend_group_member_player")
@@ -1705,6 +1716,7 @@ model EventSponsor {
 
   @@index([eventSlug, status, sortOrder], name: "idx_event_sponsor_event")
 }
+
 /// Kiểm link game hằng đêm (docs/nghiep-vu/33-kiem-link-game.md). One row per checked game; written only by
 /// app_private.game_link_record() / game_link_restore(). demotedAt set = off every shelf (like HIDDEN), never deleted.
 /// restoredById → User (SET NULL) lives in SQL so the User model is not touched.
@@ -1744,4 +1756,101 @@ model GameLinkCheckRun {
   note      String?  @db.VarChar(40)
 
   @@index([ranAt(sort: Desc)], name: "idx_game_link_check_run_ran")
+}
+
+// ─── Khoảnh khắc Game9K (docs/nghiep-vu/48-khoanh-khac-nhom.md, 20270118090000_group_moments) ──
+// A moment sent into one group: seen once by each member, gone 24 hours later. No picture is
+// stored: the card is drawn again from these fields. "note" is one of five ready-made lines.
+// SQL only: the insert/update guard trigger (times set by the database, 10 a day, 3 live per group,
+// content frozen), app_private.open_moment (once per viewer), app_private.purge_moments (hourly).
+model GroupMoment {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  groupId        String    @db.Uuid
+  senderPlayerId String    @db.Uuid
+  kind           String    @db.VarChar(6) // SCORE | CHEER | SCENE
+  gameSlug       String    @db.VarChar(64)
+  score          BigInt?
+  isRecord       Boolean   @default(false)
+  chipPose       String?   @db.VarChar(6) // cheer | wave | point | think
+  scene          Json?
+  note           String    @db.VarChar(8) // BEAT | TOGETHER | FUN | PROUD | RELAX
+  challengeCode  String?   @db.VarChar(12)
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  expiresAt      DateTime  @default(dbgenerated("(now() + '24:00:00'::interval)")) @db.Timestamptz
+  withdrawnAt    DateTime? @db.Timestamptz
+
+  sender    FriendGroupMember   @relation(fields: [groupId, senderPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupMoment_sender_fkey")
+  challenge ShareLink?          @relation(fields: [challengeCode], references: [code], onDelete: SetNull, map: "GroupMoment_challenge_fkey")
+  views     GroupMomentView[]
+  reports   GroupMomentReport[]
+
+  @@index([groupId, expiresAt(sort: Desc)], name: "idx_group_moment_group_live")
+  @@index([senderPlayerId, createdAt(sort: Desc)], name: "idx_group_moment_sender")
+  @@index([expiresAt], name: "idx_group_moment_expires")
+}
+
+model GroupMomentView {
+  momentId       String    @db.Uuid
+  viewerPlayerId String    @db.Uuid
+  viewedAt       DateTime  @default(now()) @db.Timestamptz
+  challengedAt   DateTime? @db.Timestamptz
+
+  moment GroupMoment @relation(fields: [momentId], references: [id], onDelete: Cascade, map: "GroupMomentView_moment_fkey")
+  viewer Player      @relation(fields: [viewerPlayerId], references: [id], onDelete: Cascade, map: "GroupMomentView_viewer_fkey")
+
+  @@id([momentId, viewerPlayerId])
+  @@index([viewerPlayerId], name: "idx_group_moment_view_viewer")
+}
+
+model GroupMomentMute {
+  groupId       String   @db.Uuid
+  playerId      String   @db.Uuid
+  mutedPlayerId String   @db.Uuid
+  createdAt     DateTime @default(now()) @db.Timestamptz
+
+  member FriendGroupMember @relation("MomentMuter", fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupMomentMute_member_fkey")
+  muted  FriendGroupMember @relation("MomentMuted", fields: [groupId, mutedPlayerId], references: [groupId, playerId], onDelete: Cascade, map: "GroupMomentMute_muted_fkey")
+
+  @@id([groupId, playerId, mutedPlayerId])
+  @@index([groupId, mutedPlayerId], name: "idx_group_moment_mute_muted")
+}
+
+// A report keeps a copy of the moment's data (no picture: there is none), up to 90 days after it
+// is handled, 180 if never handled. SQL only: one report per reporter and moment (partial unique
+// index); three reporters in 24 hours block the sender for 24 hours.
+model GroupMomentReport {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  momentId         String?   @db.Uuid
+  groupId          String    @db.Uuid
+  reporterPlayerId String    @db.Uuid
+  reportedPlayerId String    @db.Uuid
+  reason           String    @db.VarChar(8) // SPAM | MEAN | NOT_ME | OTHER
+  snapshot         Json
+  status           String    @default("PENDING") @db.VarChar(10) // PENDING | RESOLVED | DISMISSED
+  createdAt        DateTime  @default(now()) @db.Timestamptz
+  resolvedAt       DateTime? @db.Timestamptz
+  resolvedByUserId String?   @db.Uuid
+
+  moment     GroupMoment? @relation(fields: [momentId], references: [id], onDelete: SetNull, map: "GroupMomentReport_moment_fkey")
+  group      FriendGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupMomentReport_group_fkey")
+  reporter   Player       @relation("MomentReporter", fields: [reporterPlayerId], references: [id], onDelete: Cascade, map: "GroupMomentReport_reporter_fkey")
+  reported   Player       @relation("MomentReported", fields: [reportedPlayerId], references: [id], onDelete: Cascade, map: "GroupMomentReport_reported_fkey")
+  resolvedBy User?        @relation(fields: [resolvedByUserId], references: [id], onDelete: SetNull, map: "GroupMomentReport_resolver_fkey")
+
+  @@index([status, createdAt], name: "idx_group_moment_report_status")
+  @@index([reportedPlayerId, createdAt(sort: Desc)], name: "idx_group_moment_report_reported")
+  @@index([reporterPlayerId], name: "idx_group_moment_report_reporter")
+  @@index([groupId], name: "idx_group_moment_report_group")
+}
+
+// Daily totals with no person and no group in them, added just before moments are deleted.
+model GroupMomentDay {
+  day        DateTime @db.Date
+  kind       String   @db.VarChar(6)
+  sent       Int      @default(0)
+  opens      Int      @default(0)
+  challenges Int      @default(0)
+  withdrawn  Int      @default(0)
+
+  @@id([day, kind])
 }

@@ -367,6 +367,13 @@
         }
     }
 
+    // Khoảnh khắc Game9K: the board as letters ('x' you, 'o' the computer), drawn again on the card (no picture).
+    if (window.G9K && G9K.scene) G9K.scene(function () {
+        if (!b || !moves) return null;
+        var s = '';
+        for (var i = 0; i < b.length; i++) s += b[i] === X ? 'x' : b[i] === O ? 'o' : '.';
+        return winLine && winLine.length ? { c: NC, r: NR, b: s, w: winLine.slice(0, 9) } : { c: NC, r: NR, b: s };
+    });
     round = Round({
         title: T('Cờ caro', 'Gomoku'),
         help: T('Xếp 5 dấu X liền nhau (ngang, dọc hoặc chéo) trước máy. Thắng càng nhanh, càng nhiều điểm.',

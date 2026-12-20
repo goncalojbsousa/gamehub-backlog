@@ -5808,6 +5808,164 @@ const zh: Catalogue = {
         "大 Chip",
     "chip.growth.navigator":
         "领航员 Chip",
+    "moment.name":
+        "Game9K 瞬间",
+    "moment.button":
+        "发送瞬间",
+    "moment.title":
+        "发送 Game9K 瞬间",
+    "moment.kind.SCORE":
+        "分数卡",
+    "moment.kind.CHEER":
+        "Chip 在欢呼",
+    "moment.kind.SCENE":
+        "游戏画面",
+    "moment.note.BEAT":
+        "谁能超过我？",
+    "moment.note.TOGETHER":
+        "和我一起玩吧",
+    "moment.note.FUN":
+        "这个游戏好好玩",
+    "moment.note.PROUD":
+        "这次我做到了！",
+    "moment.note.RELAX":
+        "放松一下吧",
+    "moment.style":
+        "样式",
+    "moment.line":
+        "留言",
+    "moment.to":
+        "发送到",
+    "moment.members":
+        "{n} 人",
+    "moment.rule":
+        "每人只能看 1 次，24 小时后自动删除。",
+    "moment.preview":
+        "预览",
+    "moment.send":
+        "发送",
+    "moment.cancel":
+        "算了",
+    "moment.sending":
+        "正在发送…",
+    "moment.sent":
+        "已发送到 {groups}。",
+    "moment.withdraw":
+        "撤回",
+    "moment.withdrawn":
+        "已撤回",
+    "moment.takeDown":
+        "移除",
+    "moment.points":
+        "{score} 分",
+    "moment.record":
+        "{name} 的新纪录",
+    "moment.challenge":
+        "回敬挑战",
+    "moment.playSame":
+        "玩这个游戏",
+    "moment.playTogether":
+        "一起玩",
+    "moment.more":
+        "更多",
+    "moment.mute":
+        "隐藏 {name} 的瞬间",
+    "moment.muted":
+        "已隐藏 {name} 的瞬间。可在小组设置中恢复。",
+    "moment.unmute":
+        "重新显示",
+    "moment.mutedTitle":
+        "已隐藏",
+    "moment.report":
+        "举报",
+    "moment.reportTitle":
+        "为什么举报？",
+    "moment.reason.SPAM":
+        "打扰、发太多",
+    "moment.reason.MEAN":
+        "嘲笑或欺负",
+    "moment.reason.NOT_ME":
+        "不是我发的",
+    "moment.reason.OTHER":
+        "其他",
+    "moment.reported":
+        "谢谢。Game9K 团队会查看。",
+    "moment.seen":
+        "你已看过这个瞬间。",
+    "moment.expired":
+        "这个瞬间已自动删除。",
+    "moment.missing":
+        "无法打开这个瞬间。",
+    "moment.signIn":
+        "登录后可发送到小组",
+    "moment.later":
+        "以后再说",
+    "moment.birthYear":
+        "发送到小组前，请先告诉 Game9K 你的出生年份。",
+    "moment.noGroup":
+        "你还没有加入小组。创建一个，或用邀请码加入。",
+    "moment.openGroups":
+        "打开好友小组",
+    "moment.familyOnly":
+        "未满 18 岁可以发送到家庭小组。",
+    "moment.blocked":
+        "你暂时无法发送瞬间。",
+    "moment.slowDown":
+        "你今天已发送 10 个瞬间，明天再发吧。",
+    "moment.again":
+        "这一局已经发到那个小组了。",
+    "moment.noScore":
+        "服务器还没有记录这一局的分数，改发 Chip 欢呼吧。",
+    "moment.oldest":
+        "这个小组已有你的 3 个瞬间，再发会撤回最早的那个。",
+    "moment.error":
+        "发送失败，请再试一次。",
+    "moment.loadError":
+        "加载失败，请再试一次。",
+    "moment.retry":
+        "重试",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "{time}",
+    "moment.viewers":
+        "{n} 人已看",
+    "moment.rowTitle":
+        "瞬间",
+    "moment.sentTitle":
+        "你发送的",
+    "moment.expiredShort":
+        "已过期",
+    "moment.receive":
+        "接收这个小组的瞬间",
+    "moment.close":
+        "关闭",
+    "moment.open":
+        "打开 {name} 的瞬间：{game}",
+    "moment.empty":
+        "暂无新瞬间。玩完一局后点“发送瞬间”和小组分享。",
+    "moment.ownNote":
+        "这是你发送的瞬间。",
+    "moment.adm.tab":
+        "瞬间",
+    "moment.adm.intro":
+        "被举报的瞬间。只有数据副本（没有图片）。处理后保留 90 天。",
+    "moment.adm.pending":
+        "待处理",
+    "moment.adm.all":
+        "全部",
+    "moment.adm.empty":
+        "没有举报。",
+    "moment.adm.resolve":
+        "已处理",
+    "moment.adm.dismiss":
+        "忽略",
+    "moment.adm.block":
+        "处理并禁止发送 7 天",
+    "moment.adm.count":
+        "30 天内关于此人的举报：{n}",
+    "moment.adm.blocked":
+        "禁止发送至 {time}",
     "snowShow.cta":
         "来玩这个游戏吧！",
     "snowShow.skip":

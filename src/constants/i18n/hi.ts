@@ -5808,6 +5808,164 @@ const hi: Catalogue = {
         "बड़ा Chip",
     "chip.growth.navigator":
         "नाविक Chip",
+    "moment.name":
+        "Game9K पल",
+    "moment.button":
+        "पल भेजें",
+    "moment.title":
+        "Game9K पल भेजें",
+    "moment.kind.SCORE":
+        "स्कोर कार्ड",
+    "moment.kind.CHEER":
+        "Chip की खुशी",
+    "moment.kind.SCENE":
+        "खेल का दृश्य",
+    "moment.note.BEAT":
+        "कोई इसे पार कर सकता है?",
+    "moment.note.TOGETHER":
+        "मेरे साथ खेलो",
+    "moment.note.FUN":
+        "यह खेल बहुत मज़ेदार है",
+    "moment.note.PROUD":
+        "इस बार मैंने कर दिखाया!",
+    "moment.note.RELAX":
+        "आराम के लिए अच्छा",
+    "moment.style":
+        "प्रकार",
+    "moment.line":
+        "संदेश",
+    "moment.to":
+        "किसे भेजें",
+    "moment.members":
+        "{n} लोग",
+    "moment.rule":
+        "हर व्यक्ति इसे 1 बार देख सकता है। 24 घंटे बाद यह अपने-आप मिट जाता है।",
+    "moment.preview":
+        "पूर्वावलोकन",
+    "moment.send":
+        "भेजें",
+    "moment.cancel":
+        "रहने दें",
+    "moment.sending":
+        "भेजा जा रहा है…",
+    "moment.sent":
+        "{groups} में भेज दिया।",
+    "moment.withdraw":
+        "वापस लें",
+    "moment.withdrawn":
+        "वापस लिया",
+    "moment.takeDown":
+        "हटाएँ",
+    "moment.points":
+        "{score} अंक",
+    "moment.record":
+        "{name} का नया रिकॉर्ड",
+    "moment.challenge":
+        "जवाबी चुनौती",
+    "moment.playSame":
+        "यह खेल खेलें",
+    "moment.playTogether":
+        "मैं भी खेलूँ",
+    "moment.more":
+        "और",
+    "moment.mute":
+        "{name} के पल छिपाएँ",
+    "moment.muted":
+        "{name} के पल छिपा दिए गए। समूह की सेटिंग में फिर से दिखा सकते हैं।",
+    "moment.unmute":
+        "फिर दिखाएँ",
+    "moment.mutedTitle":
+        "छिपे हुए",
+    "moment.report":
+        "रिपोर्ट करें",
+    "moment.reportTitle":
+        "आप रिपोर्ट क्यों कर रहे हैं?",
+    "moment.reason.SPAM":
+        "परेशान करना, बहुत ज़्यादा",
+    "moment.reason.MEAN":
+        "चिढ़ाना या धमकाना",
+    "moment.reason.NOT_ME":
+        "यह मैंने नहीं भेजा",
+    "moment.reason.OTHER":
+        "कुछ और",
+    "moment.reported":
+        "धन्यवाद। Game9K टीम इसे देखेगी।",
+    "moment.seen":
+        "आप यह पल देख चुके हैं।",
+    "moment.expired":
+        "यह पल अपने-आप मिट गया है।",
+    "moment.missing":
+        "यह पल खुल नहीं सका।",
+    "moment.signIn":
+        "अपने समूहों में भेजने के लिए साइन इन करें",
+    "moment.later":
+        "बाद में",
+    "moment.birthYear":
+        "समूह में भेजने से पहले Game9K को अपना जन्म वर्ष बताएँ।",
+    "moment.noGroup":
+        "आप अभी किसी समूह में नहीं हैं। समूह बनाएँ या आमंत्रण कोड से जुड़ें।",
+    "moment.openGroups":
+        "दोस्त खोलें",
+    "moment.familyOnly":
+        "18 से कम उम्र में आप परिवार समूहों में भेज सकते हैं।",
+    "moment.blocked":
+        "अभी आप पल नहीं भेज सकते।",
+    "moment.slowDown":
+        "आज आप 10 पल भेज चुके हैं। कल और भेजें।",
+    "moment.again":
+        "यह राउंड उस समूह में पहले ही भेजा जा चुका है।",
+    "moment.noScore":
+        "सर्वर ने अभी इस राउंड का स्कोर दर्ज नहीं किया। Chip की खुशी भेजें।",
+    "moment.oldest":
+        "इस समूह में आपके 3 पल हैं। एक और भेजने पर सबसे पुराना वापस हो जाएगा।",
+    "moment.error":
+        "भेजा नहीं जा सका। फिर कोशिश करें।",
+    "moment.loadError":
+        "लोड नहीं हो सका। फिर कोशिश करें।",
+    "moment.retry":
+        "फिर कोशिश करें",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "{time} बजे",
+    "moment.viewers":
+        "{n} ने देखा",
+    "moment.rowTitle":
+        "पल",
+    "moment.sentTitle":
+        "आपने भेजा",
+    "moment.expiredShort":
+        "समाप्त",
+    "moment.receive":
+        "इस समूह के पल पाएँ",
+    "moment.close":
+        "बंद करें",
+    "moment.open":
+        "{name} का पल खोलें, {game}",
+    "moment.empty":
+        "कोई नया पल नहीं। एक राउंड खेलकर \"पल भेजें\" दबाएँ और समूह के साथ साझा करें।",
+    "moment.ownNote":
+        "यह आपका भेजा हुआ पल है।",
+    "moment.adm.tab":
+        "पल",
+    "moment.adm.intro":
+        "रिपोर्ट किए गए पल। केवल डेटा की प्रति (कोई तस्वीर नहीं)। निपटाने के बाद 90 दिन रखे जाते हैं।",
+    "moment.adm.pending":
+        "लंबित",
+    "moment.adm.all":
+        "सभी",
+    "moment.adm.empty":
+        "कोई रिपोर्ट नहीं।",
+    "moment.adm.resolve":
+        "निपटाया",
+    "moment.adm.dismiss":
+        "खारिज करें",
+    "moment.adm.block":
+        "निपटाएँ और 7 दिन भेजना रोकें",
+    "moment.adm.count":
+        "30 दिनों में इस व्यक्ति पर {n} रिपोर्ट",
+    "moment.adm.blocked":
+        "{time} तक भेजना बंद",
     "snowShow.cta":
         "यह गेम खेलो!",
     "snowShow.skip":

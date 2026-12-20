@@ -5810,6 +5810,164 @@ const vi = {
         "Chip lớn",
     "chip.growth.navigator":
         "Chip hoa tiêu",
+    "moment.name":
+        "Khoảnh khắc Game9K",
+    "moment.button":
+        "Gửi khoảnh khắc",
+    "moment.title":
+        "Gửi Khoảnh khắc Game9K",
+    "moment.kind.SCORE":
+        "Thẻ điểm",
+    "moment.kind.CHEER":
+        "Chip reo mừng",
+    "moment.kind.SCENE":
+        "Khung hình",
+    "moment.note.BEAT":
+        "Ai vượt được không nè?",
+    "moment.note.TOGETHER":
+        "Chơi chung với mình nha",
+    "moment.note.FUN":
+        "Game này vui ghê",
+    "moment.note.PROUD":
+        "Lần này mình làm được rồi!",
+    "moment.note.RELAX":
+        "Chơi cho thư giãn nè",
+    "moment.style":
+        "Kiểu",
+    "moment.line":
+        "Lời nhắn",
+    "moment.to":
+        "Gửi vào",
+    "moment.members":
+        "{n} người",
+    "moment.rule":
+        "Mỗi người xem được 1 lần. Tự xoá sau 24 giờ.",
+    "moment.preview":
+        "Xem trước",
+    "moment.send":
+        "Gửi",
+    "moment.cancel":
+        "Thôi",
+    "moment.sending":
+        "Đang gửi…",
+    "moment.sent":
+        "Đã gửi vào {groups}.",
+    "moment.withdraw":
+        "Thu hồi",
+    "moment.withdrawn":
+        "Đã thu hồi",
+    "moment.takeDown":
+        "Gỡ",
+    "moment.points":
+        "{score} điểm",
+    "moment.record":
+        "Kỷ lục mới của {name}",
+    "moment.challenge":
+        "Thách lại",
+    "moment.playSame":
+        "Chơi game này",
+    "moment.playTogether":
+        "Chơi cùng game",
+    "moment.more":
+        "Thêm",
+    "moment.mute":
+        "Ẩn khoảnh khắc của {name}",
+    "moment.muted":
+        "Đã ẩn khoảnh khắc của {name}. Bỏ ẩn trong phần cài đặt của nhóm.",
+    "moment.unmute":
+        "Hiện lại",
+    "moment.mutedTitle":
+        "Đang ẩn",
+    "moment.report":
+        "Báo cáo",
+    "moment.reportTitle":
+        "Vì sao bạn báo cáo?",
+    "moment.reason.SPAM":
+        "Làm phiền, gửi quá nhiều",
+    "moment.reason.MEAN":
+        "Có ý trêu chọc, bắt nạt",
+    "moment.reason.NOT_ME":
+        "Không phải tôi gửi",
+    "moment.reason.OTHER":
+        "Khác",
+    "moment.reported":
+        "Cảm ơn bạn. Đội Game9K sẽ xem lại.",
+    "moment.seen":
+        "Bạn đã xem khoảnh khắc này.",
+    "moment.expired":
+        "Khoảnh khắc này đã tự xoá.",
+    "moment.missing":
+        "Không mở được khoảnh khắc này.",
+    "moment.signIn":
+        "Đăng nhập để gửi vào nhóm",
+    "moment.later":
+        "Để sau",
+    "moment.birthYear":
+        "Cho Game9K biết năm sinh trước khi gửi vào nhóm.",
+    "moment.noGroup":
+        "Bạn chưa ở nhóm nào. Tạo nhóm hoặc vào nhóm bằng mã mời nhé.",
+    "moment.openGroups":
+        "Mở Nhóm bạn",
+    "moment.familyOnly":
+        "Người dưới 18 tuổi gửi được vào nhóm gia đình.",
+    "moment.blocked":
+        "Tạm thời bạn chưa gửi được khoảnh khắc.",
+    "moment.slowDown":
+        "Hôm nay bạn đã gửi 10 khoảnh khắc. Mai gửi tiếp nhé.",
+    "moment.again":
+        "Lượt này đã gửi vào nhóm đó rồi.",
+    "moment.noScore":
+        "Máy chủ chưa ghi điểm lượt này. Gửi Chip reo mừng nhé.",
+    "moment.oldest":
+        "Nhóm này đã có 3 khoảnh khắc của bạn. Gửi thêm thì cái cũ nhất tự thu hồi.",
+    "moment.error":
+        "Chưa gửi được. Thử lại nhé.",
+    "moment.loadError":
+        "Chưa tải được. Thử lại nhé.",
+    "moment.retry":
+        "Thử lại",
+    "moment.from":
+        "{name} · {group}",
+    "moment.at":
+        "lúc {time}",
+    "moment.viewers":
+        "{n} người đã xem",
+    "moment.rowTitle":
+        "Khoảnh khắc",
+    "moment.sentTitle":
+        "Bạn đã gửi",
+    "moment.expiredShort":
+        "Đã hết hạn",
+    "moment.receive":
+        "Nhận khoảnh khắc trong nhóm này",
+    "moment.close":
+        "Đóng",
+    "moment.open":
+        "Mở khoảnh khắc của {name}, {game}",
+    "moment.empty":
+        "Chưa có khoảnh khắc mới. Chơi xong một lượt rồi bấm \"Gửi khoảnh khắc\" để chia sẻ với nhóm.",
+    "moment.ownNote":
+        "Đây là khoảnh khắc bạn gửi.",
+    "moment.adm.tab":
+        "Khoảnh khắc",
+    "moment.adm.intro":
+        "Khoảnh khắc bị báo cáo. Chỉ có bản sao dữ liệu (không có ảnh). Giữ 90 ngày sau khi xử lý.",
+    "moment.adm.pending":
+        "Chờ xử lý",
+    "moment.adm.all":
+        "Tất cả",
+    "moment.adm.empty":
+        "Không có báo cáo nào.",
+    "moment.adm.resolve":
+        "Đã xử lý",
+    "moment.adm.dismiss":
+        "Bỏ qua",
+    "moment.adm.block":
+        "Xử lý và khoá gửi 7 ngày",
+    "moment.adm.count":
+        "{n} báo cáo về người này trong 30 ngày",
+    "moment.adm.blocked":
+        "Đang khoá gửi tới {time}",
     "snowShow.cta":
         "Chơi game này nha!",
     "snowShow.skip":
