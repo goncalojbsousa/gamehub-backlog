@@ -6068,6 +6068,30 @@ const zh: Catalogue = {
         "这款游戏运行在其他发行商的网站上，并带有他们的统计工具。来试试 Game9K 的游戏吧：",
     "play.kidBlocked.more":
         "更多 Game9K 游戏",
+    "studio.err.withdrawLocked":
+        "这款游戏已撤回或已被拒绝，无法再撤回。请刷新页面。",
+    "studio.err.claimLocked":
+        "该投诉已有回复或已处理完毕，无法再提交异议。",
+    "studio.err.forbidden":
+        "你已无权访问该工作室：可能你已退出，或工作室已暂停。请刷新工作室门户。",
+    "studio.err.session":
+        "登录已过期。请重新登录后再试；你填写的内容仍保留在此页面。",
+    "studio.err.message":
+        "消息需为 1 到 2000 个字符。",
+    "studio.err.suspended":
+        "该游戏的工作室已暂停，暂时无法批准。请先恢复工作室。",
+    "stq.staleState":
+        "其他人刚处理了这份提交。列表已刷新，请查看新状态。",
+    "stq.confirmApprove":
+        "批准这款游戏？它将向真实玩家展示，进行 14 天试运行。",
+    "stq.confirmReject":
+        "拒绝这款游戏？被拒绝后，工作室只能再提交一次。",
+    "studio.offShelf":
+        "目前未上架",
+    "studio.sent":
+        "游戏已提交。审核人员会在 {max} 个工作日内回复；你可以在下方查看状态和“反馈”。",
+    "studio.err.rights":
+        "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
 };
 
 export default zh;

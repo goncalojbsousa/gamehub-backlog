@@ -147,7 +147,7 @@ function Submit() {
             ? await api<{ error?: string }>(`/api/studio/submissions/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify({ ...body, changeNote }) })
             : await api<{ error?: string }>('/api/studio/submissions', { method: 'POST', body: JSON.stringify({ ...body, studioId }) });
         setBusy(false);
-        if (r.ok) router.push('/studio');
+        if (r.ok) router.push(editId ? '/studio?sent=again' : '/studio?sent=new');
         else setMessage(errorText(r.data.error));
     }
 
@@ -302,6 +302,10 @@ function Submit() {
                         {c.readRules}
                     </Link>
                 </div>
+                {/* A greyed-out button says why: the four commitments, or the rights section. */}
+                {!ready && !busy && (
+                    <p className="text-[15px] text-color_text_sec">{t(allGates ? 'studio.err.rights' : 'studio.err.gates')}</p>
+                )}
                 {message && (
                     <p role="alert" className={ui.error}>
                         {message}

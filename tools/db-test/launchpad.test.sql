@@ -2,7 +2,7 @@
 do $$
 declare s uuid; r uuid; u uuid := 'f1000000-0000-4000-8000-000000000001';
 begin
-  insert into "User"(id) values (u);
+  insert into "User"(id, "birthYear") values (u, 1990);
   insert into "Studio"(name, "contactEmail") values ('Launch Studio', 'l@example.com') returning id into s;
   insert into "CatalogGame"(slug, "studioId", title, url, description, category, "trialEndsAt")
   values ('st-launch01', s, 'Launch Game', 'https://example.com/l', 'Mô tả đủ hai mươi ký tự cho game.', 'puzzle', now() + interval '14 days');

@@ -6070,6 +6070,30 @@ const vi = {
         "Game này chạy trên trang của một nhà phát hành khác, có công cụ đo của họ. Thử một game của Game9K nhé:",
     "play.kidBlocked.more":
         "Xem thêm game của Game9K",
+    "studio.err.withdrawLocked":
+        "Game này đã rút hoặc đã bị từ chối nên không rút được nữa. Hãy tải lại trang.",
+    "studio.err.claimLocked":
+        "Khiếu nại này đã có phản hồi hoặc đã được xử lý xong, nên không gửi phản đối thêm được.",
+    "studio.err.forbidden":
+        "Bạn không còn quyền với studio này: có thể bạn đã rời studio, hoặc studio đang tạm ngưng. Hãy tải lại trang Cổng studio.",
+    "studio.err.session":
+        "Phiên đăng nhập đã hết. Hãy đăng nhập lại rồi thử lần nữa; những gì bạn đã nhập vẫn còn trên trang này.",
+    "studio.err.message":
+        "Tin nhắn cần từ 1 tới 2.000 ký tự.",
+    "studio.err.suspended":
+        "Studio của game này đang tạm ngưng, nên chưa duyệt được. Mở lại studio trước rồi duyệt.",
+    "stq.staleState":
+        "Bài này vừa được người khác xử lý. Danh sách đã tải lại, hãy xem trạng thái mới.",
+    "stq.confirmApprove":
+        "Duyệt game này? Game sẽ hiện với người chơi thật để chạy thử 14 ngày.",
+    "stq.confirmReject":
+        "Từ chối game này? Studio chỉ được gửi lại một lần sau khi bị từ chối.",
+    "studio.offShelf":
+        "Đang không hiện trên kệ",
+    "studio.sent":
+        "Đã gửi game. Người kiểm tra sẽ trả lời trong tối đa {max} ngày làm việc; bạn theo dõi trạng thái và mục Phản hồi ngay dưới đây.",
+    "studio.err.rights":
+        "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -23,10 +23,11 @@ export async function currentViewer(): Promise<Viewer | null> {
     const id = session?.user?.id;
     if (!id) return null;
     const [user, expert] = await Promise.all([
-        prisma.user.findUnique({ where: { id }, select: { role: true, email: true, name: true, username: true } }),
+        prisma.user.findUnique({ where: { id }, select: { role: true, email: true, name: true, username: true, isBanned: true } }),
         prisma.expert.findUnique({ where: { userId: id }, select: { field: true, tier: true, revokedAt: true } }),
     ]);
-    if (!user) return null;
+    // A banned account reads nothing here either, not only writes nothing.
+    if (!user || user.isBanned) return null;
     return {
         id,
         email: user.email ?? '',

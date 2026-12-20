@@ -460,6 +460,9 @@ export async function gateAction(v: Viewer, gateId: string, a: GateAction): Prom
         return ok(null);
     }
     if (g.status === 'PASSED') return fail('invalid');
+    // Nobody adds evidence to, marks or signs a gate of their own studio's game.
+    const gateSlug = g.briefId ? g.brief?.gameSlug ?? null : g.gameSlug;
+    if (gateSlug && (await hasConflict(v.id, gateSlug))) return fail('conflict', 403);
     if (a.action === 'evidence') {
         return guarded(async () => {
             await prisma.expertGateEvidence.create({
@@ -488,8 +491,7 @@ export async function gateAction(v: Viewer, gateId: string, a: GateAction): Prom
     const siblings = await prisma.expertGate.findMany({ where: g.briefId ? { briefId: g.briefId } : { gameSlug: g.gameSlug }, select: { gate: true, status: true } });
     const prev = GATE_IDS[GATE_IDS.indexOf(g.gate as GateId) - 1];
     const prevRow = siblings.find((s) => s.gate === prev);
-    const slug = g.briefId ? g.brief?.gameSlug ?? null : g.gameSlug;
-    const ctx = await gateContext(slug, !g.briefId);
+    const ctx = await gateContext(gateSlug, !g.briefId);
     const blockers = gateBlockers(
         g.gate as GateId,
         g.evidence.map((e) => ({ kind: e.kind as EvidenceKind, status: e.status as 'OK', device: e.device })),
@@ -643,10 +645,12 @@ export async function signWithCode(v: Viewer, id: string, code: string): Promise
 
 /** "Cần sửa · gửi studio": the signatures so far are dropped and the form reopens. */
 export async function askChanges(v: Viewer, id: string, note: string): Promise<Result<null>> {
-    if (!v.expert) return fail('forbidden', 403);
-    const f = await prisma.expertVerification.findUnique({ where: { id }, select: { status: true } });
+    // Dropping every signature is a reviewer's call: admin or F1, never someone of the game's own studio.
+    if (!(v.isAdmin || isF1(v))) return fail('forbidden', 403);
+    const f = await prisma.expertVerification.findUnique({ where: { id }, select: { status: true, gameSlug: true } });
     if (!f) return fail('not_found', 404);
     if (f.status !== 'DRAFT' && f.status !== 'CHANGES') return fail('invalid');
+    if (await hasConflict(v.id, f.gameSlug)) return fail('conflict', 403);
     return guarded(async () => {
         await prisma.$transaction([
             prisma.expertSignature.deleteMany({ where: { verificationId: id } }),

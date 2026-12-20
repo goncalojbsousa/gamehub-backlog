@@ -59,6 +59,7 @@ const vi = {
     minorNote: 'Phần chọn mức ủng hộ và chơi thử sớm dành cho tài khoản đủ 18 tuổi.',
     signIn: 'Đăng nhập để theo dõi',
     failed: 'Chưa lưu được. Bạn thử lại nhé.',
+    loadFailed: 'Chưa tải được lựa chọn của bạn. Hãy tải lại trang.',
 
     stTitle: 'Kế hoạch phiên bản',
     stLead: 'Đưa kế hoạch phiên bản tiếp theo lên Launchpad để người chơi theo dõi và để Game9K hoặc nhà tài trợ xem xét cấp vốn.',
@@ -171,6 +172,7 @@ const en: typeof vi = {
     minorNote: 'Choosing an amount and testing early are for accounts aged 18 or over.',
     signIn: 'Sign in to follow',
     failed: 'Not saved. Please try again.',
+    loadFailed: 'Couldn’t load your choice. Please reload the page.',
 
     stTitle: 'Version plans',
     stLead: 'Put the plan for your next version on the Launchpad, so players can follow it and Game9K or a sponsor can consider funding it.',

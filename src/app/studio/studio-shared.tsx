@@ -44,6 +44,11 @@ const ERRORS: Record<string, TranslationKey> = {
     code: 'studio.err.code',
     limit: 'studio.err.limit',
     locked: 'studio.err.locked',
+    withdraw_locked: 'studio.err.withdrawLocked',
+    claim_locked: 'studio.err.claimLocked',
+    Unauthorized: 'studio.err.session',
+    Forbidden: 'studio.err.forbidden',
+    'Not found': 'studio.err.missing',
     age: 'studio.ageOnly',
     'Invalid input': 'studio.err.input',
 };

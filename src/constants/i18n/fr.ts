@@ -6068,6 +6068,30 @@ const fr: Catalogue = {
         "Ce jeu tourne sur le site d'un autre éditeur, avec ses propres outils de suivi. Essaie plutôt un jeu Game9K :",
     "play.kidBlocked.more":
         "Plus de jeux Game9K",
+    "studio.err.withdrawLocked":
+        "Ce jeu a déjà été retiré ou refusé, il ne peut donc plus être retiré. Rechargez la page.",
+    "studio.err.claimLocked":
+        "Cette réclamation a déjà une réponse ou est close : aucune autre objection n’est possible.",
+    "studio.err.forbidden":
+        "Vous n’avez plus accès à ce studio : vous l’avez peut-être quitté, ou il est en pause. Rechargez le portail studio.",
+    "studio.err.session":
+        "Votre session a expiré. Reconnectez-vous puis réessayez ; ce que vous avez saisi reste sur cette page.",
+    "studio.err.message":
+        "Un message doit compter de 1 à 2 000 caractères.",
+    "studio.err.suspended":
+        "Le studio de ce jeu est en pause : impossible de l’approuver. Rouvrez d’abord le studio.",
+    "stq.staleState":
+        "Quelqu’un d’autre vient de traiter cette soumission. La liste a été rechargée ; vérifiez son nouvel état.",
+    "stq.confirmApprove":
+        "Approuver ce jeu ? Il sera montré à de vrais joueurs pendant un essai de 14 jours.",
+    "stq.confirmReject":
+        "Refuser ce jeu ? Après un refus, le studio ne peut le renvoyer qu’une seule fois.",
+    "studio.offShelf":
+        "Pas en rayon pour l’instant",
+    "studio.sent":
+        "Jeu envoyé. Un relecteur répondra sous {max} jours ouvrés ; suivez son statut et le fil Retours ci-dessous.",
+    "studio.err.rights":
+        "Il manque encore la partie droits : cochez « aucun droit en conflit » et acceptez les conditions ; un jeu open source doit avoir une licence acceptée.",
 };
 
 export default fr;

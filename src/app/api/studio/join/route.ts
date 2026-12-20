@@ -5,6 +5,7 @@ import { MAX_MEMBERS, memberJoinSchema } from '@/src/lib/studio/members';
 import { MAX_STUDIOS_PER_USER } from '@/src/lib/studio/rules';
 import { requireStudioUser } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { enforceRateLimit } from '@/src/lib/gamification/http';
 
 type JoinError = 'code' | 'already' | 'limit' | 'full';
 
@@ -15,6 +16,9 @@ type JoinError = 'code' | 'already' | 'limit' | 'full';
 export async function POST(request: Request) {
     const banned = await refuseBanned();
     if (banned) return banned;
+    // Invite codes are guessed here: the same per-IP limit as the link check.
+    const denied = await enforceRateLimit();
+    if (denied) return denied;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const parsed = memberJoinSchema.safeParse(await request.json().catch(() => null));
