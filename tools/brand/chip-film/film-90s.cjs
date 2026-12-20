@@ -113,9 +113,9 @@ const scenes = [
             let screen;
             const real = P.capCount('catalog') && P.capCount('merge');
             // thẻ "Ghép số 2048" thật nằm ở khung cuối của đoạn catalog (toạ độ trong hệ 100 × 200)
-            const cardAt = real ? [26.8, 156.6] : [21, 67];
+            const cardAt = real ? [26.8, 107] : [21, 67];
             if (open < 1) {
-                const card = real ? P.capScreen('catalog', 179) + (press > 0 ? `<rect x="9.6" y="146.5" width="34.3" height="38" rx="3" fill="#2563EB" opacity="${r2(press * 0.25)}"/>` : '') : P.homeScreen(0, 0, { highlight: press * 2, lang: ctx.lang });
+                const card = real ? P.capScreen('catalog', 179) + (press > 0 ? `<rect x="9.6" y="92.8" width="34.3" height="37.7" rx="3" fill="#2563EB" opacity="${r2(press * 0.25)}"/>` : '') : P.homeScreen(0, 0, { highlight: press * 2, lang: ctx.lang });
                 const inner = real ? P.capScreen('merge', 0) : Wd.game2048(0, t);
                 const zoom = `<g transform="translate(${r1(lerp(cardAt[0], 50, open))} ${r1(lerp(cardAt[1], 100, open))}) scale(${r2(lerp(0.26, 1, open))}) translate(-50 -100)" opacity="${r2(open)}">${inner}</g>`;
                 screen = card + (open > 0 ? zoom : '');
@@ -167,8 +167,8 @@ const scenes = [
             if (t < 4) {
                 const qx = port || ctx.mode === 'sq' ? W * 0.3 : W * 0.2, qy = port ? H * 0.26 : H * 0.34;
                 const a = E.outBack(prog(t, 0.4, 1.0));
-                const fam = P.capScreen('family', (t - 0.4) * 30, 84);
-                if (fam) fx += `<g transform="translate(${r1(qx)} ${r1(qy)}) scale(${r2(a)})">${Wd.phoneFrame(-110, -170, 220, fam)}<g transform="translate(150 -120)">${Wd.qr(-60, -60, 120)}</g></g>`;
+                const fam = P.capScreen('familyqr', (t - 0.4) * 30);
+                if (fam) fx += `<g transform="translate(${r1(qx)} ${r1(qy + (port ? 0 : 60))}) scale(${r2(a)})">${Wd.phoneFrame(-170, -260, port ? 260 : 340, fam)}</g>`;
                 else fx += `<g transform="translate(${r1(qx)} ${r1(qy)}) scale(${r2(a)})"><rect x="-130" y="-150" width="260" height="300" rx="30" fill="${N}"/><rect x="-116" y="-134" width="232" height="268" rx="20" fill="#fff"/>${Wd.qr(-90, -110, 180)}<text y="112" font-family="Inter" font-weight="800" font-size="22" text-anchor="middle" fill="${N}">${ctx.lang === 'en' ? 'Family group' : 'Nhóm gia đình'}</text></g>`;
                 const scan = prog(t, 1.8, 2.6);
                 if (scan > 0 && scan < 1) fx += `<path d="M${r1(sx0 + sofaW * 0.36 + 40)} ${r1(fy - 320 * s)}L${r1(qx - 100)} ${r1(qy - 100 + scan * 200)}L${r1(qx - 100)} ${r1(qy - 80 + scan * 200)}Z" fill="#FBBF24" opacity="0.45"/>`;
@@ -231,17 +231,17 @@ const scenes = [
         id: 'c07', dur: 8, in: 'iris', music: { wind: 1 },
         lines: [
             { t0: 0.4, t1: 3.9, who: 'chip', vi: 'XP giúp mình chăm Trái Đất và đóng 9KShip.', en: 'XP helps us care for Earth and build the 9KShip.' },
-            { t0: 4.1, t1: 7.8, who: 'chip', vi: 'Nhìn kìa, gió làm cối xay quay đó!', en: 'Look, the wind turns the windmill!' },
+            { t0: 4.1, t1: 7.8, who: 'chip', ...(P.capCount('earth3d') ? CFG.earthLine : { vi: 'Nhìn kìa, gió làm cối xay quay đó!', en: 'Look, the wind turns the windmill!' }) },
         ],
         labels: [info(0.4, 8, 'Chặng 1 · Trái Đất', 'Stage 1 · Earth'), soon(0.4, 8, '9KShip · Sắp ra mắt', '9KShip · Coming soon', 1)],
-        sfx: [{ t: 1.8, type: 'ting', p: 0 }, { t: 3.0, type: 'ting', p: 2 }, { t: 4.2, type: 'boing' }, { t: 5.5, type: 'rain' }],
+        sfx: [{ t: 1.8, type: 'ting', p: 0 }, { t: 3.0, type: 'ting', p: 2 }, { t: 4.2, type: 'boing' }],
         draw(t, ctx) {
             const { W, H } = ctx;
             const port = isPort(ctx);
             const cx = port ? W * 0.42 : W * 0.38, cy = port ? H * 0.44 : H * 0.6, r = port ? 300 : 300;
             const rain = clamp((t - 5.2) * 2);
             const bg = `<defs><radialGradient id="pwbg" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#E0F2FE"/><stop offset="1" stop-color="#93C5FD"/></radialGradient></defs><rect x="-300" y="-300" width="${W + 600}" height="${H + 600}" fill="url(#pwbg)"/>`;
-            const world = P.pocketWorld(cx, cy, r, t, { rot: -30 + t * 6, rain, windmill: lerp(0.3, 1.4, prog(t, 4, 5)) });
+            const world = P.capGlobe('earth3d', t * 30, port ? W * 0.34 : cx, port ? H * 0.36 : cy, r * (port ? 0.62 : 0.72)) || P.pocketWorld(cx, cy, r, t, { rot: -30 + t * 6, rain, windmill: lerp(0.3, 1.4, prog(t, 4, 5)) });
             const sx = port ? W * 0.8 : W * 0.78, sfeet = port ? H * 0.56 : H * 0.84;
             const build = lerp(0.35, 0.8, E.inOut(prog(t, 1.2, 4)));
             const sh = port ? 560 : 640;

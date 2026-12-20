@@ -5,9 +5,11 @@
  * (--only dựng lại khung của một cảnh rồi ghép vào file mp4 đang có, không dựng cả phim.)
  */
 module.exports = {
-    /** Số game: theo giao diện thật /play ngày 19/12/2026 ("339 game miễn phí chọn từ hơn 20.000 game"). */
+    /** Số game: "hơn 1.970 game" ở mọi nơi (luật 01, chủ dự án chốt 20/12/2026). */
     games: {
-        label: { vi: '339 game chọn từ hơn 20.000 · Miễn phí', en: '339 games picked from 20,000+ · Free' },
-        line: { vi: 'Đây là Game9K. 339 game hay, chọn từ hơn 20.000 game,', en: 'This is Game9K. 339 great games, picked from over 20,000,' },
+        label: { vi: 'Hơn 1.970 game tuyển chọn · Miễn phí', en: '1,970+ hand-picked games · Free' },
+        line: { vi: 'Đây là Game9K. Hơn 1.970 game hay đã chọn lọc,', en: 'This is Game9K. Over 1,970 hand-picked games,' },
     },
+    /** Cảnh 7 phim 90s: câu thứ hai khớp với Trái Đất 3D thật quay được (mây trôi quanh làng; cối xay gió chưa hiện ở nhóm mẫu). Chủ dự án duyệt 20/12/2026. */
+    earthLine: { vi: 'Nhìn kìa, mây đang trôi quanh làng mình!', en: 'Look, clouds are drifting over our village!' },
 };
