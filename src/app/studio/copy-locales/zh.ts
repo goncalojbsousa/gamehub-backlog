@@ -57,6 +57,8 @@ const zh: StudioCopy = {
     errWaiting: '这个工作室已有 5 个游戏在等待审核。请先等结果出来。',
     errOwner: '只有工作室所有者可以下架游戏。',
     withdraw: '下架游戏',
+    builds: '版本更新',
+    sendBuild: '提交新版本',
     launchpad: '规划下一个版本',
     insights: '市场数据',
     insightsLead: '类型、游玩时段、次日和第 7 天回访：只有汇总数字，没有个人数据。',
