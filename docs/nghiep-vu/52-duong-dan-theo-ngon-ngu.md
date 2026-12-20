@@ -256,40 +256,40 @@ Cookie `language` hiện đã được ghi (`locale-cookie-sync.tsx`) nên khôn
 
 ### `perf:budget` (kB gzip, cùng máy, cùng thư mục)
 
-"Trước" là `main` ở bf6c594 (đã có #221, #222, #224, #226), "sau" là nhánh này đã gộp main đó. Đo ở hai thư mục khác nhau, cùng một mã có thể lệch tới 0,6 kB, nên chỉ so trong cùng thư mục.
+"Trước" là `main` ở 2e61dc2 (đã có #221–#229), "sau" là nhánh này đã gộp main đó. Không trang nào nặng thêm. `/play/[id]` trên main đã vượt 210 kB trước khi gộp (210,1 ở máy này). Đo ở hai thư mục khác nhau, cùng một mã có thể lệch tới 0,6 kB, nên chỉ so trong cùng thư mục.
 
 | Trang | Trước | Sau | Chênh | Ngân sách |
 |---|---|---|---|---|
-| `/` | 186.7 | 186.5 | -0.2 | 190 |
-| `/play/[id]` | 209.5 | 209.5 | +0.0 | 210 |
-| `/play` | 172.5 | 172.4 | -0.1 | 180 |
-| `/search` | 184.2 | 184.0 | -0.2 | 190 |
-| `/events` | 173.9 | 173.8 | -0.1 | 180 |
-| `/events/sky/[id]` | 172.0 | 171.9 | -0.1 | 180 |
-| `/events/christmas-season` | 169.3 | 169.1 | -0.2 | 175 |
-| `/daily` | 166.2 | 166.1 | -0.1 | 175 |
-| `/chip` | 172.8 | 172.7 | -0.1 | 175 |
-| `/chip/home` | 170.5 | 170.3 | -0.2 | 175 |
-| `/chip/garage` | 167.1 | 167.0 | -0.1 | 175 |
-| `/chip/family` | 159.6 | 159.4 | -0.2 | 165 |
-| `/leaderboard` | 159.9 | 159.7 | -0.2 | 165 |
-| `/games/v/[list]/[sort]/[page]` | 166.3 | 166.2 | -0.1 | 175 |
-| `/me/time` | 161.9 | 161.8 | -0.1 | 165 |
-| `/friends/[id]` | 218.0 | 217.8 | -0.2 | 220 |
-| `/friends/[id]/planet` | 154.7 | 154.6 | -0.1 | 155 |
-| `/friends/[id]/story` | 162.7 | 162.6 | -0.1 | 170 |
-| `/friends/[id]/story/[chapter]` | 161.1 | 160.9 | -0.2 | 170 |
-| `/friends` | 166.4 | 166.2 | -0.2 | 170 |
-| `/universe` | 164.0 | 163.9 | -0.1 | 170 |
-| `/universe/[groupId]` | 166.1 | 165.9 | -0.2 | 170 |
-| `/friends/[id]/journey/system` | 175.0 | 174.9 | -0.1 | 180 |
-| `/friends/[id]/journey/[planet]` | 175.1 | 175.0 | -0.1 | 180 |
-| `/journey/system` | 175.0 | 174.9 | -0.1 | 180 |
-| `/journey/[planet]` | 175.1 | 175.0 | -0.1 | 180 |
-| `/journey/system/lab` | 182.0 | 181.9 | -0.1 | 185 |
-| `/friends/[id]/journey/system/lab` | 182.0 | 181.9 | -0.1 | 185 |
-| `/journey/sky` | 166.6 | 166.5 | -0.1 | 175 |
-| `/studio` | 200.3 | 200.1 | -0.2 | 205 |
-| `/gamification` | 165.8 | 165.6 | -0.2 | 170 |
-| `/(legal)/parents` | 159.9 | 159.8 | -0.1 | 165 |
-| `/support` | 165.5 | 165.3 | -0.2 | 170 |
+| `✓  /` | 187.0 | 186.8 | -0.2 | 190 |
+| `✗  /play/[id]` | 210.1 | 210.1 | +0.0 | 210 |
+| `✓  /play` | 172.8 | 172.7 | -0.1 | 180 |
+| `✓  /search` | 184.5 | 184.3 | -0.2 | 190 |
+| `✓  /events` | 174.2 | 174.1 | -0.1 | 180 |
+| `✓  /events/sky/[id]` | 172.3 | 172.2 | -0.1 | 180 |
+| `✓  /events/christmas-season` | 169.6 | 169.4 | -0.2 | 175 |
+| `✓  /daily` | 166.6 | 166.5 | -0.1 | 175 |
+| `✓  /chip` | 173.1 | 173.0 | -0.1 | 175 |
+| `✓  /chip/home` | 170.8 | 170.6 | -0.2 | 175 |
+| `✓  /chip/garage` | 167.4 | 167.3 | -0.1 | 175 |
+| `✓  /chip/family` | 159.9 | 159.7 | -0.2 | 165 |
+| `✓  /leaderboard` | 160.2 | 160.0 | -0.2 | 165 |
+| `✓  /games/v/[list]/[sort]/[page]` | 166.7 | 166.5 | -0.2 | 175 |
+| `✓  /me/time` | 162.5 | 162.4 | -0.1 | 165 |
+| `✓  /friends/[id]` | 218.3 | 218.1 | -0.2 | 220 |
+| `✓  /friends/[id]/planet` | 155.0 | 154.9 | -0.1 | 155 |
+| `✓  /friends/[id]/story` | 163.0 | 162.9 | -0.1 | 170 |
+| `✓  /friends/[id]/story/[chapter]` | 161.4 | 161.2 | -0.2 | 170 |
+| `✓  /friends` | 166.7 | 166.5 | -0.2 | 170 |
+| `✓  /universe` | 164.3 | 164.1 | -0.2 | 170 |
+| `✓  /universe/[groupId]` | 166.4 | 166.2 | -0.2 | 170 |
+| `✓  /friends/[id]/journey/system` | 175.3 | 175.2 | -0.1 | 180 |
+| `✓  /friends/[id]/journey/[planet]` | 175.4 | 175.3 | -0.1 | 180 |
+| `✓  /journey/system` | 175.3 | 175.2 | -0.1 | 180 |
+| `✓  /journey/[planet]` | 175.4 | 175.3 | -0.1 | 180 |
+| `✓  /journey/system/lab` | 182.3 | 182.2 | -0.1 | 185 |
+| `✓  /friends/[id]/journey/system/lab` | 182.3 | 182.2 | -0.1 | 185 |
+| `✓  /journey/sky` | 166.9 | 166.8 | -0.1 | 175 |
+| `✓  /studio` | 203.2 | 203.0 | -0.2 | 205 |
+| `✓  /gamification` | 166.1 | 165.9 | -0.2 | 170 |
+| `✓  /(legal)/parents` | 160.2 | 160.0 | -0.2 | 165 |
+| `✓  /support` | 165.9 | 165.7 | -0.2 | 170 |
