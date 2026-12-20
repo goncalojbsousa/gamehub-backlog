@@ -8,6 +8,7 @@
 import { lookup as dnsLookup, type LookupAddress } from 'node:dns';
 import { request } from 'node:https';
 import { BlockList, isIP, type LookupFunction } from 'node:net';
+import { isGame9kHost } from './fields';
 import { ownScripts, scanGame, type ScanReport } from './scan';
 
 const MAX_REDIRECTS = 3;
@@ -78,9 +79,21 @@ function once(url: URL, max: number, signal: AbortSignal): Promise<Got> {
     });
 }
 
-async function get(input: string, max: number, signal: AbortSignal): Promise<Got | null> {
+/** A redirect led to Game9K itself: the frame would end up on our own origin. */
+export class OwnDomainRedirect extends Error {
+    constructor() {
+        super('redirects to Game9K');
+    }
+}
+
+/**
+ * `own`: hosts that count as Game9K besides the built-in list (the site's own host). Every hop is
+ * checked, not only the address typed: a page elsewhere that answers 302 to game9k.com is refused.
+ */
+async function get(input: string, max: number, signal: AbortSignal, own: readonly string[] = []): Promise<Got | null> {
     let url = fetchableUrl(input);
     for (let hop = 0; url && hop <= MAX_REDIRECTS; hop++) {
+        if (isGame9kHost(url.hostname, own)) throw new OwnDomainRedirect();
         const res = await once(url, max, signal);
         const next = res.status >= 300 && res.status < 400 ? res.headers.location : undefined;
         if (typeof next !== 'string') return res;
@@ -91,11 +104,22 @@ async function get(input: string, max: number, signal: AbortSignal): Promise<Got
 
 const one = (v: string | string[] | undefined): string | null => (Array.isArray(v) ? v.join(', ') : v ?? null);
 
-/** The report for a game's address. A page that cannot be read gives `open: 'fail'`, never an error. */
-export async function checkGame(playUrl: string, title = ''): Promise<ScanReport> {
+const NOTHING = { status: 0, isHtml: false, xFrameOptions: null, csp: null, html: '', scripts: [] };
+
+/**
+ * The report for a game's address. A page that cannot be read gives `open: 'fail'`, never an error.
+ * A page that redirects to Game9K itself also gives `ownDomain: true`: the submission refuses it.
+ */
+export async function checkGame(playUrl: string, title = '', own: readonly string[] = []): Promise<ScanReport> {
     const signal = AbortSignal.timeout(TIMEOUT_MS);
-    const page = await get(playUrl, MAX_PAGE, signal).catch(() => null);
-    if (!page) return scanGame({ status: 0, isHtml: false, xFrameOptions: null, csp: null, html: '', scripts: [] });
+    let page: Got | null;
+    try {
+        page = await get(playUrl, MAX_PAGE, signal, own);
+    } catch (e) {
+        if (e instanceof OwnDomainRedirect) return { ...scanGame(NOTHING), ownDomain: true };
+        page = null;
+    }
+    if (!page) return scanGame(NOTHING);
     const scripts = await Promise.all(ownScripts(page.body, page.url).map((s) => get(s, MAX_SCRIPT, signal).then((r) => (r?.status === 200 ? r.body : ''), () => '')));
     return scanGame({
         status: page.status,

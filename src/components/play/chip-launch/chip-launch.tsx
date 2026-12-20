@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { CHIP_LAUNCH_KEY, PICKS_SHOWN, type LaunchPick, type LaunchPicks } from './shared';

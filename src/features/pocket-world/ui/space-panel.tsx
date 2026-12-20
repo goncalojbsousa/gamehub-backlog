@@ -9,7 +9,7 @@
 
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useMemo } from 'react';
 import { distance } from '@/src/lib/journey/ephemeris';
 import { STAGES } from '@/src/lib/journey/stages';

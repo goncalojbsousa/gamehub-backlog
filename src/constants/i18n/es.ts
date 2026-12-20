@@ -6068,6 +6068,44 @@ const es: Catalogue = {
         "Este juego funciona en el sitio de otra editorial, con sus propias herramientas de seguimiento. Prueba un juego de Game9K:",
     "play.kidBlocked.more":
         "Más juegos de Game9K",
+    "seo.playGame.description":
+        "Juega gratis a {title} en Game9K: un juego de {genre} para jugar al instante en el móvil y el ordenador, sin instalar nada.",
+    "seo.boxPuzzle.title":
+        "Diseña un nivel de empujar cajas",
+    "seo.boxPuzzle.description":
+        "Diseña tu propio nivel de empujar cajas en el navegador, resuélvelo y envía el enlace para retar a tus amigos a hacerlo en menos movimientos. Gratis, sin instalar nada.",
+    "seo.memoryCards.title":
+        "Mis cartas de memoria",
+    "seo.memoryCards.description":
+        "Elige las imágenes que te gusten, crea tu propio juego de cartas de memoria y envía el enlace para jugar con tus amigos. Gratis, sin instalar nada.",
+    "seo.orbitLab.title":
+        "Laboratorio de órbitas",
+    "seo.orbitLab.description":
+        "El Sol, la Tierra y la Luna donde están hoy de verdad; Alfa Centauri, el sistema estelar más cercano; una órbita en forma de ocho. Arrastra, cambia las masas y pulsa ejecutar.",
+    "seo.studioRules.title":
+        "Reglas G9K para juegos de estudios",
+    "seo.studioRules.description":
+        "Las reglas numeradas G9K-1 … G9K-14 que debe cumplir todo juego que un estudio envía a Game9K, y los umbrales de la prueba suave.",
+    "seo.studioTerms.title":
+        "Condiciones para estudios",
+    "seo.studioTerms.description":
+        "Condiciones para los estudios que envían juegos a Game9K: derechos, responsabilidades y cómo revisa Game9K.",
+    "seo.testGame.title":
+        "Prueba un juego antes de enviarlo",
+    "seo.testGame.description":
+        "Pega el enlace de un juego HTML5 para verlo en un marco de móvil y revisarlo antes de enviarlo a Game9K.",
+    "seo.christmasSeason.title":
+        "Noche de Navidad (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "Tres etapas del 23 de diciembre al 10 de enero: juega con amigos y familia para iluminar tu planeta, demuestra cariño con hechos y mira el cielo de verdad. Todos son bienvenidos. Gratis: solo insignias y adornos, y quien completa las etapas los consigue.",
+    "seo.event.christmas2026.title":
+        "Temporada de Navidad 2026",
+    "seo.event.christmas2026.description":
+        "14 días, un juego seleccionado cada día, del 18 al 31 de diciembre de 2026. Juega con tus amigos y gana la insignia de la Temporada de Navidad 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "Año Nuevo Lunar 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 días de fiesta del Año Nuevo Lunar, del 30 de enero al 12 de febrero de 2027: un juego cada día. Juega con tus amigos y gana la insignia del Año Nuevo Lunar 2027.",
     "studio.err.withdrawLocked":
         "Este juego ya se retiró o fue rechazado, así que no se puede retirar. Recarga la página.",
     "studio.err.claimLocked":
@@ -6116,6 +6154,154 @@ const es: Catalogue = {
         "Cerrar",
     "chipShip.game.list":
         "Juegos en la pantalla",
+    "age.backToPage":
+        "Volver a la página anterior",
+    "studio.notice.title":
+        "Bandeja de entrada",
+    "studio.notice.lead":
+        "Resultados de revisión, mensajes nuevos y cambios de estado de los juegos de tu estudio.",
+    "studio.notice.unread":
+        "{n} sin leer",
+    "studio.notice.bell":
+        "Bandeja de entrada, {n} sin leer",
+    "studio.notice.empty":
+        "Aún no hay nada. Cuando el equipo de revisión responda, aparecerá aquí.",
+    "studio.notice.markAll":
+        "Marcar todo como leído",
+    "studio.notice.error":
+        "No se pudo cargar la bandeja de entrada.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Empezó la revisión de {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} necesita cambios",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} no fue aceptado",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} fue aprobado",
+    "studio.notice.MESSAGE":
+        "Mensaje nuevo sobre {title} en Comentarios",
+    "studio.notice.EXPERT.CHANGES":
+        "El formulario de expertos de {title} necesita cambios",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} fue confirmado por los expertos",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Tu nota para jugadores de {title} ya está en la página del juego",
+    "studio.notice.DEVLOG.REJECTED":
+        "Tu nota para jugadores de {title} no se publicó",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Tu nota para jugadores de {title} se ocultó",
+    "studio.notice.settingsTitle":
+        "Cómo te avisamos",
+    "studio.notice.pushLabel":
+        "Notificaciones en este dispositivo",
+    "studio.notice.pushHelp":
+        "Solo dice «hay una novedad», nunca el contenido. Puedes desactivarlo cuando quieras.",
+    "studio.notice.pushDenied":
+        "El navegador bloquea las notificaciones. Permítelas en sus ajustes.",
+    "studio.notice.pushError":
+        "No se pudieron activar las notificaciones. Inténtalo más tarde.",
+    "studio.notice.pushNone":
+        "Este dispositivo o navegador no admite notificaciones.",
+    "studio.notice.emailLabel":
+        "Correo a {email}",
+    "studio.notice.emailConsent":
+        "Acepto que Game9K envíe un correo a esa dirección cuando el estudio tenga novedades: como máximo uno por hora, solo para avisar, nunca con el contenido. Puedo desactivarlo cuando quiera.",
+    "studio.notice.emailOn":
+        "Activar correo",
+    "studio.notice.emailOff":
+        "Desactivar correo",
+    "studio.notice.emailIsOn":
+        "El correo está activado.",
+    "studio.notice.emailIsOff":
+        "El correo está desactivado.",
+    "studio.notice.emailOwnerOnly":
+        "El propietario del estudio activa o desactiva el correo.",
+    "studio.notice.emailNotReady":
+        "Game9K aún no envía correos. Tu elección se guarda y se aplicará cuando funcionen.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Tu estudio tiene una novedad.",
+    "studio.notice.mailSubject":
+        "{studio}: novedades en Game9K",
+    "studio.notice.mailBody":
+        "El estudio {studio} tiene novedades en Game9K: un resultado de revisión, un mensaje o un estado de juego.\n\nInicia sesión para verlo: {url}\n\nRecibes este correo porque el propietario del estudio lo activó. Desactívalo en la Bandeja de entrada de {url}.",
+    "studio.eta.date":
+        "Resultado previsto: {date}",
+    "studio.eta.note":
+        "Estimación según la cola actual ({n} juegos antes), puede llegar antes o después. Plazo comprometido: {deadline}.",
+    "studio.eta.late":
+        "La cola es más larga de lo habitual, así que el resultado puede llegar después del plazo.",
+    "devlog.play.title":
+        "Noticias del estudio",
+    "devlog.edit.title":
+        "Notas para jugadores",
+    "devlog.edit.lead":
+        "Cuenta en pocas palabras qué hay de nuevo: niveles, arreglos, eventos. Texto plano, sin enlaces ni anuncios. Game9K lo lee antes de publicarlo, como la descripción del juego.",
+    "devlog.edit.placeholder":
+        "Ejemplo: 10 niveles nuevos y el salto ya funciona en el móvil.",
+    "devlog.edit.send":
+        "Enviar a revisión",
+    "devlog.edit.count":
+        "{n}/{max} caracteres",
+    "devlog.edit.left":
+        "Puedes enviar {n} notas más en estos 30 días.",
+    "devlog.edit.pending":
+        "Hay una nota esperando revisión. Envía otra cuando tenga respuesta.",
+    "devlog.edit.limit":
+        "Ya enviaste {max} notas en estos 30 días.",
+    "devlog.edit.offShelf":
+        "El juego no está en el catálogo, así que ahora no se pueden publicar notas.",
+    "devlog.edit.sent":
+        "Enviada. Aparecerá en la página del juego cuando Game9K la apruebe.",
+    "devlog.edit.remove":
+        "Quitar",
+    "devlog.edit.removeSure":
+        "Toca otra vez para quitar",
+    "devlog.edit.reason":
+        "Motivo",
+    "devlog.edit.empty":
+        "Aún no hay notas.",
+    "devlog.status.PENDING":
+        "En revisión",
+    "devlog.status.PUBLISHED":
+        "Publicada",
+    "devlog.status.REJECTED":
+        "No publicada",
+    "devlog.status.HIDDEN":
+        "Oculta",
+    "devlog.problem.length":
+        "Escribe de {min} a {max} caracteres.",
+    "devlog.problem.lines":
+        "Como máximo {lines} líneas.",
+    "devlog.problem.link":
+        "Quita los enlaces y direcciones web.",
+    "devlog.problem.contact":
+        "Quita correos, teléfonos y cuentas de redes sociales.",
+    "devlog.problem.ads":
+        "Quita ofertas, descuentos y «síguenos».",
+    "devlog.problem.banned":
+        "Nada de apuestas, juegos de azar, cripto ni NFT.",
+    "devlog.admin.title":
+        "Notas para jugadores (devlog)",
+    "devlog.admin.queue":
+        "Por revisar",
+    "devlog.admin.live":
+        "Publicadas",
+    "devlog.admin.publish":
+        "Publicar",
+    "devlog.admin.reject":
+        "No publicar",
+    "devlog.admin.hide":
+        "Ocultar",
+    "devlog.admin.note":
+        "Motivo (lo lee el estudio)",
+    "devlog.admin.empty":
+        "No hay notas.",
+    "devlog.admin.flagged":
+        "La revisión automática encontró",
+    "devlog.admin.failed":
+        "No se pudo: quizá otra persona ya lo hizo. La lista se recargó.",
 };
 
 export default es;

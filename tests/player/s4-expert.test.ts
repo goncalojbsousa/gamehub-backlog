@@ -132,9 +132,9 @@ test('public label: the field only, never a name or an email', () => {
 });
 
 test('X5: the badge sits outside the player and only under the page; every expert key is translated', () => {
-    const page = readFileSync(path.join(ROOT, 'src/app/play/[id]/page.tsx'), 'utf8');
+    const page = readFileSync(path.join(ROOT, 'src/app/[lang]/play/[id]/page.tsx'), 'utf8');
     assert.equal((page.match(/ExpertBadge/g) ?? []).length, 2, 'one import and one tag');
-    const frame = readFileSync(path.join(ROOT, 'src/app/play/[id]/play-game-frame.tsx'), 'utf8');
+    const frame = readFileSync(path.join(ROOT, 'src/app/[lang]/play/[id]/play-game-frame.tsx'), 'utf8');
     assert.ok(!/expert/i.test(frame), 'nothing about experts inside the player');
     const keys = Object.keys(vi).filter((k) => k.startsWith('xp.'));
     assert.ok(keys.length > 200);

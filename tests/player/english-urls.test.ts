@@ -17,28 +17,29 @@ import { PLANET_THEMES, planetImage } from '../../src/lib/planet/themes';
 
 /** English words the addresses use today. Add a word here when a new route or file needs it. */
 const APPROVED = new Set(
-    `allowed coop csp about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check
+    `allowed coop csp dossier via about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check
     choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
     love lunar me members memory messages mine name new nightly oauth openapi orbit parents pins planet planets plans
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen session settings share shelves ship sign sitemap
-    sitemaps skills sky soft sponsors stages steam story streaks studio submissions submit success support sync system
+    sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
     talk terms test time universe update user verifications visit week withdraw world xml year
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
     fire five globe goat halloween horse icon image jupiter login mars match math maze meadow mental mercury merge
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
-    mandarin square capturing gomoku chess ladder opponents chain fold kit
+    mandarin square capturing gomoku chess ladder opponents chain fold kit board scene
     home cheer point sleep think wave garden
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
     sunshade trophy blossom back build
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
-    complete current role unlink`.split(/\s+/).filter(Boolean),
+    complete current role unlink
+    devlogs notify notices`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -57,6 +58,7 @@ const EXCEPTIONS: Record<string, string> = {
     fx: 'Effects helper public/g/fx.js.',
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
+    '2d': 'Two-dimensional (chess-board-2d.js, the flat chess board).',
 };
 
 /**
@@ -166,7 +168,7 @@ test('renamed addresses: the old one is gone and redirects permanently to the ne
     ];
     for (const [from, to] of moved) assert.equal(find(from)?.destination, to, from);
     for (const r of redirects) if (r.source.startsWith('/api/') || r.source.startsWith('/events/')) assert.equal(r.permanent, true, r.source);
-    for (const gone of ['src/app/events/mua-giang-sinh', 'src/app/api/story/tet', 'src/app/api/three-body', 'src/components/three-body']) {
+    for (const gone of ['src/app/[lang]/events/mua-giang-sinh', 'src/app/api/story/tet', 'src/app/api/three-body', 'src/components/three-body']) {
         assert.equal(existsSync(gone), false, `${gone} should have moved`);
     }
     for (const [, to] of [...(MOVED as [string, string][]), ...(MOVED_TREES as [string, string][])]) {

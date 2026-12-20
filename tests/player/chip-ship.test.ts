@@ -1,5 +1,5 @@
 /**
- * 9KShip ở góc (chủ dự án 20/12/2026, docs/nghiep-vu/55-9kship-goc-trai.md).
+ * 9KShip ở góc (chủ dự án 20/12/2026, docs/nghiep-vu/58-9kship-goc-trai.md).
  *
  *  - the aim: pulling back aims forward, the lit tile is the one on the line,
  *    a tap is not a launch, the keys walk the tiles in order;
@@ -68,16 +68,16 @@ test('a star that crosses no tile leaves the screen and falls; it never ends pas
 // ── Where ──────────────────────────────────────────────────────────────────
 
 test('on the home page and /play, never on a game page; the old card left /play', () => {
-    assert.match(read('src/app/home.tsx'), /<ChipShipCorner \/>/);
-    assert.match(read('src/app/play/play-arcade.tsx'), /<ChipShipCorner \/>/);
-    assert.doesNotMatch(read('src/app/play/play-arcade.tsx'), /<ChipLaunch\b/);
-    for (const f of readdirSync(path.join(root, 'src/app/play/[id]'))) {
-        if (/\.tsx?$/.test(f)) assert.doesNotMatch(read(`src/app/play/[id]/${f}`), /chip-ship/, f);
+    assert.match(read('src/app/[lang]/home.tsx'), /<ChipShipCorner \/>/);
+    assert.match(read('src/app/[lang]/play/play-arcade.tsx'), /<ChipShipCorner \/>/);
+    assert.doesNotMatch(read('src/app/[lang]/play/play-arcade.tsx'), /<ChipLaunch\b/);
+    for (const f of readdirSync(path.join(root, 'src/app/[lang]/play/[id]'))) {
+        if (/\.tsx?$/.test(f)) assert.doesNotMatch(read(`src/app/[lang]/play/[id]/${f}`), /chip-ship/, f);
     }
     // The "Chip bay tìm Game9K" entries stay: the navbar button, the dialog, Nhà của Chip.
     assert.match(read('src/components/navbar/search/nav-chip-fly.tsx'), /fly-button/);
     assert.match(read('src/components/play/chip-launch/fly-dialog.tsx'), /<ChipLaunch/);
-    assert.match(read('src/app/chip/home/chip-home.tsx'), /<ChipLaunch/);
+    assert.match(read('src/app/[lang]/chip/home/chip-home.tsx'), /<ChipLaunch/);
 });
 
 test('bottom-left, clear of the safe areas; steps aside for the bars and notes in that corner', () => {

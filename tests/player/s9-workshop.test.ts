@@ -156,7 +156,7 @@ test('bad shapes, too many taps and big bodies are refused; names are cleaned', 
 });
 
 test('the workshop page never pulls three.js into its first load: 2D first, 3D on tap', () => {
-    const client = readFileSync('src/app/friends/[id]/planet/planet-workshop.tsx', 'utf8');
+    const client = readFileSync('src/app/[lang]/friends/[id]/planet/planet-workshop.tsx', 'utf8');
     // Type-only imports are erased; a value import would put three.js in the page's first load.
     assert.ok(!/^import (?!type )[^\n]*['"]three['"]/m.test(client));
     assert.ok(!/^import (?!type )[^\n]*pocket-world\/three/m.test(client));
@@ -268,7 +268,7 @@ test('every seasonal decoration of J4 is drawn on the 3D Earth and on the 2D glo
     const { DECOR_ITEMS, seasonalDecorOn } = await import('../../src/lib/friends/seasonal-decor');
     const scene = readFileSync('src/features/pocket-world/three/PocketWorldScene.ts', 'utf8');
     for (const item of DECOR_ITEMS) assert.ok(scene.includes(`case '${item.id}':`), item.id);
-    const page = readFileSync('src/app/friends/[id]/planet/planet-workshop.tsx', 'utf8');
+    const page = readFileSync('src/app/[lang]/friends/[id]/planet/planet-workshop.tsx', 'utf8');
     assert.match(page, /setSeasonalDecor\(/);
     assert.match(page, /decor=\{decorIcons\}/);
     assert.equal(seasonalDecorOn('2026-12-17')?.festival, 'noel');

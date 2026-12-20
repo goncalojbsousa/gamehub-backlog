@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { planHash, type GamePlan } from '@/src/lib/gamePlanIntent';
 import {

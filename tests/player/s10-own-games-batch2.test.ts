@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPath, idFromSlug } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
-import { EXAMPLE_PATH, sdkBlocks } from '../../src/app/playground/test-game/example';
+import { EXAMPLE_PATH, sdkBlocks } from '../../src/app/[lang]/playground/test-game/example';
 
 // S10: chín game nhà làm đợt 2, và game ví dụ SDK (không lên kệ). docs/nghiep-vu/21-game-tu-lam-dot-2.md
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -163,13 +163,13 @@ test('the SDK example is one short file with exactly three SDK spots', () => {
 });
 
 test('the playground shows the example from the game file itself', () => {
-    const page = read('src/app/playground/test-game/page.tsx');
+    const page = read('src/app/[lang]/playground/test-game/page.tsx');
     assert.match(page, /readFileSync\(join\(process\.cwd\(\), 'public', EXAMPLE_PATH\)/);
-    const view = read('src/app/playground/test-game/sdk-example.tsx');
+    const view = read('src/app/[lang]/playground/test-game/sdk-example.tsx');
     assert.match(view, /overflow-auto/);
     assert.match(view, /download = EXAMPLE_FILE/);
     assert.match(view, /clipboard/);
-    const copy = read('src/app/playground/copy.ts');
+    const copy = read('src/app/[lang]/playground/copy.ts');
     assert.equal((copy.match(/mistakesTitle:/g) ?? []).length, 2, 'vi and en');
 });
 
@@ -180,16 +180,16 @@ test('studio tester fixes from the indie studio test run', () => {
     assert.match(scan, /\(embedded \|\| sameSite\)/);
     assert.match(scan, /SCAN_IDS\.map\(\(id\) =>/, 'every check is listed, not only the count');
     assert.doesNotMatch(scan, /game9khub\.vercel\.app/);
-    const view = read('src/app/playground/test-game/inspector-view.tsx');
+    const view = read('src/app/[lang]/playground/test-game/inspector-view.tsx');
     assert.match(view, /embedded=\{events\.length > 0 \|\| raw\.length > 0\}/);
     assert.match(view, /<Manifesto variant="studio" \/>/);
     assert.match(view, /lg:pb-24/);
-    const kit = read('src/app/playground/test-game/sdk-kit.tsx');
+    const kit = read('src/app/[lang]/playground/test-game/sdk-kit.tsx');
     assert.match(kit, /G9KRoundStart: function \(\) \{ if \(window\.G9K\) G9K\.roundStart\(\); \}/);
     assert.match(kit, /Godot 3[\s\S]*JavaScript\.eval\("if \(window\.G9K\)/);
     assert.match(kit, /Thread Support OFF/);
     assert.doesNotMatch(kit, /vercel\.app/);
-    const copy = read('src/app/playground/copy.ts');
+    const copy = read('src/app/[lang]/playground/copy.ts');
     assert.equal((copy.match(/G9K\.score\(/g) ?? []).length, 2, 'automatic mode explains G9K.score in vi and en');
     assert.doesNotMatch(copy, /vercel\.app/);
 });

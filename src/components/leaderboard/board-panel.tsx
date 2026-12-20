@@ -11,7 +11,7 @@
  * when the player moved up a zone; nothing is ever said when someone passes.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

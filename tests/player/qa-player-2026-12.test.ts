@@ -15,7 +15,7 @@ test('start-here links only offer own games still on the shelves', () => {
 });
 
 test('pages no longer hard-code a retired own game', () => {
-    for (const file of ['src/app/me/time/my-time-view.tsx', 'src/app/me/skills/my-skills-view.tsx', 'src/app/me/challenges/challenge-preview.tsx']) {
+    for (const file of ['src/app/[lang]/me/time/my-time-view.tsx', 'src/app/[lang]/me/skills/my-skills-view.tsx', 'src/app/[lang]/me/challenges/challenge-preview.tsx']) {
         const src = readFileSync(file, 'utf8');
         for (const id of RETIRED_OWN_GAMES) assert.ok(!src.includes(`'${id}'`), `${file} names ${id}`);
     }
@@ -36,7 +36,7 @@ test('a lost round (score 0) is no record and no challenge', () => {
 });
 
 test('the play page uses the zero rule for "Thách bạn"', () => {
-    const src = readFileSync('src/app/play/[id]/play-game-frame.tsx', 'utf8');
+    const src = readFileSync('src/app/[lang]/play/[id]/play-game-frame.tsx', 'utf8');
     assert.match(src, /canChallenge=\{canChallengeWith\(session\.result, lowerIsBetter\)\}/);
 });
 
@@ -51,7 +51,7 @@ test('the short-time chip does not promise 5 minutes, and still reads back', () 
 });
 
 test('the search line does not say "nothing matches" above the finder picks', () => {
-    const src = readFileSync('src/app/search/search.tsx', 'utf8');
+    const src = readFileSync('src/app/[lang]/search/search.tsx', 'utf8');
     assert.match(src, /finder && finder\.picks\.length > 0\s*\? t\('search\.finderLine'\)/);
 });
 
@@ -70,8 +70,8 @@ test('/play/random is not answered 404 by the soft-404 check', async () => {
     assert.equal(playParamKnown('no-such-game-xyz', new Set()), false);
     // Every static route beside /play/[id] is listed, so none of them is ever a 404.
     const { readdirSync, existsSync } = await import('node:fs');
-    for (const dir of readdirSync('src/app/play', { withFileTypes: true })) {
-        if (dir.isDirectory() && !dir.name.startsWith('[') && (existsSync(`src/app/play/${dir.name}/route.ts`) || existsSync(`src/app/play/${dir.name}/page.tsx`))) {
+    for (const dir of readdirSync('src/app/[lang]/play', { withFileTypes: true })) {
+        if (dir.isDirectory() && !dir.name.startsWith('[') && (existsSync(`src/app/[lang]/play/${dir.name}/route.ts`) || existsSync(`src/app/[lang]/play/${dir.name}/page.tsx`))) {
             assert.ok(PLAY_STATIC_ROUTES.has(dir.name), dir.name);
         }
     }

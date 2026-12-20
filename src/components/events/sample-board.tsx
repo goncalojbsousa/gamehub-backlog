@@ -7,7 +7,7 @@
  * made up ("Người chơi A"…): no real player's name or score reaches a guest.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { EventData } from './use-event';
 import { playPath } from '@/src/data/own-games';

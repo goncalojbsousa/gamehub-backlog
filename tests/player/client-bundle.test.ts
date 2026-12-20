@@ -24,7 +24,20 @@ function files(dir: string): string[] {
     });
 }
 
+/**
+ * The browser build swaps the server's whole-catalogue module for a stub
+ * (next.config.mjs, NormalModuleReplacementPlugin; doc 52), so follow the stub.
+ */
+const BROWSER_SWAPS: Record<string, string> = {
+    [path.join(ROOT, 'src/lib/i18n/ssr-catalogue.ts')]: path.join(ROOT, 'src/lib/i18n/ssr-catalogue-browser.ts'),
+};
+
 function resolve(from: string, spec: string): string | null {
+    const found = resolveFile(from, spec);
+    return found ? (BROWSER_SWAPS[found] ?? found) : null;
+}
+
+function resolveFile(from: string, spec: string): string | null {
     let base: string;
     if (spec.startsWith('@/')) base = path.join(ROOT, spec.slice(2));
     else if (spec.startsWith('.')) base = path.resolve(path.dirname(from), spec);
@@ -67,4 +80,10 @@ test('no client component reaches the full game catalogue or a whole string cata
         }
     }
     assert.deepEqual(problems, [], `client code imports the catalogue:\n${problems.join('\n')}`);
+});
+
+test('the browser build really swaps the server catalogue for its stub', () => {
+    const config = readFileSync(path.join(ROOT, 'next.config.mjs'), 'utf8');
+    assert.match(config, /if \(!isServer\)[\s\S]*NormalModuleReplacementPlugin\(\/\[\\\\\/\]i18n\[\\\\\/\]ssr-catalogue[\s\S]*ssr-catalogue-browser\.ts/);
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/lib/i18n/ssr-catalogue-browser.ts'), 'utf8'), /^import (?!type)/m);
 });

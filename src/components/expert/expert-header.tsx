@@ -1,7 +1,7 @@
 'use client';
 
 /** S4 · Title of the expert area, translated in the browser. */
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 
 export function ExpertHeader({ admin = false }: { admin?: boolean }) {

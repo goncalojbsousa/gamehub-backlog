@@ -15,9 +15,9 @@ import { FeedbackPanel } from './feedback-panel';
 import { MomentReportsPanel } from './moment-reports-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
-import { useFeedbackCopy } from '@/src/app/feedback/copy';
+import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
 import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart } from 'react-icons/fi';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 
 /**
  * TabType - Available admin dashboard tabs

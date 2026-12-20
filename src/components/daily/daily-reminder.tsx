@@ -7,8 +7,8 @@
  * or the switch in /daily and /user/settings (D4).
  */
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

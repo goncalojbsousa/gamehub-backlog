@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, categoryLabel } from '@/src/data/playcombo';

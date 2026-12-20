@@ -6068,6 +6068,44 @@ const zh: Catalogue = {
         "这款游戏运行在其他发行商的网站上，并带有他们的统计工具。来试试 Game9K 的游戏吧：",
     "play.kidBlocked.more":
         "更多 Game9K 游戏",
+    "seo.playGame.description":
+        "在 Game9K 免费玩 {title}：一款{genre}游戏，手机和电脑上即点即玩，无需安装。",
+    "seo.boxPuzzle.title":
+        "绘制推箱子关卡",
+    "seo.boxPuzzle.description":
+        "在浏览器里亲手绘制推箱子关卡，自己试解，再把链接发给朋友，挑战谁用的步数更少。免费，无需安装。",
+    "seo.memoryCards.title":
+        "我的翻牌记忆游戏",
+    "seo.memoryCards.description":
+        "挑选你喜欢的图案，做一套属于自己的翻牌记忆游戏，再把链接发给朋友一起玩。免费，无需安装。",
+    "seo.orbitLab.title":
+        "轨道实验室",
+    "seo.orbitLab.description":
+        "今天太阳、地球、月亮的真实位置；最近的恒星系统半人马座阿尔法星；8 字形轨道。拖动、改变质量、点击运行。",
+    "seo.studioRules.title":
+        "工作室游戏的 G9K 规则",
+    "seo.studioRules.description":
+        "工作室提交到 Game9K 的每款游戏都必须满足的编号规则 G9K-1 … G9K-14，以及软测试的门槛。",
+    "seo.studioTerms.title":
+        "工作室条款",
+    "seo.studioTerms.description":
+        "向 Game9K 提交游戏的工作室条款：权利、责任以及 Game9K 的审核方式。",
+    "seo.testGame.title":
+        "提交前试玩游戏",
+    "seo.testGame.description":
+        "粘贴 HTML5 游戏链接，在手机框中查看并在提交到 Game9K 前检查。",
+    "seo.christmasSeason.title":
+        "圣诞之夜（12/23 – 1/10）",
+    "seo.christmasSeason.description":
+        "12 月 23 日至 1 月 10 日的三个阶段：和朋友、家人一起玩游戏点亮星球，用行动表达关爱，抬头看看真实的天空。欢迎所有人。免费，只有徽章和装饰，完成的人都能获得。",
+    "seo.event.christmas2026.title":
+        "2026 圣诞季",
+    "seo.event.christmas2026.description":
+        "14 天，每天一款精选游戏，2026 年 12 月 18 日至 31 日。和朋友一起玩，获得 2026 圣诞季徽章。",
+    "seo.event.lunarNewYear2027.title":
+        "2027 丁未春节",
+    "seo.event.lunarNewYear2027.description":
+        "14 天欢度春节，2027 年 1 月 30 日至 2 月 12 日：每天一款游戏。和朋友一起玩，获得 2027 春节徽章。",
     "studio.err.withdrawLocked":
         "这款游戏已撤回或已被拒绝，无法再撤回。请刷新页面。",
     "studio.err.claimLocked":
@@ -6116,6 +6154,154 @@ const zh: Catalogue = {
         "关闭",
     "chipShip.game.list":
         "屏幕上的游戏",
+    "age.backToPage":
+        "返回上一页",
+    "studio.notice.title":
+        "收件箱",
+    "studio.notice.lead":
+        "您工作室游戏的审核结果、新消息和状态变化。",
+    "studio.notice.unread":
+        "{n} 条未读",
+    "studio.notice.bell":
+        "收件箱，{n} 条未读",
+    "studio.notice.empty":
+        "暂无消息。审核团队回复后会显示在这里。",
+    "studio.notice.markAll":
+        "全部标为已读",
+    "studio.notice.error":
+        "收件箱加载失败。",
+    "studio.notice.SUBMISSION.IN_QA":
+        "已开始审核 {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} 需要修改",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} 未被接受",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} 已通过",
+    "studio.notice.MESSAGE":
+        "“反馈”中有关于 {title} 的新消息",
+    "studio.notice.EXPERT.CHANGES":
+        "{title} 的专家确认单需要修改",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} 已获专家确认",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "{title} 的玩家公告已发布到游戏页",
+    "studio.notice.DEVLOG.REJECTED":
+        "{title} 的玩家公告未发布",
+    "studio.notice.DEVLOG.HIDDEN":
+        "{title} 的玩家公告已隐藏",
+    "studio.notice.settingsTitle":
+        "通知方式",
+    "studio.notice.pushLabel":
+        "在此设备上通知",
+    "studio.notice.pushHelp":
+        "只提示“有更新”，不含内容。可随时关闭。",
+    "studio.notice.pushDenied":
+        "浏览器已阻止通知。请在浏览器设置中允许。",
+    "studio.notice.pushError":
+        "未能开启通知，请稍后再试。",
+    "studio.notice.pushNone":
+        "此设备或浏览器不支持通知。",
+    "studio.notice.emailLabel":
+        "发送邮件至 {email}",
+    "studio.notice.emailConsent":
+        "我同意工作室有更新时 Game9K 向上述地址发送邮件：每小时最多 1 封，只提示有更新，不含内容。可随时关闭。",
+    "studio.notice.emailOn":
+        "开启邮件",
+    "studio.notice.emailOff":
+        "关闭邮件",
+    "studio.notice.emailIsOn":
+        "邮件已开启。",
+    "studio.notice.emailIsOff":
+        "邮件已关闭。",
+    "studio.notice.emailOwnerOnly":
+        "由工作室所有者开启或关闭邮件。",
+    "studio.notice.emailNotReady":
+        "Game9K 尚未开通邮件发送。您的选择已保存，邮件可用后生效。",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "您的工作室有新动态。",
+    "studio.notice.mailSubject":
+        "{studio}：Game9K 上有更新",
+    "studio.notice.mailBody":
+        "工作室 {studio} 在 Game9K 上有新动态：审核结果、消息或游戏状态。\n\n登录查看：{url}\n\n您收到此邮件是因为工作室所有者开启了邮件。可在 {url} 的收件箱中关闭。",
+    "studio.eta.date":
+        "预计出结果：{date}",
+    "studio.eta.note":
+        "根据当前队列估算（前面有 {n} 款游戏），可能提前或推迟。承诺期限：{deadline}。",
+    "studio.eta.late":
+        "当前队列比平时长，结果可能晚于承诺期限。",
+    "devlog.play.title":
+        "工作室动态",
+    "devlog.edit.title":
+        "给玩家的公告",
+    "devlog.edit.lead":
+        "简短说明游戏的新内容：新关卡、修复、活动。纯文本，不含链接和广告。Game9K 会像审核游戏介绍一样先阅读再发布。",
+    "devlog.edit.placeholder":
+        "例如：新增 10 个关卡，修复手机上跳跃的问题。",
+    "devlog.edit.send":
+        "提交审核",
+    "devlog.edit.count":
+        "{n}/{max} 个字符",
+    "devlog.edit.left":
+        "30 天内还可提交 {n} 条。",
+    "devlog.edit.pending":
+        "有一条公告正在等待审核。出结果后再提交新的。",
+    "devlog.edit.limit":
+        "30 天内已提交 {max} 条。",
+    "devlog.edit.offShelf":
+        "游戏目前未上架，暂时无法发布公告。",
+    "devlog.edit.sent":
+        "已提交。Game9K 审核通过后会显示在游戏页。",
+    "devlog.edit.remove":
+        "移除",
+    "devlog.edit.removeSure":
+        "再点一次以移除",
+    "devlog.edit.reason":
+        "原因",
+    "devlog.edit.empty":
+        "暂无公告。",
+    "devlog.status.PENDING":
+        "待审核",
+    "devlog.status.PUBLISHED":
+        "已发布",
+    "devlog.status.REJECTED":
+        "未发布",
+    "devlog.status.HIDDEN":
+        "已隐藏",
+    "devlog.problem.length":
+        "请写 {min} 至 {max} 个字符。",
+    "devlog.problem.lines":
+        "最多 {lines} 行。",
+    "devlog.problem.link":
+        "请删除链接和网址。",
+    "devlog.problem.contact":
+        "请删除邮箱、电话和社交账号。",
+    "devlog.problem.ads":
+        "请删除购买、折扣或“关注我们”等内容。",
+    "devlog.problem.banned":
+        "不得提及赌博、博彩、加密货币或 NFT。",
+    "devlog.admin.title":
+        "玩家公告（开发日志）",
+    "devlog.admin.queue":
+        "待审核",
+    "devlog.admin.live":
+        "已发布",
+    "devlog.admin.publish":
+        "发布",
+    "devlog.admin.reject":
+        "不发布",
+    "devlog.admin.hide":
+        "隐藏",
+    "devlog.admin.note":
+        "原因（工作室可见）",
+    "devlog.admin.empty":
+        "没有公告。",
+    "devlog.admin.flagged":
+        "自动检查发现",
+    "devlog.admin.failed":
+        "操作失败：可能已有他人处理。列表已刷新。",
 };
 
 export default zh;

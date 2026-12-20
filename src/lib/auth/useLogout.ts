@@ -2,11 +2,14 @@
 
 import { useUser } from "@/src/context/userContext";
 import { handleSignOut } from "./signOutServerAction";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/lib/i18n/locale-router";
+import { useLanguage } from "@/src/context/languageContext";
+import { localePath } from "@/src/lib/i18n/locale-path";
 
 export const useLogout = () => {
     const { logout } = useUser();
     const router = useRouter();
+    const home = localePath('/', useLanguage().locale);
 
     const handleLogout = async () => {
         try {
@@ -36,12 +39,12 @@ export const useLogout = () => {
             
             // Forçar recarregamento completo da página para limpar qualquer cache
             setTimeout(() => {
-                window.location.href = '/';
+                window.location.href = home;
             }, 100);
         } catch (error) {
             console.error('Erro ao fazer logout:', error);
             // Mesmo com erro, forçar recarregamento para garantir limpeza
-            window.location.href = '/';
+            window.location.href = home;
         }
     };
 

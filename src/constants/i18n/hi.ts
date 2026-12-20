@@ -6068,6 +6068,44 @@ const hi: Catalogue = {
         "यह गेम किसी दूसरे प्रकाशक की साइट पर चलता है, जिसमें उनके अपने ट्रैकिंग टूल हैं। इसके बजाय Game9K का कोई गेम आज़माएँ:",
     "play.kidBlocked.more":
         "Game9K के और गेम",
+    "seo.playGame.description":
+        "Game9K पर {title} मुफ़्त खेलें: {genre} गेम, फ़ोन और कंप्यूटर पर तुरंत खेलें, कुछ भी इंस्टॉल नहीं करना।",
+    "seo.boxPuzzle.title":
+        "बॉक्स धकेलने का लेवल बनाएँ",
+    "seo.boxPuzzle.description":
+        "ब्राउज़र में ही अपना बॉक्स धकेलने वाला लेवल बनाएँ, हल करके देखें, फिर लिंक भेजकर दोस्तों को कम चालों में हल करने की चुनौती दें। मुफ़्त, कुछ इंस्टॉल नहीं।",
+    "seo.memoryCards.title":
+        "मेरे मेमोरी कार्ड",
+    "seo.memoryCards.description":
+        "अपनी पसंद की तस्वीरें चुनें, अपना मेमोरी कार्ड गेम बनाएँ और दोस्तों के साथ खेलने के लिए लिंक भेजें। मुफ़्त, कुछ इंस्टॉल नहीं।",
+    "seo.orbitLab.title":
+        "कक्षा प्रयोगशाला",
+    "seo.orbitLab.description":
+        "आज की असली स्थिति में सूर्य, पृथ्वी और चंद्रमा; सबसे नज़दीकी तारा प्रणाली अल्फ़ा सेंटॉरी; आठ के आकार की कक्षा। खींचें, द्रव्यमान बदलें, चलाएँ दबाएँ।",
+    "seo.studioRules.title":
+        "स्टूडियो गेम के लिए G9K नियम",
+    "seo.studioRules.description":
+        "क्रमांकित नियम G9K-1 … G9K-14, जिन्हें Game9K पर स्टूडियो का भेजा हर गेम पूरा करे, और सॉफ़्ट टेस्ट की सीमाएँ।",
+    "seo.studioTerms.title":
+        "स्टूडियो के लिए शर्तें",
+    "seo.studioTerms.description":
+        "Game9K पर गेम भेजने वाले स्टूडियो की शर्तें: अधिकार, ज़िम्मेदारियाँ और Game9K समीक्षा कैसे करता है।",
+    "seo.testGame.title":
+        "भेजने से पहले गेम आज़माएँ",
+    "seo.testGame.description":
+        "HTML5 गेम का लिंक चिपकाएँ, फ़ोन फ़्रेम में देखें और Game9K पर भेजने से पहले जाँचें।",
+    "seo.christmasSeason.title":
+        "क्रिसमस की रात (23 दिसंबर – 10 जनवरी)",
+    "seo.christmasSeason.description":
+        "23 दिसंबर से 10 जनवरी तक तीन पड़ाव: दोस्तों और परिवार के साथ खेलकर अपना ग्रह रोशन करें, अपने कामों से प्यार दिखाएँ और असली आसमान को निहारें। सभी का स्वागत है। मुफ़्त: सिर्फ़ बैज और सजावट, जो पूरा करे उसे मिलती है।",
+    "seo.event.christmas2026.title":
+        "क्रिसमस सीज़न 2026",
+    "seo.event.christmas2026.description":
+        "14 दिन, हर दिन एक चुना हुआ गेम, 18 से 31 दिसंबर 2026 तक। दोस्तों के साथ खेलें और क्रिसमस सीज़न 2026 का बैज पाएँ।",
+    "seo.event.lunarNewYear2027.title":
+        "चंद्र नववर्ष 2027",
+    "seo.event.lunarNewYear2027.description":
+        "चंद्र नववर्ष के 14 दिन, 30 जनवरी से 12 फ़रवरी 2027 तक: हर दिन एक गेम। दोस्तों के साथ खेलें और चंद्र नववर्ष 2027 का बैज पाएँ।",
     "studio.err.withdrawLocked":
         "यह गेम पहले ही वापस लिया जा चुका है या अस्वीकार हो चुका है, इसलिए अब वापस नहीं लिया जा सकता। पेज फिर से लोड करें।",
     "studio.err.claimLocked":
@@ -6116,6 +6154,154 @@ const hi: Catalogue = {
         "बंद करें",
     "chipShip.game.list":
         "स्क्रीन पर दिख रहे गेम",
+    "age.backToPage":
+        "पिछले पेज पर लौटें",
+    "studio.notice.title":
+        "इनबॉक्स",
+    "studio.notice.lead":
+        "आपके स्टूडियो के गेम के जाँच नतीजे, नए संदेश और स्थिति में बदलाव।",
+    "studio.notice.unread":
+        "{n} अपठित",
+    "studio.notice.bell":
+        "इनबॉक्स, {n} अपठित",
+    "studio.notice.empty":
+        "अभी कुछ नहीं। जाँच टीम जवाब देगी तो यहाँ दिखेगा।",
+    "studio.notice.markAll":
+        "सभी को पढ़ा हुआ करें",
+    "studio.notice.error":
+        "इनबॉक्स लोड नहीं हो सका।",
+    "studio.notice.SUBMISSION.IN_QA":
+        "{title} की जाँच शुरू हो गई",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} में बदलाव चाहिए",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} स्वीकार नहीं हुआ",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} स्वीकृत हो गया",
+    "studio.notice.MESSAGE":
+        "प्रतिक्रिया में {title} के बारे में नया संदेश",
+    "studio.notice.EXPERT.CHANGES":
+        "{title} के विशेषज्ञ फ़ॉर्म में बदलाव चाहिए",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} की विशेषज्ञों ने पुष्टि की",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "{title} का खिलाड़ियों के लिए नोट गेम पेज पर है",
+    "studio.notice.DEVLOG.REJECTED":
+        "{title} का खिलाड़ियों के लिए नोट प्रकाशित नहीं हुआ",
+    "studio.notice.DEVLOG.HIDDEN":
+        "{title} का खिलाड़ियों के लिए नोट छिपा दिया गया",
+    "studio.notice.settingsTitle":
+        "हम आपको कैसे बताएँ",
+    "studio.notice.pushLabel":
+        "इस डिवाइस पर सूचनाएँ",
+    "studio.notice.pushHelp":
+        "सिर्फ़ \"अपडेट है\" बताता है, सामग्री नहीं। कभी भी बंद करें।",
+    "studio.notice.pushDenied":
+        "ब्राउज़र सूचनाएँ रोक रहा है। ब्राउज़र सेटिंग में अनुमति दें।",
+    "studio.notice.pushError":
+        "सूचनाएँ चालू नहीं हो सकीं। बाद में फिर कोशिश करें।",
+    "studio.notice.pushNone":
+        "यह डिवाइस या ब्राउज़र सूचनाएँ समर्थित नहीं करता।",
+    "studio.notice.emailLabel":
+        "{email} पर ईमेल",
+    "studio.notice.emailConsent":
+        "मैं सहमत हूँ कि स्टूडियो में अपडेट होने पर Game9K ऊपर के पते पर ईमेल भेजे: हर घंटे अधिकतम 1, सिर्फ़ अपडेट की सूचना, सामग्री नहीं। मैं इसे कभी भी बंद कर सकता/सकती हूँ।",
+    "studio.notice.emailOn":
+        "ईमेल चालू करें",
+    "studio.notice.emailOff":
+        "ईमेल बंद करें",
+    "studio.notice.emailIsOn":
+        "ईमेल चालू है।",
+    "studio.notice.emailIsOff":
+        "ईमेल बंद है।",
+    "studio.notice.emailOwnerOnly":
+        "स्टूडियो का मालिक ईमेल चालू या बंद करता है।",
+    "studio.notice.emailNotReady":
+        "Game9K अभी ईमेल नहीं भेजता। आपकी पसंद सहेजी गई है और ईमेल चालू होने पर लागू होगी।",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "आपके स्टूडियो में नया अपडेट है।",
+    "studio.notice.mailSubject":
+        "{studio}: Game9K पर अपडेट",
+    "studio.notice.mailBody":
+        "स्टूडियो {studio} में Game9K पर नया अपडेट है: जाँच नतीजा, संदेश या गेम की स्थिति।\n\nदेखने के लिए साइन इन करें: {url}\n\nयह ईमेल इसलिए मिला क्योंकि स्टूडियो मालिक ने इसे चालू किया। {url} पर इनबॉक्स में बंद करें।",
+    "studio.eta.date":
+        "अनुमानित नतीजा: {date}",
+    "studio.eta.note":
+        "मौजूदा कतार के हिसाब से अनुमान (आगे {n} गेम), पहले या बाद में भी हो सकता है। तय समय-सीमा: {deadline}।",
+    "studio.eta.late":
+        "कतार सामान्य से लंबी है, इसलिए नतीजा तय समय-सीमा के बाद आ सकता है।",
+    "devlog.play.title":
+        "स्टूडियो की खबर",
+    "devlog.edit.title":
+        "खिलाड़ियों के लिए नोट",
+    "devlog.edit.lead":
+        "गेम में नया क्या है, छोटे में लिखें: नए लेवल, सुधार, इवेंट। सादा टेक्स्ट, कोई लिंक या विज्ञापन नहीं। Game9K इसे गेम विवरण की तरह पहले पढ़ता है।",
+    "devlog.edit.placeholder":
+        "उदाहरण: 10 नए लेवल, और फ़ोन पर कूदने की गड़बड़ी ठीक।",
+    "devlog.edit.send":
+        "समीक्षा के लिए भेजें",
+    "devlog.edit.count":
+        "{n}/{max} अक्षर",
+    "devlog.edit.left":
+        "इन 30 दिनों में {n} और नोट भेज सकते हैं।",
+    "devlog.edit.pending":
+        "एक नोट समीक्षा की प्रतीक्षा में है। जवाब आने के बाद दूसरा भेजें।",
+    "devlog.edit.limit":
+        "इन 30 दिनों में {max} नोट भेज चुके हैं।",
+    "devlog.edit.offShelf":
+        "गेम अभी शेल्फ़ पर नहीं है, इसलिए नोट नहीं डाले जा सकते।",
+    "devlog.edit.sent":
+        "भेज दिया। Game9K की मंज़ूरी के बाद नोट गेम पेज पर दिखेगा।",
+    "devlog.edit.remove":
+        "हटाएँ",
+    "devlog.edit.removeSure":
+        "हटाने के लिए फिर दबाएँ",
+    "devlog.edit.reason":
+        "कारण",
+    "devlog.edit.empty":
+        "अभी कोई नोट नहीं।",
+    "devlog.status.PENDING":
+        "समीक्षा बाकी",
+    "devlog.status.PUBLISHED":
+        "प्रकाशित",
+    "devlog.status.REJECTED":
+        "प्रकाशित नहीं",
+    "devlog.status.HIDDEN":
+        "छिपा हुआ",
+    "devlog.problem.length":
+        "{min} से {max} अक्षर लिखें।",
+    "devlog.problem.lines":
+        "अधिकतम {lines} पंक्तियाँ।",
+    "devlog.problem.link":
+        "लिंक और वेब पते हटाएँ।",
+    "devlog.problem.contact":
+        "ईमेल, फ़ोन नंबर और सोशल अकाउंट हटाएँ।",
+    "devlog.problem.ads":
+        "ख़रीद, छूट या \"फ़ॉलो करें\" जैसी बातें हटाएँ।",
+    "devlog.problem.banned":
+        "जुआ, सट्टा, क्रिप्टो या NFT का ज़िक्र नहीं।",
+    "devlog.admin.title":
+        "खिलाड़ियों के लिए नोट (devlog)",
+    "devlog.admin.queue":
+        "समीक्षा बाकी",
+    "devlog.admin.live":
+        "प्रकाशित",
+    "devlog.admin.publish":
+        "प्रकाशित करें",
+    "devlog.admin.reject":
+        "प्रकाशित न करें",
+    "devlog.admin.hide":
+        "छिपाएँ",
+    "devlog.admin.note":
+        "कारण (स्टूडियो पढ़ेगा)",
+    "devlog.admin.empty":
+        "कोई नोट नहीं।",
+    "devlog.admin.flagged":
+        "स्वचालित जाँच में मिला",
+    "devlog.admin.failed":
+        "नहीं हो सका: शायद किसी और ने कर दिया। सूची फिर से लोड हुई।",
 };
 
 export default hi;

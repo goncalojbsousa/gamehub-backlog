@@ -6068,6 +6068,44 @@ const en: Catalogue = {
         "This game runs on another publisher's site, with their own tracking tools. Try a Game9K game instead:",
     "play.kidBlocked.more":
         "More Game9K games",
+    "seo.playGame.description":
+        "Play {title} for free on Game9K: a {genre} game you can play right away on phone and computer, nothing to install.",
+    "seo.boxPuzzle.title":
+        "Draw a box-pushing level",
+    "seo.boxPuzzle.description":
+        "Draw your own box-pushing level in the browser, solve it, then send the link and dare your friends to do it in fewer moves. Free, nothing to install.",
+    "seo.memoryCards.title":
+        "My memory cards",
+    "seo.memoryCards.description":
+        "Pick the pictures you like, make your own memory card game and send the link to play with friends. Free, nothing to install.",
+    "seo.orbitLab.title":
+        "Orbit lab",
+    "seo.orbitLab.description":
+        "The Sun, Earth and Moon where they really are today; Alpha Centauri, the nearest star system; a figure-eight orbit. Drag, change the masses, press run.",
+    "seo.studioRules.title":
+        "G9K rules for studio games",
+    "seo.studioRules.description":
+        "The numbered rules G9K-1 … G9K-14 every game a studio sends to Game9K must meet, and the thresholds of the soft launch.",
+    "seo.studioTerms.title":
+        "Terms for studios",
+    "seo.studioTerms.description":
+        "Terms for studios that send games to Game9K: rights, responsibilities and how Game9K reviews games.",
+    "seo.testGame.title":
+        "Test a game before sending it",
+    "seo.testGame.description":
+        "Paste the link of an HTML5 game to see it in a phone frame and check it before sending it to Game9K.",
+    "seo.christmasSeason.title":
+        "Christmas Night (23 Dec – 10 Jan)",
+    "seo.christmasSeason.description":
+        "Three stages from 23 December to 10 January: play with friends and family to light up your planet, show love through what you do, and look up at the real sky. Everyone is welcome. Free: only badges and decorations, and everyone who finishes earns them.",
+    "seo.event.christmas2026.title":
+        "Christmas Season 2026",
+    "seo.event.christmas2026.description":
+        "14 days, one hand-picked game a day, from 18 to 31 December 2026. Play with your friends and earn the Christmas Season 2026 badge.",
+    "seo.event.lunarNewYear2027.title":
+        "Lunar New Year 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 days of Lunar New Year fun, from 30 January to 12 February 2027: one game a day. Play with your friends and earn the Lunar New Year 2027 badge.",
     "studio.err.withdrawLocked":
         "This game was already withdrawn or rejected, so it can't be withdrawn. Please reload the page.",
     "studio.err.claimLocked":
@@ -6116,6 +6154,154 @@ const en: Catalogue = {
         "Close",
     "chipShip.game.list":
         "Games on the screen",
+    "age.backToPage":
+        "Back to where you were",
+    "studio.notice.title":
+        "Inbox",
+    "studio.notice.lead":
+        "QA results, new messages and status changes for your studio’s games.",
+    "studio.notice.unread":
+        "{n} unread",
+    "studio.notice.bell":
+        "Inbox, {n} unread",
+    "studio.notice.empty":
+        "Nothing yet. When the review team answers, it shows up here.",
+    "studio.notice.markAll":
+        "Mark all as read",
+    "studio.notice.error":
+        "The inbox could not load.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Review of {title} has started",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} needs changes",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} was not accepted",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} was approved",
+    "studio.notice.MESSAGE":
+        "New message about {title} in Feedback",
+    "studio.notice.EXPERT.CHANGES":
+        "The expert form for {title} needs changes",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} was confirmed by the experts",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Your player note for {title} is on the game page",
+    "studio.notice.DEVLOG.REJECTED":
+        "Your player note for {title} was not published",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Your player note for {title} was hidden",
+    "studio.notice.settingsTitle":
+        "How we tell you",
+    "studio.notice.pushLabel":
+        "Notifications on this device",
+    "studio.notice.pushHelp":
+        "Only says \"there is an update\", never the content. Turn it off any time.",
+    "studio.notice.pushDenied":
+        "The browser blocks notifications. Allow them in the browser settings.",
+    "studio.notice.pushError":
+        "Notifications could not be turned on. Try again later.",
+    "studio.notice.pushNone":
+        "This device or browser does not support notifications.",
+    "studio.notice.emailLabel":
+        "Email to {email}",
+    "studio.notice.emailConsent":
+        "I agree that Game9K emails the address above when the studio has an update: at most one email an hour, only saying there is an update, never the content. I can turn it off any time.",
+    "studio.notice.emailOn":
+        "Turn email on",
+    "studio.notice.emailOff":
+        "Turn email off",
+    "studio.notice.emailIsOn":
+        "Email is on.",
+    "studio.notice.emailIsOff":
+        "Email is off.",
+    "studio.notice.emailOwnerOnly":
+        "The studio owner turns email on or off.",
+    "studio.notice.emailNotReady":
+        "Game9K does not send email yet. Your choice is saved and applies once email works.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Your studio has an update.",
+    "studio.notice.mailSubject":
+        "{studio}: an update on Game9K",
+    "studio.notice.mailBody":
+        "The studio {studio} has an update on Game9K: a review result, a message or a game status.\n\nSign in to see it: {url}\n\nYou get this email because the studio owner turned it on. Turn it off in the Inbox at {url}.",
+    "studio.eta.date":
+        "Expected result: {date}",
+    "studio.eta.note":
+        "An estimate from the current queue ({n} games ahead); it may come sooner or later. Committed by: {deadline}.",
+    "studio.eta.late":
+        "The queue is longer than usual, so the result may come after the committed date.",
+    "devlog.play.title":
+        "News from the studio",
+    "devlog.edit.title":
+        "Notes for players",
+    "devlog.edit.lead":
+        "A short word on what is new in the game: new levels, fixes, events. Plain text, no links, no ads. Game9K reads it before it goes up, like the game’s description.",
+    "devlog.edit.placeholder":
+        "Example: 10 new levels, and the jump now works on phones.",
+    "devlog.edit.send":
+        "Send for review",
+    "devlog.edit.count":
+        "{n}/{max} characters",
+    "devlog.edit.left":
+        "{n} more notes can be sent in these 30 days.",
+    "devlog.edit.pending":
+        "A note is waiting for review. Send another once it has an answer.",
+    "devlog.edit.limit":
+        "{max} notes already sent in these 30 days.",
+    "devlog.edit.offShelf":
+        "The game is not on the shelf, so notes cannot go up now.",
+    "devlog.edit.sent":
+        "Sent. The note shows on the game page once Game9K approves it.",
+    "devlog.edit.remove":
+        "Remove",
+    "devlog.edit.removeSure":
+        "Tap again to remove",
+    "devlog.edit.reason":
+        "Reason",
+    "devlog.edit.empty":
+        "No notes yet.",
+    "devlog.status.PENDING":
+        "Waiting for review",
+    "devlog.status.PUBLISHED":
+        "Live",
+    "devlog.status.REJECTED":
+        "Not published",
+    "devlog.status.HIDDEN":
+        "Hidden",
+    "devlog.problem.length":
+        "Write {min} to {max} characters.",
+    "devlog.problem.lines":
+        "At most {lines} lines.",
+    "devlog.problem.link":
+        "Remove links and web addresses.",
+    "devlog.problem.contact":
+        "Remove emails, phone numbers and social accounts.",
+    "devlog.problem.ads":
+        "Remove offers, discounts and \"follow us\".",
+    "devlog.problem.banned":
+        "No gambling, betting, crypto or NFT.",
+    "devlog.admin.title":
+        "Player notes (devlog)",
+    "devlog.admin.queue":
+        "To review",
+    "devlog.admin.live":
+        "Live",
+    "devlog.admin.publish":
+        "Publish",
+    "devlog.admin.reject":
+        "Do not publish",
+    "devlog.admin.hide":
+        "Hide",
+    "devlog.admin.note":
+        "Reason (the studio reads it)",
+    "devlog.admin.empty":
+        "No notes.",
+    "devlog.admin.flagged":
+        "The automatic check found",
+    "devlog.admin.failed":
+        "That did not work: someone may have handled it. The list was reloaded.",
 };
 
 export default en;

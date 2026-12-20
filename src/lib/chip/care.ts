@@ -1,7 +1,7 @@
 /**
  * Nuôi Chip · giai đoạn 1 (docs/nghiep-vu/45-nuoi-chip.md, mục 2–8): the rules of
  * Chip's mood and of the small care actions, as pure functions, plus the shape kept
- * on the device. No words here (they live in src/app/chip/home/copy.ts), so the
+ * on the device. No words here (they live in src/app/[lang]/chip/home/copy.ts), so the
  * home card can import this without the page's wording.
  *
  * Hard rules this file enforces (mục 7):

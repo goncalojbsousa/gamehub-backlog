@@ -6068,6 +6068,44 @@ const ar: Catalogue = {
         "تعمل هذه اللعبة على موقع ناشر آخر وفيها أدوات تتبع خاصة به. جرّب لعبة من Game9K بدلًا منها:",
     "play.kidBlocked.more":
         "المزيد من ألعاب Game9K",
+    "seo.playGame.description":
+        "العب {title} مجانًا على Game9K: لعبة {genre} تلعبها فورًا على الهاتف والكمبيوتر، دون أي تثبيت.",
+    "seo.boxPuzzle.title":
+        "ارسم مرحلة دفع الصناديق",
+    "seo.boxPuzzle.description":
+        "ارسم مرحلة دفع الصناديق الخاصة بك في المتصفح، وجرّب حلها، ثم أرسل الرابط وتحدَّ أصدقاءك لحلها بخطوات أقل. مجانًا ودون تثبيت.",
+    "seo.memoryCards.title":
+        "بطاقات الذاكرة الخاصة بي",
+    "seo.memoryCards.description":
+        "اختر الصور التي تحبها، واصنع لعبة بطاقات الذاكرة الخاصة بك، ثم أرسل الرابط لتلعب مع أصدقائك. مجانًا ودون تثبيت.",
+    "seo.orbitLab.title":
+        "مختبر المدارات",
+    "seo.orbitLab.description":
+        "الشمس والأرض والقمر في مواقعها الحقيقية اليوم؛ ألفا قنطورس أقرب نظام نجمي؛ مدار على شكل الرقم 8. اسحب، غيّر الكتل، واضغط تشغيل.",
+    "seo.studioRules.title":
+        "قواعد G9K لألعاب الاستوديوهات",
+    "seo.studioRules.description":
+        "القواعد المرقّمة G9K-1 … G9K-14 التي يجب أن تستوفيها كل لعبة يرسلها استوديو إلى Game9K، وحدود الاختبار المبدئي.",
+    "seo.studioTerms.title":
+        "شروط الاستوديوهات",
+    "seo.studioTerms.description":
+        "شروط الاستوديوهات التي ترسل ألعابًا إلى Game9K: الحقوق والمسؤوليات وطريقة مراجعة Game9K.",
+    "seo.testGame.title":
+        "جرّب اللعبة قبل إرسالها",
+    "seo.testGame.description":
+        "الصق رابط لعبة HTML5 لتراها داخل إطار هاتف وتفحصها قبل إرسالها إلى Game9K.",
+    "seo.christmasSeason.title":
+        "ليلة عيد الميلاد (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "ثلاث مراحل من 23 ديسمبر إلى 10 يناير: العب مع الأصدقاء والعائلة لتضيء كوكبك، وعبّر عن المحبة بأفعالك، وتأمل السماء الحقيقية. الجميع مدعوون. مجانًا: شارات وزينة فقط، ويحصل عليها كل من يُكمل.",
+    "seo.event.christmas2026.title":
+        "موسم عيد الميلاد 2026",
+    "seo.event.christmas2026.description":
+        "14 يومًا، لعبة مختارة كل يوم، من 18 إلى 31 ديسمبر 2026. العب مع أصدقائك واحصل على شارة موسم عيد الميلاد 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "رأس السنة القمرية 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 يومًا من بهجة رأس السنة القمرية، من 30 يناير إلى 12 فبراير 2027: لعبة كل يوم. العب مع أصدقائك واحصل على شارة رأس السنة القمرية 2027.",
     "studio.err.withdrawLocked":
         "سُحبت هذه اللعبة أو رُفضت من قبل، لذا لا يمكن سحبها. أعد تحميل الصفحة.",
     "studio.err.claimLocked":
@@ -6116,6 +6154,154 @@ const ar: Catalogue = {
         "إغلاق",
     "chipShip.game.list":
         "الألعاب الظاهرة على الشاشة",
+    "age.backToPage":
+        "العودة إلى الصفحة السابقة",
+    "studio.notice.title":
+        "صندوق الوارد",
+    "studio.notice.lead":
+        "نتائج المراجعة والرسائل الجديدة وتغيّرات حالة ألعاب الاستوديو.",
+    "studio.notice.unread":
+        "{n} غير مقروءة",
+    "studio.notice.bell":
+        "صندوق الوارد، {n} غير مقروءة",
+    "studio.notice.empty":
+        "لا شيء بعد. عندما يردّ فريق المراجعة سيظهر هنا.",
+    "studio.notice.markAll":
+        "تعليم الكل كمقروء",
+    "studio.notice.error":
+        "تعذّر تحميل صندوق الوارد.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "بدأت مراجعة {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} يحتاج إلى تعديلات",
+    "studio.notice.SUBMISSION.REJECTED":
+        "لم يُقبل {title}",
+    "studio.notice.SUBMISSION.APPROVED":
+        "تمت الموافقة على {title}",
+    "studio.notice.MESSAGE":
+        "رسالة جديدة عن {title} في الملاحظات",
+    "studio.notice.EXPERT.CHANGES":
+        "نموذج الخبراء لـ {title} يحتاج إلى تعديلات",
+    "studio.notice.EXPERT.VERIFIED":
+        "أكّد الخبراء {title}",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "ملاحظتك للاعبين عن {title} على صفحة اللعبة الآن",
+    "studio.notice.DEVLOG.REJECTED":
+        "لم تُنشر ملاحظتك للاعبين عن {title}",
+    "studio.notice.DEVLOG.HIDDEN":
+        "تم إخفاء ملاحظتك للاعبين عن {title}",
+    "studio.notice.settingsTitle":
+        "كيف نُعلمك",
+    "studio.notice.pushLabel":
+        "إشعارات على هذا الجهاز",
+    "studio.notice.pushHelp":
+        "تقول فقط «هناك تحديث» دون المحتوى. يمكنك إيقافها في أي وقت.",
+    "studio.notice.pushDenied":
+        "المتصفح يحظر الإشعارات. اسمح بها من إعدادات المتصفح.",
+    "studio.notice.pushError":
+        "تعذّر تشغيل الإشعارات. حاول لاحقًا.",
+    "studio.notice.pushNone":
+        "هذا الجهاز أو المتصفح لا يدعم الإشعارات.",
+    "studio.notice.emailLabel":
+        "بريد إلى {email}",
+    "studio.notice.emailConsent":
+        "أوافق على أن يرسل Game9K بريدًا إلى العنوان أعلاه عند وجود تحديث للاستوديو: رسالة واحدة على الأكثر كل ساعة، تقول فقط إن هناك تحديثًا دون المحتوى. يمكنني إيقافه في أي وقت.",
+    "studio.notice.emailOn":
+        "تشغيل البريد",
+    "studio.notice.emailOff":
+        "إيقاف البريد",
+    "studio.notice.emailIsOn":
+        "البريد مُفعّل.",
+    "studio.notice.emailIsOff":
+        "البريد متوقف.",
+    "studio.notice.emailOwnerOnly":
+        "مالك الاستوديو يشغّل البريد أو يوقفه.",
+    "studio.notice.emailNotReady":
+        "لا يرسل Game9K البريد بعد. حُفظ اختيارك وسيُطبّق عند تشغيل البريد.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "لدى الاستوديو الخاص بك تحديث جديد.",
+    "studio.notice.mailSubject":
+        "{studio}: تحديث على Game9K",
+    "studio.notice.mailBody":
+        "لدى الاستوديو {studio} تحديث على Game9K: نتيجة مراجعة أو رسالة أو حالة لعبة.\n\nسجّل الدخول لرؤيته: {url}\n\nتصلك هذه الرسالة لأن مالك الاستوديو فعّلها. أوقفها من صندوق الوارد في {url}.",
+    "studio.eta.date":
+        "النتيجة المتوقعة: {date}",
+    "studio.eta.note":
+        "تقدير حسب الطابور الحالي ({n} ألعاب قبلك)، وقد يأتي أبكر أو أبطأ. الموعد الملتزم به: {deadline}.",
+    "studio.eta.late":
+        "الطابور أطول من المعتاد، لذا قد تأتي النتيجة بعد الموعد الملتزم به.",
+    "devlog.play.title":
+        "أخبار من الاستوديو",
+    "devlog.edit.title":
+        "ملاحظات للاعبين",
+    "devlog.edit.lead":
+        "اكتب باختصار ما الجديد في اللعبة: مستويات جديدة، إصلاحات، فعاليات. نص عادي بلا روابط ولا إعلانات. يقرؤه Game9K قبل نشره مثل وصف اللعبة.",
+    "devlog.edit.placeholder":
+        "مثال: 10 مستويات جديدة، وإصلاح القفز على الهاتف.",
+    "devlog.edit.send":
+        "إرسال للمراجعة",
+    "devlog.edit.count":
+        "{n}/{max} حرفًا",
+    "devlog.edit.left":
+        "يمكنك إرسال {n} ملاحظات أخرى خلال 30 يومًا.",
+    "devlog.edit.pending":
+        "هناك ملاحظة تنتظر المراجعة. أرسل غيرها بعد الرد عليها.",
+    "devlog.edit.limit":
+        "أرسلت {max} ملاحظات بالفعل خلال 30 يومًا.",
+    "devlog.edit.offShelf":
+        "اللعبة ليست على الرف الآن، لذا لا يمكن نشر ملاحظات.",
+    "devlog.edit.sent":
+        "تم الإرسال. ستظهر الملاحظة على صفحة اللعبة بعد موافقة Game9K.",
+    "devlog.edit.remove":
+        "إزالة",
+    "devlog.edit.removeSure":
+        "اضغط مرة أخرى للإزالة",
+    "devlog.edit.reason":
+        "السبب",
+    "devlog.edit.empty":
+        "لا ملاحظات بعد.",
+    "devlog.status.PENDING":
+        "بانتظار المراجعة",
+    "devlog.status.PUBLISHED":
+        "منشورة",
+    "devlog.status.REJECTED":
+        "غير منشورة",
+    "devlog.status.HIDDEN":
+        "مخفية",
+    "devlog.problem.length":
+        "اكتب من {min} إلى {max} حرفًا.",
+    "devlog.problem.lines":
+        "{lines} أسطر كحد أقصى.",
+    "devlog.problem.link":
+        "احذف الروابط وعناوين المواقع.",
+    "devlog.problem.contact":
+        "احذف البريد وأرقام الهاتف وحسابات التواصل.",
+    "devlog.problem.ads":
+        "احذف العروض والخصومات و«تابعونا».",
+    "devlog.problem.banned":
+        "لا قمار ولا مراهنات ولا عملات مشفرة ولا NFT.",
+    "devlog.admin.title":
+        "ملاحظات للاعبين (devlog)",
+    "devlog.admin.queue":
+        "للمراجعة",
+    "devlog.admin.live":
+        "منشورة",
+    "devlog.admin.publish":
+        "نشر",
+    "devlog.admin.reject":
+        "عدم النشر",
+    "devlog.admin.hide":
+        "إخفاء",
+    "devlog.admin.note":
+        "السبب (يقرؤه الاستوديو)",
+    "devlog.admin.empty":
+        "لا توجد ملاحظات.",
+    "devlog.admin.flagged":
+        "وجد الفحص الآلي",
+    "devlog.admin.failed":
+        "لم ينجح ذلك: ربما عالجه شخص آخر. أُعيد تحميل القائمة.",
 };
 
 export default ar;

@@ -43,7 +43,7 @@ test('on the real catalogue, no game in the pool asks for more than 12+', () => 
 });
 
 test('/play/random and /api/random-picks read the same pool', () => {
-    for (const f of ['src/app/play/random/route.ts', 'src/app/api/random-picks/route.ts']) {
+    for (const f of ['src/app/[lang]/play/random/route.ts', 'src/app/api/random-picks/route.ts']) {
         const src = read(f);
         assert.match(src, /loadRandomPool\(\{ category, not \}\)/, f);
         assert.doesNotMatch(src, /minAge|hiddenSlugs|PROMOTED_AGE/, `${f}: the filter lives in src/lib/catalog/random-pool.ts only`);
@@ -176,10 +176,10 @@ test('the card can be folded and remembers it; Nhà của Chip folds it before t
     const shell = read(`${LAUNCH_DIR}/chip-launch.tsx`);
     assert.match(shell, /localStorage\.setItem\(CHIP_LAUNCH_KEY/);
     assert.match(CHIP_LAUNCH_BOOT, new RegExp(CHIP_LAUNCH_KEY));
-    assert.match(read('src/app/chip/home/page.tsx'), /CHIP_LAUNCH_BOOT/);
+    assert.match(read('src/app/[lang]/chip/home/page.tsx'), /CHIP_LAUNCH_BOOT/);
     // Owner 20/12/2026: the card left /play for the 9KShip in the corner.
-    assert.doesNotMatch(read('src/app/play/page.tsx'), /CHIP_LAUNCH_BOOT/);
-    assert.doesNotMatch(read('src/app/play/play-arcade.tsx'), /<ChipLaunch\b/);
+    assert.doesNotMatch(read('src/app/[lang]/play/page.tsx'), /CHIP_LAUNCH_BOOT/);
+    assert.doesNotMatch(read('src/app/[lang]/play/play-arcade.tsx'), /<ChipLaunch/);
 });
 
 test('loaded lazily, still with reduced motion, a skip link always there', () => {
@@ -191,7 +191,7 @@ test('loaded lazily, still with reduced motion, a skip link always there', () =>
     assert.match(shell, /play\.launch\.skip/);
     assert.match(shell, /name: 'random_game', props: \{ where: 'launch'/);
     // The game page itself is untouched (its budget is nearly full).
-    assert.doesNotMatch(read('src/app/play/[id]/play-game-frame.tsx'), /chip-launch/);
+    assert.doesNotMatch(read('src/app/[lang]/play/[id]/play-game-frame.tsx'), /chip-launch/);
     const stage = read(`${LAUNCH_DIR}/stage.tsx`);
     assert.match(stage, /devicePixelRatio/);
     assert.match(stage, /visibilitychange/);
@@ -216,7 +216,7 @@ test('the 🚀 button sits right after each search box, hidden while playing', (
     assert.match(navFly, /h-11 w-11 shrink-0/);
     assert.match(read('src/components/search/finder-box.tsx'), /\{t\('search\.button'\)\}\s*<\/button>\s*<ChipFlyButton/);
     // /play has no search box of its own any more (#220): its 🚀 is the navbar's.
-    assert.doesNotMatch(read('src/app/play/play-arcade.tsx'), /ChipFlyButton/);
+    assert.doesNotMatch(read('src/app/[lang]/play/play-arcade.tsx'), /ChipFlyButton/);
     assert.match(read('src/components/not-found-view.tsx'), /<\/form>\s*<ChipFlyButton/);
     const button = read(`${LAUNCH_DIR}/fly-button.tsx`);
     assert.match(button, /const PLAYING = /);

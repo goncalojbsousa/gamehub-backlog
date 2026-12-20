@@ -5,7 +5,7 @@ import { useLanguage } from '@/src/context/languageContext';
 /**
  * Fallback shown when the profile page throws while loading.
  *
- * ``src/app/user/[username]/page.tsx`` is a Server Component, so the copy lives
+ * ``src/app/[lang]/user/[username]/page.tsx`` is a Server Component, so the copy lives
  * in this small client child rather than pulling the whole page into the client
  * bundle.
  */

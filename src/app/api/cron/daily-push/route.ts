@@ -52,7 +52,8 @@ export async function GET(request: Request) {
           JOIN "Player" p ON p."id" = s."playerId"
           JOIN "Player" e ON e."id" = coalesce(p."mergedIntoId", p."id")
           LEFT JOIN "User" u ON u."id" = e."userId"
-         WHERE (s."lastSentOn" IS NULL OR s."lastSentOn" < ${today}::date)
+         WHERE s."daily"
+           AND (s."lastSentOn" IS NULL OR s."lastSentOn" < ${today}::date)
            AND NOT EXISTS (
                SELECT 1 FROM "PlayerDay" d
                 WHERE d."playerId" = e."id" AND d."day" = ${today}::date AND d."challengeDoneAt" IS NOT NULL)

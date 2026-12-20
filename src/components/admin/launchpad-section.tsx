@@ -3,10 +3,10 @@
 /** Admin · Launchpad: review version plans, start the work, accept each milestone on its proof. */
 
 import { useCallback, useEffect, useState } from 'react';
-import { useLaunchpadCopy } from '@/src/app/launchpad/copy';
-import { MilestoneList, RoundPill } from '@/src/app/launchpad/parts';
-import { api } from '@/src/app/friends/friends-shared';
-import { fill } from '@/src/app/studio/copy';
+import { useLaunchpadCopy } from '@/src/app/[lang]/launchpad/copy';
+import { MilestoneList, RoundPill } from '@/src/app/[lang]/launchpad/parts';
+import { api } from '@/src/app/[lang]/friends/friends-shared';
+import { fill } from '@/src/app/[lang]/studio/copy';
 import { FUNDINGS, adminActions, currentMilestone, needsNote, type AdminAction, type Funding, type PrivateRoundView } from '@/src/lib/launchpad/rules';
 
 const btn = 'min-h-11 rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50';

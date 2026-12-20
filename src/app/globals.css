@@ -620,7 +620,7 @@ html[data-kid] li:has(> * > [data-tp]) {
 }
 
 /*
- * 9KShip ở góc (src/components/play/chip-ship, docs/nghiep-vu/55-9kship-goc-trai.md):
+ * 9KShip ở góc (src/components/play/chip-ship, docs/nghiep-vu/58-9kship-goc-trai.md):
  * Chip on the 9KShip in the bottom-left corner of the home page and /play, in
  * reach of the left thumb, clear of the iPhone's safe areas. It steps aside
  * while a bar or note holds that corner (daily reminder, language note, the

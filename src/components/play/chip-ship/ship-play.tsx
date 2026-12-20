@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
+import { splitLocalePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { KID_ATTR } from '@/src/lib/catalog/minor-blocked';
 import { aimFromPull, area, byAngle, centre, clip, exitPoint, pickAimed, SEEN_SHARE, type Point, type Rect } from './aim';
@@ -97,8 +98,10 @@ function tilesOnScreen(): Tile[] {
         // EMB-1: never a game a player under 18 may not open.
         if (kid && (el.closest('[data-tp]') || el.querySelector('[data-tp]'))) continue;
         const a = el instanceof HTMLAnchorElement ? el : el.querySelector<HTMLAnchorElement>('a[href]');
-        const href = a?.getAttribute('href') ?? '';
-        if (!a || !href.startsWith('/')) continue;
+        const raw = a?.getAttribute('href') ?? '';
+        if (!a || !raw.startsWith('/')) continue;
+        // Without the language prefix: LocaleLink puts the page's own back (docs/nghiep-vu/52).
+        const href = splitLocalePath(raw).path;
         const rect = seenRect(el, view);
         if (rect) out.push({ el, href, title: titleOf(el, a), rect });
     }

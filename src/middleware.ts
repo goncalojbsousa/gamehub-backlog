@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import type { NextFetchEvent, NextRequest } from 'next/server';
 import playIds from '@/src/data/play-ids.json';
 import { playParamKnown } from '@/src/lib/catalog/play-known';
 import { CSP_REPORT_GROUP, CSP_REPORT_PATH, cspHeader } from '@/src/lib/security/csp';
+import { LOCALE_HEADER, localeAction } from '@/src/lib/i18n/locale-route';
+import { LOCALE_COOKIE, LOCALE_REDIRECTED_COOKIE } from '@/src/constants/locales';
+import { isBotAgent } from '@/src/lib/i18n/browser-locale';
+import { countViaOpen } from '@/src/lib/studio/via-edge';
 
 const KNOWN_PLAY_IDS: ReadonlySet<string> = new Set(playIds as string[]);
-/** A path that matches no route: Next answers it with not-found.tsx and a real 404. */
-const NOT_FOUND_PATH = '/_g9k-not-found';
+/** A path that matches no page under a language: src/app/global-not-found.tsx answers it with a real 404. */
+const NOT_FOUND_SEGMENT = '_g9k-not-found';
 
 /**
  * Middleware function that runs on every request to apply security headers
@@ -14,19 +18,57 @@ const NOT_FOUND_PATH = '/_g9k-not-found';
  * @param request - The incoming Next.js request object
  * @returns NextResponse with security headers applied
  */
-export function middleware(request: NextRequest) {
+export function middleware(request: NextRequest, event: NextFetchEvent) {
+  const { pathname, search } = request.nextUrl;
+  // Đường dẫn theo ngôn ngữ (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md):
+  // no prefix is Vietnamese (served from /vi/...), /en/... is English.
+  const action = localeAction({
+    pathname,
+    search,
+    chosen: request.cookies.get(LOCALE_COOKIE)?.value,
+    redirected: request.cookies.has(LOCALE_REDIRECTED_COOKIE),
+    bot: isBotAgent(request.headers.get('user-agent') ?? ''),
+    document: request.method === 'GET' && request.headers.get('sec-fetch-dest') === 'document' && !request.headers.has('rsc'),
+  });
+
   // Soft-404 fix: a /play/<id> no game can have gets a real 404 here, before
   // the page streams behind the root loading screen with a 200 already sent.
-  const play = /^\/play\/([^/]+)\/?$/.exec(request.nextUrl.pathname);
+  const pagePath = action.type === 'redirect' ? '' : action.path;
+  const play = /^\/play\/([^/]+)\/?$/.exec(pagePath);
   const unknownGame = play !== null && !playParamKnown(play[1], KNOWN_PLAY_IDS);
+  const locale = action.type === 'redirect' ? null : action.locale;
+
+  // The address's language, for the page that answers an address matching nothing (global-not-found.tsx).
+  const forward = new Headers(request.headers);
+  if (locale) forward.set(LOCALE_HEADER, locale);
+  else forward.delete(LOCALE_HEADER);
+  const request_ = { request: { headers: forward } };
+
+  // G5: an open of a studio link (/play/<game>?via=<code>) adds 1 to that studio's
+  // daily total in the background; the page itself is unchanged (src/lib/studio/via-edge.ts).
+  // Not on a redirect: the address it leads to is counted when it opens (doc 52).
+  if (!unknownGame && action.type !== 'redirect') countViaOpen(request, event);
 
   // Create response object to modify headers
-  const response = unknownGame ? NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url)) : NextResponse.next();
+  let response: NextResponse;
+  if (action.type === 'redirect') {
+    response = NextResponse.redirect(new URL(action.to, request.url), action.status);
+    // "Once": a session cookie, so the next root address in this visit stays Vietnamese.
+    if (action.once) response.cookies.set(LOCALE_REDIRECTED_COOKIE, '1', { path: '/', sameSite: 'lax' });
+    // Depends on the cookie: no shared cache may keep it for everyone.
+    if (action.status === 307) response.headers.set('Cache-Control', 'private, no-store');
+  } else if (unknownGame) {
+    response = NextResponse.rewrite(new URL(`/${locale ?? 'vi'}/${NOT_FOUND_SEGMENT}`, request.url), request_);
+  } else if (action.type === 'rewrite') {
+    response = NextResponse.rewrite(new URL(action.to, request.url), request_);
+  } else {
+    response = NextResponse.next(request_);
+  }
   
   // Apply essential security headers to all routes
   // These headers help protect against common web vulnerabilities
   // Game9K's own games (/g/) are played inside a frame of this site.
-  const ownGame = request.nextUrl.pathname.startsWith('/g/');
+  const ownGame = pathname.startsWith('/g/');
   response.headers.set('X-Frame-Options', ownGame ? 'SAMEORIGIN' : 'DENY'); // Prevents clickjacking attacks
   response.headers.set('X-Content-Type-Options', 'nosniff'); // Prevents MIME type sniffing
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin'); // Controls referrer information
@@ -51,8 +93,7 @@ export function middleware(request: NextRequest) {
 
   // Apply additional security measures for admin routes
   // Admin routes require extra protection due to sensitive operations
-  if (request.nextUrl.pathname.startsWith('/api/admin') || 
-      request.nextUrl.pathname.startsWith('/admin')) {
+  if (pathname.startsWith('/api/admin') || pagePath.startsWith('/admin')) {
     response.headers.set('X-Admin-Route', 'true'); // Custom header to identify admin routes
   }
   

@@ -61,7 +61,7 @@ test('every game iframe: no motion sensors, no microphone, no full referrer', ()
 });
 
 test('the play page never mounts a tracking player for a known minor', () => {
-    const text = readFileSync('src/app/play/[id]/play-game-frame.tsx', 'utf8');
+    const text = readFileSync('src/app/[lang]/play/[id]/play-game-frame.tsx', 'utf8');
     assert.match(text, /const trackingFrame = !own && blockedForMinors\(game\.url\)/);
     assert.match(text, /const kidBlocked = trackingFrame && guard\.minor === true/);
     assert.match(text, /!kidBlocked && !ageUnknown && \(\s*<iframe/);
@@ -71,7 +71,7 @@ test('the play page never mounts a tracking player for a known minor', () => {
 
 test('cards are hidden for a known minor, and the header turns sensors off', () => {
     assert.match(readFileSync('src/app/globals.css', 'utf8'), /html\[data-kid\] \[data-tp\]/);
-    assert.match(readFileSync('src/app/layout.tsx', 'utf8'), /<KidMode \/>/);
+    assert.match(readFileSync('src/components/app-shell.tsx', 'utf8'), /<KidMode \/>/);
     assert.match(readFileSync('src/components/play/playcombo-card.tsx', 'utf8'), /minorCardAttr\(game\.url\)/);
     assert.match(readFileSync('src/middleware.ts', 'utf8'), /accelerometer=\(\), gyroscope=\(\), magnetometer=\(\)/);
 });

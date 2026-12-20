@@ -7,7 +7,7 @@
  * during play; hidden without a group, without a connection or for a guest.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { Contribution } from '@/src/lib/friends/planet';

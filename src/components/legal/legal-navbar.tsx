@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import React from 'react'
 import { useLanguage } from '@/src/context/languageContext';
 

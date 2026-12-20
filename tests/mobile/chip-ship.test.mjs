@@ -289,6 +289,26 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('in another language (/en/play) the ship stays in that language: "Play this game" opens /en/play/<id>', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                await open(page, '/en/play');
+                const { o, t } = await plan(page);
+                await pull(page, o, t);
+                const hit = page.getByTestId('chip-ship-hit');
+                await hit.waitFor({ timeout: 6_000 });
+                const href = await hit.getByRole('link', { name: 'Play this game' }).getAttribute('href');
+                assert.match(href, /^\/en\/play\/[a-z0-9-]+$/);
+                assert.ok(t.onLine.includes(href), `${href} is on the aim line`);
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-ship-en-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
         test('no ship on a game page: while playing, only the game', async () => {
             const { context, page } = await newPage(browser);
             try {
