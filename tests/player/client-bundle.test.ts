@@ -88,11 +88,12 @@ test('the browser build really swaps the server catalogue for its stub', () => {
     assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/lib/i18n/ssr-catalogue-browser.ts'), 'utf8'), /^import (?!type)/m);
 });
 
-test('the player page never pulls zod (about 15 kB gzip): form checks stay out of /play/[id]', () => {
-    // 20/12/2026: sandbox.ts took isGame9kHost from studio/fields.ts, and with it all of zod.
-    const start = path.join(ROOT, 'src/app/[lang]/play/[id]/play-game-frame.tsx');
-    const seen = new Map<string, string | null>([[start, null]]);
-    const queue = [start];
+test('the player page and the planet workshop never pull zod (about 15 kB gzip): checks stay on the server', () => {
+    // 20/12/2026: sandbox.ts took isGame9kHost from studio/fields.ts, and planet-workshop.tsx took
+    // its limits from planet/workshop.ts: each pulled all of zod into a page near its budget.
+    const starts = ['src/app/[lang]/play/[id]/play-game-frame.tsx', 'src/app/[lang]/friends/[id]/planet/planet-workshop.tsx'].map((f) => path.join(ROOT, f));
+    const seen = new Map<string, string | null>(starts.map((f) => [f, null]));
+    const queue = [...starts];
     const problems: string[] = [];
     while (queue.length) {
         const file = queue.shift()!;
@@ -109,5 +110,5 @@ test('the player page never pulls zod (about 15 kB gzip): form checks stay out o
             queue.push(next);
         }
     }
-    assert.deepEqual(problems, [], `the player page imports zod:\n${problems.join('\n')}`);
+    assert.deepEqual(problems, [], `a light page imports zod:\n${problems.join('\n')}`);
 });
