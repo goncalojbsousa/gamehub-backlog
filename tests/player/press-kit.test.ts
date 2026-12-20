@@ -14,8 +14,7 @@ import { PRESS_DRAWINGS, PRESS_SHOTS, PRESS_TEXTS, pressFiles } from '@/src/app/
 import { SITEMAP_PAGES } from '@/src/lib/seo/sitemap';
 import { SEO_PAGES, SEO_PATHS, seoPageOf } from '@/src/lib/seo/pages';
 import { boilerplates, parsePress, plainText, withoutSlotText } from '@/src/lib/press/markdown';
-import { playComboGames } from '@/src/data/playcombo-games';
-import { ownGames } from '@/src/data/own-games';
+import { libraryCount, libraryFloor, ownOnShelf } from '@/src/lib/press/game-count';
 
 const LAZY = ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'] as const;
 const CATALOGUES = ['vi', 'en', ...LAZY] as const;
@@ -96,9 +95,8 @@ test('ready-made descriptions: 50, 100 and 250 words (±15%) in Vietnamese and E
 });
 
 test('texts for readers: slots never shown, numbers filled, and the files match docs/press', () => {
-    const own = new Set(ownGames.map((g) => g.id));
-    const values = { games: String(playComboGames.length), ownGames: String(playComboGames.filter((g) => own.has(g.id)).length) };
     for (const t of PRESS_TEXTS) {
+        const values = { games: libraryFloor().toLocaleString(t.lang), ownGames: ownOnShelf().toLocaleString(t.lang) };
         const text = plainText(read(`docs/press/${t.source}`), t.lang, values);
         assert.doesNotMatch(text, SLOT_WORDS, t.name);
         assert.doesNotMatch(text, /\{\w+\}/, `${t.name} has an unfilled number`);
@@ -112,6 +110,20 @@ test('the page receives the texts without the slot wording', () => {
             const doc = withoutSlotText(parsePress(read(`docs/press/${f}.${lang}.md`)));
             assert.doesNotMatch(JSON.stringify(doc), SLOT_WORDS, `${f}.${lang}`);
         }
+    }
+});
+
+test('one game figure everywhere: "over" the catalogue count rounded down to ten', () => {
+    assert.equal(libraryFloor() % 10, 0);
+    assert.ok(libraryFloor() <= libraryCount() && libraryCount() - libraryFloor() < 10);
+    assert.ok(libraryCount() >= 1970, `catalogue fell to ${libraryCount()}: tell the owner, the published figure is "hơn 1.970"`);
+    assert.match(read('src/app/press/page.tsx'), /games=\{libraryFloor\(\)\}/);
+    assert.equal(PRESS_COPY.vi.values.games, 'Hơn {n} game');
+    assert.equal(PRESS_COPY.en.values.games, 'Over {n} games');
+    for (const f of ['boilerplate.vi.md', 'boilerplate.en.md', 'launch-release.vi.md', 'launch-release.en.md']) {
+        const md = read(`docs/press/${f}`);
+        assert.match(md, /\{games\}/, `${f} names the game figure`);
+        assert.doesNotMatch(md.replace(/<!--[\s\S]*?-->/g, ''), /\b(339|305|1[.,]?500|1[.,]?957|2[.,]?177|20[.,]?000)\b/, `${f}: use {games}, not a typed number`);
     }
 });
 

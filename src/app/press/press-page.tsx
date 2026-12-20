@@ -42,7 +42,7 @@ export function PressPage({ games, ownGames, builtAt, texts, zipBytes }: Props) 
         name: 'Game9K',
         website: <a href="https://game9k.com" className="text-color_accent underline-offset-4 hover:underline">game9k.com</a>,
         product: c.values.product,
-        games: num(games),
+        games: c.values.games.replace('{n}', num(games)),
         ownGames: num(ownGames),
         languages: num(LANGUAGES),
         platforms: c.values.platforms,
@@ -190,10 +190,10 @@ export function PressPage({ games, ownGames, builtAt, texts, zipBytes }: Props) 
                         <li key={b.words} className={`${ui.card} flex flex-col`}>
                             <div className="flex items-center justify-between gap-2">
                                 <h3 className={ui.h3}>{c.words.replace('{n}', num(b.words))}</h3>
-                                <CopyButton text={b.paragraphs.join('\n\n')} label={c.copy} done={c.copied} />
+                                <CopyButton text={fill(b.paragraphs.join('\n\n'), values)} label={c.copy} done={c.copied} />
                             </div>
                             <div className="mt-2 space-y-3 text-[15px] leading-relaxed text-color_text">
-                                {b.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+                                {b.paragraphs.map((p, i) => <p key={i}>{fill(p, values)}</p>)}
                             </div>
                         </li>
                     ))}

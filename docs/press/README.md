@@ -14,7 +14,7 @@ Bộ này là phần công khai. Pitch deck và white paper là tài liệu riê
 | Logo, biểu tượng | `public/press/game9k-logo-light.*`, `game9k-logo-dark.*`, `game9k-icon.*` | Chép **nguyên** từ `docs/brand/live/` (logo A "Huy hiệu", duyệt 18/12/2026). PNG nền trong suốt, rộng 1600 px (icon 512 px). |
 | Linh vật Chip | `public/press/chip-wave.*`, `chip-point.*`, `chip-cheer.*` | Chép nguyên từ `public/brand/chip-fox/`. PNG 1024 px. |
 | Ảnh chụp màn hình | `public/press/screenshots/<trang>-desktop.webp` (1440×900), `<trang>-phone.webp` (390×844) | Ảnh thật của game9k.com, chụp 20/12/2026, khách chưa đăng nhập, tiếng Việt. Trang: `home` (/), `play` (/play), `game` (/play/g9k-snow-plow), `journey` (/journey, Hành trình Hệ Mặt Trời), `studio` (/studio). |
-| Văn bản cho người đọc | `public/press/texts/*.txt` | Sinh từ các file `.md` ở đây: ô chờ điền đã thay bằng chữ trung tính, số game đã điền. |
+| Văn bản cho người đọc | `public/press/texts/*.txt` | Sinh từ các file `.md` ở đây: ô chờ điền đã thay bằng chữ trung tính, `{games}` thành "1.970" (vi) hoặc "1,970" (en). |
 | Trọn bộ | `public/press/game9k-press-kit.zip` (khoảng 1 MB) | Mọi file trong `public/press/`. Cỡ file ghi ở `src/app/press/kit-meta.json`. |
 | Ảnh chụp trang /press | `anh/press-1440x900.png`, `anh/press-390x844.png` | Để chủ dự án duyệt giao diện. |
 
@@ -22,11 +22,11 @@ Cả thư mục `public/press/` nặng khoảng 2,1 MB; test chặn ở 4 MB.
 
 ## Bảng thông tin kèm nguồn
 
-Chỉ công khai số đã đo. Trên trang, số game được đếm lại mỗi lần trang được dựng (ISR, theo bộ nhớ đệm của kệ game) và trang ghi ngày đếm.
+Chỉ công khai số đã đo. Trên trang, số game được tính lại mỗi lần dựng trang (mỗi lần deploy) từ danh mục trong mã nguồn, và trang ghi ngày dựng. Test báo đỏ nếu danh mục tụt dưới 1.970, để chủ dự án quyết lại con số.
 
 | Thông tin | Giá trị | Nguồn | Ngày đo |
 | --- | --- | --- | --- |
-| Game đang lên kệ | **339** | `playableGames()` (`src/lib/catalog/studio.ts`): danh mục tuyển chọn `playComboGames` (339, `src/data/playcombo-games.ts`) cộng game studio đã lên kệ (bảng `CatalogGame` trên Supabase: 0) trừ game bị ẩn (bảng `GameCuration`, `shelf` là `HIDDEN`/`REMOVED`: 219 slug, không slug nào còn trong danh mục) và game hỏng link (`GameLinkHealth.demotedAt`: 0). Trang /play trên game9k.com cùng ngày ghi "Tất cả · 339". | 20/12/2026, Supabase đọc lúc 07:03 UTC (chỉ SELECT) |
+| Kho game (con số công bố) | **hơn 1.970 game** / **over 1,970 games** (các ngôn ngữ khác dịch tương đương) | Chủ dự án chốt cách ghi ngày 20/12/2026. Số đếm: **1.975** = `openPlayComboGames.length` (`src/data/playcombo-games.ts`: 2.177 game nguồn trừ game `isRemovedGame`; gồm 1.956 game đối tác và 19 game tự làm). Khớp Supabase: `GameCuration` có 667 `SHELF` + 1.308 `TRIAL` = 1.975. Làm tròn xuống hàng chục ở **một chỗ duy nhất**, `src/lib/press/game-count.ts` (`libraryFloor()`); trang, `texts/*.txt` và thông cáo đều lấy từ đó (ô `{games}` trong các file `.md`). Không dùng 339 (số game đang hiện trên /play), "hơn 1.500" hay "305 chọn từ 20.000". | 20/12/2026 |
 | Game do Game9K tự làm, đang trên kệ | **14** | `ownGames` (19 game, `src/data/own-games.ts`) trừ 5 game đã cho nghỉ (`RETIRED_OWN_GAMES`). | 20/12/2026 |
 | Ngôn ngữ giao diện | **12** | `locales` trong `src/constants/locales.ts`: vi, en, zh, es, hi, ar, fr, pt, ru, ja, ko, it. | 20/12/2026 |
 | Chặng Hành trình Hệ Mặt Trời | **10** | `docs/quy-tac/03-hanh-trinh-va-thien-van.md`; trang /journey ("Chặng 1/10"). | 20/12/2026 |
@@ -56,7 +56,7 @@ Không tự đặt các giá trị này. Không ghi email nào chưa có trên t
 
 ## Cập nhật bộ press kit
 
-1. **Sửa câu chữ:** sửa file `.md` ở đây (đoạn giới thiệu giữ trong ±15% số chữ của mục; test kiểm tra). Chữ giao diện của trang: `src/app/press/copy.ts` (vi, en) và `copy-locales/` (10 ngôn ngữ), rồi chạy `node --import tsx tools/i18n/check-page-copy.mjs press`.
+1. **Sửa câu chữ:** sửa file `.md` ở đây. Số kho game luôn viết `{games}`, không gõ số (test chặn) (đoạn giới thiệu giữ trong ±15% số chữ của mục; test kiểm tra). Chữ giao diện của trang: `src/app/press/copy.ts` (vi, en) và `copy-locales/` (10 ngôn ngữ), rồi chạy `node --import tsx tools/i18n/check-page-copy.mjs press`.
 2. **Điền ô của chủ dự án:** thay `[chủ dự án điền]` trong `facts.ts` hoặc trong file `.md`.
 3. **Chụp lại ảnh màn hình** (khi giao diện đổi nhiều):
    ```bash

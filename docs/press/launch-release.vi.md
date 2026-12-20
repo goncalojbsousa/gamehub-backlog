@@ -4,7 +4,7 @@
 Thông cáo mẫu, chờ chủ dự án duyệt câu chữ. Ô [chủ dự án điền: …] không bao giờ hiện ra ngoài:
 trên /press và trong file zip, ô ở giữa câu thành "(đang cập nhật)", đoạn chỉ có ô thành một dòng trung tính,
 riêng dòng nơi và ngày phát hành (in đậm, chỉ có ô) được bỏ hẳn cho tới khi điền.
-Số game lấy từ trang /press lúc dựng; khi gửi báo, đọc số trên game9k.com/press và ghi ngày.
+{games} là con số duy nhất về kho game (chủ dự án chốt 20/12/2026: "hơn 1.970 game"), tính ở src/lib/press/game-count.ts; không gõ số ở đây.
 -->
 
 **[chủ dự án điền: nơi phát hành], [chủ dự án điền: ngày phát hành]**
@@ -15,7 +15,7 @@ Game9K (game9k.com) chính thức giới thiệu cổng game HTML5 miễn phí d
 
 Game9K không cố có thật nhiều game. Mỗi game phải qua bộ lọc nội dung trước khi lên kệ: không game bài hay cờ bạc, không đặt cược hay vòng quay may rủi, không tiền mã hoá, không hộp quà ngẫu nhiên, không máu me hay nội dung người lớn. Game nào có dấu hiệu vi phạm thì bị gỡ khỏi kệ.
 
-Kệ game hiện có {games} game đang chơi được, chia theo thể loại như giải đố, arcade, ghép 3, trí nhớ, đố vui, phiêu lưu. Trong đó có {ownGames} game do Game9K tự làm, như Xe ủi tuyết, Ô ăn quan, Cờ caro và Sudoku.
+Kho game hiện có hơn {games} game chơi được, chia theo thể loại như giải đố, arcade, ghép 3, trí nhớ, đố vui, phiêu lưu. Trong đó có {ownGames} game do Game9K tự làm, như Xe ủi tuyết, Ô ăn quan, Cờ caro và Sudoku.
 
 ## Chơi cùng nhau, cả nhà cùng chơi
 
@@ -46,7 +46,7 @@ Studio gửi game HTML5 qua cổng studio tại game9k.com/studio. Game được
 
 ## Về Game9K
 
-Game9K (game9k.com) là cổng game HTML5 miễn phí cho người Việt. Việc chính của Game9K là chọn lọc: chỉ đưa lên kệ những game hay và lành mạnh, không cờ bạc, không tiền mã hoá. Một chạm là chơi ngay trong trình duyệt của điện thoại hay máy tính, không cần cài đặt hay đăng ký. Người chơi lập nhóm bạn bè hay gia đình, cùng góp điểm cho Hành trình Hệ Mặt Trời với cáo Chip làm hoa tiêu. Giao diện có 12 ngôn ngữ.
+Game9K (game9k.com) là cổng game HTML5 miễn phí cho người Việt. Việc chính của Game9K là chọn lọc: kho có hơn {games} game hay và lành mạnh, không cờ bạc, không tiền mã hoá. Một chạm là chơi ngay trong trình duyệt của điện thoại hay máy tính, không cần cài đặt hay đăng ký. Người chơi lập nhóm bạn bè hay gia đình, cùng góp điểm cho Hành trình Hệ Mặt Trời với cáo Chip làm hoa tiêu. Giao diện có 12 ngôn ngữ.
 
 ## Liên hệ báo chí
 
