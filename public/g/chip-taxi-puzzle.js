@@ -81,7 +81,6 @@
             ? T('Kéo xe chắn đường sang bên, rồi đưa <b>taxi của Chip</b> ra cổng →', 'Slide the cars out of the way, then drive <b>Chip\'s taxi</b> out of the gate →')
             : T('Ra cổng trong <b>' + lv.n + '</b> nước để được ba sao.', 'Reach the gate in <b>' + lv.n + '</b> moves for three stars.'));
         if (!reduce && !(opts && opts.quiet)) { stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter'); }
-        if (level === 0 && !best[0]) Chip('hint', T('Kéo xe theo chiều dài của nó. Xe không xoay được!', 'Drag each car along its length. Cars cannot turn!'), { at: 'bottom', lift: 40, ms: 9000 });
         label();
         need();
     }

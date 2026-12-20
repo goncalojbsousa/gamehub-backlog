@@ -93,6 +93,7 @@ test('every level reports one round: start on the first move, one scored end, an
     assert.match(js, /G9K\.ready\(\)/);
     // Chip only on the end cover, after the round is reported (docs/nghiep-vu/43).
     assert.match(js, /Chip\(function \(\) \{ return cover === mine; \}, 'result'/);
+    assert.doesNotMatch(js, /'hint'/, 'no bubble over the board: Chip already rides on the taxi');
 });
 
 test('no network, no AI, no outside address, no paid or lucky rewards in the game files', () => {

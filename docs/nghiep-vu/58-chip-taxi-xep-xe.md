@@ -77,7 +77,7 @@ Giải xong màn k thì mở tới màn k+3: kẹt một màn vẫn chơi tiếp
 - Bàn 2D (mặc định trên điện thoại): canvas vẽ theo `devicePixelRatio` (tối đa 2), nền bãi vẽ sẵn một lần mỗi màn, vòng vẽ chỉ chạy khi có gì đang động (lò xo xe, cần chắn, gợi ý), dừng hẳn khi đứng yên và khi chuyển tab.
 - Bàn 3D (mặc định trên máy có chuột và ≥ 4 nhân; nút "3D/2D" đổi được): bãi đồ chơi trên mặt bàn, xe khối bo tròn, bóng mềm, Chip ló đầu trên mui taxi. three r128 và `chip-taxi-puzzle-3d.js` chỉ tải khi chọn 3D. Không có WebGL thì ẩn nút.
 - Độ nảy: xe nhấc lên khi kéo, nhún dây chun khi chạm xe khác, lò xo khi thả, cần chắn xoay lên, taxi tăng tốc chạy ra, dải chữ "Tối ưu!", pháo giấy, sao bật lần lượt, số nước nảy. Tiếng WebAudio tự tổng hợp (`fx.js`, thêm `horn` và `vroom`), có nút tắt, nhớ lựa chọn.
-- Phút đầu: màn 1 chỉ 3 xe và 2 nước; dòng dẫn "Kéo xe chắn đường sang bên, rồi đưa taxi của Chip ra cổng →", bong bóng Chip một lần. Không popup chữ dài.
+- Phút đầu: màn 1 chỉ 3 xe và 2 nước; dòng dẫn "Kéo xe chắn đường sang bên, rồi đưa taxi của Chip ra cổng →". Chip ngồi ngay trên taxi nên không thêm bong bóng gợi ý (bong bóng đè dải tiến độ khi game nằm trong khung trang chơi). Không popup chữ dài.
 - 390x844: thanh trên (màn, chặng, số nước / tối thiểu, sao còn giữ được), bãi rộng hết bề ngang (ô khoảng 50 px), thanh nút dưới (Đi lùi, Làm lại, Gợi ý, 3D) cao 56 px. 1440x900: bãi lớn (ô khoảng 100 px), cột bên phải có tiến độ sao, kỷ lục trên máy, lưới 40 màn và phím tắt.
 - Màn kết thúc: tiêu đề, 3 sao, điểm, "x nước · tối thiểu y", một câu nhắc cách lấy thêm sao, nút "Màn tiếp →", link "Chơi lại màn này", Chip ở thẻ kết quả (bộ khung tài liệu 43). Không phần thưởng, không đếm ngược, không tự chuyển màn.
 
