@@ -6302,6 +6302,8 @@ const it: Catalogue = {
         "Il controllo automatico ha trovato",
     "devlog.admin.failed":
         "Non è riuscito: forse qualcuno l’ha già gestita. L’elenco è stato ricaricato.",
+    "owngame.g9k-chip-courier.title":
+        "Chip Corriere",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Taxi: rompicapo delle auto",
 };

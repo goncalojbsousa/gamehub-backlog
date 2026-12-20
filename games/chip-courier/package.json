@@ -1,0 +1,28 @@
+{
+  "name": "chip-courier",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chip Giao Hàng / Chip Courier: mã nguồn game tự làm của Game9K, build ra public/g/chip-courier/",
+  "scripts": {
+    "dev": "vite --port=3010",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "preact": "^11.3.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/react": "^19.1.9",
+    "@types/react-dom": "^19.1.7",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.0"
+  }
+}
