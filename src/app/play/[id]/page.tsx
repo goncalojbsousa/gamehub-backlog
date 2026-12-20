@@ -1,5 +1,6 @@
 import { playPath } from '@/src/data/own-games';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
+import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import { defaultLocale } from '@/src/constants/locales';
 import { translations } from '@/src/constants/translations';
 import { minAge } from '@/src/data/age-ratings';
@@ -108,7 +109,7 @@ export default async function PlayGamePage({ params }: PageProps) {
     const sameKind = others.filter((g) => g.category === game.category);
     const pool = sameKind.length >= 3 ? sameKind : [...sameKind, ...others.filter((g) => g.category !== game.category)];
     const suggestions = pickLighter(pool, await loadSpeed(), hashIndex(game.id, Math.max(pool.length, 1)), 3)
-        .map((g) => ({ id: g.id, title: g.title, image: g.image }));
+        .map((g) => ({ id: g.id, title: g.title, image: g.image, ...(blockedForMinors(g.url) ? { tp: true } : {}) }));
 
     // "More like this": the same shelf first, then games that train the same
     // skill, in the selection's order turned a little per game so neighbours
@@ -125,7 +126,7 @@ export default async function PlayGamePage({ params }: PageProps) {
         .filter((g, i, all) => all.findIndex((o) => o.id === g.id) === i)
         .slice(0, MORE)
         // Chip hoa tiêu offers one of these only when it fits the player's own age.
-        .map((g) => ({ id: g.id, title: g.title, image: g.image, age: minAge(g, ratings[g.id]) }));
+        .map((g) => ({ id: g.id, title: g.title, image: g.image, age: minAge(g, ratings[g.id]), ...(blockedForMinors(g.url) ? { tp: true } : {}) }));
 
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
     const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);

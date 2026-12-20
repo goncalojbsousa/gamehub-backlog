@@ -6032,6 +6032,12 @@ const pt: Catalogue = {
         "Ligar a voz do Chip",
     "navi.voiceOff":
         "Desligar a voz do Chip",
+    "play.kidBlocked.title":
+        "Este jogo ainda não é para você",
+    "play.kidBlocked.text":
+        "Este jogo roda no site de outra editora, com as ferramentas de rastreamento dela. Experimente um jogo da Game9K:",
+    "play.kidBlocked.more":
+        "Mais jogos da Game9K",
 };
 
 export default pt;

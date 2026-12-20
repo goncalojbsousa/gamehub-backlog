@@ -1,6 +1,7 @@
 'use client'
 
 import { playHref } from '@/src/components/play/play-extras';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import Link from 'next/link';
 import { useState } from 'react';
 import { IoGameControllerOutline } from 'react-icons/io5';
@@ -101,6 +102,7 @@ export function PlayComboCard({
 
     return (
         <div
+            {...minorCardAttr(game.url)}
             className="group relative block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl"
             onPointerEnter={warm}
             onFocusCapture={warm}

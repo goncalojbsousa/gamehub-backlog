@@ -6032,6 +6032,12 @@ const zh: Catalogue = {
         "打开 Chip 的声音",
     "navi.voiceOff":
         "关闭 Chip 的声音",
+    "play.kidBlocked.title":
+        "这款游戏暂时不适合你",
+    "play.kidBlocked.text":
+        "这款游戏运行在其他发行商的网站上，并带有他们的统计工具。来试试 Game9K 的游戏吧：",
+    "play.kidBlocked.more":
+        "更多 Game9K 游戏",
 };
 
 export default zh;
