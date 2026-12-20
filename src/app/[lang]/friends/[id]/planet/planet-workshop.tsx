@@ -20,7 +20,7 @@ import { canRender3d } from '@/src/components/planet/can-render-3d';
 import { CubeIcon } from '@/src/components/planet/cube-icon';
 import { DAILY_CAP } from '@/src/lib/planet/progress';
 import { TOOL_IDS, isUnlocked, missingXp, needXp, share, unlockOf, unlockProgress, type WorkshopToolId } from '@/src/lib/planet/unlocks';
-import { MAX_ACTIONS, WORLD_VERSION, cleanName, type SavedAction, type SavedWorld } from '@/src/lib/planet/workshop';
+import { MAX_ACTIONS, WORLD_VERSION, cleanName, type SavedAction, type SavedWorld } from '@/src/lib/planet/workshop-world';
 import { sunElevation, terrariumSky, vietnamClock } from '@/src/lib/planet/workshop-earth';
 import { seasonalDecorOn, vnDayOf } from '@/src/lib/friends/seasonal-decor';
 import type { WorkshopView } from '@/src/lib/planet/workshop-server';
