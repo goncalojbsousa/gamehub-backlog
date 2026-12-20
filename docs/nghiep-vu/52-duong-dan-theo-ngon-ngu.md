@@ -256,38 +256,40 @@ Cookie `language` hiện đã được ghi (`locale-cookie-sync.tsx`) nên khôn
 
 ### `perf:budget` (kB gzip, cùng máy, cùng thư mục)
 
-| Trang | Trước | Sau | Ngân sách |
-|---|---|---|---|
-| `/` | 186.5 | 186.4 | 190 |
-| `/play/[id]` | 209.4 | 209.3 | 210 |
-| `/play` | 172.4 | 172.2 | 180 |
-| `/search` | 184.0 | 183.8 | 190 |
-| `/events` | 173.8 | 173.6 | 180 |
-| `/events/sky/[id]` | 171.9 | 171.7 | 180 |
-| `/events/christmas-season` | 169.1 | 169.0 | 175 |
-| `/daily` | 166.0 | 165.9 | 175 |
-| `/chip` | 172.7 | 172.5 | 175 |
-| `/chip/home` | 170.3 | 170.2 | 175 |
-| `/chip/garage` | 166.9 | 166.8 | 175 |
-| `/chip/family` | 159.4 | 159.3 | 165 |
-| `/leaderboard` | 159.7 | 159.6 | 165 |
-| `/games/v/[list]/[sort]/[page]` | 166.2 | 166.1 | 175 |
-| `/me/time` | 161.8 | 161.7 | 165 |
-| `/friends/[id]` | 217.8 | 217.6 | 220 |
-| `/friends/[id]/planet` | 154.5 | 154.5 | 155 |
-| `/friends/[id]/story` | 162.5 | 162.4 | 170 |
-| `/friends/[id]/story/[chapter]` | 160.9 | 160.8 | 170 |
-| `/friends` | 166.2 | 166.1 | 170 |
-| `/universe` | 163.8 | 163.7 | 170 |
-| `/universe/[groupId]` | 165.9 | 165.8 | 170 |
-| `/friends/[id]/journey/system` | 174.9 | 174.7 | 180 |
-| `/friends/[id]/journey/[planet]` | 175.0 | 174.9 | 180 |
-| `/journey/system` | 174.9 | 174.7 | 180 |
-| `/journey/[planet]` | 175.0 | 174.9 | 180 |
-| `/journey/system/lab` | 181.9 | 181.7 | 185 |
-| `/friends/[id]/journey/system/lab` | 181.9 | 181.7 | 185 |
-| `/journey/sky` | 166.5 | 166.3 | 175 |
-| `/studio` | 199.3 | 199.1 | 205 |
-| `/gamification` | 165.6 | 165.5 | 170 |
-| `/(legal)/parents` | 159.7 | 159.6 | 165 |
-| `/support` | 165.3 | 165.2 | 170 |
+"Trước" là `main` ở a590760 (đã có #221, #222, #226), "sau" là nhánh này đã gộp main đó. Đo ở hai thư mục khác nhau, cùng một mã có thể lệch tới 0,6 kB, nên chỉ so trong cùng thư mục.
+
+| Trang | Trước | Sau | Chênh | Ngân sách |
+|---|---|---|---|---|
+| `/` | 186.6 | 186.4 | -0.2 | 190 |
+| `/play/[id]` | 209.4 | 209.4 | +0.0 | 210 |
+| `/play` | 172.4 | 172.2 | -0.2 | 180 |
+| `/search` | 184.0 | 183.8 | -0.2 | 190 |
+| `/events` | 173.8 | 173.6 | -0.2 | 180 |
+| `/events/sky/[id]` | 171.9 | 171.7 | -0.2 | 180 |
+| `/events/christmas-season` | 169.1 | 169.0 | -0.1 | 175 |
+| `/daily` | 166.0 | 165.9 | -0.1 | 175 |
+| `/chip` | 172.7 | 172.5 | -0.2 | 175 |
+| `/chip/home` | 170.3 | 170.2 | -0.1 | 175 |
+| `/chip/garage` | 167.0 | 166.8 | -0.2 | 175 |
+| `/chip/family` | 159.4 | 159.3 | -0.1 | 165 |
+| `/leaderboard` | 159.7 | 159.6 | -0.1 | 165 |
+| `/games/v/[list]/[sort]/[page]` | 166.2 | 166.1 | -0.1 | 175 |
+| `/me/time` | 161.8 | 161.7 | -0.1 | 165 |
+| `/friends/[id]` | 217.8 | 217.6 | -0.2 | 220 |
+| `/friends/[id]/planet` | 154.5 | 154.5 | +0.0 | 155 |
+| `/friends/[id]/story` | 162.5 | 162.4 | -0.1 | 170 |
+| `/friends/[id]/story/[chapter]` | 160.9 | 160.8 | -0.1 | 170 |
+| `/friends` | 166.2 | 166.1 | -0.1 | 170 |
+| `/universe` | 163.8 | 163.7 | -0.1 | 170 |
+| `/universe/[groupId]` | 165.9 | 165.8 | -0.1 | 170 |
+| `/friends/[id]/journey/system` | 174.9 | 174.7 | -0.2 | 180 |
+| `/friends/[id]/journey/[planet]` | 175.0 | 174.9 | -0.1 | 180 |
+| `/journey/system` | 174.9 | 174.7 | -0.2 | 180 |
+| `/journey/[planet]` | 175.0 | 174.9 | -0.1 | 180 |
+| `/journey/system/lab` | 181.9 | 181.7 | -0.2 | 185 |
+| `/friends/[id]/journey/system/lab` | 181.9 | 181.7 | -0.2 | 185 |
+| `/journey/sky` | 166.5 | 166.3 | -0.2 | 175 |
+| `/studio` | 200.0 | 199.8 | -0.2 | 205 |
+| `/gamification` | 165.6 | 165.5 | -0.1 | 170 |
+| `/(legal)/parents` | 159.7 | 159.6 | -0.1 | 165 |
+| `/support` | 165.3 | 165.2 | -0.1 | 170 |
