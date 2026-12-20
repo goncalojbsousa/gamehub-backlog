@@ -153,6 +153,58 @@ for (const engine of ENGINES) {
             }
         });
 
+        // Owner 20/12/2026: the plow stops, Chip jumps out along a curve, climbs into the 9KShip, and the ship
+        // tilts 45° to the left (rotate −45°, nose up and left) and flies where its nose points.
+        test('the end: Chip jumps out of the stopped plow, boards the 9KShip, which tilts −45° and flies up and to the left', { timeout: 120_000 }, async () => {
+            for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+                const { page, context, errors } = await home(browser, viewport);
+                const scene = (name) => page.waitForFunction((n) => document.querySelector('.g9k-snow')?.dataset.scene === n, name, { timeout: 15_000 });
+                try {
+                    await page.locator('[data-testid="snow-show"]').waitFor({ timeout: 20_000 });
+                    // Skip to the end of the drive.
+                    await page.evaluate(() => {
+                        for (const a of document.querySelector('[data-testid="snow-plow"]').getAnimations()) a.finish();
+                    });
+                    await scene('jump');
+                    const plow = () => page.evaluate(() => { const p = document.querySelector('[data-testid="snow-plow"]'); return { src: p.getAttribute('src'), at: getComputedStyle(p).transform }; });
+                    const first = await plow();
+                    assert.match(first.src, /snow-plow-empty\.svg$/, 'Chip is out of the plow');
+                    await page.waitForTimeout(250);
+                    const chip = await page.evaluate(() => { const c = document.querySelector('[data-testid="snow-chip"]'); return { src: c.getAttribute('src'), taps: getComputedStyle(c).pointerEvents }; });
+                    assert.match(chip.src, /chip-cheer\.svg$/);
+                    assert.equal(chip.taps, 'none');
+                    assert.equal((await plow()).at, first.at, 'the plow has stopped');
+                    await scene('boarded');
+                    assert.equal(await page.locator('[data-testid="snow-chip"]').count(), 0, 'Chip is inside the ship');
+                    await scene('fly');
+                    const ship = () =>
+                        page.evaluate(() => {
+                            const s = document.querySelector('[data-testid="snow-ship"]');
+                            const m = new DOMMatrix(getComputedStyle(s).transform);
+                            return { angle: (Math.atan2(m.b, m.a) * 180) / Math.PI, x: m.e, y: m.f, taps: getComputedStyle(s).pointerEvents };
+                        });
+                    const start = await ship();
+                    assert.equal(start.taps, 'none');
+                    await page.waitForTimeout(1100);
+                    const tilted = await ship();
+                    assert.ok(Math.abs(tilted.angle + 45) < 1, `tilted ${tilted.angle}°`);
+                    await page.waitForTimeout(400);
+                    const later = await ship();
+                    assert.ok(Math.abs(later.angle + 45) < 1, `still ${later.angle}° while flying`);
+                    // Along its nose: as far left as up.
+                    const dx = later.x - tilted.x;
+                    const dy = later.y - tilted.y;
+                    assert.ok(dx < -5 && dy < -5 && Math.abs(dx - dy) < 1, `flies up and left (${dx}, ${dy})`);
+                    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+                    assert.ok(width <= viewport.width, `page is ${width}px on a ${viewport.width}px screen`);
+                    await page.locator('[data-testid="snow-show"]').waitFor({ state: 'detached', timeout: 10_000 });
+                    assert.deepEqual(errors, []);
+                } finally {
+                    await context.close();
+                }
+            }
+        });
+
         test('a tapped game wiggles, the phone buzzes once, and the game opens at once', { timeout: 60_000 }, async () => {
             const phone = PHONES.find((p) => p.name === 'Galaxy A55');
             const { defaultBrowserType: _d, viewport, ...rest } = phone.device;
