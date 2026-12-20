@@ -138,10 +138,10 @@ test('admin routes need an admin, and putting live swaps the arcade entry in the
 });
 
 test('the "changes needed" note of the expert board leads to the new-build form, and /studio links every live game to its builds', () => {
-    const expert = read('src/app/studio/studio-expert.tsx');
+    const expert = read('src/app/[lang]/studio/studio-expert.tsx');
     assert.ok(expert.includes('/studio/games/${x.gameSlug}/builds#new-build'));
-    assert.ok(read('src/app/studio/games/[slug]/builds/builds-view.tsx').includes('id="new-build"'));
-    assert.ok(read('src/app/studio/studio-view.tsx').includes('/studio/games/${g.gameSlug}/builds'));
+    assert.ok(read('src/app/[lang]/studio/games/[slug]/builds/builds-view.tsx').includes('id="new-build"'));
+    assert.ok(read('src/app/[lang]/studio/studio-view.tsx').includes('/studio/games/${g.gameSlug}/builds'));
 });
 
 test('the migration keeps builds immutable, one live and one open per game, no grants and an empty search_path', () => {
@@ -161,5 +161,5 @@ test('the trial frame uses the /play sandbox and only loads on demand', () => {
     const frame = read('src/components/studio-builds/build-frame.tsx');
     assert.ok(frame.includes('frameSandbox('));
     assert.ok(frame.includes('referrerPolicy="no-referrer"'));
-    assert.ok(read('src/app/studio/games/[slug]/builds/builds-view.tsx').includes("dynamic(() => import('@/src/components/studio-builds/build-frame')"));
+    assert.ok(read('src/app/[lang]/studio/games/[slug]/builds/builds-view.tsx').includes("dynamic(() => import('@/src/components/studio-builds/build-frame')"));
 });

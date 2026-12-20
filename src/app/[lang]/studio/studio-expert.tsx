@@ -7,7 +7,7 @@
  * (G1). Nothing here edits the expert track, and never who decided or signed.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { Icon, ui } from '@/src/components/studio-ui';
 import type { TranslationKey } from '@/src/constants/translations';

@@ -6,7 +6,7 @@
  * build the game had. The live build stays on the shelf the whole time.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
