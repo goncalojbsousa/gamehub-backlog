@@ -20,7 +20,7 @@ test('the home page carries only the starter; the show loads through import()', 
     assert.ok(loader.length < 4000, 'the starter stays tiny');
 });
 
-test('it waits, and it gives way: less motion, less data, weak devices, once a day, snowy months', () => {
+test('it waits, and it gives way: less motion, less data, weak devices, snowy months', () => {
     const loader = read('src/components/home/snow-plow/loader.tsx');
     for (const re of [/prefers-reduced-motion: reduce/, /saveData/, /2g/, /deviceMemory/, /hardwareConcurrency/, /requestIdleCallback/, /readyState === 'complete'/, /vnToday\(\)/, /month !== 12 && month > 2/]) {
         assert.match(loader, re);
@@ -133,4 +133,17 @@ test('the show stays light with more tiles: one timer for all of them, no setInt
     assert.equal((show.match(/setInterval\(/g) ?? []).length, 1);
     assert.doesNotMatch(show, /filter:/, 'no filter animations');
     assert.match(show, /maxTiles = \(viewportWidth: number\): number => \(viewportWidth < 640 \? 8 : 12\)/);
+});
+
+test('it repeats: a 5-second rest between rounds, every reload plays it again (no once-a-day stamp), and leaving the page disposes it', () => {
+    const loader = read('src/components/home/snow-plow/loader.tsx');
+    const show = read('src/components/home/snow-plow/show.ts');
+    assert.doesNotMatch(loader, /setItem\(/, 'no day stamp any more');
+    assert.match(loader, /startSnowPlow\(/);
+    assert.match(loader, /show\?\.dispose\(\)/);
+    assert.match(show, /export const REST_MS = 5000;/);
+    // Skip and Esc end the loop for the page view; scroll, resize and the tab end only the round.
+    assert.match(show, /skip\.addEventListener\('click', onSkip\)/);
+    assert.match(show, /e\.key === 'Escape'\) dispose\(\)/);
+    assert.match(show, /root\.getAnimations\(\{ subtree: true \}\)/, 'every animation of a round is cancelled');
 });

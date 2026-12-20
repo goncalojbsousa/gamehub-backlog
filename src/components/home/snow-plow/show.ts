@@ -12,8 +12,9 @@
  * Rules kept (docs/quy-tac 01 P2, P6; skills game9k-player-delight, game9k-fast-load):
  *  - the game comes first: every layer here lets taps through (pointer-events: none), so a frozen
  *    tile is still one tap from its game; only the suggestion bubbles and "Bỏ qua" take taps;
- *  - no pressure: no countdown, no "sắp mất"; it plays once a day, ~15–20 seconds, and stops at
- *    once on "Bỏ qua", Esc, a scroll, a resize or a tab switch, leaving nothing behind;
+ *  - no pressure: no countdown, no "sắp mất"; a round lasts ~15–20 seconds and repeats after a
+ *    5-second rest (owner 20/12/2026, also on every reload); "Bỏ qua" or Esc ends it for the page
+ *    view, and a scroll, a resize or a tab switch ends the round at once, leaving nothing behind;
  *  - light: plain DOM and the Web Animations API on transform, opacity and clip-path only; the
  *    whole route is planned once, the plow is one animation, and one timer drives the snow spray
  *    and the bubbles for every tile (no timer per tile); two SVGs loaded only now; no library.
@@ -287,8 +288,18 @@ function startPoint(plowH: number): Point {
 /** A tile's game link: the tile itself, or the link inside a card marked as a whole. */
 const linkOf = (tile: HTMLElement): string => (tile instanceof HTMLAnchorElement ? tile.href : (tile.querySelector('a[href]') as HTMLAnchorElement | null)?.href ?? '');
 
-/** Runs the show once; resolves when it ends or is stopped. Returns false when there is nothing to plow. */
-export function runSnowPlow(text: SnowShowText): Promise<boolean> {
+interface Round {
+    /** Resolves true when the round played to its end, false when it was stopped. */
+    done: Promise<boolean>;
+    stop: () => void;
+    startY: number;
+}
+
+/**
+ * One round: freeze every tile on the screen, plow them all, fly off. Null when there is nothing to
+ * plow. A round only draws; the events that end it (scroll, resize, tab, Esc) are the loop's, below.
+ */
+function playRound(text: SnowShowText, onSkip: () => void): Round | null {
     const vw = window.innerWidth;
     const top = barBottom();
     const found: { tile: HTMLElement; box: Box }[] = [];
@@ -298,7 +309,7 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
         const box = shownBox(tile, top);
         if (box && linkOf(tile)) found.push({ tile, box });
     }
-    if (!found.length) return Promise.resolve(false);
+    if (!found.length) return null;
     // Keep the first tiles in reading order, up to the limit.
     const rows = rowsOf(found.map((f) => f.box));
     const tiles = rows.flat().slice(0, maxTiles(vw)).map((i) => found[i]);
@@ -311,8 +322,6 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
         { plowW: PLOW_W, plowH: PLOW_H, view: { left: window.scrollX, top: window.scrollY + top, width: vw, height: window.innerHeight - top }, v0: V_START * k, v1: V_END * k },
     );
 
-    const style = document.createElement('style');
-    style.textContent = css;
     const root = document.createElement('div');
     root.className = 'g9k-snow';
     root.setAttribute('role', 'region');
@@ -321,7 +330,6 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
     root.dataset.tiles = String(tiles.length);
     // As tall as the page and clipped, so neither the plow at a turn nor the ship makes the page scroll sideways.
     root.style.height = `${document.documentElement.scrollHeight}px`;
-    document.head.appendChild(style);
     document.body.appendChild(root);
 
     const running = new Set<Animation>();
@@ -331,43 +339,25 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
     const finished = new Promise<boolean>((resolve) => (done = resolve));
 
     const startY = window.scrollY;
-    const w0 = window.innerWidth;
-    const h0 = window.innerHeight;
-    const stop = () => {
+    const stop = (played = false) => {
         if (stopped) return;
         stopped = true;
-        for (const a of running) a.cancel();
-        for (const id of timers) window.clearTimeout(id);
         window.clearInterval(loop);
+        for (const id of timers) window.clearTimeout(id);
+        timers.clear();
+        // Every animation of the round goes with it, finished ones held by fill too: nothing piles up over rounds.
+        for (const a of running) a.cancel();
+        for (const a of root.getAnimations({ subtree: true })) a.cancel();
+        running.clear();
         root.remove();
-        style.remove();
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onResize);
-        window.removeEventListener('keydown', onKey);
-        document.removeEventListener('visibilitychange', stop);
-        done(true);
+        done(played);
     };
-    const onScroll = () => {
-        if (Math.abs(window.scrollY - startY) > 24) stop();
-    };
-    // A phone's address bar sliding in or out changes the height a little: only a real resize
-    // (another width, or the height by more than the bar) stops the show. It used to stop at once on phones.
-    const onResize = () => {
-        if (Math.abs(window.innerWidth - w0) > 1 || Math.abs(window.innerHeight - h0) > 160) stop();
-    };
-    const onKey = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') stop();
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    window.addEventListener('keydown', onKey);
-    document.addEventListener('visibilitychange', stop);
 
     const skip = document.createElement('button');
     skip.type = 'button';
     skip.className = 'skip';
     skip.textContent = text.skip;
-    skip.addEventListener('click', stop);
+    skip.addEventListener('click', onSkip);
     root.appendChild(skip);
 
     const play = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions): Animation | null => {
@@ -528,9 +518,105 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
                 { opacity: 1, transform: `translate(${window.scrollX + window.innerWidth + 40}px,${window.scrollY - 120}px) rotate(18deg) scale(.8)` },
             ], { duration: 1800, easing: 'ease-in' }),
         );
+        if (stopped) return;
         await wait(1500);
-        stop();
+        stop(true);
     })();
 
-    return finished;
+    return { done: finished, stop: () => stop(false), startY };
+}
+
+/** Rest between two rounds, and the wait after a scroll, a resize or coming back to the tab. */
+export const REST_MS = 5000;
+
+export interface SnowShow {
+    /** Stops for good and removes everything (leaving the home page). */
+    dispose: () => void;
+}
+
+/**
+ * "Chip ủi tuyết trên Game9K" in a loop (owner 20/12/2026): when a round has plowed every tile,
+ * Chip flies off, rests REST_MS, then the tiles on the screen freeze again and a new round starts,
+ * slowing down evenly like the first.
+ *  - "Bỏ qua" or Esc: no more rounds for this page view (a reload starts it again);
+ *  - a scroll ends the round and clears it; a new one starts once the player has stayed at the
+ *    top of the page for REST_MS;
+ *  - tab hidden: stop; back on the tab, REST_MS, then again;
+ *  - a real resize (not the phone's address bar): stop, REST_MS, then again on the new layout;
+ *  - less motion asked for (also if switched on meanwhile): nothing.
+ * Between rounds nothing of the show is left in the page: no element, no animation, no timer but one.
+ */
+export function startSnowPlow(text: SnowShowText): SnowShow {
+    const style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let round: Round | null = null;
+    let timer = 0;
+    let disposed = false;
+    let w0 = window.innerWidth;
+    let h0 = window.innerHeight;
+
+    const abort = () => {
+        round?.stop();
+        round = null;
+    };
+    const later = (ms: number) => {
+        window.clearTimeout(timer);
+        timer = disposed ? 0 : window.setTimeout(begin, ms);
+    };
+    const begin = () => {
+        timer = 0;
+        if (disposed || round || document.visibilityState !== 'visible' || calm.matches || window.scrollY > 40) return;
+        const r = playRound(text, dispose);
+        if (!r) return;
+        round = r;
+        void r.done.then((played) => {
+            if (round !== r) return;
+            round = null;
+            if (played) later(REST_MS);
+        });
+    };
+    const onScroll = () => {
+        if (round && Math.abs(window.scrollY - round.startY) <= 24) return;
+        abort();
+        // Every scroll restarts the wait: a new round only once the player stays at the top.
+        later(REST_MS);
+    };
+    // A phone's address bar sliding in or out changes the height a little: only a real resize
+    // (another width, or the height by more than the bar) counts. It used to stop the show on phones.
+    const onResize = () => {
+        if (Math.abs(window.innerWidth - w0) <= 1 && Math.abs(window.innerHeight - h0) <= 160) return;
+        w0 = window.innerWidth;
+        h0 = window.innerHeight;
+        abort();
+        later(REST_MS);
+    };
+    const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') dispose();
+    };
+    const onVisibility = () => {
+        abort();
+        if (document.visibilityState === 'visible') later(REST_MS);
+        else window.clearTimeout(timer);
+    };
+    function dispose() {
+        if (disposed) return;
+        disposed = true;
+        abort();
+        window.clearTimeout(timer);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onResize);
+        window.removeEventListener('keydown', onKey);
+        window.removeEventListener('pagehide', dispose);
+        document.removeEventListener('visibilitychange', onVisibility);
+        style.remove();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pagehide', dispose);
+    document.addEventListener('visibilitychange', onVisibility);
+    begin();
+    return { dispose };
 }

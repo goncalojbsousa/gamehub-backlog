@@ -3,7 +3,8 @@
 // Guards: a frozen tile still opens its game on a tap; "Bỏ qua" is thumb-sized and clears
 // everything; the suggestion is a real link to that game; nothing scrolls sideways; asking for
 // less motion means no show at all. Owner 20/12/2026: every tile on the screen, not only the
-// first row; the plow slows down evenly; it runs on phones too; FPS with the CPU 4× slower. Service workers are blocked: once public/sw.js claims the page,
+// first row; the plow slows down evenly; it runs on phones too; FPS with the CPU 4× slower; it
+// repeats after a 5-second rest and on every reload, and nothing piles up over the rounds. Service workers are blocked: once public/sw.js claims the page,
 // WebKit sends requests through it and page.route stops answering (see moments.test.mjs).
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,6 +36,47 @@ async function home(browser, viewport, { reducedMotion = 'no-preference', ...opt
     return { page, context, errors };
 }
 
+/**
+ * The home page on a fake clock set inside the snowy months (Playwright's page.clock), without the
+ * test switch unless `force`: so a reload is judged like a real visit. Device numbers are pinned,
+ * as CI machines report few cores.
+ */
+async function clockHome(browser, viewport, { force = true } = {}) {
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', serviceWorkers: 'block' });
+    await context.addInitScript((force) => {
+        Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, get: () => 8 });
+        Object.defineProperty(navigator, 'deviceMemory', { configurable: true, get: () => 8 });
+        if (force) localStorage.setItem('game9k.snowPlow', 'force');
+    }, force);
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.clock.install({ time: new Date('2026-12-20T03:00:00Z') });
+    await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (route) =>
+        route.request().resourceType() === 'image' ? route.fulfill({ contentType: 'image/svg+xml', body: TILE }) : route.abort(),
+    );
+    await page.route('**/api/auth/session', (route) => route.fulfill({ json: {} }));
+    await page.goto(`${BASE}/`, { waitUntil: 'load', timeout: 45_000 });
+    return { page, context, errors };
+}
+
+/** Plays the current round to its end quickly: finishes its animations and moves the fake clock on. */
+async function finishRound(page) {
+    const show = page.locator('[data-testid="snow-show"]');
+    for (let i = 0; i < 60 && (await show.count()); i++) {
+        await page.evaluate(() => {
+            for (const a of document.querySelector('.g9k-snow')?.getAnimations({ subtree: true }) ?? []) {
+                if (a.effect.getComputedTiming().endTime !== Infinity) a.finish();
+            }
+        });
+        await page.clock.runFor(500);
+    }
+    assert.equal(await show.count(), 0, 'the round ended');
+}
+
+const leftovers = (page) =>
+    page.evaluate(() => ({ nodes: document.querySelectorAll('*').length, animations: document.getAnimations().length, snow: document.querySelectorAll('.g9k-snow, .g9k-snow *').length }));
+
 async function check(page, viewport, shot) {
     const show = page.locator('[data-testid="snow-show"]');
     await show.waitFor({ timeout: 20_000 });
@@ -59,7 +101,8 @@ async function check(page, viewport, shot) {
     const bubble = await page.evaluate(() => {
         const all = [...document.querySelectorAll('[data-testid="snow-cta"]')];
         const a = all[all.length - 1];
-        return a ? { href: a.getAttribute('href'), height: a.getBoundingClientRect().height } : null;
+        // Layout height: a bubble popping in is scaled for a moment.
+        return a ? { href: a.getAttribute('href'), height: a.offsetHeight } : null;
     });
     assert.ok(bubble, 'a suggestion is showing');
     assert.match(bubble.href, /\/play\//);
@@ -226,6 +269,63 @@ for (const engine of ENGINES) {
                 }
             });
         }
+
+        test('a loop: 5 seconds after a round a new one starts; after 3 rounds nothing has piled up', { timeout: 120_000 }, async () => {
+            const { page, context, errors } = await clockHome(browser, { width: 1440, height: 900 });
+            const show = page.locator('[data-testid="snow-show"]');
+            try {
+                await show.waitFor({ timeout: 20_000 });
+                let first;
+                for (let round = 1; round <= 3; round++) {
+                    await finishRound(page);
+                    const left = await leftovers(page);
+                    assert.equal(left.snow, 0, `round ${round}: no node of the show is left`);
+                    first ??= left;
+                    assert.ok(left.nodes <= first.nodes, `round ${round}: ${left.nodes} nodes, ${first.nodes} after the first`);
+                    assert.ok(left.animations <= first.animations, `round ${round}: ${left.animations} animations, ${first.animations} after the first`);
+                    await page.clock.runFor(4500);
+                    assert.equal(await show.count(), 0, 'still resting at 4.5 s');
+                    await page.clock.runFor(1000);
+                    assert.equal(await show.count(), 1, `round ${round + 1} started about 5 s later`);
+                }
+                assert.deepEqual(errors, []);
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('"Bỏ qua" ends the loop for this page view; a scroll ends only the round', { timeout: 90_000 }, async () => {
+            const { page, context } = await clockHome(browser, { width: 390, height: 844 });
+            const show = page.locator('[data-testid="snow-show"]');
+            try {
+                await show.waitFor({ timeout: 20_000 });
+                // A scroll clears the round at once; back at the top and still for 5 s, a new round.
+                await page.mouse.wheel(0, 400);
+                await show.waitFor({ state: 'detached', timeout: 5_000 });
+                assert.equal((await leftovers(page)).snow, 0);
+                await page.evaluate(() => window.scrollTo(0, 0));
+                await page.clock.runFor(5500);
+                await show.waitFor({ timeout: 5_000 });
+                await show.getByRole('button', { name: 'Bỏ qua' }).click();
+                await show.waitFor({ state: 'detached', timeout: 5_000 });
+                await page.clock.runFor(15_000);
+                assert.equal(await show.count(), 0, 'no new round after "Bỏ qua"');
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('a reload plays it again: no once-a-day limit (fake date in the snowy months, no test switch)', { timeout: 90_000 }, async () => {
+            const { page, context } = await clockHome(browser, { width: 390, height: 844 }, { force: false });
+            const show = page.locator('[data-testid="snow-show"]');
+            try {
+                await show.waitFor({ timeout: 20_000 });
+                await page.reload({ waitUntil: 'load' });
+                await show.waitFor({ timeout: 20_000 });
+            } finally {
+                await context.close();
+            }
+        });
 
         test('less motion asked for: no show at all', { timeout: 60_000 }, async () => {
             const { page, context } = await home(browser, { width: 390, height: 844 }, { reducedMotion: 'reduce' });
