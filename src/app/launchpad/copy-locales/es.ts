@@ -54,6 +54,7 @@ const es: LaunchpadCopy = {
     minorNote: 'Elegir una cantidad y probar antes es para cuentas de 18 años o más.',
     signIn: 'Inicia sesión para seguir',
     failed: 'No se guardó. Inténtalo de nuevo.',
+    loadFailed: 'No se pudo cargar tu elección. Recarga la página.',
 
     stTitle: 'Planes de versión',
     stLead: 'Pon el plan de tu próxima versión en el Launchpad, para que los jugadores lo sigan y Game9K o un patrocinador puedan considerar financiarlo.',

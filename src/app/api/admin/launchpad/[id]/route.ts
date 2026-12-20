@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
-import { adminActionSchema, adminActions, currentMilestone, needsNote, type RoundStatus } from '@/src/lib/launchpad/rules';
+import { adminActionSchema, adminActions, currentMilestone, needsNote, vnDate, type RoundStatus } from '@/src/lib/launchpad/rules';
 import { LAUNCHPAD_TAG, isRoundId } from '@/src/lib/launchpad/server';
 import { clientIp } from '@/src/lib/studio/server';
 import { logAdminAction } from '@/src/utils/adminLogger';
@@ -29,6 +29,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         const current = currentMilestone(round.milestones);
         const from = round.status as RoundStatus;
         if (!adminActions(from, current).includes(action)) return { error: 'bad_state' };
+        // A plan that waited too long for review may open with a milestone already late: ask for new dates instead.
+        if (action === 'open' && round.milestones.some((m) => m.dueOn.toISOString().slice(0, 10) <= vnDate())) return { error: 'dates' };
         const now = new Date();
         const by = { reviewedById: admin.id, updatedAt: now };
         let to = from;

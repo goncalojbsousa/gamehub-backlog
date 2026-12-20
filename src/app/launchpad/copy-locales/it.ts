@@ -54,6 +54,7 @@ const it: LaunchpadCopy = {
     minorNote: 'Scegliere un importo e provare in anteprima è riservato agli account di almeno 18 anni.',
     signIn: 'Accedi per seguire',
     failed: 'Non salvato. Riprova.',
+    loadFailed: 'Impossibile caricare la tua scelta. Ricarica la pagina.',
 
     stTitle: 'Piani di versione',
     stLead: 'Pubblica sul Launchpad il piano della tua prossima versione, così i giocatori possono seguirlo e Game9K o uno sponsor possono valutare se finanziarlo.',

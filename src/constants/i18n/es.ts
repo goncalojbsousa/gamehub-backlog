@@ -6038,6 +6038,30 @@ const es: Catalogue = {
         "Este juego funciona en el sitio de otra editorial, con sus propias herramientas de seguimiento. Prueba un juego de Game9K:",
     "play.kidBlocked.more":
         "Más juegos de Game9K",
+    "studio.err.withdrawLocked":
+        "Este juego ya se retiró o fue rechazado, así que no se puede retirar. Recarga la página.",
+    "studio.err.claimLocked":
+        "Esta reclamación ya tiene respuesta o está cerrada, así que no se puede enviar otra objeción.",
+    "studio.err.forbidden":
+        "Ya no tienes acceso a este estudio: quizá lo dejaste o está en pausa. Recarga el portal de estudios.",
+    "studio.err.session":
+        "Tu sesión ha caducado. Inicia sesión de nuevo y vuelve a intentarlo; lo que escribiste sigue en esta página.",
+    "studio.err.message":
+        "El mensaje debe tener entre 1 y 2.000 caracteres.",
+    "studio.err.suspended":
+        "El estudio de este juego está en pausa, así que no se puede aprobar. Reactiva el estudio primero.",
+    "stq.staleState":
+        "Otra persona acaba de gestionar este envío. La lista se recargó; revisa su nuevo estado.",
+    "stq.confirmApprove":
+        "¿Aprobar este juego? Se mostrará a jugadores reales en una prueba de 14 días.",
+    "stq.confirmReject":
+        "¿Rechazar este juego? Tras un rechazo, el estudio solo puede volver a enviarlo una vez.",
+    "studio.offShelf":
+        "No está en la estantería ahora",
+    "studio.sent":
+        "Juego enviado. Un revisor responderá en un máximo de {max} días hábiles; sigue su estado y el hilo de Comentarios abajo.",
+    "studio.err.rights":
+        "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
 };
 
 export default es;

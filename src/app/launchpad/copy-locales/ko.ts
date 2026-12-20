@@ -54,6 +54,7 @@ const ko: LaunchpadCopy = {
     minorNote: '금액 선택과 미리 테스트하기는 18세 이상 계정만 할 수 있어요.',
     signIn: '로그인하고 팔로우하기',
     failed: '저장하지 못했어요. 다시 시도해 주세요.',
+    loadFailed: '선택한 내용을 불러오지 못했어요. 페이지를 새로고침해 주세요.',
 
     stTitle: '버전 계획',
     stLead: '다음 버전 계획을 Launchpad에 올리면 플레이어가 팔로우할 수 있고, Game9K나 후원사가 자금 지원을 검토할 수 있어요.',

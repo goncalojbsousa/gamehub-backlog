@@ -43,6 +43,7 @@ export function StudioView() {
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
     const [joinLink, setJoinLink] = useState(false);
+    const [sent, setSent] = useState(false);
     const [here, setHere] = useState('/studio');
 
     const load = useCallback(async () => {
@@ -57,7 +58,15 @@ export function StudioView() {
     }, [status, load]);
 
     useEffect(() => {
-        setJoinLink(new URLSearchParams(window.location.search).has('join'));
+        const params = new URLSearchParams(window.location.search);
+        setJoinLink(params.has('join'));
+        if (params.has('sent')) {
+            // Said once after /studio/submit, then dropped from the address so a reload does not repeat it.
+            setSent(true);
+            params.delete('sent');
+            const rest = params.toString();
+            window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''));
+        }
         setHere(window.location.pathname + window.location.search);
     }, []);
 
@@ -127,6 +136,11 @@ export function StudioView() {
                                 </button>
                             </div>
                         )}
+                        {sent && (
+                            <p role="status" className={`${ui.card} text-[17px] text-color_text`}>
+                                {t('studio.sent', { max: QA_WORKING_DAYS })}
+                            </p>
+                        )}
                         {studios && canOpen && joinLink && <StudioJoin onJoined={() => void load()} />}
                         {!studios && !failed && <div aria-hidden="true" className={`${ui.card} h-64 animate-pulse motion-reduce:animate-none`} />}
                         {studios?.map((s) => (
@@ -187,10 +201,14 @@ export function StudioView() {
                                                                     <Icon name="chart" className="h-4 w-4" />
                                                                     {t('studio.viewStats')}
                                                                 </Link>
-                                                                <Link href={`/play/${g.gameSlug}`} className={ui.secondary}>
-                                                                    <Icon name="play" className="h-4 w-4" />
-                                                                    {t('studio.openGame')}
-                                                                </Link>
+                                                                {g.live ? (
+                                                                    <Link href={`/play/${g.gameSlug}`} className={ui.secondary}>
+                                                                        <Icon name="play" className="h-4 w-4" />
+                                                                        {t('studio.openGame')}
+                                                                    </Link>
+                                                                ) : (
+                                                                    <Pill tone="muted">{t('studio.offShelf')}</Pill>
+                                                                )}
                                                             </>
                                                         )}
                                                         {g.canResubmit && (

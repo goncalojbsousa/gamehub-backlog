@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
-import { RESUBMIT_NO_NOTE, canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { MAX_WAITING, RESUBMIT_NO_NOTE, canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
 import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
@@ -50,6 +50,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { studioId: true, status: true, rejectedCount: true } }).catch(() => null);
     if (!row || !(await studioRole(user.id, row.studioId))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     if (!canResubmit(row.status as SubmissionStatus, row.rejectedCount)) return NextResponse.json({ error: 'locked' }, { status: 409 });
+    // A resubmission joins the same queue as a new game, so it counts against the same cap.
+    const waiting = await prisma.gameSubmission.count({ where: { studioId: row.studioId, status: { in: ['SUBMITTED', 'IN_QA'] } } });
+    if (waiting >= MAX_WAITING) return NextResponse.json({ error: 'waiting' }, { status: 429 });
 
     const { declaration, changeNote, ...game } = parsed.data;
     // P0: also the host this request came to (a custom domain the list does not know yet).
