@@ -7,7 +7,7 @@ Ngày: 16/12/2026. Chủ dự án yêu cầu: mọi tính năng phải bám 10 �
 | # | Điều | Bằng chứng trong sản phẩm |
 |---|---|---|
 | 1 | Chỉ giải trí lành mạnh | `REMOVED_CATEGORIES`, `REMOVED_GAME_IDS`; studio không chọn được thể loại này; test chặn tên cờ bạc |
-| 2 | Game được chọn lọc | 305 game chọn từ hơn 20.000 ([luật chọn](09-tuyen-chon-game.md)); tỷ lệ người chơi thích trên thẻ; điểm Q và lý do; `/admin` duyệt game studio |
+| 2 | Game được chọn lọc | Hơn 1.970 game chọn từ hơn 20.000, khoảng 300 game bày lên kệ ([luật chọn](09-tuyen-chon-game.md)); tỷ lệ người chơi thích trên thẻ; điểm Q và lý do; `/admin` duyệt game studio |
 | 3 | Thấy mình tiến bộ | Cấp độ, huy hiệu, 6 kỹ năng, chuỗi ngày có ngày nghỉ, tổng kết |
 | 4 | Chơi cùng nhóm bạn | `/friends`, link thách đấu; không có chat |
 | 5 | Cha mẹ yên tâm | 60 phút mỗi game, 180 phút mỗi ngày; hồ sơ riêng tư; nhãn tuổi 12+, 16+ và 18+ chặn theo năm sinh |

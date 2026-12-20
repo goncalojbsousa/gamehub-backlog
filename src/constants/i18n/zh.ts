@@ -2350,7 +2350,7 @@ const zh: Catalogue = {
     "roadmap.item.4.0.0.description":
         "面向所有玩家的 Game9K：打开即玩，看见自己的进步，一条链接约朋友。",
     "roadmap.item.4.0.0.features.1":
-        "1500+ 款即玩游戏，按质量分 Q 精选",
+        "1970+ 款即玩游戏，按质量分 Q 精选",
     "roadmap.item.4.0.0.features.2":
         "成绩卡、纪录和链接好友挑战",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const zh: Catalogue = {
     "about.reason2Title":
         "精选游戏",
     "about.reason2Text":
-        "从发行商的两万多款游戏中，只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
+        "从发行商的两万多款游戏中精选了 1970 多款，其中只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
     "about.reason3Title":
         "边玩边看到进步",
     "about.reason3Text":

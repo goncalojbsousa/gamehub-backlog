@@ -22,7 +22,7 @@ import {
 export * from './gamePlanIntent';
 
 /**
- * Server half of the Game Plan: picks games from the catalogue (2,000+ games,
+ * Server half of the Game Plan: picks games from the catalogue (1,970+ games,
  * which client components must not bundle). `/search` builds the plan on the
  * server and hands it to the panel.
  */

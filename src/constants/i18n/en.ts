@@ -2350,7 +2350,7 @@ const en: Catalogue = {
     "roadmap.item.4.0.0.description":
         "Game9K for every player: open and play, see your progress, and bring friends with one link.",
     "roadmap.item.4.0.0.features.1":
-        "1,500+ instant-play games, curated by a quality score Q",
+        "1,970+ instant-play games, curated by a quality score Q",
     "roadmap.item.4.0.0.features.2":
         "Result cards, records and friend challenges by link",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const en: Catalogue = {
     "about.reason2Title":
         "Carefully chosen games",
     "about.reason2Text":
-        "Only about 300 games make the shelves, out of more than 20,000 from publishers. The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
+        "Over 1,970 games, chosen from more than 20,000 from publishers; only about 300 of the best make the shelves. The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
     "about.reason3Title":
         "Play and see yourself improve",
     "about.reason3Text":

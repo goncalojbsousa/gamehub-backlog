@@ -2350,7 +2350,7 @@ const ko: Catalogue = {
     "roadmap.item.4.0.0.description":
         "모두를 위한 Game9K: 열면 바로 플레이, 성장이 보이고, 링크 하나로 친구 초대.",
     "roadmap.item.4.0.0.features.1":
-        "품질 점수 Q로 고른 즉시 플레이 게임 1,500개 이상",
+        "품질 점수 Q로 고른 즉시 플레이 게임 1,970개 이상",
     "roadmap.item.4.0.0.features.2":
         "결과 카드, 기록, 링크로 친구에게 도전",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const ko: Catalogue = {
     "about.reason2Title":
         "엄선한 게임",
     "about.reason2Text":
-        "배급사의 2만여 개 게임 중 약 300개만 진열해요. 품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
+        "배급사의 2만여 개 게임 중 1,970개 이상을 골랐고, 그중 약 300개만 진열해요. 품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
     "about.reason3Title":
         "놀면서 성장이 보여요",
     "about.reason3Text":

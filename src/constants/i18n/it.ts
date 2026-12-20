@@ -2350,7 +2350,7 @@ const it: Catalogue = {
     "roadmap.item.4.0.0.description":
         "Game9K per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici con un link.",
     "roadmap.item.4.0.0.features.1":
-        "Oltre 1.500 giochi istantanei, selezionati con il punteggio di qualità Q",
+        "Oltre 1.970 giochi istantanei, selezionati con il punteggio di qualità Q",
     "roadmap.item.4.0.0.features.2":
         "Schede risultato, record e sfide agli amici via link",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const it: Catalogue = {
     "about.reason2Title":
         "Giochi scelti",
     "about.reason2Text":
-        "Solo circa 300 giochi arrivano sugli scaffali, su oltre 20.000 degli editori. Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
+        "Oltre 1.970 giochi, scelti tra oltre 20.000 degli editori; solo circa 300 dei migliori arrivano sugli scaffali. Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
     "about.reason3Title":
         "Gioca e vedi i tuoi progressi",
     "about.reason3Text":
