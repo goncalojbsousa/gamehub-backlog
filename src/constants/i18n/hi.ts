@@ -6240,6 +6240,8 @@ const hi: Catalogue = {
         "स्वचालित जाँच में मिला",
     "devlog.admin.failed":
         "नहीं हो सका: शायद किसी और ने कर दिया। सूची फिर से लोड हुई।",
+    "owngame.g9k-chip-courier.title":
+        "Chip कूरियर",
 };
 
 export default hi;

@@ -12,7 +12,8 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md),
  * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md),
  * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md),
- * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md).
+ * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md),
+ * 'g9k-chip-courier' in 20270121090000_own_game_chip_courier (docs/nghiep-vu/58-chip-giao-hang.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -167,6 +168,14 @@ export const ownGames: PlayComboGame[] = [
         description: 'Kéo và xoay chuỗi hạt trên lưới để giấu các hạt cam sợ nước vào trong, cho chúng chạm nhau. 11 màn, từ 8 hạt tới các chuỗi chuẩn của giới khoa học. 2D folding puzzle (HP model).',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-chip-courier',
+        title: 'Chip Giao Hàng',
+        url: '/g/chip-courier/index.html',
+        image: '/g/covers/chip-courier.png',
+        description: 'Lái xe cùng Chip qua thị trấn kênh đào 3D, giao hàng đúng thứ tự trước khi hết giờ, ném trúng tâm để nhân đôi điểm. 3D delivery driving.',
+        category: 'racing',
+    },
 ];
 
 /**
@@ -252,6 +261,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-do-min': ['LOGIC'],
     'g9k-noi-so': ['REFLEX', 'MATH'],
     'g9k-gap-chuoi': ['LOGIC'],
+    'g9k-chip-courier': ['REFLEX', 'LOGIC'],
 };
 
 /**

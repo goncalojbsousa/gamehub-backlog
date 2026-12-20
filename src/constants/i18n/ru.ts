@@ -6240,6 +6240,8 @@ const ru: Catalogue = {
         "Автопроверка нашла",
     "devlog.admin.failed":
         "Не получилось: возможно, кто-то уже обработал. Список обновлён.",
+    "owngame.g9k-chip-courier.title":
+        "Курьер Chip",
 };
 
 export default ru;

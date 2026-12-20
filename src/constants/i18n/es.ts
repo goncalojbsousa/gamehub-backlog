@@ -6240,6 +6240,8 @@ const es: Catalogue = {
         "La revisión automática encontró",
     "devlog.admin.failed":
         "No se pudo: quizá otra persona ya lo hizo. La lista se recargó.",
+    "owngame.g9k-chip-courier.title":
+        "Chip Mensajero",
 };
 
 export default es;

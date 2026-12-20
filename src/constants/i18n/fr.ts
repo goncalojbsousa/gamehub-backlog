@@ -6240,6 +6240,8 @@ const fr: Catalogue = {
         "La vérification automatique a trouvé",
     "devlog.admin.failed":
         "Échec : quelqu’un l’a peut-être déjà traité. La liste a été rechargée.",
+    "owngame.g9k-chip-courier.title":
+        "Chip Livreur",
 };
 
 export default fr;

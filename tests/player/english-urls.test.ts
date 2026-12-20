@@ -39,7 +39,8 @@ const APPROVED = new Set(
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
     complete current role unlink
-    devlogs notify notices`.split(/\s+/).filter(Boolean),
+    devlogs notify notices
+    courier display text latin vietnamese licenses fonts index`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -73,7 +74,7 @@ const BANNED = [/three-?body/, /\b3-?body/, /tam-?the/, /trisolar/, /casino/, /g
 const CLEAN = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** File types: the extension is not a word. */
-const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg)$/;
+const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|woff2)$/;
 
 function words(segment: string): string[] {
     return segment.replace(EXTENSION, '').split(/[-.]/).filter((w) => w && !/^\d+$/.test(w));
