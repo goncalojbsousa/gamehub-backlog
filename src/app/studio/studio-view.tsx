@@ -18,6 +18,7 @@ import type { StudioView as Studio } from '@/src/lib/studio/server';
 import { STATUS_TONE, StatusPill, StudioGate, api, useStudioError } from './studio-shared';
 import { Hero, Icon, Note, Pill, Wrap, ui } from '@/src/components/studio-ui';
 import type { SubmissionStatus } from '@/src/lib/studio/rules';
+import type { QaEta } from '@/src/lib/studio/qa-eta';
 import dynamic from 'next/dynamic';
 import { StudioGuide } from './studio-guide';
 
@@ -27,6 +28,8 @@ const StudioExpert = dynamic(() => import('./studio-expert').then((m) => m.Studi
 const StudioEdit = dynamic(() => import('./studio-members').then((m) => m.StudioEdit));
 const StudioJoin = dynamic(() => import('./studio-members').then((m) => m.StudioJoin));
 const StudioMembers = dynamic(() => import('./studio-members').then((m) => m.StudioMembers));
+// G2 · inbox and how to be told (doc 55), after the studio list arrives.
+const StudioNotices = dynamic(() => import('./studio-notices').then((m) => m.StudioNotices));
 import { useStudioCopy } from './copy';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
@@ -56,6 +59,13 @@ export function StudioView() {
     useEffect(() => {
         if (status === 'authenticated') void load();
     }, [status, load]);
+
+    // G2: a notice links to `#submission-…` or `#expert-…`, which exist only once the studios arrive.
+    const loaded = studios !== null;
+    useEffect(() => {
+        const id = window.location.hash.slice(1);
+        if (loaded && /^(submission|expert)-[0-9a-f-]{36}$/.test(id)) document.getElementById(id)?.scrollIntoView({ block: 'center' });
+    }, [loaded]);
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
@@ -142,6 +152,7 @@ export function StudioView() {
                             </p>
                         )}
                         {studios && canOpen && joinLink && <StudioJoin onJoined={() => void load()} />}
+                        {studios && studios.length > 0 && <StudioNotices />}
                         {!studios && !failed && <div aria-hidden="true" className={`${ui.card} h-64 animate-pulse motion-reduce:animate-none`} />}
                         {studios?.map((s) => (
                             <section key={s.id} className={`${ui.card} shadow-lg`} aria-labelledby={`studio-${s.id}`}>
@@ -173,18 +184,21 @@ export function StudioView() {
                                 ) : (
                                     <ul className="mt-5 divide-y divide-border_detail overflow-hidden rounded-xl border border-border_detail">
                                         {s.submissions.map((g) => (
-                                            <li key={g.id} className="bg-color_main px-4 py-4 sm:px-5">
+                                            <li key={g.id} id={`submission-${g.id}`} className="scroll-mt-28 bg-color_main px-4 py-4 sm:px-5 target:ring-2 target:ring-inset target:ring-sui-accent">
                                                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                                                     <span className="mr-auto min-w-0 break-words text-[17px] font-semibold text-color_text">{g.title}</span>
                                                     <span className="text-[13px] text-color_text_sec">{t(`play.category.${g.category}` as TranslationKey)}</span>
                                                     <StatusPill status={g.status} />
                                                 </div>
-                                                {(g.status === 'SUBMITTED' || g.status === 'IN_QA') && (
-                                                    <p className={`mt-2 flex items-center gap-2 text-[15px] ${g.waitingDays > QA_WORKING_DAYS ? 'text-orange-700 dark:text-orange-300' : 'text-color_text_sec'}`}>
-                                                        <Icon name="clock" className="h-4 w-4" />
-                                                        {t('studio.waiting', { n: g.waitingDays, max: QA_WORKING_DAYS })}
-                                                    </p>
-                                                )}
+                                                {(g.status === 'SUBMITTED' || g.status === 'IN_QA') &&
+                                                    (g.eta ? (
+                                                        <QaEtaLine eta={g.eta} />
+                                                    ) : (
+                                                        <p className={`mt-2 flex items-center gap-2 text-[15px] ${g.waitingDays > QA_WORKING_DAYS ? 'text-orange-700 dark:text-orange-300' : 'text-color_text_sec'}`}>
+                                                            <Icon name="clock" className="h-4 w-4" />
+                                                            {t('studio.waiting', { n: g.waitingDays, max: QA_WORKING_DAYS })}
+                                                        </p>
+                                                    ))}
                                                 {g.failedGates.length > 0 && (
                                                     <p className="mt-2 text-[15px] text-color_text">
                                                         <span className="font-semibold">{t('studio.failedGates')}: </span>
@@ -240,7 +254,9 @@ export function StudioView() {
                                         <Icon name="next" className="h-4 w-4" />
                                     </Link>
                                 )}
-                                <StudioExpert expert={s.expert} />
+                                <div id={`expert-${s.id}`} className="scroll-mt-28">
+                                    <StudioExpert expert={s.expert} />
+                                </div>
                                 <StudioClaims claims={s.claims} onChange={() => void load()} />
                                 {s.status === 'ACTIVE' && <StudioMembers studioId={s.id} onChange={() => void load()} />}
                             </section>
@@ -311,6 +327,28 @@ export function StudioView() {
             </Wrap>
             {studios && <StudioGuide />}
         </>
+    );
+}
+
+/**
+ * G7 · Expected QA result instead of "waited n/5 days": a date from the real
+ * queue, said to be an estimate, next to the committed 5-working-day date.
+ */
+function QaEtaLine({ eta }: { eta: QaEta }) {
+    const { t, locale } = useLanguage();
+    const day = (iso: string, weekday: boolean) =>
+        new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { ...(weekday ? { weekday: 'long' } : {}), day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+    return (
+        <div className="mt-2 text-[15px]">
+            <p className={`flex items-center gap-2 font-semibold ${eta.late ? 'text-orange-700 dark:text-orange-300' : 'text-color_text'}`}>
+                <Icon name="clock" className="h-4 w-4" />
+                {t('studio.eta.date', { date: day(eta.date, true) })}
+            </p>
+            <p className="mt-0.5 pl-6 text-[13px] leading-snug text-color_text_sec">
+                {t('studio.eta.note', { n: eta.ahead, deadline: day(eta.deadline, false) })}
+                {eta.late && <> {t('studio.eta.late')}</>}
+            </p>
+        </div>
     );
 }
 

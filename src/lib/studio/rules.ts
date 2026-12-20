@@ -193,6 +193,8 @@ export interface StudioSubmissionView {
     reviewerNote: string | null;
     submittedAt: string;
     waitingDays: number;
+    /** G7: expected QA result from the real queue (an estimate), while waiting. */
+    eta: import('./qa-eta').QaEta | null;
     canResubmit: boolean;
     canWithdraw: boolean;
     /** E2: set once approved; links to the dashboard. */

@@ -18,6 +18,7 @@ import { preconnect } from 'react-dom';
 import { gameOrigin } from '@/src/lib/perf/warm';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { ExpertBadge } from '@/src/components/expert/expert-badge';
+import { GameDevlog } from '@/src/components/play/game-devlog';
 import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
 import { scoreGames } from '@/src/lib/leaderboard/server';
@@ -149,6 +150,7 @@ export default async function PlayGamePage({ params }: PageProps) {
             />
             <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} board={boards[game.id] ?? null} />
             <ExpertBadge gameSlug={game.id} />
+            <GameDevlog gameSlug={game.id} />
         </>
     );
 }
