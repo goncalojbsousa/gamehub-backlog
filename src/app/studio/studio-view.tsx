@@ -215,6 +215,12 @@ export function StudioView() {
                                                                     <Icon name="chart" className="h-4 w-4" />
                                                                     {t('studio.viewStats')}
                                                                 </Link>
+                                                                {s.status === 'ACTIVE' && (
+                                                                    <Link href={`/studio/games/${g.gameSlug}/builds`} className={ui.secondary}>
+                                                                        <Icon name="send" className="h-4 w-4" />
+                                                                        {c.builds}
+                                                                    </Link>
+                                                                )}
                                                                 {g.live ? (
                                                                     <Link href={`/play/${g.gameSlug}`} className={ui.secondary}>
                                                                         <Icon name="play" className="h-4 w-4" />

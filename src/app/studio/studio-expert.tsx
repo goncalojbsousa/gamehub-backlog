@@ -3,11 +3,13 @@
 /**
  * S7 · The studio's view of the expert track (docs/nghiep-vu/20-noi-con-lai-v5.md §1):
  * locked briefs to read and quote on, the last soft-launch decision on each
- * game, and "changes needed" notes. Read only: no input, no edit button, and
- * never who decided or signed.
+ * game, and "changes needed" notes, each with a link to send the next build
+ * (G1). Nothing here edits the expert track, and never who decided or signed.
  */
 
+import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
+import { Icon, ui } from '@/src/components/studio-ui';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { StudioExpertView } from '@/src/lib/studio/expert';
 import type { MetricKey } from '@/src/lib/expert/rules';
@@ -41,6 +43,11 @@ export function StudioExpert({ expert }: { expert: StudioExpertView | undefined 
                                 </p>
                                 <p className="mt-1 text-color_text_sec">{fill(c.xChangesLead, { v: x.buildVersion })}</p>
                                 <p className="mt-2 whitespace-pre-line break-words">{x.note}</p>
+                                {/* G1: "changes needed" leads straight to the form for the next build. */}
+                                <Link href={`/studio/games/${x.gameSlug}/builds#new-build`} className={`${ui.primary} mt-3`}>
+                                    <Icon name="send" className="h-4 w-4" />
+                                    {c.sendBuild}
+                                </Link>
                             </li>
                         ))}
                     </ul>

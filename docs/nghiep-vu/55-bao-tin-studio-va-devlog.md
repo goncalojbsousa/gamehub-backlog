@@ -9,7 +9,7 @@ Ngày: 20/12/2026. Nhánh `claude/studio-notify-devlog`. Làm mục **G2** và *
 - **Email.** Có một lớp gửi mail độc lập với nhà cung cấp, mặc định **tắt**. Chủ studio tự bật bằng câu đồng ý, và DB lưu lại lần đồng ý. **Chưa chọn nhà cung cấp**: ba lựa chọn và chi phí nằm ở mục [Chọn nhà cung cấp mail](#chọn-nhà-cung-cấp-mail-chờ-chủ-dự-án).
 - **Ngày QA dự kiến** thay cho "đã chờ n/5 ngày". Ngày này tính theo hàng chờ thật và tốc độ chấm hai tuần gần nhất, ghi rõ là ước tính, và luôn kèm hạn cam kết 5 ngày làm việc.
 - **Devlog.** Studio viết ghi chú ngắn cho người chơi. Game9K duyệt trước, rồi ghi chú hiện ở mục "Tin từ studio" trên `/play/[id]`. `/play/[id]` vẫn **209,4/210 kB**, đúng bằng main sau khi gộp: phần devlog không làm trang nặng thêm.
-- **Một migration chưa áp:** `20270120110000_studio_notices_devlog`, xem [mục SQL](#sql-chờ-duyệt-chưa-áp-lên-supabase).
+- **Một migration, đã áp lên Supabase** sau khi chủ dự án duyệt (20/12/2026): `20270120110000_studio_notices_devlog`, xem [mục SQL](#sql-đã-áp-lên-supabase).
 
 ## Ảnh chụp
 
@@ -126,7 +126,7 @@ Khi chủ dự án đã chọn:
 - **Push và email không mang nội dung**, nên nhà cung cấp push hay mail không đọc được kết quả QA hay tin nhắn.
 - **Devlog công khai** không gắn với người viết. `authorId` chỉ dùng trong DB, và thành `NULL` khi người đó xoá tài khoản.
 
-## SQL chờ duyệt (chưa áp lên Supabase)
+## SQL đã áp lên Supabase
 
 - File: `prisma/migrations/20270120110000_studio_notices_devlog/migration.sql`
 - SHA-256: `05c3dbc0a1e272eee1aea599b5c159c7d16ba52eec5b30c78fc319ce42ce6249`
@@ -137,8 +137,8 @@ Khi chủ dự án đã chọn:
   3. Trigger tạo tin trên `GameSubmission`, `SubmissionMessage`, `ExpertVerification`, `GameDevlog`. Trigger chốt devlog chỉ do studio giữ game viết.
   4. 6 hàm trong `app_private`, đều `SECURITY DEFINER`, `search_path` rỗng, đã thu hồi EXECUTE của `PUBLIC`.
 - Không sửa migration cũ, không xoá bảng. Thêm cột có giá trị mặc định nên không khoá bảng lâu.
-- **Phải áp migration trước khi deploy code này.** Nếu chưa áp, `/studio` báo "Chưa tải được hộp tin", và nhắc hằng ngày lỗi vì thiếu cột `daily`.
-- Sau khi áp, kiểm bằng:
+- **Đã áp** lên Supabase ngày 20/12/2026, sau khi chủ dự án duyệt. Phiên điều phối đã kiểm: nội dung khớp file, dòng `_prisma_migrations` đã ghi, RLS, `search_path` và quyền đều đúng.
+- Câu kiểm tra (chỉ đọc):
 
 ```sql
 -- Phải ra 3 bảng, cả 3 đều true.
@@ -179,6 +179,8 @@ SELECT count(*) FROM "PushSubscription" WHERE NOT "daily";
 - Kết quả các lệnh chạy: xem mô tả PR.
 
 ## Ghi nhận ngoài phạm vi
+
+- **Bản build của G1 (`GameBuild`) chưa tạo tin trong hộp tin.** G1 vào main sau khi migration này đã áp, nên trigger chỉ theo dõi bài nộp, tin nhắn, phiếu tiến sĩ và devlog. Khi cần báo "bản mới đã được duyệt", viết một migration mới thêm loại tin `BUILD` và trigger trên `GameBuild`. Ghi chú phiên bản (`GameBuild.version`, `changeNote`) có thể vào cùng danh sách "Tin từ studio" với `kind: 'release'`.
 
 - **Huy hiệu "Tiến sĩ xác nhận" nằm dưới chân trang của `/play/[id]`.** `ExpertBadge` được đặt sau `PlayGameFrame`, mà chân trang lại nằm trong `PlayGameFrame`. Devlog đã tránh lỗi này bằng prop `notes`. Huy hiệu có thể sửa giống vậy, nhưng đó là phần khác nên chưa sửa.
 - **Chưa có cron dự phòng cho push và email.** Nếu `after()` lỗi giữa chừng, tin vẫn nằm trong hộp tin, và push hoặc email được gửi ở lần có sự kiện tiếp theo. Nếu cần chắc hơn, có thể gọi `dispatchStudioNotices()` từ một cron sẵn có.

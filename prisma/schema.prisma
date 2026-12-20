@@ -75,6 +75,8 @@ model User {
   studioMemberInvitesUsed StudioMemberInvite[]    @relation("StudioMemberInviteUser")
   submissions             GameSubmission[]        @relation("GameSubmissionSubmitter")
   reviewedSubmissions     GameSubmission[]        @relation("GameSubmissionReviewer")
+  submittedBuilds         GameBuild[]             @relation("GameBuildSubmitter")
+  reviewedBuilds          GameBuild[]             @relation("GameBuildReviewer")
   declarations            SubmissionDeclaration[]
   counteredClaims         CopyrightClaim[]        @relation("ClaimCounter")
   handledClaims           CopyrightClaim[]        @relation("ClaimHandler")
@@ -977,11 +979,50 @@ model GameSubmission {
   declarations SubmissionDeclaration[]
   notices      StudioNotice[]
   messages     SubmissionMessage[]
+  builds       GameBuild[]
 
   @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
   @@index([status, submittedAt], name: "idx_game_submission_queue")
   @@index([submittedById], name: "idx_game_submission_submitter")
   @@index([reviewedById], name: "idx_game_submission_reviewer")
+}
+
+// G1 (docs/nghiep-vu/54): one immutable build of an approved studio game.
+// SUBMITTED → IN_QA → TESTING → LIVE → RETIRED | ROLLED_BACK; CHANGES | REJECTED | CANCELLED end it.
+// At most one LIVE and one open (SUBMITTED, IN_QA, TESTING) per game: partial unique
+// indexes "GameBuild_one_live" / "GameBuild_one_open" in the migration. Triggers keep the
+// sent fields unchanged and the status moves on the chart.
+model GameBuild {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  submissionId  String    @db.Uuid
+  number        Int       @db.SmallInt
+  version       String    @db.VarChar(20)
+  changeNote    String    @db.VarChar(2000)
+  playUrl       String    @db.VarChar(500)
+  imageUrl      String?   @db.VarChar(500)
+  orientation   String    @default("BOTH") @db.VarChar(10)
+  usesSdk       Boolean   @default(false)
+  status        String    @default("SUBMITTED") @db.VarChar(12)
+  qaGates       Json      @default("{}")
+  ruleCodes     String[]  @default([]) @db.VarChar(8)
+  reviewerNote  String?   @db.VarChar(1000)
+  submittedById String?   @db.Uuid
+  reviewedById  String?   @db.Uuid
+  studioOkAt    DateTime? @db.Timestamptz
+  createdAt     DateTime  @default(now()) @db.Timestamptz
+  reviewedAt    DateTime? @db.Timestamptz
+  liveAt        DateTime? @db.Timestamptz
+  endedAt       DateTime? @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @db.Timestamptz
+
+  submission  GameSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  submittedBy User?          @relation("GameBuildSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy  User?          @relation("GameBuildReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@unique([submissionId, number], map: "GameBuild_number_key")
+  @@index([status, createdAt], name: "idx_game_build_queue")
+  @@index([submittedById], name: "idx_game_build_submitter")
+  @@index([reviewedById], name: "idx_game_build_reviewer")
 }
 
 // E2: a studio game in the arcade. Built-in games stay in playcombo-games.json;
