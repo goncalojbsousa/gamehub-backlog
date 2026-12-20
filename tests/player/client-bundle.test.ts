@@ -87,3 +87,27 @@ test('the browser build really swaps the server catalogue for its stub', () => {
     assert.match(config, /if \(!isServer\)[\s\S]*NormalModuleReplacementPlugin\(\/\[\\\\\/\]i18n\[\\\\\/\]ssr-catalogue[\s\S]*ssr-catalogue-browser\.ts/);
     assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/lib/i18n/ssr-catalogue-browser.ts'), 'utf8'), /^import (?!type)/m);
 });
+
+test('the player page never pulls zod (about 15 kB gzip): form checks stay out of /play/[id]', () => {
+    // 20/12/2026: sandbox.ts took isGame9kHost from studio/fields.ts, and with it all of zod.
+    const start = path.join(ROOT, 'src/app/[lang]/play/[id]/play-game-frame.tsx');
+    const seen = new Map<string, string | null>([[start, null]]);
+    const queue = [start];
+    const problems: string[] = [];
+    while (queue.length) {
+        const file = queue.shift()!;
+        for (const spec of imports(file)) {
+            if (spec === 'zod' || spec.startsWith('zod/')) {
+                const chain: string[] = [];
+                for (let at: string | null | undefined = file; at; at = seen.get(at)) chain.unshift(path.relative(ROOT, at));
+                problems.push([...chain, spec].join(' → '));
+                continue;
+            }
+            const next = resolve(file, spec);
+            if (!next || seen.has(next) || next.endsWith('.json')) continue;
+            seen.set(next, file);
+            queue.push(next);
+        }
+    }
+    assert.deepEqual(problems, [], `the player page imports zod:\n${problems.join('\n')}`);
+});
