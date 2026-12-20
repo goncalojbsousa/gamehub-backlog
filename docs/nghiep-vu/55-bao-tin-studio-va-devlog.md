@@ -8,7 +8,7 @@ Ngày: 20/12/2026. Nhánh `claude/studio-notify-devlog`. Làm mục **G2** và *
 - **Thông báo đẩy.** Dùng lại web push đã có (`PushSubscription`, `sw.js`, VAPID). Chỉ thiết bị mà thành viên tự bật mới nhận. Nội dung chỉ là "Studio của bạn có cập nhật mới."
 - **Email.** Có một lớp gửi mail độc lập với nhà cung cấp, mặc định **tắt**. Chủ studio tự bật bằng câu đồng ý, và DB lưu lại lần đồng ý. **Chưa chọn nhà cung cấp**: ba lựa chọn và chi phí nằm ở mục [Chọn nhà cung cấp mail](#chọn-nhà-cung-cấp-mail-chờ-chủ-dự-án).
 - **Ngày QA dự kiến** thay cho "đã chờ n/5 ngày". Ngày này tính theo hàng chờ thật và tốc độ chấm hai tuần gần nhất, ghi rõ là ước tính, và luôn kèm hạn cam kết 5 ngày làm việc.
-- **Devlog.** Studio viết ghi chú ngắn cho người chơi. Game9K duyệt trước, rồi ghi chú hiện ở mục "Tin từ studio" trên `/play/[id]`. `/play/[id]` vẫn **209,3/210 kB**, không nặng thêm.
+- **Devlog.** Studio viết ghi chú ngắn cho người chơi. Game9K duyệt trước, rồi ghi chú hiện ở mục "Tin từ studio" trên `/play/[id]`. `/play/[id]` vẫn **209,4/210 kB**, đúng bằng main sau khi gộp: phần devlog không làm trang nặng thêm.
 - **Một migration chưa áp:** `20270120110000_studio_notices_devlog`, xem [mục SQL](#sql-chờ-duyệt-chưa-áp-lên-supabase).
 
 ## Ảnh chụp
