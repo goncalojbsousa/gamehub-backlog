@@ -61,7 +61,7 @@ test('games in QA come first, then the queue by the time they were sent', () => 
 });
 
 test('/studio shows the expected date as an estimate next to the committed one, not "waited n/5"', () => {
-    const view = read('src/app/studio/studio-view.tsx');
+    const view = read('src/app/[lang]/studio/studio-view.tsx');
     assert.ok(view.includes('<QaEtaLine eta={g.eta} />'));
     assert.ok(view.includes("t('studio.eta.note'"), 'the estimate is not said to be one');
     const server = read('src/lib/studio/server.ts');
@@ -133,9 +133,9 @@ test('players see only published notes, as plain text, with nothing about who wr
     assert.ok(!/dangerouslySetInnerHTML|<a\s|href=/.test(view), 'the devlog renders links or raw HTML');
     const title = read('src/components/play/devlog-title.tsx');
     assert.ok(title.length < 400, 'the only client part is the heading');
-    const page = read('src/app/play/[id]/page.tsx');
+    const page = read('src/app/[lang]/play/[id]/page.tsx');
     assert.ok(page.includes('notes={<GameDevlog gameSlug={game.id} />}'), 'the devlog is not passed under the summary');
-    assert.ok(read('src/app/play/[id]/play-game-frame.tsx').includes('{notes}'));
+    assert.ok(read('src/app/[lang]/play/[id]/play-game-frame.tsx').includes('{notes}'));
 });
 
 // ─── G2 · hộp tin, đẩy, email ────────────────────────────────────────────────────
@@ -147,9 +147,9 @@ test('a notice links to the exact place it is about', () => {
     assert.equal(noticeHref({ kind: 'MESSAGE', studioId, submissionId: sub, gameSlug: null }), `/studio#submission-${sub}`);
     assert.equal(noticeHref({ kind: 'EXPERT', studioId, submissionId: null, gameSlug: 'st-abcdefgh' }), `/studio#expert-${studioId}`);
     assert.equal(noticeHref({ kind: 'DEVLOG', studioId, submissionId: null, gameSlug: 'st-abcdefgh' }), '/studio/games/st-abcdefgh#devlog');
-    const view = read('src/app/studio/studio-view.tsx');
+    const view = read('src/app/[lang]/studio/studio-view.tsx');
     assert.ok(view.includes('id={`submission-${g.id}`}') && view.includes('id={`expert-${s.id}`}'), 'the anchors are missing on /studio');
-    assert.ok(read('src/app/studio/games/[slug]/game-devlog.tsx').includes('id="devlog"'));
+    assert.ok(read('src/app/[lang]/studio/games/[slug]/game-devlog.tsx').includes('id="devlog"'));
 });
 
 test('every notice line and every new string exists in the 12 languages', () => {
@@ -298,10 +298,10 @@ test('one migration for the feature: RLS on, no grants, empty search_path', () =
 });
 
 test('studio inbox and devlog editor: thumb-sized targets and 16px fields on phones', () => {
-    const inbox = read('src/app/studio/studio-notices.tsx');
+    const inbox = read('src/app/[lang]/studio/studio-notices.tsx');
     assert.ok(inbox.includes('min-h-11') && inbox.includes('h-11 w-14'), 'the inbox has small targets');
     assert.ok(!inbox.includes('window.confirm'));
-    const editor = read('src/app/studio/games/[slug]/game-devlog.tsx');
+    const editor = read('src/app/[lang]/studio/games/[slug]/game-devlog.tsx');
     assert.ok(editor.includes('${ui.input}'), 'the textarea is not the 16px studio field');
     assert.ok(!editor.includes('window.confirm'), 'removing uses a second tap, not window.confirm (blocked in Zalo/Facebook)');
     assert.ok(read('src/components/admin/devlog-section.tsx').includes('text-base'));

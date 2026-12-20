@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { RatingStars } from "@/src/components/rating-stars";
 import { formatDistanceToNow } from "date-fns";
 import {

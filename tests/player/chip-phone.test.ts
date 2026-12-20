@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CHIP_COPY_EN, CHIP_COPY_VI, type ChipCopy } from '../../src/app/chip/copy';
+import { CHIP_COPY_EN, CHIP_COPY_VI, type ChipCopy } from '../../src/app/[lang]/chip/copy';
 import { CHIP_DAYS, CHIP_DAY_COUNT, sameShare } from '../../src/lib/chip/days';
 import { answer, chipToday, emptyChipState, hasNewChipMessage, markPlayed, missionPlayed, parseChipState } from '../../src/lib/chip/state';
 import { ownGames, RETIRED_OWN_GAMES } from '../../src/data/own-games';

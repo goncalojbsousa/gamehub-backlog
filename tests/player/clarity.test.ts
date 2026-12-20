@@ -110,7 +110,8 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 test('without the id nothing of Clarity is in the page: the layout and the root are gated, the code is lazy', () => {
-    const layout = read('src/app/layout.tsx');
+    // The document around every page (doc 52: shared by the [lang] layout and the 404).
+    const layout = read('src/components/app-shell.tsx');
     assert.match(layout, /process\.env\.NEXT_PUBLIC_CLARITY_ID \? <ClarityRoot \/> : null/);
     const rootFile = read('src/components/clarity/clarity-root.tsx');
     assert.match(rootFile, /process\.env\.NEXT_PUBLIC_CLARITY_ID \? dynamic\(\(\) => import\('\.\/clarity-gate'\), \{ ssr: false \}\) : null/);

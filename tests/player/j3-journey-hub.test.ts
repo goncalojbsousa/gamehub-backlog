@@ -110,7 +110,7 @@ test('one migration for J3: moments seen, JOURNEY share links', () => {
 });
 
 test('group page: journey hub instead of coordinates and theme; the moment never on a game page', () => {
-    const view = read('src/app/friends/[id]/group-view.tsx');
+    const view = read('src/app/[lang]/friends/[id]/group-view.tsx');
     assert.doesNotMatch(view, /CoordChips|SignLine|posText|planet\.theme\b/);
     // One progress system: the stage, not the old weekly level.
     assert.doesNotMatch(view, /'s1\.level'|'s1\.goalLeft'|'s1\.goalDone'|'s1\.decorNone'/);
@@ -119,10 +119,10 @@ test('group page: journey hub instead of coordinates and theme; the moment never
     assert.doesNotMatch(view, /<LevelUp|group\/level-up/);
     assert.match(view, /t\('j3\.week\.done'\)/);
     assert.doesNotMatch(read('src/components/home/group-strip.tsx'), /g\.pos|coordsAria/);
-    assert.doesNotMatch(read('src/app/friends/friends-view.tsx'), /'s1\.level'/);
+    assert.doesNotMatch(read('src/app/[lang]/friends/friends-view.tsx'), /'s1\.level'/);
     assert.match(view, /<JourneyPanel /);
     assert.match(view, /<MomentHost /);
-    for (const dir of ['src/app/play', 'src/app/game', 'src/components/play']) {
+    for (const dir of ['src/app/[lang]/play', 'src/app/[lang]/game', 'src/components/play']) {
         const out = execSync(`grep -rl "MomentHost\\|JourneyMoment" ${path.join(root, dir)} || true`).toString().trim();
         assert.equal(out, '', `${dir} mounts the moment`);
     }
@@ -133,7 +133,7 @@ test('group page: journey hub instead of coordinates and theme; the moment never
 });
 
 test('home: one card, loaded after the page is up, below the first screen of games', () => {
-    const home = read('src/app/home.tsx');
+    const home = read('src/app/[lang]/home.tsx');
     assert.equal(home.match(/<JourneyHomeCardLoader \/>/g)?.length, 1);
     assert.ok(home.indexOf('<JourneyHomeCardLoader />') > home.indexOf('<FeaturedMosaic'));
     const loader = read('src/components/journey/hub/home-card-loader.tsx');

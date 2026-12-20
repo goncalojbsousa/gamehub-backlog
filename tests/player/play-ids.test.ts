@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { allPlayComboGames } from '../../src/data/playcombo-games';
 import { publicPlaySlugs } from '../../src/data/own-games';
 import { playHref } from '../../src/components/play/play-extras';
@@ -35,5 +35,9 @@ test('unknown addresses get a real 404; studio slugs are left to the page', () =
 test('the middleware rewrites unknown /play/<id> to a path that renders not-found', () => {
     const src = readFileSync(new URL('../../src/middleware.ts', import.meta.url), 'utf8');
     assert.match(src, /playParamKnown\(play\[1\], KNOWN_PLAY_IDS\)/);
-    assert.match(src, /NextResponse\.rewrite\(new URL\(NOT_FOUND_PATH/);
+    // Doc 52: inside the page's language, where [lang]/[...rest] renders not-found.tsx.
+    assert.match(src, /NextResponse\.rewrite\(new URL\(`\/\$\{locale \?\? 'vi'\}\/\$\{NOT_FOUND_SEGMENT\}`/);
+    // Nothing under [lang] may catch it, or the answer would be a 200 (doc 52): global-not-found.tsx answers.
+    assert.ok(!readdirSync(new URL('../../src/app/[lang]/', import.meta.url)).some((d) => d.startsWith('[')), 'no dynamic folder right under [lang]');
+    assert.ok(readFileSync(new URL('../../src/app/global-not-found.tsx', import.meta.url), 'utf8').includes('NotFoundView'));
 });

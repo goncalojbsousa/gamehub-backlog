@@ -7,7 +7,7 @@ import { useState } from "react";
 import { isGoogleImage } from "@/src/utils/imageUtils";
 import { useLanguage } from "@/src/context/languageContext";
 import { FaBan } from 'react-icons/fa';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 
 /**
  * Props interface for the BannedUserProfile component

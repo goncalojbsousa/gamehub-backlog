@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import type { LaunchPick } from './shared';
 import { aimFromPull, arena, ANGLE_MAX, ANGLE_MIN, DT, launch, outcome, POWER_MIN, predict, step, type Aim, type Arena, type Body, type Vec } from './physics';
 

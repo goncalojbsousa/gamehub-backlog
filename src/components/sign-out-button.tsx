@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/src/lib/i18n/locale-router";
 import { useLogout } from "@/src/lib/auth/useLogout";
 
 /**

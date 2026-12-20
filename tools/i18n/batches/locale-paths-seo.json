@@ -1,0 +1,169 @@
+{
+"seo.playGame.description": [
+"Chơi {title} miễn phí trên Game9K: game {genre} chơi ngay trên điện thoại và máy tính, không cần cài đặt.",
+"Play {title} for free on Game9K: a {genre} game you can play right away on phone and computer, nothing to install.",
+"在 Game9K 免费玩 {title}：一款{genre}游戏，手机和电脑上即点即玩，无需安装。",
+"Juega gratis a {title} en Game9K: un juego de {genre} para jugar al instante en el móvil y el ordenador, sin instalar nada.",
+"Game9K पर {title} मुफ़्त खेलें: {genre} गेम, फ़ोन और कंप्यूटर पर तुरंत खेलें, कुछ भी इंस्टॉल नहीं करना।",
+"العب {title} مجانًا على Game9K: لعبة {genre} تلعبها فورًا على الهاتف والكمبيوتر، دون أي تثبيت.",
+"Jouez gratuitement à {title} sur Game9K : un jeu de {genre} à lancer tout de suite sur téléphone et ordinateur, sans installation.",
+"Jogue {title} de graça no Game9K: um jogo de {genre} para jogar na hora no celular e no computador, sem instalar nada.",
+"Играйте в {title} бесплатно на Game9K: игра в жанре «{genre}», сразу на телефоне и компьютере, без установки.",
+"Game9K で {title} を無料でプレイ：スマホでもパソコンでもすぐ遊べる{genre}ゲーム。インストール不要。",
+"Game9K에서 {title}을(를) 무료로 즐기세요: 휴대폰과 컴퓨터에서 바로 하는 {genre} 게임, 설치가 필요 없어요.",
+"Gioca gratis a {title} su Game9K: un gioco {genre} da giocare subito su telefono e computer, senza installare nulla."
+],
+"seo.boxPuzzle.title": [
+"Vẽ màn đẩy hộp", "Draw a box-pushing level", "绘制推箱子关卡", "Diseña un nivel de empujar cajas", "बॉक्स धकेलने का लेवल बनाएँ", "ارسم مرحلة دفع الصناديق", "Dessinez un niveau de caisses à pousser", "Desenhe uma fase de empurrar caixas", "Нарисуйте уровень с ящиками", "倉庫番のステージを作る", "상자 밀기 스테이지 그리기", "Disegna un livello di spingi-scatole"
+],
+"seo.boxPuzzle.description": [
+"Tự vẽ màn đẩy hộp ngay trên trình duyệt, giải thử, rồi gửi link thách bạn bè giải trong ít bước hơn. Miễn phí, không cài đặt.",
+"Draw your own box-pushing level in the browser, solve it, then send the link and dare your friends to do it in fewer moves. Free, nothing to install.",
+"在浏览器里亲手绘制推箱子关卡，自己试解，再把链接发给朋友，挑战谁用的步数更少。免费，无需安装。",
+"Diseña tu propio nivel de empujar cajas en el navegador, resuélvelo y envía el enlace para retar a tus amigos a hacerlo en menos movimientos. Gratis, sin instalar nada.",
+"ब्राउज़र में ही अपना बॉक्स धकेलने वाला लेवल बनाएँ, हल करके देखें, फिर लिंक भेजकर दोस्तों को कम चालों में हल करने की चुनौती दें। मुफ़्त, कुछ इंस्टॉल नहीं।",
+"ارسم مرحلة دفع الصناديق الخاصة بك في المتصفح، وجرّب حلها، ثم أرسل الرابط وتحدَّ أصدقاءك لحلها بخطوات أقل. مجانًا ودون تثبيت.",
+"Dessinez votre propre niveau de caisses dans le navigateur, résolvez-le, puis envoyez le lien pour défier vos amis de le finir en moins de coups. Gratuit, sans installation.",
+"Desenhe sua própria fase de empurrar caixas no navegador, resolva e mande o link desafiando os amigos a terminar em menos movimentos. Grátis, sem instalar nada.",
+"Нарисуйте свой уровень с ящиками прямо в браузере, решите его и отправьте ссылку друзьям: кто справится за меньшее число ходов? Бесплатно, без установки.",
+"ブラウザで自分だけの倉庫番ステージを作って解いてみて、リンクを送って友だちにより少ない手数で解けるか挑戦しよう。無料、インストール不要。",
+"브라우저에서 나만의 상자 밀기 스테이지를 그리고 풀어 본 뒤, 링크를 보내 친구에게 더 적은 이동으로 풀어 보라고 도전하세요. 무료, 설치 필요 없음.",
+"Disegna il tuo livello di spingi-scatole nel browser, risolvilo e invia il link per sfidare gli amici a finirlo con meno mosse. Gratis, senza installare nulla."
+],
+"seo.memoryCards.title": [
+"Bộ lật thẻ của tôi", "My memory cards", "我的翻牌记忆游戏", "Mis cartas de memoria", "मेरे मेमोरी कार्ड", "بطاقات الذاكرة الخاصة بي", "Mes cartes mémoire", "Minhas cartas da memória", "Мои карточки на память", "わたしの神経衰弱カード", "나의 카드 뒤집기", "Le mie carte memory"
+],
+"seo.memoryCards.description": [
+"Chọn hình bạn thích, tạo bộ lật thẻ trí nhớ của riêng mình rồi gửi link cho bạn bè cùng chơi. Miễn phí, không cài đặt.",
+"Pick the pictures you like, make your own memory card game and send the link to play with friends. Free, nothing to install.",
+"挑选你喜欢的图案，做一套属于自己的翻牌记忆游戏，再把链接发给朋友一起玩。免费，无需安装。",
+"Elige las imágenes que te gusten, crea tu propio juego de cartas de memoria y envía el enlace para jugar con tus amigos. Gratis, sin instalar nada.",
+"अपनी पसंद की तस्वीरें चुनें, अपना मेमोरी कार्ड गेम बनाएँ और दोस्तों के साथ खेलने के लिए लिंक भेजें। मुफ़्त, कुछ इंस्टॉल नहीं।",
+"اختر الصور التي تحبها، واصنع لعبة بطاقات الذاكرة الخاصة بك، ثم أرسل الرابط لتلعب مع أصدقائك. مجانًا ودون تثبيت.",
+"Choisissez vos images préférées, créez votre propre jeu de cartes mémoire et envoyez le lien pour jouer avec vos amis. Gratuit, sans installation.",
+"Escolha as imagens de que gosta, crie seu próprio jogo da memória e mande o link para jogar com os amigos. Grátis, sem instalar nada.",
+"Выберите любимые картинки, соберите свою игру «найди пару» и отправьте ссылку друзьям. Бесплатно, без установки.",
+"好きな絵を選んで自分だけの神経衰弱を作り、リンクを送って友だちと遊ぼう。無料、インストール不要。",
+"좋아하는 그림을 골라 나만의 카드 뒤집기 게임을 만들고 링크를 보내 친구와 함께 즐기세요. 무료, 설치 필요 없음.",
+"Scegli le immagini che ti piacciono, crea il tuo gioco di carte memory e invia il link per giocare con gli amici. Gratis, senza installare nulla."
+],
+"seo.orbitLab.title": [
+"Phòng thí nghiệm quỹ đạo", "Orbit lab", "轨道实验室", "Laboratorio de órbitas", "कक्षा प्रयोगशाला", "مختبر المدارات", "Laboratoire d'orbites", "Laboratório de órbitas", "Орбитальная лаборатория", "軌道ラボ", "궤도 실험실", "Laboratorio delle orbite"
+],
+"seo.orbitLab.description": [
+"Mặt Trời, Trái Đất, Mặt Trăng ở vị trí thật hôm nay; hệ sao gần nhất Alpha Centauri; quỹ đạo hình số 8. Kéo, đổi khối lượng, bấm chạy.",
+"The Sun, Earth and Moon where they really are today; Alpha Centauri, the nearest star system; a figure-eight orbit. Drag, change the masses, press run.",
+"今天太阳、地球、月亮的真实位置；最近的恒星系统半人马座阿尔法星；8 字形轨道。拖动、改变质量、点击运行。",
+"El Sol, la Tierra y la Luna donde están hoy de verdad; Alfa Centauri, el sistema estelar más cercano; una órbita en forma de ocho. Arrastra, cambia las masas y pulsa ejecutar.",
+"आज की असली स्थिति में सूर्य, पृथ्वी और चंद्रमा; सबसे नज़दीकी तारा प्रणाली अल्फ़ा सेंटॉरी; आठ के आकार की कक्षा। खींचें, द्रव्यमान बदलें, चलाएँ दबाएँ।",
+"الشمس والأرض والقمر في مواقعها الحقيقية اليوم؛ ألفا قنطورس أقرب نظام نجمي؛ مدار على شكل الرقم 8. اسحب، غيّر الكتل، واضغط تشغيل.",
+"Le Soleil, la Terre et la Lune à leur vraie place aujourd'hui ; Alpha du Centaure, le système stellaire le plus proche ; une orbite en huit. Faites glisser, changez les masses, lancez.",
+"O Sol, a Terra e a Lua onde estão de verdade hoje; Alfa Centauri, o sistema estelar mais próximo; uma órbita em forma de oito. Arraste, mude as massas e aperte executar.",
+"Солнце, Земля и Луна там, где они на самом деле сегодня; Альфа Центавра — ближайшая звёздная система; орбита-восьмёрка. Перетаскивайте, меняйте массы, жмите «пуск».",
+"今日の本当の位置にある太陽・地球・月、いちばん近い恒星系アルファ・ケンタウリ、8の字の軌道。ドラッグして質量を変え、実行を押そう。",
+"오늘 실제 위치의 태양·지구·달, 가장 가까운 항성계 알파 센타우리, 8자 모양 궤도. 끌어 보고, 질량을 바꾸고, 실행을 누르세요.",
+"Il Sole, la Terra e la Luna dove sono davvero oggi; Alfa Centauri, il sistema stellare più vicino; un'orbita a forma di otto. Trascina, cambia le masse, premi avvia."
+],
+"seo.studioRules.title": [
+"Quy tắc G9K cho game của studio", "G9K rules for studio games", "工作室游戏的 G9K 规则", "Reglas G9K para juegos de estudios", "स्टूडियो गेम के लिए G9K नियम", "قواعد G9K لألعاب الاستوديوهات", "Règles G9K pour les jeux de studios", "Regras G9K para jogos de estúdios", "Правила G9K для игр студий", "スタジオのゲーム向け G9K ルール", "스튜디오 게임을 위한 G9K 규칙", "Regole G9K per i giochi degli studi"
+],
+"seo.studioRules.description": [
+"Bộ quy tắc đánh số G9K-1 … G9K-14 mà mọi game do studio gửi lên Game9K phải đạt, và ngưỡng của thử nghiệm mềm.",
+"The numbered rules G9K-1 … G9K-14 every game a studio sends to Game9K must meet, and the thresholds of the soft launch.",
+"工作室提交到 Game9K 的每款游戏都必须满足的编号规则 G9K-1 … G9K-14，以及软测试的门槛。",
+"Las reglas numeradas G9K-1 … G9K-14 que debe cumplir todo juego que un estudio envía a Game9K, y los umbrales de la prueba suave.",
+"क्रमांकित नियम G9K-1 … G9K-14, जिन्हें Game9K पर स्टूडियो का भेजा हर गेम पूरा करे, और सॉफ़्ट टेस्ट की सीमाएँ।",
+"القواعد المرقّمة G9K-1 … G9K-14 التي يجب أن تستوفيها كل لعبة يرسلها استوديو إلى Game9K، وحدود الاختبار المبدئي.",
+"Les règles numérotées G9K-1 … G9K-14 que tout jeu envoyé par un studio à Game9K doit respecter, et les seuils du test en douceur.",
+"As regras numeradas G9K-1 … G9K-14 que todo jogo enviado por um estúdio ao Game9K precisa cumprir, e os limites do teste suave.",
+"Пронумерованные правила G9K-1 … G9K-14, которым должна соответствовать каждая игра студии на Game9K, и пороги мягкого запуска.",
+"スタジオが Game9K に送るすべてのゲームが満たすべき番号付きルール G9K-1〜G9K-14 と、ソフトテストの基準。",
+"스튜디오가 Game9K에 보내는 모든 게임이 지켜야 하는 번호 규칙 G9K-1 … G9K-14와 소프트 테스트 기준.",
+"Le regole numerate G9K-1 … G9K-14 che ogni gioco inviato da uno studio a Game9K deve rispettare, e le soglie del test morbido."
+],
+"seo.studioTerms.title": [
+"Điều khoản dành cho studio", "Terms for studios", "工作室条款", "Condiciones para estudios", "स्टूडियो के लिए शर्तें", "شروط الاستوديوهات", "Conditions pour les studios", "Termos para estúdios", "Условия для студий", "スタジオ向け規約", "스튜디오 약관", "Condizioni per gli studi"
+],
+"seo.studioTerms.description": [
+"Điều khoản cho studio gửi game lên Game9K: quyền, trách nhiệm và cách Game9K xét duyệt.",
+"Terms for studios that send games to Game9K: rights, responsibilities and how Game9K reviews games.",
+"向 Game9K 提交游戏的工作室条款：权利、责任以及 Game9K 的审核方式。",
+"Condiciones para los estudios que envían juegos a Game9K: derechos, responsabilidades y cómo revisa Game9K.",
+"Game9K पर गेम भेजने वाले स्टूडियो की शर्तें: अधिकार, ज़िम्मेदारियाँ और Game9K समीक्षा कैसे करता है।",
+"شروط الاستوديوهات التي ترسل ألعابًا إلى Game9K: الحقوق والمسؤوليات وطريقة مراجعة Game9K.",
+"Conditions pour les studios qui envoient des jeux à Game9K : droits, responsabilités et façon dont Game9K les examine.",
+"Termos para estúdios que enviam jogos ao Game9K: direitos, responsabilidades e como o Game9K avalia.",
+"Условия для студий, присылающих игры на Game9K: права, обязанности и порядок проверки.",
+"Game9K にゲームを送るスタジオ向けの規約：権利、責任、Game9K の審査方法。",
+"Game9K에 게임을 보내는 스튜디오를 위한 약관: 권리, 책임, Game9K의 검토 방식.",
+"Condizioni per gli studi che inviano giochi a Game9K: diritti, responsabilità e come Game9K li esamina."
+],
+"seo.testGame.title": [
+"Thử game trước khi gửi", "Test a game before sending it", "提交前试玩游戏", "Prueba un juego antes de enviarlo", "भेजने से पहले गेम आज़माएँ", "جرّب اللعبة قبل إرسالها", "Testez un jeu avant de l'envoyer", "Teste o jogo antes de enviar", "Проверьте игру перед отправкой", "送る前にゲームを試す", "보내기 전에 게임 테스트하기", "Prova un gioco prima di inviarlo"
+],
+"seo.testGame.description": [
+"Dán link game HTML5 để xem trên khung điện thoại và kiểm tra trước khi gửi lên Game9K.",
+"Paste the link of an HTML5 game to see it in a phone frame and check it before sending it to Game9K.",
+"粘贴 HTML5 游戏链接，在手机框中查看并在提交到 Game9K 前检查。",
+"Pega el enlace de un juego HTML5 para verlo en un marco de móvil y revisarlo antes de enviarlo a Game9K.",
+"HTML5 गेम का लिंक चिपकाएँ, फ़ोन फ़्रेम में देखें और Game9K पर भेजने से पहले जाँचें।",
+"الصق رابط لعبة HTML5 لتراها داخل إطار هاتف وتفحصها قبل إرسالها إلى Game9K.",
+"Collez le lien d'un jeu HTML5 pour le voir dans un cadre de téléphone et le vérifier avant de l'envoyer à Game9K.",
+"Cole o link de um jogo HTML5 para vê-lo numa moldura de celular e conferir antes de enviar ao Game9K.",
+"Вставьте ссылку на HTML5-игру, чтобы увидеть её в рамке телефона и проверить перед отправкой на Game9K.",
+"HTML5 ゲームのリンクを貼り付けて、スマホの枠で表示し、Game9K に送る前に確認しよう。",
+"HTML5 게임 링크를 붙여 넣어 휴대폰 화면에서 보고 Game9K에 보내기 전에 확인하세요.",
+"Incolla il link di un gioco HTML5 per vederlo in una cornice di telefono e controllarlo prima di inviarlo a Game9K."
+],
+"seo.christmasSeason.title": [
+"Đêm Giáng Sinh (23/12 – 10/01)", "Christmas Night (23 Dec – 10 Jan)", "圣诞之夜（12/23 – 1/10）", "Noche de Navidad (23/12 – 10/01)", "क्रिसमस की रात (23 दिसंबर – 10 जनवरी)", "ليلة عيد الميلاد (23/12 – 10/01)", "Nuit de Noël (23/12 – 10/01)", "Noite de Natal (23/12 – 10/01)", "Рождественская ночь (23.12 – 10.01)", "クリスマスの夜（12/23〜1/10）", "크리스마스의 밤 (12/23 – 1/10)", "Notte di Natale (23/12 – 10/01)"
+],
+"seo.christmasSeason.description": [
+"Ba chặng từ 23/12 tới 10/01: cùng nhóm bạn và gia đình chơi game để thắp sáng hành tinh, thương nhau bằng việc làm, ngước nhìn bầu trời thật. Mời mọi người. Miễn phí, chỉ có huy hiệu và đồ trang trí, ai làm đủ cũng đạt.",
+"Three stages from 23 December to 10 January: play with friends and family to light up your planet, show love through what you do, and look up at the real sky. Everyone is welcome. Free: only badges and decorations, and everyone who finishes earns them.",
+"12 月 23 日至 1 月 10 日的三个阶段：和朋友、家人一起玩游戏点亮星球，用行动表达关爱，抬头看看真实的天空。欢迎所有人。免费，只有徽章和装饰，完成的人都能获得。",
+"Tres etapas del 23 de diciembre al 10 de enero: juega con amigos y familia para iluminar tu planeta, demuestra cariño con hechos y mira el cielo de verdad. Todos son bienvenidos. Gratis: solo insignias y adornos, y quien completa las etapas los consigue.",
+"23 दिसंबर से 10 जनवरी तक तीन पड़ाव: दोस्तों और परिवार के साथ खेलकर अपना ग्रह रोशन करें, अपने कामों से प्यार दिखाएँ और असली आसमान को निहारें। सभी का स्वागत है। मुफ़्त: सिर्फ़ बैज और सजावट, जो पूरा करे उसे मिलती है।",
+"ثلاث مراحل من 23 ديسمبر إلى 10 يناير: العب مع الأصدقاء والعائلة لتضيء كوكبك، وعبّر عن المحبة بأفعالك، وتأمل السماء الحقيقية. الجميع مدعوون. مجانًا: شارات وزينة فقط، ويحصل عليها كل من يُكمل.",
+"Trois étapes du 23 décembre au 10 janvier : jouez entre amis et en famille pour illuminer votre planète, montrez votre affection par vos gestes et levez les yeux vers le vrai ciel. Tout le monde est invité. Gratuit : seulement des badges et des décorations, que chacun obtient en allant au bout.",
+"Três etapas de 23 de dezembro a 10 de janeiro: jogue com amigos e família para iluminar seu planeta, demonstre carinho com atitudes e olhe para o céu de verdade. Todos são bem-vindos. Grátis: só medalhas e enfeites, e quem completa ganha.",
+"Три этапа с 23 декабря по 10 января: играйте с друзьями и семьёй, чтобы зажечь свою планету, проявляйте заботу делами и смотрите на настоящее небо. Приглашаются все. Бесплатно: только значки и украшения, их получает каждый, кто пройдёт до конца.",
+"12月23日から1月10日までの3つのステージ：友だちや家族と遊んで惑星に明かりを灯し、行動で思いやりを示し、本物の空を見上げよう。どなたでも歓迎。無料：バッジと飾りだけで、やり遂げた人はみんなもらえます。",
+"12월 23일부터 1월 10일까지 세 단계: 친구, 가족과 함께 게임을 하며 행성을 밝히고, 행동으로 사랑을 표현하고, 진짜 하늘을 올려다보세요. 누구나 환영합니다. 무료: 배지와 장식뿐이며 끝까지 하면 누구나 받아요.",
+"Tre tappe dal 23 dicembre al 10 gennaio: gioca con amici e famiglia per illuminare il tuo pianeta, dimostra affetto con i fatti e alza gli occhi al cielo vero. Tutti sono invitati. Gratis: solo distintivi e decorazioni, che ottiene chiunque arrivi in fondo."
+],
+"seo.event.christmas2026.title": [
+"Mùa Giáng Sinh 2026", "Christmas Season 2026", "2026 圣诞季", "Temporada de Navidad 2026", "क्रिसमस सीज़न 2026", "موسم عيد الميلاد 2026", "Saison de Noël 2026", "Temporada de Natal 2026", "Рождественский сезон 2026", "クリスマスシーズン 2026", "크리스마스 시즌 2026", "Stagione di Natale 2026"
+],
+"seo.event.christmas2026.description": [
+"14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Mùa Giáng Sinh 2026.",
+"14 days, one hand-picked game a day, from 18 to 31 December 2026. Play with your friends and earn the Christmas Season 2026 badge.",
+"14 天，每天一款精选游戏，2026 年 12 月 18 日至 31 日。和朋友一起玩，获得 2026 圣诞季徽章。",
+"14 días, un juego seleccionado cada día, del 18 al 31 de diciembre de 2026. Juega con tus amigos y gana la insignia de la Temporada de Navidad 2026.",
+"14 दिन, हर दिन एक चुना हुआ गेम, 18 से 31 दिसंबर 2026 तक। दोस्तों के साथ खेलें और क्रिसमस सीज़न 2026 का बैज पाएँ।",
+"14 يومًا، لعبة مختارة كل يوم، من 18 إلى 31 ديسمبر 2026. العب مع أصدقائك واحصل على شارة موسم عيد الميلاد 2026.",
+"14 jours, un jeu sélectionné par jour, du 18 au 31 décembre 2026. Jouez avec vos amis et gagnez le badge Saison de Noël 2026.",
+"14 dias, um jogo selecionado por dia, de 18 a 31 de dezembro de 2026. Jogue com os amigos e ganhe a medalha da Temporada de Natal 2026.",
+"14 дней, каждый день одна отобранная игра, с 18 по 31 декабря 2026 года. Играйте с друзьями и получите значок «Рождественский сезон 2026».",
+"2026年12月18日から31日までの14日間、毎日1本の厳選ゲーム。友だちと遊んで「クリスマスシーズン 2026」バッジをもらおう。",
+"2026년 12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구와 함께 즐기고 크리스마스 시즌 2026 배지를 받으세요.",
+"14 giorni, un gioco scelto al giorno, dal 18 al 31 dicembre 2026. Gioca con gli amici e ottieni il distintivo Stagione di Natale 2026."
+],
+"seo.event.lunarNewYear2027.title": [
+"Tết Đinh Mùi 2027", "Lunar New Year 2027", "2027 丁未春节", "Año Nuevo Lunar 2027", "चंद्र नववर्ष 2027", "رأس السنة القمرية 2027", "Nouvel An lunaire 2027", "Ano Novo Lunar 2027", "Лунный Новый год 2027", "旧正月 2027", "설날 2027", "Capodanno lunare 2027"
+],
+"seo.event.lunarNewYear2027.description": [
+"14 ngày vui Tết, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027): mỗi ngày một game. Chơi cùng nhóm bạn, nhận huy hiệu Tết 2027.",
+"14 days of Lunar New Year fun, from 30 January to 12 February 2027: one game a day. Play with your friends and earn the Lunar New Year 2027 badge.",
+"14 天欢度春节，2027 年 1 月 30 日至 2 月 12 日：每天一款游戏。和朋友一起玩，获得 2027 春节徽章。",
+"14 días de fiesta del Año Nuevo Lunar, del 30 de enero al 12 de febrero de 2027: un juego cada día. Juega con tus amigos y gana la insignia del Año Nuevo Lunar 2027.",
+"चंद्र नववर्ष के 14 दिन, 30 जनवरी से 12 फ़रवरी 2027 तक: हर दिन एक गेम। दोस्तों के साथ खेलें और चंद्र नववर्ष 2027 का बैज पाएँ।",
+"14 يومًا من بهجة رأس السنة القمرية، من 30 يناير إلى 12 فبراير 2027: لعبة كل يوم. العب مع أصدقائك واحصل على شارة رأس السنة القمرية 2027.",
+"14 jours de fête du Nouvel An lunaire, du 30 janvier au 12 février 2027 : un jeu par jour. Jouez avec vos amis et gagnez le badge Nouvel An lunaire 2027.",
+"14 dias de festa do Ano Novo Lunar, de 30 de janeiro a 12 de fevereiro de 2027: um jogo por dia. Jogue com os amigos e ganhe a medalha do Ano Novo Lunar 2027.",
+"14 дней праздника Лунного Нового года, с 30 января по 12 февраля 2027 года: каждый день одна игра. Играйте с друзьями и получите значок «Лунный Новый год 2027».",
+"2027年1月30日から2月12日までの14日間の旧正月：毎日1本のゲーム。友だちと遊んで「旧正月 2027」バッジをもらおう。",
+"2027년 1월 30일부터 2월 12일까지 14일 동안의 설날: 매일 게임 하나. 친구와 함께 즐기고 설날 2027 배지를 받으세요.",
+"14 giorni di festa per il Capodanno lunare, dal 30 gennaio al 12 febbraio 2027: un gioco al giorno. Gioca con gli amici e ottieni il distintivo Capodanno lunare 2027."
+]
+}

@@ -7,7 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useStudioCopy } from '@/src/app/studio/copy';
+import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import type { FrameEvent } from '@/src/lib/playground/inspector';
 import type { ScanReport } from '@/src/lib/studio/scan';
 import { PREVIEW_CHECKS, PREVIEW_SIZES, fitScale, previewChecks, previewEvent, previewFrame, type PreviewSize, type PreviewState } from '@/src/lib/studio/preview';

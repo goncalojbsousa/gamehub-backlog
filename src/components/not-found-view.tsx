@@ -1,9 +1,10 @@
 'use client'
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { SearchIcon } from '@/src/components/svg/search-icon';
 import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
 
@@ -13,7 +14,7 @@ import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
  * offers the three places a player most often wanted to be.
  */
 export default function NotFoundView() {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const ways = [
         { href: '/play', label: t('play.title') },
         { href: '/daily', label: t('nav.daily') },
@@ -29,7 +30,7 @@ export default function NotFoundView() {
                 <p className="mt-2 text-color_text_sec">{t('notFound.text')}</p>
 
                 <div className="mt-6 flex items-center gap-2">
-                    <form action="/search" method="get" role="search" className="relative min-w-0 flex-1">
+                    <form action={localePath('/search', locale)} method="get" role="search" className="relative min-w-0 flex-1">
                         <label htmlFor="not-found-search" className="sr-only">
                             {t('nav.searchPlaceholder')}
                         </label>

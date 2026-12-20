@@ -145,7 +145,7 @@ test('every story key exists in all 12 languages, right under the S3 marker', ()
 });
 
 test('the group page links never prefetch a chapter (opening one marks it read)', () => {
-    for (const f of ['src/components/story/story-entry.tsx', 'src/app/friends/[id]/story/story-list-view.tsx']) {
+    for (const f of ['src/components/story/story-entry.tsx', 'src/app/[lang]/friends/[id]/story/story-list-view.tsx']) {
         const src = readFileSync(f, 'utf8');
         for (const m of src.matchAll(/<Link\s[^>]*href=\{storyHref\(groupId, c\.n\)\}[^>]*>/g)) assert.match(m[0], /prefetch=\{false\}/, f);
     }

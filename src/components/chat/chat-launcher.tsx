@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { Mascot } from './mascot';

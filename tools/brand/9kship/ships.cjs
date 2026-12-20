@@ -7,7 +7,7 @@
  * strip, round joins, the brand's four-point star. Nothing is traced or copied: real rockets
  * (reusable steel ship, boosters with legs, lifting bodies) only gave proportions.
  *
- * Every vehicle lives in the Garage box "0 0 200 240" (src/app/chip/garage/garage-view.tsx),
+ * Every vehicle lives in the Garage box "0 0 200 240" (src/app/[lang]/chip/garage/garage-view.tsx),
  * standing on a ground line at y 206, so a chosen direction can replace PendingVehicle as is.
  * Chip in the window, Chip at the build site, the 9K badge and the decals are the existing
  * files (chip-fox portrait, chip-items hat and decals, the live app icon), nested, not redrawn.
@@ -687,7 +687,7 @@ const doc = (inner, o = {}) => {
 // ─────────────────────────────────────────────────────────────── Garage of Chip (approved directions)
 /**
  * Chosen 19/12/2026: 9KShip B (with A's welds and canards), 9KCar A, 9KPlow A. The Garage page
- * (src/app/chip/garage/garage-view.tsx, VEHICLE) stacks <img> layers, all cropped to the vehicle's `box`:
+ * (src/app/[lang]/chip/garage/garage-view.tsx, VEHICLE) stacks <img> layers, all cropped to the vehicle's `box`:
  *   back parts → <vehicle>[-<paint>].svg (or 9kship-build-NN while the hull is not done) → front parts,
  * then the decal icon at `decal` (x, y, size in box units). `box` is the crop the page shows.
  */

@@ -6068,6 +6068,44 @@ const zh: Catalogue = {
         "这款游戏运行在其他发行商的网站上，并带有他们的统计工具。来试试 Game9K 的游戏吧：",
     "play.kidBlocked.more":
         "更多 Game9K 游戏",
+    "seo.playGame.description":
+        "在 Game9K 免费玩 {title}：一款{genre}游戏，手机和电脑上即点即玩，无需安装。",
+    "seo.boxPuzzle.title":
+        "绘制推箱子关卡",
+    "seo.boxPuzzle.description":
+        "在浏览器里亲手绘制推箱子关卡，自己试解，再把链接发给朋友，挑战谁用的步数更少。免费，无需安装。",
+    "seo.memoryCards.title":
+        "我的翻牌记忆游戏",
+    "seo.memoryCards.description":
+        "挑选你喜欢的图案，做一套属于自己的翻牌记忆游戏，再把链接发给朋友一起玩。免费，无需安装。",
+    "seo.orbitLab.title":
+        "轨道实验室",
+    "seo.orbitLab.description":
+        "今天太阳、地球、月亮的真实位置；最近的恒星系统半人马座阿尔法星；8 字形轨道。拖动、改变质量、点击运行。",
+    "seo.studioRules.title":
+        "工作室游戏的 G9K 规则",
+    "seo.studioRules.description":
+        "工作室提交到 Game9K 的每款游戏都必须满足的编号规则 G9K-1 … G9K-14，以及软测试的门槛。",
+    "seo.studioTerms.title":
+        "工作室条款",
+    "seo.studioTerms.description":
+        "向 Game9K 提交游戏的工作室条款：权利、责任以及 Game9K 的审核方式。",
+    "seo.testGame.title":
+        "提交前试玩游戏",
+    "seo.testGame.description":
+        "粘贴 HTML5 游戏链接，在手机框中查看并在提交到 Game9K 前检查。",
+    "seo.christmasSeason.title":
+        "圣诞之夜（12/23 – 1/10）",
+    "seo.christmasSeason.description":
+        "12 月 23 日至 1 月 10 日的三个阶段：和朋友、家人一起玩游戏点亮星球，用行动表达关爱，抬头看看真实的天空。欢迎所有人。免费，只有徽章和装饰，完成的人都能获得。",
+    "seo.event.christmas2026.title":
+        "2026 圣诞季",
+    "seo.event.christmas2026.description":
+        "14 天，每天一款精选游戏，2026 年 12 月 18 日至 31 日。和朋友一起玩，获得 2026 圣诞季徽章。",
+    "seo.event.lunarNewYear2027.title":
+        "2027 丁未春节",
+    "seo.event.lunarNewYear2027.description":
+        "14 天欢度春节，2027 年 1 月 30 日至 2 月 12 日：每天一款游戏。和朋友一起玩，获得 2027 春节徽章。",
     "studio.err.withdrawLocked":
         "这款游戏已撤回或已被拒绝，无法再撤回。请刷新页面。",
     "studio.err.claimLocked":

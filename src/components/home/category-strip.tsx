@@ -12,7 +12,7 @@
  * "Thời trang & trang điểm" is left off the home row (still under Toàn bộ game).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { categoryLabel, type PlayComboCategoryId } from '@/src/data/playcombo';

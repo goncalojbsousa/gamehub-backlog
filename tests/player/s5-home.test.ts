@@ -82,18 +82,18 @@ test('guests download and request nothing for the strip; it loads lazily', () =>
     assert.match(loader, /ssr: false/);
     assert.match(loader, /if \(!isAuthenticated\)/);
     assert.match(loader, /requestIdleCallback/);
-    const home = read('src/app/home.tsx');
+    const home = read('src/app/[lang]/home.tsx');
     assert.doesNotMatch(home, /from "@\/src\/components\/home\/group-strip"/);
 });
 
 test('verified marks come from one server list, no request per card', () => {
-    const page = read('src/app/page.tsx');
+    const page = read('src/app/[lang]/page.tsx');
     assert.match(page, /expertVerifiedSlugs\(\)/);
     for (const f of ['src/components/home/verified.tsx', 'src/components/home/game-rail.tsx', 'src/components/home/verified-rail.tsx']) {
         assert.doesNotMatch(read(f), /fetch\(/, f);
     }
     // The row comes after the event row.
-    const home = read('src/app/home.tsx');
+    const home = read('src/app/[lang]/home.tsx');
     assert.ok(home.indexOf('<SeasonRail') < home.indexOf('<VerifiedRail'));
     assert.ok(home.indexOf('<FeaturedMosaic') < home.indexOf('<GroupStripLoader'));
 });

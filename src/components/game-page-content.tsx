@@ -1,7 +1,7 @@
 import { GameCard } from "@/src/components/game-card";
 import { LoadingIcon } from "@/src/components/svg/loading";
 import Image from 'next/image';
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { useState } from "react";
 import { useGameStatusOptimized } from "@/src/hooks/useGameStatusOptimized";
 import { useLanguage } from "@/src/context/languageContext";

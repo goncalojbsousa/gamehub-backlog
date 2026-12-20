@@ -1,7 +1,7 @@
 'use client'
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/src/components/locale-link";
+import { usePathname } from "@/src/lib/i18n/locale-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Logo } from "@/src/components/svg/logo";
 import { MenuOpen } from "@/src/components/svg/menu/menu-open";

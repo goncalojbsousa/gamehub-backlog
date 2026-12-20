@@ -13,7 +13,7 @@
  * It also marks <html data-season="…"> so any part of the site can dress up.
  */
 
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useEffect, useRef } from 'react';
 import type { Season } from '@/src/lib/events/seasonal';
 import { useReducedMotion, useSeason, useSeasonFx } from '@/src/components/season/use-season';

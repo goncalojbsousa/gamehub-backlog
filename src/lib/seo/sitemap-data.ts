@@ -6,15 +6,24 @@ import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 import { eventsAround } from '@/src/lib/astro/events';
 import { gamesHref } from '@/src/lib/shelves/games-route';
 import { absoluteUrl } from '@/src/lib/site';
-import { SITEMAP_PAGES, isPrivatePath, type SitemapEntry, type SitemapFile } from './sitemap';
+import { SITEMAP_PAGES, isPrivatePath, localizedEntries, type SitemapEntry, type SitemapFile } from './sitemap';
+import { languageLinks } from './alternates';
 
 /** Games search engines may index: playable (not hidden by an admin), not removed, in the selection or from a studio. */
 export async function indexableGames() {
     return (await playableGames()).filter((g) => !isRemovedGame(g) && (isStudioSlug(g.id) || isSelectedGame(g.id)));
 }
 
-/** The entries of one sitemap file (server only: reads the catalogue). */
+/**
+ * The entries of one sitemap file (server only: reads the catalogue): every
+ * page in its 12 languages, each listing the 12 and x-default (doc 52).
+ */
 export async function sitemapEntries(file: SitemapFile, now: Date = new Date()): Promise<SitemapEntry[]> {
+    return localizedEntries(await pageEntries(file, now), languageLinks);
+}
+
+/** One entry per page, at its Vietnamese address. */
+async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]> {
     if (file === 'pages') {
         const astro = eventsAround(now)
             .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())

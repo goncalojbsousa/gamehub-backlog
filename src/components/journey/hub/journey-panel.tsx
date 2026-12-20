@@ -7,7 +7,7 @@
  * One challenge at a time, no countdown, nothing that can be lost (tài liệu 23, mục 4, 12).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { STAGE_COUNT, stageOf, type StageId } from '@/src/lib/journey/stages';

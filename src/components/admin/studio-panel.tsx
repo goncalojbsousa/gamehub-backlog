@@ -10,7 +10,7 @@ import { GameScan } from '@/src/components/studio/game-scan';
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { useStudioCopy } from '@/src/app/studio/copy';
+import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import type { Declaration } from '@/src/lib/studio/declaration';
 import { ClaimsSection } from './claims-section';
 import { LaunchpadSection } from './launchpad-section';
