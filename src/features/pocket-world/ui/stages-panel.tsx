@@ -10,7 +10,7 @@
 
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { STAGES, STAGE_COUNT } from '@/src/lib/journey/stages';
 import { stageStateOf, type StageShip } from '@/src/lib/planet/menus';
 import type { Gate } from './gate';

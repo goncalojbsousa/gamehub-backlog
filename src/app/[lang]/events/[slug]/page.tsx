@@ -6,7 +6,8 @@ import { CHRISTMAS_2026, findSeasonalEvent, SEASONAL_EVENTS } from '@/src/lib/ev
 import { playableGames } from '@/src/lib/catalog/studio';
 import { vnDay } from '@/src/lib/player/ids';
 import { EventView } from './event-view';
-import { pageMeta } from '@/src/lib/seo/meta';
+import { langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
+import type { TranslationKey } from '@/src/constants/translations';
 import { SeasonParentLink } from '@/src/components/love-season/season-banner';
 import { approvedSponsors } from '@/src/lib/sponsors/server';
 
@@ -17,14 +18,27 @@ export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ s
 export const revalidate = 600;
 
 interface PageProps {
-    params: Promise<{ slug: string }>;
+    params: Promise<{ slug: string; lang?: string }>;
 }
 
+/** Title and description keys of each event in the catalogue (12 languages); `meta` stays the Vietnamese source. */
+const EVENT_SEO: Record<string, { title: TranslationKey; description: TranslationKey }> = {
+    'christmas-2026': { title: 'seo.event.christmas2026.title', description: 'seo.event.christmas2026.description' },
+    'lunar-new-year-2027': { title: 'seo.event.lunarNewYear2027.title', description: 'seo.event.lunarNewYear2027.description' },
+};
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const { slug } = await params;
-    const event = findSeasonalEvent(slug);
+    const p = await params;
+    const event = findSeasonalEvent(p.slug);
     if (!event) return { title: 'Game9K', robots: { index: false } };
-    return pageMeta({ title: event.meta.title, description: event.meta.description, path: `/events/${event.slug}` });
+    const locale = langParam(p);
+    const keys = EVENT_SEO[event.slug];
+    return pageMeta({
+        title: keys ? pageText(locale, keys.title) : event.meta.title,
+        description: keys ? pageText(locale, keys.description) : event.meta.description,
+        path: `/events/${event.slug}`,
+        locale,
+    });
 }
 
 export default async function EventPage({ params }: PageProps) {

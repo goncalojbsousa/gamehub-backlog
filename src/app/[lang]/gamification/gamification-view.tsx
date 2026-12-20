@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';

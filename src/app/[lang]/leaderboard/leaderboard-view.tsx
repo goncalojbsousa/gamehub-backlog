@@ -8,7 +8,7 @@
  * on each game's own board (the play page); this page points there.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { warmGame } from '@/src/lib/perf/warm';

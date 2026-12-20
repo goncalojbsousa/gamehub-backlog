@@ -10,7 +10,7 @@
  */
 
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import {

@@ -5,7 +5,7 @@
  * against, public so a studio reads them before sending. QA cites these
  * numbers on every "changes" or "reject"; each has an anchor (#G9K-7).
  */
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { ACTIVE_RULES } from '@/src/lib/studio/game-rules';

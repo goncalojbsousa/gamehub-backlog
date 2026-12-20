@@ -5,7 +5,7 @@
  * known to be under 18 (src/lib/catalog/minor-blocked.ts). Four of Game9K's
  * own games instead, and a way on. Loaded only when shown.
  */
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ownGames, playPath, RETIRED_OWN_GAMES } from '@/src/data/own-games';
 

@@ -16,7 +16,7 @@
  * Chip here never craves food and never asks to play more.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useChipCare } from '@/src/lib/chip/use-chip-care';
 import { POSE_FOR_MOOD, poseSrc } from '@/src/lib/chip/care';

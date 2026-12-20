@@ -1,7 +1,7 @@
-import { defaultLocale, isLocaleCode, localeCodes, type LocaleCode } from '@/src/constants/locales';
+import { defaultLocale, isLocaleCode, type LocaleCode } from '@/src/constants/locales';
 
 /**
- * Đường dẫn theo ngôn ngữ (chủ dự án, 20/12/2026; docs/nghiep-vu/51-duong-dan-theo-ngon-ngu.md).
+ * Đường dẫn theo ngôn ngữ (chủ dự án, 20/12/2026; docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md).
  *
  * - Tiếng Việt ở gốc, không tiền tố: `/games`.
  * - 11 ngôn ngữ còn lại có tiền tố là mã ngôn ngữ: `/en/games`, `/ja/games`.
@@ -11,33 +11,17 @@ import { defaultLocale, isLocaleCode, localeCodes, type LocaleCode } from '@/src
  * Thuần, nhẹ: trình duyệt dùng được (nút đổi ngôn ngữ, Link), không kéo catalogue nào theo.
  */
 
-/** Các ngôn ngữ có tiền tố trên đường dẫn (mọi ngôn ngữ trừ tiếng Việt). */
-export const PREFIXED_LOCALES: readonly LocaleCode[] = localeCodes.filter((code) => code !== defaultLocale);
-
 /**
- * Đoạn đầu đường dẫn không bao giờ mang tiền tố ngôn ngữ. Giữ khớp với
- * `matcher` của middleware và với các route nằm ngoài `src/app/[lang]`.
+ * Không bao giờ mang tiền tố ngôn ngữ: API, game tự làm `/g/`, địa chỉ nội bộ
+ * của Next, sitemap, manifest, và mọi file tĩnh (đoạn cuối có phần mở rộng:
+ * `/og-default.jpg`, `/robots.txt`, `/sitemap.xml`). Giữ khớp với middleware.
  */
-export const UNLOCALIZED_PREFIXES = [
-    '/api',
-    '/g',
-    '/_next',
-    '/sitemap.xml',
-    '/sitemaps',
-    '/robots.txt',
-    '/manifest.webmanifest',
-    '/favicon.ico',
-] as const;
-
-/** File tĩnh trong public/: đoạn cuối có phần mở rộng (`/og-default.jpg`, `/planets/x-600.webp`). */
-const FILE_LIKE = /\/[^/]+\.[a-z0-9]{2,8}$/i;
+const UNLOCALIZED = /^\/(?:api|g|_next|sitemaps|manifest\.webmanifest)(?:\/|$)|\/[^/]+\.[a-z0-9]{2,8}$/i;
 
 /** Đường dẫn này có bản theo ngôn ngữ không (trang), hay luôn chỉ có một bản (API, file, /g/). */
 export function isLocalizablePath(path: string): boolean {
-    const bare = path.split(/[?#]/)[0] || '/';
-    if (!bare.startsWith('/') || bare.startsWith('//')) return false;
-    if (UNLOCALIZED_PREFIXES.some((prefix) => bare === prefix || bare.startsWith(`${prefix}/`))) return false;
-    return !FILE_LIKE.test(bare);
+    const bare = path.split(/[?#]/)[0];
+    return bare[0] === '/' && bare[1] !== '/' && !UNLOCALIZED.test(bare);
 }
 
 /**
@@ -67,16 +51,6 @@ export function localePath(path: string, locale: LocaleCode): string {
     if (!isLocalizablePath(path)) return path;
     const { path: bare } = splitLocalePath(path);
     if (locale === defaultLocale) return bare;
-    if (bare === '/') return `/${locale}`;
-    if (bare[0] === '?' || bare[0] === '#') return `/${locale}${bare}`;
-    if (bare.startsWith('/?') || bare.startsWith('/#')) return `/${locale}${bare.slice(1)}`;
-    return `/${locale}${bare}`;
+    // `/` → `/ja`, `/?x=1` → `/ja?x=1`, `/games` → `/ja/games`.
+    return `/${locale}${/^\/(?:$|[?#])/.test(bare) ? bare.slice(1) : bare}`;
 }
-
-/** Mã hreflang của từng ngôn ngữ. Mã hai chữ đủ cho Google; `x-default` là bản tiếng Việt ở gốc. */
-export const HREFLANG: Record<LocaleCode, string> = Object.fromEntries(localeCodes.map((code) => [code, code])) as Record<
-    LocaleCode,
-    string
->;
-
-export const X_DEFAULT = 'x-default';

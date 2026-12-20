@@ -13,7 +13,10 @@ import { playHref } from '@/src/components/play/play-extras';
 import { isRemovedGame } from '@/src/data/playcombo';
 import { allPlayComboGames, isSelectedGame } from '@/src/data/playcombo-games';
 import { translations } from '@/src/constants/translations';
-import { locales } from '@/src/constants/locales';
+import { locales } from '@/src/constants/locale-labels';
+
+/** The Vietnamese version of each page: the address without a language prefix. */
+const vietnamese = <T extends { loc: string }>(entries: T[]): T[] => entries.filter((e) => !/^\/(en|zh|es|hi|ar|fr|pt|ru|ja|ko|it)(\/|$)/.test(new URL(e.loc).pathname));
 
 const esc = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -70,15 +73,19 @@ test('no private address is ever listed, and the listed pages are real routes', 
     // Every listed page has a page file (a typo would list a 404).
     for (const path of SITEMAP_PAGES) {
         const parts = path === '/' ? [] : path.slice(1).split('/');
-        const candidates = [`src/app/${[...parts, 'page.tsx'].join('/')}`, `src/app/(legal)/${[...parts, 'page.tsx'].join('/')}`];
+        const candidates = [`src/app/[lang]/${[...parts, 'page.tsx'].join('/')}`, `src/app/[lang]/(legal)/${[...parts, 'page.tsx'].join('/')}`];
         assert.ok(candidates.some((file) => { try { readFileSync(file); return true; } catch { return false; } }), `${path} has no page`);
     }
 });
 
 test('the games sitemap holds only indexable games, at their canonical address, never a removed one', async () => {
-    const games = await sitemapEntries('games');
+    // 12 versions of each page (doc 52): check the Vietnamese ones, then that each has its 12 and x-default.
+    const allGames = await sitemapEntries('games');
+    const games = vietnamese(allGames);
     assert.ok(games.length > 50, 'the selection is listed');
-    assert.ok(games.length < 50_000, 'one file holds at most 50,000 addresses');
+    assert.equal(allGames.length, games.length * 12, 'every game in 12 languages');
+    assert.ok(allGames.length < 50_000, 'one file holds at most 50,000 addresses');
+    for (const entry of allGames) assert.equal(entry.alternates?.length, 13, entry.loc);
     const removed = new Set(allPlayComboGames.filter((g) => isRemovedGame(g)).map((g) => `${SITE_URL}${playHref(g.id, g.title)}`));
     const unselected = new Set(allPlayComboGames.filter((g) => !isSelectedGame(g.id)).map((g) => `${SITE_URL}${playHref(g.id, g.title)}`));
     assert.ok(removed.size > 0 && unselected.size > 0, 'the check has something to catch');
@@ -89,11 +96,14 @@ test('the games sitemap holds only indexable games, at their canonical address, 
         for (const image of entry.images ?? []) assert.match(image, /^https:\/\//);
     }
     assert.equal(new Set(games.map((g) => g.loc)).size, games.length, 'no address twice');
-    const categories = await sitemapEntries('categories');
+    const categories = vietnamese(await sitemapEntries('categories'));
     assert.ok(categories.length > 3);
     for (const entry of categories) assert.match(entry.loc, new RegExp(`^${esc(SITE_URL)}/games\\?category=[a-z0-9-]+$`));
-    const pages = await sitemapEntries('pages', new Date('2026-12-18T00:00:00Z'));
+    const allPages = await sitemapEntries('pages', new Date('2026-12-18T00:00:00Z'));
+    const pages = vietnamese(allPages);
     const locs = pages.map((p) => p.loc);
+    assert.ok(allPages.some((p) => p.loc === `${SITE_URL}/en/events`), 'the English versions are listed');
+    for (const p of allPages) assert.equal(isPrivatePath(new URL(p.loc).pathname), false, p.loc);
     assert.ok(locs.includes(`${SITE_URL}/`));
     assert.ok(locs.includes(`${SITE_URL}/events/christmas-2026`));
     assert.ok(locs.some((l) => l.startsWith(`${SITE_URL}/events/sky/`)), 'upcoming sky appointments are listed');
@@ -159,13 +169,13 @@ test('a page can be kept out of the index and still be followed', () => {
 
 test('private and thin pages say noindex in their own files', () => {
     const noindex = /robots:\s*\{\s*index:\s*false/;
-    for (const file of ['src/app/user/layout.tsx', 'src/app/game/layout.tsx', 'src/app/admin/layout.tsx', 'src/app/auth/layout.tsx', 'src/app/api/docs/layout.tsx', 'src/app/test-security/layout.tsx', 'src/app/not-found.tsx', 'src/app/search/page.tsx', 'src/app/journey/page.tsx', 'src/app/friends/page.tsx', 'src/app/family/page.tsx']) {
+    for (const file of ['src/app/[lang]/user/layout.tsx', 'src/app/[lang]/game/layout.tsx', 'src/app/[lang]/admin/layout.tsx', 'src/app/[lang]/auth/layout.tsx', 'src/app/api/docs/layout.tsx', 'src/app/[lang]/test-security/layout.tsx', 'src/app/[lang]/search/page.tsx', 'src/app/[lang]/journey/page.tsx', 'src/app/[lang]/friends/page.tsx', 'src/app/[lang]/family/page.tsx']) {
         assert.match(readFileSync(file, 'utf8'), noindex, file);
     }
     // The 404 must not name "/_not-found" as its address.
-    assert.match(readFileSync('src/app/not-found.tsx', 'utf8'), /canonical:\s*null/);
+    assert.match(readFileSync('src/app/global-not-found.tsx', 'utf8'), /canonical:\s*null/);
     // Share links are noindex, nofollow.
-    for (const file of ['src/app/s/[code]/page.tsx', 'src/app/c/[code]/page.tsx']) assert.match(readFileSync(file, 'utf8'), /index:\s*false/, file);
+    for (const file of ['src/app/[lang]/s/[code]/page.tsx', 'src/app/[lang]/c/[code]/page.tsx']) assert.match(readFileSync(file, 'utf8'), /index:\s*false/, file);
 });
 
 // --- structured data (schema.org) -------------------------------------------
@@ -179,7 +189,7 @@ test('organization and website data name the canonical host and a working search
     assert.equal(action.target.urlTemplate, `${SITE_URL}/search?term={search_term_string}`);
     assert.equal(action['query-input'], 'required name=search_term_string');
     // The search page reads `term`.
-    assert.match(readFileSync('src/app/search/page.tsx', 'utf8'), /term\?: string/);
+    assert.match(readFileSync('src/app/[lang]/search/page.tsx', 'utf8'), /term\?: string/);
 });
 
 test('breadcrumbs and item lists are numbered from 1 with absolute addresses', () => {

@@ -2,12 +2,12 @@
 
 /** `/studio/launchpad`: a studio plans the next version of a game, then hands in its milestones one by one. */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useSession } from 'next-auth/react';
 import { useCallback, useEffect, useState } from 'react';
 import { MAX_BUDGET, MAX_MILESTONES, MIN_BUDGET, canCancel, canDeliver, currentMilestone, vnDate, type PrivateRoundView } from '@/src/lib/launchpad/rules';
-import { useLaunchpadCopy } from '@/src/app/launchpad/copy';
-import { MilestoneList, RoundPill, RoundProgress } from '@/src/app/launchpad/parts';
+import { useLaunchpadCopy } from '@/src/app/[lang]/launchpad/copy';
+import { MilestoneList, RoundPill, RoundProgress } from '@/src/app/[lang]/launchpad/parts';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { Bar, Cover, Hero, Icon, Note as TeamNote, Steps, Wrap, ui } from '@/src/components/studio-ui';
 import { fill } from '../copy';

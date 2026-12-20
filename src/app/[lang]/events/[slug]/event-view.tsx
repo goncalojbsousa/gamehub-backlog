@@ -5,7 +5,7 @@
  * progress, the 14-day calendar, and one board per friend group.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';

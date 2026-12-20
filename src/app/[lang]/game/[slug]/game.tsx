@@ -14,7 +14,7 @@ import { getScreenShotImageUrl } from "@/src/utils/utils";
 import { useState } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { FaList, FaPause } from "react-icons/fa6";
 import { useUser } from "@/src/context/userContext";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";

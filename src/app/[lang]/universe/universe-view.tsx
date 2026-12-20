@@ -9,7 +9,7 @@
  * No coordinates, no themes, no member names or emails. Rules: docs/nghiep-vu/15 and 23.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { FaHeart } from 'react-icons/fa';

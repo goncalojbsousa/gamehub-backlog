@@ -48,9 +48,11 @@ export type SitemapFile = (typeof SITEMAP_FILES)[number];
 export const PRIVATE_PREFIXES = ['/admin', '/api/', '/auth/', '/me/', '/user/', '/s/', '/c/', '/search', '/family', '/friends', '/universe', '/expert', '/studio/submit', '/studio/games', '/studio/launchpad', '/test-security', '/game/'];
 
 export function isPrivatePath(path: string): boolean {
+    // /en/admin is as private as /admin (doc 52).
+    const bare = /^\/(en|zh|es|hi|ar|fr|pt|ru|ja|ko|it|vi)(?=$|[/?])/.test(path) ? path.slice(3) || '/' : path;
     return PRIVATE_PREFIXES.some((prefix) => {
         const base = prefix.replace(/\/$/, '');
-        return path === base || path.startsWith(`${base}/`) || path.startsWith(`${base}?`);
+        return bare === base || bare.startsWith(`${base}/`) || bare.startsWith(`${base}?`);
     });
 }
 
@@ -100,7 +102,7 @@ export const XML_HEADERS = {
 };
 
 /**
- * The 12 language versions of each page (docs/nghiep-vu/51-duong-dan-theo-ngon-ngu.md):
+ * The 12 language versions of each page (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md):
  * one `<url>` per version, each listing all 12 and x-default (Google wants the
  * full set on every version, itself included). Images stay on every version.
  * `links(path)` gives the versions of a site path; `pathOf(loc)` reads the path back.

@@ -1,8 +1,8 @@
 import { ParentsPage } from './parents-view';
 import { expertVerifiedSlugs } from '@/src/lib/expert/verified';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('parents');
+export const generateMetadata = metadataFor((locale) => seoMetadata('parents', undefined, { locale }));
 
 /** Static, refreshed every 10 minutes like the expert-verified list it counts (doc 20 §4). */
 export const revalidate = 600;

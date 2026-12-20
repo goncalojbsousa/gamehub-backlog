@@ -1,16 +1,18 @@
 'use client'
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { STEAM_AUTH_ENABLED } from "@/src/constants/authFeatures";
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useRouter } from "@/src/lib/i18n/locale-router";
 import { useUser } from "@/src/context/userContext";
 import { validateUsername, sanitizeUsername } from "@/src/utils/validationUtils";
 import type { UsernameValidationResult } from "@/src/utils/validationUtils";
 import { useLanguage } from "@/src/context/languageContext";
+import { localePath } from "@/src/lib/i18n/locale-path";
 import { apiErrorMessage } from "@/src/constants/errorCodes";
 import { ReminderSwitch } from "@/src/components/daily/reminder-switch";
 
@@ -27,7 +29,7 @@ export function ProfileSettings() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const { updateUserData, userRole } = useUser();
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [usernameChecking, setUsernameChecking] = useState(false);
@@ -223,7 +225,7 @@ export function ProfileSettings() {
           await fetch('/api/auth/update-session', { method: 'POST' });
           
           setTimeout(() => {
-            window.location.href = `/user/${data.user.username}`;
+            window.location.href = localePath(`/user/${data.user.username}`, locale);
           }, 1000);
         } else {
           // Update session data

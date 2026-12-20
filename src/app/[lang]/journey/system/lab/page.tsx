@@ -2,10 +2,9 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { LabView } from '@/src/components/orbit-lab/lab-view';
 
-export const metadata = {
-    title: 'Phòng thí nghiệm quỹ đạo — Game9K',
-    description: 'Mặt Trời, Trái Đất, Mặt Trăng ở vị trí thật hôm nay; hệ sao gần nhất Alpha Centauri; quỹ đạo hình số 8. Kéo, đổi khối lượng, bấm chạy.',
-};
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
+
+export const generateMetadata = metadataFor((locale) => seoMetadata('orbitLab', undefined, { locale }));
 
 /** Phòng thí nghiệm quỹ đạo · the lab of the player's own ship (guest or account). */
 export default function PlayerLabPage() {

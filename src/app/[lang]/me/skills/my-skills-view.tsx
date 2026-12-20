@@ -7,7 +7,7 @@
  * Guests see their own device's profile; no one else can.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

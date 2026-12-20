@@ -8,7 +8,7 @@
  * they can untick it. Ends on a thank-you with a way back, never a dead end (P6).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';

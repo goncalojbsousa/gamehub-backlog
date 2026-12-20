@@ -9,7 +9,7 @@
  * so a player sees what is on now and what is coming next.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { PlayComboGame } from '@/src/data/playcombo';

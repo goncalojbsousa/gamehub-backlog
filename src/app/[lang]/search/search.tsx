@@ -1,10 +1,10 @@
 'use client'
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/lib/i18n/locale-router";
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useLanguage } from "@/src/context/languageContext";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { cardImageUrl, categoryLabel, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
 import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
 import type { GamePlan } from '@/src/lib/gamePlanIntent';

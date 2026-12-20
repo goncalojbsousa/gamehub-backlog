@@ -1,11 +1,7 @@
-import { pageMeta } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { MemoryView } from './memory-view';
 
-export const metadata = pageMeta({
-    title: 'Bộ lật thẻ của tôi',
-    description: 'Chọn hình bạn thích, tạo bộ lật thẻ trí nhớ của riêng mình rồi gửi link cho bạn bè cùng chơi. Miễn phí, không cài đặt.',
-    path: '/playground/memory-cards',
-});
+export const generateMetadata = metadataFor((locale) => seoMetadata('memoryCards', undefined, { locale }));
 
 /** A search parameter as one string (the first one when the link repeats it). */
 function one(v: string | string[] | undefined): string | null {

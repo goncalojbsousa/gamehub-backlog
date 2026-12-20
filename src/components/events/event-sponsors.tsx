@@ -10,7 +10,7 @@
  * sponsor learns nothing about the player.
  */
 import type { PublicSponsor } from '@/src/lib/sponsors/rules';
-import { useEventsCopy } from '@/src/app/events/copy';
+import { useEventsCopy } from '@/src/app/[lang]/events/copy';
 
 export interface SponsorGroup {
     /** Event name, already in the player's language; omitted on an event's own page. */

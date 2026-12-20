@@ -6,8 +6,9 @@
  * Sign-in required. Up to 5 groups each; a group holds up to 50 people.
  */
 
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';

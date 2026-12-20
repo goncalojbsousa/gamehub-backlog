@@ -20,8 +20,8 @@
  */
 
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import QrCode from '@/src/components/qr-code';

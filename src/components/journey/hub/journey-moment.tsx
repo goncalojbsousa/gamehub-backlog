@@ -8,7 +8,7 @@
  * with reduced motion the last scene shows at once. Light: CSS only, no 3D, no picture to load.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';

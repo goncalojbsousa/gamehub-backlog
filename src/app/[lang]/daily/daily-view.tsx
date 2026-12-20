@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { DailyCard } from '@/src/components/daily/daily-card';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { useLanguage } from '@/src/context/languageContext';

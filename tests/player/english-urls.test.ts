@@ -166,7 +166,7 @@ test('renamed addresses: the old one is gone and redirects permanently to the ne
     ];
     for (const [from, to] of moved) assert.equal(find(from)?.destination, to, from);
     for (const r of redirects) if (r.source.startsWith('/api/') || r.source.startsWith('/events/')) assert.equal(r.permanent, true, r.source);
-    for (const gone of ['src/app/events/mua-giang-sinh', 'src/app/api/story/tet', 'src/app/api/three-body', 'src/components/three-body']) {
+    for (const gone of ['src/app/[lang]/events/mua-giang-sinh', 'src/app/api/story/tet', 'src/app/api/three-body', 'src/components/three-body']) {
         assert.equal(existsSync(gone), false, `${gone} should have moved`);
     }
     for (const [, to] of [...(MOVED as [string, string][]), ...(MOVED_TREES as [string, string][])]) {

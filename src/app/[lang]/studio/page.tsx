@@ -1,9 +1,9 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { StudioView } from './studio-view';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('studio');
+export const generateMetadata = metadataFor((locale) => seoMetadata('studio', undefined, { locale }));
 
 export default function StudioPage() {
     return (

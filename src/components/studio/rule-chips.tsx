@@ -1,7 +1,7 @@
 'use client';
 
 /** P0 · The G9K rules a verdict cited, each linking to its text on /studio/rules. */
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ruleByCode } from '@/src/lib/studio/game-rules';
 

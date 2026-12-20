@@ -7,7 +7,7 @@
  * the bottom. No coordinates, no member names, no join button, no invite code.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { FaFlag, FaHeart } from 'react-icons/fa';

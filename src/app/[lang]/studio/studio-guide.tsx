@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { Band, Checklist, Icon, SectionHead, Steps, ui } from '@/src/components/studio-ui';
 import { useStudioCopy } from './copy';
 

@@ -3,8 +3,8 @@
 /** `/copyright`: the takedown procedure Decree 17/2023 asks a portal to publish, and the form that starts it. No account needed. */
 
 import { useState } from 'react';
-import { fill, useStudioCopy } from '@/src/app/studio/copy';
-import { api, card, input, primary } from '@/src/app/studio/studio-shared';
+import { fill, useStudioCopy } from '@/src/app/[lang]/studio/copy';
+import { api, card, input, primary } from '@/src/app/[lang]/studio/studio-shared';
 import { SIGNER_KINDS } from '@/src/lib/studio/declaration';
 
 const EMPTY = {

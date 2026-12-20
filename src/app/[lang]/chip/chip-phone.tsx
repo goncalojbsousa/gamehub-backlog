@@ -10,7 +10,7 @@
  * sent to the server is the answer's letter, for "x% chose like you".
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';

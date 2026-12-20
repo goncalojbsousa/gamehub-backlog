@@ -1,9 +1,9 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { CopyrightView } from './copyright-view';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('copyright');
+export const generateMetadata = metadataFor((locale) => seoMetadata('copyright', undefined, { locale }));
 
 /** `?game=` pre-fills the form; read on the server so the page is in the first HTML (useSearchParams left it empty). */
 export default async function CopyrightPage({ searchParams }: { searchParams: Promise<{ game?: string | string[] }> }) {

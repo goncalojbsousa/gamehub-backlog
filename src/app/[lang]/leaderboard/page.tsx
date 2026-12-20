@@ -7,9 +7,9 @@ import { playHref } from '@/src/components/play/play-extras';
 import { isOwnGame } from '@/src/data/own-games';
 import type { OverviewGame } from '@/src/lib/leaderboard/rules';
 import { LeaderboardView } from './leaderboard-view';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('leaderboard');
+export const generateMetadata = metadataFor((locale) => seoMetadata('leaderboard', undefined, { locale }));
 
 /** Rebuilt every 5 minutes; nothing here depends on the visitor (names follow the public rules). */
 export const revalidate = 300;

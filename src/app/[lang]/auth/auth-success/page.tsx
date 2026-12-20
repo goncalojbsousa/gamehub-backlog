@@ -1,7 +1,7 @@
 'use client';
 
 import { RxCheckCircled } from "react-icons/rx";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { useLanguage } from "@/src/context/languageContext";
 
 const AuthSuccessPage: React.FC = () => {

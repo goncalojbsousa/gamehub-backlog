@@ -5,7 +5,7 @@
  * and who is a parent. A child's play time and day limit are in the parents' room at the top (parent-room.tsx).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { card, primary, secondary } from '../friends/friends-shared';
 import { put, useFamilyCopy } from './copy';
 import type { Family } from './use-family';

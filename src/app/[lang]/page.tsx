@@ -1,5 +1,5 @@
 import { PROMOTED_AGE } from "@/src/data/age-ratings";
-import HomePage from "@/src/app/home";
+import HomePage from "@/src/app/[lang]/home";
 import { homeShelves } from "@/src/lib/shelves/server";
 import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
 import { HOME_EXCLUDED, buildLobby, trim } from "@/src/lib/shelves/lobby";
@@ -10,10 +10,10 @@ import { SHELF_MIN } from "@/src/lib/shelves/shared";
 import { SEASONAL_EVENTS } from "@/src/lib/events/seasonal";
 import { expertVerifiedSlugs } from "@/src/lib/expert/verified";
 import { verifiedRow } from "@/src/lib/shelves/verified";
-import { seoMetadata } from "@/src/lib/seo/meta";
+import { metadataFor, seoMetadata } from "@/src/lib/seo/meta";
 import { jsonLdText, organizationJsonLd, websiteJsonLd } from "@/src/lib/seo/jsonld";
 
-export const metadata = seoMetadata("home");
+export const generateMetadata = metadataFor((locale) => seoMetadata('home', undefined, { locale }));
 
 /**
  * Prebuilt and served from the cache, rebuilt in the background every 10

@@ -1,8 +1,8 @@
-import { AboutPage } from "@/src/app/(legal)/about/about";
+import { AboutPage } from "@/src/app/[lang]/(legal)/about/about";
 import { playableGames } from "@/src/lib/catalog/studio";
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('about');
+export const generateMetadata = metadataFor((locale) => seoMetadata('about', undefined, { locale }));
 /** The game count follows the catalogue (cached for minutes at most). */
 export const revalidate = 600;
 

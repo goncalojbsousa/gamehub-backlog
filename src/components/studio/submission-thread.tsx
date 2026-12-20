@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { useStudioCopy } from '@/src/app/studio/copy';
+import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import { MESSAGE_MAX, RESUBMIT_NO_NOTE, type SubmissionMessageView } from '@/src/lib/studio/rules';
 import { RuleChips } from './rule-chips';
 

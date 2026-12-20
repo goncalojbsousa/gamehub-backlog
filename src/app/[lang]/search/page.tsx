@@ -5,9 +5,9 @@ import { answerQuestion, answerRead, PLAN_AXIS, readQuestion } from "@/src/lib/s
 import { clarify } from "@/src/lib/search/clarify";
 import { searchStudioGames } from "@/src/lib/catalog/studio";
 import { buildGamePlan, looksLikeIntent } from "@/src/lib/gamePlan";
-import { SearchPage } from "@/src/app/search/search";
+import { SearchPage } from "@/src/app/[lang]/search/search";
 import { playNowGames } from "@/src/lib/shelves/server";
-import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { langParam } from "@/src/lib/seo/meta";
 import { translations } from "@/src/constants/translations";
 import { bannerVisible, vnDayAt } from "@/src/lib/love-season/campaign";
 
@@ -25,9 +25,9 @@ interface SearchProps {
     }>;
 }
 
-export async function generateMetadata({ searchParams }: SearchProps) {
+export async function generateMetadata({ searchParams, params: route }: SearchProps & { params: Promise<{ lang?: string }> }) {
     const params = await searchParams;
-    const t = translations[await localeFromCookie()];
+    const t = translations[langParam(await route)];
     const term = params.term || params.q || t["nav.search"];
     // Result pages are endless and thin: Google asks sites to keep them out of the index.
     return {

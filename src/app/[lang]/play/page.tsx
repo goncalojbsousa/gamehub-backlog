@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
 
@@ -11,9 +11,7 @@ import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
  * Only the first row of each category is sent; the client asks `/api/arcade`
  * for the rest, so 2,000+ games never ship in one payload.
  */
-export async function generateMetadata(): Promise<Metadata> {
-    return seoMetadata('play', { count: (await playableGames()).length });
-}
+export const generateMetadata = metadataFor(async (locale): Promise<Metadata> => seoMetadata('play', { count: (await playableGames()).length }, { locale }));
 
 const ROW_SIZE = 12;
 

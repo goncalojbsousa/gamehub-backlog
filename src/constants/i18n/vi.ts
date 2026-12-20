@@ -6070,6 +6070,44 @@ const vi = {
         "Game này chạy trên trang của một nhà phát hành khác, có công cụ đo của họ. Thử một game của Game9K nhé:",
     "play.kidBlocked.more":
         "Xem thêm game của Game9K",
+    "seo.playGame.description":
+        "Chơi {title} miễn phí trên Game9K: game {genre} chơi ngay trên điện thoại và máy tính, không cần cài đặt.",
+    "seo.boxPuzzle.title":
+        "Vẽ màn đẩy hộp",
+    "seo.boxPuzzle.description":
+        "Tự vẽ màn đẩy hộp ngay trên trình duyệt, giải thử, rồi gửi link thách bạn bè giải trong ít bước hơn. Miễn phí, không cài đặt.",
+    "seo.memoryCards.title":
+        "Bộ lật thẻ của tôi",
+    "seo.memoryCards.description":
+        "Chọn hình bạn thích, tạo bộ lật thẻ trí nhớ của riêng mình rồi gửi link cho bạn bè cùng chơi. Miễn phí, không cài đặt.",
+    "seo.orbitLab.title":
+        "Phòng thí nghiệm quỹ đạo",
+    "seo.orbitLab.description":
+        "Mặt Trời, Trái Đất, Mặt Trăng ở vị trí thật hôm nay; hệ sao gần nhất Alpha Centauri; quỹ đạo hình số 8. Kéo, đổi khối lượng, bấm chạy.",
+    "seo.studioRules.title":
+        "Quy tắc G9K cho game của studio",
+    "seo.studioRules.description":
+        "Bộ quy tắc đánh số G9K-1 … G9K-14 mà mọi game do studio gửi lên Game9K phải đạt, và ngưỡng của thử nghiệm mềm.",
+    "seo.studioTerms.title":
+        "Điều khoản dành cho studio",
+    "seo.studioTerms.description":
+        "Điều khoản cho studio gửi game lên Game9K: quyền, trách nhiệm và cách Game9K xét duyệt.",
+    "seo.testGame.title":
+        "Thử game trước khi gửi",
+    "seo.testGame.description":
+        "Dán link game HTML5 để xem trên khung điện thoại và kiểm tra trước khi gửi lên Game9K.",
+    "seo.christmasSeason.title":
+        "Đêm Giáng Sinh (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "Ba chặng từ 23/12 tới 10/01: cùng nhóm bạn và gia đình chơi game để thắp sáng hành tinh, thương nhau bằng việc làm, ngước nhìn bầu trời thật. Mời mọi người. Miễn phí, chỉ có huy hiệu và đồ trang trí, ai làm đủ cũng đạt.",
+    "seo.event.christmas2026.title":
+        "Mùa Giáng Sinh 2026",
+    "seo.event.christmas2026.description":
+        "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Mùa Giáng Sinh 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "Tết Đinh Mùi 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 ngày vui Tết, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027): mỗi ngày một game. Chơi cùng nhóm bạn, nhận huy hiệu Tết 2027.",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -7,7 +7,7 @@ import { GameControlerIcon } from '@/src/components/svg/game-controler';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { Notification } from '@/src/components/notification'
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 
 /**
  * Props interface for the SelectionButton component

@@ -13,7 +13,7 @@
  * content: nothing to unlock, buy or win, no reminder, no streak.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { FAMILY, TREE_LINES, TREE_VIEWBOX, portraitUrl, type FamilyMember } from './data';
 import { useFamilyCopy, type FamilyCopy } from './copy';
 

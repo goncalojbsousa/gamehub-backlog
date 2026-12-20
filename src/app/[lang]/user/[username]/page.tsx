@@ -1,7 +1,7 @@
 'use server'
 
 import { getUserData } from "@/src/lib/getUserData";
-import { ProfilePage } from "@/src/app/user/[username]/profile";
+import { ProfilePage } from "@/src/app/[lang]/user/[username]/profile";
 import { BannedUserProfile } from "@/src/components/banned-user-profile";
 import { Metadata } from "next";
 import UserNotFound from "@/src/components/user-not-found";
@@ -9,12 +9,12 @@ import { checkCanViewProfile } from "@/src/lib/auth/checkCanViewProfileServerAct
 import { PrivateProfilePage } from "@/src/components/private-profile-page";
 import { AdminProfileIndicator } from "@/src/components/admin-profile-indicator";
 import { ProfileLoadError } from "@/src/components/profile-load-error";
-import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { langParam } from "@/src/lib/seo/meta";
 import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
 import { profileHighlights } from "@/src/lib/player/pins";
-import { loadGroupBadges } from "@/src/app/gamification/group-badges/data";
+import { loadGroupBadges } from "@/src/app/[lang]/gamification/group-badges/data";
 
 interface Props {
   params: Promise<{ username: string }>;
@@ -25,10 +25,11 @@ const getUserDataServer = (async (username: string) => {
   return userData;
 });
 
-export async function generateMetadata({ params }: { params: Promise<{ username: string }> }): Promise<Metadata> {
-  const { username } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ username: string; lang?: string }> }): Promise<Metadata> {
+  const p = await params;
+  const { username } = p;
   const userData = await getUserDataServer(username);
-  const t = translations[await localeFromCookie()];
+  const t = translations[langParam(p)];
   return {
     title: `${userData?.name || t["nav.profile"]} | Game9K`,
     description: t["meta.description"],

@@ -5,7 +5,9 @@ import { SITE_URL } from '@/src/lib/site';
 import { EXAMPLE_PATH } from './example';
 import { InspectorView } from './inspector-view';
 
-export const metadata = { title: 'Thử game trước khi gửi | Game9K', description: 'Dán link game HTML5 để xem trên khung điện thoại và kiểm tra trước khi gửi lên Game9K.' };
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
+
+export const generateMetadata = metadataFor((locale) => seoMetadata('testGame', undefined, { locale }));
 
 export default function Page() {
     // The worked example is the game file itself, read when the page is built.

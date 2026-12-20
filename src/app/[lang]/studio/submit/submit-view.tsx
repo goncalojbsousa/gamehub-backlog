@@ -6,8 +6,9 @@
  * self-declared gates must be ticked; the Game9K team checks them in QA.
  */
 
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { Suspense, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';

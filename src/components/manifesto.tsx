@@ -11,7 +11,7 @@
  * - "studio": for studios, with the one-line SDK promise.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 
 export function Manifesto({ variant, onBand = false }: { variant: 'hero' | 'line' | 'studio'; onBand?: boolean }) {

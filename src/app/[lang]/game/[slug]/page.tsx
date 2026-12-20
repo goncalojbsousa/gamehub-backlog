@@ -6,7 +6,7 @@ import { cache } from 'react';
 import { GamePage } from "./game";
 import { getUserId } from "@/src/lib/auth/getUserIdServerAction";
 import GameNotFound from "@/src/components/game-not-found";
-import { localeFromCookie } from "@/src/lib/localeFromCookie";
+import { langParam } from "@/src/lib/seo/meta";
 import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
 import { playNowGames } from "@/src/lib/shelves/server";
@@ -49,12 +49,13 @@ async function getGameStatus(gameId: number) {
 }
 
 // CHANGE TITLE IN THE BROWSER TAB
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-    const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; lang?: string }> }): Promise<Metadata> {
+    const p = await params;
+    const { slug } = p;
     const game = await getGameData(slug);
     // The tab title is server-rendered, so it follows the cookie rather than
     // the in-page switcher. The game name itself stays exactly as IGDB gives it.
-    const t = translations[await localeFromCookie()];
+    const t = translations[langParam(p)];
     return {
         title: game === null ? "Game9K" : `${game?.name || t["game.unknownName"]} | Game9K`,
         description: t["meta.description"],

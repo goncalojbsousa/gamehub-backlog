@@ -5,7 +5,7 @@ import { Navbar } from "@/src/components/navbar/navbar";
 import { Manifesto } from "@/src/components/manifesto";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { useAboutCopy } from "./copy";
 
 const REASONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;

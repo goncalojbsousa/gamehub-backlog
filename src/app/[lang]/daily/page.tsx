@@ -1,12 +1,12 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { DailyView } from './daily-view';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { ensureDailyChallenge } from '@/src/lib/daily/server';
 import { findGame } from '@/src/lib/catalog/studio';
 import type { DailyData } from '@/src/components/daily/use-daily';
 
-export const metadata = seoMetadata('daily');
+export const generateMetadata = metadataFor((locale) => seoMetadata('daily', undefined, { locale }));
 
 /**
  * Today's challenge is the same for everyone, so the server renders it and

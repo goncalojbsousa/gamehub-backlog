@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
-import { locales, type LocaleCode } from '@/src/constants/locales';
-import { HREFLANG, X_DEFAULT, localePath } from '@/src/lib/i18n/locale-path';
+import { type LocaleCode } from '@/src/constants/locales';
+import { locales } from '@/src/constants/locale-labels';
+import { localePath } from '@/src/lib/i18n/locale-path';
+import { HREFLANG, X_DEFAULT } from '@/src/lib/i18n/locale-codes';
 import { absoluteUrl } from '@/src/lib/site';
 
 /**
- * hreflang và canonical theo ngôn ngữ (docs/nghiep-vu/51-duong-dan-theo-ngon-ngu.md).
+ * hreflang và canonical theo ngôn ngữ (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md).
  *
  * Mỗi trang công khai có 12 bản: tiếng Việt ở gốc, 11 bản có tiền tố. Mỗi bản:
  * - canonical trỏ về chính nó (không trỏ chéo sang tiếng Việt, Google sẽ bỏ hreflang nếu làm vậy);

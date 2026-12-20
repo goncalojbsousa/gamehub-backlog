@@ -7,7 +7,7 @@
  * sample is made up; no real player's name or score is shown.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { gameTitle } from '@/src/data/playcombo';
 import { ownGames, playPath } from '@/src/data/own-games';

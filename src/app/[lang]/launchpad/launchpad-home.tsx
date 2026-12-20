@@ -2,10 +2,10 @@
 
 /** `/launchpad`: the open version plans, how it works, and where the money comes from. */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import type { RoundView } from '@/src/lib/launchpad/rules';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { fill } from '@/src/app/studio/copy';
+import { fill } from '@/src/app/[lang]/studio/copy';
 import { Band, Cover, Hero, Icon, SectionHead, Steps, ui, type StudioIconName } from '@/src/components/studio-ui';
 import { useLaunchpadCopy } from './copy';
 import { RoundPill, RoundProgress } from './parts';

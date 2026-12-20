@@ -6,7 +6,7 @@
  * read from the page's link: only what the visitor pastes is opened.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Manifesto } from '@/src/components/manifesto';
 import { GameScan } from '@/src/components/studio/game-scan';

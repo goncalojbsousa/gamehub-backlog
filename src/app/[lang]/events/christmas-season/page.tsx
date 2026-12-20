@@ -4,7 +4,7 @@ import { Footer } from '@/src/components/footer';
 import { SeasonView } from '@/src/components/love-season/season-view';
 import { seasonMoments, skyMoments } from '@/src/lib/love-season/sky';
 import { SEASON_META } from '@/src/lib/love-season/copy';
-import { pageMeta } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { approvedSponsors } from '@/src/lib/sponsors/server';
 import { EventSponsors } from '@/src/components/events/event-sponsors';
 import { SEASON_PATH, SEASON_SLUG } from '@/src/lib/love-season/campaign';
@@ -16,7 +16,7 @@ import { SEASON_PATH, SEASON_SLUG } from '@/src/lib/love-season/campaign';
  */
 export const revalidate = 3600;
 
-export const metadata: Metadata = pageMeta({ title: SEASON_META.title, description: SEASON_META.description, path: SEASON_PATH, maxDescription: 300 });
+export const generateMetadata = metadataFor((locale) => seoMetadata('christmasSeason', undefined, { locale, path: SEASON_PATH, maxDescription: 300 }));
 
 export default async function LoveSeasonPage() {
     const all = skyMoments();

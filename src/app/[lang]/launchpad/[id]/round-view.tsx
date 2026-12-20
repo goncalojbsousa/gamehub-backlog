@@ -2,13 +2,13 @@
 
 /** One version plan: what players get, the budget, the risks, each milestone with its proof, and a way to follow. */
 
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { useSession } from 'next-auth/react';
 import { useEffect, useState } from 'react';
 import { SUPPORT_AMOUNTS, type RoundView } from '@/src/lib/launchpad/rules';
-import { fill } from '@/src/app/studio/copy';
-import { api } from '@/src/app/friends/friends-shared';
+import { fill } from '@/src/app/[lang]/studio/copy';
+import { api } from '@/src/app/[lang]/friends/friends-shared';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { Cover, Hero, Icon, Stat, Wrap, ui, type StudioIconName } from '@/src/components/studio-ui';
 import { useLaunchpadCopy } from '../copy';

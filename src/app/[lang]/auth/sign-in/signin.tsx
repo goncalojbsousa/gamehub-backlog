@@ -12,7 +12,7 @@ import { useLanguage } from "@/src/context/languageContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaDiscord } from "react-icons/fa";
 import { SiSteam, SiZalo } from "react-icons/si";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 
 interface SignInPageProps {
     /**

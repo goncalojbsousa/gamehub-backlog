@@ -7,7 +7,7 @@
  * next to the game, only after a round).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

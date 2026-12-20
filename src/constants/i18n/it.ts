@@ -6068,6 +6068,44 @@ const it: Catalogue = {
         "Questo gioco gira sul sito di un altro editore, con i suoi strumenti di tracciamento. Prova un gioco di Game9K:",
     "play.kidBlocked.more":
         "Altri giochi di Game9K",
+    "seo.playGame.description":
+        "Gioca gratis a {title} su Game9K: un gioco {genre} da giocare subito su telefono e computer, senza installare nulla.",
+    "seo.boxPuzzle.title":
+        "Disegna un livello di spingi-scatole",
+    "seo.boxPuzzle.description":
+        "Disegna il tuo livello di spingi-scatole nel browser, risolvilo e invia il link per sfidare gli amici a finirlo con meno mosse. Gratis, senza installare nulla.",
+    "seo.memoryCards.title":
+        "Le mie carte memory",
+    "seo.memoryCards.description":
+        "Scegli le immagini che ti piacciono, crea il tuo gioco di carte memory e invia il link per giocare con gli amici. Gratis, senza installare nulla.",
+    "seo.orbitLab.title":
+        "Laboratorio delle orbite",
+    "seo.orbitLab.description":
+        "Il Sole, la Terra e la Luna dove sono davvero oggi; Alfa Centauri, il sistema stellare più vicino; un'orbita a forma di otto. Trascina, cambia le masse, premi avvia.",
+    "seo.studioRules.title":
+        "Regole G9K per i giochi degli studi",
+    "seo.studioRules.description":
+        "Le regole numerate G9K-1 … G9K-14 che ogni gioco inviato da uno studio a Game9K deve rispettare, e le soglie del test morbido.",
+    "seo.studioTerms.title":
+        "Condizioni per gli studi",
+    "seo.studioTerms.description":
+        "Condizioni per gli studi che inviano giochi a Game9K: diritti, responsabilità e come Game9K li esamina.",
+    "seo.testGame.title":
+        "Prova un gioco prima di inviarlo",
+    "seo.testGame.description":
+        "Incolla il link di un gioco HTML5 per vederlo in una cornice di telefono e controllarlo prima di inviarlo a Game9K.",
+    "seo.christmasSeason.title":
+        "Notte di Natale (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "Tre tappe dal 23 dicembre al 10 gennaio: gioca con amici e famiglia per illuminare il tuo pianeta, dimostra affetto con i fatti e alza gli occhi al cielo vero. Tutti sono invitati. Gratis: solo distintivi e decorazioni, che ottiene chiunque arrivi in fondo.",
+    "seo.event.christmas2026.title":
+        "Stagione di Natale 2026",
+    "seo.event.christmas2026.description":
+        "14 giorni, un gioco scelto al giorno, dal 18 al 31 dicembre 2026. Gioca con gli amici e ottieni il distintivo Stagione di Natale 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "Capodanno lunare 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 giorni di festa per il Capodanno lunare, dal 30 gennaio al 12 febbraio 2027: un gioco al giorno. Gioca con gli amici e ottieni il distintivo Capodanno lunare 2027.",
 };
 
 export default it;

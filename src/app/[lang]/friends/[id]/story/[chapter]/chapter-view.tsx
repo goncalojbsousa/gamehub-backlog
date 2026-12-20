@@ -6,7 +6,7 @@
  * "Để sau". A closed chapter shows its title and the journey stage that opens it (J4).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';

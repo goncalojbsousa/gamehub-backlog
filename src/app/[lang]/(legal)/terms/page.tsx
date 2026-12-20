@@ -1,7 +1,7 @@
-import { TermsPage } from "@/src/app/(legal)/terms/terms";
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { TermsPage } from "@/src/app/[lang]/(legal)/terms/terms";
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('terms');
+export const generateMetadata = metadataFor((locale) => seoMetadata('terms', undefined, { locale }));
 
 
 export default async function Home() {

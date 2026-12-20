@@ -1,34 +1,12 @@
-import { PlanSync } from '@/src/components/plan/plan-sync';
-import { SeasonFx } from '@/src/components/season/season-fx';
-import { ChatLauncher } from '@/src/components/chat/chat-launcher';
-import { WebVitals } from '@/src/components/perf/web-vitals';
-import { ClarityRoot } from '@/src/components/clarity/clarity-root';
-import OfflineReady from '@/src/components/perf/offline-ready';
-import { GamepadReady } from '@/src/components/perf/gamepad-ready';
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import { SessionProvider } from "next-auth/react";
-import { UserProvider } from "@/src/context/userContext";
-import { ThemeProvider } from "@/src/context/themeContext";
-import { LanguageProvider } from "@/src/context/languageContext";
-import { GameStatusProvider } from "@/src/context/gameStatusContext";
-import { PlayerProvider } from "@/src/context/playerContext";
-import BannedUserMessage from "@/src/components/banned-user-message";
-import { SignInSavedToast } from "@/src/components/sign-in-saved-toast";
-import { DailyReminder } from "@/src/components/daily/daily-reminder";
-import { BirthYearSheet } from "@/src/components/age/birth-year-sheet";
-import LocaleCookieSync from "@/src/components/locale-cookie-sync";
-import LanguageAutoNote from "@/src/components/language-auto-note";
-import KidMode from "@/src/components/age/kid-mode";
-import { defaultLocale, locales, LOCALE_STORAGE_KEY } from "@/src/constants/locales";
+import { isLocaleCode, type LocaleCode } from "@/src/constants/locales";
+import { locales } from "@/src/constants/locale-labels";
+import { notFound } from "next/navigation";
 import { translations } from "@/src/constants/translations";
 import { OG_LOCALES } from "@/src/constants/ogLocales";
 import { SITE_URL } from "@/src/lib/site";
 import { DEFAULT_OG_IMAGE } from "@/src/lib/seo/meta";
-import { DocumentTitle } from "@/src/components/seo/document-title";
-
-const inter = Inter({ subsets: ["latin"] });
+import { AppShell } from "@/src/components/app-shell";
 
 /**
  * Phones: with `resizes-content`, Android Chrome shrinks the page when the
@@ -41,13 +19,26 @@ export const viewport: Viewport = {
   interactiveWidget: "resizes-content",
 };
 
+/** The 12 languages are built ahead (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md). */
+export function generateStaticParams(): Array<{ lang: LocaleCode }> {
+  return locales.map((l) => ({ lang: l.code }));
+}
+
+type LayoutParams = { params: Promise<{ lang: string }> };
+
+/** The language of the address; the middleware lets only the 12 codes through, anything else is a 404. */
+async function langOf(params: LayoutParams["params"]): Promise<LocaleCode> {
+  const { lang } = await params;
+  if (!isLocaleCode(lang)) notFound();
+  return lang;
+}
+
 /**
- * Metadata in the default language: reading the visitor's language here would
- * force every page to be rendered per request. Crawlers send no cookie, so they
- * have always seen this version.
+ * Metadata in the page's language, which comes from its address: the page is
+ * still built ahead, once per language.
  */
-export function generateMetadata(): Metadata {
-  const locale = defaultLocale;
+export async function generateMetadata({ params }: LayoutParams): Promise<Metadata> {
+  const locale = await langOf(params);
   const t = translations[locale];
   const title = t["meta.title"];
   const description = t["meta.description"];
@@ -65,10 +56,9 @@ export function generateMetadata(): Metadata {
     authors: [{ name: "Game9K", url: SITE_URL }],
     creator: "Game9K",
     publisher: "Game9K",
-    // Every page names its own address, without query strings (tracking
-    // parameters, sorting): "./" resolves to the page's path. Pages whose
-    // address carries meaning (a game, a category list) set it themselves.
-    alternates: { canonical: "./" },
+    // No canonical here: each public page names its own and its 12 versions
+    // (seoMetadata, pageMeta). Inherited, it would point every page at one
+    // address; "./" would resolve to the inner /vi/... path the middleware uses.
     // Indexing is the default; Google may show a large preview of the share image and long snippets.
     // No index/follow here: a page that says noindex (or the 404) must not also say index.
     robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
@@ -83,7 +73,6 @@ export function generateMetadata(): Metadata {
       ],
       apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
     },
-    // No hreflang: every language lives at the same address (the choice is stored on the device).
     openGraph: {
       type: "website",
       // Share cards otherwise show the host name, not the product
@@ -102,77 +91,18 @@ export function generateMetadata(): Metadata {
  * The frame around every page. It must not read cookies, headers or the
  * session: one such read makes all pages dynamic, and the visitor waits for a
  * server instead of getting the prebuilt page (docs/async-first-loading.md).
- * Theme and language are applied by the inline script before the first paint;
+ * The language comes from the address (`params.lang`), so each language is
+ * still a prebuilt page. The theme is applied by the inline script before the first paint;
  * who is signed in arrives through `SessionProvider` afterwards.
  */
-export default function RootLayout({
+export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: LayoutParams["params"];
 }>) {
-  return (
-    <html lang={defaultLocale} dir="ltr" suppressHydrationWarning>
-      <head>
-        {/* Nearly every page shows game covers from these two image hosts. */}
-        <link rel="preconnect" href="https://img.gamepix.com" />
-        <link rel="preconnect" href="https://img.gamemonetize.com" />
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('darkMode') === 'true' ? 'dark' : 'light';
-                  document.documentElement.setAttribute('data-theme', theme);
-                } catch (e) {
-                  document.documentElement.setAttribute('data-theme', 'light');
-                }
-                try {
-                  var dirs = ${JSON.stringify(Object.fromEntries(locales.map((l) => [l.code, l.dir])))};
-                  var lang = localStorage.getItem('${LOCALE_STORAGE_KEY}');
-                  if (lang && dirs[lang]) {
-                    document.documentElement.lang = lang;
-                    document.documentElement.dir = dirs[lang];
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
-      <body className={`${inter.className} bg-background text-color_text transition-colors duration-200`} suppressHydrationWarning>
-        <LanguageProvider>
-          <LocaleCookieSync />
-          <DocumentTitle />
-          <ThemeProvider>
-          <SessionProvider refetchInterval={0} refetchOnWindowFocus={false}>
-            <UserProvider>
-              <GameStatusProvider>
-                <PlayerProvider>
-                  <BannedUserMessage />
-                  <SignInSavedToast />
-                  <DailyReminder />
-                  <BirthYearSheet />
-                  <PlanSync />
-                  <SeasonFx />
-                  {children}
-                  <ChatLauncher />
-                  <LanguageAutoNote />
-                  {/* EMB-1: hides tracking game players from a known under-18 (globals.css). */}
-                  <KidMode />
-                  <WebVitals />
-                  {/* Microsoft Clarity: nothing without NEXT_PUBLIC_CLARITY_ID, and only after an adult agrees (doc 37). */}
-                  {process.env.NEXT_PUBLIC_CLARITY_ID ? <ClarityRoot /> : null}
-                  <OfflineReady />
-                  <GamepadReady />
-                </PlayerProvider>
-              </GameStatusProvider>
-            </UserProvider>
-          </SessionProvider>
-          </ThemeProvider>
-        </LanguageProvider>
-      </body>
-    </html>
-  );
+  const locale = await langOf(params);
+  return <AppShell locale={locale}>{children}</AppShell>;
 }
 

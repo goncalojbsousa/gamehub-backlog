@@ -6,7 +6,7 @@
  */
 
 import { playPath } from '@/src/data/own-games';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

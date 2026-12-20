@@ -11,7 +11,7 @@
  * the under-18 day limit puts Chip (and care) to bed.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useChipCare } from '@/src/lib/chip/use-chip-care';

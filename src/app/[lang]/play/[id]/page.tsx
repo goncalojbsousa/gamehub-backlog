@@ -1,7 +1,8 @@
 import { playPath } from '@/src/data/own-games';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
-import { defaultLocale } from '@/src/constants/locales';
+import type { LocaleCode } from '@/src/constants/locales';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
@@ -21,15 +22,19 @@ import { ExpertBadge } from '@/src/components/expert/expert-badge';
 import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
 import { scoreGames } from '@/src/lib/leaderboard/server';
-import { DEFAULT_OG_IMAGE, pageMeta } from '@/src/lib/seo/meta';
+import { DEFAULT_OG_IMAGE, langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import { breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
 import { gamesHref } from '@/src/lib/shelves/games-route';
 
 /** Games in the "more like this" row under the player. */
 const MORE = 8;
 
+/** A game's category in one language. */
+const genreOf = (category: Parameters<typeof categoryLabel>[0], locale: LocaleCode): string =>
+    categoryLabel(category, (key) => translations[locale][key] ?? translations.vi[key] ?? key);
+
 interface PageProps {
-    params: Promise<{ id: string }>;
+    params: Promise<{ id: string; lang?: string }>;
 }
 
 /**
@@ -60,15 +65,18 @@ async function resolve(param: string, finders: Array<typeof findGame>) {
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-    const { id: param } = await params;
+    const p = await params;
+    const param = p.id;
+    const locale = langParam(p);
     const game = (await resolve(param, [findGame]))?.game;
-    if (!game) return { title: `${translations[defaultLocale]['notFound.title']} | Game9K`, robots: { index: false, follow: true } };
+    if (!game) return { title: `${pageText(locale, 'notFound.title')} | Game9K`, robots: { index: false, follow: true } };
     const image = cardImageUrl(game.image, 600);
     return pageMeta({
         title: game.title,
-        // Vietnamese first (the site's language), then the game's own blurb, often in English.
-        description: `Chơi ${game.title} miễn phí trên Game9K: game ${categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key).toLowerCase()} chơi ngay trên điện thoại và máy tính, không cần cài đặt. ${game.description}`,
+        // The page's language first, then the game's own blurb, often in English.
+        description: `${pageText(locale, 'seo.playGame.description', { title: game.title, genre: genreOf(game.category, locale).toLowerCase() })} ${game.description}`,
         path: playHref(game.id, game.title),
+        locale,
         // Covers are square or 4:3: the small card shows them whole.
         images: [{ url: image || DEFAULT_OG_IMAGE.url, alt: game.title }],
         card: 'summary',
@@ -79,12 +87,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function PlayGamePage({ params }: PageProps) {
-    const { id: param } = await params;
+    const p = await params;
+    const param = p.id;
+    const locale = langParam(p);
     const found = await resolve(param, [findGame, findAnyGame]);
     if (!found) notFound();
     const { id } = found;
     // An opaque id (`/play/6z0zgn4rj`) or a stale title moves to the readable address.
-    if (`/play/${decodeURIComponent(param)}` !== found.canonical && found.canonical !== playPath(param)) permanentRedirect(found.canonical);
+    if (`/play/${decodeURIComponent(param)}` !== found.canonical && found.canonical !== playPath(param)) permanentRedirect(localePath(found.canonical, locale));
     const [listed, blocked, catalogue, ratings] = await Promise.all([findGame(id), hiddenSlugs(), playableGames(), ageRatings()]);
     const game = listed ?? found.game;
 
@@ -130,18 +140,19 @@ export default async function PlayGamePage({ params }: PageProps) {
 
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
     const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);
-    const genre = categoryLabel(game.category, (key) => translations[defaultLocale][key] ?? key);
+    const genre = genreOf(game.category, locale);
+    const at = (path: string) => localePath(path, locale);
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, genre) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, genre, locale) }} />
             {/* Trang chủ › category › game, as search results show the path. */}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
                     __html: jsonLdText(
                         breadcrumbJsonLd([
-                            { name: 'Game9K', path: '/' },
-                            { name: genre, path: gamesHref({ category: game.category }, 'q', 1) },
+                            { name: 'Game9K', path: at('/') },
+                            { name: genre, path: at(gamesHref({ category: game.category }, 'q', 1)) },
                             { name: game.title },
                         ]),
                     ),

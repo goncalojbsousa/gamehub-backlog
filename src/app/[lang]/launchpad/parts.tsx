@@ -1,7 +1,7 @@
 'use client';
 
 import { isLate, progressOf, type MilestoneView, type RoundStatus, type RoundView } from '@/src/lib/launchpad/rules';
-import { fill } from '@/src/app/studio/copy';
+import { fill } from '@/src/app/[lang]/studio/copy';
 import { Bar, Icon, Pill, Steps, type Tone } from '@/src/components/studio-ui';
 import { useLaunchpadCopy } from './copy';
 

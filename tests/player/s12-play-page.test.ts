@@ -13,11 +13,11 @@ import {
     resultLine,
     topPercent,
 } from '../../src/components/play/play-extras';
-import { bySimilarity, words } from '../../src/app/play/[id]/similar';
+import { bySimilarity, words } from '../../src/app/[lang]/play/[id]/similar';
 import { scoredRow } from '../../src/components/home/own-games-row-model';
 import { ownGames, RETIRED_OWN_GAMES, OWN_GAMES_LOWER_IS_BETTER } from '../../src/data/own-games';
-import { upcomingLabel } from '../../src/app/events/upcoming';
-import { mondayOf, thisWeek, weekDays } from '../../src/app/me/recap/this-week';
+import { upcomingLabel } from '../../src/app/[lang]/events/upcoming';
+import { mondayOf, thisWeek, weekDays } from '../../src/app/[lang]/me/recap/this-week';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { isTranslationKey } from '../../src/constants/i18n/vi';
 // The server's catalogue: aboutKey() checks the Vietnamese strings a page has (webpack adds them per file).
@@ -160,7 +160,7 @@ test('every S12 key is in all twelve languages, under the S12 mark', () => {
 
 test('17/12: no PC/console (IGDB) search or /pc pages; the home keeps "Game đáng chờ"', async () => {
     const { existsSync } = await import('node:fs');
-    for (const f of ['src/app/search/page.tsx', 'src/app/search/search.tsx', 'src/components/navbar/search/navbar-search.tsx']) {
+    for (const f of ['src/app/[lang]/search/page.tsx', 'src/app/[lang]/search/search.tsx', 'src/components/navbar/search/navbar-search.tsx']) {
         assert.doesNotMatch(readFileSync(f, 'utf8'), /igdbServices|IgdbResults|Filters\b/, f);
     }
     assert.equal(existsSync('src/app/pc'), false);
@@ -170,5 +170,5 @@ test('17/12: no PC/console (IGDB) search or /pc pages; the home keeps "Game đá
     const { NAV_ITEMS } = await import('../../src/lib/activeNav');
     assert.ok(!NAV_ITEMS.some((i) => (i.href as string) === '/pc'));
     // 18/12/2026: the home page's PC/console shelf went too; only games to play.
-    assert.doesNotMatch(readFileSync('src/app/page.tsx', 'utf8'), /IgdbShelf|igdb/i);
+    assert.doesNotMatch(readFileSync('src/app/[lang]/page.tsx', 'utf8'), /IgdbShelf|igdb/i);
 });

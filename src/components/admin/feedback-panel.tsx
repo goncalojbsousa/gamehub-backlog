@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { useFeedbackCopy } from '@/src/app/feedback/copy';
+import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
 import { FEEDBACK_STATUSES, type FeedbackStatus } from '@/src/lib/feedback/rules';
 
 type Item = {

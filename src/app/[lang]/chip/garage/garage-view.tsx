@@ -10,7 +10,7 @@
  * through the outbox as a `chip_loadout` event. No other request, nothing outside Game9K.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useJourney } from '@/src/components/journey/hub/use-journey';

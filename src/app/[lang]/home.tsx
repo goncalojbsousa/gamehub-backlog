@@ -2,7 +2,7 @@
 
 import { Navbar } from "@/src/components/navbar/navbar";
 import { Footer } from "@/src/components/footer";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { HomeShelves } from "@/src/components/home/home-shelves";
 import type { HomeShelves as HomeShelvesData } from "@/src/lib/shelves/home";
 import type { Lobby } from "@/src/lib/shelves/lobby";

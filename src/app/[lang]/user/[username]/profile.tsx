@@ -32,8 +32,8 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 
 // Nuôi Chip (doc 45, đợt 2): the owner's Chip box, loaded after the page, never for visitors.
 const ProfileChip = dynamic(() => import('@/src/components/chip/profile-chip').then((m) => m.ProfileChip), { ssr: false });
-import { GroupBadgesView } from '@/src/app/gamification/group-badges/badges-view';
-import type { GroupBadgeItem } from '@/src/app/gamification/group-badges/data';
+import { GroupBadgesView } from '@/src/app/[lang]/gamification/group-badges/badges-view';
+import type { GroupBadgeItem } from '@/src/app/[lang]/gamification/group-badges/data';
 import type { ProfileHighlights as ProfileHighlightsData } from '@/src/lib/player/pins';
 
 interface UserProps {

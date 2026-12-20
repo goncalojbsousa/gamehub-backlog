@@ -1,10 +1,10 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { ChipHome } from './chip-home';
 import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
 
-export const metadata = seoMetadata('chipHome');
+export const generateMetadata = metadataFor((locale) => seoMetadata('chipHome', undefined, { locale }));
 
 /** Nhà của Chip (docs/nghiep-vu/45-nuoi-chip.md, giai đoạn 1). */
 export default function ChipHomePage() {

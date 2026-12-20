@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
 import { Navbar } from '@/src/components/navbar/navbar';

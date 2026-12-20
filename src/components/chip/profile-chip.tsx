@@ -6,7 +6,7 @@
  * the way to /chip/home. Only the profile's owner sees it, on their own device: Chip's mood and
  * care live on the device and are never shown to visitors.
  */
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useChipCare } from '@/src/lib/chip/use-chip-care';

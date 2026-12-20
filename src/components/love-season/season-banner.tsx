@@ -6,7 +6,7 @@
  * the Vietnam day the page was built for, so the strip is in the server HTML.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useToday } from '@/src/components/season/use-season';
 import { SEASON_PATH, CHAPTERS, bannerVisible } from '@/src/lib/love-season/campaign';

@@ -1,7 +1,7 @@
 import Roadmap from './roadmap';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-export const metadata = seoMetadata('roadmap');
+export const generateMetadata = metadataFor((locale) => seoMetadata('roadmap', undefined, { locale }));
 
 
 export default function RoadmapPage() {

@@ -6,7 +6,7 @@
  * what it does not do is said as plainly.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';

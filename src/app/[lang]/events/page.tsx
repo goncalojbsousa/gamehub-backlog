@@ -7,7 +7,7 @@ import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
-import { seoMetadata } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { approvedSponsorsByEvent } from '@/src/lib/sponsors/server';
 import { SPONSOR_EVENTS } from '@/src/lib/sponsors/rules';
 import { HubSponsors } from './hub-sponsors';
@@ -18,7 +18,7 @@ import { HubSponsors } from './hub-sponsors';
  */
 export const revalidate = 600;
 
-export const metadata = seoMetadata('events');
+export const generateMetadata = metadataFor((locale) => seoMetadata('events', undefined, { locale }));
 
 export default async function EventsPage() {
     const games = await playableGames();

@@ -1,11 +1,7 @@
-import { pageMeta } from '@/src/lib/seo/meta';
+import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { SokobanView } from './sokoban-view';
 
-export const metadata = pageMeta({
-    title: 'Vẽ màn đẩy hộp',
-    description: 'Tự vẽ màn đẩy hộp ngay trên trình duyệt, giải thử, rồi gửi link thách bạn bè giải trong ít bước hơn. Miễn phí, không cài đặt.',
-    path: '/playground/box-puzzle',
-});
+export const generateMetadata = metadataFor((locale) => seoMetadata('boxPuzzle', undefined, { locale }));
 
 /** A search parameter as one string (the first one when the link repeats it). */
 function one(v: string | string[] | undefined): string | null {

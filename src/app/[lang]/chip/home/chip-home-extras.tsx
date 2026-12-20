@@ -9,7 +9,7 @@
  *   to the Garage. Nothing here can be bought; the Garage keeps its own rules.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -19,7 +19,7 @@ import type { DiaryLine, GardenPayload } from '@/src/lib/chip/garden';
 import { ITEMS, ITEM_BY_ID, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
 import { cleanLoadout, DEFAULT_LOADOUT, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
-import { useGarageCopy } from '@/src/app/chip/garage/copy';
+import { useGarageCopy } from '@/src/app/[lang]/chip/garage/copy';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { fill, type ChipHomeCopy } from './copy';
 

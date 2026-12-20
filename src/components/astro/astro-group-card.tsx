@@ -6,7 +6,7 @@
  * appointments with their countdown, and what the group earned (decorations on its Earth). No rank.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { shipPlace } from '@/src/lib/journey/ship-position';

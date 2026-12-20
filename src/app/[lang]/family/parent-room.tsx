@@ -8,7 +8,7 @@
  * Only parents of the group see it (`view.guardian`); the child's own switch stays in the family panel.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import type { ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { FamilyMember } from '@/src/lib/friends/family';

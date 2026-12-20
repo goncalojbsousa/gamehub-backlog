@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { translations, type TranslationKey } from '@/src/constants/translations';
-import { defaultLocale } from '@/src/constants/locales';
+import type { LocaleCode } from '@/src/constants/locales';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { PLAYCOMBO_CATEGORIES, categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import { parseSort, sortCategory } from '@/src/lib/shelves/category';
 import { HOME_SHELF_IDS, type HomeShelfId } from '@/src/lib/shelves/shared';
@@ -12,7 +13,7 @@ import { PROMOTED_AGE } from '@/src/data/age-ratings';
 import { paginate } from '@/src/lib/paginate';
 import { gamesHref } from '@/src/lib/shelves/games-route';
 import { GamesView } from '../../../../games-view';
-import { pageMeta, vnText } from '@/src/lib/seo/meta';
+import { langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
 import { playHref } from '@/src/components/play/play-extras';
 
@@ -23,7 +24,7 @@ import { playHref } from '@/src/components/play/play-extras';
  */
 const GAMES_PER_PAGE = 36;
 
-type Params = { list: string; sort: string; page: string };
+type Params = { list: string; sort: string; page: string; lang?: string };
 
 /**
  * `/games?category=…&page=…` and `/games?shelf=…` — every game of one arcade
@@ -55,8 +56,8 @@ function parseList(list: string): { shelf: HomeShelfId } | { category: PlayCombo
     return null;
 }
 
-function labelOf(heading: NonNullable<ReturnType<typeof parseList>>): string {
-    const t = translations[defaultLocale];
+function labelOf(heading: NonNullable<ReturnType<typeof parseList>>, locale: LocaleCode): string {
+    const t = translations[locale];
     return 'shelf' in heading ? t[`home.shelf.${heading.shelf}` as TranslationKey] : categoryLabel(heading.category, (key: TranslationKey) => t[key] ?? key);
 }
 
@@ -82,11 +83,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     const sort = parseSort(raw.sort);
     const all = (await listGames(heading, sort)) ?? [];
     const { page, total } = paginate(all, Number(raw.page), GAMES_PER_PAGE);
-    const label = labelOf(heading);
+    const locale = langParam(raw);
+    const label = labelOf(heading, locale);
     const values = { label: label.toLowerCase(), count: total };
     return pageMeta({
-        title: `${vnText('seo.games.title', values)}${page > 1 ? ` · ${vnText('seo.page', { page })}` : ''}`,
-        description: vnText('seo.games.description', values),
+        title: `${pageText(locale, 'seo.games.title', values)}${page > 1 ? ` · ${pageText(locale, 'seo.page', { page })}` : ''}`,
+        description: pageText(locale, 'seo.games.description', values),
+        locale,
         // Another order shows the same games: the default order is the one to keep.
         path: gamesHref(heading, 'q', sort === 'q' ? page : 1),
     });
@@ -99,11 +102,13 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
     const sort = parseSort(raw.sort);
     const all = await listGames(heading, sort);
     // Categories the selection left empty: old links go to the whole arcade.
-    if (!all) redirect('/play');
+    const locale = langParam(raw);
+    if (!all) redirect(localePath('/play', locale));
     const { items, page, totalPages, total } = paginate(all, Number(raw.page), GAMES_PER_PAGE);
     const list = 'shelf' in heading ? `shelf=${heading.shelf}` : `category=${heading.category}`;
 
-    const label = labelOf(heading);
+    const label = labelOf(heading, locale);
+    const at = (path: string) => localePath(path, locale);
     return (
         <>
             {/* The games of this page, in order, and the way back (schema.org ItemList, BreadcrumbList). */}
@@ -111,8 +116,8 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
                     __html: jsonLdText([
-                        itemListJsonLd(label, items.map((game) => playHref(game.id, game.title)), (page - 1) * GAMES_PER_PAGE + 1),
-                        breadcrumbJsonLd([{ name: 'Game9K', path: '/' }, { name: vnText('seo.play.title'), path: '/play' }, { name: label }]),
+                        itemListJsonLd(label, items.map((game) => at(playHref(game.id, game.title))), (page - 1) * GAMES_PER_PAGE + 1),
+                        breadcrumbJsonLd([{ name: 'Game9K', path: at('/') }, { name: pageText(locale, 'seo.play.title'), path: at('/play') }, { name: label }]),
                     ]),
                 }}
             />

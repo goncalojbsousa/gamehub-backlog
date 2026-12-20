@@ -7,7 +7,7 @@
  * guessed: the cost table says "to be published" until the first quarterly report.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useState } from 'react';
 import { Band, Hero, Icon, SectionHead, ui, type StudioIconName } from '@/src/components/studio-ui';
 import { COST_IDS, WAY_IDS, useSupportCopy, type CostId, type WayId } from './copy';
