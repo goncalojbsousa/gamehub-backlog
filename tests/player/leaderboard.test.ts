@@ -175,9 +175,9 @@ test('the API never sends player ids or emails', () => {
 test('every board string exists, in the menu too, and no word the rules forbid', () => {
     const files = [
         'src/components/leaderboard/board-panel.tsx',
-        'src/app/leaderboard/leaderboard-view.tsx',
+        'src/app/[lang]/leaderboard/leaderboard-view.tsx',
         'src/components/play/result-card.tsx',
-        'src/app/play/[id]/play-game-frame.tsx',
+        'src/app/[lang]/play/[id]/play-game-frame.tsx',
     ];
     for (const f of files) {
         for (const m of readFileSync(f, 'utf8').matchAll(/t\('(lb\.[a-zA-Z.]+)'/g)) assert.ok(isTranslationKey(m[1]), `${m[1]} in ${f}`);

@@ -124,7 +124,7 @@ function imports(file: string): string[] {
 }
 
 test('the home page never loads any moment code, not even lazily', () => {
-    const starts = ['src/app/page.tsx', 'src/app/home.tsx', 'src/app/layout.tsx'].map((f) => path.join(ROOT, f));
+    const starts = ['src/app/[lang]/page.tsx', 'src/app/[lang]/home.tsx', 'src/app/[lang]/layout.tsx'].map((f) => path.join(ROOT, f));
     const seen = new Set<string>(starts);
     const queue = [...starts];
     while (queue.length) {
@@ -143,7 +143,7 @@ test('the home page never loads any moment code, not even lazily', () => {
 });
 
 test('the play page loads the send sheet only through a dynamic import', () => {
-    const src = readFileSync(path.join(ROOT, 'src/app/play/[id]/play-game-frame.tsx'), 'utf8');
+    const src = readFileSync(path.join(ROOT, 'src/app/[lang]/play/[id]/play-game-frame.tsx'), 'utf8');
     assert.match(src, /dynamic\(\(\) => import\('@\/src\/components\/moments\/moment-sheet'\)/);
     assert.doesNotMatch(src, /^import .*components\/moments/m);
 });

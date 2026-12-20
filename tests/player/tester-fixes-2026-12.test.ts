@@ -10,7 +10,7 @@ const viText = JSON.stringify(vi);
 
 test('the roadmap does not promise a revenue share Game9K does not pay', () => {
     assert.doesNotMatch(viText, /65% doanh thu/);
-    assert.doesNotMatch(readFileSync('src/app/roadmap/roadmap.tsx', 'utf8'), /XX'/);
+    assert.doesNotMatch(readFileSync('src/app/[lang]/roadmap/roadmap.tsx', 'utf8'), /XX'/);
 });
 
 test('every XP row without a daily cap says its per-game limit', () => {
@@ -19,17 +19,17 @@ test('every XP row without a daily cap says its per-game limit', () => {
 });
 
 test('the family page asks to sign in for a family group, not a friend group', () => {
-    assert.match(readFileSync('src/app/friends/friends-shared.tsx', 'utf8'), /family\.signInText/);
+    assert.match(readFileSync('src/app/[lang]/friends/friends-shared.tsx', 'utf8'), /family\.signInText/);
     assert.match(viText, /nhóm gia đình/);
 });
 
 test('an IGDB page whose game is in the catalogue links to play it', () => {
     assert.ok(getPlayComboGame('cut-the-rope-2'), 'the example from the report is a catalogue game');
-    assert.match(readFileSync('src/app/game/[slug]/page.tsx', 'utf8'), /playHref=/);
+    assert.match(readFileSync('src/app/[lang]/game/[slug]/page.tsx', 'utf8'), /playHref=/);
 });
 
 test('Game9K games are credited to Game9K, not to a publisher server', () => {
-    assert.match(readFileSync('src/app/play/[id]/play-game-frame.tsx', 'utf8'), /isOwnGame\(game\.id\) \? 'Game9K'/);
+    assert.match(readFileSync('src/app/[lang]/play/[id]/play-game-frame.tsx', 'utf8'), /isOwnGame\(game\.id\) \? 'Game9K'/);
 });
 
 test('timed Game9K games keep their device best the right way round, and 0 points is no record', () => {

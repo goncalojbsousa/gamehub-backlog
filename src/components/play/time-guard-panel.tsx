@@ -8,7 +8,7 @@
  *    the game is not covered and not stopped (D3b, doc 50).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { GuardState } from './use-time-guard';
 

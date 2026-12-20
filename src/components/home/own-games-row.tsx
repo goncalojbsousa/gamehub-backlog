@@ -7,7 +7,7 @@
  * keep no score). A swipeable row on phones, a grid on laptops, like Poki.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';

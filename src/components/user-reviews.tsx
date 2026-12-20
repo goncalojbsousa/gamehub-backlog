@@ -18,7 +18,7 @@ import { LoadingIcon } from '@/src/components/svg/loading';
 import { RatingStars } from '@/src/components/rating-stars';
 import { getCoverImageUrl } from '@/src/utils/utils';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { FiAlertTriangle, FiFileText } from 'react-icons/fi';
 import { playPath } from '@/src/data/own-games';
 

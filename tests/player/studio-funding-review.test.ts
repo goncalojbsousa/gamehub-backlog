@@ -67,7 +67,7 @@ test('the expert desk: only admins or F1 drop signatures, and nobody acts on the
 });
 
 test('studio errors say what happened, in context', () => {
-    const shared = read('src/app/studio/studio-shared.tsx');
+    const shared = read('src/app/[lang]/studio/studio-shared.tsx');
     for (const [code, key] of [['withdraw_locked', 'studio.err.withdrawLocked'], ['claim_locked', 'studio.err.claimLocked'], ['Unauthorized', 'studio.err.session'], ['Forbidden', 'studio.err.forbidden'], ["'Not found'", 'studio.err.missing']])
         assert.ok(shared.includes(code) && shared.includes(key), `${code} → ${key}`);
     assert.ok(read('src/app/api/studio/submissions/[id]/withdraw/route.ts').includes("'withdraw_locked'"));
@@ -112,10 +112,10 @@ test('the QA desk is usable on a phone: 16px fields, 44px targets, a confirm bef
 test('launchpad: no plan opens with a milestone already due; a failed load says so', () => {
     const admin = read('src/app/api/admin/launchpad/[id]/route.ts');
     assert.ok(/action === 'open' && round\.milestones\.some\(.*vnDate\(\)\)\) return \{ error: 'dates' \}/.test(admin));
-    const view = read('src/app/launchpad/[id]/round-view.tsx');
+    const view = read('src/app/[lang]/launchpad/[id]/round-view.tsx');
     assert.ok(view.includes('c.loadFailed'));
     for (const loc of ['ar', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'pt', 'ru', 'zh'])
-        assert.ok(read(`src/app/launchpad/copy-locales/${loc}.ts`).includes('loadFailed:'), loc);
+        assert.ok(read(`src/app/[lang]/launchpad/copy-locales/${loc}.ts`).includes('loadFailed:'), loc);
 });
 
 test('the database keeps pledges and playtest requests to adults with a known birth year', () => {

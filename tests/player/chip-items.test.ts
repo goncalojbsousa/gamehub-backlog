@@ -21,7 +21,7 @@ import {
     type ItemFacts,
 } from '../../src/lib/chip-items/unlock';
 import { factsFrom } from '../../src/lib/chip-items/facts';
-import { GARAGE_COPY_EN, GARAGE_COPY_VI } from '../../src/app/chip/garage/copy';
+import { GARAGE_COPY_EN, GARAGE_COPY_VI } from '../../src/app/[lang]/chip/garage/copy';
 import { ownGames } from '../../src/data/own-games';
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -116,7 +116,7 @@ test('pictures are plain SVG: no script, no link out, no image from elsewhere', 
 // ── Nothing is random, nothing is sold ─────────────────────────────────────────────
 
 test('no randomness and no money anywhere in the item system', () => {
-    const files = ['src/lib/chip-items/catalog.ts', 'src/lib/chip-items/unlock.ts', 'src/lib/chip-items/facts.ts', 'src/app/chip/garage/garage-view.tsx'];
+    const files = ['src/lib/chip-items/catalog.ts', 'src/lib/chip-items/unlock.ts', 'src/lib/chip-items/facts.ts', 'src/app/[lang]/chip/garage/garage-view.tsx'];
     for (const f of files) {
         const code = readFileSync(path.join(ROOT, f), 'utf8')
             .replace(/\/\*[\s\S]*?\*\//g, '')

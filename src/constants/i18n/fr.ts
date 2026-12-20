@@ -6068,6 +6068,44 @@ const fr: Catalogue = {
         "Ce jeu tourne sur le site d'un autre éditeur, avec ses propres outils de suivi. Essaie plutôt un jeu Game9K :",
     "play.kidBlocked.more":
         "Plus de jeux Game9K",
+    "seo.playGame.description":
+        "Jouez gratuitement à {title} sur Game9K : un jeu de {genre} à lancer tout de suite sur téléphone et ordinateur, sans installation.",
+    "seo.boxPuzzle.title":
+        "Dessinez un niveau de caisses à pousser",
+    "seo.boxPuzzle.description":
+        "Dessinez votre propre niveau de caisses dans le navigateur, résolvez-le, puis envoyez le lien pour défier vos amis de le finir en moins de coups. Gratuit, sans installation.",
+    "seo.memoryCards.title":
+        "Mes cartes mémoire",
+    "seo.memoryCards.description":
+        "Choisissez vos images préférées, créez votre propre jeu de cartes mémoire et envoyez le lien pour jouer avec vos amis. Gratuit, sans installation.",
+    "seo.orbitLab.title":
+        "Laboratoire d'orbites",
+    "seo.orbitLab.description":
+        "Le Soleil, la Terre et la Lune à leur vraie place aujourd'hui ; Alpha du Centaure, le système stellaire le plus proche ; une orbite en huit. Faites glisser, changez les masses, lancez.",
+    "seo.studioRules.title":
+        "Règles G9K pour les jeux de studios",
+    "seo.studioRules.description":
+        "Les règles numérotées G9K-1 … G9K-14 que tout jeu envoyé par un studio à Game9K doit respecter, et les seuils du test en douceur.",
+    "seo.studioTerms.title":
+        "Conditions pour les studios",
+    "seo.studioTerms.description":
+        "Conditions pour les studios qui envoient des jeux à Game9K : droits, responsabilités et façon dont Game9K les examine.",
+    "seo.testGame.title":
+        "Testez un jeu avant de l'envoyer",
+    "seo.testGame.description":
+        "Collez le lien d'un jeu HTML5 pour le voir dans un cadre de téléphone et le vérifier avant de l'envoyer à Game9K.",
+    "seo.christmasSeason.title":
+        "Nuit de Noël (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "Trois étapes du 23 décembre au 10 janvier : jouez entre amis et en famille pour illuminer votre planète, montrez votre affection par vos gestes et levez les yeux vers le vrai ciel. Tout le monde est invité. Gratuit : seulement des badges et des décorations, que chacun obtient en allant au bout.",
+    "seo.event.christmas2026.title":
+        "Saison de Noël 2026",
+    "seo.event.christmas2026.description":
+        "14 jours, un jeu sélectionné par jour, du 18 au 31 décembre 2026. Jouez avec vos amis et gagnez le badge Saison de Noël 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "Nouvel An lunaire 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 jours de fête du Nouvel An lunaire, du 30 janvier au 12 février 2027 : un jeu par jour. Jouez avec vos amis et gagnez le badge Nouvel An lunaire 2027.",
     "studio.err.withdrawLocked":
         "Ce jeu a déjà été retiré ou refusé, il ne peut donc plus être retiré. Rechargez la page.",
     "studio.err.claimLocked":

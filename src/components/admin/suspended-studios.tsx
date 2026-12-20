@@ -6,8 +6,8 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { api } from '@/src/app/friends/friends-shared';
-import { fill, useStudioCopy } from '@/src/app/studio/copy';
+import { api } from '@/src/app/[lang]/friends/friends-shared';
+import { fill, useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import type { SuspendedStudioView } from '@/src/lib/studio/members';
 
 const btn = 'min-h-11 rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50';

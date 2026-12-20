@@ -98,7 +98,8 @@ const gz = (file) => {
 
 let failed = 0;
 for (const [route, budget] of Object.entries(BUDGETS)) {
-    const files = pages[route];
+    // 20/12/2026 (doc 52): every page lives under src/app/[lang]; the budgets keep their public names.
+    const files = pages[`/[lang]${route}`] ?? pages[route];
     if (!files) {
         console.log(`?  ${route}: not in this build`);
         continue;

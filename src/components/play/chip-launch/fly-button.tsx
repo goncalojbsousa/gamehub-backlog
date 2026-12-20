@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useRef, useState, type ComponentType } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useLanguage } from '@/src/context/languageContext';
 
 /**

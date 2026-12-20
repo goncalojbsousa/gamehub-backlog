@@ -5,7 +5,7 @@
  * Colours: --sui-* in globals.css (ink band, paper band, amber accent; light and dark).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import type { ReactNode } from 'react';
 import { Icon, type StudioIconName } from './icons';
 

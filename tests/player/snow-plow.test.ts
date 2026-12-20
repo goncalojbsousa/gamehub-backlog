@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const read = (f: string) => readFileSync(path.join(ROOT, f), 'utf8');
 
 test('the home page carries only the starter; the show loads through import()', () => {
-    const home = read('src/app/home.tsx');
+    const home = read('src/app/[lang]/home.tsx');
     assert.match(home, /import \{ SnowPlowLoader \} from "@\/src\/components\/home\/snow-plow\/loader"/);
     assert.doesNotMatch(home, /snow-plow\/show/);
     const loader = read('src/components/home/snow-plow/loader.tsx');
@@ -51,7 +51,7 @@ test('the tiles it can visit are marked, and its words exist in all 12 languages
 
 test('tapping a game: a wiggle and a light buzz, never a wait, none with less motion', () => {
     const tap = read('src/components/home/snow-plow/tap-feel.tsx');
-    assert.match(read('src/app/home.tsx'), /<TapFeel \/>/);
+    assert.match(read('src/app/[lang]/home.tsx'), /<TapFeel \/>/);
     assert.match(tap, /closest\?\.\('a\[href\^="\/play\/"\]'\)/);
     assert.match(tap, /prefers-reduced-motion: reduce/);
     assert.match(tap, /navigator\.vibrate\?\.\(25\)/);

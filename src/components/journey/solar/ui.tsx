@@ -2,7 +2,7 @@
 
 /** H4 · H5 · Small pieces shared by the solar-system and review pages. */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ChipAvatar } from '@/src/components/story/chip-avatar';
 import { stageNumber, type BodyId, type BodyState } from './bodies';

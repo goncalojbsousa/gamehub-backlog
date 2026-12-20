@@ -9,7 +9,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ALIGN_DEG, spreadAt } from '@/src/lib/astro/align';
 import { STAGE_IDS } from '@/src/lib/journey/stages';

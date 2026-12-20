@@ -197,7 +197,7 @@ test('a group is where the real body of its stage is (AU, Sun at the origin), ne
     assert.equal(stageFromDone(2), 3);
     assert.equal(stageFromDone(10), null);
     // The old random coordinates are read nowhere a player sees.
-    for (const f of ['src/app/friends/friends-view.tsx', 'src/components/home/group-strip.tsx', 'src/lib/planet/workshop-server.ts', 'src/app/friends/[id]/group-view.tsx']) {
+    for (const f of ['src/app/[lang]/friends/friends-view.tsx', 'src/components/home/group-strip.tsx', 'src/lib/planet/workshop-server.ts', 'src/app/[lang]/friends/[id]/group-view.tsx']) {
         const src = readFileSync(path.join(ROOT, f), 'utf8');
         assert.doesNotMatch(src, /parsePos|CoordChips|randomPos|posX !==|g\.planet\.pos\b/, f);
     }

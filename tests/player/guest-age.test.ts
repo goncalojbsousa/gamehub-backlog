@@ -135,7 +135,7 @@ test('Chip hoa tiêu step 1 (time) works for an under-18 guest: the guard gives 
     assert.match(guard, /setMinor\(bandIsMinor\(band\)\)/);
     assert.match(guard, /const leftMs = useCallback\(\(\): number \| null => \{\s*if \(!minor \|\| !base\.current\) return null;/);
     assert.match(guard, /const guestAge = userId \? null : guestAgeForNavigator\(band\);/);
-    const frame = read('src/app/play/[id]/play-game-frame.tsx');
+    const frame = read('src/app/[lang]/play/[id]/play-game-frame.tsx');
     assert.match(frame, /knownAge\(birthYear == null \? null : safeAge\(birthYear\), guard\.guestAge\)/);
     assert.match(frame, /breakDue: guard\.state\.kind === 'nudge'/);
     const round = { score: 48, best: 50, previousBest: 50, personalBest: false };

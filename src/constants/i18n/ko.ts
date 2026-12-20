@@ -6068,6 +6068,44 @@ const ko: Catalogue = {
         "이 게임은 다른 배급사의 사이트에서 실행되고, 그곳의 추적 도구가 들어 있어. 대신 Game9K 게임을 해 봐:",
     "play.kidBlocked.more":
         "Game9K 게임 더 보기",
+    "seo.playGame.description":
+        "Game9K에서 {title}을(를) 무료로 즐기세요: 휴대폰과 컴퓨터에서 바로 하는 {genre} 게임, 설치가 필요 없어요.",
+    "seo.boxPuzzle.title":
+        "상자 밀기 스테이지 그리기",
+    "seo.boxPuzzle.description":
+        "브라우저에서 나만의 상자 밀기 스테이지를 그리고 풀어 본 뒤, 링크를 보내 친구에게 더 적은 이동으로 풀어 보라고 도전하세요. 무료, 설치 필요 없음.",
+    "seo.memoryCards.title":
+        "나의 카드 뒤집기",
+    "seo.memoryCards.description":
+        "좋아하는 그림을 골라 나만의 카드 뒤집기 게임을 만들고 링크를 보내 친구와 함께 즐기세요. 무료, 설치 필요 없음.",
+    "seo.orbitLab.title":
+        "궤도 실험실",
+    "seo.orbitLab.description":
+        "오늘 실제 위치의 태양·지구·달, 가장 가까운 항성계 알파 센타우리, 8자 모양 궤도. 끌어 보고, 질량을 바꾸고, 실행을 누르세요.",
+    "seo.studioRules.title":
+        "스튜디오 게임을 위한 G9K 규칙",
+    "seo.studioRules.description":
+        "스튜디오가 Game9K에 보내는 모든 게임이 지켜야 하는 번호 규칙 G9K-1 … G9K-14와 소프트 테스트 기준.",
+    "seo.studioTerms.title":
+        "스튜디오 약관",
+    "seo.studioTerms.description":
+        "Game9K에 게임을 보내는 스튜디오를 위한 약관: 권리, 책임, Game9K의 검토 방식.",
+    "seo.testGame.title":
+        "보내기 전에 게임 테스트하기",
+    "seo.testGame.description":
+        "HTML5 게임 링크를 붙여 넣어 휴대폰 화면에서 보고 Game9K에 보내기 전에 확인하세요.",
+    "seo.christmasSeason.title":
+        "크리스마스의 밤 (12/23 – 1/10)",
+    "seo.christmasSeason.description":
+        "12월 23일부터 1월 10일까지 세 단계: 친구, 가족과 함께 게임을 하며 행성을 밝히고, 행동으로 사랑을 표현하고, 진짜 하늘을 올려다보세요. 누구나 환영합니다. 무료: 배지와 장식뿐이며 끝까지 하면 누구나 받아요.",
+    "seo.event.christmas2026.title":
+        "크리스마스 시즌 2026",
+    "seo.event.christmas2026.description":
+        "2026년 12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구와 함께 즐기고 크리스마스 시즌 2026 배지를 받으세요.",
+    "seo.event.lunarNewYear2027.title":
+        "설날 2027",
+    "seo.event.lunarNewYear2027.description":
+        "2027년 1월 30일부터 2월 12일까지 14일 동안의 설날: 매일 게임 하나. 친구와 함께 즐기고 설날 2027 배지를 받으세요.",
     "studio.err.withdrawLocked":
         "이 게임은 이미 철회되었거나 거절되어 철회할 수 없습니다. 페이지를 새로고침하세요.",
     "studio.err.claimLocked":

@@ -17,7 +17,7 @@ import {
     sniffLogo,
     sponsorInputSchema,
 } from '../../src/lib/sponsors/rules';
-import { EVENTS_COPY_EN, EVENTS_COPY_VI } from '../../src/app/events/copy';
+import { EVENTS_COPY_EN, EVENTS_COPY_VI } from '../../src/app/[lang]/events/copy';
 
 const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
 const migration = read('prisma/migrations/20270115120000_event_sponsors/migration.sql');
@@ -108,7 +108,7 @@ test('the block says: name only, no prizes, no fees, no betting, no player data,
     for (const w of ['không giải thưởng', 'không mất phí', 'không cá cược']) assert.ok(EVENTS_COPY_VI.nameOnly.includes(w), w);
     for (const w of ['không nhận dữ liệu người chơi', 'luật chơi', 'bảng xếp hạng']) assert.ok(EVENTS_COPY_VI.noData.includes(w), w);
     for (const w of ['no prizes', 'no fees', 'no betting']) assert.ok(EVENTS_COPY_EN.nameOnly.includes(w), w);
-    const langs = readdirSync(new URL('../../src/app/events/copy-locales/', import.meta.url)).map((f) => f.replace(/\.ts$/, '')).sort();
+    const langs = readdirSync(new URL('../../src/app/[lang]/events/copy-locales/', import.meta.url)).map((f) => f.replace(/\.ts$/, '')).sort();
     assert.deepEqual(langs, ['ar', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'pt', 'ru', 'zh']);
 });
 
@@ -125,8 +125,8 @@ test('event pages read sponsors on the server, never fail without the table, and
     const server = read('src/lib/sponsors/server.ts');
     assert.equal((server.match(/catch/g) ?? []).length, 2);
     assert.ok(!/player|email|userId/i.test(server.replace(/\/\*\*[\s\S]*?\*\//g, '')), 'no player data near sponsors');
-    for (const p of ['src/app/events/page.tsx', 'src/app/events/[slug]/page.tsx', 'src/app/events/christmas-season/page.tsx']) assert.match(read(p), /approvedSponsors/);
-    assert.ok(!/sponsor/i.test(read('src/app/play/[id]/page.tsx')));
+    for (const p of ['src/app/[lang]/events/page.tsx', 'src/app/[lang]/events/[slug]/page.tsx', 'src/app/[lang]/events/christmas-season/page.tsx']) assert.match(read(p), /approvedSponsors/);
+    assert.ok(!/sponsor/i.test(read('src/app/[lang]/play/[id]/page.tsx')));
     assert.ok(!/EventSponsor/.test(read('src/app/api/events/[slug]/route.ts')), 'sponsors stay out of the scores API');
 });
 

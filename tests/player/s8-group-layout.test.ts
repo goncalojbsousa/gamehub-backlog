@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const code = (file: string) => readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const LANGS = ['ar', 'en', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'pt', 'ru', 'vi', 'zh'];
-const VIEW = 'src/app/friends/[id]/group-view.tsx';
+const VIEW = 'src/app/[lang]/friends/[id]/group-view.tsx';
 
 test('group page: no narrow centre column on a laptop', () => {
     const src = code(VIEW);

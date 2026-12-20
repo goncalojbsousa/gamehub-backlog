@@ -5,7 +5,7 @@ import { useLanguage } from '@/src/context/languageContext';
 /**
  * Localized page header for the admin dashboard.
  *
- * `src/app/admin/page.tsx` is an async Server Component (it awaits `auth()` and
+ * `src/app/[lang]/admin/page.tsx` is an async Server Component (it awaits `auth()` and
  * Prisma), so the translatable copy lives in this small client child instead of
  * forcing a client boundary onto the whole page.
  */
