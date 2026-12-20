@@ -7,7 +7,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { chromium } from 'playwright';
 import { BASE, ENGINES, PHONES, launch, phonePage, open } from './helpers.mjs';
 
 const CODES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
@@ -21,7 +20,13 @@ function catalogue(code, key) {
     return JSON.parse(m[1]);
 }
 
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const decode = (s) =>
+    s
+        .replace(/&amp;/g, '&')
+        .replace(/&#x27;|&#39;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>');
 
 async function get(path, init = {}) {
     const res = await fetch(BASE + path, { redirect: 'manual', ...init });
@@ -110,26 +115,35 @@ test('người đã tự chọn ngôn ngữ được chuyển một lần; bot v
 });
 
 test('đổi ngôn ngữ thì đổi đường dẫn', async () => {
-    const browser = await chromium.launch();
-    try {
-        const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'vi-VN' });
-        const page = await context.newPage();
-        await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-        await page.goto(`${BASE}/events`, { waitUntil: 'domcontentloaded' });
-        await page.getByRole('button', { name: catalogue('vi', 'nav.languageChange') }).first().click();
-        await Promise.all([page.waitForURL(/\/en\/events$/), page.getByRole('option', { name: /English/ }).click()]);
-        assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
-        assert.equal(await page.title(), `${catalogue('en', 'seo.events.title')} | Game9K`);
-        // Links inside the English page stay English.
-        const href = await page.locator('footer a[href^="/"]').first().getAttribute('href');
-        assert.match(href ?? '', /^\/en(\/|$)/);
-        // Back to Vietnamese: the address loses its prefix.
-        await page.getByRole('button', { name: catalogue('en', 'nav.languageChange') }).first().click();
-        await Promise.all([page.waitForURL(/\/events$/), page.getByRole('option', { name: /Tiếng Việt/ }).click()]);
-        assert.equal(new URL(page.url()).pathname, '/events');
-        await context.close();
-    } finally {
-        await browser.close();
+    // The engine of this run (CI runs Chromium and WebKit in separate jobs, each with only its own browser).
+    for (const engine of ENGINES) {
+        const browser = await launch(engine);
+        try {
+            const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'vi-VN' });
+            const page = await context.newPage();
+            await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+            await page.goto(`${BASE}/events`, { waitUntil: 'domcontentloaded' });
+            await page
+                .getByRole('button', { name: catalogue('vi', 'nav.languageChange') })
+                .first()
+                .click();
+            await Promise.all([page.waitForURL(/\/en\/events$/), page.getByRole('option', { name: /English/ }).click()]);
+            assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
+            assert.equal(await page.title(), `${catalogue('en', 'seo.events.title')} | Game9K`);
+            // Links inside the English page stay English.
+            const href = await page.locator('footer a[href^="/"]').first().getAttribute('href');
+            assert.match(href ?? '', /^\/en(\/|$)/);
+            // Back to Vietnamese: the address loses its prefix.
+            await page
+                .getByRole('button', { name: catalogue('en', 'nav.languageChange') })
+                .first()
+                .click();
+            await Promise.all([page.waitForURL(/\/events$/), page.getByRole('option', { name: /Tiếng Việt/ }).click()]);
+            assert.equal(new URL(page.url()).pathname, '/events');
+            await context.close();
+        } finally {
+            await browser.close();
+        }
     }
 });
 
@@ -145,7 +159,11 @@ test('điện thoại: bản có tiền tố không cuộn ngang, không lỗi h
                     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
                     assert.ok(wide <= 1, `${engine} ${phone.name} ${path}: ${wide}px wider than the screen`);
                 }
-                assert.deepEqual(errors.filter((e) => /hydrat|did not match/i.test(e)), [], `${engine} ${phone.name}`);
+                assert.deepEqual(
+                    errors.filter((e) => /hydrat|did not match/i.test(e)),
+                    [],
+                    `${engine} ${phone.name}`,
+                );
                 await context.close();
             }
         } finally {
