@@ -59,6 +59,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-dau-phao-tuyet': { controls: ['arrows', 'space', 'touch', 'mouse'] },
     'g9k-gap-chuoi': { controls: ['touch', 'mouse'] },
     'g9k-chip-courier': { controls: ['wasd', 'arrows', 'space', 'touch'] },
+    'g9k-chip-taxi-puzzle': { controls: ['arrows', 'touch', 'mouse'] },
 };
 
 /**

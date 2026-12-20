@@ -8,7 +8,7 @@
 'use client';
 
 import { EARTH_SYSTEMS, type WorkshopToolId } from '@/src/lib/planet/unlocks';
-import { MAX_ACTIONS } from '@/src/lib/planet/workshop';
+import { MAX_ACTIONS } from '@/src/lib/planet/workshop-world';
 import type { Gate } from './gate';
 import { dyn, TOOL_ICON } from './labels';
 import { LockButton } from './lock';

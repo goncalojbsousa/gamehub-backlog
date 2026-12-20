@@ -6282,6 +6282,8 @@ const vi = {
         "Không làm được: có thể người khác đã xử lý. Danh sách đã tải lại.",
     "owngame.g9k-chip-courier.title":
         "Chip Giao Hàng",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Taxi Xếp Xe",
 };
 
 export type TranslationKey = keyof typeof vi;

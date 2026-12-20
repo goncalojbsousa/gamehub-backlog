@@ -6280,6 +6280,8 @@ const ar: Catalogue = {
         "لم ينجح ذلك: ربما عالجه شخص آخر. أُعيد تحميل القائمة.",
     "owngame.g9k-chip-courier.title":
         "Chip لتوصيل الطرود",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "لغز تاكسي Chip",
 };
 
 export default ar;

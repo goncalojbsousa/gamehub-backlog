@@ -6280,6 +6280,8 @@ const ru: Catalogue = {
         "Не получилось: возможно, кто-то уже обработал. Список обновлён.",
     "owngame.g9k-chip-courier.title":
         "Курьер Chip",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Такси: головоломка с машинами",
 };
 
 export default ru;

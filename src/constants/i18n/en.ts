@@ -6280,6 +6280,8 @@ const en: Catalogue = {
         "That did not work: someone may have handled it. The list was reloaded.",
     "owngame.g9k-chip-courier.title":
         "Chip Courier",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Taxi Puzzle",
 };
 
 export default en;

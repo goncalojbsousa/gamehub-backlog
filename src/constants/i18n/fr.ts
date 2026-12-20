@@ -6280,6 +6280,8 @@ const fr: Catalogue = {
         "Échec : quelqu’un l’a peut-être déjà traité. La liste a été rechargée.",
     "owngame.g9k-chip-courier.title":
         "Chip Livreur",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Taxi : casse-tête de voitures",
 };
 
 export default fr;

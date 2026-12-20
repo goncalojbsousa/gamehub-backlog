@@ -18,7 +18,7 @@ import dynamic from 'next/dynamic';
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { isUnlocked, needXp, unlockOf, type EarthProgress } from '@/src/lib/planet/unlocks';
-import type { SavedWorld } from '@/src/lib/planet/workshop';
+import type { SavedWorld } from '@/src/lib/planet/workshop-world';
 import type { Gate } from '@/src/features/pocket-world/ui/gate';
 import type { Translate } from '@/src/features/pocket-world/ui/labels';
 import { formatXp } from '@/src/features/pocket-world/ui/lock';

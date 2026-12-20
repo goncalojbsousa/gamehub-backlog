@@ -40,7 +40,8 @@ const APPROVED = new Set(
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
     complete current role unlink
     devlogs notify notices
-    courier display text latin vietnamese licenses fonts index`.split(/\s+/).filter(Boolean),
+    courier display text latin vietnamese licenses fonts index
+    taxi head top`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

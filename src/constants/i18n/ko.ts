@@ -6280,6 +6280,8 @@ const ko: Catalogue = {
         "실패했습니다. 다른 사람이 이미 처리했을 수 있습니다. 목록을 다시 불러왔습니다.",
     "owngame.g9k-chip-courier.title":
         "Chip 택배",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip 택시 퍼즐",
 };
 
 export default ko;

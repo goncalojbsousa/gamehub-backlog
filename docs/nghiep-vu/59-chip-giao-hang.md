@@ -5,7 +5,7 @@ Lập ngày 20/12/2026. Nhánh `claude/chip-courier`. Chủ dự án yêu cầu 
 - id `g9k-chip-courier`, tên **Chip Giao Hàng** (tiếng Anh **Chip Courier**, đủ 12 ngôn ngữ trong `tools/i18n/batches/chip-courier.json`), thể loại `racing`, kỹ năng REFLEX + LOGIC, điểm **càng cao càng tốt**.
 - Trang chơi `/play/g9k-chip-courier`, khung game `public/g/chip-courier/index.html`, ảnh bìa `public/g/covers/chip-courier.png` (+ `.webp`, `-320.webp`).
 - Mã nguồn bản Game9K: `games/chip-courier/` (React viết như cũ, build bằng Vite, Preact thay React lúc build). Build: `cd games/chip-courier && npm install && npm run build` ghi đè `public/g/chip-courier/`.
-- Migration `prisma/migrations/20270121090000_own_game_chip_courier/` (một dòng `GameCuration`), **chưa áp lên Supabase**. Test: `tests/player/chip-courier.test.ts`, `tools/db-test/own_game_chip_courier.test.sql`.
+- Migration `prisma/migrations/20270121110000_own_game_chip_courier/` (một dòng `GameCuration`), **chưa áp lên Supabase**. Test: `tests/player/chip-courier.test.ts`, `tools/db-test/own_game_chip_courier.test.sql`.
 
 ## 0. Giấy phép: CHƯA ĐƯỢC GỘP cho tới khi chủ dự án xác nhận
 
