@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import playIds from '@/src/data/play-ids.json';
 import { playParamKnown } from '@/src/lib/catalog/play-known';
+import { CSP_REPORT_GROUP, CSP_REPORT_PATH, cspHeader } from '@/src/lib/security/csp';
 
 const KNOWN_PLAY_IDS: ReadonlySet<string> = new Set(playIds as string[]);
 /** A path that matches no route: Next answers it with not-found.tsx and a real 404. */
@@ -32,8 +33,15 @@ export function middleware(request: NextRequest) {
   // Camera is allowed for this origin only: the family-corner QR scanner uses
   // `getUserMedia({ video })` from /gamification. Microphone and geolocation
   // stay disabled everywhere.
-  response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()'); // Restricts browser features
+  // Motion sensors are off for the page and every game frame in it (EMB-1, owner
+  // 20/12/2026): no game here needs them, and they help fingerprint a device.
+  response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=(), accelerometer=(), gyroscope=(), magnetometer=()'); // Restricts browser features
   
+  // Content-Security-Policy in report-only mode (src/lib/security/csp.ts): nothing
+  // is blocked; browsers report what would be to /api/csp-report, which logs it.
+  response.headers.set('Content-Security-Policy-Report-Only', cspHeader(ownGame));
+  response.headers.set('Reporting-Endpoints', `${CSP_REPORT_GROUP}="${CSP_REPORT_PATH}"`);
+
   // game9khub.vercel.app and preview deployments serve the same pages as
   // game9k.com: keep them out of search results so Google sees one site.
   const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').split(':')[0].toLowerCase();

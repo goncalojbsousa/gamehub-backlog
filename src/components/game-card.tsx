@@ -60,7 +60,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
         try {
             if (statusToSet === '') {
                 // Remove the game status
-                const response = await fetch('/api/game/removeGameStatus', {
+                const response = await fetch('/api/game/remove-status', {
                     method: 'DELETE',
                     headers: {
                         'Content-Type': 'application/json',
@@ -74,7 +74,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, userGameStatus, onStat
                 }
             } else {
                 // Update the game status
-                const response = await fetch('/api/game/updateGameStatus', {
+                const response = await fetch('/api/game/update-status', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

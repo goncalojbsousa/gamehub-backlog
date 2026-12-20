@@ -4,9 +4,12 @@ import { prisma } from '@/src/lib/prisma';
 import { canCancel, canDeliver, currentMilestone, studioActionSchema, type RoundStatus } from '@/src/lib/launchpad/rules';
 import { LAUNCHPAD_TAG, isRoundId } from '@/src/lib/launchpad/server';
 import { requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** PATCH /api/launchpad/rounds/{id} — the studio edits a plan sent back, stops it, or hands in the current milestone. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id } = await params;

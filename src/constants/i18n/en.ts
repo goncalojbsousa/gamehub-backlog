@@ -5971,7 +5971,7 @@ const en: Catalogue = {
     "snowShow.skip":
         "Skip",
     "snowShow.label":
-        "Chip plows the snow and suggests games",
+        "Chip plows the snow on Game9K",
     "search.finderLine":
         "The finder picked a few games for you below.",
     "guestAge.title":
@@ -6032,6 +6032,42 @@ const en: Catalogue = {
         "Turn on Chip's voice",
     "navi.voiceOff":
         "Turn off Chip's voice",
+    "play.launch.title":
+        "Chip flies to find Game9K",
+    "play.launch.hint":
+        "Pull the rocket back to aim, then let go. The little planets bend the path; whichever game Chip lands on is the one you play.",
+    "play.launch.keys":
+        "Keyboard: ← → to aim, ↑ ↓ for power, Enter to launch.",
+    "play.launch.still":
+        "Pick one of these games to play.",
+    "play.launch.miss":
+        "Chip loops back to the pad. Aim again!",
+    "play.launch.landed":
+        "Chip landed on {title}!",
+    "play.launch.skip":
+        "Skip, play now",
+    "play.launch.collapse":
+        "Hide",
+    "play.launch.expand":
+        "Open",
+    "play.launch.other":
+        "Other games",
+    "play.launch.stage":
+        "Chip's launch pad: drag or use the arrow keys to aim, release or press Enter to launch.",
+    "play.launch.loading":
+        "Chip is getting the pad ready…",
+    "play.launch.empty":
+        "No games to fly to in this category yet.",
+    "play.launch.close":
+        "Close",
+    "nav.chipFly":
+        "Chip flies to find Game9K",
+    "play.kidBlocked.title":
+        "This game isn't for you yet",
+    "play.kidBlocked.text":
+        "This game runs on another publisher's site, with their own tracking tools. Try a Game9K game instead:",
+    "play.kidBlocked.more":
+        "More Game9K games",
 };
 
 export default en;

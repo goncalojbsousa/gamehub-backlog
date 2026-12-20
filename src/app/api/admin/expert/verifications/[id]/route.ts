@@ -3,6 +3,7 @@ import { requireExpertOrAdmin } from '@/src/lib/expert/auth';
 import { verificationActionSchema, verificationEditSchema } from '@/src/lib/expert/rules';
 import { askChanges, editVerification, getVerification, markNewBuild, sendCode, signWithCode } from '@/src/lib/expert/server';
 import { body, isUuid, notFound, respond } from '@/src/lib/expert/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -16,6 +17,8 @@ export async function GET(_: Request, { params }: Ctx) {
 
 /** PATCH — score the form (only while nobody has signed). */
 export async function PATCH(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const { id } = await params;
@@ -27,6 +30,8 @@ export async function PATCH(request: Request, { params }: Ctx) {
 
 /** POST — code (email a six-digit code), sign {code}, changes {note}, newBuild (admin). */
 export async function POST(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const { id } = await params;

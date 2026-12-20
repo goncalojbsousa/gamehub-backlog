@@ -5,6 +5,7 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { SearchIcon } from '@/src/components/svg/search-icon';
+import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
 
 /**
  * A wrong link should still end in a game, not in an apology: the page asks
@@ -27,19 +28,22 @@ export default function NotFoundView() {
                 <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{t('notFound.title')}</h1>
                 <p className="mt-2 text-color_text_sec">{t('notFound.text')}</p>
 
-                <form action="/search" method="get" role="search" className="relative mt-6">
-                    <label htmlFor="not-found-search" className="sr-only">
-                        {t('nav.searchPlaceholder')}
-                    </label>
-                    <input
-                        id="not-found-search"
-                        name="q"
-                        type="search"
-                        placeholder={t('nav.searchPlaceholder')}
-                        className="w-full rounded-full border border-border_detail bg-color_sec py-3 pl-11 pr-4 text-color_text focus:border-border_detail_sec focus:ring-2 focus:ring-color_accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
-                    />
-                    <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
-                </form>
+                <div className="mt-6 flex items-center gap-2">
+                    <form action="/search" method="get" role="search" className="relative min-w-0 flex-1">
+                        <label htmlFor="not-found-search" className="sr-only">
+                            {t('nav.searchPlaceholder')}
+                        </label>
+                        <input
+                            id="not-found-search"
+                            name="q"
+                            type="search"
+                            placeholder={t('nav.searchPlaceholder')}
+                            className="w-full rounded-full border border-border_detail bg-color_sec py-3 pl-11 pr-4 text-color_text focus:border-border_detail_sec focus:ring-2 focus:ring-color_accent/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                        />
+                        <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
+                    </form>
+                    <ChipFlyButton className="rounded-full" />
+                </div>
 
                 <ul className="mt-4 flex flex-wrap gap-2">
                     {ways.map((way, i) => (

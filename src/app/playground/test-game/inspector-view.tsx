@@ -162,9 +162,9 @@ export function InspectorView({ site, example }: { site: string; example: string
                                         src={game.url}
                                         title={c.testTitle}
                                         onLoad={() => setLoadMs((ms) => ms ?? Math.round(performance.now() - openedAt.current))}
-                                        allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope"
+                                        allow="autoplay; fullscreen; gamepad"
                                         allowFullScreen
-                                        referrerPolicy="no-referrer-when-downgrade"
+                                        referrerPolicy="no-referrer"
                                         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
                                         className="block border-0 bg-white"
                                         style={w ? { width: w, height: h, transform: `scale(${scale})`, transformOrigin: '0 0' } : { width: '100%', height: h }}

@@ -20,6 +20,7 @@ import { isNewGame } from '@/src/lib/shelves/shared';
 import { useVerified, VerifiedMark } from './verified';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
 import { SeasonFeatureTile } from '@/src/components/season/season-feature';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 
 /** S11 · The season's headline game, which takes the big tile while its event is on. */
 export interface MosaicSeasonFeature {
@@ -53,6 +54,8 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                         <Link
                             href={playHref(pick.id, pick.title)}
                             onClick={() => track(pick.id, 0)}
+                            data-snow-tile=""
+                            data-snow-title={pick.title}
                             className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -87,6 +90,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                     // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.
                     <li key={g.id} className={i >= 4 ? 'hidden lg:block' : undefined}>
                         <Link
+                            {...minorCardAttr(g.url)}
                             href={playHref(g.id, g.title)}
                             onClick={() => track(g.id, i + 1)}
                             data-snow-tile=""

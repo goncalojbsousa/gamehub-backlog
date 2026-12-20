@@ -11,6 +11,7 @@ import { sanitizeInput } from "@/src/utils/sanitizeInput";
 import { useRouter } from 'next/navigation';
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { useLanguage } from "@/src/context/languageContext";
+import { NavChipFly } from './nav-chip-fly';
 
 interface SearchInputProps {
     /** Focus the field as soon as it appears (used by the phone search panel). */
@@ -136,33 +137,38 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                 the field was narrow enough for the shortcut hint to cover the
                 placeholder ("Tìm gar"); the hint now shows only when there is room. */}
             <div className="@container relative w-full min-w-0 text-color_text" ref={dropdownRef}>
-                <form onSubmit={handleFormSubmit} className="relative">
-                    <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
-                        <SearchIcon className="fill-color_icons w-5 h-5" />
-                    </div>
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-10 select-none" aria-hidden="true" title={t('search.shortcut', { key: isMac ? 'Cmd' : 'Ctrl' })}>
-                        <span className="hidden sm:@min-[22rem]:inline-flex items-center gap-1 text-xs text-color_text_sec bg-color_main/60 border border-border_detail rounded-md px-2 py-1">
-                            <span className="font-medium">{isMac ? 'Cmd' : 'Ctrl'}</span>
-                            <span>+</span>
-                            <span className="font-medium">K</span>
-                        </span>
-                    </div>
-                    <input
-                        ref={inputRef}
-                        type="text"
-                        autoFocus={autoFocus}
-                        value={searchTerm}
-                        onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-                            setSearchTerm(sanitizeInput(event.target.value));
-                            setIsDropdownOpen(true);
-                        }}
-                        maxLength={100}
-                        onFocus={handleInputFocus}
-                        placeholder={t('nav.searchPlaceholder')}
-                        className="w-full min-w-0 text-ellipsis p-3 pl-12 pr-4 sm:@min-[22rem]:pr-20 rounded-xl bg-color_main border border-border_detail transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec text-base font-medium"
-                        style={{ outline: 'none' }}
-                    />
-                </form>
+                {/* "Chip bay tìm Game9K" sits right after the field (nav-chip-fly.tsx). */}
+                <div className="flex items-center gap-2">
+                    <form onSubmit={handleFormSubmit} className="relative min-w-0 flex-1">
+                        <div className="absolute left-3 top-1/2 transform -translate-y-1/2 z-10">
+                            <SearchIcon className="fill-color_icons w-5 h-5" />
+                        </div>
+                        <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-10 select-none" aria-hidden="true" title={t('search.shortcut', { key: isMac ? 'Cmd' : 'Ctrl' })}>
+                            <span className="hidden sm:@min-[22rem]:inline-flex items-center gap-1 text-xs text-color_text_sec bg-color_main/60 border border-border_detail rounded-md px-2 py-1">
+                                <span className="font-medium">{isMac ? 'Cmd' : 'Ctrl'}</span>
+                                <span>+</span>
+                                <span className="font-medium">K</span>
+                            </span>
+                        </div>
+                        <input
+                            ref={inputRef}
+                            type="text"
+                            data-snow-start=""
+                            autoFocus={autoFocus}
+                            value={searchTerm}
+                            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+                                setSearchTerm(sanitizeInput(event.target.value));
+                                setIsDropdownOpen(true);
+                            }}
+                            maxLength={100}
+                            onFocus={handleInputFocus}
+                            placeholder={t('nav.searchPlaceholder')}
+                            className="w-full min-w-0 text-ellipsis p-3 pl-12 pr-4 sm:@min-[22rem]:pr-20 rounded-xl bg-color_main border border-border_detail transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:border-input_detail focus:ring-2 focus:ring-color_accent/20 text-color_text placeholder-color_text_sec text-base font-medium"
+                            style={{ outline: 'none' }}
+                        />
+                    </form>
+                    <NavChipFly />
+                </div>
                 {isDropdownOpen && searchTerm.length >= 1 && (
                     <div className="absolute left-0 right-0 w-full bg-color_sec mt-2 shadow-xl border border-border_detail rounded-xl overflow-hidden">
                         {/* Intent-to-Game-Plan entry: a long descriptive input is

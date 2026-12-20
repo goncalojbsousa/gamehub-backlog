@@ -5971,7 +5971,7 @@ const ko: Catalogue = {
     "snowShow.skip":
         "건너뛰기",
     "snowShow.label":
-        "Chip이 눈을 치우고 게임을 추천해요",
+        "Chip이 Game9K의 눈을 치워요",
     "search.finderLine":
         "아래에 도우미가 고른 게임이 있어요.",
     "guestAge.title":
@@ -6032,6 +6032,42 @@ const ko: Catalogue = {
         "Chip 목소리 켜기",
     "navi.voiceOff":
         "Chip 목소리 끄기",
+    "play.launch.title":
+        "Chip이 날아서 Game9K 찾기",
+    "play.launch.hint":
+        "로켓을 뒤로 당겨 조준하고 놓으세요. 작은 행성이 길을 휘게 해요. Chip이 내려앉은 게임을 플레이해요.",
+    "play.launch.keys":
+        "키보드: ← → 조준, ↑ ↓ 힘 조절, Enter 발사.",
+    "play.launch.still":
+        "아래 게임 중 하나를 고르세요.",
+    "play.launch.miss":
+        "Chip이 발사대로 돌아왔어요. 다시 조준해요!",
+    "play.launch.landed":
+        "Chip이 {title}에 내려앉았어요!",
+    "play.launch.skip":
+        "건너뛰고 바로 플레이",
+    "play.launch.collapse":
+        "접기",
+    "play.launch.expand":
+        "열기",
+    "play.launch.other":
+        "다른 게임",
+    "play.launch.stage":
+        "Chip의 발사대: 드래그하거나 방향키로 조준하고, 놓거나 Enter를 눌러 발사해요.",
+    "play.launch.loading":
+        "Chip이 발사대를 준비하고 있어요…",
+    "play.launch.empty":
+        "이 분류에는 아직 게임이 없어요.",
+    "play.launch.close":
+        "닫기",
+    "nav.chipFly":
+        "Chip이 날아서 Game9K 찾기",
+    "play.kidBlocked.title":
+        "이 게임은 아직 너를 위한 게임이 아니야",
+    "play.kidBlocked.text":
+        "이 게임은 다른 배급사의 사이트에서 실행되고, 그곳의 추적 도구가 들어 있어. 대신 Game9K 게임을 해 봐:",
+    "play.kidBlocked.more":
+        "Game9K 게임 더 보기",
 };
 
 export default ko;

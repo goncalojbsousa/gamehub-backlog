@@ -8,6 +8,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { ASK_VALUES, askValues, readAsk, type AskValue } from '@/src/lib/search/ask';
 import { useReducedMotion } from '@/src/components/season/use-season';
+import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
 
 /** The chips that start a question, by what they are about. */
 const GROUPS: Array<{ key: TranslationKey; values: AskValue[] }> = [
@@ -105,6 +106,7 @@ export function FinderBox({ term, children, summary }: FinderBoxProps) {
                 >
                     {t('search.button')}
                 </button>
+                <ChipFlyButton className="rounded-xl sm:min-h-14" labelClass="inline" />
                 {children}
             </form>
 

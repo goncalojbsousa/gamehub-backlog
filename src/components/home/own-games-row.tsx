@@ -37,6 +37,8 @@ export function OwnGamesRow({ skip }: { skip?: string }) {
                         <Link
                             href={playPath(g.id)}
                             onClick={() => track(g.id, i)}
+                            data-snow-tile=""
+                            data-snow-title={gameTitle(g, t)}
                             className="group block overflow-hidden rounded-xl border border-border_detail bg-color_sec shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transform-none"
                         >
                             <span className="relative block aspect-[8/5] bg-zinc-800">

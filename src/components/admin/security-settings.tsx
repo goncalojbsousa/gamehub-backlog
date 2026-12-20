@@ -105,7 +105,7 @@ export const SecuritySettings: React.FC = () => {
   const runSecurityTest = async (testCode: string) => {
     setIsLoading(true);
     try {
-      const response = await fetch('/api/admin/testSecurity', {
+      const response = await fetch('/api/admin/security-test', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

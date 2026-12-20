@@ -271,7 +271,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
                         // Not transferable:
                         // If there's no linking-intent cookie, inform UI with a targeted redirect back to settings.
                         // If a linking-intent cookie exists, allow sign-in to proceed so the client can call
-                        // POST /api/user/completeSteamLink to finish the manual transfer.
+                        // POST /api/user/complete-steam-link to finish the manual transfer.
                         if (!targetUserIdFromCookie) {
                             const url = new URL('/user/settings', process.env.NEXTAUTH_URL);
                             url.searchParams.set('steam_link_error', 'already_linked');

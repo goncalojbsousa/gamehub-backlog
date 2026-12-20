@@ -103,7 +103,8 @@ export async function open(page, path) {
 /** The first playable game linked from /play, so the test follows the catalogue. */
 export async function firstGamePath(page) {
     await open(page, '/play');
-    const href = await page.locator('a[href^="/play/"]:not([href^="/play/random"])').first().getAttribute('href');
+    // Not a cover of the "Chip bay tìm Game9K" card: those are drawn at random, the test needs the same game each run.
+    const href = await page.locator('a[href^="/play/"]:not([href^="/play/random"]):not([data-testid="chip-launch-cover"])').first().getAttribute('href');
     if (!href) throw new Error('no game link on /play');
     return href;
 }

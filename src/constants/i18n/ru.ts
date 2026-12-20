@@ -5971,7 +5971,7 @@ const ru: Catalogue = {
     "snowShow.skip":
         "Пропустить",
     "snowShow.label":
-        "Chip чистит снег и советует игры",
+        "Chip чистит снег на Game9K",
     "search.finderLine":
         "Помощник подобрал для тебя несколько игр ниже.",
     "guestAge.title":
@@ -6032,6 +6032,42 @@ const ru: Catalogue = {
         "Включить голос Chip",
     "navi.voiceOff":
         "Выключить голос Chip",
+    "play.launch.title":
+        "Chip летит искать Game9K",
+    "play.launch.hint":
+        "Оттяни ракету назад, прицелься и отпусти. Маленькие планеты изгибают путь; на какую игру сядет Chip, в ту и играешь.",
+    "play.launch.keys":
+        "Клавиатура: ← → прицел, ↑ ↓ сила, Enter — запуск.",
+    "play.launch.still":
+        "Выбери одну из этих игр.",
+    "play.launch.miss":
+        "Chip вернулся на стартовую площадку. Прицелься ещё раз!",
+    "play.launch.landed":
+        "Chip приземлился на {title}!",
+    "play.launch.skip":
+        "Пропустить, играть",
+    "play.launch.collapse":
+        "Свернуть",
+    "play.launch.expand":
+        "Открыть",
+    "play.launch.other":
+        "Другие игры",
+    "play.launch.stage":
+        "Стартовая площадка Chip: тяни или нажимай стрелки, чтобы прицелиться; отпусти или нажми Enter для запуска.",
+    "play.launch.loading":
+        "Chip готовит стартовую площадку…",
+    "play.launch.empty":
+        "В этой категории пока нет игр.",
+    "play.launch.close":
+        "Закрыть",
+    "nav.chipFly":
+        "Chip летит искать Game9K",
+    "play.kidBlocked.title":
+        "Эта игра пока не для тебя",
+    "play.kidBlocked.text":
+        "Эта игра работает на сайте другого издателя, с его собственными средствами отслеживания. Попробуй игру Game9K:",
+    "play.kidBlocked.more":
+        "Ещё игры Game9K",
 };
 
 export default ru;

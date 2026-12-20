@@ -14,7 +14,7 @@
  */
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboGame } from '@/src/data/playcombo';
@@ -52,11 +52,41 @@ export function GameRail({
 }) {
     const { t } = useLanguage();
     const railRef = useRef<HTMLOListElement>(null);
-    // Taste re-orders the rail after mount; scroll anchoring would otherwise
-    // keep an old card in view and leave the rail part-scrolled.
+    const sectionRef = useRef<HTMLElement>(null);
+    // K-1 (CLS 0.25 on laptops): taste may re-order a rail after mount. Once a
+    // rail has been near the screen (or painted by content-visibility, which
+    // starts about half a screen away), its order is kept: a card that jumps a
+    // cell while the player looks is a layout shift. Rails further down still
+    // take the new order before they are ever shown.
+    const seen = useRef(false);
+    const [shown, setShown] = useState(games);
+    useLayoutEffect(() => {
+        const section = sectionRef.current;
+        if (!section) return;
+        const near = (rect: DOMRect) => rect.bottom > -window.innerHeight && rect.top < window.innerHeight * 2;
+        if (near(section.getBoundingClientRect())) seen.current = true;
+        if (seen.current || typeof IntersectionObserver === 'undefined') return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((e) => e.isIntersecting)) {
+                    seen.current = true;
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: '100% 0px' },
+        );
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, []);
+    useEffect(() => {
+        // Games added after the shown ones (Chơi tiếp filling in) are fine: nothing moves.
+        const appended = (current: PlayComboGame[]) => current.every((g, i) => games[i]?.id === g.id);
+        setShown((current) => (current === games || (seen.current && current.length > 0 && !appended(current)) ? current : games));
+    }, [games]);
+    // A rail re-ordered before it was shown starts at its first card.
     useEffect(() => {
         railRef.current?.scrollTo({ left: 0 });
-    }, [games]);
+    }, [shown]);
     // pagerBelow: are there more games than fit across, and where is the row?
     const [overflow, setOverflow] = useState(false);
     const [edge, setEdge] = useState<{ start: boolean; end: boolean }>({ start: true, end: false });
@@ -77,8 +107,8 @@ export function GameRail({
             observer.disconnect();
             rail.removeEventListener('scroll', measure);
         };
-    }, [pagerBelow, games]);
-    if (!games.length) return null;
+    }, [pagerBelow, shown]);
+    if (!shown.length) return null;
 
     const scrollBy = (direction: -1 | 1) => {
         const rail = railRef.current;
@@ -91,7 +121,7 @@ export function GameRail({
      * half-empty last row looks unbalanced). The rest is one tap away via the title link.
      */
     const fullRows = (cols: number) => {
-        const n = Math.min(games.length, cols * 2);
+        const n = Math.min(shown.length, cols * 2);
         return n < cols ? n : n - (n % cols);
     };
     const lgShow = fullRows(5);
@@ -110,11 +140,19 @@ export function GameRail({
     return (
         // Rails below the first screen are skipped by the browser until they come near the
         // view (content-visibility): the home page has about 2,800 elements and phones spent
-        // seconds laying out rows nobody had scrolled to. `auto` keeps the real height once seen.
-        <section aria-labelledby={`rail-${id}`} className="mb-5 last:mb-0 sm:mb-8 [content-visibility:auto] [contain-intrinsic-size:auto_300px]">
-            <div className="mb-2 flex items-end justify-between gap-3 sm:mb-3">
-                <div className="min-w-0">
-                    <h2 id={`rail-${id}`} className={`text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>
+        // seconds laying out rows nobody had scrolled to. `auto` keeps the real height once seen;
+        // until then the reserved height is close to the real one (K-1: a 300px guess for a
+        // 500px two-row grid pushed the page down when a fast scroll reached it). Measured
+        // 20/12/2026: phones 255-280px, tablets 275-315px, the lg+ grid 465-550px.
+        <section
+            ref={sectionRef}
+            aria-labelledby={`rail-${id}`}
+            className={`mb-5 last:mb-0 sm:mb-8 [content-visibility:auto] [contain-intrinsic-size:auto_270px] sm:[contain-intrinsic-size:auto_300px] ${grid ? 'lg:[contain-intrinsic-size:auto_500px]' : ''}`}
+        >
+            {/* Owner 20/12/2026: name, count and ‹/› share one line, to give the games the room. */}
+            <div className="mb-2 flex items-center justify-between gap-3 sm:mb-3">
+                <div className="flex min-w-0 items-baseline gap-2">
+                    <h2 id={`rail-${id}`} className={`shrink-0 text-lg font-bold sm:text-xl ${tone === 'dark' ? 'text-white' : 'text-color_text'}`}>
                         {href ? (
                             <Link href={href} className={`inline-flex min-h-11 items-center underline-offset-4 hover:underline ${tone === 'dark' ? 'hover:text-amber-200' : 'hover:text-color_accent'}`}>
                                 {title}
@@ -124,7 +162,11 @@ export function GameRail({
                             title
                         )}
                     </h2>
-                    {subtitle ? <p className={`text-sm ${tone === 'dark' ? 'text-zinc-200' : 'text-color_text_sec'}`}>{subtitle}</p> : null}
+                    {subtitle ? (
+                        <p title={subtitle} className={`min-w-0 truncate text-sm ${tone === 'dark' ? 'text-zinc-200' : 'text-color_text_sec'}`}>
+                            {subtitle}
+                        </p>
+                    ) : null}
                 </div>
                 <div className={`hidden shrink-0 items-center gap-2 ${pagerBelow ? '' : 'sm:flex'} ${grid ? 'lg:hidden' : ''}`}>
                     <button type="button" onClick={() => scrollBy(-1)} aria-label={t('play.scrollPrev')} className={arrow}>
@@ -136,7 +178,7 @@ export function GameRail({
                 </div>
             </div>
             <ol ref={railRef} className={`flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4 ${bleed ? 'max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4' : ''} ${grid ? 'lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0 xl:grid-cols-6' : ''}`}>
-                {games.map((game, i) => (
+                {shown.map((game, i) => (
                     <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-40 ps-7 sm:w-56 sm:ps-12' : `w-[9.5rem] sm:w-52 ${grid ? 'lg:w-auto lg:min-w-0' : ''}`} ${cellHide(i)}`} onClickCapture={() => onOpen?.(game, i)}>
                         {ranked ? (
                             <span className="absolute bottom-16 start-0 text-5xl font-black leading-none tracking-tighter text-color_text/80 sm:text-7xl">{i + 1}</span>

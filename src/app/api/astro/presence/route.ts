@@ -4,6 +4,7 @@ import { AstroError, recordPresence } from '@/src/lib/astro/server';
 import { eventsAround, inPresenceWindow, isAstroId } from '@/src/lib/astro/events';
 import { journeyPlayer } from '../../journey/auth';
 import { astroRun, invalid } from '../http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** No time in the body: the server's clock (and then the database's) decides. */
 const body = z.object({ eventId: z.string().max(48).refine(isAstroId).optional(), groupId: z.uuid().optional() }).strict();
@@ -14,6 +15,8 @@ const body = z.object({ eventId: z.string().max(48).refine(isAstroId).optional()
  * window holds the server's clock now (often none: `recorded` is then empty).
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return invalid();
     const playerId = await journeyPlayer(request);

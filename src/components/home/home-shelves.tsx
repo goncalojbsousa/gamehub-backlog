@@ -4,8 +4,11 @@
  * A1 · Need-based home shelves: "Chơi tiếp" from this device, then the
  * server's shelves re-ordered by this device's taste. The categories are at the
  * top of the page (CategoryStrip).
- * The first paint uses the server order; local data re-orders after mount, so
- * server and client HTML always agree.
+ * K-1 (CLS): the first paint already holds the final order for a device with
+ * no play yet: the discovery picks are seeded from the server's day, so server
+ * and client HTML agree and nothing moves after mount. Only a device with real
+ * play history is re-ordered, and GameRail keeps a rail that has been on screen
+ * as it is (no card jumps a cell while the player scrolls).
  */
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -36,6 +39,8 @@ import type { Lobby } from "@/src/lib/shelves/lobby";
 import { GameRail } from "./game-rail";
 
 const CONTINUE_SIZE = 12;
+/** Every game's taste is 0.5: the server's order with the day's discovery picks. */
+const NO_TASTE: SkillWeights = new Map();
 
 function resolve(byId: Map<string, PlayComboGame>, list: ShelfGame[]): PlayComboGame[] {
   return list
@@ -97,27 +102,26 @@ export function HomeShelves({
         const found = await fetchArcadeGames(missing);
         if (!cancelled) setExtra(new Map([...found].filter(([, g]) => !isRemovedGame(g))));
       }
-      setWeights(skillWeights(played));
+      // No play yet: the first paint's order stands (K-1).
+      const learned = skillWeights(played);
+      if (learned.size > 0) setWeights(learned);
     })().catch(() => undefined);
     return () => {
       cancelled = true;
     };
   }, [identity, data]);
 
-  const seed = `${identity?.playerId ?? "anon"}:${vnDay()}`;
+  // Seeded from data only (never the clock or the device) until taste is known,
+  // so the server HTML and the first client render are the same order.
+  const firstSeed = `anon:${data.generatedAt.slice(0, 10)}`;
+  const seed = weights ? `${identity?.playerId ?? "anon"}:${vnDay()}` : firstSeed;
   const shelves = useMemo(
     () =>
       data.shelves.map((shelf) => ({
         id: shelf.id,
-        games: resolve(byId,
-          weights
-            ? orderShelf(
-                shelf.games,
-                weights,
-                SHELF_SIZE,
-                `${seed}:${shelf.id}`,
-              )
-            : shelf.games.slice(0, SHELF_SIZE),
+        games: resolve(
+          byId,
+          orderShelf(shelf.games, weights ?? NO_TASTE, SHELF_SIZE, `${seed}:${shelf.id}`),
         ),
       })),
     [data, weights, seed, byId],

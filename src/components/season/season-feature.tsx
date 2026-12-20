@@ -19,6 +19,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import { useOnlineCoop } from '@/src/components/coop/use-online-coop';
 import { playPath } from '@/src/data/own-games';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
 // The game's own config: its `coopEnabled` switch also hides "Chơi cùng bạn" here (one place to turn co-op off).
@@ -94,14 +95,17 @@ function useTrack(where: string) {
 export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEvent; feature: SeasonFeature; title: string }) {
     const { t } = useLanguage();
     const name = useFeatureName(title);
+    const online = useOnlineCoop();
     const track = useTrack('home');
+    // Online rooms: a signed-in adult with a birth year only (src/lib/coop/online.ts).
+    const coop = coopOn(feature) && online;
     const href = playPath(feature.id);
     return (
         <div className="group relative aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-[#1d1631] shadow-lg ring-2 ring-red-500/70 sm:aspect-auto">
             <Cover feature={feature} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" priority />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
             {/* The whole tile opens the game; the buttons sit above this link. */}
-            <Link href={href} onClick={() => track(feature.id, 'play')} aria-label={`${t('daily.play')}: ${name}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent" />
+            <Link href={href} onClick={() => track(feature.id, 'play')} aria-label={`${t('daily.play')}: ${name}`} data-snow-tile="" data-snow-title={name} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent" />
             <span className="pointer-events-none absolute start-3 top-3 sm:start-4 sm:top-4">
                 <Kicker event={event} t={t} />
             </span>
@@ -118,7 +122,7 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
                         <PlayIcon />
                         {t('daily.play')}
                     </Link>
-                    {coopOn(feature) ? (
+                    {coop ? (
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
@@ -138,7 +142,10 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
 export function SeasonFeatureCard({ event, feature, title, where }: { event: SeasonalEvent; feature: SeasonFeature; title: string; where: 'events' | 'event' }) {
     const { t } = useLanguage();
     const name = useFeatureName(title);
+    const online = useOnlineCoop();
     const track = useTrack(where);
+    // Online rooms: a signed-in adult with a birth year only (src/lib/coop/online.ts).
+    const coop = coopOn(feature) && online;
     const href = playPath(feature.id);
     return (
         <section
@@ -166,7 +173,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         <PlayIcon />
                         {t('daily.play')}
                     </Link>
-                    {coopOn(feature) ? (
+                    {coop ? (
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
@@ -177,7 +184,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         </Link>
                     ) : null}
                 </div>
-                {coopOn(feature) ? <p className="mt-2 text-xs text-zinc-300">{t('snowplow.coopHint')}</p> : null}
+                {coop ? <p className="mt-2 text-xs text-zinc-300">{t('snowplow.coopHint')}</p> : null}
             </div>
         </section>
     );

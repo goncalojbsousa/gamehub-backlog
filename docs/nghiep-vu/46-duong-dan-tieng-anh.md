@@ -38,7 +38,7 @@ Nguyên tắc chung:
 - link ngắn: `c`, `s`;
 - route nội bộ `/games/v/…`;
 - tên viết tắt: `og`, `sw`, `fx`, `bg`, `3d`, `exo`;
-- 33 API camelCase cũ. Đây là API nội bộ: người chơi không thấy, không chia sẻ, `/api/` không được lập chỉ mục. Đổi tên phải sửa mọi chỗ gọi cùng lúc, nên để cho một lượt sau.
+- ~~33 API camelCase cũ~~: đã đổi ngày 20/12/2026, xem mục 5.
 
 ## 2. Bảng cũ → mới (PR #196)
 
@@ -166,3 +166,52 @@ Test cũng kiểm tra:
 - mọi đường dẫn cũ có redirect vĩnh viễn, và thư mục cũ đã biến mất.
 
 Khi thêm route mới có từ chưa có trong danh sách, thêm từ đó vào `APPROVED` nếu là tiếng Anh. Nếu không phải tiếng Anh, đổi tên route.
+
+## 5. 33 API camelCase → chữ thường, có gạch nối (URL-1, 20/12/2026)
+
+Báo cáo kiểm thử kỹ thuật (`docs/kiem-thu/2026-12-ky-thuat.md`, mục 7). Đã đổi cả 33 đường trong một PR. Mọi chỗ gọi trong `src/` đều đã dùng đường mới.
+
+**Đường cũ vẫn chạy bằng rewrite, không redirect.** `API_RENAMES` trong `next.config.mjs` chuyển đường cũ sang đường mới ngay trong máy chủ. Phương thức, thân `POST`, cookie và query string tới route y như trước. Trình duyệt không phải gọi lần hai, và client cũ (trang đã mở từ trước, bản lưu offline) vẫn chạy. Giữ ít nhất tới 12/2027. Sau đó có thể đổi thành redirect 308, hoặc bỏ hẳn.
+
+Cách đặt tên: giữ thư mục cha (`admin`, `game`, `profile`, `review`, `user`), bỏ tiền tố động từ `get`, dùng danh từ ngắn. Hành động không suy ra được từ phương thức thì giữ động từ (`ban`, `unban`, `remove-status`).
+
+| Cũ | Mới |
+|---|---|
+| `/api/admin/getLogs` | `/api/admin/logs` |
+| `/api/admin/getReviews` | `/api/admin/reviews` |
+| `/api/admin/getStats` | `/api/admin/stats` |
+| `/api/admin/getUserLogs` | `/api/admin/user-logs` |
+| `/api/admin/getUsers` | `/api/admin/users` |
+| `/api/admin/testSecurity` | `/api/admin/security-test` |
+| `/api/game/checkUserHasGames` | `/api/game/user-has-games` |
+| `/api/game/getAllGameStatusByUserId` | `/api/game/user-statuses` |
+| `/api/game/getGameByIds` | `/api/game/by-ids` |
+| `/api/game/getGameRating` | `/api/game/rating` |
+| `/api/game/getGameStatus` | `/api/game/status` |
+| `/api/game/getMultipleGameStatus` | `/api/game/statuses` |
+| `/api/game/removeGameStatus` | `/api/game/remove-status` |
+| `/api/game/updateGameStatus` | `/api/game/update-status` |
+| `/api/profile/getInitialData` | `/api/profile/initial-data` |
+| `/api/review/createReview` | `/api/review/create` |
+| `/api/review/deleteReview` | `/api/review/delete` |
+| `/api/review/getGameReviews` | `/api/review/game-reviews` |
+| `/api/review/getUserReview` | `/api/review/user-review` |
+| `/api/review/getUserReviewCount` | `/api/review/user-review-count` |
+| `/api/review/getUserReviews` | `/api/review/user-reviews` |
+| `/api/review/updateReview` | `/api/review/update` |
+| `/api/user/banUser` | `/api/user/ban` |
+| `/api/user/checkBanStatus` | `/api/user/ban-status` |
+| `/api/user/checkUsername` | `/api/user/check-username` |
+| `/api/user/completeSteamLink` | `/api/user/complete-steam-link` |
+| `/api/user/getCurrentUser` | `/api/user/current` |
+| `/api/user/getUserByUsername` | `/api/user/by-username` |
+| `/api/user/getUserData` | `/api/user/data` |
+| `/api/user/getUserRole` | `/api/user/role` |
+| `/api/user/unbanUser` | `/api/user/unban` |
+| `/api/user/unlinkSteam` | `/api/user/unlink-steam` |
+| `/api/user/updateProfile` | `/api/user/update-profile` |
+
+Test:
+- `tests/player/english-urls.test.ts`: đủ 33 cặp, đường mới có `route.ts`, thư mục cũ đã biến mất, mỗi đường cũ có rewrite, và không còn mã nào trong `src/` hay `public/g/` gọi đường cũ.
+- `tests/mobile/api-renames.test.mjs`, chạy với bản build: đường cũ và đường mới trả cùng mã và cùng nội dung, không đường nào là 404 của Next, và `POST` qua đường cũ vẫn giữ phương thức và thân.
+

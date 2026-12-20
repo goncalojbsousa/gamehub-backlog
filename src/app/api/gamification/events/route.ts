@@ -17,6 +17,7 @@ import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { enforceRateLimit, jsonError, readJson, requireApiUser } from '@/src/lib/gamification/http';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { findGame } from '@/src/lib/catalog/studio';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/gamification/events
@@ -51,6 +52,8 @@ const eventSchema = z.object({
 });
 
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const auth = await requireApiUser();
     if (auth instanceof NextResponse) return auth;
 

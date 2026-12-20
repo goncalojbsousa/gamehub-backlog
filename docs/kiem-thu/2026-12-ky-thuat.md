@@ -166,7 +166,7 @@ Gồm 75 trang trong `src/app`, kèm vài biến thể (`/games?category=…`, m
 | ID | Lỗi | Tái hiện / bằng chứng | Mong đợi | File | Đề xuất |
 |---|---|---|---|---|---|
 | API-4 | Kiểm slug game không bao giờ chạy vì thiếu `await` (`!isPlayComboId(x)` luôn sai) | `GET /api/game/getGameStatus?playComboId=khong-co-game-nay&userId=<uuid>` → 200; `getGameRating` → 200 | 404 hoặc 400 | `review/createReview`, `game/updateGameStatus`, `game/removeGameStatus`, `game/getGameStatus`, `game/getGameRating` | **Đã sửa.** Test `tests/player/api-guards.test.ts` đỏ trên mã cũ, xanh trên mã mới |
-| K-1 | CLS 0,25 ở trang chủ trên máy tính khi cuộn | Mở `/` ở 1440×900, cuộn xuống 2000px. Thẻ trong kệ "Rèn trí nhớ và logic" dịch sang phải một ô | CLS < 0,1 | `src/components/home/game-rail.tsx`; thứ tự kệ được sắp lại sau khi mount (ghi chú "Taste re-orders the rail after mount") cùng `content-visibility:auto` | Sắp thứ tự trước khi hiện (trên server, hoặc ẩn kệ tới khi sắp xong), hoặc chỉ sắp lại khi kệ còn ngoài màn hình. Xác nhận bằng số đo `web_vital` CLS thật |
+| K-1 | CLS 0,25 ở trang chủ trên máy tính khi cuộn | Mở `/` ở 1440×900, cuộn xuống 2000px. Thẻ trong kệ "Rèn trí nhớ và logic" dịch sang phải một ô | CLS < 0,1 | `src/components/home/game-rail.tsx`; thứ tự kệ được sắp lại sau khi mount (ghi chú "Taste re-orders the rail after mount") cùng `content-visibility:auto` | Sắp thứ tự trước khi hiện (trên server, hoặc ẩn kệ tới khi sắp xong), hoặc chỉ sắp lại khi kệ còn ngoài màn hình. Xác nhận bằng số đo `web_vital` CLS thật **Đã sửa 20/12/2026 (nhánh `claude/seo-cls-urls`):** lần vẽ đầu đã là thứ tự cuối cho máy chưa chơi (ô khám phá lấy hạt giống từ ngày của server); chỉ sắp theo sở thích khi máy có lịch sử chơi, và kệ đã ở gần màn hình thì giữ nguyên thứ tự; chỗ giữ của kệ lưới trên máy tính là 500px thay vì 300px. Đo bằng `tools/perf/scroll-cls.cjs` (CPU chậm 4x, cuộn ngay khi HTML về, `/api/daily` giả lập): 1440×900 từ 0,125 xuống 0,009 (trung vị 5 lần; lần tệ nhất 0,205 xuống 0,044); 390×844 từ 0,006 xuống 0,002. Cuộn sau khi trang tải xong: 0,033 ở cả hai bản, đều do menu đầu trang (lỗi riêng). Test `tests/mobile/home-rails.test.mjs` |
 | API-5 | `game/getGameByIds` nối thẳng `gameIds` vào câu truy vấn IGDB, không kiểm là số; JSON hỏng trả 500 | `POST` với `{"gameIds":["1; fields *"]}` → 200; `{bad json` → 500 | 400, chỉ nhận số nguyên dương | `src/app/api/game/getGameByIds/route.ts`, `src/services/igdbServices/getGameByIds.ts:72` | zod `z.array(z.number().int().positive()).max(50)` |
 | API-6 | Đầu vào sai ra 500, không có trần `limit` | `getInitialData?userId=abc` → 500; `&sortBy=password` → 500; `&gameLimit=100000` → 200. `review/getUserReviews?userId=abc` → 500, `getUserReviewCount` cũng vậy | 400, `limit` có trần | `profile/getInitialData`, `review/getUserReviews`, `review/getUserReviewCount` | zod cho query, danh sách trắng cho `sortBy` |
 | API-7 | API trả 307 về trang đăng nhập thay vì 401; vượt giới hạn tần suất thì `throw` nên ra 500 | Gọi không cookie: `POST /api/game/updateGameStatus` → 307. `removeGameStatus`, `getCurrentUser`, `updateProfile`, `admin/getUserLogs` cũng vậy | 401 JSON, 429 | 5 route kể trên | Dùng `requireApiUser()` và `enforceRateLimit()` trong `src/lib/gamification/http.ts` |
@@ -232,6 +232,8 @@ Bốn dòng I18N-3, SEC-3, SEC-4, SEC-5 là phần đã kiểm và đạt, khôn
 - `www.game9k.com` chuyển 308 về game9k.com; `game9khub.vercel.app` gửi `x-robots-tag: noindex`.
 
 ## 7. 33 đường dẫn API camelCase
+
+**Đã đổi 20/12/2026 (nhánh `claude/seo-cls-urls`).** Cả 33 đường đã đổi sang chữ thường, có gạch nối. Đường cũ vẫn chạy bằng rewrite trong máy chủ. Bảng cũ → mới và test: `docs/nghiep-vu/46-duong-dan-tieng-anh.md`, mục 5.
 
 Ngoài `/api` không có đoạn đường dẫn nào chứa chữ hoa, gạch dưới hay từ tiếng Việt.
 
@@ -304,10 +306,15 @@ Mục 4 là quyết định chính sách. Snow-plow dùng Supabase Realtime vớ
 
 1. **Duyệt migration ở mục 8**, nhất là mục 4 (thu hồi quyền `anon`). Không có lời đồng ý thì không áp.
 2. **Hreflang (SEO-1):** giữ một URL cho mọi ngôn ngữ (máy tìm kiếm chỉ thấy tiếng Việt), hay thêm URL theo ngôn ngữ (`/en/...` hoặc `?lang=`) để 11 ngôn ngữ còn lại được lập chỉ mục.
+   *Ghi chú kỹ thuật (20/12/2026, chưa làm).* Hreflang chỉ có ích khi mỗi URL ngôn ngữ trả về **HTML bằng đúng ngôn ngữ đó**: tiêu đề, mô tả, canonical và nội dung. Hiện nay trang chủ, `/play/[id]` (2.177 game), sự kiện và danh sách đều là trang tĩnh/ISR bằng tiếng Việt. Ngôn ngữ khác chỉ được đổi trên trình duyệt (localStorage). Nếu chỉ thêm thẻ `hreflang` trỏ tới `?lang=en` thì máy tìm kiếm vẫn nhận HTML tiếng Việt: hoặc nó coi các URL đó là trùng, hoặc nó lập chỉ mục sai ngôn ngữ. Vì vậy phải chọn một trong ba hướng:
+   (a) `?lang=`: trang đọc `searchParams` nên hết tĩnh, mỗi lượt xem là một lần render, TTFB và chi phí máy chủ tăng ở 2.177 trang `/play`;
+   (b) tiền tố `/en/...`: chuyển cả `src/app` vào `[lang]`, ISR cho từng ngôn ngữ (gấp 12 số trang), sửa mọi `Link`;
+   (c) HTTP `Link` header từ middleware: không đổi trang, nhưng HTML vẫn tiếng Việt và hai canonical (thẻ và header) mâu thuẫn nhau; không khuyên dùng.
+   Đề xuất: (b), chỉ cho các trang trong sitemap, ISR theo yêu cầu. Cần chủ dự án chọn hướng trước khi làm.
 3. **CSP (SEC-1):** có thêm Content-Security-Policy không. Nên bắt đầu ở chế độ `Report-Only`, vì phải liệt kê các host iframe game và ảnh.
 4. **Chơi cùng qua máy chủ công cộng (G-2):** IP của người chơi, kể cả trẻ em, đi tới 0.peerjs.com, Google STUN và Cloudflare STUN. Có chấp nhận theo luật dữ liệu cá nhân 2026 không, hay tự dựng máy chủ PeerJS/TURN?
-5. **Đổi tên 33 đường dẫn API (URL-1):** làm ngay, hay để sau, vì phải sửa client và giữ redirect.
-6. **K-1:** chấp nhận bỏ việc sắp lại kệ theo sở thích sau khi mount (đổi lấy CLS tốt), hay sắp trên server bằng cookie.
+5. ~~**Đổi tên 33 đường dẫn API (URL-1)**~~: đã làm 20/12/2026, xem mục 7.
+6. ~~**K-1**~~: đã sửa 20/12/2026 mà không bỏ việc sắp theo sở thích và không cần cookie. Kệ chưa hiện vẫn được sắp; kệ đã hiện thì giữ nguyên.
 7. **API-9:** tài khoản bị khoá có còn được đăng nhập và chơi không, hay chỉ bị chặn viết.
 8. **Steam:** trước khi bật Steam trên production, phải gộp bản sửa API-1.
 9. **Game bên thứ ba và theo dõi (EMB-1, mục 5b):** chọn cách cho trẻ em và khách (cổng theo tuổi, màn báo trước, xin GamePix bản không theo dõi). Cho phép Đội Kỹ thuật làm ngay đề xuất (1) (giới hạn referrer, bỏ quyền cảm biến) sau khi thử trên máy thật.
@@ -320,3 +327,21 @@ Mục 4 là quyết định chính sách. Snow-plow dùng Supabase Realtime vớ
 - **Quyền thật trên Supabase** (default privileges, pg_graphql, Advisor) và checksum `_prisma_migrations`: không được kết nối.
 - **Game GamePix, GameMonetize, htmlgames chạy thật:** máy thử bị chặn host build của nhà phát hành (mục 5b liệt kê các bước cần làm trên máy thật).
 - **Tạm dừng khi ẩn tab trên máy thật:** trình duyệt tự động không ẩn tab thật được.
+
+## 11. Đã xử lý ngày 20/12/2026 (chủ dự án duyệt, nhánh `claude/tech-privacy`)
+
+| Việc | Đã làm | Kiểm bằng |
+|---|---|---|
+| EMB-1 | **Mọi iframe game của bên thứ ba** (trang chơi, trang thử game của studio, bảng thẩm định của tiến sĩ): `referrerpolicy="no-referrer"`, `allow` chỉ còn `autoplay; fullscreen; gamepad`. Header `Permissions-Policy` tắt `accelerometer`, `gyroscope`, `magnetometer` cho cả trang và mọi khung.<br><br>**Game GamePix không bao giờ mở cho người chơi đã biết là dưới 18**: tài khoản có năm sinh dưới 18, hoặc khách đã tự khai nhóm tuổi dưới 18 trên máy (doc 50). Khi đó hiện màn "Game này chưa dành cho bạn" kèm 4 game tự làm ([ảnh](anh/kid-blocked-phone.png)). Khi chưa biết tuổi, trang chờ tối đa 1,5 giây rồi mới nạp khung, để khung không hiện ra rồi biến mất.<br><br>**Thẻ GamePix bị ẩn** ở kệ, lưới, kết quả tìm kiếm, gợi ý cuối lượt và "Chơi tiếp" với nhóm tuổi này: thẻ mang `data-tp`, CSS ẩn khi `<html data-kid>`. Gợi ý bước tiếp theo của Chip cũng bỏ các game đó.<br><br>**Thư nháp gửi GamePix**: [`thu-gamepix-ban-nhung-tre-em.md`](thu-gamepix-ban-nhung-tre-em.md), chưa gửi | `tests/player/minor-blocked.test.ts`.<br><br>Chạy thật với 6 vai: khách, khách khai 13–15, khách khai 18+, tài khoản 2013, tài khoản 1990, tài khoản chưa khai năm sinh. Hai vai dưới 18 không có request nào tới `play.gamepix.com` và 0 thẻ GamePix hiện trên trang chủ |
+| G-2 | **Chơi cùng qua mạng ở Xe ủi tuyết chỉ dành cho người lớn đã đăng nhập và đã khai năm sinh.** Máy chủ trả lời ở `GET /api/coop/allowed`. Game hỏi trước khi tải bất kỳ mã mạng nào; nút "Chơi cùng bạn" ẩn sẵn và chỉ hiện khi được phép; link `?room=` cũng qua cùng bước này. Nút chơi cùng ở trang chủ, trang sự kiện và bảng hành tinh cũng chỉ hiện cho người lớn | `tests/player/coop-online-adults.test.ts`.<br><br>Chạy thật: người lớn → `allowed:true`, nút hiện. Trẻ em, khách, chưa khai năm sinh, bị khoá → `false`, nút ẩn, 0 kết nối tới PeerJS hay Supabase |
+| API-9 | **Tài khoản bị khoá không ghi được.** Hàm dùng chung `refuseBanned()` (`src/lib/auth/active-user.ts`) đứng đầu 104 hàm POST/PUT/PATCH/DELETE ở 24 nhóm route và trả 403 `account.banned`. Ngoại lệ có ghi lý do: `auth/*` (vẫn đăng xuất được), `cron/*` (dùng khoá bí mật), `csp-report` (trình duyệt tự gửi). Tài khoản bị khoá vẫn đọc được | `tests/player/banned-writes.test.ts`, mỗi nhóm route một test.<br><br>Chạy thật với tài khoản bị khoá: 8/8 route ghi đã thử trả 403, `GET /api/friends` vẫn 200 |
+| SEC-1 | **`Content-Security-Policy-Report-Only` trên mọi trang**, chưa chặn gì. Các nguồn hợp lệ hiện có được liệt kê và giải thích trong `src/lib/security/csp.ts`. Vi phạm được ghi thành dòng `[csp] …` trong log máy chủ (`POST /api/csp-report`), đã bỏ query string, tối đa 120 dòng mỗi phút | `tests/player/csp.test.ts`.<br><br>Quét 80 trang ở 1440×900 bằng sự kiện `securitypolicyviolation`: chỉ có `script-src eval` ở 62 trang. Nguyên nhân là Zod 4 thử `Function("")`; dưới CSP thật Zod tự dùng cách không eval nên vô hại. Endpoint gộp loại này thành một dòng mỗi 10 phút. Cách tắt hẳn bước thử ở trình duyệt làm mỗi trang nặng thêm 15 kB nên không dùng |
+
+**Còn lại trước khi bật CSP thật:**
+- dùng nonce thay cho `'unsafe-inline'`;
+- xem log `[csp]` trên production khoảng một tuần;
+- quyết định `img-src` cho ảnh bìa game studio, vì ảnh có thể ở tên miền riêng của studio.
+
+**Cần kiểm trên bản preview:**
+- game GamePix có còn chạy với `no-referrer` không. Nếu `sid` cần referrer để xác minh tên miền thì đổi sang `strict-origin`;
+- chơi cùng giữa hai người lớn thật.

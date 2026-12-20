@@ -5971,7 +5971,7 @@ const fr: Catalogue = {
     "snowShow.skip":
         "Passer",
     "snowShow.label":
-        "Chip déneige et propose des jeux",
+        "Chip déneige Game9K",
     "search.finderLine":
         "L’assistant a choisi quelques jeux pour toi ci-dessous.",
     "guestAge.title":
@@ -6032,6 +6032,42 @@ const fr: Catalogue = {
         "Activer la voix de Chip",
     "navi.voiceOff":
         "Couper la voix de Chip",
+    "play.launch.title":
+        "Chip s'envole vers Game9K",
+    "play.launch.hint":
+        "Tire la fusée en arrière pour viser, puis lâche. Les petites planètes courbent la trajectoire ; tu joues au jeu où Chip se pose.",
+    "play.launch.keys":
+        "Clavier : ← → pour viser, ↑ ↓ pour la force, Entrée pour lancer.",
+    "play.launch.still":
+        "Choisis un de ces jeux.",
+    "play.launch.miss":
+        "Chip revient sur son pas de tir. Vise encore !",
+    "play.launch.landed":
+        "Chip s'est posé sur {title} !",
+    "play.launch.skip":
+        "Passer, jouer",
+    "play.launch.collapse":
+        "Masquer",
+    "play.launch.expand":
+        "Ouvrir",
+    "play.launch.other":
+        "Autres jeux",
+    "play.launch.stage":
+        "Pas de tir de Chip : glisse ou utilise les flèches pour viser, lâche ou appuie sur Entrée pour lancer.",
+    "play.launch.loading":
+        "Chip prépare son pas de tir…",
+    "play.launch.empty":
+        "Pas encore de jeu dans cette catégorie.",
+    "play.launch.close":
+        "Fermer",
+    "nav.chipFly":
+        "Chip s'envole vers Game9K",
+    "play.kidBlocked.title":
+        "Ce jeu n'est pas encore pour toi",
+    "play.kidBlocked.text":
+        "Ce jeu tourne sur le site d'un autre éditeur, avec ses propres outils de suivi. Essaie plutôt un jeu Game9K :",
+    "play.kidBlocked.more":
+        "Plus de jeux Game9K",
 };
 
 export default fr;

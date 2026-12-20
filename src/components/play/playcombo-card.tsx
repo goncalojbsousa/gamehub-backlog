@@ -1,6 +1,7 @@
 'use client'
 
 import { playHref } from '@/src/components/play/play-extras';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import Link from 'next/link';
 import { useState } from 'react';
 import { IoGameControllerOutline } from 'react-icons/io5';
@@ -101,6 +102,10 @@ export function PlayComboCard({
 
     return (
         <div
+            {...minorCardAttr(game.url)}
+            // Chip's snow plow on the home page freezes and clears the whole card (show.ts finds its link).
+            data-snow-tile=""
+            data-snow-title={gameTitle(game, t)}
             className="group relative block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl"
             onPointerEnter={warm}
             onFocusCapture={warm}
@@ -183,22 +188,5 @@ export function PlayComboCard({
                 </div>
             </div>
         </div>
-    );
-}
-
-/**
- * States the provenance in one place so a visitor is never left assuming these
- * games are the same catalogue as the IGDB backlog.
- */
-export function PlayComboSourceBadge() {
-    const { t } = useLanguage();
-    return (
-        <p className="inline-flex items-center gap-2 rounded-full border border-border_detail bg-color_sec px-3 py-1 text-xs font-medium text-color_text_sec">
-            <span
-                aria-hidden="true"
-                className="inline-block h-2 w-2 shrink-0 rounded-full bg-color_accent"
-            />
-            {t('play.sourceArcade')}
-        </p>
     );
 }
