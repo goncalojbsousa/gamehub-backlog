@@ -17,7 +17,7 @@ import { PLANET_THEMES, planetImage } from '../../src/lib/planet/themes';
 
 /** English words the addresses use today. Add a word here when a new route or file needs it. */
 const APPROVED = new Set(
-    `allowed coop csp about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check
+    `allowed coop csp dossier via about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check
     choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
@@ -31,7 +31,7 @@ const APPROVED = new Set(
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
-    mandarin square capturing gomoku chess ladder opponents chain fold kit
+    mandarin square capturing gomoku chess ladder opponents chain fold kit board scene
     home cheer point sleep think wave garden
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
@@ -58,6 +58,7 @@ const EXCEPTIONS: Record<string, string> = {
     fx: 'Effects helper public/g/fx.js.',
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
+    '2d': 'Two-dimensional (chess-board-2d.js, the flat chess board).',
 };
 
 /**

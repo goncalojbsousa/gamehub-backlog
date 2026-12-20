@@ -891,9 +891,36 @@ model Studio {
   games         CatalogGame[]
   declarations  SubmissionDeclaration[]
   rounds        VersionRound[]
+  viaCode       StudioViaCode?
+  viaDays       StudioViaDay[]
 
   // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
   expertBriefs ExpertBrief[] @relation("ExpertBrief_studio")
+}
+
+// G5 · Mã link riêng của studio: /play/<game>?via=<code>. Không gắn với người chơi nào.
+model StudioViaCode {
+  studioId  String   @id @db.Uuid
+  code      String   @unique @db.VarChar(12)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
+}
+
+// G5 · Bộ đếm gộp theo ngày (Việt Nam) cho người chơi tới từ link riêng. Không có cột người chơi.
+model StudioViaDay {
+  studioId String   @db.Uuid
+  gameSlug String   @db.VarChar(64)
+  day      DateTime @db.Date
+  opens    Int      @default(0)
+  sessions Int      @default(0)
+  playMs   BigInt   @default(0)
+
+  studio Studio      @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  game   CatalogGame @relation(fields: [gameSlug], references: [slug], onDelete: Cascade)
+
+  @@id([studioId, gameSlug, day])
+  @@index([gameSlug, day], name: "idx_studio_via_day_game")
 }
 
 model StudioMember {
@@ -1051,6 +1078,7 @@ model CatalogGame {
   submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
   studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
   rounds     VersionRound[]
+  viaDays    StudioViaDay[]
   devlogs    GameDevlog[]
 
   @@index([studioId], name: "idx_catalog_game_studio")

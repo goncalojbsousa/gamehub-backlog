@@ -12,14 +12,17 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import type { GameStats } from '@/src/lib/studio/stats';
 import { StudioGate, api, card } from '../../studio-shared';
-import { Bar, Cover, Hero, Wrap, ui } from '@/src/components/studio-ui';
+import { Bar, Cover, Hero, Icon, Wrap, ui } from '@/src/components/studio-ui';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useDossierCopy } from './dossier/copy';
 
 // G7 · notes for players (doc 55): below the numbers, loaded after them.
 const GameDevlog = dynamic(() => import('./game-devlog').then((m) => m.GameDevlog));
 
 export function GameStatsView({ slug }: { slug: string }) {
     const { t, locale } = useLanguage();
+    const dossier = useDossierCopy();
     const { status } = useSession();
     const [stats, setStats] = useState<GameStats | null>(null);
     const [state, setState] = useState<'loading' | 'ok' | 'age' | 'missing' | 'error'>('loading');
@@ -100,7 +103,14 @@ export function GameStatsView({ slug }: { slug: string }) {
 
             <div className="bg-background py-12 sm:py-16">
                 <Wrap>
-                    <h2 className={ui.h2}>{t('sg.numbersTitle', { from: date(`${stats.from}T12:00:00Z`), to: date(`${stats.to}T12:00:00Z`) })}</h2>
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                        <h2 className={ui.h2}>{t('sg.numbersTitle', { from: date(`${stats.from}T12:00:00Z`), to: date(`${stats.to}T12:00:00Z`) })}</h2>
+                        {/* G4: the printable launch dossier of this game. */}
+                        <Link href={`/studio/games/${slug}/dossier`} className={ui.secondary}>
+                            <Icon name="file" className="h-4 w-4" />
+                            {dossier.link}
+                        </Link>
+                    </div>
                     <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                         {stats.metrics.map((m) => {
                             // Every figure here is better when higher.

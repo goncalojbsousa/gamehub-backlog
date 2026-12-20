@@ -55,6 +55,28 @@ const es: InsightsCopy = {
         'Vuelta al día 7: lo mismo, volviendo a abrirlo el día N+7. Solo cuentan quienes jugaron por primera vez al menos 7 días antes del último día, así que la muestra es más pequeña.',
         'Percentil: la parte de los juegos del género con una cifra menor que la tuya (los empates cuentan la mitad).',
     ],
+    via: {
+        title: 'El enlace de tu estudio',
+        lead: 'Comparte este enlace para atraer jugadores a tu juego. Los jugadores que llegan por él se cuentan por separado, como base para los ingresos de los jugadores que tu estudio trajo por su cuenta cuando Game9K empiece a repartir ingresos (consulta las condiciones para estudios).',
+        studio: 'Studio {name}',
+        copy: 'Copiar enlace',
+        copied: 'Copiado',
+        window: 'Últimos {days} días: {from} – {to}, hora de Vietnam.',
+        colGame: 'Juego',
+        colOpens: 'Aperturas del enlace',
+        colSessions: 'Sesiones',
+        colMinutes: 'Minutos jugados',
+        colPerSession: 'Minutos / sesión',
+        privacy: 'Solo se cuentan totales diarios: sin cookies, y no se guarda quién hizo clic. Los navegadores con Global Privacy Control o Do Not Track activado no se cuentan. Toda celda por debajo de {k} aparece como "no hay datos suficientes".',
+        rules: 'No se compran clics, ni se dan regalos, puntos u objetos a los jugadores por hacer clic en el enlace. Las vistas previas de robots y apps de chat no se cuentan.',
+        how: [
+            'Aperturas del enlace: veces que la página de juego se abrió con ?via=<código>, como máximo 5 por dispositivo, juego y día.',
+            'Sesiones: una persona que juega al juego en un día, cuando la primera apertura del juego ese día vino del enlace.',
+            'Minutos jugados: tiempo de juego enviado desde una página abierta con el enlace, dentro de las 6 horas siguientes a la partida.',
+        ],
+        none: 'Tu estudio aún no tiene ningún juego publicado en Game9K. Cuando se apruebe un juego, su enlace aparecerá aquí.',
+        notAvailable: 'Aún no hay cifras del enlace del estudio. Vuelve más tarde.',
+    },
 };
 
 export default es;

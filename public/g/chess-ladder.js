@@ -2,7 +2,7 @@
  * Cờ vua Thang Đấu. Viết mới cho Game9K (docs/nghiep-vu/40-co-vua-thang-dau.md).
  * Thang 8 đối thủ máy: thắng người này mở khoá người kế. Luật và máy ở chess-core.js,
  * tính cách ở chess-ladder-opponents.js, máy nghĩ trong chess-ladder-worker.js.
- * Cảnh 3D ở chess-ladder-3d.js; máy không có WebGL thì chơi bản 2D vẽ bằng canvas.
+ * Cảnh 3D ở chess-ladder-3d.js; máy không có WebGL thì chơi bản 2D vẽ bằng canvas (chess-board-2d.js).
  * Thành tích chỉ lưu trên máy người chơi (localStorage), không gửi đi đâu.
  */
 (function () {
@@ -80,147 +80,8 @@
         return out.join('');
     }
 
-    // ─── Hình quân 2D từ cùng dáng tiện xoay của bản 3D ─────────────────────
-    var SH = window.PIECE_SHAPES;
-    /** Đường viền nhìn ngang của quân loại t, trong hộp cao 1,2 đơn vị (gốc ở đáy giữa). */
-    function outline(t) {
-        var p = SH.lathe[t], pts = [];
-        for (var i = 0; i < p.length; i++) pts.push([p[i][0], p[i][1]]);
-        var back = pts.slice().reverse().map(function (q) { return [-q[0], q[1]]; });
-        return pts.concat(back);
-    }
-    function pathOf(t, flip) {
-        var parts = [outline(t)];
-        if (t === 2) parts.push(SH.horse.map(function (q) { return [flip ? -q[0] : q[0], q[1]]; }));
-        if (t === 4) for (var i = -2; i <= 2; i += 2) parts.push([[i * 0.08 - 0.05, 0.66], [i * 0.08 + 0.05, 0.66], [i * 0.08 + 0.05, 0.75], [i * 0.08 - 0.05, 0.75]]);
-        return parts;
-    }
-    function svgPiece(v) {
-        var t = Math.abs(v), dark = v < 0, d = '';
-        pathOf(t, dark).forEach(function (pts) { d += 'M' + pts.map(function (q) { return (q[0] * 40 + 25).toFixed(1) + ' ' + (62 - q[1] * 48).toFixed(1); }).join('L') + 'Z'; });
-        if (t === 5) for (var i = -2; i <= 2; i++) d += 'M' + (25 + i * 6.5) + ' 18.5a2.2 2.2 0 1 0 0.1 0Z';
-        return '<svg viewBox="0 0 50 64" aria-hidden="true"><path d="' + d + '" fill="' + (dark ? '#3b2219' : '#efe3c8') + '" stroke="' + (dark ? '#120905' : '#6d5535') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>';
-    }
-
-    /** Bàn cờ 2D cho máy không có WebGL (hoặc người chơi chọn bản nhẹ). Cùng giao diện với Board3D. */
-    function Board2D(host) {
-        var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-        host.appendChild(canvas);
-        var b = new Int8Array(64), mk = {}, anim = null, lifted = -1, size = 0, ox = 0, oy = 0, dpr = 1, frames = 0;
-        var paths = {};
-        function piecePath(t, flip) {
-            var k = t + (flip ? 'f' : '');
-            if (paths[k]) return paths[k];
-            var p = new Path2D();
-            pathOf(t, flip).forEach(function (pts) { pts.forEach(function (q, i) { if (i) p.lineTo(q[0], -q[1]); else p.moveTo(q[0], -q[1]); }); p.closePath(); });
-            if (t === 5) for (var i = -2; i <= 2; i++) { p.moveTo(i * 0.13 + 0.045, -0.9); p.arc(i * 0.13, -0.9, 0.045, 0, 7); }
-            return (paths[k] = p);
-        }
-        function fit() {
-            dpr = Math.min(2, window.devicePixelRatio || 1);
-            var w = host.clientWidth || 1, h = host.clientHeight || 1;
-            canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-            size = Math.floor(Math.min(w, h) - 8);
-            ox = (w - size) / 2; oy = (h - size) / 2;
-            draw();
-        }
-        function sqXY(sq) { var s = size / 8.7, m = (size - 8 * s) / 2; return [ox + m + (sq & 7) * s, oy + m + (7 - (sq >> 3)) * s, s]; }
-        function drawPiece(v, x, y, s, alpha) {
-            var t = Math.abs(v), dark = v < 0, k = s * 0.74;
-            ctx.save();
-            ctx.globalAlpha = alpha == null ? 1 : alpha;
-            ctx.translate(x + s / 2, y + s * 0.9);
-            ctx.fillStyle = 'rgba(0,0,0,.28)';
-            ctx.beginPath(); ctx.ellipse(0, 0, s * 0.3, s * 0.07, 0, 0, 7); ctx.fill();
-            ctx.scale(k, k);
-            var g = ctx.createLinearGradient(-0.35, 0, 0.35, 0);
-            if (dark) { g.addColorStop(0, '#24140e'); g.addColorStop(0.35, '#6a4230'); g.addColorStop(1, '#1c100b'); }
-            else { g.addColorStop(0, '#cdb88f'); g.addColorStop(0.35, '#fbf4e4'); g.addColorStop(1, '#bfa67c'); }
-            ctx.fillStyle = g;
-            ctx.strokeStyle = dark ? '#0e0805' : '#6d5535';
-            ctx.lineWidth = 1.4 / k; ctx.lineJoin = 'round';
-            var p = piecePath(t, dark);
-            ctx.fill(p); ctx.stroke(p);
-            ctx.restore();
-        }
-        function draw() {
-            frames++;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            var fr = ctx.createLinearGradient(ox, oy, ox + size, oy + size);
-            fr.addColorStop(0, '#4a2f20'); fr.addColorStop(1, '#2c1b12');
-            ctx.fillStyle = fr;
-            ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ox, oy, size, size, 10) : ctx.rect(ox, oy, size, size); ctx.fill();
-            for (var sq = 0; sq < 64; sq++) {
-                var c = sqXY(sq), dark = ((sq & 7) + (sq >> 3)) % 2 === 0;
-                ctx.fillStyle = dark ? '#6b432d' : '#dcbf93';
-                ctx.fillRect(c[0], c[1], c[2] + 0.5, c[2] + 0.5);
-            }
-            var mg = (size - 8 * size / 8.7) / 2;
-            ctx.fillStyle = '#e8cf9f'; ctx.font = '600 ' + Math.max(9, Math.round(mg * 0.72)) + 'px Georgia, serif';
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            for (var k2 = 0; k2 < 8; k2++) {
-                var a = sqXY(k2), r = sqXY(k2 * 8);
-                ctx.fillText('abcdefgh'[k2], a[0] + a[2] / 2, oy + size - mg / 2);
-                ctx.fillText(String(k2 + 1), ox + mg / 2, r[1] + r[2] / 2);
-            }
-            function tint(sq2, color) { var q = sqXY(sq2); ctx.fillStyle = color; ctx.fillRect(q[0], q[1], q[2], q[2]); }
-            if (mk.last) { tint(mk.last.from, 'rgba(242,180,90,.35)'); tint(mk.last.to, 'rgba(242,180,90,.35)'); }
-            if (mk.check >= 0) { var ch = sqXY(mk.check); ctx.fillStyle = 'rgba(210,85,63,.6)'; ctx.beginPath(); ctx.arc(ch[0] + ch[2] / 2, ch[1] + ch[2] / 2, ch[2] * 0.48, 0, 7); ctx.fill(); }
-            if (mk.sel >= 0) tint(mk.sel, 'rgba(246,211,139,.45)');
-            for (sq = 0; sq < 64; sq++) {
-                if (!b[sq] || (anim && (sq === anim.from || sq === anim.cap))) continue;
-                var p2 = sqXY(sq);
-                drawPiece(b[sq], p2[0], p2[1] - (sq === lifted ? p2[2] * 0.08 : 0), p2[2]);
-            }
-            (mk.legal || []).forEach(function (m) {
-                var q = sqXY(m.to);
-                ctx.beginPath();
-                if (m.cap) { ctx.strokeStyle = 'rgba(224,120,79,.95)'; ctx.lineWidth = q[2] * 0.08; ctx.arc(q[0] + q[2] / 2, q[1] + q[2] / 2, q[2] * 0.42, 0, 7); ctx.stroke(); }
-                else { ctx.fillStyle = 'rgba(79,154,104,.92)'; ctx.arc(q[0] + q[2] / 2, q[1] + q[2] / 2, q[2] * 0.15, 0, 7); ctx.fill(); }
-            });
-            if (mk.cursor >= 0) { var cu = sqXY(mk.cursor); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.strokeRect(cu[0] + 2, cu[1] + 2, cu[2] - 4, cu[2] - 4); }
-            if (anim) {
-                var A = sqXY(anim.from), B = sqXY(anim.to), e = anim.k < 0.5 ? 2 * anim.k * anim.k : 1 - Math.pow(-2 * anim.k + 2, 2) / 2;
-                if (anim.capV) { var cq = sqXY(anim.cap); drawPiece(anim.capV, cq[0], cq[1], cq[2], 1 - e); }
-                drawPiece(anim.v, A[0] + (B[0] - A[0]) * e, A[1] + (B[1] - A[1]) * e - Math.sin(Math.PI * e) * A[2] * 0.25, A[2]);
-            }
-        }
-        function move(m, before, done) {
-            var capSq = m.flag === 1 ? m.to - 8 * before : m.cap ? m.to : -1;
-            anim = { from: m.from, to: m.to, v: b[m.from], cap: capSq, capV: capSq >= 0 ? b[capSq] : 0, k: 0 };
-            var t0 = performance.now(), dur = reduce ? 1 : 240;
-            (function step() {
-                anim.k = Math.min(1, (performance.now() - t0) / dur);
-                draw();
-                if (anim.k < 1) return requestAnimationFrame(step);
-                anim = null;
-                b[m.to] = m.promo ? m.promo * before : b[m.from]; b[m.from] = 0;
-                if (m.flag === 1) b[capSq] = 0;
-                if (m.flag === 2) { var rf = m.to > m.from ? m.from + 3 : m.from - 4, rt = m.to > m.from ? m.from + 1 : m.from - 1; b[rt] = b[rf]; b[rf] = 0; }
-                draw();
-                done();
-            })();
-        }
-        function squareAt(x, y) {
-            var box = canvas.getBoundingClientRect(), px = x - box.left, py = y - box.top, s = size / 8.7, m = (size - 8 * s) / 2;
-            var f = Math.floor((px - ox - m) / s), r = 7 - Math.floor((py - oy - m) / s);
-            return f < 0 || f > 7 || r < 0 || r > 7 ? -1 : r * 8 + f;
-        }
-        if (window.ResizeObserver) new ResizeObserver(fit).observe(host); else addEventListener('resize', fit);
-        fit();
-        return {
-            kind: '2d', canvas: canvas,
-            set: function (board) { b = new Int8Array(board); draw(); },
-            move: move, marks: function (m) { mk = m; draw(); },
-            lift: function (sq, y) { lifted = y > 0 ? sq : -1; draw(); },
-            squareAt: squareAt,
-            screenOf: function (sq) { var q = sqXY(sq), box = canvas.getBoundingClientRect(); return [box.left + q[0] + q[2] / 2, box.top + q[1] + q[2] / 2]; },
-            setSafe: function () {}, orbit: function () {}, view: function () { return { az: 0, el: 0 }; }, resetView: function () {}, resize: fit,
-            frames: function () { return frames; }, spin: function () {},
-            dispose: function () { canvas.remove(); },
-        };
-    }
+    // Bàn 2D và hình quân nhỏ: chess-board-2d.js (dùng chung với Cờ vua 3D).
+    var Board2D = window.Board2D, svgPiece = function (v) { return Board2D.svg(v); };
 
     // ─── Căn phòng mờ phía sau (giả chiều sâu trường ảnh) ───────────────────
     function drawRoom() {
@@ -316,7 +177,7 @@
     function makeView() {
         if (view) { view.dispose(); view = null; }
         if (wantMode !== '2d') view = window.Board3D ? window.Board3D($('view'), { coarse: coarse, reduce: reduce }) : null;
-        if (!view) view = Board2D($('view'));
+        if (!view) view = Board2D($('view'), { reduce: reduce });
         $('mode').textContent = view.kind === '3d' ? T('Bàn 2D', '2D board') : T('Bàn 3D', '3D board');
         $('mode').hidden = !window.Board3D || (view.kind === '2d' && wantMode !== '2d');
         frameSafe();

@@ -5,6 +5,8 @@ import { findGame } from '@/src/lib/catalog/studio';
 import { syncBodySchema, syncEventSchema, type SyncEvent } from '@/src/lib/player/schema';
 import { dbErrorCode, playerError, progressSnapshot, resolveWriter, throttlePlayer } from '@/src/lib/player/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { privacySignal, viaFromReferer } from '@/src/lib/studio/via-rules';
+import { recordViaPlay } from '@/src/lib/studio/via';
 
 /**
  * POST /api/player/sync { playerId, events: [...] }  (≤ 100 events)
@@ -50,8 +52,26 @@ export async function POST(request: Request) {
     let accepted: string[] = [];
     if (valid.length) {
         try {
-            const rows = await prisma.$queryRaw<{ result: string }[]>`
+            // G5: sent from a studio link (/play/<game>?via=<code>): the same transaction adds this
+            // batch's new rows of that game to the studio's daily totals. Nothing about the player is kept.
+            const via = privacySignal(request.headers) ? null : viaFromReferer(request.headers.get('referer'), request.url);
+            const ingest = (db: Pick<typeof prisma, '$queryRaw'>) => db.$queryRaw<{ result: string }[]>`
                 SELECT app_private.ingest_events(${writer.playerId}::uuid, ${JSON.stringify(valid)}::jsonb)::text AS result`;
+            const rows = via
+                ? await prisma.$transaction(async (tx) => {
+                      const r = await ingest(tx);
+                      const ids = valid.filter((e) => e.kind === 'play' && via.slugs.includes(e.gameSlug)).map((e) => e.clientEventId);
+                      // A failed count never fails the sync: the savepoint keeps the ingest.
+                      await tx.$executeRaw`SAVEPOINT via`;
+                      try {
+                          await recordViaPlay(tx, writer.playerId, via, ids);
+                      } catch (error) {
+                          await tx.$executeRaw`ROLLBACK TO SAVEPOINT via`;
+                          console.error('[player/sync] via not counted', error);
+                      }
+                      return r;
+                  })
+                : await ingest(prisma);
             const result = JSON.parse(rows[0].result) as { accepted: string[]; rejected: typeof rejected };
             accepted = result.accepted;
             rejected.push(...result.rejected);
