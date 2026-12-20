@@ -192,7 +192,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                     sortBy: 'createdAt',
                     sortOrder: 'desc',
                 });
-                const res = await fetch(`/api/profile/getInitialData?${params.toString()}`);
+                const res = await fetch(`/api/profile/initial-data?${params.toString()}`);
                 if (!res.ok) {
                     throw new Error('Failed to load initial profile data');
                 }
@@ -238,7 +238,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
             // action → self-HTTP → the same route: two server hops per filter
             // click for identical JSON.
             const res = await fetch(
-                `/api/game/getAllGameStatusByUserId?userId=${encodeURIComponent(userId)}&status=${encodeURIComponent(selectedCategory)}&page=${currentPage}`
+                `/api/game/user-statuses?userId=${encodeURIComponent(userId)}&status=${encodeURIComponent(selectedCategory)}&page=${currentPage}`
             );
             if (!res.ok) throw new Error(`Failed to fetch games: ${res.status}`);
             const data = await res.json();

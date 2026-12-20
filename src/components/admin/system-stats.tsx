@@ -46,7 +46,7 @@ export const SystemStats: React.FC = () => {
    */
   const fetchStats = async () => {
     try {
-      const response = await fetch('/api/admin/getStats');
+      const response = await fetch('/api/admin/stats');
       if (response.ok) {
         const data = await response.json();
         setStats(data.stats);
