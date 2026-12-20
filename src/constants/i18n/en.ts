@@ -6306,6 +6306,24 @@ const en: Catalogue = {
         "Chip Courier",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Taxi Puzzle",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Chip's menu",
+    "nav.chip.pages":
+        "Chip's pages",
+    "nav.chip.phone":
+        "Phone",
+    "nav.chip.home":
+        "Home",
+    "nav.chip.garage":
+        "Garage",
+    "nav.chip.family":
+        "The Cún family",
+    "nav.chip.ask":
+        "Ask Chip",
+    "nav.chip.ship":
+        "Launch a star",
 };
 
 export default en;

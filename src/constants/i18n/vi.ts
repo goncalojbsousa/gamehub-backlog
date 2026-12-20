@@ -6308,6 +6308,24 @@ const vi = {
         "Chip Giao Hàng",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Taxi Xếp Xe",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Menu của Chip",
+    "nav.chip.pages":
+        "Các trang của Chip",
+    "nav.chip.phone":
+        "Điện thoại",
+    "nav.chip.home":
+        "Nhà",
+    "nav.chip.garage":
+        "Garage",
+    "nav.chip.family":
+        "Họ nhà Cún",
+    "nav.chip.ask":
+        "Hỏi Chip",
+    "nav.chip.ship":
+        "Phóng sao",
 };
 
 export type TranslationKey = keyof typeof vi;

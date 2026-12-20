@@ -6306,6 +6306,24 @@ const ru: Catalogue = {
         "Курьер Chip",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Такси: головоломка с машинами",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Меню Chip",
+    "nav.chip.pages":
+        "Страницы Chip",
+    "nav.chip.phone":
+        "Телефон",
+    "nav.chip.home":
+        "Дом",
+    "nav.chip.garage":
+        "Гараж",
+    "nav.chip.family":
+        "Семья Кун",
+    "nav.chip.ask":
+        "Спросить Chip",
+    "nav.chip.ship":
+        "Запустить звезду",
 };
 
 export default ru;

@@ -6306,6 +6306,24 @@ const pt: Catalogue = {
         "Chip Entregador",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Táxi: quebra-cabeça de carros",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Menu do Chip",
+    "nav.chip.pages":
+        "Páginas do Chip",
+    "nav.chip.phone":
+        "Telefone",
+    "nav.chip.home":
+        "Casa",
+    "nav.chip.garage":
+        "Garagem",
+    "nav.chip.family":
+        "A família Cún",
+    "nav.chip.ask":
+        "Pergunte ao Chip",
+    "nav.chip.ship":
+        "Lançar uma estrela",
 };
 
 export default pt;

@@ -6306,6 +6306,24 @@ const zh: Catalogue = {
         "Chip 快递员",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip 出租车挪车",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Chip 的菜单",
+    "nav.chip.pages":
+        "Chip 的页面",
+    "nav.chip.phone":
+        "手机",
+    "nav.chip.home":
+        "家",
+    "nav.chip.garage":
+        "车库",
+    "nav.chip.family":
+        "Cún 一家",
+    "nav.chip.ask":
+        "问问 Chip",
+    "nav.chip.ship":
+        "放飞星星",
 };
 
 export default zh;
