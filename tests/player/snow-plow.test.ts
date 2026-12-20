@@ -29,11 +29,12 @@ test('it waits, and it gives way: less motion, less data, weak devices, snowy mo
     assert.ok(loader.indexOf('prefers-reduced-motion') < loader.indexOf("=== 'force'"));
 });
 
-test('taps go through to the games; the show stops on skip, Esc, scroll, resize and tab switch', () => {
+test('taps go through to the games; the show stops on Esc, scroll, resize and tab switch', () => {
     const show = read('src/components/home/snow-plow/show.ts');
     assert.match(show, /\.g9k-snow \*\{pointer-events:none\}/);
     assert.match(show, /\.bubble\{[^}]*pointer-events:auto/);
-    assert.match(show, /\.skip\{[^}]*min-height:44px/);
+    // No "Bỏ qua" button any more (owner 20/12/2026): the bottom corners are the 9KShip's and the chat's.
+    assert.doesNotMatch(show, /\.skip\{|createElement\('button'\)|text\.skip/);
     for (const ev of ["'scroll'", "'resize'", "'keydown'", "'visibilitychange'"]) assert.ok(show.includes(`addEventListener(${ev}`), ev);
     assert.doesNotMatch(show, /from ['"]/, 'no imports: no library rides along');
     for (const f of ['chip-snow-plow.svg', 'snow-plow-empty.svg', 'chip-cheer.svg', 'ship-9kship.svg', 'chip-in-ship.svg']) assert.ok(existsSync(path.join(ROOT, 'public/brand/chip-fox', f)), f);
@@ -44,7 +45,8 @@ test('the tiles it can visit are marked, and its words exist in all 12 languages
     for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
         const mod = (await import(`../../src/constants/i18n/${code}`)) as { default: Record<string, unknown> };
         const c = (typeof mod.default.default === 'object' ? mod.default.default : mod.default) as Record<string, string>;
-        for (const k of ['snowShow.cta', 'snowShow.skip', 'snowShow.label']) assert.ok(c[k]?.trim(), `${code} ${k}`);
+        for (const k of ['snowShow.cta', 'snowShow.label']) assert.ok(c[k]?.trim(), `${code} ${k}`);
+        assert.equal(c['snowShow.skip'], undefined, `${code}: the skip button and its words are gone`);
         if (code === 'vi') assert.equal(c['snowShow.cta'], 'Chơi game này nha!');
     }
 });
@@ -142,8 +144,8 @@ test('it repeats: a 5-second rest between rounds, every reload plays it again (n
     assert.match(loader, /startSnowPlow\(/);
     assert.match(loader, /show\?\.dispose\(\)/);
     assert.match(show, /export const REST_MS = 5000;/);
-    // Skip and Esc end the loop for the page view; scroll, resize and the tab end only the round.
-    assert.match(show, /skip\.addEventListener\('click', onSkip\)/);
+    // Esc ends the loop for the page view; scroll, resize and the tab end only the round.
+    assert.doesNotMatch(read('src/components/home/snow-plow/loader.tsx'), /snowShow\.skip/);
     assert.match(show, /e\.key === 'Escape'\) dispose\(\)/);
     assert.match(show, /root\.getAnimations\(\{ subtree: true \}\)/, 'every animation of a round is cancelled');
 });
@@ -179,13 +181,35 @@ test('the end: the plow stops, Chip jumps out and climbs into the 9KShip, which 
     const show = read('src/components/home/snow-plow/show.ts');
     for (const scene of ['ship', 'jump', 'climb', 'boarded', 'fly']) assert.ok(show.includes(`root.dataset.scene = '${scene}'`), scene);
     assert.match(show, /plow\.src = EMPTY_PLOW_SRC/);
-    assert.match(show, /rotate\(-45deg\)/);
-    // Along the nose: up and to the left by the same distance.
-    assert.match(show, /translate\(\$\{shipX - d\}px,\$\{up - d\}px\) rotate\(-45deg\)/);
+    // Along the nose: sideways and up by the same distance, tilted ±45° the same way.
+    assert.match(show, /const tilt = `rotate\(\$\{k \* 45\}deg\)`/);
+    assert.match(show, /translate\(\$\{shipX \+ k \* f\}px,\$\{up - f\}px\) \$\{tilt\}/);
     // The old end is gone: no fade of the plow, no flight to the top right.
     assert.doesNotMatch(show, /rotate\(18deg\)/);
     // Still only transform and opacity (and the ice's clip-path), and the 9KShip button keeps priority.
     assert.doesNotMatch(show, /\b(left|top|width|height): \[?\{/);
     assert.match(show, /hasAttribute\('data-chip-ship'\)/);
     assert.match(show, /'g9k:chip-ship', onShip/);
+});
+
+test('the ship flies left or right, 50/50 each round, and can be fixed for tests; either way it leaves the screen along its nose', async () => {
+    const { flySign, flyDistance } = await import('../../src/components/home/snow-plow/show');
+    const show = read('src/components/home/snow-plow/show.ts');
+    assert.match(show, /options\.direction \?\? \(Math\.random\(\) < 0\.5 \? 'left' : 'right'\)/);
+    assert.match(read('src/components/home/snow-plow/loader.tsx'), /\{ direction \}/);
+    assert.equal(flySign('left'), -1, 'left: rotate(−45deg), x falls');
+    assert.equal(flySign('right'), 1, 'right: rotate(+45deg), x grows');
+    const view = { left: 0, top: 0, width: 390, height: 844 };
+    for (const direction of ['left', 'right'] as const) {
+        for (const box of [{ left: 300, top: 600, width: 60, height: 69 }, { left: 20, top: 120, width: 60, height: 69 }, { left: 1200, top: 700, width: 92, height: 105 }]) {
+            const v = box.left > 400 ? { ...view, width: 1440, height: 900 } : view;
+            const d = flyDistance(direction, box, v);
+            const k = flySign(direction);
+            // Moved d along x (that way) and d up: past the top, or past that side.
+            const moved = { left: box.left + k * d, top: box.top - d };
+            const outTop = moved.top + box.height < v.top;
+            const outSide = direction === 'left' ? moved.left + box.width < v.left : moved.left > v.left + v.width;
+            assert.ok(outTop || outSide, `${direction} from ${box.left},${box.top}: leaves the screen`);
+        }
+    }
 });

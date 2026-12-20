@@ -12,9 +12,9 @@
  *
  * Rules kept (docs/quy-tac 01 P2, P6; skills game9k-player-delight, game9k-fast-load):
  *  - the game comes first: every layer here lets taps through (pointer-events: none), so a frozen
- *    tile is still one tap from its game; only the suggestion bubbles and "Bỏ qua" take taps;
+ *    tile is still one tap from its game; only the suggestion bubbles take taps;
  *  - no pressure: no countdown, no "sắp mất"; a round lasts ~28–31 seconds and repeats after a
- *    5-second rest (owner 20/12/2026, also on every reload); "Bỏ qua" or Esc ends it for the page
+ *    5-second rest (owner 20/12/2026, also on every reload); Esc ends it for the page
  *    view, and a scroll, a resize or a tab switch ends the round at once, leaving nothing behind;
  *  - light: plain DOM and the Web Animations API on transform, opacity and clip-path only; the
  *    whole route is planned once, the plow is one animation, and one timer drives the snow spray
@@ -23,8 +23,15 @@
 
 export interface SnowShowText {
     cta: string;
-    skip: string;
     label: string;
+}
+
+/** Where the 9KShip flies off at the end: tilted 45° that way, nose up, along its nose. */
+export type FlyDirection = 'left' | 'right';
+
+export interface SnowShowOptions {
+    /** Fixed for tests and screenshots; otherwise drawn 50/50 for each round. Decoration only: no reward hangs on it. */
+    direction?: FlyDirection;
 }
 
 export interface Box {
@@ -228,6 +235,20 @@ const endSizes = (vw: number) => {
     return { chipW: chip, chipH: Math.round((chip * 206) / 196), shipW: ship, shipH: Math.round((ship * 256) / 224) };
 };
 
+/** −1 for left (rotate −45°, x falls), +1 for right (rotate +45°, x grows); y always falls (up). */
+export const flySign = (direction: FlyDirection): -1 | 1 => (direction === 'left' ? -1 : 1);
+
+/**
+ * How far (along each axis) the ship at `box` must fly up and to the chosen side, 45° along its
+ * nose, to be off the screen `view` (page coordinates): past the top or past that side, whichever
+ * comes first, plus a margin for the tilted picture.
+ */
+export function flyDistance(direction: FlyDirection, box: Box, view: Box): number {
+    const toSide = direction === 'left' ? box.left + box.width - view.left : view.left + view.width - box.left;
+    const toTop = box.top + box.height - view.top;
+    return Math.max(0, Math.min(toSide, toTop)) + box.height * 0.6;
+}
+
 /**
  * A hop along a curve: keyframes for an element whose bottom centre goes from `a` to `b`, rising
  * `lift` px above the higher end at the top of the arc (a parabola, sampled so a linear easing follows it).
@@ -250,7 +271,7 @@ const BUBBLE_MS = 1500;
 /** A tile counts when at least this share of it shows between the top bar and the screen's bottom. */
 const SHOWN = 0.6;
 
-// "Bỏ qua" sits bottom-left: bottom-right is Chip's chat button.
+// No "Bỏ qua" button (owner 20/12/2026): the bottom corners stay free for the 9KShip and Chip's chat; Esc ends the show.
 const css = `
 .g9k-snow{position:absolute;left:0;top:0;width:100%;overflow:hidden;z-index:40;pointer-events:none}
 .g9k-snow *{pointer-events:none}
@@ -266,7 +287,6 @@ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 7px 10px rgba(255,255,25
 .g9k-snow img{position:absolute;display:block;user-select:none}
 .g9k-snow .bubble{position:absolute;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:min(78vw,260px);padding:8px 14px;border-radius:999px;background:var(--color_accent,#2563eb);color:#fff;font:600 14px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .g9k-snow .bubble:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.g9k-snow .skip{position:fixed;left:calc(max(12px, env(safe-area-inset-left)) + 80px);bottom:calc(max(16px, env(safe-area-inset-bottom)) + 6px);pointer-events:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#111827;font:600 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:41}
 @keyframes g9k-glint{to{transform:translateX(100%)}}
 @keyframes g9k-twinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 `;
@@ -334,7 +354,7 @@ interface Round {
  * One round: freeze every tile on the screen, plow them all, fly off. Null when there is nothing to
  * plow. A round only draws; the events that end it (scroll, resize, tab, Esc) are the loop's, below.
  */
-function playRound(text: SnowShowText, onSkip: () => void): Round | null {
+function playRound(text: SnowShowText, direction: FlyDirection): Round | null {
     const vw = window.innerWidth;
     const top = barBottom();
     const found: { tile: HTMLElement; box: Box }[] = [];
@@ -388,12 +408,6 @@ function playRound(text: SnowShowText, onSkip: () => void): Round | null {
         done(played);
     };
 
-    const skip = document.createElement('button');
-    skip.type = 'button';
-    skip.className = 'skip';
-    skip.textContent = text.skip;
-    skip.addEventListener('click', onSkip);
-    root.appendChild(skip);
 
     const play = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions): Animation | null => {
         if (stopped) return null;
@@ -619,21 +633,25 @@ function playRound(text: SnowShowText, onSkip: () => void): Round | null {
         await wait(350);
         if (stopped) return;
 
-        // Lift-off, the tilt to −45° (nose up and to the left), then off along the nose.
+        // Lift-off, the tilt 45° to the chosen side (left: −45°, nose up and left; right: +45°, nose
+        // up and right), then off along the nose, out past the top or that side of the screen.
         root.dataset.scene = 'fly';
+        root.dataset.direction = direction;
+        const k = flySign(direction);
+        const tilt = `rotate(${k * 45}deg)`;
         const up = shipY - 26;
-        const d = Math.min(shipX - window.scrollX, up - window.scrollY) + shipH * 1.6;
-        const gone = `translate(${shipX - d}px,${up - d}px) rotate(-45deg)`;
+        const d = flyDistance(direction, { left: shipX, top: up, width: shipW, height: shipH }, { left: window.scrollX, top: window.scrollY, width: vw, height: window.innerHeight });
+        const along = (f: number) => `translate(${shipX + k * f}px,${up - f}px) ${tilt}`;
         await after(play(ship, [
             { transform: `translate(${shipX}px,${shipY}px) rotate(0deg)` },
             { transform: `translate(${shipX}px,${up}px) rotate(0deg)`, offset: 0.55, easing: 'ease-in-out' },
-            { transform: `translate(${shipX - 6}px,${up - 6}px) rotate(-45deg)` },
+            { transform: along(6) },
         ], { duration: 900, easing: 'ease-out' }));
         if (stopped) return;
         await after(play(ship, [
-            { opacity: 1, transform: `translate(${shipX - 6}px,${up - 6}px) rotate(-45deg)` },
-            { opacity: 1, transform: `translate(${shipX - d * 0.75}px,${up - d * 0.75}px) rotate(-45deg)`, offset: 0.8 },
-            { opacity: 0, transform: gone },
+            { opacity: 1, transform: along(6) },
+            { opacity: 1, transform: along(d * 0.75), offset: 0.8 },
+            { opacity: 0, transform: along(d) },
         ], { duration: Math.min(1700, Math.max(900, d * 1.4)), easing: 'ease-in' }));
         if (stopped) return;
         await wait(1500);
@@ -655,7 +673,7 @@ export interface SnowShow {
  * "Chip ủi tuyết trên Game9K" in a loop (owner 20/12/2026): when a round has plowed every tile,
  * Chip flies off, rests REST_MS, then the tiles on the screen freeze again and a new round starts,
  * slowing down evenly like the first.
- *  - "Bỏ qua" or Esc: no more rounds for this page view (a reload starts it again);
+ *  - Esc: no more rounds for this page view (a reload starts it again);
  *  - a scroll ends the round and clears it; a new one starts once the player has stayed at the
  *    top of the page for REST_MS;
  *  - tab hidden: stop; back on the tab, REST_MS, then again;
@@ -663,7 +681,7 @@ export interface SnowShow {
  *  - less motion asked for (also if switched on meanwhile): nothing.
  * Between rounds nothing of the show is left in the page: no element, no animation, no timer but one.
  */
-export function startSnowPlow(text: SnowShowText): SnowShow {
+export function startSnowPlow(text: SnowShowText, options: SnowShowOptions = {}): SnowShow {
     const style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
@@ -687,7 +705,8 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
         if (disposed || round || document.visibilityState !== 'visible' || calm.matches || window.scrollY > 40) return;
         // 9KShip ở góc is busy (aiming, a star in flight, its result open): never both at once.
         if (document.documentElement.hasAttribute('data-chip-ship')) return later(REST_MS);
-        const r = playRound(text, dispose);
+        // Left or right, 50/50 for every round (owner 20/12/2026), unless fixed (tests, shots).
+        const r = playRound(text, options.direction ?? (Math.random() < 0.5 ? 'left' : 'right'));
         if (!r) return;
         round = r;
         void r.done.then((played) => {

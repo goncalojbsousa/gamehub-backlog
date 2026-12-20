@@ -5968,8 +5968,6 @@ const it: Catalogue = {
         "Invio bloccato fino al {time}",
     "snowShow.cta":
         "Gioca a questo gioco!",
-    "snowShow.skip":
-        "Salta",
     "snowShow.label":
         "Chip spala la neve su Game9K",
     "search.finderLine":
