@@ -9,7 +9,7 @@
  * Phone: a bottom sheet. Laptop: a dialog in two columns, preview on the left.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';

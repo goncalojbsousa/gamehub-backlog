@@ -8,7 +8,7 @@ import type { PlayComboGame } from '@/src/data/playcombo';
 import { OWN_GAME_SKILLS, isOwnGame } from '@/src/data/own-games';
 import { minAge } from '@/src/data/age-ratings';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
-import { bySimilarity } from '@/src/app/play/[id]/similar';
+import { bySimilarity } from '@/src/app/[lang]/play/[id]/similar';
 import { TALK_KINDS, TALK_SKILLS, type TalkFacts, type TalkGame, type TalkKind, type TalkSkill } from './talk';
 
 /** Similar games shown under "Có game nào giống?". */

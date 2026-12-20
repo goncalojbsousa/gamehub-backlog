@@ -8,7 +8,7 @@ import { NAVBAR_ARCADE_LIMIT } from "@/src/lib/arcadeGroups";
 import type { PlayComboGame } from "@/src/data/playcombo";
 import { ViewMoreButton } from "./view-more-button";
 import { sanitizeInput } from "@/src/utils/sanitizeInput";
-import { useRouter } from 'next/navigation';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NavChipFly } from './nav-chip-fly';

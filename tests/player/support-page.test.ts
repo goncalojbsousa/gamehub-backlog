@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { COST_IDS, SUPPORT_COPY, WAY_IDS, type SupportCopy } from '@/src/app/support/copy';
+import { COST_IDS, SUPPORT_COPY, WAY_IDS, type SupportCopy } from '@/src/app/[lang]/support/copy';
 import { SITEMAP_PAGES } from '@/src/lib/seo/sitemap';
 import { SEO_PATHS, seoPageOf } from '@/src/lib/seo/pages';
 
@@ -13,7 +13,7 @@ const LAZY = ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'] as con
 const read = (p: string) => readFileSync(p, 'utf8');
 
 async function allCopies(): Promise<Array<[string, SupportCopy]>> {
-    const lazy = await Promise.all(LAZY.map(async (code) => [code, (await import(`@/src/app/support/copy-locales/${code}`)).default as SupportCopy] as [string, SupportCopy]));
+    const lazy = await Promise.all(LAZY.map(async (code) => [code, (await import(`@/src/app/[lang]/support/copy-locales/${code}`)).default as SupportCopy] as [string, SupportCopy]));
     return [['vi', SUPPORT_COPY.vi], ['en', SUPPORT_COPY.en], ...lazy];
 }
 
@@ -68,7 +68,7 @@ test('no amount or percentage is made up, and no dark-pattern or gambling wordin
 });
 
 test('the page takes no payment: no form, no card field, no payment link, no request to an API', () => {
-    const src = read('src/app/support/support-page.tsx') + read('src/app/support/page.tsx');
+    const src = read('src/app/[lang]/support/support-page.tsx') + read('src/app/[lang]/support/page.tsx');
     assert.doesNotMatch(src, /<form|<input|type="(number|tel)"|fetch\(|\/api\//);
     assert.doesNotMatch(src, /card-?number|cc-number|autocomplete="cc|stripe|paypal|momo|vnpay|zalopay|checkout/i);
 });
@@ -78,7 +78,7 @@ test('the page is in the footer, on /about, in the sitemap, and has its own titl
     assert.equal(SEO_PATHS.support, '/support');
     assert.equal(seoPageOf('/support'), 'support');
     assert.match(read('src/components/footer.tsx'), /href: '\/support', label: 'footer\.support'/);
-    assert.match(read('src/app/(legal)/about/about.tsx'), /href="\/support"/);
+    assert.match(read('src/app/[lang]/(legal)/about/about.tsx'), /href="\/support"/);
     assert.match(read('tests/mobile/helpers.mjs'), /'\/support'/);
     for (const code of ['vi', 'en', ...LAZY]) {
         const cat = read(`src/constants/i18n/${code}.ts`);

@@ -6068,6 +6068,44 @@ const ja: Catalogue = {
         "このゲームは別の配信元のサイトで動いていて、その配信元の計測ツールが入っています。Game9K のゲームを遊んでみよう：",
     "play.kidBlocked.more":
         "Game9K のゲームをもっと見る",
+    "seo.playGame.description":
+        "Game9K で {title} を無料でプレイ：スマホでもパソコンでもすぐ遊べる{genre}ゲーム。インストール不要。",
+    "seo.boxPuzzle.title":
+        "倉庫番のステージを作る",
+    "seo.boxPuzzle.description":
+        "ブラウザで自分だけの倉庫番ステージを作って解いてみて、リンクを送って友だちにより少ない手数で解けるか挑戦しよう。無料、インストール不要。",
+    "seo.memoryCards.title":
+        "わたしの神経衰弱カード",
+    "seo.memoryCards.description":
+        "好きな絵を選んで自分だけの神経衰弱を作り、リンクを送って友だちと遊ぼう。無料、インストール不要。",
+    "seo.orbitLab.title":
+        "軌道ラボ",
+    "seo.orbitLab.description":
+        "今日の本当の位置にある太陽・地球・月、いちばん近い恒星系アルファ・ケンタウリ、8の字の軌道。ドラッグして質量を変え、実行を押そう。",
+    "seo.studioRules.title":
+        "スタジオのゲーム向け G9K ルール",
+    "seo.studioRules.description":
+        "スタジオが Game9K に送るすべてのゲームが満たすべき番号付きルール G9K-1〜G9K-14 と、ソフトテストの基準。",
+    "seo.studioTerms.title":
+        "スタジオ向け規約",
+    "seo.studioTerms.description":
+        "Game9K にゲームを送るスタジオ向けの規約：権利、責任、Game9K の審査方法。",
+    "seo.testGame.title":
+        "送る前にゲームを試す",
+    "seo.testGame.description":
+        "HTML5 ゲームのリンクを貼り付けて、スマホの枠で表示し、Game9K に送る前に確認しよう。",
+    "seo.christmasSeason.title":
+        "クリスマスの夜（12/23〜1/10）",
+    "seo.christmasSeason.description":
+        "12月23日から1月10日までの3つのステージ：友だちや家族と遊んで惑星に明かりを灯し、行動で思いやりを示し、本物の空を見上げよう。どなたでも歓迎。無料：バッジと飾りだけで、やり遂げた人はみんなもらえます。",
+    "seo.event.christmas2026.title":
+        "クリスマスシーズン 2026",
+    "seo.event.christmas2026.description":
+        "2026年12月18日から31日までの14日間、毎日1本の厳選ゲーム。友だちと遊んで「クリスマスシーズン 2026」バッジをもらおう。",
+    "seo.event.lunarNewYear2027.title":
+        "旧正月 2027",
+    "seo.event.lunarNewYear2027.description":
+        "2027年1月30日から2月12日までの14日間の旧正月：毎日1本のゲーム。友だちと遊んで「旧正月 2027」バッジをもらおう。",
     "studio.err.withdrawLocked":
         "このゲームはすでに取り下げ済みか却下済みのため、取り下げできません。ページを再読み込みしてください。",
     "studio.err.claimLocked":

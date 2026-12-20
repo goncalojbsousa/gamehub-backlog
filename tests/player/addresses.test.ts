@@ -11,7 +11,7 @@ test('old Vietnamese addresses lead to a page that exists', async () => {
             ? existsSync(`public${to}`)
             : to.startsWith('/api/')
               ? existsSync(`src/app${to}/route.ts`)
-              : existsSync(`src/app${to}/page.tsx`) || (to.startsWith('/events/') && SEASONAL_EVENTS.some((e) => `/events/${e.slug}` === to));
+              : existsSync(`src/app/[lang]${to}/page.tsx`) || (to.startsWith('/events/') && SEASONAL_EVENTS.some((e) => `/events/${e.slug}` === to));
         assert.ok(there, to);
     }
     const sources = (await config.redirects!()).map((r: { source: string }) => r.source);

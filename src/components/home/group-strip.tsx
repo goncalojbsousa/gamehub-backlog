@@ -7,7 +7,7 @@
  * group-strip-loader.tsx, never for guests.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { planetImage } from '@/src/lib/planet/themes';

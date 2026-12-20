@@ -61,11 +61,11 @@ test('the universe never sends member names, emails or player ids to the browser
 });
 
 test('the map page carries no 3D engine and no join button', () => {
-    for (const f of ['src/components/universe/stage-road.tsx', 'src/app/universe/universe-view.tsx']) {
+    for (const f of ['src/components/universe/stage-road.tsx', 'src/app/[lang]/universe/universe-view.tsx']) {
         const src = code(f);
         assert.doesNotMatch(src, /from 'three'|pocket-world|planet-viewer-3d/);
     }
-    const visit = code('src/app/universe/[groupId]/visit-view.tsx');
+    const visit = code('src/app/[lang]/universe/[groupId]/visit-view.tsx');
     assert.doesNotMatch(visit, /\/api\/friends|join|invite/i);
 });
 

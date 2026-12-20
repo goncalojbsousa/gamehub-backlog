@@ -18,7 +18,7 @@ test('the random game is never the one being played, never above 12+, and covers
 });
 
 test('/random redirects on the server, never cached, and the footer links to it', () => {
-    const route = readFileSync('src/app/random/route.ts', 'utf8');
+    const route = readFileSync('src/app/[lang]/random/route.ts', 'utf8');
     assert.match(route, /export const dynamic = 'force-dynamic'/);
     assert.match(route, /no-store/);
     assert.match(route, /playableGames\(\)/);

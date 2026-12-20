@@ -10,6 +10,7 @@
  */
 import type { NextFetchEvent, NextRequest } from 'next/server';
 import { notAVisit, privacySignal, viaFromUrl } from './via-rules';
+import { splitLocalePath } from '@/src/lib/i18n/locale-path';
 
 export const VIA_OPEN_PATH = '/api/studio/via';
 export const VIA_SIG_HEADER = 'x-g9k-via-sig';
@@ -37,7 +38,8 @@ export function clientIp(headers: { get(name: string): string | null }): string 
 /** Called by the middleware for every page request; does nothing unless it is a studio link opened by a person. */
 export function countViaOpen(request: NextRequest, event: NextFetchEvent): void {
     if (request.method !== 'GET') return;
-    const target = viaFromUrl(request.nextUrl.pathname, request.nextUrl.searchParams);
+    // /en/play/<game> counts like /play/<game> (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md).
+    const target = viaFromUrl(splitLocalePath(request.nextUrl.pathname).path, request.nextUrl.searchParams);
     if (!target) return;
     if (privacySignal(request.headers) || notAVisit(request.headers)) return;
     const secret = viaSecret();

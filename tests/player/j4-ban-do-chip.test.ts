@@ -109,7 +109,7 @@ test('the public stages route sends totals only and the map never shows a family
     assert.doesNotMatch(route, /getUserId|name|nickname/);
     const server = code('src/lib/universe/server.ts');
     assert.match(server, /g\."kind" = 'FRIENDS' AND g\."onMap"/);
-    for (const f of ['src/app/universe/universe-view.tsx', 'src/app/universe/[groupId]/visit-view.tsx', 'src/components/universe/stage-road.tsx']) {
+    for (const f of ['src/app/[lang]/universe/universe-view.tsx', 'src/app/[lang]/universe/[groupId]/visit-view.tsx', 'src/components/universe/stage-road.tsx']) {
         assert.doesNotMatch(code(f), /Coords|\.x\b|posX|planetTheme\(/, f);
     }
 });

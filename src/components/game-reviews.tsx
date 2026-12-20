@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { usePathname } from "@/src/lib/i18n/locale-router";
+import Link from "@/src/components/locale-link";
 import { ReviewCard } from "@/src/components/review-card";
 import { ReviewForm } from "@/src/components/review-form";
 import { useSession } from "next-auth/react";

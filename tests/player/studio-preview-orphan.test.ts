@@ -30,11 +30,11 @@ test('G3: the preview frame is the shelf frame (sandbox, features, referrer) at 
     const own = previewFrame('https://game9k.com/g/x/', PAGE);
     assert.ok(own.opaque);
     assert.doesNotMatch(own.sandbox, /allow-same-origin/);
-    const play = read('src/app/play/[id]/play-game-frame.tsx');
+    const play = read('src/app/[lang]/play/[id]/play-game-frame.tsx');
     assert.ok(play.includes(`allow="${PLAY_FRAME_ALLOW}"`), 'play page frame features changed: update PLAY_FRAME_ALLOW');
     assert.match(play, /frameSandbox\(game\.url/);
     // The tester page uses the same frame now (it used to keep allow-same-origin for every link).
-    const inspector = read('src/app/playground/test-game/inspector-view.tsx');
+    const inspector = read('src/app/[lang]/playground/test-game/inspector-view.tsx');
     assert.match(inspector, /previewFrame\(game\.url/);
     assert.doesNotMatch(inspector, /sandbox="allow-scripts allow-same-origin/);
     assert.match(inspector, /laptop: \[1440, 900\]/);
@@ -51,7 +51,7 @@ test('G3: only SDK messages from the game’s own origin count; nothing is recor
     const ui = read('src/components/studio/game-preview.tsx');
     // No play session, no outbox, no API call from the preview.
     assert.doesNotMatch(ui, /usePlaySession|record\(|fetch\(|\/api\//);
-    const submit = read('src/app/studio/submit/submit-view.tsx');
+    const submit = read('src/app/[lang]/studio/submit/submit-view.tsx');
     assert.match(submit, /dynamic\(\(\) => import\('@\/src\/components\/studio\/game-preview'\)/);
 });
 
@@ -134,14 +134,14 @@ test('G6: games leave the shelf with their studio, the database suspends an owne
     assert.match(sql, /SET search_path = ''/);
     assert.match(sql, /REVOKE ALL ON FUNCTION app_private\.studio_suspend_without_owner\(\) FROM PUBLIC/);
     assert.doesNotMatch(sql, /DELETE FROM|DROP TABLE|TRUNCATE|GRANT /i);
-    const ui = read('src/app/studio/studio-members.tsx');
+    const ui = read('src/app/[lang]/studio/studio-members.tsx');
     assert.match(ui, /owners <= 1[\s\S]*soloOwnerNote : c\.lastOwnerNote/);
     assert.doesNotMatch(read('src/app/api/studio/[id]/route.ts'), /export async function DELETE/);
 });
 
 test('N18: the birth-year step keeps the invite code and only follows a path on this site', () => {
-    assert.match(read('src/app/studio/studio-shared.tsx'), /`\/me\/time\?next=\$\{encodeURIComponent\(next\)\}`/);
-    const time = read('src/app/me/time/my-time-view.tsx');
+    assert.match(read('src/app/[lang]/studio/studio-shared.tsx'), /`\/me\/time\?next=\$\{encodeURIComponent\(next\)\}`/);
+    const time = read('src/app/[lang]/me/time/my-time-view.tsx');
     assert.match(time, /safeReturnPath\(new URLSearchParams\(window\.location\.search\)\.get\('next'\), ''\)/);
     assert.equal(safeReturnPath('/studio?join=ABCD-1234', ''), '/studio?join=ABCD-1234');
     for (const bad of ['//evil.example', 'https://evil.example', '/\\evil.example', 'javascript:alert(1)']) assert.equal(safeReturnPath(bad, ''), '');
@@ -159,7 +159,7 @@ test('the G9K rules and the link check speak all 12 languages', () => {
         for (const code of codes) assert.match(src, new RegExp(`'${code}': \\{ title: '[^']+', text: '[^']+' \\}`), `${f} ${code}`);
         assert.doesNotMatch(src, VI, f);
     }
-    for (const p of ['src/app/studio/rules/rules-view.tsx', 'src/components/studio/rule-chips.tsx', 'src/components/admin/studio-panel.tsx', 'src/components/studio/game-scan.tsx'])
+    for (const p of ['src/app/[lang]/studio/rules/rules-view.tsx', 'src/components/studio/rule-chips.tsx', 'src/components/admin/studio-panel.tsx', 'src/components/studio/game-scan.tsx'])
         assert.doesNotMatch(read(p), /locale === 'vi' \? |locale\.startsWith\('vi'\) \? vi : en/, p);
     assert.match(read('tools/i18n/check-page-copy.mjs'), /'\.\.\/components\/studio'/);
     assert.match(read('docs/quy-tac/05-studio-va-tuyen-chon-game.md'), /G9K-1…14/);

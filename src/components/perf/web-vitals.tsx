@@ -10,6 +10,7 @@
 import { useReportWebVitals } from 'next/web-vitals';
 import { useCallback, useRef } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import { splitLocalePath } from '@/src/lib/i18n/locale-path';
 
 const SAMPLE = 0.1;
 const KEEP = new Set(['LCP', 'INP', 'CLS', 'FCP', 'TTFB']);
@@ -24,7 +25,8 @@ export function WebVitals() {
         const player = playerRef.current;
         if (sampled.current === null) sampled.current = Math.random() < SAMPLE;
         if (!sampled.current || !KEEP.has(metric.name) || !player?.record) return;
-        const route = '/' + (window.location.pathname.split('/')[1] ?? '');
+        // The first part of the path without its language: /en/play/x and /play/x are both /play.
+        const route = '/' + (splitLocalePath(window.location.pathname).path.split('/')[1] ?? '');
         void player.record({
             kind: 'track',
             name: 'web_vital',

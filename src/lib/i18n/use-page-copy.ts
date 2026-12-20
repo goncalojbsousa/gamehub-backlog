@@ -1,32 +1,40 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { use } from 'react';
 import type { LocaleCode } from '@/src/constants/locales';
 
 /** The ten languages a page's own wording downloads on demand: Vietnamese and English are already in the page. */
 export type LazyLocale = Exclude<LocaleCode, 'vi' | 'en'>;
 export type CopyLoaders<T> = Record<LazyLocale, () => Promise<{ default: T }>>;
 
+/** One download per page wording and language, kept so React can read it again without waiting. */
+const downloads = new WeakMap<object, Map<LocaleCode, Promise<unknown>>>();
+
+function download<T>(loaders: CopyLoaders<T>, locale: LazyLocale): Promise<T> {
+    let byLocale = downloads.get(loaders);
+    if (!byLocale) downloads.set(loaders, (byLocale = new Map()));
+    let promise = byLocale.get(locale) as Promise<T> | undefined;
+    if (!promise) {
+        promise = loaders[locale]().then((m) => m.default);
+        byLocale.set(locale, promise);
+        // A failed download may be tried again on the next page.
+        promise.catch(() => byLocale?.delete(locale));
+    }
+    return promise;
+}
+
 /**
- * Wording of one page (studio, playground, launchpad, family) in the visitor's
- * language. Same idea as the main catalogue in `src/constants/i18n/load.ts`:
- * Vietnamese and English ship with the page, the other ten load when chosen,
- * so a page's bundle does not grow with each language. English shows while
- * that download is on its way.
+ * Wording of one page (studio, playground, launchpad, family) in the page's
+ * language. Vietnamese and English ship with the page; the other ten are
+ * separate files, so a page's bundle does not grow with each language.
+ *
+ * Since the language is in the address (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md)
+ * the server renders the page in it: React waits for the language file (`use`)
+ * while it renders on the server and again while the page hydrates in the
+ * browser, so both show the same words and the HTML is already translated.
  */
 export function usePageCopy<T>(locale: LocaleCode, vi: T, en: T, loaders: CopyLoaders<T>): T {
-    const [loaded, setLoaded] = useState<{ locale: LocaleCode; copy: T } | null>(null);
-    useEffect(() => {
-        if (locale === 'vi' || locale === 'en' || loaded?.locale === locale) return;
-        let live = true;
-        loaders[locale]()
-            .then((m) => live && setLoaded({ locale, copy: m.default }))
-            .catch(() => {});
-        return () => {
-            live = false;
-        };
-    }, [locale, loaders, loaded?.locale]);
     if (locale === 'vi') return vi;
-    if (locale !== 'en' && loaded?.locale === locale) return loaded.copy;
-    return en;
+    if (locale === 'en') return en;
+    return use(download(loaders, locale));
 }

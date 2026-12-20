@@ -20,7 +20,7 @@ import { Pill } from '@/src/components/studio-ui';
 import { ConfirmDialog } from '@/src/components/confirm-dialog';
 import { BUILD_TONE } from '@/src/components/studio-builds/tone';
 import { fill, useBuildsCopy } from '@/src/components/studio-builds/copy';
-import { useStudioCopy } from '@/src/app/studio/copy';
+import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 
 const BuildFrame = dynamic(() => import('@/src/components/studio-builds/build-frame').then((m) => m.BuildFrame), { ssr: false });
 

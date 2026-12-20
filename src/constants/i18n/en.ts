@@ -6068,6 +6068,44 @@ const en: Catalogue = {
         "This game runs on another publisher's site, with their own tracking tools. Try a Game9K game instead:",
     "play.kidBlocked.more":
         "More Game9K games",
+    "seo.playGame.description":
+        "Play {title} for free on Game9K: a {genre} game you can play right away on phone and computer, nothing to install.",
+    "seo.boxPuzzle.title":
+        "Draw a box-pushing level",
+    "seo.boxPuzzle.description":
+        "Draw your own box-pushing level in the browser, solve it, then send the link and dare your friends to do it in fewer moves. Free, nothing to install.",
+    "seo.memoryCards.title":
+        "My memory cards",
+    "seo.memoryCards.description":
+        "Pick the pictures you like, make your own memory card game and send the link to play with friends. Free, nothing to install.",
+    "seo.orbitLab.title":
+        "Orbit lab",
+    "seo.orbitLab.description":
+        "The Sun, Earth and Moon where they really are today; Alpha Centauri, the nearest star system; a figure-eight orbit. Drag, change the masses, press run.",
+    "seo.studioRules.title":
+        "G9K rules for studio games",
+    "seo.studioRules.description":
+        "The numbered rules G9K-1 … G9K-14 every game a studio sends to Game9K must meet, and the thresholds of the soft launch.",
+    "seo.studioTerms.title":
+        "Terms for studios",
+    "seo.studioTerms.description":
+        "Terms for studios that send games to Game9K: rights, responsibilities and how Game9K reviews games.",
+    "seo.testGame.title":
+        "Test a game before sending it",
+    "seo.testGame.description":
+        "Paste the link of an HTML5 game to see it in a phone frame and check it before sending it to Game9K.",
+    "seo.christmasSeason.title":
+        "Christmas Night (23 Dec – 10 Jan)",
+    "seo.christmasSeason.description":
+        "Three stages from 23 December to 10 January: play with friends and family to light up your planet, show love through what you do, and look up at the real sky. Everyone is welcome. Free: only badges and decorations, and everyone who finishes earns them.",
+    "seo.event.christmas2026.title":
+        "Christmas Season 2026",
+    "seo.event.christmas2026.description":
+        "14 days, one hand-picked game a day, from 18 to 31 December 2026. Play with your friends and earn the Christmas Season 2026 badge.",
+    "seo.event.lunarNewYear2027.title":
+        "Lunar New Year 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 days of Lunar New Year fun, from 30 January to 12 February 2027: one game a day. Play with your friends and earn the Lunar New Year 2027 badge.",
     "studio.err.withdrawLocked":
         "This game was already withdrawn or rejected, so it can't be withdrawn. Please reload the page.",
     "studio.err.claimLocked":

@@ -44,7 +44,7 @@ test('a file brings the groups of the keys it names, whole or started', () => {
 
 test('the pages that carry the most strings are found by the scan', () => {
     const groupsOf = (file: string) => split.groupsUsedBy(readFileSync(path.join(ROOT, file), 'utf8')) as string[];
-    assert.ok(groupsOf('src/app/home.tsx').includes('home'));
+    assert.ok(groupsOf('src/app/[lang]/home.tsx').includes('home'));
     assert.ok(groupsOf('src/data/playcombo.ts').includes('play.category'), 'categoryLabel spells play.category.${id} out');
     assert.ok(groupsOf('src/components/play/play-extras.ts').includes('s12.about'));
 });

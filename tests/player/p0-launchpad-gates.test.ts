@@ -260,10 +260,10 @@ test('QA verdicts carry rules; the studio writes and resubmits with a note', asy
 });
 
 test('rules page is public and linked from the studio guide and the submit form', () => {
-    const page = readFileSync('src/app/studio/rules/rules-view.tsx', 'utf8');
+    const page = readFileSync('src/app/[lang]/studio/rules/rules-view.tsx', 'utf8');
     assert.ok(!/requireStudioUser|useSession/.test(page), 'no sign-in needed to read the rules');
-    assert.ok(readFileSync('src/app/studio/studio-guide.tsx', 'utf8').includes('/studio/rules'));
-    assert.ok(readFileSync('src/app/studio/submit/submit-view.tsx', 'utf8').includes('/studio/rules'));
+    assert.ok(readFileSync('src/app/[lang]/studio/studio-guide.tsx', 'utf8').includes('/studio/rules'));
+    assert.ok(readFileSync('src/app/[lang]/studio/submit/submit-view.tsx', 'utf8').includes('/studio/rules'));
     // A verdict is written to the thread in the same transaction as the status.
     const admin = readFileSync('src/app/api/admin/studio/submissions/[id]/route.ts', 'utf8');
     assert.match(admin, /submissionMessage\.create\([^)]*kind: 'VERDICT'/);

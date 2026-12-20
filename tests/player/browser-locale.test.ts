@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserLocale } from '../../src/constants/locales';
+import { browserLocale } from '../../src/lib/i18n/browser-locale';
 
 test('browserLocale follows the first supported browser language', () => {
     assert.equal(browserLocale(['en-US', 'en']), 'en');

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from '@/src/components/locale-link';
 
 const Terms = () => {
     return (
@@ -15,7 +16,7 @@ const Terms = () => {
                 </p>
 
                 <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Our <a className="text-color_accent hover:underline font-medium" href="/privacy">privacy policy</a>, which outlines the data we collect from you</li>
+                    <li>Our <Link className="text-color_accent hover:underline font-medium" href="/privacy">privacy policy</Link>, which outlines the data we collect from you</li>
                 </ul>
 
                 <p className="leading-relaxed">

@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { briefForStudio, changesNote, decisionRows } from '../../src/lib/studio/expert';
-import { groupReports, mapOffSchema, MAP_OFF_BY } from '../../src/app/admin/planets/data';
-import { badgeItems, STORY_BADGE_KEYS } from '../../src/app/gamification/group-badges/data';
-import { catalogueLine, MIN_VERIFIED_TO_SAY, verifiedSentence } from '../../src/app/(legal)/parents/verified-line';
+import { groupReports, mapOffSchema, MAP_OFF_BY } from '../../src/app/[lang]/admin/planets/data';
+import { badgeItems, STORY_BADGE_KEYS } from '../../src/app/[lang]/gamification/group-badges/data';
+import { catalogueLine, MIN_VERIFIED_TO_SAY, verifiedSentence } from '../../src/app/[lang]/(legal)/parents/verified-line';
 import vi from '../../src/constants/i18n/vi';
 
 const code = (file: string) => readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
@@ -77,7 +77,7 @@ test('studio expert reads: members only, read only, no names of experts', () => 
     // Only studiosOf (membership-filtered) feeds it, behind requireStudioUser.
     assert.match(code('src/lib/studio/server.ts'), /studioExpert\(studio\.id/);
     assert.match(code('src/app/api/studio/route.ts'), /requireStudioUser\(\)[\s\S]*studiosOf\(user\.id\)/);
-    const ui = code('src/app/studio/studio-expert.tsx');
+    const ui = code('src/app/[lang]/studio/studio-expert.tsx');
     assert.doesNotMatch(ui, /<input|<textarea|<select|onSubmit|method:/);
 });
 
@@ -129,14 +129,14 @@ test('map off: admin only, uuid, logged once as Game9K', () => {
     assert.ok(!mapOffSchema.safeParse({ groupId: '6f1c1b1e-0000-4000-8000-000000000001', action: 'map_on' }).success);
     assert.ok(!mapOffSchema.safeParse({ groupId: '6f1c1b1e-0000-4000-8000-000000000001', action: 'map_off', onMap: true }).success);
     assert.equal(MAP_OFF_BY, 'Game9K');
-    const data = code('src/app/admin/planets/data.ts');
+    const data = code('src/app/[lang]/admin/planets/data.ts');
     assert.match(data, /FOR UPDATE/);
     assert.match(data, /if \(!rows\[0\]\.onMap\) return \{ ok: true, changed: false \}/);
     assert.match(data, /action: 'MAP_OFF'/);
     assert.match(data, /playerId: null/);
     const route = code('src/app/api/admin/planets/route.ts');
     assert.equal((route.match(/await requireAdmin\(\)/g) ?? []).length, 2);
-    const page = code('src/app/admin/planets/page.tsx');
+    const page = code('src/app/[lang]/admin/planets/page.tsx');
     assert.match(page, /role !== 'ADMIN'\) redirect/);
     // Exactly one S7 link in the admin tab bar, next to S4's.
     const dash = readFileSync('src/components/admin/admin-dashboard.tsx', 'utf8');
@@ -170,16 +170,16 @@ test('badges: story badges with a name, planets level 2+, names only on the own 
 });
 
 test('public profile: badges only when the profile is public, read with the public mode', () => {
-    const page = code('src/app/user/[username]/page.tsx');
+    const page = code('src/app/[lang]/user/[username]/page.tsx');
     assert.match(page, /userData\.isProfilePublic \? loadGroupBadges\(userData\.id, "public"\)/);
     assert.match(page, /groupBadges=\{userData\.isProfilePublic \? groupBadges : null\}/);
     assert.doesNotMatch(page, /loadGroupBadges\([^)]*'own'|loadGroupBadges\([^)]*"own"/);
-    assert.match(code('src/app/user/[username]/profile.tsx'), /isProfilePublic && groupBadges\?\.length/);
-    const route = code('src/app/gamification/group-badges/route.ts');
+    assert.match(code('src/app/[lang]/user/[username]/profile.tsx'), /isProfilePublic && groupBadges\?\.length/);
+    const route = code('src/app/[lang]/gamification/group-badges/route.ts');
     assert.match(route, /status: 401/);
     assert.match(route, /private, no-store/);
     // /gamification stays prebuilt: the page itself reads no session.
-    assert.doesNotMatch(code('src/app/gamification/page.tsx'), /auth\(|cookies\(|headers\(/);
+    assert.doesNotMatch(code('src/app/[lang]/gamification/page.tsx'), /auth\(|cookies\(|headers\(/);
 });
 
 // ── 4 · /parents ───────────────────────────────────────────────────────────
@@ -193,11 +193,11 @@ test('/parents keeps the plain sentence under 10 verified games', () => {
     assert.match(verifiedSentence('en', 1234), /^1,234 games /);
     assert.equal(catalogueLine('Không có cờ bạc.', 'vi', 50), 'Không có cờ bạc.');
     // The page counts from S4's cached list and stays static.
-    const page = code('src/app/(legal)/parents/page.tsx');
+    const page = code('src/app/[lang]/(legal)/parents/page.tsx');
     assert.match(page, /expertVerifiedSlugs\(\)/);
     assert.match(page, /export const revalidate = 600/);
     // The view's sentences still end with the plain sentence the swap looks for.
-    const view = readFileSync('src/app/(legal)/parents/parents-view.tsx', 'utf8');
+    const view = readFileSync('src/app/[lang]/(legal)/parents/parents-view.tsx', 'utf8');
     assert.ok(view.includes('Chúng tôi chưa chơi hết từng game.\''));
     assert.ok(view.includes('We have not played every game to the end.\''));
 });

@@ -186,13 +186,13 @@ test('the campaign can read the badge: hasOrbitKeeperBadge(playerId: string): Pr
 });
 
 test('no fiction, no event page, no Fermi question: what the brief of 17/12 took out stays out', () => {
-    for (const f of ['src/app/events/tuan-le-ba-vat-the/page.tsx', 'src/app/events/three-body-week/page.tsx', 'src/components/orbit-lab/fermi-card.tsx', 'src/app/api/orbit-lab/fermi/route.ts', 'src/lib/astro/fermi.ts', 'src/components/three-body', 'src/app/api/three-body']) {
+    for (const f of ['src/app/[lang]/events/tuan-le-ba-vat-the/page.tsx', 'src/app/[lang]/events/three-body-week/page.tsx', 'src/components/orbit-lab/fermi-card.tsx', 'src/app/api/orbit-lab/fermi/route.ts', 'src/lib/astro/fermi.ts', 'src/components/three-body', 'src/app/api/three-body']) {
         assert.throws(() => statSync(f), /ENOENT/, `${f} should be gone`);
     }
     const sql = read('prisma/migrations/20270107100000_orbit_lab/migration.sql');
     assert.doesNotMatch(sql, /Fermi|cold-block|COMET/i);
     assert.doesNotMatch(read('src/lib/astro/orbit-sim.ts'), /cold|Khối|fiction|hư cấu/i);
-    assert.doesNotMatch(read('src/app/events/page.tsx'), /three-body|orbit/i);
+    assert.doesNotMatch(read('src/app/[lang]/events/page.tsx'), /three-body|orbit/i);
 });
 
 test('share card words never name a real person', () => {
@@ -308,9 +308,9 @@ const FEATURE_FILES = [
     'src/lib/astro/light-time.ts',
     'src/lib/astro/orbit-copy.ts',
     'src/lib/astro/orbit-lab-window.ts',
-    'src/app/journey/system/lab/page.tsx',
-    'src/app/friends/[id]/journey/system/lab/page.tsx',
-    'src/app/s/[code]/orbit-image.tsx',
+    'src/app/[lang]/journey/system/lab/page.tsx',
+    'src/app/[lang]/friends/[id]/journey/system/lab/page.tsx',
+    'src/app/[lang]/s/[code]/orbit-image.tsx',
     'src/app/api/orbit-lab/run/route.ts',
     'src/app/api/orbit-lab/light/route.ts',
     'src/app/api/orbit-lab/week/route.ts',
@@ -343,7 +343,7 @@ test('the lab never names a story, its author, its characters or where it is sho
     assert.equal(vi['tb.lab.title'], 'Phòng thí nghiệm quỹ đạo');
     const mentions = weekKeys(vi).filter((k) => /ba vật thể/i.test(vi[k]));
     assert.deepEqual(mentions, ['tb.lab.lead']);
-    for (const f of ['src/app/journey/system/lab/page.tsx', 'src/app/friends/[id]/journey/system/lab/page.tsx']) assert.doesNotMatch(read(f), /ba vật thể/i);
+    for (const f of ['src/app/[lang]/journey/system/lab/page.tsx', 'src/app/[lang]/friends/[id]/journey/system/lab/page.tsx']) assert.doesNotMatch(read(f), /ba vật thể/i);
     assert.doesNotMatch(read('src/lib/astro/orbit-copy.ts'), /ba vật thể/i);
 });
 

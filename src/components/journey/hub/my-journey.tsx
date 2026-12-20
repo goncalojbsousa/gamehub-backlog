@@ -6,7 +6,7 @@
  * on. Laptop: hub and passport side by side; phone: one column, hub first.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useUser } from '@/src/context/userContext';

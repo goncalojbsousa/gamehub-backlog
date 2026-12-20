@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import type { ConsentChoice } from '@/src/lib/clarity/policy';
 import { useClarityCopy } from './copy';
 
