@@ -8,7 +8,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
 import { GameRail } from '@/src/components/home/game-rail';
-import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
+import { ChipShipCorner } from '@/src/components/play/chip-ship/chip-ship';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -111,6 +111,9 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     return (
         <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
+            {/* 9KShip ở góc (chủ dự án 20/12/2026): Chip phóng sao tới các ô game đang thấy;
+                thay thẻ "Chip bay tìm Game9K" cũ, để các ô game lên màn hình đầu. */}
+            <ChipShipCorner />
 
             <div className="container mx-auto px-4 pb-8 pt-2 lg:px-8 sm:pt-4">
                 {/* Owner 20/12/2026: the page opens straight on the games. The
@@ -126,12 +129,6 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     have actually opened a game. */}
                 <RecentlyPlayed />
 
-                {/* Chip bay tìm Game9K (20/12/2026): just before "Chơi ngẫu nhiên",
-                    above the rail so the rail keeps scrolling as one row. Same
-                    games as the button (same category), chosen by aim. Folded
-                    by default on phones and a low strip on laptops: the games
-                    come first. */}
-                <ChipLaunch category={active === 'all' ? null : active} className="mb-3" />
 
                 {/* Category chips: the one chooser, on every screen. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">

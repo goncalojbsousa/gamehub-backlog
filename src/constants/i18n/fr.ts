@@ -2040,7 +2040,7 @@ const fr: Catalogue = {
     "nav.friends":
         "Amis",
     "nav.family":
-        "Famille",
+        "Famille et enfants",
     "family.title":
         "Famille",
     "family.subtitle":
@@ -6130,6 +6130,30 @@ const fr: Catalogue = {
         "Jeu envoyé. Un relecteur répondra sous {max} jours ouvrés ; suivez son statut et le fil Retours ci-dessous.",
     "studio.err.rights":
         "Il manque encore la partie droits : cochez « aucun droit en conflit » et acceptez les conditions ; un jeu open source doit avoir une licence acceptée.",
+    "chipShip.label":
+        "Le 9KShip de Chip : tire-le vers l’arrière puis lâche pour lancer une étoile vers un jeu, ou utilise les flèches et Entrée",
+    "chipShip.fold":
+        "Ranger le 9KShip",
+    "chipShip.unfold":
+        "Afficher le 9KShip de Chip",
+    "chipShip.game.hint":
+        "Tire le vaisseau vers l’arrière puis lâche : l’étoile suit la ligne pointillée jusqu’au jeu qui brille. Clavier : flèches pour choisir, Entrée pour lancer l’étoile.",
+    "chipShip.game.empty":
+        "Aucun jeu à l’écran pour l’instant. Fais défiler jusqu’aux jeux et réessaie.",
+    "chipShip.game.aim":
+        "Vise : {title}",
+    "chipShip.game.hit":
+        "L’étoile est arrivée sur {title} !",
+    "chipShip.game.miss":
+        "L’étoile est retombée doucement. Vise encore !",
+    "chipShip.game.play":
+        "Jouer à ce jeu",
+    "chipShip.game.again":
+        "Relancer",
+    "chipShip.game.close":
+        "Fermer",
+    "chipShip.game.list":
+        "Jeux à l’écran",
     "age.backToPage":
         "Revenir à la page précédente",
     "studio.notice.title":

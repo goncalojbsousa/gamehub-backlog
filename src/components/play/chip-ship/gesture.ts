@@ -1,0 +1,39 @@
+/**
+ * What the corner button (chip-ship.tsx, in the page's first load) hands to
+ * the game (ship-play.tsx, loaded on the first touch). The button records the
+ * finger from the very first touch, so a pull that starts before the game has
+ * loaded is not lost. Types and constants only: nothing here adds weight.
+ */
+
+export interface ShipGesture {
+    /** The pointer being followed, or null. */
+    id: number | null;
+    /** Where the finger went down and where it is now (client px). */
+    sx: number;
+    sy: number;
+    x: number;
+    y: number;
+    /** The finger was lifted (or the pull was cancelled by the browser). */
+    up: boolean;
+    cancelled: boolean;
+    /** Keys pressed on the ship, waiting for the game. */
+    keys: string[];
+    /** Set by the game once it has loaded: called after every change above. */
+    listener: (() => void) | null;
+}
+
+export const newGesture = (): ShipGesture => ({ id: null, sx: 0, sy: 0, x: 0, y: 0, up: false, cancelled: false, keys: [], listener: null });
+
+/** localStorage: 'closed' once the player tucked the ship away, 'open' once they brought it back. */
+export const CHIP_SHIP_KEY = 'g9k:chip-ship';
+
+/**
+ * Set on <html> while the ship is busy (aiming, a star in flight, the result
+ * open). Chip's snow plow (src/components/home/snow-plow/show.ts) waits while
+ * it is set and stops its round on SHIP_EVENT: the two never run together.
+ */
+export const SHIP_BUSY_ATTR = 'data-chip-ship';
+export const SHIP_EVENT = 'g9k:chip-ship';
+
+/** Keys the ship answers to (the rest are left to the page). */
+export const SHIP_KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' ', 'Escape'];

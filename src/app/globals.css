@@ -618,3 +618,113 @@ html[data-kid] li:has(> [data-tp]),
 html[data-kid] li:has(> * > [data-tp]) {
   display: none !important;
 }
+
+/*
+ * 9KShip ở góc (src/components/play/chip-ship, docs/nghiep-vu/58-9kship-goc-trai.md):
+ * Chip on the 9KShip in the bottom-left corner of the home page and /play, in
+ * reach of the left thumb, clear of the iPhone's safe areas. It steps aside
+ * while a bar or note holds that corner (daily reminder, language note, the
+ * consent prompt: they carry data-corner-busy).
+ */
+/* Plain classes rather than Tailwind in the component: the button is in the first load of /,
+   whose JS budget is nearly full, and CSS here costs it nothing. */
+.chip-ship-dock {
+  position: fixed;
+  z-index: 30;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+}
+.chip-ship-btn {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 1px solid var(--border_detail);
+  background: var(--color_sec);
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.2s;
+}
+.chip-ship-btn img {
+  pointer-events: none;
+  width: 42px;
+  height: 48px;
+}
+.chip-ship-tucked {
+  width: 44px;
+  height: 44px;
+  opacity: 0.9;
+}
+.chip-ship-tucked img {
+  width: 26px;
+  height: 30px;
+}
+/* The tuck button: a 44px target on the ship's top-right corner around a small round mark. */
+.chip-ship-tuck {
+  pointer-events: auto;
+  position: absolute;
+  top: -24px;
+  left: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  color: var(--color_text_sec);
+}
+.chip-ship-tuck span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 1px solid var(--border_detail);
+  background: var(--color_sec);
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.chip-ship-tuck:hover span {
+  color: var(--color_text);
+}
+.chip-ship-btn:focus-visible,
+.chip-ship-tuck:focus-visible {
+  outline: 2px solid var(--color_accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-btn { transition: none; }
+}
+html:has([data-corner-busy]) .chip-ship-dock {
+  display: none;
+}
+/* Its note above the ship: never under Chip's chat button on the right. */
+.chip-ship-bubble {
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
+  width: min(20rem, calc(100vw - 6rem));
+}
+@keyframes chip-ship-wave {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(8deg); }
+}
+.chip-ship-wave {
+  transform-origin: 50% 90%;
+  animation: chip-ship-wave 0.9s ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-wave { animation: none; }
+}

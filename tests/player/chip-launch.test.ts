@@ -1,5 +1,7 @@
 /**
- * Phóng Chip chọn game (chủ dự án 20/12/2026): the launch card on /play.
+ * Phóng Chip chọn game (chủ dự án 20/12/2026): the launch card, now in the
+ * "Chip bay tìm Game9K" dialog and in Nhà của Chip. /play has the 9KShip in
+ * the corner instead (tests/player/chip-ship.test.ts).
  *
  *  - /api/random-picks offers exactly the games /play/random may land on
  *    (one shared rule, src/lib/catalog/random-pool.ts);
@@ -170,11 +172,14 @@ test('the copy never speaks of luck or prizes, in any language', () => {
     }
 });
 
-test('the card can be folded and remembers it; the pages fold it before the first paint', () => {
+test('the card can be folded and remembers it; Nhà của Chip folds it before the first paint', () => {
     const shell = read(`${LAUNCH_DIR}/chip-launch.tsx`);
     assert.match(shell, /localStorage\.setItem\(CHIP_LAUNCH_KEY/);
     assert.match(CHIP_LAUNCH_BOOT, new RegExp(CHIP_LAUNCH_KEY));
-    for (const page of ['src/app/[lang]/play/page.tsx', 'src/app/[lang]/chip/home/page.tsx']) assert.match(read(page), /CHIP_LAUNCH_BOOT/, page);
+    assert.match(read('src/app/[lang]/chip/home/page.tsx'), /CHIP_LAUNCH_BOOT/);
+    // Owner 20/12/2026: the card left /play for the 9KShip in the corner.
+    assert.doesNotMatch(read('src/app/[lang]/play/page.tsx'), /CHIP_LAUNCH_BOOT/);
+    assert.doesNotMatch(read('src/app/[lang]/play/play-arcade.tsx'), /<ChipLaunch/);
 });
 
 test('loaded lazily, still with reduced motion, a skip link always there', () => {

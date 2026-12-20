@@ -32,6 +32,7 @@ const DailyCard = dynamic(() => import("@/src/components/daily/daily-card").then
 import { seasonFeature } from "@/src/lib/events/seasonal";
 import { SnowPlowLoader } from "@/src/components/home/snow-plow/loader";
 import { TapFeel } from "@/src/components/home/snow-plow/tap-feel";
+import { ChipShipCorner } from "@/src/components/play/chip-ship/chip-ship";
 
 interface HomePageProps {
   /** A1 need-based shelves, built on the server (cached 10 minutes). */
@@ -84,6 +85,9 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
   return (
     <main className="transition-colors duration-200 pt-20 sm:pt-32 lg:pt-24 relative min-h-screen bg-background" style={mainStyle}>
       <Navbar />
+      {/* 9KShip ở góc (chủ dự án 20/12/2026): Chip phóng sao tới các ô game đang thấy. A fixed
+          button that appears once the page runs; the game loads on the first touch. */}
+      <ChipShipCorner />
 
       {/* Content Sections with Enhanced Spacing.
           The old hero (wordmark, value proposition, six feature cards and the

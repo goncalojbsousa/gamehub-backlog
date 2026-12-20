@@ -2040,7 +2040,7 @@ const ja: Catalogue = {
     "nav.friends":
         "フレンド",
     "nav.family":
-        "家族",
+        "ファミリー＆キッズ",
     "family.title":
         "家族",
     "family.subtitle":
@@ -6130,6 +6130,30 @@ const ja: Catalogue = {
         "ゲームを送信しました。{max} 営業日以内に担当者が返答します。下のステータスとフィードバックを確認してください。",
     "studio.err.rights":
         "権利の項目がまだ未完了です。「権利の衝突なし」にチェックし、規約に同意してください。オープンソースのゲームは受け入れ可能なライセンスが必要です。",
+    "chipShip.label":
+        "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。矢印キーと Enter でも操作できます",
+    "chipShip.fold":
+        "9KShip をしまう",
+    "chipShip.unfold":
+        "Chip の 9KShip を出す",
+    "chipShip.game.hint":
+        "宇宙船をうしろに引いて離してね。星が点線にそって光るゲームのマスへ飛びます。キーボード：矢印でマスを選び、Enter で星を飛ばします。",
+    "chipShip.game.empty":
+        "画面にゲームのマスがまだありません。ゲームまでスクロールしてもう一度どうぞ。",
+    "chipShip.game.aim":
+        "ねらい：{title}",
+    "chipShip.game.hit":
+        "星が {title} に届いたよ！",
+    "chipShip.game.miss":
+        "星はふんわり落ちたよ。もう一度ねらってみよう！",
+    "chipShip.game.play":
+        "このゲームで遊ぶ",
+    "chipShip.game.again":
+        "もう一度飛ばす",
+    "chipShip.game.close":
+        "閉じる",
+    "chipShip.game.list":
+        "画面に見えているゲーム",
     "age.backToPage":
         "前のページに戻る",
     "studio.notice.title":

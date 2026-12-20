@@ -2040,7 +2040,7 @@ const ko: Catalogue = {
     "nav.friends":
         "친구",
     "nav.family":
-        "가족",
+        "가족 & 키즈",
     "family.title":
         "가족",
     "family.subtitle":
@@ -6130,6 +6130,30 @@ const ko: Catalogue = {
         "게임을 보냈습니다. 검토자가 영업일 기준 {max}일 안에 답합니다. 아래에서 상태와 피드백을 확인하세요.",
     "studio.err.rights":
         "권리 항목이 아직 남았습니다. \"권리 충돌 없음\"을 체크하고 약관에 동의하세요. 오픈 소스 게임은 허용되는 라이선스가 필요합니다.",
+    "chipShip.label":
+        "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 화살표 키와 Enter로도 할 수 있어요",
+    "chipShip.fold":
+        "9KShip 접기",
+    "chipShip.unfold":
+        "Chip의 9KShip 펼치기",
+    "chipShip.game.hint":
+        "우주선을 뒤로 당겼다 놓으세요. 별이 점선을 따라 빛나는 게임 칸으로 날아가요. 키보드: 화살표로 칸을 고르고 Enter로 별을 날려요.",
+    "chipShip.game.empty":
+        "화면에 아직 게임 칸이 없어요. 게임이 있는 곳까지 스크롤한 뒤 다시 해 보세요.",
+    "chipShip.game.aim":
+        "조준: {title}",
+    "chipShip.game.hit":
+        "별이 {title}에 도착했어요!",
+    "chipShip.game.miss":
+        "별이 살며시 내려앉았어요. 다시 조준해 보세요!",
+    "chipShip.game.play":
+        "이 게임 하기",
+    "chipShip.game.again":
+        "다시 날리기",
+    "chipShip.game.close":
+        "닫기",
+    "chipShip.game.list":
+        "화면에 보이는 게임",
     "age.backToPage":
         "이전 페이지로 돌아가기",
     "studio.notice.title":

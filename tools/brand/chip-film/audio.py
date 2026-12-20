@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Nhạc nền và tiếng động cho phim Chip, tự tổng hợp hoàn toàn bằng numpy (không bản ghi nào).
 
-    python3 tools/brand/chip-film/audio.py <cues.json> <out.wav>
+    python3 tools/brand/chip-film/audio.py <cues.json> <out.wav> [music]   (music: chỉ nhạc nền, không tiếng động)
 
 cues.json do render.cjs ghi (core.cues): { duration, bpm, segs: [{id, start, dur, music}], sfx: [{t, type}],
 voice: [{t, dur, n, who}] }.
@@ -271,6 +271,8 @@ def build(cues, out):
         if v['who'] == 'chip':
             add(fx, v['t'], babble(v['n'], v['dur'], 100 + k), 1.0, pan=-0.05)
 
+    if MODE == 'music':
+        fx[:] = 0  # bản nhạc nền riêng để nghe duyệt
     mix = music * 0.75 + fx
     # vang nhẹ
     ir_n = int(1.4 * SR)
@@ -296,5 +298,6 @@ def build(cues, out):
 
 
 if __name__ == '__main__':
+    MODE = sys.argv[3] if len(sys.argv) > 3 else 'mix'
     with open(sys.argv[1]) as f:
         build(json.load(f), sys.argv[2])

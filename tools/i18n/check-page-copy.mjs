@@ -10,14 +10,16 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PAGES = ['chip/home', 'launchpad', 'family', 'playground', 'studio', '(legal)/about', 'chip', 'chip/garage', 'studio/insights', 'studio/games/[slug]/dossier', 'events', '../components/clarity', '../components/chip-talk', '../components/exo-sky', 'support', '../components/studio-builds', '../components/studio'];
+const PAGES = ['chip/home', 'launchpad', 'family', 'playground', 'studio', '(legal)/about', 'chip', 'chip/garage', 'studio/insights', 'studio/games/[slug]/dossier', 'events', '../components/clarity', '../components/chip-talk', '../components/exo-sky', '../components/family-hub', 'support', '../components/studio-builds', '../components/studio'];
 const LANGS = ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const [onlyPage, onlyLang] = process.argv.slice(2);
 const root = process.cwd();
+/** Pages moved under src/app/[lang]/ with the language addresses (PR #230); components stay where they were. */
+const dirOf = (page) => (existsSync(path.join(root, 'src/app/[lang]', page, 'copy.ts')) ? path.join(root, 'src/app/[lang]', page) : path.join(root, 'src/app', page));
 
 /** The `en` object of copy.ts, evaluated without React: cut the literal out and import it. */
 async function english(page) {
-    const src = readFileSync(path.join(root, `src/app/${page}/copy.ts`), 'utf8');
+    const src = readFileSync(path.join(dirOf(page), 'copy.ts'), 'utf8');
     const start = src.indexOf('const en: typeof vi = {');
     const end = src.indexOf('\n};', start);
     const body = src.slice(start + 'const en: typeof vi = '.length, end + 2);
@@ -59,7 +61,7 @@ function report(where, what) {
 for (const page of PAGES.filter((p) => !onlyPage || p === onlyPage)) {
     const en = await english(page);
     for (const lang of LANGS.filter((l) => !onlyLang || l === onlyLang)) {
-        const file = path.join(root, `src/app/${page}/copy-locales/${lang}.ts`);
+        const file = path.join(dirOf(page), 'copy-locales', `${lang}.ts`);
         if (!existsSync(file)) {
             report(`${page}/${lang}`, 'missing file');
             continue;
