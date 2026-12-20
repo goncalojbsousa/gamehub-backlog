@@ -187,20 +187,3 @@ export function PlayComboCard({
         </div>
     );
 }
-
-/**
- * States the provenance in one place so a visitor is never left assuming these
- * games are the same catalogue as the IGDB backlog.
- */
-export function PlayComboSourceBadge() {
-    const { t } = useLanguage();
-    return (
-        <p className="inline-flex items-center gap-2 rounded-full border border-border_detail bg-color_sec px-3 py-1 text-xs font-medium text-color_text_sec">
-            <span
-                aria-hidden="true"
-                className="inline-block h-2 w-2 shrink-0 rounded-full bg-color_accent"
-            />
-            {t('play.sourceArcade')}
-        </p>
-    );
-}
