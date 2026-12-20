@@ -84,6 +84,24 @@ model User {
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  expertsAsInvitedBy                Expert[]                   @relation("Expert_invitedBy")
+  expertsAsRevokedBy                Expert[]                   @relation("Expert_revokedBy")
+  expertProfile                     Expert?                    @relation("Expert_user")
+  expertBriefs                      ExpertBrief[]              @relation("ExpertBrief_author")
+  expertChangeRequestsAsDecidedBy   ExpertChangeRequest[]      @relation("ExpertChangeRequest_decidedBy")
+  expertChangeRequestsAsRequestedBy ExpertChangeRequest[]      @relation("ExpertChangeRequest_requestedBy")
+  expertGatesAsAdminBy              ExpertGate[]               @relation("ExpertGate_adminBy")
+  expertGatesAsExpertBy             ExpertGate[]               @relation("ExpertGate_expertBy")
+  expertGateEvidences               ExpertGateEvidence[]       @relation("ExpertGateEvidence_addedBy")
+  expertLaunchDefaults              ExpertLaunchDefaults[]     @relation("ExpertLaunchDefaults_updatedBy")
+  expertSignCodes                   ExpertSignCode[]           @relation("ExpertSignCode_user")
+  expertSignatures                  ExpertSignature[]          @relation("ExpertSignature_expert")
+  expertSoftLaunchDecisions         ExpertSoftLaunchDecision[] @relation("ExpertSoftLaunchDecision_decidedBy")
+  expertVerifications               ExpertVerification[]       @relation("ExpertVerification_createdBy")
+  gameLinkHealths                   GameLinkHealth[]           @relation("GameLinkHealth_restoredBy")
+  submissionMessages                SubmissionMessage[]        @relation("SubmissionMessage_author")
 }
 
 // Account model - OAuth provider connections
@@ -162,11 +180,10 @@ model UserGameStatus {
   // Arcade rows: one status per user per arcade game. Enforced by a partial
   // unique index created in SQL (see the migration) because Postgres treats
   // NULLs as distinct, so @@unique cannot cover the nullable slug column.
+  // Index for efficient queries
 
   // Ensure one status per user per game
   @@unique([userId, gameId])
-  // Index for efficient queries
-  @@index([userId, gameId], name: "idx_user_game_status")
 }
 
 // Game review model
@@ -191,7 +208,6 @@ model Review {
   // Ensure one review per user per game
   @@unique([userId, gameId])
   // Indexes for efficient queries
-  @@index([userId, gameId], name: "idx_user_game_review")
   @@index([gameId], name: "idx_game_reviews")
 }
 
@@ -441,7 +457,10 @@ model FamilyDismissal {
   playComboId String?    @db.VarChar(64)
   createdAt   DateTime   @default(now()) @db.Timestamptz
 
-  @@unique([playerId, gameId])
+  // DB-5: DB có hai chỉ mục UNIQUE một phần (Prisma 6 không biểu diễn được, nên không khai ở đây):
+  //   "FamilyDismissal_playerId_gameId_key" (playerId, gameId) WHERE gameId IS NOT NULL
+  //   "uq_family_dismissal_playcombo"       (playerId, playComboId) WHERE playComboId IS NOT NULL
+  // Không dùng upsert theo khoá này; dùng raw SQL ON CONFLICT ... WHERE.
   @@index([playerId, playComboId], name: "idx_family_dismissal_player_playcombo")
 }
 
@@ -500,6 +519,16 @@ model Player {
   momentViews       GroupMomentView[]
   momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
   momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  groupPlanetLogs    GroupPlanetLog[]    @relation("GroupPlanetLog_player")
+  groupPlanetWorlds  GroupPlanetWorld[]  @relation("GroupPlanetWorld_updatedByPlayer")
+  journeyMomentSeens JourneyMomentSeen[] @relation("JourneyMomentSeen_player")
+  loveSeasonAnswers  LoveSeasonAnswer[]  @relation("LoveSeasonAnswer_player")
+  loveSeasonChapters LoveSeasonChapter[] @relation("LoveSeasonChapter_player")
+  planetHearts       PlanetHeart[]       @relation("PlanetHeart_player")
+  planetReports      PlanetReport[]      @relation("PlanetReport_player")
+  storyBadges        StoryBadge[]        @relation("StoryBadge_player")
 
   @@index([userId], name: "idx_player_user")
   @@index([mergedIntoId], name: "idx_player_merged_into")
@@ -566,6 +595,8 @@ model PlayEvent {
   flags          Int      @default(0) @db.SmallInt
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  // Chỉ mục một phần "idx_play_event_load_day" (day) WHERE type = 'GAME_LOAD': Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
 
   @@index([playerId, occurredAt(sort: Desc)], name: "idx_play_event_player_time")
   @@index([gameSlug, day], name: "idx_play_event_game_day")
@@ -631,6 +662,7 @@ model PlayerDay {
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
   @@id([playerId, day])
+  @@index([day], map: "idx_player_day_day")
 }
 
 // Replaces GamificationProfile (HP dropped). Rebuilt by app_private.recompute_progress.
@@ -754,6 +786,17 @@ model FriendGroup {
   astroGuesses   AstroGuess[]
   astroBoosts    GroupAstroBoost[]
 
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  groupPlanetWorld     GroupPlanetWorld?     @relation("GroupPlanetWorld_group")
+  groupSpacePlanets    GroupSpacePlanet[]    @relation("GroupSpacePlanet_group")
+  loveSeasonChapters   LoveSeasonChapter[]   @relation("LoveSeasonChapter_group")
+  planetHearts         PlanetHeart[]         @relation("PlanetHeart_group")
+  planetOfWeeks        PlanetOfWeek[]        @relation("PlanetOfWeek_group")
+  planetReports        PlanetReport[]        @relation("PlanetReport_group")
+  storyBadges          StoryBadge[]          @relation("StoryBadge_group")
+  storyFestivalDays    StoryFestivalDay[]    @relation("StoryFestivalDay_group")
+  storyFestivalRewards StoryFestivalReward[] @relation("StoryFestivalReward_group")
+
   @@index([ownerPlayerId], name: "idx_friend_group_owner")
 }
 
@@ -777,6 +820,9 @@ model FriendGroupMember {
   momentsSent   GroupMoment[]
   momentMutes   GroupMomentMute[] @relation("MomentMuter")
   momentMutedBy GroupMomentMute[] @relation("MomentMuted")
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  storyChapterReads StoryChapterRead[] @relation("StoryChapterRead_member")
 
   @@id([groupId, playerId])
   @@index([playerId], name: "idx_friend_group_member_player")
@@ -835,6 +881,9 @@ model Studio {
   games         CatalogGame[]
   declarations  SubmissionDeclaration[]
   rounds        VersionRound[]
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  expertBriefs ExpertBrief[] @relation("ExpertBrief_studio")
 }
 
 model StudioMember {
@@ -992,6 +1041,9 @@ model SubmissionMessage {
 
   submission GameSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
 
+  // Khoá ngoại có trong migration (DB-4).
+  author User? @relation("SubmissionMessage_author", fields: [authorId], references: [id], onDelete: SetNull, map: "SubmissionMessage_authorId_fkey")
+
   @@index([submissionId, createdAt], name: "idx_submission_message_thread")
   @@index([authorId], name: "idx_submission_message_author")
 }
@@ -1136,7 +1188,7 @@ model GroupPlanetWeek {
   reachedAt     DateTime? @db.Timestamptz
   updatedAt     DateTime  @default(now()) @db.Timestamptz
 
-  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetWeek_group_fkey")
 
   @@id([groupId, weekStart])
 }
@@ -1151,7 +1203,7 @@ model GroupPlanetLevelUp {
   days         Int      @db.SmallInt
   reachedAt    DateTime @default(now()) @db.Timestamptz
 
-  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetLevelUp_group_fkey")
 
   @@id([groupId, level])
   @@unique([groupId, weekStart], map: "GroupPlanetLevelUp_week_key")
@@ -1167,7 +1219,12 @@ model GroupPlanetLog {
   detail    String   @default("") @db.VarChar(160)
   createdAt DateTime @default(now()) @db.Timestamptz
 
-  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetLog_group_fkey")
+
+  // Khoá ngoại có trong migration (DB-4).
+  player Player? @relation("GroupPlanetLog_player", fields: [playerId], references: [id], onDelete: SetNull, map: "GroupPlanetLog_player_fkey")
+  // Chỉ mục một phần "idx_group_planet_log_player" (playerId) WHERE playerId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
 
   @@index([groupId, createdAt(sort: Desc)], map: "idx_group_planet_log_group")
 }
@@ -1184,6 +1241,10 @@ model PlanetHeart {
   groupId   String   @db.Uuid
   createdAt DateTime @default(now()) @db.Timestamptz
 
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup @relation("PlanetHeart_group", fields: [groupId], references: [id], onDelete: Cascade, map: "PlanetHeart_groupId_fkey")
+  player Player      @relation("PlanetHeart_player", fields: [playerId], references: [id], onDelete: Cascade, map: "PlanetHeart_playerId_fkey")
+
   @@id([playerId, weekStart, groupId])
   @@index([weekStart, groupId], name: "idx_planet_heart_week_group")
   @@index([groupId], name: "idx_planet_heart_group")
@@ -1198,6 +1259,9 @@ model PlanetOfWeek {
   hearts    Int
   createdAt DateTime @default(now()) @db.Timestamptz
 
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("PlanetOfWeek_group", fields: [groupId], references: [id], onDelete: Cascade, map: "PlanetOfWeek_groupId_fkey")
+
   @@id([weekStart, rank])
   @@unique([weekStart, groupId], map: "PlanetOfWeek_week_group_key")
 }
@@ -1208,6 +1272,10 @@ model PlanetReport {
   playerId  String   @db.Uuid
   reason    String   @db.VarChar(5) // NAME | SCAM | ADULT | OTHER
   createdAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup @relation("PlanetReport_group", fields: [groupId], references: [id], onDelete: Cascade, map: "PlanetReport_groupId_fkey")
+  player Player      @relation("PlanetReport_player", fields: [playerId], references: [id], onDelete: Cascade, map: "PlanetReport_playerId_fkey")
 
   @@id([groupId, playerId])
   @@index([playerId], name: "idx_planet_report_player")
@@ -1224,6 +1292,9 @@ model StoryChapterRead {
   chapter  Int      @db.SmallInt
   readAt   DateTime @default(now()) @db.Timestamptz
 
+  // Khoá ngoại có trong migration (DB-4).
+  member FriendGroupMember @relation("StoryChapterRead_member", fields: [groupId, playerId], references: [groupId, playerId], onDelete: Cascade, map: "StoryChapterRead_member_fkey")
+
   @@id([playerId, groupId, chapter])
   @@index([groupId], map: "idx_story_read_group")
 }
@@ -1238,6 +1309,9 @@ model StoryFestivalDay {
   met       Boolean  @default(false)
   updatedAt DateTime @default(now()) @db.Timestamptz
 
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("StoryFestivalDay_group", fields: [groupId], references: [id], onDelete: Cascade, map: "StoryFestivalDay_group_fkey")
+
   @@id([groupId, festival, day])
 }
 
@@ -1249,6 +1323,9 @@ model StoryFestivalReward {
   earnedAt     DateTime @default(now()) @db.Timestamptz
   lanternUntil DateTime @db.Date
 
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("StoryFestivalReward_group", fields: [groupId], references: [id], onDelete: Cascade, map: "StoryFestivalReward_group_fkey")
+
   @@id([groupId, festival])
 }
 
@@ -1258,6 +1335,12 @@ model StoryBadge {
   badge    String   @db.VarChar(32)
   groupId  String?  @db.Uuid
   earnedAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup? @relation("StoryBadge_group", fields: [groupId], references: [id], onDelete: SetNull, map: "StoryBadge_group_fkey")
+  player Player       @relation("StoryBadge_player", fields: [playerId], references: [id], onDelete: Cascade, map: "StoryBadge_player_fkey")
+  // Chỉ mục một phần "idx_story_badge_group" (groupId) WHERE groupId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
 
   @@id([playerId, badge])
 }
@@ -1274,6 +1357,11 @@ model Expert {
   invitedAt   DateTime  @default(now()) @db.Timestamptz
   revokedAt   DateTime? @db.Timestamptz
   revokedById String?   @db.Uuid
+
+  // Khoá ngoại có trong migration (DB-4).
+  invitedBy User? @relation("Expert_invitedBy", fields: [invitedById], references: [id], onDelete: SetNull, map: "Expert_invitedById_fkey")
+  revokedBy User? @relation("Expert_revokedBy", fields: [revokedById], references: [id], onDelete: SetNull, map: "Expert_revokedById_fkey")
+  user      User  @relation("Expert_user", fields: [userId], references: [id], onDelete: Cascade, map: "Expert_userId_fkey")
 
   @@index([invitedById], name: "idx_expert_invited_by")
   @@index([revokedById], name: "idx_expert_revoked_by")
@@ -1306,6 +1394,10 @@ model ExpertBrief {
   gates         ExpertGate[]
   verifications ExpertVerification[]
   decisions     ExpertSoftLaunchDecision[]
+
+  // Khoá ngoại có trong migration (DB-4).
+  author User?   @relation("ExpertBrief_author", fields: [authorId], references: [id], onDelete: SetNull, map: "ExpertBrief_authorId_fkey")
+  studio Studio? @relation("ExpertBrief_studio", fields: [studioId], references: [id], onDelete: SetNull, map: "ExpertBrief_studioId_fkey")
 
   @@index([studioId], name: "idx_expert_brief_studio")
   @@index([authorId], name: "idx_expert_brief_author")
@@ -1342,6 +1434,10 @@ model ExpertChangeRequest {
 
   brief ExpertBrief @relation(fields: [briefId], references: [id], onDelete: Cascade)
 
+  // Khoá ngoại có trong migration (DB-4).
+  decidedBy   User? @relation("ExpertChangeRequest_decidedBy", fields: [decidedById], references: [id], onDelete: SetNull, map: "ExpertChangeRequest_decidedById_fkey")
+  requestedBy User? @relation("ExpertChangeRequest_requestedBy", fields: [requestedById], references: [id], onDelete: SetNull, map: "ExpertChangeRequest_requestedById_fkey")
+
   @@index([briefId, createdAt], name: "idx_expert_change_brief")
   @@index([requestedById], name: "idx_expert_change_requested_by")
   @@index([decidedById], name: "idx_expert_change_decided_by")
@@ -1366,6 +1462,10 @@ model ExpertGate {
   brief    ExpertBrief?         @relation(fields: [briefId], references: [id], onDelete: Cascade)
   evidence ExpertGateEvidence[]
 
+  // Khoá ngoại có trong migration (DB-4).
+  adminBy  User? @relation("ExpertGate_adminBy", fields: [adminById], references: [id], onDelete: SetNull, map: "ExpertGate_adminById_fkey")
+  expertBy User? @relation("ExpertGate_expertBy", fields: [expertById], references: [id], onDelete: SetNull, map: "ExpertGate_expertById_fkey")
+
   @@index([expertById], name: "idx_expert_gate_expert")
   @@index([adminById], name: "idx_expert_gate_admin")
 }
@@ -1383,6 +1483,9 @@ model ExpertGateEvidence {
   createdAt DateTime @default(now()) @db.Timestamptz
 
   gate ExpertGate @relation(fields: [gateId], references: [id], onDelete: Cascade)
+
+  // Khoá ngoại có trong migration (DB-4).
+  addedBy User? @relation("ExpertGateEvidence_addedBy", fields: [addedById], references: [id], onDelete: SetNull, map: "ExpertGateEvidence_addedById_fkey")
 
   @@index([gateId, createdAt], name: "idx_expert_gate_evidence_gate")
   @@index([addedById], name: "idx_expert_gate_evidence_by")
@@ -1412,6 +1515,9 @@ model ExpertVerification {
   codes      ExpertSignCode[]
   signatures ExpertSignature[]
 
+  // Khoá ngoại có trong migration (DB-4).
+  createdBy User? @relation("ExpertVerification_createdBy", fields: [createdById], references: [id], onDelete: SetNull, map: "ExpertVerification_createdById_fkey")
+
   @@index([gameSlug, createdAt(sort: Desc)], name: "idx_expert_verification_game")
   @@index([briefId], name: "idx_expert_verification_brief")
   @@index([createdById], name: "idx_expert_verification_creator")
@@ -1430,6 +1536,9 @@ model ExpertSignCode {
   verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
   signature    ExpertSignature?
 
+  // Khoá ngoại có trong migration (DB-4).
+  user User @relation("ExpertSignCode_user", fields: [userId], references: [id], onDelete: Cascade, map: "ExpertSignCode_userId_fkey")
+
   @@index([verificationId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_target")
   @@index([userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_user")
 }
@@ -1442,6 +1551,9 @@ model ExpertSignature {
 
   verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
   code         ExpertSignCode     @relation(fields: [codeId], references: [id], onDelete: Restrict)
+
+  // Khoá ngoại có trong migration (DB-4).
+  expert User @relation("ExpertSignature_expert", fields: [expertId], references: [id], onDelete: Restrict, map: "ExpertSignature_expertId_fkey")
 
   @@id([verificationId, expertId])
   @@index([expertId], name: "idx_expert_signature_expert")
@@ -1464,6 +1576,9 @@ model ExpertSoftLaunchDecision {
 
   brief ExpertBrief? @relation(fields: [briefId], references: [id], onDelete: SetNull)
 
+  // Khoá ngoại có trong migration (DB-4).
+  decidedBy User? @relation("ExpertSoftLaunchDecision_decidedBy", fields: [decidedById], references: [id], onDelete: SetNull, map: "ExpertSoftLaunchDecision_decidedById_fkey")
+
   @@index([gameSlug, decidedAt(sort: Desc)], name: "idx_expert_decision_game")
   @@index([briefId], name: "idx_expert_decision_brief")
   @@index([decidedById], name: "idx_expert_decision_by")
@@ -1475,6 +1590,9 @@ model ExpertLaunchDefaults {
   d7Pct       Int      @default(4) @db.SmallInt
   updatedById String?  @db.Uuid
   updatedAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  updatedBy User? @relation("ExpertLaunchDefaults_updatedBy", fields: [updatedById], references: [id], onDelete: SetNull, map: "ExpertLaunchDefaults_updatedById_fkey")
 }
 
 // ── S5 Trang chủ: thêm model của S5 ngay dưới dòng này ──
@@ -1493,6 +1611,12 @@ model GroupPlanetWorld {
   rev       Int      @default(1)
   updatedBy String?  @db.Uuid
   updatedAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group           FriendGroup @relation("GroupPlanetWorld_group", fields: [groupId], references: [id], onDelete: Cascade, map: "GroupPlanetWorld_group_fkey")
+  updatedByPlayer Player?     @relation("GroupPlanetWorld_updatedByPlayer", fields: [updatedBy], references: [id], onDelete: SetNull, map: "GroupPlanetWorld_player_fkey")
+  // Chỉ mục một phần "idx_group_planet_world_updated_by" (updatedBy) WHERE updatedBy IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
 }
 
 // A planet a group placed in the X·Y·Z space around its own: one per slot, slots 1..6,
@@ -1512,6 +1636,9 @@ model GroupSpacePlanet {
   orbit     Boolean  @default(false)
   createdAt DateTime @default(now()) @db.Timestamptz
 
+  // Khoá ngoại có trong migration (DB-4).
+  group FriendGroup @relation("GroupSpacePlanet_group", fields: [groupId], references: [id], onDelete: Cascade, map: "GroupSpacePlanet_group_fkey")
+
   @@id([groupId, slot])
 }
 
@@ -1530,8 +1657,27 @@ model JourneyStage {
   target      Int?
   memberCount Int?      @db.SmallInt
 
-  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  player Player?      @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "JourneyStage_group_fkey")
+  player Player?      @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "JourneyStage_player_fkey")
+
+  // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
+  journeyMomentSeens JourneyMomentSeen[] @relation("JourneyMomentSeen_stage")
+}
+
+// Khoảnh khắc H3 ("Đã thu nạp Mặt Trăng!") mà người chơi đã xem (hoặc bỏ qua) cho một chặng đã xong.
+// Migration 20261230090000_journey_hub. Chỉ máy chủ đọc ghi (raw SQL). Trigger
+// "journey_moment_seen_guard" chỉ cho ghi khi chặng đã hoàn thành.
+model JourneyMomentSeen {
+  stageId  BigInt
+  playerId String   @db.Uuid
+  seenAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  player Player       @relation("JourneyMomentSeen_player", fields: [playerId], references: [id], onDelete: Cascade, map: "JourneyMomentSeen_player_fkey")
+  stage  JourneyStage @relation("JourneyMomentSeen_stage", fields: [stageId], references: [id], onDelete: Cascade, map: "JourneyMomentSeen_stage_fkey")
+
+  @@id([stageId, playerId])
+  @@index([playerId], map: "idx_journey_moment_seen_player")
 }
 
 // A1–A5 · Hẹn giờ thiên văn (docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md, mục 18;
@@ -1558,9 +1704,9 @@ model AstroPresence {
   groupId  String?  @db.Uuid
   seenAt   DateTime @default(now()) @db.Timestamptz
 
-  event  AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  player Player       @relation(fields: [playerId], references: [id], onDelete: Cascade)
-  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  event  AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade, map: "AstroPresence_event_fkey")
+  player Player       @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "AstroPresence_player_fkey")
+  group  FriendGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull, map: "AstroPresence_group_fkey")
 
   @@id([eventId, playerId])
   @@index([playerId], name: "idx_astro_presence_player")
@@ -1574,7 +1720,7 @@ model AstroChallenge {
   answerAt   DateTime @db.Timestamptz
   toleranceS Int      @default(86400)
 
-  event   AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event   AstroEvent   @relation(fields: [eventId], references: [id], onDelete: Cascade, map: "AstroChallenge_event_fkey")
   guesses AstroGuess[]
 }
 
@@ -1586,9 +1732,11 @@ model AstroGuess {
   createdAt DateTime @default(now()) @db.Timestamptz
   updatedAt DateTime @default(now()) @db.Timestamptz
 
-  challenge AstroChallenge @relation(fields: [eventId], references: [eventId], onDelete: Cascade)
-  group     FriendGroup    @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  player    Player?        @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  challenge AstroChallenge @relation(fields: [eventId], references: [eventId], onDelete: Cascade, map: "AstroGuess_challenge_fkey")
+  group     FriendGroup    @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "AstroGuess_group_fkey")
+  player    Player?        @relation(fields: [playerId], references: [id], onDelete: SetNull, map: "AstroGuess_player_fkey")
+  // Chỉ mục một phần "idx_astro_guess_player" (playerId) WHERE playerId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
 
   @@id([eventId, groupId])
   @@index([groupId], name: "idx_astro_guess_group")
@@ -1602,10 +1750,11 @@ model GroupAstroBoost {
   factor    Int      @default(2) @db.SmallInt
   createdAt DateTime @default(now()) @db.Timestamptz
 
-  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  event AstroEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  group FriendGroup @relation(fields: [groupId], references: [id], onDelete: Cascade, map: "GroupAstroBoost_group_fkey")
+  event AstroEvent  @relation(fields: [eventId], references: [id], onDelete: Cascade, map: "GroupAstroBoost_event_fkey")
 
   @@id([groupId, day])
+  @@index([eventId], map: "idx_group_astro_boost_event")
 }
 
 // Sự kiện "Mùa Giáng Sinh" (docs/nghiep-vu/28-mua-giang-sinh.md;
@@ -1618,6 +1767,10 @@ model LoveSeasonChapter {
   playerId String?  @db.Uuid
   chapter  Int      @db.SmallInt
   doneAt   DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  group  FriendGroup? @relation("LoveSeasonChapter_group", fields: [groupId], references: [id], onDelete: Cascade, map: "LoveSeasonChapter_group_fkey")
+  player Player?      @relation("LoveSeasonChapter_player", fields: [playerId], references: [id], onDelete: Cascade, map: "LoveSeasonChapter_player_fkey")
 }
 
 // Chapter 3 "Theo ngôi sao": which statement of the day's set the player thinks is wrong.
@@ -1627,6 +1780,9 @@ model LoveSeasonAnswer {
   setNo      Int      @db.SmallInt
   pick       Int      @db.SmallInt
   answeredAt DateTime @default(now()) @db.Timestamptz
+
+  // Khoá ngoại có trong migration (DB-4).
+  player Player @relation("LoveSeasonAnswer_player", fields: [playerId], references: [id], onDelete: Cascade, map: "LoveSeasonAnswer_player_fkey")
 
   @@id([playerId, day])
   @@index([day], name: "idx_love_season_answer_day")
@@ -1643,7 +1799,7 @@ model OrbitLabRun {
   simTime   Float
   createdAt DateTime @default(now()) @db.Timestamptz
 
-  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "OrbitLabRun_player_fkey")
 
   @@index([playerId, createdAt(sort: Desc)], name: "idx_orbit_lab_run_player")
 }
@@ -1653,7 +1809,7 @@ model OrbitLabStep {
   step     String   @db.VarChar(6) // LAB | LIGHT
   doneAt   DateTime @default(now()) @db.Timestamptz
 
-  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "OrbitLabStep_player_fkey")
 
   @@id([playerId, step])
 }
@@ -1672,7 +1828,9 @@ model Feedback {
   status    String   @default("NEW") @db.VarChar(8) // NEW | READ | DONE
   createdAt DateTime @default(now()) @db.Timestamptz
 
-  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull, map: "Feedback_user_fkey")
+  // Chỉ mục một phần "idx_feedback_user" (userId) WHERE userId IS NOT NULL: Prisma 6 không biểu diễn được,
+  // chỉ có trong migration 20270119090000_db_hardening.
 
   @@index([createdAt(sort: Desc)], name: "idx_feedback_created")
   @@index([senderKey, createdAt], name: "idx_feedback_sender")
@@ -1685,7 +1843,7 @@ model ChipChoice {
   choice    String   @db.Char(1) // a | b
   createdAt DateTime @default(now()) @db.Timestamptz
 
-  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "ChipChoice_player_fkey")
 
   @@id([playerId, day])
   @@index([day, choice], name: "idx_chip_choice_day")
@@ -1737,7 +1895,11 @@ model GameLinkHealth {
   restoredById        String?   @db.Uuid
   updatedAt           DateTime  @default(now()) @db.Timestamptz
 
-  @@index([demotedAt], name: "idx_game_link_health_demoted")
+  // Khoá ngoại có trong migration (DB-4).
+  restoredBy User? @relation("GameLinkHealth_restoredBy", fields: [restoredById], references: [id], onDelete: SetNull, map: "GameLinkHealth_restoredBy_fkey")
+
+  // "idx_game_link_health_demoted" (demotedAt) WHERE demotedAt IS NOT NULL: chỉ mục một phần,
+  // Prisma 6 không biểu diễn được nên chỉ có trong migration 20270115090000_game_link_health.
   @@index([restoredById], name: "idx_game_link_health_restored_by")
 }
 

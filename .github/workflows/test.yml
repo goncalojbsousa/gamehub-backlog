@@ -1,6 +1,7 @@
 # Type check, lint and tests for every PR and every push to main.
 # test:db replays all migrations on an in-memory PGlite, so no secret
-# and no Supabase connection is needed here.
+# and no Supabase connection is needed here. test:schema serves that PGlite
+# database on a local socket and fails if schema.prisma differs from it.
 name: Test
 
 on:
@@ -32,5 +33,7 @@ jobs:
         run: npm run lint
       - name: Database tests
         run: npm run test:db
+      - name: Schema matches migrations
+        run: npm run test:schema
       - name: Player tests
         run: npm run test:player
