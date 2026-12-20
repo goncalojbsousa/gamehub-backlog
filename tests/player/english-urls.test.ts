@@ -38,7 +38,8 @@ const APPROVED = new Set(
     sunshade trophy blossom back build
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
-    complete current role unlink`.split(/\s+/).filter(Boolean),
+    complete current role unlink
+    devlogs notify notices`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

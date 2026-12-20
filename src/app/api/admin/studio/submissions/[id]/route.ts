@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
@@ -10,6 +10,7 @@ import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { dispatchStudioNotices } from '@/src/lib/studio/notify';
 import { FIRST_BUILD_NOTE, FIRST_BUILD_VERSION } from '@/src/lib/studio/builds';
 
 /** PATCH /api/admin/studio/submissions/{id} {action, note} — take into QA, ask for changes, reject or approve. */
@@ -122,6 +123,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         if (!ok) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
     }
 
+    // G2: the database put a notice in each member's inbox; push and email go out after the answer.
+    after(() => dispatchStudioNotices());
     await logAdminAction({
         action: 'STUDIO_SUBMISSION_REVIEW',
         adminId: admin.id,

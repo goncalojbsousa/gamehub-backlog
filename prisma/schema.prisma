@@ -102,6 +102,9 @@ model User {
   expertSignatures                  ExpertSignature[]          @relation("ExpertSignature_expert")
   expertSoftLaunchDecisions         ExpertSoftLaunchDecision[] @relation("ExpertSoftLaunchDecision_decidedBy")
   expertVerifications               ExpertVerification[]       @relation("ExpertVerification_createdBy")
+  studioNotifyConsents              StudioNotifySetting[]      @relation("StudioNotifySetting_consentBy")
+  devlogsWritten                    GameDevlog[]               @relation("GameDevlog_author")
+  devlogsReviewed                   GameDevlog[]               @relation("GameDevlog_reviewer")
   gameLinkHealths                   GameLinkHealth[]           @relation("GameLinkHealth_restoredBy")
   submissionMessages                SubmissionMessage[]        @relation("SubmissionMessage_author")
 }
@@ -877,6 +880,8 @@ model Studio {
   createdAt    DateTime @default(now()) @db.Timestamptz
 
   members       StudioMember[]
+  notifySetting StudioNotifySetting?
+  devlogs       GameDevlog[]
   invites       StudioInvite[]
   memberInvites StudioMemberInvite[]
   submissions   GameSubmission[]
@@ -894,8 +899,9 @@ model StudioMember {
   role     String   @default("MEMBER") @db.VarChar(6) // OWNER | MEMBER
   joinedAt DateTime @default(now()) @db.Timestamptz
 
-  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade)
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studio  Studio         @relation(fields: [studioId], references: [id], onDelete: Cascade)
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notices StudioNotice[]
 
   @@id([studioId, userId])
   @@index([userId], name: "idx_studio_member_user")
@@ -971,6 +977,7 @@ model GameSubmission {
   reviewedBy   User?                   @relation("GameSubmissionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   catalogGame  CatalogGame?
   declarations SubmissionDeclaration[]
+  notices      StudioNotice[]
   messages     SubmissionMessage[]
   builds       GameBuild[]
 
@@ -1041,8 +1048,68 @@ model CatalogGame {
   submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
   studio     Studio?         @relation(fields: [studioId], references: [id], onDelete: SetNull)
   rounds     VersionRound[]
+  devlogs    GameDevlog[]
 
   @@index([studioId], name: "idx_catalog_game_studio")
+}
+
+// G2 (doc 55): hộp tin của một thành viên studio. Chỉ loại tin, trạng thái mới và chỗ cần mở; không
+// có nội dung. Trigger trong migration 20270120110000 tạo dòng; tin nhắn chưa đọc của một bài gộp làm một.
+model StudioNotice {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  studioId     String    @db.Uuid
+  userId       String    @db.Uuid
+  kind         String    @db.VarChar(10) // SUBMISSION | MESSAGE | EXPERT | DEVLOG
+  status       String?   @db.VarChar(10)
+  submissionId String?   @db.Uuid
+  gameSlug     String?   @db.VarChar(64)
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+  readAt       DateTime? @db.Timestamptz
+  sentAt       DateTime? @db.Timestamptz // push/email đã xử lý
+
+  member     StudioMember    @relation(fields: [studioId, userId], references: [studioId, userId], onDelete: Cascade, map: "StudioNotice_member_fkey")
+  submission GameSubmission? @relation(fields: [submissionId], references: [id], onDelete: Cascade, map: "StudioNotice_submission_fkey")
+
+  @@index([userId, createdAt(sort: Desc)], map: "idx_studio_notice_user")
+  @@index([studioId, userId, createdAt], map: "idx_studio_notice_member")
+}
+
+// G2: email "có cập nhật" tới email liên hệ của studio. Tắt cho tới khi chủ studio đồng ý.
+model StudioNotifySetting {
+  studioId       String    @id @db.Uuid
+  emailOn        Boolean   @default(false)
+  consentAt      DateTime? @db.Timestamptz
+  consentById    String?   @db.Uuid
+  consentVersion Int?      @db.SmallInt
+  locale         String    @default("vi") @db.VarChar(5)
+  lastMailedAt   DateTime? @db.Timestamptz
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
+
+  studio    Studio @relation(fields: [studioId], references: [id], onDelete: Cascade, map: "StudioNotifySetting_studio_fkey")
+  consentBy User?  @relation("StudioNotifySetting_consentBy", fields: [consentById], references: [id], onDelete: SetNull, map: "StudioNotifySetting_consentBy_fkey")
+}
+
+// G7: ghi chú ngắn của studio cho người chơi (văn bản thuần, không link). Hiện sau khi Game9K duyệt.
+model GameDevlog {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  studioId     String    @db.Uuid
+  authorId     String?   @db.Uuid
+  body         String    @db.VarChar(500)
+  status       String    @default("PENDING") @db.VarChar(9) // PENDING | PUBLISHED | REJECTED | HIDDEN
+  reviewNote   String?   @db.VarChar(300)
+  reviewedById String?   @db.Uuid
+  reviewedAt   DateTime? @db.Timestamptz
+  publishedAt  DateTime? @db.Timestamptz
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+
+  game       CatalogGame @relation(fields: [gameSlug], references: [slug], onDelete: Cascade, map: "GameDevlog_game_fkey")
+  studio     Studio      @relation(fields: [studioId], references: [id], onDelete: Cascade, map: "GameDevlog_studio_fkey")
+  author     User?       @relation("GameDevlog_author", fields: [authorId], references: [id], onDelete: SetNull, map: "GameDevlog_author_fkey")
+  reviewedBy User?       @relation("GameDevlog_reviewer", fields: [reviewedById], references: [id], onDelete: SetNull, map: "GameDevlog_reviewer_fkey")
+
+  @@index([gameSlug, createdAt(sort: Desc)], map: "idx_game_devlog_game")
+  @@index([studioId], map: "idx_game_devlog_studio")
 }
 
 // One row per signature, never updated: what a studio declared about its rights, under which terms.
@@ -1140,6 +1207,8 @@ model PushSubscription {
   lastSentOn DateTime? @db.Date
   failures   Int       @default(0) @db.SmallInt
   createdAt  DateTime  @default(now()) @db.Timestamptz
+  daily      Boolean   @default(true) // nhắc thử thách hằng ngày (doc 55: một thiết bị có thể nhận một hoặc cả hai)
+  studio     Boolean   @default(false) // G2: "có cập nhật" cho studio của người này
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
