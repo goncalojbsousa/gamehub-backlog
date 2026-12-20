@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Tiến sĩ · Game9K', robots: { ind
 /** S4 · /expert: the work of an invited expert (not an admin): forms to sign, briefs, gates. */
 export default async function ExpertPage() {
     const v = await currentViewer();
-    if (!v) redirect('/auth/sign-in');
+    if (!v) redirect('/auth/sign-in?callbackUrl=%2Fexpert');
     if (!v.expert && !v.isAdmin) redirect('/');
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">

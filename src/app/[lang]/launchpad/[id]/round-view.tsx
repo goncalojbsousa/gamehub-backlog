@@ -98,17 +98,19 @@ function Support({ round }: { round: RoundView }) {
     const [loaded, setLoaded] = useState(false);
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState<string | null>(null);
+    const [loadFailed, setLoadFailed] = useState(false);
 
     useEffect(() => {
         if (status !== 'authenticated') return;
         let live = true;
         void api<{ adult: boolean; mine: Mine | null }>(url).then((r) => {
-            if (!live || !r.ok) return;
+            if (!live) return;
+            if (!r.ok) return setLoadFailed(true);
             setAdult(r.data.adult);
             setSaved(r.data.mine);
             if (r.data.mine) setForm(r.data.mine);
             setLoaded(true);
-        }).catch(() => undefined);
+        }).catch(() => live && setLoadFailed(true));
         return () => {
             live = false;
         };
@@ -127,7 +129,8 @@ function Support({ round }: { round: RoundView }) {
     }
 
     if (status === 'loading') return null;
-    if (status === 'authenticated' && !loaded) return null;
+    // A failed load says so instead of silently dropping the whole block.
+    if (status === 'authenticated' && !loaded) return loadFailed ? <p role="alert" className={`${ui.card} text-[15px] text-color_text`}>{c.loadFailed}</p> : null;
     return (
         <section aria-labelledby="lp-follow" className={`${ui.card} space-y-5`}>
             <h2 id="lp-follow" className={ui.h2}>{c.followTitle}</h2>

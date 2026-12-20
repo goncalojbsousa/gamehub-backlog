@@ -25,7 +25,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     // P0: only known rule numbers; a cited rule marks its gate as failed.
     const rules = needsRules(action) ? cleanRuleCodes(parsed.data.rules ?? []) : [];
 
-    const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true, qaGates: true, declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } } } }).catch(() => null);
+    const row = await prisma.gameSubmission.findUnique({ where: { id }, select: { status: true, title: true, qaGates: true, studio: { select: { status: true } }, declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } } } }).catch(() => null);
     if (!row) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     const from = row.status as SubmissionStatus;
     const ruleFails = Object.fromEntries(gatesOfRules(rules).map((g) => [g, 'fail'])) as QaGates;
@@ -36,6 +36,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     // No signed rights declaration (sent before the terms existed): ask the studio to send it again.
     const declaration = row.declarations[0]?.declaration;
     if (action === 'approve' && !declaration) return NextResponse.json({ error: 'declaration_required' }, { status: 400 });
+    // A paused studio's game does not go live: nobody there can answer players or claims.
+    if (action === 'approve' && row.studio.status !== 'ACTIVE') return NextResponse.json({ error: 'studio_suspended' }, { status: 409 });
 
     const now = new Date();
     const data = {

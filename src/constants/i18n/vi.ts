@@ -2352,7 +2352,7 @@ const vi = {
     "roadmap.item.4.0.0.description":
         "Game9K cho mọi người chơi: mở là chơi, thấy rõ mình tiến bộ, và rủ bạn qua một đường link.",
     "roadmap.item.4.0.0.features.1":
-        "Hơn 1.500 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
+        "Hơn 1.970 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
     "roadmap.item.4.0.0.features.2":
         "Thẻ kết quả, kỷ lục và thách đấu bạn bè qua link",
     "roadmap.item.4.0.0.features.3":
@@ -2408,7 +2408,7 @@ const vi = {
     "about.reason2Title":
         "Game được chọn lọc",
     "about.reason2Text":
-        "Chỉ khoảng 300 game được lên kệ, chọn từ hơn 20.000 game của nhà phát hành. Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
+        "Hơn 1.970 game, chọn từ hơn 20.000 game của nhà phát hành; chỉ khoảng 300 game hay nhất được bày lên kệ. Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
     "about.reason3Title":
         "Chơi mà thấy mình tiến bộ",
     "about.reason3Text":
@@ -6108,6 +6108,30 @@ const vi = {
         "Tết Đinh Mùi 2027",
     "seo.event.lunarNewYear2027.description":
         "14 ngày vui Tết, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027): mỗi ngày một game. Chơi cùng nhóm bạn, nhận huy hiệu Tết 2027.",
+    "studio.err.withdrawLocked":
+        "Game này đã rút hoặc đã bị từ chối nên không rút được nữa. Hãy tải lại trang.",
+    "studio.err.claimLocked":
+        "Khiếu nại này đã có phản hồi hoặc đã được xử lý xong, nên không gửi phản đối thêm được.",
+    "studio.err.forbidden":
+        "Bạn không còn quyền với studio này: có thể bạn đã rời studio, hoặc studio đang tạm ngưng. Hãy tải lại trang Cổng studio.",
+    "studio.err.session":
+        "Phiên đăng nhập đã hết. Hãy đăng nhập lại rồi thử lần nữa; những gì bạn đã nhập vẫn còn trên trang này.",
+    "studio.err.message":
+        "Tin nhắn cần từ 1 tới 2.000 ký tự.",
+    "studio.err.suspended":
+        "Studio của game này đang tạm ngưng, nên chưa duyệt được. Mở lại studio trước rồi duyệt.",
+    "stq.staleState":
+        "Bài này vừa được người khác xử lý. Danh sách đã tải lại, hãy xem trạng thái mới.",
+    "stq.confirmApprove":
+        "Duyệt game này? Game sẽ hiện với người chơi thật để chạy thử 14 ngày.",
+    "stq.confirmReject":
+        "Từ chối game này? Studio chỉ được gửi lại một lần sau khi bị từ chối.",
+    "studio.offShelf":
+        "Đang không hiện trên kệ",
+    "studio.sent":
+        "Đã gửi game. Người kiểm tra sẽ trả lời trong tối đa {max} ngày làm việc; bạn theo dõi trạng thái và mục Phản hồi ngay dưới đây.",
+    "studio.err.rights":
+        "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
 };
 
 export type TranslationKey = keyof typeof vi;

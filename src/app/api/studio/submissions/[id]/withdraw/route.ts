@@ -17,7 +17,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
     const role = row && (await studioRole(user.id, row.studioId));
     if (!row || !role) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     if (role !== 'OWNER') return NextResponse.json({ error: 'owner' }, { status: 403 });
-    if (!canWithdraw(row.status as SubmissionStatus)) return NextResponse.json({ error: 'locked' }, { status: 409 });
+    if (!canWithdraw(row.status as SubmissionStatus)) return NextResponse.json({ error: 'withdraw_locked' }, { status: 409 });
 
     const now = new Date();
     const ok = await prisma.$transaction(async (tx) => {
@@ -26,7 +26,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
         await tx.catalogGame.updateMany({ where: { submissionId: id }, data: { active: false, updatedAt: now } });
         return true;
     });
-    if (!ok) return NextResponse.json({ error: 'locked' }, { status: 409 });
+    if (!ok) return NextResponse.json({ error: 'withdraw_locked' }, { status: 409 });
     revalidateTag(CATALOG_TAG);
     return NextResponse.json({ ok: true });
 }

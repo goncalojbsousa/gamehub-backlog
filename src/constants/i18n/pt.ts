@@ -2350,7 +2350,7 @@ const pt: Catalogue = {
     "roadmap.item.4.0.0.description":
         "Game9K para todos: abra e jogue, veja seu progresso e chame amigos com um link.",
     "roadmap.item.4.0.0.features.1":
-        "Mais de 1.500 jogos instantâneos, selecionados pela nota de qualidade Q",
+        "Mais de 1.970 jogos instantâneos, selecionados pela nota de qualidade Q",
     "roadmap.item.4.0.0.features.2":
         "Cartões de resultado, recordes e desafios entre amigos por link",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const pt: Catalogue = {
     "about.reason2Title":
         "Jogos selecionados",
     "about.reason2Text":
-        "Só cerca de 300 jogos chegam às prateleiras, entre mais de 20 mil das editoras. A nota de qualidade vem de como as pessoas jogam e da velocidade de carregamento; toque para ver por quê. Uma pessoa revisa cada jogo enviado pelos estúdios.",
+        "Mais de 1.970 jogos, escolhidos entre mais de 20 mil das editoras; só cerca de 300 dos melhores chegam às prateleiras. A nota de qualidade vem de como as pessoas jogam e da velocidade de carregamento; toque para ver por quê. Uma pessoa revisa cada jogo enviado pelos estúdios.",
     "about.reason3Title":
         "Jogue e veja sua evolução",
     "about.reason3Text":
@@ -6106,6 +6106,30 @@ const pt: Catalogue = {
         "Ano Novo Lunar 2027",
     "seo.event.lunarNewYear2027.description":
         "14 dias de festa do Ano Novo Lunar, de 30 de janeiro a 12 de fevereiro de 2027: um jogo por dia. Jogue com os amigos e ganhe a medalha do Ano Novo Lunar 2027.",
+    "studio.err.withdrawLocked":
+        "Este jogo já foi retirado ou recusado, então não pode ser retirado. Recarregue a página.",
+    "studio.err.claimLocked":
+        "Esta reclamação já tem resposta ou está encerrada, então não é possível enviar outra objeção.",
+    "studio.err.forbidden":
+        "Você não tem mais acesso a este estúdio: talvez tenha saído dele ou ele esteja pausado. Recarregue o portal de estúdios.",
+    "studio.err.session":
+        "Sua sessão expirou. Entre novamente e tente outra vez; o que você digitou continua nesta página.",
+    "studio.err.message":
+        "A mensagem precisa ter de 1 a 2.000 caracteres.",
+    "studio.err.suspended":
+        "O estúdio deste jogo está pausado, então ele não pode ser aprovado. Reative o estúdio primeiro.",
+    "stq.staleState":
+        "Outra pessoa acabou de tratar este envio. A lista foi recarregada; confira o novo estado.",
+    "stq.confirmApprove":
+        "Aprovar este jogo? Ele será mostrado a jogadores reais num teste de 14 dias.",
+    "stq.confirmReject":
+        "Recusar este jogo? Depois de uma recusa, o estúdio só pode reenviá-lo uma vez.",
+    "studio.offShelf":
+        "Fora da vitrine agora",
+    "studio.sent":
+        "Jogo enviado. Um revisor responderá em até {max} dias úteis; acompanhe o status e o tópico de Retorno abaixo.",
+    "studio.err.rights":
+        "Ainda falta a parte de direitos: marque \"sem conflito de direitos\" e aceite os termos; um jogo de código aberto precisa de uma licença aceita.",
 };
 
 export default pt;

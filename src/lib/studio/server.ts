@@ -88,7 +88,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     name: true,
                     contactEmail: true,
                     status: true,
-                    games: { select: { slug: true, title: true } },
+                    games: { select: { slug: true, title: true, active: true } },
                     declarations: { orderBy: { createdAt: 'desc' }, take: 1, select: { declaration: true } },
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
@@ -151,6 +151,8 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 canResubmit: studio.status === 'ACTIVE' && canResubmit(status, s.rejectedCount),
                 canWithdraw: role === 'OWNER' && studio.status === 'ACTIVE' && canWithdraw(status),
                 gameSlug: s.gameSlug,
+                // Approved but hidden (a claim, a stop decision, a team removal): no "open game" link to an empty page.
+                live: status === 'APPROVED' && studio.games.some((g) => g.slug === s.gameSlug && g.active),
                 failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],
                 ruleCodes: status === 'CHANGES' || status === 'REJECTED' ? s.ruleCodes : [],
                 messages: counts.get(s.id) ?? 0,

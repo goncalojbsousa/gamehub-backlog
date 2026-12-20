@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: 'Chuyên môn · Game9K', robots: { i
 /** S4 · /admin/expert: the "Chuyên môn" area for admins (doc 17). Experts use /expert. */
 export default async function AdminExpertPage() {
     const v = await currentViewer();
-    if (!v) redirect('/auth/sign-in');
+    if (!v) redirect('/auth/sign-in?callbackUrl=%2Fadmin%2Fexpert');
     if (!v.isAdmin) redirect(v.expert ? '/expert' : '/');
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">

@@ -55,10 +55,16 @@ interface Row {
     waitingDays: number;
 }
 
-const field = 'rounded-lg border border-border_detail bg-color_main px-2 py-1.5 text-sm text-color_text';
-const btn = 'rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50';
+// Phone first: 16px text (no iOS zoom on focus) and 44px targets, smaller from sm up.
+const field = 'min-h-11 rounded-lg border border-border_detail bg-color_main px-2 py-1.5 text-base text-color_text sm:min-h-0 sm:text-sm';
+const btn = 'min-h-11 rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50 sm:min-h-9';
 const ACTIONS: ReviewAction[] = ['take', 'changes', 'reject', 'approve'];
-const ERR: Record<string, TranslationKey> = { note_required: 'stq.noteRequired', gates_required: 'stq.gatesRequired' };
+const ERR: Record<string, TranslationKey> = {
+    note_required: 'stq.noteRequired',
+    gates_required: 'stq.gatesRequired',
+    bad_state: 'stq.staleState',
+    studio_suspended: 'studio.err.suspended',
+};
 
 async function call<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; data: T & { error?: string } }> {
     const res = await fetch(url, {
@@ -124,6 +130,8 @@ export function StudioPanel() {
         const rules = picked[row.id] ?? [];
         const check = reviewTransition(row.status, action, text, mergeQaGates(row.qaGates, patch), rules);
         if (!check.ok) return setError(check.error === 'rules_required' ? c.errRulesRequired : t(ERR[check.error] ?? 'cur.error'));
+        // Approving puts a game in front of players and rejecting uses the studio's last try: ask once.
+        if ((action === 'approve' || action === 'reject') && !window.confirm(t(action === 'approve' ? 'stq.confirmApprove' : 'stq.confirmReject'))) return;
         setBusy(row.id);
         setError(null);
         const r = await call<{ status: string }>(`/api/admin/studio/submissions/${row.id}`, {
@@ -131,6 +139,7 @@ export function StudioPanel() {
             body: JSON.stringify({ action, ...(text ? { note: text } : {}), ...(patch ? { gates: patch } : {}), ...(rules.length ? { rules } : {}) }),
         });
         setBusy(null);
+        if (r.data.error === 'bad_state') void loadQueue(); // someone else moved it first: show where it is now
         if (!r.ok) return setError(r.data.error === 'declaration_required' ? c.declNone : r.data.error === 'rules_required' ? c.errRulesRequired : t(ERR[r.data.error ?? ''] ?? 'cur.error'));
         setPicked((all) => ({ ...all, [row.id]: [] }));
         void loadQueue();
@@ -184,7 +193,7 @@ export function StudioPanel() {
                             type="button"
                             aria-pressed={status === s}
                             onClick={() => setStatus(s)}
-                            className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
+                            className={`min-h-11 rounded-full border px-3 py-1.5 text-sm font-medium sm:min-h-9 ${
                                 status === s ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main' : 'border-border_detail text-color_text hover:bg-color_hover'
                             }`}
                         >
@@ -262,7 +271,7 @@ export function StudioPanel() {
                                                                         role="radio"
                                                                         aria-checked={value === v}
                                                                         onClick={() => setVerdicts((all) => ({ ...all, [r.id]: { ...all[r.id], [g]: v } }))}
-                                                                        className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
+                                                                        className={`min-h-11 min-w-11 rounded-md border px-2 py-0.5 text-xs font-medium sm:min-h-8 ${
                                                                             value === v
                                                                                 ? v === 'pass'
                                                                                     ? 'border-emerald-600 bg-emerald-600 text-white'
@@ -297,7 +306,7 @@ export function StudioPanel() {
                                                                     return { ...all, [r.id]: on ? cur.filter((x) => x !== rule.code) : [...cur, rule.code] };
                                                                 })
                                                             }
-                                                            className={`rounded-md border px-2 py-1 text-xs ${on ? 'border-rose-600 bg-rose-600 text-white' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
+                                                            className={`min-h-11 rounded-md border px-2 py-1 text-xs sm:min-h-8 ${on ? 'border-rose-600 bg-rose-600 text-white' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
                                                         >
                                                             <span className="font-mono font-bold">{rule.code}</span> {(locale === 'vi' ? rule.vi : rule.en).title}
                                                         </button>

@@ -2350,7 +2350,7 @@ const es: Catalogue = {
     "roadmap.item.4.0.0.description":
         "Game9K para todos: abre y juega, ve tu progreso e invita amigos con un enlace.",
     "roadmap.item.4.0.0.features.1":
-        "Más de 1.500 juegos al instante, seleccionados por la puntuación de calidad Q",
+        "Más de 1970 juegos al instante, seleccionados por la puntuación de calidad Q",
     "roadmap.item.4.0.0.features.2":
         "Tarjetas de resultado, récords y retos a amigos por enlace",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const es: Catalogue = {
     "about.reason2Title":
         "Juegos seleccionados",
     "about.reason2Text":
-        "Solo unos 300 juegos llegan a los estantes, de más de 20 000 de los editores. La puntuación de calidad sale de cómo juega la gente y de la velocidad de carga; tócala para ver por qué. Una persona revisa cada juego de los estudios.",
+        "Más de 1970 juegos, elegidos entre más de 20 000 de los editores; solo unos 300 de los mejores llegan a los estantes. La puntuación de calidad sale de cómo juega la gente y de la velocidad de carga; tócala para ver por qué. Una persona revisa cada juego de los estudios.",
     "about.reason3Title":
         "Juega y mira cómo mejoras",
     "about.reason3Text":
@@ -6106,6 +6106,30 @@ const es: Catalogue = {
         "Año Nuevo Lunar 2027",
     "seo.event.lunarNewYear2027.description":
         "14 días de fiesta del Año Nuevo Lunar, del 30 de enero al 12 de febrero de 2027: un juego cada día. Juega con tus amigos y gana la insignia del Año Nuevo Lunar 2027.",
+    "studio.err.withdrawLocked":
+        "Este juego ya se retiró o fue rechazado, así que no se puede retirar. Recarga la página.",
+    "studio.err.claimLocked":
+        "Esta reclamación ya tiene respuesta o está cerrada, así que no se puede enviar otra objeción.",
+    "studio.err.forbidden":
+        "Ya no tienes acceso a este estudio: quizá lo dejaste o está en pausa. Recarga el portal de estudios.",
+    "studio.err.session":
+        "Tu sesión ha caducado. Inicia sesión de nuevo y vuelve a intentarlo; lo que escribiste sigue en esta página.",
+    "studio.err.message":
+        "El mensaje debe tener entre 1 y 2.000 caracteres.",
+    "studio.err.suspended":
+        "El estudio de este juego está en pausa, así que no se puede aprobar. Reactiva el estudio primero.",
+    "stq.staleState":
+        "Otra persona acaba de gestionar este envío. La lista se recargó; revisa su nuevo estado.",
+    "stq.confirmApprove":
+        "¿Aprobar este juego? Se mostrará a jugadores reales en una prueba de 14 días.",
+    "stq.confirmReject":
+        "¿Rechazar este juego? Tras un rechazo, el estudio solo puede volver a enviarlo una vez.",
+    "studio.offShelf":
+        "No está en la estantería ahora",
+    "studio.sent":
+        "Juego enviado. Un revisor responderá en un máximo de {max} días hábiles; sigue su estado y el hilo de Comentarios abajo.",
+    "studio.err.rights":
+        "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
 };
 
 export default es;

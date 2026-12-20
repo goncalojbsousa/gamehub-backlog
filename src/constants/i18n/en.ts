@@ -2350,7 +2350,7 @@ const en: Catalogue = {
     "roadmap.item.4.0.0.description":
         "Game9K for every player: open and play, see your progress, and bring friends with one link.",
     "roadmap.item.4.0.0.features.1":
-        "1,500+ instant-play games, curated by a quality score Q",
+        "1,970+ instant-play games, curated by a quality score Q",
     "roadmap.item.4.0.0.features.2":
         "Result cards, records and friend challenges by link",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const en: Catalogue = {
     "about.reason2Title":
         "Carefully chosen games",
     "about.reason2Text":
-        "Only about 300 games make the shelves, out of more than 20,000 from publishers. The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
+        "Over 1,970 games, chosen from more than 20,000 from publishers; only about 300 of the best make the shelves. The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
     "about.reason3Title":
         "Play and see yourself improve",
     "about.reason3Text":
@@ -6106,6 +6106,30 @@ const en: Catalogue = {
         "Lunar New Year 2027",
     "seo.event.lunarNewYear2027.description":
         "14 days of Lunar New Year fun, from 30 January to 12 February 2027: one game a day. Play with your friends and earn the Lunar New Year 2027 badge.",
+    "studio.err.withdrawLocked":
+        "This game was already withdrawn or rejected, so it can't be withdrawn. Please reload the page.",
+    "studio.err.claimLocked":
+        "This claim already has an answer or is closed, so no further objection can be sent.",
+    "studio.err.forbidden":
+        "You no longer have access to this studio: you may have left it, or it is paused. Please reload the studio portal.",
+    "studio.err.session":
+        "Your sign-in has expired. Sign in again and retry; what you typed is still on this page.",
+    "studio.err.message":
+        "A message needs 1 to 2,000 characters.",
+    "studio.err.suspended":
+        "This game's studio is paused, so it can't be approved. Reopen the studio first.",
+    "stq.staleState":
+        "Someone else just handled this submission. The list has reloaded; check its new state.",
+    "stq.confirmApprove":
+        "Approve this game? It will be shown to real players for a 14-day trial.",
+    "stq.confirmReject":
+        "Reject this game? The studio can send it again only once after a rejection.",
+    "studio.offShelf":
+        "Not on the shelf now",
+    "studio.sent":
+        "Game sent. A reviewer will answer within {max} working days; follow its status and the Feedback thread below.",
+    "studio.err.rights":
+        "Still missing in the rights section: tick \"no conflicting rights\" and accept the terms; an open-source game needs an accepted licence.",
 };
 
 export default en;

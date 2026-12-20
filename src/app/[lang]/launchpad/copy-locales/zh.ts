@@ -54,6 +54,7 @@ const zh: LaunchpadCopy = {
     minorNote: '选择金额和提前试玩仅限年满 18 岁的账号。',
     signIn: '登录后关注',
     failed: '没有保存，请再试一次。',
+    loadFailed: '无法加载你的选择，请刷新页面。',
 
     stTitle: '版本计划',
     stLead: '把下一个版本的计划放到 Launchpad 上，让玩家可以关注，也让 Game9K 或赞助方考虑资助。',

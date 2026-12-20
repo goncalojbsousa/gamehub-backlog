@@ -13,7 +13,7 @@
 
 ## 2. Điều có thật để nói (17/12/2026)
 
-- Hơn **2.000 game** HTML5 đã tuyển chọn, chia theo thể loại: giải đố, arcade, ghép 3, trí nhớ, đố vui, 2048, phiêu lưu, đua xe, hành động.
+- Hơn **1.970 game** HTML5 đã tuyển chọn, chia theo thể loại: giải đố, arcade, ghép 3, trí nhớ, đố vui, 2048, phiêu lưu, đua xe, hành động.
 - Game tự làm của Game9K, được phép quay cận cảnh:
   - Lật thẻ trí nhớ, Tính nhẩm 60 giây, Ghép số 2048, Chạm nhanh;
   - Ô ăn quan, Cờ caro, Xếp 5 bi cùng màu, Rắn săn mồi, Dò mìn, Nối số 1→25, Sudoku 4 mức;

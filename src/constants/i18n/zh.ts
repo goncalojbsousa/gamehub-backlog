@@ -2350,7 +2350,7 @@ const zh: Catalogue = {
     "roadmap.item.4.0.0.description":
         "面向所有玩家的 Game9K：打开即玩，看见自己的进步，一条链接约朋友。",
     "roadmap.item.4.0.0.features.1":
-        "1500+ 款即玩游戏，按质量分 Q 精选",
+        "1970+ 款即玩游戏，按质量分 Q 精选",
     "roadmap.item.4.0.0.features.2":
         "成绩卡、纪录和链接好友挑战",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const zh: Catalogue = {
     "about.reason2Title":
         "精选游戏",
     "about.reason2Text":
-        "从发行商的两万多款游戏中，只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
+        "从发行商的两万多款游戏中精选了 1970 多款，其中只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
     "about.reason3Title":
         "边玩边看到进步",
     "about.reason3Text":
@@ -6106,6 +6106,30 @@ const zh: Catalogue = {
         "2027 丁未春节",
     "seo.event.lunarNewYear2027.description":
         "14 天欢度春节，2027 年 1 月 30 日至 2 月 12 日：每天一款游戏。和朋友一起玩，获得 2027 春节徽章。",
+    "studio.err.withdrawLocked":
+        "这款游戏已撤回或已被拒绝，无法再撤回。请刷新页面。",
+    "studio.err.claimLocked":
+        "该投诉已有回复或已处理完毕，无法再提交异议。",
+    "studio.err.forbidden":
+        "你已无权访问该工作室：可能你已退出，或工作室已暂停。请刷新工作室门户。",
+    "studio.err.session":
+        "登录已过期。请重新登录后再试；你填写的内容仍保留在此页面。",
+    "studio.err.message":
+        "消息需为 1 到 2000 个字符。",
+    "studio.err.suspended":
+        "该游戏的工作室已暂停，暂时无法批准。请先恢复工作室。",
+    "stq.staleState":
+        "其他人刚处理了这份提交。列表已刷新，请查看新状态。",
+    "stq.confirmApprove":
+        "批准这款游戏？它将向真实玩家展示，进行 14 天试运行。",
+    "stq.confirmReject":
+        "拒绝这款游戏？被拒绝后，工作室只能再提交一次。",
+    "studio.offShelf":
+        "目前未上架",
+    "studio.sent":
+        "游戏已提交。审核人员会在 {max} 个工作日内回复；你可以在下方查看状态和“反馈”。",
+    "studio.err.rights":
+        "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
 };
 
 export default zh;

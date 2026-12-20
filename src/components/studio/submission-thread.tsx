@@ -9,7 +9,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import { MESSAGE_MAX, RESUBMIT_NO_NOTE, type SubmissionMessageView } from '@/src/lib/studio/rules';
+import type { TranslationKey } from '@/src/constants/translations';
 import { RuleChips } from './rule-chips';
+
+const THREAD_ERRORS: Record<number, TranslationKey> = { 400: 'studio.err.message', 401: 'studio.err.session', 403: 'studio.err.forbidden', 404: 'studio.err.missing' };
 
 interface Thread {
     messages: SubmissionMessageView[];
@@ -18,7 +21,7 @@ interface Thread {
 
 export function SubmissionThread({ endpoint, side, count = 0 }: { endpoint: string; side: 'STUDIO' | 'TEAM'; count?: number }) {
     const c = useStudioCopy();
-    const { locale } = useLanguage();
+    const { locale, t } = useLanguage();
     const [open, setOpen] = useState(false);
     const [thread, setThread] = useState<Thread | null>(null);
     const [text, setText] = useState('');
@@ -44,7 +47,9 @@ export function SubmissionThread({ endpoint, side, count = 0 }: { endpoint: stri
         const res = await fetch(endpoint, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ body }) });
         setBusy(false);
         if (res.status === 429) return setError(c.errBusy);
-        if (!res.ok) return setError(c.threadClosed);
+        // Only a 409 means the thread is closed; the rest say what really went wrong.
+        if (res.status === 409) return setError(c.threadClosed);
+        if (!res.ok) return setError(t(THREAD_ERRORS[res.status] ?? 'studio.err.generic'));
         setText('');
         await load();
     }
