@@ -6,9 +6,17 @@ description: Every Game9K URL path is English, lowercase, hyphenated and stable 
 # Game9K: mọi đường dẫn bằng tiếng Anh
 
 Chủ dự án (19/12/2026): "sửa tất cả các link đều phải tiếng English cho đồng bộ SEO quốc tế". Game9K có 12 ngôn ngữ, tiếng Việt là chính. **Chữ trên trang** theo ngôn ngữ của người chơi, còn **đường dẫn** thì luôn là tiếng Anh. Lý do:
-- một URL cho mọi ngôn ngữ thì hreflang và sitemap gọn;
+- tên đường dẫn giống nhau ở mọi ngôn ngữ, chỉ khác tiền tố, nên hreflang và sitemap gọn;
 - liên kết chia sẻ dùng được ở mọi nước;
 - không lỗi dấu tiếng Việt khi mã hoá URL (`%E1%BA%...`).
+
+## Tiền tố ngôn ngữ (chủ dự án, 20/12/2026; `docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md`)
+
+- Tiếng Việt ở gốc, không tiền tố: `/games`. 11 ngôn ngữ còn lại có tiền tố là mã ngôn ngữ: `/en/games`, `/ja/games`. `/vi/...` chuyển 308 về gốc.
+- Trang mới đặt trong `src/app/[lang]/`. Phần sau tiền tố vẫn theo các quy tắc dưới đây, giống nhau ở mọi ngôn ngữ (không dịch đường dẫn).
+- Link nội bộ dùng `Link` của `@/src/components/locale-link`, `useRouter`/`usePathname` của `@/src/lib/i18n/locale-router`, không dùng thẳng `next/link`, `next/navigation`. Ở máy chủ dùng `localePath(path, lang)`.
+- `/api`, `/g/`, file trong `public/`, sitemap, robots không có tiền tố.
+- Metadata trang công khai: `seoMetadata(page, values, { locale })` hoặc `pageMeta({ ..., locale })`, cho canonical tự trỏ và hreflang đủ 12 ngôn ngữ cùng `x-default`.
 
 ## Quy tắc đặt tên
 

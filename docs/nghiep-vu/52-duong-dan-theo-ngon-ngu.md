@@ -1,6 +1,6 @@
 # 52 · Đường dẫn riêng cho từng ngôn ngữ
 
-Ngày: 20/12/2026 · Nhánh: `claude/locale-paths` · Trạng thái: **giai đoạn 1 xong** (khảo sát, kế hoạch, hàm thuần kèm test). Giai đoạn 2 (di chuyển file) chỉ làm khi phiên điều phối báo.
+Ngày: 20/12/2026 · Nhánh: `claude/locale-paths` · Trạng thái: **giai đoạn 2 xong** (đã di chuyển file, sửa link, test). Mục 1–11 là kế hoạch ở giai đoạn 1; chỗ làm khác kế hoạch ghi ở mục 12.
 
 Liên quan: `docs/kiem-thu/2026-12-ky-thuat.md` (SEO-1, mục 9.2), skill `game9k-english-urls`, luật P11 (`docs/quy-tac/01-san-pham.md`), tài liệu 46.
 
@@ -212,3 +212,82 @@ Cookie `language` hiện đã được ghi (`locale-cookie-sync.tsx`) nên khôn
 6. Commit E: `LocaleLink`, `useLocaleRouter`, codemod link, nút đổi ngôn ngữ, chia sẻ/QR/push/email.
 7. Commit F: test (HTML đúng ngôn ngữ, hreflang, canonical, sitemap, đường cũ, đổi ngôn ngữ, mobile), `perf:budget`.
 8. Cập nhật skill `game9k-english-urls`, `docs/quy-tac/01` và `06` (ghi ngày).
+
+## 12. Giai đoạn 2: đã làm (20/12/2026)
+
+### Đã làm theo kế hoạch
+
+- Mọi trang chuyển vào `src/app/[lang]/` (commit chỉ có `git mv`, sau đó mới sửa nội dung). `generateStaticParams` ở layout trả 12 mã. Trang tạo sẵn tăng từ 171 lên 768 bản (`next build`). `/play/[id]` và `/games/v/...` vẫn là ISR.
+- Middleware (`src/lib/i18n/locale-route.ts`, thuần, có test):
+  - không tiền tố → rewrite sang `/vi/...`;
+  - `/vi/...` → 308 về gốc;
+  - người có cookie `language` (tự chọn) mở đường gốc → 307 một lần mỗi phiên (cookie `language_redirected`), chỉ khi là lần tải trang (`Sec-Fetch-Dest: document`, không phải RSC hay prefetch), không bao giờ với bot.
+- Chuỗi ngôn ngữ trong HTML:
+  - `src/lib/i18n/ssr-catalogue.ts` (chỉ máy chủ, bản trình duyệt là `ssr-catalogue-browser.ts`, thay bằng `NormalModuleReplacementPlugin` trong `next.config.mjs`) ghi lại khoá `t()` đã dùng và chèn chuỗi vào HTML bằng `useServerInsertedHTML`. Catalogue đầy đủ tải sau khi trang hiện.
+  - `usePageCopy` dùng `use()`: chữ riêng của trang có trong HTML, trình duyệt chờ file ngôn ngữ trước khi hydrate.
+- Metadata: `seoMetadata(page, values, { locale })`, `pageMeta({ …, locale })`, `metadataFor(...)` cho trang chỉ phụ thuộc ngôn ngữ. Canonical tự trỏ, hreflang 12 + `x-default`, `og:locale` theo ngôn ngữ. JSON-LD trang game và danh sách có `url` theo ngôn ngữ.
+- 19 khoá dịch mới (`tools/i18n/batches/locale-paths-seo.json`) cho tiêu đề và mô tả các trang trong sitemap trước đây cứng tiếng Việt: mô tả trang game, `/playground/box-puzzle`, `/playground/memory-cards`, `/playground/test-game`, `/journey/system/lab`, `/studio/rules`, `/studio/terms`, `/events/christmas-season`, hai sự kiện mùa.
+- Sitemap: mỗi trang 12 `<url>`, mỗi cái 13 `xhtml:link`. Robots chặn cả `/en/admin`…; `isPrivatePath` hiểu tiền tố.
+- Link: `@/src/components/locale-link` thay `next/link` (145 file). `useRouter` và `usePathname` của `@/src/lib/i18n/locale-router` thay bản của `next/navigation` (33 file). `usePathname` trả đường **không** tiền tố, nên mọi so sánh `startsWith('/play/')` giữ nguyên.
+- Đăng nhập quay về đúng ngôn ngữ (`callbackUrl` đi qua `localePath`), đăng xuất về trang chủ của ngôn ngữ đang xem.
+- `next.config.mjs`: rewrite `/games?…` và slug game tự làm có `/:lang(...)`; redirect id cũ của game tự làm có thêm bản có tiền tố.
+
+### Khác kế hoạch
+
+| Kế hoạch | Đã làm | Lý do |
+|---|---|---|
+| 6 `route.ts` trả JSON hoặc chuyển hướng ở lại gốc | Đi cùng vào `[lang]` | Middleware đơn giản hơn (không cần danh sách ngoại lệ). `fetch('/journey/system/ship')` vẫn chạy vì gốc rewrite sang `/vi/...`. `/en/random` chuyển sang game, không hại |
+| `[lang]/[...rest]` gọi `notFound()` | `src/app/global-not-found.tsx` (`experimental.globalNotFound`), bỏ `[lang]/not-found.tsx` | `[...rest]` nằm dưới `loading.tsx` nên trả 200. Giờ đường không khớp trả **404 thật** như trên main, trang 404 đúng ngôn ngữ (middleware gửi header `x-g9k-locale`), vẫn có ô tìm và nút 🚀 |
+| Nút đổi ngôn ngữ gọi `router.push` | Menu là 12 link thật (`<a hreflang>`), tải khi mở menu (`language-menu.tsx`) | Máy chủ dựng trang mới đúng ngôn ngữ. Gói JS mọi trang nhẹ đi khoảng 0,4 kB, bù cho phần `LocaleLink` thêm vào |
+| `LocaleCookieSync` ghi cookie theo ngôn ngữ trang | Cookie chỉ ghi khi người dùng tự chọn (menu, dòng gợi ý). Cookie cũ không có lựa chọn đi kèm (do đoán trước 20/12) bị xoá | Nếu ghi theo trang, mở một link tiếng Việt sẽ xoá lựa chọn tiếng Anh |
+| Nhãn 12 ngôn ngữ trong `locales.ts` | Tách sang `src/constants/locale-labels.ts`; `browserLocale`, `isBotAgent` sang `src/lib/i18n/browser-locale.ts` | Code chung của mọi trang chỉ còn danh sách mã |
+
+### Chưa làm (ghi để làm sau)
+
+- Trang riêng tư `noindex` (nhóm, admin, hồ sơ, hành trình…) vẫn có tiêu đề tiếng Việt cứng trong `metadata`; nội dung trang thì đã theo ngôn ngữ.
+- `redirect()` trong trang admin và chuyên gia (`/admin`, `/expert`) vẫn về đường gốc (tiếng Việt).
+- Link chia sẻ, mã QR, thông báo đẩy, email vẫn dùng đường gốc như trước (người nhận mở bản tiếng Việt, kèm dòng gợi ý nếu trình duyệt dùng ngôn ngữ khác). Không cần SQL.
+- `/events/<slug lạ>` vẫn trả 200 (soft-404 có từ trước, K-3), không đổi.
+
+### Kiểm tra
+
+- `tests/player/locale-paths.test.ts`: đường dẫn, middleware, bot, robots, metadata, sitemap.
+- `tests/mobile/locale-paths.test.mjs` (trên bản build): 12 ngôn ngữ trả `<html lang dir>`, `<title>` và chữ footer đúng, canonical tự trỏ, 13 hreflang; trang chủ và trang game; đường cũ là tiếng Việt, `/vi/` 308; 404 thật; sitemap 12 bản và `x-default`; chuyển 307 một lần; menu đổi ngôn ngữ đổi đường dẫn; điện thoại không cuộn ngang, không lỗi hydrate ở `/en`, `/ar/events`, `/ja/play`, `/ru/chip`, `/hi/studio`.
+
+### `perf:budget` (kB gzip, cùng máy, cùng thư mục)
+
+| Trang | Trước | Sau | Ngân sách |
+|---|---|---|---|
+| `/` | 186.5 | 186.4 | 190 |
+| `/play/[id]` | 209.4 | 209.3 | 210 |
+| `/play` | 172.4 | 172.2 | 180 |
+| `/search` | 184.0 | 183.8 | 190 |
+| `/events` | 173.8 | 173.6 | 180 |
+| `/events/sky/[id]` | 171.9 | 171.7 | 180 |
+| `/events/christmas-season` | 169.1 | 169.0 | 175 |
+| `/daily` | 166.0 | 165.9 | 175 |
+| `/chip` | 172.7 | 172.5 | 175 |
+| `/chip/home` | 170.3 | 170.2 | 175 |
+| `/chip/garage` | 166.9 | 166.8 | 175 |
+| `/chip/family` | 159.4 | 159.3 | 165 |
+| `/leaderboard` | 159.7 | 159.6 | 165 |
+| `/games/v/[list]/[sort]/[page]` | 166.2 | 166.1 | 175 |
+| `/me/time` | 161.8 | 161.7 | 165 |
+| `/friends/[id]` | 217.8 | 217.6 | 220 |
+| `/friends/[id]/planet` | 154.5 | 154.5 | 155 |
+| `/friends/[id]/story` | 162.5 | 162.4 | 170 |
+| `/friends/[id]/story/[chapter]` | 160.9 | 160.8 | 170 |
+| `/friends` | 166.2 | 166.1 | 170 |
+| `/universe` | 163.8 | 163.7 | 170 |
+| `/universe/[groupId]` | 165.9 | 165.8 | 170 |
+| `/friends/[id]/journey/system` | 174.9 | 174.7 | 180 |
+| `/friends/[id]/journey/[planet]` | 175.0 | 174.9 | 180 |
+| `/journey/system` | 174.9 | 174.7 | 180 |
+| `/journey/[planet]` | 175.0 | 174.9 | 180 |
+| `/journey/system/lab` | 181.9 | 181.7 | 185 |
+| `/friends/[id]/journey/system/lab` | 181.9 | 181.7 | 185 |
+| `/journey/sky` | 166.5 | 166.3 | 175 |
+| `/studio` | 199.3 | 199.1 | 205 |
+| `/gamification` | 165.6 | 165.5 | 170 |
+| `/(legal)/parents` | 159.7 | 159.6 | 165 |
+| `/support` | 165.3 | 165.2 | 170 |
