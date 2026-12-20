@@ -55,6 +55,28 @@ const it: InsightsCopy = {
         'Ritorno al giorno 7: lo stesso, riaprendolo il giorno N+7. Contano solo le persone che hanno giocato per la prima volta almeno 7 giorni prima dell’ultimo giorno, quindi il campione è più piccolo.',
         'Percentile: la quota di giochi del genere con un valore più basso del tuo (i pareggi contano la metà).',
     ],
+    via: {
+        title: 'Il link del tuo studio',
+        lead: 'Condividi questo link per portare giocatori al tuo gioco. I giocatori che arrivano da qui vengono contati a parte, come base per i ricavi dai giocatori portati dal tuo studio quando Game9K inizierà a condividere i ricavi (vedi le condizioni per gli studi).',
+        studio: 'Studio {name}',
+        copy: 'Copia link',
+        copied: 'Copiato',
+        window: 'Ultimi {days} giorni: {from} – {to}, ora del Vietnam.',
+        colGame: 'Gioco',
+        colOpens: 'Aperture del link',
+        colSessions: 'Sessioni',
+        colMinutes: 'Minuti giocati',
+        colPerSession: 'Minuti / sessione',
+        privacy: 'Si contano solo i totali giornalieri: niente cookie, e non si registra chi ha cliccato. I browser con Global Privacy Control o Do Not Track attivo non vengono contati. Ogni cella sotto {k} è indicata come "dati insufficienti".',
+        rules: 'Niente clic a pagamento, né regali, punti o oggetti ai giocatori per aver cliccato il link. Le anteprime di robot e app di chat non vengono contate.',
+        how: [
+            'Aperture del link: volte in cui la pagina di gioco è stata aperta con ?via=<codice>, al massimo 5 per dispositivo, gioco e giorno.',
+            'Sessioni: una persona che gioca al gioco in un giorno, quando la prima apertura del gioco quel giorno è arrivata dal link.',
+            'Minuti giocati: tempo di gioco inviato da una pagina aperta tramite il link, entro 6 ore dalla partita.',
+        ],
+        none: 'Il tuo studio non ha ancora un gioco online su Game9K. Quando un gioco viene approvato, il suo link compare qui.',
+        notAvailable: 'Ancora nessun numero dal link dello studio. Torna più tardi.',
+    },
 };
 
 export default it;

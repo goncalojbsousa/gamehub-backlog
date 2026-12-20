@@ -115,6 +115,10 @@ Một số câu đã có câu trả lời một phần từ văn bản. Câu tr�
 15. Khách chưa đăng nhập tự chọn khoảng tuổi (Dưới 13 / 13–15 / 16–17 / 18+). Khoảng tuổi chỉ lưu trong trình duyệt của khách (`localStorage`), Game9K không thu về máy chủ, không gắn với mã người chơi, không gửi cho bên nào, và chỉ dùng trên chính máy đó để áp giới hạn giờ theo NĐ 147. Việc này có phải là "xử lý dữ liệu cá nhân của trẻ em" theo Luật 91 và NĐ 330 Điều 60 không? Nếu có, có cần đồng ý của cha mẹ (với trẻ dưới 7 tuổi) hoặc đồng ý kép (từ đủ 7 tuổi) trước khi hỏi không? Một dòng "Chỉ lưu trên máy này, không gửi đi đâu." ngay dưới câu hỏi đã đủ là thông báo chưa?
 16. Áp giới hạn giờ theo tuổi **tự khai** của khách (không xác minh) có đủ cho NĐ 147 không, hay phải có bước xác minh như câu 4? Chủ dự án đã chốt tạm giữ cách tự khai.
 
+**Link riêng của studio (thêm 20/12/2026, `57-ho-so-ra-mat-va-link-studio.md`)**
+
+17. Khi người chơi mở `/play/<game>?via=<mã studio>`, máy chủ cộng vào số tổng theo ngày (lượt mở; phiên và phút chơi đọc từ header `Referer` lúc đồng bộ sự kiện vốn đã ghi cho dịch vụ). Không cookie, không ghi lên máy, không lưu người nào đến từ link nào; bỏ qua trình duyệt bật GPC/DNT. Việc này có cần căn cứ hay đồng ý riêng theo Luật 91 không? Nếu muốn đếm số người khác nhau hay D1/D7 của nhóm này thì cần mục đồng ý riêng nào?
+
 ## 6. Việc tiếp theo
 
 1. Đối chiếu các điều khoản đã dẫn ở mục 1 với PDF gốc.

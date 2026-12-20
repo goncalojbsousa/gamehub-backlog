@@ -14,6 +14,7 @@ import type { CategoryInsight, HourInsight, OwnGameInsight, StudioInsights } fro
 import { StudioGate, api } from '../studio-shared';
 import { Hero, Icon, Wrap, ui } from '@/src/components/studio-ui';
 import { fill, useInsightsCopy, type InsightsCopy } from './copy';
+import { Via } from './via-section';
 
 type State = 'loading' | 'ok' | 'age' | 'no_studio' | 'error';
 
@@ -95,6 +96,7 @@ export function InsightsView() {
                         </aside>
                     </div>
                 )}
+                {(state === 'ok' || state === 'error') && <Via />}
             </Wrap>
         </>
     );

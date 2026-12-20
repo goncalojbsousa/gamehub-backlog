@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import type { NextFetchEvent, NextRequest } from 'next/server';
 import playIds from '@/src/data/play-ids.json';
 import { playParamKnown } from '@/src/lib/catalog/play-known';
 import { CSP_REPORT_GROUP, CSP_REPORT_PATH, cspHeader } from '@/src/lib/security/csp';
+import { countViaOpen } from '@/src/lib/studio/via-edge';
 
 const KNOWN_PLAY_IDS: ReadonlySet<string> = new Set(playIds as string[]);
 /** A path that matches no route: Next answers it with not-found.tsx and a real 404. */
@@ -14,11 +15,15 @@ const NOT_FOUND_PATH = '/_g9k-not-found';
  * @param request - The incoming Next.js request object
  * @returns NextResponse with security headers applied
  */
-export function middleware(request: NextRequest) {
+export function middleware(request: NextRequest, event: NextFetchEvent) {
   // Soft-404 fix: a /play/<id> no game can have gets a real 404 here, before
   // the page streams behind the root loading screen with a 200 already sent.
   const play = /^\/play\/([^/]+)\/?$/.exec(request.nextUrl.pathname);
   const unknownGame = play !== null && !playParamKnown(play[1], KNOWN_PLAY_IDS);
+
+  // G5: an open of a studio link (/play/<game>?via=<code>) adds 1 to that studio's
+  // daily total in the background; the page itself is unchanged (src/lib/studio/via-edge.ts).
+  if (!unknownGame) countViaOpen(request, event);
 
   // Create response object to modify headers
   const response = unknownGame ? NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url)) : NextResponse.next();
