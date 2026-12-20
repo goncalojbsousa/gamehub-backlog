@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { CHIP_LAUNCH_KEY, PICKS_ASKED, PICKS_SHOWN, type LaunchPick } from './shared';
+import { CHIP_LAUNCH_KEY, PICKS_SHOWN, type LaunchPick, type LaunchPicks } from './shared';
 import { KID_ATTR } from '@/src/lib/catalog/minor-blocked';
 
 /**
@@ -27,7 +27,7 @@ import { KID_ATTR } from '@/src/lib/catalog/minor-blocked';
  */
 const Stage = dynamic(() => import('./stage'), { ssr: false });
 
-type Picks = { key: string; games: LaunchPick[] | null; failed: boolean };
+type Picks = { key: string; games: LaunchPicks | null; failed: boolean };
 
 /**
  * `variant`:
@@ -101,13 +101,13 @@ export function ChipLaunch({
     useEffect(() => {
         if (!want || picks.key === key) return;
         const controller = new AbortController();
-        const params = new URLSearchParams({ count: String(PICKS_ASKED) });
+        const params = new URLSearchParams({ count: String(PICKS_SHOWN) });
         if (category) params.set('category', category);
         fetch(`/api/random-picks?${params}`, { signal: controller.signal, cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-            .then((data: { games: LaunchPick[] }) => setPicks({ key, games: data.games, failed: false }))
+            .then((data: LaunchPicks) => setPicks({ key, games: data, failed: false }))
             .catch((e: unknown) => {
-                if ((e as Error).name !== 'AbortError') setPicks({ key, games: [], failed: true });
+                if ((e as Error).name !== 'AbortError') setPicks({ key, games: { games: [], forMinors: [] }, failed: true });
             });
         return () => controller.abort();
     }, [want, key, category, picks.key]);
@@ -136,7 +136,11 @@ export function ChipLaunch({
 
     const drawn = picks.key === key ? picks.games : null;
     // Memoised: the stage starts over whenever its list changes, so a new array on every render would cut a landing short.
-    const games = useMemo(() => (drawn ? drawn.filter((g) => !(kid && g.tp)).slice(0, PICKS_SHOWN) : null), [drawn, kid]);
+    const games = useMemo(
+        // EMB-1: the draw without GamePix for a player known to be under 18; `tp` is checked again in case of an old answer.
+        () => (drawn ? (kid ? drawn.forMinors : drawn.games).filter((g) => !(kid && g.tp)).slice(0, PICKS_SHOWN) : null),
+        [drawn, kid]
+    );
     const skipHref = category ? `/play/random?category=${encodeURIComponent(category)}` : '/play/random';
 
     return (

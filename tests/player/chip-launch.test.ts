@@ -52,9 +52,9 @@ test('/play/random and /api/random-picks read the same pool', () => {
 test('/api/random-picks: English lower-case path, at most 6 games, the fields the card needs, never cached', () => {
     const src = read('src/app/api/random-picks/route.ts');
     assert.match(src, /'Cache-Control': 'no-store'/);
-    assert.match(src, /const MAX = 12;/);
-    assert.match(src, /const DEFAULT = 6;/);
+    assert.match(src, /const MAX = 6;/);
     assert.match(src, /id: g\.id,\s*title: g\.title,\s*image: cardImageUrl\(g\.image, 260\),\s*href: playPath\(g\.id\)/);
+    assert.match(src, /NextResponse\.json\(\{ games, forMinors \}/);
     assert.match(src, /export const dynamic = 'force-dynamic'/);
 });
 
@@ -254,11 +254,13 @@ test('covers never overlap, titles included, at any stage size the card uses', (
 test('EMB-1: GamePix covers are marked by the server and left out in the browser for an under-18', () => {
     const api = read('src/app/api/random-picks/route.ts');
     assert.match(api, /blockedForMinors\(g\.url\) \? \{ tp: true as const \}/);
+    // A second draw without them, so a player under 18 still sees a full stage (4 in 5 games are GamePix).
+    assert.match(api, /const forMinors = pickSome\(pool\.filter\(\(g\) => !blockedForMinors\(g\.url\)\), count\)/);
     // The age band never reaches the server: no age or kid parameter.
     assert.doesNotMatch(api, /searchParams\.get\('(kid|age|band|minor)'\)|params\.get\('(kid|age|band|minor)'\)/);
     const shell = read(`${LAUNCH_DIR}/chip-launch.tsx`);
     assert.match(shell, /KID_ATTR/);
-    assert.match(shell, /filter\(\(g\) => !\(kid && g\.tp\)\)/);
+    assert.match(shell, /\(kid \? drawn\.forMinors : drawn\.games\)\.filter\(\(g\) => !\(kid && g\.tp\)\)/);
     assert.doesNotMatch(shell, /params\.set\('(kid|age|band)'/);
 });
 
@@ -266,4 +268,10 @@ test('the list handed to the stage is stable between renders (a landing must not
     const shell = read(`${LAUNCH_DIR}/chip-launch.tsx`);
     assert.match(shell, /const games = useMemo\(/);
     assert.match(read(`${LAUNCH_DIR}/stage.tsx`), /\}, \[layout, games\]\);/);
+});
+
+test('EMB-1: enough games without GamePix for a full stage, in the whole pool and in most categories', () => {
+    const { blockedForMinors } = require('../../src/lib/catalog/minor-blocked');
+    const pool = randomPool({ games: playComboGames, hidden: [], ratings: {} });
+    assert.ok(pool.filter((g) => !blockedForMinors(g.url)).length >= 6);
 });

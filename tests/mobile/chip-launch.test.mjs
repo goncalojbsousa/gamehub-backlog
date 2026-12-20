@@ -203,10 +203,12 @@ for (const engine of ENGINES) {
                 const asked = [];
                 page.on('request', (r) => r.url().includes('/api/random-picks') && asked.push(r.url()));
                 await openPlay(page);
+                // Kid mode is set by an effect after the page starts; on a busy machine it can come after the covers.
+                await page.waitForFunction(() => document.documentElement.hasAttribute('data-kid'), null, { timeout: 20_000 });
                 await page.getByTestId('chip-launch-cover').first().waitFor({ timeout: 20_000 });
-                assert.ok(await page.evaluate(() => document.documentElement.hasAttribute('data-kid')), 'kid mode on');
+                await page.waitForTimeout(200);
                 const images = await page.getByTestId('chip-launch-cover').evaluateAll((els) => els.map((e) => e.querySelector('img').getAttribute('src')));
-                assert.ok(images.length >= 1);
+                assert.equal(images.length, 4, 'a full stage, from the draw without GamePix');
                 assert.deepEqual(images.filter((src) => /gamepix\.com/.test(src)), []);
                 assert.ok(asked.every((u) => !/kid|age|band|minor/.test(new URL(u).search)), asked.join(' '));
                 assert.deepEqual(errors, []);

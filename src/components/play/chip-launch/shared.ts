@@ -11,16 +11,20 @@ export interface LaunchPick {
     image: string;
     /** playPath(id) */
     href: string;
-    /**
-     * Its player tracks before consent (EMB-1, src/lib/catalog/minor-blocked.ts):
-     * left out on this device while html[data-kid] is set. The age band never
-     * leaves the device, so the server marks and the browser filters.
-     */
+    /** Its player tracks before consent (EMB-1, src/lib/catalog/minor-blocked.ts). */
     tp?: true;
 }
 
-/** Covers asked of /api/random-picks: room to leave the marked ones out and still show six. */
-export const PICKS_ASKED = 12;
+/**
+ * /api/random-picks: `games` from the whole pool, `forMinors` without the
+ * games marked `tp`. The card takes `forMinors` while html[data-kid] is set:
+ * the age band never leaves the device, so the server sends both.
+ */
+export interface LaunchPicks {
+    games: LaunchPick[];
+    forMinors: LaunchPick[];
+}
+
 /** Covers on the stage at most. */
 export const PICKS_SHOWN = 6;
 

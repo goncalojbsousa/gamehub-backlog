@@ -31,13 +31,13 @@ Bổ sung cùng ngày: tên chính thức là **"Chip bay tìm Game9K"** (tiêu 
 
 ## Dữ liệu
 
-- `GET /api/random-picks?category=&count=6` (tối đa 6), trả `id`, `title`, `image` (đã qua `cardImageUrl`), `href` (`playPath`), `Cache-Control: no-store`.
+- `GET /api/random-picks?category=&count=6` (tối đa 6), trả `{ games, forMinors }`, mỗi game có `id`, `title`, `image` (đã qua `cardImageUrl`), `href` (`playPath`), `tp` nếu là GamePix; `Cache-Control: no-store`.
 - Nhóm game dùng chung với `/play/random`: `randomPool` trong `src/lib/catalog/random-pool.ts` (≤ 12+, không game ẩn, không game đang chơi, theo danh mục). Luật mới (ví dụ ẩn một nguồn game với người dưới 18) thêm qua tham số `keep` để cả hai nơi cùng áp.
 
 ## Hiệu năng
 
 - Thanh điều hướng tải nút 🚀 bằng `import()` ngay sau khi trang chạy, trừ ở trang chơi game (`nav-chip-fly.tsx`). Chữ của nút ở nhóm `nav`. Hộp thoại, thẻ và canvas tải bằng `import()` khi bấm lần đầu.
-- Người chơi dưới 18 trên máy này (`html[data-kid]`, EMB-1): API đánh dấu game GamePix (`tp`), thẻ bỏ chúng ở trình duyệt. Khoảng tuổi không bao giờ gửi lên máy chủ; thẻ xin 12 game để vẫn còn 6.
+- Người chơi dưới 18 trên máy này (`html[data-kid]`, EMB-1): API trả hai bộ rút, `games` từ cả nhóm và `forMinors` từ các game không phải GamePix (khoảng 4/5 kho là GamePix, nên chỉ lọc bộ chung thì trẻ thường còn 0–2 ảnh bìa). Trình duyệt chọn bộ theo `html[data-kid]`; khoảng tuổi không bao giờ gửi lên máy chủ.
 
 - Vỏ thẻ nằm trong lần tải đầu của `/play` (ngân sách mới 180 kB). Trò canvas (~4,5 kB gzip) chỉ tải khi thẻ sắp vào màn hình hoặc khi chạm. Số trước/sau của mọi trang ghi trong PR #216.
 - Canvas 2D tự viết, vẽ theo `devicePixelRatio`; vòng lặp khung hình chỉ chạy khi có chuyển động và dừng khi thẻ ra khỏi màn hình hoặc chuyển tab.
