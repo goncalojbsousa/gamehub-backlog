@@ -19,6 +19,7 @@
 import Link from 'next/link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import { useOnlineCoop } from '@/src/components/coop/use-online-coop';
 import { playPath } from '@/src/data/own-games';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
 // The game's own config: its `coopEnabled` switch also hides "Chơi cùng bạn" here (one place to turn co-op off).
@@ -94,7 +95,10 @@ function useTrack(where: string) {
 export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEvent; feature: SeasonFeature; title: string }) {
     const { t } = useLanguage();
     const name = useFeatureName(title);
+    const online = useOnlineCoop();
     const track = useTrack('home');
+    // Online rooms: a signed-in adult with a birth year only (src/lib/coop/online.ts).
+    const coop = coopOn(feature) && online;
     const href = playPath(feature.id);
     return (
         <div className="group relative aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-[#1d1631] shadow-lg ring-2 ring-red-500/70 sm:aspect-auto">
@@ -118,7 +122,7 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
                         <PlayIcon />
                         {t('daily.play')}
                     </Link>
-                    {coopOn(feature) ? (
+                    {coop ? (
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
@@ -138,7 +142,10 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
 export function SeasonFeatureCard({ event, feature, title, where }: { event: SeasonalEvent; feature: SeasonFeature; title: string; where: 'events' | 'event' }) {
     const { t } = useLanguage();
     const name = useFeatureName(title);
+    const online = useOnlineCoop();
     const track = useTrack(where);
+    // Online rooms: a signed-in adult with a birth year only (src/lib/coop/online.ts).
+    const coop = coopOn(feature) && online;
     const href = playPath(feature.id);
     return (
         <section
@@ -166,7 +173,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         <PlayIcon />
                         {t('daily.play')}
                     </Link>
-                    {coopOn(feature) ? (
+                    {coop ? (
                         <Link
                             href={coopHref(feature)}
                             onClick={() => track(feature.id, 'coop')}
@@ -177,7 +184,7 @@ export function SeasonFeatureCard({ event, feature, title, where }: { event: Sea
                         </Link>
                     ) : null}
                 </div>
-                {coopOn(feature) ? <p className="mt-2 text-xs text-zinc-300">{t('snowplow.coopHint')}</p> : null}
+                {coop ? <p className="mt-2 text-xs text-zinc-300">{t('snowplow.coopHint')}</p> : null}
             </div>
         </section>
     );
