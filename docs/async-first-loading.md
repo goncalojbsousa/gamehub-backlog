@@ -79,7 +79,7 @@ Each awaited read adds its latency to TTFB.
 
 **Fix:** `Promise.all` for everything that does not depend on another result;
 keep only true dependencies sequential, and put the heavy step (IGDB) last.
-Example: `src/app/api/profile/getInitialData/route.ts` — viewer + counts +
+Example: `src/app/api/profile/initial-data/route.ts` — viewer + counts +
 rows in one wave, reviews in the second, single IGDB batch deliberately last.
 
 ### 4. Repeated `auth()` in one request

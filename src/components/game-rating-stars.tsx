@@ -28,7 +28,7 @@ export const GameRatingStars: React.FC<GameRatingStarsProps> = ({ target, emptyH
   useEffect(() => {
     const fetchRating = async () => {
       try {
-        const response = await fetch(`/api/game/getGameRating?${targetQs}`);
+        const response = await fetch(`/api/game/rating?${targetQs}`);
         if (response.ok) {
           const data = await response.json();
           setRatingData(data);

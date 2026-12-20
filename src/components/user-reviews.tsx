@@ -123,7 +123,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         if (igdbIds.length === 0) return;
 
         try {
-            const response = await fetch('/api/game/getGameByIds', {
+            const response = await fetch('/api/game/by-ids', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

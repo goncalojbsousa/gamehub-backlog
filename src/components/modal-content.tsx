@@ -102,7 +102,7 @@ export const ModalContent: React.FC<ModalProps> = ({ isModalOpen, closeModal, se
             const userId = await getUserId();
 
             // Make API request to update game status
-            const response = await fetch('/api/game/updateGameStatus', {
+            const response = await fetch('/api/game/update-status', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
