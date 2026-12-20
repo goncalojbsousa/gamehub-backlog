@@ -90,6 +90,9 @@ test('bottom-left, clear of the safe areas; steps aside for the bars and notes i
     // Thumb-sized: the ship 56px, the tuck button a 44px target.
     assert.match(css, /\.chip-ship-btn \{[^}]*width: 56px;[^}]*height: 56px;/);
     assert.match(css, /\.chip-ship-tuck \{[^}]*width: 44px;[^}]*height: 44px;/);
+    // A tab level with the ship, not a ✕ above it (it sat on the text of the buttons there).
+    assert.match(css, /\.chip-ship-tuck \{[^}]*top: 6px;/);
+    assert.doesNotMatch(read(`${DIR}/chip-ship.tsx`), /✕/);
     assert.match(read(`${DIR}/chip-ship.tsx`), new RegExp(`CHIP_SHIP_KEY`));
     assert.equal(CHIP_SHIP_KEY, 'g9k:chip-ship');
 });

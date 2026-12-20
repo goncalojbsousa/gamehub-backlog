@@ -123,7 +123,7 @@ export function ChipShipCorner() {
                         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG, the approved Chip in the 9KShip */}
                         <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={42} height={48} draggable={false}  />
                     </button>
-                    {/* The tuck button sits on the ship's top-right corner: a 44px target around a small round mark. */}
+                    {/* The tuck button is a tab on the ship's right side, level with it: nothing floats over the page above (a close mark there sat on the text of the buttons below it, owner 20/12/2026). */}
                     <button
                         type="button"
                         data-testid="chip-ship-tuck"
@@ -132,9 +132,7 @@ export function ChipShipCorner() {
                         title={t('chipShip.fold')}
                         className="chip-ship-tuck"
                     >
-                        <span aria-hidden>
-                            ✕
-                        </span>
+                        <span aria-hidden>‹</span>
                     </button>
                 </>
             ) : (
