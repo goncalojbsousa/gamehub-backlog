@@ -8,15 +8,15 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPa
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip Taxi Xếp Xe: câu đố trượt xe 6x6. docs/nghiep-vu/58-chip-taxi-xep-xe.md
+// Chip Taxi Xếp Xe: câu đố trượt xe 6x6. docs/nghiep-vu/60-chip-taxi-xep-xe.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-chip-taxi-puzzle';
 const PAGE = 'public/g/chip-taxi-puzzle.html';
 const CORE = 'public/g/chip-taxi-puzzle-core.js';
 const UI = 'public/g/chip-taxi-puzzle.js';
 const VIEW3D = 'public/g/chip-taxi-puzzle-3d.js';
-const MIGRATION = 'prisma/migrations/20270121090000_own_game_chip_taxi_puzzle/migration.sql';
-const DOC = 'docs/nghiep-vu/58-chip-taxi-xep-xe.md';
+const MIGRATION = 'prisma/migrations/20270121100000_own_game_chip_taxi_puzzle/migration.sql';
+const DOC = 'docs/nghiep-vu/60-chip-taxi-xep-xe.md';
 const TAXI_ART = 'public/brand/chip-fox/chip-taxi-top.svg';
 const HEAD_ART = 'public/brand/chip-fox/chip-taxi-head.svg';
 const GAME_FILES = [PAGE, CORE, UI, VIEW3D];

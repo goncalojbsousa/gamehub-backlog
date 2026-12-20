@@ -1,5 +1,5 @@
 /**
- * Chip Taxi Xếp Xe · lõi luật (Game9K tự viết, docs/nghiep-vu/58-chip-taxi-xep-xe.md).
+ * Chip Taxi Xếp Xe · lõi luật (Game9K tự viết, docs/nghiep-vu/60-chip-taxi-xep-xe.md).
  *
  * Bãi đỗ 6x6. Mỗi xe chỉ trượt theo chiều dài của nó, không xoay, không đi xuyên xe khác.
  * Taxi của Chip ('A', dài 2) nằm ở hàng thứ 3; đưa taxi tới cổng bên phải (cột 5-6) là xong màn.

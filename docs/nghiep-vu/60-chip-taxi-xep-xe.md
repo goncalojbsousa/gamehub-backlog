@@ -1,4 +1,4 @@
-# 58. Chip Taxi Xếp Xe: câu đố trượt xe, đưa taxi của Chip ra cổng
+# 60. Chip Taxi Xếp Xe: câu đố trượt xe, đưa taxi của Chip ra cổng
 
 Lập ngày 20/12/2026. Nhánh `claude/chip-taxi-puzzle`. Chủ dự án gửi repo `khanhlegood11/ParkingTaxiPuzzle` và yêu cầu làm thành game của ChipFox trong Game9K.
 
@@ -6,7 +6,7 @@ Lập ngày 20/12/2026. Nhánh `claude/chip-taxi-puzzle`. Chủ dự án gửi r
 - Tệp: `public/g/chip-taxi-puzzle.html` (trang, bảng màu), `chip-taxi-puzzle.js` (luật chơi trên màn hình, kéo xe, bàn 2D, lưu tiến độ, báo SDK), `chip-taxi-puzzle-core.js` (luật, bộ giải BFS, sao, điểm, 40 màn), `chip-taxi-puzzle-3d.js` (bàn 3D, chỉ tải khi chọn). Ảnh bìa `public/g/covers/chip-taxi-puzzle.{png,webp}` và `-320.webp`.
 - Hình Chip lái taxi: `public/brand/chip-fox/chip-taxi-top.svg` (taxi nhìn từ trên) và `chip-taxi-head.svg` (đầu Chip cho bàn 3D), sinh bằng `node tools/brand/chip-fox/taxi.cjs` từ chân dung chuẩn của `make.cjs`. Game không giữ bản sao hình Chip nào.
 - Màn chơi: `node tools/games/chip-taxi-levels.mjs` (xem mục 4).
-- Migration `prisma/migrations/20270121090000_own_game_chip_taxi_puzzle/` (dòng `GameCuration`, kỹ năng LOGIC, điểm DESC), **chưa áp lên Supabase, chờ chủ dự án duyệt**. Test: `tests/player/chip-taxi-puzzle.test.ts`, `tools/db-test/own_game_chip_taxi_puzzle.test.sql`.
+- Migration `prisma/migrations/20270121100000_own_game_chip_taxi_puzzle/` (dòng `GameCuration`, kỹ năng LOGIC, điểm DESC), **chưa áp lên Supabase, chờ chủ dự án duyệt**. Test: `tests/player/chip-taxi-puzzle.test.ts`, `tools/db-test/own_game_chip_taxi_puzzle.test.sql`.
 
 ## 0. Nguồn cảm hứng và vì sao viết mới
 
@@ -83,7 +83,7 @@ Giải xong màn k thì mở tới màn k+3: kẹt một màn vẫn chơi tiếp
 
 ### 3.1. So với game top cùng thể loại
 
-Ảnh: [390 2D](anh/58-chip-taxi-390-2d.webp) · [390 3D](anh/58-chip-taxi-390-3d.webp) · [390 kết thúc](anh/58-chip-taxi-390-ket-thuc.webp) · [1440 2D](anh/58-chip-taxi-1440-2d.webp) · [1440 3D](anh/58-chip-taxi-1440-3d.webp) · [390 gợi ý](anh/58-chip-taxi-390-goi-y.webp).
+Ảnh: [390 2D](anh/60-chip-taxi-390-2d.webp) · [390 3D](anh/60-chip-taxi-390-3d.webp) · [390 kết thúc](anh/60-chip-taxi-390-ket-thuc.webp) · [1440 2D](anh/60-chip-taxi-1440-2d.webp) · [1440 3D](anh/60-chip-taxi-1440-3d.webp) · [390 gợi ý](anh/60-chip-taxi-390-goi-y.webp).
 
 So theo trang của [Parking Jam trên CrazyGames](https://www.crazygames.com/game/parking-jam-dqq) và trang thể loại [Parking](https://crazygames.com/t/parking) (xem trang và mô tả, chưa chơi lâu):
 

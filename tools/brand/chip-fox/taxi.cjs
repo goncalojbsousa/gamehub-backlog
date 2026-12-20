@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Chip lái taxi, nhìn từ trên xuống, cho game Chip Taxi Xếp Xe (public/g/chip-taxi-puzzle.html,
- * docs/nghiep-vu/58-chip-taxi-xep-xe.md). Chiếc taxi vàng là thiết kế riêng của Game9K; đầu Chip
+ * docs/nghiep-vu/60-chip-taxi-xep-xe.md). Chiếc taxi vàng là thiết kế riêng của Game9K; đầu Chip
  * lấy từ bản vẽ chuẩn (make.cjs → portrait), không có bản sao hình Chip nào trong game.
  *
  *   node tools/brand/chip-fox/taxi.cjs           → public/brand/chip-fox/chip-taxi-top.svg và chip-taxi-head.svg
