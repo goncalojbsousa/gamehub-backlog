@@ -49,8 +49,9 @@
         scene.fog = new THREE.Fog(0x17110e, 16, 34);
         var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
 
-        // Đèn: một đèn bàn ấm chiếu xiên, ánh trời đêm lạnh và nhẹ phía sau.
-        scene.add(new THREE.HemisphereLight(0x8a7a6a, 0x1a120d, 0.55));
+        // Đèn: một đèn bàn ấm chiếu xiên, ánh trời đêm lạnh và nhẹ phía sau, một đèn trần
+        // rọi thẳng xuống bàn cờ và một đèn đi theo máy quay, để xoay góc nào quân cũng đủ sáng.
+        scene.add(new THREE.HemisphereLight(0x9a8a78, 0x221810, 0.7));
         var lampLight = new THREE.SpotLight(0xffc98a, 1.7, 40, 0.75, 0.7, 1.2);
         lampLight.position.set(-6.2, 7.6, -3.8);
         lampLight.target.position.set(0.4, 0, 0.6);
@@ -61,6 +62,14 @@
         var night = new THREE.DirectionalLight(0x6f8fc6, 0.35);
         night.position.set(7, 4, -9);
         scene.add(night);
+        // Đèn trần: vũng sáng mềm phủ cả bàn cờ, không lộ ra ngoài mép bàn.
+        var ceiling = new THREE.SpotLight(0xfff0d8, 0.75, 30, 0.62, 0.85, 1);
+        ceiling.position.set(0, 11, 0.8);
+        ceiling.target.position.set(0, 0, 0.3);
+        scene.add(ceiling, ceiling.target);
+        // Đèn theo máy quay: chiếu vào mặt quân đang hướng về người chơi (vị trí đặt trong place()).
+        var key = new THREE.DirectionalLight(0xfff2e0, 0.45);
+        scene.add(key, key.target);
 
         // ─── Vân gỗ vẽ bằng canvas ───────────────────────────────────────────
         var seed = 40;
@@ -328,6 +337,12 @@
             camera.position.set(target.x + hi * Math.cos(el) * Math.sin(az), target.y + hi * Math.sin(el), target.z + hi * Math.cos(el) * Math.cos(az));
             camera.lookAt(target);
             camera.updateProjectionMatrix();
+            // Sương chỉ bắt đầu sau bàn cờ: hạ góc thì máy quay lùi xa, sương cố định làm cả bàn tối sầm.
+            scene.fog.near = hi + 4;
+            scene.fog.far = hi + 24;
+            // Đèn theo máy quay, nâng cao hơn mắt một chút để quân có bóng đổ nhẹ xuống phía sau.
+            key.position.set(camera.position.x, camera.position.y + 4, camera.position.z);
+            key.target.position.copy(target);
             request();
         }
         function orbit(dAz, dEl, base) {
