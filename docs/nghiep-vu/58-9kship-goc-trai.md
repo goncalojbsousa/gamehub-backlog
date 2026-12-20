@@ -6,7 +6,7 @@ Chủ dự án duyệt 20/12/2026: bỏ thẻ "Chip bay tìm Game9K / Phóng Chi
 
 - `/` và `/play`: nút tròn 56px, cách mép trái 12px, mép dưới 16px, cộng thêm vùng an toàn của iPhone (`env(safe-area-inset-*)`). Ngón cái trái chạm tới; không đè nút chat của Chip (góc phải).
 - Tai "‹" liền bên phải phi thuyền (vùng chạm 44px, ngang hàng với phi thuyền) để **thu gọn** thành một nút tròn 44px; lựa chọn nhớ trên máy (`localStorage` `g9k:chip-ship`), áp cho cả hai trang.
-- Phi thuyền **tự nhường góc** khi một thanh hay lời nhắn cần chỗ đó: nhắc thử thách ngày, dòng đổi ngôn ngữ, hỏi đồng ý đo cách dùng (các khối này mang `data-corner-busy`).
+- Khi một thanh hay lời nhắn chạm tới góc của phi thuyền (nhắc thử thách ngày trên điện thoại, dòng đổi ngôn ngữ, hỏi đồng ý đo cách dùng; các khối này mang `data-corner-busy`), phi thuyền **nhích lên ngay trên thanh đó**, không bị ẩn. Thanh không chạm góc (nhắc thử thách ngày nằm giữa màn hình máy tính) thì phi thuyền đứng yên. Chủ dự án 20/12/2026: trước đây phi thuyền bị ẩn mỗi khi thanh nhắc thử thách ngày hiện, nên người chơi gần như không thấy nó.
 - **Không** có ở trang đang chơi (`/play/<id>`): khi chơi chỉ có game.
 - **Giữ nguyên** nút 🚀 "Chip bay tìm Game9K" cạnh ô tìm kiếm, hộp thoại của nó, và thẻ trong Nhà của Chip (`/chip/home`). Xem `51-phong-chip-chon-game.md`.
 

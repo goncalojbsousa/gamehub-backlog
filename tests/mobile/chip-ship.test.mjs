@@ -191,7 +191,7 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('phone: tucked away and remembered; the corner is left to a bar or note that needs it', async () => {
+        test('phone: tucked away and remembered; lifted above a bar or note in its corner, never hidden', async () => {
             const { context, page } = await newPage(browser);
             try {
                 await open(page, '/');
@@ -205,16 +205,33 @@ for (const engine of ENGINES) {
                 await page.getByTestId('chip-ship-untuck').click();
                 await page.getByTestId('chip-ship').waitFor();
                 assert.equal(await page.evaluate(() => localStorage.getItem('g9k:chip-ship')), 'open');
-                // A note in the corner (the language note, the daily reminder, the consent prompt) wins it.
+                // A note in the corner (the language note, the daily reminder on a phone, the consent prompt)
+                // lifts the ship above it; the ship stays visible and goes back down when the note goes.
+                const before = await page.getByTestId('chip-ship').boundingBox();
                 await page.evaluate(() => {
                     const d = document.createElement('div');
                     d.setAttribute('data-corner-busy', '');
                     d.id = 'busy-note';
+                    d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:80px;z-index:40;background:#333';
                     document.body.appendChild(d);
                 });
-                assert.equal(await page.getByTestId('chip-ship').isVisible(), false);
+                await page.waitForFunction(() => document.documentElement.hasAttribute('data-ship-lifted'));
+                assert.equal(await page.getByTestId('chip-ship').isVisible(), true, 'still visible');
+                const lifted = await page.getByTestId('chip-ship').boundingBox();
+                assert.ok(lifted.y + lifted.height <= 844 - 80, `above the note: ${JSON.stringify(lifted)}`);
                 await page.evaluate(() => document.getElementById('busy-note').remove());
-                assert.equal(await page.getByTestId('chip-ship').isVisible(), true);
+                await page.waitForFunction(() => !document.documentElement.hasAttribute('data-ship-lifted'));
+                assert.equal(Math.round((await page.getByTestId('chip-ship').boundingBox()).y), Math.round(before.y), 'back in its corner');
+                // A note away from the corner (the daily reminder, centred on a laptop) leaves the ship where it is.
+                await page.evaluate(() => {
+                    const d = document.createElement('div');
+                    d.setAttribute('data-corner-busy', '');
+                    d.id = 'busy-centre';
+                    d.style.cssText = 'position:fixed;left:150px;width:200px;bottom:0;height:80px';
+                    document.body.appendChild(d);
+                });
+                await page.waitForTimeout(100);
+                assert.equal(await page.evaluate(() => document.documentElement.hasAttribute('data-ship-lifted')), false);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-tuck-${engine}`);
                 throw e;

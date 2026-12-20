@@ -637,6 +637,11 @@ html[data-kid] li:has(> * > [data-tp]) {
   height: 56px;
   pointer-events: none;
 }
+/* A bar or note in the ship's corner (data-corner-busy) lifts the ship above it, never hides it
+   (owner 20/12/2026: the daily reminder hid the ship on every visit). chip-ship.tsx sets --ship-lift. */
+html[data-ship-lifted] .chip-ship-dock {
+  bottom: var(--ship-lift);
+}
 .chip-ship-btn {
   pointer-events: auto;
   position: relative;
@@ -705,14 +710,14 @@ html[data-kid] li:has(> * > [data-tp]) {
 @media (prefers-reduced-motion: reduce) {
   .chip-ship-btn { transition: none; }
 }
-html:has([data-corner-busy]) .chip-ship-dock {
-  display: none;
-}
 /* Its note above the ship: never under Chip's chat button on the right. */
 .chip-ship-bubble {
   left: max(12px, env(safe-area-inset-left));
   bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px);
   width: min(20rem, calc(100vw - 6rem));
+}
+html[data-ship-lifted] .chip-ship-bubble {
+  bottom: calc(var(--ship-lift) + 68px);
 }
 @keyframes chip-ship-wave {
   0%, 100% { transform: rotate(0); }
