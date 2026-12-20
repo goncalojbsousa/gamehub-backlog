@@ -16,12 +16,16 @@
     var C = window.TaxiCore, LEVELS = C.LEVELS, N = C.SIZE;
     var $ = function (id) { return document.getElementById(id); };
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Chữ đủ 12 ngôn ngữ (chip-taxi-puzzle-text.js). Tiếng Ả Rập: chữ phải sang trái, bàn chơi giữ nguyên.
+    var L = window.TaxiText.make(window.G9K_LANG), t = L.t, fmt = L.fmt;
+    document.documentElement.lang = L.lang;
+    document.documentElement.dir = L.dir;
 
     var CHAPTERS = [
-        { name: ['Phố nhỏ', 'Little Street'], level: ['Dễ', 'Easy'], tint: '#2dd4bf' },
-        { name: ['Chợ đêm', 'Night Market'], level: ['Vừa', 'Medium'], tint: '#fb7185' },
-        { name: ['Ga tàu', 'Train Station'], level: ['Khó', 'Hard'], tint: '#a78bfa' },
-        { name: ['Sân bay', 'Airport'], level: ['Rất khó', 'Expert'], tint: '#38bdf8' },
+        { name: t('ch0'), level: t('d0'), tint: '#2dd4bf' },
+        { name: t('ch1'), level: t('d1'), tint: '#fb7185' },
+        { name: t('ch2'), level: t('d2'), tint: '#a78bfa' },
+        { name: t('ch3'), level: t('d3'), tint: '#38bdf8' },
     ];
     var PER = 10;
     var chapterOf = function (k) { return CHAPTERS[Math.min(CHAPTERS.length - 1, Math.floor(k / PER))]; };
@@ -78,8 +82,8 @@
         hud();
         side();
         coach(level === 0 && !best[0]
-            ? T('Kéo xe chắn đường sang bên, rồi đưa <b>taxi của Chip</b> ra cổng →', 'Slide the cars out of the way, then drive <b>Chip\'s taxi</b> out of the gate →')
-            : T('Ra cổng trong <b>' + lv.n + '</b> nước để được ba sao.', 'Reach the gate in <b>' + lv.n + '</b> moves for three stars.'));
+            ? t('coachFirst')
+            : t('coachGoal', { n: lv.n }));
         if (!reduce && !(opts && opts.quiet)) { stage.classList.remove('enter'); void stage.offsetWidth; stage.classList.add('enter'); }
         label();
         need();
@@ -91,11 +95,11 @@
     function liveStars() { return Math.min(C.stars(lv.n, Math.max(hist.length, lv.n), hinted), hist.length > lv.n ? 2 : 3); }
     function hud() {
         var ch = chapterOf(level);
-        $('lvNum').textContent = T('Màn ', 'Level ') + (level + 1) + '/' + LEVELS.length + ' · ' + T(ch.level[0], ch.level[1]);
-        $('lvName').textContent = T(ch.name[0], ch.name[1]);
+        $('lvNum').textContent = t('levelOf', { n: level + 1, total: LEVELS.length }) + ' · ' + ch.level;
+        $('lvName').textContent = ch.name;
         var v = $('mVal');
-        if (v.textContent !== String(hist.length)) { v.textContent = hist.length; v.classList.remove('bump'); void v.offsetWidth; v.classList.add('bump'); }
-        $('mGoal').textContent = T('/ tối thiểu ', '/ best ') + lv.n;
+        if (v.textContent !== fmt(hist.length)) { v.textContent = fmt(hist.length); v.classList.remove('bump'); void v.offsetWidth; v.classList.add('bump'); }
+        $('mGoal').textContent = t('goal', { n: lv.n });
         var s = liveStars();
         [].forEach.call($('live').children, function (el, i) { el.classList.toggle('off', i >= s); });
         $('bUndo').disabled = !hist.length || won;
@@ -103,25 +107,23 @@
         $('bHint').disabled = won;
     }
     function label() {
-        $('board').setAttribute('aria-label', T('Màn ', 'Level ') + (level + 1) + '. ' +
-            T('Taxi ở cột ', 'Taxi at column ') + (pos[0] + 1) + T(', cổng ở bên phải hàng 3. ', ', gate on the right of row 3. ') +
-            T('Chọn xe bằng phím cách, di chuyển bằng phím mũi tên.', 'Pick a car with Space, move it with the arrow keys.'));
+        $('board').setAttribute('aria-label', t('boardAria', { n: level + 1, col: pos[0] + 1 }));
     }
 
     /** Dải dưới bãi (điện thoại, máy tính bảng): 10 màn của chặng này, chạm để chọn màn. */
     function strip() {
         var el = $('strip'), c = Math.floor(level / PER), ch = CHAPTERS[c], stars = 0;
         el.innerHTML = '<span class="nm"></span><span class="dots"></span><span class="st"></span>';
-        el.querySelector('.nm').textContent = T(ch.name[0], ch.name[1]);
+        el.querySelector('.nm').textContent = ch.name;
         for (var k = c * PER; k < Math.min(LEVELS.length, (c + 1) * PER); k++) {
             var d = document.createElement('i');
             d.className = (best[k] ? 'ok' : '') + (k === level ? ' cur' : '');
             el.querySelector('.dots').appendChild(d);
             if (best[k]) stars += best[k].s;
         }
-        el.querySelector('.st').textContent = '⭐ ' + stars + '/' + 3 * PER;
+        el.querySelector('.st').textContent = '⭐ ' + fmt(stars) + '/' + fmt(3 * PER);
         el.style.setProperty('--tint', ch.tint);
-        el.setAttribute('aria-label', T('Chặng ', 'Chapter ') + T(ch.name[0], ch.name[1]) + ', ' + stars + T(' sao. Chọn màn', ' stars. Pick a level'));
+        el.setAttribute('aria-label', t('stripAria', { name: ch.name, stars: t('starsN', { n: stars }) }));
     }
     $('strip').onclick = function () { FX.sound('tap'); openLevels(); };
 
@@ -131,8 +133,8 @@
         var stars = 0, rec = 0;
         Object.keys(best).forEach(function (k) { stars += best[k].s; rec = Math.max(rec, best[k].p); });
         $('progBar').style.width = (100 * stars / (3 * LEVELS.length)) + '%';
-        $('progText').textContent = '⭐ ' + stars + '/' + (3 * LEVELS.length) + ' · ' + T('đã xong ', 'solved ') + Object.keys(best).length + '/' + LEVELS.length + T(' màn', ' levels');
-        $('recVal').textContent = num(rec);
+        $('progText').textContent = '⭐ ' + fmt(stars) + '/' + fmt(3 * LEVELS.length) + ' · ' + t('progText', { done: Object.keys(best).length, total: LEVELS.length });
+        $('recVal').textContent = fmt(rec);
         grid($('sideGrid'));
     }
     function grid(box) {
@@ -142,8 +144,8 @@
             var h = document.createElement('h3');
             h.innerHTML = '<i></i><span></span><small></small>';
             h.querySelector('i').style.background = ch.tint;
-            h.querySelector('span').textContent = T(ch.name[0], ch.name[1]);
-            h.querySelector('small').textContent = '· ' + T(ch.level[0], ch.level[1]);
+            h.querySelector('span').textContent = ch.name;
+            h.querySelector('small').textContent = '· ' + ch.level;
             sec.appendChild(h);
             var g = document.createElement('div'); g.className = 'levels';
             for (var k = c * PER; k < Math.min(LEVELS.length, (c + 1) * PER); k++) g.appendChild(levelButton(k));
@@ -158,16 +160,16 @@
         b.disabled = !open;
         var st = got ? '★★★'.slice(0, got.s) + '☆☆☆'.slice(got.s) : open ? '☆☆☆' : '🔒';
         b.innerHTML = '<span></span><small></small>';
-        b.firstChild.textContent = k + 1;
+        b.firstChild.textContent = fmt(k + 1);
         b.lastChild.textContent = st;
         if (!got) b.lastChild.className = 'none';
-        b.setAttribute('aria-label', T('Màn ', 'Level ') + (k + 1) + ', ' + (got ? got.s + T(' sao', ' stars') : open ? T('chưa chơi', 'not solved') : T('chưa mở', 'locked')) + ', ' + T('tối thiểu ', 'best ') + LEVELS[k].n);
+        b.setAttribute('aria-label', t('lvAria', { n: k + 1, state: got ? t('starsN', { n: got.s }) : open ? t('notSolved') : t('locked'), best: LEVELS[k].n }));
         b.onclick = function () { if (!drag) { FX.sound('tap'); loadLevel(k); } };
         return b;
     }
     function openLevels() {
         if (won) return;
-        $('lvLead').textContent = T('Mở dần từng màn. Số dưới mỗi màn là sao bạn đã có.', 'Levels open as you go. The marks under each level are your stars.');
+        $('lvLead').textContent = t('lvLead');
         grid($('lvGrid'));
         $('levels').hidden = false;
         $('levels').querySelector('.x').focus({ preventScroll: true });
@@ -211,7 +213,7 @@
         hinted = true;
         S.hint = m; S.hintT = 0; S.sel = m[0];
         FX.sound('good');
-        coach(T('Chip gợi ý: kéo xe có <b>viền vàng</b> tới chỗ đánh dấu. Dùng gợi ý thì tối đa hai sao.', 'Chip\'s hint: drag the car with the <b>gold outline</b> to the marked spot. With a hint, two stars at most.'));
+        coach(t('hintCoach'));
         hud(); need();
     }
     $('bUndo').onclick = undo;
@@ -229,7 +231,7 @@
         FX.sound('horn');
         setTimeout(function () { FX.sound('vroom'); }, 260);
         hud(); side();
-        banner(stars === 3 ? T('Tối ưu!', 'Perfect!') : T('Ra cổng!', 'Out!'), moves + T(' nước', moves === 1 ? ' move' : ' moves'));
+        banner(stars === 3 ? t('perfect') : t('out'), t('movesN', { n: moves }));
         // Xe chạy ra rồi mới hiện màn kết thúc.
         S.out = 0.001;
         var at = performance.now();
@@ -255,31 +257,38 @@
         cover.className = 'cover';
         var last = level === LEVELS.length - 1;
         var h = document.createElement('h1');
-        h.textContent = stars === 3 ? T('Đường đi đẹp nhất!', 'The shortest way out!') : T('Taxi đã ra cổng!', 'The taxi is out!');
+        h.textContent = stars === 3 ? t('coverPerfect') : t('coverOut');
         cover.appendChild(h);
-        var st = document.createElement('div'); st.className = 'stars'; st.setAttribute('aria-label', stars + '/3');
+        var st = document.createElement('div'); st.className = 'stars'; st.setAttribute('aria-label', fmt(stars) + '/' + fmt(3));
         for (var i = 0; i < 3; i++) { var s = document.createElement('span'); s.textContent = '⭐'; if (i < stars) s.className = 'on'; st.appendChild(s); }
         cover.appendChild(st);
-        var sc = document.createElement('div'); sc.className = 'score'; sc.textContent = num(score); cover.appendChild(sc);
+        var sc = document.createElement('div'); sc.className = 'score'; sc.textContent = fmt(score); cover.appendChild(sc);
         var p = document.createElement('p'); p.className = 'stat';
-        p.textContent = moves + T(' nước', moves === 1 ? ' move' : ' moves') + ' · ' + T('tối thiểu ', 'best possible ') + lv.n;
+        p.textContent = t('movesN', { n: moves }) + ' · ' + t('bestPossible', { n: lv.n });
         cover.appendChild(p);
         var note = document.createElement('p'); note.className = 'note';
-        note.textContent = hinted ? T('Có dùng gợi ý nên tối đa hai sao. Thử lại không gợi ý để lấy sao thứ ba.', 'A hint was used, so two stars at most. Try without one for the third star.')
-            : stars < 3 ? T('Bớt nước đi để có thêm sao.', 'Use fewer moves for more stars.') : T('Bằng đúng số nước của bộ giải.', 'Exactly as few moves as the solver.');
+        note.textContent = hinted ? t('noteHint') : stars < 3 ? t('noteFewer') : t('noteExact');
         cover.appendChild(note);
         var go = document.createElement('button'); go.type = 'button'; go.className = 'go';
-        go.textContent = last ? T('Chọn màn', 'Levels') : T('Màn tiếp →', 'Next level →');
+        go.textContent = last ? t('levels') : t('next');
         go.onclick = function () { FX.sound('tap'); if (last) { hideCover(); won = false; loadLevel(level, { quiet: true }); openLevels(); } else loadLevel(level + 1); };
         cover.appendChild(go);
         var again = document.createElement('button'); again.type = 'button'; again.className = 'link';
-        again.textContent = T('Chơi lại màn này', 'Replay this level');
+        again.textContent = t('replay');
         again.onclick = function () { FX.sound('tap'); loadLevel(level); };
         cover.appendChild(again);
         stage.appendChild(cover);
         go.focus({ preventScroll: true });
         var mine = cover;
-        Chip(function () { return cover === mine; }, 'result', { el: cover, score: score, won: true, key: 'l' + level, isRecord: record, best: record ? undefined : best[level].p });
+        Chip(function () { return cover === mine; }, 'result', { el: cover, score: score, won: true, key: 'l' + level, isRecord: record, best: record ? undefined : best[level].p, format: fmt, say: chipSays });
+    }
+    /** Câu của Chip ở màn kết thúc, cùng ý với chip-kit.js nhưng đủ 12 ngôn ngữ. */
+    function chipSays(r) {
+        var n = r.plays | 0, line;
+        if (r.isRecord && r.best !== undefined && r.best !== null) line = t(n % 2 ? 'chipRecord1' : 'chipRecord0', { best: fmt(r.best) });
+        else if (r.isRecord) line = t('chipFirst');
+        else line = t(n % 2 ? 'chipWon1' : 'chipWon0');
+        return r.rest ? line + ' ' + t('chipRest') : line;
     }
     function hideCover() { if (cover) { cover.remove(); cover = null; } }
     function busy() { return !!drag || won || !!cover || !$('levels').hidden; }
@@ -648,7 +657,7 @@
     function viewButton() {
         var is3d = view.kind === '3d';
         $('tView').textContent = is3d ? '2D' : '3D';
-        $('bView').setAttribute('aria-label', is3d ? T('Chuyển sang bàn 2D (nhẹ hơn)', 'Switch to the 2D board (lighter)') : T('Chuyển sang bàn 3D', 'Switch to the 3D board'));
+        $('bView').setAttribute('aria-label', is3d ? t('to2d') : t('to3d'));
     }
     function use(next) {
         if (drag) return;
@@ -666,7 +675,7 @@
         loading3d = true;
         $('bView').disabled = true;
         var add = function (src, next) { var s = document.createElement('script'); s.src = src; s.onload = next; s.onerror = fail; document.head.appendChild(s); };
-        function fail() { loading3d = false; $('bView').disabled = false; $('bView').hidden = true; use(v2d); }
+        function fail() { loading3d = false; $('bView').disabled = false; $('bView').hidden = true; use(v2d); coach(t('err3d')); }
         add('vendor/three-r128.min.js', function () {
             add('chip-taxi-puzzle-3d.js', function () {
                 loading3d = false; $('bView').disabled = false;
@@ -685,23 +694,35 @@
         if (to3d) load3d(use); else use(v2d);
     };
 
-    addEventListener('resize', function () { view.resize(); need(); });
+    /** Chữ dài (tiếng Nga, Pháp, Hindi…) không tràn nút: thu cỡ chữ từng bước, tối thiểu 11px. */
+    function fitButtons() {
+        [].forEach.call(document.querySelectorAll('.bar button span'), function (sp) {
+            var b = sp.parentNode;
+            sp.style.fontSize = '';
+            for (var size = parseFloat(getComputedStyle(sp).fontSize) || 14; sp.scrollWidth > b.clientWidth - 4 && size > 11; size -= 1) sp.style.fontSize = (size - 1) + 'px';
+        });
+    }
+    addEventListener('resize', function () { view.resize(); fitButtons(); need(); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) need(); });
 
     // ─── Mở game ───────────────────────────────────────────────────────────────
-    document.querySelectorAll('[aria-label="Đóng"]').forEach(function (b) { b.setAttribute('aria-label', T('Đóng', 'Close')); });
-    $('mLabel').textContent = T('Nước đi', 'Moves');
-    $('tUndo').textContent = T('Đi lùi', 'Undo');
-    $('tReset').textContent = T('Làm lại', 'Restart');
-    $('tHint').textContent = T('Gợi ý', 'Hint');
-    $('lvTitle').textContent = T('Chọn màn', 'Levels');
-    $('sideTitle').textContent = T('Tiến độ', 'Progress');
-    $('recLabel').textContent = T('Kỷ lục trên máy này', 'Best on this device');
-    $('board').setAttribute('aria-roledescription', T('bãi đỗ xe', 'parking lot'));
-    $('keys').innerHTML = T('Phím: <kbd>Space</kbd> chọn xe, <kbd>←↑→↓</kbd> đẩy xe, <kbd>Z</kbd> đi lùi, <kbd>R</kbd> làm lại, <kbd>H</kbd> gợi ý.',
-        'Keys: <kbd>Space</kbd> pick a car, <kbd>←↑→↓</kbd> move it, <kbd>Z</kbd> undo, <kbd>R</kbd> restart, <kbd>H</kbd> hint.');
-    FX.soundButton($('pick').parentNode);
-    document.title = T('Chip Taxi Xếp Xe', 'Chip Taxi Puzzle');
+    document.querySelectorAll('[data-close]').forEach(function (b) { b.setAttribute('aria-label', t('close')); });
+    $('mLabel').textContent = t('moves');
+    $('tUndo').textContent = t('undo');
+    $('tReset').textContent = t('restart');
+    $('tHint').textContent = t('hintBtn');
+    $('lvTitle').textContent = t('levels');
+    $('sideTitle').textContent = t('progress');
+    $('recLabel').textContent = t('record');
+    $('board').setAttribute('aria-roledescription', t('boardRole'));
+    $('keys').innerHTML = t('keys');
+    // Nút tiếng của fx.js chỉ biết tiếng Việt/Anh: đặt lại nhãn theo ngôn ngữ của game sau mỗi lần bấm.
+    var snd = FX.soundButton($('pick').parentNode), sndClick = snd.onclick;
+    function soundLabel() { snd.setAttribute('aria-label', FX.soundOn() ? t('mute') : t('soundOn')); }
+    snd.onclick = function () { sndClick.apply(this, arguments); soundLabel(); };
+    soundLabel();
+    document.title = t('title');
+    fitButtons();
 
     var first = 0;
     while (first < LEVELS.length - 1 && best[first]) first++;

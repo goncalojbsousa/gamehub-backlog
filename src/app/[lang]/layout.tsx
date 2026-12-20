@@ -43,9 +43,14 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
   const title = t["meta.title"];
   const description = t["meta.description"];
 
+  // Zalo Developers asks game9k.com to prove it owns the domain before "Đăng nhập bằng Zalo" works there.
+  const otherVerification = {
+    ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
+    ...(process.env.ZALO_SITE_VERIFICATION ? { "zalo-platform-site-verification": process.env.ZALO_SITE_VERIFICATION } : {}),
+  };
   const verification = {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
-    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+    ...(Object.keys(otherVerification).length ? { other: otherVerification } : {}),
   };
 
   return {
@@ -62,7 +67,7 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
     // Indexing is the default; Google may show a large preview of the share image and long snippets.
     // No index/follow here: a page that says noindex (or the 404) must not also say index.
     robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-    // Owner-provided codes for Google Search Console / Bing Webmaster (reports/seo/README.md).
+    // Owner-provided codes for Google Search Console / Bing Webmaster (reports/seo/README.md) and Zalo Developers.
     ...(Object.keys(verification).length ? { verification } : {}),
     // Explicit icon set: the App Router picks up src/app/favicon.ico on its own,
     // but the home-screen and share surfaces need the 9K tile named here.
