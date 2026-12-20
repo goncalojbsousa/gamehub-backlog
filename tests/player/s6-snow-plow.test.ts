@@ -130,3 +130,17 @@ test('the own-games entry is valid and has skills', () => {
     assert.match(sql, /'g9k-xe-ui-tuyet', 'SHELF', 'ALL', 'REFLEX', 'LOGIC', 'DESC', true/);
     assert.match(sql, /ON CONFLICT \("gameSlug"\) DO NOTHING/);
 });
+
+test('two thumbs on a phone: the stick sits on the left, Ném and Chiêu on the right (owner 20/12/2026)', () => {
+    const css = read('public/g/snow-plow.css');
+    const js = read('public/g/snow-plow.js');
+    // The combat buttons leave the bottom bar (it has a transform, so fixed would follow the bar).
+    assert.match(js, /matchMedia\('\(pointer: coarse\)'\)\.matches\) \{\s*combatBarEl\.classList\.add\('touch-thumb-actions', 'gameplay-hud-zone'\);\s*document\.body\.appendChild\(combatBarEl\);/);
+    const touch = css.slice(css.lastIndexOf('Cầm điện thoại bằng hai tay'));
+    assert.match(touch, /\.joystick-zone \{\s*left: calc\(env\(safe-area-inset-left\) \+ 16px\) !important;\s*right: auto !important;/);
+    assert.match(touch, /\.touch-thumb-actions \{\s*position: fixed;[^}]*right: calc\(env\(safe-area-inset-right\) \+ 16px\);/);
+    // Same height as the stick in every phone layout, so both thumbs rest at the same place.
+    assert.match(touch, /max-width: 768px\), \(pointer: coarse\) and \(max-height: 500px\) \{\s*\.touch-thumb-actions \{ bottom: 64px; \}/);
+    assert.match(touch, /max-width: 480px\) \{\s*\.touch-thumb-actions \{ bottom: 104px; \}/);
+    assert.match(touch, /width: 72px;\s*height: 72px !important;/, 'Ném is a big round thumb button');
+});

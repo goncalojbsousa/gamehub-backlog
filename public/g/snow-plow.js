@@ -8724,6 +8724,15 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     if (summaryRestartBtn) summaryRestartBtn.addEventListener('click', () => startMatchCountdown());
     if (summaryLobbyBtn) summaryLobbyBtn.addEventListener('click', () => openStartScreenOverlay());
 
+    // Cầm điện thoại: cần điều khiển ở ngón cái trái, nút Ném và Chiêu ra khỏi thanh dưới để nằm ở
+    // ngón cái phải (CSS .touch-thumb-actions). Thanh dưới có transform nên phải đưa nút ra body thì
+    // position: fixed mới tính theo màn hình.
+    const combatBarEl = document.getElementById('combat-action-bar');
+    if (combatBarEl && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+      combatBarEl.classList.add('touch-thumb-actions', 'gameplay-hud-zone');
+      document.body.appendChild(combatBarEl);
+    }
+
     // Touch / Drag Thumbstick Events
     const joystickZoneEl = document.getElementById('joystick-zone');
     const joystickKnobEl = document.getElementById('joystick-knob');
