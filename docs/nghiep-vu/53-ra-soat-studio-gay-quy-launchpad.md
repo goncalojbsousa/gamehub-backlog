@@ -9,7 +9,7 @@ Ngày: 20/12/2026. Nhánh `claude/review-studio-launchpad`. Chủ dự án yêu 
   - xoá chữ ký trên phiếu xác nhận;
   - thêm bằng chứng và ký cổng G1–G4 cho game của mình.
 - **Tiền và tuổi:** không trang nào hứa lãi, cổ phần, hoàn vốn hay token, không có cơ chế may rủi, không có dark pattern. Người dưới 18 tuổi đã bị chặn ở API. Nay database cũng chặn, bằng một migration mới **chưa áp**.
-- **Ngõ cụt lớn nhất là chuyện sản phẩm, chưa sửa:** game đã lên kệ không gửi được bản mới. Cần chủ dự án chọn hướng (mục G1).
+- **Ngõ cụt lớn nhất là chuyện sản phẩm:** game đã lên kệ không gửi được bản mới (mục G1). **Đã làm** ở tài liệu 54.
 
 ## Cách rà
 
@@ -153,7 +153,7 @@ Dựa trên `reports/Gây quỹ và phát hành game studio.md`.
 
 | # | Thiếu | Ở cổng khác | Đề xuất |
 | --- | --- | --- | --- |
-| G1 | **Cập nhật bản mới cho game đã lên kệ.** Phiếu "cần sửa" của hội đồng bảo studio "gửi bản mới", nhưng `canResubmit('APPROVED')` là false. Cách duy nhất là rút game, tức là mất slug, số liệu và luồng Phản hồi. | CrazyGames và itch.io cho cập nhật build. Poki có poki-cli. | Làm mục P1-8 của báo cáo: kênh `qa → thu-nghiem → live`, mỗi bản build bất biến. Bản đang chạy giữ trên kệ cho tới khi bản mới được duyệt. Đây là ngõ cụt lớn nhất. |
+| G1 | **Cập nhật bản mới cho game đã lên kệ.** Phiếu "cần sửa" của hội đồng bảo studio "gửi bản mới", nhưng `canResubmit('APPROVED')` là false. Cách duy nhất là rút game, tức là mất slug, số liệu và luồng Phản hồi. | CrazyGames và itch.io cho cập nhật build. Poki có poki-cli. | **Đã làm** (tài liệu 54, nhánh `claude/studio-game-updates`): mỗi game đã duyệt có danh sách bản build bất biến ở `/studio/games/[slug]/builds`, luồng kiểm tra → chơi thử → lên kệ, bản đang chạy giữ trên kệ suốt quá trình, admin quay về được bản trước. Migration `20270121090000_game_builds` chờ duyệt áp. |
 | G2 | **Thông báo khi trạng thái đổi.** Không có email hay thông báo nào khi QA trả lời; studio phải tự quay lại xem. | Cả 3 cổng đều gửi email. | Gửi email tới `contactEmail` khi có kết luận QA hoặc tin mới (không gửi nội dung, chỉ báo "có cập nhật"). Cần duyệt nhà cung cấp mail và câu đồng ý nhận tin. |
 | G3 | **Xem trước trong khung Game9K** trước khi nộp. | Poki có QA tool, CrazyGames có preview. | Thêm nút "Xem trước 390×844" ở `/studio/submit`, dùng `/playground/test-game`. |
 | G4 | **Hồ sơ ra mắt tải về** (số người chơi, D1/D7, thời gian chơi, nhận xét tiến sĩ). | Đây là bằng chứng các quỹ đòi. | Mục P2-13 của báo cáo. |
