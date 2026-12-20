@@ -210,7 +210,8 @@ test('the 🚀 button sits right after each search box, hidden while playing', (
     assert.match(navFly, /if \(playing\) return null;/);
     assert.match(navFly, /h-11 w-11 shrink-0/);
     assert.match(read('src/components/search/finder-box.tsx'), /\{t\('search\.button'\)\}\s*<\/button>\s*<ChipFlyButton/);
-    assert.match(read('src/app/play/play-arcade.tsx'), /fill-color_icons" \/>\s*<\/div>\s*<ChipFlyButton/);
+    // /play has no search box of its own any more (#220): its 🚀 is the navbar's.
+    assert.doesNotMatch(read('src/app/play/play-arcade.tsx'), /ChipFlyButton/);
     assert.match(read('src/components/not-found-view.tsx'), /<\/form>\s*<ChipFlyButton/);
     const button = read(`${LAUNCH_DIR}/fly-button.tsx`);
     assert.match(button, /const PLAYING = /);

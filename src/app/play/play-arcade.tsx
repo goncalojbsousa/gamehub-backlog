@@ -5,12 +5,10 @@ import Link from 'next/link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
-import { PlayComboCard, PlayComboSourceBadge } from '@/src/components/play/playcombo-card';
+import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
 import { GameRail } from '@/src/components/home/game-rail';
-import { SearchIcon } from '@/src/components/svg/search-icon';
 import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
-import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -23,20 +21,14 @@ import {
  * above the fold.
  *
  * Layout decisions worth knowing:
- *  - Search sits *first*, then the category chooser, then the chip rail. The
- *    brief (and the reference portal) put the query box before the taxonomy,
- *    because typing a title is the most direct route to one game; the choice of
- *    shelf is the second.
- *  - Changing the category must not touch what was typed. Clearing the field on
- *    every select change meant a visitor who narrowed to "candy" and then picked
- *    a shelf had to retype the query - so the two controls now compose instead
- *    of resetting each other.
+ *  - Owner 20/12/2026: the page opens on the games. No visible title, blurb or
+ *    own search box (the navbar search is on every page); one chooser, the chip
+ *    rail, on every screen; each row's name and game count share one line.
  *  - A category is a filter, not a page. Filtering client-side keeps 444 cards in
  *    one document and makes switching instant; the tradeoff is a heavier first
  *    payload, which is why images are lazy and the grid is capped per category
  *    until "show all".
- *  - The source is stated on the page, not implied: these are embedded
- *    third-party games and they are *not* part of the IGDB backlog.
+ *  - These are embedded third-party games; each game's own page says so.
  */
 
 /** First rows per category, rendered on the server; the rest comes from `/api/arcade`. */
@@ -103,13 +95,12 @@ function useArcadeList(query: string, category: PlayComboCategoryId | 'all', ena
 export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
     const { t } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
-    const [query, setQuery] = useState('');
 
     const counts = new Map(Object.entries(initial.counts));
     const playComboCount = initial.total;
-    const isSearching = query.trim().length > 0;
-    const filtered = isSearching || active !== 'all';
-    const results = useArcadeList(query, active, filtered);
+    // Search lives in the navbar (and /search); this page browses by category only.
+    const filtered = active !== 'all';
+    const results = useArcadeList('', active, filtered);
     const label = (id: PlayComboCategoryId) => categoryLabel(id, t);
 
     /** Selecting a category keeps whatever is already in the search box. */
@@ -121,25 +112,12 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
         <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
 
-            <div className="container mx-auto px-4 lg:px-8 py-8">
-                {/* Heading. No eyebrow label, no tracked capitals - those are the
-                    two tells the design floor rules out. */}
-                <header className="mb-8">
-                    <div className="flex flex-wrap items-baseline justify-between gap-3">
-                        <h1 className="text-3xl lg:text-4xl font-bold text-color_text">
-                            {t('play.title')}
-                        </h1>
-                        <PlayComboSourceBadge />
-                    </div>
-                    <p className="mt-3 max-w-3xl text-color_text_sec">
-                        {t('play.subtitle', { count: playComboCount })}
-                    </p>
-                    {/* The badge above says the same on phones, where games should
-                        reach the first screen. */}
-                    <p className="mt-2 hidden text-sm text-color_text_sec sm:block">
-                        {t('play.externalNote')}
-                    </p>
-                </header>
+            <div className="container mx-auto px-4 pb-8 pt-2 lg:px-8 sm:pt-4">
+                {/* Owner 20/12/2026: the page opens straight on the games. The
+                    heading stays for search engines and screen readers only; the
+                    visible title, blurb, source note and the page's own search box
+                    went (the navbar search covers search on every page). */}
+                <h1 className="sr-only">{t('play.title')}</h1>
 
                 {/* "Recently played" sits directly under the heading, before the
                     controls: it is the one block on this page that is about this
@@ -148,63 +126,14 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     have actually opened a game. */}
                 <RecentlyPlayed />
 
-                {/* 1 + 2. Search and category chooser, side by side on one
-                    row: search first, then the <select>. The label text was
-                    dropped on purpose - the placeholder and the select's own
-                    option text identify both controls, and the visible words
-                    are now the user's own query and the choice. The <select>
-                    keeps an aria-label so the control is still named for
-                    assistive tech. The rail stays below for pointer users
-                    because it shows the counts and switches in one click; both
-                    read and write `active`, so they cannot disagree. */}
-                <div className="mb-4 flex flex-wrap items-center gap-2 sm:flex-nowrap">
-                    <label htmlFor="play-search" className="sr-only">
-                        {t('play.searchPlaceholder')}
-                    </label>
-                    <div className="relative min-w-0 flex-1">
-                        <input
-                            id="play-search"
-                            type="search"
-                            value={query}
-                            onChange={(event) => setQuery(event.target.value)}
-                            placeholder={t('play.searchPlaceholder')}
-                            className="w-full rounded-lg border border-border_detail bg-color_sec py-3 pl-11 pr-4 text-color_text focus:border-border_detail_sec focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_accent/20"
-                        />
-                        <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons" />
-                    </div>
-                    <ChipFlyButton className="min-h-12" labelClass="hidden xl:inline" />
-                    {/* Phones get the chip rail below instead: same choice, one tap. */}
-                    <div className="relative hidden sm:block sm:w-auto sm:shrink-0">
-                        <select
-                            id="play-category"
-                            value={active}
-                            aria-label={t('play.chooseCategory')}
-                            onChange={(event) => selectCategory(event.target.value as PlayComboCategoryId | 'all')}
-                            className="w-full appearance-none rounded-lg border border-border_detail bg-color_sec py-3 pl-4 pr-11 text-color_text transition-colors hover:bg-color_hover focus:border-border_detail_sec focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent focus:ring-2 focus:ring-color_accent/20 sm:w-auto sm:max-w-[16rem]"
-                        >
-                            <option value="all">
-                                {t('play.chooseCategoryAll', { count: playComboCount })}
-                            </option>
-                            {PLAYCOMBO_CATEGORIES.map((category) => {
-                                const count = counts.get(category.id) ?? 0;
-                                if (!count) return null;
-                                return (
-                                    <option key={category.id} value={category.id}>
-                                        {label(category.id)} ({count})
-                                    </option>
-                                );
-                            })}
-                        </select>
-                        <ChevronDownIcon />
-                    </div>
-                </div>
-
-                {/* Phóng Chip chọn game (20/12/2026): just before "Chơi ngẫu nhiên",
+                {/* Chip bay tìm Game9K (20/12/2026): just before "Chơi ngẫu nhiên",
                     above the rail so the rail keeps scrolling as one row. Same
-                    games as the button (same category), chosen by aim. */}
-                <ChipLaunch category={active === 'all' ? null : active} className="mb-4" />
+                    games as the button (same category), chosen by aim. Folded
+                    by default on phones and a low strip on laptops: the games
+                    come first. */}
+                <ChipLaunch category={active === 'all' ? null : active} className="mb-3" />
 
-                {/* 3. Same choice as chips, at the top by design. */}
+                {/* Category chips: the one chooser, on every screen. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">
                     <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                         {/* A plain link: each visit lands on a different game, so no prefetch. */}
@@ -249,9 +178,7 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     </div>
                 </nav>
 
-                {/* The two controls compose: the same renderer answers "a query
-                    inside a category", "a query across everything", and "no
-                    query, one shelf". */}
+                {/* One category's full list, or every category as a row. */}
                 {filtered ? (
                     results.loading && results.games.length === 0 ? (
                         <p role="status" className="py-16 text-center text-color_text_sec">
@@ -262,28 +189,13 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                             {t('play.noResults')}
                         </p>
                     ) : (
-                        <section
-                            aria-label={
-                                isSearching
-                                    ? t('play.searchPlaceholder')
-                                    : active === 'all'
-                                      ? t('play.allGames')
-                                      : label(active)
-                            }
-                        >
-                            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+                        <section aria-label={label(active)}>
+                            {/* Name and count on one line, like the rails. */}
+                            <div className="mb-4 flex items-baseline gap-2">
                                 <h2 className="text-xl font-semibold text-color_text">
-                                    {isSearching
-                                        ? t('play.resultsFor', { count: results.total, term: query.trim() })
-                                        : active === 'all'
-                                          ? t('play.allGames')
-                                          : label(active)}
+                                    {label(active)}
                                 </h2>
-                                <span className="text-sm text-color_text_sec">
-                                    {isSearching && active !== 'all'
-                                        ? `${t('play.gameCount', { count: results.total })} · ${label(active)}`
-                                        : t('play.gameCount', { count: results.total })}
-                                </span>
+                                <span className="text-sm text-color_text_sec">{t('play.gameCount', { count: results.total })}</span>
                             </div>
                             <Grid games={results.games} />
                             <MoreButton list={results} label={t('play.showMore')} />
@@ -325,22 +237,6 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                 <Footer />
             </div>
         </main>
-    );
-}
-
-/**
- * Chevron for the native <select>, which hides its own arrow once
- * `appearance-none` is applied. Purely decorative, so it is hidden from AT.
- */
-function ChevronDownIcon() {
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 fill-color_icons"
-        >
-            <path d="M12 15.5 5.5 9l1.4-1.4 5.1 5.1 5.1-5.1L18.5 9z" />
-        </svg>
     );
 }
 
