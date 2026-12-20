@@ -4,7 +4,7 @@ Chip Giao Hàng (Chip Courier) - game Game9K tự làm
 Nguồn: chuyển từ https://github.com/khanhlegood11/CourierFieldGiaoHang (commit a5ce1e7,
 bản remix "Courier Field" làm trên Google AI Studio). Repo nguồn CHƯA có file LICENSE;
 các tệp mã ghi dòng "SPDX-License-Identifier: Apache-2.0" của khuôn AI Studio.
-Quyền sở hữu mã đang chờ chủ dự án xác nhận: docs/nghiep-vu/58-chip-giao-hang.md.
+Quyền sở hữu mã đang chờ chủ dự án xác nhận: docs/nghiep-vu/59-chip-giao-hang.md.
 
 Game9K đã sửa: bỏ vòng quay may rủi, đổi đồng xu thành tem giao hàng, đổi tên và đưa
 Chip (cáo hoa tiêu của Game9K) vào lái xe, bỏ Google Fonts và @google/genai, thêm tiếng

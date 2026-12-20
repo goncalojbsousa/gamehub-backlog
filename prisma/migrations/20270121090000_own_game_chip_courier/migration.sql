@@ -1,5 +1,5 @@
 -- Chip Giao Hàng (g9k-chip-courier): game giao hàng 3D Game9K tự làm, chuyển từ repo
--- khanhlegood11/CourierFieldGiaoHang (public/g/chip-courier/, docs/nghiep-vu/58-chip-giao-hang.md).
+-- khanhlegood11/CourierFieldGiaoHang (public/g/chip-courier/, docs/nghiep-vu/59-chip-giao-hang.md).
 -- Game báo lượt và điểm qua public/g/g9k.js nên bật hasResultSdk. Điểm cao hơn là tốt hơn (DESC):
 -- điểm của một màn gồm điểm giao hàng, ném trúng tâm, combo và thưởng thời gian còn lại.
 -- Kỹ năng: phản xạ (lái, tránh xe) và tính toán (thứ tự giao, đường đi).

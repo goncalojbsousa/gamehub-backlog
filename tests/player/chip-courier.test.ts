@@ -1,6 +1,6 @@
 /**
  * Chip Giao Hàng (g9k-chip-courier): game giao hàng 3D tự làm, build từ games/chip-courier/
- * ra public/g/chip-courier/ (docs/nghiep-vu/58-chip-giao-hang.md).
+ * ra public/g/chip-courier/ (docs/nghiep-vu/59-chip-giao-hang.md).
  * Test chạy không cần mạng: đọc tệp đã build, gọi SDK của game với một G9K giả.
  */
 import { test } from 'node:test';

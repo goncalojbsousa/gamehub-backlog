@@ -13,7 +13,7 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md),
  * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md),
  * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md),
- * 'g9k-chip-courier' in 20270121090000_own_game_chip_courier (docs/nghiep-vu/58-chip-giao-hang.md).
+ * 'g9k-chip-courier' in 20270121090000_own_game_chip_courier (docs/nghiep-vu/59-chip-giao-hang.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
