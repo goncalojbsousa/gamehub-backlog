@@ -27,7 +27,7 @@ const vi = {
         {
             title: 'Con chơi game gì?',
             lines: [
-                'Kho chỉ có khoảng 300 game, chọn từ hơn 20.000 game của nhà phát hành theo điểm người chơi chấm, rồi xem lại tên, mô tả và bìa từng game. Chúng tôi chưa chơi hết từng game.',
+                'Kho có hơn 1.970 game, chọn từ hơn 20.000 game của nhà phát hành theo điểm người chơi chấm. Khoảng 300 game được bày lên kệ sau khi xem lại tên, mô tả và bìa từng game. Chúng tôi chưa chơi hết từng game.',
                 'Không có cờ bạc, game bài, mạt chược, cá cược. Chúng tôi gỡ cả game mở hòm vật phẩm ăn may.',
                 'Game bắn súng, đánh nhau có nhãn 12+ hoặc 16+. Trang chủ không đề xuất game 16+, và tài khoản của con chưa đủ tuổi thì không mở được.',
                 'Game do studio gửi phải có người của Game9K duyệt, và studio phải ký cam kết về nội dung và bản quyền.',
@@ -85,7 +85,7 @@ const en: typeof vi = {
         {
             title: 'What does my child play?',
             lines: [
-                'There are only about 300 games, chosen from more than 20,000 by how players rated them; then each title, description and cover was checked. We have not played every game to the end.',
+                'There are over 1,970 games, chosen from more than 20,000 by how players rated them. About 300 make the shelves after each title, description and cover was checked. We have not played every game to the end.',
                 'No gambling, card games, mahjong or betting. We also removed a game about opening chance-based item cases.',
                 'Shooting and fighting games are labelled 12+ or 16+. The home page never suggests 16+ games, and an account that is too young cannot open them.',
                 'Someone at Game9K reviews every game a studio sends, and the studio signs a declaration about its content and rights.',

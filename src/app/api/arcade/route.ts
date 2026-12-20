@@ -6,7 +6,7 @@ import { withoutHidden } from '@/src/lib/shelves/hidden';
 
 /**
  * GET /api/arcade — the catalogue for client components, which no longer
- * bundle it (2,000+ games). Public and cacheable: nothing here is per user.
+ * bundle it (1,970+ games). Public and cacheable: nothing here is per user.
  *
  *   ?q=term&limit=6            title-first search (same rule as /search),
  *                              optionally within &category=, paged by &offset=

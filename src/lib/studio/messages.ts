@@ -35,10 +35,15 @@ export type PostResult = { ok: true; id: string } | { ok: false; error: 'busy' }
 /** A plain message from one side; at most MAX_MESSAGES_PER_DAY per side and submission in 24 hours. */
 export async function postMessage(submissionId: string, side: MessageSide, authorId: string, body: string, now: Date = new Date()): Promise<PostResult> {
     const since = new Date(now.getTime() - 86_400_000);
-    const recent = await prisma.submissionMessage.count({ where: { submissionId, side, createdAt: { gte: since } } });
-    if (recent >= MAX_MESSAGES_PER_DAY) return { ok: false, error: 'busy' };
-    const row = await prisma.submissionMessage.create({ data: { submissionId, authorId, side, kind: 'NOTE', body }, select: { id: true } });
-    return { ok: true, id: row.id };
+    // Count and write under one lock per thread and side, so parallel sends cannot pass the cap.
+    // Only notes count: a QA verdict or a resubmission never eats into the 20 messages a day.
+    return prisma.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${'submission-message:' + submissionId + ':' + side}, 0))`;
+        const recent = await tx.submissionMessage.count({ where: { submissionId, side, kind: 'NOTE', createdAt: { gte: since } } });
+        if (recent >= MAX_MESSAGES_PER_DAY) return { ok: false, error: 'busy' } as const;
+        const row = await tx.submissionMessage.create({ data: { submissionId, authorId, side, kind: 'NOTE', body }, select: { id: true } });
+        return { ok: true, id: row.id } as const;
+    });
 }
 
 export async function messageCounts(ids: string[]): Promise<Map<string, number>> {

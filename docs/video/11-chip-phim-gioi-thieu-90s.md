@@ -30,7 +30,7 @@ Cảnh 3, 4, 5, 8, 10 ghép **quay màn hình thật** của game9k.com/chip (kh
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 0–5s | Intro logo Game9K (huy hiệu A) bật vào, vòng sáng (theo file 01). | Thẻ, phóng nhẹ | — | — | **Game9K** | Âm hiệu "pop" + vòng sáng. | Giữ (3s) |
 | 2 | 5–12s | Bình minh trên đồi cỏ. Chip ngủ cuộn đuôi dưới gốc cây, tỉnh dậy, dụi mắt, vẫy tay ra máy. | Toàn cảnh → trung cảnh | Chip: "Chào bạn! Mình là Chip, chú cáo nhỏ ở Trái Đất." | Chip: "Hi! I'm Chip, a little fox from Earth." | — | Nhạc nền vào (tự làm, 108 BPM, marimba, guitar gảy). Chim hót. | Giữ |
-| 3 | 12–20s | Chip kéo một chiếc điện thoại to bằng mình ra giữa cỏ. Trong máy: **quay màn hình thật** trang chủ Game9K, cuộn kệ game. | Trung cảnh, đẩy vào màn hình | Chip: "Đây là Game9K. Hơn hai nghìn game hay đã chọn lọc, chơi ngay trên trình duyệt." | Chip: "This is Game9K. Over two thousand hand-picked games, right in your browser." | **2.000+ game tuyển chọn · Miễn phí** | "Vút" khi cuộn. | Giữ |
+| 3 | 12–20s | Chip kéo một chiếc điện thoại to bằng mình ra giữa cỏ. Trong máy: **quay màn hình thật** trang chủ Game9K, cuộn kệ game. | Trung cảnh, đẩy vào màn hình | Chip: "Đây là Game9K. Hơn một nghìn chín trăm bảy mươi game hay đã chọn lọc, chơi ngay trên trình duyệt." | Chip: "This is Game9K. Over 1,970 hand-picked games, right in your browser." | **1.970+ game tuyển chọn · Miễn phí** | "Vút" khi cuộn. | Giữ |
 | 4 | 20–27s | Ngón tay chạm thẻ "Ghép số 2048", game mở ngay (**quay thật**). Chip giơ hai tay. | Cận màn hình | Chip: "Không cài đặt, không phải đăng ký trước. Một chạm là chơi!" | Chip: "No install, no sign-up first. One tap to play!" | **Một chạm là chơi** | "Pop" khi chạm, "ting" khi ghép số. | Giữ |
 | 5 | 27–35s | Phòng khách buổi tối khoảng 8 giờ (hoạt hình): bà, bố, mẹ, hai con. Con gái mở nhóm gia đình, hiện mã QR (**quay thật**), bố quét. Rồi hai điện thoại chạm nhau, Chip nhảy từ máy này sang máy kia. | Trung cảnh, lia qua mọi người | Chip: "Rủ cả nhà vào nhóm: quét mã, hay chạm Chip giữa hai điện thoại." | Chip: "Bring the family: scan the code, or tap Chip between two phones." | **Nhóm gia đình · QR** / **Chạm Chip (NFC) · Sắp ra mắt** | "Bíp" khi quét, "boing" khi Chip nhảy. | Giữ |
 | 6 | 35–42s | Cả nhà chơi: bà và cháu chơi Ô ăn quan, bố và con trai đấu Cờ caro. Mỗi ván, ngôi sao vàng bay vào thanh XP chung. | Lia ngang chậm | Dẫn: "Mỗi ván ai chơi cũng góp XP cho cả nhóm." | VO: "Every game anyone plays adds XP for the whole group." | **XP chung của cả nhà** | "Ting" theo nhịp nhạc. | Bỏ |
@@ -52,7 +52,7 @@ Bản 60 giây: cảnh 1 (3s), 2, 3, 4, 5, 7, 8 (4s), 10, 12, 13; tổng khoản
 - Không người ngoài hành tinh, UFO, chuyện kỳ bí (A8); không bài, xúc xắc, tiền, coin, vòng quay, hộp quà (A1–A3).
 - Không logo, nhân vật hay tàu vũ trụ của hãng khác; 9KShip là thiết kế riêng.
 - Người là nhân vật hoạt hình, không có thật, không tên trường, không địa chỉ.
-- Số liệu: "hơn 2.000 game" theo `docs/video/00` (khoảng 2.177 game, 17/12/2026); trọng lực Mặt Trăng khoảng 1/6 Trái Đất; vị trí hành tinh theo phần tử quỹ đạo JPL (luật 03).
+- Số liệu: "hơn 1.970 game" theo `docs/quy-tac/01` (đếm 1.975 game ngày 20/12/2026, chủ dự án chốt cách ghi); trọng lực Mặt Trăng khoảng 1/6 Trái Đất; vị trí hành tinh theo phần tử quỹ đạo JPL (luật 03).
 
 ## Nhạc và âm thanh
 

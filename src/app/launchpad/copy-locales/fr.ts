@@ -54,6 +54,7 @@ const fr: LaunchpadCopy = {
     minorNote: 'Choisir un montant et tester en avant-première sont réservés aux comptes de 18 ans ou plus.',
     signIn: 'Connecte-toi pour suivre',
     failed: 'Pas enregistré. Réessaie.',
+    loadFailed: 'Impossible de charger ton choix. Recharge la page.',
 
     stTitle: 'Plans de version',
     stLead: 'Mets le plan de ta prochaine version sur le Launchpad, pour que les joueurs puissent le suivre et que Game9K ou un sponsor puisse envisager de le financer.',

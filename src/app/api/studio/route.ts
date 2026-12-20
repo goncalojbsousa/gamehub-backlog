@@ -4,6 +4,7 @@ import { MAX_STUDIOS_PER_USER, studioOpenSchema } from '@/src/lib/studio/rules';
 import { hashStudioCode } from '@/src/lib/studio/codes';
 import { requireStudioUser, studiosOf } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { enforceRateLimit } from '@/src/lib/gamification/http';
 
 /** GET /api/studio — E1: the signed-in adult's studios and their submissions. */
 export async function GET() {
@@ -16,6 +17,9 @@ export async function GET() {
 export async function POST(request: Request) {
     const banned = await refuseBanned();
     if (banned) return banned;
+    // Invite codes are guessed here: the same per-IP limit as the link check.
+    const denied = await enforceRateLimit();
+    if (denied) return denied;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
 

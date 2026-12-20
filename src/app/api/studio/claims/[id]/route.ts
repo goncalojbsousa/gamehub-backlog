@@ -17,7 +17,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     const claim = await prisma.copyrightClaim.findUnique({ where: { id } }).catch(() => null);
     const game = claim && (await prisma.catalogGame.findUnique({ where: { slug: claim.gameSlug }, select: { studioId: true } }));
     if (!claim || !game?.studioId || !(await studioRole(user.id, game.studioId))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-    if (!canObject({ ...claim, status: claim.status as ClaimStatus })) return NextResponse.json({ error: 'locked' }, { status: 409 });
+    if (!canObject({ ...claim, status: claim.status as ClaimStatus })) return NextResponse.json({ error: 'claim_locked' }, { status: 409 });
 
     const now = new Date();
     const done = await prisma.copyrightClaim.updateMany({
@@ -31,6 +31,6 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
             updatedAt: now,
         },
     });
-    if (done.count !== 1) return NextResponse.json({ error: 'locked' }, { status: 409 });
+    if (done.count !== 1) return NextResponse.json({ error: 'claim_locked' }, { status: 409 });
     return NextResponse.json({ ok: true });
 }

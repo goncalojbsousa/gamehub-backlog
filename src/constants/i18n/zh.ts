@@ -2350,7 +2350,7 @@ const zh: Catalogue = {
     "roadmap.item.4.0.0.description":
         "面向所有玩家的 Game9K：打开即玩，看见自己的进步，一条链接约朋友。",
     "roadmap.item.4.0.0.features.1":
-        "1500+ 款即玩游戏，按质量分 Q 精选",
+        "1970+ 款即玩游戏，按质量分 Q 精选",
     "roadmap.item.4.0.0.features.2":
         "成绩卡、纪录和链接好友挑战",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const zh: Catalogue = {
     "about.reason2Title":
         "精选游戏",
     "about.reason2Text":
-        "从发行商的两万多款游戏中，只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
+        "从发行商的两万多款游戏中精选了 1970 多款，其中只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
     "about.reason3Title":
         "边玩边看到进步",
     "about.reason3Text":
@@ -6032,12 +6032,66 @@ const zh: Catalogue = {
         "打开 Chip 的声音",
     "navi.voiceOff":
         "关闭 Chip 的声音",
+    "play.launch.title":
+        "Chip 飞去找 Game9K",
+    "play.launch.hint":
+        "向后拉火箭瞄准，然后松手。小行星会让航线弯曲；Chip 落在哪个游戏上，就玩哪个。",
+    "play.launch.keys":
+        "键盘：← → 瞄准，↑ ↓ 调力度，Enter 发射。",
+    "play.launch.still":
+        "从下面选一个游戏来玩。",
+    "play.launch.miss":
+        "Chip 绕回了发射台。再瞄一次吧！",
+    "play.launch.landed":
+        "Chip 降落在 {title}！",
+    "play.launch.skip":
+        "跳过，马上玩",
+    "play.launch.collapse":
+        "收起",
+    "play.launch.expand":
+        "展开",
+    "play.launch.other":
+        "换一批游戏",
+    "play.launch.stage":
+        "Chip 的发射台：拖动或用方向键瞄准，松手或按 Enter 发射。",
+    "play.launch.loading":
+        "Chip 正在准备发射台…",
+    "play.launch.empty":
+        "这个分类还没有可以飞去的游戏。",
+    "play.launch.close":
+        "关闭",
+    "nav.chipFly":
+        "Chip 飞去找 Game9K",
     "play.kidBlocked.title":
         "这款游戏暂时不适合你",
     "play.kidBlocked.text":
         "这款游戏运行在其他发行商的网站上，并带有他们的统计工具。来试试 Game9K 的游戏吧：",
     "play.kidBlocked.more":
         "更多 Game9K 游戏",
+    "studio.err.withdrawLocked":
+        "这款游戏已撤回或已被拒绝，无法再撤回。请刷新页面。",
+    "studio.err.claimLocked":
+        "该投诉已有回复或已处理完毕，无法再提交异议。",
+    "studio.err.forbidden":
+        "你已无权访问该工作室：可能你已退出，或工作室已暂停。请刷新工作室门户。",
+    "studio.err.session":
+        "登录已过期。请重新登录后再试；你填写的内容仍保留在此页面。",
+    "studio.err.message":
+        "消息需为 1 到 2000 个字符。",
+    "studio.err.suspended":
+        "该游戏的工作室已暂停，暂时无法批准。请先恢复工作室。",
+    "stq.staleState":
+        "其他人刚处理了这份提交。列表已刷新，请查看新状态。",
+    "stq.confirmApprove":
+        "批准这款游戏？它将向真实玩家展示，进行 14 天试运行。",
+    "stq.confirmReject":
+        "拒绝这款游戏？被拒绝后，工作室只能再提交一次。",
+    "studio.offShelf":
+        "目前未上架",
+    "studio.sent":
+        "游戏已提交。审核人员会在 {max} 个工作日内回复；你可以在下方查看状态和“反馈”。",
+    "studio.err.rights":
+        "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
     "footer.press":
         "媒体资料",
     "seo.press.title":

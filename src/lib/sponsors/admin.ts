@@ -5,7 +5,7 @@
  */
 import { revalidatePath } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
-import { LOGO_MAX_BYTES, SPONSOR_EVENTS, approvalProblems, sniffLogo, sponsorInputSchema, type SponsorStatus } from './rules';
+import { LOGO_MAX_BYTES, SPONSOR_EVENTS, approvalProblems, isAnimatedLogo, sniffLogo, sponsorInputSchema, type SponsorStatus } from './rules';
 import { toPublic } from './server';
 
 export interface AdminSponsor {
@@ -61,6 +61,7 @@ async function readLogo(form: FormData): Promise<{ data: Uint8Array<ArrayBuffer>
     const data = new Uint8Array(await file.arrayBuffer());
     const type = sniffLogo(data);
     if (!type) return 'Logo phải là PNG, WebP hoặc JPEG (không nhận SVG).';
+    if (isAnimatedLogo(data)) return 'Logo phải là ảnh tĩnh (không nhận PNG hay WebP động).';
     return { data, type };
 }
 
@@ -140,10 +141,10 @@ export async function updateSponsor(id: string, form: FormData): Promise<FormRes
 export type ReviewResult = { ok: true; status: string } | { ok: false; error: string; status: number };
 
 export async function reviewSponsor(id: string, adminId: string, status: SponsorStatus, checkedExclusions: boolean, reviewNote?: string): Promise<ReviewResult> {
-    const row = await prisma.eventSponsor.findUnique({ where: { id }, select: { name: true, thanks: true, url: true, eventSlug: true } });
+    const row = await prisma.eventSponsor.findUnique({ where: { id }, select: { name: true, thanks: true, url: true, eventSlug: true, industry: true, reviewNote: true } });
     if (!row) return { ok: false, error: 'Không thấy nhà tài trợ.', status: 404 };
     if (status === 'APPROVED') {
-        const problems = approvalProblems(row, checkedExclusions);
+        const problems = approvalProblems({ ...row, reviewNote: reviewNote !== undefined ? reviewNote : row.reviewNote }, checkedExclusions);
         if (problems.length) return { ok: false, error: problems.join(' '), status: 400 };
     }
     try {

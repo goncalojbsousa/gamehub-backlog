@@ -197,6 +197,8 @@ export interface StudioSubmissionView {
     canWithdraw: boolean;
     /** E2: set once approved; links to the dashboard. */
     gameSlug: string | null;
+    /** Approved and on the arcade now; false once hidden or taken off the shelf. */
+    live: boolean;
     /** E3: gates the team found failing, shown with the note after CHANGES / REJECTED. */
     failedGates: Gate[];
     /** P0: G9K-n rules cited by the last CHANGES / REJECTED. */

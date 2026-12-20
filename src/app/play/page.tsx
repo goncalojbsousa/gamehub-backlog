@@ -3,12 +3,13 @@ import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
 import { seoMetadata } from '@/src/lib/seo/meta';
 import { playableGames } from '@/src/lib/catalog/studio';
+import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
 
 /**
  * The arcade is a presentation layer over a static catalogue, so it can be
  * prerendered - unlike the homepage, which needs IGDB and the session cookie.
  * Only the first row of each category is sent; the client asks `/api/arcade`
- * for the rest, so 2,000+ games never ship in one payload.
+ * for the rest, so 1,970+ games never ship in one payload.
  */
 export async function generateMetadata(): Promise<Metadata> {
     return seoMetadata('play', { count: (await playableGames()).length });
@@ -40,5 +41,11 @@ async function initialData(): Promise<ArcadeInitial> {
 }
 
 export default async function PlayPage() {
-    return <PlayArcade initial={await initialData()} />;
+    return (
+        <>
+            {/* Folds the Chip launch card before the first paint if the player folded it before. */}
+            <script dangerouslySetInnerHTML={{ __html: CHIP_LAUNCH_BOOT }} />
+            <PlayArcade initial={await initialData()} />
+        </>
+    );
 }

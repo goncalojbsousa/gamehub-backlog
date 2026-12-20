@@ -2350,7 +2350,7 @@ const it: Catalogue = {
     "roadmap.item.4.0.0.description":
         "Game9K per tutti: apri e gioca, vedi i tuoi progressi, invita gli amici con un link.",
     "roadmap.item.4.0.0.features.1":
-        "Oltre 1.500 giochi istantanei, selezionati con il punteggio di qualità Q",
+        "Oltre 1.970 giochi istantanei, selezionati con il punteggio di qualità Q",
     "roadmap.item.4.0.0.features.2":
         "Schede risultato, record e sfide agli amici via link",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const it: Catalogue = {
     "about.reason2Title":
         "Giochi scelti",
     "about.reason2Text":
-        "Solo circa 300 giochi arrivano sugli scaffali, su oltre 20.000 degli editori. Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
+        "Oltre 1.970 giochi, scelti tra oltre 20.000 degli editori; solo circa 300 dei migliori arrivano sugli scaffali. Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
     "about.reason3Title":
         "Gioca e vedi i tuoi progressi",
     "about.reason3Text":
@@ -6032,12 +6032,66 @@ const it: Catalogue = {
         "Attiva la voce di Chip",
     "navi.voiceOff":
         "Disattiva la voce di Chip",
+    "play.launch.title":
+        "Chip vola a cercare Game9K",
+    "play.launch.hint":
+        "Tira indietro il razzo per mirare, poi lascia. I pianetini curvano il volo; giochi al gioco dove atterra Chip.",
+    "play.launch.keys":
+        "Tastiera: ← → per mirare, ↑ ↓ per la forza, Invio per lanciare.",
+    "play.launch.still":
+        "Scegli uno di questi giochi.",
+    "play.launch.miss":
+        "Chip torna alla rampa. Mira di nuovo!",
+    "play.launch.landed":
+        "Chip è atterrato su {title}!",
+    "play.launch.skip":
+        "Salta, gioca ora",
+    "play.launch.collapse":
+        "Nascondi",
+    "play.launch.expand":
+        "Apri",
+    "play.launch.other":
+        "Altri giochi",
+    "play.launch.stage":
+        "Rampa di Chip: trascina o usa le frecce per mirare, lascia o premi Invio per lanciare.",
+    "play.launch.loading":
+        "Chip sta preparando la rampa…",
+    "play.launch.empty":
+        "Ancora nessun gioco in questa categoria.",
+    "play.launch.close":
+        "Chiudi",
+    "nav.chipFly":
+        "Chip vola a cercare Game9K",
     "play.kidBlocked.title":
         "Questo gioco non è ancora per te",
     "play.kidBlocked.text":
         "Questo gioco gira sul sito di un altro editore, con i suoi strumenti di tracciamento. Prova un gioco di Game9K:",
     "play.kidBlocked.more":
         "Altri giochi di Game9K",
+    "studio.err.withdrawLocked":
+        "Questo gioco è già stato ritirato o rifiutato, quindi non si può ritirare. Ricarica la pagina.",
+    "studio.err.claimLocked":
+        "Questo reclamo ha già una risposta o è chiuso, quindi non si può inviare un'altra obiezione.",
+    "studio.err.forbidden":
+        "Non hai più accesso a questo studio: forse ne sei uscito o è in pausa. Ricarica il portale studio.",
+    "studio.err.session":
+        "La sessione è scaduta. Accedi di nuovo e riprova; ciò che hai scritto è ancora in questa pagina.",
+    "studio.err.message":
+        "Il messaggio deve avere da 1 a 2.000 caratteri.",
+    "studio.err.suspended":
+        "Lo studio di questo gioco è in pausa, quindi non si può approvare. Riattiva prima lo studio.",
+    "stq.staleState":
+        "Qualcun altro ha appena gestito questo invio. L'elenco è stato ricaricato; controlla il nuovo stato.",
+    "stq.confirmApprove":
+        "Approvare questo gioco? Sarà mostrato a giocatori reali per una prova di 14 giorni.",
+    "stq.confirmReject":
+        "Rifiutare questo gioco? Dopo un rifiuto lo studio può reinviarlo una sola volta.",
+    "studio.offShelf":
+        "Ora non in vetrina",
+    "studio.sent":
+        "Gioco inviato. Un revisore risponderà entro {max} giorni lavorativi; segui lo stato e il thread Feedback qui sotto.",
+    "studio.err.rights":
+        "Manca ancora la sezione diritti: spunta \"nessun conflitto di diritti\" e accetta i termini; un gioco open source richiede una licenza accettata.",
     "footer.press":
         "Stampa",
     "seo.press.title":

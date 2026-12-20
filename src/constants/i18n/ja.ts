@@ -2350,7 +2350,7 @@ const ja: Catalogue = {
     "roadmap.item.4.0.0.description":
         "すべてのプレイヤーのための Game9K：開いてすぐ遊び、上達を実感し、リンク一つで友だちを誘える。",
     "roadmap.item.4.0.0.features.1":
-        "1,500本以上のすぐ遊べるゲームを品質スコアQで厳選",
+        "1,970本以上のすぐ遊べるゲームを品質スコアQで厳選",
     "roadmap.item.4.0.0.features.2":
         "リザルトカード、記録、リンクで友だちに挑戦",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const ja: Catalogue = {
     "about.reason2Title":
         "選び抜いたゲーム",
     "about.reason2Text":
-        "配信元の2万本以上から、棚に並ぶのは約300本だけ。品質スコアは実際の遊ばれ方と読み込み速度から計算。タップすると理由が見られます。スタジオのゲームは人が審査します。",
+        "配信元の2万本以上から選んだ1,970本以上。棚に並ぶのはその中の約300本だけ。品質スコアは実際の遊ばれ方と読み込み速度から計算。タップすると理由が見られます。スタジオのゲームは人が審査します。",
     "about.reason3Title":
         "遊びながら成長が見える",
     "about.reason3Text":
@@ -6032,12 +6032,66 @@ const ja: Catalogue = {
         "Chip の声をオン",
     "navi.voiceOff":
         "Chip の声をオフ",
+    "play.launch.title":
+        "Chip が飛んで Game9K をさがす",
+    "play.launch.hint":
+        "ロケットを後ろに引いてねらい、指をはなそう。小さな惑星が進路を曲げるよ。Chip が着地したゲームで遊べるよ。",
+    "play.launch.keys":
+        "キーボード：← → でねらう、↑ ↓ で強さ、Enter で発射。",
+    "play.launch.still":
+        "下のゲームから一つ選んでね。",
+    "play.launch.miss":
+        "Chip は発射台にもどったよ。もう一度ねらおう！",
+    "play.launch.landed":
+        "Chip が {title} に着地！",
+    "play.launch.skip":
+        "スキップして遊ぶ",
+    "play.launch.collapse":
+        "しまう",
+    "play.launch.expand":
+        "開く",
+    "play.launch.other":
+        "ほかのゲーム",
+    "play.launch.stage":
+        "Chip の発射台：ドラッグか矢印キーでねらい、はなすか Enter で発射。",
+    "play.launch.loading":
+        "Chip が発射台を準備中…",
+    "play.launch.empty":
+        "このカテゴリにはまだゲームがないよ。",
+    "play.launch.close":
+        "閉じる",
+    "nav.chipFly":
+        "Chip が飛んで Game9K をさがす",
     "play.kidBlocked.title":
         "このゲームはまだあなた向けではありません",
     "play.kidBlocked.text":
         "このゲームは別の配信元のサイトで動いていて、その配信元の計測ツールが入っています。Game9K のゲームを遊んでみよう：",
     "play.kidBlocked.more":
         "Game9K のゲームをもっと見る",
+    "studio.err.withdrawLocked":
+        "このゲームはすでに取り下げ済みか却下済みのため、取り下げできません。ページを再読み込みしてください。",
+    "studio.err.claimLocked":
+        "この申し立てには回答済みか、すでに終了しているため、異議をこれ以上送れません。",
+    "studio.err.forbidden":
+        "このスタジオへのアクセス権がありません。退出したか、スタジオが一時停止中の可能性があります。スタジオポータルを再読み込みしてください。",
+    "studio.err.session":
+        "ログインの有効期限が切れました。もう一度ログインしてやり直してください。入力した内容はこのページに残っています。",
+    "studio.err.message":
+        "メッセージは 1〜2,000 文字で入力してください。",
+    "studio.err.suspended":
+        "このゲームのスタジオは一時停止中のため承認できません。先にスタジオを再開してください。",
+    "stq.staleState":
+        "この提出は別の人が処理したところです。一覧を再読み込みしたので、新しい状態を確認してください。",
+    "stq.confirmApprove":
+        "このゲームを承認しますか？14 日間の試験公開として実際のプレイヤーに表示されます。",
+    "stq.confirmReject":
+        "このゲームを却下しますか？却下後、スタジオが再提出できるのは 1 回だけです。",
+    "studio.offShelf":
+        "現在は棚に出ていません",
+    "studio.sent":
+        "ゲームを送信しました。{max} 営業日以内に担当者が返答します。下のステータスとフィードバックを確認してください。",
+    "studio.err.rights":
+        "権利の項目がまだ未完了です。「権利の衝突なし」にチェックし、規約に同意してください。オープンソースのゲームは受け入れ可能なライセンスが必要です。",
     "footer.press":
         "プレス",
     "seo.press.title":

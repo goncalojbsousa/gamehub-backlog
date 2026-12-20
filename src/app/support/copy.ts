@@ -62,7 +62,7 @@ const vi = {
 
 export type SupportCopy = typeof vi;
 
-const en: SupportCopy = {
+const en: typeof vi = {
     title: 'Support Game9K',
     lead: 'Game9K lives thanks to its players. This page says plainly what support means, where the money would go, and how you can help today without spending a thing.',
     promiseTitle: 'Three things that never change',

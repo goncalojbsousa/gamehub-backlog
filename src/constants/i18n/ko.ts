@@ -2350,7 +2350,7 @@ const ko: Catalogue = {
     "roadmap.item.4.0.0.description":
         "모두를 위한 Game9K: 열면 바로 플레이, 성장이 보이고, 링크 하나로 친구 초대.",
     "roadmap.item.4.0.0.features.1":
-        "품질 점수 Q로 고른 즉시 플레이 게임 1,500개 이상",
+        "품질 점수 Q로 고른 즉시 플레이 게임 1,970개 이상",
     "roadmap.item.4.0.0.features.2":
         "결과 카드, 기록, 링크로 친구에게 도전",
     "roadmap.item.4.0.0.features.3":
@@ -2406,7 +2406,7 @@ const ko: Catalogue = {
     "about.reason2Title":
         "엄선한 게임",
     "about.reason2Text":
-        "배급사의 2만여 개 게임 중 약 300개만 진열해요. 품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
+        "배급사의 2만여 개 게임 중 1,970개 이상을 골랐고, 그중 약 300개만 진열해요. 품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
     "about.reason3Title":
         "놀면서 성장이 보여요",
     "about.reason3Text":
@@ -6032,12 +6032,66 @@ const ko: Catalogue = {
         "Chip 목소리 켜기",
     "navi.voiceOff":
         "Chip 목소리 끄기",
+    "play.launch.title":
+        "Chip이 날아서 Game9K 찾기",
+    "play.launch.hint":
+        "로켓을 뒤로 당겨 조준하고 놓으세요. 작은 행성이 길을 휘게 해요. Chip이 내려앉은 게임을 플레이해요.",
+    "play.launch.keys":
+        "키보드: ← → 조준, ↑ ↓ 힘 조절, Enter 발사.",
+    "play.launch.still":
+        "아래 게임 중 하나를 고르세요.",
+    "play.launch.miss":
+        "Chip이 발사대로 돌아왔어요. 다시 조준해요!",
+    "play.launch.landed":
+        "Chip이 {title}에 내려앉았어요!",
+    "play.launch.skip":
+        "건너뛰고 바로 플레이",
+    "play.launch.collapse":
+        "접기",
+    "play.launch.expand":
+        "열기",
+    "play.launch.other":
+        "다른 게임",
+    "play.launch.stage":
+        "Chip의 발사대: 드래그하거나 방향키로 조준하고, 놓거나 Enter를 눌러 발사해요.",
+    "play.launch.loading":
+        "Chip이 발사대를 준비하고 있어요…",
+    "play.launch.empty":
+        "이 분류에는 아직 게임이 없어요.",
+    "play.launch.close":
+        "닫기",
+    "nav.chipFly":
+        "Chip이 날아서 Game9K 찾기",
     "play.kidBlocked.title":
         "이 게임은 아직 너를 위한 게임이 아니야",
     "play.kidBlocked.text":
         "이 게임은 다른 배급사의 사이트에서 실행되고, 그곳의 추적 도구가 들어 있어. 대신 Game9K 게임을 해 봐:",
     "play.kidBlocked.more":
         "Game9K 게임 더 보기",
+    "studio.err.withdrawLocked":
+        "이 게임은 이미 철회되었거나 거절되어 철회할 수 없습니다. 페이지를 새로고침하세요.",
+    "studio.err.claimLocked":
+        "이 신고는 이미 답변했거나 종료되어 이의를 더 보낼 수 없습니다.",
+    "studio.err.forbidden":
+        "이 스튜디오에 더 이상 접근할 수 없습니다. 스튜디오를 나갔거나 일시 중지되었을 수 있습니다. 스튜디오 포털을 새로고침하세요.",
+    "studio.err.session":
+        "로그인이 만료되었습니다. 다시 로그인한 뒤 재시도하세요. 입력한 내용은 이 페이지에 남아 있습니다.",
+    "studio.err.message":
+        "메시지는 1~2,000자여야 합니다.",
+    "studio.err.suspended":
+        "이 게임의 스튜디오가 일시 중지되어 승인할 수 없습니다. 먼저 스튜디오를 다시 여세요.",
+    "stq.staleState":
+        "다른 사람이 방금 이 제출을 처리했습니다. 목록을 새로고침했으니 새 상태를 확인하세요.",
+    "stq.confirmApprove":
+        "이 게임을 승인할까요? 14일 시범 운영 동안 실제 플레이어에게 표시됩니다.",
+    "stq.confirmReject":
+        "이 게임을 거절할까요? 거절 후 스튜디오는 한 번만 다시 제출할 수 있습니다.",
+    "studio.offShelf":
+        "지금은 진열되지 않음",
+    "studio.sent":
+        "게임을 보냈습니다. 검토자가 영업일 기준 {max}일 안에 답합니다. 아래에서 상태와 피드백을 확인하세요.",
+    "studio.err.rights":
+        "권리 항목이 아직 남았습니다. \"권리 충돌 없음\"을 체크하고 약관에 동의하세요. 오픈 소스 게임은 허용되는 라이선스가 필요합니다.",
     "footer.press":
         "언론",
     "seo.press.title":
