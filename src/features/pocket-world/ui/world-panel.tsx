@@ -12,6 +12,7 @@ import { NAME_MAX } from '@/src/lib/planet/workshop';
 import type { Gate } from './gate';
 import { LockButton, LockTag } from './lock';
 import { COOP_PATH } from '@/src/lib/planet/unlocks';
+import { useOnlineCoop } from '@/src/components/coop/use-online-coop';
 import { Section } from './section';
 
 export function WorldPanel({
@@ -31,6 +32,8 @@ export function WorldPanel({
     showStats?: boolean;
 }) {
     const { t } = gate;
+    // Online rooms: a signed-in adult with a birth year only (src/lib/coop/online.ts).
+    const online = useOnlineCoop();
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState(state.planetName);
     const c = state.objectCounts;
@@ -131,7 +134,7 @@ export function WorldPanel({
                         <span className="min-w-0 flex-1">{state.tourActive ? t('workshop.tourStop', { s: Math.max(0, Math.ceil(30 - state.tourElapsed)) }) : t('workshop.action.tour')}</span>
                     </LockButton>
                     {/* S11 · Xe ủi tuyết chơi cùng nhóm: mở theo XP nhóm, dẫn tới một phòng mới của game. */}
-                    {gate.open('soon:multiplayer') ? (
+                    {gate.open('soon:multiplayer') && online ? (
                         <a
                             href={COOP_PATH}
                             className="flex min-h-11 items-center gap-2 rounded-xl border border-terra-line-strong px-2.5 py-2 text-left text-sm font-medium text-terra-ink hover:bg-terra-sunk"

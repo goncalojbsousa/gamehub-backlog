@@ -6,6 +6,7 @@ import { cardImageUrl, categoryLabel } from "@/src/data/playcombo";
 import { useLanguage } from "@/src/context/languageContext";
 import { gameTitle } from '@/src/data/playcombo';
 import type { PlayComboGame } from "@/src/data/playcombo";
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 
 interface ArcadeSearchResultsProps {
     games: PlayComboGame[];
@@ -23,6 +24,7 @@ export const ArcadeSearchResults: React.FC<ArcadeSearchResultsProps> = ({ games 
             {games.map((game) => (
                 <li key={game.id}>
                     <Link
+                        {...minorCardAttr(game.url)}
                         href={playHref(game.id, game.title)}
                         className="flex items-start gap-3 rounded-lg p-3 transition duration-200 hover:bg-color_hover"
                     >

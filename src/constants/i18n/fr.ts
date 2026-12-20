@@ -6032,6 +6032,12 @@ const fr: Catalogue = {
         "Activer la voix de Chip",
     "navi.voiceOff":
         "Couper la voix de Chip",
+    "play.kidBlocked.title":
+        "Ce jeu n'est pas encore pour toi",
+    "play.kidBlocked.text":
+        "Ce jeu tourne sur le site d'un autre éditeur, avec ses propres outils de suivi. Essaie plutôt un jeu Game9K :",
+    "play.kidBlocked.more":
+        "Plus de jeux Game9K",
 };
 
 export default fr;

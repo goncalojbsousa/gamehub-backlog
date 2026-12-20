@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { readJson } from '@/src/lib/gamification/http';
 import { playerError, resolveWriter } from '@/src/lib/player/server';
 import { MAX_SUBSCRIPTIONS_PER_PLAYER, subscribeSchema, unsubscribeSchema } from '@/src/lib/push/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/push { endpoint, keys: {p256dh, auth}, locale } — the player turns
@@ -10,6 +11,8 @@ import { MAX_SUBSCRIPTIONS_PER_PLAYER, subscribeSchema, unsubscribeSchema } from
  * it off. Guest headers or the session decide the player, as for sync.
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = subscribeSchema.safeParse(await readJson(request));
     if (!parsed.success) return playerError(400, 'push.invalid', 'Invalid subscription');
     const writer = await resolveWriter(request, null);
@@ -34,6 +37,8 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = unsubscribeSchema.safeParse(await readJson(request));
     if (!parsed.success) return playerError(400, 'push.invalid', 'Invalid body');
     const writer = await resolveWriter(request, null);

@@ -6032,6 +6032,12 @@ const ru: Catalogue = {
         "Включить голос Chip",
     "navi.voiceOff":
         "Выключить голос Chip",
+    "play.kidBlocked.title":
+        "Эта игра пока не для тебя",
+    "play.kidBlocked.text":
+        "Эта игра работает на сайте другого издателя, с его собственными средствами отслеживания. Попробуй игру Game9K:",
+    "play.kidBlocked.more":
+        "Ещё игры Game9K",
 };
 
 export default ru;

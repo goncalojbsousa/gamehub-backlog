@@ -2,9 +2,12 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { validateReviewContent } from '@/src/utils/sanitizeReview';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     const session = await auth();
     

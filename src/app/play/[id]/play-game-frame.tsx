@@ -26,6 +26,7 @@ import { useTimeGuard } from '@/src/components/play/use-time-guard';
 import { TimeGuardPanel } from '@/src/components/play/time-guard-panel';
 import { usePlaySession } from '@/src/components/play/use-play-session';
 import { frameSandbox } from '@/src/lib/player/sandbox';
+import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import type { ShareTarget } from '@/src/components/share/share-sheet';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
 import { authHeaders } from '@/src/lib/player/sync';
@@ -66,6 +67,11 @@ const BoardPanel = dynamic(() => import('@/src/components/leaderboard/board-pane
     ssr: false,
     loading: () => <div className="min-h-64 rounded-xl bg-color_sec" aria-hidden />,
 });
+// EMB-1: in place of a tracking player for an under-18 (src/lib/catalog/minor-blocked.ts).
+const KidBlocked = dynamic(() => import('@/src/components/play/kid-blocked'), {
+    ssr: false,
+    loading: () => <div className="min-h-[420px] w-full rounded-xl bg-color_sec lg:min-h-[480px]" aria-hidden />,
+});
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
 // Khoảnh khắc Game9K (doc 48): only after "Gửi khoảnh khắc" is pressed.
 const MomentSheet = dynamic(() => import('@/src/components/moments/moment-sheet'), { ssr: false });
@@ -84,6 +90,8 @@ const CONTROL_KEY = {
 const SLOW_HINT_MS = 5000;
 /** After this long the note says the wait is unusual; the frame keeps loading. */
 const LATE_MS = 15000;
+/** EMB-1: longest wait for the player's age before a tracking player opens. */
+const AGE_WAIT_MS = 1500;
 
 export interface GameSuggestion {
     id: string;
@@ -91,6 +99,8 @@ export interface GameSuggestion {
     image: string;
     /** Minimum age of the game (src/data/age-ratings.ts), when the page knows it. */
     age?: number;
+    /** Its player tracks before consent: never offered to an under-18 (src/lib/catalog/minor-blocked.ts). */
+    tp?: boolean;
 }
 
 /**
@@ -330,6 +340,18 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const { renew: renewAwake } = useScreenAwake(mounted && !stopped);
     // A minor waits for the all-device check before the game starts.
     const waiting = guard.minor === true && guard.state.kind === 'checking';
+    // EMB-1: a player that tracks before consent never opens for a known under-18.
+    // While the age is still unknown it waits a moment (at most AGE_WAIT_MS), so it
+    // does not load and then vanish; without an answer by then it opens as before.
+    const trackingFrame = !own && blockedForMinors(game.url);
+    const kidBlocked = trackingFrame && guard.minor === true;
+    const [ageWaitOver, setAgeWaitOver] = useState(false);
+    useEffect(() => {
+        if (!trackingFrame) return;
+        const timer = window.setTimeout(() => setAgeWaitOver(true), AGE_WAIT_MS);
+        return () => window.clearTimeout(timer);
+    }, [trackingFrame]);
+    const ageUnknown = trackingFrame && guard.minor === null && !ageWaitOver;
 
     // The legacy recently-played shelf still reads localStorage until every
     // device has run the IndexedDB migration once; keep feeding it.
@@ -448,7 +470,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                 continuousMs: session.continuousMs(),
                 breakDue: guard.state.kind === 'nudge',
             },
-            candidates: more,
+            // EMB-1: never a tracking player for an under-18.
+            candidates: guard.minor ? more.filter((m) => !m.tp) : more,
             maxAge: maxAgeFor(age),
             isGone: isGoneGame,
         };
@@ -629,7 +652,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </button>
                             ) : null}
                             {/* Over the frame, not above it: when the game is ready the note goes and nothing moves (CLS). */}
-                            {state === 'loading' && !stopped && (
+                            {state === 'loading' && !stopped && !kidBlocked && (
                                 <div role="status" className="absolute inset-x-0 top-0 z-10 p-6 text-center text-sm text-color_text_sec">
                                     <p>
                                         {t(late ? 'play.lateText' : 'play.loading')}
@@ -643,6 +666,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                 {suggestions.map((s) => (
                                                     <li key={s.id}>
                                                         <Link
+                                                            {...(s.tp ? { 'data-tp': '' } : {})}
                                                             href={playHref(s.id, s.title)}
                                                             className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
                                                         >
@@ -671,18 +695,20 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onDismissNudge={guard.dismissNudge} />
 
                             {/* Until the frame mounts, a box of its size holds the place: nothing under it jumps (CLS). */}
-                            {!mounted && <div aria-hidden className="h-[70vh] min-h-[420px] w-full lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]" />}
+                            {(!mounted || ageUnknown) && <div aria-hidden className="h-[70vh] min-h-[420px] w-full lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]" />}
+                            {mounted && kidBlocked && <KidBlocked />}
                             {/* The frame stays mounted however long it loads. */}
-                            {mounted && !stopped && !waiting && (
+                            {mounted && !stopped && !waiting && !kidBlocked && !ageUnknown && (
                                 <iframe
                                     key={frameKey}
                                     ref={frameRef}
                                     src={game.url}
                                     title={game.title}
                                     onLoad={onLoad}
-                                    allow="autoplay; fullscreen; gamepad; microphone; accelerometer; gyroscope"
+                                    // EMB-1: no motion sensors (device fingerprinting) and no address of ours for another site.
+                                    allow="autoplay; fullscreen; gamepad"
                                     allowFullScreen
-                                    referrerPolicy="no-referrer-when-downgrade"
+                                    referrerPolicy={own ? 'strict-origin-when-cross-origin' : 'no-referrer'}
                                     sandbox={sandbox.sandbox}
                                     // On a laptop the frame leaves room for the toolbar below it, so "Toàn màn hình" is on the first screen (1440x900).
                                     className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0 lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]'}
@@ -726,6 +752,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </a>
                             {more[0] && (
                                 <Link
+                                    {...(more[0].tp ? { 'data-tp': '' } : {})}
                                     href={playHref(more[0].id, more[0].title)}
                                     className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail py-1 pl-1 pr-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                                 >

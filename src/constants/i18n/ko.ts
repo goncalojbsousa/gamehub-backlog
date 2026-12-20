@@ -6032,6 +6032,12 @@ const ko: Catalogue = {
         "Chip 목소리 켜기",
     "navi.voiceOff":
         "Chip 목소리 끄기",
+    "play.kidBlocked.title":
+        "이 게임은 아직 너를 위한 게임이 아니야",
+    "play.kidBlocked.text":
+        "이 게임은 다른 배급사의 사이트에서 실행되고, 그곳의 추적 도구가 들어 있어. 대신 Game9K 게임을 해 봐:",
+    "play.kidBlocked.more":
+        "Game9K 게임 더 보기",
 };
 
 export default ko;

@@ -4,6 +4,7 @@ import { requireExpertOrAdmin } from '@/src/lib/expert/auth';
 import { briefFieldsSchema, changeRequestSchema } from '@/src/lib/expert/rules';
 import { decideChange, getBrief, linkBriefGame, lockG0, requestChange, saveDraft, submitG0 } from '@/src/lib/expert/server';
 import { body, isUuid, notFound, respond } from '@/src/lib/expert/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -18,6 +19,8 @@ export async function GET(_: Request, { params }: Ctx) {
 
 /** PATCH — save a draft (its 0.x version moves up). */
 export async function PATCH(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const { id } = await params;
@@ -36,6 +39,8 @@ const actionSchema = z.union([
 
 /** POST — submit (F1 signs G0), lock (admin locks G0), change, decide, link. */
 export async function POST(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const { id } = await params;

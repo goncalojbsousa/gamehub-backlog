@@ -4,6 +4,7 @@ import { prisma } from '@/src/lib/prisma';
 import { supportSchema } from '@/src/lib/launchpad/rules';
 import { publicRound } from '@/src/lib/launchpad/server';
 import { isStudioAge } from '@/src/lib/studio/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** The signed-in player, whether they are a known adult, and the plan (only one players may see). */
 async function ask(params: Promise<{ id: string }>) {
@@ -26,6 +27,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 
 /** PUT {amountVnd, wantsTest} — follow the plan. No money moves. */
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const a = await ask(params);
     if (a instanceof NextResponse) return a;
     const parsed = supportSchema.safeParse(await request.json().catch(() => null));
@@ -39,6 +42,8 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
 /** DELETE — stop following. */
 export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const a = await ask(params);
     if (a instanceof NextResponse) return a;
     await prisma.roundSupport.deleteMany({ where: { roundId: a.round.id, userId: a.userId } });

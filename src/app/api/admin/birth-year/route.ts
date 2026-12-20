@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * D3 · Admin review of minor → adult birth-year changes.
@@ -30,6 +31,8 @@ export async function GET() {
 const bodySchema = z.object({ userId: z.string().uuid(), approve: z.boolean() });
 
 export async function PUT(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const parsed = bodySchema.safeParse(await request.json().catch(() => null));

@@ -10,6 +10,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
 import { targetFrom } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * Input validation schema for game status removal
@@ -32,6 +33,8 @@ const inputSchema = z
  * @returns JSON response with success or error message
  */
 export async function DELETE(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   // Verify user authentication before processing request
   const isAuthenticated = await checkIsAuthenticated();
   if (!isAuthenticated) {

@@ -3,11 +3,14 @@ import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { ensurePrimaryPlayer } from '@/src/lib/player/store';
 import { myNameStatus, setShowName } from '@/src/lib/leaderboard/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const body = z.object({ show: z.boolean() });
 
 /** POST /api/leaderboard/name { show } — "Hiện tên tôi trên bảng" on or off (signed in only). */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'bad_request' }, { status: 400 });
     const userId = await getUserId();

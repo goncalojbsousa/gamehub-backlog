@@ -20,6 +20,7 @@ import { DailyReminder } from "@/src/components/daily/daily-reminder";
 import { BirthYearSheet } from "@/src/components/age/birth-year-sheet";
 import LocaleCookieSync from "@/src/components/locale-cookie-sync";
 import LanguageAutoNote from "@/src/components/language-auto-note";
+import KidMode from "@/src/components/age/kid-mode";
 import { defaultLocale, locales, LOCALE_STORAGE_KEY } from "@/src/constants/locales";
 import { translations } from "@/src/constants/translations";
 import { OG_LOCALES } from "@/src/constants/ogLocales";
@@ -157,6 +158,8 @@ export default function RootLayout({
                   {children}
                   <ChatLauncher />
                   <LanguageAutoNote />
+                  {/* EMB-1: hides tracking game players from a known under-18 (globals.css). */}
+                  <KidMode />
                   <WebVitals />
                   {/* Microsoft Clarity: nothing without NEXT_PUBLIC_CLARITY_ID, and only after an adult agrees (doc 37). */}
                   {process.env.NEXT_PUBLIC_CLARITY_ID ? <ClarityRoot /> : null}

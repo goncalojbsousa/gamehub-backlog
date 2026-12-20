@@ -4,6 +4,7 @@ import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { deleteSponsor, reviewSponsor, updateSponsor } from '@/src/lib/sponsors/admin';
 import { reviewSchema } from '@/src/lib/sponsors/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,8 @@ const idOf = async (params: Ctx['params']) => {
 
 /** PATCH /api/admin/sponsors/{id} {status, checkedExclusions, reviewNote} — review (ADMIN only). */
 export async function PATCH(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const id = await idOf(params);
@@ -43,6 +46,8 @@ export async function PATCH(request: Request, { params }: Ctx) {
 
 /** PUT /api/admin/sponsors/{id} (multipart) — edit; back to PENDING when players would see a change (ADMIN only). */
 export async function PUT(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const id = await idOf(params);
@@ -70,6 +75,8 @@ export async function PUT(request: Request, { params }: Ctx) {
 
 /** DELETE /api/admin/sponsors/{id} (ADMIN only). */
 export async function DELETE(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const id = await idOf(params);

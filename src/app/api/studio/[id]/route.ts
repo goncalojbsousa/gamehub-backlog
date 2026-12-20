@@ -2,9 +2,12 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { studioEditSchema } from '@/src/lib/studio/members';
 import { isUuid, requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** PATCH /api/studio/{id} {name, contactEmail} — the owner edits the studio's name and contact email. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id } = await params;

@@ -327,3 +327,21 @@ Mục 4 là quyết định chính sách. Snow-plow dùng Supabase Realtime vớ
 - **Quyền thật trên Supabase** (default privileges, pg_graphql, Advisor) và checksum `_prisma_migrations`: không được kết nối.
 - **Game GamePix, GameMonetize, htmlgames chạy thật:** máy thử bị chặn host build của nhà phát hành (mục 5b liệt kê các bước cần làm trên máy thật).
 - **Tạm dừng khi ẩn tab trên máy thật:** trình duyệt tự động không ẩn tab thật được.
+
+## 11. Đã xử lý ngày 20/12/2026 (chủ dự án duyệt, nhánh `claude/tech-privacy`)
+
+| Việc | Đã làm | Kiểm bằng |
+|---|---|---|
+| EMB-1 | **Mọi iframe game của bên thứ ba** (trang chơi, trang thử game của studio, bảng thẩm định của tiến sĩ): `referrerpolicy="no-referrer"`, `allow` chỉ còn `autoplay; fullscreen; gamepad`. Header `Permissions-Policy` tắt `accelerometer`, `gyroscope`, `magnetometer` cho cả trang và mọi khung.<br><br>**Game GamePix không bao giờ mở cho người chơi đã biết là dưới 18**: tài khoản có năm sinh dưới 18, hoặc khách đã tự khai nhóm tuổi dưới 18 trên máy (doc 50). Khi đó hiện màn "Game này chưa dành cho bạn" kèm 4 game tự làm ([ảnh](anh/kid-blocked-phone.png)). Khi chưa biết tuổi, trang chờ tối đa 1,5 giây rồi mới nạp khung, để khung không hiện ra rồi biến mất.<br><br>**Thẻ GamePix bị ẩn** ở kệ, lưới, kết quả tìm kiếm, gợi ý cuối lượt và "Chơi tiếp" với nhóm tuổi này: thẻ mang `data-tp`, CSS ẩn khi `<html data-kid>`. Gợi ý bước tiếp theo của Chip cũng bỏ các game đó.<br><br>**Thư nháp gửi GamePix**: [`thu-gamepix-ban-nhung-tre-em.md`](thu-gamepix-ban-nhung-tre-em.md), chưa gửi | `tests/player/minor-blocked.test.ts`.<br><br>Chạy thật với 6 vai: khách, khách khai 13–15, khách khai 18+, tài khoản 2013, tài khoản 1990, tài khoản chưa khai năm sinh. Hai vai dưới 18 không có request nào tới `play.gamepix.com` và 0 thẻ GamePix hiện trên trang chủ |
+| G-2 | **Chơi cùng qua mạng ở Xe ủi tuyết chỉ dành cho người lớn đã đăng nhập và đã khai năm sinh.** Máy chủ trả lời ở `GET /api/coop/allowed`. Game hỏi trước khi tải bất kỳ mã mạng nào; nút "Chơi cùng bạn" ẩn sẵn và chỉ hiện khi được phép; link `?room=` cũng qua cùng bước này. Nút chơi cùng ở trang chủ, trang sự kiện và bảng hành tinh cũng chỉ hiện cho người lớn | `tests/player/coop-online-adults.test.ts`.<br><br>Chạy thật: người lớn → `allowed:true`, nút hiện. Trẻ em, khách, chưa khai năm sinh, bị khoá → `false`, nút ẩn, 0 kết nối tới PeerJS hay Supabase |
+| API-9 | **Tài khoản bị khoá không ghi được.** Hàm dùng chung `refuseBanned()` (`src/lib/auth/active-user.ts`) đứng đầu 104 hàm POST/PUT/PATCH/DELETE ở 24 nhóm route và trả 403 `account.banned`. Ngoại lệ có ghi lý do: `auth/*` (vẫn đăng xuất được), `cron/*` (dùng khoá bí mật), `csp-report` (trình duyệt tự gửi). Tài khoản bị khoá vẫn đọc được | `tests/player/banned-writes.test.ts`, mỗi nhóm route một test.<br><br>Chạy thật với tài khoản bị khoá: 8/8 route ghi đã thử trả 403, `GET /api/friends` vẫn 200 |
+| SEC-1 | **`Content-Security-Policy-Report-Only` trên mọi trang**, chưa chặn gì. Các nguồn hợp lệ hiện có được liệt kê và giải thích trong `src/lib/security/csp.ts`. Vi phạm được ghi thành dòng `[csp] …` trong log máy chủ (`POST /api/csp-report`), đã bỏ query string, tối đa 120 dòng mỗi phút | `tests/player/csp.test.ts`.<br><br>Quét 80 trang ở 1440×900 bằng sự kiện `securitypolicyviolation`: chỉ có `script-src eval` ở 62 trang. Nguyên nhân là Zod 4 thử `Function("")`; dưới CSP thật Zod tự dùng cách không eval nên vô hại. Endpoint gộp loại này thành một dòng mỗi 10 phút. Cách tắt hẳn bước thử ở trình duyệt làm mỗi trang nặng thêm 15 kB nên không dùng |
+
+**Còn lại trước khi bật CSP thật:**
+- dùng nonce thay cho `'unsafe-inline'`;
+- xem log `[csp]` trên production khoảng một tuần;
+- quyết định `img-src` cho ảnh bìa game studio, vì ảnh có thể ở tên miền riêng của studio.
+
+**Cần kiểm trên bản preview:**
+- game GamePix có còn chạy với `no-referrer` không. Nếu `sid` cần referrer để xác minh tên miền thì đổi sang `strict-origin`;
+- chơi cùng giữa hai người lớn thật.

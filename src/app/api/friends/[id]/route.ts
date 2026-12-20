@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { currentInvite, groupBoard, updateMembership } from '@/src/lib/friends/server';
 import { planetView } from '@/src/lib/friends/planet';
 import { badRequest, friendsRoute, isUuid } from '@/src/lib/friends/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -27,6 +28,8 @@ const patchSchema = z.object({
 });
 
 export async function PATCH(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const { id } = await params;
     const parsed = patchSchema.safeParse(await request.json().catch(() => null));
     if (!isUuid(id) || !parsed.success) return badRequest();

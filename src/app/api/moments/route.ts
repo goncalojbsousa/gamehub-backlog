@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { sendMoment } from '@/src/lib/moments/server';
 import { CHIP_POSES, MOMENT_KINDS, MOMENT_NOTES } from '@/src/lib/moments/shared';
 import { badRequest, friendsRoute } from '@/src/lib/friends/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const bodySchema = z.object({
     groupIds: z.array(z.string().uuid()).min(1).max(5),
@@ -18,6 +19,8 @@ const bodySchema = z.object({
  * sent: the player pressed "Gửi" on the preview. The score comes from the server's own record.
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = bodySchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return badRequest();
     return friendsRoute((playerId) => sendMoment(playerId, parsed.data), 201);

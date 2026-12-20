@@ -6032,6 +6032,12 @@ const ar: Catalogue = {
         "شغّل صوت Chip",
     "navi.voiceOff":
         "أوقف صوت Chip",
+    "play.kidBlocked.title":
+        "هذه اللعبة ليست لك بعد",
+    "play.kidBlocked.text":
+        "تعمل هذه اللعبة على موقع ناشر آخر وفيها أدوات تتبع خاصة به. جرّب لعبة من Game9K بدلًا منها:",
+    "play.kidBlocked.more":
+        "المزيد من ألعاب Game9K",
 };
 
 export default ar;

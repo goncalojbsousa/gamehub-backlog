@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { ACTIVE_STATUSES, roundSchema } from '@/src/lib/launchpad/rules';
 import { privateRounds } from '@/src/lib/launchpad/server';
 import { requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/launchpad/rounds — the signed-in adult's studio games and their version plans. */
 export async function GET() {
@@ -22,6 +23,8 @@ export async function GET() {
 
 /** POST /api/launchpad/rounds — send the plan of the next version for review. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const parsed = roundSchema.safeParse(await request.json().catch(() => null));

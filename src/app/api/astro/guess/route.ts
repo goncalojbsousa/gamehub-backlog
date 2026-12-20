@@ -3,11 +3,14 @@ import { friendsRoute } from '@/src/lib/friends/http';
 import { sendGuess, AstroError } from '@/src/lib/astro/server';
 import { isAstroId } from '@/src/lib/astro/events';
 import { NextResponse } from 'next/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const body = z.object({ eventId: z.string().max(48).refine(isAstroId), groupId: z.uuid(), guessAt: z.iso.datetime() }).strict();
 
 /** POST /api/astro/guess — A3 "Tự tìm ngày thẳng hàng": the group's guess, changeable until the deadline. Free. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'Invalid request', code: 'astro.invalid' }, { status: 400 });
     try {

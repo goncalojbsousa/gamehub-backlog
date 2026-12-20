@@ -140,7 +140,7 @@ function FormDetail({ id, data, reloadAll }: { id: string; data: Overview; reloa
             <section className="space-y-2">
                 <div className="relative aspect-video overflow-hidden rounded-xl bg-neutral-800 xl:aspect-[3/4]">
                     {play && f.gameUrl ? (
-                        <iframe src={f.gameUrl} title={f.gameTitle} className="h-full w-full" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-pointer-lock" />
+                        <iframe src={f.gameUrl} title={f.gameTitle} className="h-full w-full" allow="autoplay; fullscreen" referrerPolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-pointer-lock" />
                     ) : (
                         <button onClick={() => setPlay(true)} disabled={!f.gameUrl} className="flex h-full w-full items-center justify-center text-sm font-semibold text-white">
                             ▶ {t('xp.form.play')}

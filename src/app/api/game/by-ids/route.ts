@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 export async function POST(request: NextRequest) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     try {
         const { gameIds } = await request.json();
 

@@ -5,6 +5,7 @@ import { logAdminAction } from '@/src/utils/adminLogger';
 import { STUDIO_INVITE_TTL_MS, inviteCreateSchema } from '@/src/lib/studio/rules';
 import { hashStudioCode, newInviteCode } from '@/src/lib/studio/codes';
 import { clientIp } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/admin/studio/invites — the 50 newest invites (never the codes themselves). */
 export async function GET() {
@@ -29,6 +30,8 @@ export async function GET() {
 
 /** POST /api/admin/studio/invites {note} — a new 8-character code, shown once. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const parsed = inviteCreateSchema.safeParse(await request.json().catch(() => ({})));
