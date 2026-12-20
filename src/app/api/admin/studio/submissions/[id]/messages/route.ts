@@ -1,10 +1,11 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { messageSchema } from '@/src/lib/studio/rules';
 import { postMessage, threadOf } from '@/src/lib/studio/messages';
 import { isUuid } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { dispatchStudioNotices } from '@/src/lib/studio/notify';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,5 +34,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
     const r = await postMessage(id, 'TEAM', admin.id, parsed.data.body);
     if (!r.ok) return NextResponse.json({ error: 'busy' }, { status: 429 });
+    // G2: "có tin mới" for the studio (database trigger); push and email go out after the answer.
+    after(() => dispatchStudioNotices());
     return NextResponse.json({ ok: true, id: r.id }, { status: 201 });
 }

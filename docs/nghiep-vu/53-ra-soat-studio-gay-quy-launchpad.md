@@ -9,7 +9,7 @@ Ngày: 20/12/2026. Nhánh `claude/review-studio-launchpad`. Chủ dự án yêu 
   - xoá chữ ký trên phiếu xác nhận;
   - thêm bằng chứng và ký cổng G1–G4 cho game của mình.
 - **Tiền và tuổi:** không trang nào hứa lãi, cổ phần, hoàn vốn hay token, không có cơ chế may rủi, không có dark pattern. Người dưới 18 tuổi đã bị chặn ở API. Nay database cũng chặn, bằng một migration mới **chưa áp**.
-- **Ngõ cụt lớn nhất là chuyện sản phẩm, chưa sửa:** game đã lên kệ không gửi được bản mới. Cần chủ dự án chọn hướng (mục G1).
+- **Ngõ cụt lớn nhất là chuyện sản phẩm:** game đã lên kệ không gửi được bản mới (mục G1). **Đã làm** ở tài liệu 54.
 
 ## Cách rà
 
@@ -68,7 +68,7 @@ Mức độ: **Nghiêm trọng** (sai quyền, sai luật, mất dữ liệu) ·
 | N16 | Ở `/launchpad/[id]`, khi tải lựa chọn ủng hộ bị lỗi thì cả khối "Bạn muốn phiên bản này?" biến mất mà không báo gì. | `src/app/launchpad/[id]/round-view.tsx` | **Đã sửa.** Có câu báo đủ 12 ngôn ngữ. |
 | N17 | `/expert` và `/admin/expert` chuyển tới trang đăng nhập không kèm `callbackUrl`, nên đăng nhập xong không quay lại. | hai `page.tsx` | **Đã sửa.** |
 | N18 | Người mở link `?join=MÃ` mà chưa khai năm sinh được đưa tới `/me/time`. Trang đó không có `next`, nên khai xong là mất mã mời. | `src/app/studio/studio-shared.tsx` (`StudioGate`) | **Đã sửa** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): `/me/time?next=…`, khi đã khai thì hiện nút "Quay lại trang trước". |
-| N19 | Chủ studio đứng một mình không rời được studio và cũng không xoá được studio. Khi người đó xoá tài khoản, studio còn 0 thành viên nhưng vẫn ACTIVE, game vẫn ở trên kệ. | `members.ts`, trigger ở `20261218100000` | **Đã làm** phương án (b), xem G6 và [tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md). Migration `20270120120000_studio_no_owner` chưa áp. |
+| N19 | Chủ studio đứng một mình không rời được studio và cũng không xoá được studio. Khi người đó xoá tài khoản, studio còn 0 thành viên nhưng vẫn ACTIVE, game vẫn ở trên kệ. | `members.ts`, trigger ở `20261218100000` | **Đã làm** phương án (b), xem G6 và [tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md). Migration `20270120120000_studio_no_owner` đã áp (20/12/2026). |
 | N20 | Chặn tên miền Game9K chỉ kiểm link đầu vào. Link ngoài chuyển hướng 302 về game9k.com vẫn qua bước kiểm. | `src/lib/studio/fetch-game.ts` | **Đã sửa** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): kiểm mọi bước chuyển hướng; nộp hay gửi lại trả `own_domain`. |
 
 ### Gợi ý (nhỏ)
@@ -154,13 +154,13 @@ Dựa trên `reports/Gây quỹ và phát hành game studio.md`.
 
 | # | Thiếu | Ở cổng khác | Đề xuất |
 | --- | --- | --- | --- |
-| G1 | **Cập nhật bản mới cho game đã lên kệ.** Phiếu "cần sửa" của hội đồng bảo studio "gửi bản mới", nhưng `canResubmit('APPROVED')` là false. Cách duy nhất là rút game, tức là mất slug, số liệu và luồng Phản hồi. | CrazyGames và itch.io cho cập nhật build. Poki có poki-cli. | Làm mục P1-8 của báo cáo: kênh `qa → thu-nghiem → live`, mỗi bản build bất biến. Bản đang chạy giữ trên kệ cho tới khi bản mới được duyệt. Đây là ngõ cụt lớn nhất. |
-| G2 | **Thông báo khi trạng thái đổi.** Không có email hay thông báo nào khi QA trả lời; studio phải tự quay lại xem. | Cả 3 cổng đều gửi email. | Gửi email tới `contactEmail` khi có kết luận QA hoặc tin mới (không gửi nội dung, chỉ báo "có cập nhật"). Cần duyệt nhà cung cấp mail và câu đồng ý nhận tin. |
+| G1 | **Cập nhật bản mới cho game đã lên kệ.** Phiếu "cần sửa" của hội đồng bảo studio "gửi bản mới", nhưng `canResubmit('APPROVED')` là false. Cách duy nhất là rút game, tức là mất slug, số liệu và luồng Phản hồi. | CrazyGames và itch.io cho cập nhật build. Poki có poki-cli. | **Đã làm** (tài liệu 54, nhánh `claude/studio-game-updates`): mỗi game đã duyệt có danh sách bản build bất biến ở `/studio/games/[slug]/builds`, luồng kiểm tra → chơi thử → lên kệ, bản đang chạy giữ trên kệ suốt quá trình, admin quay về được bản trước. Migration `20270120100000_game_builds` chờ duyệt áp. |
+| G2 | **Thông báo khi trạng thái đổi.** Không có email hay thông báo nào khi QA trả lời; studio phải tự quay lại xem. | Cả 3 cổng đều gửi email. | **Đã làm** ở nhánh `claude/studio-notify-devlog` ([tài liệu 55](55-bao-tin-studio-va-devlog.md)): hộp tin ở `/studio` có số chưa đọc, thông báo đẩy cho thiết bị tự bật, email tắt cho tới khi chủ studio đồng ý. Push và email chỉ báo "có cập nhật". Migration `20270120110000` đã áp. **Còn chờ:** chủ dự án chọn nhà cung cấp mail (Resend, Amazon SES hoặc Postmark). |
 | G3 | **Xem trước trong khung Game9K** trước khi nộp. | Poki có QA tool, CrazyGames có preview. | **Đã làm** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): nút "Xem trước" ở `/studio/submit`, 390×844 và 1440×900. |
 | G4 | **Hồ sơ ra mắt tải về** (số người chơi, D1/D7, thời gian chơi, nhận xét tiến sĩ). | Đây là bằng chứng các quỹ đòi. | Mục P2-13 của báo cáo. |
 | G5 | **Link riêng của studio**, để đo người chơi do studio tự mang tới. Điều khoản hứa studio giữ 100% doanh thu từ nhóm này, nhưng chưa đo được. | itch.io có open revenue sharing. | Mục P2-14. |
 | G6 | **Studio không còn ai quản lý** (N19). | | **Đã làm (b)** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): SUSPENDED / NO_OWNER, game rời kệ, admin khôi phục; không có nút xoá studio. |
-| G7 | Ngày QA dự kiến cụ thể (hiện chỉ có "đã chờ n/5 ngày"), devlog hoặc ghi chú phiên bản cho người chơi. | itch.io có devlog. | Làm sau G1. |
+| G7 | Ngày QA dự kiến cụ thể (hiện chỉ có "đã chờ n/5 ngày"), devlog hoặc ghi chú phiên bản cho người chơi. | itch.io có devlog. | **Đã làm** ở nhánh `claude/studio-notify-devlog` ([tài liệu 55](55-bao-tin-studio-va-devlog.md)): ngày có kết quả dự kiến theo hàng chờ thật, kèm hạn cam kết 5 ngày; devlog văn bản thuần, Game9K duyệt rồi mới hiện trên `/play/[id]`. Ghi chú phiên bản của từng bản build để cho G1, đã chừa chỗ nối. |
 
 ## SQL chờ duyệt (chưa áp lên Supabase)
 

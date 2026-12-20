@@ -57,6 +57,8 @@ const ko: StudioCopy = {
     errWaiting: '이 스튜디오는 이미 게임 5개가 검토를 기다리고 있어요. 먼저 결과를 기다려 주세요.',
     errOwner: '스튜디오 소유자만 게임을 내릴 수 있어요.',
     withdraw: '게임 내리기',
+    builds: '빌드 업데이트',
+    sendBuild: '새 빌드 보내기',
     launchpad: '다음 버전 계획하기',
     insights: '시장 숫자',
     insightsLead: '장르, 플레이 시간대, 1일·7일 재방문율: 합계만, 개인 정보 없음.',

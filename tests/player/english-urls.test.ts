@@ -17,7 +17,7 @@ import { PLANET_THEMES, planetImage } from '../../src/lib/planet/themes';
 
 /** English words the addresses use today. Add a word here when a new route or file needs it. */
 const APPROVED = new Set(
-    `allowed coop csp about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs card cards challenge challenges chapters check
+    `allowed coop csp about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check
     choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
@@ -38,7 +38,8 @@ const APPROVED = new Set(
     sunshade trophy blossom back build
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
-    complete current role unlink`.split(/\s+/).filter(Boolean),
+    complete current role unlink
+    devlogs notify notices`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

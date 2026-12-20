@@ -57,6 +57,8 @@ const fr: StudioCopy = {
     errWaiting: 'Ce studio a déjà 5 jeux en attente d’examen. Attends d’abord un résultat.',
     errOwner: 'Seul le propriétaire du studio peut retirer un jeu.',
     withdraw: 'Retirer le jeu',
+    builds: 'Mises à jour',
+    sendBuild: 'Envoyer une nouvelle version',
     launchpad: 'Préparer la prochaine version',
     insights: 'Chiffres du marché',
     insightsLead: 'Genres, heures de jeu, retour à J1 et J7 : des totaux seulement, aucune donnée personnelle.',

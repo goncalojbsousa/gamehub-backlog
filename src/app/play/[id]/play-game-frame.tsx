@@ -118,7 +118,14 @@ export interface GameSuggestion {
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null }) {
+/** Title font by length, so a long name still fits on one line of a phone. */
+function titleSizeClass(title: string): string {
+    if (title.length > 40) return 'text-sm sm:text-base lg:text-xl';
+    if (title.length > 26) return 'text-base sm:text-lg lg:text-2xl';
+    return 'text-lg sm:text-xl lg:text-2xl';
+}
+
+export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -532,12 +539,16 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             <div className="container mx-auto flex flex-col px-4 py-6 lg:block lg:px-8">
                 {/* Header: title, provenance, backlog controls */}
                 <div className="contents lg:mb-6 lg:flex lg:items-start lg:justify-between lg:gap-4">
-                    <div className="mb-4 flex-1 lg:mb-0">
-                        <div className="mb-2 flex flex-wrap items-center gap-3">
-                            <h1 className="text-3xl font-bold leading-tight text-color_text lg:text-4xl">
-                                {gameTitle(game, t)}
-                            </h1>
-                        </div>
+                    <div className="mb-4 min-w-0 flex-1 lg:mb-0">
+                        {/* One line whatever the length, so the game frame starts higher: the longer
+                            the name, the smaller the font (no script, so no layout shift), and an
+                            ellipsis with the full name on hover for the very longest. */}
+                        <h1
+                            title={gameTitle(game, t)}
+                            className={`mb-2 truncate font-bold leading-snug text-color_text ${titleSizeClass(gameTitle(game, t))}`}
+                        >
+                            {gameTitle(game, t)}
+                        </h1>
                         <div className="flex flex-wrap items-center gap-4 text-sm">
                             <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-medium text-color_main">
                                 {categoryLabel(game.category, t)}
@@ -879,6 +890,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 )}
                             </div>
                         ) : null}
+
+                        {notes}
 
                         <GameReviews target={target} openSignal={reviewSignal} onReviewedChange={setHasReviewed} />
                     </div>

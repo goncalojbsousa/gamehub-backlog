@@ -14,6 +14,8 @@ import { useStudioCopy } from '@/src/app/studio/copy';
 import type { Declaration } from '@/src/lib/studio/declaration';
 import { ClaimsSection } from './claims-section';
 import { LaunchpadSection } from './launchpad-section';
+import { BuildsSection } from './builds-section';
+import { DevlogSection } from './devlog-section';
 import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { ACTIVE_RULES } from '@/src/lib/studio/game-rules';
 import { RuleChips } from '@/src/components/studio/rule-chips';
@@ -153,6 +155,8 @@ export function StudioPanel() {
             <ClaimsSection />
             <SuspendedStudios />
             <LaunchpadSection />
+            <BuildsSection />
+            <DevlogSection />
             <section aria-labelledby="stq-invites" className="space-y-3">
                 <h2 id="stq-invites" className="text-lg font-semibold text-color_text">
                     {t('stq.invitesTitle')}

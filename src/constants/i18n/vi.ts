@@ -6096,6 +6096,152 @@ const vi = {
         "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
     "age.backToPage":
         "Quay lại trang trước",
+    "studio.notice.title":
+        "Hộp tin",
+    "studio.notice.lead":
+        "Kết quả kiểm tra, tin nhắn mới và thay đổi trạng thái game của studio.",
+    "studio.notice.unread":
+        "{n} chưa đọc",
+    "studio.notice.bell":
+        "Hộp tin, {n} chưa đọc",
+    "studio.notice.empty":
+        "Chưa có tin nào. Khi người kiểm tra trả lời, tin sẽ hiện ở đây.",
+    "studio.notice.markAll":
+        "Đánh dấu đã đọc hết",
+    "studio.notice.error":
+        "Chưa tải được hộp tin.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Đã bắt đầu kiểm tra {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} cần sửa",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} chưa được nhận",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} đã được duyệt",
+    "studio.notice.MESSAGE":
+        "Tin mới về {title} ở mục Phản hồi",
+    "studio.notice.EXPERT.CHANGES":
+        "Phiếu tiến sĩ của {title} cần sửa",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} đã được tiến sĩ xác nhận",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Ghi chú cho người chơi của {title} đã lên trang game",
+    "studio.notice.DEVLOG.REJECTED":
+        "Ghi chú cho người chơi của {title} chưa được đăng",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Ghi chú cho người chơi của {title} đã được ẩn",
+    "studio.notice.settingsTitle":
+        "Cách báo tin",
+    "studio.notice.pushLabel":
+        "Thông báo trên thiết bị này",
+    "studio.notice.pushHelp":
+        "Chỉ báo \"có cập nhật\", không kèm nội dung. Tắt lúc nào cũng được.",
+    "studio.notice.pushDenied":
+        "Trình duyệt đang chặn thông báo. Mở cài đặt trình duyệt để cho phép.",
+    "studio.notice.pushError":
+        "Chưa bật được thông báo. Thử lại sau.",
+    "studio.notice.pushNone":
+        "Thiết bị hoặc trình duyệt này chưa hỗ trợ thông báo.",
+    "studio.notice.emailLabel":
+        "Email tới {email}",
+    "studio.notice.emailConsent":
+        "Tôi đồng ý để Game9K gửi email tới địa chỉ trên mỗi khi studio có cập nhật: tối đa 1 email mỗi giờ, chỉ báo có cập nhật, không kèm nội dung. Tắt lúc nào cũng được.",
+    "studio.notice.emailOn":
+        "Bật email",
+    "studio.notice.emailOff":
+        "Tắt email",
+    "studio.notice.emailIsOn":
+        "Email đang bật.",
+    "studio.notice.emailIsOff":
+        "Email đang tắt.",
+    "studio.notice.emailOwnerOnly":
+        "Chủ studio bật hoặc tắt email.",
+    "studio.notice.emailNotReady":
+        "Game9K chưa bật gửi email. Lựa chọn của bạn được lưu và có hiệu lực khi email hoạt động.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Studio của bạn có cập nhật mới.",
+    "studio.notice.mailSubject":
+        "{studio}: có cập nhật trên Game9K",
+    "studio.notice.mailBody":
+        "Studio {studio} có cập nhật mới trên Game9K: kết quả kiểm tra, tin nhắn hoặc trạng thái game.\n\nĐăng nhập để xem: {url}\n\nBạn nhận email này vì chủ studio đã bật. Tắt ở mục Hộp tin trên {url}.",
+    "studio.eta.date":
+        "Dự kiến có kết quả: {date}",
+    "studio.eta.note":
+        "Ước tính theo hàng chờ hiện tại ({n} game trước), có thể sớm hoặc muộn hơn. Hạn cam kết: {deadline}.",
+    "studio.eta.late":
+        "Hàng chờ đang dài hơn thường lệ, nên kết quả có thể muộn hơn hạn cam kết.",
+    "devlog.play.title":
+        "Tin từ studio",
+    "devlog.edit.title":
+        "Ghi chú cho người chơi",
+    "devlog.edit.lead":
+        "Viết ngắn điều mới trong game: màn mới, sửa lỗi, sự kiện. Văn bản thuần, không link, không quảng cáo. Game9K đọc trước khi đăng, như mô tả game.",
+    "devlog.edit.placeholder":
+        "Ví dụ: Thêm 10 màn mới và sửa lỗi nhảy khi chơi trên điện thoại.",
+    "devlog.edit.send":
+        "Gửi để duyệt",
+    "devlog.edit.count":
+        "{n}/{max} ký tự",
+    "devlog.edit.left":
+        "Còn gửi được {n} ghi chú trong 30 ngày.",
+    "devlog.edit.pending":
+        "Đang có một ghi chú chờ duyệt. Gửi ghi chú khác sau khi có kết quả.",
+    "devlog.edit.limit":
+        "Đã đủ {max} ghi chú trong 30 ngày.",
+    "devlog.edit.offShelf":
+        "Game đang không hiện trên kệ nên chưa đăng ghi chú được.",
+    "devlog.edit.sent":
+        "Đã gửi. Ghi chú hiện trên trang game sau khi Game9K duyệt.",
+    "devlog.edit.remove":
+        "Gỡ",
+    "devlog.edit.removeSure":
+        "Bấm lần nữa để gỡ",
+    "devlog.edit.reason":
+        "Lý do",
+    "devlog.edit.empty":
+        "Chưa có ghi chú nào.",
+    "devlog.status.PENDING":
+        "Chờ duyệt",
+    "devlog.status.PUBLISHED":
+        "Đang hiện",
+    "devlog.status.REJECTED":
+        "Chưa đăng",
+    "devlog.status.HIDDEN":
+        "Đã ẩn",
+    "devlog.problem.length":
+        "Viết từ {min} tới {max} ký tự.",
+    "devlog.problem.lines":
+        "Tối đa {lines} dòng.",
+    "devlog.problem.link":
+        "Bỏ link và tên miền.",
+    "devlog.problem.contact":
+        "Bỏ email, số điện thoại và tài khoản mạng xã hội.",
+    "devlog.problem.ads":
+        "Bỏ lời mời mua, giảm giá hay theo dõi kênh.",
+    "devlog.problem.banned":
+        "Không nhắc cờ bạc, cá cược, crypto hay NFT.",
+    "devlog.admin.title":
+        "Ghi chú cho người chơi (devlog)",
+    "devlog.admin.queue":
+        "Chờ duyệt",
+    "devlog.admin.live":
+        "Đang hiện",
+    "devlog.admin.publish":
+        "Đăng",
+    "devlog.admin.reject":
+        "Không đăng",
+    "devlog.admin.hide":
+        "Ẩn",
+    "devlog.admin.note":
+        "Lý do (studio đọc được)",
+    "devlog.admin.empty":
+        "Không có ghi chú nào.",
+    "devlog.admin.flagged":
+        "Máy kiểm tra thấy",
+    "devlog.admin.failed":
+        "Không làm được: có thể người khác đã xử lý. Danh sách đã tải lại.",
 };
 
 export type TranslationKey = keyof typeof vi;

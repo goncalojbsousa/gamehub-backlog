@@ -6094,6 +6094,152 @@ const ru: Catalogue = {
         "В разделе о правах не всё заполнено: отметьте «нет конфликта прав» и примите условия; игре с открытым кодом нужна допустимая лицензия.",
     "age.backToPage":
         "Вернуться на предыдущую страницу",
+    "studio.notice.title":
+        "Входящие",
+    "studio.notice.lead":
+        "Итоги проверки, новые сообщения и смена статуса игр вашей студии.",
+    "studio.notice.unread":
+        "Непрочитанных: {n}",
+    "studio.notice.bell":
+        "Входящие, непрочитанных: {n}",
+    "studio.notice.empty":
+        "Пока ничего. Когда команда проверки ответит, это появится здесь.",
+    "studio.notice.markAll":
+        "Отметить всё прочитанным",
+    "studio.notice.error":
+        "Не удалось загрузить входящие.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Началась проверка {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} нужно доработать",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} не принят",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} одобрен",
+    "studio.notice.MESSAGE":
+        "Новое сообщение о {title} в разделе «Отзывы»",
+    "studio.notice.EXPERT.CHANGES":
+        "Экспертную анкету {title} нужно доработать",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} подтверждён экспертами",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Заметка для игроков {title} опубликована на странице игры",
+    "studio.notice.DEVLOG.REJECTED":
+        "Заметка для игроков {title} не опубликована",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Заметка для игроков {title} скрыта",
+    "studio.notice.settingsTitle":
+        "Как сообщать",
+    "studio.notice.pushLabel":
+        "Уведомления на этом устройстве",
+    "studio.notice.pushHelp":
+        "Сообщает только «есть обновление», без содержания. Можно выключить в любой момент.",
+    "studio.notice.pushDenied":
+        "Браузер блокирует уведомления. Разрешите их в настройках браузера.",
+    "studio.notice.pushError":
+        "Не удалось включить уведомления. Попробуйте позже.",
+    "studio.notice.pushNone":
+        "Это устройство или браузер не поддерживает уведомления.",
+    "studio.notice.emailLabel":
+        "Письма на {email}",
+    "studio.notice.emailConsent":
+        "Я согласен(на), чтобы Game9K писал на этот адрес, когда у студии есть обновления: не чаще одного письма в час, только уведомление, без содержания. Отключить можно в любой момент.",
+    "studio.notice.emailOn":
+        "Включить письма",
+    "studio.notice.emailOff":
+        "Выключить письма",
+    "studio.notice.emailIsOn":
+        "Письма включены.",
+    "studio.notice.emailIsOff":
+        "Письма выключены.",
+    "studio.notice.emailOwnerOnly":
+        "Письма включает и выключает владелец студии.",
+    "studio.notice.emailNotReady":
+        "Game9K пока не отправляет письма. Ваш выбор сохранён и заработает, когда письма включат.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "В вашей студии есть обновление.",
+    "studio.notice.mailSubject":
+        "{studio}: обновление на Game9K",
+    "studio.notice.mailBody":
+        "В студии {studio} есть обновление на Game9K: итог проверки, сообщение или статус игры.\n\nВойдите, чтобы посмотреть: {url}\n\nВы получаете это письмо, потому что владелец студии включил рассылку. Выключить можно во «Входящих» на {url}.",
+    "studio.eta.date":
+        "Ожидаемый результат: {date}",
+    "studio.eta.note":
+        "Оценка по текущей очереди (впереди {n} игр), может быть раньше или позже. Обещанный срок: {deadline}.",
+    "studio.eta.late":
+        "Очередь длиннее обычного, поэтому результат может прийти позже обещанного срока.",
+    "devlog.play.title":
+        "Новости студии",
+    "devlog.edit.title":
+        "Заметки для игроков",
+    "devlog.edit.lead":
+        "Коротко о новом в игре: уровни, исправления, события. Простой текст, без ссылок и рекламы. Game9K читает заметку перед публикацией, как описание игры.",
+    "devlog.edit.placeholder":
+        "Например: 10 новых уровней и исправлен прыжок на телефоне.",
+    "devlog.edit.send":
+        "Отправить на проверку",
+    "devlog.edit.count":
+        "{n}/{max} символов",
+    "devlog.edit.left":
+        "Ещё можно отправить заметок за 30 дней: {n}.",
+    "devlog.edit.pending":
+        "Одна заметка ждёт проверки. Отправьте следующую после ответа.",
+    "devlog.edit.limit":
+        "За 30 дней уже отправлено заметок: {max}.",
+    "devlog.edit.offShelf":
+        "Игры сейчас нет на витрине, поэтому заметки публиковать нельзя.",
+    "devlog.edit.sent":
+        "Отправлено. Заметка появится на странице игры после одобрения Game9K.",
+    "devlog.edit.remove":
+        "Убрать",
+    "devlog.edit.removeSure":
+        "Нажмите ещё раз, чтобы убрать",
+    "devlog.edit.reason":
+        "Причина",
+    "devlog.edit.empty":
+        "Заметок пока нет.",
+    "devlog.status.PENDING":
+        "На проверке",
+    "devlog.status.PUBLISHED":
+        "Опубликована",
+    "devlog.status.REJECTED":
+        "Не опубликована",
+    "devlog.status.HIDDEN":
+        "Скрыта",
+    "devlog.problem.length":
+        "Напишите от {min} до {max} символов.",
+    "devlog.problem.lines":
+        "Не больше {lines} строк.",
+    "devlog.problem.link":
+        "Уберите ссылки и адреса сайтов.",
+    "devlog.problem.contact":
+        "Уберите почту, телефоны и аккаунты соцсетей.",
+    "devlog.problem.ads":
+        "Уберите предложения, скидки и «подписывайтесь».",
+    "devlog.problem.banned":
+        "Никаких азартных игр, ставок, криптовалют и NFT.",
+    "devlog.admin.title":
+        "Заметки для игроков (devlog)",
+    "devlog.admin.queue":
+        "На проверку",
+    "devlog.admin.live":
+        "Опубликованные",
+    "devlog.admin.publish":
+        "Опубликовать",
+    "devlog.admin.reject":
+        "Не публиковать",
+    "devlog.admin.hide":
+        "Скрыть",
+    "devlog.admin.note":
+        "Причина (её увидит студия)",
+    "devlog.admin.empty":
+        "Заметок нет.",
+    "devlog.admin.flagged":
+        "Автопроверка нашла",
+    "devlog.admin.failed":
+        "Не получилось: возможно, кто-то уже обработал. Список обновлён.",
 };
 
 export default ru;

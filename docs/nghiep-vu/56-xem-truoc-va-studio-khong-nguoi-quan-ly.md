@@ -19,7 +19,7 @@ Ngày: 20/12/2026. Nhánh `claude/studio-preview-orphan`. Làm các mục G3, G6
 
 Chủ dự án chọn phương án (b).
 
-- **Database** (migration `20270120120000_studio_no_owner`, **chưa áp**):
+- **Database** (migration `20270120120000_studio_no_owner`, **đã áp** lên Supabase ngày 20/12/2026):
   - `Studio` có thêm `suspendedReason` (`NO_OWNER` hoặc `ADMIN`) và `suspendedAt`. ACTIVE thì cả hai trống; có CHECK.
   - Trigger ràng buộc `StudioMember_suspend_without_owner`, kiểm ở **cuối giao dịch**: studio ACTIVE không còn OWNER nào thì chuyển sang `SUSPENDED / NO_OWNER`. Chuyển quyền rồi rời đi trong cùng một giao dịch không bị tạm ngưng nhầm. Xoá hẳn studio thì bỏ qua.
   - Thường xảy ra khi người quản lý cuối cùng (và là thành viên cuối cùng) xoá tài khoản. Nếu còn thành viên khác, trigger cũ của `20261218100000` đã cho người vào sớm nhất làm chủ.
@@ -51,12 +51,14 @@ Chủ dự án chọn phương án (b).
 
 Ảnh chụp trên máy không có database: phiên đăng nhập và dữ liệu studio được giả lập bằng Playwright, game là ví dụ `bubble-pop` phục vụ từ một tên miền giả.
 
-## SQL chờ duyệt (chưa áp lên Supabase)
+## SQL đã áp
+
+Chủ dự án đã duyệt. Phiên điều phối áp migration lên Supabase ngày 20/12/2026, đã ghi dòng `_prisma_migrations`; studio duy nhất vẫn ACTIVE.
 
 - File: `prisma/migrations/20270120120000_studio_no_owner/migration.sql`
 - SHA-256: `706c245259917acccb323b086b79a00ab42ceb2d8ea4652e330cc8addb7d2fe4`
 - Test: `tools/db-test/studio_no_owner.test.sql`; `npm run test:db` đạt trên PGlite.
-- Trước khi áp, nên chạy (chỉ đọc):
+- Câu kiểm tra đã chạy trước khi áp (chỉ đọc):
 
 ```sql
 SELECT count(*) FILTER (WHERE status = 'SUSPENDED') AS suspended_now,
@@ -65,7 +67,7 @@ SELECT count(*) FILTER (WHERE status = 'SUSPENDED') AS suspended_now,
   FROM "Studio" s;
 ```
 
-Ngày 20/12/2026 kết quả là 0 và 0 (1 studio, có người quản lý). Code mới đọc cột `suspendedReason`/`suspendedAt` chỉ ở API quản trị mới, nên phải áp migration trước khi dùng mục "Studio đang tạm ngưng".
+Ngày 20/12/2026 kết quả là 0 và 0 (1 studio, có người quản lý).
 
 ## Test
 
