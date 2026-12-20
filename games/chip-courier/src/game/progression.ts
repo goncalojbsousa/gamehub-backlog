@@ -25,8 +25,8 @@ export interface VehicleSpec {
 export const VEHICLE_SPECS: Record<VehicleId, VehicleSpec> = {
   [VehicleId.ClassicVan]: {
     id: VehicleId.ClassicVan,
-    name: t('Xe tải cam cổ điển', 'Classic Parcel Van'),
-    tagline: t('Lái cân bằng · 3 máu', 'Balanced handling · 3 HP'),
+    get name() { return t('item.classicParcelVan'); },
+    get tagline() { return t('item.balancedHandling3Hp'); },
     costStamps: 0,
     maxSpeedMult: 1.0,
     turnSpeedMult: 1.0,
@@ -38,8 +38,8 @@ export const VEHICLE_SPECS: Record<VehicleId, VehicleSpec> = {
   },
   [VehicleId.KeiTruck]: {
     id: VehicleId.KeiTruck,
-    name: t('Xe tải nhỏ bạc hà', 'Mint Mini Truck'),
-    tagline: t('Ôm cua gắt · tăng tốc +15%', 'Sharp drift turns · +15% acceleration'),
+    get name() { return t('item.mintMiniTruck'); },
+    get tagline() { return t('item.sharpDriftTurns15'); },
     costStamps: 450,
     maxSpeedMult: 1.05,
     turnSpeedMult: 1.24,
@@ -51,8 +51,8 @@ export const VEHICLE_SPECS: Record<VehicleId, VehicleSpec> = {
   },
   [VehicleId.VespaTrike]: {
     id: VehicleId.VespaTrike,
-    name: t('Xe ba bánh tốc hành', 'Turbo Trike'),
-    tagline: t('Nhanh hơn 14% · ném hàng xa hơn', '+14% top speed · longer toss reach'),
+    get name() { return t('item.turboTrike'); },
+    get tagline() { return t('item.14TopSpeedLonger'); },
     costStamps: 850,
     maxSpeedMult: 1.14,
     turnSpeedMult: 1.28,
@@ -64,8 +64,8 @@ export const VEHICLE_SPECS: Record<VehicleId, VehicleSpec> = {
   },
   [VehicleId.ArmoredVan]: {
     id: VehicleId.ArmoredVan,
-    name: t('Xe thùng bọc thép', 'Heavy Step Van'),
-    tagline: t('5 máu · giảm xóc cho hàng dễ vỡ', '5 HP · shock absorber for fragile parcels'),
+    get name() { return t('item.heavyStepVan'); },
+    get tagline() { return t('item.5HpShockAbsorber'); },
     costStamps: 1250,
     maxSpeedMult: 0.97,
     turnSpeedMult: 0.96,
@@ -87,26 +87,26 @@ export interface TopperSpec {
 export const TOPPER_SPECS: Record<TopperId, TopperSpec> = {
   [TopperId.Beacon]: {
     id: TopperId.Beacon,
-    name: t('Đèn hiệu cam', 'Amber Beacon'),
-    tagline: t('Đèn nóc xe giao hàng', 'Standard courier roof light'),
+    get name() { return t('item.amberBeacon'); },
+    get tagline() { return t('item.standardCourierRoofLight'); },
     costStamps: 0,
   },
   [TopperId.RubberDuck]: {
     id: TopperId.RubberDuck,
-    name: t('Vịt thuyền trưởng', 'Captain Duck'),
-    tagline: t('Bạn vịt vàng ngồi trên nóc', 'A yellow duck buddy on the roof'),
+    get name() { return t('item.captainDuck'); },
+    get tagline() { return t('item.aYellowDuckBuddy'); },
     costStamps: 250,
   },
   [TopperId.EspressoCup]: {
     id: TopperId.EspressoCup,
-    name: t('Cốc cà phê khổng lồ', 'Giant Coffee Cup'),
-    tagline: t('Biển quán cà phê xoay tròn', 'A turning café sign'),
+    get name() { return t('item.giantCoffeeCup'); },
+    get tagline() { return t('item.aTurningCafSign'); },
     costStamps: 400,
   },
   [TopperId.PartyBalloons]: {
     id: TopperId.PartyBalloons,
-    name: t('Chùm bóng bay', 'Balloon Trio'),
-    tagline: t('Ba quả bóng pastel nhún nhảy', 'Three bobbing pastel balloons'),
+    get name() { return t('item.balloonTrio'); },
+    get tagline() { return t('item.threeBobbingPastelBalloons'); },
     costStamps: 600,
   },
 };
@@ -119,31 +119,31 @@ const QUEST_TEMPLATES: {
 }[] = [
   {
     kind: 'bullseye_drops',
-    title: t('Thả 3 kiện trúng tâm', 'Land 3 bullseye drops'),
+    get title() { return t('item.land3BullseyeDrops'); },
     target: 3,
     rewardStamps: 220,
   },
   {
     kind: 'express_tosses',
-    title: t('Ném hàng tốc hành 4 lần', 'Complete 4 express tosses'),
+    get title() { return t('item.complete4ExpressTosses'); },
     target: 4,
     rewardStamps: 200,
   },
   {
     kind: 'pitstops_used',
-    title: t('Ghé 2 trạm cà phê hoặc sửa xe', 'Visit 2 coffee or repair stops'),
+    get title() { return t('item.visit2CoffeeOr'); },
     target: 2,
     rewardStamps: 180,
   },
   {
     kind: 'near_misses',
-    title: t('Lách sát xe khác 3 lần', 'Pull off 3 clean near-misses'),
+    get title() { return t('item.pullOff3Clean'); },
     target: 3,
     rewardStamps: 240,
   },
   {
     kind: 'clean_deliveries',
-    title: t('Giao 5 kiện không bị phạt', 'Deliver 5 parcels with no tickets'),
+    get title() { return t('item.deliver5ParcelsWith'); },
     target: 5,
     rewardStamps: 260,
   },

@@ -32,13 +32,13 @@ export const QuestsRulesModal: React.FC<QuestsRulesModalProps> = ({
         <div className="arcade-pill-brown rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
           <div>
             <div className="text-xs font-extrabold text-[#ffee1f] tracking-wide">
-              {t('Nhiệm vụ và sổ tay', 'Quests & handbook')}
+              {t('quests.questsHandbook')}
             </div>
             <h2
               id="quests-modal-heading"
               className="arcade-stroke text-white text-2xl sm:text-3xl leading-tight"
             >
-              {t('NHIỆM VỤ', 'QUESTS')}
+              {t('hud.quests')}
             </h2>
           </div>
 
@@ -86,7 +86,7 @@ export const QuestsRulesModal: React.FC<QuestsRulesModalProps> = ({
                     className="arcade-btn-green py-2 px-3.5 rounded-xl cursor-pointer shrink-0"
                   >
                     <span className="arcade-stroke-sm text-white text-xs sm:text-sm">
-                      {t('NHẬN', 'CLAIM')} +{q.rewardStamps}
+                      {t('quests.claim')} +{q.rewardStamps}
                     </span>
                   </button>
                 ) : (
@@ -105,15 +105,15 @@ export const QuestsRulesModal: React.FC<QuestsRulesModalProps> = ({
         <div className="bg-[#fffdf5] border-[2.5px] border-[#1d1205] rounded-2xl p-3 text-xs font-semibold text-slate-800 flex flex-col gap-1.5">
           <div>
             <strong className="font-display text-[#2b1b08]">
-              {t('Lái xe và còi [Q]:', 'Driving & horn [Q]:')}
+              {t('quests.drivingHornQ')}
             </strong>{' '}
-            {t('Đi làn bên phải, dừng đèn đỏ (hoặc nhặt quả cầu sóng xanh), bấm còi để xe máy chậm lại và vịt con đi nhanh hơn.', 'Keep to the right lane, stop at red lights (or grab green-wave orbs), and honk to calm scooters and hurry ducklings.')}
+            {t('quests.keepToTheRight')}
           </div>
           <div>
             <strong className="font-display text-[#784812]">
-              {t('Kiện hàng và vòng tâm:', 'Parcels & bullseyes:')}
+              {t('quests.parcelsBullseyes')}
             </strong>{' '}
-            {t('Thả vào vòng vàng ở giữa để nhân đôi điểm. Giao đồ nóng thật nhanh, phanh hẳn với thùng lớn, ghé gara sửa xe để thêm máu và khiên.', 'Drop on the gold bullseye for a 2× combo. Deliver hot food fast, brake fully for large crates, and visit repair garages for HP and a shield.')}
+            {t('quests.dropOnTheGold')}
           </div>
         </div>
 
@@ -126,7 +126,7 @@ export const QuestsRulesModal: React.FC<QuestsRulesModalProps> = ({
           className="arcade-btn-gold w-full py-3 px-5 rounded-2xl cursor-pointer"
         >
           <span className="arcade-stroke text-white text-lg sm:text-xl">
-            {t('CHẠY TIẾP', 'RESUME')}
+            {t('status.resume')}
           </span>
         </button>
       </div>

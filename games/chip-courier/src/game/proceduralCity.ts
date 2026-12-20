@@ -47,14 +47,14 @@ export function createRng(seed: number): () => number {
 }
 
 const DISTRICT_THEMES: { name: string; archetype: CityArchetype }[] = [
-  { name: t('Bến kênh quanh co', 'Winding Canal Harbor'), archetype: CityArchetype.WindingCanalHarbor },
-  { name: t('Quần đảo hai sông', 'Twin-River Archipelago'), archetype: CityArchetype.TwinRiverArchipelago },
-  { name: t('Phố cổ hào nước', 'Old Town Moat & Spires'), archetype: CityArchetype.DowntownMoatRing },
-  { name: t('Khu cảng uốn lượn', 'Serpentine Port District'), archetype: CityArchetype.SerpentinePortMaze },
-  { name: t('Bến hoa anh đào', 'Sakura Quay & Bridges'), archetype: CityArchetype.TwinRiverArchipelago },
-  { name: t('Kênh thành cổ', 'Grand Citadel Canals'), archetype: CityArchetype.DowntownMoatRing },
-  { name: t('Mê cung bến cảng', 'Harborfront Labyrinth'), archetype: CityArchetype.SerpentinePortMaze },
-  { name: t('Đảo phố giờ cao điểm', 'Metropolis Island Rush'), archetype: CityArchetype.SerpentinePortMaze },
+  { get name() { return t('city.windingCanalHarbor'); }, archetype: CityArchetype.WindingCanalHarbor },
+  { get name() { return t('city.twinRiverArchipelago'); }, archetype: CityArchetype.TwinRiverArchipelago },
+  { get name() { return t('city.oldTownMoatSpires'); }, archetype: CityArchetype.DowntownMoatRing },
+  { get name() { return t('city.serpentinePortDistrict'); }, archetype: CityArchetype.SerpentinePortMaze },
+  { get name() { return t('city.sakuraQuayBridges'); }, archetype: CityArchetype.TwinRiverArchipelago },
+  { get name() { return t('city.grandCitadelCanals'); }, archetype: CityArchetype.DowntownMoatRing },
+  { get name() { return t('city.harborfrontLabyrinth'); }, archetype: CityArchetype.SerpentinePortMaze },
+  { get name() { return t('city.metropolisIslandRush'); }, archetype: CityArchetype.SerpentinePortMaze },
 ];
 
 const SKIN_TONES = [0xf7d5bc, 0xebbc9a, 0xd19870, 0x9b6443, 0xfbe0ce];
@@ -78,15 +78,15 @@ const CUSTOMER_PROFILES: {
   hat: number;
   shirt: number;
 }[] = [
-  { name: 'Maya', parcel: t('Hộp trà xanh', 'Matcha Pocket Tin'), kind: ParcelKind.Small, vip: 'none', hat: 0xf4845f, shirt: 0x4ea8de },
-  { name: t('Đầu bếp Peppe', 'Chef Peppe'), parcel: t('Pizza nóng hổi', 'Piping-Hot Brick Pizza'), kind: ParcelKind.HotExpress, vip: 'chef', hat: 0xffffff, shirt: 0xe63946 },
-  { name: 'Leo', parcel: t('Thùng máy hát đĩa', 'Heavy Vinyl Turntable Crate'), kind: ParcelKind.Large, vip: 'none', hat: 0x52b788, shirt: 0xf7b267 },
-  { name: t('Bác thị trưởng Tock', 'Mayor Tock'), parcel: t('Con dấu tháp đồng hồ', 'Clocktower Brass Seal'), kind: ParcelKind.Fragile, vip: 'mayor', hat: 0xffbe0b, shirt: 0x3d5a80 },
-  { name: t('Thuyền trưởng Marina', 'Capt. Marina'), parcel: t('La bàn bến cảng', 'Harbor Brass Compass'), kind: ParcelKind.Small, vip: 'captain', hat: 0x1d3557, shirt: 0x4ea8de },
-  { name: 'Chloe', parcel: t('Thùng máy pha cà phê', 'Artisan Espresso Machine Crate'), kind: ParcelKind.Large, vip: 'none', hat: 0x9b89f5, shirt: 0xf7d060 },
-  { name: 'Hana', parcel: t('Bể cây thuỷ tinh', 'Glass Botanical Terrarium'), kind: ParcelKind.Fragile, vip: 'none', hat: 0xf2709c, shirt: 0x52b788 },
-  { name: 'Mateo', parcel: t('Hộp mì nóng', 'Sizzling Ramen Bento'), kind: ParcelKind.HotExpress, vip: 'none', hat: 0xff6b35, shirt: 0x2ec4b6 },
-  { name: 'Yuki', parcel: t('Hộp bánh cưới', 'Tiered Wedding Cake Box'), kind: ParcelKind.Fragile, vip: 'none', hat: 0xe56b8f, shirt: 0x8ecae6 },
+  { name: 'Maya', get parcel() { return t('city.matchaPocketTin'); }, kind: ParcelKind.Small, vip: 'none', hat: 0xf4845f, shirt: 0x4ea8de },
+  { get name() { return t('city.chefPeppe'); }, get parcel() { return t('city.pipingHotBrickPizza'); }, kind: ParcelKind.HotExpress, vip: 'chef', hat: 0xffffff, shirt: 0xe63946 },
+  { name: 'Leo', get parcel() { return t('city.heavyVinylTurntableCrate'); }, kind: ParcelKind.Large, vip: 'none', hat: 0x52b788, shirt: 0xf7b267 },
+  { get name() { return t('city.mayorTock'); }, get parcel() { return t('city.clocktowerBrassSeal'); }, kind: ParcelKind.Fragile, vip: 'mayor', hat: 0xffbe0b, shirt: 0x3d5a80 },
+  { get name() { return t('city.captMarina'); }, get parcel() { return t('city.harborBrassCompass'); }, kind: ParcelKind.Small, vip: 'captain', hat: 0x1d3557, shirt: 0x4ea8de },
+  { name: 'Chloe', get parcel() { return t('city.artisanEspressoMachineCrate'); }, kind: ParcelKind.Large, vip: 'none', hat: 0x9b89f5, shirt: 0xf7d060 },
+  { name: 'Hana', get parcel() { return t('city.glassBotanicalTerrarium'); }, kind: ParcelKind.Fragile, vip: 'none', hat: 0xf2709c, shirt: 0x52b788 },
+  { name: 'Mateo', get parcel() { return t('city.sizzlingRamenBento'); }, kind: ParcelKind.HotExpress, vip: 'none', hat: 0xff6b35, shirt: 0x2ec4b6 },
+  { name: 'Yuki', get parcel() { return t('city.tieredWeddingCakeBox'); }, kind: ParcelKind.Fragile, vip: 'none', hat: 0xe56b8f, shirt: 0x8ecae6 },
 ];
 
 const BRICK_PALETTE = [0xf8c94e, 0xdc7e44, 0x5ba85d, 0xf5dc93];

@@ -36,12 +36,12 @@ export const StatusModal: React.FC<StatusModalProps> = ({
   // Một câu của Chip ở thẻ kết quả (luật P15): không giục, không doạ, không khoe thưởng.
   const chipLine = snapshot
     ? snapshot.isRecord
-      ? t(`Kỷ lục mới của bạn ở màn này: ${num(snapshot.score)} điểm!`, `New personal best on this stage: ${num(snapshot.score)}!`)
+      ? t('status.newPersonalBestOn', { score: snapshot.score })
       : isVictory
-        ? t('Giao hết rồi! Cảm ơn bạn đã chạy cùng Chip.', 'All delivered! Thanks for riding with Chip.')
+        ? t('status.allDeliveredThanksFor')
         : isBreakdown
-          ? t('Xe hơi mệt rồi. Đi chậm ở khúc đông xe sẽ đỡ va hơn.', 'The van needs a rest. Slowing down in traffic helps.')
-          : t('Chưa kịp lần này cũng không sao, đường quen rồi sẽ nhanh hơn.', 'Not this time, and that is fine. Routes get faster once you know them.')
+          ? t('status.theVanNeedsA')
+          : t('status.notThisTimeAnd')
     : '';
 
   return (
@@ -56,35 +56,35 @@ export const StatusModal: React.FC<StatusModalProps> = ({
           <>
             <div className="arcade-pill-brown rounded-2xl px-4 py-3 text-center">
               <div className="text-xs font-extrabold text-[#ffee1f] tracking-wide">
-                {t(`Màn ${currentLevel} đang tạm dừng`, `Stage ${currentLevel} paused`)}
+                {t('status.stagePaused', { currentLevel })}
               </div>
               <h2
                 id="modal-heading"
                 className="arcade-stroke text-white text-2xl sm:text-3xl mt-0.5 leading-tight"
               >
-                {t('Nghỉ chút, xem luật', 'Break time & rules')}
+                {t('status.breakTimeRules')}
               </h2>
             </div>
 
             <div className="bg-[#fffdf5] border-[2.5px] border-[#1d1205] rounded-2xl p-3.5 text-xs font-semibold text-slate-800 flex flex-col gap-2">
               <div>
                 <strong className="font-display text-sm text-[#2b1b08]">
-                  {t('1. Lái xe và còi:', '1. Driving & horn:')}
+                  {t('status.1DrivingHorn')}
                 </strong>{' '}
-                <strong>W / ↑</strong> {t('chạy', 'drive')} · <strong>S / ↓</strong> {t('phanh (không lùi)', 'brake (no reverse)')} ·{' '}
-                <strong>A / ← D / →</strong> {t('rẽ', 'turn')} · <strong>Q</strong> {t('còi làm xe máy chậm lại', 'horn calms scooters')}
+                <strong>W / ↑</strong> {t('status.drive')} · <strong>S / ↓</strong> {t('status.brakeNoReverse')} ·{' '}
+                <strong>A / ← D / →</strong> {t('status.turn')} · <strong>Q</strong> {t('status.hornCalmsScooters')}
               </div>
               <div>
                 <strong className="font-display text-sm text-[#784812]">
-                  {t('2. Làn phải, dốc nhảy, trạm dừng:', '2. Right lane, ramps & stops:')}
+                  {t('status.2RightLaneRamps')}
                 </strong>{' '}
-                {t('Đi bên phải, dùng dốc nhảy qua cầu đang nâng, ghé trạm cà phê hoặc sửa xe.', 'Keep right, use jump ramps over raised bridges, and visit coffee or repair stops.')}
+                {t('status.keepRightUseJump')}
               </div>
               <div>
                 <strong className="font-display text-sm text-[#146c1c]">
-                  {t('3. Giao hàng [Cách]:', '3. Parcels [Space]:')}
+                  {t('status.3ParcelsSpace')}
                 </strong>{' '}
-                {t('Thả trúng vòng vàng ở giữa để nhân đôi điểm, giao đồ nóng thật nhanh, phanh hẳn khi giao thùng lớn.', 'Hit the gold bullseye for a 2× combo, deliver hot food fast, and brake fully for large crates.')}
+                {t('status.hitTheGoldBullseye')}
               </div>
             </div>
 
@@ -98,7 +98,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                 className="arcade-btn-gold w-full py-3 px-5 rounded-2xl cursor-pointer whitespace-nowrap"
               >
                 <span className="arcade-stroke text-white text-lg sm:text-xl">
-                  {t('CHẠY TIẾP', 'RESUME')}
+                  {t('status.resume')}
                 </span>
               </button>
               <div className="grid grid-cols-2 gap-2.5">
@@ -111,7 +111,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                   className="arcade-btn-green py-2.5 px-4 rounded-2xl cursor-pointer whitespace-nowrap"
                 >
                   <span className="arcade-stroke-sm text-white text-sm sm:text-base">
-                    {t('GARA', 'GARAGE')}
+                    {t('hud.garage')}
                   </span>
                 </button>
                 <button
@@ -123,7 +123,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                   className="arcade-btn-cream py-2.5 px-4 rounded-2xl cursor-pointer whitespace-nowrap"
                 >
                   <span className="arcade-stroke-sm text-white text-sm sm:text-base">
-                    {t('CHƠI LẠI MÀN', 'RESTART')}
+                    {t('status.restart')}
                   </span>
                 </button>
               </div>
@@ -136,7 +136,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                 className="arcade-btn-cream w-full py-2.5 px-5 rounded-2xl cursor-pointer whitespace-nowrap"
               >
                 <span className="arcade-stroke-sm text-white text-base sm:text-lg">
-                  {t('MÀN CHỜ', 'TITLE SCREEN')}
+                  {t('status.titleScreen')}
                 </span>
               </button>
             </div>
@@ -145,18 +145,18 @@ export const StatusModal: React.FC<StatusModalProps> = ({
           <>
             <div className="arcade-pill-brown rounded-2xl px-4 py-3 text-center">
               <div className="text-xs font-extrabold text-[#ffee1f] tracking-wide">
-                {t('Màn', 'Stage')} {snapshot?.level ?? currentLevel} ·{' '}
-                {snapshot?.districtName ?? t('Khu đảo', 'Island Quarter')}
+                {t('status.stage')} {snapshot?.level ?? currentLevel} ·{' '}
+                {snapshot?.districtName ?? t('status.islandQuarter')}
               </div>
               <h2
                 id="modal-heading"
                 className="arcade-stroke text-white text-2xl sm:text-3xl mt-0.5 leading-tight"
               >
                 {isVictory
-                  ? t('GIAO HẾT HÀNG RỒI!', 'ALL PARCELS DELIVERED!')
+                  ? t('status.allParcelsDelivered')
                   : isBreakdown
-                    ? t('XE CẦN SỬA!', 'VAN NEEDS REPAIRS!')
-                    : t('HẾT GIỜ GIAO HÀNG!', 'SHIFT TIME UP!')}
+                    ? t('status.vanNeedsRepairs')
+                    : t('status.shiftTimeUp')}
               </h2>
               {chipLine && (
                 <div className="mt-2 flex items-center gap-2 text-left bg-[#2b1b08]/70 rounded-xl px-2 py-1.5">
@@ -167,7 +167,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
               {/* 3 Golden Mastery Stars */}
               <div
                 className="flex items-center justify-center gap-2 mt-2"
-                aria-label={t(`Được ${starsEarned}/3 sao`, `${starsEarned} of 3 mastery stars earned`)}
+                aria-label={t('status.of3MasteryStars', { starsEarned })}
               >
                 {[1, 2, 3].map((st) => (
                   <svg
@@ -192,7 +192,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
             <div className="grid grid-cols-3 gap-2.5 text-center">
               <div className="arcade-pill-brown rounded-2xl p-2.5">
                 <div className="text-[11px] font-extrabold text-[#ffee1f]">
-                  {isVictory ? t('Còn lại', 'Time Left') : t('Đã giao', 'Deliveries')}
+                  {isVictory ? t('status.timeLeft') : t('status.deliveries')}
                 </div>
                 <div className="arcade-stroke-sm text-white text-xl mt-0.5">
                   {isVictory
@@ -203,7 +203,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
 
               <div className="arcade-pill-brown rounded-2xl p-2.5">
                 <div className="text-[11px] font-extrabold text-[#ffee1f]">
-                  {t('Điểm', 'Score')}
+                  {t('status.score')}
                 </div>
                 <div className="arcade-stroke-sm text-[#ffe524] text-xl mt-0.5">
                   {num(snapshot?.score ?? 0)}
@@ -212,7 +212,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
 
               <div className="arcade-pill-brown rounded-2xl p-2.5">
                 <div className="text-[11px] font-extrabold text-[#6bf25c]">
-                  {t('Tem nhận', 'Stamps')}
+                  {t('status.stamps')}
                 </div>
                 <div className="arcade-stroke-sm text-[#ffe524] text-xl mt-0.5">
                   +{snapshot?.stampsEarned ?? 0}
@@ -221,12 +221,12 @@ export const StatusModal: React.FC<StatusModalProps> = ({
             </div>
 
             <div className="text-center text-xs font-extrabold text-[#382307] -mt-1">
-              {t('Luật giao thông:', 'Traffic record:')}{' '}
+              {t('status.trafficRecord')}{' '}
               {(snapshot?.ticketsCount ?? 0) === 0 ? (
-                <span className="text-[#146c1c]">{t('Lái chuẩn, không vé phạt', 'Clean driving, no tickets')}</span>
+                <span className="text-[#146c1c]">{t('status.cleanDrivingNoTickets')}</span>
               ) : (
                 <span className="text-[#d90429]">
-                  {t(`${snapshot?.ticketsCount} vé phạt`, `${snapshot?.ticketsCount} ${snapshot?.ticketsCount === 1 ? 'ticket' : 'tickets'}`)}
+                  {t('status.ticketCount', { count: snapshot?.ticketsCount ?? 0 })}
                 </span>
               )}
             </div>
@@ -244,7 +244,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                     className="arcade-btn-gold w-full py-3.5 px-5 rounded-2xl cursor-pointer whitespace-nowrap"
                   >
                     <span className="arcade-stroke text-white text-lg sm:text-xl">
-                      {t(`MÀN TIẾP (MÀN ${(snapshot?.level ?? currentLevel) + 1})`, `NEXT STAGE (${(snapshot?.level ?? currentLevel) + 1})`)}
+                      {t('status.nextStage', { n: (snapshot?.level ?? currentLevel) + 1 })}
                     </span>
                   </button>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -257,7 +257,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                       className="arcade-btn-green py-2.5 px-4 rounded-2xl cursor-pointer whitespace-nowrap"
                     >
                       <span className="arcade-stroke-sm text-white text-sm sm:text-base">
-                        {t('GARA', 'GARAGE')}
+                        {t('hud.garage')}
                       </span>
                     </button>
                     <button
@@ -269,7 +269,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                       className="arcade-btn-cream py-2.5 px-4 rounded-2xl cursor-pointer whitespace-nowrap"
                     >
                       <span className="arcade-stroke-sm text-white text-sm sm:text-base">
-                        {t('MÀN CHỜ', 'TITLE SCREEN')}
+                        {t('status.titleScreen')}
                       </span>
                     </button>
                   </div>
@@ -286,7 +286,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                     className="arcade-btn-gold w-full py-3.5 px-5 rounded-2xl cursor-pointer whitespace-nowrap"
                   >
                     <span className="arcade-stroke text-white text-lg sm:text-xl">
-                      {t('CHƠI LẠI', 'TRY AGAIN')}
+                      {t('status.tryAgain')}
                     </span>
                   </button>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -299,7 +299,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                       className="arcade-btn-green py-2.5 px-4 rounded-2xl cursor-pointer whitespace-nowrap"
                     >
                       <span className="arcade-stroke-sm text-white text-sm sm:text-base">
-                        {t('GARA', 'GARAGE')}
+                        {t('hud.garage')}
                       </span>
                     </button>
                     <button
@@ -311,7 +311,7 @@ export const StatusModal: React.FC<StatusModalProps> = ({
                       className="arcade-btn-cream py-2.5 px-4 rounded-2xl cursor-pointer whitespace-nowrap"
                     >
                       <span className="arcade-stroke-sm text-white text-sm sm:text-base">
-                        {t('MÀN CHỜ', 'TITLE SCREEN')}
+                        {t('status.titleScreen')}
                       </span>
                     </button>
                   </div>

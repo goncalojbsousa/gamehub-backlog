@@ -7,6 +7,31 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
 
+  /*
+   * Font đóng gói chỉ có chữ Latin và tiếng Việt (fonts.css). Chữ Hán, Nhật, Hàn, Devanagari,
+   * Ả Rập rơi về font hệ thống hợp với từng chữ viết; không tải font ngoài. Baloo 2 vẫn đứng
+   * đầu để số và chữ Latin (Chip, Shift, GPS) giữ dáng của game.
+   */
+  :root:lang(zh) {
+    --script-fonts: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', 'Source Han Sans SC', 'WenQuanYi Zen Hei';
+  }
+  :root:lang(ja) {
+    --script-fonts: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', 'Noto Sans JP', 'IPAGothic';
+  }
+  :root:lang(ko) {
+    --script-fonts: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', 'Noto Sans KR', 'NanumGothic', 'WenQuanYi Zen Hei';
+  }
+  :root:lang(hi) {
+    --script-fonts: 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', 'Noto Sans Devanagari', 'Lohit Devanagari', 'FreeSans';
+  }
+  :root:lang(ar) {
+    --script-fonts: 'Geeza Pro', 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', 'Noto Naskh Arabic', 'DejaVu Sans', 'FreeSans';
+  }
+  :root:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(ar)) {
+    --font-display: 'Baloo 2', var(--script-fonts), system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', var(--script-fonts), system-ui, -apple-system, sans-serif;
+  }
+
   html,
   body,
   #root {
@@ -231,4 +256,14 @@
    luôn nằm trong màn hình đầu, không phải cuộn. */
 @media (max-width: 639px), (max-height: 700px) {
   .card-desc { display: none; }
+}
+
+/* Chữ Ả Rập nối liền nhau: giãn chữ làm đứt nét, nên bỏ letter-spacing. */
+:root:lang(ar) .font-display,
+:root:lang(ar) .font-num,
+:root:lang(ar) .arcade-stroke,
+:root:lang(ar) .arcade-stroke-sm,
+:root:lang(ar) .arcade-stroke-lg,
+:root:lang(ar) [class*='tracking-'] {
+  letter-spacing: normal;
 }
