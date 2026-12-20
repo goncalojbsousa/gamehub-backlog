@@ -20,7 +20,15 @@ import type { ShipPlayProps } from './ship-play';
  * (gesture.ts), so the very first pull already works.
  *
  * Never on a game page: it is mounted by the home page and /play only.
+ *
+ * A bar or note that reaches the ship's corner (`data-corner-busy`: the daily
+ * reminder on a phone, the language note, the consent prompt) lifts the ship
+ * just above it; one that does not reach it (the daily reminder, centred on a
+ * laptop) leaves it where it is. The ship is never hidden by them.
  */
+/** On <html> while a bar or note in the corner lifts the ship (globals.css). */
+const LIFT_ATTR = 'data-ship-lifted';
+
 export function ChipShipCorner() {
     const { t } = useLanguage();
     const [shown, setShown] = useState(false);
@@ -38,6 +46,43 @@ export function ChipShipCorner() {
         }
         setShown(true);
     }, []);
+
+    useEffect(() => {
+        if (!shown) return;
+        const html = document.documentElement;
+        let frame = 0;
+        const place = () => {
+            frame = 0;
+            let lift = 0;
+            document.querySelectorAll('[data-corner-busy]').forEach((el) => {
+                const r = el.getBoundingClientRect();
+                // The ship and its tuck tab span about 100px from the left edge.
+                if (r.width === 0 || r.height === 0 || r.left > 110) return;
+                lift = Math.max(lift, window.innerHeight - r.top);
+            });
+            if (lift > 0) {
+                html.style.setProperty('--ship-lift', `${Math.ceil(lift) + 12}px`);
+                html.setAttribute(LIFT_ATTR, '');
+            } else {
+                html.removeAttribute(LIFT_ATTR);
+                html.style.removeProperty('--ship-lift');
+            }
+        };
+        const soon = () => {
+            if (!frame) frame = requestAnimationFrame(place);
+        };
+        place();
+        const mo = new MutationObserver(soon);
+        mo.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener('resize', soon);
+        return () => {
+            mo.disconnect();
+            window.removeEventListener('resize', soon);
+            if (frame) cancelAnimationFrame(frame);
+            html.removeAttribute(LIFT_ATTR);
+            html.style.removeProperty('--ship-lift');
+        };
+    }, [shown]);
 
     const load = () => {
         if (loading.current) return;
