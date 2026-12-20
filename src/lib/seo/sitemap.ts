@@ -61,6 +61,8 @@ export interface SitemapEntry {
     lastmod?: string;
     /** Absolute image addresses (Google image sitemap extension). */
     images?: string[];
+    /** Every language version of the page, x-default included (`<xhtml:link rel="alternate">`). */
+    alternates?: Array<{ hreflang: string; href: string }>;
 }
 
 /** XML text: &, <, >, quotes. */
@@ -70,15 +72,17 @@ export function xmlEscape(text: string): string {
 
 export function urlsetXml(entries: SitemapEntry[]): string {
     const hasImages = entries.some((e) => e.images?.length);
+    const hasAlternates = entries.some((e) => e.alternates?.length);
     const body = entries
         .map((e) => {
             const parts = [`<loc>${xmlEscape(e.loc)}</loc>`];
             if (e.lastmod) parts.push(`<lastmod>${xmlEscape(e.lastmod)}</lastmod>`);
+            for (const link of e.alternates ?? []) parts.push(`<xhtml:link rel="alternate" hreflang="${xmlEscape(link.hreflang)}" href="${xmlEscape(link.href)}"/>`);
             for (const image of e.images ?? []) parts.push(`<image:image><image:loc>${xmlEscape(image)}</image:loc></image:image>`);
             return `<url>${parts.join('')}</url>`;
         })
         .join('\n');
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${hasImages ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : ''}>\n${body}\n</urlset>\n`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${hasImages ? ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' : ''}${hasAlternates ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : ''}>\n${body}\n</urlset>\n`;
 }
 
 export function sitemapIndexXml(locs: string[]): string {
@@ -94,3 +98,25 @@ export const XML_HEADERS = {
     // Crawlers may keep it an hour; the CDN serves the cached copy meanwhile.
     'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
 };
+
+/**
+ * The 12 language versions of each page (docs/nghiep-vu/51-duong-dan-theo-ngon-ngu.md):
+ * one `<url>` per version, each listing all 12 and x-default (Google wants the
+ * full set on every version, itself included). Images stay on every version.
+ * `links(path)` gives the versions of a site path; `pathOf(loc)` reads the path back.
+ */
+export function localizedEntries(
+    entries: SitemapEntry[],
+    links: (path: string) => Array<{ hreflang: string; href: string }>,
+    pathOf: (loc: string) => string = (loc) => {
+        const url = new URL(loc);
+        return `${url.pathname}${url.search}`;
+    },
+): SitemapEntry[] {
+    return entries.flatMap((entry) => {
+        const alternates = links(pathOf(entry.loc));
+        return alternates
+            .filter((a) => a.hreflang !== 'x-default')
+            .map((a) => ({ ...entry, loc: a.href, alternates }));
+    });
+}
