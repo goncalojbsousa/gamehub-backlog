@@ -78,7 +78,7 @@ export default async function Profile({ params }: Props) {
     // Fast, DB-only facts that belong in the FIRST paint: the header numbers
     // and the status chips render server-side while the heavy part (the IGDB
     // game details for the grid) keeps loading asynchronously on the client
-    // through /api/profile/getInitialData. A failure here is non-fatal - that
+    // through /api/profile/initial-data. A failure here is non-fatal - that
     // client call fills the same numbers in later.
     const [highlights, statusGroups, initialReviewCount, groupBadges] = await Promise.all([
       profileHighlights(userData.id).catch(skip("highlights")),

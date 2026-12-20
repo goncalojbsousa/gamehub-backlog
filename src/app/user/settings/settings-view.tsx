@@ -55,7 +55,7 @@ export function ProfileSettings() {
     const loadUserData = async () => {
       if (session?.user) {
         try {
-          const response = await fetch('/api/user/getCurrentUser');
+          const response = await fetch('/api/user/current');
           if (response.ok) {
             const userData = await response.json();
             setFormData({
@@ -88,11 +88,11 @@ export function ProfileSettings() {
     const handleCompleteLink = async () => {
       if (searchParams?.get('linked') === '1') {
         try {
-          const res = await fetch('/api/user/completeSteamLink', { method: 'POST' });
+          const res = await fetch('/api/user/complete-steam-link', { method: 'POST' });
           if (res.ok) {
             setMessage({ type: 'success', text: t('settings.steamLinked') });
             // Reload current user
-            const refreshed = await fetch('/api/user/getCurrentUser');
+            const refreshed = await fetch('/api/user/current');
             if (refreshed.ok) {
               const data = await refreshed.json();
               setSteamLinked(!!data.steamId);
@@ -138,7 +138,7 @@ export function ProfileSettings() {
 
     setUsernameChecking(true);
     try {
-      const response = await fetch('/api/user/checkUsername', {
+      const response = await fetch('/api/user/check-username', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -189,7 +189,7 @@ export function ProfileSettings() {
     setMessage(null);
 
     try {
-      const response = await fetch('/api/user/updateProfile', {
+      const response = await fetch('/api/user/update-profile', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -457,7 +457,7 @@ export function ProfileSettings() {
                             type="button"
                             onClick={async () => {
                               try {
-                                const res = await fetch('/api/user/unlinkSteam', { method: 'POST' });
+                                const res = await fetch('/api/user/unlink-steam', { method: 'POST' });
                                 if (res.ok) {
                                   setSteamLinked(false);
                                   setMessage({ type: 'success', text: t('settings.steamUnlinked') });

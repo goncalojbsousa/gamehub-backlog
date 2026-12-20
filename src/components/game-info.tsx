@@ -32,7 +32,7 @@ export const GameInfo: React.FC<GameInfoProps> = ({ game }) => {
         let isMounted = true;
         const loadHasReviews = async () => {
             try {
-                const res = await fetch(`/api/game/getGameRating?gameId=${game.id}`);
+                const res = await fetch(`/api/game/rating?gameId=${game.id}`);
                 if (res.ok) {
                     const data = await res.json();
                     if (isMounted) setHasUserReviews(!!data?.hasReviews);

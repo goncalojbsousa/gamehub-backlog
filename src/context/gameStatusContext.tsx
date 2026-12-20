@@ -73,7 +73,7 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
 
     setIsLoading(true);
     try {
-      const response = await fetch('/api/game/getMultipleGameStatus', {
+      const response = await fetch('/api/game/statuses', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ gameIds, playComboIds }),
@@ -131,7 +131,7 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
 
     setIsUpdating(true);
     try {
-      const response = await fetch('/api/game/updateGameStatus', {
+      const response = await fetch('/api/game/update-status', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -165,7 +165,7 @@ export const GameStatusProvider: React.FC<GameStatusProviderProps> = ({ children
 
     setIsUpdating(true);
     try {
-      const response = await fetch('/api/game/removeGameStatus', {
+      const response = await fetch('/api/game/remove-status', {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

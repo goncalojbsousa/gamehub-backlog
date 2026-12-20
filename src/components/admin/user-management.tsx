@@ -72,7 +72,7 @@ export const UserManagement: React.FC = () => {
    */
   const fetchUsers = async () => {
     try {
-      const response = await fetch('/api/admin/getUsers');
+      const response = await fetch('/api/admin/users');
       if (response.ok) {
         const data = await response.json();
         setUsers(data.users);
@@ -93,7 +93,7 @@ export const UserManagement: React.FC = () => {
 
     setIsBanning(true);
     try {
-      const response = await fetch('/api/user/banUser', {
+      const response = await fetch('/api/user/ban', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -130,7 +130,7 @@ export const UserManagement: React.FC = () => {
    */
   const handleUnbanUser = async (userId: string) => {
     try {
-      const response = await fetch('/api/user/unbanUser', {
+      const response = await fetch('/api/user/unban', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

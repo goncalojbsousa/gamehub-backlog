@@ -4,7 +4,7 @@ import { prisma } from '@/src/lib/prisma';
 /**
  * Public profile lookup for the profile page (server-side only).
  *
- * This used to call `/api/user/getUserData` over HTTP from the page itself:
+ * This used to call `/api/user/data` over HTTP from the page itself:
  * `generateMetadata` and the page each made a self-request through the
  * deployment before a byte of HTML, and every request paid a lambda cold
  * start plus its own Prisma client for what is a single row read. It now

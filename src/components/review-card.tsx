@@ -105,7 +105,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
     
     setIsBanning(true);
     try {
-      const response = await fetch('/api/user/banUser', {
+      const response = await fetch('/api/user/ban', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -194,7 +194,7 @@ export const ReviewCard: React.FC<ReviewCardProps> = ({
       
       setIsLoadingStatus(true);
       try {
-        const response = await fetch(`/api/game/getGameStatus?userId=${review.user.id}&${targetQs}`);
+        const response = await fetch(`/api/game/status?userId=${review.user.id}&${targetQs}`);
         if (response.ok) {
           const status = await response.json();
           setUserGameStatus(status);
