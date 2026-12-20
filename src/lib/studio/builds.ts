@@ -11,7 +11,7 @@
  * The live build stays on the shelf the whole time: players never see two
  * versions of one game. "Trial" (TESTING) is the studio and the Game9K team
  * playing the new build in the Game9K frame, not a share of players (see the
- * doc for why). The database enforces the same chart (migration 20270121090000).
+ * doc for why). The database enforces the same chart (migration 20270120100000).
  * Client-safe.
  */
 import { z } from 'zod';

@@ -145,7 +145,7 @@ test('the "changes needed" note of the expert board leads to the new-build form,
 });
 
 test('the migration keeps builds immutable, one live and one open per game, no grants and an empty search_path', () => {
-    const sql = read('prisma/migrations/20270121090000_game_builds/migration.sql');
+    const sql = read('prisma/migrations/20270120100000_game_builds/migration.sql');
     assert.ok(sql.includes('CREATE UNIQUE INDEX "GameBuild_one_live"'));
     assert.ok(sql.includes('CREATE UNIQUE INDEX "GameBuild_one_open"'));
     assert.ok(sql.includes('ENABLE ROW LEVEL SECURITY'));

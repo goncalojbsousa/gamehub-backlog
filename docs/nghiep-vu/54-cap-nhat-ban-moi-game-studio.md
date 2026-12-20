@@ -87,7 +87,7 @@ Khi Game9K có đủ người chơi để chia nhóm có ý nghĩa thống kê, 
 
 ## Database
 
-Migration: `prisma/migrations/20270121090000_game_builds/migration.sql` (**chưa áp lên Supabase**).
+Migration: `prisma/migrations/20270120100000_game_builds/migration.sql` (**chưa áp lên Supabase**).
 
 1. Bảng `GameBuild`, gồm:
    - khoá ngoại tới `GameSubmission` (`CASCADE`) và tới `User` (`SET NULL`);
@@ -102,6 +102,14 @@ Migration: `prisma/migrations/20270121090000_game_builds/migration.sql` (**chưa
    - `game_build_cancel_on_withdraw`: rút game thì huỷ bản đang xét.
 4. Mọi game đang `APPROVED` có sẵn **bản #1 `LIVE`**, chép từ `CatalogGame` hiện tại, để quay về được ngay từ lần cập nhật đầu tiên. Từ nay, duyệt game mới cũng tạo bản #1.
 5. Bật RLS, không cấp quyền cho anon/authenticated, không xoá bảng nào.
+
+Trường dùng lại cho devlog / ghi chú phiên bản cho người chơi (G7):
+- `GameBuild.version` là nhãn phiên bản studio đặt.
+- `GameBuild.changeNote` là ghi chú thay đổi của bản đó. Bản #1 lưu `'-'` (`FIRST_BUILD_NOTE` trong `src/lib/studio/builds.ts`), nghĩa là "bản đầu tiên".
+- `GameBuild.liveAt` là lúc bản lên kệ.
+- Bản người chơi đang thấy là dòng có `status = 'LIVE'`.
+
+Hiện ghi chú này chỉ studio và đội Game9K đọc. Muốn hiện cho người chơi thì cần một bước duyệt câu chữ riêng.
 
 Test: `tools/db-test/game_builds.test.sql`. `npm run test:db` đạt trên PGlite.
 
