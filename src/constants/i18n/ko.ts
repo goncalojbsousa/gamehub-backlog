@@ -6092,6 +6092,8 @@ const ko: Catalogue = {
         "게임을 보냈습니다. 검토자가 영업일 기준 {max}일 안에 답합니다. 아래에서 상태와 피드백을 확인하세요.",
     "studio.err.rights":
         "권리 항목이 아직 남았습니다. \"권리 충돌 없음\"을 체크하고 약관에 동의하세요. 오픈 소스 게임은 허용되는 라이선스가 필요합니다.",
+    "age.backToPage":
+        "이전 페이지로 돌아가기",
     "studio.notice.title":
         "받은 편지함",
     "studio.notice.lead":

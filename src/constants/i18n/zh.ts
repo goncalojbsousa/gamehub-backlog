@@ -6092,6 +6092,8 @@ const zh: Catalogue = {
         "游戏已提交。审核人员会在 {max} 个工作日内回复；你可以在下方查看状态和“反馈”。",
     "studio.err.rights":
         "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
+    "age.backToPage":
+        "返回上一页",
     "studio.notice.title":
         "收件箱",
     "studio.notice.lead":

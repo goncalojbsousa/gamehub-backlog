@@ -78,7 +78,7 @@ const it: PlaygroundCopy = {
     testOpen: 'Apri il gioco',
     testEmpty: 'Il tuo gioco compare qui.',
     testBadUrl: 'Inserisci un link che inizi con https://.',
-    frames: { phone: 'Telefono, verticale', wide: 'Telefono, orizzontale', tablet: 'Tablet', full: 'Larghezza piena' },
+    frames: { phone: 'Telefono, verticale', wide: 'Telefono, orizzontale', tablet: 'Tablet', laptop: 'Portatile', full: 'Larghezza piena' },
     autoTitle: 'Controllato da questa pagina',
     checks: {
         https: ['Link sicuro (https)', ''],

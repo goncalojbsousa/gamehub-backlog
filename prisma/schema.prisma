@@ -877,6 +877,9 @@ model Studio {
   name         String   @db.VarChar(60)
   contactEmail String   @db.VarChar(255)
   status       String   @default("ACTIVE") @db.VarChar(10) // ACTIVE | SUSPENDED
+  // G6: NO_OWNER (set by the database when the last owner is gone) | ADMIN; null while ACTIVE.
+  suspendedReason String?   @db.VarChar(10)
+  suspendedAt     DateTime? @db.Timestamptz
   createdAt    DateTime @default(now()) @db.Timestamptz
 
   members       StudioMember[]

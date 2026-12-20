@@ -78,7 +78,7 @@ const ja: PlaygroundCopy = {
     testOpen: 'ゲームを開く',
     testEmpty: 'ここにゲームが表示されます。',
     testBadUrl: 'https:// で始まるリンクを入力してください。',
-    frames: { phone: 'スマホ（縦）', wide: 'スマホ（横）', tablet: 'タブレット', full: '全幅' },
+    frames: { phone: 'スマホ（縦）', wide: 'スマホ（横）', tablet: 'タブレット', laptop: 'ノートPC', full: '全幅' },
     autoTitle: 'このページが確認する項目',
     checks: {
         https: ['安全なリンク（https）', ''],

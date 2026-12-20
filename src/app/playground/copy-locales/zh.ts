@@ -78,7 +78,7 @@ const zh: PlaygroundCopy = {
     testOpen: '打开游戏',
     testEmpty: '你的游戏会显示在这里。',
     testBadUrl: '请输入以 https:// 开头的链接。',
-    frames: { phone: '手机竖屏', wide: '手机横屏', tablet: '平板', full: '全宽' },
+    frames: { phone: '手机竖屏', wide: '手机横屏', tablet: '平板', laptop: '笔记本电脑', full: '全宽' },
     autoTitle: '本页自动检查',
     checks: {
         https: ['安全链接（https）', ''],

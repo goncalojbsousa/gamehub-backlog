@@ -161,8 +161,8 @@ export function StudioMembers({ studioId, onChange }: { studioId: string; onChan
             </h3>
             <p className="mt-1 text-sm text-color_text_sec">{c.membersLead}</p>
             <ul className="mt-2 divide-y divide-border_detail">
-                {data.members.map((m) => (
-                    <li key={m.userId} className="flex flex-wrap items-center justify-between gap-x-3 py-2">
+                {data.members.map((m, i) => (
+                    <li key={m.userId || `m-${i}`} className="flex flex-wrap items-center justify-between gap-x-3 py-2">
                         <span className="text-color_text">
                             {m.name ?? c.memberUnnamed}
                             {m.isYou && <span className="text-color_text_sec"> ({c.memberYou})</span>}
@@ -190,6 +190,12 @@ export function StudioMembers({ studioId, onChange }: { studioId: string; onChan
                     </li>
                 ))}
             </ul>
+            {/* G6: the last owner's "leave" and "step down" are not offered; say why instead of hiding them silently. */}
+            {owner && owners <= 1 && (
+                <p role="note" className="mt-2 rounded-xl bg-color_main p-3 text-sm text-color_text">
+                    {data.members.length <= 1 ? c.soloOwnerNote : c.lastOwnerNote}
+                </p>
+            )}
 
             {owner && (
                 <div className="mt-3 rounded-xl bg-color_main p-3">

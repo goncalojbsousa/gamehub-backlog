@@ -24,7 +24,7 @@ const APPROVED = new Set(
     love lunar me members memory messages mine name new nightly oauth openapi orbit parents pins planet planets plans
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen session settings share shelves ship sign sitemap
-    sitemaps skills sky soft sponsors stages steam story streaks studio submissions submit success support sync system
+    sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
     talk terms test time universe update user verifications visit week withdraw world xml year
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
     fire five globe goat halloween horse icon image jupiter login mars match math maze meadow mental mercury merge

@@ -19,6 +19,7 @@ import Link from 'next/link';
 import { ownGames, playPath } from '@/src/data/own-games';
 import { QUICK_GAME } from '@/src/data/own-game-picks';
 import { gameTitle } from '@/src/data/playcombo';
+import { safeReturnPath } from '@/src/lib/auth/safeReturnPath';
 
 interface Report {
     birthYear: number | null;
@@ -218,6 +219,7 @@ export function MyTimeView() {
                 {identity?.kind === 'account' && server ? (
                     <div className="order-4">
                         <BirthYearEditor current={server.birthYear} pending={server.pendingBirthYear} onSaved={() => void Promise.all([load(), player?.refresh()])} />
+                        <BackTo show={server.birthYear !== null} />
                     </div>
                 ) : null}
             </aside>
@@ -233,6 +235,24 @@ function Bar({ value, max, limit = false }: { value: number; max: number; limit?
         <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-color_main" aria-hidden>
             <div className={`h-full rounded-full ${limit && pct >= 100 ? 'bg-red-500' : limit && pct >= 83 ? 'bg-amber-500' : 'bg-color_accent'}`} style={{ width: `${pct}%` }} />
         </div>
+    );
+}
+
+/**
+ * N18 · A page that sent the visitor here for their birth year (`?next=/studio?join=…`) gets them
+ * back once it is known, invite code and all. Only a path on this site is followed.
+ */
+function BackTo({ show }: { show: boolean }) {
+    const { t } = useLanguage();
+    const [next, setNext] = useState('');
+    useEffect(() => {
+        setNext(safeReturnPath(new URLSearchParams(window.location.search).get('next'), ''));
+    }, []);
+    if (!show || !next) return null;
+    return (
+        <Link href={next} className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-color_accent px-4 text-sm font-semibold text-white dark:text-background">
+            {t('age.backToPage')} →
+        </Link>
     );
 }
 

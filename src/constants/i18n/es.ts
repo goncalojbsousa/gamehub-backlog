@@ -6092,6 +6092,8 @@ const es: Catalogue = {
         "Juego enviado. Un revisor responderá en un máximo de {max} días hábiles; sigue su estado y el hilo de Comentarios abajo.",
     "studio.err.rights":
         "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
+    "age.backToPage":
+        "Volver a la página anterior",
     "studio.notice.title":
         "Bandeja de entrada",
     "studio.notice.lead":

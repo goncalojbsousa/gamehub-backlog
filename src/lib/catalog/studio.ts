@@ -31,7 +31,7 @@ export interface GameCredit {
 const studioCatalog = cachedRead(
     'studioCatalog',
     async (): Promise<StudioGame[]> => {
-        const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' }, include: { studio: { select: { name: true } } } });
+        const rows = await prisma.catalogGame.findMany({ orderBy: { createdAt: 'desc' }, include: { studio: { select: { name: true, status: true } } } });
         return rows.map((r) => ({
             id: r.slug,
             title: r.title,
@@ -41,12 +41,13 @@ const studioCatalog = cachedRead(
             category: r.category as PlayComboGame['category'],
             studioId: r.studioId,
             trialEndsAt: r.trialEndsAt.toISOString(),
-            active: r.active,
+            // G6: a suspended studio's games leave the shelf with it, and come back when an admin restores it.
+            active: r.active && (r.studio === null || r.studio.status === 'ACTIVE'),
             credit: { studio: r.studio?.name ?? null, licence: r.licence, sourceUrl: r.sourceUrl },
         }));
     },
     () => [],
-    ['studio-games-v3'],
+    ['studio-games-v4'],
     { revalidate: 300, tags: [CATALOG_TAG] }
 );
 

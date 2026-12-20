@@ -6092,6 +6092,8 @@ const pt: Catalogue = {
         "Jogo enviado. Um revisor responderá em até {max} dias úteis; acompanhe o status e o tópico de Retorno abaixo.",
     "studio.err.rights":
         "Ainda falta a parte de direitos: marque \"sem conflito de direitos\" e aceite os termos; um jogo de código aberto precisa de uma licença aceita.",
+    "age.backToPage":
+        "Voltar à página anterior",
     "studio.notice.title":
         "Caixa de entrada",
     "studio.notice.lead":
