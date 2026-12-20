@@ -2,9 +2,9 @@
  * G7 · "Tin từ studio" on the game page (docs/nghiep-vu/55-bao-tin-studio-va-devlog.md):
  * the latest notes the studio wrote and Game9K published. Server component:
  * plain text, no links, nothing about who wrote it, and nothing at all for a
- * game without notes. Under the player like the expert badge, so in
- * fullscreen there is only the game. Release notes of each build (G1) can join
- * this list later.
+ * game without notes. Passed to the player as `notes` and shown under the
+ * game's summary, so in fullscreen there is only the game. Release notes of
+ * each build (G1) can join this list later.
  */
 import { publicDevlogs } from '@/src/lib/studio/devlog';
 import { DevlogTitle } from './devlog-title';
@@ -19,22 +19,20 @@ export async function GameDevlog({ gameSlug }: { gameSlug: string }) {
     const notes = await publicDevlogs(gameSlug);
     if (!notes.length) return null;
     return (
-        <section data-testid="game-devlog" aria-labelledby="game-devlog-title" className="mx-auto mt-4 w-full max-w-5xl px-4">
-            <div className="rounded-xl border border-border_detail bg-color_sec p-4">
-                <h2 id="game-devlog-title" className="text-base font-semibold text-color_text">
-                    <DevlogTitle />
-                </h2>
-                <ol className="mt-2 space-y-3">
-                    {notes.map((n) => (
-                        <li key={n.id} className="text-[15px] leading-relaxed text-color_text">
-                            <time dateTime={n.publishedAt} className="block text-xs text-color_text_sec">
-                                {day(n.publishedAt)}
-                            </time>
-                            <p className="whitespace-pre-line break-words">{n.body}</p>
-                        </li>
-                    ))}
-                </ol>
-            </div>
+        <section data-testid="game-devlog" aria-labelledby="game-devlog-title" className="rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">
+            <h2 id="game-devlog-title" className="mb-3 text-2xl font-bold text-color_text">
+                <DevlogTitle />
+            </h2>
+            <ol className="space-y-4">
+                {notes.map((n) => (
+                    <li key={n.id} className="leading-relaxed text-color_text">
+                        <time dateTime={n.publishedAt} className="block text-sm text-color_text_sec">
+                            {day(n.publishedAt)}
+                        </time>
+                        <p className="mt-0.5 whitespace-pre-line break-words text-lg text-color_text_sec">{n.body}</p>
+                    </li>
+                ))}
+            </ol>
         </section>
     );
 }

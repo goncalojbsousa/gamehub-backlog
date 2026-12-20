@@ -148,9 +148,8 @@ export default async function PlayGamePage({ params }: PageProps) {
                     ),
                 }}
             />
-            <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} board={boards[game.id] ?? null} />
+            <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} board={boards[game.id] ?? null} notes={<GameDevlog gameSlug={game.id} />} />
             <ExpertBadge gameSlug={game.id} />
-            <GameDevlog gameSlug={game.id} />
         </>
     );
 }

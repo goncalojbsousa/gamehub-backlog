@@ -134,7 +134,8 @@ test('players see only published notes, as plain text, with nothing about who wr
     const title = read('src/components/play/devlog-title.tsx');
     assert.ok(title.length < 400, 'the only client part is the heading');
     const page = read('src/app/play/[id]/page.tsx');
-    assert.ok(page.includes('<GameDevlog gameSlug={game.id} />'));
+    assert.ok(page.includes('notes={<GameDevlog gameSlug={game.id} />}'), 'the devlog is not passed under the summary');
+    assert.ok(read('src/app/play/[id]/play-game-frame.tsx').includes('{notes}'));
 });
 
 // ─── G2 · hộp tin, đẩy, email ────────────────────────────────────────────────────

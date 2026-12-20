@@ -118,7 +118,7 @@ export interface GameSuggestion {
  *  - the facts column shows the arcade category instead of IGDB genres, themes
  *    and platforms, because the source catalogue has none of those.
  */
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null }) {
+export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -879,6 +879,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 )}
                             </div>
                         ) : null}
+
+                        {notes}
 
                         <GameReviews target={target} openSignal={reviewSignal} onReviewedChange={setHasReviewed} />
                     </div>

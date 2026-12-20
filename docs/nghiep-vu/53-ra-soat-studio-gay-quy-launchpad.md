@@ -154,12 +154,12 @@ Dựa trên `reports/Gây quỹ và phát hành game studio.md`.
 | # | Thiếu | Ở cổng khác | Đề xuất |
 | --- | --- | --- | --- |
 | G1 | **Cập nhật bản mới cho game đã lên kệ.** Phiếu "cần sửa" của hội đồng bảo studio "gửi bản mới", nhưng `canResubmit('APPROVED')` là false. Cách duy nhất là rút game, tức là mất slug, số liệu và luồng Phản hồi. | CrazyGames và itch.io cho cập nhật build. Poki có poki-cli. | Làm mục P1-8 của báo cáo: kênh `qa → thu-nghiem → live`, mỗi bản build bất biến. Bản đang chạy giữ trên kệ cho tới khi bản mới được duyệt. Đây là ngõ cụt lớn nhất. |
-| G2 | **Thông báo khi trạng thái đổi.** Không có email hay thông báo nào khi QA trả lời; studio phải tự quay lại xem. | Cả 3 cổng đều gửi email. | Gửi email tới `contactEmail` khi có kết luận QA hoặc tin mới (không gửi nội dung, chỉ báo "có cập nhật"). Cần duyệt nhà cung cấp mail và câu đồng ý nhận tin. |
+| G2 | **Thông báo khi trạng thái đổi.** Không có email hay thông báo nào khi QA trả lời; studio phải tự quay lại xem. | Cả 3 cổng đều gửi email. | **Đã làm** ở nhánh `claude/studio-notify-devlog` ([tài liệu 55](55-bao-tin-studio-va-devlog.md)): hộp tin ở `/studio` có số chưa đọc, thông báo đẩy cho thiết bị tự bật, email tắt cho tới khi chủ studio đồng ý. Push và email chỉ báo "có cập nhật". **Còn chờ:** chủ dự án chọn nhà cung cấp mail (Resend, Amazon SES hoặc Postmark) và áp migration `20270120110000`. |
 | G3 | **Xem trước trong khung Game9K** trước khi nộp. | Poki có QA tool, CrazyGames có preview. | Thêm nút "Xem trước 390×844" ở `/studio/submit`, dùng `/playground/test-game`. |
 | G4 | **Hồ sơ ra mắt tải về** (số người chơi, D1/D7, thời gian chơi, nhận xét tiến sĩ). | Đây là bằng chứng các quỹ đòi. | Mục P2-13 của báo cáo. |
 | G5 | **Link riêng của studio**, để đo người chơi do studio tự mang tới. Điều khoản hứa studio giữ 100% doanh thu từ nhóm này, nhưng chưa đo được. | itch.io có open revenue sharing. | Mục P2-14. |
 | G6 | **Studio không còn ai quản lý** (N19). | | Chọn một trong hai: (a) có nút xoá studio cho chủ đứng một mình, game rời kệ; (b) trigger chuyển studio sang SUSPENDED khi không còn thành viên. |
-| G7 | Ngày QA dự kiến cụ thể (hiện chỉ có "đã chờ n/5 ngày"), devlog hoặc ghi chú phiên bản cho người chơi. | itch.io có devlog. | Làm sau G1. |
+| G7 | Ngày QA dự kiến cụ thể (hiện chỉ có "đã chờ n/5 ngày"), devlog hoặc ghi chú phiên bản cho người chơi. | itch.io có devlog. | **Đã làm** ở nhánh `claude/studio-notify-devlog` ([tài liệu 55](55-bao-tin-studio-va-devlog.md)): ngày có kết quả dự kiến theo hàng chờ thật, kèm hạn cam kết 5 ngày; devlog văn bản thuần, Game9K duyệt rồi mới hiện trên `/play/[id]`. Ghi chú phiên bản của từng bản build để cho G1, đã chừa chỗ nối. |
 
 ## SQL chờ duyệt (chưa áp lên Supabase)
 
