@@ -5971,7 +5971,7 @@ const ja: Catalogue = {
     "snowShow.skip":
         "スキップ",
     "snowShow.label":
-        "Chip が雪をどけてゲームをおすすめ",
+        "Game9K で雪かきする Chip",
     "search.finderLine":
         "下でアシスタントがあなたに合うゲームを選びました。",
     "guestAge.title":

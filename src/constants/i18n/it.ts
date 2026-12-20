@@ -5971,7 +5971,7 @@ const it: Catalogue = {
     "snowShow.skip":
         "Salta",
     "snowShow.label":
-        "Chip spala la neve e suggerisce giochi",
+        "Chip spala la neve su Game9K",
     "search.finderLine":
         "L’assistente ha scelto qui sotto alcuni giochi per te.",
     "guestAge.title":

@@ -5971,7 +5971,7 @@ const zh: Catalogue = {
     "snowShow.skip":
         "跳过",
     "snowShow.label":
-        "Chip 推雪并推荐游戏",
+        "Chip 在 Game9K 上铲雪",
     "search.finderLine":
         "助手在下方为你挑了几款游戏。",
     "guestAge.title":
