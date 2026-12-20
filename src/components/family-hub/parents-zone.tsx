@@ -7,8 +7,8 @@
  * Laptop: the groups and the parents' room on the left, Hỏi Chip beside them (two columns of
  * about the same length).
  */
-import Link from 'next/link';
-import { FriendsView } from '@/src/app/friends/friends-view';
+import Link from '@/src/components/locale-link';
+import { FriendsView } from '@/src/app/[lang]/friends/friends-view';
 import { ChipTalkFamily } from '@/src/components/chip-talk/family-entry';
 import { useFamilyHubCopy } from './copy';
 

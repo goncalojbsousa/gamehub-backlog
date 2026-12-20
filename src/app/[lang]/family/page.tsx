@@ -5,8 +5,12 @@ import { FamilyRows } from '@/src/components/family-hub/rows';
 import { ParentsZone } from '@/src/components/family-hub/parents-zone';
 import { buildFamilyRows } from '@/src/lib/shelves/family';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
+import { metadataFor } from '@/src/lib/seo/meta';
+import { translations } from '@/src/constants/translations';
+import type { Metadata } from 'next';
 
-export const metadata = { title: 'Gia đình & Kids — Game9K', robots: { index: false } };
+/** The menu's name in the address's language; still not indexed, as before (sign-in and groups). */
+export const generateMetadata = metadataFor((locale): Metadata => ({ title: `${translations[locale]['nav.family']} — Game9K`, robots: { index: false } }));
 /** Same life as the home shelves: an admin's hide or age rating shows within 10 minutes. */
 export const revalidate = 600;
 

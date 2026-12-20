@@ -2,7 +2,7 @@
 
 Chủ dự án, 20/12/2026: `/family` thành một "menu" Gia đình & Kids có phong cách riêng, giống mục trẻ em và gia đình của Poki/CrazyGames. Hình: gia đình ChipFox vui chơi trên Trái Đất, một chiếc phi thuyền ở góc, **hoàn toàn không có crypto**. Phong cách tham khảo (chỉ phần hình) là mẫu Framer DuckCoin: trời xanh tươi, mây trắng bo tròn kiểu hoạt hình, tiêu đề rất to, đậm, trắng, nút và liên kết vàng có gạch chân, cảnh hoạt hình ở nửa dưới màn đầu.
 
-Đường dẫn giữ nguyên `/family`. Tên menu (`nav.family`) đổi thành "Gia đình & Kids" ở cả 12 ngôn ngữ.
+Đường dẫn giữ nguyên `/family` (tiếng Việt), các ngôn ngữ khác ở `/en/family`, `/ja/family`… theo đường dẫn ngôn ngữ của PR #230; trang nằm ở `src/app/[lang]/family/page.tsx`, tiêu đề tab theo ngôn ngữ của địa chỉ. Tên menu (`nav.family`) đổi thành "Gia đình & Kids" ở cả 12 ngôn ngữ.
 
 ## Bố cục
 
