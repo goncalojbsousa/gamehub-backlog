@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { optionalWriter, playerError } from '@/src/lib/player/server';
 import { readShare, recordVisit } from '@/src/lib/share/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/share/{code}/visit — the landing page /s/{code} calls this once
@@ -9,6 +10,8 @@ import { readShare, recordVisit } from '@/src/lib/share/server';
  * records who invited them (first touch). Returns the link for the redirect.
  */
 export async function POST(request: Request, { params }: { params: Promise<{ code: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const { code } = await params;
     if (!SHARE_CODE_RE.test(code)) return playerError(404, 'share.not_found', 'Unknown link');
     try {

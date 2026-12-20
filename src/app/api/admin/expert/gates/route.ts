@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireExpertOrAdmin } from '@/src/lib/expert/auth';
 import { openSelfTrack, selfTrack } from '@/src/lib/expert/server';
 import { body, respond } from '@/src/lib/expert/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const slug = z.string().trim().min(1).max(64).regex(/^[a-z0-9][a-z0-9-]*$/);
 
@@ -17,6 +18,8 @@ export async function GET(request: Request) {
 
 /** POST {gameSlug} — admin opens G3–G4 for an approved studio game. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const input = await body(request, z.object({ gameSlug: slug }).strict());

@@ -4,9 +4,12 @@ import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING, submissionSchema } from '@/src/lib/studio/rules';
 import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** POST /api/studio/submissions — E1: a studio member sends a game for QA. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
 

@@ -6,6 +6,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { jsonError, readJson } from '@/src/lib/gamification/http';
 import { parseFeedback } from '@/src/lib/feedback/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/feedback — store one Góp ý. No sign-in needed (P3).
@@ -18,6 +19,8 @@ import { parseFeedback } from '@/src/lib/feedback/rules';
  * whose Góp ý were then thanked and silently dropped (18/12/2026).
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const body = await readJson(request);
     if (body === null) return jsonError(400, 'Invalid JSON body', ERROR_KEYS.JSON_BODY);
     const input = parseFeedback(body);

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { canChangeRole, canRemoveMember, memberRoleSchema, type StudioRole } from '@/src/lib/studio/members';
 import { isLastOwnerError, isUuid, requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 type Params = { params: Promise<{ id: string; userId: string }> };
 
@@ -12,6 +13,8 @@ async function target(studioId: string, userId: string) {
 
 /** DELETE /api/studio/{id}/members/{userId} — leave the studio, or (owner) remove someone. The last owner stays. */
 export async function DELETE(_request: Request, { params }: Params) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id, userId } = await params;
@@ -37,6 +40,8 @@ export async function DELETE(_request: Request, { params }: Params) {
 
 /** PATCH /api/studio/{id}/members/{userId} {role} — an owner makes someone an owner, or steps someone down. */
 export async function PATCH(request: Request, { params }: Params) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id, userId } = await params;

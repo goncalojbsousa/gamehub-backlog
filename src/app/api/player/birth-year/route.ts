@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { canChangeBirthYear, isMinor, validBirthYear } from '@/src/lib/player/age';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/player/birth-year { birthYear } — D3, signed-in accounts only.
@@ -14,6 +15,8 @@ import { canChangeBirthYear, isMinor, validBirthYear } from '@/src/lib/player/ag
 const bodySchema = z.object({ birthYear: z.number().int() });
 
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const userId = await getUserId();
     if (!userId) return NextResponse.json({ error: 'Sign in first', code: 'age.unauthorized' }, { status: 401 });
     const parsed = bodySchema.safeParse(await request.json().catch(() => null));

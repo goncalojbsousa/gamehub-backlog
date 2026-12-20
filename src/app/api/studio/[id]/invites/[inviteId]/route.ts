@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { isUuid, requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** DELETE /api/studio/{id}/invites/{inviteId} — the owner revokes an unused code. */
 export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string; inviteId: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id, inviteId } = await params;

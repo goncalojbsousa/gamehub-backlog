@@ -2,9 +2,12 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireStudioUser, studioRole } from '@/src/lib/studio/server';
 import { canObject, counterSchema, type ClaimStatus } from '@/src/lib/copyright/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** PUT /api/studio/claims/{id} — the studio's signed objection while its game is hidden. */
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id } = await params;

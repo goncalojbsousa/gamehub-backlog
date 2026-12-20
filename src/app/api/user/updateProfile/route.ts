@@ -12,6 +12,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { updateSession } from '@/src/lib/auth/updateSessionServerAction';
 import { logUserAction, USER_ACTIONS } from '@/src/utils/userLogger';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 const updateProfileSchema = z.object({
@@ -23,6 +24,8 @@ const updateProfileSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   // CHECK IS AUTHENTICATED
   const isAuthenticated = await checkIsAuthenticated();
   if (!isAuthenticated) {

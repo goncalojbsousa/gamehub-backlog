@@ -9,9 +9,12 @@ import { openSourceCredit, readDeclaration } from '@/src/lib/studio/declaration'
 import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** PATCH /api/admin/studio/submissions/{id} {action, note} — take into QA, ask for changes, reject or approve. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const { id } = await params;

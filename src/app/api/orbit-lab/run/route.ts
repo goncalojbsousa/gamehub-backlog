@@ -4,6 +4,7 @@ import { PRESET_IDS } from '@/src/lib/astro/orbit-sim';
 import { saveRun } from '@/src/lib/astro/orbit-lab-server';
 import { journeyPlayer } from '../../journey/auth';
 import { invalid, tbRun } from '../http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const vec = z.object({ x: z.number(), y: z.number(), z: z.number() }).strict();
 const body = z
@@ -19,6 +20,8 @@ const body = z
  * id (for the share card) and the outcome; from 03 to 10/01/2027 it also counts the LAB step.
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return invalid();
     const playerId = await journeyPlayer(request);

@@ -9,6 +9,7 @@ import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
 import { targetFrom, targetData } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { recordEvent } from '@/src/lib/gamification/award';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 // Initialize Prisma client for database operations
 
@@ -35,6 +36,8 @@ const createReviewSchema = z
  * @returns JSON response with created review or error message
  */
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     // Verify user authentication and get user ID
     const userId = await getUserId();

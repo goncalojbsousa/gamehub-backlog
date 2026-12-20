@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { joinByCode, previewInvite } from '@/src/lib/friends/server';
 import { INVITE_CODE_RE, normaliseCode } from '@/src/lib/friends/rules';
 import { badRequest, friendsRoute } from '@/src/lib/friends/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * GET /api/friends/join?code= — which group a code opens (name, size).
@@ -20,6 +21,8 @@ export async function GET(request: Request) {
 const joinSchema = z.object({ code: z.string().max(20), nickname: z.string().min(1).max(60) });
 
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = joinSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return badRequest();
     const code = normaliseCode(parsed.data.code);

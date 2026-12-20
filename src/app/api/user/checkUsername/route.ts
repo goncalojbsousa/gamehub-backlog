@@ -7,6 +7,7 @@ import { headers } from 'next/headers';
 import { checkIsAuthenticated } from '@/src/lib/auth/checkIsAuthenticated';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 const checkUsernameSchema = z.object({
@@ -14,6 +15,8 @@ const checkUsernameSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   // CHECK IS AUTHENTICATED
   const isAuthenticated = await checkIsAuthenticated();
   if (!isAuthenticated) {

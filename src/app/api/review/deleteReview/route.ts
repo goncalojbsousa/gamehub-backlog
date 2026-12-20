@@ -10,9 +10,12 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 export async function DELETE(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     // Get session for admin email
     const session = await auth();

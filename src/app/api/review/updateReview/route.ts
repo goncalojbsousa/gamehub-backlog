@@ -8,6 +8,7 @@ import { validateReviewContent } from '@/src/utils/sanitizeReview';
 import { ERROR_KEYS, reviewContentErrorCode } from '@/src/constants/errorCodes';
 import { targetFrom } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 const updateReviewSchema = z
@@ -22,6 +23,8 @@ const updateReviewSchema = z
   });
 
 export async function PUT(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     // Get user ID from session
     const userId = await getUserId();
