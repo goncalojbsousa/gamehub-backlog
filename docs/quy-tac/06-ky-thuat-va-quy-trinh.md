@@ -13,7 +13,8 @@
 2. **Test trên PGlite trước:** `npm run test:db`. Chưa xong tính năng thì chưa đụng Supabase.
 3. **Áp lên Supabase một lần**, ở cuối, bằng `apply_migration`. Sau đó ghi dòng vào `_prisma_migrations` kèm SHA-256 của file.
 4. **Không sửa, gộp hay đổi tên** migration đã áp. Không drop bảng production.
-5. Cần chủ dự án duyệt mà sau khoảng 1 phút chưa có trả lời: xếp SQL vào hàng chờ và làm việc khác. **Không trả lời không phải là đồng ý.** Không áp SQL bằng đường khác để tránh bước xin quyền.
+5. **Không chạy `prisma migrate dev` hay `prisma db push` lên Supabase.** `schema.prisma` phải mô tả đúng database mà các migration tạo ra; `npm run test:schema` (chạy trong CI) báo đỏ khi lệch. Chỉ mục một phần (`WHERE`) Prisma 6 không biểu diễn được: ghi chú trong model, chỉ khai trong migration.
+6. Cần chủ dự án duyệt mà sau khoảng 1 phút chưa có trả lời: xếp SQL vào hàng chờ và làm việc khác. **Không trả lời không phải là đồng ý.** Không áp SQL bằng đường khác để tránh bước xin quyền.
 
 ## Kiểm tra trước khi gộp
 
@@ -25,6 +26,7 @@ rm -rf .next && npx tsc --noEmit
 npm run lint
 npm run test:player
 npm run test:db
+npm run test:schema
 npm run build
 npm run perf:budget
 ```
