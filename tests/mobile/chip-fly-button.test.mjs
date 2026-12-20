@@ -14,6 +14,14 @@ async function newPage(browser, viewport = { width: 390, height: 844 }) {
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
+    // CSP (report-only since #217): the dialog, the canvas and the covers must add no violation.
+    // Zod's eval probe is known and harmless (src/lib/security/csp.ts).
+    await page.addInitScript(() => {
+        window.__csp = [];
+        document.addEventListener('securitypolicyviolation', (e) => {
+            if (e.blockedURI !== 'eval') window.__csp.push(`${e.effectiveDirective} ${e.blockedURI}`);
+        });
+    });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) =>
         r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/svg+xml', body: TILE }) : r.abort(),
     );
@@ -74,6 +82,10 @@ for (const engine of ENGINES) {
                     await dialog.getByRole('button', { name: 'Đóng' }).click();
                     await dialog.waitFor({ state: 'detached', timeout: 5_000 });
                     assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '', 'page scrolls again');
+                    assert.deepEqual(await page.evaluate(() => window.__csp), [], 'no CSP violation');
+                    // Xe ủi tuyết starts from the navbar search field: its selector still finds it.
+                    const plowStart = await page.evaluate(() => document.querySelectorAll('header input[type="text"], [aria-controls="navbar-phone-search"]').length);
+                    assert.ok(plowStart >= 1, 'the snow plow still finds the search field');
                     assert.deepEqual(errors, []);
                 } catch (e) {
                     await shotOnFailure(page, `chip-fly-home-${vp.width}-${engine}`);
