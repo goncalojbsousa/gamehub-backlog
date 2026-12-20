@@ -12,8 +12,10 @@ import { minAge, PROMOTED_AGE } from '@/src/data/age-ratings';
  *  - one category when asked.
  *
  * Pure (no database): the loader in random-source.ts feeds it, tests call it
- * with fixtures. More rules (for example an age filter on one game source for
- * players under 18) go in `keep`, so both callers get them at once.
+ * with fixtures. More server-side rules go in `keep`, so both callers get them
+ * at once. The under-18 rule for GamePix (EMB-1) is not one: a guest's age
+ * band never leaves their device, so /api/random-picks marks those games (`tp`)
+ * and the card leaves them out in the browser, like every other game card.
  */
 export interface RandomPoolInput {
     games: readonly PlayComboGame[];

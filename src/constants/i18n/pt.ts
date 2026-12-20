@@ -6062,6 +6062,12 @@ const pt: Catalogue = {
         "Fechar",
     "nav.chipFly":
         "Chip voa para achar Game9K",
+    "play.kidBlocked.title":
+        "Este jogo ainda não é para você",
+    "play.kidBlocked.text":
+        "Este jogo roda no site de outra editora, com as ferramentas de rastreamento dela. Experimente um jogo da Game9K:",
+    "play.kidBlocked.more":
+        "Mais jogos da Game9K",
 };
 
 export default pt;

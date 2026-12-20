@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { familyView, updateFamily, type FamilyPatch } from '@/src/lib/friends/family';
 import { DAILY_MINUTES } from '@/src/lib/friends/rules';
 import { badRequest, friendsRoute, isUuid } from '@/src/lib/friends/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -23,6 +24,8 @@ const patchSchema = z.union([
 ]);
 
 export async function PATCH(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const { id } = await params;
     const parsed = patchSchema.safeParse(await request.json().catch(() => null));
     if (!isUuid(id) || !parsed.success) return badRequest();

@@ -8,7 +8,7 @@ Bổ sung cùng ngày: tên chính thức là **"Chip bay tìm Game9K"** (tiêu 
 
 - Trang `/play`: thẻ "Phóng Chip chọn game" nằm ngay trên hàng danh mục, tức ngay trước nút "🎲 Chơi ngẫu nhiên". Hàng danh mục vẫn cuộn ngang như cũ.
 - Trang `/chip/home`: cùng component, nằm trong thẻ "Chăm Chip", ngay trên nút "▶ Chơi game cùng Chip".
-- Nút 🚀 "Chip bay tìm Game9K" ngay sau ô tìm kiếm: thanh điều hướng (mọi trang, kể cả trang chủ), ô hỏi ở `/search`, ô tìm ở `/play`, trang 404. Bấm thì mở trò trong hộp thoại (tấm trượt từ dưới trên điện thoại), lấy game từ toàn kho được phép, không lọc danh mục. Esc hoặc ✕ để đóng, Tab không ra khỏi hộp thoại, trang sau không cuộn, focus quay về nút. Thanh điều hướng chỉ hiện biểu tượng khi hẹp (vẫn có `aria-label`, `title`, vùng chạm 44px), hiện chữ khi ô đủ rộng.
+- Nút 🚀 "Chip bay tìm Game9K" ngay sau ô tìm kiếm: thanh điều hướng (mọi trang, kể cả trang chủ), ô hỏi ở `/search`, ô tìm ở `/play`, trang 404. Bấm thì mở trò trong hộp thoại (tấm trượt từ dưới trên điện thoại), lấy game từ toàn kho được phép, không lọc danh mục. Esc hoặc ✕ để đóng, Tab không ra khỏi hộp thoại, trang sau không cuộn, focus quay về nút. Trên thanh điều hướng nút chỉ có biểu tượng ở mọi cỡ (có `aria-label`, `title`, vùng chạm 44px) và đến ngay sau khi trang chạy (một ô 44px giữ chỗ, không nhảy bố cục), để trang chơi game không phải mang thêm mã. /search và 404 hiện cả chữ, /play hiện chữ từ cỡ `xl`.
 - **Không** có nút 🚀 ở trang đang chơi game (`/play/<id>`): khi đang chơi, chỉ game được hiện.
 - **Không** đặt ở nút ngẫu nhiên dưới chân trang hay trong trang chơi: ở hai chỗ đó người chơi cần đi ngay.
 
@@ -36,7 +36,8 @@ Bổ sung cùng ngày: tên chính thức là **"Chip bay tìm Game9K"** (tiêu 
 
 ## Hiệu năng
 
-- Nút 🚀 là thứ duy nhất trong lần tải đầu của mọi trang (chữ của nút ở nhóm `nav`). Hộp thoại, thẻ và canvas tải bằng `import()` khi bấm lần đầu, không dùng `next/dynamic` để bộ nạp không vào trang chơi game.
+- Thanh điều hướng tải nút 🚀 bằng `import()` ngay sau khi trang chạy, trừ ở trang chơi game (`nav-chip-fly.tsx`). Chữ của nút ở nhóm `nav`. Hộp thoại, thẻ và canvas tải bằng `import()` khi bấm lần đầu.
+- Người chơi dưới 18 trên máy này (`html[data-kid]`, EMB-1): API đánh dấu game GamePix (`tp`), thẻ bỏ chúng ở trình duyệt. Khoảng tuổi không bao giờ gửi lên máy chủ; thẻ xin 12 game để vẫn còn 6.
 
 - Vỏ thẻ nằm trong lần tải đầu của `/play` (ngân sách mới 180 kB). Trò canvas (~4,5 kB gzip) chỉ tải khi thẻ sắp vào màn hình hoặc khi chạm. Số trước/sau của mọi trang ghi trong PR #216.
 - Canvas 2D tự viết, vẽ theo `devicePixelRatio`; vòng lặp khung hình chỉ chạy khi có chuyển động và dừng khi thẻ ra khỏi màn hình hoặc chuyển tab.

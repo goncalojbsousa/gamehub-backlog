@@ -120,11 +120,15 @@ for (const engine of ENGINES) {
                     // Start the pull in the lower half of the stage, away from the covers.
                     await pull(page, pad.x, pad.y - 10, dx, Math.max(dy, 5));
                     assert.equal(await page.evaluate(() => window.scrollY), scrollBefore, 'the page did not move while pulling');
+                    // A flight lasts at most 3 s; the status line says how it ended.
                     const result = await Promise.race([
-                        page.waitForURL(/\/play\/(?!random)[a-z0-9-]+$/, { timeout: 4_000 }).then(() => 'landed'),
-                        page.getByText('Chip bay vòng về bệ. Ngắm lại nhé!').waitFor({ timeout: 4_000 }).then(() => 'miss'),
+                        page.getByText(/^Chip đáp xuống /).waitFor({ timeout: 6_000 }).then(() => 'landed'),
+                        page.waitForURL(/\/play\/(?!random)[a-z0-9-]+$/, { timeout: 6_000 }).then(() => 'landed'),
+                        page.getByText('Chip bay vòng về bệ. Ngắm lại nhé!').waitFor({ timeout: 6_000 }).then(() => 'miss'),
                     ]).catch(() => 'none');
                     if (result === 'landed') {
+                        // The game page may be rendered for the first time on this server: give it time.
+                        await page.waitForURL(/\/play\/(?!random)[a-z0-9-]+$/, { timeout: 30_000 });
                         landedOn = new URL(page.url()).pathname;
                         break;
                     }
@@ -180,6 +184,28 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('under 18 on this device: no GamePix cover, and the age stays on the device', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                await page.addInitScript(() => localStorage.setItem('game9k.guestAge.v1', JSON.stringify({ band: '13-15', asks: 1, lastAskedAt: Date.now() })));
+                const asked = [];
+                page.on('request', (r) => r.url().includes('/api/random-picks') && asked.push(r.url()));
+                await openPlay(page);
+                await page.getByTestId('chip-launch-cover').first().waitFor({ timeout: 20_000 });
+                assert.ok(await page.evaluate(() => document.documentElement.hasAttribute('data-kid')), 'kid mode on');
+                const images = await page.getByTestId('chip-launch-cover').evaluateAll((els) => els.map((e) => e.querySelector('img').getAttribute('src')));
+                assert.ok(images.length >= 1);
+                assert.deepEqual(images.filter((src) => /gamepix\.com/.test(src)), []);
+                assert.ok(asked.every((u) => !/kid|age|band|minor/.test(new URL(u).search)), asked.join(' '));
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-launch-kid-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
         test('reduced motion: no flight, covers to tap', async () => {
             const { context, page, errors } = await newPage(browser, { reducedMotion: 'reduce' });
             try {
@@ -211,8 +237,9 @@ for (const engine of ENGINES) {
                 await page.keyboard.press('ArrowLeft');
                 await page.keyboard.press('Enter');
                 const result = await Promise.race([
-                    page.waitForURL(/\/play\/(?!random)[a-z0-9-]+$/, { timeout: 5_000 }).then(() => 'landed'),
-                    page.getByText('Chip bay vòng về bệ. Ngắm lại nhé!').waitFor({ timeout: 5_000 }).then(() => 'miss'),
+                    page.getByText(/^Chip đáp xuống /).waitFor({ timeout: 6_000 }).then(() => 'landed'),
+                    page.waitForURL(/\/play\/(?!random)[a-z0-9-]+$/, { timeout: 6_000 }).then(() => 'landed'),
+                    page.getByText('Chip bay vòng về bệ. Ngắm lại nhé!').waitFor({ timeout: 6_000 }).then(() => 'miss'),
                 ]).catch(() => 'none');
                 assert.notEqual(result, 'none', 'Enter launched Chip');
                 assert.deepEqual(errors, []);

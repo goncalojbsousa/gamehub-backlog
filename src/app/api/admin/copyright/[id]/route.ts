@@ -6,11 +6,14 @@ import { logAdminAction } from '@/src/utils/adminLogger';
 import { clientIp } from '@/src/lib/studio/server';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 import { claimReviewSchema, claimTransition, type ClaimStatus } from '@/src/lib/copyright/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const OFF_SHELF = ['HIDDEN', 'REMOVED'];
 
 /** PATCH /api/admin/copyright/{id} {action, note} — hide, reject, restore, remove, or carry out an official order. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const { id } = await params;

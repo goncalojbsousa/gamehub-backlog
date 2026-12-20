@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { createSponsor, listSponsors } from '@/src/lib/sponsors/admin';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,8 @@ export async function GET() {
 
 /** POST /api/admin/sponsors (multipart) — a new sponsor, waiting for review (ADMIN only). */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const form = await request.formData().catch(() => null);

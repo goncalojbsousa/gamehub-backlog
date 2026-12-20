@@ -20,6 +20,7 @@ import { isNewGame } from '@/src/lib/shelves/shared';
 import { useVerified, VerifiedMark } from './verified';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
 import { SeasonFeatureTile } from '@/src/components/season/season-feature';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 
 /** S11 · The season's headline game, which takes the big tile while its event is on. */
 export interface MosaicSeasonFeature {
@@ -87,6 +88,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                     // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.
                     <li key={g.id} className={i >= 4 ? 'hidden lg:block' : undefined}>
                         <Link
+                            {...minorCardAttr(g.url)}
                             href={playHref(g.id, g.title)}
                             onClick={() => track(g.id, i + 1)}
                             data-snow-tile=""

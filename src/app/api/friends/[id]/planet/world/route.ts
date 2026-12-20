@@ -5,6 +5,7 @@ import { FriendsError } from '@/src/lib/friends/server';
 import { badRequest, friendsRoute, isUuid } from '@/src/lib/friends/http';
 import { MAX_WORLD_BYTES } from '@/src/lib/planet/workshop';
 import { loadWorkshop, saveWorkshop } from '@/src/lib/planet/workshop-server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 type Ctx = { params: Promise<{ id: string }> };
 const noStore = { 'Cache-Control': 'private, no-store' };
@@ -35,6 +36,8 @@ export async function GET(_request: Request, { params }: Ctx) {
  * another member saved since `rev`.
  */
 export async function PUT(request: Request, { params }: Ctx) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const { id } = await params;
     if (!isUuid(id)) return badRequest();
     const declared = Number(request.headers.get('content-length') ?? 0);

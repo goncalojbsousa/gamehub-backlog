@@ -4,6 +4,7 @@ import { decisionSchema, defaultsSchema } from '@/src/lib/expert/rules';
 import { board, decide, setDefaults } from '@/src/lib/expert/server';
 import { softLaunchGames } from '@/src/lib/expert/soft-launch';
 import { body, respond } from '@/src/lib/expert/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,8 @@ export async function GET(request: Request) {
 
 /** POST — admin decides: expand, fix and retry, or stop, with a reason. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const input = await body(request, decisionSchema);
@@ -28,6 +31,8 @@ export async function POST(request: Request) {
 
 /** PATCH {d1Pct, d7Pct} — admin adjusts the two return thresholds used by new briefs and self-sent games. */
 export async function PATCH(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const v = await requireExpertOrAdmin();
     if (v instanceof NextResponse) return v;
     const input = await body(request, defaultsSchema);

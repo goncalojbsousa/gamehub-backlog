@@ -4,9 +4,12 @@ import { prisma } from '@/src/lib/prisma';
 import { CATALOG_TAG } from '@/src/lib/catalog/shared';
 import { canWithdraw, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** POST /api/studio/submissions/{id}/withdraw — the studio's owner takes a game back; a live one leaves the arcade at once. */
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id } = await params;

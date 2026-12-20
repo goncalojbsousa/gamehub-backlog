@@ -11,6 +11,7 @@ import { canTypeFor, talkMode, TALK_MAX_CHARS, type TalkFacts, type TalkGame } f
 import { talkFacts } from '@/src/lib/chip/talk-facts';
 import { answerTyped, type TypedResult } from '@/src/lib/chip/talk-core';
 import { talkWithModel } from '@/src/lib/chip/talk-ai';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * "Hỏi Chip về game" (docs/nghiep-vu/39-hoi-chip-ve-game.md).
@@ -69,6 +70,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const mode = talkMode(process.env.CHIP_TALK);
     let input: Record<string, unknown> = {};
     try {

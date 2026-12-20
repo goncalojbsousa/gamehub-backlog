@@ -4,6 +4,7 @@ import { readJson } from '@/src/lib/gamification/http';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { guestProofSchema } from '@/src/lib/player/schema';
 import { dbErrorCode, hashSecret, playerError, primaryPlayerOf, progressSnapshot, secretMatches } from '@/src/lib/player/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/player/link { playerId, secret }  — called right after sign-in (D1).
@@ -17,6 +18,8 @@ import { dbErrorCode, hashSecret, playerError, primaryPlayerOf, progressSnapshot
  * consumed by another tab) the device simply adopts the account's player.
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const userId = await getUserId();
     if (!userId) return playerError(401, 'player.unauthorized', 'Sign in first');
 

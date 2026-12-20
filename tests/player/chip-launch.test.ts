@@ -52,7 +52,8 @@ test('/play/random and /api/random-picks read the same pool', () => {
 test('/api/random-picks: English lower-case path, at most 6 games, the fields the card needs, never cached', () => {
     const src = read('src/app/api/random-picks/route.ts');
     assert.match(src, /'Cache-Control': 'no-store'/);
-    assert.match(src, /const MAX = 6;/);
+    assert.match(src, /const MAX = 12;/);
+    assert.match(src, /const DEFAULT = 6;/);
     assert.match(src, /id: g\.id,\s*title: g\.title,\s*image: cardImageUrl\(g\.image, 260\),\s*href: playPath\(g\.id\)/);
     assert.match(src, /export const dynamic = 'force-dynamic'/);
 });
@@ -200,7 +201,13 @@ test('no flying saucer: Chip rides the 9KShip rocket', () => {
 
 test('the 🚀 button sits right after each search box, hidden while playing', () => {
     const nav = read('src/components/navbar/search/navbar-search.tsx');
-    assert.match(nav, /<\/form>\s*<ChipFlyButton hideWhilePlaying/);
+    assert.match(nav, /<\/form>\s*<NavChipFly \/>/);
+    const navFly = read('src/components/navbar/search/nav-chip-fly.tsx');
+    // Not in the first load of any page through the navbar, never on a game page, no layout shift.
+    assert.match(navFly, /import\('@\/src\/components\/play\/chip-launch\/fly-button'\)/);
+    assert.doesNotMatch(navFly, /^import .*fly-button/m);
+    assert.match(navFly, /if \(playing\) return null;/);
+    assert.match(navFly, /h-11 w-11 shrink-0/);
     assert.match(read('src/components/search/finder-box.tsx'), /\{t\('search\.button'\)\}\s*<\/button>\s*<ChipFlyButton/);
     assert.match(read('src/app/play/play-arcade.tsx'), /fill-color_icons" \/>\s*<\/div>\s*<ChipFlyButton/);
     assert.match(read('src/components/not-found-view.tsx'), /<\/form>\s*<ChipFlyButton/);
@@ -240,4 +247,21 @@ test('covers never overlap, titles included, at any stage size the card uses', (
                 assert.ok(apart, `${w}×${h}: covers ${i} and ${j} overlap`);
             }
     }
+});
+
+test('EMB-1: GamePix covers are marked by the server and left out in the browser for an under-18', () => {
+    const api = read('src/app/api/random-picks/route.ts');
+    assert.match(api, /blockedForMinors\(g\.url\) \? \{ tp: true as const \}/);
+    // The age band never reaches the server: no age or kid parameter.
+    assert.doesNotMatch(api, /searchParams\.get\('(kid|age|band|minor)'\)|params\.get\('(kid|age|band|minor)'\)/);
+    const shell = read(`${LAUNCH_DIR}/chip-launch.tsx`);
+    assert.match(shell, /KID_ATTR/);
+    assert.match(shell, /filter\(\(g\) => !\(kid && g\.tp\)\)/);
+    assert.doesNotMatch(shell, /params\.set\('(kid|age|band)'/);
+});
+
+test('the list handed to the stage is stable between renders (a landing must not be cut short)', () => {
+    const shell = read(`${LAUNCH_DIR}/chip-launch.tsx`);
+    assert.match(shell, /const games = useMemo\(/);
+    assert.match(read(`${LAUNCH_DIR}/stage.tsx`), /\}, \[layout, games\]\);/);
 });

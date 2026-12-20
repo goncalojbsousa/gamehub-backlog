@@ -2523,6 +2523,8 @@ button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
   box-shadow: var(--glass-shadow);
 }
 .coop-open-btn:hover { background: rgba(180, 34, 54, 0.85); }
+/* Ẩn khi chưa được chơi qua mạng (người lớn đã đăng nhập, có năm sinh) hay khi tắt chơi chung. */
+.coop-open-btn[hidden], .summary-action-btn[hidden] { display: none !important; }
 @media (max-width: 380px) { .coop-open-label { display: none; } .coop-open-btn { width: 46px; padding: 0; justify-content: center; } }
 
 .btn-coop { border-color: rgba(255, 154, 162, 0.6) !important; }

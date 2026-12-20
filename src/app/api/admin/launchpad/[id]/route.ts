@@ -6,9 +6,12 @@ import { adminActionSchema, adminActions, currentMilestone, needsNote, type Roun
 import { LAUNCHPAD_TAG, isRoundId } from '@/src/lib/launchpad/server';
 import { clientIp } from '@/src/lib/studio/server';
 import { logAdminAction } from '@/src/utils/adminLogger';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** PATCH /api/admin/launchpad/{id} {action, note, funding} — review a plan, start the work, accept a milestone on its proof. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const { id } = await params;

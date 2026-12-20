@@ -10,7 +10,8 @@ import { useLanguage } from '@/src/context/languageContext';
  * launch game in a dialog over the page, with games from the whole allowed
  * catalogue (no category).
  *
- * This file is in every page's first load, so it is only the button: the
+ * This file is only the button (the navbar loads it just after the page
+ * starts, nav-chip-fly.tsx; elsewhere it is in the page): the
  * dialog, the card and the canvas game load on the first press (a plain
  * import(), not next/dynamic, so the loader stays out of the game page too).
  *

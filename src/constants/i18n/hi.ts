@@ -6062,6 +6062,12 @@ const hi: Catalogue = {
         "बंद करें",
     "nav.chipFly":
         "Chip उड़कर Game9K खोजे",
+    "play.kidBlocked.title":
+        "यह गेम अभी आपके लिए नहीं है",
+    "play.kidBlocked.text":
+        "यह गेम किसी दूसरे प्रकाशक की साइट पर चलता है, जिसमें उनके अपने ट्रैकिंग टूल हैं। इसके बजाय Game9K का कोई गेम आज़माएँ:",
+    "play.kidBlocked.more":
+        "Game9K के और गेम",
 };
 
 export default hi;

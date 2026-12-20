@@ -4,6 +4,7 @@ import { readJson } from '@/src/lib/gamification/http';
 import { findGame } from '@/src/lib/catalog/studio';
 import { syncBodySchema, syncEventSchema, type SyncEvent } from '@/src/lib/player/schema';
 import { dbErrorCode, playerError, progressSnapshot, resolveWriter, throttlePlayer } from '@/src/lib/player/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/player/sync { playerId, events: [...] }  (≤ 100 events)
@@ -16,6 +17,8 @@ import { dbErrorCode, playerError, progressSnapshot, resolveWriter, throttlePlay
  * drops them instead of retrying forever.
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = syncBodySchema.safeParse(await readJson(request));
     if (!parsed.success) return playerError(400, 'player.invalid', 'Invalid sync body');
 

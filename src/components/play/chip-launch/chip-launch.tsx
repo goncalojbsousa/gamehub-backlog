@@ -1,12 +1,13 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { CHIP_LAUNCH_KEY, type LaunchPick } from './shared';
+import { CHIP_LAUNCH_KEY, PICKS_ASKED, PICKS_SHOWN, type LaunchPick } from './shared';
+import { KID_ATTR } from '@/src/lib/catalog/minor-blocked';
 
 /**
  * "Phóng Chip chọn game" (chủ dự án 20/12/2026): a small card just before the
@@ -63,6 +64,16 @@ export function ChipLaunch({
     const [round, setRound] = useState(0);
     const [picks, setPicks] = useState<Picks>({ key: '', games: null, failed: false });
     const [status, setStatus] = useState('');
+    // EMB-1: a player known to be under 18 on this device (KidMode sets the attribute).
+    const [kid, setKid] = useState(false);
+    useEffect(() => {
+        const html = document.documentElement;
+        const sync = () => setKid(html.hasAttribute(KID_ATTR));
+        sync();
+        const mo = new MutationObserver(sync);
+        mo.observe(html, { attributes: true, attributeFilter: [KID_ATTR] });
+        return () => mo.disconnect();
+    }, []);
 
     // The fold, as the boot script already applied it.
     useEffect(() => {
@@ -90,7 +101,7 @@ export function ChipLaunch({
     useEffect(() => {
         if (!want || picks.key === key) return;
         const controller = new AbortController();
-        const params = new URLSearchParams({ count: '6' });
+        const params = new URLSearchParams({ count: String(PICKS_ASKED) });
         if (category) params.set('category', category);
         fetch(`/api/random-picks?${params}`, { signal: controller.signal, cache: 'no-store' })
             .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -123,7 +134,9 @@ export function ChipLaunch({
         [player, router, variant, onClose]
     );
 
-    const games = picks.key === key ? picks.games : null;
+    const drawn = picks.key === key ? picks.games : null;
+    // Memoised: the stage starts over whenever its list changes, so a new array on every render would cut a landing short.
+    const games = useMemo(() => (drawn ? drawn.filter((g) => !(kid && g.tp)).slice(0, PICKS_SHOWN) : null), [drawn, kid]);
     const skipHref = category ? `/play/random?category=${encodeURIComponent(category)}` : '/play/random';
 
     return (

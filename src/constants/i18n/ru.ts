@@ -6062,6 +6062,12 @@ const ru: Catalogue = {
         "Закрыть",
     "nav.chipFly":
         "Chip летит искать Game9K",
+    "play.kidBlocked.title":
+        "Эта игра пока не для тебя",
+    "play.kidBlocked.text":
+        "Эта игра работает на сайте другого издателя, с его собственными средствами отслеживания. Попробуй игру Game9K:",
+    "play.kidBlocked.more":
+        "Ещё игры Game9K",
 };
 
 export default ru;

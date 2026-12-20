@@ -16,6 +16,7 @@ import { ErrorIcon } from '@/src/components/svg/alert/error-icon';
 import { playHref } from '@/src/components/play/play-extras';
 import type { FinderAnswer as FinderAnswerData } from '@/src/lib/search/finder';
 import type { ClarifyPlan } from '@/src/lib/search/clarify';
+import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 
 interface SearchPageProps {
     term?: string;
@@ -136,6 +137,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                                             {group.games.map((game) => (
                                                 <li key={game.id}>
                                                     <Link
+                                                        {...minorCardAttr(game.url)}
                                                         href={playHref(game.id, game.title)}
                                                         className="group block overflow-hidden rounded-lg border border-border_detail bg-color_main transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                                                     >

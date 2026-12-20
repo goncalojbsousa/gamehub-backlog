@@ -5,9 +5,12 @@ import { prisma } from '@/src/lib/prisma';
 import { cookies } from 'next/headers';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { STEAM_LINK_COOKIE, readSteamLink } from '@/src/lib/auth/steam-link';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 export async function POST() {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   const cookieStore = await cookies();
   // Only a cookie this server signed for a signed-in user, less than 10 minutes ago.
   const targetUserId = readSteamLink(cookieStore.get(STEAM_LINK_COOKIE)?.value);

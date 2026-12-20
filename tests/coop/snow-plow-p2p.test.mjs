@@ -92,6 +92,8 @@ function config({ deadPeer = false } = {}) {
 async function newContext() {
     const context = await browser.newContext();
     await context.route('**/g/realtime-config.js', (route) => route.fulfill({ contentType: 'text/javascript', body: config() }));
+    // Online rooms are for signed-in adults (src/lib/coop/online.ts): these players are.
+    await context.route('**/api/coop/allowed', (route) => route.fulfill({ contentType: 'application/json', body: '{"allowed":true}' }));
     return context;
 }
 

@@ -4,12 +4,15 @@ import { prisma } from '@/src/lib/prisma';
 import { hashMemberCode, newInviteCode } from '@/src/lib/studio/codes';
 import { MAX_MEMBERS, MAX_OPEN_MEMBER_INVITES, MEMBER_INVITE_TTL_MS } from '@/src/lib/studio/members';
 import { isUuid, requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/studio/{id}/invites — the owner makes a single-use code to join
  * the studio as a member. The code is shown once; only its hash is kept.
  */
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id } = await params;
