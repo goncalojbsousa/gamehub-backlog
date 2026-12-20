@@ -2,9 +2,12 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { findAnyGame } from '@/src/lib/catalog/studio';
 import { MAX_CLAIMS_PER_DAY, claimSchema, slugFromInput } from '@/src/lib/copyright/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** POST /api/copyright — a rights holder's claim on a game. No account needed (Decree 17/2023, Art. 111). */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = claimSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'input', fields: parsed.error.issues.map((i) => String(i.path[0])) }, { status: 400 });
     const { game: input, website, truthful: _truthful, claimantId, evidenceUrl, ...claim } = parsed.data;

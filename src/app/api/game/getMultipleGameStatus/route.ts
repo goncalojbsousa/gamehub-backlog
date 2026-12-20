@@ -6,6 +6,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 import { targetKeyOf } from '@/src/lib/gameTarget';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * Input validation schema for multiple game status requests.
@@ -28,6 +29,8 @@ const inputSchema = z.object({
  * @returns JSON response with game statuses or error message
  */
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   // Verify user authentication before processing request
   const isAuthenticated = await checkIsAuthenticated();
   if (!isAuthenticated) {

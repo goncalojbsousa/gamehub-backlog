@@ -3,6 +3,7 @@ import { createGroup, listGroups } from '@/src/lib/friends/server';
 import { logBorn, planetSummaries } from '@/src/lib/friends/planet';
 import { GROUP_KINDS } from '@/src/lib/friends/rules';
 import { badRequest, friendsRoute } from '@/src/lib/friends/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * GET /api/friends — my groups, each with its planet (S1 · N2: level, weekly goal).
@@ -20,6 +21,8 @@ export function GET() {
 const createSchema = z.object({ name: z.string().min(1).max(80), nickname: z.string().min(1).max(60), kind: z.enum(GROUP_KINDS).default('FRIENDS') });
 
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = createSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return badRequest();
     return friendsRoute(async (playerId) => {

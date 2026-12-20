@@ -2,12 +2,15 @@ import { NextResponse } from 'next/server';
 import { openMoment } from '@/src/lib/moments/server';
 import { FriendsError } from '@/src/lib/friends/server';
 import { badRequest, friendsRoute, isUuid } from '@/src/lib/friends/http';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/moments/{id}/open — the moment itself, once for each member (doc 48 §3.3).
  * Again: 410 moment.seen. Past 24 hours or taken back: 410 moment.expired. Not theirs to see: 404.
  */
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const { id } = await params;
     if (!isUuid(id)) return badRequest();
     let seenGame: unknown = null;

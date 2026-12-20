@@ -607,3 +607,14 @@ html[data-season='christmas'][data-theme='dark'] .frost-chat :is(input:not([type
 @media (prefers-reduced-motion: reduce) {
   .g9k-wiggle { animation: none; }
 }
+
+/*
+ * EMB-1 (src/lib/catalog/minor-blocked.ts): for a player known to be under 18,
+ * cards of games whose player tracks before consent (data-tp) disappear from
+ * shelves, grids and search, with the list item that holds them.
+ */
+html[data-kid] [data-tp],
+html[data-kid] li:has(> [data-tp]),
+html[data-kid] li:has(> * > [data-tp]) {
+  display: none !important;
+}

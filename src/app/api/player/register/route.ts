@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { enforceRateLimit, readJson } from '@/src/lib/gamification/http';
 import { guestProofSchema } from '@/src/lib/player/schema';
 import { hashSecret, playerError, secretMatches } from '@/src/lib/player/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * POST /api/player/register { playerId, secret }
@@ -13,6 +14,8 @@ import { hashSecret, playerError, secretMatches } from '@/src/lib/player/server'
  * Rate-limited per IP: creating players is the one write a stranger can repeat.
  */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const limited = await enforceRateLimit();
     if (limited) return limited;
 

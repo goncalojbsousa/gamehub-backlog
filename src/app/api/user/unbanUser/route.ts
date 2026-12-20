@@ -4,6 +4,7 @@ import { auth } from '@/src/lib/auth/authConfig';
 import { z } from 'zod';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
 const unbanUserSchema = z.object({
@@ -11,6 +12,8 @@ const unbanUserSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     const session = await auth();
     

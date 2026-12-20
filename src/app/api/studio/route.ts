@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { MAX_STUDIOS_PER_USER, studioOpenSchema } from '@/src/lib/studio/rules';
 import { hashStudioCode } from '@/src/lib/studio/codes';
 import { requireStudioUser, studiosOf } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/studio — E1: the signed-in adult's studios and their submissions. */
 export async function GET() {
@@ -13,6 +14,8 @@ export async function GET() {
 
 /** POST /api/studio {code, name, contactEmail} — E1: open a studio. The invite code is optional: every game is reviewed before players see it. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
 

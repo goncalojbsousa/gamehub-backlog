@@ -11,6 +11,7 @@ import { prisma } from '@/src/lib/prisma';
 import { targetFrom, targetData } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { recordEvent } from '@/src/lib/gamification/award';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * Input validation schema for game status updates.
@@ -38,6 +39,8 @@ const inputSchema = z
  * @returns JSON response with updated game status or error message
  */
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   // Verify user authentication before processing request
   const isAuthenticated = await checkIsAuthenticated();
   if (!isAuthenticated) {

@@ -5,6 +5,7 @@ import { blockers } from '@/src/lib/studio/scan';
 import { RESUBMIT_NO_NOTE, canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
 import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/studio/submissions/{id} — the fields of one submission, to fill the resubmit form. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -37,6 +38,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 
 /** PUT /api/studio/submissions/{id} — send again after CHANGES (any time) or REJECTED (once). */
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
     const { id } = await params;

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { playerError, resolveWriter } from '@/src/lib/player/server';
 import { createShareLink, SHARE_CHANNELS, SHARE_KINDS } from '@/src/lib/share/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const body = z.object({
     code: z.string().regex(SHARE_CODE_RE),
@@ -14,6 +15,8 @@ const body = z.object({
 
 /** POST /api/share — store a share link made on the device (C1). Idempotent by code. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const parsed = body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return playerError(400, 'share.invalid', 'Invalid share link');
     const writer = await resolveWriter(request, null);

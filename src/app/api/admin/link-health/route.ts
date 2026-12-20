@@ -5,6 +5,7 @@ import { logAdminAction } from '@/src/utils/adminLogger';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { linkHealthReport, restoreLink } from '@/src/lib/link-health/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 const NO_STORE = { 'Cache-Control': 'private, no-store' };
 
@@ -27,6 +28,8 @@ export async function GET() {
 
 /** POST /api/admin/link-health { slug } — put a game back on its shelves by hand; it needs two more dead checks to go again. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
     const body = (await request.json().catch(() => null)) as { slug?: unknown } | null;

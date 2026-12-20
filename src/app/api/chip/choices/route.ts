@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { resolveWriter } from '@/src/lib/player/server';
 import { CHIP_CHOICES, isChipChoice, isChipDay, type ChipChoice } from '@/src/lib/chip/days';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * Điện thoại của Chip (docs/nghiep-vu/31-dien-thoai-cua-chip.md).
@@ -31,6 +32,8 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     let body: { day?: unknown; choice?: unknown };
     try {
         body = await request.json();

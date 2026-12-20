@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { FEEDBACK_STATUSES, type FeedbackStatus } from '@/src/lib/feedback/rules';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** Admins only; the reason is answered as a status, never a redirect. */
 async function requireAdmin(): Promise<NextResponse | null> {
@@ -43,6 +44,8 @@ export async function GET(request: Request) {
 
 /** PATCH /api/admin/feedback { id, status } — mark a Góp ý read or done. Its text never changes. */
 export async function PATCH(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const denied = await requireAdmin();
     if (denied) return denied;
     const body = (await request.json().catch(() => null)) as { id?: unknown; status?: unknown } | null;

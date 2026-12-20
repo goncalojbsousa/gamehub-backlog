@@ -8987,6 +8987,22 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       return { room: params.get('room') || '', net, fallback: own.get('fallback') === 'local' ? 'local' : 'supabase', name: params.get('name') || '' };
     })();
     const COOP_TEST_NET = coopNet.net === 'local' || coopNet.fallback === 'local';
+    // Chơi cùng qua mạng (chủ dự án 20/12/2026, src/lib/coop/online.ts): PeerJS, STUN và Supabase
+    // thấy địa chỉ IP người chơi, nên chỉ người lớn đã đăng nhập và khai năm sinh mới dùng được.
+    // Trẻ em, khách, người chưa khai năm sinh chơi trên một máy. Máy chủ trả lời ở /api/coop/allowed.
+    const COOP_ADULT_TEXT = 'Chơi cùng bạn qua mạng chỉ dành cho người lớn đã đăng nhập và khai năm sinh. Bạn chơi trên máy này nhé';
+    let coopAllowedAsk = null;
+    function coopAllowed() {
+      // ?net=local (chỉ test): mọi thứ ở trong máy, không có kết nối ra ngoài.
+      if (coopNet.net === 'local') return Promise.resolve(true);
+      if (!coopAllowedAsk) {
+        coopAllowedAsk = fetch('/api/coop/allowed', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => !!data && data.allowed === true)
+          .catch(() => false);
+      }
+      return coopAllowedAsk;
+    }
     const COOP_NO_DRAW = COOP_TEST_NET && /[?&]draw=0\b/.test(location.search);
     let coopScripts = null;
     let coopToastTimer = 0;
@@ -9571,6 +9587,14 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
         coopToast('Chơi chung đang tạm nghỉ, bạn chơi một mình nhé');
         return;
       }
+      // Hỏi máy chủ trước khi tải bất kỳ mã mạng nào.
+      coopAllowed().then((ok) => {
+        if (ok) coopOpenAllowed(code);
+        else coopToast(COOP_ADULT_TEXT);
+      });
+    }
+
+    function coopOpenAllowed(code) {
       if (!mpState.room && Date.now() < mpState.busyUntil) {
         coopToast(COOP_BUSY_TEXT);
         return;
@@ -9648,9 +9672,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     // Nút và ô nhập của bảng phòng
     (() => {
       const open = () => coopOpen(mpState.roomCode || '');
-      if (!COOP_ENABLED) {
-        ['coop-open-btn', 'summary-coop-btn'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = true; });
-      }
+      const coopButtons = (show) => ['coop-open-btn', 'summary-coop-btn'].forEach((id) => { const el = document.getElementById(id); if (el) el.hidden = !show; });
+      // Ẩn sẵn; chỉ hiện khi máy chủ cho phép chơi qua mạng (người lớn đã đăng nhập, có năm sinh).
+      coopButtons(false);
+      if (COOP_ENABLED) coopAllowed().then((ok) => { if (ok) coopButtons(true); });
       const btn = document.getElementById('coop-open-btn');
       if (btn) btn.addEventListener('click', open);
       const again = document.getElementById('summary-coop-btn');

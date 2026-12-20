@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { canMessage, messageSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { postMessage, threadOf } from '@/src/lib/studio/messages';
 import { isUuid, requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 
 /** POST {body} — a studio member writes to QA. */
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const { id } = await params;
     const a = await access(id);
     if (a instanceof NextResponse) return a;

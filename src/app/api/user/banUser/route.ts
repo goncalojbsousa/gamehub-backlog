@@ -4,6 +4,7 @@ import { prisma } from '@/src/lib/prisma';
 import { z } from 'zod';
 import { logAdminAction, AdminActions, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 // Initialize Prisma client for database operations
 
@@ -25,6 +26,8 @@ const banUserSchema = z.object({
  * @returns JSON response indicating success or failure
  */
 export async function POST(request: Request) {
+  const banned = await refuseBanned();
+  if (banned) return banned;
   try {
     // Verify user authentication
     const session = await auth();

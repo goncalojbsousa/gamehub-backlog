@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { QuizError, answerQuiz, quizView } from '@/src/lib/love-season/quiz-server';
 import { campaignClock } from '@/src/lib/love-season/test-clock';
 import { NO_STORE, viewer } from '../viewer';
+import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/love-season/quiz — chapter 3 (Theo ngôi sao): the sets opened so far, answers only for days already answered. */
 export async function GET(request: Request) {
@@ -20,6 +21,8 @@ const Body = z.object({ day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), pick: z.nu
 
 /** POST /api/love-season/quiz {day, pick} — one pick per day, then the answer with its source. */
 export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
     const clock = campaignClock(request.url);
     const parsed = Body.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'Invalid request', code: 'love.quiz.invalid' }, { status: 400, headers: NO_STORE });
