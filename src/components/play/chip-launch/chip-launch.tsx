@@ -31,7 +31,8 @@ type Picks = { key: string; games: LaunchPicks | null; failed: boolean };
 
 /**
  * `variant`:
- *  - `card` (default, /play): its own frame, two columns on a laptop, foldable;
+ *  - `card` (default): its own frame, two columns on a laptop, foldable (it was
+ *    on /play until 20/12/2026, now the 9KShip in the corner: ../chip-ship);
  *  - `inline`: inside another card (Nhà của Chip), no frame, one column, foldable;
  *  - `dialog`: inside the "Chip bay tìm Game9K" dialog (fly-dialog.tsx), one
  *    column, never folded, a close button where the fold button would be.

@@ -78,6 +78,7 @@ export function DailyReminder() {
     return (
         <div
             role="status"
+            data-corner-busy=""
             className="fixed inset-x-0 bottom-0 z-40 border-t border-border_detail bg-color_sec/95 px-4 py-3 shadow-lg backdrop-blur sm:bottom-4 sm:left-1/2 sm:right-auto sm:w-[min(36rem,calc(100%-2rem))] sm:-translate-x-1/2 sm:rounded-xl sm:border"
         >
             <div className="flex flex-wrap items-center gap-3">

@@ -6094,6 +6094,30 @@ const vi = {
         "Đã gửi game. Người kiểm tra sẽ trả lời trong tối đa {max} ngày làm việc; bạn theo dõi trạng thái và mục Phản hồi ngay dưới đây.",
     "studio.err.rights":
         "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
+    "chipShip.label":
+        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
+    "chipShip.fold":
+        "Thu gọn 9KShip",
+    "chipShip.unfold":
+        "Mở 9KShip của Chip",
+    "chipShip.game.hint":
+        "Kéo ngược phi thuyền rồi thả: ngôi sao bay theo đường chấm tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, Enter để phóng sao.",
+    "chipShip.game.empty":
+        "Chưa thấy ô game nào trên màn hình. Cuộn tới các ô game rồi thử lại nhé.",
+    "chipShip.game.aim":
+        "Đang nhắm: {title}",
+    "chipShip.game.hit":
+        "Ngôi sao đã tới {title}!",
+    "chipShip.game.miss":
+        "Ngôi sao rơi nhẹ xuống. Nhắm lại nhé!",
+    "chipShip.game.play":
+        "Chơi game này",
+    "chipShip.game.again":
+        "Phóng lại",
+    "chipShip.game.close":
+        "Đóng",
+    "chipShip.game.list":
+        "Game đang thấy trên màn hình",
 };
 
 export type TranslationKey = keyof typeof vi;

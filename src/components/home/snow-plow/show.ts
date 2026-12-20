@@ -231,7 +231,7 @@ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 7px 10px rgba(255,255,25
 .g9k-snow img{position:absolute;display:block;user-select:none}
 .g9k-snow .bubble{position:absolute;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:min(78vw,260px);padding:8px 14px;border-radius:999px;background:var(--color_accent,#2563eb);color:#fff;font:600 14px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .g9k-snow .bubble:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.g9k-snow .skip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));pointer-events:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#111827;font:600 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:41}
+.g9k-snow .skip{position:fixed;left:calc(max(12px, env(safe-area-inset-left)) + 80px);bottom:calc(max(16px, env(safe-area-inset-bottom)) + 6px);pointer-events:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#111827;font:600 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:41}
 @keyframes g9k-glint{to{transform:translateX(100%)}}
 @keyframes g9k-twinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 `;
@@ -568,6 +568,8 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
     const begin = () => {
         timer = 0;
         if (disposed || round || document.visibilityState !== 'visible' || calm.matches || window.scrollY > 40) return;
+        // 9KShip ở góc is busy (aiming, a star in flight, its result open): never both at once.
+        if (document.documentElement.hasAttribute('data-chip-ship')) return later(REST_MS);
         const r = playRound(text, dispose);
         if (!r) return;
         round = r;
@@ -595,6 +597,11 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
     const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') dispose();
     };
+    // The player touched the 9KShip (src/components/play/chip-ship): this round ends at once.
+    const onShip = () => {
+        abort();
+        later(REST_MS);
+    };
     const onVisibility = () => {
         abort();
         if (document.visibilityState === 'visible') later(REST_MS);
@@ -609,6 +616,7 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
         window.removeEventListener('resize', onResize);
         window.removeEventListener('keydown', onKey);
         window.removeEventListener('pagehide', dispose);
+        window.removeEventListener('g9k:chip-ship', onShip);
         document.removeEventListener('visibilitychange', onVisibility);
         style.remove();
     }
@@ -616,6 +624,7 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
     window.addEventListener('resize', onResize);
     window.addEventListener('keydown', onKey);
     window.addEventListener('pagehide', dispose);
+    window.addEventListener('g9k:chip-ship', onShip);
     document.addEventListener('visibilitychange', onVisibility);
     begin();
     return { dispose };

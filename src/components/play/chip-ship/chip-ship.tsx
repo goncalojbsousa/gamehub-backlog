@@ -1,0 +1,156 @@
+'use client'
+
+import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type PointerEvent } from 'react';
+import { useLanguage } from '@/src/context/languageContext';
+import { CHIP_SHIP_KEY, SHIP_BUSY_ATTR, SHIP_EVENT, SHIP_KEYS, newGesture, type ShipGesture } from './gesture';
+import type { ShipPlayProps } from './ship-play';
+
+/**
+ * 9KShip ở góc (chủ dự án 20/12/2026): Chip ngồi trên 9KShip ở góc dưới bên
+ * trái của trang chủ và /play. Kéo ngược phi thuyền như ná cao su rồi thả: một
+ * ngôi sao bay tới ô game đang thấy trên màn hình mà đường nhắm chỉ vào. Trúng
+ * thì ô sáng lên, Chip vẫy tay, có "Chơi game này" và "Phóng lại"; không tự
+ * chuyển trang. Người chơi thấy mọi ô trước khi nhắm: chọn bằng tay, không có
+ * gì rút thăm hay thưởng.
+ *
+ * This file is all the page carries: one fixed button (no layout shift: it is
+ * fixed and only appears after the page has started) and the tuck button. The
+ * game itself (canvas, aim line, star, result) is `import()`ed on the first
+ * touch, focus or key on the ship. The button records the finger meanwhile
+ * (gesture.ts), so the very first pull already works.
+ *
+ * Never on a game page: it is mounted by the home page and /play only.
+ */
+export function ChipShipCorner() {
+    const { t } = useLanguage();
+    const [shown, setShown] = useState(false);
+    const [open, setOpen] = useState(true);
+    const [Play, setPlay] = useState<ComponentType<ShipPlayProps> | null>(null);
+    const button = useRef<HTMLButtonElement>(null);
+    const gesture = useRef<ShipGesture>(newGesture());
+    const loading = useRef(false);
+
+    useEffect(() => {
+        try {
+            setOpen(localStorage.getItem(CHIP_SHIP_KEY) !== 'closed');
+        } catch {
+            /* private mode: open */
+        }
+        setShown(true);
+    }, []);
+
+    const load = () => {
+        if (loading.current) return;
+        loading.current = true;
+        import('./ship-play')
+            .then((m) => setPlay(() => m.ShipPlay))
+            .catch(() => {
+                loading.current = false;
+                document.documentElement.removeAttribute(SHIP_BUSY_ATTR);
+            });
+    };
+    /** The ship is busy from the first touch: the snow plow stops at once. */
+    const claim = () => {
+        document.documentElement.setAttribute(SHIP_BUSY_ATTR, 'on');
+        window.dispatchEvent(new Event(SHIP_EVENT));
+    };
+    const tell = () => gesture.current.listener?.();
+
+    const onDown = (e: PointerEvent<HTMLButtonElement>) => {
+        if (e.button !== 0) return;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        Object.assign(gesture.current, { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, up: false, cancelled: false });
+        claim();
+        load();
+        tell();
+    };
+    const onMove = (e: PointerEvent<HTMLButtonElement>) => {
+        const g = gesture.current;
+        if (g.id !== e.pointerId || g.up) return;
+        g.x = e.clientX;
+        g.y = e.clientY;
+        tell();
+    };
+    const onUp = (e: PointerEvent<HTMLButtonElement>) => {
+        const g = gesture.current;
+        if (g.id !== e.pointerId || g.up) return;
+        g.x = e.clientX;
+        g.y = e.clientY;
+        g.up = true;
+        g.cancelled = e.type === 'pointercancel';
+        tell();
+    };
+    const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+        if (!SHIP_KEYS.includes(e.key)) return;
+        if (e.key !== 'Escape') {
+            e.preventDefault();
+            claim();
+        }
+        gesture.current.keys.push(e.key);
+        load();
+        tell();
+    };
+
+    const tuck = (next: boolean) => {
+        setOpen(next);
+        try {
+            localStorage.setItem(CHIP_SHIP_KEY, next ? 'open' : 'closed');
+        } catch {
+            /* private mode: for this visit */
+        }
+    };
+
+    if (!shown) return null;
+    return (
+        <div data-chip-ship="" className="chip-ship-dock">
+            {open ? (
+                <>
+                    <button
+                        ref={button}
+                        type="button"
+                        data-testid="chip-ship"
+                        aria-label={t('chipShip.label')}
+                        title={t('chipShip.label')}
+                        onPointerDown={onDown}
+                        onPointerMove={onMove}
+                        onPointerUp={onUp}
+                        onPointerCancel={onUp}
+                        onKeyDown={onKey}
+                        onFocus={load}
+                        onContextMenu={(e) => e.preventDefault()}
+                        className="chip-ship-btn"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG, the approved Chip in the 9KShip */}
+                        <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={42} height={48} draggable={false}  />
+                    </button>
+                    {/* The tuck button sits on the ship's top-right corner: a 44px target around a small round mark. */}
+                    <button
+                        type="button"
+                        data-testid="chip-ship-tuck"
+                        onClick={() => tuck(false)}
+                        aria-label={t('chipShip.fold')}
+                        title={t('chipShip.fold')}
+                        className="chip-ship-tuck"
+                    >
+                        <span aria-hidden>
+                            ✕
+                        </span>
+                    </button>
+                </>
+            ) : (
+                <button
+                    type="button"
+                    data-testid="chip-ship-untuck"
+                    onClick={() => tuck(true)}
+                    aria-label={t('chipShip.unfold')}
+                    title={t('chipShip.unfold')}
+                    className="chip-ship-btn chip-ship-tucked"
+                >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- the same small SVG */}
+                    <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={26} height={30} draggable={false} />
+                </button>
+            )}
+            {Play && open ? <Play gesture={gesture.current} button={button} /> : null}
+        </div>
+    );
+}

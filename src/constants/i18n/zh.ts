@@ -6092,6 +6092,30 @@ const zh: Catalogue = {
         "游戏已提交。审核人员会在 {max} 个工作日内回复；你可以在下方查看状态和“反馈”。",
     "studio.err.rights":
         "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
+    "chipShip.label":
+        "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，或使用方向键和 Enter",
+    "chipShip.fold":
+        "收起 9KShip",
+    "chipShip.unfold":
+        "打开 Chip 的 9KShip",
+    "chipShip.game.hint":
+        "把飞船向后拉再松手：星星会沿着虚线飞向发光的游戏格。键盘：方向键选择游戏格，Enter 送出星星。",
+    "chipShip.game.empty":
+        "屏幕上还没有游戏格。滚动到游戏处再试一次吧。",
+    "chipShip.game.aim":
+        "正在瞄准：{title}",
+    "chipShip.game.hit":
+        "星星到达了 {title}！",
+    "chipShip.game.miss":
+        "星星轻轻落下了。再瞄准一次吧！",
+    "chipShip.game.play":
+        "玩这个游戏",
+    "chipShip.game.again":
+        "再送一次",
+    "chipShip.game.close":
+        "关闭",
+    "chipShip.game.list":
+        "屏幕上的游戏",
 };
 
 export default zh;

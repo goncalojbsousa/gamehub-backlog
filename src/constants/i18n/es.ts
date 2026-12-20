@@ -6092,6 +6092,30 @@ const es: Catalogue = {
         "Juego enviado. Un revisor responderá en un máximo de {max} días hábiles; sigue su estado y el hilo de Comentarios abajo.",
     "studio.err.rights":
         "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
+    "chipShip.label":
+        "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego, o usa las flechas y Enter",
+    "chipShip.fold":
+        "Recoger la 9KShip",
+    "chipShip.unfold":
+        "Mostrar la 9KShip de Chip",
+    "chipShip.game.hint":
+        "Tira de la nave hacia atrás y suelta: la estrella sigue la línea de puntos hasta el juego que brilla. Teclado: flechas para elegir, Enter para lanzar la estrella.",
+    "chipShip.game.empty":
+        "Aún no hay juegos en la pantalla. Desplázate hasta los juegos y vuelve a intentarlo.",
+    "chipShip.game.aim":
+        "Apuntando a: {title}",
+    "chipShip.game.hit":
+        "¡La estrella llegó a {title}!",
+    "chipShip.game.miss":
+        "La estrella cayó suavemente. ¡Apunta otra vez!",
+    "chipShip.game.play":
+        "Jugar a este juego",
+    "chipShip.game.again":
+        "Lanzar otra vez",
+    "chipShip.game.close":
+        "Cerrar",
+    "chipShip.game.list":
+        "Juegos en la pantalla",
 };
 
 export default es;

@@ -6,7 +6,7 @@ Bổ sung cùng ngày: tên chính thức là **"Chip bay tìm Game9K"** (tiêu 
 
 ## Ở đâu
 
-- Trang `/play`: thẻ nằm ngay trên hàng danh mục, tức ngay trước nút "🎲 Chơi ngẫu nhiên". Hàng danh mục vẫn cuộn ngang như cũ. Để dành chỗ cho game: trên điện thoại thẻ thu gọn sẵn thành một hàng (~60px) cho tới khi người chơi mở một lần; trên máy tính là một dải thấp (sân khấu 220px).
+- ~~Trang `/play`~~ (bỏ 20/12/2026, thay bằng 9KShip ở góc trái: `55-9kship-goc-trai.md`). Trước đó: thẻ nằm ngay trên hàng danh mục, tức ngay trước nút "🎲 Chơi ngẫu nhiên". Hàng danh mục vẫn cuộn ngang như cũ. Để dành chỗ cho game: trên điện thoại thẻ thu gọn sẵn thành một hàng (~60px) cho tới khi người chơi mở một lần; trên máy tính là một dải thấp (sân khấu 220px).
 - Trang `/chip/home`: cùng component, nằm trong thẻ "Chăm Chip", ngay trên nút "▶ Chơi game cùng Chip".
 - Nút 🚀 "Chip bay tìm Game9K" ngay sau ô tìm kiếm: thanh điều hướng (mọi trang, kể cả trang chủ và `/play`), ô hỏi ở `/search`, trang 404. Từ #220 `/play` không còn ô tìm kiếm riêng nên dùng nút trên thanh điều hướng. Bấm thì mở trò trong hộp thoại (tấm trượt từ dưới trên điện thoại), lấy game từ toàn kho được phép, không lọc danh mục. Esc hoặc ✕ để đóng, Tab không ra khỏi hộp thoại, trang sau không cuộn, focus quay về nút. Trên thanh điều hướng nút chỉ có biểu tượng ở mọi cỡ (có `aria-label`, `title`, vùng chạm 44px) và đến ngay sau khi trang chạy (một ô 44px giữ chỗ, không nhảy bố cục), để trang chơi game không phải mang thêm mã. /search và 404 hiện cả chữ.
 - **Không** có nút 🚀 ở trang đang chơi game (`/play/<id>`): khi đang chơi, chỉ game được hiện.
