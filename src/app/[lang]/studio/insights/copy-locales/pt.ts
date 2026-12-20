@@ -55,6 +55,28 @@ const pt: InsightsCopy = {
         'Retorno no dia 7: o mesmo, abrindo de novo no dia N+7. Só contam pessoas que jogaram pela primeira vez pelo menos 7 dias antes do último dia, então a amostra é menor.',
         'Percentil: a parcela dos jogos do gênero com um número menor que o seu (empates contam metade).',
     ],
+    via: {
+        title: 'O link do seu estúdio',
+        lead: 'Compartilhe este link para trazer jogadores para o seu jogo. Os jogadores que chegam por ele são contados à parte, como base para a receita dos jogadores que o seu estúdio trouxe por conta própria quando o Game9K começar a dividir receita (veja os termos para estúdios).',
+        studio: 'Studio {name}',
+        copy: 'Copiar link',
+        copied: 'Copiado',
+        window: 'Últimos {days} dias: {from} – {to}, horário do Vietnã.',
+        colGame: 'Jogo',
+        colOpens: 'Aberturas do link',
+        colSessions: 'Sessões',
+        colMinutes: 'Minutos jogados',
+        colPerSession: 'Minutos / sessão',
+        privacy: 'Só são contados totais diários: sem cookie, e não se guarda quem clicou. Navegadores com Global Privacy Control ou Do Not Track ativado não são contados. Qualquer célula abaixo de {k} aparece como "dados insuficientes".',
+        rules: 'Nada de cliques pagos, nem presentes, pontos ou itens para jogadores por clicarem no link. Prévias geradas por robôs e apps de chat não são contadas.',
+        how: [
+            'Aberturas do link: vezes em que a página de jogo foi aberta com ?via=<código>, no máximo 5 por aparelho, jogo e dia.',
+            'Sessões: uma pessoa jogando o jogo em um dia, quando a primeira abertura do jogo naquele dia veio do link.',
+            'Minutos jogados: tempo de jogo enviado por uma página aberta pelo link, em até 6 horas depois de jogar.',
+        ],
+        none: 'Seu estúdio ainda não tem jogo no ar no Game9K. Assim que um jogo for aprovado, o link dele aparece aqui.',
+        notAvailable: 'Ainda não há números do link do estúdio. Volte mais tarde.',
+    },
 };
 
 export default pt;

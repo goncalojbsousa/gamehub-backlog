@@ -14,6 +14,7 @@ import { TESTED_KEY, gameUrl, inspect, readFrameEvent, type CheckId, type CheckS
 import { put, usePlaygroundCopy } from '../copy';
 import { PlaygroundShell, card, input, primary } from '../shared';
 import { EXAMPLE_PATH } from './example';
+import { previewFrame } from '@/src/lib/studio/preview';
 import { SdkExample } from './sdk-example';
 import { SdkKit } from './sdk-kit';
 
@@ -23,7 +24,7 @@ import { SdkKit } from './sdk-kit';
  * Tablet: iPad Air / 10th gen, 820x1180. The game always gets this exact viewport; on a smaller
  * screen the whole frame is scaled down, never squeezed, so what the studio sees keeps its shape.
  */
-const FRAMES = { phone: [390, 844], wide: [844, 390], tablet: [820, 1180], full: [0, 640] } as const;
+const FRAMES = { phone: [390, 844], wide: [844, 390], tablet: [820, 1180], laptop: [1440, 900], full: [0, 640] } as const;
 type FrameId = keyof typeof FRAMES;
 const BADGE: Record<CheckState, string> = {
     pass: 'bg-emerald-200 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-50',
@@ -112,6 +113,7 @@ export function InspectorView({ site, example }: { site: string; example: string
     };
 
     const result = game ? inspect(game.url, loadMs, events) : null;
+    const shelf = game ? previewFrame(game.url, window.location.origin) : null;
     const [w, h] = FRAMES[frame];
     // Scaled as one piece (transform), so the game still lays out at w x h and keeps its proportions.
     const scale = w && room ? Math.min(1, room.w / w, room.h / h) : 1;
@@ -162,10 +164,11 @@ export function InspectorView({ site, example }: { site: string; example: string
                                         src={game.url}
                                         title={c.testTitle}
                                         onLoad={() => setLoadMs((ms) => ms ?? Math.round(performance.now() - openedAt.current))}
-                                        allow="autoplay; fullscreen; gamepad"
+                                        // G3: exactly the shelf's frame (sandbox, features, referrer): src/lib/studio/preview.ts.
+                                        allow={shelf?.allow}
                                         allowFullScreen
                                         referrerPolicy="no-referrer"
-                                        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-orientation-lock"
+                                        sandbox={shelf?.sandbox}
                                         className="block border-0 bg-white"
                                         style={w ? { width: w, height: h, transform: `scale(${scale})`, transformOrigin: '0 0' } : { width: '100%', height: h }}
                                     />

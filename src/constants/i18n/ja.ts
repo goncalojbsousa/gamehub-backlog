@@ -6130,6 +6130,154 @@ const ja: Catalogue = {
         "ゲームを送信しました。{max} 営業日以内に担当者が返答します。下のステータスとフィードバックを確認してください。",
     "studio.err.rights":
         "権利の項目がまだ未完了です。「権利の衝突なし」にチェックし、規約に同意してください。オープンソースのゲームは受け入れ可能なライセンスが必要です。",
+    "age.backToPage":
+        "前のページに戻る",
+    "studio.notice.title":
+        "受信箱",
+    "studio.notice.lead":
+        "スタジオのゲームの審査結果、新着メッセージ、状態の変化。",
+    "studio.notice.unread":
+        "未読 {n} 件",
+    "studio.notice.bell":
+        "受信箱、未読 {n} 件",
+    "studio.notice.empty":
+        "まだありません。審査チームが返信するとここに表示されます。",
+    "studio.notice.markAll":
+        "すべて既読にする",
+    "studio.notice.error":
+        "受信箱を読み込めませんでした。",
+    "studio.notice.SUBMISSION.IN_QA":
+        "{title} の審査が始まりました",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} に修正が必要です",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} は採用されませんでした",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} が承認されました",
+    "studio.notice.MESSAGE":
+        "フィードバックに {title} の新着メッセージ",
+    "studio.notice.EXPERT.CHANGES":
+        "{title} の専門家確認票に修正が必要です",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} が専門家に確認されました",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "{title} のプレイヤー向けノートがゲームページに掲載されました",
+    "studio.notice.DEVLOG.REJECTED":
+        "{title} のプレイヤー向けノートは掲載されませんでした",
+    "studio.notice.DEVLOG.HIDDEN":
+        "{title} のプレイヤー向けノートは非表示になりました",
+    "studio.notice.settingsTitle":
+        "お知らせの方法",
+    "studio.notice.pushLabel":
+        "この端末で通知",
+    "studio.notice.pushHelp":
+        "「更新があります」とだけ知らせ、内容は含みません。いつでもオフにできます。",
+    "studio.notice.pushDenied":
+        "ブラウザが通知をブロックしています。ブラウザの設定で許可してください。",
+    "studio.notice.pushError":
+        "通知をオンにできませんでした。後でもう一度お試しください。",
+    "studio.notice.pushNone":
+        "この端末またはブラウザは通知に対応していません。",
+    "studio.notice.emailLabel":
+        "{email} へのメール",
+    "studio.notice.emailConsent":
+        "スタジオに更新があるとき、Game9K が上記のアドレスにメールを送ることに同意します。1時間に最大1通、更新があることだけを知らせ、内容は含みません。いつでも停止できます。",
+    "studio.notice.emailOn":
+        "メールをオンにする",
+    "studio.notice.emailOff":
+        "メールをオフにする",
+    "studio.notice.emailIsOn":
+        "メールはオンです。",
+    "studio.notice.emailIsOff":
+        "メールはオフです。",
+    "studio.notice.emailOwnerOnly":
+        "メールのオン・オフはスタジオのオーナーが行います。",
+    "studio.notice.emailNotReady":
+        "Game9K はまだメールを送信していません。選択は保存され、メールが使えるようになると有効になります。",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "スタジオに新しい更新があります。",
+    "studio.notice.mailSubject":
+        "{studio}：Game9K に更新があります",
+    "studio.notice.mailBody":
+        "スタジオ {studio} に Game9K で更新があります（審査結果、メッセージ、ゲームの状態）。\n\nログインして確認：{url}\n\nスタジオのオーナーがオンにしたため、このメールが届いています。{url} の受信箱でオフにできます。",
+    "studio.eta.date":
+        "結果の見込み：{date}",
+    "studio.eta.note":
+        "現在の待ち行列からの見込みです（前に {n} 本）。前後することがあります。約束の期限：{deadline}。",
+    "studio.eta.late":
+        "待ち行列がいつもより長いため、約束の期限より遅れる可能性があります。",
+    "devlog.play.title":
+        "スタジオからのお知らせ",
+    "devlog.edit.title":
+        "プレイヤー向けノート",
+    "devlog.edit.lead":
+        "ゲームの新しい点を短く：新ステージ、修正、イベントなど。プレーンテキストのみ、リンクや広告は不可。ゲーム説明と同じく Game9K が確認してから掲載します。",
+    "devlog.edit.placeholder":
+        "例：新ステージを10追加、スマホでのジャンプの不具合を修正。",
+    "devlog.edit.send":
+        "確認に送る",
+    "devlog.edit.count":
+        "{n}/{max} 文字",
+    "devlog.edit.left":
+        "30日間であと {n} 件送れます。",
+    "devlog.edit.pending":
+        "確認待ちのノートがあります。結果が出てから次を送ってください。",
+    "devlog.edit.limit":
+        "30日間で既に {max} 件送っています。",
+    "devlog.edit.offShelf":
+        "ゲームが棚に出ていないため、今はノートを掲載できません。",
+    "devlog.edit.sent":
+        "送信しました。Game9K の承認後にゲームページに表示されます。",
+    "devlog.edit.remove":
+        "取り下げる",
+    "devlog.edit.removeSure":
+        "もう一度押すと取り下げます",
+    "devlog.edit.reason":
+        "理由",
+    "devlog.edit.empty":
+        "ノートはまだありません。",
+    "devlog.status.PENDING":
+        "確認待ち",
+    "devlog.status.PUBLISHED":
+        "掲載中",
+    "devlog.status.REJECTED":
+        "未掲載",
+    "devlog.status.HIDDEN":
+        "非表示",
+    "devlog.problem.length":
+        "{min}〜{max} 文字で書いてください。",
+    "devlog.problem.lines":
+        "最大 {lines} 行です。",
+    "devlog.problem.link":
+        "リンクやURLを削除してください。",
+    "devlog.problem.contact":
+        "メール、電話番号、SNSアカウントを削除してください。",
+    "devlog.problem.ads":
+        "購入の案内、割引、「フォローして」などを削除してください。",
+    "devlog.problem.banned":
+        "ギャンブル、賭け、暗号資産、NFT には触れないでください。",
+    "devlog.admin.title":
+        "プレイヤー向けノート（devlog）",
+    "devlog.admin.queue":
+        "確認待ち",
+    "devlog.admin.live":
+        "掲載中",
+    "devlog.admin.publish":
+        "掲載する",
+    "devlog.admin.reject":
+        "掲載しない",
+    "devlog.admin.hide":
+        "非表示にする",
+    "devlog.admin.note":
+        "理由（スタジオに表示）",
+    "devlog.admin.empty":
+        "ノートはありません。",
+    "devlog.admin.flagged":
+        "自動チェックで検出",
+    "devlog.admin.failed":
+        "できませんでした。他の人が処理した可能性があります。一覧を再読み込みしました。",
 };
 
 export default ja;

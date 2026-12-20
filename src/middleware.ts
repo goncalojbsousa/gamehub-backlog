@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import type { NextFetchEvent, NextRequest } from 'next/server';
 import playIds from '@/src/data/play-ids.json';
 import { playParamKnown } from '@/src/lib/catalog/play-known';
 import { CSP_REPORT_GROUP, CSP_REPORT_PATH, cspHeader } from '@/src/lib/security/csp';
 import { LOCALE_HEADER, localeAction } from '@/src/lib/i18n/locale-route';
 import { LOCALE_COOKIE, LOCALE_REDIRECTED_COOKIE } from '@/src/constants/locales';
 import { isBotAgent } from '@/src/lib/i18n/browser-locale';
+import { countViaOpen } from '@/src/lib/studio/via-edge';
 
 const KNOWN_PLAY_IDS: ReadonlySet<string> = new Set(playIds as string[]);
 /** A path that matches no page under a language: src/app/global-not-found.tsx answers it with a real 404. */
@@ -17,7 +18,7 @@ const NOT_FOUND_SEGMENT = '_g9k-not-found';
  * @param request - The incoming Next.js request object
  * @returns NextResponse with security headers applied
  */
-export function middleware(request: NextRequest) {
+export function middleware(request: NextRequest, event: NextFetchEvent) {
   const { pathname, search } = request.nextUrl;
   // Đường dẫn theo ngôn ngữ (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md):
   // no prefix is Vietnamese (served from /vi/...), /en/... is English.
@@ -42,6 +43,11 @@ export function middleware(request: NextRequest) {
   if (locale) forward.set(LOCALE_HEADER, locale);
   else forward.delete(LOCALE_HEADER);
   const request_ = { request: { headers: forward } };
+
+  // G5: an open of a studio link (/play/<game>?via=<code>) adds 1 to that studio's
+  // daily total in the background; the page itself is unchanged (src/lib/studio/via-edge.ts).
+  // Not on a redirect: the address it leads to is counted when it opens (doc 52).
+  if (!unknownGame && action.type !== 'redirect') countViaOpen(request, event);
 
   // Create response object to modify headers
   let response: NextResponse;

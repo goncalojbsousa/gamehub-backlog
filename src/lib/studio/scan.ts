@@ -26,6 +26,8 @@ export type RoundsFrom = 'g9k' | 'portal' | 'none';
 export interface ScanReport {
     checks: Record<ScanId, 'pass' | 'fail' | 'skip'>;
     rounds: RoundsFrom;
+    /** The address, or a redirect on the way, lands on Game9K itself (P0): never sent to QA. */
+    ownDomain?: true;
 }
 
 /** Does the game's server let another site put it in a frame? */

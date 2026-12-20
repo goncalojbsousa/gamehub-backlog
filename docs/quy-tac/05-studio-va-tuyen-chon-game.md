@@ -20,7 +20,9 @@ Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
 ## Studio nộp game
 
 - Nộp qua `/studio/submit` theo lời mời; studio có thành viên và mã mời.
-- QA chấm **4 cam kết** đạt/trượt. Khi trả game về hoặc từ chối, QA **phải trích số quy tắc G9K-1…13** (`src/lib/studio/game-rules.ts`). Mỗi bài nộp có luồng **Phản hồi** để studio sửa rồi gửi lại.
+- Studio luôn có ít nhất một người quản lý (OWNER). Người quản lý cuối cùng không rời studio hay tự hạ quyền được khi chưa chuyển quyền cho người khác. Studio không còn ai quản lý thì tự chuyển sang **tạm ngưng** và game rời kệ; không xoá dữ liệu, admin khôi phục được (tài liệu 56). Không có nút xoá studio.
+- Tên thật và tờ khai quyền chỉ người quản lý của studio và admin xem được; thành viên thường chỉ thấy tên người dùng.
+- QA chấm **4 cam kết** đạt/trượt. Khi trả game về hoặc từ chối, QA **phải trích số quy tắc G9K-1…14** (`src/lib/studio/game-rules.ts`; G9K-14: không người ngoài hành tinh, không chuyện kỳ bí). Mỗi bài nộp có luồng **Phản hồi** để studio sửa rồi gửi lại.
 - Link game không được trỏ vào chính tên miền Game9K. Bản build do Game9K tự lưu (khi có) phải phục vụ từ **tên miền riêng**, không cookie, CSP chặt.
 - Studio dùng `g9k.js`:
   - `G9K.ready()`: game đã chơi được;

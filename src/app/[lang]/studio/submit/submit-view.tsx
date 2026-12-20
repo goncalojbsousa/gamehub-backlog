@@ -9,7 +9,7 @@
 import Link from '@/src/components/locale-link';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from '@/src/lib/i18n/locale-router';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
@@ -27,6 +27,12 @@ import { useStudioCopy } from '../copy';
 import { isGame9kUrl } from '@/src/lib/studio/fields';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
+import dynamic from 'next/dynamic';
+import type { ScanReport } from '@/src/lib/studio/scan';
+import { isHttpsUrl } from '@/src/lib/studio/fields';
+
+// G3: the preview (frame, SDK bridge, checks) downloads only when "Xem trước" is pressed.
+const GamePreview = dynamic(() => import('@/src/components/studio/game-preview'), { ssr: false });
 
 interface Draft {
     title: string;
@@ -68,6 +74,10 @@ function Submit() {
     const [blocked, setBlocked] = useState<'age' | 'locked' | 'missing' | null>(null);
     const [message, setMessage] = useState<string | null>(null);
     const [busy, setBusy] = useState(false);
+    const [scan, setScan] = useState<{ url: string; report: ScanReport } | null>(null);
+    const [preview, setPreview] = useState<string | null>(null);
+    const [previewHint, setPreviewHint] = useState(false);
+    const closePreview = useCallback(() => setPreview(null), []);
 
     // The link just tried on /playground/test-game, so it is not typed twice.
     useEffect(() => {
@@ -193,7 +203,30 @@ function Submit() {
                     <input type="url" inputMode="url" className={`${input} mt-1.5`} value={draft.playUrl} onChange={(e) => set('playUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
                     <span className="mt-1 block text-[13px] font-normal text-color_text_sec">{t('studio.f.urlHint')}</span>
                 </label>
-                <GameScan url={draft.playUrl} title={draft.title} onReport={(r) => r.rounds === 'g9k' && set('usesSdk', true)} />
+                <GameScan
+                    url={draft.playUrl}
+                    title={draft.title}
+                    onReport={(r) => {
+                        setScan({ url: draft.playUrl, report: r });
+                        if (r.rounds === 'g9k') set('usesSdk', true);
+                    }}
+                />
+                <div className="-mt-2">
+                    <button
+                        type="button"
+                        className={`${ui.secondary} w-full sm:w-auto`}
+                        onClick={() => {
+                            const url = draft.playUrl.trim();
+                            setPreviewHint(!isHttpsUrl(url) || !url.slice(8).includes('.'));
+                            if (isHttpsUrl(url) && url.slice(8).includes('.')) setPreview(url);
+                        }}
+                    >
+                        <Icon name="gamepad" className="h-4 w-4" />
+                        {c.pvOpen}
+                    </button>
+                    <span className="mt-1 block text-[13px] text-color_text_sec">{previewHint ? c.pvNeedUrl : c.pvHint}</span>
+                </div>
+                {preview && <GamePreview url={preview} title={draft.title} scan={scan?.url === preview ? scan.report : null} onClose={closePreview} />}
                 <label className={label}>
                     {t('studio.f.image')}
                     <input type="url" inputMode="url" className={`${input} mt-1.5`} value={draft.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} pattern="https://.+" maxLength={500} required />

@@ -17,6 +17,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
 
     const parsed = studioEditSchema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
-    await prisma.studio.update({ where: { id }, data: parsed.data });
+    // select: only the id, so the edit works before and after a column is added (20270120120000).
+    await prisma.studio.update({ where: { id }, data: parsed.data, select: { id: true } });
     return NextResponse.json({ ok: true });
 }

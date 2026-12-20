@@ -6130,6 +6130,154 @@ const en: Catalogue = {
         "Game sent. A reviewer will answer within {max} working days; follow its status and the Feedback thread below.",
     "studio.err.rights":
         "Still missing in the rights section: tick \"no conflicting rights\" and accept the terms; an open-source game needs an accepted licence.",
+    "age.backToPage":
+        "Back to where you were",
+    "studio.notice.title":
+        "Inbox",
+    "studio.notice.lead":
+        "QA results, new messages and status changes for your studio’s games.",
+    "studio.notice.unread":
+        "{n} unread",
+    "studio.notice.bell":
+        "Inbox, {n} unread",
+    "studio.notice.empty":
+        "Nothing yet. When the review team answers, it shows up here.",
+    "studio.notice.markAll":
+        "Mark all as read",
+    "studio.notice.error":
+        "The inbox could not load.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Review of {title} has started",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} needs changes",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} was not accepted",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} was approved",
+    "studio.notice.MESSAGE":
+        "New message about {title} in Feedback",
+    "studio.notice.EXPERT.CHANGES":
+        "The expert form for {title} needs changes",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} was confirmed by the experts",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Your player note for {title} is on the game page",
+    "studio.notice.DEVLOG.REJECTED":
+        "Your player note for {title} was not published",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Your player note for {title} was hidden",
+    "studio.notice.settingsTitle":
+        "How we tell you",
+    "studio.notice.pushLabel":
+        "Notifications on this device",
+    "studio.notice.pushHelp":
+        "Only says \"there is an update\", never the content. Turn it off any time.",
+    "studio.notice.pushDenied":
+        "The browser blocks notifications. Allow them in the browser settings.",
+    "studio.notice.pushError":
+        "Notifications could not be turned on. Try again later.",
+    "studio.notice.pushNone":
+        "This device or browser does not support notifications.",
+    "studio.notice.emailLabel":
+        "Email to {email}",
+    "studio.notice.emailConsent":
+        "I agree that Game9K emails the address above when the studio has an update: at most one email an hour, only saying there is an update, never the content. I can turn it off any time.",
+    "studio.notice.emailOn":
+        "Turn email on",
+    "studio.notice.emailOff":
+        "Turn email off",
+    "studio.notice.emailIsOn":
+        "Email is on.",
+    "studio.notice.emailIsOff":
+        "Email is off.",
+    "studio.notice.emailOwnerOnly":
+        "The studio owner turns email on or off.",
+    "studio.notice.emailNotReady":
+        "Game9K does not send email yet. Your choice is saved and applies once email works.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Your studio has an update.",
+    "studio.notice.mailSubject":
+        "{studio}: an update on Game9K",
+    "studio.notice.mailBody":
+        "The studio {studio} has an update on Game9K: a review result, a message or a game status.\n\nSign in to see it: {url}\n\nYou get this email because the studio owner turned it on. Turn it off in the Inbox at {url}.",
+    "studio.eta.date":
+        "Expected result: {date}",
+    "studio.eta.note":
+        "An estimate from the current queue ({n} games ahead); it may come sooner or later. Committed by: {deadline}.",
+    "studio.eta.late":
+        "The queue is longer than usual, so the result may come after the committed date.",
+    "devlog.play.title":
+        "News from the studio",
+    "devlog.edit.title":
+        "Notes for players",
+    "devlog.edit.lead":
+        "A short word on what is new in the game: new levels, fixes, events. Plain text, no links, no ads. Game9K reads it before it goes up, like the game’s description.",
+    "devlog.edit.placeholder":
+        "Example: 10 new levels, and the jump now works on phones.",
+    "devlog.edit.send":
+        "Send for review",
+    "devlog.edit.count":
+        "{n}/{max} characters",
+    "devlog.edit.left":
+        "{n} more notes can be sent in these 30 days.",
+    "devlog.edit.pending":
+        "A note is waiting for review. Send another once it has an answer.",
+    "devlog.edit.limit":
+        "{max} notes already sent in these 30 days.",
+    "devlog.edit.offShelf":
+        "The game is not on the shelf, so notes cannot go up now.",
+    "devlog.edit.sent":
+        "Sent. The note shows on the game page once Game9K approves it.",
+    "devlog.edit.remove":
+        "Remove",
+    "devlog.edit.removeSure":
+        "Tap again to remove",
+    "devlog.edit.reason":
+        "Reason",
+    "devlog.edit.empty":
+        "No notes yet.",
+    "devlog.status.PENDING":
+        "Waiting for review",
+    "devlog.status.PUBLISHED":
+        "Live",
+    "devlog.status.REJECTED":
+        "Not published",
+    "devlog.status.HIDDEN":
+        "Hidden",
+    "devlog.problem.length":
+        "Write {min} to {max} characters.",
+    "devlog.problem.lines":
+        "At most {lines} lines.",
+    "devlog.problem.link":
+        "Remove links and web addresses.",
+    "devlog.problem.contact":
+        "Remove emails, phone numbers and social accounts.",
+    "devlog.problem.ads":
+        "Remove offers, discounts and \"follow us\".",
+    "devlog.problem.banned":
+        "No gambling, betting, crypto or NFT.",
+    "devlog.admin.title":
+        "Player notes (devlog)",
+    "devlog.admin.queue":
+        "To review",
+    "devlog.admin.live":
+        "Live",
+    "devlog.admin.publish":
+        "Publish",
+    "devlog.admin.reject":
+        "Do not publish",
+    "devlog.admin.hide":
+        "Hide",
+    "devlog.admin.note":
+        "Reason (the studio reads it)",
+    "devlog.admin.empty":
+        "No notes.",
+    "devlog.admin.flagged":
+        "The automatic check found",
+    "devlog.admin.failed":
+        "That did not work: someone may have handled it. The list was reloaded.",
 };
 
 export default en;
