@@ -12,7 +12,8 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-gap-chuoi' in 20270107110000_own_game_gap_chuoi (docs/nghiep-vu/29-game-gap-chuoi.md),
  * 'g9k-co-vua-3d' in 20270114090000_own_game_co_vua_3d (docs/nghiep-vu/32-co-vua-3d.md),
  * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md),
- * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md).
+ * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md),
+ * 'g9k-chip-taxi-puzzle' in 20270121090000_own_game_chip_taxi_puzzle (docs/nghiep-vu/58-chip-taxi-xep-xe.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -167,6 +168,14 @@ export const ownGames: PlayComboGame[] = [
         description: 'Kéo và xoay chuỗi hạt trên lưới để giấu các hạt cam sợ nước vào trong, cho chúng chạm nhau. 11 màn, từ 8 hạt tới các chuỗi chuẩn của giới khoa học. 2D folding puzzle (HP model).',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-chip-taxi-puzzle',
+        title: 'Chip Taxi Xếp Xe',
+        url: '/g/chip-taxi-puzzle.html',
+        image: '/g/covers/chip-taxi-puzzle.png',
+        description: 'Kéo các xe trên bãi đỗ 6x6 để mở đường cho taxi của Chip ra cổng. 40 màn từ dễ tới rất khó, mỗi màn có số nước tối thiểu: càng ít nước càng nhiều sao. Có đi lùi, làm lại, gợi ý miễn phí, bàn 2D và 3D. Sliding car parking puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -252,6 +261,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-do-min': ['LOGIC'],
     'g9k-noi-so': ['REFLEX', 'MATH'],
     'g9k-gap-chuoi': ['LOGIC'],
+    'g9k-chip-taxi-puzzle': ['LOGIC'],
 };
 
 /**
