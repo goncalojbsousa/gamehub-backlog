@@ -3,7 +3,7 @@
 Lập ngày 20/12/2026. Nhánh `claude/chip-taxi-puzzle`. Chủ dự án gửi repo `khanhlegood11/ParkingTaxiPuzzle` và yêu cầu làm thành game của ChipFox trong Game9K.
 
 - id `g9k-chip-taxi-puzzle`, tên **Chip Taxi Xếp Xe** (tiếng Anh **Chip Taxi Puzzle**), địa chỉ `/play/g9k-chip-taxi-puzzle` (id đã là tiếng Anh, không cần slug riêng).
-- Tệp: `public/g/chip-taxi-puzzle.html` (trang, bảng màu), `chip-taxi-puzzle.js` (luật chơi trên màn hình, kéo xe, bàn 2D, lưu tiến độ, báo SDK), `chip-taxi-puzzle-core.js` (luật, bộ giải BFS, sao, điểm, 40 màn), `chip-taxi-puzzle-3d.js` (bàn 3D, chỉ tải khi chọn). Ảnh bìa `public/g/covers/chip-taxi-puzzle.{png,webp}` và `-320.webp`.
+- Tệp: `public/g/chip-taxi-puzzle.html` (trang, bảng màu), `chip-taxi-puzzle.js` (luật chơi trên màn hình, kéo xe, bàn 2D, lưu tiến độ, báo SDK), `chip-taxi-puzzle-core.js` (luật, bộ giải BFS, sao, điểm, 40 màn), `chip-taxi-puzzle-3d.js` (bàn 3D, chỉ tải khi chọn), `chip-taxi-puzzle-text.js` (chữ của game ở 12 ngôn ngữ, mục 7). Ảnh bìa `public/g/covers/chip-taxi-puzzle.{png,webp}` và `-320.webp`.
 - Hình Chip lái taxi: `public/brand/chip-fox/chip-taxi-top.svg` (taxi nhìn từ trên) và `chip-taxi-head.svg` (đầu Chip cho bàn 3D), sinh bằng `node tools/brand/chip-fox/taxi.cjs` từ chân dung chuẩn của `make.cjs`. Game không giữ bản sao hình Chip nào.
 - Màn chơi: `node tools/games/chip-taxi-levels.mjs` (xem mục 4).
 - Migration `prisma/migrations/20270121100000_own_game_chip_taxi_puzzle/` (dòng `GameCuration`, kỹ năng LOGIC, điểm DESC), **chưa áp lên Supabase, chờ chủ dự án duyệt**. Test: `tests/player/chip-taxi-puzzle.test.ts`, `tools/db-test/own_game_chip_taxi_puzzle.test.sql`.
@@ -125,3 +125,27 @@ Bản đang dùng: 4 hạt giống (1–4) chạy song song, mỗi hạt giống
 - Màn hằng ngày (cùng một màn cho mọi người, "Thách bạn" theo màn).
 - Cảnh quanh bãi (cây, vỉa hè) theo chặng.
 - Đọc lượt chơi 8 bản nhúng cùng thể loại trong `PlayEvent` để có số liệu [K] thật cho lần chấm cổng 5.
+
+## 7. Đa ngôn ngữ
+
+Chủ dự án yêu cầu ngày 20/12/2026: "cập nhật đa ngôn ngữ cho game". Trước đó game chỉ có tiếng Việt/Anh qua `T(vi, en)` của `shell.js`; nay đủ **12 ngôn ngữ Game9K**: vi, en, zh, es, hi, ar, fr, pt, ru, ja, ko, it (`src/constants/locales.ts`). Luật chơi, màn chơi, điểm và SDK không đổi.
+
+- **Chọn ngôn ngữ**: `shell.js` có thêm `window.G9K_LANG` (mã 2 chữ trong 12 mã), theo đúng thứ tự của `language()`: `<html lang>` của trang Game9K bao ngoài (cùng origin), rồi cookie `language`, rồi ngôn ngữ trình duyệt; `<html lang>` rỗng thì xét bước sau; mã lạ (vd. `de`) dùng tiếng Anh. `T()` và `num()` **giữ nguyên** (tiếng Việt khi `vi`, còn lại tiếng Anh) vì các game tự làm khác đang dùng.
+- **Bảng chữ** `public/g/chip-taxi-puzzle-text.js` (`TaxiText.make(lang)` → `t(khoá, tham số)`, `fmt(số)`): 54 khoá × 12 ngôn ngữ gồm tên game, tên 4 chặng và độ khó, câu dẫn, gợi ý, nút (Đi lùi, Làm lại, Gợi ý, 2D/3D), bảng tiến độ, kỷ lục, màn kết thúc, câu nói của Chip, mọi `aria-label`, bảng phím tắt và thông báo lỗi mới khi bàn 3D không tải được ("Chưa mở được bàn 3D, bạn vẫn chơi tiếp trên bàn 2D."). Câu ngắn, viết như người bản ngữ chơi game (vd. ja "手数 / 最短", ko "되돌리기 / 처음부터", ru "Назад / Заново").
+- **Số** theo `Intl.NumberFormat` của từng ngôn ngữ (4.000 / 4,000 / 4 000…); **số nhiều** theo `Intl.PluralRules` (ru: 21 ход, 22 хода, 25 ходов; en: 1 move, 2 moves). Tiếng Pháp tự thêm dấu cách không ngắt trước `! ? : ;`.
+- **Tên linh vật** luôn là "Chip" (luật P12): test kiểm bằng `tools/i18n/chip-name.mjs`, và chỗ nào bản tiếng Việt có "Chip" thì 11 bản kia cũng có.
+- **Câu của Chip ở màn kết thúc**: `chip-kit.js` nhận thêm tuỳ chọn `say(r)` (chỉ bổ sung; game khác không truyền nên không đổi). Chip Taxi truyền `say` để Chip nói đúng ngôn ngữ của game: kỷ lục mới, điểm đầu tiên, thắng, và câu rủ nghỉ khi Chip buồn ngủ.
+- **Tiếng Ả Rập**: `<html dir="rtl">` cho phần chữ (thanh trên, thanh nút, cột bên, bảng chọn màn, đuôi bong bóng của Chip lật theo). **Bàn chơi không lật**: `#board, #view3d { direction: ltr }`, cổng ra vẫn ở bên phải hàng 3, câu dẫn giữ mũi tên → chỉ đúng phía cổng. CSS dùng cạnh logic (`text-align: start/end`, `margin-inline`) nên tiếng Việt/Anh trông y như cũ.
+- **Font**: không tải font ngoài. Với zh/ja/ko/hi/ar, `html:lang(...)` chọn chuỗi font hệ thống (PingFang/Microsoft YaHei/Noto Sans CJK, Hiragino/Yu Gothic/Meiryo, Apple SD Gothic Neo/Malgun Gothic, Kohinoor Devanagari/Nirmala UI/Mangal, Geeza Pro/Segoe UI/Tahoma/Noto Sans Arabic) để không ra ô vuông.
+- **Chữ dài**: nút dưới có `text-overflow: ellipsis` và `fitButtons()` thu cỡ chữ từng bước (tối thiểu 11 px) khi chữ rộng hơn nút; câu dẫn dùng `text-wrap: balance`. Test điện thoại kiểm cả 12 ngôn ngữ ở 390×844 và 1440×900: không nút nào tràn chữ, trang không cuộn ngang.
+- **Tải đầu** bàn 2D sau khi thêm bảng chữ: 145,5 kB không nén / 48,6 kB gzip (bảng chữ 41,7 kB / 14,7 kB gzip), vẫn dưới mức 150 kB / 50 kB của test nhưng **sát trần**: nếu thêm chữ nữa thì tách bảng theo ngôn ngữ và chỉ tải ngôn ngữ đang dùng (cùng origin).
+- **Test**: `tests/player/chip-taxi-i18n.test.ts` (đủ khoá ở 12 ngôn ngữ, không rỗng, cùng `{tham số}` và thẻ HTML như bản Việt, không sót chữ chỉ tiếng Việt có, không bản nào chép nguyên tiếng Việt, "Chip" đúng tên, Intl số và số nhiều, `G9K_LANG` theo đúng thứ tự mà `T()` không đổi, CSS RTL và font hệ thống); `tests/mobile/chip-taxi-i18n.test.mjs` (12 ngôn ngữ × 2 cỡ màn hình, chơi hết màn 1 bằng bàn phím ở en/ar/ja: đúng một `round_start` và một `round_end` 100 điểm, màn kết thúc và câu của Chip đúng ngôn ngữ). Chụp lại ảnh: `TAXI_SHOTS=<thư mục> node --test tests/mobile/chip-taxi-i18n.test.mjs` khi `next start -p 3005` đang chạy.
+
+| 390×844, tiếng Anh | 390×844, tiếng Nhật | 390×844, tiếng Ả Rập | 390×844, tiếng Hindi |
+|---|---|---|---|
+| ![en](anh/60-chip-taxi-i18n-390-en.webp) | ![ja](anh/60-chip-taxi-i18n-390-ja.webp) | ![ar](anh/60-chip-taxi-i18n-390-ar.webp) | ![hi](anh/60-chip-taxi-i18n-390-hi.webp) |
+
+1440×900, tiếng Anh và tiếng Trung:
+
+![1440 en](anh/60-chip-taxi-i18n-1440-en.webp)
+![1440 zh](anh/60-chip-taxi-i18n-1440-zh.webp)
