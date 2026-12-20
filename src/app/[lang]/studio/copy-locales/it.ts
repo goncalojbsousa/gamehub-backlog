@@ -57,6 +57,8 @@ const it: StudioCopy = {
     errWaiting: 'Questo studio ha già 5 giochi in attesa di revisione. Aspetta prima un esito.',
     errOwner: 'Solo il proprietario dello studio può ritirare un gioco.',
     withdraw: 'Ritira il gioco',
+    builds: 'Aggiornamenti',
+    sendBuild: 'Invia una nuova build',
     launchpad: 'Pianifica la prossima versione',
     insights: 'Numeri del mercato',
     insightsLead: 'Generi, orari di gioco, ritorno al giorno 1 e 7: solo totali, nessun dato personale.',
