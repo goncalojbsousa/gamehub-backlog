@@ -2,6 +2,7 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { seoMetadata } from '@/src/lib/seo/meta';
 import { ChipHome } from './chip-home';
+import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
 
 export const metadata = seoMetadata('chipHome');
 
@@ -9,6 +10,8 @@ export const metadata = seoMetadata('chipHome');
 export default function ChipHomePage() {
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
+            {/* Folds the Chip launch card before the first paint if the player folded it before. */}
+            <script dangerouslySetInnerHTML={{ __html: CHIP_LAUNCH_BOOT }} />
             <Navbar />
             <ChipHome />
             <Footer />

@@ -34,6 +34,8 @@ const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
     '/page': 190,
     '/play/[id]/page': 210,
+    // The arcade (20/12/2026: 168.7 → 171.0 with the Chip launch shell; its canvas game, ~4.5 kB, loads when the card is in view).
+    '/play/page': 180,
     '/search/page': 190,
     '/events/page': 180,
     // A2 · one astronomy appointment: 2D Solar System (SVG) at once, three.js only after "Xem 3D".

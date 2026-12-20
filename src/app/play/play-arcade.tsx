@@ -9,6 +9,7 @@ import { PlayComboCard, PlayComboSourceBadge } from '@/src/components/play/playc
 import RecentlyPlayed from '@/src/components/play/recently-played';
 import { GameRail } from '@/src/components/home/game-rail';
 import { SearchIcon } from '@/src/components/svg/search-icon';
+import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
 import {
     PLAYCOMBO_CATEGORIES,
     categoryLabel,
@@ -195,6 +196,11 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                         <ChevronDownIcon />
                     </div>
                 </div>
+
+                {/* Phóng Chip chọn game (20/12/2026): just before "Chơi ngẫu nhiên",
+                    above the rail so the rail keeps scrolling as one row. Same
+                    games as the button (same category), chosen by aim. */}
+                <ChipLaunch category={active === 'all' ? null : active} className="mb-4" />
 
                 {/* 3. Same choice as chips, at the top by design. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">

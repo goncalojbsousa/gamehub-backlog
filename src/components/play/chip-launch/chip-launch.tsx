@@ -1,0 +1,226 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useLanguage } from '@/src/context/languageContext';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { CHIP_LAUNCH_KEY, type LaunchPick } from './shared';
+
+/**
+ * "Phóng Chip chọn game" (chủ dự án 20/12/2026): a small card just before the
+ * "Chơi ngẫu nhiên" button. Chip sits on the 9KShip rocket; the player pulls
+ * it back like a slingshot and lets go, little planets bend the flight, and
+ * whichever cover Chip lands on is the game they play. They see every game
+ * before they aim: choosing by aim, nothing drawn and nothing handed out.
+ *
+ * This file is the light shell, in the page's first load: the frame (fixed
+ * height, no layout shift), the "Bỏ qua, chơi ngay" link, the fold. The
+ * canvas game (stage.tsx) and the covers load only when the card comes into
+ * view or is touched. With prefers-reduced-motion there is no flight at all:
+ * the covers are plain links.
+ *
+ * Folded or open is remembered on this device (`CHIP_LAUNCH_KEY`); the
+ * page's boot script (CHIP_LAUNCH_BOOT) applies it before the first paint.
+ */
+const Stage = dynamic(() => import('./stage'), { ssr: false });
+
+type Picks = { key: string; games: LaunchPick[] | null; failed: boolean };
+
+/**
+ * `inline`: inside another card (Nhà của Chip), no frame of its own and one
+ * column at every width.
+ */
+export function ChipLaunch({ category = null, className = '', inline = false }: { category?: string | null; className?: string; inline?: boolean }) {
+    const wide = !inline;
+    const { t } = useLanguage();
+    const router = useRouter();
+    const player = useOptionalPlayer();
+    const root = useRef<HTMLElement>(null);
+    const [open, setOpen] = useState(true);
+    const [near, setNear] = useState(false);
+    const [reduced, setReduced] = useState(false);
+    const [round, setRound] = useState(0);
+    const [picks, setPicks] = useState<Picks>({ key: '', games: null, failed: false });
+    const [status, setStatus] = useState('');
+
+    // The fold, as the boot script already applied it.
+    useEffect(() => {
+        setOpen(document.documentElement.dataset.chipLaunch !== 'closed');
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const sync = () => setReduced(mq.matches);
+        sync();
+        mq.addEventListener('change', sync);
+        return () => mq.removeEventListener('change', sync);
+    }, []);
+
+    // Load the game only when the card is about to be seen.
+    useEffect(() => {
+        const el = root.current;
+        if (!el || near) return;
+        if (typeof IntersectionObserver === 'undefined') return setNear(true);
+        const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), { rootMargin: '200px' });
+        io.observe(el);
+        return () => io.disconnect();
+    }, [near]);
+
+    const key = `${category ?? ''}|${round}`;
+    const want = open && near;
+    useEffect(() => {
+        if (!want || picks.key === key) return;
+        const controller = new AbortController();
+        const params = new URLSearchParams({ count: '6' });
+        if (category) params.set('category', category);
+        fetch(`/api/random-picks?${params}`, { signal: controller.signal, cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+            .then((data: { games: LaunchPick[] }) => setPicks({ key, games: data.games, failed: false }))
+            .catch((e: unknown) => {
+                if ((e as Error).name !== 'AbortError') setPicks({ key, games: [], failed: true });
+            });
+        return () => controller.abort();
+    }, [want, key, category, picks.key]);
+
+    const toggle = () => {
+        const next = !open;
+        setOpen(next);
+        setStatus('');
+        if (next) document.documentElement.removeAttribute('data-chip-launch');
+        else document.documentElement.dataset.chipLaunch = 'closed';
+        try {
+            localStorage.setItem(CHIP_LAUNCH_KEY, next ? 'open' : 'closed');
+        } catch {
+            /* private mode: the fold lasts this visit */
+        }
+    };
+
+    const play = useCallback(
+        (pick: LaunchPick, via: 'shot' | 'tap') => {
+            void player?.record({ kind: 'track', name: 'random_game', props: { where: 'launch', gameSlug: pick.id, via } });
+            router.push(pick.href);
+        },
+        [player, router]
+    );
+
+    const games = picks.key === key ? picks.games : null;
+    const skipHref = category ? `/play/random?category=${encodeURIComponent(category)}` : '/play/random';
+
+    return (
+        <section
+            ref={root}
+            aria-labelledby="chip-launch-title"
+            className={`${inline ? '' : 'rounded-2xl border border-border_detail bg-color_sec p-3 sm:p-4'} ${className}`}
+            onPointerDown={() => setNear(true)}
+        >
+            <div className={`flex flex-col gap-3 ${wide ? 'lg:flex-row lg:items-stretch' : ''}`}>
+                <div className={`flex min-w-0 flex-col gap-2 ${wide ? 'lg:w-80 lg:shrink-0' : ''}`}>
+                    <div className="flex items-center gap-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
+                        <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={36} height={41} className="h-10 w-9 shrink-0" />
+                        <h2 id="chip-launch-title" className="min-w-0 flex-1 text-base font-bold text-color_text sm:text-lg">
+                            {t('play.launch.title')}
+                        </h2>
+                        <button
+                            type="button"
+                            onClick={toggle}
+                            aria-expanded={open}
+                            aria-controls="chip-launch-body"
+                            className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border_detail bg-color_sec px-3 text-sm font-medium text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+                        >
+                            {/* Both labels are rendered: the boot script may fold the card before React runs. */}
+                            <span className="in-data-[chip-launch=closed]:hidden">{t('play.launch.collapse')} ▴</span>
+                            <span className="hidden in-data-[chip-launch=closed]:inline">{t('play.launch.expand')} ▾</span>
+                        </button>
+                    </div>
+                    <div className={`${wide ? 'contents' : 'hidden'} in-data-[chip-launch=closed]:hidden`}>
+                        <p className="hidden text-sm text-color_text_sec lg:block">{reduced ? t('play.launch.still') : t('play.launch.hint')}</p>
+                        <p className="hidden text-xs text-color_text_sec lg:block">{reduced ? null : t('play.launch.keys')}</p>
+                        <div className="mt-auto hidden flex-col gap-2 lg:flex">
+                            <Actions primary skip={t('play.launch.skip')} other={t('play.launch.other')} skipHref={skipHref} onOther={() => setRound((r) => r + 1)} />
+                        </div>
+                    </div>
+                </div>
+
+                <div id="chip-launch-body" className="flex min-w-0 flex-1 flex-col gap-2 in-data-[chip-launch=closed]:hidden">
+                    <div className={`relative h-[210px] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_110%,#4338CA_0%,#1E1B4B_55%,#0F0B2E_100%)] ${wide ? 'lg:h-[270px]' : ''}`}>
+                        {games && games.length > 0 ? (
+                            reduced ? (
+                                <StillCovers games={games} onPick={(p) => play(p, 'tap')} />
+                            ) : (
+                                <Stage
+                                    games={games}
+                                    label={t('play.launch.stage')}
+                                    onStatus={(kind, title) => setStatus(kind === 'miss' ? t('play.launch.miss') : t('play.launch.landed', { title: title ?? '' }))}
+                                    onPick={play}
+                                />
+                            )
+                        ) : (
+                            <div className="flex h-full flex-col items-center justify-end gap-2 pb-3">
+                                {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG, the stage's placeholder */}
+                                <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={48} height={55} className="h-14 w-12" />
+                                <p role="status" className="px-4 text-center text-xs text-indigo-100">
+                                    {games ? t('play.launch.empty') : t('play.launch.loading')}
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                    <p className="min-h-5 text-sm text-color_text_sec" aria-live="polite">
+                        {status || <span className={wide ? 'lg:hidden' : ''}>{reduced ? t('play.launch.still') : t('play.launch.hint')}</span>}
+                    </p>
+                    <div className={`flex flex-wrap gap-2 ${wide ? 'lg:hidden' : ''}`}>
+                        <Actions primary={wide} skip={t('play.launch.skip')} other={t('play.launch.other')} skipHref={skipHref} onOther={() => setRound((r) => r + 1)} />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+/** `primary`: the skip link is the block's main button, except inside a card that already has one (Nhà của Chip). */
+function Actions({ primary, skip, other, skipHref, onOther }: { primary: boolean; skip: string; other: string; skipHref: string; onOther: () => void }) {
+    return (
+        <>
+            {/* A plain <a>: /play/random picks a game on each visit, so it must not be prefetched. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- see above */}
+            <a
+                href={skipHref}
+                className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent lg:flex-none ${primary ? 'bg-color_accent text-white hover:opacity-90 dark:text-background' : 'border border-border_detail bg-color_sec text-color_text hover:bg-color_hover'}`}
+            >
+                {skip}
+            </a>
+            <button
+                type="button"
+                onClick={onOther}
+                className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-medium text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
+            >
+                {other}
+            </button>
+        </>
+    );
+}
+
+/** prefers-reduced-motion: the same covers, as links, nothing moves. */
+function StillCovers({ games, onPick }: { games: LaunchPick[]; onPick: (p: LaunchPick) => void }) {
+    return (
+        <ul className="grid h-full grid-cols-3 content-center gap-2 p-3 sm:grid-cols-6" data-testid="chip-launch-still">
+            {games.map((g) => (
+                <li key={g.id} className="min-w-0">
+                    <Link
+                        href={g.href}
+                        prefetch={false}
+                        onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                            e.preventDefault();
+                            onPick(g);
+                        }}
+                        className="flex min-h-11 flex-col items-center gap-1 rounded-lg p-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- remote cover, sized by cardImageUrl */}
+                        <img src={g.image} alt="" width={72} height={72} decoding="async" className="aspect-square w-full max-w-[72px] rounded-lg object-cover ring-2 ring-white/30" />
+                        <span className="w-full truncate text-[11px] font-medium text-indigo-50">{g.title}</span>
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
+}

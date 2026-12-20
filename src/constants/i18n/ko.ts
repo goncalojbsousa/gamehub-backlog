@@ -6032,6 +6032,32 @@ const ko: Catalogue = {
         "Chip 목소리 켜기",
     "navi.voiceOff":
         "Chip 목소리 끄기",
+    "play.launch.title":
+        "Chip을 쏘아 게임 고르기",
+    "play.launch.hint":
+        "로켓을 뒤로 당겨 조준하고 놓으세요. 작은 행성이 길을 휘게 해요. Chip이 내려앉은 게임을 플레이해요.",
+    "play.launch.keys":
+        "키보드: ← → 조준, ↑ ↓ 힘 조절, Enter 발사.",
+    "play.launch.still":
+        "아래 게임 중 하나를 고르세요.",
+    "play.launch.miss":
+        "Chip이 발사대로 돌아왔어요. 다시 조준해요!",
+    "play.launch.landed":
+        "Chip이 {title}에 내려앉았어요!",
+    "play.launch.skip":
+        "건너뛰고 바로 플레이",
+    "play.launch.collapse":
+        "접기",
+    "play.launch.expand":
+        "Chip 발사 펼치기",
+    "play.launch.other":
+        "다른 게임",
+    "play.launch.stage":
+        "Chip의 발사대: 드래그하거나 방향키로 조준하고, 놓거나 Enter를 눌러 발사해요.",
+    "play.launch.loading":
+        "Chip이 발사대를 준비하고 있어요…",
+    "play.launch.empty":
+        "이 분류에는 아직 게임이 없어요.",
 };
 
 export default ko;

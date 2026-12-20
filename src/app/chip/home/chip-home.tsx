@@ -35,6 +35,7 @@ import dynamic from 'next/dynamic';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
 import { useGarden } from '@/src/lib/chip/use-garden';
 import { fill, useChipHomeCopy } from './copy';
+import { ChipLaunch } from '@/src/components/play/chip-launch/chip-launch';
 
 // Đợt 2: the Garage things and the family garden load after the page (Garage words and catalogue).
 const ChipThings = dynamic(() => import('./chip-home-extras').then((m) => m.ChipThings), { ssr: false });
@@ -126,6 +127,8 @@ export function ChipHome() {
                             </div>
                             {sheet === 'feed' ? <FeedPanel c={c} onPick={(f) => void act('feed', f).then(() => setSheet(null))} onClose={() => setSheet(null)} /> : null}
                             {sheet === 'pet' ? <PetPanel c={c} pose={pose} onDone={() => void act('pet').then(() => setSheet(null))} onClose={() => setSheet(null)} /> : null}
+                            {/* Phóng Chip chọn game (20/12/2026): just before the random button, same games. */}
+                            <ChipLaunch inline className="mt-4 border-t border-border_detail pt-4" />
                             <div className="mt-4 flex flex-col gap-1.5">
                                 {/* A plain <a>: /play/random must not be prefetched (it picks a game on each visit). */}
                                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- see above */}

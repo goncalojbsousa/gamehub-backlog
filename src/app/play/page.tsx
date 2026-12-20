@@ -3,6 +3,7 @@ import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
 import { seoMetadata } from '@/src/lib/seo/meta';
 import { playableGames } from '@/src/lib/catalog/studio';
+import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
 
 /**
  * The arcade is a presentation layer over a static catalogue, so it can be
@@ -40,5 +41,11 @@ async function initialData(): Promise<ArcadeInitial> {
 }
 
 export default async function PlayPage() {
-    return <PlayArcade initial={await initialData()} />;
+    return (
+        <>
+            {/* Folds the Chip launch card before the first paint if the player folded it before. */}
+            <script dangerouslySetInnerHTML={{ __html: CHIP_LAUNCH_BOOT }} />
+            <PlayArcade initial={await initialData()} />
+        </>
+    );
 }

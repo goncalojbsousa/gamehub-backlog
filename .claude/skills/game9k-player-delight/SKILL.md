@@ -23,7 +23,7 @@ Nguồn: `docs/research/nguoi-choi-2026-12.md` (người chơi web, trẻ em, đ
 ## Trong lúc chơi (điểm hơn Poki/CrazyGames)
 
 - **Màn hình không tắt** khi đang mở game (`useScreenAwake`, Wake Lock 20 phút, gia hạn khi bấm nút của mình); **khoá xoay** theo hướng đang cầm khi vào toàn màn hình, không bao giờ ép màn ngang.
-- **Chơi ngẫu nhiên** (`/play/random`, `?category=`, `?not=`): chỉ bốc trong kho tuyển chọn, đúng độ tuổi, không game ẩn. Dùng thẻ `<a>` thường, không `<Link>`, để không prefetch mất tính ngẫu nhiên.
+- **Chơi ngẫu nhiên** (`/play/random`, `?category=`, `?not=`): chỉ bốc trong kho tuyển chọn, đúng độ tuổi, không game ẩn. Dùng thẻ `<a>` thường, không `<Link>`, để không prefetch mất tính ngẫu nhiên. Bộ lọc nằm ở `randomPool` (`src/lib/catalog/random-pool.ts`), dùng chung với `/api/random-picks` của thẻ "Phóng Chip chọn game" (người chơi thấy các game rồi mới nhắm; không thưởng, không chữ "may mắn", `docs/nghiep-vu/51-phong-chip-chon-game.md`).
 - **Phím tắt** F (toàn màn hình), N (game gợi ý tiếp) chỉ khi trang đang giữ focus; bấm vào game thì phím thuộc về game.
 - **Cài app** (`src/lib/perf/install.ts`): giữ sự kiện `beforeinstallprompt`, chỉ hiện nút nhỏ "📲 Cài Game9K" dưới game khi trình duyệt cho cài; không bao giờ bật popup.
 - **Tay cầm** (`gamepad-nav.ts`, chỉ tải khi cắm tay cầm): cần/D-pad chuyển focus tới thẻ gần nhất theo hướng, A mở, B quay lại; khi khung game giữ focus thì tay cầm thuộc về game.

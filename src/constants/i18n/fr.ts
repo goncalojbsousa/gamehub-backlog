@@ -6032,6 +6032,32 @@ const fr: Catalogue = {
         "Activer la voix de Chip",
     "navi.voiceOff":
         "Couper la voix de Chip",
+    "play.launch.title":
+        "Lance Chip pour choisir un jeu",
+    "play.launch.hint":
+        "Tire la fusée en arrière pour viser, puis lâche. Les petites planètes courbent la trajectoire ; tu joues au jeu où Chip se pose.",
+    "play.launch.keys":
+        "Clavier : ← → pour viser, ↑ ↓ pour la force, Entrée pour lancer.",
+    "play.launch.still":
+        "Choisis un de ces jeux.",
+    "play.launch.miss":
+        "Chip revient sur son pas de tir. Vise encore !",
+    "play.launch.landed":
+        "Chip s'est posé sur {title} !",
+    "play.launch.skip":
+        "Passer, jouer",
+    "play.launch.collapse":
+        "Masquer",
+    "play.launch.expand":
+        "Afficher le lancement de Chip",
+    "play.launch.other":
+        "Autres jeux",
+    "play.launch.stage":
+        "Pas de tir de Chip : glisse ou utilise les flèches pour viser, lâche ou appuie sur Entrée pour lancer.",
+    "play.launch.loading":
+        "Chip prépare son pas de tir…",
+    "play.launch.empty":
+        "Pas encore de jeu dans cette catégorie.",
 };
 
 export default fr;

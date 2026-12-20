@@ -6032,6 +6032,32 @@ const zh: Catalogue = {
         "打开 Chip 的声音",
     "navi.voiceOff":
         "关闭 Chip 的声音",
+    "play.launch.title":
+        "发射 Chip 选游戏",
+    "play.launch.hint":
+        "向后拉火箭瞄准，然后松手。小行星会让航线弯曲；Chip 落在哪个游戏上，就玩哪个。",
+    "play.launch.keys":
+        "键盘：← → 瞄准，↑ ↓ 调力度，Enter 发射。",
+    "play.launch.still":
+        "从下面选一个游戏来玩。",
+    "play.launch.miss":
+        "Chip 绕回了发射台。再瞄一次吧！",
+    "play.launch.landed":
+        "Chip 降落在 {title}！",
+    "play.launch.skip":
+        "跳过，马上玩",
+    "play.launch.collapse":
+        "收起",
+    "play.launch.expand":
+        "展开 Chip 发射",
+    "play.launch.other":
+        "换一批游戏",
+    "play.launch.stage":
+        "Chip 的发射台：拖动或用方向键瞄准，松手或按 Enter 发射。",
+    "play.launch.loading":
+        "Chip 正在准备发射台…",
+    "play.launch.empty":
+        "这个分类还没有可以飞去的游戏。",
 };
 
 export default zh;
