@@ -159,8 +159,22 @@ export default async function PlayGamePage({ params }: PageProps) {
                     ),
                 }}
             />
-            <PlayGameFrame game={game} suggestions={suggestions} more={more} credit={credit} age={age} board={boards[game.id] ?? null} notes={<GameDevlog gameSlug={game.id} />} />
-            <ExpertBadge gameSlug={game.id} />
+            <PlayGameFrame
+                game={game}
+                suggestions={suggestions}
+                more={more}
+                credit={credit}
+                age={age}
+                board={boards[game.id] ?? null}
+                notes={
+                    // Under the game's summary, in the page's column (not after the footer): the X5
+                    // "Tiến sĩ xác nhận" badge, then the studio's devlog. Each is nothing for a game without it.
+                    <>
+                        <ExpertBadge gameSlug={game.id} />
+                        <GameDevlog gameSlug={game.id} />
+                    </>
+                }
+            />
         </>
     );
 }

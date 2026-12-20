@@ -7,7 +7,7 @@ export function ExpertBadgeView({ signers, verifiedAt, buildVersion }: { signers
     const { t, locale } = useLanguage();
     const date = new Date(verifiedAt).toLocaleDateString(locale === 'vi' ? 'vi-VN' : locale);
     return (
-        <section data-testid="expert-badge" aria-labelledby="expert-badge-title" className="mx-auto mt-4 w-full max-w-5xl px-4">
+        <section data-testid="expert-badge" aria-labelledby="expert-badge-title" className="w-full">
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40">
                 <h2 id="expert-badge-title" className="flex items-center gap-2 text-base font-semibold text-emerald-900 dark:text-emerald-100">
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2">
