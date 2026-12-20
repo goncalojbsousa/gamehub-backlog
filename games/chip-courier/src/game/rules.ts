@@ -557,7 +557,7 @@ export function stepTruckPhysics(
         nz,
         kind: 'gate',
         severity: isHeavy ? 'crash' : 'bump',
-        label: t('Cạch! Cầu đang nâng!', 'Clang! Drawbridge Gate!'),
+        label: t('event.clangDrawbridgeGate'),
         involvesPlayer: true,
         hazardId: blockingGate.id,
       });
@@ -570,7 +570,7 @@ export function stepTruckPhysics(
         nz,
         kind: 'building',
         severity: isHeavy ? 'crash' : 'bump',
-        label: isHeavy ? t('Đâm tường!', 'Wall Crash!') : t('Chạm lề!', 'Curb Bonk!'),
+        label: isHeavy ? t('event.wallCrash') : t('event.curbBonk'),
         involvesPlayer: true,
       });
     }
@@ -713,13 +713,13 @@ export function stepTruckPhysics(
 
     for (const sp of city.streetProps) {
       if (sp.kind === 'hydrant') continue;
-      resolveStaticCircle(sp.x, sp.z, getStreetPropObstacleRadius(sp), t('Va đồ vật!', 'Prop Bonk!'));
+      resolveStaticCircle(sp.x, sp.z, getStreetPropObstacleRadius(sp), t('event.propBonk'));
     }
     for (const k of city.coffeeKiosks) {
-      resolveStaticCircle(k.kioskX, k.kioskZ, 0.5, t('Chạm quầy cà phê!', 'Kiosk Bumper Tap!'));
+      resolveStaticCircle(k.kioskX, k.kioskZ, 0.5, t('event.kioskBumperTap'));
     }
     for (const g of city.mechanicGarages) {
-      resolveStaticCircle(g.garageX, g.garageZ, 0.56, t('Chạm cột gara!', 'Garage Post Bump!'));
+      resolveStaticCircle(g.garageX, g.garageZ, 0.56, t('event.garagePostBump'));
     }
   }
 
@@ -1937,7 +1937,7 @@ export function stepHazardsAndCollisions(
             nz: contact.nz,
             kind: 'ai_vehicle',
             severity: 'bump',
-            label: t('Quẹt xe!', 'Traffic Fender-Bender!'),
+            label: t('event.trafficFenderBender'),
             involvesPlayer: false,
             hazardId: a.id,
           });
@@ -2102,10 +2102,10 @@ export function stepHazardsAndCollisions(
             kind: 'vehicle',
             severity: heavyCrash ? 'crash' : 'bump',
             label: h.isBus
-              ? t('Va xe buýt nhỏ!', 'Minibus Crash!')
+              ? t('event.minibusCrash')
               : h.kind === HazardKind.ScooterDash
-                ? t('Quẹt xe máy!', 'Scooter Fender-Bender!')
-                : t('Va chạm!', 'Traffic Crash!'),
+                ? t('event.scooterFenderBender')
+                : t('event.trafficCrash'),
             involvesPlayer: true,
             hazardId: h.id,
           });
@@ -2199,7 +2199,7 @@ export function stepHazardsAndCollisions(
               nz: contact.nz,
               kind: 'rival',
               severity: 'crash',
-              label: t('Va Zoomy Blitz!', 'Bumped Zoomy Blitz!'),
+              label: t('event.bumpedZoomyBlitz'),
               involvesPlayer: true,
               rivalHit: true,
             });

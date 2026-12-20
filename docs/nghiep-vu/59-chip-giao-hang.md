@@ -55,7 +55,7 @@ Ghi nguồn được giữ ở ba chỗ: chú thích đầu `index.html`, `publi
 | Tên, nhân vật | "Courier Field", "Poko Parcel Express", không có người lái | **Chip Giao Hàng**. **Chip** (cáo ChipFox, mõm kem, chóp tai nâu, khăn xanh có sao vàng) ló đầu khỏi cửa nóc cabin (`createChipDriverMesh`), hình Chip chuẩn (từ `chip-kit.js`) ở màn chờ và thẻ kết quả. Đồ trang trí chuyển xuống nắp ca-pô. |
 | Mạng | Google Fonts CDN; `@google/genai`, `express`, `dotenv`, `motion`, `lucide-react` trong package.json | Font tự host chỉ woff2. Không còn gói nào kể trên. Test chặn mọi URL ngoài, `fetch`, WebSocket. |
 | Font | Lilita One, Skranji (không có chữ tiếng Việt), Plus Jakarta Sans | **Baloo 2** (OFL, có tiếng Việt) thay Lilita One và Skranji; giữ **Plus Jakarta Sans** (OFL). Chỉ tải phần Latin và tiếng Việt. |
-| Ngôn ngữ | Tiếng Anh | Tiếng Việt có dấu là chính, tiếng Anh cho 11 ngôn ngữ còn lại (giống `shell.js`: lấy `<html lang>` của trang Game9K, cookie `language`, rồi trình duyệt). Mọi chữ qua `t(vi, en)` trong `src/i18n.ts`. |
+| Ngôn ngữ | Tiếng Anh | Đủ 12 ngôn ngữ của Game9K, tiếng Việt là chính (mục 7). Mọi chữ qua `t('khoá')` trong `src/i18n.ts`. |
 | Xem thử tự lái 45 giây | Nút đồng hồ trên HUD và phím T | Bỏ khỏi HUD; chỉ mở bằng `?demo=1` để chụp ảnh, và không báo lượt chơi. |
 | Điện thoại tầm trung | Tỉ lệ điểm ảnh tới 2, bóng PCF mềm | Màn cảm ứng: tối đa 1,5, bóng PCF thường; tự hạ độ phân giải khi trung bình khung hình chậm hơn ~45 fps trong 3 giây. |
 | Chuyển tab | Chỉ nhả phím | Tự **tạm dừng** (hiện màn tạm dừng), tắt nhạc; vòng vẽ dừng theo trình duyệt. |
@@ -77,7 +77,7 @@ Chiều điểm: **DESC** (cao hơn tốt hơn), khớp `GameCuration.scoreOrder
 
 | Tệp | Trước (bản gốc build) | Sau |
 |---|---|---|
-| JS | 1.066 kB, **295 kB gzip** | `game.js` 876 kB, **237 kB gzip** |
+| JS | 1.066 kB, **295 kB gzip** | `game.js` 897 kB, **242 kB gzip** (từ mục 7; 10 ngôn ngữ thêm là tệp riêng 5–6 kB gzip) |
 | CSS | 46 kB, 8,4 kB gzip | `game.css` 47 kB, 8,8 kB gzip |
 | Font | Google Fonts (3 họ, ngoài site) | 6 tệp woff2, **56 kB** (trình duyệt chỉ tải phần cần) |
 | Tổng tải đầu | ~305 kB + CDN ngoài | **~302 kB**, tất cả trên site |
@@ -116,3 +116,40 @@ ON CONFLICT ("gameSlug") DO NOTHING;
 ```
 
 Đã chạy `npm run test:db` trên PGlite (qua). Chỉ áp khi chủ dự án duyệt SQL.
+
+## 7. Đa ngôn ngữ
+
+Cập nhật 20/12/2026, nhánh `claude/chip-courier-i18n`. Chủ dự án yêu cầu "cập nhật đa ngôn ngữ cho game": trước đây game chỉ có tiếng Việt và tiếng Anh (11 ngôn ngữ kia hiện tiếng Anh). Nay đủ **12 ngôn ngữ của Game9K**: vi, en, zh, es, hi, ar, fr, pt, ru, ja, ko, it (`src/constants/locales.ts`).
+
+**Cách làm**
+
+| Phần | Ở đâu | Ghi chú |
+|---|---|---|
+| Chọn ngôn ngữ | `games/chip-courier/src/i18n.ts` | Giữ thứ tự cũ: `?lang=`, `<html lang>` của trang Game9K cha (cùng origin), cookie `language`, ngôn ngữ trình duyệt. Lấy 2 chữ đầu (`pt-BR` → `pt`); mã ngoài 12 ngôn ngữ dùng tiếng Anh. Đặt `<html lang>`, `dir` và `<title>` theo ngôn ngữ. |
+| Chữ | `src/locales/<mã>.ts`, 265 khoá mỗi ngôn ngữ | Mọi chữ người chơi thấy đi qua `t('khoá', { biến })`: màn tiêu đề, HUD (điểm, tem, máu, GPS, km/h), nút lái, gara (tên xe, đồ trên nóc, mô tả), nhiệm vụ, sổ tay, tên khu phố, khách và kiện hàng, màn tạm dừng, thẻ kết quả và câu của Chip, chữ nổi khi giao hàng hay va chạm, aria-label, phím tắt (phím Cách gọi theo từng ngôn ngữ: Space, Espace, スペース…). |
+| Số | `num()` và biến số trong `t()` | `Intl` theo ngôn ngữ: 1.250 (vi), 1,250 (en), 1 250 (fr), ١٬٢٥٠ (ar)… |
+| Tải | `vi`, `en` nằm trong `game.js`; 10 ngôn ngữ kia là `public/g/chip-courier/locales/<mã>.js` | Chỉ tải tệp của ngôn ngữ đang dùng, trước khi vẽ màn đầu (`main.tsx`); lỗi tải thì hiện tiếng Anh. Tên khu phố, xe, đồ trang trí, nhiệm vụ là getter nên luôn đọc đúng bảng chữ đã tải. |
+| Tiếng Ả Rập | `dir="rtl"` trên `<html>` | Bảng, thẻ và chữ chạy từ phải sang trái; bỏ giãn chữ để nét Ả Rập không đứt. Hàng bàn đạp trên điện thoại giữ `dir="ltr"`: nút Trái nằm bên trái và lái sang trái, ga ở tay phải; lái theo toạ độ ngón tay nên không đảo nghĩa. |
+| Font | `src/index.css` | Không tải font ngoài. Baloo 2 và Plus Jakarta Sans (chỉ Latin, Việt) vẫn đứng đầu; chữ Hán, Nhật, Hàn, Devanagari, Ả Rập rơi về font hệ thống hợp từng chữ viết (PingFang/Microsoft YaHei/Noto CJK, Hiragino/Yu Gothic, Apple SD Gothic Neo/Malgun Gothic, Kohinoor/Nirmala UI, Geeza Pro/Segoe UI/Noto Arabic…). |
+| Tên linh vật | mọi bảng chữ | Luôn là **Chip** chữ Latin (luật P12), kể cả trong tiếng Nhật, Hàn, Trung, Hindi, Ả Rập, Nga; đối thủ "Zoomy Blitz" và tên khách giữ chữ Latin. |
+
+**Kích thước:** `game.js` **242 kB gzip** (trước 237 kB: thêm bảng chữ vi, en và phần chọn ngôn ngữ), vẫn dưới mức 260 kB của test. Mỗi tệp `locales/<mã>.js` 12–20 kB, **5,4–6,2 kB gzip**, chỉ người chơi ngôn ngữ đó tải. Không thêm tệp font. `npm run perf:budget` đạt (game không nằm trong bundle Next.js).
+
+**Test** `tests/player/chip-courier-i18n.test.ts`: 12 ngôn ngữ khớp `localeCodes`; mỗi ngôn ngữ đủ mọi khoá, không rỗng, cùng biến `{…}` với tiếng Anh; 11 ngôn ngữ ngoài tiếng Việt không còn chữ chỉ tiếng Việt có; "Chip" đúng tên (`tools/i18n/chip-name.mjs`); nhãn nút và HUD đủ ngắn; mọi khoá trong mã có chữ, không khoá thừa, không còn `t(vi, en)` cũ; cách phát hiện ngôn ngữ giữ nguyên, mã lạ ra tiếng Anh; tiếng Ả Rập `rtl` nhưng hàng bàn đạp `ltr`; không font ngoài; mỗi tệp ngôn ngữ nhỏ, không gọi mạng, chữ Nhật không lọt vào `game.js`. Test cũ `tests/player/chip-courier.test.ts` vẫn giữ SDK `ready`, `round_start`, `round_end` như trước.
+
+**Ảnh** (`docs/nghiep-vu/anh/chip-giao-hang/i18n-*.webp`, tỉ lệ điểm ảnh 2):
+
+| | Màn tiêu đề | Đang chơi | Gara |
+|---|---|---|---|
+| 390×844 · en | ![](anh/chip-giao-hang/i18n-phone-en-1-title.webp) | ![](anh/chip-giao-hang/i18n-phone-en-2-play.webp) | ![](anh/chip-giao-hang/i18n-phone-en-3-garage.webp) |
+| 390×844 · ja | ![](anh/chip-giao-hang/i18n-phone-ja-1-title.webp) | ![](anh/chip-giao-hang/i18n-phone-ja-2-play.webp) | ![](anh/chip-giao-hang/i18n-phone-ja-3-garage.webp) |
+| 390×844 · ar | ![](anh/chip-giao-hang/i18n-phone-ar-1-title.webp) | ![](anh/chip-giao-hang/i18n-phone-ar-2-play.webp) | ![](anh/chip-giao-hang/i18n-phone-ar-3-garage.webp) |
+| 390×844 · hi | ![](anh/chip-giao-hang/i18n-phone-hi-1-title.webp) | ![](anh/chip-giao-hang/i18n-phone-hi-2-play.webp) | ![](anh/chip-giao-hang/i18n-phone-hi-3-garage.webp) |
+| 1440×900 · en | ![](anh/chip-giao-hang/i18n-desktop-en-1-title.webp) | ![](anh/chip-giao-hang/i18n-desktop-en-2-play.webp) | ![](anh/chip-giao-hang/i18n-desktop-en-3-garage.webp) |
+| 1440×900 · zh | ![](anh/chip-giao-hang/i18n-desktop-zh-1-title.webp) | ![](anh/chip-giao-hang/i18n-desktop-zh-2-play.webp) | ![](anh/chip-giao-hang/i18n-desktop-zh-3-garage.webp) |
+
+Đã chụp thêm 390×844 cho vi, zh, es, fr, pt, ru, ko, it (không lưu) và đo bằng Playwright: không chữ nào tràn khỏi nút, khỏi màn hình hay bị cắt ở màn tiêu đề, đang chơi, gara; không lỗi JavaScript, không yêu cầu nào ra ngoài site. Riêng dòng kiện hàng trên thẻ khách ở điện thoại ("KIỆN HÀNG · +150", "ПОСЫЛКА · +150") vẫn rút gọn bằng "…" như bản tiếng Việt trước đây (mục 5). Tiếng Ả Rập: bảng tiêu đề, gara, tạm dừng, kết quả chạy phải sang trái; HUD trong lúc lái giữ bố cục trái-phải như bảng đồng hồ xe (các khối đặt theo trái/phải sẽ chồng nhau nếu lật), chữ Ả Rập trong HUD vẫn đọc từ phải sang trái.
+
+Chỗ người bản ngữ nên đọc lại trước khi đưa lên kệ nổi bật: nhãn nút rất ngắn (ja "やり直し", ko "파손주의", es "IZQ./DER.", ar "مجددًا"), tên game ở từng ngôn ngữ (fr "Chip Livreur", es "Chip Mensajero", ar "Chip للتوصيل").
+
+Không đổi luật chơi, màn hay điểm; không cần SQL.

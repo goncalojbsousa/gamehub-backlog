@@ -32,7 +32,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             e.currentTarget.blur();
             onToggleMute();
           }}
-          aria-label={muted ? t('Bật âm thanh', 'Unmute') : t('Tắt âm thanh', 'Mute')}
+          aria-label={muted ? t('title.unmute') : t('title.mute')}
           className="group pointer-events-auto relative w-14 h-15 flex items-center justify-center cursor-pointer transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFF3B0]"
         >
           <svg
@@ -243,22 +243,19 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
         {/* Hàng 1: Chip và tên game */}
         <div className="relative z-10 flex flex-col items-center text-center pt-0.5">
           <h1 id="welcome-heading" className="sr-only">
-            {t('Chip Giao Hàng', 'Chip Courier')}
+            {t('title.chipCourier')}
           </h1>
           <div className="flex items-center justify-center gap-2 sm:gap-4">
             <ChipFox pose="wave" className="w-20 h-20 sm:w-28 sm:h-28 shrink-0 drop-shadow-[0_4px_0_rgba(58,26,10,0.3)] chip-bob" />
             <div className="flex flex-col items-start leading-none" aria-hidden="true">
               <span className="title-word title-gold text-[52px] sm:text-[72px]">CHIP</span>
               <span className="title-word title-lime text-[34px] sm:text-[48px] -mt-1">
-                {t('GIAO HÀNG', 'COURIER')}
+                {t('title.courier')}
               </span>
             </div>
           </div>
           <p className="mt-2 text-sm sm:text-[15px] font-extrabold text-[#4B1C08] leading-snug text-balance max-w-[490px]">
-            {t(
-              'Lái xe cùng Chip qua thị trấn kênh đào, giao từng kiện hàng đúng thứ tự trước khi hết giờ!',
-              'Drive with Chip through the canal town and deliver every parcel in order before time runs out!',
-            )}
+            {t('title.driveWithChipThrough')}
           </p>
         </div>
 
@@ -324,10 +321,10 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             <div
               className="font-display text-[#FFF8E3] text-sm sm:text-[15.5px] leading-tight font-bold drop-shadow-[0_2px_0_#6B1E08]"
             >
-              {t('Giao hàng tận tay', 'Deliver parcels')}
+              {t('title.deliverParcels')}
             </div>
             <p className="card-desc text-[#FFF6DE] text-[13px] sm:text-sm leading-snug font-bold text-balance drop-shadow-[0_1.5px_0_rgba(74,20,5,0.85)]">
-              {t('Theo mũi tên, dừng đèn đỏ, ném kiện hàng vào vòng của khách.', 'Follow the arrows, stop at red lights and toss parcels into the rings.')}
+              {t('title.followTheArrowsStop')}
             </p>
           </div>
 
@@ -373,10 +370,10 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             <div
               className="font-display text-[#FFF8E3] text-sm sm:text-[15.5px] leading-tight font-bold drop-shadow-[0_2px_0_#6B1E08]"
             >
-              {t('Ghi thật nhiều điểm', 'Score big')}
+              {t('title.scoreBig')}
             </div>
             <p className="card-desc text-[#FFF6DE] text-[13px] sm:text-sm leading-snug font-bold text-balance drop-shadow-[0_1.5px_0_rgba(74,20,5,0.85)]">
-              {t('Thả trúng tâm để nhân đôi điểm, gom tem đổi xe mới và đồ trang trí.', 'Hit bullseyes for 2× combos and collect stamps for new vans and toppers.')}
+              {t('title.hitBullseyesFor2')}
             </p>
           </div>
 
@@ -421,10 +418,10 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             <div
               className="font-display text-[#FFF8E3] text-sm sm:text-[15.5px] leading-tight font-bold drop-shadow-[0_2px_0_#6B1E08]"
             >
-              {t('Mở khu phố mới', 'Open new districts')}
+              {t('title.openNewDistricts')}
             </div>
             <p className="card-desc text-[#FFF6DE] text-[13px] sm:text-sm leading-snug font-bold text-balance drop-shadow-[0_1.5px_0_rgba(74,20,5,0.85)]">
-              {t('Giao hết trước khi hết giờ để được 3 sao và tới đảo mới.', 'Finish every stop in time to earn 3 stars and reach new islands.')}
+              {t('title.finishEveryStopIn')}
             </p>
           </div>
         </div>
@@ -432,49 +429,49 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
         {/* Row 3: Responsive Controls Row (Touch Pedals on Mobile, Keyboard on Desktop) */}
         <div className="relative z-10 flex sm:hidden items-center justify-center text-center text-[11.5px] font-extrabold text-[#4B1C08] -my-0.5">
           <span>
-            <span className="text-[#9E2B0A]">{t('Bàn đạp', 'Pedals')}</span> {t('chạy, rẽ, phanh', 'drive, turn, brake')} ·{' '}
-            <span className="text-[#9E2B0A]">{t('Chạm kiện hàng', 'Tap parcel')}</span> {t('để thả', 'to drop')}
+            <span className="text-[#9E2B0A]">{t('title.pedals')}</span> {t('title.driveTurnBrake')} ·{' '}
+            <span className="text-[#9E2B0A]">{t('title.tapParcel')}</span> {t('title.toDrop')}
           </span>
         </div>
         <div className="relative z-10 hidden sm:flex flex-nowrap items-center justify-center gap-x-1.5 text-center text-xs font-extrabold text-[#4B1C08] whitespace-nowrap -my-0.5">
           <span>
-            <span className="text-[#9E2B0A]">W/↑</span>{' '}{t('Chạy', 'Drive')}
+            <span className="text-[#9E2B0A]">W/↑</span>{' '}{t('title.drive')}
           </span>
           <span aria-hidden="true" className="text-[#8B4C20]">
             ·
           </span>
           <span>
-            <span className="text-[#9E2B0A]">S/↓</span>{' '}{t('Phanh', 'Brake')}
+            <span className="text-[#9E2B0A]">S/↓</span>{' '}{t('title.brake')}
           </span>
           <span aria-hidden="true" className="text-[#8B4C20]">
             ·
           </span>
           <span>
-            <span className="text-[#9E2B0A]">A/D</span>{' '}{t('Rẽ', 'Turn')}
+            <span className="text-[#9E2B0A]">A/D</span>{' '}{t('title.turn')}
           </span>
           <span aria-hidden="true" className="text-[#8B4C20]">
             ·
           </span>
           <span>
-            <span className="text-[#9E2B0A]">{t('Cách', 'Space')}</span>{' '}{t('Thả hàng', 'Drop')}
+            <span className="text-[#9E2B0A]">{t('title.space')}</span>{' '}{t('title.drop')}
           </span>
           <span aria-hidden="true" className="text-[#8B4C20]">
             ·
           </span>
           <span>
-            <span className="text-[#9E2B0A]">Shift</span>{' '}{t('Tăng tốc', 'Boost')}
+            <span className="text-[#9E2B0A]">Shift</span>{' '}{t('title.boost')}
           </span>
           <span aria-hidden="true" className="text-[#8B4C20]">
             ·
           </span>
           <span>
-            <span className="text-[#9E2B0A]">Q</span>{' '}{t('Còi', 'Horn')}
+            <span className="text-[#9E2B0A]">Q</span>{' '}{t('title.horn')}
           </span>
           <span aria-hidden="true" className="text-[#8B4C20]">
             ·
           </span>
           <span>
-            <span className="text-[#9E2B0A]">Esc</span>{' '}{t('Tạm dừng', 'Pause')}
+            <span className="text-[#9E2B0A]">Esc</span>{' '}{t('title.pause')}
           </span>
         </div>
 
@@ -556,7 +553,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             <span
               className="font-display text-[#FFF8E3] text-2xl sm:text-[30px] font-bold tracking-[0.06em] drop-shadow-[0_3px_0_#8B290D] group-hover:scale-[1.02] transition-transform"
             >
-              {t('BẮT ĐẦU', 'START')}
+              {t('title.start')}
             </span>
           </span>
         </button>

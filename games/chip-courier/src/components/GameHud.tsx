@@ -242,7 +242,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   const showMobileBanner =
     Boolean(hud.bannerEvent) &&
     hud.countdownStage === null &&
-    hud.bannerEvent?.label !== t('Xuất phát tên lửa!', 'Rocket Start!');
+    hud.bannerEvent?.label !== t('hud.rocketStart');
 
   const activeRewardPoints =
     hud.nextParcelKind === ParcelKind.Large
@@ -442,7 +442,9 @@ export const GameHud: React.FC<GameHudProps> = ({
   }, [minimapRef]);
 
   return (
-    <div className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-4 select-none">
+    // HUD giữ bố cục trái-phải như bảng đồng hồ xe kể cả với tiếng Ả Rập (các khối đặt tuyệt đối
+    // theo left/right sẽ chồng lên nhau nếu lật); chữ Ả Rập bên trong vẫn đọc từ phải sang trái.
+    <div dir="ltr" className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-2.5 sm:p-4 select-none">
       {/* Subtle low-HP warm peripheral border cue */}
       {isCriticalHealth && (
         <div
@@ -504,7 +506,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   </svg>
                   <span
                     className="absolute inset-0 flex items-center justify-center pt-1 md:pt-1.5 arcade-stroke text-white text-sm md:text-2xl leading-none"
-                    aria-label={t(`Màn ${hud.level}`, `Stage ${hud.level}`)}
+                    aria-label={t('hud.stage', { level: hud.level })}
                   >
                     {hud.level}
                   </span>
@@ -512,7 +514,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
                 <div
                   className="arcade-pill-brown rounded-full h-8 md:h-10 w-[78px] sm:w-28 md:w-40 relative overflow-hidden flex items-center justify-end pr-2 md:pr-3.5 pl-4 md:pl-6"
-                  aria-label={t(`Đã giao ${hud.deliveredCount}/${hud.totalStops}`, `Deliveries ${hud.deliveredCount} of ${hud.totalStops}`)}
+                  aria-label={t('hud.deliveriesOf', { deliveredCount: hud.deliveredCount, totalStops: hud.totalStops })}
                 >
                   <div
                     className={`absolute left-0 top-0 bottom-0 arcade-bar-gold transition-all duration-200 ${
@@ -532,7 +534,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
                 <div
                   className="arcade-pill-brown rounded-full h-8 md:h-10 min-w-[64px] sm:min-w-[96px] md:min-w-[148px] pl-4 md:pl-6 pr-2.5 md:pr-4 flex items-center justify-center gap-1"
-                  aria-label={t(`${hud.stamps} tem, ${hud.score} điểm`, `Stamps ${hud.stamps}, Score ${hud.score}`)}
+                  aria-label={t('hud.stampsScore', { stamps: hud.stamps, score: hud.score })}
                 >
                   <span className="arcade-stroke text-white text-sm sm:text-lg md:text-2xl leading-none">
                     {num(hud.stamps)}
@@ -573,7 +575,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                 <div
                   className="arcade-pill-brown rounded-l-full rounded-r-xl h-8 md:h-10 min-w-[54px] md:min-w-[110px] pl-3.5 md:pl-5 pr-2.5 md:pr-4 flex items-center justify-center gap-1"
                   aria-label={`Van integrity ${hud.health} of ${hud.maxHealth}${
-                    hud.hasBumperShield ? t(', đang có khiên', ', bumper shield active') : ''
+                    hud.hasBumperShield ? t('hud.bumperShieldActive') : ''
                   }`}
                 >
                   <span
@@ -586,7 +588,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   {hud.hasBumperShield && (
                     <span
                       className="w-2.5 h-2.5 md:w-3.5 md:h-3.5 rounded-full bg-[#38bdf8] border-2 border-[#140c04] shrink-0"
-                      title={t('Đang có khiên chắn', 'Bumper Shield Active')}
+                      title={t('hud.bumperShieldActive2')}
                     />
                   )}
                 </div>
@@ -594,8 +596,8 @@ export const GameHud: React.FC<GameHudProps> = ({
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label={t('Tạm dừng [P]', 'Pause game [P]')}
-                  title={t('Tạm dừng [P]', 'Pause [P]')}
+                  aria-label={t('hud.pauseGameP')}
+                  title={t('hud.pauseP')}
                   onClick={(e) => {
                     e.currentTarget.blur();
                     onPause();
@@ -634,8 +636,8 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Tăng tốc [Shift]', 'Trigger turbo boost wheel [Shift]')}
-                title={t('Tăng tốc [Shift]', 'Turbo Boost [Shift]')}
+                aria-label={t('hud.triggerTurboBoostWheel')}
+                title={t('hud.turboBoostShift')}
                 onClick={(e) => {
                   e.currentTarget.blur();
                   touchControls.boostPulse = true;
@@ -660,7 +662,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   />
                 </svg>
                 <span className="-mt-1.5 arcade-stroke-sm text-white text-sm sm:text-base uppercase leading-none">
-                  {hud.isBoosting ? t('ĐANG BẬT', 'ACTIVE') : t('TĂNG TỐC', 'TURBO')}
+                  {hud.isBoosting ? t('hud.active') : t('hud.turbo')}
                 </span>
               </button>
 
@@ -668,8 +670,8 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Chơi lại màn [R]', 'Restart level [R]')}
-                title={t('Chơi lại màn [R]', 'Restart Stage [R]')}
+                aria-label={t('hud.restartLevelR')}
+                title={t('hud.restartStageR')}
                 onClick={(e) => {
                   e.currentTarget.blur();
                   onRestart();
@@ -724,7 +726,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   <circle cx="33" cy="38" r="1.5" fill="#475569" />
                 </svg>
                 <span className="-mt-1 md:-mt-1.5 arcade-stroke-sm text-white text-[11px] md:text-base uppercase leading-none">
-                  {t('LÀM LẠI', 'RETRY')}
+                  {t('hud.retry')}
                 </span>
               </button>
 
@@ -732,8 +734,8 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Nhiệm vụ và luật chơi [J]', 'Open shift quests and rules [J]')}
-                title={t('Nhiệm vụ và luật chơi [J]', 'Shift Quests & Handbook [J]')}
+                aria-label={t('hud.openShiftQuestsAnd')}
+                title={t('hud.shiftQuestsHandbookJ')}
                 onClick={(e) => {
                   e.currentTarget.blur();
                   onOpenQuests();
@@ -802,7 +804,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   />
                 </svg>
                 <span className="-mt-1 md:-mt-1.5 arcade-stroke-sm text-white text-[11px] md:text-base uppercase leading-none">
-                  {t('NHIỆM VỤ', 'QUESTS')}
+                  {t('hud.quests')}
                 </span>
               </button>
             </div>
@@ -813,7 +815,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             {hud.isWrongWay && (
               <div className="arcade-pill-brown border-[#1d1205] rounded-full px-4 py-1.5 flex items-center gap-2.5 whitespace-nowrap">
                 <span className="arcade-stroke-sm text-[#ff4d5a] text-sm sm:text-base">
-                  {t('NGƯỢC CHIỀU! ĐI BÊN PHẢI', 'WRONG WAY! KEEP RIGHT')}
+                  {t('hud.wrongWayKeepRight')}
                 </span>
                 <span className="w-16 h-3 bg-black/50 rounded-full overflow-hidden border-2 border-[#1d1205]">
                   <span
@@ -856,8 +858,8 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={t('Tăng tốc [Shift]', 'Activate turbo boost [Shift]')}
-              title={t('Tăng tốc [Shift]', 'Turbo Boost [Shift]')}
+              aria-label={t('hud.activateTurboBoostShift')}
+              title={t('hud.turboBoostShift')}
               onClick={(e) => {
                 e.currentTarget.blur();
                 touchControls.boostPulse = true;
@@ -868,7 +870,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               <div
                 className="bg-[#493214] border-[2.5px] border-[#1d1205] rounded-full px-5 py-1 relative overflow-hidden flex items-center gap-2"
                 role="progressbar"
-                aria-label={t('Mức tăng tốc', 'Turbo boost charge')}
+                aria-label={t('hud.turboBoostCharge')}
                 aria-valuenow={boostPct}
                 aria-valuemin={0}
                 aria-valuemax={100}
@@ -893,7 +895,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                           : 'text-amber-200/80'
                   }`}
                 >
-                  {hud.isFever ? t('X2!', 'FEVER!') : t('TĂNG TỐC', 'BOOST')}
+                  {hud.isFever ? t('hud.fever') : t('hud.boost')}
                 </span>
               </div>
             </button>
@@ -926,7 +928,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                 className={`arcade-stroke text-base sm:text-xl md:text-2xl leading-none ${
                   isLowTime ? 'text-[#ff5964]' : 'text-white'
                 }`}
-                aria-label={t(`Còn ${hud.timeRemainingSec} giây`, `${hud.timeRemainingSec} seconds left`)}
+                aria-label={t('hud.secondsLeft', { timeRemainingSec: hud.timeRemainingSec })}
               >
                 {formatClock(hud.timeRemainingSec)}
               </span>
@@ -934,16 +936,16 @@ export const GameHud: React.FC<GameHudProps> = ({
 
             <div className="mt-0.5 md:mt-1 arcade-pill-brown rounded-full px-2.5 md:px-3 py-0.5 flex items-center gap-1.5 md:gap-2">
               <span className="arcade-stroke-sm text-[#ffee1f] text-[10px] md:text-xs leading-none">
-                {num(hud.score)} {t('ĐIỂM', 'PTS')}
+                {num(hud.score)} {t('hud.pts')}
               </span>
               {hud.greenWaveTimer > 0 && (
                 <span className="arcade-stroke-sm text-[#6bf25c] text-[10px] md:text-xs leading-none">
-                  · {t('SÓNG XANH', 'WAVE')}
+                  · {t('hud.wave')}
                 </span>
               )}
               {hud.ticketsCount > 0 && (
                 <span className="arcade-stroke-sm text-[#ff6b78] text-[10px] md:text-xs leading-none">
-                  · {hud.ticketsCount} {t('PHẠT', 'TKT')}
+                  · {hud.ticketsCount} {t('hud.tkt')}
                 </span>
               )}
             </div>
@@ -981,9 +983,9 @@ export const GameHud: React.FC<GameHudProps> = ({
               <span className="arcade-stroke-sm text-[#ffee1f] text-[10px] sm:text-xs uppercase tracking-wider leading-none mb-1">
                 {hud.countdownStage === 0
                   ? hud.rocketStartStatus === 'launched'
-                    ? t('XUẤT PHÁT TÊN LỬA!', 'TURBO ROCKET LAUNCH!')
-                    : t('BẮT ĐẦU GIAO HÀNG!', 'SHIFT STARTED!')
-                  : t(`MÀN ${hud.level} · ${hud.districtName}`, `STAGE ${hud.level} · ${hud.districtName}`)}
+                    ? t('hud.turboRocketLaunch')
+                    : t('hud.shiftStarted')
+                  : t('hud.stage2', { level: hud.level, districtName: hud.districtName })}
               </span>
               <span
                 className={`arcade-stroke-lg leading-none ${
@@ -994,7 +996,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                       : 'text-[#ffee1f] text-6xl sm:text-7xl'
                 }`}
               >
-                {hud.countdownStage === 0 ? t('ĐI!', 'GO!') : hud.countdownStage}
+                {hud.countdownStage === 0 ? t('hud.go') : hud.countdownStage}
               </span>
             </div>
           </div>
@@ -1013,20 +1015,20 @@ export const GameHud: React.FC<GameHudProps> = ({
                 }`}
               >
                 {hud.rocketStartStatus === 'primed' ? (
-                  t('ĐÃ NẠP ĐÀ! GIỮ TIẾP!', 'ROCKET START CHARGED! KEEP HOLDING!')
+                  t('hud.rocketStartChargedKeep')
                 ) : hud.rocketStartStatus === 'sputter' ? (
-                  t('SỚM QUÁ! THẢ RA RỒI GIỮ LÚC SỐ 1!', 'TOO EARLY! RELEASE & HOLD ON 1!')
+                  t('hud.tooEarlyReleaseHold')
                 ) : hud.countdownStage === 1 ? (
                   <>
                     <span className="md:hidden">
-                      {t('GIỮ MÀN HÌNH NGAY ĐỂ XUẤT PHÁT TÊN LỬA!', 'HOLD THE SCREEN NOW FOR A ROCKET START!')}
+                      {t('hud.holdTheScreenNow')}
                     </span>
                     <span className="hidden md:inline">
-                      {t('GIỮ GA [W / ▲] NGAY ĐỂ XUẤT PHÁT TÊN LỬA!', 'HOLD GAS [W / ▲] NOW FOR A ROCKET START!')}
+                      {t('hud.holdGasWNow')}
                     </span>
                   </>
                 ) : (
-                  t('XEM ĐƯỜNG ĐI · GIỮ GA LÚC SỐ 1!', 'SPOT YOUR ROUTE · READY ON 1!')
+                  t('hud.spotYourRouteReady')
                 )}
               </span>
             </div>
@@ -1046,8 +1048,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label={muted ? t('Bật âm thanh [M]', 'Unmute audio [M]') : t('Tắt âm thanh [M]', 'Mute audio [M]')}
-            title={t('Bật/tắt âm thanh [M]', 'Mute / Unmute [M]')}
+            aria-label={muted ? t('hud.unmuteAudioM') : t('hud.muteAudioM')}
+            title={t('hud.muteUnmuteM')}
             onClick={(e) => {
               e.currentTarget.blur();
               onToggleMute();
@@ -1092,8 +1094,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label={t('Bấm còi [Q]', 'Honk musical horn [Q]')}
-            title={t('Còi [Q]: xe máy chậm lại, vịt con đi nhanh hơn', 'Musical Horn [Q] — Calms Scooters & Hurries Ducklings!')}
+            aria-label={t('hud.honkMusicalHornQ')}
+            title={t('hud.musicalHornQCalms')}
             onClick={(e) => {
               e.currentTarget.blur();
               touchControls.hornPulse = true;
@@ -1121,7 +1123,7 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label={t('Giao hàng cho khách [Cách]', 'Deliver parcel to active stop [Space]')}
+            aria-label={t('hud.deliverParcelToActive')}
             onClick={(e) => {
               e.currentTarget.blur();
               touchControls.deliverPulse = true;
@@ -1184,7 +1186,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   </div>
                   <div className="text-[11px] font-extrabold text-[#5c3809] truncate mt-0.5 max-w-[175px]">
                     {hud.nextParcelKind === ParcelKind.HotExpress
-                      ? t(`NÓNG (${Math.round(hud.thermalPct * 100)}%) · ${hud.nextParcelLabel}`, `HOT (${Math.round(hud.thermalPct * 100)}%) · ${hud.nextParcelLabel}`)
+                      ? t('hud.hot', { n: Math.round(hud.thermalPct * 100), nextParcelLabel: hud.nextParcelLabel })
                       : hud.nextParcelLabel}
                   </div>
                 </div>
@@ -1218,20 +1220,20 @@ export const GameHud: React.FC<GameHudProps> = ({
 
               <span className="arcade-stroke-sm text-white text-lg leading-none whitespace-nowrap">
                 {hud.needsBrakeForLarge
-                  ? t(`PHANH [S/↓] · +${activeRewardPoints}`, `BRAKE [S/↓] · +${activeRewardPoints}`)
+                  ? t('hud.brakeS', { activeRewardPoints })
                   : hud.canBullseyeToss
-                    ? t(`TRÚNG TÂM [CÁCH]! · +${activeRewardPoints + 85}`, `BULLSEYE [SPACE]! · +${activeRewardPoints + 85}`)
+                    ? t('hud.bullseyeSpace', { n: activeRewardPoints + 85 })
                     : hud.canExpressToss
-                      ? t(`GIAO [CÁCH] · +${activeRewardPoints}`, `DELIVER [SPACE] · +${activeRewardPoints}`)
+                      ? t('hud.deliverSpace', { activeRewardPoints })
                       : hud.nextParcelKind === ParcelKind.Large
-                        ? t(`THÙNG LỚN · +${activeRewardPoints}`, `LARGE CRATE · +${activeRewardPoints}`)
+                        ? t('hud.largeCrate', { activeRewardPoints })
                         : hud.nextParcelKind === ParcelKind.HotExpress
-                          ? t(`ĐỒ NÓNG · +${activeRewardPoints}`, `HOT EXPRESS · +${activeRewardPoints}`)
+                          ? t('hud.hotExpress', { activeRewardPoints })
                           : hud.nextParcelKind === ParcelKind.Fragile
                             ? hud.fragileIntact
-                              ? t(`DỄ VỠ · +${activeRewardPoints}`, `FRAGILE · +${activeRewardPoints}`)
-                              : t(`BỊ VA · +${activeRewardPoints}`, `BUMPED · +${activeRewardPoints}`)
-                            : t(`NÉM [CÁCH] · +${activeRewardPoints}`, `TOSS [SPACE] · +${activeRewardPoints}`)}
+                              ? t('hud.fragile', { activeRewardPoints })
+                              : t('hud.bumped', { activeRewardPoints })
+                            : t('hud.tossSpace', { activeRewardPoints })}
               </span>
             </div>
           </button>
@@ -1239,8 +1241,8 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             tabIndex={-1}
-            aria-label={t('Mở gara [G]', 'Open garage [G]')}
-            title={t('Gara: xe và đồ trang trí [G]', 'Garage: vans and toppers [G]')}
+            aria-label={t('hud.openGarageG')}
+            title={t('hud.garageVansAndToppers')}
             onClick={(e) => {
               e.currentTarget.blur();
               onOpenShop();
@@ -1300,7 +1302,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               />
             </svg>
             <span className="-mt-2.5 arcade-stroke-sm text-white text-base uppercase leading-tight">
-              {t('GARA', 'GARAGE')}
+              {t('hud.garage')}
             </span>
           </button>
         </div>
@@ -1317,7 +1319,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               {hud.isWrongWay ? (
                 <div className="arcade-pill-brown border-[#1d1205] rounded-full px-2.5 py-0.5 flex items-center gap-1.5 whitespace-nowrap">
                   <span className="arcade-stroke-sm text-[#ff4d5a] text-[11px] leading-none">
-                    {t('NGƯỢC CHIỀU · ĐI BÊN PHẢI', 'WRONG WAY · KEEP RIGHT')}
+                    {t('hud.wrongWayKeepRight2')}
                   </span>
                   <span className="w-10 h-2 bg-black/50 rounded-full overflow-hidden border border-[#1d1205]">
                     <span
@@ -1354,7 +1356,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={muted ? t('Bật âm thanh', 'Unmute audio') : t('Tắt âm thanh', 'Mute audio')}
+              aria-label={muted ? t('hud.unmuteAudio') : t('hud.muteAudio')}
               onClick={(e) => {
                 e.currentTarget.blur();
                 onToggleMute();
@@ -1399,7 +1401,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={t('Bấm còi', 'Honk musical horn')}
+              aria-label={t('hud.honkMusicalHorn')}
               onPointerDown={(e) => {
                 e.preventDefault();
                 touchControls.hornPulse = true;
@@ -1426,7 +1428,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={t('Chạm để giao hàng cho khách', 'Tap to deliver parcel to active stop')}
+              aria-label={t('hud.tapToDeliverParcel')}
               onPointerDown={(e) => {
                 e.preventDefault();
                 touchControls.deliverPulse = true;
@@ -1444,21 +1446,21 @@ export const GameHud: React.FC<GameHudProps> = ({
                   </div>
                   <div className="arcade-stroke-sm text-white text-[11px] leading-tight truncate">
                     {hud.needsBrakeForLarge
-                      ? t(`GIỮ PHANH · +${activeRewardPoints}`, `HOLD BRAKE · +${activeRewardPoints}`)
+                      ? t('hud.holdBrake', { activeRewardPoints })
                       : hud.canBullseyeToss
-                        ? t(`CHẠM TRÚNG TÂM! +${activeRewardPoints + 85}`, `BULLSEYE TAP! +${activeRewardPoints + 85}`)
+                        ? t('hud.bullseyeTap', { n: activeRewardPoints + 85 })
                         : hud.canExpressToss
-                          ? t(`CHẠM ĐỂ GIAO! +${activeRewardPoints}`, `TAP TO DELIVER! +${activeRewardPoints}`)
+                          ? t('hud.tapToDeliver', { activeRewardPoints })
                           : `${
                               hud.nextParcelKind === ParcelKind.Large
-                                ? t('THÙNG', 'CRATE')
+                                ? t('hud.crate')
                                 : hud.nextParcelKind === ParcelKind.HotExpress
-                                  ? t(`NÓNG ${Math.round(hud.thermalPct * 100)}%`, `HOT ${Math.round(hud.thermalPct * 100)}%`)
+                                  ? t('hud.hot2', { n: Math.round(hud.thermalPct * 100) })
                                   : hud.nextParcelKind === ParcelKind.Fragile
                                     ? hud.fragileIntact
-                                      ? t('DỄ VỠ', 'FRAGILE')
-                                      : t('BỊ VA', 'BUMPED')
-                                    : t('KIỆN HÀNG', 'PARCEL')
+                                      ? t('hud.fragile2')
+                                      : t('hud.bumped2')
+                                    : t('hud.parcel')
                             } · +${activeRewardPoints}`}
                   </div>
                 </div>
@@ -1490,7 +1492,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={t('Mở gara', 'Open garage shop')}
+              aria-label={t('hud.openGarageShop')}
               onClick={(e) => {
                 e.currentTarget.blur();
                 onOpenShop();
@@ -1553,12 +1555,13 @@ export const GameHud: React.FC<GameHudProps> = ({
           </div>
 
           {/* Lower Dual-Thumb Arcade Driving Row: [◀ STEER RIGHT ▶] + [BOOST] + [BRAKE ▼ | DRIVE ▲] */}
-          <div className="flex items-stretch gap-1.5 w-full">
+          {/* dir="ltr" cả với tiếng Ả Rập: nút Trái luôn ở bên trái và lái sang trái, ga luôn ở tay phải. */}
+          <div dir="ltr" className="flex items-stretch gap-1.5 w-full">
             {/* Left Thumb Slide-Capable Steering Rocker */}
             <div
               ref={steerRockerRef}
               role="group"
-              aria-label={t('Nút lái', 'Steering controls')}
+              aria-label={t('hud.steeringControls')}
               onPointerDown={(e) => {
                 e.preventDefault();
                 steerPointerIdRef.current = e.pointerId;
@@ -1587,23 +1590,23 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Rẽ trái', 'Steer left')}
+                aria-label={t('hud.steerLeft')}
                 className={`arcade-btn-gold h-[56px] rounded-2xl flex items-center justify-center cursor-pointer transition-transform ${
                   steerUiSide === 'left' ? 'translate-y-0.5 brightness-110' : ''
                 }`}
               >
-                <span className="arcade-stroke-sm text-white text-xs">{t('TRÁI', 'LEFT')}</span>
+                <span className="arcade-stroke-sm text-white text-xs">{t('hud.left')}</span>
               </button>
 
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Rẽ phải', 'Steer right')}
+                aria-label={t('hud.steerRight')}
                 className={`arcade-btn-gold h-[56px] rounded-2xl flex items-center justify-center cursor-pointer transition-transform ${
                   steerUiSide === 'right' ? 'translate-y-0.5 brightness-110' : ''
                 }`}
               >
-                <span className="arcade-stroke-sm text-white text-xs">{t('PHẢI', 'RIGHT')}</span>
+                <span className="arcade-stroke-sm text-white text-xs">{t('hud.right')}</span>
               </button>
             </div>
 
@@ -1611,7 +1614,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             <button
               type="button"
               tabIndex={-1}
-              aria-label={t('Tăng tốc', 'Activate mobile turbo boost')}
+              aria-label={t('hud.activateMobileTurboBoost')}
               onPointerDown={(e) => {
                 e.preventDefault();
                 touchControls.boostPulse = true;
@@ -1639,7 +1642,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                           : 'text-amber-200/80'
                   }`}
                 >
-                  {hud.isFever ? t('X2!', 'FEVER!') : t('TĂNG TỐC', 'BOOST')}
+                  {hud.isFever ? t('hud.fever') : t('hud.boost')}
                 </span>
               </div>
             </button>
@@ -1649,7 +1652,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Giữ phanh', 'Hold brake')}
+                aria-label={t('hud.holdBrake2')}
                 onPointerDown={(e) => {
                   e.preventDefault();
                   brakePointerIdRef.current = e.pointerId;
@@ -1678,17 +1681,17 @@ export const GameHud: React.FC<GameHudProps> = ({
                 }`}
               >
                 <span className="arcade-stroke-sm text-[#ff5964] text-xs leading-none">
-                  {t('PHANH', 'BRAKE')}
+                  {t('hud.brake')}
                 </span>
                 <span className="text-[10px] font-extrabold text-[#493214] leading-tight mt-0.5">
-                  {t('DỪNG', 'STOP')}
+                  {t('hud.stop')}
                 </span>
               </button>
 
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label={t('Giữ ga để chạy', 'Hold gas pedal to drive')}
+                aria-label={t('hud.holdGasPedalTo')}
                 onPointerDown={(e) => {
                   e.preventDefault();
                   gasPointerIdRef.current = e.pointerId;
@@ -1717,10 +1720,10 @@ export const GameHud: React.FC<GameHudProps> = ({
                 }`}
               >
                 <span className="arcade-stroke-sm text-white text-sm leading-none">
-                  {t('CHẠY', 'DRIVE')}
+                  {t('hud.drive')}
                 </span>
                 <span className="text-[10px] font-extrabold text-[#0b3b12] leading-tight mt-0.5">
-                  {t('GA ▲', 'GO ▲')}
+                  {t('hud.go2')}
                 </span>
               </button>
             </div>
@@ -1738,15 +1741,15 @@ export const GameHud: React.FC<GameHudProps> = ({
             width={106}
             height={106}
             data-testid="hud-minimap"
-            aria-label={t('Bản đồ đường giao hàng', 'Courier GPS route minimap')}
+            aria-label={t('hud.courierGpsRouteMinimap')}
             className="block w-[72px] h-[72px] md:w-[106px] md:h-[106px] rounded-lg md:rounded-xl border-2 border-[#140c04]"
           />
           <div className="w-full flex items-center justify-between px-1 md:px-1.5 pt-0.5 md:pt-1">
             <span className="arcade-stroke-sm text-[#ffee1f] text-[9px] md:text-xs leading-none">
-              GPS
+              {t('hud.gps')}
             </span>
             <span className="arcade-stroke-sm text-white text-[9px] md:text-xs leading-none">
-              {hud.speedKmh} KM/H
+              {t('hud.speed', { kmh: hud.speedKmh })}
             </span>
           </div>
         </div>

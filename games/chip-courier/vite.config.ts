@@ -27,7 +27,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         entryFileNames: 'game.js',
-        chunkFileNames: '[name].js',
+        chunkFileNames: (c) => (c.facadeModuleId?.includes('/src/locales/') ? 'locales/[name].js' : '[name].js'),
         assetFileNames: (info) =>
           (info.names?.[0] ?? '').endsWith('.woff2') ? 'fonts/[name][extname]' : 'game[extname]',
       },

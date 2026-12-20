@@ -42,13 +42,13 @@ export const GarageShopModal: React.FC<GarageShopModalProps> = ({
         <div className="arcade-pill-brown rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
           <div>
             <div className="text-xs font-extrabold text-[#ffee1f] tracking-wide">
-              {t('Đổi tem lấy xe và đồ trang trí', 'Trade stamps for vans and toppers')}
+              {t('garage.tradeStampsForVans')}
             </div>
             <h2
               id="garage-shop-heading"
               className="arcade-stroke text-white text-2xl sm:text-3xl leading-tight"
             >
-              {t('GARA CỦA CHIP', "CHIP'S GARAGE")}
+              {t('garage.chipSGarage')}
             </h2>
           </div>
 
@@ -56,7 +56,7 @@ export const GarageShopModal: React.FC<GarageShopModalProps> = ({
             <StampIcon className="w-4 h-5" />
             <span
               className="arcade-stroke-sm text-[#ffe524] text-base leading-none"
-              aria-label={t(`${num(progression.stamps)} tem giao hàng`, `${num(progression.stamps)} delivery stamps`)}
+              aria-label={t('garage.deliveryStamps', { stamps: progression.stamps })}
             >
               {num(progression.stamps)}
             </span>
@@ -66,12 +66,12 @@ export const GarageShopModal: React.FC<GarageShopModalProps> = ({
         <div
           className="grid grid-cols-2 gap-2"
           role="tablist"
-          aria-label={t('Mục trong gara', 'Garage sections')}
+          aria-label={t('garage.garageSections')}
         >
           {(
             [
-              { id: 'fleet', label: t('XE GIAO HÀNG', 'VANS') },
-              { id: 'toppers', label: t('ĐỒ TRÊN NÓC', 'ROOF TOPPERS') },
+              { id: 'fleet', label: t('garage.vans') },
+              { id: 'toppers', label: t('garage.roofToppers') },
             ] as { id: ShopTab; label: string }[]
           ).map((item) => {
             const active = tab === item.id;
@@ -146,10 +146,10 @@ export const GarageShopModal: React.FC<GarageShopModalProps> = ({
                     >
                       <span className="arcade-stroke-sm text-white text-sm">
                         {equipped
-                          ? t('ĐANG DÙNG', 'EQUIPPED')
+                          ? t('garage.equipped')
                           : owned
-                            ? t('DÙNG XE NÀY', 'USE THIS VAN')
-                            : t(`ĐỔI · ${num(v.costStamps)} TEM`, `UNLOCK · ${num(v.costStamps)} STAMPS`)}
+                            ? t('garage.useThisVan')
+                            : t('garage.unlockStamps', { costStamps: v.costStamps })}
                       </span>
                     </button>
                   </div>
@@ -201,10 +201,10 @@ export const GarageShopModal: React.FC<GarageShopModalProps> = ({
                     >
                       <span className="arcade-stroke-sm text-white text-sm">
                         {equipped
-                          ? t('ĐANG DÙNG', 'EQUIPPED')
+                          ? t('garage.equipped')
                           : owned
-                            ? t('GẮN LÊN NÓC', 'USE TOPPER')
-                            : t(`ĐỔI · ${num(tp.costStamps)} TEM`, `UNLOCK · ${num(tp.costStamps)} STAMPS`)}
+                            ? t('garage.useTopper')
+                            : t('garage.unlockStamps', { costStamps: tp.costStamps })}
                       </span>
                     </button>
                   </div>
@@ -224,7 +224,7 @@ export const GarageShopModal: React.FC<GarageShopModalProps> = ({
           className="arcade-btn-cream w-full py-3 px-5 rounded-2xl cursor-pointer"
         >
           <span className="arcade-stroke text-white text-lg">
-            {t('QUAY LẠI GIAO HÀNG', 'BACK TO DELIVERIES')}
+            {t('garage.backToDeliveries')}
           </span>
         </button>
       </div>
