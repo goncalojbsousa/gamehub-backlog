@@ -5,10 +5,10 @@
  * cannot slip in unnoticed; a word that is not English stays only in EXCEPTIONS, with its reason.
  */
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import config, { MOVED, MOVED_TREES, OWN_GAME_SLUGS, PLANET_IMAGES } from '../../next.config.mjs';
+import config, { API_RENAMES, MOVED, MOVED_TREES, OWN_GAME_SLUGS, PLANET_IMAGES } from '../../next.config.mjs';
 import { ownGames, playPath } from '../../src/data/own-games';
 import { SITEMAP_PAGES } from '../../src/lib/seo/sitemap';
 import { SEASON_PATH } from '../../src/lib/love-season/campaign';
@@ -36,7 +36,9 @@ const APPROVED = new Set(
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
     sunshade trophy blossom back build
-    moments moment composer open mute mutes reports`.split(/\s+/).filter(Boolean),
+    moments moment composer open mute mutes reports
+    logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
+    complete current role unlink`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -55,19 +57,6 @@ const EXCEPTIONS: Record<string, string> = {
     fx: 'Effects helper public/g/fx.js.',
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
-    // Legacy API routes in camelCase (before 12/2026). Internal: only the site's own code calls
-    // them, players never see or share them and search engines do not index /api/. Renaming
-    // them means changing every caller at once; left for a later pass, see doc 46.
-    ...Object.fromEntries(
-        `banUser checkBanStatus checkUserHasGames checkUsername completeSteamLink createReview deleteReview
-        getAllGameStatusByUserId getCurrentUser getGameByIds getGameRating getGameReviews getGameStatus getInitialData
-        getLogs getMultipleGameStatus getReviews getStats getUserByUsername getUserData getUserLogs getUserReview
-        getUserReviewCount getUserReviews getUserRole getUsers removeGameStatus testSecurity unbanUser unlinkSteam
-        updateGameStatus updateProfile updateReview`
-            .split(/\s+/)
-            .filter(Boolean)
-            .map((s) => [s, 'Legacy internal API in camelCase (doc 46).']),
-    ),
 };
 
 /**
@@ -190,6 +179,37 @@ test('renamed addresses: the old one is gone and redirects permanently to the ne
             assert.equal(find(`/planets/${id}-${size}.webp`)?.destination, `/planets/${name}-${size}.webp`);
         }
     }
+});
+
+test('URL-1: the 33 camelCase API routes moved, and each old address is rewritten to the new one', async () => {
+    const renames = API_RENAMES as [string, string][];
+    assert.equal(renames.length, 33);
+    const rewrites = (await config.rewrites!()) as Array<{ source: string; destination: string }>;
+    for (const [from, to] of renames) {
+        assert.match(from, /^\/api\/[a-z]+\/[a-z]+[A-Z][A-Za-z]*$/, from);
+        assert.deepEqual(to.split('/').filter(Boolean).flatMap(problems), [], to);
+        assert.equal(to.split('/').slice(0, 3).join('/'), from.split('/').slice(0, 3).join('/'), `${from} keeps its folder`);
+        assert.ok(existsSync(`src/app${to}/route.ts`), `${to} has a route`);
+        assert.equal(existsSync(`src/app${from}`), false, `${from} should have moved`);
+        // A rewrite, not a redirect: a POST keeps its body and the page's cookies on the same request.
+        assert.ok(rewrites.some((r) => r.source === from && r.destination === to), `${from} is rewritten to ${to}`);
+    }
+    assert.equal(new Set(renames.map(([, to]) => to)).size, renames.length, 'two old routes share a new address');
+});
+
+test('URL-1: no code in src/ calls an old camelCase API address', () => {
+    const old = new RegExp(`(${(API_RENAMES as [string, string][]).map(([from]) => from).join('|')})(?![A-Za-z])`);
+    const offenders: string[] = [];
+    const walk = (dir: string) => {
+        for (const name of readdirSync(dir)) {
+            const f = path.join(dir, name);
+            if (statSync(f).isDirectory()) walk(f);
+            else if (/\.(ts|tsx|js|mjs|json)$/.test(name) && old.test(readFileSync(f, 'utf8'))) offenders.push(f);
+        }
+    };
+    walk('src');
+    walk('public/g');
+    assert.deepEqual(offenders, []);
 });
 
 test('the checker itself catches Vietnamese, upper case and banned words', () => {

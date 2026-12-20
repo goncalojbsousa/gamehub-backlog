@@ -1,6 +1,6 @@
 export async function getUserReviewCount(userId: string): Promise<number> {
     try {
-        const response = await fetch(`/api/review/getUserReviewCount?userId=${userId}`, {
+        const response = await fetch(`/api/review/user-review-count?userId=${userId}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',

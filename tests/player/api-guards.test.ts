@@ -34,7 +34,7 @@ test('async guards are always awaited', () => {
 
 // API-2: the profile APIs follow the page's visibility rule.
 test('profile game lists check who may see the profile', () => {
-    for (const f of ['src/app/api/profile/getInitialData/route.ts', 'src/app/api/game/getAllGameStatusByUserId/route.ts']) {
+    for (const f of ['src/app/api/profile/initial-data/route.ts', 'src/app/api/game/user-statuses/route.ts']) {
         const text = readFileSync(f, 'utf8');
         const check = text.indexOf('canViewProfileOf(');
         const read = text.indexOf('prisma.userGameStatus');
@@ -45,7 +45,7 @@ test('profile game lists check who may see the profile', () => {
 
 // API-3: lookups by username never give the role, and hide private profiles.
 test('username lookups hide private profiles and never return the role', () => {
-    for (const f of ['src/app/api/user/getUserByUsername/route.ts', 'src/app/api/user/getUserData/route.ts']) {
+    for (const f of ['src/app/api/user/by-username/route.ts', 'src/app/api/user/data/route.ts']) {
         const text = readFileSync(f, 'utf8');
         assert.doesNotMatch(text, /role:\s*true/, f);
         assert.match(text, /checkCanViewProfile\(/, f);

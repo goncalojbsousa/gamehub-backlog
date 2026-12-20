@@ -35,7 +35,7 @@ export default function BannedUserMessage() {
      */
     const checkBanStatus = async () => {
       try {
-        const response = await fetch('/api/user/checkBanStatus');
+        const response = await fetch('/api/user/ban-status');
         if (response.ok) {
           const result = await response.json();
           setIsBanned(result.isBanned);

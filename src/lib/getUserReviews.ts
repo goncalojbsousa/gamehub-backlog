@@ -46,7 +46,7 @@ export async function getUserReviews(
             sortOrder
         });
 
-        const response = await fetch(`/api/review/getUserReviews?${params}`, {
+        const response = await fetch(`/api/review/user-reviews?${params}`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',

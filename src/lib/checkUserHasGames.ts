@@ -12,7 +12,7 @@
 export async function checkUserHasGames(userId: string) {
     try {
         // Construct API URL with user ID parameter
-        const url = `${process.env.NEXTAUTH_URL}/api/game/checkUserHasGames?userId=${userId}`;
+        const url = `${process.env.NEXTAUTH_URL}/api/game/user-has-games?userId=${userId}`;
 
         // Make API request to check user's game collection
         const response = await fetch(url);

@@ -73,7 +73,7 @@ export const ReviewManagement: React.FC = () => {
    */
   const fetchReviews = async () => {
     try {
-      const response = await fetch('/api/admin/getReviews');
+      const response = await fetch('/api/admin/reviews');
       if (response.ok) {
         const data = await response.json();
         setReviews(data.reviews);
@@ -99,7 +99,7 @@ export const ReviewManagement: React.FC = () => {
       const query = review.playComboId
         ? `playComboId=${encodeURIComponent(review.playComboId)}`
         : `gameId=${review.gameId ?? 0}`;
-      const response = await fetch(`/api/review/deleteReview?${query}`, {
+      const response = await fetch(`/api/review/delete?${query}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
