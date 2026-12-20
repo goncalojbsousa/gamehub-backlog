@@ -51,6 +51,7 @@ export default function LanguageAutoNoteBar({ onDone }: { onDone: () => void }) 
     return (
         <div
             role="status"
+            data-corner-busy=""
             className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] start-3 z-40 flex max-w-[calc(100%-6.5rem)] flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-border_detail bg-color_sec px-4 py-2 text-sm text-color_text shadow-lg sm:max-w-md phone-land:max-w-[calc(100%-16rem)] phone-land:py-0 phone-land:text-xs"
         >
             <a

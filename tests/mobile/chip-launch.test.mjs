@@ -1,4 +1,6 @@
-// Phóng Chip chọn game (20/12/2026) on /play: on a 390×844 phone a finger
+// Phóng Chip chọn game (20/12/2026), in Nhà của Chip (/chip/home): the card
+// left /play for the 9KShip in the corner (tests/mobile/chip-ship.test.mjs).
+// On a 390×844 phone a finger
 // pulls Chip back and lets go without scrolling the page, a miss comes back
 // for another go, a landing opens that game; "Bỏ qua, chơi ngay" always works;
 // the fold is remembered before the first paint; with reduced motion there is
@@ -34,9 +36,12 @@ async function newPage(browser, { phone = true, reducedMotion = 'no-preference',
     return { context, page, errors };
 }
 
+const HOME = '/chip/home';
+const CARD = '[data-testid=chip-launch-inline]';
+
 async function openPlay(page) {
-    await page.goto(BASE + '/play', { waitUntil: 'networkidle', timeout: 60_000 });
-    const card = page.locator('[data-testid=chip-launch-card]');
+    await page.goto(BASE + HOME, { waitUntil: 'networkidle', timeout: 60_000 });
+    const card = page.locator(CARD);
     await card.scrollIntoViewIfNeeded();
     return card;
 }
@@ -87,8 +92,6 @@ for (const engine of ENGINES) {
                     const box = await card.getByRole(name === 'Bỏ qua, chơi ngay' ? 'link' : 'button', { name, exact: true }).first().boundingBox();
                     assert.ok(box && box.height >= 44, `${name}: ${box?.height}px`);
                 }
-                // The old button is still there, still a plain link to /play/random.
-                assert.equal(await page.locator('nav a[href="/play/random"]').count(), 1);
                 assert.deepEqual(errors, []);
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-fit-${engine}`);
@@ -165,28 +168,28 @@ for (const engine of ENGINES) {
         test('phone: folded until opened once, so the games come first; the choice is remembered before the first paint', async () => {
             const { context, page } = await newPage(browser, { opened: false });
             try {
-                await page.goto(BASE + '/play', { waitUntil: 'domcontentloaded' });
-                const first = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-card] [data-testid=chip-launch-body]')).display === 'none');
+                await page.goto(BASE + HOME, { waitUntil: 'domcontentloaded' });
+                const first = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-inline] [data-testid=chip-launch-body]')).display === 'none');
                 assert.ok(first, 'folded on a first visit on a phone');
                 await page.waitForLoadState('networkidle');
-                const folded = await page.getByTestId('chip-launch-card').boundingBox();
+                const folded = await page.locator(CARD).boundingBox();
                 assert.ok(folded.height <= 72, `the folded card is one low row (${folded.height}px)`);
-                await page.getByTestId('chip-launch-card').getByRole('button', { name: 'Mở: Chip bay tìm Game9K' }).click();
-                assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible());
-                await page.goto(BASE + '/play', { waitUntil: 'networkidle' });
-                assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible(), 'opened stays opened');
+                await page.locator(CARD).getByRole('button', { name: 'Mở: Chip bay tìm Game9K' }).click();
+                assert.ok(await page.locator(CARD).getByTestId('chip-launch-body').isVisible());
+                await page.goto(BASE + HOME, { waitUntil: 'networkidle' });
+                assert.ok(await page.locator(CARD).getByTestId('chip-launch-body').isVisible(), 'opened stays opened');
                 const card = await openPlay(page);
                 await card.getByRole('button', { name: 'Thu gọn' }).click();
-                assert.equal(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible(), false);
-                await page.goto(BASE + '/play', { waitUntil: 'domcontentloaded' });
+                assert.equal(await page.locator(CARD).getByTestId('chip-launch-body').isVisible(), false);
+                await page.goto(BASE + HOME, { waitUntil: 'domcontentloaded' });
                 // Read before React runs as far as possible: the boot script already folded it.
-                const hidden = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-card] [data-testid=chip-launch-body]')).display === 'none');
+                const hidden = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-inline] [data-testid=chip-launch-body]')).display === 'none');
                 assert.ok(hidden, 'folded on arrival');
                 await page.waitForLoadState('networkidle');
-                const open = page.locator('[data-testid=chip-launch-card]').getByRole('button', { name: 'Mở: Chip bay tìm Game9K' });
+                const open = page.locator(CARD).getByRole('button', { name: 'Mở: Chip bay tìm Game9K' });
                 assert.ok((await open.boundingBox()).height >= 44);
                 await open.click();
-                assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible());
+                assert.ok(await page.locator(CARD).getByTestId('chip-launch-body').isVisible());
                 assert.equal(await page.evaluate(() => localStorage.getItem('g9k:chip-launch')), 'open');
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-fold-${engine}`);
@@ -227,7 +230,7 @@ for (const engine of ENGINES) {
                 const still = page.getByTestId('chip-launch-still');
                 await still.waitFor({ timeout: 20_000 });
                 assert.equal(await page.getByTestId('chip-launch-stage').count(), 0, 'no canvas game');
-                assert.equal(await page.locator('[data-testid=chip-launch-card] canvas').count(), 0);
+                assert.equal(await page.locator(`${CARD} canvas`).count(), 0);
                 const href = await still.locator('a').first().getAttribute('href');
                 await still.locator('a').first().click();
                 await page.waitForURL((u) => u.pathname === href, { timeout: 20_000 });
@@ -245,7 +248,7 @@ for (const engine of ENGINES) {
             try {
                 await openPlay(page);
                 await page.getByTestId('chip-launch-cover').first().waitFor({ timeout: 20_000 });
-                assert.equal(await page.getByTestId('chip-launch-cover').count(), 6, 'six covers on a laptop');
+                assert.equal(await page.getByTestId('chip-launch-cover').count(), 4, 'four covers: the stage in Nhà của Chip is narrow');
                 await page.getByTestId('chip-launch-stage').locator('canvas').focus();
                 await page.keyboard.press('ArrowLeft');
                 await page.keyboard.press('ArrowLeft');

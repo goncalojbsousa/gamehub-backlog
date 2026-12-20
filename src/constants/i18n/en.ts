@@ -6130,6 +6130,30 @@ const en: Catalogue = {
         "Game sent. A reviewer will answer within {max} working days; follow its status and the Feedback thread below.",
     "studio.err.rights":
         "Still missing in the rights section: tick \"no conflicting rights\" and accept the terms; an open-source game needs an accepted licence.",
+    "chipShip.label":
+        "Chip's 9KShip: pull back and let go to launch a star at a game tile, or use the arrow keys and Enter",
+    "chipShip.fold":
+        "Tuck the 9KShip away",
+    "chipShip.unfold":
+        "Bring back Chip's 9KShip",
+    "chipShip.game.hint":
+        "Pull the ship back and let go: the star follows the dotted line to the glowing game tile. Keyboard: arrows pick a tile, Enter launches the star.",
+    "chipShip.game.empty":
+        "No game tiles on the screen yet. Scroll to some games and try again.",
+    "chipShip.game.aim":
+        "Aiming at: {title}",
+    "chipShip.game.hit":
+        "The star reached {title}!",
+    "chipShip.game.miss":
+        "The star drifted down. Aim again!",
+    "chipShip.game.play":
+        "Play this game",
+    "chipShip.game.again":
+        "Launch again",
+    "chipShip.game.close":
+        "Close",
+    "chipShip.game.list":
+        "Games on the screen",
     "age.backToPage":
         "Back to where you were",
     "studio.notice.title":
