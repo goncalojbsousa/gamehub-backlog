@@ -5971,7 +5971,7 @@ const ko: Catalogue = {
     "snowShow.skip":
         "건너뛰기",
     "snowShow.label":
-        "Chip이 눈을 치우고 게임을 추천해요",
+        "Chip이 Game9K의 눈을 치워요",
     "search.finderLine":
         "아래에 도우미가 고른 게임이 있어요.",
     "guestAge.title":

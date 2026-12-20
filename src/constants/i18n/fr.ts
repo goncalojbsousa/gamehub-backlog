@@ -5971,7 +5971,7 @@ const fr: Catalogue = {
     "snowShow.skip":
         "Passer",
     "snowShow.label":
-        "Chip déneige et propose des jeux",
+        "Chip déneige Game9K",
     "search.finderLine":
         "L’assistant a choisi quelques jeux pour toi ci-dessous.",
     "guestAge.title":

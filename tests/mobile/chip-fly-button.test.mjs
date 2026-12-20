@@ -84,7 +84,7 @@ for (const engine of ENGINES) {
                     assert.equal(await page.evaluate(() => document.documentElement.style.overflow), '', 'page scrolls again');
                     assert.deepEqual(await page.evaluate(() => window.__csp), [], 'no CSP violation');
                     // Xe ủi tuyết starts from the navbar search field: its selector still finds it.
-                    const plowStart = await page.evaluate(() => document.querySelectorAll('header input[type="text"], [aria-controls="navbar-phone-search"]').length);
+                    const plowStart = await page.evaluate(() => document.querySelectorAll('[data-snow-start]').length);
                     assert.ok(plowStart >= 1, 'the snow plow still finds the search field');
                     assert.deepEqual(errors, []);
                 } catch (e) {

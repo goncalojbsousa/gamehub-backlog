@@ -105,7 +105,7 @@ export function SeasonFeatureTile({ event, feature, title }: { event: SeasonalEv
             <Cover feature={feature} sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" priority />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
             {/* The whole tile opens the game; the buttons sit above this link. */}
-            <Link href={href} onClick={() => track(feature.id, 'play')} aria-label={`${t('daily.play')}: ${name}`} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent" />
+            <Link href={href} onClick={() => track(feature.id, 'play')} aria-label={`${t('daily.play')}: ${name}`} data-snow-tile="" data-snow-title={name} className="absolute inset-0 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent" />
             <span className="pointer-events-none absolute start-3 top-3 sm:start-4 sm:top-4">
                 <Kicker event={event} t={t} />
             </span>

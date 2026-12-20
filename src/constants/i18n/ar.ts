@@ -5971,7 +5971,7 @@ const ar: Catalogue = {
     "snowShow.skip":
         "تخطٍّ",
     "snowShow.label":
-        "Chip يزيل الثلج ويقترح ألعابًا",
+        "Chip يزيل الثلج على Game9K",
     "search.finderLine":
         "اختار المساعد لك بعض الألعاب في الأسفل.",
     "guestAge.title":

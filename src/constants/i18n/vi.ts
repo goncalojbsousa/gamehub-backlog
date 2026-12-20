@@ -5973,7 +5973,7 @@ const vi = {
     "snowShow.skip":
         "Bỏ qua",
     "snowShow.label":
-        "Chip ủi tuyết và gợi ý game",
+        "Chip ủi tuyết trên Game9K",
     "search.finderLine":
         "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
     "guestAge.title":

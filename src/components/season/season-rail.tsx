@@ -76,6 +76,8 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                     <Link
                         href={playHref(lead.id, lead.title)}
                         onClick={() => track(lead, 0)}
+                        data-snow-tile=""
+                        data-snow-title={gameTitle(lead, t)}
                         className={`group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg sm:aspect-auto ${focus}`}
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -109,6 +111,8 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                             {...minorCardAttr(g.url)}
                             href={playHref(g.id, g.title)}
                             onClick={() => track(g, i + 1)}
+                            data-snow-tile=""
+                            data-snow-title={gameTitle(g, t)}
                             className={`group relative block aspect-[8/5] overflow-hidden rounded-xl bg-zinc-800 shadow ${focus}`}
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
