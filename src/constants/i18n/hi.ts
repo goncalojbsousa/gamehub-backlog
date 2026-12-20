@@ -2040,7 +2040,7 @@ const hi: Catalogue = {
     "nav.friends":
         "मित्र",
     "nav.family":
-        "परिवार",
+        "परिवार और बच्चे",
     "family.title":
         "परिवार",
     "family.subtitle":

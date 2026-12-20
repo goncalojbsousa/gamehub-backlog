@@ -352,6 +352,86 @@ function familyTree() {
     return `<rect width="1080" height="770" rx="24" fill="#fff"/>${lines}${nodes}${gens}`;
 }
 
+// ---------------------------------------------------------------- Họ nhà Cún at play (/family hero)
+/** A whole family member in a 200 × 200 box: Chip's body and pose, the member's fur, scarf, hat. */
+function memberFox(m, pose = 'stand', mood) {
+    const keep = { ...F };
+    F.fur = m.fur;
+    F.scarf = m.scarf;
+    F.mask = m.elder ? '#FFFFFF' : C.cream;
+    F.eye = m.gen === 4 ? 1.18 : 1;
+    const face = mood || { stand: 'smile', wave: 'happy', point: 'smile', cheer: 'cheer', think: 'think' }[pose];
+    const [armBack, armFront] = ARMS[pose];
+    const tufts = m.elder
+        ? `<path d="M40 118L30 104L48 106L40 92L56 100Z" fill="#fff" ${ol}/><path d="M160 118L170 104L152 106L160 92L144 100Z" fill="#fff" ${ol}/>`
+        : '';
+    const out = [tailShape(), armBack, body(pose), scarf(), head(face), tufts, m.acc ? accessory(m.acc, m.accColor) : '', armFront].join('');
+    Object.assign(F, keep);
+    return out;
+}
+
+/**
+ * The /family hero (owner 20/12/2026): Họ nhà Cún playing outdoors on Earth, a kite, a ball, a
+ * picnic. 1600 × 560, transparent sky (the page paints it), ground at the bottom. The middle
+ * 700 units (450-1150) hold the ball game and the parents, so a phone that crops the sides
+ * still shows the family together; the picnic and the kite fill a laptop's width.
+ */
+function familyPlay() {
+    const by = Object.fromEntries(FAMILY.map((m) => [m.slug, m]));
+    const GROUND = 520;
+    /** A member standing with feet on y = ground, centred on x, scale k; flip mirrors them. */
+    const put = (slug, x, k, pose, { ground = GROUND, flip = false, mood } = {}) => {
+        const sx = flip ? -k : k;
+        const tx = x - 100 * sx;
+        return `<g transform="translate(${tx.toFixed(1)} ${(ground - 198 * k).toFixed(1)}) scale(${sx} ${k})">${memberFox(by[slug], pose, mood)}</g>`;
+    };
+    const tree = (x, y, s, tone = '#22C55E') =>
+        `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0L-7 -60H7L9 0Z" fill="#92400E" ${ol}/><circle cx="-26" cy="-70" r="30" fill="${tone}" ${ol}/><circle cx="26" cy="-72" r="30" fill="${tone}" ${ol}/><circle cx="0" cy="-104" r="38" fill="${tone}" ${ol}/><circle cx="-12" cy="-116" r="10" fill="#fff" opacity="0.25"/></g>`;
+    const flower = (x, y, c) => `<g transform="translate(${x} ${y})"><circle cx="-5" r="4.5" fill="${c}"/><circle cx="5" r="4.5" fill="${c}"/><circle cy="-5" r="4.5" fill="${c}"/><circle cy="5" r="4.5" fill="${c}"/><circle r="3.2" fill="${C.gold}"/></g>`;
+    const ball = (x, y, r) =>
+        `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#fff" ${ol}/><path d="M0 -${r * 0.42}L${r * 0.4} -${r * 0.13}L${r * 0.25} ${r * 0.34}H-${r * 0.25}L-${r * 0.4} -${r * 0.13}Z" fill="${C.night}"/><path d="M0 -${r * 0.42}V-${r}M${r * 0.4} -${r * 0.13}L${r * 0.95} -${r * 0.3}M${r * 0.25} ${r * 0.34}L${r * 0.6} ${r * 0.8}M-${r * 0.25} ${r * 0.34}L-${r * 0.6} ${r * 0.8}M-${r * 0.4} -${r * 0.13}L-${r * 0.95} -${r * 0.3}" stroke="${C.night}" stroke-width="2.4"/></g>`;
+    // Chị Na's raised paw (wave pose, x 1385, scale 0.78, ground 530) in scene units.
+    const kiteHand = [1385 - 78 + 166 * 0.78, 530 - 198 * 0.78 + 104 * 0.78];
+    const kite = [1500, 110];
+    const blanket = 'M150 500L430 486L470 540L120 556Z';
+    return [
+        // hills: far, near, ground
+        `<path d="M-20 420C160 330 360 330 560 400C740 340 940 320 1120 380C1300 320 1480 330 1620 380V560H-20Z" fill="#86EFAC" ${ol}/>`,
+        tree(90, 418, 0.9, '#16A34A'), tree(1560, 410, 0.9, '#16A34A'), tree(1150, 392, 0.6, '#16A34A'),
+        `<path d="M-20 470C260 430 520 440 800 462C1080 440 1360 430 1620 460V560H-20Z" fill="#4ADE80" ${ol}/>`,
+        // a little path across the grass
+        `<path d="M700 560C720 520 860 500 980 488C1060 480 1120 470 1150 462" stroke="#FDE68A" stroke-width="26" fill="none" stroke-linecap="round" opacity="0.9"/>`,
+        // flowers
+        [[60, 520, C.coral], [240, 470, '#fff'], [600, 548, C.coral], [760, 478, '#fff'], [1180, 540, C.coral], [1420, 506, '#fff'], [1560, 540, C.coral], [980, 548, '#fff']]
+            .map(([x, y, c]) => flower(x, y, c)).join(''),
+        // picnic: blanket, basket, a cake from Anh Khoai the cook
+        `<path d="${blanket}" fill="#fff" ${ol}/>`,
+        `<clipPath id="blanket"><path d="${blanket}"/></clipPath><g clip-path="url(#blanket)" fill="#EF4444" opacity="0.85">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<path d="M${130 + i * 40} 470L${150 + i * 40} 470L${135 + i * 40} 570L${115 + i * 40} 570Z"/>`).join('')}<path d="M100 498L500 484V494L100 508ZM100 524L500 512V522L100 534Z"/></g>`,
+        `<path d="${blanket}" fill="none" ${ol}/>`,
+        `<g transform="translate(300 500)"><path d="M-30 0H30L24 26H-24Z" fill="#D97706" ${ol}/><path d="M-22 0Q0 -30 22 0" stroke="${C.night}" stroke-width="5" fill="none"/><path d="M-26 10H26" stroke="${C.night}" stroke-width="2" opacity="0.4"/></g>`,
+        `<g transform="translate(390 504)"><path d="M-24 0H24V18H-24Z" fill="${C.cream}" ${ol}/><path d="M-24 0H24V-12H-24Z" fill="${C.coral}" ${ol}/><path d="M0 -12V-24" stroke="${C.night}" stroke-width="3"/><path d="M0 -32Q4 -26 0 -24Q-4 -26 0 -32Z" fill="${C.gold}"/></g>`,
+        // grandparents and the cook by the picnic
+        put('grandpa', 215, 0.74, 'stand', { ground: 498 }),
+        put('grandma', 445, 0.74, 'wave', { ground: 496, flip: true }),
+        put('brother-in-law', 75, 0.78, 'point', { ground: 540 }),
+        // parents cheering the ball game
+        put('mom', 650, 0.84, 'cheer', { ground: 512 }),
+        put('dad', 780, 0.86, 'wave', { ground: 506 }),
+        // Chip kicks the ball to Em Đậu
+        put('chip', 915, 0.9, 'point', { ground: 548 }),
+        ball(1030, 528, 19),
+        `<path d="M1061 520q14 -4 26 0M1061 534q14 4 26 0" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+        put('brother', 1150, 0.86, 'cheer', { ground: 540, flip: true }),
+        // the little ones run in front
+        put('niece', 545, 0.56, 'cheer', { ground: 556 }),
+        put('nephew', 1265, 0.56, 'wave', { ground: 556, flip: true }),
+        // Chị Na flies the kite
+        `<path d="M${kiteHand[0].toFixed(1)} ${kiteHand[1].toFixed(1)}Q1470 320 ${kite[0]} ${kite[1] + 70}" stroke="${C.night}" stroke-width="2" fill="none"/>`,
+        put('sister', 1385, 0.78, 'wave', { ground: 530 }),
+        `<g transform="translate(${kite[0]} ${kite[1]}) rotate(12)"><path d="M0 -52L38 0L0 70L-38 0Z" fill="${C.gold}" ${ol}/><path d="M0 -52L38 0L0 0Z" fill="${C.coral}"/><path d="M0 0L-38 0L0 70Z" fill="${C.blue}"/><path d="M0 -52L38 0L0 70L-38 0Z" fill="none" ${ol}/><path d="M0 -52V70M-38 0H38" stroke="${C.night}" stroke-width="2.4"/><path d="M0 70Q-14 92 4 108Q20 124 4 146" stroke="${C.night}" stroke-width="2.4" fill="none"/>${[[-4, 96], [10, 120], [0, 140]].map(([x, y]) => `<path d="M${x - 8} ${y - 6}L${x + 8} ${y + 6}M${x - 8} ${y + 6}L${x + 8} ${y - 6}" stroke="${C.coral}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`,
+    ].join('');
+}
+
 // ---------------------------------------------------------------- files
 const svgDoc = (inner, { box = '0 0 200 200', size = 400, title } = {}) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" width="${size}" height="${size}"${title ? ` role="img" aria-label="${title}"` : ''}>${inner}</svg>\n`;
@@ -384,6 +464,8 @@ for (const [n, c] of Object.entries({ ...files, ...familyFiles })) fs.writeFileS
 // Họ nhà Cún on /chip and /chip/family (docs/nghiep-vu/42): one portrait per member, English file names.
 fs.mkdirSync(path.join(PUB, 'family'), { recursive: true });
 for (const m of FAMILY) fs.writeFileSync(path.join(PUB, 'family', `${m.slug}.svg`), svgDoc(member(m), { box: '28 -10 144 156', size: 96 }));
+// The /family hero (owner 20/12/2026): no title, the page names it.
+fs.writeFileSync(path.join(PUB, 'family-play.svg'), svgDoc(familyPlay(), { box: '0 0 1600 560', size: 1600 }).replace('height="1600"', 'height="560"'));
 // The journey card on the home page shows the official vehicles (PR #195, approved 19/12/2026):
 // 9KShip B and 9KCar A from tools/brand/9kship/ships.cjs. Required here, after the files above
 // are written, because it reads Chip's portrait from docs/brand/chip-fox.

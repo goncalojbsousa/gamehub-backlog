@@ -2042,7 +2042,7 @@ const vi = {
     "nav.friends":
         "Nhóm bạn",
     "nav.family":
-        "Nhóm gia đình",
+        "Gia đình & Kids",
     "family.title":
         "Nhóm gia đình",
     "family.subtitle":

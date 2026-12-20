@@ -2040,7 +2040,7 @@ const ru: Catalogue = {
     "nav.friends":
         "Друзья",
     "nav.family":
-        "Семья",
+        "Семья и дети",
     "family.title":
         "Семья",
     "family.subtitle":
