@@ -67,9 +67,9 @@ Mức độ: **Nghiêm trọng** (sai quyền, sai luật, mất dữ liệu) ·
 | N15 | Admin mở được kế hoạch launchpad khi mốc đã quá hạn (kế hoạch chờ duyệt lâu). | `src/app/api/admin/launchpad/[id]/route.ts` | **Đã sửa.** Trả `dates`; admin chọn "Yêu cầu sửa" để studio đặt lại ngày. |
 | N16 | Ở `/launchpad/[id]`, khi tải lựa chọn ủng hộ bị lỗi thì cả khối "Bạn muốn phiên bản này?" biến mất mà không báo gì. | `src/app/launchpad/[id]/round-view.tsx` | **Đã sửa.** Có câu báo đủ 12 ngôn ngữ. |
 | N17 | `/expert` và `/admin/expert` chuyển tới trang đăng nhập không kèm `callbackUrl`, nên đăng nhập xong không quay lại. | hai `page.tsx` | **Đã sửa.** |
-| N18 | Người mở link `?join=MÃ` mà chưa khai năm sinh được đưa tới `/me/time`. Trang đó không có `next`, nên khai xong là mất mã mời. | `src/app/studio/studio-shared.tsx` (`StudioGate`) | **Chưa sửa:** phải sửa trang `/me/time` của người chơi, nằm ngoài phạm vi. Hướng sửa: `/me/time?next=/studio?join=…`, và khi đã khai thì hiện nút "Quay lại". |
-| N19 | Chủ studio đứng một mình không rời được studio và cũng không xoá được studio. Khi người đó xoá tài khoản, studio còn 0 thành viên nhưng vẫn ACTIVE, game vẫn ở trên kệ. | `members.ts`, trigger ở `20261218100000` | **Chưa sửa** vì cần chọn hướng (G6). |
-| N20 | Chặn tên miền Game9K chỉ kiểm link đầu vào. Link ngoài chuyển hướng 302 về game9k.com vẫn qua bước kiểm. | `src/lib/studio/fetch-game.ts` | **Chưa sửa.** Rủi ro thấp: studio không đặt được nội dung trên game9k.com. Nên chạy `isGame9kUrl` ở mỗi bước chuyển hướng. |
+| N18 | Người mở link `?join=MÃ` mà chưa khai năm sinh được đưa tới `/me/time`. Trang đó không có `next`, nên khai xong là mất mã mời. | `src/app/studio/studio-shared.tsx` (`StudioGate`) | **Đã sửa** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): `/me/time?next=…`, khi đã khai thì hiện nút "Quay lại trang trước". |
+| N19 | Chủ studio đứng một mình không rời được studio và cũng không xoá được studio. Khi người đó xoá tài khoản, studio còn 0 thành viên nhưng vẫn ACTIVE, game vẫn ở trên kệ. | `members.ts`, trigger ở `20261218100000` | **Đã làm** phương án (b), xem G6 và [tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md). Migration `20270120120000_studio_no_owner` chưa áp. |
+| N20 | Chặn tên miền Game9K chỉ kiểm link đầu vào. Link ngoài chuyển hướng 302 về game9k.com vẫn qua bước kiểm. | `src/lib/studio/fetch-game.ts` | **Đã sửa** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): kiểm mọi bước chuyển hướng; nộp hay gửi lại trả `own_domain`. |
 
 ### Gợi ý (nhỏ)
 
@@ -78,7 +78,7 @@ Mức độ: **Nghiêm trọng** (sai quyền, sai luật, mất dữ liệu) ·
   - `/support` được đưa vào `check-page-copy` (trước bị bỏ sót vì kiểu `SupportCopy`).
 - **Chưa làm:**
   - Câu chữ:
-    - Phần máy tự kiểm tra link (`game-scan.tsx`), chip quy tắc, `/studio/rules` và tên quy tắc ở trang quản trị chỉ có tiếng Việt và tiếng Anh. 10 ngôn ngữ còn lại thấy tiếng Anh.
+    - ~~Phần máy tự kiểm tra link (`game-scan.tsx`), chip quy tắc, `/studio/rules` và tên quy tắc ở trang quản trị chỉ có tiếng Việt và tiếng Anh.~~ **Đã dịch đủ 12 ngôn ngữ** (tài liệu 56).
     - Tiêu đề `<title>` của các trang con studio viết cứng tiếng Việt.
     - Đơn vị `' s'` và `' min'` viết cứng ở `studio-expert.tsx`.
     - Vượt hạn gửi mã ký báo "không hợp lệ" thay vì "quá nhiều lần".
@@ -91,6 +91,7 @@ Mức độ: **Nghiêm trọng** (sai quyền, sai luật, mất dữ liệu) ·
     - Thành viên thường thấy `userId` của người khác, email liên hệ và toàn bộ tờ khai quyền.
     - Tên hiển thị lấy `username || name`, mà `name` thường là tên thật từ OAuth.
     - Nên: chỉ chủ studio xem tờ khai; tên hiển thị chỉ dùng `username`.
+    - **Đã làm** (tài liệu 56): thành viên thường chỉ thấy tên người dùng, không thấy mã tài khoản của người khác; tờ khai chỉ cho người quản lý và người đã ký.
   - Thành viên thường ký được phản đối khiếu nại bản quyền thay studio. Nên chỉ để chủ studio làm.
   - `cleanRuleCodes` vẫn nhận quy tắc đã ngừng dùng (hiện chưa có quy tắc nào ngừng).
   - Neo `#G9K-7` viết hoa, trái quy tắc neo chữ thường. Có thể thêm `id` chữ thường song song và giữ neo cũ.
@@ -100,7 +101,7 @@ Mức độ: **Nghiêm trọng** (sai quyền, sai luật, mất dữ liệu) ·
   - Vòng launchpad lấy quyền theo `studioId` lúc tạo. Nếu game chuyển sang studio khác, nên kiểm thêm `game.studioId`.
   - Nút "Tắt tuyết rơi" ở `/events/christmas-2026` cao 36px, và logo "Về trang chủ" ở thanh trên cao 32px. Hai chỗ này dùng chung toàn trang, ngoài phạm vi.
   - Tài liệu lệch code:
-    - `docs/quy-tac/05` và tài liệu 26 ghi G9K-1…13, code đã có G9K-14.
+    - ~~`docs/quy-tac/05` và tài liệu 26 ghi G9K-1…13, code đã có G9K-14.~~ **Đã sửa** thành G9K-1…14.
     - `05` ghi "nộp theo lời mời", nhưng code để mã mời là tuỳ chọn.
     - Bộ luật đã duyệt nên tôi không tự sửa.
 
@@ -155,10 +156,10 @@ Dựa trên `reports/Gây quỹ và phát hành game studio.md`.
 | --- | --- | --- | --- |
 | G1 | **Cập nhật bản mới cho game đã lên kệ.** Phiếu "cần sửa" của hội đồng bảo studio "gửi bản mới", nhưng `canResubmit('APPROVED')` là false. Cách duy nhất là rút game, tức là mất slug, số liệu và luồng Phản hồi. | CrazyGames và itch.io cho cập nhật build. Poki có poki-cli. | Làm mục P1-8 của báo cáo: kênh `qa → thu-nghiem → live`, mỗi bản build bất biến. Bản đang chạy giữ trên kệ cho tới khi bản mới được duyệt. Đây là ngõ cụt lớn nhất. |
 | G2 | **Thông báo khi trạng thái đổi.** Không có email hay thông báo nào khi QA trả lời; studio phải tự quay lại xem. | Cả 3 cổng đều gửi email. | Gửi email tới `contactEmail` khi có kết luận QA hoặc tin mới (không gửi nội dung, chỉ báo "có cập nhật"). Cần duyệt nhà cung cấp mail và câu đồng ý nhận tin. |
-| G3 | **Xem trước trong khung Game9K** trước khi nộp. | Poki có QA tool, CrazyGames có preview. | Thêm nút "Xem trước 390×844" ở `/studio/submit`, dùng `/playground/test-game`. |
+| G3 | **Xem trước trong khung Game9K** trước khi nộp. | Poki có QA tool, CrazyGames có preview. | **Đã làm** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): nút "Xem trước" ở `/studio/submit`, 390×844 và 1440×900. |
 | G4 | **Hồ sơ ra mắt tải về** (số người chơi, D1/D7, thời gian chơi, nhận xét tiến sĩ). | Đây là bằng chứng các quỹ đòi. | Mục P2-13 của báo cáo. |
 | G5 | **Link riêng của studio**, để đo người chơi do studio tự mang tới. Điều khoản hứa studio giữ 100% doanh thu từ nhóm này, nhưng chưa đo được. | itch.io có open revenue sharing. | Mục P2-14. |
-| G6 | **Studio không còn ai quản lý** (N19). | | Chọn một trong hai: (a) có nút xoá studio cho chủ đứng một mình, game rời kệ; (b) trigger chuyển studio sang SUSPENDED khi không còn thành viên. |
+| G6 | **Studio không còn ai quản lý** (N19). | | **Đã làm (b)** ([tài liệu 56](56-xem-truoc-va-studio-khong-nguoi-quan-ly.md)): SUSPENDED / NO_OWNER, game rời kệ, admin khôi phục; không có nút xoá studio. |
 | G7 | Ngày QA dự kiến cụ thể (hiện chỉ có "đã chờ n/5 ngày"), devlog hoặc ghi chú phiên bản cho người chơi. | itch.io có devlog. | Làm sau G1. |
 
 ## SQL chờ duyệt (chưa áp lên Supabase)

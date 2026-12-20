@@ -1,6 +1,47 @@
-import type { RuleTexts } from '../game-rules';
+import type { ScanCopy } from '../copy';
+import type { RuleTexts } from '@/src/lib/studio/game-rules';
 
-const fr: RuleTexts = {
+const fr: ScanCopy = {
+    title: 'Vérification automatique du lien',
+    running: 'Lecture de la page du jeu…',
+    failed: 'La vérification n’est pas disponible pour le moment. Tu peux quand même envoyer le jeu.',
+    clean: 'Aucun problème trouvé. L’équipe Game9K y joue quand même avant la mise en ligne.',
+    must: 'À corriger',
+    should: 'À améliorer',
+    seen: '{ok} vérifications réussies sur {n} :',
+    names: {
+        open: 'La page du jeu s’ouvre',
+        frame: 'Peut être intégré sur Game9K',
+        safe: 'Pas de pub pour adultes ni de pop-up',
+        noAds: 'Pas de régie publicitaire',
+        noTrackers: 'Pas de suivi des joueurs',
+        noGambling: 'Pas de mots liés aux jeux d’argent',
+        secure: 'Tous les fichiers en https',
+        mobile: 'Balise viewport pour téléphones',
+        rounds: 'Signale ses manches (g9k.js)',
+    },
+    ok: 'OK',
+    skip: 'Ignoré',
+    again: 'Vérifier à nouveau',
+    fix: {
+        open: 'La page du jeu ne s’ouvre pas. Teste le lien dans une fenêtre privée.',
+        frame: 'Le serveur du jeu refuse d’être intégré. Retire X-Frame-Options, ou ajoute {site} à frame-ancestors.',
+        safe: 'La page charge une régie de pubs pour adultes ou de pop-ups. Des enfants jouent ici, il faut donc la retirer.',
+        noAds: 'La page appelle une régie publicitaire. Game9K n’affiche pas les pubs propres au jeu : retire-les, ou utilise le g9k.js automatique.',
+        noTrackers: 'La page suit les joueurs. Retire cela de la version que tu envoies à Game9K.',
+        noGambling: 'La page ou le titre parle de jeux d’argent. Game9K n’accepte pas les jeux d’argent, de cartes ou de casino.',
+        secure: 'La page charge des fichiers en http://. Les navigateurs les bloquent ; utilise https://.',
+        mobile: 'Il n’y a pas de balise viewport, le jeu sera donc minuscule sur téléphone.',
+        rounds: 'Le jeu ne semble pas signaler ses manches. Ajoute g9k.js pour les records personnels et les défis.',
+    },
+    portal: 'Le jeu contient déjà le SDK d’un autre portail. Une ligne de g9k.js automatique suffit ; aucun code à écrire.',
+    ownDomain: 'Ce lien mène à Game9K lui-même (directement ou par une redirection). Le jeu doit être sur ton propre domaine.',
+};
+
+export default fr;
+
+/** The G9K rules (src/lib/studio/game-rules.ts) in this language: one download with the link check. */
+export const rules: RuleTexts = {
     'G9K-1': { title: 'Des droits sur tout le contenu du jeu', text: 'Graphismes, musique, polices, personnages et code sont créés par le studio, sous licence écrite, ou open source sous une licence qui autorise l’usage commercial, avec le crédit qu’elle demande.' },
     'G9K-2': { title: 'Pas de copie d’un autre jeu', text: 'Aucun nom, personnage, graphisme, niveau ou son d’un jeu existant, même renommé. Le même genre ou la même mécanique est accepté.' },
     'G9K-3': { title: 'Pas de jeux d’argent ni de jeux de cartes', text: 'Pas de casino, de jeux de cartes, de paris aux dés, de machines à sous, de mises, de roues de la fortune, de coffres à butin ni de mécanique qui mise quelque chose sur le hasard, même avec de la monnaie fictive.' },
@@ -16,4 +57,3 @@ const fr: RuleTexts = {
     'G9K-13': { title: 'La description et la couverture correspondent au jeu', text: 'Le titre, la description et la couverture montrent le jeu que les joueurs auront, sans exagération ni graphismes d’un autre jeu.' },
     'G9K-14': { title: 'Pas d’extraterrestres, pas de mystères inexpliqués', text: 'Pas de personnages, d’histoires ni de graphismes sur les extraterrestres, les OVNI, les lieux hantés ou des phénomènes mystérieux jamais vérifiés. Vaisseaux spatiaux, planètes et robots sont acceptés.' },
 };
-export default fr;

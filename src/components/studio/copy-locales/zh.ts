@@ -1,6 +1,47 @@
-import type { RuleTexts } from '../game-rules';
+import type { ScanCopy } from '../copy';
+import type { RuleTexts } from '@/src/lib/studio/game-rules';
 
-const zh: RuleTexts = {
+const zh: ScanCopy = {
+    title: '自动链接检查',
+    running: '正在读取游戏页面…',
+    failed: '现在无法检查。你仍然可以提交游戏。',
+    clean: '没有发现问题。上线前，Game9K 团队仍会亲自试玩。',
+    must: '必须修改',
+    should: '建议修改',
+    seen: '{n} 项检查中通过 {ok} 项：',
+    names: {
+        open: '游戏页面可以打开',
+        frame: '可以嵌入 Game9K',
+        safe: '没有成人广告或弹窗广告',
+        noAds: '没有广告网络',
+        noTrackers: '不追踪玩家',
+        noGambling: '没有赌博相关字词',
+        secure: '所有文件都通过 https 加载',
+        mobile: '有适配手机的 viewport 标签',
+        rounds: '会上报回合（g9k.js）',
+    },
+    ok: '通过',
+    skip: '已跳过',
+    again: '重新检查',
+    fix: {
+        open: '游戏页面打不开。请在无痕窗口中检查链接。',
+        frame: '游戏的服务器拒绝被嵌入。请去掉 X-Frame-Options，或把 {site} 加入 frame-ancestors。',
+        safe: '页面加载了成人广告或弹窗广告网络。这里有孩子在玩，所以必须去掉。',
+        noAds: '页面调用了广告网络。Game9K 不显示游戏自带的广告：请去掉，或使用自动的 g9k.js。',
+        noTrackers: '页面会追踪玩家。请在提交给 Game9K 的版本中去掉。',
+        noGambling: '页面或游戏名称提到了赌博。Game9K 不接受赌博、纸牌或赌场类游戏。',
+        secure: '页面通过 http:// 加载文件。浏览器会拦截它们；请改用 https://。',
+        mobile: '缺少 viewport 标签，游戏在手机上会显得很小。',
+        rounds: '游戏似乎没有上报回合。加入 g9k.js 才能记录个人最佳和挑战。',
+    },
+    portal: '游戏已经带有其他门户网站的 SDK。只需加一行自动的 g9k.js，不用写代码。',
+    ownDomain: '这个链接指向 Game9K 本身（直接或经过跳转）。游戏必须放在你自己的域名上。',
+};
+
+export default zh;
+
+/** The G9K rules (src/lib/studio/game-rules.ts) in this language: one download with the link check. */
+export const rules: RuleTexts = {
     'G9K-1': { title: '拥有游戏中所有内容的权利', text: '美术、音乐、字体、角色和代码须由工作室自行制作、获得书面授权，或为允许商业使用的开源许可内容，并按其要求署名。' },
     'G9K-2': { title: '不得复制其他游戏', text: '不得使用现有游戏的名称、角色、美术、关卡或音效，改名后也不行。相同类型或玩法可以。' },
     'G9K-3': { title: '不得有赌博或纸牌游戏', text: '不得有赌场、纸牌游戏、骰子押注、老虎机、下注、幸运转盘、战利品箱或任何以运气押注的机制，虚拟货币也不行。' },
@@ -16,4 +57,3 @@ const zh: RuleTexts = {
     'G9K-13': { title: '描述和封面与游戏相符', text: '标题、描述和封面须展示玩家实际会玩到的游戏，不得夸大，不得使用其他游戏的美术。' },
     'G9K-14': { title: '不得有外星人，不得有未解之谜', text: '不得有关于外星人、UFO、闹鬼场所或从未被证实的神秘现象的角色、故事或美术。宇宙飞船、行星和机器人可以。' },
 };
-export default zh;

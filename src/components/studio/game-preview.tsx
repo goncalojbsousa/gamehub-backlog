@@ -6,6 +6,7 @@
  * Nothing is recorded or shared: see src/lib/studio/preview.ts. Loaded only when opened.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useStudioCopy } from '@/src/app/studio/copy';
 import type { FrameEvent } from '@/src/lib/playground/inspector';
 import type { ScanReport } from '@/src/lib/studio/scan';
@@ -74,10 +75,11 @@ export default function GamePreview({ url, title, scan, onClose }: { url: string
     const [w, h] = PREVIEW_SIZES[size];
     const scale = fitScale(PREVIEW_SIZES[size], room);
 
-    return (
+    // On <body>: the form sits in a transformed card, which would pin a fixed layer to it.
+    return createPortal(
         <div role="dialog" aria-modal="true" aria-labelledby="pv-title" className="fixed inset-0 z-[70] flex flex-col bg-background">
             <header className="flex flex-wrap items-center gap-2 border-b border-border_detail px-3 py-2 sm:px-5">
-                <h2 id="pv-title" className="min-w-0 flex-1 truncate text-base font-semibold text-color_text">
+                <h2 id="pv-title" className="min-w-0 basis-full truncate text-base font-semibold text-color_text sm:basis-auto sm:flex-1">
                     {c.pvTitle}
                     {title.trim() ? ` · ${title.trim()}` : ''}
                 </h2>
@@ -139,6 +141,7 @@ export default function GamePreview({ url, title, scan, onClose }: { url: string
                     </ul>
                 </aside>
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }

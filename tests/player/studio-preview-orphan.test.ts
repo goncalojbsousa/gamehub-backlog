@@ -151,10 +151,11 @@ test('the G9K rules and the link check speak all 12 languages', () => {
     const VI = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
     const codes = GAME_RULES.map((r) => r.code);
     assert.ok(codes.includes('G9K-14'));
-    const files = readdirSync(new URL('../../src/lib/studio/rule-locales/', import.meta.url)).sort();
+    const files = readdirSync(new URL('../../src/components/studio/copy-locales/', import.meta.url)).sort();
     assert.deepEqual(files, ['ar.ts', 'es.ts', 'fr.ts', 'hi.ts', 'it.ts', 'ja.ts', 'ko.ts', 'pt.ts', 'ru.ts', 'zh.ts']);
     for (const f of files) {
-        const src = read(`src/lib/studio/rule-locales/${f}`);
+        const src = read(`src/components/studio/copy-locales/${f}`);
+        assert.match(src, /export const rules: RuleTexts = \{/, f);
         for (const code of codes) assert.match(src, new RegExp(`'${code}': \\{ title: '[^']+', text: '[^']+' \\}`), `${f} ${code}`);
         assert.doesNotMatch(src, VI, f);
     }

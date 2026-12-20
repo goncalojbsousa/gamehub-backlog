@@ -1,6 +1,47 @@
-import type { RuleTexts } from '../game-rules';
+import type { ScanCopy } from '../copy';
+import type { RuleTexts } from '@/src/lib/studio/game-rules';
 
-const ko: RuleTexts = {
+const ko: ScanCopy = {
+    title: '자동 링크 검사',
+    running: '게임 페이지를 읽는 중…',
+    failed: '지금은 검사할 수 없어요. 게임은 그대로 보낼 수 있어요.',
+    clean: '문제를 찾지 못했어요. 공개 전에 Game9K 팀이 직접 플레이해 봐요.',
+    must: '꼭 고쳐야 해요',
+    should: '고치면 좋아요',
+    seen: '검사 {n}개 중 {ok}개 통과:',
+    names: {
+        open: '게임 페이지가 열려요',
+        frame: 'Game9K에 넣을 수 있어요',
+        safe: '성인 광고나 팝업 광고 없음',
+        noAds: '광고 네트워크 없음',
+        noTrackers: '플레이어 추적 없음',
+        noGambling: '도박 관련 단어 없음',
+        secure: '모든 파일이 https',
+        mobile: '휴대폰용 viewport 태그',
+        rounds: '라운드를 알려요 (g9k.js)',
+    },
+    ok: '통과',
+    skip: '건너뜀',
+    again: '다시 검사',
+    fix: {
+        open: '게임 페이지가 열리지 않아요. 시크릿 창에서 링크를 확인해 보세요.',
+        frame: '게임 서버가 다른 사이트에 넣는 것을 막고 있어요. X-Frame-Options를 빼거나, {site}를 frame-ancestors에 추가하세요.',
+        safe: '페이지가 성인 광고나 팝업 광고 네트워크를 불러와요. 아이들도 노는 곳이라 꼭 빼야 해요.',
+        noAds: '페이지가 광고 네트워크를 불러와요. Game9K는 게임 자체 광고를 보여 주지 않아요. 광고를 빼거나 자동 g9k.js를 쓰세요.',
+        noTrackers: '페이지가 플레이어를 추적해요. Game9K에 보내는 빌드에서 빼 주세요.',
+        noGambling: '페이지나 게임 제목에 도박 이야기가 있어요. Game9K는 도박, 카드, 카지노 게임을 받지 않아요.',
+        secure: '페이지가 http://로 파일을 불러와요. 브라우저가 막으니 https://를 쓰세요.',
+        mobile: 'viewport 태그가 없어서 휴대폰에서 게임이 아주 작게 보여요.',
+        rounds: '게임이 라운드를 알리지 않는 것 같아요. 개인 최고 기록과 도전을 쓰려면 g9k.js를 추가하세요.',
+    },
+    portal: '게임에 이미 다른 포털의 SDK가 들어 있어요. 자동 g9k.js 한 줄이면 충분하고, 코드를 쓸 필요는 없어요.',
+    ownDomain: '이 링크는 Game9K 자체로 연결돼요 (직접 또는 리디렉션으로). 게임은 내 도메인에 있어야 해요.',
+};
+
+export default ko;
+
+/** The G9K rules (src/lib/studio/game-rules.ts) in this language: one download with the link check. */
+export const rules: RuleTexts = {
     'G9K-1': { title: '게임 속 모든 것에 대한 권리', text: '아트, 음악, 폰트, 캐릭터, 코드는 스튜디오가 직접 만들었거나, 서면으로 라이선스를 받았거나, 상업적 사용을 허용하는 라이선스의 오픈 소스로서 요구하는 대로 출처를 표기해야 합니다.' },
     'G9K-2': { title: '다른 게임 복제 금지', text: '기존 게임의 이름, 캐릭터, 아트, 레벨, 사운드는 이름을 바꿔도 사용할 수 없습니다. 같은 장르나 같은 메커니즘은 괜찮습니다.' },
     'G9K-3': { title: '도박 및 카드 게임 금지', text: '카지노, 카드 게임, 주사위 베팅, 슬롯, 내기, 행운의 룰렛, 랜덤 박스 등 운에 무언가를 거는 모든 메커니즘은 가상 화폐라도 금지입니다.' },
@@ -16,4 +57,3 @@ const ko: RuleTexts = {
     'G9K-13': { title: '설명과 표지가 게임과 일치', text: '제목, 설명, 표지는 플레이어가 실제로 받을 게임을 보여 주어야 하며, 과장하거나 다른 게임의 아트를 쓰면 안 됩니다.' },
     'G9K-14': { title: '외계인 금지, 미스터리 현상 금지', text: '외계인, UFO, 귀신 들린 장소, 한 번도 검증되지 않은 미스터리 현상에 관한 캐릭터, 이야기, 아트는 금지입니다. 우주선, 행성, 로봇은 괜찮습니다.' },
 };
-export default ko;
