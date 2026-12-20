@@ -19,7 +19,8 @@ const MIGRATION = 'prisma/migrations/20270121100000_own_game_chip_taxi_puzzle/mi
 const DOC = 'docs/nghiep-vu/60-chip-taxi-xep-xe.md';
 const TAXI_ART = 'public/brand/chip-fox/chip-taxi-top.svg';
 const HEAD_ART = 'public/brand/chip-fox/chip-taxi-head.svg';
-const GAME_FILES = [PAGE, CORE, UI, VIEW3D];
+const TEXT = 'public/g/chip-taxi-puzzle-text.js';
+const GAME_FILES = [PAGE, CORE, UI, VIEW3D, TEXT];
 
 type Car = { id: string; len: number; h: boolean; lane: number };
 type Parsed = { cars: Car[]; pos: number[]; walls: number[] };
@@ -70,7 +71,7 @@ test('the page loads the SDK first, the game last, and three.js only when 3D is 
     assert.match(page, /<html lang="vi">/);
     assert.match(page, /name="viewport" content="width=device-width, initial-scale=1/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chip-taxi-puzzle-core.js', 'chip-taxi-puzzle.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chip-taxi-puzzle-core.js', 'chip-taxi-puzzle-text.js', 'chip-taxi-puzzle.js']);
     assert.doesNotMatch(page, /three/i);
     const ui = read(UI);
     assert.match(ui, /add\('vendor\/three-r128\.min\.js'/);

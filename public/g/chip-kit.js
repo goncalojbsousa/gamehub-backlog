@@ -9,10 +9,12 @@
  *   G9KChip.loading(el)                 Chip vẫy tay ở đầu màn chờ el
  *   G9KChip.hint(text, { at, lift })    bong bóng ở góc (at: 'bottom' mặc định | 'top'; lift: chừa px),
  *                                       tự ẩn sau 10 giây, chạm là tắt, mỗi game 3 lượt đầu
- *   G9KChip.result({ el, score, best, isRecord, won, lower, key, format })
+ *   G9KChip.result({ el, score, best, isRecord, won, lower, key, format, say })
  *                                       Chip và một câu trong màn kết thúc el, trước nút chơi lại.
  *                                       best/isRecord bỏ trống thì tự so với kỷ lục trên máy này
  *                                       (lower: điểm càng nhỏ càng tốt, key: tách kỷ lục theo mức).
+ *                                       say(r): game tự có chữ đủ 12 ngôn ngữ thì tự nói câu của Chip
+ *                                       (r: score, has, best, isRecord, won, plays, rest).
  *   G9KChip.hide()                      tắt bong bóng gợi ý
  *
  * Hình lấy từ bản vẽ chuẩn qua tools/brand/chip-fox/kit.cjs: không sửa tay khối ART.
@@ -243,6 +245,11 @@
         var w = words({ score: o.score, has: counts, best: best, isRecord: !!isRecord, won: !!o.won, format: o.format, plays: plays });
         var rest = sleepy();
         if (rest) w = { pose: w.pose, text: w.text + ' ' + T('Mình hơi buồn ngủ rồi, mình nghỉ chút nhé?', 'I am a bit sleepy. Shall we take a short break?'), rest: true };
+        // A game with its own text in every language says the line itself (o.say gets what Chip knows).
+        if (typeof o.say === 'function') {
+            var said = o.say({ score: o.score, has: counts, best: best, isRecord: !!isRecord, won: !!o.won, plays: plays, rest: rest });
+            if (said) w = { pose: w.pose, text: String(said), rest: rest };
+        }
         var el = o.el;
         if (!el) return w;
         style();
