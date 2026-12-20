@@ -7,19 +7,18 @@ Lập ngày 20/12/2026. Nhánh `claude/chip-courier`. Chủ dự án yêu cầu 
 - Mã nguồn bản Game9K: `games/chip-courier/` (React viết như cũ, build bằng Vite, Preact thay React lúc build). Build: `cd games/chip-courier && npm install && npm run build` ghi đè `public/g/chip-courier/`.
 - Migration `prisma/migrations/20270121110000_own_game_chip_courier/` (một dòng `GameCuration`), **chưa áp lên Supabase**. Test: `tests/player/chip-courier.test.ts`, `tools/db-test/own_game_chip_courier.test.sql`.
 
-## 0. Giấy phép: CHƯA ĐƯỢC GỘP cho tới khi chủ dự án xác nhận
+## 0. Nguồn và giấy phép
+
+**Repo của chủ dự án Game9K, dùng với sự đồng ý của chủ dự án ngày 20/12/2026.** Chủ dự án xác nhận `khanhlegood11/CourierFieldGiaoHang` là repo của chính mình (chuyển lời qua phiên điều phối cùng ngày). Vì vậy cổng giấy phép (cổng 3 của skill `game9k-own-game-quality`, luật 05) **đạt**: mã là của chủ dự án, không phải mã bên thứ ba cần giấy phép mở.
 
 | Điểm | Hiện trạng |
 |---|---|
-| File LICENSE trong repo nguồn | **Không có** (kiểm ngày 20/12/2026, commit `a5ce1e7`) |
-| Nguồn gốc | Bản remix trên Google AI Studio: `metadata.json` ghi "Remix Courier Field", `.env.example` là khuôn của AI Studio, `package.json` có `@google/genai` nhưng mã không dùng. Tên trong `index.html` là "Poko Parcel Express". |
-| Dòng giấy phép trong tệp | Các tệp mã có `SPDX-License-Identifier: Apache-2.0` (dòng mặc định của khuôn AI Studio). Chỉ dòng này thì **chưa đủ** để coi là được cấp phép: không rõ ai viết bản gốc "Courier Field" và bản đó có giấy phép gì. |
-| Ảnh, âm thanh | Không có tệp ảnh hay âm thanh: hình 3D dựng bằng mã (three.js), tiếng tổng hợp bằng Web Audio. Font cũ (Google Fonts) đã thay bằng font OFL tự host. |
+| Chủ sở hữu mã | Chủ dự án Game9K (xác nhận 20/12/2026) |
+| File LICENSE trong repo nguồn | Không có (kiểm ngày 20/12/2026, commit `a5ce1e7`); không cần, vì chủ dự án là chủ mã. Nếu sau này mở mã cho người khác dùng, nên thêm `LICENSE`. |
+| Nguồn gốc | Làm trên Google AI Studio: `metadata.json` ghi "Remix Courier Field", `.env.example` là khuôn của AI Studio, `package.json` có `@google/genai` nhưng mã không dùng. Tên cũ trong `index.html` là "Poko Parcel Express". |
+| Tài sản bên thứ ba | Không dùng: bỏ Google Fonts tải ngoài, bỏ `@google/genai`. Không có tệp ảnh, mô hình `.glb` hay âm thanh: hình 3D dựng bằng mã (three.js, MIT), tiếng tổng hợp bằng Web Audio. Font Baloo 2 và Plus Jakarta Sans (OFL) tự host; three.js và Preact (MIT). |
 
-Theo cổng 3 của skill `game9k-own-game-quality` và luật 05 ("không repo thiếu file giấy phép"), game này **trượt cổng giấy phép** ở thời điểm viết. Chủ dự án yêu cầu cứ làm, nên PR được mở nhưng ghi rõ **chưa merge được** cho tới khi một trong hai việc sau xong:
-
-1. Chủ dự án xác nhận mình (hoặc người được chủ dự án thuê) là tác giả và chủ sở hữu mã của "Courier Field", hoặc
-2. Repo nguồn thêm file `LICENSE` với MIT, Apache-2.0, BSD, zlib hoặc CC0.
+Luật vẫn giữ nguyên dù mã là của chủ dự án: không vòng quay hay quay thưởng, không gọi mạng ra ngoài, không tài sản không rõ giấy phép (test `tests/player/chip-courier.test.ts` chặn).
 
 Ghi nguồn được giữ ở ba chỗ: chú thích đầu `index.html`, `public/g/chip-courier/licenses.txt` (kèm giấy phép đầy đủ của three.js, Preact, Baloo 2, Plus Jakarta Sans) và tài liệu này.
 
@@ -44,7 +43,7 @@ Ghi nguồn được giữ ở ba chỗ: chú thích đầu `index.html`, `publi
 | Điểm, kỷ lục, Thách bạn tự nhiên | 0,20 | 85 | Mỗi màn có điểm, sao 1–3, kỷ lục theo màn |
 | Làm được đẹp trong một đợt | 0,15 | 70 | Bản gốc đã đẹp; rủi ro là giấy phép và tốc độ trên máy yếu |
 
-`G = 0,40·75 + 0,25·85 + 0,20·85 + 0,15·70 = 30 + 21,25 + 17 + 10,5 =` **78,75 ≥ 70: đèn xanh** (với điều kiện giấy phép ở mục 0).
+`G = 0,40·75 + 0,25·85 + 0,20·85 + 0,15·70 = 30 + 21,25 + 17 + 10,5 =` **78,75 ≥ 70: đèn xanh**.
 
 ## 2. Đã sửa gì so với bản gốc
 
@@ -116,4 +115,4 @@ VALUES ('g9k-chip-courier', 'SHELF', 'ALL', 'REFLEX', 'LOGIC', 'DESC', true)
 ON CONFLICT ("gameSlug") DO NOTHING;
 ```
 
-Đã chạy `npm run test:db` trên PGlite (qua). Chỉ áp khi chủ dự án duyệt **và** mục 0 đã xong.
+Đã chạy `npm run test:db` trên PGlite (qua). Chỉ áp khi chủ dự án duyệt SQL.

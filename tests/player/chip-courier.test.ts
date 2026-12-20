@@ -127,7 +127,7 @@ test('the game wires the SDK into its runs, pauses with the tab and keeps the so
     assert.match(app, /visibilitychange/);
     const notice = readFileSync(`${OUT}/licenses.txt`, 'utf8');
     assert.match(notice, /khanhlegood11\/CourierFieldGiaoHang/);
-    assert.match(notice, /CHƯA có file LICENSE/);
+    assert.match(notice, /Repo của chủ dự án Game9K, dùng với sự\s+đồng ý của chủ dự án ngày 20\/12\/2026/);
     for (const lib of ['three.js', 'Preact', 'Baloo 2', 'Plus Jakarta Sans']) assert.ok(notice.includes(lib), lib);
 });
 
