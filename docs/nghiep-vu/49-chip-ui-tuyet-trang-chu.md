@@ -64,7 +64,7 @@ Hai đoạn dài bằng nhau thì đoạn sau luôn tốn nhiều thời gian h�
 |---|---|---|
 | JS tải đầu `/` (gzip, `npm run perf:budget`) | 184,6 kB (main 858c8f9) | 185,3 kB, gồm bộ khởi động và hiệu ứng chạm |
 | Phần diễn hoạt, tải sau | — | 3,3 kB gzip |
-| Sau bản 20/12/2026: `/` | | 185,8 / 190 kB; `/play/[id]` giữ 208,8 / 210 kB (trên main 4692910; sau khi gộp main 316f242: 186,2 và 209,2 kB, phần tăng là của main) |
+| Sau bản 20/12/2026: `/` | | 185,8 / 190 kB; `/play/[id]` giữ 208,8 / 210 kB (trên main 4692910; sau khi gộp main 98380a1: 186,4 và 209,2 kB, phần tăng là của main) |
 | Sau bản 20/12/2026: phần diễn hoạt | | 5,2 kB gzip (lộ trình rắn bò, tốc độ giảm dần) |
 
 ## Tệp
