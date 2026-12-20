@@ -162,7 +162,15 @@ Sitemap, một `<url>` trong 12:
 
 ## 8. Người đã chọn ngôn ngữ mở đường gốc
 
-Đề xuất, cần chủ dự án duyệt:
+**Chủ dự án đã duyệt ngày 20/12/2026, đúng như đề xuất dưới đây:**
+
+- Người đã tự chọn ngôn ngữ (có cookie `language`) mở đường gốc: chuyển hướng 307 **một lần** sang `/<lang>/...`.
+- Bot không bao giờ bị chuyển.
+- Người chỉ được đoán ngôn ngữ (P11): chỉ hiện gợi ý nhẹ, không chuyển.
+
+Cùng lần duyệt: cách (a) ở mục 3 và cơ chế (i) `useServerInsertedHTML` ở mục 5 được chấp nhận. Gói JS của `/play/[id]` **không được tăng**.
+
+Chi tiết:
 
 - **Bot** (`browserLocale` đã nhận diện, cộng danh sách `htmlLimitedBots`): không bao giờ chuyển hướng. Bot luôn thấy đúng bản của địa chỉ nó mở.
 - **Người có cookie `language=en`** (đã tự chọn bằng nút) mở `/games`: middleware **chuyển hướng 307 một lần** sang `/en/games`, rồi ghi cookie `language_redirected=1` (phiên). Lý do: họ đã nói rõ muốn tiếng Anh; link chia sẻ thường là bản gốc nên không chuyển thì họ hay bị rơi về tiếng Việt. 307 (tạm), không 301, để Google không coi đường gốc là đã dời. Trang đã cache vẫn tĩnh: middleware chạy trước cache.
