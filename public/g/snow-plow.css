@@ -2664,3 +2664,64 @@ body.hud-stacked #hud-zone-top-right {
   .joystick-zone { bottom: 104px !important; }
   .coop-pill { bottom: calc(env(safe-area-inset-bottom) + 100px); }
 }
+
+/* ─── Cầm điện thoại bằng hai tay ──────────────────────────────────────────
+ * Cần điều khiển ở ngón cái trái, nút Ném và Chiêu ở ngón cái phải (snow-plow.js chuyển
+ * #combat-action-bar ra khỏi thanh dưới khi màn hình là cảm ứng). Trước đây cả cần lẫn nút
+ * đều dồn về bên phải nên chỉ chơi được bằng một tay. */
+@media (pointer: coarse) {
+  .joystick-zone {
+    left: calc(env(safe-area-inset-left) + 16px) !important;
+    right: auto !important;
+  }
+  .touch-thumb-actions {
+    position: fixed;
+    z-index: 19;
+    right: calc(env(safe-area-inset-right) + 16px);
+    bottom: 18px;
+    height: auto !important;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 12px !important;
+  }
+  .touch-thumb-actions .combat-trigger-btn {
+    width: 72px;
+    height: 72px !important;
+    min-height: 72px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600;
+    background: rgba(18, 24, 38, 0.62);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .touch-thumb-actions .overdrive-btn {
+    width: 58px;
+    height: 58px !important;
+    min-height: 58px;
+  }
+  .touch-thumb-actions #ability-icon { font-size: 22px; }
+  .touch-thumb-actions .combat-key,
+  .touch-thumb-actions #dash-attack-btn > span:nth-of-type(3),
+  .touch-thumb-actions #ability-btn > span:nth-of-type(4),
+  .touch-thumb-actions #ability-label {
+    display: none !important;
+  }
+  .touch-thumb-actions .combat-meta {
+    display: block !important;
+    font-size: 10px;
+    opacity: 0.8;
+  }
+  .touch-thumb-actions #ability-status-tag { display: none !important; }
+}
+@media (pointer: coarse) and (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+  .touch-thumb-actions { bottom: 64px; }
+}
+@media (pointer: coarse) and (max-width: 480px) {
+  .touch-thumb-actions { bottom: 104px; }
+}
