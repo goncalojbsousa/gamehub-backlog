@@ -1,19 +1,22 @@
 /**
- * Chip's snow plow on the home page (owner's idea, 19/12/2026). Loaded only by ./loader.tsx, after
- * the page is up and the phone is idle; never part of the home page's first load.
+ * "Chip ủi tuyết trên Game9K" — Chip's snow plow on the home page (owner's idea, 19/12/2026;
+ * every tile on the screen and a plow that slows down evenly, 20/12/2026). Loaded only by
+ * ./loader.tsx, after the page is up and the phone is idle; never part of the home page's first load.
  *
- * Three small game tiles in view frost over and turn into clear, glittering blocks of ice. Chip
- * drives the snow plow down from the search bar, along the gaps between the buttons and the tiles,
- * clears the ice off one tile (it melts behind the plow) and suggests "Chơi game này nha!" there,
- * then plows on to the next. At the end Chip climbs into the 9KShip and flies away.
+ * Every game tile on the screen frosts over and turns into a clear, glittering block of ice. Chip
+ * drives the snow plow down from the search bar and plows the rows one after the other like a
+ * snake: along the first row, down the edge, back along the next row… The ice melts behind the
+ * blade and each cleared tile says "Chơi game này nha!" for a moment. The plow starts fast and
+ * slows down evenly; on the last tile the suggestion stays, Chip climbs into the 9KShip and flies.
  *
  * Rules kept (docs/quy-tac 01 P2, P6; skills game9k-player-delight, game9k-fast-load):
  *  - the game comes first: every layer here lets taps through (pointer-events: none), so a frozen
- *    tile is still one tap from its game; only the suggestion bubble and "Bỏ qua" take taps;
- *  - no pressure: no countdown, no "sắp mất"; it plays once a day, ~12 seconds, and stops at
+ *    tile is still one tap from its game; only the suggestion bubbles and "Bỏ qua" take taps;
+ *  - no pressure: no countdown, no "sắp mất"; it plays once a day, ~15–20 seconds, and stops at
  *    once on "Bỏ qua", Esc, a scroll, a resize or a tab switch, leaving nothing behind;
- *  - light: plain DOM and the Web Animations API (transform, opacity, clip-path), two SVGs
- *    loaded only now, no library.
+ *  - light: plain DOM and the Web Animations API on transform, opacity and clip-path only; the
+ *    whole route is planned once, the plow is one animation, and one timer drives the snow spray
+ *    and the bubbles for every tile (no timer per tile); two SVGs loaded only now; no library.
  */
 
 export interface SnowShowText {
@@ -22,20 +25,194 @@ export interface SnowShowText {
     label: string;
 }
 
-interface Box {
+export interface Box {
     left: number;
     top: number;
     width: number;
     height: number;
 }
 
+export interface Point {
+    x: number;
+    y: number;
+}
+
+/** The plow's speed, px per ms, on a 1440px-wide screen: fast at the start, slow on the last tile. */
+export const V_START = 0.9;
+export const V_END = 0.3;
+
+/**
+ * The speed falls linearly with the distance driven (s from 0 to the route's length L):
+ *
+ *     v(s) = v0 + (v1 − v0) · s / L
+ *
+ * so the time to reach s is the integral of ds / v(s):
+ *
+ *     t(s) = L / (v0 − v1) · ln(v0 / v(s))
+ *
+ * Two stretches of the same length therefore take longer the later they come.
+ */
+export const speedAt = (s: number, length: number, v0 = V_START, v1 = V_END): number => v0 + (v1 - v0) * (length > 0 ? s / length : 0);
+export const timeAt = (s: number, length: number, v0 = V_START, v1 = V_END): number =>
+    Math.abs(v0 - v1) < 1e-9 ? s / v0 : (length / (v0 - v1)) * Math.log(v0 / speedAt(s, length, v0, v1));
+
+/**
+ * Smaller screens get a slower plow, so a phone's few tiles still make a show you can follow:
+ * px per ms scale with the screen's width, from 35% on a phone up to 100% from 1440px.
+ */
+export const speedScale = (viewportWidth: number): number => Math.min(1, Math.max(0.35, viewportWidth / 1440));
+
+/** At most this many tiles: about 15–20 seconds in all, measured at 1440×900 and 390×844. */
+export const maxTiles = (viewportWidth: number): number => (viewportWidth < 640 ? 8 : 12);
+
+/** Tiles whose tops are this close (px) belong to the same row. */
+const ROW_SLACK = 14;
+
+/** Groups tiles into rows (top to bottom), each row left to right. Returns indexes into `boxes`. */
+export function rowsOf(boxes: Box[]): number[][] {
+    const order = boxes.map((_, i) => i).sort((a, b) => boxes[a].top - boxes[b].top || boxes[a].left - boxes[b].left);
+    const rows: number[][] = [];
+    for (const i of order) {
+        const row = rows[rows.length - 1];
+        if (row && Math.abs(boxes[row[0]].top - boxes[i].top) <= ROW_SLACK) row.push(i);
+        else rows.push([i]);
+    }
+    for (const row of rows) row.sort((a, b) => boxes[a].left - boxes[b].left);
+    return rows;
+}
+
+export interface PlanOptions {
+    /** Plow picture size. */
+    plowW: number;
+    plowH: number;
+    /** The visible part of the page, in page coordinates. */
+    view: Box;
+    v0?: number;
+    v1?: number;
+}
+
+export interface Plan {
+    /** The plow's centre along the route, with the time (ms from the start of the drive) and facing (1 = right). */
+    frames: { x: number; y: number; t: number; face: 1 | -1 }[];
+    /** When the blade crosses each tile: the melt goes from `from` (already cleared share) to 1, between t0 and t1. */
+    crossings: { tile: number; t0: number; t1: number; dir: 1 | -1; from: number }[];
+    /** Tiles in the order they are plowed. */
+    order: number[];
+    length: number;
+    total: number;
+}
+
+/**
+ * The whole route, planned before the plow moves: from `start`, down to the gap above the first
+ * row, along it to its edge, down to the row's middle line, then each row in turn, alternating
+ * direction (a snake). Rows are crossed along their middle line (that is the plowing); moves
+ * between rows are vertical, at the screen's edge beyond the tiles; nothing goes diagonally.
+ */
+export function planRoute(boxes: Box[], start: Point, opts: PlanOptions): Plan {
+    const { plowW: W, plowH: H, view } = opts;
+    const v0 = opts.v0 ?? V_START;
+    const v1 = opts.v1 ?? V_END;
+    const rows = rowsOf(boxes);
+    // The plow may hang 40% off the screen at a turn, never more: on a phone the margins are narrow.
+    const minX = view.left + W / 2 - W * 0.4;
+    const maxX = view.left + view.width - W / 2 + W * 0.4;
+    const clampX = (x: number) => Math.min(maxX, Math.max(minX, x));
+    const left = (row: number[]) => Math.min(...row.map((i) => boxes[i].left));
+    const right = (row: number[]) => Math.max(...row.map((i) => boxes[i].left + boxes[i].width));
+    const line = (row: number[]) => Math.min(...row.map((i) => boxes[i].top + boxes[i].height / 2));
+
+    type Leg = { to: Point; row?: number; dir?: 1 | -1 };
+    const legs: Leg[] = [];
+    let at: Point = { ...start };
+    const go = (to: Point, row?: number, dir?: 1 | -1) => {
+        if (Math.abs(to.x - at.x) < 0.5 && Math.abs(to.y - at.y) < 0.5) return;
+        legs.push({ to, row, dir });
+        at = to;
+    };
+    if (rows.length) {
+        const first = rows[0];
+        const top = Math.min(...first.map((i) => boxes[i].top));
+        const lane = Math.max(start.y, top - H / 2 - 6);
+        const entry = clampX(left(first) - W / 2 - 4);
+        go({ x: at.x, y: lane });
+        go({ x: entry, y: lane });
+        rows.forEach((row, r) => {
+            const dir: 1 | -1 = r % 2 === 0 ? 1 : -1;
+            const next = rows[r + 1];
+            const y = line(row);
+            go({ x: at.x, y });
+            // Turn beyond this row's edge and the next one's, so the way down passes no tile face.
+            const turn =
+                dir > 0
+                    ? clampX(Math.max(right(row), next ? right(next) : -Infinity) + W / 2 + 4)
+                    : clampX(Math.min(left(row), next ? left(next) : Infinity) - W / 2 - 4);
+            go({ x: turn, y }, r, dir);
+        });
+    }
+
+    // Arc lengths, cut into short pieces so the piecewise-linear animation follows the slowing down.
+    const PIECE = 40;
+    let s = 0;
+    let face: 1 | -1 = start.x <= (legs[0]?.to.x ?? start.x) ? 1 : -1;
+    const points: { x: number; y: number; s: number; face: 1 | -1 }[] = [{ x: start.x, y: start.y, s: 0, face }];
+    const passes: { row: number; dir: 1 | -1; s0: number; from: Point; to: Point }[] = [];
+    let from = { ...start };
+    for (const leg of legs) {
+        const dx = leg.to.x - from.x;
+        const dy = leg.to.y - from.y;
+        const d = Math.hypot(dx, dy);
+        if (Math.abs(dx) > 0.5) {
+            const nf: 1 | -1 = dx > 0 ? 1 : -1;
+            if (nf !== face) {
+                face = nf;
+                points.push({ x: from.x, y: from.y, s, face });
+            }
+        }
+        if (leg.row !== undefined && leg.dir) passes.push({ row: leg.row, dir: leg.dir, s0: s, from: { ...from }, to: { ...leg.to } });
+        const n = Math.max(1, Math.ceil(d / PIECE));
+        for (let k = 1; k <= n; k++) points.push({ x: from.x + (dx * k) / n, y: from.y + (dy * k) / n, s: s + (d * k) / n, face });
+        s += d;
+        from = { ...leg.to };
+    }
+    const length = s;
+    const time = (x: number) => timeAt(x, length, v0, v1);
+    const frames = points.map((p) => ({ x: p.x, y: p.y, t: time(p.s), face: p.face }));
+
+    const crossings: Plan['crossings'] = [];
+    const order: number[] = [];
+    for (const pass of passes) {
+        const { dir } = pass;
+        const bladeA = pass.from.x + (dir * W) / 2;
+        const bladeB = pass.to.x + (dir * W) / 2;
+        const tiles = dir > 0 ? rows[pass.row] : [...rows[pass.row]].reverse();
+        for (const i of tiles) {
+            const b = boxes[i];
+            const enter = dir > 0 ? b.left : b.left + b.width;
+            const leave = dir > 0 ? b.left + b.width : b.left;
+            // Distance along the pass at which the blade reaches each edge (0 if it starts beyond it).
+            const dEnter = Math.max(0, (enter - bladeA) * dir);
+            const dLeave = Math.min(Math.abs(bladeB - bladeA), Math.max(0, (leave - bladeA) * dir));
+            const already = Math.min(1, Math.max(0, ((bladeA - enter) * dir) / b.width));
+            const t0 = time(pass.s0 + dEnter);
+            const t1 = Math.max(t0 + 1, time(pass.s0 + dLeave));
+            crossings.push({ tile: i, t0, t1, dir, from: already });
+            order.push(i);
+        }
+    }
+    return { frames, crossings, order, length, total: time(length) };
+}
+
 const PLOW_SRC = '/brand/chip-fox/chip-snow-plow.svg';
 const SHIP_SRC = '/brand/chip-fox/chip-in-ship.svg';
-/** Plow width on screen; its SVG is 232×166, the blade on the left. */
-const PLOW_W = 76;
-const PLOW_H = Math.round((PLOW_W * 166) / 232);
-const SPEED = 0.5; // px per ms along the gaps
-const MAX_TILES = 3;
+/** Plow picture size by screen; its SVG is 232×166, the blade on the left. */
+const plowSize = (vw: number) => {
+    const w = vw < 640 ? 60 : 76;
+    return { w, h: Math.round((w * 166) / 232) };
+};
+/** A suggestion stays this long on a tile just cleared; the last one stays until Chip has flown. */
+const BUBBLE_MS = 1500;
+/** A tile counts when at least this share of it shows between the top bar and the screen's bottom. */
+const SHOWN = 0.6;
 
 // "Bỏ qua" sits bottom-left: bottom-right is Chip's chat button.
 const css = `
@@ -51,39 +228,88 @@ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 7px 10px rgba(255,255,25
 .g9k-snow .spark{position:absolute;color:#fff;line-height:1;animation:g9k-twinkle 1.4s ease-in-out infinite}
 .g9k-snow .flake{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 4px #e0f2fe}
 .g9k-snow img{position:absolute;display:block;user-select:none}
-.g9k-snow .bubble{position:absolute;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:min(78vw,260px);padding:8px 14px;border-radius:999px;background:var(--color_accent,#2563eb);color:#fff;font:600 14px/1.25 system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.g9k-snow .bubble{position:absolute;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:min(78vw,260px);padding:8px 14px;border-radius:999px;background:var(--color_accent,#2563eb);color:#fff;font:600 14px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .g9k-snow .bubble:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .g9k-snow .skip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));pointer-events:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#111827;font:600 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:41}
 @keyframes g9k-glint{to{transform:translateX(100%)}}
 @keyframes g9k-twinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 `;
 
-const visible = (el: Element) => {
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.top >= 56 && r.bottom <= window.innerHeight - 8 && r.left >= 0 && r.right <= window.innerWidth;
-};
-const pageBox = (el: Element): Box => {
-    const r = el.getBoundingClientRect();
-    return { left: r.left + window.scrollX, top: r.top + window.scrollY, width: r.width, height: r.height };
+/** The top of the visible page: below the fixed site bar (its height differs on phones and laptops). */
+const barBottom = () => {
+    const bar = document.querySelector('[data-testid="site-bar"]');
+    const r = bar?.getBoundingClientRect();
+    return r && r.bottom > 0 ? r.bottom : 0;
 };
 
-/** Where the plow starts: under the search field, or the phone's search button, or the top middle. */
-function startPoint(): { x: number; y: number } {
-    const field = Array.from(document.querySelectorAll('header input[type="text"], [aria-controls="navbar-phone-search"]')).find((el) => {
-        const r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0;
-    });
-    if (field) {
-        const b = pageBox(field);
-        return { x: b.left + b.width / 2 - PLOW_W / 2, y: b.top + b.height + 4 };
+/**
+ * The part of a tile on the screen, in page coordinates, or null when less than SHOWN of it is.
+ * A tile partly under the bar, the screen's bottom or a rail's edge still counts if most of it shows.
+ */
+function shownBox(el: Element, top: number): Box | null {
+    const r = el.getBoundingClientRect();
+    if (r.width < 24 || r.height < 24) return null;
+    const l = Math.max(0, r.left);
+    const t = Math.max(top, r.top);
+    const rr = Math.min(window.innerWidth, r.right);
+    const b = Math.min(window.innerHeight, r.bottom);
+    if (rr <= l || b <= t) return null;
+    if (((rr - l) * (b - t)) / (r.width * r.height) < SHOWN) return null;
+    // A rail clips its cards: keep only what its scroller lets show.
+    let box = { l, t, r: rr, b };
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const ov = getComputedStyle(p).overflowX;
+        if (ov === 'auto' || ov === 'scroll' || ov === 'hidden') {
+            const q = p.getBoundingClientRect();
+            box = { l: Math.max(box.l, q.left), t: box.t, r: Math.min(box.r, q.right), b: box.b };
+        }
     }
-    return { x: window.scrollX + window.innerWidth / 2 - PLOW_W / 2, y: window.scrollY + 72 };
+    if ((box.r - box.l) / r.width < SHOWN) return null;
+    return { left: box.l + window.scrollX, top: box.t + window.scrollY, width: box.r - box.l, height: box.b - box.t };
 }
+
+/**
+ * Where the plow starts: under the search field (or the phone's search button), marked
+ * `data-snow-start` in the navbar, so a new button next to it cannot move the start; else the top middle.
+ */
+function startPoint(plowH: number): Point {
+    const el = Array.from(document.querySelectorAll('[data-snow-start]')).find((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.bottom > 0;
+    });
+    if (el) {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + window.scrollX + r.width / 2, y: r.bottom + window.scrollY + plowH / 2 + 4 };
+    }
+    return { x: window.scrollX + window.innerWidth / 2, y: window.scrollY + barBottom() + plowH / 2 + 4 };
+}
+
+/** A tile's game link: the tile itself, or the link inside a card marked as a whole. */
+const linkOf = (tile: HTMLElement): string => (tile instanceof HTMLAnchorElement ? tile.href : (tile.querySelector('a[href]') as HTMLAnchorElement | null)?.href ?? '');
 
 /** Runs the show once; resolves when it ends or is stopped. Returns false when there is nothing to plow. */
 export function runSnowPlow(text: SnowShowText): Promise<boolean> {
-    const tiles = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-snow-tile]')).filter(visible).slice(0, MAX_TILES);
-    if (!tiles.length) return Promise.resolve(false);
+    const vw = window.innerWidth;
+    const top = barBottom();
+    const found: { tile: HTMLElement; box: Box }[] = [];
+    for (const tile of Array.from(document.querySelectorAll<HTMLElement>('[data-snow-tile]'))) {
+        // A card marked as a whole contains no other marked tile; skip a marked link inside a marked card.
+        if (tile.parentElement?.closest('[data-snow-tile]')) continue;
+        const box = shownBox(tile, top);
+        if (box && linkOf(tile)) found.push({ tile, box });
+    }
+    if (!found.length) return Promise.resolve(false);
+    // Keep the first tiles in reading order, up to the limit.
+    const rows = rowsOf(found.map((f) => f.box));
+    const tiles = rows.flat().slice(0, maxTiles(vw)).map((i) => found[i]);
+
+    const { w: PLOW_W, h: PLOW_H } = plowSize(vw);
+    const k = speedScale(vw);
+    const plan = planRoute(
+        tiles.map((t) => t.box),
+        startPoint(PLOW_H),
+        { plowW: PLOW_W, plowH: PLOW_H, view: { left: window.scrollX, top: window.scrollY + top, width: vw, height: window.innerHeight - top }, v0: V_START * k, v1: V_END * k },
+    );
 
     const style = document.createElement('style');
     style.textContent = css;
@@ -92,37 +318,48 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
     root.setAttribute('role', 'region');
     root.setAttribute('aria-label', text.label);
     root.dataset.testid = 'snow-show';
-    // As tall as the page and clipped, so the ship flying off never makes the page scroll sideways.
+    root.dataset.tiles = String(tiles.length);
+    // As tall as the page and clipped, so neither the plow at a turn nor the ship makes the page scroll sideways.
     root.style.height = `${document.documentElement.scrollHeight}px`;
     document.head.appendChild(style);
     document.body.appendChild(root);
 
     const running = new Set<Animation>();
+    const timers = new Set<number>();
     let stopped = false;
     let done: (shown: boolean) => void = () => undefined;
     const finished = new Promise<boolean>((resolve) => (done = resolve));
 
+    const startY = window.scrollY;
+    const w0 = window.innerWidth;
+    const h0 = window.innerHeight;
     const stop = () => {
         if (stopped) return;
         stopped = true;
         for (const a of running) a.cancel();
+        for (const id of timers) window.clearTimeout(id);
+        window.clearInterval(loop);
         root.remove();
         style.remove();
         window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', stop);
+        window.removeEventListener('resize', onResize);
         window.removeEventListener('keydown', onKey);
         document.removeEventListener('visibilitychange', stop);
         done(true);
     };
-    const startY = window.scrollY;
     const onScroll = () => {
         if (Math.abs(window.scrollY - startY) > 24) stop();
+    };
+    // A phone's address bar sliding in or out changes the height a little: only a real resize
+    // (another width, or the height by more than the bar) stops the show. It used to stop at once on phones.
+    const onResize = () => {
+        if (Math.abs(window.innerWidth - w0) > 1 || Math.abs(window.innerHeight - h0) > 160) stop();
     };
     const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') stop();
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', stop);
+    window.addEventListener('resize', onResize);
     window.addEventListener('keydown', onKey);
     document.addEventListener('visibilitychange', stop);
 
@@ -133,22 +370,29 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
     skip.addEventListener('click', stop);
     root.appendChild(skip);
 
-    const play = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions): Promise<void> => {
-        if (stopped) return Promise.resolve();
+    const play = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions): Animation | null => {
+        if (stopped) return null;
         const a = el.animate(frames, { fill: 'forwards', ...options });
         running.add(a);
-        return a.finished.then(
+        a.finished.then(
             () => void running.delete(a),
             () => undefined,
         );
+        return a;
     };
-    const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+    const after = (a: Animation | null) => (a ? a.finished.then(() => undefined, () => undefined) : Promise.resolve());
+    const wait = (ms: number) =>
+        new Promise<void>((r) => {
+            const id = window.setTimeout(() => (timers.delete(id), r()), ms);
+            timers.add(id);
+        });
 
-    // 1. The tiles get cold, then freeze into clear, glittering blocks.
-    const ices = tiles.map((tile, i) => {
-        const b = pageBox(tile);
+    // 1. Every tile gets cold, then freezes into a clear, glittering block (a short ripple across them).
+    const sparks = vw < 640 ? 4 : 7;
+    const ices = tiles.map(({ box: b }, i) => {
         const ice = document.createElement('div');
         ice.className = 'ice';
+        ice.dataset.testid = 'snow-ice';
         Object.assign(ice.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
         const frost = document.createElement('span');
         frost.className = 'frost';
@@ -156,10 +400,10 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
         cap.className = 'cap';
         ice.append(frost, cap);
         // Sparkles of different sizes and tints (white, ice blue, a candy pink), each on its own beat.
-        for (const [x, y, d, size, glow] of [
+        for (const [x, y, d, size, glow] of ([
             [14, 30, 0, 14, '#bae6fd'], [70, 16, 0.35, 10, '#fbcfe8'], [42, 60, 0.7, 16, '#e0f2fe'], [86, 66, 0.2, 11, '#a5f3fc'],
             [28, 80, 0.9, 9, '#fbcfe8'], [58, 38, 0.55, 8, '#ffffff'], [90, 30, 1.1, 9, '#bae6fd'],
-        ] as const) {
+        ] as const).slice(0, sparks)) {
             const s = document.createElement('span');
             s.className = 'spark';
             s.textContent = '✦';
@@ -167,51 +411,42 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
             ice.appendChild(s);
         }
         root.appendChild(ice);
-        void play(ice, [
-            { opacity: 0, transform: 'scale(1.06)', filter: 'saturate(1)' },
+        play(ice, [
+            { opacity: 0, transform: 'scale(1.06)' },
             { opacity: 0.45, transform: 'scale(1.03)', offset: 0.45 },
             { opacity: 1, transform: 'scale(1)' },
-        ], { duration: 1600, delay: i * 250, easing: 'ease-out' });
-        return { tile, ice, box: b };
+        ], { duration: 1200, delay: Math.min(i * 90, 600), easing: 'ease-out' });
+        return ice;
     });
+    const FREEZE_MS = 1900;
 
+    // 2. The plow: one animation over the whole planned route (the slowing down is in its keyframes).
     const plow = document.createElement('img');
     plow.src = PLOW_SRC;
     plow.alt = '';
     plow.width = PLOW_W;
     plow.height = PLOW_H;
-    let at = startPoint();
-    Object.assign(plow.style, { width: `${PLOW_W}px`, height: `${PLOW_H}px`, left: '0px', top: '0px', transform: `translate(${at.x}px,${at.y}px) scaleX(-1)` });
+    plow.dataset.testid = 'snow-plow';
+    const at = (f: { x: number; y: number; face: 1 | -1 }) => `translate(${f.x - PLOW_W / 2}px,${f.y - PLOW_H / 2}px) scaleX(${-f.face})`;
+    Object.assign(plow.style, { width: `${PLOW_W}px`, height: `${PLOW_H}px`, left: '0px', top: '0px', transform: at(plan.frames[0]) });
     root.appendChild(plow);
+    const total = Math.max(1, plan.total);
+    const drive = play(
+        plow,
+        plan.frames.map((f) => ({ transform: at(f), offset: Math.min(1, f.t / total) })),
+        { duration: total, delay: FREEZE_MS, easing: 'linear' },
+    );
 
-    /** Drive in straight lines; facing follows the direction (the blade is drawn on the left). */
-    const drive = async (points: { x: number; y: number }[]) => {
-        for (const p of points) {
-            if (stopped) return;
-            const dist = Math.hypot(p.x - at.x, p.y - at.y);
-            if (dist < 1) continue;
-            const face = p.x < at.x - 1 ? 'scaleX(1)' : 'scaleX(-1)';
-            await play(plow, [{ transform: `translate(${at.x}px,${at.y}px) ${face}` }, { transform: `translate(${p.x}px,${p.y}px) ${face}` }], { duration: Math.max(220, dist / SPEED), easing: 'linear' });
-            at = p;
-        }
-    };
+    // 3. Each tile's ice melts behind the blade, timed from the plan (clip-path from the blade's side).
+    const clip = (dir: 1 | -1, f: number) => (dir > 0 ? `inset(0 0 0 ${f * 100}%)` : `inset(0 ${f * 100}% 0 0)`);
+    for (const c of plan.crossings) {
+        play(ices[c.tile], [{ clipPath: clip(c.dir, c.from) }, { clipPath: clip(c.dir, 1) }], { duration: c.t1 - c.t0, delay: FREEZE_MS + c.t0, easing: 'linear' });
+    }
 
-    const spray = (x: number, y: number) => {
-        for (let k = 0; k < 6; k++) {
-            const f = document.createElement('span');
-            f.className = 'flake';
-            Object.assign(f.style, { left: `${x}px`, top: `${y}px` });
-            root.appendChild(f);
-            const dx = (Math.random() * 2 - 1) * 34;
-            const dy = -18 - Math.random() * 30;
-            void play(f, [{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px)`, opacity: 0 }], { duration: 700, easing: 'ease-out' }).then(() => f.remove());
-        }
-    };
-
-    const bubbleAt = (tile: HTMLAnchorElement, b: Box) => {
+    const bubbleAt = (tile: HTMLElement, b: Box, last: boolean) => {
         const a = document.createElement('a');
         a.className = 'bubble';
-        a.href = tile.href;
+        a.href = linkOf(tile);
         a.dataset.testid = 'snow-cta';
         const title = tile.dataset.snowTitle ?? '';
         a.textContent = `▶ ${text.cta}`;
@@ -220,49 +455,80 @@ export function runSnowPlow(text: SnowShowText): Promise<boolean> {
         const w = a.offsetWidth;
         const left = Math.min(Math.max(window.scrollX + 8, b.left + b.width / 2 - w / 2), window.scrollX + window.innerWidth - w - 8);
         Object.assign(a.style, { left: `${left}px`, top: `${b.top + b.height / 2 - 22}px` });
-        void play(a, [{ opacity: 0, transform: 'translateY(8px) scale(.9)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 260, easing: 'ease-out' });
-        return a;
+        const pop = { opacity: 1, transform: 'translateY(0) scale(1)' };
+        const anim = last
+            ? play(a, [{ opacity: 0, transform: 'translateY(8px) scale(.9)' }, pop], { duration: 260, easing: 'ease-out' })
+            : play(a, [{ opacity: 0, transform: 'translateY(8px) scale(.9)' }, { ...pop, offset: 0.15 }, { ...pop, offset: 0.75 }, { opacity: 0, transform: 'translateY(-6px) scale(.96)' }], { duration: BUBBLE_MS, easing: 'ease-out' });
+        if (!last) void after(anim).then(() => a.remove());
     };
 
-    void (async () => {
-        await wait(1700);
-        let previous: HTMLAnchorElement | null = null;
-        for (const { tile, ice, box } of ices) {
-            if (stopped) return;
-            // Along the gaps: down the gutter left of the tile, then to the tile's middle row.
-            const gutterX = box.left - PLOW_W - 6;
-            const row = box.top + box.height / 2 - PLOW_H / 2;
-            const lane = box.top - PLOW_H + 4;
-            await drive([{ x: at.x, y: lane }, { x: Math.max(window.scrollX, gutterX), y: lane }, { x: Math.max(window.scrollX, gutterX), y: row }]);
-            if (previous) {
-                previous.remove();
-                previous = null;
-            }
-            // Plow across: the ice melts away behind the blade.
-            const across = Math.max(400, (box.width + PLOW_W) / SPEED);
-            const flakes = setInterval(() => !stopped && spray(at.x + PLOW_W / 2, at.y + PLOW_H * 0.7), 160);
-            void play(ice, [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: across, easing: 'linear' });
-            await drive([{ x: box.left + box.width - PLOW_W / 2, y: row }]);
-            clearInterval(flakes);
-            ice.remove();
-            if (stopped) return;
-            previous = bubbleAt(tile, box);
-            await wait(2400);
+    // 4. One timer for every tile: the snow spray at the blade while it plows, and each bubble when its tile is clear.
+    const pending = [...plan.crossings].sort((a, b) => a.t1 - b.t1);
+    const lastTile = plan.crossings[plan.crossings.length - 1]?.tile;
+    let fi = 0;
+    const blade = (t: number): Point | null => {
+        while (fi < plan.frames.length - 2 && plan.frames[fi + 1].t < t) fi++;
+        const a = plan.frames[fi];
+        const b = plan.frames[fi + 1] ?? a;
+        const u = b.t > a.t ? Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))) : 1;
+        return { x: a.x + (b.x - a.x) * u + (b.face * PLOW_W) / 2, y: a.y + (b.y - a.y) * u + PLOW_H * 0.2 };
+    };
+    const spray = (p: Point) => {
+        for (let n = 0; n < 3; n++) {
+            const f = document.createElement('span');
+            f.className = 'flake';
+            Object.assign(f.style, { left: `${p.x}px`, top: `${p.y}px` });
+            root.appendChild(f);
+            const dx = (Math.random() * 2 - 1) * 30;
+            const dy = -16 - Math.random() * 28;
+            void after(play(f, [{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${dx}px,${dy}px)`, opacity: 0 }], { duration: 650, easing: 'ease-out' })).then(() => f.remove());
         }
+    };
+    const loop = window.setInterval(() => {
+        if (stopped || !drive) return;
+        const t = Number(drive.currentTime ?? 0) - FREEZE_MS;
+        if (t < 0) return;
+        const plowing = plan.crossings.some((c) => t >= c.t0 && t <= c.t1);
+        if (plowing) {
+            const p = blade(t);
+            if (p) spray(p);
+        }
+        while (pending.length && pending[0].t1 <= t) {
+            const c = pending.shift()!;
+            ices[c.tile].remove();
+            bubbleAt(tiles[c.tile].tile, tiles[c.tile].box, c.tile === lastTile);
+        }
+    }, 120);
+
+    void (async () => {
+        await after(drive);
         if (stopped) return;
-        // The end: Chip climbs into the 9KShip and flies off; the last suggestion stays a moment longer.
+        // Whatever the timer had not reached yet (it ticks every 120 ms).
+        for (const c of pending.splice(0)) {
+            ices[c.tile].remove();
+            bubbleAt(tiles[c.tile].tile, tiles[c.tile].box, c.tile === lastTile);
+        }
+        window.clearInterval(loop);
+        // The end: the last suggestion stays; Chip climbs into the 9KShip and flies off.
+        await wait(700);
+        if (stopped) return;
+        const end = plan.frames[plan.frames.length - 1];
+        const x = end.x - PLOW_W / 2;
+        const y = end.y - PLOW_H / 2;
         const ship = document.createElement('img');
         ship.src = SHIP_SRC;
         ship.alt = '';
-        Object.assign(ship.style, { width: '64px', height: '73px', left: '0px', top: '0px', transform: `translate(${at.x}px,${at.y - 30}px)`, opacity: '0' });
+        Object.assign(ship.style, { width: '64px', height: '73px', left: '0px', top: '0px', transform: `translate(${x}px,${y - 30}px)`, opacity: '0' });
         root.appendChild(ship);
-        await play(plow, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 });
-        await play(ship, [
-            { opacity: 0, transform: `translate(${at.x}px,${at.y - 30}px) scale(.6)` },
-            { opacity: 1, transform: `translate(${at.x}px,${at.y - 50}px) scale(1)`, offset: 0.2 },
-            { opacity: 1, transform: `translate(${window.scrollX + window.innerWidth + 40}px,${window.scrollY - 120}px) rotate(18deg) scale(.8)` },
-        ], { duration: 1800, easing: 'ease-in' });
-        await wait(1200);
+        await after(play(plow, [{ opacity: 1, transform: at(end) }, { opacity: 0, transform: at(end) }], { duration: 300 }));
+        await after(
+            play(ship, [
+                { opacity: 0, transform: `translate(${x}px,${y - 30}px) scale(.6)` },
+                { opacity: 1, transform: `translate(${x}px,${y - 50}px) scale(1)`, offset: 0.2 },
+                { opacity: 1, transform: `translate(${window.scrollX + window.innerWidth + 40}px,${window.scrollY - 120}px) rotate(18deg) scale(.8)` },
+            ], { duration: 1800, easing: 'ease-in' }),
+        );
+        await wait(1500);
         stop();
     })();
 

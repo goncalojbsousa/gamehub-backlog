@@ -53,6 +53,8 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                         <Link
                             href={playHref(pick.id, pick.title)}
                             onClick={() => track(pick.id, 0)}
+                            data-snow-tile=""
+                            data-snow-title={pick.title}
                             className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
                         >
                             {/* eslint-disable-next-line @next/next/no-img-element */}

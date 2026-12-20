@@ -5971,7 +5971,7 @@ const ru: Catalogue = {
     "snowShow.skip":
         "Пропустить",
     "snowShow.label":
-        "Chip чистит снег и советует игры",
+        "Chip чистит снег на Game9K",
     "search.finderLine":
         "Помощник подобрал для тебя несколько игр ниже.",
     "guestAge.title":

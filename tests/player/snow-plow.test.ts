@@ -59,3 +59,78 @@ test('tapping a game: a wiggle and a light buzz, never a wait, none with less mo
     assert.doesNotMatch(tap, /preventDefault/, 'the link is never held back');
     assert.match(read('src/app/globals.css'), /@keyframes g9k-wiggle/);
 });
+
+// ── "Chip ủi tuyết trên Game9K" (owner 20/12/2026): every tile on the screen, a snake route, slowing down evenly.
+
+test('its official name is "Chip ủi tuyết trên Game9K", with Chip and Game9K kept as they are in all 12 languages', async () => {
+    for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
+        const mod = (await import(`../../src/constants/i18n/${code}`)) as { default: Record<string, unknown> };
+        const c = (typeof mod.default.default === 'object' ? mod.default.default : mod.default) as Record<string, string>;
+        assert.match(c['snowShow.label'], /Chip/, code);
+        assert.match(c['snowShow.label'], /Game9K/, code);
+    }
+    const vi = (await import('../../src/constants/i18n/vi')) as { default: Record<string, unknown> };
+    const c = (typeof vi.default.default === 'object' ? vi.default.default : vi.default) as Record<string, string>;
+    assert.equal(c['snowShow.label'], 'Chip ủi tuyết trên Game9K');
+});
+
+test('every game card on the home page can be plowed, and the start is marked on the search field', () => {
+    for (const f of ['src/components/home/featured-mosaic.tsx', 'src/components/play/playcombo-card.tsx', 'src/components/home/own-games-row.tsx', 'src/components/season/season-rail.tsx', 'src/components/season/season-feature.tsx']) {
+        assert.match(read(f), /data-snow-tile=""/, f);
+        assert.match(read(f), /data-snow-title=/, f);
+    }
+    assert.match(read('src/components/navbar/search/navbar-search.tsx'), /data-snow-start=""/);
+    assert.match(read('src/components/navbar/navbar.tsx'), /data-snow-start=""/);
+});
+
+const grid = (cols: number, rows: number, w = 200, h = 125, gap = 12, x0 = 40, y0 = 200) =>
+    Array.from({ length: cols * rows }, (_, i) => ({ left: x0 + (i % cols) * (w + gap), top: y0 + Math.floor(i / cols) * (h + gap), width: w, height: h }));
+
+test('the route is a snake: row by row, alternating, never diagonal, every tile plowed once', async () => {
+    const { planRoute } = await import('../../src/components/home/snow-plow/show');
+    const boxes = grid(4, 3);
+    const plan = planRoute(boxes, { x: 700, y: 90 }, { plowW: 76, plowH: 54, view: { left: 0, top: 70, width: 1440, height: 830 } });
+    assert.deepEqual([...plan.order].sort((a, b) => a - b), boxes.map((_, i) => i));
+    assert.deepEqual(plan.order, [0, 1, 2, 3, 7, 6, 5, 4, 8, 9, 10, 11]);
+    for (let i = 1; i < plan.frames.length; i++) {
+        const a = plan.frames[i - 1];
+        const b = plan.frames[i];
+        assert.ok(Math.abs(a.x - b.x) < 0.01 || Math.abs(a.y - b.y) < 0.01, `step ${i} goes straight`);
+        assert.ok(b.t >= a.t, 'time only goes forward');
+    }
+    // Facing follows the direction of each row.
+    assert.deepEqual(plan.crossings.map((c) => c.dir), [1, 1, 1, 1, -1, -1, -1, -1, 1, 1, 1, 1]);
+});
+
+test('a phone: the 2-column grid and a rail fit the route, the plow hangs off the edge at most 40%', async () => {
+    const { planRoute } = await import('../../src/components/home/snow-plow/show');
+    const boxes = [{ left: 16, top: 150, width: 358, height: 224 }, ...grid(2, 2, 175, 109, 8, 16, 382), { left: 16, top: 640, width: 152, height: 95 }, { left: 180, top: 640, width: 152, height: 95 }];
+    const plan = planRoute(boxes, { x: 340, y: 80 }, { plowW: 60, plowH: 43, view: { left: 0, top: 60, width: 390, height: 784 } });
+    assert.equal(plan.order.length, boxes.length);
+    for (const f of plan.frames) assert.ok(f.x >= 30 - 24 - 0.01 && f.x <= 390 - 30 + 24 + 0.01, `x ${f.x}`);
+});
+
+test('the plow slows down evenly: v(s) falls linearly, and two equal stretches take longer later on', async () => {
+    const { speedAt, timeAt, planRoute, V_START, V_END } = await import('../../src/components/home/snow-plow/show');
+    const L = 3000;
+    assert.equal(speedAt(0, L), V_START);
+    assert.ok(Math.abs(speedAt(L, L) - V_END) < 1e-9);
+    assert.ok(Math.abs(speedAt(L / 2, L) - (V_START + V_END) / 2) < 1e-9, 'linear in the distance');
+    let last = 0;
+    for (let s = 0; s < L; s += 300) {
+        const dt = timeAt(s + 300, L) - timeAt(s, L);
+        assert.ok(dt > last, `stretch at ${s}px takes ${dt} ms`);
+        last = dt;
+    }
+    // Same in a real plan: each tile of the same width takes longer to clear than the one before.
+    const plan = planRoute(grid(4, 3), { x: 700, y: 90 }, { plowW: 76, plowH: 54, view: { left: 0, top: 70, width: 1440, height: 830 } });
+    const spans = plan.crossings.map((c) => c.t1 - c.t0);
+    for (let i = 1; i < spans.length; i++) assert.ok(spans[i] > spans[i - 1], `tile ${i}: ${spans[i]} > ${spans[i - 1]}`);
+});
+
+test('the show stays light with more tiles: one timer for all of them, no setInterval per tile, no filter animation', () => {
+    const show = read('src/components/home/snow-plow/show.ts');
+    assert.equal((show.match(/setInterval\(/g) ?? []).length, 1);
+    assert.doesNotMatch(show, /filter:/, 'no filter animations');
+    assert.match(show, /maxTiles = \(viewportWidth: number\): number => \(viewportWidth < 640 \? 8 : 12\)/);
+});

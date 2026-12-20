@@ -4,9 +4,9 @@
  * Starts Chip's snow plow (./show.ts) on the home page, or does nothing. This file is all the home
  * page carries; the show itself and its two pictures load only when every condition below holds.
  *
- * Never: before the page has loaded and the phone is idle; when the player asked for less motion
- * or less data; on a weak device; outside the snowy months (1 Dec – end of Feb); more than once a
- * day; in a background tab. Tests force it with localStorage "game9k.snowPlow" = "force" (date, once a
+ * "Chip ủi tuyết trên Game9K". Never: before the page has loaded and the phone is idle; when the
+ * player asked for less motion or less data; on a weak device; outside the snowy months (1 Dec –
+ * end of Feb); more than once a day; in a background tab. Tests force it with localStorage "game9k.snowPlow" = "force" (date, once a
  * day and device checks skipped; less motion and less data still win).
  */
 
@@ -28,7 +28,10 @@ function allowed(): boolean {
     if (localStorage.getItem(KEY) === vnToday()) return false;
     const month = Number(vnToday().slice(5, 7));
     if (month !== 12 && month > 2) return false;
-    if ((nav.deviceMemory ?? 4) < 4 || (navigator.hardwareConcurrency ?? 4) < 4) return false;
+    // Weak devices only: iPhone Safari has no deviceMemory and may report few cores, so it is judged by cores
+    // alone (≥ 2); Android reports both, and a mid-range phone (3–4 GB, deviceMemory 2–4) passes.
+    const cores = navigator.hardwareConcurrency || 4;
+    if (nav.deviceMemory === undefined ? cores < 2 : nav.deviceMemory < 2 || cores < 4) return false;
     return document.visibilityState === 'visible';
 }
 

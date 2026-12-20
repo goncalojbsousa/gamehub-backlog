@@ -5971,7 +5971,7 @@ const hi: Catalogue = {
     "snowShow.skip":
         "छोड़ें",
     "snowShow.label":
-        "Chip बर्फ़ हटाकर गेम सुझाता है",
+        "Chip Game9K पर बर्फ़ हटाता है",
     "search.finderLine":
         "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
     "guestAge.title":

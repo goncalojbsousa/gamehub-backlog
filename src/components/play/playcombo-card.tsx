@@ -101,6 +101,9 @@ export function PlayComboCard({
 
     return (
         <div
+            // Chip's snow plow on the home page freezes and clears the whole card (show.ts finds its link).
+            data-snow-tile=""
+            data-snow-title={gameTitle(game, t)}
             className="group relative block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl"
             onPointerEnter={warm}
             onFocusCapture={warm}

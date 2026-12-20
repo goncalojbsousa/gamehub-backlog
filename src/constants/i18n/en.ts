@@ -5971,7 +5971,7 @@ const en: Catalogue = {
     "snowShow.skip":
         "Skip",
     "snowShow.label":
-        "Chip plows the snow and suggests games",
+        "Chip plows the snow on Game9K",
     "search.finderLine":
         "The finder picked a few games for you below.",
     "guestAge.title":

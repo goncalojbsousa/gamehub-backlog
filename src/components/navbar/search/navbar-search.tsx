@@ -150,6 +150,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                     <input
                         ref={inputRef}
                         type="text"
+                        data-snow-start=""
                         autoFocus={autoFocus}
                         value={searchTerm}
                         onChange={(event: React.ChangeEvent<HTMLInputElement>) => {

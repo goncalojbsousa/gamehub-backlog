@@ -73,6 +73,7 @@ export const Navbar = () => {
                         aria-label={isPhoneSearchOpen ? t('nav.closeSearch') : t('nav.openSearch')}
                         aria-expanded={isPhoneSearchOpen}
                         aria-controls="navbar-phone-search"
+                        data-snow-start=""
                         className="sm:hidden phone-land:flex flex h-11 w-11 items-center justify-center rounded-full bg-color_main text-color_text transition-colors hover:bg-color_sec focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent"
                     >
                         {isPhoneSearchOpen ? (
