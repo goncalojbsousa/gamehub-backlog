@@ -2040,7 +2040,7 @@ const zh: Catalogue = {
     "nav.friends":
         "好友",
     "nav.family":
-        "家庭",
+        "家庭与儿童",
     "family.title":
         "家庭",
     "family.subtitle":

@@ -2040,7 +2040,7 @@ const ko: Catalogue = {
     "nav.friends":
         "친구",
     "nav.family":
-        "가족",
+        "가족 & 키즈",
     "family.title":
         "가족",
     "family.subtitle":

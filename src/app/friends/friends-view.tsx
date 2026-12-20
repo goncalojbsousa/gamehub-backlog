@@ -22,32 +22,34 @@ const NICK_KEY = 'game9k.friendNickname';
 
 /** S1 · N2: each group comes with its planet (level, coordinates, this week's shared goal). */
 type ListedGroup = GroupSummary & { planet: PlanetSummary | null };
+type Heading = 'h1' | 'h2' | 'h3';
 
 /**
  * The sign-in gate a guest sees. Also the view's Suspense fallback (hidden), so the server HTML
  * already holds its height and the footer stays put while the view hydrates (CLS, L7).
  */
-export function FriendsGate({ kind = 'FRIENDS', next, hidden = false }: { kind?: GroupKind; next?: string; hidden?: boolean }) {
+export function FriendsGate({ kind = 'FRIENDS', next, hidden = false, heading: H = 'h1' }: { kind?: GroupKind; next?: string; hidden?: boolean; heading?: Heading }) {
     const { t } = useLanguage();
     const family = kind === 'FAMILY';
     return (
         <div className={`container mx-auto max-w-2xl px-4 py-6${hidden ? ' invisible' : ''}`} aria-hidden={hidden || undefined}>
-            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
+            <H className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</H>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
             <SignInNeeded next={next ?? BASE[kind]} family={family} />
         </div>
     );
 }
 
-export function FriendsView({ kind = 'FRIENDS' }: { kind?: GroupKind }) {
+/** `heading`: h2 where the page has its own h1 above (/family, the Family & Kids hub). */
+export function FriendsView({ kind = 'FRIENDS', heading = 'h1' }: { kind?: GroupKind; heading?: Heading }) {
     return (
-        <Suspense fallback={<FriendsGate kind={kind} hidden />}>
-            <Friends kind={kind} />
+        <Suspense fallback={<FriendsGate kind={kind} heading={heading} hidden />}>
+            <Friends kind={kind} heading={heading} />
         </Suspense>
     );
 }
 
-function Friends({ kind }: { kind: GroupKind }) {
+function Friends({ kind, heading: H }: { kind: GroupKind; heading: Heading }) {
     const { t, locale } = useLanguage();
     const { status } = useSession();
     const family = kind === 'FAMILY';
@@ -96,7 +98,7 @@ function Friends({ kind }: { kind: GroupKind }) {
     // footer no longer jumps down when the page appears (CLS, L7).
     if (status !== 'authenticated') {
         const next = search.get('code') ? `${BASE[kind]}?code=${search.get('code')}` : BASE[kind];
-        return <FriendsGate kind={kind} next={next} hidden={status === 'loading'} />;
+        return <FriendsGate kind={kind} next={next} heading={H} hidden={status === 'loading'} />;
     }
 
     const remember = () => localStorage.setItem(NICK_KEY, nickname.trim());
@@ -126,7 +128,7 @@ function Friends({ kind }: { kind: GroupKind }) {
 
     return (
         <div className="container mx-auto max-w-2xl px-4 py-6 lg:max-w-5xl">
-            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</h1>
+            <H className="text-2xl font-bold text-color_text sm:text-3xl">{t(TITLE[kind])}</H>
             <p className="mt-2 text-color_text_sec">{t(family ? 'family.subtitle' : 'friends.subtitle')}</p>
             <p className="mt-1 text-sm text-color_text_sec">{t('s1.listHint')}</p>
             {!family ? (

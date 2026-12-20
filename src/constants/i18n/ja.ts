@@ -2040,7 +2040,7 @@ const ja: Catalogue = {
     "nav.friends":
         "フレンド",
     "nav.family":
-        "家族",
+        "ファミリー＆キッズ",
     "family.title":
         "家族",
     "family.subtitle":

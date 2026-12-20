@@ -2040,7 +2040,7 @@ const it: Catalogue = {
     "nav.friends":
         "Amici",
     "nav.family":
-        "Famiglia",
+        "Famiglia e bambini",
     "family.title":
         "Famiglia",
     "family.subtitle":

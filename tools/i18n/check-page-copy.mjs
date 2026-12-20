@@ -10,7 +10,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const PAGES = ['chip/home', 'launchpad', 'family', 'playground', 'studio', '(legal)/about', 'chip', 'chip/garage', 'studio/insights', 'events', '../components/clarity', '../components/chip-talk', '../components/exo-sky', 'support', '../components/studio-builds', '../components/studio'];
+const PAGES = ['chip/home', 'launchpad', 'family', 'playground', 'studio', '(legal)/about', 'chip', 'chip/garage', 'studio/insights', 'events', '../components/clarity', '../components/chip-talk', '../components/exo-sky', '../components/family-hub', 'support', '../components/studio-builds', '../components/studio'];
 const LANGS = ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const [onlyPage, onlyLang] = process.argv.slice(2);
 const root = process.cwd();

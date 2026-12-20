@@ -51,6 +51,9 @@ const BUDGETS = {
     '/chip/garage/page': 175,
     // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
     '/chip/family/page': 165,
+    // Gia đình & Kids (20/12/2026): two static SVG files for the hero, five game rails (GameRail, as on the home page),
+    // the family groups and Hỏi Chip for parents as before; measured 181.6 (was 171 without the rails).
+    '/family/page': 190,
     // Bảng xếp hạng: server-rendered cards, no board script on this page.
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,

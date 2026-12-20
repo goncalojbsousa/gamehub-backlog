@@ -2040,7 +2040,7 @@ const ar: Catalogue = {
     "nav.friends":
         "الأصدقاء",
     "nav.family":
-        "العائلة",
+        "العائلة والأطفال",
     "family.title":
         "العائلة",
     "family.subtitle":
