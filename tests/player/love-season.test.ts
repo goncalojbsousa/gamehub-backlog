@@ -249,7 +249,7 @@ function walk(dir: string): string[] {
 
 /** What players read: the event's code and its strings in the 12 languages (docs are checked for names only). */
 function playerTexts(): { where: string; text: string }[] {
-    const files = ['src/lib/love-season', 'src/components/love-season', 'src/app/events/christmas-season', 'src/app/api/love-season', 'src/app/s/[code]/season-image.tsx', 'tools/i18n/batches/love-season.json']
+    const files = ['src/lib/love-season', 'src/components/love-season', 'src/app/[lang]/events/christmas-season', 'src/app/api/love-season', 'src/app/[lang]/s/[code]/season-image.tsx', 'tools/i18n/batches/love-season.json']
         .flatMap((p) => walk(path.join(root, p)))
         .filter((f) => /\.(ts|tsx|json)$/.test(f));
     // Import lines are module paths (another feature's file names), not text anyone reads.

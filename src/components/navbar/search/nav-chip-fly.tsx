@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type ComponentType } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 
 /**
  * The navbar's "Chip bay tìm Game9K" 🚀 (fly-button.tsx), right after the

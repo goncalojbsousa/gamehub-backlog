@@ -2,7 +2,7 @@
 
 /** S2 · small pieces shared by the 9K map (N9) and the visit page (N10). */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 

@@ -12,7 +12,7 @@
  */
 
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

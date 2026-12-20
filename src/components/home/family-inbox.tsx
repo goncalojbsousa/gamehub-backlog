@@ -2,11 +2,11 @@
 
 /** Games sent by family, on the home page. Renders nothing for guests, on error, or with nothing waiting. */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useSession } from 'next-auth/react';
 import { useEffect, useState } from 'react';
-import { put, useFamilyCopy } from '@/src/app/family/copy';
-import { api, primary, secondary } from '@/src/app/friends/friends-shared';
+import { put, useFamilyCopy } from '@/src/app/[lang]/family/copy';
+import { api, primary, secondary } from '@/src/app/[lang]/friends/friends-shared';
 import type { FamilyInbox as Inbox } from '@/src/lib/friends/family';
 import { playPath } from '@/src/data/own-games';
 

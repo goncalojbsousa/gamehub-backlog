@@ -2,8 +2,8 @@
 
 import { Manifesto } from "@/src/components/manifesto";
 import { useEffect, useState } from 'react';
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/src/components/locale-link";
+import { usePathname } from "@/src/lib/i18n/locale-router";
 import { FooterActions } from "@/src/components/footer-actions";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";

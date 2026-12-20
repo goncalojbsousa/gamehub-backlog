@@ -153,7 +153,7 @@ const exoFiles = () => {
         }
     };
     walk(dir);
-    out.push(path.join(root, 'src/lib/exo/sky.ts'), path.join(root, 'src/app/journey/sky/page.tsx'));
+    out.push(path.join(root, 'src/lib/exo/sky.ts'), path.join(root, 'src/app/[lang]/journey/sky/page.tsx'));
     return out;
 };
 

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction, getClientIP, getUserAgent } from '@/src/utils/adminLogger';
-import { mapOff, mapOffSchema, planetReports } from '@/src/app/admin/planets/data';
+import { mapOff, mapOffSchema, planetReports } from '@/src/app/[lang]/admin/planets/data';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
 export const dynamic = 'force-dynamic';

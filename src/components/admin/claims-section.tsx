@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { fill, useStudioCopy } from '@/src/app/studio/copy';
+import { fill, useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import { CLAIM_ACTIONS, type ClaimAction, type ClaimStatus } from '@/src/lib/copyright/rules';
 
 interface Claim {

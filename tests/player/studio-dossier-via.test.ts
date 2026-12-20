@@ -32,7 +32,7 @@ test('dossier access: members of the game’s studio and admins only; another st
     assert.ok(route.includes('dossierAccess(') && route.includes('studioRole(userId, game.studioId)'));
     assert.ok(route.includes("'private, no-store'"));
     // The page is not for search engines.
-    assert.ok(read('src/app/studio/games/[slug]/dossier/page.tsx').includes('index: false'));
+    assert.ok(read('src/app/[lang]/studio/games/[slug]/dossier/page.tsx').includes('index: false'));
 });
 
 test('dossier window: 28 whole Vietnam days up to yesterday, never before the game’s first day', () => {
@@ -66,14 +66,14 @@ test('dossier threshold: under 20 players every figure is "not enough sample"; Q
 });
 
 test('dossier wording: every figure has a label and a source; no promise of profit; all 12 languages', () => {
-    const copy = read('src/app/studio/games/[slug]/dossier/copy.ts');
+    const copy = read('src/app/[lang]/studio/games/[slug]/dossier/copy.ts');
     for (const key of ['players', 'sessions', 'loads', 'rounds', 'minutesPerPlayer', 'over3Pct', 'd1Pct', 'd7Pct', 'crashFreePct']) {
         assert.equal((copy.match(new RegExp(`\\n        ${key}: '`, 'g')) ?? []).length, 4, `${key}: label and method in vi and en`);
     }
-    const langs = readdirSync(new URL('../../src/app/studio/games/[slug]/dossier/copy-locales/', import.meta.url)).sort();
+    const langs = readdirSync(new URL('../../src/app/[lang]/studio/games/[slug]/dossier/copy-locales/', import.meta.url)).sort();
     assert.deepEqual(langs, ['ar.ts', 'es.ts', 'fr.ts', 'hi.ts', 'it.ts', 'ja.ts', 'ko.ts', 'pt.ts', 'ru.ts', 'zh.ts']);
     for (const f of langs) {
-        assert.ok(read(`src/app/studio/insights/copy-locales/${f}`).includes('via: {'), `insights ${f} lacks the studio link`);
+        assert.ok(read(`src/app/[lang]/studio/insights/copy-locales/${f}`).includes('via: {'), `insights ${f} lacks the studio link`);
     }
     assert.ok(!/\b(token|NFT|crypto|USDT|cổ phần|lãi suất)\b/i.test(copy));
 });
@@ -143,8 +143,8 @@ test('studio link keeps nothing about the player: no cookie, no storage, no play
 test('studio link does not make /play heavier: counted in the middleware and the sync API, nothing on the play page', () => {
     const mw = read('src/middleware.ts');
     assert.ok(mw.includes('countViaOpen(request, event)'));
-    for (const f of readdirSync(new URL('../../src/app/play/[id]/', import.meta.url)).filter((x) => /\.tsx?$/.test(x))) {
-        assert.ok(!/via-rules|via-edge|studio\/via|[?&]via=/.test(read(`src/app/play/[id]/${f}`)), `src/app/play/[id]/${f} touches the studio link`);
+    for (const f of readdirSync(new URL('../../src/app/[lang]/play/[id]/', import.meta.url)).filter((x) => /\.tsx?$/.test(x))) {
+        assert.ok(!/via-rules|via-edge|studio\/via|[?&]via=/.test(read(`src/app/[lang]/play/[id]/${f}`)), `src/app/[lang]/play/[id]/${f} touches the studio link`);
     }
     for (const f of ['src/components/play/use-play-session.ts', 'src/lib/player/sync.ts', 'src/lib/player/record.ts', 'src/context/playerContext.tsx']) {
         assert.ok(!/via-rules|studio\/via/.test(read(f)), `${f} touches the studio link`);
@@ -155,10 +155,10 @@ test('studio link does not make /play heavier: counted in the middleware and the
 });
 
 test('studio link: no reward or ad for clicking, and the copy says so in every language', () => {
-    const copy = read('src/app/studio/insights/copy.ts');
+    const copy = read('src/app/[lang]/studio/insights/copy.ts');
     assert.ok(copy.includes('không tặng quà, điểm hay vật phẩm cho người chơi vì bấm link'));
     assert.ok(copy.includes('no gifts, points or items for players for clicking the link'));
-    for (const f of ['src/lib/studio/via.ts', 'src/lib/studio/via-rules.ts', 'src/app/api/studio/via/route.ts', 'src/app/studio/insights/via-section.tsx']) {
+    for (const f of ['src/lib/studio/via.ts', 'src/lib/studio/via-rules.ts', 'src/app/api/studio/via/route.ts', 'src/app/[lang]/studio/insights/via-section.tsx']) {
         assert.ok(!/\b(xp|addXp|reward\w*|grant\w*|coins?|bonus)\b/i.test(read(f).replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '')), `${f} rewards a click`);
     }
 });

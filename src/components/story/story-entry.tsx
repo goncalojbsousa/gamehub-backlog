@@ -9,7 +9,7 @@
  *   <StoryEntry groupId={board.id} />
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { ChipAvatar } from './chip-avatar';
 import { storyHref, useStorySummary } from './use-story';

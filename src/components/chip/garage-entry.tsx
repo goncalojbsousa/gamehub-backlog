@@ -6,7 +6,7 @@
  * Same column as the phone above it (ChipPhone's container).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 
 export function GarageEntry() {

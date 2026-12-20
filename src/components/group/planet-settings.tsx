@@ -15,7 +15,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
 import { GREETING_MAX } from '@/src/lib/friends/planet-text';
-import { api, card, input, secondary, useFriendsError } from '@/src/app/friends/friends-shared';
+import { api, card, input, secondary, useFriendsError } from '@/src/app/[lang]/friends/friends-shared';
 
 interface Props {
     groupId: string;

@@ -1,3 +1,5 @@
+import type { LocaleCode } from '@/src/constants/locales';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { isOwnGame } from '@/src/data/own-games';
 import { cardImageUrl, type PlayComboGame } from '@/src/data/playcombo';
 import type { MinAge } from '@/src/data/age-ratings';
@@ -9,14 +11,15 @@ import { ORGANIZATION_ID, jsonLdText } from '@/src/lib/seo/jsonld';
  * schema.org VideoGame for search engines. No rating or player count: we only
  * state what we know. The address is the page's canonical one (playHref).
  */
-export function gameJsonLd(game: PlayComboGame, age: MinAge, genre: string): string {
+export function gameJsonLd(game: PlayComboGame, age: MinAge, genre: string, locale: LocaleCode = 'vi'): string {
     const image = cardImageUrl(game.image, 600);
     const data = {
         '@context': 'https://schema.org',
         '@type': ['VideoGame', 'WebApplication'],
         name: game.title,
         description: game.description,
-        url: absoluteUrl(playHref(game.id, game.title)),
+        url: absoluteUrl(localePath(playHref(game.id, game.title), locale)),
+        inLanguage: locale,
         ...(image ? { image: absoluteUrl(image) } : {}),
         genre,
         gamePlatform: 'Web browser',

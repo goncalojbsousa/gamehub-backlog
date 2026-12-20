@@ -6,7 +6,7 @@
  * to pay, nothing to win but a badge (docs/nghiep-vu/23, mục 18).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { AstroEvent } from '@/src/lib/astro/events';
 import { Countdown, useNow, vnDayText, vnText } from './countdown';

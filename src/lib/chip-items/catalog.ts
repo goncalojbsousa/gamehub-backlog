@@ -7,7 +7,7 @@
  * records, a game played, a season (with a way to get it later). There is no box,
  * no draw, no drop rate, no price, no trade and no rarity tier (docs/quy-tac/02 A2, A3, A5).
  *
- * The words (name, short description) live in src/app/chip/garage/copy.ts, keyed by id,
+ * The words (name, short description) live in src/app/[lang]/chip/garage/copy.ts, keyed by id,
  * in 12 languages. The pictures are drawn by tools/brand/chip-items/make.cjs into
  * public/brand/chip-items/<id>.svg (the layer) and <id>-icon.svg (the grid tile).
  */

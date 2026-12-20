@@ -178,7 +178,7 @@ test('score: higher is better, grows with harder chains, a bonus at the goal', (
 test('real science is linked on the Game9K page, not inside the game, without overclaiming', () => {
     assert.deepEqual(OWN_GAME_SCIENCE_LINKS[ID].map((l) => l.name), ['Foldit', 'Eterna', 'Phylo']);
     for (const l of OWN_GAME_SCIENCE_LINKS[ID]) assert.match(l.url, /^https:\/\//);
-    const frame = read('src/app/play/[id]/play-game-frame.tsx');
+    const frame = read('src/app/[lang]/play/[id]/play-game-frame.tsx');
     assert.match(frame, /OWN_GAME_SCIENCE_LINKS\[game\.id\]/);
     assert.match(frame, /rel="noopener noreferrer nofollow"/);
     for (const f of [UI, PAGE]) assert.doesNotMatch(read(f), /góp sức cho (khoa học|nghiên cứu)|help(s)? real (science|research)/i, f);

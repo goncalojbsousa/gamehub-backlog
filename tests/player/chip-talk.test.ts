@@ -326,7 +326,7 @@ test('the panel loads on tap, never on /play, and keeps the chat in sessionStora
     assert.doesNotMatch(panel, /playcombo-games/);
     const launcher = read('src/components/chat/chat-launcher.tsx');
     assert.match(launcher, /\/\^\\\/play\\\/\[\^\/\]\+\//, 'chat (and its Hỏi Chip card) hidden while playing');
-    for (const f of ['src/app/play/[id]/page.tsx', 'src/app/play/[id]/play-game-frame.tsx']) assert.doesNotMatch(read(f), /chip-talk/, f);
+    for (const f of ['src/app/[lang]/play/[id]/page.tsx', 'src/app/[lang]/play/[id]/play-game-frame.tsx']) assert.doesNotMatch(read(f), /chip-talk/, f);
     // The answers are not in the shared Vietnamese strings that every page loads.
     assert.doesNotMatch(read('src/constants/i18n/vi.ts'), /Mẹo: làm phần dễ trước/);
 });

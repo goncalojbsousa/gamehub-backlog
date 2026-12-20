@@ -1,7 +1,7 @@
 'use client';
 
 import { playPath } from '@/src/data/own-games';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, isRemovedGame, gameTitle } from '@/src/data/playcombo';
