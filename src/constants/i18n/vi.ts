@@ -2352,7 +2352,7 @@ const vi = {
     "roadmap.item.4.0.0.description":
         "Game9K cho mọi người chơi: mở là chơi, thấy rõ mình tiến bộ, và rủ bạn qua một đường link.",
     "roadmap.item.4.0.0.features.1":
-        "Hơn 1.500 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
+        "Hơn 1.970 game chơi ngay, tuyển chọn bằng điểm chất lượng Q",
     "roadmap.item.4.0.0.features.2":
         "Thẻ kết quả, kỷ lục và thách đấu bạn bè qua link",
     "roadmap.item.4.0.0.features.3":
@@ -2408,7 +2408,7 @@ const vi = {
     "about.reason2Title":
         "Game được chọn lọc",
     "about.reason2Text":
-        "Chỉ khoảng 300 game được lên kệ, chọn từ hơn 20.000 game của nhà phát hành. Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
+        "Hơn 1.970 game, chọn từ hơn 20.000 game của nhà phát hành; chỉ khoảng 300 game hay nhất được bày lên kệ. Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
     "about.reason3Title":
         "Chơi mà thấy mình tiến bộ",
     "about.reason3Text":

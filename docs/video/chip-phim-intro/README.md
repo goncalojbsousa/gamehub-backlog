@@ -98,6 +98,7 @@ Người chơi giả: phiên đăng nhập trả "chưa đăng nhập"; mọi đ
 
 ## Việc còn chờ
 
+1. **Số game: cần render lại.** Ngày 20/12/2026 chủ dự án chốt ghi "hơn 1.970 game" ở mọi nơi (luật 01). Bản phim, phụ đề và ảnh kiểm tra dưới đây vẫn nói 339 game; lần render tới phải đổi lời Chip, nhãn trên màn hình và phụ đề cho khớp.
 1. **Số game** (cảnh 3 phim 90s và 60s) đặt theo giao diện thật `/play` ngày 19/12/2026: nhãn "339 game chọn từ hơn 20.000 · Miễn phí", lời Chip "Đây là Game9K. 339 game hay, chọn từ hơn 20.000 game," (thay "Hơn hai nghìn game" của kịch bản 11, chờ chủ dự án chốt). Con số nằm ở `tools/brand/chip-film/film-config.cjs`; đổi xong chỉ dựng lại cảnh 3: `render.cjs 90s --only c03 --aspect 169,916,11` và `render.cjs 60s --only c03 --aspect 169,916` (khoảng 4 phút, không dựng cả phim).
 2. **Đồ trang trí mùa:** giao diện thật quay ngày 19/12/2026 có dây đèn Giáng Sinh ở đầu trang. Nếu muốn phim dùng quanh năm thì quay lại sau mùa sự kiện (`node tools/brand/chip-film/capture.cjs`).
 3. **Mã QR nhóm gia đình và Trái Đất 3D** (cảnh 5, 7) chưa quay thật: cần tài khoản thử và database cục bộ.

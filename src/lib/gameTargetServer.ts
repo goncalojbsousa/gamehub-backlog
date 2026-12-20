@@ -3,7 +3,7 @@ import { PLAYCOMBO_ID_PATTERN } from '@/src/lib/gameTarget';
 
 /**
  * Server half of `gameTarget.ts`: checking an arcade id needs the whole
- * catalogue (2,000+ games), which client components must not bundle.
+ * catalogue (1,970+ games), which client components must not bundle.
  */
 
 /**

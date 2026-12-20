@@ -9,7 +9,7 @@ import { CHIP_LAUNCH_BOOT } from '@/src/components/play/chip-launch/shared';
  * The arcade is a presentation layer over a static catalogue, so it can be
  * prerendered - unlike the homepage, which needs IGDB and the session cookie.
  * Only the first row of each category is sent; the client asks `/api/arcade`
- * for the rest, so 2,000+ games never ship in one payload.
+ * for the rest, so 1,970+ games never ship in one payload.
  */
 export async function generateMetadata(): Promise<Metadata> {
     return seoMetadata('play', { count: (await playableGames()).length });
