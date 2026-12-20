@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zaloFetch, ZALO_TOKEN_URL, ZALO_PROFILE_URL } from '../../src/lib/auth/zaloProvider';
+import { customFetch } from 'next-auth';
+import Zalo from '../../src/lib/auth/zaloProvider';
 
 type Call = { url: string; init?: RequestInit };
 
@@ -49,4 +51,12 @@ test('profile error (error != 0) is rejected', async () => {
     const { impl } = fake({ error: 452, message: 'expired' });
     const res = await zaloFetch('a', 'b', impl)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
     assert.equal(res.status, 401);
+});
+
+test('the Zalo fetch is filed under the symbol next-auth itself reads', () => {
+    // Two copies of @auth/core can sit in node_modules, each with its own
+    // Symbol("custom-fetch"). Filed under the wrong one, Auth.js skips our fetch
+    // and live sign-in ends in error=Configuration (game9k.com, 20/12/2026).
+    const provider = Zalo({ clientId: 'app1', clientSecret: 's3cret' }) as unknown as Record<symbol, unknown>;
+    assert.equal(typeof provider[customFetch], 'function');
 });
