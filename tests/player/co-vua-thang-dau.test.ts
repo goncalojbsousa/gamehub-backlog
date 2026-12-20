@@ -71,7 +71,7 @@ test('light: shared three.js and chess core, pieces turned in code, first load u
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'chess-core.js', 'chess-ladder-opponents.js', 'chess-ladder-3d.js', 'chess-ladder.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'chess-core.js', 'chess-ladder-opponents.js', 'chess-board-2d.js', 'chess-ladder-3d.js', 'chess-ladder.js']);
     const first = [PAGE, 'public/g/shell.css', WORKER, ...scripts.map((s) => `public/g/${s}`)].reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(first < 1_500_000, `${first} bytes`);
     for (const f of GAME_FILES) assert.doesNotMatch(read(f), /\.(glb|gltf|obj|fbx|b64|png|jpe?g|webp|mp3|ogg|woff2?|ttf)\b/i, f);

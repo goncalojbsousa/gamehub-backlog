@@ -12,6 +12,9 @@ const ID = 'g9k-co-vua-3d';
 const PAGE = 'public/g/chess-3d.html';
 const CORE = 'public/g/chess-core.js';
 const UI = 'public/g/chess-3d.js';
+const SCENE = 'public/g/chess-3d-scene.js';
+const BOARD2D = 'public/g/chess-board-2d.js'; // shared with Cờ vua Thang Đấu
+const THREE_JS = 'vendor/three-r128.min.js';
 const MIGRATION = 'prisma/migrations/20270114090000_own_game_co_vua_3d/migration.sql';
 const DOC = 'docs/nghiep-vu/32-co-vua-3d.md';
 
@@ -61,20 +64,60 @@ test('one migration row: shelf, all ages, score SDK, higher is better', () => {
     assert.match(sql, /ON CONFLICT \("gameSlug"\) DO NOTHING/);
 });
 
-test('light: no model files, the shared three.js, first load under 1 MB', () => {
+test('light: no model files, three.js only for the 3D board, first load under 1 MB', () => {
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'vendor/three-r128.min.js', 'chess-core.js', 'chess-3d.js']);
-    const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)].reduce((n, f) => n + statSync(f).size, 0);
-    assert.ok(first < 1_000_000, `${first} bytes`);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chess-core.js', 'chess-board-2d.js', 'chess-3d-scene.js', 'chess-3d.js']);
+    const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`), `public/g/${THREE_JS}`].reduce((n, f) => n + statSync(f).size, 0);
+    assert.ok(first < 1_000_000, `${first} bytes with three.js`);
     // Pieces are built in code: nothing else is fetched.
-    for (const f of [PAGE, UI]) assert.doesNotMatch(read(f), /\.(glb|gltf|obj|fbx|b64|png|jpe?g|webp|mp3|ogg)\b/i, f);
-    const js = read(UI);
-    assert.match(js, /LatheGeometry/);
+    for (const f of [PAGE, UI, SCENE, BOARD2D]) assert.doesNotMatch(read(f), /\.(glb|gltf|obj|fbx|b64|png|jpe?g|webp|mp3|ogg)\b/i, f);
+    const scene = read(SCENE);
+    assert.match(read(BOARD2D), /new THREE\.LatheGeometry/);
+    assert.match(scene, /window\.PIECE_SHAPES\.geometry\(THREE/, '2D and 3D pieces share one shape');
     // Draws only while something moves; no shadow maps on phones.
-    assert.match(js, /function request\(\) \{ if \(!raf\) raf = requestAnimationFrame\(frame\); \}/);
-    assert.doesNotMatch(js, /shadowMap\.enabled = true/);
+    assert.match(scene, /function request\(\) \{ if \(!raf\) raf = requestAnimationFrame\(frame\); \}/);
+    assert.doesNotMatch(scene, /shadowMap\.enabled = true/);
+    assert.match(scene, /if \(!renderer\.getContext\(\)\) return null;/);
+});
+
+test('2D board: a "Bàn 2D / Bàn 3D" button, remembered on this device, no three.js in 2D', () => {
+    const page = read(PAGE), ui = read(UI);
+    // three.js is neither a script tag nor a preload: only the 3D branch adds it.
+    assert.doesNotMatch(page, /three-r128/);
+    assert.equal(ui.match(/three-r128\.min\.js/g)?.length, 1);
+    assert.match(ui, /if \(wantMode === '3d' && hasGL && threeState !== 'ok' && threeState !== 'fail'\) \{/);
+    assert.match(page, /<button class="link" id="mode" hidden><\/button>/);
+    assert.match(ui, /T\('Bàn 2D', '2D board'\) : T\('Bàn 3D', '3D board'\)/);
+    assert.match(ui, /localStorage\.setItem\(MODE_KEY, m\)/);
+    // No WebGL, or three.js failed: straight to 2D and the button hides.
+    assert.match(ui, /if \(!view\) view = window\.Board2D\(viewEl, \{ reduce: reduce, theme: STONE \}\);/);
+    assert.match(ui, /\$\('mode'\)\.hidden = !hasGL \|\| threeState === 'fail';/);
+    // Both boards carry the same face, so the game never asks which one it has.
+    for (const f of [SCENE, BOARD2D]) {
+        for (const k of ['kind', 'canvas', 'set', 'move', 'marks', 'lift', 'squareAt', 'screenOf', 'setSafe', 'orbit', 'view', 'resetView', 'resize', 'frames', 'spin', 'dispose']) {
+            assert.match(read(f), new RegExp(`[\\s{,]${k}: `), `${f} lacks ${k}`);
+        }
+    }
+    // The 3D board breaks a taken piece into stone shards; the 2D board swells and fades it.
+    assert.match(read(SCENE), /function shatter\(obj\)/);
+    assert.match(read(BOARD2D), /drawPiece\(anim\.capV, cq\[0\], cq\[1\], cq\[2\], 1 - e, 1 \+ 0\.18 \* e\)/);
+});
+
+test('one shared 2D board: both chess games load chess-board-2d.js, nobody keeps a copy', () => {
+    for (const page of [PAGE, 'public/g/chess-ladder.html']) {
+        const scripts = [...read(page).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
+        assert.ok(scripts.includes('chess-board-2d.js'), page);
+        // Shapes first, then the scene that turns them in 3D.
+        assert.ok(scripts.indexOf('chess-board-2d.js') < scripts.findIndex((s) => /-3d(-scene)?\.js$/.test(s)), page);
+    }
+    for (const f of [UI, SCENE, 'public/g/chess-ladder.js', 'public/g/chess-ladder-3d.js']) {
+        assert.doesNotMatch(read(f), /function Board2D|var HORSE = |function outline\(/, `${f} keeps its own copy`);
+    }
+    assert.match(read(BOARD2D), /window\.Board2D = Board2D;/);
+    assert.match(read(BOARD2D), /window\.PIECE_SHAPES = \{/);
+    assert.doesNotMatch(read(BOARD2D), /localStorage|THREE\.(?!\w+\()/, 'the shared file stores nothing and needs no three.js to load');
 });
 
 test('rounds go through shell.js: one start, one end with a number, ready once', () => {
@@ -86,16 +129,20 @@ test('rounds go through shell.js: one start, one end with a number, ready once',
     assert.match(js, /base \+ Math\.max\(0, 80 - myMoves\) \* 15/);
 });
 
-test('no network, no storage, no outside address, no borrowed names', () => {
-    for (const f of [PAGE, CORE, UI]) {
+test('no network, no outside address, no borrowed names; only the board choice is stored', () => {
+    for (const f of [PAGE, CORE, UI, SCENE, BOARD2D]) {
         const text = read(f);
-        for (const banned of [/WebSocket/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /localStorage/, /sessionStorage/, /import\s*\(/]) {
+        for (const banned of [/WebSocket/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /sessionStorage/, /indexedDB/i, /import\s*\(/]) {
             assert.doesNotMatch(text, banned, `${f} has ${banned}`);
         }
         assert.doesNotMatch(text, /(?:https?:|wss?:)\/\//i, `${f} has an absolute URL`);
         // Not the name of a famous wizard school's chess, no church setting.
         assert.doesNotMatch(text, /wizard|harry|hogwarts|cathedral|nhà thờ|thánh giá/i, f);
+        if (f !== UI) assert.doesNotMatch(text, /localStorage/, `${f} stores data`);
     }
+    // One key on this device: which board the player picked. Scores still go only through the SDK.
+    assert.deepEqual([...read(UI).matchAll(/localStorage\.(\w+)\(/g)].map((m) => m[1]), ['getItem', 'setItem']);
+    assert.match(read(UI), /var MODE_KEY = 'g9k-co-vua-3d-ban';/);
 });
 
 test('move generation matches the published perft counts', () => {
