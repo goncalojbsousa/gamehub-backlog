@@ -6092,6 +6092,8 @@ const fr: Catalogue = {
         "Jeu envoyé. Un relecteur répondra sous {max} jours ouvrés ; suivez son statut et le fil Retours ci-dessous.",
     "studio.err.rights":
         "Il manque encore la partie droits : cochez « aucun droit en conflit » et acceptez les conditions ; un jeu open source doit avoir une licence acceptée.",
+    "age.backToPage":
+        "Revenir à la page précédente",
 };
 
 export default fr;

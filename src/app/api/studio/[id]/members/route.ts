@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
-import { memberName, type StudioInviteView, type StudioMemberView } from '@/src/lib/studio/members';
+import { memberName, seesPrivate, type StudioInviteView, type StudioMemberView } from '@/src/lib/studio/members';
 import { isUuid, requireStudioUser, studioRole } from '@/src/lib/studio/server';
 
 /**
  * GET /api/studio/{id}/members — who is in the studio, by display name only
- * (no emails). The owner also sees the codes still open, without the codes.
+ * (no emails; real names and account ids for owners only). The owner also sees the codes still open, without the codes.
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
     const user = await requireStudioUser();
@@ -29,9 +29,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
               })
             : Promise.resolve([]),
     ]);
+    // Members see usernames only, and no one else's account id; owners need the ids to change roles.
+    const full = seesPrivate(role);
     const members: StudioMemberView[] = rows.map((m) => ({
-        userId: m.userId,
-        name: memberName(m.user),
+        userId: full || m.userId === user.id ? m.userId : '',
+        name: memberName(m.user, full || m.userId === user.id),
         role: m.role === 'OWNER' ? 'OWNER' : 'MEMBER',
         joinedAt: m.joinedAt.toISOString(),
         isYou: m.userId === user.id,

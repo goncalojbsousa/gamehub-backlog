@@ -78,7 +78,7 @@ const ko: PlaygroundCopy = {
     testOpen: '게임 열기',
     testEmpty: '여기에 게임이 표시돼요.',
     testBadUrl: 'https://로 시작하는 링크를 입력해 주세요.',
-    frames: { phone: '휴대폰 세로', wide: '휴대폰 가로', tablet: '태블릿', full: '전체 너비' },
+    frames: { phone: '휴대폰 세로', wide: '휴대폰 가로', tablet: '태블릿', laptop: '노트북', full: '전체 너비' },
     autoTitle: '이 페이지가 확인하는 항목',
     checks: {
         https: ['안전한 링크 (https)', ''],

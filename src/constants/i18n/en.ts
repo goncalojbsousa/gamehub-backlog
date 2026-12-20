@@ -6092,6 +6092,8 @@ const en: Catalogue = {
         "Game sent. A reviewer will answer within {max} working days; follow its status and the Feedback thread below.",
     "studio.err.rights":
         "Still missing in the rights section: tick \"no conflicting rights\" and accept the terms; an open-source game needs an accepted licence.",
+    "age.backToPage":
+        "Back to where you were",
 };
 
 export default en;

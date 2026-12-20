@@ -6094,6 +6094,8 @@ const vi = {
         "Đã gửi game. Người kiểm tra sẽ trả lời trong tối đa {max} ngày làm việc; bạn theo dõi trạng thái và mục Phản hồi ngay dưới đây.",
     "studio.err.rights":
         "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
+    "age.backToPage":
+        "Quay lại trang trước",
 };
 
 export type TranslationKey = keyof typeof vi;

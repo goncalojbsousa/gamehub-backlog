@@ -6092,6 +6092,8 @@ const it: Catalogue = {
         "Gioco inviato. Un revisore risponderà entro {max} giorni lavorativi; segui lo stato e il thread Feedback qui sotto.",
     "studio.err.rights":
         "Manca ancora la sezione diritti: spunta \"nessun conflitto di diritti\" e accetta i termini; un gioco open source richiede una licenza accettata.",
+    "age.backToPage":
+        "Torna alla pagina precedente",
 };
 
 export default it;

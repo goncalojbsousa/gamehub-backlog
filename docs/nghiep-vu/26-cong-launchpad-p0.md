@@ -35,7 +35,7 @@ Xem `25-ten-mien-rieng-cho-ban-build.md`.
 
 ## 5. Quy tắc G9K và Phản hồi
 
-- Bộ quy tắc `G9K-1 … G9K-13` ở `src/lib/studio/game-rules.ts`, trang công khai `/studio/rules` (có neo `#G9K-7`). Số không bao giờ dùng lại; quy tắc bỏ đi chỉ đánh dấu `retired`.
+- Bộ quy tắc `G9K-1 … G9K-14` ở `src/lib/studio/game-rules.ts`, trang công khai `/studio/rules` (có neo `#G9K-7`). Số không bao giờ dùng lại; quy tắc bỏ đi chỉ đánh dấu `retired`.
 - QA bấm "Yêu cầu sửa" hoặc "Từ chối" phải chọn ít nhất một quy tắc (`rules_required`); DB cũng chặn (`GameSubmission_ruleCodes_verdict_check`). Quy tắc được chọn tự đánh dấu cổng tương ứng (pháp lý/an toàn/công bằng/kỹ thuật) là trượt.
 - Bảng `SubmissionMessage`: luồng **Phản hồi** của mỗi bài nộp. Kết luận của QA (`VERDICT`, kèm số quy tắc) và mỗi lần studio gửi lại (`RESUBMIT`, kèm "Bạn đã sửa gì?") tự vào luồng. Hai bên viết tin thường (`NOTE`), tối đa 20 tin mỗi bên mỗi bài trong 24 giờ. Studio không viết được sau khi rút game. Studio thấy người viết phía QA là "Game9K".
 
