@@ -6092,6 +6092,154 @@ const es: Catalogue = {
         "Juego enviado. Un revisor responderá en un máximo de {max} días hábiles; sigue su estado y el hilo de Comentarios abajo.",
     "studio.err.rights":
         "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
+    "age.backToPage":
+        "Volver a la página anterior",
+    "studio.notice.title":
+        "Bandeja de entrada",
+    "studio.notice.lead":
+        "Resultados de revisión, mensajes nuevos y cambios de estado de los juegos de tu estudio.",
+    "studio.notice.unread":
+        "{n} sin leer",
+    "studio.notice.bell":
+        "Bandeja de entrada, {n} sin leer",
+    "studio.notice.empty":
+        "Aún no hay nada. Cuando el equipo de revisión responda, aparecerá aquí.",
+    "studio.notice.markAll":
+        "Marcar todo como leído",
+    "studio.notice.error":
+        "No se pudo cargar la bandeja de entrada.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Empezó la revisión de {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} necesita cambios",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} no fue aceptado",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} fue aprobado",
+    "studio.notice.MESSAGE":
+        "Mensaje nuevo sobre {title} en Comentarios",
+    "studio.notice.EXPERT.CHANGES":
+        "El formulario de expertos de {title} necesita cambios",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} fue confirmado por los expertos",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Tu nota para jugadores de {title} ya está en la página del juego",
+    "studio.notice.DEVLOG.REJECTED":
+        "Tu nota para jugadores de {title} no se publicó",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Tu nota para jugadores de {title} se ocultó",
+    "studio.notice.settingsTitle":
+        "Cómo te avisamos",
+    "studio.notice.pushLabel":
+        "Notificaciones en este dispositivo",
+    "studio.notice.pushHelp":
+        "Solo dice «hay una novedad», nunca el contenido. Puedes desactivarlo cuando quieras.",
+    "studio.notice.pushDenied":
+        "El navegador bloquea las notificaciones. Permítelas en sus ajustes.",
+    "studio.notice.pushError":
+        "No se pudieron activar las notificaciones. Inténtalo más tarde.",
+    "studio.notice.pushNone":
+        "Este dispositivo o navegador no admite notificaciones.",
+    "studio.notice.emailLabel":
+        "Correo a {email}",
+    "studio.notice.emailConsent":
+        "Acepto que Game9K envíe un correo a esa dirección cuando el estudio tenga novedades: como máximo uno por hora, solo para avisar, nunca con el contenido. Puedo desactivarlo cuando quiera.",
+    "studio.notice.emailOn":
+        "Activar correo",
+    "studio.notice.emailOff":
+        "Desactivar correo",
+    "studio.notice.emailIsOn":
+        "El correo está activado.",
+    "studio.notice.emailIsOff":
+        "El correo está desactivado.",
+    "studio.notice.emailOwnerOnly":
+        "El propietario del estudio activa o desactiva el correo.",
+    "studio.notice.emailNotReady":
+        "Game9K aún no envía correos. Tu elección se guarda y se aplicará cuando funcionen.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Tu estudio tiene una novedad.",
+    "studio.notice.mailSubject":
+        "{studio}: novedades en Game9K",
+    "studio.notice.mailBody":
+        "El estudio {studio} tiene novedades en Game9K: un resultado de revisión, un mensaje o un estado de juego.\n\nInicia sesión para verlo: {url}\n\nRecibes este correo porque el propietario del estudio lo activó. Desactívalo en la Bandeja de entrada de {url}.",
+    "studio.eta.date":
+        "Resultado previsto: {date}",
+    "studio.eta.note":
+        "Estimación según la cola actual ({n} juegos antes), puede llegar antes o después. Plazo comprometido: {deadline}.",
+    "studio.eta.late":
+        "La cola es más larga de lo habitual, así que el resultado puede llegar después del plazo.",
+    "devlog.play.title":
+        "Noticias del estudio",
+    "devlog.edit.title":
+        "Notas para jugadores",
+    "devlog.edit.lead":
+        "Cuenta en pocas palabras qué hay de nuevo: niveles, arreglos, eventos. Texto plano, sin enlaces ni anuncios. Game9K lo lee antes de publicarlo, como la descripción del juego.",
+    "devlog.edit.placeholder":
+        "Ejemplo: 10 niveles nuevos y el salto ya funciona en el móvil.",
+    "devlog.edit.send":
+        "Enviar a revisión",
+    "devlog.edit.count":
+        "{n}/{max} caracteres",
+    "devlog.edit.left":
+        "Puedes enviar {n} notas más en estos 30 días.",
+    "devlog.edit.pending":
+        "Hay una nota esperando revisión. Envía otra cuando tenga respuesta.",
+    "devlog.edit.limit":
+        "Ya enviaste {max} notas en estos 30 días.",
+    "devlog.edit.offShelf":
+        "El juego no está en el catálogo, así que ahora no se pueden publicar notas.",
+    "devlog.edit.sent":
+        "Enviada. Aparecerá en la página del juego cuando Game9K la apruebe.",
+    "devlog.edit.remove":
+        "Quitar",
+    "devlog.edit.removeSure":
+        "Toca otra vez para quitar",
+    "devlog.edit.reason":
+        "Motivo",
+    "devlog.edit.empty":
+        "Aún no hay notas.",
+    "devlog.status.PENDING":
+        "En revisión",
+    "devlog.status.PUBLISHED":
+        "Publicada",
+    "devlog.status.REJECTED":
+        "No publicada",
+    "devlog.status.HIDDEN":
+        "Oculta",
+    "devlog.problem.length":
+        "Escribe de {min} a {max} caracteres.",
+    "devlog.problem.lines":
+        "Como máximo {lines} líneas.",
+    "devlog.problem.link":
+        "Quita los enlaces y direcciones web.",
+    "devlog.problem.contact":
+        "Quita correos, teléfonos y cuentas de redes sociales.",
+    "devlog.problem.ads":
+        "Quita ofertas, descuentos y «síguenos».",
+    "devlog.problem.banned":
+        "Nada de apuestas, juegos de azar, cripto ni NFT.",
+    "devlog.admin.title":
+        "Notas para jugadores (devlog)",
+    "devlog.admin.queue":
+        "Por revisar",
+    "devlog.admin.live":
+        "Publicadas",
+    "devlog.admin.publish":
+        "Publicar",
+    "devlog.admin.reject":
+        "No publicar",
+    "devlog.admin.hide":
+        "Ocultar",
+    "devlog.admin.note":
+        "Motivo (lo lee el estudio)",
+    "devlog.admin.empty":
+        "No hay notas.",
+    "devlog.admin.flagged":
+        "La revisión automática encontró",
+    "devlog.admin.failed":
+        "No se pudo: quizá otra persona ya lo hizo. La lista se recargó.",
 };
 
 export default es;

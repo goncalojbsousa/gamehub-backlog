@@ -12,7 +12,7 @@ declare
 begin
   insert into "Studio"(name, "contactEmail") values ('Via A', 'a@example.com') returning id into a;
   insert into "Studio"(name, "contactEmail") values ('Via B', 'b@example.com') returning id into b;
-  insert into "Studio"(name, "contactEmail", status) values ('Via Off', 'o@example.com', 'SUSPENDED') returning id into off;
+  insert into "Studio"(name, "contactEmail", status, "suspendedReason", "suspendedAt") values ('Via Off', 'o@example.com', 'SUSPENDED', 'ADMIN', now()) returning id into off;
   insert into "CatalogGame"(slug, "studioId", title, url, description, category, "trialEndsAt") values
     ('st-via00001', a, 'Via Game', 'https://example.com/a', 'Mô tả đủ hai mươi ký tự cho game.', 'puzzle', now() + interval '14 days'),
     ('st-via00002', b, 'Other Game', 'https://example.com/b', 'Mô tả đủ hai mươi ký tự cho game.', 'puzzle', now() + interval '14 days'),

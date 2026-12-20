@@ -6092,6 +6092,154 @@ const it: Catalogue = {
         "Gioco inviato. Un revisore risponderà entro {max} giorni lavorativi; segui lo stato e il thread Feedback qui sotto.",
     "studio.err.rights":
         "Manca ancora la sezione diritti: spunta \"nessun conflitto di diritti\" e accetta i termini; un gioco open source richiede una licenza accettata.",
+    "age.backToPage":
+        "Torna alla pagina precedente",
+    "studio.notice.title":
+        "Posta in arrivo",
+    "studio.notice.lead":
+        "Esiti della revisione, nuovi messaggi e cambi di stato dei giochi del tuo studio.",
+    "studio.notice.unread":
+        "{n} da leggere",
+    "studio.notice.bell":
+        "Posta in arrivo, {n} da leggere",
+    "studio.notice.empty":
+        "Ancora niente. Quando il team di revisione risponde, compare qui.",
+    "studio.notice.markAll":
+        "Segna tutto come letto",
+    "studio.notice.error":
+        "Impossibile caricare la posta in arrivo.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "È iniziata la revisione di {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} richiede modifiche",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} non è stato accettato",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} è stato approvato",
+    "studio.notice.MESSAGE":
+        "Nuovo messaggio su {title} in Feedback",
+    "studio.notice.EXPERT.CHANGES":
+        "La scheda degli esperti di {title} richiede modifiche",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} è stato confermato dagli esperti",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "La nota ai giocatori di {title} è sulla pagina del gioco",
+    "studio.notice.DEVLOG.REJECTED":
+        "La nota ai giocatori di {title} non è stata pubblicata",
+    "studio.notice.DEVLOG.HIDDEN":
+        "La nota ai giocatori di {title} è stata nascosta",
+    "studio.notice.settingsTitle":
+        "Come avvisarti",
+    "studio.notice.pushLabel":
+        "Notifiche su questo dispositivo",
+    "studio.notice.pushHelp":
+        "Dice solo «c’è un aggiornamento», mai il contenuto. Puoi disattivarle quando vuoi.",
+    "studio.notice.pushDenied":
+        "Il browser blocca le notifiche. Consentile nelle impostazioni del browser.",
+    "studio.notice.pushError":
+        "Impossibile attivare le notifiche. Riprova più tardi.",
+    "studio.notice.pushNone":
+        "Questo dispositivo o browser non supporta le notifiche.",
+    "studio.notice.emailLabel":
+        "Email a {email}",
+    "studio.notice.emailConsent":
+        "Accetto che Game9K scriva all’indirizzo sopra quando lo studio ha novità: al massimo un’email all’ora, solo per avvisare, mai con il contenuto. Posso disattivarle quando voglio.",
+    "studio.notice.emailOn":
+        "Attiva email",
+    "studio.notice.emailOff":
+        "Disattiva email",
+    "studio.notice.emailIsOn":
+        "Le email sono attive.",
+    "studio.notice.emailIsOff":
+        "Le email sono disattivate.",
+    "studio.notice.emailOwnerOnly":
+        "Le email le attiva o disattiva il titolare dello studio.",
+    "studio.notice.emailNotReady":
+        "Game9K non invia ancora email. La tua scelta è salvata e varrà quando le email funzioneranno.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Il tuo studio ha una novità.",
+    "studio.notice.mailSubject":
+        "{studio}: novità su Game9K",
+    "studio.notice.mailBody":
+        "Lo studio {studio} ha novità su Game9K: un esito di revisione, un messaggio o uno stato del gioco.\n\nAccedi per vederle: {url}\n\nRicevi questa email perché il titolare dello studio l’ha attivata. Disattivala nella Posta in arrivo su {url}.",
+    "studio.eta.date":
+        "Esito previsto: {date}",
+    "studio.eta.note":
+        "Stima sulla coda attuale ({n} giochi prima), può arrivare prima o dopo. Termine promesso: {deadline}.",
+    "studio.eta.late":
+        "La coda è più lunga del solito, quindi l’esito potrebbe arrivare dopo il termine.",
+    "devlog.play.title":
+        "Novità dallo studio",
+    "devlog.edit.title":
+        "Note per i giocatori",
+    "devlog.edit.lead":
+        "Due parole su cosa c’è di nuovo: livelli, correzioni, eventi. Solo testo, niente link né pubblicità. Game9K lo legge prima di pubblicarlo, come la descrizione del gioco.",
+    "devlog.edit.placeholder":
+        "Esempio: 10 nuovi livelli e il salto ora funziona sul telefono.",
+    "devlog.edit.send":
+        "Invia in revisione",
+    "devlog.edit.count":
+        "{n}/{max} caratteri",
+    "devlog.edit.left":
+        "Puoi inviare ancora {n} note in 30 giorni.",
+    "devlog.edit.pending":
+        "C’è una nota in attesa di revisione. Inviane un’altra dopo la risposta.",
+    "devlog.edit.limit":
+        "Hai già inviato {max} note in 30 giorni.",
+    "devlog.edit.offShelf":
+        "Il gioco non è sullo scaffale, quindi ora non si possono pubblicare note.",
+    "devlog.edit.sent":
+        "Inviata. La nota compare sulla pagina del gioco dopo l’approvazione di Game9K.",
+    "devlog.edit.remove":
+        "Rimuovi",
+    "devlog.edit.removeSure":
+        "Tocca di nuovo per rimuovere",
+    "devlog.edit.reason":
+        "Motivo",
+    "devlog.edit.empty":
+        "Ancora nessuna nota.",
+    "devlog.status.PENDING":
+        "In revisione",
+    "devlog.status.PUBLISHED":
+        "Pubblicata",
+    "devlog.status.REJECTED":
+        "Non pubblicata",
+    "devlog.status.HIDDEN":
+        "Nascosta",
+    "devlog.problem.length":
+        "Scrivi da {min} a {max} caratteri.",
+    "devlog.problem.lines":
+        "Al massimo {lines} righe.",
+    "devlog.problem.link":
+        "Togli link e indirizzi web.",
+    "devlog.problem.contact":
+        "Togli email, numeri di telefono e profili social.",
+    "devlog.problem.ads":
+        "Togli offerte, sconti e «seguici».",
+    "devlog.problem.banned":
+        "Niente gioco d’azzardo, scommesse, cripto o NFT.",
+    "devlog.admin.title":
+        "Note per i giocatori (devlog)",
+    "devlog.admin.queue":
+        "Da rivedere",
+    "devlog.admin.live":
+        "Pubblicate",
+    "devlog.admin.publish":
+        "Pubblica",
+    "devlog.admin.reject":
+        "Non pubblicare",
+    "devlog.admin.hide":
+        "Nascondi",
+    "devlog.admin.note":
+        "Motivo (lo legge lo studio)",
+    "devlog.admin.empty":
+        "Nessuna nota.",
+    "devlog.admin.flagged":
+        "Il controllo automatico ha trovato",
+    "devlog.admin.failed":
+        "Non è riuscito: forse qualcuno l’ha già gestita. L’elenco è stato ricaricato.",
 };
 
 export default it;

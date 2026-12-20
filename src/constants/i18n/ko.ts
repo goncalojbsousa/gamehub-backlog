@@ -6092,6 +6092,154 @@ const ko: Catalogue = {
         "게임을 보냈습니다. 검토자가 영업일 기준 {max}일 안에 답합니다. 아래에서 상태와 피드백을 확인하세요.",
     "studio.err.rights":
         "권리 항목이 아직 남았습니다. \"권리 충돌 없음\"을 체크하고 약관에 동의하세요. 오픈 소스 게임은 허용되는 라이선스가 필요합니다.",
+    "age.backToPage":
+        "이전 페이지로 돌아가기",
+    "studio.notice.title":
+        "받은 편지함",
+    "studio.notice.lead":
+        "스튜디오 게임의 검토 결과, 새 메시지, 상태 변경.",
+    "studio.notice.unread":
+        "읽지 않음 {n}개",
+    "studio.notice.bell":
+        "받은 편지함, 읽지 않음 {n}개",
+    "studio.notice.empty":
+        "아직 없습니다. 검토 팀이 답하면 여기에 표시됩니다.",
+    "studio.notice.markAll":
+        "모두 읽음으로 표시",
+    "studio.notice.error":
+        "받은 편지함을 불러오지 못했습니다.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "{title} 검토가 시작되었습니다",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} 수정이 필요합니다",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title}이(가) 승인되지 않았습니다",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title}이(가) 승인되었습니다",
+    "studio.notice.MESSAGE":
+        "피드백에 {title} 관련 새 메시지",
+    "studio.notice.EXPERT.CHANGES":
+        "{title} 전문가 확인서에 수정이 필요합니다",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title}이(가) 전문가 확인을 받았습니다",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "{title} 플레이어 공지가 게임 페이지에 올라갔습니다",
+    "studio.notice.DEVLOG.REJECTED":
+        "{title} 플레이어 공지가 게시되지 않았습니다",
+    "studio.notice.DEVLOG.HIDDEN":
+        "{title} 플레이어 공지가 숨겨졌습니다",
+    "studio.notice.settingsTitle":
+        "알림 방법",
+    "studio.notice.pushLabel":
+        "이 기기에서 알림",
+    "studio.notice.pushHelp":
+        "\"업데이트가 있습니다\"만 알리고 내용은 보내지 않습니다. 언제든 끌 수 있습니다.",
+    "studio.notice.pushDenied":
+        "브라우저가 알림을 차단하고 있습니다. 브라우저 설정에서 허용하세요.",
+    "studio.notice.pushError":
+        "알림을 켜지 못했습니다. 나중에 다시 시도하세요.",
+    "studio.notice.pushNone":
+        "이 기기나 브라우저는 알림을 지원하지 않습니다.",
+    "studio.notice.emailLabel":
+        "{email}(으)로 이메일",
+    "studio.notice.emailConsent":
+        "스튜디오에 업데이트가 있을 때 Game9K가 위 주소로 이메일을 보내는 데 동의합니다. 1시간에 최대 1통, 업데이트가 있다는 사실만 알리고 내용은 보내지 않습니다. 언제든 끌 수 있습니다.",
+    "studio.notice.emailOn":
+        "이메일 켜기",
+    "studio.notice.emailOff":
+        "이메일 끄기",
+    "studio.notice.emailIsOn":
+        "이메일이 켜져 있습니다.",
+    "studio.notice.emailIsOff":
+        "이메일이 꺼져 있습니다.",
+    "studio.notice.emailOwnerOnly":
+        "이메일은 스튜디오 소유자가 켜고 끕니다.",
+    "studio.notice.emailNotReady":
+        "Game9K는 아직 이메일을 보내지 않습니다. 선택은 저장되며 이메일이 작동하면 적용됩니다.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "스튜디오에 새 업데이트가 있습니다.",
+    "studio.notice.mailSubject":
+        "{studio}: Game9K 업데이트",
+    "studio.notice.mailBody":
+        "스튜디오 {studio}에 Game9K 업데이트가 있습니다: 검토 결과, 메시지 또는 게임 상태.\n\n로그인해서 확인하세요: {url}\n\n스튜디오 소유자가 켰기 때문에 이 이메일을 받습니다. {url}의 받은 편지함에서 끌 수 있습니다.",
+    "studio.eta.date":
+        "결과 예상일: {date}",
+    "studio.eta.note":
+        "현재 대기열 기준 추정치입니다(앞에 {n}개). 더 빠르거나 늦을 수 있습니다. 약속 기한: {deadline}.",
+    "studio.eta.late":
+        "대기열이 평소보다 길어 약속 기한보다 늦어질 수 있습니다.",
+    "devlog.play.title":
+        "스튜디오 소식",
+    "devlog.edit.title":
+        "플레이어 공지",
+    "devlog.edit.lead":
+        "게임의 새로운 점을 짧게 적어 주세요: 새 레벨, 수정, 이벤트. 일반 텍스트만, 링크와 광고는 안 됩니다. 게임 설명처럼 Game9K가 읽고 게시합니다.",
+    "devlog.edit.placeholder":
+        "예: 새 레벨 10개 추가, 휴대폰에서 점프 오류 수정.",
+    "devlog.edit.send":
+        "검토 요청",
+    "devlog.edit.count":
+        "{n}/{max}자",
+    "devlog.edit.left":
+        "30일 동안 {n}개 더 보낼 수 있습니다.",
+    "devlog.edit.pending":
+        "검토 대기 중인 공지가 있습니다. 결과가 나온 뒤 새로 보내세요.",
+    "devlog.edit.limit":
+        "30일 동안 이미 {max}개를 보냈습니다.",
+    "devlog.edit.offShelf":
+        "게임이 진열대에 없어 지금은 공지를 올릴 수 없습니다.",
+    "devlog.edit.sent":
+        "보냈습니다. Game9K가 승인하면 게임 페이지에 표시됩니다.",
+    "devlog.edit.remove":
+        "삭제",
+    "devlog.edit.removeSure":
+        "한 번 더 누르면 삭제됩니다",
+    "devlog.edit.reason":
+        "이유",
+    "devlog.edit.empty":
+        "아직 공지가 없습니다.",
+    "devlog.status.PENDING":
+        "검토 대기",
+    "devlog.status.PUBLISHED":
+        "게시됨",
+    "devlog.status.REJECTED":
+        "게시 안 됨",
+    "devlog.status.HIDDEN":
+        "숨김",
+    "devlog.problem.length":
+        "{min}~{max}자로 써 주세요.",
+    "devlog.problem.lines":
+        "최대 {lines}줄입니다.",
+    "devlog.problem.link":
+        "링크와 웹 주소를 지워 주세요.",
+    "devlog.problem.contact":
+        "이메일, 전화번호, SNS 계정을 지워 주세요.",
+    "devlog.problem.ads":
+        "구매 권유, 할인, \"팔로우\" 같은 내용을 지워 주세요.",
+    "devlog.problem.banned":
+        "도박, 베팅, 암호화폐, NFT는 안 됩니다.",
+    "devlog.admin.title":
+        "플레이어 공지(devlog)",
+    "devlog.admin.queue":
+        "검토 대기",
+    "devlog.admin.live":
+        "게시됨",
+    "devlog.admin.publish":
+        "게시",
+    "devlog.admin.reject":
+        "게시 안 함",
+    "devlog.admin.hide":
+        "숨기기",
+    "devlog.admin.note":
+        "이유(스튜디오가 읽음)",
+    "devlog.admin.empty":
+        "공지가 없습니다.",
+    "devlog.admin.flagged":
+        "자동 검사에서 발견",
+    "devlog.admin.failed":
+        "실패했습니다. 다른 사람이 이미 처리했을 수 있습니다. 목록을 다시 불러왔습니다.",
 };
 
 export default ko;

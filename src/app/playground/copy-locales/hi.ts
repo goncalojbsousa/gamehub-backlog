@@ -78,7 +78,7 @@ const hi: PlaygroundCopy = {
     testOpen: 'गेम खोलें',
     testEmpty: 'आपका गेम यहाँ दिखेगा।',
     testBadUrl: 'https:// से शुरू होने वाला लिंक डालें।',
-    frames: { phone: 'फ़ोन, खड़ा', wide: 'फ़ोन, आड़ा', tablet: 'टैबलेट', full: 'पूरी चौड़ाई' },
+    frames: { phone: 'फ़ोन, खड़ा', wide: 'फ़ोन, आड़ा', tablet: 'टैबलेट', laptop: 'लैपटॉप', full: 'पूरी चौड़ाई' },
     autoTitle: 'यह पेज जाँचता है',
     checks: {
         https: ['सुरक्षित लिंक (https)', ''],

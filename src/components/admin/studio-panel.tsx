@@ -14,9 +14,13 @@ import { useStudioCopy } from '@/src/app/studio/copy';
 import type { Declaration } from '@/src/lib/studio/declaration';
 import { ClaimsSection } from './claims-section';
 import { LaunchpadSection } from './launchpad-section';
+import { BuildsSection } from './builds-section';
+import { DevlogSection } from './devlog-section';
 import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { ACTIVE_RULES } from '@/src/lib/studio/game-rules';
 import { RuleChips } from '@/src/components/studio/rule-chips';
+import { useRuleText } from '@/src/components/studio/use-rule-text';
+import { SuspendedStudios } from './suspended-studios';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
 
 interface Invite {
@@ -78,6 +82,7 @@ async function call<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; 
 
 export function StudioPanel() {
     const { t, locale } = useLanguage();
+    const ruleText = useRuleText();
     const c = useStudioCopy();
     const [status, setStatus] = useState<SubmissionStatus>('SUBMITTED');
     const [rows, setRows] = useState<Row[] | null>(null);
@@ -148,7 +153,10 @@ export function StudioPanel() {
     return (
         <div className="space-y-6 p-4 sm:p-6">
             <ClaimsSection />
+            <SuspendedStudios />
             <LaunchpadSection />
+            <BuildsSection />
+            <DevlogSection />
             <section aria-labelledby="stq-invites" className="space-y-3">
                 <h2 id="stq-invites" className="text-lg font-semibold text-color_text">
                     {t('stq.invitesTitle')}
@@ -299,7 +307,7 @@ export function StudioPanel() {
                                                             key={rule.code}
                                                             type="button"
                                                             aria-pressed={on}
-                                                            title={(locale === 'vi' ? rule.vi : rule.en).text}
+                                                            title={ruleText(rule).text}
                                                             onClick={() =>
                                                                 setPicked((all) => {
                                                                     const cur = all[r.id] ?? [];
@@ -308,7 +316,7 @@ export function StudioPanel() {
                                                             }
                                                             className={`min-h-11 rounded-md border px-2 py-1 text-xs sm:min-h-8 ${on ? 'border-rose-600 bg-rose-600 text-white' : 'border-border_detail text-color_text hover:bg-color_hover'}`}
                                                         >
-                                                            <span className="font-mono font-bold">{rule.code}</span> {(locale === 'vi' ? rule.vi : rule.en).title}
+                                                            <span className="font-mono font-bold">{rule.code}</span> {ruleText(rule).title}
                                                         </button>
                                                     );
                                                 })}

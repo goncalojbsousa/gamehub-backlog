@@ -80,7 +80,7 @@ const vi = {
     testOpen: 'Mở game',
     testEmpty: 'Game của bạn hiện ở đây.',
     testBadUrl: 'Nhập một link bắt đầu bằng https://.',
-    frames: { phone: 'Điện thoại dọc', wide: 'Điện thoại ngang', tablet: 'Máy tính bảng', full: 'Toàn khung' },
+    frames: { phone: 'Điện thoại dọc', wide: 'Điện thoại ngang', tablet: 'Máy tính bảng', laptop: 'Laptop', full: 'Toàn khung' },
     autoTitle: 'Trang tự kiểm tra',
     checks: {
         https: ['Link an toàn (https)', ''],
@@ -242,7 +242,7 @@ const en: typeof vi = {
     testOpen: 'Open the game',
     testEmpty: 'Your game appears here.',
     testBadUrl: 'Enter a link that starts with https://.',
-    frames: { phone: 'Phone, upright', wide: 'Phone, sideways', tablet: 'Tablet', full: 'Full width' },
+    frames: { phone: 'Phone, upright', wide: 'Phone, sideways', tablet: 'Tablet', laptop: 'Laptop', full: 'Full width' },
     autoTitle: 'Checked by this page',
     checks: {
         https: ['Secure link (https)', ''],

@@ -10,6 +10,9 @@
  */
 import type { Gate } from './rules';
 
+/** A rule's wording in one of the ten other languages, by code (`rules` in src/components/studio/copy-locales/). */
+export type RuleTexts = Record<string, { title: string; text: string }>;
+
 export const RULE_CODE_RE = /^G9K-[1-9][0-9]?$/;
 /** At most this many rules on one verdict. */
 export const MAX_RULES_PER_VERDICT = 12;

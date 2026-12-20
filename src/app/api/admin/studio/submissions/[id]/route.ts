@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
@@ -10,6 +10,8 @@ import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { dispatchStudioNotices } from '@/src/lib/studio/notify';
+import { FIRST_BUILD_NOTE, FIRST_BUILD_VERSION } from '@/src/lib/studio/builds';
 
 /** PATCH /api/admin/studio/submissions/{id} {action, note} — take into QA, ask for changes, reject or approve. */
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -83,6 +85,26 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
                 updatedById: admin.id,
             };
             await tx.gameCuration.upsert({ where: { gameSlug: slug }, create: { gameSlug: slug, ...curation }, update: curation });
+            // G1: the approved version is build #1, live; later builds replace it and can roll back to it.
+            await tx.gameBuild.create({
+                data: {
+                    submissionId: sub.id,
+                    number: 1,
+                    version: FIRST_BUILD_VERSION,
+                    changeNote: FIRST_BUILD_NOTE,
+                    playUrl: sub.playUrl,
+                    imageUrl: sub.imageUrl,
+                    orientation: sub.orientation,
+                    usesSdk: sub.usesSdk,
+                    status: 'LIVE',
+                    qaGates: gates,
+                    submittedById: sub.submittedById,
+                    reviewedById: admin.id,
+                    studioOkAt: now,
+                    reviewedAt: now,
+                    liveAt: now,
+                },
+            });
             return true;
         });
         if (!ok) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
@@ -101,6 +123,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         if (!ok) return NextResponse.json({ error: 'bad_state' }, { status: 409 });
     }
 
+    // G2: the database put a notice in each member's inbox; push and email go out after the answer.
+    after(() => dispatchStudioNotices());
     await logAdminAction({
         action: 'STUDIO_SUBMISSION_REVIEW',
         adminId: admin.id,

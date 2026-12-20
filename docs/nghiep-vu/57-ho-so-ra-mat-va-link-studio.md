@@ -2,7 +2,7 @@
 
 Ngày: 20/12/2026. Nhánh `claude/studio-dossier-referral`. Làm mục G4 và G5 của tài liệu 53 (mục P2-13 và P2-14 của `reports/Gây quỹ và phát hành game studio.md`).
 
-Trạng thái: mã xong, **migration chưa áp** (`prisma/migrations/20270120130000_studio_dossier_via/migration.sql`). Khi chưa áp, trang hồ sơ vẫn mở nhưng phần số trả lỗi chung, và khối link riêng ghi "Chưa có số từ link riêng".
+Trạng thái: mã xong; migration `prisma/migrations/20270120130000_studio_dossier_via/migration.sql` **đã áp lên Supabase** ngày 20/12/2026 (chủ dự án duyệt).
 
 ## G4 · Hồ sơ ra mắt
 
@@ -120,12 +120,12 @@ Bảng mới theo nếp `db_hardening`: bật RLS, không policy, thu hồi quy�
 - Đếm người khác nhau và D1/D7 cho nhóm từ link riêng: cần mục đồng ý riêng (xem trên).
 - Đưa câu "studio giữ 100%" vào điều khoản studio: việc của chủ dự án.
 
-## SQL chờ duyệt (chưa áp lên Supabase)
+## SQL (đã áp lên Supabase, 20/12/2026)
 
 - File: `prisma/migrations/20270120130000_studio_dossier_via/migration.sql`
 - SHA-256: `46879ffbd47791fce751049e3d5f05bc0a2724dd74b3bf43c8937cb48e628f57`
 - Nội dung: 2 bảng mới (`StudioViaCode`, `StudioViaDay`, RLS bật, không cột người chơi) và 4 hàm `app_private` (`studio_via_open`, `studio_via_play`, `studio_via_stats`, `studio_dossier_stats`). Không sửa bảng hay hàm cũ, không xoá gì.
-- Áp một lần bằng `apply_migration`, rồi ghi dòng `_prisma_migrations` với SHA-256 ở trên. Kiểm sau khi áp:
+- Đã áp bằng `apply_migration` và ghi dòng `_prisma_migrations` với SHA-256 ở trên. Câu kiểm:
 
 ```sql
 SELECT c.relname, c.relrowsecurity FROM pg_class c WHERE c.relname IN ('StudioViaCode', 'StudioViaDay');

@@ -3,7 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING, submissionSchema } from '@/src/lib/studio/rules';
-import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** POST /api/studio/submissions — E1: a studio member sends a game for QA. */
@@ -25,7 +25,9 @@ export async function POST(request: Request) {
     // A game that does not open, refuses frames or brings adult ads never reaches a reviewer.
     // P0: also the host this request came to (a custom domain the list does not know yet).
     if (isOwnDomainUrl(game.playUrl, request)) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
-    const report = await checkGame(game.playUrl, game.title);
+    const report = await checkGame(game.playUrl, game.title, ownHosts(request));
+    // N20: a page elsewhere that redirects to Game9K is refused like a Game9K address.
+    if (report.ownDomain) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
     const failed = blockers(report);
     if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
 

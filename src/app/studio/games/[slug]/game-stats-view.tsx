@@ -14,7 +14,11 @@ import type { GameStats } from '@/src/lib/studio/stats';
 import { StudioGate, api, card } from '../../studio-shared';
 import { Bar, Cover, Hero, Icon, Wrap, ui } from '@/src/components/studio-ui';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useDossierCopy } from './dossier/copy';
+
+// G7 · notes for players (doc 55): below the numbers, loaded after them.
+const GameDevlog = dynamic(() => import('./game-devlog').then((m) => m.GameDevlog));
 
 export function GameStatsView({ slug }: { slug: string }) {
     const { t, locale } = useLanguage();
@@ -143,6 +147,7 @@ export function GameStatsView({ slug }: { slug: string }) {
                     </div>
                 </Wrap>
             </div>
+            <GameDevlog slug={slug} />
         </>
     );
 }

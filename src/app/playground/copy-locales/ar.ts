@@ -78,7 +78,7 @@ const ar: PlaygroundCopy = {
     testOpen: 'افتح اللعبة',
     testEmpty: 'ستظهر لعبتك هنا.',
     testBadUrl: 'أدخل رابطًا يبدأ بـ https://.',
-    frames: { phone: 'هاتف، عمودي', wide: 'هاتف، أفقي', tablet: 'جهاز لوحي', full: 'العرض الكامل' },
+    frames: { phone: 'هاتف، عمودي', wide: 'هاتف، أفقي', tablet: 'جهاز لوحي', laptop: 'حاسوب محمول', full: 'العرض الكامل' },
     autoTitle: 'تتحقق منه هذه الصفحة',
     checks: {
         https: ['رابط آمن (https)', ''],

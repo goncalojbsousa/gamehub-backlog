@@ -10,19 +10,7 @@ import { useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
-
-const PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? '';
-
-function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
-    const pad = '='.repeat((4 - (base64url.length % 4)) % 4);
-    const raw = atob((base64url + pad).replace(/-/g, '+').replace(/_/g, '/'));
-    const out = new Uint8Array(new ArrayBuffer(raw.length));
-    for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-    return out;
-}
-
-const supported = () =>
-    typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Boolean(PUBLIC_KEY);
+import { devicePurposes, pushSupported, turnPushOff, turnPushOn } from '@/src/lib/push/client';
 
 type State = 'hidden' | 'off' | 'on' | 'busy' | 'denied';
 
@@ -35,13 +23,12 @@ export function PushSwitch({ className = '' }: { className?: string }) {
     const labelId = useId();
 
     useEffect(() => {
-        if (!supported() || !identity || identity.ephemeral) return setState('hidden');
+        if (!pushSupported() || !identity || identity.ephemeral) return setState('hidden');
         if (Notification.permission === 'denied') return setState('denied');
         let alive = true;
-        navigator.serviceWorker
-            .getRegistration('/sw.js')
-            .then((reg) => reg?.pushManager.getSubscription())
-            .then((sub) => alive && setState(sub ? 'on' : 'off'))
+        // The device may be subscribed for studio updates only (doc 55): ask the server what it receives.
+        devicePurposes(authHeaders(identity))
+            .then((p) => alive && setState(p.daily ? 'on' : 'off'))
             .catch(() => alive && setState('off'));
         return () => {
             alive = false;
@@ -52,37 +39,12 @@ export function PushSwitch({ className = '' }: { className?: string }) {
 
     async function turnOn() {
         if (!identity || identity.ephemeral) return;
-        const permission = await Notification.requestPermission();
-        if (permission !== 'granted') return setState(permission === 'denied' ? 'denied' : 'off');
-        const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
-        await navigator.serviceWorker.ready;
-        const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(PUBLIC_KEY) }));
-        const res = await fetch('/api/push', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json', ...authHeaders(identity) },
-            body: JSON.stringify({ ...sub.toJSON(), locale }),
-        });
-        if (!res.ok) {
-            await sub.unsubscribe().catch(() => undefined);
-            throw new Error(String(res.status));
-        }
-        setState('on');
+        setState(await turnPushOn('daily', authHeaders(identity), locale));
     }
 
     async function turnOff() {
         if (!identity || identity.ephemeral) return;
-        const reg = await navigator.serviceWorker.getRegistration('/sw.js');
-        const sub = await reg?.pushManager.getSubscription();
-        if (sub) {
-            await fetch('/api/push', {
-                method: 'DELETE',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json', ...authHeaders(identity) },
-                body: JSON.stringify({ endpoint: sub.endpoint }),
-            }).catch(() => undefined);
-            await sub.unsubscribe().catch(() => undefined);
-        }
+        await turnPushOff('daily', authHeaders(identity));
         setState('off');
     }
 
