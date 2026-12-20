@@ -6049,7 +6049,7 @@ const hi: Catalogue = {
     "play.launch.collapse":
         "छिपाएँ",
     "play.launch.expand":
-        "Chip का लॉन्च दिखाएँ",
+        "खोलें",
     "play.launch.other":
         "दूसरे गेम",
     "play.launch.stage":

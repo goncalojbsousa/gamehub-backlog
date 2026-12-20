@@ -6049,7 +6049,7 @@ const es: Catalogue = {
     "play.launch.collapse":
         "Ocultar",
     "play.launch.expand":
-        "Mostrar el lanzamiento de Chip",
+        "Abrir",
     "play.launch.other":
         "Otros juegos",
     "play.launch.stage":

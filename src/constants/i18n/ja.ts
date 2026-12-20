@@ -6049,7 +6049,7 @@ const ja: Catalogue = {
     "play.launch.collapse":
         "しまう",
     "play.launch.expand":
-        "Chip の発射を開く",
+        "開く",
     "play.launch.other":
         "ほかのゲーム",
     "play.launch.stage":

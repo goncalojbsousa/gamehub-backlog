@@ -74,7 +74,8 @@ test('pickSome gives different games, never more than asked or available', () =>
 
 const SIZES = [
     { name: 'phone 390', w: 334, h: 210, n: 4 },
-    { name: 'laptop 1440', w: 880, h: 270, n: 6 },
+    { name: 'laptop 1440', w: 880, h: 220, n: 6 },
+    { name: 'laptop 1920', w: 1500, h: 220, n: 6 },
     { name: 'Nhà của Chip column', w: 440, h: 210, n: 4 },
     { name: 'dialog 1440', w: 630, h: 260, n: 4 },
     { name: 'narrowest six', w: 720, h: 270, n: 6 },
@@ -236,7 +237,7 @@ test('the button is only a button: the dialog, card and canvas load on the first
 });
 
 test('covers never overlap, titles included, at any stage size the card uses', () => {
-    for (const [w, h, n] of [[334, 210, 4], [440, 210, 4], [630, 260, 4], [719, 270, 4], [720, 270, 6], [880, 270, 6], [1050, 270, 6]] as const) {
+    for (const [w, h, n] of [[334, 210, 4], [440, 210, 4], [630, 260, 4], [719, 270, 4], [720, 220, 6], [880, 220, 6], [1050, 220, 6], [1500, 220, 6]] as const) {
         const t = arena(w, h, n).targets;
         for (let i = 0; i < t.length; i += 1)
             for (let j = i + 1; j < t.length; j += 1) {

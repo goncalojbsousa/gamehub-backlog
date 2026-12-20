@@ -6049,7 +6049,7 @@ const ar: Catalogue = {
     "play.launch.collapse":
         "إخفاء",
     "play.launch.expand":
-        "إظهار إطلاق Chip",
+        "فتح",
     "play.launch.other":
         "ألعاب أخرى",
     "play.launch.stage":

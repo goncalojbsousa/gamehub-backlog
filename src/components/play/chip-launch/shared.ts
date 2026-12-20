@@ -24,11 +24,15 @@ export const PICKS_ASKED = 12;
 /** Covers on the stage at most. */
 export const PICKS_SHOWN = 6;
 
-/** localStorage: 'closed' once the player folded the card, 'open' after they opened it again. */
+/**
+ * localStorage: 'closed' once the player folded the card, 'open' once they
+ * opened it. With no choice yet the card starts folded on a phone (narrower
+ * than 640px): the owner wants the games, not the card, on the first screen.
+ */
 export const CHIP_LAUNCH_KEY = 'g9k:chip-launch';
 
 /**
  * Runs before the first paint (an inline <script> in the page): a folded
  * card is folded at once, with no jump when React starts.
  */
-export const CHIP_LAUNCH_BOOT = `try{if(localStorage.getItem(${JSON.stringify(CHIP_LAUNCH_KEY)})==='closed')document.documentElement.dataset.chipLaunch='closed'}catch(e){}`;
+export const CHIP_LAUNCH_BOOT = `try{var v=localStorage.getItem(${JSON.stringify(CHIP_LAUNCH_KEY)});if(v==='closed'||(v===null&&matchMedia('(max-width: 639px)').matches))document.documentElement.dataset.chipLaunch='closed'}catch(e){}`;

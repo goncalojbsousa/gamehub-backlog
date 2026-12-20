@@ -6049,7 +6049,7 @@ const ko: Catalogue = {
     "play.launch.collapse":
         "접기",
     "play.launch.expand":
-        "Chip 발사 펼치기",
+        "열기",
     "play.launch.other":
         "다른 게임",
     "play.launch.stage":

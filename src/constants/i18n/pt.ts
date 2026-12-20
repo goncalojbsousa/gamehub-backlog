@@ -6049,7 +6049,7 @@ const pt: Catalogue = {
     "play.launch.collapse":
         "Ocultar",
     "play.launch.expand":
-        "Mostrar o lançamento do Chip",
+        "Abrir",
     "play.launch.other":
         "Outros jogos",
     "play.launch.stage":

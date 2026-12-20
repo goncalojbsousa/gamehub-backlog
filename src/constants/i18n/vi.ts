@@ -6051,7 +6051,7 @@ const vi = {
     "play.launch.collapse":
         "Thu gọn",
     "play.launch.expand":
-        "Mở trò phóng Chip",
+        "Mở",
     "play.launch.other":
         "Đổi bộ game",
     "play.launch.stage":

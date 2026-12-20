@@ -6049,7 +6049,7 @@ const ru: Catalogue = {
     "play.launch.collapse":
         "Свернуть",
     "play.launch.expand":
-        "Показать запуск Chip",
+        "Открыть",
     "play.launch.other":
         "Другие игры",
     "play.launch.stage":

@@ -6049,7 +6049,7 @@ const zh: Catalogue = {
     "play.launch.collapse":
         "收起",
     "play.launch.expand":
-        "展开 Chip 发射",
+        "展开",
     "play.launch.other":
         "换一批游戏",
     "play.launch.stage":

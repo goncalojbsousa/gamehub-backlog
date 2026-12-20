@@ -148,11 +148,11 @@ export function ChipLaunch({
             onPointerDown={() => setNear(true)}
         >
             <div className={`flex flex-col gap-3 ${wide ? 'lg:flex-row lg:items-stretch' : ''}`}>
-                <div className={`flex min-w-0 flex-col gap-2 ${wide ? 'lg:w-80 lg:shrink-0' : ''}`}>
+                <div className={`flex min-w-0 flex-col gap-2 ${wide ? 'lg:w-72 lg:shrink-0' : ''}`}>
                     <div className="flex items-center gap-2">
                         {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG */}
                         <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={36} height={41} className="h-10 w-9 shrink-0" />
-                        <h2 id={titleId} className="min-w-0 flex-1 text-base font-bold text-color_text sm:text-lg">
+                        <h2 id={titleId} className="min-w-0 flex-1 text-base font-bold text-color_text">
                             {t('play.launch.title')}
                         </h2>
                         {foldable ? (
@@ -160,6 +160,7 @@ export function ChipLaunch({
                                 type="button"
                                 onClick={toggle}
                                 aria-expanded={open}
+                                aria-label={open ? t('play.launch.collapse') : `${t('play.launch.expand')}: ${t('play.launch.title')}`}
                                 aria-controls={bodyId}
                                 className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-border_detail bg-color_sec px-3 text-sm font-medium text-color_text transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
@@ -181,16 +182,16 @@ export function ChipLaunch({
                         ) : null}
                     </div>
                     <div className={`${wide ? 'contents' : 'hidden'} ${fold}`}>
-                        <p className="hidden text-sm text-color_text_sec lg:block">{reduced ? t('play.launch.still') : t('play.launch.hint')}</p>
+                        <p className="hidden text-xs text-color_text_sec lg:block">{reduced ? t('play.launch.still') : t('play.launch.hint')}</p>
                         <p className="hidden text-xs text-color_text_sec lg:block">{reduced ? null : t('play.launch.keys')}</p>
-                        <div className="mt-auto hidden flex-col gap-2 lg:flex">
+                        <div className="mt-auto hidden gap-2 lg:flex">
                             <Actions primary skip={t('play.launch.skip')} other={t('play.launch.other')} skipHref={skipHref} onOther={() => setRound((r) => r + 1)} />
                         </div>
                     </div>
                 </div>
 
                 <div id={bodyId} data-testid="chip-launch-body" className={`flex min-w-0 flex-1 flex-col gap-2 ${fold}`}>
-                    <div className={`relative h-[210px] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_110%,#4338CA_0%,#1E1B4B_55%,#0F0B2E_100%)] ${wide ? 'lg:h-[270px]' : variant === 'dialog' ? 'sm:h-[260px]' : ''}`}>
+                    <div className={`relative h-[210px] overflow-hidden rounded-xl bg-[radial-gradient(ellipse_at_50%_110%,#4338CA_0%,#1E1B4B_55%,#0F0B2E_100%)] ${wide ? 'lg:h-[220px]' : variant === 'dialog' ? 'sm:h-[260px]' : ''}`}>
                         {games && games.length > 0 ? (
                             reduced ? (
                                 <StillCovers games={games} onPick={(p) => play(p, 'tap')} />
@@ -261,6 +262,7 @@ function StillCovers({ games, onPick }: { games: LaunchPick[]; onPick: (p: Launc
                             e.preventDefault();
                             onPick(g);
                         }}
+                        data-testid="chip-launch-cover"
                         className="flex min-h-11 flex-col items-center gap-1 rounded-lg p-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element -- remote cover, sized by cardImageUrl */}

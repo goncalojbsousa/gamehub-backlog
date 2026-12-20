@@ -10,7 +10,8 @@ import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#0ea5e9"/></svg>';
 const STUB = '<!doctype html><title>game</title><h1>game</h1>';
 
-async function newPage(browser, { phone = true, reducedMotion = 'no-preference' } = {}) {
+/** `opened`: the player opened the card once (on a phone it starts folded until they do). */
+async function newPage(browser, { phone = true, reducedMotion = 'no-preference', opened = true } = {}) {
     const context = await browser.newContext({
         viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
         hasTouch: phone,
@@ -20,6 +21,7 @@ async function newPage(browser, { phone = true, reducedMotion = 'no-preference' 
         reducedMotion,
     });
     const page = await context.newPage();
+    if (opened) await page.addInitScript(() => localStorage.getItem('g9k:chip-launch') === null && localStorage.setItem('g9k:chip-launch', 'open'));
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => {
@@ -81,7 +83,7 @@ for (const engine of ENGINES) {
                     assert.match(href, /^\/play\/[a-z0-9-]+$/);
                 }
                 assert.ok(await noSideways(page), 'no sideways scroll');
-                for (const name of ['Bỏ qua, chơi ngay', 'Đổi bộ game', 'Thu gọn ▴']) {
+                for (const name of ['Bỏ qua, chơi ngay', 'Đổi bộ game', 'Thu gọn']) {
                     const box = await card.getByRole(name === 'Bỏ qua, chơi ngay' ? 'link' : 'button', { name, exact: true }).first().boundingBox();
                     assert.ok(box && box.height >= 44, `${name}: ${box?.height}px`);
                 }
@@ -160,18 +162,28 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('phone: folding is remembered and applied before the first paint', async () => {
-            const { context, page } = await newPage(browser);
+        test('phone: folded until opened once, so the games come first; the choice is remembered before the first paint', async () => {
+            const { context, page } = await newPage(browser, { opened: false });
             try {
+                await page.goto(BASE + '/play', { waitUntil: 'domcontentloaded' });
+                const first = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-card] [data-testid=chip-launch-body]')).display === 'none');
+                assert.ok(first, 'folded on a first visit on a phone');
+                await page.waitForLoadState('networkidle');
+                const folded = await page.getByTestId('chip-launch-card').boundingBox();
+                assert.ok(folded.height <= 72, `the folded card is one low row (${folded.height}px)`);
+                await page.getByTestId('chip-launch-card').getByRole('button', { name: 'Mở: Chip bay tìm Game9K' }).click();
+                assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible());
+                await page.goto(BASE + '/play', { waitUntil: 'networkidle' });
+                assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible(), 'opened stays opened');
                 const card = await openPlay(page);
-                await card.getByRole('button', { name: 'Thu gọn ▴' }).click();
+                await card.getByRole('button', { name: 'Thu gọn' }).click();
                 assert.equal(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible(), false);
                 await page.goto(BASE + '/play', { waitUntil: 'domcontentloaded' });
                 // Read before React runs as far as possible: the boot script already folded it.
                 const hidden = await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=chip-launch-card] [data-testid=chip-launch-body]')).display === 'none');
                 assert.ok(hidden, 'folded on arrival');
                 await page.waitForLoadState('networkidle');
-                const open = page.locator('[data-testid=chip-launch-card]').getByRole('button', { name: 'Mở trò phóng Chip ▾' });
+                const open = page.locator('[data-testid=chip-launch-card]').getByRole('button', { name: 'Mở: Chip bay tìm Game9K' });
                 assert.ok((await open.boundingBox()).height >= 44);
                 await open.click();
                 assert.ok(await page.getByTestId('chip-launch-card').getByTestId('chip-launch-body').isVisible());
