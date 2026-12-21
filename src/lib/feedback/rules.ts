@@ -7,7 +7,8 @@
 export const FEEDBACK_KINDS = ['LIKE', 'PROBLEM', 'IDEA'] as const;
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
 
-export const FEEDBACK_STATUSES = ['NEW', 'READ', 'DONE'] as const;
+/** NEW đã nhận → READ đang xem → PLANNED sẽ làm → DONE đã làm (20270121130000_feedback_replies). */
+export const FEEDBACK_STATUSES = ['NEW', 'READ', 'PLANNED', 'DONE'] as const;
 export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
 
 export const MESSAGE_MIN = 10;
@@ -48,4 +49,59 @@ export function parseFeedback(body: unknown): FeedbackInput | null {
     const lang = typeof b.lang === 'string' && /^[a-z]{2}$/.test(b.lang) ? b.lang : null;
     const device = b.device === 'phone' || b.device === 'tablet' || b.device === 'desktop' ? b.device : null;
     return { kind: b.kind as FeedbackKind, message, page: cleanPage(b.page), lang, device };
+}
+
+/** A reply from the Game9K team: one per Góp ý, signed "Đội Game9K", never with an admin's name. */
+export const REPLY_MAX = 1000;
+export const SITE_UPDATE_KINDS = ['FIX', 'NEW', 'BETTER'] as const;
+export type SiteUpdateKind = (typeof SITE_UPDATE_KINDS)[number];
+export const UPDATE_TITLE_MAX = 120;
+export const UPDATE_BODY_MAX = 2000;
+
+const ID_RE = /^\d{1,18}$/;
+export const isId = (v: unknown): v is string => typeof v === 'string' && ID_RE.test(v);
+
+export type FeedbackAdminChange = { status?: FeedbackStatus; reply?: string | null; updateId?: string | null };
+
+/** An admin's change to one Góp ý: status, reply (empty clears it), the update it led to. `null` if invalid. */
+export function parseAdminChange(body: unknown): { id: string; change: FeedbackAdminChange } | null {
+    if (!body || typeof body !== 'object') return null;
+    const b = body as Record<string, unknown>;
+    if (!isId(b.id)) return null;
+    const change: FeedbackAdminChange = {};
+    if (b.status !== undefined) {
+        if (!FEEDBACK_STATUSES.includes(b.status as FeedbackStatus)) return null;
+        change.status = b.status as FeedbackStatus;
+    }
+    if (b.reply !== undefined) {
+        if (b.reply !== null && typeof b.reply !== 'string') return null;
+        const reply = typeof b.reply === 'string' ? b.reply.trim() : '';
+        if (reply.length === 1 || reply.length > REPLY_MAX) return null;
+        change.reply = reply || null;
+    }
+    if (b.updateId !== undefined) {
+        if (b.updateId !== null && !isId(b.updateId)) return null;
+        change.updateId = b.updateId as string | null;
+    }
+    return Object.keys(change).length ? { id: b.id, change } : null;
+}
+
+export type SiteUpdateInput = { kind: SiteUpdateKind; title: string; body: string };
+
+/** A post for the Bảng tin thay đổi, as the database would accept it, or `null`. */
+export function parseSiteUpdate(body: unknown): SiteUpdateInput | null {
+    if (!body || typeof body !== 'object') return null;
+    const b = body as Record<string, unknown>;
+    if (!SITE_UPDATE_KINDS.includes(b.kind as SiteUpdateKind)) return null;
+    if (typeof b.title !== 'string' || typeof b.body !== 'string') return null;
+    const title = b.title.trim();
+    const text = b.body.trim();
+    if (title.length < 4 || title.length > UPDATE_TITLE_MAX || text.length < 10 || text.length > UPDATE_BODY_MAX) return null;
+    return { kind: b.kind as SiteUpdateKind, title, body: text };
+}
+
+/** Something new for the sender: a reply, "Sẽ làm"/"Đã làm", or a link to an update they have not seen. */
+export function isUnread(row: { changedAt: Date | string | null; seenAt: Date | string | null }): boolean {
+    if (!row.changedAt) return false;
+    return !row.seenAt || new Date(row.changedAt).getTime() > new Date(row.seenAt).getTime();
 }

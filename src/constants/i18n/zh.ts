@@ -477,6 +477,8 @@ const zh: Catalogue = {
         "个人资料",
     "nav.settings":
         "设置",
+    "nav.myFeedback":
+        "我的意见",
     "nav.adminPanel":
         "管理面板",
     "nav.logout":

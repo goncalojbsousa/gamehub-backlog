@@ -479,6 +479,8 @@ const vi = {
         "Hồ sơ",
     "nav.settings":
         "Cài đặt",
+    "nav.myFeedback":
+        "Góp ý của tôi",
     "nav.adminPanel":
         "Bảng quản trị",
     "nav.logout":
