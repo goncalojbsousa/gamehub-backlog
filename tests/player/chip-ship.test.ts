@@ -297,7 +297,8 @@ test('a tap: one straight flight to the picked tile, a short glow, then its game
     assert.match(play, /import \{ useRouter \} from '@\/src\/lib\/i18n\/locale-router';/);
     assert.doesNotMatch(play, /from 'next\/navigation'|location\.(assign|replace|href\s*=)/);
     assert.equal((play.match(/router\.push\(/g) ?? []).length, 1, 'one way into a game');
-    assert.match(play, /const go = \(\) => \{\s*if \(s\.dash && s\.hit === tile\) router\.push\(tile\.href\);/);
+    // Only for the tile this star went to, and only once (a second push would cut the first short).
+    assert.match(play, /const go = \(\) => \{\s*if \(!s\.dash \|\| s\.hit !== tile\) return;[\s\S]*?s\.dash = false;\s*router\.push\(tile\.href\);/);
     // A tap (no pull) dashes wherever the ship stands: from the corner, or from its aiming spot when out.
     assert.match(play, /if \(!dir\) return dash\(originNow\(g\.wasOut\)\);/);
     // One flight from the ship to the tile: no hopping across tiles, no turning wheel.
