@@ -14,7 +14,10 @@
  * Docs: https://developers.zalo.me/docs/social-api/tham-khao/user-access-token-v4
  */
 
-import { customFetch } from '@auth/core';
+// Take the symbol from next-auth itself: a second copy of @auth/core in
+// node_modules carries a different Symbol("custom-fetch"), and Auth.js would
+// then ignore our fetch and send Zalo a plain OAuth request (error=Configuration).
+import { customFetch } from 'next-auth';
 import type { OAuthConfig } from 'next-auth/providers';
 
 export const ZALO_AUTHORIZE_URL = 'https://oauth.zaloapp.com/v4/permission';

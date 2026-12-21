@@ -5968,8 +5968,6 @@ const ko: Catalogue = {
         "{time}까지 보내기 막힘",
     "snowShow.cta":
         "이 게임 해 봐!",
-    "snowShow.skip":
-        "건너뛰기",
     "snowShow.label":
         "Chip이 Game9K의 눈을 치워요",
     "search.finderLine":

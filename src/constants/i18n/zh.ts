@@ -5968,8 +5968,6 @@ const zh: Catalogue = {
         "禁止发送至 {time}",
     "snowShow.cta":
         "来玩这个游戏吧！",
-    "snowShow.skip":
-        "跳过",
     "snowShow.label":
         "Chip 在 Game9K 上铲雪",
     "search.finderLine":
