@@ -6135,7 +6135,7 @@ const es: Catalogue = {
     "chipShip.unfold":
         "Mostrar la 9KShip de Chip",
     "chipShip.game.hint":
-        "Tira de la nave hacia atrás y suelta: la estrella sigue la línea de puntos hasta el juego que brilla. Teclado: flechas para elegir, Enter para lanzar la estrella.",
+        "Tira de la nave hacia atrás y suelta: cuanto más tiras, más lejos vuela la estrella, por encima de los juegos cercanos, hasta el que brilla. Teclado: flechas para elegir, + / − para más lejos o más cerca, Enter para lanzar la estrella.",
     "chipShip.game.empty":
         "Aún no hay juegos en la pantalla. Desplázate hasta los juegos y vuelve a intentarlo.",
     "chipShip.game.aim":

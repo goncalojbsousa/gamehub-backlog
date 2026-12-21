@@ -6137,7 +6137,7 @@ const vi = {
     "chipShip.unfold":
         "Mở 9KShip của Chip",
     "chipShip.game.hint":
-        "Kéo ngược phi thuyền rồi thả: ngôi sao bay theo đường chấm tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, Enter để phóng sao.",
+        "Kéo ngược phi thuyền rồi thả: kéo càng dài, sao bay càng xa, vượt qua các ô gần để tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, + / − để bay xa hơn hay gần hơn, Enter để phóng sao.",
     "chipShip.game.empty":
         "Chưa thấy ô game nào trên màn hình. Cuộn tới các ô game rồi thử lại nhé.",
     "chipShip.game.aim":

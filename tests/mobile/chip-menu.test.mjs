@@ -156,6 +156,8 @@ for (const engine of ENGINES) {
                 await page.getByRole('menuitem', { name: 'Phóng sao' }).click();
                 await page.getByTestId('chip-ship').waitFor();
                 await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'chip-ship');
+                // Trượt ra khi chạm (docs/nghiep-vu/58): opened from the menu, the ship is out at its aiming spot.
+                await page.waitForFunction(() => document.querySelector('.chip-ship-dock')?.hasAttribute('data-out'));
 
                 await go(page, '/chip');
                 await page.getByTestId('nav-chip').click();

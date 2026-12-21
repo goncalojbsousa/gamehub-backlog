@@ -20,6 +20,14 @@ export interface Rect {
 /** A pull shorter than this (px) is a tap, not an aim. */
 export const PULL_MIN = 14;
 
+/**
+ * A pull this long (px) or longer is full power: the star reaches the farthest
+ * tile on the screen. A thumb pulls this far without strain on a phone; the
+ * dock (globals.css, .chip-ship-dock) leaves at least this much room to the
+ * ship's left and below it on a 390×844 screen.
+ */
+export const PULL_MAX = 96;
+
 /** How far off the aim line (degrees) a tile still lights up when the line itself crosses none. */
 export const AIM_SLACK = 7;
 
@@ -46,8 +54,65 @@ export function aimFromPull(origin: Point, finger: Point, min = PULL_MIN): Point
     return { x: dx / len, y: dy / len };
 }
 
-/** Distance along the ray (origin + t·dir) to where it enters `r`, or null if it misses (slab method). */
-export function rayHit(o: Point, dir: Point, r: Rect): number | null {
+const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
+
+/**
+ * A finger that went down in the corner has little room left and down, so its
+ * movement counts this many times over: full power is PULL_MAX / CORNER_GAIN
+ * (32px) of real movement. From the aiming spot it counts once.
+ */
+export const CORNER_GAIN = 3;
+
+/** Real finger movement (px) under which a touch is a tap, whatever the gain: a shaky tap never launches. */
+export const TAP_SLOP = 10;
+
+/**
+ * The pull is how far the finger moved from where it went down, not where it
+ * is from the ship: the ship slides out from under the finger when touched,
+ * and a finger resting where it landed must never count as a pull. Returns
+ * the point the pull reaches from the ship (`origin` minus the movement times
+ * `gain`), to feed aimFromPull / powerOf, or null for a tap.
+ */
+export function pullPoint(origin: Point, start: Point, finger: Point, gain = 1, slop = TAP_SLOP): Point | null {
+    const dx = finger.x - start.x;
+    const dy = finger.y - start.y;
+    if (Math.hypot(dx, dy) < slop) return null;
+    return { x: origin.x + dx * gain, y: origin.y + dy * gain };
+}
+
+/** How hard the pull is: 0 just past a tap (PULL_MIN), 1 at PULL_MAX or longer, steady in between. */
+export function powerOf(origin: Point, finger: Point, min = PULL_MIN, max = PULL_MAX): number {
+    return clamp01((Math.hypot(finger.x - origin.x, finger.y - origin.y) - min) / (max - min));
+}
+
+/** The longest flight on this screen: from the ship to the farthest corner of `view`. */
+export function maxReach(o: Point, view: Rect): number {
+    return Math.max(
+        ...[
+            [view.left, view.top],
+            [view.right, view.top],
+            [view.left, view.bottom],
+            [view.right, view.bottom],
+        ].map(([x, y]) => Math.hypot(x - o.x, y - o.y))
+    );
+}
+
+/**
+ * The longest flight for a full pull: to the centre of the farthest tile on
+ * the screen, so the power scale is spent on tiles (a full pull lands on the
+ * farthest tile of any line, and the range ring never runs past it). With no
+ * tile, the farthest corner of `view`.
+ */
+export function reachOf(o: Point, rects: Rect[], view: Rect): number {
+    if (!rects.length) return maxReach(o, view);
+    return Math.max(...rects.map((r) => Math.hypot(centre(r).x - o.x, centre(r).y - o.y)));
+}
+
+/** How far the star flies (px) for a pull of `power`: grows in step with it, from the ship to `reach`. */
+export const rangeOf = (power: number, reach: number): number => clamp01(power) * reach;
+
+/** Where along the ray (origin + t·dir) it enters and leaves `r`, or null if it misses (slab method). */
+export function raySpan(o: Point, dir: Point, r: Rect): [number, number] | null {
     let t0 = 0;
     let t1 = Infinity;
     for (const [p, d, lo, hi] of [
@@ -65,32 +130,42 @@ export function rayHit(o: Point, dir: Point, r: Rect): number | null {
         t1 = Math.min(t1, b);
         if (t0 > t1) return null;
     }
-    return t0;
+    return [t0, t1];
 }
 
+/** Distance along the ray to where it enters `r`, or null if it misses. */
+export const rayHit = (o: Point, dir: Point, r: Rect): number | null => raySpan(o, dir, r)?.[0] ?? null;
+
 /**
- * Which tile the aim line lights up: the first one the line crosses; if it
- * crosses none, the tile whose centre is closest to the line by angle, within
- * AIM_SLACK degrees. -1 when none: the star will fly past every tile.
+ * Which tile the star lands on, and so the one the aim line lights up.
+ *
+ * Candidates are the tiles the aim line crosses, and those whose centre is
+ * within AIM_SLACK degrees of it. Of those, the star lands on the one nearest
+ * to where it comes down: `range` px from the ship (rangeOf: a harder pull
+ * flies farther). It flies over the nearer tiles on the way (owner
+ * 20/12/2026: a tile in front used to block every tile behind it). A tile the
+ * range ends inside wins outright; otherwise the nearest edge, then the
+ * nearest centre. -1 when there is no candidate: the star flies past.
  */
-export function pickAimed(o: Point, dir: Point, rects: Rect[], slack = AIM_SLACK): number {
-    let best = -1;
-    let bestT = Infinity;
-    rects.forEach((r, i) => {
-        const t = rayHit(o, dir, r);
-        if (t !== null && t < bestT) {
-            bestT = t;
-            best = i;
-        }
-    });
-    if (best >= 0) return best;
+export function pickAimed(o: Point, dir: Point, rects: Rect[], range: number, slack = AIM_SLACK): number {
     const aim = angleTo(o, { x: o.x + dir.x, y: o.y + dir.y });
-    let bestGap = slack;
+    let best = -1;
+    let bestGap = Infinity;
+    let bestTie = Infinity;
     rects.forEach((r, i) => {
-        const gap = angleGap(aim, angleTo(o, centre(r)));
-        if (gap <= bestGap) {
-            bestGap = gap;
+        const c = centre(r);
+        const toCentre = Math.hypot(c.x - o.x, c.y - o.y);
+        let span = raySpan(o, dir, r);
+        if (!span) {
+            if (angleGap(aim, angleTo(o, c)) > slack) return;
+            span = [toCentre, toCentre];
+        }
+        const gap = range < span[0] ? span[0] - range : range > span[1] ? range - span[1] : 0;
+        const tie = Math.abs(toCentre - range);
+        if (gap < bestGap - 1e-6 || (gap <= bestGap + 1e-6 && tie < bestTie)) {
             best = i;
+            bestGap = gap;
+            bestTie = tie;
         }
     });
     return best;
