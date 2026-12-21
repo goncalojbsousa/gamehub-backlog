@@ -46,6 +46,9 @@ declare module "next-auth" {
 const isSteamWebApiKey = (value: string | undefined): value is string =>
     isConfigured(value) && /^[0-9A-Fa-f]{32}$/.test(value.trim())
 
+/** The Steam warning is logged once per server instance, not on every request. */
+let steamWarned = false;
+
 /**
  * Builds the provider list, skipping any provider whose credentials are absent.
  *
@@ -73,7 +76,9 @@ const buildProviders = (req: Request | undefined) => {
                 callbackUrl: `${process.env.NEXTAUTH_URL}/api/auth/oauth-proxy`,
             })
         )
-    } else {
+    } else if (!steamWarned) {
+        // Once per server instance: buildProviders runs on every request.
+        steamWarned = true;
         console.warn(
             '[Auth] Steam sign-in disabled: NEXTAUTH_STEAM_SECRET must be a 32-character Steam Web API key (https://steamcommunity.com/dev/apikey).'
         )
@@ -171,6 +176,7 @@ const buildProviders = (req: Request | undefined) => {
 
     return providers
 }
+
 
 /**
  * NextAuth configuration object
