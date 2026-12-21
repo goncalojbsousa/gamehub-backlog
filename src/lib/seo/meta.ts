@@ -32,7 +32,7 @@ export const metadataFor =
         build(langParam(await params));
 
 /** The share image used when a page has none of its own (1200×630). */
-export const DEFAULT_OG_IMAGE = { url: '/og-default.jpg', width: 1200, height: 630, alt: vi['a11y.ogImage'] };
+export const DEFAULT_OG_IMAGE = { url: '/og-default.jpg?v=20261221', width: 1200, height: 630, alt: vi['a11y.ogImage'] };
 
 /** Search results show about 155 characters; cut at a word and mark the cut. */
 export function clip(text: string, max = 160): string {

@@ -16,6 +16,7 @@ import { seasonImage } from './season-image';
 import { orbitOf } from '@/src/lib/astro/orbit-lab-server';
 import { orbitCopy } from '@/src/lib/astro/orbit-copy';
 import { orbitImage } from './orbit-image';
+import { OgLogo } from '@/src/lib/og/logo';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -54,14 +55,14 @@ export default async function Image({ params }: { params: Promise<{ code: string
 
     return new ImageResponse(
         (
-            <div style={{ width: '100%', height: '100%', display: 'flex', background: 'linear-gradient(135deg, #1e1b4b 0%, #4c1d95 55%, #7c3aed 100%)', color: 'white', fontFamily: font ? 'Vietnam' : 'sans-serif', padding: 56 }}>
+            <div style={{ width: '100%', height: '100%', display: 'flex', background: 'linear-gradient(135deg, #0b1026 0%, #1e1b4b 55%, #1e3a8a 100%)', color: 'white', fontFamily: font ? 'Vietnam' : 'sans-serif', padding: 56 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, paddingRight: 40 }}>
-                    <div style={{ display: 'flex', fontSize: 40, letterSpacing: 2 }}>
-                        GAME<span style={{ color: '#c4b5fd' }}>9K</span>
+                    <div style={{ display: 'flex' }}>
+                        <OgLogo height={56} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         {link?.kind === 'CHALLENGE' ? (
-                            <div style={{ display: 'flex', fontSize: 34, color: '#ddd6fe' }}>{`${link.nickname ?? 'Bạn của bạn'} thách bạn`}</div>
+                            <div style={{ display: 'flex', fontSize: 34, color: '#bfdbfe' }}>{`${link.nickname ?? 'Bạn của bạn'} thách bạn`}</div>
                         ) : null}
                         <div style={{ display: 'flex', fontSize: copy.gameTitle && copy.gameTitle.length > 24 ? 52 : 64, lineHeight: 1.1, marginTop: 8 }}>
                             {copy.gameTitle ?? 'Hơn 400 game chọn lọc'}
@@ -69,7 +70,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
                         {score ? (
                             <div style={{ display: 'flex', alignItems: 'baseline', marginTop: 24 }}>
                                 <span style={{ fontSize: 120, lineHeight: 1 }}>{score}</span>
-                                <span style={{ fontSize: 40, marginLeft: 16, color: '#ddd6fe' }}>điểm</span>
+                                <span style={{ fontSize: 40, marginLeft: 16, color: '#bfdbfe' }}>điểm</span>
                             </div>
                         ) : null}
                         <div style={{ display: 'flex', fontSize: 36, marginTop: 20, color: '#fde68a' }}>{link?.kind === 'CHALLENGE' || !score ? headline : 'Chơi ngay, không cần cài đặt'}</div>

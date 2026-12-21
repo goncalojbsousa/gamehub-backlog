@@ -3,6 +3,7 @@ import { loadFont } from '@/src/lib/og/assets';
 import { JOURNEY_MOTTO, type JourneyCard } from '@/src/lib/share/journey';
 import { STAGES } from '@/src/lib/journey/stages';
 import { STAGE_COLORS } from '@/src/components/journey/hub/model';
+import { OgLogo } from '@/src/lib/og/logo';
 
 /**
  * H1 · J3: the picture of a stage card (1200×630): the planet just collected, who collected it,
@@ -26,8 +27,8 @@ export async function journeyImage(card: JourneyCard, size: { width: number; hei
                 }}
             >
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, paddingRight: 32 }}>
-                    <div style={{ display: 'flex', fontSize: 40, letterSpacing: 2 }}>
-                        GAME<span style={{ color: '#93c5fd' }}>9K</span>
+                    <div style={{ display: 'flex' }}>
+                        <OgLogo height={56} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <div style={{ display: 'flex', fontSize: card.headline.length > 40 ? 50 : 60, lineHeight: 1.12 }}>{card.headline}</div>
