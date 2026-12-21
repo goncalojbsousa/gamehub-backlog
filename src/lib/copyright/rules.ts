@@ -7,6 +7,7 @@
  * Client-safe.
  */
 import { idFromSlug } from '@/src/data/own-games';
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { optionalUrl, paragraph, text } from '@/src/lib/studio/fields';
 import { SIGNER_KINDS } from '@/src/lib/studio/declaration';

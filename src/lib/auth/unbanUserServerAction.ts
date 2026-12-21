@@ -2,6 +2,7 @@
 
 import { auth } from '@/src/lib/auth/authConfig';
 import { prisma } from '@/src/lib/prisma';
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 
 

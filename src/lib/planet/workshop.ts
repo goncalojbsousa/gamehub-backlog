@@ -11,6 +11,7 @@
  * Pure, no three.js, no database.
  */
 
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { TIME_MODES, TOOL_IDS, isUnlocked, type EarthProgress } from './unlocks';
 

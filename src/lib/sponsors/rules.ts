@@ -6,6 +6,7 @@
  * A sponsor only lends its name to an event. No prizes, no fees, no betting; it never gets
  * player data and never changes the rules or the boards.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
 

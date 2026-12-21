@@ -4,6 +4,7 @@
  *
  * Phase 1 takes no money from players. "amountVnd" is an intention only.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { httpsUrl, paragraph, text } from '@/src/lib/studio/fields';
 

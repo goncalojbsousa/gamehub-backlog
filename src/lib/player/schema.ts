@@ -2,6 +2,7 @@
  * Shape validation of what the device sends (zod). The RULES (caps, merges,
  * idempotency) live in SQL: app_private.ingest_events / link_player.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { DEVICE_SECRET_RE, SHARE_CODE_RE } from './ids';
 import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
