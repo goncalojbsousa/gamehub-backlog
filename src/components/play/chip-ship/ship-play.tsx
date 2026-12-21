@@ -518,7 +518,10 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             Object.assign(s, { dash: true, hit: tile, tiles: [tile], aimed: 0, dir: null, finger: null, trail: [] });
             setSaid(t('chipShip.game.dash', { title: tile.title }));
             const go = () => {
-                if (s.dash && s.hit === tile) router.push(tile.href);
+                if (!s.dash || s.hit !== tile) return;
+                // Once: a second push to the same game would start a navigation over the first.
+                s.dash = false;
+                router.push(tile.href);
             };
             if (reduced) {
                 s.mode = 'idle';

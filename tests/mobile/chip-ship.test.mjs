@@ -249,6 +249,8 @@ for (const engine of ENGINES) {
                     assert.ok(await noSideways(page), 'no sideways scroll after the flight');
                     await go.click();
                     await page.waitForURL((u) => u.pathname === href, { timeout: 30_000 });
+                    // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                    await page.waitForLoadState('networkidle');
                     assert.deepEqual(errors, []);
                 } catch (e) {
                     await shotOnFailure(page, `chip-ship-${route}-${engine}`);
@@ -297,6 +299,8 @@ for (const engine of ENGINES) {
                     assert.match((await page.locator('.chip-ship-dock p[role=status]').textContent()) ?? '', /^Chip phóng sao tới .+/);
                     assert.ok(await nothingLaunched(page), 'no result card: it goes straight in');
                     await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                    // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                    await page.waitForLoadState('networkidle');
                     const path = new URL(page.url()).pathname;
                     assert.ok(seen.includes(path), `${path} was on the screen (${seen.join(', ')})`);
                     assert.deepEqual(errors, []);
@@ -489,6 +493,8 @@ for (const engine of ENGINES) {
                 const box = await ship.boundingBox();
                 await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
                 await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
                 const path = new URL(page.url()).pathname;
                 assert.ok(seen.includes(path), `${path} was on the screen`);
                 assert.deepEqual(errors, []);
@@ -509,6 +515,8 @@ for (const engine of ENGINES) {
                 assert.equal(await page.locator('canvas[data-testid=chip-ship-sky]').count(), 0);
                 await page.keyboard.press('Enter');
                 await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
                 assert.ok(seen.includes(new URL(page.url()).pathname));
                 assert.deepEqual(errors, []);
             } catch (e) {
@@ -533,6 +541,8 @@ for (const engine of ENGINES) {
                     const box = await ship.boundingBox();
                     await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
                     await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                    // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                    await page.waitForLoadState('networkidle');
                     picked.push(new URL(page.url()).pathname);
                     assert.ok(!blocked.includes(picked.at(-1)), `${picked.at(-1)} is blocked for under 18`);
                 }
@@ -597,6 +607,8 @@ for (const engine of ENGINES) {
                 const box = await ship.boundingBox();
                 await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
                 await page.waitForURL((u) => /^\/en\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
                 const path = new URL(page.url()).pathname;
                 assert.ok(seen.includes(path) || seen.includes(path.replace(/^\/en/, '')), `${path} was on the screen`);
                 assert.deepEqual(errors, []);

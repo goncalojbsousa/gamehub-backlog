@@ -162,6 +162,8 @@ for (const engine of ENGINES) {
                 await page.waitForTimeout(300);
                 await page.getByTestId('chip-ship').click();
                 await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
 
                 await go(page, '/chip');
                 await page.getByTestId('nav-chip').click();
