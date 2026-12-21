@@ -528,32 +528,33 @@ for (const engine of ENGINES) {
         });
 
         test('under 18 on this device: a tap never picks a GamePix tile (EMB-1)', async () => {
-            const { context, page, errors } = await newPage(browser, { reducedMotion: 'reduce', kid: true });
-            try {
-                const picked = [];
-                let blocked = [];
-                for (let i = 0; i < 6; i += 1) {
+            const picked = [];
+            const errors = [];
+            // A fresh page each round (the age is set again by its init script): on WebKit the game
+            // page of the round before could still navigate while the next round opened '/'.
+            for (let i = 0; i < 6; i += 1) {
+                const { context, page, errors: seen } = await newPage(browser, { reducedMotion: 'reduce', kid: true });
+                try {
                     const ship = await open(page, '/');
                     await page.waitForFunction(() => document.documentElement.hasAttribute('data-kid'), null, { timeout: 20_000 });
-                    blocked = await page.evaluate(() =>
+                    const blocked = await page.evaluate(() =>
                         [...document.querySelectorAll('[data-tp]')].flatMap((e) => [...(e.matches('a') ? [e] : []), ...e.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))),
                     );
                     const box = await ship.boundingBox();
                     await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
                     await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
-                    // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
-                    await page.waitForLoadState('networkidle');
                     picked.push(new URL(page.url()).pathname);
                     assert.ok(!blocked.includes(picked.at(-1)), `${picked.at(-1)} is blocked for under 18`);
+                    errors.push(...seen);
+                } catch (e) {
+                    await shotOnFailure(page, `chip-ship-kid-${engine}`);
+                    throw e;
+                } finally {
+                    await context.close();
                 }
-                assert.deepEqual(picked.filter((h) => blocked.includes(h)), []);
-                assert.deepEqual(errors, []);
-            } catch (e) {
-                await shotOnFailure(page, `chip-ship-kid-${engine}`);
-                throw e;
-            } finally {
-                await context.close();
             }
+            assert.equal(picked.length, 6);
+            assert.deepEqual(errors, []);
         });
 
         test('never with the snow plow: touching the ship ends its round', async () => {
