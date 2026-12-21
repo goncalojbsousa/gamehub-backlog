@@ -3,6 +3,7 @@ import { Footer } from '@/src/components/footer';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { overviewToday, scoreGames } from '@/src/lib/leaderboard/server';
+import { demoTops, lbDemoOn } from '@/src/lib/leaderboard/demo';
 import { playHref } from '@/src/components/play/play-extras';
 import { isOwnGame } from '@/src/data/own-games';
 import type { OverviewGame } from '@/src/lib/leaderboard/rules';
@@ -20,10 +21,12 @@ async function load(): Promise<OverviewGame[]> {
         .filter(([slug]) => !hidden.includes(slug))
         .map(([slug, order]) => ({ game: games.get(slug), order }))
         .filter((x): x is { game: NonNullable<typeof x.game>; order: typeof x.order } => Boolean(x.game));
-    const tops = await overviewToday(list.map((x) => x.game.id), 3).catch((error) => {
+    const real = await overviewToday(list.map((x) => x.game.id), 3).catch((error) => {
         console.error('leaderboard overview failed', error);
         return new Map<string, { total: number; top: OverviewGame['top'] }>();
     });
+    // Screenshots and phone tests without a database only (G9K_LB_DEMO=1, never on Vercel).
+    const tops = real.size === 0 && lbDemoOn() ? demoTops(list.map((x) => x.game.id)) : real;
     return list
         .map(({ game, order }) => ({
             id: game.id,

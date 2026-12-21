@@ -5653,7 +5653,7 @@ const ko: Catalogue = {
     "lb.page.leader":
         "선두",
     "lb.page.legend":
-        "🥇🥈🥉는 오늘의 순위, 숫자는 그 게임의 최고 점수예요. “우주비행사 #…”는 아직 이름을 정하지 않은 플레이어예요.",
+        "칸 안의 숫자는 오늘 순위, 노란 태그는 그 게임의 최고 점수예요. “우주비행사 #…”는 아직 이름을 정하지 않은 플레이어예요.",
     "lb.page.points":
         "{n}점",
     "lb.page.row":
@@ -6324,6 +6324,18 @@ const ko: Catalogue = {
         "별 날리기",
     "chipShip.game.dash":
         "Chip이 {title}(으)로 별을 보내요",
+    "lb.page.today":
+        "오늘",
+    "lb.page.racing":
+        "{n}개 게임에서 경쟁 중",
+    "lb.page.stage":
+        "오늘 가장 뜨거운 순위표",
+    "lb.page.slot":
+        "빈자리",
+    "lb.page.rulesTitle":
+        "순위 정하는 법",
+    "lb.page.podium":
+        "{game} 오늘의 톱 3",
 };
 
 export default ko;

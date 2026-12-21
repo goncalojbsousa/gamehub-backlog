@@ -5653,7 +5653,7 @@ const zh: Catalogue = {
     "lb.page.leader":
         "领先",
     "lb.page.legend":
-        "🥇🥈🥉 是今日名次，数字是该游戏的最高分。“宇航员 #…” 是还没取名的玩家。",
+        "方框里的数字是今日名次，黄色标签是该游戏的最高分。“宇航员 #…”是还没起名的玩家。",
     "lb.page.points":
         "{n} 分",
     "lb.page.row":
@@ -6324,6 +6324,18 @@ const zh: Catalogue = {
         "放飞星星",
     "chipShip.game.dash":
         "Chip 把星星送往 {title}",
+    "lb.page.today":
+        "今日",
+    "lb.page.racing":
+        "{n} 款游戏正在比拼",
+    "lb.page.stage":
+        "今日最热闹的榜单",
+    "lb.page.slot":
+        "虚位以待",
+    "lb.page.rulesTitle":
+        "排名方式",
+    "lb.page.podium":
+        "{game} 今日前三名",
 };
 
 export default zh;

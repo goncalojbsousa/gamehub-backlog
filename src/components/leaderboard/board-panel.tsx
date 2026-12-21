@@ -34,6 +34,7 @@ import {
     type ScoreOrder,
 } from '@/src/lib/leaderboard/rules';
 import { ZONE_EMOJI } from './zone-emoji';
+import { RankBox, ScoreTag, barClass } from './rank-bits';
 
 const PERIOD_KEY: Record<Period, TranslationKey> = { day: 'lb.period.day', week: 'lb.period.week', all: 'lb.period.all' };
 const NAME_KEY: Record<Exclude<NameStatus, 'shown' | 'off'>, TranslationKey> = {
@@ -44,7 +45,6 @@ const NAME_KEY: Record<Exclude<NameStatus, 'shown' | 'off'>, TranslationKey> = {
     noUsername: 'lb.name.noUsername',
     noAge: 'lb.name.noAge',
 };
-const MEDAL = ['🥇', '🥈', '🥉'];
 
 const tab = (on: boolean) =>
     `inline-flex min-h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-lg px-1.5 text-sm font-semibold lg:text-xs 2xl:text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_text ${
@@ -160,10 +160,11 @@ export function BoardPanel({ game, order, refreshKey, openSignal, onChallenge, s
         <li
             key={`${r.pos}-${r.me ? 'me' : ''}`}
             data-testid={r.me ? 'lb-me' : 'lb-row'}
-            className={`flex min-h-10 items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${r.me ? 'bg-color_accent/15 font-semibold ring-1 ring-color_accent' : ''}`}
+            className={`${barClass(r.rank, r.me)} text-sm ${r.me ? 'font-semibold' : ''}`}
         >
-            <span className="w-8 shrink-0 text-center tabular-nums text-color_text_sec">{r.rank <= 3 ? <span aria-label={`#${r.rank}`}>{MEDAL[r.rank - 1]}</span> : r.rank}</span>
-            <span className="min-w-0 flex-1 truncate text-color_text">
+            <span className="sr-only">#{r.rank}</span>
+            <RankBox rank={r.rank} me={r.me} />
+            <span className="min-w-0 flex-1 truncate font-semibold">
                 {r.href && !r.me ? (
                     <Link href={r.href} className="hover:underline">
                         {nameOf(r)}
@@ -172,7 +173,7 @@ export function BoardPanel({ game, order, refreshKey, openSignal, onChallenge, s
                     nameOf(r)
                 )}
             </span>
-            <span className="shrink-0 tabular-nums font-semibold text-color_text">{order === 'ASC' ? fmt(r.score) : t('lb.page.points', { n: fmt(r.score) })}</span>
+            <ScoreTag>{order === 'ASC' ? fmt(r.score) : t('lb.page.points', { n: fmt(r.score) })}</ScoreTag>
         </li>
     );
 
@@ -255,16 +256,16 @@ export function BoardPanel({ game, order, refreshKey, openSignal, onChallenge, s
                     {shown.rows.length === 0 ? (
                         <p className="mt-3 text-sm text-color_text_sec">{t(period === 'day' ? 'lb.empty.day' : 'lb.empty')}</p>
                     ) : (
-                        <ol className="mt-2 space-y-0.5">
+                        <ol className="mt-2 space-y-1">
                             {shown.rows.map(row)}
                             {shown.me && !meInPage ? (
                                 <>
                                     <li aria-hidden className="px-2 text-center text-xs text-color_text_sec">⋯</li>
                                     {shown.above && !shown.rows.some((r) => r.pos === shown.above!.pos) ? (
-                                        <li className="flex min-h-10 items-center gap-2 px-2 py-1.5 text-sm text-color_text_sec">
-                                            <span className="w-8 shrink-0 text-center tabular-nums">{shown.above.rank}</span>
+                                        <li className={`${barClass(shown.above.rank)} text-sm opacity-80`}>
+                                            <RankBox rank={shown.above.rank} />
                                             <span className="min-w-0 flex-1 truncate">{t('lb.rank', { rank: fmt(shown.above.rank) })}</span>
-                                            <span className="shrink-0 tabular-nums">{fmt(shown.above.score)}</span>
+                                            <span className="shrink-0 pr-2 font-semibold tabular-nums">{fmt(shown.above.score)}</span>
                                         </li>
                                     ) : null}
                                     {row(shown.me)}

@@ -5653,7 +5653,7 @@ const pt: Catalogue = {
     "lb.page.leader":
         "Na frente",
     "lb.page.legend":
-        "🥇🥈🥉 são as posições de hoje e o número é a melhor pontuação no jogo. “Astronauta #…” é quem ainda não escolheu um nome.",
+        "O número no quadro é a posição de hoje; a etiqueta amarela, a melhor pontuação nesse jogo. “Astronauta #…” é quem ainda não escolheu um nome.",
     "lb.page.points":
         "{n} pts",
     "lb.page.row":
@@ -6324,6 +6324,18 @@ const pt: Catalogue = {
         "Lançar uma estrela",
     "chipShip.game.dash":
         "Chip lança uma estrela até {title}",
+    "lb.page.today":
+        "Hoje",
+    "lb.page.racing":
+        "{n} jogos na disputa",
+    "lb.page.stage":
+        "O placar mais animado de hoje",
+    "lb.page.slot":
+        "Vaga aberta",
+    "lb.page.rulesTitle":
+        "Como funciona a classificação",
+    "lb.page.podium":
+        "Top 3 de hoje em {game}",
 };
 
 export default pt;
