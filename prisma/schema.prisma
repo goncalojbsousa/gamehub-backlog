@@ -84,6 +84,7 @@ model User {
   reviewedRounds          VersionRound[]          @relation("VersionRoundReviewer")
   roundSupports           RoundSupport[]
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
+  siteUpdates             SiteUpdate[]            @relation("SiteUpdate_author")
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
 
@@ -873,14 +874,14 @@ model FriendGroupInvite {
 // ─── Phase 2 · E1 studio portal (spec 04) ────────────────────────────────────
 
 model Studio {
-  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name         String   @db.VarChar(60)
-  contactEmail String   @db.VarChar(255)
-  status       String   @default("ACTIVE") @db.VarChar(10) // ACTIVE | SUSPENDED
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name            String    @db.VarChar(60)
+  contactEmail    String    @db.VarChar(255)
+  status          String    @default("ACTIVE") @db.VarChar(10) // ACTIVE | SUSPENDED
   // G6: NO_OWNER (set by the database when the last owner is gone) | ADMIN; null while ACTIVE.
   suspendedReason String?   @db.VarChar(10)
   suspendedAt     DateTime? @db.Timestamptz
-  createdAt    DateTime @default(now()) @db.Timestamptz
+  createdAt       DateTime  @default(now()) @db.Timestamptz
 
   members       StudioMember[]
   notifySetting StudioNotifySetting?
@@ -1959,23 +1960,47 @@ model OrbitLabStep {
 /// Góp ý: one-way feedback to the Game9K team from /feedback (migration 20270110090000_feedback).
 /// Created by the server only; the trigger sets createdAt and status and caps 5 per hour per senderKey.
 model Feedback {
-  id        BigInt   @id @default(autoincrement())
-  kind      String   @db.VarChar(16) // LIKE | PROBLEM | IDEA
+  id        BigInt    @id @default(autoincrement())
+  kind      String    @db.VarChar(16) // LIKE | PROBLEM | IDEA
   message   String
-  page      String?  @db.VarChar(200)
-  lang      String?  @db.VarChar(5)
-  device    String?  @db.VarChar(8) // phone | tablet | desktop
-  userId    String?  @db.Uuid
-  senderKey String   @db.Char(64) // daily SHA-256 of IP + secret, never the IP
-  status    String   @default("NEW") @db.VarChar(8) // NEW | READ | DONE
-  createdAt DateTime @default(now()) @db.Timestamptz
+  page      String?   @db.VarChar(200)
+  lang      String?   @db.VarChar(5)
+  device    String?   @db.VarChar(8) // phone | tablet | desktop
+  userId    String?   @db.Uuid
+  senderKey String    @db.Char(64) // daily SHA-256 of IP + secret, never the IP
+  status    String    @default("NEW") @db.VarChar(8) // NEW | READ | PLANNED | DONE
+  createdAt DateTime  @default(now()) @db.Timestamptz
+  // 20270121130000_feedback_replies: one reply from the Game9K team, stamped by the database.
+  reply     String?
+  repliedAt DateTime? @db.Timestamptz
+  updateId  BigInt?
+  changedAt DateTime? @db.Timestamptz // last thing the sender should hear about
+  seenAt    DateTime? @db.Timestamptz // last time the sender opened "Góp ý của tôi"
 
-  user User? @relation(fields: [userId], references: [id], onDelete: SetNull, map: "Feedback_user_fkey")
+  user   User?       @relation(fields: [userId], references: [id], onDelete: SetNull, map: "Feedback_user_fkey")
+  update SiteUpdate? @relation(fields: [updateId], references: [id], onDelete: SetNull, map: "Feedback_update_fkey")
   // Chỉ mục một phần "idx_feedback_user" (userId) WHERE userId IS NOT NULL: Prisma 6 không biểu diễn được,
-  // chỉ có trong migration 20270119090000_db_hardening.
+  // chỉ có trong migration 20270119090000_db_hardening. Tương tự "idx_feedback_update" (updateId)
+  // WHERE updateId IS NOT NULL, migration 20270121130000_feedback_replies.
 
   @@index([createdAt(sort: Desc)], name: "idx_feedback_created")
   @@index([senderKey, createdAt], name: "idx_feedback_sender")
+}
+
+/// Bảng tin thay đổi (/feedback/updates): what Game9K fixed or improved (migration 20270121130000_feedback_replies).
+model SiteUpdate {
+  id        BigInt   @id @default(autoincrement())
+  kind      String   @db.VarChar(8) // FIX | NEW | BETTER
+  title     String   @db.VarChar(120)
+  body      String
+  authorId  String?  @db.Uuid // never shown on the page
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  author    User?      @relation("SiteUpdate_author", fields: [authorId], references: [id], onDelete: SetNull, map: "SiteUpdate_author_fkey")
+  feedbacks Feedback[]
+  // Chỉ mục một phần "idx_site_update_author" (authorId) WHERE authorId IS NOT NULL: chỉ có trong migration.
+
+  @@index([createdAt(sort: Desc)], name: "idx_site_update_created")
 }
 
 /// Điện thoại của Chip: one answer per player per day (a or b), final. Only for "x% chose like you".

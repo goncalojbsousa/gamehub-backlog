@@ -26,6 +26,16 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
     const profilePicRef = useRef<HTMLImageElement>(null);
     const { isAuthenticated } = useUser();
     const { t } = useLanguage();
+    // "Góp ý của tôi": the Game9K team replied or acted on one of this player's Góp ý.
+    const [feedbackNews, setFeedbackNews] = useState(0);
+
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        // Loaded after the page: costs the bar nothing until a signed-in player is here.
+        let stop: (() => void) | undefined;
+        import("@/src/lib/feedback/unread-signal").then((m) => (stop = m.watchUnread(setFeedbackNews)), () => undefined);
+        return () => stop?.();
+    }, [isAuthenticated]);
 
     const validUserImage = userImage || "/placeholder-user.webp";
 
@@ -104,7 +114,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                     aria-haspopup="menu"
                     aria-expanded={menuOpen}
                     aria-label={t('a11y.profileMenu')}
-                    className="flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent focus-visible:ring-offset-2 focus-visible:ring-offset-color_sec"
+                    className="relative flex h-11 w-11 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-color_accent focus-visible:ring-offset-2 focus-visible:ring-offset-color_sec"
                 >
                     <Image
                         width={200}
@@ -119,6 +129,7 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                         unoptimized={isGoogleImage(userImage)}
                         priority={true}
                     />
+                    {feedbackNews ? <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3 w-3 rounded-full border-2 border-color_sec bg-color_accent" /> : null}
                 </button>
                 {menuOpen && (
                     <div 
@@ -147,6 +158,17 @@ export const NavbarUser: React.FC<UserProps> = ({ usernameSlug, userImage, userR
                                 {t('nav.settings')}
                             </Link>
                             
+                            <Link
+                                href="/feedback#mine"
+                                onClick={closeMenu}
+                                role="menuitem"
+                                className="flex min-h-11 items-center px-4 py-3 text-color_text hover:bg-color_hover rounded-lg transition duration-200 active:bg-color_click select-none font-medium"
+                            >
+                                <span aria-hidden="true" className="mr-3 inline-flex w-5 justify-center">💬</span>
+                                <span className="flex-1">{t('nav.myFeedback')}</span>
+                                {feedbackNews ? <span className="ml-2 rounded-full bg-color_accent px-2 text-xs font-semibold leading-5 text-white dark:text-background">{feedbackNews}</span> : null}
+                            </Link>
+
                             {userRole === 'ADMIN' && (
                                 <Link 
                                     href="/admin" 

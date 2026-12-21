@@ -477,6 +477,8 @@ const hi: Catalogue = {
         "प्रोफ़ाइल",
     "nav.settings":
         "सेटिंग्स",
+    "nav.myFeedback":
+        "मेरे सुझाव",
     "nav.adminPanel":
         "एडमिन पैनल",
     "nav.logout":

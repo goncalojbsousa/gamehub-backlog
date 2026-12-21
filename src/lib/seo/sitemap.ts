@@ -27,6 +27,7 @@ export const SITEMAP_PAGES = [
     '/about',
     '/parents',
     '/roadmap',
+    '/feedback/updates',
     '/studio',
     '/studio/rules',
     '/studio/submit',

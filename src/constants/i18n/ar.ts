@@ -477,6 +477,8 @@ const ar: Catalogue = {
         "الملف الشخصي",
     "nav.settings":
         "الإعدادات",
+    "nav.myFeedback":
+        "ملاحظاتي",
     "nav.adminPanel":
         "لوحة الإدارة",
     "nav.logout":

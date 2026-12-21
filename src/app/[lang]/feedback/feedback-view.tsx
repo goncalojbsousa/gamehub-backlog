@@ -2,8 +2,10 @@
 
 /**
  * `/feedback`: a player tells the Game9K team what they like, what is wrong or
- * what they would add. No account (P3), no email or phone asked, no reply
- * thread: one way to the team, so it is not a chat (see /parents).
+ * what they would add. No account (P3), no email or phone asked. Signed-in
+ * players follow their own Góp ý and read the team's one-way reply beside the
+ * form ("Góp ý của tôi"); they cannot write back in it, so it is not a chat
+ * (see /parents). What changed because of it: /feedback/updates.
  * `?from=/path` (set by the footer link) names the page the player came from;
  * they can untick it. Ends on a thank-you with a way back, never a dead end (P6).
  */
@@ -14,6 +16,8 @@ import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { useLanguage } from '@/src/context/languageContext';
 import { useFeedbackCopy } from './copy';
+import { MyFeedback } from './my-feedback';
+import { useUser } from '@/src/context/userContext';
 import { cleanPage, deviceOf, FEEDBACK_KINDS, MESSAGE_MAX, MESSAGE_MIN, type FeedbackKind } from '@/src/lib/feedback/rules';
 
 type State = 'idle' | 'sending' | 'sent';
@@ -28,6 +32,8 @@ export function FeedbackView() {
     const [attach, setAttach] = useState(true);
     const [state, setState] = useState<State>('idle');
     const [error, setError] = useState<string | null>(null);
+    const [refresh, setRefresh] = useState(0);
+    const { isAuthenticated } = useUser();
 
     useEffect(() => {
         setFrom(cleanPage(new URLSearchParams(window.location.search).get('from')));
@@ -59,6 +65,7 @@ export function FeedbackView() {
             if (res.ok) {
                 setState('sent');
                 setMessage('');
+                setRefresh((n) => n + 1);
                 return;
             }
             setError(res.status === 429 ? c.rate : res.status === 400 ? c.tooShort : t('err.generic'));
@@ -75,11 +82,11 @@ export function FeedbackView() {
                 <h1 className="text-2xl font-bold text-color_text sm:text-4xl">{c.title}</h1>
                 <p className="mt-3 max-w-2xl text-lg text-color_text_sec">{c.lead}</p>
 
-                <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
+                <div className="mt-8 grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
                     {state === 'sent' ? (
                         <section aria-live="polite" className="rounded-lg border border-border_detail bg-color_sec p-6">
                             <h2 className="text-xl font-semibold text-color_text">{c.thanksTitle}</h2>
-                            <p className="mt-2 text-color_text_sec">{c.thanksText}</p>
+                            <p className="mt-2 text-color_text_sec">{c.thanksText}{isAuthenticated ? ` ${c.thanksTrack}` : ''}</p>
                             <div className="mt-5 flex flex-wrap gap-3">
                                 <Link href={from ?? '/'} className="inline-flex min-h-11 items-center rounded-lg bg-color_reverse px-5 font-semibold text-color_main hover:opacity-90">
                                     {from ? c.back : c.play}
@@ -146,13 +153,16 @@ export function FeedbackView() {
                         </form>
                     )}
 
-                    <aside className="space-y-2 text-color_text_sec">
-                        <Link href="/parents" className="flex min-h-11 items-center hover:text-color_text">{t('footer.forParents')}</Link>
-                        <Link href="/roadmap" className="flex min-h-11 items-center hover:text-color_text">{t('footer.roadmap')}</Link>
-                        <Link href="/about" className="flex min-h-11 items-center hover:text-color_text">{t('footer.aboutGame9K')}</Link>
-                        <Link href="/studio" className="flex min-h-11 items-center hover:text-color_text">{t('footer.forStudios')}</Link>
-                    </aside>
+                    <MyFeedback c={c} refresh={refresh} />
                 </div>
+
+                <nav aria-label={c.title} className="mt-8 flex flex-wrap gap-x-6 gap-y-1 text-color_text_sec">
+                    <Link href="/feedback/updates" className="flex min-h-11 items-center font-semibold text-color_accent hover:underline">{c.updatesLink} →</Link>
+                    <Link href="/parents" className="flex min-h-11 items-center hover:text-color_text">{t('footer.forParents')}</Link>
+                    <Link href="/roadmap" className="flex min-h-11 items-center hover:text-color_text">{t('footer.roadmap')}</Link>
+                    <Link href="/about" className="flex min-h-11 items-center hover:text-color_text">{t('footer.aboutGame9K')}</Link>
+                    <Link href="/studio" className="flex min-h-11 items-center hover:text-color_text">{t('footer.forStudios')}</Link>
+                </nav>
             </div>
             <div className="mt-16">
                 <Footer />
