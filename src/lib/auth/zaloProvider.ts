@@ -23,7 +23,29 @@ import type { OAuthConfig } from 'next-auth/providers';
 
 export const ZALO_AUTHORIZE_URL = 'https://oauth.zaloapp.com/v4/permission';
 export const ZALO_TOKEN_URL = 'https://oauth.zaloapp.com/v4/access_token';
+export const ZALO_GRAPH = 'https://graph.zalo.me/';
 export const ZALO_PROFILE_URL = 'https://graph.zalo.me/v2.0/me?fields=id,name,picture';
+export const ZALO_ID_URL = 'https://graph.zalo.me/v2.0/me?fields=id';
+/** Zalo's answer when the caller's IP is outside Vietnam ("Personal information is limited..."). */
+export const ZALO_OUTSIDE_VIETNAM = -501;
+
+/**
+ * Send a Graph call through a relay in Vietnam when ZALO_GRAPH_RELAY names one
+ * (an https base such as https://zalo-relay.example.vn/ that forwards to
+ * https://graph.zalo.me/ unchanged). The relay sees the player's token, so it
+ * must be a server the owner runs, over https.
+ */
+export function viaRelay(url: string, relay?: string): string {
+    if (!relay || !url.startsWith(ZALO_GRAPH)) return url;
+    let base: URL;
+    try {
+        base = new URL(relay);
+    } catch {
+        return url;
+    }
+    if (base.protocol !== 'https:') return url;
+    return new URL(url.slice(ZALO_GRAPH.length), base.href.endsWith('/') ? base.href : `${base.href}/`).href;
+}
 
 export interface ZaloProfile {
     id: string;
@@ -37,7 +59,7 @@ const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 /** Rewrite one request to Zalo's dialect; anything else passes through unchanged. */
-export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fetch = fetch) {
+export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fetch = fetch, relay: string | undefined = process.env.ZALO_GRAPH_RELAY) {
     return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
         const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 
@@ -66,17 +88,27 @@ export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fe
             });
         }
 
-        if (url.startsWith('https://graph.zalo.me/')) {
+        if (url.startsWith(ZALO_GRAPH)) {
             const headers = new Headers(init?.headers);
             const token = headers.get('authorization')?.replace(/^bearer\s+/i, '') ?? '';
             // appsecret_proof = HMAC-SHA256(access_token, app secret): Zalo asks for it on Graph
             // calls when the app requires it, and ignores it otherwise.
             const proof = createHmac('sha256', appSecret).update(token).digest('hex');
-            const res = await fetchImpl(url, { method: 'GET', headers: { access_token: token, appsecret_proof: proof } });
-            const data = (await res.json().catch(() => ({}))) as ZaloProfile;
+            const ask = async (target: string) => {
+                const res = await fetchImpl(viaRelay(target, relay), { method: 'GET', headers: { access_token: token, appsecret_proof: proof } });
+                return { res, data: (await res.json().catch(() => ({}))) as ZaloProfile };
+            };
+            let { res, data } = await ask(url);
+            // -501: Zalo gives name and picture only to callers with a Vietnamese IP, and
+            // Vercel has no region in Vietnam. Ask once more for the id alone, which is all
+            // sign-in needs; the player can set a name on Game9K afterwards.
+            if (data.error === ZALO_OUTSIDE_VIETNAM) {
+                console.warn('[auth][zalo] profile withheld outside Vietnam, asking for the id only');
+                ({ res, data } = await ask(ZALO_ID_URL));
+            }
             if (!res.ok || (typeof data.error === 'number' && data.error !== 0) || !data.id) {
                 // Zalo's own code and message only (never the token), so the cause shows in the server log.
-                console.error('[auth][zalo] profile request failed', { status: res.status, error: data.error ?? null, message: data.message ?? null, hasId: Boolean(data.id) });
+                console.error('[auth][zalo] profile request failed', { status: res.status, error: data.error ?? null, message: data.message ?? null, hasId: Boolean(data.id), relay: Boolean(relay) });
                 return json({ error: 'invalid_token', error_description: data.message ?? 'Zalo profile request failed' }, 401);
             }
             return json(data);
