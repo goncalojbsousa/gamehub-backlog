@@ -10,6 +10,8 @@
  *     --workers    4               số trang trình duyệt chạy song song
  *     --crf        26              chất lượng H.264 (cao hơn = nhẹ hơn)
  *     --no-audio                   bỏ tiếng
+ *     --voice                      thêm giọng đọc AI tạo trên máy (voice.py, voices.json) theo --lang;
+ *                                  có sẵn mp4 thì chỉ thay tiếng, giữ nguyên hình (không mã hoá lại video)
  *     --only       c03             chỉ dựng lại một cảnh (kèm 0,4 s chuyển sang cảnh sau) và ghép vào
  *                                  file mp4 đang có; tiếng và .srt làm lại cả phim (nhanh)
  *   Ra: docs/video/chip-phim-intro/<phim>-<khung>-<lang>.mp4, phu-de/<phim>.vi.srt, .en.srt
@@ -53,11 +55,17 @@ async function renderFrames(browser, film, aspect, lang, dir, workers, range) {
     return total;
 }
 
-function audio(film, name) {
+function audio(film, name, voiceLang) {
     const cueFile = path.join(CACHE, `${name}.cues.json`);
-    const wav = path.join(CACHE, `${name}.wav`);
+    const wav = path.join(CACHE, `${name}${voiceLang ? '-giong-' + voiceLang : ''}.wav`);
     fs.writeFileSync(cueFile, JSON.stringify(core.cues(film), null, 1));
-    execFileSync('python3', [path.join(__dirname, 'audio.py'), cueFile, wav], { stdio: 'inherit' });
+    const extra = [];
+    if (voiceLang) {
+        const vo = path.join(CACHE, `${name}-voice-${voiceLang}.wav`);
+        execFileSync(process.env.VOICE_PY || 'python3', [path.join(__dirname, 'voice.py'), cueFile, voiceLang, vo], { stdio: 'inherit', env: { ...process.env } });
+        extra.push('mix', vo);
+    }
+    execFileSync('python3', [path.join(__dirname, 'audio.py'), cueFile, wav, ...extra], { stdio: 'inherit' });
     return wav;
 }
 
@@ -88,7 +96,20 @@ function audio(film, name) {
     }
     for (const lang of ['vi', 'en']) fs.writeFileSync(path.join(OUT, 'phu-de', `${id}.${lang}.srt`), core.srt(film, lang));
     const lang = opt('lang', 'vi');
-    const wav = flag('no-audio') ? null : audio(film, id);
+    const voiceLang = flag('voice') ? (lang === 'en' ? 'en' : 'vi') : null;
+    const wav = flag('no-audio') ? null : audio(film, id, voiceLang);
+    const outName = (aspect) => path.join(OUT, `chip-${id}-${{ '169': '16x9', '916': '9x16', '11': '1x1' }[aspect]}${lang === 'vi' ? '' : lang === 'none' ? '-sach' : '-' + lang}.mp4`);
+    if (voiceLang && !opt('only') && opt('aspect', '169,916').split(',').every((a) => fs.existsSync(outName(a)))) {
+        // Hình đã có: chỉ thay tiếng, sao chép nguyên luồng video.
+        for (const aspect of opt('aspect', '169,916').split(',')) {
+            const out = outName(aspect), tmp = out.replace(/\.mp4$/, '.tmp.mp4');
+            execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', out, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', tmp]);
+            fs.renameSync(tmp, out);
+            console.log(`  → ${path.relative(ROOT, out)} (thay tiếng, giọng ${voiceLang}) ${(fs.statSync(out).size / 1e6).toFixed(2)} MB`);
+        }
+        await browser.close();
+        return;
+    }
     const only = opt('only');
     if (only) {
         const sc = core.timeline(film).find((s) => s.id === only);

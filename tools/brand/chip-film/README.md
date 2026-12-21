@@ -29,6 +29,7 @@ Khung ảnh tạm nằm ở `.cache/` (không commit). Một phút phim 16:9 m�
 | `film-intro.cjs`, `film-30s.cjs`, `film-90s.cjs` | ba phim, mỗi cảnh một hàm `draw(t, ctx)` cho 16:9, 9:16, 1:1 |
 | `film-config.cjs` | con số dễ đổi (số game ở cảnh 3); đổi xong dựng lại riêng cảnh đó bằng `render.cjs <phim> --only c03` |
 | `film-cuts.cjs` | bản rút: intro 3 giây (`intro3s`), phim 60 giây (`60s`) |
+| `voice.py`, `voices.json` | giọng đọc AI tạo trên máy bằng Piper (MIT): tiếng Việt vais1000 (CC BY 4.0, ghi nguồn), tiếng Anh ljspeech (phạm vi công cộng); bảng cách đọc; mô hình tải vào `.cache/voices/` |
 | `voice-script.cjs`, `listen.cjs` | kịch bản lồng tiếng có mốc thời gian (`long-tieng.md`); âm thanh để nghe duyệt (`nghe-duyet/`, bản hoàn chỉnh và bản chỉ nhạc nền) |
 | `fake-date.mjs` | dời đồng hồ Node sang ngày quay, để dữ liệu nhóm giả không mang đồ trang trí mùa |
 | `capture.cjs` | quay màn hình thật của bản build trên máy (cổng 3095) cho cảnh 3, 4, 5, 7, 8 phim 90s: kệ game, 2048, mã QR nhóm và Trái Đất 3D (nhóm giả), Đấu pháo tuyết; đồng hồ trình duyệt ngày 16/3/2027 để không có đồ trang trí mùa; không có khung quay thì phim dùng màn minh hoạ |

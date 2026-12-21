@@ -2,7 +2,8 @@
 # iPhones and an Android phone, in Chromium and in WebKit (the engine of every
 # browser on iPhone). Catches pages wider than the screen, fields that make
 # iPhone zoom in, buttons too small for a thumb, fullscreen that does nothing
-# on iPhone, and the chat sliding away under the keyboard.
+# on iPhone, and the chat sliding away under the keyboard. The same build also
+# runs the first-load JS budget (npm run perf:budget), so a heavier page fails here.
 # No database or secret: the catalogue is built in, and the values below are
 # placeholders that only let the build start.
 name: Mobile
@@ -49,6 +50,11 @@ jobs:
         run: npx prisma generate
       - name: Build
         run: npx next build
+      # First-load JS per page (tools/perf/budget.mjs): reads the build above, about a second.
+      # Once is enough: both engines build the same pages.
+      - name: JS budget
+        if: matrix.engine == 'chromium'
+        run: npm run perf:budget
       - name: Serve
         run: |
           npx next start -p 3005 > serve.log 2>&1 &

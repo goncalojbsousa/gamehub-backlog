@@ -2,6 +2,8 @@
 
 Sinh tự động từ lời thoại trong mã phim (`node tools/brand/chip-film/voice-script.cjs`), khớp với phụ đề .srt ở [`phu-de/`](phu-de/). Mốc thời gian tính theo cả phim; mỗi câu phải đọc xong trong khung "Từ → Đến".
 
+> **Hiện các video đã có giọng AI tạm** (Piper, tạo trên máy; tiếng Việt vais1000 CC BY 4.0, tiếng Anh ljspeech phạm vi công cộng; chủ dự án duyệt 21/12/2026). Kịch bản này dùng khi thu giọng người thật để thay.
+
 ## Hướng dẫn thu
 
 - **Người đọc:** người thật có hợp đồng chuyển quyền (giọng Chip và giọng dẫn chuyện có thể là một người). Không dùng giọng máy tổng hợp gọi dịch vụ ngoài.
@@ -28,7 +30,7 @@ Sinh tự động từ lời thoại trong mã phim (`node tools/brand/chip-film
 | 30s-05 | s05 | 0:12.2 → 0:14.9 | Dẫn chuyện | Bạn bè cũng lên cùng một tàu. | 2.5 | Friends join the same ship. |
 | 30s-06 | s06 | 0:15.4 → 0:17.9 | Chip | Xong rồi! 9KShip sẵn sàng. | 2.0 | Done! The 9KShip is ready. |
 | 30s-07 | s07 | 0:18.1 → 0:20.9 | Mọi người | Ba, hai, một… bay nào! | 1.8 | Three, two, one… lift off! |
-| 30s-08 | s08 | 0:21.1 → 0:23.9 | Dẫn chuyện | Tới Mặt Trăng, cách khoảng 384.000 km. | 2.9 | Off to the Moon, about 384,000 km away. |
+| 30s-08 | s08 | 0:21.1 → 0:23.9 | Dẫn chuyện | Tới Mặt Trăng, cách khoảng 384.000 km. | 2.9 | To the Moon: about 384,000 km. |
 | 30s-09 | s09 | 0:24.2 → 0:26.9 | Dẫn chuyện | Chơi để hiểu thế giới, sống để thương nhau. | 3.3 | Play to understand the world, live to love one another. |
 | 30s-10 | s10 | 0:27.3 → 0:29.9 | Dẫn chuyện | Một chạm là chơi. game9k.com/chip | 2.6 | One tap to play. game9k.com/chip |
 

@@ -57,12 +57,16 @@ Bản 90 giây phụ đề tiếng Anh in lên hình **không commit** (13 MB, d
 
 ## Âm thanh và nguồn
 
-Toàn bộ âm thanh **tự tổng hợp bằng mã** (`tools/brand/chip-film/audio.py`, numpy), không dùng bản ghi, nhạc hay tiếng động của ai, không gọi dịch vụ ngoài:
+Nhạc và tiếng động **tự tổng hợp bằng mã** (`tools/brand/chip-film/audio.py`, numpy); giọng đọc là **giọng AI tạo ngay trên máy** (`voice.py`). Không dùng bản ghi, nhạc hay tiếng động của ai, không gọi dịch vụ ngoài:
 
 - Nhạc nền: Đô trưởng, vòng C–G–Am–F, marimba, bass, pad, lắc; 112 BPM (intro, 30s), 108 BPM (90s). Cảnh vũ trụ chỉ có pad và glockenspiel.
 - Tiếng động: pop, ting, vút, boing, bíp, ta-da, chim hót, động cơ, trống dồn, gió, mưa, dế, ngáp, vỗ tay, chuỗi nốt vui thay tiếng cười trẻ em.
-- **Không lời đọc.** Lời thoại nằm ở phụ đề; khi Chip nói có chuỗi nốt "líu lo" nhỏ theo nhịp chữ, miệng Chip đổi theo âm tiết. Lời đọc thật (người lồng tiếng có hợp đồng) có thể thêm sau, khớp sẵn thời gian ở file .srt.
-- Không có tài nguyên ngoài nào (ảnh, nhạc, font tải về), nên không có bảng giấy phép bên thứ ba. Màu hành tinh chỉ tham khảo màu ảnh NASA phạm vi công cộng, không chép ảnh.
+- **Giọng đọc AI (21/12/2026, bản tạm trước khi có giọng người thật):** mọi video đều có giọng. Mỗi câu thoại đặt đúng mốc phụ đề; Chip giọng cao và nhanh hơn, giọng dẫn trầm hơn, "Mọi người" chồng ba giọng; nhạc tự hạ khi có giọng; bỏ tiếng "líu lo". Bộ đọc là [Piper](https://github.com/rhasspy/piper) (MIT) chạy trên máy dựng. Bảng cách đọc ("Game9K" → "Game chín K"…) ở `tools/brand/chip-film/voices.json`. Miệng Chip vẫn đổi theo âm tiết.
+- **Ghi nguồn giọng (bắt buộc theo giấy phép):**
+  - Tiếng Việt: mô hình Piper `vi_VN-vais1000-medium` (rhasspy/piper-voices), huấn luyện từ bộ dữ liệu **VAIS-1000** (Vietnamese Speech Synthesis Corpus, IEEE DataPort), giấy phép **CC BY 4.0**, tinh chỉnh từ mô hình gốc trên bộ **Hi-Fi TTS** (giọng đọc số 92, CC BY 4.0). CC BY 4.0 không nằm trong danh sách giấy phép của luật cứng; **chủ dự án cho dùng ngày 21/12/2026** với điều kiện ghi nguồn. Khi đăng video, thêm vào mô tả: "Giọng đọc tiếng Việt: Piper vi_VN-vais1000 (dữ liệu VAIS-1000, CC BY 4.0)."
+  - Tiếng Anh: mô hình Piper `en_US-ljspeech-high`, bộ dữ liệu **LJ Speech** thuộc phạm vi công cộng.
+  - Mô hình giọng không commit vào repo (63 MB và 114 MB); `voices.json` ghi chỗ tải.
+- Ngoài hai mô hình giọng, không có tài nguyên ngoài nào (ảnh, nhạc, font tải về). Màu hành tinh chỉ tham khảo màu ảnh NASA phạm vi công cộng, không chép ảnh.
 
 ## Đúng khoa học
 
@@ -100,12 +104,13 @@ Người chơi giả: trang nhóm nhận phiên "đã đăng nhập" và dữ li
 ## Lồng tiếng và nghe duyệt nhạc
 
 - [`long-tieng.md`](long-tieng.md): kịch bản lồng tiếng VI và EN có mốc thời gian từng câu, người đọc, tốc độ cần đạt, cách thu và đặt tên file (sinh bằng `node tools/brand/chip-film/voice-script.cjs`).
-- [`nghe-duyet/`](nghe-duyet/): âm thanh để nghe duyệt mà không cần xem video, cho intro, phim 30s, phim 90s: `-hoan-chinh.m4a` (nhạc, tiếng động, tiếng "líu lo" của Chip) và `-nhac-nen.m4a` (chỉ nhạc nền). Sinh bằng `node tools/brand/chip-film/listen.cjs`.
-- Khi duyệt nhạc, cần chủ dự án trả lời: nhịp có hợp không (112 BPM bản ngắn, 108 BPM bản 90s); nhạc có lấn lời không; có muốn bỏ tiếng "líu lo" khi đã có giọng người thật; cảnh nào cần đổi.
+- [`nghe-duyet/`](nghe-duyet/): âm thanh để nghe duyệt mà không cần xem video, cho intro, phim 30s, phim 90s: `-hoan-chinh.m4a` (nhạc, tiếng động, giọng AI tiếng Việt) và `-nhac-nen.m4a` (chỉ nhạc nền). Sinh bằng `PIPER=<piper> node tools/brand/chip-film/listen.cjs`.
+- Khi duyệt, cần chủ dự án trả lời: giọng AI có ổn không (tên "Chip" đọc đúng chưa); nhịp nhạc có hợp không (112 BPM bản ngắn, 108 BPM bản 90s); nhạc có lấn lời không; cảnh nào cần đổi.
+- **Làm lại giọng:** cài Piper (`pip install piper-tts`), tải mô hình theo `voices.json` vào `tools/brand/chip-film/.cache/voices/`, rồi `PIPER=<piper> node tools/brand/chip-film/render.cjs <phim> --aspect … [--lang en] --voice` (chỉ thay tiếng, giữ nguyên hình).
 
 ## Việc còn chờ
 
-1. **Lời đọc VI/EN** (người lồng tiếng có hợp đồng) theo [`long-tieng.md`](long-tieng.md), và **duyệt nhạc** theo [`nghe-duyet/`](nghe-duyet/): việc của chủ dự án. Khi có file giọng, ghép vào phim (thêm một bước trộn giọng vào `render.cjs`).
+1. **Duyệt giọng AI và nhạc** theo [`nghe-duyet/`](nghe-duyet/). Giọng AI là bản tạm; khi có **giọng người thật** (người lồng tiếng có hợp đồng, theo [`long-tieng.md`](long-tieng.md)) thì thay rãnh giọng của `voice.py` bằng các file thu, phần trộn và ghép giữ nguyên.
 2. **Tàu lắp dần:** 9KShip chính thức chỉ có 4 nấc lắp, phim đổi nấc kèm cú nảy nhỏ. Muốn lắp mượt từng mảnh thì `filmShip` cần thêm tham số tiến độ.
 
 ## Dung lượng

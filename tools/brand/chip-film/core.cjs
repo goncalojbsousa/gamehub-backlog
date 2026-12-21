@@ -160,7 +160,9 @@ function cues(film) {
             if (l.who === 'chip' || l.who === 'all') voice.push({ t: s.start + l.t0 + 0.05, dur: Math.min(l.t1 - l.t0 - 0.2, l.vi.split(' ').length * 0.24 + 0.1), n: l.vi.split(' ').length, who: l.who });
         }
     }
-    return { duration: duration(film), bpm: film.bpm || 112, segs, sfx, voice };
+    const speech = [];
+    for (const s of tl) for (const l of s.lines || []) speech.push({ t0: s.start + l.t0, t1: s.start + l.t1, who: l.who, vi: l.vi, en: l.en });
+    return { duration: duration(film), bpm: film.bpm || 112, segs, sfx, voice, speech };
 }
 
 module.exports = { SIZES, timeline, duration, frame, srt, cues, wrap, subtitle, label };

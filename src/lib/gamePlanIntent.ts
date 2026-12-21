@@ -1,5 +1,4 @@
 import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
-import type { TranslationKey } from '@/src/constants/translations';
 
 /**
  * Intent half of the Game Plan: parsing and hashing a goal, safe for client
@@ -127,9 +126,13 @@ export interface PlanPick {
 
 export interface GamePlanStage {
     stage: 1 | 2 | 3;
-    /** i18n keys; the panel composes name + description. */
-    nameKey: TranslationKey;
-    descKey: TranslationKey;
+    /**
+     * i18n keys; the panel composes name + description. Spelled out here, in a module the panel
+     * imports, so the build ships these strings with the panel (tools/i18n/vi-split.cjs): the plan
+     * itself is built on the server (src/lib/gamePlan.ts).
+     */
+    nameKey: 'search.plan.stage1' | 'search.plan.stage2' | 'search.plan.stage3';
+    descKey: 'search.plan.stage1Desc' | 'search.plan.stage2Desc' | 'search.plan.stage3Desc';
     minutes: number;
     picks: PlanPick[];
 }

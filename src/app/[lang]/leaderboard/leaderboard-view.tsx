@@ -1,5 +1,3 @@
-'use client';
-
 /**
  * /leaderboard: every game with real scores, today's top 3 each.
  *
@@ -11,13 +9,18 @@
  *
  * Kept from 18/12/2026: the picture is the button, no "play" buttons; friends and family come
  * first on each game's own board (the play page), and this page points there.
+ *
+ * A server component (21/12/2026, perf budget): everything here comes from the server and only
+ * the game links react to the player (WarmLink warms the game's host), so the markup, Chip and
+ * the words stay out of the page's JavaScript: the page's own chunk 7.6 kB → 1.0 kB gzip.
  */
 
 import type { CSSProperties } from 'react';
 import Link from '@/src/components/locale-link';
-import { useLanguage } from '@/src/context/languageContext';
+import { WarmLink } from '@/src/components/play/warm-link';
+import type { LocaleCode } from '@/src/constants/locales';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { warmGame } from '@/src/lib/perf/warm';
+import { serverT, type ServerT } from '@/src/lib/i18n/server-t';
 import { EmptyNext } from '@/src/components/ui/empty-next';
 import { Mascot } from '@/src/components/chat/mascot';
 import { arenaFont } from '@/src/components/leaderboard/arena-font';
@@ -25,19 +28,15 @@ import { Crown, Monogram, RankBox, ScoreTag, barClass } from '@/src/components/l
 import type { BoardRow, OverviewGame } from '@/src/lib/leaderboard/rules';
 import s from '@/src/components/leaderboard/arena.module.css';
 
-type T = ReturnType<typeof useLanguage>['t'];
-
-/** The whole tile opens the game; the game's host is warmed on the first sign of interest. */
-function warm(g: OverviewGame) {
-    return { onPointerEnter: () => warmGame(g.url), onFocusCapture: () => warmGame(g.url), onTouchStart: () => warmGame(g.url) };
-}
+type T = ServerT;
+/** What every part of the page needs to write its words. */
+type L = { t: T; locale: LocaleCode };
 
 const FOCUS = 'focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-color_accent';
 const delay = (i: number) => ({ '--i': i }) as CSSProperties;
 
 /** What a row says: the name (or "Astronaut #tag"), the score and the sentence a screen reader reads. */
-function useRow(g: OverviewGame) {
-    const { t, locale } = useLanguage();
+function rowWords(g: OverviewGame, { t, locale }: L) {
     const fmt = (n: number) => n.toLocaleString(locale);
     const low = g.order === 'ASC';
     return (r: BoardRow) => {
@@ -50,8 +49,9 @@ function useRow(g: OverviewGame) {
     };
 }
 
-export function LeaderboardView({ games }: { games: OverviewGame[] }) {
-    const { t, locale } = useLanguage();
+export function LeaderboardView({ games, locale }: { games: OverviewGame[]; locale: LocaleCode }) {
+    const t = serverT(locale);
+    const l: L = { t, locale };
     // With scores today first (the server sorts by players), then the open ones.
     const hot = games.filter((g) => g.total > 0 && g.top.length > 0);
     const open = games.filter((g) => !(g.total > 0 && g.top.length > 0));
@@ -67,7 +67,7 @@ export function LeaderboardView({ games }: { games: OverviewGame[] }) {
                 <>
                     {/* Laptops: the podium beside the group card and the rules. Phones: one column, podium first. */}
                     <div className="contents lg:mt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-5 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]">
-                        <div className="order-1 mt-4 min-w-0 lg:order-none lg:mt-0">{lead ? <Stage g={lead} /> : <OpenGames games={open} first />}</div>
+                        <div className="order-1 mt-4 min-w-0 lg:order-none lg:mt-0">{lead ? <Stage g={lead} l={l} /> : <OpenGames games={open} l={l} first />}</div>
                         <aside className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-4">
                             <GroupCard t={t} />
                             <Rules t={t} />
@@ -79,7 +79,7 @@ export function LeaderboardView({ games }: { games: OverviewGame[] }) {
                             <Heading id="lb-hot">🔥 {t('lb.page.hot')}</Heading>
                             <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                                 {rest.map((g, i) => (
-                                    <BoardCard key={g.id} g={g} i={i} />
+                                    <BoardCard key={g.id} g={g} i={i} l={l} />
                                 ))}
                             </ul>
                         </section>
@@ -87,7 +87,7 @@ export function LeaderboardView({ games }: { games: OverviewGame[] }) {
 
                     {lead && open.length > 0 ? (
                         <section aria-labelledby="lb-open" className="order-4 mt-8">
-                            <OpenGames games={open} />
+                            <OpenGames games={open} l={l} />
                         </section>
                     ) : null}
                 </>
@@ -146,15 +146,15 @@ const BLOCK: Record<number, string> = {
 };
 
 /** The busiest game today: its top 3 on a podium, first place in the middle with a crown. */
-function Stage({ g }: { g: OverviewGame }) {
-    const { t, locale } = useLanguage();
-    const say = useRow(g);
+function Stage({ g, l }: { g: OverviewGame; l: L }) {
+    const { t, locale } = l;
+    const say = rowWords(g, l);
     const title = gameTitle(g, t);
     const slots = [1, 2, 3].map((p) => g.top.find((r) => r.pos === p) ?? null);
     // DOM order 1, 2, 3 (what a screen reader reads); on screen 2, 1, 3.
     const place = ['order-2', 'order-1', 'order-3'];
     return (
-        <Link href={g.href} {...warm(g)} data-testid="lb-game" className={`block rounded-sm ${FOCUS}`}>
+        <WarmLink href={g.href} url={g.url} data-testid="lb-game" className={`block rounded-sm ${FOCUS}`}>
             <div className={`${s.stage} ${s.cut} p-4 sm:p-5 lg:p-6 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] xl:gap-6`}>
                 <div className="min-w-0">
                     <div className="flex items-start gap-3">
@@ -218,17 +218,17 @@ function Stage({ g }: { g: OverviewGame }) {
                     <span className={`${s.display} absolute bottom-3 right-3 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[#120726] bg-[#ffd21f] text-2xl text-[#120726] shadow-[3px_3px_0_#120726]`}>▶</span>
                 </span>
             </div>
-        </Link>
+        </WarmLink>
     );
 }
 
 /** One more game with scores: its picture, then today's top 3 as slanted bars. */
-function BoardCard({ g, i }: { g: OverviewGame; i: number }) {
-    const { t, locale } = useLanguage();
-    const say = useRow(g);
+function BoardCard({ g, i, l }: { g: OverviewGame; i: number; l: L }) {
+    const { t, locale } = l;
+    const say = rowWords(g, l);
     return (
         <li data-testid="lb-game" className={`${s.rise} min-w-0`} style={delay(Math.min(i, 8))}>
-            <Link href={g.href} {...warm(g)} className={`group block h-full rounded-sm ${FOCUS}`}>
+            <WarmLink href={g.href} url={g.url} className={`group block h-full rounded-sm ${FOCUS}`}>
                 <div className={`${s.cut} ${s.pop} h-full bg-[#170a38] p-2 shadow-[inset_0_0_0_3px_#120726]`}>
                     <span className="relative block aspect-[16/5] w-full sm:aspect-[16/7] overflow-hidden rounded-sm bg-zinc-800">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -264,21 +264,20 @@ function BoardCard({ g, i }: { g: OverviewGame; i: number }) {
                         })}
                     </ol>
                 </div>
-            </Link>
+            </WarmLink>
         </li>
     );
 }
 
 /** Games nobody has scored in yet today: small picture tiles, "1st place is open". */
-function OpenGames({ games, first = false }: { games: OverviewGame[]; first?: boolean }) {
-    const { t } = useLanguage();
+function OpenGames({ games, l: { t }, first = false }: { games: OverviewGame[]; l: L; first?: boolean }) {
     return (
         <>
             <Heading id="lb-open">✨ {t('lb.page.open')}</Heading>
             <ul className={`mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4 ${first ? 'lg:grid-cols-5 xl:grid-cols-6' : 'lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-9'}`}>
                 {games.map((g, i) => (
                     <li key={g.id} data-testid="lb-game" className="min-w-0">
-                        <Link href={g.href} {...warm(g)} className={`group block rounded-sm ${FOCUS}`}>
+                        <WarmLink href={g.href} url={g.url} className={`group block rounded-sm ${FOCUS}`}>
                             <span className={`${s.cut} ${s.pop} relative block aspect-square overflow-hidden bg-[#24104f] shadow-[inset_0_0_0_3px_#120726]`}>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
@@ -293,7 +292,7 @@ function OpenGames({ games, first = false }: { games: OverviewGame[]; first?: bo
                                     <span className={`${s.slant} mt-0.5 inline-block max-w-full truncate bg-[#ffd21f] px-1.5 text-[10px] font-black text-[#120726] sm:text-[11px]`}>👑 {t('lb.page.free')}</span>
                                 </span>
                             </span>
-                        </Link>
+                        </WarmLink>
                     </li>
                 ))}
             </ul>

@@ -230,7 +230,7 @@ const scenes = [
     // 8 · Tới Mặt Trăng
     {
         id: 's08', dur: 3, in: 'fade',
-        lines: [{ t0: 0.1, t1: 2.9, who: 'vo', vi: 'Tới Mặt Trăng, cách khoảng 384.000 km.', en: 'Off to the Moon, about 384,000 km away.' }],
+        lines: [{ t0: 0.1, t1: 2.9, who: 'vo', vi: 'Tới Mặt Trăng, cách khoảng 384.000 km.', en: 'To the Moon: about 384,000 km.' }],
         labels: [SOON],
         music: { space: 1 },
         draw(t, ctx) {
