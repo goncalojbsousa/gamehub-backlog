@@ -56,6 +56,30 @@ export function aimFromPull(origin: Point, finger: Point, min = PULL_MIN): Point
 
 const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
 
+/**
+ * A finger that went down in the corner has little room left and down, so its
+ * movement counts this many times over: full power is PULL_MAX / CORNER_GAIN
+ * (32px) of real movement. From the aiming spot it counts once.
+ */
+export const CORNER_GAIN = 3;
+
+/** Real finger movement (px) under which a touch is a tap, whatever the gain: a shaky tap never launches. */
+export const TAP_SLOP = 10;
+
+/**
+ * The pull is how far the finger moved from where it went down, not where it
+ * is from the ship: the ship slides out from under the finger when touched,
+ * and a finger resting where it landed must never count as a pull. Returns
+ * the point the pull reaches from the ship (`origin` minus the movement times
+ * `gain`), to feed aimFromPull / powerOf, or null for a tap.
+ */
+export function pullPoint(origin: Point, start: Point, finger: Point, gain = 1, slop = TAP_SLOP): Point | null {
+    const dx = finger.x - start.x;
+    const dy = finger.y - start.y;
+    if (Math.hypot(dx, dy) < slop) return null;
+    return { x: origin.x + dx * gain, y: origin.y + dy * gain };
+}
+
 /** How hard the pull is: 0 just past a tap (PULL_MIN), 1 at PULL_MAX or longer, steady in between. */
 export function powerOf(origin: Point, finger: Point, min = PULL_MIN, max = PULL_MAX): number {
     return clamp01((Math.hypot(finger.x - origin.x, finger.y - origin.y) - min) / (max - min));

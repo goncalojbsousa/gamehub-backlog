@@ -6129,7 +6129,7 @@ const en: Catalogue = {
     "studio.err.rights":
         "Still missing in the rights section: tick \"no conflicting rights\" and accept the terms; an open-source game needs an accepted licence.",
     "chipShip.label":
-        "Chip's 9KShip: pull back and let go to launch a star at a game tile; the longer the pull, the farther it flies. Or use the arrow keys, + / − to change the distance, and Enter",
+        "Chip's 9KShip: pull back and let go to launch a star at a game tile, or use the arrow keys and Enter",
     "chipShip.fold":
         "Tuck the 9KShip away",
     "chipShip.unfold":

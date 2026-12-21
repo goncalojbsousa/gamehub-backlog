@@ -6129,7 +6129,7 @@ const ja: Catalogue = {
     "studio.err.rights":
         "権利の項目がまだ未完了です。「権利の衝突なし」にチェックし、規約に同意してください。オープンソースのゲームは受け入れ可能なライセンスが必要です。",
     "chipShip.label":
-        "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。長く引くほど遠くまで飛びます。矢印キー、+ / − で距離、Enter でも操作できます",
+        "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。矢印キーと Enter でも操作できます",
     "chipShip.fold":
         "9KShip をしまう",
     "chipShip.unfold":

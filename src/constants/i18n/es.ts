@@ -6129,7 +6129,7 @@ const es: Catalogue = {
     "studio.err.rights":
         "Falta completar la sección de derechos: marca \"sin conflicto de derechos\" y acepta los términos; un juego de código abierto necesita una licencia aceptada.",
     "chipShip.label":
-        "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego; cuanto más tiras, más lejos llega. O usa las flechas, + / − para cambiar la distancia y Enter",
+        "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego, o usa las flechas y Enter",
     "chipShip.fold":
         "Recoger la 9KShip",
     "chipShip.unfold":

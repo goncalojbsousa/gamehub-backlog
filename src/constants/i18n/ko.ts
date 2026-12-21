@@ -6129,7 +6129,7 @@ const ko: Catalogue = {
     "studio.err.rights":
         "권리 항목이 아직 남았습니다. \"권리 충돌 없음\"을 체크하고 약관에 동의하세요. 오픈 소스 게임은 허용되는 라이선스가 필요합니다.",
     "chipShip.label":
-        "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 길게 당길수록 더 멀리 가요. 화살표 키, 거리는 + / −, 그리고 Enter로도 할 수 있어요",
+        "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 화살표 키와 Enter로도 할 수 있어요",
     "chipShip.fold":
         "9KShip 접기",
     "chipShip.unfold":

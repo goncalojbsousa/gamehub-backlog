@@ -1,13 +1,16 @@
 // 9KShip ở góc (20/12/2026) on / and /play: Chip on the 9KShip in the
-// bottom-left corner. On a 390×844 phone the ship is a thumb-sized button
-// clear of the chat button, standing off the edge with room for a full pull
-// left and down, its tuck tab on its left; a finger pulls it back without
-// scrolling the page, a star flies to the tile on the aim line, the tile
-// glows and "Chơi game này" / "Phóng lại" appear, the page never moves on by
-// itself. Tucked away is remembered. Reduced motion lists the tiles as links.
-// Under 18, no GamePix tile. Never with the snow plow. Not on a game page.
-// A weak pull lands on a near tile, a strong one on a tile behind it.
-// On a 1440×900 laptop the keys aim and launch.
+// bottom-left corner. On a 390×844 phone the ship rests in the corner as a
+// thumb-sized button clear of the chat button, its tuck tab on its left.
+// Touched, it slides out to its aiming spot with room for a full pull (owner
+// 21/12/2026): a tap only brings it out (chạm rồi kéo), a pull straight from
+// the corner counts the finger's movement three times (kéo ngay); a tap never
+// launches. A finger pulls without scrolling the page, a star flies to the
+// tile, the tile glows and "Chơi game này" / "Phóng lại" appear, the page
+// never moves on by itself, the ship goes back to the corner. A weak pull
+// lands on a near tile, a strong one on a tile behind it. Tucked away is
+// remembered. Reduced motion lists the tiles as links. Under 18, no GamePix
+// tile. Never with the snow plow. Not on a game page. On a 1440×900 laptop
+// Tab brings the ship out, the keys aim and launch, Esc and blur send it back.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
@@ -55,20 +58,24 @@ async function open(page, route) {
     return ship;
 }
 
-/** The ship's centre, and a tile in the middle of the screen to aim at. */
+/** Where the ship slides to while aiming (gesture.ts SHIP_OUT). */
+const OUT = { x: 48, y: 64 };
+
+/** The ship's centre at rest (`c`), its aiming spot (`o`), and a tile in the middle of the screen to aim at. */
 const plan = (page) =>
-    page.evaluate(() => {
-        const b = document.querySelector('[data-testid=chip-ship]').parentElement.getBoundingClientRect();
-        const o = { x: b.left + 28, y: b.top + 28 };
+    page.evaluate((OUT) => {
+        const b = document.querySelector('[data-testid=chip-ship]').closest('.chip-ship-dock').getBoundingClientRect();
+        const c = { x: b.left + 28, y: b.top + 28 };
+        const o = { x: c.x + OUT.x, y: c.y - OUT.y };
         const tiles = [...document.querySelectorAll('[data-snow-tile]')]
             .map((e) => ({ r: e.getBoundingClientRect(), href: (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href') }))
             .filter(({ r }) => r.width > 30 && r.top > 120 && r.bottom < innerHeight - 120 && r.left > 80 && r.right < innerWidth);
         tiles.sort((a, c) => Math.abs(a.r.top + a.r.height / 2 - innerHeight / 2) - Math.abs(c.r.top + c.r.height / 2 - innerHeight / 2));
         const t = tiles[0];
-        const c = { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 };
+        const m = { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 };
         // A short pull lands on a near tile on the line (it may be one in front of the one aimed at).
-        const len = Math.hypot(c.x - o.x, c.y - o.y);
-        const d = { x: (c.x - o.x) / len, y: (c.y - o.y) / len };
+        const len = Math.hypot(m.x - o.x, m.y - o.y);
+        const d = { x: (m.x - o.x) / len, y: (m.y - o.y) / len };
         const enter = (r) => {
             let t0 = 0;
             let t1 = Infinity;
@@ -88,31 +95,77 @@ const plan = (page) =>
             .map((x) => ({ ...x, at: enter(x.r) }))
             .filter((x) => x.at !== null && x.at <= len)
             .map((x) => x.href);
-        return { o, t: { ...c, href: t.href, onLine } };
-    });
+        return { c, o, t: { ...m, href: t.href, onLine } };
+    }, OUT);
 
-/** A finger (Chromium: real touch events through CDP) or a mouse (other engines) pulling from `o` away from `t`. */
-async function pull(page, o, t, length = 32) {
+/** Two tiles one behind the other on a line from the aiming spot `o`, with every tile's distance from it. */
+const laneOf = (page) =>
+    page.evaluate((OUT) => {
+        const b = document.querySelector('[data-testid=chip-ship]').closest('.chip-ship-dock').getBoundingClientRect();
+        const c = { x: b.left + 28, y: b.top + 28 };
+        const o = { x: c.x + OUT.x, y: c.y - OUT.y };
+        const tiles = [...document.querySelectorAll('[data-snow-tile]')]
+            .map((e) => ({ r: e.getBoundingClientRect(), href: (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href') }))
+            .filter(({ r }) => r.width > 30 && r.top > 90 && r.bottom < innerHeight && r.right < innerWidth && r.left >= 0)
+            .map((t) => ({ ...t, m: { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 } }))
+            .filter((t) => t.m.y < o.y - 60);
+        const crosses = (d, r) => {
+            let t0 = 0;
+            let t1 = Infinity;
+            for (const [p, v, lo, hi] of [[o.x, d.x, r.left, r.right], [o.y, d.y, r.top, r.bottom]]) {
+                if (Math.abs(v) < 1e-9) { if (p < lo || p > hi) return false; continue; }
+                t0 = Math.max(t0, Math.min((lo - p) / v, (hi - p) / v));
+                t1 = Math.min(t1, Math.max((lo - p) / v, (hi - p) / v));
+                if (t0 > t1) return false;
+            }
+            return true;
+        };
+        const dist = (t) => Math.hypot(t.m.x - o.x, t.m.y - o.y);
+        for (const far of tiles.sort((a, z) => dist(z) - dist(a))) {
+            const len = dist(far);
+            const d = { x: (far.m.x - o.x) / len, y: (far.m.y - o.y) / len };
+            const near = tiles.filter((t) => t !== far && dist(t) < len - 60 && crosses(d, t.r)).sort((a, z) => dist(a) - dist(z))[0];
+            if (near) return { c, o, far: { ...far.m, href: far.href }, near: near.href, dist: Object.fromEntries(tiles.map((t) => [t.href, dist(t)])) };
+        }
+        return null;
+    }, OUT);
+
+/**
+ * A finger (Chromium: real touch events through CDP) or a mouse (other engines) that goes down at
+ * `start` and moves `length` px straight away from the tile `t` as seen from the aiming spot `o`.
+ * `length` 0 is a tap; `jitter` wobbles it that much without meaning to pull.
+ */
+async function pull(page, start, o, t, length = 12, { jitter = 0 } = {}) {
     const len = Math.hypot(t.x - o.x, t.y - o.y);
-    const end = { x: Math.max(2, o.x - ((t.x - o.x) / len) * length), y: Math.min(o.y - ((t.y - o.y) / len) * length, (await page.evaluate(() => innerHeight)) - 2) };
+    const h = await page.evaluate(() => innerHeight);
+    const end = { x: Math.max(2, start.x - ((t.x - o.x) / len) * length + jitter), y: Math.min(start.y - ((t.y - o.y) / len) * length + jitter, h - 2) };
     if (page.context().browser().browserType().name() === 'chromium') {
         const cdp = await page.context().newCDPSession(page);
         const at = (x, y) => [{ x, y, id: 1, radiusX: 4, radiusY: 4, force: 1 }];
-        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(o.x, o.y) });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(start.x, start.y) });
         for (let i = 1; i <= 8; i += 1) {
-            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(o.x + ((end.x - o.x) * i) / 8, o.y + ((end.y - o.y) * i) / 8) });
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(start.x + ((end.x - start.x) * i) / 8, start.y + ((end.y - start.y) * i) / 8) });
             await page.waitForTimeout(30);
         }
         await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         await cdp.detach();
     } else {
-        await page.mouse.move(o.x, o.y);
+        await page.mouse.move(start.x, start.y);
         await page.mouse.down();
         await page.mouse.move(end.x, end.y, { steps: 8 });
         await page.waitForTimeout(100);
         await page.mouse.up();
     }
 }
+
+/** The ship's button box, once it has stopped sliding. */
+async function shipBox(page) {
+    await page.waitForTimeout(350);
+    return page.getByTestId('chip-ship').boundingBox();
+}
+const isOut = (page) => page.evaluate(() => document.querySelector('.chip-ship-dock')?.hasAttribute('data-out'));
+/** Neither a star's result nor its fall: nothing was launched. */
+const nothingLaunched = async (page) => (await page.getByTestId('chip-ship-hit').count()) === 0 && (await page.getByTestId('chip-ship-miss').count()) === 0;
 
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
@@ -133,11 +186,9 @@ for (const engine of ENGINES) {
                     const ship = await open(page, route);
                     const box = await ship.boundingBox();
                     assert.ok(box.width >= 44 && box.height >= 44, `ship ${box.width}×${box.height}`);
-                    assert.ok(box.x < 120 && box.y > 600, `bottom-left: ${JSON.stringify(box)}`);
-                    // Room for a full-power pull (PULL_MAX, aim.ts) to the left and below the ship's centre.
-                    const cx = box.x + box.width / 2;
-                    const cy = box.y + box.height / 2;
-                    assert.ok(cx >= PULL_MAX + 8 && 844 - cy >= PULL_MAX + 8, `room to pull: ${cx}px left, ${844 - cy}px below`);
+                    // At rest in the corner, over nothing (owner 21/12/2026: out of the corner it sat on a button).
+                    assert.ok(box.x >= 8 && box.x < 40 && box.y + box.height <= 844 - 12 && box.y > 750, `bottom-left: ${JSON.stringify(box)}`);
+                    assert.equal(await isOut(page), false);
                     const tuck = await page.getByTestId('chip-ship-tuck').boundingBox();
                     assert.ok(tuck.width >= 44 && tuck.height >= 44, 'the tuck button is a 44px target');
                     assert.ok(tuck.x >= 0 && tuck.x < box.x && tuck.x + tuck.width > box.x, `the tab is on the ship's left: ${JSON.stringify(tuck)}`);
@@ -148,10 +199,10 @@ for (const engine of ENGINES) {
                     assert.equal(await page.locator('[data-testid=chip-launch-card]').count(), 0, 'the old card is gone');
                     assert.ok(await noSideways(page), 'no sideways scroll');
 
-                    const { o, t } = await plan(page);
+                    const { c, o, t } = await plan(page);
                     const scrollBefore = await page.evaluate(() => window.scrollY);
                     const urlBefore = page.url();
-                    await pull(page, o, t);
+                    await pull(page, c, o, t);
                     assert.equal(await page.evaluate(() => window.scrollY), scrollBefore, 'the page did not move while pulling');
                     const hit = page.getByTestId('chip-ship-hit');
                     await hit.waitFor({ timeout: 6_000 });
@@ -181,8 +232,8 @@ for (const engine of ENGINES) {
             const { context, page, errors } = await newPage(browser);
             try {
                 const ship = await open(page, '/play');
-                const { o, t } = await plan(page);
-                await pull(page, o, t);
+                const { c, o, t } = await plan(page);
+                await pull(page, c, o, t);
                 await page.getByTestId('chip-ship-hit').waitFor({ timeout: 6_000 });
                 assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-chip-ship')), 'on', 'busy while the result is open');
                 await page.getByTestId('chip-ship-again').click();
@@ -200,55 +251,118 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('phone: a weak pull lands on a near tile, a strong pull flies over it to one behind', async () => {
+        test('phone, chạm rồi kéo: a tap slides the ship out and launches nothing; from there a weak pull lands near, a full pull far', async () => {
             const { context, page, errors } = await newPage(browser);
             try {
-                await open(page, '/play');
-                // Two tiles one behind the other on a line from the ship.
-                const lane = await page.evaluate(() => {
-                    const b = document.querySelector('[data-testid=chip-ship]').parentElement.getBoundingClientRect();
-                    const o = { x: b.left + 28, y: b.top + 28 };
-                    const tiles = [...document.querySelectorAll('[data-snow-tile]')]
-                        .map((e) => ({ r: e.getBoundingClientRect(), href: (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href') }))
-                        .filter(({ r }) => r.width > 30 && r.top > 90 && r.bottom < innerHeight && r.right < innerWidth && r.left >= 0)
-                        .map((t) => ({ ...t, c: { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 } }))
-                        .filter((t) => t.c.y < o.y - 60);
-                    const crosses = (d, r) => {
-                        let t0 = 0;
-                        let t1 = Infinity;
-                        for (const [p, v, lo, hi] of [[o.x, d.x, r.left, r.right], [o.y, d.y, r.top, r.bottom]]) {
-                            if (Math.abs(v) < 1e-9) { if (p < lo || p > hi) return false; continue; }
-                            t0 = Math.max(t0, Math.min((lo - p) / v, (hi - p) / v));
-                            t1 = Math.min(t1, Math.max((lo - p) / v, (hi - p) / v));
-                            if (t0 > t1) return false;
-                        }
-                        return true;
-                    };
-                    const dist = (t) => Math.hypot(t.c.x - o.x, t.c.y - o.y);
-                    for (const far of tiles.sort((a, c) => dist(c) - dist(a))) {
-                        const len = dist(far);
-                        const d = { x: (far.c.x - o.x) / len, y: (far.c.y - o.y) / len };
-                        const near = tiles.filter((t) => t !== far && dist(t) < len - 60 && crosses(d, t.r)).sort((a, c) => dist(a) - dist(c))[0];
-                        if (near) return { o, far: { ...far.c, href: far.href }, near: near.href, dist: Object.fromEntries(tiles.map((t) => [t.href, dist(t)])) };
-                    }
-                    return null;
-                });
+                const ship = await open(page, '/play');
+                const rest = await shipBox(page);
+                const lane = await laneOf(page);
                 assert.ok(lane, 'two tiles on one line');
-                await pull(page, lane.o, lane.far, 22);
+                // A tap, even a shaky one (6px), in the corner: the ship slides out and waits, nothing flies.
+                await pull(page, lane.c, lane.o, lane.far, 0, { jitter: 6 });
+                const out = await shipBox(page);
+                assert.equal(await isOut(page), true, 'out');
+                const cx = out.x + out.width / 2;
+                const cy = out.y + out.height / 2;
+                assert.ok(Math.abs(cx - lane.o.x) < 2 && Math.abs(cy - lane.o.y) < 2, `at the aiming spot: ${cx},${cy}`);
+                // Room for a full-power pull (PULL_MAX, aim.ts) left and below the ship out there.
+                assert.ok(cx >= PULL_MAX + 8 && 844 - cy >= PULL_MAX + 8, `room to pull: ${cx}px left, ${844 - cy}px below`);
+                await page.waitForTimeout(800);
+                assert.ok(await nothingLaunched(page), 'a tap never launches');
+                // The ship slid away from under the finger: the tap's click must not open the tile left beneath it.
+                assert.equal(new URL(page.url()).pathname, '/play', 'still on /play');
+                // Weak pull from the ship where it now is.
+                await pull(page, lane.o, lane.o, lane.far, 22);
                 const hit = page.getByTestId('chip-ship-hit');
                 await hit.waitFor({ timeout: 6_000 });
                 const weak = await hit.getByRole('link').first().getAttribute('href');
-                // A weak pull: the near tile (or one even nearer, just off the line within the aim's slack).
                 assert.ok(lane.dist[weak] <= lane.dist[lane.near] + 1, `weak ${weak} (${lane.dist[weak]}) vs near ${lane.near} (${lane.dist[lane.near]})`);
+                assert.equal(await isOut(page), false, 'launched: back to the corner');
+                assert.ok(Math.abs((await shipBox(page)).x - rest.x) < 1);
                 await page.getByTestId('chip-ship-again').click();
-                await pull(page, lane.o, lane.far, PULL_MAX + 10);
+                // Tap out again, then a full pull: over the near tile to the farthest on the line.
+                await pull(page, lane.c, lane.o, lane.far, 0);
+                await shipBox(page);
+                await pull(page, lane.o, lane.o, lane.far, PULL_MAX + 6);
                 await hit.waitFor({ timeout: 6_000 });
                 const strong = await hit.getByRole('link').first().getAttribute('href');
-                // A full pull flies over the near tile to the far one (or one farther still on that line).
                 assert.ok(lane.dist[strong] >= lane.dist[lane.far.href] - 1, `strong ${strong} (${lane.dist[strong]}) vs far ${lane.far.href} (${lane.dist[lane.far.href]})`);
+                assert.ok(await ship.isVisible());
                 assert.deepEqual(errors, []);
             } catch (e) {
-                await shotOnFailure(page, `chip-ship-power-${engine}`);
+                await shotOnFailure(page, `chip-ship-tap-pull-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('phone, kéo ngay: pulling straight from the corner reaches full power; a weak pull lands nearer', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                await open(page, '/play');
+                const lane = await laneOf(page);
+                assert.ok(lane, 'two tiles on one line');
+                const hit = page.getByTestId('chip-ship-hit');
+                // Full power: PULL_MAX / 3 of real movement (aim.ts CORNER_GAIN), from the corner, on the screen.
+                await pull(page, lane.c, lane.o, lane.far, PULL_MAX / 3 + 4);
+                await hit.waitFor({ timeout: 6_000 });
+                const strong = await hit.getByRole('link').first().getAttribute('href');
+                assert.ok(lane.dist[strong] >= lane.dist[lane.far.href] - 1, `strong ${strong} vs far ${lane.far.href}`);
+                await page.getByTestId('chip-ship-again').click();
+                await page.waitForTimeout(350);
+                assert.equal(await isOut(page), false);
+                await pull(page, lane.c, lane.o, lane.far, 11);
+                await hit.waitFor({ timeout: 6_000 });
+                const weak = await hit.getByRole('link').first().getAttribute('href');
+                assert.ok(lane.dist[weak] < lane.dist[strong], `weak ${weak} (${lane.dist[weak]}) nearer than strong ${strong} (${lane.dist[strong]})`);
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-ship-pull-now-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('phone: back to the corner without a launch: a tap on the ship out, a touch elsewhere, 4 s untouched', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                await open(page, '/play');
+                const rest = await shipBox(page);
+                const { c, o, t } = await plan(page);
+                const back = async (why) => {
+                    await page.waitForTimeout(350);
+                    assert.equal(await isOut(page), false, why);
+                    assert.ok(Math.abs((await shipBox(page)).x - rest.x) < 1, why);
+                    assert.ok(await nothingLaunched(page), `${why}: nothing launched`);
+                    assert.equal(new URL(page.url()).pathname, '/play', `${why}: still on /play`);
+                };
+                await pull(page, c, o, t, 0);
+                await shipBox(page);
+                assert.equal(await isOut(page), true);
+                await pull(page, o, o, t, 0, { jitter: 5 });
+                await back('a tap on the ship out there');
+                await pull(page, c, o, t, 0);
+                await shipBox(page);
+                // A touch on a bare part of the page (no link or button there).
+                const bare = await page.evaluate(() => {
+                    for (let y = 120; y < innerHeight - 140; y += 20)
+                        for (let x = 150; x < innerWidth - 10; x += 20)
+                            if (!document.elementFromPoint(x, y)?.closest('a, button, input, [role=button], .chip-ship-dock')) return { x, y };
+                    return null;
+                });
+                assert.ok(bare, 'a bare spot');
+                await page.touchscreen.tap(bare.x, bare.y).catch(() => page.mouse.click(bare.x, bare.y));
+                await back('a touch elsewhere');
+                await pull(page, c, o, t, 0);
+                await shipBox(page);
+                assert.equal(await isOut(page), true);
+                await page.waitForTimeout(4_600);
+                await back('4 s untouched');
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-ship-back-${engine}`);
                 throw e;
             } finally {
                 await context.close();
@@ -355,8 +469,8 @@ for (const engine of ENGINES) {
                 const ship = await open(page, '/');
                 const show = page.locator('[data-testid="snow-show"]');
                 await show.waitFor({ timeout: 25_000 });
-                const { o, t } = await plan(page);
-                await pull(page, o, t);
+                const { c, o, t } = await plan(page);
+                await pull(page, c, o, t);
                 await show.waitFor({ state: 'detached', timeout: 3_000 });
                 await page.getByTestId('chip-ship-hit').waitFor({ timeout: 6_000 });
                 // While the result is open the plow waits.
@@ -376,8 +490,8 @@ for (const engine of ENGINES) {
             const { context, page, errors } = await newPage(browser);
             try {
                 await open(page, '/en/play');
-                const { o, t } = await plan(page);
-                await pull(page, o, t);
+                const { c, o, t } = await plan(page);
+                await pull(page, c, o, t);
                 const hit = page.getByTestId('chip-ship-hit');
                 await hit.waitFor({ timeout: 6_000 });
                 const href = await hit.getByRole('link', { name: 'Play this game' }).getAttribute('href');
@@ -408,8 +522,13 @@ for (const engine of ENGINES) {
             try {
                 const ship = await open(page, '/play');
                 const box = await ship.boundingBox();
-                assert.ok(box.x < 120 && box.y > 900 - 170, `bottom-left at 1440×900: ${JSON.stringify(box)}`);
-                await ship.focus();
+                assert.ok(box.x < 40 && box.y > 900 - 90, `bottom-left at 1440×900: ${JSON.stringify(box)}`);
+                // Tab to the ship (keyboard focus): it slides out to aim.
+                await page.evaluate(() => document.querySelector('[data-testid=chip-ship-tuck]').focus());
+                await page.keyboard.press('Tab');
+                assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'chip-ship');
+                await page.waitForTimeout(350);
+                assert.equal(await isOut(page), true, 'keyboard focus: out');
                 await page.keyboard.press('ArrowUp');
                 await page.keyboard.press('ArrowUp');
                 // + / − change the distance along the same line; − then + puts it back near where it was.
@@ -418,9 +537,21 @@ for (const engine of ENGINES) {
                 const hit = page.getByTestId('chip-ship-hit');
                 await hit.waitFor({ timeout: 6_000 });
                 assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'chip-ship-go');
+                assert.equal(await isOut(page), false, 'launched: back to the corner');
                 await page.keyboard.press('Escape');
                 assert.equal(await hit.count(), 0);
                 assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'chip-ship');
+                await page.waitForTimeout(350);
+                assert.equal(await isOut(page), false, 'Esc: back to the corner');
+                // Out with a key, then blur: back.
+                await page.keyboard.press('ArrowUp');
+                assert.equal(await isOut(page), true);
+                await page.keyboard.press('Escape');
+                assert.equal(await isOut(page), false, 'Esc while aiming: back');
+                await page.keyboard.press('ArrowUp');
+                await page.evaluate(() => document.activeElement.blur());
+                assert.equal(await isOut(page), false, 'blur: back');
+                assert.ok(await nothingLaunched(page));
                 assert.deepEqual(errors, []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-keys-${engine}`);

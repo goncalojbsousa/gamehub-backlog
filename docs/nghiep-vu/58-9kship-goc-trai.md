@@ -4,8 +4,8 @@ Chủ dự án duyệt 20/12/2026: bỏ thẻ "Chip bay tìm Game9K / Phóng Chi
 
 ## Ở đâu
 
-- `/` và `/play`: nút tròn 56px, **đứng cách góc để tay có chỗ kéo** (sửa 20/12/2026, xem mục dưới): cách mép trái 80px, mép dưới 80px, cộng thêm vùng an toàn của iPhone (`env(safe-area-inset-*)`); biến `--ship-left`, `--ship-bottom` trong `globals.css`. Ngón cái trái chạm tới; không đè nút chat của Chip (góc phải).
-- Tai "‹" liền **bên trái** phi thuyền (vùng chạm 44px, ngang hàng với phi thuyền, mũi "‹" chỉ về mép mà phi thuyền thu vào) để **thu gọn** thành một nút tròn 44px nằm sát góc; lựa chọn nhớ trên máy (`localStorage` `g9k:chip-ship`), áp cho cả hai trang.
+- `/` và `/play`: nút tròn 56px **nằm sát góc lúc nghỉ** (cách mép trái 32px, mép dưới 16px, cộng thêm vùng an toàn của iPhone `env(safe-area-inset-*)`; biến `--ship-left`, `--ship-bottom` trong `globals.css`), không che nội dung. **Chạm vào thì trượt ra chỗ ngắm** (mục "Trượt ra khi chạm" bên dưới). Ngón cái trái chạm tới; không đè nút chat của Chip (góc phải).
+- Tai "‹" liền **bên trái** phi thuyền (vùng chạm 44px, ngang hàng với phi thuyền, mũi "‹" chỉ về mép mà phi thuyền thu vào) để **thu gọn** thành một nút tròn 44px; lựa chọn nhớ trên máy (`localStorage` `g9k:chip-ship`), áp cho cả hai trang.
 - Khi một thanh hay lời nhắn chạm tới góc của phi thuyền (nhắc thử thách ngày trên điện thoại, dòng đổi ngôn ngữ, hỏi đồng ý đo cách dùng; các khối này mang `data-corner-busy`), phi thuyền **nhích lên ngay trên thanh đó**, không bị ẩn. Thanh không chạm góc (nhắc thử thách ngày nằm giữa màn hình máy tính) thì phi thuyền đứng yên. Chủ dự án 20/12/2026: trước đây phi thuyền bị ẩn mỗi khi thanh nhắc thử thách ngày hiện, nên người chơi gần như không thấy nó.
 - **Không** có ở trang đang chơi (`/play/<id>`): khi chơi chỉ có game.
 - **Giữ nguyên** nút 🚀 "Chip bay tìm Game9K" cạnh ô tìm kiếm, hộp thoại của nó, và thẻ trong Nhà của Chip (`/chip/home`). Xem `51-phong-chip-chon-game.md`.
@@ -74,7 +74,7 @@ Bản đầu đặt dấu ✕ thu gọn ở góc trên bên phải phi thuyền,
 Cận cảnh góc trái (trái: trước, phải: sau): ![](anh/58-9kship-tuck-home-390-compare.webp)
 
 
-## Sửa 20/12/2026: lực kéo quyết định tầm bay, phi thuyền rời sát góc, tai "‹" sang trái
+## Sửa 20/12/2026: lực kéo quyết định tầm bay, tai "‹" sang trái
 
 Chủ dự án báo: nhắm vào ô ở xa thì sao luôn dừng ở ô đầu tiên nằm cản đường (`pickAimed` cũ chọn ô đầu tiên mà tia cắt qua). Yêu cầu: kéo mạnh hơn thì sao bay xa hơn, theo tỷ lệ.
 
@@ -84,24 +84,42 @@ Chủ dự án báo: nhắm vào ô ở xa thì sao luôn dừng ở ô đầu t
 - **Tầm bay** = lực × khoảng cách từ phi thuyền tới tâm **ô xa nhất đang thấy** (không có ô thì tới góc màn hình xa nhất). Kéo hết cỡ là tới ô xa nhất trên mọi đường.
 - **Ô trúng:** trong các ô mà đường nhắm đi qua, cộng các ô có tâm lệch đường không quá 7° (`AIM_SLACK`), chọn ô gần tầm bay nhất (tầm bay rơi vào trong ô thì chọn ngay, sau đó tới mép gần nhất, rồi tâm gần nhất). Sao bay vượt qua các ô gần hơn. Ô sáng và ô sao tới dùng cùng một phép tính, nên **ô sáng luôn là ô sao sẽ trúng**.
 - **Lúc kéo thấy được lực:** dây ná vàng nối từ hai bên phi thuyền tới ngón tay, dày lên và ngả sang cam đậm khi căng; một vòng quanh phi thuyền đầy dần theo lực (đầy vòng là hết cỡ); một vòng nhỏ trên đường chấm đánh dấu chỗ sao rơi xuống; phi thuyền nghiêng theo ngón tay nhiều hơn khi kéo mạnh.
-- **Bàn phím:** mũi tên nhắm thẳng một ô với lực vừa đủ tới ô đó; + / − (hoặc PageUp / PageDown) đổi lực từng nấc 1/8 trên cùng đường, để bay qua ô gần tới ô sau. Lời gợi ý và nhãn nút (12 ngôn ngữ, lô `tools/i18n/batches/chip-ship-power.json`) nói rõ "kéo càng dài, sao bay càng xa" và phím + / −.
+- **Bàn phím:** mũi tên nhắm thẳng một ô với lực vừa đủ tới ô đó; + / − (hoặc PageUp / PageDown) đổi lực từng nấc 1/8 trên cùng đường, để bay qua ô gần tới ô sau. Lời gợi ý (12 ngôn ngữ, lô `tools/i18n/batches/chip-ship-power.json`) nói rõ "kéo càng dài, sao bay càng xa" và phím + / −.
 
-### Vị trí phi thuyền và tai thu gọn
+### Tai thu gọn
 
-- Phi thuyền rời sát góc: tâm cách mép trái 108px và mép dưới 108px trên màn 390×844, hơn `PULL_MAX` cả hai phía, nên kéo hết cỡ sang trái hay xuống dưới vẫn trong màn hình và không chạm thanh Home của iPhone.
-- Lời nhắn của phi thuyền (`.chip-ship-bubble`) nằm ngay trên chỗ mới (68px trên đáy dock), vẫn bắt đầu từ mép trái để giữ bề rộng.
-- Thanh hay lời nhắn ở góc nâng phi thuyền khi nó bắt đầu trước **mép phải thật của phi thuyền** (đo từ dock, khoảng 136px trên điện thoại; trước đây là số cố định 110px). Thanh thấp hơn chỗ đứng của phi thuyền không kéo phi thuyền xuống (`max(--ship-bottom, --ship-lift)`).
-- Tai "‹" chuyển **sang trái** phi thuyền. Lời nhắn gốc là "đang nằm bên tay phải nên chuyển sang tay phải"; phiên làm việc hiểu là sang trái vì tai thu phi thuyền về mép trái. Khi thu gọn, nút tròn 44px về lại sát góc (12px, 16px) cho gọn.
+- Tai "‹" chuyển **sang trái** phi thuyền. Lời nhắn gốc là "đang nằm bên tay phải nên chuyển sang tay phải"; phiên làm việc hiểu là sang trái vì tai thu phi thuyền về mép trái. Để tai còn nằm trọn trong màn hình, phi thuyền lúc nghỉ cách mép trái 32px (trước là 12px).
 
-Test: `tests/player/chip-ship.test.ts` (lực tăng đều, kéo ngắn trúng ô gần, kéo dài vượt ô gần trúng ô sau, kéo hết cỡ tới ô xa nhất, không bao giờ trúng ô phía sau phi thuyền; đủ chỗ kéo trong CSS), `tests/mobile/chip-ship.test.mjs` (đủ chỗ kéo trên 390×844, tai bên trái, kéo yếu và kéo mạnh trên cùng một đường trúng hai ô khác nhau, phím + / −).
+Test: `tests/player/chip-ship.test.ts` (lực tăng đều, kéo ngắn trúng ô gần, kéo dài vượt ô gần trúng ô sau, kéo hết cỡ tới ô xa nhất, không bao giờ trúng ô phía sau phi thuyền), `tests/mobile/chip-ship.test.mjs` (kéo yếu và kéo mạnh trên cùng một đường trúng hai ô khác nhau, phím + / −).
 
-Ngân sách tải sau thay đổi: `/` 189,8 kB / 190 kB, `/play` 171,9 kB / 180 kB.
+## Sửa 21/12/2026: trượt ra khi chạm
 
-| | Nghỉ (tai ‹ bên trái) | Kéo yếu: ô gần sáng | Kéo mạnh: vượt ô gần, ô xa sáng |
-| --- | --- | --- | --- |
-| `/` 390 | ![](anh/58-9kship-power-home-390-1-rest.webp) | ![](anh/58-9kship-power-home-390-2-weak.webp) | ![](anh/58-9kship-power-home-390-3-strong.webp) |
-| `/play` 390 | ![](anh/58-9kship-power-play-390-1-rest.webp) | ![](anh/58-9kship-power-play-390-2-weak.webp) | ![](anh/58-9kship-power-play-390-3-strong.webp) |
-| `/` 1440 | ![](anh/58-9kship-power-home-1440-1-rest.webp) | ![](anh/58-9kship-power-home-1440-2-weak.webp) | ![](anh/58-9kship-power-home-1440-3-strong.webp) |
-| `/play` 1440 | ![](anh/58-9kship-power-play-1440-1-rest.webp) | ![](anh/58-9kship-power-play-1440-2-weak.webp) | ![](anh/58-9kship-power-play-1440-3-strong.webp) |
+Chủ dự án xem ảnh bản 20/12: phi thuyền đứng xa góc thì che nút "⭐ Đêm Giáng Sinh" trên điện thoại. Chủ dự án chọn kiểu **trượt ra khi chạm**.
 
-Còn để chủ dự án xem: ở chỗ mới, phi thuyền nằm trên nội dung trang nhiều hơn trước; trên trang chủ 390×844 nó đè lên nút "⭐ Đêm Giáng Sinh" khi trang ở đầu (xem ảnh "Nghỉ").
+- **Lúc nghỉ:** phi thuyền nằm sát góc như cũ (cách mép trái 32px để tai "‹" còn trong màn hình, mép dưới 16px, cộng vùng an toàn). Ngưỡng nâng phi thuyền khi có thanh ở góc (`[data-corner-busy]`) đo mép phải thật của phi thuyền ở chỗ nghỉ (88px trên điện thoại). Lời nhắn nằm ngay trên phi thuyền, dù phi thuyền đang nghỉ hay đang ở ngoài.
+- **Chạm, nhấn phím hoặc Tab tới phi thuyền:** phi thuyền và tai cùng trượt ra chỗ ngắm, cách chỗ nghỉ 48px sang phải và 64px lên trên (`SHIP_OUT` trong `gesture.ts`, `--ship-out-x/y` trong `globals.css`). Tâm chỗ ngắm cách mép trái và mép dưới 108px trên 390×844. Phi thuyền ở yên đó suốt lúc ngắm. Chỉ khối `.chip-ship-arm` trượt (transform 0,22 giây); dock, canvas và lời nhắn không dịch chuyển. Khi bật "giảm chuyển động", phi thuyền đổi chỗ ngay, không trượt.
+- **Về góc** khi sao đã phóng, khi chạm phi thuyền lúc nó đang ở ngoài, khi chạm chỗ khác trên trang, khi nhấn Esc, khi focus rời phi thuyền, khi thả tay lúc kéo bị huỷ, hoặc sau 4 giây không có gì xảy ra (`SHIP_REST_MS`). Phần trượt ra nằm trong vỏ (`chip-ship.tsx`). Phần hẹn giờ, chạm chỗ khác và focus rời đi nằm trong `ship-play.tsx`, tải cùng lần chạm đầu, để trang chủ vẫn trong ngân sách tải.
+- **Không bắn nhầm**, chọn cách **(b) kèm (a)**:
+  - Lực tính theo **độ dời của ngón tay so với điểm chạm đầu** (`pullPoint` trong `aim.ts`), không tính theo khoảng cách từ chỗ ngắm tới ngón tay. Ngón tay đặt ở góc cũ đã nằm dưới bên trái chỗ ngắm mới, nên nếu đo kiểu đó thì vừa chạm đã gần hết lực. Đo theo độ dời thì ngón tay để yên luôn bằng 0.
+  - Dời dưới 10px (`TAP_SLOP`) là một cú chạm, không bao giờ phóng, kể cả khi tay rung.
+  - **Kéo ngay từ góc:** độ dời được tính gấp 3 (`CORNER_GAIN`). Dời 32px là đủ lực tối đa, vừa với khoảng trống ở góc trên 390×844.
+  - **Chạm rồi kéo:** chạm ở góc chỉ đưa phi thuyền ra và hiện lời chỉ cách nhắm. Sau đó kéo từ phi thuyền ở chỗ mới thì tính 1:1, kéo 96px là đủ lực tối đa, và chỗ trống ở đó đủ cho quãng kéo này.
+  - Lỗi thật đã gặp và đã sửa: phi thuyền trượt khỏi chỗ ngón tay, nên cú click mà trình duyệt tự sinh lúc nhấc tay rơi xuống ô game bên dưới và mở trang game. Nay phi thuyền chặn `touchend` (`preventDefault`), nên cú chạm không mở gì.
+- Nhãn nút (aria-label) giữ bản cũ để trang chủ vẫn trong ngân sách tải. Phím + / − được ghi trong lời gợi ý.
+
+Test: `tests/player/chip-ship.test.ts` (ngón tay để yên thì không có lực; tay rung dưới `TAP_SLOP` không phóng; kéo ngay từ góc đủ lực trong 32px; từ chỗ ngắm thì tính 1:1; CSS khớp `SHIP_OUT`; tắt hiệu ứng trượt khi giảm chuyển động), `tests/mobile/chip-ship.test.mjs`:
+- chạm rồi kéo: chạm rung 6px chỉ đưa phi thuyền ra, không phóng, không chuyển trang; kéo yếu trúng ô gần, kéo hết cỡ trúng ô xa;
+- kéo ngay: từ góc kéo đủ lực tới ô xa, kéo yếu trúng ô gần hơn;
+- về góc mà không phóng: chạm phi thuyền lúc ở ngoài, chạm chỗ khác, để yên 4 giây;
+- bàn phím: Tab đưa ra, phóng xong thì về, Esc và blur cũng về.
+
+Ngân sách tải: `/` 189,9 kB / 190 kB, `/play` 172,0 kB / 180 kB.
+
+| | Nghỉ ở góc | Trượt ra | Kéo nhẹ: ô gần sáng | Kéo mạnh: vượt ô gần, ô xa sáng |
+| --- | --- | --- | --- | --- |
+| `/` 390 | ![](anh/58-9kship-slide-home-390-1-rest.webp) | ![](anh/58-9kship-slide-home-390-2-out.webp) | ![](anh/58-9kship-slide-home-390-3-weak.webp) | ![](anh/58-9kship-slide-home-390-4-strong.webp) |
+| `/play` 390 | ![](anh/58-9kship-slide-play-390-1-rest.webp) | ![](anh/58-9kship-slide-play-390-2-out.webp) | ![](anh/58-9kship-slide-play-390-3-weak.webp) | ![](anh/58-9kship-slide-play-390-4-strong.webp) |
+| `/` 1440 | ![](anh/58-9kship-slide-home-1440-1-rest.webp) | ![](anh/58-9kship-slide-home-1440-2-out.webp) | ![](anh/58-9kship-slide-home-1440-3-weak.webp) | ![](anh/58-9kship-slide-home-1440-4-strong.webp) |
+| `/play` 1440 | ![](anh/58-9kship-slide-play-1440-1-rest.webp) | ![](anh/58-9kship-slide-play-1440-2-out.webp) | ![](anh/58-9kship-slide-play-1440-3-weak.webp) | ![](anh/58-9kship-slide-play-1440-4-strong.webp) |
+
+Ảnh điện thoại là luồng chạm rồi kéo (kéo nhẹ 24px, kéo mạnh 104px từ chỗ ngắm). Ảnh máy tính: Tab đưa phi thuyền ra, còn kéo nhẹ và kéo mạnh là kéo ngay từ góc bằng chuột (12px và 36px).

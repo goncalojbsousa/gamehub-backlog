@@ -6131,7 +6131,7 @@ const vi = {
     "studio.err.rights":
         "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
     "chipShip.label":
-        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, kéo càng dài sao bay càng xa; hoặc dùng phím mũi tên, + / − để đổi tầm và Enter",
+        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
     "chipShip.fold":
         "Thu gọn 9KShip",
     "chipShip.unfold":

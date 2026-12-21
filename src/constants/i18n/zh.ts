@@ -6129,7 +6129,7 @@ const zh: Catalogue = {
     "studio.err.rights":
         "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
     "chipShip.label":
-        "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，拉得越长飞得越远；也可以用方向键、+ / − 调整距离，再按 Enter",
+        "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，或使用方向键和 Enter",
     "chipShip.fold":
         "收起 9KShip",
     "chipShip.unfold":

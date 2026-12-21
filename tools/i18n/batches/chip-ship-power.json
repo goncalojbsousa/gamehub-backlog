@@ -1,18 +1,4 @@
 {
-  "chipShip.label": [
-    "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, kéo càng dài sao bay càng xa; hoặc dùng phím mũi tên, + / − để đổi tầm và Enter",
-    "Chip's 9KShip: pull back and let go to launch a star at a game tile; the longer the pull, the farther it flies. Or use the arrow keys, + / − to change the distance, and Enter",
-    "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，拉得越长飞得越远；也可以用方向键、+ / − 调整距离，再按 Enter",
-    "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego; cuanto más tiras, más lejos llega. O usa las flechas, + / − para cambiar la distancia y Enter",
-    "Chip का 9KShip: पीछे खींचकर छोड़ें और किसी गेम टाइल तक तारा भेजें; जितना ज़्यादा खींचेंगे, तारा उतना दूर जाएगा। या तीर कुंजियाँ, दूरी बदलने के लिए + / − और Enter इस्तेमाल करें",
-    "مركبة 9KShip الخاصة بـ Chip: اسحبها للخلف ثم اتركها لإطلاق نجمة نحو مربع لعبة؛ كلما طال السحب طارت أبعد. أو استخدم مفاتيح الأسهم و+ / − لتغيير المسافة وEnter",
-    "Le 9KShip de Chip : tire-le vers l’arrière puis lâche pour lancer une étoile vers un jeu ; plus tu tires, plus elle va loin. Ou utilise les flèches, + / − pour changer la distance, et Entrée",
-    "A 9KShip do Chip: puxe para trás e solte para lançar uma estrela até um jogo; quanto mais puxar, mais longe ela vai. Ou use as setas, + / − para mudar a distância, e Enter",
-    "9KShip, корабль Chip: оттяни назад и отпусти, чтобы запустить звезду к игре; чем сильнее тянешь, тем дальше она летит. Или используй стрелки, + / − для дальности и Enter",
-    "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。長く引くほど遠くまで飛びます。矢印キー、+ / − で距離、Enter でも操作できます",
-    "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 길게 당길수록 더 멀리 가요. 화살표 키, 거리는 + / −, 그리고 Enter로도 할 수 있어요",
-    "La 9KShip di Chip: tira indietro e lascia per lanciare una stella verso un gioco; più tiri, più lontano arriva. Oppure usa le frecce, + / − per la distanza e Invio"
-  ],
   "chipShip.game.hint": [
     "Kéo ngược phi thuyền rồi thả: kéo càng dài, sao bay càng xa, vượt qua các ô gần để tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, + / − để bay xa hơn hay gần hơn, Enter để phóng sao.",
     "Pull the ship back and let go: the longer the pull, the farther the star flies, over the nearer tiles to the glowing game tile. Keyboard: arrows pick a tile, + / − fly farther or nearer, Enter launches the star.",

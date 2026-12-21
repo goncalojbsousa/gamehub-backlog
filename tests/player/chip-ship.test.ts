@@ -15,8 +15,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { aimFromPull, angleTo, byAngle, centre, exitPoint, maxReach, pickAimed, powerOf, PULL_MAX, PULL_MIN, rangeOf, rayHit, reachOf, type Point, type Rect } from '../../src/components/play/chip-ship/aim';
-import { CHIP_SHIP_KEY, SHIP_BUSY_ATTR, SHIP_EVENT } from '../../src/components/play/chip-ship/gesture';
+import { aimFromPull, angleTo, CORNER_GAIN, pullPoint, TAP_SLOP, byAngle, centre, exitPoint, maxReach, pickAimed, powerOf, PULL_MAX, PULL_MIN, rangeOf, rayHit, reachOf, type Point, type Rect } from '../../src/components/play/chip-ship/aim';
+import { CHIP_SHIP_KEY, SHIP_BUSY_ATTR, SHIP_EVENT, SHIP_OUT, SHIP_REST_MS } from '../../src/components/play/chip-ship/gesture';
 
 const root = path.resolve(__dirname, '../..');
 const read = (f: string) => readFileSync(path.join(root, f), 'utf8');
@@ -54,6 +54,40 @@ test('power grows steadily with the pull: nothing at a tap, full at PULL_MAX and
     assert.equal(rangeOf(0, reach), 0);
     assert.equal(rangeOf(1, reach), reach);
     assert.equal(rangeOf(0.5, reach), reach / 2);
+});
+
+test('the pull is how far the finger moved, not where it is: a finger resting where it landed never launches', () => {
+    // The ship slides out from under the finger (corner centre 60,800 → aiming spot 108,736 on 390×844).
+    const corner = { x: 60, y: 800 };
+    const spot = { x: corner.x + SHIP_OUT.x, y: corner.y - SHIP_OUT.y };
+    // The finger has not moved: no pull, though it is down-left of the aiming spot.
+    assert.equal(pullPoint(spot, corner, corner, CORNER_GAIN), null);
+    // A shaky tap (under TAP_SLOP of real movement) is still a tap, whatever the gain.
+    assert.equal(pullPoint(spot, corner, { x: corner.x - 6, y: corner.y + 6 }, CORNER_GAIN), null);
+    assert.ok(TAP_SLOP >= 8, `${TAP_SLOP}px`);
+    // Measuring from the aiming spot instead would have been almost full power at once: the bug this avoids.
+    assert.ok(powerOf(spot, corner) > 0.8);
+});
+
+test('kéo ngay from the corner: a little room reaches full power; chạm rồi kéo from the aiming spot counts once', () => {
+    const corner = { x: 60, y: 800 };
+    const spot = { x: corner.x + SHIP_OUT.x, y: corner.y - SHIP_OUT.y };
+    const down = (len: number, from: Point): Point => ({ x: from.x - len * Math.SQRT1_2, y: from.y + len * Math.SQRT1_2 });
+    // From the corner: PULL_MAX / CORNER_GAIN of real movement is full power, and it fits on a 390×844 screen.
+    const full = PULL_MAX / CORNER_GAIN;
+    const p = pullPoint(spot, corner, down(full, corner), CORNER_GAIN);
+    assert.ok(p && Math.abs(powerOf(spot, p) - 1) < 1e-9, 'full power');
+    assert.ok(corner.x - full >= 4 && corner.y + full <= 844 - 4, `straight left or down: ${full}px from the corner centre`);
+    // Weaker in proportion, and the aim is the way the finger moved.
+    const half = pullPoint(spot, corner, down(full / 2 + 2, corner), CORNER_GAIN);
+    assert.ok(half && powerOf(spot, half) > 0.3 && powerOf(spot, half) < 0.7);
+    const dir = half && aimFromPull(spot, half);
+    assert.ok(dir && dir.x > 0 && dir.y < 0, 'pulled down-left: flies up-right');
+    // From the aiming spot: one for one, as before; full power fits there too.
+    const q = pullPoint(spot, spot, down(PULL_MAX, spot), 1);
+    assert.ok(q && Math.abs(powerOf(spot, q) - 1) < 1e-9);
+    assert.ok(spot.x - PULL_MAX >= 8 && 844 - spot.y >= PULL_MAX + 8);
+    assert.equal(SHIP_REST_MS, 4000);
 });
 
 // Three tiles one behind the other on the same line up and to the right of the ship.
@@ -153,12 +187,18 @@ test('on the home page and /play, never on a game page; the old card left /play'
 
 test('bottom-left, off the edge with room to pull, clear of the safe areas; lifted above the bars and notes there, never hidden', () => {
     const css = read('src/app/globals.css');
-    // The ship's centre (dock + 28px) stands more than PULL_MAX from the left and the bottom edge.
+    // At rest in the corner (its tab on the left still on the screen); out, its centre stands more than
+    // PULL_MAX from the left and the bottom edge. The CSS and SHIP_OUT agree.
     const left = css.match(/--ship-left: calc\(max\(12px, env\(safe-area-inset-left\)\) \+ (\d+)px\);/);
-    const bottom = css.match(/--ship-bottom: calc\(max\(16px, env\(safe-area-inset-bottom\)\) \+ (\d+)px\);/);
-    assert.ok(left && bottom, 'the dock position is in --ship-left / --ship-bottom');
-    assert.ok(12 + Number(left[1]) + 28 >= PULL_MAX + 8, `room to the left: ${12 + Number(left[1]) + 28}px`);
-    assert.ok(16 + Number(bottom[1]) + 28 >= PULL_MAX + 8, `room below: ${16 + Number(bottom[1]) + 28}px`);
+    assert.match(css, /--ship-bottom: max\(16px, env\(safe-area-inset-bottom\)\);/);
+    assert.ok(left && Number(left[1]) <= 24, 'resting near the corner');
+    assert.match(css, new RegExp(`--ship-out-x: ${SHIP_OUT.x}px;`));
+    assert.match(css, new RegExp(`--ship-out-y: ${SHIP_OUT.y}px;`));
+    assert.ok(12 + Number(left[1]) + 28 + SHIP_OUT.x >= PULL_MAX + 8, `room to the left when out: ${12 + Number(left![1]) + 28 + SHIP_OUT.x}px`);
+    assert.ok(16 + 28 + SHIP_OUT.y >= PULL_MAX + 8, `room below when out: ${16 + 28 + SHIP_OUT.y}px`);
+    assert.match(css, /\.chip-ship-dock\[data-out\] \.chip-ship-arm \{\s*transform: translate\(var\(--ship-out-x\), calc\(-1 \* var\(--ship-out-y\)\)\);/);
+    assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.chip-ship-arm \{ transition: none; \}/);
+    assert.match(css, /\.chip-ship-dock\[data-out\] \.chip-ship-bubble \{\s*bottom: calc\(var\(--ship-bottom\) \+ var\(--ship-out-y\) \+ 68px\);/);
     assert.match(css, /\.chip-ship-dock \{[^}]*left: var\(--ship-left\);[^}]*bottom: var\(--ship-bottom\);/);
     assert.doesNotMatch(css, /\[data-corner-busy\][^{]*\.chip-ship-dock \{\s*display: none;/);
     assert.match(css, /html\[data-ship-lifted\] \.chip-ship-dock \{\s*bottom: max\(var\(--ship-bottom\), var\(--ship-lift\)\);/);

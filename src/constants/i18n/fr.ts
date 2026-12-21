@@ -6129,7 +6129,7 @@ const fr: Catalogue = {
     "studio.err.rights":
         "Il manque encore la partie droits : cochez « aucun droit en conflit » et acceptez les conditions ; un jeu open source doit avoir une licence acceptée.",
     "chipShip.label":
-        "Le 9KShip de Chip : tire-le vers l’arrière puis lâche pour lancer une étoile vers un jeu ; plus tu tires, plus elle va loin. Ou utilise les flèches, + / − pour changer la distance, et Entrée",
+        "Le 9KShip de Chip : tire-le vers l’arrière puis lâche pour lancer une étoile vers un jeu, ou utilise les flèches et Entrée",
     "chipShip.fold":
         "Ranger le 9KShip",
     "chipShip.unfold":
