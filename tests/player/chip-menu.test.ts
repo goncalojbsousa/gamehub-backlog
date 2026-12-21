@@ -107,3 +107,12 @@ test('the tab bar is on the four Chip pages', () => {
     assert.match(tabs, /overflow-x-auto/);
     assert.match(tabs, /aria-current=\{on \? 'page' : undefined\}/);
 });
+
+test('a lazy navbar part cut short by a page change is caught, not thrown (WebKit ChunkLoadError)', () => {
+    const links = read('src/components/navbar/navbar-links.tsx');
+    // The idle import of the menu panels: a failure is swallowed and the next press asks again.
+    assert.match(links, /load\(\)\.then\(\(c\) => setComp\(\(\) => c\), \(\) => \{\}\)/);
+    assert.doesNotMatch(links, /void load\(\)\.then/);
+    // The guest age sheet falls back to nothing rather than an error.
+    assert.match(links, /import\("@\/src\/components\/age\/guest-age-ask"\)\.catch\(/);
+});

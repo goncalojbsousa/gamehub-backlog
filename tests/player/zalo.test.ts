@@ -118,6 +118,34 @@ test('if even the id is withheld, sign-in is refused, not filed under a random i
     }
 });
 
+test('a -501 answer that still carries the id signs in at once, without the error fields', async () => {
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+        const { calls, impl } = sequence({ id: '888', error: -501, message: 'Personal information is limited due to IP address not inside Vietnam' });
+        const res = await zaloFetch('a', 'b', impl, undefined)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+        assert.equal(res.status, 200);
+        assert.deepEqual(await res.json(), { id: '888' });
+        assert.equal(calls.length, 1);
+    } finally {
+        console.warn = warn;
+    }
+});
+
+test('the id-only retry may answer -501 too: its id is still enough', async () => {
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+        const { calls, impl } = sequence({ error: -501, message: 'limited' }, { id: '999', error: -501, message: 'limited' });
+        const res = await zaloFetch('a', 'b', impl, undefined)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+        assert.equal(res.status, 200);
+        assert.equal((await res.json()).id, '999');
+        assert.equal(calls.length, 2);
+    } finally {
+        console.warn = warn;
+    }
+});
+
 test('other Zalo errors are not retried', async () => {
     const err = console.error;
     console.error = () => {};

@@ -4,6 +4,7 @@
  * admin's one action: take a planet off the map. Never who reported, never
  * the group's members. Server only; `groupReports` is pure.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 

@@ -3,6 +3,7 @@
  * Opt-in only; one reminder a day at 19:00 Vietnam time for the daily
  * challenge; never to an under-18 account between 22:00 and 06:00.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { isLocaleCode } from '@/src/constants/locales';
 

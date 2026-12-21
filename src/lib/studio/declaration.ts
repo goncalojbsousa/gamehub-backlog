@@ -3,6 +3,7 @@
  * on what Poki, CrazyGames and itch.io ask of developers and on how F-Droid
  * and Flathub check open-source licences. Client-safe.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { optionalUrl, paragraph, text } from './fields';
 

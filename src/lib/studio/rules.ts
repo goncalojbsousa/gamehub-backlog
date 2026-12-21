@@ -3,6 +3,7 @@
  * the tests. Invite codes reuse the friend-group alphabet but a different
  * hash prefix (./codes), so a friend code can never open a studio. Client-safe.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { SKILLS } from '@/src/lib/player/skillMeta';
 import { AGE_RATINGS } from '@/src/lib/admin/curation';

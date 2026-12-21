@@ -8,6 +8,7 @@
  * Release notes of each build belong to G1 (updating a live game): when that
  * lands, its notes can join the same list on the game page with `kind: 'release'`.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 
 export const DEVLOG_MIN = 10;

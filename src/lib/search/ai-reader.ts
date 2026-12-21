@@ -1,5 +1,6 @@
 import 'server-only';
-import { z } from 'zod/v4';
+import '@/src/lib/zod-jitless';
+import { z } from 'zod';
 import { ASK_VALUES, emptyAsk, type Ask, type AskValue, type Genre, type Skill } from './ask';
 import type { Provider } from './finder-model';
 import { askModel, provider } from '@/src/lib/ai/provider';

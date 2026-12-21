@@ -99,19 +99,24 @@ export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fe
                 return { res, data: (await res.json().catch(() => ({}))) as ZaloProfile };
             };
             let { res, data } = await ask(url);
+            const firstHadId = Boolean(data.id);
             // -501: Zalo gives name and picture only to callers with a Vietnamese IP, and
-            // Vercel has no region in Vietnam. Ask once more for the id alone, which is all
-            // sign-in needs; the player can set a name on Game9K afterwards.
-            if (data.error === ZALO_OUTSIDE_VIETNAM) {
+            // Vercel has no region in Vietnam. An answer that still carries the id is enough
+            // to sign in; without it, ask once more for the id alone. The player can set a
+            // name on Game9K afterwards.
+            if (data.error === ZALO_OUTSIDE_VIETNAM && !data.id) {
                 console.warn('[auth][zalo] profile withheld outside Vietnam, asking for the id only');
                 ({ res, data } = await ask(ZALO_ID_URL));
             }
-            if (!res.ok || (typeof data.error === 'number' && data.error !== 0) || !data.id) {
+            const limitedWithId = data.error === ZALO_OUTSIDE_VIETNAM && Boolean(data.id);
+            if (!res.ok || (typeof data.error === 'number' && data.error !== 0 && !limitedWithId) || !data.id) {
                 // Zalo's own code and message only (never the token), so the cause shows in the server log.
-                console.error('[auth][zalo] profile request failed', { status: res.status, error: data.error ?? null, message: data.message ?? null, hasId: Boolean(data.id), relay: Boolean(relay) });
+                console.error('[auth][zalo] profile request failed', { status: res.status, error: data.error ?? null, message: data.message ?? null, hasId: Boolean(data.id), firstHadId, relay: Boolean(relay) });
                 return json({ error: 'invalid_token', error_description: data.message ?? 'Zalo profile request failed' }, 401);
             }
-            return json(data);
+            if (limitedWithId) console.warn('[auth][zalo] signed in with the id only (profile limited outside Vietnam)');
+            const { error: _error, message: _message, ...profile } = data;
+            return json(profile);
         }
 
         return fetchImpl(input, init);

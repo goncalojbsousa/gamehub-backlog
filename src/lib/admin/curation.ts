@@ -3,6 +3,7 @@
  * GameCuration row, and the order the queue is shown in. Pure, shared by the
  * API and the tests.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { SKILLS } from '@/src/lib/player/skillMeta';
 import type { TrialAdvice } from '@/src/lib/catalog/shared';

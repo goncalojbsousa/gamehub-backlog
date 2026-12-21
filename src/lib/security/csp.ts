@@ -21,8 +21,10 @@
  * Known report (QA crawl 20/12/2026, 80 pages): `script-src eval` on 62 pages,
  * from Zod 4 probing `Function("")` to pick its fast parser. Harmless: under an
  * enforced policy the probe fails and Zod parses without eval. /api/csp-report
- * sums these into one line every 10 minutes. Turning the probe off in the browser
- * (z.config({ jitless: true }) in instrumentation-client) cost 15 kB on every page.
+ * sums these into one line every 10 minutes. Since 21/12/2026 every browser module
+ * that makes a schema imports src/lib/zod-jitless.ts first, which turns the probe
+ * off (z.config({ jitless: true })) only where Zod is loaded: no cost on pages
+ * without Zod. tests/player/zod-jitless.test.ts keeps every import in line.
  */
 
 export const CSP_REPORT_PATH = '/api/csp-report';
