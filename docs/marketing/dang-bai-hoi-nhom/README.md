@@ -5,6 +5,7 @@ Lập ngày 19/12/2026. Bộ tài liệu này để **chủ dự án tự đăng
 | File | Nội dung |
 | --- | --- |
 | [bai-moi-2026-12-21.md](bai-moi-2026-12-21.md) | **Dùng bản này trước.** Cập nhật 21/12: tính năng mới (21 game tự làm, phi thuyền 9KShip, Xe ủi tuyết 4 người, Mùa Giáng Sinh, Tết, bảng xếp hạng, ba mẹ đồng hành), 8 bài mẫu mới, link UTM, lịch đăng tới 10/01 |
+| [bai-chip-2026-12-21.md](bai-chip-2026-12-21.md) | Bài xoay quanh chú cáo Chip: phi thuyền 9KShip, trang Chip, Chip Taxi Xếp Xe, Chip Giao Hàng, phim Chip có giọng đọc (dòng ghi nguồn giọng bắt buộc), trả lời bình luận về Chip |
 | [danh-sach-nhom.md](danh-sach-nhom.md) | 57 nhóm/cộng đồng: link, quy mô, luật đăng, mức phù hợp, bài mẫu dùng cho từng nơi |
 | [bai-mau-vi.md](bai-mau-vi.md) | Bài mẫu tiếng Việt (Facebook game chung, phụ huynh, làm game; Voz; Tinhte; Spiderum; Discord), bảng điều được nói, link UTM, ảnh đính kèm |
 | [bai-mau-en.md](bai-mau-en.md) | Bài mẫu tiếng Anh (Reddit, Show HN, Product Hunt, DEV.to, Discord quốc tế) |
