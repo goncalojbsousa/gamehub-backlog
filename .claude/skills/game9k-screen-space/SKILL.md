@@ -99,6 +99,7 @@ Poki và CrazyGames không để chỗ trống: trên laptop lưới chạy gầ
 - Dòng danh sách `py-2.5`, ảnh đại diện `h-8 w-8`, số liệu lớn `text-xl font-bold`, nhãn `text-xs uppercase tracking-wide`.
 - Một ý một lần: không lặp tiêu đề trang trong thẻ, không đoạn giải thích dài hai dòng khi một dòng `text-xs` đủ.
 - Đầu trang gọn: link quay lại + toạ độ/nhãn trên một hàng (`lg:order-last lg:ml-auto` đẩy nhãn sang phải), tiêu đề + số liệu ngắn trên hàng kế.
+- **Trang chơi game: không có hàng nào phía trên khung game** (chủ dự án, 21/12/2026, theo Poki và CrazyGames). Khung game nằm ngay dưới thanh điều hướng; tên game (`<h1>`, truncate, chữ nhỏ dần theo độ dài) cùng thể loại, tuổi, chia sẻ, ghim, 4 nút trạng thái và về kho game nằm trên **một dòng** ngay dưới khung (`data-testid="game-bar"`). Ở điện thoại dòng đó chỉ giữ tên, tuổi, chia sẻ; ghim, trạng thái và về kho game xuống dưới các nút chơi.
 - Vùng chạm: nút và link đứng riêng `min-h-11`; QR nhỏ lại (120px) khi nằm trong cột phụ.
 
 ## 8. Không khoảng trống chết

@@ -37,7 +37,8 @@ function publish(identity: Identity, pins: PinnedRecord[]) {
     listeners.forEach((fn) => fn(pins));
 }
 
-export function PinButton({ gameSlug, className = '' }: { gameSlug: string; className?: string }) {
+/** `compact`: a 44px icon button (name in aria-label and tooltip); the notice floats below it. */
+export function PinButton({ gameSlug, className = '', compact = false }: { gameSlug: string; className?: string; compact?: boolean }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -86,20 +87,32 @@ export function PinButton({ gameSlug, className = '' }: { gameSlug: string; clas
         }
     };
 
+    const label = pinned ? t('pin.remove') : t('pin.add');
     return (
-        <span className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
+        <span className={`${compact ? 'relative inline-flex shrink-0' : 'inline-flex flex-wrap items-center gap-2'} ${className}`}>
             <button
                 type="button"
                 onClick={() => void toggle()}
                 disabled={busy}
                 aria-pressed={pinned}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border_detail px-3 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50"
+                aria-label={compact ? label : undefined}
+                title={compact ? label : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-full border border-border_detail text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50 ${
+                    compact ? 'h-11 w-11 justify-center' : 'min-h-9 px-3'
+                }`}
             >
                 {pinned ? <BsPinFill aria-hidden="true" /> : <BsPin aria-hidden="true" />}
-                {pinned ? t('pin.remove') : t('pin.add')}
+                {compact ? null : label}
             </button>
             {notice ? (
-                <span role="status" className="text-xs text-color_text_sec">
+                <span
+                    role="status"
+                    className={
+                        compact
+                            ? 'absolute left-0 top-full z-10 mt-1 w-max max-w-[16rem] rounded-md border border-border_detail bg-color_sec px-2 py-1 text-xs text-color_text_sec shadow'
+                            : 'text-xs text-color_text_sec'
+                    }
+                >
                     {notice}
                 </span>
             ) : null}

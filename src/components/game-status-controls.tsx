@@ -24,7 +24,11 @@ const STATUS_OPTIONS = [
     { value: 'Plan to play', key: 'status.planToPlay', Icon: FaList },
 ] as const;
 
-export function GameStatusControls({ target }: { target: GameTarget }) {
+/**
+ * `compact`: icon-only 44px buttons on every screen (the name in aria-label and the
+ * tooltip), so the four fit on the play page's one-row header.
+ */
+export function GameStatusControls({ target, compact = false }: { target: GameTarget; compact?: boolean }) {
     const { isAuthenticated } = useUser();
     const { t } = useLanguage();
 
@@ -64,7 +68,7 @@ export function GameStatusControls({ target }: { target: GameTarget }) {
     };
 
     return (
-        <div className="flex flex-wrap gap-3">
+        <div className={`flex flex-wrap ${compact ? 'gap-2 lg:flex-nowrap' : 'gap-3'}`}>
             {STATUS_OPTIONS.map(({ value, key, Icon }) => {
                 const active = currentStatus === value;
                 return (
@@ -73,9 +77,10 @@ export function GameStatusControls({ target }: { target: GameTarget }) {
                         onClick={() => handleStatusUpdate(value)}
                         disabled={isUpdating}
                         aria-pressed={active}
-                        className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 px-4 py-3 font-medium transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none ${
+                        aria-label={compact ? t(key) : undefined}
+                        className={`flex cursor-pointer items-center gap-2 rounded-lg border-2 font-medium ${compact ? 'h-11 w-11 shrink-0 justify-center' : 'px-4 py-3'} transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none ${
                             active
-                                ? 'scale-105 border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
+                                ? `${compact ? '' : 'scale-105 '}border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg`
                                 : 'border-border_detail bg-color_sec text-color_text hover:border-color_reverse_sec hover:bg-color_hover'
                         } ${isUpdating ? 'cursor-not-allowed opacity-50' : ''}`}
                         title={active ? t('status.remove') : `${t('status.set')} ${t(key)}`}
@@ -85,7 +90,7 @@ export function GameStatusControls({ target }: { target: GameTarget }) {
                         ) : (
                             <Icon className="h-5 w-5" />
                         )}
-                        <span className="hidden text-sm xl:inline">{t(key)}</span>
+                        {compact ? null : <span className="hidden text-sm xl:inline">{t(key)}</span>}
                     </button>
                 );
             })}

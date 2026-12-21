@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from '@/src/components/locale-link';
 import dynamic from 'next/dynamic';
 import { useRouter } from '@/src/lib/i18n/locale-router';
-import { BsShare } from 'react-icons/bs';
+import { BsGrid, BsShare } from 'react-icons/bs';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
@@ -531,59 +531,33 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
         session.dismissReviewPrompt();
     };
 
+    // Pin, the four backlog statuses and the way back: in the title bar from `lg`, under the play
+    // controls on phones and tablets (where the title bar keeps only title, age and share).
+    const backlogControls = (
+        <>
+            <PinButton gameSlug={game.id} compact />
+            <GameStatusControls target={target} compact />
+            {/* Deliberately no "Mở tab mới" link here: the game is meant to be played in the frame
+                above, and a second button to leave the page is an exit from the experience. */}
+            <Link
+                href="/play"
+                aria-label={t('play.backToCatalog')}
+                title={t('play.backToCatalog')}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border_detail px-3 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none lg:px-0 2xl:px-3"
+            >
+                <BsGrid aria-hidden className="2xl:hidden" />
+                <span className="whitespace-nowrap lg:hidden 2xl:inline">{t('play.backToCatalog')}</span>
+            </Link>
+        </>
+    );
+
     return (
         <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200">
             <Navbar />
 
-            {/* On phones the game comes right after its title; controls and facts follow it. */}
-            <div className="container mx-auto flex flex-col px-4 py-6 lg:block lg:px-8">
-                {/* Header: title, provenance, backlog controls */}
-                <div className="contents lg:mb-6 lg:flex lg:items-start lg:justify-between lg:gap-4">
-                    <div className="mb-4 min-w-0 flex-1 lg:mb-0">
-                        {/* One line whatever the length, so the game frame starts higher: the longer
-                            the name, the smaller the font (no script, so no layout shift), and an
-                            ellipsis with the full name on hover for the very longest. */}
-                        <h1
-                            title={gameTitle(game, t)}
-                            className={`mb-2 truncate font-bold leading-snug text-color_text ${titleSizeClass(gameTitle(game, t))}`}
-                        >
-                            {gameTitle(game, t)}
-                        </h1>
-                        <div className="flex flex-wrap items-center gap-4 text-sm">
-                            <span className="rounded-full bg-color_reverse_sec px-3 py-1 font-medium text-color_main">
-                                {categoryLabel(game.category, t)}
-                            </span>
-                            {age > 0 ? (
-                                <span className="rounded-full border border-border_detail px-3 py-1 font-medium text-color_text">{age}+</span>
-                            ) : null}
-                            <PinButton gameSlug={game.id} />
-                            <button
-                                type="button"
-                                onClick={() => share('game')}
-                                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-border_detail px-3 py-1 font-medium text-color_text hover:bg-color_hover"
-                            >
-                                <BsShare aria-hidden />
-                                {t('share.title')}
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="order-3 mt-8 flex flex-col gap-3 lg:order-none lg:mt-0">
-                        <GameStatusControls target={target} />
-                        <div className="flex flex-wrap items-center gap-2">
-                            {/* Deliberately no "Mở tab mới" link here: the game is meant to be
-                                played in the frame below, and a second button to leave the page is
-                                an exit from the experience rather than part of it. */}
-                            <Link
-                                href="/play"
-                                className="rounded-lg border border-border_detail px-3 py-2 text-sm font-medium text-color_text transition-colors duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
-                            >
-                                {t('play.backToCatalog')}
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-
+            {/* The game comes first, right under the navbar, as on Poki and CrazyGames; its title,
+                facts and backlog controls sit in the bar under it. */}
+            <div className="container mx-auto flex flex-col px-4 py-4 lg:block lg:px-8">
                 <div className="order-2 grid grid-cols-1 gap-8 lg:order-none lg:grid-cols-4">
                     {/* Facts column, mirroring the IGDB page's sidebar */}
                     <aside className="order-last space-y-6 lg:col-span-1">
@@ -706,7 +680,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             <TimeGuardPanel state={guard.state} onDismissWarn={guard.dismissWarn} onDismissNudge={guard.dismissNudge} />
 
                             {/* Until the frame mounts, a box of its size holds the place: nothing under it jumps (CLS). */}
-                            {(!mounted || ageUnknown) && <div aria-hidden className="h-[70vh] min-h-[420px] w-full lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]" />}
+                            {(!mounted || ageUnknown) && <div aria-hidden className="h-[70vh] min-h-[420px] w-full lg:h-[calc(100dvh-15rem)] lg:min-h-[480px]" />}
                             {mounted && kidBlocked && <KidBlocked />}
                             {/* The frame stays mounted however long it loads. */}
                             {mounted && !stopped && !waiting && !kidBlocked && !ageUnknown && (
@@ -722,10 +696,41 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     referrerPolicy={own ? 'strict-origin-when-cross-origin' : 'no-referrer'}
                                     sandbox={sandbox.sandbox}
                                     // On a laptop the frame leaves room for the toolbar below it, so "Toàn màn hình" is on the first screen (1440x900).
-                                    className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0 lg:h-[calc(100dvh-19rem)] lg:min-h-[480px]'}
+                                    className={theater ? 'min-h-0 w-full flex-1 border-0' : 'h-[70vh] min-h-[420px] w-full border-0 lg:h-[calc(100dvh-15rem)] lg:min-h-[480px]'}
                                     style={{ filter: colorVisionFilter(colorVision) }}
                                 />
                             )}
+                        </div>
+
+                        {/* Title bar under the game, as on CrazyGames: ONE row whatever the screen or the
+                            name, so the game keeps the space above it. The title takes what is left
+                            and truncates (smaller font for longer names, full name on hover); every
+                            other control keeps its 44px. From lg the backlog controls (pin, status,
+                            back) join it on the right; on phones they come after the play controls. */}
+                        <div data-testid="game-bar" className="mt-2 flex min-w-0 items-center gap-2">
+                            <h1
+                                title={gameTitle(game, t)}
+                                className={`min-w-0 flex-1 truncate font-bold leading-snug text-color_text ${titleSizeClass(gameTitle(game, t))}`}
+                            >
+                                {gameTitle(game, t)}
+                            </h1>
+                            <span className="hidden shrink-0 whitespace-nowrap rounded-full bg-color_reverse_sec px-3 py-1 text-sm font-medium text-color_main sm:inline-flex">
+                                {categoryLabel(game.category, t)}
+                            </span>
+                            {age > 0 ? (
+                                <span className="shrink-0 whitespace-nowrap rounded-full border border-border_detail px-2.5 py-1 text-sm font-medium text-color_text">{age}+</span>
+                            ) : null}
+                            <button
+                                type="button"
+                                onClick={() => share('game')}
+                                aria-label={t('share.title')}
+                                title={t('share.title')}
+                                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border_detail text-sm font-medium text-color_text hover:bg-color_hover 2xl:px-3"
+                            >
+                                <BsShare aria-hidden />
+                                <span className="hidden whitespace-nowrap 2xl:inline">{t('share.title')}</span>
+                            </button>
+                            {wide ? backlogControls : null}
                         </div>
 
                         {/* Controls under the game, as on Poki: big enough for a thumb. */}
@@ -774,6 +779,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </Link>
                             )}
                         </div>
+                        {wide === false ? <div className="mt-3 flex flex-wrap items-center gap-2">{backlogControls}</div> : null}
                         {own ? (
                             <OwnGameStrip
                                 gameSlug={game.id}
