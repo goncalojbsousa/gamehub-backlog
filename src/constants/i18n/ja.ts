@@ -6135,11 +6135,7 @@ const ja: Catalogue = {
     "seo.press.description":
         "Game9K の概要、ロゴ、マスコットの Chip、スクリーンショット、紹介文、プレスリリース。Game9K はベトナム発の無料 HTML5 ゲームポータルです。",
     "chipShip.label":
-        "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。矢印キーと Enter でも操作できます",
-    "chipShip.fold":
-        "9KShip をしまう",
-    "chipShip.unfold":
-        "Chip の 9KShip を出す",
+        "Chip の 9KShip：タップすると画面のどれかのゲームへ星が飛びます。うしろに引いて離すと自分でねらえます。矢印キーと Enter でも操作できます",
     "chipShip.game.hint":
         "宇宙船をうしろに引いて離してね。長く引くほど星は遠くまで飛び、近くのマスをこえて光るゲームのマスへ。キーボード：矢印でマスを選び、+ / − で遠く・近く、Enter で星を飛ばします。",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const ja: Catalogue = {
         "もう一度飛ばす",
     "chipShip.game.close":
         "閉じる",
-    "chipShip.game.list":
-        "画面に見えているゲーム",
     "age.backToPage":
         "前のページに戻る",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const ja: Catalogue = {
         "Chipに聞く",
     "nav.chip.ship":
         "星を飛ばす",
+    "chipShip.game.dash":
+        "Chip が {title} へ星を飛ばします",
 };
 
 export default ja;

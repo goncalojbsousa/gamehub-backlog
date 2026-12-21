@@ -628,9 +628,9 @@ html[data-kid] li:has(> * > [data-tp]) {
  */
 /* Plain classes rather than Tailwind in the component: the button is in the first load of /,
    whose JS budget is nearly full, and CSS here costs it nothing. */
-/* Trượt ra khi chạm (owner 21/12/2026): the ship rests in the corner, over nothing (20px in from 12px
-   so its tuck tab on the left stays on the screen). Touched, it slides out by --ship-out-x/y (the same
-   numbers as SHIP_OUT in gesture.ts) to its aiming spot, centre 108px from the left and the bottom on a
+/* Trượt ra khi chạm (owner 21/12/2026): the ship rests in the corner, over nothing (20px in from 12px,
+   which leaves room for a full pull once it is out; the tuck tab is gone since 21/12/2026). Touched, it
+   slides out by --ship-out-x/y (the same numbers as SHIP_OUT in gesture.ts) to its aiming spot, centre 108px from the left and the bottom on a
    390×844 phone: more than PULL_MAX (96px, aim.ts) both ways, so a full pull stays on the screen. */
 :root {
   --ship-left: calc(max(12px, env(safe-area-inset-left)) + 20px);
@@ -653,7 +653,7 @@ html[data-kid] li:has(> * > [data-tp]) {
 html[data-ship-lifted] .chip-ship-dock {
   bottom: max(var(--ship-bottom), var(--ship-lift));
 }
-/* The ship and its tab slide together; the dock, and the canvas and note fixed inside it, never move. */
+/* The ship slides; the dock, and the canvas and note fixed inside it, never move. */
 .chip-ship-arm {
   position: absolute;
   inset: 0;
@@ -689,46 +689,7 @@ html[data-ship-lifted] .chip-ship-dock {
   width: 42px;
   height: 48px;
 }
-.chip-ship-tucked {
-  width: 44px;
-  height: 44px;
-  opacity: 0.9;
-}
-.chip-ship-tucked img {
-  width: 26px;
-  height: 30px;
-}
-/* The tuck button: a 44px tab on the ship's left side (owner 20/12/2026: it was on the right), level
-   with the ship and under its rim, so the two read as one shape and nothing sits over the page above
-   the ship. Its "‹" points at the edge it tucks the ship into. */
-.chip-ship-btn {
-  z-index: 1;
-}
-.chip-ship-tuck {
-  pointer-events: auto;
-  position: absolute;
-  top: 6px;
-  right: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 44px;
-  height: 44px;
-  padding-left: 10px;
-  border: 1px solid var(--border_detail);
-  border-right: 0;
-  border-radius: 9999px 0 0 9999px;
-  background: var(--color_sec);
-  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.3);
-  color: var(--color_text_sec);
-  font-size: 18px;
-  line-height: 1;
-}
-.chip-ship-tuck:hover {
-  color: var(--color_text);
-}
-.chip-ship-btn:focus-visible,
-.chip-ship-tuck:focus-visible {
+.chip-ship-btn:focus-visible {
   outline: 2px solid var(--color_accent);
   outline-offset: 2px;
 }

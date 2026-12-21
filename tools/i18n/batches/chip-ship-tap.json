@@ -1,0 +1,30 @@
+{
+  "chipShip.label": [
+    "9KShip của Chip: chạm để phóng sao tới một game bất kỳ trên màn hình, kéo ngược rồi thả để tự nhắm, hoặc dùng phím mũi tên và Enter",
+    "Chip's 9KShip: tap to send a star to any game on the screen, pull back and let go to aim it yourself, or use the arrow keys and Enter",
+    "Chip 的 9KShip：轻点一下，星星会飞向屏幕上任意一个游戏；向后拉再松手可以自己瞄准；也可以使用方向键和 Enter",
+    "La 9KShip de Chip: toca para lanzar una estrella a cualquier juego de la pantalla, tira hacia atrás y suelta para apuntar tú, o usa las flechas y Enter",
+    "Chip का 9KShip: टैप करें तो तारा स्क्रीन पर किसी भी गेम तक जाएगा, खुद निशाना लगाने के लिए पीछे खींचकर छोड़ें, या तीर कुंजियाँ और Enter इस्तेमाल करें",
+    "مركبة 9KShip الخاصة بـ Chip: انقر لإطلاق نجمة نحو أي لعبة على الشاشة، أو اسحبها للخلف ثم اتركها لتصوّب بنفسك، أو استخدم مفاتيح الأسهم وEnter",
+    "Le 9KShip de Chip : touche pour lancer une étoile vers n’importe quel jeu de l’écran, tire vers l’arrière puis lâche pour viser toi-même, ou utilise les flèches et Entrée",
+    "A 9KShip do Chip: toque para lançar uma estrela até qualquer jogo da tela, puxe para trás e solte para mirar você mesmo, ou use as setas e Enter",
+    "9KShip, корабль Chip: коснись, чтобы звезда полетела к любой игре на экране, оттяни назад и отпусти, чтобы прицелиться самому, или используй стрелки и Enter",
+    "Chip の 9KShip：タップすると画面のどれかのゲームへ星が飛びます。うしろに引いて離すと自分でねらえます。矢印キーと Enter でも操作できます",
+    "Chip의 9KShip: 탭하면 화면에 있는 아무 게임으로 별이 날아가요. 뒤로 당겼다 놓으면 직접 조준할 수 있어요. 화살표 키와 Enter로도 할 수 있어요",
+    "La 9KShip di Chip: tocca per lanciare una stella verso un gioco qualsiasi sullo schermo, tira indietro e lascia per mirare tu, oppure usa le frecce e Invio"
+  ],
+  "chipShip.game.dash": [
+    "Chip phóng sao tới {title}",
+    "Chip sends a star to {title}",
+    "Chip 把星星送往 {title}",
+    "Chip lanza una estrella hacia {title}",
+    "Chip तारा {title} की ओर भेज रहा है",
+    "يطلق Chip نجمة نحو {title}",
+    "Chip lance une étoile vers {title}",
+    "Chip lança uma estrela até {title}",
+    "Chip запускает звезду к {title}",
+    "Chip が {title} へ星を飛ばします",
+    "Chip이 {title}(으)로 별을 보내요",
+    "Chip lancia una stella verso {title}"
+  ]
+}

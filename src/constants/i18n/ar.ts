@@ -6135,11 +6135,7 @@ const ar: Catalogue = {
     "seo.press.description":
         "معلومات سريعة وشعار وتميمة Chip ولقطات شاشة ونصوص تعريفية جاهزة وبيان صحفي عن Game9K، بوابة ألعاب HTML5 مجانية من فيتنام.",
     "chipShip.label":
-        "مركبة 9KShip الخاصة بـ Chip: اسحبها للخلف ثم اتركها لإطلاق نجمة نحو مربع لعبة، أو استخدم مفاتيح الأسهم وEnter",
-    "chipShip.fold":
-        "إخفاء 9KShip",
-    "chipShip.unfold":
-        "إظهار مركبة 9KShip الخاصة بـ Chip",
+        "مركبة 9KShip الخاصة بـ Chip: انقر لإطلاق نجمة نحو أي لعبة على الشاشة، أو اسحبها للخلف ثم اتركها لتصوّب بنفسك، أو استخدم مفاتيح الأسهم وEnter",
     "chipShip.game.hint":
         "اسحب المركبة للخلف ثم اتركها: كلما طال السحب طارت النجمة أبعد، فوق المربعات القريبة حتى مربع اللعبة المضيء. لوحة المفاتيح: الأسهم لاختيار مربع، و+ / − للأبعد أو الأقرب، وEnter لإطلاق النجمة.",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const ar: Catalogue = {
         "إطلاق مرة أخرى",
     "chipShip.game.close":
         "إغلاق",
-    "chipShip.game.list":
-        "الألعاب الظاهرة على الشاشة",
     "age.backToPage":
         "العودة إلى الصفحة السابقة",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const ar: Catalogue = {
         "اسأل Chip",
     "nav.chip.ship":
         "أطلق نجمة",
+    "chipShip.game.dash":
+        "يطلق Chip نجمة نحو {title}",
 };
 
 export default ar;
