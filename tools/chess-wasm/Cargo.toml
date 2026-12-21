@@ -1,0 +1,21 @@
+[package]
+name = "chess-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Game9K chess engine (port of public/g/chess-core.js) for WebAssembly"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false

@@ -371,7 +371,7 @@
         return list;
     }
     function quiesce(s, alpha, beta, ply, ctx) {
-        if ((++ctx.nodes & 1023) === 0 && ctx.now() > ctx.deadline && ctx.canStop) ctx.stop = true;
+        if ((++ctx.nodes & 1023) === 0 && (ctx.nodes >= ctx.maxNodes || ctx.now() > ctx.deadline) && ctx.canStop) ctx.stop = true;
         if (ctx.stop) return 0;
         var stand = ctx.ev(s) * s.turn;
         if (stand >= beta) return stand;
@@ -390,7 +390,7 @@
         return alpha;
     }
     function negamax(s, depth, alpha, beta, ply, ctx) {
-        if ((++ctx.nodes & 1023) === 0 && ctx.now() > ctx.deadline && ctx.canStop) ctx.stop = true;
+        if ((++ctx.nodes & 1023) === 0 && (ctx.nodes >= ctx.maxNodes || ctx.now() > ctx.deadline) && ctx.canStop) ctx.stop = true;
         if (ctx.stop) return 0;
         var check = inCheck(s);
         if (check) depth++;
@@ -423,8 +423,11 @@
         { depth: 5, quiet: true, noise: 0, ms: 1400 },
     ];
     /**
-     * Nước của máy. opts: { now, random } để test chạy được định trước.
+     * Nước của máy. opts: { now, random } để test chạy được định trước;
+     * opts.stats (nếu có) nhận số node đã xét và độ sâu đã xong (để so với bản WASM, tools/chess-wasm).
      * Mức có noise: chấm từng nước ở gốc rồi cộng nhiễu, nên mức dễ đôi khi đi chưa tốt.
+     * Hồ sơ có nodes: ngoài giới hạn thời gian còn dừng khi đã xét đủ chừng ấy node (sau độ sâu 1),
+     * để độ khó như nhau trên máy nhanh hay chậm (docs/research/chess-wasm-thu-2026-12.md). Chưa hồ sơ nào bật.
      */
     function bestMove(state, level, opts) {
         var o = opts || {}, L = level && typeof level === 'object' ? level : LEVELS[level] || LEVELS[1];
@@ -433,7 +436,7 @@
         var s = clone(state), moves = legalMoves(s);
         if (!moves.length) return null;
         if (moves.length === 1) return moves[0];
-        var ctx = { nodes: 0, stop: false, canStop: false, deadline: now() + (o.ms || L.ms), now: now, quiet: L.quiet, qmax: 10, ev: evaluate, killers: L.killers ? [] : null };
+        var ctx = { nodes: 0, maxNodes: L.nodes || Infinity, stop: false, canStop: false, deadline: now() + (o.ms || L.ms), now: now, quiet: L.quiet, qmax: 10, ev: evaluate, killers: L.killers ? [] : null };
         var st = L.style;
         if (st) {
             var me = s.turn;
@@ -452,7 +455,7 @@
         var best = moves[0], scored = null;
         order(moves);
         // Tránh lặp thế khi đang hơn: máy không xin hoà khi thắng thế.
-        var ahead = evaluate(s) * s.turn > 150;
+        var ahead = evaluate(s) * s.turn > 150, reached = 0;
         for (var depth = 1; depth <= L.depth; depth++) {
             var alpha = -Infinity, results = [];
             for (var j = 0; j < moves.length; j++) {
@@ -475,6 +478,7 @@
             moves = results.map(function (r) { return r.m; });
             best = moves[0];
             ctx.canStop = true;
+            reached = depth;
             if (results[0].v > MATE - 100) break;
         }
         if (L.noise && scored) {
@@ -486,6 +490,7 @@
             });
             best = pick;
         }
+        if (o.stats) { o.stats.nodes = ctx.nodes; o.stats.depth = reached; }
         return best;
     }
 

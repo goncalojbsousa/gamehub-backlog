@@ -42,3 +42,6 @@ certificates
 # phim 08: cache dựng phim và video xuất ra (lớn)
 /tools/film/.cache/
 /tools/film/out/
+
+# Rust build output (tools/chess-wasm: commit only public/g/chess-engine.wasm)
+/tools/chess-wasm/target/

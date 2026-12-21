@@ -42,7 +42,8 @@ const APPROVED = new Set(
     press screenshots desktop phone dark texts release boilerplate
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
-    taxi head top`.split(/\s+/).filter(Boolean),
+    taxi head top
+    engine`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -58,6 +59,7 @@ const EXCEPTIONS: Record<string, string> = {
     exo: 'Exoplanets folder (public/planets/exo/), the usual short form in astronomy.',
     og: 'Open Graph, a web standard name (og-default.jpg).',
     sw: 'Service worker file name, sw.js.',
+    wasm: 'WebAssembly, a web standard name (chess-wasm.js and its chess-engine.wasm, tools/chess-wasm).',
     fx: 'Effects helper public/g/fx.js.',
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
