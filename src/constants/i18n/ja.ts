@@ -6304,6 +6304,24 @@ const ja: Catalogue = {
         "Chip の配達便",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip タクシー パズル",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Chipのメニュー",
+    "nav.chip.pages":
+        "Chipのページ",
+    "nav.chip.phone":
+        "スマホ",
+    "nav.chip.home":
+        "おうち",
+    "nav.chip.garage":
+        "ガレージ",
+    "nav.chip.family":
+        "クン一家",
+    "nav.chip.ask":
+        "Chipに聞く",
+    "nav.chip.ship":
+        "星を飛ばす",
 };
 
 export default ja;

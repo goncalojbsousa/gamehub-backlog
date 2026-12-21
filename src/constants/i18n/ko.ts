@@ -6304,6 +6304,24 @@ const ko: Catalogue = {
         "Chip 택배",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip 택시 퍼즐",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Chip의 메뉴",
+    "nav.chip.pages":
+        "Chip의 페이지",
+    "nav.chip.phone":
+        "휴대폰",
+    "nav.chip.home":
+        "집",
+    "nav.chip.garage":
+        "차고",
+    "nav.chip.family":
+        "쿤네 가족",
+    "nav.chip.ask":
+        "Chip에게 묻기",
+    "nav.chip.ship":
+        "별 날리기",
 };
 
 export default ko;

@@ -6304,6 +6304,24 @@ const fr: Catalogue = {
         "Chip Livreur",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Taxi : casse-tête de voitures",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Menu de Chip",
+    "nav.chip.pages":
+        "Pages de Chip",
+    "nav.chip.phone":
+        "Téléphone",
+    "nav.chip.home":
+        "Maison",
+    "nav.chip.garage":
+        "Garage",
+    "nav.chip.family":
+        "La famille Cún",
+    "nav.chip.ask":
+        "Demander à Chip",
+    "nav.chip.ship":
+        "Lancer une étoile",
 };
 
 export default fr;
