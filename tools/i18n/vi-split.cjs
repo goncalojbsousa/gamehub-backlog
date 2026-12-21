@@ -68,39 +68,63 @@ function groupOf(key) {
     return parts.length >= 3 ? `${parts[0]}.${parts[1]}` : parts[0];
 }
 
-/** Groups of the keys a source file names, sorted. */
-function groupsUsedBy(source, cat = catalogue()) {
-    const found = new Set();
+/**
+ * What a source file needs, as `vi-part.ts` queries, sorted: `g=<group>` for a whole group (a key
+ * finished at run time may be any key of it), `g=<group>&k=<key>,<key>` for the keys of a group
+ * the file names in full (21/12/2026: the navbar named one `search.plan.*` key and every page
+ * carried the whole group). Files naming the same keys share one module, so a string still
+ * travels once per page in the common case.
+ */
+function partsUsedBy(source, cat = catalogue()) {
+    const whole = new Map();
+    const open = new Set();
     const re = /(['"`])([A-Za-z0-9_-]+\.[A-Za-z0-9_.-]*)(?=(['"`]|\$\{))/g;
     for (const m of source.matchAll(re)) {
         const text = m[2];
         const after = source.slice(m.index + m[0].length, m.index + m[0].length + 8);
-        if (cat.strings.has(text)) found.add(groupOf(text));
+        if (cat.strings.has(text)) {
+            const g = groupOf(text);
+            if (!whole.has(g)) whole.set(g, new Set());
+            whole.get(g).add(text);
+        }
         // The start of a key finished at run time: `a.b.${x}`, 'a.b.' + x, 'a.b' + x.
-        const open = after.startsWith('${') || text.endsWith('.') || (after.startsWith(m[1]) && /^.\s*\+/.test(after));
-        if (!open) continue;
+        const isOpen = after.startsWith('${') || text.endsWith('.') || (after.startsWith(m[1]) && /^.\s*\+/.test(after));
+        if (!isOpen) continue;
         if (!cat.prefixes.has(text)) cat.prefixes.set(text, [...new Set(cat.keys.filter((k) => k.startsWith(text)).map(groupOf))]);
-        for (const g of cat.prefixes.get(text)) found.add(g);
+        for (const g of cat.prefixes.get(text)) open.add(g);
     }
-    return [...found].sort();
+    const parts = [...open].map((g) => `g=${g}`);
+    for (const [g, keys] of whole) {
+        if (open.has(g)) continue;
+        parts.push(keys.size === cat.groups.get(g).length ? `g=${g}` : `g=${g}&k=${[...keys].sort().join(',')}`);
+    }
+    return parts.sort();
 }
 
-/** webpack loader 1: append the imports of the groups this file uses. */
+/** Groups of the keys a source file names, whole or started, sorted. */
+function groupsUsedBy(source, cat = catalogue()) {
+    return [...new Set(partsUsedBy(source, cat).map((q) => new URLSearchParams(q).get('g')))].sort();
+}
+
+/** webpack loader 1: append the imports of the strings this file uses. */
 function usesLoader(source) {
     this.addDependency(VI);
     if (this.resourcePath.startsWith(I18N_DIR)) return source;
-    const groups = groupsUsedBy(source);
-    if (!groups.length) return source;
-    const lines = groups.map((g) => `import ${JSON.stringify(`${PART}?g=${g}`)};`);
+    const parts = partsUsedBy(source);
+    if (!parts.length) return source;
+    const lines = parts.map((q) => `import ${JSON.stringify(`${PART}?${q}`)};`);
     return `${source}\n${lines.join('\n')}\n`;
 }
 
-/** webpack loader 2: the strings of one group, registered for t(). */
+/** webpack loader 2: the strings of one group (all, or the keys listed in `k`), registered for t(). */
 function partLoader() {
     this.addDependency(VI);
-    const g = new URLSearchParams(this.resourceQuery.slice(1)).get('g') || '';
+    const query = new URLSearchParams(this.resourceQuery.slice(1));
+    const g = query.get('g') || '';
+    const only = query.get('k');
     const cat = catalogue();
-    const keys = cat.groups.get(g) || [];
+    const all = cat.groups.get(g) || [];
+    const keys = only ? only.split(',').filter((k) => all.includes(k)) : all;
     const strings = Object.fromEntries(keys.map((k) => [k, cat.strings.get(k)]));
     return `import { addViStrings } from ${JSON.stringify(REGISTRY)};\naddViStrings(${JSON.stringify(strings)});\n`;
 }
@@ -111,5 +135,6 @@ module.exports.partLoader = partLoader;
 module.exports.parseCatalogue = parseCatalogue;
 module.exports.groupOf = groupOf;
 module.exports.groupsUsedBy = groupsUsedBy;
+module.exports.partsUsedBy = partsUsedBy;
 module.exports.catalogue = catalogue;
 module.exports.paths = { ROOT, VI, PART, REGISTRY, I18N_DIR };
