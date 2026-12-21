@@ -10,6 +10,7 @@ import { setName } from "@/src/lib/auth/setNameServerAction";
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from '@/src/lib/prisma';
 import { generateUniqueUsername } from "./generateUniqueUsernameServerAction";
+import { syncToken } from "./sessionToken";
 // Shared with the sign-in page through providerStatus, so the buttons and the
 // registered providers are decided by exactly one predicate.
 import { isConfigured } from "./providerStatus";
@@ -291,22 +292,18 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
          * Runs when a JWT is created or updated
          */
         async jwt({ token, user, trigger, session }) {
-            // If user logs in, sync token from DB as the single source of truth
-            if (user) {
-                await clearStaleTokens();
-                const db = await prisma.user.findUnique({
-                    where: { id: user.id },
-                    select: { id: true, name: true, email: true, image: true, username: true },
-                });
-                if (db) {
-                    token.id = db.id;
-                    token.name = db.name;
-                    token.email = db.email as any;
-                    // Some adapters place image in picture; preserve both
-                    (token as any).picture = db.image;
-                    token.username = db.username as any;
-                }
-            }
+            if (user) await clearStaleTokens();
+            // Sync the token from the database, the single source of truth, on
+            // sign-in and on every session check; null clears the cookie of a
+            // deleted account (see syncToken).
+            const synced = await syncToken(token, (user?.id ?? token.id) as string | undefined, (id) =>
+                prisma.user.findUnique({
+                    where: { id },
+                    select: { id: true, name: true, email: true, image: true, username: true, role: true },
+                }),
+            );
+            if (!synced) return null;
+            token = synced;
 
             // Handle session updates (e.g., name changes)
             if (trigger === "update" && session?.name !== token.name) {
@@ -329,29 +326,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
          */
         async session({ session, token }) {
             if (!token?.id) return session;
-            try {
-                const db = await prisma.user.findUnique({
-                    where: { id: token.id as string },
-                    select: { id: true, name: true, email: true, image: true, username: true, role: true },
-                });
-                if (db) {
-                    (session.user as any).id = db.id;
-                    // For the interface only (admin menu); every admin route checks the database itself.
-                    (session.user as any).role = db.role;
-                    (session.user as any).username = db.username ?? undefined;
-                    (session.user as any).name = db.name ?? null;
-                    (session.user as any).email = db.email ?? null;
-                    (session.user as any).image = db.image ?? null;
-                }
-            } catch (e) {
-                console.error('session callback DB fetch error:', e);
-                // fallback to token
-                (session.user as any).id = token.id as string | undefined;
-                (session.user as any).username = token.username as string | undefined;
-                (session.user as any).name = (token.name as string | null) ?? null;
-                (session.user as any).email = (token.email as string | null) ?? null;
-                (session.user as any).image = (token.picture as string | null) ?? null;
-            }
+            // The jwt callback has just read the database, so the token is fresh.
+            (session.user as any).id = token.id as string;
+            // For the interface only (admin menu); every admin route checks the database itself.
+            (session.user as any).role = (token as any).role ?? undefined;
+            (session.user as any).username = (token.username as string | null) ?? undefined;
+            (session.user as any).name = (token.name as string | null) ?? null;
+            (session.user as any).email = (token.email as string | null) ?? null;
+            (session.user as any).image = (token.picture as string | null) ?? null;
             return session;
         },
     },
