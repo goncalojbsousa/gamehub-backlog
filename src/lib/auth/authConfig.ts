@@ -13,7 +13,7 @@ import { generateUniqueUsername } from "./generateUniqueUsernameServerAction";
 import { syncToken } from "./sessionToken";
 // Shared with the sign-in page through providerStatus, so the buttons and the
 // registered providers are decided by exactly one predicate.
-import { isConfigured } from "./providerStatus";
+import { isConfigured, isZaloReady } from "./providerStatus";
 
 // Debug: ensure env vars are loaded (no secrets printed)
 if (process.env.NODE_ENV !== 'production') {
@@ -62,10 +62,9 @@ const buildProviders = (req: Request | undefined) => {
     const providers = []
 
     // D1: Zalo first — most Vietnamese players have it, and it asks for no email.
-    if (isConfigured(process.env.AUTH_ZALO_ID) && isConfigured(process.env.AUTH_ZALO_SECRET)) {
-        providers.push(Zalo({ clientId: process.env.AUTH_ZALO_ID, clientSecret: process.env.AUTH_ZALO_SECRET }))
-    } else {
-        console.warn('[Auth] Zalo sign-in disabled: AUTH_ZALO_ID / AUTH_ZALO_SECRET not configured (developers.zalo.me).')
+    // Only with a relay in Vietnam (providerStatus.ts isZaloReady): without one Zalo withholds the id.
+    if (isZaloReady()) {
+        providers.push(Zalo({ clientId: process.env.AUTH_ZALO_ID as string, clientSecret: process.env.AUTH_ZALO_SECRET as string }))
     }
 
     const steamSecret = process.env.NEXTAUTH_STEAM_SECRET

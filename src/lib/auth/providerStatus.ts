@@ -22,6 +22,24 @@ export const isConfigured = (value: string | undefined): value is string => {
     return !trimmed.startsWith('REPLACE_ME')
 }
 
+/**
+ * Zalo sign-in works only through a relay in Vietnam: Zalo answers -501 and
+ * withholds even the player's id to servers outside Vietnam, and Vercel has no
+ * region there (game9k.com, 21/12/2026). Until ZALO_GRAPH_RELAY names an https
+ * relay (tools/zalo-relay/README.md), the button is hidden and the provider is
+ * not registered, so nobody lands on `error=Configuration` (owner, 21/12/2026).
+ */
+export const isZaloReady = (env: Record<string, string | undefined> = process.env): boolean => {
+    if (!isConfigured(env.AUTH_ZALO_ID) || !isConfigured(env.AUTH_ZALO_SECRET)) return false
+    const relay = env.ZALO_GRAPH_RELAY?.trim()
+    if (!relay) return false
+    try {
+        return new URL(relay).protocol === 'https:'
+    } catch {
+        return false
+    }
+}
+
 export interface AuthProviderAvailability {
     zalo: boolean
     google: boolean
@@ -36,9 +54,7 @@ export interface AuthProviderAvailability {
  * decides what Auth.js actually registers, this one decides what is offered.
  */
 export const getProviderAvailability = (): AuthProviderAvailability => ({
-    zalo:
-        isConfigured(process.env.AUTH_ZALO_ID) &&
-        isConfigured(process.env.AUTH_ZALO_SECRET),
+    zalo: isZaloReady(),
     google:
         isConfigured(process.env.AUTH_GOOGLE_ID) &&
         isConfigured(process.env.AUTH_GOOGLE_SECRET),
