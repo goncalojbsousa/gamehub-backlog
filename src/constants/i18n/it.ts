@@ -6304,6 +6304,24 @@ const it: Catalogue = {
         "Chip Corriere",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip Taxi: rompicapo delle auto",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Menu di Chip",
+    "nav.chip.pages":
+        "Pagine di Chip",
+    "nav.chip.phone":
+        "Telefono",
+    "nav.chip.home":
+        "Casa",
+    "nav.chip.garage":
+        "Garage",
+    "nav.chip.family":
+        "La famiglia Cún",
+    "nav.chip.ask":
+        "Chiedi a Chip",
+    "nav.chip.ship":
+        "Lancia una stella",
 };
 
 export default it;

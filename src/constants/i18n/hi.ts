@@ -6304,6 +6304,24 @@ const hi: Catalogue = {
         "Chip कूरियर",
     "owngame.g9k-chip-taxi-puzzle.title":
         "Chip टैक्सी पहेली",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Chip का मेन्यू",
+    "nav.chip.pages":
+        "Chip के पेज",
+    "nav.chip.phone":
+        "फ़ोन",
+    "nav.chip.home":
+        "घर",
+    "nav.chip.garage":
+        "गैराज",
+    "nav.chip.family":
+        "कुन परिवार",
+    "nav.chip.ask":
+        "Chip से पूछें",
+    "nav.chip.ship":
+        "तारा भेजें",
 };
 
 export default hi;

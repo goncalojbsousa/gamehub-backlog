@@ -6304,6 +6304,24 @@ const ar: Catalogue = {
         "Chip لتوصيل الطرود",
     "owngame.g9k-chip-taxi-puzzle.title":
         "لغز تاكسي Chip",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "قائمة Chip",
+    "nav.chip.pages":
+        "صفحات Chip",
+    "nav.chip.phone":
+        "الهاتف",
+    "nav.chip.home":
+        "البيت",
+    "nav.chip.garage":
+        "المرآب",
+    "nav.chip.family":
+        "عائلة كون",
+    "nav.chip.ask":
+        "اسأل Chip",
+    "nav.chip.ship":
+        "أطلق نجمة",
 };
 
 export default ar;

@@ -2,20 +2,18 @@
 
 import Link from "@/src/components/locale-link";
 import { usePathname } from "@/src/lib/i18n/locale-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { Logo } from "@/src/components/svg/logo";
 import { MenuOpen } from "@/src/components/svg/menu/menu-open";
 import { MenuClose } from "@/src/components/svg/menu/menu-close";
-import { HomeIcon } from "@/src/components/svg/navigation/home-icon";
-import { SearchIcon } from "@/src/components/svg/search-icon";
-import { PlayIcon } from "@/src/components/svg/navigation/play-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NAV_ITEMS, activeNav, type NavHref } from "@/src/lib/activeNav";
 import { useSeason } from "@/src/components/season/use-season";
 import { eventPhase } from "@/src/lib/events/seasonal";
-import ThemeToggle from "@/src/components/theme-toggle";
 import dynamic from "next/dynamic";
 import { useOptionalPlayer } from "@/src/context/playerContext";
+import type NavbarMenuType from "@/src/components/navbar/navbar-menu";
+import type ChipMenuType from "@/src/components/navbar/chip-menu";
 
 /** D3b: the guest age sheet loads only when "Tuổi của bạn" is tapped. */
 const GuestAgeAsk = dynamic(() => import("@/src/components/age/guest-age-ask"), { ssr: false });
@@ -28,18 +26,23 @@ const SHOWN_2XL = 5;
 /** The entry of the page being viewed: filled with the accent colour, so it reads at a glance in both themes. */
 const ACTIVE = "bg-color_accent font-semibold text-white shadow-sm dark:text-background";
 
-const ICONS: Record<NavHref, ReactNode> = {
-    "/": <HomeIcon className="h-5 w-5 fill-current" />,
-    "/play": <PlayIcon className="h-5 w-5 fill-current" />,
-    "/events": "🎉",
-    "/daily": "★",
-    "/leaderboard": "🏆",
-    "/friends": "👥",
-    "/family": "🏠",
-    "/gamification": <span className="text-xs font-bold">XP</span>,
-    "/playground": "🕹",
-    "/search": <SearchIcon className="h-5 w-5 fill-current" />,
-};
+/**
+ * The menu button's panel and the Chip dropdown are not in the first load of
+ * any page (the home page is at its budget): a plain import() when the
+ * browser is idle, or at once on a press, a hover or a focus.
+ */
+const loadMenu = () => import("@/src/components/navbar/navbar-menu").then((m) => m.default);
+const loadChipMenu = () => import("@/src/components/navbar/chip-menu").then((m) => m.default);
+type MenuPanel = typeof NavbarMenuType;
+type ChipPanel = typeof ChipMenuType;
+
+function useLater<C extends ComponentType<never>>(load: () => Promise<C>) {
+    const [Comp, setComp] = useState<C | null>(null);
+    const get = useCallback(() => {
+        void load().then((c) => setComp(() => c));
+    }, [load]);
+    return [Comp, get] as const;
+}
 
 export const NavbarLinks = () => {
     const { t } = useLanguage();
@@ -57,10 +60,10 @@ export const NavbarLinks = () => {
     const { today, event } = useSeason();
     const eventLive = Boolean(today && event && eventPhase(today, event) === 'live');
     // In the row beside the logo the emoji waits for wide screens, so the search field keeps its room.
-    const label = (href: NavHref, text: string, compact = false) =>
+    const label = (href: NavHref, text: string) =>
         href === '/events' && event ? (
             <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className={compact ? 'hidden xl:inline' : undefined}>{event.emoji}</span>
+                <span aria-hidden="true" className="hidden xl:inline">{event.emoji}</span>
                 {text}
                 {eventLive ? <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> : null}
             </span>
@@ -72,40 +75,45 @@ export const NavbarLinks = () => {
     const identityKind = useOptionalPlayer()?.identity?.kind;
     const guest = identityKind === 'guest' || identityKind === 'ephemeral';
     const [ageOpen, setAgeOpen] = useState(false);
-    const menuRef = useRef<HTMLDivElement>(null);
-    const menuIconRef = useRef<HTMLImageElement>(null);
+    const menuIconRef = useRef<HTMLDivElement>(null);
+    const [Menu, getMenu] = useLater<MenuPanel>(loadMenu);
+    const [ChipList, getChipList] = useLater<ChipPanel>(loadChipMenu);
+    /** The Chip dropdown: closed, or open with its first or last entry focused. */
+    const [chipOpen, setChipOpen] = useState<'first' | 'last' | null>(null);
+    const chipBox = useRef<HTMLDivElement>(null);
 
-    const toggleMobileMenu = () => {
-        setIsMobileMenuOpen(!isMobileMenuOpen);
-    };
-
-    const handleClickOutside = (event: MouseEvent) => {
-        if (
-            menuRef.current &&
-            !menuRef.current.contains(event.target as Node) &&
-            menuIconRef.current &&
-            !menuIconRef.current.contains(event.target as Node)
-        ) {
-            setIsMobileMenuOpen(false);
-        }
-    };
-
+    // Both panels arrive while the browser is idle, so the first press opens at once.
     useEffect(() => {
-        if (!isMobileMenuOpen) return;
-        // Escape closes the menu and gives focus back to its button, as in any native menu.
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape') return;
-            setIsMobileMenuOpen(false);
-            menuIconRef.current?.querySelector('button')?.focus();
+        const idle = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 2000));
+        idle(() => {
+            getMenu();
+            getChipList();
+        });
+    }, [getMenu, getChipList]);
+
+    const closeMenu = useCallback((back?: boolean) => {
+        setIsMobileMenuOpen(false);
+        if (back) menuIconRef.current?.querySelector('button')?.focus();
+    }, []);
+
+    const openChip = (focus: 'first' | 'last') => {
+        getChipList();
+        setChipOpen(focus);
+    };
+    const closeChip = useCallback((back: boolean) => {
+        setChipOpen(null);
+        if (back) chipBox.current?.querySelector('button')?.focus();
+    }, []);
+    // A press anywhere else closes the Chip dropdown.
+    useEffect(() => {
+        if (!chipOpen) return;
+        const outside = (e: MouseEvent) => {
+            if (!chipBox.current?.contains(e.target as Node)) setChipOpen(null);
         };
-        document.addEventListener('mousedown', handleClickOutside);
-        document.addEventListener('keydown', onKey);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-            document.removeEventListener('keydown', onKey);
-        };
-    }, [isMobileMenuOpen]);
-    
+        document.addEventListener('mousedown', outside);
+        return () => document.removeEventListener('mousedown', outside);
+    }, [chipOpen]);
+
     return (
         <>
             {/* The brand mark sits outside the desktop-only row below: this
@@ -121,18 +129,47 @@ export const NavbarLinks = () => {
 
             {/* The first entries, as many as fit; the menu button has them all. */}
             <div className="hidden md:flex shrink-0 items-center gap-1 lg:gap-2">
-                {NAV_ITEMS.slice(0, SHOWN_2XL).map((item, i) => (
-                    <Link
-                        key={item.href}
-                        href={item.href}
-                        aria-current={item.href === active ? 'page' : undefined}
-                        className={`${i < SHOWN_MD ? '' : i < SHOWN_XL ? 'hidden xl:inline-block ' : 'hidden 2xl:inline-block '}whitespace-nowrap rounded-lg px-3 py-2 text-base transition duration-200 select-none ${
-                            item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover hover:shadow-md'
-                        }`}
-                    >
-                        {label(item.href, t(item.label), true)}
-                    </Link>
-                ))}
+                {NAV_ITEMS.slice(0, SHOWN_2XL).map((item, i) => {
+                    const shown = i < SHOWN_MD ? '' : i < SHOWN_XL ? 'hidden xl:block ' : 'hidden 2xl:block ';
+                    const look = `whitespace-nowrap rounded-lg px-3 py-2 text-base transition duration-200 select-none ${
+                        item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover hover:shadow-md'
+                    }`;
+                    // Chip: a menu button; his pages and two features drop down below it (chip-menu.tsx).
+                    return item.href === '/chip' ? (
+                        <div key={item.href} ref={chipBox} className={`${shown}relative`}>
+                            <button
+                                type="button"
+                                data-testid="nav-chip"
+                                aria-haspopup="menu"
+                                aria-expanded={chipOpen !== null}
+                                aria-controls={chipOpen ? 'chip-menu' : undefined}
+                                aria-current={item.href === active ? 'page' : undefined}
+                                onPointerEnter={getChipList}
+                                onFocus={getChipList}
+                                onClick={() => (chipOpen ? setChipOpen(null) : openChip('first'))}
+                                onKeyDown={(e) => {
+                                    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+                                    e.preventDefault();
+                                    openChip(e.key === 'ArrowUp' ? 'last' : 'first');
+                                }}
+                                className={`inline-flex items-center gap-1 ${look}`}
+                            >
+                                {t(item.label)}
+                                <span aria-hidden="true" className={`text-xs transition-transform duration-200 motion-reduce:transition-none ${chipOpen ? 'rotate-180' : ''}`}>▾</span>
+                            </button>
+                            {chipOpen && ChipList ? <ChipList variant="menu" id="chip-menu" focus={chipOpen} onDone={closeChip} /> : null}
+                        </div>
+                    ) : (
+                        <Link
+                            key={item.href}
+                            href={item.href}
+                            aria-current={item.href === active ? 'page' : undefined}
+                            className={`${shown.replace(/block/, 'inline-block')}${look}`}
+                        >
+                            {label(item.href, t(item.label))}
+                        </Link>
+                    );
+                })}
             </div>
 
             {/* MENU BUTTON */}
@@ -141,7 +178,12 @@ export const NavbarLinks = () => {
                     className={`flex h-11 w-11 items-center justify-center rounded-lg hover:bg-color_hover transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent ${
                         { no: "", belowXl: "md:bg-color_accent xl:bg-transparent", below2xl: "md:bg-color_accent 2xl:bg-transparent", yes: "md:bg-color_accent" }[inMenu]
                     }`}
-                    onClick={toggleMobileMenu}
+                    onClick={() => {
+                        getMenu();
+                        setIsMobileMenuOpen((open) => !open);
+                    }}
+                    onPointerEnter={getMenu}
+                    onTouchStart={getMenu}
                     type="button"
                     aria-label={t('nav.menu')}
                     aria-expanded={isMobileMenuOpen}
@@ -155,59 +197,21 @@ export const NavbarLinks = () => {
                 </button>
             </div>
 
-            {/* MENU MOBILE */}
-            {isMobileMenuOpen && (
-                <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={menuRef} id="navbar-menu">
-                    <div className="container mx-auto px-4 py-4">
-                        <div className="flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
-                            {NAV_ITEMS.map((item) => (
-                                <Link
-                                    key={item.href}
-                                    href={item.href}
-                                    onClick={toggleMobileMenu}
-                                    aria-current={item.href === active ? 'page' : undefined}
-                                    className={`flex min-h-12 items-center rounded-lg px-4 py-3 transition duration-200 select-none ${
-                                        item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover'
-                                    }`}
-                                >
-                                    {/* The events entry already wears the season's emoji in its label: no second icon. */}
-                                    <span aria-hidden="true" className="mr-3 flex h-5 w-5 shrink-0 items-center justify-center text-sm">
-                                        {item.href === '/events' && event ? event.emoji : ICONS[item.href]}
-                                    </span>
-                                    {item.href === '/events' && event ? (
-                                        <span className="inline-flex items-center gap-1.5">
-                                            {t(item.label)}
-                                            {eventLive ? <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> : null}
-                                        </span>
-                                    ) : (
-                                        t(item.label)
-                                    )}
-                                </Link>
-                            ))}
-                        </div>
-                        {guest ? (
-                            <div className="mt-2 border-t border-border_detail pt-2">
-                                <button
-                                    type="button"
-                                    data-testid="menu-guest-age"
-                                    onClick={() => {
-                                        setIsMobileMenuOpen(false);
-                                        setAgeOpen(true);
-                                    }}
-                                    className="flex min-h-12 w-full items-center rounded-lg px-4 py-3 text-left font-medium text-color_text transition duration-200 hover:bg-color_hover select-none"
-                                >
-                                    <span aria-hidden="true" className="mr-3 flex h-5 w-5 shrink-0 items-center justify-center text-sm">🎂</span>
-                                    {t('guestAge.menu')}
-                                </button>
-                            </div>
-                        ) : null}
-                        {/* Phones only: the bar keeps its width for 44px buttons, so the theme switch lives here. */}
-                        <div className="mt-2 border-t border-border_detail pt-2 sm:hidden">
-                            <ThemeToggle withLabel onDone={toggleMobileMenu} />
-                        </div>
-                    </div>
-                </div>
-            )}
+            {/* MENU MOBILE (navbar-menu.tsx) */}
+            {isMobileMenuOpen && Menu ? (
+                <Menu
+                    active={active}
+                    event={event ?? null}
+                    eventLive={eventLive}
+                    guest={guest}
+                    buttonBox={menuIconRef}
+                    onClose={closeMenu}
+                    onAge={() => {
+                        setIsMobileMenuOpen(false);
+                        setAgeOpen(true);
+                    }}
+                />
+            ) : null}
             {ageOpen && guest ? <GuestAgeAsk variant="sheet" onDone={() => setAgeOpen(false)} /> : null}
         </>
     )

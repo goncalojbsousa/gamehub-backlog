@@ -1,5 +1,6 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
+import { ChipTabs } from '@/src/components/chip/chip-tabs';
 import { GarageView } from './garage-view';
 
 export const metadata = {
@@ -12,6 +13,7 @@ export default function GaragePage() {
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
+            <ChipTabs current="/chip/garage" />
             <GarageView />
             <Footer />
         </main>
