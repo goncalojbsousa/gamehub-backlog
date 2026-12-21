@@ -88,7 +88,7 @@ function Start({ next }: { next: string }) {
     return (
         <div className={`${card} shadow-lg`}>
             <h2 className={`${ui.h3} mb-4`}>{s.startTitle}</h2>
-            <ol className="space-y-3">
+            <ol className="grid gap-3 md:grid-cols-3 md:gap-6">
                 {s.start.map((step, i) => (
                     <li key={step} className="flex gap-3 text-[15px] leading-relaxed text-color_text">
                         <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-color_accent text-sm font-bold text-white dark:text-background">

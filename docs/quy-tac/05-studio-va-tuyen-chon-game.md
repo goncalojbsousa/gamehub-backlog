@@ -20,7 +20,7 @@ Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
 ## Studio nộp game
 
 - Nộp qua `/studio/submit`. Từ 21/12/2026 trang này **công khai và cho Google tìm thấy** (học trang gửi game của IGVN):
-  - một bên là tiêu chí: "Game9K chào đón" (✓), "Game9K không nhận" (✗) và yêu cầu kỹ thuật; bên kia là form;
+  - trên là tab và form; dưới là hai thẻ tiêu chí cao bằng nhau: "Game9K chào đón" (✓) và "Yêu cầu kỹ thuật" (đã gồm không cờ bạc, bài lá, casino, crypto, NFT). Không có thẻ "không nhận" riêng vì trùng ý (chủ dự án, 21/12/2026);
   - người chưa đăng nhập thấy 3 bước (đăng nhập, mở studio không cần mã mời, dán link); người gửi cần từ 18 tuổi;
   - hai tab **Gửi game mới** và **Cập nhật game** (`?tab=update`): gửi lại game bị trả về, gửi bản mới cho game đã lên kệ;
   - ô bắt buộc **Tình trạng game** (`GameSubmission.stage`): `PROTOTYPE` bản mẫu chơi được, `TESTING` đang thử nghiệm, `FUNDING` đang gọi vốn, `RELEASED` đã phát hành. Bài gửi trước ngày này để trống. Game ở 3 tình trạng đầu, khi đã lên kệ, có nút lên kế hoạch ở Launchpad.

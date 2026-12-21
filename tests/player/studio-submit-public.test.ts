@@ -41,9 +41,10 @@ test('/studio/submit is public: in the sitemap, not blocked by robots', () => {
 
 test('the criteria render outside the form’s Suspense, so they reach the HTML', () => {
     const page = read(`${dir}submit-page.tsx`);
-    assert.ok(page.indexOf('<SubmitCriteria') < page.indexOf('<Suspense'));
+    const crit = page.indexOf('<SubmitCriteria');
+    assert.ok(crit > page.indexOf('</Suspense>') || crit < page.indexOf('<Suspense'), 'criteria outside Suspense');
     const criteria = read(`${dir}criteria.tsx`);
-    for (const k of ['s.welcome', 's.notFit', 'c.need', '/studio/rules']) assert.ok(criteria.includes(k), k);
+    for (const k of ['s.welcome', 'c.need', '/studio/rules']) assert.ok(criteria.includes(k), k);
 });
 
 test('the form has the two tabs, the studio picker and a required stage', () => {
@@ -52,13 +53,14 @@ test('the form has the two tabs, the studio picker and a required stage', () => 
     assert.match(v, /value=\{draft\.stage\}.*\brequired>/);
 });
 
-test('"not taken" keeps Game9K’s own line: no card games, gambling or crypto in any language', () => {
-    const sub = read('src/app/[lang]/studio/submit/copy.ts');
-    assert.match(sub, /Game bài, cá cược, casino/);
-    assert.match(sub, /Crypto, NFT, token/);
+test('the technical card keeps Game9K’s own line (no card games, gambling or crypto); no separate "not taken" card', () => {
+    const studio = read('src/app/[lang]/studio/copy.ts');
+    assert.match(studio, /Không cờ bạc, bài lá, casino/);
+    assert.match(studio, /Không crypto, NFT, token/);
+    assert.ok(!read(`${dir}criteria.tsx`).includes('notFit'));
     // Every language has the whole set of new words (the type checks the keys; here the lists are full).
     for (const f of readdirSync('src/app/[lang]/studio/submit/copy-locales')) {
         const s = read(`src/app/[lang]/studio/submit/copy-locales/${f}`);
-        for (const k of ['welcome:', 'notFit:', 'start:', 'stage: {', 'stageHint:']) assert.ok(s.includes(k), `${f} ${k}`);
+        for (const k of ['welcome:', 'start:', 'stage: {', 'stageHint:']) assert.ok(s.includes(k), `${f} ${k}`);
     }
 });

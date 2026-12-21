@@ -12,15 +12,6 @@ const fr: SubmitCopy = {
         'Les jeux qu’on comprend en une minute, jouables sur téléphone, pour toute la famille.',
         'Les jeux déjà présents ailleurs : Game9K ne demande aucune exclusivité.',
     ],
-    notFitTitle: 'Game9K n’accepte pas',
-    notFit: [
-        'Les jeux de cartes, paris, casino, roues de la fortune ou coffres aléatoires, même avec de l’argent fictif.',
-        'Crypto, NFT, jetons ou « jouer pour gagner ».',
-        'Le gore, le contenu pour adultes ou le langage grossier dans un jeu tout public.',
-        'Les extraterrestres et les mystères non vérifiés.',
-        'Les jeux qui copient le nom, les personnages, les graphismes ou les niveaux d’un autre jeu, même renommé.',
-        'Les idées pas encore jouables : envoyez au moins un prototype avec un lien https://.',
-    ],
     techTitle: 'Exigences techniques',
     startTitle: 'Soumettre un jeu en 3 étapes',
     start: [

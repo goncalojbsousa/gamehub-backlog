@@ -12,15 +12,6 @@ const it: SubmitCopy = {
         'Giochi che si capiscono in un minuto, si giocano sul telefono e vanno bene per tutta la famiglia.',
         'Giochi già presenti altrove: Game9K non chiede esclusiva.',
     ],
-    notFitTitle: 'Game9K non accetta',
-    notFit: [
-        'Giochi di carte, scommesse, casinò, ruote della fortuna o casse premio, anche con denaro finto.',
-        'Cripto, NFT, token o "gioca per guadagnare".',
-        'Sangue, contenuti per adulti o linguaggio volgare in un gioco per tutte le età.',
-        'Alieni e misteri non verificati.',
-        'Giochi che copiano nome, personaggi, grafica o livelli di un altro gioco, anche rinominati.',
-        'Idee non ancora giocabili: invia almeno un prototipo con un link https://.',
-    ],
     techTitle: 'Requisiti tecnici',
     startTitle: 'Invia un gioco in 3 passi',
     start: [
