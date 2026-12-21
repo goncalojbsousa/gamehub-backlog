@@ -6130,6 +6130,12 @@ const vi = {
         "Đã gửi game. Người kiểm tra sẽ trả lời trong tối đa {max} ngày làm việc; bạn theo dõi trạng thái và mục Phản hồi ngay dưới đây.",
     "studio.err.rights":
         "Còn thiếu ở phần quyền với game: đánh dấu \"không xung đột quyền\" và đồng ý điều khoản; game mã nguồn mở cần giấy phép được nhận.",
+    "footer.press":
+        "Báo chí",
+    "seo.press.title":
+        "Bộ tài liệu báo chí",
+    "seo.press.description":
+        "Thông tin nhanh, logo, linh vật Chip, ảnh chụp màn hình, đoạn giới thiệu sẵn và thông cáo báo chí về Game9K, cổng game HTML5 miễn phí cho người Việt.",
     "chipShip.label":
         "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
     "chipShip.fold":

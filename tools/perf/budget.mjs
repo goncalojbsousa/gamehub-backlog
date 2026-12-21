@@ -85,6 +85,8 @@ const BUDGETS = {
     '/(legal)/parents/page': 165,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
     '/support/page': 170,
+    // Bộ tài liệu báo chí (20/12/2026): static text, lazy <img> screenshots, copy buttons; labels in vi/en, ten languages load when chosen.
+    '/press/page': 170,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

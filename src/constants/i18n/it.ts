@@ -6128,6 +6128,12 @@ const it: Catalogue = {
         "Gioco inviato. Un revisore risponderà entro {max} giorni lavorativi; segui lo stato e il thread Feedback qui sotto.",
     "studio.err.rights":
         "Manca ancora la sezione diritti: spunta \"nessun conflitto di diritti\" e accetta i termini; un gioco open source richiede una licenza accettata.",
+    "footer.press":
+        "Stampa",
+    "seo.press.title":
+        "Cartella stampa",
+    "seo.press.description":
+        "Scheda informativa, logo, la mascotte Chip, screenshot, testi di presentazione e un comunicato su Game9K, un portale di giochi HTML5 gratuito nato in Vietnam.",
     "chipShip.label":
         "La 9KShip di Chip: tira indietro e lascia per lanciare una stella verso un gioco, oppure usa le frecce e Invio",
     "chipShip.fold":

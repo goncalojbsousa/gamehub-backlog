@@ -6128,6 +6128,12 @@ const zh: Catalogue = {
         "游戏已提交。审核人员会在 {max} 个工作日内回复；你可以在下方查看状态和“反馈”。",
     "studio.err.rights":
         "版权部分尚未完成：请勾选“无权利冲突”并同意条款；开源游戏需使用可接受的许可证。",
+    "footer.press":
+        "媒体资料",
+    "seo.press.title":
+        "媒体资料包",
+    "seo.press.description":
+        "Game9K 的基本信息、标志、吉祥物 Chip、截图、现成介绍文字和新闻稿。Game9K 是来自越南的免费 HTML5 游戏门户。",
     "chipShip.label":
         "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，或使用方向键和 Enter",
     "chipShip.fold":
