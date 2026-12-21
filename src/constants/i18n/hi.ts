@@ -5968,8 +5968,6 @@ const hi: Catalogue = {
         "{time} तक भेजना बंद",
     "snowShow.cta":
         "यह गेम खेलो!",
-    "snowShow.skip":
-        "छोड़ें",
     "snowShow.label":
         "Chip Game9K पर बर्फ़ हटाता है",
     "search.finderLine":

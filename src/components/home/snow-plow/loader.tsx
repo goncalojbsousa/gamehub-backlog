@@ -8,7 +8,8 @@
  * player asked for less motion or less data; on a weak device; outside the snowy months (1 Dec –
  * end of Feb); in a background tab. Every page view (also a reload) plays it, in a loop with rests
  * (owner 20/12/2026: the old once-a-day limit is gone). Tests force it with localStorage
- * "game9k.snowPlow" = "force" (date and device checks skipped; less motion and less data still win).
+ * "game9k.snowPlow" = "force" (date and device checks skipped; less motion and less data still win),
+ * and fix the 9KShip's way out with "game9k.snowPlow.direction" = "left" | "right".
  */
 
 import { useEffect } from 'react';
@@ -47,7 +48,10 @@ export function SnowPlowLoader() {
             const go = () => {
                 if (cancelled) return;
                 void import('./show').then(({ startSnowPlow }) => {
-                    if (!cancelled) show = startSnowPlow({ cta: t('snowShow.cta'), skip: t('snowShow.skip'), label: t('snowShow.label') });
+                    // Tests and shots fix the ship's way out ("left" | "right"); players get 50/50 each round.
+                    const dir = localStorage.getItem(`${KEY}.direction`);
+                    const direction = dir === 'left' || dir === 'right' ? dir : undefined;
+                    if (!cancelled) show = startSnowPlow({ cta: t('snowShow.cta'), label: t('snowShow.label') }, { direction });
                 });
             };
             const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;

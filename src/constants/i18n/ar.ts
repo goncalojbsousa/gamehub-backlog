@@ -5968,8 +5968,6 @@ const ar: Catalogue = {
         "ممنوع من الإرسال حتى {time}",
     "snowShow.cta":
         "العب هذه اللعبة!",
-    "snowShow.skip":
-        "تخطٍّ",
     "snowShow.label":
         "Chip يزيل الثلج على Game9K",
     "search.finderLine":

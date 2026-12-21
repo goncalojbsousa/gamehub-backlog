@@ -5968,8 +5968,6 @@ const ru: Catalogue = {
         "Отправка запрещена до {time}",
     "snowShow.cta":
         "Сыграй в эту игру!",
-    "snowShow.skip":
-        "Пропустить",
     "snowShow.label":
         "Chip чистит снег на Game9K",
     "search.finderLine":

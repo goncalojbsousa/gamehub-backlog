@@ -237,12 +237,13 @@ function car9k({ mood = 'happy' } = {}) {
 }
 
 /** The snow plough: a small tracked tractor with a gold blade. Game9K's own design, not the game's model. */
-function plow9k({ mood = 'happy' } = {}) {
+function plow9k({ mood = 'happy', pilot = true } = {}) {
     const flake = (x, y, r) => `<path d="M${x - r} ${y}H${x + r}M${x} ${y - r}V${y + r}M${x - r * 0.7} ${y - r * 0.7}L${x + r * 0.7} ${y + r * 0.7}M${x - r * 0.7} ${y + r * 0.7}L${x + r * 0.7} ${y - r * 0.7}" stroke="${C.blue}" stroke-width="2.2" stroke-linecap="round"/>`;
     return [
         // exhaust with a puff of steam
         `<path d="M178 82V44" stroke="${C.night}" stroke-width="9" stroke-linecap="round"/><path d="M178 82V44" stroke="${SLATE}" stroke-width="4" stroke-linecap="round"/><circle cx="184" cy="28" r="9" fill="${SNOW}" ${ol}/><circle cx="198" cy="18" r="6" fill="${SNOW}" ${ol}/>`,
-        pilotHead(130, 50, 0.42, mood),
+        // Chip at the wheel; without him an empty seat back (the plow he has just jumped out of).
+        pilot ? pilotHead(130, 50, 0.42, mood) : `<path d="M118 80L122 56Q123 52 128 52L140 52Q145 52 145 56L146 80Z" fill="${C.orange}" ${ol}/>`,
         // windscreen in front of Chip
         `<path d="M92 84L100 40L110 40L106 84Z" fill="${GLASS}" opacity="0.85" ${ol}/>`,
         `<path d="M62 84Q62 78 70 78L180 78Q190 78 190 88L190 124L62 124Z" fill="${C.blue}" ${ol}/>`,
@@ -449,6 +450,7 @@ const files = {
     'chip-trong-9kship.svg': svgDoc(ship9k({ pilot: true }), { box: '-12 -14 224 256', title: 'ChipFox trong 9KShip' }),
     'chip-lai-9kcar.svg': svgDoc(car9k(), { box: '14 -4 200 156', title: 'ChipFox lái 9KCar' }),
     'chip-lai-xe-ui-tuyet.svg': svgDoc(plow9k(), { box: '-10 -4 232 166', title: 'ChipFox lái xe ủi tuyết' }),
+    'xe-ui-tuyet-trong.svg': svgDoc(plow9k({ pilot: false }), { box: '-10 -4 232 166', title: 'Xe ủi tuyết (Chip đã nhảy ra)' }),
     'chip-chang-1-trai-dat.svg': svgDoc(earthScene(), { box: '0 0 200 200', title: 'ChipFox lái 9KCar trên Trái Đất, 9KShip chờ ở bệ' }),
 };
 const familyFiles = Object.fromEntries(FAMILY.map((m) => [`gia-pha/${m.id}.svg`, svgDoc(member(m), { box: '28 -10 144 156', title: m.name })]));
@@ -466,6 +468,8 @@ fs.mkdirSync(path.join(PUB, 'family'), { recursive: true });
 for (const m of FAMILY) fs.writeFileSync(path.join(PUB, 'family', `${m.slug}.svg`), svgDoc(member(m), { box: '28 -10 144 156', size: 96 }));
 // The /family hero (owner 20/12/2026): no title, the page names it.
 fs.writeFileSync(path.join(PUB, 'family-play.svg'), svgDoc(familyPlay(), { box: '0 0 1600 560', size: 1600 }).replace('height="1600"', 'height="560"'));
+// "Chip ủi tuyết trên Game9K" (docs/nghiep-vu/49): the plow Chip jumps out of at the end of the show.
+fs.writeFileSync(path.join(PUB, 'snow-plow-empty.svg'), svgDoc(plow9k({ pilot: false }), { box: '-10 -4 232 166' }));
 // The journey card on the home page shows the official vehicles (PR #195, approved 19/12/2026):
 // 9KShip B and 9KCar A from tools/brand/9kship/ships.cjs. Required here, after the files above
 // are written, because it reads Chip's portrait from docs/brand/chip-fox.

@@ -5970,8 +5970,6 @@ const vi = {
         "Đang khoá gửi tới {time}",
     "snowShow.cta":
         "Chơi game này nha!",
-    "snowShow.skip":
-        "Bỏ qua",
     "snowShow.label":
         "Chip ủi tuyết trên Game9K",
     "search.finderLine":
