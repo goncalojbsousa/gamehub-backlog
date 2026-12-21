@@ -43,3 +43,8 @@ Bảng so sánh: `drafts-02/board.webp`. Mã vẽ: `tools/brand/drafts-02/make.c
 ## Bộ nhận diện linh vật ChipFox (đề xuất 19/12/2026)
 
 Logo, chữ, lockup với Game9K, màu, giọng nói và ứng dụng mẫu của Chip cáo: [`chipfox-brand/`](chipfox-brand/README.md) (xem nhanh `chipfox-brand/index.html`). Phụ thuộc bản vẽ Chip ở `chip-fox/` (PR #187).
+
+## Ảnh xem trước khi chia sẻ (21/12/2026)
+
+- `public/og-default.jpg` (1200×630) là ảnh Facebook, Zalo và X hiện khi trang không có ảnh riêng. Ảnh gồm logo Huy hiệu trên nền đêm, câu "Game hay chọn lọc, cả nhà cùng chơi" và Chip vẫy tay. Muốn vẽ lại thì chạy `node tools/brand/og-default.cjs`. Mỗi lần đổi ảnh, tăng số `?v=` ở `DEFAULT_OG_IMAGE` (`src/lib/seo/meta.ts`), vì Facebook lưu ảnh theo URL.
+- Các ảnh chia sẻ vẽ bằng next/og (`/s/[code]`, thẻ tổng kết) dùng `OgLogo` trong `src/lib/og/logo.tsx`, không dùng chữ "GAME9K" tím cũ.
