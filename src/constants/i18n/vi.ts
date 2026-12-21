@@ -5655,7 +5655,7 @@ const vi = {
     "lb.page.leader":
         "Dẫn đầu",
     "lb.page.legend":
-        "🥇🥈🥉 là hạng hôm nay, con số là điểm cao nhất trong game. “Phi hành gia #…” là người chơi chưa đặt tên.",
+        "Số trong ô là hạng hôm nay, nhãn vàng là điểm cao nhất trong game. “Phi hành gia #…” là người chơi chưa đặt tên.",
     "lb.page.points":
         "{n} điểm",
     "lb.page.row":
@@ -6326,6 +6326,18 @@ const vi = {
         "Phóng sao",
     "chipShip.game.dash":
         "Chip phóng sao tới {title}",
+    "lb.page.today":
+        "Hôm nay",
+    "lb.page.racing":
+        "{n} game đang đua",
+    "lb.page.stage":
+        "Sân sôi nổi nhất hôm nay",
+    "lb.page.slot":
+        "Còn chỗ",
+    "lb.page.rulesTitle":
+        "Cách xếp hạng",
+    "lb.page.podium":
+        "Top 3 hôm nay của {game}",
 };
 
 export type TranslationKey = keyof typeof vi;

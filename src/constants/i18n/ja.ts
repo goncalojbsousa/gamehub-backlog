@@ -5653,7 +5653,7 @@ const ja: Catalogue = {
     "lb.page.leader":
         "トップ",
     "lb.page.legend":
-        "🥇🥈🥉 は今日の順位、数字はそのゲームの最高スコアです。「宇宙飛行士 #…」はまだ名前を決めていないプレイヤーです。",
+        "枠の数字は今日の順位、黄色のラベルはそのゲームでのベストスコアです。「宇宙飛行士 #…」はまだ名前を決めていないプレイヤーです。",
     "lb.page.points":
         "{n} 点",
     "lb.page.row":
@@ -6324,6 +6324,18 @@ const ja: Catalogue = {
         "星を飛ばす",
     "chipShip.game.dash":
         "Chip が {title} へ星を飛ばします",
+    "lb.page.today":
+        "今日",
+    "lb.page.racing":
+        "{n} 本のゲームで競争中",
+    "lb.page.stage":
+        "今日いちばん熱いボード",
+    "lb.page.slot":
+        "空き",
+    "lb.page.rulesTitle":
+        "ランキングのしくみ",
+    "lb.page.podium":
+        "{game} の今日のトップ3",
 };
 
 export default ja;

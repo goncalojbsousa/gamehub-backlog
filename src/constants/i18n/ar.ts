@@ -5653,7 +5653,7 @@ const ar: Catalogue = {
     "lb.page.leader":
         "في الصدارة",
     "lb.page.legend":
-        "🥇🥈🥉 هي مراكز اليوم، والرقم هو أفضل نتيجة في تلك اللعبة. «رائد فضاء #…» لاعب لم يختر اسمًا بعد.",
+        "الرقم في المربع هو مركز اليوم، والوسم الأصفر هو أفضل نتيجة في تلك اللعبة. «رائد فضاء #…» لاعب لم يختر اسمًا بعد.",
     "lb.page.points":
         "{n} نقطة",
     "lb.page.row":
@@ -6324,6 +6324,18 @@ const ar: Catalogue = {
         "أطلق نجمة",
     "chipShip.game.dash":
         "يطلق Chip نجمة نحو {title}",
+    "lb.page.today":
+        "اليوم",
+    "lb.page.racing":
+        "{n} ألعاب في السباق",
+    "lb.page.stage":
+        "أكثر لوحة نشاطًا اليوم",
+    "lb.page.slot":
+        "مكان شاغر",
+    "lb.page.rulesTitle":
+        "كيف يعمل الترتيب",
+    "lb.page.podium":
+        "أفضل 3 اليوم في {game}",
 };
 
 export default ar;
