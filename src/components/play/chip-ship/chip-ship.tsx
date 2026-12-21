@@ -197,10 +197,11 @@ export function ChipShipCorner() {
                             // The ship slides away from under the finger: the click a tap makes must not land on the tile left beneath it.
                             onTouchEnd={(e) => e.preventDefault()}
                             onKeyDown={onKey}
-                            onFocus={(e) => {
+                            onFocus={() => {
                                 load();
-                                // Tab (not a touch or click) brings the ship out to aim with the keys.
-                                if (e.currentTarget.matches(':focus-visible')) gesture.current.slide(true);
+                                // Focus (Tab, Chip's menu "Phóng sao") brings the ship out to aim with the keys. A focus
+                                // made by the game itself ("Phóng lại", Esc) sends it straight back (ship-play.tsx).
+                                gesture.current.slide(true);
                             }}
                             onContextMenu={(e) => e.preventDefault()}
                             className="chip-ship-btn"

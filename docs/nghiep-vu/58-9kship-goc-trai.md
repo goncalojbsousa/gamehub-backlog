@@ -97,7 +97,7 @@ Test: `tests/player/chip-ship.test.ts` (lực tăng đều, kéo ngắn trúng �
 Chủ dự án xem ảnh bản 20/12: phi thuyền đứng xa góc thì che nút "⭐ Đêm Giáng Sinh" trên điện thoại. Chủ dự án chọn kiểu **trượt ra khi chạm**.
 
 - **Lúc nghỉ:** phi thuyền nằm sát góc như cũ (cách mép trái 32px để tai "‹" còn trong màn hình, mép dưới 16px, cộng vùng an toàn). Ngưỡng nâng phi thuyền khi có thanh ở góc (`[data-corner-busy]`) đo mép phải thật của phi thuyền ở chỗ nghỉ (88px trên điện thoại). Lời nhắn nằm ngay trên phi thuyền, dù phi thuyền đang nghỉ hay đang ở ngoài.
-- **Chạm, nhấn phím hoặc Tab tới phi thuyền:** phi thuyền và tai cùng trượt ra chỗ ngắm, cách chỗ nghỉ 48px sang phải và 64px lên trên (`SHIP_OUT` trong `gesture.ts`, `--ship-out-x/y` trong `globals.css`). Tâm chỗ ngắm cách mép trái và mép dưới 108px trên 390×844. Phi thuyền ở yên đó suốt lúc ngắm. Chỉ khối `.chip-ship-arm` trượt (transform 0,22 giây); dock, canvas và lời nhắn không dịch chuyển. Khi bật "giảm chuyển động", phi thuyền đổi chỗ ngay, không trượt.
+- **Chạm, nhấn phím, Tab tới phi thuyền, hoặc mục "⭐ Phóng sao" trong menu Chip** (PR #249; mục này focus phi thuyền): phi thuyền và tai cùng trượt ra chỗ ngắm, cách chỗ nghỉ 48px sang phải và 64px lên trên (`SHIP_OUT` trong `gesture.ts`, `--ship-out-x/y` trong `globals.css`). Tâm chỗ ngắm cách mép trái và mép dưới 108px trên 390×844. Phi thuyền ở yên đó suốt lúc ngắm. Chỉ khối `.chip-ship-arm` trượt (transform 0,22 giây); dock, canvas và lời nhắn không dịch chuyển. Khi bật "giảm chuyển động", phi thuyền đổi chỗ ngay, không trượt.
 - **Về góc** khi sao đã phóng, khi chạm phi thuyền lúc nó đang ở ngoài, khi chạm chỗ khác trên trang, khi nhấn Esc, khi focus rời phi thuyền, khi thả tay lúc kéo bị huỷ, hoặc sau 4 giây không có gì xảy ra (`SHIP_REST_MS`). Phần trượt ra nằm trong vỏ (`chip-ship.tsx`). Phần hẹn giờ, chạm chỗ khác và focus rời đi nằm trong `ship-play.tsx`, tải cùng lần chạm đầu, để trang chủ vẫn trong ngân sách tải.
 - **Không bắn nhầm**, chọn cách **(b) kèm (a)**:
   - Lực tính theo **độ dời của ngón tay so với điểm chạm đầu** (`pullPoint` trong `aim.ts`), không tính theo khoảng cách từ chỗ ngắm tới ngón tay. Ngón tay đặt ở góc cũ đã nằm dưới bên trái chỗ ngắm mới, nên nếu đo kiểu đó thì vừa chạm đã gần hết lực. Đo theo độ dời thì ngón tay để yên luôn bằng 0.
@@ -113,7 +113,7 @@ Test: `tests/player/chip-ship.test.ts` (ngón tay để yên thì không có l�
 - về góc mà không phóng: chạm phi thuyền lúc ở ngoài, chạm chỗ khác, để yên 4 giây;
 - bàn phím: Tab đưa ra, phóng xong thì về, Esc và blur cũng về.
 
-Ngân sách tải: `/` 189,9 kB / 190 kB, `/play` 172,0 kB / 180 kB.
+Ngân sách tải (sau khi merge #249): `/` 189,8 kB / 190 kB, `/play` 171,9 kB / 180 kB. `tests/mobile/chip-menu.test.mjs` kiểm thêm: "Phóng sao" đưa phi thuyền ra chỗ ngắm.
 
 | | Nghỉ ở góc | Trượt ra | Kéo nhẹ: ô gần sáng | Kéo mạnh: vượt ô gần, ô xa sáng |
 | --- | --- | --- | --- | --- |
