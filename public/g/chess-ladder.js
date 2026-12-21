@@ -150,6 +150,8 @@
     var view = null, s = null, oi = 0, busy = true, over = true, selected = -1, legal = [], lastMove = null;
     var myMoves = 0, moveLog = [], undo = [], undos = 0, captured = [], cursor = 12, showCursor = false, askId = 0;
     var worker = null;
+    // Đang thử máy Rust/WebAssembly: chỉ bật khi mở trang với ?engine=wasm (tools/chess-wasm). Mặc định là máy JS.
+    var ENGINE = /[?&]engine=wasm\b/.test(location.search) ? 'wasm' : 'js';
     try { worker = new Worker('chess-ladder-worker.js'); } catch (e) { worker = null; }
     var pending = {};
     if (worker) {
@@ -162,7 +164,7 @@
         var o = OPP[oi], id = ++askId;
         if (worker) {
             pending[id] = cb;
-            worker.postMessage({ id: id, fen: C.toFen(s), hist: s.hist, opponent: oi });
+            worker.postMessage({ id: id, fen: C.toFen(s), hist: s.hist, opponent: oi, engine: ENGINE });
             return id;
         }
         setTimeout(function () {

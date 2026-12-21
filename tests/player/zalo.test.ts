@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { zaloFetch, viaRelay, ZALO_TOKEN_URL, ZALO_PROFILE_URL, ZALO_ID_URL } from '../../src/lib/auth/zaloProvider';
 import { customFetch } from 'next-auth';
 import Zalo from '../../src/lib/auth/zaloProvider';
@@ -170,4 +172,46 @@ test('a relay in Vietnam receives the Graph call when ZALO_GRAPH_RELAY names one
     const { calls, impl } = fake({ id: '9' });
     await zaloFetch('a', 'b', impl, 'https://relay.example.vn')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
     assert.equal(calls[0].url, 'https://relay.example.vn/v2.0/me?fields=id,name,picture');
+});
+
+test('the relay key goes only to the relay, never to Zalo itself', async () => {
+    const viaRelayCall = fake({ id: '9' });
+    await zaloFetch('a', 'b', viaRelayCall.impl, 'https://relay.example.vn', 'k3y')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal((viaRelayCall.calls[0].init?.headers as Record<string, string>)['x-relay-key'], 'k3y');
+
+    const direct = fake({ id: '9' });
+    await zaloFetch('a', 'b', direct.impl, undefined, 'k3y')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal(direct.calls[0].url, ZALO_PROFILE_URL);
+    assert.equal((direct.calls[0].init?.headers as Record<string, string>)['x-relay-key'], undefined);
+});
+
+// Owner 21/12/2026: Zalo withholds even the id outside Vietnam, so the button stays hidden
+// (and the provider unregistered) until an https relay in Vietnam is set.
+test('Zalo is offered only with its credentials and an https relay in Vietnam', async () => {
+    const { isZaloReady } = await import('../../src/lib/auth/providerStatus');
+    const keys = { AUTH_ZALO_ID: '594', AUTH_ZALO_SECRET: 's' };
+    assert.equal(isZaloReady({ ...keys }), false, 'no relay: hidden');
+    assert.equal(isZaloReady({ ...keys, ZALO_GRAPH_RELAY: '' }), false);
+    assert.equal(isZaloReady({ ...keys, ZALO_GRAPH_RELAY: 'http://relay.example.vn' }), false, 'never over http');
+    assert.equal(isZaloReady({ ...keys, ZALO_GRAPH_RELAY: 'not a url' }), false);
+    assert.equal(isZaloReady({ ZALO_GRAPH_RELAY: 'https://relay.example.vn' }), false, 'no credentials');
+    assert.equal(isZaloReady({ ...keys, AUTH_ZALO_SECRET: 'REPLACE_ME', ZALO_GRAPH_RELAY: 'https://relay.example.vn' }), false);
+    assert.equal(isZaloReady({ ...keys, ZALO_GRAPH_RELAY: 'https://zalo-relay.game9k.com' }), true);
+});
+
+test('the sign-in page and Auth.js ask the same question about Zalo', () => {
+    const read = (f: string) => readFileSync(path.join(__dirname, '../..', f), 'utf8');
+    assert.match(read('src/lib/auth/providerStatus.ts'), /zalo: isZaloReady\(\)/);
+    assert.match(read('src/lib/auth/authConfig.ts'), /if \(isZaloReady\(\)\) \{\s*providers\.push\(Zalo\(/);
+});
+
+test('Zalo sits last under "Cách khác", never at the top, even once the relay is up (owner 21/12/2026)', () => {
+    const page = readFileSync(path.join(process.cwd(), 'src/app/[lang]/auth/sign-in/signin.tsx'), 'utf8');
+    const details = page.indexOf('<details');
+    const end = page.indexOf('</details>');
+    const zalo = page.indexOf('{providers.zalo && (');
+    assert.ok(details > 0 && zalo > details && zalo < end, 'the Zalo button is inside the "Cách khác" fold');
+    assert.ok(zalo > page.indexOf('{providers.steam && ('), 'Zalo comes after Steam, last in the fold');
+    assert.match(page, /const primaryCount = Number\(providers\.google\);/);
+    assert.match(page, /const hasOthers = [^;]*providers\.zalo/);
 });

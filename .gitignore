@@ -45,3 +45,6 @@ certificates
 
 # Biến môi trường chép ra để chuyển dự án Vercel (có bí mật)
 .environment
+
+# Rust build output (tools/chess-wasm: commit only public/g/chess-engine.wasm)
+/tools/chess-wasm/target/

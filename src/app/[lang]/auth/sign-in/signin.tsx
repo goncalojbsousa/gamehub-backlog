@@ -34,8 +34,8 @@ export const SignInPage: React.FC<SignInPageProps> = ({
     // gets a sentence instead of the generic configuration error page.
     const [error, setError] = useState<string | null>(null);
     const player = useOptionalPlayer();
-    const primaryCount = Number(providers.zalo) + Number(providers.google);
-    const hasOthers = providers.discord || providers.steam;
+    const primaryCount = Number(providers.google);
+    const hasOthers = providers.discord || providers.steam || providers.zalo;
 
     // Funnel events (spec §B analytics): which providers were offered, which was picked.
     const viewed = useRef(false);
@@ -96,18 +96,8 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                             </p>
                                         </div>
 
-                                        {/* Sign In Buttons — D1 order: Zalo, Google, then the rest under "Cách khác" */}
+                                        {/* Sign In Buttons: Google, then the rest under "Cách khác" with Zalo last (owner 21/12/2026) */}
                                         <div className="space-y-4">
-                                            {providers.zalo && (
-                                                <button
-                                                    onClick={() => start('zalo', () => handleZaloSignIn(callbackUrl))}
-                                                    className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail bg-[#0068ff] text-white hover:brightness-110"
-                                                >
-                                                    <SiZalo className="text-2xl" />
-                                                    <span className="text-base">{t('signIn.zalo')}</span>
-                                                </button>
-                                            )}
-
                                             {providers.google && (
                                                 <button
                                                     onClick={() => start('google', () => handleGoogleSignIn(callbackUrl))}
@@ -150,6 +140,17 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                                             >
                                                                 <SiSteam className="text-xl" />
                                                                 <span className="text-base">{t('signIn.steam')}</span>
+                                                            </button>
+                                                        )}
+
+                                                        {/* Zalo last, deep under "Cách khác" (owner 21/12/2026), even once the relay is up. */}
+                                                        {providers.zalo && (
+                                                            <button
+                                                                onClick={() => start('zalo', () => handleZaloSignIn(callbackUrl))}
+                                                                className="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-xl transition duration-200 font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 border border-border_detail bg-[#0068ff] text-white hover:brightness-110"
+                                                            >
+                                                                <SiZalo className="text-2xl" />
+                                                                <span className="text-base">{t('signIn.zalo')}</span>
                                                             </button>
                                                         )}
                                                     </div>

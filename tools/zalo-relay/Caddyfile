@@ -1,0 +1,24 @@
+# Relay đăng nhập Zalo cho Game9K (tools/zalo-relay/README.md).
+# Zalo chỉ trả thông tin người dùng cho máy chủ có IP Việt Nam; máy này đặt ở
+# Việt Nam và chuyển nguyên yêu cầu hồ sơ tới https://graph.zalo.me/.
+#
+# Chạy: RELAY_HOST=zalo-relay.game9k.com RELAY_KEY=<khoá> caddy run --config Caddyfile
+# Caddy tự xin chứng chỉ HTTPS. Không bật access log: header có token của người chơi.
+{$RELAY_HOST} {
+	@game9k {
+		method GET
+		path /v2.0/me
+		header X-Relay-Key {$RELAY_KEY}
+	}
+	handle @game9k {
+		reverse_proxy https://graph.zalo.me {
+			header_up Host graph.zalo.me
+			# Không để lộ khoá hay IP của Vercel (ở nước ngoài) cho Zalo.
+			header_up -X-Relay-Key
+			header_up -X-Forwarded-For
+			header_up -X-Forwarded-Host
+			header_up -X-Real-Ip
+		}
+	}
+	respond 404
+}
