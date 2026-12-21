@@ -6135,7 +6135,7 @@ const it: Catalogue = {
     "chipShip.unfold":
         "Mostra la 9KShip di Chip",
     "chipShip.game.hint":
-        "Tira indietro la navicella e lascia: la stella segue la linea tratteggiata fino al gioco che brilla. Tastiera: frecce per scegliere, Invio per lanciare la stella.",
+        "Tira indietro la navicella e lascia: più tiri, più lontano vola la stella, sopra i giochi vicini, fino a quello che brilla. Tastiera: frecce per scegliere, + / − per più lontano o più vicino, Invio per lanciare la stella.",
     "chipShip.game.empty":
         "Non ci sono ancora giochi sullo schermo. Scorri fino ai giochi e riprova.",
     "chipShip.game.aim":

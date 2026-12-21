@@ -6135,7 +6135,7 @@ const zh: Catalogue = {
     "chipShip.unfold":
         "打开 Chip 的 9KShip",
     "chipShip.game.hint":
-        "把飞船向后拉再松手：星星会沿着虚线飞向发光的游戏格。键盘：方向键选择游戏格，Enter 送出星星。",
+        "把飞船向后拉再松手：拉得越长，星星飞得越远，会越过近处的格子，落到发光的游戏格。键盘：方向键选择游戏格，+ / − 让它飞远或飞近，Enter 送出星星。",
     "chipShip.game.empty":
         "屏幕上还没有游戏格。滚动到游戏处再试一次吧。",
     "chipShip.game.aim":

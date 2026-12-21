@@ -6135,7 +6135,7 @@ const en: Catalogue = {
     "chipShip.unfold":
         "Bring back Chip's 9KShip",
     "chipShip.game.hint":
-        "Pull the ship back and let go: the star follows the dotted line to the glowing game tile. Keyboard: arrows pick a tile, Enter launches the star.",
+        "Pull the ship back and let go: the longer the pull, the farther the star flies, over the nearer tiles to the glowing game tile. Keyboard: arrows pick a tile, + / − fly farther or nearer, Enter launches the star.",
     "chipShip.game.empty":
         "No game tiles on the screen yet. Scroll to some games and try again.",
     "chipShip.game.aim":

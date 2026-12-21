@@ -6135,7 +6135,7 @@ const ko: Catalogue = {
     "chipShip.unfold":
         "Chip의 9KShip 펼치기",
     "chipShip.game.hint":
-        "우주선을 뒤로 당겼다 놓으세요. 별이 점선을 따라 빛나는 게임 칸으로 날아가요. 키보드: 화살표로 칸을 고르고 Enter로 별을 날려요.",
+        "우주선을 뒤로 당겼다 놓으세요. 길게 당길수록 별이 더 멀리, 가까운 칸을 넘어 빛나는 게임 칸으로 날아가요. 키보드: 화살표로 칸을 고르고, + / −로 멀리·가까이, Enter로 별을 날려요.",
     "chipShip.game.empty":
         "화면에 아직 게임 칸이 없어요. 게임이 있는 곳까지 스크롤한 뒤 다시 해 보세요.",
     "chipShip.game.aim":

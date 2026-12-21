@@ -5,15 +5,27 @@ import Link from '@/src/components/locale-link';
 import { splitLocalePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { KID_ATTR } from '@/src/lib/catalog/minor-blocked';
-import { aimFromPull, area, byAngle, centre, clip, exitPoint, pickAimed, SEEN_SHARE, type Point, type Rect } from './aim';
-import { SHIP_BUSY_ATTR, type ShipGesture } from './gesture';
+import { aimFromPull, area, CORNER_GAIN, pullPoint, PULL_MAX, byAngle, centre, clip, exitPoint, pickAimed, powerOf, rangeOf, reachOf, SEEN_SHARE, type Point, type Rect } from './aim';
+import { SHIP_BUSY_ATTR, SHIP_OUT, SHIP_REST_MS, type ShipGesture } from './gesture';
 
 /**
  * 9KShip ở góc: the game, loaded on the first touch of the ship (chip-ship.tsx).
  *
+ *  - Out and back (chip-ship.tsx): the ship slides out of the corner when
+ *    touched and aims from there (SHIP_OUT); a launch, a cancel or Esc sends
+ *    it back. The pull is how far the finger moved since it went down
+ *    (aim.ts pullPoint), counted CORNER_GAIN times when it went down in the
+ *    corner: the ship sliding away from under a resting finger is never a
+ *    pull, and the little room in the corner still reaches full power. A tap
+ *    in the corner brings the ship out and shows how to aim; a tap on the ship
+ *    when it is out puts it back. Nothing launches without a real pull.
  *  - Aim: pull the ship back like a slingshot; a dotted line shows where the
- *    star will go and the game tile on that line lights up. Keys: ←↑ / →↓ go
- *    from tile to tile, Enter or Space launches, Esc stops.
+ *    star will go. The longer the pull, the farther it flies (aim.ts,
+ *    rangeOf): the band stretches, a ring round the ship fills and a ring on
+ *    the line marks where the star comes down. The tile it will land on
+ *    lights up; it flies over the nearer ones. Keys: ←↑ / →↓ go from tile to
+ *    tile, + / − (or PageUp / PageDown) fly farther or nearer along the same
+ *    line, Enter or Space launches, Esc stops.
  *  - Launch: a star with a short trail flies from the corner to that tile.
  *    Only tiles seen on the screen right now can be aimed at; scroll to aim at
  *    others. The drawing layer is one fixed canvas that lets every tap through.
@@ -49,6 +61,18 @@ type Mode = 'idle' | 'aim' | 'fly' | 'fall' | 'glow';
 
 const GOLD = '#FBBF24';
 const GOLD_DEEP = '#F59E0B';
+/** The band and the power ring go from gold to deep orange as the pull grows. */
+const TAUT = '#EA580C';
+/** One press of + / − changes the power by this much. */
+const POWER_STEP = 1 / 8;
+const RANGE_UP = ['+', '=', 'PageUp'];
+const RANGE_DOWN = ['-', 'PageDown'];
+
+/** A colour between `a` and `b` (#rrggbb), k from 0 to 1. */
+function mix(a: string, b: string, k: number): string {
+    const n = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+    return `rgb(${[0, 1, 2].map((i) => Math.round(n(a, i) + (n(b, i) - n(a, i)) * k)).join(', ')})`;
+}
 /** Most tiles offered in the list (reduced motion). */
 const LIST_MAX = 8;
 
@@ -165,6 +189,12 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         aimed: -1,
         dir: null as Point | null,
         origin: { x: 0, y: 0 } as Point,
+        /** 0..1 from the pull (or + / −), how far the star flies (px), and the most it can on this screen. */
+        power: 0,
+        range: 0,
+        reach: 1,
+        /** The finger while it pulls (null when aiming with keys): the band runs to it. */
+        finger: null as Point | null,
         order: [] as number[],
         step: -1,
         from: { x: 0, y: 0 } as Point,
@@ -181,12 +211,12 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
     const release = () => document.documentElement.removeAttribute(SHIP_BUSY_ATTR);
     const busy = () => document.documentElement.setAttribute(SHIP_BUSY_ATTR, 'on');
 
-    /** The centre of the ship's spot in the corner (the dock does not move while the ship is pulled). */
+    /** The centre of the ship's aiming spot: out from its resting place in the dock, which itself never slides. */
     const originNow = useCallback((): Point => {
-        const dock = button.current?.parentElement;
-        if (!dock) return { x: 40, y: window.innerHeight - 44 };
+        const dock = button.current?.closest('.chip-ship-dock');
+        if (!dock) return { x: 60 + SHIP_OUT.x, y: window.innerHeight - 44 - SHIP_OUT.y };
         const r = dock.getBoundingClientRect();
-        return { x: r.left + 28, y: r.top + 28 };
+        return { x: r.left + 28 + SHIP_OUT.x, y: r.top + 28 - SHIP_OUT.y };
     }, [button]);
 
     const draw = useCallback((now: number) => {
@@ -200,19 +230,76 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         const o = s.origin;
         if (s.mode === 'aim') {
             const lit = s.aimed >= 0 ? s.tiles[s.aimed] : null;
-            if (lit) glow(ctx, lit.rect, 0.6);
+            const p = s.power;
+            const taut = mix(GOLD, TAUT, p);
+            if (lit) glow(ctx, lit.rect, 0.6 + 0.4 * p);
+            // The band: from the two prongs beside the ship to the finger, thicker and deeper as it stretches.
+            if (s.finger && s.dir) {
+                const f = s.finger;
+                ctx.save();
+                ctx.strokeStyle = taut;
+                ctx.lineWidth = 2 + 3 * p;
+                ctx.lineCap = 'round';
+                ctx.globalAlpha = 0.9;
+                for (const side of [-1, 1]) {
+                    ctx.beginPath();
+                    ctx.moveTo(o.x - s.dir.y * 24 * side, o.y + s.dir.x * 24 * side);
+                    ctx.lineTo(f.x, f.y);
+                    ctx.stroke();
+                }
+                ctx.fillStyle = taut;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, 4 + 3 * p, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            // The power ring round the ship: fills as the pull grows (a full ring reaches the farthest tile).
+            ctx.save();
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+            ctx.beginPath();
+            ctx.arc(o.x, o.y, 36, 0, Math.PI * 2);
+            ctx.stroke();
+            if (p > 0) {
+                ctx.strokeStyle = taut;
+                ctx.beginPath();
+                ctx.arc(o.x, o.y, 36, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.restore();
             if (s.dir) {
-                const end = lit ? centre(lit.rect) : exitPoint(o, s.dir, viewBox());
+                const edge = exitPoint(o, s.dir, viewBox());
+                const edgeLen = Math.hypot(edge.x - o.x, edge.y - o.y);
+                const end = lit ? centre(lit.rect) : edge;
                 const len = Math.hypot(end.x - o.x, end.y - o.y);
                 ctx.fillStyle = GOLD;
-                for (let d = 34; d < len; d += 16) {
+                for (let d = 44; d < len; d += 16) {
                     ctx.globalAlpha = Math.max(0.25, 1 - d / Math.max(len, 1) * 0.6);
                     ctx.beginPath();
                     ctx.arc(o.x + ((end.x - o.x) * d) / len, o.y + ((end.y - o.y) * d) / len, 3, 0, Math.PI * 2);
                     ctx.fill();
                 }
+                // Where the star comes down: a ring on the line, `range` from the ship.
+                const at = Math.min(Math.max(s.range, 44), edgeLen);
+                const m = { x: o.x + s.dir.x * at, y: o.y + s.dir.y * at };
                 ctx.globalAlpha = 1;
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, 11, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = taut;
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, 10, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.fillStyle = taut;
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, 3.5, 0, Math.PI * 2);
+                ctx.fill();
             }
+            ctx.globalAlpha = 1;
             return false;
         }
         if (s.mode === 'fly' || s.mode === 'fall') {
@@ -275,7 +362,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         const s = st.current;
         cancelAnimationFrame(s.raf);
         window.clearTimeout(s.timer);
-        Object.assign(s, { mode: 'idle', aimed: -1, dir: null, step: -1, hit: null, trail: [] });
+        Object.assign(s, { mode: 'idle', aimed: -1, dir: null, step: -1, hit: null, trail: [], power: 0, range: 0, finger: null });
         if (button.current) button.current.style.transform = '';
         draw(0);
         release();
@@ -286,8 +373,9 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             setBubble({ kind: 'none' });
             toIdle();
             if (focusShip) button.current?.focus();
+            gesture.slide(false);
         },
-        [button, toIdle]
+        [button, gesture, toIdle]
     );
 
     /** A short note that goes away by itself (no buttons in it). */
@@ -308,7 +396,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             const s = st.current;
             s.dir = dir;
             const before = s.aimed;
-            s.aimed = dir ? pickAimed(s.origin, dir, s.tiles.map((x) => x.rect)) : -1;
+            s.aimed = dir ? pickAimed(s.origin, dir, s.tiles.map((x) => x.rect), s.range) : -1;
             if (s.aimed !== before && s.aimed >= 0) setSaid(t('chipShip.game.aim', { title: s.tiles[s.aimed].title }));
             run();
         },
@@ -324,6 +412,10 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         s.origin = originNow();
         s.tiles = tilesOnScreen();
         s.order = byAngle(s.origin, s.tiles.map((x) => x.rect));
+        s.reach = reachOf(s.origin, s.tiles.map((x) => x.rect), viewBox());
+        s.power = 0;
+        s.range = 0;
+        s.finger = null;
         s.mode = 'aim';
         s.hit = null;
         s.aimed = -1;
@@ -349,7 +441,8 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             const s = st.current;
             if (s.mode !== 'aim') startAim();
             s.dir = dir;
-            s.aimed = pickAimed(s.origin, dir, s.tiles.map((x) => x.rect));
+            s.aimed = pickAimed(s.origin, dir, s.tiles.map((x) => x.rect), s.range);
+            s.finger = null;
             const target = s.aimed >= 0 ? s.tiles[s.aimed] : null;
             s.from = { ...s.origin };
             s.to = target ? centre(target.rect) : exitPoint(s.origin, dir, viewBox());
@@ -358,6 +451,8 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             s.trail = [];
             s.mode = 'fly';
             if (button.current) button.current.style.transform = '';
+            // Launched: the ship goes home while the star flies.
+            gesture.slide(false);
             run(() => {
                 if (s.mode !== 'fly') return;
                 if (target) return landed(target);
@@ -376,13 +471,15 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
                 });
             });
         },
-        [button, draw, landed, note, run, startAim, t]
+        [button, draw, gesture, landed, note, run, startAim, t]
     );
 
     const openList = useCallback(() => {
         busy();
+        // No aiming without motion: the ship goes back to its corner and the list opens above it.
+        gesture.slide(false);
         setBubble({ kind: 'list', tiles: tilesOnScreen().slice(0, LIST_MAX) });
-    }, []);
+    }, [gesture]);
 
     const tap = useCallback(() => {
         const s = st.current;
@@ -413,11 +510,22 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             }
             const launchNow = (key === 'Enter' || key === ' ') && s.step >= 0;
             if (launchNow && s.dir) return launch(s.dir);
+            const farther = RANGE_UP.includes(key);
+            const nearer = RANGE_DOWN.includes(key);
+            // + / −: the same line, a stronger or weaker pull (the first press picks a tile to aim along).
+            if ((farther || nearer) && s.step >= 0 && s.dir) {
+                s.power = Math.max(0, Math.min(1, s.power + (farther ? POWER_STEP : -POWER_STEP)));
+                s.range = rangeOf(s.power, s.reach);
+                return setAim(s.dir);
+            }
             if (s.step < 0) s.step = 0;
             else if (key === 'ArrowUp' || key === 'ArrowLeft') s.step = (s.step + 1) % s.order.length;
             else if (key === 'ArrowDown' || key === 'ArrowRight') s.step = (s.step - 1 + s.order.length) % s.order.length;
             const c = centre(s.tiles[s.order[s.step]].rect);
             const len = Math.hypot(c.x - s.origin.x, c.y - s.origin.y) || 1;
+            // An arrow aims straight at a tile with just the power to land on it.
+            s.range = len;
+            s.power = Math.min(1, len / s.reach);
             setAim({ x: (c.x - s.origin.x) / len, y: (c.y - s.origin.y) / len });
         },
         [closeBubble, launch, openList, reduced, setAim, startAim, tap]
@@ -426,9 +534,13 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
     /** Follows the finger the ship's button records (also a pull made before this file loaded). */
     const onGesture = useCallback(() => {
         const g = gesture;
+        // Any touch or key while out: the rest timer starts over.
+        if (g.out) g.slide(true);
+        const s = st.current;
+        // Back in the corner (idle, a touch elsewhere, blur): an aim in progress is dropped.
+        if (!g.out && s.mode === 'aim' && (g.id === null || g.up)) toIdle();
         if (g.keys.length) for (const k of g.keys.splice(0)) onKey(k);
         if (g.id === null) return;
-        const s = st.current;
         if (reduced) {
             if (g.up) {
                 g.id = null;
@@ -444,24 +556,77 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             startAim();
             s.byKeys = false;
         }
-        const finger = { x: g.x, y: g.y };
-        const dir = aimFromPull(s.origin, finger);
+        // How far the finger moved since it went down, from the ship's aiming spot (more in the corner).
+        const handle = pullPoint(s.origin, { x: g.sx, y: g.sy }, { x: g.x, y: g.y }, g.wasOut ? 1 : CORNER_GAIN);
+        const dir = handle ? aimFromPull(s.origin, handle) : null;
+        // A longer pull flies farther (aim.ts): the same numbers light the tile and launch the star.
+        s.power = dir && handle ? powerOf(s.origin, handle) : 0;
+        s.range = rangeOf(s.power, s.reach);
         if (!g.up) {
-            // The ship leans towards the finger a little, like a slingshot pulled back.
-            const dx = finger.x - s.origin.x;
-            const dy = finger.y - s.origin.y;
+            if (dir && handle) {
+                // The band runs to where the pull reaches, never much past full power.
+                const len = Math.hypot(handle.x - s.origin.x, handle.y - s.origin.y);
+                const k = Math.min(1, (PULL_MAX + 12) / len);
+                s.finger = { x: s.origin.x + (handle.x - s.origin.x) * k, y: s.origin.y + (handle.y - s.origin.y) * k };
+            } else s.finger = null;
+            // The ship leans towards the pull, more the harder it is pulled, like a slingshot.
+            const dx = handle ? handle.x - s.origin.x : 0;
+            const dy = handle ? handle.y - s.origin.y : 0;
             const len = Math.hypot(dx, dy);
-            const k = len > 18 ? 18 / len : 1;
+            const lean = 8 + 14 * s.power;
+            const k = len > lean ? lean / len : 1;
             if (button.current) button.current.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
             setAim(dir);
             return;
         }
         g.id = null;
         if (button.current) button.current.style.transform = '';
-        if (g.cancelled) return toIdle();
-        if (!dir) return tap();
+        if (g.cancelled) {
+            toIdle();
+            return g.slide(false);
+        }
+        if (!dir) {
+            // A tap: in the corner it brought the ship out (it waits there, with how to aim); out, it puts it back.
+            if (!g.wasOut) return tap();
+            toIdle();
+            return g.slide(false);
+        }
         launch(dir);
     }, [button, gesture, launch, onKey, openList, reduced, setAim, startAim, tap, toIdle]);
+
+    // Out and back (the button only moves the ship): back to the corner after SHIP_REST_MS with
+    // nothing happening, or at a touch anywhere else. Set up before the listener below.
+    useEffect(() => {
+        let timer = 0;
+        const outside = (e: Event) => {
+            if (!button.current?.closest('.chip-ship-dock')?.contains(e.target as Node)) gesture.slide(false);
+        };
+        const idle = () => {
+            if (gesture.id !== null && !gesture.up) timer = window.setTimeout(idle, SHIP_REST_MS);
+            else gesture.slide(false);
+        };
+        gesture.slide = (out: boolean) => {
+            window.clearTimeout(timer);
+            if (out) timer = window.setTimeout(idle, SHIP_REST_MS);
+            document[out ? 'addEventListener' : 'removeEventListener']('pointerdown', outside, true);
+            if (gesture.out === out) return;
+            gesture.base(out);
+            gesture.listener?.();
+        };
+        // Focus leaves the ship (Tab away, a keyboard launch moving it to "Chơi game này"): back.
+        const blur = () => {
+            if (gesture.id === null || gesture.up) gesture.slide(false);
+        };
+        const ship = button.current;
+        ship?.addEventListener('blur', blur);
+        if (gesture.out) gesture.slide(true);
+        return () => {
+            window.clearTimeout(timer);
+            ship?.removeEventListener('blur', blur);
+            document.removeEventListener('pointerdown', outside, true);
+            gesture.slide = (out: boolean) => gesture.base(out);
+        };
+    }, [button, gesture]);
 
     useEffect(() => {
         gesture.listener = onGesture;
@@ -487,6 +652,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             if (s.mode === 'aim') {
                 s.tiles = tilesOnScreen();
                 s.order = byAngle(s.origin, s.tiles.map((x) => x.rect));
+                s.reach = reachOf(s.origin, s.tiles.map((x) => x.rect), viewBox());
                 s.step = -1;
                 setAim(s.dir);
             } else if (s.mode === 'glow') draw(performance.now());
