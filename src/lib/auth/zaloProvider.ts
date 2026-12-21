@@ -33,7 +33,9 @@ export const ZALO_OUTSIDE_VIETNAM = -501;
  * Send a Graph call through a relay in Vietnam when ZALO_GRAPH_RELAY names one
  * (an https base such as https://zalo-relay.example.vn/ that forwards to
  * https://graph.zalo.me/ unchanged). The relay sees the player's token, so it
- * must be a server the owner runs, over https.
+ * must be a server the owner runs, over https. ZALO_GRAPH_RELAY_KEY, when set, goes
+ * along in an `x-relay-key` header so the relay serves Game9K and nobody else
+ * (tools/zalo-relay/).
  */
 export function viaRelay(url: string, relay?: string): string {
     if (!relay || !url.startsWith(ZALO_GRAPH)) return url;
@@ -59,7 +61,13 @@ const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 /** Rewrite one request to Zalo's dialect; anything else passes through unchanged. */
-export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fetch = fetch, relay: string | undefined = process.env.ZALO_GRAPH_RELAY) {
+export function zaloFetch(
+    appId: string,
+    appSecret: string,
+    fetchImpl: typeof fetch = fetch,
+    relay: string | undefined = process.env.ZALO_GRAPH_RELAY,
+    relayKey: string | undefined = process.env.ZALO_GRAPH_RELAY_KEY,
+) {
     return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
         const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 
@@ -95,7 +103,10 @@ export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fe
             // calls when the app requires it, and ignores it otherwise.
             const proof = createHmac('sha256', appSecret).update(token).digest('hex');
             const ask = async (target: string) => {
-                const res = await fetchImpl(viaRelay(target, relay), { method: 'GET', headers: { access_token: token, appsecret_proof: proof } });
+                const to = viaRelay(target, relay);
+                const headers: Record<string, string> = { access_token: token, appsecret_proof: proof };
+                if (to !== target && relayKey) headers['x-relay-key'] = relayKey;
+                const res = await fetchImpl(to, { method: 'GET', headers });
                 return { res, data: (await res.json().catch(() => ({}))) as ZaloProfile };
             };
             let { res, data } = await ask(url);
