@@ -19,7 +19,13 @@ Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
 
 ## Studio nộp game
 
-- Nộp qua `/studio/submit` theo lời mời; studio có thành viên và mã mời.
+- Nộp qua `/studio/submit`. Từ 21/12/2026 trang này **công khai và cho Google tìm thấy** (học trang gửi game của IGVN):
+  - trên là tab và form; dưới là hai thẻ tiêu chí cao bằng nhau: "Game9K chào đón" (✓) và "Yêu cầu kỹ thuật" (đã gồm không cờ bạc, bài lá, casino, crypto, NFT). Không có thẻ "không nhận" riêng vì trùng ý (chủ dự án, 21/12/2026);
+  - người chưa đăng nhập thấy 3 bước (đăng nhập, mở studio không cần mã mời, dán link); người gửi cần từ 18 tuổi;
+  - hai tab **Gửi game mới** và **Cập nhật game** (`?tab=update`): gửi lại game bị trả về, gửi bản mới cho game đã lên kệ;
+  - ô bắt buộc **Tình trạng game** (`GameSubmission.stage`): `PROTOTYPE` bản mẫu chơi được, `TESTING` đang thử nghiệm, `FUNDING` đang gọi vốn, `RELEASED` đã phát hành. Bài gửi trước ngày này để trống. Game ở 3 tình trạng đầu, khi đã lên kệ, có nút lên kế hoạch ở Launchpad.
+  - Khác IGVN: IGVN nhận game thẻ bài và may rủi, Game9K thì **không** (cột ✗ ghi rõ game bài, cá cược, vòng quay, hộp quà ngẫu nhiên, crypto/NFT).
+- Studio có thành viên và mã mời.
 - Studio luôn có ít nhất một người quản lý (OWNER). Người quản lý cuối cùng không rời studio hay tự hạ quyền được khi chưa chuyển quyền cho người khác. Studio không còn ai quản lý thì tự chuyển sang **tạm ngưng** và game rời kệ; không xoá dữ liệu, admin khôi phục được (tài liệu 56). Không có nút xoá studio.
 - Tên thật và tờ khai quyền chỉ người quản lý của studio và admin xem được; thành viên thường chỉ thấy tên người dùng.
 - QA chấm **4 cam kết** đạt/trượt. Khi trả game về hoặc từ chối, QA **phải trích số quy tắc G9K-1…14** (`src/lib/studio/game-rules.ts`; G9K-14: không người ngoài hành tinh, không chuyện kỳ bí). Mỗi bài nộp có luồng **Phản hồi** để studio sửa rồi gửi lại.

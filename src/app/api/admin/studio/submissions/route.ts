@@ -42,6 +42,7 @@ export async function GET(request: Request) {
             ageRating: r.ageRating,
             primarySkill: r.primarySkill,
             orientation: r.orientation,
+            stage: r.stage,
             usesSdk: r.usesSdk,
             status: r.status,
             reviewerNote: r.reviewerNote,

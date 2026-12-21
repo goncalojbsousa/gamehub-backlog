@@ -6086,6 +6086,10 @@ const vi = {
         "Quy tắc G9K cho game của studio",
     "seo.studioRules.description":
         "Bộ quy tắc đánh số G9K-1 … G9K-14 mà mọi game do studio gửi lên Game9K phải đạt, và ngưỡng của thử nghiệm mềm.",
+    "seo.studioSubmit.title":
+        "Gửi game HTML5 lên Game9K",
+    "seo.studioSubmit.description":
+        "Studio và người làm game gửi game HTML5 lên Game9K: bản mẫu, game đang thử nghiệm, đang gọi vốn hay đã phát hành. Người thật kiểm tra trong 5 ngày làm việc, không mất phí, không độc quyền.",
     "seo.studioTerms.title":
         "Điều khoản dành cho studio",
     "seo.studioTerms.description":

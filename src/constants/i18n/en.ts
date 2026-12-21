@@ -6084,6 +6084,10 @@ const en: Catalogue = {
         "G9K rules for studio games",
     "seo.studioRules.description":
         "The numbered rules G9K-1 … G9K-14 every game a studio sends to Game9K must meet, and the thresholds of the soft launch.",
+    "seo.studioSubmit.title":
+        "Submit an HTML5 game to Game9K",
+    "seo.studioSubmit.description":
+        "Studios and game makers submit HTML5 games to Game9K: prototypes, games in testing, raising money or released. A real person reviews each game within 5 working days, free and never exclusive.",
     "seo.studioTerms.title":
         "Terms for studios",
     "seo.studioTerms.description":

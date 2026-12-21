@@ -6084,6 +6084,10 @@ const ko: Catalogue = {
         "스튜디오 게임을 위한 G9K 규칙",
     "seo.studioRules.description":
         "스튜디오가 Game9K에 보내는 모든 게임이 지켜야 하는 번호 규칙 G9K-1 … G9K-14와 소프트 테스트 기준.",
+    "seo.studioSubmit.title":
+        "Game9K에 HTML5 게임 보내기",
+    "seo.studioSubmit.description":
+        "스튜디오와 게임 제작자는 프로토타입, 테스트 중, 자금 모집 중, 출시된 HTML5 게임을 Game9K에 보낼 수 있습니다. 사람이 5영업일 안에 확인하며, 무료이고 독점을 요구하지 않습니다.",
     "seo.studioTerms.title":
         "스튜디오 약관",
     "seo.studioTerms.description":

@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { loadFont } from '@/src/lib/og/assets';
 import { CHAPTERS } from '@/src/lib/love-season/campaign';
 import { SEASON_TITLE, type SeasonCard } from '@/src/lib/love-season/copy';
+import { OgLogo } from '@/src/lib/og/logo';
 
 /**
  * "Đêm Giáng Sinh" · the picture of a chapter card (1200×630): three lamps, the shared chapter's
@@ -24,8 +25,8 @@ export async function seasonImage(card: SeasonCard, size: { width: number; heigh
                 }}
             >
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, paddingRight: 28 }}>
-                    <div style={{ display: 'flex', fontSize: 40, letterSpacing: 2 }}>
-                        GAME<span style={{ color: '#fcd34d' }}>9K</span>
+                    <div style={{ display: 'flex' }}>
+                        <OgLogo height={56} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <div style={{ display: 'flex', fontSize: 30, color: '#fde68a' }}>{SEASON_TITLE}</div>

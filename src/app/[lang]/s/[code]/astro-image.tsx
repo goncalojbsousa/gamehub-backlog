@@ -3,6 +3,7 @@ import { loadFont } from '@/src/lib/og/assets';
 import { ASTRO_MOTTO, type MomentCard } from '@/src/lib/astro/copy';
 import type { AstroEvent } from '@/src/lib/astro/events';
 import { BY_DISTANCE, LOOKS, bodyPosition, scaled } from '@/src/components/journey/solar/bodies';
+import { OgLogo } from '@/src/lib/og/logo';
 
 /**
  * A2 · The picture of a moment card (1200×630): the Solar System seen from above at the very
@@ -25,8 +26,8 @@ export async function astroImage(card: MomentCard, event: AstroEvent, size: { wi
         (
             <div style={{ width: '100%', height: '100%', display: 'flex', background: 'radial-gradient(circle at 72% 50%, #1e1b4b 0%, #0b1026 55%, #050816 100%)', color: 'white', fontFamily: font ? 'Vietnam' : 'sans-serif', padding: 56 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, paddingRight: 28 }}>
-                    <div style={{ display: 'flex', fontSize: 40, letterSpacing: 2 }}>
-                        GAME<span style={{ color: '#fcd34d' }}>9K</span>
+                    <div style={{ display: 'flex' }}>
+                        <OgLogo height={56} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <div style={{ display: 'flex', fontSize: card.headline.length > 46 ? 44 : 54, lineHeight: 1.12 }}>{card.headline}</div>

@@ -13,7 +13,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { MAX_STUDIOS_PER_USER, QA_WORKING_DAYS } from '@/src/lib/studio/rules';
+import { MAX_STUDIOS_PER_USER, QA_WORKING_DAYS, LAUNCHPAD_STAGES } from '@/src/lib/studio/rules';
 import type { StudioView as Studio } from '@/src/lib/studio/server';
 import { STATUS_TONE, StatusPill, StudioGate, api, useStudioError } from './studio-shared';
 import { Hero, Icon, Note, Pill, Wrap, ui } from '@/src/components/studio-ui';
@@ -219,6 +219,12 @@ export function StudioView() {
                                                                     <Link href={`/studio/games/${g.gameSlug}/builds`} className={ui.secondary}>
                                                                         <Icon name="send" className="h-4 w-4" />
                                                                         {c.builds}
+                                                                    </Link>
+                                                                )}
+                                                                {s.status === 'ACTIVE' && g.stage && LAUNCHPAD_STAGES.includes(g.stage) && (
+                                                                    <Link href="/studio/launchpad" className={ui.secondary}>
+                                                                        <Icon name="flag" className="h-4 w-4" />
+                                                                        {c.planLaunchpad}
                                                                     </Link>
                                                                 )}
                                                                 {g.live ? (

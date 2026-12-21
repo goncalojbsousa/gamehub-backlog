@@ -31,6 +31,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         ageRating: row.ageRating,
         primarySkill: row.primarySkill,
         orientation: row.orientation,
+        stage: row.stage,
         usesSdk: row.usesSdk,
         status,
         reviewerNote: status === 'CHANGES' || status === 'REJECTED' ? row.reviewerNote : null,

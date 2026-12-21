@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og';
 import { loadFont } from '@/src/lib/og/assets';
 import { ORBIT_MOTTO, type OrbitCard } from '@/src/lib/astro/orbit-copy';
 import { PRESETS, runAll, type BodyInit, type PresetId } from '@/src/lib/astro/orbit-sim';
+import { OgLogo } from '@/src/lib/og/logo';
 
 /**
  * Phòng thí nghiệm quỹ đạo · the picture of an orbit card (1200×630): the paths the three bodies took,
@@ -27,8 +28,8 @@ export async function orbitImage(card: OrbitCard, preset: PresetId, bodies: Body
         (
             <div style={{ width: '100%', height: '100%', display: 'flex', background: 'radial-gradient(circle at 72% 50%, #1e1b4b 0%, #0b1026 55%, #050816 100%)', color: 'white', fontFamily: font ? 'Vietnam' : 'sans-serif', padding: 56 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, paddingRight: 28 }}>
-                    <div style={{ display: 'flex', fontSize: 40, letterSpacing: 2 }}>
-                        GAME<span style={{ color: '#fcd34d' }}>9K</span>
+                    <div style={{ display: 'flex' }}>
+                        <OgLogo height={56} />
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
                         <div style={{ display: 'flex', fontSize: card.headline.length > 46 ? 44 : 52, lineHeight: 1.12 }}>{card.headline}</div>

@@ -65,10 +65,10 @@ test('sitemap XML escapes addresses and declares the image namespace only when i
 
 test('no private address is ever listed, and the listed pages are real routes', () => {
     for (const path of SITEMAP_PAGES) assert.equal(isPrivatePath(path), false, path);
-    for (const path of ['/admin', '/admin/review/1', '/api/arcade', '/auth/sign-in', '/me/time', '/user/abc', '/s/ABC', '/c/ABC', '/search', '/search?term=x', '/friends/1', '/family', '/studio/submit', '/game/doom']) {
+    for (const path of ['/admin', '/admin/review/1', '/api/arcade', '/auth/sign-in', '/me/time', '/user/abc', '/s/ABC', '/c/ABC', '/search', '/search?term=x', '/friends/1', '/family', '/game/doom']) {
         assert.equal(isPrivatePath(path), true, path);
     }
-    for (const path of ['/play', '/studio', '/studio/rules', '/games', '/about']) assert.equal(isPrivatePath(path), false, path);
+    for (const path of ['/play', '/studio', '/studio/rules', '/studio/submit', '/games', '/about']) assert.equal(isPrivatePath(path), false, path);
     assert.ok(PRIVATE_PREFIXES.length > 5);
     // Every listed page has a page file (a typo would list a 404).
     for (const path of SITEMAP_PAGES) {
