@@ -61,10 +61,11 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   useEffect(() => {
     if (status === 'loading') return;
     const user = session?.user;
-    // A session without a name or a profile address is an incomplete account:
-    // treat it as signed out, as the pages behind it need both.
-    const valid = Boolean(user?.name && user?.username);
-    setUsername(valid ? (user?.name ?? '') : '');
+    // A session without a profile address is an incomplete account: treat it as
+    // signed out. A missing name (a Zalo account that shares none) falls back to
+    // the profile address, so a real sign-in never looks signed out.
+    const valid = Boolean(user?.username);
+    setUsername(valid ? (user?.name || user?.username || '') : '');
     setUsernameSlug(valid ? (user?.username ?? '') : '');
     setUserImage(valid ? (user?.image ?? '') : '');
     setUserRole(valid ? (user?.role ?? '') : '');

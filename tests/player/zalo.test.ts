@@ -60,3 +60,19 @@ test('the Zalo fetch is filed under the symbol next-auth itself reads', () => {
     const provider = Zalo({ clientId: 'app1', clientSecret: 's3cret' }) as unknown as Record<symbol, unknown>;
     assert.equal(typeof provider[customFetch], 'function');
 });
+
+test('profile request carries appsecret_proof = HMAC-SHA256(token, secret)', async () => {
+    const { createHmac } = await import('node:crypto');
+    const { calls, impl } = fake({ id: '42', name: 'An' });
+    await zaloFetch('app1', 's3cret', impl)(ZALO_PROFILE_URL, { headers: { authorization: 'Bearer AT' } });
+    const proof = createHmac('sha256', 's3cret').update('AT').digest('hex');
+    assert.equal((calls[0].init?.headers as Record<string, string>).appsecret_proof, proof);
+});
+
+test('a profile without Zalo id is refused, never filed under a random id', () => {
+    // Auth.js falls back to crypto.randomUUID() when profile() gives no id: every sign-in
+    // then made a new nameless account (game9k.com, 21/12/2026).
+    const provider = Zalo({ clientId: 'app1', clientSecret: 's3cret' });
+    assert.throws(() => provider.profile!({ error: 'invalid_token' } as never, {} as never));
+    assert.equal((provider.profile!({ id: '42', name: 'An' } as never, {} as never) as { id: string }).id, '42');
+});
