@@ -12,12 +12,18 @@ const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><
 const PHONE = { width: 390, height: 844 };
 const LAPTOP = { width: 1440, height: 900 };
 
+const cutByNavigation = /localhost:\d+\/api\/\S+ due to access control checks/;
+
 async function newPage(browser, viewport) {
     const phone = viewport.width < 600;
     const context = await browser.newContext({ viewport, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1, locale: 'vi-VN' });
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    // WebKit reports a fetch cut short by a page change as "… due to access control checks";
+    // the app catches it, and the other phone tests filter it the same way (mobile.test.mjs).
+    page.on('pageerror', (e) => {
+        if (!cutByNavigation.test(e.message)) errors.push(e.message);
+    });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) =>
         r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/svg+xml', body: TILE }) : r.abort(),
     );
