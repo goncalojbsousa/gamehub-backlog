@@ -1,0 +1,135 @@
+{
+  "_doc": "Bộ đọc cho voice.py. Mô hình Piper đặt ở tools/brand/chip-film/.cache/voices/ (không commit). espeak là giọng máy chỉ để thử đường ghép. \"say\": cách đọc cho bộ đọc (thay chữ trước khi đọc, phụ đề giữ nguyên). Tiếng Việt viết \"Chíp\" chỉ để bộ đọc phát âm đúng /tʃɪp/; chữ trên hình và phụ đề vẫn là \"Chip\".",
+  "vi": {
+    "chip": {
+      "engine": "piper",
+      "model": "vi_VN-vais1000-medium.onnx",
+      "pitch": 1.14,
+      "length": 0.95,
+      "license": "Piper (MIT); giọng vais1000: dữ liệu VAIS-1000, CC BY 4.0, ghi nguồn"
+    },
+    "vo": {
+      "engine": "piper",
+      "model": "vi_VN-vais1000-medium.onnx",
+      "pitch": 0.92,
+      "length": 1.02
+    },
+    "all": {
+      "pitches": [
+        0.92,
+        1.08,
+        1.25
+      ]
+    }
+  },
+  "en": {
+    "chip": {
+      "engine": "piper",
+      "model": "en_US-ljspeech-high.onnx",
+      "pitch": 1.14,
+      "length": 0.95,
+      "license": "Piper (MIT); giọng ljspeech: dữ liệu LJ Speech, phạm vi công cộng"
+    },
+    "vo": {
+      "engine": "piper",
+      "model": "en_US-ljspeech-high.onnx",
+      "pitch": 0.93,
+      "length": 1.0,
+      "max_tempo": 1.3
+    },
+    "all": {
+      "pitches": [
+        0.92,
+        1.08,
+        1.25
+      ]
+    }
+  },
+  "say": {
+    "vi": [
+      [
+        "Game9K",
+        "Ghêm chín K"
+      ],
+      [
+        "9KShip",
+        "chín K Ship"
+      ],
+      [
+        "9KCar",
+        "chín K Car"
+      ],
+      [
+        "game9k.com/chip",
+        "ghêm chín K chấm com, xẹt, Chip"
+      ],
+      [
+        "384.000 km",
+        "ba trăm tám mươi tư nghìn ki lô mét"
+      ],
+      [
+        "1.970",
+        "một nghìn chín trăm bảy mươi"
+      ],
+      [
+        "NFC",
+        "en ép xi"
+      ],
+      [
+        "QR",
+        "kiu a"
+      ],
+      [
+        "XP",
+        "ích pi"
+      ],
+      [
+        "game",
+        "ghêm"
+      ],
+      [
+        "Chip",
+        "Chíp"
+      ]
+    ],
+    "en": [
+      [
+        "Game9K",
+        "Game nine K"
+      ],
+      [
+        "9KShip",
+        "nine K Ship"
+      ],
+      [
+        "9KCar",
+        "nine K Car"
+      ],
+      [
+        "game9k.com/chip",
+        "game nine K dot com slash chip"
+      ],
+      [
+        "384,000 km",
+        "three hundred eighty-four thousand kilometers"
+      ],
+      [
+        "1,970",
+        "nineteen seventy"
+      ],
+      [
+        "XP",
+        "X P"
+      ]
+    ]
+  },
+  "download": {
+    "base": "https://huggingface.co/rhasspy/piper-voices/resolve/main/",
+    "files": [
+      "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx",
+      "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx.json",
+      "en/en_US/ljspeech/high/en_US-ljspeech-high.onnx",
+      "en/en_US/ljspeech/high/en_US-ljspeech-high.onnx.json"
+    ]
+  }
+}

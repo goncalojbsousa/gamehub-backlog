@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Nhạc nền và tiếng động cho phim Chip, tự tổng hợp hoàn toàn bằng numpy (không bản ghi nào).
 
-    python3 tools/brand/chip-film/audio.py <cues.json> <out.wav> [music]   (music: chỉ nhạc nền, không tiếng động)
+    python3 tools/brand/chip-film/audio.py <cues.json> <out.wav> [mix|music] [voice.wav]   (music: chỉ nhạc nền; voice.wav: rãnh giọng của voice.py, nhạc tự hạ khi có giọng)
 
 cues.json do render.cjs ghi (core.cues): { duration, bpm, segs: [{id, start, dur, music}], sfx: [{t, type}],
 voice: [{t, dur, n, who}] }.
@@ -176,7 +176,7 @@ def section(segs, t):
     return segs[-1]
 
 
-def build(cues, out):
+def build(cues, out, voice_path=None):
     dur = cues['duration'] + 0.6
     n = int(dur * SR)
     music = np.zeros((n, 2))
@@ -268,11 +268,28 @@ def build(cues, out):
         elif ty == 'clap':
             add(fx, t, A.sfx_clap(), 0.6)
     for k, v in enumerate(cues.get('voice', [])):
-        if v['who'] == 'chip':
+        if v['who'] == 'chip' and not voice_path:
             add(fx, v['t'], babble(v['n'], v['dur'], 100 + k), 1.0, pan=-0.05)
 
     if MODE == 'music':
         fx[:] = 0  # bản nhạc nền riêng để nghe duyệt
+    vo = None
+    if voice_path:
+        import wave as _w
+        with _w.open(voice_path) as w:
+            vr = w.getframerate()
+            vv = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).reshape(-1, w.getnchannels()).astype(np.float64) / 32767
+        if vr != SR:
+            idx = (np.arange(int(len(vv) * SR / vr)) * vr / SR).astype(int)
+            vv = vv[np.minimum(idx, len(vv) - 1)]
+        vo = np.zeros((n, 2))
+        m = min(n, len(vv))
+        vo[:m] = vv[:m, :2] if vv.shape[1] > 1 else np.repeat(vv[:m], 2, 1)
+        # hạ nhạc và tiếng động khi có giọng (ducking mượt 0,25 s)
+        env = lowpass(np.abs(vo[:, 0]), int(0.25 * SR))
+        duck = 1 - 0.6 * np.clip(env / 0.05, 0, 1)
+        music *= duck[:, None]
+        fx *= (1 - 0.35 * np.clip(env / 0.05, 0, 1))[:, None]
     mix = music * 0.75 + fx
     # vang nhẹ
     ir_n = int(1.4 * SR)
@@ -287,6 +304,8 @@ def build(cues, out):
     fo = int(0.5 * SR)
     fade[-fo:] = np.linspace(1, 0, fo)
     wet *= fade[:, None]
+    if vo is not None:
+        wet = wet / max(1e-9, np.abs(wet).max()) * 0.55 + vo * 0.95
     wet /= max(1e-9, np.abs(wet).max()) / 0.89
     pcm = (wet * 32767).astype(np.int16)
     with wave.open(out, 'wb') as w:
@@ -300,4 +319,4 @@ def build(cues, out):
 if __name__ == '__main__':
     MODE = sys.argv[3] if len(sys.argv) > 3 else 'mix'
     with open(sys.argv[1]) as f:
-        build(json.load(f), sys.argv[2])
+        build(json.load(f), sys.argv[2], sys.argv[4] if len(sys.argv) > 4 else None)

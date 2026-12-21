@@ -20,6 +20,8 @@ let md = `# Kịch bản lồng tiếng phim Chip
 
 Sinh tự động từ lời thoại trong mã phim (\`node tools/brand/chip-film/voice-script.cjs\`), khớp với phụ đề .srt ở [\`phu-de/\`](phu-de/). Mốc thời gian tính theo cả phim; mỗi câu phải đọc xong trong khung "Từ → Đến".
 
+> **Hiện các video đã có giọng AI tạm** (Piper, tạo trên máy; tiếng Việt vais1000 CC BY 4.0, tiếng Anh ljspeech phạm vi công cộng; chủ dự án duyệt 21/12/2026). Kịch bản này dùng khi thu giọng người thật để thay.
+
 ## Hướng dẫn thu
 
 - **Người đọc:** người thật có hợp đồng chuyển quyền (giọng Chip và giọng dẫn chuyện có thể là một người). Không dùng giọng máy tổng hợp gọi dịch vụ ngoài.
