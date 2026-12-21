@@ -4,6 +4,7 @@
  * database, no node:crypto. The database checks the same rules again
  * (prisma/migrations/20261223090000_expert_verification).
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { GATES as COMMITMENTS, type QaGates } from '@/src/lib/studio/rules';
 

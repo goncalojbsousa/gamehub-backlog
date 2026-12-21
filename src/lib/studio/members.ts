@@ -3,6 +3,7 @@
  * members; anyone may leave; a studio always keeps an owner (the database
  * checks this too). Pure and client-safe; hashing lives in ./codes.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { INVITE_CODE_RE, normaliseCode } from './rules';
 import { text } from './fields';

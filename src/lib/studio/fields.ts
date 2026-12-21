@@ -1,4 +1,5 @@
 /** Field checks shared by the studio forms and the copyright form. Client-safe. */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 
 /** One line of text, inner spaces tidied. */
