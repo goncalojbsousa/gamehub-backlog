@@ -11,12 +11,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
+import { useSubmitCopy } from '@/src/app/[lang]/studio/submit/copy';
 import type { Declaration } from '@/src/lib/studio/declaration';
 import { ClaimsSection } from './claims-section';
 import { LaunchpadSection } from './launchpad-section';
 import { BuildsSection } from './builds-section';
 import { DevlogSection } from './devlog-section';
-import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { GATES, GATE_VERDICTS, QA_WORKING_DAYS, SUBMISSION_STATUSES, mergeQaGates, reviewTransition, type QaGates, type ReviewAction, type SubmissionStatus, type Stage } from '@/src/lib/studio/rules';
 import { ACTIVE_RULES } from '@/src/lib/studio/game-rules';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { useRuleText } from '@/src/components/studio/use-rule-text';
@@ -48,6 +49,7 @@ interface Row {
     ageRating: string;
     primarySkill: string | null;
     orientation: string;
+    stage: Stage | null;
     usesSdk: boolean;
     status: SubmissionStatus;
     reviewerNote: string | null;
@@ -84,6 +86,7 @@ export function StudioPanel() {
     const { t, locale } = useLanguage();
     const ruleText = useRuleText();
     const c = useStudioCopy();
+    const s = useSubmitCopy();
     const [status, setStatus] = useState<SubmissionStatus>('SUBMITTED');
     const [rows, setRows] = useState<Row[] | null>(null);
     const [counts, setCounts] = useState<Record<string, number>>({});
@@ -231,7 +234,8 @@ export function StudioPanel() {
                                 </div>
                                 <p className="mt-1 text-sm text-color_text_sec">
                                     {t(`play.category.${r.category}` as TranslationKey)} · {r.ageRating === 'ALL' ? t('cur.ageAll') : r.ageRating} ·{' '}
-                                    {r.primarySkill ? t(`skill.${r.primarySkill}` as TranslationKey) : t('cur.noSkill')} · {t(`studio.orient.${r.orientation}` as TranslationKey)} · SDK{' '}
+                                    {r.primarySkill ? t(`skill.${r.primarySkill}` as TranslationKey) : t('cur.noSkill')} · {t(`studio.orient.${r.orientation}` as TranslationKey)}
+                                    {r.stage && ` · ${s.stage[r.stage]}`} · SDK{' '}
                                     {r.usesSdk ? '✓' : '—'}
                                     {r.resubmitCount > 0 && ` · ${t('stq.resubmits', { n: r.resubmitCount })}`}
                                 </p>

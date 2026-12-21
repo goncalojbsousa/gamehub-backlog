@@ -31,6 +31,8 @@ const vi = {
     moneyNote: 'Hiện Game9K chưa có quảng cáo trong game của studio và chưa chia doanh thu. Khi có, bạn nhận một thoả thuận riêng và được quyền từ chối.',
     readTerms: 'Đọc điều khoản dành cho studio',
     readRules: 'Đọc bộ quy tắc G9K',
+    // Gửi game công khai (21/12/2026).
+    planLaunchpad: 'Lên kế hoạch ở Launchpad',
     rulesTitle: 'Quy tắc G9K cho game của studio',
     rulesLead: 'Mỗi game được kiểm tra theo những quy tắc đánh số dưới đây. Khi cần sửa hoặc bị từ chối, bạn luôn nhận số quy tắc (ví dụ G9K-7) cùng lý do, nên biết chính xác phải sửa gì.',
     rulesGate: 'Nhóm',
@@ -298,6 +300,8 @@ const en: typeof vi = {
     moneyNote: 'Game9K has no ads in studio games yet and shares no revenue. When it does, you get a separate agreement and may refuse it.',
     readTerms: 'Read the studio terms',
     readRules: 'Read the G9K rules',
+    // Gửi game công khai (21/12/2026).
+    planLaunchpad: 'Plan it on Launchpad',
     rulesTitle: 'G9K rules for studio games',
     rulesLead: 'Every game is checked against the numbered rules below. When a game needs changes or is turned down, you always get the rule numbers (for example G9K-7) and the reason, so you know exactly what to fix.',
     rulesGate: 'Group',

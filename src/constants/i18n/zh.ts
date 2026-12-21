@@ -6084,6 +6084,10 @@ const zh: Catalogue = {
         "工作室游戏的 G9K 规则",
     "seo.studioRules.description":
         "工作室提交到 Game9K 的每款游戏都必须满足的编号规则 G9K-1 … G9K-14，以及软测试的门槛。",
+    "seo.studioSubmit.title":
+        "向 Game9K 提交 HTML5 游戏",
+    "seo.studioSubmit.description":
+        "工作室和游戏开发者可向 Game9K 提交 HTML5 游戏：原型、测试中、筹资中或已发行的游戏。真人在 5 个工作日内审核，免费且不要求独家。",
     "seo.studioTerms.title":
         "工作室条款",
     "seo.studioTerms.description":

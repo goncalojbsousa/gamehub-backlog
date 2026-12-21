@@ -10,7 +10,7 @@ import { PREFIXED_LOCALES } from '@/src/lib/i18n/locale-codes';
  * because the arcade fetches its rows from it while Google renders the page
  * (the longest matching rule wins, RFC 9309 §2.2.2).
  */
-export const ROBOTS_DISALLOW = ['/admin', '/api/', '/auth/', '/me/', '/test-security', '/studio/submit', '/studio/games/', '/studio/launchpad'];
+export const ROBOTS_DISALLOW = ['/admin', '/api/', '/auth/', '/me/', '/test-security', '/studio/games/', '/studio/launchpad'];
 export const ROBOTS_ALLOW = ['/', '/api/arcade'];
 
 /** The same pages in the 11 prefixed languages (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md); /api/ has no language. */

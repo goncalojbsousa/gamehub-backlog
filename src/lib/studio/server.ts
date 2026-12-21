@@ -94,7 +94,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                     submissions: {
                         orderBy: { submittedAt: 'desc' },
                         take: 100,
-                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, qaGates: true, ruleCodes: true },
+                        select: { id: true, title: true, category: true, status: true, reviewerNote: true, submittedAt: true, rejectedCount: true, gameSlug: true, stage: true, qaGates: true, ruleCodes: true },
                     },
                 },
             },
@@ -156,6 +156,7 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 canResubmit: studio.status === 'ACTIVE' && canResubmit(status, s.rejectedCount),
                 canWithdraw: role === 'OWNER' && studio.status === 'ACTIVE' && canWithdraw(status),
                 gameSlug: s.gameSlug,
+                stage: (s.stage as StudioSubmissionView['stage']) ?? null,
                 // Approved but hidden (a claim, a stop decision, a team removal): no "open game" link to an empty page.
                 live: status === 'APPROVED' && studio.status === 'ACTIVE' && studio.games.some((g) => g.slug === s.gameSlug && g.active),
                 failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],

@@ -32,6 +32,11 @@ export const MAX_REJECTIONS = 2;
 export const SUBMISSION_STATUSES = ['SUBMITTED', 'IN_QA', 'APPROVED', 'CHANGES', 'REJECTED', 'WITHDRAWN'] as const;
 export type SubmissionStatus = (typeof SUBMISSION_STATUSES)[number];
 export const ORIENTATIONS = ['PORTRAIT', 'LANDSCAPE', 'BOTH'] as const;
+/** Where the game is (21/12/2026, as on IGVN's form). Prototypes and games raising money are welcome too. */
+export const STAGES = ['PROTOTYPE', 'TESTING', 'FUNDING', 'RELEASED'] as const;
+export type Stage = (typeof STAGES)[number];
+/** Stages that may want a planned next version on Launchpad once the game is on the shelf. */
+export const LAUNCHPAD_STAGES: readonly Stage[] = ['PROTOTYPE', 'TESTING', 'FUNDING'];
 export const GATES = ['legal', 'safety', 'fair', 'tech'] as const;
 export type Gate = (typeof GATES)[number];
 
@@ -66,6 +71,7 @@ export const submissionSchema = z
         ageRating: z.enum(AGE_RATINGS),
         primarySkill: z.enum(SKILLS).nullable(),
         orientation: z.enum(ORIENTATIONS),
+        stage: z.enum(STAGES),
         usesSdk: z.boolean(),
         gates: z.object({ legal: z.literal(true), safety: z.literal(true), fair: z.literal(true), tech: z.literal(true) }).strict(),
         declaration: declarationSchema,
@@ -200,6 +206,8 @@ export interface StudioSubmissionView {
     canWithdraw: boolean;
     /** E2: set once approved; links to the dashboard. */
     gameSlug: string | null;
+    /** Where the game was when sent; null before 21/12/2026. */
+    stage: Stage | null;
     /** Approved and on the arcade now; false once hidden or taken off the shelf. */
     live: boolean;
     /** E3: gates the team found failing, shown with the note after CHANGES / REJECTED. */

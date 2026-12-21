@@ -6084,6 +6084,10 @@ const hi: Catalogue = {
         "स्टूडियो गेम के लिए G9K नियम",
     "seo.studioRules.description":
         "क्रमांकित नियम G9K-1 … G9K-14, जिन्हें Game9K पर स्टूडियो का भेजा हर गेम पूरा करे, और सॉफ़्ट टेस्ट की सीमाएँ।",
+    "seo.studioSubmit.title":
+        "Game9K पर HTML5 गेम भेजें",
+    "seo.studioSubmit.description":
+        "स्टूडियो और गेम बनाने वाले Game9K पर HTML5 गेम भेजते हैं: प्रोटोटाइप, परीक्षण में, धन जुटा रहे या जारी गेम। हर गेम 5 कार्यदिवसों में एक व्यक्ति जाँचता है, मुफ़्त और बिना विशेष अधिकार।",
     "seo.studioTerms.title":
         "स्टूडियो के लिए शर्तें",
     "seo.studioTerms.description":

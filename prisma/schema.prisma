@@ -987,6 +987,7 @@ model GameSubmission {
   ageRating     String    @default("ALL") @db.VarChar(4)
   primarySkill  String?   @db.VarChar(12)
   orientation   String    @default("BOTH") @db.VarChar(10) // PORTRAIT | LANDSCAPE | BOTH
+  stage         String?   @db.VarChar(10) // PROTOTYPE | TESTING | FUNDING | RELEASED; null before 21/12/2026 (check "GameSubmission_stage_check")
   usesSdk       Boolean   @default(false)
   gates         Json      @default("{}")
   status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED | WITHDRAWN
