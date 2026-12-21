@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import Link from '@/src/components/locale-link';
 import { splitLocalePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { KID_ATTR } from '@/src/lib/catalog/minor-blocked';
 import { aimFromPull, area, CORNER_GAIN, pullPoint, PULL_MAX, byAngle, centre, clip, exitPoint, pickAimed, powerOf, rangeOf, reachOf, SEEN_SHARE, type Point, type Rect } from './aim';
 import { SHIP_BUSY_ATTR, SHIP_OUT, SHIP_REST_MS, type ShipGesture } from './gesture';
@@ -11,14 +12,20 @@ import { SHIP_BUSY_ATTR, SHIP_OUT, SHIP_REST_MS, type ShipGesture } from './gest
 /**
  * 9KShip ở góc: the game, loaded on the first touch of the ship (chip-ship.tsx).
  *
+ *  - Tap (chủ dự án 21/12/2026): a touch that does not pull, wherever the
+ *    ship stands, picks one of the game tiles seen on the screen at random.
+ *    A star flies in one straight line from the ship to it, the tile glows
+ *    for DASH_GLOW_MS and the game opens (router.push, in the page's own
+ *    language). One pick, one line: no hopping from tile to tile, nothing turning,
+ *    no suspense. It picks a game to play; there is no prize and no stake, so
+ *    it is not gambling. A touch elsewhere, Esc or blur on the way stops it
+ *    and nothing opens. No tile on the screen: a note says so.
  *  - Out and back (chip-ship.tsx): the ship slides out of the corner when
  *    touched and aims from there (SHIP_OUT); a launch, a cancel or Esc sends
  *    it back. The pull is how far the finger moved since it went down
  *    (aim.ts pullPoint), counted CORNER_GAIN times when it went down in the
  *    corner: the ship sliding away from under a resting finger is never a
- *    pull, and the little room in the corner still reaches full power. A tap
- *    in the corner brings the ship out and shows how to aim; a tap on the ship
- *    when it is out puts it back. Nothing launches without a real pull.
+ *    pull, and the little room in the corner still reaches full power.
  *  - Aim: pull the ship back like a slingshot; a dotted line shows where the
  *    star will go. The longer the pull, the farther it flies (aim.ts,
  *    rangeOf): the band stretches, a ring round the ship fills and a ring on
@@ -26,19 +33,19 @@ import { SHIP_BUSY_ATTR, SHIP_OUT, SHIP_REST_MS, type ShipGesture } from './gest
  *    lights up; it flies over the nearer ones. Keys: ←↑ / →↓ go from tile to
  *    tile, + / − (or PageUp / PageDown) fly farther or nearer along the same
  *    line, Enter or Space launches, Esc stops.
- *  - Launch: a star with a short trail flies from the corner to that tile.
+ *  - Launch: a star with a short trail flies from the ship to that tile.
  *    Only tiles seen on the screen right now can be aimed at; scroll to aim at
  *    others. The drawing layer is one fixed canvas that lets every tap through.
- *  - Landed: the tile glows, Chip waves, "Chơi game này" and "Phóng lại". The
- *    page never moves on by itself. A star that finds no tile falls softly:
- *    nothing is lost, the player simply aims again.
- *  - Reduced motion: no canvas, no flight; touching the ship opens the tiles
- *    on the screen as a list of links.
+ *  - Landed (after a pull or the keys): the tile glows, Chip waves, "Chơi game
+ *    này" and "Phóng lại"; the player chooses. A star that finds no tile falls
+ *    softly: nothing is lost, the player simply aims again.
+ *  - Reduced motion: no canvas, no flight; a tap (or Enter / Space) picks a
+ *    tile at random and opens its game at once.
  *  - Under 18 on this device (html[data-kid]): tiles of games marked `data-tp`
- *    (EMB-1) can never be aimed at, listed or lit.
+ *    (EMB-1) can never be aimed at, picked or lit.
  *
- * Nothing here is random and nothing is handed out: the player sees every
- * tile before aiming, the star goes where they aimed.
+ * The only random thing is which tile a tap picks (Math.random, once, in
+ * dash). Nothing is handed out: no score, no prize, no sound.
  */
 
 export interface ShipPlayProps {
@@ -55,7 +62,7 @@ interface Tile {
     rect: Rect;
 }
 
-type Bubble = { kind: 'none' } | { kind: 'hint'; empty: boolean } | { kind: 'miss' } | { kind: 'hit'; tile: Tile } | { kind: 'list'; tiles: Tile[] };
+type Bubble = { kind: 'none' } | { kind: 'empty' } | { kind: 'miss' } | { kind: 'hit'; tile: Tile };
 
 type Mode = 'idle' | 'aim' | 'fly' | 'fall' | 'glow';
 
@@ -73,8 +80,8 @@ function mix(a: string, b: string, k: number): string {
     const n = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
     return `rgb(${[0, 1, 2].map((i) => Math.round(n(a, i) + (n(b, i) - n(a, i)) * k)).join(', ')})`;
 }
-/** Most tiles offered in the list (reduced motion). */
-const LIST_MAX = 8;
+/** How long the tile a tap picked glows before its game opens. */
+const DASH_GLOW_MS = 650;
 
 /** Bottom of the fixed site bar: a tile under it is not seen. */
 function barBottom(): number {
@@ -170,6 +177,7 @@ const easeOut = (k: number) => 1 - (1 - k) ** 3;
 
 export function ShipPlay({ gesture, button }: ShipPlayProps) {
     const { t } = useLanguage();
+    const router = useRouter();
     const [reduced, setReduced] = useState(() => calm().matches);
     useEffect(() => {
         const mq = calm();
@@ -204,6 +212,8 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         trail: [] as Point[],
         hit: null as Tile | null,
         byKeys: false,
+        /** A tap's star is on its way to `hit` (or it glows): its game opens unless stopped. */
+        dash: false,
         raf: 0,
         timer: 0,
     });
@@ -211,13 +221,17 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
     const release = () => document.documentElement.removeAttribute(SHIP_BUSY_ATTR);
     const busy = () => document.documentElement.setAttribute(SHIP_BUSY_ATTR, 'on');
 
-    /** The centre of the ship's aiming spot: out from its resting place in the dock, which itself never slides. */
-    const originNow = useCallback((): Point => {
-        const dock = button.current?.closest('.chip-ship-dock');
-        if (!dock) return { x: 60 + SHIP_OUT.x, y: window.innerHeight - 44 - SHIP_OUT.y };
-        const r = dock.getBoundingClientRect();
-        return { x: r.left + 28 + SHIP_OUT.x, y: r.top + 28 - SHIP_OUT.y };
-    }, [button]);
+    /** The centre of the ship's aiming spot (out) or of its resting place in the dock, which itself never slides. */
+    const originNow = useCallback(
+        (out = true): Point => {
+            const k = out ? 1 : 0;
+            const dock = button.current?.closest('.chip-ship-dock');
+            if (!dock) return { x: 60 + SHIP_OUT.x * k, y: window.innerHeight - 44 - SHIP_OUT.y * k };
+            const r = dock.getBoundingClientRect();
+            return { x: r.left + 28 + SHIP_OUT.x * k, y: r.top + 28 - SHIP_OUT.y * k };
+        },
+        [button]
+    );
 
     const draw = useCallback((now: number) => {
         const c = canvas.current;
@@ -338,7 +352,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         }
         if (s.mode === 'glow' && s.hit) {
             const r = seenRect(s.hit.el, viewBox());
-            const k = Math.min(1, (now - s.t0) / 900);
+            const k = Math.min(1, (now - s.t0) / (s.dash ? DASH_GLOW_MS : 900));
             if (r) glow(ctx, r, 0.6 + 0.4 * Math.sin(k * Math.PI));
             return k < 1;
         }
@@ -362,7 +376,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         const s = st.current;
         cancelAnimationFrame(s.raf);
         window.clearTimeout(s.timer);
-        Object.assign(s, { mode: 'idle', aimed: -1, dir: null, step: -1, hit: null, trail: [], power: 0, range: 0, finger: null });
+        Object.assign(s, { mode: 'idle', aimed: -1, dir: null, step: -1, hit: null, trail: [], power: 0, range: 0, finger: null, dash: false });
         if (button.current) button.current.style.transform = '';
         draw(0);
         release();
@@ -417,6 +431,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         s.range = 0;
         s.finger = null;
         s.mode = 'aim';
+        s.dash = false;
         s.hit = null;
         s.aimed = -1;
         s.dir = null;
@@ -474,21 +489,56 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         [button, draw, gesture, landed, note, run, startAim, t]
     );
 
-    const openList = useCallback(() => {
-        busy();
-        // No aiming without motion: the ship goes back to its corner and the list opens above it.
-        gesture.slide(false);
-        setBubble({ kind: 'list', tiles: tilesOnScreen().slice(0, LIST_MAX) });
-    }, [gesture]);
-
-    const tap = useCallback(() => {
+    /** Nothing to aim at or pick: a note that says so. */
+    const empty = useCallback(() => {
         const s = st.current;
-        const empty = s.tiles.length === 0;
         s.mode = 'idle';
         draw(0);
-        setSaid(empty ? t('chipShip.game.empty') : t('chipShip.game.hint'));
-        note({ kind: 'hint', empty }, 4500);
+        setSaid(t('chipShip.game.empty'));
+        note({ kind: 'empty' }, 4500);
     }, [draw, note, t]);
+
+    /**
+     * A tap (owner 21/12/2026): one tile seen on the screen, picked at random (EMB-1 already left out by
+     * tilesOnScreen), a star in one straight line from `from` (where the ship stands), a short glow, its game.
+     */
+    const dash = useCallback(
+        (from: Point) => {
+            const s = st.current;
+            // Home to the corner first: this may drop an aim in progress (onGesture), so before anything is set.
+            gesture.slide(false);
+            cancelAnimationFrame(s.raf);
+            window.clearTimeout(s.timer);
+            setBubble({ kind: 'none' });
+            if (button.current) button.current.style.transform = '';
+            const tiles = tilesOnScreen();
+            if (!tiles.length) return empty();
+            const tile = tiles[Math.floor(Math.random() * tiles.length)];
+            busy();
+            Object.assign(s, { dash: true, hit: tile, tiles: [tile], aimed: 0, dir: null, finger: null, trail: [] });
+            setSaid(t('chipShip.game.dash', { title: tile.title }));
+            const go = () => {
+                if (s.dash && s.hit === tile) router.push(tile.href);
+            };
+            if (reduced) {
+                s.mode = 'idle';
+                return go();
+            }
+            s.from = from;
+            s.to = centre(tile.rect);
+            s.dur = Math.min(900, Math.max(380, Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y) / 1.5));
+            s.t0 = performance.now();
+            s.mode = 'fly';
+            run(() => {
+                if (s.mode !== 'fly' || !s.dash) return;
+                s.mode = 'glow';
+                s.t0 = performance.now();
+                run();
+                s.timer = window.setTimeout(go, DASH_GLOW_MS);
+            });
+        },
+        [button, empty, gesture, reduced, router, run, t]
+    );
 
     const onKey = useCallback(
         (key: string) => {
@@ -498,16 +548,13 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
                 return;
             }
             if (reduced) {
-                if (key === 'Enter' || key === ' ') openList();
+                if (key === 'Enter' || key === ' ') dash(originNow(false));
                 return;
             }
             if (s.mode === 'fly' || s.mode === 'fall') return;
             if (s.mode !== 'aim') startAim();
             s.byKeys = true;
-            if (!s.order.length) {
-                tap();
-                return;
-            }
+            if (!s.order.length) return empty();
             const launchNow = (key === 'Enter' || key === ' ') && s.step >= 0;
             if (launchNow && s.dir) return launch(s.dir);
             const farther = RANGE_UP.includes(key);
@@ -518,7 +565,8 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
                 s.range = rangeOf(s.power, s.reach);
                 return setAim(s.dir);
             }
-            if (s.step < 0) s.step = 0;
+            const first = s.step < 0;
+            if (first) s.step = 0;
             else if (key === 'ArrowUp' || key === 'ArrowLeft') s.step = (s.step + 1) % s.order.length;
             else if (key === 'ArrowDown' || key === 'ArrowRight') s.step = (s.step - 1 + s.order.length) % s.order.length;
             const c = centre(s.tiles[s.order[s.step]].rect);
@@ -527,8 +575,10 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             s.range = len;
             s.power = Math.min(1, len / s.reach);
             setAim({ x: (c.x - s.origin.x) / len, y: (c.y - s.origin.y) / len });
+            // The first key: how to aim with the keys (+ / −) and with a pull, for a screen reader.
+            if (first) setSaid(t('chipShip.game.hint'));
         },
-        [closeBubble, launch, openList, reduced, setAim, startAim, tap]
+        [closeBubble, dash, empty, launch, originNow, reduced, setAim, startAim, t]
     );
 
     /** Follows the finger the ship's button records (also a pull made before this file loaded). */
@@ -544,7 +594,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         if (reduced) {
             if (g.up) {
                 g.id = null;
-                if (!g.cancelled) openList();
+                if (!g.cancelled) dash(originNow(false));
             }
             return;
         }
@@ -585,14 +635,10 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             toIdle();
             return g.slide(false);
         }
-        if (!dir) {
-            // A tap: in the corner it brought the ship out (it waits there, with how to aim); out, it puts it back.
-            if (!g.wasOut) return tap();
-            toIdle();
-            return g.slide(false);
-        }
+        // A tap, in the corner or out: a star from where the ship stands to a tile picked at random.
+        if (!dir) return dash(originNow(g.wasOut));
         launch(dir);
-    }, [button, gesture, launch, onKey, openList, reduced, setAim, startAim, tap, toIdle]);
+    }, [button, dash, gesture, launch, onKey, originNow, reduced, setAim, startAim, toIdle]);
 
     // Out and back (the button only moves the ship): back to the corner after SHIP_REST_MS with
     // nothing happening, or at a touch anywhere else. Set up before the listener below.
@@ -627,6 +673,28 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
             gesture.slide = (out: boolean) => gesture.base(out);
         };
     }, [button, gesture]);
+
+    // A tap's star on its way (or its tile glowing): a touch elsewhere, Esc, or focus leaving stops it, nothing opens.
+    useEffect(() => {
+        const ship = button.current;
+        const stop = (e: Event) => {
+            if (!st.current.dash) return;
+            if (e.type === 'pointerdown' && ship?.closest('.chip-ship-dock')?.contains(e.target as Node)) return;
+            if (e.type === 'keydown' && (e as globalThis.KeyboardEvent).key !== 'Escape') return;
+            toIdle();
+            setSaid('');
+        };
+        document.addEventListener('pointerdown', stop, true);
+        document.addEventListener('keydown', stop, true);
+        window.addEventListener('blur', stop);
+        ship?.addEventListener('blur', stop);
+        return () => {
+            document.removeEventListener('pointerdown', stop, true);
+            document.removeEventListener('keydown', stop, true);
+            window.removeEventListener('blur', stop);
+            ship?.removeEventListener('blur', stop);
+        };
+    }, [button, toIdle]);
 
     useEffect(() => {
         gesture.listener = onGesture;
@@ -666,7 +734,7 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
         };
     }, [draw, reduced, setAim]);
 
-    // Leaving the page (or tucking the ship away): nothing left behind.
+    // Leaving the page: nothing left behind.
     useEffect(() => {
         const s = st.current;
         const ship = button.current;
@@ -736,31 +804,8 @@ export function ShipPlay({ gesture, button }: ShipPlayProps) {
                                 </button>
                             </div>
                         </>
-                    ) : bubble.kind === 'list' ? (
-                        <>
-                            <div className="flex items-start gap-2">
-                                <p className="min-w-0 flex-1 self-center text-sm font-semibold">{bubble.tiles.length ? t('chipShip.game.list') : t('chipShip.game.empty')}</p>
-                                {close}
-                            </div>
-                            {bubble.tiles.length ? (
-                                <ul className="mt-1 max-h-[45dvh] overflow-y-auto">
-                                    {bubble.tiles.map((tile) => (
-                                        <li key={tile.href}>
-                                            <Link
-                                                href={tile.href}
-                                                prefetch={false}
-                                                data-testid="chip-ship-link"
-                                                className={`flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-color_accent hover:bg-color_hover ${ring}`}
-                                            >
-                                                <span className="truncate">{tile.title}</span>
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            ) : null}
-                        </>
                     ) : (
-                        <p className="text-sm">{bubble.kind === 'miss' ? t('chipShip.game.miss') : bubble.empty ? t('chipShip.game.empty') : t('chipShip.game.hint')}</p>
+                        <p className="text-sm">{bubble.kind === 'miss' ? t('chipShip.game.miss') : t('chipShip.game.empty')}</p>
                     )}
                 </div>
             ) : null}

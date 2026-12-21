@@ -6135,11 +6135,7 @@ const fr: Catalogue = {
     "seo.press.description":
         "Fiche d’information, logo, la mascotte Chip, captures d’écran, textes de présentation et communiqué sur Game9K, un portail de jeux HTML5 gratuit créé au Vietnam.",
     "chipShip.label":
-        "Le 9KShip de Chip : tire-le vers l’arrière puis lâche pour lancer une étoile vers un jeu, ou utilise les flèches et Entrée",
-    "chipShip.fold":
-        "Ranger le 9KShip",
-    "chipShip.unfold":
-        "Afficher le 9KShip de Chip",
+        "Le 9KShip de Chip : touche pour lancer une étoile vers n’importe quel jeu de l’écran, tire vers l’arrière puis lâche pour viser toi-même, ou utilise les flèches et Entrée",
     "chipShip.game.hint":
         "Tire le vaisseau vers l’arrière puis lâche : plus tu tires, plus l’étoile vole loin, au-dessus des jeux proches, jusqu’au jeu qui brille. Clavier : flèches pour choisir, + / − pour plus loin ou plus près, Entrée pour lancer l’étoile.",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const fr: Catalogue = {
         "Relancer",
     "chipShip.game.close":
         "Fermer",
-    "chipShip.game.list":
-        "Jeux à l’écran",
     "age.backToPage":
         "Revenir à la page précédente",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const fr: Catalogue = {
         "Demander à Chip",
     "nav.chip.ship":
         "Lancer une étoile",
+    "chipShip.game.dash":
+        "Chip lance une étoile vers {title}",
 };
 
 export default fr;

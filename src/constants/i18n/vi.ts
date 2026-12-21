@@ -6137,11 +6137,7 @@ const vi = {
     "seo.press.description":
         "Thông tin nhanh, logo, linh vật Chip, ảnh chụp màn hình, đoạn giới thiệu sẵn và thông cáo báo chí về Game9K, cổng game HTML5 miễn phí cho người Việt.",
     "chipShip.label":
-        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
-    "chipShip.fold":
-        "Thu gọn 9KShip",
-    "chipShip.unfold":
-        "Mở 9KShip của Chip",
+        "9KShip của Chip: chạm để phóng sao tới một game bất kỳ trên màn hình, kéo ngược rồi thả để tự nhắm, hoặc dùng phím mũi tên và Enter",
     "chipShip.game.hint":
         "Kéo ngược phi thuyền rồi thả: kéo càng dài, sao bay càng xa, vượt qua các ô gần để tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, + / − để bay xa hơn hay gần hơn, Enter để phóng sao.",
     "chipShip.game.empty":
@@ -6158,8 +6154,6 @@ const vi = {
         "Phóng lại",
     "chipShip.game.close":
         "Đóng",
-    "chipShip.game.list":
-        "Game đang thấy trên màn hình",
     "age.backToPage":
         "Quay lại trang trước",
     "studio.notice.title":
@@ -6330,6 +6324,8 @@ const vi = {
         "Hỏi Chip",
     "nav.chip.ship":
         "Phóng sao",
+    "chipShip.game.dash":
+        "Chip phóng sao tới {title}",
 };
 
 export type TranslationKey = keyof typeof vi;

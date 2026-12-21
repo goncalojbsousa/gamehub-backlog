@@ -5,7 +5,7 @@ Chủ dự án duyệt 20/12/2026: bỏ thẻ "Chip bay tìm Game9K / Phóng Chi
 ## Ở đâu
 
 - `/` và `/play`: nút tròn 56px **nằm sát góc lúc nghỉ** (cách mép trái 32px, mép dưới 16px, cộng thêm vùng an toàn của iPhone `env(safe-area-inset-*)`; biến `--ship-left`, `--ship-bottom` trong `globals.css`), không che nội dung. **Chạm vào thì trượt ra chỗ ngắm** (mục "Trượt ra khi chạm" bên dưới). Ngón cái trái chạm tới; không đè nút chat của Chip (góc phải).
-- Tai "‹" liền **bên trái** phi thuyền (vùng chạm 44px, ngang hàng với phi thuyền, mũi "‹" chỉ về mép mà phi thuyền thu vào) để **thu gọn** thành một nút tròn 44px; lựa chọn nhớ trên máy (`localStorage` `g9k:chip-ship`), áp cho cả hai trang.
+- ~~Tai "‹" để thu gọn~~ (bỏ 21/12/2026, xem mục cuối): phi thuyền luôn hiện.
 - Khi một thanh hay lời nhắn chạm tới góc của phi thuyền (nhắc thử thách ngày trên điện thoại, dòng đổi ngôn ngữ, hỏi đồng ý đo cách dùng; các khối này mang `data-corner-busy`), phi thuyền **nhích lên ngay trên thanh đó**, không bị ẩn. Thanh không chạm góc (nhắc thử thách ngày nằm giữa màn hình máy tính) thì phi thuyền đứng yên. Chủ dự án 20/12/2026: trước đây phi thuyền bị ẩn mỗi khi thanh nhắc thử thách ngày hiện, nên người chơi gần như không thấy nó.
 - **Không** có ở trang đang chơi (`/play/<id>`): khi chơi chỉ có game.
 - **Giữ nguyên** nút 🚀 "Chip bay tìm Game9K" cạnh ô tìm kiếm, hộp thoại của nó, và thẻ trong Nhà của Chip (`/chip/home`). Xem `51-phong-chip-chon-game.md`.
@@ -16,15 +16,15 @@ Chủ dự án duyệt 20/12/2026: bỏ thẻ "Chip bay tìm Game9K / Phóng Chi
 - **Phóng:** buông tay, một ngôi sao kèm vệt sáng bay từ góc trái tới ô đó. Chỉ nhắm được ô **đang thấy** trên màn hình (ít nhất 40% ô nằm trong khung nhìn, dưới thanh trên cùng, trong hàng cuộn ngang); cuộn trang là nhắm được ô khác.
 - **Tới nơi:** ô game sáng lên, Chip vẫy tay (`chip-wave.svg`), hiện "Ngôi sao đã tới …!" với hai nút **"Chơi game này"** và **"Phóng lại"**. Trang **không tự chuyển**: người chơi tự bấm.
 - **Không tới ô nào:** sao rơi nhẹ xuống rồi tắt, dòng "Ngôi sao rơi nhẹ xuống. Nhắm lại nhé!". Không phạt, không đếm lượt.
-- **Chạm mà không kéo:** hiện lời chỉ cách nhắm (hoặc "Chưa thấy ô game nào…" khi màn hình không có ô).
-- **Ít chuyển động** (`prefers-reduced-motion`): không canvas, không bay. Chạm phi thuyền mở danh sách link các game đang thấy trên màn hình (tối đa 8).
+- **Chạm mà không kéo** (từ 21/12/2026): Chip chọn ngẫu nhiên một ô đang thấy, sao bay thẳng tới đó rồi vào game (mục cuối). Không có ô nào: "Chưa thấy ô game nào…".
+- **Ít chuyển động** (`prefers-reduced-motion`): không canvas, không bay. Chạm (hoặc Enter/Space) chọn ngẫu nhiên một ô đang thấy và vào game ngay. ~~Danh sách link~~ bỏ 21/12/2026.
 
 ## Luật
 
 - Gọi là **"phóng sao"**, không dùng chữ "bắn" ở bất kỳ ngôn ngữ nào. Ô game không bị phá, không nổ, không máu.
-- Người chơi thấy mọi ô trước khi nhắm; sao bay đúng nơi nhắm. Không quay số, không phần thưởng, không âm thanh, không đếm ngược, không `Math.random`.
+- Kéo để nhắm: người chơi thấy mọi ô trước khi nhắm; sao bay đúng nơi nhắm. Chạm: chọn ngẫu nhiên một game để chơi (21/12/2026), `Math.random` chỉ ở đúng chỗ chọn ô. Không quay số, không phần thưởng, không âm thanh, không đếm ngược.
 - Chip là cáo hoa tiêu, tên "Chip" không dấu; phi thuyền là 9KShip (`chip-in-ship.svg`). Không đĩa bay, không UFO (luật A8).
-- **Trẻ em (EMB-1):** khi `html[data-kid]`, ô của game mang `data-tp` (GamePix) không bao giờ được nhắm, sáng viền hay vào danh sách.
+- **Trẻ em (EMB-1):** khi `html[data-kid]`, ô của game mang `data-tp` (GamePix) không bao giờ được nhắm, sáng viền hay được chọn khi chạm.
 - **Không chạy cùng xe ủi tuyết** (`src/components/home/snow-plow`): chạm phi thuyền là đặt `html[data-chip-ship]` và phát sự kiện `g9k:chip-ship`; vòng ủi tuyết đang chạy dừng ngay, vòng mới chờ tới khi phi thuyền rảnh. Nút "Bỏ qua" của xe ủi dời sang bên phải phi thuyền để hai nút không chồng nhau.
 - 12 ngôn ngữ: khoá `chipShip.*` (nút) và `chipShip.game.*` (phần chơi) trong `src/constants/i18n/*.ts`, lô `tools/i18n/batches/chip-ship.json`.
 
@@ -123,3 +123,20 @@ Ngân sách tải (sau khi merge #249): `/` 189,8 kB / 190 kB, `/play` 171,9 kB 
 | `/play` 1440 | ![](anh/58-9kship-slide-play-1440-1-rest.webp) | ![](anh/58-9kship-slide-play-1440-2-out.webp) | ![](anh/58-9kship-slide-play-1440-3-weak.webp) | ![](anh/58-9kship-slide-play-1440-4-strong.webp) |
 
 Ảnh điện thoại là luồng chạm rồi kéo (kéo nhẹ 24px, kéo mạnh 104px từ chỗ ngắm). Ảnh máy tính: Tab đưa phi thuyền ra, còn kéo nhẹ và kéo mạnh là kéo ngay từ góc bằng chuột (12px và 36px).
+
+
+## Sửa 21/12/2026: chạm là phóng tới một game ngẫu nhiên, bỏ nút thu gọn
+
+Chủ dự án nói: nút "‹" sát phi thuyền không có ý nghĩa, nên xoá cho khỏi vướng; trên điện thoại chạm lần đầu mà mở danh sách tên game là không hợp lý, nên đổi thành **chạm vào phi thuyền thì sao tự bay tới một game ngẫu nhiên rồi vào game đó**.
+
+- **Bỏ nút thu gọn** (`chip-ship-tuck`, `chip-ship-untuck`, `localStorage` `g9k:chip-ship`, khoá `chipShip.fold` / `chipShip.unfold`). Phi thuyền luôn hiện, kể cả với máy đã lưu "thu gọn" trước đây. Mục "⭐ Phóng sao" trong menu Chip (61) chỉ còn focus phi thuyền.
+- **Chạm (không kéo), mọi thiết bị, phi thuyền ở góc hay đang ở ngoài:** chọn ngẫu nhiên **một** ô trong các ô đang thấy (`tilesOnScreen()`, đã lọc EMB-1). Ngôi sao bay **một đường thẳng** từ chỗ phi thuyền đang đứng tới ô đó (cùng nét sao và vệt sáng), ô sáng 0,65 giây (`DASH_GLOW_MS`), rồi `router.push` bằng `useRouter` của `locale-router` (ở `/en/play` thì vào `/en/play/<id>`). Không nhảy qua nhiều ô, không vòng quay, không hồi hộp. Lời đọc màn hình: "Chip phóng sao tới {title}" (`chipShip.game.dash`, 12 ngôn ngữ).
+- **Huỷ:** chạm chỗ khác, Esc hoặc rời focus (phi thuyền hay cửa sổ) trong lúc bay/sáng thì dừng, không chuyển trang (`toIdle` xoá hẹn giờ).
+- **Giảm chuyển động:** không bay, chọn rồi vào game ngay. Bỏ hẳn danh sách tên game (`chip-ship-list`, `chipShip.game.list`).
+- **Giữ nguyên:** kéo ná để tự nhắm (kết quả "Chơi game này" / "Phóng lại", người chơi tự bấm), bàn phím (mũi tên, + / −, Enter phóng). Lời gợi ý cũ (`chipShip.game.hint`) nay được đọc cho trình đọc màn hình ở phím đầu tiên khi nhắm bằng bàn phím.
+- **Nhãn** `chipShip.label` (12 ngôn ngữ): chạm để phóng sao tới một game bất kỳ, kéo ngược rồi thả để tự nhắm, hoặc phím mũi tên và Enter. Lô: `tools/i18n/batches/chip-ship-tap.json`.
+- **Vì sao không phải cờ bạc (luật A2):** chạm chỉ chọn một game để chơi, giống nút "🎲 Chơi ngẫu nhiên"; không giải thưởng, không đặt cược, không vòng quay, không đếm lượt.
+
+Ngân sách tải: `/` 189,8 kB / 190 kB (nhẹ hơn main 0,9 kB gzip), `/play` 171,9 kB / 180 kB (nhẹ hơn 0,8 kB).
+
+Test: `tests/player/chip-ship.test.ts` (một chỗ `Math.random` duy nhất ở chỗ chọn ô; một `router.push`; huỷ bằng chạm chỗ khác/Esc/blur; không còn nút thu gọn, danh sách hay khoá cũ), `tests/mobile/chip-ship.test.mjs` (chạm trên điện thoại ở `/` và `/play` vào `/play/<id>` của một ô đang thấy; `/en/play` → `/en/play/<id>`; chạm chỗ khác lúc sao bay thì ở lại; giảm chuyển động vào game ngay, Enter cũng vậy; dưới 18 tuổi chạm 6 lần không lần nào vào game GamePix), `tests/mobile/chip-menu.test.mjs` ("Phóng sao" đưa phi thuyền ra, chạm vào đó cũng vào game).

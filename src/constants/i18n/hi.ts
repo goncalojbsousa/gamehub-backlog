@@ -6135,11 +6135,7 @@ const hi: Catalogue = {
     "seo.press.description":
         "Game9K के बारे में तथ्य, लोगो, शुभंकर Chip, स्क्रीनशॉट, तैयार परिचय और प्रेस विज्ञप्ति। Game9K वियतनाम का मुफ़्त HTML5 गेम पोर्टल है।",
     "chipShip.label":
-        "Chip का 9KShip: पीछे खींचकर छोड़ें और किसी गेम टाइल तक तारा भेजें, या तीर कुंजियाँ और Enter इस्तेमाल करें",
-    "chipShip.fold":
-        "9KShip छिपाएँ",
-    "chipShip.unfold":
-        "Chip का 9KShip दिखाएँ",
+        "Chip का 9KShip: टैप करें तो तारा स्क्रीन पर किसी भी गेम तक जाएगा, खुद निशाना लगाने के लिए पीछे खींचकर छोड़ें, या तीर कुंजियाँ और Enter इस्तेमाल करें",
     "chipShip.game.hint":
         "यान को पीछे खींचें और छोड़ दें: जितना ज़्यादा खींचेंगे, तारा उतना दूर उड़ेगा और पास की टाइलों के ऊपर से चमकती गेम टाइल तक जाएगा। कीबोर्ड: तीर से टाइल चुनें, + / − से दूर या पास, Enter से तारा भेजें।",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const hi: Catalogue = {
         "फिर से भेजें",
     "chipShip.game.close":
         "बंद करें",
-    "chipShip.game.list":
-        "स्क्रीन पर दिख रहे गेम",
     "age.backToPage":
         "पिछले पेज पर लौटें",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const hi: Catalogue = {
         "Chip से पूछें",
     "nav.chip.ship":
         "तारा भेजें",
+    "chipShip.game.dash":
+        "Chip तारा {title} की ओर भेज रहा है",
 };
 
 export default hi;

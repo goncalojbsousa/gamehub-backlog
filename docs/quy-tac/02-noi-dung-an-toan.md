@@ -5,7 +5,7 @@
 | # | Cấm | Cụ thể |
 | --- | --- | --- |
 | A1 | **Game bài, cờ bạc, đỏ đen** | Tiến lên, phỏm, poker, blackjack, baccarat, solitaire, mạt chược, casino, slot, quay thưởng, roulette, xóc đĩa, tài xỉu, lô đề, bingo ăn tiền, cào trúng thưởng. |
-| A2 | **Cơ chế giống cờ bạc** | Không đặt cược, không vòng quay may rủi, không hộp quà ngẫu nhiên, không rút thăm, không thưởng tiền. Phần thưởng không được phụ thuộc may rủi. Game thắng thua chủ yếu nhờ gieo xúc xắc (Ludo, Rắn và thang…) vẫn chơi được nhưng **không đặt ở trang chủ** (chủ dự án 18/12/2026; `HOME_EXCLUDED` trong `src/lib/shelves/lobby.ts`). |
+| A2 | **Cơ chế giống cờ bạc** | Không đặt cược, không vòng quay may rủi, không hộp quà ngẫu nhiên, không rút thăm, không thưởng tiền. Phần thưởng không được phụ thuộc may rủi. Game thắng thua chủ yếu nhờ gieo xúc xắc (Ludo, Rắn và thang…) vẫn chơi được nhưng **không đặt ở trang chủ** (chủ dự án 18/12/2026; `HOME_EXCLUDED` trong `src/lib/shelves/lobby.ts`). Chọn ngẫu nhiên **một game để chơi** (nút "🎲 Chơi ngẫu nhiên", chạm 9KShip) không phải cờ bạc vì không giải thưởng, không đặt cược: được phép, nhưng chỉ một đường tới game đã chọn, không vòng quay, không hiệu ứng hồi hộp, không chữ "may mắn"/"trúng thưởng" (chủ dự án 21/12/2026, `docs/nghiep-vu/58-9kship-goc-trai.md`). |
 | A3 | **Crypto, NFT, token, play-to-earn** | Không game, không thanh toán, không trả thưởng bằng crypto/USDT. |
 | A4 | **Máu me, bạo lực nặng, nội dung người lớn** | Nhãn tuổi tối thiểu tương đương PEGI 12 cho kệ chung. |
 | A5 | **Mua để thắng, khoá chơi cùng sau tường phí** | Xem file 04. |

@@ -50,7 +50,8 @@ test('the features are the ones on the page: the chat event and the 9KShip, no n
     const menu = read('src/components/navbar/chip-menu.tsx');
     assert.match(menu, /CHAT_OPEN_EVENT/);
     assert.match(menu, /CHAT_HIDDEN/);
-    assert.match(menu, /\[data-testid=chip-ship-untuck\]/);
+    // The ship is always there since 21/12/2026: no tucked ship to bring back first.
+    assert.doesNotMatch(menu, /chip-ship-untuck/);
     assert.match(menu, /\[data-testid=chip-ship\]/);
     // Fallbacks are existing pages.
     assert.match(menu, /'\/search' : '\/play'/);

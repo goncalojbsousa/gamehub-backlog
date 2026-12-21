@@ -145,19 +145,23 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('1440: "Phóng sao" unfolds and focuses the 9KShip on /play; elsewhere it leads to /play', async () => {
+        test('1440: "Phóng sao" focuses the 9KShip on /play (out to aim), a tap there goes to a game; elsewhere it leads to /play', async () => {
             const { context, page, errors } = await newPage(browser, LAPTOP);
             try {
                 await go(page, '/play');
-                // Folded before: the entry unfolds it.
-                await page.getByTestId('chip-ship-tuck').click();
-                await page.getByTestId('chip-ship-untuck').waitFor();
+                // The ship is always there (no tuck since 21/12/2026).
+                assert.equal(await page.getByTestId('chip-ship-tuck').count(), 0);
+                assert.equal(await page.getByTestId('chip-ship-untuck').count(), 0);
                 await page.getByTestId('nav-chip').click();
                 await page.getByRole('menuitem', { name: 'Phóng sao' }).click();
                 await page.getByTestId('chip-ship').waitFor();
                 await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'chip-ship');
                 // Trượt ra khi chạm (docs/nghiep-vu/58): opened from the menu, the ship is out at its aiming spot.
                 await page.waitForFunction(() => document.querySelector('.chip-ship-dock')?.hasAttribute('data-out'));
+                // A tap on the ship out there (owner 21/12/2026): a star to a tile picked at random, then its game.
+                await page.waitForTimeout(300);
+                await page.getByTestId('chip-ship').click();
+                await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
 
                 await go(page, '/chip');
                 await page.getByTestId('nav-chip').click();

@@ -2,19 +2,22 @@
 
 import { useEffect, useRef, useState, type ComponentType, type KeyboardEvent, type PointerEvent } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { CHIP_SHIP_KEY, SHIP_BUSY_ATTR, SHIP_EVENT, SHIP_KEYS, newGesture, type ShipGesture } from './gesture';
+import { SHIP_BUSY_ATTR, SHIP_EVENT, SHIP_KEYS, newGesture, type ShipGesture } from './gesture';
 import type { ShipPlayProps } from './ship-play';
 
 /**
  * 9KShip ở góc (chủ dự án 20/12/2026): Chip ngồi trên 9KShip ở góc dưới bên
- * trái của trang chủ và /play. Kéo ngược phi thuyền như ná cao su rồi thả: một
- * ngôi sao bay tới ô game đang thấy trên màn hình mà đường nhắm chỉ vào. Trúng
- * thì ô sáng lên, Chip vẫy tay, có "Chơi game này" và "Phóng lại"; không tự
- * chuyển trang. Người chơi thấy mọi ô trước khi nhắm: chọn bằng tay, không có
- * gì rút thăm hay thưởng.
+ * trái của trang chủ và /play.
+ *  - Chạm (không kéo), chủ dự án 21/12/2026: Chip chọn ngẫu nhiên một ô game
+ *    đang thấy trên màn hình, ngôi sao bay thẳng tới ô đó, ô sáng lên rồi vào
+ *    game. Chọn một game để chơi, không giải thưởng, không đặt cược: không
+ *    phải cờ bạc. Không quay, không nhảy qua nhiều ô.
+ *  - Kéo ngược như ná cao su rồi thả: tự nhắm, ngôi sao bay tới ô đường nhắm
+ *    chỉ vào; trúng thì có "Chơi game này" và "Phóng lại", người chơi tự bấm.
+ * Luôn hiện: không còn nút thu gọn (chủ dự án 21/12/2026).
  *
  * This file is all the page carries: one fixed button (no layout shift: it is
- * fixed and only appears after the page has started) and the tuck button. The
+ * fixed and only appears after the page has started). The
  * game itself (canvas, aim line, star, result) is `import()`ed on the first
  * touch, focus or key on the ship. The button records the finger meanwhile
  * (gesture.ts), so the very first pull already works.
@@ -24,8 +27,8 @@ import type { ShipPlayProps } from './ship-play';
  * Trượt ra khi chạm (chủ dự án 21/12/2026): the ship rests in the corner,
  * over nothing. A touch, a key or keyboard focus slides it out to its aiming
  * spot (SHIP_OUT, with room for a full pull) and it stays there while aiming;
- * a launch, a cancel (a tap while out, Esc, a touch elsewhere, blur) or
- * SHIP_REST_MS with nothing happening sends it back. This file only moves it
+ * a launch (a pull, or a tap: a star to a tile picked at random), a cancel
+ * (Esc, a touch elsewhere, blur) or SHIP_REST_MS with nothing happening sends it back. This file only moves it
  * (`data-out` on the dock); the game (ship-play.tsx, loaded on that same first
  * touch) adds the timer and the touch elsewhere. Only the inner `.chip-ship-
  * arm` moves (a transform): the dock, and the canvas and note fixed inside
@@ -42,21 +45,13 @@ const LIFT_ATTR = 'data-ship-lifted';
 export function ChipShipCorner() {
     const { t } = useLanguage();
     const [shown, setShown] = useState(false);
-    const [open, setOpen] = useState(true);
     const [Play, setPlay] = useState<ComponentType<ShipPlayProps> | null>(null);
     const button = useRef<HTMLButtonElement>(null);
     const dock = useRef<HTMLDivElement>(null);
     const gesture = useRef<ShipGesture>(newGesture());
     const loading = useRef(false);
 
-    useEffect(() => {
-        try {
-            setOpen(localStorage.getItem(CHIP_SHIP_KEY) !== 'closed');
-        } catch {
-            /* private mode: open */
-        }
-        setShown(true);
-    }, []);
+    useEffect(() => setShown(true), []);
 
     useEffect(() => {
         if (!shown) return;
@@ -65,7 +60,7 @@ export function ChipShipCorner() {
         const place = () => {
             frame = 0;
             let lift = 0;
-            // The ship's right edge (its tuck tab sits on its left): a bar that starts past it leaves the ship alone.
+            // The ship's right edge: a bar that starts past it leaves the ship alone.
             // Read from the dock itself, since it stands off the edge to leave room for the pull (about 136px on a phone).
             const reach = dock.current?.getBoundingClientRect().right ?? 140;
             document.querySelectorAll('[data-corner-busy]').forEach((el) => {
@@ -157,74 +152,37 @@ export function ChipShipCorner() {
         tell();
     };
 
-    const tuck = (next: boolean) => {
-        if (!next) gesture.current.slide(false);
-        setOpen(next);
-        try {
-            localStorage.setItem(CHIP_SHIP_KEY, next ? 'open' : 'closed');
-        } catch {
-            /* private mode: for this visit */
-        }
-    };
-
     if (!shown) return null;
     return (
         <div ref={dock} data-chip-ship="" className="chip-ship-dock">
-            {open ? (
-                <>
-                    <div className="chip-ship-arm">
-                        {/* The tuck button is a tab on the ship's left side, level with it, pointing to the edge it tucks the ship into (owner 20/12/2026: it was on the right). Nothing floats over the page above the ship. */}
-                        <button
-                            type="button"
-                            data-testid="chip-ship-tuck"
-                            onClick={() => tuck(false)}
-                            aria-label={t('chipShip.fold')}
-                            title={t('chipShip.fold')}
-                            className="chip-ship-tuck"
-                        >
-                            <span aria-hidden>‹</span>
-                        </button>
-                        <button
-                            ref={button}
-                            type="button"
-                            data-testid="chip-ship"
-                            aria-label={t('chipShip.label')}
-                            title={t('chipShip.label')}
-                            onPointerDown={onDown}
-                            onPointerMove={onMove}
-                            onPointerUp={onUp}
-                            onPointerCancel={onUp}
-                            // The ship slides away from under the finger: the click a tap makes must not land on the tile left beneath it.
-                            onTouchEnd={(e) => e.preventDefault()}
-                            onKeyDown={onKey}
-                            onFocus={() => {
-                                load();
-                                // Focus (Tab, Chip's menu "Phóng sao") brings the ship out to aim with the keys. A focus
-                                // made by the game itself ("Phóng lại", Esc) sends it straight back (ship-play.tsx).
-                                gesture.current.slide(true);
-                            }}
-                            onContextMenu={(e) => e.preventDefault()}
-                            className="chip-ship-btn"
-                        >
-                            {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG, the approved Chip in the 9KShip */}
-                            <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={42} height={48} draggable={false}  />
-                        </button>
-                    </div>
-                </>
-            ) : (
+            <div className="chip-ship-arm">
                 <button
+                    ref={button}
                     type="button"
-                    data-testid="chip-ship-untuck"
-                    onClick={() => tuck(true)}
-                    aria-label={t('chipShip.unfold')}
-                    title={t('chipShip.unfold')}
-                    className="chip-ship-btn chip-ship-tucked"
+                    data-testid="chip-ship"
+                    aria-label={t('chipShip.label')}
+                    title={t('chipShip.label')}
+                    onPointerDown={onDown}
+                    onPointerMove={onMove}
+                    onPointerUp={onUp}
+                    onPointerCancel={onUp}
+                    // The ship slides away from under the finger: the click a tap makes must not land on the tile left beneath it.
+                    onTouchEnd={(e) => e.preventDefault()}
+                    onKeyDown={onKey}
+                    onFocus={() => {
+                        load();
+                        // Focus (Tab, Chip's menu "Phóng sao") brings the ship out to aim with the keys. A focus
+                        // made by the game itself ("Phóng lại", Esc) sends it straight back (ship-play.tsx).
+                        gesture.current.slide(true);
+                    }}
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="chip-ship-btn"
                 >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- the same small SVG */}
-                    <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={26} height={30} draggable={false} />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- a small static SVG, the approved Chip in the 9KShip */}
+                    <img src="/brand/chip-fox/chip-in-ship.svg" alt="" width={42} height={48} draggable={false} />
                 </button>
-            )}
-            {Play && open ? <Play gesture={gesture.current} button={button} /> : null}
+            </div>
+            {Play ? <Play gesture={gesture.current} button={button} /> : null}
         </div>
     );
 }

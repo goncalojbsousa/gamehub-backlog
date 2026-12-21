@@ -72,13 +72,12 @@ export default function ChipMenu({
 
     const chatHere = !CHAT_HIDDEN.some((re) => re.test(path));
     const shipHere = SHIP_PAGES.includes(path);
-    const pointAtShip = () => {
-        document.querySelector<HTMLButtonElement>('[data-testid=chip-ship-untuck]')?.click();
-        // The unfolded ship renders on the next commit.
+    // The ship is always there (no tuck since 21/12/2026): focus it, out to aim with the keys.
+    // After the menu has closed and handed focus back.
+    const pointAtShip = () =>
         requestAnimationFrame(() =>
             requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('[data-testid=chip-ship]')?.focus({ focusVisible: true } as FocusOptions)),
         );
-    };
 
     const role = menu ? 'menuitem' : undefined;
     const tab = menu ? -1 : undefined;

@@ -6135,11 +6135,7 @@ const zh: Catalogue = {
     "seo.press.description":
         "Game9K 的基本信息、标志、吉祥物 Chip、截图、现成介绍文字和新闻稿。Game9K 是来自越南的免费 HTML5 游戏门户。",
     "chipShip.label":
-        "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，或使用方向键和 Enter",
-    "chipShip.fold":
-        "收起 9KShip",
-    "chipShip.unfold":
-        "打开 Chip 的 9KShip",
+        "Chip 的 9KShip：轻点一下，星星会飞向屏幕上任意一个游戏；向后拉再松手可以自己瞄准；也可以使用方向键和 Enter",
     "chipShip.game.hint":
         "把飞船向后拉再松手：拉得越长，星星飞得越远，会越过近处的格子，落到发光的游戏格。键盘：方向键选择游戏格，+ / − 让它飞远或飞近，Enter 送出星星。",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const zh: Catalogue = {
         "再送一次",
     "chipShip.game.close":
         "关闭",
-    "chipShip.game.list":
-        "屏幕上的游戏",
     "age.backToPage":
         "返回上一页",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const zh: Catalogue = {
         "问问 Chip",
     "nav.chip.ship":
         "放飞星星",
+    "chipShip.game.dash":
+        "Chip 把星星送往 {title}",
 };
 
 export default zh;
