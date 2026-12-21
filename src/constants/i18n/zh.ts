@@ -6342,6 +6342,10 @@ const zh: Catalogue = {
         "排名方式",
     "lb.page.podium":
         "{game} 今日前三名",
+    "owngame.g9k-forest-reveal.title":
+        "Chip 森林涂色",
+    "owngame.g9k-grid-reveal.title":
+        "Chip 数字填格画",
 };
 
 export default zh;

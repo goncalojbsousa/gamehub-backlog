@@ -43,7 +43,8 @@ const APPROVED = new Set(
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     taxi head top
-    engine`.split(/\s+/).filter(Boolean),
+    engine
+    forest reveal grid animal shapes`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

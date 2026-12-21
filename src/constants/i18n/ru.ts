@@ -6342,6 +6342,10 @@ const ru: Catalogue = {
         "Как считается рейтинг",
     "lb.page.podium":
         "Топ-3 сегодня в {game}",
+    "owngame.g9k-forest-reveal.title":
+        "Chip раскрашивает лес",
+    "owngame.g9k-grid-reveal.title":
+        "Chip: картинка по числам",
 };
 
 export default ru;
