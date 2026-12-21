@@ -24,7 +24,7 @@ Nhánh `claude/chip-menu`. Không có SQL. Không có trang mới, không có đ
 | 3 | Garage | 🔧 | `/chip/garage` | Đồ của Chip, 9KShip (44). Tài liệu 44 từng chốt "không có mục menu"; yêu cầu ngày 20/12/2026 của chủ dự án thay quyết định đó |
 | 4 | Họ nhà Cún | 🌳 | `/chip/family` | Gia phả (42) |
 | 5 | Hỏi Chip | 💬 | Mở khung chat tìm game đang có trên trang (sự kiện `g9k:chat-open`, `chat-launcher.tsx`) | Trợ lý chat của Chip. Ở trang khung chat bị ẩn (`CHAT_HIDDEN`: `/search`, `/studio`, `/admin`, `/login`, trang chơi game…), mục này là link tới `/search`, nơi ô tìm game có sẵn |
-| 6 | Phóng sao | ⭐ | Ở `/` và `/play`: mở lại 9KShip ở góc trái nếu đã thu gọn, rồi focus vào phi thuyền (mũi tên để nhắm, Enter để phóng). Ở trang khác: link tới `/play`, nơi phi thuyền đứng | 9KShip góc trái (58). Không làm trang mới trùng chức năng; menu không sửa `src/components/play/chip-ship/` (phiên khác đang làm) mà chỉ bấm và focus nút có sẵn của nó |
+| 6 | Phóng sao | ⭐ | Ở `/` và `/play`: focus vào phi thuyền (mũi tên để nhắm, Enter để phóng; chạm vào nó là phóng tới một game ngẫu nhiên). Từ 21/12/2026 phi thuyền không còn thu gọn. Ở trang khác: link tới `/play`, nơi phi thuyền đứng | 9KShip góc trái (58). Không làm trang mới trùng chức năng; menu không sửa `src/components/play/chip-ship/` (phiên khác đang làm) mà chỉ bấm và focus nút có sẵn của nó |
 
 Không đưa vào menu:
 

@@ -6135,11 +6135,7 @@ const ko: Catalogue = {
     "seo.press.description":
         "Game9K 기본 정보, 로고, 마스코트 Chip, 스크린샷, 소개 문구와 보도 자료. Game9K는 베트남의 무료 HTML5 게임 포털입니다.",
     "chipShip.label":
-        "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 화살표 키와 Enter로도 할 수 있어요",
-    "chipShip.fold":
-        "9KShip 접기",
-    "chipShip.unfold":
-        "Chip의 9KShip 펼치기",
+        "Chip의 9KShip: 탭하면 화면에 있는 아무 게임으로 별이 날아가요. 뒤로 당겼다 놓으면 직접 조준할 수 있어요. 화살표 키와 Enter로도 할 수 있어요",
     "chipShip.game.hint":
         "우주선을 뒤로 당겼다 놓으세요. 길게 당길수록 별이 더 멀리, 가까운 칸을 넘어 빛나는 게임 칸으로 날아가요. 키보드: 화살표로 칸을 고르고, + / −로 멀리·가까이, Enter로 별을 날려요.",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const ko: Catalogue = {
         "다시 날리기",
     "chipShip.game.close":
         "닫기",
-    "chipShip.game.list":
-        "화면에 보이는 게임",
     "age.backToPage":
         "이전 페이지로 돌아가기",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const ko: Catalogue = {
         "Chip에게 묻기",
     "nav.chip.ship":
         "별 날리기",
+    "chipShip.game.dash":
+        "Chip이 {title}(으)로 별을 보내요",
 };
 
 export default ko;

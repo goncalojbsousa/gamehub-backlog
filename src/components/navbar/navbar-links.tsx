@@ -16,7 +16,7 @@ import type NavbarMenuType from "@/src/components/navbar/navbar-menu";
 import type ChipMenuType from "@/src/components/navbar/chip-menu";
 
 /** D3b: the guest age sheet loads only when "Tuổi của bạn" is tapped. */
-const GuestAgeAsk = dynamic(() => import("@/src/components/age/guest-age-ask"), { ssr: false });
+const GuestAgeAsk = dynamic(() => import("@/src/components/age/guest-age-ask").catch(() => ({ default: () => null })), { ssr: false });
 
 /** Entries that fit beside the logo from `md`, `xl` and `2xl` up. The rest are in the menu button, so the search field keeps its width. */
 const SHOWN_MD = 3;
@@ -39,7 +39,9 @@ type ChipPanel = typeof ChipMenuType;
 function useLater<C extends ComponentType<never>>(load: () => Promise<C>) {
     const [Comp, setComp] = useState<C | null>(null);
     const get = useCallback(() => {
-        void load().then((c) => setComp(() => c));
+        // A page change can cut the download short (WebKit: ChunkLoadError). Nothing to show then;
+        // the next press, hover or focus asks again.
+        load().then((c) => setComp(() => c), () => {});
     }, [load]);
     return [Comp, get] as const;
 }

@@ -6135,11 +6135,7 @@ const es: Catalogue = {
     "seo.press.description":
         "Datos clave, logotipo, la mascota Chip, capturas de pantalla, textos de presentación y un comunicado sobre Game9K, un portal de juegos HTML5 gratuito hecho en Vietnam.",
     "chipShip.label":
-        "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego, o usa las flechas y Enter",
-    "chipShip.fold":
-        "Recoger la 9KShip",
-    "chipShip.unfold":
-        "Mostrar la 9KShip de Chip",
+        "La 9KShip de Chip: toca para lanzar una estrella a cualquier juego de la pantalla, tira hacia atrás y suelta para apuntar tú, o usa las flechas y Enter",
     "chipShip.game.hint":
         "Tira de la nave hacia atrás y suelta: cuanto más tiras, más lejos vuela la estrella, por encima de los juegos cercanos, hasta el que brilla. Teclado: flechas para elegir, + / − para más lejos o más cerca, Enter para lanzar la estrella.",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const es: Catalogue = {
         "Lanzar otra vez",
     "chipShip.game.close":
         "Cerrar",
-    "chipShip.game.list":
-        "Juegos en la pantalla",
     "age.backToPage":
         "Volver a la página anterior",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const es: Catalogue = {
         "Pregunta a Chip",
     "nav.chip.ship":
         "Lanzar una estrella",
+    "chipShip.game.dash":
+        "Chip lanza una estrella hacia {title}",
 };
 
 export default es;

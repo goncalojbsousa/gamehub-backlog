@@ -46,9 +46,6 @@ export const SHIP_OUT = { x: 48, y: 64 };
 /** Back to the corner after this long with nothing happening. */
 export const SHIP_REST_MS = 4000;
 
-/** localStorage: 'closed' once the player tucked the ship away, 'open' once they brought it back. */
-export const CHIP_SHIP_KEY = 'g9k:chip-ship';
-
 /**
  * Set on <html> while the ship is busy (aiming, a star in flight, the result
  * open). Chip's snow plow (src/components/home/snow-plow/show.ts) waits while

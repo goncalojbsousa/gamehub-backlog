@@ -6135,11 +6135,7 @@ const en: Catalogue = {
     "seo.press.description":
         "Fact sheet, logo, Chip the mascot, screenshots, ready-made descriptions and a press release about Game9K, a free HTML5 game portal made in Vietnam.",
     "chipShip.label":
-        "Chip's 9KShip: pull back and let go to launch a star at a game tile, or use the arrow keys and Enter",
-    "chipShip.fold":
-        "Tuck the 9KShip away",
-    "chipShip.unfold":
-        "Bring back Chip's 9KShip",
+        "Chip's 9KShip: tap to send a star to any game on the screen, pull back and let go to aim it yourself, or use the arrow keys and Enter",
     "chipShip.game.hint":
         "Pull the ship back and let go: the longer the pull, the farther the star flies, over the nearer tiles to the glowing game tile. Keyboard: arrows pick a tile, + / − fly farther or nearer, Enter launches the star.",
     "chipShip.game.empty":
@@ -6156,8 +6152,6 @@ const en: Catalogue = {
         "Launch again",
     "chipShip.game.close":
         "Close",
-    "chipShip.game.list":
-        "Games on the screen",
     "age.backToPage":
         "Back to where you were",
     "studio.notice.title":
@@ -6328,6 +6322,8 @@ const en: Catalogue = {
         "Ask Chip",
     "nav.chip.ship":
         "Launch a star",
+    "chipShip.game.dash":
+        "Chip sends a star to {title}",
 };
 
 export default en;

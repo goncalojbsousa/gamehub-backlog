@@ -1,16 +1,17 @@
 // 9KShip ở góc (20/12/2026) on / and /play: Chip on the 9KShip in the
 // bottom-left corner. On a 390×844 phone the ship rests in the corner as a
-// thumb-sized button clear of the chat button, its tuck tab on its left.
-// Touched, it slides out to its aiming spot with room for a full pull (owner
-// 21/12/2026): a tap only brings it out (chạm rồi kéo), a pull straight from
-// the corner counts the finger's movement three times (kéo ngay); a tap never
-// launches. A finger pulls without scrolling the page, a star flies to the
-// tile, the tile glows and "Chơi game này" / "Phóng lại" appear, the page
-// never moves on by itself, the ship goes back to the corner. A weak pull
-// lands on a near tile, a strong one on a tile behind it. Tucked away is
-// remembered. Reduced motion lists the tiles as links. Under 18, no GamePix
-// tile. Never with the snow plow. Not on a game page. On a 1440×900 laptop
-// Tab brings the ship out, the keys aim and launch, Esc and blur send it back.
+// thumb-sized button clear of the chat button, always there (no tuck since
+// 21/12/2026). A tap (owner 21/12/2026), in the corner or out, sends a star to
+// a tile on the screen picked at random and opens its game (/en/play stays in
+// English); a touch elsewhere on the way stops it. A pull straight from the
+// corner counts the finger's movement three times (kéo ngay); out (keyboard
+// focus, Chip's menu) a pull counts once. A finger pulls without scrolling the
+// page, a star flies to the tile, the tile glows and "Chơi game này" /
+// "Phóng lại" appear: after a pull the page waits for the player. A weak pull
+// lands on a near tile, a strong one on a tile behind it. Reduced motion: a
+// tap opens the picked game at once. Under 18, no GamePix tile is ever picked.
+// Never with the snow plow. Not on a game page. On a 1440×900 laptop Tab
+// brings the ship out, the keys aim and launch, Esc and blur send it back.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
@@ -167,6 +168,38 @@ const isOut = (page) => page.evaluate(() => document.querySelector('.chip-ship-d
 /** Neither a star's result nor its fall: nothing was launched. */
 const nothingLaunched = async (page) => (await page.getByTestId('chip-ship-hit').count()) === 0 && (await page.getByTestId('chip-ship-miss').count()) === 0;
 
+/** Paths of the game tiles at least partly on the screen now (a tap picks one of these). */
+const tilesSeen = (page) =>
+    page.evaluate(() =>
+        [...document.querySelectorAll('[data-snow-tile]')]
+            .filter((e) => {
+                const r = e.getBoundingClientRect();
+                return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+            })
+            .map((e) => (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href'))
+            .filter(Boolean),
+    );
+
+/** A tap with a finger (Chromium: real touch events through CDP), or a click elsewhere. */
+async function tapAt(page, p) {
+    if (page.context().browser().browserType().name() === 'chromium') {
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: p.x, y: p.y, id: 1, radiusX: 4, radiusY: 4, force: 1 }] });
+        await page.waitForTimeout(40);
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        await cdp.detach();
+    } else await page.mouse.click(p.x, p.y);
+}
+
+/** A bare part of the page (no link or button there). */
+const bareSpot = (page) =>
+    page.evaluate(() => {
+        for (let y = 120; y < innerHeight - 140; y += 20)
+            for (let x = 150; x < innerWidth - 10; x += 20)
+                if (!document.elementFromPoint(x, y)?.closest('a, button, input, [role=button], .chip-ship-dock')) return { x, y };
+        return null;
+    });
+
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
 for (const engine of ENGINES) {
@@ -189,13 +222,11 @@ for (const engine of ENGINES) {
                     // At rest in the corner, over nothing (owner 21/12/2026: out of the corner it sat on a button).
                     assert.ok(box.x >= 8 && box.x < 40 && box.y + box.height <= 844 - 12 && box.y > 750, `bottom-left: ${JSON.stringify(box)}`);
                     assert.equal(await isOut(page), false);
-                    const tuck = await page.getByTestId('chip-ship-tuck').boundingBox();
-                    assert.ok(tuck.width >= 44 && tuck.height >= 44, 'the tuck button is a 44px target');
-                    assert.ok(tuck.x >= 0 && tuck.x < box.x && tuck.x + tuck.width > box.x, `the tab is on the ship's left: ${JSON.stringify(tuck)}`);
-                    // Level with the ship, never above it: a ✕ above the ship sat on the text of the buttons below it.
-                    assert.ok(tuck.y >= box.y && tuck.y + tuck.height <= box.y + box.height, `tuck ${JSON.stringify(tuck)} within the ship's height ${JSON.stringify(box)}`);
+                    // Always there, nothing beside it to tuck it away (owner 21/12/2026).
+                    assert.equal(await page.getByTestId('chip-ship-tuck').count(), 0);
+                    assert.equal(await page.locator('.chip-ship-dock button').count(), 1, 'one button: the ship');
                     const chat = await page.getByTestId('chat-open').boundingBox().catch(() => null);
-                    if (chat) assert.ok(box.x + box.width < chat.x && tuck.x + tuck.width < chat.x, 'not over the chat button');
+                    if (chat) assert.ok(box.x + box.width < chat.x, 'not over the chat button');
                     assert.equal(await page.locator('[data-testid=chip-launch-card]').count(), 0, 'the old card is gone');
                     assert.ok(await noSideways(page), 'no sideways scroll');
 
@@ -218,6 +249,8 @@ for (const engine of ENGINES) {
                     assert.ok(await noSideways(page), 'no sideways scroll after the flight');
                     await go.click();
                     await page.waitForURL((u) => u.pathname === href, { timeout: 30_000 });
+                    // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                    await page.waitForLoadState('networkidle');
                     assert.deepEqual(errors, []);
                 } catch (e) {
                     await shotOnFailure(page, `chip-ship-${route}-${engine}`);
@@ -228,7 +261,7 @@ for (const engine of ENGINES) {
             });
         }
 
-        test('phone: "Phóng lại" clears the glow and gives the ship back; a tap shows how to aim', async () => {
+        test('phone: "Phóng lại" clears the glow and gives the ship back', async () => {
             const { context, page, errors } = await newPage(browser);
             try {
                 const ship = await open(page, '/play');
@@ -239,9 +272,7 @@ for (const engine of ENGINES) {
                 await page.getByTestId('chip-ship-again').click();
                 assert.equal(await page.getByTestId('chip-ship-hit').count(), 0);
                 assert.equal(await page.evaluate(() => document.documentElement.hasAttribute('data-chip-ship')), false, 'free again');
-                await ship.tap?.().catch(() => ship.click());
-                await page.getByTestId('chip-ship-hint').waitFor({ timeout: 5_000 });
-                assert.match(await page.getByTestId('chip-ship-hint').textContent(), /Kéo ngược phi thuyền/);
+                assert.ok(await ship.isVisible());
                 assert.deepEqual(errors, []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-again-${engine}`);
@@ -251,15 +282,69 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('phone, chạm rồi kéo: a tap slides the ship out and launches nothing; from there a weak pull lands near, a full pull far', async () => {
+        for (const route of ['/', '/play']) {
+            test(`phone ${route}: a tap sends a star to a tile on the screen, it glows, then its game opens`, async () => {
+                const { context, page, errors } = await newPage(browser);
+                try {
+                    const ship = await open(page, route);
+                    const seen = await tilesSeen(page);
+                    assert.ok(seen.length > 0, 'tiles on the screen');
+                    const box = await ship.boundingBox();
+                    await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+                    // On its way: the ship is busy, its star drawn on the canvas, said for a screen reader; nothing open yet.
+                    await page.waitForTimeout(150);
+                    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-chip-ship')), 'on');
+                    assert.equal(await page.locator('canvas[data-testid=chip-ship-sky]').count(), 1);
+                    assert.equal(new URL(page.url()).pathname, route, 'not straight away: the star flies first');
+                    assert.match((await page.locator('.chip-ship-dock p[role=status]').textContent()) ?? '', /^Chip phóng sao tới .+/);
+                    assert.ok(await nothingLaunched(page), 'no result card: it goes straight in');
+                    await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                    // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                    await page.waitForLoadState('networkidle');
+                    const path = new URL(page.url()).pathname;
+                    assert.ok(seen.includes(path), `${path} was on the screen (${seen.join(', ')})`);
+                    assert.deepEqual(errors, []);
+                } catch (e) {
+                    await shotOnFailure(page, `chip-ship-dash-${route}-${engine}`);
+                    throw e;
+                } finally {
+                    await context.close();
+                }
+            });
+        }
+
+        test('phone: a touch elsewhere while the star flies stops it: no game opens, the ship is free', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                const ship = await open(page, '/play');
+                const bare = await bareSpot(page);
+                assert.ok(bare, 'a bare spot');
+                const box = await ship.boundingBox();
+                await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+                await page.waitForTimeout(80);
+                await tapAt(page, bare);
+                await page.waitForTimeout(2_500);
+                assert.equal(new URL(page.url()).pathname, '/play', 'still on /play');
+                assert.equal(await page.evaluate(() => document.documentElement.hasAttribute('data-chip-ship')), false, 'free again');
+                assert.equal(await isOut(page), false);
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-ship-dash-stop-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('phone, out to aim (Chip\'s menu, the keyboard): a weak pull from there lands near, a full pull far', async () => {
             const { context, page, errors } = await newPage(browser);
             try {
                 const ship = await open(page, '/play');
                 const rest = await shipBox(page);
                 const lane = await laneOf(page);
                 assert.ok(lane, 'two tiles on one line');
-                // A tap, even a shaky one (6px), in the corner: the ship slides out and waits, nothing flies.
-                await pull(page, lane.c, lane.o, lane.far, 0, { jitter: 6 });
+                // Focus brings the ship out (Chip's menu "⭐ Phóng sao" does this), nothing flies.
+                await ship.focus();
                 const out = await shipBox(page);
                 assert.equal(await isOut(page), true, 'out');
                 const cx = out.x + out.width / 2;
@@ -267,10 +352,7 @@ for (const engine of ENGINES) {
                 assert.ok(Math.abs(cx - lane.o.x) < 2 && Math.abs(cy - lane.o.y) < 2, `at the aiming spot: ${cx},${cy}`);
                 // Room for a full-power pull (PULL_MAX, aim.ts) left and below the ship out there.
                 assert.ok(cx >= PULL_MAX + 8 && 844 - cy >= PULL_MAX + 8, `room to pull: ${cx}px left, ${844 - cy}px below`);
-                await page.waitForTimeout(800);
-                assert.ok(await nothingLaunched(page), 'a tap never launches');
-                // The ship slid away from under the finger: the tap's click must not open the tile left beneath it.
-                assert.equal(new URL(page.url()).pathname, '/play', 'still on /play');
+                assert.ok(await nothingLaunched(page));
                 // Weak pull from the ship where it now is.
                 await pull(page, lane.o, lane.o, lane.far, 22);
                 const hit = page.getByTestId('chip-ship-hit');
@@ -280,9 +362,11 @@ for (const engine of ENGINES) {
                 assert.equal(await isOut(page), false, 'launched: back to the corner');
                 assert.ok(Math.abs((await shipBox(page)).x - rest.x) < 1);
                 await page.getByTestId('chip-ship-again').click();
-                // Tap out again, then a full pull: over the near tile to the farthest on the line.
-                await pull(page, lane.c, lane.o, lane.far, 0);
+                // Out again, then a full pull: over the near tile to the farthest on the line.
+                await ship.evaluate((b) => b.blur());
+                await ship.focus();
                 await shipBox(page);
+                assert.equal(await isOut(page), true, 'out again');
                 await pull(page, lane.o, lane.o, lane.far, PULL_MAX + 6);
                 await hit.waitFor({ timeout: 6_000 });
                 const strong = await hit.getByRole('link').first().getAttribute('href');
@@ -325,12 +409,11 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('phone: back to the corner without a launch: a tap on the ship out, a touch elsewhere, 4 s untouched', async () => {
+        test('phone: back to the corner without a launch: a touch elsewhere, 4 s untouched', async () => {
             const { context, page, errors } = await newPage(browser);
             try {
-                await open(page, '/play');
+                const ship = await open(page, '/play');
                 const rest = await shipBox(page);
-                const { c, o, t } = await plan(page);
                 const back = async (why) => {
                     await page.waitForTimeout(350);
                     assert.equal(await isOut(page), false, why);
@@ -338,24 +421,14 @@ for (const engine of ENGINES) {
                     assert.ok(await nothingLaunched(page), `${why}: nothing launched`);
                     assert.equal(new URL(page.url()).pathname, '/play', `${why}: still on /play`);
                 };
-                await pull(page, c, o, t, 0);
+                await ship.focus();
                 await shipBox(page);
                 assert.equal(await isOut(page), true);
-                await pull(page, o, o, t, 0, { jitter: 5 });
-                await back('a tap on the ship out there');
-                await pull(page, c, o, t, 0);
-                await shipBox(page);
-                // A touch on a bare part of the page (no link or button there).
-                const bare = await page.evaluate(() => {
-                    for (let y = 120; y < innerHeight - 140; y += 20)
-                        for (let x = 150; x < innerWidth - 10; x += 20)
-                            if (!document.elementFromPoint(x, y)?.closest('a, button, input, [role=button], .chip-ship-dock')) return { x, y };
-                    return null;
-                });
+                const bare = await bareSpot(page);
                 assert.ok(bare, 'a bare spot');
-                await page.touchscreen.tap(bare.x, bare.y).catch(() => page.mouse.click(bare.x, bare.y));
+                await tapAt(page, bare);
                 await back('a touch elsewhere');
-                await pull(page, c, o, t, 0);
+                await ship.focus();
                 await shipBox(page);
                 assert.equal(await isOut(page), true);
                 await page.waitForTimeout(4_600);
@@ -369,20 +442,14 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('phone: tucked away and remembered; lifted above a bar or note in its corner, never hidden', async () => {
+        test('phone: always there, even for a player who tucked it away before; lifted above a bar or note in its corner, never hidden', async () => {
             const { context, page } = await newPage(browser);
             try {
+                // The old "tucked away" choice on this device no longer hides it.
+                await page.addInitScript(() => localStorage.setItem('g9k:chip-ship', 'closed'));
                 await open(page, '/');
-                await page.getByTestId('chip-ship-tuck').click();
-                assert.equal(await page.getByTestId('chip-ship').count(), 0);
-                const untuck = page.getByTestId('chip-ship-untuck');
-                assert.ok((await untuck.boundingBox()).height >= 44);
-                await page.goto(BASE + '/play', { waitUntil: 'networkidle' });
-                await page.getByTestId('chip-ship-untuck').waitFor();
-                assert.equal(await page.getByTestId('chip-ship').count(), 0, 'tucked on the other page too');
-                await page.getByTestId('chip-ship-untuck').click();
-                await page.getByTestId('chip-ship').waitFor();
-                assert.equal(await page.evaluate(() => localStorage.getItem('g9k:chip-ship')), 'open');
+                assert.equal(await page.getByTestId('chip-ship-untuck').count(), 0);
+                assert.ok(await page.getByTestId('chip-ship').isVisible());
                 // A note in the corner (the language note, the daily reminder on a phone, the consent prompt)
                 // lifts the ship above it; the ship stays visible and goes back down when the note goes.
                 const before = await page.getByTestId('chip-ship').boundingBox();
@@ -418,21 +485,18 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('reduced motion: no canvas, no flight; touching the ship lists the tiles as links', async () => {
+        test('reduced motion: no canvas, no flight, no list; a tap opens a game picked among those on the screen', async () => {
             const { context, page, errors } = await newPage(browser, { reducedMotion: 'reduce' });
             try {
                 const ship = await open(page, '/play');
-                await ship.click();
-                const list = page.getByTestId('chip-ship-list');
-                await list.waitFor({ timeout: 10_000 });
-                assert.equal(await page.locator('canvas[data-testid=chip-ship-sky]').count(), 0);
-                const links = page.getByTestId('chip-ship-link');
-                assert.ok((await links.count()) > 0, 'tiles on the screen, as links');
-                const href = await links.first().getAttribute('href');
-                assert.match(href, /^\/play\/[a-z0-9-]+$/);
-                assert.ok((await links.first().boundingBox()).height >= 44);
-                await links.first().click();
-                await page.waitForURL((u) => u.pathname === href, { timeout: 30_000 });
+                const seen = await tilesSeen(page);
+                const box = await ship.boundingBox();
+                await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+                await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
+                const path = new URL(page.url()).pathname;
+                assert.ok(seen.includes(path), `${path} was on the screen`);
                 assert.deepEqual(errors, []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-still-${engine}`);
@@ -442,25 +506,55 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('under 18 on this device: no GamePix tile can be aimed at or listed', async () => {
-            const { context, page, errors } = await newPage(browser, { reducedMotion: 'reduce', kid: true });
+        test('reduced motion, laptop: Enter on the ship opens a game picked on the screen; never a list', async () => {
+            const { context, page, errors } = await newPage(browser, { phone: false, reducedMotion: 'reduce' });
             try {
-                const ship = await open(page, '/');
-                await page.waitForFunction(() => document.documentElement.hasAttribute('data-kid'), null, { timeout: 20_000 });
-                const blocked = await page.evaluate(() =>
-                    [...document.querySelectorAll('[data-tp]')].flatMap((e) => [...(e.matches('a') ? [e] : []), ...e.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))),
-                );
-                await ship.click();
-                await page.getByTestId('chip-ship-list').waitFor({ timeout: 10_000 });
-                const listed = await page.getByTestId('chip-ship-link').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-                assert.deepEqual(listed.filter((h) => blocked.includes(h)), []);
+                const ship = await open(page, '/play');
+                const seen = await tilesSeen(page);
+                await ship.focus();
+                assert.equal(await page.locator('canvas[data-testid=chip-ship-sky]').count(), 0);
+                await page.keyboard.press('Enter');
+                await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
+                assert.ok(seen.includes(new URL(page.url()).pathname));
                 assert.deepEqual(errors, []);
             } catch (e) {
-                await shotOnFailure(page, `chip-ship-kid-${engine}`);
+                await shotOnFailure(page, `chip-ship-still-keys-${engine}`);
                 throw e;
             } finally {
                 await context.close();
             }
+        });
+
+        test('under 18 on this device: a tap never picks a GamePix tile (EMB-1)', async () => {
+            const picked = [];
+            const errors = [];
+            // A fresh page each round (the age is set again by its init script): on WebKit the game
+            // page of the round before could still navigate while the next round opened '/'.
+            for (let i = 0; i < 6; i += 1) {
+                const { context, page, errors: seen } = await newPage(browser, { reducedMotion: 'reduce', kid: true });
+                try {
+                    const ship = await open(page, '/');
+                    await page.waitForFunction(() => document.documentElement.hasAttribute('data-kid'), null, { timeout: 20_000 });
+                    const blocked = await page.evaluate(() =>
+                        [...document.querySelectorAll('[data-tp]')].flatMap((e) => [...(e.matches('a') ? [e] : []), ...e.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))),
+                    );
+                    const box = await ship.boundingBox();
+                    await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+                    await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                    picked.push(new URL(page.url()).pathname);
+                    assert.ok(!blocked.includes(picked.at(-1)), `${picked.at(-1)} is blocked for under 18`);
+                    errors.push(...seen);
+                } catch (e) {
+                    await shotOnFailure(page, `chip-ship-kid-${engine}`);
+                    throw e;
+                } finally {
+                    await context.close();
+                }
+            }
+            assert.equal(picked.length, 6);
+            assert.deepEqual(errors, []);
         });
 
         test('never with the snow plow: touching the ship ends its round', async () => {
@@ -506,6 +600,27 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('in another language a tap stays in it: /en/play → /en/play/<id>', async () => {
+            const { context, page, errors } = await newPage(browser);
+            try {
+                const ship = await open(page, '/en/play');
+                const seen = await tilesSeen(page);
+                const box = await ship.boundingBox();
+                await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
+                await page.waitForURL((u) => /^\/en\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
+                // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
+                await page.waitForLoadState('networkidle');
+                const path = new URL(page.url()).pathname;
+                assert.ok(seen.includes(path) || seen.includes(path.replace(/^\/en/, '')), `${path} was on the screen`);
+                assert.deepEqual(errors, []);
+            } catch (e) {
+                await shotOnFailure(page, `chip-ship-en-dash-${engine}`);
+                throw e;
+            } finally {
+                await context.close();
+            }
+        });
+
         test('no ship on a game page: while playing, only the game', async () => {
             const { context, page } = await newPage(browser);
             try {
@@ -524,7 +639,15 @@ for (const engine of ENGINES) {
                 const box = await ship.boundingBox();
                 assert.ok(box.x < 40 && box.y > 900 - 90, `bottom-left at 1440×900: ${JSON.stringify(box)}`);
                 // Tab to the ship (keyboard focus): it slides out to aim.
-                await page.evaluate(() => document.querySelector('[data-testid=chip-ship-tuck]').focus());
+                // Tab from the control just before the ship (a stand-in put there for the test).
+                await page.evaluate(() => {
+                    const pre = document.createElement('button');
+                    pre.id = 'before-ship';
+                    pre.textContent = 'x';
+                    const dock = document.querySelector('.chip-ship-dock');
+                    dock.parentNode.insertBefore(pre, dock);
+                    pre.focus();
+                });
                 await page.keyboard.press('Tab');
                 assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'chip-ship');
                 await page.waitForTimeout(350);

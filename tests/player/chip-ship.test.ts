@@ -5,9 +5,12 @@
  *    the nearer tiles, a full pull reaches the farthest; a tap is not a
  *    launch, the keys walk the tiles in order and + / − change the distance;
  *  - where: on / and /play, never on a game page; the old card left /play;
+ *  - a tap (owner 21/12/2026): one tile seen on the screen picked at random,
+ *    one straight flight, then its game; the only Math.random is that pick;
  *  - the words: "phóng sao", never "bắn", no luck or prizes, all 12 languages;
  *  - light: only the button is in the first load, the game is import()ed;
- *  - reduced motion gives links; under 18 never aims at a `data-tp` tile;
+ *  - reduced motion opens the picked game at once, no list; under 18 never
+ *    aims at or picks a `data-tp` tile; the ship is always there (no tuck);
  *  - never at the same time as Chip's snow plow; out of the way of the
  *    bars and notes that hold the bottom-left corner (lifted above them).
  */
@@ -16,7 +19,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { aimFromPull, angleTo, CORNER_GAIN, pullPoint, TAP_SLOP, byAngle, centre, exitPoint, maxReach, pickAimed, powerOf, PULL_MAX, PULL_MIN, rangeOf, rayHit, reachOf, type Point, type Rect } from '../../src/components/play/chip-ship/aim';
-import { CHIP_SHIP_KEY, SHIP_BUSY_ATTR, SHIP_EVENT, SHIP_OUT, SHIP_REST_MS } from '../../src/components/play/chip-ship/gesture';
+import { SHIP_BUSY_ATTR, SHIP_EVENT, SHIP_OUT, SHIP_REST_MS } from '../../src/components/play/chip-ship/gesture';
 
 const root = path.resolve(__dirname, '../..');
 const read = (f: string) => readFileSync(path.join(root, f), 'utf8');
@@ -187,7 +190,7 @@ test('on the home page and /play, never on a game page; the old card left /play'
 
 test('bottom-left, off the edge with room to pull, clear of the safe areas; lifted above the bars and notes there, never hidden', () => {
     const css = read('src/app/globals.css');
-    // At rest in the corner (its tab on the left still on the screen); out, its centre stands more than
+    // At rest in the corner; out, its centre stands more than
     // PULL_MAX from the left and the bottom edge. The CSS and SHIP_OUT agree.
     const left = css.match(/--ship-left: calc\(max\(12px, env\(safe-area-inset-left\)\) \+ (\d+)px\);/);
     assert.match(css, /--ship-bottom: max\(16px, env\(safe-area-inset-bottom\)\);/);
@@ -211,15 +214,23 @@ test('bottom-left, off the edge with room to pull, clear of the safe areas; lift
     for (const f of ['src/components/daily/daily-reminder.tsx', 'src/components/language-auto-note-bar.tsx', 'src/components/clarity/consent-prompt.tsx']) {
         assert.match(read(f), /data-corner-busy=""/, f);
     }
-    // Thumb-sized: the ship 56px, the tuck button a 44px target.
+    // Thumb-sized: the ship 56px.
     assert.match(css, /\.chip-ship-btn \{[^}]*width: 56px;[^}]*height: 56px;/);
-    assert.match(css, /\.chip-ship-tuck \{[^}]*width: 44px;[^}]*height: 44px;/);
-    // A tab level with the ship, not a ✕ above it (it sat on the text of the buttons there); on its left (owner 20/12/2026).
-    assert.match(css, /\.chip-ship-tuck \{[^}]*top: 6px;[^}]*right: 42px;/);
-    assert.doesNotMatch(css, /\.chip-ship-tuck \{[^}]*left: 42px;/);
-    assert.doesNotMatch(read(`${DIR}/chip-ship.tsx`), /✕/);
-    assert.match(read(`${DIR}/chip-ship.tsx`), new RegExp(`CHIP_SHIP_KEY`));
-    assert.equal(CHIP_SHIP_KEY, 'g9k:chip-ship');
+});
+
+test('always there: no tuck button, no tucked state, nothing remembered (owner 21/12/2026)', () => {
+    const css = read('src/app/globals.css');
+    assert.doesNotMatch(css, /\.chip-ship-tuck/);
+    for (const f of [...files, 'src/components/navbar/chip-menu.tsx']) {
+        const src = read(f);
+        assert.doesNotMatch(src, /chip-ship-(un)?tuck|CHIP_SHIP_KEY|localStorage|chipShip\.(un)?fold/, f);
+    }
+    assert.doesNotMatch(read(`${DIR}/chip-ship.tsx`), /✕|setOpen/);
+    for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
+        assert.doesNotMatch(read(`src/constants/i18n/${code}.ts`), /"chipShip\.(fold|unfold|game\.list)"/, code);
+    }
+    // Chip's menu "⭐ Phóng sao" only focuses the ship now.
+    assert.match(read('src/components/navbar/chip-menu.tsx'), /\[data-testid=chip-ship\]'\)\?\.focus/);
 });
 
 // ── Words ──────────────────────────────────────────────────────────────────
@@ -229,27 +240,42 @@ test('"phóng sao", never "bắn"; no luck, no prizes; every key in all 12 langu
     const locales = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
     const keysOf = (code: string) => new Map([...read(`src/constants/i18n/${code}.ts`).matchAll(/"(chipShip\.[\w.]+)":\s*\n?\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => [m[1], m[2]]));
     const vi = keysOf('vi');
-    assert.ok(vi.size >= 12, `${vi.size} keys`);
+    assert.ok(vi.size >= 10, `${vi.size} keys`);
     assert.match(vi.get('chipShip.game.again') ?? '', /^Phóng lại$/);
     assert.match(vi.get('chipShip.game.play') ?? '', /^Chơi game này$/);
+    assert.match(vi.get('chipShip.game.dash') ?? '', /^Chip phóng sao tới \{title\}$/);
+    // The label tells both ways: a tap goes to any game, a pull aims.
+    assert.match(vi.get('chipShip.label') ?? '', /chạm để phóng sao tới một game bất kỳ.*kéo ngược rồi thả để tự nhắm/);
     for (const code of locales) {
         assert.ok(readdirSync(dir).includes(`${code}.ts`));
         const strings = keysOf(code);
         for (const key of vi.keys()) assert.ok(strings.get(key), `${code} lacks ${key}`);
         for (const [key, value] of strings) {
-            assert.doesNotMatch(value, /bắn|may mắn|trúng thưởng|quay số|phần thưởng|\bluck|\bprize|\bshoot|\bjackpot/i, `${code} ${key}: ${value}`);
+            assert.doesNotMatch(value, /bắn|may mắn|trúng thưởng|quay số|vòng quay|phần thưởng|\bluck|\bprize|\bshoot|\bjackpot|\bspin|\bwheel|\blottery|\bgamble/i, `${code} ${key}: ${value}`);
             assert.doesNotMatch(value, /Chíp/, `${code} ${key}`);
         }
     }
     for (const f of files) assert.doesNotMatch(read(f), /bắn|\bshoot|\bshot\b/i, f);
+    // The new strings are translated, not left in English.
+    const en = keysOf('en');
+    for (const code of locales.filter((c) => c !== 'en')) {
+        for (const key of ['chipShip.label', 'chipShip.game.dash']) assert.notEqual(keysOf(code).get(key), en.get(key), `${code} ${key}`);
+    }
 });
 
-test('no flying saucer, nothing random, no reward or sound', () => {
+test('no flying saucer, no reward or sound; Math.random only where a tap picks a tile', () => {
     for (const f of files) {
         const src = read(f);
         assert.doesNotMatch(src, /ufo|saucer|đĩa bay|alien|ngoài hành tinh/i, f);
-        assert.doesNotMatch(src, /Math\.random|\bxp\b|reward|badge|new Audio|AudioContext/i, f);
+        assert.doesNotMatch(src, /\bxp\b|reward|badge|new Audio|AudioContext|jackpot|roulette|lottery|\bspin|wheel/i, f);
+        assert.doesNotMatch(src, /may mắn|trúng thưởng|quay số|vòng quay|phần thưởng/i, f);
     }
+    // Exactly one Math.random in the code (comments aside): the pick of one tile among those on the screen.
+    const code = (f: string) => read(f).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    for (const f of files) if (!f.endsWith('ship-play.tsx')) assert.doesNotMatch(code(f), /Math\.random/, f);
+    const uses = code(`${DIR}/ship-play.tsx`).match(/Math\.random/g) ?? [];
+    assert.equal(uses.length, 1);
+    assert.match(read(`${DIR}/ship-play.tsx`), /const tiles = tilesOnScreen\(\);\s*if \(!tiles\.length\) return empty\(\);\s*const tile = tiles\[Math\.floor\(Math\.random\(\) \* tiles\.length\)\];/);
     assert.match(read(`${DIR}/chip-ship.tsx`), /chip-in-ship\.svg/);
     assert.match(read(`${DIR}/ship-play.tsx`), /chip-wave\.svg/);
 });
@@ -265,24 +291,47 @@ test('only the button is in the first load: the game comes with the first touch'
     assert.match(read(`${DIR}/ship-play.tsx`), /<canvas[^>]*className="pointer-events-none fixed inset-0/);
 });
 
-test('never moves on by itself: the result has "Chơi game này" and "Phóng lại", no router push', () => {
+test('a tap: one straight flight to the picked tile, a short glow, then its game in the page language; a pull still asks', () => {
     const play = read(`${DIR}/ship-play.tsx`);
-    assert.doesNotMatch(play, /router|location\.(assign|href\s*=)|setTimeout\([^)]*push/);
+    // The locale router keeps /en/play → /en/play/<id>; never next/navigation's own, never location.
+    assert.match(play, /import \{ useRouter \} from '@\/src\/lib\/i18n\/locale-router';/);
+    assert.doesNotMatch(play, /from 'next\/navigation'|location\.(assign|replace|href\s*=)/);
+    assert.equal((play.match(/router\.push\(/g) ?? []).length, 1, 'one way into a game');
+    // Only for the tile this star went to, and only once (a second push would cut the first short).
+    assert.match(play, /const go = \(\) => \{\s*if \(!s\.dash \|\| s\.hit !== tile\) return;[\s\S]*?s\.dash = false;\s*router\.push\(tile\.href\);/);
+    // A tap (no pull) dashes wherever the ship stands: from the corner, or from its aiming spot when out.
+    assert.match(play, /if \(!dir\) return dash\(originNow\(g\.wasOut\)\);/);
+    // One flight from the ship to the tile: no hopping across tiles, no turning wheel.
+    assert.match(play, /s\.from = from;\s*s\.to = centre\(tile\.rect\);/);
+    const ms = Number(play.match(/const DASH_GLOW_MS = (\d+);/)?.[1]);
+    assert.ok(ms >= 600 && ms <= 700, `${ms}ms`);
+    // Stopped by a touch elsewhere, Esc or blur: toIdle drops the dash and clears the timer that would open it.
+    assert.match(play, /dash: false \}\);/);
+    assert.match(play, /const toIdle = useCallback\(\(\) => \{[\s\S]*?window\.clearTimeout\(s\.timer\);/);
+    assert.match(play, /document\.addEventListener\('pointerdown', stop, true\);/);
+    assert.match(play, /document\.addEventListener\('keydown', stop, true\);/);
+    assert.match(play, /window\.addEventListener\('blur', stop\);/);
+    // A pull still lands and waits: "Chơi game này" and "Phóng lại", the player chooses.
     assert.match(play, /chipShip\.game\.play/);
     assert.match(play, /chipShip\.game\.again/);
+    assert.match(play, /chipShip\.game\.dash/);
 });
 
-test('reduced motion: no canvas, no flight, the tiles on the screen as links', () => {
+test('reduced motion: no canvas, no flight, no list: a tap or Enter opens the picked game at once', () => {
     const play = read(`${DIR}/ship-play.tsx`);
     assert.match(play, /prefers-reduced-motion: reduce/);
     assert.match(play, /\{reduced \? null : <canvas/);
-    assert.match(play, /if \(reduced\) \{\s*if \(g\.up\)/);
-    assert.match(play, /data-testid="chip-ship-link"/);
+    assert.match(play, /if \(reduced\) \{\s*if \(g\.up\) \{\s*g\.id = null;\s*if \(!g\.cancelled\) dash\(originNow\(false\)\);/);
+    assert.match(play, /if \(reduced\) \{\s*if \(key === 'Enter' \|\| key === ' '\) dash\(originNow\(false\)\);/);
+    assert.match(play, /if \(reduced\) \{\s*s\.mode = 'idle';\s*return go\(\);/);
+    assert.doesNotMatch(play, /chip-ship-link|openList|LIST_MAX|kind: 'list'|chipShip\.game\.list/);
 });
 
-test('EMB-1: a tile hidden from an under-18 can never be aimed at', () => {
+test('EMB-1: a tile hidden from an under-18 can never be aimed at or picked', () => {
     const play = read(`${DIR}/ship-play.tsx`);
     assert.match(play, /KID_ATTR/);
+    // The tap picks from tilesOnScreen() only, the same list the aim uses.
+    assert.equal((play.match(/tilesOnScreen\(\)/g) ?? []).length, 4, 'defined once; used to aim, on scroll, by a tap');
     assert.match(play, /if \(kid && \(el\.closest\('\[data-tp\]'\) \|\| el\.querySelector\('\[data-tp\]'\)\)\) continue;/);
 });
 

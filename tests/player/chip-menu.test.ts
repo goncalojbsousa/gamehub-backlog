@@ -50,7 +50,8 @@ test('the features are the ones on the page: the chat event and the 9KShip, no n
     const menu = read('src/components/navbar/chip-menu.tsx');
     assert.match(menu, /CHAT_OPEN_EVENT/);
     assert.match(menu, /CHAT_HIDDEN/);
-    assert.match(menu, /\[data-testid=chip-ship-untuck\]/);
+    // The ship is always there since 21/12/2026: no tucked ship to bring back first.
+    assert.doesNotMatch(menu, /chip-ship-untuck/);
     assert.match(menu, /\[data-testid=chip-ship\]/);
     // Fallbacks are existing pages.
     assert.match(menu, /'\/search' : '\/play'/);
@@ -105,4 +106,13 @@ test('the tab bar is on the four Chip pages', () => {
     const tabs = read('src/components/chip/chip-tabs.tsx');
     assert.match(tabs, /overflow-x-auto/);
     assert.match(tabs, /aria-current=\{on \? 'page' : undefined\}/);
+});
+
+test('a lazy navbar part cut short by a page change is caught, not thrown (WebKit ChunkLoadError)', () => {
+    const links = read('src/components/navbar/navbar-links.tsx');
+    // The idle import of the menu panels: a failure is swallowed and the next press asks again.
+    assert.match(links, /load\(\)\.then\(\(c\) => setComp\(\(\) => c\), \(\) => \{\}\)/);
+    assert.doesNotMatch(links, /void load\(\)\.then/);
+    // The guest age sheet falls back to nothing rather than an error.
+    assert.match(links, /import\("@\/src\/components\/age\/guest-age-ask"\)\.catch\(/);
 });
