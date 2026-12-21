@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { zaloFetch, ZALO_TOKEN_URL, ZALO_PROFILE_URL } from '../../src/lib/auth/zaloProvider';
+import { zaloFetch, viaRelay, ZALO_TOKEN_URL, ZALO_PROFILE_URL, ZALO_ID_URL } from '../../src/lib/auth/zaloProvider';
 import { customFetch } from 'next-auth';
 import Zalo from '../../src/lib/auth/zaloProvider';
 
@@ -75,4 +75,71 @@ test('a profile without Zalo id is refused, never filed under a random id', () =
     const provider = Zalo({ clientId: 'app1', clientSecret: 's3cret' });
     assert.throws(() => provider.profile!({ error: 'invalid_token' } as never, {} as never));
     assert.equal((provider.profile!({ id: '42', name: 'An' } as never, {} as never) as { id: string }).id, '42');
+});
+
+// game9k.com, 21/12/2026: Vercel calls Zalo from Singapore/Hong Kong, and Zalo answers
+// -501 "Personal information is limited due to IP address not inside Vietnam".
+function sequence(...replies: unknown[]) {
+    const calls: Call[] = [];
+    const impl = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        calls.push({ url: String(input), init });
+        const reply = replies[Math.min(calls.length - 1, replies.length - 1)];
+        return new Response(JSON.stringify(reply), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }) as typeof fetch;
+    return { calls, impl };
+}
+
+test('outside Vietnam (-501), sign-in asks once more for the id alone', async () => {
+    const warn = console.warn;
+    console.warn = () => {};
+    try {
+        const { calls, impl } = sequence({ error: -501, message: 'Personal information is limited due to IP address not inside Vietnam' }, { id: '777' });
+        const res = await zaloFetch('a', 'b', impl, undefined)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+        assert.equal(res.status, 200);
+        assert.equal((await res.json()).id, '777');
+        assert.equal(calls.length, 2);
+        assert.equal(calls[1].url, ZALO_ID_URL);
+        assert.equal((calls[1].init?.headers as Record<string, string>).access_token, 'AT');
+    } finally {
+        console.warn = warn;
+    }
+});
+
+test('if even the id is withheld, sign-in is refused, not filed under a random id', async () => {
+    const [warn, err] = [console.warn, console.error];
+    console.warn = console.error = () => {};
+    try {
+        const { calls, impl } = sequence({ error: -501, message: 'limited' });
+        const res = await zaloFetch('a', 'b', impl, undefined)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+        assert.equal(res.status, 401);
+        assert.equal(calls.length, 2);
+    } finally {
+        [console.warn, console.error] = [warn, err];
+    }
+});
+
+test('other Zalo errors are not retried', async () => {
+    const err = console.error;
+    console.error = () => {};
+    try {
+        const { calls, impl } = sequence({ error: 452, message: 'expired' });
+        await zaloFetch('a', 'b', impl, undefined)(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+        assert.equal(calls.length, 1);
+    } finally {
+        console.error = err;
+    }
+});
+
+test('a relay in Vietnam receives the Graph call when ZALO_GRAPH_RELAY names one', async () => {
+    assert.equal(viaRelay(ZALO_PROFILE_URL, 'https://relay.example.vn'), 'https://relay.example.vn/v2.0/me?fields=id,name,picture');
+    assert.equal(viaRelay(ZALO_PROFILE_URL, 'https://relay.example.vn/zalo/'), 'https://relay.example.vn/zalo/v2.0/me?fields=id,name,picture');
+    // Never over plain http (the token would travel in clear), never for other hosts, never a broken value.
+    assert.equal(viaRelay(ZALO_PROFILE_URL, 'http://relay.example.vn'), ZALO_PROFILE_URL);
+    assert.equal(viaRelay('https://example.com/x', 'https://relay.example.vn'), 'https://example.com/x');
+    assert.equal(viaRelay(ZALO_PROFILE_URL, 'not a url'), ZALO_PROFILE_URL);
+    assert.equal(viaRelay(ZALO_PROFILE_URL, undefined), ZALO_PROFILE_URL);
+
+    const { calls, impl } = fake({ id: '9' });
+    await zaloFetch('a', 'b', impl, 'https://relay.example.vn')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal(calls[0].url, 'https://relay.example.vn/v2.0/me?fields=id,name,picture');
 });
