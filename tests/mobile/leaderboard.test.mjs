@@ -145,8 +145,8 @@ for (const engine of ENGINES) {
             [390, 844],
             [1440, 900],
         ]) {
-            test(`/leaderboard at ${w}×${h}: picture tiles side by side, no "play" buttons`, async () => {
-                const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: 'vi-VN' });
+            test(`/leaderboard at ${w}×${h}: podium for the busiest game, picture tiles, no "play" buttons`, async () => {
+                const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, locale: 'vi-VN', reducedMotion: w < 1000 ? 'reduce' : 'no-preference' });
                 const page = await context.newPage();
                 const errors = [];
                 page.on('pageerror', (e) => errors.push(e.message));
@@ -159,15 +159,28 @@ for (const engine of ENGINES) {
                     const cards = page.locator('[data-testid="lb-game"]');
                     await cards.first().waitFor({ timeout: 20_000 });
                     assert.ok((await cards.count()) >= 5, 'every own game with scores is listed');
-                    const a = await cards.nth(0).boundingBox();
-                    const b = await cards.nth(1).boundingBox();
-                    // Poki / CrazyGames style (18/12/2026): a grid of pictures on phones too, the picture opens the game.
-                    assert.ok(Math.abs(a.y - b.y) < 2, `tiles side by side at ${w}px`);
-                    assert.ok(a.width >= 96, `tiles are ${a.width}px wide`);
-                    assert.equal(await page.locator('[data-testid="lb-game"] a', { hasText: 'Chơi ngay' }).count(), 0, 'no "play" buttons on the tiles');
-                    assert.match((await cards.nth(0).locator('a').first().getAttribute('href')) ?? '', /^\/play\//);
+                    assert.equal(await page.locator('[data-testid="lb-game"] a, a[data-testid="lb-game"]', { hasText: 'Chơi ngay' }).count(), 0, 'no "play" buttons on the tiles');
+                    assert.match((await cards.nth(0).evaluate((el) => (el.tagName === 'A' ? el : el.querySelector('a'))?.getAttribute('href'))) ?? '', /^\/play\//);
+                    const podium = page.locator('[data-testid="lb-podium"]');
+                    if ((await podium.count()) > 0) {
+                        // Scores today (a database, or G9K_LB_DEMO=1): the busiest game on a podium in the first screen.
+                        assert.equal(await podium.count(), 3);
+                        const [one, two, three] = await Promise.all([0, 1, 2].map((i) => podium.nth(i).boundingBox()));
+                        assert.ok(two.x < one.x && one.x < three.x, 'second | first | third on screen, 1-2-3 for screen readers');
+                        assert.ok(one.y + one.height <= h, `podium ends at ${one.y + one.height}px, in the first screen`);
+                        assert.match(await podium.nth(0).innerText(), /Hạng 1 hôm nay/);
+                        if (w < 1000) {
+                            const anim = await podium.nth(0).evaluate((el) => getComputedStyle(el).animationName);
+                            assert.equal(anim, 'none', 'no movement with reduced motion');
+                        }
+                    } else {
+                        // No scores anywhere today: the open games are picture tiles side by side.
+                        const a = await cards.nth(0).boundingBox();
+                        const b = await cards.nth(1).boundingBox();
+                        assert.ok(Math.abs(a.y - b.y) < 2, `tiles side by side at ${w}px`);
+                    }
                     const width = await page.evaluate(() => document.documentElement.scrollWidth);
-                    assert.ok(width <= w);
+                    assert.ok(width <= w, `page is ${width}px wide`);
                     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `leaderboard-${w}x${h}.png`) });
                     assert.deepEqual(errors, []);
                 } finally {

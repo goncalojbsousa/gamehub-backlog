@@ -1,7 +1,7 @@
 /** Bảng xếp hạng: ranks, Journey zones, anonymity, score limits, "vượt chính mình". */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import {
     addDays,
     boardable,
@@ -178,17 +178,37 @@ test('every board string exists, in the menu too, and no word the rules forbid',
         'src/app/[lang]/leaderboard/leaderboard-view.tsx',
         'src/components/play/result-card.tsx',
         'src/app/[lang]/play/[id]/play-game-frame.tsx',
+        'src/components/leaderboard/rank-bits.tsx',
     ];
     for (const f of files) {
         for (const m of readFileSync(f, 'utf8').matchAll(/t\('(lb\.[a-zA-Z.]+)'/g)) assert.ok(isTranslationKey(m[1]), `${m[1]} in ${f}`);
     }
     for (const k of ['fresh', 'notYet', 'equal']) assert.ok(isTranslationKey(`lb.self.${k}`));
     assert.ok(NAV_ITEMS.some((i) => i.href === '/leaderboard'));
-    const batch = JSON.parse(readFileSync('tools/i18n/batches/bang-xep-hang.json', 'utf8')) as Record<string, string[]>;
+    const batch = {
+        ...(JSON.parse(readFileSync('tools/i18n/batches/bang-xep-hang.json', 'utf8')) as Record<string, string[]>),
+        ...(JSON.parse(readFileSync('tools/i18n/batches/bang-xep-hang-arena.json', 'utf8')) as Record<string, string[]>),
+    };
     for (const [key, values] of Object.entries(batch)) {
+        assert.ok(isTranslationKey(key), key);
         assert.equal(values.length, 12, key);
         assert.doesNotMatch(values[0], /\bLễ|Chúa|Kinh Thánh/, key);
         // No prizes, bets or pressure in the words players read.
         assert.doesNotMatch(values[0], /giải thưởng tiền|cược ngay|sắp mất|đừng bỏ lỡ|bị vượt/i, key);
     }
+});
+
+test('/leaderboard arena: self-hosted OFL font, demo data only behind G9K_LB_DEMO, no forbidden words', () => {
+    const font = readFileSync('src/components/leaderboard/arena-font.ts', 'utf8');
+    assert.match(font, /next\/font\/local/);
+    assert.match(readFileSync('src/components/leaderboard/fonts/OFL.txt', 'utf8'), /SIL Open Font License/);
+    assert.ok(statSync('src/components/leaderboard/fonts/barlow-condensed-800-italic.woff2').size < 40_000, 'font stays small');
+    const page = readFileSync('src/app/[lang]/leaderboard/page.tsx', 'utf8');
+    assert.match(page, /real\.size === 0 && lbDemoOn\(\)/);
+    assert.match(readFileSync('src/lib/leaderboard/demo.ts', 'utf8'), /process\.env\.G9K_LB_DEMO === '1'/);
+    const css = readFileSync('src/components/leaderboard/arena.module.css', 'utf8');
+    const motion = css.indexOf('@media (prefers-reduced-motion: no-preference)');
+    assert.ok(motion > 0 && !/animation:/.test(css.slice(0, motion)), 'every animation waits for no-preference');
+    const view = readFileSync('src/app/[lang]/leaderboard/leaderboard-view.tsx', 'utf8');
+    assert.doesNotMatch(view, /Victory Royale|kill|giết/i);
 });
