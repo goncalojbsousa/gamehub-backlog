@@ -171,3 +171,14 @@ test('a relay in Vietnam receives the Graph call when ZALO_GRAPH_RELAY names one
     await zaloFetch('a', 'b', impl, 'https://relay.example.vn')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
     assert.equal(calls[0].url, 'https://relay.example.vn/v2.0/me?fields=id,name,picture');
 });
+
+test('the relay key goes only to the relay, never to Zalo itself', async () => {
+    const viaRelayCall = fake({ id: '9' });
+    await zaloFetch('a', 'b', viaRelayCall.impl, 'https://relay.example.vn', 'k3y')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal((viaRelayCall.calls[0].init?.headers as Record<string, string>)['x-relay-key'], 'k3y');
+
+    const direct = fake({ id: '9' });
+    await zaloFetch('a', 'b', direct.impl, undefined, 'k3y')(ZALO_PROFILE_URL, { headers: { Authorization: 'Bearer AT' } });
+    assert.equal(direct.calls[0].url, ZALO_PROFILE_URL);
+    assert.equal((direct.calls[0].init?.headers as Record<string, string>)['x-relay-key'], undefined);
+});
