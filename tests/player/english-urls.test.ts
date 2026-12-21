@@ -43,7 +43,8 @@ const APPROVED = new Set(
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     taxi head top
-    engine`.split(/\s+/).filter(Boolean),
+    engine
+    word words`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -86,7 +87,7 @@ const BANNED = [/three-?body/, /\b3-?body/, /tam-?the/, /trisolar/, /casino/, /g
 const CLEAN = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** File types: the extension is not a word. */
-const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|woff2|zip)$/;
+const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|woff2|zip|tsv)$/;
 
 function words(segment: string): string[] {
     return segment.replace(EXTENSION, '').split(/[-.]/).filter((w) => w && !/^\d+$/.test(w));
