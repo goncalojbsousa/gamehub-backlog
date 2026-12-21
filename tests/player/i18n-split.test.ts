@@ -42,6 +42,22 @@ test('a file brings the groups of the keys it names, whole or started', () => {
     assert.deepEqual(used(`import x from './a.b'; const u = 'example.com'; const v = "1.5";`), []);
 });
 
+test('a file brings only the keys it names, the whole group only for a key finished at run time', () => {
+    const parts = (source: string) => split.partsUsedBy(source) as string[];
+    // 21/12/2026: the navbar named one search.plan key and every page carried the whole group.
+    assert.deepEqual(parts(`t('search.plan.badge'); t('nav.home')`), ['g=nav&k=nav.home', 'g=search.plan&k=search.plan.badge']);
+    assert.deepEqual(parts('t(`s12.about.${category}`); t(\'s12.about.puzzle\')'), ['g=s12.about']);
+    const all = [...split.catalogue().groups.get('xp.badge')].map((k) => `t('${k}')`).join(';');
+    assert.deepEqual(parts(all), ['g=xp.badge'], 'a file naming every key of a group shares the group module');
+});
+
+test('keys a server module puts in client props are spelled out where the client can see them', () => {
+    // The search page builds the plan on the server (gamePlan.ts); the panel reads the keys from
+    // props, so its imported types must name them or the page falls back to all of vi.ts.
+    const intent = split.partsUsedBy(readFileSync(path.join(ROOT, 'src/lib/gamePlanIntent.ts'), 'utf8')).join('&');
+    for (const k of ['search.plan.stage1', 'search.plan.stage3Desc', 'search.plan.pick3Together']) assert.match(intent, new RegExp(`[=,]${k.replace(/\./g, '\\.')}(,|$)`), k);
+});
+
 test('the pages that carry the most strings are found by the scan', () => {
     const groupsOf = (file: string) => split.groupsUsedBy(readFileSync(path.join(ROOT, file), 'utf8')) as string[];
     assert.ok(groupsOf('src/app/[lang]/home.tsx').includes('home'));

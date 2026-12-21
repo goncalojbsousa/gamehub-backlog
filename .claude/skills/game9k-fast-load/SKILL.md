@@ -30,7 +30,8 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 ## 1b. Chữ tiếng Việt theo trang (19/12/2026)
 
 - Client **không** import `src/constants/i18n/vi.ts` hay `translations.ts`: test `client-bundle` báo lỗi. Đọc chữ qua `useLanguage().t`; cần kiểm tra khoá có tồn tại thì dùng `hasViString` (`src/constants/i18n/vi-strings.ts`).
-- Lúc build, `tools/i18n/vi-split.cjs` cho mỗi file mang đúng nhóm chữ nó nhắc tới. Khoá ghép lúc chạy thì viết phần đầu bằng chữ: `` t(`play.category.${id}`) ``, không `` `${PREFIX}.category.${id}` ``. Nếu không, trang tải cả vi.ts lúc chạy và in `[i18n]` trong console.
+- Lúc build, `tools/i18n/vi-split.cjs` cho mỗi file mang đúng các khoá nó nhắc tới (21/12/2026: trước đó mang cả nhóm hai phần đầu, navbar nhắc một khoá `search.plan.*` là mọi trang mang cả nhóm; đổi lại mọi trang nhẹ 4–12 kB). Chỉ khoá ghép lúc chạy mới kéo cả nhóm.
+- Khoá do **server** đặt vào props (ví dụ `nameKey` của lộ trình chơi dựng trong `src/lib/gamePlan.ts`) thì phải được viết ra ở một module mà client import, thường là kiểu union chuỗi (`nameKey: 'search.plan.stage1' | …` trong `gamePlanIntent.ts`). Nếu không, trang rơi vào đường dự phòng tải cả vi.ts. Khoá ghép lúc chạy thì viết phần đầu bằng chữ: `` t(`play.category.${id}`) ``, không `` `${PREFIX}.category.${id}` ``. Nếu không, trang tải cả vi.ts lúc chạy và in `[i18n]` trong console.
 - Số đo và cách làm: `docs/research/giam-nang-trang-chu.md`.
 
 ## 2. Hâm nóng kết nối tới host game
@@ -74,5 +75,6 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 
 - Người chơi thật: `src/components/perf/web-vitals.tsx` gửi LCP, INP, CLS, FCP, TTFB từ 10% lượt xem thành sự kiện `web_vital` (props: `metric`, `value`, `rating`, `route`). Đích: LCP < 2,5 s, INP < 200 ms, CLS < 0,1 ở phân vị 75.
 - Máy chạy thử: bảng build ở trên, và skill `game9k-screen-check` để nhìn trang.
-- Ngân sách: sau `npx next build`, chạy `npm run perf:budget` (`tools/perf/budget.mjs`). Lệnh báo lỗi khi một trang chính vượt ngưỡng JS tải đầu (gzip). Thêm trang mới vào `BUDGETS`; chỉ nâng ngưỡng khi có lý do ghi trong commit.
+- Ngân sách: sau `npx next build`, chạy `npm run perf:budget` (`tools/perf/budget.mjs`). Lệnh báo lỗi khi một trang chính vượt ngưỡng JS tải đầu (gzip). Thêm trang mới vào `BUDGETS`; chỉ nâng ngưỡng khi có lý do ghi trong commit. Từ 21/12/2026 workflow Mobile chạy bước này sau khi build, PR vượt ngân sách sẽ đỏ.
+- Trang chỉ hiển thị dữ liệu từ server (như `/leaderboard`): để component là server component, dịch bằng `serverT(locale)` (`src/lib/i18n/server-t.ts`), chỉ phần cần tương tác mới là client (ví dụ `WarmLink` trong `src/components/play/warm-link.tsx` để hâm nóng host game).
 - Ghi số trước và sau vào thông điệp commit (ví dụ "315 kB → 9,4 kB").

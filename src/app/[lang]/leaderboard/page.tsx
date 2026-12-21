@@ -8,7 +8,7 @@ import { playHref } from '@/src/components/play/play-extras';
 import { isOwnGame } from '@/src/data/own-games';
 import type { OverviewGame } from '@/src/lib/leaderboard/rules';
 import { LeaderboardView } from './leaderboard-view';
-import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
+import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('leaderboard', undefined, { locale }));
 
@@ -41,12 +41,12 @@ async function load(): Promise<OverviewGame[]> {
         .sort((a, b) => b.total - a.total || Number(isOwnGame(b.id)) - Number(isOwnGame(a.id)) || a.title.localeCompare(b.title, 'vi'));
 }
 
-export default async function LeaderboardPage() {
-    const games = await load();
+export default async function LeaderboardPage({ params }: { params: Promise<{ lang?: string }> }) {
+    const [games, locale] = await Promise.all([load(), params.then(langParam)]);
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
-            <LeaderboardView games={games} />
+            <LeaderboardView games={games} locale={locale} />
             <div className="mt-16">
                 <Footer />
             </div>

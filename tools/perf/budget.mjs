@@ -29,6 +29,13 @@ const next = path.join(root, '.next');
  * Vietnamese catalogue every page carries" are gone. Measured that day:
  * / 182.6 (was 228.3), /play/[id] 203.3 (239.1), /search 179.7 (219.4),
  * /friends/[id] 212.1 (241.6), /studio 196.7 (236.6). Each budget leaves 8-12 kB.
+ *
+ * 21/12/2026: / (190.2) and /leaderboard (165.4) were over, no budget raised. vi-split now
+ * brings only the keys a file names, not their whole group (the navbar named one search.plan
+ * key and every page carried the group): every page 4-12 kB lighter. /leaderboard draws its
+ * boards on the server (leaderboard-view.tsx). Measured that day: / 183.6, /play/[id] 188.5,
+ * /search 182.3, /leaderboard 154.4, /friends/[id] 207.2, /studio 198.5. CI runs this
+ * after the build in .github/workflows/mobile.yml.
  */
 const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
