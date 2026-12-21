@@ -164,13 +164,20 @@ for (const engine of ENGINES) {
                 await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
                 // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
                 await page.waitForLoadState('networkidle');
-
-                await go(page, '/chip');
-                await page.getByTestId('nav-chip').click();
-                assert.equal(await page.getByRole('menuitem', { name: 'Phóng sao' }).getAttribute('href'), '/play');
                 assert.deepEqual(errors, []);
             } finally {
                 await context.close();
+            }
+            // Elsewhere, on a page of its own: on WebKit a late second navigation to the game (CI, 21/12/2026)
+            // cut a goto made on the same page short.
+            const other = await newPage(browser, LAPTOP);
+            try {
+                await go(other.page, '/chip');
+                await other.page.getByTestId('nav-chip').click();
+                assert.equal(await other.page.getByRole('menuitem', { name: 'Phóng sao' }).getAttribute('href'), '/play');
+                assert.deepEqual(other.errors, []);
+            } finally {
+                await other.context.close();
             }
         });
 
