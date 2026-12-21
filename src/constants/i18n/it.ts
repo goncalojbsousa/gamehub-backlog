@@ -477,6 +477,8 @@ const it: Catalogue = {
         "Profilo",
     "nav.settings":
         "Impostazioni",
+    "nav.myFeedback":
+        "I miei suggerimenti",
     "nav.adminPanel":
         "Pannello di amministrazione",
     "nav.logout":

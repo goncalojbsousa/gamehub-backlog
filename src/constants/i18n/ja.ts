@@ -477,6 +477,8 @@ const ja: Catalogue = {
         "プロフィール",
     "nav.settings":
         "設定",
+    "nav.myFeedback":
+        "自分のご意見",
     "nav.adminPanel":
         "管理パネル",
     "nav.logout":

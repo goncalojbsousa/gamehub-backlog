@@ -1,22 +1,15 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
-import { auth } from '@/src/lib/auth/authConfig';
-import { FEEDBACK_STATUSES, type FeedbackStatus } from '@/src/lib/feedback/rules';
+import { requireAdmin } from '@/src/lib/admin/requireAdmin';
+import { FEEDBACK_STATUSES, parseAdminChange, type FeedbackStatus } from '@/src/lib/feedback/rules';
+import { SITE_UPDATES_TAG } from '@/src/lib/feedback/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
-
-/** Admins only; the reason is answered as a status, never a redirect. */
-async function requireAdmin(): Promise<NextResponse | null> {
-    const session = await auth();
-    if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    const user = await prisma.user.findUnique({ where: { id: session.user.id }, select: { role: true } });
-    if (user?.role !== 'ADMIN') return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    return null;
-}
 
 /** GET /api/admin/feedback?status=NEW — the latest 100 Góp ý, newest first, with counts by status. */
 export async function GET(request: Request) {
-    const denied = await requireAdmin();
-    if (denied) return denied;
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
     const raw = new URL(request.url).searchParams.get('status');
     const status = FEEDBACK_STATUSES.includes(raw as FeedbackStatus) ? (raw as FeedbackStatus) : undefined;
     try {
@@ -25,13 +18,23 @@ export async function GET(request: Request) {
                 where: status ? { status } : {},
                 orderBy: { createdAt: 'desc' },
                 take: 100,
-                select: { id: true, kind: true, message: true, page: true, lang: true, device: true, status: true, createdAt: true, userId: true },
+                select: {
+                    id: true, kind: true, message: true, page: true, lang: true, device: true, status: true, createdAt: true, userId: true,
+                    reply: true, repliedAt: true, updateId: true, seenAt: true,
+                },
             }),
             prisma.feedback.groupBy({ by: ['status'], _count: { _all: true } }),
         ]);
         return NextResponse.json(
             {
-                items: rows.map(({ userId, id, ...r }) => ({ ...r, id: id.toString(), signedIn: userId !== null })),
+                // Never the sender's id, name or email: only whether they can read a reply.
+                items: rows.map(({ userId, id, updateId, repliedAt, seenAt, ...r }) => ({
+                    ...r,
+                    id: id.toString(),
+                    signedIn: userId !== null,
+                    updateId: updateId?.toString() ?? null,
+                    replySeen: Boolean(repliedAt && seenAt && seenAt >= repliedAt),
+                })),
                 counts: Object.fromEntries(counts.map((c) => [c.status, c._count._all])),
             },
             { headers: { 'Cache-Control': 'private, no-store' } }
@@ -42,18 +45,29 @@ export async function GET(request: Request) {
     }
 }
 
-/** PATCH /api/admin/feedback { id, status } — mark a Góp ý read or done. Its text never changes. */
+/**
+ * PATCH /api/admin/feedback { id, status?, reply?, updateId? } — change the status, write or
+ * clear the team's reply, link the Góp ý to a post of the Bảng tin. The sender's text never changes;
+ * the database stamps when the reply was written and when the sender has news.
+ */
 export async function PATCH(request: Request) {
     const banned = await refuseBanned();
     if (banned) return banned;
-    const denied = await requireAdmin();
-    if (denied) return denied;
-    const body = (await request.json().catch(() => null)) as { id?: unknown; status?: unknown } | null;
-    if (!body || typeof body.id !== 'string' || !/^\d{1,18}$/.test(body.id) || !FEEDBACK_STATUSES.includes(body.status as FeedbackStatus)) {
-        return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
-    }
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
+    const parsed = parseAdminChange(await request.json().catch(() => null));
+    if (!parsed) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    const { id, change } = parsed;
     try {
-        await prisma.feedback.update({ where: { id: BigInt(body.id) }, data: { status: body.status as FeedbackStatus } });
+        await prisma.feedback.update({
+            where: { id: BigInt(id) },
+            data: {
+                ...(change.status ? { status: change.status } : {}),
+                ...(change.reply !== undefined ? { reply: change.reply } : {}),
+                ...(change.updateId !== undefined ? { updateId: change.updateId === null ? null : BigInt(change.updateId) } : {}),
+            },
+        });
+        if (change.updateId !== undefined) revalidateTag(SITE_UPDATES_TAG);
         return NextResponse.json({ ok: true });
     } catch (error) {
         console.error('feedback update failed', error);

@@ -477,6 +477,8 @@ const ko: Catalogue = {
         "프로필",
     "nav.settings":
         "설정",
+    "nav.myFeedback":
+        "내 의견",
     "nav.adminPanel":
         "관리자 패널",
     "nav.logout":

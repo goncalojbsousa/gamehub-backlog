@@ -477,6 +477,8 @@ const ru: Catalogue = {
         "Профиль",
     "nav.settings":
         "Настройки",
+    "nav.myFeedback":
+        "Мои отзывы",
     "nav.adminPanel":
         "Панель администратора",
     "nav.logout":

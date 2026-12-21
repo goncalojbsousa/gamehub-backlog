@@ -477,6 +477,8 @@ const en: Catalogue = {
         "Profile",
     "nav.settings":
         "Settings",
+    "nav.myFeedback":
+        "My feedback",
     "nav.adminPanel":
         "Admin Panel",
     "nav.logout":
