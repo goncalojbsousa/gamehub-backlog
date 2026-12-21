@@ -91,7 +91,7 @@ Nguồn mâu thuẫn: có thể chỉ được đăng trong thread "Promote your
 
 ### Short
 
-> I built Game9K, a free browser game portal for Vietnamese players (English works too). One tap to play, no account needed, light on mid-range phones. ~300 curated games plus ~20 I made myself. No gambling, no loot boxes, no crypto. Roast it: [link]
+> I built Game9K, a free browser game portal for Vietnamese players (English works too). One tap to play, no account needed, light on mid-range phones. ~300 curated games plus 21 I made myself. No gambling, no loot boxes, no crypto. Roast it: [link]
 
 ### Long
 
@@ -101,7 +101,7 @@ Nguồn mâu thuẫn: có thể chỉ được đăng trong thread "Promote your
 >
 > **What I built:**
 > - One tap to play: no download, no sign-up. Sign in later only to keep progress.
-> - Curation over volume: started from 20,000+ publisher games, filtered by player ratings, then read titles, descriptions and covers by hand. About 300 left. Plus ~20 small games I wrote (Gomoku, Sudoku, Minesweeper, a Vietnamese folk game).
+> - Curation over volume: started from 20,000+ publisher games, filtered by player ratings, then read titles, descriptions and covers by hand. About 300 left. Plus 21 small games I wrote (Gomoku, Sudoku, Minesweeper, a Vietnamese folk game).
 > - Friend and family groups with invite codes (expire after 24h), shared points, "challenge a friend" links.
 > - For under-18 accounts: play-time limits following Vietnamese law, no chat between people.
 > - 12 languages, Next.js.
@@ -164,7 +164,7 @@ Luật (news.ycombinator.com/showhn.html, chưa mở được, thấy qua kết 
 
 ### Short (ô "text")
 
-> I built Game9K, a browser game portal mainly for players in Vietnam. Open the page, tap a game, play: no download, no account. It's Next.js with a per-page JS budget, aimed at cheap Android phones inside Zalo/Facebook in-app browsers. About 300 games filtered from 20k+ publisher titles, plus ~20 small games I wrote. No gambling or loot boxes. Feedback on speed and curation welcome.
+> I built Game9K, a browser game portal mainly for players in Vietnam. Open the page, tap a game, play: no download, no account. It's Next.js with a per-page JS budget, aimed at cheap Android phones inside Zalo/Facebook in-app browsers. About 300 games filtered from 20k+ publisher titles, plus 21 small games I wrote. No gambling or loot boxes. Feedback on speed and curation welcome.
 
 ### Long (bình luận đầu tiên của người làm)
 
@@ -208,7 +208,7 @@ Long:
 >
 > **What's different:**
 > 1. One tap to play — no account until you want to keep progress.
-> 2. Few but good — ~300 games filtered from 20,000+, plus ~20 we wrote (including Ô ăn quan, a Vietnamese folk game).
+> 2. Few but good — ~300 games filtered from 20,000+, plus 21 we wrote (including Ô ăn quan, a Vietnamese folk game).
 > 3. Together — friend and family groups by invite code, shared points, challenge links.
 > 4. Safe defaults — no gambling, loot boxes or crypto; under-18 play-time limits; no chat between people.
 >
