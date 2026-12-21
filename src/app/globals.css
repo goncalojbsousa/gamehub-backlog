@@ -618,3 +618,148 @@ html[data-kid] li:has(> [data-tp]),
 html[data-kid] li:has(> * > [data-tp]) {
   display: none !important;
 }
+
+/*
+ * 9KShip ở góc (src/components/play/chip-ship, docs/nghiep-vu/58-9kship-goc-trai.md):
+ * Chip on the 9KShip in the bottom-left corner of the home page and /play, in
+ * reach of the left thumb, clear of the iPhone's safe areas. It steps aside
+ * while a bar or note holds that corner (daily reminder, language note, the
+ * consent prompt: they carry data-corner-busy).
+ */
+/* Plain classes rather than Tailwind in the component: the button is in the first load of /,
+   whose JS budget is nearly full, and CSS here costs it nothing. */
+/* Trượt ra khi chạm (owner 21/12/2026): the ship rests in the corner, over nothing (20px in from 12px
+   so its tuck tab on the left stays on the screen). Touched, it slides out by --ship-out-x/y (the same
+   numbers as SHIP_OUT in gesture.ts) to its aiming spot, centre 108px from the left and the bottom on a
+   390×844 phone: more than PULL_MAX (96px, aim.ts) both ways, so a full pull stays on the screen. */
+:root {
+  --ship-left: calc(max(12px, env(safe-area-inset-left)) + 20px);
+  --ship-bottom: max(16px, env(safe-area-inset-bottom));
+  --ship-out-x: 48px;
+  --ship-out-y: 64px;
+}
+.chip-ship-dock {
+  position: fixed;
+  z-index: 30;
+  left: var(--ship-left);
+  bottom: var(--ship-bottom);
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+}
+/* A bar or note that reaches the ship (data-corner-busy) lifts the ship above it, never hides it
+   (owner 20/12/2026: the daily reminder hid the ship on every visit). chip-ship.tsx sets --ship-lift;
+   a low bar never pulls the ship down below its own spot. */
+html[data-ship-lifted] .chip-ship-dock {
+  bottom: max(var(--ship-bottom), var(--ship-lift));
+}
+/* The ship and its tab slide together; the dock, and the canvas and note fixed inside it, never move. */
+.chip-ship-arm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.chip-ship-dock[data-out] .chip-ship-arm {
+  transform: translate(var(--ship-out-x), calc(-1 * var(--ship-out-y)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-arm { transition: none; }
+}
+.chip-ship-btn {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 1px solid var(--border_detail);
+  background: var(--color_sec);
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.25);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.2s;
+}
+.chip-ship-btn img {
+  pointer-events: none;
+  width: 42px;
+  height: 48px;
+}
+.chip-ship-tucked {
+  width: 44px;
+  height: 44px;
+  opacity: 0.9;
+}
+.chip-ship-tucked img {
+  width: 26px;
+  height: 30px;
+}
+/* The tuck button: a 44px tab on the ship's left side (owner 20/12/2026: it was on the right), level
+   with the ship and under its rim, so the two read as one shape and nothing sits over the page above
+   the ship. Its "‹" points at the edge it tucks the ship into. */
+.chip-ship-btn {
+  z-index: 1;
+}
+.chip-ship-tuck {
+  pointer-events: auto;
+  position: absolute;
+  top: 6px;
+  right: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 44px;
+  height: 44px;
+  padding-left: 10px;
+  border: 1px solid var(--border_detail);
+  border-right: 0;
+  border-radius: 9999px 0 0 9999px;
+  background: var(--color_sec);
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.3);
+  color: var(--color_text_sec);
+  font-size: 18px;
+  line-height: 1;
+}
+.chip-ship-tuck:hover {
+  color: var(--color_text);
+}
+.chip-ship-btn:focus-visible,
+.chip-ship-tuck:focus-visible {
+  outline: 2px solid var(--color_accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-btn { transition: none; }
+}
+/* Its note just above the ship (68px over its bottom), at rest or out; from the left edge so it keeps
+   its width; never under Chip's chat button on the right. */
+.chip-ship-bubble {
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(var(--ship-bottom) + 68px);
+  width: min(20rem, calc(100vw - 6rem));
+}
+html[data-ship-lifted] .chip-ship-bubble {
+  bottom: calc(max(var(--ship-bottom), var(--ship-lift)) + 68px);
+}
+.chip-ship-dock[data-out] .chip-ship-bubble {
+  bottom: calc(var(--ship-bottom) + var(--ship-out-y) + 68px);
+}
+html[data-ship-lifted] .chip-ship-dock[data-out] .chip-ship-bubble {
+  bottom: calc(max(var(--ship-bottom), var(--ship-lift)) + var(--ship-out-y) + 68px);
+}
+@keyframes chip-ship-wave {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(8deg); }
+}
+.chip-ship-wave {
+  transform-origin: 50% 90%;
+  animation: chip-ship-wave 0.9s ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip-ship-wave { animation: none; }
+}

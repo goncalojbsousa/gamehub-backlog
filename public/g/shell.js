@@ -14,6 +14,26 @@
     var vi = /^vi/i.test(language());
     document.documentElement.lang = vi ? 'vi' : 'en';
 
+    /**
+     * G9K_LANG: one of Game9K's 12 codes, for games that carry their own text in every language
+     * (T() and num() above stay Vietnamese/English for the other games). Same order as language():
+     * the Game9K page's <html lang>, then the "language" cookie, then the browser; an unknown code is 'en'.
+     */
+    window.G9K_LANG = (function () {
+        var codes = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
+        var tries = [];
+        try { if (window.parent !== window) tries.push(window.parent.document.documentElement.lang); } catch (e) { /* framed by another site */ }
+        var chosen = /(?:^|;\s*)language=([a-zA-Z]{2})/.exec(document.cookie);
+        if (chosen) tries.push(chosen[1]);
+        tries.push(navigator.language);
+        for (var i = 0; i < tries.length; i++) {
+            if (!tries[i]) continue;
+            var code = String(tries[i]).slice(0, 2).toLowerCase();
+            return codes.indexOf(code) >= 0 ? code : 'en';
+        }
+        return 'en';
+    })();
+
     /** T('Điểm', 'Score') */
     window.T = function (viText, enText) { return vi ? viText : enText; };
     window.num = function (n) { return n.toLocaleString(vi ? 'vi-VN' : 'en-US'); };

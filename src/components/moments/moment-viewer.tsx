@@ -9,8 +9,8 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { useScrollLock } from '@/src/lib/mobile/use-visible-box';

@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * The way into Garage của Chip from /chip (docs/nghiep-vu/44 §7, decision 6): one card, no menu entry.
+ * The way into Garage của Chip from /chip (docs/nghiep-vu/44 §7, decision 6): one card. Since 20/12/2026 the Chip menu and the tab bar also lead there (docs/nghiep-vu/61).
  * Words from the main catalogue (12 languages); one 44 px link, as wide as its words (clear of the Chip button).
  * Same column as the phone above it (ChipPhone's container).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 
 export function GarageEntry() {

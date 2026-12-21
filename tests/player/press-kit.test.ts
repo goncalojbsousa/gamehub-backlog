@@ -8,9 +8,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { PRESS_COPY, FACT_IDS, type PressCopy } from '@/src/app/press/copy';
-import { OWNER_FACTS, isFilled } from '@/src/app/press/facts';
-import { PRESS_DRAWINGS, PRESS_SHOTS, PRESS_TEXTS, pressFiles } from '@/src/app/press/files';
+import { PRESS_COPY, FACT_IDS, type PressCopy } from '@/src/app/[lang]/press/copy';
+import { OWNER_FACTS, isFilled } from '@/src/app/[lang]/press/facts';
+import { PRESS_DRAWINGS, PRESS_SHOTS, PRESS_TEXTS, pressFiles } from '@/src/app/[lang]/press/files';
 import { SITEMAP_PAGES } from '@/src/lib/seo/sitemap';
 import { SEO_PAGES, SEO_PATHS, seoPageOf } from '@/src/lib/seo/pages';
 import { boilerplates, parsePress, plainText, withoutSlotText } from '@/src/lib/press/markdown';
@@ -22,7 +22,7 @@ const read = (p: string) => readFileSync(p, 'utf8');
 const SLOT_WORDS = /chủ dự án điền/i;
 
 async function allCopies(): Promise<Array<[string, PressCopy]>> {
-    const lazy = await Promise.all(LAZY.map(async (code) => [code, (await import(`@/src/app/press/copy-locales/${code}`)).default as PressCopy] as [string, PressCopy]));
+    const lazy = await Promise.all(LAZY.map(async (code) => [code, (await import(`@/src/app/[lang]/press/copy-locales/${code}`)).default as PressCopy] as [string, PressCopy]));
     return [['vi', PRESS_COPY.vi], ['en', PRESS_COPY.en], ...lazy];
 }
 
@@ -76,8 +76,8 @@ test('every file the page offers exists, the kit stays light, drawings are the a
     walk('public/press');
     assert.ok(total < 4 * 1024 * 1024, `public/press is ${(total / 1024 / 1024).toFixed(1)} MB`);
     assert.ok(statSync('public/press/game9k-press-kit.zip').size > 100 * 1024, 'the zip looks empty');
-    assert.equal(JSON.parse(read('src/app/press/kit-meta.json')).zipBytes, statSync('public/press/game9k-press-kit.zip').size, 'kit-meta.json is stale: run tools/press/build-kit.mjs');
-    assert.match(read('next.config.mjs'), /outputFileTracingIncludes: \{ '\/press': \['\.\/docs\/press\/\*\.md'\] \}/, 'docs/press must ship with /press');
+    assert.equal(JSON.parse(read('src/app/[lang]/press/kit-meta.json')).zipBytes, statSync('public/press/game9k-press-kit.zip').size, 'kit-meta.json is stale: run tools/press/build-kit.mjs');
+    assert.match(read('next.config.mjs'), /outputFileTracingIncludes: { '\/\[lang\]\/press': \['\.\/docs\/press\/\*\.md'\] \}/, 'docs/press must ship with /press');
     const hash = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex');
     for (const d of PRESS_DRAWINGS) assert.equal(hash(`public/press/${d.name}.svg`), hash(d.source), `${d.name}.svg must be ${d.source} unchanged`);
     assert.equal(PRESS_SHOTS.length, 5);
@@ -117,7 +117,7 @@ test('one game figure everywhere: "over" the catalogue count rounded down to ten
     assert.equal(libraryFloor() % 10, 0);
     assert.ok(libraryFloor() <= libraryCount() && libraryCount() - libraryFloor() < 10);
     assert.ok(libraryCount() >= 1970, `catalogue fell to ${libraryCount()}: tell the owner, the published figure is "hơn 1.970"`);
-    assert.match(read('src/app/press/page.tsx'), /games=\{libraryFloor\(\)\}/);
+    assert.match(read('src/app/[lang]/press/page.tsx'), /games=\{libraryFloor\(\)\}/);
     assert.equal(PRESS_COPY.vi.values.games, 'Hơn {n} game');
     assert.equal(PRESS_COPY.en.values.games, 'Over {n} games');
     for (const f of ['boilerplate.vi.md', 'boilerplate.en.md', 'launch-release.vi.md', 'launch-release.en.md']) {
@@ -136,7 +136,7 @@ test('the release keeps the owner slots for the place, date, founder quote and p
 });
 
 test('the page code never prints an owner slot and loads no outside script', () => {
-    const page = read('src/app/press/press-page.tsx') + read('src/app/press/page.tsx');
+    const page = read('src/app/[lang]/press/press-page.tsx') + read('src/app/[lang]/press/page.tsx');
     assert.doesNotMatch(page, SLOT_WORDS);
     assert.doesNotMatch(page, /<script|next\/script/i);
     for (const url of page.match(/https?:\/\/[^\s'"`)]+/g) ?? []) assert.match(url, /^https:\/\/game9k\.com/, url);

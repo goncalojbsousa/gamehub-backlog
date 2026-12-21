@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { usePathname } from 'next/navigation';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { Mascot } from './mascot';
@@ -11,8 +11,8 @@ import { vnDay } from '@/src/lib/player/ids';
 /** The panel is downloaded on the first tap, never before. */
 const ChatPanel = dynamic(() => import('./chat-panel').then((m) => m.ChatPanel), { ssr: false });
 
-/** Pages that already have the finder, or where a button would sit on the game. */
-const HIDDEN = [/^\/search/, /^\/play\/[^/]+/, /^\/admin/, /^\/studio/, /^\/login/, /^\/s\//, /^\/c\//];
+/** Pages that already have the finder, or where a button would sit on the game. The Chip menu sends "Hỏi Chip" to /search there. */
+export const CHAT_HIDDEN = [/^\/search/, /^\/play\/[^/]+/, /^\/admin/, /^\/studio/, /^\/login/, /^\/s\//, /^\/c\//];
 
 /** Opens the chat from anywhere else: `window.dispatchEvent(new Event('g9k:chat-open'))`. */
 export const CHAT_OPEN_EVENT = 'g9k:chat-open';
@@ -64,7 +64,7 @@ export function ChatLauncher() {
 
     useEffect(() => setUnread(!pathname.startsWith('/chip') && hasNewChipMessage(readChipState(), vnDay())), [pathname]);
 
-    if (HIDDEN.some((re) => re.test(pathname))) return null;
+    if (CHAT_HIDDEN.some((re) => re.test(pathname))) return null;
 
     return (
         <>

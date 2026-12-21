@@ -1,6 +1,6 @@
 # Phim hoạt hình intro Chip (ChipFox) · Game9K
 
-Ngày: 19/12/2026. Trạng thái: **bản dựng đầu, chờ duyệt**. Phụ thuộc PR #193 (brand book ChipFox, kịch bản 10 và 11 đã duyệt). 9KShip hướng B và 9KCar hướng A là bản chính thức của PR #195 (đã merge).
+Ngày: 19/12/2026. Trạng thái: **đã merge (#201), đang cập nhật ở #225**. Phụ thuộc PR #193 (brand book ChipFox, kịch bản 10 và 11 đã duyệt). 9KShip hướng B và 9KCar hướng A là bản chính thức của PR #195 (đã merge).
 
 Ba phim hoạt hình thật (30 khung/giây, có easing, squash and stretch, chớp mắt, khẩu hình, đuôi đung đưa, parallax, chuyển cảnh), dựng hoàn toàn bằng mã trong repo, không cần mạng:
 
@@ -28,11 +28,11 @@ H.264 30 khung/giây, tiếng AAC 128 kbps. Phụ đề tiếng Việt in lên h
 | [`chip-30s-16x9.mp4`](chip-30s-16x9.mp4) | Phim 30 giây | 1920 × 1080 | 30.0 s | Việt | 5.51 MB |
 | [`chip-30s-1x1.mp4`](chip-30s-1x1.mp4) | Phim 30 giây | 1080 × 1080 | 30.0 s | Việt | 4.90 MB |
 | [`chip-30s-9x16.mp4`](chip-30s-9x16.mp4) | Phim 30 giây | 1080 × 1920 | 30.0 s | Việt | 5.18 MB |
-| [`chip-60s-16x9.mp4`](chip-60s-16x9.mp4) | Phim 60 giây (rút từ 90s) | 1920 × 1080 | 60.0 s | Việt | 9.55 MB |
-| [`chip-60s-9x16.mp4`](chip-60s-9x16.mp4) | Phim 60 giây (rút từ 90s) | 1080 × 1920 | 60.0 s | Việt | 8.72 MB |
-| [`chip-90s-16x9.mp4`](chip-90s-16x9.mp4) | Phim 90 giây | 1920 × 1080 | 90.0 s | Việt | 13.16 MB |
-| [`chip-90s-1x1.mp4`](chip-90s-1x1.mp4) | Phim 90 giây | 1080 × 1080 | 90.0 s | Việt | 11.57 MB |
-| [`chip-90s-9x16.mp4`](chip-90s-9x16.mp4) | Phim 90 giây | 1080 × 1920 | 90.0 s | Việt | 11.80 MB |
+| [`chip-60s-16x9.mp4`](chip-60s-16x9.mp4) | Phim 60 giây (rút từ 90s) | 1920 × 1080 | 60.0 s | Việt | 9.92 MB |
+| [`chip-60s-9x16.mp4`](chip-60s-9x16.mp4) | Phim 60 giây (rút từ 90s) | 1080 × 1920 | 60.0 s | Việt | 9.05 MB |
+| [`chip-90s-16x9.mp4`](chip-90s-16x9.mp4) | Phim 90 giây | 1920 × 1080 | 90.0 s | Việt | 13.75 MB |
+| [`chip-90s-1x1.mp4`](chip-90s-1x1.mp4) | Phim 90 giây | 1080 × 1080 | 90.0 s | Việt | 12.02 MB |
+| [`chip-90s-9x16.mp4`](chip-90s-9x16.mp4) | Phim 90 giây | 1080 × 1920 | 90.0 s | Việt | 12.31 MB |
 
 **Phụ đề rời** (đăng kèm YouTube, Facebook): [`phu-de/`](phu-de/) có `intro`, `30s`, `90s`, mỗi phim một file `.vi.srt` và `.en.srt`. Chữ đã in trên hình (tuyên ngôn, thẻ kết) vẫn có trong .srt nhưng không in trùng lần nữa.
 
@@ -85,27 +85,29 @@ Toàn bộ âm thanh **tự tổng hợp bằng mã** (`tools/brand/chip-film/au
 
 ## Màn hình thật của Game9K (phim 90 giây)
 
-Cảnh 3, 4, 5, 8 dùng **ảnh quay màn hình thật** của bản build trên máy (`npm run build`, `next start -p 3095`, tắt sau khi quay), khung điện thoại 390 × 844, bằng `tools/brand/chip-film/capture.cjs`:
+Cảnh 3, 4, 5, 7, 8 dùng **ảnh quay màn hình thật** của bản build trên máy (`npm run build`, `next start -p 3095`, tắt sau khi quay), khung điện thoại 390 × 844, bằng `tools/brand/chip-film/capture.cjs`. Đồng hồ trình duyệt đặt ngày **16/3/2027**, ngoài mọi mùa sự kiện, nên giao diện không có dây đèn hay đồ trang trí mùa (quay lại ngày 20/12/2026).
 
 | Cảnh | Trang quay | Ghi chú |
 | --- | --- | --- |
-| 3 | `/play`: cuộn qua các kệ game | Ảnh bìa game bên thứ ba là ảnh ngoài, bị chặn và thay bằng ô màu trơn (không lộ ảnh bìa của ai); ảnh bìa game tự làm của Game9K giữ nguyên |
+| 3 | `/play`: cuộn qua các kệ game | Ảnh bìa game bên thứ ba là ảnh ngoài, bị chặn và thay bằng ô màu trơn; ảnh bìa game tự làm giữ nguyên |
 | 4 | Thẻ "Ghép số 2048" trên `/play`, rồi `/g/merge-2048.html` | Ngón tay hoạt hình chạm đúng thẻ, thẻ phóng thành game, phím mũi tên ghép ô thật |
-| 5 | `/family`: gõ mã mời vào ô "Vào nhóm bằng mã mời" | Chỉ dùng đoạn trước khi máy báo "mã không đúng" (máy quay không có database). **Mã QR vẫn là hình minh hoạ**: tạo nhóm thật cần đăng nhập và database |
+| 5 | Trang nhóm gia đình, phần "Mời thêm người": **mã QR mời vào nhóm** | Nhóm mẫu "Nhà mình" của `tools/screens/group-fixtures.ts` (tên, số liệu, mã K7M2QX đều bịa; QR trỏ về máy quay, không dẫn tới nhóm thật) |
+| 7 | Trang nhóm gia đình, nút "Xem 3D": **Trái Đất 3D của nhóm** (`src/features/pocket-world`) | Cắt tròn quanh quả cầu đang tự xoay. Nhóm mẫu chưa hiện cối xay gió, nên câu thứ hai của Chip đổi thành "Nhìn kìa, mây đang trôi quanh làng mình!" (**chủ dự án duyệt 20/12/2026**) |
 | 8 | `/g/snow-duel.html`: đấu máy, ngắm, ném | |
 
-Người chơi giả: phiên đăng nhập trả "chưa đăng nhập"; mọi địa chỉ ngoài máy bị chặn, không gọi mạng ra ngoài. Khung quay nằm ở `.cache/` (không commit); thiếu thì phim tự dùng màn minh hoạ. Cảnh 7 (Trái Đất 3D của nhóm) vẫn là hình vẽ.
+Người chơi giả: trang nhóm nhận phiên "đã đăng nhập" và dữ liệu nhóm giả (như `tools/screens/group-shots.cjs`); các trang khác "chưa đăng nhập"; mọi địa chỉ ngoài máy bị chặn, không gọi mạng ra ngoài. Khung quay nằm ở `.cache/` (không commit); thiếu thì phim tự dùng màn minh hoạ.
+
+## Lồng tiếng và nghe duyệt nhạc
+
+- [`long-tieng.md`](long-tieng.md): kịch bản lồng tiếng VI và EN có mốc thời gian từng câu, người đọc, tốc độ cần đạt, cách thu và đặt tên file (sinh bằng `node tools/brand/chip-film/voice-script.cjs`).
+- [`nghe-duyet/`](nghe-duyet/): âm thanh để nghe duyệt mà không cần xem video, cho intro, phim 30s, phim 90s: `-hoan-chinh.m4a` (nhạc, tiếng động, tiếng "líu lo" của Chip) và `-nhac-nen.m4a` (chỉ nhạc nền). Sinh bằng `node tools/brand/chip-film/listen.cjs`.
+- Khi duyệt nhạc, cần chủ dự án trả lời: nhịp có hợp không (112 BPM bản ngắn, 108 BPM bản 90s); nhạc có lấn lời không; có muốn bỏ tiếng "líu lo" khi đã có giọng người thật; cảnh nào cần đổi.
 
 ## Việc còn chờ
 
-1. **Số game: cần render lại.** Ngày 20/12/2026 chủ dự án chốt ghi "hơn 1.970 game" ở mọi nơi (luật 01). Bản phim, phụ đề và ảnh kiểm tra dưới đây vẫn nói 339 game; lần render tới phải đổi lời Chip, nhãn trên màn hình và phụ đề cho khớp.
-1. **Số game** (cảnh 3 phim 90s và 60s) đặt theo giao diện thật `/play` ngày 19/12/2026: nhãn "339 game chọn từ hơn 20.000 · Miễn phí", lời Chip "Đây là Game9K. 339 game hay, chọn từ hơn 20.000 game," (thay "Hơn hai nghìn game" của kịch bản 11, chờ chủ dự án chốt). Con số nằm ở `tools/brand/chip-film/film-config.cjs`; đổi xong chỉ dựng lại cảnh 3: `render.cjs 90s --only c03 --aspect 169,916,11` và `render.cjs 60s --only c03 --aspect 169,916` (khoảng 4 phút, không dựng cả phim).
-2. **Đồ trang trí mùa:** giao diện thật quay ngày 19/12/2026 có dây đèn Giáng Sinh ở đầu trang. Nếu muốn phim dùng quanh năm thì quay lại sau mùa sự kiện (`node tools/brand/chip-film/capture.cjs`).
-3. **Mã QR nhóm gia đình và Trái Đất 3D** (cảnh 5, 7) chưa quay thật: cần tài khoản thử và database cục bộ.
-4. **Tàu lắp dần:** 9KShip chính thức chỉ có 4 nấc lắp, phim đổi nấc kèm cú nảy nhỏ. Muốn lắp mượt từng mảnh thì #195 cần thêm tham số tiến độ cho `filmShip`.
-5. **Lời đọc VI/EN** (người lồng tiếng có hợp đồng) và **duyệt nhạc** tự tổng hợp: việc của chủ dự án. Thời gian từng câu đã có trong .srt.
-6. Khi #193 merge: gộp main lần cuối và dựng lại (`render.cjs` cho từng phim).
+1. **Lời đọc VI/EN** (người lồng tiếng có hợp đồng) theo [`long-tieng.md`](long-tieng.md), và **duyệt nhạc** theo [`nghe-duyet/`](nghe-duyet/): việc của chủ dự án. Khi có file giọng, ghép vào phim (thêm một bước trộn giọng vào `render.cjs`).
+2. **Tàu lắp dần:** 9KShip chính thức chỉ có 4 nấc lắp, phim đổi nấc kèm cú nảy nhỏ. Muốn lắp mượt từng mảnh thì `filmShip` cần thêm tham số tiến độ.
 
 ## Dung lượng
 
-Tổng 16 file mp4 commit trong PR: **79,6 MB** (file lớn nhất 13,2 MB, dưới giới hạn 15 MB). Tổng **vượt 60 MB**: PM xem cách lưu khác (ví dụ đính video vào GitHub Release, giữ trong repo chỉ bản 16:9, hoặc chỉ giữ mã dựng và .srt). Mọi file dựng lại được bằng `render.cjs`. Nhánh PR có hai lượt video (bản đầu và bản tàu chính thức); nên gộp PR bằng **squash** để lịch sử `main` chỉ giữ bản cuối.
+Tổng 16 file mp4 trong repo: **81,8 MB** (file lớn nhất 13,7 MB, dưới giới hạn 15 MB). Lần quay lại màn hình thật (20/12/2026) thay 5 file của phim 90s và 60s; bản cũ vẫn nằm trong lịch sử git. Mọi file dựng lại được bằng `render.cjs`.

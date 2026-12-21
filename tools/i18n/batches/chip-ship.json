@@ -1,0 +1,80 @@
+{
+  "chipShip.label": [
+    "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
+    "Chip's 9KShip: pull back and let go to launch a star at a game tile, or use the arrow keys and Enter",
+    "Chip 的 9KShip：向后拉再松手，把星星送到一个游戏格，或使用方向键和 Enter",
+    "La 9KShip de Chip: tira hacia atrás y suelta para lanzar una estrella a un juego, o usa las flechas y Enter",
+    "Chip का 9KShip: पीछे खींचकर छोड़ें और किसी गेम टाइल तक तारा भेजें, या तीर कुंजियाँ और Enter इस्तेमाल करें",
+    "مركبة 9KShip الخاصة بـ Chip: اسحبها للخلف ثم اتركها لإطلاق نجمة نحو مربع لعبة، أو استخدم مفاتيح الأسهم وEnter",
+    "Le 9KShip de Chip : tire-le vers l’arrière puis lâche pour lancer une étoile vers un jeu, ou utilise les flèches et Entrée",
+    "A 9KShip do Chip: puxe para trás e solte para lançar uma estrela até um jogo, ou use as setas e Enter",
+    "9KShip, корабль Chip: оттяни назад и отпусти, чтобы запустить звезду к игре, или используй стрелки и Enter",
+    "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。矢印キーと Enter でも操作できます",
+    "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 화살표 키와 Enter로도 할 수 있어요",
+    "La 9KShip di Chip: tira indietro e lascia per lanciare una stella verso un gioco, oppure usa le frecce e Invio"
+  ],
+  "chipShip.fold": [
+    "Thu gọn 9KShip", "Tuck the 9KShip away", "收起 9KShip", "Recoger la 9KShip", "9KShip छिपाएँ", "إخفاء 9KShip",
+    "Ranger le 9KShip", "Recolher a 9KShip", "Убрать 9KShip", "9KShip をしまう", "9KShip 접기", "Nascondi la 9KShip"
+  ],
+  "chipShip.unfold": [
+    "Mở 9KShip của Chip", "Bring back Chip's 9KShip", "打开 Chip 的 9KShip", "Mostrar la 9KShip de Chip", "Chip का 9KShip दिखाएँ", "إظهار مركبة 9KShip الخاصة بـ Chip",
+    "Afficher le 9KShip de Chip", "Mostrar a 9KShip do Chip", "Показать корабль Chip", "Chip の 9KShip を出す", "Chip의 9KShip 펼치기", "Mostra la 9KShip di Chip"
+  ],
+  "chipShip.game.hint": [
+    "Kéo ngược phi thuyền rồi thả: ngôi sao bay theo đường chấm tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, Enter để phóng sao.",
+    "Pull the ship back and let go: the star follows the dotted line to the glowing game tile. Keyboard: arrows pick a tile, Enter launches the star.",
+    "把飞船向后拉再松手：星星会沿着虚线飞向发光的游戏格。键盘：方向键选择游戏格，Enter 送出星星。",
+    "Tira de la nave hacia atrás y suelta: la estrella sigue la línea de puntos hasta el juego que brilla. Teclado: flechas para elegir, Enter para lanzar la estrella.",
+    "यान को पीछे खींचें और छोड़ दें: तारा बिंदुओं वाली रेखा पर चमकती गेम टाइल तक जाता है। कीबोर्ड: तीर से टाइल चुनें, Enter से तारा भेजें।",
+    "اسحب المركبة للخلف ثم اتركها: تتبع النجمة الخط المنقط حتى مربع اللعبة المضيء. لوحة المفاتيح: الأسهم لاختيار مربع، وEnter لإطلاق النجمة.",
+    "Tire le vaisseau vers l’arrière puis lâche : l’étoile suit la ligne pointillée jusqu’au jeu qui brille. Clavier : flèches pour choisir, Entrée pour lancer l’étoile.",
+    "Puxe a nave para trás e solte: a estrela segue a linha pontilhada até o jogo que brilha. Teclado: setas para escolher, Enter para lançar a estrela.",
+    "Оттяни корабль назад и отпусти: звезда летит по пунктиру к светящейся игре. Клавиатура: стрелки — выбрать игру, Enter — запустить звезду.",
+    "宇宙船をうしろに引いて離してね。星が点線にそって光るゲームのマスへ飛びます。キーボード：矢印でマスを選び、Enter で星を飛ばします。",
+    "우주선을 뒤로 당겼다 놓으세요. 별이 점선을 따라 빛나는 게임 칸으로 날아가요. 키보드: 화살표로 칸을 고르고 Enter로 별을 날려요.",
+    "Tira indietro la navicella e lascia: la stella segue la linea tratteggiata fino al gioco che brilla. Tastiera: frecce per scegliere, Invio per lanciare la stella."
+  ],
+  "chipShip.game.empty": [
+    "Chưa thấy ô game nào trên màn hình. Cuộn tới các ô game rồi thử lại nhé.",
+    "No game tiles on the screen yet. Scroll to some games and try again.",
+    "屏幕上还没有游戏格。滚动到游戏处再试一次吧。",
+    "Aún no hay juegos en la pantalla. Desplázate hasta los juegos y vuelve a intentarlo.",
+    "स्क्रीन पर अभी कोई गेम टाइल नहीं है। गेम तक स्क्रॉल करके फिर कोशिश करें।",
+    "لا توجد مربعات ألعاب على الشاشة بعد. مرّر إلى الألعاب وحاول مرة أخرى.",
+    "Aucun jeu à l’écran pour l’instant. Fais défiler jusqu’aux jeux et réessaie.",
+    "Ainda não há jogos na tela. Role até os jogos e tente de novo.",
+    "На экране пока нет игр. Прокрути до игр и попробуй снова.",
+    "画面にゲームのマスがまだありません。ゲームまでスクロールしてもう一度どうぞ。",
+    "화면에 아직 게임 칸이 없어요. 게임이 있는 곳까지 스크롤한 뒤 다시 해 보세요.",
+    "Non ci sono ancora giochi sullo schermo. Scorri fino ai giochi e riprova."
+  ],
+  "chipShip.game.aim": [
+    "Đang nhắm: {title}", "Aiming at: {title}", "正在瞄准：{title}", "Apuntando a: {title}", "निशाना: {title}", "التصويب نحو: {title}",
+    "Vise : {title}", "Mirando: {title}", "Цель: {title}", "ねらい：{title}", "조준: {title}", "Mira: {title}"
+  ],
+  "chipShip.game.hit": [
+    "Ngôi sao đã tới {title}!", "The star reached {title}!", "星星到达了 {title}！", "¡La estrella llegó a {title}!", "तारा {title} तक पहुँच गया!", "وصلت النجمة إلى {title}!",
+    "L’étoile est arrivée sur {title} !", "A estrela chegou a {title}!", "Звезда долетела до {title}!", "星が {title} に届いたよ！", "별이 {title}에 도착했어요!", "La stella è arrivata su {title}!"
+  ],
+  "chipShip.game.miss": [
+    "Ngôi sao rơi nhẹ xuống. Nhắm lại nhé!", "The star drifted down. Aim again!", "星星轻轻落下了。再瞄准一次吧！", "La estrella cayó suavemente. ¡Apunta otra vez!",
+    "तारा धीरे से नीचे आ गया। फिर से निशाना लगाएँ!", "هبطت النجمة بهدوء. صوّب مرة أخرى!", "L’étoile est retombée doucement. Vise encore !", "A estrela desceu devagar. Mire de novo!",
+    "Звезда мягко опустилась. Прицелься ещё раз!", "星はふんわり落ちたよ。もう一度ねらってみよう！", "별이 살며시 내려앉았어요. 다시 조준해 보세요!", "La stella è scesa piano. Mira di nuovo!"
+  ],
+  "chipShip.game.play": [
+    "Chơi game này", "Play this game", "玩这个游戏", "Jugar a este juego", "यह गेम खेलें", "العب هذه اللعبة",
+    "Jouer à ce jeu", "Jogar este jogo", "Играть в эту игру", "このゲームで遊ぶ", "이 게임 하기", "Gioca a questo gioco"
+  ],
+  "chipShip.game.again": [
+    "Phóng lại", "Launch again", "再送一次", "Lanzar otra vez", "फिर से भेजें", "إطلاق مرة أخرى",
+    "Relancer", "Lançar de novo", "Запустить снова", "もう一度飛ばす", "다시 날리기", "Lancia di nuovo"
+  ],
+  "chipShip.game.close": [
+    "Đóng", "Close", "关闭", "Cerrar", "बंद करें", "إغلاق", "Fermer", "Fechar", "Закрыть", "閉じる", "닫기", "Chiudi"
+  ],
+  "chipShip.game.list": [
+    "Game đang thấy trên màn hình", "Games on the screen", "屏幕上的游戏", "Juegos en la pantalla", "स्क्रीन पर दिख रहे गेम", "الألعاب الظاهرة على الشاشة",
+    "Jeux à l’écran", "Jogos na tela", "Игры на экране", "画面に見えているゲーム", "화면에 보이는 게임", "Giochi sullo schermo"
+  ]
+}

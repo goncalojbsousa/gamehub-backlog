@@ -1,7 +1,7 @@
 'use client'
 
 import { playHref } from '@/src/components/play/play-extras';
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { cardImageUrl, categoryLabel } from "@/src/data/playcombo";
 import { useLanguage } from "@/src/context/languageContext";
 import { gameTitle } from '@/src/data/playcombo';

@@ -17,21 +17,21 @@ import { PLANET_THEMES, planetImage } from '../../src/lib/planet/themes';
 
 /** English words the addresses use today. Add a word here when a new route or file needs it. */
 const APPROVED = new Set(
-    `allowed coop csp about brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs card cards challenge challenges chapters check
+    `allowed coop csp dossier via about empty brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check
     choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
     love lunar me members memory messages mine name new nightly oauth openapi orbit parents pins planet planets plans
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen session settings share shelves ship sign sitemap
-    sitemaps skills sky soft sponsors stages steam story streaks studio submissions submit success support sync system
+    sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
     talk terms test time universe update user verifications visit week withdraw world xml year
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
     fire five globe goat halloween horse icon image jupiter login mars match math maze meadow mental mercury merge
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid
     rat realtime ring rooster saturn shell snake snow spring stack star stars sudoku summer sun tap tiger touch tower
     covers solar ball disc uranus url valentine venus water wide winter wood worker zodiac
-    mandarin square capturing gomoku chess ladder opponents chain fold kit
+    mandarin square capturing gomoku chess ladder opponents chain fold kit board scene
     home cheer point sleep think wave garden
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
@@ -39,7 +39,10 @@ const APPROVED = new Set(
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
     complete current role unlink
-    press screenshots desktop phone dark texts release boilerplate`.split(/\s+/).filter(Boolean),
+    press screenshots desktop phone dark texts release boilerplate
+    devlogs notify notices
+    courier display text latin vietnamese licenses fonts index
+    taxi head top`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
@@ -61,6 +64,12 @@ const EXCEPTIONS: Record<string, string> = {
     game9k: 'The brand name itself, in the press kit file names (public/press/game9k-logo-light.svg…).',
     vi: 'Language code (ISO 639-1) of a press text, public/press/texts/*-vi.txt.',
     en: 'Language code (ISO 639-1) of a press text, public/press/texts/*-en.txt.',
+    '2d': 'Two-dimensional (chess-board-2d.js, the flat chess board).',
+    // Mã ngôn ngữ ISO 639-1 (chuẩn web, như tiền tố /en, /ja của trang): bảng chữ tải riêng của game tự làm,
+    // vd. public/g/chip-courier/locales/ja.js (docs/nghiep-vu/59-chip-giao-hang.md, mục "Đa ngôn ngữ").
+    ...Object.fromEntries(
+        ['zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'].map((c) => [c, 'ISO 639-1 language code of a game text file (locales/<code>.js).']),
+    ),
 };
 
 /**
@@ -75,7 +84,7 @@ const BANNED = [/three-?body/, /\b3-?body/, /tam-?the/, /trisolar/, /casino/, /g
 const CLEAN = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** File types: the extension is not a word. */
-const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|zip)$/;
+const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|woff2|zip)$/;
 
 function words(segment: string): string[] {
     return segment.replace(EXTENSION, '').split(/[-.]/).filter((w) => w && !/^\d+$/.test(w));
@@ -170,7 +179,7 @@ test('renamed addresses: the old one is gone and redirects permanently to the ne
     ];
     for (const [from, to] of moved) assert.equal(find(from)?.destination, to, from);
     for (const r of redirects) if (r.source.startsWith('/api/') || r.source.startsWith('/events/')) assert.equal(r.permanent, true, r.source);
-    for (const gone of ['src/app/events/mua-giang-sinh', 'src/app/api/story/tet', 'src/app/api/three-body', 'src/components/three-body']) {
+    for (const gone of ['src/app/[lang]/events/mua-giang-sinh', 'src/app/api/story/tet', 'src/app/api/three-body', 'src/components/three-body']) {
         assert.equal(existsSync(gone), false, `${gone} should have moved`);
     }
     for (const [, to] of [...(MOVED as [string, string][]), ...(MOVED_TREES as [string, string][])]) {

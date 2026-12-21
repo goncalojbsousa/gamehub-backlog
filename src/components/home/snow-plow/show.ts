@@ -7,23 +7,31 @@
  * drives the snow plow down from the search bar and plows the rows one after the other like a
  * snake: along the first row, down the edge, back along the next row… The ice melts behind the
  * blade and each cleared tile says "Chơi game này nha!" for a moment. The plow starts fast and
- * slows down evenly; on the last tile the suggestion stays, Chip climbs into the 9KShip and flies.
+ * slows down evenly; on the last tile the suggestion stays, the plow stops, Chip jumps out of it,
+ * climbs into the 9KShip, and the ship tilts 45° to the left and flies off where its nose points.
  *
  * Rules kept (docs/quy-tac 01 P2, P6; skills game9k-player-delight, game9k-fast-load):
  *  - the game comes first: every layer here lets taps through (pointer-events: none), so a frozen
- *    tile is still one tap from its game; only the suggestion bubbles and "Bỏ qua" take taps;
- *  - no pressure: no countdown, no "sắp mất"; a round lasts ~15–20 seconds and repeats after a
- *    5-second rest (owner 20/12/2026, also on every reload); "Bỏ qua" or Esc ends it for the page
+ *    tile is still one tap from its game; only the suggestion bubbles take taps;
+ *  - no pressure: no countdown, no "sắp mất"; a round lasts ~28–31 seconds and repeats after a
+ *    5-second rest (owner 20/12/2026, also on every reload); Esc ends it for the page
  *    view, and a scroll, a resize or a tab switch ends the round at once, leaving nothing behind;
  *  - light: plain DOM and the Web Animations API on transform, opacity and clip-path only; the
  *    whole route is planned once, the plow is one animation, and one timer drives the snow spray
- *    and the bubbles for every tile (no timer per tile); two SVGs loaded only now; no library.
+ *    and the bubbles for every tile (no timer per tile); five small SVGs loaded only now; no library.
  */
 
 export interface SnowShowText {
     cta: string;
-    skip: string;
     label: string;
+}
+
+/** Where the 9KShip flies off at the end: tilted 45° that way, nose up, along its nose. */
+export type FlyDirection = 'left' | 'right';
+
+export interface SnowShowOptions {
+    /** Fixed for tests and screenshots; otherwise drawn 50/50 for each round. Decoration only: no reward hangs on it. */
+    direction?: FlyDirection;
 }
 
 export interface Box {
@@ -38,9 +46,12 @@ export interface Point {
     y: number;
 }
 
-/** The plow's speed, px per ms, on a 1440px-wide screen: fast at the start, slow on the last tile. */
-export const V_START = 0.9;
-export const V_END = 0.3;
+/**
+ * The plow's speed, px per ms, on a 1440px-wide screen: fast at the start, slow on the last tile.
+ * Owner 20/12/2026: half the first speed (0.9 → 0.3), on laptops and phones alike.
+ */
+export const V_START = 0.45;
+export const V_END = 0.15;
 
 /**
  * The speed falls linearly with the distance driven (s from 0 to the route's length L):
@@ -63,7 +74,10 @@ export const timeAt = (s: number, length: number, v0 = V_START, v1 = V_END): num
  */
 export const speedScale = (viewportWidth: number): number => Math.min(1, Math.max(0.35, viewportWidth / 1440));
 
-/** At most this many tiles: about 15–20 seconds in all, measured at 1440×900 and 390×844. */
+/**
+ * At most this many tiles. A round, measured (forced, real time): 1440×900, 12 tiles, 31.2 s
+ * (it was 17.5 s at the first speed); 390×844, 5 tiles, 28.1 s (was 15.9 s).
+ */
 export const maxTiles = (viewportWidth: number): number => (viewportWidth < 640 ? 8 : 12);
 
 /** Tiles whose tops are this close (px) belong to the same row. */
@@ -204,18 +218,60 @@ export function planRoute(boxes: Box[], start: Point, opts: PlanOptions): Plan {
 }
 
 const PLOW_SRC = '/brand/chip-fox/chip-snow-plow.svg';
-const SHIP_SRC = '/brand/chip-fox/chip-in-ship.svg';
+/** The end: the plow without Chip, Chip on his own, the 9KShip waiting, then with Chip inside. */
+const EMPTY_PLOW_SRC = '/brand/chip-fox/snow-plow-empty.svg';
+const CHIP_SRC = '/brand/chip-fox/chip-cheer.svg';
+const SHIP_SRC = '/brand/chip-fox/ship-9kship.svg';
+const SHIP_CHIP_SRC = '/brand/chip-fox/chip-in-ship.svg';
 /** Plow picture size by screen; its SVG is 232×166, the blade on the left. */
 const plowSize = (vw: number) => {
     const w = vw < 640 ? 60 : 76;
     return { w, h: Math.round((w * 166) / 232) };
 };
+/** Chip on his own (chip-cheer.svg, 196×206) and the 9KShip (224 wide; 224 tall waiting, 256 with its flame). */
+const endSizes = (vw: number) => {
+    const chip = vw < 640 ? 34 : 50;
+    const ship = vw < 640 ? 60 : 92;
+    return { chipW: chip, chipH: Math.round((chip * 206) / 196), shipW: ship, shipH: Math.round((ship * 256) / 224) };
+};
+
+/** −1 for left (rotate −45°, x falls), +1 for right (rotate +45°, x grows); y always falls (up). */
+export const flySign = (direction: FlyDirection): -1 | 1 => (direction === 'left' ? -1 : 1);
+
+/**
+ * How far (along each axis) the ship at `box` must fly up and to the chosen side, 45° along its
+ * nose, to be off the screen `view` (page coordinates): past the top or past that side, whichever
+ * comes first, plus a margin for the tilted picture.
+ */
+export function flyDistance(direction: FlyDirection, box: Box, view: Box): number {
+    const toSide = direction === 'left' ? box.left + box.width - view.left : view.left + view.width - box.left;
+    const toTop = box.top + box.height - view.top;
+    return Math.max(0, Math.min(toSide, toTop)) + box.height * 0.6;
+}
+
+/**
+ * A hop along a curve: keyframes for an element whose bottom centre goes from `a` to `b`, rising
+ * `lift` px above the higher end at the top of the arc (a parabola, sampled so a linear easing follows it).
+ */
+export function hop(a: Point, b: Point, lift: number, w: number, h: number, scale: [number, number] = [1, 1]): Keyframe[] {
+    const N = 8;
+    const peak = Math.min(a.y, b.y) - lift;
+    return Array.from({ length: N + 1 }, (_, k) => {
+        const u = k / N;
+        // y(u) through a (u = 0), b (u = 1) and the peak, as a quadratic.
+        const x = a.x + (b.x - a.x) * u;
+        const top = (peak - (a.y + b.y) / 2) * 4 * u * (1 - u);
+        const y = a.y + (b.y - a.y) * u + top;
+        const sc = scale[0] + (scale[1] - scale[0]) * u;
+        return { transform: `translate(${x - w / 2}px,${y - h}px) scale(${sc})`, offset: u };
+    });
+}
 /** A suggestion stays this long on a tile just cleared; the last one stays until Chip has flown. */
 const BUBBLE_MS = 1500;
 /** A tile counts when at least this share of it shows between the top bar and the screen's bottom. */
 const SHOWN = 0.6;
 
-// "Bỏ qua" sits bottom-left: bottom-right is Chip's chat button.
+// No "Bỏ qua" button (owner 20/12/2026): the bottom corners stay free for the 9KShip and Chip's chat; Esc ends the show.
 const css = `
 .g9k-snow{position:absolute;left:0;top:0;width:100%;overflow:hidden;z-index:40;pointer-events:none}
 .g9k-snow *{pointer-events:none}
@@ -231,7 +287,6 @@ box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 7px 10px rgba(255,255,25
 .g9k-snow img{position:absolute;display:block;user-select:none}
 .g9k-snow .bubble{position:absolute;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:min(78vw,260px);padding:8px 14px;border-radius:999px;background:var(--color_accent,#2563eb);color:#fff;font:600 14px/1.25 system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .g9k-snow .bubble:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.g9k-snow .skip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));pointer-events:auto;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#111827;font:600 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:41}
 @keyframes g9k-glint{to{transform:translateX(100%)}}
 @keyframes g9k-twinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 `;
@@ -299,7 +354,7 @@ interface Round {
  * One round: freeze every tile on the screen, plow them all, fly off. Null when there is nothing to
  * plow. A round only draws; the events that end it (scroll, resize, tab, Esc) are the loop's, below.
  */
-function playRound(text: SnowShowText, onSkip: () => void): Round | null {
+function playRound(text: SnowShowText, direction: FlyDirection): Round | null {
     const vw = window.innerWidth;
     const top = barBottom();
     const found: { tile: HTMLElement; box: Box }[] = [];
@@ -353,12 +408,6 @@ function playRound(text: SnowShowText, onSkip: () => void): Round | null {
         done(played);
     };
 
-    const skip = document.createElement('button');
-    skip.type = 'button';
-    skip.className = 'skip';
-    skip.textContent = text.skip;
-    skip.addEventListener('click', onSkip);
-    root.appendChild(skip);
 
     const play = (el: Element, frames: Keyframe[], options: KeyframeAnimationOptions): Animation | null => {
         if (stopped) return null;
@@ -413,6 +462,8 @@ function playRound(text: SnowShowText, onSkip: () => void): Round | null {
     // 2. The plow: one animation over the whole planned route (the slowing down is in its keyframes).
     const plow = document.createElement('img');
     plow.src = PLOW_SRC;
+    // The end scene's pictures load now, during the round, so they are ready when Chip jumps.
+    for (const src of [EMPTY_PLOW_SRC, CHIP_SRC, SHIP_SRC, SHIP_CHIP_SRC]) Object.assign(new Image(), { src });
     plow.alt = '';
     plow.width = PLOW_W;
     plow.height = PLOW_H;
@@ -443,7 +494,13 @@ function playRound(text: SnowShowText, onSkip: () => void): Round | null {
         if (title) a.setAttribute('aria-label', `${text.cta} ${title}`);
         root.appendChild(a);
         const w = a.offsetWidth;
-        const left = Math.min(Math.max(window.scrollX + 8, b.left + b.width / 2 - w / 2), window.scrollX + window.innerWidth - w - 8);
+        let x = b.left + b.width / 2 - w / 2;
+        if (last) {
+            // The last one stays through the end scene: beside the plow, not over it, so Chip's jump shows.
+            const end = plan.frames[plan.frames.length - 1];
+            x = end.face > 0 ? Math.min(x, end.x - PLOW_W / 2 - 6 - w) : Math.max(x, end.x + PLOW_W / 2 + 6);
+        }
+        const left = Math.min(Math.max(window.scrollX + 8, x), window.scrollX + window.innerWidth - w - 8);
         Object.assign(a.style, { left: `${left}px`, top: `${b.top + b.height / 2 - 22}px` });
         const pop = { opacity: 1, transform: 'translateY(0) scale(1)' };
         const anim = last
@@ -499,25 +556,103 @@ function playRound(text: SnowShowText, onSkip: () => void): Round | null {
             bubbleAt(tiles[c.tile].tile, tiles[c.tile].box, c.tile === lastTile);
         }
         window.clearInterval(loop);
-        // The end: the last suggestion stays; Chip climbs into the 9KShip and flies off.
-        await wait(700);
+        // The end (owner 20/12/2026): the last suggestion stays. The plow stops for good; the 9KShip
+        // comes down beside it; Chip jumps out of the plow along a curve, climbs up the ship and in,
+        // and the ship lifts off, tilts 45° to the left (nose up and left: rotate −45°) and flies off
+        // where its nose points. Transform and opacity only, in the show's layer that lets taps through.
+        await wait(400);
         if (stopped) return;
         const end = plan.frames[plan.frames.length - 1];
-        const x = end.x - PLOW_W / 2;
-        const y = end.y - PLOW_H / 2;
-        const ship = document.createElement('img');
-        ship.src = SHIP_SRC;
-        ship.alt = '';
-        Object.assign(ship.style, { width: '64px', height: '73px', left: '0px', top: '0px', transform: `translate(${x}px,${y - 30}px)`, opacity: '0' });
+        const face = end.face;
+        const { chipW, chipH, shipW, shipH } = endSizes(vw);
+        // Chip's seat in the plow (the SVG faces left; facing right it is mirrored).
+        const seat = { x: end.x - face * 0.103 * PLOW_W, y: end.y - PLOW_H / 2 + 0.33 * PLOW_H };
+        // The ship stands on the plow's roof line, behind it (the side the plow came from), inside the screen.
+        const side = -face;
+        const ground = end.y - PLOW_H / 2 - 2;
+        const sx = Math.min(Math.max(seat.x + side * shipW * 0.85, window.scrollX + shipW / 2 + 6), window.scrollX + vw - shipW / 2 - 6);
+        const shipX = sx - shipW / 2;
+        const shipY = ground - shipW * 0.91;
+        const ship = document.createElement('div');
+        ship.dataset.testid = 'snow-ship';
+        // Above the suggestion bubbles, like the plow from now on (both let taps through).
+        plow.style.zIndex = '1';
+        Object.assign(ship.style, { zIndex: '2', position: 'absolute', left: '0px', top: '0px', width: `${shipW}px`, height: `${shipH}px`, transformOrigin: '50% 40%', opacity: '0', transform: `translate(${shipX}px,${shipY - 60}px)` });
+        const waiting = document.createElement('img');
+        waiting.src = SHIP_SRC;
+        waiting.alt = '';
+        Object.assign(waiting.style, { width: `${shipW}px`, height: `${shipW}px`, left: '0px', top: '0px' });
+        const boarded = document.createElement('img');
+        boarded.src = SHIP_CHIP_SRC;
+        boarded.alt = '';
+        Object.assign(boarded.style, { width: `${shipW}px`, height: `${shipH}px`, left: '0px', top: '0px', opacity: '0' });
+        ship.append(waiting, boarded);
         root.appendChild(ship);
-        await after(play(plow, [{ opacity: 1, transform: at(end) }, { opacity: 0, transform: at(end) }], { duration: 300 }));
-        await after(
-            play(ship, [
-                { opacity: 0, transform: `translate(${x}px,${y - 30}px) scale(.6)` },
-                { opacity: 1, transform: `translate(${x}px,${y - 50}px) scale(1)`, offset: 0.2 },
-                { opacity: 1, transform: `translate(${window.scrollX + window.innerWidth + 40}px,${window.scrollY - 120}px) rotate(18deg) scale(.8)` },
-            ], { duration: 1800, easing: 'ease-in' }),
-        );
+        root.dataset.scene = 'ship';
+        await after(play(ship, [
+            { opacity: 0, transform: `translate(${shipX}px,${shipY - 60}px)` },
+            { opacity: 1, transform: `translate(${shipX}px,${shipY - 20}px)`, offset: 0.4 },
+            { opacity: 1, transform: `translate(${shipX}px,${shipY}px)` },
+        ], { duration: 650, easing: 'ease-out' }));
+        if (stopped) return;
+
+        // Chip jumps out: the plow is empty now, Chip springs up and lands on the ship's near fin.
+        const chip = document.createElement('img');
+        chip.src = CHIP_SRC;
+        chip.alt = '';
+        chip.dataset.testid = 'snow-chip';
+        const fin = { x: sx - side * 0.3 * shipW, y: ground - 0.06 * shipW };
+        const from = { x: seat.x, y: seat.y + chipH * 0.55 };
+        Object.assign(chip.style, { zIndex: '2', width: `${chipW}px`, height: `${chipH}px`, left: '0px', top: '0px', transformOrigin: '50% 100%', transform: hop(from, from, 0, chipW, chipH)[0].transform as string });
+        plow.src = EMPTY_PLOW_SRC;
+        root.appendChild(chip);
+        root.dataset.scene = 'jump';
+        await after(play(chip, hop(from, fin, Math.max(26, chipH * 0.9), chipW, chipH), { duration: 700, easing: 'linear' }));
+        if (stopped) return;
+        // A little squash on landing.
+        const landed = hop(fin, fin, 0, chipW, chipH)[0].transform as string;
+        await after(play(chip, [{ transform: landed }, { transform: `${landed} scale(1.12,.86)`, offset: 0.4 }, { transform: landed }], { duration: 220, easing: 'ease-out' }));
+        if (stopped) return;
+
+        // Chip climbs: two hops up the hull to the porthole, then in.
+        root.dataset.scene = 'climb';
+        const port = { x: sx, y: shipY + 0.4375 * shipW };
+        const mid = { x: sx - side * 0.2 * shipW, y: (fin.y + port.y) / 2 + chipH * 0.25 };
+        await after(play(chip, hop(fin, mid, 10, chipW, chipH), { duration: 380, easing: 'linear' }));
+        if (stopped) return;
+        const inside = { x: port.x, y: port.y + chipH * 0.35 };
+        const climb = hop(mid, inside, 8, chipW, chipH, [1, 0.45]).map((f) => ({ ...f, opacity: Math.min(1, (1 - Number(f.offset)) / 0.4) }));
+        await after(play(chip, climb, { duration: 420, easing: 'linear' }));
+        if (stopped) return;
+        chip.remove();
+        // Chip shows in the porthole; the engine lights.
+        root.dataset.scene = 'boarded';
+        play(waiting, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
+        await after(play(boarded, [{ opacity: 0 }, { opacity: 1 }], { duration: 250 }));
+        if (stopped) return;
+        await wait(350);
+        if (stopped) return;
+
+        // Lift-off, the tilt 45° to the chosen side (left: −45°, nose up and left; right: +45°, nose
+        // up and right), then off along the nose, out past the top or that side of the screen.
+        root.dataset.scene = 'fly';
+        root.dataset.direction = direction;
+        const k = flySign(direction);
+        const tilt = `rotate(${k * 45}deg)`;
+        const up = shipY - 26;
+        const d = flyDistance(direction, { left: shipX, top: up, width: shipW, height: shipH }, { left: window.scrollX, top: window.scrollY, width: vw, height: window.innerHeight });
+        const along = (f: number) => `translate(${shipX + k * f}px,${up - f}px) ${tilt}`;
+        await after(play(ship, [
+            { transform: `translate(${shipX}px,${shipY}px) rotate(0deg)` },
+            { transform: `translate(${shipX}px,${up}px) rotate(0deg)`, offset: 0.55, easing: 'ease-in-out' },
+            { transform: along(6) },
+        ], { duration: 900, easing: 'ease-out' }));
+        if (stopped) return;
+        await after(play(ship, [
+            { opacity: 1, transform: along(6) },
+            { opacity: 1, transform: along(d * 0.75), offset: 0.8 },
+            { opacity: 0, transform: along(d) },
+        ], { duration: Math.min(1700, Math.max(900, d * 1.4)), easing: 'ease-in' }));
         if (stopped) return;
         await wait(1500);
         stop(true);
@@ -538,7 +673,7 @@ export interface SnowShow {
  * "Chip ủi tuyết trên Game9K" in a loop (owner 20/12/2026): when a round has plowed every tile,
  * Chip flies off, rests REST_MS, then the tiles on the screen freeze again and a new round starts,
  * slowing down evenly like the first.
- *  - "Bỏ qua" or Esc: no more rounds for this page view (a reload starts it again);
+ *  - Esc: no more rounds for this page view (a reload starts it again);
  *  - a scroll ends the round and clears it; a new one starts once the player has stayed at the
  *    top of the page for REST_MS;
  *  - tab hidden: stop; back on the tab, REST_MS, then again;
@@ -546,7 +681,7 @@ export interface SnowShow {
  *  - less motion asked for (also if switched on meanwhile): nothing.
  * Between rounds nothing of the show is left in the page: no element, no animation, no timer but one.
  */
-export function startSnowPlow(text: SnowShowText): SnowShow {
+export function startSnowPlow(text: SnowShowText, options: SnowShowOptions = {}): SnowShow {
     const style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
@@ -568,7 +703,10 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
     const begin = () => {
         timer = 0;
         if (disposed || round || document.visibilityState !== 'visible' || calm.matches || window.scrollY > 40) return;
-        const r = playRound(text, dispose);
+        // 9KShip ở góc is busy (aiming, a star in flight, its result open): never both at once.
+        if (document.documentElement.hasAttribute('data-chip-ship')) return later(REST_MS);
+        // Left or right, 50/50 for every round (owner 20/12/2026), unless fixed (tests, shots).
+        const r = playRound(text, options.direction ?? (Math.random() < 0.5 ? 'left' : 'right'));
         if (!r) return;
         round = r;
         void r.done.then((played) => {
@@ -595,6 +733,11 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
     const onKey = (e: KeyboardEvent) => {
         if (e.key === 'Escape') dispose();
     };
+    // The player touched the 9KShip (src/components/play/chip-ship): this round ends at once.
+    const onShip = () => {
+        abort();
+        later(REST_MS);
+    };
     const onVisibility = () => {
         abort();
         if (document.visibilityState === 'visible') later(REST_MS);
@@ -609,6 +752,7 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
         window.removeEventListener('resize', onResize);
         window.removeEventListener('keydown', onKey);
         window.removeEventListener('pagehide', dispose);
+        window.removeEventListener('g9k:chip-ship', onShip);
         document.removeEventListener('visibilitychange', onVisibility);
         style.remove();
     }
@@ -616,6 +760,7 @@ export function startSnowPlow(text: SnowShowText): SnowShow {
     window.addEventListener('resize', onResize);
     window.addEventListener('keydown', onKey);
     window.addEventListener('pagehide', dispose);
+    window.addEventListener('g9k:chip-ship', onShip);
     document.addEventListener('visibilitychange', onVisibility);
     begin();
     return { dispose };

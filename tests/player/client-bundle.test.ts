@@ -24,7 +24,20 @@ function files(dir: string): string[] {
     });
 }
 
+/**
+ * The browser build swaps the server's whole-catalogue module for a stub
+ * (next.config.mjs, NormalModuleReplacementPlugin; doc 52), so follow the stub.
+ */
+const BROWSER_SWAPS: Record<string, string> = {
+    [path.join(ROOT, 'src/lib/i18n/ssr-catalogue.ts')]: path.join(ROOT, 'src/lib/i18n/ssr-catalogue-browser.ts'),
+};
+
 function resolve(from: string, spec: string): string | null {
+    const found = resolveFile(from, spec);
+    return found ? (BROWSER_SWAPS[found] ?? found) : null;
+}
+
+function resolveFile(from: string, spec: string): string | null {
     let base: string;
     if (spec.startsWith('@/')) base = path.join(ROOT, spec.slice(2));
     else if (spec.startsWith('.')) base = path.resolve(path.dirname(from), spec);
@@ -67,4 +80,35 @@ test('no client component reaches the full game catalogue or a whole string cata
         }
     }
     assert.deepEqual(problems, [], `client code imports the catalogue:\n${problems.join('\n')}`);
+});
+
+test('the browser build really swaps the server catalogue for its stub', () => {
+    const config = readFileSync(path.join(ROOT, 'next.config.mjs'), 'utf8');
+    assert.match(config, /if \(!isServer\)[\s\S]*NormalModuleReplacementPlugin\(\/\[\\\\\/\]i18n\[\\\\\/\]ssr-catalogue[\s\S]*ssr-catalogue-browser\.ts/);
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/lib/i18n/ssr-catalogue-browser.ts'), 'utf8'), /^import (?!type)/m);
+});
+
+test('the player page and the planet workshop never pull zod (about 15 kB gzip): checks stay on the server', () => {
+    // 20/12/2026: sandbox.ts took isGame9kHost from studio/fields.ts, and planet-workshop.tsx took
+    // its limits from planet/workshop.ts: each pulled all of zod into a page near its budget.
+    const starts = ['src/app/[lang]/play/[id]/play-game-frame.tsx', 'src/app/[lang]/friends/[id]/planet/planet-workshop.tsx'].map((f) => path.join(ROOT, f));
+    const seen = new Map<string, string | null>(starts.map((f) => [f, null]));
+    const queue = [...starts];
+    const problems: string[] = [];
+    while (queue.length) {
+        const file = queue.shift()!;
+        for (const spec of imports(file)) {
+            if (spec === 'zod' || spec.startsWith('zod/')) {
+                const chain: string[] = [];
+                for (let at: string | null | undefined = file; at; at = seen.get(at)) chain.unshift(path.relative(ROOT, at));
+                problems.push([...chain, spec].join(' → '));
+                continue;
+            }
+            const next = resolve(file, spec);
+            if (!next || seen.has(next) || next.endsWith('.json')) continue;
+            seen.set(next, file);
+            queue.push(next);
+        }
+    }
+    assert.deepEqual(problems, [], `a light page imports zod:\n${problems.join('\n')}`);
 });

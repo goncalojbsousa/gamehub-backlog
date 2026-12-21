@@ -14,7 +14,11 @@
  * Docs: https://developers.zalo.me/docs/social-api/tham-khao/user-access-token-v4
  */
 
-import { customFetch } from '@auth/core';
+// Take the symbol from next-auth itself: a second copy of @auth/core in
+// node_modules carries a different Symbol("custom-fetch"), and Auth.js would
+// then ignore our fetch and send Zalo a plain OAuth request (error=Configuration).
+import { createHmac } from 'node:crypto';
+import { customFetch } from 'next-auth';
 import type { OAuthConfig } from 'next-auth/providers';
 
 export const ZALO_AUTHORIZE_URL = 'https://oauth.zaloapp.com/v4/permission';
@@ -65,9 +69,14 @@ export function zaloFetch(appId: string, appSecret: string, fetchImpl: typeof fe
         if (url.startsWith('https://graph.zalo.me/')) {
             const headers = new Headers(init?.headers);
             const token = headers.get('authorization')?.replace(/^bearer\s+/i, '') ?? '';
-            const res = await fetchImpl(url, { method: 'GET', headers: { access_token: token } });
+            // appsecret_proof = HMAC-SHA256(access_token, app secret): Zalo asks for it on Graph
+            // calls when the app requires it, and ignores it otherwise.
+            const proof = createHmac('sha256', appSecret).update(token).digest('hex');
+            const res = await fetchImpl(url, { method: 'GET', headers: { access_token: token, appsecret_proof: proof } });
             const data = (await res.json().catch(() => ({}))) as ZaloProfile;
             if (!res.ok || (typeof data.error === 'number' && data.error !== 0) || !data.id) {
+                // Zalo's own code and message only (never the token), so the cause shows in the server log.
+                console.error('[auth][zalo] profile request failed', { status: res.status, error: data.error ?? null, message: data.message ?? null, hasId: Boolean(data.id) });
                 return json({ error: 'invalid_token', error_description: data.message ?? 'Zalo profile request failed' }, 401);
             }
             return json(data);
@@ -90,6 +99,9 @@ export default function Zalo(options: { clientId: string; clientSecret: string }
         userinfo: ZALO_PROFILE_URL,
         client: { token_endpoint_auth_method: 'client_secret_post' },
         profile(profile) {
+            // Without Zalo's own id, Auth.js would file the account under a random id and make a
+            // new, nameless account on every sign-in (game9k.com, 21/12/2026): refuse instead.
+            if (!profile?.id) throw new Error('Zalo profile has no id');
             return { id: profile.id, name: profile.name ?? null, email: null, image: profile.picture?.data?.url ?? null };
         },
         style: { bg: '#0068ff', text: '#fff' },

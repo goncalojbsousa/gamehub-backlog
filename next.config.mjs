@@ -133,10 +133,20 @@ const GAMES_VALUE = {
     sort: '(?<sort>[a-z]{1,12})',
     page: '(?<page>[0-9]{1,3})',
 };
+/**
+ * The 12 language codes as a path pattern (src/constants/locales.ts). Rewrites
+ * run after the middleware, which already moved a Vietnamese address to /vi/…
+ * (docs/nghiep-vu/52-duong-dan-theo-ngon-ngu.md), so every page rewrite starts with it.
+ */
+export const LANG_CODES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
+const LANG = `:lang(${LANG_CODES.join('|')})`;
+/** The 11 prefixed languages, for redirects (they run before the middleware, on the address as typed). */
+const PREFIXED_LANG = `:lang(${LANG_CODES.filter((c) => c !== 'vi').join('|')})`;
+
 export const GAMES_REWRITES = ['shelf', 'category', null].flatMap((kind) =>
     [true, false].flatMap((sort) =>
         [true, false].map((page) => ({
-            source: '/games',
+            source: `/${LANG}/games`,
             has: [
                 ...(kind ? [{ type: 'query', key: kind, value: GAMES_VALUE.list }] : []),
                 ...(sort ? [{ type: 'query', key: 'sort', value: GAMES_VALUE.sort }] : []),
@@ -144,7 +154,7 @@ export const GAMES_REWRITES = ['shelf', 'category', null].flatMap((kind) =>
             ],
             // A shelf wins over a category; no list at all opens the first category.
             missing: kind === 'shelf' ? [] : kind === 'category' ? [{ type: 'query', key: 'shelf' }] : [{ type: 'query', key: 'shelf' }, { type: 'query', key: 'category' }],
-            destination: `/games/v/${kind ? `${kind}.:list` : 'category'}/${sort ? ':sort' : 'q'}/${page ? ':page' : '1'}`,
+            destination: `/:lang/games/v/${kind ? `${kind}.:list` : 'category'}/${sort ? ':sort' : 'q'}/${page ? ':page' : '1'}`,
         })),
     ),
 );
@@ -163,7 +173,10 @@ const nextConfig = {
     // <head>: the cost is waiting for generateMetadata, which these pages need anyway.
     htmlLimitedBots: /.*/,
     // /press reads its texts from docs/press/ when the page is (re)generated: ship them with the function.
-    outputFileTracingIncludes: { '/press': ['./docs/press/*.md'] },
+    outputFileTracingIncludes: { '/[lang]/press': ['./docs/press/*.md'] },
+    // Đường dẫn theo ngôn ngữ (doc 52): the root layout is src/app/[lang]/layout.tsx,
+    // so an address that matches no page is answered by src/app/global-not-found.tsx (404).
+    experimental: { globalNotFound: true },
     // Microsoft Clarity (doc 37): always written in, as '' when unset, so the
     // build can drop the consent gate and the Clarity loader entirely.
     env: {
@@ -204,8 +217,16 @@ const nextConfig = {
     },
     // Each page carries only the Vietnamese strings its files use, not all of
     // src/constants/i18n/vi.ts (19/12/2026, docs/research/giam-nang-trang-chu.md).
-    webpack(config, { isServer }) {
+    webpack(config, { isServer, webpack }) {
         const src = path.join(here, 'src');
+        // Đường dẫn theo ngôn ngữ (doc 52): the server renders a page with its
+        // language's whole catalogue; the browser gets a stub, the strings the
+        // page used arrive in its HTML.
+        if (!isServer) {
+            config.plugins.push(
+                new webpack.NormalModuleReplacementPlugin(/[\\/]i18n[\\/]ssr-catalogue(\.ts)?$/, path.join(src, 'lib', 'i18n', 'ssr-catalogue-browser.ts')),
+            );
+        }
         config.module.rules.push(
             {
                 test: /\.(tsx?|jsx?|mjs)$/,
@@ -251,11 +272,12 @@ const nextConfig = {
             { source: '/pc', destination: '/', permanent: true },
             { source: '/pc/:list*', destination: '/', permanent: true },
             ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${id}`, destination: `/play/${slug}`, permanent: true })),
+            ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/${PREFIXED_LANG}/play/${id}`, destination: `/:lang/play/${slug}`, permanent: true })),
         ];
     },
     async rewrites() {
         return [
-            ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${slug}`, destination: `/play/${id}` })),
+            ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/${LANG}/play/${slug}`, destination: `/:lang/play/${id}` })),
             ...GAMES_REWRITES,
             ...API_RENAMES.map(([source, destination]) => ({ source, destination })),
         ];

@@ -2040,7 +2040,7 @@ const pt: Catalogue = {
     "nav.friends":
         "Amigos",
     "nav.family":
-        "Família",
+        "Família e crianças",
     "family.title":
         "Família",
     "family.subtitle":
@@ -5968,8 +5968,6 @@ const pt: Catalogue = {
         "Envio bloqueado até {time}",
     "snowShow.cta":
         "Jogue este jogo!",
-    "snowShow.skip":
-        "Pular",
     "snowShow.label":
         "Chip tira a neve no Game9K",
     "search.finderLine":
@@ -6068,6 +6066,44 @@ const pt: Catalogue = {
         "Este jogo roda no site de outra editora, com as ferramentas de rastreamento dela. Experimente um jogo da Game9K:",
     "play.kidBlocked.more":
         "Mais jogos da Game9K",
+    "seo.playGame.description":
+        "Jogue {title} de graça no Game9K: um jogo de {genre} para jogar na hora no celular e no computador, sem instalar nada.",
+    "seo.boxPuzzle.title":
+        "Desenhe uma fase de empurrar caixas",
+    "seo.boxPuzzle.description":
+        "Desenhe sua própria fase de empurrar caixas no navegador, resolva e mande o link desafiando os amigos a terminar em menos movimentos. Grátis, sem instalar nada.",
+    "seo.memoryCards.title":
+        "Minhas cartas da memória",
+    "seo.memoryCards.description":
+        "Escolha as imagens de que gosta, crie seu próprio jogo da memória e mande o link para jogar com os amigos. Grátis, sem instalar nada.",
+    "seo.orbitLab.title":
+        "Laboratório de órbitas",
+    "seo.orbitLab.description":
+        "O Sol, a Terra e a Lua onde estão de verdade hoje; Alfa Centauri, o sistema estelar mais próximo; uma órbita em forma de oito. Arraste, mude as massas e aperte executar.",
+    "seo.studioRules.title":
+        "Regras G9K para jogos de estúdios",
+    "seo.studioRules.description":
+        "As regras numeradas G9K-1 … G9K-14 que todo jogo enviado por um estúdio ao Game9K precisa cumprir, e os limites do teste suave.",
+    "seo.studioTerms.title":
+        "Termos para estúdios",
+    "seo.studioTerms.description":
+        "Termos para estúdios que enviam jogos ao Game9K: direitos, responsabilidades e como o Game9K avalia.",
+    "seo.testGame.title":
+        "Teste o jogo antes de enviar",
+    "seo.testGame.description":
+        "Cole o link de um jogo HTML5 para vê-lo numa moldura de celular e conferir antes de enviar ao Game9K.",
+    "seo.christmasSeason.title":
+        "Noite de Natal (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "Três etapas de 23 de dezembro a 10 de janeiro: jogue com amigos e família para iluminar seu planeta, demonstre carinho com atitudes e olhe para o céu de verdade. Todos são bem-vindos. Grátis: só medalhas e enfeites, e quem completa ganha.",
+    "seo.event.christmas2026.title":
+        "Temporada de Natal 2026",
+    "seo.event.christmas2026.description":
+        "14 dias, um jogo selecionado por dia, de 18 a 31 de dezembro de 2026. Jogue com os amigos e ganhe a medalha da Temporada de Natal 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "Ano Novo Lunar 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 dias de festa do Ano Novo Lunar, de 30 de janeiro a 12 de fevereiro de 2027: um jogo por dia. Jogue com os amigos e ganhe a medalha do Ano Novo Lunar 2027.",
     "studio.err.withdrawLocked":
         "Este jogo já foi retirado ou recusado, então não pode ser retirado. Recarregue a página.",
     "studio.err.claimLocked":
@@ -6098,6 +6134,200 @@ const pt: Catalogue = {
         "Kit de imprensa",
     "seo.press.description":
         "Ficha técnica, logotipo, o mascote Chip, capturas de tela, textos de apresentação e um comunicado sobre o Game9K, um portal de jogos HTML5 gratuito feito no Vietnã.",
+    "chipShip.label":
+        "A 9KShip do Chip: puxe para trás e solte para lançar uma estrela até um jogo, ou use as setas e Enter",
+    "chipShip.fold":
+        "Recolher a 9KShip",
+    "chipShip.unfold":
+        "Mostrar a 9KShip do Chip",
+    "chipShip.game.hint":
+        "Puxe a nave para trás e solte: quanto mais puxar, mais longe a estrela voa, por cima dos jogos mais perto, até o que brilha. Teclado: setas para escolher, + / − para mais longe ou mais perto, Enter para lançar a estrela.",
+    "chipShip.game.empty":
+        "Ainda não há jogos na tela. Role até os jogos e tente de novo.",
+    "chipShip.game.aim":
+        "Mirando: {title}",
+    "chipShip.game.hit":
+        "A estrela chegou a {title}!",
+    "chipShip.game.miss":
+        "A estrela desceu devagar. Mire de novo!",
+    "chipShip.game.play":
+        "Jogar este jogo",
+    "chipShip.game.again":
+        "Lançar de novo",
+    "chipShip.game.close":
+        "Fechar",
+    "chipShip.game.list":
+        "Jogos na tela",
+    "age.backToPage":
+        "Voltar à página anterior",
+    "studio.notice.title":
+        "Caixa de entrada",
+    "studio.notice.lead":
+        "Resultados da revisão, novas mensagens e mudanças de estado dos jogos do seu estúdio.",
+    "studio.notice.unread":
+        "{n} não lida(s)",
+    "studio.notice.bell":
+        "Caixa de entrada, {n} não lida(s)",
+    "studio.notice.empty":
+        "Nada ainda. Quando a equipe de revisão responder, aparece aqui.",
+    "studio.notice.markAll":
+        "Marcar tudo como lido",
+    "studio.notice.error":
+        "Não foi possível carregar a caixa de entrada.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "A revisão de {title} começou",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} precisa de ajustes",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} não foi aceito",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} foi aprovado",
+    "studio.notice.MESSAGE":
+        "Nova mensagem sobre {title} em Comentários",
+    "studio.notice.EXPERT.CHANGES":
+        "A ficha dos especialistas de {title} precisa de ajustes",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} foi confirmado pelos especialistas",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Sua nota aos jogadores de {title} está na página do jogo",
+    "studio.notice.DEVLOG.REJECTED":
+        "Sua nota aos jogadores de {title} não foi publicada",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Sua nota aos jogadores de {title} foi ocultada",
+    "studio.notice.settingsTitle":
+        "Como avisamos você",
+    "studio.notice.pushLabel":
+        "Notificações neste dispositivo",
+    "studio.notice.pushHelp":
+        "Só avisa \"há uma novidade\", nunca o conteúdo. Desative quando quiser.",
+    "studio.notice.pushDenied":
+        "O navegador bloqueia notificações. Permita-as nas configurações dele.",
+    "studio.notice.pushError":
+        "Não foi possível ativar as notificações. Tente mais tarde.",
+    "studio.notice.pushNone":
+        "Este dispositivo ou navegador não suporta notificações.",
+    "studio.notice.emailLabel":
+        "E-mail para {email}",
+    "studio.notice.emailConsent":
+        "Concordo que a Game9K envie e-mail para o endereço acima quando o estúdio tiver novidades: no máximo um por hora, só avisando, nunca com o conteúdo. Posso desativar quando quiser.",
+    "studio.notice.emailOn":
+        "Ativar e-mail",
+    "studio.notice.emailOff":
+        "Desativar e-mail",
+    "studio.notice.emailIsOn":
+        "O e-mail está ativado.",
+    "studio.notice.emailIsOff":
+        "O e-mail está desativado.",
+    "studio.notice.emailOwnerOnly":
+        "O dono do estúdio ativa ou desativa o e-mail.",
+    "studio.notice.emailNotReady":
+        "A Game9K ainda não envia e-mails. Sua escolha fica salva e vale quando o e-mail funcionar.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Seu estúdio tem uma novidade.",
+    "studio.notice.mailSubject":
+        "{studio}: novidades na Game9K",
+    "studio.notice.mailBody":
+        "O estúdio {studio} tem novidades na Game9K: um resultado de revisão, uma mensagem ou um estado de jogo.\n\nEntre para ver: {url}\n\nVocê recebe este e-mail porque o dono do estúdio ativou. Desative na Caixa de entrada em {url}.",
+    "studio.eta.date":
+        "Resultado previsto: {date}",
+    "studio.eta.note":
+        "Estimativa pela fila atual ({n} jogos à frente), pode vir antes ou depois. Prazo prometido: {deadline}.",
+    "studio.eta.late":
+        "A fila está maior que o normal, então o resultado pode sair depois do prazo.",
+    "devlog.play.title":
+        "Notícias do estúdio",
+    "devlog.edit.title":
+        "Notas para jogadores",
+    "devlog.edit.lead":
+        "Conte em poucas palavras o que há de novo: fases, correções, eventos. Texto simples, sem links nem anúncios. A Game9K lê antes de publicar, como a descrição do jogo.",
+    "devlog.edit.placeholder":
+        "Exemplo: 10 fases novas e o pulo agora funciona no celular.",
+    "devlog.edit.send":
+        "Enviar para revisão",
+    "devlog.edit.count":
+        "{n}/{max} caracteres",
+    "devlog.edit.left":
+        "Ainda dá para enviar {n} notas em 30 dias.",
+    "devlog.edit.pending":
+        "Há uma nota aguardando revisão. Envie outra depois da resposta.",
+    "devlog.edit.limit":
+        "Você já enviou {max} notas em 30 dias.",
+    "devlog.edit.offShelf":
+        "O jogo não está na vitrine, então não dá para publicar notas agora.",
+    "devlog.edit.sent":
+        "Enviada. A nota aparece na página do jogo quando a Game9K aprovar.",
+    "devlog.edit.remove":
+        "Remover",
+    "devlog.edit.removeSure":
+        "Toque de novo para remover",
+    "devlog.edit.reason":
+        "Motivo",
+    "devlog.edit.empty":
+        "Nenhuma nota ainda.",
+    "devlog.status.PENDING":
+        "Aguardando revisão",
+    "devlog.status.PUBLISHED":
+        "Publicada",
+    "devlog.status.REJECTED":
+        "Não publicada",
+    "devlog.status.HIDDEN":
+        "Ocultada",
+    "devlog.problem.length":
+        "Escreva de {min} a {max} caracteres.",
+    "devlog.problem.lines":
+        "No máximo {lines} linhas.",
+    "devlog.problem.link":
+        "Remova links e endereços de sites.",
+    "devlog.problem.contact":
+        "Remova e-mails, telefones e perfis de redes sociais.",
+    "devlog.problem.ads":
+        "Remova ofertas, descontos e \"siga a gente\".",
+    "devlog.problem.banned":
+        "Nada de apostas, jogos de azar, cripto ou NFT.",
+    "devlog.admin.title":
+        "Notas para jogadores (devlog)",
+    "devlog.admin.queue":
+        "Para revisar",
+    "devlog.admin.live":
+        "Publicadas",
+    "devlog.admin.publish":
+        "Publicar",
+    "devlog.admin.reject":
+        "Não publicar",
+    "devlog.admin.hide":
+        "Ocultar",
+    "devlog.admin.note":
+        "Motivo (o estúdio lê)",
+    "devlog.admin.empty":
+        "Nenhuma nota.",
+    "devlog.admin.flagged":
+        "A verificação automática encontrou",
+    "devlog.admin.failed":
+        "Não deu certo: talvez alguém já tenha tratado. A lista foi recarregada.",
+    "owngame.g9k-chip-courier.title":
+        "Chip Entregador",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Táxi: quebra-cabeça de carros",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Menu do Chip",
+    "nav.chip.pages":
+        "Páginas do Chip",
+    "nav.chip.phone":
+        "Telefone",
+    "nav.chip.home":
+        "Casa",
+    "nav.chip.garage":
+        "Garagem",
+    "nav.chip.family":
+        "A família Cún",
+    "nav.chip.ask":
+        "Pergunte ao Chip",
+    "nav.chip.ship":
+        "Lançar uma estrela",
 };
 
 export default pt;

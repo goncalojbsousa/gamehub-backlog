@@ -5,7 +5,7 @@
  * come from the PlayerProvider snapshot (GET /api/player/me, then every sync).
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';

@@ -2,7 +2,7 @@
 
 import { playHref } from '@/src/components/play/play-extras';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useState } from 'react';
 import { IoGameControllerOutline } from 'react-icons/io5';
 import { CiPlay1 } from 'react-icons/ci';

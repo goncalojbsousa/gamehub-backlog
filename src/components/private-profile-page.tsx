@@ -4,7 +4,7 @@ import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
 import { useLanguage } from "@/src/context/languageContext";
 import { FiLock } from 'react-icons/fi';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 
 /**
  * PrivateProfilePage component - Displays private profile message

@@ -5,7 +5,7 @@
  * with sharing, and the H3 moment. Members only; signed out → sign in, not a member → back.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';

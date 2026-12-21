@@ -8,6 +8,7 @@ import { isGame9kUrl } from './fields';
 import { SITE_URL } from '@/src/lib/site';
 import { studioExpert, type StudioExpertView } from './expert';
 import { messageCounts } from './messages';
+import { waitingEtas } from './qa-queue';
 import { canMessage, canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
@@ -110,6 +111,8 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
         : [];
     const expert = await Promise.all(rows.map(({ studio }) => studioExpert(studio.id, studio.status === 'ACTIVE', studio.games.slice(0, 50))));
     const counts = await messageCounts(rows.flatMap((r) => r.studio.submissions.map((s) => s.id)));
+    // G7: an expected result date from the real queue, instead of "waited n/5 days".
+    const etas = await waitingEtas(rows.flatMap((r) => r.studio.submissions.filter((s) => s.status === 'SUBMITTED' || s.status === 'IN_QA')), now);
     return rows.map(({ role, studio }, i) => ({
         id: studio.id,
         expert: expert[i],
@@ -117,7 +120,8 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
         contactEmail: studio.contactEmail,
         status: studio.status,
         role: role === 'OWNER' ? 'OWNER' : 'MEMBER',
-        signer: studio.declarations[0] ? signerOf(readDeclaration(studio.declarations[0].declaration)) : null,
+        // Legal name and country of the last signer: owners only (members fill in their own).
+        signer: role === 'OWNER' && studio.declarations[0] ? signerOf(readDeclaration(studio.declarations[0].declaration)) : null,
         claims: claims
             .filter((c) => studio.games.some((g) => g.slug === c.gameSlug))
             .map((c) => {
@@ -148,11 +152,12 @@ export async function studiosOf(userId: string, now: Date = new Date()): Promise
                 reviewerNote: status === 'CHANGES' || status === 'REJECTED' ? s.reviewerNote : null,
                 submittedAt: s.submittedAt.toISOString(),
                 waitingDays: waiting ? workingDaysBetween(s.submittedAt, now) : 0,
+                eta: waiting ? etas.get(s.id) ?? null : null,
                 canResubmit: studio.status === 'ACTIVE' && canResubmit(status, s.rejectedCount),
                 canWithdraw: role === 'OWNER' && studio.status === 'ACTIVE' && canWithdraw(status),
                 gameSlug: s.gameSlug,
                 // Approved but hidden (a claim, a stop decision, a team removal): no "open game" link to an empty page.
-                live: status === 'APPROVED' && studio.games.some((g) => g.slug === s.gameSlug && g.active),
+                live: status === 'APPROVED' && studio.status === 'ACTIVE' && studio.games.some((g) => g.slug === s.gameSlug && g.active),
                 failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(s.qaGates)) : [],
                 ruleCodes: status === 'CHANGES' || status === 'REJECTED' ? s.ruleCodes : [],
                 messages: counts.get(s.id) ?? 0,
@@ -183,10 +188,15 @@ export const isUuid = (v: string) => UUID_RE.test(v);
  * the host this request came to). Refused: such a frame would share our origin.
  */
 export function isOwnDomainUrl(playUrl: string, request: Request): boolean {
+    return isGame9kUrl(playUrl, ownHosts(request));
+}
+
+/** Game9K's hosts beyond the built-in list: the site's address and the host this request came to. */
+export function ownHosts(request: Request): string[] {
     const hosts = [new URL(SITE_URL).hostname];
     const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host');
     if (host) hosts.push(host.split(':')[0]);
-    return isGame9kUrl(playUrl, hosts);
+    return hosts;
 }
 
 /** The 400 of a form that failed its checks; an address on Game9K gets its own code. */

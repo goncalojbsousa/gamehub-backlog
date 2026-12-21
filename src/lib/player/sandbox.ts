@@ -22,7 +22,7 @@
  * domain with a strict CSP (docs/nghiep-vu/25-ten-mien-rieng-cho-ban-build.md),
  * so allow-same-origin stays harmless there too.
  */
-import { isGame9kHost } from '@/src/lib/studio/fields';
+import { isGame9kHost } from '@/src/lib/studio/hosts';
 
 export const BASE_SANDBOX = 'allow-scripts allow-forms allow-popups allow-pointer-lock allow-orientation-lock';
 

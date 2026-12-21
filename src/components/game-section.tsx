@@ -4,7 +4,7 @@
 // hook, so it must own the directive now that its parent (the IGDB shelves)
 // runs on the server and streams it in.
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { GameCard } from '@/src/components/game-card';
 import { GameCardSkeleton } from '@/src/components/skeleton';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';

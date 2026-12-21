@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/lib/i18n/locale-router";
 import { SignInButton } from "@/src/components/sign-in-button";
 import { ProfileIcon } from "@/src/components/svg/navigation/profile-icon";
 import { useLanguage } from "@/src/context/languageContext";

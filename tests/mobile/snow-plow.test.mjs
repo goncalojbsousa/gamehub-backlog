@@ -1,7 +1,7 @@
 // "Chip ủi tuyết trên Game9K" on the home page (forced with localStorage, as the real one waits for
 // the snowy months and runs once a day). SNOW_SHOTS=<dir> saves frames at 390×844 and 1440×900.
-// Guards: a frozen tile still opens its game on a tap; "Bỏ qua" is thumb-sized and clears
-// everything; the suggestion is a real link to that game; nothing scrolls sideways; asking for
+// Guards: a frozen tile still opens its game on a tap; Esc clears everything (no "Bỏ qua"
+// button since 20/12/2026: the bottom corners are the 9KShip's and the chat's); the suggestion is a real link to that game; nothing scrolls sideways; asking for
 // less motion means no show at all. Owner 20/12/2026: every tile on the screen, not only the
 // first row; the plow slows down evenly; it runs on phones too; FPS with the CPU 4× slower; it
 // repeats after a 5-second rest and on every reload, and nothing piles up over the rounds. Service workers are blocked: once public/sw.js claims the page,
@@ -18,9 +18,12 @@ const COVERS = readdirSync('public/g/covers').filter((f) => f.endsWith('-320.web
 let cover = 0;
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#0ea5e9"/></svg>';
 
-async function home(browser, viewport, { reducedMotion = 'no-preference', ...options } = {}) {
+async function home(browser, viewport, { reducedMotion = 'no-preference', direction = '', ...options } = {}) {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: 'vi-VN', reducedMotion, serviceWorkers: 'block', ...options });
-    await context.addInitScript(() => localStorage.setItem('game9k.snowPlow', 'force'));
+    await context.addInitScript((direction) => {
+        localStorage.setItem('game9k.snowPlow', 'force');
+        if (direction) localStorage.setItem('game9k.snowPlow.direction', direction);
+    }, direction);
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -90,9 +93,7 @@ async function check(page, viewport, shot) {
         return Boolean(hit?.closest('[data-snow-tile]'));
     });
     assert.ok(through, 'a tap on the ice reaches the game tile');
-    const skip = show.getByRole('button', { name: 'Bỏ qua' });
-    const box = await skip.boundingBox();
-    assert.ok(box.height >= 44 && box.width >= 44, '"Bỏ qua" is thumb-sized');
+    assert.equal(await show.getByRole('button').count(), 0, 'no "Bỏ qua" button');
     // Each cleared tile says "Chơi game này nha!" for a moment (several can show at once).
     const cta = page.locator('[data-testid="snow-cta"]').last();
     await cta.waitFor({ timeout: 20_000 });
@@ -114,7 +115,7 @@ async function check(page, viewport, shot) {
         await page.waitForTimeout(3200);
         await page.screenshot({ path: path.join(SHOTS, `${shot}-3-middle.png`) });
     }
-    if (await show.count()) await skip.click();
+    if (await show.count()) await page.keyboard.press('Escape');
     await show.waitFor({ state: 'detached', timeout: 5_000 });
     assert.equal(await page.locator('.g9k-snow, [data-testid="snow-cta"]').count(), 0, 'nothing left behind');
 }
@@ -129,7 +130,7 @@ for (const engine of ENGINES) {
         after(async () => browser?.close());
 
         for (const phone of PHONES.filter((p) => p.name !== 'iPhone 13')) {
-            test(`${phone.name}: frozen tiles stay tappable, the suggestion is a link, skip clears it`, { timeout: 90_000 }, async () => {
+            test(`${phone.name}: frozen tiles stay tappable, the suggestion is a link, Esc clears it`, { timeout: 90_000 }, async () => {
                 const { defaultBrowserType: _d, viewport, ...rest } = phone.device;
                 const { page, context, errors } = await home(browser, viewport, rest);
                 try {
@@ -146,6 +147,73 @@ for (const engine of ENGINES) {
                 const { page, context, errors } = await home(browser, viewport);
                 try {
                     await check(page, viewport, SHOTS ? `snow-${viewport.width}x${viewport.height}` : null);
+                    assert.deepEqual(errors, []);
+                } finally {
+                    await context.close();
+                }
+            }
+        });
+
+        // Owner 20/12/2026: the plow stops, Chip jumps out along a curve, climbs into the 9KShip, and the ship
+        // tilts 45° to the left (rotate −45°, nose up and left) and flies where its nose points.
+        // Owner 20/12/2026, later: left or right at random (50/50 per round); fixed here with the test key.
+        test('the end: Chip jumps out of the stopped plow, boards the 9KShip, which tilts ∓45° and flies off left or right', { timeout: 240_000 }, async () => {
+            for (const [viewport, direction] of [390, 1440].flatMap((w) => ['left', 'right'].map((d) => [w === 390 ? { width: 390, height: 844 } : { width: 1440, height: 900 }, d]))) {
+                const k = direction === 'left' ? -1 : 1;
+                const { page, context, errors } = await home(browser, viewport, { direction });
+                const scene = (name) => page.waitForFunction((n) => document.querySelector('.g9k-snow')?.dataset.scene === n, name, { timeout: 15_000 });
+                try {
+                    await page.locator('[data-testid="snow-show"]').waitFor({ timeout: 20_000 });
+                    // Skip to the end of the drive.
+                    await page.evaluate(() => {
+                        for (const a of document.querySelector('[data-testid="snow-plow"]').getAnimations()) a.finish();
+                    });
+                    await scene('jump');
+                    const plow = () => page.evaluate(() => { const p = document.querySelector('[data-testid="snow-plow"]'); return { src: p.getAttribute('src'), at: getComputedStyle(p).transform }; });
+                    const first = await plow();
+                    assert.match(first.src, /snow-plow-empty\.svg$/, 'Chip is out of the plow');
+                    await page.waitForTimeout(250);
+                    const chip = await page.evaluate(() => { const c = document.querySelector('[data-testid="snow-chip"]'); return { src: c.getAttribute('src'), taps: getComputedStyle(c).pointerEvents }; });
+                    assert.match(chip.src, /chip-cheer\.svg$/);
+                    assert.equal(chip.taps, 'none');
+                    assert.equal((await plow()).at, first.at, 'the plow has stopped');
+                    await scene('boarded');
+                    assert.equal(await page.locator('[data-testid="snow-chip"]').count(), 0, 'Chip is inside the ship');
+                    await scene('fly');
+                    const ship = () =>
+                        page.evaluate(() => {
+                            const s = document.querySelector('[data-testid="snow-ship"]');
+                            const m = new DOMMatrix(getComputedStyle(s).transform);
+                            return { angle: (Math.atan2(m.b, m.a) * 180) / Math.PI, x: m.e, y: m.f, taps: getComputedStyle(s).pointerEvents };
+                        });
+                    const start = await ship();
+                    assert.equal(start.taps, 'none');
+                    await page.waitForTimeout(1100);
+                    const tilted = await ship();
+                    assert.equal(await page.evaluate(() => document.querySelector('.g9k-snow').dataset.direction), direction);
+                    assert.ok(Math.abs(tilted.angle - k * 45) < 1, `${direction}: tilted ${tilted.angle}°`);
+                    await page.waitForTimeout(400);
+                    const later = await ship();
+                    assert.ok(Math.abs(later.angle - k * 45) < 1, `${direction}: still ${later.angle}° while flying`);
+                    // Along its nose: as far sideways (that way) as up.
+                    const dx = later.x - tilted.x;
+                    const dy = later.y - tilted.y;
+                    assert.ok(k * dx > 5 && dy < -5 && Math.abs(Math.abs(dx) + dy) < 1, `${direction}: flies along the nose (${dx}, ${dy})`);
+                    // At the end of the flight it is off the screen (past the top or that side).
+                    await page.waitForFunction(() => {
+                        const s = document.querySelector('[data-testid="snow-ship"]');
+                        return !s || s.getAnimations().every((a) => a.playState === 'finished');
+                    }, null, { timeout: 5_000 });
+                    const out = await page.evaluate(() => {
+                        const s = document.querySelector('[data-testid="snow-ship"]');
+                        if (!s) return true;
+                        const r = s.getBoundingClientRect();
+                        return r.bottom <= 0 || r.right <= 0 || r.left >= innerWidth;
+                    });
+                    assert.ok(out, `${direction}: the ship has left the screen`);
+                    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+                    assert.ok(width <= viewport.width, `page is ${width}px on a ${viewport.width}px screen`);
+                    await page.locator('[data-testid="snow-show"]').waitFor({ state: 'detached', timeout: 10_000 });
                     assert.deepEqual(errors, []);
                 } finally {
                     await context.close();
@@ -218,7 +286,7 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('390×844: it runs on a phone, nothing scrolls sideways, "Bỏ qua" ≥ 44px', { timeout: 90_000 }, async () => {
+        test('390×844: it runs on a phone, nothing scrolls sideways, no "Bỏ qua" button', { timeout: 90_000 }, async () => {
             const viewport = { width: 390, height: 844 };
             const { page, context, errors } = await home(browser, viewport, { isMobile: true, hasTouch: true });
             try {
@@ -232,8 +300,7 @@ for (const engine of ENGINES) {
                 assert.equal(await show.count(), 1, 'still running after the address bar moved');
                 const width = await page.evaluate(() => document.documentElement.scrollWidth);
                 assert.ok(width <= viewport.width, `page is ${width}px on a ${viewport.width}px screen`);
-                const box = await show.getByRole('button', { name: 'Bỏ qua' }).boundingBox();
-                assert.ok(box.height >= 44 && box.width >= 44);
+                assert.equal(await show.getByRole('button').count(), 0, 'no button in the bottom corner');
                 assert.deepEqual(errors, []);
             } finally {
                 await context.close();
@@ -294,7 +361,7 @@ for (const engine of ENGINES) {
             }
         });
 
-        test('"Bỏ qua" ends the loop for this page view; a scroll ends only the round', { timeout: 90_000 }, async () => {
+        test('Esc ends the loop for this page view; a scroll ends only the round', { timeout: 90_000 }, async () => {
             const { page, context } = await clockHome(browser, { width: 390, height: 844 });
             const show = page.locator('[data-testid="snow-show"]');
             try {
@@ -306,10 +373,10 @@ for (const engine of ENGINES) {
                 await page.evaluate(() => window.scrollTo(0, 0));
                 await page.clock.runFor(5500);
                 await show.waitFor({ timeout: 5_000 });
-                await show.getByRole('button', { name: 'Bỏ qua' }).click();
+                await page.keyboard.press('Escape');
                 await show.waitFor({ state: 'detached', timeout: 5_000 });
                 await page.clock.runFor(15_000);
-                assert.equal(await show.count(), 0, 'no new round after "Bỏ qua"');
+                assert.equal(await show.count(), 0, 'no new round after Esc');
             } finally {
                 await context.close();
             }

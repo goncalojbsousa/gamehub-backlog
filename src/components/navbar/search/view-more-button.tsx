@@ -1,6 +1,6 @@
 'use client';
 
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import { useLanguage } from "@/src/context/languageContext";
 
 interface ViewMoreButtonProps {

@@ -28,6 +28,13 @@ export const SEO_PAGES = {
     launchpad: { title: 'seo.launchpad.title', description: 'seo.launchpad.description' },
     support: { title: 'seo.support.title', description: 'seo.support.description' },
     press: { title: 'seo.press.title', description: 'seo.press.description' },
+    boxPuzzle: { title: 'seo.boxPuzzle.title', description: 'seo.boxPuzzle.description' },
+    memoryCards: { title: 'seo.memoryCards.title', description: 'seo.memoryCards.description' },
+    orbitLab: { title: 'seo.orbitLab.title', description: 'seo.orbitLab.description' },
+    studioRules: { title: 'seo.studioRules.title', description: 'seo.studioRules.description' },
+    studioTerms: { title: 'seo.studioTerms.title', description: 'seo.studioTerms.description' },
+    testGame: { title: 'seo.testGame.title', description: 'seo.testGame.description' },
+    christmasSeason: { title: 'seo.christmasSeason.title', description: 'seo.christmasSeason.description' },
 } as const satisfies Record<string, { title: TranslationKey; description: TranslationKey }>;
 
 export type SeoPage = keyof typeof SEO_PAGES;
@@ -55,6 +62,13 @@ export const SEO_PATHS: Record<SeoPage, string> = {
     launchpad: '/launchpad',
     support: '/support',
     press: '/press',
+    boxPuzzle: '/playground/box-puzzle',
+    memoryCards: '/playground/memory-cards',
+    orbitLab: '/journey/system/lab',
+    studioRules: '/studio/rules',
+    studioTerms: '/studio/terms',
+    testGame: '/playground/test-game',
+    christmasSeason: '/events/christmas-season',
 };
 
 export const BRAND = 'Game9K';

@@ -151,7 +151,7 @@ test('stored record is cleaned; the outbox event carries no XP and no free text'
 // ── Wording (mục 7: no guilt, no pressure, no money) ─────────────────────────────────────────
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
-import { CHIP_HOME_EN, CHIP_HOME_VI, type ChipHomeCopy } from '../../src/app/chip/home/copy';
+import { CHIP_HOME_EN, CHIP_HOME_VI, type ChipHomeCopy } from '../../src/app/[lang]/chip/home/copy';
 import { longestSentence } from '../../src/lib/story/chapters';
 
 const strings = (v: unknown): string[] =>
@@ -168,12 +168,12 @@ test('Chip never guilts, presses or sells, in Vietnamese and English', () => {
 });
 
 test('every language has the whole page and the same placeholders', async () => {
-    const dir = path.join(__dirname, '../../src/app/chip/home/copy-locales');
+    const dir = path.join(__dirname, '../../src/app/[lang]/chip/home/copy-locales');
     const langs = readdirSync(dir).map((f) => f.replace(/\.ts$/, ''));
     assert.deepEqual(langs.sort(), ['ar', 'es', 'fr', 'hi', 'it', 'ja', 'ko', 'pt', 'ru', 'zh']);
     const holes = (c: ChipHomeCopy) => strings(c).flatMap((s) => s.match(/\{\w+\}/g) ?? []).sort().join();
     for (const lang of langs) {
-        const c = ((await import(`../../src/app/chip/home/copy-locales/${lang}`)) as { default: ChipHomeCopy }).default;
+        const c = ((await import(`../../src/app/[lang]/chip/home/copy-locales/${lang}`)) as { default: ChipHomeCopy }).default;
         assert.equal(strings(c).length, strings(CHIP_HOME_EN).length, lang);
         assert.equal(holes(c), holes(CHIP_HOME_EN), lang);
         assert.equal(c.tricks.length, 9, lang);

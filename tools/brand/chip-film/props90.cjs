@@ -175,3 +175,17 @@ function capScreen(name, i, max) {
 }
 module.exports.capScreen = capScreen;
 module.exports.capCount = capCount;
+
+/**
+ * Trái Đất 3D thật (đoạn quay earth3d) cắt tròn quanh quả cầu: tâm quả cầu trong khung quay ở
+ * (195, 400), bán kính khoảng 160 px. Đặt tâm ở (cx, cy), bán kính quả cầu r. null nếu chưa quay.
+ */
+function capGlobe(name, i, cx, cy, r) {
+    const img = capScreen(name, i);
+    if (!img) return null;
+    const href = /href="([^"]+)"/.exec(img)[1];
+    const k = r / 160, R = r * 1.32;
+    const id = `glb${Math.round(cx)}`;
+    return `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(R + 10)}" fill="#93C5FD" opacity="0.35"/><defs><clipPath id="${id}"><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(R)}"/></clipPath></defs><g clip-path="url(#${id})"><rect x="${r1(cx - R)}" y="${r1(cy - R)}" width="${r1(2 * R)}" height="${r1(2 * R)}" fill="#1E1B4B"/><image href="${href}" x="${r1(cx - 195 * k)}" y="${r1(cy - 400 * k)}" width="${r1(390 * k)}" height="${r1(844 * k)}"/></g><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(R)}" fill="none" stroke="${N}" stroke-width="6"/>`;
+}
+module.exports.capGlobe = capGlobe;

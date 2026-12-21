@@ -4,8 +4,9 @@ import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING, RESUBMIT_NO_NOTE, canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
-import { invalidInput, isOwnDomainUrl, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
+import { seesPrivate } from '@/src/lib/studio/members';
 
 /** GET /api/studio/submissions/{id} — the fields of one submission, to fill the resubmit form. */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -13,8 +14,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     if (user instanceof NextResponse) return user;
     const { id } = await params;
     const row = await prisma.gameSubmission.findUnique({ where: { id }, include: { declarations: { orderBy: { createdAt: 'desc' }, take: 1 } } }).catch(() => null);
-    if (!row || !(await studioRole(user.id, row.studioId))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    const role = row ? await studioRole(user.id, row.studioId) : null;
+    if (!row || !role) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     const status = row.status as SubmissionStatus;
+    // The rights declaration (legal name, country, signer): owners, and whoever signed it.
+    const signed = row.declarations[0];
+    const mayRead = signed && (seesPrivate(role) || signed.userId === user.id);
     return NextResponse.json({
         id: row.id,
         studioId: row.studioId,
@@ -32,7 +37,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(row.qaGates)) : [],
         ruleCodes: status === 'CHANGES' || status === 'REJECTED' ? row.ruleCodes : [],
         canResubmit: canResubmit(status, row.rejectedCount),
-        declaration: row.declarations[0] ? readDeclaration(row.declarations[0].declaration) : null,
+        declaration: mayRead ? readDeclaration(signed.declaration) : null,
     });
 }
 
@@ -57,7 +62,9 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
     const { declaration, changeNote, ...game } = parsed.data;
     // P0: also the host this request came to (a custom domain the list does not know yet).
     if (isOwnDomainUrl(game.playUrl, request)) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
-    const report = await checkGame(game.playUrl, game.title);
+    const report = await checkGame(game.playUrl, game.title, ownHosts(request));
+    // N20: a page elsewhere that redirects to Game9K is refused like a Game9K address.
+    if (report.ownDomain) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
     const failed = blockers(report);
     if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
 

@@ -2042,7 +2042,7 @@ const vi = {
     "nav.friends":
         "Nhóm bạn",
     "nav.family":
-        "Nhóm gia đình",
+        "Gia đình & Kids",
     "family.title":
         "Nhóm gia đình",
     "family.subtitle":
@@ -5970,8 +5970,6 @@ const vi = {
         "Đang khoá gửi tới {time}",
     "snowShow.cta":
         "Chơi game này nha!",
-    "snowShow.skip":
-        "Bỏ qua",
     "snowShow.label":
         "Chip ủi tuyết trên Game9K",
     "search.finderLine":
@@ -6070,6 +6068,44 @@ const vi = {
         "Game này chạy trên trang của một nhà phát hành khác, có công cụ đo của họ. Thử một game của Game9K nhé:",
     "play.kidBlocked.more":
         "Xem thêm game của Game9K",
+    "seo.playGame.description":
+        "Chơi {title} miễn phí trên Game9K: game {genre} chơi ngay trên điện thoại và máy tính, không cần cài đặt.",
+    "seo.boxPuzzle.title":
+        "Vẽ màn đẩy hộp",
+    "seo.boxPuzzle.description":
+        "Tự vẽ màn đẩy hộp ngay trên trình duyệt, giải thử, rồi gửi link thách bạn bè giải trong ít bước hơn. Miễn phí, không cài đặt.",
+    "seo.memoryCards.title":
+        "Bộ lật thẻ của tôi",
+    "seo.memoryCards.description":
+        "Chọn hình bạn thích, tạo bộ lật thẻ trí nhớ của riêng mình rồi gửi link cho bạn bè cùng chơi. Miễn phí, không cài đặt.",
+    "seo.orbitLab.title":
+        "Phòng thí nghiệm quỹ đạo",
+    "seo.orbitLab.description":
+        "Mặt Trời, Trái Đất, Mặt Trăng ở vị trí thật hôm nay; hệ sao gần nhất Alpha Centauri; quỹ đạo hình số 8. Kéo, đổi khối lượng, bấm chạy.",
+    "seo.studioRules.title":
+        "Quy tắc G9K cho game của studio",
+    "seo.studioRules.description":
+        "Bộ quy tắc đánh số G9K-1 … G9K-14 mà mọi game do studio gửi lên Game9K phải đạt, và ngưỡng của thử nghiệm mềm.",
+    "seo.studioTerms.title":
+        "Điều khoản dành cho studio",
+    "seo.studioTerms.description":
+        "Điều khoản cho studio gửi game lên Game9K: quyền, trách nhiệm và cách Game9K xét duyệt.",
+    "seo.testGame.title":
+        "Thử game trước khi gửi",
+    "seo.testGame.description":
+        "Dán link game HTML5 để xem trên khung điện thoại và kiểm tra trước khi gửi lên Game9K.",
+    "seo.christmasSeason.title":
+        "Đêm Giáng Sinh (23/12 – 10/01)",
+    "seo.christmasSeason.description":
+        "Ba chặng từ 23/12 tới 10/01: cùng nhóm bạn và gia đình chơi game để thắp sáng hành tinh, thương nhau bằng việc làm, ngước nhìn bầu trời thật. Mời mọi người. Miễn phí, chỉ có huy hiệu và đồ trang trí, ai làm đủ cũng đạt.",
+    "seo.event.christmas2026.title":
+        "Mùa Giáng Sinh 2026",
+    "seo.event.christmas2026.description":
+        "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12/2026. Chơi cùng nhóm bạn, nhận huy hiệu Mùa Giáng Sinh 2026.",
+    "seo.event.lunarNewYear2027.title":
+        "Tết Đinh Mùi 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 ngày vui Tết, từ 23 tháng Chạp đến mùng 7 (30/01–12/02/2027): mỗi ngày một game. Chơi cùng nhóm bạn, nhận huy hiệu Tết 2027.",
     "studio.err.withdrawLocked":
         "Game này đã rút hoặc đã bị từ chối nên không rút được nữa. Hãy tải lại trang.",
     "studio.err.claimLocked":
@@ -6100,6 +6136,200 @@ const vi = {
         "Bộ tài liệu báo chí",
     "seo.press.description":
         "Thông tin nhanh, logo, linh vật Chip, ảnh chụp màn hình, đoạn giới thiệu sẵn và thông cáo báo chí về Game9K, cổng game HTML5 miễn phí cho người Việt.",
+    "chipShip.label":
+        "9KShip của Chip: kéo ngược rồi thả để phóng sao tới một ô game, hoặc dùng phím mũi tên và Enter",
+    "chipShip.fold":
+        "Thu gọn 9KShip",
+    "chipShip.unfold":
+        "Mở 9KShip của Chip",
+    "chipShip.game.hint":
+        "Kéo ngược phi thuyền rồi thả: kéo càng dài, sao bay càng xa, vượt qua các ô gần để tới ô game sáng viền. Bàn phím: mũi tên để chọn ô, + / − để bay xa hơn hay gần hơn, Enter để phóng sao.",
+    "chipShip.game.empty":
+        "Chưa thấy ô game nào trên màn hình. Cuộn tới các ô game rồi thử lại nhé.",
+    "chipShip.game.aim":
+        "Đang nhắm: {title}",
+    "chipShip.game.hit":
+        "Ngôi sao đã tới {title}!",
+    "chipShip.game.miss":
+        "Ngôi sao rơi nhẹ xuống. Nhắm lại nhé!",
+    "chipShip.game.play":
+        "Chơi game này",
+    "chipShip.game.again":
+        "Phóng lại",
+    "chipShip.game.close":
+        "Đóng",
+    "chipShip.game.list":
+        "Game đang thấy trên màn hình",
+    "age.backToPage":
+        "Quay lại trang trước",
+    "studio.notice.title":
+        "Hộp tin",
+    "studio.notice.lead":
+        "Kết quả kiểm tra, tin nhắn mới và thay đổi trạng thái game của studio.",
+    "studio.notice.unread":
+        "{n} chưa đọc",
+    "studio.notice.bell":
+        "Hộp tin, {n} chưa đọc",
+    "studio.notice.empty":
+        "Chưa có tin nào. Khi người kiểm tra trả lời, tin sẽ hiện ở đây.",
+    "studio.notice.markAll":
+        "Đánh dấu đã đọc hết",
+    "studio.notice.error":
+        "Chưa tải được hộp tin.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Đã bắt đầu kiểm tra {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} cần sửa",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} chưa được nhận",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} đã được duyệt",
+    "studio.notice.MESSAGE":
+        "Tin mới về {title} ở mục Phản hồi",
+    "studio.notice.EXPERT.CHANGES":
+        "Phiếu tiến sĩ của {title} cần sửa",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} đã được tiến sĩ xác nhận",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Ghi chú cho người chơi của {title} đã lên trang game",
+    "studio.notice.DEVLOG.REJECTED":
+        "Ghi chú cho người chơi của {title} chưa được đăng",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Ghi chú cho người chơi của {title} đã được ẩn",
+    "studio.notice.settingsTitle":
+        "Cách báo tin",
+    "studio.notice.pushLabel":
+        "Thông báo trên thiết bị này",
+    "studio.notice.pushHelp":
+        "Chỉ báo \"có cập nhật\", không kèm nội dung. Tắt lúc nào cũng được.",
+    "studio.notice.pushDenied":
+        "Trình duyệt đang chặn thông báo. Mở cài đặt trình duyệt để cho phép.",
+    "studio.notice.pushError":
+        "Chưa bật được thông báo. Thử lại sau.",
+    "studio.notice.pushNone":
+        "Thiết bị hoặc trình duyệt này chưa hỗ trợ thông báo.",
+    "studio.notice.emailLabel":
+        "Email tới {email}",
+    "studio.notice.emailConsent":
+        "Tôi đồng ý để Game9K gửi email tới địa chỉ trên mỗi khi studio có cập nhật: tối đa 1 email mỗi giờ, chỉ báo có cập nhật, không kèm nội dung. Tắt lúc nào cũng được.",
+    "studio.notice.emailOn":
+        "Bật email",
+    "studio.notice.emailOff":
+        "Tắt email",
+    "studio.notice.emailIsOn":
+        "Email đang bật.",
+    "studio.notice.emailIsOff":
+        "Email đang tắt.",
+    "studio.notice.emailOwnerOnly":
+        "Chủ studio bật hoặc tắt email.",
+    "studio.notice.emailNotReady":
+        "Game9K chưa bật gửi email. Lựa chọn của bạn được lưu và có hiệu lực khi email hoạt động.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "Studio của bạn có cập nhật mới.",
+    "studio.notice.mailSubject":
+        "{studio}: có cập nhật trên Game9K",
+    "studio.notice.mailBody":
+        "Studio {studio} có cập nhật mới trên Game9K: kết quả kiểm tra, tin nhắn hoặc trạng thái game.\n\nĐăng nhập để xem: {url}\n\nBạn nhận email này vì chủ studio đã bật. Tắt ở mục Hộp tin trên {url}.",
+    "studio.eta.date":
+        "Dự kiến có kết quả: {date}",
+    "studio.eta.note":
+        "Ước tính theo hàng chờ hiện tại ({n} game trước), có thể sớm hoặc muộn hơn. Hạn cam kết: {deadline}.",
+    "studio.eta.late":
+        "Hàng chờ đang dài hơn thường lệ, nên kết quả có thể muộn hơn hạn cam kết.",
+    "devlog.play.title":
+        "Tin từ studio",
+    "devlog.edit.title":
+        "Ghi chú cho người chơi",
+    "devlog.edit.lead":
+        "Viết ngắn điều mới trong game: màn mới, sửa lỗi, sự kiện. Văn bản thuần, không link, không quảng cáo. Game9K đọc trước khi đăng, như mô tả game.",
+    "devlog.edit.placeholder":
+        "Ví dụ: Thêm 10 màn mới và sửa lỗi nhảy khi chơi trên điện thoại.",
+    "devlog.edit.send":
+        "Gửi để duyệt",
+    "devlog.edit.count":
+        "{n}/{max} ký tự",
+    "devlog.edit.left":
+        "Còn gửi được {n} ghi chú trong 30 ngày.",
+    "devlog.edit.pending":
+        "Đang có một ghi chú chờ duyệt. Gửi ghi chú khác sau khi có kết quả.",
+    "devlog.edit.limit":
+        "Đã đủ {max} ghi chú trong 30 ngày.",
+    "devlog.edit.offShelf":
+        "Game đang không hiện trên kệ nên chưa đăng ghi chú được.",
+    "devlog.edit.sent":
+        "Đã gửi. Ghi chú hiện trên trang game sau khi Game9K duyệt.",
+    "devlog.edit.remove":
+        "Gỡ",
+    "devlog.edit.removeSure":
+        "Bấm lần nữa để gỡ",
+    "devlog.edit.reason":
+        "Lý do",
+    "devlog.edit.empty":
+        "Chưa có ghi chú nào.",
+    "devlog.status.PENDING":
+        "Chờ duyệt",
+    "devlog.status.PUBLISHED":
+        "Đang hiện",
+    "devlog.status.REJECTED":
+        "Chưa đăng",
+    "devlog.status.HIDDEN":
+        "Đã ẩn",
+    "devlog.problem.length":
+        "Viết từ {min} tới {max} ký tự.",
+    "devlog.problem.lines":
+        "Tối đa {lines} dòng.",
+    "devlog.problem.link":
+        "Bỏ link và tên miền.",
+    "devlog.problem.contact":
+        "Bỏ email, số điện thoại và tài khoản mạng xã hội.",
+    "devlog.problem.ads":
+        "Bỏ lời mời mua, giảm giá hay theo dõi kênh.",
+    "devlog.problem.banned":
+        "Không nhắc cờ bạc, cá cược, crypto hay NFT.",
+    "devlog.admin.title":
+        "Ghi chú cho người chơi (devlog)",
+    "devlog.admin.queue":
+        "Chờ duyệt",
+    "devlog.admin.live":
+        "Đang hiện",
+    "devlog.admin.publish":
+        "Đăng",
+    "devlog.admin.reject":
+        "Không đăng",
+    "devlog.admin.hide":
+        "Ẩn",
+    "devlog.admin.note":
+        "Lý do (studio đọc được)",
+    "devlog.admin.empty":
+        "Không có ghi chú nào.",
+    "devlog.admin.flagged":
+        "Máy kiểm tra thấy",
+    "devlog.admin.failed":
+        "Không làm được: có thể người khác đã xử lý. Danh sách đã tải lại.",
+    "owngame.g9k-chip-courier.title":
+        "Chip Giao Hàng",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Taxi Xếp Xe",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Menu của Chip",
+    "nav.chip.pages":
+        "Các trang của Chip",
+    "nav.chip.phone":
+        "Điện thoại",
+    "nav.chip.home":
+        "Nhà",
+    "nav.chip.garage":
+        "Garage",
+    "nav.chip.family":
+        "Họ nhà Cún",
+    "nav.chip.ask":
+        "Hỏi Chip",
+    "nav.chip.ship":
+        "Phóng sao",
 };
 
 export type TranslationKey = keyof typeof vi;

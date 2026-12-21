@@ -2,7 +2,7 @@
 
 Lập ngày 18/12/2026. Nhánh `claude/inspiring-clarke-b2ar3q`. Chủ dự án hỏi ngày 18/12/2026 về repo WizardChess3D ("có nhẹ để đưa vào game9K không?") rồi yêu cầu "Làm bản nhẹ".
 
-- id `g9k-co-vua-3d`, tên **Cờ vua 3D**, tệp `public/g/chess-3d.html` + `chess-core.js` (luật, máy đánh) + `chess-3d.js` (3D, giao diện), ảnh bìa `public/g/covers/chess-3d.png`.
+- id `g9k-co-vua-3d`, tên **Cờ vua 3D**, tệp `public/g/chess-3d.html` + `chess-core.js` (luật, máy đánh) + `chess-3d.js` (luật ván, giao diện, chọn bàn) + `chess-3d-scene.js` (cảnh 3D) + `chess-board-2d.js` (bàn 2D và dáng quân, dùng chung với Cờ vua Thang Đấu), ảnh bìa `public/g/covers/chess-3d.png`.
 - Migration `prisma/migrations/20270114090000_own_game_co_vua_3d/` (dòng `GameCuration`, kỹ năng LOGIC). Test: `tests/player/co-vua-3d.test.ts`, `tools/db-test/own_game_co_vua_3d.test.sql`.
 
 ## 0. Vì sao không chuyển mã WizardChess3D
@@ -69,8 +69,8 @@ Mức nào cũng luôn chọn nước chiếu hết nếu có. Kiểm bằng per
 - Tải đầu: HTML 6 KB + mã game khoảng 57 KB (nén gzip khoảng 18 KB) + three r128 dùng chung 603 KB (nén 149 KB, đã có cache nếu người chơi từng mở Gấp chuỗi hay Ủi tuyết). **Không có tệp mô hình hay ảnh nào phải tải**: quân dựng bằng `LatheGeometry`/`ExtrudeGeometry`, mặt bàn và vân đá vẽ bằng canvas lúc chạy. So với WizardChess3D (khoảng 9,6 MB), nhẹ hơn khoảng 50 lần.
 - Vẽ theo yêu cầu (chỉ vẽ lại khi có chuyển động), không dùng shadow map (bóng là đĩa mờ dưới quân), tỉ lệ điểm ảnh tối đa 1,6 trên màn cảm ứng.
 - Máy nghĩ sau một khung hình để giao diện không đứng; mức Khó giới hạn 1,4 giây.
-- Không gọi mạng, không lưu trữ, không quảng cáo; mọi tài nguyên trong `public/g/`.
-- Vua có viên đá tám mặt trên đỉnh, **không có hình chữ thập**; ký hiệu ♔ không dùng ở màn chọn mức vì phông chữ vẽ chữ thập.
+- Không gọi mạng, không quảng cáo; mọi tài nguyên trong `public/g/`. Chỉ lưu một khoá trên máy: bàn 2D hay 3D (mục 7).
+- Vua có chóp núm tiện tròn (trước 20/12/2026 là viên đá tám mặt), **không có hình chữ thập**; ký hiệu ♔ không dùng ở màn chọn mức vì phông chữ vẽ chữ thập.
 
 ## 5. Giao diện (cổng 2)
 
@@ -80,3 +80,19 @@ Mức nào cũng luôn chọn nước chiếu hết nếu có. Kiểm bằng per
 ## 6. Sau ra mắt (cổng 5)
 
 Theo dõi 7–21 ngày: tỉ lệ bấm chơi, thời gian chơi trung bình, D1/D7 so với chess-master-3d. Nếu dưới phân vị 40 sau một lần sửa thì gỡ khỏi kệ.
+
+## 7. Chế độ bàn 2D (20/12/2026)
+
+Chủ dự án yêu cầu ngày 20/12/2026: Cờ vua 3D có **chế độ bàn 2D** giống Cờ vua Thang Đấu (tài liệu 40), dùng lại bàn 2D chứ không chép hai bản.
+
+- **Tách lớp** theo mẫu Thang Đấu: `chess-3d-scene.js` xuất `window.Board3D(host, opts)` (cảnh đá dưới trời sao), `chess-board-2d.js` xuất `window.Board2D(host, opts)` và `window.PIECE_SHAPES`; `chess-3d.js` chỉ còn luật ván và giao diện. Hai bàn cùng một giao diện: `kind, canvas, set, move, marks, lift, squareAt, screenOf, setSafe, orbit, view, resetView, resize, frames, spin, dispose`. `move(m, before, done, hit)` gọi `hit` lúc quân chạm quân bị ăn để trang bắn hạt và phát tiếng đúng lúc.
+- **Dùng chung một bàn 2D**: `Board2D`, hình quân SVG nhỏ (`Board2D.svg`) và dáng quân (`PIECE_SHAPES`, kèm `PIECE_SHAPES.geometry(THREE, seg)` dựng khối 3D) chuyển từ `chess-ladder.js`/`chess-ladder-3d.js` sang `chess-board-2d.js`; cả hai game cùng nạp tệp này. Mỗi game truyền bảng màu riêng (`theme`): Thang Đấu gỗ phong và óc chó (mặc định), Cờ vua 3D đá cẩm thạch, ô gỗ nhạt và sẫm như mặt bàn 3D.
+- **Quân 3D của Cờ vua 3D nay tiện theo đúng dáng chung** (chất liệu đá cẩm thạch giữ nguyên), để quân 2D và quân 3D cùng một dáng. Đổi so với bản đầu: vua có chóp núm tròn thay viên đá tám mặt, xe 5 răng, hậu 9 hạt, mã có bờm hạt tròn.
+- **Nút "Bàn 2D" / "Bàn 3D"** ở chân trang (tiếng Việt và tiếng Anh, hai ngôn ngữ game đang hỗ trợ qua `T()`), đổi được cả giữa ván, kể cả khi quân đang chạy (bàn cũ cho chuyển động tới đích rồi mới tắt). Lựa chọn lưu ở `localStorage` khoá `g9k-co-vua-3d-ban`; trình duyệt chặn lưu trữ thì vẫn chơi, chỉ không nhớ. `?view=2d` / `?view=3d` để kiểm.
+- **Máy không có WebGL** (hoặc nạp three.js lỗi) thì vào thẳng bàn 2D và ẩn nút đổi.
+- **Bàn 2D không tải three.js**: trang không còn thẻ `<script>` hay `preload` cho `vendor/three-r128.min.js`; `chess-3d.js` chỉ thêm thẻ script khi cần bàn 3D. Tải đầu ở bàn 2D: HTML, CSS và mã game khoảng 120 KB (chưa nén), không có 603 KB của three.js.
+- **Hiệu ứng ăn quân**: bàn 3D giữ hiệu ứng vỡ đá; bàn 2D cho quân bị ăn phồng nhẹ rồi mờ đi, cùng chùm hạt `FX.burst` và tiếng "cạch" như bàn 3D. Kéo xoay chỉ có ở bàn 3D.
+- **Ánh sáng góc thấp** (lỗi đã sửa cho Thang Đấu ở PR #231): đã chụp ở góc thấp nhất (390×844 và 1440×900) trước khi sửa. Cảnh Cờ vua 3D **không có sương** và đèn chính chiếu từ phía trước bên trái, nên kéo máy quay xuống thấp bàn vẫn đủ sáng; không thêm đèn. Ảnh: `docs/nghiep-vu/anh/chess-3d-low-before.webp`, `chess-3d-low-after.webp`.
+- Nhân tiện sửa lỗi có sẵn của bàn 2D dùng chung: trên máy tính, bàn 2D của Thang Đấu bị hai cột thông tin đè lên vì `setSafe` của bản 2D không làm gì; nay bàn 2D thu lại vào phần giữa như bàn 3D.
+- Ảnh hai cỡ: `docs/nghiep-vu/anh/chess-3d-2d-phone.webp`, `chess-3d-2d-desktop.webp`, `chess-3d-3d-phone.webp`, `chess-3d-3d-desktop.webp`.
+- Kiểm tra: `tests/player/co-vua-3d.test.ts` (nút 2D, tệp dùng chung được cả hai game nạp, không còn bản sao `Board2D`, bàn 2D không nạp three-r128); chơi thử bằng Playwright ở 390×844 và 1440×900 cả hai bàn: đi quân, máy đáp, ăn quân, nhập thành, phong cấp, chiếu hết, điểm `round_end` như cũ, đổi bàn giữa ván, máy không WebGL. Chơi lại Cờ vua Thang Đấu cả hai bàn.

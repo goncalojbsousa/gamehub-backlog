@@ -12,34 +12,12 @@
  */
 
 import { z } from 'zod';
-import { TIME_MODES, TOOL_IDS, isUnlocked, type EarthProgress, type WorkshopTimeMode, type WorkshopToolId } from './unlocks';
+import { TIME_MODES, TOOL_IDS, isUnlocked, type EarthProgress } from './unlocks';
 
-export const WORLD_VERSION = 1;
-/** The group's planet: always the Earth of the terrarium (theme "earth"). */
-export const EARTH_THEME = 'earth';
-/** Tool taps kept per world; the page stops placing at this point and says so. */
-export const MAX_ACTIONS = 800;
-/** Largest JSON body the API accepts (bytes). */
-export const MAX_WORLD_BYTES = 64 * 1024;
-export const NAME_MAX = 40;
-
-export type Vec3 = [number, number, number];
-export type SavedAction = { t: WorkshopToolId; d: Vec3 } | { t: 'grow' };
-
-export interface SavedWorld {
-    v: typeof WORLD_VERSION;
-    /** "" = the Earth's own name. */
-    name: string;
-    theme: typeof EARTH_THEME;
-    time: WorkshopTimeMode;
-    actions: SavedAction[];
-    /** Highest share of stage 1 the group ever reached (0..100). Written by the server only. */
-    peak: number;
-}
-
-export function emptyWorld(): SavedWorld {
-    return { v: WORLD_VERSION, name: '', theme: EARTH_THEME, time: 'auto', actions: [], peak: 0 };
-}
+// The world's shape, limits and cleanName live in a module without zod, so the
+// workshop page and its panels stay light; the checks below stay on the server.
+import { EARTH_THEME, MAX_ACTIONS, WORLD_VERSION, cleanName, emptyWorld, MAX_WORLD_BYTES, type SavedAction, type SavedWorld, type Vec3 } from './workshop-world';
+export * from './workshop-world';
 
 const round = (n: number, digits: number) => Number(n.toFixed(digits));
 const unit = z.number().finite().min(-1.01).max(1.01);
@@ -72,16 +50,6 @@ const storedSchema = z.object({
     actions: z.array(actionSchema).max(MAX_ACTIONS).catch([]),
     peak: z.number().finite().min(0).max(100).catch(0),
 });
-
-/** One line, no control characters, at most `max` characters. */
-export function cleanName(raw: string, max = NAME_MAX): string {
-    return raw
-        // eslint-disable-next-line no-control-regex
-        .replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, max);
-}
 
 export type CheckResult = { ok: true; world: SavedWorld } | { ok: false; code: 'invalid' | 'too_large' | 'locked'; locked?: string };
 

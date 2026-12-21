@@ -4,8 +4,8 @@ Hi! I'm Chip, a little fox from Earth.
 
 2
 00:00:14,000 --> 00:00:16,900
-This is Game9K. 339 great
-games, picked from over 20,000,
+This is Game9K. Over
+1,970 hand-picked games,
 
 3
 00:00:17,000 --> 00:00:19,900
@@ -39,7 +39,8 @@ and build the 9KShip.
 
 10
 00:00:46,100 --> 00:00:49,800
-Look, the wind turns the windmill!
+Look, clouds are drifting
+over our village!
 
 11
 00:00:50,300 --> 00:00:53,000

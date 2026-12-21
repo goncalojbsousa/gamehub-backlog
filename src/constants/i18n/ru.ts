@@ -2040,7 +2040,7 @@ const ru: Catalogue = {
     "nav.friends":
         "Друзья",
     "nav.family":
-        "Семья",
+        "Семья и дети",
     "family.title":
         "Семья",
     "family.subtitle":
@@ -5968,8 +5968,6 @@ const ru: Catalogue = {
         "Отправка запрещена до {time}",
     "snowShow.cta":
         "Сыграй в эту игру!",
-    "snowShow.skip":
-        "Пропустить",
     "snowShow.label":
         "Chip чистит снег на Game9K",
     "search.finderLine":
@@ -6068,6 +6066,44 @@ const ru: Catalogue = {
         "Эта игра работает на сайте другого издателя, с его собственными средствами отслеживания. Попробуй игру Game9K:",
     "play.kidBlocked.more":
         "Ещё игры Game9K",
+    "seo.playGame.description":
+        "Играйте в {title} бесплатно на Game9K: игра в жанре «{genre}», сразу на телефоне и компьютере, без установки.",
+    "seo.boxPuzzle.title":
+        "Нарисуйте уровень с ящиками",
+    "seo.boxPuzzle.description":
+        "Нарисуйте свой уровень с ящиками прямо в браузере, решите его и отправьте ссылку друзьям: кто справится за меньшее число ходов? Бесплатно, без установки.",
+    "seo.memoryCards.title":
+        "Мои карточки на память",
+    "seo.memoryCards.description":
+        "Выберите любимые картинки, соберите свою игру «найди пару» и отправьте ссылку друзьям. Бесплатно, без установки.",
+    "seo.orbitLab.title":
+        "Орбитальная лаборатория",
+    "seo.orbitLab.description":
+        "Солнце, Земля и Луна там, где они на самом деле сегодня; Альфа Центавра — ближайшая звёздная система; орбита-восьмёрка. Перетаскивайте, меняйте массы, жмите «пуск».",
+    "seo.studioRules.title":
+        "Правила G9K для игр студий",
+    "seo.studioRules.description":
+        "Пронумерованные правила G9K-1 … G9K-14, которым должна соответствовать каждая игра студии на Game9K, и пороги мягкого запуска.",
+    "seo.studioTerms.title":
+        "Условия для студий",
+    "seo.studioTerms.description":
+        "Условия для студий, присылающих игры на Game9K: права, обязанности и порядок проверки.",
+    "seo.testGame.title":
+        "Проверьте игру перед отправкой",
+    "seo.testGame.description":
+        "Вставьте ссылку на HTML5-игру, чтобы увидеть её в рамке телефона и проверить перед отправкой на Game9K.",
+    "seo.christmasSeason.title":
+        "Рождественская ночь (23.12 – 10.01)",
+    "seo.christmasSeason.description":
+        "Три этапа с 23 декабря по 10 января: играйте с друзьями и семьёй, чтобы зажечь свою планету, проявляйте заботу делами и смотрите на настоящее небо. Приглашаются все. Бесплатно: только значки и украшения, их получает каждый, кто пройдёт до конца.",
+    "seo.event.christmas2026.title":
+        "Рождественский сезон 2026",
+    "seo.event.christmas2026.description":
+        "14 дней, каждый день одна отобранная игра, с 18 по 31 декабря 2026 года. Играйте с друзьями и получите значок «Рождественский сезон 2026».",
+    "seo.event.lunarNewYear2027.title":
+        "Лунный Новый год 2027",
+    "seo.event.lunarNewYear2027.description":
+        "14 дней праздника Лунного Нового года, с 30 января по 12 февраля 2027 года: каждый день одна игра. Играйте с друзьями и получите значок «Лунный Новый год 2027».",
     "studio.err.withdrawLocked":
         "Эта игра уже отозвана или отклонена, поэтому отозвать её нельзя. Обновите страницу.",
     "studio.err.claimLocked":
@@ -6098,6 +6134,200 @@ const ru: Catalogue = {
         "Пресс-кит",
     "seo.press.description":
         "Факты, логотип, талисман Chip, скриншоты, готовые описания и пресс-релиз о Game9K, бесплатном портале HTML5-игр из Вьетнама.",
+    "chipShip.label":
+        "9KShip, корабль Chip: оттяни назад и отпусти, чтобы запустить звезду к игре, или используй стрелки и Enter",
+    "chipShip.fold":
+        "Убрать 9KShip",
+    "chipShip.unfold":
+        "Показать корабль Chip",
+    "chipShip.game.hint":
+        "Оттяни корабль назад и отпусти: чем сильнее тянешь, тем дальше летит звезда, над ближними играми, к светящейся. Клавиатура: стрелки — выбрать игру, + / − — дальше или ближе, Enter — запустить звезду.",
+    "chipShip.game.empty":
+        "На экране пока нет игр. Прокрути до игр и попробуй снова.",
+    "chipShip.game.aim":
+        "Цель: {title}",
+    "chipShip.game.hit":
+        "Звезда долетела до {title}!",
+    "chipShip.game.miss":
+        "Звезда мягко опустилась. Прицелься ещё раз!",
+    "chipShip.game.play":
+        "Играть в эту игру",
+    "chipShip.game.again":
+        "Запустить снова",
+    "chipShip.game.close":
+        "Закрыть",
+    "chipShip.game.list":
+        "Игры на экране",
+    "age.backToPage":
+        "Вернуться на предыдущую страницу",
+    "studio.notice.title":
+        "Входящие",
+    "studio.notice.lead":
+        "Итоги проверки, новые сообщения и смена статуса игр вашей студии.",
+    "studio.notice.unread":
+        "Непрочитанных: {n}",
+    "studio.notice.bell":
+        "Входящие, непрочитанных: {n}",
+    "studio.notice.empty":
+        "Пока ничего. Когда команда проверки ответит, это появится здесь.",
+    "studio.notice.markAll":
+        "Отметить всё прочитанным",
+    "studio.notice.error":
+        "Не удалось загрузить входящие.",
+    "studio.notice.SUBMISSION.IN_QA":
+        "Началась проверка {title}",
+    "studio.notice.SUBMISSION.CHANGES":
+        "{title} нужно доработать",
+    "studio.notice.SUBMISSION.REJECTED":
+        "{title} не принят",
+    "studio.notice.SUBMISSION.APPROVED":
+        "{title} одобрен",
+    "studio.notice.MESSAGE":
+        "Новое сообщение о {title} в разделе «Отзывы»",
+    "studio.notice.EXPERT.CHANGES":
+        "Экспертную анкету {title} нужно доработать",
+    "studio.notice.EXPERT.VERIFIED":
+        "{title} подтверждён экспертами",
+    "studio.notice.DEVLOG.PUBLISHED":
+        "Заметка для игроков {title} опубликована на странице игры",
+    "studio.notice.DEVLOG.REJECTED":
+        "Заметка для игроков {title} не опубликована",
+    "studio.notice.DEVLOG.HIDDEN":
+        "Заметка для игроков {title} скрыта",
+    "studio.notice.settingsTitle":
+        "Как сообщать",
+    "studio.notice.pushLabel":
+        "Уведомления на этом устройстве",
+    "studio.notice.pushHelp":
+        "Сообщает только «есть обновление», без содержания. Можно выключить в любой момент.",
+    "studio.notice.pushDenied":
+        "Браузер блокирует уведомления. Разрешите их в настройках браузера.",
+    "studio.notice.pushError":
+        "Не удалось включить уведомления. Попробуйте позже.",
+    "studio.notice.pushNone":
+        "Это устройство или браузер не поддерживает уведомления.",
+    "studio.notice.emailLabel":
+        "Письма на {email}",
+    "studio.notice.emailConsent":
+        "Я согласен(на), чтобы Game9K писал на этот адрес, когда у студии есть обновления: не чаще одного письма в час, только уведомление, без содержания. Отключить можно в любой момент.",
+    "studio.notice.emailOn":
+        "Включить письма",
+    "studio.notice.emailOff":
+        "Выключить письма",
+    "studio.notice.emailIsOn":
+        "Письма включены.",
+    "studio.notice.emailIsOff":
+        "Письма выключены.",
+    "studio.notice.emailOwnerOnly":
+        "Письма включает и выключает владелец студии.",
+    "studio.notice.emailNotReady":
+        "Game9K пока не отправляет письма. Ваш выбор сохранён и заработает, когда письма включат.",
+    "studio.notice.pushTitle":
+        "Game9K Studio",
+    "studio.notice.pushBody":
+        "В вашей студии есть обновление.",
+    "studio.notice.mailSubject":
+        "{studio}: обновление на Game9K",
+    "studio.notice.mailBody":
+        "В студии {studio} есть обновление на Game9K: итог проверки, сообщение или статус игры.\n\nВойдите, чтобы посмотреть: {url}\n\nВы получаете это письмо, потому что владелец студии включил рассылку. Выключить можно во «Входящих» на {url}.",
+    "studio.eta.date":
+        "Ожидаемый результат: {date}",
+    "studio.eta.note":
+        "Оценка по текущей очереди (впереди {n} игр), может быть раньше или позже. Обещанный срок: {deadline}.",
+    "studio.eta.late":
+        "Очередь длиннее обычного, поэтому результат может прийти позже обещанного срока.",
+    "devlog.play.title":
+        "Новости студии",
+    "devlog.edit.title":
+        "Заметки для игроков",
+    "devlog.edit.lead":
+        "Коротко о новом в игре: уровни, исправления, события. Простой текст, без ссылок и рекламы. Game9K читает заметку перед публикацией, как описание игры.",
+    "devlog.edit.placeholder":
+        "Например: 10 новых уровней и исправлен прыжок на телефоне.",
+    "devlog.edit.send":
+        "Отправить на проверку",
+    "devlog.edit.count":
+        "{n}/{max} символов",
+    "devlog.edit.left":
+        "Ещё можно отправить заметок за 30 дней: {n}.",
+    "devlog.edit.pending":
+        "Одна заметка ждёт проверки. Отправьте следующую после ответа.",
+    "devlog.edit.limit":
+        "За 30 дней уже отправлено заметок: {max}.",
+    "devlog.edit.offShelf":
+        "Игры сейчас нет на витрине, поэтому заметки публиковать нельзя.",
+    "devlog.edit.sent":
+        "Отправлено. Заметка появится на странице игры после одобрения Game9K.",
+    "devlog.edit.remove":
+        "Убрать",
+    "devlog.edit.removeSure":
+        "Нажмите ещё раз, чтобы убрать",
+    "devlog.edit.reason":
+        "Причина",
+    "devlog.edit.empty":
+        "Заметок пока нет.",
+    "devlog.status.PENDING":
+        "На проверке",
+    "devlog.status.PUBLISHED":
+        "Опубликована",
+    "devlog.status.REJECTED":
+        "Не опубликована",
+    "devlog.status.HIDDEN":
+        "Скрыта",
+    "devlog.problem.length":
+        "Напишите от {min} до {max} символов.",
+    "devlog.problem.lines":
+        "Не больше {lines} строк.",
+    "devlog.problem.link":
+        "Уберите ссылки и адреса сайтов.",
+    "devlog.problem.contact":
+        "Уберите почту, телефоны и аккаунты соцсетей.",
+    "devlog.problem.ads":
+        "Уберите предложения, скидки и «подписывайтесь».",
+    "devlog.problem.banned":
+        "Никаких азартных игр, ставок, криптовалют и NFT.",
+    "devlog.admin.title":
+        "Заметки для игроков (devlog)",
+    "devlog.admin.queue":
+        "На проверку",
+    "devlog.admin.live":
+        "Опубликованные",
+    "devlog.admin.publish":
+        "Опубликовать",
+    "devlog.admin.reject":
+        "Не публиковать",
+    "devlog.admin.hide":
+        "Скрыть",
+    "devlog.admin.note":
+        "Причина (её увидит студия)",
+    "devlog.admin.empty":
+        "Заметок нет.",
+    "devlog.admin.flagged":
+        "Автопроверка нашла",
+    "devlog.admin.failed":
+        "Не получилось: возможно, кто-то уже обработал. Список обновлён.",
+    "owngame.g9k-chip-courier.title":
+        "Курьер Chip",
+    "owngame.g9k-chip-taxi-puzzle.title":
+        "Chip Такси: головоломка с машинами",
+    "nav.chip":
+        "Chip",
+    "nav.chip.menu":
+        "Меню Chip",
+    "nav.chip.pages":
+        "Страницы Chip",
+    "nav.chip.phone":
+        "Телефон",
+    "nav.chip.home":
+        "Дом",
+    "nav.chip.garage":
+        "Гараж",
+    "nav.chip.family":
+        "Семья Кун",
+    "nav.chip.ask":
+        "Спросить Chip",
+    "nav.chip.ship":
+        "Запустить звезду",
 };
 
 export default ru;

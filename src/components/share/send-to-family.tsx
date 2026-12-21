@@ -4,8 +4,8 @@
 
 import { useSession } from 'next-auth/react';
 import { useEffect, useState } from 'react';
-import { put, useFamilyCopy } from '@/src/app/family/copy';
-import { api } from '@/src/app/friends/friends-shared';
+import { put, useFamilyCopy } from '@/src/app/[lang]/family/copy';
+import { api } from '@/src/app/[lang]/friends/friends-shared';
 import type { FamilyInbox } from '@/src/lib/friends/family';
 import type { GiftNote } from '@/src/lib/friends/rules';
 

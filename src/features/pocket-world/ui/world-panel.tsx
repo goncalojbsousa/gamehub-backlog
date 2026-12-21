@@ -8,7 +8,7 @@
 
 import { useState } from 'react';
 import type { WorldState } from '../types/world';
-import { NAME_MAX } from '@/src/lib/planet/workshop';
+import { NAME_MAX } from '@/src/lib/planet/workshop-world';
 import type { Gate } from './gate';
 import { LockButton, LockTag } from './lock';
 import { COOP_PATH } from '@/src/lib/planet/unlocks';

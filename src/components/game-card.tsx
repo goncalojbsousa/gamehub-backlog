@@ -1,7 +1,7 @@
 'use client'
 
 // Client component: status controls, hover state and the language context.
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import Image from "next/image";
 import { RatingCircle } from "@/src/components/rating-circle";
 import { getCoverImageUrl, formatPrice } from "@/src/utils/utils";

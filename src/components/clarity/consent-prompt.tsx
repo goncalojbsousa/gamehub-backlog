@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import type { ConsentChoice } from '@/src/lib/clarity/policy';
 import { useClarityCopy } from './copy';
 
@@ -19,6 +19,7 @@ export function ConsentPrompt({ onChoose }: { onChoose: (choice: ConsentChoice) 
             role="region"
             aria-labelledby="clarity-ask-title"
             data-testid="clarity-consent"
+            data-corner-busy=""
             className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] start-3 z-40 w-[min(24rem,calc(100%-5.5rem))] rounded-2xl border border-border_detail bg-color_sec p-4 text-color_text shadow-xl phone-land:p-3"
         >
             <h2 id="clarity-ask-title" className="text-sm font-semibold">{c.askTitle}</h2>

@@ -7,8 +7,8 @@
  * or the switch in /daily and /user/settings (D4).
  */
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -78,6 +78,7 @@ export function DailyReminder() {
     return (
         <div
             role="status"
+            data-corner-busy=""
             className="fixed inset-x-0 bottom-0 z-40 border-t border-border_detail bg-color_sec/95 px-4 py-3 shadow-lg backdrop-blur sm:bottom-4 sm:left-1/2 sm:right-auto sm:w-[min(36rem,calc(100%-2rem))] sm:-translate-x-1/2 sm:rounded-xl sm:border"
         >
             <div className="flex flex-wrap items-center gap-3">

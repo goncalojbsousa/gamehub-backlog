@@ -230,7 +230,7 @@ Học từ DiceBear và Open Peeps.
 
 ### 5.2 Thẻ Hành trình (trang chủ và `/journey`)
 
-**Đã làm (lối vào):** nút "Garage" (cao 44 px) ở cuối thẻ Hành trình trang chủ, đứng cạnh link Hành trình (hai link riêng, không lồng nhau). Ở `/chip` có thêm một thẻ "Garage của Chip" dưới điện thoại của Chip. Không có mục trên menu chính (mục 7 câu 6).
+**Đã làm (lối vào):** nút "Garage" (cao 44 px) ở cuối thẻ Hành trình trang chủ, đứng cạnh link Hành trình (hai link riêng, không lồng nhau). Ở `/chip` có thêm một thẻ "Garage của Chip" dưới điện thoại của Chip. Không có mục trên menu chính (mục 7 câu 6). **Cập nhật 20/12/2026:** chủ dự án yêu cầu Chip có menu riêng; Garage là một mục con của Chip trong menu chính và một tab trên các trang `/chip/*` (`61-menu-cua-chip.md`).
 
 Việc sau, cùng bước 4 của tài liệu 41.
 - Hình tàu trên thẻ lấy bộ phận đã lắp (`fittedParts(facts)`) và sơn, nhãn đang chọn.

@@ -146,7 +146,7 @@ test('no auto-start, no countdown, no extra button beside "Chơi lại"', () => 
     assert.match(card, /result-play-again/);
     // Loaded with the card, not with the game.
     assert.match(card, /dynamic\(\(\) => import\('@\/src\/components\/play\/chip-navigator'\)/);
-    assert.doesNotMatch(readFileSync('src/app/play/[id]/play-game-frame.tsx', 'utf8'), /from '@\/src\/components\/play\/chip-navigator'/);
+    assert.doesNotMatch(readFileSync('src/app/[lang]/play/[id]/play-game-frame.tsx', 'utf8'), /from '@\/src\/components\/play\/chip-navigator'/);
 });
 
 /** Every source file a player's browser could run. */

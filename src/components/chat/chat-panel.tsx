@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { usePhoneLayout, useScrollLock, useVisibleBox, type VisibleBox } from '@/src/lib/mobile/use-visible-box';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cardImageUrl, categoryLabel, type PlayComboCategoryId } from '@/src/data/playcombo';

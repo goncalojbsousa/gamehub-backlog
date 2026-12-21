@@ -6,7 +6,7 @@
  * to a week after the end, so the finished star stays visible a little.
  */
 
-import Link from 'next/link';
+import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useToday } from '@/src/components/season/use-season';
 import { SEASON_ANNOUNCE, SEASON_END, SEASON_PATH, SEASON_DECOR, CHAPTERS, addDays, allDone, doneCount } from '@/src/lib/love-season/campaign';

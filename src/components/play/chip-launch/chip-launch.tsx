@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import Link from '@/src/components/locale-link';
+import { useRouter } from '@/src/lib/i18n/locale-router';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { CHIP_LAUNCH_KEY, PICKS_SHOWN, type LaunchPick, type LaunchPicks } from './shared';
@@ -31,7 +31,8 @@ type Picks = { key: string; games: LaunchPicks | null; failed: boolean };
 
 /**
  * `variant`:
- *  - `card` (default, /play): its own frame, two columns on a laptop, foldable;
+ *  - `card` (default): its own frame, two columns on a laptop, foldable (it was
+ *    on /play until 20/12/2026, now the 9KShip in the corner: ../chip-ship);
  *  - `inline`: inside another card (Nhà của Chip), no frame, one column, foldable;
  *  - `dialog`: inside the "Chip bay tìm Game9K" dialog (fly-dialog.tsx), one
  *    column, never folded, a close button where the fold button would be.

@@ -44,5 +44,5 @@ test('a success answer always means the Góp ý was stored', () => {
     const successes = route.match(/status: 201/g) ?? [];
     assert.equal(successes.length, 1);
     assert.ok(route.indexOf('prisma.feedback.create') < route.indexOf('status: 201'));
-    assert.ok(!readFileSync('src/app/feedback/feedback-view.tsx', 'utf8').includes('website'));
+    assert.ok(!readFileSync('src/app/[lang]/feedback/feedback-view.tsx', 'utf8').includes('website'));
 });

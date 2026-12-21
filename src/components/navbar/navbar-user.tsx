@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SignOutButton } from "@/src/components/sign-out-button";
-import Link from "next/link";
+import Link from "@/src/components/locale-link";
 import Image from "next/image";
 import { ProfileIcon } from "@/src/components/svg/navigation/profile-icon";
 import { LogoutIcon } from "@/src/components/svg/navigation/logout-icon";
