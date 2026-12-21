@@ -5,6 +5,7 @@
  * email only say "there is an update": never a QA note, a message or a status.
  * Pure and client-safe.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 
 export const NOTICE_KINDS = ['SUBMISSION', 'MESSAGE', 'EXPERT', 'DEVLOG'] as const;

@@ -1,5 +1,6 @@
 import 'server-only';
-import { z } from 'zod/v4';
+import '@/src/lib/zod-jitless';
+import { z } from 'zod';
 import { askModel } from '@/src/lib/ai/provider';
 import { MOODS, TALK_MAX_REPLY, type TalkGame } from './talk';
 import type { ModelTalk } from './talk-core';

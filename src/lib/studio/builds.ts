@@ -14,6 +14,7 @@
  * doc for why). The database enforces the same chart (migration 20270120100000).
  * Client-safe.
  */
+import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { httpsUrl, isGame9kUrl, paragraph } from './fields';
 import { MAX_RULES_PER_VERDICT, RULE_CODE_RE } from './game-rules';
