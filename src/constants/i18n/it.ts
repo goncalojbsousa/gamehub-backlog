@@ -6084,6 +6084,10 @@ const it: Catalogue = {
         "Regole G9K per i giochi degli studi",
     "seo.studioRules.description":
         "Le regole numerate G9K-1 … G9K-14 che ogni gioco inviato da uno studio a Game9K deve rispettare, e le soglie del test morbido.",
+    "seo.studioSubmit.title":
+        "Invia un gioco HTML5 a Game9K",
+    "seo.studioSubmit.description":
+        "Studi e creatori inviano giochi HTML5 a Game9K: prototipi, giochi in test, in raccolta fondi o pubblicati. Una persona controlla ogni gioco entro 5 giorni lavorativi, gratis e senza esclusiva.",
     "seo.studioTerms.title":
         "Condizioni per gli studi",
     "seo.studioTerms.description":

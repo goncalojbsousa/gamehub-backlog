@@ -24,6 +24,8 @@ const fr: StudioCopy = {
     moneyNote: 'Game9K n’affiche pas encore de publicité dans les jeux des studios et ne partage aucun revenu. Le jour où ce sera le cas, tu recevras un accord séparé et tu pourras le refuser.',
     readTerms: 'Lire les conditions studio',
     readRules: 'Lire les règles G9K',
+    // Gửi game công khai (21/12/2026).
+    planLaunchpad: 'Planifier sur Launchpad',
     rulesTitle: 'Règles G9K pour les jeux des studios',
     rulesLead: 'Chaque jeu est vérifié selon les règles numérotées ci-dessous. Quand un jeu doit être modifié ou est refusé, tu reçois toujours les numéros de règles (par exemple G9K-7) et la raison, pour savoir exactement quoi corriger.',
     rulesGate: 'Groupe',

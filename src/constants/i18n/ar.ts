@@ -6084,6 +6084,10 @@ const ar: Catalogue = {
         "قواعد G9K لألعاب الاستوديوهات",
     "seo.studioRules.description":
         "القواعد المرقّمة G9K-1 … G9K-14 التي يجب أن تستوفيها كل لعبة يرسلها استوديو إلى Game9K، وحدود الاختبار المبدئي.",
+    "seo.studioSubmit.title":
+        "أرسل لعبة HTML5 إلى Game9K",
+    "seo.studioSubmit.description":
+        "ترسل الاستوديوهات وصانعو الألعاب ألعاب HTML5 إلى Game9K: نماذج أولية أو ألعاب قيد التجربة أو تجمع تمويلًا أو منشورة. يراجع شخص حقيقي كل لعبة خلال 5 أيام عمل، مجانًا ودون حصرية.",
     "seo.studioTerms.title":
         "شروط الاستوديوهات",
     "seo.studioTerms.description":

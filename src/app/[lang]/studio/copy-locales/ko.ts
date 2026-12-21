@@ -24,6 +24,8 @@ const ko: StudioCopy = {
     moneyNote: 'Game9K는 아직 스튜디오 게임에 광고를 넣지 않고 수익도 나누지 않아요. 그렇게 될 때는 별도 계약을 드리며, 거절할 수 있어요.',
     readTerms: '스튜디오 약관 읽기',
     readRules: 'G9K 규칙 읽기',
+    // Gửi game công khai (21/12/2026).
+    planLaunchpad: 'Launchpad에서 계획하기',
     rulesTitle: '스튜디오 게임 G9K 규칙',
     rulesLead: '모든 게임은 아래 번호가 매겨진 규칙에 따라 확인해요. 수정이 필요하거나 반려될 때는 항상 규칙 번호(예: G9K-7)와 이유를 알려 드려서, 무엇을 고쳐야 할지 정확히 알 수 있어요.',
     rulesGate: '그룹',

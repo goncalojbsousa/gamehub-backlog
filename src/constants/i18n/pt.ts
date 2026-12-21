@@ -6084,6 +6084,10 @@ const pt: Catalogue = {
         "Regras G9K para jogos de estúdios",
     "seo.studioRules.description":
         "As regras numeradas G9K-1 … G9K-14 que todo jogo enviado por um estúdio ao Game9K precisa cumprir, e os limites do teste suave.",
+    "seo.studioSubmit.title":
+        "Envie um jogo HTML5 para o Game9K",
+    "seo.studioSubmit.description":
+        "Estúdios e criadores enviam jogos HTML5 para o Game9K: protótipos, jogos em teste, a angariar financiamento ou lançados. Uma pessoa analisa cada jogo em 5 dias úteis, grátis e sem exclusividade.",
     "seo.studioTerms.title":
         "Termos para estúdios",
     "seo.studioTerms.description":

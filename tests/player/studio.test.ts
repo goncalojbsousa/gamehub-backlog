@@ -43,6 +43,7 @@ const good = {
     ageRating: 'ALL',
     primarySkill: 'REFLEX',
     orientation: 'BOTH',
+    stage: 'PROTOTYPE',
     usesSdk: false,
     gates: { legal: true, safety: true, fair: true, tech: true },
     declaration,

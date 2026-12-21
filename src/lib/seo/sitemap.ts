@@ -29,6 +29,7 @@ export const SITEMAP_PAGES = [
     '/roadmap',
     '/studio',
     '/studio/rules',
+    '/studio/submit',
     '/studio/terms',
     '/launchpad',
     '/support',
@@ -46,7 +47,7 @@ export type SitemapFile = (typeof SITEMAP_FILES)[number];
  * Addresses never offered to search engines. robots.txt blocks the first
  * group; the rest carry `noindex` (a crawler must be able to read it).
  */
-export const PRIVATE_PREFIXES = ['/admin', '/api/', '/auth/', '/me/', '/user/', '/s/', '/c/', '/search', '/family', '/friends', '/universe', '/expert', '/studio/submit', '/studio/games', '/studio/launchpad', '/test-security', '/game/'];
+export const PRIVATE_PREFIXES = ['/admin', '/api/', '/auth/', '/me/', '/user/', '/s/', '/c/', '/search', '/family', '/friends', '/universe', '/expert', '/studio/games', '/studio/launchpad', '/test-security', '/game/'];
 
 export function isPrivatePath(path: string): boolean {
     // /en/admin is as private as /admin (doc 52).

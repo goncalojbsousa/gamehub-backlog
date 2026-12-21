@@ -4,6 +4,10 @@
  * E1 · `/studio/submit`: send a game for QA (`?studio=<id>`), or send one
  * again after "changes" or a rejection (`?id=<submission>`). All four
  * self-declared gates must be ticked; the Game9K team checks them in QA.
+ *
+ * Public since 21/12/2026 (after IGVN's submit page): signed out, it shows the
+ * three steps; with no `?studio=` it picks the studio (the only one, or asks);
+ * `?tab=update` lists the games to send again or to give a new build.
  */
 
 import Link from '@/src/components/locale-link';
@@ -15,15 +19,16 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { AGE_RATINGS } from '@/src/lib/admin/curation';
 import { SKILLS } from '@/src/lib/player/skillMeta';
-import { GATES, ORIENTATIONS, STUDIO_CATEGORIES, type Gate } from '@/src/lib/studio/rules';
+import { GATES, LAUNCHPAD_STAGES, ORIENTATIONS, STAGES, STUDIO_CATEGORIES, type Gate, type Stage } from '@/src/lib/studio/rules';
 import { StatusPill, StudioGate, api, card, input, primary, useStudioError } from '../studio-shared';
-import { Checklist, Hero, Icon, Note, Wrap, ui } from '@/src/components/studio-ui';
+import { Icon, Note, ui } from '@/src/components/studio-ui';
 import type { StudioView } from '@/src/lib/studio/server';
 import { isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declaration';
 import { GameScan } from '@/src/components/studio/game-scan';
 import { TESTED_KEY } from '@/src/lib/playground/inspector';
 import { RightsFields, rightsFrom, toDeclaration } from './rights-fields';
 import { useStudioCopy } from '../copy';
+import { useSubmitCopy } from './copy';
 import { isGame9kUrl } from '@/src/lib/studio/fields';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
@@ -43,10 +48,12 @@ interface Draft {
     ageRating: (typeof AGE_RATINGS)[number];
     primarySkill: (typeof SKILLS)[number] | null;
     orientation: (typeof ORIENTATIONS)[number];
+    /** Required in the form; '' until chosen (older submissions have none). */
+    stage: Stage | '';
     usesSdk: boolean;
 }
 
-const EMPTY: Draft = { title: '', playUrl: 'https://', imageUrl: 'https://', category: STUDIO_CATEGORIES[0], description: '', ageRating: 'ALL', primarySkill: null, orientation: 'BOTH', usesSdk: false };
+const EMPTY: Draft = { title: '', playUrl: 'https://', imageUrl: 'https://', category: STUDIO_CATEGORIES[0], description: '', ageRating: 'ALL', primarySkill: null, orientation: 'BOTH', stage: '', usesSdk: false };
 const NO_GATES: Record<Gate, boolean> = { legal: false, safety: false, fair: false, tech: false };
 
 export function SubmitView() {
@@ -57,6 +64,132 @@ export function SubmitView() {
     );
 }
 
+/** "New game" / "Update a game", as on IGVN's form. Links, so each tab has its own address. */
+function Tabs({ active, studioId }: { active: 'new' | 'update'; studioId: string }) {
+    const s = useSubmitCopy();
+    const tab = (on: boolean) =>
+        `inline-flex min-h-11 flex-1 items-center justify-center rounded-xl px-4 text-[15px] font-semibold sm:flex-none ${on ? 'bg-color_accent text-white dark:text-background' : 'text-color_text hover:bg-color_hover'}`;
+    return (
+        <nav aria-label={s.subTitle} className="mb-5 flex gap-1 rounded-2xl border border-border_detail bg-color_sec p-1">
+            <Link href={studioId ? `/studio/submit?studio=${studioId}` : '/studio/submit'} aria-current={active === 'new' ? 'page' : undefined} className={tab(active === 'new')}>
+                {s.tabNew}
+            </Link>
+            <Link href="/studio/submit?tab=update" aria-current={active === 'update' ? 'page' : undefined} className={tab(active === 'update')}>
+                {s.tabUpdate}
+            </Link>
+        </nav>
+    );
+}
+
+/** Signed out: the three steps, then sign in and come back here. */
+function Start({ next }: { next: string }) {
+    const { t } = useLanguage();
+    const s = useSubmitCopy();
+    return (
+        <div className={`${card} shadow-lg`}>
+            <h2 className={`${ui.h3} mb-4`}>{s.startTitle}</h2>
+            <ol className="space-y-3">
+                {s.start.map((step, i) => (
+                    <li key={step} className="flex gap-3 text-[15px] leading-relaxed text-color_text">
+                        <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-color_accent text-sm font-bold text-white dark:text-background">
+                            {i + 1}
+                        </span>
+                        <span className="pt-0.5">{step}</span>
+                    </li>
+                ))}
+            </ol>
+            <Link href={`/auth/sign-in?callbackUrl=${encodeURIComponent(next)}`} className={`${primary} mt-6 w-full sm:w-auto`}>
+                {t('nav.signIn')}
+            </Link>
+        </div>
+    );
+}
+
+/** Signed in, no `?studio=`: open a studio first, or pick one of several. */
+function PickStudio({ studios }: { studios: StudioView[] }) {
+    const s = useSubmitCopy();
+    if (studios.length === 0) {
+        return (
+            <div className={`${card} shadow-lg`}>
+                <h2 className={ui.h3}>{s.noStudioTitle}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-color_text_sec">{s.noStudio}</p>
+                <Link href="/studio" className={`${primary} mt-5 w-full sm:w-auto`}>
+                    <Icon name="plus" className="h-4 w-4" />
+                    {s.openStudio}
+                </Link>
+            </div>
+        );
+    }
+    return (
+        <div className={`${card} shadow-lg`}>
+            <h2 className={`${ui.h3} mb-4`}>{s.pickTitle}</h2>
+            <div className="grid gap-2">
+                {studios.map((s) => (
+                    <Link key={s.id} href={`/studio/submit?studio=${s.id}`} className={`${ui.secondary} w-full justify-between`}>
+                        <span className="truncate">{s.name}</span>
+                        <Icon name="next" className="h-4 w-4" />
+                    </Link>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+/** `?tab=update`: games sent back (send again), games on the shelf (new build, Launchpad), games waiting. */
+function UpdateList({ studios }: { studios: StudioView[] }) {
+    const { t } = useLanguage();
+    const c = useStudioCopy();
+    const s = useSubmitCopy();
+    const rows = studios.flatMap((s) => s.submissions.filter((g) => g.status !== 'WITHDRAWN').map((g) => ({ ...g, studio: s.name })));
+    if (rows.length === 0) {
+        return (
+            <div className={`${card} shadow-lg`}>
+                <p className="text-[15px] leading-relaxed text-color_text">{s.updNone}</p>
+                <Link href="/studio/submit" className={`${primary} mt-5 w-full sm:w-auto`}>
+                    {s.tabNew}
+                </Link>
+            </div>
+        );
+    }
+    return (
+        <div className={`${card} shadow-lg`}>
+            <p className="mb-4 text-[15px] text-color_text_sec">{s.updLead}</p>
+            <ul className="divide-y divide-border_detail">
+                {rows.map((g) => (
+                    <li key={g.id} className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0">
+                            <p className="truncate text-[17px] font-semibold text-color_text">{g.title}</p>
+                            <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-color_text_sec">
+                                <StatusPill status={g.status} />
+                                {studios.length > 1 && <span>{g.studio}</span>}
+                                {g.stage && <span>{s.stage[g.stage]}</span>}
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2 sm:flex-none">
+                            {g.canResubmit && (
+                                <Link href={`/studio/submit?id=${g.id}`} className={primary}>
+                                    {t(g.status === 'REJECTED' ? 'studio.resubmitOnce' : 'studio.resubmit')}
+                                </Link>
+                            )}
+                            {g.status === 'APPROVED' && g.gameSlug && (
+                                <Link href={`/studio/games/${g.gameSlug}/builds`} className={primary}>
+                                    {s.updBuild}
+                                </Link>
+                            )}
+                            {g.status === 'APPROVED' && g.gameSlug && g.stage && LAUNCHPAD_STAGES.includes(g.stage) && (
+                                <Link href="/studio/launchpad" className={ui.secondary}>
+                                    {c.planLaunchpad}
+                                </Link>
+                            )}
+                            {(g.status === 'SUBMITTED' || g.status === 'IN_QA') && <span className="text-[13px] text-color_text_sec">{s.updWaiting}</span>}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
 function Submit() {
     const { t } = useLanguage();
     const { status } = useSession();
@@ -64,8 +197,11 @@ function Submit() {
     const search = useSearchParams();
     const errorText = useStudioError();
     const c = useStudioCopy();
+    const s = useSubmitCopy();
     const editId = search.get('id');
+    const tab: 'new' | 'update' = editId || search.get('tab') === 'update' ? 'update' : 'new';
     const [studioId, setStudioId] = useState(search.get('studio') ?? '');
+    const [studios, setStudios] = useState<StudioView[] | null>(null);
     const [draft, setDraft] = useState<Draft>(EMPTY);
     const [rights, setRights] = useState(() => rightsFrom(null));
     const [gates, setGates] = useState(NO_GATES);
@@ -90,53 +226,76 @@ function Submit() {
         }
     }, [editId]);
 
+    // The member's studios: to pick one, to list games to update, and who signed last time.
     useEffect(() => {
         if (status !== 'authenticated') return;
-        if (!editId) {
-            if (!studioId) return setBlocked('missing');
-            // Who signed last time, so a studio does not type it for every game.
-            void api<{ studios?: StudioView[]; error?: string }>('/api/studio').then((r) => {
-                if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
-                const studio = r.data.studios?.find((s) => s.id === studioId);
-                if (r.ok && !studio) return setBlocked('missing');
-                if (studio?.signer) setRights(rightsFrom(studio.signer));
-            });
+        void api<{ studios?: StudioView[]; error?: string }>('/api/studio').then((r) => {
+            if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
+            setStudios(r.ok ? (r.data.studios ?? []) : []);
+        });
+    }, [status]);
+
+    // A new game: the only studio is picked for the member; a studio they are not in is refused.
+    useEffect(() => {
+        if (editId || tab !== 'new' || !studios) return;
+        if (!studioId) {
+            if (studios.length === 1) {
+                setStudioId(studios[0].id);
+                router.replace(`/studio/submit?studio=${studios[0].id}`);
+            }
             return;
         }
-        void api<Draft & { studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; ruleCodes?: string[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
+        const studio = studios.find((s) => s.id === studioId);
+        if (!studio) return setBlocked('missing');
+        // Who signed last time, so a studio does not type it for every game.
+        if (studio.signer) setRights(rightsFrom(studio.signer));
+    }, [editId, tab, studios, studioId, router]);
+
+    useEffect(() => {
+        if (status !== 'authenticated' || !editId) return;
+        void api<Omit<Draft, 'stage'> & { stage: Stage | null; studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; ruleCodes?: string[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
             `/api/studio/submissions/${encodeURIComponent(editId)}`,
         ).then((r) => {
             if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
             if (!r.ok) return setBlocked('missing');
             if (!r.data.canResubmit) return setBlocked('locked');
-            const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, usesSdk } = r.data;
+            const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, stage, usesSdk } = r.data;
             setStudioId(r.data.studioId);
-            setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, usesSdk });
+            setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, stage: stage ?? '', usesSdk });
             setRights(rightsFrom(r.data.declaration));
             setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote, failed: r.data.failedGates ?? [], rules: r.data.ruleCodes ?? [] });
         });
-    }, [status, editId, studioId]);
+    }, [status, editId]);
 
     if (status === 'loading') return null;
-    const next = editId ? `/studio/submit?id=${editId}` : `/studio/submit?studio=${studioId}`;
-    const header = <Hero back={{ href: '/studio', label: t('studio.title') }} title={t(editId ? 'studio.resubmitTitle' : 'studio.submitTitle')} size="md" overlap />;
-    if (status !== 'authenticated' || blocked === 'age') {
+    const next = editId ? `/studio/submit?id=${editId}` : tab === 'update' ? '/studio/submit?tab=update' : studioId ? `/studio/submit?studio=${studioId}` : '/studio/submit';
+    const tabs = <Tabs active={tab} studioId={editId ? '' : studioId} />;
+    if (status !== 'authenticated') {
         return (
             <>
-                {header}
-                <Wrap className="-mt-14 pb-16 sm:-mt-16">
-                    <StudioGate kind={blocked === 'age' ? 'age' : 'signin'} next={next} />
-                </Wrap>
+                {tabs}
+                <Start next={next} />
             </>
         );
     }
     if (blocked) {
         return (
             <>
-                {header}
-                <Wrap className="-mt-14 pb-16 sm:-mt-16">
-                    <p className={`${card} mx-auto max-w-xl text-[17px] text-color_text`}>{t(blocked === 'locked' ? 'studio.err.locked' : 'studio.err.missing')}</p>
-                </Wrap>
+                {tabs}
+                {blocked === 'age' ? (
+                    <StudioGate kind="age" next={next} />
+                ) : (
+                    <p className={`${card} text-[17px] text-color_text`}>{t(blocked === 'locked' ? 'studio.err.locked' : 'studio.err.missing')}</p>
+                )}
+            </>
+        );
+    }
+    if (!editId && (tab === 'update' || !studioId)) {
+        if (!studios) return tabs;
+        return (
+            <>
+                {tabs}
+                {tab === 'update' ? <UpdateList studios={studios} /> : <PickStudio studios={studios} />}
             </>
         );
     }
@@ -165,34 +324,22 @@ function Submit() {
     const label = ui.label;
     return (
         <>
-            {header}
-            <Wrap className="-mt-14 pb-14 sm:-mt-16 sm:pb-16">
-                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-                    <aside className="grid gap-6 lg:sticky lg:top-28 lg:order-2">
-                        {previous && (
-                            <div className={`${card} shadow-lg lg:shadow-none`}>
-                                <StatusPill status={previous.status} />
-                                {previous.note && <Note label={t('studio.note')}>{previous.note}</Note>}
-                                {previous.failed.length > 0 && (
-                                    <p className="mt-3 text-[15px] text-color_text">
-                                        <span className="font-semibold">{t('studio.failedGates')}: </span>
-                                        {previous.failed.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
-                                    </p>
-                                )}
-                                <RuleChips codes={previous.rules} label={c.rulesCited} />
-                                {previous.status === 'REJECTED' && <p className="mt-3 text-[15px] text-color_text_sec">{t('studio.lastChance')}</p>}
-                                {editId && <SubmissionThread endpoint={`/api/studio/submissions/${editId}/messages`} side="STUDIO" />}
-                            </div>
-                        )}
-                        <div className={`${card} hidden lg:block`}>
-                            <h2 className={`${ui.h3} mb-4`}>{c.needTitle}</h2>
-                            <Checklist items={c.need} />
-                            <Link href="/studio/rules" target="_blank" className={`${ui.link} mt-3`}>
-                                <Icon name="book" className="h-4 w-4" />
-                                {c.readRules}
-                            </Link>
-                        </div>
-                    </aside>
+            {tabs}
+            {previous && (
+                <div className={`${card} mb-5`}>
+                    <StatusPill status={previous.status} />
+                    {previous.note && <Note label={t('studio.note')}>{previous.note}</Note>}
+                    {previous.failed.length > 0 && (
+                        <p className="mt-3 text-[15px] text-color_text">
+                            <span className="font-semibold">{t('studio.failedGates')}: </span>
+                            {previous.failed.map((x) => t(`studio.gate.${x}` as TranslationKey)).join(', ')}
+                        </p>
+                    )}
+                    <RuleChips codes={previous.rules} label={c.rulesCited} />
+                    {previous.status === 'REJECTED' && <p className="mt-3 text-[15px] text-color_text_sec">{t('studio.lastChance')}</p>}
+                    {editId && <SubmissionThread endpoint={`/api/studio/submissions/${editId}/messages`} side="STUDIO" />}
+                </div>
+            )}
             <form onSubmit={send} className={`${card} min-w-0 space-y-5 shadow-lg`}>
                 <label className={label}>
                     {t('studio.f.title')}
@@ -231,6 +378,20 @@ function Submit() {
                     {t('studio.f.image')}
                     <input type="url" inputMode="url" className={`${input} mt-1.5`} value={draft.imageUrl} onChange={(e) => set('imageUrl', e.target.value)} pattern="https://.+" maxLength={500} required />
                     <span className="mt-1 block text-[13px] font-normal text-color_text_sec">{t('studio.f.imageHint')}</span>
+                </label>
+                <label className={label}>
+                    {s.stageLabel}
+                    <select className={`${input} mt-1.5`} value={draft.stage} onChange={(e) => set('stage', e.target.value as Draft['stage'])} required>
+                        <option value="" disabled>
+                            {s.stagePick}
+                        </option>
+                        {STAGES.map((st) => (
+                            <option key={st} value={st}>
+                                {s.stage[st]}
+                            </option>
+                        ))}
+                    </select>
+                    <span className="mt-1 block text-[13px] font-normal text-color_text_sec">{s.stageHint}</span>
                 </label>
                 <div className="grid gap-4 sm:grid-cols-2">
                     <label className={label}>
@@ -345,9 +506,7 @@ function Submit() {
                         {message}
                     </p>
                 )}
-                    </form>
-                </div>
-            </Wrap>
+            </form>
         </>
     );
 }
