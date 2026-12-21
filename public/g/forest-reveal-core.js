@@ -146,85 +146,110 @@
         return { p: p, closed: true };
     }
 
-    /** A soft closed blob: bushes, stones, clouds of foam. Same line as the animal, so the animal hides among them. */
-    function blob(r, cx, cy, rad) {
-        var p = [], n = 28, ph = r() * 6, ph2 = r() * 6;
-        for (var i = 0; i < n; i++) {
-            var t = i / n * Math.PI * 2, k = 1 + Math.sin(t * 2 + ph) * 0.18 + Math.sin(t * 3 + ph2) * 0.1;
-            p.push(cx + Math.cos(t) * rad * k, cy + Math.sin(t) * rad * k * 0.8);
+    /** A mountain ridge: peaks at a steady pace, and from each peak a short line down its shaded side. */
+    function ridge(r, base, height, step, out) {
+        var p = [], x = -6, up = true, y;
+        p.push(x, base);
+        while (x < 106) {
+            x += step * (0.8 + r() * 0.4);
+            y = up ? base - height * (0.75 + r() * 0.25) : base - height * 0.15;
+            p.push(x, y);
+            if (up) out.push({ p: [x, y, x - step * 0.25, y + height * 0.45, x - step * 0.12, base - height * 0.05], closed: false });
+            up = !up;
         }
-        return { p: p, closed: true };
+        return { p: p, closed: false };
     }
 
-    /** The pattern of a chapter, drawn with the seed, on the 100 x 125 page. */
+    /**
+     * The pattern of a chapter on the 100 x 125 page: one motif per chapter, laid out evenly on a
+     * loose grid (birch trunks and leaves; hills, grass and small flowers; calm waves and reeds;
+     * ridges and clouds; waves, bubbles and seaweed), every line the same width.
+     */
     function pattern(chapterId, seed) {
-        var r = rng(seed), L = [], i, x, y, BOT = UH + 4;
+        var r = rng(seed), L = [], i, j, x, y, BOT = UH + 4;
         function add(list) { L.push.apply(L, list); }
         function Y(v) { return v * UH / 100; } // a height given on a 100-unit page
-        function decoys(n, min, max) { for (var d = 0; d < n; d++) L.push(blob(r, 8 + r() * 84, Y(8 + r() * 84), min + r() * (max - min))); }
         if (chapterId === 'practice') {
-            L.push(wavyLine(r, Y(30), 2, 40, r(), -4, 104), wavyLine(r, Y(70), 2, 36, r(), -4, 104));
-            L.push({ p: [50, -4, 52, Y(30), 48, Y(70), 50, BOT], closed: false });
-            for (i = 0; i < 3; i++) L.push(ellipse(15 + i * 33 + r() * 6, Y(88) - r() * 6, 4, 4, 0));
+            L.push(wavyLine(r, Y(32), 2, 40, 0.1, -4, 104), wavyLine(r, Y(72), 2, 40, 0.35, -4, 104));
+            L.push({ p: [50, -4, 51, Y(32), 49, Y(72), 50, BOT], closed: false });
+            for (i = 0; i < 3; i++) L.push(ellipse(18 + i * 32, Y(90), 3, 3, 0, 18));
         } else if (chapterId === 'forest') {
-            // Birch trunks across the page, bark marks, leaves drifting over them, bushes, a ground line.
-            var trunks = 6 + Math.floor(r() * 2), gap = 100 / trunks;
+            var trunks = 7;
             for (i = 0; i < trunks; i++) {
-                x = gap * (i + 0.2 + r() * 0.6); var w = 2.4 + r() * 2.4, tilt = (r() - 0.5) * 6;
-                L.push({ p: [x - w, -4, x - w + tilt * 0.5, Y(50), x - w + tilt, BOT], closed: false });
-                L.push({ p: [x + w, -4, x + w + tilt * 0.5, Y(50), x + w + tilt, BOT], closed: false });
-                for (y = 4 + r() * 8; y < UH - 4; y += 10 + r() * 11) {
-                    var sx = x + tilt * (y / BOT), len = w * (0.5 + r() * 0.5);
-                    L.push({ p: [sx - w, y, sx - w + len, y + (r() - 0.5) * 2], closed: false });
+                x = (i + 0.5) * 100 / trunks + (r() - 0.5) * 3; var w = 2.2 + r() * 0.9, tilt = (r() - 0.5) * 3;
+                L.push({ p: [x - w, -4, x - w + tilt, BOT], closed: false }, { p: [x + w, -4, x + w + tilt, BOT], closed: false });
+                var side = r() < 0.5;
+                for (y = 6 + r() * 6; y < UH - 6; y += 12 + r() * 3) {
+                    var sx = x + tilt * (y + 4) / (BOT + 4), len = w * (0.8 + r() * 0.5);
+                    L.push(side ? { p: [sx - w, y, sx - w + len, y + 0.8], closed: false } : { p: [sx + w, y, sx + w - len, y + 0.8], closed: false });
+                    side = !side;
                 }
             }
-            for (i = 0; i < 16; i++) add(leaf(4 + r() * 92, Y(4 + r() * 82), 9 + r() * 6, 4.2 + r() * 2.2, r() * 360));
-            decoys(3, 9, 15);
-            L.push(wavyLine(r, Y(93), 1.2, 30, r(), -4, 104));
+            for (j = 0; j < 6; j++) for (i = 0; i < 4; i++) {
+                if (r() < 0.28) continue;
+                add(leaf(12.5 + i * 25 + (r() - 0.5) * 8, Y(8 + j * 15.5) + (r() - 0.5) * 6, 8.5 + r() * 1.5, 4 + r() * 0.6, (j % 2 ? 35 : -35) + (r() - 0.5) * 30));
+            }
+            L.push(wavyLine(r, Y(95), 0.8, 40, 0.2, -4, 104));
         } else if (chapterId === 'meadow') {
-            for (i = 0; i < 7; i++) L.push(wavyLine(r, Y(20 + i * 12 + r() * 4), 2.6 + r() * 2, 50 + r() * 40, r(), -4, 104));
-            for (i = 0; i < 5; i++) { x = 8 + i * 21 + r() * 6; L.push({ p: [x, -4, x + (r() - 0.5) * 10, Y(50), x + (r() - 0.5) * 14, BOT], closed: false }); }
-            for (i = 0; i < 10; i++) add(flower(8 + r() * 84, Y(10 + r() * 80), 3 + r() * 1.6, 5 + Math.floor(r() * 2), r() * 70));
-            for (i = 0; i < 12; i++) {
-                x = 2 + r() * 96; var hgt = 12 + r() * 14, lean = (r() - 0.5) * 8;
-                L.push({ p: [x - 1.2, BOT, x + lean * 0.5 - 0.6, BOT - hgt * 0.6, x + lean, BOT - hgt, x + lean * 0.5 + 0.8, BOT - hgt * 0.6, x + 1.2, BOT], closed: false });
+            // Five hills, each with a fringe of short grass blades at a steady pace.
+            for (var k = 0; k < 5; k++) {
+                var hy = Y(26 + k * 15), ph0 = k * 0.27;
+                L.push(wavyLine(r, hy, 2.4, 80, ph0, -4, 104));
+                for (x = 3 + (k % 2) * 4 + r() * 2; x < 98; x += 8 + r() * 2) {
+                    var gy = hy + Math.sin((x / 80 + ph0) * Math.PI * 2) * 2.4 + Math.sin((x / 216 + ph0 * 1.7) * Math.PI * 2) * 0.84;
+                    L.push({ p: [x - 1.2, gy + 0.3, x + (r() - 0.5) * 1.5, gy - 5 - r() * 3, x + 1.2, gy + 0.3], closed: false });
+                }
             }
-            decoys(2, 9, 14);
-            L.push(ellipse(84, 12, 6.5, 6.5, 0), cloud(22 + r() * 20, 12, 5.5));
+            for (j = 0; j < 5; j++) for (i = 0; i < 3; i++) {
+                if (r() < 0.25) continue;
+                var fx = 17 + i * 33 + (r() - 0.5) * 10, fy = Y(16 + j * 15) + 3 + (r() - 0.5) * 3;
+                add(flower(fx, fy, 2.4, 5, r() * 70));
+                L.push({ p: [fx, fy + 1.2, fx + (r() - 0.5) * 2, fy + 8, fx + (r() - 0.5) * 3, fy + 15], closed: false });
+            }
+            for (x = 1 + r() * 2; x < 100; x += 3.6 + r() * 0.8) {
+                var hgt = 7 + r() * 6, lean = (r() - 0.5) * 3;
+                L.push({ p: [x - 1, BOT, x + lean, BOT - hgt, x + 1, BOT], closed: false });
+            }
         } else if (chapterId === 'river') {
-            for (i = 0; i < 13; i++) L.push(wavyLine(r, 5 + i * 9.4 + r() * 3, 1.6 + r() * 1.6, 18 + r() * 14, r(), -4, 104));
-            for (i = 0; i < 4; i++) { x = 10 + i * 26 + r() * 8; L.push(wavyLine(r, x, 1.2, 40, r(), -4, BOT, true)); }
-            for (i = 0; i < 4; i++) { x = 10 + r() * 80; y = Y(15 + r() * 70); L.push(ellipse(x, y, 5, 2.4, 0), ellipse(x, y, 8.5, 4.2, 0)); }
+            for (i = 0; i < 9; i++) L.push(wavyLine(r, Y(7 + i * 11), 1.5, 26, i * 0.18, -4, 104));
             for (i = 0; i < 6; i++) {
-                x = 4 + r() * 92; var top = UH - 45 + r() * 24;
-                L.push({ p: [x, BOT, x + (r() - 0.5) * 3, top], closed: false }, ellipse(x, top - 3, 1.7, 4.6, (r() - 0.5) * 16, 18));
+                x = 8 + i * 16.8 + (r() - 0.5) * 3; var top = Y(20 + r() * 26);
+                L.push({ p: [x, BOT, x + (r() - 0.5) * 2, top], closed: false }, ellipse(x, top - 3.4, 1.5, 4.2, 0, 18));
+                var dir = i % 2 ? 1 : -1;
+                L.push({ p: [x, BOT, x + dir * 3, top + 30, x + dir * 6, top + 16], closed: false });
             }
-            decoys(2, 8, 13);
-            for (i = 0; i < 4; i++) L.push(ellipse(6 + r() * 88, UH - 5 + r() * 4, 4 + r() * 3, 2.4 + r(), 0));
         } else if (chapterId === 'mountain') {
-            L.push(zigzag(r, Y(28), 20, 13), zigzag(r, Y(46), 16, 11), zigzag(r, Y(64), 14, 10), zigzag(r, Y(82), 10, 9));
-            for (i = 0; i < 5; i++) { x = 6 + i * 22 + r() * 6; L.push({ p: [x, -4, x + 14 + r() * 10, BOT], closed: false }); }
-            for (i = 0; i < 7; i++) add(pine(6 + r() * 88, Y(60 + r() * 36), 11 + r() * 7));
-            decoys(2, 8, 13);
-            L.push(cloud(20 + r() * 25, 12 + r() * 5, 4.5), cloud(66 + r() * 22, 18 + r() * 6, 4), ellipse(88, 9, 5, 5, 0));
-            for (i = 0; i < 5; i++) { x = r() * 100; L.push({ p: [x, UH - 6 + r() * 4, x + 8 + r() * 10, UH - 8 + r() * 6], closed: false }); }
+            for (i = 0; i < 7; i++) L.push(ridge(r, Y(22 + i * 12.5), 8 + r() * 3, 11, L));
+            for (i = 0; i < 3; i++) L.push(cloud(18 + i * 32 + (r() - 0.5) * 6, 9 + r() * 3, 3.4));
         } else { // sea
-            for (i = 0; i < 10; i++) L.push(wavyLine(r, 6 + i * 12 + r() * 4, 2.2 + r() * 1.6, 22 + r() * 18, r(), -4, 104));
-            for (i = 0; i < 14; i++) { var br = 1.8 + r() * 2.6; L.push(ellipse(4 + r() * 92, Y(4 + r() * 92), br, br, 0)); }
-            for (i = 0; i < 6; i++) {
-                x = 6 + i * 17 + r() * 6; var hh = 50 + r() * 60, ph = r();
-                L.push(wavyLine(r, x - 1.6, 2, 18, ph, BOT - hh, BOT, true), wavyLine(r, x + 1.6, 2, 18, ph, BOT - hh, BOT, true));
+            for (i = 0; i < 10; i++) L.push(wavyLine(r, Y(6 + i * 10), 1.8, 22, i * 0.25, -4, 104));
+            for (i = 0; i < 3; i++) {
+                x = 18 + i * 32 + (r() - 0.5) * 8; y = Y(30 + r() * 40);
+                for (j = 0; j < 5; j++) L.push(ellipse(x + Math.sin(j * 1.7) * 1.5, y - j * 6, 1.1 + j * 0.35, 1.1 + j * 0.35, 0, 16));
             }
-            decoys(2, 8, 13);
+            for (i = 0; i < 6; i++) {
+                x = 8 + i * 16.8 + (r() - 0.5) * 3; var hh = 60 + r() * 50, ph = r();
+                L.push(wavyLine(r, x - 1.4, 1.6, 16, ph, BOT - hh, BOT, true), wavyLine(r, x + 1.4, 1.6, 16, ph, BOT - hh, BOT, true));
+            }
         }
         return L;
+    }
+
+    /** A heart dressed as the chapter's motif: a leaf with a vein and stem on land, a bubble at sea. */
+    function heartMotif(chapterId, h) {
+        var out = [heartLine(h.x, h.y, h.r)];
+        if (chapterId !== 'sea' && chapterId !== 'practice') {
+            out.push({ p: [h.x, h.y + h.r * 0.95, h.x, h.y - h.r * 0.35], closed: false });
+            out.push({ p: [h.x, h.y + h.r * 0.95, h.x - h.r * 0.25, h.y + h.r * 1.9], closed: false });
+        }
+        return out;
     }
 
     /** Two hearts outside the animal, apart from each other and from the edges. */
     function hearts(level, shape, seed) {
         var r = rng(seed ^ 0x2b7e), out = [], tries = 0;
         while (out.length < 2 && tries++ < 4000) {
-            var hr = 3.4 + r() * 0.8, x = 9 + r() * 82, y = 9 + r() * (UH - 18), ok = true;
+            var hr = 2.9 + r() * 0.4, x = 9 + r() * 82, y = 9 + r() * (UH - 18), ok = true;
             for (var a = 0; a < 16 && ok; a++) {
                 var t = a / 16 * Math.PI * 2;
                 if (inside(shape, x + Math.cos(t) * (hr + 2.5), y + Math.sin(t) * (hr + 2.5))) ok = false;
@@ -304,7 +329,8 @@
     function build(level) {
         var shape = place(level), lines = pattern(level.chapter, level.seed);
         var hs = hearts(level, shape, level.seed);
-        var all = lines.concat(hs.map(function (h) { return heartLine(h.x, h.y, h.r); }));
+        var all = lines.slice();
+        hs.forEach(function (h) { all.push.apply(all, heartMotif(level.chapter, h)); });
         var ink = new Uint8Array(N * NH), mask = new Uint8Array(N * NH), half = LINE * N / 100 / 2;
         all.forEach(function (l) { drawLine(ink, l.p, l.closed, half); });
         fillPolys(mask, shape.solid, 1);
@@ -359,6 +385,41 @@
         return best >= 0 ? best : lab;
     }
 
+    // ─── The animal as it appears ────────────────────────────────────────────
+    /**
+     * Draws the animal of a picture like stained glass: the silhouette in the chapter's ink, the
+     * pattern running through it as thin cream lines, eyes and other holes left white. Fits the
+     * animal into a size x size square (thumbnails, the fact card), or draws it in place on the page
+     * when opts.page is set (the board, scale = CSS px per unit).
+     */
+    function drawAnimal(ctx, level, size, opts) {
+        opts = opts || {};
+        var shape = place(level), ch = chapter(level.chapter), b = shape.box, k, ox, oy;
+        if (opts.page) { k = opts.scale; ox = 0; oy = 0; }
+        else {
+            k = size * 0.86 / Math.max(b[2] - b[0], b[3] - b[1]);
+            ox = size / 2 - (b[0] + b[2]) / 2 * k; oy = size / 2 - (b[1] + b[3]) / 2 * k;
+        }
+        function trace(polys) {
+            ctx.beginPath();
+            polys.forEach(function (poly) { poly.forEach(function (q, i) { ctx[i ? 'lineTo' : 'moveTo'](ox + q[0] * k, oy + q[1] * k); }); ctx.closePath(); });
+        }
+        ctx.save();
+        ctx.fillStyle = opts.ink || ch.ink;
+        trace(shape.solid); ctx.fill('nonzero');
+        ctx.clip('nonzero');
+        ctx.strokeStyle = opts.glass || 'rgba(250,243,226,.78)';
+        ctx.lineWidth = Math.max(0.6, 0.28 * k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        pattern(level.chapter, level.seed).forEach(function (l) {
+            ctx.beginPath();
+            for (var j = 0; j < l.p.length; j += 2) ctx[j ? 'lineTo' : 'moveTo'](ox + l.p[j] * k, oy + l.p[j + 1] * k);
+            if (l.closed) ctx.closePath();
+            ctx.stroke();
+        });
+        ctx.restore();
+        if (shape.holes.length) { ctx.fillStyle = opts.paper || ch.paper; trace(shape.holes); ctx.fill('nonzero'); }
+    }
+
     // ─── Score ───────────────────────────────────────────────────────────────
     /** Seconds a calm, steady colouring takes: two per dot plus ten. */
     function par(need) { return need * 2 + 10; }
@@ -384,7 +445,7 @@
 
     var api = {
         N: N, NH: NH, UH: UH, LINE: LINE, MIN_AREA: MIN_AREA, CHAPTERS: CHAPTERS, LEVELS: LEVELS, chapter: chapter, animal: animal,
-        build: build, areaAt: areaAt, place: place, heartLine: heartLine, par: par, score: score, stars: stars, daily: daily, rng: rng, hash: hash,
+        build: build, areaAt: areaAt, place: place, heartLine: heartLine, drawAnimal: drawAnimal, pattern: pattern, par: par, score: score, stars: stars, daily: daily, rng: rng, hash: hash,
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.ForestCore = api;

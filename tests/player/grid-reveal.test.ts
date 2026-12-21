@@ -15,7 +15,7 @@ const CORE = 'public/g/grid-reveal-core.js';
 const UI = 'public/g/grid-reveal.js';
 const GAME_FILES = [PAGE, CORE, UI];
 
-type Level = { a: string; stage: string; g: string };
+type Level = { a: string; stage: string; g: string; c: string };
 type Clues = { rows: number[][]; cols: number[][] };
 const require = createRequire(import.meta.url);
 const Grid = require('../../' + CORE) as {
@@ -149,6 +149,23 @@ test('at least 30 puzzles, growing from 5x5 to 15x15, each a known animal', () =
         assert.ok(l.g.split('/').every((r) => r.length === p.n && /^[#.]+$/.test(r)));
     }
     assert.equal(Grid.parse(L[0]).n, 5, 'a 5x5 warm-up first');
+});
+
+test("every puzzle has a colour for each filled cell, from its animal's palette", () => {
+    const All = Shapes as unknown as { ANIMALS: { id: string; pal: string[] }[] };
+    for (const [i, l] of Grid.LEVELS.entries()) {
+        const pal = All.ANIMALS.find((a) => a.id === l.a)!.pal;
+        assert.equal(l.c.length, l.g.length, `puzzle ${i + 1}`);
+        for (let k = 0; k < l.g.length; k++) {
+            if (l.g[k] === '/') assert.equal(l.c[k], '/');
+            else if (l.g[k] === '.') assert.equal(l.c[k], '.', `puzzle ${i + 1}: colour on an empty cell`);
+            else assert.ok(/\d/.test(l.c[k]) && +l.c[k] < pal.length, `puzzle ${i + 1}: bad colour ${l.c[k]}`);
+        }
+        assert.ok(new Set(l.c.replace(/[./]/g, '')).size >= (Grid.parse(l).n >= 10 ? 2 : 1), `puzzle ${i + 1}: a coloured picture`);
+    }
+    const ui = read(UI);
+    assert.match(ui, /function factCard\(next\)/);
+    assert.match(ui, /mix\(ink, pal\.pal\[/);
 });
 
 test('every puzzle has exactly one solution, found by line logic alone, and it is the picture', () => {

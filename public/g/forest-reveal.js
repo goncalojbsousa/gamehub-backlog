@@ -123,16 +123,10 @@
         pic.shape.holes.forEach(function (poly) { trace([poly]); oc.stroke(); });
         c.drawImage(o, 0, 0);
         // The animal, crisp, for the moment it appears.
+        // Like stained glass: the pattern keeps running through the animal as thin cream lines.
         var sc = silCv.getContext('2d');
-        sc.clearRect(0, 0, px, py); sc.fillStyle = ch.ink;
-        sc.beginPath();
-        pic.shape.solid.forEach(function (poly) { poly.forEach(function (q, i) { sc[i ? 'lineTo' : 'moveTo'](q[0] * s, q[1] * s); }); sc.closePath(); });
-        sc.fill('nonzero');
-        sc.globalCompositeOperation = 'destination-out';
-        sc.beginPath();
-        pic.shape.holes.forEach(function (poly) { poly.forEach(function (q, i) { sc[i ? 'lineTo' : 'moveTo'](q[0] * s, q[1] * s); }); sc.closePath(); });
-        sc.fill('nonzero');
-        sc.globalCompositeOperation = 'source-over';
+        sc.clearRect(0, 0, px, py);
+        C.drawAnimal(sc, level, 0, { page: true, scale: s });
     }
 
     function heartPath(c, x, y, r) {
@@ -175,9 +169,18 @@
                 ctx.beginPath(); ctx.arc(x, y, rd, 0, 7); ctx.fillStyle = ch.accent; ctx.fill();
             });
         }
-        // A bright ring where a dot was just coloured.
-        pops = pops.filter(function (p) { return now - p.t < 450; });
+        // A bright ring where a dot was just coloured; "+5 s" rises from where a slip was.
+        pops = pops.filter(function (p) { return now - p.t < (p.text ? 1000 : 450); });
         pops.forEach(function (p) {
+            if (p.text) {
+                var tt = (now - p.t) / 1000, tx = Math.max(34, Math.min(B - 34, p.x)), ty = Math.max(22, p.y - 14 - tt * 22);
+                ctx.globalAlpha = Math.min(1, (1 - tt) * 2.5);
+                ctx.font = '800 17px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(p.text, tx, ty);
+                ctx.fillStyle = '#c63d31'; ctx.fillText(p.text, tx, ty);
+                ctx.globalAlpha = 1;
+                return;
+            }
             var t = (now - p.t) / 450;
             ctx.beginPath(); ctx.arc(p.x, p.y, (0.8 + t * 3.2) * k, 0, 7);
             ctx.strokeStyle = p.bad ? 'rgba(224,88,75,' + (1 - t) + ')' : 'rgba(255,214,120,' + (1 - t) + ')';
@@ -200,6 +203,7 @@
     }
 
     function frameLoop(now) {
+        if (pops.some(function (p) { return p.text; })) dirty = true;
         raf = 0;
         var busy = stepAnims(now);
         if (phase !== 'color' && reveal < 1 && revealAt) { reveal = Math.min(1, (now - revealAt) / (reduce ? 1 : 900)); busy = true; }
@@ -319,6 +323,7 @@
         $('dotsLeft').textContent = left; $('miss').textContent = '0'; $('miss').classList.remove('bad');
         $('bSkip').hidden = true; $('bDaily').hidden = false;
         $('banner').classList.remove('on');
+        var oldCard = frame.querySelector('.fact'); if (oldCard) oldCard.remove();
         coach(lv.no === 0 && !lv.date
             ? T('Chạm vào vùng có <b>chấm cam</b> để tô. Kéo ngón tay để tô liền nhiều vùng.', 'Tap every area with an <b>orange dot</b>. Drag to colour several at once.')
             : T('Tô mọi vùng có <b>chấm</b>, để trắng vùng không chấm. Con gì đang trốn?', 'Colour every area with a <b>dot</b>, leave the rest. Who is hiding?'));
@@ -368,7 +373,7 @@
         paint(id, g[0], g[1], [224, 88, 75, 150], function () { setTimeout(function () { if (!filled[id]) paint(id, g[0], g[1], null); }, 160); });
         pops.push({ x: g[0] / N * B, y: g[1] / N * B, t: performance.now(), bad: true });
         FX.shake(frame); FX.sound('bad');
-        FX.float(e.clientX, e.clientY - 10, T('+5 giây', '+5 s'), '#e0584b', 18);
+        pops.push({ x: g[0] / N * B, y: g[1] / N * B, t: performance.now(), text: T('+5 giây', '+5 s') });
     }
     function bump(id) { var el = $(id); el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 
@@ -426,18 +431,38 @@
             FX.burst(r.left + r.width / 2, r.top + r.height / 2, ch.accent, 26);
         }, reduce ? 0 : 450);
         $('lvName').textContent = animalName(level.animal);
-        var bn = $('banner'); bn.textContent = animalName(level.animal) + ' !'; bn.classList.add('on');
+        var bn = $('banner'); bn.textContent = animalName(level.animal) + '!'; bn.classList.add('on');
         coach(T('Bạn đã tìm ra <b>' + animalName(level.animal) + '</b>!', 'You found the <b>' + animalName(level.animal) + '</b>!'));
+        var mine = level;
         setTimeout(function () {
-            if (phase !== 'reveal') return;
+            if (phase !== 'reveal' || level !== mine) return;
             bn.classList.remove('on');
+            factCard();
+        }, reduce ? 500 : 1900);
+    }
+    /** The animal's card: its picture, its name and one short true fact. Then the hearts. */
+    function factCard() {
+        var a = C.animal(level.animal), card = document.createElement('div');
+        card.className = 'fact';
+        card.setAttribute('role', 'dialog');
+        card.innerHTML = '<canvas width="168" height="168"></canvas><div><small>' + T('Bạn có biết?', 'Did you know?') + '</small><b>' + animalName(level.animal) + '</b><p>' + T(a.fact[0], a.fact[1]) + '</p>' +
+            '<button type="button" class="go">' + T('Tìm 2 trái tim', 'Find the 2 hearts') + ' <span aria-hidden="true">♥</span></button></div>';
+        frame.appendChild(card);
+        var cv = card.querySelector('canvas'), c2 = cv.getContext('2d');
+        c2.fillStyle = ch.paper; c2.fillRect(0, 0, 168, 168);
+        C.drawAnimal(c2, level, 168);
+        var go = card.querySelector('button');
+        go.onclick = function () {
+            card.remove();
+            if (phase !== 'reveal') return;
             phase = 'hearts';
             heartStart = performance.now();
             $('bSkip').hidden = false; $('bDaily').hidden = true;
             heartCoach();
             dirty = true; need();
             setTimeout(hintHeart, 18000);
-        }, reduce ? 600 : 2200);
+        };
+        go.focus({ preventScroll: true });
     }
     function heartCoach() {
         var n = found.filter(Boolean).length;
@@ -455,7 +480,7 @@
             if (!found[i] && Math.hypot(h.x - x, h.y - y) <= h.r + 3) {
                 found[i] = true; heartHint[i] = 0;
                 FX.burst(e.clientX, e.clientY, '#e0584b', 16); FX.sound('good');
-                FX.float(e.clientX, e.clientY - 14, '+50', '#e0584b');
+                pops.push({ x: g[0] / N * B, y: g[1] / N * B - 8, t: performance.now(), text: '+50' });
                 heartCoach(); dirty = true; need();
                 if (found[0] && found[1]) setTimeout(finish, 650);
                 else setTimeout(hintHeart, 15000);
@@ -487,8 +512,6 @@
     function miniPicture(cv, lv, solved) {
         var c = cv.getContext('2d'), w = cv.width, chp = C.chapter(lv.chapter);
         c.fillStyle = chp.paper; c.fillRect(0, 0, w, w);
-        var shape = C.place(lv), s = w / C.UH, ox = (w - 100 * s) / 2;
-        c.fillStyle = solved ? chp.ink : 'rgba(0,0,0,0)';
         if (!solved) {
             // Not done yet: a few pattern-like strokes and a question mark.
             c.strokeStyle = chp.ink + '55'; c.lineWidth = Math.max(1, w / 90);
@@ -498,12 +521,7 @@
             c.fillText('?', w / 2, w / 2 + w * 0.03);
             return;
         }
-        c.beginPath();
-        shape.solid.forEach(function (poly) { poly.forEach(function (q, j) { c[j ? 'lineTo' : 'moveTo'](ox + q[0] * s, q[1] * s); }); c.closePath(); });
-        c.fill('nonzero');
-        c.globalCompositeOperation = 'destination-out'; c.beginPath();
-        shape.holes.forEach(function (poly) { poly.forEach(function (q, j) { c[j ? 'lineTo' : 'moveTo'](ox + q[0] * s, q[1] * s); }); c.closePath(); });
-        c.fill('nonzero'); c.globalCompositeOperation = 'source-over';
+        C.drawAnimal(c, lv, w);
     }
     function result(score, stars, hearts, sec, record, prev) {
         closeCover();

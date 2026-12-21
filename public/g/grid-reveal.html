@@ -46,6 +46,14 @@ button.pill:active { transform: translateY(2px); }
 .mode button:first-child { border-radius: 16px 0 0 16px; }
 .mode button:last-child { border-radius: 0 16px 16px 0; border-inline-start: 0; }
 .mode button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fact { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); width: min(94%, 460px); transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 0 rgba(29, 74, 90, .16), 0 18px 40px rgba(30, 40, 30, .25); animation: card-in .5s cubic-bezier(.2, 1.4, .4, 1) both; z-index: 9; }
+@keyframes card-in { from { transform: translate(-50%, 30px) scale(.9); opacity: 0; } }
+.fact canvas { width: 84px; height: 84px; border-radius: 14px; flex: none; box-shadow: 0 0 0 1px var(--line); }
+.fact div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fact small { font-size: 13px; font-weight: 700; color: #c47a12; text-transform: uppercase; letter-spacing: .04em; }
+.fact b { font-size: 19px; color: var(--ink); }
+.fact p { margin: 0 0 6px; font-size: 15px; line-height: 1.35; color: var(--text); }
+.fact .go { align-self: flex-start; min-height: 46px; padding: 10px 20px; font-size: 16px; background: linear-gradient(180deg, #ffc768, var(--accent)); color: #3a2205; box-shadow: 0 4px 0 #b8691a; border-radius: 999px; font-weight: 800; }
 .sheet { position: fixed; inset: 0; z-index: 30; background: rgba(30, 36, 30, .45); display: flex; align-items: flex-end; justify-content: center; }
 .sheet[hidden] { display: none; }
 .sheet .box { width: 100%; max-width: 760px; max-height: 92%; overflow: auto; overscroll-behavior: contain; background: #fbf6e8; border-radius: 22px 22px 0 0; padding: 14px 14px max(16px, env(safe-area-inset-bottom)); box-shadow: 0 -10px 40px rgba(0, 0, 0, .2); animation: up .3s cubic-bezier(.2, 1, .4, 1); }

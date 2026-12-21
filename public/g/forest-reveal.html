@@ -52,6 +52,16 @@ button.pill:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(31, 77
 .bar button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(31, 77, 58, .16); }
 .bar button[hidden] { display: none; }
 .bar button.gold { background: linear-gradient(180deg, #ffc768, var(--accent)); color: #3a2205; border-color: transparent; box-shadow: 0 4px 0 #b8691a; }
+/* Thẻ con vật: tên và một câu kiến thức. */
+.fact { position: absolute; left: 50%; bottom: 4%; width: min(92%, 440px); transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 0 rgba(31, 77, 58, .16), 0 18px 40px rgba(40, 30, 10, .22); animation: card-in .5s cubic-bezier(.2, 1.4, .4, 1) both; z-index: 3; }
+@keyframes card-in { from { transform: translate(-50%, 30px) scale(.9); opacity: 0; } }
+.fact canvas { width: 84px; height: 84px; border-radius: 14px; flex: none; box-shadow: 0 0 0 1px var(--line); }
+.fact div { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fact small { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+.fact b { font-size: 19px; color: var(--ink); }
+.fact p { margin: 0 0 6px; font-size: 15px; line-height: 1.35; color: var(--text); }
+.fact .go { align-self: flex-start; min-height: 46px; padding: 10px 20px; font-size: 16px; background: linear-gradient(180deg, #ffc768, var(--accent)); color: #3a2205; box-shadow: 0 4px 0 #b8691a; border-radius: 999px; font-weight: 800; }
+.fact .go span { color: #c63d31; }
 /* Chọn tranh */
 .sheet { position: fixed; inset: 0; z-index: 30; background: rgba(40, 32, 12, .45); display: flex; align-items: flex-end; justify-content: center; }
 .sheet[hidden] { display: none; }

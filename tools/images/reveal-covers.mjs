@@ -17,14 +17,14 @@ const think = read('public/brand/chip-fox/chip-think.svg').replace(/width="400" 
 const forest = `
 const c = document.getElementById('c'), x = c.getContext('2d'), W = 1200, H = 900; c.width = W; c.height = H;
 const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fff4d8'); g.addColorStop(1, '#d9e8cf'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-const lv = ForestCore.LEVELS[1], p = ForestCore.build(lv), ch = ForestCore.chapter('forest');
-const k = 6.6, ox = 70, oy = 40, pw = 100 * k, ph = 125 * k;
+const lv = ForestCore.LEVELS[1], p = ForestCore.build(lv), ch = ForestCore.chapter('forest'), cut = (p.shape.box[1] + p.shape.box[3]) / 2 + 2;
+const k = 6.6, ox = 70, oy = -60, pw = 100 * k, ph = 125 * k;
 x.save(); x.translate(ox, oy); x.rotate(-0.035);
 x.shadowColor = 'rgba(40,60,30,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 14; x.fillStyle = ch.paper;
 x.beginPath(); x.roundRect(0, 0, pw, ph * 0.98, 34); x.fill(); x.shadowColor = 'transparent';
 x.beginPath(); x.roundRect(0, 0, pw, ph * 0.98, 34); x.clip();
 // The animal half coloured: the lower part filled, the upper part still dotted.
-x.save(); x.beginPath(); x.rect(0, 52 * k, pw, ph); x.clip(); x.fillStyle = ch.ink; x.beginPath();
+x.save(); x.beginPath(); x.rect(0, cut * k, pw, ph); x.clip(); x.fillStyle = ch.ink; x.beginPath();
 p.shape.solid.forEach((pl) => { pl.forEach((q, i) => x[i ? 'lineTo' : 'moveTo'](q[0] * k, q[1] * k)); x.closePath(); }); x.fill('nonzero'); x.restore();
 x.strokeStyle = ch.ink; x.lineWidth = 0.62 * k; x.lineJoin = 'round'; x.lineCap = 'round';
 p.lines.forEach((l) => { x.beginPath(); for (let j = 0; j < l.p.length; j += 2) x[j ? 'lineTo' : 'moveTo'](l.p[j] * k, l.p[j + 1] * k); if (l.closed) x.closePath(); x.stroke(); });
@@ -33,24 +33,24 @@ oc.strokeStyle = ch.ink; oc.lineWidth = 1.3 * k; oc.lineJoin = 'round';
 p.shape.solid.forEach((pl) => { oc.beginPath(); pl.forEach((q, i) => oc[i ? 'lineTo' : 'moveTo'](q[0] * k, q[1] * k)); oc.closePath(); oc.stroke(); });
 oc.globalCompositeOperation = 'destination-out'; oc.beginPath(); p.shape.solid.forEach((pl) => { pl.forEach((q, i) => oc[i ? 'lineTo' : 'moveTo'](q[0] * k, q[1] * k)); oc.closePath(); }); oc.fill('nonzero');
 x.drawImage(o, 0, 0);
-p.regions.forEach((r) => { if (r.need && r.dot[1] / 5 < 52) { x.beginPath(); x.arc(r.dot[0] / 5 * k, r.dot[1] / 5 * k, 1.6 * k, 0, 7); x.fillStyle = ch.paper; x.fill(); x.beginPath(); x.arc(r.dot[0] / 5 * k, r.dot[1] / 5 * k, 1.25 * k, 0, 7); x.fillStyle = '#ee9a2f'; x.fill(); } });
+p.regions.forEach((r) => { if (r.need && r.dot[1] / 5 < cut) { x.beginPath(); x.arc(r.dot[0] / 5 * k, r.dot[1] / 5 * k, 1.6 * k, 0, 7); x.fillStyle = ch.paper; x.fill(); x.beginPath(); x.arc(r.dot[0] / 5 * k, r.dot[1] / 5 * k, 1.25 * k, 0, 7); x.fillStyle = '#ee9a2f'; x.fill(); } });
 p.hearts.forEach((h, i) => { if (i) return; const l = ForestCore.heartLine(h.x, h.y, h.r).p; x.beginPath(); for (let j = 0; j < l.length; j += 2) x[j ? 'lineTo' : 'moveTo'](l[j] * k, l[j + 1] * k); x.closePath(); x.fillStyle = '#e0584b'; x.fill(); });
 x.restore();
 `;
 const grid = `
 const c = document.getElementById('c'), x = c.getContext('2d'), W = 1200, H = 900; c.width = W; c.height = H;
 const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fff4d8'); g.addColorStop(1, '#cfe2e4'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-const L = GridCore.LEVELS.find((l) => l.a === 'chip'), p = GridCore.parse(L), cl = GridCore.clues(p), n = p.n;
-const cs = 52, LW = 150, TH = 150, ox = 60, oy = 50, ink = '#1b3c63';
+const L = GridCore.LEVELS.filter((l) => l.a === 'chip').pop(), p = GridCore.parse(L), cl = GridCore.clues(p), n = p.n, A = AnimalShapes.ANIMALS.find((a) => a.id === 'chip'), cols = L.c.split('/').join('');
+const cs = 40, LW = 130, TH = 130, ox = 60, oy = 50, ink = '#1b3c63';
 x.save(); x.translate(ox, oy); x.rotate(-0.03);
 x.shadowColor = 'rgba(30,50,60,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 14; x.fillStyle = '#f6f0e1';
 x.beginPath(); x.roundRect(0, 0, LW + n * cs + 24, TH + n * cs + 24, 30); x.fill(); x.shadowColor = 'transparent';
 const gx = LW + 12, gy = TH + 12;
-x.fillStyle = '#fffdf7'; x.fillRect(gx, gy, n * cs, n * cs);
-x.fillStyle = '#1f3640'; x.font = '800 30px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-for (let i = 0; i < n; i += 1) { const r = cl.rows[i]; if (i % 2 === 0) x.fillText(r.join(' '), gx - 64, gy + i * cs + cs / 2 + 1); const cc = cl.cols[i]; if (i % 2 === 0) cc.forEach((v, j) => x.fillText(v, gx + i * cs + cs / 2, gy - 22 - (cc.length - 1 - j) * 32)); }
-for (let k = 0; k < n * n; k++) { const cx = k % n, cy = Math.floor(k / n); if (!p.cells[k]) { if (cy < 7 && cx % 3 !== 1) { x.strokeStyle = 'rgba(110,100,80,.45)'; x.lineWidth = 3; const m = 14; x.beginPath(); x.moveTo(gx + cx * cs + m, gy + cy * cs + m); x.lineTo(gx + cx * cs + cs - m, gy + cy * cs + cs - m); x.moveTo(gx + cx * cs + cs - m, gy + cy * cs + m); x.lineTo(gx + cx * cs + m, gy + cy * cs + cs - m); x.stroke(); } continue; }
-  if (cy > 8 && cx > 5) continue; x.fillStyle = ink; x.beginPath(); x.roundRect(gx + cx * cs + 2, gy + cy * cs + 2, cs - 4, cs - 4, 7); x.fill(); }
+x.fillStyle = A.bg; x.fillRect(gx, gy, n * cs, n * cs);
+x.fillStyle = '#1f3640'; x.font = '800 26px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+for (let i = 0; i < n; i += 1) { const r = cl.rows[i]; if (i % 2 === 0) x.fillText(r.join(' '), gx - 58, gy + i * cs + cs / 2 + 1); const cc = cl.cols[i]; if (i % 2 === 0) cc.forEach((v, j) => x.fillText(v, gx + i * cs + cs / 2, gy - 20 - (cc.length - 1 - j) * 28)); }
+for (let k = 0; k < n * n; k++) { const cx = k % n, cy = Math.floor(k / n); if (!p.cells[k]) { if (cy < 5 && cx % 3 !== 1) { x.strokeStyle = 'rgba(110,100,80,.45)'; x.lineWidth = 3; const m = 14; x.beginPath(); x.moveTo(gx + cx * cs + m, gy + cy * cs + m); x.lineTo(gx + cx * cs + cs - m, gy + cy * cs + cs - m); x.moveTo(gx + cx * cs + cs - m, gy + cy * cs + m); x.lineTo(gx + cx * cs + m, gy + cy * cs + cs - m); x.stroke(); } continue; }
+  if (cy > 11 && cx > 7) continue; x.fillStyle = A.pal[+cols.charAt(k) || 0]; x.beginPath(); x.roundRect(gx + cx * cs + 2, gy + cy * cs + 2, cs - 4, cs - 4, 7); x.fill(); }
 for (let i = 0; i <= n; i++) { const t = i % 5 === 0 || i === n; x.strokeStyle = t ? 'rgba(29,74,90,.6)' : 'rgba(29,74,90,.18)'; x.lineWidth = t ? 3 : 1.5; x.beginPath(); x.moveTo(gx + i * cs, gy); x.lineTo(gx + i * cs, gy + n * cs); x.moveTo(gx, gy + i * cs); x.lineTo(gx + n * cs, gy + i * cs); x.stroke(); }
 x.restore();
 `;

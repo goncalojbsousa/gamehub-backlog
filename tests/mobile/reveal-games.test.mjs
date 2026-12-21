@@ -54,7 +54,9 @@ for (const size of SIZES) {
                 return { dots: p.regions.filter((g) => g.need).map((g) => at(g.dot[0], g.dot[1])), hearts: p.hearts.map((h) => at(h.x * 5, h.y * 5)) };
             });
             for (const [x, y] of pts.dots) await page.mouse.click(x, y);
-            await page.waitForTimeout(2800);
+            await page.waitForSelector('.fact .go', { timeout: 5000 });
+            assert.ok((await page.textContent('.fact p')).length > 20, 'a fact about the animal');
+            await page.click('.fact .go');
             for (const [x, y] of pts.hearts) { await page.mouse.click(x, y); await page.waitForTimeout(150); }
             await page.waitForSelector('.cover .go', { timeout: 5000 });
             assert.match(await page.textContent('.cover h1'), /Cáo Chip/);
@@ -77,6 +79,9 @@ for (const size of SIZES) {
                 return [...p.cells].map((v, i) => (v ? [r.left + ox + (i % n + 0.5) * cs, r.top + oy + (Math.floor(i / n) + 0.5) * cs] : null)).filter(Boolean);
             });
             for (const [x, y] of pts) await page.mouse.click(x, y);
+            await page.waitForSelector('.fact .go', { timeout: 5000 });
+            assert.ok((await page.textContent('.fact p')).length > 20, 'a fact about the animal');
+            await page.click('.fact .go');
             await page.waitForSelector('.cover .go', { timeout: 5000 });
             assert.equal(rounds.length, 2, rounds.join());
             assert.equal(rounds[0], 'start');

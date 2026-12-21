@@ -67,9 +67,11 @@ Yêu cầu của chủ dự án không cộng vào điểm. Cổng 5 sẽ so Chi
 - Trang tranh khổ dọc 100×125 (như trang sách) chia thành nhiều vùng bởi hoa văn. Vùng nằm trong con vật có **chấm cam**.
 - **Chạm** vào vùng có chấm để tô (màu loang ra từ chỗ chạm, chấm loé sáng). **Kéo** ngón tay để tô liền nhiều vùng; kéo chỉ tô vùng có chấm.
 - **Chạm nhầm vùng không chấm** là một lỗi: vùng nháy đỏ, khung tranh rung nhẹ, **cộng 5 giây**. Chạm lại vùng đã tô để bỏ tô (kéo bắt đầu từ vùng đã tô thì là kéo để xoá).
-- Tô đủ mọi chấm: con vật hiện ra (hoa văn bên ngoài mờ đi, hình bóng nảy nhẹ và sáng viền, pháo giấy, tên con vật). Mảnh rất nhỏ của con vật (nhỏ hơn 200 điểm lưới hoặc mỏng hơn 2,6 điểm) không có chấm, tự tô khi hiện hình.
-- Tiếp theo là màn **tìm 2 trái tim** giấu trong hoa văn (vẽ cùng nét). Chạm trúng: tim tô đỏ, +50. Sau 18 giây có vòng gợi ý mờ gần một tim. Có nút "Bỏ qua tim".
-- 28 tranh: **trang tập** (cá nhỏ, 2 chấm) rồi 5 chương **Rừng** (mở đầu bằng **Cáo Chip**), **Đồng cỏ**, **Sông**, **Núi**, **Biển**, mỗi chương 5–6 tranh, mỗi tranh 11–30 chấm. Mỗi chương một màu mực và hoa văn riêng: rừng bạch dương và lá; đồi, hoa, cỏ; sóng, gợn nước, cỏ nến; núi răng cưa, thông, mây; sóng, bọt, rong. Thêm vài "bụi" cong cùng nét để con vật không lộ ngay.
+- Tô đủ mọi chấm: con vật hiện ra **như kính màu** (hình bóng màu mực, hoa văn vẫn chạy qua thành nét kem mảnh, mắt, trong tai, chóp đuôi để trắng), hoa văn bên ngoài mờ đi, hình nảy nhẹ và sáng viền, pháo giấy, tên con vật. Mảnh rất nhỏ của con vật (nhỏ hơn 200 điểm lưới hoặc mỏng hơn 2,6 điểm) không có chấm, tự tô khi hiện hình.
+- Rồi hiện **thẻ con vật**: hình kính màu, tên và **một câu kiến thức ngắn** (học qua chơi), nút "Tìm 2 trái tim ♥".
+- Màn **tìm 2 trái tim**: tim nhỏ (bán kính 2,9–3,3 đơn vị, bằng cỡ lá và hoa trong hoa văn), **lồng vào mô-típ của chương**: lá hình tim có gân và cuống ở rừng, đồng cỏ, sông, núi; bọt nước hình tim ở biển. Chạm trúng: tim tô đỏ, +50. Sau 18 giây có vòng gợi ý mờ gần một tim. Có nút "Bỏ qua tim".
+- 28 tranh: **trang tập** (cá nhỏ, 3 chấm) rồi 5 chương **Rừng** (mở đầu bằng **Cáo Chip**), **Đồng cỏ**, **Sông**, **Núi**, **Biển**, mỗi chương 5–6 tranh, mỗi tranh 6–34 chấm.
+- **Mỗi chương một mô-típ, đặt đều theo lưới lỏng, mọi nét dày như nhau**: rừng là 7 thân bạch dương cách đều có vệt vỏ so le và lá xếp theo lưới 4×6; đồng cỏ là 5 đường đồi có viền cỏ đều và hoa nhỏ có cuống; sông là 9 đường sóng song song thưa (lệch pha đều) và 6 cây sậy; núi là 7 dải núi có nét bóng ở sườn và 3 đám mây; biển là 10 đường sóng song song, 3 chuỗi bọt nước nổi lên và 6 dải rong. Không còn vòng elip ngẫu nhiên hay "bụi" mồi.
 - Giải tranh k thì mở tới tranh k+3. **Tranh của ngày**: con vật và hoa văn chọn bằng hạt giống là ngày (`YYYY-MM-DD`), giống nhau cho mọi người, nên Thách bạn công bằng.
 - Tiến độ (điểm cao nhất, sao, số tim mỗi tranh; 7 ngày gần nhất của tranh ngày) lưu trên máy trong cookie `g9k_forest` (đường dẫn `/g/`), không gửi đi đâu.
 
@@ -85,13 +87,24 @@ Mỗi tranh là một lượt: `round_start` ở lần chạm đầu tiên, `rou
 
 ### 2.3. Cách làm hình (không vẽ tay từng vùng)
 
-- `public/g/animal-shapes.js`: 28 hình bóng con vật Game9K tự vẽ bằng hình cơ bản (elip, đường cong Catmull-Rom, đa giác, nét dày), có "lỗ" cho mắt. Dùng chung cho cả hai game. **Không lấy hình từ bộ icon nào**, nên không có giấy phép ngoài.
+- `public/g/animal-shapes.js`: 28 hình bóng con vật Game9K tự vẽ bằng hình cơ bản (elip, đường cong Catmull-Rom, đa giác, nét dày), có "lỗ" làm chi tiết trắng (mắt, trong tai, chóp đuôi, mai rùa, đốm cánh bướm). Mỗi con có thêm bảng 3–5 màu, màu từng phần, màu nền cảnh và **một câu kiến thức** (tiếng Việt, tiếng Anh). Dùng chung cho cả hai game. **Không lấy hình từ bộ icon nào**, nên không có giấy phép ngoài.
 - `public/g/forest-reveal-core.js` (`ForestCore.build`): sinh hoa văn theo chương bằng hạt giống, rồi **raster hoá bằng JavaScript thuần trên lưới cố định 500×625** (không dùng canvas): vẽ nét, tô hình bóng bằng quét dòng, viền hình bóng là dải ngay ngoài vùng tô, tách vùng bằng loang 4 hướng, đặt chấm ở điểm xa nét nhất (khoảng cách chamfer). Nhờ vậy mọi máy và test Node thấy **cùng một tập vùng và chấm**.
 - Màn hình (`forest-reveal.js`): nét vẽ lại bằng vector theo `devicePixelRatio` (tối đa 3); lớp tô là ảnh 500×625 phóng lên, tô thêm cả phần nét quanh vùng đã tô để hai vùng tô kề nhau liền mạch, không lộ vệt sáng.
 
 ### 2.4. Hình đã kiểm (cổng 2)
 
-Đã xem cả 28 tranh ở dạng đã hiện hình (ảnh tổng hợp khi làm). Vẽ lại hai con khó nhận: **sói** (bản đầu giống kangaroo, nay đứng nghiêng, tai nhọn, đuôi xù) và **báo tuyết** (đuôi dài cong). Các hình còn lại nhận ra ngay. Danh sách con vật cố ý khác sách gốc.
+Tờ gộp mọi hình ở cỡ 120 px, đúng dạng kính màu khi hiện ra: [all-silhouettes.webp](../screenshots/forest-reveal/all-silhouettes.webp) (sinh bằng `node tools/games/reveal-sheets.mjs`). Đã tự xem lại và vẽ lại các con chưa đạt:
+
+- **Cáo Chip**: bản đầu ngồi, nhìn như một khối đậu. Nay đứng nghiêng, tai nhọn có lòng tai trắng, mõm thon, bốn chân có bàn chân, đuôi to cong có **chóp đuôi trắng**, ngực sáng màu.
+- **Vịt**: bản đầu chỉ rõ cái đầu. Nay thân đầy, đuôi vểnh, mỏ, cánh; bỏ vòng cánh trắng vì thu nhỏ trông như phao bơi.
+- **Sói** (bản đầu giống kangaroo), **báo tuyết** (đuôi móc như bọ cạp): vẽ lại.
+- Các hình còn lại thêm mắt và chi tiết trắng. Ở 120 px cả 28 con đều gọi được tên; yếu nhất là đại bàng (nhìn chính diện) và bò Tây Tạng (khối lông), vẫn giữ vì có tên ở thẻ.
+
+Danh sách con vật cố ý khác sách gốc.
+
+### 2.5. Câu kiến thức
+
+Mỗi con một câu, chọn điều đã được ghi nhận rộng rãi, viết thận trọng (không con số gây tranh cãi): cá thở bằng mang; cáo đỏ nghe được chuột dưới tuyết; răng cửa thỏ mọc suốt đời; sóc quên hạt thành cây; nhím gai cuộn tròn; gấu nâu thính mũi; gạc nai rụng và mọc lại mỗi năm; lông cừu mọc liên tục; chất nhờn của ốc sên; ria mèo; bướm nếm bằng chân; gà trống gáy theo đồng hồ sinh học; ngựa ngủ đứng nhờ khớp chân tự khoá; dầu lông vịt; mai rùa liền xương sống; râu cá chép; thiên nga sống đôi; cò rình cá; đệm móng dê núi; mắt đại bàng; bầy sói là gia đình; bò Tây Tạng sống trên 4.000 m; đuôi báo tuyết; cua bò ngang; cá heo là thú thở bằng phổi; bạch tuộc ba tim, máu xanh lam; cá ngựa bố mang trứng; lớp mỡ của hải cẩu.
 
 ## 3. Game B: Chip Tranh Ô Số
 
@@ -102,11 +115,13 @@ Mỗi tranh là một lượt: `round_start` ở lần chạm đầu tiên, `rou
 - Tô nhầm ô phải để trống: ô nháy đỏ, thành ✕, **cộng 10 giây**, kéo dừng lại. Hàng/cột xong thì số mờ đi và ô còn lại tự gạch nhạt.
 - **Gợi ý** (💡, phím H): sửa một dấu ✕ đặt sai nếu có, nếu không thì tô hoặc gạch một ô mà suy luận theo hàng/cột cho ra từ những gì đã đúng trên bàn; **cộng 15 giây**. Không giới hạn, không đổi bằng gì.
 - Bàn phím: mũi tên di chuyển, Space/Enter tô, X gạch, Shift + mũi tên tô liên tiếp.
-- 36 màn trong 4 chặng: **Làm quen** (2 màn 5×5 vẽ tay: cá, mèo; 2 màn 8×8), **Dễ 10×10** (12), **Vừa 12×12** (10), **Khó 15×15** (10). Giải màn k thì mở tới k+3. **Tranh của ngày** chọn trong các màn từ 10×10 bằng hạt giống là ngày. Tiến độ trong cookie `g9k_grid`.
+- 36 màn trong 4 chặng: **Làm quen** (2 màn 5×5 vẽ tay: cá, mèo; 2 màn 8×8), **Dễ 10×10** (12, trong đó mèo vẽ tay), **Vừa 12×12** (10), **Khó 15×15** (10).
+- **Giải xong**: các ô đổi dần (theo làn sóng chéo, có hoạt hình nảy) từ màu mực sang **tranh pixel màu**, 3–5 màu mỗi con, nền chuyển sang màu cảnh (trời, nước, cỏ); lưới và số mờ đi. Rồi hiện **thẻ con vật** với tranh màu, tên và một câu kiến thức (chung dữ liệu với Game A), nút "Xem kết quả". Màn kết quả có tranh pixel màu cạnh hình mượt cùng con, cùng bảng màu. Giải màn k thì mở tới k+3. **Tranh của ngày** chọn trong các màn từ 10×10 bằng hạt giống là ngày. Tiến độ trong cookie `g9k_grid`.
 
 ### 3.2. Lời giải duy nhất (kiểm bằng bộ giải)
 
-- `tools/games/grid-reveal-levels.mjs` biến mỗi hình bóng thành ô (ô tô khi ≥ 50% nằm trong con vật; chân, tai, sừng mảnh chỉ cần ≥ 24% để không biến mất; ô có mắt để trống), thử 3 tỉ lệ × 3 ngưỡng × 10 vị trí lệch, và **chỉ giữ biến thể mà suy luận theo hàng/cột giải hết** (nên lời giải duy nhất, không cần đoán); trong các biến thể đạt, chọn bản giống hình gốc nhất. Cá heo 10×10, cò 10×10 và cá ngựa 15×15 không có biến thể nào đạt nên bị bỏ.
+- `tools/games/grid-reveal-levels.mjs` biến mỗi hình bóng thành ô (ô tô khi ≥ 50% nằm trong con vật; chân, tai, sừng mảnh chỉ cần ≥ 24% để không biến mất; ô có mắt để trống; màu ô là màu chiếm nhiều nhất trong ô), thử 3 tỉ lệ × 3 ngưỡng × 10 vị trí lệch, và **chỉ giữ biến thể mà suy luận theo hàng/cột giải hết** (nên lời giải duy nhất, không cần đoán); trong các biến thể đạt, chọn bản giống hình gốc nhất. Cò 12×12 và cá ngựa 15×15 không có biến thể nào đạt nên bị bỏ.
+- Tờ gộp 36 lời giải có màu: [all-solutions.webp](../screenshots/grid-reveal/all-solutions.webp). Đã bỏ các tranh không nhận ra: **rùa** (10×10 và 12×12 đều thành một khối xanh), **đại bàng 15×15** (thành chữ T); vẽ tay lại **mèo 10×10** (bản tự sinh mất tai). Tranh yếu nhất còn lại: cá nhỏ 5×5 (5×5 quá ít ô, dùng làm bài tập).
 - `GridCore.solve` (trong game và test): bộ giải dòng (liệt kê mọi cách xếp hợp lệ có ghi nhớ) lặp tới khi đứng yên, rồi quay lui đếm tới 2 lời giải.
 - Test `tests/player/grid-reveal.test.ts` giải lại cả 36 màn: đúng 1 lời giải, giải được bằng suy luận, ra đúng tranh; thêm **một bộ đếm độc lập** (quay lui theo hàng, không dùng suy luận dòng) xác nhận lại cho mọi màn đến 10×10.
 
@@ -118,32 +133,35 @@ Mỗi tranh là một lượt: `round_start` ở lần chạm đầu tiên, `rou
 
 Bảng màu: Game A nền kem `#f7efdb`, mực theo chương (xanh rừng `#1f4d3a`, ô liu `#3f5a1e`, xanh sông `#18556a`, chàm núi `#34406b`, xanh biển `#173f66`), cam `#ee9a2f` cho chấm, đỏ `#e0584b` cho tim. Game B nền kem `#f6f0e1`, mực theo chặng (`#2f6b4f`, `#1d5a6a`, `#3b4a86`, `#1b3c63`), cam `#f0a030`. Giấy có hạt mịn, thẻ bo tròn có bóng, tiếng WebAudio của `fx.js` có nút tắt (nhớ lựa chọn). Chip ở bìa và màn kết quả.
 
-Ảnh chụp (Playwright, chơi tự động hết một tranh, tiếng Việt):
+Ảnh chụp (Playwright, chơi tự động hết một tranh, tiếng Việt, chụp lại sau vòng sửa ngày 21/12/2026):
 
-| | Màn đầu | Đang chơi | Hình đã hiện | Kết quả | Chọn tranh |
-|---|---|---|---|---|---|
-| A, 390×844 | [ảnh](../screenshots/forest-reveal/phone-1-start.webp) | [ảnh](../screenshots/forest-reveal/phone-2-playing.webp) | [ảnh](../screenshots/forest-reveal/phone-3-reveal.webp) | [ảnh](../screenshots/forest-reveal/phone-4-result.webp) | [ảnh](../screenshots/forest-reveal/phone-5-picker.webp) |
-| A, 1440×900 | [ảnh](../screenshots/forest-reveal/desktop-1-start.webp) | [ảnh](../screenshots/forest-reveal/desktop-2-playing.webp) | [ảnh](../screenshots/forest-reveal/desktop-3-reveal.webp) | [ảnh](../screenshots/forest-reveal/desktop-4-result.webp) | [ảnh](../screenshots/forest-reveal/desktop-5-picker.webp) |
-| B, 390×844 | [ảnh](../screenshots/grid-reveal/phone-1-start.webp) | [ảnh](../screenshots/grid-reveal/phone-2-playing.webp) | [ảnh](../screenshots/grid-reveal/phone-3-reveal.webp) | [ảnh](../screenshots/grid-reveal/phone-4-result.webp) | [ảnh](../screenshots/grid-reveal/phone-5-picker.webp) |
-| B, 1440×900 | [ảnh](../screenshots/grid-reveal/desktop-1-start.webp) | [ảnh](../screenshots/grid-reveal/desktop-2-playing.webp) | [ảnh](../screenshots/grid-reveal/desktop-3-reveal.webp) | [ảnh](../screenshots/grid-reveal/desktop-4-result.webp) | [ảnh](../screenshots/grid-reveal/desktop-5-picker.webp) |
+| | Màn đầu | Đang chơi | Hình đã hiện | Thẻ kiến thức | Kết quả | Chọn tranh |
+|---|---|---|---|---|---|---|
+| A, 390×844 | [ảnh](../screenshots/forest-reveal/phone-1-start.webp) | [ảnh](../screenshots/forest-reveal/phone-2-playing.webp) | [ảnh](../screenshots/forest-reveal/phone-3-reveal.webp) | [ảnh](../screenshots/forest-reveal/phone-4-fact.webp) | [ảnh](../screenshots/forest-reveal/phone-5-result.webp) | [ảnh](../screenshots/forest-reveal/phone-6-picker.webp) |
+| A, 1440×900 | [ảnh](../screenshots/forest-reveal/desktop-1-start.webp) | [ảnh](../screenshots/forest-reveal/desktop-2-playing.webp) | [ảnh](../screenshots/forest-reveal/desktop-3-reveal.webp) | [ảnh](../screenshots/forest-reveal/desktop-4-fact.webp) | [ảnh](../screenshots/forest-reveal/desktop-5-result.webp) | [ảnh](../screenshots/forest-reveal/desktop-6-picker.webp) |
+| B, 390×844 | [ảnh](../screenshots/grid-reveal/phone-1-start.webp) | [ảnh](../screenshots/grid-reveal/phone-2-playing.webp) | [ảnh](../screenshots/grid-reveal/phone-3-reveal.webp) | [ảnh](../screenshots/grid-reveal/phone-4-fact.webp) | [ảnh](../screenshots/grid-reveal/phone-5-result.webp) | [ảnh](../screenshots/grid-reveal/phone-6-picker.webp) |
+| B, 1440×900 | [ảnh](../screenshots/grid-reveal/desktop-1-start.webp) | [ảnh](../screenshots/grid-reveal/desktop-2-playing.webp) | [ảnh](../screenshots/grid-reveal/desktop-3-reveal.webp) | [ảnh](../screenshots/grid-reveal/desktop-4-fact.webp) | [ảnh](../screenshots/grid-reveal/desktop-5-result.webp) | [ảnh](../screenshots/grid-reveal/desktop-6-picker.webp) |
 
-So theo trang và mô tả của game top cùng thể loại trên cổng web (mục [N6]; môi trường này không chơi được game ngoài, chỉ so theo trang giới thiệu và kinh nghiệm thể loại):
+Chữ bay "+5 giây" (A) và "+10 giây" (B) vẽ ngay trên bàn, cạnh chỗ vừa chạm, chữ đỏ đậm có viền kem, không còn đè lên nhãn đầu trang. Chuỗi tiếng Việt không có dấu cách trước "!" hay "?" (test kiểm).
+
+So với game top cùng thể loại. **Giới hạn thật**: môi trường làm việc không mở được trang game của Poki/CrazyGames (mạng bị chặn), nên không đặt được ảnh chụp game top cạnh ảnh của mình. Nhận xét dưới đây dựa trên trang thể loại [N6] (tên và mô tả game đầu bảng như Anycolor, Color Pixel, các game nonogram ngày) và hiểu biết chung về thể loại, **chưa phải so ảnh cạnh ảnh**; phiên cha hoặc chủ dự án nên mở hai trang đó để đối chiếu trước khi duyệt.
 
 | | Game tô màu top (tô theo số, tranh điểm ảnh) | Chip Tô Rừng |
 |---|---|---|
-| Hình | Tranh màu chi tiết, nhiều bảng màu | Một màu mực trên giấy kem kiểu sách tô; hình bóng sạch, nảy và sáng viền khi hiện; hoa văn theo chương. Kém hơn về độ chi tiết và số màu |
+| Hình | Tranh màu chi tiết, nhiều bảng màu, hình hiện ra là tranh vẽ đầy đủ | Một màu mực trên giấy kem kiểu sách tô; hoa văn có chủ ý theo chương; hình hiện ra kiểu kính màu có chi tiết trắng. **Kém hơn rõ** về số màu và độ chi tiết của hình hiện ra; ngang về độ sạch của nét |
+| Học qua chơi | Thường không có | Mỗi con một câu kiến thức đã chọn lọc |
 | Mục tiêu | Tô hết theo số, không có điểm | Tô + đoán con vật + tìm tim; có điểm, sao, tranh của ngày, Thách bạn |
 | Quảng cáo, mở khoá trả tiền | Thường có | Không |
 
 | | Game nonogram top | Chip Tranh Ô Số |
 |---|---|---|
 | Luật, điều khiển | Tô/gạch, kéo, có mạng hoặc kiểm lỗi | Như vậy, có kiểm lỗi tức thì (+10 giây thay vì mất mạng), tự gạch khi xong hàng, gợi ý miễn phí có phạt giờ |
-| Màn | Hàng nghìn màn, nhiều màu | 36 màn một màu, **mỗi màn được kiểm lời giải duy nhất và giải được không cần đoán** |
-| Hình hiện ra | Tranh điểm ảnh | Tranh điểm ảnh + hình bóng vector cùng con ở màn kết quả |
+| Màn | Hàng nghìn màn, có bản giải đố nhiều màu | 36 màn, giải bằng một màu rồi hiện tranh 3–5 màu; **mỗi màn được kiểm lời giải duy nhất và giải được không cần đoán**. Kém xa về số màn |
+| Hình hiện ra | Tranh điểm ảnh màu | Tranh điểm ảnh màu nổi lên theo làn sóng, nền cảnh, thẻ kiến thức, hình mượt cùng con ở kết quả. Tranh 10×10–12×12 còn thô hơn tranh vẽ tay của game top |
 
 ## 5. Kỹ thuật (cổng 4)
 
-- Tải đầu (trang, `shell.css`, `g9k.js`, `shell.js`, `fx.js`, `animal-shapes.js`, lõi, giao diện): **A 120 kB, 38 kB gzip**; **B 105 kB, 34 kB gzip**; `chip-kit.js` (35 kB) tải sau khung hình đầu. Không có ảnh, font hay âm thanh tải về. Mục tiêu < 1 MB: đạt, test giữ dưới 150 kB / 50 kB gzip.
+- Tải đầu (trang, `shell.css`, `g9k.js`, `shell.js`, `fx.js`, `animal-shapes.js`, lõi, giao diện): **A 136 kB, 44 kB gzip**; **B 126 kB, 40 kB gzip**; `chip-kit.js` (35 kB) tải sau khung hình đầu. Không có ảnh, font hay âm thanh tải về. Mục tiêu < 1 MB: đạt, test giữ dưới 150 kB / 50 kB gzip.
 - Dựng một tranh A (hoa văn, raster, tách vùng, khoảng cách) mất khoảng 15–30 ms trên máy chạy thử.
 - Không gọi mạng ra ngoài: test chặn `http(s)://`, `fetch(`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, `import(` trong các tệp game.
 - Tạm dừng khi chuyển tab: vòng vẽ không xin khung mới khi `document.hidden`, đồng hồ `Clock` không đếm khi ẩn, `fx.js` tạm dừng âm thanh.
@@ -155,8 +173,10 @@ So theo trang và mô tả của game top cùng thể loại trên cổng web (m
 
 ## 6. Chưa đạt, việc sau
 
+- **WebKit (Safari iPhone) chưa thử**: máy làm việc chỉ có Chromium; môi trường dặn không chạy `playwright install` nên không cài WebKit. CI của repo có WebKit (`MOBILE_ENGINES`), nên `tests/mobile/reveal-games.test.mjs` sẽ chạy WebKit ở đó.
+- **Chưa so ảnh cạnh ảnh với game top** (mạng chặn Poki/CrazyGames), xem §4.
 - **Chữ trong game mới có tiếng Việt và tiếng Anh** (`T()` của `shell.js`); tên game đã đủ 12 ngôn ngữ. Chip Taxi có bảng chữ 12 ngôn ngữ; làm tương tự cho hai game này ở đợt sau.
-- Game A: hình bóng một màu, kém game tô màu top về số màu và độ chi tiết. Viền con vật vẫn đoán được trước khi tô xong ở vài tranh (đã thêm "bụi" cùng nét để che bớt).
-- Game B: chỉ 36 màn một màu; một số tranh 10×10 có hàng trống ở mép (dễ hơn). Trên điện thoại cầm dọc còn khoảng trống trên/dưới bàn vì bàn vuông.
+- Game A: hình hiện ra một màu (kính màu), kém game tô màu top về số màu và độ chi tiết. Hoa văn đều và thưa hơn nên viền con vật dễ đoán hơn trước khi tô xong; vài tranh chỉ còn 6–7 chấm (mèo, đại bàng, bò Tây Tạng).
+- Game B: chỉ 36 màn; tranh 10×10 và 12×12 tự sinh còn thô (cừu, dê núi, ốc sên); một số tranh 10×10 có hàng trống ở mép (dễ hơn). Trên điện thoại cầm dọc còn khoảng trống trên/dưới bàn vì bàn vuông.
 - Raster của Game A dùng `Math.sin/cos`; trình duyệt khác nhau có thể lệch ở chữ số cuối, hiếm khi làm một vùng mảnh tách/gộp khác đi (không ảnh hưởng luật, chỉ có thể lệch một chấm giữa hai máy).
 - Chỉ chạy `tests/mobile/reveal-games.test.mjs` (4/4 đạt trên bản build), chưa chạy cả bộ `test:mobile`; chỉ thử Chromium, chưa thử WebKit (Safari iPhone).

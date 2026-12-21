@@ -56,9 +56,9 @@
     }
 
     // ─── State ───────────────────────────────────────────────────────────────
-    var lv = null, sol = null, cl = null, n = 0, cells = null, auto = null, born = null, wrong = [];
+    var lv = null, sol = null, cl = null, n = 0, cells = null, auto = null, born = null, wrong = [], floats = [];
     var mistakes = 0, hints = 0, playing = false, solved = false, solvedAt = 0, hintAt = null, dailyKey = null, ink = '#1d5a6a';
-    var mode = 'fill', cursor = [0, 0], hover = null;
+    var mode = 'fill', cursor = [0, 0], hover = null, pal = null;
     var clock = Clock(function (ms) { $('time').textContent = clockText(Math.floor(ms / 1000)); });
 
     // ─── Geometry and drawing ────────────────────────────────────────────────
@@ -95,6 +95,11 @@
             if (sol.cells[at] === 1 && cells[at] !== 1) return false;
         }
         return true;
+    }
+    function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+    function mix(a, b, t) {
+        var p = hex(a), q = hex(b);
+        return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(p[i] + (q[i] - p[i]) * t); }).join(',') + ')';
     }
     function rounded(x, y, w, h, r) {
         ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
@@ -139,17 +144,25 @@
         ctx.globalAlpha = 1 - rv;
         ctx.fillRect(gx(0), gy(0), n * cs, n * cs);
         ctx.globalAlpha = 1;
+        // The scene behind the coloured picture fades in.
+        if (solved && pal) {
+            ctx.globalAlpha = rv; ctx.fillStyle = pal.bg;
+            rounded(gx(0) - 4, gy(0) - 4, n * cs + 8, n * cs + 8, 14); ctx.fill();
+            ctx.globalAlpha = 1;
+        }
         for (y = 0; y < n; y++) for (x = 0; x < n; x++) {
-            var at = y * n + x, v = cells[at], cx = gx(x), cy = gy(y);
+            var at = y * n + x, v = cells[at], cx = gx(x), cy = gy(y), wave = 0;
             var show = solved ? sol.cells[at] === 1 : v === 1;
             if (show) {
                 var age = born[at] ? (now - born[at]) / 220 : 1, sc = reduce || age >= 1 ? 1 : 0.55 + 0.45 * Math.sin(Math.min(1, age) * Math.PI * 0.5) + Math.sin(Math.min(1, age) * Math.PI) * 0.12;
                 if (solved) {
-                    var wave = Math.max(0, Math.min(1, rv * 2.2 - (x + y) / (2 * n)));
+                    wave = Math.max(0, Math.min(1, rv * 2.2 - (x + y) / (2 * n)));
                     sc = 1 + Math.sin(wave * Math.PI) * 0.18;
                 }
                 var inset = solved ? 0 : 1.2, w = (cs - inset * 2) * sc;
                 ctx.fillStyle = ink;
+                // Solved: each cell turns to the animal's own colour as the wave passes it.
+                if (solved && pal) ctx.fillStyle = mix(ink, pal.pal[+(sol.colours.charAt(at)) || 0], wave);
                 rounded(cx + cs / 2 - w / 2, cy + cs / 2 - w / 2, w, w, solved ? cs * 0.12 * (1 - rv) : Math.min(5, cs * 0.18));
                 ctx.fill();
                 if (!solved) { ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(cx + inset + 2, cy + inset + 2, w - 6, Math.max(2, w * 0.14)); }
@@ -180,13 +193,23 @@
             ctx.strokeStyle = '#f0a030'; ctx.lineWidth = 3;
             ctx.strokeRect(gx(cursor[0]) + 1.5, gy(cursor[1]) + 1.5, cs - 3, cs - 3);
         }
+        // "+10 s" rises from the wrong cell, clear on any background.
+        floats = floats.filter(function (q) { return now - q.t < 1000; });
+        floats.forEach(function (q) {
+            var tt = (now - q.t) / 1000, tx = Math.max(40, Math.min(W - 40, q.x)), ty = Math.max(16, q.y - 6 - tt * 22);
+            ctx.globalAlpha = Math.min(1, (1 - tt) * 2.5);
+            ctx.font = '800 17px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(q.text, tx, ty);
+            ctx.fillStyle = '#c63d31'; ctx.fillText(q.text, tx, ty);
+            ctx.globalAlpha = 1;
+        });
         if (hintAt && !solved) {
             var ht = ((now - hintAt.t) % 1000) / 1000;
             ctx.strokeStyle = 'rgba(240,160,48,' + (1 - ht).toFixed(3) + ')'; ctx.lineWidth = 3;
             var grow = ht * cs * 0.5;
             ctx.strokeRect(gx(hintAt.x) - grow, gy(hintAt.y) - grow, cs + grow * 2, cs + grow * 2);
         }
-        return rv < 1 || wrong.length > 0 || (hintAt && now - hintAt.t < 3000) || born.some(function (b) { return b && now - b < 260; });
+        return rv < 1 || wrong.length > 0 || floats.length > 0 || (hintAt && now - hintAt.t < 3000) || born.some(function (b) { return b && now - b < 260; });
     }
     var raf = 0, dirty = true;
     function frame(now) {
@@ -207,6 +230,8 @@
         quit();
         lv = level; dailyKey = level.date ? 'd' + level.date.replace(/-/g, '') : null;
         sol = G.parse(level); cl = G.clues(sol); n = sol.n;
+        sol.colours = (level.c || '').replace(/\//g, '');
+        var an = animal(level.a); pal = an ? { pal: an.pal, bg: an.bg } : null;
         cells = new Int8Array(n * n).fill(-1); auto = new Uint8Array(n * n); born = new Array(n * n).fill(0); wrong = [];
         mistakes = 0; hints = 0; solved = false; solvedAt = 0; hintAt = null; cursor = [0, 0];
         ink = STAGE[level.stage].ink;
@@ -216,6 +241,7 @@
         $('stageName').textContent = level.date ? T('Tranh của ngày', 'Puzzle of the day') + ' · ' + n + '×' + n : stageName(level.stage) + ' · ' + T('Tranh ', 'Picture ') + (level.no + 1);
         $('lvName').textContent = '? ? ?';
         $('banner').classList.remove('on');
+        var oldCard = document.querySelector('.fact'); if (oldCard) oldCard.remove();
         coach(level.no === 0 && !level.date
             ? T('Số bên cạnh mỗi hàng, trên mỗi cột là <b>độ dài các đoạn ô tô</b>, theo thứ tự. Thử hàng có số 5 trước!', 'The numbers give the <b>runs of filled cells</b> in each row and column, in order. Start with the 5s!')
             : T('Tô đúng các ô theo gợi ý số. Gạch ✕ ô chắc chắn trống.', 'Fill the cells the numbers ask for. Cross ✕ the cells that must stay empty.'));
@@ -257,8 +283,7 @@
                 wrong.push({ x: x, y: y, t: performance.now() });
                 $('miss').textContent = mistakes; $('miss').classList.add('bad'); bump('miss');
                 FX.shake(board); FX.sound('bad');
-                var r = board.getBoundingClientRect();
-                FX.float(e ? e.clientX : r.left + (gx(x) + cs / 2) * r.width / W, (e ? e.clientY : r.top + gy(y) * r.height / H) - 10, T('+10 giây', '+10 s'), '#e0584b', 18);
+                floats.push({ x: gx(x) + cs / 2, y: gy(y), t: performance.now(), text: T('+10 giây', '+10 s') });
                 settle(); need();
                 return false;
             }
@@ -380,11 +405,30 @@
         var r = board.getBoundingClientRect();
         setTimeout(function () { FX.confetti(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, '#f0a030', 24); }, reduce ? 0 : 700);
         $('lvName').textContent = animalName(lv.a);
-        var bn = $('banner'); bn.textContent = animalName(lv.a) + ' !';
+        var bn = $('banner'); bn.textContent = animalName(lv.a) + '!';
         setTimeout(function () { bn.classList.add('on'); }, reduce ? 0 : 900);
         coach(T('Bức tranh là <b>' + animalName(lv.a) + '</b>!', 'The picture is a <b>' + animalName(lv.a) + '</b>!'));
         need(); side();
-        setTimeout(function () { bn.classList.remove('on'); result(score, stars, sec, record, prev); }, reduce ? 300 : 2300);
+        var mine = lv;
+        setTimeout(function () {
+            bn.classList.remove('on');
+            if (lv !== mine) return;
+            factCard(function () { result(score, stars, sec, record, prev); });
+        }, reduce ? 300 : 2300);
+    }
+
+    /** The animal's card: the coloured picture, its name and one short true fact. */
+    function factCard(next) {
+        var a = animal(lv.a), card = document.createElement('div');
+        card.className = 'fact';
+        card.setAttribute('role', 'dialog');
+        card.innerHTML = '<canvas width="168" height="168"></canvas><div><small>' + T('Bạn có biết?', 'Did you know?') + '</small><b>' + animalName(lv.a) + '</b><p>' + (a ? T(a.fact[0], a.fact[1]) : '') + '</p>' +
+            '<button type="button" class="go">' + T('Xem kết quả', 'See the result') + ' →</button></div>';
+        document.body.appendChild(card);
+        drawPixels(card.querySelector('canvas'), lv, true);
+        var go = card.querySelector('button');
+        go.onclick = function () { card.remove(); next(); };
+        go.focus({ preventScroll: true });
     }
 
     var cover = null;
@@ -399,18 +443,27 @@
             c.fillText(p.n + '×' + p.n, w / 2, w / 2);
             return;
         }
-        c.fillStyle = STAGE[level.stage].ink;
-        for (var k = 0; k < p.n * p.n; k++) if (p.cells[k]) c.fillRect(m + (k % p.n) * s, m + Math.floor(k / p.n) * s, s + 0.4, s + 0.4);
+        var a = animal(level.a), cols = (level.c || '').replace(/\//g, '');
+        if (a) { c.fillStyle = a.bg; c.fillRect(0, 0, w, w); }
+        for (var k = 0; k < p.n * p.n; k++) if (p.cells[k]) {
+            c.fillStyle = a ? a.pal[+cols.charAt(k) || 0] : STAGE[level.stage].ink;
+            c.fillRect(m + (k % p.n) * s, m + Math.floor(k / p.n) * s, s + 0.4, s + 0.4);
+        }
     }
-    function drawShape(cv, id, color) {
+    /** The animal as a smooth picture in its own colours, for the result card. */
+    function drawShape(cv, id) {
         var c = cv.getContext('2d'), w = cv.width, a = animal(id);
-        c.fillStyle = '#f6f0e1'; c.fillRect(0, 0, w, w);
+        c.fillStyle = a ? a.bg : '#f6f0e1'; c.fillRect(0, 0, w, w);
         if (!a) return;
         var poly = S.polygons(a), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
         poly.solid.forEach(function (pl) { pl.forEach(function (q) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); });
-        var k = w * 0.8 / Math.max(x1 - x0, y1 - y0), size = 100 * k;
-        c.fillStyle = color;
-        S.fill(c, poly, w / 2 - (x0 + x1) / 2 * k, w / 2 - (y0 + y1) / 2 * k, size);
+        var k = w * 0.8 / Math.max(x1 - x0, y1 - y0), ox = w / 2 - (x0 + x1) / 2 * k, oy = w / 2 - (y0 + y1) / 2 * k;
+        function trace(polys) {
+            c.beginPath();
+            polys.forEach(function (pl) { pl.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](ox + q[0] * k, oy + q[1] * k); }); c.closePath(); });
+        }
+        poly.painted.forEach(function (part) { c.fillStyle = a.pal[part.colour] || a.pal[0]; trace(part.polys); c.fill('nonzero'); });
+        c.fillStyle = a.bg; trace(poly.holes); c.fill('nonzero');
     }
     function result(score, stars, sec, record, prev) {
         closeCover();
@@ -427,7 +480,7 @@
         document.body.appendChild(cover);
         var cvs = cover.querySelectorAll('canvas');
         drawPixels(cvs[0], lv, true);
-        drawShape(cvs[1], lv.a, STAGE[lv.stage].ink);
+        drawShape(cvs[1], lv.a);
         var go = cover.querySelector('.go');
         go.onclick = function () {
             closeCover();

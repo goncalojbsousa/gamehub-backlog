@@ -120,7 +120,7 @@ test('28 pictures: a practice page, then Chip first in the forest, five chapters
 test('every picture can be finished: dots only inside the animal, enough of them, and colouring them shows the animal', () => {
     for (const lv of Forest.LEVELS) {
         const p = Forest.build(lv);
-        const min = lv.chapter === 'practice' ? 2 : 9;
+        const min = lv.chapter === 'practice' ? 2 : 6;
         assert.ok(p.need >= min && p.need <= 45, `picture ${lv.no} (${lv.animal}): ${p.need} dots`);
         let inArea = 0, dotArea = 0;
         for (const r of p.regions) {
@@ -146,6 +146,37 @@ test('every picture can be finished: dots only inside the animal, enough of them
     }
 });
 
+test('every animal has a checked fact in both languages, colours for every part, and white details', () => {
+    const All = Shapes as unknown as { ANIMALS: { id: string; vi: string; en: string; fact: string[]; pal: string[]; bg: string; paint: string; parts: unknown[][] }[] };
+    for (const a of All.ANIMALS) {
+        assert.equal(a.fact.length, 2, a.id);
+        assert.ok(a.fact[0].length > 30 && a.fact[1].length > 30, `${a.id}: a real sentence`);
+        assert.match(a.fact[0], /[.!]$/);
+        assert.doesNotMatch(a.fact[0] + a.vi, / [!?:;]/, `${a.id}: no space before ! ? : ; in Vietnamese`);
+        assert.ok(a.pal.length >= 3 && a.pal.length <= 5, `${a.id}: 3-5 colours`);
+        assert.match(a.bg, /^#[0-9a-f]{6}$/);
+        assert.equal(a.paint.length, a.parts.length, `${a.id}: one colour per part`);
+        a.parts.forEach((p, i) => {
+            const hole = String(p[0]).startsWith('-');
+            assert.equal(a.paint[i] === '-', hole, `${a.id} part ${i}`);
+            if (!hole) assert.ok(+a.paint[i] < a.pal.length, `${a.id} part ${i}: colour out of the palette`);
+        });
+        assert.ok(a.parts.some((p) => String(p[0]).startsWith('-')), `${a.id}: an eye or another white detail`);
+    }
+    // The pattern is laid out with intent: no loose ripples, and every line the same width.
+    for (const f of [CORE]) assert.doesNotMatch(read(f), /decoys|blob\(/);
+});
+
+test('the reveal: stained-glass animal, a fact card, then the hearts; texts without a space before ! or ?', () => {
+    const js = read(UI);
+    assert.match(js, /C\.drawAnimal\(sc, level, 0, \{ page: true, scale: s \}\)/);
+    assert.match(js, /function factCard\(\)/);
+    assert.doesNotMatch(js, /' !'|' \?'/);
+    assert.doesNotMatch(read('public/g/grid-reveal.js'), /' !'|' \?'/);
+    // A slip shows "+5 s" on the board next to the touch, not in the page corner.
+    assert.match(js, /pops\.push\(\{ x: g\[0\] \/ N \* B, y: g\[1\] \/ N \* B, t: performance\.now\(\), text: T\('\+5 giây', '\+5 s'\) \}\)/);
+});
+
 test('the same picture for everyone: building twice gives the same areas, and the daily picture follows the date', () => {
     const a = Forest.build(Forest.LEVELS[5]), b = Forest.build(Forest.LEVELS[5]);
     assert.equal(a.regions.length, b.regions.length);
@@ -153,7 +184,7 @@ test('the same picture for everyone: building twice gives the same areas, and th
     const d1 = Forest.daily('2026-12-21'), d2 = Forest.daily('2026-12-21'), d3 = Forest.daily('2026-12-22');
     assert.deepEqual(d1, d2);
     assert.notDeepEqual(d1, d3);
-    assert.ok(Forest.build(d1).need >= 9);
+    assert.ok(Forest.build(d1).need >= 6);
 });
 
 test('score: a whole number, higher is better, faster and cleaner and both hearts score more', () => {

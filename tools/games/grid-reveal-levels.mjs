@@ -18,19 +18,20 @@ const CORE = new URL('../../public/g/grid-reveal-core.js', import.meta.url);
 const show = process.argv.includes('--show');
 
 const HAND = [
-    { a: 'fish', stage: 'warm', g: '..##./#.###/#####/#.###/..##.' },
-    { a: 'cat', stage: 'warm', g: '#...#/##.##/#####/#.#.#/.###.' },
+    { a: 'fish', stage: 'warm', g: '..#../#.##./#####/#.##./..#..', c: '..1../1.00./10000/1.00./..1..' },
+    { a: 'cat', stage: 'warm', g: '#...#/##.##/#####/#.#.#/.###.', c: '0...0/00.00/00000/0.0.0/.030.' },
+    { a: 'cat', stage: 'small', g: '#...#...../#####...../#.#.#...../#####...../.###....#./.####...#./######..#./#######.#./########../#######...', c: '0...0...../00000...../0.0.0...../00300...../.000....0./.0110...0./001100..0./0011100.0./00111000../0000000...' },
 ];
 // [animal, size, stage]: candidates in order; the first that solve by logic are kept.
 const PLAN = [
-    ['duck', 8, 'warm'], ['turtle', 8, 'warm'], ['fish', 8, 'warm'],
-    ['fish', 10, 'small'], ['duck', 10, 'small'], ['turtle', 10, 'small'], ['cat', 10, 'small'], ['rabbit', 10, 'small'], ['sheep', 10, 'small'],
-    ['seal', 10, 'small'], ['bear', 10, 'small'], ['swan', 10, 'small'], ['carp', 10, 'small'], ['crab', 10, 'small'], ['butterfly', 10, 'small'],
-    ['octopus', 10, 'small'], ['snail', 10, 'small'], ['hedgehog', 10, 'small'],
-    ['chip', 12, 'mid'], ['squirrel', 12, 'mid'], ['sheep', 12, 'mid'], ['butterfly', 12, 'mid'], ['horse', 12, 'mid'], ['crab', 12, 'mid'], ['octopus', 12, 'mid'],
-    ['goat', 12, 'mid'], ['wolf', 12, 'mid'], ['deer', 12, 'mid'], ['rooster', 12, 'mid'], ['bear', 12, 'mid'],
-    ['deer', 15, 'big'], ['rooster', 15, 'big'], ['yak', 15, 'big'], ['leopard', 15, 'big'], ['octopus', 15, 'big'],
-    ['butterfly', 15, 'big'], ['crab', 15, 'big'], ['squirrel', 15, 'big'], ['horse', 15, 'big'], ['wolf', 15, 'big'], ['chip', 15, 'big'], ['seahorse', 15, 'big'],
+    ['duck', 8, 'warm'], ['fish', 8, 'warm'], ['snail', 8, 'warm'],
+    ['fish', 10, 'small'], ['duck', 10, 'small'], ['rabbit', 10, 'small'], ['snail', 10, 'small'], ['butterfly', 10, 'small'],
+    ['crab', 10, 'small'], ['octopus', 10, 'small'], ['sheep', 10, 'small'], ['bear', 10, 'small'], ['carp', 10, 'small'], ['seal', 10, 'small'],
+    ['swan', 10, 'small'], ['hedgehog', 10, 'small'],
+    ['chip', 12, 'mid'], ['squirrel', 12, 'mid'], ['horse', 12, 'mid'], ['rooster', 12, 'mid'], ['wolf', 12, 'mid'], ['goat', 12, 'mid'],
+    ['dolphin', 12, 'mid'], ['heron', 12, 'mid'], ['rabbit', 12, 'mid'], ['deer', 12, 'mid'], ['butterfly', 12, 'mid'], ['crab', 12, 'mid'], ['octopus', 12, 'mid'],
+    ['chip', 15, 'big'], ['deer', 15, 'big'], ['rooster', 15, 'big'], ['yak', 15, 'big'], ['leopard', 15, 'big'], ['bear', 15, 'big'],
+    ['seahorse', 15, 'big'], ['squirrel', 15, 'big'], ['horse', 15, 'big'], ['wolf', 15, 'big'], ['octopus', 15, 'big'], ['swan', 15, 'big'],
 ];
 const WANT = { warm: 4, small: 12, mid: 10, big: 10 }; // 36 levels
 
@@ -59,10 +60,10 @@ function raster(animal, n, fit, dx, dy, th) {
     const shape = Shapes.polygons(animal), holes = holeOnly(shape), thin = thinParts(animal);
     const [x0, y0, x1, y1] = bbox(shape), side = Math.max(x1 - x0, y1 - y0) / fit;
     const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cell = side / n;
-    const rows = [];
+    const rows = [], crows = [];
     let error = 0;
     for (let y = 0; y < n; y++) {
-        let row = '';
+        let row = '', crow = '';
         for (let x = 0; x < n; x++) {
             let inn = 0, hole = 0, slim = 0;
             for (let sy = 0; sy < 5; sy++) for (let sx = 0; sx < 5; sx++) {
@@ -72,11 +73,23 @@ function raster(animal, n, fit, dx, dy, th) {
             }
             const on = (inn >= th * 25 || slim >= 6) && hole < 7;
             row += on ? '#' : '.';
+            // The colour of a filled cell: the colour most of its samples inside the animal have.
+            if (on) {
+                const votes = {};
+                for (let sy = 0; sy < 5; sy++) for (let sx = 0; sx < 5; sx++) {
+                    const px = cx - side / 2 + (x + dx + (sx + 0.5) / 5) * cell, py = cy - side / 2 + (y + dy + (sy + 0.5) / 5) * cell;
+                    const k = Shapes.colourAt(shape, px, py);
+                    if (k >= 0) votes[k] = (votes[k] || 0) + 1;
+                }
+                const best = Object.keys(votes).sort((a, b) => votes[b] - votes[a] || a - b)[0];
+                crow += best === undefined ? '0' : best;
+            } else crow += '.';
             error += Math.abs((on ? 1 : 0) - inn / 25);
         }
         rows.push(row);
+        crows.push(crow);
     }
-    return { g: rows.join('/'), error };
+    return { g: rows.join('/'), c: crows.join('/'), error };
 }
 
 function check(g) {
@@ -92,7 +105,8 @@ for (const h of HAND) {
     if (!check(h.g)) throw new Error('hand-made ' + h.a + ' does not solve by logic');
     levels.push(h);
 }
-const count = { warm: HAND.length, small: 0, mid: 0, big: 0 };
+const count = { warm: 0, small: 0, mid: 0, big: 0 };
+for (const h of HAND) count[h.stage]++;
 const used = new Set(levels.map((l) => l.g));
 for (const [id, n, stage] of PLAN) {
     if (count[stage] >= WANT[stage]) continue;
@@ -104,13 +118,13 @@ for (const [id, n, stage] of PLAN) {
                 const r = raster(animal, n, fit, dx, dy, th);
                 // A smaller picture in the frame is a little worse: it wastes cells.
                 const cost = r.error + (1 - fit) * n * 4;
-                if (cost < best && !used.has(r.g) && check(r.g)) { got = r.g; best = cost; }
+                if (cost < best && !used.has(r.g) && check(r.g)) { got = r; best = cost; }
             }
         }
     }
     if (!got) { console.log('skip', id, n); continue; }
-    used.add(got);
-    levels.push({ a: id, stage, g: got });
+    used.add(got.g);
+    levels.push({ a: id, stage, g: got.g, c: got.c });
     count[stage]++;
 }
 const order = ['warm', 'small', 'mid', 'big'];
@@ -118,7 +132,7 @@ levels.sort((a, b) => order.indexOf(a.stage) - order.indexOf(b.stage) || a.g.len
 for (const s of order) if (count[s] < WANT[s]) console.log(`only ${count[s]} of ${WANT[s]} levels for ${s}`);
 
 if (show) for (const l of levels) console.log(`\n${l.a} ${l.stage}\n` + l.g.split('/').map((r) => r.replace(/#/g, '██').replace(/\./g, '··')).join('\n'));
-const block = 'var LEVELS = [\n' + levels.map((l) => `        { a: '${l.a}', stage: '${l.stage}', g: '${l.g}' },`).join('\n') + '\n    ];';
+const block = 'var LEVELS = [\n' + levels.map((l) => `        { a: '${l.a}', stage: '${l.stage}', g: '${l.g}', c: '${l.c}' },`).join('\n') + '\n    ];';
 const src = readFileSync(CORE, 'utf8');
 const out = src.replace(/(\/\* LEVELS:BEGIN[^\n]*\n)[\s\S]*?(\n\s*\/\* LEVELS:END \*\/)/, `$1    ${block}$2`);
 writeFileSync(CORE, out);
