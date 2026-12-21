@@ -39,6 +39,7 @@ const APPROVED = new Set(
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
     complete current role unlink
+    press screenshots desktop phone dark texts release boilerplate
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     taxi head top`.split(/\s+/).filter(Boolean),
@@ -60,6 +61,9 @@ const EXCEPTIONS: Record<string, string> = {
     fx: 'Effects helper public/g/fx.js.',
     bg: 'Background (login-bg.webp).',
     '3d': 'Three-dimensional.',
+    game9k: 'The brand name itself, in the press kit file names (public/press/game9k-logo-light.svg…).',
+    vi: 'Language code (ISO 639-1) of a press text, public/press/texts/*-vi.txt.',
+    en: 'Language code (ISO 639-1) of a press text, public/press/texts/*-en.txt.',
     '2d': 'Two-dimensional (chess-board-2d.js, the flat chess board).',
     // Mã ngôn ngữ ISO 639-1 (chuẩn web, như tiền tố /en, /ja của trang): bảng chữ tải riêng của game tự làm,
     // vd. public/g/chip-courier/locales/ja.js (docs/nghiep-vu/59-chip-giao-hang.md, mục "Đa ngôn ngữ").
@@ -80,7 +84,7 @@ const BANNED = [/three-?body/, /\b3-?body/, /tam-?the/, /trisolar/, /casino/, /g
 const CLEAN = /^[a-z0-9][a-z0-9.-]*$/;
 
 /** File types: the extension is not a word. */
-const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|woff2)$/;
+const EXTENSION = /\.(html|js|css|json|png|jpg|webp|svg|ico|txt|xml|map|wasm|glb|mp3|ogg|woff2|zip)$/;
 
 function words(segment: string): string[] {
     return segment.replace(EXTENSION, '').split(/[-.]/).filter((w) => w && !/^\d+$/.test(w));

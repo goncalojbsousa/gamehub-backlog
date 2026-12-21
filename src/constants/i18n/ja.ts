@@ -6128,6 +6128,12 @@ const ja: Catalogue = {
         "ゲームを送信しました。{max} 営業日以内に担当者が返答します。下のステータスとフィードバックを確認してください。",
     "studio.err.rights":
         "権利の項目がまだ未完了です。「権利の衝突なし」にチェックし、規約に同意してください。オープンソースのゲームは受け入れ可能なライセンスが必要です。",
+    "footer.press":
+        "プレス",
+    "seo.press.title":
+        "プレスキット",
+    "seo.press.description":
+        "Game9K の概要、ロゴ、マスコットの Chip、スクリーンショット、紹介文、プレスリリース。Game9K はベトナム発の無料 HTML5 ゲームポータルです。",
     "chipShip.label":
         "Chip の 9KShip：うしろに引いて離すと、ゲームのマスに星が飛びます。矢印キーと Enter でも操作できます",
     "chipShip.fold":

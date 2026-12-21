@@ -6128,6 +6128,12 @@ const ko: Catalogue = {
         "게임을 보냈습니다. 검토자가 영업일 기준 {max}일 안에 답합니다. 아래에서 상태와 피드백을 확인하세요.",
     "studio.err.rights":
         "권리 항목이 아직 남았습니다. \"권리 충돌 없음\"을 체크하고 약관에 동의하세요. 오픈 소스 게임은 허용되는 라이선스가 필요합니다.",
+    "footer.press":
+        "언론",
+    "seo.press.title":
+        "보도 자료 키트",
+    "seo.press.description":
+        "Game9K 기본 정보, 로고, 마스코트 Chip, 스크린샷, 소개 문구와 보도 자료. Game9K는 베트남의 무료 HTML5 게임 포털입니다.",
     "chipShip.label":
         "Chip의 9KShip: 뒤로 당겼다 놓으면 게임 칸으로 별이 날아가요. 화살표 키와 Enter로도 할 수 있어요",
     "chipShip.fold":

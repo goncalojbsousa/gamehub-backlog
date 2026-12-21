@@ -172,6 +172,8 @@ const nextConfig = {
     // it, so a shared link could show no picture or title. Always put them in
     // <head>: the cost is waiting for generateMetadata, which these pages need anyway.
     htmlLimitedBots: /.*/,
+    // /press reads its texts from docs/press/ when the page is (re)generated: ship them with the function.
+    outputFileTracingIncludes: { '/[lang]/press': ['./docs/press/*.md'] },
     // Đường dẫn theo ngôn ngữ (doc 52): the root layout is src/app/[lang]/layout.tsx,
     // so an address that matches no page is answered by src/app/global-not-found.tsx (404).
     experimental: { globalNotFound: true },
