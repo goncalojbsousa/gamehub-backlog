@@ -204,3 +204,14 @@ test('the sign-in page and Auth.js ask the same question about Zalo', () => {
     assert.match(read('src/lib/auth/providerStatus.ts'), /zalo: isZaloReady\(\)/);
     assert.match(read('src/lib/auth/authConfig.ts'), /if \(isZaloReady\(\)\) \{\s*providers\.push\(Zalo\(/);
 });
+
+test('Zalo sits last under "Cách khác", never at the top, even once the relay is up (owner 21/12/2026)', () => {
+    const page = readFileSync(path.join(process.cwd(), 'src/app/[lang]/auth/sign-in/signin.tsx'), 'utf8');
+    const details = page.indexOf('<details');
+    const end = page.indexOf('</details>');
+    const zalo = page.indexOf('{providers.zalo && (');
+    assert.ok(details > 0 && zalo > details && zalo < end, 'the Zalo button is inside the "Cách khác" fold');
+    assert.ok(zalo > page.indexOf('{providers.steam && ('), 'Zalo comes after Steam, last in the fold');
+    assert.match(page, /const primaryCount = Number\(providers\.google\);/);
+    assert.match(page, /const hasOthers = [^;]*providers\.zalo/);
+});
