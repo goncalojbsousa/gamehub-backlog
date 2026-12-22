@@ -368,6 +368,23 @@ Các số dưới đây tới từ những thí nghiệm khác nhau, nên chỉ 
 - Tảo khỏi vi khuẩn: cùng nguyên lý, nhưng chưa có nguồn riêng cho *Chlamydomonas*. Tách không sạch hoàn toàn, nhất là vi khuẩn bám trên tế bào.
 - Tách tế bào **cùng loài** theo cỡ: làm được, nhưng cần máy ly tâm đặc biệt và thường làm ở nấm men ([Ly tâm tách cỡ, nấm men](https://pmc.ncbi.nlm.nih.gov/articles/PMC5790165/), trích đoạn). Trong game nên chỉ cho tách **loài**.
 
+## 22. Phần "Viết bài khoa học"
+
+Chín kết luận dự kiến, chưa có trong game. Không cộng vào 93 câu. Nguồn của các câu không ghi riêng nằm ở mục tương ứng phía trên.
+
+| Câu hỏi | Kết luận | Câu nên dùng hoặc ghi chú |
+| --- | --- | --- |
+| a. Tảo lục và trùng giày di chuyển bằng gì | **Đúng** | Giữ nguyên. Mục 3, 4 |
+| b. Có luôn cần hai con mới có con mới | **Đúng nhưng nên nói rõ hơn** | Luân trùng đẻ trứng: "ở nhiều loài luân trùng, con cái đẻ trứng nở ra con cái mà không cần con đực". Mục 9 |
+| c. Điểm mắt giúp gì | **Đúng** | Giữ nguyên. Mục 7 |
+| d. *Anabaena* ở nước thiếu đạm | **Đúng** | Giữ nguyên. Tế bào dị hình cho đạm và nhận lại đường từ các tế bào quang hợp (trích đoạn, [Mẫu tế bào dị hình](https://pmc.ncbi.nlm.nih.gov/articles/PMC4896711/), [Anabaena, tổng quan](https://pmc.ncbi.nlm.nih.gov/articles/PMC13784190/)) |
+| e. Thể thực khuẩn tự nhân lên một mình | **Đúng** | Giữ nguyên. Mục 6 |
+| f. Trùng giày ít đi khi có Didinium | **Đúng** | Giữ nguyên. Mục 10 |
+| g. Nhiều tế bào có luôn dài hơn một tế bào | **Đúng nhưng nên nói rõ hơn** | Thêm "có thể": "Không. Amip chỉ có một tế bào mà khi bò có thể dài khoảng 500 µm, hơn luân trùng *Philodina* có nhiều tế bào (350–400 µm)." Mục 18 |
+| h. Hết nước hoặc hết mồi có luôn chết ngay | **Đúng** | Giữ nguyên. Mục 10, 11 |
+| i. Lai có tạo ra bản gen mới | **Đúng nhưng nên nói rõ hơn** | Cần rào: trao đổi chéo ngay bên trong một gen có thể tạo bản mới (trích đoạn, [nghiên cứu ở ngô](https://pmc.ncbi.nlm.nih.gov/articles/PMC6231493/)). Câu nên dùng: "Lai chủ yếu trộn lại các bản gen đã có. Bản gen mới phần lớn bắt đầu từ đột biến." |
+| Mốc 1676: "Ông công bố bằng cách viết thư gửi Hội Hoàng gia" | **Đúng nhưng nên nói rõ hơn** | "Ông viết thư gửi Hội Hoàng gia Anh; thư được dịch và in năm 1677." Người dịch và in là Oldenburg, thư ký của Hội: "Oldenburg excerpted, translated and published as the 1677 paper" (toàn văn, [Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/)) |
+
 ## Danh sách câu Sai, để phiên sửa game làm
 
 1. **own-games.ts:226, game.js:226, 315, 357, 379, text.js:80, 84**
