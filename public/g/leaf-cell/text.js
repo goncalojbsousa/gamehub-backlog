@@ -20,7 +20,7 @@
             name: ['Lục lạp', 'Chloroplast'], unit: ['', ''], role: ['Quang hợp: ánh sáng thành đường', 'Photosynthesis: light to sugar'],
             fact: ['Lục lạp chứa diệp lục màu xanh. Các túi dẹt xếp chồng bên trong là nơi bắt ánh sáng.', 'A chloroplast holds green chlorophyll. The stacks of flat sacs inside are where light is caught.'],
             work: ['Ban ngày lục lạp cất một phần đường thành tinh bột. Ban đêm, cây Arabidopsis dùng dần và đến sáng thì hết khoảng 95%.', 'By day chloroplasts keep part of the sugar as starch. At night Arabidopsis uses it steadily, and about 95% is gone by dawn.'],
-            many: ['Lục lạp sinh thêm bằng cách phân đôi. Tế bào lá non có vài chục lục lạp, tế bào trưởng thành có thể có khoảng một trăm.', 'Chloroplasts become more by dividing. A young leaf cell has a few tens of them; a grown one can have about a hundred.'],
+            many: ['Lục lạp sinh thêm bằng cách phân đôi. Tế bào lá non có khoảng hai mươi lục lạp, tế bào trưởng thành có thể có khoảng một trăm.', 'Chloroplasts become more by dividing. A young leaf cell has about twenty of them; a grown one can have about a hundred.'],
             enzyme: ['Rubisco', 'Rubisco'], enzymeFact: ['Rubisco là enzyme gắn CO₂ để làm đường. Nó thuộc nhóm protein nhiều nhất trên Trái Đất.', 'Rubisco is the enzyme that fixes CO₂ to make sugar. It is among the most abundant proteins on Earth.'],
         },
         golgi: {
@@ -33,7 +33,7 @@
         membrane: {
             name: ['Màng sinh chất', 'Plasma membrane'], unit: ['kênh', 'channels'], role: ['Cho chất ra vào có chọn lọc', 'Lets things in and out, selectively'],
             fact: ['Màng sinh chất gồm hai lớp phospholipid có gắn protein, dày chưa tới một phần trăm micrômét.', 'The plasma membrane is two layers of phospholipid with proteins in it, less than a hundredth of a micrometre thick.'],
-            work: ['CO₂ và O₂ khuếch tán thẳng qua màng. Nước thẩm thấu, phần nhiều qua kênh aquaporin. Hai cách này không tốn ATP.', 'CO₂ and O₂ diffuse straight through the membrane. Water moves by osmosis, much of it through aquaporin channels. Neither costs ATP.'],
+            work: ['CO₂ và O₂ khuếch tán thẳng qua màng. Nước thẩm thấu qua màng, và đi nhanh hơn nhiều nhờ kênh aquaporin. Hai cách này không tốn ATP.', 'CO₂ and O₂ diffuse straight through the membrane. Water crosses by osmosis, much faster through aquaporin channels. Neither costs ATP.'],
             many: ['Màng rộng thêm nhờ các túi nhỏ từ Golgi tới nhập vào.', 'The membrane grows when small bags from the Golgi join it.'],
             enzyme: ['Bơm proton', 'Proton pump'], enzymeFact: ['Bơm này dùng ATP đẩy H⁺ ra ngoài. H⁺ chảy ngược vào kéo theo nitrate. Đó là vận chuyển chủ động.', 'This pump uses ATP to push H⁺ out. As H⁺ flows back in, it brings nitrate along. That is active transport.'],
         },
@@ -53,15 +53,15 @@
         },
         vacuole: {
             name: ['Không bào', 'Vacuole'], unit: ['phần nước', 'parts of water'], role: ['Chứa nước, giúp tế bào lớn lên', 'Holds water, lets the cell grow'],
-            fact: ['Không bào trung tâm chứa nước, ion và nhiều chất khác. Ở tế bào lá non nó chiếm khoảng một phần ba; ở tế bào già có thể tới 90%.', 'The central vacuole holds water, ions and much else. In a young leaf cell it takes about a third of the space; in an old one up to 90%.'],
+            fact: ['Không bào trung tâm chứa nước, ion và nhiều chất khác. Ở tế bào lá non nó chiếm khoảng một phần ba; ở tế bào trưởng thành có thể tới 90%.', 'The central vacuole holds water, ions and much else. In a young leaf cell it takes about a third of the space; in a grown one up to 90%.'],
             work: ['Nước trong không bào ép ra thành tế bào làm lá cứng cáp. Thiếu nước thì lá héo.', 'Water in the vacuole presses on the cell wall and keeps the leaf firm. Short of water, the leaf wilts.'],
             many: ['Tế bào cây lớn lên chủ yếu nhờ không bào hút nước và phồng to.', 'A plant cell grows mostly because its vacuole takes in water and swells.'],
-            enzyme: ['Bơm của không bào', 'Vacuole pump'], enzymeFact: ['Bơm trên màng không bào dùng ATP đưa H⁺ vào trong. Nhờ vậy không bào kéo thêm được nhiều chất vào.', 'Pumps on the vacuole membrane use ATP to bring H⁺ in. This lets the vacuole draw in many other things.'],
+            enzyme: ['Bơm của không bào', 'Vacuole pump'], enzymeFact: ['Một loại bơm trên màng không bào dùng ATP đưa H⁺ vào trong. Nhờ vậy không bào kéo thêm được nhiều chất vào.', 'One kind of pump on the vacuole membrane uses ATP to bring H⁺ in. This lets the vacuole draw in many other things.'],
         },
     };
     var IONS = {
         co2: { name: ['CO₂', 'CO₂'], how: ['khuếch tán thẳng qua màng, không tốn ATP', 'diffuses straight through the membrane, no ATP needed'] },
-        water: { name: ['Nước', 'Water'], how: ['thẩm thấu, phần nhiều qua kênh aquaporin, không tốn ATP', 'moves by osmosis, much of it through aquaporins, no ATP needed'] },
+        water: { name: ['Nước', 'Water'], how: ['thẩm thấu, nhanh hơn nhiều nhờ kênh aquaporin, không tốn ATP', 'crosses by osmosis, much faster through aquaporins, no ATP needed'] },
         nitrate: { name: ['Nitrate', 'Nitrate'], how: ['vận chuyển chủ động, tế bào phải tốn ATP', 'active transport, the cell spends ATP'] },
     };
     var PLACES = {
@@ -111,7 +111,7 @@
     var ENERGY = {
         light: ['Quang hợp: ánh sáng + nước + CO₂ → đường + O₂', 'Photosynthesis: light + water + CO₂ → sugar + O₂'],
         breathe: ['Hô hấp: đường + O₂ → CO₂ + nước + ATP', 'Respiration: sugar + O₂ → CO₂ + water + ATP'],
-        atp: ['Một phân tử glucose cho khoảng 30–32 ATP theo cách tính hiện nay. Nhiều sách ghi 36–38, vì tính 3 ATP cho mỗi NADH. Game dùng 30.', 'One glucose gives about 30–32 ATP by today’s count. Many books say 36–38, counting 3 ATP for each NADH. The game uses 30.'],
+        atp: ['Một phân tử glucose cho khoảng 30–32 ATP theo cách tính hiện nay. Nhiều sách ghi 36–38, vì tính 3 ATP cho mỗi NADH và 2 cho mỗi FADH₂; cách tính nay là khoảng 2,5 và 1,5. Game dùng 30.', 'One glucose gives about 30–32 ATP by today’s count. Many books say 36–38, counting 3 ATP for each NADH and 2 for each FADH₂; today it is about 2.5 and 1.5. The game uses 30.'],
         link: ['Nối một axit amin tốn khoảng 4 ATP, nên 1 glucose đủ nối khoảng 7 axit amin.', 'Joining one amino acid costs about 4 ATP, so 1 glucose is enough for about 7.'],
         night: ['Không có ánh sáng thì lục lạp không làm đường. Tế bào dùng tinh bột đã cất ban ngày.', 'Without light the chloroplasts make no sugar. The cell uses the starch kept by day.'],
         simple: ['Đơn giản hoá, chờ tiến sĩ xác nhận: trong game mọi ATP đều dùng để dựng protein, và đường được tính thành glucose. Tế bào thật còn dùng ATP cho nhiều việc khác.', 'Simplified, awaiting an expert’s check: in the game all ATP goes into protein, and sugar is counted as glucose. A real cell spends ATP on much else.'],
@@ -127,16 +127,16 @@
         hooke: { year: '1665', who: 'Robert Hooke', did: ['Nhìn lát bần qua kính hiển vi và gọi các ô nhỏ là "cell"', 'Looked at a slice of cork through a microscope and called its small boxes "cells"'], means: ['Ông thấy vách của tế bào đã chết. Từ "tế bào" bắt đầu từ đó.', 'He saw the walls of dead cells. The word "cell" began there.'] },
         brown: { year: '1831', who: 'Robert Brown', did: ['Mô tả và đặt tên nhân tế bào khi xem các loài lan', 'Described and named the nucleus while studying orchids'], means: ['Tế bào không rỗng: bên trong có một trung tâm.', 'Cells are not empty: there is a centre inside.'] },
         flemming: { year: '1882', who: 'Walther Flemming', did: ['Xuất bản sách mô tả nhiễm sắc thể khi tế bào chia', 'Published a book describing chromosomes as a cell divides'], means: ['Người ta thấy rõ các bước của nguyên phân.', 'The steps of mitosis became clear.'] },
-        golgi: { year: '1898', who: 'Camillo Golgi', did: ['Thấy một mạng lưới trong tế bào thần kinh của cú', 'Saw a network inside nerve cells of an owl'], means: ['Nay ta gọi nó là bộ máy Golgi, và tế bào cây cũng có.', 'Today it is called the Golgi apparatus, and plant cells have it too.'] },
-        calvin: { year: '1954', who: 'Melvin Calvin, Andrew Benson, James Bassham', did: ['Công bố chu trình biến CO₂ thành đường, tìm ra nhờ nuôi tảo', 'Published the cycle that turns CO₂ into sugar, found by growing algae'], means: ['Ta biết đường trong lá được làm qua những bước nào.', 'We know the steps by which a leaf makes sugar.'] },
+        golgi: { year: '1898', who: 'Camillo Golgi', did: ['Thấy một mạng lưới trong tế bào thần kinh', 'Saw a network inside nerve cells'], means: ['Nay ta gọi nó là bộ máy Golgi, và tế bào cây cũng có.', 'Today it is called the Golgi apparatus, and plant cells have it too.'] },
+        calvin: { year: '1954', who: ['James Bassham, Andrew Benson, Melvin Calvin và cộng sự', 'James Bassham, Andrew Benson, Melvin Calvin and others'], did: ['Công bố chu trình biến CO₂ thành đường, tìm ra nhờ nuôi tảo', 'Published the cycle that turns CO₂ into sugar, found by growing algae'], means: ['Ta biết đường trong lá được làm qua những bước nào.', 'We know the steps by which a leaf makes sugar.'] },
         palade: { year: '1955', who: 'George Palade', did: ['Dùng kính hiển vi điện tử thấy các hạt rất nhỏ trong tế bào', 'Saw very small particles in cells with an electron microscope'], means: ['Các hạt đó sau này được gọi là ribosome.', 'They were later called ribosomes.'] },
         mitchell: { year: '1961', who: 'Peter Mitchell', did: ['Đề xuất rằng dòng H⁺ qua màng là nguồn năng lượng tạo ATP', 'Proposed that H⁺ flowing across a membrane gives the energy to make ATP'], means: ['Ý này đúng cho cả ty thể và lục lạp.', 'This holds for both mitochondria and chloroplasts.'] },
-        genome: { year: '2000', who: ['Nhóm Arabidopsis Genome Initiative', 'The Arabidopsis Genome Initiative'], did: ['Công bố bộ gen của Arabidopsis, cây đầu tiên được giải trình tự', 'Published the genome of Arabidopsis, the first plant to be sequenced'], means: ['Khoảng 25.500 gen được tìm thấy trong lần đầu.', 'About 25,500 genes were found in that first count.'] },
+        genome: { year: '2000', who: ['Nhóm Arabidopsis Genome Initiative', 'The Arabidopsis Genome Initiative'], did: ['Công bố bộ gen của Arabidopsis, cây đầu tiên được giải trình tự', 'Published the genome of Arabidopsis, the first plant to be sequenced'], means: ['Bài báo năm 2000 đếm được khoảng 25.500 gen.', 'The paper of 2000 counted about 25,500 genes.'] },
     };
-    // Real sizes in micrometres, as drawn in the true-to-scale view. shown: 1 = a source gives it, 0 = only an illustration.
-    var SIZES = { cell: [15, 1], chloroplast: [5, 1], nucleus: [5, 0], mitochondrion: [0.5, 1], golgi: [0.7, 1], ribosome: [0.027, 1], membrane: [0.008, 1], er: [0.08, 1] };
+    // Real sizes in micrometres, as drawn in the true-to-scale view. shown: 1 = a source gives it, 0 = an estimate.
+    var SIZES = { cell: [15, 1], chloroplast: [5, 1], nucleus: [4.5, 0], mitochondrion: [0.5, 1], golgi: [0.7, 1], ribosome: [0.027, 1], membrane: [0.008, 1], er: [0.08, 1] };
     var SCALES = [
-        { id: 'cell', field: 19, bar: 5, name: ['Cả tế bào', 'Whole cell'], note: ['Tế bào lá non rộng khoảng 13–17 µm. Lục lạp dài khoảng 5 µm. Cỡ nhân chỉ là hình minh hoạ.', 'A young leaf cell is about 13–17 µm across. Chloroplasts are about 5 µm long. The size of the nucleus is only an illustration.'] },
+        { id: 'cell', field: 19, bar: 5, name: ['Cả tế bào', 'Whole cell'], note: ['Tế bào lá non rộng khoảng 13–17 µm nếu coi là hình cầu. Lục lạp dài khoảng 5 µm. Cỡ nhân là ước lượng.', 'A young leaf cell is about 13–17 µm across if taken as a ball. Chloroplasts are about 5 µm long. The size of the nucleus is an estimate.'] },
         { id: 'middle', field: 2.4, bar: 0.5, name: ['Gần hơn', 'Closer'], note: ['Ty thể rộng 0,4–0,6 µm. Chồng Golgi dài khoảng 0,7 µm. Chấm tím bé xíu là ribosome.', 'Mitochondria are 0.4–0.6 µm wide. A Golgi stack is about 0.7 µm long. The tiny violet dots are ribosomes.'] },
         { id: 'near', field: 0.13, bar: 0.02, name: ['Rất gần', 'Very close'], note: ['Ribosome rộng 25–30 nm, màng dày khoảng 7–8 nm. 1 µm bằng 1.000 nm. Muốn thấy phải dùng kính hiển vi điện tử.', 'A ribosome is 25–30 nm wide, a membrane about 7–8 nm thick. 1 µm is 1,000 nm. Seeing them takes an electron microscope.'] },
     ];

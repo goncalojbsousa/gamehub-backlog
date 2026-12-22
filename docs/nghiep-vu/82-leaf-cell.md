@@ -2,6 +2,8 @@
 
 Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7).
 
+**Ranh giới với các phiên khác:** game này chỉ nói về bên trong một tế bào. DNA, phiên mã, dịch mã và Mendel thuộc tài liệu 84; cả cây và cả ruộng thuộc tài liệu 85. Ở đây nhân và ribosome chỉ được nhắc như bộ phận của tế bào.
+
 | | |
 | --- | --- |
 | Mã game | `g9k-leaf-cell`, chơi ở `/play/g9k-leaf-cell`, file ở `public/g/leaf-cell/` |
@@ -134,7 +136,7 @@ Người mới đạt được đúng 30 sao như người chơi lâu, ngay ở 
 ## 4. Sổ quan sát, đúng tỉ lệ, tạm dừng
 
 - **Sổ quan sát:** 8 bộ phận, mỗi bộ phận 4 điều, tổng 32. Cứ 4 điều mở một trong 8 mốc lịch sử khoa học.
-- **Đúng tỉ lệ:** ba khung nhìn có thước 5 µm, 500 nm, 20 nm. Bào quan vẽ theo cỡ thật ở 82b. **Cỡ nhân chưa có nguồn**, màn hình ghi là hình minh hoạ.
+- **Đúng tỉ lệ:** ba khung nhìn có thước 5 µm, 500 nm, 20 nm. Bào quan vẽ theo cỡ thật ở 82b. **Cỡ nhân chưa có số đo trực tiếp**, màn hình ghi là ước lượng.
 - **Kiến thức chỉ ở trang đứng yên** hoặc dòng ngắn tự tắt khi một việc vừa xảy ra. Chip không xuất hiện khi đang chơi.
 - **Vắng mặt:** nửa tốc độ, tối đa 8 giờ. Chỉnh lùi đồng hồ máy thì không được cộng.
 - **Lưu:** `localStorage`, khoá `g9k_leaf_cell_v1`. Không gửi đi đâu.
@@ -153,7 +155,7 @@ Người mới đạt được đúng 30 sao như người chơi lâu, ngay ở 
 - **Số tế bào mới trong lá** tính theo công thức của game.
 - **Hình:** bào quan có mặt cười, lục lạp "ngủ" ban đêm, đường và ATP bay ngang qua không bào, cảnh chơi không theo tỉ lệ.
 
-Game không ghi nhãn "Đã kiểm chứng kiến thức". Các câu quan trọng đã gửi cho phiên kiểm chứng; kết quả sẽ ghi vào 82b.
+Game không ghi nhãn "Đã kiểm chứng kiến thức". Phiên kiểm chứng đã soát 16 mục: 12 đúng, 4 cần sửa (đã sửa hết), không mục nào sai. Đây là soát bằng AI, chưa thay được chữ ký của tiến sĩ. Chi tiết ở 82b, mục 7.
 
 ## 6. Kỹ thuật
 

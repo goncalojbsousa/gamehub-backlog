@@ -75,7 +75,7 @@ test('the numbers of science are said as they are, and what is simplified is sai
     assert.match(X.ENERGY.atp[0], /30–32.*36–38/); assert.match(X.ENERGY.atp[1], /30–32.*36–38/);
     assert.match(X.ENERGY.simple[0], /Đơn giản hoá, chờ tiến sĩ xác nhận/); assert.match(X.FINE[0], /chờ tiến sĩ xác nhận/);
     assert.match(X.PARTS.mitochondrion.work[0], /cả ngày lẫn đêm/); assert.match(X.MITOSIS.done.fact[0], /đủ 10 nhiễm sắc thể/);
-    assert.equal(X.SIZES.nucleus[1], 0, 'no source for the nucleus: marked as an illustration');
+    assert.equal(X.SIZES.nucleus[1], 0, 'no direct measurement of the nucleus: marked as an estimate');
     assert.ok(X.SIZES.cell[0] > X.SIZES.chloroplast[0] && X.SIZES.chloroplast[0] > X.SIZES.golgi[0] && X.SIZES.golgi[0] > X.SIZES.er[0] && X.SIZES.er[0] > X.SIZES.ribosome[0] && X.SIZES.ribosome[0] > X.SIZES.membrane[0]);
 });
 
