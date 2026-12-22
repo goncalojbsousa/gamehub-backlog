@@ -24,7 +24,7 @@ Trang dùng: `/friends/[id]/planet` (xưởng, `planet-workshop.tsx`) và `/frie
 
 | Phần | Chất liệu | Cách |
 | --- | --- | --- |
-| Mặt cỏ | **thảm cỏ nhìn từ trên** (`turf`, chất liệu mới trong lõi): búi cỏ tròn nhỏ, đốm ngọn cỏ, loang đậm nhạt | Địa hình không có UV nên lấy mẫu theo ba mặt phẳng toạ độ của lưới (triplanar). Vân **nhân lên màu đỉnh** quanh 1 (không thay màu), kèm normal map nhẹ. |
+| Mặt cỏ | **thảm cỏ nhìn từ trên** (`turf`, chất liệu mới trong lõi): búi cỏ tròn nhỏ, đốm ngọn cỏ, loang đậm nhạt | Địa hình không có UV nên lấy mẫu theo các mặt phẳng toạ độ của lưới (triplanar, mặt phân cách sắc, bỏ mặt phẳng góp dưới 3 %). Vân **nhân lên màu đỉnh** quanh 1 (không thay màu), kèm normal map nhẹ. |
 | Núi đá | đá (`stone`) | như trên |
 | Tuyết, cát | tuyết (`snow`): gợn mềm, hạt lấp lánh | như trên; cát dùng gợn tuyết yếu hơn |
 | Nước | sóng (`water`), chỉ normal map, trôi chậm | Giữ màu nông sâu sẵn có |
@@ -36,7 +36,8 @@ Trang dùng: `/friends/[id]/planet` (xưởng, `planet-workshop.tsx`) và `/frie
 - **Chọn theo tên chất liệu.** Mỗi `MeshStandardMaterial` trong `MiniatureObjects.ts` và `SnowPlowCharacters.ts` nay có `name` bằng tên biến (`woodMat`, `ironMat`…); `lookFor()` đổi tên thành loại vân. Da, tóc, mắt, kính, đèn, lông cừu, lá, cánh hoa, mây giữ màu phẳng.
 - **Giữ màu đồ chơi.** Mọi bảng màu vân là xám sáng gần trắng, nên vân chỉ làm sáng tối quanh màu sẵn có: nhà hồng vẫn hồng, cối xay vẫn trắng. Test kiểm tra điều này.
 - **Đồ vật đặt sau** (người chơi đặt, phát lại thế giới đã lưu): mỗi 32 khung đếm số đồ vật; đổi thì phủ vân cho chất liệu mới.
-- Địa hình phân loại cỏ / đá / tuyết / cát theo màu đỉnh của từng mặt (độ sáng, độ bão hoà, xanh lá trội), nên theo được mọi chủ đề và chỗ người chơi rắc tuyết, tưới mưa. Ba lớp hạt gói vào kênh R, G, B của một ảnh, normal map hai kênh mỗi lớp: 3 ảnh × 3 mặt phẳng = 9 lần lấy mẫu, không rẽ nhánh.
+- Địa hình phân loại cỏ / đá / tuyết / cát theo màu đỉnh của từng mặt (độ sáng, độ bão hoà, xanh lá trội), nên theo được mọi chủ đề và chỗ người chơi rắc tuyết, tưới mưa. Ba lớp hạt gói vào kênh R, G, B của một ảnh, normal map hai kênh mỗi lớp: 3 ảnh mỗi mặt phẳng. Mỗi mặt tam giác phẳng nên cả mặt đi cùng nhánh; phần lớn mặt chỉ lấy 1–2 mặt phẳng (3–6 mẫu thay cho 9).
+- **Chỉ trên máy hạng vừa và mạnh** (`tier() ≥ 1` của lõi, như Xe ủi tuyết ở tài liệu 66): vân địa hình và nước. Điện thoại và máy yếu chỉ có vân đồ vật (256 px, rẻ).
 
 ## 3. Hành tinh: ranh giới
 
@@ -46,21 +47,22 @@ Trang dùng: `/friends/[id]/planet` (xưởng, `planet-workshop.tsx`) và `/frie
 ## 4. Chạy trên máy người chơi
 
 - **Tải đầu không tăng.** Lõi vân và `SurfaceTextures.ts` là một chunk riêng (18,1 kB, 7,6 kB gzip), chỉ nạp sau khung hình đầu của cảnh 3D, mà cảnh chỉ nạp khi bấm "Xem 3D". `npm run perf:budget`: không trang nào tăng so với `main` (`/friends/[id]` 207,8 → 207,6 kB; `/friends/[id]/planet` 141,4 → 140,1 kB; chênh lệch nhỏ ở mọi trang là do hai lần build, không do việc này). Chunk cảnh 3D: 229 941 → 232 929 byte (61,4 → 62,3 kB gzip), phần tăng là tên chất liệu và đoạn nạp vân.
-- **Cỡ theo máy**: `pickSize(512)` cho địa hình và nước (256 trên điện thoại, máy yếu); đồ vật luôn 256.
+- **Theo hạng máy**: địa hình và nước chỉ khi `tier() ≥ 1`, cỡ `pickSize(512)` (512 máy vừa, không quá 512); điện thoại, máy yếu chỉ có vân đồ vật. Đồ vật luôn 256.
 - **Tạo dần**: mỗi lát ≤ 8 ms rồi nhường luồng chính (lõi chung). Trong lúc chờ, cảnh vẫn hiện bằng màu phẳng như cũ.
-- **Tắt**: `?tex=off` hoặc `localStorage["g9k-tex"] = "off"` thì không nạp gì. `?tex=on` ép bật và bỏ canh FPS (chỉ dùng cho công cụ chụp, đo).
+- **Tắt**: `?tex=off` hoặc `localStorage["g9k-tex"] = "off"` thì không nạp gì. `?tex=on` ép bật cả địa hình trên mọi máy và bỏ canh FPS (chỉ dùng cho công cụ chụp, đo).
 - **FPS thấp**: `fpsGuard()` gỡ mọi vân. Lõi có thêm `onStrip(undo)` để shader riêng (địa hình, nước) cũng được gỡ cùng lúc, biên dịch lại như cũ.
 
 ## 5. Đo
 
 Máy đo: Chromium **không GPU** (SwiftShader, vẽ bằng CPU). FPS ở đây thấp hơn máy thật rất nhiều, chỉ để so trước/sau trên cùng máy; trên máy này `fpsGuard` sẽ gỡ vân ngay, nên đo "sau" dùng `?tex=on`.
 
-| Cảnh (390×844) | FPS trước (`?tex=off`) → sau (`?tex=on`) | Khung trung vị | Khung chậm nhất |
+| Cảnh (390×844) | Trước (`?tex=off`) | Sau, bản đầu (ba mặt phẳng, 9 mẫu) | Sau, bản cuối (bỏ mặt phẳng không góp) |
 | --- | --- | --- | --- |
-| Toàn cảnh hành tinh | 6,8 → 4,9 | 150 → 200 ms | 167 → 250 ms |
-| Làng, rất gần | 4,3 → 2,7 | 233 → 367 ms | 267 → 450 ms |
+| Toàn cảnh hành tinh | 6,3–6,8 FPS (khung trung vị 150 ms) | 4,9 FPS (200 ms) | 5,2 FPS (183 ms) |
+| Làng, rất gần | 4,3 FPS (233 ms) | 2,7 FPS (367 ms) | 3,2 FPS (317 ms) |
 
-Giảm rõ trên máy này vì máy vẽ từng điểm ảnh bằng CPU, mà shader địa hình lấy 9 mẫu ảnh mỗi điểm. Trên máy có GPU, phần này nhẹ; nhưng **chưa đo trên điện thoại thật**. Máy nào thật sự chậm (khung trung vị trên 45 ms) thì `fpsGuard` gỡ vân sau 90 khung và cảnh trở về đúng như trước. Thiết bị không đủ WebGL 2, 4 GB, 4 nhân thì vẫn chỉ thấy ảnh HD 2D, không nạp cảnh.
+- Đã thử lấy mẫu hai mặt phẳng trội (biplanar, `textureGrad`): trên máy này **chậm hơn** (làng 1,6 FPS), vì phải tính độ mịn ảnh tay và rẽ nhánh theo số nguyên, nên bỏ. Bản cuối bỏ mặt phẳng góp dưới 3 %; hình gần như không đổi so với ảnh "sau" đã chụp.
+- Máy này vẽ từng điểm ảnh bằng CPU nên chi phí shader hiện rất rõ. Trên máy có GPU phần này nhẹ hơn nhiều; nhưng **chưa đo trên điện thoại thật**. Điện thoại và máy yếu nay không nhận vân địa hình, nước (§4); máy vừa nào thật sự chậm (khung trung vị trên 45 ms) thì `fpsGuard` gỡ vân sau 90 khung và cảnh trở về đúng như trước.
 
 Thời gian vẽ vân trên Node (chưa chia lát): 256 px gồm 4 lớp địa hình, nước và 4 chất liệu đồ vật tổng khoảng 0,3 s; 512 px (máy vừa, chỉ địa hình và nước) khoảng 0,5 s. Tất cả chia lát 8 ms.
 
@@ -79,4 +81,5 @@ Cách đo lại: `DEBUG=1 node tools/planets/shoot-textures.mjs <thư-mục> tex
 
 - Ảnh HD 2D `public/planets/earth-*.webp` chưa chụp lại có vân (§6).
 - Chưa đo trên điện thoại thật có GPU; số FPS ở §5 là máy không GPU.
+- Ảnh "sau" chụp với bản shader đầu (ba mặt phẳng đủ); bản cuối cho hình gần như y hệt nên chưa chụp lại.
 - Cư dân (người, thú) giữ màu phẳng: vân vải trên áo người tí hon gần như không thấy mà thêm chi phí.

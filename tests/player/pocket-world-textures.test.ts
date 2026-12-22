@@ -20,6 +20,10 @@ test('Pocket World honours ?tex=off and drops textures when FPS is low', () => {
     assert.match(src, /fpsGuard\(\)/, 'fpsGuard strips textures on a slow device');
     assert.match(src, /onStrip\(/, 'the terrain shader is undone with the other textures');
     assert.match(src, /pickSize\(512\)/, 'size follows the device: 256 on a phone');
+    // Ground and water (the heavier shader) only on mid and strong devices; phones keep the cheap object textures.
+    assert.match(src, /const ground = forced \|\| tier\(\) >= 1;/);
+    assert.match(src, /if \(ground\) Promise\.all\(\[/);
+    assert.match(src, /if \(ground\) load\('water'/);
     assert.match(read('src/lib/procedural-textures/browser.ts'), /export function onStrip/);
 });
 

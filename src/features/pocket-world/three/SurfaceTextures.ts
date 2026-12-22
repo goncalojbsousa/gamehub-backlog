@@ -4,7 +4,7 @@
  * Nạp bằng import() sau khung hình đầu của cảnh 3D, nên không nằm trong tải đầu của trang. Dùng đúng lõi
  * chung src/lib/procedural-textures (không gọi mạng, không tệp ảnh, Game9K tự viết).
  *
- * - Địa hình hành tinh nhóm: vân cỏ, đá, tuyết lấy mẫu theo ba mặt phẳng toạ độ (địa hình không có UV),
+ * - Địa hình hành tinh nhóm: vân cỏ, đá, tuyết lấy mẫu theo các mặt phẳng toạ độ (địa hình không có UV; bỏ mặt phẳng gần như không góp),
  *   NHÂN lên màu đỉnh sẵn có (không thay màu) và normal map nhẹ. Hạt rất nhỏ (lá cỏ, sỏi, gợn tuyết):
  *   không đổi hình núi, biển do người chơi nặn.
  * - Nước: normal map sóng nhẹ trôi chậm.
@@ -12,12 +12,13 @@
  *   nguyên màu đồ chơi.
  * - KHÔNG đụng Mặt Trời, Mặt Trăng, hành tinh trong không gian (SpacePlanets.ts), và không phủ địa hình
  *   khi chủ đề là một hành tinh thật khác (Sao Thuỷ … Sao Hải Vương): chỉ vân thật, không bịa bề mặt.
+ * - Địa hình và nước chỉ trên máy hạng vừa và mạnh (tier() ≥ 1); điện thoại, máy yếu chỉ có vân đồ vật.
  * - Tôn trọng ?tex=off, localStorage "g9k-tex"; cỡ theo pickSize (256 trên điện thoại); tạo dần từng lát;
  *   FPS thấp thì fpsGuard gỡ hết (trừ khi ?tex=on, dùng cho công cụ chụp và đo).
  */
 
 import * as THREE from 'three';
-import { apply, enabled, fpsGuard, load, onStrip, pickSize, type MaterialName, type TexData } from '../../../lib/procedural-textures';
+import { apply, enabled, fpsGuard, load, onStrip, pickSize, tier, type MaterialName, type TexData } from '../../../lib/procedural-textures';
 
 /* ─────────────── Đồ vật: chọn chất liệu theo tên ─────────────── */
 
@@ -49,7 +50,7 @@ export function lookFor(materialName: string): keyof typeof LOOKS | null {
 /* ─────────────── Địa hình: ba mặt phẳng toạ độ ─────────────── */
 
 // Ba lớp hạt gói vào ba kênh của một ảnh (R cỏ, G đá, B tuyết/cát), normal map gói hai kênh xy mỗi lớp:
-// 3 ảnh × 3 mặt phẳng = 9 lần lấy mẫu, không rẽ nhánh trong shader.
+// 3 ảnh × 1–3 mặt phẳng (phần lớn 1–2) lần lấy mẫu, bỏ mặt phẳng gần như không góp.
 function packTerrain(grass: TexData, rock: TexData, snow: TexData) {
     const n = grass.size * grass.size;
     const detail = new Uint8Array(n * 4);
@@ -98,8 +99,8 @@ vTpAx = normalMatrix * vec3(1.0, 0.0, 0.0);
 vTpAy = normalMatrix * vec3(0.0, 1.0, 0.0);
 vTpAz = normalMatrix * vec3(0.0, 0.0, 1.0);
 `;
-// Pháp tuyến mặt (đồ vật mặt phẳng) trong toạ độ của lưới, hướng ra ngoài hành tinh; trộn normal map
-// ba mặt phẳng kiểu "UDN" rồi cộng phần lệch vào pháp tuyến nhìn của three.js.
+// Pháp tuyến mặt trong toạ độ của lưới, hướng ra ngoài hành tinh; trộn normal map các mặt phẳng
+// kiểu "UDN" rồi cộng phần lệch vào pháp tuyến nhìn của three.js.
 const TRIPLANAR_FRAG_DECL = /* glsl */ `
 varying vec3 vTpPos;
 varying vec3 vTpAx;
@@ -110,8 +111,12 @@ vec3 tpGeomNormal() {
   vec3 n = normalize(cross(dFdx(vTpPos), dFdy(vTpPos)));
   return dot(n, vTpPos) < 0.0 ? -n : n;
 }
+// Mặt phân cách sắc (mũ 8) và bỏ mặt phẳng có trọng số dưới 3 %: cả một mặt tam giác đi cùng nhánh,
+// nên phần lớn mặt chỉ lấy mẫu 1–2 mặt phẳng thay cho 3.
 vec3 tpWeights(vec3 n) {
-  vec3 w = pow(abs(n), vec3(4.0));
+  vec3 w = pow(abs(n), vec3(8.0));
+  w /= (w.x + w.y + w.z);
+  w = max(w - 0.03, 0.0);
   return w / (w.x + w.y + w.z);
 }
 vec3 tpBlendNormal(vec2 tX, vec2 tY, vec2 tZ, vec3 n, vec3 w) {
@@ -148,16 +153,27 @@ const TERRAIN_FRAG = /* glsl */ `
   vec3 tpW = tpWeights(tpN);
   vec3 p = vTpPos * uTpScale;
   vec4 kinds = tpKinds(vColor.rgb);
-  vec3 d = texture2D(uTpDetail, p.zy).rgb * tpW.x + texture2D(uTpDetail, p.xz).rgb * tpW.y + texture2D(uTpDetail, p.xy).rgb * tpW.z;
+  float gw = kinds.x, rw = kinds.y, sw = kinds.z + kinds.w * 0.6;
+  vec3 d = vec3(0.0);
+  vec2 tX = vec2(0.0), tY = vec2(0.0), tZ = vec2(0.0);
+  if (tpW.x > 0.0) {
+    d += texture2D(uTpDetail, p.zy).rgb * tpW.x;
+    vec4 a = texture2D(uTpNA, p.zy);
+    tX = (a.xy * 2.0 - 1.0) * gw + (a.zw * 2.0 - 1.0) * rw + (texture2D(uTpNB, p.zy).xy * 2.0 - 1.0) * sw;
+  }
+  if (tpW.y > 0.0) {
+    d += texture2D(uTpDetail, p.xz).rgb * tpW.y;
+    vec4 a = texture2D(uTpNA, p.xz);
+    tY = (a.xy * 2.0 - 1.0) * gw + (a.zw * 2.0 - 1.0) * rw + (texture2D(uTpNB, p.xz).xy * 2.0 - 1.0) * sw;
+  }
+  if (tpW.z > 0.0) {
+    d += texture2D(uTpDetail, p.xy).rgb * tpW.z;
+    vec4 a = texture2D(uTpNA, p.xy);
+    tZ = (a.xy * 2.0 - 1.0) * gw + (a.zw * 2.0 - 1.0) * rw + (texture2D(uTpNB, p.xy).xy * 2.0 - 1.0) * sw;
+  }
   vec3 rel = d / uTpMean - 1.0;
   float k = 1.0 + kinds.x * uTpAmp.x * rel.x + kinds.y * uTpAmp.y * rel.y + kinds.z * uTpAmp.z * rel.z + kinds.w * uTpAmp.w * rel.z;
   diffuseColor.rgb *= clamp(k, 0.6, 1.35);
-  vec4 aX = texture2D(uTpNA, p.zy), aY = texture2D(uTpNA, p.xz), aZ = texture2D(uTpNA, p.xy);
-  vec2 bX = texture2D(uTpNB, p.zy).xy, bY = texture2D(uTpNB, p.xz).xy, bZ = texture2D(uTpNB, p.xy).xy;
-  float gw = kinds.x, rw = kinds.y, sw = kinds.z + kinds.w * 0.6;
-  vec2 tX = (aX.xy * 2.0 - 1.0) * gw + (aX.zw * 2.0 - 1.0) * rw + (bX * 2.0 - 1.0) * sw;
-  vec2 tY = (aY.xy * 2.0 - 1.0) * gw + (aY.zw * 2.0 - 1.0) * rw + (bY * 2.0 - 1.0) * sw;
-  vec2 tZ = (aZ.xy * 2.0 - 1.0) * gw + (aZ.zw * 2.0 - 1.0) * rw + (bZ * 2.0 - 1.0) * sw;
   vec3 tpP = tpBlendNormal(tX * uTpNormal, tY * uTpNormal, tZ * uTpNormal, tpN, tpW);
   tpOffset = tpToView(tpP - tpN);
 }
@@ -174,9 +190,10 @@ const WATER_FRAG = /* glsl */ `
   vec3 tpW = tpWeights(tpN);
   vec3 p = vTpPos * uTpScale;
   vec2 drift = vec2(uTpTime * 0.018, uTpTime * 0.011);
-  vec2 tX = texture2D(uTpWater, p.zy + drift).xy * 2.0 - 1.0;
-  vec2 tY = texture2D(uTpWater, p.xz - drift).xy * 2.0 - 1.0;
-  vec2 tZ = texture2D(uTpWater, p.xy + drift.yx).xy * 2.0 - 1.0;
+  vec2 tX = vec2(0.0), tY = vec2(0.0), tZ = vec2(0.0);
+  if (tpW.x > 0.0) tX = texture2D(uTpWater, p.zy + drift).xy * 2.0 - 1.0;
+  if (tpW.y > 0.0) tY = texture2D(uTpWater, p.xz - drift).xy * 2.0 - 1.0;
+  if (tpW.z > 0.0) tZ = texture2D(uTpWater, p.xy + drift.yx).xy * 2.0 - 1.0;
   vec3 tpP = tpBlendNormal(tX * uTpNormal, tY * uTpNormal, tZ * uTpNormal, tpN, tpW);
   tpOffset = tpToView(tpP - tpN);
 }
@@ -239,9 +256,15 @@ export function attachSurfaceTextures(parts: SurfaceTextureParts, terrainAllowed
     const owned: THREE.Texture[] = [];
     const uTime = { value: 0 };
 
+    // ?tex=on ép bật (công cụ chụp, đo trên máy không GPU): vân địa hình mọi máy, không gỡ vân khi FPS thấp.
+    const forced = typeof location !== 'undefined' && /[?&]tex=on\b/.test(location.search);
+    // Địa hình và nước (shader lấy 3–9 mẫu mỗi điểm ảnh) chỉ trên máy hạng vừa và mạnh, như Xe ủi tuyết (tài liệu 66).
+    // Điện thoại và máy yếu chỉ có vân đồ vật (256 px, rẻ).
+    const ground = forced || tier() >= 1;
+
     // Địa hình: cỏ, đá, tuyết (một lần, cùng cỡ).
     const opts = (colors: string[], seed: number, normal: number) => ({ size, seed, colors, normal });
-    Promise.all([
+    if (ground) Promise.all([
         load('turf', opts(['#8a8a8a', '#b4b4b4', '#e2e2e2', '#ffffff'], 69, 1.6)),
         load('stone', opts(['#d6d6d6', '#bdbdbd', '#e4e4e4', '#8a8a8a'], 69, 2.2)),
         load('snow', opts(['#ffffff', '#e8e8e8', '#cfcfcf'], 69, 1.6)),
@@ -264,7 +287,7 @@ export function attachSurfaceTextures(parts: SurfaceTextureParts, terrainAllowed
     });
 
     // Nước: chỉ normal map sóng, giữ màu nông sâu sẵn có.
-    load('water', { size, seed: 69, normal: 3 }).then((w) => {
+    if (ground) load('water', { size, seed: 69, normal: 3 }).then((w) => {
         if (!alive || stripped) return;
         const t = new THREE.DataTexture(new Uint8Array(w.normal), w.size, w.size, THREE.RGBAFormat);
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -303,8 +326,6 @@ export function attachSurfaceTextures(parts: SurfaceTextureParts, terrainAllowed
         }
     };
 
-    // ?tex=on ép bật (công cụ chụp, đo trên máy không GPU): không gỡ vân khi FPS thấp.
-    const forced = typeof location !== 'undefined' && /[?&]tex=on\b/.test(location.search);
     const guard = forced ? null : fpsGuard();
     onStrip(() => {
         stripped = true;
