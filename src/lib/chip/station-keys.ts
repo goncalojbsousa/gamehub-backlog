@@ -3,3 +3,5 @@
 export const levelKey = (playerId: string) => `chipLevel:${playerId}`;
 /** The starter kit was put away. */
 export const kitKey = (playerId: string) => `chipKit:${playerId}`;
+/** Chip's torch was mended (the lamp card); it never breaks again. */
+export const lampKey = (playerId: string) => `chipLamp:${playerId}`;

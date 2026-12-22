@@ -138,6 +138,23 @@ Mục tiêu người chơi **vốn đã có**, kể lại bằng lời của Chi
 - **Trang Chip:** `/chip` (dưới điện thoại) và `/chip/station`.
 - Không có ở `/play/<id>`. Trang chủ tải thẻ sau khi trang đã lên; thẻ và thẻ Hành trình cũ dùng chung một lần gọi `/api/journey` (`src/components/journey/hub/my-ship.ts`).
 
+### 7.1 "Đèn pin của Chip không sáng"
+
+Một việc nhỏ làm ngay trên thẻ: một đầu dây tuột khỏi pin, nối lại thì đèn sáng.
+
+- **Một thao tác, thấy kết quả ngay.** Kéo đầu dây vào cực pin, chạm đầu dây, hoặc bấm nút **Nối dây** (chuột, chạm, bàn phím). Gỡ dây ra thì đèn tắt. Mỗi lúc chỉ có một câu nói về mạch kín hoặc mạch hở.
+- **Sửa một lần là xong.** Nối được thì thẻ thành món "Đã sửa", không bao giờ hỏng lại; lần sau vào đèn vẫn sáng. Dây lúc đó chỉ là công tắc để thử.
+- **Ở đâu:** `/chip` và `/chip/station`, không ở trang chủ. Sửa xong thì chỉ còn ở trạm.
+- **Không thưởng gì:** không XP, không tính vào ba việc mở vali, không đếm ngược, không chấm đỏ. Chỉ nhớ trên máy (`chipLamp:<playerId>`), không gửi lên máy chủ, không SQL.
+- **An toàn, luôn hiện trên thẻ:** không chạm, không chọc vật gì vào ổ điện 220 V; thử thật thì làm cùng người lớn, chỉ dùng pin AA loại thường, không dùng pin sạc; đừng nối thẳng hai cực pin. Ngôn ngữ khác ghi 100–240 V vì điện lưới mỗi nước một khác.
+- **Hình tự vẽ** (`src/components/chip-ask/lamp-ask.tsx`), chỉ lấy ý mạch pin và bóng đèn của Electronics 101. Hai dây nối vào vỏ xoáy và chấm đáy của đuôi đèn; các chấm chạy theo chiều dòng điện quy ước, từ + qua bóng về −.
+- **Phiên kiểm chứng (22/12/2026):** bốn câu về mạch đúng; câu an toàn cần rõ hơn và đã sửa theo. Phiên đó khuyên có người lớn có chuyên môn xem câu an toàn trước khi ra mắt.
+
+| | 390×844 | 1440×900 |
+| --- | --- | --- |
+| Chưa nối | ![](anh/75-den-pin-tat-390.webp) | ![](anh/75-den-pin-tat-1440.webp) |
+| Đã sửa | ![](anh/75-den-pin-sang-390.webp) | ![](anh/75-den-pin-sang-1440.webp) |
+
 ## 8. Bộ khởi hành 9KShip
 
 Vali đồ nghề của Chip. **Miễn phí, ai cũng nhận như nhau, không bao giờ hết hạn.**

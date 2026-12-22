@@ -108,6 +108,53 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('Chip’s torch: join the wire and it lights, take it off and it goes out; mended once, it stays mended', async () => {
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 34, numbers(540, 7, 2, 520));
+            try {
+                const card = page.getByTestId('ask-lamp');
+                const beam = card.getByTestId('lamp-beam');
+                await card.waitFor();
+                await card.scrollIntoViewIfNeeded();
+                assert.equal(await beam.count(), 0);
+                assert.match(await card.innerText(), /Đèn pin của Chip không sáng/);
+                const safe = async () => assert.match(await card.getByTestId('lamp-safety').innerText(), /ổ điện 220 V[\s\S]*người lớn[\s\S]*chỉ dùng pin/);
+                await safe();
+                // Drag the loose end: far from the battery nothing holds, on the battery it lights.
+                const end = card.getByTestId('lamp-end');
+                const drag = async (x, y) => {
+                    const a = await end.boundingBox();
+                    const art = await card.getByRole('img').boundingBox();
+                    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+                    await page.mouse.down();
+                    await page.mouse.move(art.x + (x / 320) * art.width, art.y + (y / 210) * art.height, { steps: 6 });
+                    await page.mouse.up();
+                };
+                await drag(270, 60);
+                assert.equal(await beam.count(), 0);
+                await drag(228, 170);
+                await beam.waitFor();
+                assert.match(await card.getByRole('status').innerText(), /Mạch kín/);
+                await card.getByText('✓ Đã sửa').waitFor();
+                await safe();
+                // Off and on with the keyboard: the lamp follows, "Đã sửa" stays.
+                await card.getByRole('button', { name: 'Gỡ dây thử' }).focus();
+                await page.keyboard.press('Enter');
+                await beam.waitFor({ state: 'detached' });
+                assert.match(await card.getByRole('status').innerText(), /Mạch hở/);
+                await card.getByText('✓ Đã sửa').waitFor();
+                // The next visit finds it lit, even though it was left off.
+                await page.reload({ waitUntil: 'networkidle' });
+                await beam.waitFor();
+                await card.getByText('✓ Đã sửa').waitFor();
+                await safe();
+                assert.ok((await card.getByRole('button').boundingBox()).height >= 44);
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+                assert.deepEqual(errors, []);
+            } finally {
+                await page.close();
+            }
+        });
+
         test('the level-up screen: once per level, on Chip’s pages and the home page, closed by one button', async () => {
             const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 1, numbers(90, 1, 0, 20));
             try {

@@ -50,6 +50,11 @@ const SHOTS = [
         ['late', size, { look: 'logbook', news: true, name: 'news' }],
         ['late', size, { piece: 'telescope', compare: true, name: 'compare' }],
         ['half', size, { pin: 'star-map', name: 'pin' }],
+        ['half', size, { look: 'ask-lamp', name: 'lamp-off' }],
+        ['half', size, { look: 'ask-lamp', lamp: true, name: 'lamp-on' }],
+        ['half', size, { look: 'ask-lamp', lamp: true, dark: true, name: 'lamp-on' }],
+        ['half', size, { look: 'ask-lamp', lang: 'ar', name: 'lamp-off' }],
+        ['half', size, { path: '/chip', look: 'ask-lamp', name: 'lamp-chip' }],
     ]),
 ];
 const first = (kind, id, gameSlug, title, day) => ({ kind, id, gameSlug, title, at: `2026-12-${day}T05:00:00Z` });
@@ -106,6 +111,7 @@ async function levelUp(page) {
             await page.getByRole('button', { name: 'Mở vali' }).click();
             await page.waitForTimeout(o.kit);
         }
+        if (o.lamp) await page.getByRole('button', { name: 'Nối dây' }).click();
         if (o.news) {
             await page.getByRole('button', { name: /Bản tin Hành trình/ }).click();
             await page.getByTestId('journey-news').waitFor();

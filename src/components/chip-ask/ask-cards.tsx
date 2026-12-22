@@ -8,9 +8,12 @@
  *
  * On the home page it stands where the compact challenge card stood; on /chip and /chip/station it
  * loads after the page. Never on a page where a game is played.
+ * Those two pages also carry Chip's torch (lamp-ask.tsx), a small repair done right on the card.
  */
 
+import dynamic from 'next/dynamic';
 import Link from '@/src/components/locale-link';
+import { optional } from '@/src/lib/perf/optional';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -22,6 +25,8 @@ import { playPath } from '@/src/data/own-games';
 import { tripAsk } from '@/src/lib/chip/asks';
 import type { TranslationKey } from '@/src/constants/translations';
 import { useChipAskCopy, type ChipAskCopy } from './copy';
+
+const LampAsk = dynamic(() => optional(import('./lamp-ask').then((m) => m.LampAsk)), { ssr: false });
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all));
 const BUTTON =
@@ -124,6 +129,7 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
                         }
                     />
                 ) : null}
+                {where === 'home' ? null : <LampAsk where={where} className={challenge && game && trip ? 'md:col-span-2' : ''} />}
             </div>
         </section>
     );
