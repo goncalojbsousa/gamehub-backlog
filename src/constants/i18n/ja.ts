@@ -6524,6 +6524,30 @@ const ja: Catalogue = {
         "クリスマス Jam9K の市場めぐり",
     "badge.jamMarketXmas.desc":
         "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "card.studio":
+        "{name} スタジオ",
+    "nav.pin.open":
+        "受付中",
+    "nav.pin.play":
+        "プレイ期間中",
+    "nav.pin.live":
+        "開催中",
+    "nav.pin.jamChristmas":
+        "クリスマス・ゲームジャム",
+    "nav.pin.jamTet":
+        "テト・ゲームジャム",
+    "nav.pin.christmas":
+        "クリスマスシーズン",
+    "nav.pin.tet":
+        "旧正月",
+    "card.plays":
+        "{n} プレイ",
+    "home.groupTop.family":
+        "わが家のトップ10",
+    "home.groupTop.friends":
+        "グループのトップ10",
+    "home.groupTop.sub":
+        "{name}・この7日間でよく遊んだゲーム",
     "card.smooth":
         "お使いの端末で快適に動作",
     "xp.view.knowledge":

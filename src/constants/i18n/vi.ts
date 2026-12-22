@@ -6526,6 +6526,30 @@ const vi = {
         "Đi chợ Jam9K Giáng Sinh",
     "badge.jamMarketXmas.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Đang mở",
+    "nav.pin.play":
+        "Đang chơi",
+    "nav.pin.live":
+        "Đang diễn ra",
+    "nav.pin.jamChristmas":
+        "Game Jam Giáng Sinh",
+    "nav.pin.jamTet":
+        "Game Jam Tết",
+    "nav.pin.christmas":
+        "Mùa Giáng Sinh",
+    "nav.pin.tet":
+        "Mùa Tết",
+    "card.plays":
+        "{n} lượt",
+    "home.groupTop.family":
+        "Top 10 nhà mình",
+    "home.groupTop.friends":
+        "Top 10 nhóm mình",
+    "home.groupTop.sub":
+        "{name}, chơi nhiều nhất 7 ngày qua",
     "card.smooth":
         "Chạy mượt trên máy bạn",
     "xp.view.knowledge":

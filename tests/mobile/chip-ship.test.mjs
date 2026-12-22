@@ -292,9 +292,10 @@ for (const engine of ENGINES) {
                     const box = await ship.boundingBox();
                     await tapAt(page, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
                     // On its way: the ship is busy, its star drawn on the canvas, said for a screen reader; nothing open yet.
-                    await page.waitForTimeout(150);
-                    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-chip-ship')), 'on');
+                    // The ship's code loads on this first touch, so its canvas comes when it comes: wait for it, not for a fixed time.
+                    await page.locator('canvas[data-testid=chip-ship-sky]').waitFor({ state: 'attached', timeout: 10_000 });
                     assert.equal(await page.locator('canvas[data-testid=chip-ship-sky]').count(), 1);
+                    assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-chip-ship')), 'on');
                     assert.equal(new URL(page.url()).pathname, route, 'not straight away: the star flies first');
                     assert.match((await page.locator('.chip-ship-dock p[role=status]').textContent()) ?? '', /^Chip phóng sao tới .+/);
                     assert.ok(await nothingLaunched(page), 'no result card: it goes straight in');

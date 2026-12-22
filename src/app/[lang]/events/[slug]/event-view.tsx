@@ -5,13 +5,14 @@
  * progress, the 14-day calendar, and one board per friend group.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { upcomingLabel } from '../upcoming';
 import { findSeasonalEvent, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { SeasonFeatureCard } from '@/src/components/season/season-feature';
@@ -134,8 +135,7 @@ function TodayCard({ data, t }: { data: EventData; t: T }) {
     return (
         <section aria-labelledby="event-today" className="mt-6 grid grid-cols-[96px_1fr] gap-4 rounded-lg border border-border_detail bg-color_sec p-4 sm:grid-cols-[200px_1fr] sm:p-6">
             <Link href={`${playPath(game.id)}`} className="relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800" tabIndex={-1} aria-hidden="true">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={cardImageUrl(game.image, 320)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                <GameCover title={gameTitle(game, t)} src={cardImageUrl(game.image, 320)} className="absolute inset-0 h-full w-full object-cover" />
             </Link>
             <div className="min-w-0">
                 <p id="event-today" className="text-xs font-semibold uppercase tracking-wide text-color_accent">
@@ -236,8 +236,7 @@ function Calendar({ data, t, event }: { data: EventData; t: T; event: SeasonalEv
                         <>
                             <div className="relative aspect-[4/3] overflow-hidden bg-zinc-200 dark:bg-zinc-800">
                                 {d.game ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img src={cardImageUrl(d.game.image, 160)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                                    <GameCover title={gameTitle(d.game, t)} src={cardImageUrl(d.game.image, 160)} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                                 ) : (
                                     <LockedGift season={event.season} index={index} />
                                 )}

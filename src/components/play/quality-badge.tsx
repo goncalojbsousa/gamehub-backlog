@@ -21,6 +21,8 @@ type Votes = [number, number];
 interface QualityData {
     games: Record<string, QualityRow>;
     votes: Record<string, Votes>;
+    /** Rounds played on Game9K; only games with 1,000 or more. */
+    plays: Record<string, number>;
 }
 
 let cache: Promise<QualityData> | null = null;
@@ -28,10 +30,10 @@ let cache: Promise<QualityData> | null = null;
 function loadQuality(): Promise<QualityData> {
     cache ??= fetch('/api/quality')
         .then((res) => (res.ok ? res.json() : {}))
-        .then((data: Partial<QualityData>) => ({ games: data.games ?? {}, votes: data.votes ?? {} }))
+        .then((data: Partial<QualityData>) => ({ games: data.games ?? {}, votes: data.votes ?? {}, plays: data.plays ?? {} }))
         .catch(() => {
             cache = null; // try again on the next card mount
-            return { games: {}, votes: {} };
+            return { games: {}, votes: {}, plays: {} };
         });
     return cache;
 }
@@ -48,6 +50,21 @@ function useQuality(slug: string): { ready: boolean; row: QualityRow | null; vot
         };
     }, [slug]);
     return state;
+}
+
+/** Rounds of a game played here, from the same shared answer as the badge; undefined below the mark. */
+export function usePlays(slug: string): number | undefined {
+    const [plays, setPlays] = useState<number>();
+    useEffect(() => {
+        let alive = true;
+        void loadQuality().then((map) => {
+            if (alive) setPlays(map.plays[slug]);
+        });
+        return () => {
+            alive = false;
+        };
+    }, [slug]);
+    return plays;
 }
 
 /** Order, weight and source of the six parts (reports: Game9K tính năng và lan truyền, Lớp 1). */

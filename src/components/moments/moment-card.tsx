@@ -7,6 +7,7 @@
  * sender's preview and what each member sees once.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { chipPoseSrc, type ChipPose, type MomentGame, type MomentKind, type MomentNote, type MomentScene, type Scene2048, type SceneGomoku } from '@/src/lib/moments/shared';
@@ -95,8 +96,7 @@ export function MomentCard({ data, className = '' }: { data: CardData; className
     return (
         <figure className={`overflow-hidden rounded-2xl border border-border_detail bg-color_main shadow-lg ${className}`}>
             <div className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={data.game.image} alt="" width={400} height={225} decoding="async" className="aspect-[16/9] w-full object-cover" draggable={false} />
+                <GameCover title={data.game.title} src={data.game.image} width={400} height={225} decoding="async" className="aspect-[16/9] w-full object-cover" draggable={false} />
                 <span className="absolute left-2 top-2 max-w-[85%] truncate rounded-full bg-black/60 px-2.5 py-1 text-xs font-semibold text-white">
                     {data.nickname} · {data.game.title}
                 </span>

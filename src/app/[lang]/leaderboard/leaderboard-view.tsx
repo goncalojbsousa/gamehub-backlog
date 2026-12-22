@@ -15,6 +15,7 @@
  * the words stay out of the page's JavaScript: the page's own chunk 7.6 kB → 1.0 kB gzip.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import type { CSSProperties } from 'react';
 import Link from '@/src/components/locale-link';
 import { WarmLink } from '@/src/components/play/warm-link';
@@ -158,10 +159,9 @@ function Stage({ g, l }: { g: OverviewGame; l: L }) {
             <div className={`${s.stage} ${s.cut} p-4 sm:p-5 lg:p-6 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] xl:gap-6`}>
                 <div className="min-w-0">
                     <div className="flex items-start gap-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <GameCover
                             src={cardImageUrl(g.image, 160)}
-                            alt=""
+                            title={gameTitle(g, t)}
                             width={64}
                             height={64}
                             decoding="async"
@@ -208,10 +208,9 @@ function Stage({ g, l }: { g: OverviewGame; l: L }) {
 
                 {/* Laptops: the game's own picture beside the podium; the picture is the button. */}
                 <span aria-hidden="true" className="relative hidden min-h-0 xl:block">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <GameCover
                         src={cardImageUrl(g.image, 640)}
-                        alt=""
+                        title={gameTitle(g, t)}
                         decoding="async"
                         className="absolute inset-0 h-full w-full rotate-[1.5deg] rounded-md border-4 border-[#120726] bg-zinc-800 object-cover shadow-[6px_6px_0_#120726]"
                     />
@@ -231,10 +230,9 @@ function BoardCard({ g, i, l }: { g: OverviewGame; i: number; l: L }) {
             <WarmLink href={g.href} url={g.url} className={`group block h-full rounded-sm ${FOCUS}`}>
                 <div className={`${s.cut} ${s.pop} h-full bg-[#170a38] p-2 shadow-[inset_0_0_0_3px_#120726]`}>
                     <span className="relative block aspect-[16/5] w-full sm:aspect-[16/7] overflow-hidden rounded-sm bg-zinc-800">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <GameCover nameClass="!hidden"
                             src={cardImageUrl(g.image, 400)}
-                            alt=""
+                            title={gameTitle(g, t)}
                             loading={i < 4 ? 'eager' : 'lazy'}
                             decoding="async"
                             className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -279,10 +277,9 @@ function OpenGames({ games, l: { t }, first = false }: { games: OverviewGame[]; 
                     <li key={g.id} data-testid="lb-game" className="min-w-0">
                         <WarmLink href={g.href} url={g.url} className={`group block rounded-sm ${FOCUS}`}>
                             <span className={`${s.cut} ${s.pop} relative block aspect-square overflow-hidden bg-[#24104f] shadow-[inset_0_0_0_3px_#120726]`}>
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <GameCover nameClass="!hidden"
                                     src={cardImageUrl(g.image, 240)}
-                                    alt=""
+                                    title={gameTitle(g, t)}
                                     loading={first && i < 9 ? 'eager' : 'lazy'}
                                     decoding="async"
                                     className="absolute inset-[3px] h-[calc(100%-6px)] w-[calc(100%-6px)] object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"

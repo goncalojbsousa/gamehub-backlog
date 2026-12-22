@@ -11,6 +11,8 @@
  * four small tiles, wide screens six; the rest are on /events.
  */
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -80,10 +82,9 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                         data-snow-title={gameTitle(lead, t)}
                         className={`group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg sm:aspect-auto ${focus}`}
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <GameCover nameClass="!hidden"
                             src={cardImageUrl(lead.image, 800)}
-                            alt=""
+                            title={gameTitle(lead, t)}
                             loading="lazy"
                             decoding="async"
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
@@ -115,10 +116,9 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                             data-snow-title={gameTitle(g, t)}
                             className={`group relative block aspect-[8/5] overflow-hidden rounded-xl bg-zinc-800 shadow ${focus}`}
                         >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                            <GameCover nameClass="!hidden"
                                 src={cardImageUrl(g.image, 320)}
-                                alt=""
+                                title={gameTitle(g, t)}
                                 loading="lazy"
                                 decoding="async"
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
@@ -126,6 +126,7 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                             <VerifiedMark slug={g.id} />
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white">
                                 <span className="line-clamp-1">{gameTitle(g, t)}</span>
+                                <CreditLine game={g} className="font-normal !text-zinc-300" />
                             </span>
                         </Link>
                     </li>
