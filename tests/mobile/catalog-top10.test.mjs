@@ -25,7 +25,7 @@ const SHIP = { ship: { kind: 'PLAYER', groupId: null, name: null, family: false,
 
 async function visit(browser, [width, height], { signedIn = true, top = TOP, daily = DAILY, plays = {} } = {}) {
     const phone = width < 600;
-    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: phone, hasTouch: phone, locale: 'vi-VN' });
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: SHOTS ? 2 : 1, isMobile: phone, hasTouch: phone, locale: 'vi-VN', serviceWorkers: 'block' }); // see moments.test.mjs: WebKit's worker bypasses page.route
     const page = await context.newPage();
     const errors = [];
     const asked = [];
@@ -99,12 +99,11 @@ for (const engine of ENGINES) {
             await page.goto(`${BASE}/`, { waitUntil: 'load' });
             const shelf = page.getByTestId('group-top');
             await shelf.waitFor({ timeout: 15_000 });
-            // Rows far down are skipped until near the screen (content-visibility): WebKit reads no text there.
-            await shelf.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-            await shelf.getByText('Top 10 nhà mình').waitFor();
-            await page.waitForTimeout(300);
-            assert.match(await shelf.innerText(), /Top 10 nhà mình/);
-            assert.match(await shelf.innerText(), /Nhà Cún/);
+            // textContent, not innerText: rows away from the screen are skipped (content-visibility), and WebKit then
+            // gives no innerText; the rows above still arrive and can push this one away again.
+            const said = await shelf.textContent();
+            assert.match(said, /Top 10 nhà mình/);
+            assert.match(said, /Nhà Cún/);
             assert.equal(await shelf.locator('li').count(), 5);
             assert.ok((await sideways(page)) <= 1);
             assert.deepEqual(errors, []);
