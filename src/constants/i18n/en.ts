@@ -6664,6 +6664,8 @@ const en: Catalogue = {
         "Judges’ picks",
     "owngame.g9k-leaf-cell.title":
         "Chip Visits a Leaf Cell",
+    "owngame.g9k-organ-tank.title":
+        "Chip and the Tiny Tank",
 };
 
 export default en;

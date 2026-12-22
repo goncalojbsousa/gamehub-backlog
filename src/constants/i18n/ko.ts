@@ -6664,6 +6664,8 @@ const ko: Catalogue = {
         "심사위원 선정",
     "owngame.g9k-leaf-cell.title":
         "Chip 잎 세포 탐험",
+    "owngame.g9k-organ-tank.title":
+        "Chip과 꼬마 탱크",
 };
 
 export default ko;

@@ -74,7 +74,7 @@ test('Vietnamese words find the action and racing games', () => {
     }
     assert.ok(ids('đua xe').length >= 40);
     assert.ok(ids('hành động').some((id) => shooters.has(id)) && ids('hành động').some((id) => byId.get(id)!.category === 'racing'));
-    assert.deepEqual(ids('xe tăng').sort(), ['fighting-vehicles-arena', 'tiny-crash-fighters-pro']);
+    assert.deepEqual(ids('xe tăng').sort(), ['fighting-vehicles-arena', 'g9k-organ-tank', 'tiny-crash-fighters-pro']);
     assert.ok([...shooters].every((id) => ids('phi thuyền').includes(id)));
     assert.ok(ids('đối kháng').includes('fight-bros'));
 });
