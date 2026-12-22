@@ -23,12 +23,15 @@ concurrency:
 jobs:
   phones:
     runs-on: ubuntu-latest
-    # Raised from 30 (22/12/2026): WebKit runs reached 24-29 min and one was cancelled with no failing test.
+    # Raised from 30 (22/12/2026): WebKit runs reached 24-29 min, then 44 min, and one was cancelled with no failing test.
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
+        # The test files are split in two halves that run side by side, so each job stays well under the limit
+        # as more games add their own phone tests.
+        shard: [1, 2]
     env:
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/none
       AUTH_SECRET: ci-placeholder-not-a-secret
@@ -57,7 +60,7 @@ jobs:
       # First-load JS per page (tools/perf/budget.mjs): reads the build above, about a second.
       # Once is enough: both engines build the same pages.
       - name: JS budget
-        if: matrix.engine == 'chromium'
+        if: matrix.engine == 'chromium' && matrix.shard == 1
         run: npm run perf:budget
       - name: Serve
         run: |
@@ -68,8 +71,12 @@ jobs:
           done
           cat serve.log
           exit 1
+      # Every other file (sorted by name) goes to each shard; together the two shards run all of tests/mobile.
       - name: Phone tests
-        run: npm run test:mobile
+        run: |
+          files=$(ls tests/mobile/*.test.mjs | sort | awk -v s=${{ matrix.shard }} 'NR % 2 == s % 2')
+          echo "$files"
+          node --test --test-concurrency=1 $files
         env:
           MOBILE_ENGINES: ${{ matrix.engine }}
           MOBILE_SHOTS: mobile-shots
@@ -77,6 +84,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-shots-${{ matrix.engine }}
+          name: mobile-shots-${{ matrix.engine }}-${{ matrix.shard }}
           path: mobile-shots
           if-no-files-found: ignore
