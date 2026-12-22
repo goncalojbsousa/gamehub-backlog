@@ -259,6 +259,6 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) { hiddenAt = Date.now(); write(); } else { last = performance.now(); if (hiddenAt) away(hiddenAt); hiddenAt = 0; } });
     addEventListener('pagehide', write);
     var sizing = 0; addEventListener('resize', function () { clearTimeout(sizing); sizing = setTimeout(function () { scene.resize(); if (paused) scene.frame(0, state, P.narrow(state), ''); }, 100); });
-    show(); scene.frame(0.016, state, P.narrow(state), ''); if (saved && saved.at) away(saved.at);
+    show(); scene.resize(); scene.frame(0.016, state, P.narrow(state), ''); if (saved && saved.at) away(saved.at);
     last = performance.now(); requestAnimationFrame(frame); G9K.ready();
 })();

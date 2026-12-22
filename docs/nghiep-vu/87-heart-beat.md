@@ -219,7 +219,7 @@ Công thức 220 − tuổi là ước lượng cho người lớn, dùng cho 13
 Tự nhận xét từ ảnh:
 
 - **Được:** nhìn là thấy hai vòng tuần hoàn; đỏ và tím đổi đúng chỗ; nhân vật cùng một kiểu; màn hình đầu đã có dòng hồng cầu chạy.
-- **Còn yếu:** hình 2D phẳng, không có chiều sâu như game quản lý 3D. Trên điện thoại, phổi và tim nằm sát nhau nên vòng nhỏ hơi chật. Khi đá bóng, hồng cầu chồng lên nhau. Chỉ có tiếng động ngắn, chưa có nhạc.
+- **Còn yếu:** trong khung trang chơi trên điện thoại (357×592), phổi bị ô năng lượng che một phần, nên bấm toàn màn hình thì đẹp hơn. Hình 2D phẳng, không có chiều sâu như game quản lý 3D. Trên điện thoại, phổi và tim nằm sát nhau nên vòng nhỏ hơi chật. Khi đá bóng, hồng cầu chồng lên nhau. Chỉ có tiếng động ngắn, chưa có nhạc.
 
 ## 8. Việc còn lại
 
