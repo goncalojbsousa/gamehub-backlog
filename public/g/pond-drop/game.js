@@ -50,7 +50,7 @@
     function repaint(box, id, ghost) { if (box.ghost !== ghost) { box.ghost = ghost; PondArt.icon(box.firstChild, id, 0, ghost); } }
 
     // ─── Fixed parts ─────────────────────────────────────────────────────────
-    document.title = T('Thế Giới Trong Giọt Nước', 'A World in a Drop');
+    document.title = T('Chip Soi Giọt Nước Màu', 'Chip and the Colorful Drop');
     $('bPause').innerHTML = SVG.pause; $('bPause').setAttribute('aria-label', T('Tạm dừng', 'Pause'));
     $('task').querySelector('.star').innerHTML = SVG.star; $('drop').setAttribute('aria-label', T('Giọt nước ao: chạm để cho ăn', 'Pond drop: tap to feed'));
     $('web').setAttribute('aria-label', T('Lưới thức ăn', 'Food web'));
@@ -155,7 +155,7 @@
         parent.appendChild(el('p', 'note', T('Mỗi đàn thợ săn cần ' + P.PREY_PER_HUNTER + ' đàn mồi. Thợ săn ăn no trả dưỡng chất lại cho nước, nên nhóm bị ăn tạo thêm tới 50% sinh khối. Ngoài đời, khi quá đông, sinh vật lớn chậm lại: đó là sức chứa của môi trường.', 'Each group of hunters needs ' + P.PREY_PER_HUNTER + ' groups of prey. Well-fed hunters return nutrients to the water, so their prey makes up to 50% more. In nature, living things grow more slowly when crowded: the carrying capacity of a place.')));
         webs.push(w);
     }
-    var side = $('web'); side.appendChild(el('h2', '', T('Thế Giới Trong Giọt Nước', 'A World in a Drop'))); var where = el('p', 'where'); side.appendChild(where); side.appendChild(el('h3', '', T('Lưới thức ăn', 'Food web'))); foodWeb(side);
+    var side = $('web'); side.appendChild(el('h2', '', T('Chip Soi Giọt Nước Màu', 'Chip and the Colorful Drop'))); var where = el('p', 'where'); side.appendChild(where); side.appendChild(el('h3', '', T('Lưới thức ăn', 'Food web'))); foodWeb(side);
     var totals = el('div', 'totals'); side.appendChild(totals); side.appendChild(el('h3', 'more', T('Nơi sống', 'Homes'))); var homes = el('div', 'homes'); side.appendChild(homes);
     foodWeb(pages.web);
 

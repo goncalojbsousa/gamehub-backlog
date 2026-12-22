@@ -6345,7 +6345,7 @@ const hi: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip ग्रिड पहेली",
     "owngame.g9k-pond-drop.title":
-        "एक बूँद में दुनिया",
+        "Chip रंगीन बूँद को देखे",
     "home.shelf.updated":
         "आपके लिए नया संस्करण",
     "home.updated.badge":

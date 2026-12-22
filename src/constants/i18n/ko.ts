@@ -6345,7 +6345,7 @@ const ko: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip 네모 로직",
     "owngame.g9k-pond-drop.title":
-        "물방울 속 세상",
+        "Chip 알록달록 물방울 관찰",
     "home.shelf.updated":
         "새 버전이 나왔어요",
     "home.updated.badge":

@@ -6345,7 +6345,7 @@ const ru: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip: картинка по числам",
     "owngame.g9k-pond-drop.title":
-        "Мир в капле",
+        "Chip изучает цветную каплю",
     "home.shelf.updated":
         "Обновления для вас",
     "home.updated.badge":

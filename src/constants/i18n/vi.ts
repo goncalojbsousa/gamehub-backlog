@@ -6347,7 +6347,7 @@ const vi = {
     "owngame.g9k-grid-reveal.title":
         "Chip Tranh Ô Số",
     "owngame.g9k-pond-drop.title":
-        "Thế Giới Trong Giọt Nước",
+        "Chip Soi Giọt Nước Màu",
     "home.shelf.updated":
         "Có bản mới cho bạn",
     "home.updated.badge":

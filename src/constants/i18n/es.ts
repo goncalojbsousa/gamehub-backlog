@@ -6345,7 +6345,7 @@ const es: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip: cuadrícula oculta",
     "owngame.g9k-pond-drop.title":
-        "Un mundo en una gota",
+        "Chip observa la gota de colores",
     "home.shelf.updated":
         "Actualizados para ti",
     "home.updated.badge":

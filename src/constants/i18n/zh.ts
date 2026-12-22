@@ -6345,7 +6345,7 @@ const zh: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip 数字填格画",
     "owngame.g9k-pond-drop.title":
-        "一滴水中的世界",
+        "Chip 观察彩色水滴",
     "home.shelf.updated":
         "为你更新",
     "home.updated.badge":
