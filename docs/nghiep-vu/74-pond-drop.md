@@ -215,6 +215,40 @@ Mở từ tab Tiến hoá khi có 10 đàn tảo lục. Căn cứ khoa học: t�
 
 **Không có:** vật phẩm bỏ qua thời gian, nhãn độ hiếm, đồng hồ sự kiện, ghép khác loài, "luôn lấy cái tốt nhất". Ngày chọn giống thành công lần đầu lưu ở `breed.first`, để sổ hành trình của Chip dùng sau.
 
+## 3g. Viết bài khoa học
+
+Tab "Bài viết" trong sổ quan sát, mở khi đã thấy 10 trong 40 đặc điểm (người chơi máy: khoảng phút thứ 3). Người chơi chọn một câu hỏi, **hai trang đã ghi trong sổ** và một kết luận. Chip đọc rồi góp ý; việc đó gọi là bình duyệt.
+
+- **Kết luận sai hoặc trang lạc đề:** Chip nói một câu chỉ chỗ thiếu. Người chơi sửa rồi nộp lại. Không mất gì.
+- **Hạng do chất lượng quyết định**, không có may rủi:
+
+| | Kết luận nói đúng những gì đã thấy | Kết luận đúng nhưng chung chung |
+| --- | --- | --- |
+| Đủ hai bằng chứng | Bài được chọn lên bìa | Bài báo |
+| Một bằng chứng, một trang liên quan | Bài báo | Thư gửi Hội |
+
+- **Bài đầu tiên luôn là một lá thư**, như Leeuwenhoek. Viết lại được ngay, và viết lại không làm bài cũ tụt hạng.
+- Bài đăng hiện thành trang báo "Tin Giọt Nước", lưu cùng sổ qua các giọt.
+- **Không có:** thời gian chờ, thưởng sinh khối, sao hay bào nang, vật phẩm, quảng cáo, thưởng độ hiếm. Có test giữ luật này.
+- Bài về gen dẫn tới trang "Vì sao là 1/X?".
+- **Khung trang báo dùng chung:** `public/g/news-page.js` và `public/g/news-page.css`. Nó không biết gì về game và không gọi mạng.
+
+**Đã quyết:** tác giả luôn ghi "Nhà quan sát". Không truyền tên thật vào game, vì đó là dữ liệu cá nhân của trẻ; muốn đổi thì xin chủ dự án duyệt riêng. Thẻ chia sẻ trang báo làm ở PR sau, chung với "Bản tin hành trình" của Trạm.
+
+**Chờ tiến sĩ xác nhận:** chín câu hỏi và kết luận đầy đủ. Mỗi bằng chứng rút gọn từ câu đã có trong sổ quan sát.
+
+| Câu hỏi | Bằng chứng | Kết luận đầy đủ |
+| --- | --- | --- |
+| Không có chân, tảo lục và trùng giày di chuyển bằng gì? | Tảo lục chỉ có một tế bào, quang hợp và bơi bằng hai roi.<br>Trùng giày chỉ là một tế bào nhưng có hàng nghìn lông bơi. | Tảo lục bơi bằng hai roi, còn trùng giày bơi bằng hàng nghìn lông bơi. |
+| Có phải lúc nào cũng cần hai con mới có con mới không? | Vi khuẩn phân đôi: một tế bào tách thành hai.<br>Ở nhiều loài luân trùng, con cái đẻ trứng nở thành con cái mà không cần con đực. | Không. Có nhóm phân đôi, và ở nhiều loài luân trùng, con cái đẻ trứng nở ra con cái mà không cần con đực. |
+| Điểm mắt giúp gì cho trùng roi xanh? | Điểm mắt che bớt ánh sáng cho phần cảm nhận sáng ở gần gốc roi.<br>Trùng roi xanh quang hợp khi có ánh sáng. | Điểm mắt giúp nó tìm hướng có ánh sáng, và nó dùng ánh sáng để quang hợp. |
+| Vì sao vi khuẩn lam Anabaena sống được ở nước thiếu đạm? | Khi nước thiếu đạm, vài tế bào dị hình trong chuỗi lấy nitơ từ không khí.<br>Vi khuẩn lam sống thành chuỗi và quang hợp. | Vài tế bào dị hình lấy nitơ từ không khí cho chuỗi, còn các tế bào khác quang hợp. |
+| Thể thực khuẩn có tự nhân lên một mình được không? | Thể thực khuẩn nhân lên bên trong vi khuẩn, rồi vi khuẩn vỡ ra.<br>Sợi đuôi của phage T4 nhận ra bề mặt của vi khuẩn chủ. | Không. Nó phải nhận ra vi khuẩn chủ rồi nhân lên ở bên trong. |
+| Vì sao trùng giày ít đi khi có Didinium? | Didinium săn trùng giày, kể cả con to hơn chính nó.<br>Didinium phóng sợi cực nhỏ làm tê liệt con mồi. Hết mồi, nó có thể kết bào nang để chờ. | Didinium làm tê liệt và ăn trùng giày. Bị ăn nhanh hơn sinh ra thì trùng giày ít đi. |
+| Sinh vật nhiều tế bào có luôn dài hơn sinh vật một tế bào không? | Luân trùng Philodina có nhiều tế bào, dài 350–400 µm khi duỗi thẳng.<br>Amip chỉ có một tế bào, dài khoảng 500 µm khi đang bò. | Không. Amip chỉ có một tế bào mà khi bò có thể dài khoảng 500 µm, hơn luân trùng Philodina có nhiều tế bào (350–400 µm). |
+| Khi hết nước hoặc hết mồi, sinh vật tí hon có luôn chết ngay không? | Khi khô dần, nhiều loài gấu nước co lại, mất gần hết nước và gần như ngừng hoạt động sống.<br>Didinium phóng sợi cực nhỏ làm tê liệt con mồi. Hết mồi, nó có thể kết bào nang để chờ. | Không. Nhiều loài gấu nước co lại khi khô dần, và Didinium có thể kết bào nang khi hết mồi. |
+| Lai hai giống tảo có tạo ra bản gen mới không? | Lai hai giống tảo: với mỗi gen, con nhận bản của một trong hai bên.<br>Đột biến xảy ra ngẫu nhiên khi bộ gen được sao chép. | Lai chủ yếu trộn lại các bản gen đã có. Bản gen mới phần lớn bắt đầu từ đột biến. |
+
 ## 4. Nhịp chơi
 
 Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
