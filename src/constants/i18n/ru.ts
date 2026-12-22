@@ -6090,6 +6090,10 @@ const ru: Catalogue = {
         "Отправить HTML5-игру в Game9K",
     "seo.studioSubmit.description":
         "Студии и авторы отправляют HTML5-игры в Game9K: прототипы, игры на тестировании, в сборе средств или выпущенные. Живой человек проверяет каждую игру за 5 рабочих дней, бесплатно и без эксклюзивности.",
+    "seo.studioStarterKit.title":
+        "Стартовый набор HTML5-игры для студий",
+    "seo.studioStarterKit.description":
+        "Бесплатный набор для создания HTML5-игры для Game9K: небольшая игра с подключённым SDK, страница проверки событий и контрольный список. Лицензия MIT.",
     "seo.studioTerms.title":
         "Условия для студий",
     "seo.studioTerms.description":

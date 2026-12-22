@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Game9K Starter Kit · Copyright (c) 2026 Game9K · MIT License (see LICENSE) -->
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Hứng Quả · Game9K Starter Kit</title>
+    <!-- g9k.js đặt đầu tiên / g9k.js goes first. Bản trong tệp zip giống hệt https://game9k.com/g/g9k.js -->
+    <script src="g9k.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="stage" aria-label="Hứng Quả"></canvas>
+
+    <div class="hud" aria-live="polite">
+        <span class="chip" id="score">0</span>
+        <span class="chip" id="time">60</span>
+        <button class="icon" id="mute" type="button" aria-label="Âm thanh">🔊</button>
+    </div>
+
+    <section class="panel" id="start">
+        <h1 id="t-title">Hứng Quả</h1>
+        <p id="t-how">Kéo giỏ để hứng quả rơi. Tránh hòn đá. Bạn có 60 giây.</p>
+        <button class="big" id="play" type="button">Chơi</button>
+    </section>
+
+    <section class="panel hidden" id="end">
+        <h2 id="t-over">Hết giờ!</h2>
+        <p class="score-big" id="final">0</p>
+        <p id="best"></p>
+        <button class="big" id="again" type="button">Chơi lại</button>
+    </section>
+
+    <script src="game.js"></script>
+</body>
+</html>

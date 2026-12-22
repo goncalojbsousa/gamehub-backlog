@@ -6090,6 +6090,10 @@ const ar: Catalogue = {
         "أرسل لعبة HTML5 إلى Game9K",
     "seo.studioSubmit.description":
         "ترسل الاستوديوهات وصانعو الألعاب ألعاب HTML5 إلى Game9K: نماذج أولية أو ألعاب قيد التجربة أو تجمع تمويلًا أو منشورة. يراجع شخص حقيقي كل لعبة خلال 5 أيام عمل، مجانًا ودون حصرية.",
+    "seo.studioStarterKit.title":
+        "حزمة بداية ألعاب HTML5 للاستوديوهات",
+    "seo.studioStarterKit.description":
+        "حزمة مجانية لصنع لعبة HTML5 لموقع Game9K: لعبة صغيرة مربوطة بحزمة SDK، وصفحة لاختبار الأحداث، وقائمة تحقق قبل الإرسال. رخصة MIT.",
     "seo.studioTerms.title":
         "شروط الاستوديوهات",
     "seo.studioTerms.description":

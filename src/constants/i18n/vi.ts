@@ -6092,6 +6092,10 @@ const vi = {
         "Gửi game HTML5 lên Game9K",
     "seo.studioSubmit.description":
         "Studio và người làm game gửi game HTML5 lên Game9K: bản mẫu, game đang thử nghiệm, đang gọi vốn hay đã phát hành. Người thật kiểm tra trong 5 ngày làm việc, không mất phí, không độc quyền.",
+    "seo.studioStarterKit.title":
+        "Bộ mẫu làm game HTML5 cho studio",
+    "seo.studioStarterKit.description":
+        "Tải bộ mẫu miễn phí để làm game HTML5 cho Game9K: game nhỏ đã nối sẵn SDK, trang kiểm tra sự kiện và danh sách kiểm tra trước khi gửi. Giấy phép MIT.",
     "seo.studioTerms.title":
         "Điều khoản dành cho studio",
     "seo.studioTerms.description":

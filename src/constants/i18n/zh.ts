@@ -6090,6 +6090,10 @@ const zh: Catalogue = {
         "向 Game9K 提交 HTML5 游戏",
     "seo.studioSubmit.description":
         "工作室和游戏开发者可向 Game9K 提交 HTML5 游戏：原型、测试中、筹资中或已发行的游戏。真人在 5 个工作日内审核，免费且不要求独家。",
+    "seo.studioStarterKit.title":
+        "面向工作室的 HTML5 游戏入门套件",
+    "seo.studioStarterKit.description":
+        "免费下载为 Game9K 制作 HTML5 游戏的入门套件：已接入 SDK 的小游戏、事件测试页面和提交前检查清单。MIT 许可证。",
     "seo.studioTerms.title":
         "工作室条款",
     "seo.studioTerms.description":

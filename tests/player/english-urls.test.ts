@@ -45,7 +45,8 @@ const APPROVED = new Set(
     taxi head top
     engine
     forest reveal grid animal shapes word words
-    jam jams entries compute publish`.split(/\s+/).filter(Boolean),
+    jam jams entries compute publish
+    starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
