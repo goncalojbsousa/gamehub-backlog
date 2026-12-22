@@ -6524,6 +6524,94 @@ const ar: Catalogue = {
         "جولة في سوق Jam9K للميلاد",
     "badge.jamMarketXmas.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
+    "xp.view.knowledge":
+        "التحقق من المعلومات",
+    "xp.err.build_needed":
+        "هذه اللعبة مستضافة في موقع آخر: أضف رقم الإصدار ورمز البناء.",
+    "xp.err.build_changed":
+        "تعمل اللعبة الآن بإصدار مختلف عن هذه الاستمارة. افتح استمارة جديدة للإصدار الحالي.",
+    "kc.badge.title":
+        "معلومات تم التحقق منها",
+    "kc.badge.what":
+        "قارن خبير معلومات اللعبة بمصادر موثوقة. عدد العبارات التي تم فحصها: {n}.",
+    "kc.badge.counts":
+        "صحيحة: {ok} · صحيحة لكن تحتاج إلى توضيح: {clarify} · بلا مصدر بعد: {none}",
+    "kc.badge.who":
+        "{who} · {date} · الإصدار {v}",
+    "kc.badge.sources":
+        "المصادر المستخدمة ({n})",
+    "kc.badge.more":
+        "عرض كل الألعاب التي تم التحقق منها",
+    "kc.badge.shelf":
+        "قارن خبير معلومات هذه الألعاب بمصادر موثوقة.",
+    "kc.form.new":
+        "تحقق جديد",
+    "kc.form.create":
+        "فتح استمارة للإصدار الحالي",
+    "kc.form.external":
+        "لعبة مستضافة في موقع آخر",
+    "kc.form.none":
+        "لا توجد استمارات بعد.",
+    "kc.form.pick":
+        "اختر استمارة أو افتح واحدة جديدة.",
+    "kc.form.st.DRAFT":
+        "مسودة",
+    "kc.form.st.SIGNED":
+        "موقّعة",
+    "kc.form.st.SUPERSEDED":
+        "تم استبدالها",
+    "kc.form.stale":
+        "إصدار جديد بانتظار إعادة التحقق",
+    "kc.form.live":
+        "العلامة ظاهرة في صفحة اللعبة.",
+    "kc.form.total":
+        "العبارات التي تم فحصها: {n}",
+    "kc.form.count.correctCount":
+        "صحيحة",
+    "kc.form.count.clarifyCount":
+        "تحتاج إلى توضيح",
+    "kc.form.count.wrongCount":
+        "خاطئة",
+    "kc.form.count.unsourcedCount":
+        "بلا مصدر",
+    "kc.form.sources":
+        "المصادر، واحد في كل سطر: الاسم | https://…",
+    "kc.form.badLines":
+        "تعذرت قراءة السطر: {lines}. يحتاج كل سطر إلى اسم ورابط https.",
+    "kc.form.note":
+        "ملاحظة لصنّاع اللعبة (غير علنية)",
+    "kc.form.verdict":
+        "النتيجة",
+    "kc.form.v.PENDING":
+        "لم تُحدد",
+    "kc.form.v.PASS":
+        "ناجح",
+    "kc.form.v.FAIL":
+        "غير ناجح",
+    "kc.form.v.NOT_NEEDED":
+        "غير مطلوب",
+    "kc.form.problem.verdict":
+        "اختر نتيجة.",
+    "kc.form.problem.wrong":
+        "لا يمكن أن تنجح ما دامت هناك عبارة خاطئة.",
+    "kc.form.problem.empty":
+        "أدخل عدد العبارات التي فحصتها.",
+    "kc.form.problem.sources":
+        "أضف مصدرًا واحدًا على الأقل.",
+    "kc.form.problem.note":
+        "عدم النجاح يحتاج إلى ملاحظة من 10 أحرف على الأقل: ما الخطأ وكيف يُصحح.",
+    "kc.form.problem.notNeeded":
+        "غير مطلوب يعني أن اللعبة لا تذكر معلومات: اترك كل الأعداد 0.",
+    "kc.form.save":
+        "حفظ الاستمارة",
+    "kc.form.saved":
+        "تم الحفظ.",
+    "kc.form.attest":
+        "قارنتُ كل عبارة بمصدرها بنفسي. مراجعة الذكاء الاصطناعي مجرد تحضير.",
+    "kc.form.sign":
+        "أرسل رمز التوقيع إلى بريدي",
+    "kc.form.signed":
+        "تم توقيع الاستمارة.",
 };
 
 export default ar;
