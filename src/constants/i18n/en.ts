@@ -6090,6 +6090,10 @@ const en: Catalogue = {
         "Submit an HTML5 game to Game9K",
     "seo.studioSubmit.description":
         "Studios and game makers submit HTML5 games to Game9K: prototypes, games in testing, raising money or released. A real person reviews each game within 5 working days, free and never exclusive.",
+    "seo.studioStarterKit.title":
+        "HTML5 game starter kit for studios",
+    "seo.studioStarterKit.description":
+        "Free starter kit for making an HTML5 game for Game9K: a small game with the SDK wired in, an event test page and a checklist before you submit. MIT licence.",
     "seo.studioTerms.title":
         "Terms for studios",
     "seo.studioTerms.description":

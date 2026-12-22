@@ -6090,6 +6090,10 @@ const fr: Catalogue = {
         "Soumettre un jeu HTML5 à Game9K",
     "seo.studioSubmit.description":
         "Studios et créateurs soumettent leurs jeux HTML5 à Game9K : prototypes, jeux en test, en financement ou publiés. Une vraie personne vérifie chaque jeu en 5 jours ouvrés, gratuitement et sans exclusivité.",
+    "seo.studioStarterKit.title":
+        "Kit de démarrage de jeu HTML5 pour studios",
+    "seo.studioStarterKit.description":
+        "Kit gratuit pour créer un jeu HTML5 pour Game9K : un petit jeu déjà relié au SDK, une page de test des événements et une liste de contrôle. Licence MIT.",
     "seo.studioTerms.title":
         "Conditions pour les studios",
     "seo.studioTerms.description":

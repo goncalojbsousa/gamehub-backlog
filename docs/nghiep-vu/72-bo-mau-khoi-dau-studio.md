@@ -47,3 +47,17 @@ Game mẫu **không lên kệ** Game9K và không phải game tự làm mới; n
 - Test điện thoại (dùng `launch(engine)` và `ENGINES` từ `tests/mobile/helpers.mjs`): chơi hết một lượt game mẫu trên 390×844, `host.html` ghi nhận `round_end`.
 - Tệp zip nhỏ (mục tiêu dưới 50 kB). Trang `/studio/starter-kit` không làm tăng ngân sách tải của các trang khác.
 - Ước lượng: khoảng 1 ngày.
+
+## 5. Đã làm (22/12/2026)
+
+- **Bộ mẫu** `kits/starter-html5/`: game Hứng Quả, `host.html`, README song ngữ, CHECKLIST, AGENTS, CLAUDE, LICENSE MIT. `g9k.js` không commit trong thư mục này, chỉ chép từ `public/g/g9k.js` lúc đóng gói.
+- **Đóng gói** `tools/studio/build-starter-kit.mjs`, chạy trước `npm run build`, `npm run dev` và trong workflow Mobile. Ghi `public/downloads/game9k-starter-kit.zip` (21,9 kB, 10 tệp) và bản chơi thử `public/kits/starter-html5/`; cả hai không commit. Không thư viện, build lại ra cùng byte.
+- **Trang** `/studio/starter-kit` (12 ngôn ngữ, có trong sitemap): nút tải zip, liên kết GitHub, bốn lệnh gọi SDK, 3 bước, chơi thử game mẫu trong `host.html`, nội dung bộ mẫu, việc cần làm trước khi gửi. Khung game chỉ tải khi bấm "Chơi thử". JS lần tải đầu 161,5 kB (ngân sách 170 kB). Game mẫu và README chỉ có tiếng Việt và tiếng Anh: trang tiếng Việt mở game tiếng Việt, 11 ngôn ngữ còn lại mở game tiếng Anh.
+- **Liên kết** từ thẻ "Yêu cầu kỹ thuật" ở `/studio/submit` và phần hướng dẫn ở `/studio`.
+- **Middleware** cho Game9K nhúng `/kits/` cùng nguồn, như `/g/`.
+- **Test**: `tests/player/starter-kit.test.ts` (đủ tệp, `g9k.js` giống hệt, không gọi mạng ngoài, MIT, đúng một `roundStart` và một `roundEnd` mỗi lượt, dừng khi ẩn tab, không có trong kho game) và `tests/mobile/starter-kit.test.mjs` (chơi hết một lượt trên 390×844 và 1440×900, `host.html` hiện năm dấu xanh).
+- **Ảnh**: `docs/screenshots/studio-starter-kit/`.
+
+Game mẫu không lên kệ, không có trong `own-games.ts`.
+
+**Còn lại:** trang Hội làm game Tết 2027 chưa có; khi làm trang đó thì thêm liên kết tới `/studio/starter-kit`.

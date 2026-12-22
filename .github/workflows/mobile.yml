@@ -48,6 +48,9 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.engine }}
       - name: Generate Prisma client
         run: npx prisma generate
+      # Bộ mẫu khởi đầu cho studio (tài liệu 72): zip and the playable copy under public/.
+      - name: Starter kit
+        run: node tools/studio/build-starter-kit.mjs
       - name: Build
         run: npx next build
       # First-load JS per page (tools/perf/budget.mjs): reads the build above, about a second.

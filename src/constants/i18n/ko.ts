@@ -6090,6 +6090,10 @@ const ko: Catalogue = {
         "Game9K에 HTML5 게임 보내기",
     "seo.studioSubmit.description":
         "스튜디오와 게임 제작자는 프로토타입, 테스트 중, 자금 모집 중, 출시된 HTML5 게임을 Game9K에 보낼 수 있습니다. 사람이 5영업일 안에 확인하며, 무료이고 독점을 요구하지 않습니다.",
+    "seo.studioStarterKit.title":
+        "스튜디오용 HTML5 게임 스타터 키트",
+    "seo.studioStarterKit.description":
+        "Game9K용 HTML5 게임을 만드는 무료 키트: SDK가 연결된 작은 게임, 이벤트 테스트 페이지, 보내기 전 체크리스트. MIT 라이선스.",
     "seo.studioTerms.title":
         "스튜디오 약관",
     "seo.studioTerms.description":
