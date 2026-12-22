@@ -8,12 +8,16 @@
  * Public since 21/12/2026 (after IGVN's submit page): signed out, it shows the
  * three steps; with no `?studio=` it picks the studio (the only one, or asks);
  * `?tab=update` lists the games to send again or to give a new build.
+ *
+ * Docs 70, 73 · Game jams: while one takes games, a new game may be entered with one tick (ticked
+ * already from `?jam=<slug>`), and a game on the shelf may enter with a new edition from the update
+ * tab. Refused after the deadline, when full, or a second time.
  */
 
 import Link from '@/src/components/locale-link';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from '@/src/lib/i18n/locale-router';
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
@@ -35,6 +39,9 @@ import { SubmissionThread } from '@/src/components/studio/submission-thread';
 import dynamic from 'next/dynamic';
 import type { ScanReport } from '@/src/lib/studio/scan';
 import { isHttpsUrl } from '@/src/lib/studio/fields';
+import { findJam, openJam, type JamRules } from '@/src/lib/jams/rules';
+import { jamMoment } from '@/src/lib/jams/dates';
+import type { StudioJamState } from '@/src/lib/jams/server';
 
 // G3: the preview (frame, SDK bridge, checks) downloads only when "Xem trước" is pressed.
 const GamePreview = dynamic(() => import('@/src/components/studio/game-preview'), { ssr: false });
@@ -108,6 +115,9 @@ function Start({ next }: { next: string }) {
 /** Signed in, no `?studio=`: open a studio first, or pick one of several. */
 function PickStudio({ studios }: { studios: StudioView[] }) {
     const s = useSubmitCopy();
+    // Doc 70 · keep the jam tick when the member picks one of several studios.
+    const asked = findJam(useSearchParams().get('jam') ?? '');
+    const jamQuery = asked ? `&jam=${asked.slug}` : '';
     if (studios.length === 0) {
         return (
             <div className={`${card} shadow-lg`}>
@@ -125,7 +135,7 @@ function PickStudio({ studios }: { studios: StudioView[] }) {
             <h2 className={`${ui.h3} mb-4`}>{s.pickTitle}</h2>
             <div className="grid gap-2">
                 {studios.map((s) => (
-                    <Link key={s.id} href={`/studio/submit?studio=${s.id}`} className={`${ui.secondary} w-full justify-between`}>
+                    <Link key={s.id} href={`/studio/submit?studio=${s.id}${jamQuery}`} className={`${ui.secondary} w-full justify-between`}>
                         <span className="truncate">{s.name}</span>
                         <Icon name="next" className="h-4 w-4" />
                     </Link>
@@ -135,12 +145,107 @@ function PickStudio({ studios }: { studios: StudioView[] }) {
     );
 }
 
+/** The jam this visit is about: the one in the address (`?jam=<slug>`), else the one taking games now. */
+function useJam(): JamRules | null {
+    const asked = useSearchParams().get('jam') ?? '';
+    return useMemo(() => findJam(asked) ?? openJam(new Date()), [asked]);
+}
+
+/** Whether this studio may enter the jam now (null while loading, no jam or no database). */
+function useJamState(jam: JamRules | null, studioId: string, enabled = true): [StudioJamState | null, () => void] {
+    const [state, setState] = useState<StudioJamState | null>(null);
+    const [tick, setTick] = useState(0);
+    const slug = jam?.slug;
+    useEffect(() => {
+        if (!enabled || !studioId || !slug) return;
+        let live = true;
+        void api<StudioJamState>(`/api/jams/${slug}/status?studio=${encodeURIComponent(studioId)}`).then((r) => {
+            if (live) setState(r.ok ? r.data : null);
+        });
+        return () => {
+            live = false;
+        };
+    }, [slug, studioId, enabled, tick]);
+    return [state, () => setTick((n) => n + 1)];
+}
+
+/** The jam's own refusals, in the studio's language. */
+function useJamError() {
+    const { t } = useLanguage();
+    return (code: string | undefined): string | null => {
+        if (code === 'jam_full') return t('jam.err.full');
+        if (code === 'jam_closed') return t('jam.err.closed');
+        if (code === 'jam_not_open') return t('jam.err.notOpen');
+        if (code === 'jam_other_jam') return t('jam.err.otherJam');
+        if (code === 'jam_already') return t('jam.err.already');
+        return null;
+    };
+}
+
+/** Update tab · a game on the shelf enters the jam with a new edition (one game per studio). */
+function JamUpdateEntry({ submissionId, studioId }: { submissionId: string; studioId: string }) {
+    const { t, locale } = useLanguage();
+    const jam = useJam();
+    const jamError = useJamError();
+    const errorText = useStudioError();
+    const [state, reload] = useJamState(jam, studioId);
+    const [open, setOpen] = useState(false);
+    const [note, setNote] = useState('');
+    const [busy, setBusy] = useState(false);
+    const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+    if (!jam || !state) return null;
+    const slug = jam.slug;
+    const words = { jam: t(jam.copy.name), theme: t(jam.copy.theme) };
+    if (state.entry?.submissionId === submissionId) return <p className="basis-full text-[13px] font-semibold text-color_text_sec">{message?.ok ? message.text : t('jam.submit.entered', words)}</p>;
+    if (state.entry || state.refusal) return null;
+    async function send(e: React.FormEvent) {
+        e.preventDefault();
+        setBusy(true);
+        const r = await api<{ error?: string }>('/api/studio/jam-entries', { method: 'POST', body: JSON.stringify({ jam: slug, submissionId, note }) });
+        setBusy(false);
+        if (r.ok) {
+            setMessage({ ok: true, text: t('jam.submit.updateDone') });
+            reload();
+        } else setMessage({ ok: false, text: jamError(r.data.error) ?? errorText(r.data.error) });
+    }
+    if (!open) {
+        return (
+            <button type="button" className={ui.secondary} onClick={() => setOpen(true)}>
+                <span aria-hidden="true">{jam.emoji}</span>
+                {t('jam.submit.update', words)}
+            </button>
+        );
+    }
+    return (
+        <form onSubmit={send} className="basis-full space-y-2 rounded-xl border border-border_detail bg-color_main p-3">
+            <label className={ui.label}>
+                {t('jam.submit.updateNote', words)}
+                <textarea className={`${input} mt-1.5 min-h-20`} value={note} onChange={(e) => setNote(e.target.value)} minLength={10} maxLength={300} required />
+            </label>
+            <p className="text-[13px] text-color_text_sec">
+                {t('jam.submit.hint', { theme: words.theme, deadline: jamMoment(jam.closesAt, locale, true), max: state.max, left: Math.max(0, state.max - state.active) })}{' '}
+                <Link href={`/jams/${jam.slug}`} target="_blank" className="underline">
+                    {t('jam.submit.rules')}
+                </Link>
+            </p>
+            <button type="submit" className={`${primary} w-full sm:w-auto`} disabled={busy || note.trim().length < 10}>
+                {t('jam.submit.updateSend')}
+            </button>
+            {message && !message.ok && (
+                <p role="alert" className={ui.error}>
+                    {message.text}
+                </p>
+            )}
+        </form>
+    );
+}
+
 /** `?tab=update`: games sent back (send again), games on the shelf (new build, Launchpad), games waiting. */
 function UpdateList({ studios }: { studios: StudioView[] }) {
     const { t } = useLanguage();
     const c = useStudioCopy();
     const s = useSubmitCopy();
-    const rows = studios.flatMap((s) => s.submissions.filter((g) => g.status !== 'WITHDRAWN').map((g) => ({ ...g, studio: s.name })));
+    const rows = studios.flatMap((s) => s.submissions.filter((g) => g.status !== 'WITHDRAWN').map((g) => ({ ...g, studio: s.name, studioId: s.id })));
     if (rows.length === 0) {
         return (
             <div className={`${card} shadow-lg`}>
@@ -182,6 +287,7 @@ function UpdateList({ studios }: { studios: StudioView[] }) {
                                 </Link>
                             )}
                             {(g.status === 'SUBMITTED' || g.status === 'IN_QA') && <span className="text-[13px] text-color_text_sec">{s.updWaiting}</span>}
+                            {g.status === 'APPROVED' && g.gameSlug && <JamUpdateEntry submissionId={g.id} studioId={g.studioId} />}
                         </div>
                     </li>
                 ))}
@@ -191,7 +297,7 @@ function UpdateList({ studios }: { studios: StudioView[] }) {
 }
 
 function Submit() {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const { status } = useSession();
     const router = useRouter();
     const search = useSearchParams();
@@ -214,6 +320,11 @@ function Submit() {
     const [preview, setPreview] = useState<string | null>(null);
     const [previewHint, setPreviewHint] = useState(false);
     const closePreview = useCallback(() => setPreview(null), []);
+    const jamError = useJamError();
+    const jam = useJam();
+    const jamAsked = jam !== null && search.get('jam') === jam.slug;
+    const [enterJam, setEnterJam] = useState(jamAsked);
+    const [jamState] = useJamState(jam, studioId, !editId && tab === 'new');
 
     // The link just tried on /playground/test-game, so it is not typed twice.
     useEffect(() => {
@@ -241,7 +352,7 @@ function Submit() {
         if (!studioId) {
             if (studios.length === 1) {
                 setStudioId(studios[0].id);
-                router.replace(`/studio/submit?studio=${studios[0].id}`);
+                router.replace(`/studio/submit?studio=${studios[0].id}${jamAsked ? `&jam=${jam?.slug}` : ''}`);
             }
             return;
         }
@@ -249,7 +360,7 @@ function Submit() {
         if (!studio) return setBlocked('missing');
         // Who signed last time, so a studio does not type it for every game.
         if (studio.signer) setRights(rightsFrom(studio.signer));
-    }, [editId, tab, studios, studioId, router]);
+    }, [editId, tab, studios, studioId, router, jam?.slug, jamAsked]);
 
     useEffect(() => {
         if (status !== 'authenticated' || !editId) return;
@@ -304,6 +415,8 @@ function Submit() {
     const allGates = GATES.every((g) => gates[g]);
     const ready = allGates && rights.noConflict && rights.acceptTerms && !(rights.basis === 'OPEN_SOURCE' && isRestrictiveLicence(rights.licence));
     const descLen = draft.description.trim().length;
+    // Doc 70 · the jam tick only while the jam takes games and this studio has no game in it yet.
+    const jamOpen = !editId && jam !== null && jamState !== null && jamState.refusal === null && !jamState.entry;
 
     async function send(e: React.FormEvent) {
         e.preventDefault();
@@ -315,10 +428,10 @@ function Submit() {
         const body = { ...draft, gates: { legal: true, safety: true, fair: true, tech: true }, declaration: toDeclaration(rights) };
         const r = editId
             ? await api<{ error?: string }>(`/api/studio/submissions/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify({ ...body, changeNote }) })
-            : await api<{ error?: string }>('/api/studio/submissions', { method: 'POST', body: JSON.stringify({ ...body, studioId }) });
+            : await api<{ error?: string }>('/api/studio/submissions', { method: 'POST', body: JSON.stringify({ ...body, studioId, ...(jamOpen && enterJam ? { jam: jam.slug } : {}) }) });
         setBusy(false);
         if (r.ok) router.push(editId ? '/studio?sent=again' : '/studio?sent=new');
-        else setMessage(errorText(r.data.error));
+        else setMessage(jamError(r.data.error) ?? errorText(r.data.error));
     }
 
     const label = ui.label;
@@ -460,6 +573,29 @@ function Submit() {
                     {t('studio.f.sdkHelp')}{' '}
                     <Link href="/playground/test-game#report-rounds" target="_blank" className="underline">g9k.js</Link>
                 </p>
+
+                {jamOpen && (
+                    <div className="rounded-xl border border-red-300 bg-red-50 p-4 dark:border-red-900 dark:bg-red-950/40 sm:p-5">
+                        <label className="flex min-h-11 items-start gap-3 text-[15px] font-semibold text-color_text">
+                            <input type="checkbox" checked={enterJam} onChange={(e) => setEnterJam(e.target.checked)} className="mt-1 h-5 w-5 shrink-0" />
+                            <span>
+                                <span aria-hidden="true">{jam.emoji} </span>
+                                {t('jam.submit.label', { jam: t(jam.copy.name) })}
+                            </span>
+                        </label>
+                        <p className="mt-1 ps-8 text-[13px] text-color_text_sec">
+                            {t('jam.submit.hint', { theme: t(jam.copy.theme), deadline: jamMoment(jam.closesAt, locale, true), max: jamState.max, left: Math.max(0, jamState.max - jamState.active) })}{' '}
+                            <Link href={`/jams/${jam.slug}`} target="_blank" className="underline">
+                                {t('jam.submit.rules')}
+                            </Link>
+                        </p>
+                    </div>
+                )}
+                {!editId && jamAsked && jamState && !jamOpen && (
+                    <p className="rounded-xl border border-border_detail bg-color_main p-4 text-[15px] text-color_text">
+                        {jamState.entry ? t('jam.submit.entered', { jam: t(jam.copy.name) }) : jamError(`jam_${jamState.refusal}`)}
+                    </p>
+                )}
 
                 <fieldset className="space-y-3 rounded-xl border border-border_detail bg-color_main p-4 sm:p-5 [&>legend+*]:clear-both">
                     <legend className="float-left mb-1 w-full text-lg font-semibold text-color_text">{t('studio.gatesTitle')}</legend>

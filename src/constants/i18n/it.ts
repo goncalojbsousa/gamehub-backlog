@@ -6090,6 +6090,10 @@ const it: Catalogue = {
         "Invia un gioco HTML5 a Game9K",
     "seo.studioSubmit.description":
         "Studi e creatori inviano giochi HTML5 a Game9K: prototipi, giochi in test, in raccolta fondi o pubblicati. Una persona controlla ogni gioco entro 5 giorni lavorativi, gratis e senza esclusiva.",
+    "seo.studioStarterKit.title":
+        "Kit iniziale di gioco HTML5 per studi",
+    "seo.studioStarterKit.description":
+        "Kit gratuito per creare un gioco HTML5 per Game9K: un piccolo gioco con l’SDK integrato, una pagina di prova degli eventi e una lista di controllo. Licenza MIT.",
     "seo.studioTerms.title":
         "Condizioni per gli studi",
     "seo.studioTerms.description":
@@ -6360,6 +6364,126 @@ const it: Catalogue = {
         "Novità",
     "devlog.play.version":
         "Versione {version}",
+    "jam.christmas2026.name":
+        "Game Jam di Natale 2026",
+    "jam.christmas2026.theme":
+        "Un regalo per qualcuno",
+    "jam.tet2027.name":
+        "Game Jam del Capodanno Lunare 2027",
+    "jam.tet2027.theme":
+        "Insieme",
+    "seo.jam.christmas2026.title":
+        "Game Jam di Natale 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Gli studi creano giochi sul tema \"Un regalo per qualcuno\" per Natale. Iscrizioni dal 23 dicembre 2026 al 4 gennaio 2027, gioco gratis dall’8 al 18 gennaio. Niente premi in denaro, niente gioco d’azzardo.",
+    "seo.jam.lunarNewYear2027.title":
+        "Game Jam del Capodanno Lunare 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Gli studi creano giochi sul tema \"Insieme\" per il Tết 2027. Iscrizioni dal 5 al 24 gennaio 2027, gioco gratis dal 30 gennaio al 12 febbraio. Niente premi in denaro, niente gioco d’azzardo.",
+    "jam.tag.open":
+        "Iscrizioni aperte",
+    "jam.tag.play":
+        "Si gioca",
+    "jam.tag.results":
+        "Risultati",
+    "jam.card.open":
+        "Tema \"{theme}\". Gli studi inviano i giochi fino al {date}.",
+    "jam.card.play":
+        "Tema \"{theme}\". Gioca gratis fino al {date}.",
+    "jam.card.results":
+        "Tema \"{theme}\". Guarda i risultati e gioca.",
+    "jam.card.wait":
+        "Tema \"{theme}\". Lo scaffale apre il {date}.",
+    "jam.card.link":
+        "Apri la pagina del jam",
+    "jam.card.players":
+        "{n} giocatori",
+    "jam.submit.label":
+        "Partecipa: {jam}",
+    "jam.submit.hint":
+        "Tema \"{theme}\". Scadenza: {deadline}, ora del Vietnam. Un gioco per studio, al massimo {max}; restano {left} posti.",
+    "jam.submit.rules":
+        "Regole del jam",
+    "jam.submit.entered":
+        "{jam}: il tuo studio ha già un gioco iscritto.",
+    "jam.submit.update":
+        "Iscrivi una nuova edizione: {jam}",
+    "jam.submit.updateNote":
+        "Cosa aggiunge questa edizione: un livello, una modalità o un evento sul tema \"{theme}\" (10–300 caratteri)",
+    "jam.submit.updateSend":
+        "Partecipa",
+    "jam.submit.updateDone":
+        "Iscrizione fatta. Invia la build con \"Nuova build\" per il controllo qualità.",
+    "jam.err.full":
+        "Il jam è al completo, grazie. Puoi comunque inviare il gioco come sempre.",
+    "jam.err.closed":
+        "Le iscrizioni al jam sono chiuse. Puoi comunque inviare il gioco come sempre.",
+    "jam.err.notOpen":
+        "Le iscrizioni al jam non sono ancora aperte. Puoi comunque inviare il gioco come sempre.",
+    "jam.err.already":
+        "Ogni studio partecipa con un solo gioco.",
+    "jam.err.otherJam":
+        "Questo gioco partecipa già a un altro jam. Iscrivine uno diverso.",
+    "badge.jamMarket.name":
+        "Passeggiata al mercato del Jam del Tết",
+    "badge.jamMarket.desc":
+        "Completa un round in {target} giochi diversi del Game Jam del Tết 2027.",
+    "jam.ad.onlyJam":
+        "Solo giochi del jam",
+    "jam.ad.count":
+        "{n}/{max} giochi iscritti",
+    "jam.ad.none":
+        "Ancora nessun gioco iscritto.",
+    "jam.ad.kind.NEW":
+        "Gioco nuovo",
+    "jam.ad.kind.UPDATE":
+        "Nuova edizione",
+    "jam.ad.status.ENTERED":
+        "In attesa di QA",
+    "jam.ad.status.ACCEPTED":
+        "QA superato",
+    "jam.ad.status.RETURNED":
+        "Rimandato",
+    "jam.ad.status.WITHDRAWN":
+        "Ritirato",
+    "jam.ad.saveJudges":
+        "Salva i voti della giuria",
+    "jam.ad.accept":
+        "Approva QA del jam",
+    "jam.ad.return":
+        "Rimanda",
+    "jam.ad.compute":
+        "Calcola i punteggi",
+    "jam.ad.publish":
+        "Pubblica",
+    "jam.ad.confirmPublish":
+        "Pubblicare i risultati? Dopo i punteggi non si possono cambiare. La pagina del jam li mostra dal {day}.",
+    "jam.ad.scoredAt":
+        "Ultimo calcolo: {at}",
+    "jam.ad.publishedAt":
+        "Pubblicato: {at}",
+    "jam.ad.metrics":
+        "{players} giocatori · media {minutes} min · D1 {d1}% · D7 {d7}% · tasso di gioco {rate}%",
+    "jam.ad.final":
+        "Punteggio jam {score} · dati {metrics}",
+    "jam.ad.unranked":
+        "Meno di {min} giocatori: fuori dalla classifica dei dati, la giuria può comunque sceglierlo.",
+    "jam.ad.unjudged":
+        "Non ancora valutato",
+    "jam.ad.error":
+        "Non riuscito: {code}",
+    "jam.ad.page":
+        "Pagina del jam",
+    "jam.card.full":
+        "Tema \"{theme}\". Posti esauriti; lo scaffale apre il {date}.",
+    "jam.ad.judge.judgeScore":
+        "Bellezza, chiarezza, gentilezza",
+    "jam.ad.judge.themeScore":
+        "In tema",
+    "jam.ad.judge.title":
+        "I tuoi voti (0–100)",
+    "jam.ad.judge.average":
+        "Media di {n} giudici: {judge} · tema {theme}",
 };
 
 export default it;

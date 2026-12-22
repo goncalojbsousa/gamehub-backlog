@@ -6090,6 +6090,10 @@ const es: Catalogue = {
         "Envía un juego HTML5 a Game9K",
     "seo.studioSubmit.description":
         "Estudios y creadores envían juegos HTML5 a Game9K: prototipos, juegos en pruebas, buscando financiación o publicados. Una persona revisa cada juego en 5 días hábiles, gratis y sin exclusividad.",
+    "seo.studioStarterKit.title":
+        "Kit de inicio de juegos HTML5 para estudios",
+    "seo.studioStarterKit.description":
+        "Kit gratuito para crear un juego HTML5 para Game9K: un pequeño juego con el SDK integrado, una página de prueba de eventos y una lista de comprobación. Licencia MIT.",
     "seo.studioTerms.title":
         "Condiciones para estudios",
     "seo.studioTerms.description":
@@ -6360,6 +6364,126 @@ const es: Catalogue = {
         "Novedades",
     "devlog.play.version":
         "Versión {version}",
+    "jam.christmas2026.name":
+        "Game Jam de Navidad 2026",
+    "jam.christmas2026.theme":
+        "Un regalo para alguien",
+    "jam.tet2027.name":
+        "Game Jam del Año Nuevo Lunar 2027",
+    "jam.tet2027.theme":
+        "Juntos",
+    "seo.jam.christmas2026.title":
+        "Game Jam de Navidad 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Los estudios crean juegos con el tema \"Un regalo para alguien\" para Navidad. Envíos del 23 de diciembre de 2026 al 4 de enero de 2027; juega gratis del 8 al 18 de enero. Sin premios en dinero ni apuestas.",
+    "seo.jam.lunarNewYear2027.title":
+        "Game Jam del Año Nuevo Lunar 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Los estudios crean juegos con el tema \"Juntos\" para el Tết 2027. Envíos del 5 al 24 de enero de 2027; juega gratis del 30 de enero al 12 de febrero. Sin premios en dinero, sin apuestas.",
+    "jam.tag.open":
+        "Recibiendo juegos",
+    "jam.tag.play":
+        "A jugar",
+    "jam.tag.results":
+        "Resultados",
+    "jam.card.open":
+        "Tema \"{theme}\". Los estudios envían sus juegos hasta el {date}.",
+    "jam.card.play":
+        "Tema \"{theme}\". Juega gratis hasta el {date}.",
+    "jam.card.results":
+        "Tema \"{theme}\". Mira los resultados y juega a los juegos.",
+    "jam.card.wait":
+        "Tema \"{theme}\". El estante abre el {date}.",
+    "jam.card.link":
+        "Ver la página del jam",
+    "jam.card.players":
+        "{n} jugadores",
+    "jam.submit.label":
+        "Participar: {jam}",
+    "jam.submit.hint":
+        "Tema \"{theme}\". Fecha límite: {deadline}, hora de Vietnam. Un juego por estudio, máximo {max}; quedan {left} plazas.",
+    "jam.submit.rules":
+        "Reglas del jam",
+    "jam.submit.entered":
+        "{jam}: tu estudio ya tiene un juego inscrito.",
+    "jam.submit.update":
+        "Presentar una edición nueva: {jam}",
+    "jam.submit.updateNote":
+        "Qué añade esta edición: un nivel, modo o evento con el tema \"{theme}\" (10–300 caracteres)",
+    "jam.submit.updateSend":
+        "Participar",
+    "jam.submit.updateDone":
+        "Inscrito. Envía la versión con \"Nueva versión\" para que QA la revise.",
+    "jam.err.full":
+        "El jam está completo, gracias. Aún puedes enviar el juego normalmente.",
+    "jam.err.closed":
+        "El plazo del jam terminó. Aún puedes enviar el juego normalmente.",
+    "jam.err.notOpen":
+        "El plazo del jam aún no se ha abierto. Puedes enviar el juego normalmente.",
+    "jam.err.already":
+        "Cada estudio participa con un solo juego.",
+    "jam.err.otherJam":
+        "Este juego ya participa en otro jam. Presenta uno distinto.",
+    "badge.jamMarket.name":
+        "Paseo por el mercado del Jam del Tết",
+    "badge.jamMarket.desc":
+        "Termina una ronda en {target} juegos distintos del Game Jam del Tết 2027.",
+    "jam.ad.onlyJam":
+        "Solo juegos del jam",
+    "jam.ad.count":
+        "{n}/{max} juegos inscritos",
+    "jam.ad.none":
+        "Aún no hay juegos inscritos.",
+    "jam.ad.kind.NEW":
+        "Juego nuevo",
+    "jam.ad.kind.UPDATE":
+        "Edición nueva",
+    "jam.ad.status.ENTERED":
+        "Esperando QA",
+    "jam.ad.status.ACCEPTED":
+        "QA aprobado",
+    "jam.ad.status.RETURNED":
+        "Devuelto",
+    "jam.ad.status.WITHDRAWN":
+        "Retirado",
+    "jam.ad.saveJudges":
+        "Guardar nota del jurado",
+    "jam.ad.accept":
+        "Aprobar QA del jam",
+    "jam.ad.return":
+        "Devolver",
+    "jam.ad.compute":
+        "Calcular puntuación",
+    "jam.ad.publish":
+        "Publicar",
+    "jam.ad.confirmPublish":
+        "¿Publicar los resultados? Después no se podrán cambiar. La página del jam los muestra desde el {day}.",
+    "jam.ad.scoredAt":
+        "Último cálculo: {at}",
+    "jam.ad.publishedAt":
+        "Publicado: {at}",
+    "jam.ad.metrics":
+        "{players} jugadores · media {minutes} min · D1 {d1}% · D7 {d7}% · tasa de juego {rate}%",
+    "jam.ad.final":
+        "Puntuación {score} · datos {metrics}",
+    "jam.ad.unranked":
+        "Menos de {min} jugadores: fuera del ranking de datos; el jurado aún puede elegirlo.",
+    "jam.ad.unjudged":
+        "Sin nota del jurado",
+    "jam.ad.error":
+        "No se pudo: {code}",
+    "jam.ad.page":
+        "Página del jam",
+    "jam.card.full":
+        "Tema \"{theme}\". Plazas completas; el estante abre el {date}.",
+    "jam.ad.judge.judgeScore":
+        "Belleza, claridad, cariño",
+    "jam.ad.judge.themeScore":
+        "Fiel al tema",
+    "jam.ad.judge.title":
+        "Tu puntuación (0–100)",
+    "jam.ad.judge.average":
+        "Media de {n} jurados: {judge} · tema {theme}",
 };
 
 export default es;

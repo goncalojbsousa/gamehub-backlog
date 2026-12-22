@@ -6090,6 +6090,10 @@ const ja: Catalogue = {
         "Game9K に HTML5 ゲームを送る",
     "seo.studioSubmit.description":
         "スタジオやゲーム制作者は、プロトタイプ、テスト中、資金集め中、リリース済みの HTML5 ゲームを Game9K に送れます。担当者が5営業日以内に確認します。無料で独占もありません。",
+    "seo.studioStarterKit.title":
+        "スタジオ向け HTML5 ゲームスターターキット",
+    "seo.studioStarterKit.description":
+        "Game9K 向け HTML5 ゲームを作るための無料キット。SDK 組み込み済みの小さなゲーム、イベント確認ページ、送る前のチェックリスト付き。MIT ライセンス。",
     "seo.studioTerms.title":
         "スタジオ向け規約",
     "seo.studioTerms.description":
@@ -6360,6 +6364,126 @@ const ja: Catalogue = {
         "新着情報",
     "devlog.play.version":
         "バージョン {version}",
+    "jam.christmas2026.name":
+        "クリスマス・ゲームジャム 2026",
+    "jam.christmas2026.theme":
+        "だれかへの贈り物",
+    "jam.tet2027.name":
+        "テト・ゲームジャム 2027",
+    "jam.tet2027.theme":
+        "みんなで集まる",
+    "seo.jam.christmas2026.title":
+        "クリスマス・ゲームジャム 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "スタジオがクリスマスに「だれかへの贈り物」をテーマにゲームを作ります。応募は 2026 年 12 月 23 日〜2027 年 1 月 4 日、1 月 8〜18 日は無料で遊べます。賞金なし、ギャンブルなし。",
+    "seo.jam.lunarNewYear2027.title":
+        "テト・ゲームジャム 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "スタジオがテト 2027 のために「みんなで集まる」をテーマにゲームを作ります。応募は 2027 年 1 月 5〜24 日、1 月 30 日〜2 月 12 日は無料で遊べます。賞金なし、ギャンブルなし。",
+    "jam.tag.open":
+        "応募受付中",
+    "jam.tag.play":
+        "プレイ期間",
+    "jam.tag.results":
+        "結果",
+    "jam.card.open":
+        "テーマは「{theme}」。スタジオの応募は {date}まで。",
+    "jam.card.play":
+        "テーマは「{theme}」。{date}まで無料で遊べます。",
+    "jam.card.results":
+        "テーマは「{theme}」。結果を見て、作品を遊ぼう。",
+    "jam.card.wait":
+        "テーマは「{theme}」。棚は {date}にオープン。",
+    "jam.card.link":
+        "ジャムのページへ",
+    "jam.card.players":
+        "{n} 人がプレイ",
+    "jam.submit.label":
+        "参加する：{jam}",
+    "jam.submit.hint":
+        "テーマは「{theme}」。締め切りはベトナム時間 {deadline}。1 スタジオ 1 本、最大 {max} 本、残り {left} 枠。",
+    "jam.submit.rules":
+        "ジャムのルール",
+    "jam.submit.entered":
+        "{jam}：このスタジオはすでに参加しています。",
+    "jam.submit.update":
+        "新しい版で参加：{jam}",
+    "jam.submit.updateNote":
+        "この版で増えるもの：「{theme}」をテーマにしたステージ・モード・イベント（10〜300 文字）",
+    "jam.submit.updateSend":
+        "ジャムに参加",
+    "jam.submit.updateDone":
+        "参加を受け付けました。「新しいビルド」から送り、QA の確認を受けてください。",
+    "jam.err.full":
+        "ジャムは定員に達しました。通常の応募はいつでもできます。",
+    "jam.err.closed":
+        "ジャムの応募は締め切りました。通常の応募はいつでもできます。",
+    "jam.err.notOpen":
+        "ジャムの応募はまだ始まっていません。通常の応募はいつでもできます。",
+    "jam.err.already":
+        "1 スタジオにつき 1 本だけ参加できます。",
+    "jam.err.otherJam":
+        "このゲームは別のジャムに参加しています。別のゲームで応募してください。",
+    "badge.jamMarket.name":
+        "テト・ジャムの市場めぐり",
+    "badge.jamMarket.desc":
+        "テト・ゲームジャム 2027 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "jam.ad.onlyJam":
+        "ジャム作品のみ",
+    "jam.ad.count":
+        "参加 {n}/{max} 本",
+    "jam.ad.none":
+        "まだ参加作品はありません。",
+    "jam.ad.kind.NEW":
+        "新作",
+    "jam.ad.kind.UPDATE":
+        "新しい版",
+    "jam.ad.status.ENTERED":
+        "QA 待ち",
+    "jam.ad.status.ACCEPTED":
+        "QA 合格",
+    "jam.ad.status.RETURNED":
+        "差し戻し",
+    "jam.ad.status.WITHDRAWN":
+        "取り下げ",
+    "jam.ad.saveJudges":
+        "審査点を保存",
+    "jam.ad.accept":
+        "ジャム QA を合格に",
+    "jam.ad.return":
+        "差し戻す",
+    "jam.ad.compute":
+        "得点を計算",
+    "jam.ad.publish":
+        "発表",
+    "jam.ad.confirmPublish":
+        "結果を発表しますか？発表後は得点を変更できません。ジャムのページには {day} から表示されます。",
+    "jam.ad.scoredAt":
+        "最終計算：{at}",
+    "jam.ad.publishedAt":
+        "発表済み：{at}",
+    "jam.ad.metrics":
+        "{players} 人 · 平均 {minutes} 分 · D1 {d1}% · D7 {d7}% · プレイ率 {rate}%",
+    "jam.ad.final":
+        "ジャム得点 {score} · データ {metrics}",
+    "jam.ad.unranked":
+        "プレイヤー {min} 人未満：データ順位には入らず、審査員賞の対象にはなります。",
+    "jam.ad.unjudged":
+        "未審査",
+    "jam.ad.error":
+        "できませんでした：{code}",
+    "jam.ad.page":
+        "ジャムのページ",
+    "jam.card.full":
+        "テーマは「{theme}」。定員に達しました。棚は {date}にオープン。",
+    "jam.ad.judge.judgeScore":
+        "見た目・わかりやすさ・思いやり",
+    "jam.ad.judge.themeScore":
+        "テーマに合う",
+    "jam.ad.judge.title":
+        "あなたの採点（0–100）",
+    "jam.ad.judge.average":
+        "審査員 {n} 人の平均：{judge} · テーマ {theme}",
 };
 
 export default ja;

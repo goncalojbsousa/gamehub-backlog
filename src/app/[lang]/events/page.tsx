@@ -7,10 +7,11 @@ import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
-import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
+import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { approvedSponsorsByEvent } from '@/src/lib/sponsors/server';
 import { SPONSOR_EVENTS } from '@/src/lib/sponsors/rules';
 import { HubSponsors } from './hub-sponsors';
+import { JamShelves } from '@/src/components/jams/jam-shelf';
 
 /**
  * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
@@ -20,8 +21,8 @@ export const revalidate = 600;
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('events', undefined, { locale }));
 
-export default async function EventsPage() {
-    const games = await playableGames();
+export default async function EventsPage({ params }: { params: Promise<{ lang?: string }> }) {
+    const [games, locale] = await Promise.all([playableGames(), params.then(langParam)]);
     const byId = new Map(games.map((g) => [g.id, g]));
     const picks: Record<string, PlayComboGame[]> = Object.fromEntries(
         SEASONAL_EVENTS.map((e) => [e.slug, e.picks.map((id) => byId.get(id)).filter((g): g is PlayComboGame => g !== undefined).map((g) => ({ ...g, description: '' }))]),
@@ -36,7 +37,8 @@ export default async function EventsPage() {
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             {/* S11 · The day the page was built for: the spotlight and the season's headline game are in the HTML. */}
-            <EventsHub picks={picks} initialDay={vnDay()} />
+            {/* Docs 70, 73 · Game jams, drawn on the server, under the season's headline game. */}
+            <EventsHub picks={picks} initialDay={vnDay()} jams={<JamShelves locale={locale} className="mb-6" />} />
             {/* A2 · Hẹn giờ thiên văn: real events worked out ahead, a countdown for each one announced. */}
             <div className="mt-10">
                 <AstroCalendar events={calendar} />

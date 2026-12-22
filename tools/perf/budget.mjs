@@ -88,12 +88,16 @@ const BUDGETS = {
     '/journey/sky/page': 175,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     '/studio/page': 205,
+    // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
+    '/studio/starter-kit/page': 170,
     '/gamification/page': 170,
     '/(legal)/parents/page': 165,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
     '/support/page': 170,
     // Bộ tài liệu báo chí (20/12/2026): static text, lazy <img> screenshots, copy buttons; labels in vi/en, ten languages load when chosen.
     '/press/page': 170,
+    // Game Jam Tết 2027 (doc 70): drawn on the server, its words never reach the browser; only the genre chips are page JavaScript.
+    '/jams/[slug]/page': 165,
 };
 
 const manifestPath = path.join(next, 'app-build-manifest.json');

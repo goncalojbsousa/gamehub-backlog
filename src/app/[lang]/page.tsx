@@ -11,6 +11,8 @@ import { SEASONAL_EVENTS } from "@/src/lib/events/seasonal";
 import { expertVerifiedSlugs } from "@/src/lib/expert/verified";
 import { verifiedRow } from "@/src/lib/shelves/verified";
 import { metadataFor, seoMetadata } from "@/src/lib/seo/meta";
+import { HomeJamCard } from "@/src/components/jams/home-jam-card";
+import { langParam } from "@/src/lib/seo/meta";
 import { jsonLdText, organizationJsonLd, websiteJsonLd } from "@/src/lib/seo/jsonld";
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('home', undefined, { locale }));
@@ -24,7 +26,8 @@ export const generateMetadata = metadataFor((locale) => seoMetadata('home', unde
  */
 export const revalidate = 600;
 
-export default async function Home() {
+export default async function Home({ params }: { params: Promise<{ lang?: string }> }) {
+  const locale = langParam(await params);
   // Without a known age (D3) the home leaves out 18+ games.
   const [allShelves, hidden, ratings, games, verified] = await Promise.all([
     homeShelves(PROMOTED_AGE),
@@ -63,6 +66,7 @@ export default async function Home() {
       categories={categories}
       seasonPicks={seasonPicks}
       today={today}
+      jamCard={<HomeJamCard locale={locale} />}
       verifiedSlugs={verified}
       verifiedGames={verifiedGames}
     />

@@ -6090,6 +6090,10 @@ const ar: Catalogue = {
         "أرسل لعبة HTML5 إلى Game9K",
     "seo.studioSubmit.description":
         "ترسل الاستوديوهات وصانعو الألعاب ألعاب HTML5 إلى Game9K: نماذج أولية أو ألعاب قيد التجربة أو تجمع تمويلًا أو منشورة. يراجع شخص حقيقي كل لعبة خلال 5 أيام عمل، مجانًا ودون حصرية.",
+    "seo.studioStarterKit.title":
+        "حزمة بداية ألعاب HTML5 للاستوديوهات",
+    "seo.studioStarterKit.description":
+        "حزمة مجانية لصنع لعبة HTML5 لموقع Game9K: لعبة صغيرة مربوطة بحزمة SDK، وصفحة لاختبار الأحداث، وقائمة تحقق قبل الإرسال. رخصة MIT.",
     "seo.studioTerms.title":
         "شروط الاستوديوهات",
     "seo.studioTerms.description":
@@ -6360,6 +6364,126 @@ const ar: Catalogue = {
         "ما الجديد",
     "devlog.play.version":
         "الإصدار {version}",
+    "jam.christmas2026.name":
+        "جام ألعاب الميلاد 2026",
+    "jam.christmas2026.theme":
+        "هدية لشخص ما",
+    "jam.tet2027.name":
+        "جام ألعاب تيت 2027",
+    "jam.tet2027.theme":
+        "معًا",
+    "seo.jam.christmas2026.title":
+        "جام ألعاب الميلاد 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "تصنع الاستوديوهات ألعابًا بموضوع \"هدية لشخص ما\" لعيد الميلاد. المشاركات من 23 ديسمبر 2026 إلى 4 يناير 2027، واللعب مجاني من 8 إلى 18 يناير. لا جوائز مالية ولا مقامرة.",
+    "seo.jam.lunarNewYear2027.title":
+        "جام ألعاب تيت 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "تصنع الاستوديوهات ألعابًا بموضوع \"معًا\" لعيد تيت 2027. المشاركات من 5 إلى 24 يناير 2027، واللعب مجاني من 30 يناير إلى 12 فبراير. لا جوائز مالية، لا مقامرة.",
+    "jam.tag.open":
+        "المشاركات مفتوحة",
+    "jam.tag.play":
+        "العب الآن",
+    "jam.tag.results":
+        "النتائج",
+    "jam.card.open":
+        "الموضوع \"{theme}\". ترسل الاستوديوهات ألعابها حتى {date}.",
+    "jam.card.play":
+        "الموضوع \"{theme}\". العب مجانًا حتى {date}.",
+    "jam.card.results":
+        "الموضوع \"{theme}\". شاهد النتائج والعب الألعاب.",
+    "jam.card.wait":
+        "الموضوع \"{theme}\". يُفتح الرف في {date}.",
+    "jam.card.link":
+        "افتح صفحة الجام",
+    "jam.card.players":
+        "{n} لاعب",
+    "jam.submit.label":
+        "المشاركة: {jam}",
+    "jam.submit.hint":
+        "الموضوع \"{theme}\". آخر موعد {deadline} بتوقيت فيتنام. لعبة واحدة لكل استوديو، بحد أقصى {max} لعبة؛ تبقّى {left} مكانًا.",
+    "jam.submit.rules":
+        "قواعد الجام",
+    "jam.submit.entered":
+        "{jam}: لدى استوديوك لعبة مشاركة بالفعل.",
+    "jam.submit.update":
+        "شارك بنسخة جديدة: {jam}",
+    "jam.submit.updateNote":
+        "ما الجديد في هذه النسخة: مرحلة أو نمط أو حدث بموضوع \"{theme}\" (10–300 حرف)",
+    "jam.submit.updateSend":
+        "أرسل للمشاركة",
+    "jam.submit.updateDone":
+        "تمت المشاركة. أرسل النسخة عبر \"إصدار جديد\" ليفحصها فريق الجودة.",
+    "jam.err.full":
+        "اكتمل الجام، شكرًا لك. لا يزال بإمكانك إرسال اللعبة كالمعتاد.",
+    "jam.err.closed":
+        "انتهى موعد المشاركة في الجام. لا يزال بإمكانك إرسال اللعبة كالمعتاد.",
+    "jam.err.notOpen":
+        "لم تُفتح المشاركات بعد. لا يزال بإمكانك إرسال اللعبة كالمعتاد.",
+    "jam.err.already":
+        "يشارك كل استوديو بلعبة واحدة فقط.",
+    "jam.err.otherJam":
+        "هذه اللعبة مشاركة في جام آخر. شارك بلعبة مختلفة.",
+    "badge.jamMarket.name":
+        "جولة في سوق جام تيت",
+    "badge.jamMarket.desc":
+        "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب تيت 2027.",
+    "jam.ad.onlyJam":
+        "ألعاب الجام فقط",
+    "jam.ad.count":
+        "{n}/{max} لعبة مشاركة",
+    "jam.ad.none":
+        "لا توجد مشاركات بعد.",
+    "jam.ad.kind.NEW":
+        "لعبة جديدة",
+    "jam.ad.kind.UPDATE":
+        "نسخة جديدة",
+    "jam.ad.status.ENTERED":
+        "بانتظار الفحص",
+    "jam.ad.status.ACCEPTED":
+        "اجتاز الفحص",
+    "jam.ad.status.RETURNED":
+        "أُعيد",
+    "jam.ad.status.WITHDRAWN":
+        "مسحوب",
+    "jam.ad.saveJudges":
+        "احفظ درجات التحكيم",
+    "jam.ad.accept":
+        "اعتماد فحص الجام",
+    "jam.ad.return":
+        "إعادة",
+    "jam.ad.compute":
+        "احسب الدرجات",
+    "jam.ad.publish":
+        "إعلان",
+    "jam.ad.confirmPublish":
+        "إعلان النتائج؟ لا يمكن تعديل الدرجات بعدها. تعرضها صفحة الجام ابتداءً من {day}.",
+    "jam.ad.scoredAt":
+        "آخر حساب: {at}",
+    "jam.ad.publishedAt":
+        "أُعلن: {at}",
+    "jam.ad.metrics":
+        "{players} لاعب · المتوسط {minutes} د · D1 {d1}% · D7 {d7}% · نسبة اللعب {rate}%",
+    "jam.ad.final":
+        "درجة الجام {score} · البيانات {metrics}",
+    "jam.ad.unranked":
+        "أقل من {min} لاعب: خارج ترتيب البيانات، ويمكن للجنة التحكيم اختياره.",
+    "jam.ad.unjudged":
+        "لم يُقيَّم بعد",
+    "jam.ad.error":
+        "تعذّر التنفيذ: {code}",
+    "jam.ad.page":
+        "صفحة الجام",
+    "jam.card.full":
+        "الموضوع \"{theme}\". اكتملت الأماكن؛ يُفتح الرف في {date}.",
+    "jam.ad.judge.judgeScore":
+        "الجمال والوضوح والمحبة",
+    "jam.ad.judge.themeScore":
+        "مطابقة للموضوع",
+    "jam.ad.judge.title":
+        "درجاتك (0–100)",
+    "jam.ad.judge.average":
+        "متوسط {n} محكّمين: {judge} · الموضوع {theme}",
 };
 
 export default ar;

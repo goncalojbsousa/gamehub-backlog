@@ -6090,6 +6090,10 @@ const hi: Catalogue = {
         "Game9K पर HTML5 गेम भेजें",
     "seo.studioSubmit.description":
         "स्टूडियो और गेम बनाने वाले Game9K पर HTML5 गेम भेजते हैं: प्रोटोटाइप, परीक्षण में, धन जुटा रहे या जारी गेम। हर गेम 5 कार्यदिवसों में एक व्यक्ति जाँचता है, मुफ़्त और बिना विशेष अधिकार।",
+    "seo.studioStarterKit.title":
+        "स्टूडियो के लिए HTML5 गेम स्टार्टर किट",
+    "seo.studioStarterKit.description":
+        "Game9K के लिए HTML5 गेम बनाने की मुफ़्त किट: SDK से जुड़ा छोटा गेम, इवेंट जाँचने का पेज और भेजने से पहले की चेकलिस्ट। MIT लाइसेंस।",
     "seo.studioTerms.title":
         "स्टूडियो के लिए शर्तें",
     "seo.studioTerms.description":
@@ -6360,6 +6364,126 @@ const hi: Catalogue = {
         "नया क्या है",
     "devlog.play.version":
         "संस्करण {version}",
+    "jam.christmas2026.name":
+        "क्रिसमस गेम जैम 2026",
+    "jam.christmas2026.theme":
+        "किसी के लिए एक तोहफ़ा",
+    "jam.tet2027.name":
+        "टेट गेम जैम 2027",
+    "jam.tet2027.theme":
+        "साथ-साथ",
+    "seo.jam.christmas2026.title":
+        "क्रिसमस गेम जैम 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "स्टूडियो क्रिसमस के लिए \"किसी के लिए एक तोहफ़ा\" थीम पर गेम बनाते हैं। प्रविष्टियाँ 23 दिसंबर 2026–4 जनवरी 2027, 8–18 जनवरी मुफ़्त खेलें। कोई नकद इनाम नहीं, कोई जुआ नहीं।",
+    "seo.jam.lunarNewYear2027.title":
+        "टेट गेम जैम 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "स्टूडियो टेट 2027 के लिए \"साथ-साथ\" थीम पर गेम बनाते हैं। प्रविष्टियाँ 5–24 जनवरी 2027, 30 जनवरी–12 फ़रवरी मुफ़्त खेलें। कोई नकद इनाम नहीं, कोई जुआ नहीं।",
+    "jam.tag.open":
+        "प्रविष्टियाँ खुली",
+    "jam.tag.play":
+        "अभी खेलें",
+    "jam.tag.results":
+        "परिणाम",
+    "jam.card.open":
+        "थीम \"{theme}\"। स्टूडियो {date} तक गेम भेजें।",
+    "jam.card.play":
+        "थीम \"{theme}\"। {date} तक मुफ़्त खेलें।",
+    "jam.card.results":
+        "थीम \"{theme}\"। परिणाम देखें और गेम खेलें।",
+    "jam.card.wait":
+        "थीम \"{theme}\"। शेल्फ़ {date} को खुलेगी।",
+    "jam.card.link":
+        "जैम पेज देखें",
+    "jam.card.players":
+        "{n} खिलाड़ी",
+    "jam.submit.label":
+        "भाग लें: {jam}",
+    "jam.submit.hint":
+        "थीम \"{theme}\"। अंतिम समय {deadline} (वियतनाम समय)। हर स्टूडियो एक गेम, अधिकतम {max} गेम; {left} जगह बाकी।",
+    "jam.submit.rules":
+        "जैम के नियम",
+    "jam.submit.entered":
+        "{jam}: आपके स्टूडियो का एक गेम पहले से शामिल है।",
+    "jam.submit.update":
+        "नया संस्करण भेजें: {jam}",
+    "jam.submit.updateNote":
+        "इस संस्करण में नया क्या है: \"{theme}\" थीम पर लेवल, मोड या इवेंट (10–300 अक्षर)",
+    "jam.submit.updateSend":
+        "जैम में भेजें",
+    "jam.submit.updateDone":
+        "भेज दिया। QA जाँच के लिए \"नया बिल्ड\" से बिल्ड भेजें।",
+    "jam.err.full":
+        "जैम भर गया है, धन्यवाद। आप गेम सामान्य रूप से भेज सकते हैं।",
+    "jam.err.closed":
+        "जैम की प्रविष्टियाँ बंद हैं। आप गेम सामान्य रूप से भेज सकते हैं।",
+    "jam.err.notOpen":
+        "जैम की प्रविष्टियाँ अभी खुली नहीं हैं। आप गेम सामान्य रूप से भेज सकते हैं।",
+    "jam.err.already":
+        "हर स्टूडियो केवल एक गेम भेज सकता है।",
+    "jam.err.otherJam":
+        "यह गेम पहले से दूसरे जैम में है। कोई दूसरा गेम भेजें।",
+    "badge.jamMarket.name":
+        "टेट जैम बाज़ार की सैर",
+    "badge.jamMarket.desc":
+        "टेट गेम जैम 2027 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "jam.ad.onlyJam":
+        "केवल जैम गेम",
+    "jam.ad.count":
+        "{n}/{max} गेम शामिल",
+    "jam.ad.none":
+        "अभी कोई जैम प्रविष्टि नहीं।",
+    "jam.ad.kind.NEW":
+        "नया गेम",
+    "jam.ad.kind.UPDATE":
+        "नया संस्करण",
+    "jam.ad.status.ENTERED":
+        "QA की प्रतीक्षा",
+    "jam.ad.status.ACCEPTED":
+        "QA पास",
+    "jam.ad.status.RETURNED":
+        "लौटाया गया",
+    "jam.ad.status.WITHDRAWN":
+        "वापस लिया",
+    "jam.ad.saveJudges":
+        "निर्णायक अंक सहेजें",
+    "jam.ad.accept":
+        "जैम QA पास करें",
+    "jam.ad.return":
+        "लौटाएँ",
+    "jam.ad.compute":
+        "अंक गिनें",
+    "jam.ad.publish":
+        "घोषित करें",
+    "jam.ad.confirmPublish":
+        "परिणाम घोषित करें? उसके बाद अंक नहीं बदलेंगे। जैम पेज {day} से अंक दिखाएगा।",
+    "jam.ad.scoredAt":
+        "अंतिम गणना: {at}",
+    "jam.ad.publishedAt":
+        "घोषित: {at}",
+    "jam.ad.metrics":
+        "{players} खिलाड़ी · औसत {minutes} मिनट · D1 {d1}% · D7 {d7}% · खेलने की दर {rate}%",
+    "jam.ad.final":
+        "जैम अंक {score} · डेटा {metrics}",
+    "jam.ad.unranked":
+        "{min} से कम खिलाड़ी: डेटा रैंकिंग में नहीं, निर्णायक फिर भी चुन सकते हैं।",
+    "jam.ad.unjudged":
+        "अभी निर्णय नहीं",
+    "jam.ad.error":
+        "नहीं हो सका: {code}",
+    "jam.ad.page":
+        "जैम पेज",
+    "jam.card.full":
+        "थीम \"{theme}\"। सभी जगहें भर गईं; शेल्फ़ {date} को खुलेगी।",
+    "jam.ad.judge.judgeScore":
+        "सुंदरता, स्पष्टता, प्रेम",
+    "jam.ad.judge.themeScore":
+        "थीम के अनुरूप",
+    "jam.ad.judge.title":
+        "आपके अंक (0–100)",
+    "jam.ad.judge.average":
+        "{n} निर्णायकों का औसत: {judge} · थीम {theme}",
 };
 
 export default hi;

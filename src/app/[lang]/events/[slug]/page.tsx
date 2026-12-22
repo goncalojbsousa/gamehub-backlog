@@ -10,6 +10,7 @@ import { langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import type { TranslationKey } from '@/src/constants/translations';
 import { SeasonParentLink } from '@/src/components/love-season/season-banner';
 import { approvedSponsors } from '@/src/lib/sponsors/server';
+import { JamShelves } from '@/src/components/jams/jam-shelf';
 
 /** Every event is known at build time; its numbers load in the browser. */
 export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ slug }));
@@ -42,7 +43,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function EventPage({ params }: PageProps) {
-    const { slug } = await params;
+    const p = await params;
+    const { slug } = p;
     const event = findSeasonalEvent(slug);
     if (!event) notFound();
     // The headline game only if it is still playable (an admin can hide any game).
@@ -58,7 +60,14 @@ export default async function EventPage({ params }: PageProps) {
                     <SeasonParentLink />
                 </div>
             ) : null}
-            <EventView slug={slug} initialDay={vnDay()} featureTitle={featureTitle} sponsors={sponsors} />
+            <EventView
+                slug={slug}
+                initialDay={vnDay()}
+                featureTitle={featureTitle}
+                sponsors={sponsors}
+                // Docs 70, 73 · the shelf of this season's game jam, drawn on the server, under the headline game.
+                jamShelf={<JamShelves locale={langParam(p)} event={slug} className="mt-6" />}
+            />
             <div className="mt-16">
                 <Footer />
             </div>
