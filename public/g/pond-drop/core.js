@@ -113,7 +113,7 @@
         return state;
     }
     function fresh() {
-        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0), spotted: {}, breed: freshBreed() }, 'pond');
+        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0), spotted: {}, papers: {}, breed: freshBreed() }, 'pond');
     }
 
     function habitat(id) { for (var i = 0; i < HABITATS.length; i++) if (HABITATS[i].id === id) return HABITATS[i]; return HABITATS[0]; }
@@ -291,6 +291,51 @@
         if (state.spotted[id] || scopesOf(id).indexOf(power) < 0) return false;
         state.spotted[id] = { day: day, power: power }; return true;
     }
+    // ─── Papers: a question, two notebook pages, a conclusion. No waiting, no luck, no reward but the page itself. ───
+    // a and b are the two sides an answer needs; near pages are related but do not answer; off pages are about something else.
+    var PAPER_AT = 10; // features seen before the first letter
+    var PAPERS = [
+        { id: 'move', pic: 'algae', a: ['algae.seen'], b: ['paramecium.seen'], near: ['amoeba.trait'], off: ['bacteria.many', 'cyano.seen', 'algae.many'] },
+        { id: 'pairs', pic: 'rotifer', a: ['bacteria.many', 'amoeba.many', 'paramecium.many'], b: ['rotifer.many'], near: ['algae.many'], off: ['rotifer.trait', 'algae.seen'] },
+        { id: 'eye', pic: 'euglena', a: ['euglena.trait'], b: ['euglena.seen'], near: ['algae.seen'], off: ['euglena.many', 'bacteria.many', 'paramecium.seen'] },
+        { id: 'nitrogen', pic: 'cyano', a: ['cyano.trait'], b: ['cyano.seen'], near: ['cyano.many'], off: ['algae.seen', 'bacteria.trait'] },
+        { id: 'phage', pic: 'phage', a: ['phage.many'], b: ['phage.trait'], near: ['phage.seen'], off: ['bacteria.many', 'bacteria.trait', 'algae.many'] },
+        { id: 'hunt', pic: 'didinium', a: ['didinium.seen'], b: ['didinium.trait'], near: ['amoeba.seen', 'paramecium.many'], off: ['paramecium.trait', 'algae.seen'] },
+        { id: 'size', pic: 'amoeba', a: ['rotifer.size'], b: ['amoeba.size'], near: ['rotifer.seen'], off: ['rotifer.trait', 'amoeba.trait', 'algae.seen'] },
+        { id: 'rest', pic: 'tardigrade', a: ['tardigrade.trait'], b: ['didinium.trait'], near: ['tardigrade.seen'], off: ['bacteria.trait', 'rotifer.trait', 'algae.many'] },
+        { id: 'genes', pic: 'algae', a: ['breed'], b: ['mutation'], near: ['algae.many'], off: ['algae.seen', 'bacteria.trait'] },
+    ], PAPER = {}; PAPERS.forEach(function (q) { PAPER[q.id] = q; });
+    /** Has the player really seen this page of the notebook? */
+    function noted(state, note) {
+        if (note === 'breed') return !!state.breed.first;
+        if (note === 'mutation') return state.drops > 0 || state.mutations.good + state.mutations.neutral + state.mutations.bad > 0;
+        var p = note.split('.');
+        return !!({ seen: state.seen, many: state.seenMany, trait: state.seenTraits, size: state.spotted })[p[1]][p[0]];
+    }
+    /** The pages to choose from: only those already seen, in an order that does not give the answer away. */
+    function notesFor(state, id) { var q = PAPER[id]; return q.a.concat(q.b, q.near, q.off).filter(function (n) { return noted(state, n); }).sort(function (x, y) { return x < y ? -1 : 1; }); }
+    /** One page still missing for this question, or '' when it can be answered fully. */
+    function paperNeeds(state, id) { var q = PAPER[id]; if (!q.a.some(function (n) { return noted(state, n); })) return q.a[0]; if (!q.b.some(function (n) { return noted(state, n); })) return q.b[0]; return ''; }
+    function papersReady(state) { return seenAll(state) >= PAPER_AT; }
+    function paperOpen(state, id) { return papersReady(state) && !paperNeeds(state, id); }
+    /** Peer review. end is 'full' (says no more and no less than the pages show), 'short' (right but vague) or 'wrong'. */
+    function review(id, notes, end) {
+        var q = PAPER[id], has = function (list) { return notes.some(function (n) { return list.indexOf(n) >= 0; }); };
+        if (end !== 'full' && end !== 'short') return { ok: false, why: 'end' };
+        var off = notes.filter(function (n) { return q.a.concat(q.b, q.near).indexOf(n) < 0; });
+        if (notes.length !== 2 || notes[0] === notes[1] || off.length) return { ok: false, why: 'off', note: off[0] };
+        var a = has(q.a), b = has(q.b); if (!a && !b) return { ok: false, why: 'a' };
+        var both = a && b; return { ok: true, rank: 1 + (both ? 1 : 0) + (end === 'full' ? 1 : 0), tip: !a ? 'a' : !b ? 'b' : end === 'short' ? 'short' : '' };
+    }
+    /** Hands a paper in. The first one is always a letter, as Leeuwenhoek's were. A rewrite never lowers what was printed. */
+    function publish(state, id, notes, end, day) {
+        if (!paperOpen(state, id) || !notes.every(function (n) { return noted(state, n); })) return null;
+        var r = review(id, notes, end); if (!r.ok) return r;
+        r.first = !Object.keys(state.papers).length; if (r.first) r.rank = 1;
+        var old = state.papers[id]; r.kept = !!old && old.rank > r.rank;
+        if (!r.kept) state.papers[id] = { rank: r.rank, notes: notes.slice(), end: end, day: day };
+        return r;
+    }
     function seenOf(state, id) { return (state.seen[id] ? 1 : 0) + (state.seenWater[id] ? 1 : 0) + (state.seenMany[id] ? 1 : 0) + (state.seenTraits[id] ? 1 : 0); }
     function seenAll(state) { return IDS.reduce(function (a, id) { return a + seenOf(state, id); }, 0); }
     /** More cells, more mutations: the bar fills faster in a bigger population. 100 = one mutation. */
@@ -423,6 +468,10 @@
             Object.keys(s[k]).forEach(function (id) { if (raw[k] && good(raw[k][id])) s[k][id] = Math.min(1e5, Math.floor(raw[k][id])); });
         });
         IDS.forEach(function (id) { var q = raw.spotted && raw.spotted[id]; if (q && /^\d{4}-\d{2}-\d{2}$/.test(q.day) && scopesOf(id).indexOf(q.power) >= 0) s.spotted[id] = { day: q.day, power: q.power }; });
+        PAPERS.forEach(function (q) {
+            var p = raw.papers && raw.papers[q.id]; if (!p || !Array.isArray(p.notes) || !/^\d{4}-\d{2}-\d{2}$/.test(p.day)) return;
+            var r = review(q.id, p.notes, p.end); if (r.ok && good(p.rank) && p.rank >= 1) s.papers[q.id] = { rank: Math.min(r.rank, Math.floor(p.rank)), notes: p.notes.slice(), end: p.end, day: p.day };
+        });
         var rb = raw.breed;
         if (rb && Array.isArray(rb.strains)) {
             var clean = function (list) { return (Array.isArray(list) ? list : []).filter(function (x) { return Array.isArray(x) && x.length === BREED.genes && x.every(function (g) { return g === 0 || g === 1; }); }); };
@@ -449,6 +498,7 @@
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
         DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
         BREED: BREED, goodGenes: goodGenes, bestStrain: bestStrain, crossBlock: crossBlock, cross: cross, young: young, crossChance: crossChance, keepYoung: keepYoung, conjugate: conjugate, stepBreed: stepBreed,
+        PAPERS: PAPERS, PAPER_AT: PAPER_AT, noted: noted, notesFor: notesFor, paperNeeds: paperNeeds, papersReady: papersReady, paperOpen: paperOpen, review: review, publish: publish,
         ROOM: ROOM, crowd: crowd, crowdCost: crowdCost, SIZE: SIZE, SCOPE: SCOPE, SCALE_BAR: SCALE_BAR, fieldOf: fieldOf, scopesOf: scopesOf,
         LIVING: LIVING, mutationPool: mutationPool, chance: chance, preview: preview, guide: guide,
         TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, spot: spot, seenOf: seenOf, seenAll: seenAll,

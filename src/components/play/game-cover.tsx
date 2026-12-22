@@ -10,6 +10,33 @@ function tileColours(title: string): string {
     return `linear-gradient(135deg, hsl(${hue} 52% 34%), hsl(${(hue + 40) % 360} 58% 20%))`;
 }
 
+/** How long a cover may sit on the screen, done but empty, before its name takes over. */
+const SILENT_MS = 2500;
+
+/**
+ * WebKit can give up on a picture without an "error" event (seen on the home page, CI 22/12/2026): the
+ * <img> then says it is complete and has no size. Only while it is on the screen: a lazy picture that has
+ * not started yet looks the same there. One still loading is not complete, so a slow network never counts.
+ */
+function watchSilentFailure(el: HTMLImageElement, fail: () => void): (() => void) | undefined {
+    if (typeof IntersectionObserver === 'undefined' || el.naturalWidth > 0) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+        if (el.naturalWidth > 0) observer.disconnect();
+        else if (el.complete) fail();
+        else timer = setTimeout(check, SILENT_MS);
+    };
+    const observer = new IntersectionObserver((entries) => {
+        clearTimeout(timer);
+        if (entries[entries.length - 1].isIntersecting) timer = setTimeout(check, SILENT_MS);
+    });
+    observer.observe(el);
+    return () => {
+        clearTimeout(timer);
+        observer.disconnect();
+    };
+}
+
 /**
  * A game's cover: an <img> that turns into a coloured tile with the game's name when the picture
  * is missing or does not load (owner 22/12/2026: never the browser's broken-picture icon). The tile
@@ -23,7 +50,13 @@ export function GameCover({ src, title, className = '', nameClass = '', width, h
     const ref = useRef<HTMLImageElement>(null);
     const [failed, setFailed] = useState<string | null>(null);
     useEffect(() => {
-        if (ref.current?.hasAttribute('data-broken')) setFailed(src);
+        const el = ref.current;
+        if (!el) return;
+        if (el.hasAttribute('data-broken')) {
+            setFailed(src);
+            return;
+        }
+        return watchSilentFailure(el, () => setFailed(src));
     }, [src]);
 
     if (!src || failed === src) {

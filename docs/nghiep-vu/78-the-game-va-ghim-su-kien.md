@@ -49,6 +49,7 @@ Ngày lấy từ `src/lib/events/seasonal.ts` và `src/lib/jams/rules.ts`. Thêm
 - Ô nhỏ hơn 80px chỉ hiện chữ cái đầu.
 - Thẻ đã ghi tên game đè trên ảnh (ô mùa lễ, bảng xếp hạng) thì ô chỉ có màu, để tên không hiện hai lần.
 - Ảnh lỗi trước khi trang kịp chạy JavaScript được đánh dấu `data-broken` bởi đoạn script nhỏ trong `app-shell.tsx` và bị ẩn, nên biểu tượng ảnh vỡ không hiện ra.
+- WebKit (iPhone) có lúc bỏ một ảnh mà không báo lỗi. Ảnh đang trong màn hình, trình duyệt coi là xong nhưng rỗng quá 2,5 giây thì cũng thành ô màu. Ảnh đang tải chậm không bị tính.
 - Thẻ game mới thì dùng `GameCover`, không dùng `<img>` cho ảnh bìa.
 
 ## 4. Kiểm tra

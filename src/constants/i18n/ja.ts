@@ -4936,8 +4936,8 @@ const ja: Catalogue = {
         "チャレンジ",
     "astro.vnTime":
         "ベトナム時間 {time}",
-    "astro.days":
-        "{n}日",
+    "astro.left":
+        "あと {time}",
     "astro.live":
         "今まさに！",
     "astro.past":

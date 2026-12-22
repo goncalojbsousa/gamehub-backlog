@@ -4936,8 +4936,8 @@ const zh: Catalogue = {
         "有挑战",
     "astro.vnTime":
         "越南时间 {time}",
-    "astro.days":
-        "{n} 天",
+    "astro.left":
+        "还有 {time}",
     "astro.live":
         "正在发生！",
     "astro.past":

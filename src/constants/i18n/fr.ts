@@ -4936,8 +4936,8 @@ const fr: Catalogue = {
         "Défi",
     "astro.vnTime":
         "{time} heure du Vietnam",
-    "astro.days":
-        "{n} j",
+    "astro.left":
+        "Dans {time}",
     "astro.live":
         "C’est maintenant !",
     "astro.past":
