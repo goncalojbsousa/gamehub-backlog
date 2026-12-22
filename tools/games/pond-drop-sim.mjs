@@ -24,7 +24,7 @@ export function playDrop(s, maxSeconds, log = () => {}, stopAt = 0) {
         if (P.dropperCost(s) !== null && P.dropperCost(s) < s.bio * 0.25) P.buyDropper(s);
         const h = P.habitat(s.habitat).task;
         const short = ['balance', 'chain'].includes(want?.id) && P.SPECIES.find((x) => P.preyMissing(s, x.id) > 0); // the row says "Thiếu N đàn"
-        const ask = short ? short.id : want?.id === 'hunter' ? (s.n.bacteria < 6 ? 'bacteria' : 'paramecium') : want?.id === 'home' ? h.ids.find((id) => s.n[id] < h.each) : want?.id === 'chain' ? 'amoeba' : want?.id === 'kinds' || want?.id === 'web' ? P.SPECIES.find((x) => !s.n[x.id])?.id : null;
+        const ask = short ? short.id : want?.id === 'hunter' ? (s.n.bacteria < 6 ? 'bacteria' : 'paramecium') : want?.id === 'home' ? h.ids.find((id) => s.n[id] < h.each) : want?.id === 'chain' ? 'amoeba' : want?.id === 'kinds' || want?.id === 'web' ? P.LIVING.find((id) => !s.n[id]) : null;
         if (ask && P.buy(s, ask, 1)) { longest = Math.max(longest, t - lastBuy); lastBuy = t; first[ask] ??= t; continue; }
         if (ask && (short || P.cost(s, ask, 1) < now * 25)) continue; // saving up
         const options = P.SPECIES.map((x) => {

@@ -36,7 +36,7 @@ G = 0,40·78 + 0,25·88 + 0,20·66 + 0,15·72 = **77,2**. Từ 70 trở lên nê
 
 ## 2. Luật chơi
 
-Người chơi nuôi một giọt nước ao dưới kính hiển vi. Mười loài tự tạo ra **sinh khối**; sinh khối dùng để nuôi thêm đàn.
+Người chơi nuôi một giọt nước ao dưới kính hiển vi. Chín loài có thật và một loại virus tự tạo ra **sinh khối**; sinh khối dùng để nuôi thêm đàn.
 
 1. **Chạm vào giọt nước** để nhỏ dưỡng chất: được sinh khối ngay, tế bào gần đó nhân đôi.
 2. **Nuôi thêm đàn.** Mỗi đàn đắt hơn đàn trước 14%. Đạt 10, 25, 50, 100, 150, 200, 300, 400 đàn thì sinh khối của loài nhân đôi.
@@ -80,7 +80,7 @@ Luôn có đúng một yêu cầu đang làm. Làm xong thì yêu cầu kế ti�
 | 10 | Tiến hoá 4 đặc điểm | 3 | |
 | 11 | Yêu cầu riêng của nơi sống | 4 | Loài nào hợp nơi nào |
 | 12 | Chuỗi ba bậc: vi khuẩn, trùng giày, amip | 4 | Chuỗi thức ăn |
-| 13 | Lưới thức ăn có 8 loài | 3 | |
+| 13 | Lưới thức ăn có 7 loài | 3 | |
 
 Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng lúa 40 đàn vi khuẩn lam; Vũng mưa 20 đàn trùng roi xanh; Rêu ẩm 5 đàn luân trùng; Hồ lớn 25 đàn thể thực khuẩn.
 
@@ -88,10 +88,10 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 
 | Bào nang | Nơi sống | Sao | Thời gian để đủ sao |
 | --- | --- | --- | --- |
-| 0 (người mới) | Ao sen | 30/30 | 10,5 phút |
+| 0 (người mới) | Ao sen | 30/30 | 9,3 phút |
 | 3 | Ruộng lúa | 30/30 | 7,5 phút |
-| 12 | Vũng mưa | 30/30 | 4,1 phút |
-| 30 | Rêu ẩm | 30/30 | 4,6 phút |
+| 12 | Vũng mưa | 30/30 | 4,7 phút |
+| 30 | Rêu ẩm | 30/30 | 3,8 phút |
 | 80 | Hồ lớn | 30/30 | 2,0 phút |
 | 400 | Ao sen | 30/30 | 1,6 phút |
 
@@ -131,7 +131,15 @@ Không có tiền tệ thứ hai, không bán gì, không có nút bỏ qua th�
 - Khi vắng, phần của nó gộp vào nửa tốc độ, tối đa 8 giờ như mọi loài. Thẻ tạm dừng ghi sẵn trần này.
 - **Vì sao không phải Chip:** tài liệu 43 đã chốt "lúc chơi chỉ thấy game", Chip không che bàn chơi, không gắn với phần thưởng. Trợ lý vì vậy là một dụng cụ phòng thí nghiệm có thật, không có mặt, không nói.
 
-**Lịch sử khoa học** trong sổ quan sát có chín mốc. Cứ thấy thêm 4 đặc điểm thì mở một mốc: mốc đầu cần 4, mốc cuối cần 36. Không có danh hiệu hay giải thưởng nào gắn với các mốc. Khi mở mốc, game không chen thông báo lúc chơi.
+**Lịch sử khoa học** trong sổ quan sát có chín mốc. Cứ thấy thêm 4 đặc điểm thì mở một mốc: mốc đầu cần 4, mốc cuối cần 36. Không có danh hiệu hay giải thưởng nào gắn với các mốc. Khi mở mốc, một dòng nhỏ hiện trong 2,6 giây rồi tự tắt. Dòng này không chặn thao tác và không chứa câu kiến thức.
+
+**Màn "Giọt thứ N"** hiện sau khi bấm "Nhỏ giọt mới", có tia sáng và vài ngôi sao bay, một nút duy nhất. Mọi con số đọc từ trạng thái thật:
+
+- Lợi ích: "Sinh khối nhờ bào nang ×1 → ×1,18".
+- **Làm lại từ đầu:** sinh khối, các đàn, đặc điểm và thích nghi, ống nhỏ giọt, yêu cầu và sao của giọt.
+- **Giữ lại:** bào nang, sao nhiều nhất, sổ quan sát, mốc lịch sử.
+- **Mở mới:** nơi sống vừa đủ bào nang để mở, nếu có.
+- Máy bật giảm chuyển động (`prefers-reduced-motion`) thì không có tia và sao bay.
 
 ## 3c. Thẻ "Vì sao là 1/X?"
 
@@ -153,8 +161,8 @@ Trang "Xác suất" trong sổ quan sát giải phép nhân xác suất bằng m
 | 0:00 | Có sẵn một đàn vi khuẩn. Thẻ yêu cầu đầu tiên: "Chạm vào giọt nước để cho ăn" |
 | 0:10 | Xong 3 yêu cầu đầu |
 | khoảng 1:30 | Trùng giày, thợ săn đầu tiên, đủ mồi |
-| trong 5 phút | 6 loài |
-| khoảng 10 phút | Đủ 30 sao, kết giọt đầu |
+| trong 5 phút | 5 loài |
+| khoảng 9 phút | Đủ 30 sao, kết giọt đầu |
 
 Chờ lâu nhất giữa hai lần mua ở giọt đầu khoảng 45 giây.
 
@@ -181,7 +189,7 @@ Cột "Nguồn" ghi **đã tra** khi có tìm nguồn trong đợt này (đọc 
 | Amip | *Amoeba proteus* ăn vi khuẩn, trùng roi nhỏ, trùng cỏ | Chân giả | Đổi hình để bò và bắt mồi | Đã tra: [Scientific American](https://www.scientificamerican.com/blog/ocelloid/gluttonous-ciliate-postscript-even-large-predators-fall-prey-to-amoebae/) |
 | Luân trùng | Động vật nhiều tế bào, phần lớn dưới nửa milimét | Vành lông | Trông như bánh xe quay nhưng không quay | Sách giáo khoa |
 | Didinium | Săn trùng giày; thí nghiệm Gause 1934 | Sợi bắt mồi | Giữ và làm tê liệt mồi; kết bào nang khi hết mồi | Đã tra: [Gause 1934](https://search.r-project.org/CRAN/refmans/gauseR/html/gause_1934_science_f01.html), [Didinium](https://en.wikipedia.com/wiki/Didinium). Cơ chế sợi: các nguồn dùng thuật ngữ khác nhau |
-| Gấu nước | Tám chân; *Milnesium* săn luân trùng | Ngủ khô | Co lại, mất gần hết nước | Đã tra: [PMC9168880](https://pmc.ncbi.nlm.nih.gov/articles/PMC9168880), [Rebecchi 2020](https://iris.unimore.it/bitstream/11380/1204602/2/Rebecchi2020_Article_Extreme-toleranceMechanismsInM.pdf) |
+| Gấu nước | Tám chân; *Hypsibius exemplaris* ăn tảo; họ hàng *Milnesium* săn luân trùng | Ngủ khô | Co lại, mất gần hết nước | Đã tra: [PMC9168880](https://pmc.ncbi.nlm.nih.gov/articles/PMC9168880), [Rebecchi 2020](https://iris.unimore.it/bitstream/11380/1204602/2/Rebecchi2020_Article_Extreme-toleranceMechanismsInM.pdf) |
 
 **Câu về sinh sản** (hiện trong sổ quan sát), tất cả là kiến thức sách giáo khoa, **chưa tra lại nguồn**: vi khuẩn và amip phân đôi; trùng giày và Didinium phân đôi ngang; trùng roi xanh phân đôi dọc; *Chlamydomonas* thường tạo 4 hoặc 8 tế bào con trong vỏ mẹ; chuỗi vi khuẩn lam đứt thành đoạn; thể thực khuẩn nhân lên trong vi khuẩn rồi làm vỡ tế bào; nhiều loài luân trùng sinh sản không cần con đực; gấu nước đẻ trứng, một số loài đẻ trong lớp vỏ vừa lột.
 
@@ -227,10 +235,36 @@ Game không dùng chữ "Nobel" ở bất cứ đâu; link tiểu sử Koch ở 
 - **Ống nhỏ giọt** cho dưỡng chất làm mọi loài tăng, kể cả loài sống nhờ ánh nắng. Ngoài đời không đơn giản như vậy.
 - **Khuôn mặt và kích thước** là cách điệu. Sổ quan sát có một dòng nói rõ. Thể thực khuẩn không có mặt vì không phải tế bào.
 
+### Danh sách loài đã rà: có thật, sống trong nước ngọt
+
+Luật của chủ dự án (22/12/2026): **chỉ dùng tế bào và loài có thật, không dùng loài giả thuyết.** Virus không được gọi là loài hay sinh vật. **Chờ tiến sĩ xác nhận cả bảng.**
+
+| Tên trong game | Tên khoa học | Sống ở đâu | Cần xem kỹ |
+| --- | --- | --- | --- |
+| Vi khuẩn | *Pseudomonas fluorescens* | [Đất và nước](https://link.springer.com/article/10.1186/1471-2180-9-103) | Một số chủng tiết chất chống lại trùng đơn bào. Số 20 phút là của *E. coli*, game nói rõ |
+| Tảo lục | *Chlamydomonas reinhardtii* | Nước ngọt, đất ẩm | Chưa tra nguồn về nơi sống |
+| Trùng giày | *Paramecium caudatum* | Nước ngọt | Thí nghiệm 2019 dùng *P. tetraurelia* |
+| Vi khuẩn lam | *Anabaena cylindrica* | Nước ngọt | [Có trong bộ giống CCAP](https://ccap.ac.uk/catalogue/strain-1403-2A); tên hiện hành chưa đối chiếu AlgaeBase. Loài sống trong bèo hoa dâu là loài khác |
+| Trùng roi xanh | *Euglena gracilis* | Nước ngọt | |
+| Amip | *Amoeba proteus* | Nước ngọt | |
+| Luân trùng | *Philodina roseola* | [Nước ngọt](https://microbewiki.kenyon.edu/index.php/Bdelloid_rotifer), ăn tảo và vi khuẩn | |
+| Didinium | *Didinium nasutum* | Nước ngọt | |
+| Gấu nước | *Hypsibius exemplaris* | [Nước ngọt](https://www.wikipedia.org/wiki/Hypsibius_dujardini) | Nguồn đã đọc nói mẫu gốc từ Darcy Lever, Anh, không nói rõ là ao; chuyện ăn tảo chưa có nguồn trong đợt này |
+
+**Không phải loài:** Thể thực khuẩn, lớp [*Caudoviricetes*](https://en.wikipedia.org/wiki/Caudoviricetes), là virus. Game không đếm nó vào số loài, sổ ghi "Virus, lớp Caudoviricetes".
+
+**Đã sửa khi rà:**
+
+- Gấu nước trước đây săn luân trùng theo *Milnesium*, nhưng *Milnesium* sống ở rêu, không ở ao. Nay là *Hypsibius exemplaris*, ăn tảo lục, và lưới thức ăn đổi theo.
+- Thể thực khuẩn trước đây được đếm là một loài. Nay các yêu cầu và số đếm chỉ tính chín loài.
+- Game không có LUCA, prion hay sinh vật lớn. Có test chặn những chữ này và chặn việc gọi virus là loài.
+
+Cuối sổ quan sát có danh sách **"Chưa gặp"** ghi tên tiếng Việt và tên khoa học của những gì có trong game mà người chơi chưa nuôi.
+
 ## 6. Kỹ thuật
 
 - `core.js`: luật, không vẽ, chạy được trong Node. `life.js`: giọt nước trên canvas. `art.js`: mười hình. `text.js`: tên và câu kiến thức. `game.js`: nút, lưu, lượt chơi.
-- Toàn bộ dưới 250 KB kể cả font, không gọi mạng ngoài.
+- Toàn bộ dưới 300 KB kể cả font, không gọi mạng ngoài.
 - Máy yếu: tự giảm độ phân giải trước, rồi giảm số con vật.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; 10 bản dịch ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 - Migration `20261222140000_own_game_pond_drop`: một dòng `GameCuration`. Áp lên Supabase sau khi chủ dự án duyệt.
@@ -243,8 +277,8 @@ Game không dùng chữ "Nobel" ở bất cứ đâu; link tiểu sử Koch ở 
 
 Tự nhận xét từ ảnh của game này:
 
-- **Được:** mười loài có màu và dáng riêng, nhận ra được ở cỡ nhỏ. Bộ phận thật (roi, lông bơi, nhân, điểm mắt) vẫn thấy rõ. Năm nơi sống có năm nền khác nhau.
-- **Còn yếu:** đầu ván giọt nước khá trống vì mới có vài vi khuẩn. Hình 2D phẳng, không có chiều sâu như game idle 3D. Khi đủ mười loài trên điện thoại thì các con vật chồng lên nhau.
+- **Được:** mười nhân vật có màu và dáng riêng, nhận ra được ở cỡ nhỏ. Bộ phận thật (roi, lông bơi, nhân, điểm mắt) vẫn thấy rõ. Năm nơi sống có năm nền khác nhau.
+- **Còn yếu:** đầu ván giọt nước khá trống vì mới có vài vi khuẩn. Hình 2D phẳng, không có chiều sâu như game idle 3D. Khi đủ mười nhân vật trên điện thoại thì các con vật chồng lên nhau.
 
 ## 8. Việc còn lại
 

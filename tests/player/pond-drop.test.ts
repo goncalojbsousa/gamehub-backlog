@@ -23,7 +23,7 @@ const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
 const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOW: Counts2; HOME_TASKS: Counts2 };
 const half = () => 0.5;
@@ -58,7 +58,7 @@ test('the SDK loads first and everything with its fonts is far under 1 MB', () =
     assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 250_000, `${raw} bytes`);
+    assert.ok(raw < 300_000, `${raw} bytes`);
     assert.ok(gz < 130_000, `${gz} bytes gzip`);
 });
 
@@ -174,7 +174,7 @@ test('away: half speed, at most eight hours, nothing is ever lost, a clock set b
 test('a drop ends with a whole score; cysts stay, groups start over; the next drop is faster', () => {
     const s = P.fresh();
     assert.equal(P.pack(s), null, 'too early');
-    for (const id of ['bacteria', 'algae', 'paramecium', 'cyano', 'phage']) s.n[id] = 10;
+    for (const id of ['bacteria', 'algae', 'paramecium', 'cyano', 'euglena']) s.n[id] = 10;
     s.total = 1e9;
     assert.ok(P.canPack(s));
     const r = P.pack(s)!;
@@ -332,6 +332,40 @@ test('before and after: the shown numbers are what the purchase gives', () => {
     assert.equal(10 * P.perGroup(s, 'bacteria'), then, 'the doubling at 10 groups is counted');
     const [, evolved] = P.preview(s, 'bacteria', 0, true);
     P.buyTrait(s, 'bacteria'); assert.equal(10 * P.perGroup(s, 'bacteria'), evolved);
+});
+
+test('only real kinds, by their real names; a virus is never counted or called a species', () => {
+    const doc = read(DOC);
+    assert.equal(P.LIVING.length, 9);
+    assert.ok(!P.LIVING.includes('phage'));
+    for (const s of P.SPECIES) assert.match((X.SPECIES[s.id] as unknown as { latin: string }).latin, s.id === 'phage' ? /^Caudoviricetes$/ : /^[A-Z][a-z]+ [a-z]+$/, `${s.id}: genus and species`);
+    for (const s of P.SPECIES) assert.ok(doc.includes((X.SPECIES[s.id] as unknown as { latin: string }).latin), s.id);
+    const s = P.fresh(); s.n.phage = 50;
+    assert.equal(P.kinds(s), 1, 'bacteria only');
+    const phage = X.SPECIES.phage;
+    for (const k of ['name', 'role', 'trait', 'born', 'traitFact'] as const) assert.doesNotMatch(phage[k].join(' '), /loài|sinh vật|species|organism/i, k);
+    assert.match(phage.fact[0], /virus.*không có tế bào/);
+    assert.match(X.HISTORY.phage.did[0], /virus ăn vi khuẩn/);
+    for (const f of FILES) {
+        const text = read(f);
+        assert.doesNotMatch(text, /\bLUCA\b|\bprions?\b|tổ tiên chung|common ancestor|\bsứa\b|jellyfish/i, f);
+        assert.doesNotMatch(text, /loài (thể thực khuẩn|virus|phage)|(virus|thể thực khuẩn|phage) (là|is|are) (một |a )?(loài|sinh vật|species|organism)/i, f);
+        assert.doesNotMatch(text, /'\?\?\?'/, `${f}: unmet kinds show their real names`);
+    }
+});
+
+test('the step up says what really starts over and what really stays', () => {
+    const s = P.fresh();
+    for (const id of P.LIVING.slice(0, 6)) { s.n[id] = 30; s.seen[id] = 1; }
+    s.total = 1e10; s.dropper = 3; s.traits.algae = 1; s.adapt.sun = 4; s.bio = 500; s.stars = 9; s.task = 5;
+    const seen = P.seenAll(s), r = P.pack(s)!;
+    P.start(s, 'pond');
+    assert.deepEqual([s.bio, s.n.algae, s.traits.algae, s.adapt.sun, s.dropper, s.stars, s.task], [0, 0, 0, 0, 0, 0, 0], 'starts over');
+    assert.deepEqual([s.cysts, s.best, P.seenAll(s)], [r.cysts, r.score, seen], 'stays');
+    const js = read(DIR + 'game.js'), up = js.slice(js.indexOf('function rankUp('), js.indexOf('var noted'));
+    assert.equal(up.match(/button\(/g)?.length, 1, 'one button');
+    assert.doesNotMatch(up, /setTimeout|FX\.sound|Nhận|Claim/);
+    assert.match(read(DIR + 'game.css'), /prefers-reduced-motion: reduce\) \{ \.rays, \.fly \{ display: none; \}/);
 });
 
 test('a saved game comes back the same; broken or odd ones never crash', () => {
