@@ -59,12 +59,19 @@
         var waiting = loadThree.wait || (loadThree.wait = []);
         waiting.push(cb);
         if (waiting.length > 1) return;
+        // Cùng lúc nạp procedural-textures.js (vân bề mặt viết bằng code, tài liệu 66); thiếu tệp này bàn vẫn chạy, chỉ không có vân.
+        var left = 2;
+        function done() { if (--left === 0) flush(); }
         var sc = document.createElement('script');
         sc.src = 'vendor/three-r128.min.js';
-        sc.onload = function () { threeState = window.THREE ? 'ok' : 'fail'; flush(); };
-        sc.onerror = function () { threeState = 'fail'; flush(); };
+        sc.onload = function () { threeState = window.THREE ? 'ok' : 'fail'; done(); };
+        sc.onerror = function () { threeState = 'fail'; done(); };
+        var tx = document.createElement('script');
+        tx.src = 'procedural-textures.js';
+        tx.onload = tx.onerror = done;
         function flush() { var list = loadThree.wait; loadThree.wait = null; list.forEach(function (f) { f(); }); }
         document.head.appendChild(sc);
+        document.head.appendChild(tx);
     }
     function makeView() {
         if (wantMode === '3d' && hasGL && threeState !== 'ok' && threeState !== 'fail') {

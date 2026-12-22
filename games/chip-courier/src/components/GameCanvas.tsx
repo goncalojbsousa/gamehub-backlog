@@ -497,6 +497,42 @@ export function GameCanvas({
       }),
     };
 
+    // Vân bề mặt viết bằng code (docs/nghiep-vu/66-van-be-mat-bang-code.md): mặt nước gợn sóng (normal map
+    // trôi chậm, bám theo thế giới dù mặt nước đi theo camera) và cỏ có lá. Mã vân nạp sau (import động),
+    // vẽ dần trong nền rồi phủ lên; trong lúc chờ vẫn là màu phẳng. Tắt bằng ?tex=off; FPS thấp kéo dài thì tự gỡ.
+    let texGuard: { frame(t?: number): void } | null = null;
+    void import('../game/procedural-textures').then((G9KTex) => {
+      if (!G9KTex.enabled() || disposed) return;
+      texGuard = G9KTex.fpsGuard();
+      const tsz = G9KTex.pickSize(512);
+      // Chỉ phần three.js mà vân cần: truyền cả namespace THREE sang tệp khác làm bundle giữ toàn bộ three.js.
+      const T3 = { CanvasTexture: THREE.CanvasTexture, RepeatWrapping: THREE.RepeatWrapping, SRGBColorSpace: THREE.SRGBColorSpace };
+      const WATER_TILE = 10; // mét thế giới cho một lần lặp vân nước
+      const waterRepeat = 260 / WATER_TILE;
+      G9KTex.apply(T3, waterMat, 'water', { size: tsz, seed: 7, normalOnly: true, normalScale: 1.1, repeat: [waterRepeat, waterRepeat] }).then((ok) => {
+        if (!ok || disposed) return;
+        const nm = waterMat.normalMap;
+        waterPlane.onBeforeRender = () => {
+          if (!nm || waterMat.normalMap !== nm) return;
+          const drift = performance.now() / 60000;
+          nm.offset.set(
+            (waterPlane.position.x / 260) * waterRepeat + drift,
+            (-waterPlane.position.z / 260) * waterRepeat + drift * 0.6,
+          );
+        };
+      });
+      // Cỏ: màu vân gần trắng vì mỗi ô cỏ đã có màu riêng (instanceColor) nhân vào.
+      void G9KTex.apply(T3, sharedMats.grassLush, 'grass', {
+        size: Math.min(256, tsz),
+        seed: 5,
+        colors: ['#c4d6b0', '#dbe8cc', '#eef6e4', '#ffffff'],
+        repeat: [1 / TILE_SIZE, 1 / TILE_SIZE],
+        normalScale: 0.6,
+      });
+    }).catch(() => {
+      /* không có vân thì vẫn chơi bằng màu phẳng */
+    });
+
     // Pooled Zero-GC Particle InstancedMesh
     const particleMesh = new THREE.InstancedMesh(
       sharedGeos.particleSphere,
@@ -3641,6 +3677,7 @@ export function GameCanvas({
       }
 
       renderer.render(scene, camera);
+      texGuard?.frame();
 
       if (isSoftwareGl) {
         afterDraw(tick);

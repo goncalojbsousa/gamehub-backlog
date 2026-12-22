@@ -3,11 +3,23 @@
  *
  * Bãi đỗ đồ chơi trên mặt bàn: xe dựng từ khối bo tròn của three.js r128 (public/g/vendor),
  * Chip ló đầu trên mui taxi (cắt từ public/brand/chip-fox/chip-taxi-top.svg, không bản sao).
+ * Nhựa đường, viền bê tông và normal map vẽ bằng code (procedural-textures.js, tài liệu 66), phủ thêm khi vẽ xong.
  * Chỉ tải khi người chơi chọn bàn 3D. Luật, kéo thả và vòng vẽ nằm ở chip-taxi-puzzle.js:
  * tệp này chỉ vẽ trạng thái S và đổi toạ độ chạm sang toạ độ ô (tia chiếu xuống mặt bãi).
  */
 (function () {
     'use strict';
+    /** Nạp procedural-textures.js (vân bề mặt, tài liệu 66) sau khi bãi đã hiện: không nằm trong lần tải đầu. */
+    function withTex(fn) {
+        if (window.G9KTex) return fn(window.G9KTex);
+        var w = withTex.wait || (withTex.wait = []);
+        w.push(fn);
+        if (w.length > 1) return;
+        var sc = document.createElement('script');
+        sc.src = 'procedural-textures.js';
+        sc.onload = function () { var l = withTex.wait; withTex.wait = null; if (window.G9KTex) l.forEach(function (f) { f(window.G9KTex); }); };
+        document.head.appendChild(sc);
+    }
     window.TaxiView3D = function (box, api) {
         var THREE = window.THREE, C = api.core, S = api.state, N = C.SIZE, H = N / 2;
         var canvas = document.createElement('canvas');
@@ -95,6 +107,22 @@
             var seg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.16), mat(k % 2 ? 0xef4444 : 0xf8fafc));
             seg.position.z = 0.08 + k * 0.16; seg.castShadow = true; arm.add(seg);
         }
+
+        // ─── Vân bề mặt viết bằng code (procedural-textures.js, docs/nghiep-vu/66-van-be-mat-bang-code.md) ─────
+        // Bãi hiện ngay bằng màu phẳng; nhựa đường và viền bê tông lấm tấm hạt đá, vết nứt mảnh và normal map vẽ dần trong nền
+        // rồi phủ lên. Màu vân bám màu cũ để bãi vẫn là bãi đêm. Tắt bằng ?tex=off; FPS thấp kéo dài thì tự gỡ.
+        var texGuard = null;
+        withTex(function (TX) {
+            if (!TX.enabled()) return;
+            var sz = TX.pickSize(512), redraw = function () { api.need(); };
+            texGuard = TX.fpsGuard(redraw);
+            var ASPHALT = ['#26304a', '#1e263c', '#34405e'];
+            TX.apply(THREE, asphalt.material, 'asphalt', { size: sz, seed: 3, colors: ASPHALT, color: 0xffffff, repeat: [0.25, 0.25], normalScale: 0.7 }).then(redraw);
+            TX.apply(THREE, road.material, 'asphalt', { size: sz, seed: 3, colors: ASPHALT, color: 0xffffff, repeat: [0.5, 0.5], normalScale: 0.7 }).then(redraw);
+            TX.apply(THREE, tileA, 'asphalt', { size: sz, seed: 5, colors: ['#2d3959', '#252e48', '#3a4768'], color: 0xffffff, repeat: [0.45, 0.45], normalScale: 0.5 }).then(redraw);
+            TX.apply(THREE, tileB, 'asphalt', { size: sz, seed: 6, colors: ['#2a3451', '#222b44', '#374364'], color: 0xffffff, repeat: [0.45, 0.45], normalScale: 0.5 }).then(redraw);
+            TX.apply(THREE, frameMat, 'asphalt', { size: sz, seed: 8, colors: ['#5b6a86', '#505e79', '#6c7a95'], color: 0xffffff, repeat: [0.5, 0.5], normalScale: 0.35 }).then(redraw);
+        });
 
         // ─── Xe ──────────────────────────────────────────────────────────────
         var glassMat = mat(0xbfdbfe, { roughness: 0.15, metalness: 0.3 }), tyreMat = mat(0x1f2433, { roughness: 0.8 });
@@ -223,6 +251,7 @@
                 focusRing.visible = true; focusRing.position.set(fp[0], 0.055, fp[1]); sizeOf(focusRing, S.sel, 0.12);
             } else focusRing.visible = false;
             renderer.render(scene, camera);
+            if (texGuard) texGuard.frame();
         }
 
         // ─── Camera vừa khung, tia chạm ──────────────────────────────────────

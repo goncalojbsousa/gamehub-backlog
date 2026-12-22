@@ -2,6 +2,7 @@
  * Cờ vua Thang Đấu: cảnh 3D "phòng cờ buổi tối". Viết mới cho Game9K.
  * Quân gỗ mun và xương ngà giả tiện xoay bằng LatheGeometry (dáng quân tự vẽ),
  * bàn gỗ phong và óc chó vẽ bằng canvas, đèn bàn bằng đồng. Không tải mô hình hay ảnh.
+ * Vân gỗ vòng năm, normal map, đồng chải và nỉ vẽ bằng code (procedural-textures.js, tài liệu 66) phủ thêm khi vẽ xong.
  * Quân bị ăn trượt ra khay cạnh bàn. Chỉ vẽ lại khi có chuyển động.
  *
  * Dáng quân lấy từ window.PIECE_SHAPES (chess-board-2d.js), dùng chung với bàn 2D.
@@ -10,6 +11,18 @@
 (function () {
     'use strict';
     var SHAPES = window.PIECE_SHAPES; // chess-board-2d.js, nạp trước tệp này
+
+    /** Nạp procedural-textures.js (vân bề mặt, tài liệu 66) sau khi cảnh đã hiện: không nằm trong lần tải đầu. */
+    function withTex(fn) {
+        if (window.G9KTex) return fn(window.G9KTex);
+        var w = withTex.wait || (withTex.wait = []);
+        w.push(fn);
+        if (w.length > 1) return;
+        var sc = document.createElement('script');
+        sc.src = 'procedural-textures.js';
+        sc.onload = function () { var l = withTex.wait; withTex.wait = null; if (window.G9KTex) l.forEach(function (f) { f(window.G9KTex); }); };
+        document.head.appendChild(sc);
+    }
 
     window.Board3D = function (host, opts) {
         if (!window.THREE) return null;
@@ -80,14 +93,23 @@
             }
         }
         var TS = coarse ? 768 : 1024, HALF = 4.75, PPU = TS / (HALF * 2);
-        var boardTex = tex(TS, TS, function (ctx, w, h) {
-            grain(ctx, 0, 0, w, h, '#3f281c', 'rgba(15,8,4,A)', 160, 6);
+        /** Vẽ mặt bàn; `pat` là mẫu vân gỗ viết bằng code (procedural-textures.js) khi đã vẽ xong, null thì vẽ thớ bằng nét. */
+        function paintBoard(ctx, w, h, pat) {
+            if (pat) { ctx.fillStyle = pat.frame; ctx.fillRect(0, 0, w, h); }
+            else grain(ctx, 0, 0, w, h, '#3f281c', 'rgba(15,8,4,A)', 160, 6);
             var o = 0.75 * PPU, sq = PPU;
             for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) {
                 var x = o + f * sq, y = o + (7 - r) * sq, dark = (f + r) % 2 === 0;
                 ctx.save();
                 // Thớ của ô sẫm chạy ngang, ô sáng chạy dọc: như bàn ghép gỗ thật.
-                if (dark) { ctx.translate(x + sq, y); ctx.rotate(Math.PI / 2); grain(ctx, 0, 0, sq, sq, '#6b432d', 'rgba(25,12,5,A)', 18, 3); }
+                if (pat) {
+                    ctx.beginPath(); ctx.rect(x, y, sq, sq); ctx.clip();
+                    if (dark) { ctx.translate(x + sq, y); ctx.rotate(Math.PI / 2); ctx.translate(-(f * 37 % 97), -(r * 53 % 89)); }
+                    else ctx.translate(f * 41 % 83, r * 29 % 71);
+                    ctx.scale(0.4, 0.4); // vân mịn hơn: nhiều thớ trong một ô
+                    ctx.fillStyle = dark ? pat.dark : pat.light;
+                    ctx.fillRect(-3 * w, -3 * h, 7 * w, 7 * h);
+                } else if (dark) { ctx.translate(x + sq, y); ctx.rotate(Math.PI / 2); grain(ctx, 0, 0, sq, sq, '#6b432d', 'rgba(25,12,5,A)', 18, 3); }
                 else grain(ctx, x, y, sq, sq, '#dcbf93', 'rgba(120,80,40,A)', 14, 3);
                 ctx.restore();
             }
@@ -104,7 +126,8 @@
                 ctx.fillText('abcdefgh'[k], cx, h - o / 2);
                 ctx.fillText(String(k + 1), o / 2, cy);
             }
-        });
+        }
+        var boardTex = tex(TS, TS, function (ctx, w, h) { paintBoard(ctx, w, h, null); });
         var tableTex = tex(512, 512, function (ctx, w, h) { grain(ctx, 0, 0, w, h, '#2a1a12', 'rgba(0,0,0,A)', 120, 8); });
         tableTex.wrapS = tableTex.wrapT = THREE.RepeatWrapping;
         tableTex.repeat.set(3, 3);
@@ -171,6 +194,33 @@
             ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
         }), transparent: true, depthWrite: false });
         var shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+
+        // ─── Vân bề mặt viết bằng code (procedural-textures.js, docs/nghiep-vu/66-van-be-mat-bang-code.md) ─────
+        // Cảnh hiện ngay với thớ vẽ tay ở trên; vân gỗ vòng năm (ô bàn, thân bàn, mặt bàn), normal map, đồng chải và nỉ vẽ dần trong nền rồi
+        // phủ lên, không chặn khung hình. Tắt bằng ?tex=off; FPS thấp kéo dài thì tự gỡ vân.
+        var texGuard = null;
+        withTex(function (TX) {
+            if (dead || !TX.enabled()) return;
+            var tsz = TX.pickSize(512), redraw = function () { request(); };
+            texGuard = TX.fpsGuard(redraw);
+            var MAPLE = { size: tsz, seed: 12, colors: ['#e6cfa6', '#cfab7c', '#c09a6c'] };
+            var WALNUT = { size: tsz, seed: 27, colors: ['#7c4f34', '#55321f', '#5a3824'] };
+            var FRAME = { size: tsz, seed: 5, colors: ['#4a2f21', '#2f1c12', '#1c0f08'] };
+            Promise.all([TX.three(THREE, 'wood', MAPLE), TX.three(THREE, 'wood', WALNUT), TX.three(THREE, 'wood', FRAME)]).then(function (t) {
+                if (!TX.enabled() || texGuard.low) return;
+                var ctx = boardTex.image.getContext('2d');
+                paintBoard(ctx, TS, TS, { light: ctx.createPattern(t[0].map.image, 'repeat'), dark: ctx.createPattern(t[1].map.image, 'repeat'), frame: ctx.createPattern(t[2].map.image, 'repeat') });
+                boardTex.needsUpdate = true;
+                request();
+            });
+            TX.apply(THREE, walnut, 'wood', { size: tsz, seed: 5, colors: FRAME.colors, color: 0xffffff, repeat: [2, 0.3], normalScale: 0.6 }).then(redraw);
+            TX.apply(THREE, table.material, 'wood', { size: tsz, seed: 31, colors: ['#3b281d', '#281911', '#170d07'], color: 0xffffff, repeat: [3, 1.2], normalScale: 0.5 }).then(redraw);
+            // Quân: thớ gỗ mun và vân ngà mịn nhân với màu sẵn có; normal map rất nhẹ cho bóng loáng vẫn còn.
+            TX.apply(THREE, MAT.b, 'wood', { size: tsz, seed: 44, colors: ['#ffffff', '#cbbcb2', '#9b8a80'], normalScale: 0.25 }).then(redraw);
+            TX.apply(THREE, MAT.w, 'marble', { size: tsz, seed: 46, colors: ['#ffffff', '#d8ccb6', '#f1e9dc'], normalScale: 0.15 }).then(redraw);
+            TX.apply(THREE, brass, 'metal', { size: Math.min(256, tsz), seed: 3, normalOnly: true, normalScale: 0.6, repeat: [2, 2] }).then(redraw);
+            TX.apply(THREE, felt, 'fabric', { size: Math.min(256, tsz), seed: 3, normalOnly: true, normalScale: 0.8 }).then(redraw);
+        });
 
         var group = new THREE.Group(), objs = [], tray = [];
         scene.add(group);
@@ -316,6 +366,7 @@
             var pulsing = checkMark.visible && now - checkAt < 1800 && !reduce;
             if (checkMark.visible) checkMark.material.opacity = pulsing ? 0.4 + 0.25 * Math.sin((now - checkAt) / 110) : 0.55;
             renderer.render(scene, camera);
+            if (texGuard) texGuard.frame();
             frames++;
             if (tweens.length || pulsing) request();
         }
