@@ -189,6 +189,17 @@ test('an independent backtracking count agrees on the small puzzles', () => {
     assert.equal(Grid.solve(2, Grid.clues(twin)).solutions, 2);
 });
 
+test('the puzzles dropped after review stay out; progress is saved under animal and size', () => {
+    const keys = Grid.LEVELS.map((l) => l.a + l.g.indexOf('/'));
+    for (const gone of ['sheep10', 'snail10', 'goat12', 'yak15', 'leopard15']) assert.ok(!keys.includes(gone), gone);
+    assert.equal(new Set(keys).size, keys.length, 'one puzzle per animal and size');
+    assert.equal(Grid.LEVELS.length, 31);
+    const js = read(UI);
+    assert.match(js, /l\.key = l\.a \+ l\.g\.indexOf\('\/'\)/);
+    assert.match(js, /KNOWN\[f\[0\]\] \|\| \/\^d\\d\{8\}\$\/\.test\(f\[0\]\)/);
+    assert.doesNotMatch(js, /saved\[l\.no\]|String\(lv\.no\)/);
+});
+
 test('the line solver finds what every arrangement agrees on', () => {
     assert.deepEqual(Grid.solveLine([3], [-1, -1, -1, -1, -1]), [-1, -1, 1, -1, -1]);
     assert.deepEqual(Grid.solveLine([2, 1], [-1, -1, -1, -1]), [1, 1, 0, 1]);

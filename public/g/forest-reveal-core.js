@@ -29,21 +29,22 @@
         { id: 'mountain', ink: '#34406b', tint: '#dde0ef', paper: '#f6f2e6', accent: '#ec8f3a' },
         { id: 'sea', ink: '#173f66', tint: '#d2e2ef', paper: '#f4f1e4', accent: '#f0a03a' },
     ];
-    // [animal, chapter]: Chip opens the forest (owner's wish); the practice page is a little fish.
+    // [animal, chapter, pattern number]: the number fixes the pattern a picture was approved with,
+    // so dropping a picture never changes the others.
     var ORDER = [
-        ['fish', 'practice'],
-        ['chip', 'forest'], ['rabbit', 'forest'], ['squirrel', 'forest'], ['hedgehog', 'forest'], ['bear', 'forest'], ['deer', 'forest'],
-        ['sheep', 'meadow'], ['snail', 'meadow'], ['cat', 'meadow'], ['butterfly', 'meadow'], ['rooster', 'meadow'], ['horse', 'meadow'],
-        ['duck', 'river'], ['turtle', 'river'], ['carp', 'river'], ['swan', 'river'], ['heron', 'river'],
-        ['goat', 'mountain'], ['eagle', 'mountain'], ['wolf', 'mountain'], ['yak', 'mountain'], ['leopard', 'mountain'],
-        ['crab', 'sea'], ['dolphin', 'sea'], ['octopus', 'sea'], ['seahorse', 'sea'], ['seal', 'sea'],
+        ['fish', 'practice', 0],
+        ['chip', 'forest', 1], ['rabbit', 'forest', 2], ['squirrel', 'forest', 3], ['hedgehog', 'forest', 4], ['bear', 'forest', 5], ['deer', 'forest', 6],
+        ['snail', 'meadow', 8], ['cat', 'meadow', 9], ['butterfly', 'meadow', 10], ['rooster', 'meadow', 11], ['horse', 'meadow', 12],
+        ['duck', 'river', 13], ['turtle', 'river', 14], ['carp', 'river', 15], ['swan', 'river', 16], ['heron', 'river', 17],
+        ['eagle', 'mountain', 19], ['wolf', 'mountain', 20],
+        ['crab', 'sea', 23], ['dolphin', 'sea', 24], ['octopus', 'sea', 25], ['seahorse', 'sea', 26], ['seal', 'sea', 27],
     ];
 
     function animal(id) {
         for (var i = 0; i < Shapes.ANIMALS.length; i++) if (Shapes.ANIMALS[i].id === id) return Shapes.ANIMALS[i];
         throw new Error('no animal ' + id);
     }
-    var LEVELS = ORDER.map(function (o, i) { return { no: i, animal: o[0], chapter: o[1], seed: 7919 * (i + 3) }; });
+    var LEVELS = ORDER.map(function (o, i) { return { no: i, key: o[0], animal: o[0], chapter: o[1], seed: 7919 * (o[2] + 3) }; });
     function chapter(id) { for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i]; return CHAPTERS[1]; }
 
     // ─── Random numbers with a seed ──────────────────────────────────────────

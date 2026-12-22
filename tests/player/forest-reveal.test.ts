@@ -103,14 +103,14 @@ test('no network, no outside address, no paid or lucky rewards, no borrowed name
     }
 });
 
-test('28 pictures: a practice page, then Chip first in the forest, five chapters of at least five', () => {
+test('24 pictures: a practice page, then Chip first in the forest, five chapters', () => {
     const L = Forest.LEVELS;
-    assert.ok(L.length >= 26, `${L.length} pictures`);
+    assert.equal(L.length, 24, `${L.length} pictures`);
     assert.equal(L[0].chapter, 'practice');
     assert.equal(L[1].animal, 'chip');
     assert.equal(L[1].chapter, 'forest');
     for (const ch of ['forest', 'meadow', 'river', 'mountain', 'sea']) {
-        assert.ok(L.filter((l) => l.chapter === ch).length >= 5, ch);
+        assert.ok(L.filter((l) => l.chapter === ch).length >= (ch === 'mountain' ? 2 : 5), ch);
     }
     // Not the book's animals (owl, raccoon or panda, frog, whale, kingfisher): our own list.
     for (const a of Shapes.ANIMALS) assert.doesNotMatch(a.id, /owl|raccoon|panda|frog|whale|kingfisher/);
@@ -175,6 +175,16 @@ test('the reveal: stained-glass animal, a fact card, then the hearts; texts with
     assert.doesNotMatch(read('public/g/grid-reveal.js'), /' !'|' \?'/);
     // A slip shows "+5 s" on the board next to the touch, not in the page corner.
     assert.match(js, /pops\.push\(\{ x: g\[0\] \/ N \* B, y: g\[1\] \/ N \* B, t: performance\.now\(\), text: T\('\+5 giây', '\+5 s'\) \}\)/);
+});
+
+test('saved progress is kept under the animal, so dropping a picture shifts nothing; unknown entries are skipped', () => {
+    const js = read(UI);
+    assert.match(js, /KNOWN\[f\[0\]\] \|\| \/\^d\\d\{8\}\$\/\.test\(f\[0\]\)/);
+    assert.doesNotMatch(js, /saved\[l\.no\]|String\(level\.no\)/);
+    // The pictures dropped after review stay out, and each picture keeps the pattern it was approved with.
+    for (const gone of ['sheep', 'goat', 'yak', 'leopard']) assert.ok(!Forest.LEVELS.some((l) => l.animal === gone), gone);
+    assert.equal(Forest.LEVELS.find((l) => l.animal === 'seal')!.seed, 7919 * 30);
+    assert.ok(Forest.LEVELS.every((l, i) => l.no === i && (l as { key?: string }).key === l.animal));
 });
 
 test('the same picture for everyone: building twice gives the same areas, and the daily picture follows the date', () => {

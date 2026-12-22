@@ -25,15 +25,16 @@ const HAND = [
 // [animal, size, stage]: candidates in order; the first that solve by logic are kept.
 const PLAN = [
     ['duck', 8, 'warm'], ['fish', 8, 'warm'], ['snail', 8, 'warm'],
-    ['fish', 10, 'small'], ['duck', 10, 'small'], ['rabbit', 10, 'small'], ['snail', 10, 'small'], ['butterfly', 10, 'small'],
-    ['crab', 10, 'small'], ['octopus', 10, 'small'], ['sheep', 10, 'small'], ['bear', 10, 'small'], ['carp', 10, 'small'], ['seal', 10, 'small'],
+    ['fish', 10, 'small'], ['duck', 10, 'small'], ['rabbit', 10, 'small'], ['butterfly', 10, 'small'],
+    ['crab', 10, 'small'], ['octopus', 10, 'small'], ['bear', 10, 'small'], ['carp', 10, 'small'], ['seal', 10, 'small'],
     ['swan', 10, 'small'], ['hedgehog', 10, 'small'],
-    ['chip', 12, 'mid'], ['squirrel', 12, 'mid'], ['horse', 12, 'mid'], ['rooster', 12, 'mid'], ['wolf', 12, 'mid'], ['goat', 12, 'mid'],
+    ['chip', 12, 'mid'], ['squirrel', 12, 'mid'], ['horse', 12, 'mid'], ['rooster', 12, 'mid'], ['wolf', 12, 'mid'], 
     ['dolphin', 12, 'mid'], ['heron', 12, 'mid'], ['rabbit', 12, 'mid'], ['deer', 12, 'mid'], ['butterfly', 12, 'mid'], ['crab', 12, 'mid'], ['octopus', 12, 'mid'],
-    ['chip', 15, 'big'], ['deer', 15, 'big'], ['rooster', 15, 'big'], ['yak', 15, 'big'], ['leopard', 15, 'big'], ['bear', 15, 'big'],
+    ['chip', 15, 'big'], ['deer', 15, 'big'], ['rooster', 15, 'big'], ['bear', 15, 'big'],
     ['seahorse', 15, 'big'], ['squirrel', 15, 'big'], ['horse', 15, 'big'], ['wolf', 15, 'big'], ['octopus', 15, 'big'], ['swan', 15, 'big'],
 ];
-const WANT = { warm: 4, small: 12, mid: 10, big: 10 }; // 36 levels
+// Sheep, snail, mountain goat, yak and snow leopard were dropped after review (too rough as pixels).
+const WANT = { warm: 4, small: 10, mid: 9, big: 8 }; // 31 levels
 
 function bbox(shape) {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;

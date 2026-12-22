@@ -191,7 +191,7 @@ export const ownGames: PlayComboGame[] = [
         title: 'Chip Tô Rừng',
         url: '/g/forest-reveal.html',
         image: '/g/covers/forest-reveal.png',
-        description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 28 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày. Dot colouring reveal.',
+        description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 24 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày. Dot colouring reveal.',
         category: 'puzzle',
     },
     {
@@ -199,7 +199,7 @@ export const ownGames: PlayComboGame[] = [
         title: 'Chip Tranh Ô Số',
         url: '/g/grid-reveal.html',
         image: '/g/covers/grid-reveal.png',
-        description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 36 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày. Logic picture puzzle.',
+        description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 31 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày. Logic picture puzzle.',
         category: 'puzzle',
     },
 ];

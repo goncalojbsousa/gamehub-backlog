@@ -23,12 +23,16 @@
 
     // ─── Saved on this device: best score, stars and hearts of every picture (cookie for /g/ only) ───
     var COOKIE = 'g9k_forest';
+    var KNOWN = {};
+    C.LEVELS.forEach(function (l) { KNOWN[l.key] = true; });
     function loadSave() {
         var m = new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)').exec(document.cookie), out = {};
         if (!m) return out;
         decodeURIComponent(m[1]).split('|').forEach(function (it) {
             var f = it.split(':');
-            if (f.length === 4 && /^(\d+|d\d{8})$/.test(f[0])) out[f[0]] = { p: +f[1] || 0, s: +f[2] || 0, h: +f[3] || 0 };
+            // Saved under the animal's id (stable when pictures are added or dropped); an id this
+            // version no longer has, or an old numbered entry, is skipped.
+            if (f.length === 4 && (KNOWN[f[0]] || /^d\d{8}$/.test(f[0]))) out[f[0]] = { p: +f[1] || 0, s: +f[2] || 0, h: +f[3] || 0 };
         });
         return out;
     }
@@ -43,14 +47,14 @@
         document.cookie = COOKIE + '=' + encodeURIComponent(text) + ';path=/g/;max-age=31536000;samesite=lax';
         return rec;
     }
-    function doneCount() { var n = 0; C.LEVELS.forEach(function (l) { if (saved[l.no]) n++; }); return n; }
+    function doneCount() { var n = 0; C.LEVELS.forEach(function (l) { if (saved[l.key]) n++; }); return n; }
     function unlocked(no) {
         var top = -1;
-        C.LEVELS.forEach(function (l) { if (saved[l.no]) top = Math.max(top, l.no); });
+        C.LEVELS.forEach(function (l) { if (saved[l.key]) top = Math.max(top, l.no); });
         return no <= top + 3;
     }
     function nextLevel() {
-        for (var i = 0; i < C.LEVELS.length; i++) if (!saved[i] && unlocked(i)) return i;
+        for (var i = 0; i < C.LEVELS.length; i++) if (!saved[C.LEVELS[i].key] && unlocked(i)) return i;
         return 1;
     }
 
@@ -498,7 +502,7 @@
         $('bSkip').hidden = true; $('bDaily').hidden = false;
         var hearts = found.filter(Boolean).length, sec = Math.round(coloredMs / 1000);
         var score = C.score(pic.need, sec, mistakes, hearts), stars = C.stars(pic.need, sec, mistakes, hearts);
-        var key = dailyKey || String(level.no), prev = saved[key] ? saved[key].p : 0;
+        var key = dailyKey || level.key, prev = saved[key] ? saved[key].p : 0;
         var record = store(key, score, stars, hearts);
         if (playing) { playing = false; G9K.roundEnd(score); }
         coach(T('Tranh đã xong.', 'Picture done.'));
@@ -568,14 +572,14 @@
         box.appendChild(top);
         C.CHAPTERS.forEach(function (chp) {
             var lvls = C.LEVELS.filter(function (l) { return l.chapter === chp.id; });
-            var got = lvls.filter(function (l) { return saved[l.no]; }).length;
-            var hearts = lvls.reduce(function (n, l) { return n + (saved[l.no] ? saved[l.no].h : 0); }, 0);
+            var got = lvls.filter(function (l) { return saved[l.key]; }).length;
+            var hearts = lvls.reduce(function (n, l) { return n + (saved[l.key] ? saved[l.key].h : 0); }, 0);
             var head = document.createElement('div'); head.className = 'chap';
             head.innerHTML = '<span style="color:' + chp.ink + '">' + chName(chp.id) + '</span><small>' + got + '/' + lvls.length + (chp.id === 'practice' ? '' : ' · <span style="color:#e0584b">♥ ' + hearts + '/' + lvls.length * 2 + '</span>') + '</small>';
             box.appendChild(head);
             var grid = document.createElement('div'); grid.className = 'cards';
             lvls.forEach(function (l) {
-                var b = document.createElement('button'), s = saved[l.no];
+                var b = document.createElement('button'), s = saved[l.key];
                 b.type = 'button'; b.className = 'card' + (level && !level.date && level.no === l.no ? ' cur' : '');
                 b.disabled = !unlocked(l.no);
                 b.setAttribute('aria-label', (s ? animalName(l.animal) : T('Tranh ', 'Picture ') + l.no) + (b.disabled ? T(' (chưa mở)', ' (locked)') : ''));
@@ -612,13 +616,13 @@
             var b = document.createElement('button'), cv = document.createElement('canvas');
             b.type = 'button'; b.className = l.no === level.no ? 'cur' : '';
             b.disabled = !unlocked(l.no);
-            b.setAttribute('aria-label', saved[l.no] ? animalName(l.animal) : T('Tranh ', 'Picture ') + (l.no || T('tập', 'practice')));
+            b.setAttribute('aria-label', saved[l.key] ? animalName(l.animal) : T('Tranh ', 'Picture ') + (l.no || T('tập', 'practice')));
             cv.width = cv.height = 92; b.appendChild(cv);
-            miniPicture(cv, l, !!saved[l.no]);
+            miniPicture(cv, l, !!saved[l.key]);
             b.onclick = function () { if (l.no !== level.no) start(l); };
             el.appendChild(b);
         });
-        var h = lvls.reduce(function (n, l) { return n + (saved[l.no] ? saved[l.no].h : 0); }, 0);
+        var h = lvls.reduce(function (n, l) { return n + (saved[l.key] ? saved[l.key].h : 0); }, 0);
         if (level.chapter !== 'practice') el.insertAdjacentHTML('beforeend', '<span style="color:#e0584b">♥ ' + h + '/' + lvls.length * 2 + '</span>');
     }
 
@@ -629,11 +633,11 @@
         if (getComputedStyle(el).display === 'none') return;
         var rows = C.CHAPTERS.filter(function (c) { return c.id !== 'practice'; }).map(function (chp) {
             var lvls = C.LEVELS.filter(function (l) { return l.chapter === chp.id; });
-            var got = lvls.filter(function (l) { return saved[l.no]; }).length;
-            var h = lvls.reduce(function (n, l) { return n + (saved[l.no] ? saved[l.no].h : 0); }, 0);
+            var got = lvls.filter(function (l) { return saved[l.key]; }).length;
+            var h = lvls.reduce(function (n, l) { return n + (saved[l.key] ? saved[l.key].h : 0); }, 0);
             return '<span>' + chName(chp.id) + '</span><span>' + got + '/' + lvls.length + '</span><span>♥ ' + h + '</span>';
         }).join('');
-        var s = saved[level && !level.date ? level.no : dailyKey];
+        var s = saved[level && !level.date ? level.key : dailyKey];
         el.innerHTML = '<section><h2>' + T('Chip Tô Rừng', 'Chip Forest Reveal') + '</h2><p>' +
             T('Tô mọi vùng có chấm cam, để trắng vùng không chấm. Tô đủ thì một con vật hiện ra; rồi tìm 2 trái tim giấu trong hoa văn.', 'Colour every area with an orange dot and leave the rest. An animal appears; then find the 2 hearts hidden in the pattern.') +
             '</p></section>' +

@@ -23,16 +23,20 @@
         var d = new Date();
         return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
-    G.LEVELS.forEach(function (l, i) { l.no = i; });
+    G.LEVELS.forEach(function (l, i) { l.no = i; l.key = l.a + l.g.indexOf('/'); }); // key: animal and size, e.g. cat10
 
     // ─── Saved on this device (cookie for /g/ only) ──────────────────────────
     var COOKIE = 'g9k_grid';
+    var KNOWN = {};
+    G.LEVELS.forEach(function (l) { KNOWN[l.key] = true; });
     function loadSave() {
         var m = new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)').exec(document.cookie), out = {};
         if (!m) return out;
         decodeURIComponent(m[1]).split('|').forEach(function (it) {
             var f = it.split(':');
-            if (f.length === 3 && /^(\d+|d\d{8})$/.test(f[0])) out[f[0]] = { p: +f[1] || 0, s: +f[2] || 0 };
+            // Saved under animal and size (stable when puzzles are added or dropped); a puzzle this
+            // version no longer has, or an old numbered entry, is skipped.
+            if (f.length === 3 && (KNOWN[f[0]] || /^d\d{8}$/.test(f[0]))) out[f[0]] = { p: +f[1] || 0, s: +f[2] || 0 };
         });
         return out;
     }
@@ -47,11 +51,11 @@
     }
     function unlocked(no) {
         var top = -1;
-        G.LEVELS.forEach(function (l) { if (saved[l.no]) top = Math.max(top, l.no); });
+        G.LEVELS.forEach(function (l) { if (saved[l.key]) top = Math.max(top, l.no); });
         return no <= top + 3;
     }
     function nextLevel() {
-        for (var i = 0; i < G.LEVELS.length; i++) if (!saved[i] && unlocked(i)) return i;
+        for (var i = 0; i < G.LEVELS.length; i++) if (!saved[G.LEVELS[i].key] && unlocked(i)) return i;
         return 0;
     }
 
@@ -397,7 +401,7 @@
         var ms = clock.ms(); clock.stop();
         var sec = Math.round(ms / 1000), extra = mistakes * 10; // mistakes and hints are already in the clock
         var score = G.score(n, sec - extra, mistakes), stars = G.stars(n, sec - extra, mistakes);
-        var key = dailyKey || String(lv.no), prev = saved[key] ? saved[key].p : 0;
+        var key = dailyKey || lv.key, prev = saved[key] ? saved[key].p : 0;
         var record = store(key, score, stars);
         if (playing) { playing = false; G9K.roundEnd(score); }
         $('bHint').disabled = true;
@@ -505,13 +509,13 @@
         var top = document.createElement('div'); top.className = 'cards'; top.appendChild(d); box.appendChild(top);
         Object.keys(STAGE).forEach(function (st) {
             var lvls = G.LEVELS.filter(function (l) { return l.stage === st; });
-            var got = lvls.filter(function (l) { return saved[l.no]; }).length;
+            var got = lvls.filter(function (l) { return saved[l.key]; }).length;
             var head = document.createElement('div'); head.className = 'chap';
             head.innerHTML = '<span style="color:' + STAGE[st].ink + '">' + stageName(st) + '</span><small>' + got + '/' + lvls.length + '</small>';
             box.appendChild(head);
             var grid = document.createElement('div'); grid.className = 'cards';
             lvls.forEach(function (l) {
-                var b = document.createElement('button'), s = saved[l.no], cv = document.createElement('canvas');
+                var b = document.createElement('button'), s = saved[l.key], cv = document.createElement('canvas');
                 b.type = 'button'; b.className = 'card' + (lv && !lv.date && lv.no === l.no ? ' cur' : '');
                 b.disabled = !unlocked(l.no);
                 b.setAttribute('aria-label', (s ? animalName(l.a) : T('Tranh ', 'Puzzle ') + (l.no + 1)) + (b.disabled ? T(' (chưa mở)', ' (locked)') : ''));
@@ -538,9 +542,9 @@
         if (getComputedStyle(el).display === 'none') return;
         var rows = Object.keys(STAGE).map(function (st) {
             var lvls = G.LEVELS.filter(function (l) { return l.stage === st; });
-            return '<span>' + stageName(st) + '</span><span>' + lvls.filter(function (l) { return saved[l.no]; }).length + '/' + lvls.length + '</span>';
+            return '<span>' + stageName(st) + '</span><span>' + lvls.filter(function (l) { return saved[l.key]; }).length + '/' + lvls.length + '</span>';
         }).join('');
-        var s = saved[lv && !lv.date ? lv.no : dailyKey];
+        var s = saved[lv && !lv.date ? lv.key : dailyKey];
         el.innerHTML = '<section><h2>' + T('Chip Tranh Ô Số', 'Chip Grid Reveal') + '</h2><p>' +
             T('Số cạnh mỗi hàng và trên mỗi cột cho biết các đoạn ô liền nhau phải tô, theo đúng thứ tự. Giải xong, một con vật hiện ra.', 'The numbers beside each row and above each column are the runs of filled cells, in order. Solve it and an animal appears.') + '</p></section>' +
             '<section><h3>' + T('Cách chơi', 'How to play') + '</h3><ul>' +
