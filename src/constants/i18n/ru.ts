@@ -6672,6 +6672,8 @@ const ru: Catalogue = {
         "Chip в ритме сердца",
     "owngame.g9k-rice-field.title":
         "Chip ухаживает за рисовым полем",
+    "owngame.g9k-pea-garden.title":
+        "Chip и гороховый сад",
 };
 
 export default ru;

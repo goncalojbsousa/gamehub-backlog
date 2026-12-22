@@ -6672,6 +6672,8 @@ const pt: Catalogue = {
         "Chip no ritmo do coração",
     "owngame.g9k-rice-field.title":
         "Chip cuida do arrozal",
+    "owngame.g9k-pea-garden.title":
+        "Chip e a horta de ervilhas",
 };
 
 export default pt;

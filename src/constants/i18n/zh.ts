@@ -6672,6 +6672,8 @@ const zh: Catalogue = {
         "Chip 与心跳同拍",
     "owngame.g9k-rice-field.title":
         "Chip 照顾稻田",
+    "owngame.g9k-pea-garden.title":
+        "Chip 种豌豆园",
 };
 
 export default zh;

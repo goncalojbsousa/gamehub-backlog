@@ -6672,6 +6672,8 @@ const ko: Catalogue = {
         "Chip 심장 박동에 맞춰",
     "owngame.g9k-rice-field.title":
         "Chip 논 돌보기",
+    "owngame.g9k-pea-garden.title":
+        "Chip의 완두콩 정원",
 };
 
 export default ko;

@@ -6672,6 +6672,8 @@ const hi: Catalogue = {
         "Chip दिल की धड़कन के संग",
     "owngame.g9k-rice-field.title":
         "Chip धान के खेत की देखभाल करे",
+    "owngame.g9k-pea-garden.title":
+        "Chip का मटर का बाग़",
 };
 
 export default hi;

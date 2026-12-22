@@ -172,5 +172,11 @@
         "webgl": false,
         "fps": 17,
         "slow": 37
+    },
+    "g9k-pea-garden": {
+        "kb": 120,
+        "webgl": false,
+        "fps": 45,
+        "slow": 3
     }
 }

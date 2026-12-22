@@ -6672,6 +6672,8 @@ const ar: Catalogue = {
         "Chip على إيقاع نبض القلب",
     "owngame.g9k-rice-field.title":
         "Chip يعتني بحقل الأرز",
+    "owngame.g9k-pea-garden.title":
+        "Chip وحديقة البازلاء",
 };
 
 export default ar;
