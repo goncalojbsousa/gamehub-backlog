@@ -11,6 +11,7 @@
  */
 
 import dynamic from 'next/dynamic';
+import { optional } from '@/src/lib/perf/optional';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -30,11 +31,11 @@ import type { AstroEvent } from '@/src/lib/astro/events';
 import { useStationCopy } from './copy';
 
 // "Chip nhờ" and the starter kit load after the room.
-const AskCards = dynamic(() => import('@/src/components/chip-ask/ask-cards').then((m) => m.AskCards), { ssr: false });
-const Logbook = dynamic(() => import('@/src/components/chip-ask/logbook').then((m) => m.Logbook), { ssr: false });
-const Mark = dynamic(() => import('./garage-bits').then((m) => m.Mark), { ssr: false });
-const GarageItems = dynamic(() => import('./garage-bits').then((m) => m.GarageItems), { ssr: false });
-const StarterKit = dynamic(() => import('@/src/components/chip-ask/starter-kit').then((m) => m.StarterKit), { ssr: false });
+const AskCards = dynamic(() => optional(import('@/src/components/chip-ask/ask-cards').then((m) => m.AskCards)), { ssr: false });
+const Logbook = dynamic(() => optional(import('@/src/components/chip-ask/logbook').then((m) => m.Logbook)), { ssr: false });
+const Mark = dynamic(() => optional(import('./garage-bits').then((m) => m.Mark)), { ssr: false });
+const GarageItems = dynamic(() => optional(import('./garage-bits').then((m) => m.GarageItems)), { ssr: false });
+const StarterKit = dynamic(() => optional(import('@/src/components/chip-ask/starter-kit').then((m) => m.StarterKit)), { ssr: false });
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all));
 const ART = '/brand/chip-station';
@@ -136,8 +137,9 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     const isNew = (id: PieceId) => ready && Array.isArray(seen) && mended.has(id) && !seen.includes(id);
     const next = ready ? nextPiece(facts, pinned) : null;
     const pin = (id: PieceId | null) => {
-        setPinned(id);
-        if (playerId) void setMeta(pinKey(playerId), id).catch(() => undefined);
+        // Shown once it is written, so a reload right after the tap keeps it.
+        const saved = playerId ? setMeta(pinKey(playerId), id).catch(() => undefined) : Promise.resolve();
+        void saved.then(() => setPinned(id));
     };
     const shown = PIECES.find((p) => p.id === picked) ?? next;
 
@@ -207,7 +209,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
             <AskCards where="station" journey={journey} />
             <StarterKit done={facts.asksDone} />
             {/* The kit brings the book. */}
-            {owned.has('shelf-logbook') ? <Logbook /> : null}
+            {owned.has('shelf-logbook') ? <Logbook journey={journey} /> : null}
         </>
     ) : null;
 

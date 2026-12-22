@@ -13,7 +13,7 @@ import { readGameStat } from '@/src/lib/player/record';
 import { isFirstOfCategory } from '@/src/lib/chip/firsts';
 import type { TranslationKey } from '@/src/constants/translations';
 import { useChipAskCopy } from './copy';
-import { fetchFirsts } from './use-firsts';
+import { fetchLogbook } from './use-firsts';
 
 export function FirstTime({ gameSlug, category }: { gameSlug: string; category: string }) {
     const c = useChipAskCopy();
@@ -27,8 +27,8 @@ export function FirstTime({ gameSlug, category }: { gameSlug: string; category: 
         void (async () => {
             const stat = await readGameStat(identity.playerId, gameSlug).catch(() => null);
             if (stat?.rounds !== 1) return;
-            const lines = await fetchFirsts(identity);
-            if (live && lines && isFirstOfCategory(lines, category, gameSlug)) setShow(true);
+            const book = await fetchLogbook(identity);
+            if (live && book && isFirstOfCategory(book.firsts, category, gameSlug)) setShow(true);
         })();
         return () => {
             live = false;

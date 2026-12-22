@@ -37,6 +37,15 @@ const pt: ChipAskCopy = {
         skill: 'Primeira vez treinando: {name}',
         empty: 'Termine uma rodada e o caderno ganha a primeira linha.',
     },
+    news: {
+        paper: 'Notícias da Jornada',
+        read: 'Ler a página',
+        firsts: 'Primeiras vezes',
+        bests: 'Recordes',
+        bestCount: 'Você superou seu próprio recorde: {n} vezes',
+        by: 'Escrito por: ',
+        foot: 'Escrito pelo Chip a partir do caderno de viagem.',
+    },
     kit: {
         title: 'Kit de partida 9KShip',
         lead: 'A maleta que o Chip preparou para você. Grátis e igual para todos.',

@@ -90,7 +90,8 @@ for (const engine of ENGINES) {
                 assert.equal(await opened.getByRole('listitem').count(), 4);
                 await page.waitForTimeout(2800);
                 await opened.getByRole('button', { name: 'Cất vào trạm' }).click();
-                assert.match(await kit.innerText(), /Đã cất vào trạm/);
+                // The page says so only once it is written on the device, so a reload may follow at once.
+                await kit.getByText('Đã cất vào trạm').waitFor();
                 await page.reload({ waitUntil: 'networkidle' });
                 await page.getByRole('button', { name: 'Xem lại vali' }).waitFor();
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
@@ -131,13 +132,46 @@ for (const engine of ENGINES) {
                 const panel = page.getByTestId('station-panel');
                 await page.locator('button[data-piece=star-map]').click();
                 await panel.getByRole('button', { name: 'Ghim món này' }).click();
-                assert.match(await panel.innerText(), /Món bạn ghim/i);
+                await panel.getByText('Món bạn ghim').waitFor();
                 await page.reload({ waitUntil: 'networkidle' });
                 await panel.getByRole('button', { name: 'Bỏ ghim' }).waitFor();
                 assert.match(await panel.innerText(), /Bàn bản đồ sao/);
                 assert.match(await count(page), /^6\/10/, 'a pin mends nothing');
                 await panel.getByRole('button', { name: 'Bỏ ghim' }).click();
-                assert.match(await panel.innerText(), /Mô hình Hệ Mặt Trời/);
+                await panel.getByText('Mô hình Hệ Mặt Trời').first().waitFor();
+                assert.deepEqual(errors, []);
+            } finally {
+                await page.close();
+            }
+        });
+
+        test('Bản tin Hành trình: a page for the finished stage, shared by the stage card, closed by its button', async () => {
+            const done = numbers(2050, 24, 9, 390, 600);
+            done.journey.stamps = [{ id: 41, stage: 1, completedAt: '2026-12-22T06:00:00.000Z' }];
+            const line = { kind: 'game', id: 'puzzle', gameSlug: 'g9k-2048', title: '2048', at: '2026-12-20T00:00:00.000Z' };
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 1, 65, { ...done, firsts: [line], news: [{ stage: 1, completedAt: '2026-12-22T06:00:00.000Z', firsts: [line], bests: 4, bestGames: [] }] });
+            try {
+                await page.getByRole('button', { name: /Bản tin Hành trình · Trái Đất/ }).click();
+                const news = page.getByTestId('journey-news');
+                await news.waitFor();
+                assert.match(await news.innerText(), /22\/12\/2026[\s\S]*Chặng 1\/10[\s\S]*Lần đầu chơi game: Giải đố[\s\S]*4 lần/);
+                await page.waitForFunction(() => getComputedStyle(document.querySelector('.newsPage')).backgroundColor === 'rgb(251, 243, 220)');
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+                const sent = [];
+                await page.route('**/api/share', (r) => {
+                    sent.push(r.request().postDataJSON());
+                    return r.fulfill({ status: 503, body: '{}' });
+                });
+                await news.getByRole('button', { name: 'Chia sẻ thẻ' }).click();
+                await page.getByRole('dialog').nth(1).waitFor();
+                await page.waitForTimeout(800);
+                for (const s of sent) assert.deepEqual([s.kind, s.score], ['JOURNEY', 41], 'only which stage was finished');
+                const onTop = await page.evaluate(() => {
+                    const d = [...document.querySelectorAll('[role=dialog]')].find((e) => !e.closest('[data-testid=journey-news]'));
+                    const r = d.getBoundingClientRect();
+                    return d.contains(document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 200)));
+                });
+                assert.equal(onTop, true, 'the share sheet is above the page');
                 assert.deepEqual(errors, []);
             } finally {
                 await page.close();
@@ -151,7 +185,7 @@ for (const engine of ENGINES) {
                 const id = await page.evaluate(() => new Promise((done) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const g = o.result.transaction('identity').objectStore('identity').get('guest'); g.onsuccess = () => done(g.result.playerId); }; }));
                 const me = (level, totalXp) => ({ playerId: id, status: 'GUEST', level, currentStreak: 1, longestStreak: 1, lastActiveDay: null, today: { day: '2026-12-22', rounds: 1, playMs: 0, challengeDone: false }, totalXp, stats: { gamesPlayed: 1, personalBests: 0, qualifiedReferrals: 0 } });
                 await page.route('**/api/player/me', (r) => r.fulfill({ json: me(1, 90) }));
-                await page.route('**/api/chip/firsts', (r) => r.fulfill({ json: { firsts: [{ kind: 'game', id: 'racing', gameSlug: 'x', title: 'X', at: '2026-12-20T00:00:00Z' }] } }));
+                await page.route('**/api/chip/firsts*', (r) => r.fulfill({ json: { firsts: [{ kind: 'game', id: 'racing', gameSlug: 'x', title: 'X', at: '2026-12-20T00:00:00Z' }] } }));
                 await page.reload({ waitUntil: 'networkidle' });
                 await page.route('**/api/player/me', (r) => r.fulfill({ json: me(2, 120) }));
                 await page.goto(`${BASE}/play/g9k-2048`, { waitUntil: 'load' });

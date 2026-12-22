@@ -2,6 +2,7 @@
 import { prisma } from '@/src/lib/prisma';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { firstsOf, type FirstLine } from './firsts';
+import { newsPages, type NewsPageData } from './news';
 
 export async function playerFirsts(playerId: string): Promise<FirstLine[]> {
     // "Chơi xong một lượt": only games with a finished round.
@@ -23,5 +24,20 @@ export async function playerFirsts(playerId: string): Promise<FirstLine[]> {
             const g = games.get(r.gameSlug);
             return g ? [{ gameSlug: r.gameSlug, title: g.title, at: r.firstPlayedAt.toISOString(), category: g.category, skill: skills.get(r.gameSlug) ?? null }] : [];
         })
+    );
+}
+
+/** Bản tin Hành trình: the finished stages of the player's own ship with what happened in each (no new table). */
+export async function playerNews(playerId: string, firsts: readonly FirstLine[]): Promise<NewsPageData[]> {
+    const stages = await prisma.journeyStage.findMany({ where: { playerId, completedAt: { not: null } }, select: { stage: true, completedAt: true }, orderBy: { stage: 'asc' } });
+    if (!stages.length) return [];
+    const [games, bests] = await Promise.all([
+        gameLookup(),
+        prisma.xpLedgerEntry.findMany({ where: { playerId, eventType: 'PERSONAL_BEST' }, select: { createdAt: true, playComboId: true }, orderBy: { createdAt: 'asc' }, take: 2000 }),
+    ]);
+    return newsPages(
+        stages.map((s) => ({ stage: s.stage, completedAt: s.completedAt!.toISOString() })),
+        firsts,
+        bests.map((b) => ({ at: b.createdAt.toISOString(), gameSlug: b.playComboId, title: b.playComboId ? (games.get(b.playComboId)?.title ?? null) : null }))
     );
 }

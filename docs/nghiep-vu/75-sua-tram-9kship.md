@@ -144,6 +144,14 @@ Vali đồ nghề của Chip. **Miễn phí, ai cũng nhận như nhau, không b
 - **Trên thẻ kết quả:** một dòng, chỉ ở lượt đầu tiên của game đó trên máy.
 - Không ghi dòng cho hai thể loại "bài" và "mạt chược" (luật A1). Không chấm đỏ, không nút nhận, không đếm "còn thiếu".
 
+### 8.2 Bản tin Hành trình
+
+- Xong một chặng của **tàu riêng** thì sổ có một trang báo do Chip viết: ngày, chặng, những lần đầu tiên trong chặng (tối đa 6 dòng), số lần phá kỷ lục kèm tối đa ba tên game, và câu của Chip về nơi vừa tới (câu có sẵn của khoảnh khắc xong chặng).
+- **Tính lại từ lịch sử** (`src/lib/chip/news.ts`, `GET /api/chip/firsts?news=1`): một chặng tính từ lúc xong chặng trước tới lúc xong chặng này. Không SQL, không lưu gì. Người đã xong chặng từ trước cũng có trang báo.
+- **Chung một kiểu báo với "Tin Giọt Nước"** của Giọt Nước Ao: `src/components/newspaper/newspaper.tsx` là bản React của `public/g/news-page.js`, dùng đúng tệp `public/g/news-page.css`. Muốn đổi kiểu thì sửa ở CSS đó, cả hai cùng đổi; test `newspaper.test.ts` giữ hai bản khớp nhau.
+- **Chia sẻ** bằng thẻ xong chặng đã có (`/api/share`, loại `JOURNEY`). Link chỉ nói xong chặng nào; nội dung trang báo (đã chơi game gì) không gửi đi. Người nhận bấm vào thì tới trang Hành trình.
+- Chưa có cho tàu nhóm.
+
 ## 9. Màn lên cấp
 
 Trước đây Game9K chưa có hiệu ứng lên cấp nào (đã tìm trong mã), nên đây là màn duy nhất.
@@ -174,6 +182,7 @@ Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ
 | Vali đang mở | ![](anh/75-vali-dang-mo-390.webp) | ![](anh/75-vali-dang-mo-1440.webp) |
 | Vali đã mở, đủ 4 món | ![](anh/75-vali-da-mo-390.webp) | ![](anh/75-vali-da-mo-1440.webp) |
 | Sổ tay hành trình | ![](anh/75-so-tay-390.webp) | ![](anh/75-so-tay-1440.webp) |
+| Bản tin Hành trình | ![](anh/75-ban-tin-390.webp) | ![](anh/75-ban-tin-1440.webp) |
 | Ghim món | ![](anh/75-ghim-390.webp) | ![](anh/75-ghim-1440.webp) |
 | Màn lên cấp | ![](anh/75-len-cap-390.webp) | ![](anh/75-len-cap-1440.webp) |
 
@@ -189,4 +198,4 @@ Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ
 ## 12. Để sau
 
 - **Trạm chung cho nhóm Gia đình.** Cần cách giữ món đã sửa khi nhóm thêm người, vì mục tiêu của nhóm tăng theo số thành viên.
-- **Bản tin hành trình** (chủ dự án duyệt 22/12/2026, làm ở PR sau). Xong một chặng thì Chip gom các dòng "Lần đầu chơi" và kỷ lục của chặng thành một trang báo, chia sẻ bằng thẻ chia sẻ đã có, bấm vào thì tới trang Hành trình. Khung trang báo là thành phần dùng chung với "Tin Giọt Nước" của Giọt Nước Ao, dự kiến ở `src/components/newspaper/`.
+- **Bản tin Hành trình cho tàu nhóm** (bản cho tàu riêng đã làm, mục 8.2).
