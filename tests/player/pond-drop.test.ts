@@ -15,7 +15,8 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.j
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
-type State = { spotted: Record<string, { day: string; power: number }>; seenWater: Counts; did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type Breed = { strains: number[][]; pair: number[] | null; left: number; kids: number[][] | null; chart: [number, number][]; first: string; conj: number; joined: number };
+type State = { breed: Breed; spotted: Record<string, { day: string; power: number }>; seenWater: Counts; did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
 type Counts2 = Record<string, [string, string]>;
 type Event = { type: string; kind?: string; species?: string; env?: string };
 const require = createRequire(import.meta.url);
@@ -23,9 +24,9 @@ const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; SIZE: Record<string, [number, number, number]>; spot(s: State, id: string, power: number, day: string): boolean; SCOPE: number[]; SCALE_BAR: Record<number, number>; fieldOf(p: number): number; scopesOf(id: string): number[]; crowd(s: State): number; crowdCost(n: number): number; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; SIZE: Record<string, [number, number, number]>; BREED: { genes: number; seconds: number; grown: number; keep: number }; goodGenes(g: number[]): number; bestStrain(s: State): number; crossBlock(s: State, i: number, j: number): string; cross(s: State, i: number, j: number): boolean; young(a: number[], b: number[], r: () => number): number[][]; crossChance(a: number[], b: number[]): { differ: number[]; of: number }; keepYoung(s: State, k: number, day?: string): boolean; conjugate(s: State): boolean; stepBreed(s: State, dt: number, r: () => number): Event[]; spot(s: State, id: string, power: number, day: string): boolean; SCOPE: number[]; SCALE_BAR: Record<number, number>; fieldOf(p: number): number; scopesOf(id: string): number[]; crowd(s: State): number; crowdCost(n: number): number; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
-const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOW: Counts2; HOME_TASKS: Counts2 };
+const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id?: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOW: Counts2; BREED: { chip: [string, string]; paramecium: [string, string]; why: Record<string, [string, string] | undefined & [string, string]> }; HOME_TASKS: Counts2 };
 const half = () => 0.5;
 
 test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
@@ -58,8 +59,8 @@ test('the SDK loads first and everything with its fonts is far under 1 MB', () =
     assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 300_000, `${raw} bytes`);
-    assert.ok(gz < 130_000, `${gz} bytes gzip`);
+    assert.ok(raw < 330_000, `${raw} bytes`);
+    assert.ok(gz < 145_000, `${gz} bytes gzip`);
 });
 
 test('no network, no outside address, nothing for sale, no lucky draw, no borrowed names', () => {
@@ -248,7 +249,7 @@ test('science history: real dates in order, opened by what was seen, each with a
     for (const h of P.HISTORY) {
         const m = X.HISTORY[h];
         assert.ok(m.did[0] && m.did[1] && m.means[0] && m.means[1] && m.src, h);
-        assert.ok(P.SPECIES.some((s) => s.id === m.id), h);
+        assert.ok(h === 'mendel' ? !m.id : P.SPECIES.some((s) => s.id === m.id), `${h}: Mendel crossed peas, not a kind of the game`);
         assert.match(doc, new RegExp(`\\| ${m.year} \\| ${m.who.split(',')[0]}[^\\n]*https://`), `${h}: row with a link`);
     }
     assert.match(doc, /Chờ tiến sĩ xác nhận/);
@@ -411,6 +412,68 @@ test('rewards come by themselves, tabs carry no red dot or number', () => {
     assert.match(js, /flyStars\(q\.stars\)/);
     assert.doesNotMatch(css, /\.dot|::after/);
     assert.match(js, /if \(tab === name\) items\.forEach/, 'the edge goes once the tab is opened');
+});
+
+test('breeding follows the biology: one copy of each gene, two and two by meiosis, 1 in 4 for two genes', () => {
+    let seed = 3;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    let both = 0, all = 0;
+    for (let i = 0; i < 4000; i++) {
+        const kids = P.young([1, 0, 1, 0], [0, 1, 1, 0], rnd);
+        assert.equal(kids.length, 8, 'two zygotes, four young each');
+        for (let z = 0; z < 2; z++) for (const g of [0, 1]) assert.equal(kids.slice(z * 4, z * 4 + 4).reduce((n, k) => n + k[g], 0), 2, 'each gene two and two');
+        for (const k of kids) { assert.equal(k[2], 1, 'both have it'); assert.equal(k[3], 0, 'neither has it'); all++; if (k[0] && k[1]) both++; }
+    }
+    assert.ok(Math.abs(both / all - 1 / 4) < 0.02, `${both / all}`);
+    assert.deepEqual(P.crossChance([1, 0, 1, 0], [0, 1, 1, 0]), { differ: [0, 1], of: 4 });
+});
+
+test('breeding: only grown green algae cross, about a minute to the best strain, no waiting for days, nothing random is bought', () => {
+    const s = P.fresh();
+    assert.equal(P.crossBlock(s, 0, 1), 'young'); assert.equal(P.cross(s, 0, 1), false);
+    s.n.algae = 10; const before = P.perGroup(s, 'algae');
+    assert.equal(P.cross(s, 1, 1), false, 'not with itself');
+    assert.ok(P.cross(s, 0, 1)); assert.equal(P.cross(s, 2, 3), false, 'one at a time');
+    assert.ok(P.BREED.seconds <= 60);
+    assert.deepEqual(P.stepBreed(s, P.BREED.seconds, () => 0.4).map((e) => e.type), ['young']);
+    assert.equal(P.crossBlock(s, 0, 1), 'choose');
+    const best = s.breed.kids!.map(P.goodGenes); assert.ok(P.keepYoung(s, best.indexOf(Math.max(...best)), '2026-12-22'));
+    if (P.bestStrain(s) > 1) { assert.equal(s.breed.first, '2026-12-22'); assert.ok(P.perGroup(s, 'algae') > before); }
+    assert.equal(s.stars, 0, 'no stars for it');
+    assert.equal(s.breed.chart.length, 1);
+    assert.deepEqual(P.load(P.save(s, 1))!.breed, s.breed);
+    P.start(s, 'pond'); assert.ok(s.breed.strains.length >= 4, 'strains stay from drop to drop');
+    const js = read(DIR + 'game.js');
+    for (const id of P.SPECIES.map((x) => x.id)) { const why = X.BREED.why[id]; if (id === 'algae' || id === 'paramecium') assert.equal(why, undefined); else assert.ok(why[0] && why[1], id); }
+    assert.match(X.BREED.chip[0], /Khác loài thì không thể sinh con chung/);
+    assert.match(js, /X\.BREED\.chip/);
+});
+
+test('no good gene is ever lost when old lines make room for new ones', () => {
+    let seed = 9;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let run = 0; run < 60; run++) {
+        const s = P.fresh(); s.n.algae = 10;
+        for (let g = 0; g < 25; g++) {
+            const n = s.breed.strains.length, i = Math.floor(rnd() * n), j = (i + 1 + Math.floor(rnd() * (n - 1))) % n;
+            assert.ok(P.cross(s, i, j)); P.stepBreed(s, 99, rnd); P.keepYoung(s, Math.floor(rnd() * 8), '2026-12-22');
+            assert.ok(s.breed.strains.length <= P.BREED.keep);
+            for (let k = 0; k < P.BREED.genes; k++) assert.ok(s.breed.strains.some((x) => x[k]), `gene ${k} lost`);
+        }
+    }
+});
+
+test('conjugation makes no young and shows no Mendel square; 9 in 16 stands only with the peas', () => {
+    const s = P.fresh(); s.n.paramecium = 12;
+    assert.ok(P.conjugate(s)); P.stepBreed(s, 99, half);
+    assert.equal(s.n.paramecium, 12); assert.equal(s.breed.joined, 1); assert.equal(P.conjugate(s), false, 'once a drop');
+    P.start(s, 'pond'); assert.equal(s.breed.joined, 0);
+    assert.match(X.BREED.paramecium[0], /không tạo thêm con/);
+    const js = read(DIR + 'game.js'), page = js.slice(js.indexOf('function breedParamecium('), js.indexOf('function breedOthers('));
+    assert.doesNotMatch(page, /square|crossChance|1\/4/);
+    const text = read(DIR + 'text.js').split('\n').filter((l) => /9 phần trong 16|9\/16/.test(l));
+    assert.equal(text.length, 1); assert.match(text[0], /Mendel.*AaBb với AaBb, hai gen độc lập, trội hoàn toàn/);
+    for (const f of FILES) assert.doesNotMatch(read(f), /luôn lấy cái tốt|hatch now|skip/i, f);
 });
 
 test('carrying capacity: a curve without a wall; buying never lowers what the drop makes', () => {
