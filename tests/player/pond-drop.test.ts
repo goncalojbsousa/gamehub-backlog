@@ -1,0 +1,271 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { gzipSync } from 'node:zlib';
+import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPath } from '../../src/data/own-games';
+import { getPlayComboGame } from '../../src/data/playcombo-games';
+import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
+
+// Giọt Nước Ao: idle nuôi vi sinh vật, giữ cân bằng lưới thức ăn. docs/nghiep-vu/74-pond-drop.md
+const read = (f: string) => readFileSync(f, 'utf8');
+const ID = 'g9k-pond-drop';
+const DIR = 'public/g/pond-drop/';
+const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.js', 'game.js'].map((f) => DIR + f);
+const DOC = 'docs/nghiep-vu/74-pond-drop.md';
+
+type Counts = Record<string, number>;
+type State = { stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type Counts2 = Record<string, [string, string]>;
+type Event = { type: string; kind?: string; species?: string; env?: string };
+const require = createRequire(import.meta.url);
+const P = require('../../' + DIR + 'core.js') as {
+    SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
+    fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
+    buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+};
+const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; ODDS_NOTE: [string, string]; TASKS: Counts2; HOME_TASKS: Counts2 };
+const half = () => 0.5;
+
+test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
+    const g = ownGames.find((x) => x.id === ID);
+    assert.ok(g);
+    assert.equal(g.title, 'Giọt Nước Ao');
+    assert.equal(g.url, '/g/pond-drop/index.html');
+    assert.ok(isOwnGame(ID));
+    assert.equal(getPlayComboGame(ID)?.url, g.url);
+    assert.equal(playPath(ID), '/play/g9k-pond-drop');
+    assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'MATH']);
+    assert.deepEqual(OWN_GAME_PLAY[ID]?.controls, ['touch', 'mouse', 'space']);
+    assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
+    for (const f of [...FILES, DOC, 'png', 'webp'].map((x) => (x.length < 5 ? `public/g/covers/pond-drop.${x}` : x)).concat('public/g/covers/pond-drop-320.webp')) assert.ok(existsSync(f), f);
+    assert.ok(statSync('public/g/covers/pond-drop.png').size < 60_000, 'cover too heavy for a card');
+    for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) assert.match(read(`src/constants/i18n/${code}.ts`), /"owngame\.g9k-pond-drop\.title":\s*\n?\s*"[^"]+"/, code);
+});
+
+test('one migration: shelf, all ages, score SDK, higher is better', () => {
+    const sql = read('prisma/migrations/20261222140000_own_game_pond_drop/migration.sql');
+    assert.match(sql, /\('g9k-pond-drop', 'SHELF', 'ALL', 'LOGIC', 'MATH', 'DESC', true\)/);
+    assert.match(sql, /ON CONFLICT \("gameSlug"\) DO NOTHING/);
+});
+
+test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
+    const page = read(FILES[0]);
+    const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'life.js', 'game.js']);
+    const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+    assert.equal(fonts.length, 6);
+    const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
+    const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
+    assert.ok(raw < 250_000, `${raw} bytes`);
+    assert.ok(gz < 130_000, `${gz} bytes gzip`);
+});
+
+test('no network, no outside address, nothing for sale, no lucky draw, no borrowed names', () => {
+    for (const f of FILES) {
+        const text = read(f).replace('http://www.w3.org/2000/svg', '');
+        for (const banned of [/WebSocket/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /import\s*\(/, /(?:https?:|wss?:)\/\//i]) assert.doesNotMatch(text, banned, `${f} has ${banned}`);
+        assert.doesNotMatch(text, /\bcoins?\b|hộp quà|vòng quay|loot|lucky|may mắn|quảng cáo|\bads?\b|crypto|\bbuy now\b|\$\d|gacha|jackpot|\bufo\b|ma quỷ|alien/i, f);
+        assert.doesNotMatch(text, /\bstrain\b(?! of bacteria)|chopjohn|lab credits|series-ai/i, `${f} names someone else's game`);
+        assert.doesNotMatch(text, /Chíp/, f);
+    }
+});
+
+test('one round per drop: it starts with the first touch and ends with one whole score', () => {
+    const js = read(DIR + 'game.js');
+    assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1);
+    assert.match(js, /inRound = false; G9K\.roundEnd\(r\.score\);/);
+    assert.match(js, /G9K\.ready\(\)/);
+    assert.match(js, /if \(document\.hidden\) return;/, 'stops with the tab');
+});
+
+test('facts are shown only on still screens: pause, welcome back, result and notebook', () => {
+    const js = read(DIR + 'game.js');
+    const where = [...js.matchAll(/\bknow\(\)/g)].length;
+    assert.equal(where, 4, 'the function and three screens');
+    for (const f of ['pause', 'welcome', 'finish']) {
+        const at = js.indexOf(`function ${f}(`);
+        assert.match(js.slice(at, js.indexOf('\n    function ', at + 5)), /know\(\)/, f);
+    }
+    assert.doesNotMatch(js.slice(js.indexOf('function events('), js.indexOf('function taskText(')), /[fF]act/);
+});
+
+test('ten real kinds, each with a fact and a trait fact in two languages, and a source in the document', () => {
+    assert.equal(P.SPECIES.length, 10);
+    const doc = read(DOC);
+    for (const s of P.SPECIES) {
+        const t = X.SPECIES[s.id];
+        for (const k of ['name', 'role', 'fact', 'born', 'trait', 'traitFact'] as const) assert.ok(t[k][0] && t[k][1], `${s.id}.${k}`);
+        for (const k of ['fact', 'traitFact'] as const) assert.ok(t[k][0].length < 230 && t[k][0].length > 50, `${s.id}.${k}: ${t[k][0].length}`);
+        assert.ok(doc.includes(t.name[0]) && doc.includes(t.trait[0]), `${s.id} missing in the document`);
+        if (s.eats) assert.ok(P.SPECIES.some((p) => p.id === s.eats));
+    }
+});
+
+test('hunters share their prey: short of prey they make less, well fed they help the prey', () => {
+    const s = P.fresh();
+    s.n.bacteria = 10;
+    const alone = P.perGroup(s, 'bacteria');
+    s.n.paramecium = 5;
+    assert.equal(P.fedOn(s, 'bacteria'), 1);
+    assert.ok(Math.abs(P.perGroup(s, 'bacteria') / alone - 1.5) < 1e-9);
+    const full = P.perGroup(s, 'paramecium');
+    s.n.phage = 5; // a second kind on the same prey: both go short
+    assert.equal(P.fedOn(s, 'bacteria'), 0.5);
+    assert.equal(P.preyMissing(s, 'bacteria'), 10);
+    assert.ok(Math.abs(P.perGroup(s, 'paramecium') / full - 0.5) < 1e-9);
+});
+
+test('mutation: the odds add up to 1, are what happens, and only helpful ones spread, in the group the water favours', () => {
+    assert.ok(Math.abs(P.ODDS.good + P.ODDS.neutral + P.ODDS.bad - 1) < 1e-9);
+    const s = P.fresh();
+    s.n.bacteria = 20; s.n.algae = 20;
+    let seed = 5;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < 20_000; i++) { const e = P.mutate(s, rnd); assert.equal(e.env, 'sun'); }
+    assert.ok(Math.abs(s.mutations.good / 20_000 - P.ODDS.good) < 0.02);
+    assert.ok(Math.abs(s.mutations.bad / 20_000 - P.ODDS.bad) < 0.02);
+    assert.equal(s.adapt.sun, s.mutations.good);
+    assert.equal(s.adapt.leaf + s.adapt.air, 0);
+});
+
+test('the player is told that helpful mutations are far rarer in nature, on the pause card and in the notebook', () => {
+    assert.match(X.ODDS_NOTE[0], /Trong game.*Ngoài đời.*đột biến có lợi rất hiếm/);
+    assert.match(X.ODDS_NOTE[1], /In nature.*very rare/);
+    const js = read(DIR + 'game.js');
+    for (const f of ['pause', 'book']) {
+        const at = js.indexOf(`function ${f}(`);
+        assert.match(js.slice(at, js.indexOf('\n    function ', at + 5)), /X\.ODDS_NOTE/, f);
+    }
+});
+
+test('buying: the shown price is what is paid, the most one can buy is affordable, no overspending', () => {
+    const s = P.fresh();
+    assert.equal(P.buy(s, 'algae', 1), false);
+    s.bio = 5000;
+    const k = P.maxBuy(s, 'algae');
+    assert.ok(P.cost(s, 'algae', k) <= 5000 && P.cost(s, 'algae', k + 1) > 5000);
+    const price = P.cost(s, 'algae', k);
+    assert.ok(P.buy(s, 'algae', k));
+    assert.equal(s.bio, 5000 - price);
+    assert.equal(P.buyTrait(s, 'paramecium'), false, 'needs ten groups');
+});
+
+test('leaves come at a fixed pace, not by chance', () => {
+    const s = P.fresh(); s.n.bacteria = 10;
+    const at: number[] = [];
+    for (let t = 0; t < 200; t++) for (const e of P.step(s, 1, half)) if (e.type === 'leaf') at.push(t);
+    assert.ok(at.length >= 4);
+    for (let i = 1; i < at.length; i++) assert.equal(at[i] - at[i - 1], P.LEAF_EVERY);
+});
+
+test('away: half speed, at most eight hours, nothing is ever lost, a clock set back gives nothing', () => {
+    const s = P.fresh(); s.n.bacteria = 10; s.bio = 7;
+    const rate = P.rate(s);
+    assert.equal(P.away(s, 3600).amount, rate * 1800);
+    assert.equal(P.away(s, 90 * 3600).seconds, P.AWAY_CAP);
+    const before = s.bio;
+    assert.equal(P.away(s, -500).amount, 0);
+    assert.equal(s.bio, before);
+    assert.equal(s.n.bacteria, 10);
+});
+
+test('a drop ends with a whole score; cysts stay, groups start over; the next drop is faster', () => {
+    const s = P.fresh();
+    assert.equal(P.pack(s), null, 'too early');
+    for (const id of ['bacteria', 'algae', 'paramecium', 'cyano', 'phage']) s.n[id] = 10;
+    s.total = 1e9;
+    assert.ok(P.canPack(s));
+    const r = P.pack(s)!;
+    assert.ok(Number.isInteger(r.score) && r.score >= 0 && r.score <= P.MAX_STARS);
+    assert.equal(s.cysts, r.cysts);
+    assert.equal(s.best, r.score);
+    P.start(s, 'paddy');
+    assert.equal(s.n.algae, 0);
+    assert.equal(s.habitat, r.cysts >= 3 ? 'paddy' : 'pond');
+    assert.ok(P.perGroup(s, 'bacteria') > P.perGroup(P.fresh(), 'bacteria'));
+    P.start(s, 'lake');
+    assert.equal(s.habitat, 'pond', 'a place not reached yet cannot be chosen');
+});
+
+test('score is the stars of finished tasks: biomass, cysts and speed add nothing', () => {
+    const a = P.fresh(), b = P.fresh();
+    b.total = 1e30; b.cysts = 5000; b.mutations.good = 50;
+    assert.equal(P.score(a), 0); assert.equal(P.score(b), 0);
+    assert.equal(P.MAX_STARS, P.TASKS.reduce((n, q) => n + q.stars, 0));
+});
+
+test('tasks: one at a time, in order, stars given once; the first three only need taps, bacteria and a change of water', () => {
+    const s = P.fresh();
+    assert.deepEqual(P.TASKS.slice(0, 3).map((q) => q.id), ['tap', 'colony', 'water']);
+    assert.equal(P.finishTask(s), null, 'not done yet');
+    for (let i = 0; i < 15; i++) P.tap(s, half);
+    assert.equal(P.task(s)!.done, 15);
+    assert.equal(P.finishTask(s)!.id, 'tap');
+    assert.equal(s.stars, 1);
+    assert.equal(P.finishTask(s), null, 'never twice');
+    s.n.bacteria = 5; assert.equal(P.finishTask(s)!.id, 'colony');
+    assert.equal(P.setEnv(s, s.env), false, 'the same water is no change');
+    assert.ok(P.setEnv(s, 'air')); assert.equal(P.finishTask(s)!.id, 'water');
+    assert.equal(P.task(s)!.id, 'hunter');
+    s.n.paramecium = 3; assert.equal(P.task(s)!.done, 2, '5 bacteria feed only 2 groups');
+    for (const q of P.TASKS) assert.ok(X.TASKS[q.id]?.[0] && X.TASKS[q.id][1] || q.id === 'home', q.id);
+    for (const h of P.HABITATS) assert.ok(X.HOME_TASKS[h.id][0] && X.HOME_TASKS[h.id][1], h.id);
+    // No countdown, no coming back tomorrow, no pressure.
+    assert.doesNotMatch(JSON.stringify([X.TASKS, X.HOME_TASKS]), /ngày mai|còn lại|nhanh lên|hết giờ|tomorrow|hurry|left\b/i);
+});
+
+test('fair for newcomers: with no cysts all stars are reached in one long first drop; with many cysts there are no more', async () => {
+    const { playDrop } = await import('../../tools/games/pond-drop-sim.mjs');
+    for (const [cysts, home] of [[0, 'pond'], [3, 'paddy'], [12, 'puddle'], [30, 'moss'], [80, 'lake'], [400, 'pond']] as const) {
+        const s = P.fresh(); s.cysts = cysts; P.start(s, home);
+        const r = playDrop(s, 1500, () => {}, P.MAX_STARS) as { t: number; tasks: { id: string; t: number }[] };
+        assert.equal(P.score(s), P.MAX_STARS, `${home} with ${cysts} cysts`);
+        if (!cysts) assert.ok(r.tasks[2].t < 60, `first three tasks took ${r.tasks[2].t} s`);
+    }
+});
+
+test('the notebook counts four features of each kind, kept from drop to drop', () => {
+    const s = P.fresh();
+    assert.equal(P.SEEN_TOTAL, 40);
+    s.n.bacteria = 25; s.n.algae = 1; s.seen.algae = 1; s.env = 'leaf';
+    P.step(s, 0.1, half);
+    assert.equal(P.seenOf(s, 'bacteria'), 3, 'body, water, reproduction');
+    assert.equal(P.seenOf(s, 'algae'), 1, 'the water does not suit it');
+    s.bio = 1e6; P.buyTrait(s, 'bacteria');
+    assert.equal(P.seenAll(s), 5);
+    P.start(s, 'pond');
+    assert.equal(P.seenAll(s), 5);
+    assert.equal(P.seenAll(P.load(P.save(s, 1))!), 5);
+});
+
+test('a saved game comes back the same; broken or odd ones never crash', () => {
+    const s = P.fresh(); s.n.algae = 12; s.bio = 345.5; s.env = 'air'; s.cysts = 4; s.traits.algae = 1;
+    const back = P.load(P.save(s, 1000))!;
+    assert.deepEqual(back, s);
+    for (const bad of [null, '', '{', '[]', '{"v":1}', 'null']) assert.equal(P.load(bad), null);
+    const odd = P.load('{"v":2,"stars":999,"best":999,"task":2,"bio":-5,"n":{"algae":"x","bacteria":1e99},"env":"moon","habitat":"mars","at":"no","bestBy":{"pond":"x"}}')!;
+    assert.equal(odd.bio, 0); assert.equal(odd.n.algae, 0); assert.equal(odd.env, 'sun'); assert.equal(odd.habitat, 'pond');
+    assert.ok(Number.isFinite(P.rate(odd)));
+    assert.equal(odd.stars, 2, 'stars follow the tasks, whatever the file says');
+    assert.equal(odd.best, P.MAX_STARS);
+});
+
+test('pace: a player machine meets a hunter within 2 minutes, 5 kinds within 5, and never waits over 90 seconds in the first drop', async () => {
+    const { playDrop } = await import('../../tools/games/pond-drop-sim.mjs');
+    const s = P.fresh();
+    const r = playDrop(s, 1200) as unknown as { t: number; longest: number; first: Counts };
+    assert.ok(r.first.paramecium < 120, `first hunter at ${r.first.paramecium}`);
+    assert.ok(Object.values(r.first).filter((t) => t <= 300).length >= 5);
+    assert.ok(r.longest < 90, `waited ${r.longest} s`);
+    assert.ok(r.t > 360 && r.t < 1080, `first drop took ${r.t} s`);
+});
+
+test('the business document: green-light section, G at least 70, score choice and away rule', () => {
+    const doc = read(DOC);
+    assert.match(doc, /Vì sao làm game này/);
+    const g = /G = [^\n]*= \*\*(\d+(?:,\d+)?)\*\*/.exec(doc);
+    assert.ok(g && Number(g[1].replace(',', '.')) >= 70);
+    for (const w of ['round_end', '8 giờ', 'Cổng 2', 'localStorage']) assert.ok(doc.includes(w), w);
+});
