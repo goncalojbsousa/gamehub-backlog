@@ -360,7 +360,7 @@
             function row(ok, title, text, how) { var p = el('p', ok ? '' : 'todo'), b = el('strong'); b.textContent = title + ': '; p.appendChild(b); p.appendChild(document.createTextNode(ok ? text : how)); d.appendChild(p); }
             d.appendChild(line('', 'p', tx(t.fact)));
             if (s.virus) row(state.seenWater[s.id], T('Cần có', 'Needs'), T('vi khuẩn làm vật chủ', 'bacteria as hosts'), T('nuôi đủ vi khuẩn để thấy', 'raise enough bacteria to see'));
-            else row(state.seenWater[s.id], T('Nước hợp', 'Water it likes'), tx(X.ENVS[s.g].name), T('đổi điều kiện nước để tìm', 'change the water to find out'));
+            else row(state.seenWater[s.id], T('Nước hợp trong game', 'Water it likes in this game'), tx(X.ENVS[s.g].name), T('đổi điều kiện nước để tìm', 'change the water to find out'));
             row(state.seenMany[s.id], s.virus ? T('Nhân lên', 'How it multiplies') : T('Sinh sản', 'Reproduction'), tx(t.born), T('nuôi ' + P.MANY + ' đàn để thấy', 'raise ' + P.MANY + ' groups to see'));
             row(state.seenTraits[s.id], tx(t.trait), tx(t.traitFact), T('tiến hoá đặc điểm này để đọc', 'evolve this trait to read'));
             k.appendChild(d); list.appendChild(k);

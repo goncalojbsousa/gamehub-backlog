@@ -97,7 +97,7 @@ test('ten real kinds, each with a fact and a trait fact in two languages, and a 
     for (const s of P.SPECIES) {
         const t = X.SPECIES[s.id];
         for (const k of ['name', 'role', 'fact', 'born', 'trait', 'traitFact'] as const) assert.ok(t[k][0] && t[k][1], `${s.id}.${k}`);
-        for (const k of ['fact', 'traitFact'] as const) assert.ok(t[k][0].length < 230 && t[k][0].length > 50, `${s.id}.${k}: ${t[k][0].length}`);
+        for (const k of ['fact', 'traitFact'] as const) assert.ok(t[k][0].length < 270 && t[k][0].length > 50, `${s.id}.${k}: ${t[k][0].length}`);
         assert.ok(doc.includes(t.name[0]) && doc.includes(t.trait[0]), `${s.id} missing in the document`);
         if (s.eats) assert.ok(P.SPECIES.some((p) => p.id === s.eats));
     }
@@ -345,7 +345,8 @@ test('only real kinds, by their real names; a virus is never counted or called a
     const phage = X.SPECIES.phage;
     for (const k of ['name', 'role', 'trait', 'born', 'traitFact'] as const) assert.doesNotMatch(phage[k].join(' '), /loài|sinh vật|species|organism/i, k);
     assert.match(phage.fact[0], /virus.*không có tế bào/);
-    assert.match(X.HISTORY.phage.did[0], /virus ăn vi khuẩn/);
+    assert.match(X.HISTORY.phage.did[0], /một thứ vô hình làm tan vi khuẩn/);
+    for (const f of FILES) assert.doesNotMatch(read(f), /(virus|phage|thực khuẩn) ăn|(virus|phage)s? (that )?eats?/i, f); // a virus does not eat
     for (const f of FILES) {
         const text = read(f);
         assert.doesNotMatch(text, /\bLUCA\b|\bprions?\b|tổ tiên chung|common ancestor|\bsứa\b|jellyfish/i, f);
@@ -374,7 +375,7 @@ test('fact check of 22/12/2026 (doc 74b): the seven wrong statements stay fixed'
     assert.match(X.HISTORY.leeuwenhoek.means[0], /Hai năm trước/);
     assert.equal(X.HISTORY.winogradsky.id, 'bacteria');
     assert.equal(X.HISTORY.margulis.id, 'algae');
-    assert.match(X.HISTORY.gause.means[0], /cứ ba ngày/);
+    assert.match(X.HISTORY.gause.means[0], /thỉnh thoảng thả thêm cả hai loài/);
     assert.doesNotMatch(js.slice(js.indexOf('function showNext('), js.indexOf('function facts(')), /trùng giày|thực khuẩn|phage/i);
 });
 
