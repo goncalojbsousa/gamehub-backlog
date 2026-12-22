@@ -111,6 +111,38 @@ for (const engine of ENGINES) {
     });
 }
 
+for (const engine of ENGINES) {
+    test(`${engine}: the vote panel offers finished games and thanks the voter`, { skip: !onHome || phaseOf(onHome) !== 'play' }, async () => {
+        const browser = await launch(engine);
+        try {
+            const { page, context, errors } = await phonePage(browser, PHONES[0]);
+            let votedFor = null;
+            await page.route('**/api/jams/*/votes', (r) => {
+                if (r.request().method() === 'POST') {
+                    votedFor = r.request().postDataJSON().entryId;
+                    return r.fulfill({ status: 201, json: { ok: true } });
+                }
+                return r.fulfill({ json: { signedIn: true, tooNew: false, votedFor, choices: ['demo-1', 'demo-3'] } });
+            });
+            await open(page, `/jams/${onHome.slug}`);
+            const panel = page.locator('section[aria-labelledby="jam-vote"]');
+            assert.equal(await panel.locator('input[type=radio]').count(), 2);
+            assert.ok(!/\d+ phiếu/.test(await panel.innerText()), 'no vote count');
+            assert.deepEqual(await smallTargets(page, 'main'), []);
+            await panel.locator('label').first().click();
+            if (SHOTS) await panel.screenshot({ path: path.join(SHOTS, 'vote-panel-320.png') });
+            await panel.getByRole('button').click();
+            await panel.getByText('Hôm nay bạn đã bầu cho').waitFor({ timeout: 5_000 });
+            assert.equal(votedFor, 'demo-1');
+            assert.ok((await sideways(page)) <= 1);
+            assert.deepEqual(errors, []);
+            await context.close();
+        } finally {
+            await browser.close();
+        }
+    });
+}
+
 test('screenshots at 390×844 and 1440×900', { skip: !SHOTS }, async () => {
     const browser = await launch(ENGINES[0]);
     try {

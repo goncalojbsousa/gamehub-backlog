@@ -11,8 +11,8 @@ import { dayAfter } from './dates';
 
 export interface JamRules {
     slug: string;
-    /** Catalogue keys of the name and the theme (the page's own wording is in its copy.ts). */
-    copy: { name: 'jam.christmas2026.name' | 'jam.tet2027.name'; theme: 'jam.christmas2026.theme' | 'jam.tet2027.theme' };
+    /** Catalogue keys of the name, the theme and the player badge (the page's own wording is in its copy.ts). */
+    copy: { name: 'jam.christmas2026.name' | 'jam.tet2027.name'; theme: 'jam.christmas2026.theme' | 'jam.tet2027.theme'; badge: 'badge.jamMarketXmas.name' | 'badge.jamMarket.name' };
     emoji: string;
     /** The seasonal event the jam belongs to (its shelf sits on that event page). */
     eventSlug: string;
@@ -39,7 +39,7 @@ export interface JamRules {
 
 export const JAM_CHRISTMAS_2026: JamRules = {
     slug: 'christmas-2026',
-    copy: { name: 'jam.christmas2026.name', theme: 'jam.christmas2026.theme' },
+    copy: { name: 'jam.christmas2026.name', theme: 'jam.christmas2026.theme', badge: 'badge.jamMarketXmas.name' },
     emoji: '🎁',
     eventSlug: 'christmas-2026',
     opensAt: '2026-12-23T08:00:00+07:00',
@@ -57,7 +57,7 @@ export const JAM_CHRISTMAS_2026: JamRules = {
 
 export const JAM_TET_2027: JamRules = {
     slug: 'lunar-new-year-2027',
-    copy: { name: 'jam.tet2027.name', theme: 'jam.tet2027.theme' },
+    copy: { name: 'jam.tet2027.name', theme: 'jam.tet2027.theme', badge: 'badge.jamMarket.name' },
     emoji: '🌸',
     eventSlug: 'lunar-new-year-2027',
     opensAt: '2027-01-05T00:00:00+07:00',
@@ -190,6 +190,12 @@ export function judgeAverage(list: readonly JudgeScores[]): JudgeScores | null {
     const avg = (k: JudgeCriterion) => list.reduce((sum, x) => sum + x[k], 0) / list.length;
     return { judgeScore: avg('judgeScore'), themeScore: avg('themeScore') };
 }
+
+/** §7a · What a seat on the panel allows, and what a fact check can say. FAIL keeps a game off the shelf. */
+export const JUDGE_ROLES = ['SCORE', 'FACT_CHECK', 'BOTH'] as const;
+export type JudgeRole = (typeof JUDGE_ROLES)[number];
+export const FACT_CHECKS = ['PENDING', 'PASS', 'FAIL', 'NOT_NEEDED'] as const;
+export type FactCheck = (typeof FACT_CHECKS)[number];
 
 /** §7 weights: data 0.60, judges 0.25, theme 0.15. */
 export const JAM_WEIGHTS = { time: 0.2, d1: 0.15, d7: 0.15, playRate: 0.1, judges: 0.25, theme: 0.15 } as const;
