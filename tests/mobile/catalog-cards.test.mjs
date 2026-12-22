@@ -20,12 +20,25 @@ for (const engine of ENGINES) {
             // Later routes win: every picture from another host fails, some before React starts.
             await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
             await open(page, path);
-            // One picture at a time: browsers start a lazy one only when it is near the screen, and each engine has its own distance.
-            const outside = page.locator('main [data-snow-tile] img[src^="http"]:visible');
-            for (let n = 0; n < 8 && (await outside.count()); n += 1) {
-                const picture = await outside.first().elementHandle();
-                await picture.scrollIntoViewIfNeeded();
-                await page.waitForFunction((el) => !el.isConnected, picture, { timeout: 10_000 });
+            // One picture at a time, and only those that really are on the screen: a browser starts a lazy picture
+            // when it comes near, and a swipe row snaps back, so a card past its edge may rightly stay unloaded.
+            let checked = 0;
+            for (const picture of await page.locator('main [data-snow-tile] img[src^="http"]:visible').elementHandles()) {
+                if (checked >= 8) break;
+                if (!(await picture.evaluate((el) => el.isConnected && (el.scrollIntoView({ block: 'center', inline: 'nearest' }), true)))) continue;
+                await page.waitForTimeout(150);
+                const inView = await picture.evaluate((el) => {
+                    const r = el.getBoundingClientRect();
+                    const x = r.left + r.width / 2;
+                    const y = r.top + r.height / 2;
+                    return !el.isConnected || (x > 0 && x < innerWidth && y > 0 && y < innerHeight);
+                });
+                if (!inView) continue;
+                checked += 1;
+                await page.waitForFunction((el) => !el.isConnected, picture, { timeout: 10_000 }).catch(async () => {
+                    const state = await picture.evaluate((el) => `${el.src} complete=${el.complete} marked=${el.hasAttribute('data-broken')} ${JSON.stringify(el.getBoundingClientRect())}`);
+                    assert.fail(`still a picture, not a tile: ${state}`);
+                });
             }
             const seen = await page.evaluate(() => {
                 const cards = [...document.querySelectorAll('[data-snow-tile]')].filter((c) => c.getClientRects().length);
