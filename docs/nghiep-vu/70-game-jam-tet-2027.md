@@ -120,3 +120,4 @@ Chủ dự án duyệt mặc định:
 3. **Tối đa 40 bài**; từ **100 người chơi** khác nhau mới vào xếp hạng số liệu.
 4. Chủ đề **"Sum họp"**, lịch như §3.
 5. Ban giám khảo 3 người: chủ dự án và 2 người do chủ dự án chọn trước 13/02/2027. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
+6. **Tên:** tên tiếng Việt hiện cho người chơi là **"Hội làm game Tết 2027"** (chữ "jam" dễ bị hiểu là mứt). "Game Jam Tết 2027" là tên phụ cho studio. Tên tiếng Anh: "Lunar New Year 2027 Game Jam". Đường dẫn giữ `/jams/lunar-new-year-2027`.
