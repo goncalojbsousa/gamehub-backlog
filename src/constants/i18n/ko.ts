@@ -2229,8 +2229,6 @@ const ko: Catalogue = {
         "성탄 시즌 2026",
     "event.xmas.subtitle":
         "12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구 그룹과 함께 플레이하고 성탄 시즌 2026 배지를 받으세요.",
-    "event.phase.upcoming":
-        "{n}일 후 시작",
     "event.phase.live":
         "진행 중",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ko: Catalogue = {
         "라운드 시작 시 G9K.roundStart(), 종료 시 G9K.roundEnd(score)를 호출하세요. 파일:",
     "season.playToday":
         "오늘의 챌린지 플레이",
-    "season.nextIn":
-        "다음 게임까지 {time}",
-    "season.startsIn":
-        "{time} 후 시작",
+    "season.nextAtMidnight":
+        "새 게임은 밤 12시에 공개 (베트남 시간)",
+    "season.startsAtMidnight":
+        "밤 12시에 시작 (베트남 시간)",
     "season.startsInDays":
-        "{d}일 {time} 후 시작",
+        "{d}일 후 시작",
     "season.badgeLeft":
         "{n}일만 더 하면 배지 획득",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ko: Catalogue = {
         "꽃잎 켜기",
     "season.seeCalendar":
         "14일 달력 보기",
-    "season.giftHint":
-        "{time} 후 열림",
     "nav.events":
         "이벤트",
     "events.title":
@@ -5098,8 +5094,6 @@ const ko: Catalogue = {
         "무료예요. 보상은 배지와 꾸미기 아이템뿐이고, 충분히 하면 누구나 받아요. 밤늦게 깨어 있을 필요 없어요.",
     "love.phase.live":
         "진행 중",
-    "love.phase.locked":
-        "열리기까지",
     "love.phase.past":
         "끝났어요",
     "love.ship.me":

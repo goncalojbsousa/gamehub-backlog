@@ -80,12 +80,15 @@ export function ChatLauncher() {
                     }`}
                 >
                     <span className="relative">
-                        <Mascot size={44} />
+                        {/* A soft warm glow, not a red dot: no red count dots anywhere (docs/quy-tac). */}
                         {unread ? (
-                            <span data-testid="chip-dot" className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-color_sec bg-rose-500">
+                            <span data-testid="chip-dot" className="pointer-events-none absolute -inset-1 rounded-full bg-amber-300/60 ring-2 ring-amber-300/70">
                                 <span className="sr-only">{t('chip.new')}</span>
                             </span>
                         ) : null}
+                        <span className="relative block">
+                            <Mascot size={44} />
+                        </span>
                     </span>
                     <span className="sr-only text-sm font-semibold text-color_text sm:not-sr-only">{t('chat.open')}</span>
                 </button>
