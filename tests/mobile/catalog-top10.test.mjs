@@ -99,6 +99,10 @@ for (const engine of ENGINES) {
             await page.goto(`${BASE}/`, { waitUntil: 'load' });
             const shelf = page.getByTestId('group-top');
             await shelf.waitFor({ timeout: 15_000 });
+            // Rows far down are skipped until near the screen (content-visibility): WebKit reads no text there.
+            await shelf.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+            await shelf.getByText('Top 10 nhà mình').waitFor();
+            await page.waitForTimeout(300);
             assert.match(await shelf.innerText(), /Top 10 nhà mình/);
             assert.match(await shelf.innerText(), /Nhà Cún/);
             assert.equal(await shelf.locator('li').count(), 5);
