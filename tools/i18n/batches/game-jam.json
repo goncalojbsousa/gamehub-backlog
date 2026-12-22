@@ -1076,5 +1076,33 @@
     "戻す",
     "복원",
     "Ripristina"
+  ],
+  "badge.jamMarketXmas.name": [
+    "Đi chợ Jam Giáng Sinh",
+    "Christmas Jam market stroll",
+    "圣诞游戏节逛集市",
+    "Paseo por el mercado del Jam de Navidad",
+    "क्रिसमस जैम बाज़ार की सैर",
+    "جولة في سوق جام الميلاد",
+    "Balade au marché du Jam de Noël",
+    "Passeio na feira do Jam de Natal",
+    "Прогулка по ярмарке Рождественского джема",
+    "クリスマス・ジャムの市場めぐり",
+    "크리스마스 잼 장터 나들이",
+    "Passeggiata al mercato del Jam di Natale"
+  ],
+  "badge.jamMarketXmas.desc": [
+    "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
+    "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "Termina una ronda en {target} juegos distintos del Game Jam de Navidad 2026.",
+    "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
+    "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
+    "Termine uma rodada em {target} jogos diferentes do Game Jam de Natal 2026.",
+    "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
+    "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "Completa un round in {target} giochi diversi del Game Jam di Natale 2026."
   ]
 }

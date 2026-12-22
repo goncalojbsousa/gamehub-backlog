@@ -6518,6 +6518,10 @@ const ja: Catalogue = {
         "除外",
     "jam.ad.votes.restore":
         "戻す",
+    "badge.jamMarketXmas.name":
+        "クリスマス・ジャムの市場めぐり",
+    "badge.jamMarketXmas.desc":
+        "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
 };
 
 export default ja;

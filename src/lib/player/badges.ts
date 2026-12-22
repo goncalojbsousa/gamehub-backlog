@@ -31,9 +31,11 @@ export interface BadgeStats {
     chipCareDays?: number;
     /** Doc 70 · "Đi chợ Jam Tết": different Tết jam games finished once (30/01–12/02/2027); absent before 30/01/2027. */
     jamTet2027Games?: number;
+    /** Doc 73 · the same for the Christmas jam (08–18/01/2027); absent before 08/01/2027. */
+    jamChristmas2026Games?: number;
 }
 
-export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'orbitKeeper' | 'loveSeason' | 'chipFriend' | 'jamMarket';
+export type DataBadgeId = 'explorer' | 'persistent' | 'recorder' | 'guide' | 'christmas2026' | 'tet2027' | 'astroThere' | 'orbitKeeper' | 'loveSeason' | 'chipFriend' | 'jamMarket' | 'jamMarketXmas';
 
 export interface DataBadge {
     id: DataBadgeId;
@@ -64,6 +66,7 @@ const DEFS: ReadonlyArray<{ id: DataBadgeId; tiers: readonly number[]; metric: k
     // "Bạn thân của Chip" (doc 45): care on 7 different days, not in a row; then 30.
     { id: 'chipFriend', tiers: [7, 30], metric: 'chipCareDays' },
     // "Đi chợ Jam Tết" (doc 70): one round in 5 different jam games. No streak, no countdown, no prize.
+    { id: 'jamMarketXmas', tiers: [5], metric: 'jamChristmas2026Games' },
     { id: 'jamMarket', tiers: [5], metric: 'jamTet2027Games' },
 ];
 

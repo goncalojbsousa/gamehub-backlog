@@ -6518,6 +6518,10 @@ const hi: Catalogue = {
         "हटाएँ",
     "jam.ad.votes.restore":
         "फिर गिनें",
+    "badge.jamMarketXmas.name":
+        "क्रिसमस जैम बाज़ार की सैर",
+    "badge.jamMarketXmas.desc":
+        "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
 };
 
 export default hi;

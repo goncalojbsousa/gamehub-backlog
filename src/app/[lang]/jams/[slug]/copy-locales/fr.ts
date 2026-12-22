@@ -105,6 +105,7 @@ const fr: JamCopy = {
     empty: 'Les jeux passent le contrôle qualité. L’étagère ouvre le {date}.',
     scoresHidden: 'Les scores du jam sont annoncés le {date}.',
     finalScore: 'Score du jam {score}',
+    badge: 'Terminez une partie dans 5 jeux différents du jam pour obtenir le badge « {badge} ».',
     rulesFold: 'Calendrier et règles du jam',
     jams: {
         'christmas-2026': {
@@ -121,7 +122,6 @@ const fr: JamCopy = {
                 'Récompenser des actes religieux (aller à la messe, prier) ou dénigrer une religion.',
             ],
             note: 'La fête accueille tout le monde : chacun peut jouer, quelles que soient ses croyances. Père Noël, rennes, sapins, neige, cadeaux et lumières sont les bienvenus.',
-            badge: '',
             backEvent: 'Événement Noël 2026',
         },
         'lunar-new-year-2027': {
@@ -136,7 +136,6 @@ const fr: JamCopy = {
                 'Enveloppes rouges aléatoires façon coffre à butin (on ouvre et on gagne beaucoup ou peu). Une enveloppe fixe pour une tâche terminée, c’est permis.',
             ],
             note: '',
-            badge: 'Terminez une partie dans 5 jeux différents du jam pour obtenir le badge « Balade au marché du Jam du Têt ».',
             backEvent: 'Événement du Têt 2027',
         },
     },

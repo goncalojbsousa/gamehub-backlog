@@ -6518,6 +6518,10 @@ const ko: Catalogue = {
         "제외",
     "jam.ad.votes.restore":
         "복원",
+    "badge.jamMarketXmas.name":
+        "크리스마스 잼 장터 나들이",
+    "badge.jamMarketXmas.desc":
+        "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
 };
 
 export default ko;

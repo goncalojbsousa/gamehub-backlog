@@ -6518,6 +6518,10 @@ const ar: Catalogue = {
         "استبعاد",
     "jam.ad.votes.restore":
         "إعادة",
+    "badge.jamMarketXmas.name":
+        "جولة في سوق جام الميلاد",
+    "badge.jamMarketXmas.desc":
+        "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
 };
 
 export default ar;

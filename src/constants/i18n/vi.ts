@@ -6520,6 +6520,10 @@ const vi = {
         "Loại",
     "jam.ad.votes.restore":
         "Tính lại",
+    "badge.jamMarketXmas.name":
+        "Đi chợ Jam Giáng Sinh",
+    "badge.jamMarketXmas.desc":
+        "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
 };
 
 export type TranslationKey = keyof typeof vi;

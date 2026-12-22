@@ -8,7 +8,7 @@
  * copy-locales/, loaded by the server for that language only (nothing is sent to the browser).
  *
  * Rules: no prize money, no paid entry, no virtual currency (docs/quy-tac/02). The mascot is always "Chip".
- * An empty `note` or `badge` is not drawn.
+ * An empty `note` is not drawn. {badge} is the badge's name, kept only in the catalogue (badge.jamMarket….name).
  */
 import type { LocaleCode } from '@/src/constants/locales';
 
@@ -117,6 +117,7 @@ const vi = {
     empty: 'Các game đang qua QA. Kệ mở từ {date}.',
     scoresHidden: 'Điểm của hội công bố ngày {date}.',
     finalScore: 'Điểm {score}',
+    badge: 'Chơi xong một lượt ở 5 game khác nhau của hội để nhận huy hiệu "{badge}".',
     rulesFold: 'Lịch và luật của hội',
     jams: {
         'christmas-2026': {
@@ -133,7 +134,6 @@ const vi = {
                 'Thưởng cho việc đạo (đi lễ, cầu nguyện), chê đạo khác.',
             ],
             note: 'Mùa lễ mời mọi người: ai cũng chơi được, không cần theo đạo nào. Ông già Noel, tuần lộc, cây thông, tuyết, quà, đèn đều dùng được.',
-            badge: '',
             backEvent: 'Sự kiện Giáng Sinh 2026',
         },
         'lunar-new-year-2027': {
@@ -148,7 +148,6 @@ const vi = {
                 'Lì xì ngẫu nhiên kiểu hộp quà (mở ra trúng nhiều, trúng ít). Lì xì cố định khi làm xong việc thì được.',
             ],
             note: '',
-            badge: 'Chơi xong một lượt ở 5 game jam khác nhau để nhận huy hiệu "Đi chợ Jam Tết".',
             backEvent: 'Sự kiện Tết Đinh Mùi 2027',
         },
     },
@@ -259,6 +258,7 @@ const en: typeof vi = {
     empty: 'The games are in QA. The shelf opens on {date}.',
     scoresHidden: 'Jam scores are announced on {date}.',
     finalScore: 'Jam score {score}',
+    badge: 'Finish one round in 5 different jam games to earn the "{badge}" badge.',
     rulesFold: 'Jam schedule and rules',
     jams: {
         'christmas-2026': {
@@ -275,7 +275,6 @@ const en: typeof vi = {
                 'Rewards for religious acts (going to church, praying), speaking ill of any religion.',
             ],
             note: 'The season welcomes everyone: anyone can play, whatever they believe. Santa, reindeer, fir trees, snow, presents and lights are all fine.',
-            badge: '',
             backEvent: 'Christmas 2026 event',
         },
         'lunar-new-year-2027': {
@@ -290,7 +289,6 @@ const en: typeof vi = {
                 'Random lucky money like a loot box (open it and win a lot or a little). Fixed lucky money for finishing a task is fine.',
             ],
             note: '',
-            badge: 'Finish one round in 5 different jam games to earn the "Tết Jam market stroll" badge.',
             backEvent: 'Tết 2027 event',
         },
     },

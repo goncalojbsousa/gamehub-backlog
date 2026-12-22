@@ -6518,6 +6518,10 @@ const zh: Catalogue = {
         "剔除",
     "jam.ad.votes.restore":
         "恢复",
+    "badge.jamMarketXmas.name":
+        "圣诞游戏节逛集市",
+    "badge.jamMarketXmas.desc":
+        "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
 };
 
 export default zh;

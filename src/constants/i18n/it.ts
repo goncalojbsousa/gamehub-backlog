@@ -6518,6 +6518,10 @@ const it: Catalogue = {
         "Escludi",
     "jam.ad.votes.restore":
         "Ripristina",
+    "badge.jamMarketXmas.name":
+        "Passeggiata al mercato del Jam di Natale",
+    "badge.jamMarketXmas.desc":
+        "Completa un round in {target} giochi diversi del Game Jam di Natale 2026.",
 };
 
 export default it;

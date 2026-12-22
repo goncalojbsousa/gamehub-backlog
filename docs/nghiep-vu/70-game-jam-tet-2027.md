@@ -211,7 +211,7 @@ Không có migration mới.
 ### Còn lại
 
 - **Link chơi thử riêng** (§5): chỉ thành viên studio mở được. Chưa có, trang chưa nhắc.
-- **Huy hiệu người chơi của hội Giáng Sinh:** chờ chủ dự án chọn tên. Hội Tết đã có "Đi chợ Jam Tết".
+- **Tên huy hiệu người chơi của hội Giáng Sinh:** tạm là "Đi chợ Jam Giáng Sinh", chờ chủ dự án chọn. Đổi ở một chỗ: khoá `badge.jamMarketXmas.name` trong `tools/i18n/batches/game-jam.json`, rồi chạy `node tools/i18n/add-keys.mjs --replace` với file đó.
 - **Huy hiệu studio, thẻ trang chủ cho bài thắng giải, nhãn "Người chơi chọn"** trên trang kết quả: cần trước 23/01/2027.
 - Phiếu từ **cùng một thiết bị**: hệ thống chưa lưu dấu thiết bị của tài khoản, nên admin xem theo ngày tạo tài khoản và số game đã chơi.
 

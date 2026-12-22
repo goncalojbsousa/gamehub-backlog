@@ -105,6 +105,7 @@ const zh: JamCopy = {
     empty: '游戏正在 QA。货架将于 {date}开放。',
     scoresHidden: '得分将于 {date}公布。',
     finalScore: '游戏节得分 {score}',
+    badge: '在 5 款不同的参赛游戏中各玩完一局，即可获得“{badge}”徽章。',
     rulesFold: '游戏节日程与规则',
     jams: {
         'christmas-2026': {
@@ -121,7 +122,6 @@ const zh: JamCopy = {
                 '奖励宗教行为（去教堂、祈祷），贬低其他宗教。',
             ],
             note: '节日欢迎每一个人：无论信仰什么都可以玩。圣诞老人、驯鹿、圣诞树、雪、礼物、彩灯都可以用。',
-            badge: '',
             backEvent: '2026 圣诞活动',
         },
         'lunar-new-year-2027': {
@@ -136,7 +136,6 @@ const zh: JamCopy = {
                 '开盲盒式的随机红包（打开可能多也可能少）。完成任务后发固定红包可以。',
             ],
             note: '',
-            badge: '在 5 款不同的参赛游戏中各玩完一局，即可获得“Tết 游戏节逛集市”徽章。',
             backEvent: '2027 Tết 活动',
         },
     },

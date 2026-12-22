@@ -6518,6 +6518,10 @@ const ru: Catalogue = {
         "Исключить",
     "jam.ad.votes.restore":
         "Вернуть",
+    "badge.jamMarketXmas.name":
+        "Прогулка по ярмарке Рождественского джема",
+    "badge.jamMarketXmas.desc":
+        "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
 };
 
 export default ru;

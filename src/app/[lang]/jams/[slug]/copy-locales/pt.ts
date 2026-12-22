@@ -105,6 +105,7 @@ const pt: JamCopy = {
     empty: 'Os jogos estão no controle de qualidade. A prateleira abre em {date}.',
     scoresHidden: 'As notas do jam saem em {date}.',
     finalScore: 'Nota do jam {score}',
+    badge: 'Termine uma rodada em 5 jogos diferentes do jam para ganhar o selo "{badge}".',
     rulesFold: 'Calendário e regras do jam',
     jams: {
         'christmas-2026': {
@@ -121,7 +122,6 @@ const pt: JamCopy = {
                 'Premiar atos religiosos (ir à missa, rezar) ou falar mal de outra religião.',
             ],
             note: 'A festa convida todo mundo: qualquer pessoa pode jogar, seja qual for a sua crença. Papai Noel, renas, pinheiros, neve, presentes e luzes podem ser usados.',
-            badge: '',
             backEvent: 'Evento de Natal 2026',
         },
         'lunar-new-year-2027': {
@@ -136,7 +136,6 @@ const pt: JamCopy = {
                 'Envelopes vermelhos aleatórios estilo caixa de recompensa (abre e ganha muito ou pouco). Envelope fixo por terminar uma tarefa pode.',
             ],
             note: '',
-            badge: 'Termine uma rodada em 5 jogos diferentes do jam para ganhar o selo "Passeio na feira do Jam do Tết".',
             backEvent: 'Evento do Tết 2027',
         },
     },

@@ -99,7 +99,7 @@ export default async function JamPage({ params }: PageProps) {
 
                 {showGrid ? (
                     <>
-                        <Grid c={c} own={own} jam={jam} cards={cards} day={vnDayOf(now)} showScores={view.showScores} locale={locale} t={t} />
+                        <Grid c={c} jam={jam} cards={cards} day={vnDayOf(now)} showScores={view.showScores} locale={locale} t={t} />
                         {/* Under the games: they come first, and only a finished one can be voted for. */}
                         {phase === 'play' && cards.length ? <JamVotePanel slug={jam.slug} words={c.vote} games={cards.map((g) => ({ id: g.id, title: g.title }))} signIn={t('nav.signIn')} /> : null}
                         <details className={`${BOX} mt-8`}>
@@ -123,7 +123,7 @@ export default async function JamPage({ params }: PageProps) {
                             <div className="order-3 lg:order-none">
                                 <ScoreBox c={c} judges={view.judges} />
                             </div>
-                            {own.badge ? <p className={`${BOX} order-4 text-[15px] leading-relaxed text-color_text`}>{own.badge}</p> : null}
+                            <p className={`${BOX} order-4 text-[15px] leading-relaxed text-color_text`}>{fill(c.badge, { badge: t(jam.copy.badge) })}</p>
                         </aside>
                     </div>
                 )}
@@ -320,7 +320,7 @@ function Rules({ c, own, both, href }: { c: JamCopy; own: JamOwnCopy; both: stri
     );
 }
 
-function Grid({ c, own, jam, cards, day, showScores, locale, t }: { c: JamCopy; own: JamOwnCopy; jam: JamRules; cards: JamCard[]; day: string; showScores: boolean; locale: LocaleCode; t: ReturnType<typeof serverT> }) {
+function Grid({ c, jam, cards, day, showScores, locale, t }: { c: JamCopy; jam: JamRules; cards: JamCard[]; day: string; showScores: boolean; locale: LocaleCode; t: ReturnType<typeof serverT> }) {
     // Results day: by score (ranked first); before it, a new random order every day.
     const ordered = showScores
         ? [...cards].sort((a, b) => Number(b.ranked) - Number(a.ranked) || (b.finalScore ?? -1) - (a.finalScore ?? -1) || a.title.localeCompare(b.title, 'vi'))
@@ -380,7 +380,7 @@ function Grid({ c, own, jam, cards, day, showScores, locale, t }: { c: JamCopy; 
                     ))}
                 </ul>
             )}
-            {own.badge ? <p className="mt-4 text-sm text-color_text_sec">{own.badge}</p> : null}
+            <p className="mt-4 text-sm text-color_text_sec">{fill(c.badge, { badge: t(jam.copy.badge) })}</p>
         </section>
     );
 }

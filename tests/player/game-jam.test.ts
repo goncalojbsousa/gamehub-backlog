@@ -185,6 +185,11 @@ test('jam: badge "Đi chợ Jam Tết" at 5 games, listed only once the server s
     assert.equal(four?.next, JAM_TET_2027.marketGames);
     const five = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0, jamTet2027Games: 5 }).find((b) => b.id === 'jamMarket');
     assert.equal(five?.tier, 1);
+    // Each jam has its own badge, and its page names it from the catalogue.
+    const xmas = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0, jamChristmas2026Games: 5 });
+    assert.deepEqual(xmas.filter((b) => b.id.startsWith('jamMarket')).map((b) => [b.id, b.tier]), [['jamMarketXmas', 1]]);
+    assert.equal(new Set(JAMS.map((j) => j.copy.badge)).size, JAMS.length);
+    assert.ok(JAM_COPY_VI.badge.includes('{badge}'));
 });
 
 test('jam: wording has no prize money, no countdown, and writes "Chip" right', () => {
