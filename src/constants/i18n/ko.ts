@@ -6346,6 +6346,8 @@ const ko: Catalogue = {
         "Chip 네모 로직",
     "owngame.g9k-pond-drop.title":
         "Chip 알록달록 물방울 관찰",
+    "owngame.g9k-molecule-lab.title":
+        "Chip 분자 만들기",
     "home.shelf.updated":
         "새 버전이 나왔어요",
     "home.updated.badge":
@@ -6662,6 +6664,12 @@ const ko: Catalogue = {
         "플레이어의 선택",
     "jam.award.judges":
         "심사위원 선정",
+    "owngame.g9k-leaf-cell.title":
+        "Chip 잎 세포 탐험",
+    "owngame.g9k-nerve-path.title":
+        "Chip 신경 길 잇기",
+    "owngame.g9k-heart-beat.title":
+        "Chip 심장 박동에 맞춰",
     "owngame.g9k-rice-field.title":
         "Chip 논 돌보기",
 };
