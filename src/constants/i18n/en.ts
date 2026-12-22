@@ -6346,6 +6346,8 @@ const en: Catalogue = {
         "Chip Grid Reveal",
     "owngame.g9k-pond-drop.title":
         "Chip and the Colorful Drop",
+    "owngame.g9k-molecule-lab.title":
+        "Chip Builds Molecules",
     "home.shelf.updated":
         "Updated for you",
     "home.updated.badge":

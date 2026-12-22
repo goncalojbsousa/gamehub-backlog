@@ -148,5 +148,11 @@
         "webgl": false,
         "fps": 27,
         "slow": 13
+    },
+    "g9k-molecule-lab": {
+        "kb": 104,
+        "webgl": false,
+        "fps": 47,
+        "slow": 2
     }
 }

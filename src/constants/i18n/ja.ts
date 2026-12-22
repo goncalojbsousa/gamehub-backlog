@@ -6346,6 +6346,8 @@ const ja: Catalogue = {
         "Chip のお絵かきロジック",
     "owngame.g9k-pond-drop.title":
         "Chip のカラフルなしずく観察",
+    "owngame.g9k-molecule-lab.title":
+        "Chip の分子づくり",
     "home.shelf.updated":
         "あなたへのアップデート",
     "home.updated.badge":
