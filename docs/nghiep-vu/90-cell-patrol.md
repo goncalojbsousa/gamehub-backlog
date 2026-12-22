@@ -80,11 +80,11 @@ Người chơi là **đại thực bào** ở nửa dưới. Khối tế bào l�
 
 | Tay nghề máy | Màn dọc (0,52) | Màn ngang (1,75) |
 | --- | --- | --- |
-| 0 | 5 khối, 32.395 điểm, 5 phút | 1 khối, 7.803 điểm, 2 phút |
-| 0,25 | 5 khối, 38.833 điểm | 5 khối, 34.129 điểm |
-| 0,5 | 5 khối, 41.780 điểm | 5 khối, 38.001 điểm |
-| 0,75 | 5 khối, 40.811 điểm, 6 phút | 5 khối, 39.803 điểm, 7 phút |
-| 1 | 5 khối, 41.390 điểm | 5 khối, 37.292 điểm |
+| 0 | 4 khối, 26.055 điểm, 5 phút | 1 khối, 7.803 điểm, 2 phút |
+| 0,25 | 5 khối, 37.546 điểm | 4 khối, 29.320 điểm |
+| 0,5 | 5 khối, 38.607 điểm | 5 khối, 36.583 điểm |
+| 0,75 | 5 khối, 37.599 điểm, 6 phút | 5 khối, 38.415 điểm, 6 phút |
+| 1 | 5 khối, 38.839 điểm | 5 khối, 37.994 điểm |
 | Đứng yên | 0 khối, 324 điểm, 29 giây | (không đo) |
 
 Đọc cẩn thận: máy nhìn trước đường bóng bay nên né giỏi hơn người mới. Bảng chỉ cho thấy game thắng được và không tự thắng.
@@ -118,8 +118,8 @@ Ngoài ra: boss không gắn với cơ quan nào (không có "khối u gan"), kh
 
 **Chưa đặt được ảnh cạnh ảnh** của game top trên Poki và CrazyGames. Người duyệt nên tự so.
 
-- **Được:** nền tối khác hẳn game bạch cầu kia; năm khối nhận ra ngay bằng mũ và nét mặt; mỗi kiểu tế bào khác cả hình lẫn màu, nên không phải nhìn màu mới phân biệt được.
-- **Còn yếu:** (1) khối cuối rất đông, trên điện thoại hơi rối; (2) khi dán kháng thể, các chữ Y che bớt thẻ; (3) trên máy tính, thanh dưới để trống hai bên; (4) bạch cầu tự ngắm nên người giỏi có thể thấy dễ ở hai khối đầu; (5) chưa có người thật chơi thử.
+- **Được:** nền tối khác hẳn game bạch cầu kia; năm khối nhận ra ngay bằng mũ và nét mặt; mỗi kiểu tế bào khác cả hình lẫn màu, nên không phải nhìn màu mới phân biệt được; ở khối cuối tế bào cùng loại đứng cạnh nhau; chữ Y của kháng thể nằm trên đầu, không che thẻ.
+- **Còn yếu:** (1) trên máy tính, thanh dưới để trống hai bên; (2) bạch cầu tự ngắm nên người giỏi có thể thấy dễ ở hai khối đầu; (3) chưa có người thật chơi thử.
 
 ## 8. Kỹ thuật
 

@@ -48,13 +48,13 @@
         if (!down) for (i = 0; i < s.units.length; i++) { k = s.units[i]; if (k.kind === 'self') continue; c.beginPath(); c.moveTo(k.x * u, k.y * u); c.lineTo(cx + Math.cos(k.a) * o.r * u, cy + Math.sin(k.a) * o.r * u); c.lineWidth = 3.4 * u * s.k; c.lineCap = 'round'; c.strokeStyle = 'rgba(214,140,240,.13)'; c.stroke(); }
         if (s.phase === 'play' || s.phase === 'over') {
             var swell = s.warn > 0 ? 1 - s.warn / 0.7 : 0; if (swell) { c.beginPath(); c.arc(cx, cy, o.r * u * (1.25 + swell * 0.25), 0, TAU); c.fillStyle = 'rgba(200,120,255,' + swell * 0.4 + ')'; c.fill(); }
-            c.save(); c.translate(cx, cy); A.boss(c, P.BOSSES[s.boss].id, o.r * u * 1.02, { t: clock, kind: o.kind, shake: o.shake > 0 && !still, swell: swell, shut: o.shut }); c.restore(); if (s.mark > 0) tags(cx, cy, o.r * 1.02, 9);
+            c.save(); c.translate(cx, cy); A.boss(c, P.BOSSES[s.boss].id, o.r * u * 1.02, { t: clock, kind: o.kind, shake: o.shake > 0 && !still, swell: swell, shut: o.shut }); c.restore(); if (s.mark > 0) tags(cx, cy, o.r, 5);
         } else if (s.phase === 'sweep') { var z = Math.max(0, (s.sweep - 1.2) / 1.8); if (z > 0) { c.save(); c.translate(cx, cy); c.globalAlpha = Math.min(1, z * 2); A.boss(c, P.BOSSES[s.boss].id, o.r * u * (0.35 + z * 0.65), { t: clock, kind: 'card', down: true }); c.restore(); } }
         for (i = 0; i < s.units.length; i++) {
             k = s.units[i]; var grow = Math.min(1, 0.3 + k.born * 3.4), len = k.r * 2.32 * u * grow * (k.flash > 0 ? 1.14 : 1), wob = still ? 0 : Math.sin(clock * 2.2 + k.id) * 0.07; if (down && !still) wob += Math.sin(clock * 6 + k.id) * 0.12;
             c.save(); c.translate(k.x * u, k.y * u); if (k.split > 0 && !still) { var w = 1 + 0.2 * Math.abs(Math.sin(k.split * 9)); c.rotate(k.a + Math.PI / 2); c.scale(w, 2 - w); c.rotate(-k.a - Math.PI / 2); }
             A.put(c, k.kind, 0, 0, len, wob, dpr); c.restore();
-            if (k.kind !== 'self') { if (k.hp < 3) { for (q = 0; q < 3 - k.hp; q++) { c.beginPath(); c.arc(k.x * u + (q ? 1 : -1) * k.r * 0.72 * u, k.y * u - k.r * 0.7 * u, k.r * 0.26 * u, 0, TAU); c.fillStyle = '#28164f'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.5)'; c.stroke(); } } if (s.mark > 0) tags(k.x * u, k.y * u, k.r, 5); }
+            if (k.kind !== 'self') { if (k.hp < 3) { for (q = 0; q < 3 - k.hp; q++) { c.beginPath(); c.arc(k.x * u + (q ? 1 : -1) * k.r * 0.72 * u, k.y * u - k.r * 0.7 * u, k.r * 0.26 * u, 0, TAU); c.fillStyle = '#28164f'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.5)'; c.stroke(); } } if (s.mark > 0) tags(k.x * u, k.y * u, k.r, 3); }
         }
         s.crumbs.forEach(function (m) { A.put(c, 'crumb', m.x * u, m.y * u, m.r * 2.7 * u, clock * 2 + m.spin, dpr); });
         s.viruses.forEach(function (v) { c.beginPath(); c.arc(v.x * u, v.y * u, v.r * 1.35 * u, 0, TAU); c.fillStyle = 'rgba(214,240,74,.18)'; c.fill(); A.put(c, 'virus', v.x * u, v.y * u, v.r * 2.35 * u, Math.sin(v.age * 2) * 0.25, dpr); });
@@ -64,8 +64,8 @@
         c.textAlign = 'center'; for (i = bits.length - 1; i >= 0; i--) { var b = bits[i]; b.left -= dt; if (b.left <= 0) { bits.splice(i, 1); continue; } b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.96; b.vy *= 0.96; c.globalAlpha = Math.min(1, b.left / b.of * 1.8); if (b.text) { c.font = '800 ' + Math.max(15, b.size * u) + 'px "Baloo 2", Jakarta, sans-serif'; c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = 'rgba(34,18,74,.92)'; c.strokeText(b.text, b.x * u, b.y * u); c.fillStyle = b.col; c.fillText(b.text, b.x * u, b.y * u); } else { c.beginPath(); c.arc(b.x * u, b.y * u, b.r * u * (0.4 + b.left), 0, TAU); c.fillStyle = b.col; c.fill(); } } c.globalAlpha = 1; c.textAlign = 'start';
         if (flash > 0) { flash -= dt * 2; if (!still) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = 'rgba(160,255,220,' + Math.max(0, flash) * 0.4 + ')'; c.fillRect(0, 0, view.width, view.height); } }
     }
-    /** Antibodies sitting around a marked cell. */
-    function tags(x, y, r, n) { if (s.mark < 1.5 && Math.floor(clock * 8) % 2) return; for (var i = 0; i < n; i++) { var a = i * TAU / n + clock * 0.4; A.put(c, 'antibody', x + Math.cos(a) * r * 1.12 * u, y + Math.sin(a) * r * 1.12 * u, 3.8 * u, a - Math.PI / 2, dpr); } }
+    /** Antibodies sit on top of a marked cell like a small crown, so its card or brake below stays readable. */
+    function tags(x, y, r, n) { if (s.mark < 1.5 && Math.floor(clock * 8) % 2) return; for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + (i - (n - 1) / 2) * (n > 3 ? 0.42 : 0.62) - 0.12; A.put(c, 'antibody', x + Math.cos(a) * r * 1.2 * u, y + Math.sin(a) * r * 1.2 * u, 3.5 * u, a - Math.PI / 2, dpr); } }
     function drawHero(h) {
         var o = s.core, d = Math.hypot(o.x - h.x, o.y - h.y) || 1, near = null, nd = 24; s.viruses.forEach(function (v) { var q = Math.hypot(v.x - h.x, v.y - h.y); if (q < nd) { nd = q; near = v; } }); var look = near ? { x: (near.x - h.x) / (nd || 1), y: (near.y - h.y) / (nd || 1) } : { x: (o.x - h.x) / d, y: (o.y - h.y) / d };
         ell(h.x * u, (h.y + h.r * 0.95) * u, h.r * 0.8 * u, h.r * 0.2 * u, 'rgba(10,4,30,.3)'); if (s.phase === 'play') { c.beginPath(); c.arc(h.x * u, h.y * u, h.r * 1.32 * u, 0, TAU); c.lineWidth = 3; c.strokeStyle = h.type === 't' ? 'rgba(85,195,255,.75)' : 'rgba(255,155,82,.8)'; c.stroke(); }

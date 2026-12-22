@@ -27,7 +27,8 @@
         { id: 'copycat', hp: 84, par: 110, puff: 3.1, pattern: 3, spin: 0.34, phases: [
             { r: ['c.h.c.h..', 'c...h...c...h.'], core: ['c', 5, 'h', 5], splits: 9 }, { r: ['hch.hch.h', 'c.s.h.c.s.h...'], core: ['h', 5, 'c', 5], splits: 9, hide: 5 }, { r: ['bchbchbch', 'c.h.s.b.c.h.s.'], core: ['c', 4, 'b', 4, 'h', 4], splits: 10 }] },
         { id: 'tricks', hp: 96, par: 125, puff: 2.9, pattern: 5, spin: 0.38, phases: [
-            { r: ['chchchchb', 'cc.hh.s.cc.hhs'], core: ['c', 4.5, 'h', 4.5], splits: 6, hide: 4 }, { r: ['bhbcbhbcb', 'bb.s.hh.s.cc.s'], core: ['b', 5, 'h', 4, 'c', 4], splits: 7, hide: 4 }, { r: ['hcbhcbhcb', 'cchhbbs.cchhbs'], core: ['h', 3.5, 'c', 3.5, 'b', 4], splits: 8, hide: 3.5 }] },
+            // the same kinds sit side by side, with gaps between the groups: many tricks, but easy to read on a phone
+            { r: ['ccchhh.bb', 'cc..s..hh..s..'], core: ['c', 4.5, 'h', 4.5], splits: 4, hide: 5 }, { r: ['bbbhhhccc', 'bb..s..hh..s..'], core: ['b', 5, 'h', 4, 'c', 4], splits: 4, hide: 5 }, { r: ['hhhcccbbb', 'cc.s.hh.s.bb..'], core: ['h', 3.5, 'c', 3.5, 'b', 4], splits: 5, hide: 4.5 }] },
     ];
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
     function dist(a, b) { var x = a.x - b.x, y = a.y - b.y; return Math.sqrt(x * x + y * y); }
