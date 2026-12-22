@@ -399,6 +399,21 @@ Chín kết luận dự kiến, chưa có trong game. Không cộng vào 93 câu
 
 Trùng roi xanh lắng khi quay nhẹ: có nguồn, 400–500 × g (trích đoạn, [Euglena, trữ lạnh](https://pmc.ncbi.nlm.nih.gov/articles/PMC8686060/)).
 
+## 24. Tám thí nghiệm có câu ví von
+
+Chấm cả ý khoa học lẫn hướng ví von. Phần lớn dựa trên nguồn ở mục 18, 21 và 23; nhận xét về ví von là đánh giá của người kiểm chứng.
+
+| # | Kết luận | Câu nên dùng hoặc ghi chú |
+| --- | --- | --- |
+| 1. Kính | **Đúng** | Giữ nguyên. Thước 500 µm bằng nửa milimét là đúng |
+| 2. Pipet như ống hút | **Đúng nhưng nên nói rõ hơn** | Trẻ có thể bắt chước hút bằng miệng. "Pipet giống như ống hút, nhưng hút bằng nút bấm, không bao giờ bằng miệng: giữ nước lại rồi nhả ra từng chút." Lời dặn là kiến thức an toàn chung, chưa tra nguồn |
+| 3. Nhiệt như nước tắm | **Đúng nhưng nên nói rõ hơn** | Tế bào không biết "khó chịu". "Nhiệt độ với sinh vật giống như nước tắm: có một khoảng vừa nhất. Lạnh quá hay nóng quá thì đều lớn chậm." |
+| 4. Hai loài | **Đúng nhưng nên nói rõ hơn** | 28 °C vẫn nằm trong khoảng hợp của tảo lục, nên "lúc này lớn chậm lại" là sai ở đúng 28 °C. "Trong game, hai khoảng gặp nhau ở 28 °C. Nóng hơn nữa thì tảo lục lớn chậm lại, còn trùng giày vẫn lớn nhanh." Cần chữ "trong game" vì hai số từ hai thí nghiệm khác nhau |
+| 5. ×400 như bản đồ | **Đúng** | Giữ nguyên. Vi khuẩn khoảng 3 µm, tảo lục 7–13 µm |
+| 6. Cát và bụi | **Đúng nhưng nên nói rõ hơn** | "Vi khuẩn nhỏ hơn nên phần lớn còn trong nước." Quay nhanh nữa thì vi khuẩn cũng lắng |
+| 7. UV ít, sách công thức | **Đúng nhưng nên nói rõ hơn** | Hỏng chưa phải là đột biến: tế bào sửa được nhiều chỗ hỏng ([OpenStax Microbiology 11.5](https://openstax.org/books/microbiology/pages/11-5-mutations), trích đoạn). "Bộ gen giống như một cuốn sách công thức. Tia UV làm hỏng vài chữ. Tế bào sửa lại được nhiều chỗ; chỗ nào thành chữ khác thì gọi là đột biến." |
+| 8. UV nhiều | **Đúng** | Giữ nguyên. Chữ "thường" là cần, vì đổi một chữ đôi khi cũng gây hại |
+
 ## Danh sách câu Sai, để phiên sửa game làm
 
 1. **own-games.ts:226, game.js:226, 315, 357, 379, text.js:80, 84**
