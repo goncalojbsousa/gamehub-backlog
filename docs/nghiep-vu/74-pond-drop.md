@@ -88,12 +88,12 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 
 | Bào nang | Nơi sống | Sao | Thời gian để đủ sao |
 | --- | --- | --- | --- |
-| 0 (người mới) | Ao sen | 30/30 | 9,3 phút |
-| 3 | Ruộng lúa | 30/30 | 7,5 phút |
+| 0 (người mới) | Ao sen | 30/30 | 10,4 phút |
+| 3 | Ruộng lúa | 30/30 | 8,2 phút |
 | 12 | Vũng mưa | 30/30 | 4,7 phút |
-| 30 | Rêu ẩm | 30/30 | 3,8 phút |
-| 80 | Hồ lớn | 30/30 | 2,0 phút |
-| 400 | Ao sen | 30/30 | 1,6 phút |
+| 30 | Rêu ẩm | 30/30 | 5,8 phút |
+| 80 | Hồ lớn | 30/30 | 2,3 phút |
+| 400 | Ao sen | 30/30 | 1,5 phút |
 
 - Bảng tuần lấy điểm cao nhất của mỗi người, không cộng dồn, và hoà điểm thì cùng hạng. Vì vậy người mới có thể ngang người cũ ngay trong một tới ba giọt.
 - **Đánh đổi:** trần 30 sao nên nhiều người sẽ hoà nhau ở hạng 1. Người đã đạt 30 không còn kỷ lục để phá; họ còn mục tiêu là các nơi sống và sổ quan sát.
@@ -101,6 +101,8 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 **Nút "Đi tới"** trên thẻ yêu cầu chuyển tới đúng tab, đưa loài hoặc nút cần dùng vào tầm nhìn và cho sáng viền vài giây. Trong lúc đó thẻ đổi sang một dòng hướng dẫn ngắn. Sao tự cộng khi làm xong, không có nút "Nhận", và không bao giờ bắt buộc bấm "Đi tới".
 
 **Thẻ mua ghi rõ trước và sau**, ví dụ "342 → 351/giây", cho cả nuôi đàn, đặc điểm và ống nhỏ giọt. Số sau đã tính mốc nhân đôi và mồi, nên khi thợ săn thiếu mồi, người chơi thấy ngay mua thêm không giúp gì.
+
+**Thưởng tự vào chỗ:** xong yêu cầu thì sao bay từ thẻ lên ô sao ở góc trên. Không có nút nhận. Tab có việc mới chỉ có viền sáng nhẹ, tắt khi đã mở; không chấm đỏ, không số đếm.
 
 **Sổ quan sát:** "Đã thấy X/40 đặc điểm", mỗi loài có bốn điều để thấy và một thanh bốn nấc. Tiến trình lưu trên máy, giữ qua các giọt.
 
@@ -152,6 +154,42 @@ Trang "Xác suất" trong sổ quan sát giải phép nhân xác suất bằng m
 - Không nhãn độ hiếm, không lai ghép loài.
 - **Chờ tiến sĩ xác nhận:** câu "hai việc không ảnh hưởng nhau thì nhân xác suất với nhau"; và việc game cho mỗi loài phần bằng nhau. Ngoài đời, loài đông hơn và sinh sản nhanh hơn thì có nhiều đột biến hơn.
 
+## 3d. Kính hiển vi
+
+Nút kính dưới nút tạm dừng đổi lần lượt: Toàn cảnh → ×40 → ×100 → ×400.
+
+- **Toàn cảnh** là cảnh chơi chính, hình vẽ không theo tỉ lệ.
+- **Ba nấc kính vẽ đúng tỉ lệ thật**, có thanh thước µm (500, 200, 50 µm). Con nào quá nhỏ thì không thấy, quá lớn thì không lọt khung.
+- Ở ×400, vi khuẩn chỉ là những que nhỏ. Virus không hiện ở nấc nào; game ghi rõ phải dùng kính hiển vi điện tử.
+- Đổi nấc chỉ đổi cách nhìn, không đổi sinh khối hay yêu cầu.
+
+| Nhóm | Dài | Thấy ở | Ghi chú, **chờ tiến sĩ xác nhận** |
+| --- | --- | --- | --- |
+| Vi khuẩn | khoảng 2–4 µm | ×400 | *P. fluorescens*: 3,1 ± 0,8 µm |
+| Tảo lục | 7–13 µm | ×100, ×400 | Số đo của *C. reinhardtii* |
+| Trùng giày | 140–311 µm | ×40, ×100 | Trung bình 242 µm |
+| Vi khuẩn lam | mỗi tế bào khoảng 4–6 µm; chuỗi vẽ ngắn, chín tế bào | cả ba | *A. cylindrica*; mới đọc trích đoạn |
+| Trùng roi xanh | 45–50 µm | cả ba | Chưa kể roi |
+| Amip | khoảng 500 µm | ×40 | Khi đang bò |
+| Luân trùng | 350–400 µm | ×40, ×100 | Khi duỗi thẳng; mới đọc trích đoạn |
+| Didinium | 80–200 µm | ×40, ×100 | Trung bình 126 µm |
+| Gấu nước | 125 µm khi mới nở, 240 µm khi trưởng thành | ×40, ×100 | Hình vẽ theo con trưởng thành |
+| Thể thực khuẩn | khoảng 0,2 µm | không hiện | Ở ×400 chỉ thấy dấu tích: một vi khuẩn vỡ ra |
+
+Nguồn của từng số ở tài liệu 74b, mục 18.
+
+**"Lần đầu thấy":** khi một nhóm hiện dưới kính lần đầu, một dòng nhỏ hiện 2,5 giây với tên, tên khoa học và chiều dài. Nhiều nhóm cùng hiện thì các dòng lần lượt nối nhau. Sổ quan sát ghi ngày và nấc kính.
+
+Bề rộng khung nhìn (1.400 µm ở ×40) là lựa chọn để vừa màn hình; khung nhìn của kính thật rộng hơn. Tỉ lệ giữa ba nấc thì đúng 40 : 100 : 400.
+
+## 3e. Sức chứa của giọt nước
+
+- Càng đông thì nuôi thêm càng tốn: giá nhân với 1 + (số đàn / 300)². Ở 150 đàn là ×1,25, ở 300 đàn là ×2.
+- Đường cong không có điểm chặn. Người chơi luôn mua được nếu đủ sinh khối, và thanh mức đông không bao giờ đầy.
+- **Không làm giảm sinh khối đang có.** Nếu giảm, mua thêm có thể thành lỗ mà người chơi không gỡ được.
+- Câu hiện trên màn: "Thức ăn và chỗ ở có hạn, nên đàn càng đông càng khó tăng. Trong game: nuôi thêm tốn ×1,9".
+- **Đơn giản hoá, chờ tiến sĩ xác nhận:** ngoài đời, sức chứa làm quần thể tăng chậm lại rồi dừng quanh một mức. Game chỉ làm phần chậm lại.
+
 ## 4. Nhịp chơi
 
 Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
@@ -162,7 +200,7 @@ Trang "Xác suất" trong sổ quan sát giải phép nhân xác suất bằng m
 | 0:10 | Xong 3 yêu cầu đầu |
 | khoảng 1:30 | Trùng giày, thợ săn đầu tiên, đủ mồi |
 | trong 5 phút | 5 loài |
-| khoảng 9 phút | Đủ 30 sao, kết giọt đầu |
+| khoảng 10 phút | Đủ 30 sao, kết giọt đầu |
 
 Chờ lâu nhất giữa hai lần mua ở giọt đầu khoảng 45 giây.
 

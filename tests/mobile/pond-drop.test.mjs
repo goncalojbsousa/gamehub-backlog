@@ -75,6 +75,14 @@ for (const engine of ENGINES) {
             await g.page.waitForSelector('#toast', { state: 'hidden', timeout: 5000 });
             await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
             assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
+            for (const p of ['×40', '×100', '×400', '']) {
+                await g.page.click('#bScope'); assert.equal((await g.page.textContent('#bScope')).trim(), p, 'microscope power');
+                await layoutOk(g.page, 'scope ' + p);
+                if (p === '×40') await g.page.waitForFunction(() => /^Lần đầu thấy: .+\(.+\), dài /.test(document.getElementById('toast').textContent), null, { timeout: 9000 });
+            }
+            assert.ok(await g.page.locator('.room').isHidden(), 'the crowd bar lives with the kinds');
+            const widths = await g.page.$$eval('.tabs button', (b) => b.filter((x) => x.offsetWidth).map((x) => x.scrollWidth <= x.clientWidth + 1));
+            assert.ok(widths.every(Boolean), 'a tab with something new keeps its size');
             for (const t of ['trait', 'life', 'next']) { await g.page.click('.t-' + t); await layoutOk(g.page, t); }
             await g.page.click('#gGo');
             await g.page.waitForSelector('.sheet .big');
