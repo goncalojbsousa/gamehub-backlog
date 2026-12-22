@@ -6664,6 +6664,8 @@ const ja: Catalogue = {
         "審査員賞",
     "owngame.g9k-leaf-cell.title":
         "Chip の葉の細胞たんけん",
+    "owngame.g9k-immune-team.title":
+        "Chip と白血球チーム",
 };
 
 export default ja;

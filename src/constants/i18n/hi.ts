@@ -6664,6 +6664,8 @@ const hi: Catalogue = {
         "निर्णायकों की पसंद",
     "owngame.g9k-leaf-cell.title":
         "Chip पत्ती की कोशिका में",
+    "owngame.g9k-immune-team.title":
+        "Chip और श्वेत कोशिका टीम",
 };
 
 export default hi;

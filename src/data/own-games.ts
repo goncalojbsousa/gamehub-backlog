@@ -30,7 +30,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
- * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md).
+ * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
+ * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -235,6 +236,14 @@ export const ownGames: OwnGame[] = [
         description: 'Xây một tế bào lá có thật từ bên trong: lục lạp làm đường ban ngày, ty thể tạo ATP, ribosome dựng protein. Tìm chỗ nghẽn để nới, cất tinh bột cho ban đêm, rồi tự tay chia tế bào. Plant cell biology idle clicker.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-immune-team',
+        title: 'Chip Và Đội Bạch Cầu',
+        url: '/g/immune-team/index.html',
+        image: '/g/covers/immune-team.png',
+        description: 'Điều khiển đại thực bào bảo vệ phổi, dạ dày, thận, gan, tim, não: kháng thể dán nhãn vi khuẩn, bạn ăn thật nhanh thành chuỗi. Chơi một mình, hai người cùng đội hoặc đấu nhau trên một máy. Immune system defense, 2 player.',
+        category: 'arcade',
+    },
 ];
 
 /**
@@ -326,6 +335,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-grid-reveal': ['LOGIC'],
     'g9k-pond-drop': ['LOGIC', 'MATH'],
     'g9k-leaf-cell': ['LOGIC', 'MATH'],
+    'g9k-immune-team': ['REFLEX', 'LOGIC'],
 };
 
 /**

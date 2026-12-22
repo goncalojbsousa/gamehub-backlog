@@ -148,5 +148,11 @@
         "webgl": false,
         "fps": 27,
         "slow": 13
+    },
+    "g9k-immune-team": {
+        "kb": 96,
+        "webgl": false,
+        "fps": 44,
+        "slow": 0
     }
 }
