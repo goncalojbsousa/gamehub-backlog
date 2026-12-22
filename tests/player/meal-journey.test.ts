@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPath } from '../../src/data/own-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip Theo Chân Bữa Cơm: theo thức ăn qua hệ tiêu hoá, nhỏ đúng enzyme đúng chỗ. docs/nghiep-vu/86-meal-journey.md
+// Chip Du Lịch Trong Bụng: theo thức ăn qua hệ tiêu hoá, nhỏ đúng enzyme đúng chỗ. docs/nghiep-vu/86-meal-journey.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-meal-journey', DIR = 'public/g/meal-journey/', DOC = 'docs/nghiep-vu/86-meal-journey.md', SOURCES = 'docs/nghiep-vu/86b-nguon-meal-journey.md';
 const SCRIPTS = ['core.js', 'text.js', 'art.js', 'scene.js', 'lab.js', 'game.js'], FILES = ['index.html', 'game.css', ...SCRIPTS].map((f) => DIR + f);

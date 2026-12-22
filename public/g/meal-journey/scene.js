@@ -1,4 +1,4 @@
-/** Chip Theo Chân Bữa Cơm · the body on a canvas: a friendly diagram, never a real picture. Game9K's own drawing. */
+/** Chip Du Lịch Trong Bụng · the body on a canvas: a friendly diagram, never a real picture. Game9K's own drawing. */
 (function (root) {
     'use strict';
     var A = root.MealArt, P = root.MealCore, TAU = Math.PI * 2, INK = '#4a2545';
@@ -11,7 +11,7 @@
         small: [[138, 211], [160, 219], [232, 218], [250, 230], [232, 242], [130, 242], [112, 254], [130, 266], [232, 266], [250, 278], [232, 290], [150, 290], [84, 291]],
         large: [[84, 291], [72, 262], [73, 216], [96, 196], [180, 200], [264, 196], [287, 216], [287, 268], [272, 308], [226, 319], [184, 322], [180, 346]],
     };
-    var SIZE = { mouth: 7.6, gullet: 7.2, stomach: 8.4, duodenum: 7.4, small: 6.9, large: 7.6 }, WIDE = { mouth: 9, gullet: 4, stomach: 17, duodenum: 5, small: 4.4, large: 6.5 };
+    var SIZE = { mouth: 7.6, gullet: 7.2, stomach: 8.4, duodenum: 6.6, small: 6.9, large: 7.6 }, WIDE = { mouth: 9, gullet: 4, stomach: 17, duodenum: 6.2, small: 4.4, large: 6.5 };
     function curve(pts) { // Catmull-Rom, then even steps along it
         var out = [], i, k; for (i = 0; i < pts.length - 1; i++) { var a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(pts.length - 1, i + 2)]; for (k = 0; k < 14; k++) { var t = k / 14, t2 = t * t, t3 = t2 * t; out.push([0, 1].map(function (j) { return 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3); })); } }
         out.push(pts[pts.length - 1]); var len = [0]; for (i = 1; i < out.length; i++) len.push(len[i - 1] + Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]));
@@ -29,7 +29,7 @@
         function resize() {
             var r = canvas.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(2.5, root.devicePixelRatio || 1) * cut;
             canvas.width = back.width = Math.max(1, Math.round(W * dpr)); canvas.height = back.height = Math.max(1, Math.round(H * dpr));
-            k = Math.min(W / 326, H / 394); ox = W / 2 - 180 * k; oy = H / 2 - 153 * k; key = ''; sprites = {};
+            k = Math.min(W / 322, H / 378); ox = W / 2 - 180 * k; oy = H / 2 - 150 * k; key = ''; sprites = {};
         }
         function world(q) { q.setTransform(dpr * k, 0, 0, dpr * k, ox * dpr, oy * dpr); }
         function px(x, y) { return { x: ox + x * k, y: oy + y * k }; }
@@ -59,7 +59,7 @@
             var way = WAY.large, steps = Math.round(way.all / 14); [[INK, 15.4], ['#f7b08c', 13.4]].forEach(function (s, j) { q.fillStyle = s[0]; for (var i = 0; i <= steps; i++) { var p = on(way, i / steps); q.beginPath(); q.arc(p.x, p.y, i > steps - 2 ? s[1] - 4 : s[1], 0, TAU); q.fill(); } if (j) { q.strokeStyle = '#ffdcc4'; q.lineWidth = 16; trace(q, way); q.stroke(); q.strokeStyle = 'rgba(214,112,76,.35)'; q.lineWidth = 1.6; for (i = 1; i < steps; i++) { p = on(way, (i + 0.5) / steps); q.beginPath(); q.moveTo(p.x + Math.sin(p.a) * 13, p.y - Math.cos(p.a) * 13); q.lineTo(p.x + Math.sin(p.a) * 8, p.y - Math.cos(p.a) * 8); q.moveTo(p.x - Math.sin(p.a) * 13, p.y + Math.cos(p.a) * 13); q.lineTo(p.x - Math.sin(p.a) * 8, p.y + Math.cos(p.a) * 8); q.stroke(); } } });
             // Pancreas, behind the stomach.
             var on2 = n.trypsin || n.lipase; pancreas(q); q.fillStyle = on2 ? '#ffd36b' : '#eadfce'; q.fill(); q.strokeStyle = INK; q.lineWidth = 2.6; q.stroke(); q.strokeStyle = 'rgba(160,100,10,.3)'; q.lineWidth = 1.5; [170, 184, 238, 250].forEach(function (x) { q.beginPath(); q.arc(x, 174, 5, 0.4, 2.6); q.stroke(); });
-            tube(q, WAY.duodenum, 19, '#f79a86', '#ffe0d2');
+            tube(q, WAY.duodenum, 24, '#f79a86', '#ffe0d2');
             tube(q, WAY.small, 18.5, '#f79a86', '#ffe0d2');
             // Villi along the wall of the small intestine.
             q.strokeStyle = '#f0806f'; q.lineWidth = 2.1; way = WAY.small; steps = Math.round(way.all / 5.2); for (i = 1; i < steps; i++) { var v = on(way, i / steps), sx = Math.sin(v.a), sy = Math.cos(v.a); q.beginPath(); q.moveTo(v.x + sx * 8, v.y - sy * 8); q.lineTo(v.x + sx * 4.8, v.y - sy * 4.8); q.moveTo(v.x - sx * 8, v.y + sy * 8); q.lineTo(v.x - sx * 4.8, v.y + sy * 4.8); q.stroke(); }
@@ -80,6 +80,21 @@
             if (p.u < 0) { var away = Math.min(1, -p.u / 0.04); q = { x: 162 - away * 40, y: 34 - Math.sin(away * 2.6) * 22, a: 0 }; w = 0; }
             return { x: q.x + Math.sin(q.a) * w * l, y: q.y - Math.cos(q.a) * w * l, r: SIZE[z], z: z, a: q.a };
         }
+        /** Keeps the pieces apart: they push each other gently, stay inside their place, and shrink a little in a crowd. */
+        function layOut(list, dt) {
+            var spots = list.map(function (p) { var q = place(p); q.p = p; q.bx = q.x; q.by = q.y; q.x += p.ox || 0; q.y += p.oy || 0; return q; }), many = {}, ease = Math.min(1, dt * 9);
+            spots.forEach(function (q) { many[q.z] = (many[q.z] || 0) + 1; });
+            spots.forEach(function (q) { var fit = { stomach: 11, duodenum: 10 }[q.z]; q.want = q.r * (fit && many[q.z] > fit ? Math.max(0.66, Math.sqrt(fit / many[q.z])) : 1); q.r = q.p.size = q.p.size ? q.p.size + (q.want - q.p.size) * ease : q.want; });
+            for (var turn = 0; turn < 5; turn++) {
+                for (var i = 0; i < spots.length; i++) for (var j = i + 1; j < spots.length; j++) { var a = spots[i], b = spots[j]; if (a.p.u < 0 || b.p.u < 0 || Math.abs(a.p.u - b.p.u) > 0.2) continue; var dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, gap = (a.r + b.r) * 0.96 - d; if (gap <= 0) continue; dx *= gap / d / 2; dy *= gap / d / 2; a.x -= dx; a.y -= dy; b.x += dx; b.y += dy; }
+                spots.forEach(function (q) {
+                    if (q.z === 'stomach') { var ex = (q.x - 229) / (37 - q.r), ey = (q.y - 131) / (38 - q.r), e = Math.hypot(ex, ey), f = (q.p.u - P.SPAN.stomach[0]) / (P.SPAN.stomach[1] - P.SPAN.stomach[0]); if (f > 0.16 && f < 0.8 && e > 1) { q.x = 229 + ex / e * (37 - q.r); q.y = 131 + ey / e * (38 - q.r); } else if (f <= 0.16 || f >= 0.8) { q.x = q.bx + Math.max(-5, Math.min(5, q.x - q.bx)); q.y = q.by + Math.max(-5, Math.min(5, q.y - q.by)); } return; }
+                    var s = Math.sin(q.a), c2 = Math.cos(q.a), mx = q.x - q.bx, my = q.y - q.by, along = Math.max(-7, Math.min(7, mx * c2 + my * s)), side = Math.max(-2, Math.min(2, mx * s - my * c2)); q.x = q.bx + along * c2 + side * s; q.y = q.by + along * s - side * c2;
+                });
+            }
+            spots.forEach(function (q) { var p = q.p, tx = q.x - q.bx, ty = q.y - q.by; p.ox = (p.ox || 0) + (tx - (p.ox || 0)) * ease; p.oy = (p.oy || 0) + (ty - (p.oy || 0)) * ease; q.x = q.bx + p.ox; q.y = q.by + p.oy; });
+            return spots;
+        }
         function draw(dt) {
             if (!W) resize(); if (!W) return;
             var s = state, id = P.IDS.map(function (x) { return s.n[x] ? 1 : 0; }).join('') + canvas.width; if (id !== key) { key = id; paintBack(); }
@@ -99,7 +114,7 @@
             if (s.n.bacteria) for (var i = 0; i < Math.min(9, 3 + Math.floor(s.n.bacteria / 6)); i++) { var bp = on(WAY.large, 0.08 + i * 0.1 + Math.sin(t * 0.7 + i) * 0.012); c.save(); c.translate(bp.x + Math.sin(i * 5) * 5, bp.y + Math.cos(i * 3) * 5); c.rotate(i * 1.3 + Math.sin(t + i) * 0.4); c.strokeStyle = i % 3 ? '#4f9e3d' : '#7a62c4'; c.lineWidth = 3.4; c.beginPath(); if (i % 3) { c.moveTo(0, 4.5); c.lineTo(0, 0); c.lineTo(-3.4, -3.6); c.moveTo(0, 0); c.lineTo(3.4, -3.6); } else { c.moveTo(-4, 0); c.lineTo(4, 0); } c.stroke(); c.restore(); }
             // what the food is doing
             var shown = s.pieces.slice().sort(function (a, b) { return a.u - b.u; });
-            shown.forEach(function (p) { var q = place(p), pop = p.pop > 0 ? 1 + p.pop * 0.9 : 1; if (p.pop > 0) p.pop -= dt * 2.4; if (p.id === hero) { c.globalAlpha = 0.85; A.blob(c, q.x, q.y, q.r * 1.55, q.r * 1.55, 'rgba(255,255,255,.75)', '#7c4fd0', 2); c.globalAlpha = 1; } drawPiece(p.k, p.step, q.x, q.y, q.r * pop * (p.id === hero ? 1.12 : 1), Math.sin(t * 2 + p.id) * 0.22); });
+            layOut(shown, dt).forEach(function (q) { var p = q.p, pop = p.pop > 0 ? 1 + p.pop * 0.9 : 1; if (p.pop > 0) p.pop -= dt * 2.4; if (p.id === hero) { c.globalAlpha = 0.85; A.blob(c, q.x, q.y, q.r * 1.55, q.r * 1.55, 'rgba(255,255,255,.75)', '#7c4fd0', 2); c.globalAlpha = 1; } drawPiece(p.k, p.step, q.x, q.y, q.r * pop * (p.id === hero ? 1.12 : 1), Math.sin(t * 2 + p.id) * 0.22); });
             // juices, absorbed bits, sparkles
             drops = drops.filter(function (d) { d.t += dt / d.d; if (d.t >= 1) { burst(d.x2, d.y2, d.col, 5); return false; } if (d.t < 0) return true; var e = d.t, qx = d.x1 + (d.x2 - d.x1) * e, qy = d.y1 + (d.y2 - d.y1) * e - Math.sin(e * Math.PI) * 14; A.drop(c, qx, qy, 4.2, d.col); c.lineWidth = 1.4; c.strokeStyle = INK; c.stroke(); return true; });
             flights = flights.filter(function (f) { f.t += dt / 0.75; if (f.t >= 1) return false; var e = f.t * f.t * (3 - 2 * f.t), qx = f.x1 + (f.x2 - f.x1) * e, qy = f.y1 + (f.y2 - f.y1) * e - Math.sin(e * Math.PI) * 26; c.globalAlpha = 1 - Math.max(0, f.t - 0.7) * 2.6; A.blob(c, qx, qy, 7.6, 7.6, f.col, '#fff', 1.6); drawPiece(f.k, f.step, qx, qy, 4.8, 0); c.globalAlpha = 1; return true; });

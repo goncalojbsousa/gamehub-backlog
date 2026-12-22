@@ -1,6 +1,6 @@
-# 86 · Chip Theo Chân Bữa Cơm (Meal Journey): theo thức ăn qua hệ tiêu hoá
+# 86 · Chip Du Lịch Trong Bụng (Meal Journey; tên làm việc cũ: Chip Theo Chân Bữa Cơm): theo thức ăn qua hệ tiêu hoá
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và tên**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu một bước: đặt ảnh cạnh game top, xem mục 7.
+Trạng thái (22/12/2026): xong bản đầu, tên đã duyệt, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu một bước: đặt ảnh cạnh game top, xem mục 7.
 
 | | |
 | --- | --- |
@@ -10,11 +10,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng |
 | Nguồn khoa học | [86b](86b-nguon-meal-journey.md) |
 
-**Tên đề xuất**, chờ chủ dự án chọn:
-
-1. **Chip Theo Chân Bữa Cơm** (Chip and the Meal's Journey): đang dùng. Nói đúng việc người chơi làm.
-2. Chip Du Lịch Trong Bụng (Chip's Tummy Trip): vui hơn, nhưng "bụng" hẹp hơn nội dung.
-3. Chip Và Hạt Cơm Tí Hon (Chip and the Tiny Grain of Rice): dễ nhầm với game cây lúa của phiên E.
+**Tên** (chủ dự án duyệt 22/12/2026): **"Chip Du Lịch Trong Bụng"**, tiếng Anh "Chip's Tummy Trip". Mã game và đường dẫn giữ nguyên. Tên làm việc trước đó: "Chip Theo Chân Bữa Cơm". Tên không chọn: "Chip Và Hạt Cơm Tí Hon".
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -182,11 +178,12 @@ Màn chơi ghi "Hình vẽ và luật chơi đã đơn giản hoá, chờ tiến
 Tự nhận xét từ ảnh:
 
 - **Được:** nhìn một lần là hiểu thức ăn đi đâu. 20 món ăn Việt Nam và các phân tử có dáng riêng, không chỉ khác màu. Cơ quan ngủ màu xám, thức dậy thì có màu, nên thấy rõ mình đang tiến bộ.
-- **Còn yếu:** hình 2D phẳng, không có nhân vật chạy tới chạy lui như game quản lý 3D. Khi đầy đường, các phần thức ăn trong dạ dày chồng lên nhau. Trên khung thấp (320×568, 357×592) hình cơ thể khá nhỏ, và dòng kể chuyện che một dải mỏng ở đáy hình trong vài giây.
+- **Đã sửa sau bản đầu:** các phần thức ăn tự tách nhau ra và nhỏ lại khi đông, đầu ruột non vẽ rộng hơn; hình cơ thể trên điện thoại to hơn.
+- **Còn yếu:** hình 2D phẳng, không có nhân vật chạy tới chạy lui như game quản lý 3D. Trên khung thấp (320×568, 357×592) hình cơ thể vẫn nhỏ hơn trên khung cao, và dòng kể chuyện che một dải mỏng ở đáy hình trong vài giây.
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh, chọn tên, so với game top như mục 7.
+1. Chủ dự án duyệt ảnh, so với game top như mục 7.
 2. Tiến sĩ sinh học đọc 86b.
 3. Thử với người thật trong 5 phút đầu, trên một điện thoại tầm trung.
 4. Áp migration sau khi gộp.

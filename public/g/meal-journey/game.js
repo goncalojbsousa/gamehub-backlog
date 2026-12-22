@@ -1,4 +1,4 @@
-/** Chip Theo Chân Bữa Cơm · screens, buttons, saving and rounds (docs/nghiep-vu/86-meal-journey.md). Game9K's own code. */
+/** Chip Du Lịch Trong Bụng · screens, buttons, saving and rounds (docs/nghiep-vu/86-meal-journey.md). Game9K's own code. */
 (function () {
     'use strict';
     var P = MealCore, X = MealText, A = MealArt, KEY = 'g9k_meal_journey_v1';

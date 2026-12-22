@@ -1,4 +1,4 @@
-/** Chip Theo Chân Bữa Cơm · the rules, no drawing, runs in Node too (docs/nghiep-vu/86-meal-journey.md). Game9K's own code. */
+/** Chip Du Lịch Trong Bụng · the rules, no drawing, runs in Node too (docs/nghiep-vu/86-meal-journey.md). Game9K's own code. */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.MealCore = make(); })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
     /** Five kinds of pieces. `steps`: how many cuts until the lining can take it in. */

@@ -1,4 +1,4 @@
-// Ảnh Chip Theo Chân Bữa Cơm: phút đầu, giữa game và các màn đứng yên, ở điện thoại và máy tính.
+// Ảnh Chip Du Lịch Trong Bụng: phút đầu, giữa game và các màn đứng yên, ở điện thoại và máy tính.
 //   node tools/games/meal-journey-shots.mjs [thư mục]   (không cần chạy server Next; LOCALE=en-US cho bản tiếng Anh)
 import http from 'node:http';
 import { createRequire } from 'node:module';

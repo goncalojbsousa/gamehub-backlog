@@ -1,4 +1,4 @@
-// Người chơi máy cho Chip Theo Chân Bữa Cơm: đo nhịp chơi (docs/nghiep-vu/86-meal-journey.md).
+// Người chơi máy cho Chip Du Lịch Trong Bụng: đo nhịp chơi (docs/nghiep-vu/86-meal-journey.md).
 //   node tools/games/meal-journey-sim.mjs [số bữa]
 import { createRequire } from 'node:module';
 const P = createRequire(import.meta.url)('../../public/g/meal-journey/core.js');

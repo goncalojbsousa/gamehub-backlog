@@ -1,7 +1,7 @@
-/** Chip Theo Chân Bữa Cơm · names and facts, [Vietnamese, English]. Every fact has its source in docs/nghiep-vu/86b-nguon-meal-journey.md. */
+/** Chip Du Lịch Trong Bụng · names and facts, [Vietnamese, English]. Every fact has its source in docs/nghiep-vu/86b-nguon-meal-journey.md. */
 (function (root, make) { if (typeof module === 'object' && module.exports) module.exports = make(); else root.MealText = make(); })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
-    var NAME = ['Chip Theo Chân Bữa Cơm', 'Chip and the Meal’s Journey'];
+    var NAME = ['Chip Du Lịch Trong Bụng', 'Chip’s Tummy Trip'];
     /** What each kind is called at each step. */
     var KINDS = {
         starch: { name: ['Tinh bột', 'Starch'], steps: [['tinh bột', 'starch'], ['đường maltose', 'maltose'], ['đường glucose', 'glucose']] },

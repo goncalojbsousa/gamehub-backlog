@@ -6663,7 +6663,7 @@ const ko: Catalogue = {
     "jam.award.judges":
         "심사위원 선정",
     "owngame.g9k-meal-journey.title":
-        "Chip과 밥 한 끼의 여행",
+        "Chip의 배 속 여행",
 };
 
 export default ko;

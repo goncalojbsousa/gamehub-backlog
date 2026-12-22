@@ -1,4 +1,4 @@
-/** Chip Theo Chân Bữa Cơm · three small experiments and the way stretched out to scale. Game9K's own code. */
+/** Chip Du Lịch Trong Bụng · three small experiments and the way stretched out to scale. Game9K's own code. */
 (function (root) {
     'use strict';
     /** o: { P, X, A, tx, T, el, dec, done(id), FX } */

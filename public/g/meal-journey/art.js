@@ -1,4 +1,4 @@
-/** Chip Theo Chân Bữa Cơm · small pictures: food pieces, dishes, helpers, droppers. Drawn by code, Game9K's own. */
+/** Chip Du Lịch Trong Bụng · small pictures: food pieces, dishes, helpers, droppers. Drawn by code, Game9K's own. */
 (function (root) {
     'use strict';
     var TAU = Math.PI * 2, INK = '#4a2545';

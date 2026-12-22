@@ -6663,7 +6663,7 @@ const es: Catalogue = {
     "jam.award.judges":
         "Elección del jurado",
     "owngame.g9k-meal-journey.title":
-        "Chip y el viaje de la comida",
+        "Chip de viaje por la barriga",
 };
 
 export default es;

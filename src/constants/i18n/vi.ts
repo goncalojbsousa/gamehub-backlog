@@ -6665,7 +6665,7 @@ const vi = {
     "jam.award.judges":
         "Giám khảo chọn",
     "owngame.g9k-meal-journey.title":
-        "Chip Theo Chân Bữa Cơm",
+        "Chip Du Lịch Trong Bụng",
 };
 
 export type TranslationKey = keyof typeof vi;

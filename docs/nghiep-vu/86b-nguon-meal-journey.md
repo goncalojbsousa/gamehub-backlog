@@ -1,4 +1,4 @@
-# 86b · Nguồn khoa học của Chip Theo Chân Bữa Cơm
+# 86b · Nguồn khoa học của Chip Du Lịch Trong Bụng
 
 Mọi câu dưới đây là câu hiện trong game, chép nguyên văn. **Tất cả đang chờ tiến sĩ xác nhận.** Tài liệu này không phải nhãn kiểm chứng.
 

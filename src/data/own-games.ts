@@ -229,7 +229,7 @@ export const ownGames: OwnGame[] = [
     },
     {
         id: 'g9k-meal-journey',
-        title: 'Chip Theo Chân Bữa Cơm',
+        title: 'Chip Du Lịch Trong Bụng',
         url: '/g/meal-journey/index.html',
         image: '/g/covers/meal-journey.png',
         description: 'Gắp từng món rồi theo chân thức ăn từ miệng tới ruột già: nhỏ đúng enzyme đúng chỗ, đánh thức mười trợ thủ, giữ đủ năm nhóm chất và nấu bữa mới. Digestive system idle game.',

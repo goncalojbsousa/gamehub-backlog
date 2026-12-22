@@ -1,4 +1,4 @@
--- Chip Theo Chân Bữa Cơm: đúng một dòng tuyển chọn, lên kệ, mọi tuổi, có SDK điểm, điểm cao hơn là tốt hơn.
+-- Chip Du Lịch Trong Bụng: đúng một dòng tuyển chọn, lên kệ, mọi tuổi, có SDK điểm, điểm cao hơn là tốt hơn.
 DO $$
 DECLARE r RECORD;
 BEGIN

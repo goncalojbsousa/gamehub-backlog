@@ -6663,7 +6663,7 @@ const ja: Catalogue = {
     "jam.award.judges":
         "審査員賞",
     "owngame.g9k-meal-journey.title":
-        "Chip とごはんの旅",
+        "Chip のおなか探検",
 };
 
 export default ja;

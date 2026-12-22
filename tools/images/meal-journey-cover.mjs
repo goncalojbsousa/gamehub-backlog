@@ -1,4 +1,4 @@
-// Ảnh bìa Chip Theo Chân Bữa Cơm, vẽ bằng chính hình của game (public/g/meal-journey/art.js).
+// Ảnh bìa Chip Du Lịch Trong Bụng, vẽ bằng chính hình của game (public/g/meal-journey/art.js).
 //   node tools/images/meal-journey-cover.mjs
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';

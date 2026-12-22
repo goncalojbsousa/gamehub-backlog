@@ -1,4 +1,4 @@
-// Chip Theo Chân Bữa Cơm (docs/nghiep-vu/86-meal-journey.md) on phones and a laptop: first touch starts the round,
+// Chip Du Lịch Trong Bụng (docs/nghiep-vu/86-meal-journey.md) on phones and a laptop: first touch starts the round,
 // buttons are thumb-sized, nothing scrolls sideways, a meal ends with one whole score, progress is kept.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,7 +30,7 @@ async function layoutOk(page, label) {
     }));
     assert.deepEqual(r, { sideways: false, small: [], cut: [] }, label);
 }
-for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: Chip Theo Chân Bữa Cơm on the ${size[0]}`, async () => {
+for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: Chip Du Lịch Trong Bụng on the ${size[0]}`, async () => {
     const browser = await launch(engine);
     try {
         let g = await open(browser, size); await layoutOk(g.page, 'start'); assert.deepEqual(g.rounds, []);

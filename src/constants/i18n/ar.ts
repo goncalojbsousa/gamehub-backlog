@@ -6663,7 +6663,7 @@ const ar: Catalogue = {
     "jam.award.judges":
         "اختيار لجنة التحكيم",
     "owngame.g9k-meal-journey.title":
-        "Chip ورحلة الطعام",
+        "Chip ورحلة داخل البطن",
 };
 
 export default ar;
