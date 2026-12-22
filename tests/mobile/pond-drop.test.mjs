@@ -80,11 +80,11 @@ for (const engine of ENGINES) {
             // The lab bench: every tool opens its small card, upgrades on the card and works there.
             await g.page.click('.t-trait'); await layoutOk(g.page, 'bench');
             for (const t of ['drip', 'heat', 'uv', 'spin']) {
-                await g.page.click('.tool-' + t); await g.page.click('.toolCard .buy');
+                await g.page.click('.tool-' + t); assert.ok(await g.page.evaluate(() => { const p = document.querySelector('.tools').closest('.page').getBoundingClientRect(), r = document.querySelector('.tools').getBoundingClientRect(); return r.top - p.top > -2 && r.top - p.top < 60; }), 'the tools come to the top'); await g.page.click('.toolCard .buy');
                 assert.match(await g.page.locator('.toolCard .who i').textContent(), /bậc 1/, t + ' is set up'); await layoutOk(g.page, 'tool ' + t);
             }
             await g.page.click('.control .go'); await g.page.waitForSelector('.layers'); await layoutOk(g.page, 'spun');
-            await g.page.click('.tool-heat'); await g.page.locator('.heatLine input').fill('27'); await g.page.waitForSelector('.heatKind.best'); assert.equal(await g.page.textContent('.degrees'), '27 °C'); assert.ok(await g.page.evaluate(() => { const p = document.querySelector('.tools').closest('.page').getBoundingClientRect(), r = document.querySelector('.tools').getBoundingClientRect(); return r.top - p.top > -2 && r.top - p.top < 60; }), 'the tools come to the top'); await g.page.waitForSelector('.trial.got'); assert.match(await g.page.textContent('.trial.got p'), /25–28 °C/); await layoutOk(g.page, 'experiment done');
+            await g.page.click('.tool-heat'); await g.page.locator('.heatLine input').fill('27'); await g.page.waitForSelector('.heatKind.best'); assert.equal(await g.page.textContent('.degrees'), '27 °C'); await g.page.waitForSelector('.trial.got'); assert.match(await g.page.textContent('.trial.got p'), /25–28 °C/); await layoutOk(g.page, 'experiment done');
             await g.page.click('.tool-uv'); await g.page.click('.dose.low'); await g.page.waitForFunction(() => /^Mất \d+ đàn\. Đột biến: /.test(document.querySelector('.toolSaid').textContent));
             await g.page.click('.ask'); await layoutOk(g.page, 'what UV does'); assert.match(await g.page.textContent('.sheet'), /chỉ người lớn được dùng/); await g.page.click('.sheet .cta');
             for (const p of ['×40', '×100', '×400', '']) {

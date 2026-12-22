@@ -90,6 +90,7 @@
     ];
     // UV: the share of groups a dose kills and the mutations it brings among the rest (numbers of the game).
     var UV = { low: { level: 1, kill: 0.1, mutations: 1 }, high: { level: 2, kill: 0.5, mutations: 6 } };
+    var SPIN_WITH = ['algae', 'cyano']; // down in the second layer: a chain is long but only about 4 µm wide (doc 74b, section 23)
     var SPIN = [2, 3, 4]; // zygotes in the next cross, by level: cleaner algae, more young to choose from, never rarer ones
     // Moments of real science open by features SEEN in the notebook: earned, never bought or spent.
     var HISTORY = ['leeuwenhoek', 'pasteur', 'mendel', 'koch', 'winogradsky', 'phage', 'gause', 'luria', 'margulis', 'herron'], HISTORY_STEP = 4;
@@ -571,7 +572,7 @@
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
         DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
         BREED: BREED, goodGenes: goodGenes, bestStrain: bestStrain, crossBlock: crossBlock, cross: cross, young: young, crossChance: crossChance, keepYoung: keepYoung, conjugate: conjugate, stepBreed: stepBreed,
-        TRIALS: TRIALS, trial: trial, tried: tried, LAB: LAB, HEAT: HEAT, WARM: WARM, UV: UV, SPIN: SPIN, labCost: labCost, buyLab: buyLab, warmth: warmth, overheated: overheated, setHeat: setHeat, uvLoss: uvLoss, flash: flash, spin: spin, zygotes: zygotes,
+        TRIALS: TRIALS, trial: trial, tried: tried, LAB: LAB, HEAT: HEAT, WARM: WARM, UV: UV, SPIN: SPIN, SPIN_WITH: SPIN_WITH, labCost: labCost, buyLab: buyLab, warmth: warmth, overheated: overheated, setHeat: setHeat, uvLoss: uvLoss, flash: flash, spin: spin, zygotes: zygotes,
         PAPERS: PAPERS, PAPER_AT: PAPER_AT, noted: noted, notesFor: notesFor, paperNeeds: paperNeeds, papersReady: papersReady, paperOpen: paperOpen, review: review, publish: publish,
         ROOM: ROOM, crowd: crowd, crowdCost: crowdCost, SIZE: SIZE, SCOPE: SCOPE, SCALE_BAR: SCALE_BAR, fieldOf: fieldOf, scopesOf: scopesOf,
         LIVING: LIVING, mutationPool: mutationPool, chance: chance, preview: preview, guide: guide,

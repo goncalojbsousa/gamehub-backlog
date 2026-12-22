@@ -635,6 +635,7 @@ test('bench: each upgrade sits on its own tool, and has a fact with its source',
     const js = read(DIR + 'lab.js'); assert.match(js, /head\.appendChild\(buy\)/);
     for (const id of ['scope', 'heat', 'uv', 'spin', 'drip']) { const d = XL[id]; assert.ok(d.fact[0] && d.fact[1] && d.rule[0] && d.src, id); }
     assert.match(XL.uv.safe![0], /chỉ người lớn được dùng/); assert.match(XL.spin.fact[0], /to hơn hoặc đặc hơn/); assert.match(XL.spin.rule[0], /không chọn được con tốt hơn/); assert.match(XL.drip.fact[0], /gần như giống nhau/);
+    assert.match(XL.scope.fact[0], /dài gấp 400 lần/); assert.match(XL.heat.rule[0], /cộng trừ 2 °C.*có loài ngừng lớn, có loài ngừng chia, có loài chết\. Trong game, cả ba đều làm đàn vơi dần/); // 74b, section 23
     assert.match(js, /ask = k\.button\('ask', '\?', learn\)/, 'facts open on a still page only');
 });
 

@@ -100,8 +100,8 @@
         }
         /** What came down first: the big cells, then the algae; bacteria are still in the water. */
         function layers() {
-            var s = state(), big = [], rest = []; P.SPECIES.forEach(function (q) { if (!s.n[q.id] || q.id === 'algae') return; (P.SIZE[q.id][2] >= 40 ? big : rest).push(q.id); });
-            var g = el('div', 'layers'); [[T('Quay nhẹ, lắng trước', 'Gentle spin, down first'), big], [T('Quay nhanh hơn, lắng tiếp', 'Faster, down next'), ['algae']], [T('Còn trong nước', 'Still in the water'), rest]].forEach(function (d, i) {
+            var s = state(), big = [], mid = [], rest = []; P.SPECIES.forEach(function (q) { if (!s.n[q.id]) return; (P.SPIN_WITH.indexOf(q.id) >= 0 ? mid : P.SIZE[q.id][2] >= 40 ? big : rest).push(q.id); });
+            var g = el('div', 'layers'); [[T('Quay nhẹ, lắng trước', 'Gentle spin, down first'), big], [T('Quay nhanh hơn, lắng tiếp', 'Faster, down next'), mid], [T('Còn trong nước', 'Still in the water'), rest]].forEach(function (d, i) {
                 var c = el('div', i === 1 ? 'on' : ''), pics = el('div', 'layerPics'); c.appendChild(k.line('', 'small', d[0])); d[1].forEach(function (id) { pics.appendChild(k.pic(id, false, 30)); }); c.appendChild(pics); g.appendChild(c);
             }); return g;
         }
@@ -111,7 +111,7 @@
             control = function () {
                 var s = state(), few = s.n.algae < P.BREED.grown, busy = s.breed.left > 0 || s.breed.conj > 0 || !!s.breed.kids; if (was !== s.lab.clean) return build();
                 go.hidden = !!s.lab.clean; go.disabled = few || busy; set(go, few ? T('Cần 10 đàn tảo lục', 'Needs 10 groups of algae') : busy ? T('Phòng lai đang bận', 'The breeding lab is busy') : T('Quay tách tảo lục', 'Spin the algae out'));
-                if (s.lab.clean) said = T('Tảo đã gần sạch vi khuẩn. Vào phòng lai: lần này có ' + 4 * P.zygotes(s) + ' con để chọn.', 'The algae are nearly free of bacteria. The next cross has ' + 4 * P.zygotes(s) + ' young.');
+                if (s.lab.clean) said = T('Tảo lục đã gần sạch vi khuẩn nhỏ. Vào phòng lai: lần này có ' + 4 * P.zygotes(s) + ' con để chọn.', 'The algae are nearly free of small bacteria. The next cross has ' + 4 * P.zygotes(s) + ' young.');
             };
         }
         /** One sentence, one thing to do, and the result right here: the next experiment waits until the tool is opened again or this one is read. */
