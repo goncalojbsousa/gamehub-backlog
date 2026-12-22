@@ -27,6 +27,8 @@ const FLUSH_DEBOUNCE_MS = 3_000;
 const FLUSH_INTERVAL_MS = 60_000;
 /** At most one identity re-resolve per this long after the server refuses the identity. */
 const RE_RESOLVE_MS = 10 * 60_000;
+/** How long opening a page waits for the outbox before it reads the player's numbers anyway. */
+const FLUSH_WAIT_MS = 3_000;
 
 export interface PlayerApi {
     identity: ActiveIdentity | null;
@@ -126,8 +128,17 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
                 }
                 if (outcome.progress) setProgress((prev) => keepStats(prev, outcome.progress!));
                 if (outcome.identity.kind === 'guest') await migrateLegacyStorage(outcome.identity.playerId);
-                setPending(await pendingCount(outcome.identity.playerId));
-                await flush();
+                // Send what is waiting first, so the numbers below include it (and a new guest is known
+                // to the server). But an outbox that is stuck, e.g. held by a page closed in the middle
+                // of a send, must not leave this page without level, XP and progress for good.
+                const { playerId } = outcome.identity;
+                const sent = pendingCount(playerId)
+                    .then(setPending)
+                    .then(() => flush())
+                    .catch(() => undefined);
+                const inTime = await Promise.race([sent.then(() => true), new Promise<boolean>((r) => setTimeout(() => r(false), FLUSH_WAIT_MS))]);
+                // Read before the outbox was through: read once more when it is, so level and XP do not stay behind.
+                if (!inTime) void sent.then(() => (cancelled ? undefined : refresh()));
                 if (!outcome.progress) await refresh();
             } catch {
                 // Linking failed (offline?): keep writing as the guest; retry on next load.
