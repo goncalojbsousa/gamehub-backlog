@@ -5,6 +5,7 @@
  * 7 days. `compact` is the home-page version; the full one lives on /daily.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import { playPath } from '@/src/data/own-games';
 import Link from '@/src/components/locale-link';
 import { useEffect, useRef } from 'react';
@@ -100,8 +101,7 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
                     aria-hidden="true"
                 >
                     {game.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cardImageUrl(game.image, compact ? 160 : 320)} alt="" loading={compact ? 'lazy' : 'eager'} fetchPriority={compact ? undefined : 'high'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                        <GameCover title={gameTitle(game, t)} src={cardImageUrl(game.image, compact ? 160 : 320)} loading={compact ? 'lazy' : 'eager'} fetchPriority={compact ? undefined : 'high'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                     ) : null}
                 </Link>
                 {compact ? (

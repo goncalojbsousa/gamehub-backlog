@@ -6480,6 +6480,12 @@ const ko: Catalogue = {
         "내 점수(0–100)",
     "jam.ad.judge.average":
         "심사위원 {n}명 평균: {judge} · 주제 {theme}",
+    "nav.chip.station":
+        "정거장",
+    "seo.chipStation.title":
+        "9KShip 정거장",
+    "seo.chipStation.description":
+        "Chip의 우주선 격납고는 처음엔 어둡고 어수선해. 게임을 하면 조명, 망원경, 별 지도 탁자가 하나씩 고쳐져. 무료이고 아무것도 팔지 않아.",
     "jam.ad.panel.title":
         "심사위원단",
     "jam.ad.panel.public":
@@ -6518,6 +6524,30 @@ const ko: Catalogue = {
         "크리스마스 Jam9K 장터 나들이",
     "badge.jamMarketXmas.desc":
         "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "card.studio":
+        "{name} 스튜디오",
+    "nav.pin.open":
+        "접수 중",
+    "nav.pin.play":
+        "플레이 기간",
+    "nav.pin.live":
+        "진행 중",
+    "nav.pin.jamChristmas":
+        "크리스마스 게임잼",
+    "nav.pin.jamTet":
+        "설 게임잼",
+    "nav.pin.christmas":
+        "성탄 시즌",
+    "nav.pin.tet":
+        "설날",
+    "card.plays":
+        "{n}회 플레이",
+    "home.groupTop.family":
+        "우리 가족 톱 10",
+    "home.groupTop.friends":
+        "우리 그룹 톱 10",
+    "home.groupTop.sub":
+        "{name}, 최근 7일간 가장 많이 한 게임",
     "card.smooth":
         "내 기기에서 부드럽게 실행돼요",
     "xp.view.knowledge":

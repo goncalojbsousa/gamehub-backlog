@@ -11,6 +11,8 @@
  * elsewhere) and a "Mới" mark for games added in the last 30 days.
  */
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -58,10 +60,9 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                             data-snow-title={pick.title}
                             className="group relative block aspect-[8/5] h-full w-full overflow-hidden rounded-xl bg-zinc-900 shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:aspect-auto"
                         >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                            <GameCover nameClass="!hidden"
                                 src={cardImageUrl(pick.image, 800)}
-                                alt=""
+                                title={pick.title}
                                 width={800}
                                 height={500}
                                 fetchPriority="high"
@@ -97,10 +98,9 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                             data-snow-title={gameTitle(g, t)}
                             className="group relative block aspect-[8/5] overflow-hidden rounded-xl bg-zinc-800 shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                         >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
+                            <GameCover nameClass="[@media(hover:none)]:!hidden group-hover:!hidden"
                                 src={cardImageUrl(g.image, 320)}
-                                alt=""
+                                title={gameTitle(g, t)}
                                 loading={i < 4 ? 'eager' : 'lazy'}
                                 decoding="async"
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
@@ -111,6 +111,7 @@ export function FeaturedMosaic({ pick: dailyPick, games: dailyGames, today, seas
                             ) : null}
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
                                 <span className="line-clamp-1">{gameTitle(g, t)}</span>
+                                <CreditLine game={g} className="font-normal !text-zinc-300" />
                             </span>
                         </Link>
                     </li>

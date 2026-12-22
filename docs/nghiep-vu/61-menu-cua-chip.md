@@ -26,6 +26,8 @@ Nhánh `claude/chip-menu`. Không có SQL. Không có trang mới, không có đ
 | 5 | Hỏi Chip | 💬 | Mở khung chat tìm game đang có trên trang (sự kiện `g9k:chat-open`, `chat-launcher.tsx`) | Trợ lý chat của Chip. Ở trang khung chat bị ẩn (`CHAT_HIDDEN`: `/search`, `/studio`, `/admin`, `/login`, trang chơi game…), mục này là link tới `/search`, nơi ô tìm game có sẵn |
 | 6 | Phóng sao | ⭐ | Ở `/` và `/play`: focus vào phi thuyền (mũi tên để nhắm, Enter để phóng; chạm vào nó là phóng tới một game ngẫu nhiên). Từ 21/12/2026 phi thuyền không còn thu gọn. Ở trang khác: link tới `/play`, nơi phi thuyền đứng | 9KShip góc trái (58). Không làm trang mới trùng chức năng; menu không sửa `src/components/play/chip-ship/` (phiên khác đang làm) mà chỉ bấm và focus nút có sẵn của nó |
 
+**Cập nhật 22/12/2026** (tài liệu 75, chờ duyệt): thêm trang **Trạm** 🚀 (`/chip/station`) sau Garage, nên menu có bảy mục và thanh tab có năm trang.
+
 Không đưa vào menu:
 
 - **Chip hoa tiêu** (49): chỉ hiện trên thẻ kết quả giữa các ván (luật P15), không có chỗ để mở từ menu.

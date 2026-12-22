@@ -29,6 +29,8 @@ export interface PlayComboGame {
     category: PlayComboCategoryId;
     /** Day (YYYY-MM-DD) the game joined the selection; absent for the first catalogue. */
     added?: string;
+    /** Studio games (from the database): the studio's public name, for the line under the title. */
+    studio?: string;
     /**
      * Doc 80 · Set by the server for listings (src/lib/shelves/weight.ts): `light` goes first on a
      * light device; `smooth` is light and measured, so it may also say "Chạy mượt trên máy bạn".
@@ -90,6 +92,7 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'neuycpvel', // Merge Royal: playing-card solitaire
     '3tocfzpb1', // Solitaire Puzzle 2048: playing-card solitaire
     'ysoirfjty', // Foot Chinko World Cup: pachinko board
+    'hqmgx0v7q', // Foot Chinko: same series, same pachinko board (migration 20270122120000)
     'stand-modes-and-cases-3d', // opening paid cases and trading the prizes: gambling in all but name
     'domino-block', // Domino Block: block dominoes against bots, a table game commonly played for money (owner rule 16/12/2026: no card or gambling games)
     // Catalogue check of 16/12/2026 (tools/catalog/check-live.mjs), migration 20261217110000.

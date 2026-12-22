@@ -1,5 +1,6 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
@@ -27,8 +28,7 @@ export function HiddenGame({ suggestions, removed = false, lore = false }: { sug
                             {suggestions.map((s) => (
                                 <li key={s.id}>
                                     <Link href={`${playPath(s.id)}`} className="block overflow-hidden rounded-lg border border-border_detail bg-color_sec text-left hover:bg-color_hover">
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={cardImageUrl(s.image, 300)} alt="" width={300} height={225} className="aspect-[4/3] w-full object-cover" />
+                                        <GameCover title={gameTitle(s, t)} src={cardImageUrl(s.image, 300)} width={300} height={225} className="aspect-[4/3] w-full object-cover" />
                                         <span className="block truncate px-3 py-2 text-sm font-medium text-color_text">{gameTitle(s, t)}</span>
                                     </Link>
                                 </li>

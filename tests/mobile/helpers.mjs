@@ -38,7 +38,9 @@ export const PAGES = [
     // Nhà của Chip (doc 45): garden, care buttons, growth card.
     '/chip/home',
     '/chip/garage',
-    // Họ nhà Cún; the Chip tab bar sits on all four Chip pages (doc 61).
+    // Trạm 9KShip (doc 75): the room with nine tap spots, the next piece, the list.
+    '/chip/station',
+    // Họ nhà Cún; the Chip tab bar sits on all five Chip pages (doc 61).
     '/chip/family',
     '/leaderboard',
     '/friends',
@@ -70,9 +72,9 @@ export async function launch(engine) {
  * A page on an emulated phone. `ios` also removes element fullscreen, as on a
  * real iPhone, unless `keepFullscreen` is set. Collects uncaught errors.
  */
-export async function phonePage(browser, phone, { keepFullscreen = false, rejectFullscreen = false } = {}) {
+export async function phonePage(browser, phone, { keepFullscreen = false, rejectFullscreen = false, serviceWorkers = 'allow' } = {}) {
     const { defaultBrowserType: _ignored, ...options } = phone.device;
-    const context = await browser.newContext({ ...options, deviceScaleFactor: 1, locale: 'vi-VN' });
+    const context = await browser.newContext({ ...options, deviceScaleFactor: 1, locale: 'vi-VN', serviceWorkers });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));

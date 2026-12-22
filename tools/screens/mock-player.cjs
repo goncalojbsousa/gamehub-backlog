@@ -28,15 +28,24 @@ const journey = (done, percent) => ({
     moments: [],
 });
 
-/** Open the page as a registered guest whose journey is at `done` stages, `percent` into the next. */
-async function open(browser, base, route, [w, h], dark, done, percent) {
-    const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light' });
+/** Open the page as a registered guest whose journey is at `done` stages, `percent` into the next; `over` replaces fields of the two answers. */
+async function open(browser, base, route, [w, h], dark, done, percent, over = {}) {
+    // serviceWorkers: 'block', as in tests/mobile/moments.test.mjs: once public/sw.js claims the page, WebKit
+    // no longer hands its requests to page.route, and the answers below never reach the page after a reload.
+    const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light', serviceWorkers: 'block' });
     const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    // WebKit reports a fetch cut short by the reload below as "… due to access control checks"; the app
+    // catches it, and the phone tests filter it the same way (tests/mobile/mobile.test.mjs).
+    const cutByNavigation = /localhost:\d+\/api\/((player|chip)\/\S+|daily|journey) due to access control checks/;
+    page.on('pageerror', (e) => {
+        if (!cutByNavigation.test(e.message)) errors.push(e.message);
+    });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
-    await page.route('**/api/player/me', (r) => r.fulfill({ json: progress('shot') }));
-    await page.route('**/api/journey', (r) => r.fulfill({ json: journey(done, percent) }));
+    await page.route('**/api/player/me', (r) => r.fulfill({ json: { ...progress('shot'), ...over.progress } }));
+    await page.route('**/api/journey', (r) => r.fulfill({ json: { ...journey(done, percent), ...over.journey } }));
+    if (over.firsts) await page.route('**/api/chip/firsts*', (r) => r.fulfill({ json: { firsts: over.firsts, news: over.news ?? [] } }));
+    if (over.daily) await page.route('**/api/daily', (r) => r.fulfill({ json: over.daily }));
     await page.addInitScript((d) => localStorage.setItem('darkMode', String(d)), dark);
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' }).catch(() => {});
     // Mark this device's guest as registered, so the page asks the (mocked) journey, then reload.

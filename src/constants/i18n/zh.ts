@@ -6480,6 +6480,12 @@ const zh: Catalogue = {
         "你的评分（0–100）",
     "jam.ad.judge.average":
         "{n} 位评委平均：{judge} · 主题 {theme}",
+    "nav.chip.station":
+        "机库",
+    "seo.chipStation.title":
+        "9KShip 机库",
+    "seo.chipStation.description":
+        "停放 Chip 飞船的机库一开始又暗又乱。玩游戏就能把东西一件件修好：灯、望远镜、星图桌。免费，不卖任何东西。",
     "jam.ad.panel.title":
         "评委团",
     "jam.ad.panel.public":
@@ -6518,6 +6524,30 @@ const zh: Catalogue = {
         "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "card.studio":
+        "{name} 工作室",
+    "nav.pin.open":
+        "开放中",
+    "nav.pin.play":
+        "正在进行",
+    "nav.pin.live":
+        "进行中",
+    "nav.pin.jamChristmas":
+        "圣诞游戏节",
+    "nav.pin.jamTet":
+        "春节游戏节",
+    "nav.pin.christmas":
+        "圣诞季",
+    "nav.pin.tet":
+        "春节",
+    "card.plays":
+        "{n} 次游玩",
+    "home.groupTop.family":
+        "我家的前 10 名",
+    "home.groupTop.friends":
+        "我们小组的前 10 名",
+    "home.groupTop.sub":
+        "{name}，近 7 天玩得最多",
     "card.smooth":
         "在你的设备上运行流畅",
     "xp.view.knowledge":

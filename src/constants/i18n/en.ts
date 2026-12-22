@@ -6480,6 +6480,12 @@ const en: Catalogue = {
         "Your marks (0–100)",
     "jam.ad.judge.average":
         "Average of {n} judges: {judge} · theme {theme}",
+    "nav.chip.station":
+        "Station",
+    "seo.chipStation.title":
+        "9KShip Station",
+    "seo.chipStation.description":
+        "The hangar of Chip's ship starts dark and messy. Play games and things get mended: the lights, the telescope, the star map table. Free, nothing for sale.",
     "jam.ad.panel.title":
         "Judging panel",
     "jam.ad.panel.public":
@@ -6518,6 +6524,30 @@ const en: Catalogue = {
         "Christmas Jam9K market stroll",
     "badge.jamMarketXmas.desc":
         "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Open now",
+    "nav.pin.play":
+        "Play now",
+    "nav.pin.live":
+        "On now",
+    "nav.pin.jamChristmas":
+        "Christmas Game Jam",
+    "nav.pin.jamTet":
+        "Lunar New Year Game Jam",
+    "nav.pin.christmas":
+        "Christmas Season",
+    "nav.pin.tet":
+        "Lunar New Year",
+    "card.plays":
+        "{n} plays",
+    "home.groupTop.family":
+        "Our family's Top 10",
+    "home.groupTop.friends":
+        "Our group's Top 10",
+    "home.groupTop.sub":
+        "{name}, most played in the last 7 days",
     "card.smooth":
         "Runs smoothly on your device",
     "xp.view.knowledge":

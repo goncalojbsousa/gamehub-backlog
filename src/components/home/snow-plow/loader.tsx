@@ -53,7 +53,8 @@ export function SnowPlowLoader() {
                     const dir = localStorage.getItem(`${KEY}.direction`);
                     const direction = dir === 'left' || dir === 'right' ? dir : undefined;
                     if (!cancelled) show = startSnowPlow({ cta: t('snowShow.cta'), label: t('snowShow.label') }, { direction });
-                });
+                    // Leaving the page while the show is on its way (WebKit: ChunkLoadError): no show, no error.
+                }, () => {});
             };
             const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
             idle = ric ? ric(go, { timeout: 4000 }) : window.setTimeout(go, 1500);

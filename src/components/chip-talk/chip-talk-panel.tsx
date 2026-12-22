@@ -1,5 +1,6 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -315,8 +316,7 @@ export function ChipTalkPanel({
                                                 onClick={() => track('chip_talk_pick', { gameSlug: g.id, from: gameId })}
                                                 className="group flex min-h-11 items-center gap-3 overflow-hidden rounded-xl border border-border_detail bg-color_sec p-1.5 pr-3 transition hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
                                             >
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img src={cardImageUrl(g.image, 260)} alt="" width={64} height={48} loading="lazy" decoding="async" className="h-12 w-16 shrink-0 rounded-lg object-cover" draggable={false} />
+                                                <GameCover title={g.title} src={cardImageUrl(g.image, 260)} width={64} height={48} loading="lazy" decoding="async" className="h-12 w-16 shrink-0 rounded-lg object-cover" draggable={false} />
                                                 <span className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold text-color_text">{g.title}</span>
                                                 <span className="shrink-0 rounded-full bg-color_accent px-3 py-1 text-sm font-semibold text-white dark:text-background">▶ {c.play}</span>
                                             </Link>

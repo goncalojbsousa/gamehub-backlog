@@ -1,5 +1,6 @@
 'use client'
 
+import { GameCover } from '@/src/components/play/game-cover';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import type { LaunchPick } from './shared';
@@ -453,10 +454,9 @@ export default function Stage({
                               className="group absolute flex flex-col items-center gap-0.5 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                               data-testid="chip-launch-cover"
                           >
-                              {/* eslint-disable-next-line @next/next/no-img-element -- remote cover, sized by cardImageUrl */}
-                              <img
+                              <GameCover
                                   src={g.image}
-                                  alt=""
+                                  title={g.title}
                                   width={t.w}
                                   height={t.h}
                                   decoding="async"

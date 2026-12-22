@@ -36,6 +36,8 @@ function isPlan(value: unknown): value is LegacyPlan {
 
 export async function migrateLegacyStorage(playerId: string, storage: Storage | null = safeLocalStorage()): Promise<boolean> {
     if (!storage) return false;
+    // Moved once already, as on nearly every visit: a read is enough (see getOrCreateGuest).
+    if (await inTx(['meta'], 'readonly', (tx) => req(tx.objectStore('meta').get(META_KEY)))) return false;
     return inTx(['meta', 'recent', 'plans'], 'readwrite', async (tx) => {
         const meta = tx.objectStore('meta');
         if (await req(meta.get(META_KEY))) return false;

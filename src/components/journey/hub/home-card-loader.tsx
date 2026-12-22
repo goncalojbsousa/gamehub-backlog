@@ -10,7 +10,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { authHeaders } from '@/src/lib/player/sync';
+import { fetchMyShip } from './my-ship';
 import type { JourneyPayload } from './model';
 
 const JourneyHomeCard = dynamic(() => import('./home-card').then((m) => m.JourneyHomeCard), { ssr: false });
@@ -33,8 +33,7 @@ export function JourneyHomeCardLoader() {
         }
         let cancelled = false;
         const run = () => {
-            void fetch('/api/journey', { credentials: 'same-origin', cache: 'no-store', headers: identity.kind === 'guest' ? authHeaders(identity) : {} })
-                .then((r) => (r.ok ? (r.json() as Promise<JourneyPayload>) : null))
+            void fetchMyShip(identity)
                 .then((d) => {
                     if (cancelled) return;
                     setData(d);

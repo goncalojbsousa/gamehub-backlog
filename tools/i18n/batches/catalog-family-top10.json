@@ -1,0 +1,6 @@
+{
+  "card.plays": ["{n} lượt", "{n} plays", "{n} 次游玩", "{n} partidas", "{n} बार खेला गया", "{n} مرة لعب", "{n} parties", "{n} partidas", "Сыграно: {n}", "{n} プレイ", "{n}회 플레이", "{n} partite"],
+  "home.groupTop.family": ["Top 10 nhà mình", "Our family's Top 10", "我家的前 10 名", "El Top 10 de casa", "हमारे परिवार के टॉप 10", "أفضل 10 في عائلتنا", "Le Top 10 de la famille", "O Top 10 da família", "Топ-10 нашей семьи", "わが家のトップ10", "우리 가족 톱 10", "La Top 10 di casa"],
+  "home.groupTop.friends": ["Top 10 nhóm mình", "Our group's Top 10", "我们小组的前 10 名", "El Top 10 del grupo", "हमारे ग्रुप के टॉप 10", "أفضل 10 في مجموعتنا", "Le Top 10 du groupe", "O Top 10 do grupo", "Топ-10 нашей группы", "グループのトップ10", "우리 그룹 톱 10", "La Top 10 del gruppo"],
+  "home.groupTop.sub": ["{name}, chơi nhiều nhất 7 ngày qua", "{name}, most played in the last 7 days", "{name}，近 7 天玩得最多", "{name}, lo más jugado en 7 días", "{name}, पिछले 7 दिनों में सबसे ज़्यादा खेले गए", "{name}، الأكثر لعبًا خلال 7 أيام", "{name}, les plus joués depuis 7 jours", "{name}, os mais jogados em 7 dias", "{name}: чаще всего за 7 дней", "{name}・この7日間でよく遊んだゲーム", "{name}, 최근 7일간 가장 많이 한 게임", "{name}, i più giocati negli ultimi 7 giorni"]
+}

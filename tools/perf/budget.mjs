@@ -56,6 +56,8 @@ const BUDGETS = {
     '/chip/home/page': 175,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
+    // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
+    '/chip/station/page': 175,
     // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
     '/chip/family/page': 165,
     // Gia đình & Kids (20/12/2026): two static SVG files for the hero, five game rails (GameRail, as on the home page),

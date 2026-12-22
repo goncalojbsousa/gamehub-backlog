@@ -6480,6 +6480,12 @@ const it: Catalogue = {
         "I tuoi voti (0–100)",
     "jam.ad.judge.average":
         "Media di {n} giudici: {judge} · tema {theme}",
+    "nav.chip.station":
+        "Stazione",
+    "seo.chipStation.title":
+        "Stazione 9KShip",
+    "seo.chipStation.description":
+        "L’hangar della nave di Chip all’inizio è buio e in disordine. Gioca e tutto si ripara: le luci, il telescopio, il tavolo della mappa stellare. Gratis, niente in vendita.",
     "jam.ad.panel.title":
         "Giuria",
     "jam.ad.panel.public":
@@ -6518,6 +6524,30 @@ const it: Catalogue = {
         "Passeggiata al mercato del Jam9K di Natale",
     "badge.jamMarketXmas.desc":
         "Completa un round in {target} giochi diversi del Game Jam di Natale 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Aperto ora",
+    "nav.pin.play":
+        "Si gioca ora",
+    "nav.pin.live":
+        "In corso",
+    "nav.pin.jamChristmas":
+        "Game Jam di Natale",
+    "nav.pin.jamTet":
+        "Game Jam del Capodanno Lunare",
+    "nav.pin.christmas":
+        "Stagione di Natale",
+    "nav.pin.tet":
+        "Capodanno lunare",
+    "card.plays":
+        "{n} partite",
+    "home.groupTop.family":
+        "La Top 10 di casa",
+    "home.groupTop.friends":
+        "La Top 10 del gruppo",
+    "home.groupTop.sub":
+        "{name}, i più giocati negli ultimi 7 giorni",
     "card.smooth":
         "Gira fluido sul tuo dispositivo",
     "xp.view.knowledge":

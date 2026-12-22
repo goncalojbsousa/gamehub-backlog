@@ -5,6 +5,7 @@
  * and who is a parent. A child's play time and day limit are in the parents' room at the top (parent-room.tsx).
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { card, primary, secondary } from '../friends/friends-shared';
 import { put, useFamilyCopy } from './copy';
@@ -44,8 +45,7 @@ export function FamilyPanel({ family }: { family: Family }) {
                 <ul className="mt-2 divide-y divide-border_detail">
                     {view.gifts.filter((g) => g.game).map((g) => (
                         <li key={g.id} className="flex items-center gap-3 py-3">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={g.game!.image} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                            <GameCover title={g.game!.title} src={g.game!.image} loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                             <span className="min-w-0 flex-1">
                                 <Link href={`${playPath(g.game!.id)}`} className="block truncate font-medium text-color_text hover:underline">{g.game!.title}</Link>
                                 <span className="block truncate text-xs text-color_text_sec">{put(g.sent ? c.giftTo : c.giftFrom, g.sent ? g.to : g.from)} · {c.notes[g.note]}</span>

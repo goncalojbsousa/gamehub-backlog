@@ -17,6 +17,7 @@ import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
 import dynamic from "next/dynamic";
+import { optional } from "@/src/lib/perf/optional";
 import { Suspense, type ReactNode } from "react";
 // H1 · J3: the journey card and its loader load after the page, never in the first bundle.
 const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub/home-card-loader").then((m) => m.JourneyHomeCardLoader), { ssr: false });
@@ -25,7 +26,8 @@ const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub
 // group strip, and the daily card, whose placeholder is in the HTML as before.
 const FamilyInbox = dynamic(() => import("@/src/components/home/family-inbox").then((m) => m.FamilyInbox), { ssr: false });
 const GroupStripLoader = dynamic(() => import("@/src/components/home/group-strip-loader").then((m) => m.GroupStripLoader), { ssr: false });
-const DailyCard = dynamic(() => import("@/src/components/daily/daily-card").then((m) => m.DailyCard), {
+// "Chip nhờ" (doc 75): the challenge and the next Journey mark as Chip's cards, and the level-up check.
+const HomeAsks = dynamic(() => optional(import("@/src/components/chip-ask/home-asks").then((m) => m.HomeAsks)), {
   ssr: false,
   loading: () => <DailySkeleton compact />,
 });
@@ -144,7 +146,7 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           </Suspense>
           <div className="mb-8 sm:mb-16">
             <Suspense>
-              <HomeShelves data={shelves} lobby={lobby} daily={<DailyCard compact />} />
+              <HomeShelves data={shelves} lobby={lobby} daily={<HomeAsks />} />
             </Suspense>
           </div>
 

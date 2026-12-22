@@ -6480,6 +6480,12 @@ const hi: Catalogue = {
         "आपके अंक (0–100)",
     "jam.ad.judge.average":
         "{n} निर्णायकों का औसत: {judge} · थीम {theme}",
+    "nav.chip.station":
+        "स्टेशन",
+    "seo.chipStation.title":
+        "9KShip स्टेशन",
+    "seo.chipStation.description":
+        "Chip के यान का हैंगर शुरू में अँधेरा और बिखरा हुआ है। गेम खेलो और चीज़ें ठीक होती जाएँगी: बत्ती, दूरबीन, तारा-मानचित्र की मेज़। मुफ़्त, कुछ बिकता नहीं।",
     "jam.ad.panel.title":
         "निर्णायक मंडल",
     "jam.ad.panel.public":
@@ -6518,6 +6524,30 @@ const hi: Catalogue = {
         "क्रिसमस Jam9K बाज़ार की सैर",
     "badge.jamMarketXmas.desc":
         "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "card.studio":
+        "स्टूडियो {name}",
+    "nav.pin.open":
+        "अभी खुला है",
+    "nav.pin.play":
+        "अभी खेलें",
+    "nav.pin.live":
+        "अभी चल रहा है",
+    "nav.pin.jamChristmas":
+        "क्रिसमस गेम जैम",
+    "nav.pin.jamTet":
+        "टेट गेम जैम",
+    "nav.pin.christmas":
+        "क्रिसमस का मौसम",
+    "nav.pin.tet":
+        "चंद्र नव वर्ष",
+    "card.plays":
+        "{n} बार खेला गया",
+    "home.groupTop.family":
+        "हमारे परिवार के टॉप 10",
+    "home.groupTop.friends":
+        "हमारे ग्रुप के टॉप 10",
+    "home.groupTop.sub":
+        "{name}, पिछले 7 दिनों में सबसे ज़्यादा खेले गए",
     "card.smooth":
         "आपके डिवाइस पर आराम से चलता है",
     "xp.view.knowledge":

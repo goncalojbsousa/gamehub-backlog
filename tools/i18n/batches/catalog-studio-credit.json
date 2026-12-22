@@ -1,0 +1,10 @@
+{
+  "card.studio": ["Studio {name}", "Studio {name}", "{name} 工作室", "Estudio {name}", "स्टूडियो {name}", "استوديو {name}", "Studio {name}", "Estúdio {name}", "Студия {name}", "{name} スタジオ", "{name} 스튜디오", "Studio {name}"],
+  "nav.pin.open": ["Đang mở", "Open now", "开放中", "Abierto", "अभी खुला है", "مفتوح الآن", "Ouvert", "Aberto agora", "Открыт", "受付中", "접수 중", "Aperto ora"],
+  "nav.pin.play": ["Đang chơi", "Play now", "正在进行", "A jugar", "अभी खेलें", "العب الآن", "À jouer", "Jogue agora", "Можно играть", "プレイ期間中", "플레이 기간", "Si gioca ora"],
+  "nav.pin.live": ["Đang diễn ra", "On now", "进行中", "En curso", "अभी चल रहा है", "جارٍ الآن", "En cours", "Acontecendo agora", "Идёт сейчас", "開催中", "진행 중", "In corso"],
+  "nav.pin.jamChristmas": ["Game Jam Giáng Sinh", "Christmas Game Jam", "圣诞游戏节", "Game Jam de Navidad", "क्रिसमस गेम जैम", "جام ألعاب الميلاد", "Game Jam de Noël", "Game Jam de Natal", "Рождественский геймджем", "クリスマス・ゲームジャム", "크리스마스 게임잼", "Game Jam di Natale"],
+  "nav.pin.jamTet": ["Game Jam Tết", "Lunar New Year Game Jam", "春节游戏节", "Game Jam del Año Nuevo Lunar", "टेट गेम जैम", "جام ألعاب تيت", "Game Jam du Têt", "Game Jam do Ano Novo Lunar", "Геймджем Тет", "テト・ゲームジャム", "설 게임잼", "Game Jam del Capodanno Lunare"],
+  "nav.pin.christmas": ["Mùa Giáng Sinh", "Christmas Season", "圣诞季", "Temporada Navideña", "क्रिसमस का मौसम", "موسم عيد الميلاد", "Saison de Noël", "Temporada de Natal", "Рождественский сезон", "クリスマスシーズン", "성탄 시즌", "Stagione di Natale"],
+  "nav.pin.tet": ["Mùa Tết", "Lunar New Year", "春节", "Año Nuevo Lunar", "चंद्र नव वर्ष", "رأس السنة القمرية", "Nouvel An lunaire", "Ano Novo Lunar", "Лунный Новый год", "旧正月", "설날", "Capodanno lunare"]
+}

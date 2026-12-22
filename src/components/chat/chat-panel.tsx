@@ -1,5 +1,6 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { usePhoneLayout, useScrollLock, useVisibleBox, type VisibleBox } from '@/src/lib/mobile/use-visible-box';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -406,10 +407,9 @@ function BotTurn({
                                 href={`${playPath(p.id)}`}
                                 className="group flex items-center gap-3 overflow-hidden rounded-xl border border-border_detail bg-color_sec p-1.5 pr-3 transition hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
                             >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <GameCover
                                     src={cardImageUrl(p.image, 320)}
-                                    alt=""
+                                    title={p.title}
                                     width={i === 0 ? 128 : 64}
                                     height={i === 0 ? 96 : 48}
                                     loading="lazy"

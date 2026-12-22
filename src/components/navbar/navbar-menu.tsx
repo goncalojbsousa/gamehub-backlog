@@ -8,6 +8,7 @@ import { PlayIcon } from "@/src/components/svg/navigation/play-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NAV_ITEMS, type NavHref } from "@/src/lib/activeNav";
 import { jamPath, jamsShown } from "@/src/lib/jams/rules";
+import { pinnedEvent } from "@/src/lib/events/pinned";
 import ThemeToggle from "@/src/components/theme-toggle";
 import ChipMenu from "@/src/components/navbar/chip-menu";
 
@@ -58,7 +59,8 @@ export default function NavbarMenu({
     // On one of Chip's pages his group is open already.
     const [chipOpen, setChipOpen] = useState(active === '/chip');
     // Docs 70, 73 · the game jams on now, right under "Sự kiện" (this panel only draws in the browser).
-    const [jams] = useState(() => jamsShown(new Date()));
+    const [pin] = useState(() => pinnedEvent(new Date()));
+    const [jams] = useState(() => jamsShown(new Date()).filter((j) => jamPath(j) !== pin?.href));
 
     useEffect(() => {
         const outside = (e: MouseEvent) => {
@@ -89,6 +91,16 @@ export default function NavbarMenu({
         <div className="absolute top-full left-0 right-0 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-color_sec shadow-xl border-b border-border_detail z-50" ref={panel} id="navbar-menu">
             <div className="container mx-auto px-4 py-4">
                 <div className="flex flex-col gap-1 sm:grid sm:grid-cols-2 sm:gap-2">
+                    {/* The event on now, first and in words (owner 22/12/2026): no countdown, no red dot. */}
+                    {pin ? (
+                        <Link href={pin.href} onClick={() => onClose()} data-testid="menu-pin" className={`${row} border border-border_detail bg-color_main font-semibold text-color_text hover:bg-color_hover sm:col-span-2`}>
+                            <span aria-hidden="true" className="me-3 flex h-5 w-5 shrink-0 items-center justify-center text-lg">{pin.emoji}</span>
+                            <span className="min-w-0">
+                                {t(pin.name)}
+                                <span className="font-normal text-color_text_sec"> · {t(pin.status)}</span>
+                            </span>
+                        </Link>
+                    ) : null}
                     {NAV_ITEMS.map((item) =>
                         item.href === '/chip' ? (
                             // Chip: a group that opens in place (his pages and two features), full width.

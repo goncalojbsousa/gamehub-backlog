@@ -7,6 +7,7 @@
  * Guests see their own device's profile; no one else can.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -122,8 +123,7 @@ export function MySkillsView() {
                                 <li key={g.slug}>
                                     <Link href={`${playPath(g.slug)}`} className="group block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                                         <span className="relative block aspect-[4/3] overflow-hidden rounded-lg bg-border_detail">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={cardImageUrl(g.image, 320)} alt="" loading="lazy" decoding="async" width={320} height={240} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
+                                            <GameCover title={gameTitle(g, t)} src={cardImageUrl(g.image, 320)} loading="lazy" decoding="async" width={320} height={240} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
                                         </span>
                                         <span className="mt-1 line-clamp-2 block text-xs font-medium text-color_text">{gameTitle(g, t)}</span>
                                     </Link>

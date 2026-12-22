@@ -6480,6 +6480,12 @@ const ar: Catalogue = {
         "درجاتك (0–100)",
     "jam.ad.judge.average":
         "متوسط {n} محكّمين: {judge} · الموضوع {theme}",
+    "nav.chip.station":
+        "المحطة",
+    "seo.chipStation.title":
+        "محطة 9KShip",
+    "seo.chipStation.description":
+        "تبدأ حظيرة سفينة Chip مظلمة وفوضوية. العب لتُصلَح الأشياء: الأضواء والتلسكوب وطاولة خريطة النجوم. مجانًا، ولا شيء للبيع.",
     "jam.ad.panel.title":
         "لجنة التحكيم",
     "jam.ad.panel.public":
@@ -6518,6 +6524,30 @@ const ar: Catalogue = {
         "جولة في سوق Jam9K للميلاد",
     "badge.jamMarketXmas.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
+    "card.studio":
+        "استوديو {name}",
+    "nav.pin.open":
+        "مفتوح الآن",
+    "nav.pin.play":
+        "العب الآن",
+    "nav.pin.live":
+        "جارٍ الآن",
+    "nav.pin.jamChristmas":
+        "جام ألعاب الميلاد",
+    "nav.pin.jamTet":
+        "جام ألعاب تيت",
+    "nav.pin.christmas":
+        "موسم عيد الميلاد",
+    "nav.pin.tet":
+        "رأس السنة القمرية",
+    "card.plays":
+        "{n} مرة لعب",
+    "home.groupTop.family":
+        "أفضل 10 في عائلتنا",
+    "home.groupTop.friends":
+        "أفضل 10 في مجموعتنا",
+    "home.groupTop.sub":
+        "{name}، الأكثر لعبًا خلال 7 أيام",
     "card.smooth":
         "تعمل بسلاسة على جهازك",
     "xp.view.knowledge":

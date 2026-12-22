@@ -7,6 +7,7 @@
  * the bottom. No coordinates, no member names, no join button, no invite code.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
@@ -155,8 +156,7 @@ export function VisitView({ id }: { id: string }) {
                             <li key={g.slug} className="min-w-0">
                                 <Link href={`${playPath(g.slug)}`} className="block overflow-hidden rounded-xl border border-border_detail bg-color_sec">
                                     {/* Catalogue covers come from the game hosts at their own size. */}
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={g.image} alt="" loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-slate-800 object-cover" />
+                                    <GameCover title={gameTitle(g, t)} src={g.image} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-slate-800 object-cover" />
                                     <span className="block truncate px-2 py-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
                                 </Link>
                             </li>

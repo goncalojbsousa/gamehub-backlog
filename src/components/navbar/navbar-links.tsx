@@ -14,6 +14,7 @@ import dynamic from "next/dynamic";
 import { useOptionalPlayer } from "@/src/context/playerContext";
 import type NavbarMenuType from "@/src/components/navbar/navbar-menu";
 import type ChipMenuType from "@/src/components/navbar/chip-menu";
+import type NavbarPinType from "@/src/components/navbar/navbar-pin";
 
 /** D3b: the guest age sheet loads only when "Tuổi của bạn" is tapped. */
 const GuestAgeAsk = dynamic(() => import("@/src/components/age/guest-age-ask").catch(() => ({ default: () => null })), { ssr: false });
@@ -33,6 +34,7 @@ const ACTIVE = "bg-color_accent font-semibold text-white shadow-sm dark:text-bac
  */
 const loadMenu = () => import("@/src/components/navbar/navbar-menu").then((m) => m.default);
 const loadChipMenu = () => import("@/src/components/navbar/chip-menu").then((m) => m.default);
+const loadPin = () => import("@/src/components/navbar/navbar-pin").then((m) => m.default);
 type MenuPanel = typeof NavbarMenuType;
 type ChipPanel = typeof ChipMenuType;
 
@@ -80,6 +82,7 @@ export const NavbarLinks = () => {
     const menuIconRef = useRef<HTMLDivElement>(null);
     const [Menu, getMenu] = useLater<MenuPanel>(loadMenu);
     const [ChipList, getChipList] = useLater<ChipPanel>(loadChipMenu);
+    const [Pin, getPin] = useLater<typeof NavbarPinType>(loadPin);
     /** The Chip dropdown: closed, or open with its first or last entry focused. */
     const [chipOpen, setChipOpen] = useState<'first' | 'last' | null>(null);
     const chipBox = useRef<HTMLDivElement>(null);
@@ -90,8 +93,9 @@ export const NavbarLinks = () => {
         idle(() => {
             getMenu();
             getChipList();
+            getPin();
         });
-    }, [getMenu, getChipList]);
+    }, [getMenu, getChipList, getPin]);
 
     const closeMenu = useCallback((back?: boolean) => {
         setIsMobileMenuOpen(false);
@@ -198,6 +202,8 @@ export const NavbarLinks = () => {
                     )}
                 </button>
             </div>
+
+            {Pin ? <Pin /> : null}
 
             {/* MENU MOBILE (navbar-menu.tsx) */}
             {isMobileMenuOpen && Menu ? (
