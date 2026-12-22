@@ -1,7 +1,7 @@
 -- Hội làm game (20261222120000_game_jam): Giáng Sinh 2026 và Tết 2027 đã seed đúng mốc giờ Việt Nam; một bài một studio;
 -- chặn ngoài khung nhận bài và khi đủ bài; chỉ admin duyệt, ghi điểm, tính điểm, công bố; công thức
 -- điểm §7 (phân vị, ngưỡng người chơi, loại lượt của studio, tài khoản mới, lượt có cờ, tối đa 60
--- phút, D7 chỉ người chơi lần đầu tới hạn); huy hiệu "Đi chợ Jam Tết".
+-- phút, D7 chỉ người chơi lần đầu tới hạn); huy hiệu "Đi chợ Jam9K Tết".
 
 -- Một người chơi mở và chơi một game vào ngày p_day (20:00 giờ Việt Nam), tạo từ trước đó 3 ngày.
 create or replace function pg_temp.play(p_slug text, p_player uuid, p_day date, p_ms int, p_type text default 'PLAY_TIME', p_flags int default 0) returns void language plpgsql as $f$

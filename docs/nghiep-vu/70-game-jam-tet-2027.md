@@ -97,7 +97,7 @@ Luật sự kiện hiện tại ghi "không giải thưởng tiền", và nhà t
 - Admin rà phiếu trước khi công bố (nhiều tài khoản cùng thiết bị, đột biến); phiếu gian lận bị loại, bài cố ý cày phiếu bị loại khỏi mọi giải.
 - Phần bình chọn **không cộng vào** điểm jam ở §7: là giải riêng, như Community Choice của RUN.
 
-Người chơi không có giải, chỉ có một huy hiệu nhỏ "Đi chợ Jam Tết" khi chơi xong một lượt ở 5 game jam khác nhau. Không chuỗi ngày, không đếm ngược gây sốt ruột, không đổi điểm lấy quà.
+Người chơi không có giải, chỉ có một huy hiệu nhỏ "Đi chợ Jam9K Tết" khi chơi xong một lượt ở 5 game jam khác nhau. Không chuỗi ngày, không đếm ngược gây sốt ruột, không đổi điểm lấy quà.
 
 ## 7. Chấm điểm
 
@@ -197,14 +197,23 @@ Một migration cho cả tính năng: `prisma/migrations/20261222120000_game_jam
 
 `G9K_JAM_DEMO=<thời điểm>` lúc build **và** lúc start, ví dụ `2026-12-23T09:00:00+07:00` (đang nhận bài) hay `2027-01-10T12:00:00+07:00` (đang chơi, có bài mẫu bịa). Không bao giờ đọc trên Vercel. `tests/mobile/game-jam.test.mjs` nhận cùng biến; thêm `JAM_SHOTS=docs/screenshots/game-jam` để chụp.
 
-## 12. Bàn giao cho đợt B (hạn 05/01/2027; bình chọn cần trước 08/01)
+## 12. Đợt B
 
-- API và giao diện bình chọn. Trigger trả lỗi `jam.vote_closed`, `vote_entry`, `vote_new_account`, `vote_own`, `vote_not_played`, `vote_banned`; hai phiếu một ngày là `P2002`. Thêm các mã này vào `jamError` trong `src/lib/jams/server.ts`. Trang admin rà và loại phiếu.
-- Trang hội đã hứa giải "Người chơi chọn" và bình chọn trong khung chơi, nên phần này phải xong trước 08/01/2027.
-- Lưới bài đã vẽ được từ ngày chơi đầu; còn trang riêng của từng bài, **ghi tên thành viên** và **link chơi thử riêng** (§5). Hai điều này chưa có, nên trang hội chưa nói tới.
-- Ban giám khảo: đã có dữ liệu và luật (§11), chưa có màn hình. Cần: admin mời và gỡ giám khảo, màn hình chấm và kiểm chứng cho giám khảo, khai tránh, tên và giới thiệu trên trang hội. Trang hội đã nói về ban giám khảo 3 người và việc kiểm chứng kiến thức; tên giám khảo vẫn ghi "Ban giám khảo Game9K". Cần xong trước đợt QA 05/01/2027. Mã lỗi: `jam_judge_only`, `jam_recused`.
-- Huy hiệu người chơi: hiện chỉ có "Đi chợ Jam Tết" cho hội Tết. Hội Giáng Sinh chưa có tên huy hiệu, chờ chủ dự án chọn; trang chưa nhắc tới.
-- Huy hiệu studio và thẻ trang chủ cho bài thắng giải.
+Không có migration mới.
+
+### Đã làm (22/12/2026)
+
+- **Bình chọn (§6a):** ô "Bầu Người chơi chọn" trên trang hội trong khung chơi. Chỉ hiện game người chơi đã chơi hết một lượt; không hiện số phiếu. API `/api/jams/<slug>/votes`. Admin rà phiếu ngay dưới khối của hội: tài khoản mới nhất đứng đầu, kèm số game đã chơi và số phiếu, có nút loại và tính lại.
+- **Ban giám khảo (§7a):** admin mời bằng email tài khoản Game9K, chọn vai trò, viết giới thiệu. Bàn giám khảo ở `/jams/<slug>/judging` (tiếng Việt và tiếng Anh, không cho máy tìm kiếm): chấm hai điểm, kiểm chứng, khai tránh. Giám khảo chỉ thấy điểm của mình, không thấy số liệu người chơi. Có người trong ban thì trang hội hiện tên và giới thiệu.
+- **Tên thành viên (§5):** thẻ bài dự ghi `@tên người dùng` của thành viên studio, không ghi tên thật; câu này có trong luật trên trang.
+- **Huy hiệu người chơi:** "Đi chợ Jam9K Giáng Sinh" và "Đi chợ Jam9K Tết" (chủ dự án chọn 22/12/2026; chữ "Jam9K" giữ nguyên ở 12 ngôn ngữ). Chơi xong một lượt ở 5 game khác nhau của hội. Tên chỉ nằm ở khoá dịch `badge.jamMarketXmas.name` và `badge.jamMarket.name`.
+- Test `tests/player/jam-voting-judging.test.ts` chạy đúng truy vấn của Prisma trên database tạm.
+
+### Còn lại
+
+- **Link chơi thử riêng** (§5): chỉ thành viên studio mở được. Chưa có, trang chưa nhắc.
+- **Huy hiệu studio, thẻ trang chủ cho bài thắng giải, nhãn "Người chơi chọn"** trên trang kết quả: cần trước 23/01/2027.
+- Phiếu từ **cùng một thiết bị**: hệ thống chưa lưu dấu thiết bị của tài khoản, nên admin xem theo ngày tạo tài khoản và số game đã chơi.
 
 ### Chỗ dễ sai
 

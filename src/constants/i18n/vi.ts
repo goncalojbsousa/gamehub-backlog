@@ -6429,7 +6429,7 @@ const vi = {
     "jam.err.otherJam":
         "Game này đã dự một hội khác. Hãy gửi một game khác.",
     "badge.jamMarket.name":
-        "Đi chợ Jam Tết",
+        "Đi chợ Jam9K Tết",
     "badge.jamMarket.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Tết 2027.",
     "jam.ad.onlyJam":
@@ -6488,6 +6488,44 @@ const vi = {
         "Điểm của bạn (0–100)",
     "jam.ad.judge.average":
         "TB {n} giám khảo: {judge} · chủ đề {theme}",
+    "jam.ad.panel.title":
+        "Ban giám khảo",
+    "jam.ad.panel.public":
+        "Tên trên tài khoản và lời giới thiệu hiện công khai trên trang hội. Chỉ thêm khi người đó đã đồng ý.",
+    "jam.ad.panel.email":
+        "Email tài khoản Game9K",
+    "jam.ad.panel.bio":
+        "Giới thiệu ngắn",
+    "jam.ad.panel.role.SCORE":
+        "Chấm điểm",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Kiểm chứng",
+    "jam.ad.panel.role.BOTH":
+        "Chấm và kiểm chứng",
+    "jam.ad.panel.save":
+        "Thêm hoặc cập nhật",
+    "jam.ad.panel.remove":
+        "Gỡ khỏi ban",
+    "jam.ad.panel.noUser":
+        "Chưa có tài khoản Game9K với email này.",
+    "jam.ad.panel.open":
+        "Mở bàn giám khảo",
+    "jam.ad.panel.scored":
+        "đã chấm {n} bài",
+    "jam.ad.votes.title":
+        "Phiếu \"Người chơi chọn\"",
+    "jam.ad.votes.lead":
+        "Tài khoản mới nhất đứng đầu. Loại phiếu gian lận trước khi công bố.",
+    "jam.ad.votes.voter":
+        "tạo {date} · đã chơi {games} game · {votes} phiếu",
+    "jam.ad.votes.void":
+        "Loại",
+    "jam.ad.votes.restore":
+        "Tính lại",
+    "badge.jamMarketXmas.name":
+        "Đi chợ Jam9K Giáng Sinh",
+    "badge.jamMarketXmas.desc":
+        "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
 };
 
 export type TranslationKey = keyof typeof vi;
