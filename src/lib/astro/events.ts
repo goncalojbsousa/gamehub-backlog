@@ -15,6 +15,7 @@
  * each kind with the published time and writes the error down (mục 18).
  */
 
+import { PRESENCE_WINDOW_MS } from './time-left';
 import { centuries, longitude, moonFromEarth, planetPosition, distance, type PlanetId, type Vec3 } from '@/src/lib/journey/ephemeris';
 import type { StageId } from '@/src/lib/journey/stages';
 import { ALIGN_DEG, PARADE_MIN, arcSpread, bestAlignment, helioLongitude } from './align';
@@ -45,7 +46,7 @@ export interface AstroEvent {
     vietnam?: boolean;
     /** How far the computed time may be from the published one, minutes (from the tests). */
     errorMin: number;
-    /** Shown from this day on, with its countdown. */
+    /** Shown from this day on, with the days and hours left. */
     announceAt: string;
 }
 
@@ -262,7 +263,7 @@ export function findAstroEvent(id: string, now: Date = new Date()): AstroEvent |
 export const isAstroId = (v: string) => /^[a-z-]{4,40}-\d{8}$/.test(v);
 
 /** "Tôi đã ở đó": the 3D scene opened within this long of the moment (checked by the server's clock). */
-export const PRESENCE_WINDOW_MS = 10 * 60_000;
+export { PRESENCE_WINDOW_MS };
 
 export function inPresenceWindow(event: Pick<AstroEvent, 'at'>, now: Date): boolean {
     return Math.abs(now.getTime() - Date.parse(event.at)) <= PRESENCE_WINDOW_MS;

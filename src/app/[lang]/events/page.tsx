@@ -39,7 +39,7 @@ export default async function EventsPage({ params }: { params: Promise<{ lang?: 
             {/* S11 · The day the page was built for: the spotlight and the season's headline game are in the HTML. */}
             {/* Docs 70, 73 · Game jams, drawn on the server, under the season's headline game. */}
             <EventsHub picks={picks} initialDay={vnDay()} jams={<JamShelves locale={locale} className="mb-6" />} />
-            {/* A2 · Hẹn giờ thiên văn: real events worked out ahead, a countdown for each one announced. */}
+            {/* A2 · Hẹn giờ thiên văn: real events worked out ahead, with the days and hours left. */}
             <div className="mt-10">
                 <AstroCalendar events={calendar} />
             </div>

@@ -1,44 +1,51 @@
 'use client';
 
 /**
- * A2 · The countdown of an appointment. Ticks once a second from the device clock; it is only a
- * reminder: whether someone "was there" is decided by the server's clock, never by this one.
+ * A2 · The time left until an appointment, in days and hours (minutes in the last hour, never
+ * seconds). Read once a minute from the device clock; it is only a reminder: whether someone
+ * "was there" is decided by the server's clock, never by this one.
  */
 
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { timeLeft, unitsText } from '@/src/lib/astro/time-left';
 
-export function useNow(everyMs = 1000): number | null {
+const MINUTE = 60_000;
+
+/** Now (ms), read as each minute starts and when the tab is shown again; null before mount. */
+export function useNow(): number | null {
     const [now, setNow] = useState<number | null>(null);
     useEffect(() => {
-        setNow(Date.now());
-        const id = window.setInterval(() => setNow(Date.now()), everyMs);
-        return () => window.clearInterval(id);
-    }, [everyMs]);
+        let id = 0;
+        // As each clock minute starts, so every line on the page changes together.
+        const read = () => {
+            window.clearTimeout(id);
+            const at = Date.now();
+            setNow(at);
+            id = window.setTimeout(read, MINUTE - (at % MINUTE));
+        };
+        const onShow = () => {
+            if (document.visibilityState === 'visible') read();
+        };
+        read();
+        document.addEventListener('visibilitychange', onShow);
+        return () => {
+            window.clearTimeout(id);
+            document.removeEventListener('visibilitychange', onShow);
+        };
+    }, []);
     return now;
 }
 
-export function splitMs(ms: number): { d: number; h: number; m: number; s: number } {
-    const t = Math.max(0, Math.floor(ms / 1000));
-    return { d: Math.floor(t / 86400), h: Math.floor((t % 86400) / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
-}
-
-/** "12 ngày 03:04:05", "Đang diễn ra" within ±10 minutes, "Đã qua" after. */
+/** "Còn 3 ngày 4 giờ", "Còn 25 phút", "Đang diễn ra" within ±10 minutes, "Đã qua" after. */
 export function Countdown({ at, className = '' }: { at: string; className?: string }) {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const now = useNow();
-    if (now === null) return <span className={`tabular-nums ${className}`} aria-hidden>—</span>;
-    const left = Date.parse(at) - now;
-    if (Math.abs(left) <= 10 * 60_000) return <span className={`font-bold text-emerald-600 dark:text-emerald-400 ${className}`}>{t('astro.live')}</span>;
-    if (left < 0) return <span className={`text-color_text_sec ${className}`}>{t('astro.past')}</span>;
-    const { d, h, m, s } = splitMs(left);
-    const p = (n: number) => String(n).padStart(2, '0');
-    return (
-        <span className={`tabular-nums ${className}`} role="timer" aria-live="off">
-            {d > 0 ? `${t('astro.days', { n: d })} ` : ''}
-            {p(h)}:{p(m)}:{p(s)}
-        </span>
-    );
+    if (now === null) return <span className={className} aria-hidden>—</span>;
+    const left = timeLeft(Date.parse(at) - now);
+    if (left === 'live') return <span className={`font-bold text-emerald-600 dark:text-emerald-400 ${className}`}>{t('astro.live')}</span>;
+    if (left === 'past') return <span className={`text-color_text_sec ${className}`}>{t('astro.past')}</span>;
+    return <span className={className}>{t('astro.left', { time: unitsText(left, locale) })}</span>;
 }
 
 /** "19/02/2027 22:42" in Vietnam time, whatever the device's zone. */
