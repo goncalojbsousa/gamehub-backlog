@@ -53,7 +53,7 @@ Mã: `src/lib/chip/station.ts`. Thứ tự trong bảng là thứ tự trên tra
 
 **Cặp kính:** kính hiển vi và kính thiên văn là hai đầu của thang kích thước. Ở thẻ của cả hai món, Chip nói: "Từ một giọt nước tới cả Hệ Mặt Trời, thứ nào mình cũng muốn ngắm!"
 
-**Ngoài đời dùng để làm gì:** thẻ của mỗi món có một dòng "Ngoài đời: …" đúng khoa học, ví dụ kính thiên văn "gom ánh sáng để thấy vật ở rất xa, như Mặt Trăng và các hành tinh". 9KCar được ghi rõ là xe trong trò chơi. Mô hình Hệ Mặt Trời ghi rõ kích thước và khoảng cách không theo tỉ lệ thật. Câu chữ khoa học cần chuyên gia đọc lại như mọi nội dung khác.
+**Ngoài đời dùng để làm gì:** thẻ của mỗi món có một dòng "Ngoài đời: …" đúng khoa học, ví dụ kính thiên văn "gom ánh sáng để thấy rõ hơn những vật ở rất xa", kèm lời nhắc không bao giờ nhìn Mặt Trời qua kính. 9KCar được ghi rõ là xe trong trò chơi. Mô hình Hệ Mặt Trời ghi rõ kích thước và khoảng cách không theo tỉ lệ thật. Phiên kiểm chứng đã đọc cả mười câu (22/12/2026): 7 đúng, 3 cần rõ hơn và đã sửa (kính thiên văn, cửa sổ, mô hình), 0 sai.
 
 Vì sao dừng ở chặng 2: tới nay mới mở hai chặng (`RELEASED_UP_TO = 2`). Đặt món ở chặng 3 trở đi thì người chơi đạt đủ XP vẫn phải chờ. Khi mở thêm chặng có thể thêm món; thêm món không làm mất món đã sửa.
 
