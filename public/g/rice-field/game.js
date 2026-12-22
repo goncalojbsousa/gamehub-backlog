@@ -317,7 +317,7 @@
         if (!paused) { t += dt; events(R.step(s, dt)); tick += dt; saved += dt; if (tick > 0.12) { tick = 0; refresh(); } if (saved > 5) { saved = 0; save(); } }
         if (paused && !$('veil').hidden && now % 3 > 1) return; // the field rests behind a still screen
         drawT += calm ? 0 : dt; var caps = [R.cap(s, 'leaf'), R.cap(s, 'root'), R.cap(s, 'stem')], from = performance.now();
-        field.draw(s, R, dt, drawT, $('foot').offsetHeight + 12, { weak: Math.min.apply(0, caps) < Math.max.apply(0, caps) * 0.8 ? R.weak(s) : '', still: calm });
+        field.draw(s, R, dt, drawT, $('foot').offsetHeight + 12, { top: $('sugar').parentNode.getBoundingClientRect().bottom - $('scene').getBoundingClientRect().top + 6, weak: Math.min.apply(0, caps) < Math.max.apply(0, caps) * 0.8 ? R.weak(s) : '', still: calm });
         slowFor = performance.now() - from > 11 ? slowFor + 1 : Math.max(0, slowFor - 0.2); if (slowFor > 40 && quality > 0.6) { quality -= 0.2; slowFor = 0; field.size(quality); }
     }
     document.addEventListener('visibilitychange', function () { if (document.hidden) { save(); hiddenAt = Date.now(); } else back(); });

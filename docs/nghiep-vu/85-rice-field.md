@@ -1,6 +1,6 @@
 # 85 · Chip Chăm Ruộng Lúa (Rice Field): idle nuôi một khóm lúa qua 120 ngày
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và tên**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh ảnh game top (mục 7). Phiên kiểm chứng đã soát 23 mục (21 đúng, 2 đã sửa); kiến thức vẫn **chờ tiến sĩ xác nhận** (tài liệu 85b).
+Trạng thái (22/12/2026): **chủ dự án đã duyệt ảnh và tên "Chip Chăm Ruộng Lúa"** (22/12/2026, phiên cha chuyển lời). Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh ảnh game top (mục 7). Phiên kiểm chứng đã soát 23 mục (21 đúng, 2 đã sửa); kiến thức vẫn **chờ tiến sĩ xác nhận** (tài liệu 85b).
 
 | | |
 | --- | --- |
@@ -9,7 +9,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Kỹ năng | LOGIC, phụ MATH |
 | Chủ đề | Sinh học 11, phần thực vật, ở cấp cả cây và cả ruộng. Loài: lúa *Oryza sativa* |
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng |
-| Tên đề xuất | **Chip Chăm Ruộng Lúa** / Chip and the Rice Field (đang dùng); Chip Và Hạt Thóc Giống / Chip and the Rice Seed; Chip Giữ Đồng Lúa Xanh / Chip Keeps the Paddy Green |
+| Tên đã duyệt | **Chip Chăm Ruộng Lúa** / Chip and the Rice Field. Đã cân nhắc: Chip Và Hạt Thóc Giống / Chip and the Rice Seed; Chip Giữ Đồng Lúa Xanh / Chip Keeps the Paddy Green |
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -164,11 +164,12 @@ Từng câu, nguồn và chỗ đơn giản hoá: `85b-nguon-khoa-hoc-cay-lua.md
 Tự nhận xét từ ảnh:
 
 - **Được:** cây lúa to, rõ, đổi hình hẳn qua sáu giai đoạn. Mặt cắt cho thấy cả rễ, nước và đất. Bốn vùng có bốn nền khác nhau. Dấu hiệu thiếu khoáng nhìn thấy trên cả ruộng.
-- **Còn yếu:** phút đầu cảnh khá trống vì mới có hạt nảy mầm. Trên điện thoại, ngọn lúa lúc trổ và chín chạm vào ô số đường. Hình 2D, không có nhân vật để yêu mến như game top. Khung chơi nhỏ trên điện thoại chỉ hiện được một hai dòng thẻ nuôi.
+- **Đã sửa sau khi duyệt:** phút đầu có thêm bờ ruộng, mạ dày hơn, mầm to hơn, ếch và chuồn chuồn. Chiều cao cây tính theo mép dưới ô số đường nên ngọn lúa không còn chạm vào ô.
+- **Còn yếu:** hình 2D, không có nhân vật để yêu mến như game top. Khung chơi nhỏ trên điện thoại chỉ hiện được một hai dòng thẻ nuôi.
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và tên, so với game top như mục 7.
+1. So ảnh với game top như mục 7.
 2. Tiến sĩ sinh học đọc tài liệu 85b.
 3. Thử với người thật trong 5 phút đầu, trên một điện thoại tầm trung.
 4. Áp migration sau khi gộp.
