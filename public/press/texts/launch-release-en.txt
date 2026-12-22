@@ -6,7 +6,7 @@ Curated first, then on the shelf
 
 Game9K does not try to have the most games. Every game passes a content filter before it goes on the shelf: no card games or gambling, no betting or lucky wheels, no cryptocurrency, no random loot boxes, no gore or adult content. A game that breaks these rules is taken off the shelf.
 
-The library holds over 1,980 playable games today, sorted into genres such as puzzle, arcade, match-3, memory, quiz and adventure. 21 of them are made by Game9K itself, among them Snow Plow, the Vietnamese board game Ô ăn quan, Gomoku and Sudoku.
+The library holds over 1,970 playable games today, sorted into genres such as puzzle, arcade, match-3, memory, quiz and adventure. 21 of them are made by Game9K itself, among them Snow Plow, the Vietnamese board game Ô ăn quan, Gomoku and Sudoku.
 
 Play together, the whole family too
 
@@ -37,7 +37,7 @@ Quick facts
 
 About Game9K
 
-Game9K (game9k.com) is a free HTML5 game portal made in Vietnam. Its main job is curation: the library holds over 1,980 good, wholesome games, with no gambling and no cryptocurrency. One tap starts a game in the browser of a phone or a computer, with nothing to install and no sign-up before playing. Players form groups of friends or family and earn experience together for the Solar System Journey, with Chip the fox as their navigator. The interface comes in 12 languages.
+Game9K (game9k.com) is a free HTML5 game portal made in Vietnam. Its main job is curation: the library holds over 1,970 good, wholesome games, with no gambling and no cryptocurrency. One tap starts a game in the browser of a phone or a computer, with nothing to install and no sign-up before playing. Players form groups of friends or family and earn experience together for the Solar System Journey, with Chip the fox as their navigator. The interface comes in 12 languages.
 
 Press contact
 
