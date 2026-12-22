@@ -15,16 +15,17 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.j
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
-type State = { bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type State = { stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type Counts2 = Record<string, [string, string]>;
 type Event = { type: string; kind?: string; species?: string; env?: string };
 const require = createRequire(import.meta.url);
 const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
-const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; ODDS_NOTE: [string, string] };
+const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; ODDS_NOTE: [string, string]; TASKS: Counts2; HOME_TASKS: Counts2 };
 const half = () => 0.5;
 
 test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
@@ -87,7 +88,7 @@ test('facts are shown only on still screens: pause, welcome back, result and not
         const at = js.indexOf(`function ${f}(`);
         assert.match(js.slice(at, js.indexOf('\n    function ', at + 5)), /know\(\)/, f);
     }
-    assert.doesNotMatch(js.slice(js.indexOf('function events('), js.indexOf('function coach(')), /[fF]act/);
+    assert.doesNotMatch(js.slice(js.indexOf('function events('), js.indexOf('function taskText(')), /[fF]act/);
 });
 
 test('ten real kinds, each with a fact and a trait fact in two languages, and a source in the document', () => {
@@ -95,7 +96,7 @@ test('ten real kinds, each with a fact and a trait fact in two languages, and a 
     const doc = read(DOC);
     for (const s of P.SPECIES) {
         const t = X.SPECIES[s.id];
-        for (const k of ['name', 'role', 'fact', 'trait', 'traitFact'] as const) assert.ok(t[k][0] && t[k][1], `${s.id}.${k}`);
+        for (const k of ['name', 'role', 'fact', 'born', 'trait', 'traitFact'] as const) assert.ok(t[k][0] && t[k][1], `${s.id}.${k}`);
         for (const k of ['fact', 'traitFact'] as const) assert.ok(t[k][0].length < 230 && t[k][0].length > 50, `${s.id}.${k}: ${t[k][0].length}`);
         assert.ok(doc.includes(t.name[0]) && doc.includes(t.trait[0]), `${s.id} missing in the document`);
         if (s.eats) assert.ok(P.SPECIES.some((p) => p.id === s.eats));
@@ -177,7 +178,7 @@ test('a drop ends with a whole score; cysts stay, groups start over; the next dr
     s.total = 1e9;
     assert.ok(P.canPack(s));
     const r = P.pack(s)!;
-    assert.ok(Number.isInteger(r.score) && r.score > 1000 && r.score < 3000);
+    assert.ok(Number.isInteger(r.score) && r.score >= 0 && r.score <= P.MAX_STARS);
     assert.equal(s.cysts, r.cysts);
     assert.equal(s.best, r.score);
     P.start(s, 'paddy');
@@ -188,27 +189,73 @@ test('a drop ends with a whole score; cysts stay, groups start over; the next dr
     assert.equal(s.habitat, 'pond', 'a place not reached yet cannot be chosen');
 });
 
-test('score: a balanced web beats the same biomass without it', () => {
+test('score is the stars of finished tasks: biomass, cysts and speed add nothing', () => {
     const a = P.fresh(), b = P.fresh();
-    a.total = b.total = 1e8;
-    a.n.bacteria = b.n.bacteria = 10; a.n.paramecium = 4; b.n.paramecium = 9;
-    assert.ok(P.score(a) > P.score(b));
+    b.total = 1e30; b.cysts = 5000; b.mutations.good = 50;
+    assert.equal(P.score(a), 0); assert.equal(P.score(b), 0);
+    assert.equal(P.MAX_STARS, P.TASKS.reduce((n, q) => n + q.stars, 0));
+});
+
+test('tasks: one at a time, in order, stars given once; the first three only need taps, bacteria and a change of water', () => {
+    const s = P.fresh();
+    assert.deepEqual(P.TASKS.slice(0, 3).map((q) => q.id), ['tap', 'colony', 'water']);
+    assert.equal(P.finishTask(s), null, 'not done yet');
+    for (let i = 0; i < 15; i++) P.tap(s, half);
+    assert.equal(P.task(s)!.done, 15);
+    assert.equal(P.finishTask(s)!.id, 'tap');
+    assert.equal(s.stars, 1);
+    assert.equal(P.finishTask(s), null, 'never twice');
+    s.n.bacteria = 5; assert.equal(P.finishTask(s)!.id, 'colony');
+    assert.equal(P.setEnv(s, s.env), false, 'the same water is no change');
+    assert.ok(P.setEnv(s, 'air')); assert.equal(P.finishTask(s)!.id, 'water');
+    assert.equal(P.task(s)!.id, 'hunter');
+    s.n.paramecium = 3; assert.equal(P.task(s)!.done, 2, '5 bacteria feed only 2 groups');
+    for (const q of P.TASKS) assert.ok(X.TASKS[q.id]?.[0] && X.TASKS[q.id][1] || q.id === 'home', q.id);
+    for (const h of P.HABITATS) assert.ok(X.HOME_TASKS[h.id][0] && X.HOME_TASKS[h.id][1], h.id);
+    // No countdown, no coming back tomorrow, no pressure.
+    assert.doesNotMatch(JSON.stringify([X.TASKS, X.HOME_TASKS]), /ngày mai|còn lại|nhanh lên|hết giờ|tomorrow|hurry|left\b/i);
+});
+
+test('fair for newcomers: with no cysts all stars are reached in one long first drop; with many cysts there are no more', async () => {
+    const { playDrop } = await import('../../tools/games/pond-drop-sim.mjs');
+    for (const [cysts, home] of [[0, 'pond'], [3, 'paddy'], [12, 'puddle'], [30, 'moss'], [80, 'lake'], [400, 'pond']] as const) {
+        const s = P.fresh(); s.cysts = cysts; P.start(s, home);
+        const r = playDrop(s, 1500, () => {}, P.MAX_STARS) as { t: number; tasks: { id: string; t: number }[] };
+        assert.equal(P.score(s), P.MAX_STARS, `${home} with ${cysts} cysts`);
+        if (!cysts) assert.ok(r.tasks[2].t < 60, `first three tasks took ${r.tasks[2].t} s`);
+    }
+});
+
+test('the notebook counts four features of each kind, kept from drop to drop', () => {
+    const s = P.fresh();
+    assert.equal(P.SEEN_TOTAL, 40);
+    s.n.bacteria = 25; s.n.algae = 1; s.seen.algae = 1; s.env = 'leaf';
+    P.step(s, 0.1, half);
+    assert.equal(P.seenOf(s, 'bacteria'), 3, 'body, water, reproduction');
+    assert.equal(P.seenOf(s, 'algae'), 1, 'the water does not suit it');
+    s.bio = 1e6; P.buyTrait(s, 'bacteria');
+    assert.equal(P.seenAll(s), 5);
+    P.start(s, 'pond');
+    assert.equal(P.seenAll(s), 5);
+    assert.equal(P.seenAll(P.load(P.save(s, 1))!), 5);
 });
 
 test('a saved game comes back the same; broken or odd ones never crash', () => {
     const s = P.fresh(); s.n.algae = 12; s.bio = 345.5; s.env = 'air'; s.cysts = 4; s.traits.algae = 1;
     const back = P.load(P.save(s, 1000))!;
     assert.deepEqual(back, s);
-    for (const bad of [null, '', '{', '[]', '{"v":2}', 'null']) assert.equal(P.load(bad), null);
-    const odd = P.load('{"v":1,"bio":-5,"n":{"algae":"x","bacteria":1e99},"env":"moon","habitat":"mars","at":"no","bestBy":{"pond":"x"}}')!;
+    for (const bad of [null, '', '{', '[]', '{"v":1}', 'null']) assert.equal(P.load(bad), null);
+    const odd = P.load('{"v":2,"stars":999,"best":999,"task":2,"bio":-5,"n":{"algae":"x","bacteria":1e99},"env":"moon","habitat":"mars","at":"no","bestBy":{"pond":"x"}}')!;
     assert.equal(odd.bio, 0); assert.equal(odd.n.algae, 0); assert.equal(odd.env, 'sun'); assert.equal(odd.habitat, 'pond');
     assert.ok(Number.isFinite(P.rate(odd)));
+    assert.equal(odd.stars, 2, 'stars follow the tasks, whatever the file says');
+    assert.equal(odd.best, P.MAX_STARS);
 });
 
 test('pace: a player machine meets a hunter within 2 minutes, 5 kinds within 5, and never waits over 90 seconds in the first drop', async () => {
     const { playDrop } = await import('../../tools/games/pond-drop-sim.mjs');
     const s = P.fresh();
-    const r = playDrop(s, 1200) as { t: number; longest: number; first: Counts };
+    const r = playDrop(s, 1200) as unknown as { t: number; longest: number; first: Counts };
     assert.ok(r.first.paramecium < 120, `first hunter at ${r.first.paramecium}`);
     assert.ok(Object.values(r.first).filter((t) => t <= 300).length >= 5);
     assert.ok(r.longest < 90, `waited ${r.longest} s`);

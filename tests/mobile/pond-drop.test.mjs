@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
 
-const KEY = 'g9k_pond_drop_v1';
+const KEY = 'g9k_pond_drop_v2';
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true },
     { name: 'small phone', viewport: { width: 320, height: 568 }, hasTouch: true },
@@ -14,7 +14,7 @@ const SIZES = [
     { name: 'play page frame on a laptop', viewport: { width: 902, height: 660 }, hasTouch: false },
     { name: 'laptop', viewport: { width: 1440, height: 900 }, hasTouch: false },
 ];
-const READY = { v: 1, bio: 5e8, total: 1e9, time: 700, gen: 10, env: 'sun', habitat: 'pond', cysts: 0, drops: 0, best: 0, n: { bacteria: 40, algae: 30, paramecium: 12, cyano: 20, phage: 6, euglena: 8, amoeba: 3 }, seen: { bacteria: 1, algae: 1 } };
+const READY = { v: 2, task: 7, bio: 5e8, total: 1e9, time: 700, gen: 10, env: 'sun', habitat: 'pond', cysts: 0, drops: 0, best: 0, n: { bacteria: 40, algae: 30, paramecium: 12, cyano: 20, phage: 6, euglena: 8, amoeba: 3 }, seen: { bacteria: 1, algae: 1 } };
 
 async function open(browser, size, state) {
     const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale: 'vi-VN' });
@@ -39,7 +39,7 @@ async function layoutOk(page, label) {
     const r = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth > innerWidth + 1,
         small: [...document.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return q.width > 0 && (q.width < 43.5 || q.height < 43.5); }).map((b) => b.id || b.className || b.textContent),
-        cut: [...document.querySelectorAll('.envs b, .envs small, .tabs button')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent),
+        cut: [...document.querySelectorAll('.envs b, .envs small, .tabs button, .task .what')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent),
     }));
     assert.deepEqual(r, { sideways: false, small: [], cut: [] }, label);
 }
@@ -53,6 +53,11 @@ for (const engine of ENGINES) {
             const box = await g.page.locator('#drop').boundingBox();
             for (let i = 0; i < 14; i++) await g.page.mouse.click(box.x + box.width / 2 + (i % 3) * 12, box.y + box.height * 0.45);
             assert.deepEqual(g.rounds, ['start'], 'one start, at the first touch');
+            assert.equal(await g.page.textContent('#taskCount'), '14/15', 'the first task counts taps');
+            await g.page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.45);
+            await g.page.waitForSelector('.task.done');
+            await g.page.waitForFunction(() => /5 đàn vi khuẩn/.test(document.getElementById('taskText').textContent) && !document.querySelector('.task.done'));
+            await layoutOk(g.page, 'second task');
             await g.page.locator('.buy:visible').first().click();
             await g.page.waitForFunction(() => document.querySelector('.who b i').textContent === '×2');
             await g.page.reload(); await g.page.waitForTimeout(300);
@@ -65,13 +70,15 @@ for (const engine of ENGINES) {
             await g.page.click('#gGo');
             await g.page.waitForSelector('.sheet .big');
             assert.equal(g.rounds.length, 2, g.rounds.join());
-            assert.match(g.rounds[1], /^end:\d{4}$/);
+            assert.match(g.rounds[1], /^end:\d{2}$/);
             await layoutOk(g.page, 'result');
             await g.page.click('.sheet .cta');
             await g.page.waitForSelector('#veil', { state: 'hidden' });
             assert.equal(await g.page.textContent('.who b i'), '×1', 'the new drop starts small');
             await g.page.click('#bPause'); await layoutOk(g.page, 'pause');
             await g.page.click('.sheet .plain'); await layoutOk(g.page, 'notebook');
+            assert.match(await g.page.textContent('.sum b'), /^Đã thấy \d+\/40 đặc điểm$/);
+            assert.equal(await g.page.locator('.four').count(), 10);
             await g.page.click('.sheet .cta');
             assert.deepEqual(g.errors, []);
             await g.ctx.close();

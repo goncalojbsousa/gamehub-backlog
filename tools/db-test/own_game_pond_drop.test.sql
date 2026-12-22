@@ -8,8 +8,8 @@ BEGIN
        OR NOT r."hasResultSdk" OR r."primarySkill" <> 'LOGIC' OR r."secondarySkill" <> 'MATH' THEN
         RAISE EXCEPTION 'pond drop: wrong curation %', row_to_json(r);
     END IF;
-    IF app_private.best_score('DESC', 1911, 1350) <> 1911 THEN
-        RAISE EXCEPTION 'pond drop: 1911 should beat 1350';
+    IF app_private.best_score('DESC', 30, 23) <> 30 THEN
+        RAISE EXCEPTION 'pond drop: 30 stars should beat 23';
     END IF;
 END $$;
 

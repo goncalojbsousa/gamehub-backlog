@@ -4,7 +4,8 @@
  * One drop of pond water. Ten kinds of real microscopic life make "biomass" by themselves; hunters
  * need prey, prey grows faster when hunters recycle nutrients; mutations are random (odds shown) and
  * the environment the player sets decides which of them spread. A drop ends when the player packs the
- * survivors into cysts and starts the next drop: that is the round, with one whole-number score.
+ * survivors into cysts and starts the next drop: that is the round. Its score is the stars of the tasks
+ * done in that drop, never the biomass or the cysts, so a newcomer can reach the same score as anyone.
  *
  * Nothing here reads a clock or draws: step(state, seconds, random) moves the world.
  */
@@ -26,11 +27,11 @@
     ];
     var ENVS = ['sun', 'leaf', 'air'];
     var HABITATS = [
-        { id: 'pond', need: 0, boost: {} },
-        { id: 'paddy', need: 3, boost: { cyano: 2.5, algae: 1.5 } },
-        { id: 'puddle', need: 12, boost: { algae: 2, euglena: 2.5 } },
-        { id: 'moss', need: 30, boost: { rotifer: 2, tardigrade: 2.5 } },
-        { id: 'lake', need: 80, boost: { bacteria: 2, phage: 2.5, paramecium: 1.5 } },
+        { id: 'pond', need: 0, boost: {}, task: { ids: ['algae', 'cyano', 'euglena'], each: 10 } },
+        { id: 'paddy', need: 3, boost: { cyano: 2.5, algae: 1.5 }, task: { ids: ['cyano'], each: 40 } },
+        { id: 'puddle', need: 12, boost: { algae: 2, euglena: 2.5 }, task: { ids: ['euglena'], each: 20 } },
+        { id: 'moss', need: 30, boost: { rotifer: 2, tardigrade: 2.5 }, task: { ids: ['rotifer'], each: 5 } },
+        { id: 'lake', need: 80, boost: { bacteria: 2, phage: 2.5, paramecium: 1.5 }, task: { ids: ['phage'], each: 25 } },
     ];
     var GROWTH = 1.14;        // each new group costs 14% more than the one before
     var PREY_PER_HUNTER = 2;  // groups of prey one group of hunters needs (a simplification, see the doc)
@@ -50,6 +51,27 @@
     var AWAY_RATE = 0.5;
     var LIMIT = 1e300;
 
+    // Tasks of one drop, one at a time, always in this order. now() → [done, of]; nothing counts down,
+    // nothing is lost, and every drop everywhere offers the same number of stars (MAX_STARS).
+    function kindsAtLeast(state, ids, each) { return ids.reduce(function (a, id) { return a + Math.min(each, state.n[id]); }, 0); }
+    var TASKS = [
+        { id: 'tap', stars: 1, now: function (s) { return [s.did.taps, 15]; } },
+        { id: 'colony', stars: 1, now: function (s) { return [s.n.bacteria, 5]; } },
+        { id: 'water', stars: 1, now: function (s) { return [s.did.waters, 1]; } },
+        { id: 'hunter', stars: 2, now: function (s) { return [Math.min(3, s.n.paramecium, Math.floor(s.n.bacteria / PREY_PER_HUNTER)), 3]; } },
+        { id: 'mutations', stars: 2, now: function (s) { return [s.mutations.good + s.mutations.neutral + s.mutations.bad, 3]; } },
+        { id: 'leaf', stars: 1, now: function (s) { return [s.did.leaves, 2]; } },
+        { id: 'trait', stars: 2, now: function (s) { return [traitCount(s), 1]; } },
+        { id: 'kinds', stars: 3, now: function (s) { return [kinds(s), 5]; } },
+        { id: 'balance', stars: 3, now: function (s) { return [Math.floor(s.did.calm), 60]; } },
+        { id: 'traits', stars: 3, now: function (s) { return [traitCount(s), 4]; } },
+        { id: 'home', stars: 4, now: function (s) { var h = habitat(s.habitat).task; return [kindsAtLeast(s, h.ids, h.each), h.ids.length * h.each]; } },
+        { id: 'chain', stars: 4, now: function (s) { return [Math.min(3, s.n.amoeba, fedOn(s, 'paramecium') >= 1 && fedOn(s, 'bacteria') >= 1 ? 3 : 2), 3]; } },
+        { id: 'web', stars: 3, now: function (s) { return [kinds(s), 8]; } },
+    ];
+    var MAX_STARS = TASKS.reduce(function (a, q) { return a + q.stars; }, 0);
+    var MANY = 25; // groups needed to see how a kind reproduces (notebook)
+
     var BY_ID = {};
     SPECIES.forEach(function (s, i) { s.i = i; BY_ID[s.id] = s; });
     var HUNTERS = {}; // prey id → hunter ids
@@ -65,10 +87,11 @@
         state.env = 'sun'; state.adapt = zeros(ENVS, 0);
         state.gen = 0; state.mutations = { good: 0, neutral: 0, bad: 0 };
         state.leaf = LEAF_EVERY * 0.6;
+        state.task = 0; state.stars = 0; state.did = { taps: 0, waters: 0, leaves: 0, calm: 0 };
         return state;
     }
     function fresh() {
-        return freshDrop({ v: 1, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0) }, 'pond');
+        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0) }, 'pond');
     }
 
     function habitat(id) { for (var i = 0; i < HABITATS.length; i++) if (HABITATS[i].id === id) return HABITATS[i]; return HABITATS[0]; }
@@ -136,6 +159,30 @@
 
     function groups(state) { return IDS.reduce(function (a, id) { return a + state.n[id]; }, 0); }
     function kinds(state) { return IDS.filter(function (id) { return state.n[id] > 0; }).length; }
+    function traitCount(state) { return IDS.filter(function (id) { return state.traits[id]; }).length; }
+    /** At least two kinds of hunters, and every one of them finds enough prey. */
+    function balanced(state) {
+        var hunters = SPECIES.filter(function (s) { return s.eats && state.n[s.id] > 0; });
+        return hunters.length >= 2 && hunters.every(function (s) { return fedOn(state, s.eats) >= 1; });
+    }
+    /** The task being done: { id, stars, done, of }, or null when all are done. */
+    function task(state) {
+        var q = TASKS[state.task]; if (!q) return null;
+        var p = q.now(state); return { id: q.id, stars: q.stars, done: Math.min(p[0], p[1]), of: p[1] };
+    }
+    /** Takes the stars of the task if it is done and moves on to the next one. */
+    function finishTask(state) {
+        var q = task(state); if (!q || q.done < q.of) return null;
+        state.stars += q.stars; state.task++; return q;
+    }
+    function setEnv(state, env) { if (ENVS.indexOf(env) < 0 || state.env === env) return false; state.env = env; state.did.waters++; return true; }
+    function takeLeaf(state) { var v = leafValue(state); earn(state, v); state.did.leaves++; return v; }
+    /** The notebook: four things to see of each kind (body, water it likes, how it reproduces, own trait). */
+    function look(state) {
+        IDS.forEach(function (id) { if (state.n[id] > 0 && BY_ID[id].g === state.env) state.seenWater[id] = 1; if (state.n[id] >= MANY) state.seenMany[id] = 1; });
+    }
+    function seenOf(state, id) { return (state.seen[id] ? 1 : 0) + (state.seenWater[id] ? 1 : 0) + (state.seenMany[id] ? 1 : 0) + (state.seenTraits[id] ? 1 : 0); }
+    function seenAll(state) { return IDS.reduce(function (a, id) { return a + seenOf(state, id); }, 0); }
     /** More cells, more mutations: the bar fills faster in a bigger population. 100 = one mutation. */
     function genRate(state) { var g = groups(state); return g < 5 ? 0 : 2 + 0.55 * Math.log(g + 1) / Math.LN2; }
 
@@ -159,7 +206,8 @@
     /** Moves the drop on by `dt` seconds. Returns what happened. */
     function step(state, dt, random) {
         earn(state, rate(state) * dt);
-        state.time += dt;
+        state.time += dt; look(state);
+        if (balanced(state)) state.did.calm += dt;
         var out = addGen(state, genRate(state) * dt, random);
         if (groups(state) >= 5) {
             state.leaf -= dt;
@@ -169,7 +217,7 @@
     }
     function tap(state, random) {
         var v = tapValue(state);
-        earn(state, v);
+        earn(state, v); state.did.taps++;
         return { value: v, events: addGen(state, 0.5, random) };
     }
     function leafValue(state) { return Math.max(15, rate(state) * 12); }
@@ -184,17 +232,12 @@
 
     function cystsFor(state) { return Math.floor(Math.pow(state.total / CYST_UNIT, 0.36)); }
     function canPack(state) { return kinds(state) >= MIN_KINDS && cystsFor(state) >= 1; }
-    /**
-     * Score of a drop: 100 per power of ten of biomass, 60 per kind alive, 40 per hunter that is well
-     * fed, 10 per helpful mutation that spread. A web in balance beats one big crowd.
-     */
-    function score(state) {
-        var full = SPECIES.filter(function (s) { return s.eats && state.n[s.id] > 0 && fedOn(state, s.eats) >= 1; }).length;
-        return Math.round(100 * Math.log(1 + state.total) / Math.LN10 + 60 * kinds(state) + 40 * full + 10 * state.mutations.good);
-    }
+    /** Score of a drop: the stars of its finished tasks, 0 to MAX_STARS. Speed, biomass and cysts add nothing. */
+    function score(state) { return state.stars; }
     /** Ends the drop. The caller shows the result, then calls start() with the next place. */
     function pack(state) {
         if (!canPack(state)) return null;
+        while (finishTask(state)); // done but not yet shown
         var points = score(state), gained = cystsFor(state), record = points > state.best;
         var r = { score: points, cysts: gained, record: record && state.best > 0, kinds: kinds(state), n: Object.assign({}, state.n), total: state.total, time: state.time, good: state.mutations.good, habitat: state.habitat };
         state.cysts += gained; state.drops++;
@@ -210,17 +253,18 @@
     function load(text) {
         var raw;
         try { raw = JSON.parse(text); } catch (e) { return null; }
-        if (!raw || raw.v !== 1) return null;
+        if (!raw || raw.v !== 2) return null;
         var s = fresh();
         function good(x) { return typeof x === 'number' && isFinite(x) && x >= 0; }
-        ['cysts', 'drops', 'best', 'bio', 'total', 'time', 'gen'].forEach(function (k) { if (good(raw[k])) s[k] = raw[k]; });
-        s.gen = Math.min(99, s.gen);
-        ['n', 'traits', 'seen', 'seenTraits', 'adapt', 'mutations'].forEach(function (k) {
+        ['cysts', 'drops', 'best', 'bio', 'total', 'time', 'gen', 'task'].forEach(function (k) { if (good(raw[k])) s[k] = raw[k]; });
+        s.gen = Math.min(99, s.gen); s.task = Math.min(TASKS.length, Math.floor(s.task)); s.best = Math.min(MAX_STARS, s.best);
+        s.stars = TASKS.slice(0, s.task).reduce(function (a, q) { return a + q.stars; }, 0); // stars always follow the tasks
+        ['n', 'traits', 'seen', 'seenTraits', 'seenWater', 'seenMany', 'adapt', 'mutations', 'did'].forEach(function (k) {
             Object.keys(s[k]).forEach(function (id) { if (raw[k] && good(raw[k][id])) s[k][id] = Math.min(1e5, Math.floor(raw[k][id])); });
         });
         if (ENVS.indexOf(raw.env) >= 0) s.env = raw.env;
         s.habitat = habitat(raw.habitat).id;
-        HABITATS.forEach(function (h) { if (raw.bestBy && good(raw.bestBy[h.id])) s.bestBy[h.id] = raw.bestBy[h.id]; });
+        HABITATS.forEach(function (h) { if (raw.bestBy && good(raw.bestBy[h.id])) s.bestBy[h.id] = Math.min(MAX_STARS, raw.bestBy[h.id]); });
         s.at = good(raw.at) ? raw.at : 0;
         return s;
     }
@@ -229,6 +273,7 @@
     var api = {
         SPECIES: SPECIES, ENVS: ENVS, HABITATS: HABITATS, HUNTERS: HUNTERS, ODDS: ODDS, MILESTONES: MILESTONES, TRAIT_AT: TRAIT_AT, TRAIT_MULT: TRAIT_MULT,
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
+        TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, seenOf: seenOf, seenAll: seenAll,
         species: function (id) { return BY_ID[id]; }, habitat: habitat, fresh: fresh, rate: rate, perGroup: perGroup, tapValue: tapValue, fedOn: fedOn, preyMissing: preyMissing, hasHunter: hasHunter,
         cost: cost, maxBuy: maxBuy, buy: buy, traitCost: traitCost, traitOpen: traitOpen, buyTrait: buyTrait, nextMilestone: nextMilestone, groups: groups, kinds: kinds, genRate: genRate, mutate: mutate,
         step: step, tap: tap, leafValue: leafValue, earn: earn, away: away, cystsFor: cystsFor, canPack: canPack, score: score, pack: pack, habitatOpen: habitatOpen, start: start, load: load, save: save,

@@ -29,10 +29,10 @@ Chủ dự án thấy một game nuôi vi sinh vật trên RUN.world và muốn 
 | --- | --- | --- |
 | Nhu cầu (0,40) | 78 | Chủ đề có hit lớn, thể loại giữ chân ngang puzzle. Trừ điểm vì Strain ít lượt thích và chưa có số của Game9K |
 | Khoảng trống (0,25) | 88 | Chưa có game vi sinh, ít game idle, ít game khoa học |
-| Điểm, kỷ lục, Thách bạn (0,20) | 62 | Idle vốn không có lượt rõ ràng. Phải chia thành từng giọt mới có điểm |
+| Điểm, kỷ lục, Thách bạn (0,20) | 66 | Chấm lại từ 62 sau khi đổi sang sao: Thách bạn nay công bằng và có mục tiêu rõ. Chưa cao hơn vì trần 30 sao làm nhiều người hoà nhau |
 | Làm đẹp trong một đợt (0,15) | 72 | Hình 2D vẽ bằng code, không cần tài sản ngoài |
 
-G = 0,40·78 + 0,25·88 + 0,20·62 + 0,15·72 = **76,4**. Từ 70 trở lên nên được làm. Điểm từng mục là đánh giá của người làm, không phải số đo.
+G = 0,40·78 + 0,25·88 + 0,20·66 + 0,15·72 = **77,2**. Từ 70 trở lên nên được làm. Điểm từng mục là đánh giá của người làm, không phải số đo.
 
 ## 2. Luật chơi
 
@@ -55,33 +55,77 @@ Người chơi nuôi một giọt nước ao dưới kính hiển vi. Mười lo
 
 **Khác với Strain:** không phòng thí nghiệm, không lai giống sưu tầm, không tiền cao cấp. Điểm riêng của game là lưới thức ăn phải giữ cân bằng, và người chơi chọn môi trường chứ không chọn đột biến.
 
-## 3. Lượt chơi và điểm
+## 3. Lượt chơi, yêu cầu và sao
+
+Chủ dự án duyệt ngày 22/12/2026: điểm tính theo yêu cầu làm xong, có yêu cầu ngắn ở phút đầu, và có bộ đếm trong sổ quan sát.
 
 - **Một lượt là một giọt nước.** `round_start` gửi ở lần chạm hoặc lần mua đầu tiên. `round_end` gửi khi người chơi bấm "Kết giọt này".
-- **Điểm** = 100 cho mỗi bậc mười của tổng sinh khối + 60 cho mỗi loài đang sống + 40 cho mỗi loài thợ săn đủ mồi + 10 cho mỗi đột biến có lợi. Điểm là số nguyên, cao hơn là tốt hơn. Giọt đầu khoảng 1.300 điểm, giọt sau tới khoảng 2.100.
+- **Điểm là tổng sao của các yêu cầu làm xong trong giọt đó**, số nguyên từ 0 tới 30, cao hơn là tốt hơn (DESC).
+- **Sinh khối, bào nang, tốc độ và may rủi không cộng vào điểm.** Bào nang chỉ giúp nuôi nhanh hơn.
 - Đóng trang giữa chừng thì không gửi điểm, giọt vẫn được lưu. Lần sau chạm vào là một `round_start` mới.
-- **Hạn chế:** bào nang giữ mãi nên người chơi lâu có điểm cao hơn. Thách bạn vì vậy chưa thật công bằng giữa người mới và người cũ.
+
+Luôn có đúng một yêu cầu đang làm. Làm xong thì yêu cầu kế tiếp hiện ra. Không đếm ngược, không phạt khi bỏ dở, không bắt quay lại vào ngày khác.
+
+| # | Yêu cầu | Sao | Dạy điều gì |
+| --- | --- | --- | --- |
+| 1 | Chạm vào giọt nước 15 lần | 1 | Cách cho ăn |
+| 2 | Nuôi đủ 5 đàn vi khuẩn | 1 | Cách nuôi thêm |
+| 3 | Đổi điều kiện nước một lần | 1 | Môi trường |
+| 4 | Nuôi 3 đàn trùng giày, đủ vi khuẩn làm mồi | 2 | Thợ săn cần mồi |
+| 5 | Quan sát 3 đột biến, loại nào cũng tính | 2 | Đột biến là ngẫu nhiên |
+| 6 | Chạm vào 2 chiếc lá rơi | 1 | Chất hữu cơ nuôi giọt nước |
+| 7 | Tiến hoá một đặc điểm | 2 | Đặc điểm riêng của loài |
+| 8 | Có 5 loài cùng sống | 3 | Đa dạng loài |
+| 9 | Giữ mọi thợ săn đủ mồi 60 giây, tính cộng dồn | 3 | Cân bằng lưới thức ăn |
+| 10 | Tiến hoá 4 đặc điểm | 3 | |
+| 11 | Yêu cầu riêng của nơi sống | 4 | Loài nào hợp nơi nào |
+| 12 | Chuỗi ba bậc: vi khuẩn, trùng giày, amip | 4 | Chuỗi thức ăn |
+| 13 | Lưới thức ăn có 8 loài | 3 | |
+
+Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng lúa 40 đàn vi khuẩn lam; Vũng mưa 20 đàn trùng roi xanh; Rêu ẩm 5 đàn luân trùng; Hồ lớn 25 đàn thể thực khuẩn.
+
+**Có công bằng không?** Đo bằng người chơi máy, mỗi nơi sống một giọt:
+
+| Bào nang | Nơi sống | Sao | Thời gian để đủ sao |
+| --- | --- | --- | --- |
+| 0 (người mới) | Ao sen | 30/30 | 10,5 phút |
+| 3 | Ruộng lúa | 30/30 | 7,5 phút |
+| 12 | Vũng mưa | 30/30 | 4,1 phút |
+| 30 | Rêu ẩm | 30/30 | 4,6 phút |
+| 80 | Hồ lớn | 30/30 | 2,0 phút |
+| 400 | Ao sen | 30/30 | 1,6 phút |
+
+- Bảng tuần lấy điểm cao nhất của mỗi người, không cộng dồn, và hoà điểm thì cùng hạng. Vì vậy người mới có thể ngang người cũ ngay trong một tới ba giọt.
+- **Đánh đổi:** trần 30 sao nên nhiều người sẽ hoà nhau ở hạng 1. Người đã đạt 30 không còn kỷ lục để phá; họ còn mục tiêu là các nơi sống và sổ quan sát.
+
+**Sổ quan sát:** "Đã thấy X/40 đặc điểm", mỗi loài có bốn điều để thấy và một thanh bốn nấc. Tiến trình lưu trên máy, giữ qua các giọt.
+
+| Điều để thấy | Cách thấy |
+| --- | --- |
+| Hình dáng | Thả loài đó vào giọt nước |
+| Nước hợp | Loài đang sống khi chọn đúng môi trường của nó |
+| Sinh sản | Nuôi đủ 25 đàn |
+| Đặc điểm riêng | Tiến hoá đặc điểm của loài |
 
 ## 4. Nhịp chơi
 
-Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
+Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
 
 | Lúc | Điều xảy ra ở giọt đầu |
 | --- | --- |
-| 0:00 | Có sẵn một đàn vi khuẩn. Một dòng gợi ý: "Chạm vào giọt nước để nhỏ dưỡng chất" |
-| dưới 0:10 | Nuôi đàn thứ hai |
-| khoảng 0:30 | Tảo lục, rồi gợi ý chọn môi trường |
-| khoảng 1:25 | Trùng giày, thợ săn đầu tiên; một dòng nói về mồi |
+| 0:00 | Có sẵn một đàn vi khuẩn. Thẻ yêu cầu đầu tiên: "Chạm vào giọt nước để cho ăn" |
+| 0:10 | Xong 3 yêu cầu đầu |
+| khoảng 1:30 | Trùng giày, thợ săn đầu tiên, đủ mồi |
 | trong 5 phút | 6 loài |
-| khoảng 9 phút | Kết giọt đầu |
+| khoảng 10 phút | Đủ 30 sao, kết giọt đầu |
 
-Chờ lâu nhất giữa hai lần mua ở giọt đầu khoảng 70 giây. Các giọt sau dài 5–8 phút.
+Chờ lâu nhất giữa hai lần mua ở giọt đầu khoảng 45 giây.
 
 **Tạm dừng:** chuyển tab hoặc bấm nút tạm dừng thì game dừng hẳn. Thẻ tạm dừng có một câu "Bạn có biết", sổ quan sát và nút chơi tiếp.
 
 **Quay lại:** giọt nước vẫn sống với **nửa tốc độ, tính tối đa 8 giờ**. Vắng từ 2 phút trở lên thì có một thẻ báo số sinh khối nhận được. Không loài nào chết, không mất gì, không thông báo thúc giục. Khi vắng không có đột biến và lá rơi. Đồng hồ máy bị chỉnh lùi thì không được cộng.
 
-**Lưu:** `localStorage`, khoá `g9k_pond_drop_v1`, 5 giây một lần và mỗi khi mua. Không gửi đi đâu. Dữ liệu hỏng thì bắt đầu mới, không lỗi.
+**Lưu:** `localStorage`, khoá `g9k_pond_drop_v2`, 5 giây một lần và mỗi khi mua. Không gửi đi đâu. Dữ liệu hỏng thì bắt đầu mới, không lỗi.
 
 ## 5. Kiến thức sinh học dùng trong game
 
@@ -101,6 +145,8 @@ Cột "Nguồn" ghi **đã tra** khi có tìm nguồn trong đợt này (đọc 
 | Luân trùng | Động vật nhiều tế bào, phần lớn dưới nửa milimét | Vành lông | Trông như bánh xe quay nhưng không quay | Sách giáo khoa |
 | Didinium | Săn trùng giày; thí nghiệm Gause 1934 | Sợi bắt mồi | Giữ và làm tê liệt mồi; kết bào nang khi hết mồi | Đã tra: [Gause 1934](https://search.r-project.org/CRAN/refmans/gauseR/html/gause_1934_science_f01.html), [Didinium](https://en.wikipedia.com/wiki/Didinium). Cơ chế sợi: các nguồn dùng thuật ngữ khác nhau |
 | Gấu nước | Tám chân; *Milnesium* săn luân trùng | Ngủ khô | Co lại, mất gần hết nước | Đã tra: [PMC9168880](https://pmc.ncbi.nlm.nih.gov/articles/PMC9168880), [Rebecchi 2020](https://iris.unimore.it/bitstream/11380/1204602/2/Rebecchi2020_Article_Extreme-toleranceMechanismsInM.pdf) |
+
+**Câu về sinh sản** (hiện trong sổ quan sát), tất cả là kiến thức sách giáo khoa, **chưa tra lại nguồn**: vi khuẩn và amip phân đôi; trùng giày và Didinium phân đôi ngang; trùng roi xanh phân đôi dọc; *Chlamydomonas* thường tạo 4 hoặc 8 tế bào con trong vỏ mẹ; chuỗi vi khuẩn lam đứt thành đoạn; thể thực khuẩn nhân lên trong vi khuẩn rồi làm vỡ tế bào; nhiều loài luân trùng sinh sản không cần con đực; gấu nước đẻ trứng, một số loài đẻ trong lớp vỏ vừa lột.
 
 Năm câu chung:
 
