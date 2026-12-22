@@ -6350,6 +6350,8 @@ const ko: Catalogue = {
         "Chip 숲 색칠",
     "owngame.g9k-grid-reveal.title":
         "Chip 네모 로직",
+    "owngame.g9k-pond-drop.title":
+        "연못 물방울",
     "home.shelf.updated":
         "새 버전이 나왔어요",
     "home.updated.badge":

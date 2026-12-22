@@ -6350,6 +6350,8 @@ const hi: Catalogue = {
         "Chip जंगल रंग",
     "owngame.g9k-grid-reveal.title":
         "Chip ग्रिड पहेली",
+    "owngame.g9k-pond-drop.title":
+        "तालाब की बूँद",
     "home.shelf.updated":
         "आपके लिए नया संस्करण",
     "home.updated.badge":
