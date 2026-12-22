@@ -25,6 +25,7 @@ import {
   CATEGORY_SKILLS,
   SHELF_MIN,
   SHELF_SIZE,
+  lightFirst,
   spreadLeads,
   type HomeShelves as HomeShelvesData,
   type ShelfGame,
@@ -34,6 +35,7 @@ import {
   skillWeights,
   type SkillWeights,
 } from "@/src/lib/shelves/taste";
+import { useLightDevice } from "@/src/lib/device/use-light-device";
 import { vnDay } from "@/src/lib/player/ids";
 import type { Lobby } from "@/src/lib/shelves/lobby";
 import { GameRail } from "./game-rail";
@@ -120,16 +122,17 @@ export function HomeShelves({
   // so the server HTML and the first client render are the same order.
   const firstSeed = `anon:${data.generatedAt.slice(0, 10)}`;
   const seed = weights ? `${identity?.playerId ?? "anon"}:${vnDay()}` : firstSeed;
+  // Doc 80: on a light device each rail opens on its light games (the ranked top 10 keeps its ranks).
+  const light = useLightDevice();
   const shelves = useMemo(
     () =>
-      data.shelves.map((shelf) => ({
-        id: shelf.id,
-        games: resolve(
-          byId,
-          orderShelf(shelf.games, weights ?? NO_TASTE, SHELF_SIZE, `${seed}:${shelf.id}`),
-        ),
-      })),
-    [data, weights, seed, byId],
+      data.shelves.map((shelf) => {
+        const ordered = orderShelf(shelf.games, weights ?? NO_TASTE, SHELF_SIZE, `${seed}:${shelf.id}`);
+        // The light games the cut at SHELF_SIZE left out join in; no other game leaves for them.
+        const cut = light ? shelf.games.filter((g) => byId.get(g.slug)?.fit && !ordered.includes(g)) : [];
+        return { id: shelf.id, games: resolve(byId, [...ordered, ...cut]) };
+      }),
+    [data, weights, seed, byId, light],
   );
   const continueGames = useMemo(
     () =>
@@ -154,8 +157,9 @@ export function HomeShelves({
   // paint is already spread.
   const showBecause = Boolean(last) && because.length >= SHELF_MIN;
   const spread = useMemo(() => {
+    const lead = (games: PlayComboGame[]) => (light ? lightFirst(games) : games);
     const rails = spreadLeads(
-      [lobby.top, lobby.together, showBecause ? because : [], ...shelves.map((s) => s.games), ...lobby.rows.map((r) => r.games)],
+      [lobby.top, lead(lobby.together), showBecause ? lead(because) : [], ...shelves.map((s) => lead(s.games)), ...lobby.rows.map((r) => lead(r.games))],
       [true],
     );
     const [, together, becauseRail, ...rest] = rails;
@@ -165,7 +169,7 @@ export function HomeShelves({
       shelves: shelves.map((s, i) => ({ ...s, games: rest[i] })),
       rows: lobby.rows.map((r, i) => ({ ...r, games: rest[shelves.length + i] })),
     };
-  }, [lobby, shelves, because, showBecause]);
+  }, [lobby, shelves, because, showBecause, light]);
 
   const track = (shelf: string) => (game: PlayComboGame, position: number) =>
     void player?.record({
@@ -215,6 +219,7 @@ export function HomeShelves({
           title={t("home.together")}
           subtitle={t("home.togetherSub")}
           games={spread.together}
+          byDevice={light}
           onOpen={track("together")}
         />
         {last && showBecause ? (
@@ -224,6 +229,7 @@ export function HomeShelves({
             id="because"
             title={t("home.because", { game: last.title })}
             games={spread.because}
+          byDevice={light}
             onOpen={track("because")}
           />
         ) : null}
@@ -237,6 +243,7 @@ export function HomeShelves({
             subtitle={t(`home.shelf.${shelf.id}Sub` as TranslationKey)}
             href={`/games?shelf=${shelf.id}`}
             games={shelf.games}
+          byDevice={light}
             onOpen={track(shelf.id)}
           />
         ))}
@@ -249,6 +256,7 @@ export function HomeShelves({
             title={categoryLabel(row.category, t)}
             href={`/games?category=${row.category}`}
             games={row.games}
+          byDevice={light}
             onOpen={track(row.category)}
           />
         ))}

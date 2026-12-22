@@ -55,6 +55,7 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 - Ở Việt Nam băng thông di động không phải nút thắt (trung vị khoảng 230 Mbps, Ookla 09/2026); nút thắt là CPU máy Android tầm trung và **độ nặng của chính game**. Poki khuyên tải đầu dưới 8 MB, tốt nhất 5 MB; CrazyGames chỉ đưa lên trang chủ mobile game ≤ 20 MB. Chọn và xếp game nhẹ là đòn bẩy lớn nhất.
 - Thời gian tải thật của từng game đã có: sự kiện `GAME_LOAD` (`durationMs`) → điểm `t` trong `GameQualitySnapshot` → `loadSpeed()` và `pickLighter()`. Dùng nó khi xếp kệ cho điện thoại.
 - Đo bằng máy (Playwright giả lập điện thoại) chỉ đúng khi mạng của phiên cho phép cả host tài nguyên của game: GamePix tải game từ `games.assets.gamepix.com` và `games.builds.gamepix.com`.
+- Cần biết máy mạnh hay yếu thì dùng `readDevice()` (`src/lib/device/tier.ts`), không tự đọc `navigator` và không gửi kết quả đi đâu. Game tự làm mới phải đo bằng `tools/perf/own-game-weight.mjs --write` (tài liệu 80).
 - Chỉ một iframe mỗi trang; không tải iframe trước khi người chơi mở trang chơi.
 - Giữ cảnh báo tải chậm sau 5 giây và gợi ý game nhẹ hơn (F4, sự kiện `slow_load`).
 - Không chèn quảng cáo trước hoặc trong lượt chơi đầu.
