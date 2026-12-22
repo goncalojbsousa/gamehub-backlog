@@ -1,4 +1,6 @@
-# 74 · Giọt Nước Ao (Pond Drop): idle nuôi vi sinh vật
+# 74 · Chip Soi Giọt Nước Màu (tên cũ: Giọt Nước Ao; Pond Drop): idle nuôi vi sinh vật
+
+Đổi tên (22/12/2026, chủ dự án chốt): "Giọt Nước Ao" thành **"Chip Soi Giọt Nước Màu"** ở cả 12 ngôn ngữ (tiếng Anh: "Chip and the Colorful Drop"), cùng kiểu tên với "Chip Tô Rừng" và "Chip Tranh Ô Số". Mã game `g9k-pond-drop` và đường dẫn `/play/g9k-pond-drop` giữ nguyên. Đã cân nhắc và bỏ: "Giọt Nước Mưa" (giọt mưa vừa rơi gần như không có sinh vật; sinh vật trong game sống ở nước đứng lâu ngày) và "Thế Giới Trong Giọt Nước" (chủ dự án thấy cũ).
 
 Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu một bước: đặt ảnh cạnh game top, xem mục 7.
 

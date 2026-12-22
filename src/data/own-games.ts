@@ -220,7 +220,7 @@ export const ownGames: OwnGame[] = [
     },
     {
         id: 'g9k-pond-drop',
-        title: 'Giọt Nước Ao',
+        title: 'Chip Soi Giọt Nước Màu',
         url: '/g/pond-drop/index.html',
         image: '/g/covers/pond-drop.png',
         description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',

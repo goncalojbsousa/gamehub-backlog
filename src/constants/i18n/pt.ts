@@ -6345,7 +6345,7 @@ const pt: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip: grade secreta",
     "owngame.g9k-pond-drop.title":
-        "Gota de lagoa",
+        "Chip observa a gota colorida",
     "home.shelf.updated":
         "Atualizados para você",
     "home.updated.badge":
