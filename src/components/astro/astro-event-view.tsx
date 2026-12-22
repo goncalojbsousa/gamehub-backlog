@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * A2–A5 · One appointment (/events/sky/[id]): when (Vietnam time, countdown), how sure the time is,
+ * A2–A5 · One appointment (/events/sky/[id]): when (Vietnam time, days and hours left), how sure the time is,
  * the Solar System at that minute (2D at once, 3D on demand), "Tôi đã ở đó" for whoever opens the
  * 3D scene within ±10 minutes (the server's clock decides), the share card of that moment, the
  * line challenge and the Bảng vàng. Rewards are badges and decorations only: no money, no ticket,
@@ -38,7 +38,7 @@ export function AstroEventView({ event }: { event: AstroEvent }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
-    const now = useNow(1000);
+    const now = useNow();
     const [page, setPage] = useState<AstroEventPage | null>(null);
     const [attempt, setAttempt] = useState(0);
     const [can3d, setCan3d] = useState(false);

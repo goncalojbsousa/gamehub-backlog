@@ -14,7 +14,7 @@ const SIZES = [
     { name: 'play page frame on a laptop', viewport: { width: 902, height: 660 }, hasTouch: false },
     { name: 'laptop', viewport: { width: 1440, height: 900 }, hasTouch: false },
 ];
-const READY = { v: 2, task: 7, bio: 5e8, total: 1e9, time: 700, gen: 10, env: 'sun', habitat: 'pond', cysts: 0, drops: 0, best: 0, n: { bacteria: 40, algae: 30, paramecium: 12, cyano: 20, phage: 6, euglena: 8, amoeba: 3 }, seen: { bacteria: 1, algae: 1 } };
+const READY = { v: 2, task: 7, bio: 5e8, total: 1e9, time: 700, gen: 10, env: 'sun', habitat: 'pond', cysts: 0, drops: 0, best: 0, n: { bacteria: 40, algae: 30, paramecium: 12, cyano: 20, phage: 6, euglena: 8, amoeba: 3 }, seen: { bacteria: 1, algae: 1, paramecium: 1, cyano: 1, phage: 1, euglena: 1, amoeba: 1 } };
 
 async function open(browser, size, state) {
     const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale: 'vi-VN' });
@@ -35,7 +35,9 @@ async function open(browser, size, state) {
     return { ctx, page, errors, rounds, outside };
 }
 async function layoutOk(page, label) {
-    await page.waitForTimeout(450); // let a card finish popping in
+    // A card pops in from 85% of its size: measure when that has really ended, however slow the machine is.
+    await page.waitForTimeout(150);
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
     const r = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth > innerWidth + 1,
         small: [...document.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return q.width > 0 && (q.width < 43.5 || q.height < 43.5); }).map((b) => b.id || b.className || b.textContent),
@@ -72,9 +74,19 @@ for (const engine of ENGINES) {
             g = await open(browser, size, READY);
             await g.page.waitForSelector('#toast:not([hidden])');
             assert.match(await g.page.textContent('#toast'), /^Sổ quan sát: \d+ đặc điểm\. Mở mốc năm \d{4}$/);
+            // The next note waits its turn, then both are gone by themselves.
+            await g.page.waitForFunction(() => /viết bài khoa học đầu tiên/.test(document.getElementById('toast').textContent), null, { timeout: 6000 });
             await g.page.waitForSelector('#toast', { state: 'hidden', timeout: 5000 });
-            await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
-            assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
+            // The lab bench: every tool opens its small card, upgrades on the card and works there.
+            await g.page.click('.t-trait'); await layoutOk(g.page, 'bench');
+            for (const t of ['drip', 'heat', 'uv', 'spin']) {
+                await g.page.click('.tool-' + t); assert.ok(await g.page.evaluate(() => { const p = document.querySelector('.tools').closest('.page').getBoundingClientRect(), r = document.querySelector('.tools').getBoundingClientRect(); return r.top - p.top > -2 && r.top - p.top < 60; }), 'the tools come to the top'); await g.page.click('.toolCard .buy');
+                assert.match(await g.page.locator('.toolCard .who i').textContent(), /bậc 1/, t + ' is set up'); await layoutOk(g.page, 'tool ' + t);
+            }
+            await g.page.click('.control .go'); await g.page.waitForSelector('.layers'); await layoutOk(g.page, 'spun');
+            await g.page.click('.tool-heat'); await g.page.locator('.heatLine input').fill('27'); await g.page.waitForSelector('.heatKind.best'); assert.equal(await g.page.textContent('.degrees'), '27 °C'); await g.page.waitForSelector('.trial.got'); assert.match(await g.page.textContent('.trial.got p'), /25–28 °C/); await layoutOk(g.page, 'experiment done');
+            await g.page.click('.tool-uv'); await g.page.click('.dose.low'); await g.page.waitForFunction(() => /^Mất \d+ đàn\. Đột biến: /.test(document.querySelector('.toolSaid').textContent));
+            await g.page.click('.ask'); await layoutOk(g.page, 'what UV does'); assert.match(await g.page.textContent('.sheet'), /chỉ người lớn được dùng/); await g.page.click('.sheet .cta');
             for (const p of ['×40', '×100', '×400', '']) {
                 await g.page.click('#bScope'); assert.equal((await g.page.textContent('#bScope')).trim(), p, 'microscope power');
                 await layoutOk(g.page, 'scope ' + p);
@@ -87,7 +99,7 @@ for (const engine of ENGINES) {
             assert.match(await g.page.textContent('.odds p'), /1\/2 × 1\/2 = 1\/4/);
             if (size.name === 'phone' || size.name === 'laptop') { // the cross takes 12 seconds: once on each kind of screen
             await g.page.click('.sheet .cta'); await g.page.waitForSelector('.pairScene');
-            await g.page.waitForFunction(() => document.querySelectorAll('.genLine').length === 8, null, { timeout: 25000 }); await layoutOk(g.page, 'young');
+            await g.page.waitForFunction(() => document.querySelectorAll('.genLine').length === 12, null, { timeout: 25000 }); await layoutOk(g.page, 'young');
             await g.page.locator('.genLine').first().click(); await g.page.waitForSelector('.chart');
             }
             for (const t of ['paramecium', 'others']) { await g.page.click('.b-' + t); await layoutOk(g.page, 'breeding: ' + t); }
@@ -110,6 +122,18 @@ for (const engine of ENGINES) {
             await g.page.click('#bPause'); await layoutOk(g.page, 'pause');
             await g.page.click('.sheet .plain'); await layoutOk(g.page, 'notebook');
             assert.match(await g.page.textContent('.sum b'), /^Đã thấy \d+\/40 đặc điểm$/);
+            // A paper: vague first, hint for a page about something else, then the first letter in print.
+            await g.page.click('.k-papers'); await layoutOk(g.page, 'papers');
+            await g.page.locator('.paper', { hasText: 'tảo lục và trùng giày di chuyển' }).locator('.go').click(); await layoutOk(g.page, 'write a paper');
+            assert.ok(await g.page.locator('.sheet .cta').isDisabled());
+            await g.page.locator('.choice', { hasText: 'bơi bằng hai roi.' }).first().click(); await g.page.locator('.choice', { hasText: 'hàng nghìn lông bơi.' }).first().click();
+            await g.page.locator('.choice', { hasText: 'chỉ trôi theo dòng nước' }).click(); await g.page.click('.sheet .cta');
+            assert.match(await g.page.textContent('.chipTalk p'), /bộ phận để bơi/); await layoutOk(g.page, 'review');
+            await g.page.locator('.choice', { hasText: 'còn trùng giày bơi' }).click(); await g.page.click('.sheet .cta');
+            await g.page.waitForSelector('.newsPage'); await layoutOk(g.page, 'news page'); await g.page.waitForSelector('.chipArt > *');
+            assert.equal(await g.page.textContent('.newsStamp'), 'Thư gửi Hội');
+            await g.page.click('.sheet .cta'); assert.equal(await g.page.locator('.paper .stamp').count(), 1);
+            await g.page.click('.k-kinds');
             assert.equal(await g.page.locator('.four').count() + await g.page.locator('.unmet > div').count(), 10);
             assert.ok(await g.page.locator('.unmet .latin').count() > 0, 'real names of those not met yet');
             await g.page.click('.k-history'); await layoutOk(g.page, 'science history');

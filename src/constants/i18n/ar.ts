@@ -4936,8 +4936,8 @@ const ar: Catalogue = {
         "تحدٍّ",
     "astro.vnTime":
         "{time} بتوقيت فيتنام",
-    "astro.days":
-        "{n} يوم",
+    "astro.left":
+        "المتبقي: {time}",
     "astro.live":
         "يحدث الآن!",
     "astro.past":
@@ -6518,6 +6518,8 @@ const ar: Catalogue = {
         "جولة في سوق Jam9K للميلاد",
     "badge.jamMarketXmas.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
+    "card.smooth":
+        "تعمل بسلاسة على جهازك",
     "xp.view.knowledge":
         "التحقق من المعلومات",
     "xp.err.build_needed":

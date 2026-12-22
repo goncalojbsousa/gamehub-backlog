@@ -27,7 +27,7 @@ Chi tiết: `docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md`, bản vẽ trang "H" 
 
 Thiên văn biết trước được chính xác, nên sự kiện là **cuộc hẹn** ai cũng đạt được, không phải trò trúng thưởng.
 
-1. **Lịch sự kiện thật**, tính trước và công bố trước vài tuần, có đồng hồ đếm ngược. Ví dụ: Trái Đất ở cận nhật (đầu tháng 1), xuân phân, hạ chí, thu phân, đông chí, Sao Hỏa xung đối (khoảng giữa tháng 2/2027), các lần diễu hành hành tinh, nhật thực toàn phần 2/8/2027.
+1. **Lịch sự kiện thật**, tính trước và công bố trước vài tuần, có đồng hồ đếm ngược chỉ hiện ngày, giờ (phút khi còn dưới 1 giờ), không nhảy giây (chủ dự án quyết 22/12/2026). Ví dụ: Trái Đất ở cận nhật (đầu tháng 1), xuân phân, hạ chí, thu phân, đông chí, Sao Hỏa xung đối (khoảng giữa tháng 2/2027), các lần diễu hành hành tinh, nhật thực toàn phần 2/8/2027.
 2. **"Tôi đã ở đó":** thành viên mở cảnh 3D trong ±10 phút quanh thời điểm sự kiện nhận huy hiệu. Giờ được kiểm ở máy chủ. Có thẻ chia sẻ ảnh khoảnh khắc 3D.
 3. **"Hành tinh của bạn vào cuộc":** ngày có sự kiện lớn, nhóm đang ở chặng của một hành tinh nằm trong sự kiện được **nhân đôi XP nhóm** hôm đó. Thưởng cho tiến độ thật.
 4. **"Tự tìm ngày thẳng hàng":** trước sự kiện, nhóm kéo thanh thời gian trong cảnh 3D để tìm ngày giờ các hành tinh xếp gần thẳng nhất. Đoán đúng trong sai số cho phép là đạt. Không mất phí, ai đúng cũng được, đáp án công bố sau hạn chót.

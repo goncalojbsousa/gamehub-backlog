@@ -4936,8 +4936,8 @@ const pt: Catalogue = {
         "Desafio",
     "astro.vnTime":
         "{time} horário do Vietnã",
-    "astro.days":
-        "{n} d",
+    "astro.left":
+        "Em {time}",
     "astro.live":
         "Acontecendo agora!",
     "astro.past":
@@ -6518,6 +6518,8 @@ const pt: Catalogue = {
         "Passeio na feira do Jam9K de Natal",
     "badge.jamMarketXmas.desc":
         "Termine uma rodada em {target} jogos diferentes do Game Jam de Natal 2026.",
+    "card.smooth":
+        "Roda liso no seu aparelho",
     "xp.view.knowledge":
         "Checagem de fatos",
     "xp.err.build_needed":

@@ -4936,8 +4936,8 @@ const hi: Catalogue = {
         "चुनौती",
     "astro.vnTime":
         "{time} वियतनाम समय",
-    "astro.days":
-        "{n} दिन",
+    "astro.left":
+        "{time} बाकी",
     "astro.live":
         "अभी हो रहा है!",
     "astro.past":
@@ -6518,6 +6518,8 @@ const hi: Catalogue = {
         "क्रिसमस Jam9K बाज़ार की सैर",
     "badge.jamMarketXmas.desc":
         "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "card.smooth":
+        "आपके डिवाइस पर आराम से चलता है",
     "xp.view.knowledge":
         "तथ्य जाँच",
     "xp.err.build_needed":

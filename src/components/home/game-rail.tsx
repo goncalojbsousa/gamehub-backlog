@@ -32,6 +32,7 @@ export function GameRail({
     gridOnLaptop = false,
     pagerBelow = false,
     bleed = false,
+    byDevice = false,
 }: {
     id: string;
     title: string;
@@ -49,6 +50,8 @@ export function GameRail({
     pagerBelow?: boolean;
     /** Phones: the row runs to the screen edge (the parent has the page's 1rem gutter and no padding). */
     bleed?: boolean;
+    /** Doc 80: `games` is in the order for a light device (known only once the page runs). */
+    byDevice?: boolean;
 }) {
     const { t } = useLanguage();
     const railRef = useRef<HTMLOListElement>(null);
@@ -78,11 +81,18 @@ export function GameRail({
         observer.observe(section);
         return () => observer.disconnect();
     }, []);
+    // Doc 80: the order for a light device arrives right after the page wakes up. It is taken once,
+    // even by a rail near the screen, but only while the rail is still below it: nobody sees a card move.
+    const ordered = useRef(byDevice);
     useEffect(() => {
+        if (byDevice && !ordered.current) {
+            ordered.current = true;
+            if ((sectionRef.current?.getBoundingClientRect().top ?? 0) >= window.innerHeight) return setShown(games);
+        }
         // Games added after the shown ones (Chơi tiếp filling in) are fine: nothing moves.
         const appended = (current: PlayComboGame[]) => current.every((g, i) => games[i]?.id === g.id);
         setShown((current) => (current === games || (seen.current && current.length > 0 && !appended(current)) ? current : games));
-    }, [games]);
+    }, [games, byDevice]);
     // A rail re-ordered before it was shown starts at its first card.
     useEffect(() => {
         railRef.current?.scrollTo({ left: 0 });

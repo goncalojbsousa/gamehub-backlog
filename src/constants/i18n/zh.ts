@@ -4936,8 +4936,8 @@ const zh: Catalogue = {
         "有挑战",
     "astro.vnTime":
         "越南时间 {time}",
-    "astro.days":
-        "{n} 天",
+    "astro.left":
+        "还有 {time}",
     "astro.live":
         "正在发生！",
     "astro.past":
@@ -6518,6 +6518,8 @@ const zh: Catalogue = {
         "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "card.smooth":
+        "在你的设备上运行流畅",
     "xp.view.knowledge":
         "知识核查",
     "xp.err.build_needed":
