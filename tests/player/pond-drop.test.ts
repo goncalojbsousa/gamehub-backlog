@@ -607,7 +607,7 @@ test('the news page is a shared part: text only, no network, no knowledge of the
 });
 
 // ─── The lab bench (doc 74, section 3h; facts in 74b, section 21) ───
-type Lab = { scope: number; heat: number; on: number; temp: number; warm: number; uv: number; spin: number; clean: number; told: Counts };
+type Lab = { scope: number; heat: number; on: number; temp: number; warm: number; uv: number; spin: number; clean: number; done: Counts };
 type LabState = PaperState & { lab: Lab };
 type Tool = 'scope' | 'heat' | 'uv' | 'spin';
 const PL = P as unknown as {
@@ -615,7 +615,9 @@ const PL = P as unknown as {
     fresh(): LabState; load(t: string): LabState; save(s: LabState, n: number): string; start(s: LabState, id: string): void; step(s: LabState, dt: number, r: () => number): Event[]; labCost(s: LabState, t: Tool): number | null; buyLab(s: LabState, t: Tool): boolean;
     warmth(s: LabState, id: string): number; overheated(s: LabState, id: string): boolean; setHeat(s: LabState, on: number, temp: number): boolean; flash(s: LabState, d: string, r: () => number): { lost: number; events: Event[] } | null; spin(s: LabState): boolean; zygotes(s: LabState): number;
 };
-const XL = (X as unknown as { LAB: Record<string, Record<'name' | 'short' | 'tip' | 'fact' | 'rule', [string, string]> & { src: string; safe?: [string, string] }> }).LAB;
+const XL = (X as unknown as { LAB: Record<string, Record<'name' | 'short' | 'fact' | 'rule', [string, string]> & { src: string; safe?: [string, string] }> }).LAB;
+const XT = X as unknown as { CHAPTERS: [string, string][]; TRIALS: Record<string, Record<'say' | 'act' | 'got', [string, string]>> };
+const PT = P as unknown as { TRIALS: { id: string; chapter: number; tool: string; after?: string }[]; trial(s: LabState, tool?: string): { id: string } | null; tried(s: LabState, id: string, power?: number, dose?: string): boolean };
 function owner(): LabState { const s = PL.fresh(); s.bio = 1e12; for (const t of ['scope', 'heat', 'uv', 'spin'] as Tool[]) assert.ok(PL.buyLab(s, t)); for (const { id } of P.SPECIES) s.n[id] = 20; return s; }
 
 test('bench: bought only with biomass, the first step within a minute, later steps dearer', async () => {
@@ -629,9 +631,9 @@ test('bench: bought only with biomass, the first step within a minute, later ste
     assert.doesNotMatch(read(DIR + 'lab.js'), /Chip\(|setInterval|badge|\.dot/, 'no Chip, no countdown, no red dot at the bench');
 });
 
-test('bench: each upgrade sits on its own tool, with one short note and a fact with its source', () => {
+test('bench: each upgrade sits on its own tool, and has a fact with its source', () => {
     const js = read(DIR + 'lab.js'); assert.match(js, /head\.appendChild\(buy\)/);
-    for (const id of ['scope', 'heat', 'uv', 'spin', 'drip']) { const d = XL[id]; assert.ok(d.fact[0] && d.fact[1] && d.rule[0] && d.src, id); assert.ok(d.tip[0].length <= 70 && d.tip[1].length <= 70, `${id}: two lines at most`); }
+    for (const id of ['scope', 'heat', 'uv', 'spin', 'drip']) { const d = XL[id]; assert.ok(d.fact[0] && d.fact[1] && d.rule[0] && d.src, id); }
     assert.match(XL.uv.safe![0], /chỉ người lớn được dùng/); assert.match(XL.spin.fact[0], /to hơn hoặc đặc hơn/); assert.match(XL.spin.rule[0], /không chọn được con tốt hơn/); assert.match(XL.drip.fact[0], /gần như giống nhau/);
     assert.match(js, /ask = k\.button\('ask', '\?', learn\)/, 'facts open on a still page only');
 });
@@ -672,4 +674,25 @@ test('bench: lenses stay, the other tools start over, and an older save keeps it
     PL.start(s, 'pond'); assert.deepEqual([s.lab.scope, s.lab.heat, s.lab.on, s.lab.uv, s.lab.spin, s.lab.clean], [1, 0, 0, 0, 0, 0]);
     const old = JSON.parse(PL.save(s, 1)); delete old.lab; assert.equal(PL.load(JSON.stringify(old)).lab.scope, 3); assert.equal(PL.fresh().lab.scope, 0);
     const odd = JSON.parse(PL.save(owner(), 1)); odd.lab = { scope: 99, heat: -1, uv: 'x', spin: 1.7, temp: 900, clean: 5 }; const l = PL.load(JSON.stringify(odd)).lab; assert.deepEqual([l.scope, l.heat, l.uv, l.spin, l.on, l.clean], [3, 0, 0, 1, 0, 1]);
+});
+
+test('experiments: one sentence, one action, a result at once, in short chapters from easy to hard', () => {
+    const ids = PT.TRIALS.map((q) => q.id); assert.deepEqual(Object.keys(XT.TRIALS).sort(), [...ids].sort());
+    PT.TRIALS.forEach((q, i) => {
+        const x = XT.TRIALS[q.id]; assert.ok(x.say[1] && x.act[1] && x.got[1], q.id);
+        assert.ok(x.say[0].length <= 125 && x.got[0].length <= 125 && x.act[0].length <= 70, `${q.id}: too long`); assert.equal((x.act[0].match(/\./g) || []).length, 1, `${q.id}: one thing to do`);
+        if (q.after) assert.ok(ids.indexOf(q.after) < i, q.id); if (i) assert.ok(q.chapter - PT.TRIALS[i - 1].chapter <= 1 && q.chapter >= PT.TRIALS[i - 1].chapter);
+    });
+    XT.CHAPTERS.forEach((_, c) => assert.equal(PT.TRIALS.filter((q) => q.chapter === c).length, 2));
+    for (const id of ['lens', 'drop', 'warm', 'both', 'closer', 'sink', 'flash']) assert.match(XT.TRIALS[id].say[0], /iống như/, `${id}: a likeness, not "là"`);
+});
+
+test('experiments follow the rules of the drop, are remembered and give nothing', () => {
+    const s = owner(); const yes = (id: string, power = 0, dose = '') => assert.ok(PT.tried(s, id, power, dose), id), no = (id: string, power = 0, dose = '') => assert.ok(!PT.tried(s, id, power, dose), id);
+    no('lens'); yes('lens', 40); no('closer', 100); yes('closer', 400); no('drop'); s.dropper = 1; yes('drop'); no('warm');
+    const heats = (id: string) => { const out: number[] = []; for (let t = 10; t <= 45; t++) { PL.setHeat(s, 1, t); if (PT.tried(s, id)) out.push(t); } return out; };
+    assert.deepEqual(heats('warm'), [25, 26, 27, 28]); assert.deepEqual(heats('both'), [28], 'the text says 28 °C');
+    no('sink'); PL.spin(s); yes('sink'); yes('flash', 0, 'low'); no('flash', 0, 'high'); yes('more', 0, 'high');
+    assert.equal(PT.trial(s)!.id, 'lens'); s.lab.done.lens = 1; assert.equal(PT.trial(s)!.id, 'drop'); assert.equal(PT.trial(s, 'scope')!.id, 'closer');
+    assert.deepEqual(PL.load(PL.save(s, 1)).lab.done, { lens: 1 }); PL.start(s, 'pond'); assert.deepEqual(s.lab.done, { lens: 1 });
 });

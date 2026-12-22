@@ -69,7 +69,7 @@
     function showScope() { var p = life.scope(); $('bScope').innerHTML = p ? '<b>×' + p + '</b>' : SVG.scope; $('bScope').classList.toggle('on', !!p); $('bScope').setAttribute('aria-label', T('Kính hiển vi: ', 'Microscope: ') + (p ? '×' + p : T('toàn cảnh', 'overview'))); }
     /** Only the powers already on the bench; with none yet, the button leads there. */
     $('bScope').onclick = function () {
-        if (!state.lab.scope) { tab = 'trait'; showTab(); bench.pick('scope'); $('pages').scrollTop = 0; return FX.sound('tap'); }
+        if (!state.lab.scope) { tab = 'trait'; showTab(); bench.pick('scope'); pages.trait.scrollTop = 0; return FX.sound('tap'); }
         look(POWERS[(POWERS.indexOf(life.scope()) + 1) % (state.lab.scope + 1)]);
     };
     function look(p) {
@@ -118,7 +118,7 @@
     pages.trait.appendChild(el('p', 'note', T('Nuôi đủ 10 đàn để một nhóm tiến hoá đặc điểm riêng, giúp cả nhóm tạo sinh khối ' + x(P.TRAIT_MULT) + '.', 'Raise 10 groups and a kind can evolve its own trait: ' + x(P.TRAIT_MULT) + ' biomass for all of them.')));
     // The lab bench: five tools bought with biomass, never with anything else, and no Chip (doc 43: only the game while playing).
     var bench = PondLab({ P: P, X: X, T: T, tx: tx, el: el, line: line, button: button, set: set, short: short, times: x, pic: pic, FX: FX, state: function () { return state; }, begin: begin, deny: deny, events: events, refresh: function () { refresh(); },
-        changed: function () { life.set(state); refresh(); write(); }, lens: look, lensNow: function () { return life.scope(); }, page: function (parts) { open(parts.concat(button('cta', T('Chơi tiếp', 'Continue'), close))); } });
+        save: write, top: function (node) { var p = pages.trait; p.scrollTop += node.getBoundingClientRect().top - p.getBoundingClientRect().top - 4; }, changed: function () { life.set(state); refresh(); write(); }, lens: look, lensNow: function () { return life.scope(); }, page: function (parts) { open(parts.concat(button('cta', T('Chơi tiếp', 'Continue'), close))); } });
     pages.trait.insertBefore(bench.node, pages.trait.firstChild);
     // Breeding opens its own page; the row says what is going on.
     var breedRow = (function () {

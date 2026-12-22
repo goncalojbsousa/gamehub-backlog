@@ -17,34 +17,34 @@
     /** k: what the game lends the bench (state, text helpers, sounds). Returns { show, pick, node }. */
     root.PondLab = function (k) {
         var P = k.P, X = k.X.LAB, T = k.T, tx = k.tx, el = k.el, set = k.set, state = k.state;
-        var box = el('div', 'bench'), row = el('div', 'tools'), card = el('div', 'toolCard'), now = 'scope', buttons = {}, said = '', control = null;
+        var box = el('div', 'bench'), row = el('div', 'tools'), card = el('div', 'toolCard'), now = (P.trial(state()) || { tool: 'scope' }).tool, built = -1, buttons = {}, said = '', control = null, just = '', dose = '';
         function art(id) { return '<svg viewBox="0 0 48 48" stroke-width="2.4">' + ART[id] + '</svg>'; }
         function levels(id) { return id === 'drip' ? P.DROPPER.cost.length : P.LAB[id].length; }
         function level(id) { return id === 'drip' ? state().dropper : state().lab[id]; }
         function price(id) { return id === 'drip' ? P.dropperCost(state()) : P.labCost(state(), id); }
         box.appendChild(k.line('', 'h2', T('Bàn thí nghiệm', 'Lab bench'))); row.setAttribute('role', 'tablist');
         TOOLS.forEach(function (id) {
-            var b = k.button('tool tool-' + id, '', function () { pick(id); k.FX.sound('tap'); }), pips = el('span', 'pips'); b.innerHTML = art(id); b.setAttribute('role', 'tab');
+            var b = k.button('tool tool-' + id, '', function () { pick(id); k.top(row); k.FX.sound('tap'); }), pips = el('span', 'pips'); b.innerHTML = art(id); b.setAttribute('role', 'tab');
             b.appendChild(k.line('', 'small', tx(X[id].short))); for (var i = 0; i < levels(id); i++) pips.appendChild(el('i')); pips.setAttribute('aria-hidden', 'true'); b.appendChild(pips); row.appendChild(b); buttons[id] = b;
         });
         box.appendChild(row); box.appendChild(card);
 
         // The card: name and level, what the next step brings, the upgrade on the tool itself, then its control.
-        var head = el('div', 'toolHead'), who = el('div', 'who', '<b><span></span><i></i></b><small class="wrap"></small>'), ask = k.button('ask', '?', learn), buy = k.button('buy', '<span></span><small></small>', upgrade), tip = k.line('tip', 'p', ''), out = k.line('toolSaid', 'p', ''), place = el('div', 'control');
+        var head = el('div', 'toolHead'), who = el('div', 'who', '<b><span></span><i></i></b><small class="wrap"></small>'), ask = k.button('ask', '?', learn), buy = k.button('buy', '<span></span><small></small>', upgrade), tip = el('div', 'trial', '<small></small><p></p><b></b>'), out = k.line('toolSaid', 'p', ''), place = el('div', 'control');
         head.appendChild(who); head.appendChild(ask); head.appendChild(buy); [head, tip, place, out].forEach(function (e) { card.appendChild(e); }); out.setAttribute('role', 'status');
         ask.setAttribute('aria-label', T('Dụng cụ này làm gì ngoài đời?', 'What does this tool do in real life?'));
 
         function upgrade() {
             k.begin(); var p = price(now); if (p === null) return;
             if (!(now === 'drip' ? P.buyDropper(state()) : P.buyLab(state(), now))) return k.deny(buy);
-            k.FX.sound('win'); said = ''; build(); k.changed();
+            k.FX.sound('win'); said = ''; just = ''; build(); k.changed();
         }
         function learn() {
             var d = X[now], parts = [k.line('', 'h1', tx(d.name)), k.line('sub', 'p', tx(d.fact))];
             if (d.safe) parts.push(k.line('band', 'p', tx(d.safe))); parts.push(k.line('fine', 'p', T('Nguồn: ', 'Source: ') + d.src), k.line('fine', 'p', tx(d.rule)));
             k.page(parts);
         }
-        function pick(id) { now = id; said = ''; build(); k.refresh(); }
+        function pick(id) { now = id; said = ''; just = ''; build(); k.refresh(); }
 
         /** What the card says about the next step: always the numbers of this very drop. */
         function describe() {
@@ -59,9 +59,8 @@
 
         // Controls, built once for a tool and level, then only updated.
         var build = function () {
-            var n = level(now); place.innerHTML = ''; control = null;
+            var n = built = level(now); place.innerHTML = ''; control = null;
             if (n) ({ scope: lenses, heat: warmer, uv: lamp, spin: rotor, drip: function () {} })[now]();
-            var told = state().lab.told; tip.hidden = !!told[now]; if (!told[now]) { set(tip, tx(X[now].tip)); if (n) told[now] = 1; } // stays until the tool is set up, then once more beside its control
         };
         function lenses() {
             var g = el('div', 'pickOne'), all = [0].concat(P.SCOPE); g.setAttribute('role', 'radiogroup');
@@ -86,13 +85,13 @@
         }
         function lamp() {
             var g = el('div', 'doses');
-            ['low', 'high'].forEach(function (dose) {
-                if (level('uv') < P.UV[dose].level) return;
-                var b = k.button('dose ' + dose, '<b></b><small></small>', function () {
-                    k.begin(); var r = P.flash(state(), dose, Math.random); if (!r) return k.deny(b);
+            ['low', 'high'].forEach(function (d) {
+                if (level('uv') < P.UV[d].level) return;
+                var b = k.button('dose ' + d, '<b></b><small></small>', function () {
+                    k.begin(); var r = P.flash(state(), d, Math.random); if (!r) return k.deny(b);
                     var c = { good: 0, neutral: 0, bad: 0 }; r.events.forEach(function (e) { c[e.kind]++; }); k.events(r.events);
-                    said = T('Mất ' + r.lost + ' đàn. Đột biến: ' + c.good + ' có lợi, ' + c.neutral + ' trung tính, ' + c.bad + ' có hại', 'Lost ' + r.lost + ' groups. Mutations: ' + c.good + ' helpful, ' + c.neutral + ' neutral, ' + c.bad + ' harmful'); k.changed();
-                }); b.dose = dose; b.firstChild.textContent = dose === 'low' ? T('Chiếu ít', 'Short flash') : T('Chiếu nhiều', 'Long flash'); g.appendChild(b);
+                    said = T('Mất ' + r.lost + ' đàn. Đột biến: ' + c.good + ' có lợi, ' + c.neutral + ' trung tính, ' + c.bad + ' có hại', 'Lost ' + r.lost + ' groups. Mutations: ' + c.good + ' helpful, ' + c.neutral + ' neutral, ' + c.bad + ' harmful'); dose = d; k.changed();
+                }); b.dose = d; b.firstChild.textContent = d === 'low' ? T('Chiếu ít', 'Short flash') : T('Chiếu nhiều', 'Long flash'); g.appendChild(b);
             }); place.appendChild(g);
             control = function () { [].forEach.call(g.children, function (b) {
                 var l = P.uvLoss(state(), b.dose), n = Object.keys(l).reduce(function (a, id) { return a + l[id]; }, 0), few = P.groups(state()) < 5;
@@ -115,14 +114,26 @@
                 if (s.lab.clean) said = T('Tảo đã gần sạch vi khuẩn. Vào phòng lai: lần này có ' + 4 * P.zygotes(s) + ' con để chọn.', 'The algae are nearly free of bacteria. The next cross has ' + 4 * P.zygotes(s) + ' young.');
             };
         }
+        /** One sentence, one thing to do, and the result right here: the next experiment waits until the tool is opened again or this one is read. */
+        function lesson() {
+            var s = state(), q = just ? { id: just } : P.trial(s, now);
+            if (!just && q && P.tried(s, q.id, k.lensNow(), dose)) { s.lab.done[q.id] = 1; just = q.id; k.FX.sound('win'); k.save(); }
+            tip.hidden = !q; tip.classList.toggle('got', !!just); if (!q) return;
+            var t = k.X.TRIALS[q.id], at = P.TRIALS.map(function (z) { return z.id; }).indexOf(q.id);
+            set(tip.children[0], T('Thí nghiệm ', 'Experiment ') + (at + 1) + '/' + P.TRIALS.length + ' · ' + tx(k.X.CHAPTERS[P.TRIALS[at].chapter]));
+            set(tip.children[1], tx(just ? t.got : t.say)); set(tip.children[2], just ? '' : tx(t.act)); tip.children[2].hidden = !!just; more.hidden = !just || !P.trial(s);
+        }
+        var more = k.button('plain more', T('Kế tiếp', 'Next'), function () { var q = P.trial(state()); if (q) pick(q.tool); k.top(row); k.FX.sound('tap'); }); more.setAttribute('aria-label', T('Thí nghiệm kế tiếp', 'Next experiment')); tip.appendChild(more);
         build();
         function show() {
+            if (built !== level(now)) { said = ''; build(); } // a new drop starts with an empty bench
+            lesson(); dose = '';
             var p = price(now), n = level(now);
             TOOLS.forEach(function (id) { var b = buttons[id], q = price(id), l = level(id); b.setAttribute('aria-selected', String(id === now)); b.setAttribute('aria-label', tx(X[id].name) + ', ' + l + '/' + levels(id)); b.classList.toggle('can', q !== null && state().bio >= q); [].forEach.call(b.lastChild.children, function (i, at) { i.className = at < l ? 'on' : ''; }); });
             set(who.querySelector('span'), tx(X[now].name)); set(who.querySelector('i'), n ? T('bậc ', 'level ') + n : ''); set(who.lastChild, describe());
             buy.classList.toggle('done', p === null); buy.setAttribute('aria-disabled', String(p !== null && state().bio < p)); set(buy.firstChild, p === null ? '✓' : k.short(p)); set(buy.lastChild, p === null ? T('Cao nhất', 'Best') : n ? T('Nâng bậc', 'Upgrade') : T('Lắp vào', 'Set up'));
             if (control) control(); set(out, said); out.hidden = !said;
         }
-        return { node: box, show: show, pick: pick, reset: function () { said = ''; build(); } };
+        return { node: box, show: show, pick: pick };
     };
 })(typeof window !== 'undefined' ? window : globalThis);

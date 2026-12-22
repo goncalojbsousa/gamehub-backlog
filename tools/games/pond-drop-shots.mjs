@@ -53,8 +53,8 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
     })();
     const bench = (async () => { // the lab bench: each tool open and in use
     const s = JSON.parse(JSON.stringify(late)); Object.assign(s.lab, { scope: 2, heat: 0, uv: 1, spin: 0 }); s.bio = Math.max(s.bio, 1e11);
-    const p = await page(s); await p.click('.t-trait'); await p.click('.tool-scope'); await p.waitForTimeout(500); await shot(p, '13-bench');
-    await p.click('.tool-heat'); await p.click('.toolCard .buy'); await p.locator('.heatLine input').fill('29'); await p.waitForTimeout(500); await shot(p, '13b-incubator'); await p.locator('.heatLine input').fill('38'); await p.waitForTimeout(500); await shot(p, '13c-too-hot'); await p.locator('.heatLine .plain').click();
+    const p = await page(s); await p.click('.t-trait'); await p.waitForTimeout(500); await shot(p, '13-bench');
+    await p.click('.tool-heat'); await p.click('.toolCard .buy'); await p.waitForTimeout(400); await shot(p, '13a-experiment'); await p.locator('.heatLine input').fill('27'); await p.waitForTimeout(500); await shot(p, '13b-incubator'); await p.locator('.heatLine input').fill('38'); await p.waitForTimeout(500); await shot(p, '13c-too-hot'); await p.locator('.heatLine .plain').click();
     await p.click('.tool-uv'); await p.click('.toolCard .buy'); await p.click('.dose.high'); await p.waitForTimeout(500); await shot(p, '13d-uv'); await p.click('.ask'); await p.waitForTimeout(500); await shot(p, '13e-uv-facts'); await p.click('.sheet .cta');
     await p.click('.tool-spin'); await p.click('.toolCard .buy'); await p.click('.control .go'); await p.waitForTimeout(1900); await shot(p, '13f-centrifuge'); await p.click('.tool-drip'); await p.waitForTimeout(400); await shot(p, '13g-pipette');
     })();

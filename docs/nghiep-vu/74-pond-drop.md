@@ -262,10 +262,28 @@ Năm dụng cụ có thật, nằm ở đầu tab Tiến hoá. Chạm vào dụn
 | Pipet tự động | Tự nhỏ dưỡng chất mỗi 4 giây | như mục ống nhỏ giọt cũ |
 
 - **Món đầu tiên rẻ:** người chơi máy đủ 60 sinh khối trong nửa phút đầu. Có test.
-- **Ghi chú lần đầu:** mỗi dụng cụ một câu, tối đa hai dòng, nằm trên thẻ. Hết khi đã lắp và mở lại.
 - **Kiến thức** chỉ hiện ở trang đứng yên, sau dấu "?", kèm nguồn. Đèn UV có câu an toàn cho trẻ.
 - **Không có:** tiền khác ngoài sinh khối, vật phẩm bỏ qua thời gian, thưởng độ hiếm, đếm ngược, chấm đỏ, Chip. Có test giữ luật này.
 - **Người đang chơi bản cũ** giữ đủ ba nấc kính.
+
+**Khuôn thí nghiệm** (chủ dự án duyệt 22/12/2026, học cách dạy của Electronics 101, không lấy hình, mã hay chữ):
+
+- Mỗi thí nghiệm là **một câu giải thích, một thao tác, và thấy kết quả ngay trên bàn**. Không màn chữ dài, không bấm "Tiếp" nhiều lần.
+- Khái niệm khó thì ví von trước bằng thứ trẻ đã biết, rồi mới nói tên khoa học. Luôn ghi "giống như", không nói "là". Ví von phải đúng hướng.
+- Chia thành chương ngắn, từ dễ tới khó. Thí nghiệm sau dùng lại điều vừa học.
+- Câu khoa học đi qua phiên kiểm chứng trước khi lên PR. Chỉ dùng loài có thật.
+- Làm theo thứ tự nào cũng được. Không thưởng gì ngoài kết quả, không hết hạn. Có test.
+
+| Chương | Câu giải thích | Thao tác | Kết quả |
+| --- | --- | --- | --- |
+| Làm quen | Kính hiển vi giống như nhiều kính lúp xếp nối nhau. | Lắp kính rồi bấm ×40. | Thấy ngay con to, con nhỏ. Thước bên dưới dài 500 µm, tức nửa milimét. |
+| Làm quen | Pipet giống như ống hút: giữ nước lại rồi nhả ra từng chút. | Lắp pipet rồi nhìn giọt rơi. | Mỗi giọt gần như bằng nhau, nên lần nào cũng cho ăn gần như nhau. |
+| Nóng và lạnh | Nhiệt độ với sinh vật giống như nước tắm: lạnh quá hay nóng quá đều khó chịu. | Kéo nhiệt độ tới khi tảo lục có viền xanh. | Tảo lục lớn nhanh nhất ở khoảng 25–28 °C. Mức hợp nhất gọi là nhiệt độ tối ưu. |
+| Nóng và lạnh | Mỗi loài hợp một khoảng riêng, giống như người thích phòng mát, người thích phòng ấm. | Tìm mức làm cả tảo lục và trùng giày có viền xanh. | Hai khoảng chồng lên nhau ở 28 °C. Loài thích mát hơn thì lúc này lớn chậm lại. |
+| Nhìn kỹ, tách riêng | Tăng nấc kính giống như phóng to bản đồ: rõ hơn, nhưng thấy ít chỗ hơn. | Mở nấc ×400 rồi so vi khuẩn với tảo lục. | Vi khuẩn dài khoảng 3 µm, nhỏ hơn tảo lục vài lần. |
+| Nhìn kỹ, tách riêng | Giống như cát và bụi trong cốc nước: cát to lắng trước. Máy quay làm việc đó nhanh hơn, gọi là ly tâm. | Lắp máy rồi quay tách tảo lục. | Con to xuống trước, rồi tới tảo lục. Vi khuẩn nhỏ hơn nên còn trong nước. |
+| Đột biến | Bộ gen giống như một cuốn sách công thức. Tia UV làm hỏng vài chữ; chữ bị đổi gọi là đột biến. | Lắp đèn rồi chiếu ít một lần. | Có thêm một đột biến, và phần lớn các đàn vẫn sống. |
+| Đột biến | Đổi một chữ, sách thường vẫn đọc được. Hỏng quá nhiều trang thì không dùng được nữa. | Chiếu nhiều một lần, rồi so số đàn mất với lần trước. | Nhiều đột biến hơn, nhưng mất nhiều đàn hơn hẳn. |
 
 **Nhiệt độ trong game (°C).** Nơi nguồn chỉ có một số thì lấy cộng trừ 2. "Quá nóng" chỉ điền khi 74b có nguồn; chỗ trống thì loài đó chỉ lớn chậm, không vơi đi.
 
