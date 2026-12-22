@@ -4,7 +4,7 @@
  * /events: every seasonal event, the one that matters now in the spotlight.
  *
  * The live event (or, between events, the nearest one to come) opens the page
- * in full: scene, today's challenge, countdown, badge steps and its festive
+ * in full: scene, today's challenge, badge steps and its festive
  * games. Below, every event as one line of a list, live and upcoming first,
  * so a player sees what is on now and what is coming next.
  */

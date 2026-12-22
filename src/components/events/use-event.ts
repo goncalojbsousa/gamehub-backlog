@@ -2,11 +2,14 @@
 
 /**
  * C5 · Reads GET /api/events/{slug} with the device's credentials, and again
- * whenever a sync brings a new progress snapshot (same pattern as B3).
+ * whenever a sync brings a new progress snapshot (same pattern as B3) or the
+ * Vietnam day changes while the page is open (a new game opens at midnight).
  */
 
 import { useEffect, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
+import { useToday } from '@/src/components/season/use-season';
+import { vnDay } from '@/src/lib/player/ids';
 import { authHeaders } from '@/src/lib/player/sync';
 import type { EventPhase } from '@/src/lib/events/seasonal';
 import type { DailyGoal } from '@/src/components/daily/use-daily';
@@ -47,6 +50,9 @@ export function useEvent(slug: string): { data: EventData | null; failed: boolea
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const version = player?.progress ? `${player.progress.totalXp}:${player.progress.currentStreak}` : '';
+    const [openedOn] = useState(vnDay);
+    const today = useToday();
+    const newDay = today && today !== openedOn ? today : '';
     const [data, setData] = useState<EventData | null>(null);
     const [failed, setFailed] = useState(false);
 
@@ -67,7 +73,7 @@ export function useEvent(slug: string): { data: EventData | null; failed: boolea
         return () => {
             cancelled = true;
         };
-    }, [slug, identity, version]);
+    }, [slug, identity, version, newDay]);
 
     return { data, failed };
 }
