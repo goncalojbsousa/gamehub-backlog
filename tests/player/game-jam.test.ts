@@ -91,7 +91,8 @@ test('jam: the migration seeds the same dates and limits as the rules', () => {
         "'christmas-2026'", "'Món quà trao tay'", "'2026-12-23 08:00:00+07'", "'2027-01-04 23:59:59+07'", "'2027-01-06 23:59:59+07'", "'2027-01-08', '2027-01-18', '2027-01-11', '2027-01-23', 40, 100, 60"]) {
         assert.ok(seed.includes(v), `seed has ${v}`);
     }
-    assert.equal(readdirSync(path.join(root, 'prisma/migrations')).filter((d) => d.includes('jam')).length, 1, 'one migration, not several');
+    const all = readdirSync(path.join(root, 'prisma/migrations')).filter((d) => d.includes('jam')).sort();
+    assert.deepEqual(all, ['20261222120000_game_jam', '20270122130000_jam_pairwise_judging'], 'one migration per feature: the jams, then blind judging (doc 79)');
 });
 
 test('jam: phases follow Vietnam time', () => {

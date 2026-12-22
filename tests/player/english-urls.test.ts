@@ -46,7 +46,7 @@ const APPROVED = new Set(
     taxi head top
     engine
     art life pond drop forest reveal grid animal shapes word words news page
-    jam jams entries compute publish votes judges judging
+    jam jams entries compute publish votes judges judging pairs
     starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );
 

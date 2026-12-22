@@ -6640,6 +6640,22 @@ const vi = {
         "Gửi mã ký tới email của tôi",
     "kc.form.signed":
         "Đã ký phiếu.",
+    "jam.ad.mode.title":
+        "Cách chấm của ban giám khảo",
+    "jam.ad.mode.SINGLE":
+        "Chấm từng bài (0–100)",
+    "jam.ad.mode.PAIRS":
+        "So hai bài, giấu tên",
+    "jam.ad.mode.BOTH":
+        "Cả hai, mỗi cách một nửa",
+    "jam.ad.mode.rounds":
+        "Mỗi giám khảo so mỗi bài mấy lần",
+    "jam.ad.mode.save":
+        "Lưu cách chấm",
+    "jam.ad.mode.hint":
+        "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi so xong tất cả các cặp. Đổi cách chấm thì phải bấm Tính điểm lại.",
+    "jam.ad.panel.pairs":
+        "đã so {n} cặp",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -6638,6 +6638,22 @@ const pt: Catalogue = {
         "Enviar código de assinatura para meu e-mail",
     "kc.form.signed":
         "Ficha assinada.",
+    "jam.ad.mode.title":
+        "Como o júri avalia",
+    "jam.ad.mode.SINGLE":
+        "Jogo a jogo (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Pares às cegas",
+    "jam.ad.mode.BOTH":
+        "Os dois, metade cada",
+    "jam.ad.mode.rounds":
+        "Vezes que cada jurado compara cada jogo",
+    "jam.ad.mode.save":
+        "Salvar",
+    "jam.ad.mode.hint":
+        "O júri só vê “Jogo A” e “Jogo B” até comparar todos os pares. Depois de mudar, calcule as notas de novo.",
+    "jam.ad.panel.pairs":
+        "{n} pares comparados",
 };
 
 export default pt;

@@ -6638,6 +6638,22 @@ const it: Catalogue = {
         "Inviami un codice di firma",
     "kc.form.signed":
         "Scheda firmata.",
+    "jam.ad.mode.title":
+        "Come valuta la giuria",
+    "jam.ad.mode.SINGLE":
+        "Gioco per gioco (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Coppie alla cieca",
+    "jam.ad.mode.BOTH":
+        "Entrambi, metà ciascuno",
+    "jam.ad.mode.rounds":
+        "Volte che ogni giudice confronta ogni gioco",
+    "jam.ad.mode.save":
+        "Salva",
+    "jam.ad.mode.hint":
+        "I giudici vedono solo «Gioco A» e «Gioco B» finché non hanno confrontato tutte le coppie. Dopo una modifica, ricalcola i punteggi.",
+    "jam.ad.panel.pairs":
+        "{n} coppie confrontate",
 };
 
 export default it;

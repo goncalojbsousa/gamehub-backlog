@@ -6638,6 +6638,22 @@ const ar: Catalogue = {
         "أرسل رمز التوقيع إلى بريدي",
     "kc.form.signed":
         "تم توقيع الاستمارة.",
+    "jam.ad.mode.title":
+        "طريقة التحكيم",
+    "jam.ad.mode.SINGLE":
+        "لعبة لعبة (0–100)",
+    "jam.ad.mode.PAIRS":
+        "مقارنة لعبتين دون أسماء",
+    "jam.ad.mode.BOTH":
+        "الاثنان، نصف لكل منهما",
+    "jam.ad.mode.rounds":
+        "عدد مرات مقارنة كل محكّم لكل لعبة",
+    "jam.ad.mode.save":
+        "حفظ",
+    "jam.ad.mode.hint":
+        "لا يرى المحكّمون سوى «اللعبة A» و«اللعبة B» حتى ينهوا مقارنة كل الأزواج. بعد أي تغيير أعد حساب الدرجات.",
+    "jam.ad.panel.pairs":
+        "قارن {n} أزواج",
 };
 
 export default ar;

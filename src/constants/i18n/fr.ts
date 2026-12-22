@@ -6638,6 +6638,22 @@ const fr: Catalogue = {
         "M’envoyer un code de signature",
     "kc.form.signed":
         "Fiche signée.",
+    "jam.ad.mode.title":
+        "Mode d’évaluation du jury",
+    "jam.ad.mode.SINGLE":
+        "Jeu par jeu (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Comparaison à l’aveugle",
+    "jam.ad.mode.BOTH":
+        "Les deux, moitié chacun",
+    "jam.ad.mode.rounds":
+        "Comparaisons par juré et par jeu",
+    "jam.ad.mode.save":
+        "Enregistrer",
+    "jam.ad.mode.hint":
+        "Les jurés ne voient que « Jeu A » et « Jeu B » tant qu’ils n’ont pas comparé toutes les paires. Après un changement, recalculez les scores.",
+    "jam.ad.panel.pairs":
+        "{n} paires comparées",
 };
 
 export default fr;

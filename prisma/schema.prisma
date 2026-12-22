@@ -114,6 +114,8 @@ model User {
   gameJamsPublished                 GameJam[]                  @relation("GameJam_publishedBy")
   jamEntriesReviewed                JamEntry[]                 @relation("JamEntry_reviewedBy")
   jamEntriesFactChecked             JamEntry[]                 @relation("JamEntry_factCheckedBy")
+  jamPairs                          JamPair[]                  @relation("JamPair_judge")
+  gameJamsJudgingSet                GameJam[]                  @relation("GameJam_judgingSetBy")
   jamJudges                         JamJudge[]                 @relation("JamJudge_user")
   jamJudgesAdded                    JamJudge[]                 @relation("JamJudge_addedBy")
   jamScores                         JamScore[]                 @relation("JamScore_judge")
@@ -2260,14 +2262,21 @@ model GameJam {
   publishedAt    DateTime? @db.Timestamptz
   publishedById  String?   @db.Uuid
   createdAt      DateTime  @default(now()) @db.Timestamptz
+  judgingMode    String    @default("SINGLE") @db.VarChar(6) // SINGLE | PAIRS | BOTH (tài liệu 79)
+  pairRounds     Int       @default(3) @db.SmallInt // mỗi giám khảo so mỗi bài bấy nhiêu lần
+  judgingSetById String?   @db.Uuid
+  judgingSetAt   DateTime? @db.Timestamptz // do trigger đặt
 
-  scoredBy    User?      @relation("GameJam_scoredBy", fields: [scoredById], references: [id], onDelete: SetNull)
-  publishedBy User?      @relation("GameJam_publishedBy", fields: [publishedById], references: [id], onDelete: SetNull)
-  entries     JamEntry[]
-  votes       JamVote[]
-  judges      JamJudge[]
-  recusals    JamRecusal[]
+  judgingSetBy User?        @relation("GameJam_judgingSetBy", fields: [judgingSetById], references: [id], onDelete: SetNull)
+  scoredBy     User?        @relation("GameJam_scoredBy", fields: [scoredById], references: [id], onDelete: SetNull)
+  publishedBy  User?        @relation("GameJam_publishedBy", fields: [publishedById], references: [id], onDelete: SetNull)
+  entries      JamEntry[]
+  votes        JamVote[]
+  judges       JamJudge[]
+  recusals     JamRecusal[]
+  pairs        JamPair[]
 
+  @@index([judgingSetById], name: "idx_game_jam_judging_set_by")
   @@index([scoredById], name: "idx_game_jam_scored_by")
   @@index([publishedById], name: "idx_game_jam_published_by")
 }
@@ -2276,44 +2285,46 @@ model GameJam {
 // ENTERED → ACCEPTED | RETURNED | WITHDRAWN; ACCEPTED → RETURNED | WITHDRAWN. Trigger "jam_entry_guard":
 // khung nhận bài, tối đa bài, chỉ admin duyệt, chấm, ghi điểm; công bố rồi thì điểm khoá.
 model JamEntry {
-  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  jamId            String    @db.Uuid
-  submissionId     String    @unique(map: "JamEntry_submission_key") @db.Uuid
-  studioId         String    @db.Uuid
-  kind             String    @default("NEW") @db.VarChar(6)
-  note             String    @default("") @db.VarChar(300)
-  status           String    @default("ENTERED") @db.VarChar(9)
-  reviewedById     String?   @db.Uuid
-  reviewedAt       DateTime? @db.Timestamptz
-  factCheck        String    @default("PENDING") @db.VarChar(10) // PENDING | PASS | FAIL | NOT_NEEDED; FAIL: không lên kệ
-  factCheckNote    String    @default("") @db.VarChar(500)
-  factCheckedById  String?   @db.Uuid
-  factCheckedAt    DateTime? @db.Timestamptz
-  players          Int?
-  avgPlayMs        Int?
-  d1               Decimal?  @db.Decimal(5, 4)
-  d7               Decimal?  @db.Decimal(5, 4)
-  playRate         Decimal?  @db.Decimal(5, 4)
-  ranked           Boolean   @default(false)
-  metricsScore     Decimal?  @db.Decimal(5, 2)
-  judgeScore       Decimal?  @db.Decimal(5, 2) // trung bình "JamScore", ghi bởi jam_compute
-  themeScore       Decimal?  @db.Decimal(5, 2)
-  judgeCount       Int       @default(0) @db.SmallInt
-  finalScore       Decimal?  @db.Decimal(5, 2)
-  computedById     String?   @db.Uuid
-  computedAt       DateTime? @db.Timestamptz
-  createdAt        DateTime  @default(now()) @db.Timestamptz
-  updatedAt        DateTime  @default(now()) @db.Timestamptz
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jamId           String    @db.Uuid
+  submissionId    String    @unique(map: "JamEntry_submission_key") @db.Uuid
+  studioId        String    @db.Uuid
+  kind            String    @default("NEW") @db.VarChar(6)
+  note            String    @default("") @db.VarChar(300)
+  status          String    @default("ENTERED") @db.VarChar(9)
+  reviewedById    String?   @db.Uuid
+  reviewedAt      DateTime? @db.Timestamptz
+  factCheck       String    @default("PENDING") @db.VarChar(10) // PENDING | PASS | FAIL | NOT_NEEDED; FAIL: không lên kệ
+  factCheckNote   String    @default("") @db.VarChar(500)
+  factCheckedById String?   @db.Uuid
+  factCheckedAt   DateTime? @db.Timestamptz
+  players         Int?
+  avgPlayMs       Int?
+  d1              Decimal?  @db.Decimal(5, 4)
+  d7              Decimal?  @db.Decimal(5, 4)
+  playRate        Decimal?  @db.Decimal(5, 4)
+  ranked          Boolean   @default(false)
+  metricsScore    Decimal?  @db.Decimal(5, 2)
+  judgeScore      Decimal?  @db.Decimal(5, 2) // trung bình "JamScore", ghi bởi jam_compute
+  themeScore      Decimal?  @db.Decimal(5, 2)
+  judgeCount      Int       @default(0) @db.SmallInt
+  finalScore      Decimal?  @db.Decimal(5, 2)
+  computedById    String?   @db.Uuid
+  computedAt      DateTime? @db.Timestamptz
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  updatedAt       DateTime  @default(now()) @db.Timestamptz
 
-  jam        GameJam        @relation(fields: [jamId], references: [id], onDelete: Cascade)
-  submission GameSubmission @relation("JamEntry_submission", fields: [submissionId], references: [id], onDelete: Cascade)
-  studio     Studio         @relation("JamEntry_studio", fields: [studioId], references: [id], onDelete: Cascade)
-  reviewedBy User?          @relation("JamEntry_reviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
-  factCheckedBy User?       @relation("JamEntry_factCheckedBy", fields: [factCheckedById], references: [id], onDelete: SetNull)
-  computedBy User?          @relation("JamEntry_computedBy", fields: [computedById], references: [id], onDelete: SetNull)
-  votes      JamVote[]
-  scores     JamScore[]
-  recusals   JamRecusal[]
+  jam           GameJam        @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  submission    GameSubmission @relation("JamEntry_submission", fields: [submissionId], references: [id], onDelete: Cascade)
+  studio        Studio         @relation("JamEntry_studio", fields: [studioId], references: [id], onDelete: Cascade)
+  reviewedBy    User?          @relation("JamEntry_reviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+  factCheckedBy User?          @relation("JamEntry_factCheckedBy", fields: [factCheckedById], references: [id], onDelete: SetNull)
+  computedBy    User?          @relation("JamEntry_computedBy", fields: [computedById], references: [id], onDelete: SetNull)
+  votes         JamVote[]
+  scores        JamScore[]
+  recusals      JamRecusal[]
+  pairs1        JamPair[]      @relation("JamPair_entry1")
+  pairs2        JamPair[]      @relation("JamPair_entry2")
 
   @@unique([jamId, studioId], map: "JamEntry_studio_key")
   @@index([jamId, status], name: "idx_jam_entry_jam_status")
@@ -2398,4 +2409,30 @@ model JamRecusal {
   @@id([entryId, judgeId])
   @@index([jamId], name: "idx_jam_recusal_jam")
   @@index([judgeId], name: "idx_jam_recusal_judge")
+}
+
+/// Tài liệu 79: một cặp "Bài A / Bài B" giao cho một giám khảo. Chọn cặp: app_private.jam_next_pair;
+/// luật ở trigger jam_pair_guard (trả lời rồi thì khoá, không bao giờ là bài của studio mình).
+model JamPair {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jamId      String    @db.Uuid
+  judgeId    String    @db.Uuid
+  entry1Id   String    @db.Uuid // entry1Id < entry2Id
+  entry2Id   String    @db.Uuid
+  flipped    Boolean   @default(false) // true: Bài A là entry2
+  judgePick  Int?      @db.SmallInt // 1 | 2 | 0 ngang nhau
+  themePick  Int?      @db.SmallInt
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  answeredAt DateTime? @db.Timestamptz
+  skippedAt  DateTime? @db.Timestamptz
+
+  jam    GameJam  @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  judge  User     @relation("JamPair_judge", fields: [judgeId], references: [id], onDelete: Cascade)
+  entry1 JamEntry @relation("JamPair_entry1", fields: [entry1Id], references: [id], onDelete: Cascade)
+  entry2 JamEntry @relation("JamPair_entry2", fields: [entry2Id], references: [id], onDelete: Cascade)
+
+  @@unique([judgeId, entry1Id, entry2Id], map: "JamPair_once_key")
+  @@index([jamId, judgeId], name: "idx_jam_pair_jam_judge")
+  @@index([entry1Id, entry2Id], name: "idx_jam_pair_entry1")
+  @@index([entry2Id], name: "idx_jam_pair_entry2")
 }

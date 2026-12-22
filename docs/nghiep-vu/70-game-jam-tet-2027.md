@@ -209,6 +209,8 @@ Không có migration mới.
 - **Huy hiệu người chơi:** "Đi chợ Jam9K Giáng Sinh" và "Đi chợ Jam9K Tết" (chủ dự án chọn 22/12/2026; chữ "Jam9K" giữ nguyên ở 12 ngôn ngữ). Chơi xong một lượt ở 5 game khác nhau của hội. Tên chỉ nằm ở khoá dịch `badge.jamMarketXmas.name` và `badge.jamMarket.name`.
 - Test `tests/player/jam-voting-judging.test.ts` chạy đúng truy vấn của Prisma trên database tạm.
 
+- **Chấm giấu tên (22/12/2026):** ban tổ chức chọn cho mỗi hội: chấm từng bài, so hai bài giấu tên, hoặc cả hai. Xem [tài liệu 79](79-cham-jam-giau-ten.md). Phần này có migration riêng.
+
 ### Còn lại
 
 - **Link chơi thử riêng** (§5): chỉ thành viên studio mở được. Chưa có, trang chưa nhắc.

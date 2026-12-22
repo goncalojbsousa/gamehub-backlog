@@ -1,7 +1,7 @@
 /**
- * Doc 70 §6a, §7a · Voting and judging as the pages do them: the queries Prisma sends, on a Postgres
+ * Doc 70 §6a, §7a, doc 79 · Voting, judging and blind pairs as the pages do them: the queries Prisma sends, on a Postgres
  * with every migration replayed (PGlite over a local socket) and its triggers on. The rules of each
- * trigger on its own are in tools/db-test/game_jam.test.sql.
+ * trigger on its own are in tools/db-test/game_jam.test.sql and jam_pairwise.test.sql.
  */
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,6 +21,7 @@ let prisma: typeof import('../../src/lib/prisma').prisma;
 let votes: typeof import('../../src/lib/jams/votes');
 let judging: typeof import('../../src/lib/jams/judging');
 let jams: typeof import('../../src/lib/jams/server');
+let pairs: typeof import('../../src/lib/jams/pairs');
 
 const uuid = (n: number) => `a7000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const [ADMIN, OWNER, PLAYER, FRESH, JUDGE, OTHER] = [1, 2, 3, 4, 5, 6].map(uuid);
@@ -72,7 +73,7 @@ before(async () => {
     await server.start();
     process.env.DATABASE_URL = process.env.DIRECT_URL = `postgresql://postgres:postgres@127.0.0.1:${port}/postgres?sslmode=disable&connection_limit=1`;
     ({ prisma } = await import('../../src/lib/prisma'));
-    [votes, judging, jams] = await Promise.all([import('../../src/lib/jams/votes'), import('../../src/lib/jams/judging'), import('../../src/lib/jams/server')]);
+    [votes, judging, jams, pairs] = await Promise.all([import('../../src/lib/jams/votes'), import('../../src/lib/jams/judging'), import('../../src/lib/jams/server'), import('../../src/lib/jams/pairs')]);
 });
 after(async () => {
     await prisma?.$disconnect();
@@ -136,4 +137,76 @@ test('judging: a seat, own marks only, a fact check, and standing aside', async 
     assert.deepEqual((await judging.adminJudges(JAM)).map((j) => [j.role, j.scored]), [['BOTH', 1]]);
     assert.equal(await judging.removeJudge(JAM, JUDGE), 1);
     assert.equal(await judging.judgeSeat(JAM, JUDGE, false), null);
+});
+
+test('blind pairs: a lock after the answer, never the judge’s own studio', async () => {
+    const next = async (id: string) => pairs.nextPair((await judging.judgeSeat(JAM, id, id === ADMIN))!, JAM, id, 'https://game9k.com');
+    for (const email of ['ot@example.com', 'own@example.com']) await judging.saveJudge(JAM, { email, role: 'SCORE', bio: '' }, ADMIN);
+    assert.equal(await refused(next(OTHER)), 'pairs_off', 'the old way until the organisers choose');
+    assert.equal(await refused(jams.setJudging(JAM, { judgingMode: 'PAIRS', pairRounds: 3 }, OTHER)), 'admin_only');
+    assert.equal(await jams.setJudging(JAM, { judgingMode: 'PAIRS', pairRounds: 3 }, ADMIN), true);
+    const seat = (await judging.judgeSeat(JAM, OTHER, false))!;
+    assert.equal(seat.mode, 'PAIRS');
+    assert.equal(await refused(judging.judgingWrite(seat, E1, OTHER, { scores: { judgeScore: 50, themeScore: 50 } })), 'marks_off');
+
+    const state = await next(OTHER);
+    assert.deepEqual([state.done, state.left], [0, 1]);
+    const told = JSON.stringify(state);
+    for (const secret of ['Gói quà', 'Găng tay', 'Một', 'Hai', 'example.com', 'st-one', 'st-two', E1, E2]) assert.ok(!told.includes(secret), `the pair tells ${secret}`);
+    const id = state.pair!.id;
+    assert.equal((await next(OTHER)).pair!.id, id, 'the same pair until it is answered');
+
+    // Another judge can neither open nor answer it.
+    const admin = (await judging.judgeSeat(JAM, ADMIN, true))!;
+    assert.equal(await pairs.pairPlayUrl(admin, id, ADMIN, 'A'), null);
+    assert.equal(await pairs.writePair(admin, id, ADMIN, { skip: true }), false);
+
+    // A is the game its frame opens, the one named afterwards, and the one the choice is stored for.
+    const urlA = await pairs.pairPlayUrl(seat, id, OTHER, 'A');
+    assert.equal(await pairs.writePair(seat, id, OTHER, { picks: { judgeScore: 'A', themeScore: 'TIE' } }), true);
+    const aIsOne = urlA === 'https://a.example.com/';
+    const end = await next(OTHER);
+    assert.deepEqual([end.pair, end.done, end.left, end.history!.length], [null, 1, 0, 1]);
+    const { sides, picks } = end.history![0];
+    assert.deepEqual(picks, { judgeScore: 'A', themeScore: 'TIE' });
+    assert.deepEqual([sides.A.title, sides.A.studio, sides.B.title], aIsOne ? ['Gói quà', 'Một', 'Găng tay'] : ['Găng tay', 'Hai', 'Gói quà']);
+    const points = await prisma.$queryRaw<Array<{ entryId: string; j: number; t: number }>>`SELECT "entryId", "judgePoints"::float AS j, "themePoints"::float AS t FROM app_private.jam_counted_pairs(${seat.jamId}::uuid)`;
+    assert.deepEqual(points.find((x) => x.entryId === (aIsOne ? E1 : E2)), { entryId: aIsOne ? E1 : E2, j: 1, t: 0.5 });
+    assert.equal(await refused(pairs.writePair(seat, id, OTHER, { picks: { judgeScore: 'B', themeScore: 'B' } })), 'pair_done');
+    assert.equal(await refused(pairs.writePair(seat, id, OTHER, { recuse: 'A' })), 'pair_done');
+
+    // The owner of studio 1 sits on the panel: with two games in the jam there is nothing they may compare.
+    assert.equal((await next(OWNER)).pair, null);
+    assert.deepEqual((await judging.jamStudios((await judging.judgeSeat(JAM, OWNER, false))!, OWNER)).map((x) => [x.name, x.recused]), [['Hai', false], ['Một', true]]);
+
+    // Standing aside from inside a pair retires it.
+    const own = await next(ADMIN);
+    assert.equal(await pairs.writePair(admin, own.pair!.id, ADMIN, { recuse: 'B' }), true);
+    assert.equal((await next(ADMIN)).pair, null);
+    assert.deepEqual((await judging.adminJudges(JAM)).map((j) => j.pairs), [1, 0]);
+});
+
+test('blind pairs: the server tells no name while the judge has a pair left', async () => {
+    const [ST3, S3, E3] = [13, 23, 33].map(uuid);
+    await db.exec(`
+        set session_replication_role = replica;
+        insert into "Studio"(id, name, "contactEmail") values ('${ST3}', 'Ba', 'c@example.com');
+        insert into "GameSubmission"(id, "studioId", title, "playUrl", category, description, status, "gameSlug", "qaGates") values
+            ('${S3}', '${ST3}', 'Thư gửi bà', 'https://c.example.com/', 'puzzle', 'Viết thư gửi bà đêm đông.', 'APPROVED', 'st-thr00001', '{"legal":"pass","safety":"pass","fair":"pass","tech":"pass"}');
+        insert into "JamEntry"(id, "jamId", "submissionId", "studioId", status) select '${E3}', id, '${S3}', '${ST3}', 'ACCEPTED' from "GameJam" where slug = '${JAM}';
+        set session_replication_role = origin;`);
+    const secrets = ['Gói quà', 'Găng tay', 'Thư gửi bà', 'example.com', 'st-one', 'st-two', 'st-thr', E1, E2, E3];
+    const seat = (await judging.judgeSeat(JAM, OTHER, false))!;
+    // One pair was answered before the third game came: its names are held back again until the two new pairs are done.
+    for (const left of [2, 1]) {
+        const state = await pairs.nextPair(seat, JAM, OTHER, 'https://game9k.com');
+        assert.deepEqual([state.left, state.history], [left, null]);
+        for (const secret of secrets) assert.ok(!JSON.stringify(state).includes(secret), `the pair tells ${secret}`);
+        assert.equal(await pairs.pairsFinished(JAM, OTHER), false, 'the list with names stays shut');
+        assert.equal(await pairs.writePair(seat, state.pair!.id, OTHER, { picks: { judgeScore: 'B', themeScore: 'B' } }), true, 'an answer says nothing but yes');
+    }
+    assert.equal(await pairs.pairsFinished(JAM, OTHER), true);
+    const end = await pairs.nextPair(seat, JAM, OTHER, 'https://game9k.com');
+    assert.equal(end.history!.length, 3);
+    for (const title of secrets.slice(0, 3)) assert.equal(JSON.stringify(end.history).split(title).length - 1, 2, `${title} was compared twice`);
 });
