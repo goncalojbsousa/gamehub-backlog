@@ -6346,6 +6346,108 @@ const en: Catalogue = {
         "Chip Forest Reveal",
     "owngame.g9k-grid-reveal.title":
         "Chip Grid Reveal",
+    "badge.jamMarket.name":
+        "Tết Jam market stroll",
+    "badge.jamMarket.desc":
+        "Finish one round in {target} different games of the Tết Game Jam 2027.",
+    "seo.jam.lunarNewYear2027.title":
+        "Tết Game Jam 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Studios make games on the theme \"Together\" for Tết 2027. Entries 5–24 Jan 2027, free to play 30 Jan–12 Feb. No prize money, no voting, no gambling.",
+    "jam.tet.name":
+        "Tết Game Jam 2027",
+    "jam.tet.shelf":
+        "Tết Jam",
+    "jam.tet.shelfLead":
+        "New games Vietnamese studios made for Tết, on the theme \"Together\".",
+    "jam.tet.soon":
+        "The shelf opens on 30 Jan 2027, once the games pass QA.",
+    "jam.tet.open":
+        "Open the jam page",
+    "jam.tet.hubLead":
+        "Studios make games on the theme \"Together\"; everyone plays free from 30 Jan. No prize money, no voting.",
+    "jam.tet.players":
+        "{n} players",
+    "jam.submit.label":
+        "Enter the Tết Jam 2027",
+    "jam.submit.hint":
+        "Theme \"Together\". Deadline 23:59 on 24 Jan 2027, Vietnam time. One game per studio, at most {max} games; {left} places left.",
+    "jam.submit.rules":
+        "Jam rules",
+    "jam.submit.entered":
+        "Your studio already has a game in the Tết Jam 2027.",
+    "jam.submit.update":
+        "Enter a Tết edition in the Tết Jam 2027",
+    "jam.submit.updateNote":
+        "What the Tết edition adds: a chapter, level or mode on the theme \"Together\" (10–300 characters)",
+    "jam.submit.updateSend":
+        "Enter the jam",
+    "jam.submit.updateDone":
+        "Entered. Send the Tết build with \"New build\" so QA can check it.",
+    "jam.err.full":
+        "The jam is full, thank you. You can still send the game as usual.",
+    "jam.err.closed":
+        "Jam entries are closed. You can still send the game as usual.",
+    "jam.err.already":
+        "Each studio enters one game only.",
+    "jam.ad.title":
+        "Tết Game Jam 2027",
+    "jam.ad.onlyJam":
+        "Jam games only",
+    "jam.ad.count":
+        "{n}/{max} games entered",
+    "jam.ad.none":
+        "No jam entries yet.",
+    "jam.ad.kind.NEW":
+        "New game",
+    "jam.ad.kind.UPDATE":
+        "Tết edition",
+    "jam.ad.status.ENTERED":
+        "Waiting for QA",
+    "jam.ad.status.ACCEPTED":
+        "Passed QA",
+    "jam.ad.status.RETURNED":
+        "Sent back",
+    "jam.ad.status.WITHDRAWN":
+        "Withdrawn",
+    "jam.ad.judge.looks":
+        "Looks",
+    "jam.ad.judge.firstMinute":
+        "Clear first minute",
+    "jam.ad.judge.theme":
+        "On theme",
+    "jam.ad.judge.kindness":
+        "Spirit of kindness",
+    "jam.ad.judgesTitle":
+        "Judges’ marks (0–100)",
+    "jam.ad.saveJudges":
+        "Save judges’ marks",
+    "jam.ad.accept":
+        "Pass jam QA",
+    "jam.ad.return":
+        "Send back",
+    "jam.ad.compute":
+        "Compute scores",
+    "jam.ad.publish":
+        "Publish",
+    "jam.ad.confirmPublish":
+        "Publish the results? Scores cannot change afterwards. The jam page shows them from {day}.",
+    "jam.ad.scoredAt":
+        "Last computed: {at}",
+    "jam.ad.publishedAt":
+        "Published: {at}",
+    "jam.ad.metrics":
+        "{players} players · avg {minutes} min · D1 {d1}% · D7 {d7}% · play rate {rate}%",
+    "jam.ad.final":
+        "Jam score {score} · data {metrics}",
+    "jam.ad.unranked":
+        "Under {min} players: not in the data ranking, judges may still pick it.",
+    "jam.ad.unjudged":
+        "Not judged yet",
+    "jam.ad.error":
+        "Could not do it: {code}",
+    "jam.ad.page":
+        "Jam page",
 };
 
 export default en;

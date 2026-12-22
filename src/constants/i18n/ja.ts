@@ -6346,6 +6346,108 @@ const ja: Catalogue = {
         "Chip の森ぬりえ",
     "owngame.g9k-grid-reveal.title":
         "Chip のお絵かきロジック",
+    "badge.jamMarket.name":
+        "テト・ジャムの市場めぐり",
+    "badge.jamMarket.desc":
+        "テト・ゲームジャム 2027 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "seo.jam.lunarNewYear2027.title":
+        "テト・ゲームジャム 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "スタジオがテト 2027 のために「みんなで集まる」をテーマにゲームを作ります。応募は 2027 年 1 月 5〜24 日、1 月 30 日〜2 月 12 日は無料で遊べます。賞金なし、投票なし、ギャンブルなし。",
+    "jam.tet.name":
+        "テト・ゲームジャム 2027",
+    "jam.tet.shelf":
+        "テト・ジャム",
+    "jam.tet.shelfLead":
+        "ベトナムのスタジオがテトのために作った新作。テーマは「みんなで集まる」。",
+    "jam.tet.soon":
+        "QA を通ったゲームが並ぶ棚は 2027 年 1 月 30 日にオープン。",
+    "jam.tet.open":
+        "ジャムのページへ",
+    "jam.tet.hubLead":
+        "スタジオが「みんなで集まる」をテーマにゲームを作り、1 月 30 日から誰でも無料で遊べます。賞金も投票もありません。",
+    "jam.tet.players":
+        "{n} 人がプレイ",
+    "jam.submit.label":
+        "テト・ジャム 2027 に参加",
+    "jam.submit.hint":
+        "テーマは「みんなで集まる」。締め切りはベトナム時間 2027 年 1 月 24 日 23:59。1 スタジオ 1 本、最大 {max} 本、残り {left} 枠。",
+    "jam.submit.rules":
+        "ジャムのルール",
+    "jam.submit.entered":
+        "このスタジオはすでにテト・ジャム 2027 に参加しています。",
+    "jam.submit.update":
+        "テト版でテト・ジャム 2027 に参加",
+    "jam.submit.updateNote":
+        "テト版で増えるもの：「みんなで集まる」をテーマにした章・ステージ・モード（10〜300 文字）",
+    "jam.submit.updateSend":
+        "ジャムに参加",
+    "jam.submit.updateDone":
+        "参加を受け付けました。「新しいビルド」からテト版を送り、QA の確認を受けてください。",
+    "jam.err.full":
+        "ジャムは定員に達しました。通常の応募はいつでもできます。",
+    "jam.err.closed":
+        "ジャムの応募は締め切りました。通常の応募はいつでもできます。",
+    "jam.err.already":
+        "1 スタジオにつき 1 本だけ参加できます。",
+    "jam.ad.title":
+        "テト・ゲームジャム 2027",
+    "jam.ad.onlyJam":
+        "ジャム作品のみ",
+    "jam.ad.count":
+        "参加 {n}/{max} 本",
+    "jam.ad.none":
+        "まだ参加作品はありません。",
+    "jam.ad.kind.NEW":
+        "新作",
+    "jam.ad.kind.UPDATE":
+        "テト版",
+    "jam.ad.status.ENTERED":
+        "QA 待ち",
+    "jam.ad.status.ACCEPTED":
+        "QA 合格",
+    "jam.ad.status.RETURNED":
+        "差し戻し",
+    "jam.ad.status.WITHDRAWN":
+        "取り下げ",
+    "jam.ad.judge.looks":
+        "見た目",
+    "jam.ad.judge.firstMinute":
+        "最初の 1 分がわかりやすい",
+    "jam.ad.judge.theme":
+        "テーマに合う",
+    "jam.ad.judge.kindness":
+        "思いやりの心",
+    "jam.ad.judgesTitle":
+        "審査員の点数（0〜100）",
+    "jam.ad.saveJudges":
+        "審査点を保存",
+    "jam.ad.accept":
+        "ジャム QA を合格に",
+    "jam.ad.return":
+        "差し戻す",
+    "jam.ad.compute":
+        "得点を計算",
+    "jam.ad.publish":
+        "発表",
+    "jam.ad.confirmPublish":
+        "結果を発表しますか？発表後は得点を変更できません。ジャムのページには {day} から表示されます。",
+    "jam.ad.scoredAt":
+        "最終計算：{at}",
+    "jam.ad.publishedAt":
+        "発表済み：{at}",
+    "jam.ad.metrics":
+        "{players} 人 · 平均 {minutes} 分 · D1 {d1}% · D7 {d7}% · プレイ率 {rate}%",
+    "jam.ad.final":
+        "ジャム得点 {score} · データ {metrics}",
+    "jam.ad.unranked":
+        "プレイヤー {min} 人未満：データ順位には入らず、審査員賞の対象にはなります。",
+    "jam.ad.unjudged":
+        "未審査",
+    "jam.ad.error":
+        "できませんでした：{code}",
+    "jam.ad.page":
+        "ジャムのページ",
 };
 
 export default ja;

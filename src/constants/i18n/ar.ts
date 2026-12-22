@@ -6346,6 +6346,108 @@ const ar: Catalogue = {
         "Chip يلوّن الغابة",
     "owngame.g9k-grid-reveal.title":
         "شبكة Chip المخفية",
+    "badge.jamMarket.name":
+        "جولة في سوق جام تيت",
+    "badge.jamMarket.desc":
+        "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب تيت 2027.",
+    "seo.jam.lunarNewYear2027.title":
+        "جام ألعاب تيت 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "تصنع الاستوديوهات ألعابًا بموضوع \"معًا\" لعيد تيت 2027. المشاركات من 5 إلى 24 يناير 2027، واللعب مجاني من 30 يناير إلى 12 فبراير. لا جوائز مالية، لا تصويت، لا مقامرة.",
+    "jam.tet.name":
+        "جام ألعاب تيت 2027",
+    "jam.tet.shelf":
+        "جام تيت",
+    "jam.tet.shelfLead":
+        "ألعاب جديدة صنعتها استوديوهات فيتنامية لعيد تيت، بموضوع \"معًا\".",
+    "jam.tet.soon":
+        "يُفتح الرف في 30 يناير 2027 بعد اجتياز الألعاب فحص الجودة.",
+    "jam.tet.open":
+        "افتح صفحة الجام",
+    "jam.tet.hubLead":
+        "تصنع الاستوديوهات ألعابًا بموضوع \"معًا\"، ويلعب الجميع مجانًا من 30 يناير. لا جوائز مالية ولا تصويت.",
+    "jam.tet.players":
+        "{n} لاعب",
+    "jam.submit.label":
+        "شارك في جام تيت 2027",
+    "jam.submit.hint":
+        "الموضوع \"معًا\". آخر موعد 23:59 يوم 24 يناير 2027 بتوقيت فيتنام. لعبة واحدة لكل استوديو، بحد أقصى {max} لعبة؛ تبقّى {left} مكانًا.",
+    "jam.submit.rules":
+        "قواعد الجام",
+    "jam.submit.entered":
+        "لدى استوديوك لعبة مشاركة بالفعل في جام تيت 2027.",
+    "jam.submit.update":
+        "شارك بنسخة تيت في جام تيت 2027",
+    "jam.submit.updateNote":
+        "ما الجديد في نسخة تيت: فصل أو مرحلة أو نمط بموضوع \"معًا\" (10–300 حرف)",
+    "jam.submit.updateSend":
+        "أرسل للمشاركة",
+    "jam.submit.updateDone":
+        "تمت المشاركة. أرسل نسخة تيت عبر \"إصدار جديد\" ليفحصها فريق الجودة.",
+    "jam.err.full":
+        "اكتمل الجام، شكرًا لك. لا يزال بإمكانك إرسال اللعبة كالمعتاد.",
+    "jam.err.closed":
+        "انتهى موعد المشاركة في الجام. لا يزال بإمكانك إرسال اللعبة كالمعتاد.",
+    "jam.err.already":
+        "يشارك كل استوديو بلعبة واحدة فقط.",
+    "jam.ad.title":
+        "جام ألعاب تيت 2027",
+    "jam.ad.onlyJam":
+        "ألعاب الجام فقط",
+    "jam.ad.count":
+        "{n}/{max} لعبة مشاركة",
+    "jam.ad.none":
+        "لا توجد مشاركات بعد.",
+    "jam.ad.kind.NEW":
+        "لعبة جديدة",
+    "jam.ad.kind.UPDATE":
+        "نسخة تيت",
+    "jam.ad.status.ENTERED":
+        "بانتظار الفحص",
+    "jam.ad.status.ACCEPTED":
+        "اجتاز الفحص",
+    "jam.ad.status.RETURNED":
+        "أُعيد",
+    "jam.ad.status.WITHDRAWN":
+        "مسحوب",
+    "jam.ad.judge.looks":
+        "الجمال",
+    "jam.ad.judge.firstMinute":
+        "دقيقة أولى واضحة",
+    "jam.ad.judge.theme":
+        "مطابقة للموضوع",
+    "jam.ad.judge.kindness":
+        "روح المحبة",
+    "jam.ad.judgesTitle":
+        "درجات لجنة التحكيم (0–100)",
+    "jam.ad.saveJudges":
+        "احفظ درجات التحكيم",
+    "jam.ad.accept":
+        "اعتماد فحص الجام",
+    "jam.ad.return":
+        "إعادة",
+    "jam.ad.compute":
+        "احسب الدرجات",
+    "jam.ad.publish":
+        "إعلان",
+    "jam.ad.confirmPublish":
+        "إعلان النتائج؟ لا يمكن تعديل الدرجات بعدها. تعرضها صفحة الجام ابتداءً من {day}.",
+    "jam.ad.scoredAt":
+        "آخر حساب: {at}",
+    "jam.ad.publishedAt":
+        "أُعلن: {at}",
+    "jam.ad.metrics":
+        "{players} لاعب · المتوسط {minutes} د · D1 {d1}% · D7 {d7}% · نسبة اللعب {rate}%",
+    "jam.ad.final":
+        "درجة الجام {score} · البيانات {metrics}",
+    "jam.ad.unranked":
+        "أقل من {min} لاعب: خارج ترتيب البيانات، ويمكن للجنة التحكيم اختياره.",
+    "jam.ad.unjudged":
+        "لم يُقيَّم بعد",
+    "jam.ad.error":
+        "تعذّر التنفيذ: {code}",
+    "jam.ad.page":
+        "صفحة الجام",
 };
 
 export default ar;

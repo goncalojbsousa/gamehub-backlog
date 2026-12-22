@@ -6346,6 +6346,108 @@ const es: Catalogue = {
         "Chip colorea el bosque",
     "owngame.g9k-grid-reveal.title":
         "Chip: cuadrícula oculta",
+    "badge.jamMarket.name":
+        "Paseo por el mercado del Jam del Tết",
+    "badge.jamMarket.desc":
+        "Termina una ronda en {target} juegos distintos del Game Jam del Tết 2027.",
+    "seo.jam.lunarNewYear2027.title":
+        "Game Jam del Tết 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Los estudios crean juegos con el tema \"Juntos\" para el Tết 2027. Envíos del 5 al 24 de enero de 2027; juega gratis del 30 de enero al 12 de febrero. Sin premios en dinero, sin votaciones, sin apuestas.",
+    "jam.tet.name":
+        "Game Jam del Tết 2027",
+    "jam.tet.shelf":
+        "Jam del Tết",
+    "jam.tet.shelfLead":
+        "Juegos nuevos de estudios vietnamitas para el Tết, con el tema \"Juntos\".",
+    "jam.tet.soon":
+        "El estante abre el 30 de enero de 2027, cuando los juegos pasen el control de calidad.",
+    "jam.tet.open":
+        "Ver la página del jam",
+    "jam.tet.hubLead":
+        "Los estudios crean juegos con el tema \"Juntos\"; todos juegan gratis desde el 30 de enero. Sin premios en dinero ni votaciones.",
+    "jam.tet.players":
+        "{n} jugadores",
+    "jam.submit.label":
+        "Participar en el Jam del Tết 2027",
+    "jam.submit.hint":
+        "Tema \"Juntos\". Fecha límite: 23:59 del 24 de enero de 2027, hora de Vietnam. Un juego por estudio, máximo {max}; quedan {left} plazas.",
+    "jam.submit.rules":
+        "Reglas del jam",
+    "jam.submit.entered":
+        "Tu estudio ya tiene un juego en el Jam del Tết 2027.",
+    "jam.submit.update":
+        "Presenta una edición de Tết al Jam del Tết 2027",
+    "jam.submit.updateNote":
+        "Qué añade la edición de Tết: un capítulo, nivel o modo con el tema \"Juntos\" (10–300 caracteres)",
+    "jam.submit.updateSend":
+        "Participar",
+    "jam.submit.updateDone":
+        "Inscrito. Envía la versión de Tết con \"Nueva versión\" para que QA la revise.",
+    "jam.err.full":
+        "El jam está completo, gracias. Aún puedes enviar el juego normalmente.",
+    "jam.err.closed":
+        "El plazo del jam terminó. Aún puedes enviar el juego normalmente.",
+    "jam.err.already":
+        "Cada estudio participa con un solo juego.",
+    "jam.ad.title":
+        "Game Jam del Tết 2027",
+    "jam.ad.onlyJam":
+        "Solo juegos del jam",
+    "jam.ad.count":
+        "{n}/{max} juegos inscritos",
+    "jam.ad.none":
+        "Aún no hay juegos inscritos.",
+    "jam.ad.kind.NEW":
+        "Juego nuevo",
+    "jam.ad.kind.UPDATE":
+        "Edición de Tết",
+    "jam.ad.status.ENTERED":
+        "Esperando QA",
+    "jam.ad.status.ACCEPTED":
+        "QA aprobado",
+    "jam.ad.status.RETURNED":
+        "Devuelto",
+    "jam.ad.status.WITHDRAWN":
+        "Retirado",
+    "jam.ad.judge.looks":
+        "Aspecto",
+    "jam.ad.judge.firstMinute":
+        "Primer minuto claro",
+    "jam.ad.judge.theme":
+        "Fiel al tema",
+    "jam.ad.judge.kindness":
+        "Espíritu de cariño",
+    "jam.ad.judgesTitle":
+        "Nota del jurado (0–100)",
+    "jam.ad.saveJudges":
+        "Guardar nota del jurado",
+    "jam.ad.accept":
+        "Aprobar QA del jam",
+    "jam.ad.return":
+        "Devolver",
+    "jam.ad.compute":
+        "Calcular puntuación",
+    "jam.ad.publish":
+        "Publicar",
+    "jam.ad.confirmPublish":
+        "¿Publicar los resultados? Después no se podrán cambiar. La página del jam los muestra desde el {day}.",
+    "jam.ad.scoredAt":
+        "Último cálculo: {at}",
+    "jam.ad.publishedAt":
+        "Publicado: {at}",
+    "jam.ad.metrics":
+        "{players} jugadores · media {minutes} min · D1 {d1}% · D7 {d7}% · tasa de juego {rate}%",
+    "jam.ad.final":
+        "Puntuación {score} · datos {metrics}",
+    "jam.ad.unranked":
+        "Menos de {min} jugadores: fuera del ranking de datos; el jurado aún puede elegirlo.",
+    "jam.ad.unjudged":
+        "Sin nota del jurado",
+    "jam.ad.error":
+        "No se pudo: {code}",
+    "jam.ad.page":
+        "Página del jam",
 };
 
 export default es;

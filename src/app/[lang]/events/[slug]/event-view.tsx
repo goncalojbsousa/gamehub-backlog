@@ -7,7 +7,7 @@
 
 import Link from '@/src/components/locale-link';
 import dynamic from 'next/dynamic';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
@@ -37,7 +37,20 @@ function ratio(c: NonNullable<EventData['todayChallenge']>): number {
     return Math.max(0, Math.min(1, value / Math.max(1, c.target)));
 }
 
-export function EventView({ slug, initialDay, featureTitle, sponsors = [] }: { slug: string; initialDay?: string; featureTitle?: string; sponsors?: PublicSponsor[] }) {
+export function EventView({
+    slug,
+    initialDay,
+    featureTitle,
+    sponsors = [],
+    jamShelf = null,
+}: {
+    slug: string;
+    initialDay?: string;
+    featureTitle?: string;
+    sponsors?: PublicSponsor[];
+    /** Doc 70 · the "Jam Tết" shelf (a server component), right under the headline game. */
+    jamShelf?: ReactNode;
+}) {
     // The page only renders known slugs (page.tsx), so the event is always found.
     const event = findSeasonalEvent(slug)!;
     const { t, locale } = useLanguage();
@@ -82,6 +95,8 @@ export function EventView({ slug, initialDay, featureTitle, sponsors = [] }: { s
                     <SeasonFeatureCard event={headline.event} feature={headline.feature} title={featureTitle} where="event" />
                 </div>
             ) : null}
+
+            {jamShelf}
 
             {!data && !failed ? <div className="mt-6 h-48 animate-pulse rounded-lg border border-border_detail bg-color_sec" aria-busy="true" /> : null}
 

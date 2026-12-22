@@ -7,10 +7,11 @@ import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
-import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
+import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { approvedSponsorsByEvent } from '@/src/lib/sponsors/server';
 import { SPONSOR_EVENTS } from '@/src/lib/sponsors/rules';
 import { HubSponsors } from './hub-sponsors';
+import { JamShelf } from '@/src/components/jams/jam-shelf';
 
 /**
  * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
@@ -20,8 +21,8 @@ export const revalidate = 600;
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('events', undefined, { locale }));
 
-export default async function EventsPage() {
-    const games = await playableGames();
+export default async function EventsPage({ params }: { params: Promise<{ lang?: string }> }) {
+    const [games, locale] = await Promise.all([playableGames(), params.then(langParam)]);
     const byId = new Map(games.map((g) => [g.id, g]));
     const picks: Record<string, PlayComboGame[]> = Object.fromEntries(
         SEASONAL_EVENTS.map((e) => [e.slug, e.picks.map((id) => byId.get(id)).filter((g): g is PlayComboGame => g !== undefined).map((g) => ({ ...g, description: '' }))]),
@@ -37,6 +38,10 @@ export default async function EventsPage() {
             <Navbar />
             {/* S11 · The day the page was built for: the spotlight and the season's headline game are in the HTML. */}
             <EventsHub picks={picks} initialDay={vnDay()} />
+            {/* Doc 70 · Game Jam Tết 2027: announced here from the start, its games from 30/01. */}
+            <div className="container mx-auto mt-8 max-w-5xl px-4 lg:px-8">
+                <JamShelf locale={locale} />
+            </div>
             {/* A2 · Hẹn giờ thiên văn: real events worked out ahead, a countdown for each one announced. */}
             <div className="mt-10">
                 <AstroCalendar events={calendar} />

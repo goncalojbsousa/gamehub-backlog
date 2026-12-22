@@ -10,6 +10,8 @@ import { langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import type { TranslationKey } from '@/src/constants/translations';
 import { SeasonParentLink } from '@/src/components/love-season/season-banner';
 import { approvedSponsors } from '@/src/lib/sponsors/server';
+import { JamShelf } from '@/src/components/jams/jam-shelf';
+import { JAM_TET_2027 } from '@/src/lib/jams/rules';
 
 /** Every event is known at build time; its numbers load in the browser. */
 export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ slug }));
@@ -42,7 +44,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function EventPage({ params }: PageProps) {
-    const { slug } = await params;
+    const p = await params;
+    const { slug } = p;
     const event = findSeasonalEvent(slug);
     if (!event) notFound();
     // The headline game only if it is still playable (an admin can hide any game).
@@ -58,7 +61,14 @@ export default async function EventPage({ params }: PageProps) {
                     <SeasonParentLink />
                 </div>
             ) : null}
-            <EventView slug={slug} initialDay={vnDay()} featureTitle={featureTitle} sponsors={sponsors} />
+            <EventView
+                slug={slug}
+                initialDay={vnDay()}
+                featureTitle={featureTitle}
+                sponsors={sponsors}
+                // Doc 70 · the "Jam Tết" shelf, drawn on the server, under the headline game of the Tết page.
+                jamShelf={slug === JAM_TET_2027.eventSlug ? <JamShelf locale={langParam(p)} className="mt-6" /> : null}
+            />
             <div className="mt-16">
                 <Footer />
             </div>

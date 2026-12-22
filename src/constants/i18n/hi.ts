@@ -6346,6 +6346,108 @@ const hi: Catalogue = {
         "Chip जंगल रंग",
     "owngame.g9k-grid-reveal.title":
         "Chip ग्रिड पहेली",
+    "badge.jamMarket.name":
+        "टेट जैम बाज़ार की सैर",
+    "badge.jamMarket.desc":
+        "टेट गेम जैम 2027 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "seo.jam.lunarNewYear2027.title":
+        "टेट गेम जैम 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "स्टूडियो टेट 2027 के लिए \"साथ-साथ\" थीम पर गेम बनाते हैं। प्रविष्टियाँ 5–24 जनवरी 2027, 30 जनवरी–12 फ़रवरी मुफ़्त खेलें। कोई नकद इनाम नहीं, कोई वोटिंग नहीं, कोई जुआ नहीं।",
+    "jam.tet.name":
+        "टेट गेम जैम 2027",
+    "jam.tet.shelf":
+        "टेट जैम",
+    "jam.tet.shelfLead":
+        "वियतनामी स्टूडियो के टेट के लिए बनाए नए गेम, थीम \"साथ-साथ\"।",
+    "jam.tet.soon":
+        "शेल्फ़ 30 जनवरी 2027 को खुलेगी, जब गेम QA पास कर लेंगे।",
+    "jam.tet.open":
+        "जैम पेज देखें",
+    "jam.tet.hubLead":
+        "स्टूडियो \"साथ-साथ\" थीम पर गेम बनाते हैं; 30 जनवरी से सब मुफ़्त खेलें। कोई नकद इनाम नहीं, कोई वोटिंग नहीं।",
+    "jam.tet.players":
+        "{n} खिलाड़ी",
+    "jam.submit.label":
+        "टेट जैम 2027 में भाग लें",
+    "jam.submit.hint":
+        "थीम \"साथ-साथ\"। अंतिम समय 24 जनवरी 2027, 23:59 (वियतनाम समय)। हर स्टूडियो एक गेम, अधिकतम {max} गेम; {left} जगह बाकी।",
+    "jam.submit.rules":
+        "जैम के नियम",
+    "jam.submit.entered":
+        "आपके स्टूडियो का एक गेम पहले से टेट जैम 2027 में है।",
+    "jam.submit.update":
+        "टेट संस्करण को टेट जैम 2027 में भेजें",
+    "jam.submit.updateNote":
+        "टेट संस्करण में नया क्या है: \"साथ-साथ\" थीम पर अध्याय, लेवल या मोड (10–300 अक्षर)",
+    "jam.submit.updateSend":
+        "जैम में भेजें",
+    "jam.submit.updateDone":
+        "भेज दिया। QA जाँच के लिए \"नया बिल्ड\" से टेट बिल्ड भेजें।",
+    "jam.err.full":
+        "जैम भर गया है, धन्यवाद। आप गेम सामान्य रूप से भेज सकते हैं।",
+    "jam.err.closed":
+        "जैम की प्रविष्टियाँ बंद हैं। आप गेम सामान्य रूप से भेज सकते हैं।",
+    "jam.err.already":
+        "हर स्टूडियो केवल एक गेम भेज सकता है।",
+    "jam.ad.title":
+        "टेट गेम जैम 2027",
+    "jam.ad.onlyJam":
+        "केवल जैम गेम",
+    "jam.ad.count":
+        "{n}/{max} गेम शामिल",
+    "jam.ad.none":
+        "अभी कोई जैम प्रविष्टि नहीं।",
+    "jam.ad.kind.NEW":
+        "नया गेम",
+    "jam.ad.kind.UPDATE":
+        "टेट संस्करण",
+    "jam.ad.status.ENTERED":
+        "QA की प्रतीक्षा",
+    "jam.ad.status.ACCEPTED":
+        "QA पास",
+    "jam.ad.status.RETURNED":
+        "लौटाया गया",
+    "jam.ad.status.WITHDRAWN":
+        "वापस लिया",
+    "jam.ad.judge.looks":
+        "सुंदरता",
+    "jam.ad.judge.firstMinute":
+        "पहला मिनट समझने में आसान",
+    "jam.ad.judge.theme":
+        "थीम के अनुरूप",
+    "jam.ad.judge.kindness":
+        "आपसी प्रेम की भावना",
+    "jam.ad.judgesTitle":
+        "निर्णायकों के अंक (0–100)",
+    "jam.ad.saveJudges":
+        "निर्णायक अंक सहेजें",
+    "jam.ad.accept":
+        "जैम QA पास करें",
+    "jam.ad.return":
+        "लौटाएँ",
+    "jam.ad.compute":
+        "अंक गिनें",
+    "jam.ad.publish":
+        "घोषित करें",
+    "jam.ad.confirmPublish":
+        "परिणाम घोषित करें? उसके बाद अंक नहीं बदलेंगे। जैम पेज {day} से अंक दिखाएगा।",
+    "jam.ad.scoredAt":
+        "अंतिम गणना: {at}",
+    "jam.ad.publishedAt":
+        "घोषित: {at}",
+    "jam.ad.metrics":
+        "{players} खिलाड़ी · औसत {minutes} मिनट · D1 {d1}% · D7 {d7}% · खेलने की दर {rate}%",
+    "jam.ad.final":
+        "जैम अंक {score} · डेटा {metrics}",
+    "jam.ad.unranked":
+        "{min} से कम खिलाड़ी: डेटा रैंकिंग में नहीं, निर्णायक फिर भी चुन सकते हैं।",
+    "jam.ad.unjudged":
+        "अभी निर्णय नहीं",
+    "jam.ad.error":
+        "नहीं हो सका: {code}",
+    "jam.ad.page":
+        "जैम पेज",
 };
 
 export default hi;

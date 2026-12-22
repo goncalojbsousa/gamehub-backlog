@@ -6346,6 +6346,108 @@ const fr: Catalogue = {
         "Chip colorie la forêt",
     "owngame.g9k-grid-reveal.title":
         "Chip : grille mystère",
+    "badge.jamMarket.name":
+        "Balade au marché du Jam du Têt",
+    "badge.jamMarket.desc":
+        "Termine une partie dans {target} jeux différents du Game Jam du Têt 2027.",
+    "seo.jam.lunarNewYear2027.title":
+        "Game Jam du Têt 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Des studios créent des jeux sur le thème « Ensemble » pour le Têt 2027. Envois du 5 au 24 janvier 2027, jeu gratuit du 30 janvier au 12 février. Pas de prix en argent, pas de vote, pas de jeux d’argent.",
+    "jam.tet.name":
+        "Game Jam du Têt 2027",
+    "jam.tet.shelf":
+        "Jam du Têt",
+    "jam.tet.shelfLead":
+        "Nouveaux jeux de studios vietnamiens pour le Têt, sur le thème « Ensemble ».",
+    "jam.tet.soon":
+        "L’étagère ouvre le 30 janvier 2027, une fois les jeux validés.",
+    "jam.tet.open":
+        "Voir la page du jam",
+    "jam.tet.hubLead":
+        "Des studios créent des jeux sur le thème « Ensemble » ; tout le monde joue gratuitement dès le 30 janvier. Pas de prix en argent, pas de vote.",
+    "jam.tet.players":
+        "{n} joueurs",
+    "jam.submit.label":
+        "Participer au Jam du Têt 2027",
+    "jam.submit.hint":
+        "Thème « Ensemble ». Date limite : 24 janvier 2027 à 23 h 59, heure du Vietnam. Un jeu par studio, {max} jeux au plus ; {left} places restantes.",
+    "jam.submit.rules":
+        "Règles du jam",
+    "jam.submit.entered":
+        "Votre studio a déjà un jeu au Jam du Têt 2027.",
+    "jam.submit.update":
+        "Inscrire une édition du Têt au Jam du Têt 2027",
+    "jam.submit.updateNote":
+        "Ce qu’apporte l’édition du Têt : un chapitre, un niveau ou un mode sur le thème « Ensemble » (10 à 300 caractères)",
+    "jam.submit.updateSend":
+        "Participer",
+    "jam.submit.updateDone":
+        "Inscrit. Envoyez la version du Têt avec « Nouvelle version » pour que l’équipe la vérifie.",
+    "jam.err.full":
+        "Le jam est complet, merci. Vous pouvez toujours envoyer le jeu normalement.",
+    "jam.err.closed":
+        "Les inscriptions au jam sont closes. Vous pouvez toujours envoyer le jeu normalement.",
+    "jam.err.already":
+        "Chaque studio ne présente qu’un seul jeu.",
+    "jam.ad.title":
+        "Game Jam du Têt 2027",
+    "jam.ad.onlyJam":
+        "Jeux du jam seulement",
+    "jam.ad.count":
+        "{n}/{max} jeux inscrits",
+    "jam.ad.none":
+        "Aucun jeu inscrit pour l’instant.",
+    "jam.ad.kind.NEW":
+        "Nouveau jeu",
+    "jam.ad.kind.UPDATE":
+        "Édition du Têt",
+    "jam.ad.status.ENTERED":
+        "En attente de QA",
+    "jam.ad.status.ACCEPTED":
+        "QA validé",
+    "jam.ad.status.RETURNED":
+        "Renvoyé",
+    "jam.ad.status.WITHDRAWN":
+        "Retiré",
+    "jam.ad.judge.looks":
+        "Beauté",
+    "jam.ad.judge.firstMinute":
+        "Première minute claire",
+    "jam.ad.judge.theme":
+        "Dans le thème",
+    "jam.ad.judge.kindness":
+        "Esprit de bienveillance",
+    "jam.ad.judgesTitle":
+        "Notes du jury (0–100)",
+    "jam.ad.saveJudges":
+        "Enregistrer les notes du jury",
+    "jam.ad.accept":
+        "Valider le QA du jam",
+    "jam.ad.return":
+        "Renvoyer",
+    "jam.ad.compute":
+        "Calculer les scores",
+    "jam.ad.publish":
+        "Publier",
+    "jam.ad.confirmPublish":
+        "Publier les résultats ? Les scores ne pourront plus changer. La page du jam les affiche à partir du {day}.",
+    "jam.ad.scoredAt":
+        "Dernier calcul : {at}",
+    "jam.ad.publishedAt":
+        "Publié : {at}",
+    "jam.ad.metrics":
+        "{players} joueurs · moy. {minutes} min · D1 {d1} % · D7 {d7} % · taux de jeu {rate} %",
+    "jam.ad.final":
+        "Score du jam {score} · données {metrics}",
+    "jam.ad.unranked":
+        "Moins de {min} joueurs : hors classement des données, le jury peut encore le choisir.",
+    "jam.ad.unjudged":
+        "Pas encore noté",
+    "jam.ad.error":
+        "Impossible : {code}",
+    "jam.ad.page":
+        "Page du jam",
 };
 
 export default fr;

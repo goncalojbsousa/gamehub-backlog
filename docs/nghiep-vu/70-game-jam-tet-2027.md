@@ -120,3 +120,96 @@ Chủ dự án duyệt mặc định:
 3. **Tối đa 40 bài**; từ **100 người chơi** khác nhau mới vào xếp hạng số liệu.
 4. Chủ đề **"Sum họp"**, lịch như §3.
 5. Ban giám khảo 3 người: chủ dự án và 2 người do chủ dự án chọn trước 13/02/2027. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
+
+## 11. Đã làm (22/12/2026, nhánh `claude/game-jam-tet-2027`)
+
+Làm theo §8, §9 và quyết định §10. **Chưa áp lên Supabase**: migration chờ chủ dự án duyệt (phiên cha xin quyền và áp một lần).
+
+### Database: một migration
+
+`prisma/migrations/20270123100000_game_jam/migration.sql`, test `tools/db-test/game_jam.test.sql` (`npm run test:db` chạy trên PGlite).
+
+- Bảng `GameJam`: slug tiếng Anh, chủ đề, các mốc giờ Việt Nam (`opensAt`, `closesAt`, `fixDeadline`, `playStartsOn`, `playEndsOn`, `d7LastFirstDay`, `resultsOn`), `maxEntries` 40, `minPlayers` 100, `playCapMinutes` 60, giờ tính điểm và công bố.
+- Bảng `JamEntry`: `kind` NEW (game mới) hoặc UPDATE (bản Tết của game đã lên kệ, kèm ghi chú 10–300 chữ); trạng thái ENTERED → ACCEPTED | RETURNED | WITHDRAWN; 4 điểm giám khảo 0–100; số liệu và điểm.
+  - Mỗi jam: `(jamId, submissionId)` và `(jamId, studioId)` duy nhất, tức một bài một studio.
+- Trigger giữ luật: chỉ nhận bài trong khung `opensAt..closesAt`, studio đang hoạt động, đúng studio của bài gửi, chưa đủ 40 bài (khoá theo jam); jam, bài gửi, studio, loại không đổi được; duyệt bài, ghi điểm giám khảo, ghi số liệu: chỉ admin (`app_private.is_admin`); công bố rồi thì điểm khoá; công bố chỉ sau khi hết khung chơi.
+- Game mới được duyệt ở hàng QA thì bài jam tự sang "Đạt QA"; studio rút bài thì bài jam rút theo.
+- RLS bật, không cấp quyền cho anon, authenticated; hàm `REVOKE ... FROM PUBLIC`. Đọc, ghi chỉ qua máy chủ.
+- Seed jam `lunar-new-year-2027`: mở 05/01/2027 00:00, hạn chót 24/01 23:59:59, sửa tới 28/01 23:59:59 (giờ Việt Nam), chơi 30/01–12/02, D7 tới 05/02, công bố 20/02.
+- Hàm:
+  - `app_private.jam_metrics(jam)`: số liệu từng bài đạt QA theo §7;
+  - `app_private.jam_compute(slug, admin)`: nút "Tính điểm";
+  - `app_private.jam_publish(slug, admin)`: nút "Công bố";
+  - `app_private.jam_market_games(player, slug)`: cho huy hiệu.
+
+### Cách tính điểm (§7), đúng như SQL
+
+- Chỉ lượt chơi trong 30/01–12/02, `flags = 0`, không phải thành viên studio của bài, tài khoản đã tạo từ 24 giờ trước lượt chơi (lấy mốc cũ hơn của `Player` và `User`).
+- Thời gian chơi mỗi người: lớn hơn của tổng `PLAY_TIME` và tổng thời lượng `ROUND_END`, tối đa 60 phút mỗi bài.
+- D1, D7 theo `GAME_LOAD`, mỗi người góp một lần ở ngày đầu tiên được tính; D7 chỉ người chơi lần đầu tới hết 05/02.
+- "Tỉ lệ bấm vào chơi": người đã chơi thật (`ROUND_START`, `ROUND_END` hoặc từ 30 giây `PLAY_TIME`) trên người đã mở game (`GAME_LOAD`). Game9K chưa đo lượt hiện thẻ, nên đây là cách đo gần nhất; ghi lại để chủ dự án biết.
+- `pct` là `percent_rank` trong các bài đủ 100 người chơi (một bài duy nhất: 50), như cổng 5. Bài dưới 100 người có số liệu, không có điểm jam, vẫn được giám khảo chọn. Bài đủ người mà chưa chấm giám khảo: có điểm số liệu, điểm jam để trống.
+- Bản TypeScript `jamScores` trong `src/lib/jams/rules.ts` cho cùng kết quả (test `tests/player/game-jam.test.ts` dùng đúng ca của test SQL).
+
+### Trang và luồng
+
+- `/studio/submit`: khi jam đang nhận bài, form gửi game mới có ô "Dự Jam Tết 2027" (đã tích sẵn khi vào từ `?jam=lunar-new-year-2027`), ghi chỗ còn lại. Bài và bài jam tạo trong cùng một giao dịch; quá hạn, đủ 40 bài hay studio đã có bài thì báo rõ, game vẫn gửi thường được.
+  - Tab "Cập nhật game": game đã lên kệ có nút "Gửi bản Tết dự Jam Tết 2027" và ô ghi bản Tết có gì mới. Bản build Tết đi qua QA bản mới như thường; admin cho bài jam đạt QA.
+- Admin, tab Duyệt game: khối "Game Jam Tết 2027" (số bài, nút Tính điểm, Công bố, 4 ô điểm giám khảo cho bài đạt QA, số liệu và điểm), nút lọc "Chỉ bài Jam" và nhãn Jam trên từng bài trong hàng QA. Không có cron.
+- `/jams/lunar-new-year-2027`: render ở máy chủ, chữ không gửi xuống trình duyệt; JavaScript của trang chỉ có bộ lọc thể loại.
+  - Trước 30/01: giới thiệu, chủ đề, lịch, ai được dự, danh sách không nhận ngày Tết (§4), giải (không giải tiền), cách chấm, nút "Gửi game dự jam" và "Gửi bản Tết".
+  - Từ 30/01: lưới bài đạt QA còn chơi được, sắp ngẫu nhiên theo ngày (giống nhau cả ngày, đổi ngày sau), lọc theo thể loại, hiện người chơi và thời gian chơi TB. Điểm jam chỉ hiện từ 20/02 và sau khi admin công bố.
+  - Có trong sitemap (cùng chỗ với trang sự kiện), 12 ngôn ngữ (`copy.ts` và `copy-locales/`), metadata riêng.
+- Trang Sự kiện (`/events`) có khối "Jam Tết"; trang sự kiện Tết có kệ "Jam Tết" ngay dưới game chính. Từ 30/01 kệ hiện tối đa 8 game theo thứ tự trong ngày.
+- Huy hiệu "Đi chợ Jam Tết" trong hệ huy hiệu số liệu (`jamMarket`, ngưỡng 5): chơi xong một lượt (một `ROUND_END`, hoặc 3 phút với game không gọi SDK) ở 5 game jam khác nhau trong 30/01–12/02. Hiện từ 30/01. Không chuỗi ngày, không đếm ngược, không quà.
+
+### Kiểm tra
+
+- `npm run test:db`, `npm run test:schema`, `npm run test:player`, `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run perf:budget` (ngân sách mới `/jams/[slug]` 165 kB).
+- Điện thoại: `tests/mobile/game-jam.test.mjs` (dùng `launch(engine)` và `ENGINES`): không cuộn ngang, nút cao từ 44px, không hiện điểm jam trước ngày công bố.
+- Ảnh chụp 390×844 và 1440×900, hai trạng thái, trong `docs/screenshots/game-jam/`. Trạng thái "đang chơi" dựng bằng `G9K_JAM_DEMO=play` với bài mẫu (tên, studio, số liệu bịa; ảnh bìa là game của Game9K), không bao giờ bật trên Vercel.
+
+### Còn để chủ dự án quyết
+
+- Duyệt ảnh chụp trang jam trước khi gộp PR.
+- Duyệt và áp migration lên Supabase (phiên cha).
+- Thẻ nổi bật trang chủ và huy hiệu studio cho bài thắng giải: làm sau khi có kết quả (20/02/2027), chưa nằm trong bản này.
+
+## 12. Bàn giao (22/12/2026, chuyển sang phiên mới theo yêu cầu đổi model)
+
+Commit cuối của phiên này có "WIP" trong tiêu đề. §11 mô tả những gì đã viết; mục này ghi cái gì đã kiểm, cái gì còn dở.
+
+### Đã xong và đã kiểm
+
+- Migration `prisma/migrations/20270123100000_game_jam/migration.sql` cùng test `tools/db-test/game_jam.test.sql`: `npm run test:db` qua hết (97 migration).
+- `prisma/schema.prisma` có model `GameJam`, `JamEntry` và quan hệ ngược ở `User`, `Studio`, `GameSubmission`: `npm run test:schema` khớp.
+- `npm run test:player`: 1142/1142 qua, gồm `tests/player/game-jam.test.ts`.
+- `rm -rf .next/types && npx tsc --noEmit` sạch; `npm run lint` không cảnh báo.
+- `npx next build` thành công (Compiled successfully). `npm run perf:budget`: `/jams/[slug]` 154,1 / 165 kB.
+- `node --import tsx tools/i18n/check-page-copy.mjs 'jams/[slug]'`: 10 bản dịch khớp.
+- Khoá dịch 12 ngôn ngữ thêm bằng `tools/i18n/batches/game-jam.json` (51 khoá `jam.*`, `badge.jamMarket.*`, `seo.jam.*`).
+
+### Còn dở (việc tiếp theo, theo thứ tự)
+
+1. Chạy `npm run build` (có `prisma generate`), rồi `npm run perf:budget` lại một lần.
+2. Test điện thoại và chụp ảnh. File `tests/mobile/game-jam.test.mjs` đã viết, **chưa chạy lần nào**.
+   - Trạng thái trước 30/01: build thường, `PORT=3005 npx next start -p 3005`, rồi chạy `MOBILE_BASE=http://localhost:3005 JAM_SHOTS=docs/screenshots/game-jam node --test tests/mobile/game-jam.test.mjs`.
+   - Trạng thái đang chơi: build **và** start đều phải có `G9K_JAM_DEMO=play`, chạy lại lệnh trên với cùng biến. Ảnh ra file `before-*.png` và `play-*.png`.
+   - Xem ảnh tận mắt; tắt đúng tiến trình `next-server` mình đã mở.
+3. Chạy cả bộ `npm run test:mobile` (trang mới chưa có trong `PAGES` của `tests/mobile/helpers.mjs`; có thể thêm).
+4. Đẩy lên nhánh, mở PR vào `main`, **không gộp** (chủ dự án duyệt ảnh trước).
+5. Nhắn phiên cha số PR, đường dẫn migration, tóm tắt SQL. **Không đụng Supabase.**
+
+### Cần biết, chỗ dễ sai
+
+- Luật nằm trong trigger SQL: `app_private.jam_entry_guard`, `game_jam_guard`, `jam_entry_follow_submission`. Lỗi trả về dạng `jam.full`, `jam.closed`… và `src/lib/jams/server.ts` (`jamError`) đổi thành mã API `jam_full`…
+- Mốc ngày có ở hai chỗ: seed trong migration và `JAM_TET_2027` trong `src/lib/jams/rules.ts`. Test player so hai chỗ này với nhau. Migration đã áp rồi thì không được sửa.
+- Một số ràng buộc có sẵn dễ vấp khi viết test SQL:
+  - `GameSubmission` lên APPROVED phải có `qaGates` đủ 4 "pass";
+  - `PlayEvent.durationMs` tối đa 3.600.000 mỗi sự kiện.
+- `percent_rank` trả về `double precision`: phải ép sang `::numeric` trước khi `round(…, 2)`.
+- Trang jam là server component. Chữ của trang nằm ở `src/app/[lang]/jams/[slug]/copy.ts` và `copy-locales/`, tải bằng `jamCopy(locale)`, không dùng `usePageCopy`. Kệ jam (`src/components/jams/jam-shelf.tsx`) cũng là server component, truyền vào `EventView` qua prop `jamShelf`.
+- Sitemap: trang jam được thêm trong `src/lib/seo/sitemap-data.ts` (`JAMS.map(jamPath)`), **không** thêm vào `SITEMAP_PAGES`, vì test đòi mỗi đường trong danh sách đó phải có file page tĩnh.
+- `src/lib/player/store.ts` gọi thẳng `app_private.jam_market_games` bằng raw query, không import `src/lib/jams/server.ts` (file đó có `server-only`).
+- Từ mới trong đường dẫn (`jam jams entries compute publish`) đã thêm vào `APPROVED` của `tests/player/english-urls.test.ts`.
+- Bản demo (`src/lib/jams/demo.ts`) chỉ bật khi `G9K_JAM_DEMO=play` và không phải Vercel.

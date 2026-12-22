@@ -1,0 +1,151 @@
+/**
+ * Game Jam Tết 2027 (docs/nghiep-vu/70-game-jam-tet-2027.md): phases and deadline, one game per studio
+ * and the 40-game limit (in SQL, mirrored here), the day's shuffle, the §7 score, the English address,
+ * the sitemap, the badge, and wording rules (no money, "Chip" never "Chíp").
+ */
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { JAM_TET_2027, dailyOrder, entryRefusal, findJam, gridVisible, jamPath, jamPhase, jamScores, judgeAverage, percentRanks, scoresVisible, validJudgeScores, vnDayOf } from '../../src/lib/jams/rules';
+import { TET_2027 } from '../../src/lib/events/seasonal';
+import { computeDataBadges } from '../../src/lib/player/badges';
+import { JAM_COPY_EN, JAM_COPY_VI } from '../../src/app/[lang]/jams/[slug]/copy';
+
+const root = path.resolve(import.meta.dirname, '../..');
+const vn = (s: string) => new Date(`${s}+07:00`);
+
+test('jam: dates match §3 and sit inside the Tết event', () => {
+    const j = JAM_TET_2027;
+    assert.equal(j.slug, 'lunar-new-year-2027');
+    assert.equal(j.eventSlug, TET_2027.slug);
+    assert.equal(j.playStartsOn, TET_2027.start);
+    assert.equal(j.playEndsOn, TET_2027.end);
+    assert.equal(new Date(j.closesAt).toISOString(), '2027-01-24T16:59:59.000Z');
+    assert.equal(j.resultsOn, '2027-02-20');
+    assert.equal(j.maxEntries, 40);
+    assert.equal(j.minPlayers, 100);
+    assert.equal(j.playCapMinutes, 60);
+    assert.equal(findJam('lunar-new-year-2027'), j);
+    assert.equal(findJam('tet'), null);
+});
+
+test('jam: the migration seeds the same dates and limits as the rules', () => {
+    const dir = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_game_jam'));
+    assert.ok(dir, 'one migration for the whole feature');
+    const sql = readFileSync(path.join(root, 'prisma/migrations', dir, 'migration.sql'), 'utf8');
+    const seed = sql.slice(sql.lastIndexOf('INSERT INTO "GameJam"'));
+    for (const v of ["'lunar-new-year-2027'", "'2027-01-05 00:00:00+07'", "'2027-01-24 23:59:59+07'", "'2027-01-28 23:59:59+07'", "'2027-01-30'", "'2027-02-12'", "'2027-02-05'", "'2027-02-20', 40, 100, 60"]) {
+        assert.ok(seed.includes(v), `seed has ${v}`);
+    }
+    assert.equal(readdirSync(path.join(root, 'prisma/migrations')).filter((d) => d.includes('jam')).length, 1, 'one migration, not several');
+});
+
+test('jam: phases follow Vietnam time', () => {
+    const j = JAM_TET_2027;
+    assert.equal(jamPhase(vn('2026-12-22T10:00:00'), j, false), 'soon');
+    assert.equal(jamPhase(vn('2027-01-05T00:00:00'), j, false), 'open');
+    assert.equal(jamPhase(vn('2027-01-24T23:59:59'), j, false), 'open');
+    assert.equal(jamPhase(vn('2027-01-25T00:00:00'), j, false), 'review');
+    assert.equal(jamPhase(vn('2027-01-30T00:00:00'), j, false), 'play');
+    assert.equal(jamPhase(vn('2027-02-12T23:59:00'), j, false), 'play');
+    assert.equal(jamPhase(vn('2027-02-13T08:00:00'), j, false), 'judging');
+    // Published early (after the play window): still no results before the results day.
+    assert.equal(jamPhase(vn('2027-02-19T08:00:00'), j, true), 'judging');
+    assert.equal(jamPhase(vn('2027-02-20T00:00:00'), j, true), 'results');
+    assert.equal(jamPhase(vn('2027-02-20T00:00:00'), j, false), 'judging');
+    assert.equal(gridVisible('review'), false);
+    assert.equal(gridVisible('play'), true);
+    assert.equal(vnDayOf(new Date('2027-01-29T17:00:00Z')), '2027-01-30');
+});
+
+test('jam: scores never show before the results day', () => {
+    const j = JAM_TET_2027;
+    assert.equal(scoresVisible(vn('2027-02-05T12:00:00'), j, false), false);
+    assert.equal(scoresVisible(vn('2027-02-19T23:59:00'), j, true), false);
+    assert.equal(scoresVisible(vn('2027-02-20T00:00:00'), j, true), true);
+});
+
+test('jam: entries refused before opening, after the deadline and at 40', () => {
+    const j = JAM_TET_2027;
+    assert.equal(entryRefusal(vn('2027-01-04T23:59:59'), j, 0), 'not_open');
+    assert.equal(entryRefusal(vn('2027-01-10T12:00:00'), j, 39), null);
+    assert.equal(entryRefusal(vn('2027-01-10T12:00:00'), j, 40), 'full');
+    assert.equal(entryRefusal(vn('2027-01-25T00:00:00'), j, 3), 'closed');
+});
+
+test('jam: the grid order is random by day, the same all day, every game kept', () => {
+    const items = Array.from({ length: 12 }, (_, i) => ({ id: `e${i}` }));
+    const a = dailyOrder(items, '2027-02-01');
+    assert.deepEqual(dailyOrder(items, '2027-02-01'), a);
+    assert.deepEqual([...a].map((x) => x.id).sort(), items.map((x) => x.id).sort());
+    const firsts = new Set(['2027-01-30', '2027-01-31', '2027-02-01', '2027-02-02', '2027-02-03', '2027-02-04', '2027-02-05'].map((d) => dailyOrder(items, d)[0].id));
+    assert.ok(firsts.size >= 3, 'the top changes from day to day');
+});
+
+test('jam: §7 score, as app_private.jam_compute (same case as game_jam.test.sql)', () => {
+    assert.deepEqual(percentRanks([5]), [0.5]);
+    assert.deepEqual(percentRanks([1, 3, 3, 9]), [0, 1 / 3, 1 / 3, 1]);
+    assert.equal(judgeAverage({ looks: 80, firstMinute: 60, theme: 100, kindness: 60 }), 75);
+    const scores = jamScores(
+        [
+            { id: 'a', players: 4, avgPlayMs: 1_800_000, d1: 0.25, d7: 1 / 3, playRate: 1, judges: { looks: 80, firstMinute: 60, theme: 100, kindness: 60 } },
+            { id: 'b', players: 3, avgPlayMs: 250_000, d1: 0, d7: 0, playRate: 2 / 3, judges: { looks: 40, firstMinute: 40, theme: 40, kindness: 40 } },
+            { id: 'c', players: 2, avgPlayMs: 3_600_000, d1: 1, d7: 1, playRate: 1, judges: null },
+        ],
+        3,
+    );
+    assert.deepEqual(scores, [
+        { id: 'a', ranked: true, metricsScore: 100, finalScore: 92.5 },
+        { id: 'b', ranked: true, metricsScore: 0, finalScore: 12 },
+        // Under the threshold: no data rank, whatever its numbers.
+        { id: 'c', ranked: false, metricsScore: null, finalScore: null },
+    ]);
+    // Ranked but not judged yet: data score, no jam score.
+    assert.equal(jamScores([{ id: 'x', players: 200, avgPlayMs: 1, d1: 0, d7: 0, playRate: 0, judges: null }], 100)[0].finalScore, null);
+});
+
+test('jam: judges give four marks from 0 to 100', () => {
+    assert.ok(validJudgeScores({ looks: 0, firstMinute: 100, theme: 50, kindness: 75 }));
+    assert.ok(!validJudgeScores({ looks: 101, firstMinute: 100, theme: 50, kindness: 75 }));
+    assert.ok(!validJudgeScores({ looks: 10, firstMinute: 10, theme: 10 }));
+    assert.ok(!validJudgeScores({ looks: 10.5, firstMinute: 10, theme: 10, kindness: 10 }));
+    assert.ok(!validJudgeScores({ looks: 10, firstMinute: 10, theme: 10, kindness: 10, extra: 1 }));
+});
+
+test('jam: English address, in the sitemap, page and APIs on disk', () => {
+    assert.equal(jamPath(JAM_TET_2027), '/jams/lunar-new-year-2027');
+    assert.match(jamPath(JAM_TET_2027), /^\/[a-z0-9/-]+$/);
+    // Listed in the pages sitemap with the event pages (src/lib/seo/sitemap-data.ts), in 12 languages.
+    assert.match(readFileSync(path.join(root, 'src/lib/seo/sitemap-data.ts'), 'utf8'), /JAMS\.map\(jamPath\)/);
+    for (const f of ['src/app/[lang]/jams/[slug]/page.tsx', 'src/app/api/jams/[slug]/status/route.ts', 'src/app/api/studio/jam-entries/route.ts', 'src/app/api/admin/jams/[slug]/compute/route.ts', 'src/app/api/admin/jams/[slug]/publish/route.ts']) {
+        assert.ok(readFileSync(path.join(root, f), 'utf8').length > 0, f);
+    }
+});
+
+test('jam: badge "Đi chợ Jam Tết" at 5 games, listed only once the server sends its number', () => {
+    const before = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0 });
+    assert.ok(!before.some((b) => b.id === 'jamMarket'));
+    const four = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0, jamTet2027Games: 4 }).find((b) => b.id === 'jamMarket');
+    assert.equal(four?.tier, 0);
+    assert.equal(four?.next, JAM_TET_2027.marketGames);
+    const five = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0, jamTet2027Games: 5 }).find((b) => b.id === 'jamMarket');
+    assert.equal(five?.tier, 1);
+});
+
+test('jam: wording has no prize money, no countdown, and writes "Chip" right', () => {
+    const files = [
+        'src/app/[lang]/jams/[slug]/copy.ts',
+        ...readdirSync(path.join(root, 'src/app/[lang]/jams/[slug]/copy-locales')).map((f) => `src/app/[lang]/jams/[slug]/copy-locales/${f}`),
+        'tools/i18n/batches/game-jam.json',
+    ];
+    for (const f of files) {
+        const text = readFileSync(path.join(root, f), 'utf8');
+        assert.ok(!/Chíp/.test(text), `${f}: "Chíp"`);
+    }
+    const all = JSON.stringify([JAM_COPY_VI, JAM_COPY_EN]);
+    assert.ok(/Không có giải tiền/.test(JAM_COPY_VI.prizesLead) && /No prize money/.test(JAM_COPY_EN.prizesLead));
+    assert.ok(!/nạp tiền|top up|coin|xu ảo|vòng quay|countdown|đếm ngược/i.test(all));
+    // §4: the Tết don'ts are on the page.
+    for (const word of ['Bầu cua', 'lô tô', 'xóc đĩa', 'Lì xì ngẫu nhiên', 'ngoài hành tinh']) assert.ok(JAM_COPY_VI.banned.join(' ').includes(word), word);
+});

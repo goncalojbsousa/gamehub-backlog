@@ -6348,6 +6348,108 @@ const vi = {
         "Chip Tô Rừng",
     "owngame.g9k-grid-reveal.title":
         "Chip Tranh Ô Số",
+    "badge.jamMarket.name":
+        "Đi chợ Jam Tết",
+    "badge.jamMarket.desc":
+        "Chơi xong một lượt ở {target} game khác nhau của Game Jam Tết 2027.",
+    "seo.jam.lunarNewYear2027.title":
+        "Game Jam Tết 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Studio làm game chủ đề \"Sum họp\" cho Tết Đinh Mùi. Gửi bài 05–24/01/2027, chơi miễn phí 30/01–12/02. Không giải tiền, không bình chọn, không cờ bạc.",
+    "jam.tet.name":
+        "Game Jam Tết 2027",
+    "jam.tet.shelf":
+        "Jam Tết",
+    "jam.tet.shelfLead":
+        "Game mới của studio Việt làm cho Tết, chủ đề \"Sum họp\".",
+    "jam.tet.soon":
+        "Kệ mở từ 30/01/2027, khi các game đã qua QA.",
+    "jam.tet.open":
+        "Xem trang jam",
+    "jam.tet.hubLead":
+        "Studio làm game chủ đề \"Sum họp\", người chơi chơi miễn phí từ 30/01. Không giải tiền, không bình chọn.",
+    "jam.tet.players":
+        "{n} người chơi",
+    "jam.submit.label":
+        "Dự Jam Tết 2027",
+    "jam.submit.hint":
+        "Chủ đề \"Sum họp\". Hạn chót 23:59 ngày 24/01/2027, giờ Việt Nam. Mỗi studio một bài, tối đa {max} bài; còn {left} chỗ.",
+    "jam.submit.rules":
+        "Luật jam",
+    "jam.submit.entered":
+        "Studio đã có bài dự Jam Tết 2027.",
+    "jam.submit.update":
+        "Gửi bản Tết dự Jam Tết 2027",
+    "jam.submit.updateNote":
+        "Bản Tết có gì mới: chương, màn hay chế độ theo chủ đề \"Sum họp\" (10–300 chữ)",
+    "jam.submit.updateSend":
+        "Gửi dự jam",
+    "jam.submit.updateDone":
+        "Đã gửi dự jam. Gửi bản build Tết ở nút \"Gửi bản mới\" để QA kiểm tra.",
+    "jam.err.full":
+        "Jam đã đủ bài, cảm ơn bạn. Bạn vẫn gửi game thường được.",
+    "jam.err.closed":
+        "Đã hết hạn gửi bài dự jam. Bạn vẫn gửi game thường được.",
+    "jam.err.already":
+        "Mỗi studio chỉ dự jam một bài.",
+    "jam.ad.title":
+        "Game Jam Tết 2027",
+    "jam.ad.onlyJam":
+        "Chỉ bài Jam",
+    "jam.ad.count":
+        "{n}/{max} bài đang dự",
+    "jam.ad.none":
+        "Chưa có bài dự jam.",
+    "jam.ad.kind.NEW":
+        "Game mới",
+    "jam.ad.kind.UPDATE":
+        "Bản Tết",
+    "jam.ad.status.ENTERED":
+        "Chờ QA",
+    "jam.ad.status.ACCEPTED":
+        "Đạt QA",
+    "jam.ad.status.RETURNED":
+        "Trả về",
+    "jam.ad.status.WITHDRAWN":
+        "Đã rút",
+    "jam.ad.judge.looks":
+        "Đẹp",
+    "jam.ad.judge.firstMinute":
+        "Phút đầu dễ hiểu",
+    "jam.ad.judge.theme":
+        "Đúng chủ đề",
+    "jam.ad.judge.kindness":
+        "Tinh thần thương nhau",
+    "jam.ad.judgesTitle":
+        "Điểm giám khảo (0–100)",
+    "jam.ad.saveJudges":
+        "Lưu điểm giám khảo",
+    "jam.ad.accept":
+        "Cho đạt QA jam",
+    "jam.ad.return":
+        "Trả về",
+    "jam.ad.compute":
+        "Tính điểm",
+    "jam.ad.publish":
+        "Công bố",
+    "jam.ad.confirmPublish":
+        "Công bố kết quả? Sau khi công bố, điểm không sửa được nữa. Trang jam hiện điểm từ ngày {day}.",
+    "jam.ad.scoredAt":
+        "Tính lần cuối: {at}",
+    "jam.ad.publishedAt":
+        "Đã công bố: {at}",
+    "jam.ad.metrics":
+        "{players} người chơi · TB {minutes} phút · D1 {d1}% · D7 {d7}% · bấm chơi {rate}%",
+    "jam.ad.final":
+        "Điểm jam {score} · số liệu {metrics}",
+    "jam.ad.unranked":
+        "Dưới {min} người chơi: không vào xếp hạng số liệu, vẫn được giám khảo chọn.",
+    "jam.ad.unjudged":
+        "Chưa chấm giám khảo",
+    "jam.ad.error":
+        "Không làm được: {code}",
+    "jam.ad.page":
+        "Trang jam",
 };
 
 export type TranslationKey = keyof typeof vi;
