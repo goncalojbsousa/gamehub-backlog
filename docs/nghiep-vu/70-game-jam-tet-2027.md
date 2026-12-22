@@ -202,7 +202,7 @@ Một migration cho cả tính năng: `prisma/migrations/20261222120000_game_jam
 - API và giao diện bình chọn. Trigger trả lỗi `jam.vote_closed`, `vote_entry`, `vote_new_account`, `vote_own`, `vote_not_played`, `vote_banned`; hai phiếu một ngày là `P2002`. Thêm các mã này vào `jamError` trong `src/lib/jams/server.ts`. Trang admin rà và loại phiếu.
 - Trang hội đã hứa giải "Người chơi chọn" và bình chọn trong khung chơi, nên phần này phải xong trước 08/01/2027.
 - Lưới bài đã vẽ được từ ngày chơi đầu; còn trang riêng của từng bài, **ghi tên thành viên** và **link chơi thử riêng** (§5). Hai điều này chưa có, nên trang hội chưa nói tới.
-- Ban giám khảo: đã có dữ liệu và luật (§11), chưa có màn hình. Cần: admin mời và gỡ giám khảo, màn hình chấm và kiểm chứng cho giám khảo, khai tránh, tên và giới thiệu trên trang hội, câu luật "kiểm chứng kiến thức" trên trang hội (12 ngôn ngữ). Trang đang ghi "Ban giám khảo Game9K". Cần xong trước đợt QA 05/01/2027. Mã lỗi: `jam_judge_only`, `jam_recused`.
+- Ban giám khảo: đã có dữ liệu và luật (§11), chưa có màn hình. Cần: admin mời và gỡ giám khảo, màn hình chấm và kiểm chứng cho giám khảo, khai tránh, tên và giới thiệu trên trang hội. Trang hội đã nói về ban giám khảo 3 người và việc kiểm chứng kiến thức; tên giám khảo vẫn ghi "Ban giám khảo Game9K". Cần xong trước đợt QA 05/01/2027. Mã lỗi: `jam_judge_only`, `jam_recused`.
 - Huy hiệu người chơi: hiện chỉ có "Đi chợ Jam Tết" cho hội Tết. Hội Giáng Sinh chưa có tên huy hiệu, chờ chủ dự án chọn; trang chưa nhắc tới.
 - Huy hiệu studio và thẻ trang chủ cho bài thắng giải.
 
