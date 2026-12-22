@@ -55,6 +55,15 @@ const it: InsightsCopy = {
         'Ritorno al giorno 7: lo stesso, riaprendolo il giorno N+7. Contano solo le persone che hanno giocato per la prima volta almeno 7 giorni prima dell’ultimo giorno, quindi il campione è più piccolo.',
         'Percentile: la quota di giochi del genere con un valore più basso del tuo (i pareggi contano la metà).',
     ],
+    returns: {
+        title: 'Giocatori di prima tornati',
+        lead: 'Quante persone che avevano già giocato sono tornate entro 14 giorni da ogni aggiornamento.',
+        build: 'Versione {version}, online dal {date}',
+        count: '{n} persone su {total}',
+        counting: 'Conteggio in corso, fino alla fine del {date}.',
+        how: 'Contato per giorno, ora del Vietnam: persone che hanno aperto il gioco prima del giorno di uscita dell’aggiornamento e l’hanno riaperto entro 14 giorni, quel giorno compreso. Un aggiornamento con meno di {k} giocatori precedenti non mostra numeri. La prima versione e quelle ripristinate non contano.',
+        none: 'Ancora nessun aggiornamento. Quando esce una nuova versione, qui compare il numero di giocatori tornati.',
+    },
     via: {
         title: 'Il link del tuo studio',
         lead: 'Condividi questo link per portare giocatori al tuo gioco. I giocatori che arrivano da qui vengono contati a parte, come base per i ricavi dai giocatori portati dal tuo studio quando Game9K inizierà a condividere i ricavi (vedi le condizioni per gli studi).',

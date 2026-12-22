@@ -55,6 +55,15 @@ const pt: InsightsCopy = {
         'Retorno no dia 7: o mesmo, abrindo de novo no dia N+7. Só contam pessoas que jogaram pela primeira vez pelo menos 7 dias antes do último dia, então a amostra é menor.',
         'Percentil: a parcela dos jogos do gênero com um número menor que o seu (empates contam metade).',
     ],
+    returns: {
+        title: 'Jogadores antigos que voltaram',
+        lead: 'Quantas pessoas que já tinham jogado voltaram em até 14 dias de cada atualização.',
+        build: 'Versão {version}, no ar em {date}',
+        count: '{n} de {total} pessoas',
+        counting: 'Ainda contando, até o fim de {date}.',
+        how: 'Contado por dia, horário do Vietnã: pessoas que abriram o jogo antes do dia em que a atualização entrou no ar e abriram de novo em até 14 dias, incluindo esse dia. Uma atualização com menos de {k} jogadores antigos não mostra número. A primeira versão e as versões restauradas não contam.',
+        none: 'Ainda não há atualizações. Quando uma nova versão entrar no ar, o número de jogadores antigos que voltaram aparece aqui.',
+    },
     via: {
         title: 'O link do seu estúdio',
         lead: 'Compartilhe este link para trazer jogadores para o seu jogo. Os jogadores que chegam por ele são contados à parte, como base para a receita dos jogadores que o seu estúdio trouxe por conta própria quando o Game9K começar a dividir receita (veja os termos para estúdios).',

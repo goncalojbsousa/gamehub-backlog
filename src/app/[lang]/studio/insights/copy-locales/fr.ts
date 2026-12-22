@@ -55,6 +55,15 @@ const fr: InsightsCopy = {
         'Retour à J7 : pareil, en rouvrant le jeu le jour N+7. Seules comptent les personnes ayant joué pour la première fois au moins 7 jours avant le dernier jour, donc l’échantillon est plus petit.',
         'Percentile : la part des jeux du genre dont le chiffre est inférieur au tien (les égalités comptent pour moitié).',
     ],
+    returns: {
+        title: 'Anciens joueurs revenus',
+        lead: 'Combien de personnes ayant déjà joué sont revenues dans les 14 jours de chaque mise à jour.',
+        build: 'Version {version}, en ligne le {date}',
+        count: '{n} personnes sur {total}',
+        counting: 'Comptage en cours, jusqu’à la fin du {date}.',
+        how: 'Compté par jour, heure du Vietnam : les personnes qui ont ouvert le jeu avant le jour de mise en ligne et l’ont rouvert dans les 14 jours, ce jour compris. Une mise à jour avec moins de {k} anciens joueurs n’affiche aucun chiffre. La première version et les versions restaurées ne comptent pas.',
+        none: 'Pas encore de mise à jour. Dès qu’une nouvelle version est en ligne, le nombre d’anciens joueurs revenus s’affiche ici.',
+    },
     via: {
         title: 'Le lien de ton studio',
         lead: 'Partage ce lien pour amener des joueurs vers ton jeu. Les joueurs arrivés par ce lien sont comptés à part : ce décompte servira de base pour les revenus venant des joueurs que ton studio a amenés lui-même, quand Game9K commencera à partager les revenus (voir les conditions pour les studios).',

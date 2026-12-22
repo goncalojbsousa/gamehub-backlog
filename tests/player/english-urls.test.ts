@@ -25,7 +25,7 @@ const APPROVED = new Set(
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen session settings share shelves ship sign sitemap
     sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
-    talk terms test time universe update updates user verifications visit week withdraw world xml year
+    talk terms test time universe update updated updates user verifications visit week withdraw world xml year
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
     fire five globe goat halloween horse icon image jupiter login mars match math maze meadow mental mercury merge
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid

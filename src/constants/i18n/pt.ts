@@ -6350,6 +6350,20 @@ const pt: Catalogue = {
         "Chip colore a floresta",
     "owngame.g9k-grid-reveal.title":
         "Chip: grade secreta",
+    "home.shelf.updated":
+        "Atualizados para você",
+    "home.updated.badge":
+        "Nova versão",
+    "home.updated.today":
+        "Hoje",
+    "home.updated.yesterday":
+        "Ontem",
+    "home.updated.daysAgo":
+        "Há {n} dias",
+    "devlog.play.whatsNew":
+        "Novidades",
+    "devlog.play.version":
+        "Versão {version}",
     "jam.christmas2026.name":
         "Game Jam de Natal 2026",
     "jam.christmas2026.theme":
