@@ -1,7 +1,7 @@
 /** S4 · Small helpers for the expert routes. */
 import { NextResponse } from 'next/server';
 import type { ZodType } from 'zod';
-import type { Result } from './server';
+import type { Result } from './result';
 
 export function respond<T>(r: Result<T>): NextResponse {
     return r.ok ? NextResponse.json(r.data ?? { ok: true }) : NextResponse.json({ error: r.error }, { status: r.status });

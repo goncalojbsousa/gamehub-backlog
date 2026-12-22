@@ -58,6 +58,10 @@ for (const engine of ENGINES) {
             await g.page.waitForSelector('.task.done');
             await g.page.waitForFunction(() => /5 đàn vi khuẩn/.test(document.getElementById('taskText').textContent) && !document.querySelector('.task.done'));
             await layoutOk(g.page, 'second task');
+            await g.page.click('.t-trait'); await g.page.click('#taskGo');
+            await g.page.waitForSelector('.row.lit');
+            assert.match(await g.page.textContent('.row.lit .who b'), /Vi khuẩn/, 'go to leads to the kind the task needs');
+            assert.match(await g.page.textContent('.row.lit .who small'), /→/, 'before and after');
             await g.page.locator('.buy:visible').first().click();
             await g.page.waitForFunction(() => document.querySelector('.who b i').textContent === '×2');
             await g.page.reload(); await g.page.waitForTimeout(300);
@@ -66,6 +70,30 @@ for (const engine of ENGINES) {
             await g.ctx.close();
 
             g = await open(browser, size, READY);
+            await g.page.waitForSelector('#toast:not([hidden])');
+            assert.match(await g.page.textContent('#toast'), /^Sổ quan sát: \d+ đặc điểm\. Mở mốc năm \d{4}$/);
+            await g.page.waitForSelector('#toast', { state: 'hidden', timeout: 5000 });
+            await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
+            assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
+            for (const p of ['×40', '×100', '×400', '']) {
+                await g.page.click('#bScope'); assert.equal((await g.page.textContent('#bScope')).trim(), p, 'microscope power');
+                await layoutOk(g.page, 'scope ' + p);
+                if (p === '×40') await g.page.waitForFunction(() => /^Lần đầu thấy: .+\(.+\), dài /.test(document.getElementById('toast').textContent), null, { timeout: 9000 });
+            }
+            assert.ok(await g.page.locator('.room').isHidden(), 'the crowd bar lives with the kinds');
+            // Breeding: pick two strains, wait a moment, keep a young one.
+            await g.page.click('.t-trait'); await g.page.locator('.row:visible .buy', { hasText: 'phòng lai' }).click(); await layoutOk(g.page, 'breeding');
+            await g.page.locator('.genLine').nth(0).click(); await g.page.locator('.genLine').nth(1).click();
+            assert.match(await g.page.textContent('.odds p'), /1\/2 × 1\/2 = 1\/4/);
+            if (size.name === 'phone' || size.name === 'laptop') { // the cross takes 12 seconds: once on each kind of screen
+            await g.page.click('.sheet .cta'); await g.page.waitForSelector('.pairScene');
+            await g.page.waitForFunction(() => document.querySelectorAll('.genLine').length === 8, null, { timeout: 25000 }); await layoutOk(g.page, 'young');
+            await g.page.locator('.genLine').first().click(); await g.page.waitForSelector('.chart');
+            }
+            for (const t of ['paramecium', 'others']) { await g.page.click('.b-' + t); await layoutOk(g.page, 'breeding: ' + t); }
+            await g.page.click('.sheet .round');
+            const widths = await g.page.$$eval('.tabs button', (b) => b.filter((x) => x.offsetWidth).map((x) => x.scrollWidth <= x.clientWidth + 1));
+            assert.ok(widths.every(Boolean), 'a tab with something new keeps its size');
             for (const t of ['trait', 'life', 'next']) { await g.page.click('.t-' + t); await layoutOk(g.page, t); }
             await g.page.click('#gGo');
             await g.page.waitForSelector('.sheet .big');
@@ -73,12 +101,21 @@ for (const engine of ENGINES) {
             assert.match(g.rounds[1], /^end:\d{2}$/);
             await layoutOk(g.page, 'result');
             await g.page.click('.sheet .cta');
+            await g.page.waitForSelector('.sheet.up'); await layoutOk(g.page, 'step up');
+            assert.match(await g.page.textContent('.gainLine b'), /^×1 → ×1,\d+$/);
+            assert.equal(await g.page.locator('.twoCols > div').count(), 2);
+            await g.page.click('.sheet .cta');
             await g.page.waitForSelector('#veil', { state: 'hidden' });
             assert.equal(await g.page.textContent('.who b i'), '×1', 'the new drop starts small');
             await g.page.click('#bPause'); await layoutOk(g.page, 'pause');
             await g.page.click('.sheet .plain'); await layoutOk(g.page, 'notebook');
             assert.match(await g.page.textContent('.sum b'), /^Đã thấy \d+\/40 đặc điểm$/);
-            assert.equal(await g.page.locator('.four').count(), 10);
+            assert.equal(await g.page.locator('.four').count() + await g.page.locator('.unmet > div').count(), 10);
+            assert.ok(await g.page.locator('.unmet .latin').count() > 0, 'real names of those not met yet');
+            await g.page.click('.k-history'); await layoutOk(g.page, 'science history');
+            assert.equal(await g.page.locator('.sheet .year').count(), 10);
+            await g.page.click('.k-odds'); await layoutOk(g.page, 'why 1 in X');
+            assert.match(await g.page.textContent('.odds h2'), /là \d+\/\d+\?$/);
             await g.page.click('.sheet .cta');
             assert.deepEqual(g.errors, []);
             await g.ctx.close();

@@ -9,6 +9,7 @@ import { MenuClose } from "@/src/components/svg/menu/menu-close";
 import { useLanguage } from "@/src/context/languageContext";
 import { NAV_ITEMS, activeNav, type NavHref } from "@/src/lib/activeNav";
 import { useSeason } from "@/src/components/season/use-season";
+import { eventPhase } from "@/src/lib/events/seasonal";
 import dynamic from "next/dynamic";
 import { useOptionalPlayer } from "@/src/context/playerContext";
 import type NavbarMenuType from "@/src/components/navbar/navbar-menu";
@@ -59,15 +60,16 @@ export const NavbarLinks = () => {
         below2xl: 'fill-color_icons md:fill-white md:dark:fill-background 2xl:fill-color_icons 2xl:dark:fill-color_icons',
         yes: 'fill-color_icons md:fill-white md:dark:fill-background',
     }[inMenu];
-    // While a seasonal event is near, its entry wears the season's emoji. What is on now is said by the
-    // pin (navbar-pin.tsx and the menu's first row), in words: no red dot (owner 22/12/2026).
-    const { event } = useSeason();
+    // While a seasonal event is near, its entry wears the season's emoji, and a dot while it is live.
+    const { today, event } = useSeason();
+    const eventLive = Boolean(today && event && eventPhase(today, event) === 'live');
     // In the row beside the logo the emoji waits for wide screens, so the search field keeps its room.
     const label = (href: NavHref, text: string) =>
         href === '/events' && event ? (
             <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden="true" className="hidden xl:inline">{event.emoji}</span>
                 {text}
+                {eventLive ? <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber-400" /> : null}
             </span>
         ) : (
             text
@@ -208,6 +210,7 @@ export const NavbarLinks = () => {
                 <Menu
                     active={active}
                     event={event ?? null}
+                    eventLive={eventLive}
                     guest={guest}
                     buttonBox={menuIconRef}
                     onClose={closeMenu}

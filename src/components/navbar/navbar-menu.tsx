@@ -39,6 +39,7 @@ const ICONS: Record<NavHref, ReactNode> = {
 export default function NavbarMenu({
     active,
     event,
+    eventLive,
     guest,
     buttonBox,
     onClose,
@@ -46,6 +47,7 @@ export default function NavbarMenu({
 }: {
     active: NavHref | null;
     event: { emoji: string } | null;
+    eventLive: boolean;
     guest: boolean;
     /** The menu button's wrapper: a press there toggles the menu, it is not an outside press. */
     buttonBox: RefObject<HTMLDivElement | null>;
@@ -127,7 +129,14 @@ export default function NavbarMenu({
                                 className={`${row} ${item.href === active ? ACTIVE : 'font-medium text-color_text hover:bg-color_hover'}`}
                             >
                                 {icon(item.href)}
-                                {t(item.label)}
+                                {item.href === '/events' && event ? (
+                                    <span className="inline-flex items-center gap-1.5">
+                                        {t(item.label)}
+                                        {eventLive ? <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber-400" /> : null}
+                                    </span>
+                                ) : (
+                                    t(item.label)
+                                )}
                             </Link>
                             {item.href === '/events'
                                 ? jams.map((jam) => (

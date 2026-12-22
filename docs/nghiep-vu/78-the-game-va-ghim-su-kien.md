@@ -20,7 +20,7 @@ Một dòng nhỏ, luôn đúng một dòng (dài thì cắt), nằm dưới tê
 
 ## 2. Ghim sự kiện đang diễn ra
 
-Một mục duy nhất ở đầu bảng menu, và cạnh các mục đầu trên thanh từ 1440px trở lên (từ 1680px nếu người chơi đã có nhãn cấp bậc trên thanh, để ô tìm kiếm không bị bóp nhỏ). Có tên và trạng thái bằng chữ; không đếm ngược, không chấm đỏ. Chấm đỏ nhấp nháy cũ ở mục "Sự kiện" đã bỏ, vì mục ghim nói rõ hơn.
+Một mục duy nhất ở đầu bảng menu, và cạnh các mục đầu trên thanh từ 1440px trở lên (từ 1680px nếu người chơi đã có nhãn cấp bậc trên thanh, để ô tìm kiếm không bị bóp nhỏ). Có tên và trạng thái bằng chữ; không đếm ngược, không chấm đỏ. Mục "Sự kiện" giữ chấm vàng đứng yên của PR #294.
 
 Quy tắc (`src/lib/events/pinned.ts`): chỉ ghim khi đang diễn ra; cái **bắt đầu sau cùng** được ghim; bắt đầu cùng ngày thì mùa lễ đứng trước hội làm game.
 

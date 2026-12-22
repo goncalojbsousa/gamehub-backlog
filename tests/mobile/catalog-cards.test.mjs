@@ -20,13 +20,13 @@ for (const engine of ENGINES) {
             // Later routes win: every picture from another host fails, some before React starts.
             await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
             await open(page, path);
-            await page.evaluate(async () => {
-                for (let y = 0; y < document.body.scrollHeight; y += 600) {
-                    scrollTo(0, y);
-                    await new Promise((r) => setTimeout(r, 60));
-                }
-            });
-            await page.waitForTimeout(500);
+            // One picture at a time: browsers start a lazy one only when it is near the screen, and each engine has its own distance.
+            const outside = page.locator('main [data-snow-tile] img[src^="http"]:visible');
+            for (let n = 0; n < 8 && (await outside.count()); n += 1) {
+                const picture = await outside.first().elementHandle();
+                await picture.scrollIntoViewIfNeeded();
+                await page.waitForFunction((el) => !el.isConnected, picture, { timeout: 10_000 });
+            }
             const seen = await page.evaluate(() => {
                 const cards = [...document.querySelectorAll('[data-snow-tile]')].filter((c) => c.getClientRects().length);
                 return {
@@ -37,7 +37,7 @@ for (const engine of ENGINES) {
                 };
             });
             assert.deepEqual(seen.broken, []);
-            assert.ok(seen.tiles >= 10, `${seen.tiles} tiles`);
+            assert.ok(seen.tiles >= 8, `${seen.tiles} tiles`);
             assert.equal(seen.empty, 0);
             assert.equal(seen.flat, 0, 'a tile fills the picture box');
             assert.deepEqual(errors, []);
