@@ -16,7 +16,7 @@ import { prisma } from '@/src/lib/prisma';
 import { ownGames, RETIRED_OWN_GAMES } from '@/src/data/own-games';
 import { isRemovedGame } from '@/src/data/playcombo';
 import { minAge, PROMOTED_AGE } from '@/src/data/age-ratings';
-import { gameLookup } from '@/src/lib/catalog/studio';
+import { gameLookup, type GameLookup } from '@/src/lib/catalog/studio';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { HOME_EXCLUDED } from '@/src/lib/shelves/lobby';
 import { safeAge } from '@/src/lib/player/age';
@@ -27,7 +27,6 @@ import {
     REAL_PLAY_ROUNDS,
     sortCards,
     UPDATED_CACHE_MS,
-    UPDATED_MAX,
     UPDATED_WINDOW_DAYS,
     type UpdatedCard,
 } from './updated-for-you-rules';
@@ -110,10 +109,20 @@ export function shelfAge(birthYear: number | null | undefined): number {
     return birthYear == null ? Number.parseInt(PROMOTED_AGE, 10) : safeAge(birthYear);
 }
 
-/** Condition 4 and the cards, from the query's rows. */
-export async function toCards(rows: UpdatedRow[], allowedAge: number, own = ownUpdates()): Promise<UpdatedCard[]> {
-    if (!rows.length) return [];
+/** What condition 4 asks of the catalogue. */
+export interface ShelfCatalogue {
+    games: Pick<GameLookup, 'get'>;
+    hidden: string[];
+    ratings: Record<string, string>;
+}
+
+async function catalogue(): Promise<ShelfCatalogue> {
     const [games, hidden, ratings] = await Promise.all([gameLookup(), hiddenSlugs(), ageRatings()]);
+    return { games, hidden, ratings };
+}
+
+/** Condition 4 and the cards, from the query's rows. */
+export function toCards(rows: UpdatedRow[], allowedAge: number, { games, hidden, ratings }: ShelfCatalogue, own = ownUpdates()): UpdatedCard[] {
     const hiddenSet = new Set(hidden);
     const ownById = new Map(own.map((o) => [o.id, o]));
     const cards: UpdatedCard[] = [];
@@ -135,7 +144,7 @@ export async function toCards(rows: UpdatedRow[], allowedAge: number, own = ownU
             ...(o ? { noteEn: cardNote(o.en) } : {}),
         });
     }
-    return sortCards(cards).slice(0, UPDATED_MAX);
+    return sortCards(cards);
 }
 
 // 60 s per player (§5). One server instance's memory: a little stale is fine.
@@ -149,7 +158,7 @@ export async function updatedForYou(playerIds: string[], birthYear: number | nul
     if (hit && now.getTime() - hit.at < UPDATED_CACHE_MS) return hit.cards;
     const own = ownUpdates();
     const rows = await prisma.$queryRawUnsafe<UpdatedRow[]>(UPDATED_SQL, ...updatedParams(playerIds, now, own));
-    const cards = await toCards(rows, shelfAge(birthYear), own);
+    const cards = rows.length ? toCards(rows, shelfAge(birthYear), await catalogue(), own) : [];
     if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value as string);
     cache.set(key, { at: now.getTime(), cards });
     return cards;

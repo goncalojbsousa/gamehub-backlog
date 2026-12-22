@@ -12,6 +12,11 @@ export const INSIGHTS_DAYS = 28;
 /** A category, or a median, needs this many games over K players. */
 export const INSIGHTS_MIN_GAMES = 3;
 
+/** Doc 71: days, from the day an update went live, in which an earlier player counts as back. */
+export const RETURN_DAYS = 14;
+/** The page shows this many of the studio's newest updates. */
+export const RETURN_BUILDS = 20;
+
 export const RANK_METRICS = ['players', 'sessions', 'minutesPerPlayer', 'd1Pct', 'd7Pct'] as const;
 export type RankMetric = (typeof RANK_METRICS)[number];
 
@@ -42,6 +47,24 @@ export interface OwnGameInsight {
     metrics: { key: RankMetric; value: number | null; median: number | null; percentile: number | null; peers: number }[];
 }
 
+/** Doc 71 · one update of a studio's game: earlier players, and how many of them came back. */
+export interface BuildReturn {
+    slug: string;
+    title: string;
+    number: number;
+    version: string;
+    /** Vietnam days: went live, and the last day that counts. */
+    liveDay: string;
+    lastDay: string;
+    /** The 14 days are not over yet. */
+    counting: boolean;
+    /** null = fewer than K earlier players. */
+    before: number | null;
+    back: number | null;
+}
+
+export type BuildReturnRow = Omit<BuildReturn, 'before' | 'back'> & { before: bigint | number | null; back: bigint | number | null };
+
 export interface StudioInsights {
     available: boolean;
     from: string;
@@ -53,6 +76,8 @@ export interface StudioInsights {
     /** Game9K does not record the kind of device yet: always null for now. */
     device: null;
     own: OwnGameInsight[];
+    /** Doc 71 · "Người chơi cũ quay lại", newest update first. */
+    returns: BuildReturn[];
 }
 
 export interface CategoryRow {
@@ -129,6 +154,25 @@ export function toHours(rows: HourRow[]): HourInsight {
         else if (r.hour == null && r.dow != null && r.dow >= 1 && r.dow <= 7) byDow[r.dow - 1] = opens;
     }
     return { cells, byHour, byDow };
+}
+
+/** Under K earlier players an update keeps its row but shows no number. */
+export function toReturns(rows: BuildReturnRow[]): BuildReturn[] {
+    return rows.map((r) => {
+        const before = num(r.before);
+        const shown = before != null && before >= INSIGHTS_K;
+        return {
+            slug: r.slug,
+            title: r.title,
+            number: Number(r.number),
+            version: r.version,
+            liveDay: r.liveDay,
+            lastDay: r.lastDay,
+            counting: r.counting,
+            before: shown ? before : null,
+            back: shown ? num(r.back) : null,
+        };
+    });
 }
 
 export const emptyHours = (): HourInsight => toHours([]);

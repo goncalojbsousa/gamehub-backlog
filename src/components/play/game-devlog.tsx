@@ -30,7 +30,7 @@ function ownRelease(slug: string): Release | null {
     const g = ownGames.find((x) => x.id === slug);
     if (!g?.updatedOn || !g.updateNote) return null;
     const at = new Date(g.updatedOn);
-    return Number.isNaN(at.getTime()) ? null : { at: at.toISOString(), version: null, note: g.updateNote };
+    return Number.isNaN(at.getTime()) || at.getTime() > Date.now() ? null : { at: at.toISOString(), version: null, note: g.updateNote };
 }
 
 export async function GameDevlog({ gameSlug }: { gameSlug: string }) {

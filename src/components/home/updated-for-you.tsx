@@ -6,6 +6,7 @@
  * (dynamic import from HomeShelves), right under "Chơi tiếp". Nothing at all
  * while loading, on an error or when the list is empty: no empty shelf, no red
  * dot, no count, no popup (skill game9k-player-delight). A tap opens the game.
+ * Phones swipe the row; laptops, with no swipe, get all eight in a 4-column grid.
  */
 
 import { useEffect, useState } from 'react';
@@ -51,15 +52,15 @@ export function UpdatedForYou({ className = '' }: { className?: string }) {
 
     return (
         <section aria-labelledby="rail-updated" data-testid="updated-for-you" className={className}>
-            <h2 id="rail-updated" className="mb-2 flex min-h-11 items-center text-lg font-bold text-color_text sm:mb-3 sm:text-xl">
+            <h2 id="rail-updated" className="mb-2 flex min-h-11 items-center text-lg font-bold text-color_text sm:mb-3 sm:min-h-0 sm:text-xl">
                 {t('home.shelf.updated')}
             </h2>
-            <ol className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4 sm:gap-4">
+            <ol className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4 sm:gap-4 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
                 {games.map((game, i) => {
                     const note = locale !== 'vi' && game.noteEn ? game.noteEn : game.note;
                     const warm = () => warmGame(game.url);
                     return (
-                        <li key={game.id} className="w-[13rem] shrink-0 snap-start sm:w-60">
+                        <li key={game.id} className="w-[13rem] shrink-0 snap-start sm:w-60 lg:w-auto lg:min-w-0">
                             <Link
                                 href={playHref(game.id, game.title)}
                                 onClick={() => open(game, i)}
@@ -69,6 +70,7 @@ export function UpdatedForYou({ className = '' }: { className?: string }) {
                                 className="group block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
                                 <div className="relative aspect-[8/5] overflow-hidden bg-color_hover">
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img
                                         src={cardImageUrl(game.image, 320)}
                                         alt=""

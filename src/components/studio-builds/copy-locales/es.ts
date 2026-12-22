@@ -22,7 +22,7 @@ const es: BuildsCopy = {
     orient: ['Vertical', 'Horizontal', 'Ambas'],
     usesSdk: 'Esta versión usa g9k.js (envía partidas y puntuaciones)',
     changeNote: '¿Qué cambia en esta versión?',
-    changeHint: 'Al menos 10 caracteres: qué arreglaste y qué añadiste. Lo lee quien revisa y también aparece en Comentarios.',
+    changeHint: 'Al menos 10 caracteres: qué arreglaste y qué añadiste. Lo lee quien revisa y también aparece en Comentarios. También la ven quienes ya jugaron, así que sé breve y di lo que notará el jugador. Por ejemplo: 5 niveles nuevos de Tết, ahora para dos jugadores.',
     gatesTitle: 'Los 4 compromisos de esta versión',
     sameRights: 'La declaración de derechos firmada para este juego sigue valiendo para la nueva versión.',
     send: 'Enviar nueva versión',

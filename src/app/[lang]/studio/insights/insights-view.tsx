@@ -10,7 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import type { CategoryInsight, HourInsight, OwnGameInsight, StudioInsights } from '@/src/lib/studio/insights-math';
+import type { BuildReturn, CategoryInsight, HourInsight, OwnGameInsight, StudioInsights } from '@/src/lib/studio/insights-math';
 import { StudioGate, api } from '../studio-shared';
 import { Hero, Icon, Wrap, ui } from '@/src/components/studio-ui';
 import { fill, useInsightsCopy, type InsightsCopy } from './copy';
@@ -80,6 +80,7 @@ export function InsightsView() {
                         <div className="grid min-w-0 gap-6">
                             <Categories c={c} rows={data.categories} k={data.k} fmt={fmt} />
                             <Hours c={c} hours={data.hours} k={data.k} fmt={fmt} />
+                            {(data.returns.length > 0 || data.own.length > 0) && <Returns c={c} rows={data.returns} k={data.k} fmt={fmt} date={date} />}
                         </div>
                         <aside className="grid min-w-0 gap-6">
                             <div className="hidden lg:block">
@@ -356,6 +357,40 @@ function Own({ c, games, k, fmt }: { c: InsightsCopy; games: OwnGameInsight[]; k
                     </ul>
                 </div>
             ))}
+        </section>
+    );
+}
+
+/** Doc 71 · did an update bring earlier players back? One card per update, newest first. */
+function Returns({ c, rows, k, fmt, date }: { c: InsightsCopy; rows: BuildReturn[]; k: number; fmt: (v: number) => string; date: (day: string) => string }) {
+    return (
+        <section className={ui.card} aria-labelledby="ins-returns" data-testid="build-returns">
+            <h2 id="ins-returns" className={ui.h2}>
+                {c.returns.title}
+            </h2>
+            <p className="mt-1 text-[15px] text-color_text_sec">{rows.length ? c.returns.lead : c.returns.none}</p>
+            {rows.length > 0 && (
+                <>
+                    <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                        {rows.map((r) => (
+                            <li key={`${r.slug}:${r.number}`} className={`${ui.inset} min-w-0`}>
+                                <p className="break-words font-semibold text-color_text">{r.title}</p>
+                                <p className="text-[13px] text-color_text_sec">{fill(c.returns.build, { version: r.version, date: date(r.liveDay) })}</p>
+                                <p className="mt-2 text-lg font-bold tabular-nums text-color_text">
+                                    {r.before == null || r.back == null ? <NotEnough c={c} /> : fill(c.returns.count, { n: fmt(r.back), total: fmt(r.before) })}
+                                </p>
+                                {r.before != null && r.back != null && (
+                                    <div aria-hidden="true" className="mt-1.5 h-2 rounded-full bg-color_hover">
+                                        {r.back > 0 && <div className="h-full rounded-full bg-sui-accent" style={{ width: `${Math.max(2, (r.back / r.before) * 100)}%` }} />}
+                                    </div>
+                                )}
+                                {r.counting && <p className="mt-2 text-[13px] text-color_text_sec">{fill(c.returns.counting, { date: date(r.lastDay) })}</p>}
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-3 text-[13px] text-color_text_sec">{fill(c.returns.how, { k })}</p>
+                </>
+            )}
         </section>
     );
 }

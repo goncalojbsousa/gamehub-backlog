@@ -8,6 +8,7 @@
 import { prisma } from '@/src/lib/prisma';
 import { vnDay } from '@/src/lib/player/ids';
 import { playableGames } from '@/src/lib/catalog/studio';
+import { buildReturns } from './build-return';
 import {
     INSIGHTS_DAYS,
     INSIGHTS_K,
@@ -48,21 +49,22 @@ async function marketNumbers(from: string, to: string, map: { slugs: string[]; c
 /** Market numbers, plus the comparison for the active games of the given studios. */
 export async function studioInsights(studioIds: string[], now: Date = new Date()): Promise<StudioInsights> {
     const { from, to } = insightsWindow(vnDay(now));
-    const base: StudioInsights = { available: false, from, to, k: INSIGHTS_K, days: INSIGHTS_DAYS, categories: [], hours: emptyHours(), device: null, own: [] };
+    const base: StudioInsights = { available: false, from, to, k: INSIGHTS_K, days: INSIGHTS_DAYS, categories: [], hours: emptyHours(), device: null, own: [], returns: [] };
     try {
         const map = await gameMap();
-        const [m, ownGames] = await Promise.all([
+        const [m, ownGames, returns] = await Promise.all([
             marketNumbers(from, to, map),
             studioIds.length
                 ? prisma.catalogGame.findMany({ where: { studioId: { in: studioIds }, active: true }, select: { slug: true, title: true } })
                 : Promise.resolve([]),
+            buildReturns(studioIds, vnDay(now)),
         ]);
         const known = new Set(map.slugs);
         const own = ownGames.filter((g) => known.has(g.slug));
         const rank = own.length
             ? await prisma.$queryRaw<RankRow[]>`SELECT * FROM app_private.studio_insights_rank(${own.map((g) => g.slug)}::text[], ${map.slugs}::text[], ${map.cats}::text[], ${from}::date, ${to}::date, ${INSIGHTS_K}::int)`
             : [];
-        return { ...base, available: true, categories: m.categories, hours: m.hours, own: toOwn(rank, new Map(own.map((g) => [g.slug, g.title]))) };
+        return { ...base, available: true, categories: m.categories, hours: m.hours, own: toOwn(rank, new Map(own.map((g) => [g.slug, g.title]))), returns };
     } catch (error) {
         // Most likely the migration is not applied yet.
         console.warn('[studio/insights] unavailable', error instanceof Error ? error.message : error);

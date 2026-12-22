@@ -60,6 +60,15 @@ const vi = {
         'Quay lại ngày 7: như trên, mở lại đúng vào ngày N+7. Chỉ tính người chơi lần đầu từ 7 ngày trở lên trước ngày cuối, nên mẫu nhỏ hơn.',
         'Phân vị: phần trăm game cùng thể loại có số thấp hơn game của bạn (bằng nhau tính một nửa).',
     ],
+    returns: {
+        title: 'Người chơi cũ quay lại',
+        lead: 'Mỗi bản cập nhật kéo được bao nhiêu người từng chơi quay lại trong 14 ngày.',
+        build: 'Bản {version}, lên kệ {date}',
+        count: '{n} / {total} người',
+        counting: 'Đang đếm, đến hết {date}.',
+        how: 'Tính theo ngày, giờ Việt Nam: người đã mở game trước ngày bản mới lên kệ và mở lại trong 14 ngày, kể từ ngày lên kệ. Bản có dưới {k} người từng chơi thì ẩn số. Không tính bản đầu tiên và bản được khôi phục.',
+        none: 'Chưa có bản cập nhật nào. Khi bản mới lên kệ, số người từng chơi quay lại sẽ hiện ở đây.',
+    },
     via: {
         title: 'Link riêng của studio',
         lead: 'Chia sẻ link này để mời người chơi tới game của bạn. Người chơi tới từ link riêng được đếm tách riêng, làm căn cứ cho phần doanh thu từ người chơi do studio tự mang tới khi Game9K mở chia doanh thu (xem điều khoản studio).',
@@ -139,6 +148,15 @@ const en: typeof vi = {
         'Day-7 return: the same, opening it again on day N+7. Only people who first played at least 7 days before the last day count, so the sample is smaller.',
         'Percentile: the share of games in the genre with a lower figure than yours (ties count half).',
     ],
+    returns: {
+        title: 'Earlier players who came back',
+        lead: 'How many people who had played before came back within 14 days of each update.',
+        build: 'Version {version}, live {date}',
+        count: '{n} of {total} people',
+        counting: 'Still counting, until the end of {date}.',
+        how: 'Counted by day, Vietnam time: people who opened the game before the day the update went live and opened it again within 14 days, that day included. An update with fewer than {k} earlier players shows no number. The first version and restored versions are not counted.',
+        none: 'No updates yet. Once a new version goes live, the number of earlier players who came back shows here.',
+    },
     via: {
         title: 'Your studio link',
         lead: 'Share this link to bring players to your game. Players who arrive through it are counted separately, as the basis for the revenue from players your studio brought itself once Game9K starts sharing revenue (see the studio terms).',

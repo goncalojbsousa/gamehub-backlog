@@ -26,7 +26,7 @@ Người chơi chơi lại bản mới (`lastPlayedAt` > `liveAt`) thì game t�
 
 - Kệ trên trang chủ, đặt **ngay dưới kệ "Chơi tiếp"** (hoặc kệ gần nhất về game đã chơi). Tối đa **8 thẻ**, xếp theo `liveAt` mới nhất. **Không có game nào thì không hiện kệ**, không hiện kệ trống.
 - Mỗi thẻ: ảnh bìa, tên game, nhãn nhỏ "Bản mới", **một dòng ghi chú thay đổi** (cắt ở 80 ký tự), ngày cập nhật ("3 ngày trước").
-- Bấm thẻ thì vào game như thường. Trang `/game/[slug]` hiện ghi chú thay đổi đầy đủ ở mục "Có gì mới" (đã có nhật ký phát triển thì dùng chung).
+- Bấm thẻ thì vào game như thường. Trang `/play/[id]` hiện ghi chú thay đổi đầy đủ ở mục "Có gì mới" (đã có nhật ký phát triển thì dùng chung).
 - **Không:** chấm đỏ đếm số, thông báo đẩy, email, popup "Có bản mới!" lúc mở trang, hay chen vào lúc đang chơi.
 - Người chơi khách (chưa đăng nhập) vẫn có kệ, vì `Player` có từ lần chơi đầu (IndexedDB và đồng bộ).
 
@@ -43,28 +43,35 @@ Người chơi chơi lại bản mới (`lastPlayedAt` > `liveAt`) thì game t�
 - Test: luật 4 điều kiện, game rời kệ sau khi chơi lại, kệ ẩn khi trống, không hiện game bị ẩn hoặc sai độ tuổi, điện thoại 390×844 và laptop 1440×900.
 - Ước lượng: khoảng 1 ngày.
 
-## 6. Bàn giao (22/12/2026, commit WIP)
+## 6. Đã làm (22/12/2026)
 
-Phiên làm dở chuyển sang phiên mới theo yêu cầu chủ dự án. **Chưa chạy kiểm tra nào** (tsc, lint, test, build, perf): phiên sau phải chạy hết.
+**Database: không có migration.** Chỉ mục sẵn có đã đủ: `GameBuild_one_live`, khoá chính `PlayerGameStat`, `idx_game_devlog_game`, `idx_player_game_day_game_day`.
 
-### Đã viết (chưa kiểm tra)
+### Kệ trên trang chủ
 
-- **Luật 4 điều kiện**: `src/lib/shelves/updated-for-you-rules.ts` (hằng số, `reallyPlayed`, `qualifies`, `cardNote` cắt 80 ký tự, `daysAgo` theo giờ Việt Nam, `sortCards` tối đa 8).
-- **Truy vấn máy chủ**: `src/lib/shelves/updated-for-you.ts`. Một câu SQL (`UPDATED_SQL`, chạy bằng `$queryRawUnsafe` với tham số vị trí): `PlayerGameStat` gộp theo game cho mọi player của tài khoản, nối `CatalogGame` (active) và `GameBuild` LIVE; điều kiện 3 là ghi chú build (#1 và ghi chú `-` không tính) hoặc nhật ký đã đăng sau lần chơi cuối. Game tự làm đi chung câu SQL qua `unnest($3, $4)`. Điều kiện 4 lọc bằng danh mục: `gameLookup`, `hiddenSlugs`, `HOME_EXCLUDED` (luật A2), `RETIRED_OWN_GAMES`, `isRemovedGame`, `minAge` ≤ tuổi người chơi (khách hoặc chưa khai năm sinh: 12, như trang chủ). Đệm 60 giây trong bộ nhớ theo người chơi.
-- **Bản được khôi phục khi rollback không tính là bản mới**: rollback đặt lại `liveAt = now` cho bản cũ, nên SQL bỏ build LIVE nào có build số lớn hơn ở trạng thái `ROLLED_BACK`.
-- **API**: `GET /api/player/updated` (`src/app/api/player/updated/route.ts`), xác thực bằng `resolveWriter` như các route người chơi khác, lỗi thì trả danh sách rỗng.
-- **Kệ trang chủ**: `src/components/home/updated-for-you.tsx`, nạp lười (`dynamic`, `ssr: false`) trong `home-shelves.tsx`, đặt ngay dưới "Chơi tiếp". Trống, đang tải hay lỗi thì không hiện gì. Không chấm đỏ, không đếm số, không popup.
-- **"Có gì mới" trên trang game**: thực tế trang game của kho là `/play/[id]`; `/game/[slug]` là trang IGDB, không có build. Đã gộp vào khối nhật ký có sẵn (`src/components/play/game-devlog.tsx`): ghi chú của bản đang chạy đứng đầu, tiêu đề đổi thành "Có gì mới". Hàm `publicReleaseNote` trong `src/lib/studio/devlog.ts`, đệm 600 giây theo `CATALOG_TAG`, thẻ này được làm mới khi build lên kệ hoặc rollback.
-- **`updatedOn` và `updateNote`** (kiểu `OwnGame`) trong `src/data/own-games.ts`. Chưa điền cho game nào: Chip Tô Rừng chờ PR #276.
-- **Chữ 12 ngôn ngữ**: `tools/i18n/batches/updated-for-you.json` đã áp (`home.shelf.updated`, `home.updated.*`, `devlog.play.whatsNew`, `devlog.play.version`).
+- **Luật 4 điều kiện**: `src/lib/shelves/updated-for-you-rules.ts`. **Truy vấn**: `src/lib/shelves/updated-for-you.ts`, một câu SQL cho cả game studio và game tự làm. Điều kiện 4 (game ẩn, đã gỡ, sai tuổi, luật A2 của trang chủ) lọc bằng danh mục. Khách hoặc người chưa khai năm sinh thấy game đến 12+, như trang chủ.
+- **Bản được khôi phục khi rollback không tính là bản mới.** Rollback đặt lại `liveAt = now` cho bản cũ, nên bản đang chạy bị bỏ qua nếu có bản số lớn hơn đã `ROLLED_BACK`.
+- **API** `GET /api/player/updated`: đệm 60 giây theo người chơi **ở máy chủ**, trình duyệt không lưu (`no-store`). Địa chỉ này giống nhau cho mọi người, nên nếu trình duyệt lưu thì hai người dùng chung máy có thể thấy kệ của nhau.
+- **Giao diện** `src/components/home/updated-for-you.tsx`, nạp lười, ngay dưới "Chơi tiếp". Điện thoại vuốt ngang; laptop là lưới 4 cột để dùng chuột vẫn thấy đủ 8 thẻ. Trống, đang tải hay lỗi thì không hiện gì.
+- Sau khi chơi bản mới, game có thể còn trên kệ tối đa 60 giây do đệm.
 
-### Chưa làm
+### "Có gì mới" trên trang game
 
-1. Số **"Người chơi cũ quay lại"** trong `/studio/insights`. Hướng đã chọn: `$queryRaw` trên `PlayerGameDay`, mỗi build (số > 1, có `liveAt`, 20 build mới nhất của studio): người có ngày chơi trước ngày `liveAt` **và** có ngày chơi trong 14 ngày từ `liveAt`. Chỉ hiện khi số người chơi trước ≥ K (`INSIGHTS_K`), như mọi ô khác. Chỉ mục `idx_player_game_day_game_day` và khoá chính đã đủ. Thêm chữ vào `studio/insights/copy.ts` và `copy-locales/`.
-2. **Câu hướng dẫn** trong form Cập nhật game (`src/app/[lang]/studio/games/[slug]/builds/builds-view.tsx`, chữ ở `src/components/studio-builds/copy.ts` và `copy-locales/`): "Ghi chú này hiện cho người từng chơi game, nên viết ngắn, nói điều người chơi thấy được (ví dụ: Thêm 5 màn Tết, chơi được hai người)."
-3. **Test**: `tests/player/updated-for-you.test.ts`, gồm luật thuần và chạy `UPDATED_SQL` trên PGlite qua `migratedDb()` (`tools/db-test/migrated-db.mjs`). Cần phủ: đủ 4 điều kiện, rời kệ sau khi chơi lại, rollback, kệ trống, game ẩn hoặc sai tuổi. Test điện thoại dùng `launch(engine)` và `ENGINES` từ `tests/mobile/helpers.mjs`, giả `/api/player/updated`.
-4. Kiểm tra: `rm -rf .next/types && npx tsc --noEmit`, `npm run lint`, `npm run test:db`, `npm run test:player`, `npm run build`, `npm run perf:budget` (trang chủ không được tăng).
-5. Chụp trang chủ có kệ ở 390×844 và 1440×900 bằng dữ liệu mẫu, lưu vào `docs/screenshots/updated-for-you/`.
-6. Viết lại mục này thành "§6 Đã làm", mở PR vào `main`, không gộp. Nhắn phiên cha số PR.
+Trang game của kho là `/play/[id]` (`/game/[slug]` là trang IGDB, không có bản build). Ghi chú của bản đang chạy đứng đầu khối nhật ký có sẵn (`src/components/play/game-devlog.tsx`).
 
-**Database: không có migration.** Các chỉ mục sẵn có đã đủ: `GameBuild_one_live`, khoá chính `PlayerGameStat`, `idx_game_devlog_game`, `idx_player_game_day_game_day`. Không đụng Supabase.
+### Game tự làm
+
+`updatedOn` và `updateNote` trong `src/data/own-games.ts`, điền cả hai hoặc không điền gì. `updatedOn` ghi đủ giờ Việt Nam, ví dụ `'2026-12-23T10:00:00+07:00'`; test chặn sai dạng và ghi chú quá 120 ký tự. **Chưa điền cho game nào**: Chip Tô Rừng chờ PR #276.
+
+### Studio
+
+- **"Người chơi cũ quay lại"** trong `/studio/insights`: `src/lib/studio/build-return.ts`, 20 bản cập nhật mới nhất của studio. Tính theo ngày Việt Nam: người đã mở game trước ngày bản mới lên kệ, và mở lại trong 14 ngày kể từ ngày lên kệ (tính cả ngày đó). Một tài khoản đếm một lần. Dưới 10 người từng chơi thì ẩn số. Không tính bản số 1 và bản được khôi phục.
+- Vì tính theo ngày, người từng chơi mở game vào đúng ngày lên kệ nhưng trước giờ lên kệ vẫn được đếm là quay lại.
+- **Câu hướng dẫn** ở ô "Bản này đổi gì?" trong form Cập nhật game, đủ 12 ngôn ngữ.
+
+### Kiểm tra
+
+- `tests/player/updated-for-you.test.ts`: luật thuần, và hai câu SQL chạy qua Prisma trên Postgres tạm có đủ migration; so kết quả SQL với luật.
+- `tests/mobile/updated-for-you.test.mjs`: 390×844 và 1440×900, kệ trống, API lỗi, tiếng Anh.
+- Tải lần đầu của trang chủ: 184,5 kB (`main`) → 184,0 kB.
+- Ảnh chụp bằng dữ liệu mẫu: [`docs/screenshots/updated-for-you/`](../screenshots/updated-for-you/).
