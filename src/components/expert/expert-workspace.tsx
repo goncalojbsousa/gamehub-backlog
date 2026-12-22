@@ -13,14 +13,16 @@ import { call, errorKey, Notice } from './ui';
 import { BriefPanel } from './brief-panel';
 import { GatesPanel } from './gates-panel';
 import { VerifyPanel } from './verify-panel';
+import { KnowledgePanel } from './knowledge-panel';
 import { SoftLaunchPanel } from './soft-launch-panel';
 import { ExpertsPanel } from './experts-panel';
 
-type View = 'brief' | 'gates' | 'verify' | 'soft' | 'experts';
+type View = 'brief' | 'gates' | 'verify' | 'knowledge' | 'soft' | 'experts';
 const VIEWS: { id: View; key: TranslationKey; admin?: boolean }[] = [
     { id: 'brief', key: 'xp.view.brief' },
     { id: 'gates', key: 'xp.view.gates' },
     { id: 'verify', key: 'xp.view.verify' },
+    { id: 'knowledge', key: 'xp.view.knowledge' },
     { id: 'soft', key: 'xp.view.soft' },
     { id: 'experts', key: 'xp.view.experts', admin: true },
 ];
@@ -74,6 +76,7 @@ export function ExpertWorkspace({ initialView = 'verify' }: { initialView?: View
             {view === 'brief' && <BriefPanel data={data} reload={load} selected={briefId} select={setBriefId} />}
             {view === 'gates' && <GatesPanel data={data} reload={load} briefId={briefId} selectBrief={setBriefId} />}
             {view === 'verify' && <VerifyPanel data={data} reload={load} />}
+            {view === 'knowledge' && <KnowledgePanel data={data} />}
             {view === 'soft' && <SoftLaunchPanel data={data} reload={load} />}
             {view === 'experts' && data.viewer.isAdmin && <ExpertsPanel data={data} reload={load} />}
         </div>

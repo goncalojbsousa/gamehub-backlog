@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ownGameBuilds } from './tools/catalog/own-game-builds.mjs';
 
 /** Vietnamese addresses that became English ones (16/12/2026): old links keep working. */
 export const MOVED = [
@@ -180,6 +181,8 @@ const nextConfig = {
     // Microsoft Clarity (doc 37): always written in, as '' when unset, so the
     // build can drop the consent gate and the Clarity loader entirely.
     env: {
+        // The running build of each own game (doc 76 §4). Read on the server only (src/lib/expert/running-build.ts).
+        OWN_GAME_BUILDS: JSON.stringify(ownGameBuilds(path.join(here, 'public'))),
         NEXT_PUBLIC_CLARITY_ID: (process.env.NEXT_PUBLIC_CLARITY_ID ?? '').trim(),
     },
     images: {

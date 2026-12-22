@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
+import { KNOWLEDGE_CHECKED_TAG } from '@/src/lib/expert/knowledge-rules';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { logAdminAction } from '@/src/utils/adminLogger';
@@ -94,6 +95,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (action === 'live' || action === 'rollback') {
         revalidateTag(CATALOG_TAG);
         revalidateTag(CURATION_TAG);
+        // The knowledge label belongs to one build (doc 76).
+        revalidateTag(KNOWLEDGE_CHECKED_TAG);
     }
 
     await logAdminAction({

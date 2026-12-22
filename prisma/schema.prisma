@@ -103,6 +103,8 @@ model User {
   expertSignatures                  ExpertSignature[]          @relation("ExpertSignature_expert")
   expertSoftLaunchDecisions         ExpertSoftLaunchDecision[] @relation("ExpertSoftLaunchDecision_decidedBy")
   expertVerifications               ExpertVerification[]       @relation("ExpertVerification_createdBy")
+  knowledgeChecksCreated            ExpertKnowledgeCheck[]     @relation("ExpertKnowledgeCheck_createdBy")
+  knowledgeChecksSigned             ExpertKnowledgeCheck[]     @relation("ExpertKnowledgeCheck_signedBy")
   studioNotifyConsents              StudioNotifySetting[]      @relation("StudioNotifySetting_consentBy")
   devlogsWritten                    GameDevlog[]               @relation("GameDevlog_author")
   devlogsReviewed                   GameDevlog[]               @relation("GameDevlog_reviewer")
@@ -1680,23 +1682,28 @@ model ExpertVerification {
 }
 
 model ExpertSignCode {
-  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  verificationId String    @db.Uuid
-  userId         String    @db.Uuid
-  codeHash       String    @unique @db.Char(64) // SHA-256 of the six digits, never the code
-  expiresAt      DateTime  @db.Timestamptz
-  attempts       Int       @default(0) @db.SmallInt
-  usedAt         DateTime? @db.Timestamptz
-  createdAt      DateTime  @default(now()) @db.Timestamptz
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  // Đúng một trong hai: phiếu xác nhận hoặc phiếu kiểm chứng kiến thức (ExpertSignCode_target_check).
+  verificationId   String?   @db.Uuid
+  knowledgeCheckId String?   @db.Uuid
+  userId           String    @db.Uuid
+  codeHash         String    @unique @db.Char(64) // SHA-256 of the six digits, never the code
+  expiresAt        DateTime  @db.Timestamptz
+  attempts         Int       @default(0) @db.SmallInt
+  usedAt           DateTime? @db.Timestamptz
+  createdAt        DateTime  @default(now()) @db.Timestamptz
 
-  verification ExpertVerification @relation(fields: [verificationId], references: [id], onDelete: Cascade)
-  signature    ExpertSignature?
+  verification   ExpertVerification?   @relation(fields: [verificationId], references: [id], onDelete: Cascade)
+  knowledgeCheck ExpertKnowledgeCheck? @relation("ExpertSignCode_knowledgeCheck", fields: [knowledgeCheckId], references: [id], onDelete: Cascade)
+  signature      ExpertSignature?
+  signedCheck    ExpertKnowledgeCheck? @relation("ExpertKnowledgeCheck_signCode")
 
   // Khoá ngoại có trong migration (DB-4).
   user User @relation("ExpertSignCode_user", fields: [userId], references: [id], onDelete: Cascade, map: "ExpertSignCode_userId_fkey")
 
   @@index([verificationId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_target")
   @@index([userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_user")
+  @@index([knowledgeCheckId, userId, createdAt(sort: Desc)], name: "idx_expert_sign_code_knowledge")
 }
 
 model ExpertSignature {
@@ -1713,6 +1720,39 @@ model ExpertSignature {
 
   @@id([verificationId, expertId])
   @@index([expertId], name: "idx_expert_signature_expert")
+}
+
+// Phiếu kiểm chứng kiến thức của một bản build (docs/nghiep-vu/76-nhan-kiem-chung-kien-thuc.md).
+// SQL giữ: chỉ tiến sĩ còn hiệu lực ký bằng mã của mình; PASS không còn câu Sai; phiếu đã ký không sửa.
+model ExpertKnowledgeCheck {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  gameSlug       String    @db.VarChar(64)
+  buildVersion   String    @db.VarChar(20)
+  buildHash      String    @db.VarChar(64)
+  correctCount   Int       @default(0) @db.SmallInt
+  clarifyCount   Int       @default(0) @db.SmallInt
+  wrongCount     Int       @default(0) @db.SmallInt
+  unsourcedCount Int       @default(0) @db.SmallInt
+  sources        Json      @default("[]") // [{name, url}], tối đa 60, link https
+  note           String    @default("") @db.VarChar(1000)
+  verdict        String    @default("PENDING") @db.VarChar(10) // PENDING | PASS | FAIL | NOT_NEEDED
+  status         String    @default("DRAFT") @db.VarChar(10) // DRAFT | SIGNED | SUPERSEDED
+  createdById    String?   @db.Uuid
+  signedById     String?   @db.Uuid
+  signCodeId     String?   @unique @db.Uuid
+  signedAt       DateTime? @db.Timestamptz
+  supersededAt   DateTime? @db.Timestamptz
+  createdAt      DateTime  @default(now()) @db.Timestamptz
+  updatedAt      DateTime  @default(now()) @db.Timestamptz
+
+  createdBy User?            @relation("ExpertKnowledgeCheck_createdBy", fields: [createdById], references: [id], onDelete: SetNull)
+  signedBy  User?            @relation("ExpertKnowledgeCheck_signedBy", fields: [signedById], references: [id], onDelete: Restrict)
+  signCode  ExpertSignCode?  @relation("ExpertKnowledgeCheck_signCode", fields: [signCodeId], references: [id], onDelete: Restrict)
+  codes     ExpertSignCode[] @relation("ExpertSignCode_knowledgeCheck")
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_expert_knowledge_game")
+  @@index([createdById], name: "idx_expert_knowledge_creator")
+  @@index([signedById], name: "idx_expert_knowledge_signer")
 }
 
 model ExpertSoftLaunchDecision {
