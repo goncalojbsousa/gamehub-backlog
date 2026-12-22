@@ -6345,7 +6345,7 @@ const ja: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip のお絵かきロジック",
     "owngame.g9k-pond-drop.title":
-        "池のしずく",
+        "しずくの中の世界",
     "home.shelf.updated":
         "あなたへのアップデート",
     "home.updated.badge":

@@ -32,7 +32,7 @@ const half = () => 0.5;
 test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
     const g = ownGames.find((x) => x.id === ID);
     assert.ok(g);
-    assert.equal(g.title, 'Giọt Nước Ao');
+    assert.equal(g.title, 'Thế Giới Trong Giọt Nước');
     assert.equal(g.url, '/g/pond-drop/index.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);

@@ -6345,7 +6345,7 @@ const en: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "Chip Grid Reveal",
     "owngame.g9k-pond-drop.title":
-        "Pond Drop",
+        "A World in a Drop",
     "home.shelf.updated":
         "Updated for you",
     "home.updated.badge":

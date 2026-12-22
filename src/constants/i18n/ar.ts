@@ -6345,7 +6345,7 @@ const ar: Catalogue = {
     "owngame.g9k-grid-reveal.title":
         "شبكة Chip المخفية",
     "owngame.g9k-pond-drop.title":
-        "قطرة البركة",
+        "عالم في قطرة",
     "home.shelf.updated":
         "تحديثات لك",
     "home.updated.badge":
