@@ -6484,6 +6484,40 @@ const fr: Catalogue = {
         "Vos notes (0–100)",
     "jam.ad.judge.average":
         "Moyenne de {n} jurés : {judge} · thème {theme}",
+    "jam.ad.panel.title":
+        "Jury",
+    "jam.ad.panel.public":
+        "Le nom du compte et la présentation sont publics sur la page du jam. N’ajoutez quelqu’un qu’avec son accord.",
+    "jam.ad.panel.email":
+        "E-mail du compte Game9K",
+    "jam.ad.panel.bio":
+        "Courte présentation",
+    "jam.ad.panel.role.SCORE":
+        "Note",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Vérification",
+    "jam.ad.panel.role.BOTH":
+        "Note et vérification",
+    "jam.ad.panel.save":
+        "Ajouter ou mettre à jour",
+    "jam.ad.panel.remove":
+        "Retirer",
+    "jam.ad.panel.noUser":
+        "Aucun compte Game9K n’utilise cet e-mail.",
+    "jam.ad.panel.open":
+        "Ouvrir la page du jury",
+    "jam.ad.panel.scored":
+        "{n} jeux notés",
+    "jam.ad.votes.title":
+        "Votes des joueurs",
+    "jam.ad.votes.lead":
+        "Comptes les plus récents d’abord. Écartez les votes frauduleux avant la publication.",
+    "jam.ad.votes.voter":
+        "créé le {date} · {games} jeux joués · {votes} votes",
+    "jam.ad.votes.void":
+        "Écarter",
+    "jam.ad.votes.restore":
+        "Rétablir",
 };
 
 export default fr;

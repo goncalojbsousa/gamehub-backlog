@@ -6484,6 +6484,40 @@ const zh: Catalogue = {
         "你的评分（0–100）",
     "jam.ad.judge.average":
         "{n} 位评委平均：{judge} · 主题 {theme}",
+    "jam.ad.panel.title":
+        "评委团",
+    "jam.ad.panel.public":
+        "账号名称和简介会在活动页面公开显示。请在对方同意后再添加。",
+    "jam.ad.panel.email":
+        "Game9K 账号邮箱",
+    "jam.ad.panel.bio":
+        "简介",
+    "jam.ad.panel.role.SCORE":
+        "评分",
+    "jam.ad.panel.role.FACT_CHECK":
+        "核实",
+    "jam.ad.panel.role.BOTH":
+        "评分和核实",
+    "jam.ad.panel.save":
+        "添加或更新",
+    "jam.ad.panel.remove":
+        "移除",
+    "jam.ad.panel.noUser":
+        "没有使用此邮箱的 Game9K 账号。",
+    "jam.ad.panel.open":
+        "打开评审页面",
+    "jam.ad.panel.scored":
+        "已评 {n} 款",
+    "jam.ad.votes.title":
+        "“玩家之选”投票",
+    "jam.ad.votes.lead":
+        "最新账号排在最前。公布前请剔除作弊票。",
+    "jam.ad.votes.voter":
+        "创建于 {date} · 玩过 {games} 款 · {votes} 票",
+    "jam.ad.votes.void":
+        "剔除",
+    "jam.ad.votes.restore":
+        "恢复",
 };
 
 export default zh;

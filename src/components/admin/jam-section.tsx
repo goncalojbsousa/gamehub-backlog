@@ -11,6 +11,8 @@ import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { JAMS, JUDGE_CRITERIA, minutesOf, type JamRules, type JudgeScores } from '@/src/lib/jams/rules';
 import type { AdminJamEntry } from '@/src/lib/jams/server';
+import { JamPanel, JamVotes } from './jam-panel';
+import { call } from './admin-call';
 
 const field = 'min-h-11 w-20 rounded-lg border border-border_detail bg-color_main px-2 py-1.5 text-base text-color_text sm:min-h-0 sm:text-sm';
 const btn = 'min-h-11 rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50 sm:min-h-9';
@@ -19,11 +21,6 @@ interface AdminJam {
     scoredAt: string | null;
     publishedAt: string | null;
     entries: AdminJamEntry[];
-}
-
-async function call<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; data: T & { error?: string } }> {
-    const res = await fetch(url, { ...init, cache: 'no-store', credentials: 'same-origin', headers: init?.body ? { 'Content-Type': 'application/json' } : undefined });
-    return { ok: res.ok, data: await res.json().catch(() => ({})) };
 }
 
 const pct = (v: number | null) => (v === null ? '—' : String(Math.round(v * 100)));
@@ -105,6 +102,12 @@ function JamSection({ jam }: { jam: JamRules }) {
                 </p>
             )}
             {data && data.entries.length === 0 && <p className="text-sm text-color_text_sec">{t('jam.ad.none')}</p>}
+            {data && (
+                <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
+                    <JamPanel slug={jam.slug} />
+                    <JamVotes slug={jam.slug} entries={data.entries} locked={published} />
+                </div>
+            )}
             <ul className="space-y-3">
                 {data?.entries.map((e) => (
                     <Entry key={e.id} entry={e} minPlayers={jam.minPlayers} locked={published} busy={busy === e.id} act={(init) => act(e.id, `/api/admin/jams/${jam.slug}/entries/${e.id}`, init)} />

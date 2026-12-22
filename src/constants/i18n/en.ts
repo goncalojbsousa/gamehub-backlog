@@ -6484,6 +6484,40 @@ const en: Catalogue = {
         "Your marks (0–100)",
     "jam.ad.judge.average":
         "Average of {n} judges: {judge} · theme {theme}",
+    "jam.ad.panel.title":
+        "Judging panel",
+    "jam.ad.panel.public":
+        "The account name and introduction show publicly on the jam page. Add a person only once they have agreed.",
+    "jam.ad.panel.email":
+        "Game9K account email",
+    "jam.ad.panel.bio":
+        "Short introduction",
+    "jam.ad.panel.role.SCORE":
+        "Marks",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Fact check",
+    "jam.ad.panel.role.BOTH":
+        "Marks and fact check",
+    "jam.ad.panel.save":
+        "Add or update",
+    "jam.ad.panel.remove":
+        "Remove",
+    "jam.ad.panel.noUser":
+        "No Game9K account uses this email.",
+    "jam.ad.panel.open":
+        "Open the judges’ table",
+    "jam.ad.panel.scored":
+        "{n} games marked",
+    "jam.ad.votes.title":
+        "Players’ choice votes",
+    "jam.ad.votes.lead":
+        "Newest accounts first. Set dishonest votes aside before publishing.",
+    "jam.ad.votes.voter":
+        "created {date} · {games} games played · {votes} votes",
+    "jam.ad.votes.void":
+        "Set aside",
+    "jam.ad.votes.restore":
+        "Count again",
 };
 
 export default en;

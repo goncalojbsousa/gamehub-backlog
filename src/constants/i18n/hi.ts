@@ -6484,6 +6484,40 @@ const hi: Catalogue = {
         "आपके अंक (0–100)",
     "jam.ad.judge.average":
         "{n} निर्णायकों का औसत: {judge} · थीम {theme}",
+    "jam.ad.panel.title":
+        "निर्णायक मंडल",
+    "jam.ad.panel.public":
+        "खाते का नाम और परिचय जैम पेज पर सबको दिखता है। सहमति मिलने पर ही जोड़ें।",
+    "jam.ad.panel.email":
+        "Game9K खाते का ईमेल",
+    "jam.ad.panel.bio":
+        "छोटा परिचय",
+    "jam.ad.panel.role.SCORE":
+        "अंक देना",
+    "jam.ad.panel.role.FACT_CHECK":
+        "तथ्य-जाँच",
+    "jam.ad.panel.role.BOTH":
+        "अंक और तथ्य-जाँच",
+    "jam.ad.panel.save":
+        "जोड़ें या बदलें",
+    "jam.ad.panel.remove":
+        "हटाएँ",
+    "jam.ad.panel.noUser":
+        "इस ईमेल का कोई Game9K खाता नहीं है।",
+    "jam.ad.panel.open":
+        "निर्णायक पेज खोलें",
+    "jam.ad.panel.scored":
+        "{n} गेम को अंक दिए",
+    "jam.ad.votes.title":
+        "खिलाड़ियों के वोट",
+    "jam.ad.votes.lead":
+        "नए खाते सबसे ऊपर। घोषणा से पहले धोखे वाले वोट हटाएँ।",
+    "jam.ad.votes.voter":
+        "बना {date} · {games} गेम खेले · {votes} वोट",
+    "jam.ad.votes.void":
+        "हटाएँ",
+    "jam.ad.votes.restore":
+        "फिर गिनें",
 };
 
 export default hi;

@@ -44,6 +44,7 @@ export function demoCards(slug: string): JamCard[] {
         gameSlug: `st-demo000${i + 1}`,
         title,
         studio,
+        team: i % 2 ? ['minhlam', 'anna.k'] : ['be.dev'],
         image: `/g/covers/${COVERS[i]}.png`,
         category: GENRES[i],
         players: [412, 268, 191, 150, 97, 64, 233, 120][i],

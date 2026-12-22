@@ -191,6 +191,12 @@ export function judgeAverage(list: readonly JudgeScores[]): JudgeScores | null {
     return { judgeScore: avg('judgeScore'), themeScore: avg('themeScore') };
 }
 
+/** §7a · What a seat on the panel allows, and what a fact check can say. FAIL keeps a game off the shelf. */
+export const JUDGE_ROLES = ['SCORE', 'FACT_CHECK', 'BOTH'] as const;
+export type JudgeRole = (typeof JUDGE_ROLES)[number];
+export const FACT_CHECKS = ['PENDING', 'PASS', 'FAIL', 'NOT_NEEDED'] as const;
+export type FactCheck = (typeof FACT_CHECKS)[number];
+
 /** §7 weights: data 0.60, judges 0.25, theme 0.15. */
 export const JAM_WEIGHTS = { time: 0.2, d1: 0.15, d7: 0.15, playRate: 0.1, judges: 0.25, theme: 0.15 } as const;
 

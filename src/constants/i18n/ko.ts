@@ -6484,6 +6484,40 @@ const ko: Catalogue = {
         "내 점수(0–100)",
     "jam.ad.judge.average":
         "심사위원 {n}명 평균: {judge} · 주제 {theme}",
+    "jam.ad.panel.title":
+        "심사위원단",
+    "jam.ad.panel.public":
+        "계정 이름과 소개가 잼 페이지에 공개돼요. 본인이 동의한 뒤에만 추가하세요.",
+    "jam.ad.panel.email":
+        "Game9K 계정 이메일",
+    "jam.ad.panel.bio":
+        "짧은 소개",
+    "jam.ad.panel.role.SCORE":
+        "채점",
+    "jam.ad.panel.role.FACT_CHECK":
+        "사실 확인",
+    "jam.ad.panel.role.BOTH":
+        "채점과 사실 확인",
+    "jam.ad.panel.save":
+        "추가 또는 수정",
+    "jam.ad.panel.remove":
+        "제외",
+    "jam.ad.panel.noUser":
+        "이 이메일의 Game9K 계정이 없어요.",
+    "jam.ad.panel.open":
+        "심사 페이지 열기",
+    "jam.ad.panel.scored":
+        "{n}개 채점",
+    "jam.ad.votes.title":
+        "플레이어 투표",
+    "jam.ad.votes.lead":
+        "새 계정이 먼저 보여요. 발표 전에 부정 투표를 제외하세요.",
+    "jam.ad.votes.voter":
+        "{date} 생성 · 게임 {games}개 · {votes}표",
+    "jam.ad.votes.void":
+        "제외",
+    "jam.ad.votes.restore":
+        "복원",
 };
 
 export default ko;

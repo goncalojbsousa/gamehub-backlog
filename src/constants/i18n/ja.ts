@@ -6484,6 +6484,40 @@ const ja: Catalogue = {
         "あなたの採点（0–100）",
     "jam.ad.judge.average":
         "審査員 {n} 人の平均：{judge} · テーマ {theme}",
+    "jam.ad.panel.title":
+        "審査員",
+    "jam.ad.panel.public":
+        "アカウント名と紹介文はジャムのページで公開されます。本人の同意を得てから追加してください。",
+    "jam.ad.panel.email":
+        "Game9K アカウントのメール",
+    "jam.ad.panel.bio":
+        "短い紹介",
+    "jam.ad.panel.role.SCORE":
+        "採点",
+    "jam.ad.panel.role.FACT_CHECK":
+        "内容確認",
+    "jam.ad.panel.role.BOTH":
+        "採点と内容確認",
+    "jam.ad.panel.save":
+        "追加・更新",
+    "jam.ad.panel.remove":
+        "外す",
+    "jam.ad.panel.noUser":
+        "このメールの Game9K アカウントはありません。",
+    "jam.ad.panel.open":
+        "審査ページを開く",
+    "jam.ad.panel.scored":
+        "{n} 本採点済み",
+    "jam.ad.votes.title":
+        "プレイヤー投票",
+    "jam.ad.votes.lead":
+        "新しいアカウント順。発表前に不正票を除外してください。",
+    "jam.ad.votes.voter":
+        "{date} 作成 · {games} 本プレイ · {votes} 票",
+    "jam.ad.votes.void":
+        "除外",
+    "jam.ad.votes.restore":
+        "戻す",
 };
 
 export default ja;

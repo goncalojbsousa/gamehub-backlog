@@ -6484,6 +6484,40 @@ const it: Catalogue = {
         "I tuoi voti (0–100)",
     "jam.ad.judge.average":
         "Media di {n} giudici: {judge} · tema {theme}",
+    "jam.ad.panel.title":
+        "Giuria",
+    "jam.ad.panel.public":
+        "Il nome dell’account e la presentazione sono pubblici nella pagina del jam. Aggiungi una persona solo con il suo consenso.",
+    "jam.ad.panel.email":
+        "Email dell’account Game9K",
+    "jam.ad.panel.bio":
+        "Breve presentazione",
+    "jam.ad.panel.role.SCORE":
+        "Voti",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Verifica",
+    "jam.ad.panel.role.BOTH":
+        "Voti e verifica",
+    "jam.ad.panel.save":
+        "Aggiungi o aggiorna",
+    "jam.ad.panel.remove":
+        "Rimuovi",
+    "jam.ad.panel.noUser":
+        "Nessun account Game9K usa questa email.",
+    "jam.ad.panel.open":
+        "Apri la pagina della giuria",
+    "jam.ad.panel.scored":
+        "{n} giochi votati",
+    "jam.ad.votes.title":
+        "Voti dei giocatori",
+    "jam.ad.votes.lead":
+        "Prima gli account più recenti. Escludi i voti falsi prima di pubblicare.",
+    "jam.ad.votes.voter":
+        "creato {date} · {games} giochi · {votes} voti",
+    "jam.ad.votes.void":
+        "Escludi",
+    "jam.ad.votes.restore":
+        "Ripristina",
 };
 
 export default it;

@@ -16,6 +16,7 @@ import { jamPublic, type JamCard, type JamPublic } from '@/src/lib/jams/server';
 import { demoCards, jamDemoOn, jamNow } from '@/src/lib/jams/demo';
 import { jamCopy, type JamCopy, type JamOwnCopy } from './copy';
 import { JamFilter } from './jam-filter';
+import { JamVotePanel } from './vote-panel';
 
 /**
  * Docs 70, 73 · /jams/<slug>: a game jam for studios (Christmas 2026, Tết 2027), drawn on the server.
@@ -64,7 +65,7 @@ export default async function JamPage({ params }: PageProps) {
     const demo = jamDemoOn();
     const now = jamNow();
     const [c, data] = await Promise.all([jamCopy(locale), jamPublic(jam.slug, now)]);
-    const view: JamPublic = data ?? { jam, published: false, active: 0, cards: [], showScores: false };
+    const view: JamPublic = data ?? { jam, published: false, active: 0, cards: [], showScores: false, judges: [] };
     const cards = demo && view.cards.length === 0 ? demoCards(jam.slug) : view.cards;
     const phase = jamPhase(now, jam, view.published);
     const t = serverT(locale);
@@ -99,13 +100,15 @@ export default async function JamPage({ params }: PageProps) {
                 {showGrid ? (
                     <>
                         <Grid c={c} own={own} jam={jam} cards={cards} day={vnDayOf(now)} showScores={view.showScores} locale={locale} t={t} />
+                        {/* Under the games: they come first, and only a finished one can be voted for. */}
+                        {phase === 'play' && cards.length ? <JamVotePanel slug={jam.slug} words={c.vote} games={cards.map((g) => ({ id: g.id, title: g.title }))} signIn={t('nav.signIn')} /> : null}
                         <details className={`${BOX} mt-8`}>
                             <summary className="flex min-h-11 cursor-pointer items-center text-lg font-bold text-color_text">{c.rulesFold}</summary>
                             <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
                                 <div className="grid min-w-0 gap-6">{rules}</div>
                                 <div className="grid content-start gap-6">
                                     {schedule}
-                                    <ScoreBox c={c} />
+                                    <ScoreBox c={c} judges={view.judges} />
                                 </div>
                             </div>
                         </details>
@@ -118,7 +121,7 @@ export default async function JamPage({ params }: PageProps) {
                             {schedule}
                             {phase === 'soon' || phase === 'open' ? <StarterKit c={c} href={href} /> : null}
                             <div className="order-3 lg:order-none">
-                                <ScoreBox c={c} />
+                                <ScoreBox c={c} judges={view.judges} />
                             </div>
                             {own.badge ? <p className={`${BOX} order-4 text-[15px] leading-relaxed text-color_text`}>{own.badge}</p> : null}
                         </aside>
@@ -162,8 +165,8 @@ function Hero({ c, own, jam, look, phase, phaseText, full, left, href }: HeroPro
             <div aria-hidden="true" className="pointer-events-none absolute -end-6 -top-8 select-none text-[9rem] leading-none opacity-25 sm:text-[12rem]">
                 {jam.emoji}
             </div>
-            <div className="relative grid gap-5 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-                <div className="max-w-2xl">
+            <div className={`relative grid gap-5 p-6 ${gridVisible(phase) ? '' : 'sm:p-8'} lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end`}>
+                <div className={gridVisible(phase) ? 'max-w-4xl' : 'max-w-2xl'}>
                     <p className="text-sm font-semibold uppercase tracking-widest text-amber-200">
                         {c.kicker} · {phaseText}
                     </p>
@@ -173,7 +176,7 @@ function Hero({ c, own, jam, look, phase, phaseText, full, left, href }: HeroPro
                         <span className="text-sm font-semibold uppercase tracking-wide text-amber-200">{c.themeLabel}</span>
                         <span className="text-lg font-bold text-white">“{own.theme}”</span>
                     </p>
-                    <p className="mt-2 max-w-xl text-sm text-amber-100">{own.themeIdeas}</p>
+                    {gridVisible(phase) ? null : <p className="mt-2 max-w-xl text-sm text-amber-100">{own.themeIdeas}</p>}
                 </div>
                 {taking ? (
                     <div className="grid gap-2 lg:w-72">
@@ -244,7 +247,7 @@ function StarterKit({ c, href }: { c: JamCopy; href: (p: string) => string }) {
     );
 }
 
-function ScoreBox({ c }: { c: JamCopy }) {
+function ScoreBox({ c, judges }: { c: JamCopy; judges: JamPublic['judges'] }) {
     return (
         <section aria-labelledby="jam-score" className={BOX}>
             <h2 id="jam-score" className={H2}>
@@ -252,6 +255,16 @@ function ScoreBox({ c }: { c: JamCopy }) {
             </h2>
             <List items={c.score} />
             <p className="mt-3 text-sm font-semibold text-color_text_sec">{c.judges}</p>
+            {judges.length ? (
+                <ul className="mt-2 grid gap-2">
+                    {judges.map((j) => (
+                        <li key={j.name} className="text-sm leading-snug text-color_text_sec">
+                            <span className="font-bold text-color_text">{j.name}</span>
+                            {j.bio ? ` · ${j.bio}` : ''}
+                        </li>
+                    ))}
+                </ul>
+            ) : null}
         </section>
     );
 }
@@ -356,6 +369,7 @@ function Grid({ c, own, jam, cards, day, showScores, locale, t }: { c: JamCopy; 
                                 <span className="flex flex-1 flex-col gap-1 p-3">
                                     <span className="line-clamp-2 font-bold leading-snug text-color_text">{g.title}</span>
                                     <span className="truncate text-xs text-color_text_sec">{fill(c.by, { studio: g.studio })}</span>
+                                    {g.team.length ? <span className="truncate text-xs text-color_text_sec">{g.team.map((x) => `@${x}`).join(' ')}</span> : null}
                                     <span className="mt-auto flex flex-wrap gap-x-2 pt-1 text-xs font-semibold text-color_text_sec">
                                         <span>{fill(c.players, { n: nf.format(g.players) })}</span>
                                         {g.avgPlayMs > 0 ? <span>· {fill(c.avgTime, { n: minutesOf(g.avgPlayMs) })}</span> : null}
