@@ -385,6 +385,20 @@ Chín kết luận dự kiến, chưa có trong game. Không cộng vào 93 câu
 | i. Lai có tạo ra bản gen mới | **Đúng nhưng nên nói rõ hơn** | Cần rào: trao đổi chéo ngay bên trong một gen có thể tạo bản mới (trích đoạn, [nghiên cứu ở ngô](https://pmc.ncbi.nlm.nih.gov/articles/PMC6231493/)). Câu nên dùng: "Lai chủ yếu trộn lại các bản gen đã có. Bản gen mới phần lớn bắt đầu từ đột biến." |
 | Mốc 1676: "Ông công bố bằng cách viết thư gửi Hội Hoàng gia" | **Đúng nhưng nên nói rõ hơn** | "Ông viết thư gửi Hội Hoàng gia Anh; thư được dịch và in năm 1677." Người dịch và in là Oldenburg, thư ký của Hội: "Oldenburg excerpted, translated and published as the 1677 paper" (toàn văn, [Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/)) |
 
+## 23. Bàn thí nghiệm: phần thêm sau
+
+| Phần | Kết luận | Câu nên dùng hoặc ghi chú |
+| --- | --- | --- |
+| Kính ×400 | **Đúng nhưng nên nói rõ hơn** | "Kính hiển vi quang học dùng thấu kính để phóng to hình. ×400 nghĩa là hình trông dài gấp 400 lần." Gấp 400 lần là chiều dài, không phải diện tích. Nguồn đúng là [OpenStax Microbiology 2.3](https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy) (trích đoạn): thị kính 10× nhân vật kính 40× bằng 400× |
+| Tách trùng giày khỏi vi khuẩn, không sạch hoàn toàn | **Đúng** | Phần tách: toàn văn, [Tách P. bursaria](https://pmc.ncbi.nlm.nih.gov/articles/PMC10029143/). Phần "không sạch hoàn toàn" suy từ trích đoạn ở mục 21, bài này không đo |
+| Nhiệt độ trong game | **Đúng nhưng nên nói rõ hơn** | Khoảng "cộng trừ 2" là số của game, không có nguồn. Ghi rõ như vậy |
+| Gấu nước quá nóng từ 37 °C | **Đúng** | Chấp nhận được. Mẫu được hơ 45 phút; mức thử trên 36 °C là 38 °C (toàn văn, [Gấu nước và nhiệt](https://pmc.ncbi.nlm.nih.gov/articles/PMC11451804/)) |
+| Tảo lục vơi dần từ 39 °C | **Đúng** | Ở 39 °C tảo ngừng chia trước; sau khoảng 33 giờ thì bạc màu và chết (trích đoạn, [Chlamydomonas ngừng chia](https://pmc.ncbi.nlm.nih.gov/articles/PMC6829867/)) |
+| "Vơi dần" gộp ngừng lớn, ngừng chia và chết | **Đúng nhưng nên nói rõ hơn** | Thêm: "Ngoài đời, nóng quá thì có loài ngừng lớn, có loài ngừng chia, có loài chết. Trong game, cả ba đều làm đàn vơi dần." |
+| Ba lớp ly tâm theo cỡ | **Đúng nhưng nên nói rõ hơn** | Chuyển **chuỗi vi khuẩn lam** xuống lớp thứ hai, cùng tảo lục. Chuỗi dài nhưng mảnh, chỉ rộng khoảng 4 µm, nên theo phép ước lượng thì lắng chậm hơn tảo tròn 10 µm. Đây là phép tính, chưa có nguồn đo |
+
+Trùng roi xanh lắng khi quay nhẹ: có nguồn, 400–500 × g (trích đoạn, [Euglena, trữ lạnh](https://pmc.ncbi.nlm.nih.gov/articles/PMC8686060/)).
+
 ## Danh sách câu Sai, để phiên sửa game làm
 
 1. **own-games.ts:226, game.js:226, 315, 357, 379, text.js:80, 84**
