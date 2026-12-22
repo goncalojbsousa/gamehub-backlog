@@ -189,7 +189,7 @@ for (const engine of ENGINES) {
         });
 
         test('an outbox that is stuck (another page holds it) does not leave the page without the player’s numbers', async () => {
-            const context = await browser.newContext({ viewport: { width: PHONE[0], height: PHONE[1] } });
+            const context = await browser.newContext({ viewport: { width: PHONE[0], height: PHONE[1] }, serviceWorkers: 'block' });
             const { page } = await open({ newPage: () => context.newPage() }, BASE, '/chip/station', PHONE, false, 0, 53, numbers(540, 7, 2, 800));
             try {
                 const holder = await context.newPage();
@@ -220,7 +220,7 @@ for (const engine of ENGINES) {
 
         test('a new device: two tabs opened at the same moment share one player', async () => {
             for (let round = 0; round < 3; round++) {
-                const context = await browser.newContext({ viewport: { width: PHONE[0], height: PHONE[1] } });
+                const context = await browser.newContext({ viewport: { width: PHONE[0], height: PHONE[1] }, serviceWorkers: 'block' });
                 try {
                     await context.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
                     await context.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
