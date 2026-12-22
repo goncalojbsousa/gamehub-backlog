@@ -132,7 +132,7 @@
             cyano: ['Phân đôi rồi chuỗi đứt ra, không cần ghép.', 'Cells split and the chain breaks, with no pairing.'],
             euglena: ['Chưa ai quan sát thấy nó sinh sản hữu tính.', 'Nobody has ever seen it reproduce sexually.'],
             amoeba: ['Các nhà khoa học chưa thống nhất, nên game để trống.', 'Scientists do not agree yet, so the game leaves it open.'],
-            rotifer: ['Loài này chỉ có con cái, đẻ con không cần con đực.', 'This species has only females, which need no males.'],
+            rotifer: ['Loài này chỉ có con cái. Trứng nở ra con cái mà không cần con đực.', 'This species has only females. Their eggs hatch into females, with no males.'],
             didinium: ['Có tiếp hợp như trùng giày, nhưng game chưa làm phần này.', 'It conjugates as Paramecium does, but this game does not show it yet.'],
             tardigrade: ['Loài này sinh sản không cần con đực.', 'This species reproduces without males.'],
             phage: ['Là virus, chỉ nhân lên bên trong vi khuẩn.', 'It is a virus and only multiplies inside bacteria.'],
