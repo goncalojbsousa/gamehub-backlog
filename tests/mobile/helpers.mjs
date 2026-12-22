@@ -45,6 +45,8 @@ export const PAGES = [
     '/family',
     '/universe',
     '/studio',
+    // Bộ mẫu khởi đầu (tài liệu 72): download, steps, the sample behind a button.
+    '/studio/starter-kit',
     '/launchpad',
     '/support',
     '/roadmap',

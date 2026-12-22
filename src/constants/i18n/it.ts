@@ -6090,6 +6090,10 @@ const it: Catalogue = {
         "Invia un gioco HTML5 a Game9K",
     "seo.studioSubmit.description":
         "Studi e creatori inviano giochi HTML5 a Game9K: prototipi, giochi in test, in raccolta fondi o pubblicati. Una persona controlla ogni gioco entro 5 giorni lavorativi, gratis e senza esclusiva.",
+    "seo.studioStarterKit.title":
+        "Kit iniziale di gioco HTML5 per studi",
+    "seo.studioStarterKit.description":
+        "Kit gratuito per creare un gioco HTML5 per Game9K: un piccolo gioco con l’SDK integrato, una pagina di prova degli eventi e una lista di controllo. Licenza MIT.",
     "seo.studioTerms.title":
         "Condizioni per gli studi",
     "seo.studioTerms.description":

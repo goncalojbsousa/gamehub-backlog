@@ -24,6 +24,7 @@ const es: StudioCopy = {
     moneyNote: 'Game9K todavía no pone anuncios en los juegos de estudios ni reparte ingresos. Cuando lo haga, recibirás un acuerdo aparte y podrás rechazarlo.',
     readTerms: 'Leer las condiciones para estudios',
     readRules: 'Leer las reglas G9K',
+    kitLink: 'Obtener el kit de inicio',
     // Gửi game công khai (21/12/2026).
     planLaunchpad: 'Planificar en Launchpad',
     rulesTitle: 'Reglas G9K para juegos de estudios',

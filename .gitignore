@@ -43,5 +43,12 @@ certificates
 /tools/film/.cache/
 /tools/film/out/
 
+# Biến môi trường chép ra để chuyển dự án Vercel (có bí mật)
+.environment
+
 # Rust build output (tools/chess-wasm: commit only public/g/chess-engine.wasm)
 /tools/chess-wasm/target/
+
+# Bộ mẫu khởi đầu cho studio: tạo lúc build bằng tools/studio/build-starter-kit.mjs (tài liệu 72)
+/public/downloads/game9k-starter-kit.zip
+/public/kits/

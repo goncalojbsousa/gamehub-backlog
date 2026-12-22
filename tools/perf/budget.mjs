@@ -88,6 +88,8 @@ const BUDGETS = {
     '/journey/sky/page': 175,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     '/studio/page': 205,
+    // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
+    '/studio/starter-kit/page': 170,
     '/gamification/page': 170,
     '/(legal)/parents/page': 165,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).

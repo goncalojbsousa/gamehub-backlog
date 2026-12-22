@@ -24,6 +24,7 @@ const zh: StudioCopy = {
     moneyNote: 'Game9K 目前不在工作室游戏中投放广告，也不分成。将来开始时，会与你另签协议，你可以拒绝。',
     readTerms: '阅读工作室条款',
     readRules: '阅读 G9K 规则',
+    kitLink: '获取入门套件',
     // Gửi game công khai (21/12/2026).
     planLaunchpad: '在 Launchpad 规划',
     rulesTitle: '工作室游戏的 G9K 规则',

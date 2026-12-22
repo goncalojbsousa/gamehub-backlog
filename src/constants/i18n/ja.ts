@@ -6090,6 +6090,10 @@ const ja: Catalogue = {
         "Game9K に HTML5 ゲームを送る",
     "seo.studioSubmit.description":
         "スタジオやゲーム制作者は、プロトタイプ、テスト中、資金集め中、リリース済みの HTML5 ゲームを Game9K に送れます。担当者が5営業日以内に確認します。無料で独占もありません。",
+    "seo.studioStarterKit.title":
+        "スタジオ向け HTML5 ゲームスターターキット",
+    "seo.studioStarterKit.description":
+        "Game9K 向け HTML5 ゲームを作るための無料キット。SDK 組み込み済みの小さなゲーム、イベント確認ページ、送る前のチェックリスト付き。MIT ライセンス。",
     "seo.studioTerms.title":
         "スタジオ向け規約",
     "seo.studioTerms.description":
