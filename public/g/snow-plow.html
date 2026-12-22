@@ -404,6 +404,12 @@
     <p>Máy hoặc trình duyệt này chưa chạy được đồ hoạ 3D (WebGL). Thử trình duyệt Chrome hoặc Safari bản mới.</p>
   </div>
 
+  <!-- Nút đã hiện mà game (three.js + snow-plow.js) chưa tải xong: nhớ cú bấm, snow-plow.js vào lượt ngay khi sẵn sàng. -->
+  <script>
+    document.getElementById('start-mission-btn').addEventListener('click', function (e) {
+      if (!window.snowPlowReady) e.currentTarget.setAttribute('aria-busy', 'true');
+    });
+  </script>
   <script src="g9k.js"></script>
   <script src="realtime-config.js"></script>
   <script src="vendor/three-r128.min.js"></script>
