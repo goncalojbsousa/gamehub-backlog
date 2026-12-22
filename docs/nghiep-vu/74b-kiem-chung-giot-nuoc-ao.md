@@ -12,7 +12,12 @@ Ngày 22/12/2026. Chỉ kiểm chứng, không sửa game. Bản game được �
 | Chưa đủ nguồn | 5 |
 | **Tổng** | **93** |
 
-**Giới hạn cần biết:** mạng của phiên này chặn việc mở trực tiếp các trang nguồn. Các kết luận dựa trên tóm tắt và trích đoạn do công cụ tìm kiếm trả về, **chưa đọc toàn văn bài nào**. Vì vậy bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
+**Giới hạn cần biết:**
+
+- **Đã mở toàn văn 21 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
+- **Các nguồn còn lại chỉ đọc qua tóm tắt và trích đoạn** do công cụ tìm kiếm trả về.
+- **Không mở được:** trang của Royal Society và PubMed chặn truy cập tự động (bài Lane 2015 đọc bản toàn văn trên PubMed Central). ggause.com không kết nối được, nên **chưa đọc được sách của Gause**.
+- Bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
 
 Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu với ảnh hiển vi. Bản tiếng Anh chỉ được ghi chú ở chỗ thấy khác bản tiếng Việt.
 
@@ -76,7 +81,7 @@ Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu v�
 | game.js:360, core.js:21 | Nước hợp: lá mục, như một sinh vật có sở thích | **Sai** | Thẻ virus đổi dòng này thành "Cần có: vi khuẩn làm vật chủ". Virus không ăn, không tự sống trong nước | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279), [Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/) |
 | text.js:27 | Sinh sản: nhân lên trong vi khuẩn rồi vi khuẩn vỡ ra | **Đúng nhưng nên nói rõ hơn** | Đúng với T4. Đổi nhãn "Sinh sản" thành "Nhân lên" cho virus. Có phage không làm vỡ vi khuẩn, ví dụ phage sợi | [Phage sợi không làm vỡ](https://pmc.ncbi.nlm.nih.gov/articles/PMC8440029/), [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/) |
 | text.js:28 | Sợi đuôi T4 nhận ra bề mặt vi khuẩn chủ; mỗi loại thường chỉ lây một số chủng | **Đúng** | Giữ nguyên | [Sợi đuôi T4 (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221442/), [Sợi đuôi T4 (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8315975/) |
-| life.js:120–121, 139–155 | Phage trên màn hình quay đầu và tăng tốc đuổi theo vi khuẩn | **Sai** | Cho phage trôi lắc ngẫu nhiên, chỉ bám khi tình cờ chạm vi khuẩn. Phage không tự bơi và không biết hướng tới vật chủ | [Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/), [Phage gặp vi khuẩn](https://pmc.ncbi.nlm.nih.gov/articles/PMC6848219/) |
+| life.js:120–121, 139–155 | Phage trên màn hình quay đầu và tăng tốc đuổi theo vi khuẩn | **Sai** | Cho phage trôi lắc ngẫu nhiên, chỉ bám khi tình cờ chạm vi khuẩn. Phage không tự bơi và không biết hướng tới vật chủ | [Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/), [Phage và vi khuẩn biển](https://pmc.ncbi.nlm.nih.gov/articles/PMC7661435/) |
 
 ## 7. Trùng roi xanh (*Euglena*)
 
@@ -104,7 +109,7 @@ Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu v�
 | --- | --- | --- | --- | --- |
 | text.js:37 | Tên khoa học, hút tảo lục | **Đúng** | *Brachionus* đã được nuôi bằng *Chlamydomonas*; tảo này là thức ăn kém, không phải món chính | [Rothhaupt 1990](https://www.nies.go.jp/chiiki1/protoz/refere/id1999/1530.htm), [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
 | text.js:38 | Hình dáng / thông tin chính: động vật nhiều tế bào, phần lớn dưới nửa milimét, có trùng đơn bào to hơn | **Đúng** | Phần lớn dài 0,2–0,5 mm; *Stentor* là một tế bào dài khoảng 1 mm | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html), [Stentor dài 1 mm](https://ui.adsabs.harvard.edu/abs/2017CBio...27..569S) |
-| core.js:24, text.js:67 | Nước hợp: nhiều oxy | **Chưa đủ nguồn** | Chưa tìm được nguồn nói luân trùng nói chung cần nước nhiều oxy | [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
+| core.js:24, text.js:67 | Nước hợp: nhiều oxy | **Chưa đủ nguồn** | Chưa có nguồn ủng hộ. Ngược lại, *Brachionus calyciflorus* được mô tả là chịu được nước ít oxy | [Brachionus 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6147415/) |
 | text.js:39 | Sinh sản: ở nhiều loài con cái đẻ trứng nở ra con cái, không cần con đực | **Đúng** | Giữ nguyên | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html), [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
 | text.js:40 | Vành lông trông như bánh xe quay, thật ra không quay | **Đúng** | Giữ nguyên | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html) |
 
@@ -123,7 +128,7 @@ Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu v�
 | Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
 | --- | --- | --- | --- | --- |
 | text.js:45 | Sống trong ao, săn luân trùng | **Đúng nhưng nên nói rõ hơn** | *Milnesium* chủ yếu sống ở rêu ẩm, chỉ đôi khi gặp ở nước ngọt. Câu nên thêm: "Loài săn luân trùng này thường sống trong rêu ẩm" | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum), [Suzuki 2003](https://bioone.org/journals/zoological-science/volume-20/issue-1/zsj.20.49/Life-History-of-Milnesium-tardigradum-Doy%c3%a8re-Tardigrada-under-a-Rearing/10.2108/zsj.20.49.full) |
-| text.js:46 | Hình dáng / thông tin chính: tám chân, thường dưới 1 mm; *Milnesium* săn luân trùng | **Đúng** | Riêng vế "nhiều loài hút chất trong tế bào rêu và tảo" chưa tra được nguồn trực tiếp | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum), [Suzuki 2003](https://bioone.org/journals/zoological-science/volume-20/issue-1/zsj.20.49/Life-History-of-Milnesium-tardigradum-Doy%c3%a8re-Tardigrada-under-a-Rearing/10.2108/zsj.20.49.full) |
+| text.js:46 | Hình dáng / thông tin chính: tám chân, thường dưới 1 mm; *Milnesium* săn luân trùng | **Đúng** | Có ví dụ đọc toàn văn: một loài ăn tảo sống chung đám rêu với *Milnesium* săn mồi. Vế "tế bào rêu" chưa có nguồn trực tiếp | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum), [Suzuki 2003](https://bioone.org/journals/zoological-science/volume-20/issue-1/zsj.20.49/Life-History-of-Milnesium-tardigradum-Doy%c3%a8re-Tardigrada-under-a-Rearing/10.2108/zsj.20.49.full), [Gấu nước, tổng quan](https://pmc.ncbi.nlm.nih.gov/articles/PMC9168880/) |
 | core.js:26, text.js:67 | Nước hợp: nhiều oxy | **Đúng** | Hai loài được thử không tỉnh lại sau 24 giờ thiếu oxy | [Gấu nước thiếu oxy 2023](https://doi.org/10.3389/fphys.2023.1249773) |
 | text.js:47 | Sinh sản: đẻ trứng, một số loài đẻ trong lớp vỏ vừa lột | **Đúng** | Giữ nguyên | [Đẻ trứng trong vỏ lột 2024](https://link.springer.com/article/10.1007/s13127-024-00642-1) |
 | text.js:48 | Ngủ khô: co lại, mất gần hết nước, gần như ngừng sống, có nước thì tỉnh | **Đúng** | Mất hơn 95% nước. Đây là trạng thái ngủ khô, không phải bào nang | [Gấu nước ngủ khô](https://pmc.ncbi.nlm.nih.gov/articles/PMC3961413/), [Bào nang gấu nước](https://link.springer.com/article/10.1007/s10152-014-0409-0) |
@@ -142,7 +147,7 @@ Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu v�
 | text.js:59 | Ruộng lúa hợp vi khuẩn lam | **Đúng** | Giữ nguyên | [Vi khuẩn lam ruộng lúa](https://link.springer.com/article/10.1007/s11273-006-9018-2) |
 | text.js:60 | Vũng mưa hợp trùng roi xanh và tảo lục | **Đúng** | Giữ nguyên | [Euglena trong ao](https://www.landcareresearch.co.nz/tools-and-resources/identification/freshwater-algae/identifications-guide/unicellular/euglena-euglenidae), [AlgaeBase Chlamydomonas](https://www.algaebase.org/search/genus/detail/?genus_id=43319) |
 | text.js:61 | Rêu ẩm hợp gấu nước và luân trùng | **Đúng** | Giữ nguyên | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum) |
-| text.js:62 | Hồ lớn hợp thể thực khuẩn, vi khuẩn, trùng giày hơn nơi khác | **Chưa đủ nguồn** | Virus nhiều nhất ở nước giàu dinh dưỡng, không phải cứ hồ lớn là nhiều. *P. caudatum* thích chỗ nông ven bờ | [Virus trong sông suối](https://pmc.ncbi.nlm.nih.gov/articles/PMC5055098/), [P. caudatum sống ở đâu](https://pmc.ncbi.nlm.nih.gov/articles/PMC1560244/) |
+| text.js:62 | Hồ lớn hợp thể thực khuẩn, vi khuẩn, trùng giày hơn nơi khác | **Chưa đủ nguồn** | Yếu tố có số liệu là độ giàu dinh dưỡng, không phải độ lớn của hồ. *P. caudatum* sống cả ở ao lẫn hồ | [Virus trong hồ, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9966266/), [P. caudatum sống ở đâu](https://pmc.ncbi.nlm.nih.gov/articles/PMC1560244/) |
 
 ## 13. Bào nang
 
@@ -161,7 +166,7 @@ Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu v�
 | Vi khuẩn lam | Không gọi là bào nang. *Anabaena* có **bào tử nghỉ** (akinete) | [Akinete](https://karger.com/mip/article/31/3/296/824995/The-Formation-of-Spore-Like-Akinetes-A-Survival) |
 | Luân trùng | Không gọi là bào nang. Nhiều loài có **trứng nghỉ** | [Trứng nghỉ luân trùng](https://link.springer.com/article/10.1007/s10750-016-2937-x) |
 | Tảo lục | Chưa đủ nguồn trong đợt này. Chi này có hợp tử nghỉ trong đất | [Chi Chlamydomonas](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/) |
-| Trùng giày | **Không**, theo các nguồn hiện có; chưa ai chứng minh được | [Johri 2017](https://academic.oup.com/mbe/article/34/5/1194/2992914), [Bào nang trùng lông 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891572/) |
+| Trùng giày | **Không**, theo các nguồn hiện có | [Paramecium 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9143557/), [Johri 2017](https://academic.oup.com/mbe/article/34/5/1194/2992914), [Bào nang trùng lông 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891572/) |
 | Amip *A. proteus* | **Chưa thống nhất.** Chỉ có báo cáo cũ | [Vòng đời A. proteus 1927](https://www.journals.uchicago.edu/doi/pdf/10.2307/1536903), [Encyclopedia Monaco, A. proteus](https://www.monaconatureencyclopedia.com/amoeba-proteus/?lang=en) |
 | Thể thực khuẩn | **Không.** Virus không phải tế bào | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279) |
 
@@ -197,14 +202,62 @@ Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu v�
 | text.js:112 | 1862, Pasteur: bình cổ cong, bụi mắc lại, nước dùng vẫn trong; vi sinh vật không tự sinh ra | **Đúng** | 1862 là năm công bố và nhận giải Alhumbert; thí nghiệm làm trước đó | [Institut Pasteur](https://www.pasteur.fr/en/institut-pasteur/history/middle-years-1862-1877), [ĐH Memorial, Pasteur](https://mun.ca/biology/scarr/4270_Pasteur_experiment.html) |
 | text.js:113 | 1876, Koch: vòng đời vi khuẩn bệnh than và nguyên nhân bệnh | **Đúng** | Giữ nguyên | [Koch 1876 (RKI)](https://edoc.rki.de/bitstream/176904/5139/1/5-26.pdf), [CDC, Koch](https://wwwnc.cdc.gov/eid/article/20/9/et-2009_article) |
 | text.js:114 | 1887, Winogradsky: *Beggiatoa* lấy năng lượng từ hydro sunfua; Botanische Zeitung | **Đúng** | Đã xác nhận tên tạp chí: Botanische Zeitung 45. Có nguồn ghi 1888 cho khái niệm này. Bản tiếng Anh nên đổi "minerals" thành "inorganic chemicals" | [Nathansohn, trích Winogradsky 1887](https://archive.org/download/biostor-181652/biostor-181652.pdf), [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290), [PLOS Biology 2007](https://doi.org/10.1371/journal.pbio.0050230) |
-| text.js:114, game.js:323 | Mốc *Beggiatoa* dùng hình vi khuẩn lam *Anabaena* | **Sai** | Đổi `id: 'cyano'` thành `id: 'bacteria'`. *Beggiatoa* không phải vi khuẩn lam và không quang hợp | [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290), [PLOS Biology 2007](https://doi.org/10.1371/journal.pbio.0050230) |
+| text.js:114, game.js:323 | Mốc *Beggiatoa* dùng hình vi khuẩn lam *Anabaena* | **Sai** | Đổi `id: 'cyano'` thành `id: 'bacteria'`. *Beggiatoa* không phải vi khuẩn lam và không quang hợp | [Beggiatoa 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1951784/), [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290) |
 | text.js:115 | 1917, d’Herelle đặt tên bacteriophage; Twort thấy hiện tượng tương tự năm 1915; vi khuẩn cũng bị virus lây | **Đúng** | Giữ nguyên | [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/), [Institut Pasteur, phage](https://www.pasteur.fr/fr/journal-recherche/actualites/centenaire-recherche-bacteriophages), [Tổng quan phage](https://pmc.ncbi.nlm.nih.gov/articles/PMC3109447/) |
-| text.js:116 | 1934, Gause: số thợ săn và con mồi có thể cùng lên xuống theo nhịp | **Đúng nhưng nên nói rõ hơn** | "Nuôi chung thì Didinium ăn hết trùng giày rồi chết đói. Số lượng chỉ lên xuống theo nhịp khi ông cứ ba ngày lại thả thêm mỗi loài một con." | [Glase, ABLE](https://www.ableweb.org/biologylabs/wp-content/uploads/volumes/vol-13/2-glase.pdf), [Gause 1934, bộ số liệu](https://search.r-project.org/CRAN/refmans/gauseR/html/gause_1934_science_f01.html) |
+| text.js:116 | 1934, Gause: số thợ săn và con mồi có thể cùng lên xuống theo nhịp | **Đúng nhưng nên nói rõ hơn** | "Nuôi chung thì Didinium ăn hết trùng giày rồi chết đói. Muốn số lượng lên xuống theo nhịp lâu hơn, ông phải thỉnh thoảng thả thêm cả hai loài." | [Glase, ABLE](https://www.ableweb.org/biologylabs/wp-content/uploads/volumes/vol-13/2-glase.pdf), [gauseR 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7713957/) |
 | text.js:116 | Gause "đếm số lượng từng ngày" | **Chưa đủ nguồn** | Chưa xác nhận được nhịp đếm. Viết an toàn hơn: "rồi theo dõi số lượng theo thời gian" | [Gause 1934, toàn văn](https://archive.org/stream/struggleforexist00gauz/struggleforexist00gauz_djvu.txt) |
 | text.js:117 | 1943, Luria và Delbrück: đột biến kháng phage có trước khi gặp phage | **Đúng** | Phage trong thí nghiệm là T1, hình trong game là T4. Không cần sửa chữ | [Luria–Delbrück 1943](https://doi.org/10.1093/genetics/28.6.491), [Greenspan 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11495157/), [Murray 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4788220/) |
 | text.js:118 | 1967, Margulis (ký tên Lynn Sagan): ti thể và lục lạp từng là vi khuẩn sống tự do | **Đúng** | Trước bà đã có người nêu ý tương tự; chữ "lập luận" là đúng mực | [ASU, Sagan 1967](https://embryo.asu.edu/pages/origin-mitosing-cells-1967-lynn-sagan), [Lục lạp từ vi khuẩn lam](https://pmc.ncbi.nlm.nih.gov/articles/PMC8227023/) |
 | text.js:118, game.js:323 | Mốc Margulis dùng hình trùng roi xanh | **Đúng nhưng nên nói rõ hơn** | Đổi `id: 'euglena'` thành `id: 'algae'`. Lục lạp của trùng roi xanh đến từ một tảo lục bị nuốt, không trực tiếp từ vi khuẩn | [Lục lạp Euglena](https://pmc.ncbi.nlm.nih.gov/articles/PMC3308993/), [Lục lạp từ vi khuẩn lam](https://pmc.ncbi.nlm.nih.gov/articles/PMC8227023/) |
 | text.js:119 | 2019, Herron và cộng sự: 2 trong 5 quần thể, khoảng 750 thế hệ; bị săn có thể là một lý do sinh ra sinh vật nhiều tế bào | **Đúng** | Giữ nguyên | [Herron 2019](https://link.springer.com/article/10.1038/s41598-019-39558-8), [Herron 2019 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6382799/) |
+
+## 17. Soát lại trên toàn văn, có trích nguyên văn
+
+Ngày 22/12/2026. "Đã đọc toàn văn" ở đây nghĩa là đã mở được toàn văn, tìm và đọc các đoạn liên quan tới câu trong game, **không phải đọc từng chữ cả bài**. Mọi câu trích đã được máy so khớp với bài. Câu trích giữ tiếng Anh.
+
+| Câu được soát lại | Kết luận sau khi đọc | Trích nguyên văn | |
+| --- | --- | --- | --- |
+| Sai 1, 2: virus, luân trùng, gấu nước không phải "loài vi sinh vật" | Giữ **Sai**. Phần luân trùng và gấu nước là động vật: có câu trích. Phần "virus không phải sinh vật" theo luật chủ dự án | "many species of microscopic animals, for example, rotifers or tardigrades" ([Milnesium 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8361735/)) | đã đọc toàn văn |
+| Sai 3: "Nước hợp" của virus | Giữ **Sai**. Phage được d’Herelle mô tả là ký sinh bắt buộc trong tế bào | "an obligate intracellular parasite" ([Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/)) | đã đọc toàn văn |
+| Sai 4: phage đuổi theo vi khuẩn | Giữ **Sai** | "the movement of a bacteriophage only depends on its diffusion coefficient" ([Phage và vi khuẩn biển](https://pmc.ncbi.nlm.nih.gov/articles/PMC7661435/))<br>"diffusion randomly can bring phage virions into contact with bacteria, though alternatively diffusion can, and will, move virions away from bacteria" ([Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/)) | đã đọc toàn văn |
+| Sai 5: đột biến lan sang loài khác | Giữ **Sai**. Bài nói về các dòng cạnh tranh trong một quần thể vô tính, không có chuyện nhảy sang loài khác | "clonal interference causes some beneficial mutations to be outcompeted by more-fit mutations that occur in the same genetic background" ([Fogle 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2600949/)) | đã đọc toàn văn |
+| Sai 6: năm 1676 là "lần đầu" | Giữ **Sai**. Lần nhắc đầu tiên nằm trong thư tháng 9/1674, về hồ Berkelse Mere. Bài in năm 1677 là mô tả *chi tiết* đầu tiên | "nor was it his first mention of little animals living in water" ([Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/))<br>"among these streaks there were besides very many little animalcules" ([Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/))<br>"gives the first detailed description of protists and bacteria living in a range of environments" ([Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/)) | đã đọc toàn văn |
+| Sai 7: hình vi khuẩn lam cho *Beggiatoa* | Giữ **Sai**. Trước đây *Beggiatoa* từng bị coi là vi khuẩn lam không màu, nay đã xếp lại | "were regarded as colorless cyanobacteria (discussed in) before they were reclassified as Gammaproteobacteria based on 16S rRNA gene sequences" ([Beggiatoa 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1951784/)) | đã đọc toàn văn |
+| Winogradsky, *Beggiatoa*, 1887 | Giữ **Đúng**. Bài gốc in năm 1887; có bài ghi khái niệm này năm 1888 | "proposed the concept of chemolithotrophy from observations of sulfur globules in Beggiatoa filaments" ([Beggiatoa 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3911116/))<br>"Winogradsky S. 1887. Über Schwefelbakterien. Bot. Zeitung 45:489–610" ([Beggiatoa 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3911116/))<br>"In 1888 Winogradsky proposed the concept of chemolithotrophy" ([Beggiatoa 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1951784/)) | đã đọc toàn văn |
+| Bào nang của *Paramecium* | Giữ **không tạo bào nang**, nhưng một bài tổng quan khuyên thận trọng khi kết luận một loài không tạo được | "Since Paramecium cannot form cysts" ([Paramecium 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9143557/))<br>"Extreme caution needs to be taken in determining whether or not a species is capable of encysting and excysting" ([Bào nang trùng lông 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891572/)) | đã đọc toàn văn |
+| Gause 1934: lên xuống theo nhịp | Giữ **Nên nói rõ hơn**. Đổi câu sửa: bỏ "cứ ba ngày", vì chi tiết đó chỉ thấy trong trích đoạn | "Additional individuals of both species were added to the mixture periodically to prevent local extinction" ([gauseR 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7713957/)) | đã đọc toàn văn |
+| Chưa đủ nguồn: Gause "đếm từng ngày" | Giữ **Chưa đủ nguồn**. Bài chỉ nói thí nghiệm kéo dài 17 ngày, không nói nhịp đếm | "grown in mixture over 17 days" ([gauseR 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7713957/)) | đã đọc toàn văn |
+| Chưa đủ nguồn: luân trùng hợp nhiều oxy | Giữ **Chưa đủ nguồn**, nghiêng về không đúng | "tolerates low oxygen" ([Brachionus 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6147415/)) | đã đọc toàn văn |
+| Chưa đủ nguồn: hồ lớn có nhiều virus, vi khuẩn hơn | Giữ **Chưa đủ nguồn**. Khác biệt đo được là do nước giàu dinh dưỡng | "microbial abundances (viruses and bacteria) were 3-fold higher in eutrophic compared with non-eutrophic lakes" ([Virus trong hồ, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9966266/)) | đã đọc toàn văn |
+| Chưa đủ nguồn: amip và Didinium hợp nhiều oxy | Giữ **Chưa đủ nguồn**. Không tìm được bài toàn văn nào về nhu cầu oxy của hai loài này | — | chưa đọc được toàn văn |
+| Gấu nước cần oxy | Giữ **Đúng** | "almost complete failure to recover after 24 h in hypoxia" ([Gấu nước 2023](https://pubmed.ncbi.nlm.nih.gov/37731547/)) | đã đọc toàn văn |
+| Tảo thành nhiều tế bào, 2019 | Giữ **Đúng** | "Two of five experimental populations evolved multicellular structures not observed in unselected control populations within ~750 asexual generations" ([Herron 2019 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6382799/)) | đã đọc toàn văn |
+| *Milnesium* săn luân trùng; đẻ trứng trong vỏ lột | Giữ **Đúng**. Bài về *Milnesium inceptum* | "is an obligatory predatory species that feeds on rotifers, nematodes and other tardigrades, and lays smooth eggs in old exuviae" ([Gấu nước, tổng quan](https://pmc.ncbi.nlm.nih.gov/articles/PMC9168880/)) | đã đọc toàn văn |
+
+## 18. Kích thước thật, cho kính hiển vi ba nấc
+
+1 µm bằng một phần nghìn milimét. Dùng để chọn nấc phóng, không phải để vẽ đúng từng số: mỗi nhóm có nhiều loài và mỗi con mỗi khác.
+
+| Trong game | Chiều dài | Loài được đo | Mức đọc | Nguồn |
+| --- | --- | --- | --- | --- |
+| Thể thực khuẩn T4 | khoảng 0,2 µm (đầu 0,115 µm và đuôi 0,09 µm, chưa kể sợi đuôi) | Phage T4 | toàn văn | [T4, cấu trúc](https://pmc.ncbi.nlm.nih.gov/articles/PMC4275845/) |
+| Vi khuẩn | khoảng 2,5 µm | *E. coli* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
+| Vi khuẩn lam | mỗi tế bào khoảng 3 µm; cả chuỗi dài hơn nhiều, tuỳ số tế bào | *Anabaena* | trích đoạn | [Anabaena, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC1540088/) |
+| Tảo lục | 7–13 µm | *C. reinhardtii* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
+| Trùng roi xanh | 45–50 µm, chưa kể roi | *E. gracilis* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
+| Didinium | 80–200 µm, trung bình 126 µm | *D. nasutum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
+| Trùng giày | 140–311 µm, trung bình 242 µm | *P. caudatum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
+| Luân trùng | phần lớn 200–500 µm | cả ngành | trích đoạn | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html) |
+| Amip | khoảng 500 µm khi đang bò | *A. proteus* | toàn văn | [Amip, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC3522064/) |
+| Gấu nước | 400–734 µm | *Milnesium berladnicorum*, họ hàng gần của loài săn luân trùng trong game | toàn văn | [Milnesium berladnicorum](https://pmc.ncbi.nlm.nih.gov/articles/PMC4137295/) |
+
+**Gợi ý chia ba nấc:**
+
+1. **Nấc thấp:** gấu nước, amip, luân trùng, trùng giày, Didinium (khoảng 80–730 µm).
+2. **Nấc giữa:** trùng roi xanh, tảo lục, chuỗi vi khuẩn lam (khoảng 3–50 µm).
+3. **Nấc cao:** vi khuẩn (khoảng 2,5 µm).
+
+**Virus cần lưu ý:** phage T4 dài khoảng 0,2 µm, nhỏ hơn vi khuẩn hơn mười lần và ở ngưỡng kính hiển vi ánh sáng thường không thấy rõ hình. Nếu nấc cao vẫn vẽ phage có đầu và sợi đuôi, nên ghi "hình này chỉ thấy bằng kính hiển vi điện tử". Kính hiển vi ánh sáng thường chỉ phân biệt được tới khoảng 0,2 µm: "The resolution limit of light microscopy of approximately 200 nm" ([bài trên PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126980/), đã đọc toàn văn).
 
 ## Danh sách câu Sai, để phiên sửa game làm
 
