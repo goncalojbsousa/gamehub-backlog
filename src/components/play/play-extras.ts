@@ -64,6 +64,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-grid-reveal': { controls: ['arrows', 'touch', 'mouse'] },
     'g9k-pond-drop': { controls: ['touch', 'mouse', 'space'] },
     'g9k-leaf-cell': { controls: ['touch', 'mouse', 'space'] },
+    'g9k-cell-patrol': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
 };
 
 /**

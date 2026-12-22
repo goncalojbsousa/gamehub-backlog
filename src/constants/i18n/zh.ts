@@ -6664,6 +6664,8 @@ const zh: Catalogue = {
         "评委之选",
     "owngame.g9k-leaf-cell.title":
         "Chip 探访叶片细胞",
+    "owngame.g9k-cell-patrol.title":
+        "Chip 细胞巡逻队",
 };
 
 export default zh;

@@ -148,5 +148,11 @@
         "webgl": false,
         "fps": 27,
         "slow": 13
+    },
+    "g9k-cell-patrol": {
+        "kb": 116,
+        "webgl": false,
+        "fps": 36,
+        "slow": 1
     }
 }

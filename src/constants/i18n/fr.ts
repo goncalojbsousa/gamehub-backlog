@@ -6664,6 +6664,8 @@ const fr: Catalogue = {
         "Choix du jury",
     "owngame.g9k-leaf-cell.title":
         "Chip visite une cellule de feuille",
+    "owngame.g9k-cell-patrol.title":
+        "Chip et la patrouille des cellules",
 };
 
 export default fr;
