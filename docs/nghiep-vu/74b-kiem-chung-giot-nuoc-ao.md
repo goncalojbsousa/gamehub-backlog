@@ -1,0 +1,254 @@
+# 74b · Kiểm chứng kiến thức sinh học trong Giọt Nước Ao
+
+Ngày 22/12/2026. Chỉ kiểm chứng, không sửa game. Bản game được đọc: [PR #284](https://github.com/xuankhanh1612/gamehub-backlog/pull/284), commit `faf0a40`. Số dòng bên dưới theo commit này. `text.js`, `core.js`, `game.js`, `life.js` nằm ở `public/g/pond-drop/`; `own-games.ts` nằm ở `src/data/`; "doc 74" là `74-pond-drop.md`.
+
+## Kết quả
+
+| Kết luận | Số câu |
+| --- | --- |
+| Đúng | 69 |
+| Đúng nhưng nên nói rõ hơn | 12 |
+| Sai | 7 |
+| Chưa đủ nguồn | 5 |
+| **Tổng** | **93** |
+
+**Giới hạn cần biết:** mạng của phiên này chặn việc mở trực tiếp các trang nguồn. Các kết luận dựa trên tóm tắt và trích đoạn do công cụ tìm kiếm trả về, **chưa đọc toàn văn bài nào**. Vì vậy bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
+
+Hình vẽ trong `art.js` chỉ được đọc qua mã, chưa đối chiếu với ảnh hiển vi. Bản tiếng Anh chỉ được ghi chú ở chỗ thấy khác bản tiếng Việt.
+
+**Luật chủ dự án dùng để chấm:** chỉ dùng tế bào và loài có thật; không có LUCA; virus và prion không gọi là loài hay sinh vật; sinh vật lớn không gọi là vi sinh vật.
+
+## 1. Cách gọi chung: "loài", "sinh vật", "vi sinh vật"
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| own-games.ts:226, game.js:226, 315, 357, 379, text.js:80, 84 | "Mười loài vi sinh vật", "X/10 loài", "loài đang sống", "5 loài cùng sống": đếm cả thể thực khuẩn | **Sai** | "9 nhóm sinh vật và 1 virus". Số đếm: "X/10 nhóm". Yêu cầu: "Có 5 nhóm trong giọt nước". Thẻ chưa gặp của virus: "Chưa gặp virus này". Lưu ý: game đang dùng "nhóm" cho nhóm hợp môi trường, nên đổi chữ đó thành "mọi bên hợp nước" để khỏi lẫn | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279), [NCBI, phage T4](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/2681598/) |
+| text.js:9, 13, 17, 21, 29, 37, 45 | Gọi Vi khuẩn, Luân trùng, Gấu nước, Tảo lục… mỗi thứ là một "loài" | **Sai** | Dùng chữ "nhóm". Hoặc gắn từng thẻ với một loài có thật, xem mục "Cần tiến sĩ quyết", điểm 1. Vi khuẩn là cả một miền, luân trùng và gấu nước là hai ngành với hơn 1.000 loài mỗi ngành | [Catalogue of Life](https://catalogueoflife.org/annual-checklist/2018/info/totals), [WoRMS Tardigrada](https://www.marinespecies.org/tardigrada/), [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
+| own-games.ts:226 | Gọi luân trùng và gấu nước là "vi sinh vật" | **Đúng nhưng nên nói rõ hơn** | "Sinh vật tí hon" bao được cả hai. Chúng là động vật nhiều tế bào, chỉ là rất nhỏ. Game đã nói đúng điều này ở text.js:38 | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html), [Động vật hiển vi](https://movementecologyjournal.biomedcentral.com/track/pdf/10.1186/s40462-019-0155-7) |
+| Toàn bộ file game | Không có LUCA, "tổ tiên chung", prion, sứa | **Đúng** | Đã tìm chữ trong mọi file game và tài liệu 74, không thấy | [NCBI, phage T4](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/2681598/) |
+
+## 2. Vi khuẩn
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:9 | Vi khuẩn phân huỷ lá mục | **Đúng nhưng nên nói rõ hơn** | "Cùng nấm phân huỷ lá mục". Ở suối, nấm làm phần lớn việc này; chưa thấy số liệu riêng cho ao | [Lá mục, sông Ave](https://pmc.ncbi.nlm.nih.gov/articles/PMC520852/), [Lá mục, ISME J](https://academic.oup.com/ismej/article/16/3/717/7474151) |
+| text.js:10 | Hình dáng / thông tin chính: *E. coli* nhân đôi khoảng 20 phút trong phòng thí nghiệm, ngoài tự nhiên chậm hơn nhiều | **Đúng** | Ước tính ngoài tự nhiên khoảng 15 giờ | [Gibson 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6015860/), [OpenStax Vi sinh 9.1](https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow) |
+| text.js:11 | Sinh sản: phân đôi | **Đúng** | Giữ nguyên | [OpenStax Vi sinh 9.1](https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow) |
+| core.js:17, text.js:66 | Nước hợp: lá mục | **Đúng** | Hiểu là nước nhiều chất hữu cơ | [Lá mục, ISME J](https://academic.oup.com/ismej/article/16/3/717/7474151), [Lá mục, sông Ave](https://pmc.ncbi.nlm.nih.gov/articles/PMC520852/) |
+| text.js:12 | Màng sinh học: dính nhau trong chất nhầy; mảng bám răng là ví dụ | **Đúng** | Giữ nguyên | [Màng bám răng 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC9413593/) |
+
+## 3. Tảo lục (*Chlamydomonas*)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:13 | Tên khoa học, sống trong ao, quang hợp | **Đúng** | Chi này có ở nước ngọt, đất và nhiều nơi khác. Riêng *C. reinhardtii* ngoài tự nhiên mới tìm thấy ở đất | [AlgaeBase Chlamydomonas](https://www.algaebase.org/search/genus/detail/?genus_id=43319), [eLife, C. reinhardtii ngoài tự nhiên](https://elifesciences.org/articles/39233) |
+| text.js:14 | Hình dáng: một tế bào, hai roi, bơi như bơi ếch | **Đúng** | Giữ nguyên | [Bơi ếch](https://pmc.ncbi.nlm.nih.gov/articles/PMC3831503/), [AlgaeBase Chlamydomonas](https://www.algaebase.org/search/genus/detail/?genus_id=43319) |
+| core.js:18 | Nước hợp: nắng | **Đúng** | Giữ nguyên | [AlgaeBase Chlamydomonas](https://www.algaebase.org/search/genus/detail/?genus_id=43319) |
+| text.js:15 | Sinh sản: thường chia 4 hoặc 8 tế bào con trong vỏ mẹ | **Đúng** | Có thể 2 tới 16; chữ "thường" là đủ | [Chu kỳ tế bào Chlamydomonas](https://profiles.wustl.edu/en/publications/the-chlamydomonas-cell-cycle/), [Tế bào con thoát vỏ](https://pmc.ncbi.nlm.nih.gov/articles/PMC11638089/) |
+| text.js:16 | 2 trong 5 quần thể thành dạng nhiều tế bào sau khoảng 750 thế hệ có trùng giày săn; công bố 2019 | **Đúng** | Bản tiếng Anh "hunting ciliate" cũng đúng. Loài săn là *Paramecium tetraurelia* | [Herron 2019](https://link.springer.com/article/10.1038/s41598-019-39558-8), [Herron 2019 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6382799/) |
+
+## 4. Trùng giày (*Paramecium*)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:17 | Tên khoa học, sống trong ao, lọc ăn vi khuẩn | **Đúng** | Giữ nguyên | [Paramecium, tổng quan 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/), [OpenStax Sinh học 23.3](https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists) |
+| text.js:18 | Hình dáng: một tế bào, hàng nghìn lông bơi, không bào co bóp bơm nước thừa | **Đúng** | *P. tetraurelia* có khoảng 4.000 lông | [Paramecium, tổng quan 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8964087/), [Không bào co bóp](https://pmc.ncbi.nlm.nih.gov/articles/PMC10002747/) |
+| core.js:19 | Nước hợp: lá mục | **Đúng** | Hợp lý vì vi khuẩn, mồi của nó, nhiều ở nước giàu chất hữu cơ | [Paramecium, tổng quan 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/) |
+| text.js:19 | Sinh sản: phân đôi theo chiều ngang | **Đúng** | Giữ nguyên | [McGraw-Hill, chương Protozoa](https://highered.mheducation.com/sites/0072320419/student_view0/chapter27/study_outline.html), [Kudo 1954](https://ia802607.us.archive.org/1/items/protozoology1954kudo/protozoology1954kudo.pdf) |
+| text.js:20 | Rãnh miệng: lông bơi cuốn thức ăn vào | **Đúng** | Giữ nguyên | [OpenStax Sinh học 23.3](https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists), [OpenStax Vi sinh 5.1](https://openstax.org/books/microbiology/pages/5-1-unicellular-eukaryotic-parasites) |
+
+## 5. Vi khuẩn lam (*Anabaena*)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:21 | Tên khoa học, sống trong ao, quang hợp thành chuỗi | **Đúng nhưng nên nói rõ hơn** | Giữ tên *Anabaena*. Ghi trong tài liệu: nhiều loài trôi nổi trong hồ nay xếp vào chi *Dolichospermum* | [Anabaena và Dolichospermum](https://link.springer.com/article/10.1007/s10750-015-2516-6), [Anabaena, Purdue](https://cyanosite.bio.purdue.edu/taxon79.html) |
+| text.js:22 | Hình dáng / thông tin chính: oxy tích tụ trong khí quyển từ khoảng 2,4 tỷ năm trước nhờ vi khuẩn lam cổ | **Đúng** | Các nguồn ghi khoảng 2,4–2,1 tỷ năm | [Lyons 2014](https://doi.org/10.1038/nature13068), [Hiệp hội Vi sinh Hoa Kỳ](https://asm.org/articles/2022/february/the-great-oxidation-event-how-cyanobacteria-change) |
+| core.js:20 | Nước hợp: nắng | **Đúng** | Giữ nguyên | [Anabaena, Purdue](https://cyanosite.bio.purdue.edu/taxon79.html), [Hiệp hội Vi sinh Hoa Kỳ](https://asm.org/articles/2022/february/the-great-oxidation-event-how-cyanobacteria-change) |
+| text.js:23 | Sinh sản: chuỗi dài ra rồi đứt thành đoạn | **Đúng** | Giữ nguyên | [Anabaena, Purdue](https://cyanosite.bio.purdue.edu/taxon79.html) |
+| text.js:24 | Tế bào dị hình lấy nitơ khi thiếu đạm; bèo hoa dâu có vi khuẩn lam bên trong, làm phân xanh cho lúa | **Đúng** | Vi khuẩn lam trong bèo nay thường được xếp gần *Nostoc*. Câu trong game không gọi tên nên vẫn đúng | [Dị hình khi thiếu đạm](https://pmc.ncbi.nlm.nih.gov/articles/PMC7696877/), [Azolla và lúa](https://pmc.ncbi.nlm.nih.gov/articles/PMC4522727/), [Vi khuẩn lam trong Azolla](https://pmc.ncbi.nlm.nih.gov/articles/PMC8461463/) |
+
+## 6. Thể thực khuẩn T4 (virus)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:25 | "Virus T4" ở chỗ tên khoa học | **Đúng nhưng nên nói rõ hơn** | "Phage T4 (*Escherichia* phage T4)". Vật chủ của T4 là *E. coli*, vi khuẩn đường ruột, không phải vi khuẩn điển hình của ao. Ao có rất nhiều phage loại khác | [NCBI, phage T4](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/2681598/), [ICTV 2022](https://link.springer.com/article/10.1007/s00705-022-05694-2), [Virus trong sông suối](https://pmc.ncbi.nlm.nih.gov/articles/PMC5055098/) |
+| text.js:26 | Hình dáng / thông tin chính: là virus, không phải tế bào, chỉ nhân lên trong vi khuẩn | **Đúng** | Giữ nguyên | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279), [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/) |
+| game.js:360, core.js:21 | Nước hợp: lá mục, như một sinh vật có sở thích | **Sai** | Thẻ virus đổi dòng này thành "Cần có: vi khuẩn làm vật chủ". Virus không ăn, không tự sống trong nước | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279), [Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/) |
+| text.js:27 | Sinh sản: nhân lên trong vi khuẩn rồi vi khuẩn vỡ ra | **Đúng nhưng nên nói rõ hơn** | Đúng với T4. Đổi nhãn "Sinh sản" thành "Nhân lên" cho virus. Có phage không làm vỡ vi khuẩn, ví dụ phage sợi | [Phage sợi không làm vỡ](https://pmc.ncbi.nlm.nih.gov/articles/PMC8440029/), [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/) |
+| text.js:28 | Sợi đuôi T4 nhận ra bề mặt vi khuẩn chủ; mỗi loại thường chỉ lây một số chủng | **Đúng** | Giữ nguyên | [Sợi đuôi T4 (2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221442/), [Sợi đuôi T4 (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8315975/) |
+| life.js:120–121, 139–155 | Phage trên màn hình quay đầu và tăng tốc đuổi theo vi khuẩn | **Sai** | Cho phage trôi lắc ngẫu nhiên, chỉ bám khi tình cờ chạm vi khuẩn. Phage không tự bơi và không biết hướng tới vật chủ | [Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/), [Phage gặp vi khuẩn](https://pmc.ncbi.nlm.nih.gov/articles/PMC6848219/) |
+
+## 7. Trùng roi xanh (*Euglena*)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:29 | Tên khoa học, sống trong ao, vừa quang hợp vừa hút chất hữu cơ | **Đúng** | Giữ nguyên | [Euglena trong ao](https://www.landcareresearch.co.nz/tools-and-resources/identification/freshwater-algae/identifications-guide/unicellular/euglena-euglenidae), [Euglena, PLOS ONE 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5896972/) |
+| text.js:30 | Hình dáng / thông tin chính: quang hợp khi sáng, nhiều loài sống bằng chất hữu cơ khi tối | **Đúng** | Nguồn đo trực tiếp là *E. gracilis* | [Euglena, PLOS ONE 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5896972/) |
+| core.js:22 | Nước hợp: nắng | **Đúng** | Giữ nguyên | [Euglena, PLOS ONE 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5896972/) |
+| text.js:31 | Sinh sản: phân đôi theo chiều dọc | **Đúng** | Giữ nguyên | [Kudo 1954](https://ia802607.us.archive.org/1/items/protozoology1954kudo/protozoology1954kudo.pdf), [McGraw-Hill, chương Protozoa](https://highered.mheducation.com/sites/0072320419/student_view0/chapter27/study_outline.html) |
+| text.js:32 | Điểm mắt đỏ che sáng cho phần cảm nhận ở gốc roi, nhờ vậy tìm hướng sáng | **Đúng** | Giữ nguyên | [Điểm mắt 2020](https://pubmed.ncbi.nlm.nih.gov/31630463/), [Cảm nhận sáng (PAC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC300708/) |
+
+## 8. Amip (*Amoeba proteus*)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:33 | Tên khoa học, bọc lấy trùng giày | **Đúng** | Có thí nghiệm riêng về *A. proteus* ăn *Paramecium aurelia* | [Salt 1968](https://scilit.com/publications/0d269c4b16a9bfa13cb3564463db3b12), [Mast 1935](https://www.journals.uchicago.edu/doi/10.1086/physzool.8.3.30151248) |
+| text.js:34 | Hình dáng / thông tin chính: bọc mồi, tiêu hoá trong tế bào; ăn vi khuẩn, trùng roi nhỏ, trùng giày | **Đúng** | Giữ nguyên | [Salt 1968](https://scilit.com/publications/0d269c4b16a9bfa13cb3564463db3b12), [Mast 1935](https://www.journals.uchicago.edu/doi/10.1086/physzool.8.3.30151248), [OpenStax Sinh học 23.3](https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists) |
+| core.js:23, text.js:67 | Nước hợp: nhiều oxy | **Chưa đủ nguồn** | Nhiều loài amip lại chuộng nước ít oxy; chưa thấy số đo cho *A. proteus*. Có thể đổi nhãn nhóm thành "Nhiều mồi" | [Amip và oxy thấp](https://doi.org/10.4467/16890027AP.11.004.0004) |
+| text.js:35 | Sinh sản: nhân chia trước, rồi tế bào thắt làm hai | **Đúng** | Giữ nguyên | [Amoeba phân đôi (1993)](https://pubmed.ncbi.nlm.nih.gov/8339069/), [OpenStax Sinh học 23.3](https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists) |
+| text.js:36 | Chân giả: không có hình cố định, dồn chất tế bào để bò và bắt mồi | **Đúng** | Giữ nguyên | [OpenStax Sinh học 23.3](https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists) |
+
+## 9. Luân trùng (Rotifera)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:37 | Tên khoa học, hút tảo lục | **Đúng** | *Brachionus* đã được nuôi bằng *Chlamydomonas*; tảo này là thức ăn kém, không phải món chính | [Rothhaupt 1990](https://www.nies.go.jp/chiiki1/protoz/refere/id1999/1530.htm), [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
+| text.js:38 | Hình dáng / thông tin chính: động vật nhiều tế bào, phần lớn dưới nửa milimét, có trùng đơn bào to hơn | **Đúng** | Phần lớn dài 0,2–0,5 mm; *Stentor* là một tế bào dài khoảng 1 mm | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html), [Stentor dài 1 mm](https://ui.adsabs.harvard.edu/abs/2017CBio...27..569S) |
+| core.js:24, text.js:67 | Nước hợp: nhiều oxy | **Chưa đủ nguồn** | Chưa tìm được nguồn nói luân trùng nói chung cần nước nhiều oxy | [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
+| text.js:39 | Sinh sản: ở nhiều loài con cái đẻ trứng nở ra con cái, không cần con đực | **Đúng** | Giữ nguyên | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html), [ADW Rotifera](https://animaldiversity.org/accounts/Rotifera/) |
+| text.js:40 | Vành lông trông như bánh xe quay, thật ra không quay | **Đúng** | Giữ nguyên | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html) |
+
+## 10. *Didinium nasutum*
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:41 | Tên khoa học, săn trùng giày | **Đúng** | Giữ nguyên | [Mast 1909](https://zenodo.org/records/1426876/files/article.pdf), [Glase, ABLE](https://www.ableweb.org/biologylabs/wp-content/uploads/volumes/vol-13/2-glase.pdf) |
+| text.js:42 | Hình dáng / thông tin chính: săn mồi to hơn mình; Gause nuôi chung hai loài, công bố 1934 | **Đúng** | Giữ nguyên | [Mast 1909](https://zenodo.org/records/1426876/files/article.pdf), [Gause 1934, bộ số liệu](https://search.r-project.org/CRAN/refmans/gauseR/html/gause_1934_science_f01.html) |
+| core.js:25, text.js:67 | Nước hợp: nhiều oxy | **Chưa đủ nguồn** | Chưa tìm được nguồn | [Mast 1909](https://zenodo.org/records/1426876/files/article.pdf) |
+| text.js:43 | Sinh sản: phân đôi theo chiều ngang | **Đúng** | Nguồn nói chung cho trùng lông bơi; chưa thấy câu riêng cho *Didinium* | [McGraw-Hill, chương Protozoa](https://highered.mheducation.com/sites/0072320419/student_view0/chapter27/study_outline.html), [Kudo 1954](https://ia802607.us.archive.org/1/items/protozoology1954kudo/protozoology1954kudo.pdf) |
+| text.js:44 | Phóng sợi nhỏ giữ và làm tê liệt mồi; hết mồi có thể kết bào nang | **Đúng** | Khoảng một nửa số con kết bào nang khi hết mồi, nên chữ "có thể" là đúng | [Didinium, UCSD](https://fibroblast.crbs.ucsd.edu/images/40951), [Beers 1927](https://doi.org/10.1002/jmor.1050430208) |
+
+## 11. Gấu nước (Tardigrada)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:45 | Sống trong ao, săn luân trùng | **Đúng nhưng nên nói rõ hơn** | *Milnesium* chủ yếu sống ở rêu ẩm, chỉ đôi khi gặp ở nước ngọt. Câu nên thêm: "Loài săn luân trùng này thường sống trong rêu ẩm" | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum), [Suzuki 2003](https://bioone.org/journals/zoological-science/volume-20/issue-1/zsj.20.49/Life-History-of-Milnesium-tardigradum-Doy%c3%a8re-Tardigrada-under-a-Rearing/10.2108/zsj.20.49.full) |
+| text.js:46 | Hình dáng / thông tin chính: tám chân, thường dưới 1 mm; *Milnesium* săn luân trùng | **Đúng** | Riêng vế "nhiều loài hút chất trong tế bào rêu và tảo" chưa tra được nguồn trực tiếp | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum), [Suzuki 2003](https://bioone.org/journals/zoological-science/volume-20/issue-1/zsj.20.49/Life-History-of-Milnesium-tardigradum-Doy%c3%a8re-Tardigrada-under-a-Rearing/10.2108/zsj.20.49.full) |
+| core.js:26, text.js:67 | Nước hợp: nhiều oxy | **Đúng** | Hai loài được thử không tỉnh lại sau 24 giờ thiếu oxy | [Gấu nước thiếu oxy 2023](https://doi.org/10.3389/fphys.2023.1249773) |
+| text.js:47 | Sinh sản: đẻ trứng, một số loài đẻ trong lớp vỏ vừa lột | **Đúng** | Giữ nguyên | [Đẻ trứng trong vỏ lột 2024](https://link.springer.com/article/10.1007/s13127-024-00642-1) |
+| text.js:48 | Ngủ khô: co lại, mất gần hết nước, gần như ngừng sống, có nước thì tỉnh | **Đúng** | Mất hơn 95% nước. Đây là trạng thái ngủ khô, không phải bào nang | [Gấu nước ngủ khô](https://pmc.ncbi.nlm.nih.gov/articles/PMC3961413/), [Bào nang gấu nước](https://link.springer.com/article/10.1007/s10152-014-0409-0) |
+
+## 12. Lưới thức ăn và nơi sống
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| core.js:19 | Trùng giày ăn vi khuẩn | **Đúng** | Giữ nguyên | [Paramecium, tổng quan 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/) |
+| core.js:23 | Amip ăn trùng giày | **Đúng** | Giữ nguyên | [Salt 1968](https://scilit.com/publications/0d269c4b16a9bfa13cb3564463db3b12) |
+| core.js:24 | Luân trùng ăn tảo lục | **Đúng** | Giữ nguyên | [Rothhaupt 1990](https://www.nies.go.jp/chiiki1/protoz/refere/id1999/1530.htm) |
+| core.js:25 | Didinium ăn trùng giày | **Đúng** | Giữ nguyên | [Mast 1909](https://zenodo.org/records/1426876/files/article.pdf) |
+| core.js:26 | Gấu nước ăn luân trùng | **Đúng** | Đúng với *Milnesium*, không phải mọi loài gấu nước | [Suzuki 2003](https://bioone.org/journals/zoological-science/volume-20/issue-1/zsj.20.49/Life-History-of-Milnesium-tardigradum-Doy%c3%a8re-Tardigrada-under-a-Rearing/10.2108/zsj.20.49.full) |
+| core.js:21, game.js:123, 144 | Phage nằm trong lưới "ăn – bị ăn", tính là "thợ săn" | **Đúng nhưng nên nói rõ hơn** | Game đã dùng "lây vào" và "vật chủ". Nên sửa nốt câu ở game.js:144 cho phage: "Giữ 2 đàn vi khuẩn cho mỗi đàn phage" | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279), [Phage khuếch tán](https://pmc.ncbi.nlm.nih.gov/articles/PMC10135360/) |
+| game.js:123 | Thợ săn ăn no trả dưỡng chất lại cho nước | **Đúng** | Con số +50% là luật chơi. Với phage, dưỡng chất ra nước khi vi khuẩn vỡ, không phải vì "ăn no" | [Bloem 1988](https://pubmed.ncbi.nlm.nih.gov/16347801/), [Virus trong sông suối](https://pmc.ncbi.nlm.nih.gov/articles/PMC5055098/) |
+| text.js:59 | Ruộng lúa hợp vi khuẩn lam | **Đúng** | Giữ nguyên | [Vi khuẩn lam ruộng lúa](https://link.springer.com/article/10.1007/s11273-006-9018-2) |
+| text.js:60 | Vũng mưa hợp trùng roi xanh và tảo lục | **Đúng** | Giữ nguyên | [Euglena trong ao](https://www.landcareresearch.co.nz/tools-and-resources/identification/freshwater-algae/identifications-guide/unicellular/euglena-euglenidae), [AlgaeBase Chlamydomonas](https://www.algaebase.org/search/genus/detail/?genus_id=43319) |
+| text.js:61 | Rêu ẩm hợp gấu nước và luân trùng | **Đúng** | Giữ nguyên | [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum) |
+| text.js:62 | Hồ lớn hợp thể thực khuẩn, vi khuẩn, trùng giày hơn nơi khác | **Chưa đủ nguồn** | Virus nhiều nhất ở nước giàu dinh dưỡng, không phải cứ hồ lớn là nhiều. *P. caudatum* thích chỗ nông ven bờ | [Virus trong sông suối](https://pmc.ncbi.nlm.nih.gov/articles/PMC5055098/), [P. caudatum sống ở đâu](https://pmc.ncbi.nlm.nih.gov/articles/PMC1560244/) |
+
+## 13. Bào nang
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| game.js:279, core.js:5 | "Nhiều vi sinh vật kết bào nang để chờ nơi sống mới", và cả giọt nước cho ra bào nang chung | **Đúng nhưng nên nói rõ hơn** | "Một số sinh vật tí hon, như Didinium và trùng roi xanh, kết bào nang khi gặp điều kiện xấu. Trong game, bào nang là điểm chung của cả giọt." Xem bảng "Loài nào thật sự tạo bào nang" | [Beers 1927](https://doi.org/10.1002/jmor.1050430208), [Bào nang Euglena](https://www.limnology-journal.org/10.1051/limn/2000010), [Johri 2017](https://academic.oup.com/mbe/article/34/5/1194/2992914) |
+
+### Loài nào thật sự tạo bào nang
+
+| Trong game | Có bào nang không | Nguồn |
+| --- | --- | --- |
+| Didinium | **Có.** Thường khi hết mồi | [Beers 1927](https://doi.org/10.1002/jmor.1050430208) |
+| Trùng roi xanh | **Có**, đã mô tả ở *E. agilis* và *E. anabaena* | [Bào nang Euglena](https://www.limnology-journal.org/10.1051/limn/2000010) |
+| Vi khuẩn | **Một số.** *Azotobacter* có bào nang. *E. coli* không nằm trong nguồn này | [Bào nang Azotobacter](https://pmc.ncbi.nlm.nih.gov/articles/PMC277776/) |
+| Gấu nước | **Một số loài** có bào nang thật, khác với trạng thái ngủ khô | [Bào nang gấu nước](https://link.springer.com/article/10.1007/s10152-014-0409-0) |
+| Vi khuẩn lam | Không gọi là bào nang. *Anabaena* có **bào tử nghỉ** (akinete) | [Akinete](https://karger.com/mip/article/31/3/296/824995/The-Formation-of-Spore-Like-Akinetes-A-Survival) |
+| Luân trùng | Không gọi là bào nang. Nhiều loài có **trứng nghỉ** | [Trứng nghỉ luân trùng](https://link.springer.com/article/10.1007/s10750-016-2937-x) |
+| Tảo lục | Chưa đủ nguồn trong đợt này. Chi này có hợp tử nghỉ trong đất | [Chi Chlamydomonas](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/) |
+| Trùng giày | **Không**, theo các nguồn hiện có; chưa ai chứng minh được | [Johri 2017](https://academic.oup.com/mbe/article/34/5/1194/2992914), [Bào nang trùng lông 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8891572/) |
+| Amip *A. proteus* | **Chưa thống nhất.** Chỉ có báo cáo cũ | [Vòng đời A. proteus 1927](https://www.journals.uchicago.edu/doi/pdf/10.2307/1536903), [Encyclopedia Monaco, A. proteus](https://www.monaconatureencyclopedia.com/amoeba-proteus/?lang=en) |
+| Thể thực khuẩn | **Không.** Virus không phải tế bào | [CDC, virus không phải tế bào](https://wwwnc.cdc.gov/eid/article/10/1/03-0279) |
+
+## 14. Đột biến, chọn lọc và xác suất
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:51 | Đột biến ngẫu nhiên; *E. coli* khoảng 1 đột biến mỗi 1.000 lần sao chép bộ gen | **Đúng** | Giữ nguyên | [Lee 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3478608/), [BioNumbers 111339](https://bionumbers.hms.harvard.edu/bionumber.aspx?id=111339), [UC Berkeley, đột biến](https://evolution.berkeley.edu/mutations-are-random) |
+| text.js:52 | Chọn lọc tự nhiên không tạo ra đột biến | **Đúng** | Giữ nguyên | [UC Berkeley, chọn lọc](https://evolution.berkeley.edu/misconceptions-about-natural-selection-and-adaptation/but-its-not-random-either), [UC Berkeley, đột biến](https://evolution.berkeley.edu/mutations-are-random) |
+| text.js:70 | Ngoài đời phần lớn đột biến trung tính hoặc có hại, có lợi rất hiếm | **Đúng** | Tỉ lệ "có lợi" còn tranh luận, xem mục "Cần tiến sĩ quyết" | [UC Berkeley, dùng đột biến](https://evolution.berkeley.edu/taking-advantage-of-mutation), [Eyre-Walker 2007](https://doi.org/10.1038/nrg2146) |
+| game.js:165, doc 74:48 | Đột biến có lợi ở một loài "lan ra cả nhóm" loài khác | **Sai** | "Có lợi · Tảo lục: hợp môi trường, lan ra trong đàn. Trong game, cả nhóm cùng được ×1,15". Đột biến truyền cho con cháu của tế bào đó, không nhảy sang loài khác | [Fogle 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2600949/), [UC Berkeley, chọn lọc](https://evolution.berkeley.edu/misconceptions-about-natural-selection-and-adaptation/but-its-not-random-either) |
+| game.js:166 | Trung tính: chỉ đổi màu, không hơn không kém | **Đúng** | Giữ nguyên | [UC Berkeley, dùng đột biến](https://evolution.berkeley.edu/taking-advantage-of-mutation) |
+| game.js:167 | Bất lợi: không hợp nên không lan ra | **Đúng** | Giữ nguyên | [UC Berkeley, chọn lọc](https://evolution.berkeley.edu/misconceptions-about-natural-selection-and-adaptation/but-its-not-random-either) |
+| game.js:346, core.js:205–208 | Đột biến chỉ xảy ra ở "loài hợp nước", mỗi loài phần bằng nhau | **Đúng nhưng nên nói rõ hơn** | Thêm: "Đây là luật của game. Ngoài đời, loài nào cũng có đột biến, dù nước hợp hay không; đàn càng đông càng nhiều đột biến" | [UC Berkeley, đột biến](https://evolution.berkeley.edu/mutations-are-random), [Fogle 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2600949/) |
+| game.js:347 | Hai việc không ảnh hưởng nhau thì nhân xác suất | **Đúng** | Giữ nguyên | [ĐH Athabasca, xác suất](https://www.athabascau.ca/math-site/project/tutorials/probability_rules/independent.php), [ĐH Illinois, xác suất](https://discovery.cs.illinois.edu/learn/Prediction-and-Probability/Multi-event-Probability-Multiplication-Rule/) |
+| core.js:41, 213–217 | Phép tính 1/X: có lợi 1/5, trung tính 1/2, có hại 3/10, nhân 1/số loài; ví dụ 1/5 × 1/3 = 1/15 | **Đúng** | Đã đọc công thức và tính lại: khớp tỉ lệ 20/50/30 của game | [ĐH Athabasca, xác suất](https://www.athabascau.ca/math-site/project/tutorials/probability_rules/independent.php) |
+| core.js:201–202 | Càng nhiều tế bào, càng nhiều đột biến | **Đúng** | Giữ nguyên | [Fogle 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2600949/) |
+
+## 15. Ba câu chung còn lại
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:53 | Dưỡng chất được trả lại nước khi sinh vật đơn bào ăn vi khuẩn; "đường đi này" gọi là vòng vi sinh vật | **Đúng nhưng nên nói rõ hơn** | "Vi khuẩn dùng chất hữu cơ hoà tan trong nước, sinh vật đơn bào ăn vi khuẩn, rồi con lớn hơn ăn chúng. Đường đi này gọi là vòng vi sinh vật. Nó cũng trả một phần dưỡng chất lại cho nước." | [Azam 1983](https://people.uncw.edu/borretts/courses/BIO602/Azam%20et%20al%201983%20Microbial%20Loop.pdf), [Bloem 1988](https://pubmed.ncbi.nlm.nih.gov/16347801/) |
+| text.js:54 | Khoảng một phần mười năng lượng lên bậc kế tiếp | **Đúng** | Trung bình khoảng 10%, dao động nhiều giữa các nơi | [Pauly 1995](https://www.doi.org/10.1038/374255A0), [Eddy 2022](https://link.springer.com/10.1007/s10021-022-00776-3) |
+| text.js:55 | Năm 2021 công bố làm sống lại luân trùng đóng băng ở Siberia khoảng 24.000 năm | **Đúng** | Giữ nguyên | [Shmakova 2021](https://doi.org/10.1016/j.cub.2021.04.077), [NSF](https://www.nsf.gov/news/arctic-rotifers-still-alive-after-24000-years) |
+
+## 16. Chín mốc lịch sử khoa học (PR #284)
+
+| Ở đâu | Câu trong game | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:111 | 1676, Leeuwenhoek viết thư về sinh vật tí hon trong nước mưa, nước giếng; in 1677 | **Đúng** | Thư đề ngày 9/10/1676 | [Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/), [UCMP Leeuwenhoek](https://ucmp.berkeley.edu/history/leeuwenhoek.html) |
+| text.js:111 | "Lần đầu con người biết trong một giọt nước có cả một thế giới sống", gắn với năm 1676 | **Sai** | "Thư này tả cả những sinh vật nhỏ tới mức ngày nay được cho là vi khuẩn. Hai năm trước, ông đã thấy sinh vật tí hon trong nước hồ." | [Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/), [Thư 1674](https://lensonleeuwenhoek.net/node/7155) |
+| text.js:112 | 1862, Pasteur: bình cổ cong, bụi mắc lại, nước dùng vẫn trong; vi sinh vật không tự sinh ra | **Đúng** | 1862 là năm công bố và nhận giải Alhumbert; thí nghiệm làm trước đó | [Institut Pasteur](https://www.pasteur.fr/en/institut-pasteur/history/middle-years-1862-1877), [ĐH Memorial, Pasteur](https://mun.ca/biology/scarr/4270_Pasteur_experiment.html) |
+| text.js:113 | 1876, Koch: vòng đời vi khuẩn bệnh than và nguyên nhân bệnh | **Đúng** | Giữ nguyên | [Koch 1876 (RKI)](https://edoc.rki.de/bitstream/176904/5139/1/5-26.pdf), [CDC, Koch](https://wwwnc.cdc.gov/eid/article/20/9/et-2009_article) |
+| text.js:114 | 1887, Winogradsky: *Beggiatoa* lấy năng lượng từ hydro sunfua; Botanische Zeitung | **Đúng** | Đã xác nhận tên tạp chí: Botanische Zeitung 45. Có nguồn ghi 1888 cho khái niệm này. Bản tiếng Anh nên đổi "minerals" thành "inorganic chemicals" | [Nathansohn, trích Winogradsky 1887](https://archive.org/download/biostor-181652/biostor-181652.pdf), [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290), [PLOS Biology 2007](https://doi.org/10.1371/journal.pbio.0050230) |
+| text.js:114, game.js:323 | Mốc *Beggiatoa* dùng hình vi khuẩn lam *Anabaena* | **Sai** | Đổi `id: 'cyano'` thành `id: 'bacteria'`. *Beggiatoa* không phải vi khuẩn lam và không quang hợp | [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290), [PLOS Biology 2007](https://doi.org/10.1371/journal.pbio.0050230) |
+| text.js:115 | 1917, d’Herelle đặt tên bacteriophage; Twort thấy hiện tượng tương tự năm 1915; vi khuẩn cũng bị virus lây | **Đúng** | Giữ nguyên | [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/), [Institut Pasteur, phage](https://www.pasteur.fr/fr/journal-recherche/actualites/centenaire-recherche-bacteriophages), [Tổng quan phage](https://pmc.ncbi.nlm.nih.gov/articles/PMC3109447/) |
+| text.js:116 | 1934, Gause: số thợ săn và con mồi có thể cùng lên xuống theo nhịp | **Đúng nhưng nên nói rõ hơn** | "Nuôi chung thì Didinium ăn hết trùng giày rồi chết đói. Số lượng chỉ lên xuống theo nhịp khi ông cứ ba ngày lại thả thêm mỗi loài một con." | [Glase, ABLE](https://www.ableweb.org/biologylabs/wp-content/uploads/volumes/vol-13/2-glase.pdf), [Gause 1934, bộ số liệu](https://search.r-project.org/CRAN/refmans/gauseR/html/gause_1934_science_f01.html) |
+| text.js:116 | Gause "đếm số lượng từng ngày" | **Chưa đủ nguồn** | Chưa xác nhận được nhịp đếm. Viết an toàn hơn: "rồi theo dõi số lượng theo thời gian" | [Gause 1934, toàn văn](https://archive.org/stream/struggleforexist00gauz/struggleforexist00gauz_djvu.txt) |
+| text.js:117 | 1943, Luria và Delbrück: đột biến kháng phage có trước khi gặp phage | **Đúng** | Phage trong thí nghiệm là T1, hình trong game là T4. Không cần sửa chữ | [Luria–Delbrück 1943](https://doi.org/10.1093/genetics/28.6.491), [Greenspan 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11495157/), [Murray 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4788220/) |
+| text.js:118 | 1967, Margulis (ký tên Lynn Sagan): ti thể và lục lạp từng là vi khuẩn sống tự do | **Đúng** | Trước bà đã có người nêu ý tương tự; chữ "lập luận" là đúng mực | [ASU, Sagan 1967](https://embryo.asu.edu/pages/origin-mitosing-cells-1967-lynn-sagan), [Lục lạp từ vi khuẩn lam](https://pmc.ncbi.nlm.nih.gov/articles/PMC8227023/) |
+| text.js:118, game.js:323 | Mốc Margulis dùng hình trùng roi xanh | **Đúng nhưng nên nói rõ hơn** | Đổi `id: 'euglena'` thành `id: 'algae'`. Lục lạp của trùng roi xanh đến từ một tảo lục bị nuốt, không trực tiếp từ vi khuẩn | [Lục lạp Euglena](https://pmc.ncbi.nlm.nih.gov/articles/PMC3308993/), [Lục lạp từ vi khuẩn lam](https://pmc.ncbi.nlm.nih.gov/articles/PMC8227023/) |
+| text.js:119 | 2019, Herron và cộng sự: 2 trong 5 quần thể, khoảng 750 thế hệ; bị săn có thể là một lý do sinh ra sinh vật nhiều tế bào | **Đúng** | Giữ nguyên | [Herron 2019](https://link.springer.com/article/10.1038/s41598-019-39558-8), [Herron 2019 (PMC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6382799/) |
+
+## Danh sách câu Sai, để phiên sửa game làm
+
+1. **own-games.ts:226, game.js:226, 315, 357, 379, text.js:80, 84**
+   - Sai: "Mười loài vi sinh vật", "X/10 loài", "loài đang sống", "5 loài cùng sống": đếm cả thể thực khuẩn.
+   - Sửa: "9 nhóm sinh vật và 1 virus". Số đếm: "X/10 nhóm". Yêu cầu: "Có 5 nhóm trong giọt nước". Thẻ chưa gặp của virus: "Chưa gặp virus này". Lưu ý: game đang dùng "nhóm" cho nhóm hợp môi trường, nên đổi chữ đó thành "mọi bên hợp nước" để khỏi lẫn.
+2. **text.js:9, 13, 17, 21, 29, 37, 45**
+   - Sai: Gọi Vi khuẩn, Luân trùng, Gấu nước, Tảo lục… mỗi thứ là một "loài".
+   - Sửa: Dùng chữ "nhóm". Hoặc gắn từng thẻ với một loài có thật, xem mục "Cần tiến sĩ quyết", điểm 1. Vi khuẩn là cả một miền, luân trùng và gấu nước là hai ngành với hơn 1.000 loài mỗi ngành.
+3. **game.js:360, core.js:21**
+   - Sai: Nước hợp: lá mục, như một sinh vật có sở thích.
+   - Sửa: Thẻ virus đổi dòng này thành "Cần có: vi khuẩn làm vật chủ". Virus không ăn, không tự sống trong nước.
+4. **life.js:120–121, 139–155**
+   - Sai: Phage trên màn hình quay đầu và tăng tốc đuổi theo vi khuẩn.
+   - Sửa: Cho phage trôi lắc ngẫu nhiên, chỉ bám khi tình cờ chạm vi khuẩn. Phage không tự bơi và không biết hướng tới vật chủ.
+5. **game.js:165, doc 74:48**
+   - Sai: Đột biến có lợi ở một loài "lan ra cả nhóm" loài khác.
+   - Sửa: "Có lợi · Tảo lục: hợp môi trường, lan ra trong đàn. Trong game, cả nhóm cùng được ×1,15". Đột biến truyền cho con cháu của tế bào đó, không nhảy sang loài khác.
+6. **text.js:111**
+   - Sai: "Lần đầu con người biết trong một giọt nước có cả một thế giới sống", gắn với năm 1676.
+   - Sửa: "Thư này tả cả những sinh vật nhỏ tới mức ngày nay được cho là vi khuẩn. Hai năm trước, ông đã thấy sinh vật tí hon trong nước hồ.".
+7. **text.js:114, game.js:323**
+   - Sai: Mốc *Beggiatoa* dùng hình vi khuẩn lam *Anabaena*.
+   - Sửa: Đổi `id: 'cyano'` thành `id: 'bacteria'`. *Beggiatoa* không phải vi khuẩn lam và không quang hợp.
+
+## Cần tiến sĩ quyết
+
+1. **Gọi "nhóm" hay chọn loài cụ thể?** Nếu muốn giữ chữ "loài", có thể gắn: *Paramecium caudatum*, *Euglena gracilis*, *Brachionus calyciflorus* (luân trùng nước ngọt), *Milnesium tardigradum* (gấu nước, sống ở rêu). *Amoeba proteus* và *Didinium nasutum* đã là loài. Vi khuẩn, tảo lục và *Anabaena* thì chưa chọn được loài vừa sống ở ao vừa khớp mọi câu trong thẻ.
+2. **Virus có "loài" không?** Ủy ban phân loại virus quốc tế (ICTV) vẫn dùng chữ "species" cho virus, T4 thuộc *Tequatrovirus T4* ([ICTV 2022](https://link.springer.com/article/10.1007/s00705-022-05694-2)). Chấm "Sai" ở mục 1 là theo luật chủ dự án, chặt hơn cách dùng của ICTV.
+3. **T4 trong ao.** T4 chỉ lây *E. coli*. Giữ T4 vì nổi tiếng, hay nói chung "phage trong ao"?
+4. **Nhóm "Nhiều oxy".** Chưa có nguồn cho amip, luân trùng và Didinium.
+5. **Tỉ lệ đột biến có lợi.** Có nghiên cứu ở *E. coli* ước tính 1 trong 10 đột biến *có ảnh hưởng* là có lợi, cao hơn nhiều các ước tính trước ([trích trong bài này](https://www.cambridge.org/core/product/C738B1EB083C37EE04A16DDF6F9323A3)). Chữ "rất hiếm" có cần đổi thành "hiếm hơn nhiều" không?
+6. ***Amoeba proteus* có kết bào nang không?** Nguồn cũ nói có, chưa thấy nguồn hiện đại xác nhận.
+7. **Vòng vi sinh vật.** Câu đề xuất ở mục 15 đã đủ đúng cho người chơi phổ thông chưa?
+
+## Nguồn trong tài liệu 74 nên thay
+
+Tài liệu 74 đang dùng Wikipedia làm nguồn cuối ở bốn chỗ:
+
+| Chỗ | Thay bằng |
+| --- | --- |
+| Heterocyst | [Dị hình khi thiếu đạm](https://pmc.ncbi.nlm.nih.gov/articles/PMC7696877/) |
+| Eyespot | [Điểm mắt 2020](https://pubmed.ncbi.nlm.nih.gov/31630463/), [Cảm nhận sáng (PAC)](https://pmc.ncbi.nlm.nih.gov/articles/PMC300708/) |
+| Didinium | [Didinium, UCSD](https://fibroblast.crbs.ucsd.edu/images/40951), [Beers 1927](https://doi.org/10.1002/jmor.1050430208) |
+| Beggiatoa | [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290), [PLOS Biology 2007](https://doi.org/10.1371/journal.pbio.0050230) |
+
+Câu "*Amoeba proteus* ăn trùng cỏ" đang dẫn blog Scientific American; nên thay bằng [Salt 1968](https://scilit.com/publications/0d269c4b16a9bfa13cb3564463db3b12).
