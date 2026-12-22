@@ -1,6 +1,6 @@
 # 77 · Đề bài đặt hàng studio: Cảng container Việt Nam
 
-Ngày 22/12/2026. **Bản nháp 0.1**, chưa chốt G0. Chủ dự án duyệt ngày 22/12/2026 việc viết đề bài để đặt hàng studio. Game9K là cổng tuyển chọn (luật P1), **không tự làm game này**.
+Ngày 22/12/2026. **Bản nháp 0.2**, chưa chốt G0. Chủ dự án duyệt ngày 22/12/2026 việc viết đề bài để đặt hàng studio. Game9K là cổng tuyển chọn (luật P1), **không tự làm game này**.
 
 | | |
 | --- | --- |
@@ -14,7 +14,7 @@ Ngày 22/12/2026. **Bản nháp 0.1**, chưa chốt G0. Chủ dự án duyệt n
 
 Căn cứ: [tài liệu 17](17-tien-si-xac-nhan-game.md), [bộ luật sản phẩm](../quy-tac/README.md), skill `game9k-own-game-quality`, 14 quy tắc studio ở `src/lib/studio/game-rules.ts`.
 
-**Giới hạn về nguồn, đọc trước khi dùng mục 4:** mạng của phiên viết đề bài chặn các trang nguồn. Mọi nguồn tìm trên mạng ở đây **chỉ được đọc qua trích đoạn do công cụ tìm kiếm trả về**, chưa mở toàn văn trang nào. Vì vậy chưa câu kiến thức nào được coi là đã kiểm chứng.
+**Giới hạn về nguồn, đọc trước khi dùng mục 4:** 18 câu ban đầu đã được soát ở [77b](77b-kiem-chung-cang-container.md): 14 Đúng, 3 Nên rõ hơn, 0 Sai, 1 Chưa có nguồn. Câu bị nhắc đã sửa hoặc bỏ, còn 17 câu. Bước soát đó mở toàn văn cho KT-04, KT-06, KT-07, KT-09, KT-10, KT-12 và vai trò của xe ở KT-05; các câu còn lại, gồm **mọi câu về cảng ở Việt Nam**, mới đọc qua trích đoạn. Chuyên gia vẫn phải duyệt trước khi game có nhãn "Đã kiểm chứng kiến thức".
 
 ## 1. Vì sao làm game này
 
@@ -129,14 +129,15 @@ Nâng cấp cổng chỉ dùng ở màn có danh sách xe dài hơn chỗ hiện
 Câu đầy đủ, nguồn và trạng thái nằm ở phụ lục. Tóm tắt nội dung:
 
 - **Container và TEU:** container 20 feet là 1 TEU, 40 feet là 2 TEU (KT-01 đến KT-03).
-- **Thiết bị và khu vực:** cẩu bờ, xe nâng chụp, bãi, cổng cảng (KT-04 đến KT-08).
+- **Thiết bị và khu vực:** cẩu bờ, xe nâng cần, bãi, cổng cảng (KT-04 đến KT-08).
 - **Vì sao phải tính thứ tự:** container bị đè thì phải dời container trên, tốn thêm lần nhấc (KT-09 đến KT-12).
-- **Cảng thật ở Việt Nam:** Cái Mép – Thị Vải, Lạch Huyện (Hải Phòng), Cát Lái (KT-13 đến KT-18).
+- **Cảng thật ở Việt Nam:** Cái Mép – Thị Vải, Lạch Huyện (Hải Phòng), Cát Lái (KT-13 đến KT-17).
 
-Hai điểm phải nói đúng:
+Ba điểm phải nói đúng:
 
 1. **Game là mô hình đơn giản.** Cảng thật phải tính thêm trọng lượng, giờ tàu, loại hàng và an toàn. Sổ kiến thức ghi rõ điều này; game không nói đây là cách cảng thật vận hành.
-2. **Tên "xe nâng chụp" chưa thống nhất.** Trong đề bài, tạm hiểu là *reach stacker*: xe có cần vươn, giữ container từ phía trên. *Straddle carrier* là xe khác: khung cao chạy trùm qua container. Chuyên gia chốt tên tiếng Việt trước khi studio vẽ xe.
+2. **Tên xe.** *Reach stacker*, xe có cần vươn giữ container từ phía trên, gọi là **"xe nâng container có cần"**, gọn là **"xe nâng cần"**. *Straddle carrier* là xe khác, khung cao chạy trùm qua container, gọi là "xe nâng ôm container". Không dùng "xe nâng chụp" vì tên này chỉ nhiều loại xe ([77b](77b-kiem-chung-cang-container.md)). Chuyên gia chốt tên trước khi studio vẽ xe.
+3. **"Bến cảng" khác "các cảng biển".** KT-16 nói cả Hải Phòng, KT-17 nói từng bến cảng riêng. Không đặt hai câu cạnh nhau hay để người chơi so hai số này.
 
 ## 5. Luật cứng
 
@@ -157,7 +158,7 @@ Không có ngoại lệ, kể cả khi sửa đề bài sau G0.
 
 | Cổng | Bằng chứng cho game này | Đợt tiền mặc định |
 | --- | --- | --- |
-| **G0** Chốt đề bài | Đề bài đủ mục; điền số liệu Game9K ở mục 1; chốt tên game, máy tối thiểu, tên "xe nâng chụp"; giải các điểm ở mục 9 | 10% |
+| **G0** Chốt đề bài | Đề bài đủ mục; điền số liệu Game9K ở mục 1; chốt tên game, máy tối thiểu, tên các loại xe nâng; giải các điểm ở mục 9 | 10% |
 | **G1** Bản chơi được đầu tiên | Một ván trọn vẹn (3 đợt) chạy trên **2 điện thoại thật khác nhau**; đúng CC-01 đến CC-07, có CC-23 | 30% |
 | **G2** Chốt vòng chơi | Đủ 40 màn kèm kết quả bộ giải, nâng cấp ở 4 chỗ, 12 ngôn ngữ, ảnh so sánh hai cỡ màn, qua 4 cam kết | 30% |
 | **G3** Sẵn sàng thử nghiệm mềm | Phiếu xác nhận X3 đạt, **2 tiến sĩ ký**, đã xem ít nhất 5 người chơi thử; nên có trẻ 8–12 tuổi chơi cùng phụ huynh | 10% |
@@ -197,7 +198,7 @@ Cỡ mẫu tối thiểu là 300 lượt chơi **và** 7 ngày, lấy mốc tớ
 | Thời gian chơi | Trung bình ≥ 3 phút/người, hoặc ≥ 25% lượt chơi vượt 3 phút |
 | Quay lại ngày 1 / ngày 7 | **≥ 12% / ≥ 4%** |
 
-Tài liệu 17 còn ghi 30% / 12% cho ngày 1 và ngày 7. Đề bài này dùng 12% / 4% theo [luật 05](../quy-tac/05-studio-va-tuyen-chon-game.md), mốc áp dụng từ 17/12/2026. ADMIN xác nhận khi chốt G0, vì sau đó ngưỡng khoá theo đề bài.
+Ngưỡng 12% / 4% đã được chủ dự án chốt ngày 22/12/2026, khớp [luật 05](../quy-tac/05-studio-va-tuyen-chon-game.md). Sau G0 ngưỡng khoá theo đề bài.
 
 ### 6.4 Giữ hay gỡ sau ra mắt
 
@@ -218,7 +219,7 @@ Cần **một chuyên gia logistics hoặc hàng hải**, ngoài các tiến sĩ
 | Lúc nào | Việc |
 | --- | --- |
 | Trước G0 | Chốt tên thiết bị tiếng Việt; duyệt luật chơi không dạy sai về cảng |
-| Trước G2 | Mở toàn văn từng nguồn ở phụ lục; đánh dấu Đúng, Nói rõ hơn, Sai hoặc Chưa đủ nguồn |
+| Trước G2 | Mở toàn văn những nguồn mới đọc qua trích đoạn; đánh dấu Đúng, Nói rõ hơn, Sai hoặc Chưa đủ nguồn |
 | Trước G3 | Chơi bản thật, soát chữ, hình thiết bị và 12 bản dịch của câu kiến thức |
 | Khi có bản mới | Soát lại câu, hình hoặc số liệu bị đổi |
 
@@ -228,44 +229,42 @@ Cần **một chuyên gia logistics hoặc hàng hải**, ngoài các tiến sĩ
 
 ## 8. Phụ lục: bảng câu kiến thức
 
-**Cách đọc trạng thái:**
+Kết luận từng câu, câu trích và nguồn thêm: **[77b](77b-kiem-chung-cang-container.md)**. Bảng dưới đã sửa theo tài liệu đó.
 
-- **Có trích đoạn:** trích đoạn tìm kiếm có nội dung đỡ câu này. Vẫn phải mở toàn văn.
-- **Cần chốt:** nguồn khác nhau hoặc chưa đủ rõ. Chưa được đưa vào game.
-- **Chưa có nguồn:** chưa tìm thấy nguồn. Không đưa vào game.
+**Cách đọc cột cuối:** "Toàn văn" là phiên kiểm chứng đã mở bài nguồn và đọc đoạn liên quan. "Trích đoạn" là mới thấy qua công cụ tìm kiếm, chuyên gia cần mở nguồn.
 
 ### 8.1 Container, thiết bị, thứ tự xếp
 
-| Mã | Câu đề xuất trong game | Nguồn | Trạng thái và điều cần soát |
+| Mã | Câu đề xuất trong game | Nguồn | Mức đọc và điều cần soát |
 | --- | --- | --- | --- |
-| KT-01 | "TEU là đơn vị đếm container. Một container 20 feet là 1 TEU." | [UNCTAD, qua World Bank Data360](https://data360files.worldbank.org/data360-data/metadata/UNCTAD_MT/UNCTAD_MT_CONTAINER_THROUGHPUT.pdf), [CBS Hà Lan](https://www.cbs.nl/en-gb/our-services/methods/definitions/teu--twenty-foot-equivalent-unit--) | Có trích đoạn |
-| KT-02 | "Một container 40 feet được tính là 2 TEU." | Như KT-01 | Có trích đoạn |
-| KT-03 | "Container 20 feet dài khoảng 6 mét, 40 feet dài khoảng 12 mét." | [CBS](https://www.cbs.nl/en-gb/our-services/methods/definitions/teu--twenty-foot-equivalent-unit--) (20 feet: 6,10 m), [Marine Insight](https://www.marineinsight.com/maritime-law/guide-shipping-container-dimensions/) | Cần chốt. Nguồn cho 40 feet chưa phải nguồn chuẩn; đối chiếu tiêu chuẩn ISO 668 |
-| KT-04 | "Cẩu bờ (STS) nhấc container giữa tàu và bến." | [Port Economics, Management and Policy (PEMP), chương 6.5](https://porteconomicsmanagement.org/pemp/contents/part6/container-terminal-design-equipment/), [Wikipedia, Container crane](https://en.wikipedia.org/wiki/Container_crane) | Có trích đoạn. Câu định nghĩa đến từ Wikipedia; tìm câu tương ứng trong sách PEMP |
-| KT-05 | "Xe nâng chụp giữ container từ phía trên, rồi chở và xếp trong bãi." | [PEMP, chương 6.5](https://porteconomicsmanagement.org/pemp/contents/part6/container-terminal-design-equipment/), [Phòng thí nghiệm Argonne (ANL)](https://sandbox4-www.anl.gov/sites/www/files/2022-03/Cargo%20Handling%20Equipment%20At%20Ports%20FINAL%203-23-22b%5B75%5D.pdf) | Cần chốt. Nguồn tả *reach stacker*; chưa có nguồn chuẩn cho tên tiếng Việt |
-| KT-06 | "Bãi container là nơi cất container và lấy ra khi cần." | [PEMP, chương 6.5](https://porteconomicsmanagement.org/pemp/contents/part6/container-terminal-design-equipment/) | Có trích đoạn |
-| KT-07 | "Cổng cảng là nơi xe tải vào và ra." | Như KT-06 | Có trích đoạn |
-| KT-08 | "Ở cổng, nhân viên kiểm tra số container và giấy tờ." | Chỉ thấy bằng sáng chế và trang bán thiết bị | **Chưa có nguồn** chuẩn |
-| KT-09 | "Muốn lấy container ở dưới, phải dời container ở trên trước." | [Bài toán dời container, arXiv 1703.04769](https://arxiv.org/pdf/1703.04769), [Jaillet và cộng sự, MIT](https://www.mit.edu/~jaillet/general/ejor-11-17.pdf) | Có trích đoạn |
-| KT-10 | "Mỗi lần dời thêm làm cảng tốn thời gian và chi phí." | [arXiv 1703.04769](https://arxiv.org/pdf/1703.04769) | Có trích đoạn. Ý này xuất hiện chung trong kết quả tìm kiếm, cần xác định đúng bài và trang |
-| KT-11 | "Trên tàu cũng vậy: hàng xuống cảng sau không nên đè lên hàng xuống cảng trước." | [Bài toán xếp tàu, arXiv 2504.04469](https://arxiv.org/pdf/2504.04469), [Wikipedia, sơ đồ xếp tàu](https://en.wikipedia.org/wiki/Stowage_plan_for_container_ships) | Có trích đoạn. Cần xác định đúng bài và trang |
-| KT-12 | "Trên tàu, container nặng thường xếp dưới, container nhẹ xếp trên." | [UK P&I Club, Carefully to Carry 2023](https://www.ukpandi.com/fileadmin/uploads/ukpandi/Documents/uk-p-i-club/carefully-to-carry/2023/UKPI_Carefully_to_Carry_2023_41.pdf) | Có trích đoạn. Luật chơi không mô phỏng trọng lượng, nên chỉ để trong sổ |
+| KT-01 | "TEU là đơn vị đếm container. Một container 20 feet là 1 TEU." | [CBS Hà Lan](https://www.cbs.nl/en-gb/our-services/methods/definitions/teu--twenty-foot-equivalent-unit--), [Cơ quan Đường sắt EU](https://www.era.europa.eu/era-railway-terminology-collection/teu/term/freight) | Trích đoạn |
+| KT-02 | "Một container 40 feet được tính là 2 TEU." | Như KT-01 | Trích đoạn |
+| KT-03 | "Container 20 feet dài khoảng 6 mét, 40 feet dài khoảng 12 mét." | [ISO 668:2020](https://www.iso.org/standard/76912.html), [CBS Hà Lan](https://www.cbs.nl/en-gb/our-services/methods/definitions/teu--twenty-foot-equivalent-unit--) | Trích đoạn. Chưa xem được bảng số trong tiêu chuẩn |
+| KT-04 | "Cẩu bờ (STS) nhấc container giữa tàu và bến." | [Tự động hoá bến container](https://pmc.ncbi.nlm.nih.gov/articles/PMC9331010/) | Toàn văn |
+| KT-05 | "Xe nâng container có cần giữ container từ phía trên, rồi chở và xếp trong bãi." | [Đại học GTVT TP.HCM, chương 1](https://www.scribd.com/document/1058855378/Chuong-1-Nguyen-ly-ve-HD-SX-Cang), [Bến nội địa, mô phỏng](https://pmc.ncbi.nlm.nih.gov/articles/PMC9721477/) | Vai trò của xe: toàn văn. Tên xe: trích đoạn, **chuyên gia chốt tên** |
+| KT-06 | "Bãi container là nơi cất container và lấy ra khi cần." | [Tự động hoá bến container](https://pmc.ncbi.nlm.nih.gov/articles/PMC9331010/) | Toàn văn |
+| KT-07 | "Cổng cảng là nơi xe tải vào và ra." | [Xếp lịch xe tải](https://pmc.ncbi.nlm.nih.gov/articles/PMC12198297/) | Toàn văn. Câu trích nói chiều vào |
+| KT-08 | "Ở cổng, nhân viên kiểm tra số container và giấy tờ." | [Hướng dẫn thủ tục của một cảng ở Cái Mép](https://gml.gemadept.com.vn/en/support/procedure-guide/) | Trích đoạn, nói rõ việc kiểm tra số và tình trạng container; soát lại phần giấy tờ. Nhiều cảng nay dùng camera đọc số. Không ghi tên cảng này trong màn chơi |
+| KT-09 | "Muốn lấy container ở dưới, phải dời container ở trên trước." | [Dời container](https://pmc.ncbi.nlm.nih.gov/articles/PMC12839283/) | Toàn văn |
+| KT-10 | "Mỗi lần dời thêm làm cảng tốn thời gian và chi phí." | [Xếp container theo cân nặng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12916809/) | Toàn văn |
+| KT-11 | "Trên tàu cũng vậy: hàng xuống cảng sau không nên đè lên hàng xuống cảng trước." | [Tổng quan bài toán xếp tàu, arXiv 2307.07573](https://arxiv.org/pdf/2307.07573) | Trích đoạn |
+| KT-12 | "Trên tàu, container nặng thường xếp dưới, container nhẹ xếp trên." | [Xếp container theo cân nặng](https://pmc.ncbi.nlm.nih.gov/articles/PMC12916809/), [UK P&I Club, Carefully to Carry 2023](https://www.ukpandi.com/fileadmin/uploads/ukpandi/Documents/uk-p-i-club/carefully-to-carry/2023/UKPI_Carefully_to_Carry_2023_41.pdf) | Toàn văn (nguồn đầu). Giữ chữ "thường". Luật chơi không mô phỏng trọng lượng, nên chỉ để trong sổ |
 
 ### 8.2 Cảng thật ở Việt Nam
 
-| Mã | Câu đề xuất trong game | Nguồn | Trạng thái và điều cần soát |
+| Mã | Câu đề xuất trong game | Nguồn | Mức đọc và điều cần soát |
 | --- | --- | --- | --- |
-| KT-13 | "Tháng 3/2023, Cái Mép – Thị Vải đón tàu container có sức chở 24.188 TEU." | [Nhân Dân](https://nhandan.vn/cum-cang-cai-mep-thi-vai-don-sieu-tau-container-lon-nhat-the-gioi-post745426.html) | Có trích đoạn. Không ghi tên tàu hay hãng tàu trong game |
-| KT-14 | "Năm 2025, khu bến Lạch Huyện (Hải Phòng) có khoảng 2,3 triệu TEU qua cảng." | [Nhân Dân](https://nhandan.vn/lach-huyen-cua-ngo-ket-noi-hang-hai-quoc-te-cua-mien-bac-post998112.html) | Có trích đoạn. Đối chiếu số của Cục Hàng hải và Đường thủy Việt Nam |
-| KT-15 | "Lạch Huyện có 6 bến container đang khai thác." | Như KT-14 | Có trích đoạn. Số bến sẽ đổi; ghi tháng, năm của nguồn |
-| KT-16 | "Năm 2025, các cảng biển ở Hải Phòng có hơn 8,2 triệu TEU qua cảng." | [Nhân Dân](https://nhandan.vn/khep-lai-mot-nam-tang-truong-an-tuong-post934417.html), [Cổng logistics, tin của VIMC](https://logistics.gov.vn/doanh-nghiep/tong-cong-ty-hang-hai-viet-nam-can-moc-loi-nhuan-3-079-ty-dong-trong-nam-2025) | Cần chốt. Hai nguồn cùng số lượng nhưng khác mức tăng (trên 10% và khoảng 16%). Không lẫn với 2 triệu TEU của riêng một doanh nghiệp |
-| KT-17 | "Cát Lái (TP.HCM) là cảng container lớn nhất Việt Nam theo sản lượng." | [Việt Nam News, 2025](https://vietnamnews.vn/economy/1730326/tan-cang-cai-mep-international-terminal-surpasses-two-million-teus-for-the-third-time.html) | Có trích đoạn, gián tiếp: bài ghi cảng khác đứng thứ hai sau Cát Lái. Cần số chính thức và năm |
-| KT-18 | "Hơn 1/3 lượng container xuất nhập khẩu qua cảng biển cả nước đi qua Cát Lái." | [Cổng logistics](https://logistics.gov.vn/dich-vu-logistics/cang-bien/tu-1-7-2024-cang-cat-lai-khong-chua-container-hang-nguy-hiem) | Cần chốt. Số do doanh nghiệp cảng tự nêu, chưa rõ năm |
+| KT-13 | "Tháng 3/2023, Cái Mép – Thị Vải đón tàu container có sức chở 24.188 TEU." | [Nhân Dân](https://nhandan.vn/cum-cang-cai-mep-thi-vai-don-sieu-tau-container-lon-nhat-the-gioi-post745426.html), [VietnamPlus](https://en.vietnamplus.vn/vietnam-receives-worlds-biggest-container-ship/250805.vnp) | Trích đoạn. Không ghi tên tàu hay hãng tàu trong game |
+| KT-14 | "Năm 2025, khu bến Lạch Huyện (Hải Phòng) có khoảng 2,3 triệu TEU qua cảng." | [Nhân Dân](https://nhandan.vn/lach-huyen-cua-ngo-ket-noi-hang-hai-quoc-te-cua-mien-bac-post998112.html) | Trích đoạn. Đối chiếu số của Cục Hàng hải và Đường thủy Việt Nam |
+| KT-15 | "Tính tới năm 2026, Lạch Huyện có 6 bến container đang khai thác." | [Nhân Dân](https://nhandan.vn/lach-huyen-cua-ngo-ket-noi-hang-hai-quoc-te-cua-mien-bac-post998112.html) | Trích đoạn. Khu này đang xây thêm bến; cập nhật số và năm trước khi phát hành |
+| KT-16 | "Năm 2025, các cảng biển ở Hải Phòng có hơn 8 triệu TEU qua cảng." | [Nhân Dân](https://nhandan.vn/khep-lai-mot-nam-tang-truong-an-tuong-post934417.html), [Báo Hải Phòng](https://baohaiphong.vn/dong-luc-nao-giup-cang-bien-hai-phong-but-toc-manh-me-545478.html) | Trích đoạn. Không ghi mức tăng, vì các báo ghi khác nhau |
+| KT-17 | "Cát Lái là bến cảng container đông nhất Việt Nam, nếu tính riêng từng bến cảng." | [Việt Nam News, 2025](https://vietnamnews.vn/economy/1730326/tan-cang-cai-mep-international-terminal-surpasses-two-million-teus-for-the-third-time.html) | Trích đoạn, gián tiếp: bài ghi cảng khác đứng thứ hai sau Cát Lái. Giữ vế "nếu tính riêng từng bến cảng" |
 
 ### 8.3 Số liệu đã tìm nhưng không dùng
 
 | Nội dung | Vì sao |
 | --- | --- |
+| Tỉ lệ container xuất nhập khẩu cả nước qua Cát Lái (**KT-18, đã bỏ**, không dùng lại mã) | Các nguồn ghi 28%, gần 40%, khoảng 50% hoặc hơn 1/3, mỗi nơi tính một kiểu ([77b](77b-kiem-chung-cang-container.md)) |
 | Sản lượng cả năm của Cái Mép – Thị Vải | Nguồn đếm khác phạm vi: gần 6,3 triệu TEU qua tàu mẹ trong 10 tháng 2025, [Lloyd's List](https://www.lloydslist.com/LL1158062/31-Cai-Mep-Vietnam) ghi 7.605.205 TEU cho 2025, có bài ước gần 13 triệu. **Chưa có nguồn** chốt |
 | Sản lượng riêng của Cát Lái | Các trang ghi từ 5 đến 6,5 triệu TEU, không dẫn số chính thức. **Chưa có nguồn** |
 | Cát Lái nằm bên sông nào | **Chưa có nguồn** nói rõ trong kết quả tìm được |
@@ -277,14 +276,13 @@ Cần **một chuyên gia logistics hoặc hàng hải**, ngoài các tiến sĩ
 - **Mạng của phiên chặn:** moc.gov.vn, nhandan.vn, vietnamnews.vn, logistics.gov.vn, lloydslist.com, porteconomicsmanagement.org, transportgeography.org, unctad.org, worldbank.org, cbs.nl, arxiv.org, ukpandi.com, playablesradar.com, poki.com, crazygames.com, mobidictum.com.
 - **Trang từ chối truy cập tự động:** thuvienphapluat.vn.
 
-Phiên kiểm chứng cần mở được các trang này, và nên tìm thêm: danh mục bến cảng theo Quyết định 505/QĐ-BXD ngày 17/4/2026, số liệu của Cục Hàng hải và Đường thủy Việt Nam, giáo trình khai thác cảng của Đại học Hàng hải Việt Nam.
+Chuyên gia cần mở những trang còn dùng làm nguồn ở bảng trên, và nên tìm thêm: danh mục bến cảng theo Quyết định 505/QĐ-BXD ngày 17/4/2026, số liệu của Cục Hàng hải và Đường thủy Việt Nam, giáo trình khai thác cảng của Đại học Hàng hải Việt Nam.
 
 ## 9. Việc cần quyết trước G0
 
 | Việc | Ai quyết | Đề xuất |
 | --- | --- | --- |
 | Ngân sách, thời hạn, studio được mời | Chủ dự án | Chưa có đề xuất |
-| Ngưỡng quay lại ngày 1 và ngày 7 | ADMIN | 12% / 4% (mục 6.3) |
 | Nhiều người cùng đạt 3000 điểm | Tiến sĩ thiết kế game | Chấp nhận hoà ở bản đầu, xem số liệu thử nghiệm mềm rồi chỉnh |
-| Tên tiếng Việt của *reach stacker* | Chuyên gia logistics hoặc hàng hải | Tạm dùng "xe nâng chụp" |
+| Tên tiếng Việt của *reach stacker* và *straddle carrier* | Chuyên gia logistics hoặc hàng hải | "Xe nâng container có cần" và "xe nâng ôm container" |
 | Lượt chơi thật của thể loại trên Game9K | ADMIN | Lấy từ trang quản trị |
