@@ -6342,6 +6342,10 @@ const it: Catalogue = {
         "Come funziona la classifica",
     "lb.page.podium":
         "Top 3 di oggi in {game}",
+    "owngame.g9k-forest-reveal.title":
+        "Chip colora il bosco",
+    "owngame.g9k-grid-reveal.title":
+        "Chip: griglia segreta",
 };
 
 export default it;
