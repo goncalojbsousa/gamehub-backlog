@@ -14,6 +14,7 @@ import { cleanLoadout, isOwned, ownedIds } from '../../src/lib/chip-items/unlock
 import { factsFrom } from '../../src/lib/chip-items/facts';
 import { MAX_LEVEL } from '../../src/lib/gamification/rules';
 import { SKILL_ROTATION } from '../../src/lib/daily/server';
+import { firstsOf, isFirstOfCategory } from '../../src/lib/chip/firsts';
 import { CHIP_ASK_COPY_EN, CHIP_ASK_COPY_VI } from '../../src/components/chip-ask/copy';
 import { GARAGE_COPY_VI } from '../../src/app/[lang]/chip/garage/copy';
 
@@ -103,6 +104,20 @@ test('every skill of the daily challenge has its "why", at most 20 words', () =>
         for (const s of SKILL_ROTATION) assert.ok(c.ask.why[s], s);
         for (const line of [...Object.values(c.ask.why), ...Object.values(c.ask.tripWhy)]) assert.ok(line.split(/\s+/).length <= 20, line);
     }
+});
+
+test('the logbook: one line per new category and skill, from the play history, oldest first', () => {
+    const g = (gameSlug: string, at: string, category: string | null, skill: string | null) => ({ gameSlug, title: gameSlug, at, category, skill });
+    const lines = firstsOf([g('b', '2026-12-21T00:00:00Z', 'puzzle', 'MATH'), g('a', '2026-12-20T00:00:00Z', 'puzzle', 'LOGIC'), g('c', '2026-12-22T00:00:00Z', 'racing', 'LOGIC'), g('d', '2026-12-22T01:00:00Z', 'cards', null)]);
+    assert.deepEqual(lines.map((l) => `${l.kind}:${l.id}:${l.gameSlug}`), ['game:puzzle:a', 'skill:LOGIC:a', 'skill:MATH:b', 'game:racing:c'], 'no line for card games (A1)');
+    // The result card's line holds whether or not this round has reached the server.
+    assert.ok(isFirstOfCategory(lines, 'sports', 'x'));
+    assert.ok(isFirstOfCategory(lines, 'puzzle', 'a'));
+    assert.ok(!isFirstOfCategory(lines, 'puzzle', 'b'));
+    assert.ok(!isFirstOfCategory([], 'cards', 'd'));
+    // Only finished rounds count, and only the player reads their own.
+    assert.match(read('src/lib/chip/firsts-server.ts'), /rounds: \{ gt: 0 \}/);
+    assert.match(read('src/app/api/chip/firsts/route.ts'), /resolveWriter\(request, null\)/);
 });
 
 test('light and out of the way: loaded after the page, never while a round is played', () => {

@@ -31,6 +31,12 @@ const fr: ChipAskCopy = {
         opened: 'Tout juste ouvert',
         trick: 'Chip a appris un nouveau tour.',
     },
+    log: {
+        lead: 'Tes premières fois, notées par Chip.',
+        game: 'Première partie : {name}',
+        skill: 'Premier entraînement : {name}',
+        empty: 'Termine une manche et le carnet aura sa première ligne.',
+    },
     kit: {
         title: 'Kit de départ 9KShip',
         lead: 'La mallette que Chip a préparée pour toi. Gratuite et la même pour tous.',

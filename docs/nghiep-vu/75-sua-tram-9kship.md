@@ -1,6 +1,6 @@
 # 75 · Sửa trạm 9KShip
 
-Chủ dự án duyệt hướng ngày 22/12/2026. Nhánh `claude/chip-9kship-station`. **Bản đầu, chờ chủ dự án duyệt ảnh.** Không có SQL, không có bảng mới.
+Chủ dự án duyệt hướng ngày 22/12/2026. Nhánh `claude/chip-9kship-station`. Chủ dự án đã duyệt ảnh phần trạm (22/12/2026); các phần thêm sau đang chờ duyệt ảnh. Không có SQL, không có bảng mới.
 
 Cùng ngày, chủ dự án duyệt thêm (qua phiên cha) bốn phần, làm chung PR: **thẻ "Chip nhờ"** (mục 7), **Bộ khởi hành 9KShip** (mục 8), **màn lên cấp** (mục 9), **cặp kính hiển vi và kính thiên văn** (món 3 và 4 ở mục 3).
 
@@ -37,7 +37,7 @@ Mã: `src/lib/chip/station.ts`. Thứ tự trong bảng là thứ tự trên tra
 
 | # | id | Món | Mốc | Mở gì | Loại |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `lights` | Đèn trạm | Chơi xong game đầu tiên | Thử thách hôm nay (`/daily`) | Lối đi nhanh |
+| 1 | `lights` | Đèn trạm | Chơi game đầu tiên | Thử thách hôm nay (`/daily`) | Lối đi nhanh |
 | 2 | `radio` | Đài vô tuyến | Cấp 2 (100 XP) | Nhóm bạn và gia đình (`/friends`) | Lối đi nhanh |
 | 3 | `microscope` | Kính hiển vi | 3 game khác nhau | Game Giọt Nước Ao (`/play/g9k-pond-drop`, tài liệu 74) | Lối đi nhanh |
 | 4 | `telescope` | Kính thiên văn | 5 game khác nhau, **hoặc** xong Bộ khởi hành (mục 8) | Hẹn giờ thiên văn: hiện tên và ngày của cuộc hẹn gần nhất (`/events/sky/<id>`); thêm link Hệ Mặt Trời của tàu (`/journey/system`) | Lối đi nhanh |
@@ -68,6 +68,8 @@ Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đ
 
 **Món tiếp theo** là món chưa sửa có tỉ lệ hoàn thành cao nhất; bằng nhau thì theo thứ tự bảng. Cùng số liệu luôn cho cùng món.
 
+**Ghim món:** ở thẻ của món chưa sửa có nút "📌 Ghim món này". Món đã ghim luôn đứng ở thẻ cho tới khi sửa xong hoặc bỏ ghim. Ghim không tiêu gì, không đổi mốc, chỉ đổi món hiển thị; nhớ trên máy ở IndexedDB `chipPin:<playerId>`.
+
 ## 5. Luật
 
 - Không trường giá, không tiền tệ, không "tiêu". Test chặn các chữ này trong mã, giống Garage.
@@ -96,7 +98,7 @@ Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đ
 | `tools/screens/station-shots.cjs` | Chụp ảnh với người chơi giả, không mạng |
 | `tests/player/chip-ask.test.ts`, `tests/player/chip-station.test.ts`, `tests/mobile/chip-station.test.mjs` | Test luật, số "còn lại", hình, chữ; test trên trình duyệt |
 
-- **Ngân sách tải:** `/chip/station` 174,1/175 kB gzip (sát trần: thêm gì nữa phải tải lười); `/` 185,0/190; `/chip` 171,8/175; `/play/[id]` 189,9/210.
+- **Ngân sách tải:** `/chip/station` 169,6/175 kB gzip (chữ và danh mục Garage tải sau); `/` 185,0/190; `/chip` 171,8/175; `/play/[id]` 190,0/210.
 
 ## 7. Thẻ "Chip nhờ"
 
@@ -132,6 +134,14 @@ Vali đồ nghề của Chip. **Miễn phí, ai cũng nhận như nhau, không b
 - **Đủ mốc là có đồ,** dù chưa mở vali. Mở vali chỉ là khoảnh khắc: nắp bật, từng món bay về chỗ kèm một câu, nút "Cất vào trạm". Giảm chuyển động thì chỉ hiện danh sách. Máy nhớ đã cất ở IndexedDB `chipKit:<playerId>`.
 - Không giá, không "giá trị", không đồng hồ, không may rủi, không món nào làm mạnh hơn. Gọi là "bộ" hoặc "vali".
 
+### 8.1 Sổ tay hành trình: "Lần đầu chơi"
+
+- Mỗi lần đầu chơi xong một lượt game thuộc **thể loại** mới hoặc **kỹ năng** mới (`GameCuration.primarySkill`), sổ có một dòng: "Lần đầu chơi game: Giải đố", kèm tên game và ngày.
+- **Tính lại từ lịch sử chơi** (`PlayerGameStat`, chỉ game đã xong ít nhất một lượt), không lưu gì thêm, không SQL: `src/lib/chip/firsts.ts`, `GET /api/chip/firsts` (chỉ người chơi đọc được sổ của mình). Ngày ghi trong sổ là ngày đầu tiên mở game đó.
+- **Ở trạm:** sổ hiện khi Bộ khởi hành đã đủ mốc. Sáu dòng mới nhất, phần cũ gấp lại.
+- **Trên thẻ kết quả:** một dòng, chỉ ở lượt đầu tiên của game đó trên máy.
+- Không ghi dòng cho hai thể loại "bài" và "mạt chược" (luật A1). Không chấm đỏ, không nút nhận, không đếm "còn thiếu".
+
 ## 9. Màn lên cấp
 
 Trước đây Game9K chưa có hiệu ứng lên cấp nào (đã tìm trong mã), nên đây là màn duy nhất.
@@ -160,14 +170,20 @@ Số liệu trong ảnh là người chơi giả lập.
 | Chip nhờ, trang chủ | ![](anh/75-chip-nho-390.webp) | ![](anh/75-chip-nho-1440.webp) |
 | Vali đóng, thấy trước 4 món | ![](anh/75-vali-dong-390.webp) | ![](anh/75-vali-dong-1440.webp) |
 | Vali đang mở | ![](anh/75-vali-dang-mo-390.webp) | ![](anh/75-vali-dang-mo-1440.webp) |
+| Sổ tay hành trình | ![](anh/75-so-tay-390.webp) | ![](anh/75-so-tay-1440.webp) |
+| Ghim món | ![](anh/75-ghim-390.webp) | ![](anh/75-ghim-1440.webp) |
 | Màn lên cấp | ![](anh/75-len-cap-390.webp) | ![](anh/75-len-cap-1440.webp) |
 
-## 11. Chờ chủ dự án chọn
+## 11. Chủ dự án đã chốt (22/12/2026, qua phiên cha)
 
-| # | Câu hỏi | Bản đầu đang làm | Cách khác |
-| --- | --- | --- | --- |
-| 1 | Bảy món là "lối đi nhanh" tới trang vốn đã mở. Có ổn không? | Có, và ghi rõ trên trang | Chỉ giữ ba món "mở thật", trạm sẽ rất ít món |
-| 2 | Cho người chơi **chọn món muốn sửa trước**? | Chưa làm | **Ghim mục tiêu:** chạm "Theo dõi món này" để thẻ tiến độ luôn hiện món đó. Không tiêu gì, mốc giữ nguyên, chỉ đổi món hiển thị. Đề xuất làm ở đợt 2 vì cho cảm giác tự chọn như Strain mà không cần tiền tệ |
-| 3 | Chỗ đặt | Trang riêng `/chip/station`, thêm một tab "Trạm" | Một khu trong `/chip/home` (trang đó đã dài và sát ngân sách tải) |
-| 4 | Trạm chung cho nhóm Gia đình | Chưa làm | Đợt sau; cần cách giữ món đã sửa khi nhóm thêm người |
-| 5 | Khăn, nhãn và sổ mới trong Bộ khởi hành | Vẽ mới ba món, danh mục từ 38 lên 41 | Dùng khăn xanh có sẵn (nhưng ai cũng có từ đầu, nên vali sẽ không cho gì) |
+1. Giữ "lối đi nhanh": món nào dẫn tới trang vốn đã mở thì chỉ thêm lối đi, ghi rõ trên trang.
+2. Làm ghim món muốn sửa trước (mục 4). Đã làm trong PR này.
+3. Giữ trang riêng `/chip/station`.
+4. Trạm chung cho nhóm Gia đình: để sau (mục 12).
+
+**Còn chờ duyệt:** ba món mới của Bộ khởi hành trong Garage (khăn hành trình, nhãn 9KShip, sổ tay), và ảnh các phần ở mục 7 tới 9.
+
+## 12. Để sau
+
+- **Trạm chung cho nhóm Gia đình.** Cần cách giữ món đã sửa khi nhóm thêm người, vì mục tiêu của nhóm tăng theo số thành viên.
+- **Bản tin hành trình** (chủ dự án duyệt 22/12/2026, làm ở PR sau). Xong một chặng thì Chip gom các dòng "Lần đầu chơi" và kỷ lục của chặng thành một trang báo, chia sẻ bằng thẻ chia sẻ đã có, bấm vào thì tới trang Hành trình. Khung trang báo là thành phần dùng chung với "Tin Giọt Nước" của Giọt Nước Ao, dự kiến ở `src/components/newspaper/`.

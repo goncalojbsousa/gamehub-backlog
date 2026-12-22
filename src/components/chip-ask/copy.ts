@@ -41,6 +41,12 @@ const vi = {
         opened: 'Vừa mở',
         trick: 'Chip học được trò mới.',
     },
+    log: {
+        lead: 'Những lần đầu tiên của bạn, Chip ghi lại giúp.',
+        game: 'Lần đầu chơi game: {name}',
+        skill: 'Lần đầu tập: {name}',
+        empty: 'Chơi xong một lượt là sổ có dòng đầu tiên.',
+    },
     kit: {
         title: 'Bộ khởi hành 9KShip',
         lead: 'Vali đồ nghề Chip soạn cho bạn, miễn phí, ai cũng nhận như nhau.',
@@ -86,6 +92,12 @@ const en: typeof vi = {
         title: 'Level up!',
         opened: 'Just opened',
         trick: 'Chip learned a new trick.',
+    },
+    log: {
+        lead: 'Your first times, written down by Chip.',
+        game: 'First time playing: {name}',
+        skill: 'First time training: {name}',
+        empty: 'Finish one round and the book gets its first line.',
     },
     kit: {
         title: '9KShip starter kit',

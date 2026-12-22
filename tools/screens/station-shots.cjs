@@ -45,7 +45,18 @@ const SHOTS = [
         ['kit', size, { look: 'starter-kit', kit: 1750, name: 'kit-opening' }],
         ['kit', size, { look: 'starter-kit', kit: 3200, name: 'kit-open' }],
         ['half', size, { level: true, name: 'level-up' }],
+        ['kit', size, { look: 'logbook', name: 'logbook' }],
+        ['half', size, { pin: 'star-map', name: 'pin' }],
     ]),
+];
+const first = (kind, id, gameSlug, title, day) => ({ kind, id, gameSlug, title, at: `2026-12-${day}T05:00:00Z` });
+const FIRSTS = [
+    first('game', 'puzzle', 'g9k-gap-chuoi', 'Gấp Chuỗi', 19),
+    first('skill', 'LOGIC', 'g9k-gap-chuoi', 'Gấp Chuỗi', 19),
+    first('game', 'arcade', 'g9k-ban-sao', 'Bắn sao', 20),
+    first('skill', 'REFLEX', 'g9k-ban-sao', 'Bắn sao', 20),
+    first('skill', 'MATH', 'g9k-tinh-nham', 'Tính nhẩm 60 giây', 21),
+    first('game', '2048', 'g9k-2048', 'Ghép số 2048', 22),
 ];
 const DAY = {
     challenge: { day: '2026-12-22', gameSlug: 'g9k-gap-chuoi', goal: 'ROUNDS', target: 3, skill: 'LOGIC' },
@@ -81,7 +92,7 @@ async function levelUp(page) {
     const browser = await chromium.launch();
     const one = async ([stage, size, o = {}]) => {
         const s = STAGES[stage];
-        const { page, errors } = await open(browser, BASE, `${o.lang ? `/${o.lang}` : ''}${o.path ?? '/chip/station'}`, SIZES[size], !!o.dark, s.done, s.percent, { ...s.over, daily: DAY });
+        const { page, errors } = await open(browser, BASE, `${o.lang ? `/${o.lang}` : ''}${o.path ?? '/chip/station'}`, SIZES[size], !!o.dark, s.done, s.percent, { ...s.over, daily: DAY, firsts: FIRSTS });
         if (o.look) {
             const box = page.getByTestId(o.look);
             await box.waitFor();
@@ -90,6 +101,10 @@ async function levelUp(page) {
         if (o.kit) {
             await page.getByRole('button', { name: 'Mở vali' }).click();
             await page.waitForTimeout(o.kit);
+        }
+        if (o.pin) {
+            await page.locator(`button[data-piece=${o.pin}]`).click();
+            await page.getByRole('button', { name: 'Ghim món này' }).click();
         }
         if (o.piece) await page.locator(`button[data-piece=${o.piece}]`).click();
         if (o.level) await levelUp(page);

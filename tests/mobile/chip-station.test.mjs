@@ -125,6 +125,61 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('pin a piece: the card shows it first, also after a reload; unpin gives the closest again', async () => {
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 34, numbers(540, 7, 2, 520));
+            try {
+                const panel = page.getByTestId('station-panel');
+                await page.locator('button[data-piece=star-map]').click();
+                await panel.getByRole('button', { name: 'Ghim món này' }).click();
+                assert.match(await panel.innerText(), /Món bạn ghim/i);
+                await page.reload({ waitUntil: 'networkidle' });
+                await panel.getByRole('button', { name: 'Bỏ ghim' }).waitFor();
+                assert.match(await panel.innerText(), /Bàn bản đồ sao/);
+                assert.match(await count(page), /^6\/10/, 'a pin mends nothing');
+                await panel.getByRole('button', { name: 'Bỏ ghim' }).click();
+                assert.match(await panel.innerText(), /Mô hình Hệ Mặt Trời/);
+                assert.deepEqual(errors, []);
+            } finally {
+                await page.close();
+            }
+        });
+
+        test('a real round: nothing while it runs; on the result card the first-time line, then the new level, once', async () => {
+            // Settle a level-1 player on this device, then play.
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 1, numbers(90, 1, 0, 20));
+            try {
+                const id = await page.evaluate(() => new Promise((done) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const g = o.result.transaction('identity').objectStore('identity').get('guest'); g.onsuccess = () => done(g.result.playerId); }; }));
+                const me = (level, totalXp) => ({ playerId: id, status: 'GUEST', level, currentStreak: 1, longestStreak: 1, lastActiveDay: null, today: { day: '2026-12-22', rounds: 1, playMs: 0, challengeDone: false }, totalXp, stats: { gamesPlayed: 1, personalBests: 0, qualifiedReferrals: 0 } });
+                await page.route('**/api/player/me', (r) => r.fulfill({ json: me(1, 90) }));
+                await page.route('**/api/chip/firsts', (r) => r.fulfill({ json: { firsts: [{ kind: 'game', id: 'racing', gameSlug: 'x', title: 'X', at: '2026-12-20T00:00:00Z' }] } }));
+                await page.reload({ waitUntil: 'networkidle' });
+                await page.route('**/api/player/me', (r) => r.fulfill({ json: me(2, 120) }));
+                await page.goto(`${BASE}/play/g9k-2048`, { waitUntil: 'load' });
+                await page.locator('iframe[src*="/g/"]').waitFor({ timeout: 30_000 });
+                await page.waitForTimeout(2500);
+                const up = page.getByTestId('level-up');
+                assert.equal(await up.count(), 0, 'not while the game is on');
+                assert.equal(await page.getByTestId('chip-asks').count(), 0);
+                const end = () => page.frames().find((f) => f.url().includes('/g/')).evaluate(() => parent.postMessage({ type: 'g9k:round_end', score: 500 }, '*'));
+                await end();
+                await up.waitFor({ timeout: 15_000 });
+                await page.keyboard.press('Escape');
+                assert.equal(await up.count(), 0);
+                assert.equal(await page.getByTestId('result-card').count(), 1, 'Esc closed the level screen, not the card');
+                assert.match(await page.getByTestId('first-time').innerText(), /Lần đầu chơi game: /);
+                await page.getByTestId('result-play-again').click();
+                await page.waitForTimeout(700);
+                await end();
+                await page.getByTestId('result-card').waitFor();
+                await page.waitForTimeout(1200);
+                assert.equal(await up.count(), 0, 'once per level');
+                assert.equal(await page.getByTestId('first-time').count(), 0, 'once per game');
+                assert.deepEqual(errors, []);
+            } finally {
+                await page.close();
+            }
+        });
+
         test('a piece mended since the last visit is marked; without the numbers the room stays as it was', async () => {
             const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 0, numbers(20, 1, 0, 20));
             try {

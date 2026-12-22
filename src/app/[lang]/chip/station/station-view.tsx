@@ -25,16 +25,18 @@ import { levelForXp, levelTitleKey } from '@/src/lib/gamification/rules';
 import { ITEMS, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
 import { chipLayers, cleanLoadout, DEFAULT_LOADOUT, fittedParts, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
-import { cleanSeen, garageItemsAt, leftOf, mendedIds, nextPiece, PIECE_IDS, PIECES, ROOM, shareOf, stationKey, type PieceDef, type PieceId, type StationFacts } from '@/src/lib/chip/station';
+import { cleanSeen, leftOf, mendedIds, nextPiece, pinKey, PIECE_IDS, PIECES, ROOM, shareOf, stationKey, type PieceDef, type PieceId, type StationFacts } from '@/src/lib/chip/station';
 import type { AstroEvent } from '@/src/lib/astro/events';
-import { fill, useGarageCopy } from '../garage/copy';
-import { conditionText } from '../garage/condition';
 import { useStationCopy } from './copy';
 
 // "Chip nhờ" and the starter kit load after the room.
 const AskCards = dynamic(() => import('@/src/components/chip-ask/ask-cards').then((m) => m.AskCards), { ssr: false });
+const Logbook = dynamic(() => import('@/src/components/chip-ask/logbook').then((m) => m.Logbook), { ssr: false });
+const Mark = dynamic(() => import('./garage-bits').then((m) => m.Mark), { ssr: false });
+const GarageItems = dynamic(() => import('./garage-bits').then((m) => m.GarageItems), { ssr: false });
 const StarterKit = dynamic(() => import('@/src/components/chip-ask/starter-kit').then((m) => m.StarterKit), { ssr: false });
 
+const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all));
 const ART = '/brand/chip-station';
 const CARD = 'rounded-2xl border border-border_detail bg-color_sec';
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
@@ -56,7 +58,6 @@ const CHIP_BOX = [216, 432, 150, 158] as const;
 
 export function StationView({ sky }: { sky: SkyEvent[] }) {
     const c = useStationCopy();
-    const g = useGarageCopy();
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -70,6 +71,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     /** Pieces this device had shown before this visit; undefined until read, null on a first visit. */
     const [seen, setSeen] = useState<PieceId[] | null | undefined>(undefined);
     const [waited, setWaited] = useState(false);
+    /** The piece the player wants to see first on the card (§4); it changes nothing else. */
+    const [pinned, setPinned] = useState<PieceId | null>(null);
     const [picked, setPicked] = useState<PieceId | null>(null);
     const [event, setEvent] = useState<SkyEvent | null>(sky[0] ?? null);
     const panel = useRef<HTMLElement>(null);
@@ -88,6 +91,9 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
         getMeta<unknown>(stationKey(playerId))
             .then((raw) => live && setSeen(raw === null ? null : cleanSeen(raw)))
             .catch(() => live && setSeen(null));
+        getMeta<unknown>(pinKey(playerId))
+            .then((raw) => live && setPinned(cleanSeen([raw])[0] ?? null))
+            .catch(() => undefined);
         getMeta<unknown>(loadoutKey(playerId))
             .then((raw) => live && setSaved(raw))
             .catch(() => undefined);
@@ -128,7 +134,11 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     }, [ready, playerId, mendedKey]);
 
     const isNew = (id: PieceId) => ready && Array.isArray(seen) && mended.has(id) && !seen.includes(id);
-    const next = ready ? nextPiece(facts) : null;
+    const next = ready ? nextPiece(facts, pinned) : null;
+    const pin = (id: PieceId | null) => {
+        setPinned(id);
+        if (playerId) void setMeta(pinKey(playerId), id).catch(() => undefined);
+    };
     const shown = PIECES.find((p) => p.id === picked) ?? next;
 
     const owned = useMemo(() => ownedIds(facts), [facts]);
@@ -196,6 +206,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
         <>
             <AskCards where="station" journey={journey} />
             <StarterKit done={facts.asksDone} />
+            {/* The kit brings the book. */}
+            {owned.has('shelf-logbook') ? <Logbook /> : null}
         </>
     ) : null;
 
@@ -276,7 +288,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                 ) : null}
                                 {shown ? (
                                     <PieceCard
-                                        kicker={mended.has(shown.id) ? status(shown) : shown.id === next?.id ? c.next : c.broken}
+                                        kicker={mended.has(shown.id) ? status(shown) : shown.id === next?.id ? (pinned === shown.id ? `📌 ${c.pinned}` : c.next) : c.broken}
                                         name={c.pieces[shown.id].name}
                                         say={c.pieces[shown.id].say}
                                         art={`${ART}/${shown.id}${mended.has(shown.id) ? '' : '-broken'}.svg`}
@@ -286,7 +298,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                                 <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
                                                     {/* Without the numbers there is no honest "left": show the mark only. */}
                                                     {ready ? <span className="text-lg font-bold text-color_text" data-testid="station-left">{leftText(shown)}</span> : null}
-                                                    <span className="text-color_text_sec">{shown.id === 'lights' ? c.firstGame : conditionText(g, { id: shown.id, kind: 'display', unlock: shown.mark }, facts)}</span>
+                                                    <span className="text-color_text_sec">{shown.id === 'lights' ? c.firstGame : <Mark p={shown} facts={facts} />}</span>
                                                 </p>
                                                 {ready ? <Bar share={shareOf(shown, facts)} className="mt-1.5 h-2.5" /> : null}
                                             </div>
@@ -304,6 +316,11 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                                 ▶ {c.play}
                                             </Link>
                                         )}
+                                        {ready && !mended.has(shown.id) ? (
+                                            <button type="button" onClick={() => pin(pinned === shown.id ? null : shown.id)} aria-pressed={pinned === shown.id} className={`mt-1 min-h-11 rounded-xl px-2 text-sm font-semibold text-color_accent hover:underline ${FOCUS}`}>
+                                                📌 {pinned === shown.id ? c.unpin : c.pin}
+                                            </button>
+                                        ) : null}
                                         {shown.id === 'telescope' && mended.has('telescope') ? (
                                             <Link href="/journey/system" className={`mt-1 flex min-h-11 items-center justify-center text-sm font-semibold text-color_accent hover:underline ${FOCUS}`}>
                                                 {t('j2.system.title')} ›
@@ -311,7 +328,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                         ) : null}
                                         {shown.id === 'telescope' || shown.id === 'microscope' ? <p className="mt-2 pe-14 text-sm text-color_text lg:pe-0">🦊 {c.pair}</p> : null}
                                         {/* Under the button, so it stays on the first screen of a phone. */}
-                                        <Notes c={c} p={shown} items={garageItemsAt(shown.mark).map((id) => g.items[id]?.name ?? id)} />
+                                        <Notes c={c} p={shown} />
                                     </PieceCard>
                                 ) : (
                                     <>
@@ -429,11 +446,11 @@ function Opens({ c, p, door }: { c: C; p: PieceDef; door: string }) {
 }
 
 /** Said plainly: a page behind a quick way was open to everyone all along. */
-function Notes({ c, p, items }: { c: C; p: PieceDef; items: string[] }) {
+function Notes({ c, p }: { c: C; p: PieceDef }) {
     return (
         <div className="mt-2 pe-14 text-xs text-color_text_sec lg:pe-0">
             {p.opens === 'shortcut' ? <p>{c.shortcutNote}</p> : null}
-            {items.length ? <p>{fill(c.garage, { items: items.join(', ') })}</p> : null}
+            <GarageItems p={p} text={c.garage} />
         </div>
     );
 }

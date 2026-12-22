@@ -106,6 +106,14 @@ test('the microscope and the telescope: a drop of water and the sky, and the kit
     for (const c of [STATION_COPY_VI, STATION_COPY_EN]) assert.match(c.pair, /giọt nước|drop of water/);
 });
 
+test('a pinned piece comes first on the card until it is mended, and changes nothing else', () => {
+    const f = player({ xp: 60, games: 1 });
+    assert.notEqual(nextPiece(f)?.id, 'car-bay');
+    assert.equal(nextPiece(f, 'car-bay')?.id, 'car-bay');
+    assert.equal(nextPiece(f, 'lights')?.id, nextPiece(f)?.id, 'already mended: the closest one again');
+    assert.equal(nextPiece(player(ALL), 'car-bay'), null);
+});
+
 test('the station reads the player’s own ship, whose percent cannot fall when a group grows', () => {
     // Why not the family ship: the same XP is a smaller share of a bigger group's target.
     assert.ok(viewJourney('GROUP', 900, 3, []).percent < viewJourney('GROUP', 900, 2, []).percent);

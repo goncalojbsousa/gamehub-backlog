@@ -31,6 +31,12 @@ const zh: ChipAskCopy = {
         opened: '刚刚开放',
         trick: 'Chip 学会了新本领。',
     },
+    log: {
+        lead: 'Chip 替你记下的每个第一次。',
+        game: '第一次玩：{name}',
+        skill: '第一次锻炼：{name}',
+        empty: '玩完一局，手册就有第一行了。',
+    },
     kit: {
         title: '9KShip 启程套装',
         lead: 'Chip 为你准备的工具箱，免费，每个人都一样。',

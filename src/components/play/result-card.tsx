@@ -32,6 +32,8 @@ const ChipNavigator = dynamic(() => import('@/src/components/play/chip-navigator
 });
 // The level-up screen (doc 75 §9): only with this card, so never while a round is played.
 const LevelUpHost = dynamic(() => import('@/src/components/chip-ask/level-up-host').then((m) => m.LevelUpHost), { ssr: false });
+// "Lần đầu chơi…" (doc 75 §8.1): one line, loaded with the card.
+const FirstTime = dynamic(() => import('@/src/components/chip-ask/first-time').then((m) => m.FirstTime), { ssr: false });
 const NAVI_LINE_ID = 'chip-navigator-line';
 
 /** What Chip hoa tiêu needs from the play screen (read when the round ends). */
@@ -83,6 +85,8 @@ interface ResultCardProps {
     lowerIsBetter?: boolean;
     /** S12: asks the day's board for "top X% today". */
     gameSlug?: string;
+    /** The game's category, for "Lần đầu chơi…". */
+    category?: string;
     /** Bảng xếp hạng: opens the game's board (beside or under the game). */
     onOpenBoard?: () => void;
     /** D3b: ask a guest "Bạn bao nhiêu tuổi?" on this card (device only). */
@@ -260,6 +264,8 @@ export function ResultCard(props: ResultCardProps) {
                 </div>
                 {/* N6: XP this round gave to the group nearest its goal (signed in only; hides itself with no group). */}
                 {props.pinSlug ? <GroupContribution /> : null}
+
+                {props.gameSlug && props.category ? <FirstTime gameSlug={props.gameSlug} category={props.category} /> : null}
 
                 {nav ? (
                     <ChipNavigator

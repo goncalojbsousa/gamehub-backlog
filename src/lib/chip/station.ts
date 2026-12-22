@@ -110,8 +110,13 @@ export function shareOf(p: PieceDef, f: StationFacts): number {
     return Math.max(0, Math.min(0.99, 1 - left / need));
 }
 
-/** The piece closest to done; equal ones in page order. null when the station is finished. */
-export function nextPiece(f: StationFacts): PieceDef | null {
+/**
+ * The piece the card shows: the one the player pinned while it is not mended, else the closest to
+ * done; equal ones in page order. null when the station is finished. A pin only changes this.
+ */
+export function nextPiece(f: StationFacts, pinned: PieceId | null = null): PieceDef | null {
+    const wanted = PIECES.find((p) => p.id === pinned);
+    if (wanted && !isMended(wanted, f)) return wanted;
     let best: PieceDef | null = null;
     let top = -1;
     for (const p of PIECES) {
@@ -156,3 +161,6 @@ export function openedByLevels(from: number, to: number): { pieces: PieceId[]; i
 
 /** The Garage items inside the starter kit (§8); the fourth thing is the telescope above. */
 export const KIT_ITEMS: readonly string[] = garageItemsAt({ kind: 'asks', count: KIT_ASKS });
+
+/** Device key of the piece the player pinned to the card. */
+export const pinKey = (playerId: string) => `chipPin:${playerId}`;

@@ -31,6 +31,12 @@ const ja: ChipAskCopy = {
         opened: '開いたもの',
         trick: 'Chipが新しいわざをおぼえた。',
     },
+    log: {
+        lead: 'はじめてのことをChipが書きとめたよ。',
+        game: 'はじめて遊んだ：{name}',
+        skill: 'はじめて練習した：{name}',
+        empty: '1回遊び終えると、最初の1行が入るよ。',
+    },
     kit: {
         title: '9KShip出発キット',
         lead: 'Chipが用意した道具かばん。無料で、だれでも同じ中身。',

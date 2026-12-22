@@ -31,6 +31,12 @@ const ko: ChipAskCopy = {
         opened: '방금 열림',
         trick: 'Chip이 새 재주를 배웠어.',
     },
+    log: {
+        lead: '처음 해 본 일들을 Chip이 적어 뒀어.',
+        game: '처음 한 게임: {name}',
+        skill: '처음 연습: {name}',
+        empty: '한 판을 끝내면 수첩에 첫 줄이 생겨.',
+    },
     kit: {
         title: '9KShip 출발 키트',
         lead: 'Chip이 챙겨 준 공구 가방이야. 무료이고 모두에게 똑같아.',
