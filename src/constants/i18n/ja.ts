@@ -6346,6 +6346,20 @@ const ja: Catalogue = {
         "Chip の森ぬりえ",
     "owngame.g9k-grid-reveal.title":
         "Chip のお絵かきロジック",
+    "home.shelf.updated":
+        "あなたへのアップデート",
+    "home.updated.badge":
+        "新バージョン",
+    "home.updated.today":
+        "今日",
+    "home.updated.yesterday":
+        "昨日",
+    "home.updated.daysAgo":
+        "{n}日前",
+    "devlog.play.whatsNew":
+        "新着情報",
+    "devlog.play.version":
+        "バージョン {version}",
 };
 
 export default ja;

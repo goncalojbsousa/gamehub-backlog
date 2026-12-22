@@ -6346,6 +6346,20 @@ const pt: Catalogue = {
         "Chip colore a floresta",
     "owngame.g9k-grid-reveal.title":
         "Chip: grade secreta",
+    "home.shelf.updated":
+        "Atualizados para você",
+    "home.updated.badge":
+        "Nova versão",
+    "home.updated.today":
+        "Hoje",
+    "home.updated.yesterday":
+        "Ontem",
+    "home.updated.daysAgo":
+        "Há {n} dias",
+    "devlog.play.whatsNew":
+        "Novidades",
+    "devlog.play.version":
+        "Versão {version}",
 };
 
 export default pt;

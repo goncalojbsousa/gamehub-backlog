@@ -37,6 +37,11 @@ import {
 import { vnDay } from "@/src/lib/player/ids";
 import type { Lobby } from "@/src/lib/shelves/lobby";
 import { GameRail } from "./game-rail";
+import dynamic from "next/dynamic";
+
+// Doc 71 · "Có bản mới cho bạn": per player, from the server, so it loads after
+// the page and adds nothing to the first bundle; it renders nothing until it has games.
+const UpdatedForYou = dynamic(() => import("./updated-for-you").then((m) => m.UpdatedForYou), { ssr: false });
 
 const CONTINUE_SIZE = 12;
 /** Every game's taste is 0.5: the server's order with the day's discovery picks. */
@@ -189,6 +194,8 @@ export function HomeShelves({
           />
         </div>
       ) : null}
+      {/* Doc 71: right under "Chơi tiếp"; nothing at all for a player without a new version. */}
+      {identity && !identity.ephemeral ? <UpdatedForYou className={`${box} mb-5 sm:mb-8`} /> : null}
       {daily ? <div className="mb-5 sm:mb-8">{daily}</div> : null}
       <div className={box}>
         <GameRail

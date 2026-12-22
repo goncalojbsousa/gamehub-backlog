@@ -17,7 +17,20 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md).
  */
-export const ownGames: PlayComboGame[] = [
+/**
+ * An own game in the list below. `updatedOn` and `updateNote` (doc 71, kệ "Có bản
+ * mới cho bạn") stand in for a studio's live build: set both when a new version
+ * of the game ships, and the game shows on the shelf of everyone who really
+ * played it before that moment, for 30 days. `updatedOn` is a Vietnam time,
+ * e.g. '2026-12-23T10:00:00+07:00'; `updateNote` says in at most 120 characters
+ * what the player will see, in Vietnamese and English. Leave both out otherwise.
+ */
+export interface OwnGame extends PlayComboGame {
+    updatedOn?: string;
+    updateNote?: { vi: string; en: string };
+}
+
+export const ownGames: OwnGame[] = [
     {
         id: 'g9k-lat-the',
         title: 'Lật thẻ trí nhớ',

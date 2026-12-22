@@ -6348,6 +6348,20 @@ const vi = {
         "Chip Tô Rừng",
     "owngame.g9k-grid-reveal.title":
         "Chip Tranh Ô Số",
+    "home.shelf.updated":
+        "Có bản mới cho bạn",
+    "home.updated.badge":
+        "Bản mới",
+    "home.updated.today":
+        "Hôm nay",
+    "home.updated.yesterday":
+        "Hôm qua",
+    "home.updated.daysAgo":
+        "{n} ngày trước",
+    "devlog.play.whatsNew":
+        "Có gì mới",
+    "devlog.play.version":
+        "Bản {version}",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -6346,6 +6346,20 @@ const ko: Catalogue = {
         "Chip 숲 색칠",
     "owngame.g9k-grid-reveal.title":
         "Chip 네모 로직",
+    "home.shelf.updated":
+        "새 버전이 나왔어요",
+    "home.updated.badge":
+        "새 버전",
+    "home.updated.today":
+        "오늘",
+    "home.updated.yesterday":
+        "어제",
+    "home.updated.daysAgo":
+        "{n}일 전",
+    "devlog.play.whatsNew":
+        "새로운 점",
+    "devlog.play.version":
+        "버전 {version}",
 };
 
 export default ko;

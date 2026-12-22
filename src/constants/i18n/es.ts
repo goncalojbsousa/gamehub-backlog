@@ -6346,6 +6346,20 @@ const es: Catalogue = {
         "Chip colorea el bosque",
     "owngame.g9k-grid-reveal.title":
         "Chip: cuadrícula oculta",
+    "home.shelf.updated":
+        "Actualizados para ti",
+    "home.updated.badge":
+        "Nueva versión",
+    "home.updated.today":
+        "Hoy",
+    "home.updated.yesterday":
+        "Ayer",
+    "home.updated.daysAgo":
+        "Hace {n} días",
+    "devlog.play.whatsNew":
+        "Novedades",
+    "devlog.play.version":
+        "Versión {version}",
 };
 
 export default es;

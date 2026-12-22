@@ -6346,6 +6346,20 @@ const it: Catalogue = {
         "Chip colora il bosco",
     "owngame.g9k-grid-reveal.title":
         "Chip: griglia segreta",
+    "home.shelf.updated":
+        "Aggiornati per te",
+    "home.updated.badge":
+        "Nuova versione",
+    "home.updated.today":
+        "Oggi",
+    "home.updated.yesterday":
+        "Ieri",
+    "home.updated.daysAgo":
+        "{n} giorni fa",
+    "devlog.play.whatsNew":
+        "Novità",
+    "devlog.play.version":
+        "Versione {version}",
 };
 
 export default it;

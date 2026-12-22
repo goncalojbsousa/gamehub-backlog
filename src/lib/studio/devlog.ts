@@ -5,7 +5,8 @@
  */
 import { prisma } from '@/src/lib/prisma';
 import { cachedRead } from '@/src/lib/cachedRead';
-import { isStudioSlug } from '@/src/lib/catalog/shared';
+import { CATALOG_TAG, isStudioSlug } from '@/src/lib/catalog/shared';
+import { FIRST_BUILD_NOTE } from './builds';
 import { DEVLOG_NEXT, DEVLOG_PER_30_DAYS, DEVLOG_SHOWN, cleanDevlog, devlogProblems, type DevlogAction, type DevlogEntry, type DevlogProblem, type DevlogStatus, type PublicDevlog } from './devlog-rules';
 
 /** Revalidated when a note is published or hidden. */
@@ -140,4 +141,35 @@ const readPublic = cachedRead(
 
 export async function publicDevlogs(slug: string): Promise<PublicDevlog[]> {
     return isStudioSlug(slug) ? readPublic(slug) : [];
+}
+
+/** Doc 71 · "Có gì mới": the note of the build players get now, when it is an update (not build #1, not put back by a rollback). */
+export interface ReleaseNote {
+    version: string;
+    note: string;
+    liveAt: string;
+}
+
+const readRelease = cachedRead(
+    'game-release-note',
+    async (slug: string): Promise<ReleaseNote | null> => {
+        const game = await prisma.catalogGame.findUnique({ where: { slug }, select: { active: true, submissionId: true } });
+        if (!game?.active || !game.submissionId) return null;
+        const builds = await prisma.gameBuild.findMany({
+            where: { submissionId: game.submissionId, status: { in: ['LIVE', 'ROLLED_BACK'] } },
+            select: { number: true, status: true, version: true, changeNote: true, liveAt: true },
+        });
+        const live = builds.find((b) => b.status === 'LIVE');
+        if (!live?.liveAt || live.number <= 1 || live.changeNote === FIRST_BUILD_NOTE) return null;
+        if (builds.some((b) => b.status === 'ROLLED_BACK' && b.number > live.number)) return null;
+        return { version: live.version, note: live.changeNote, liveAt: live.liveAt.toISOString() };
+    },
+    () => null,
+    ['game-release-note-v1'],
+    // A build going live or being rolled back revalidates the catalogue tag.
+    { revalidate: 600, tags: [CATALOG_TAG], timeoutMs: 2500 },
+);
+
+export async function publicReleaseNote(slug: string): Promise<ReleaseNote | null> {
+    return isStudioSlug(slug) ? readRelease(slug) : null;
 }

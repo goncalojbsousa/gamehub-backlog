@@ -6346,6 +6346,20 @@ const fr: Catalogue = {
         "Chip colorie la forêt",
     "owngame.g9k-grid-reveal.title":
         "Chip : grille mystère",
+    "home.shelf.updated":
+        "Mis à jour pour vous",
+    "home.updated.badge":
+        "Nouvelle version",
+    "home.updated.today":
+        "Aujourd'hui",
+    "home.updated.yesterday":
+        "Hier",
+    "home.updated.daysAgo":
+        "Il y a {n} jours",
+    "devlog.play.whatsNew":
+        "Nouveautés",
+    "devlog.play.version":
+        "Version {version}",
 };
 
 export default fr;

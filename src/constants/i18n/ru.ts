@@ -6346,6 +6346,20 @@ const ru: Catalogue = {
         "Chip раскрашивает лес",
     "owngame.g9k-grid-reveal.title":
         "Chip: картинка по числам",
+    "home.shelf.updated":
+        "Обновления для вас",
+    "home.updated.badge":
+        "Новая версия",
+    "home.updated.today":
+        "Сегодня",
+    "home.updated.yesterday":
+        "Вчера",
+    "home.updated.daysAgo":
+        "{n} дн. назад",
+    "devlog.play.whatsNew":
+        "Что нового",
+    "devlog.play.version":
+        "Версия {version}",
 };
 
 export default ru;

@@ -6346,6 +6346,20 @@ const ar: Catalogue = {
         "Chip يلوّن الغابة",
     "owngame.g9k-grid-reveal.title":
         "شبكة Chip المخفية",
+    "home.shelf.updated":
+        "تحديثات لك",
+    "home.updated.badge":
+        "إصدار جديد",
+    "home.updated.today":
+        "اليوم",
+    "home.updated.yesterday":
+        "أمس",
+    "home.updated.daysAgo":
+        "قبل {n} أيام",
+    "devlog.play.whatsNew":
+        "ما الجديد",
+    "devlog.play.version":
+        "الإصدار {version}",
 };
 
 export default ar;
