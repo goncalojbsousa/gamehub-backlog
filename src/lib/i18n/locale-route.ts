@@ -40,6 +40,9 @@ export function localeAction({ pathname, search, chosen, redirected, bot, docume
     if (pathname.startsWith('/_') || !isLocalizablePath(pathname)) return { type: 'next', locale: null, path: pathname };
     const split = splitLocalePath(pathname);
     if (split.prefixed) {
+        // Next writes a page's own share picture as /vi/s/<code>/opengraph-image. Served there, not redirected: a
+        // preview crawler may not follow a redirect to a picture.
+        if (split.locale === defaultLocale && split.path.endsWith('/opengraph-image')) return { type: 'next', locale: defaultLocale, path: split.path };
         if (split.locale === defaultLocale) return { type: 'redirect', status: 308, to: `${split.path}${search}`, once: false };
         return { type: 'next', locale: split.locale, path: split.path };
     }

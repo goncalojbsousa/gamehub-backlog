@@ -13,12 +13,23 @@ export async function loadFont(text: string): Promise<ArrayBuffer | null> {
     }
 }
 
+/** The picture formats next/og can draw, by their first bytes; it throws on WebP and AVIF. */
+export function drawable(bytes: Uint8Array): string | null {
+    const head = String.fromCharCode(...bytes.subarray(0, 4));
+    if (head === '\x89PNG') return 'image/png';
+    if (head.startsWith('\xff\xd8\xff')) return 'image/jpeg';
+    if (head === 'GIF8') return 'image/gif';
+    return null;
+}
+
+/** A picture as a data URL, or null (unreachable, or a format next/og cannot draw): the card then goes without it. */
 export async function loadImage(url: string): Promise<string | null> {
     try {
         const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
         if (!res.ok) return null;
-        const type = res.headers.get('content-type') ?? 'image/jpeg';
-        return `data:${type};base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`;
+        const bytes = Buffer.from(await res.arrayBuffer());
+        const type = drawable(bytes);
+        return type && `data:${type};base64,${bytes.toString('base64')}`;
     } catch {
         return null;
     }

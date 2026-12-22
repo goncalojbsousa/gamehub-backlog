@@ -7,7 +7,8 @@ import { translations } from '@/src/constants/translations';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { cardImageUrl, categoryLabel, isRemovedGame, LORE_REMOVED_IDS } from '@/src/data/playcombo';
+import { categoryLabel, isRemovedGame, LORE_REMOVED_IDS } from '@/src/data/playcombo';
+import { shareCover } from '@/src/lib/og/cover';
 import { findAnyGame, findGame, gameCredit, isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
 import { isSelectedGame } from '@/src/data/playcombo-games';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
@@ -72,7 +73,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const locale = langParam(p);
     const game = (await resolve(param, [findGame]))?.game;
     if (!game) return { title: `${pageText(locale, 'notFound.title')} | Game9K`, robots: { index: false, follow: true } };
-    const image = cardImageUrl(game.image, 600);
+    const image = shareCover(game.image);
     return pageMeta({
         title: game.title,
         // The page's language first, then the game's own blurb, often in English.
@@ -80,7 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         path: playHref(game.id, game.title),
         locale,
         // Covers are square or 4:3: the small card shows them whole.
-        images: [{ url: image || DEFAULT_OG_IMAGE.url, alt: game.title }],
+        images: [image ? { ...image, alt: game.title } : DEFAULT_OG_IMAGE],
         card: 'summary',
         // An older game still opens from its link, but only the selection is offered to search engines.
         // A game an admin took off the shelf shows other games instead: not for the index either.

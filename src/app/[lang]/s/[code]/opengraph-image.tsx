@@ -1,9 +1,9 @@
 import { ImageResponse } from 'next/og';
-import { cardImageUrl } from '@/src/data/playcombo';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
 import { requestBase, shareCopy, shareGame } from '@/src/lib/share/meta';
 import { loadFont, loadImage } from '@/src/lib/og/assets';
+import { shareCover } from '@/src/lib/og/cover';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapImage } from '@/src/lib/recap/card';
 import { journeyCard } from '@/src/lib/share/journey';
@@ -49,8 +49,11 @@ export default async function Image({ params }: { params: Promise<{ code: string
     const copy = await shareCopy(link);
     const score = link?.score !== null && link?.score !== undefined && link.kind !== 'GAME' ? link.score.toLocaleString('vi-VN') : null;
     const headline = link?.kind === 'CHALLENGE' ? 'Bạn vượt được không?' : score ? 'điểm' : 'Chơi ngay, không cần cài đặt';
-    const cover = game?.image ? await loadImage(new URL(cardImageUrl(game.image, 600), await requestBase()).toString()) : null;
-    const text = `GAME9K điểm ${copy.gameTitle ?? ''} ${score ?? ''} ${headline} ${link?.nickname ?? 'Bạn của bạn'} thách bạn 0123456789.`;
+    const picture = game ? shareCover(game.image) : null;
+    const cover = picture ? await loadImage(new URL(picture.url, await requestBase()).toString()) : null;
+    const name = copy.gameTitle ?? 'Hơn 1.970 game chọn lọc';
+    // Every letter the card may show: the font is fetched with these only.
+    const text = `GAME9K điểm Chơi ngay, không cần cài đặt ${name} ${score ?? ''} ${headline} ${link?.nickname ?? 'Bạn của bạn'} thách bạn 0123456789.`;
     const font = await loadFont(text);
 
     return new ImageResponse(
@@ -65,7 +68,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
                             <div style={{ display: 'flex', fontSize: 34, color: '#bfdbfe' }}>{`${link.nickname ?? 'Bạn của bạn'} thách bạn`}</div>
                         ) : null}
                         <div style={{ display: 'flex', fontSize: copy.gameTitle && copy.gameTitle.length > 24 ? 52 : 64, lineHeight: 1.1, marginTop: 8 }}>
-                            {copy.gameTitle ?? 'Hơn 400 game chọn lọc'}
+                            {name}
                         </div>
                         {score ? (
                             <div style={{ display: 'flex', alignItems: 'baseline', marginTop: 24 }}>
