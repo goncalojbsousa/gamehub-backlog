@@ -100,7 +100,7 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 
 **Nút "Đi tới"** trên thẻ yêu cầu chuyển tới đúng tab, đưa loài hoặc nút cần dùng vào tầm nhìn và cho sáng viền vài giây. Trong lúc đó thẻ đổi sang một dòng hướng dẫn ngắn. Sao tự cộng khi làm xong, không có nút "Nhận", và không bao giờ bắt buộc bấm "Đi tới".
 
-**Thẻ mua ghi rõ trước và sau**, ví dụ "342 → 351/giây", cho cả nuôi đàn, đặc điểm và ống nhỏ giọt. Số sau đã tính mốc nhân đôi và mồi, nên khi thợ săn thiếu mồi, người chơi thấy ngay mua thêm không giúp gì.
+**Thẻ mua ghi rõ trước và sau**, ví dụ "342 → 351/giây", cho cả nuôi đàn, đặc điểm và dụng cụ. Số sau đã tính mốc nhân đôi và mồi, nên khi thợ săn thiếu mồi, người chơi thấy ngay mua thêm không giúp gì.
 
 **Thưởng tự vào chỗ:** xong yêu cầu thì sao bay từ thẻ lên ô sao ở góc trên. Không có nút nhận. Tab có việc mới chỉ có viền sáng nhẹ, tắt khi đã mở; không chấm đỏ, không số đếm.
 
@@ -122,11 +122,11 @@ Chủ dự án duyệt ngày 22/12/2026: tách hẳn hai thứ, tiêu không bao
 | Sao | **Đã kiếm** | Thứ duy nhất lên bảng xếp hạng. Không tiêu được |
 | Đặc điểm đã thấy, mốc lịch sử | **Đã kiếm** | Giữ mãi trên máy. Không mua được |
 | Bào nang | **Đã kiếm** | Giúp nuôi nhanh hơn. Không tiêu được, không cộng điểm |
-| Sinh khối | Để tiêu | Loại tiền duy nhất: nuôi đàn, tiến hoá đặc điểm, ống nhỏ giọt. Hết giọt thì bắt đầu lại |
+| Sinh khối | Để tiêu | Loại tiền duy nhất: nuôi đàn, tiến hoá đặc điểm, dụng cụ. Hết giọt thì bắt đầu lại |
 
 Không có tiền tệ thứ hai, không bán gì, không có nút bỏ qua thời gian.
 
-**Ống nhỏ giọt** là trợ lý tự cho ăn, mua và nâng bậc bằng sinh khối:
+**Pipet tự động** (trước gọi là ống nhỏ giọt) là trợ lý tự cho ăn, mua và nâng bậc bằng sinh khối:
 
 - Cứ 4 giây nhỏ một giọt. Sáu bậc, mỗi giọt bằng 1, 2, 4, 6, 8, 10 lần chạm. Bậc cao nhất thêm khoảng 15% sinh khối, nên đây là phần phụ, không phải cách chơi chính.
 - Không tính vào yêu cầu "chạm 15 lần". Mỗi giọt nước mới phải lắp lại.
@@ -138,7 +138,7 @@ Không có tiền tệ thứ hai, không bán gì, không có nút bỏ qua th�
 **Màn "Giọt thứ N"** hiện sau khi bấm "Nhỏ giọt mới", có tia sáng và vài ngôi sao bay, một nút duy nhất. Mọi con số đọc từ trạng thái thật:
 
 - Lợi ích: "Sinh khối nhờ bào nang ×1 → ×1,18".
-- **Làm lại từ đầu:** sinh khối, các đàn, đặc điểm và thích nghi, ống nhỏ giọt, yêu cầu và sao của giọt.
+- **Làm lại từ đầu:** sinh khối, các đàn, đặc điểm và thích nghi, dụng cụ trừ kính hiển vi, yêu cầu và sao của giọt.
 - **Giữ lại:** bào nang, sao nhiều nhất, sổ quan sát, mốc lịch sử.
 - **Mở mới:** nơi sống vừa đủ bào nang để mở, nếu có.
 - Máy bật giảm chuyển động (`prefers-reduced-motion`) thì không có tia và sao bay.
@@ -249,6 +249,41 @@ Tab "Bài viết" trong sổ quan sát, mở khi đã thấy 10 trong 40 đặc 
 | Khi hết nước hoặc hết mồi, sinh vật tí hon có luôn chết ngay không? | Khi khô dần, nhiều loài gấu nước co lại, mất gần hết nước và gần như ngừng hoạt động sống.<br>Didinium phóng sợi cực nhỏ làm tê liệt con mồi. Hết mồi, nó có thể kết bào nang để chờ. | Không. Nhiều loài gấu nước co lại khi khô dần, và Didinium có thể kết bào nang khi hết mồi. |
 | Lai hai giống tảo có tạo ra bản gen mới không? | Lai hai giống tảo: với mỗi gen, con nhận bản của một trong hai bên.<br>Đột biến xảy ra ngẫu nhiên khi bộ gen được sao chép. | Lai chủ yếu trộn lại các bản gen đã có. Bản gen mới phần lớn bắt đầu từ đột biến. |
 
+## 3h. Bàn thí nghiệm
+
+Năm dụng cụ có thật, nằm ở đầu tab Tiến hoá. Chạm vào dụng cụ thì mở thẻ nhỏ của nó, có nút nâng cấp và nút dùng ngay trên thẻ. Giọt nước vẫn sống trong lúc đó. Căn cứ khoa học: tài liệu 74b, mục 21. **Chờ tiến sĩ xác nhận cả mục này.**
+
+| Dụng cụ | Trong game làm gì | Giá từng bậc (sinh khối) |
+| --- | --- | --- |
+| Kính hiển vi | Mở nấc ×40, ×100, ×400; giữ qua các giọt | 60; 8.000; 400.000 |
+| Tủ ấm | Chỉnh 10–45 °C. Loài gặp nhiệt hợp lớn nhanh hơn 25%, 40%, 50%. Ngoài khoảng đó thì chậm | 30.000; 20 triệu; 5 tỉ |
+| Đèn UV | Chiếu ít: mất khoảng 10% số đàn, 1 đột biến. Chiếu nhiều: mất khoảng 50%, 6 đột biến. Tỉ lệ lợi hại không đổi | 150.000; 50 triệu |
+| Máy ly tâm | Tách tảo lục khỏi loài khác. Lần lai sau có 12 rồi 16 con thay vì 8, tỉ lệ gen không đổi | 1 triệu; 1 tỉ |
+| Pipet tự động | Tự nhỏ dưỡng chất mỗi 4 giây | như mục ống nhỏ giọt cũ |
+
+- **Món đầu tiên rẻ:** người chơi máy đủ 60 sinh khối trong nửa phút đầu. Có test.
+- **Ghi chú lần đầu:** mỗi dụng cụ một câu, tối đa hai dòng, nằm trên thẻ. Hết khi đã lắp và mở lại.
+- **Kiến thức** chỉ hiện ở trang đứng yên, sau dấu "?", kèm nguồn. Đèn UV có câu an toàn cho trẻ.
+- **Không có:** tiền khác ngoài sinh khối, vật phẩm bỏ qua thời gian, thưởng độ hiếm, đếm ngược, chấm đỏ, Chip. Có test giữ luật này.
+- **Người đang chơi bản cũ** giữ đủ ba nấc kính.
+
+**Nhiệt độ trong game (°C).** Nơi nguồn chỉ có một số thì lấy cộng trừ 2. "Quá nóng" chỉ điền khi 74b có nguồn; chỗ trống thì loài đó chỉ lớn chậm, không vơi đi.
+
+| Loài | Hợp | Quá nóng, đàn vơi dần tới một đàn |
+| --- | --- | --- |
+| Vi khuẩn | 25–30 | từ 37 |
+| Tảo lục | 25–28 | từ 39 |
+| Trùng giày | 28–31 | từ 37 |
+| Vi khuẩn lam | 23–35 | từ 42 |
+| Thể thực khuẩn | 25–30 | từ 37 |
+| Trùng roi xanh | 29–32 | chưa có nguồn |
+| Amip | 20–24 | chưa có nguồn |
+| Luân trùng | 18–22 | chưa có nguồn |
+| Didinium | 25–29 | chưa có nguồn |
+| Gấu nước | 18–22 | từ 37 |
+
+**Đơn giản hoá:** thể thực khuẩn tính theo vi khuẩn chủ; khoảng của vi khuẩn lam là của chi *Anabaena*; tốc độ, số đàn mất và số đột biến là của game; "vơi dần" gộp ngừng lớn, ngừng chia và chết làm một. Tách tảo khỏi vi khuẩn dựa trên cùng nguyên lý với trùng giày, chưa có nguồn riêng.
+
 ## 4. Nhịp chơi
 
 Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
@@ -332,7 +367,7 @@ Game không dùng chữ "Nobel" ở bất cứ đâu; link tiểu sử Koch ở 
 - **Thể thực khuẩn nằm chung nhóm với thợ săn** về luật. Chữ trong game dùng "lây vào" và "vật chủ".
 - **Vi khuẩn và thợ săn hợp môi trường nào** (lá mục, nhiều oxy) là chia nhóm cho dễ chơi.
 - **Không phải loài nào cũng kết bào nang.** Màn giọt mới chỉ nói "nhiều vi sinh vật".
-- **Ống nhỏ giọt** cho dưỡng chất làm mọi loài tăng, kể cả loài sống nhờ ánh nắng. Ngoài đời không đơn giản như vậy.
+- **Pipet tự động** cho dưỡng chất làm mọi loài tăng, kể cả loài sống nhờ ánh nắng. Ngoài đời không đơn giản như vậy.
 - **Khuôn mặt và kích thước** là cách điệu. Sổ quan sát có một dòng nói rõ. Thể thực khuẩn không có mặt vì không phải tế bào.
 
 ### Danh sách loài đã rà: có thật, sống trong nước ngọt

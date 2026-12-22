@@ -210,6 +210,23 @@
             hint: ['Trong phòng lai, mỗi con nhận bản gen từ đâu?', 'On the breeding page, where does each young get its genes from?'],
             a: ['Cần một trang nói con lai nhận gen từ đâu.', 'It needs a page on where the young get their genes.'], b: ['Cần một trang nói đột biến xảy ra khi nào.', 'It needs a page on when mutations happen.'] },
     };
+    // The lab bench. fact and src: doc 74b, section 21; rule: what is only this game's own arithmetic; tip: shown once, two lines at most.
+    var LAB = {
+        scope: { name: ['Kính hiển vi', 'Microscope'], short: ['Kính', 'Lens'], tip: ['Lắp nấc đầu tiên để thấy sinh vật đúng tỉ lệ.', 'Set up the first lens to see true sizes.'], steps: [['thấy những con lớn nhất', 'the biggest ones'], ['thấy trùng giày thật rõ', 'paramecia up close'], ['thấy cả vi khuẩn', 'even bacteria']],
+            fact: ['Kính hiển vi quang học dùng thấu kính để phóng to hình. ×400 nghĩa là hình trông to gấp 400 lần.', 'A light microscope uses lenses to enlarge the picture. ×400 means it looks 400 times bigger.'], src: 'OpenStax Microbiology 2.3', rule: ['Nấc phóng đã mở được giữ qua các giọt.', 'Powers once opened stay from drop to drop.'] },
+        heat: { name: ['Tủ ấm', 'Incubator'], short: ['Tủ ấm', 'Heat'], tip: ['Kéo nhiệt độ: xanh là hợp, xám là lớn chậm, đỏ là quá nóng.', 'Slide the heat: green suits, grey is slow, red is too hot.'],
+            fact: ['Mỗi loài lớn nhanh nhất trong một khoảng nhiệt. Lạnh hơn thì lớn chậm. Nóng quá thì protein hỏng, tế bào ngừng lớn rồi có thể chết.', 'Each species grows fastest in one range of heat. Colder, it grows slowly. Too hot, its proteins break, cells stop growing and may die.'], src: 'OpenStax Microbiology 9.4',
+            rule: ['Khoảng nhiệt lấy từ nhiều thí nghiệm khác nhau nên chỉ gần đúng. Tốc độ lớn là số của game. Nhóm nào chưa có nguồn về mức quá nóng thì trong game chỉ lớn chậm lại. Phage tính theo vi khuẩn chủ.', 'The ranges come from different experiments, so they are rough. Growth speeds are numbers of the game. A kind with no source for "too hot" only slows down. Phages follow their host.'] },
+        uv: { name: ['Đèn UV', 'UV lamp'], short: ['Đèn UV', 'UV'], tip: ['Chiếu nhiều thì thêm đột biến, nhưng nhiều tế bào chết hơn.', 'More light, more mutations, but more cells die.'], safe: ['Đèn UV thật hại mắt và da, chỉ người lớn được dùng.', 'A real UV lamp harms eyes and skin. Only for adults.'],
+            fact: ['Tia UV làm hỏng ADN. Chiếu nhiều thì phần lớn tế bào chết. Trong số còn sống có thêm đột biến: đa số không có tác dụng hoặc có hại, rất ít cái có lợi.', 'UV light damages DNA. With a lot of it most cells die. Those that live have more mutations: most do nothing or do harm, very few help.'], src: 'OpenStax Microbiology 13.2',
+            rule: ['Số đàn mất và số đột biến là của game. Trong game, đột biến có lợi được tăng lên cho dễ chơi.', 'Groups lost and mutations gained are numbers of the game, where helpful mutations are made more common.'] },
+        spin: { name: ['Máy ly tâm', 'Centrifuge'], short: ['Ly tâm', 'Spin'], tip: ['Quay để tách tảo lục khỏi các loài khác trước khi lai.', 'Spin to part green algae from other kinds before a cross.'],
+            fact: ['Quay nhanh thì hạt to hơn hoặc đặc hơn lắng xuống đáy trước. Nhờ vậy người ta tách được trùng giày khỏi vi khuẩn, dù không sạch hoàn toàn.', 'In a fast spin, bigger or denser particles reach the bottom first. That is how paramecia are parted from bacteria, though never perfectly.'], src: 'PMC10709023, PMC10029143',
+            rule: ['Máy chỉ tách các loài khác nhau, không chọn được con tốt hơn. Trong game, tảo sạch cho nhiều con hơn ở lần lai sau.', 'It parts different species and cannot pick better ones. In this game, clean algae give more young in the next cross.'] },
+        drip: { name: ['Pipet tự động', 'Automatic pipette'], short: ['Pipet', 'Pipette'], tip: ['Lắp pipet để nó tự nhỏ dưỡng chất thay cho bạn.', 'Set it up and it feeds the drop for you.'],
+            fact: ['Pipet hút và nhả một lượng nước rất nhỏ, gần như giống nhau mỗi lần.', 'A pipette takes up and lets out a tiny amount of water, almost the same every time.'], src: 'CDC, micropipette',
+            rule: ['Trong game, mỗi giọt nhỏ bằng vài lần chạm.', 'In this game each drop is worth a few taps.'] },
+    };
     var RANKS = [['Thư gửi Hội', 'Letter to the Society'], ['Bài báo', 'Article'], ['Bài được chọn lên bìa', 'Cover story']];
     var SIZE_NOTE = {
         phage: ['khoảng 0,2 µm (200 nm). Kính hiển vi quang học thường không thấy rõ hình, phải dùng kính hiển vi điện tử.', 'about 0.2 µm (200 nm). An ordinary light microscope cannot show its shape; it takes an electron microscope.'],
@@ -219,6 +236,6 @@
         rotifer: ['350–400 µm khi duỗi thẳng', '350–400 µm when stretched out'],
         tardigrade: ['khoảng 125 µm khi mới nở, 240 µm khi trưởng thành', 'about 125 µm when hatched, 240 µm as an adult'],
     };
-    root.PondText = { NOTES: NOTES, PAPERS: PAPERS, RANKS: RANKS, BREED: BREED, SIZE_NOTE: SIZE_NOTE, HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
+    root.PondText = { LAB: LAB, NOTES: NOTES, PAPERS: PAPERS, RANKS: RANKS, BREED: BREED, SIZE_NOTE: SIZE_NOTE, HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.PondText;
 })(typeof window !== 'undefined' ? window : globalThis);

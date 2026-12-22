@@ -75,8 +75,16 @@ for (const engine of ENGINES) {
             // The next note waits its turn, then both are gone by themselves.
             await g.page.waitForFunction(() => /viết bài khoa học đầu tiên/.test(document.getElementById('toast').textContent), null, { timeout: 6000 });
             await g.page.waitForSelector('#toast', { state: 'hidden', timeout: 5000 });
-            await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
-            assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
+            // The lab bench: every tool opens its small card, upgrades on the card and works there.
+            await g.page.click('.t-trait'); await layoutOk(g.page, 'bench');
+            for (const t of ['drip', 'heat', 'uv', 'spin']) {
+                await g.page.click('.tool-' + t); await g.page.click('.toolCard .buy');
+                assert.match(await g.page.locator('.toolCard .who i').textContent(), /bậc 1/, t + ' is set up'); await layoutOk(g.page, 'tool ' + t);
+            }
+            await g.page.click('.control .go'); await g.page.waitForSelector('.layers'); await layoutOk(g.page, 'spun');
+            await g.page.click('.tool-heat'); await g.page.locator('.heatLine input').fill('27'); await g.page.waitForSelector('.heatKind.best'); assert.equal(await g.page.textContent('.degrees'), '27 °C');
+            await g.page.click('.tool-uv'); await g.page.click('.dose.low'); await g.page.waitForFunction(() => /^Mất \d+ đàn\. Đột biến: /.test(document.querySelector('.toolSaid').textContent));
+            await g.page.click('.ask'); await layoutOk(g.page, 'what UV does'); assert.match(await g.page.textContent('.sheet'), /chỉ người lớn được dùng/); await g.page.click('.sheet .cta');
             for (const p of ['×40', '×100', '×400', '']) {
                 await g.page.click('#bScope'); assert.equal((await g.page.textContent('#bScope')).trim(), p, 'microscope power');
                 await layoutOk(g.page, 'scope ' + p);
@@ -89,7 +97,7 @@ for (const engine of ENGINES) {
             assert.match(await g.page.textContent('.odds p'), /1\/2 × 1\/2 = 1\/4/);
             if (size.name === 'phone' || size.name === 'laptop') { // the cross takes 12 seconds: once on each kind of screen
             await g.page.click('.sheet .cta'); await g.page.waitForSelector('.pairScene');
-            await g.page.waitForFunction(() => document.querySelectorAll('.genLine').length === 8, null, { timeout: 25000 }); await layoutOk(g.page, 'young');
+            await g.page.waitForFunction(() => document.querySelectorAll('.genLine').length === 12, null, { timeout: 25000 }); await layoutOk(g.page, 'young');
             await g.page.locator('.genLine').first().click(); await g.page.waitForSelector('.chart');
             }
             for (const t of ['paramecium', 'others']) { await g.page.click('.b-' + t); await layoutOk(g.page, 'breeding: ' + t); }

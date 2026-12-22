@@ -11,7 +11,7 @@ import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-pond-drop';
 const DIR = 'public/g/pond-drop/';
-const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.js', 'game.js'].map((f) => DIR + f);
+const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.js', 'lab.js', 'game.js'].map((f) => DIR + f);
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
@@ -54,13 +54,13 @@ test('one migration: shelf, all ages, score SDK, higher is better', () => {
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const page = read(FILES[0]);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../news-page.js', 'core.js', 'text.js', 'art.js', 'life.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../news-page.js', 'core.js', 'text.js', 'art.js', 'life.js', 'lab.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', '../news-page.css', ...scripts, ...fonts].map((f) => DIR + f);
     const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 330_000, `${raw} bytes`);
-    assert.ok(gz < 145_000, `${gz} bytes gzip`);
+    assert.ok(raw < 370_000, `${raw} bytes`);
+    assert.ok(gz < 160_000, `${gz} bytes gzip`);
 });
 
 test('no network, no outside address, nothing for sale, no lucky draw, no borrowed names', () => {
@@ -604,4 +604,72 @@ test('the news page is a shared part: text only, no network, no knowledge of the
     const js = read('public/g/news-page.js');
     assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|fetch|XMLHttp|PondCore|PondText|localStorage/); assert.match(js, /textContent = text/);
     assert.match(read(DIR + 'index.html'), /news-page\.css/);
+});
+
+// ─── The lab bench (doc 74, section 3h; facts in 74b, section 21) ───
+type Lab = { scope: number; heat: number; on: number; temp: number; warm: number; uv: number; spin: number; clean: number; told: Counts };
+type LabState = PaperState & { lab: Lab };
+type Tool = 'scope' | 'heat' | 'uv' | 'spin';
+const PL = P as unknown as {
+    LAB: Record<Tool, number[]>; HEAT: { min: number; max: number; every: number }; WARM: Record<string, [number, number, number]>; UV: Record<'low' | 'high', { level: number; kill: number; mutations: number }>; SPIN: number[];
+    fresh(): LabState; load(t: string): LabState; save(s: LabState, n: number): string; start(s: LabState, id: string): void; step(s: LabState, dt: number, r: () => number): Event[]; labCost(s: LabState, t: Tool): number | null; buyLab(s: LabState, t: Tool): boolean;
+    warmth(s: LabState, id: string): number; overheated(s: LabState, id: string): boolean; setHeat(s: LabState, on: number, temp: number): boolean; flash(s: LabState, d: string, r: () => number): { lost: number; events: Event[] } | null; spin(s: LabState): boolean; zygotes(s: LabState): number;
+};
+const XL = (X as unknown as { LAB: Record<string, Record<'name' | 'short' | 'tip' | 'fact' | 'rule', [string, string]> & { src: string; safe?: [string, string] }> }).LAB;
+function owner(): LabState { const s = PL.fresh(); s.bio = 1e12; for (const t of ['scope', 'heat', 'uv', 'spin'] as Tool[]) assert.ok(PL.buyLab(s, t)); for (const { id } of P.SPECIES) s.n[id] = 20; return s; }
+
+test('bench: bought only with biomass, the first step within a minute, later steps dearer', async () => {
+    const { playDrop } = await import('../../tools/games/pond-drop-sim.mjs');
+    for (const [t, c] of Object.entries(PL.LAB)) for (let i = 1; i < c.length; i++) assert.ok(c[i] > c[i - 1] * 10, t);
+    const first = Math.min(...Object.values(PL.LAB).map((c) => c[0])); assert.equal(first, PL.LAB.scope[0]);
+    const s = P.fresh(); playDrop(s, 60); assert.ok(s.total > first * 10, 'plenty left for the living kinds'); const q = P.fresh(); playDrop(q, 30); assert.ok(q.total > first, `${q.total}`);
+    const poor = PL.fresh(); assert.equal(PL.buyLab(poor, 'scope'), false); poor.bio = first; assert.ok(PL.buyLab(poor, 'scope')); assert.equal(poor.bio, 0); assert.equal(poor.cysts, 0);
+    const all = read(DIR + 'lab.js') + read(DIR + 'text.js') + read(DIR + 'game.js');
+    assert.doesNotMatch(all, /đá quý|gems?\b|kim cương|bỏ qua thời gian|skip time|siêu hiếm|legendary|\bepic\b|đếm ngược|countdown/i);
+    assert.doesNotMatch(read(DIR + 'lab.js'), /Chip\(|setInterval|badge|\.dot/, 'no Chip, no countdown, no red dot at the bench');
+});
+
+test('bench: each upgrade sits on its own tool, with one short note and a fact with its source', () => {
+    const js = read(DIR + 'lab.js'); assert.match(js, /head\.appendChild\(buy\)/);
+    for (const id of ['scope', 'heat', 'uv', 'spin', 'drip']) { const d = XL[id]; assert.ok(d.fact[0] && d.fact[1] && d.rule[0] && d.src, id); assert.ok(d.tip[0].length <= 70 && d.tip[1].length <= 70, `${id}: two lines at most`); }
+    assert.match(XL.uv.safe![0], /chỉ người lớn được dùng/); assert.match(XL.spin.fact[0], /to hơn hoặc đặc hơn/); assert.match(XL.spin.rule[0], /không chọn được con tốt hơn/); assert.match(XL.drip.fact[0], /gần như giống nhau/);
+    assert.match(js, /ask = k\.button\('ask', '\?', learn\)/, 'facts open on a still page only');
+});
+
+test('incubator: best inside the range, slow around it, fewer groups only where a source says too hot', () => {
+    const s = owner();
+    for (const { id } of P.SPECIES) {
+        const [from, to, hot] = PL.WARM[id]; assert.ok(from < to && (hot === 0 || hot > to), id);
+        PL.setHeat(s, 1, from); assert.equal(PL.warmth(s, id), 1.25); PL.setHeat(s, 1, to); assert.equal(PL.warmth(s, id), 1.25);
+        PL.setHeat(s, 1, from - 3); assert.ok(PL.warmth(s, id) < 1 && PL.warmth(s, id) >= 0.5, id); PL.setHeat(s, 1, 45); assert.equal(PL.overheated(s, id), hot > 0, id);
+        PL.setHeat(s, 0, 45); assert.equal(PL.warmth(s, id), 1, 'off changes nothing');
+    }
+    for (const id of ['euglena', 'amoeba', 'rotifer', 'didinium']) assert.equal(PL.WARM[id][2], 0, `${id}: no number in doc 74b`);
+    PL.setHeat(s, 1, 45); for (let t = 0; t < 400; t++) PL.step(s, 1, half);
+    assert.equal(s.n.bacteria, 1, 'dwindles, never dies out'); assert.equal(s.n.amoeba, 20); PL.setHeat(s, 1, 99); assert.equal(s.lab.temp, 45);
+});
+
+test('UV: more light, more mutations and more loss, with the usual odds', () => {
+    const low = owner(), high = owner(); assert.equal(PL.flash(high, 'high', half), null, 'needs the next step'); PL.buyLab(high, 'uv');
+    const a = PL.flash(low, 'low', half)!, b = PL.flash(high, 'high', half)!;
+    assert.ok(b.lost > a.lost * 3); assert.equal(a.events.length, 1); assert.equal(b.events.length, 6); assert.ok(b.events.every((e) => e.kind === 'neutral'));
+    for (let i = 0; i < 20; i++) PL.flash(high, 'high', half); assert.ok(Object.values(high.n).every((n) => n >= 1), 'every kind lives on');
+    // Flashing again and again does not pay: the drop makes less than before.
+    let seed = 5; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    const s = owner(); PL.buyLab(s, 'uv'); for (const { id } of P.SPECIES) s.n[id] = 60; const was = P.rate(s); for (let i = 0; i < 10; i++) PL.flash(s, 'high', rnd); assert.ok(P.rate(s) < was);
+});
+
+test('centrifuge: parts species, gives more young and never better odds', () => {
+    const s = owner(); assert.equal(PL.zygotes(s), 2); assert.ok(PL.spin(s)); assert.equal(PL.spin(s), false, 'one clean sample at a time'); assert.equal(PL.zygotes(s), 3);
+    const c = P as unknown as { cross(s: LabState, i: number, j: number): boolean }; let seed = 9; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    let good = 0, all = 0;
+    for (let i = 0; i < 600; i++) { s.breed.kids = null; s.breed.strains = [[1, 0, 0, 0], [0, 1, 0, 0]]; s.lab.clean = 0; PL.spin(s); assert.ok(c.cross(s, 0, 1)); PL.step(s, 13, rnd); assert.equal(s.breed.kids!.length, 12); assert.equal(s.lab.clean, 0); all += 12; good += s.breed.kids!.filter((k: number[]) => k[0] && k[1]).length; }
+    assert.ok(Math.abs(good / all - 0.25) < 0.02, String(good / all)); assert.equal(PL.load(PL.save(s, 1)).breed.kids!.length, 12);
+});
+
+test('bench: lenses stay, the other tools start over, and an older save keeps its lenses', () => {
+    const s = owner(); PL.setHeat(s, 1, 27); PL.spin(s); assert.deepEqual(PL.load(PL.save(s, 1)).lab, s.lab);
+    PL.start(s, 'pond'); assert.deepEqual([s.lab.scope, s.lab.heat, s.lab.on, s.lab.uv, s.lab.spin, s.lab.clean], [1, 0, 0, 0, 0, 0]);
+    const old = JSON.parse(PL.save(s, 1)); delete old.lab; assert.equal(PL.load(JSON.stringify(old)).lab.scope, 3); assert.equal(PL.fresh().lab.scope, 0);
+    const odd = JSON.parse(PL.save(owner(), 1)); odd.lab = { scope: 99, heat: -1, uv: 'x', spin: 1.7, temp: 900, clean: 5 }; const l = PL.load(JSON.stringify(odd)).lab; assert.deepEqual([l.scope, l.heat, l.uv, l.spin, l.on, l.clean], [3, 0, 0, 1, 0, 1]);
 });

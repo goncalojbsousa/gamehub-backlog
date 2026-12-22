@@ -211,15 +211,16 @@
             ctx.font = '800 15px "Baloo 2", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(um + ' µm', S.x, y - 9); ctx.fillStyle = '#0f4a4e'; ctx.fillText(um + ' µm', S.x, y - 9);
         }
         function tubeX() { return W < 480 ? Math.min(W / 2 + 104, W - 70) : R.x + Math.min(190, R.rx * 0.5); }
-        /** The dropper comes in from above; one lab tool, no face and no words. */
+        /** The automatic pipette comes in from above; one lab tool, no face and no words. */
         function drawTube() {
             var x = tubeX(), k = W < 480 ? 0.8 : 1.15, end = 72 * k;
             ctx.save(); ctx.translate(x, 0); ctx.scale(k, k); ctx.lineJoin = 'round';
-            ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(-9, 44); ctx.quadraticCurveTo(-8, 54, -3, 58); ctx.lineTo(-2.4, 72); ctx.lineTo(2.4, 72); ctx.lineTo(3, 58); ctx.quadraticCurveTo(8, 54, 9, 44); ctx.lineTo(9, -4); ctx.closePath();
-            ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#ffc542'; ctx.fillRect(-10, 72 - 50 * tubeFull, 20, 60); ctx.restore();
-            ctx.lineWidth = 2.6; ctx.strokeStyle = '#14595d'; ctx.stroke();
-            ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-4.5, 6); ctx.lineTo(-4.5, 40); ctx.stroke();
-            ctx.fillStyle = '#e0583c'; ctx.beginPath(); ctx.roundRect(-13, -16, 26, 26, 8); ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#8f2f1c'; ctx.stroke(); ctx.restore();
+            ctx.lineWidth = 2.6; ctx.strokeStyle = '#14595d';
+            ctx.beginPath(); ctx.moveTo(-6, 44); ctx.lineTo(6, 44); ctx.lineTo(2.4, 72); ctx.lineTo(-2.4, 72); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill(); // the clear tip
+            ctx.save(); ctx.clip(); ctx.fillStyle = '#ffc542'; ctx.fillRect(-8, 72 - 24 * tubeFull, 16, 30); ctx.restore(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(-13, -8); ctx.lineTo(-13, 26); ctx.lineTo(-7, 44); ctx.lineTo(7, 44); ctx.lineTo(13, 26); ctx.lineTo(13, -8); ctx.closePath(); ctx.fillStyle = '#fffdf6'; ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.roundRect(-8, 6, 16, 12, 3); ctx.fillStyle = '#cdeadb'; ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+            ctx.fillStyle = '#e0583c'; ctx.fillRect(-12, -8, 24, 7); ctx.restore();
             if (drip) { ctx.beginPath(); ctx.moveTo(drip.x, drip.y - 9); ctx.quadraticCurveTo(drip.x + 7, drip.y + 1, drip.x, drip.y + 5); ctx.quadraticCurveTo(drip.x - 7, drip.y + 1, drip.x, drip.y - 9); ctx.fillStyle = '#ffb92e'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#a86a00'; ctx.stroke(); }
             return end;
         }
