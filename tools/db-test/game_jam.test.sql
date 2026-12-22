@@ -294,13 +294,22 @@ begin
   exception when raise_exception then ok := sqlerrm = 'jam.admin_only'; end;
   if not ok then raise exception 'jam: non-admin published'; end if;
   -- Điểm sửa sau lần tính cuối: phải tính lại rồi mới công bố được.
+  -- PGlite chỉ đo tới mili giây (Postgres thật: micro giây): chờ để lần sửa chắc chắn muộn hơn scoredAt.
+  perform pg_sleep(0.01);
   update "JamScore" set "judgeScore" = 80 where "entryId" = e1 and "judgeId" = jdg1;
   ok := false;
   begin perform app_private.jam_publish('test-jam', adm);
   exception when raise_exception then ok := sqlerrm = 'jam.not_scored'; end;
   if not ok then raise exception 'jam: published with stale scores'; end if;
+  -- Kiểm chứng sau lần tính cuối cũng vậy.
+  perform app_private.jam_compute('test-jam', adm);
+  perform pg_sleep(0.01);
   -- Bài 2 trượt kiểm chứng: rời bảng xếp hạng, số liệu và kệ.
   update "JamEntry" set "factCheck" = 'FAIL', "factCheckNote" = 'Sai thứ tự các triều đại.', "factCheckedById" = jdg1 where id = e2;
+  ok := false;
+  begin perform app_private.jam_publish('test-jam', adm);
+  exception when raise_exception then ok := sqlerrm = 'jam.not_scored'; end;
+  if not ok then raise exception 'jam: published with a fact check after scoring'; end if;
   if exists (select 1 from app_private.jam_metrics(jam) where "entryId" = e2) then raise exception 'jam: failed entry still measured'; end if;
   perform app_private.jam_compute('test-jam', adm);
   select * into e from "JamEntry" where id = e2;
