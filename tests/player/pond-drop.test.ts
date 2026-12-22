@@ -390,7 +390,7 @@ test('microscope: three powers, true to scale, each kind only where its real siz
     for (const p of P.SCOPE) { const part = P.SCALE_BAR[p] / P.fieldOf(p); assert.ok(part > 0.2 && part < 0.5, `bar at x${p}`); }
     const doc = read(DOC);
     for (const id of ['paramecium', 'euglena', 'algae', 'rotifer', 'didinium']) assert.ok(doc.includes(`${P.SIZE[id][0]}–${P.SIZE[id][1]}`), `${id}: size in the document`);
-    assert.match(read(DIR + 'text.js'), /Kính hiển vi quang học không thấy được, phải dùng kính hiển vi điện tử/);
+    assert.match(read(DIR + 'text.js'), /Kính hiển vi quang học thường không thấy rõ hình, phải dùng kính hiển vi điện tử/);
 });
 
 test('first seen under the microscope: once per kind, only at a power that shows it, kept with its day', () => {

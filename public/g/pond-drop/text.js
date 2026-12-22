@@ -119,9 +119,9 @@
         herron: { year: '2019', who: 'Matthew Herron', id: 'algae', did: ['Cùng cộng sự nuôi tảo đơn bào chung với trùng giày săn mồi trong khoảng 750 thế hệ. Hai trong năm quần thể thành dạng nhiều tế bào.', 'With colleagues, kept single-celled algae with hunting paramecia for about 750 generations. Two of five populations became many-celled.'], means: ['Bị săn có thể là một lý do khiến sinh vật nhiều tế bào ra đời.', 'Being hunted may be one reason many-celled life began.'], src: 'Scientific Reports, 2019' },
     };
     var SIZE_NOTE = {
-        phage: ['khoảng 0,2 µm (200 nm). Kính hiển vi quang học không thấy được, phải dùng kính hiển vi điện tử.', 'about 0.2 µm (200 nm). A light microscope cannot show it; it takes an electron microscope.'],
-        cyano: ['mỗi tế bào khoảng 3 µm, chuỗi dài hơn nhiều', 'each cell about 3 µm, the chain much longer'],
-        bacteria: ['khoảng 2,5 µm', 'about 2.5 µm'],
+        phage: ['khoảng 0,2 µm (200 nm). Kính hiển vi quang học thường không thấy rõ hình, phải dùng kính hiển vi điện tử.', 'about 0.2 µm (200 nm). An ordinary light microscope cannot show its shape; it takes an electron microscope.'],
+        cyano: ['mỗi tế bào khoảng 4–6 µm, chuỗi dài hơn nhiều', 'each cell about 4–6 µm, the chain much longer'],
+        bacteria: ['khoảng 2–4 µm', 'about 2–4 µm'],
         amoeba: ['khoảng 500 µm khi đang bò', 'about 500 µm when crawling'],
         rotifer: ['350–400 µm khi duỗi thẳng', '350–400 µm when stretched out'],
         tardigrade: ['khoảng 125 µm khi mới nở, 240 µm khi trưởng thành', 'about 125 µm when hatched, 240 µm as an adult'],

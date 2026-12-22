@@ -165,16 +165,16 @@ Nút kính dưới nút tạm dừng đổi lần lượt: Toàn cảnh → ×40
 
 | Nhóm | Dài | Thấy ở | Ghi chú, **chờ tiến sĩ xác nhận** |
 | --- | --- | --- | --- |
-| Vi khuẩn | khoảng 2,5 µm | ×400 | Số đo của *E. coli* |
+| Vi khuẩn | khoảng 2–4 µm | ×400 | *P. fluorescens*: 3,1 ± 0,8 µm |
 | Tảo lục | 7–13 µm | ×100, ×400 | Số đo của *C. reinhardtii* |
 | Trùng giày | 140–311 µm | ×40, ×100 | Trung bình 242 µm |
-| Vi khuẩn lam | mỗi tế bào khoảng 3 µm; chuỗi vẽ chín tế bào | cả ba | Mới đọc trích đoạn |
+| Vi khuẩn lam | mỗi tế bào khoảng 4–6 µm; chuỗi vẽ ngắn, chín tế bào | cả ba | *A. cylindrica*; mới đọc trích đoạn |
 | Trùng roi xanh | 45–50 µm | cả ba | Chưa kể roi |
 | Amip | khoảng 500 µm | ×40 | Khi đang bò |
 | Luân trùng | 350–400 µm | ×40, ×100 | Khi duỗi thẳng; mới đọc trích đoạn |
 | Didinium | 80–200 µm | ×40, ×100 | Trung bình 126 µm |
 | Gấu nước | 125 µm khi mới nở, 240 µm khi trưởng thành | ×40, ×100 | Hình vẽ theo con trưởng thành |
-| Thể thực khuẩn | khoảng 0,2 µm | không thấy | Ở ×400 chỉ thấy dấu tích: một vi khuẩn vỡ ra |
+| Thể thực khuẩn | khoảng 0,2 µm | không hiện | Ở ×400 chỉ thấy dấu tích: một vi khuẩn vỡ ra |
 
 Nguồn của từng số ở tài liệu 74b, mục 18.
 
@@ -187,7 +187,7 @@ Bề rộng khung nhìn (1.400 µm ở ×40) là lựa chọn để vừa màn h
 - Càng đông thì nuôi thêm càng tốn: giá nhân với 1 + (số đàn / 300)². Ở 150 đàn là ×1,25, ở 300 đàn là ×2.
 - Đường cong không có điểm chặn. Người chơi luôn mua được nếu đủ sinh khối, và thanh mức đông không bao giờ đầy.
 - **Không làm giảm sinh khối đang có.** Nếu giảm, mua thêm có thể thành lỗ mà người chơi không gỡ được.
-- Câu hiện trên màn: "Thức ăn và chỗ ở có hạn, nên nuôi thêm tốn ×1,9".
+- Câu hiện trên màn: "Thức ăn và chỗ ở có hạn, nên đàn càng đông càng khó tăng. Trong game: nuôi thêm tốn ×1,9".
 - **Đơn giản hoá, chờ tiến sĩ xác nhận:** ngoài đời, sức chứa làm quần thể tăng chậm lại rồi dừng quanh một mức. Game chỉ làm phần chậm lại.
 
 ## 4. Nhịp chơi

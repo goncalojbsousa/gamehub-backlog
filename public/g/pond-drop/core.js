@@ -79,8 +79,8 @@
     // a curve without a wall, and nothing already living ever makes less.
     var ROOM = 300;
     // Real lengths in micrometres [from, to, as drawn], checked in doc 74b, section 18. The chain of
-    // cyanobacteria is drawn with nine cells of about 3 µm.
-    var SIZE = { bacteria: [2.5, 2.5, 2.5], algae: [7, 13, 10], paramecium: [140, 311, 242], cyano: [3, 3, 27], phage: [0.2, 0.2, 0.2], euglena: [45, 50, 47], amoeba: [500, 500, 500], rotifer: [350, 400, 375], didinium: [80, 200, 126], tardigrade: [125, 240, 240] };
+    // cyanobacteria is drawn short, with nine cells of about 4.5 µm.
+    var SIZE = { bacteria: [2, 4, 3.1], algae: [7, 13, 10], paramecium: [140, 311, 242], cyano: [4, 6, 40], phage: [0.2, 0.2, 0.2], euglena: [45, 50, 47], amoeba: [500, 500, 500], rotifer: [350, 400, 375], didinium: [80, 200, 126], tardigrade: [125, 240, 240] };
     var SCOPE = [40, 100, 400], FIELD = 1400; // at x40 the short side of the view is 1400 µm; x100 and x400 shrink it by the same ratio
     var SCALE_BAR = { 40: 500, 100: 200, 400: 50 }; // µm
     var MANY = 25; // groups needed to see how a kind reproduces (notebook)

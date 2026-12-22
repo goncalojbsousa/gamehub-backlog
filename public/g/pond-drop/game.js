@@ -72,7 +72,7 @@
         var p = life.scope(); waiting = []; note(tx(lensText[p]), 2.4); burstTold = false;
     };
     var burstTold = false;
-    life.onBurst = function () { if (burstTold) return; burstTold = true; later(T('Một vi khuẩn vỡ ra vì phage. Muốn thấy phage phải dùng kính hiển vi điện tử', 'A bacterium burst because of a phage. Seeing a phage takes an electron microscope')); };
+    life.onBurst = function () { if (burstTold) return; burstTold = true; later(T('Một vi khuẩn vỡ ra vì phage. Muốn thấy rõ phage phải dùng kính hiển vi điện tử', 'A bacterium burst because of a phage. Seeing a phage clearly takes an electron microscope')); };
     /** Notes wait for each other, so that none covers another. */
     var waiting = [];
     function later(text) { if (waiting.length < 8) waiting.push(text); }
@@ -147,7 +147,7 @@
         P.SPECIES.forEach(function (s) { var n = el('div', 'node'), p = pic(s.id, true, 54), c = el('small'); n.style.left = AT[s.id][0] + '%'; n.style.top = AT[s.id][1] + '%'; n.appendChild(p); n.appendChild(c); box.appendChild(n); w.nodes[s.id] = { pic: p, n: c, box: n }; });
         parent.appendChild(box);
         parent.appendChild(el('div', 'webKey', '<span><i style="background:#2f9e63"></i>' + T('Đủ mồi', 'Well fed') + '</span><span><i style="background:#e0583c"></i>' + T('Thiếu mồi', 'Short of prey') + '</span>'));
-        parent.appendChild(el('p', 'note', T('Mỗi đàn thợ săn cần ' + P.PREY_PER_HUNTER + ' đàn mồi. Thợ săn ăn no trả dưỡng chất lại cho nước, nên nhóm bị ăn tạo thêm tới 50% sinh khối.', 'Each group of hunters needs ' + P.PREY_PER_HUNTER + ' groups of prey. Well-fed hunters return nutrients to the water, so their prey makes up to 50% more.')));
+        parent.appendChild(el('p', 'note', T('Mỗi đàn thợ săn cần ' + P.PREY_PER_HUNTER + ' đàn mồi. Thợ săn ăn no trả dưỡng chất lại cho nước, nên nhóm bị ăn tạo thêm tới 50% sinh khối. Ngoài đời, khi quá đông, sinh vật lớn chậm lại: đó là sức chứa của môi trường.', 'Each group of hunters needs ' + P.PREY_PER_HUNTER + ' groups of prey. Well-fed hunters return nutrients to the water, so their prey makes up to 50% more. In nature, living things grow more slowly when crowded: the carrying capacity of a place.')));
         webs.push(w);
     }
     var side = $('web'); side.appendChild(el('h2', '', T('Giọt Nước Ao', 'Pond Drop'))); var where = el('p', 'where'); side.appendChild(where); side.appendChild(el('h3', '', T('Lưới thức ăn', 'Food web'))); foodWeb(side);
@@ -273,7 +273,7 @@
         var c = P.crowd(state), dear = P.crowdCost(P.groups(state));
         set(room.children[0], c < 0.25 ? T('Giọt nước còn thoáng', 'The drop has room') : c < 0.45 ? T('Giọt nước vừa đông', 'The drop is filling') : c < 0.6 ? T('Giọt nước đông', 'The drop is crowded') : T('Giọt nước rất đông', 'The drop is very crowded'));
         room.querySelector('i').style.transform = 'scaleX(' + c + ')'; room.classList.toggle('full', c >= 0.45);
-        set(room.lastChild, dear < 1.05 ? T('Thức ăn và chỗ ở còn nhiều', 'Plenty of food and space') : T('Thức ăn và chỗ ở có hạn, nên nuôi thêm tốn ', 'Food and space are limited, so growing costs ') + x(Math.round(dear * 10) / 10));
+        set(room.lastChild, dear < 1.05 ? T('Thức ăn và chỗ ở còn nhiều', 'Plenty of food and space') : T('Thức ăn và chỗ ở có hạn, nên đàn càng đông càng khó tăng. Trong game: nuôi thêm tốn ', 'Food and space are limited, so a bigger crowd grows with more difficulty. In this game growing costs ') + x(Math.round(dear * 10) / 10));
     }
     function starHtml() { return '<span>★</span><b>' + state.stars + '</b>'; }
     /** A tab with something new gets a soft edge, no red dot and no number; it goes once the tab is opened. */
