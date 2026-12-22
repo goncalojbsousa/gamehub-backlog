@@ -6662,6 +6662,8 @@ const en: Catalogue = {
         "Players’ choice",
     "jam.award.judges":
         "Judges’ picks",
+    "owngame.g9k-carbon-chain.title":
+        "Chip Builds Carbon Chains",
 };
 
 export default en;

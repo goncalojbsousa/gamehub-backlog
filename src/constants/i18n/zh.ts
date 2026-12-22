@@ -6662,6 +6662,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-carbon-chain.title":
+        "Chip 连接碳链",
 };
 
 export default zh;

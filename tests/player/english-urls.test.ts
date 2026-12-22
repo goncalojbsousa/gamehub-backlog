@@ -43,6 +43,7 @@ const APPROVED = new Set(
     press screenshots desktop phone dark texts release boilerplate
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
+    carbon
     taxi head top
     engine
     art life pond drop forest reveal grid animal shapes word words news page

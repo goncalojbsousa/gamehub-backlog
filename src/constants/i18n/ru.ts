@@ -6662,6 +6662,8 @@ const ru: Catalogue = {
         "Выбор игроков",
     "jam.award.judges":
         "Выбор жюри",
+    "owngame.g9k-carbon-chain.title":
+        "Chip собирает углеродные цепи",
 };
 
 export default ru;

@@ -6662,6 +6662,8 @@ const it: Catalogue = {
         "Scelta dei giocatori",
     "jam.award.judges":
         "Scelta della giuria",
+    "owngame.g9k-carbon-chain.title":
+        "Chip unisce catene di carbonio",
 };
 
 export default it;
