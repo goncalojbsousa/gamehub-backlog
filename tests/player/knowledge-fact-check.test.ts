@@ -108,10 +108,10 @@ test('own games: the build is the files, the shared kit is not part of it', () =
     for (const g of ownGames) assert.match(builds[g.url] ?? '', /^[0-9a-f]{16}$/, g.id);
     const dir = mkdtempSync(path.join(tmpdir(), 'g9k-builds-'));
     try {
-        for (const f of ['pond-drop', 'g9k.js', 'sudoku.html', 'sudoku.js', 'chess-ladder.html', 'chess-ladder.js', 'chess-core.js']) cpSync(path.join(ROOT, 'public/g', f), path.join(dir, 'g', f), { recursive: true });
+        for (const f of ['pond-drop', 'g9k.js', 'news-page.js', 'news-page.css', 'sudoku.html', 'sudoku.js', 'chess-ladder.html', 'chess-ladder.js', 'chess-core.js']) cpSync(path.join(ROOT, 'public/g', f), path.join(dir, 'g', f), { recursive: true });
         const before = ownGameBuilds(dir);
         const append = (f: string) => writeFileSync(path.join(dir, 'g', f), `${readFileSync(path.join(dir, 'g', f), 'utf8')}\n// x`);
-        append('g9k.js');
+        for (const f of ['g9k.js', 'news-page.js', 'news-page.css']) append(f);
         assert.deepEqual(ownGameBuilds(dir), before);
         append('pond-drop/text.js');
         append('chess-core.js');
@@ -121,6 +121,14 @@ test('own games: the build is the files, the shared kit is not part of it', () =
         assert.equal(after['/g/sudoku.html'], before['/g/sudoku.html']);
     } finally {
         rmSync(dir, { recursive: true });
+    }
+});
+
+test('the shared news page is only a frame: no sentence of its own, so it may stay out of a signed build', () => {
+    for (const f of ['news-page.js', 'news-page.css']) {
+        const code = read(`public/g/${f}`).replace(/\/\*[\s\S]*?\*\//g, '');
+        assert.doesNotMatch(code, /[^\x00-\x7F]/, `${f}: no Vietnamese text`);
+        for (const [, text] of code.matchAll(/'([^'\n]*)'/g)) assert.ok(text.trim().split(/\s+/).length <= 3, `${f}: "${text}" reads like a sentence`);
     }
 });
 

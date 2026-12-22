@@ -35,7 +35,9 @@ async function open(browser, size, state) {
     return { ctx, page, errors, rounds, outside };
 }
 async function layoutOk(page, label) {
-    await page.waitForTimeout(450); // let a card finish popping in
+    // A card pops in from 85% of its size: measure when that has really ended, however slow the machine is.
+    await page.waitForTimeout(150);
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
     const r = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth > innerWidth + 1,
         small: [...document.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return q.width > 0 && (q.width < 43.5 || q.height < 43.5); }).map((b) => b.id || b.className || b.textContent),
