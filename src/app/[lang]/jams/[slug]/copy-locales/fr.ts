@@ -40,6 +40,7 @@ const fr: JamCopy = {
         '40 jeux au plus. À 40, les inscriptions ferment plus tôt et cette page l’indique.',
         'Les outils d’IA sont permis, mais vous devez détenir les droits de chaque image, son et ligne de code, et les déclarer dans le formulaire de droits comme pour tout jeu.',
         'Les jeux qui contiennent des faits de science, d’histoire ou de géographie sont vérifiés pendant le contrôle qualité. Une erreur peut être corrigée une fois ; si elle demeure, le jeu ne va pas sur l’étagère du jam.',
+        'La page du jam affiche les pseudos des membres du studio, jamais leurs vrais noms.',
         'Les jeux maison de Game9K ne participent pas, car Game9K est l’organisateur.',
     ],
     bannedTitle: 'Non accepté',
@@ -84,6 +85,16 @@ const fr: JamCopy = {
         'Les scores du jam n’apparaissent qu’à partir du jour des résultats, pour que les studios fassent de bons jeux plutôt que de courir après les chiffres.',
     ],
     judges: 'Jury Game9K',
+    vote: {
+        title: 'Votez pour le choix des joueurs',
+        lead: 'Un vote par jour pour tout le jam, pour un jeu dont vous avez fini une partie. Le nombre de votes ne s’affiche que le jour des résultats.',
+        signIn: 'Connectez-vous pour voter. Jouer ne demande pas de compte.',
+        none: 'Finissez une partie d’un des jeux ci-dessous, puis revenez voter ici.',
+        send: 'Voter pour ce jeu',
+        done: 'Vous avez voté pour {game} aujourd’hui. Merci ! Vous pourrez revoter demain.',
+        tooNew: 'Un compte peut voter après 7 jours. En attendant, profitez des jeux.',
+        error: 'Votre vote n’a pas été envoyé. Réessayez.',
+    },
     gridTitle: 'Jeux du jam',
     gridLead: 'Ordre aléatoire, renouvelé chaque jour, pour que chaque jeu passe en tête à son tour.',
     filterLabel: 'Filtrer par genre',
@@ -94,6 +105,7 @@ const fr: JamCopy = {
     empty: 'Les jeux passent le contrôle qualité. L’étagère ouvre le {date}.',
     scoresHidden: 'Les scores du jam sont annoncés le {date}.',
     finalScore: 'Score du jam {score}',
+    badge: 'Terminez une partie dans 5 jeux différents du jam pour obtenir le badge « {badge} ».',
     rulesFold: 'Calendrier et règles du jam',
     jams: {
         'christmas-2026': {
@@ -110,7 +122,6 @@ const fr: JamCopy = {
                 'Récompenser des actes religieux (aller à la messe, prier) ou dénigrer une religion.',
             ],
             note: 'La fête accueille tout le monde : chacun peut jouer, quelles que soient ses croyances. Père Noël, rennes, sapins, neige, cadeaux et lumières sont les bienvenus.',
-            badge: '',
             backEvent: 'Événement Noël 2026',
         },
         'lunar-new-year-2027': {
@@ -125,7 +136,6 @@ const fr: JamCopy = {
                 'Enveloppes rouges aléatoires façon coffre à butin (on ouvre et on gagne beaucoup ou peu). Une enveloppe fixe pour une tâche terminée, c’est permis.',
             ],
             note: '',
-            badge: 'Terminez une partie dans 5 jeux différents du jam pour obtenir le badge « Balade au marché du Jam du Têt ».',
             backEvent: 'Événement du Têt 2027',
         },
     },
