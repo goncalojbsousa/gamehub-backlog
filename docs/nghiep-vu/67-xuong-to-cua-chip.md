@@ -85,6 +85,15 @@ Kiểm độ nhạy: muốn G ≥ 70 thì phải nâng Nhu cầu lên khoảng 7
 
 ## 2. Quyết định
 
+**Chủ dự án chọn hướng A (22/12/2026): làm chương "Phủ chất liệu" trong Chip Tô Rừng, không làm game 3D riêng.**
+
+- Làm chương này khi đủ hai điều kiện: PR #273 (Chip Tô Rừng) đã gộp, và bộ vân chung `claude/procedural-textures` đã được duyệt và gộp. Không chờ 21 ngày của cổng 5: đây là thêm một chương cho game sẵn có, không thêm game mới lên kệ.
+- Số liệu của chương (tỉ lệ chọn chương chất liệu, thời gian chơi) là tín hiệu 2 ở §5 để chấm lại game 3D riêng.
+
+Phần dưới đây là ghi chép lúc chấm cổng 1, trước khi chủ dự án chọn.
+
+### Ghi chép lúc chấm
+
 - **Không viết game.** Không thêm vào `own-games.ts`, không có migration `GameCuration`, không có bìa và ảnh chụp.
 - Không đụng Supabase ngoài các câu SELECT ở §1.1.
 - Nhánh `claude/material-workshop` chỉ có tài liệu này. PR vào `main` để chủ dự án đọc. **Không tự gộp.**
