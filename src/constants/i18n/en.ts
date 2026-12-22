@@ -6670,6 +6670,8 @@ const en: Catalogue = {
         "Chip and the Nerve Path",
     "owngame.g9k-heart-beat.title":
         "Chip in Tune with the Heartbeat",
+    "owngame.g9k-rice-field.title":
+        "Chip and the Rice Field",
 };
 
 export default en;

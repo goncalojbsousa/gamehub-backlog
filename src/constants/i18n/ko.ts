@@ -6670,6 +6670,8 @@ const ko: Catalogue = {
         "Chip 신경 길 잇기",
     "owngame.g9k-heart-beat.title":
         "Chip 심장 박동에 맞춰",
+    "owngame.g9k-rice-field.title":
+        "Chip 논 돌보기",
 };
 
 export default ko;

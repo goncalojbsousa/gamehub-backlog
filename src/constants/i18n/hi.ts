@@ -6670,6 +6670,8 @@ const hi: Catalogue = {
         "Chip और तंत्रिका पथ",
     "owngame.g9k-heart-beat.title":
         "Chip दिल की धड़कन के संग",
+    "owngame.g9k-rice-field.title":
+        "Chip धान के खेत की देखभाल करे",
 };
 
 export default hi;

@@ -6670,6 +6670,8 @@ const zh: Catalogue = {
         "Chip 连接神经通路",
     "owngame.g9k-heart-beat.title":
         "Chip 与心跳同拍",
+    "owngame.g9k-rice-field.title":
+        "Chip 照顾稻田",
 };
 
 export default zh;

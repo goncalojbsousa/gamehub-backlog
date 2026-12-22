@@ -6670,6 +6670,8 @@ const es: Catalogue = {
         "Chip y el camino nervioso",
     "owngame.g9k-heart-beat.title":
         "Chip al ritmo del corazón",
+    "owngame.g9k-rice-field.title":
+        "Chip cuida el arrozal",
 };
 
 export default es;

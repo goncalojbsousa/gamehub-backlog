@@ -6670,6 +6670,8 @@ const ar: Catalogue = {
         "Chip ومسار الأعصاب",
     "owngame.g9k-heart-beat.title":
         "Chip على إيقاع نبض القلب",
+    "owngame.g9k-rice-field.title":
+        "Chip يعتني بحقل الأرز",
 };
 
 export default ar;

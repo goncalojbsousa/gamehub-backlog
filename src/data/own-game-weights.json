@@ -166,5 +166,11 @@
         "webgl": false,
         "fps": 16,
         "slow": 52
+    },
+    "g9k-rice-field": {
+        "kb": 119,
+        "webgl": false,
+        "fps": 17,
+        "slow": 37
     }
 }

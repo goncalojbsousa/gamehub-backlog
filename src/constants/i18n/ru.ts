@@ -6670,6 +6670,8 @@ const ru: Catalogue = {
         "Chip и нервный путь",
     "owngame.g9k-heart-beat.title":
         "Chip в ритме сердца",
+    "owngame.g9k-rice-field.title":
+        "Chip ухаживает за рисовым полем",
 };
 
 export default ru;

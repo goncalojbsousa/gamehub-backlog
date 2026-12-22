@@ -33,7 +33,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
  * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
  * 'g9k-nerve-path' in 20261222160800_own_game_nerve_path (docs/nghiep-vu/88-nerve-path.md),
- * 'g9k-heart-beat' in 20261222160700_own_game_heart_beat (docs/nghiep-vu/87-heart-beat.md).
+ * 'g9k-heart-beat' in 20261222160700_own_game_heart_beat (docs/nghiep-vu/87-heart-beat.md),
+ * 'g9k-rice-field' in 20261222185000_own_game_rice_field (docs/nghiep-vu/85-rice-field.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -262,6 +263,14 @@ export const ownGames: OwnGame[] = [
         description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch. Heart and lungs idle management game.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-rice-field',
+        title: 'Chip Chăm Ruộng Lúa',
+        url: '/g/rice-field/index.html',
+        image: '/g/covers/rice-field.png',
+        description: 'Nuôi một khóm lúa qua 120 ngày, từ hạt nảy mầm tới bông chín: giữ rễ, thân và lá cân nhau, chỉnh mực nước, đọc màu lá để biết cây thiếu đạm, lân hay kali, rồi gặt hạt giống cho vụ sau. Rice plant growing idle game.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -356,6 +365,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-molecule-lab': ['LOGIC', 'MATH'],
     'g9k-nerve-path': ['LOGIC', 'MATH'],
     'g9k-heart-beat': ['LOGIC', 'MATH'],
+    'g9k-rice-field': ['LOGIC', 'MATH'],
 };
 
 /**
