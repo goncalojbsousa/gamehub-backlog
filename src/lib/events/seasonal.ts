@@ -215,30 +215,16 @@ export function eventScore(results: EventDayResult[], event: SeasonalEvent): Eve
     return { points, daysDone, badge: daysDone >= event.badgeDays };
 }
 
-/** Vietnam is UTC+7 all year. */
-const VN_OFFSET_MS = 7 * 3_600_000;
-
-/** The next Vietnam midnight after `now`: when the next event day (and its game) opens. */
-export function nextVnMidnight(now: Date): Date {
-    const day = 86_400_000;
-    return new Date(Math.floor((now.getTime() + VN_OFFSET_MS) / day + 1) * day - VN_OFFSET_MS);
-}
-
-/** Midnight (Vietnam) at the start of a calendar day. */
-export function vnDayStart(day: string): Date {
-    return new Date(Date.parse(`${day}T00:00:00Z`) - VN_OFFSET_MS);
-}
-
-/** Split a duration into days, hours, minutes and seconds (never negative). */
-export function splitDuration(ms: number): { d: number; h: number; m: number; s: number } {
-    const total = Math.max(0, Math.floor(ms / 1000));
-    return { d: Math.floor(total / 86_400), h: Math.floor((total % 86_400) / 3600), m: Math.floor((total % 3600) / 60), s: total % 60 };
-}
-
-/** "HH:MM:SS" for the hours, minutes and seconds of a duration (days left out). */
-export function clockText(ms: number): string {
-    const { h, m, s } = splitDuration(ms);
-    return [h, m, s].map((n) => String(n).padStart(2, '0')).join(':');
+/**
+ * The one line under a seasonal header. A sentence about the day, never a clock:
+ * the site has no countdowns (rule P6). Null on the last day and after the event.
+ * Event days start at midnight, Vietnam time.
+ */
+export function seasonNote(today: string, event: SeasonalEvent): { key: TranslationKey; params?: { d: number } } | null {
+    if (eventPhase(today, event) === 'live') return today < event.end ? { key: 'season.nextAtMidnight' } : null;
+    const d = daysUntilStart(today, event);
+    if (d === 0) return null;
+    return d === 1 ? { key: 'season.startsAtMidnight' } : { key: 'season.startsInDays', params: { d } };
 }
 
 /**

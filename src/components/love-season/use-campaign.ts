@@ -74,7 +74,7 @@ export function useLoveSeason(groupId?: string): { view: SeasonView | null; fail
 }
 
 /** Now (ms) on the server's clock, ticking every `everyMs`; null before mount. */
-export function useCampaignNow(offset: number, everyMs = 1000): number | null {
+export function useCampaignNow(offset: number, everyMs = 60_000): number | null {
     const [now, setNow] = useState<number | null>(null);
     useEffect(() => {
         setNow(Date.now() + offset);

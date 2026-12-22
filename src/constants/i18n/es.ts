@@ -2229,8 +2229,6 @@ const es: Catalogue = {
         "Temporada Navideña 2026",
     "event.xmas.subtitle":
         "14 días, un juego seleccionado al día, del 18 al 31 de diciembre. Juega con tu grupo de amigos y gana la insignia Temporada Navideña 2026.",
-    "event.phase.upcoming":
-        "Empieza en {n} días",
     "event.phase.live":
         "En curso",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const es: Catalogue = {
         "Llama a G9K.roundStart() al empezar la ronda y a G9K.roundEnd(puntuación) al terminar. Archivo:",
     "season.playToday":
         "Jugar el reto de hoy",
-    "season.nextIn":
-        "El próximo juego se abre en {time}",
-    "season.startsIn":
-        "Empieza en {time}",
+    "season.nextAtMidnight":
+        "Nuevo juego a medianoche (hora de Vietnam)",
+    "season.startsAtMidnight":
+        "Empieza a medianoche (hora de Vietnam)",
     "season.startsInDays":
-        "Empieza en {d} d {time}",
+        "Empieza en {d} días",
     "season.badgeLeft":
         "{n} días más para ganar la insignia",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const es: Catalogue = {
         "Que caigan pétalos",
     "season.seeCalendar":
         "Ver el calendario de 14 días",
-    "season.giftHint":
-        "Se abre en {time}",
     "nav.events":
         "Eventos",
     "events.title":
@@ -5098,8 +5094,6 @@ const es: Catalogue = {
         "Gratis. Las recompensas son solo insignias y adornos; quien hace lo suficiente las consigue. No hace falta trasnochar.",
     "love.phase.live":
         "En curso",
-    "love.phase.locked":
-        "Abre en",
     "love.phase.past":
         "Cerrado",
     "love.ship.me":
