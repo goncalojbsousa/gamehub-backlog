@@ -132,7 +132,9 @@ test('players see only published notes, as plain text, with nothing about who wr
     assert.ok(!view.includes("'use client'"), 'the devlog list must stay a server component (no JS on /play/[id])');
     assert.ok(!/dangerouslySetInnerHTML|<a\s|href=/.test(view), 'the devlog renders links or raw HTML');
     const title = read('src/components/play/devlog-title.tsx');
-    assert.ok(title.length < 400, 'the only client part is the heading');
+    // Doc 71 added the version label and an own game's note: still only words in the reader's language.
+    assert.ok(title.length < 1000, 'the client part is only the heading, the version label and the own game note');
+    assert.deepEqual(title.match(/from '[^']+'/g), ["from '@/src/context/languageContext'"], 'the client part pulls in nothing but the language');
     const page = read('src/app/[lang]/play/[id]/page.tsx');
     assert.match(page, /notes=\{[^}]*?<>[\s\S]*?<GameDevlog gameSlug=\{game\.id\} \/>[\s\S]*?<\/>\s*\}/, 'the devlog is not passed under the summary');
     assert.ok(read('src/app/[lang]/play/[id]/play-game-frame.tsx').includes('{notes}'));

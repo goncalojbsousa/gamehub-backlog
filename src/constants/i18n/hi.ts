@@ -6350,6 +6350,20 @@ const hi: Catalogue = {
         "Chip जंगल रंग",
     "owngame.g9k-grid-reveal.title":
         "Chip ग्रिड पहेली",
+    "home.shelf.updated":
+        "आपके लिए नया संस्करण",
+    "home.updated.badge":
+        "नया संस्करण",
+    "home.updated.today":
+        "आज",
+    "home.updated.yesterday":
+        "कल",
+    "home.updated.daysAgo":
+        "{n} दिन पहले",
+    "devlog.play.whatsNew":
+        "नया क्या है",
+    "devlog.play.version":
+        "संस्करण {version}",
     "jam.christmas2026.name":
         "क्रिसमस गेम जैम 2026",
     "jam.christmas2026.theme":

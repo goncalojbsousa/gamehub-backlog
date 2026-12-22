@@ -6350,6 +6350,20 @@ const en: Catalogue = {
         "Chip Forest Reveal",
     "owngame.g9k-grid-reveal.title":
         "Chip Grid Reveal",
+    "home.shelf.updated":
+        "Updated for you",
+    "home.updated.badge":
+        "New version",
+    "home.updated.today":
+        "Today",
+    "home.updated.yesterday":
+        "Yesterday",
+    "home.updated.daysAgo":
+        "{n} days ago",
+    "devlog.play.whatsNew":
+        "What's new",
+    "devlog.play.version":
+        "Version {version}",
     "jam.christmas2026.name":
         "Christmas 2026 Game Jam",
     "jam.christmas2026.theme":

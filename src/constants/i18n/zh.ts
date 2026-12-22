@@ -6350,6 +6350,20 @@ const zh: Catalogue = {
         "Chip 森林涂色",
     "owngame.g9k-grid-reveal.title":
         "Chip 数字填格画",
+    "home.shelf.updated":
+        "为你更新",
+    "home.updated.badge":
+        "新版本",
+    "home.updated.today":
+        "今天",
+    "home.updated.yesterday":
+        "昨天",
+    "home.updated.daysAgo":
+        "{n} 天前",
+    "devlog.play.whatsNew":
+        "新内容",
+    "devlog.play.version":
+        "版本 {version}",
     "jam.christmas2026.name":
         "2026 圣诞游戏节",
     "jam.christmas2026.theme":
