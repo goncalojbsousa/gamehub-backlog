@@ -251,7 +251,7 @@ Tab "Bài viết" trong sổ quan sát, mở khi đã thấy 10 trong 40 đặc 
 
 ## 3h. Bàn thí nghiệm
 
-Năm dụng cụ có thật, nằm ở đầu tab Tiến hoá. Chạm vào dụng cụ thì mở thẻ nhỏ của nó, có nút nâng cấp và nút dùng ngay trên thẻ. Giọt nước vẫn sống trong lúc đó. Căn cứ khoa học: tài liệu 74b, mục 21 và 23. **Chờ tiến sĩ xác nhận cả mục này.**
+Năm dụng cụ có thật, nằm ở đầu tab Tiến hoá. Chạm vào dụng cụ thì mở thẻ nhỏ của nó, có nút nâng cấp và nút dùng ngay trên thẻ. Giọt nước vẫn sống trong lúc đó. Căn cứ khoa học: tài liệu 74b, mục 21, 23 và 24. **Chờ tiến sĩ xác nhận cả mục này.**
 
 | Dụng cụ | Trong game làm gì | Giá từng bậc (sinh khối) |
 | --- | --- | --- |
@@ -277,12 +277,12 @@ Năm dụng cụ có thật, nằm ở đầu tab Tiến hoá. Chạm vào dụn
 | Chương | Câu giải thích | Thao tác | Kết quả |
 | --- | --- | --- | --- |
 | Làm quen | Kính hiển vi giống như nhiều kính lúp xếp nối nhau. | Lắp kính rồi bấm ×40. | Thấy ngay con to, con nhỏ. Thước bên dưới dài 500 µm, tức nửa milimét. |
-| Làm quen | Pipet giống như ống hút: giữ nước lại rồi nhả ra từng chút. | Lắp pipet rồi nhìn giọt rơi. | Mỗi giọt gần như bằng nhau, nên lần nào cũng cho ăn gần như nhau. |
-| Nóng và lạnh | Nhiệt độ với sinh vật giống như nước tắm: lạnh quá hay nóng quá đều khó chịu. | Kéo nhiệt độ tới khi tảo lục có viền xanh. | Tảo lục lớn nhanh nhất ở khoảng 25–28 °C. Mức hợp nhất gọi là nhiệt độ tối ưu. |
-| Nóng và lạnh | Mỗi loài hợp một khoảng riêng, giống như người thích phòng mát, người thích phòng ấm. | Tìm mức làm cả tảo lục và trùng giày có viền xanh. | Hai khoảng chồng lên nhau ở 28 °C. Loài thích mát hơn thì lúc này lớn chậm lại. |
+| Làm quen | Pipet giống như ống hút, nhưng hút bằng nút bấm, không bao giờ bằng miệng: giữ nước lại rồi nhả ra từng chút. | Lắp pipet rồi nhìn giọt rơi. | Mỗi giọt gần như bằng nhau, nên lần nào cũng cho ăn gần như nhau. |
+| Nóng và lạnh | Nhiệt độ với sinh vật giống như nước tắm: có một khoảng vừa nhất. Lạnh quá hay nóng quá thì đều lớn chậm. | Kéo nhiệt độ tới khi tảo lục có viền xanh. | Tảo lục lớn nhanh nhất ở khoảng 25–28 °C. Mức hợp nhất gọi là nhiệt độ tối ưu. |
+| Nóng và lạnh | Mỗi loài hợp một khoảng riêng, giống như người thích phòng mát, người thích phòng ấm. | Tìm mức làm cả tảo lục và trùng giày có viền xanh. | Trong game, hai khoảng gặp nhau ở 28 °C. Nóng hơn nữa thì tảo lục lớn chậm lại, còn trùng giày vẫn lớn nhanh. |
 | Nhìn kỹ, tách riêng | Tăng nấc kính giống như phóng to bản đồ: rõ hơn, nhưng thấy ít chỗ hơn. | Mở nấc ×400 rồi so vi khuẩn với tảo lục. | Vi khuẩn dài khoảng 3 µm, nhỏ hơn tảo lục vài lần. |
-| Nhìn kỹ, tách riêng | Giống như cát và bụi trong cốc nước: cát to lắng trước. Máy quay làm việc đó nhanh hơn, gọi là ly tâm. | Lắp máy rồi quay tách tảo lục. | Con to xuống trước, rồi tới tảo lục và chuỗi vi khuẩn lam. Vi khuẩn nhỏ hơn nên còn trong nước. |
-| Đột biến | Bộ gen giống như một cuốn sách công thức. Tia UV làm hỏng vài chữ; chữ bị đổi gọi là đột biến. | Lắp đèn rồi chiếu ít một lần. | Có thêm một đột biến, và phần lớn các đàn vẫn sống. |
+| Nhìn kỹ, tách riêng | Giống như cát và bụi trong cốc nước: cát to lắng trước. Máy quay làm việc đó nhanh hơn, gọi là ly tâm. | Lắp máy rồi quay tách tảo lục. | Con to xuống trước, rồi tới tảo lục và chuỗi vi khuẩn lam. Vi khuẩn nhỏ hơn nên phần lớn còn trong nước. |
+| Đột biến | Bộ gen giống như một cuốn sách công thức. Tia UV làm hỏng vài chữ. Tế bào sửa lại được nhiều chỗ; chỗ nào thành chữ khác thì gọi là đột biến. | Lắp đèn rồi chiếu ít một lần. | Có thêm một đột biến, và phần lớn các đàn vẫn sống. |
 | Đột biến | Đổi một chữ, sách thường vẫn đọc được. Hỏng quá nhiều trang thì không dùng được nữa. | Chiếu nhiều một lần, rồi so số đàn mất với lần trước. | Nhiều đột biến hơn, nhưng mất nhiều đàn hơn hẳn. |
 
 **Nhiệt độ trong game (°C).** Nơi nguồn chỉ có một số (amip, luân trùng, Didinium, gấu nước) thì lấy cộng trừ 2: đó là số của game, không có nguồn. "Quá nóng" chỉ điền khi 74b có nguồn; chỗ trống thì loài đó chỉ lớn chậm, không vơi đi.

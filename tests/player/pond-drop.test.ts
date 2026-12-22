@@ -681,7 +681,7 @@ test('experiments: one sentence, one action, a result at once, in short chapters
     const ids = PT.TRIALS.map((q) => q.id); assert.deepEqual(Object.keys(XT.TRIALS).sort(), [...ids].sort());
     PT.TRIALS.forEach((q, i) => {
         const x = XT.TRIALS[q.id]; assert.ok(x.say[1] && x.act[1] && x.got[1], q.id);
-        assert.ok(x.say[0].length <= 125 && x.got[0].length <= 125 && x.act[0].length <= 70, `${q.id}: too long`); assert.equal((x.act[0].match(/\./g) || []).length, 1, `${q.id}: one thing to do`);
+        assert.ok(x.say[0].length <= 160 && x.got[0].length <= 125 && x.act[0].length <= 70, `${q.id}: too long`); assert.equal((x.act[0].match(/\./g) || []).length, 1, `${q.id}: one thing to do`);
         if (q.after) assert.ok(ids.indexOf(q.after) < i, q.id); if (i) assert.ok(q.chapter - PT.TRIALS[i - 1].chapter <= 1 && q.chapter >= PT.TRIALS[i - 1].chapter);
     });
     XT.CHAPTERS.forEach((_, c) => assert.equal(PT.TRIALS.filter((q) => q.chapter === c).length, 2));
@@ -692,7 +692,8 @@ test('experiments follow the rules of the drop, are remembered and give nothing'
     const s = owner(); const yes = (id: string, power = 0, dose = '') => assert.ok(PT.tried(s, id, power, dose), id), no = (id: string, power = 0, dose = '') => assert.ok(!PT.tried(s, id, power, dose), id);
     no('lens'); yes('lens', 40); no('closer', 100); yes('closer', 400); no('drop'); s.dropper = 1; yes('drop'); no('warm');
     const heats = (id: string) => { const out: number[] = []; for (let t = 10; t <= 45; t++) { PL.setHeat(s, 1, t); if (PT.tried(s, id)) out.push(t); } return out; };
-    assert.deepEqual(heats('warm'), [25, 26, 27, 28]); assert.deepEqual(heats('both'), [28], 'the text says 28 °C');
+    assert.deepEqual(heats('warm'), [25, 26, 27, 28]); assert.deepEqual(heats('both'), [28], 'the text says 28 °C'); PL.setHeat(s, 1, 30); assert.ok(PL.warmth(s, 'algae') < 1 && PL.warmth(s, 'paramecium') > 1, 'a little hotter: algae slow down, paramecia do not');
+    assert.match(XT.TRIALS.drop.say[0], /không bao giờ bằng miệng/);
     no('sink'); PL.spin(s); yes('sink'); yes('flash', 0, 'low'); no('flash', 0, 'high'); yes('more', 0, 'high');
     assert.equal(PT.trial(s)!.id, 'lens'); s.lab.done.lens = 1; assert.equal(PT.trial(s)!.id, 'drop'); assert.equal(PT.trial(s, 'scope')!.id, 'closer');
     assert.deepEqual(PL.load(PL.save(s, 1)).lab.done, { lens: 1 }); PL.start(s, 'pond'); assert.deepEqual(s.lab.done, { lens: 1 });
