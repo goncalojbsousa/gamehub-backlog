@@ -43,11 +43,12 @@ const studioCatalog = cachedRead(
             trialEndsAt: r.trialEndsAt.toISOString(),
             // G6: a suspended studio's games leave the shelf with it, and come back when an admin restores it.
             active: r.active && (r.studio === null || r.studio.status === 'ACTIVE'),
+            ...(r.studio ? { studio: r.studio.name } : {}),
             credit: { studio: r.studio?.name ?? null, licence: r.licence, sourceUrl: r.sourceUrl },
         }));
     },
     () => [],
-    ['studio-games-v4'],
+    ['studio-games-v5'],
     { revalidate: 300, tags: [CATALOG_TAG] }
 );
 

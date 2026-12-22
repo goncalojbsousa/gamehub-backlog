@@ -1,5 +1,6 @@
 'use client'
 
+import { GameCover } from '@/src/components/play/game-cover';
 import { playHref } from '@/src/components/play/play-extras';
 import Link from "@/src/components/locale-link";
 import { cardImageUrl, categoryLabel } from "@/src/data/playcombo";
@@ -28,12 +29,11 @@ export const ArcadeSearchResults: React.FC<ArcadeSearchResultsProps> = ({ games 
                         href={playHref(game.id, game.title)}
                         className="flex items-start gap-3 rounded-lg p-3 transition duration-200 hover:bg-color_hover"
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <GameCover
                             src={cardImageUrl(game.image, 160)}
+                            title={gameTitle(game, t)}
                             width={160}
                             height={120}
-                            alt=""
                             loading="lazy"
                             className="h-14 w-16 flex-shrink-0 rounded-lg object-cover"
                             draggable={false}

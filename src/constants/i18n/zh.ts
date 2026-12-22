@@ -6524,6 +6524,30 @@ const zh: Catalogue = {
         "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "card.studio":
+        "{name} 工作室",
+    "nav.pin.open":
+        "开放中",
+    "nav.pin.play":
+        "正在进行",
+    "nav.pin.live":
+        "进行中",
+    "nav.pin.jamChristmas":
+        "圣诞游戏节",
+    "nav.pin.jamTet":
+        "春节游戏节",
+    "nav.pin.christmas":
+        "圣诞季",
+    "nav.pin.tet":
+        "春节",
+    "card.plays":
+        "{n} 次游玩",
+    "home.groupTop.family":
+        "我家的前 10 名",
+    "home.groupTop.friends":
+        "我们小组的前 10 名",
+    "home.groupTop.sub":
+        "{name}，近 7 天玩得最多",
     "card.smooth":
         "在你的设备上运行流畅",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const zh: Catalogue = {
         "将签署码发送到我的邮箱",
     "kc.form.signed":
         "已签署。",
+    "jam.ad.mode.title":
+        "评委评审方式",
+    "jam.ad.mode.SINGLE":
+        "逐个评分（0–100）",
+    "jam.ad.mode.PAIRS":
+        "匿名两两比较",
+    "jam.ad.mode.BOTH":
+        "两种都用，各占一半",
+    "jam.ad.mode.rounds":
+        "每位评委比较每款游戏的次数",
+    "jam.ad.mode.save":
+        "保存方式",
+    "jam.ad.mode.hint":
+        "评委比较完所有组合之前，只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
+    "jam.ad.panel.pairs":
+        "已比较 {n} 组",
 };
 
 export default zh;

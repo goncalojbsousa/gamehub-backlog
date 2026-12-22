@@ -6524,6 +6524,30 @@ const ko: Catalogue = {
         "크리스마스 Jam9K 장터 나들이",
     "badge.jamMarketXmas.desc":
         "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "card.studio":
+        "{name} 스튜디오",
+    "nav.pin.open":
+        "접수 중",
+    "nav.pin.play":
+        "플레이 기간",
+    "nav.pin.live":
+        "진행 중",
+    "nav.pin.jamChristmas":
+        "크리스마스 게임잼",
+    "nav.pin.jamTet":
+        "설 게임잼",
+    "nav.pin.christmas":
+        "성탄 시즌",
+    "nav.pin.tet":
+        "설날",
+    "card.plays":
+        "{n}회 플레이",
+    "home.groupTop.family":
+        "우리 가족 톱 10",
+    "home.groupTop.friends":
+        "우리 그룹 톱 10",
+    "home.groupTop.sub":
+        "{name}, 최근 7일간 가장 많이 한 게임",
     "card.smooth":
         "내 기기에서 부드럽게 실행돼요",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const ko: Catalogue = {
         "서명 코드를 이메일로 받기",
     "kc.form.signed":
         "양식에 서명했습니다.",
+    "jam.ad.mode.title":
+        "심사 방식",
+    "jam.ad.mode.SINGLE":
+        "게임별 채점(0–100)",
+    "jam.ad.mode.PAIRS":
+        "이름 가리고 둘씩 비교",
+    "jam.ad.mode.BOTH":
+        "둘 다, 절반씩",
+    "jam.ad.mode.rounds":
+        "심사위원 1명이 게임마다 비교하는 횟수",
+    "jam.ad.mode.save":
+        "저장",
+    "jam.ad.mode.hint":
+        "심사위원은 모든 쌍을 비교하기 전까지 ‘게임 A’, ‘게임 B’만 봐요. 바꾼 뒤에는 점수를 다시 계산하세요.",
+    "jam.ad.panel.pairs":
+        "{n}쌍 비교",
 };
 
 export default ko;

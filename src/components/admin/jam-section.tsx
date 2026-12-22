@@ -6,10 +6,10 @@
  * The database checks the admin again, and locks the scores once published.
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { JAMS, JUDGE_CRITERIA, minutesOf, type JamRules, type JudgeScores } from '@/src/lib/jams/rules';
+import { JAMS, JUDGE_CRITERIA, JUDGING_MODES, PAIR_ROUNDS, minutesOf, type JamRules, type JudgeScores, type JudgingMode } from '@/src/lib/jams/rules';
 import type { AdminJamEntry } from '@/src/lib/jams/server';
 import { JamPanel, JamVotes } from './jam-panel';
 import { call } from './admin-call';
@@ -20,6 +20,8 @@ const btn = 'min-h-11 rounded-lg border border-border_detail px-3 py-1.5 text-sm
 interface AdminJam {
     scoredAt: string | null;
     publishedAt: string | null;
+    judgingMode: JudgingMode;
+    pairRounds: number;
     entries: AdminJamEntry[];
 }
 
@@ -101,6 +103,7 @@ function JamSection({ jam }: { jam: JamRules }) {
                     {error}
                 </p>
             )}
+            {data && <JudgingChoice key={`${data.judgingMode}${data.pairRounds}`} mode={data.judgingMode} rounds={data.pairRounds} disabled={published || busy !== null} save={(judging) => act('judging', `/api/admin/jams/${jam.slug}`, { method: 'PATCH', body: JSON.stringify(judging) })} />}
             {data && data.entries.length === 0 && <p className="text-sm text-color_text_sec">{t('jam.ad.none')}</p>}
             {data && (
                 <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
@@ -110,14 +113,48 @@ function JamSection({ jam }: { jam: JamRules }) {
             )}
             <ul className="space-y-3">
                 {data?.entries.map((e) => (
-                    <Entry key={e.id} entry={e} minPlayers={jam.minPlayers} locked={published} busy={busy === e.id} act={(init) => act(e.id, `/api/admin/jams/${jam.slug}/entries/${e.id}`, init)} />
+                    <Entry key={e.id} entry={e} minPlayers={jam.minPlayers} marksOn={data.judgingMode !== 'PAIRS'} locked={published} busy={busy === e.id} act={(init) => act(e.id, `/api/admin/jams/${jam.slug}/entries/${e.id}`, init)} />
                 ))}
             </ul>
         </section>
     );
 }
 
-function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEntry; minPlayers: number; locked: boolean; busy: boolean; act: (init: RequestInit) => Promise<boolean> }) {
+/** Doc 79 · How this jam is judged: game by game, blind pairs, or both. */
+function JudgingChoice({ mode, rounds, disabled, save }: { mode: JudgingMode; rounds: number; disabled: boolean; save: (judging: { judgingMode: JudgingMode; pairRounds: number }) => Promise<boolean> }) {
+    const { t } = useLanguage();
+    // Two jams share the page: each needs its own radio group.
+    const group = useId();
+    const [judgingMode, setMode] = useState(mode);
+    const [text, setText] = useState(String(rounds));
+    const pairRounds = Number(text);
+    const valid = Number.isInteger(pairRounds) && pairRounds >= PAIR_ROUNDS.min && pairRounds <= PAIR_ROUNDS.max;
+    return (
+        <fieldset disabled={disabled} className="rounded-lg border border-border_detail bg-color_main p-3">
+            <legend className="px-1 text-sm font-semibold text-color_text">{t('jam.ad.mode.title')}</legend>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-color_text">
+                {JUDGING_MODES.map((m) => (
+                    <label key={m} className="flex min-h-11 items-center gap-2">
+                        <input type="radio" name={group} value={m} checked={judgingMode === m} onChange={() => setMode(m)} className="h-5 w-5" />
+                        {t(`jam.ad.mode.${m}` as TranslationKey)}
+                    </label>
+                ))}
+                {judgingMode !== 'SINGLE' && (
+                    <label className="flex min-h-11 items-center gap-2">
+                        {t('jam.ad.mode.rounds')}
+                        <input type="number" inputMode="numeric" min={PAIR_ROUNDS.min} max={PAIR_ROUNDS.max} step={1} className={field} value={text} onChange={(e) => setText(e.target.value)} />
+                    </label>
+                )}
+                <button type="button" className={btn} disabled={!valid || (judgingMode === mode && pairRounds === rounds)} onClick={() => void save({ judgingMode, pairRounds })}>
+                    {t('jam.ad.mode.save')}
+                </button>
+            </div>
+            {judgingMode !== 'SINGLE' && <p className="mt-1 text-xs text-color_text_sec">{t('jam.ad.mode.hint')}</p>}
+        </fieldset>
+    );
+}
+
+function Entry({ entry: e, minPlayers, marksOn, locked, busy, act }: { entry: AdminJamEntry; minPlayers: number; marksOn: boolean; locked: boolean; busy: boolean; act: (init: RequestInit) => Promise<boolean> }) {
     const { t } = useLanguage();
     const [marks, setMarks] = useState<Record<keyof JudgeScores, string>>(() => {
         return { judgeScore: e.mine ? String(e.mine.judgeScore) : '', themeScore: e.mine ? String(e.mine.themeScore) : '' };
@@ -180,9 +217,9 @@ function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEnt
             )}
             {e.status === 'ACCEPTED' && (
                 <fieldset className="mt-3 rounded-lg border border-border_detail p-2" disabled={locked || busy}>
-                    <legend className="px-1 text-xs font-semibold text-color_text">{t('jam.ad.judge.title')}</legend>
+                    <legend className="px-1 text-xs font-semibold text-color_text">{t(marksOn ? 'jam.ad.judge.title' : 'jam.ad.mode.PAIRS')}</legend>
                     <div className="flex flex-wrap items-end gap-3">
-                        {JUDGE_CRITERIA.map((k) => (
+                        {marksOn && JUDGE_CRITERIA.map((k) => (
                             <label key={k} className="grid gap-1 text-xs text-color_text">
                                 {t(`jam.ad.judge.${k}` as TranslationKey)}
                                 <input
@@ -198,9 +235,11 @@ function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEnt
                             </label>
                         ))}
                         <span className="pb-2 text-sm font-semibold tabular-nums text-color_text">{t('jam.ad.judge.average', { n: e.judgeCount, judge: e.judgeScore ?? '—', theme: e.themeScore ?? '—' })}</span>
-                        <button type="button" className={btn} disabled={!scores} onClick={() => scores && void act({ method: 'PATCH', body: JSON.stringify({ scores }) })}>
-                            {t('jam.ad.saveJudges')}
-                        </button>
+                        {marksOn && (
+                            <button type="button" className={btn} disabled={!scores} onClick={() => scores && void act({ method: 'PATCH', body: JSON.stringify({ scores }) })}>
+                                {t('jam.ad.saveJudges')}
+                            </button>
+                        )}
                     </div>
                 </fieldset>
             )}

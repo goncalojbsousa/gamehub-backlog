@@ -24,6 +24,7 @@ const brief = (g: PlayComboGame): PlayComboGame => ({
     image: g.image,
     description: g.description.length > 220 ? `${g.description.slice(0, 217)}…` : g.description,
     category: g.category,
+    ...(g.studio ? { studio: g.studio } : {}),
 });
 
 export async function GET(request: Request) {

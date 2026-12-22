@@ -26,7 +26,7 @@ export default async function JudgingPage({ params }: { params: Promise<{ slug: 
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
-            <div className="container mx-auto max-w-6xl px-4 py-6 lg:px-8">
+            <div className="mx-auto w-full max-w-[1680px] px-4 py-6 lg:px-6 2xl:px-8">
                 <JudgingBoard slug={jam.slug} title={own.title} theme={own.theme} vietnamese={locale === 'vi'} />
             </div>
         </main>

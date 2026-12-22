@@ -7,7 +7,7 @@ import 'server-only';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
 import { playableGames } from '@/src/lib/catalog/studio';
-import { entryRefusal, findJam, scoresVisible, type EntryRefusal, type JamRules, type JudgeScores } from './rules';
+import { entryRefusal, findJam, scoresVisible, type EntryRefusal, type JamRules, type JudgeScores, type JudgingMode } from './rules';
 
 const ACTIVE = ['ENTERED', 'ACCEPTED'];
 
@@ -148,7 +148,7 @@ export function jamError(error: unknown): string | null {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return 'already';
     const text = error instanceof Error ? error.message : String(error);
     // Prisma quotes the calling source before the database's answer, and that source may name a code: take the last.
-    const m = [...text.matchAll(/jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam|judge_only|recused|vote_closed|vote_entry|vote_new_account|vote_own|vote_not_played|vote_banned)\b/g)].at(-1);
+    const m = [...text.matchAll(/jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam|judge_only|recused|pairs_off|marks_off|pair_done|vote_closed|vote_entry|vote_new_account|vote_own|vote_not_played|vote_banned)\b/g)].at(-1);
     if (m) return m[1];
     return null;
 }
@@ -168,6 +168,9 @@ export const JAM_ERROR_STATUS: Record<string, number> = {
     admin_only: 403,
     judge_only: 403,
     recused: 403,
+    pairs_off: 409,
+    marks_off: 409,
+    pair_done: 409,
     vote_closed: 409,
     vote_entry: 404,
     vote_new_account: 403,
@@ -226,7 +229,7 @@ export interface AdminJamEntry {
 export async function adminJam(slug: string, adminId: string) {
     const jam = findJam(slug);
     if (!jam) return null;
-    const row = await prisma.gameJam.findUnique({ where: { slug }, select: { id: true, scoredAt: true, publishedAt: true } });
+    const row = await prisma.gameJam.findUnique({ where: { slug }, select: { id: true, scoredAt: true, publishedAt: true, judgingMode: true, pairRounds: true } });
     if (!row) return null;
     const entries = await prisma.jamEntry.findMany({
         where: { jamId: row.id },
@@ -238,6 +241,8 @@ export async function adminJam(slug: string, adminId: string) {
         jam,
         scoredAt: row.scoredAt?.toISOString() ?? null,
         publishedAt: row.publishedAt?.toISOString() ?? null,
+        judgingMode: row.judgingMode as JudgingMode,
+        pairRounds: row.pairRounds,
         entries: entries.map(
             (e): AdminJamEntry => ({
                 id: e.id,
@@ -287,6 +292,11 @@ export async function setJudgeScores(entryId: string, scores: JudgeScores, judge
         update: marks,
         select: { entryId: true },
     });
+}
+
+/** Doc 79: how the jam is judged. False when there is no such jam. The database checks the admin and the lock. */
+export async function setJudging(slug: string, judging: { judgingMode: JudgingMode; pairRounds: number }, adminId: string): Promise<boolean> {
+    return (await prisma.gameJam.updateMany({ where: { slug }, data: { ...judging, judgingSetById: adminId } })).count > 0;
 }
 
 export async function setEntryStatus(entryId: string, status: 'ACCEPTED' | 'RETURNED', adminId: string) {

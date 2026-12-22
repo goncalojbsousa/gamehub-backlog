@@ -9,6 +9,8 @@
  * Phones swipe the row; laptops, with no swipe, get all eight in a 4-column grid.
  */
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
@@ -70,10 +72,9 @@ export function UpdatedForYou({ className = '' }: { className?: string }) {
                                 className="group block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
                                 <div className="relative aspect-[8/5] overflow-hidden bg-color_hover">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                                    <GameCover
                                         src={cardImageUrl(game.image, 320)}
-                                        alt=""
+                                        title={gameTitle(game, t)}
                                         width={320}
                                         height={200}
                                         loading="lazy"
@@ -83,6 +84,7 @@ export function UpdatedForYou({ className = '' }: { className?: string }) {
                                 </div>
                                 <div className="p-2.5 sm:p-3">
                                     <p className="truncate text-sm font-semibold text-color_text sm:text-base">{gameTitle(game, t)}</p>
+                                    <CreditLine game={game} />
                                     <p className="mt-1 flex items-center gap-2 text-xs text-color_text_sec">
                                         <span className="rounded-full border border-border_detail px-2 py-0.5 font-semibold text-color_accent">{t('home.updated.badge')}</span>
                                         <time dateTime={game.liveAt}>{when(game.liveAt)}</time>

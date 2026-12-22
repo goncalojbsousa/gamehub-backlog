@@ -10,6 +10,7 @@
  * speech recognition (rule A7).
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -173,8 +174,7 @@ export function ChipNavigator(props: ChipNavigatorProps) {
             ) : step.kind === 'suggest' ? (
                 <Link href={playHref(step.game.id, step.game.title)} data-testid="chip-navigator-go" className={`mt-3 ${button} justify-start`}>
                     {step.game.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cardImageUrl(step.game.image, 120)} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                        <GameCover title={step.game.title} src={cardImageUrl(step.game.image, 120)} width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
                     ) : null}
                     <span className="min-w-0 flex-1 truncate text-left">{t('navi.suggestCta', { game: step.game.title })}</span>
                 </Link>

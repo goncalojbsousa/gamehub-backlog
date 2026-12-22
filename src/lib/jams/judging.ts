@@ -6,12 +6,14 @@ import 'server-only';
  * every write again (jam_score_guard, jam_entry_guard, jam_recusal_guard).
  */
 import { prisma } from '@/src/lib/prisma';
-import { FACT_CHECKS, findJam, type FactCheck, type JudgeRole, type JudgeScores } from './rules';
+import { FACT_CHECKS, findJam, type FactCheck, type JudgeRole, type JudgeScores, type JudgingMode } from './rules';
 import { setJudgeScores } from './server';
 
 export interface JudgeSeat {
     jamId: string;
     published: boolean;
+    /** Doc 79: game by game, blind pairs, or both. */
+    mode: JudgingMode;
     canScore: boolean;
     canFactCheck: boolean;
 }
@@ -19,13 +21,14 @@ export interface JudgeSeat {
 /** What this person may do in this jam, or null when they are neither an admin nor one of its judges. */
 export async function judgeSeat(slug: string, userId: string, isAdmin: boolean): Promise<JudgeSeat | null> {
     if (!findJam(slug)) return null;
-    const jam = await prisma.gameJam.findUnique({ where: { slug }, select: { id: true, publishedAt: true, judges: { where: { userId }, select: { role: true } } } });
+    const jam = await prisma.gameJam.findUnique({ where: { slug }, select: { id: true, publishedAt: true, judgingMode: true, judges: { where: { userId }, select: { role: true } } } });
     if (!jam) return null;
     const role = jam.judges[0]?.role;
     if (!isAdmin && !role) return null;
     return {
         jamId: jam.id,
         published: jam.publishedAt !== null,
+        mode: jam.judgingMode as JudgingMode,
         canScore: isAdmin || role === 'SCORE' || role === 'BOTH',
         canFactCheck: isAdmin || role === 'FACT_CHECK' || role === 'BOTH',
     };
@@ -79,6 +82,16 @@ export async function judgingEntries(seat: JudgeSeat, userId: string): Promise<J
     }));
 }
 
+/** Doc 79 · The studios of the jam with no game named, so a judge can declare ties without spoiling the blind pairs. */
+export async function jamStudios(seat: JudgeSeat, userId: string): Promise<Array<{ entryId: string; name: string; recused: boolean }>> {
+    const rows = await prisma.jamEntry.findMany({
+        where: { jamId: seat.jamId, status: { in: ['ENTERED', 'ACCEPTED'] } },
+        orderBy: { studio: { name: 'asc' } },
+        select: { id: true, studio: { select: { name: true, members: { where: { userId }, select: { userId: true } } } }, recusals: { where: { judgeId: userId }, select: { judgeId: true } } },
+    });
+    return rows.map((e) => ({ entryId: e.id, name: e.studio.name, recused: e.recusals.length > 0 || e.studio.members.length > 0 }));
+}
+
 export type JudgingAction = { scores: JudgeScores } | { factCheck: FactCheck; note: string } | { recuse: string };
 
 /** One write of one judge. False when the entry is not in this jam. */
@@ -106,15 +119,17 @@ export interface AdminJudge {
     role: string;
     bio: string;
     scored: number;
+    /** Blind pairs answered. */
+    pairs: number;
 }
 
 export async function adminJudges(slug: string): Promise<AdminJudge[]> {
     const rows = await prisma.jamJudge.findMany({
         where: { jam: { slug } },
         orderBy: { createdAt: 'asc' },
-        select: { userId: true, role: true, bio: true, user: { select: { name: true, username: true, email: true, jamScores: { where: { entry: { jam: { slug } } }, select: { entryId: true } } } } },
+        select: { userId: true, role: true, bio: true, user: { select: { name: true, username: true, email: true, jamScores: { where: { entry: { jam: { slug } } }, select: { entryId: true } }, _count: { select: { jamPairs: { where: { jam: { slug }, answeredAt: { not: null } } } } } } } },
     });
-    return rows.map((r) => ({ userId: r.userId, name: r.user.name ?? r.user.username ?? '—', email: r.user.email, role: r.role, bio: r.bio, scored: r.user.jamScores.length }));
+    return rows.map((r) => ({ userId: r.userId, name: r.user.name ?? r.user.username ?? '—', email: r.user.email, role: r.role, bio: r.bio, scored: r.user.jamScores.length, pairs: r.user._count.jamPairs }));
 }
 
 export async function saveJudge(slug: string, input: { email: string; role: JudgeRole; bio: string }, adminId: string): Promise<'ok' | 'no_jam' | 'no_user'> {

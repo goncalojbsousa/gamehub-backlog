@@ -1,3 +1,4 @@
+import { GameCover } from '@/src/components/play/game-cover';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/src/components/navbar/navbar';
@@ -352,10 +353,9 @@ function Grid({ c, jam, cards, day, showScores, locale, t }: { c: JamCopy; jam: 
                                 className="group flex h-full flex-col overflow-hidden rounded-xl border border-border_detail bg-color_sec transition-colors hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
                             >
                                 <span className="relative block aspect-[4/3] overflow-hidden bg-color_main">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                                    <GameCover
                                         src={cardImageUrl(g.image, 320)}
-                                        alt=""
+                                        title={g.title}
                                         width={320}
                                         height={240}
                                         decoding="async"

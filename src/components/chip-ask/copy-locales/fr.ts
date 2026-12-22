@@ -37,6 +37,15 @@ const fr: ChipAskCopy = {
         skill: 'Premier entraînement : {name}',
         empty: 'Termine une manche et le carnet aura sa première ligne.',
     },
+    news: {
+        paper: 'Les nouvelles du Voyage',
+        read: 'Lire la page',
+        firsts: 'Premières fois',
+        bests: 'Records',
+        bestCount: 'Tu as battu ton propre record : {n} fois',
+        by: 'Écrit par : ',
+        foot: 'Écrit par Chip d’après le carnet de voyage.',
+    },
     kit: {
         title: 'Kit de départ 9KShip',
         lead: 'La mallette que Chip a préparée pour toi. Gratuite et la même pour tous.',

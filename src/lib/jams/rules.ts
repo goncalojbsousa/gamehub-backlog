@@ -184,6 +184,19 @@ export function validJudgeScores(v: unknown): v is JudgeScores {
     return JUDGE_CRITERIA.every((k) => Number.isInteger(o[k]) && (o[k] as number) >= 0 && (o[k] as number) <= 100) && Object.keys(o).length === JUDGE_CRITERIA.length;
 }
 
+/**
+ * Doc 79 · How a jam is judged, chosen by the organisers: marks 0–100 game by game, blind pairs
+ * ("Bài A / Bài B"), or both. A game's mark from pairs is 100 × (wins + ½ ties) / comparisons for each
+ * criterion; with both ways each counts half. Worked out in SQL (app_private.jam_compute).
+ */
+export const JUDGING_MODES = ['SINGLE', 'PAIRS', 'BOTH'] as const;
+export type JudgingMode = (typeof JUDGING_MODES)[number];
+/** Times each judge compares each game (fewer when the jam has too few games). */
+export const PAIR_ROUNDS = { min: 1, max: 10 } as const;
+export const PAIR_PICKS = ['A', 'TIE', 'B'] as const;
+export type PairPick = (typeof PAIR_PICKS)[number];
+export type PairPicks = Record<JudgeCriterion, PairPick>;
+
 /** The average of the judges who did mark the game (a recused judge has no row here); null when nobody has. */
 export function judgeAverage(list: readonly JudgeScores[]): JudgeScores | null {
     if (!list.length) return null;

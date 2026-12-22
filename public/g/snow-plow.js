@@ -8659,7 +8659,8 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
 
     if (startMissionBtnEl) {
       startMissionBtnEl.addEventListener('click', () => {
-        startMatchCountdown();
+        // Chưa dựng xong cảnh thì cuối file này sẽ vào lượt (aria-busy, đặt trong snow-plow.html).
+        if (window.snowPlowReady) startMatchCountdown();
       });
     }
 
@@ -10230,4 +10231,11 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
     }
 
     scheduleNextFrame();
+
+    // Người chơi đã bấm "Bắt đầu" trong lúc game còn tải: cú bấm đó không bị mất.
+    window.snowPlowReady = true;
+    if (startMissionBtnEl && startMissionBtnEl.getAttribute('aria-busy') === 'true') {
+      startMissionBtnEl.removeAttribute('aria-busy');
+      startMatchCountdown();
+    }
 })();

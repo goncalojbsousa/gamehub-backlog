@@ -6524,6 +6524,30 @@ const ja: Catalogue = {
         "クリスマス Jam9K の市場めぐり",
     "badge.jamMarketXmas.desc":
         "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "card.studio":
+        "{name} スタジオ",
+    "nav.pin.open":
+        "受付中",
+    "nav.pin.play":
+        "プレイ期間中",
+    "nav.pin.live":
+        "開催中",
+    "nav.pin.jamChristmas":
+        "クリスマス・ゲームジャム",
+    "nav.pin.jamTet":
+        "テト・ゲームジャム",
+    "nav.pin.christmas":
+        "クリスマスシーズン",
+    "nav.pin.tet":
+        "旧正月",
+    "card.plays":
+        "{n} プレイ",
+    "home.groupTop.family":
+        "わが家のトップ10",
+    "home.groupTop.friends":
+        "グループのトップ10",
+    "home.groupTop.sub":
+        "{name}・この7日間でよく遊んだゲーム",
     "card.smooth":
         "お使いの端末で快適に動作",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const ja: Catalogue = {
         "署名コードをメールで受け取る",
     "kc.form.signed":
         "用紙に署名しました。",
+    "jam.ad.mode.title":
+        "審査の方法",
+    "jam.ad.mode.SINGLE":
+        "1 本ずつ採点（0–100）",
+    "jam.ad.mode.PAIRS":
+        "名前を伏せて 2 本を比較",
+    "jam.ad.mode.BOTH":
+        "両方（半分ずつ）",
+    "jam.ad.mode.rounds":
+        "審査員 1 人が各作品を比べる回数",
+    "jam.ad.mode.save":
+        "保存",
+    "jam.ad.mode.hint":
+        "審査員にはすべての組を比べ終えるまで「作品 A」「作品 B」とだけ表示されます。変更後は得点を計算し直してください。",
+    "jam.ad.panel.pairs":
+        "{n} 組比較済み",
 };
 
 export default ja;

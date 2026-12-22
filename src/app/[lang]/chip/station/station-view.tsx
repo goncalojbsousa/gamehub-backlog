@@ -34,6 +34,8 @@ import { useStationCopy } from './copy';
 
 // "Chip nhờ" and the starter kit load after the room.
 const AskCards = dynamic(() => optional(import('@/src/components/chip-ask/ask-cards').then((m) => m.AskCards)), { ssr: false });
+// Loads when a mended piece is compared with what it was.
+const BeforeAfter = dynamic(() => optional(import('@/src/components/before-after/before-after').then((m) => m.BeforeAfter)), { ssr: false });
 const Logbook = dynamic(() => optional(import('@/src/components/chip-ask/logbook').then((m) => m.Logbook)), { ssr: false });
 const Mark = dynamic(() => optional(import('./garage-bits').then((m) => m.Mark)), { ssr: false });
 const GarageItems = dynamic(() => optional(import('./garage-bits').then((m) => m.GarageItems)), { ssr: false });
@@ -79,6 +81,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     const [pinned, setPinned] = useState<PieceId | null>(null);
     /** The view outside the window (doc 78), as this device last showed it; null until read. */
     const [memo, setMemo] = useState<WindowMemo | null>(null);
+    /** The mended piece shown beside its broken self. */
+    const [compared, setCompared] = useState<PieceId | null>(null);
     const [picked, setPicked] = useState<PieceId | null>(null);
     const [event, setEvent] = useState<SkyEvent | null>(sky[0] ?? null);
     const panel = useRef<HTMLElement>(null);
@@ -226,7 +230,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
             <AskCards where="station" journey={journey} />
             <StarterKit done={facts.asksDone} />
             {/* The kit brings the book. */}
-            {owned.has('shelf-logbook') ? <Logbook /> : null}
+            {owned.has('shelf-logbook') ? <Logbook journey={journey} /> : null}
         </>
     ) : null;
 
@@ -340,6 +344,24 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                                 📌 {pinned === shown.id ? c.unpin : c.pin}
                                             </button>
                                         ) : null}
+                                        {mended.has(shown.id) ? (
+                                            <button type="button" onClick={() => setCompared(compared === shown.id ? null : shown.id)} aria-expanded={compared === shown.id} className={`mt-1 min-h-11 rounded-xl px-2 text-sm font-semibold text-color_accent hover:underline ${FOCUS}`}>
+                                                <span aria-hidden>↔ </span>
+                                                {c.compare}
+                                            </button>
+                                        ) : null}
+                                        {mended.has(shown.id) && compared === shown.id ? (
+                                            <BeforeAfter
+                                                key={shown.id}
+                                                label={`${c.pieces[shown.id].name}: ${c.compare}`}
+                                                before={<Compared p={shown} file={`${shown.id}-broken`} broken />}
+                                                after={<Compared p={shown} file={artOf(shown)} />}
+                                                beforeLabel={c.wasBroken}
+                                                afterLabel={c.mended}
+                                                ratio={16 / 10}
+                                                className="mb-2 mt-1 border border-border_detail"
+                                            />
+                                        ) : null}
                                         {shown.id === 'telescope' && mended.has('telescope') ? (
                                             <Link href="/journey/system" className={`mt-1 flex min-h-11 items-center justify-center text-sm font-semibold text-color_accent hover:underline ${FOCUS}`}>
                                                 {t('j2.system.title')} ›
@@ -422,6 +444,16 @@ function Full({ file }: { file: string }) {
 function Piece({ p, file }: { p: PieceDef; file: string }) {
     // eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise
     return <img src={`${ART}/${file}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="absolute" style={place(p.box)} />;
+}
+
+/** One side of the comparison: the same size on both, dark for the broken one, as in the room. */
+function Compared({ p, file, broken = false }: { p: PieceDef; file: string; broken?: boolean }) {
+    return (
+        <span className={`flex h-full w-full items-center justify-center p-5 pb-10 ${broken ? 'bg-[#5b678f]' : 'bg-[#C4D1E8]'}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise */}
+            <img src={`${ART}/${file}.svg`} alt="" width={p.box[2]} height={p.box[3]} draggable={false} className="h-full w-full object-contain" />
+        </span>
+    );
 }
 
 function Bar({ share, className }: { share: number; className: string }) {

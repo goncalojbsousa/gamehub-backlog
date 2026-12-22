@@ -6524,6 +6524,30 @@ const it: Catalogue = {
         "Passeggiata al mercato del Jam9K di Natale",
     "badge.jamMarketXmas.desc":
         "Completa un round in {target} giochi diversi del Game Jam di Natale 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Aperto ora",
+    "nav.pin.play":
+        "Si gioca ora",
+    "nav.pin.live":
+        "In corso",
+    "nav.pin.jamChristmas":
+        "Game Jam di Natale",
+    "nav.pin.jamTet":
+        "Game Jam del Capodanno Lunare",
+    "nav.pin.christmas":
+        "Stagione di Natale",
+    "nav.pin.tet":
+        "Capodanno lunare",
+    "card.plays":
+        "{n} partite",
+    "home.groupTop.family":
+        "La Top 10 di casa",
+    "home.groupTop.friends":
+        "La Top 10 del gruppo",
+    "home.groupTop.sub":
+        "{name}, i più giocati negli ultimi 7 giorni",
     "card.smooth":
         "Gira fluido sul tuo dispositivo",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const it: Catalogue = {
         "Inviami un codice di firma",
     "kc.form.signed":
         "Scheda firmata.",
+    "jam.ad.mode.title":
+        "Come valuta la giuria",
+    "jam.ad.mode.SINGLE":
+        "Gioco per gioco (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Coppie alla cieca",
+    "jam.ad.mode.BOTH":
+        "Entrambi, metà ciascuno",
+    "jam.ad.mode.rounds":
+        "Volte che ogni giudice confronta ogni gioco",
+    "jam.ad.mode.save":
+        "Salva",
+    "jam.ad.mode.hint":
+        "I giudici vedono solo «Gioco A» e «Gioco B» finché non hanno confrontato tutte le coppie. Dopo una modifica, ricalcola i punteggi.",
+    "jam.ad.panel.pairs":
+        "{n} coppie confrontate",
 };
 
 export default it;

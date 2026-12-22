@@ -47,6 +47,15 @@ const vi = {
         skill: 'Lần đầu tập: {name}',
         empty: 'Chơi xong một lượt là sổ có dòng đầu tiên.',
     },
+    news: {
+        paper: 'Bản tin Hành trình',
+        read: 'Đọc bản tin',
+        firsts: 'Những lần đầu tiên',
+        bests: 'Kỷ lục',
+        bestCount: 'Phá kỷ lục của chính mình: {n} lần',
+        by: 'Người viết: ',
+        foot: 'Chip viết lại từ sổ tay hành trình.',
+    },
     kit: {
         title: 'Bộ khởi hành 9KShip',
         lead: 'Vali đồ nghề Chip soạn cho bạn, miễn phí, ai cũng nhận như nhau.',
@@ -98,6 +107,15 @@ const en: typeof vi = {
         game: 'First time playing: {name}',
         skill: 'First time training: {name}',
         empty: 'Finish one round and the book gets its first line.',
+    },
+    news: {
+        paper: 'Journey News',
+        read: 'Read the page',
+        firsts: 'First times',
+        bests: 'Records',
+        bestCount: 'Beat your own best: {n} times',
+        by: 'Written by: ',
+        foot: 'Written by Chip from the travel logbook.',
     },
     kit: {
         title: '9KShip starter kit',

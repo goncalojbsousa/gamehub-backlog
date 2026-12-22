@@ -6524,6 +6524,30 @@ const ru: Catalogue = {
         "Прогулка по ярмарке Jam9K: Рождество",
     "badge.jamMarketXmas.desc":
         "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
+    "card.studio":
+        "Студия {name}",
+    "nav.pin.open":
+        "Открыт",
+    "nav.pin.play":
+        "Можно играть",
+    "nav.pin.live":
+        "Идёт сейчас",
+    "nav.pin.jamChristmas":
+        "Рождественский геймджем",
+    "nav.pin.jamTet":
+        "Геймджем Тет",
+    "nav.pin.christmas":
+        "Рождественский сезон",
+    "nav.pin.tet":
+        "Лунный Новый год",
+    "card.plays":
+        "Сыграно: {n}",
+    "home.groupTop.family":
+        "Топ-10 нашей семьи",
+    "home.groupTop.friends":
+        "Топ-10 нашей группы",
+    "home.groupTop.sub":
+        "{name}: чаще всего за 7 дней",
     "card.smooth":
         "Идёт плавно на вашем устройстве",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const ru: Catalogue = {
         "Прислать мне код подписи",
     "kc.form.signed":
         "Форма подписана.",
+    "jam.ad.mode.title":
+        "Как судит жюри",
+    "jam.ad.mode.SINGLE":
+        "Каждую игру отдельно (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Пары без названий",
+    "jam.ad.mode.BOTH":
+        "Оба способа, поровну",
+    "jam.ad.mode.rounds":
+        "Сколько раз судья сравнивает каждую игру",
+    "jam.ad.mode.save":
+        "Сохранить",
+    "jam.ad.mode.hint":
+        "Пока судья не сравнит все пары, он видит только «Игра A» и «Игра B». После изменения посчитайте баллы заново.",
+    "jam.ad.panel.pairs":
+        "сравнено пар: {n}",
 };
 
 export default ru;

@@ -1,5 +1,7 @@
 'use client'
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import { playHref } from '@/src/components/play/play-extras';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import Link from '@/src/components/locale-link';
@@ -14,7 +16,9 @@ import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
-import { QualityBadge } from '@/src/components/play/quality-badge';
+import { QualityBadge, usePlays } from '@/src/components/play/quality-badge';
+import { cardCredit } from '@/src/lib/catalog/card-credit';
+import { playsText } from '@/src/lib/catalog/plays';
 import { useLightDevice } from '@/src/lib/device/use-light-device';
 import { warmGame } from '@/src/lib/perf/warm';
 
@@ -61,7 +65,8 @@ export function PlayComboCard({
     onStatusChange?: () => void;
 }) {
     const { isAuthenticated } = useUser();
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
+    const plays = playsText(usePlays(game.id), locale);
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
 
     const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([], [game.id]);
@@ -151,19 +156,16 @@ export function PlayComboCard({
                     so it stays out of the tab order and the accessibility tree (Lighthouse: a link with no name). */}
                 <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
                     <div className="aspect-[8/5] overflow-hidden">
-                        {image ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                                src={image}
-                                alt=""
-                                loading={priority ? 'eager' : 'lazy'}
-                                fetchPriority={priority ? 'high' : undefined}
-                                decoding="async"
-                                width={320}
-                                height={200}
-                                className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                            />
-                        ) : null}
+                        <GameCover
+                            src={image}
+                            title={gameTitle(game, t)}
+                            loading={priority ? 'eager' : 'lazy'}
+                            fetchPriority={priority ? 'high' : undefined}
+                            decoding="async"
+                            width={320}
+                            height={200}
+                            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                        />
                     </div>
                 </Link>
 
@@ -184,13 +186,18 @@ export function PlayComboCard({
                 ) : null}
             </div>
 
-            <div className="p-3">
+            <div className="px-3 pb-2.5 pt-2">
                 <Link href={href} className="block py-1">
                     <h3 className="line-clamp-2 text-sm font-semibold text-color_text transition-colors group-hover:text-color_reverse_sec">
                         {gameTitle(game, t)}
                     </h3>
                 </Link>
-                <div className="mt-1 flex items-center justify-between gap-2">
+                {/* Who made it and, from 1,000 rounds up, how often it was played here: one line, so the number moves nothing when it arrives. */}
+                <div className="flex min-h-4 items-center gap-1 text-xs leading-4 text-color_text_sec">
+                    <CreditLine game={game} className="min-w-0" />
+                    {plays ? <span data-testid="game-plays" className="shrink-0 tabular-nums">{cardCredit(game) ? '· ' : ''}{t('card.plays', { n: plays })}</span> : null}
+                </div>
+                <div className="mt-0.5 flex items-center justify-between gap-2">
                     <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t)}</p>
                     <QualityBadge slug={game.id} title={gameTitle(game, t)} />
                 </div>

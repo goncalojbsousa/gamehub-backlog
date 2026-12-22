@@ -37,6 +37,15 @@ const zh: ChipAskCopy = {
         skill: '第一次锻炼：{name}',
         empty: '玩完一局，手册就有第一行了。',
     },
+    news: {
+        paper: '旅程小报',
+        read: '阅读小报',
+        firsts: '第一次',
+        bests: '纪录',
+        bestCount: '刷新自己的纪录：{n} 次',
+        by: '撰稿：',
+        foot: 'Chip 根据旅行手册写成。',
+    },
     kit: {
         title: '9KShip 启程套装',
         lead: 'Chip 为你准备的工具箱，免费，每个人都一样。',

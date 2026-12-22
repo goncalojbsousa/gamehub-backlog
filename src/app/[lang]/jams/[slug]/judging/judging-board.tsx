@@ -1,12 +1,16 @@
 'use client';
 
-/** Doc 70 §7a · One judge's list: play, two marks, the fact check when that is their role, and standing aside. */
+/**
+ * Doc 70 §7a · One judge's list: play, two marks, the fact check when that is their role, and standing aside.
+ * Doc 79 · In a jam judged in blind pairs, the pairs come first and the list, which has names, opens on request.
+ */
 import { useCallback, useEffect, useState } from 'react';
 import type { JudgeSeat, JudgingEntry } from '@/src/lib/jams/judging';
 import type { FactCheck } from '@/src/lib/jams/rules';
+import { PairBoard } from './pair-board';
 import { judgingWords, type JudgingWords } from './words';
 
-type Data = Omit<JudgeSeat, 'jamId'> & { entries: JudgingEntry[] };
+type Data = Omit<JudgeSeat, 'jamId'> & { entries: JudgingEntry[]; studios: Array<{ entryId: string; name: string; recused: boolean }> };
 const BOX = 'rounded-xl border border-border_detail bg-color_sec p-4 sm:p-5';
 const BTN = 'inline-flex min-h-11 items-center justify-center rounded-lg border border-border_detail bg-color_main px-4 text-sm font-semibold text-color_text hover:bg-color_hover disabled:opacity-50';
 const FIELD = 'rounded-lg border border-border_detail bg-color_main px-3 py-2 text-base text-color_text';
@@ -16,11 +20,14 @@ export function JudgingBoard({ slug, title, theme, vietnamese }: { slug: string;
     const w = judgingWords(vietnamese);
     const [data, setData] = useState<Data | null>(null);
     const [failed, setFailed] = useState(false);
+    /** Blind jam: the judge asked for the list with names, which the server gives once no pair is left. */
+    const [named, setNamed] = useState(false);
+    const [finished, setFinished] = useState(false);
     const load = useCallback(async () => {
-        const res = await fetch(`/api/jams/${slug}/judging`, { cache: 'no-store', credentials: 'same-origin' }).catch(() => null);
+        const res = await fetch(`/api/jams/${slug}/judging${named ? '?names=1' : ''}`, { cache: 'no-store', credentials: 'same-origin' }).catch(() => null);
         if (res?.ok) setData(await res.json());
         else setFailed(true);
-    }, [slug]);
+    }, [slug, named]);
     useEffect(() => {
         void load();
     }, [load]);
@@ -31,25 +38,63 @@ export function JudgingBoard({ slug, title, theme, vietnamese }: { slug: string;
         return Boolean(res?.ok);
     }
 
+    const blind = Boolean(data && data.mode !== 'SINGLE' && data.canScore);
+    const marks = Boolean(data?.canScore && data.mode !== 'PAIRS');
     const toMark = data?.entries.filter((e) => e.accepted && !e.recused) ?? [];
     return (
         <>
             <header className="mb-5">
                 <p className="text-sm font-semibold text-color_text_sec">{title}</p>
                 <h1 className="text-3xl font-extrabold tracking-tight text-color_text">{w.heading}</h1>
-                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-color_text_sec">{w.lead.replace('{theme}', () => theme)}</p>
-                {data?.canScore ? (
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-color_text_sec">{(blind ? w.pairLead : w.lead).replace('{theme}', () => theme)}</p>
+                {data?.canScore && (!blind || data.published) ? (
                     <p className="mt-2 text-sm font-semibold text-color_text">
                         {data.published ? w.locked : w.progress.replace('{n}', String(toMark.filter((e) => e.mine).length)).replace('{total}', String(toMark.length))}
                     </p>
                 ) : null}
             </header>
             {failed && !data ? <p role="alert" className={BOX}>{w.failed}</p> : null}
-            {data && data.entries.length === 0 ? <p className={BOX}>{w.empty}</p> : null}
+            {data && blind && !data.published ? (
+                <>
+                    {/* Standing aside from a studio may retire the open pair: start the board again. */}
+                    <PairBoard key={data.studios.filter((s) => s.recused).length} slug={slug} w={w} both={data.mode === 'BOTH'} onFinished={setFinished} onRecused={() => void load()} />
+                    <details className={`${BOX} mt-4`}>
+                        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-color_text">{w.tiesTitle}</summary>
+                        <p className="text-sm text-color_text_sec">{w.tiesLead}</p>
+                        <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
+                            {data.studios.map((s) => (
+                                <li key={s.entryId} className="flex min-h-12 min-w-0 flex-wrap items-center justify-between gap-x-3 border-t border-border_detail text-sm text-color_text">
+                                    <span className="min-w-0 break-words font-semibold">{s.name}</span>
+                                    {s.recused ? (
+                                        <span className="text-color_text_sec">{w.tiesOut}</span>
+                                    ) : (
+                                        <button type="button" onClick={() => window.confirm(w.recuseAsk) && void write(s.entryId, { recuse: '' })} className="min-h-11 font-medium text-color_text_sec underline">
+                                            {w.recuse}
+                                        </button>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                </>
+            ) : null}
+            {data && blind && (marks || data.canFactCheck) ? (
+                <section className="mb-4 mt-8">
+                    <h2 className="text-xl font-bold text-color_text">{marks ? w.namesSingle : w.namesFacts}</h2>
+                    {!finished && !data.published ? (
+                        <p className="mt-1 text-sm text-color_text_sec">{w.namesWarn}</p>
+                    ) : named ? null : (
+                        <button type="button" onClick={() => setNamed(true)} className={`${BTN} mt-2`}>
+                            {w.namesOpen}
+                        </button>
+                    )}
+                </section>
+            ) : null}
+            {data && data.entries.length === 0 && !blind ? <p className={BOX}>{w.empty}</p> : null}
             <ul className="grid gap-4 lg:grid-cols-2 lg:items-start">
                 {data?.entries.map((e) => (
                     <li key={e.id} className={`${BOX} min-w-0`}>
-                        <Entry e={e} can={data} w={w} write={(body) => write(e.id, body)} />
+                        <Entry e={e} can={data} marks={marks} w={w} write={(body) => write(e.id, body)} />
                     </li>
                 ))}
             </ul>
@@ -57,7 +102,7 @@ export function JudgingBoard({ slug, title, theme, vietnamese }: { slug: string;
     );
 }
 
-function Entry({ e, can, w, write }: { e: JudgingEntry; can: Data; w: JudgingWords; write: (body: object) => Promise<boolean> }) {
+function Entry({ e, can, marks, w, write }: { e: JudgingEntry; can: Data; marks: boolean; w: JudgingWords; write: (body: object) => Promise<boolean> }) {
     const [judge, setJudge] = useState(e.mine ? String(e.mine.judgeScore) : '');
     const [theme, setTheme] = useState(e.mine ? String(e.mine.themeScore) : '');
     const [check, setCheck] = useState<FactCheck>(e.factCheck);
@@ -98,8 +143,8 @@ function Entry({ e, can, w, write }: { e: JudgingEntry; can: Data; w: JudgingWor
                 <p className="mt-3 rounded-lg bg-color_main px-3 py-2 text-sm font-semibold text-color_text">{w.recused}</p>
             ) : (
                 <>
-                    {can.canScore && !e.accepted ? <p className="mt-1 text-sm text-color_text_sec">{w.waiting}</p> : null}
-                    {can.canScore && e.accepted ? (
+                    {marks && !e.accepted ? <p className="mt-1 text-sm text-color_text_sec">{w.waiting}</p> : null}
+                    {marks && e.accepted ? (
                         <form
                             className="mt-3 grid gap-3 sm:grid-cols-2"
                             onSubmit={(ev) => {

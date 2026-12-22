@@ -1,6 +1,6 @@
 # 75 · Sửa trạm 9KShip
 
-Chủ dự án duyệt hướng ngày 22/12/2026. Nhánh `claude/chip-9kship-station`. Chủ dự án đã duyệt ảnh phần trạm (22/12/2026); các phần thêm sau đang chờ duyệt ảnh. Không có SQL, không có bảng mới.
+Chủ dự án duyệt hướng ngày 22/12/2026. Nhánh `claude/chip-9kship-station`. Chủ dự án đã duyệt ảnh phần trạm (22/12/2026), và ảnh thanh kéo Trước / Sau (mục 4.2), Bản tin Hành trình (mục 8.2) cùng ngày. Không có SQL, không có bảng mới.
 
 Cùng ngày, chủ dự án duyệt thêm (qua phiên cha) bốn phần, làm chung PR: **thẻ "Chip nhờ"** (mục 7), **Bộ khởi hành 9KShip** (mục 8), **màn lên cấp** (mục 9), **cặp kính hiển vi và kính thiên văn** (món 3 và 4 ở mục 3).
 
@@ -53,7 +53,7 @@ Mã: `src/lib/chip/station.ts`. Thứ tự trong bảng là thứ tự trên tra
 
 **Cặp kính:** kính hiển vi và kính thiên văn là hai đầu của thang kích thước. Ở thẻ của cả hai món, Chip nói: "Từ một giọt nước tới cả Hệ Mặt Trời, thứ nào mình cũng muốn ngắm!"
 
-**Ngoài đời dùng để làm gì:** thẻ của mỗi món có một dòng "Ngoài đời: …" đúng khoa học, ví dụ kính thiên văn "gom ánh sáng để thấy vật ở rất xa, như Mặt Trăng và các hành tinh". 9KCar được ghi rõ là xe trong trò chơi. Mô hình Hệ Mặt Trời ghi rõ kích thước và khoảng cách không theo tỉ lệ thật. Câu chữ khoa học cần chuyên gia đọc lại như mọi nội dung khác.
+**Ngoài đời dùng để làm gì:** thẻ của mỗi món có một dòng "Ngoài đời: …" đúng khoa học, ví dụ kính thiên văn "gom ánh sáng để thấy rõ hơn những vật ở rất xa", kèm lời nhắc không bao giờ nhìn Mặt Trời qua kính. 9KCar được ghi rõ là xe trong trò chơi. Mô hình Hệ Mặt Trời ghi rõ kích thước và khoảng cách không theo tỉ lệ thật. Phiên kiểm chứng đã đọc cả mười câu (22/12/2026): 7 đúng, 3 cần rõ hơn và đã sửa (kính thiên văn, cửa sổ, mô hình), 0 sai.
 
 Vì sao dừng ở chặng 2: tới nay mới mở hai chặng (`RELEASED_UP_TO = 2`). Đặt món ở chặng 3 trở đi thì người chơi đạt đủ XP vẫn phải chờ. Khi mở thêm chặng có thể thêm món; thêm món không làm mất món đã sửa.
 
@@ -73,6 +73,27 @@ Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đ
 **Món tiếp theo** là món chưa sửa có tỉ lệ hoàn thành cao nhất; bằng nhau thì theo thứ tự bảng. Cùng số liệu luôn cho cùng món.
 
 **Ghim món:** ở thẻ của món chưa sửa có nút "📌 Ghim món này". Món đã ghim luôn đứng ở thẻ cho tới khi sửa xong hoặc bỏ ghim. Ghim không tiêu gì, không đổi mốc, chỉ đổi món hiển thị; nhớ trên máy ở IndexedDB `chipPin:<playerId>`.
+
+### 4.2 Thanh kéo "Trước / Sau"
+
+Ở thẻ của món đã sửa có nút "↔ Trước và sau": mở khung so món lúc hỏng với lúc đã sửa, kéo tay cầm ngang để xem.
+
+**Thành phần dùng chung:** `src/components/before-after/before-after.tsx`. Kéo bằng chuột hoặc ngón tay (vuốt dọc vẫn cuộn trang), phím ← → mỗi lần 5%, thêm Shift thì 1%, Home và End tới hai đầu. Bắt đầu ở giữa, không tự chạy, không gọi mạng, không thư viện.
+
+```tsx
+<BeforeAfter
+    label="Sao Hỏa: hình vẽ và ảnh thật"
+    before={<img src="…" alt="" className="h-full w-full object-cover" />}
+    after={<img src="…" alt="" className="h-full w-full object-cover" />}
+    beforeLabel="Hình vẽ"
+    afterLabel="Ảnh NASA"
+    ratio={16 / 10}
+/>
+```
+
+- Hai hình phải cùng cỡ và cùng khung cắt thì so mới đúng. Bên trái luôn là "trước", kể cả tiếng Ả Rập.
+- Trang cần nhẹ thì tải bằng `dynamic(() => optional(import(…)))`, như ở trạm.
+- Dự kiến dùng tiếp: Hành trình (hình vẽ hành tinh so với ảnh NASA, ghi rõ nguồn ảnh), Giọt Nước Ao (×40 so với ×400), kệ "Có bản mới".
 
 ## 5. Luật
 
@@ -146,6 +167,14 @@ Vali đồ nghề của Chip. **Miễn phí, ai cũng nhận như nhau, không b
 - **Trên thẻ kết quả:** một dòng, chỉ ở lượt đầu tiên của game đó trên máy.
 - Không ghi dòng cho hai thể loại "bài" và "mạt chược" (luật A1). Không chấm đỏ, không nút nhận, không đếm "còn thiếu".
 
+### 8.2 Bản tin Hành trình
+
+- Xong một chặng của **tàu riêng** thì sổ có một trang báo do Chip viết: ngày, chặng, những lần đầu tiên trong chặng (tối đa 6 dòng), số lần phá kỷ lục kèm tối đa ba tên game, và câu của Chip về nơi vừa tới (câu có sẵn của khoảnh khắc xong chặng).
+- **Tính lại từ lịch sử** (`src/lib/chip/news.ts`, `GET /api/chip/firsts?news=1`): một chặng tính từ lúc xong chặng trước tới lúc xong chặng này. Không SQL, không lưu gì. Người đã xong chặng từ trước cũng có trang báo.
+- **Chung một kiểu báo với "Tin Giọt Nước"** của Giọt Nước Ao: `src/components/newspaper/newspaper.tsx` là bản React của `public/g/news-page.js`, dùng đúng tệp `public/g/news-page.css`. Muốn đổi kiểu thì sửa ở CSS đó, cả hai cùng đổi; test `newspaper.test.ts` giữ hai bản khớp nhau.
+- **Chia sẻ** bằng thẻ xong chặng đã có (`/api/share`, loại `JOURNEY`). Link chỉ nói xong chặng nào; nội dung trang báo (đã chơi game gì) không gửi đi. Người nhận bấm vào thì tới trang Hành trình.
+- Chưa có cho tàu nhóm.
+
 ## 9. Màn lên cấp
 
 Trước đây Game9K chưa có hiệu ứng lên cấp nào (đã tìm trong mã), nên đây là màn duy nhất.
@@ -176,6 +205,8 @@ Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ
 | Vali đang mở | ![](anh/75-vali-dang-mo-390.webp) | ![](anh/75-vali-dang-mo-1440.webp) |
 | Vali đã mở, đủ 4 món | ![](anh/75-vali-da-mo-390.webp) | ![](anh/75-vali-da-mo-1440.webp) |
 | Sổ tay hành trình | ![](anh/75-so-tay-390.webp) | ![](anh/75-so-tay-1440.webp) |
+| Thanh kéo Trước / Sau | ![](anh/75-truoc-sau-390.webp) | ![](anh/75-truoc-sau-1440.webp) |
+| Bản tin Hành trình | ![](anh/75-ban-tin-390.webp) | ![](anh/75-ban-tin-1440.webp) |
 | Ghim món | ![](anh/75-ghim-390.webp) | ![](anh/75-ghim-1440.webp) |
 | Màn lên cấp | ![](anh/75-len-cap-390.webp) | ![](anh/75-len-cap-1440.webp) |
 
@@ -186,9 +217,9 @@ Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ
 3. Giữ trang riêng `/chip/station`.
 4. Trạm chung cho nhóm Gia đình: để sau (mục 12).
 
-**Còn chờ duyệt:** ba món mới của Bộ khởi hành trong Garage (khăn hành trình, nhãn 9KShip, sổ tay), và ảnh các phần ở mục 7 tới 9.
+**Còn chờ duyệt:** ba món mới của Bộ khởi hành trong Garage (khăn hành trình, nhãn 9KShip, sổ tay), và ảnh các phần ở mục 7 tới 9, trừ Bản tin Hành trình (mục 8.2, đã duyệt).
 
 ## 12. Để sau
 
 - **Trạm chung cho nhóm Gia đình.** Cần cách giữ món đã sửa khi nhóm thêm người, vì mục tiêu của nhóm tăng theo số thành viên.
-- **Bản tin hành trình** (chủ dự án duyệt 22/12/2026, làm ở PR sau). Xong một chặng thì Chip gom các dòng "Lần đầu chơi" và kỷ lục của chặng thành một trang báo, chia sẻ bằng thẻ chia sẻ đã có, bấm vào thì tới trang Hành trình. Khung trang báo là thành phần dùng chung với "Tin Giọt Nước" của Giọt Nước Ao, dự kiến ở `src/components/newspaper/`.
+- **Bản tin Hành trình cho tàu nhóm** (bản cho tàu riêng đã làm, mục 8.2).

@@ -33,7 +33,7 @@ export function RoundPage({ round: r }: { round: RoundView }) {
                 back={{ href: '/launchpad', label: c.back }}
                 title={`${r.gameTitle}: ${r.title}`}
                 size="md"
-                visual={<Cover src={r.gameImage ? cardImageUrl(r.gameImage, 960) : null} eager className="aspect-[16/10] rounded-3xl ring-1 ring-sui-line" />}
+                visual={<Cover title={r.gameTitle} src={r.gameImage ? cardImageUrl(r.gameImage, 960) : null} eager className="aspect-[16/10] rounded-3xl ring-1 ring-sui-line" />}
             >
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px] text-sui-mute">
                     <RoundPill status={r.status} onBand /> {fill(c.by, { studio: r.studioName, version: r.version })}

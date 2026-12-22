@@ -6524,6 +6524,30 @@ const fr: Catalogue = {
         "Balade au marché du Jam9K de Noël",
     "badge.jamMarketXmas.desc":
         "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Ouvert",
+    "nav.pin.play":
+        "À jouer",
+    "nav.pin.live":
+        "En cours",
+    "nav.pin.jamChristmas":
+        "Game Jam de Noël",
+    "nav.pin.jamTet":
+        "Game Jam du Têt",
+    "nav.pin.christmas":
+        "Saison de Noël",
+    "nav.pin.tet":
+        "Nouvel An lunaire",
+    "card.plays":
+        "{n} parties",
+    "home.groupTop.family":
+        "Le Top 10 de la famille",
+    "home.groupTop.friends":
+        "Le Top 10 du groupe",
+    "home.groupTop.sub":
+        "{name}, les plus joués depuis 7 jours",
     "card.smooth":
         "Fluide sur votre appareil",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const fr: Catalogue = {
         "M’envoyer un code de signature",
     "kc.form.signed":
         "Fiche signée.",
+    "jam.ad.mode.title":
+        "Mode d’évaluation du jury",
+    "jam.ad.mode.SINGLE":
+        "Jeu par jeu (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Comparaison à l’aveugle",
+    "jam.ad.mode.BOTH":
+        "Les deux, moitié chacun",
+    "jam.ad.mode.rounds":
+        "Comparaisons par juré et par jeu",
+    "jam.ad.mode.save":
+        "Enregistrer",
+    "jam.ad.mode.hint":
+        "Les jurés ne voient que « Jeu A » et « Jeu B » tant qu’ils n’ont pas comparé toutes les paires. Après un changement, recalculez les scores.",
+    "jam.ad.panel.pairs":
+        "{n} paires comparées",
 };
 
 export default fr;

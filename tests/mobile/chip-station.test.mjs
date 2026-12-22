@@ -152,6 +152,80 @@ for (const engine of ENGINES) {
             }
         });
 
+        for (const size of [PHONE, [1440, 900]])
+            test(`Trước / Sau at ${size.join('×')}: starts in the middle, follows the drag and the arrow keys, never moves alone`, async () => {
+                const { page, errors } = await open(browser, BASE, '/chip/station', size, false, 0, 34, numbers(540, 7, 2, 520));
+                try {
+                    await page.locator('button[data-piece=telescope]').click();
+                    await page.getByRole('button', { name: 'Trước và sau' }).click();
+                    const slider = page.getByRole('slider', { name: 'Kính thiên văn: Trước và sau' });
+                    await slider.waitFor();
+                    const now = async () => Number(await slider.getAttribute('aria-valuenow'));
+                    assert.equal(await now(), 50);
+                    await page.waitForTimeout(600);
+                    assert.equal(await now(), 50, 'does not move by itself');
+                    const frame = page.getByTestId('before-after');
+                    await frame.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+                    const box = await frame.boundingBox();
+                    const y = box.y + box.height / 2;
+                    await page.mouse.move(box.x + box.width / 2, y);
+                    await page.mouse.down();
+                    await page.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
+                    await page.mouse.up();
+                    assert.ok(Math.abs((await now()) - 20) <= 1, `dragged to ${await now()}`);
+                    await page.mouse.move(box.x + box.width * 0.9, y);
+                    assert.ok(Math.abs((await now()) - 20) <= 1, 'let go: the pointer alone does nothing');
+                    const at = await now();
+                    await page.keyboard.press('ArrowRight');
+                    assert.equal(await now(), at + 5);
+                    await page.keyboard.press('ArrowLeft');
+                    await page.keyboard.press('ArrowLeft');
+                    assert.equal(await now(), at - 5);
+                    await page.keyboard.press('End');
+                    assert.equal(await now(), 100);
+                    const h = await slider.boundingBox();
+                    assert.ok(h.width >= 44 && h.x + h.width <= box.x + box.width + 1, 'the handle stays inside, thumb-sized');
+                    await page.keyboard.press('Home');
+                    assert.equal(await now(), 0);
+                    assert.deepEqual(errors, []);
+                } finally {
+                    await page.close();
+                }
+            });
+
+        test('Bản tin Hành trình: a page for the finished stage, shared by the stage card, closed by its button', async () => {
+            const done = numbers(2050, 24, 9, 390, 600);
+            done.journey.stamps = [{ id: 41, stage: 1, completedAt: '2026-12-22T06:00:00.000Z' }];
+            const line = { kind: 'game', id: 'puzzle', gameSlug: 'g9k-2048', title: '2048', at: '2026-12-20T00:00:00.000Z' };
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 1, 65, { ...done, firsts: [line], news: [{ stage: 1, completedAt: '2026-12-22T06:00:00.000Z', firsts: [line], bests: 4, bestGames: [] }] });
+            try {
+                await page.getByRole('button', { name: /Bản tin Hành trình · Trái Đất/ }).click();
+                const news = page.getByTestId('journey-news');
+                await news.waitFor();
+                assert.match(await news.innerText(), /22\/12\/2026[\s\S]*Chặng 1\/10[\s\S]*Lần đầu chơi game: Giải đố[\s\S]*4 lần/);
+                await page.waitForFunction(() => getComputedStyle(document.querySelector('.newsPage')).backgroundColor === 'rgb(251, 243, 220)');
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+                const sent = [];
+                await page.route('**/api/share', (r) => {
+                    sent.push(r.request().postDataJSON());
+                    return r.fulfill({ status: 503, body: '{}' });
+                });
+                await news.getByRole('button', { name: 'Chia sẻ thẻ' }).click();
+                await page.getByRole('dialog').nth(1).waitFor();
+                await page.waitForTimeout(800);
+                for (const s of sent) assert.deepEqual([s.kind, s.score], ['JOURNEY', 41], 'only which stage was finished');
+                const onTop = await page.evaluate(() => {
+                    const d = [...document.querySelectorAll('[role=dialog]')].find((e) => !e.closest('[data-testid=journey-news]'));
+                    const r = d.getBoundingClientRect();
+                    return d.contains(document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 200)));
+                });
+                assert.equal(onTop, true, 'the share sheet is above the page');
+                assert.deepEqual(errors, []);
+            } finally {
+                await page.close();
+            }
+        });
+
         test('a real round: nothing while it runs; on the result card the first-time line, then the new level, once', async () => {
             // Settle a level-1 player on this device, then play.
             const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 1, numbers(90, 1, 0, 20));
@@ -159,7 +233,7 @@ for (const engine of ENGINES) {
                 const id = await page.evaluate(() => new Promise((done) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const g = o.result.transaction('identity').objectStore('identity').get('guest'); g.onsuccess = () => done(g.result.playerId); }; }));
                 const me = (level, totalXp) => ({ playerId: id, status: 'GUEST', level, currentStreak: 1, longestStreak: 1, lastActiveDay: null, today: { day: '2026-12-22', rounds: 1, playMs: 0, challengeDone: false }, totalXp, stats: { gamesPlayed: 1, personalBests: 0, qualifiedReferrals: 0 } });
                 await page.route('**/api/player/me', (r) => r.fulfill({ json: me(1, 90) }));
-                await page.route('**/api/chip/firsts', (r) => r.fulfill({ json: { firsts: [{ kind: 'game', id: 'racing', gameSlug: 'x', title: 'X', at: '2026-12-20T00:00:00Z' }] } }));
+                await page.route('**/api/chip/firsts*', (r) => r.fulfill({ json: { firsts: [{ kind: 'game', id: 'racing', gameSlug: 'x', title: 'X', at: '2026-12-20T00:00:00Z' }] } }));
                 await page.reload({ waitUntil: 'networkidle' });
                 await page.route('**/api/player/me', (r) => r.fulfill({ json: me(2, 120) }));
                 await page.goto(`${BASE}/play/g9k-2048`, { waitUntil: 'load' });
@@ -272,6 +346,8 @@ for (const engine of ENGINES) {
                 assert.equal(await scenes.locator('button[data-scene-pick]').count(), 2);
                 await scenes.locator('button[data-scene-pick=moon]').click();
                 assert.match(await art.getAttribute('src'), /window-moon\.svg$/);
+                await page.getByRole('button', { name: 'Trước và sau' }).click();
+                await page.getByTestId('before-after').locator('img[src$="window-moon.svg"]').waitFor({ state: 'attached' });
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
                 assert.deepEqual(errors, []);
             } finally {

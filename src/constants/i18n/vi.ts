@@ -6526,6 +6526,30 @@ const vi = {
         "Đi chợ Jam9K Giáng Sinh",
     "badge.jamMarketXmas.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Đang mở",
+    "nav.pin.play":
+        "Đang chơi",
+    "nav.pin.live":
+        "Đang diễn ra",
+    "nav.pin.jamChristmas":
+        "Game Jam Giáng Sinh",
+    "nav.pin.jamTet":
+        "Game Jam Tết",
+    "nav.pin.christmas":
+        "Mùa Giáng Sinh",
+    "nav.pin.tet":
+        "Mùa Tết",
+    "card.plays":
+        "{n} lượt",
+    "home.groupTop.family":
+        "Top 10 nhà mình",
+    "home.groupTop.friends":
+        "Top 10 nhóm mình",
+    "home.groupTop.sub":
+        "{name}, chơi nhiều nhất 7 ngày qua",
     "card.smooth":
         "Chạy mượt trên máy bạn",
     "xp.view.knowledge":
@@ -6616,6 +6640,22 @@ const vi = {
         "Gửi mã ký tới email của tôi",
     "kc.form.signed":
         "Đã ký phiếu.",
+    "jam.ad.mode.title":
+        "Cách chấm của ban giám khảo",
+    "jam.ad.mode.SINGLE":
+        "Chấm từng bài (0–100)",
+    "jam.ad.mode.PAIRS":
+        "So hai bài, giấu tên",
+    "jam.ad.mode.BOTH":
+        "Cả hai, mỗi cách một nửa",
+    "jam.ad.mode.rounds":
+        "Mỗi giám khảo so mỗi bài mấy lần",
+    "jam.ad.mode.save":
+        "Lưu cách chấm",
+    "jam.ad.mode.hint":
+        "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi so xong tất cả các cặp. Đổi cách chấm thì phải bấm Tính điểm lại.",
+    "jam.ad.panel.pairs":
+        "đã so {n} cặp",
 };
 
 export type TranslationKey = keyof typeof vi;

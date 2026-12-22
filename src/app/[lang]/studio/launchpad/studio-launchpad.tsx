@@ -79,7 +79,7 @@ export function StudioLaunchpad() {
                         {data?.rounds.map((r) => (
                             <section key={r.id} className={`${card} shadow-lg`} aria-labelledby={`round-${r.id}`}>
                                 <div className="flex gap-4">
-                                    <Cover src={r.gameImage ? cardImageUrl(r.gameImage, 320) : null} className="hidden aspect-[16/10] w-36 flex-none rounded-xl sm:block" />
+                                    <Cover title={r.gameTitle} src={r.gameImage ? cardImageUrl(r.gameImage, 320) : null} className="hidden aspect-[16/10] w-36 flex-none rounded-xl sm:block" />
                                     <div className="min-w-0">
                                         <RoundPill status={r.status} />
                                         <h2 id={`round-${r.id}`} className={`mt-2 break-words ${ui.h2}`}>{r.gameTitle} {r.version}: {r.title}</h2>

@@ -6524,6 +6524,30 @@ const en: Catalogue = {
         "Christmas Jam9K market stroll",
     "badge.jamMarketXmas.desc":
         "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Open now",
+    "nav.pin.play":
+        "Play now",
+    "nav.pin.live":
+        "On now",
+    "nav.pin.jamChristmas":
+        "Christmas Game Jam",
+    "nav.pin.jamTet":
+        "Lunar New Year Game Jam",
+    "nav.pin.christmas":
+        "Christmas Season",
+    "nav.pin.tet":
+        "Lunar New Year",
+    "card.plays":
+        "{n} plays",
+    "home.groupTop.family":
+        "Our family's Top 10",
+    "home.groupTop.friends":
+        "Our group's Top 10",
+    "home.groupTop.sub":
+        "{name}, most played in the last 7 days",
     "card.smooth":
         "Runs smoothly on your device",
     "xp.view.knowledge":
@@ -6614,6 +6638,22 @@ const en: Catalogue = {
         "Email me a signing code",
     "kc.form.signed":
         "Form signed.",
+    "jam.ad.mode.title":
+        "How the panel judges",
+    "jam.ad.mode.SINGLE":
+        "Game by game (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Blind pairs",
+    "jam.ad.mode.BOTH":
+        "Both, half each",
+    "jam.ad.mode.rounds":
+        "Times each judge compares each game",
+    "jam.ad.mode.save":
+        "Save",
+    "jam.ad.mode.hint":
+        "Judges only see “Game A” and “Game B” until they have compared every pair. After a change, compute the scores again.",
+    "jam.ad.panel.pairs":
+        "{n} pairs compared",
 };
 
 export default en;
