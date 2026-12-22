@@ -98,6 +98,10 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 - Bảng tuần lấy điểm cao nhất của mỗi người, không cộng dồn, và hoà điểm thì cùng hạng. Vì vậy người mới có thể ngang người cũ ngay trong một tới ba giọt.
 - **Đánh đổi:** trần 30 sao nên nhiều người sẽ hoà nhau ở hạng 1. Người đã đạt 30 không còn kỷ lục để phá; họ còn mục tiêu là các nơi sống và sổ quan sát.
 
+**Nút "Đi tới"** trên thẻ yêu cầu chuyển tới đúng tab, đưa loài hoặc nút cần dùng vào tầm nhìn và cho sáng viền vài giây. Trong lúc đó thẻ đổi sang một dòng hướng dẫn ngắn. Sao tự cộng khi làm xong, không có nút "Nhận", và không bao giờ bắt buộc bấm "Đi tới".
+
+**Thẻ mua ghi rõ trước và sau**, ví dụ "342 → 351/giây", cho cả nuôi đàn, đặc điểm và ống nhỏ giọt. Số sau đã tính mốc nhân đôi và mồi, nên khi thợ săn thiếu mồi, người chơi thấy ngay mua thêm không giúp gì.
+
 **Sổ quan sát:** "Đã thấy X/40 đặc điểm", mỗi loài có bốn điều để thấy và một thanh bốn nấc. Tiến trình lưu trên máy, giữ qua các giọt.
 
 | Điều để thấy | Cách thấy |
@@ -128,6 +132,17 @@ Không có tiền tệ thứ hai, không bán gì, không có nút bỏ qua th�
 - **Vì sao không phải Chip:** tài liệu 43 đã chốt "lúc chơi chỉ thấy game", Chip không che bàn chơi, không gắn với phần thưởng. Trợ lý vì vậy là một dụng cụ phòng thí nghiệm có thật, không có mặt, không nói.
 
 **Lịch sử khoa học** trong sổ quan sát có chín mốc. Cứ thấy thêm 4 đặc điểm thì mở một mốc: mốc đầu cần 4, mốc cuối cần 36. Không có danh hiệu hay giải thưởng nào gắn với các mốc. Khi mở mốc, game không chen thông báo lúc chơi.
+
+## 3c. Thẻ "Vì sao là 1/X?"
+
+Trang "Xác suất" trong sổ quan sát giải phép nhân xác suất bằng một ô vuông chia hàng và cột. Đây là phần Toán của game (kỹ năng phụ MATH).
+
+- Mỗi khi có đột biến, luật game chọn ngẫu nhiên **hai lần riêng biệt**: đột biến loại nào, rồi xảy ra ở loài nào trong các loài đang hợp nước.
+- Ví dụ có 3 loài quang hợp đang sống trong nắng: đột biến có lợi ở tảo lục là 1/5 × 1/3 = 1/15. Người chơi đổi được sang trung tính (1/2) hoặc có hại (3/10).
+- Số lấy trực tiếp từ luật, có test chạy 30.000 đột biến để so.
+- **Vì sao không nhân xác suất của nhiều đặc điểm trên một sinh vật:** trong game, đặc điểm được tiến hoá bằng sinh khối chứ không rơi ngẫu nhiên, nên không có tổ hợp ngẫu nhiên nào để giải. Dựng ra phép tính đó sẽ là bịa.
+- Không nhãn độ hiếm, không lai ghép loài.
+- **Chờ tiến sĩ xác nhận:** câu "hai việc không ảnh hưởng nhau thì nhân xác suất với nhau"; và việc game cho mỗi loài phần bằng nhau. Ngoài đời, loài đông hơn và sinh sản nhanh hơn thì có nhiều đột biến hơn.
 
 ## 4. Nhịp chơi
 
