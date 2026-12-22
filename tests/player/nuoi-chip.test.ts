@@ -149,7 +149,7 @@ test('stored record is cleaned; the outbox event carries no XP and no free text'
 });
 
 // ── Wording (mục 7: no guilt, no pressure, no money) ─────────────────────────────────────────
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CHIP_HOME_EN, CHIP_HOME_VI, type ChipHomeCopy } from '../../src/app/[lang]/chip/home/copy';
 import { longestSentence } from '../../src/lib/story/chapters';
@@ -182,7 +182,7 @@ test('every language has the whole page and the same placeholders', async () => 
 
 // ── Đợt 2: vườn chung, sổ tay, cầu g9kc_mood, huy hiệu Bạn thân ─────────────────────────────
 import { DIARY_MAX, diaryStart, shapeGarden } from '../../src/lib/chip/garden';
-import { MOOD_BRIDGE_KEY, moodBridgeValue } from '../../src/lib/chip/care';
+import { MOOD_BRIDGE_KEY, isNight, moodBridgeValue } from '../../src/lib/chip/care';
 import { computeDataBadges } from '../../src/lib/player/badges';
 
 test('family diary: day only, one line per person/action/day, paused members left out, no ranking', () => {
@@ -228,4 +228,14 @@ test('"Bạn thân của Chip" badge: 7 then 30 different days of care', () => {
     const b7 = computeDataBadges({ ...base, chipCareDays: 7 }).find((b) => b.id === 'chipFriend')!;
     assert.equal(b7.tier, 1);
     assert.equal(b7.nameKey, 'badge.chipFriend.name');
+});
+
+test('the first frame never reads the clock, so a page built by day and opened at night hydrates (React #418)', () => {
+    const src = readFileSync(path.join(process.cwd(), 'src/lib/chip/use-chip-care.ts'), 'utf8');
+    assert.ok(!/useState\(\s*\(\)\s*=>\s*new Date\(\)\s*\)/.test(src), 'no clock in the initial state');
+    assert.match(src, /useState<Date \| null>\(null\)/);
+    // The stand-in clock is daytime in Vietnam, the same on server and client.
+    const m = src.match(/const FIRST_FRAME = new Date\('([^']+)'\)/);
+    assert.ok(m, 'FIRST_FRAME constant');
+    assert.equal(isNight(new Date(m![1])), false);
 });

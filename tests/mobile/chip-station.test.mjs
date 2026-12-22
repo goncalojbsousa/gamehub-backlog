@@ -380,6 +380,16 @@ for (const engine of ENGINES) {
                 await earth.click();
                 assert.match(await art.getAttribute('src'), /window\.svg$/);
                 assert.match(await scenes.innerText(), /Betelgeuse/);
+                // The choice is written to IndexedDB after the render; reload only once it is there.
+                await page.waitForFunction(() => new Promise((done) => {
+                    const o = indexedDB.open('game9k');
+                    o.onerror = () => done(false);
+                    o.onsuccess = () => {
+                        const g = o.result.transaction('meta').objectStore('meta').getAll();
+                        g.onsuccess = () => done(g.result.some((x) => String(x.key).startsWith('chipWindow:') && x.value?.pick === 'earth'));
+                        g.onerror = () => done(false);
+                    };
+                }), null, { timeout: 10_000, polling: 100 });
                 await page.reload({ waitUntil: 'networkidle' });
                 await page.getByTestId('station-count').waitFor();
                 assert.match(await art.getAttribute('src'), /window\.svg$/, 'the choice is kept');
