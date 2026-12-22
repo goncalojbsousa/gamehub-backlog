@@ -1,4 +1,4 @@
-// Người chơi máy cho Chip Giữ Nhịp Tim: đo nhịp chơi (docs/nghiep-vu/87-heart-beat.md).
+// Người chơi máy cho Chip Hoà Cùng Nhịp Đập: đo nhịp chơi (docs/nghiep-vu/87-heart-beat.md).
 //   node tools/games/heart-beat-sim.mjs
 import { createRequire } from 'node:module';
 const P = createRequire(import.meta.url)('../../public/g/heart-beat/core.js');

@@ -45,7 +45,7 @@ const APPROVED = new Set(
     courier display text latin vietnamese licenses fonts index
     taxi head top
     engine
-    heart beat art life pond drop forest reveal grid animal shapes word words news page
+    heart beat music art life pond drop forest reveal grid animal shapes word words news page
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );

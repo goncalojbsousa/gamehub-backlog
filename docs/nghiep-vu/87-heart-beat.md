@@ -1,6 +1,6 @@
-# 87 · Chip Giữ Nhịp Tim (Chip Keeps the Beat): quản lý tim, phổi và dòng hồng cầu
+# 87 · Chip Hoà Cùng Nhịp Đập (Chip in Tune with the Heartbeat): quản lý tim, phổi và dòng hồng cầu
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**. Phiên kiểm chứng đã soát 20 câu: 18 đúng, 2 cần sửa, 0 sai; **đã sửa, còn chờ tiến sĩ**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7).
+Trạng thái (22/12/2026): **chủ dự án đã duyệt ảnh và chọn tên**, theo tin của phiên cha. Chưa gộp. Có một migration, **chưa áp lên Supabase**. Phiên kiểm chứng đã soát 20 câu: 18 đúng, 2 cần sửa, 0 sai; **đã sửa, còn chờ tiến sĩ**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7).
 
 | | |
 | --- | --- |
@@ -9,10 +9,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Kỹ năng | LOGIC (tìm chỗ nghẽn), phụ MATH |
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng. Chip trên ảnh bìa là hình có sẵn của Game9K |
 
-**Tên đề xuất:**
-1. **Chip Giữ Nhịp Tim** / Chip Keeps the Beat (đang dùng)
-2. Chip Và Dòng Hồng Cầu / Chip and the Red Cell River
-3. Chip Theo Bé Hồng / Chip Follows Ruby
+**Tên được duyệt (22/12/2026):** **Chip Hoà Cùng Nhịp Đập**, tiếng Anh "Chip in Tune with the Heartbeat". Mã `g9k-heart-beat` và đường dẫn giữ nguyên. Tên cũ khi làm: Chip Giữ Nhịp Tim. Đã đề xuất và không dùng: Chip Và Dòng Hồng Cầu, Chip Theo Bé Hồng.
 
 **Phạm vi lớp học:** KHTN 8, bộ Kết nối tri thức, [Bài 33 Máu và hệ tuần hoàn của cơ thể người](https://vietjack.com/khoa-hoc-tu-nhien-8-kn/bai-33-mau-va-he-tuan-hoan-cua-co-the-nguoi.jsp) và [Bài 34 Hệ hô hấp ở người](https://hoatieu.vn/giao-an-khoa-hoc-tu-nhien-8-bai-34-he-ho-hap-o-nguoi-tich-hop-252907). Bộ Chân trời sáng tạo có cùng chủ đề ở [phần Sinh học lớp 8](https://loigiaihay.com/phan-sinh-hoc-sgk-khtn-8-chan-troi-sang-tao-e37574.html). Myoglobin, erythropoietin và tự điều chỉnh mạch não là phần mở rộng, gần Sinh học 11. Chưa cầm sách giấy để đối chiếu mục lục.
 
@@ -203,7 +200,7 @@ Công thức 220 − tuổi là ước lượng cho người lớn, dùng cho 13
 
 ## 6. Kỹ thuật
 
-- `core.js`: luật, chạy được trong Node. `scene.js`: bản đồ trên canvas. `art.js`: nhân vật. `text.js`: chữ. `game.js`: nút, lưu, lượt chơi.
+- `core.js`: luật, chạy được trong Node. `scene.js`: bản đồ trên canvas. `art.js`: nhân vật. `text.js`: chữ. `music.js`: nhạc nền nhẹ tạo bằng mã, giai điệu tự viết, nhanh hơn chút khi vận động; tắt bằng nút loa hoặc nút "Tắt nhạc" ở thẻ tạm dừng. `game.js`: nút, lưu, lượt chơi.
 - Tải lần đầu đo được 93 KB nén. Không gọi mạng ngoài.
 - **Khung hình:** ở máy thử không có GPU và CPU chậm 6 lần, game đạt 16 khung hình/giây, Chip Soi Giọt Nước Màu đạt 15–20. Khoảng 6% thời gian là mã, phần còn lại là vẽ bằng phần mềm. **Chưa đo 60 khung hình/giây trên điện thoại thật.** Máy chậm thì game tự giảm độ phân giải và số tế bào.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; 10 bản ngoài Việt và Anh chưa có người bản ngữ đọc lại.
@@ -219,11 +216,11 @@ Công thức 220 − tuổi là ước lượng cho người lớn, dùng cho 13
 Tự nhận xét từ ảnh:
 
 - **Được:** nhìn là thấy hai vòng tuần hoàn; đỏ và tím đổi đúng chỗ; nhân vật cùng một kiểu; màn hình đầu đã có dòng hồng cầu chạy.
-- **Còn yếu:** trong khung trang chơi trên điện thoại (357×592), phổi bị ô năng lượng che một phần, nên bấm toàn màn hình thì đẹp hơn. Hình 2D phẳng, không có chiều sâu như game quản lý 3D. Trên điện thoại, phổi và tim nằm sát nhau nên vòng nhỏ hơi chật. Khi đá bóng, hồng cầu chồng lên nhau. Chỉ có tiếng động ngắn, chưa có nhạc.
+- **Còn yếu:** trong khung trang chơi trên điện thoại (357×592) bản đồ khá nhỏ, bấm toàn màn hình thì đẹp hơn. Hình 2D phẳng, không có chiều sâu như game quản lý 3D. Trên điện thoại, phổi và tim nằm sát nhau nên vòng nhỏ hơi chật. Khi đá bóng, hồng cầu chồng lên nhau.
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và chọn tên.
+1. So ảnh với game top như mục 7.
 2. Tiến sĩ đọc mục 5, ưu tiên nhóm câu chưa có nguồn đọc được.
 3. Thử với người thật trong 5 phút đầu, trên điện thoại tầm trung.
 4. Áp migration sau khi gộp.

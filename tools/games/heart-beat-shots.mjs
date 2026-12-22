@@ -1,4 +1,4 @@
-// Ảnh Chip Giữ Nhịp Tim: mới vào, giữa game, chuyến đi, sổ tay, màn kết; hai cỡ màn hình, hai ngôn ngữ.
+// Ảnh Chip Hoà Cùng Nhịp Đập: mới vào, giữa game, chuyến đi, sổ tay, màn kết; hai cỡ màn hình, hai ngôn ngữ.
 //   node tools/games/heart-beat-shots.mjs [thư mục]   (không cần chạy server Next)
 import http from 'node:http';
 import { createRequire } from 'node:module';

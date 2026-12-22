@@ -1,4 +1,4 @@
-/** Chip Giữ Nhịp Tim · rules only, no drawing (docs/nghiep-vu/87-heart-beat.md). Game9K's own code. */
+/** Chip Hoà Cùng Nhịp Đập · rules only, no drawing (docs/nghiep-vu/87-heart-beat.md). Game9K's own code. */
 (function (root) {
     'use strict';
     // ml of blood per minute: resting, mild exercise, maximal exercise. One textbook table (doc 87, section 5);

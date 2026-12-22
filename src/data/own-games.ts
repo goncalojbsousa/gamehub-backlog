@@ -229,7 +229,7 @@ export const ownGames: OwnGame[] = [
     },
     {
         id: 'g9k-heart-beat',
-        title: 'Chip Giữ Nhịp Tim',
+        title: 'Chip Hoà Cùng Nhịp Đập',
         url: '/g/heart-beat/index.html',
         image: '/g/covers/heart-beat.png',
         description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch. Heart and lungs idle management game.',

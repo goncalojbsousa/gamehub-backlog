@@ -1,4 +1,4 @@
-/** Chip Giữ Nhịp Tim · names, facts and lines, [Vietnamese, English]. Sources: docs/nghiep-vu/87-heart-beat.md, section 5. */
+/** Chip Hoà Cùng Nhịp Đập · names, facts and lines, [Vietnamese, English]. Sources: docs/nghiep-vu/87-heart-beat.md, section 5. */
 (function (root) {
     'use strict';
     var PARTS = {

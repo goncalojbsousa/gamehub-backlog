@@ -1,4 +1,4 @@
-/** Chip Giữ Nhịp Tim · every character, drawn by code (docs/nghiep-vu/87-heart-beat.md). Friendly shapes, not real organs. Game9K's own drawings. */
+/** Chip Hoà Cùng Nhịp Đập · every character, drawn by code (docs/nghiep-vu/87-heart-beat.md). Friendly shapes, not real organs. Game9K's own drawings. */
 (function (root) {
     'use strict';
     var INK = '#5a1f3f', C = {

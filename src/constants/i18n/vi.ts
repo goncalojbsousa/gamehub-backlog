@@ -6665,7 +6665,7 @@ const vi = {
     "jam.award.judges":
         "Giám khảo chọn",
     "owngame.g9k-heart-beat.title":
-        "Chip Giữ Nhịp Tim",
+        "Chip Hoà Cùng Nhịp Đập",
 };
 
 export type TranslationKey = keyof typeof vi;

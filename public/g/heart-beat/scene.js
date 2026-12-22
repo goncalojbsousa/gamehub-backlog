@@ -1,4 +1,4 @@
-/** Chip Giữ Nhịp Tim · the living map: lungs, heart, six organs and the red cells between them. Game9K's own code. */
+/** Chip Hoà Cùng Nhịp Đập · the living map: lungs, heart, six organs and the red cells between them. Game9K's own code. */
 (function (root) {
     'use strict';
     root.BeatScene = function (canvas, names, still) {
@@ -9,7 +9,7 @@
         function size() {
             var b = canvas.getBoundingClientRect(); W = Math.max(200, b.width); H = Math.max(180, b.height); dpr = Math.min(few ? 1.25 : 2, root.devicePixelRatio || 1);
             canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-            var big = W > 560 && H > 560, view = canvas.parentNode, bank = view.querySelector('.bank'), acts = view.querySelector('.acts'), top = bank.offsetTop + bank.parentNode.offsetTop + bank.offsetHeight + (H < 300 ? -14 : 4), low = H - acts.offsetTop + (big ? 44 : 28), h = H - top - low, w = Math.min(W - (big ? 56 : 12), h * 1.9), u = Math.min(h / 290, w / 370), cx = W / 2;
+            var big = W > 560 && H > 560, view = canvas.parentNode, bank = view.querySelector('.bank'), acts = view.querySelector('.acts'), top = bank.offsetTop + bank.parentNode.offsetTop + bank.offsetHeight + 8, low = H - acts.offsetTop + (big ? 44 : 28), h = H - top - low, w = Math.min(W - (big ? 56 : 12), h * 1.9), u = Math.min(h / 290, w / 370), cx = W / 2;
             G = { cx: cx, u: u, L: cx - w / 2 + 14 * Math.min(1.4, u), R: cx + w / 2 - 14 * Math.min(1.4, u), yL: top + h * 0.17, yH: top + h * 0.47, yT: top + h * 0.69, yO: top + h * 0.835, yB: top + h * 0.985, tube: Math.max(13, 21 * u) };
             G.lung = h * 0.34; G.heart = h * 0.31; var room = (G.R - G.L - G.tube * 2.2) / 6; G.organ = Math.min(h * 0.235, room * 0.98);
             G.room = room - 3; G.x = {}; IDS.forEach(function (id, i) { G.x[id] = G.L + G.tube * 1.1 + room * (i + 0.5); });

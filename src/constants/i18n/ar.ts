@@ -6663,7 +6663,7 @@ const ar: Catalogue = {
     "jam.award.judges":
         "اختيار لجنة التحكيم",
     "owngame.g9k-heart-beat.title":
-        "Chip يضبط نبض القلب",
+        "Chip على إيقاع نبض القلب",
 };
 
 export default ar;

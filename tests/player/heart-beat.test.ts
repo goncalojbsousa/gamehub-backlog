@@ -7,10 +7,10 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames, playPa
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip Giữ Nhịp Tim: tim, phổi và hồng cầu đưa O₂ tới sáu cơ quan. docs/nghiep-vu/87-heart-beat.md
+// Chip Hoà Cùng Nhịp Đập: tim, phổi và hồng cầu đưa O₂ tới sáu cơ quan. docs/nghiep-vu/87-heart-beat.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-heart-beat', DIR = 'public/g/heart-beat/', DOC = 'docs/nghiep-vu/87-heart-beat.md';
-const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js'].map((f) => DIR + f);
+const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'scene.js', 'music.js', 'game.js'].map((f) => DIR + f);
 const require = createRequire(import.meta.url);
 type Num = Record<string, number>;
 type State = { bio: number; total: number; act: number; hr: number; br: number; tired: number; n: Num; lv: Num; traits: Num; seen: Num; did: Num; guide: number; stars: number; task: number; stamina: number; day: string; old: number; oldIn: number; trip: number; best: number };
@@ -27,10 +27,10 @@ const P = require('../../' + DIR + 'core.js') as Core;
 type Pair = [string, string];
 const X = require('../../' + DIR + 'text.js') as { PARTS: Record<string, Record<'name' | 'role' | 'fact' | 'many' | 'trait' | 'traitFact', Pair>>; EXTRA: Record<string, { name: Pair; fact: Pair; how: Pair }>; GENERAL: Pair[]; NOTE: Pair; TASKS: Record<string, Pair>; DAY_TASKS: Record<string, Pair>; DAYS: Record<string, { name: Pair; text: Pair }>; HOW: Record<string, Pair>; TRIP: Record<string, { name: Pair; way: Pair; say: Pair }>; HISTORY: Record<string, { year: string; who: string; did: Pair }> };
 
-test('Chip Giữ Nhịp Tim is in the catalogue with page, cover, skills, controls and 12 names', () => {
+test('Chip Hoà Cùng Nhịp Đập is in the catalogue with page, cover, skills, controls and 12 names', () => {
     const g = ownGames.find((x) => x.id === ID);
     assert.ok(g);
-    assert.equal(g.title, 'Chip Giữ Nhịp Tim');
+    assert.equal(g.title, 'Chip Hoà Cùng Nhịp Đập');
     assert.equal(g.url, '/g/heart-beat/index.html');
     assert.ok(isOwnGame(ID));
     assert.equal(getPlayComboGame(ID)?.url, g.url);
@@ -51,7 +51,7 @@ test('one migration: shelf, all ages, score SDK, higher is better', () => {
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'music.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
@@ -72,9 +72,15 @@ test('no network, nothing for sale, no lucky draw, no pressure, no gore, no medi
     assert.match(read(DIR + 'game.js').match(/function pause\(\).*/)![0], /X\.NOTE/);
 });
 
+test('music: made by code, off with the sound button, with its own switch, silent on cards and in a hidden tab', () => {
+    const js = read(DIR + 'game.js'), m = read(DIR + 'music.js');
+    assert.match(js, /BeatMusic\.tick\(!paused && FX\.soundOn\(\)/); assert.match(js, /BeatMusic\.rest\(\)/); assert.match(js.match(/function pause\(\).*/)![0], /musicButton\(\)/);
+    assert.match(js, /function touch\(\) \{ BeatMusic\.begin\(\)/); assert.doesNotMatch(m, /Audio\(|\.mp3|\.ogg|Math\.random/);
+});
+
 test('one round per day: starts with the first touch, ends with one whole score, stops with the tab', () => {
     const js = read(DIR + 'game.js');
-    assert.match(js, /function touch\(\) \{ if \(!inRound\) \{ inRound = true; G9K\.roundStart\(\); \} \}/);
+    assert.match(js, /function touch\(\) \{ BeatMusic\.begin\(\); if \(!inRound\) \{ inRound = true; G9K\.roundStart\(\); \} \}/);
     assert.equal(js.match(/G9K\.roundEnd\(/g)?.length, 1);
     assert.match(js, /if \(document\.hidden\) return;/);
     assert.match(js, /G9K\.ready\(\)/);

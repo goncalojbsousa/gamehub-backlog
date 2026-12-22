@@ -1,4 +1,4 @@
-// Chip Giữ Nhịp Tim (docs/nghiep-vu/87-heart-beat.md) on phones and laptops: the first touch starts the round, buttons are
+// Chip Hoà Cùng Nhịp Đập (docs/nghiep-vu/87-heart-beat.md) on phones and laptops: the first touch starts the round, buttons are
 // thumb-sized, nothing scrolls sideways, the trip can be walked, a day ends with one whole score, progress is kept.
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,8 +20,8 @@ async function ok(page, label) {
     })), { sideways: false, small: [], cut: [], tiny: [] }, label);
 }
 // Two browsers at a time: each only waits for animations most of the while.
-describe('Chip Giữ Nhịp Tim', { concurrency: 2 }, () => {
-for (const engine of ENGINES) for (const size of SIZES) for (const locale of size.name === 'small phone' || size.name === 'phone' ? ['vi-VN', 'en-US'] : ['vi-VN']) test(`${engine}: Chip Giữ Nhịp Tim on the ${size.name}, ${locale}`, async () => {
+describe('Chip Hoà Cùng Nhịp Đập', { concurrency: 2 }, () => {
+for (const engine of ENGINES) for (const size of SIZES) for (const locale of size.name === 'small phone' || size.name === 'phone' ? ['vi-VN', 'en-US'] : ['vi-VN']) test(`${engine}: Chip Hoà Cùng Nhịp Đập on the ${size.name}, ${locale}`, async () => {
     const browser = await launch(engine);
     try {
         const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale }), page = await ctx.newPage(), errors = [], rounds = [], outside = [];

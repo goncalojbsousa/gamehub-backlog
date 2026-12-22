@@ -6663,7 +6663,7 @@ const ja: Catalogue = {
     "jam.award.judges":
         "審査員賞",
     "owngame.g9k-heart-beat.title":
-        "Chip のハートビート",
+        "Chip と心臓のリズム",
 };
 
 export default ja;

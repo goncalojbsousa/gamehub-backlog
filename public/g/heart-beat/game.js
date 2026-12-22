@@ -1,4 +1,4 @@
-/** Chip Giữ Nhịp Tim · screens, buttons, saving and rounds (docs/nghiep-vu/87-heart-beat.md). Game9K's own code. */
+/** Chip Hoà Cùng Nhịp Đập · screens, buttons, saving and rounds (docs/nghiep-vu/87-heart-beat.md). Game9K's own code. */
 (function () {
     'use strict';
     var P = BeatCore, X = BeatText, A = BeatArt, KEY = 'g9k_heart_beat_v1';
@@ -13,7 +13,7 @@
         pause: icon('<path d="M8 5v14M16 5v14" stroke-width="4"/>'), book: icon('<path d="M12 6c-2-2-5-2.5-9-2.5V18c4 0 7 .5 9 2.5 2-2 5-2.5 9-2.500V3.500C17 3.5 14 4 12 6zM12 6v14"/>'), close: icon('<path d="M6 6l12 12M18 6L6 18" stroke-width="3.4"/>'),
         rest: icon('<path d="M3 18v-7M3 15h18v3M21 15v-1a4 4 0 0 0-4-4h-6v5"/><circle cx="7" cy="11" r="2"/>'), walk: icon('<circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M12 9l-1 6 4 6M11 15l-4 6M12 9l4 3M12 9l-4 2-1 3"/>'), play: icon('<circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.5 4.400H9.700l-1.5-4.400zM12 8V3.200M15.8 10.800l4.6-1.500M14.3 15.200l2.8 3.900M9.7 15.200l-2.8 3.900M8.2 10.800L3.6 9.3"/>'),
     };
-    document.title = T('Chip Giữ Nhịp Tim', 'Chip Keeps the Beat');
+    document.title = T('Chip Hoà Cùng Nhịp Đập', 'Chip in Tune with the Heartbeat');
     var UNITS = document.documentElement.lang === 'vi' ? ['', 'K', 'Tr', 'Tỉ', 'KTỉ', 'TrTỉ', 'TỉTỉ'] : ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi'];
     function short(n) {
         if (!(n > 0)) return '0'; if (n < 10) return num(Math.floor(n * 10 + 1e-6) / 10); if (n < 1000) return String(Math.floor(n + 1e-9));
@@ -32,7 +32,7 @@
     var saved = null; try { saved = P.load(localStorage.getItem(KEY)); } catch (e) { /* storage is off: play without saving */ }
     var state = saved || P.fresh(), inRound = false, paused = false, amount = 1, tab = 'net', held = 0, glow = '', glowFor = 0, tripTimer = 0;
     function write() { try { localStorage.setItem(KEY, P.save(state, Date.now())); } catch (e) { /* full or off */ } }
-    function touch() { if (!inRound) { inRound = true; G9K.roundStart(); } }
+    function touch() { BeatMusic.begin(); if (!inRound) { inRound = true; G9K.roundStart(); } }
     var names = {}, SHORT = { brain: ['Não', 'Brain'], gut: ['Ruột', 'Gut'], muscle: ['Cơ bắp', 'Muscle'], skin: ['Da', 'Skin'], kidney: ['Thận', 'Kidney'], coronary: ['Cơ tim', 'Cardiac'] };
     Object.keys(SHORT).forEach(function (k) { names[k] = tx(SHORT[k]); });
     var canvas = $('scene'), scene = BeatScene(canvas, names, still); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', T('Sơ đồ tim, phổi và các cơ quan. Phím cách để giúp tim đập.', 'Map of heart, lungs and organs. Press space to help the heart beat.'));
@@ -63,6 +63,8 @@
     }
     var dials = [dial('hr', T('Nhịp tim', 'Heart rate'), P.HR, P.setHr), dial('br', T('Nhịp thở', 'Breathing'), P.BR, P.setBr)];
     function set2(e, v) { if (e.was !== v) { e.was = v; e.textContent = v; } }
+
+    $('unit').textContent = T(' năng lượng', ' energy'); $('per').textContent = T('/giây', '/s');
 
     // ─── Pages ───────────────────────────────────────────────────────────────
     var tabs = {}, pages = {};
@@ -108,7 +110,7 @@
     var doneFor = 0, doneText = '';
     function refresh() {
         var s = state, r = P.rate(s), f = P.fed(s), low = P.narrow(s), need = P.demand(s);
-        set2($('bio'), short(s.bio)); set2($('rate'), '+' + short(r) + T(' năng lượng/giây', ' energy/s'));
+        set2($('bio'), short(s.bio)); set2($('rate'), '+' + short(r));
         if ($('starBox').was !== s.stars) { $('starBox').was = s.stars; $('starBox').textContent = ''; add($('starBox'), el('span', '', '★'), el('b', '', String(s.stars))); $('starBox').setAttribute('aria-label', s.stars + '/' + P.MAX_STARS + T(' sao', ' stars')); }
         acts.forEach(function (b, i) { b.setAttribute('aria-checked', String(i === s.act)); b.classList.toggle('glow', glow === 'acts' + i && i !== s.act); b.lastChild.style.transform = 'scaleX(' + (i === 2 ? s.tired : 0) + ')'; });
         dials.forEach(function (d) { d(); }); $('dials').classList.toggle('glow', glow === 'dials' && !P.inZone(s));
@@ -183,7 +185,11 @@
         var list = X.GENERAL.map(function (g) { return [null, g]; }); P.PARTS.forEach(function (p) { if (state.seen[p] & 1) list.push([p, X.PARTS[p].fact]); }); P.EXTRA.forEach(function (p) { if (state.seen[p]) list.push([p, X.EXTRA[p].fact]); });
         var q = list[turn++ % list.length]; return add(el('div', 'know'), pic(q[0] || 'cell', 60), add(el('div'), el('b', '', T('Bạn có biết?', 'Did you know?')), el('p', '', tx(q[1]))));
     }
-    function pause() { FX.sound('tap'); open([line('', 'h1', T('Tạm dừng', 'Paused')), know(), line('fine', 'p', tx(X.NOTE)), button('cta', T('Chơi tiếp', 'Play on'), close), button('plain', T('Mở sổ tay', 'Open the notebook'), book)]); }
+    function pause() { FX.sound('tap'); open([line('', 'h1', T('Tạm dừng', 'Paused')), know(), line('fine', 'p', tx(X.NOTE)), button('cta', T('Chơi tiếp', 'Play on'), close), musicButton(), button('plain', T('Mở sổ tay', 'Open the notebook'), book)]); }
+    function musicButton() {
+        function text() { return BeatMusic.isOn() ? T('Tắt nhạc', 'Music off') : T('Bật nhạc', 'Music on'); }
+        var b = button('plain music', text(), function () { BeatMusic.set(!BeatMusic.isOn()); BeatMusic.begin(); FX.sound('tap'); b.textContent = text(); }); return b;
+    }
     function book() {
         FX.sound('tap'); var parts = [headOf(T('Sổ tay cơ thể', 'Body notebook')), line('sub', 'p', T('Đã thấy ' + P.seenAll(state) + '/' + P.SEEN_TOTAL + ' điều', P.seenAll(state) + '/' + P.SEEN_TOTAL + ' things seen'))];
         function row(d, ok, title, text, todo) { var p = el('p', ok ? '' : 'todo'); add(p, el('strong', '', title + ': ')); p.appendChild(document.createTextNode(ok ? text : todo)); d.appendChild(p); }
@@ -244,6 +250,7 @@
     function frame(now) {
         requestAnimationFrame(frame);
         if (document.hidden) return;
+        BeatMusic.tick(!paused && FX.soundOn(), [72, 88, 104][state.act]);
         var dt = Math.min(0.25, Math.max(0, (now - last) / 1000)); last = now; if (paused) return;
         if (held > 0) held -= dt; if (glowFor > 0) { glowFor -= dt; if (glowFor <= 0) glow = ''; } if (doneFor > 0) doneFor -= dt; if (noteFor > 0) { noteFor -= dt; if (noteFor <= 0) $('toast').hidden = true; }
         var tired = state.tired; P.step(state, dt, held > 0).forEach(function (e) { if (e.type === 'old' && !state.did.old) note(T('Một hồng cầu già đi qua. Chạm để đưa về lách', 'An old red cell is passing. Tap to bring it to the spleen'), 3.6); });
@@ -256,7 +263,7 @@
         if (got.seconds >= 120 && $('veil').hidden) open([line('', 'h1', T('Tim vẫn đập đều', 'The heart kept beating')), line('big', 'div', '+' + short(got.amount)), line('sub', 'p', T('năng lượng trong lúc cơ thể nghỉ, bằng nửa tốc độ' + (got.capped ? ', tính tối đa 8 giờ' : ''), 'energy while the body rested, at half speed' + (got.capped ? ', for 8 hours at most' : ''))), know(), button('cta', T('Chơi tiếp', 'Play on'), close)]);
     }
     var hiddenAt = 0;
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { hiddenAt = Date.now(); write(); } else { last = performance.now(); if (hiddenAt) away(hiddenAt); hiddenAt = 0; } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { hiddenAt = Date.now(); write(); BeatMusic.rest(); } else { last = performance.now(); if (hiddenAt) away(hiddenAt); hiddenAt = 0; } });
     addEventListener('pagehide', write);
     var sizing = 0; addEventListener('resize', function () { clearTimeout(sizing); sizing = setTimeout(function () { scene.resize(); if (paused) scene.frame(0, state, P.narrow(state), ''); }, 100); });
     show(); scene.resize(); scene.frame(0.016, state, P.narrow(state), ''); if (saved && saved.at) away(saved.at);

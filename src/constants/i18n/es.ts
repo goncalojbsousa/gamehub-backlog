@@ -6663,7 +6663,7 @@ const es: Catalogue = {
     "jam.award.judges":
         "Elección del jurado",
     "owngame.g9k-heart-beat.title":
-        "Chip marca el latido",
+        "Chip al ritmo del corazón",
 };
 
 export default es;

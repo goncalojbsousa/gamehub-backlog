@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Chip Giữ Nhịp Tim</title>
-<!-- Chip Giữ Nhịp Tim · Game9K tự làm: luật, hình, chữ, tiếng. docs/nghiep-vu/87-heart-beat.md
+<title>Chip Hoà Cùng Nhịp Đập</title>
+<!-- Chip Hoà Cùng Nhịp Đập · Game9K tự làm: luật, hình, chữ, tiếng. docs/nghiep-vu/87-heart-beat.md
      Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt -->
 <link rel="stylesheet" href="../shell.css">
 <link rel="stylesheet" href="game.css">
@@ -16,7 +16,7 @@
         <canvas id="scene"></canvas>
         <header class="top">
             <div class="side"><button class="round" id="bPause" type="button"></button><button class="round" id="bBook" type="button"></button></div>
-            <div class="bank"><b id="bio">0</b><span id="rate"></span></div>
+            <div class="bank"><b id="bio">0</b><span><i id="rate"></i><em id="unit"></em><i id="per"></i></span></div>
             <div class="side"><span id="soundSlot"></span><div class="round starBox" id="starBox"></div></div>
         </header>
         <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -37,6 +37,7 @@
 <script src="text.js"></script>
 <script src="art.js"></script>
 <script src="scene.js"></script>
+<script src="music.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

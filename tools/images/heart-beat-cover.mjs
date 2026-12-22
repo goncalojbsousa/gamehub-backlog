@@ -1,4 +1,4 @@
-// Ảnh bìa Chip Giữ Nhịp Tim, vẽ bằng chính hình của game (public/g/heart-beat/art.js) và Chip của Game9K.
+// Ảnh bìa Chip Hoà Cùng Nhịp Đập, vẽ bằng chính hình của game (public/g/heart-beat/art.js) và Chip của Game9K.
 //   node tools/images/heart-beat-cover.mjs
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';

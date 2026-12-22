@@ -6663,7 +6663,7 @@ const ko: Catalogue = {
     "jam.award.judges":
         "심사위원 선정",
     "owngame.g9k-heart-beat.title":
-        "Chip 심장 박동 지키기",
+        "Chip 심장 박동에 맞춰",
 };
 
 export default ko;
