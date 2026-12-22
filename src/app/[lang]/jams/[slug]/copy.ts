@@ -51,6 +51,7 @@ const vi = {
         'Game chạy được trên điện thoại, có tiếng Việt. Nên gọi g9k.js (round_start, round_end); game không gọi vẫn dự được.',
         'Tối đa 40 bài. Đủ 40 thì đóng nhận bài sớm và báo ngay trên trang này.',
         'Được dùng công cụ AI, nhưng phải có quyền với mọi hình, tiếng, mã, và khai trong tờ khai quyền như bài gửi thường.',
+        'Bài có kiến thức khoa học, lịch sử hay địa lý được kiểm chứng trong đợt QA. Sai thì được sửa một lần; sửa không đạt thì không lên kệ của hội.',
         'Game tự làm của Game9K không dự, vì Game9K là ban tổ chức.',
     ],
     bannedTitle: 'Không nhận',
@@ -88,6 +89,7 @@ const vi = {
     scoreTitle: 'Chấm điểm',
     score: [
         'Số liệu 60%: thời gian chơi trung bình, người chơi quay lại sau 1 ngày và sau 7 ngày, tỉ lệ mở game rồi chơi thật. So trong các bài của hội.',
+        'Ban giám khảo có 3 người: Game9K, một giáo sư hoặc tiến sĩ, và một người làm game.',
         'Ban giám khảo Game9K 25%: đẹp, phút đầu dễ hiểu, tinh thần thương nhau.',
         'Chủ đề 15%: chủ đề là một phần của cách chơi, không chỉ là hình trang trí.',
         'Từ 100 người chơi khác nhau mới vào xếp hạng số liệu. Không tính lượt của chính studio, tài khoản mới tạo dưới 24 giờ, lượt bất thường; mỗi người tính tối đa 60 phút một game.',
@@ -180,6 +182,7 @@ const en: typeof vi = {
         'The game runs on phones and has Vietnamese. Calling g9k.js (round_start, round_end) is recommended; games without it can still enter.',
         'At most 40 games. Once there are 40, entries close early and this page says so.',
         'AI tools are allowed, but you must hold the rights to every image, sound and line of code, and declare them in the rights form as for any game.',
+        'Games with science, history or geography facts are fact-checked during QA. Mistakes may be fixed once; a game that still fails does not go on the jam’s shelf.',
         'Game9K’s own games do not enter, because Game9K is the organiser.',
     ],
     bannedTitle: 'Not accepted',
@@ -217,6 +220,7 @@ const en: typeof vi = {
     scoreTitle: 'Scoring',
     score: [
         'Data 60%: average play time, players coming back after 1 day and after 7 days, the share who open the game and really play. Compared among jam games.',
+        'There are 3 judges: Game9K, a professor or PhD, and a game maker.',
         'Game9K judges 25%: looks, a clear first minute, the spirit of kindness.',
         'Theme 15%: the theme is part of how the game plays, not only decoration.',
         'A game needs 100 different players to enter the data ranking. Plays by the studio itself, accounts under 24 hours old and unusual plays do not count; each player counts for at most 60 minutes per game.',

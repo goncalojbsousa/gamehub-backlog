@@ -39,6 +39,7 @@ const pt: JamCopy = {
         'O jogo roda no celular e tem vietnamita. Recomenda-se usar o g9k.js (round_start, round_end); sem ele também dá para participar.',
         'No máximo 40 jogos. Ao chegar a 40, as inscrições fecham antes e esta página avisa.',
         'Ferramentas de IA são permitidas, mas você precisa ter os direitos de cada imagem, som e linha de código, e declará-los no formulário de direitos como em qualquer envio.',
+        'Jogos com fatos de ciência, história ou geografia são verificados durante o controle de qualidade. Erros podem ser corrigidos uma vez; se continuarem, o jogo não vai para a prateleira do jam.',
         'Os jogos próprios do Game9K não participam, porque o Game9K é o organizador.',
     ],
     bannedTitle: 'Não aceitamos',
@@ -76,6 +77,7 @@ const pt: JamCopy = {
     scoreTitle: 'Pontuação',
     score: [
         'Dados 60%: tempo médio de jogo, jogadores que voltam após 1 dia e após 7 dias, parcela que abre o jogo e joga de verdade. Comparação entre os jogos do jam.',
+        'O júri tem 3 pessoas: Game9K, um professor universitário ou doutor, e alguém que faz jogos.',
         'Júri do Game9K 25%: beleza, primeiro minuto claro, espírito de carinho.',
         'Tema 15%: o tema faz parte do jeito de jogar, não é só enfeite.',
         'É preciso 100 jogadores diferentes para entrar no ranking de dados. Não contam as partidas do próprio estúdio, contas com menos de 24 horas e partidas anormais; cada jogador conta no máximo 60 minutos por jogo.',
