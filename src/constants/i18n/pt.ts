@@ -6625,7 +6625,7 @@ const pt: Catalogue = {
     "jam.ad.mode.save":
         "Salvar",
     "jam.ad.mode.hint":
-        "O júri só vê “Jogo A” e “Jogo B” até responder. Depois de mudar, calcule as notas de novo.",
+        "O júri só vê “Jogo A” e “Jogo B” até comparar todos os pares. Depois de mudar, calcule as notas de novo.",
     "jam.ad.panel.pairs":
         "{n} pares comparados",
 };

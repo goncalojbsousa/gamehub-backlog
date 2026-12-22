@@ -6625,7 +6625,7 @@ const zh: Catalogue = {
     "jam.ad.mode.save":
         "保存方式",
     "jam.ad.mode.hint":
-        "评委作答前只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
+        "评委比较完所有组合之前，只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
     "jam.ad.panel.pairs":
         "已比较 {n} 组",
 };

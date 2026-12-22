@@ -84,18 +84,18 @@
     "Salva"
   ],
   "jam.ad.mode.hint": [
-    "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi trả lời. Đổi cách chấm thì phải bấm Tính điểm lại.",
-    "Judges only see “Game A” and “Game B” until they answer. After a change, compute the scores again.",
-    "评委作答前只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
-    "El jurado solo ve «Juego A» y «Juego B» hasta responder. Tras un cambio, vuelve a calcular la puntuación.",
-    "जवाब देने तक निर्णायक केवल “गेम A” और “गेम B” देखते हैं। बदलने पर अंक फिर से गिनें।",
-    "لا يرى المحكّمون سوى «اللعبة A» و«اللعبة B» حتى يجيبوا. بعد أي تغيير أعد حساب الدرجات.",
-    "Les jurés ne voient que « Jeu A » et « Jeu B » avant de répondre. Après un changement, recalculez les scores.",
-    "O júri só vê “Jogo A” e “Jogo B” até responder. Depois de mudar, calcule as notas de novo.",
-    "До ответа судьи видят только «Игра A» и «Игра B». После изменения посчитайте баллы заново.",
-    "審査員には回答するまで「作品 A」「作品 B」とだけ表示されます。変更後は得点を計算し直してください。",
-    "심사위원은 답하기 전까지 ‘게임 A’, ‘게임 B’만 봐요. 바꾼 뒤에는 점수를 다시 계산하세요.",
-    "I giudici vedono solo «Gioco A» e «Gioco B» finché non rispondono. Dopo una modifica, ricalcola i punteggi."
+    "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi so xong tất cả các cặp. Đổi cách chấm thì phải bấm Tính điểm lại.",
+    "Judges only see “Game A” and “Game B” until they have compared every pair. After a change, compute the scores again.",
+    "评委比较完所有组合之前，只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
+    "El jurado solo ve «Juego A» y «Juego B» hasta comparar todas las parejas. Tras un cambio, vuelve a calcular la puntuación.",
+    "सभी जोड़ियों की तुलना पूरी होने तक निर्णायक केवल “गेम A” और “गेम B” देखते हैं। बदलने पर अंक फिर से गिनें।",
+    "لا يرى المحكّمون سوى «اللعبة A» و«اللعبة B» حتى ينهوا مقارنة كل الأزواج. بعد أي تغيير أعد حساب الدرجات.",
+    "Les jurés ne voient que « Jeu A » et « Jeu B » tant qu’ils n’ont pas comparé toutes les paires. Après un changement, recalculez les scores.",
+    "O júri só vê “Jogo A” e “Jogo B” até comparar todos os pares. Depois de mudar, calcule as notas de novo.",
+    "Пока судья не сравнит все пары, он видит только «Игра A» и «Игра B». После изменения посчитайте баллы заново.",
+    "審査員にはすべての組を比べ終えるまで「作品 A」「作品 B」とだけ表示されます。変更後は得点を計算し直してください。",
+    "심사위원은 모든 쌍을 비교하기 전까지 ‘게임 A’, ‘게임 B’만 봐요. 바꾼 뒤에는 점수를 다시 계산하세요.",
+    "I giudici vedono solo «Gioco A» e «Gioco B» finché non hanno confrontato tutte le coppie. Dopo una modifica, ricalcola i punteggi."
   ],
   "jam.ad.panel.pairs": [
     "đã so {n} cặp",

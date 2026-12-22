@@ -6625,7 +6625,7 @@ const en: Catalogue = {
     "jam.ad.mode.save":
         "Save",
     "jam.ad.mode.hint":
-        "Judges only see “Game A” and “Game B” until they answer. After a change, compute the scores again.",
+        "Judges only see “Game A” and “Game B” until they have compared every pair. After a change, compute the scores again.",
     "jam.ad.panel.pairs":
         "{n} pairs compared",
 };

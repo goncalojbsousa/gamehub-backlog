@@ -6625,7 +6625,7 @@ const it: Catalogue = {
     "jam.ad.mode.save":
         "Salva",
     "jam.ad.mode.hint":
-        "I giudici vedono solo «Gioco A» e «Gioco B» finché non rispondono. Dopo una modifica, ricalcola i punteggi.",
+        "I giudici vedono solo «Gioco A» e «Gioco B» finché non hanno confrontato tutte le coppie. Dopo una modifica, ricalcola i punteggi.",
     "jam.ad.panel.pairs":
         "{n} coppie confrontate",
 };

@@ -16,8 +16,8 @@ const schema = z.union([
 ]);
 
 /**
- * PATCH /api/jams/{slug}/pairs/{id} — doc 79, by the judge the pair was given to: `{picks}` (locks, and
- * answers with the two names), `{skip: true}` (another pair, please) or `{recuse: "A"|"B"}` (ties with that studio).
+ * PATCH /api/jams/{slug}/pairs/{id} — doc 79, by the judge the pair was given to: `{picks}` (locks;
+ * the names wait until every pair is compared), `{skip: true}` (another pair, please) or `{recuse: "A"|"B"}` (ties with that studio).
  */
 export async function PATCH(request: Request, { params }: { params: Promise<{ slug: string; id: string }> }) {
     const banned = await refuseBanned();
@@ -30,9 +30,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ sl
     const parsed = schema.safeParse(await request.json().catch(() => null));
     if (!parsed.success || !z.uuid().safeParse(id).success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
     try {
-        const done = await writePair(seat, id, v.id, parsed.data);
-        if (!done) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-        return NextResponse.json(done, { headers: { 'Cache-Control': 'private, no-store' } });
+        if (!(await writePair(seat, id, v.id, parsed.data))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
+        return NextResponse.json({ ok: true });
     } catch (error) {
         const code = jamError(error);
         if (code) return NextResponse.json({ error: `jam_${code}` }, { status: JAM_ERROR_STATUS[code] ?? 409 });

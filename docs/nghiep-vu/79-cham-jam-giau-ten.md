@@ -1,6 +1,6 @@
 # 79 · Chấm jam giấu tên: "So hai bài"
 
-Lập ngày 22/12/2026. **Chủ dự án duyệt 22/12/2026.** Ý lấy từ phần "Compare" của Odysseus: so hai mô hình cạnh nhau mà không biết tên. Cần xong trước đợt chấm Hội làm game Giáng Sinh (19–22/01/2027, công bố 23/01/2027).
+Lập ngày 22/12/2026. **Chủ dự án duyệt 22/12/2026**; cùng ngày duyệt ảnh và chốt: tên chỉ hiện khi giám khảo đã so xong tất cả các cặp của mình. Ý lấy từ phần "Compare" của Odysseus: so hai mô hình cạnh nhau mà không biết tên. Cần xong trước đợt chấm Hội làm game Giáng Sinh (19–22/01/2027, công bố 23/01/2027).
 
 Luật jam chung: [tài liệu 70](70-game-jam-tet-2027.md). Ở đây chỉ ghi phần chấm giấu tên.
 
@@ -36,10 +36,11 @@ Hội đủ 40 bài mà chỉ có 4 ngày chấm thì nên để 2 lần.
 2. Với từng tiêu chí trong `JUDGE_CRITERIA` (`src/lib/jams/rules.ts`), chọn Bài A, Ngang nhau hoặc Bài B:
    - **Cảm nhận chung** (`judgeScore`): đẹp, phút đầu dễ hiểu, tinh thần thương nhau;
    - **Chủ đề** (`themeScore`): chủ đề là một phần của cách chơi.
-3. Phải mở cả hai bài mới gửi được. **Gửi xong mới hiện tên game và studio**, và câu trả lời khoá luôn.
+3. Phải mở cả hai bài mới gửi được. Gửi xong thì khoá, và chỉ hiện "Bạn đã chọn" với Bài A, Bài B cùng nút "Cặp tiếp theo".
+   **So xong tất cả các cặp mới hiện tên**: danh sách các cặp đã so, kèm tên game và studio.
 4. "Tôi có quan hệ với Bài A/B": bài đó không quay lại. "Có bài không mở được, đổi cặp khác": cặp đó không quay lại.
 5. "Studio tôi có quan hệ": danh sách chỉ có tên studio, không nói bài nào của ai, để khai tránh mà không lộ bài.
-6. Danh sách có tên (chấm từng bài khi chọn "Cả hai", hoặc kiểm chứng kiến thức) đóng sẵn và báo trước là sẽ thấy tên.
+6. Danh sách có tên (chấm từng bài khi chọn "Cả hai", hoặc kiểm chứng kiến thức) chỉ mở khi giám khảo đó đã so xong các cặp. Vì vậy nên kiểm chứng xong hết rồi hãy chuyển hội sang so cặp. Người chỉ kiểm chứng, không chấm điểm, thì không bị chặn.
 
 Không có tiền thưởng, không đếm ngược, không chấm đỏ.
 
@@ -68,12 +69,12 @@ Ví dụ: so 4 lần, được chọn 2 lần, ngang nhau 1 lần: 100 × 2,5 ÷
 
 ## 5. Giấu tên tới đâu
 
-Trước khi gửi, máy chủ không gửi về trang tên game, tên studio, thành viên, ảnh, link hay mã bài; chỉ có mã cặp. Khung game mở qua `/api/jams/<slug>/pairs/<id>/play?side=A`, máy chủ chuyển tiếp tới game.
+Khi giám khảo còn cặp chưa so, máy chủ không gửi về tên game, thành viên, ảnh, link hay mã bài của cặp nào, kể cả cặp đã trả lời; chỉ có mã cặp. Tên studio chỉ có trong danh sách khai quan hệ, không gắn với game. Khung game mở qua `/api/jams/<slug>/pairs/<id>/play?side=A`, máy chủ chuyển tiếp tới game.
 
 Những chỗ **không giấu được**:
 
 - **Bên trong game:** màn hình đầu có thể ghi tên game hay logo studio. Có thể nhắc studio bỏ logo ở bản dự thi.
-- **Gặp lại:** mỗi bài được so vài lần, mà tên hiện sau mỗi cặp, nên từ lần thứ hai giám khảo có thể nhận ra bài. Nếu muốn giấu kín hơn thì chỉ hiện tên khi giám khảo đã so xong tất cả; cần chủ dự án quyết vì khác yêu cầu hiện tại.
+- **Có cặp mới sau khi đã xong:** thêm bài đạt QA hay tăng số lần so thì giám khảo có thêm cặp, trong khi đã biết tên các bài cũ. Tên lại được giấu cho tới khi so xong, nhưng không làm quên được. Nên chốt bài và số lần so trước khi chấm.
 - **Trang hội công khai** hiện tên bài từ ngày chơi, và admin thấy mọi tên ở trang quản trị.
 - Người mở công cụ lập trình của trình duyệt vẫn thấy địa chỉ game đang chạy.
 
@@ -84,5 +85,5 @@ Những chỗ **không giấu được**:
   - Bảng `JamPair`, RLS bật, không cấp quyền cho `anon`, `authenticated`.
   - Thay thân bốn hàm cũ: `game_jam_guard`, `jam_score_guard`, `jam_compute`, `jam_publish`. Hội "Chấm từng bài" tính ra điểm như trước.
 - `src/lib/jams/pairs.ts`; API `POST /api/jams/<slug>/pairs`, `PATCH /api/jams/<slug>/pairs/<id>`, `PATCH /api/admin/jams/<slug>`; giao diện `judging/pair-board.tsx`.
-- Test: `tools/db-test/jam_pairwise.test.sql` (luật, chọn cặp, công thức), `tests/player/jam-voting-judging.test.ts` (giấu tên, khoá, studio của mình).
+- Test: `tools/db-test/jam_pairwise.test.sql` (luật, chọn cặp, công thức), `tests/player/jam-voting-judging.test.ts` (không trả tên khi còn cặp, khoá, studio của mình).
 - Ảnh: `docs/screenshots/jam-pairwise/` (bài dự và studio trong ảnh là bịa, game chạy trong khung là game của Game9K).

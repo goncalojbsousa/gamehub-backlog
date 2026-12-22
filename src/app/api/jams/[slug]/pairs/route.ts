@@ -5,7 +5,7 @@ import { JAM_ERROR_STATUS, jamError } from '@/src/lib/jams/server';
 import { judgeSeat } from '@/src/lib/jams/judging';
 import { nextPair } from '@/src/lib/jams/pairs';
 
-/** POST /api/jams/{slug}/pairs — doc 79: the blind pair waiting for this judge, or a new one. No title, studio or address in the answer. */
+/** POST /api/jams/{slug}/pairs — doc 79: the blind pair waiting for this judge, or a new one. No title, studio or address while a pair is left; the answered pairs with their names once none is. */
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
     const banned = await refuseBanned();
     if (banned) return banned;

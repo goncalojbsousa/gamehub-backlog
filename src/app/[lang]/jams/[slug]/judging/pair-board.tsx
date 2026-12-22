@@ -2,12 +2,12 @@
 
 /**
  * Doc 79 · "So hai bài": two games side by side as "Bài A" and "Bài B" (one at a time behind two buttons on a
- * phone), one choice per criterion, and the names only once the choice is saved. The page never holds a title,
+ * phone), one choice per criterion, and the names only once every pair is compared. The page never holds a title,
  * studio or address before that: each frame opens an address of ours that sends it on to the game.
  * One game runs at a time, so two sounds never mix.
  */
 import { useCallback, useEffect, useState } from 'react';
-import type { PairReveal, PairSide, PairState } from '@/src/lib/jams/pairs';
+import type { PairSide, PairState } from '@/src/lib/jams/pairs';
 import { JUDGE_CRITERIA, PAIR_PICKS, type JudgeCriterion, type PairPick, type PairPicks } from '@/src/lib/jams/rules';
 import { useScrollLock } from '@/src/lib/mobile/use-visible-box';
 import type { JudgingWords } from './words';
@@ -18,11 +18,12 @@ const BTN = 'inline-flex min-h-11 items-center justify-center rounded-lg border 
 const MAIN = 'inline-flex min-h-11 items-center justify-center rounded-lg bg-color_accent px-5 text-sm font-semibold text-white disabled:opacity-50 dark:text-background';
 const QUIET = 'min-h-11 text-left text-sm font-medium text-color_text_sec underline disabled:opacity-50';
 
-export function PairBoard({ slug, w, both, onRecused }: { slug: string; w: JudgingWords; both: boolean; onRecused: () => void }) {
+export function PairBoard({ slug, w, both, onFinished, onRecused }: { slug: string; w: JudgingWords; both: boolean; onFinished: (yes: boolean) => void; onRecused: () => void }) {
     const [state, setState] = useState<PairState | null>(null);
     const [failed, setFailed] = useState(false);
     const [picks, setPicks] = useState<Partial<PairPicks>>({});
-    const [reveal, setReveal] = useState<PairReveal | null>(null);
+    /** This pair is answered; the next one waits for a press. */
+    const [sent, setSent] = useState(false);
     const [opened, setOpened] = useState<Record<PairSide, boolean>>({ A: false, B: false });
     const [playing, setPlaying] = useState<PairSide | null>(null);
     const [tab, setTab] = useState<PairSide>('A');
@@ -37,13 +38,14 @@ export function PairBoard({ slug, w, both, onRecused }: { slug: string; w: Judgi
         setFailed(!next);
         if (!next) return;
         setState(next);
-        setReveal(null);
+        onFinished(!next.pair);
+        setSent(false);
         setPicks({});
         setOpened({ A: false, B: false });
         setPlaying(null);
         setTab('A');
         setError(false);
-    }, [slug]);
+    }, [slug, onFinished]);
     useEffect(() => {
         void load();
     }, [load]);
@@ -55,21 +57,19 @@ export function PairBoard({ slug, w, both, onRecused }: { slug: string; w: Judgi
     }, [full]);
 
     const pair = state?.pair ?? null;
-    async function send(body: object): Promise<{ reveal: PairReveal | null } | null> {
-        if (!pair) return null;
+    async function send(body: object): Promise<boolean> {
+        if (!pair) return false;
         setBusy(true);
         setError(false);
         const res = await fetch(`/api/jams/${slug}/pairs/${pair.id}`, { method: 'PATCH', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => null);
-        const out = res?.ok ? await res.json() : null;
         setBusy(false);
-        setError(!out);
-        return out;
+        setError(!res?.ok);
+        return Boolean(res?.ok);
     }
     async function answer() {
-        const out = await send({ picks });
-        if (!out?.reveal) return;
+        if (!(await send({ picks }))) return;
         setPlaying(null);
-        setReveal(out.reveal);
+        setSent(true);
         window.scrollTo({ top: 0 });
     }
     const say = (text: string, side: PairSide) => text.replace('{side}', side);
@@ -91,46 +91,61 @@ export function PairBoard({ slug, w, both, onRecused }: { slug: string; w: Judgi
             {both ? <p className="mt-2 text-sm text-color_text_sec">{w.pairFormulaBoth}</p> : null}
         </details>
     );
+    const chosen = (from: Partial<PairPicks>) => (
+        <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-color_text">
+            <dt className="w-full font-semibold">{w.pairChose}</dt>
+            {JUDGE_CRITERIA.map((k) => (
+                <dd key={k}>
+                    {criteria[k][0]}: <strong>{pickName(from[k] ?? 'TIE')}</strong>
+                </dd>
+            ))}
+        </dl>
+    );
     if (!pair)
         return (
-            <>
+            <section data-testid="pair-history">
                 <p className={`${BOX} font-semibold text-color_text`}>{state.done ? w.pairAllDone.replace('{done}', String(state.done)) : w.empty}</p>
-                {formula}
-            </>
-        );
-    if (reveal)
-        return (
-            <section data-testid="pair-reveal" aria-live="polite">
-                <div className="grid gap-4 sm:grid-cols-2">
-                    {SIDES.map((s) => (
-                        <div key={s} className={`${BOX} min-w-0`}>
-                            <p className="text-sm font-semibold text-color_text_sec">{say(w.pairWas, s)}</p>
-                            <h2 className="break-words text-2xl font-extrabold text-color_text">{reveal[s].title}</h2>
-                            <p className="text-sm text-color_text_sec">{w.by.replace('{studio}', () => reveal[s].studio)}</p>
-                            <a href={reveal[s].href} target="_blank" rel="noopener noreferrer" className={`${BTN} mt-3`}>
-                                {w.play}
-                            </a>
-                        </div>
-                    ))}
-                </div>
-                <div className={`${BOX} mt-4 flex flex-wrap items-center justify-between gap-4`}>
-                    <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-color_text">
-                        <dt className="w-full font-semibold">{w.pairChose}</dt>
-                        {JUDGE_CRITERIA.map((k) => (
-                            <dd key={k}>
-                                {criteria[k][0]}: <strong>{pickName(picks[k] ?? 'TIE')}</strong>
-                            </dd>
-                        ))}
-                    </dl>
-                    <button type="button" onClick={() => void load()} className={MAIN}>
-                        {w.pairNext}
-                    </button>
-                </div>
-                {failed ? (
-                    <p role="alert" className="mt-2 text-sm font-semibold text-red-600">
-                        {w.failed}
-                    </p>
+                {state.history?.length ? (
+                    <>
+                        <h2 className="mb-3 mt-6 text-xl font-bold text-color_text">{w.pairHistory}</h2>
+                        <ol className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+                            {state.history.map((h) => (
+                                <li key={h.id} className={`${BOX} min-w-0`}>
+                                    <div className="mb-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+                                        {SIDES.map((s) => (
+                                            <div key={s} className="min-w-0 text-sm">
+                                                <p className="font-semibold text-color_text_sec">{say(w.sideName, s)}</p>
+                                                <a href={h.sides[s].href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center break-words text-lg font-bold leading-tight text-color_text underline">
+                                                    {h.sides[s].title}
+                                                </a>
+                                                <p className="text-color_text_sec">{w.by.replace('{studio}', () => h.sides[s].studio)}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    {chosen(h.picks)}
+                                </li>
+                            ))}
+                        </ol>
+                    </>
                 ) : null}
+                {formula}
+            </section>
+        );
+    if (sent)
+        return (
+            <section data-testid="pair-sent" aria-live="polite" className={`${BOX} flex flex-wrap items-center justify-between gap-4`}>
+                <div className="grid gap-3">
+                    {chosen(picks)}
+                    <p className="text-sm text-color_text_sec">{w.pairSaved}</p>
+                    {failed ? (
+                        <p role="alert" className="text-sm font-semibold text-red-600">
+                            {w.failed}
+                        </p>
+                    ) : null}
+                </div>
+                <button type="button" onClick={() => void load()} className={MAIN}>
+                    {w.pairNext}
+                </button>
             </section>
         );
 

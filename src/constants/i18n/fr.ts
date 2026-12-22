@@ -6625,7 +6625,7 @@ const fr: Catalogue = {
     "jam.ad.mode.save":
         "Enregistrer",
     "jam.ad.mode.hint":
-        "Les jurés ne voient que « Jeu A » et « Jeu B » avant de répondre. Après un changement, recalculez les scores.",
+        "Les jurés ne voient que « Jeu A » et « Jeu B » tant qu’ils n’ont pas comparé toutes les paires. Après un changement, recalculez les scores.",
     "jam.ad.panel.pairs":
         "{n} paires comparées",
 };

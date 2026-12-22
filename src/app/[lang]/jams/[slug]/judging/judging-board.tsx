@@ -20,8 +20,9 @@ export function JudgingBoard({ slug, title, theme, vietnamese }: { slug: string;
     const w = judgingWords(vietnamese);
     const [data, setData] = useState<Data | null>(null);
     const [failed, setFailed] = useState(false);
-    /** Blind jam: the judge asked for the list with names. */
+    /** Blind jam: the judge asked for the list with names, which the server gives once no pair is left. */
     const [named, setNamed] = useState(false);
+    const [finished, setFinished] = useState(false);
     const load = useCallback(async () => {
         const res = await fetch(`/api/jams/${slug}/judging${named ? '?names=1' : ''}`, { cache: 'no-store', credentials: 'same-origin' }).catch(() => null);
         if (res?.ok) setData(await res.json());
@@ -56,7 +57,7 @@ export function JudgingBoard({ slug, title, theme, vietnamese }: { slug: string;
             {data && blind && !data.published ? (
                 <>
                     {/* Standing aside from a studio may retire the open pair: start the board again. */}
-                    <PairBoard key={data.studios.filter((s) => s.recused).length} slug={slug} w={w} both={data.mode === 'BOTH'} onRecused={() => void load()} />
+                    <PairBoard key={data.studios.filter((s) => s.recused).length} slug={slug} w={w} both={data.mode === 'BOTH'} onFinished={setFinished} onRecused={() => void load()} />
                     <details className={`${BOX} mt-4`}>
                         <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-color_text">{w.tiesTitle}</summary>
                         <p className="text-sm text-color_text_sec">{w.tiesLead}</p>
@@ -80,13 +81,12 @@ export function JudgingBoard({ slug, title, theme, vietnamese }: { slug: string;
             {data && blind && (marks || data.canFactCheck) ? (
                 <section className="mb-4 mt-8">
                     <h2 className="text-xl font-bold text-color_text">{marks ? w.namesSingle : w.namesFacts}</h2>
-                    {named ? null : (
-                        <div className="mt-1 flex flex-wrap items-center gap-3">
-                            <p className="text-sm text-color_text_sec">{w.namesWarn}</p>
-                            <button type="button" onClick={() => setNamed(true)} className={BTN}>
-                                {w.namesOpen}
-                            </button>
-                        </div>
+                    {!finished && !data.published ? (
+                        <p className="mt-1 text-sm text-color_text_sec">{w.namesWarn}</p>
+                    ) : named ? null : (
+                        <button type="button" onClick={() => setNamed(true)} className={`${BTN} mt-2`}>
+                            {w.namesOpen}
+                        </button>
                     )}
                 </section>
             ) : null}

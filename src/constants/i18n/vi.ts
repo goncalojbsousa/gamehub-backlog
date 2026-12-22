@@ -6627,7 +6627,7 @@ const vi = {
     "jam.ad.mode.save":
         "Lưu cách chấm",
     "jam.ad.mode.hint":
-        "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi trả lời. Đổi cách chấm thì phải bấm Tính điểm lại.",
+        "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi so xong tất cả các cặp. Đổi cách chấm thì phải bấm Tính điểm lại.",
     "jam.ad.panel.pairs":
         "đã so {n} cặp",
 };

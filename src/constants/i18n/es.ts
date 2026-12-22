@@ -6625,7 +6625,7 @@ const es: Catalogue = {
     "jam.ad.mode.save":
         "Guardar",
     "jam.ad.mode.hint":
-        "El jurado solo ve «Juego A» y «Juego B» hasta responder. Tras un cambio, vuelve a calcular la puntuación.",
+        "El jurado solo ve «Juego A» y «Juego B» hasta comparar todas las parejas. Tras un cambio, vuelve a calcular la puntuación.",
     "jam.ad.panel.pairs":
         "{n} parejas comparadas",
 };
