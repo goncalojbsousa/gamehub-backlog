@@ -1,7 +1,8 @@
 /*
  * Cờ vua 3D: cảnh "bàn cờ đá dưới trời sao". Viết mới cho Game9K.
  * Quân đá cẩm thạch tiện xoay theo dáng chung window.PIECE_SHAPES (chess-board-2d.js), bàn và vân
- * đá vẽ bằng canvas, không tải mô hình hay ảnh. Quân bị ăn vỡ thành mảnh đá rồi tan.
+ * đá vẽ bằng canvas, không tải mô hình hay ảnh. Vân cẩm thạch, gỗ và normal map vẽ bằng code
+ * (procedural-textures.js, tài liệu 66) phủ thêm khi vẽ xong. Quân bị ăn vỡ thành mảnh đá rồi tan.
  * Chỉ vẽ lại khi có chuyển động. Cần three.js r128 (vendor/), trang chỉ nạp khi chơi bàn 3D.
  *
  * window.Board3D(host, opts): trả về khung nhìn 3D cùng giao diện với Board2D, hoặc null khi
@@ -72,17 +73,18 @@
 
         // Bàn: 8 ô một đơn vị, viền 0,6 có chữ toạ độ.
         var HALF = 4.6, PPU = 1024 / (HALF * 2);
-        var boardTex = canvasTex(1024, 1024, function (ctx, w, h) {
+        /** Vẽ mặt bàn; `pat` là mẫu vân bề mặt (đá cẩm thạch, gỗ) khi procedural-textures.js đã vẽ xong, null thì tô màu. */
+        function paintBoard(ctx, w, h, pat) {
             var g = ctx.createLinearGradient(0, 0, w, h);
             g.addColorStop(0, '#45342b'); g.addColorStop(1, '#2a1f1a');
-            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-            grain(ctx, 0, 0, w, h, 2500, true);
+            ctx.fillStyle = pat ? pat.frame : g; ctx.fillRect(0, 0, w, h);
+            if (!pat) grain(ctx, 0, 0, w, h, 2500, true);
             var off = 0.6 * PPU, sq = PPU;
             for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) {
                 var x = off + f * sq, y = off + (7 - r) * sq, dark = (f + r) % 2 === 0;
-                ctx.fillStyle = dark ? '#7b604a' : '#eadcc2';
+                ctx.fillStyle = pat ? (dark ? pat.dark : pat.light) : (dark ? '#7b604a' : '#eadcc2');
                 ctx.fillRect(x, y, sq, sq);
-                grain(ctx, x, y, sq, sq, 70, !dark);
+                if (!pat) grain(ctx, x, y, sq, sq, 70, !dark);
             }
             ctx.strokeStyle = '#c9a66b'; ctx.lineWidth = 3;
             ctx.strokeRect(off - 4, off - 4, sq * 8 + 8, sq * 8 + 8);
@@ -98,7 +100,8 @@
                 ctx.fillText(String(k + 1), off / 2, cy);
                 ctx.fillText(String(k + 1), w - off / 2, cy);
             }
-        });
+        }
+        var boardTex = canvasTex(1024, 1024, function (ctx, w, h) { paintBoard(ctx, w, h, null); });
         var top = new THREE.Mesh(new THREE.PlaneGeometry(HALF * 2, HALF * 2), new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.62, metalness: 0.02 }));
         top.rotation.x = -Math.PI / 2;
         scene.add(top);
@@ -122,6 +125,30 @@
         });
         var shadowGeo = new THREE.PlaneGeometry(0.95, 0.95).rotateX(-Math.PI / 2);
         var shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+
+        // ─── Vân bề mặt viết bằng code (procedural-textures.js, docs/nghiep-vu/66-van-be-mat-bang-code.md) ─────
+        // Bàn hiện ngay bằng màu và vân vẽ tay ở trên; vân mới vẽ dần trong nền rồi phủ lên, không chặn khung hình.
+        // Tắt bằng ?tex=off; máy chậm (FPS thấp kéo dài) thì tự gỡ vân.
+        var TX = window.G9KTex, texGuard = null;
+        if (TX && TX.enabled()) {
+            var tsz = TX.pickSize(512);
+            texGuard = TX.fpsGuard(function () { request(); });
+            var LIGHT = { size: tsz, seed: 9, colors: ['#efe5d2', '#a8977f', '#dccfb8'] };
+            var DARK = { size: tsz, seed: 33, colors: ['#7d6149', '#5a4334', '#8e735a'] };
+            var FRAME = { size: tsz, seed: 4, colors: ['#4c392d', '#2e221c', '#1d1511'] };
+            var redraw = function () { request(); };
+            TX.apply(THREE, MAT.w, 'marble', { size: tsz, seed: 9, normalScale: 0.3 }).then(redraw);
+            TX.apply(THREE, MAT.b, 'marble', { size: tsz, seed: 21, colors: ['#565c74', '#aab3cd', '#464b60'], color: 0xffffff, normalScale: 0.3 }).then(redraw);
+            TX.apply(THREE, slab.material, 'wood', { size: tsz, seed: 4, colors: FRAME.colors, color: 0xffffff, repeat: [2, 0.25] }).then(redraw);
+            Promise.all([TX.three(THREE, 'marble', LIGHT), TX.three(THREE, 'marble', DARK), TX.three(THREE, 'wood', FRAME)]).then(function (t) {
+                if (!TX.enabled() || (texGuard && texGuard.low)) return;
+                var ctx = boardTex.image.getContext('2d');
+                paintBoard(ctx, 1024, 1024, { light: ctx.createPattern(t[0].map.image, 'repeat'), dark: ctx.createPattern(t[1].map.image, 'repeat'), frame: ctx.createPattern(t[2].map.image, 'repeat') });
+                boardTex.needsUpdate = true;
+                request();
+            });
+            TX.apply(THREE, top.material, 'marble', { size: tsz, seed: 9, normalOnly: true, normalScale: 0.25, repeat: [2, 2] }).then(redraw);
+        }
 
         var pieces = new THREE.Group(), objs = [];
         scene.add(pieces);
@@ -252,6 +279,7 @@
             var pulsing = checkMark.visible && now - checkAt < 1600 && !reduce;
             if (checkMark.visible) checkMark.material.opacity = pulsing ? 0.35 + 0.25 * Math.sin((now - checkAt) / 120) : 0.5;
             renderer.render(scene, camera);
+            if (texGuard) texGuard.frame(now);
             frames++;
             if (tweens.length || shards.length || pulsing) request();
             else lastT = 0;
