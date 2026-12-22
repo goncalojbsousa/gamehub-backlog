@@ -6524,6 +6524,8 @@ const pt: Catalogue = {
         "Passeio na feira do Jam9K de Natal",
     "badge.jamMarketXmas.desc":
         "Termine uma rodada em {target} jogos diferentes do Game Jam de Natal 2026.",
+    "card.smooth":
+        "Roda liso no seu aparelho",
 };
 
 export default pt;

@@ -6524,6 +6524,8 @@ const ja: Catalogue = {
         "クリスマス Jam9K の市場めぐり",
     "badge.jamMarketXmas.desc":
         "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "card.smooth":
+        "お使いの端末で快適に動作",
 };
 
 export default ja;

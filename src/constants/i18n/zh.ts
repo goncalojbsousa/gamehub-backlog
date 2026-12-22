@@ -6524,6 +6524,8 @@ const zh: Catalogue = {
         "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "card.smooth":
+        "在你的设备上运行流畅",
 };
 
 export default zh;

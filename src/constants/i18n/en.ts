@@ -6524,6 +6524,8 @@ const en: Catalogue = {
         "Christmas Jam9K market stroll",
     "badge.jamMarketXmas.desc":
         "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "card.smooth":
+        "Runs smoothly on your device",
 };
 
 export default en;

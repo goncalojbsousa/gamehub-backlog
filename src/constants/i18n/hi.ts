@@ -6524,6 +6524,8 @@ const hi: Catalogue = {
         "क्रिसमस Jam9K बाज़ार की सैर",
     "badge.jamMarketXmas.desc":
         "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "card.smooth":
+        "आपके डिवाइस पर आराम से चलता है",
 };
 
 export default hi;

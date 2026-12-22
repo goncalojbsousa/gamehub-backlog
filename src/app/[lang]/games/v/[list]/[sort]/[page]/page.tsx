@@ -6,7 +6,9 @@ import { localePath } from '@/src/lib/i18n/locale-path';
 import { PLAYCOMBO_CATEGORIES, categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import { parseSort, sortCategory } from '@/src/lib/shelves/category';
 import { HOME_SHELF_IDS, type HomeShelfId } from '@/src/lib/shelves/shared';
-import { categorySignals, shelfLists } from '@/src/lib/shelves/server';
+import { categorySignals, loadSpeed, shelfLists } from '@/src/lib/shelves/server';
+import { withFit } from '@/src/lib/shelves/weight';
+import { LIGHT_SCRIPT } from '@/src/lib/device/light-script';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { addedOrder } from '@/src/data/playcombo-games';
 import { PROMOTED_AGE } from '@/src/data/age-ratings';
@@ -106,6 +108,7 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
     if (!all) redirect(localePath('/play', locale));
     const { items, page, totalPages, total } = paginate(all, Number(raw.page), GAMES_PER_PAGE);
     const list = 'shelf' in heading ? `shelf=${heading.shelf}` : `category=${heading.category}`;
+    const fit = withFit(await loadSpeed());
 
     const label = labelOf(heading, locale);
     const at = (path: string) => localePath(path, locale);
@@ -121,7 +124,9 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
                     ]),
                 }}
             />
-            <GamesView list={list} sort={sort} heading={heading} games={items} page={page} totalPages={totalPages} total={total} />
+            {/* Doc 80: before the grid is painted, so a light device never sees the cards move. */}
+            {sort === 'q' ? <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} /> : null}
+            <GamesView list={list} sort={sort} heading={heading} games={items.map(fit)} page={page} totalPages={totalPages} total={total} />
         </>
     );
 }
