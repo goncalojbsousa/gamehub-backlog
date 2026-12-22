@@ -1,6 +1,6 @@
 # 75 · Sửa trạm 9KShip
 
-Chủ dự án duyệt hướng ngày 22/12/2026. Nhánh `claude/chip-9kship-station`. Chủ dự án đã duyệt ảnh phần trạm (22/12/2026); các phần thêm sau đang chờ duyệt ảnh. Không có SQL, không có bảng mới.
+Chủ dự án duyệt hướng ngày 22/12/2026. Nhánh `claude/chip-9kship-station`. Chủ dự án đã duyệt ảnh phần trạm (22/12/2026), và ảnh thanh kéo Trước / Sau (mục 4.2), Bản tin Hành trình (mục 8.2) cùng ngày. Không có SQL, không có bảng mới.
 
 Cùng ngày, chủ dự án duyệt thêm (qua phiên cha) bốn phần, làm chung PR: **thẻ "Chip nhờ"** (mục 7), **Bộ khởi hành 9KShip** (mục 8), **màn lên cấp** (mục 9), **cặp kính hiển vi và kính thiên văn** (món 3 và 4 ở mục 3).
 
@@ -215,7 +215,7 @@ Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ
 3. Giữ trang riêng `/chip/station`.
 4. Trạm chung cho nhóm Gia đình: để sau (mục 12).
 
-**Còn chờ duyệt:** ba món mới của Bộ khởi hành trong Garage (khăn hành trình, nhãn 9KShip, sổ tay), và ảnh các phần ở mục 7 tới 9.
+**Còn chờ duyệt:** ba món mới của Bộ khởi hành trong Garage (khăn hành trình, nhãn 9KShip, sổ tay), và ảnh các phần ở mục 7 tới 9, trừ Bản tin Hành trình (mục 8.2, đã duyệt).
 
 ## 12. Để sau
 
