@@ -14,7 +14,7 @@ Ngày 22/12/2026. Chỉ kiểm chứng, không sửa game. Bản game được �
 
 **Giới hạn cần biết:**
 
-- **Đã mở toàn văn 23 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
+- **Đã mở toàn văn 25 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19, phần lai giống ở mục 20. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
 - **Các nguồn còn lại chỉ đọc qua tóm tắt và trích đoạn** do công cụ tìm kiếm trả về.
 - **Không mở được:** trang của Royal Society và PubMed chặn truy cập tự động (bài Lane 2015 đọc bản toàn văn trên PubMed Central). ggause.com không kết nối được, nên **chưa đọc được sách của Gause**.
 - Bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
@@ -267,7 +267,7 @@ Phiên sửa game đã sửa bảy câu Sai, và đổi thêm tên loài cùng l
 | Ở đâu | Câu mới | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
 | --- | --- | --- | --- | --- |
 | text.js:116 | Gause "cứ ba ngày lại thả thêm mỗi loài một con" | **Chưa đủ nguồn** | "Nuôi chung thì Didinium ăn hết trùng giày rồi chết đói. Muốn số lượng lên xuống theo nhịp lâu hơn, ông phải thỉnh thoảng thả thêm cả hai loài." Bài đọc toàn văn chỉ nói "định kỳ" | [gauseR 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7713957/), [Glase, ABLE](https://www.ableweb.org/biologylabs/wp-content/uploads/volumes/vol-13/2-glase.pdf) |
-| text.js:101 | d’Herelle "mô tả một loại virus ăn vi khuẩn" | **Sai** | "Mô tả một thứ vô hình làm tan vi khuẩn". Virus không ăn; năm 1917 ông gọi nó là vi sinh vật vô hình, ký sinh trong vi khuẩn (toàn văn) | [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/), [Institut Pasteur, phage](https://www.pasteur.fr/fr/journal-recherche/actualites/centenaire-recherche-bacteriophages) |
+| text.js:115 | d’Herelle "mô tả một loại virus ăn vi khuẩn" | **Sai** | "Mô tả một thứ vô hình làm tan vi khuẩn". Virus không ăn; năm 1917 ông gọi nó là vi sinh vật vô hình, ký sinh trong vi khuẩn (toàn văn) | [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/), [Institut Pasteur, phage](https://www.pasteur.fr/fr/journal-recherche/actualites/centenaire-recherche-bacteriophages) |
 | text.js:9–10 | *Pseudomonas fluorescens* phổ biến trong đất và nước | **Đúng** | Tạo màng sinh học được. Chưa có nguồn riêng về phân huỷ lá mục hay bị *P. caudatum* ăn; một số chủng tiết chất chống trùng đơn bào | [P. fluorescens 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4187640/) |
 | text.js:21 | *Anabaena cylindrica*, nước ngọt, có tế bào dị hình | **Đúng** | Giữ nguyên | [Anabaena, tổng quan](https://pmc.ncbi.nlm.nih.gov/articles/PMC13784190/) |
 | text.js:29 | *Euglena gracilis* | **Đúng** | Giữ nguyên | [Euglena, PLOS ONE 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5896972/) |
@@ -276,6 +276,47 @@ Phiên sửa game đã sửa bảy câu Sai, và đổi thêm tên loài cùng l
 | text.js:61, core.js (nơi sống moss) | Rêu ẩm giúp gấu nước nhiều nhất | **Đúng nhưng nên nói rõ hơn** | Loài mới là loài nước ngọt, không phải loài điển hình của rêu. Có thể ghi: "Nhiều loài gấu nước sống trong rêu ẩm" | [Hypsibius 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213/), [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum) |
 | text.js:48 | Đặc điểm "Ngủ khô" trên thẻ *Hypsibius exemplaris* | **Đúng nhưng nên nói rõ hơn** | Câu nói về "nhiều loài" nên vẫn đúng, nhưng loài trên thẻ ngủ khô kém. Thêm: "Hypsibius exemplaris chỉ làm được khi khô thật chậm". Toàn văn: "Hys. exemplaris appears not to be a good model species for anhydrobiosis research" | [Hypsibius ngủ khô 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8932574/), [Hypsibius, tổng quan 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6770827/) |
 | text.js:25, 28 | Thẻ ghi "lớp *Caudoviricetes*", đặc điểm nói về T4 | **Đúng nhưng nên nói rõ hơn** | Đúng từng câu, nhưng T4 lây *E. coli*, không lây *P. fluorescens* trên thẻ vi khuẩn. Có thể thêm: "Ví dụ T4, phage lây *E. coli*" | [NCBI, phage T4](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/2681598/), [ICTV 2022](https://link.springer.com/article/10.1007/s00705-022-05694-2) |
+
+## 20. Sinh sản hữu tính, Mendel và xác suất lai
+
+Chuẩn bị cho phần lai giống, chưa có trong game. Không cộng vào 93 câu.
+
+### Nhóm nào có sinh sản hữu tính
+
+| Trong game | Có không | Mức đọc | Nguồn |
+| --- | --- | --- | --- |
+| Trùng giày | **Có quá trình hữu tính: tiếp hợp.** Hai tế bào khác kiểu bắt cặp ghép vào nhau rồi trao đổi nhân. Tiếp hợp không tạo thêm con; số con tăng nhờ phân đôi. "mating type cells will fuse over part of their surface and exchange haploid nuclei" | toàn văn | [Paramecium 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/) |
+| Didinium | **Có tiếp hợp** | trích đoạn | [Dileptus, tiếp hợp](https://pmc.ncbi.nlm.nih.gov/articles/PMC2917757/) |
+| Tảo lục *Chlamydomonas* | **Có.** Hai kiểu bắt cặp cộng và trừ hợp lại thành hợp tử, rồi "the spores undergo meiosis and germinate to yield four haploid progeny" | toàn văn | [Genomics of Volvocine Algae](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/) |
+| *Volvox* (chưa có trong game) | **Có**, với tinh trùng nhỏ và trứng lớn. Khi hợp tử nảy mầm, "only one of the four meiotic products survives" | toàn văn | [Genomics of Volvocine Algae](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/) |
+| Trùng roi xanh *Euglena gracilis* | **Chưa từng quan sát thấy** | trích đoạn | [Euglena 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10455851/), [Euglena, tổng quan 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9605500/) |
+| Amip *A. proteus* | **Chưa thống nhất.** Có gen liên quan, nhưng chưa ai thấy đủ các bước giảm phân | trích đoạn | [Amoebozoa 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6263441/), [Bàn lại về giới tính amip](https://pmc.ncbi.nlm.nih.gov/articles/PMC3107639/) |
+| Luân trùng *Philodina roseola* | **Không.** Thuộc nhóm bdelloid, chỉ có con cái, đẻ con không cần con đực | trích đoạn | [Luân trùng bdelloid](https://pmc.ncbi.nlm.nih.gov/articles/PMC1963474/) |
+| Gấu nước *Hypsibius exemplaris* | **Không.** Đơn tính sinh; vẫn có một dạng giảm phân đã biến đổi | trích đoạn | [Hypsibius giảm phân](https://pmc.ncbi.nlm.nih.gov/articles/PMC13320866/) |
+| Vi khuẩn, vi khuẩn lam | **Không.** Vi khuẩn có chuyển gen ngang giữa các tế bào, đó không phải sinh sản. Chưa tra nguồn riêng cho *Anabaena* | trích đoạn | [OpenStax 11.6](https://openstax.org/books/microbiology/pages/11-6-how-asexual-prokaryotes-achieve-genetic-diversity) |
+| Thể thực khuẩn | Không áp dụng, vì là virus | — | [OpenStax 11.6](https://openstax.org/books/microbiology/pages/11-6-how-asexual-prokaryotes-achieve-genetic-diversity) |
+
+**Nếu game có lai giống:** chỉ nên lai *trong cùng một loài* và chỉ ở tảo lục hoặc trùng giày. Không lai trùng roi xanh, luân trùng *Philodina*, *Hypsibius* hay vi khuẩn.
+
+### Mốc Mendel
+
+**Đúng nếu viết:** "1866, Gregor Mendel công bố *Versuche über Pflanzen-Hybriden* (Thí nghiệm lai ở thực vật) trên tạp chí *Verhandlungen des naturforschenden Vereines in Brünn*, tập 4." Ông trình bày năm 1865, in năm 1866: "to the Proceedings of the Natural History Society of Brno in 1865, to be published in 1866". Tên bài, tạp chí và năm: toàn văn. Số tập: trích đoạn. Nguồn: [Mendel, tiểu sử](https://pmc.ncbi.nlm.nih.gov/articles/PMC4707027/), [Mendel 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5161265/).
+
+Mendel lai đậu Hà Lan, không lai vi sinh vật. Không nên gắn mốc này với hình một nhóm nào theo kiểu "Mendel đã lai loài này".
+
+### Câu về xác suất
+
+| Câu | Kết luận | Câu nên dùng | Nguồn |
+| --- | --- | --- | --- |
+| "Con lai nhận ngẫu nhiên một nửa vật chất di truyền từ mỗi bên" | **Đúng nhưng nên nói rõ hơn** | "Với mỗi gen, con nhận ngẫu nhiên một trong hai bản của mẹ và một trong hai bản của bố" | [OpenStax 8.2](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) |
+| "Hai tính trạng độc lập, mang cả hai tính trạng trội là 9/16 ở F2" | **Đúng** | Cần đủ điều kiện: bố mẹ đều dị hợp hai gen (AaBb × AaBb), trội hoàn toàn, hai gen phân li độc lập. 3/4 × 3/4 = 9/16 | [OpenStax 12.3](https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance) |
+| "Dị hợp × đồng hợp thì 1/4" | **Sai** nếu viết như vậy | "Dị hợp × đồng hợp **lặn** (AaBb × aabb): 1/2 × 1/2 = 1/4". Nếu bên kia đồng hợp trội (AABB) thì mọi con đều mang cả hai tính trạng trội | [Phép lai phân tích hai tính trạng](https://opengenetics.pressbooks.tru.ca/?p=395), [OpenStax 8.2](https://openstax.org/books/concepts-biology/pages/8-2-laws-of-inheritance) |
+
+Ba kết quả 9/16, 1/4 và 1 đã được kiểm bằng cách đếm hết mọi tổ hợp giao tử.
+
+**Không dùng 9/16 cho tảo lục.** Tế bào *Chlamydomonas* sống bình thường chỉ có **một** bản của mỗi gen, nên không có trội hay lặn. Lai AB × ab với hai gen độc lập thì mỗi con có 1/4 khả năng mang cả A và B (suy ra từ hai lần chọn 1/2). Con số 9/16 cần sinh vật có hai bản mỗi gen, như đậu Hà Lan.
+
+**Trùng giày cũng cần cẩn thận:** sau tiếp hợp, hai tế bào bạn mang cùng một bộ gen mới, nên không giống cây đậu cho nhiều hạt khác nhau. Điểm này là kiến thức nền, chưa tra nguồn riêng; cần tiến sĩ xác nhận trước khi dùng.
 
 ## Danh sách câu Sai, để phiên sửa game làm
 
