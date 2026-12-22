@@ -28,7 +28,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md),
  * 'g9k-chip-courier' in 20270121110000_own_game_chip_courier (docs/nghiep-vu/59-chip-giao-hang.md),
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
- * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md).
+ * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
+ * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -217,6 +218,14 @@ export const ownGames: OwnGame[] = [
         description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 31 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày. Logic picture puzzle.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-pond-drop',
+        title: 'Giọt Nước Ao',
+        url: '/g/pond-drop/index.html',
+        image: '/g/covers/pond-drop.png',
+        description: 'Nuôi mười loài vi sinh vật có thật trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -306,6 +315,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-taxi-puzzle': ['LOGIC'],
     'g9k-forest-reveal': ['CREATIVITY', 'REFLEX'],
     'g9k-grid-reveal': ['LOGIC'],
+    'g9k-pond-drop': ['LOGIC', 'MATH'],
 };
 
 /**
