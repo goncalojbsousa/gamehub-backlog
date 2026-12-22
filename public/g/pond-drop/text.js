@@ -118,6 +118,14 @@
         margulis: { year: '1967', who: 'Lynn Margulis', id: 'algae', did: ['Lập luận rằng ti thể và lục lạp từng là vi khuẩn sống tự do. Khi đó bà ký tên Lynn Sagan.', 'Argued that mitochondria and chloroplasts were once free-living bacteria. She then signed as Lynn Sagan.'], means: ['Tế bào của cây và của chúng ta mang bên trong dấu vết của vi khuẩn cổ đại.', 'The cells of plants, and ours, carry traces of ancient bacteria inside.'], src: 'Journal of Theoretical Biology, 1967' },
         herron: { year: '2019', who: 'Matthew Herron', id: 'algae', did: ['Cùng cộng sự nuôi tảo đơn bào chung với trùng giày săn mồi trong khoảng 750 thế hệ. Hai trong năm quần thể thành dạng nhiều tế bào.', 'With colleagues, kept single-celled algae with hunting paramecia for about 750 generations. Two of five populations became many-celled.'], means: ['Bị săn có thể là một lý do khiến sinh vật nhiều tế bào ra đời.', 'Being hunted may be one reason many-celled life began.'], src: 'Scientific Reports, 2019' },
     };
-    root.PondText = { HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
+    var SIZE_NOTE = {
+        phage: ['khoảng 0,2 µm (200 nm). Kính hiển vi quang học thường không thấy rõ hình, phải dùng kính hiển vi điện tử.', 'about 0.2 µm (200 nm). An ordinary light microscope cannot show its shape; it takes an electron microscope.'],
+        cyano: ['mỗi tế bào khoảng 4–6 µm, chuỗi dài hơn nhiều', 'each cell about 4–6 µm, the chain much longer'],
+        bacteria: ['khoảng 2–4 µm', 'about 2–4 µm'],
+        amoeba: ['khoảng 500 µm khi đang bò', 'about 500 µm when crawling'],
+        rotifer: ['350–400 µm khi duỗi thẳng', '350–400 µm when stretched out'],
+        tardigrade: ['khoảng 125 µm khi mới nở, 240 µm khi trưởng thành', 'about 125 µm when hatched, 240 µm as an adult'],
+    };
+    root.PondText = { SIZE_NOTE: SIZE_NOTE, HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.PondText;
 })(typeof window !== 'undefined' ? window : globalThis);
