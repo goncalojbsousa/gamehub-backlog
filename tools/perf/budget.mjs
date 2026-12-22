@@ -51,7 +51,9 @@ const BUDGETS = {
     '/events/christmas-season/page': 175,
     '/daily/page': 175,
     // Điện thoại của Chip (18/12/2026): chat page, script in vi/en, the other ten languages load when chosen.
-    '/chip/page': 175,
+    // Raised 175 → 178 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
+    // with Chip Du Lịch Trong Bụng it measured 175.1, and four more own games are queued.
+    '/chip/page': 178,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
     '/chip/home/page': 175,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.

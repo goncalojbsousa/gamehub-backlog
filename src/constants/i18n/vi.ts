@@ -6348,6 +6348,8 @@ const vi = {
         "Chip Tranh Ô Số",
     "owngame.g9k-pond-drop.title":
         "Chip Soi Giọt Nước Màu",
+    "owngame.g9k-molecule-lab.title":
+        "Chip Ghép Phân Tử",
     "home.shelf.updated":
         "Có bản mới cho bạn",
     "home.updated.badge":
@@ -6666,6 +6668,18 @@ const vi = {
         "Giám khảo chọn",
     "owngame.g9k-leaf-cell.title":
         "Chip Thăm Tế Bào Lá",
+    "owngame.g9k-nerve-path.title":
+        "Chip Nối Đường Thần Kinh",
+    "owngame.g9k-heart-beat.title":
+        "Chip Hoà Cùng Nhịp Đập",
+    "owngame.g9k-rice-field.title":
+        "Chip Chăm Ruộng Lúa",
+    "owngame.g9k-pea-garden.title":
+        "Chip Trồng Vườn Đậu",
+    "owngame.g9k-meal-journey.title":
+        "Chip Du Lịch Trong Bụng",
+    "owngame.g9k-carbon-chain.title":
+        "Chip Nối Mạch Carbon",
     "owngame.g9k-immune-team.title":
         "Chip Và Đội Bạch Cầu",
 };

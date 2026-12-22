@@ -6346,6 +6346,8 @@ const en: Catalogue = {
         "Chip Grid Reveal",
     "owngame.g9k-pond-drop.title":
         "Chip and the Colorful Drop",
+    "owngame.g9k-molecule-lab.title":
+        "Chip Builds Molecules",
     "home.shelf.updated":
         "Updated for you",
     "home.updated.badge":
@@ -6664,6 +6666,18 @@ const en: Catalogue = {
         "Judges’ picks",
     "owngame.g9k-leaf-cell.title":
         "Chip Visits a Leaf Cell",
+    "owngame.g9k-nerve-path.title":
+        "Chip and the Nerve Path",
+    "owngame.g9k-heart-beat.title":
+        "Chip in Tune with the Heartbeat",
+    "owngame.g9k-rice-field.title":
+        "Chip and the Rice Field",
+    "owngame.g9k-pea-garden.title":
+        "Chip and the Pea Garden",
+    "owngame.g9k-meal-journey.title":
+        "Chip's Tummy Trip",
+    "owngame.g9k-carbon-chain.title":
+        "Chip Builds Carbon Chains",
     "owngame.g9k-immune-team.title":
         "Chip and the White Cell Team",
 };

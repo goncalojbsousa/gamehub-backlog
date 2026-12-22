@@ -43,11 +43,15 @@ const APPROVED = new Set(
     press screenshots desktop phone dark texts release boilerplate
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
+    carbon
     taxi head top
     engine
-    art life pond drop leaf cell mitosis immune team forest reveal grid animal shapes word words news page
+    immune team art life pond drop meal rice field lens leaf cell mitosis molecule forest reveal grid animal shapes word words news page
+    pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
-    starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
+    starter kits html5 downloads host style
+    nerve path levels
+    heart beat music`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */
