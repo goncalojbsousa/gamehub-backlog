@@ -49,6 +49,7 @@ export function JamPanel({ slug }: { slug: string }) {
                     <li key={j.userId} className="flex flex-wrap items-center justify-between gap-2 text-sm text-color_text">
                         <span className="min-w-0 break-words">
                             <span className="font-semibold">{j.name}</span> · {t(`jam.ad.panel.role.${j.role}` as TranslationKey)} · {t('jam.ad.panel.scored', { n: j.scored })}
+                            {j.pairs > 0 && ` · ${t('jam.ad.panel.pairs', { n: j.pairs })}`}
                             <span className="block text-xs text-color_text_sec">{[j.email, j.bio].filter(Boolean).join(' · ')}</span>
                         </span>
                         <button type="button" className={btn} disabled={busy} onClick={() => void act(`${url}?user=${j.userId}`, { method: 'DELETE' })}>

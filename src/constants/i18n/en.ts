@@ -6524,6 +6524,22 @@ const en: Catalogue = {
         "Christmas Jam9K market stroll",
     "badge.jamMarketXmas.desc":
         "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "jam.ad.mode.title":
+        "How the panel judges",
+    "jam.ad.mode.SINGLE":
+        "Game by game (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Blind pairs",
+    "jam.ad.mode.BOTH":
+        "Both, half each",
+    "jam.ad.mode.rounds":
+        "Times each judge compares each game",
+    "jam.ad.mode.save":
+        "Save",
+    "jam.ad.mode.hint":
+        "Judges only see “Game A” and “Game B” until they answer. After a change, compute the scores again.",
+    "jam.ad.panel.pairs":
+        "{n} pairs compared",
 };
 
 export default en;

@@ -6524,6 +6524,22 @@ const pt: Catalogue = {
         "Passeio na feira do Jam9K de Natal",
     "badge.jamMarketXmas.desc":
         "Termine uma rodada em {target} jogos diferentes do Game Jam de Natal 2026.",
+    "jam.ad.mode.title":
+        "Como o júri avalia",
+    "jam.ad.mode.SINGLE":
+        "Jogo a jogo (0–100)",
+    "jam.ad.mode.PAIRS":
+        "Pares às cegas",
+    "jam.ad.mode.BOTH":
+        "Os dois, metade cada",
+    "jam.ad.mode.rounds":
+        "Vezes que cada jurado compara cada jogo",
+    "jam.ad.mode.save":
+        "Salvar",
+    "jam.ad.mode.hint":
+        "O júri só vê “Jogo A” e “Jogo B” até responder. Depois de mudar, calcule as notas de novo.",
+    "jam.ad.panel.pairs":
+        "{n} pares comparados",
 };
 
 export default pt;

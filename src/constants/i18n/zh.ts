@@ -6524,6 +6524,22 @@ const zh: Catalogue = {
         "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "jam.ad.mode.title":
+        "评委评审方式",
+    "jam.ad.mode.SINGLE":
+        "逐个评分（0–100）",
+    "jam.ad.mode.PAIRS":
+        "匿名两两比较",
+    "jam.ad.mode.BOTH":
+        "两种都用，各占一半",
+    "jam.ad.mode.rounds":
+        "每位评委比较每款游戏的次数",
+    "jam.ad.mode.save":
+        "保存方式",
+    "jam.ad.mode.hint":
+        "评委作答前只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
+    "jam.ad.panel.pairs":
+        "已比较 {n} 组",
 };
 
 export default zh;

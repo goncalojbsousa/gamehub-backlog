@@ -6524,6 +6524,22 @@ const hi: Catalogue = {
         "क्रिसमस Jam9K बाज़ार की सैर",
     "badge.jamMarketXmas.desc":
         "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "jam.ad.mode.title":
+        "निर्णायक कैसे आँकते हैं",
+    "jam.ad.mode.SINGLE":
+        "एक-एक गेम (0–100)",
+    "jam.ad.mode.PAIRS":
+        "नाम छिपाकर जोड़ी तुलना",
+    "jam.ad.mode.BOTH":
+        "दोनों, आधा-आधा",
+    "jam.ad.mode.rounds":
+        "हर निर्णायक हर गेम की कितनी बार तुलना करे",
+    "jam.ad.mode.save":
+        "सहेजें",
+    "jam.ad.mode.hint":
+        "जवाब देने तक निर्णायक केवल “गेम A” और “गेम B” देखते हैं। बदलने पर अंक फिर से गिनें।",
+    "jam.ad.panel.pairs":
+        "{n} जोड़ियों की तुलना",
 };
 
 export default hi;

@@ -6524,6 +6524,22 @@ const ja: Catalogue = {
         "クリスマス Jam9K の市場めぐり",
     "badge.jamMarketXmas.desc":
         "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "jam.ad.mode.title":
+        "審査の方法",
+    "jam.ad.mode.SINGLE":
+        "1 本ずつ採点（0–100）",
+    "jam.ad.mode.PAIRS":
+        "名前を伏せて 2 本を比較",
+    "jam.ad.mode.BOTH":
+        "両方（半分ずつ）",
+    "jam.ad.mode.rounds":
+        "審査員 1 人が各作品を比べる回数",
+    "jam.ad.mode.save":
+        "保存",
+    "jam.ad.mode.hint":
+        "審査員には回答するまで「作品 A」「作品 B」とだけ表示されます。変更後は得点を計算し直してください。",
+    "jam.ad.panel.pairs":
+        "{n} 組比較済み",
 };
 
 export default ja;
