@@ -6346,6 +6346,8 @@ const ru: Catalogue = {
         "Chip: картинка по числам",
     "owngame.g9k-pond-drop.title":
         "Chip изучает цветную каплю",
+    "owngame.g9k-molecule-lab.title":
+        "Chip собирает молекулы",
     "home.shelf.updated":
         "Обновления для вас",
     "home.updated.badge":
@@ -6662,6 +6664,8 @@ const ru: Catalogue = {
         "Выбор игроков",
     "jam.award.judges":
         "Выбор жюри",
+    "owngame.g9k-leaf-cell.title":
+        "Chip в гостях у клетки листа",
     "owngame.g9k-nerve-path.title":
         "Chip и нервный путь",
 };

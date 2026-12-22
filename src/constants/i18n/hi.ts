@@ -6346,6 +6346,8 @@ const hi: Catalogue = {
         "Chip ग्रिड पहेली",
     "owngame.g9k-pond-drop.title":
         "Chip रंगीन बूँद को देखे",
+    "owngame.g9k-molecule-lab.title":
+        "Chip अणु जोड़े",
     "home.shelf.updated":
         "आपके लिए नया संस्करण",
     "home.updated.badge":
@@ -6662,6 +6664,8 @@ const hi: Catalogue = {
         "खिलाड़ियों की पसंद",
     "jam.award.judges":
         "निर्णायकों की पसंद",
+    "owngame.g9k-leaf-cell.title":
+        "Chip पत्ती की कोशिका में",
     "owngame.g9k-nerve-path.title":
         "Chip और तंत्रिका पथ",
 };

@@ -6346,6 +6346,8 @@ const zh: Catalogue = {
         "Chip 数字填格画",
     "owngame.g9k-pond-drop.title":
         "Chip 观察彩色水滴",
+    "owngame.g9k-molecule-lab.title":
+        "Chip 拼搭分子",
     "home.shelf.updated":
         "为你更新",
     "home.updated.badge":
@@ -6662,6 +6664,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-leaf-cell.title":
+        "Chip 探访叶片细胞",
     "owngame.g9k-nerve-path.title":
         "Chip 连接神经通路",
 };

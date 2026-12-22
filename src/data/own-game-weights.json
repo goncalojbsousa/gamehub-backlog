@@ -143,6 +143,18 @@
         "fps": 15,
         "slow": 61
     },
+    "g9k-leaf-cell": {
+        "kb": 127,
+        "webgl": false,
+        "fps": 27,
+        "slow": 13
+    },
+    "g9k-molecule-lab": {
+        "kb": 104,
+        "webgl": false,
+        "fps": 47,
+        "slow": 2
+    },
     "g9k-nerve-path": {
         "kb": 99,
         "webgl": false,

@@ -6346,6 +6346,8 @@ const fr: Catalogue = {
         "Chip : grille mystère",
     "owngame.g9k-pond-drop.title":
         "Chip observe la goutte colorée",
+    "owngame.g9k-molecule-lab.title":
+        "Chip assemble des molécules",
     "home.shelf.updated":
         "Mis à jour pour vous",
     "home.updated.badge":
@@ -6662,6 +6664,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-leaf-cell.title":
+        "Chip visite une cellule de feuille",
     "owngame.g9k-nerve-path.title":
         "Chip et le chemin nerveux",
 };
