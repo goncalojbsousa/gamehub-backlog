@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Giọt Nước Ao</title>
+<!-- Giọt Nước Ao · Game9K tự làm: luật, hình, chữ, tiếng. docs/nghiep-vu/74-pond-drop.md
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="app">
+    <aside class="web" id="web" aria-label="Lưới thức ăn"></aside>
+    <main class="lens">
+        <canvas id="drop" aria-label="Giọt nước"></canvas>
+        <header class="top">
+            <button class="round" id="bPause" type="button"></button>
+            <div class="bank"><b id="bio">0</b><span id="rate"></span></div>
+            <span id="soundSlot"></span>
+        </header>
+        <div class="coach" id="coach" role="status" aria-live="polite" hidden></div>
+        <div class="envs" id="envs" role="radiogroup"></div>
+    </main>
+    <section class="panel">
+        <div class="gene" id="gene"><div class="geneText" id="geneText"></div><div class="geneBar"><i id="geneFill"></i></div></div>
+        <nav class="tabs" id="tabs" role="tablist"></nav>
+        <div class="pages" id="pages"></div>
+    </section>
+</div>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="life.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

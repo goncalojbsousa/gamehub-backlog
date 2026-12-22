@@ -6346,6 +6346,8 @@ const hi: Catalogue = {
         "Chip जंगल रंग",
     "owngame.g9k-grid-reveal.title":
         "Chip ग्रिड पहेली",
+    "owngame.g9k-pond-drop.title":
+        "तालाब की बूँद",
 };
 
 export default hi;

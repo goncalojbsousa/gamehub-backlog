@@ -6346,6 +6346,8 @@ const zh: Catalogue = {
         "Chip 森林涂色",
     "owngame.g9k-grid-reveal.title":
         "Chip 数字填格画",
+    "owngame.g9k-pond-drop.title":
+        "池塘水滴",
 };
 
 export default zh;

@@ -6346,6 +6346,8 @@ const fr: Catalogue = {
         "Chip colorie la forêt",
     "owngame.g9k-grid-reveal.title":
         "Chip : grille mystère",
+    "owngame.g9k-pond-drop.title":
+        "Goutte d’étang",
 };
 
 export default fr;

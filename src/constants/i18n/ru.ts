@@ -6346,6 +6346,8 @@ const ru: Catalogue = {
         "Chip раскрашивает лес",
     "owngame.g9k-grid-reveal.title":
         "Chip: картинка по числам",
+    "owngame.g9k-pond-drop.title":
+        "Капля пруда",
 };
 
 export default ru;

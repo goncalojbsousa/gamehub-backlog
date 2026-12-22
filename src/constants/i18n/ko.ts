@@ -6346,6 +6346,8 @@ const ko: Catalogue = {
         "Chip 숲 색칠",
     "owngame.g9k-grid-reveal.title":
         "Chip 네모 로직",
+    "owngame.g9k-pond-drop.title":
+        "연못 물방울",
 };
 
 export default ko;

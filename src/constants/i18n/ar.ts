@@ -6346,6 +6346,8 @@ const ar: Catalogue = {
         "Chip يلوّن الغابة",
     "owngame.g9k-grid-reveal.title":
         "شبكة Chip المخفية",
+    "owngame.g9k-pond-drop.title":
+        "قطرة البركة",
 };
 
 export default ar;

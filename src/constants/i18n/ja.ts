@@ -6346,6 +6346,8 @@ const ja: Catalogue = {
         "Chip の森ぬりえ",
     "owngame.g9k-grid-reveal.title":
         "Chip のお絵かきロジック",
+    "owngame.g9k-pond-drop.title":
+        "池のしずく",
 };
 
 export default ja;

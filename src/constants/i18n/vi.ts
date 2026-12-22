@@ -6348,6 +6348,8 @@ const vi = {
         "Chip Tô Rừng",
     "owngame.g9k-grid-reveal.title":
         "Chip Tranh Ô Số",
+    "owngame.g9k-pond-drop.title":
+        "Giọt Nước Ao",
 };
 
 export type TranslationKey = keyof typeof vi;
