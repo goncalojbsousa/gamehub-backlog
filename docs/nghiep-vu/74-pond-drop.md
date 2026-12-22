@@ -88,12 +88,12 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 
 | Bào nang | Nơi sống | Sao | Thời gian để đủ sao |
 | --- | --- | --- | --- |
-| 0 (người mới) | Ao sen | 30/30 | 9,3 phút |
-| 3 | Ruộng lúa | 30/30 | 7,5 phút |
+| 0 (người mới) | Ao sen | 30/30 | 10,4 phút |
+| 3 | Ruộng lúa | 30/30 | 8,2 phút |
 | 12 | Vũng mưa | 30/30 | 4,7 phút |
-| 30 | Rêu ẩm | 30/30 | 3,8 phút |
-| 80 | Hồ lớn | 30/30 | 2,0 phút |
-| 400 | Ao sen | 30/30 | 1,6 phút |
+| 30 | Rêu ẩm | 30/30 | 5,8 phút |
+| 80 | Hồ lớn | 30/30 | 2,3 phút |
+| 400 | Ao sen | 30/30 | 1,5 phút |
 
 - Bảng tuần lấy điểm cao nhất của mỗi người, không cộng dồn, và hoà điểm thì cùng hạng. Vì vậy người mới có thể ngang người cũ ngay trong một tới ba giọt.
 - **Đánh đổi:** trần 30 sao nên nhiều người sẽ hoà nhau ở hạng 1. Người đã đạt 30 không còn kỷ lục để phá; họ còn mục tiêu là các nơi sống và sổ quan sát.
@@ -152,6 +152,38 @@ Trang "Xác suất" trong sổ quan sát giải phép nhân xác suất bằng m
 - Không nhãn độ hiếm, không lai ghép loài.
 - **Chờ tiến sĩ xác nhận:** câu "hai việc không ảnh hưởng nhau thì nhân xác suất với nhau"; và việc game cho mỗi loài phần bằng nhau. Ngoài đời, loài đông hơn và sinh sản nhanh hơn thì có nhiều đột biến hơn.
 
+## 3d. Kính hiển vi
+
+Nút kính dưới nút tạm dừng đổi lần lượt: Toàn cảnh → ×40 → ×100 → ×400.
+
+- **Toàn cảnh** là cảnh chơi chính, hình vẽ không theo tỉ lệ.
+- **Ba nấc kính vẽ đúng tỉ lệ thật**, có thanh thước µm (500, 200, 50 µm). Con nào quá nhỏ thì không thấy, quá lớn thì không lọt khung.
+- Ở ×400, vi khuẩn chỉ là những que nhỏ. Virus không hiện ở nấc nào; game ghi rõ phải dùng kính hiển vi điện tử.
+- Đổi nấc chỉ đổi cách nhìn, không đổi sinh khối hay yêu cầu.
+
+| Nhóm | Dài | Thấy ở | Nguồn, và chỗ **chờ tiến sĩ xác nhận** |
+| --- | --- | --- | --- |
+| Vi khuẩn | khoảng 2–3 µm | ×400 | **Chưa có nguồn** trong đợt này |
+| Tảo lục | khoảng 10 µm | ×100, ×400 | [BioNumbers 108914](https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108914): đường kính trung bình của *C. reinhardtii*, không phải cả chi |
+| Trùng giày | 170–330 µm | ×40, ×100 | [Paramecium caudatum](https://wikipedia.com/wiki/Paramecium_caudatum); nguồn khác ghi từ 120 µm |
+| Vi khuẩn lam | tế bào 3–5 µm; chuỗi vẽ 40 µm | cả ba | **Chưa có nguồn** trong đợt này |
+| Trùng roi xanh | 35–55 µm | cả ba | [Bảng kích thước Ward's](https://www.wardsci.com/assetsvc/asset/en_US/id/16920368/contents), cho *Euglena* nói chung |
+| Amip | 220–760 µm | ×40 | [Arcella.nl](https://arcella.nl/amoeba-proteus/), khi đang bò, trung bình 425 µm |
+| Luân trùng | 350–430 µm | ×40, ×100 | [NIES](https://www.nies.go.jp/chiiki1/protoz/morpho/rotifera/r-philod.htm), [nghiên cứu 2016](https://www.scielo.br/j/aabc/a/VTTnY75jmfZNjcwpFJXPRGM/) |
+| Didinium | 80–200 µm | ×40, ×100 | Bảng kích thước Ward's |
+| Gấu nước | 150–250 µm | ×40, ×100 | [PMC7062702](https://pmc.ncbi.nlm.nih.gov/articles/PMC7062702), [PMC8932574](https://pmc.ncbi.nlm.nih.gov/articles/PMC8932574) |
+| Thể thực khuẩn | khoảng 0,2 µm | không thấy | [Phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4): dài khoảng 200 nm. Giới hạn của kính quang học khoảng 0,2 µm: kiến thức sách giáo khoa |
+
+Bề rộng khung nhìn (1.400 µm ở ×40) là lựa chọn để vừa màn hình; khung nhìn của kính thật rộng hơn. Tỉ lệ giữa ba nấc thì đúng 40 : 100 : 400.
+
+## 3e. Sức chứa của giọt nước
+
+- Càng đông thì nuôi thêm càng tốn: giá nhân với 1 + (số đàn / 300)². Ở 150 đàn là ×1,25, ở 300 đàn là ×2.
+- Đường cong không có điểm chặn. Người chơi luôn mua được nếu đủ sinh khối, và thanh mức đông không bao giờ đầy.
+- **Không làm giảm sinh khối đang có.** Nếu giảm, mua thêm có thể thành lỗ mà người chơi không gỡ được.
+- Câu hiện trên màn: "Thức ăn và chỗ ở có hạn, nên nuôi thêm tốn ×1,9".
+- **Đơn giản hoá, chờ tiến sĩ xác nhận:** ngoài đời, sức chứa làm quần thể tăng chậm lại rồi dừng quanh một mức. Game chỉ làm phần chậm lại.
+
 ## 4. Nhịp chơi
 
 Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
@@ -162,7 +194,7 @@ Trang "Xác suất" trong sổ quan sát giải phép nhân xác suất bằng m
 | 0:10 | Xong 3 yêu cầu đầu |
 | khoảng 1:30 | Trùng giày, thợ săn đầu tiên, đủ mồi |
 | trong 5 phút | 5 loài |
-| khoảng 9 phút | Đủ 30 sao, kết giọt đầu |
+| khoảng 10 phút | Đủ 30 sao, kết giọt đầu |
 
 Chờ lâu nhất giữa hai lần mua ở giọt đầu khoảng 45 giây.
 

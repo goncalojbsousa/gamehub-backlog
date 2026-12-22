@@ -23,7 +23,7 @@ const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; SIZE: Record<string, [number, number, number]>; SCOPE: number[]; SCALE_BAR: Record<number, number>; fieldOf(p: number): number; scopesOf(id: string): number[]; crowd(s: State): number; crowdCost(n: number): number; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
 const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOW: Counts2; HOME_TASKS: Counts2 };
 const half = () => 0.5;
@@ -376,6 +376,32 @@ test('fact check of 22/12/2026 (doc 74b): the seven wrong statements stay fixed'
     assert.equal(X.HISTORY.margulis.id, 'algae');
     assert.match(X.HISTORY.gause.means[0], /cứ ba ngày/);
     assert.doesNotMatch(js.slice(js.indexOf('function showNext('), js.indexOf('function facts(')), /trùng giày|thực khuẩn|phage/i);
+});
+
+test('microscope: three powers, true to scale, each kind only where its real size can be seen', () => {
+    assert.deepEqual(P.SCOPE, [40, 100, 400]);
+    assert.ok(Math.abs(P.fieldOf(40) / P.fieldOf(400) - 10) < 1e-9 && Math.abs(P.fieldOf(100) / P.fieldOf(400) - 4) < 1e-9, 'the view shrinks as the power grows');
+    assert.deepEqual(P.scopesOf('bacteria'), [400]);
+    assert.deepEqual(P.scopesOf('phage'), [], 'no light microscope shows a virus');
+    assert.deepEqual(P.scopesOf('amoeba'), [40]);
+    for (const id of P.LIVING) assert.ok(P.scopesOf(id).length > 0, id);
+    for (const s of P.SPECIES) { const [lo, hi, mid] = P.SIZE[s.id]; assert.ok(lo > 0 && lo <= hi && mid > 0, s.id); if (s.id !== 'cyano') assert.ok(mid >= lo && mid <= hi, s.id); }
+    for (const p of P.SCOPE) { const part = P.SCALE_BAR[p] / P.fieldOf(p); assert.ok(part > 0.2 && part < 0.5, `bar at x${p}`); }
+    const doc = read(DOC);
+    for (const id of ['paramecium', 'euglena', 'amoeba', 'rotifer', 'didinium', 'tardigrade']) assert.ok(doc.includes(`${P.SIZE[id][0]}–${P.SIZE[id][1]}`), `${id}: size in the document`);
+    assert.match(read(DIR + 'text.js'), /Kính hiển vi quang học không thấy được, phải dùng kính hiển vi điện tử/);
+});
+
+test('carrying capacity: a curve without a wall; buying never lowers what the drop makes', () => {
+    const s = P.fresh(); let last = 1;
+    for (const n of [0, 50, 150, 300, 600, 5000]) { const c = P.crowdCost(n); assert.ok(c >= last || n === 0); last = c; }
+    assert.equal(P.crowdCost(0), 1);
+    s.n.bacteria = 100_000; assert.ok(P.crowd(s) < 1, 'never full');
+    s.bio = 1e300; s.n.bacteria = 400; assert.ok(P.buy(s, 'algae', 1), 'still possible when very crowded');
+    const t = P.fresh(); t.bio = 1e200;
+    for (let i = 0; i < 300; i++) { const before = P.rate(t); assert.ok(P.buy(t, i % 3 ? 'bacteria' : 'algae', 1)); assert.ok(P.rate(t) >= before); }
+    // Nothing bought is random, and nothing speeds the clock for a while.
+    for (const f of FILES) assert.doesNotMatch(read(f), /serum|extract|tăng tốc trong|speed boost|2x speed/i, f);
 });
 
 test('the step up says what really starts over and what really stays', () => {

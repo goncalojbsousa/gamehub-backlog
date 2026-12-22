@@ -75,6 +75,14 @@
     var DROPPER = { every: 4, power: [0, 1, 2, 4, 6, 8, 10], cost: [300, 9000, 2.5e5, 8e6, 3e8, 1e10] };
     // Moments of real science open by features SEEN in the notebook: earned, never bought or spent.
     var HISTORY = ['leeuwenhoek', 'pasteur', 'koch', 'winogradsky', 'phage', 'gause', 'luria', 'margulis', 'herron'], HISTORY_STEP = 4;
+    // Carrying capacity: the fuller the drop, the slower it grows. Each new group costs x(1 + (n/ROOM)^2):
+    // a curve without a wall, and nothing already living ever makes less.
+    var ROOM = 300;
+    // Real lengths in micrometres [from, to, as drawn]; sources and gaps in doc 74. The chain of
+    // cyanobacteria is drawn with nine cells of about 4.5 µm.
+    var SIZE = { bacteria: [2, 3, 2.5], algae: [8, 12, 10], paramecium: [170, 330, 250], cyano: [3, 5, 40], phage: [0.2, 0.2, 0.2], euglena: [35, 55, 45], amoeba: [220, 760, 490], rotifer: [350, 430, 390], didinium: [80, 200, 140], tardigrade: [150, 250, 200] };
+    var SCOPE = [40, 100, 400], FIELD = 1400; // at x40 the short side of the view is 1400 µm; x100 and x400 shrink it by the same ratio
+    var SCALE_BAR = { 40: 500, 100: 200, 400: 50 }; // µm
     var MANY = 25; // groups needed to see how a kind reproduces (notebook)
 
     var BY_ID = {};
@@ -139,9 +147,16 @@
     function tapValue(state) { return Math.max(1, (1 + CYST_BONUS * state.cysts) + rate(state) * 0.06); }
     function earn(state, amount) { state.bio = Math.min(LIMIT, state.bio + amount); state.total = Math.min(LIMIT, state.total + amount); }
 
+    function crowdCost(n) { return 1 + Math.pow(n / ROOM, 2); }
+    /** How full the drop is, 0 to 1 but never 1: there is always a little room. */
+    function crowd(state) { var n = groups(state); return n / (n + ROOM); }
+    /** Micrometres across the short side of the view. */
+    function fieldOf(power) { return FIELD * SCOPE[0] / power; }
+    /** The powers at which a kind can be watched: big enough to see, small enough to fit. */
+    function scopesOf(id) { return SCOPE.filter(function (p) { var part = SIZE[id][2] / fieldOf(p); return part >= 0.014 && part <= 0.75; }); }
     function cost(state, id, count) {
         var first = BY_ID[id].cost * Math.pow(GROWTH, state.n[id]);
-        return Math.ceil(first * (Math.pow(GROWTH, count) - 1) / (GROWTH - 1) - 1e-9);
+        return Math.ceil(first * (Math.pow(GROWTH, count) - 1) / (GROWTH - 1) * crowdCost(groups(state) + (count - 1) / 2) - 1e-9);
     }
     function maxBuy(state, id) {
         var first = BY_ID[id].cost * Math.pow(GROWTH, state.n[id]);
@@ -341,6 +356,7 @@
         SPECIES: SPECIES, ENVS: ENVS, HABITATS: HABITATS, HUNTERS: HUNTERS, ODDS: ODDS, MILESTONES: MILESTONES, TRAIT_AT: TRAIT_AT, TRAIT_MULT: TRAIT_MULT,
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
         DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
+        ROOM: ROOM, crowd: crowd, crowdCost: crowdCost, SIZE: SIZE, SCOPE: SCOPE, SCALE_BAR: SCALE_BAR, fieldOf: fieldOf, scopesOf: scopesOf,
         LIVING: LIVING, mutationPool: mutationPool, chance: chance, preview: preview, guide: guide,
         TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, seenOf: seenOf, seenAll: seenAll,
         species: function (id) { return BY_ID[id]; }, habitat: habitat, fresh: fresh, rate: rate, perGroup: perGroup, tapValue: tapValue, fedOn: fedOn, preyMissing: preyMissing, hasHunter: hasHunter,

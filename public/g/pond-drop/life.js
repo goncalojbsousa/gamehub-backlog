@@ -18,7 +18,7 @@
     root.PondLife = function (canvas, still) {
         var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1, maxDpr = 2, R = { x: 0, y: 0, rx: 1, ry: 1 }, S = R, room = 1, zoom = 1;
         var list = [], parts = [], rings = [], leaves = [], motes = [], t = 0, back = null, water = {}, state = null, place = '', env = 'sun', envMix = 1, envFrom = 'sun', wobble = 0;
-        var variant = {}, slow = 0, frames = 0, lod = 1, hunts = 0, drip = null, tubeFull = 0;
+        var variant = {}, slow = 0, frames = 0, lod = 1, scope = 0, blur = 0, hunts = 0, drip = null, tubeFull = 0;
 
         function rnd(a, b) { return a + Math.random() * (b - a); }
         function resize() {
@@ -30,10 +30,10 @@
             if (rx > ry * 1.25) rx = ry * 1.25; if (ry > rx * 1.2) ry = rx * 1.2;
             R = { x: W / 2, y: H / 2, rx: rx, ry: ry };
             // The part of the drop free of the counter above and the buttons below: life stays there.
-            var top = Math.max(H / 2 - ry + 10, 64), low = Math.min(H / 2 + ry - 10, H - (H > 300 ? 130 : 66));
+            var top = Math.max(H / 2 - ry + 10, 64), low = Math.min(H / 2 + ry - 10, H - (H > 300 ? (W < 480 ? 130 : 156) : 66));
             S = { x: W / 2, y: (top + low) / 2, rx: rx - 6, ry: Math.max(40, (low - top) / 2) };
             zoom = Math.max(0.6, Math.min(1.6, Math.sqrt(S.rx * S.ry) / 190)); room = Math.max(0.55, Math.min(1, Math.sqrt(S.rx * S.ry) / 260));
-            back = null; water = {};
+            back = null; water = {}; edge = null;
             motes = []; for (var i = 0; i < 26; i++) motes.push({ x: rnd(-0.9, 0.9), y: rnd(-0.9, 0.9), s: rnd(0.8, 2.4), v: rnd(0.2, 1), p: rnd(0, 6) });
         }
 
@@ -75,7 +75,11 @@
         }
 
         // ─── Who is in the drop ──────────────────────────────────────────────
-        function wanted(id) { var n = state.n[id]; return n ? Math.min(Math.round(CAP[id] * lod * room), Math.max(id === 'bacteria' ? 3 : 1, Math.round(1.55 * Math.log(n + 1) / Math.LN2 * (CAP[id] > 5 ? 1.35 : 0.7) * room))) : 0; }
+        // Under the microscope: how many swimmers of each kind at each power. True to scale, so they differ a lot in size.
+        var VIEW = { 40: { amoeba: 2, rotifer: 3, paramecium: 6, didinium: 4, tardigrade: 3, euglena: 5, cyano: 3 }, 100: { rotifer: 1, paramecium: 3, didinium: 3, tardigrade: 2, euglena: 6, cyano: 5, algae: 9 }, 400: { euglena: 3, cyano: 3, algae: 8, bacteria: 26 } };
+        function wanted(id) { var n = state.n[id];
+            if (scope) return n && Core.scopesOf(id).indexOf(scope) >= 0 ? Math.min(VIEW[scope][id] || 0, Math.max(1, Math.round(2.2 * Math.log(n + 1) / Math.LN2))) : 0;
+            return n ? Math.min(Math.round(CAP[id] * lod * room), Math.max(id === 'bacteria' ? 3 : 1, Math.round(1.55 * Math.log(n + 1) / Math.LN2 * (CAP[id] > 5 ? 1.35 : 0.7) * room))) : 0; }
         function make(id, x, y, small) {
             var a = rnd(0, TAU), e = { id: id, x: x, y: y, a: a, want: a, turn: rnd(1, 4), p: rnd(0, 30), s: small ? 0.35 : 1, grow: 1, v: variant[id] || 0, glow: 0, vx: 0, vy: 0, eat: 0, rest: rnd(2, 7), prey: null, gone: 0, k: rnd(0.9, 1.1) };
             list.push(e); return e;
@@ -98,7 +102,8 @@
             });
         }
         function inside(k) { var a = rnd(0, TAU), r = Math.sqrt(Math.random()) * k; return { x: S.x + Math.cos(a) * r * S.rx, y: S.y + Math.sin(a) * r * S.ry }; }
-        function len(e) { return Art.LOOK[e.id].size * zoom * e.s * e.k; }
+        function perMicron() { return 2 * Math.min(S.rx, S.ry) / Core.fieldOf(scope); }
+        function len(e) { if (scope) return Math.max(3, Core.SIZE[e.id][2] * perMicron()) * e.s * (0.9 + (e.k - 0.9) * 0.6); return Art.LOOK[e.id].size * zoom * e.s * e.k; }
 
         function ring(x, y, from, to, color) { if (!still) rings.push({ x: x, y: y, r: from, to: to, life: 1, color: color }); }
         function spark(x, y, color, n, power) {
@@ -114,7 +119,7 @@
             if (e.glow > 0) e.glow -= dt * 0.35;
             if (e.eat > 0) e.eat -= dt * 2;
             if (e.gone) { e.gone += dt * 3; return; }
-            var sp = SPEED[e.id] * zoom * (still ? 0.4 : 1), s = Core.species(e.id);
+            var sp = SPEED[e.id] * zoom * (still ? 0.4 : 1) * (scope === 40 ? 0.5 : 1), s = Core.species(e.id);
             e.turn -= dt;
             if (e.turn <= 0) { e.turn = rnd(1.4, 4.5); e.want = e.a + rnd(-1.3, 1.3); }
             if (e.id === 'phage') drift(e, s.eats, dt); else if (s.eats) hunt(e, s.eats, dt);
@@ -169,7 +174,7 @@
             if (self.onEat) self.onEat(e, p);
         }
         function step(dt) {
-            t += dt; wobble *= Math.pow(0.05, dt); envMix = Math.min(1, envMix + dt * 1.2);
+            t += dt; blur = Math.max(0, blur - dt * 2.6); wobble *= Math.pow(0.05, dt); envMix = Math.min(1, envMix + dt * 1.2);
             for (var i = 0; i < list.length; i++) move(list[i], dt);
             apart(dt);
             list = list.filter(function (e) { return e.gone < 1; });
@@ -189,6 +194,19 @@
             c.beginPath(); c.moveTo(-26, 2); c.bezierCurveTo(-14, -19, 12, -17, 27, 0); c.bezierCurveTo(12, 15, -12, 17, -26, 2); c.closePath(); c.fillStyle = '#d98a35'; c.fill(); c.strokeStyle = '#8d4f16'; c.lineWidth = 2.6; c.stroke();
             c.lineWidth = 1.8; c.beginPath(); c.moveTo(-33, 4); c.lineTo(22, 0); [-12, -1, 10].forEach(function (x) { c.moveTo(x, 1); c.lineTo(x + 6, -8); c.moveTo(x, 1); c.lineTo(x + 6, 8); }); c.stroke();
             c.restore();
+        }
+        /** The dark edge of the round view, painted once for each size. */
+        var edge = null;
+        function eyepiece() {
+            if (!edge) edge = layer(function (c) { var g = c.createRadialGradient(S.x, S.y, 0, S.x, S.y, 1); c.save(); c.translate(S.x, S.y); c.scale(R.rx * 1.02, R.ry * 1.02); c.translate(-S.x, -S.y); g.addColorStop(0, 'rgba(6,40,46,0)'); g.addColorStop(0.72, 'rgba(6,40,46,.04)'); g.addColorStop(0.9, 'rgba(6,40,46,.3)'); g.addColorStop(1, 'rgba(6,40,46,.66)'); c.fillStyle = g; c.fillRect(S.x - 3, S.y - 3, 6, 6); c.restore(); });
+            ctx.drawImage(edge, 0, 0, W, H);
+            if (blur > 0) { ctx.fillStyle = 'rgba(233,250,240,' + blur + ')'; ctx.fillRect(0, 0, W, H); }
+        }
+        function scaleBar() {
+            var um = Core.SCALE_BAR[scope], w = um * perMicron(), x = S.x - w / 2, y = S.y + S.ry - 6;
+            ctx.lineCap = 'butt'; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - 2, y); ctx.lineTo(x + w + 2, y); ctx.stroke();
+            ctx.strokeStyle = '#0f4a4e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y); ctx.moveTo(x + 1.5, y - 5); ctx.lineTo(x + 1.5, y + 5); ctx.moveTo(x + w - 1.5, y - 5); ctx.lineTo(x + w - 1.5, y + 5); ctx.stroke();
+            ctx.font = '800 15px "Baloo 2", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(um + ' µm', S.x, y - 9); ctx.fillStyle = '#0f4a4e'; ctx.fillText(um + ' µm', S.x, y - 9);
         }
         function tubeX() { return W < 480 ? Math.min(W / 2 + 104, W - 70) : R.x + Math.min(190, R.rx * 0.5); }
         /** The dropper comes in from above; one lab tool, no face and no words. */
@@ -239,7 +257,9 @@
                 ctx.restore();
             });
             leaves.forEach(function (l) { drawLeaf(ctx, l); });
+            if (scope) eyepiece();
             ctx.restore();
+            if (scope) scaleBar();
             // Glass rim and the light on the drop
             ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(18,88,92,.4)'; ctx.stroke(path); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(225,247,238,.9)'; ctx.stroke(path);
             ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.62)'; ctx.lineWidth = 9 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.9, R.ry * 0.9, 0, Math.PI * 1.13, Math.PI * 1.3); ctx.stroke(); ctx.lineWidth = 7 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.9, R.ry * 0.9, 0, Math.PI * 1.345, Math.PI * 1.365); ctx.stroke();
@@ -261,6 +281,8 @@
 
         var self = {
             next: 0, onEat: null, resize: resize,
+            /** 0: the drawn overview. 40, 100, 400: true to scale, only what that power shows. */
+            look: function (power) { scope = power; blur = still ? 0 : 0.95; self.set(state, true); }, scope: function () { return scope; },
             set: function (s, fresh) { state = s; if (fresh) { list = []; parts = []; leaves = []; variant = {}; Core.SPECIES.forEach(function (x) { variant[x.id] = 0; for (var i = wanted(x.id); i > 0; i--) { var q = inside(s.n.bacteria < 3 ? 0.4 : 0.85); make(x.id, q.x, q.y); } }); } if (place !== s.habitat) { place = s.habitat; back = null; } if (env !== s.env) { envFrom = env; env = s.env; envMix = 0; if (fresh) envMix = 1; } },
             frame: function (dt) {
                 // A phone that cannot keep up gets fewer pixels first, then fewer swimmers.

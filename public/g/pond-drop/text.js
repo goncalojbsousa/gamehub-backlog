@@ -118,6 +118,12 @@
         margulis: { year: '1967', who: 'Lynn Margulis', id: 'algae', did: ['Lập luận rằng ti thể và lục lạp từng là vi khuẩn sống tự do. Khi đó bà ký tên Lynn Sagan.', 'Argued that mitochondria and chloroplasts were once free-living bacteria. She then signed as Lynn Sagan.'], means: ['Tế bào của cây và của chúng ta mang bên trong dấu vết của vi khuẩn cổ đại.', 'The cells of plants, and ours, carry traces of ancient bacteria inside.'], src: 'Journal of Theoretical Biology, 1967' },
         herron: { year: '2019', who: 'Matthew Herron', id: 'algae', did: ['Cùng cộng sự nuôi tảo đơn bào chung với trùng giày săn mồi trong khoảng 750 thế hệ. Hai trong năm quần thể thành dạng nhiều tế bào.', 'With colleagues, kept single-celled algae with hunting paramecia for about 750 generations. Two of five populations became many-celled.'], means: ['Bị săn có thể là một lý do khiến sinh vật nhiều tế bào ra đời.', 'Being hunted may be one reason many-celled life began.'], src: 'Scientific Reports, 2019' },
     };
-    root.PondText = { HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
+    var SIZE_NOTE = {
+        phage: ['khoảng 0,2 µm (200 nm). Kính hiển vi quang học không thấy được, phải dùng kính hiển vi điện tử.', 'about 0.2 µm (200 nm). A light microscope cannot show it; it takes an electron microscope.'],
+        cyano: ['mỗi tế bào khoảng 3–5 µm, chuỗi dài hơn nhiều', 'each cell about 3–5 µm, the chain much longer'],
+        algae: ['khoảng 10 µm', 'about 10 µm'],
+        bacteria: ['khoảng 2–3 µm', 'about 2–3 µm'],
+    };
+    root.PondText = { SIZE_NOTE: SIZE_NOTE, HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.PondText;
 })(typeof window !== 'undefined' ? window : globalThis);

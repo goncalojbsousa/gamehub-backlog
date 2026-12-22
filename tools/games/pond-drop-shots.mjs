@@ -38,6 +38,8 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
     await p.click('#bPause'); await p.click('.sheet .plain'); await p.waitForTimeout(450);
     await p.evaluate(() => { const b = document.querySelector('.sheet'); b.scrollTop = document.querySelector('.unmet').offsetTop - 420; }); await p.waitForTimeout(200); await shot(p, '6e-not-met-yet');
     p = await page(late); await p.waitForTimeout(3600); await shot(p, '3-full-web');
+    for (const power of [40, 100, 400]) { await p.click('#bScope'); await p.waitForTimeout(2600); await shot(p, `10-scope-${power}`); }
+    await p.click('#bScope'); await p.waitForTimeout(300);
     if (phone) { await p.click('.t-web'); await p.waitForTimeout(300); await shot(p, '4-food-web'); }
     await p.click('.t-trait'); await p.waitForTimeout(300);
     await p.click('#bPause'); await p.waitForTimeout(500); await shot(p, '6-pause'); await p.click('.sheet .plain'); await p.waitForTimeout(500); await shot(p, '6b-notebook'); await p.click('.k-history'); await p.waitForTimeout(500); await shot(p, '6c-science-history'); await p.click('.k-odds'); await p.waitForTimeout(500); await shot(p, '6d-why-one-in-x'); await p.click('.sheet .cta');
