@@ -6346,6 +6346,8 @@ const es: Catalogue = {
         "Chip: cuadrícula oculta",
     "owngame.g9k-pond-drop.title":
         "Chip observa la gota de colores",
+    "owngame.g9k-molecule-lab.title":
+        "Chip construye moléculas",
     "home.shelf.updated":
         "Actualizados para ti",
     "home.updated.badge":
@@ -6664,6 +6666,16 @@ const es: Catalogue = {
         "Elección del jurado",
     "owngame.g9k-leaf-cell.title":
         "Chip visita una célula de hoja",
+    "owngame.g9k-nerve-path.title":
+        "Chip y el camino nervioso",
+    "owngame.g9k-heart-beat.title":
+        "Chip al ritmo del corazón",
+    "owngame.g9k-rice-field.title":
+        "Chip cuida el arrozal",
+    "owngame.g9k-pea-garden.title":
+        "Chip y el huerto de guisantes",
+    "owngame.g9k-meal-journey.title":
+        "Chip de viaje por la barriga",
     "owngame.g9k-carbon-chain.title":
         "Chip une cadenas de carbono",
 };

@@ -149,6 +149,42 @@
         "fps": 27,
         "slow": 13
     },
+    "g9k-molecule-lab": {
+        "kb": 104,
+        "webgl": false,
+        "fps": 47,
+        "slow": 2
+    },
+    "g9k-nerve-path": {
+        "kb": 99,
+        "webgl": false,
+        "fps": 35,
+        "slow": 6
+    },
+    "g9k-heart-beat": {
+        "kb": 93,
+        "webgl": false,
+        "fps": 16,
+        "slow": 52
+    },
+    "g9k-rice-field": {
+        "kb": 119,
+        "webgl": false,
+        "fps": 17,
+        "slow": 37
+    },
+    "g9k-pea-garden": {
+        "kb": 120,
+        "webgl": false,
+        "fps": 45,
+        "slow": 3
+    },
+    "g9k-meal-journey": {
+        "kb": 127,
+        "webgl": false,
+        "fps": 40,
+        "slow": 3
+    },
     "g9k-carbon-chain": {
         "kb": 113,
         "webgl": false,
