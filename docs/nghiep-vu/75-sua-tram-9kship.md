@@ -73,12 +73,37 @@ Nhịp: món 1 xong sau một lượt chơi, món 2 và 3 trong vài ngày đầ
 
 ## 6. Kỹ thuật
 
-- **Tính lại, không lưu.** `repairedIds(facts)` tính từ `/api/player/me` và `/api/journey`, giống huy hiệu dữ liệu.
-- **Chỉ một thứ lưu trên máy:** IndexedDB `meta`, khoá `chipStation:<playerId>`, là danh sách món đã thấy sửa xong. Dùng để gắn nhãn "Vừa sửa xong" và làm bản dự phòng khi mất mạng. Không gửi lên máy chủ. Sửa tay chỉ đổi hình trên máy đó, vì không có gì bị khoá sau trạm.
+- **Tính lại, không lưu.** `mendedIds(facts)` tính từ `/api/player/me` và `/api/journey`, giống huy hiệu dữ liệu.
+- **Chỉ một thứ lưu trên máy:** IndexedDB `meta`, khoá `chipStation:<playerId>`, là danh sách món đã thấy sửa xong. Dùng để gắn nhãn "Vừa sửa xong" và làm bản dự phòng khi mất mạng. Không gửi lên máy chủ. Lần vào đầu tiên không gắn nhãn nào. Sửa tay chỉ đổi hình trên máy đó, vì không có gì bị khoá sau trạm.
 - **Hình:** `public/brand/chip-station/`, tự vẽ bằng `tools/brand/chip-station/make.cjs`. Không ảnh ngoài, không gọi mạng ra ngoài.
 - **Bố cục:** điện thoại một cột (phòng, thẻ món tiếp theo có nút chính, danh sách); laptop hai cột (phòng bên trái, thẻ và danh sách bên phải).
 
-## 7. Chờ chủ dự án chọn
+- **Tệp:**
+
+| Tệp | Việc |
+| --- | --- |
+| `src/lib/chip/station.ts` | Chín món, mốc, "còn bao nhiêu", món tiếp theo (hàm thuần) |
+| `src/app/[lang]/chip/station/` | Trang, chữ 12 ngôn ngữ |
+| `src/components/chip/vehicle.tsx`, `chipLayers` trong `unlock.ts`, `garage/condition.ts` | Tách từ Garage ra để dùng chung, Garage không đổi gì |
+| `src/lib/chip/menu.ts` | Thêm mục **Trạm** vào menu Chip và thanh tab (tài liệu 61) |
+| `tools/screens/station-shots.cjs` | Chụp ảnh với người chơi giả, không mạng |
+| `tests/player/chip-station.test.ts`, `tests/mobile/chip-station.test.mjs` | Test luật, số "còn lại", hình, chữ; test trên trình duyệt |
+
+- **Ngân sách tải:** `/chip/station` 171,8/175 kB gzip.
+
+## 7. Ảnh
+
+Số liệu trong ảnh là người chơi giả lập.
+
+| | 390×844 | 1440×900 |
+| --- | --- | --- |
+| Lúc mới, 0/9 | ![](anh/75-tram-moi-390.webp) | ![](anh/75-tram-moi-1440.webp) |
+| Giữa chừng, 5/9 | ![](anh/75-tram-giua-390.webp) | ![](anh/75-tram-giua-1440.webp) |
+| Gần đầy đủ, 8/9 | ![](anh/75-tram-gan-day-390.webp) | ![](anh/75-tram-gan-day-1440.webp) |
+| Chế độ tối | ![](anh/75-tram-toi-390.webp) | ![](anh/75-tram-toi-1440.webp) |
+| Khác | ![Tiếng Ả Rập](anh/75-tram-ar-390.webp) ![Chạm kính thiên văn](anh/75-tram-kinh-thien-van-390.webp) | ![Đủ 9/9](anh/75-tram-day-du-1440.webp) |
+
+## 8. Chờ chủ dự án chọn
 
 | # | Câu hỏi | Bản đầu đang làm | Cách khác |
 | --- | --- | --- | --- |

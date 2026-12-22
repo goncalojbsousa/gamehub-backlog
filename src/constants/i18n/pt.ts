@@ -6484,6 +6484,12 @@ const pt: Catalogue = {
         "Suas notas (0–100)",
     "jam.ad.judge.average":
         "Média de {n} jurados: {judge} · tema {theme}",
+    "nav.chip.station":
+        "Estação",
+    "seo.chipStation.title":
+        "Estação 9KShip",
+    "seo.chipStation.description":
+        "O hangar da nave do Chip começa escuro e bagunçado. Jogue e tudo vai sendo consertado: as luzes, o telescópio, a mesa do mapa estelar. Grátis, nada à venda.",
 };
 
 export default pt;

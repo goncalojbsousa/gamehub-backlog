@@ -6484,6 +6484,12 @@ const ja: Catalogue = {
         "あなたの採点（0–100）",
     "jam.ad.judge.average":
         "審査員 {n} 人の平均：{judge} · テーマ {theme}",
+    "nav.chip.station":
+        "ステーション",
+    "seo.chipStation.title":
+        "9KShipステーション",
+    "seo.chipStation.description":
+        "Chipの宇宙船の格納庫は、はじめは暗くて散らかっている。ゲームで遊ぶと、明かり、望遠鏡、星図テーブルが直っていくよ。無料で、何も売っていない。",
 };
 
 export default ja;
