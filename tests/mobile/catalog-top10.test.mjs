@@ -68,7 +68,8 @@ for (const engine of ENGINES) {
         test(`${engine}: the Chip card on /games, ${size[0]}px: level, stage, one thing asked, and nothing moves`, async () => {
             const { page, context, errors } = await visit(browser, size, { plays: { 'g9k-sudoku': 77_249, 'g9k-do-min': 999 } });
             await page.goto(`${BASE}/games?category=puzzle`, { waitUntil: 'domcontentloaded' });
-            const list = page.locator('main ul.grid').first();
+            const list = page.locator('main ul.grid:visible').first();
+            await list.waitFor();
             const before = await list.boundingBox();
             await page.getByTestId('side-ask').waitFor({ timeout: 15_000 });
             await page.waitForTimeout(500);
