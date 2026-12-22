@@ -67,7 +67,7 @@ export const NavbarLinks = () => {
             <span className="inline-flex items-center gap-1.5">
                 <span aria-hidden="true" className="hidden xl:inline">{event.emoji}</span>
                 {text}
-                {eventLive ? <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> : null}
+                {eventLive ? <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber-400" /> : null}
             </span>
         ) : (
             text
