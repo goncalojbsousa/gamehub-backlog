@@ -1,6 +1,6 @@
 # 81 · Chip Ghép Phân Tử (Chip Builds Molecules): phòng thí nghiệm hoá học lớp 8–9
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và tên**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top, xem mục 7.
+Trạng thái (22/12/2026): xong bản đầu, tên đã chốt, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top, xem mục 7.
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng |
 | Nguồn khoa học | [Tài liệu 81b](81b-nguon-khoa-hoc-ghep-phan-tu.md) |
 
-**Tên đề xuất**, chờ chủ dự án chọn: "Chip Ghép Phân Tử" (Chip Builds Molecules, đang dùng), "Chip Cân Phản Ứng" (Chip Balances Reactions), "Chip và Chiếc Bình Đổi Màu" (Chip and the Colour-Changing Flask).
+**Tên** (chủ dự án chốt 22/12/2026): "Chip Ghép Phân Tử", tiếng Anh "Chip Builds Molecules". Đã cân nhắc và bỏ: "Chip Cân Phản Ứng", "Chip và Chiếc Bình Đổi Màu".
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -180,7 +180,7 @@ Tự nhận xét từ ảnh:
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và chọn tên, so với game top như mục 7.
+1. Chủ dự án duyệt ảnh, so với game top như mục 7.
 2. Tiến sĩ hoá học đọc tài liệu 81b.
 3. Thử với học sinh lớp 8 trong 5 phút đầu, trên một điện thoại tầm trung.
 4. Áp migration sau khi gộp.
