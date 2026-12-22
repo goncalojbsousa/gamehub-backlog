@@ -389,7 +389,7 @@
     var bookPage = 'kinds';
     function bookTabs() {
         var n = el('div', 'tabs bookTabs'); n.setAttribute('role', 'tablist');
-        [['kinds', T('Đã thấy ', 'Seen ') + P.seenAll(state) + '/' + P.SEEN_TOTAL], ['history', T('Lịch sử ', 'History ') + P.historyOpen(state).length + '/' + P.HISTORY.length], ['odds', T('Xác suất', 'Chances')]].forEach(function (d) {
+        [['kinds', T('Đã thấy ', 'Seen ') + P.seenAll(state) + '/' + P.SEEN_TOTAL], ['history', T('Lịch sử ', 'History ') + P.historyOpen(state).length + '/' + P.HISTORY.length], ['odds', T('Xác suất', 'Chances')], ['papers', T('Bài viết ', 'Papers ') + Object.keys(state.papers).length + '/' + P.PAPERS.length]].forEach(function (d) {
             var b = button('', d[1], function () { bookPage = d[0]; book(); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(bookPage === d[0])); b.className = 'k-' + d[0]; n.appendChild(b);
         });
         return n;
@@ -405,6 +405,62 @@
             k.appendChild(d); list.appendChild(k);
         });
         return list;
+    }
+    // ─── Papers: pick a question, two pages of the notebook and a conclusion; Chip reviews. No waiting, no luck. ───
+    /** What to do to get a page that is still missing. */
+    function noteTodo(note) {
+        if (note === 'breed') return T('chọn giống tảo lục thành công một lần', 'breed green algae once'); if (note === 'mutation') return T('xem một đột biến', 'watch one mutation');
+        var p = note.split('.'), name = tx(X.SPECIES[p[0]].name).toLowerCase();
+        return { seen: T('thả ', 'release ') + name, many: T('nuôi ' + P.MANY + ' đàn ', 'raise ' + P.MANY + ' groups of ') + name, trait: T('tiến hoá đặc điểm của ', 'evolve the trait of ') + name, size: T('soi ', 'look at ') + name + T(' dưới kính hiển vi', ' under the microscope') }[p[1]];
+    }
+    function stamp(rank) { return line('stamp r' + rank, 'span', tx(X.RANKS[rank - 1])); }
+    function paperList() {
+        var list = el('div', 'book'), n = P.seenAll(state), out = [line('', 'h2', T('Viết bài khoa học', 'Write a paper'))];
+        out.push(line('fine', 'p', T('Chọn một câu hỏi, hai trang trong sổ và một kết luận. Chip đọc và góp ý trước khi đăng: việc đó gọi là bình duyệt.', 'Pick a question, two pages of your notebook and a conclusion. Chip reads it before it is printed: that is peer review.')));
+        if (!P.papersReady(state)) { out.push(line('sub', 'p', T('Thấy ' + P.PAPER_AT + ' đặc điểm để viết bài đầu tiên, bạn có ' + n + '.', 'See ' + P.PAPER_AT + ' features to write your first paper, you have ' + n + '.'))); return out; }
+        P.PAPERS.slice().sort(function (a, b) { return P.paperOpen(state, b.id) - P.paperOpen(state, a.id); }).forEach(function (q) {
+            var ok = P.paperOpen(state, q.id), had = state.papers[q.id], k = el('div', 'know paper' + (ok ? '' : ' un')), d = el('div'); k.appendChild(pic(q.pic, !ok, 64)); d.appendChild(line('', 'b', tx(X.PAPERS[q.id].ask)));
+            if (had) d.appendChild(stamp(had.rank));
+            if (!ok) d.appendChild(line('todo', 'p', T('Còn thiếu một trang: ', 'One page is missing: ') + noteTodo(P.paperNeeds(state, q.id)) + '.'));
+            var acts = el('div', 'acts'); if (had) acts.appendChild(button('plain', T('Đọc bài', 'Read it'), function () { printed(q.id); }));
+            if (ok && (!had || had.rank < 3)) acts.appendChild(button('plain go', had ? T('Viết lại', 'Rewrite') : T('Viết bài', 'Write'), function () { draft = { id: q.id, notes: [], end: '', said: '' }; writePaper(true); }));
+            if (acts.children.length) d.appendChild(acts); k.appendChild(d); list.appendChild(k);
+        });
+        out.push(list); return out;
+    }
+    var draft = null;
+    function chipSays(text) { var talk = el('div', 'chipTalk'), art = el('div', 'chipArt'), p = el('p'); p.textContent = text; talk.setAttribute('role', 'status'); talk.appendChild(art); talk.appendChild(p); setTimeout(function () { Chip(function () { return art.isConnected; }, 'loading', art); }, 0); return talk; /* once it is on the page */ }
+    function backHead(title, back) { var head = el('div', 'head'), c = button('round', SVG.close, back); head.appendChild(line('', 'h1', title)); c.setAttribute('aria-label', T('Đóng', 'Close')); head.appendChild(c); return head; }
+    function writePaper(top) {
+        var q = X.PAPERS[draft.id], old = $('veil').querySelector('.sheet'), at = old && !top ? old.scrollTop : 0;
+        function step(n, title) { var h = line('step', 'h2', title); h.insertBefore(line('', 'i', n), h.firstChild); return h; }
+        function choice(on, role, text, picture, fn) { var b = button('choice', '', fn); b.setAttribute('role', role); b.setAttribute('aria-checked', String(on)); if (picture) b.appendChild(picture); b.appendChild(line('', 'span', text)); b.appendChild(el('i', 'tick')); return b; }
+        var notes = el('div', 'choices'), ends = el('div', 'choices'); notes.setAttribute('role', 'group'); ends.setAttribute('role', 'radiogroup');
+        P.notesFor(state, draft.id).forEach(function (n) {
+            var id = n.split('.')[0]; notes.appendChild(choice(draft.notes.indexOf(n) >= 0, 'checkbox', tx(X.NOTES[n]), pic(P.species(id) ? id : 'algae', false, 44), function () {
+                var i = draft.notes.indexOf(n); if (i >= 0) draft.notes.splice(i, 1); else { draft.notes.push(n); if (draft.notes.length > 2) draft.notes.shift(); } draft.said = ''; FX.sound('tap'); writePaper();
+            }));
+        });
+        Object.keys(q.ends).forEach(function (e) { ends.appendChild(choice(draft.end === e, 'radio', tx(q.ends[e]), null, function () { draft.end = e; draft.said = ''; FX.sound('tap'); writePaper(); })); });
+        var go = button('cta', T('Nộp cho Chip đọc', 'Hand it to Chip'), function () {
+            var r = P.publish(state, draft.id, draft.notes, draft.end, day()); if (!r) return;
+            if (!r.ok) { draft.said = r.why === 'end' ? tx(q.hint) : r.why === 'off' ? T('Có một trang nói về chuyện khác: “', 'One page is about something else: “') + tx(X.NOTES[r.note]) + T('” Bạn thử đổi trang đó nhé.', '” Try another page.') : tx(q[r.why]); FX.sound('tap'); writePaper(); var c = $('veil').querySelector('.chipTalk'); if (c) c.scrollIntoView({ block: 'center' }); return; }
+            FX.sound('win'); write(); printed(draft.id, r);
+        });
+        go.disabled = draft.notes.length !== 2 || !draft.end;
+        var s = open([backHead(T('Bài của bạn', 'Your paper'), book), step(1, T('Câu hỏi', 'Question')), line('asked', 'p', tx(q.ask)), step(2, T('Bằng chứng: chọn 2 trang', 'Evidence: pick 2 pages')), notes, step(3, T('Kết luận', 'Conclusion')), ends, draft.said ? chipSays(draft.said) : null, go, button('plain', T('Chọn câu hỏi khác', 'Pick another question'), book)]);
+        if (!top) { s.classList.add('calm'); s.scrollTop = at; }
+    }
+    /** The printed page. r is there only right after handing in. */
+    function printed(id, r) {
+        var p = state.papers[id], q = X.PAPERS[id], s = P.PAPERS.filter(function (x) { return x.id === id; })[0].pic, art = el('canvas'); art.width = art.height = 208; PondArt.icon(art, s, 0, false);
+        var page = NewsPage({ paper: T('Tin Giọt Nước', 'Pond Drop News'), date: dayText(p.day), stamp: tx(X.RANKS[p.rank - 1]), level: p.rank, title: tx(q.ask), by: T('Tác giả: ', 'By '), author: T('Nhà quan sát', 'An observer'), art: art, caption: tx(X.SPECIES[s].name), latin: X.SPECIES[s].latin,
+            parts: [{ title: T('Bằng chứng', 'Evidence'), items: p.notes.map(function (n) { return tx(X.NOTES[n]); }) }, { title: T('Kết luận', 'Conclusion'), text: tx(q.ends[p.end]), strong: true }], foot: T('Chip đã bình duyệt', 'Reviewed by Chip') });
+        var said = !r ? '' : r.kept ? T('Bài này đúng, nhưng bài đã đăng trước đầy đủ hơn nên mình giữ bài cũ.', 'This one is right, but the one already printed is more complete, so I kept that.')
+            : r.first ? T('Bài đầu tiên của bạn là một lá thư, như Leeuwenhoek ngày xưa. Viết lại bài này hoặc viết câu hỏi khác để lên hạng.', 'Your first paper is a letter, as Leeuwenhoek\'s were. Rewrite it or take another question to go further.')
+            : r.tip === 'short' ? T('Kết luận đúng nhưng còn chung chung. Viết rõ hơn thì bài lên hạng.', 'The conclusion is right but vague. Say it more exactly to go further.') : r.tip ? T('Đúng rồi. Muốn chắc hơn: ', 'Right. To be surer: ') + tx(q[r.tip]) : T('Đủ hai bằng chứng, kết luận nói đúng những gì đã thấy.', 'Both pieces of evidence are there, and the conclusion says exactly what was seen.');
+        var why = id === 'genes' ? button('plain', T('Vì sao là 1/X?', 'Why 1 in X?'), function () { bookPage = 'odds'; book(); }) : null;
+        open([backHead(r && !r.kept ? T('Bài đã đăng', 'It is printed') : T('Bài của bạn', 'Your paper'), book), page, said ? chipSays(said) : null, why, button('cta', T('Về danh sách bài', 'Back to the papers'), book)]);
     }
     var oddsKind = 'good';
     function frac(a, b, cls) { return '<span class="frac ' + cls + '"><u>' + a + '</u><span>' + b + '</span></span>'; }
@@ -451,6 +507,7 @@
         var head = el('div', 'head', '<h1>' + T('Sổ quan sát', 'Notebook') + '</h1>'), c = button('round', SVG.close, pause); c.setAttribute('aria-label', T('Đóng', 'Close')); head.appendChild(c);
         var sum = el('div', 'sum', '<b>' + T('Đã thấy ', 'Seen ') + all + '/' + P.SEEN_TOTAL + T(' đặc điểm', ' features') + '</b><div class="mile"><i style="transform:scaleX(' + all / P.SEEN_TOTAL + ')"></i></div>');
         if (bookPage === 'odds') return open([head, bookTabs(), oddsPage(), line('fine', 'p', T('Đây là số của game. ', 'These are the numbers of the game. ') + tx(X.ODDS_NOTE)), button('cta', T('Chơi tiếp', 'Continue'), close)]);
+        if (bookPage === 'papers') return open([head, bookTabs()].concat(paperList(), [button('cta', T('Chơi tiếp', 'Continue'), close)]));
         if (bookPage === 'history') return open([head, bookTabs(), line('', 'h2', T('Lịch sử khoa học', 'Moments of science')), sum, historyList(), button('cta', T('Chơi tiếp', 'Continue'), close)]);
         open([head, bookTabs(), sum, list, line('fine', 'p', tx(X.ODDS_NOTE)), line('fine', 'p', T('Hình vẽ cách điệu: sinh vật thật không có khuôn mặt như vậy và ở chế độ toàn cảnh kích thước không theo tỉ lệ. Luật chơi là mô hình đơn giản.', 'The drawings are stylised: real microbes have no such faces and the overview is not to scale. The rules are a simple model.')), button('cta', T('Chơi tiếp', 'Continue'), close)]);
     }
@@ -493,12 +550,14 @@
         open([top, gain, two, news, button('cta', T('Bắt đầu nuôi', 'Start growing'), function () { tab = 'life'; close(); showTab(); say('<em>' + name + ':</em> ' + tx(X.HABITATS[state.habitat].text), 6); })]).classList.add('up');
     }
     /** A small note when the notebook opens a moment of history. It never stops the game and leaves by itself. */
-    var noted = P.historyOpen(state).length, noteFor = 0;
+    function canWrite() { return P.PAPERS.some(function (q) { return P.paperOpen(state, q.id); }); }
+    var noted = P.historyOpen(state).length, noteFor = 0, wrote = canWrite();
     function note(text, sec) { var t = $('toast'); t.hidden = true; t.textContent = text; void t.offsetWidth; t.hidden = false; noteFor = sec; }
     function notebookNote(dt) {
         var n = P.historyOpen(state).length, t = $('toast');
         if (n > noted) { note( T('Sổ quan sát: ' + P.seenAll(state) + ' đặc điểm. Mở mốc năm ', 'Notebook: ' + P.seenAll(state) + ' features. Opened the year ') + X.HISTORY[P.HISTORY[n - 1]].year, 2.6); }
         noted = n;
+        if (!wrote && canWrite()) { wrote = true; later(T('Sổ quan sát đủ trang để viết bài khoa học đầu tiên', 'The notebook has enough pages for a first paper')); }
         if (noteFor > 0) { noteFor -= dt; if (noteFor <= 0) t.hidden = true; }
         else if (waiting.length) note(waiting.shift(), 2.5);
     }
@@ -568,8 +627,7 @@
         else { var go = button('cta', b.conj > 0 ? T('Đang tiếp hợp…', 'Conjugating…') : T('Cho tiếp hợp', 'Let them conjugate'), function () { if (P.conjugate(state)) { FX.sound('drop'); breedPage(); } }); go.disabled = b.conj > 0 || b.left > 0 || state.n.paramecium < P.BREED.grown; parts.push(go); if (state.n.paramecium < P.BREED.grown) parts.push(line('fine', 'p', T('Cần 10 đàn trùng giày đã lớn.', 'You need 10 grown groups of paramecia.'))); }
     }
     function breedOthers(parts) {
-        var talk = el('div', 'chipTalk'), art = el('div', 'chipArt'), p = el('p'); p.textContent = tx(X.BREED.chip); talk.appendChild(art); talk.appendChild(p); parts.push(talk);
-        Chip(function () { return art.isConnected; }, 'loading', art);
+        parts.push(chipSays(tx(X.BREED.chip)));
         var list = el('div', 'book'); P.SPECIES.forEach(function (s) { if (!X.BREED.why[s.id]) return; var k = el('div', 'know'), d = el('div'); k.appendChild(pic(s.id, false, 64)); d.appendChild(line('', 'b', tx(X.SPECIES[s.id].name))); d.appendChild(line('', 'p', tx(X.BREED.why[s.id]))); k.appendChild(d); list.appendChild(k); }); parts.push(list);
     }
     function breedPage() {

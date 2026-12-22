@@ -1,0 +1,13 @@
+/* NewsPage · a printed page, see news-page.js. Colours can be changed with --news-* on any parent. */
+.newsPage { --ink: var(--news-ink, #2c2a24); --stamp: var(--news-stamp, #7c63c9); position: relative; width: 100%; box-sizing: border-box; padding: 14px 16px 12px; background: var(--news-paper, #fbf3dc); color: var(--ink); text-align: start; border: 1px solid rgba(44, 42, 36, .25); border-radius: 6px; box-shadow: 0 10px 26px rgba(44, 42, 36, .22); }
+.newsPage header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 4px double var(--ink); padding-bottom: 4px; }
+.newsPage .newsName { font: 800 27px/1.1 'Baloo 2', Jakarta, sans-serif; } .newsPage .newsDate { font-size: 14px; white-space: nowrap; }
+.newsPage .newsStamp { display: inline-block; margin: 12px 0 2px; padding: 3px 12px; border: 2px solid var(--stamp); border-radius: 8px; color: var(--stamp); font-size: 15px; font-weight: 800; transform: rotate(-2deg); }
+.newsPage.level2 { --stamp: var(--news-stamp2, #1d7f4a); } .newsPage.level3 { --stamp: var(--news-stamp3, #9a5b00); } .newsPage.level3 .newsStamp { border-width: 3px; border-style: double; }
+.newsPage .newsTitle { margin: 6px 0 2px; font: 800 24px/1.15 'Baloo 2', Jakarta, sans-serif; text-align: start; text-wrap: balance; } .newsPage .newsBy { margin: 0 0 10px; font-size: 14px; }
+.newsPage figure { margin: 0 0 10px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 8px; background: rgba(95, 184, 160, .22); border-radius: 6px; } .newsPage figure > :first-child { width: 104px; height: 104px; }
+.newsPage figcaption b { display: block; font-size: 17px; } .newsPage figcaption i { font-size: 15px; }
+.newsPage h3 { margin: 0 0 2px; font: 800 17px/1.2 'Baloo 2', Jakarta, sans-serif; } .newsPage section { margin-bottom: 10px; } .newsPage section p, .newsPage li { margin: 0 0 4px; font-size: 15px; line-height: 1.45; } .newsPage ol { margin: 0; padding-inline-start: 20px; }
+.newsPage section.strong { border-inline-start: 4px solid var(--stamp); padding-inline-start: 10px; } .newsPage section.strong p { font-weight: 800; }
+.newsPage footer { border-top: 1px solid rgba(44, 42, 36, .35); padding-top: 6px; font-size: 14px; }
+@media (min-width: 900px) { .newsPage { padding: 20px 24px 14px; } .newsPage .newsName { font-size: 34px; } .newsPage .newsTitle { font-size: 28px; } }
