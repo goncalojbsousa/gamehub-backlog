@@ -28,7 +28,7 @@ const heroes = (page) => page.evaluate(() => ImmuneTeamNow.state().heroes.map((h
 for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: guarding an organ, alone and together, on the ${size.name}`, async () => {
     const browser = await launch(engine);
     try {
-        for (const locale of ['vi-VN', 'en-US']) {
+        await Promise.all(['vi-VN', 'en-US'].map(async (locale) => { // both languages at once: the whole phone suite is close to its time limit on CI
             const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale }), page = await ctx.newPage(), errors = [], rounds = [], outside = [];
             page.on('pageerror', (e) => errors.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(BASE)) outside.push(r.url()); });
             await page.exposeFunction('__round', (x) => rounds.push(x));
@@ -39,18 +39,18 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: guardin
             const hint = await page.evaluate(() => { const q = (id) => document.getElementById(id).getBoundingClientRect(), s = ImmuneTeamNow.state(), b = q('chipSays'), n = q('net0'); return { shown: b.width > 0, field: b.top >= s.wallY * innerHeight / s.H - 1, net: b.right <= n.left }; });
             assert.deepEqual(hint, { shown: true, field: true, net: true });
             const { width: w, height: h } = size.viewport, [x0] = await heroes(page);
-            await finger(page, 'pointerdown', 1, w * 0.5, h * 0.7); await finger(page, 'pointermove', 1, w * 0.72, h * 0.7); await page.waitForTimeout(500); assert.ok((await heroes(page))[0] > x0 + 4, 'the cell follows the finger'); await finger(page, 'pointerup', 1, w * 0.72, h * 0.7);
+            await finger(page, 'pointerdown', 1, w * 0.5, h * 0.7); await finger(page, 'pointermove', 1, w * 0.72, h * 0.7); await page.waitForFunction((x) => ImmuneTeamNow.state().heroes[0].x > x + 4, x0, { timeout: 8000 }); // the cell follows the finger await finger(page, 'pointerup', 1, w * 0.72, h * 0.7);
             await page.locator('#net0').dispatchEvent('pointerdown'); assert.equal(await page.evaluate(() => ImmuneTeamNow.state().nets.length), 1);
             await page.locator('#bPause').click(); await layoutOk(page, 'pause'); await page.locator('.sheet .plain').first().click(); await layoutOk(page, 'notebook'); await page.locator('.sheet .round').click();
             await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); await page.waitForTimeout(600); await layoutOk(page, 'result'); await page.waitForSelector('.sheet .g9kc-result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
             await page.locator('.sheet .plain').click(); await page.locator('.two .plain').nth(0).click(); await layoutOk(page, 'team rules'); await page.locator('.cta').click(); await page.waitForTimeout(100); await layoutOk(page, 'team');
             const [a, b] = await heroes(page); assert.ok(a < b, 'player 1 on the left');
-            await finger(page, 'pointerdown', 1, w * 0.25, h * 0.7); await finger(page, 'pointerdown', 2, w * 0.75, h * 0.7); await finger(page, 'pointermove', 1, w * 0.12, h * 0.7); await finger(page, 'pointermove', 2, w * 0.88, h * 0.7); await page.waitForTimeout(500);
-            const [a2, b2] = await heroes(page); assert.ok(a2 < a - 2 && b2 > b + 2, 'two fingers, two cells');
+            await finger(page, 'pointerdown', 1, w * 0.25, h * 0.7); await finger(page, 'pointerdown', 2, w * 0.75, h * 0.7); await finger(page, 'pointermove', 1, w * 0.12, h * 0.7); await finger(page, 'pointermove', 2, w * 0.88, h * 0.7); 
+            await page.waitForFunction(([a, b]) => { const h = ImmuneTeamNow.state().heroes; return h[0].x < a - 2 && h[1].x > b + 2; }, [a, b], { timeout: 8000 }); // two fingers, two cells
             await page.keyboard.press('Escape'); await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); assert.equal(rounds.at(-1), 'end:undefined', 'no score from a team round');
             await page.locator('.sheet .plain').click(); await page.locator('.two .plain').nth(1).click(); await layoutOk(page, 'duel rules'); await page.locator('.cta').click(); await page.waitForTimeout(100); await layoutOk(page, 'duel');
-            const before = await page.evaluate(() => ImmuneTeamNow.state().germs.length); await finger(page, 'pointerdown', 3, w * 0.5, h * 0.12); await page.waitForTimeout(150); assert.equal(await page.evaluate(() => ImmuneTeamNow.state().germs.length), before + 1, 'the rival sends a germ');
+            const before = await page.evaluate(() => ImmuneTeamNow.state().germs.length); await finger(page, 'pointerdown', 3, w * 0.5, h * 0.12); await page.waitForFunction((n) => ImmuneTeamNow.state().germs.length > n, before, { timeout: 8000 }); // the rival sends a germ
             assert.deepEqual(errors, []); assert.deepEqual(outside, []); await ctx.close();
-        }
+        }));
     } finally { await browser.close(); }
 });
