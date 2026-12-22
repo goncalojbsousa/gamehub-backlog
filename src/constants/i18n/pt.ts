@@ -2229,8 +2229,6 @@ const pt: Catalogue = {
         "Temporada de Natal 2026",
     "event.xmas.subtitle":
         "14 dias, um jogo selecionado por dia, de 18 a 31 de dezembro. Jogue com seu grupo de amigos e ganhe o emblema Temporada de Natal 2026.",
-    "event.phase.upcoming":
-        "Começa em {n} dias",
     "event.phase.live":
         "Acontecendo agora",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const pt: Catalogue = {
         "Chame G9K.roundStart() no início da rodada e G9K.roundEnd(pontuação) no fim. Arquivo:",
     "season.playToday":
         "Jogar o desafio de hoje",
-    "season.nextIn":
-        "Próximo jogo abre em {time}",
-    "season.startsIn":
-        "Começa em {time}",
+    "season.nextAtMidnight":
+        "Novo jogo à meia-noite (horário do Vietnã)",
+    "season.startsAtMidnight":
+        "Começa à meia-noite (horário do Vietnã)",
     "season.startsInDays":
-        "Começa em {d} d {time}",
+        "Começa em {d} dias",
     "season.badgeLeft":
         "Mais {n} dias para ganhar o emblema",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const pt: Catalogue = {
         "Deixar as pétalas caírem",
     "season.seeCalendar":
         "Ver o calendário de 14 dias",
-    "season.giftHint":
-        "Abre em {time}",
     "nav.events":
         "Eventos",
     "events.title":
@@ -5098,8 +5094,6 @@ const pt: Catalogue = {
         "Grátis. As recompensas são só emblemas e enfeites; todo mundo que faz o suficiente ganha. Não precisa ficar acordado até tarde.",
     "love.phase.live":
         "Acontecendo",
-    "love.phase.locked":
-        "Abre em",
     "love.phase.past":
         "Encerrado",
     "love.ship.me":

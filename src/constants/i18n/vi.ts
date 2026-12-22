@@ -2231,8 +2231,6 @@ const vi = {
         "Mùa Giáng Sinh 2026",
     "event.xmas.subtitle":
         "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Mùa Giáng Sinh 2026.",
-    "event.phase.upcoming":
-        "Còn {n} ngày nữa bắt đầu",
     "event.phase.live":
         "Đang diễn ra",
     "event.phase.ended":
@@ -2767,12 +2765,12 @@ const vi = {
         "Gọi G9K.roundStart() khi bắt đầu lượt và G9K.roundEnd(điểm) khi hết lượt. Tải file:",
     "season.playToday":
         "Chơi thử thách hôm nay",
-    "season.nextIn":
-        "Game mới mở sau {time}",
-    "season.startsIn":
-        "Bắt đầu sau {time}",
+    "season.nextAtMidnight":
+        "Game mới mở lúc 0 giờ",
+    "season.startsAtMidnight":
+        "Bắt đầu lúc 0 giờ",
     "season.startsInDays":
-        "Bắt đầu sau {d} ngày {time}",
+        "Bắt đầu sau {d} ngày",
     "season.badgeLeft":
         "Thêm {n} ngày nữa là bạn có huy hiệu",
     "season.daysDone":
@@ -2791,8 +2789,6 @@ const vi = {
         "Bật hoa rơi",
     "season.seeCalendar":
         "Xem lịch 14 ngày",
-    "season.giftHint":
-        "Mở sau {time}",
     "nav.events":
         "Sự kiện",
     "events.title":
@@ -5100,8 +5096,6 @@ const vi = {
         "Miễn phí. Phần thưởng chỉ là huy hiệu và đồ trang trí; ai làm đủ cũng đạt. Không cần thức khuya.",
     "love.phase.live":
         "Đang diễn ra",
-    "love.phase.locked":
-        "Mở sau",
     "love.phase.past":
         "Đã khép lại",
     "love.ship.me":

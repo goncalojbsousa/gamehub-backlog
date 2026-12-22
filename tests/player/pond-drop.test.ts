@@ -54,10 +54,10 @@ test('one migration: shelf, all ages, score SDK, higher is better', () => {
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const page = read(FILES[0]);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'life.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../news-page.js', 'core.js', 'text.js', 'art.js', 'life.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     assert.equal(fonts.length, 6);
-    const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
+    const all = ['index.html', 'game.css', '../shell.css', '../news-page.css', ...scripts, ...fonts].map((f) => DIR + f);
     const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
     assert.ok(raw < 330_000, `${raw} bytes`);
     assert.ok(gz < 145_000, `${gz} bytes gzip`);
@@ -533,4 +533,75 @@ test('the business document: green-light section, G at least 70, score choice an
     const g = /G = [^\n]*= \*\*(\d+(?:,\d+)?)\*\*/.exec(doc);
     assert.ok(g && Number(g[1].replace(',', '.')) >= 70);
     for (const w of ['round_end', '8 giờ', 'Cổng 2', 'localStorage']) assert.ok(doc.includes(w), w);
+});
+
+// ─── Papers (doc 74, section 3g) ───
+type Ends = Record<'full' | 'short' | 'wrong', [string, string]>;
+type Review = { ok: boolean; why?: string; rank?: number; tip?: string; first?: boolean; kept?: boolean };
+type PaperState = State & { papers: Record<string, { rank: number; notes: string[]; end: string; day: string }> };
+const PP = P as unknown as {
+    PAPERS: { id: string; pic: string; a: string[]; b: string[]; near: string[]; off: string[] }[]; PAPER_AT: number; fresh(): PaperState; load(t: string): PaperState; save(s: PaperState, now: number): string; start(s: PaperState, id: string): void;
+    noted(s: PaperState, n: string): boolean; notesFor(s: PaperState, id: string): string[]; paperOpen(s: PaperState, id: string): boolean; paperNeeds(s: PaperState, id: string): string;
+    review(id: string, notes: string[], end: string): Review; publish(s: PaperState, id: string, notes: string[], end: string, day: string): Review | null;
+};
+const XP = X as unknown as { NOTES: Counts2; PAPERS: Record<string, { ask: [string, string]; ends: Ends; hint: [string, string]; a: [string, string]; b: [string, string] }>; RANKS: [string, string][] };
+function reader(): PaperState {
+    const s = PP.fresh(); s.drops = 1; s.breed.first = '2026-12-22';
+    for (const { id } of P.SPECIES) { for (const k of ['seen', 'seenMany', 'seenTraits', 'seenWater'] as const) (s as unknown as Record<string, Counts>)[k][id] = 1; if (id !== 'phage') s.spotted[id] = { day: '2026-12-22', power: 40 }; }
+    return s;
+}
+
+test('papers: every question, page and conclusion is written, and every question can be answered in full', () => {
+    const s = reader();
+    for (const q of PP.PAPERS) {
+        const x = XP.PAPERS[q.id]; assert.ok(x, q.id);
+        for (const t of [x.ask, x.hint, x.a, x.b, x.ends.full, x.ends.short, x.ends.wrong]) assert.ok(t[0] && t[1], q.id);
+        const all = [...q.a, ...q.b, ...q.near, ...q.off]; assert.equal(new Set(all).size, all.length, q.id);
+        for (const n of all) assert.ok(XP.NOTES[n]?.[0] && XP.NOTES[n][1], n);
+        assert.ok(PP.paperOpen(s, q.id), q.id); assert.ok(PP.notesFor(s, q.id).length >= 4, q.id);
+        assert.equal(PP.review(q.id, [q.a[0], q.b[0]], 'full').rank, 3);
+    }
+    for (const n of Object.keys(XP.NOTES)) assert.ok(PP.PAPERS.some((q) => [...q.a, ...q.b, ...q.near, ...q.off].includes(n)), `${n} is never used`);
+    assert.deepEqual(XP.RANKS.map((r) => r[0]), ['Thư gửi Hội', 'Bài báo', 'Bài được chọn lên bìa']);
+});
+
+test('papers: quality alone makes the rank, a mismatch gets a hint and costs nothing', () => {
+    const [a, b, near, off] = ['didinium.seen', 'didinium.trait', 'amoeba.seen', 'algae.seen'];
+    assert.equal(PP.review('hunt', [a, b], 'full').rank, 3); assert.equal(PP.review('hunt', [a, b], 'short').rank, 2);
+    assert.equal(PP.review('hunt', [a, near], 'full').rank, 2); assert.equal(PP.review('hunt', [a, near], 'short').rank, 1);
+    assert.equal(PP.review('hunt', [a, near], 'full').tip, 'b'); assert.equal(PP.review('hunt', [a, b], 'short').tip, 'short');
+    assert.deepEqual(PP.review('hunt', [a, b], 'wrong'), { ok: false, why: 'end' });
+    assert.deepEqual(PP.review('hunt', [a, off], 'full'), { ok: false, why: 'off', note: off });
+    assert.equal(PP.review('hunt', ['amoeba.seen', 'paramecium.many'], 'full').why, 'a');
+    assert.equal(PP.review('hunt', [a, a], 'full').ok, false); assert.equal(PP.review('hunt', [a], 'full').ok, false);
+    const s = reader(), before = JSON.stringify(s);
+    assert.equal(PP.publish(s, 'hunt', [a, b], 'wrong', '2026-12-22')?.ok, false); assert.equal(JSON.stringify(s), before, 'a refused paper changes nothing');
+    const core = read(DIR + 'core.js'), part = core.slice(core.indexOf('Papers: a question'), core.indexOf('function seenOf('));
+    assert.doesNotMatch(part, /random|bio|cysts|stars|Date|left|seconds/, 'no luck, no waiting, no reward');
+});
+
+test('papers: the first is always a letter, a rewrite never lowers it, and they stay with the notebook', () => {
+    const s = reader(), day = '2026-12-22', bio = s.bio;
+    const one = PP.publish(s, 'hunt', ['didinium.seen', 'didinium.trait'], 'full', day); assert.ok(one?.first); assert.equal(one.rank, 1);
+    assert.equal(PP.publish(s, 'hunt', ['didinium.seen', 'didinium.trait'], 'full', day)?.rank, 3); assert.equal(s.papers.hunt.rank, 3);
+    assert.ok(PP.publish(s, 'hunt', ['didinium.seen', 'amoeba.seen'], 'short', day)?.kept); assert.equal(s.papers.hunt.rank, 3);
+    assert.equal(s.bio, bio); PP.start(s, 'pond'); assert.equal(s.papers.hunt.rank, 3);
+    assert.deepEqual(PP.load(PP.save(s, 1)).papers, s.papers);
+    const bad = JSON.parse(PP.save(s, 1)); bad.papers = { hunt: { rank: 9, notes: ['didinium.seen', 'amoeba.seen'], end: 'short', day }, size: { rank: 3, notes: ['x', 'y'], end: 'full', day }, nope: 1 };
+    assert.deepEqual(Object.entries(PP.load(JSON.stringify(bad)).papers).map(([k, v]) => k + v.rank), ['hunt1']);
+    const old = JSON.parse(PP.save(s, 1)); delete old.papers; assert.deepEqual(PP.load(JSON.stringify(old)).papers, {});
+    assert.match(X.HISTORY.leeuwenhoek.did[0], /Ông viết thư gửi Hội Hoàng gia Anh; thư được dịch và in năm 1677/);
+});
+
+test('papers: only pages really seen can be used, and nothing opens too early', () => {
+    const s = PP.fresh(); for (const q of PP.PAPERS) assert.equal(PP.paperOpen(s, q.id), false);
+    assert.equal(PP.publish(s, 'move', ['algae.seen', 'paramecium.seen'], 'full', '2026-12-22'), null);
+    const r = reader(); r.seen.amoeba = 0; r.spotted = {}; assert.ok(!PP.notesFor(r, 'hunt').includes('amoeba.seen')); assert.equal(PP.paperNeeds(r, 'size'), 'rotifer.size');
+    assert.equal(PP.publish(r, 'hunt', ['didinium.seen', 'amoeba.seen'], 'full', '2026-12-22'), null);
+});
+
+test('the news page is a shared part: text only, no network, no knowledge of the game', () => {
+    const js = read('public/g/news-page.js');
+    assert.doesNotMatch(js, /innerHTML|insertAdjacentHTML|fetch|XMLHttp|PondCore|PondText|localStorage/); assert.match(js, /textContent = text/);
+    assert.match(read(DIR + 'index.html'), /news-page\.css/);
 });

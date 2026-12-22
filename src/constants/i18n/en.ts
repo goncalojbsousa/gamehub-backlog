@@ -2229,8 +2229,6 @@ const en: Catalogue = {
         "Christmas Season 2026",
     "event.xmas.subtitle":
         "14 days, one hand-picked game a day, from 18 to 31 December. Play with your friend group and earn the Christmas Season 2026 badge.",
-    "event.phase.upcoming":
-        "Starts in {n} days",
     "event.phase.live":
         "Happening now",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const en: Catalogue = {
         "Call G9K.roundStart() when a round starts and G9K.roundEnd(score) when it ends. Get the file:",
     "season.playToday":
         "Play today's challenge",
-    "season.nextIn":
-        "Next game opens in {time}",
-    "season.startsIn":
-        "Starts in {time}",
+    "season.nextAtMidnight":
+        "New game at midnight (Vietnam time)",
+    "season.startsAtMidnight":
+        "Starts at midnight (Vietnam time)",
     "season.startsInDays":
-        "Starts in {d} d {time}",
+        "Starts in {d} days",
     "season.badgeLeft":
         "{n} more days to earn the badge",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const en: Catalogue = {
         "Let the petals fall",
     "season.seeCalendar":
         "See the 14-day calendar",
-    "season.giftHint":
-        "Opens in {time}",
     "nav.events":
         "Events",
     "events.title":
@@ -5098,8 +5094,6 @@ const en: Catalogue = {
         "Free. Rewards are only badges and decorations; everyone who does enough gets them. No need to stay up late.",
     "love.phase.live":
         "On now",
-    "love.phase.locked":
-        "Opens in",
     "love.phase.past":
         "Closed",
     "love.ship.me":

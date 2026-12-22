@@ -11,10 +11,7 @@ import {
     eventPhase,
     eventScore,
     findSeasonalEvent,
-    clockText,
-    nextVnMidnight,
-    splitDuration,
-    vnDayStart,
+    seasonNote,
     SEASONAL_EVENTS,
     orderEvents,
     seasonFeature,
@@ -86,17 +83,14 @@ test('the home banner picks whichever event is near, never two at once', () => {
     assert.equal(bannerEvent('2027-02-13'), null);
 });
 
-test('countdowns run on Vietnam time', () => {
-    // 23:59:30 in Hà Nội on 20/12 is 16:59:30 UTC.
-    const now = new Date('2026-12-20T16:59:30Z');
-    assert.equal(nextVnMidnight(now).toISOString(), '2026-12-20T17:00:00.000Z');
-    assert.equal(clockText(nextVnMidnight(now).getTime() - now.getTime()), '00:00:30');
-    // Just after midnight the next one is a whole day away.
-    assert.equal(nextVnMidnight(new Date('2026-12-20T17:00:00Z')).toISOString(), '2026-12-21T17:00:00.000Z');
-    assert.equal(vnDayStart('2026-12-18').toISOString(), '2026-12-17T17:00:00.000Z');
-    assert.deepEqual(splitDuration(2 * 86_400_000 + 3 * 3_600_000 + 4 * 60_000 + 5_000), { d: 2, h: 3, m: 4, s: 5 });
-    assert.deepEqual(splitDuration(-5), { d: 0, h: 0, m: 0, s: 0 });
-    assert.equal(clockText(26 * 3_600_000 + 61_000), '02:01:01');
+test('the season line is a sentence about the day, never a countdown', () => {
+    assert.deepEqual(seasonNote('2026-12-15', X), { key: 'season.startsInDays', params: { d: 3 } });
+    assert.deepEqual(seasonNote('2026-12-16', X), { key: 'season.startsInDays', params: { d: 2 } });
+    assert.deepEqual(seasonNote('2026-12-17', X), { key: 'season.startsAtMidnight' });
+    assert.deepEqual(seasonNote('2026-12-18', X), { key: 'season.nextAtMidnight' });
+    assert.deepEqual(seasonNote('2026-12-30', X), { key: 'season.nextAtMidnight' });
+    assert.equal(seasonNote('2026-12-31', X), null);
+    assert.equal(seasonNote('2027-01-01', X), null);
 });
 
 test('every season pick is a selected game, and each event has its own row', () => {

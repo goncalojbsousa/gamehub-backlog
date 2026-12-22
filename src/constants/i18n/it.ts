@@ -2229,8 +2229,6 @@ const it: Catalogue = {
         "Stagione di Natale 2026",
     "event.xmas.subtitle":
         "14 giorni, un gioco selezionato al giorno, dal 18 al 31 dicembre. Gioca con il tuo gruppo di amici e ottieni il badge Stagione di Natale 2026.",
-    "event.phase.upcoming":
-        "Inizia tra {n} giorni",
     "event.phase.live":
         "In corso",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const it: Catalogue = {
         "Chiama G9K.roundStart() all'inizio del round e G9K.roundEnd(punteggio) alla fine. File:",
     "season.playToday":
         "Gioca la sfida di oggi",
-    "season.nextIn":
-        "Il prossimo gioco si apre tra {time}",
-    "season.startsIn":
-        "Inizia tra {time}",
+    "season.nextAtMidnight":
+        "Nuovo gioco a mezzanotte (ora del Vietnam)",
+    "season.startsAtMidnight":
+        "Inizia a mezzanotte (ora del Vietnam)",
     "season.startsInDays":
-        "Inizia tra {d} g {time}",
+        "Inizia tra {d} giorni",
     "season.badgeLeft":
         "Ancora {n} giorni per il badge",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const it: Catalogue = {
         "Fai cadere i petali",
     "season.seeCalendar":
         "Vedi il calendario di 14 giorni",
-    "season.giftHint":
-        "Si apre tra {time}",
     "nav.events":
         "Eventi",
     "events.title":
@@ -5098,8 +5094,6 @@ const it: Catalogue = {
         "Gratis. Le ricompense sono solo distintivi e decorazioni; chi fa abbastanza le ottiene. Non serve fare tardi.",
     "love.phase.live":
         "In corso",
-    "love.phase.locked":
-        "Apre tra",
     "love.phase.past":
         "Concluso",
     "love.ship.me":

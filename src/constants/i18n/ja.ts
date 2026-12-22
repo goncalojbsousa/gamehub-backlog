@@ -2229,8 +2229,6 @@ const ja: Catalogue = {
         "クリスマスシーズン 2026",
     "event.xmas.subtitle":
         "12月18日から31日までの14日間、毎日ひとつの厳選ゲーム。フレンドグループと遊んでクリスマスシーズン 2026 バッジを手に入れよう。",
-    "event.phase.upcoming":
-        "あと{n}日で開始",
     "event.phase.live":
         "開催中",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ja: Catalogue = {
         "ラウンド開始時に G9K.roundStart()、終了時に G9K.roundEnd(score) を呼びます。ファイル：",
     "season.playToday":
         "今日のチャレンジをプレイ",
-    "season.nextIn":
-        "次のゲームまで {time}",
-    "season.startsIn":
-        "開始まで {time}",
+    "season.nextAtMidnight":
+        "新しいゲームは0時に登場（ベトナム時間）",
+    "season.startsAtMidnight":
+        "0時に開始（ベトナム時間）",
     "season.startsInDays":
-        "開始まで {d}日 {time}",
+        "{d}日後に開始",
     "season.badgeLeft":
         "あと{n}日でバッジ獲得",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ja: Catalogue = {
         "花びらを降らせる",
     "season.seeCalendar":
         "14日間のカレンダー",
-    "season.giftHint":
-        "{time} 後に開く",
     "nav.events":
         "イベント",
     "events.title":
@@ -5098,8 +5094,6 @@ const ja: Catalogue = {
         "無料。ごほうびはバッジと飾りだけ。条件を満たせば誰でももらえます。夜ふかしは不要です。",
     "love.phase.live":
         "開催中",
-    "love.phase.locked":
-        "開始まで",
     "love.phase.past":
         "終了",
     "love.ship.me":

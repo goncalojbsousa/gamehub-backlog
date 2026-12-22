@@ -2229,8 +2229,6 @@ const ar: Catalogue = {
         "موسم عيد الميلاد 2026",
     "event.xmas.subtitle":
         "14 يومًا، لعبة مختارة كل يوم، من 18 إلى 31 ديسمبر. العب مع مجموعة أصدقائك واحصل على شارة موسم عيد الميلاد 2026.",
-    "event.phase.upcoming":
-        "يبدأ بعد {n} أيام",
     "event.phase.live":
         "جارٍ الآن",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ar: Catalogue = {
         "استدعِ G9K.roundStart() عند بدء الجولة وG9K.roundEnd(score) عند نهايتها. الملف:",
     "season.playToday":
         "العب تحدي اليوم",
-    "season.nextIn":
-        "اللعبة التالية تُفتح بعد {time}",
-    "season.startsIn":
-        "يبدأ بعد {time}",
+    "season.nextAtMidnight":
+        "لعبة جديدة عند منتصف الليل (بتوقيت فيتنام)",
+    "season.startsAtMidnight":
+        "يبدأ عند منتصف الليل (بتوقيت فيتنام)",
     "season.startsInDays":
-        "يبدأ بعد {d} يوم {time}",
+        "الأيام حتى البداية: {d}",
     "season.badgeLeft":
         "{n} أيام أخرى لتحصل على الشارة",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ar: Catalogue = {
         "شغّل البتلات",
     "season.seeCalendar":
         "اعرض تقويم 14 يومًا",
-    "season.giftHint":
-        "يُفتح بعد {time}",
     "nav.events":
         "الفعاليات",
     "events.title":
@@ -5098,8 +5094,6 @@ const ar: Catalogue = {
         "مجاني. المكافآت شارات وزينة فقط، ويحصل عليها كل من يُكمل المطلوب. لا داعي للسهر.",
     "love.phase.live":
         "جارٍ الآن",
-    "love.phase.locked":
-        "يفتح بعد",
     "love.phase.past":
         "انتهى",
     "love.ship.me":
