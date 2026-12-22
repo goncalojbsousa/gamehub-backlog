@@ -14,7 +14,7 @@ Ngày 22/12/2026. Chỉ kiểm chứng, không sửa game. Bản game được �
 
 **Giới hạn cần biết:**
 
-- **Đã mở toàn văn 21 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
+- **Đã mở toàn văn 23 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
 - **Các nguồn còn lại chỉ đọc qua tóm tắt và trích đoạn** do công cụ tìm kiếm trả về.
 - **Không mở được:** trang của Royal Society và PubMed chặn truy cập tự động (bài Lane 2015 đọc bản toàn văn trên PubMed Central). ggause.com không kết nối được, nên **chưa đọc được sách của Gause**.
 - Bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
@@ -247,9 +247,10 @@ Ngày 22/12/2026. "Đã đọc toàn văn" ở đây nghĩa là đã mở đư�
 | Trùng roi xanh | 45–50 µm, chưa kể roi | *E. gracilis* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Didinium | 80–200 µm, trung bình 126 µm | *D. nasutum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Trùng giày | 140–311 µm, trung bình 242 µm | *P. caudatum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
-| Luân trùng | phần lớn 200–500 µm | cả ngành | trích đoạn | [UCMP Rotifera](https://ucmp.berkeley.edu/phyla/rotifera/rotifera.html) |
+| Luân trùng | 350–400 µm khi duỗi thẳng | *Philodina roseola* | trích đoạn | [Philodina, NIES](https://www.nies.go.jp/chiiki1/protoz/refere/id3999/3061.htm) |
 | Amip | khoảng 500 µm khi đang bò | *A. proteus* | toàn văn | [Amip, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC3522064/) |
-| Gấu nước | 400–734 µm | *Milnesium berladnicorum*, họ hàng gần của loài săn luân trùng trong game | toàn văn | [Milnesium berladnicorum](https://pmc.ncbi.nlm.nih.gov/articles/PMC4137295/) |
+| Gấu nước, loài game vừa chọn | 100–300 µm | *Hypsibius exemplaris* | trích đoạn | [Hypsibius 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8382173/) |
+| Gấu nước, loài săn mồi | 400–734 µm | *Milnesium berladnicorum* | toàn văn | [Milnesium berladnicorum](https://pmc.ncbi.nlm.nih.gov/articles/PMC4137295/) |
 
 **Gợi ý chia ba nấc:**
 
@@ -258,6 +259,23 @@ Ngày 22/12/2026. "Đã đọc toàn văn" ở đây nghĩa là đã mở đư�
 3. **Nấc cao:** vi khuẩn (khoảng 2,5 µm).
 
 **Virus cần lưu ý:** phage T4 dài khoảng 0,2 µm, nhỏ hơn vi khuẩn hơn mười lần và ở ngưỡng kính hiển vi ánh sáng thường không thấy rõ hình. Nếu nấc cao vẫn vẽ phage có đầu và sợi đuôi, nên ghi "hình này chỉ thấy bằng kính hiển vi điện tử". Kính hiển vi ánh sáng thường chỉ phân biệt được tới khoảng 0,2 µm: "The resolution limit of light microscopy of approximately 200 nm" ([bài trên PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126980/), đã đọc toàn văn).
+
+## 19. Phần mới của PR #284 (commit `17e2b72`)
+
+Phiên sửa game đã sửa bảy câu Sai, và đổi thêm tên loài cùng lưới thức ăn. Bảng này chỉ xét phần mới, số dòng theo commit `17e2b72`, không cộng vào 93 câu ở trên. Trừ chỗ ghi "toàn văn", các nguồn ở đây mới đọc qua trích đoạn.
+
+| Ở đâu | Câu mới | Kết luận | Câu nên sửa hoặc ghi chú | Nguồn |
+| --- | --- | --- | --- | --- |
+| text.js:116 | Gause "cứ ba ngày lại thả thêm mỗi loài một con" | **Chưa đủ nguồn** | "Nuôi chung thì Didinium ăn hết trùng giày rồi chết đói. Muốn số lượng lên xuống theo nhịp lâu hơn, ông phải thỉnh thoảng thả thêm cả hai loài." Bài đọc toàn văn chỉ nói "định kỳ" | [gauseR 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7713957/), [Glase, ABLE](https://www.ableweb.org/biologylabs/wp-content/uploads/volumes/vol-13/2-glase.pdf) |
+| text.js:101 | d’Herelle "mô tả một loại virus ăn vi khuẩn" | **Sai** | "Mô tả một thứ vô hình làm tan vi khuẩn". Virus không ăn; năm 1917 ông gọi nó là vi sinh vật vô hình, ký sinh trong vi khuẩn (toàn văn) | [Lịch sử phage 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746/), [Institut Pasteur, phage](https://www.pasteur.fr/fr/journal-recherche/actualites/centenaire-recherche-bacteriophages) |
+| text.js:9–10 | *Pseudomonas fluorescens* phổ biến trong đất và nước | **Đúng** | Tạo màng sinh học được. Chưa có nguồn riêng về phân huỷ lá mục hay bị *P. caudatum* ăn; một số chủng tiết chất chống trùng đơn bào | [P. fluorescens 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4187640/) |
+| text.js:21 | *Anabaena cylindrica*, nước ngọt, có tế bào dị hình | **Đúng** | Giữ nguyên | [Anabaena, tổng quan](https://pmc.ncbi.nlm.nih.gov/articles/PMC13784190/) |
+| text.js:29 | *Euglena gracilis* | **Đúng** | Giữ nguyên | [Euglena, PLOS ONE 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5896972/) |
+| text.js:37, core.js | *Philodina roseola* ăn tảo lục | **Đúng** | Đã đo được nó lọc ăn một loài tảo lục; chưa có nguồn riêng cho *Chlamydomonas* | [Philodina ăn tảo 2016](https://revistas.unal.edu.co/index.php/actabiol/article/view/47837), [Philodina, NIES](https://www.nies.go.jp/chiiki1/protoz/refere/id3999/3061.htm) |
+| text.js:45–46, core.js | *Hypsibius exemplaris* sống ở nước ngọt, ăn tảo | **Đúng** | Giữ nguyên | [Hypsibius 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213/), [Hypsibius, tổng quan 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6770827/) |
+| text.js:61, core.js (nơi sống moss) | Rêu ẩm giúp gấu nước nhiều nhất | **Đúng nhưng nên nói rõ hơn** | Loài mới là loài nước ngọt, không phải loài điển hình của rêu. Có thể ghi: "Nhiều loài gấu nước sống trong rêu ẩm" | [Hypsibius 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213/), [ADW Milnesium](https://animaldiversity.org/accounts/Milnesium_tardigradum) |
+| text.js:48 | Đặc điểm "Ngủ khô" trên thẻ *Hypsibius exemplaris* | **Đúng nhưng nên nói rõ hơn** | Câu nói về "nhiều loài" nên vẫn đúng, nhưng loài trên thẻ ngủ khô kém. Thêm: "Hypsibius exemplaris chỉ làm được khi khô thật chậm". Toàn văn: "Hys. exemplaris appears not to be a good model species for anhydrobiosis research" | [Hypsibius ngủ khô 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8932574/), [Hypsibius, tổng quan 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6770827/) |
+| text.js:25, 28 | Thẻ ghi "lớp *Caudoviricetes*", đặc điểm nói về T4 | **Đúng nhưng nên nói rõ hơn** | Đúng từng câu, nhưng T4 lây *E. coli*, không lây *P. fluorescens* trên thẻ vi khuẩn. Có thể thêm: "Ví dụ T4, phage lây *E. coli*" | [NCBI, phage T4](https://www.ncbi.nlm.nih.gov/datasets/taxonomy/2681598/), [ICTV 2022](https://link.springer.com/article/10.1007/s00705-022-05694-2) |
 
 ## Danh sách câu Sai, để phiên sửa game làm
 
