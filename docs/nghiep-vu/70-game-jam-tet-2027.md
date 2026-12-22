@@ -1,6 +1,6 @@
 # 70 · Game Jam Tết 2027 cho studio
 
-Lập ngày 22/12/2026. **Bản đề xuất, chờ chủ dự án duyệt** (các câu hỏi ở §10). Chưa có mã, chưa có migration.
+Lập ngày 22/12/2026. **Chủ dự án duyệt theo đề xuất mặc định (22/12/2026): "Duyệt mặc định"**. Quyết định ở §10.
 
 Nguồn ý tưởng: Winter Jam "Snow Surprise" trên RUN.world (chủ dự án gửi ảnh chụp 22/12/2026). Máy chủ của phiên làm việc không mở được run.world (ngoài danh sách địa chỉ được phép), nên phần về RUN chỉ dựa trên ảnh chụp và bài báo về nền tảng RUN ([ECI Research](https://www.efficientlyconnected.com/run-platform-ai-game-creator-launch/)).
 
@@ -111,10 +111,12 @@ Chỉ những bài có từ **100 người chơi khác nhau** trở lên mới v
 - Test: luật một bài một studio, chặn sau hạn chót, công thức điểm, loại lượt của studio, đường dẫn tiếng Anh, điện thoại 390×844.
 - Ước lượng: 1 phiên làm, khoảng 1–2 ngày, xong trước 05/01/2027.
 
-## 10. Câu hỏi cho chủ dự án
+## 10. Quyết định (22/12/2026)
 
-1. **Giải tiền:** giữ không có giải tiền như luật hiện tại? Nếu muốn có, đó là đổi luật sự kiện, và tiền phải do Game9K trả trực tiếp cho studio, không qua nhà tài trợ.
-2. **Bản Tết của game đã lên kệ** được dự chung, hay chỉ nhận game mới?
-3. **Tối đa 40 bài** và **100 người chơi** để vào xếp hạng có hợp không?
-4. **Chủ đề "Sum họp"** và lịch ở §3 có được không?
-5. **Ban giám khảo:** ai ngoài chủ dự án?
+Chủ dự án duyệt mặc định:
+
+1. **Không có giải tiền**, đúng luật sự kiện hiện tại. Nhà tài trợ (nếu có) chỉ đứng tên trang jam như tài liệu 36.
+2. **Nhận cả bản Tết của game đã lên kệ**, chấm chung một bảng với game mới.
+3. **Tối đa 40 bài**; từ **100 người chơi** khác nhau mới vào xếp hạng số liệu.
+4. Chủ đề **"Sum họp"**, lịch như §3.
+5. Ban giám khảo 3 người: chủ dự án và 2 người do chủ dự án chọn trước 13/02/2027. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
