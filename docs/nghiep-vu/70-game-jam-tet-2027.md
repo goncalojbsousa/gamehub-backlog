@@ -109,13 +109,23 @@ Tức là **60% số liệu, 25% giám khảo, 15% dùng chủ đề "Sum họp"
 
 - `pct` là phân vị **trong các bài jam**, theo cách của cổng 5.
 - Bài không gọi SDK lấy thời gian chơi từ `PLAY_TIME`. D1, D7 tính theo `GAME_LOAD`, nên vẫn có điểm.
-- Giám khảo (3 người, gồm chủ dự án) chấm hai điểm thang 0–100, lấy trung bình 3 người:
+- Giám khảo (3 người, gồm chủ dự án; xem §7a) chấm hai điểm thang 0–100, lấy trung bình 3 người:
   - **Giám khảo**: đẹp, phút đầu dễ hiểu, tinh thần thương nhau (3 tiêu chí ngang nhau);
   - **Chủ đề**: "Sum họp" có là một phần của cách chơi không, hay chỉ là hình trang trí.
 - **Chống cày:**
   - không tính lượt của thành viên studio đó, của tài khoản tạo trong 24 giờ trước lượt chơi, hay lượt có cờ bất thường (`PlayEvent.flags`);
   - mỗi người chỉ góp 1 lần cho D1 và D7, và thời gian chơi tối đa 60 phút mỗi người mỗi bài.
 - Bảng công khai hiện người chơi và thời gian chơi TB, **không hiện điểm jam** cho tới ngày công bố, để studio không chạy theo con số giữa chừng.
+
+### 7a. Ban giám khảo và kiểm chứng kiến thức (chủ dự án duyệt 22/12/2026)
+
+- **3 ghế:** chủ dự án; **1 giáo sư hoặc tiến sĩ** ngành gần với game (thiết kế game, tương tác người–máy, tâm lý, giáo dục, khoa học máy tính); **1 người làm game có kinh nghiệm** (chấm độ vui, cảm giác chơi).
+- Cả ba chấm cùng thang ở §7. **Không có "điểm giá trị giáo dục"** riêng. Số liệu người chơi vẫn chiếm 60%.
+- **Kiểm chứng kiến thức (đạt/trượt, không cộng điểm):** trong đợt QA, giáo sư hoặc tiến sĩ kiểm các bài có nội dung khoa học, lịch sử, địa lý. Bài sai kiến thức được sửa một lần như bài bị trả về; sửa không đạt thì không lên kệ jam. Việc này hợp với vai trò "xác nhận game và định hướng game", không thêm lớp học tập nào vào lúc chơi.
+- **Vai trò "giám khảo" trong hệ thống:** giám khảo mời không phải admin. Họ chỉ được xem bài và ghi điểm, ghi kết quả kiểm chứng cho **bài của jam mình được giao**, không sửa gì khác; công bố rồi thì điểm khoá như admin.
+- **Xung đột lợi ích:** giám khảo khai quan hệ với studio dự thi (ví dụ có sinh viên trong đội) và không chấm bài đó. Bài ấy lấy trung bình của những giám khảo còn lại.
+- **Công khai:** tên và giới thiệu ngắn của giám khảo hiện trên trang jam và trang kết quả. Jam không có giải tiền; có thù lao riêng hay không do chủ dự án quyết.
+- **Hạn mời:** jam Giáng Sinh trước **05/01/2027** (kịp đợt QA 05–07/01); jam Tết trước **25/01/2027**. Có thể mời cùng một ban cho cả hai jam.
 
 ## 8. Người chơi thấy gì
 
@@ -136,7 +146,8 @@ Tức là **60% số liệu, 25% giám khảo, 15% dùng chủ đề "Sum họp"
   - bảng `GameJam` (slug, chủ đề, các mốc ngày, `maxEntries`);
   - bảng `JamEntry` (`jamId`, `submissionId` duy nhất trong jam, `studioId` duy nhất trong jam, trạng thái, điểm giám khảo, điểm cuối);
   - bảng `JamVote` (`jamId`, người bầu, `entryId`, ngày giờ Việt Nam; duy nhất theo người bầu và ngày);
-  - RLS chỉ cho admin ghi điểm; người chơi chỉ ghi phiếu của mình qua API có kiểm điều kiện §6a.
+  - bảng `JamJudge` (`jamId`, `userId`, vai trò: chấm điểm, kiểm chứng kiến thức, hoặc cả hai; giới thiệu ngắn) và bảng tránh chấm (`jamId`, `userId`, `entryId`) cho xung đột lợi ích (§7a);
+  - RLS chỉ cho admin và giám khảo của jam đó ghi điểm, ghi kiểm chứng; người chơi chỉ ghi phiếu của mình qua API có kiểm điều kiện §6a.
   - Test trên PGlite trước, áp Supabase một lần.
 - Form `/studio/submit` thêm ô "Dự Jam Tết 2027" khi jam đang mở nhận bài. QA dùng luồng sẵn có, thêm cột "Jam" trong tab Duyệt game.
 - Tính điểm bằng một job chạy một lần sau 12/02, ghi kết quả vào `JamEntry`; admin xem lại rồi bấm công bố.
@@ -152,6 +163,6 @@ Chủ dự án duyệt mặc định:
 2. **Nhận cả bản Tết của game đã lên kệ**, chấm chung một bảng với game mới.
 3. **Tối đa 40 bài**; từ **100 người chơi** khác nhau mới vào xếp hạng số liệu.
 4. Chủ đề **"Sum họp"**, lịch như §3.
-5. Ban giám khảo 3 người: chủ dự án và 2 người do chủ dự án chọn trước 13/02/2027. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
+5. Ban giám khảo 3 người: chủ dự án, 1 giáo sư hoặc tiến sĩ, 1 người làm game (§7a, duyệt 22/12/2026). Mời trước 25/01/2027 cho jam Tết, trước 05/01/2027 cho jam Giáng Sinh. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
 6. **Tên:** tên tiếng Việt hiện cho người chơi là **"Hội làm game Tết 2027"** (chữ "jam" dễ bị hiểu là mứt). "Game Jam Tết 2027" là tên phụ cho studio. Tên tiếng Anh: "Lunar New Year 2027 Game Jam". Đường dẫn giữ `/jams/lunar-new-year-2027`.
 7. **Áp dụng mọi đề xuất sau khi đọc RUN (22/12/2026, "Áp dụng tất cả"):** luật bài cũ phải có nội dung mới đáng kể, cập nhật không mất suất, chơi thử riêng, ghi tên thành viên (§5); điểm tách 60/25/15 (§7); giải "Người chơi chọn" với 1 phiếu mỗi ngày, không hiện số phiếu (§6a; thay quyết định "không bình chọn" lúc đầu); thẻ trang chủ tự bật theo ngày (§8). Hai đề xuất còn lại có tài liệu riêng: kệ "Có bản mới cho bạn" ([tài liệu 71](71-ke-co-ban-moi.md)) và bộ mẫu khởi đầu cho studio ([tài liệu 72](72-bo-mau-khoi-dau-studio.md)).

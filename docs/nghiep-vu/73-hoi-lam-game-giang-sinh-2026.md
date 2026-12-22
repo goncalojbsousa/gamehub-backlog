@@ -31,6 +31,10 @@ Ngoài §4 của tài liệu 70 (không cờ bạc, không hộp quà ngẫu nhi
 - Ông già Noel, tuần lộc, cây thông, tuyết, quà, đèn là hình ảnh mùa lễ chung, dùng được.
 - Quà trong game phải cố định, biết trước. Không "mở quà trúng thưởng".
 
+## 3a. Ban giám khảo
+
+Theo §7a tài liệu 70: chủ dự án, 1 giáo sư hoặc tiến sĩ, 1 người làm game. Giáo sư hoặc tiến sĩ kiểm chứng kiến thức (đạt/trượt) trong đợt QA 05–07/01, nên ban phải mời xong **trước 05/01/2027**.
+
 ## 4. Bản đầu phải chạy trước 23/12, 08:00
 
 Vì hội mở ngay ngày mai, phiên Jam làm theo hai đợt:
