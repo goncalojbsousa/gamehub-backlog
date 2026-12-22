@@ -2229,8 +2229,6 @@ const fr: Catalogue = {
         "Saison de Noël 2026",
     "event.xmas.subtitle":
         "14 jours, un jeu sélectionné par jour, du 18 au 31 décembre. Jouez avec votre groupe d'amis et gagnez le badge Saison de Noël 2026.",
-    "event.phase.upcoming":
-        "Commence dans {n} jours",
     "event.phase.live":
         "En cours",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const fr: Catalogue = {
         "Appelle G9K.roundStart() au début de la manche et G9K.roundEnd(score) à la fin. Fichier :",
     "season.playToday":
         "Jouer au défi du jour",
-    "season.nextIn":
-        "Prochain jeu dans {time}",
-    "season.startsIn":
-        "Commence dans {time}",
+    "season.nextAtMidnight":
+        "Nouveau jeu à minuit (heure du Vietnam)",
+    "season.startsAtMidnight":
+        "Commence à minuit (heure du Vietnam)",
     "season.startsInDays":
-        "Commence dans {d} j {time}",
+        "Commence dans {d} jours",
     "season.badgeLeft":
         "Encore {n} jours pour gagner le badge",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const fr: Catalogue = {
         "Faire tomber les pétales",
     "season.seeCalendar":
         "Voir le calendrier des 14 jours",
-    "season.giftHint":
-        "S'ouvre dans {time}",
     "nav.events":
         "Événements",
     "events.title":
@@ -5098,8 +5094,6 @@ const fr: Catalogue = {
         "Gratuit. Les récompenses ne sont que des badges et des décorations ; tous ceux qui en font assez les obtiennent. Inutile de veiller tard.",
     "love.phase.live":
         "En cours",
-    "love.phase.locked":
-        "Ouvre dans",
     "love.phase.past":
         "Terminé",
     "love.ship.me":

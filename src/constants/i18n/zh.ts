@@ -2229,8 +2229,6 @@ const zh: Catalogue = {
         "2026 圣诞季",
     "event.xmas.subtitle":
         "12 月 18 日至 31 日，共 14 天，每天一款精选游戏。和好友群组一起玩，赢取 2026 圣诞季徽章。",
-    "event.phase.upcoming":
-        "{n} 天后开始",
     "event.phase.live":
         "进行中",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const zh: Catalogue = {
         "回合开始时调用 G9K.roundStart()，结束时调用 G9K.roundEnd(分数)。下载文件：",
     "season.playToday":
         "开始今日挑战",
-    "season.nextIn":
-        "下一款游戏 {time} 后开启",
-    "season.startsIn":
-        "{time} 后开始",
+    "season.nextAtMidnight":
+        "新游戏越南时间 0 点开启",
+    "season.startsAtMidnight":
+        "越南时间 0 点开始",
     "season.startsInDays":
-        "{d} 天 {time} 后开始",
+        "{d} 天后开始",
     "season.badgeLeft":
         "再完成 {n} 天即可获得徽章",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const zh: Catalogue = {
         "开启飘花",
     "season.seeCalendar":
         "查看 14 天日历",
-    "season.giftHint":
-        "{time} 后开启",
     "nav.events":
         "活动",
     "events.title":
@@ -5098,8 +5094,6 @@ const zh: Catalogue = {
         "免费。奖励只有徽章和装饰；做到的人都能得到。不需要熬夜。",
     "love.phase.live":
         "进行中",
-    "love.phase.locked":
-        "开启倒计时",
     "love.phase.past":
         "已结束",
     "love.ship.me":

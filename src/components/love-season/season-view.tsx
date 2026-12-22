@@ -20,14 +20,14 @@ import {
     SPARKS_PER_DAY,
     TET_EVENT_PATH,
     chapterPhase,
-    chapterStartMs,
     doneCount,
     tetTeaser,
     type Chapter,
 } from '@/src/lib/love-season/campaign';
 import type { SkyMoment } from '@/src/lib/love-season/sky';
 import type { SeasonView as View, ShipView } from '@/src/lib/love-season/server';
-import { splitMs, vnText } from '@/src/components/astro/countdown';
+import { vnText } from '@/src/components/astro/countdown';
+import { upcomingLabel } from '@/src/app/[lang]/events/upcoming';
 import { SeasonDiagram } from './season-diagram';
 import { useCampaignNow, useLoveSeason } from './use-campaign';
 import { QuizPanel } from './quiz-panel';
@@ -45,12 +45,6 @@ function dayRange(c: Chapter, locale: string): string {
     } catch {
         return `${c.start} – ${c.end}`;
     }
-}
-
-function waitText(ms: number, t: T): string {
-    const { d, h, m, s } = splitMs(ms);
-    const p = (n: number) => String(n).padStart(2, '0');
-    return `${d > 0 ? `${t('astro.days', { n: d })} ` : ''}${p(h)}:${p(m)}:${p(s)}`;
 }
 
 function Bar({ value, max, label }: { value: number; max: number; label: string }) {
@@ -121,8 +115,8 @@ function ChapterCard({ chapter, now, view, done, t, locale, onShare }: { chapter
                         {t('love.phase.live')}
                     </span>
                 ) : phase === 'locked' ? (
-                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-100">
-                        🔒 {t('love.phase.locked')} {waitText(chapterStartMs(chapter.n) - now, t)}
+                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-100">
+                        🔒 {upcomingLabel(vnDayAt(now), chapter.start, t, locale)}
                     </span>
                 ) : (
                     <span className="rounded-full bg-zinc-200 px-2.5 py-0.5 text-xs font-semibold text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200">{t('love.phase.past')}</span>

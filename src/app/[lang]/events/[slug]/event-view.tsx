@@ -13,13 +13,13 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { upcomingLabel } from '../upcoming';
-import { clockText, findSeasonalEvent, nextVnMidnight, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { findSeasonalEvent, seasonFeature, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { SeasonFeatureCard } from '@/src/components/season/season-feature';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SampleBoard } from '@/src/components/events/sample-board';
 import { SeasonScene } from '@/src/components/season/season-scene';
-import { FxToggle, useSeasonTimer } from '@/src/components/season/season-hero';
-import { useNow, useToday } from '@/src/components/season/use-season';
+import { FxToggle, useSeasonNote } from '@/src/components/season/season-hero';
+import { useToday } from '@/src/components/season/use-season';
 import { EventSponsors } from '@/src/components/events/event-sponsors';
 import type { PublicSponsor } from '@/src/lib/sponsors/rules';
 import { playPath } from '@/src/data/own-games';
@@ -85,7 +85,7 @@ export function EventView({
                         {t(event.copy.title)}
                     </h1>
                     <p className={`mt-2 max-w-xl ${event.theme.subtitle}`}>{t(event.copy.subtitle)}</p>
-                    {data ? <HeaderTimer event={event} today={data.today} /> : null}
+                    {data ? <HeaderNote event={event} today={data.today} /> : null}
                 </div>
                 <FxToggle season={event.season} t={t} />
             </header>
@@ -119,18 +119,9 @@ export function EventView({
     );
 }
 
-function HeaderTimer({ event, today }: { event: SeasonalEvent; today: string }) {
-    const timer = useSeasonTimer(event, today, useNow());
-    return (
-        <p role="timer" className="mt-3 min-h-5 text-sm font-medium tabular-nums text-zinc-100">
-            {timer ? (
-                <>
-                    <span aria-hidden="true">⏳ </span>
-                    {timer}
-                </>
-            ) : null}
-        </p>
-    );
+function HeaderNote({ event, today }: { event: SeasonalEvent; today: string }) {
+    const note = useSeasonNote(event, today);
+    return <p className="mt-3 min-h-5 text-sm font-medium text-zinc-100">{note}</p>;
 }
 
 function TodayCard({ data, t }: { data: EventData; t: T }) {
@@ -230,10 +221,8 @@ function LockedGift({ season, index }: { season: SeasonalEvent['season']; index:
 }
 
 function Calendar({ data, t, event }: { data: EventData; t: T; event: SeasonalEvent }) {
-    const now = useNow();
     // The next gift to open is the first locked day after today.
     const nextLocked = data.phase === 'live' ? data.days.find((d) => d.day > data.today && !d.game)?.day : undefined;
-    const hint = now ? clockText(nextVnMidnight(now).getTime() - now.getTime()) : null;
     return (
         <section aria-labelledby="event-calendar" className="mt-6">
             <h2 id="event-calendar" className="text-xl font-bold text-color_text">
@@ -261,7 +250,7 @@ function Calendar({ data, t, event }: { data: EventData; t: T; event: SeasonalEv
                             <div className="p-2">
                                 <p className="text-xs font-semibold text-color_text">{label}</p>
                                 <p className="truncate text-xs text-color_text_sec">
-                                    {d.game ? d.game.title : d.day === nextLocked && hint ? t('season.giftHint', { time: hint }) : t('event.locked')}
+                                    {d.game ? d.game.title : d.day === nextLocked ? t('s12.event.opensTomorrow') : t('event.locked')}
                                 </p>
                                 {d.points > 0 ? <p className="text-xs font-semibold text-color_accent">{t('event.points', { n: d.points })}</p> : null}
                             </div>

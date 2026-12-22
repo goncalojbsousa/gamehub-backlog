@@ -107,8 +107,8 @@ Huy hiệu (X5) đọc phiếu VERIFIED mới nhất của game.
 | Tải xong | ≤ 5 giây (trung vị `GAME_LOAD`) | Tự động |
 | Xong lượt đầu | ≥ 85% người mở game có ít nhất 1 lượt chơi | Tự động |
 | Thích | ≥ 80% | **Nhập tay** (bấm thích, đánh giá từ studio hoặc khảo sát) |
-| Quay lại ngày 1 | ≥ 30% (chỉnh được) | Tự động |
-| Quay lại ngày 7 | ≥ 12% (chỉnh được) | Tự động |
+| Quay lại ngày 1 | ≥ 12% mặc định, mỗi thể loại có ngưỡng riêng (chỉnh được; chủ dự án chốt 22/12/2026 theo luật 05) | Tự động |
+| Quay lại ngày 7 | ≥ 4% mặc định, mỗi thể loại có ngưỡng riêng (chỉnh được) | Tự động |
 
 - Ngưỡng lấy từ đề bài đã chốt ở G0 nếu game đặt hàng, không thì lấy mặc định hiện hành. Hai ngưỡng cuối là đề xuất, ADMIN chỉnh mặc định sau 2 tháng có dữ liệu.
 - Mỗi dòng: đạt thì xanh, chưa đạt hoặc thiếu số thì đỏ.
