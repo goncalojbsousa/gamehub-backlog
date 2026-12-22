@@ -10,7 +10,7 @@
         }
         function place() {
             var cell = Math.min(W, H * 2.1) / 4; spots = [];
-            for (var i = 0; i < 8; i++) { var front = i < 4, col = i % 4, k = front ? 1 : 0.86, y = front ? H - Math.max(16, H * 0.055) : H * 0.53, tall = Math.min(H * (front ? 0.355 : 0.34), cell * 1.95 * k); spots.push({ x: W / 2 + (col - 1.5) * cell * k, y: y, w: cell * k, h: tall, k: k, box: [W / 2 + (col - 1.5) * cell * k - cell * k / 2, y - tall * 1.02, cell * k, tall * 1.02 + Math.max(14, H * 0.05)] }); }
+            for (var i = 0; i < 8; i++) { var front = i < 4, col = i % 4, k = front ? 1 : 0.86, y = front ? H - Math.max(23, H * 0.055) : H * 0.53, tall = Math.min(H * (front ? 0.355 : 0.34), cell * 1.95 * k); spots.push({ x: W / 2 + (col - 1.5) * cell * k, y: y, w: cell * k, h: tall, k: k, box: [W / 2 + (col - 1.5) * cell * k - cell * k / 2, y - tall * 1.02, cell * k, tall * 1.02 + Math.max(14, H * 0.05)] }); }
         }
         function paintBack() {
             var k = document.createElement('canvas'), b = k.getContext('2d'), s = SKY[season] || SKY.first, i, x; k.width = cv.width; k.height = cv.height; b.scale(D, D);
