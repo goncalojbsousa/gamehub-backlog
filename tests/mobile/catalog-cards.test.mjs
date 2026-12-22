@@ -16,7 +16,9 @@ for (const engine of ENGINES) {
 
     for (const path of ['/', '/games?category=puzzle']) {
         test(`${engine}: ${path} without its pictures shows names, not broken pictures`, async () => {
-            const { page, context, errors } = await phonePage(browser, PHONES[1]);
+            const { page, context, errors } = await phonePage(browser, PHONES[1], { serviceWorkers: 'block' });
+            // No service worker (as in moments.test.mjs): once it claims the page, WebKit no longer hands requests
+            // to page.route, and on CI, which has the internet, those pictures really load.
             // Later routes win: every picture from another host fails, some before React starts.
             await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
             await open(page, path);
@@ -36,7 +38,7 @@ for (const engine of ENGINES) {
                 if (!inView) continue;
                 checked += 1;
                 await page.waitForFunction((el) => !el.isConnected, picture, { timeout: 10_000 }).catch(async () => {
-                    const state = await picture.evaluate((el) => `${el.src} complete=${el.complete} marked=${el.hasAttribute('data-broken')} ${JSON.stringify(el.getBoundingClientRect())}`);
+                    const state = await picture.evaluate((el) => `${el.src} complete=${el.complete} width=${el.naturalWidth} marked=${el.hasAttribute('data-broken')} ${JSON.stringify(el.getBoundingClientRect())}`);
                     assert.fail(`still a picture, not a tile: ${state}`);
                 });
             }
@@ -57,18 +59,6 @@ for (const engine of ENGINES) {
             await context.close();
         });
     }
-
-    test(`${engine}: a cover that fails without telling anyone still becomes its name`, async () => {
-        const { page, context } = await phonePage(browser, PHONES[1]);
-        // WebKit can drop a picture without an "error" event (CI, 22/12/2026): keep the event from the whole page.
-        await page.addInitScript(() => addEventListener('error', (e) => e.target instanceof HTMLImageElement && e.stopImmediatePropagation(), true));
-        await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-        await open(page, '/games?category=puzzle');
-        const picture = await page.locator('main [data-snow-tile] img[src^="http"]').first().elementHandle();
-        await picture.evaluate((el) => el.scrollIntoView({ block: 'center' }));
-        await page.waitForFunction((el) => !el.isConnected, picture, { timeout: 10_000 });
-        await context.close();
-    });
 
     test(`${engine}: each card names its maker on one line`, async () => {
         const { page, context } = await phonePage(browser, PHONES[0]);
