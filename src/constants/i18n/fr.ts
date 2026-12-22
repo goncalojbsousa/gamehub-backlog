@@ -6350,6 +6350,126 @@ const fr: Catalogue = {
         "Chip colorie la forêt",
     "owngame.g9k-grid-reveal.title":
         "Chip : grille mystère",
+    "jam.christmas2026.name":
+        "Game Jam de Noël 2026",
+    "jam.christmas2026.theme":
+        "Un cadeau pour quelqu’un",
+    "jam.tet2027.name":
+        "Game Jam du Têt 2027",
+    "jam.tet2027.theme":
+        "Ensemble",
+    "seo.jam.christmas2026.title":
+        "Game Jam de Noël 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Des studios créent des jeux sur le thème « Un cadeau pour quelqu’un » pour Noël. Envois du 23 décembre 2026 au 4 janvier 2027, jeu gratuit du 8 au 18 janvier. Pas de prix en argent, pas de jeux d’argent.",
+    "seo.jam.lunarNewYear2027.title":
+        "Game Jam du Têt 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Des studios créent des jeux sur le thème « Ensemble » pour le Têt 2027. Envois du 5 au 24 janvier 2027, jeu gratuit du 30 janvier au 12 février. Pas de prix en argent, pas de jeux d’argent.",
+    "jam.tag.open":
+        "Inscriptions ouvertes",
+    "jam.tag.play":
+        "À jouer",
+    "jam.tag.results":
+        "Résultats",
+    "jam.card.open":
+        "Thème « {theme} ». Les studios envoient leurs jeux jusqu’au {date}.",
+    "jam.card.play":
+        "Thème « {theme} ». Jeu gratuit jusqu’au {date}.",
+    "jam.card.results":
+        "Thème « {theme} ». Découvrez les résultats et jouez aux jeux.",
+    "jam.card.wait":
+        "Thème « {theme} ». L’étagère ouvre le {date}.",
+    "jam.card.link":
+        "Voir la page du jam",
+    "jam.card.players":
+        "{n} joueurs",
+    "jam.submit.label":
+        "Participer : {jam}",
+    "jam.submit.hint":
+        "Thème « {theme} ». Date limite : {deadline}, heure du Vietnam. Un jeu par studio, {max} jeux au plus ; {left} places restantes.",
+    "jam.submit.rules":
+        "Règles du jam",
+    "jam.submit.entered":
+        "{jam} : votre studio a déjà un jeu inscrit.",
+    "jam.submit.update":
+        "Inscrire une nouvelle édition : {jam}",
+    "jam.submit.updateNote":
+        "Ce qu’apporte cette édition : un niveau, un mode ou un événement sur le thème « {theme} » (10 à 300 caractères)",
+    "jam.submit.updateSend":
+        "Participer",
+    "jam.submit.updateDone":
+        "Inscrit. Envoyez la version avec « Nouvelle version » pour que l’équipe la vérifie.",
+    "jam.err.full":
+        "Le jam est complet, merci. Vous pouvez toujours envoyer le jeu normalement.",
+    "jam.err.closed":
+        "Les inscriptions au jam sont closes. Vous pouvez toujours envoyer le jeu normalement.",
+    "jam.err.notOpen":
+        "Les inscriptions au jam ne sont pas encore ouvertes. Vous pouvez toujours envoyer le jeu normalement.",
+    "jam.err.already":
+        "Chaque studio ne présente qu’un seul jeu.",
+    "jam.err.otherJam":
+        "Ce jeu participe déjà à un autre jam. Inscrivez-en un autre.",
+    "badge.jamMarket.name":
+        "Balade au marché du Jam du Têt",
+    "badge.jamMarket.desc":
+        "Termine une partie dans {target} jeux différents du Game Jam du Têt 2027.",
+    "jam.ad.onlyJam":
+        "Jeux du jam seulement",
+    "jam.ad.count":
+        "{n}/{max} jeux inscrits",
+    "jam.ad.none":
+        "Aucun jeu inscrit pour l’instant.",
+    "jam.ad.kind.NEW":
+        "Nouveau jeu",
+    "jam.ad.kind.UPDATE":
+        "Nouvelle édition",
+    "jam.ad.status.ENTERED":
+        "En attente de QA",
+    "jam.ad.status.ACCEPTED":
+        "QA validé",
+    "jam.ad.status.RETURNED":
+        "Renvoyé",
+    "jam.ad.status.WITHDRAWN":
+        "Retiré",
+    "jam.ad.saveJudges":
+        "Enregistrer les notes du jury",
+    "jam.ad.accept":
+        "Valider le QA du jam",
+    "jam.ad.return":
+        "Renvoyer",
+    "jam.ad.compute":
+        "Calculer les scores",
+    "jam.ad.publish":
+        "Publier",
+    "jam.ad.confirmPublish":
+        "Publier les résultats ? Les scores ne pourront plus changer. La page du jam les affiche à partir du {day}.",
+    "jam.ad.scoredAt":
+        "Dernier calcul : {at}",
+    "jam.ad.publishedAt":
+        "Publié : {at}",
+    "jam.ad.metrics":
+        "{players} joueurs · moy. {minutes} min · D1 {d1} % · D7 {d7} % · taux de jeu {rate} %",
+    "jam.ad.final":
+        "Score du jam {score} · données {metrics}",
+    "jam.ad.unranked":
+        "Moins de {min} joueurs : hors classement des données, le jury peut encore le choisir.",
+    "jam.ad.unjudged":
+        "Pas encore noté",
+    "jam.ad.error":
+        "Impossible : {code}",
+    "jam.ad.page":
+        "Page du jam",
+    "jam.card.full":
+        "Thème « {theme} ». Complet ; l’étagère ouvre le {date}.",
+    "jam.ad.judge.judgeScore":
+        "Beauté, clarté, bienveillance",
+    "jam.ad.judge.themeScore":
+        "Dans le thème",
+    "jam.ad.judge.title":
+        "Vos notes (0–100)",
+    "jam.ad.judge.average":
+        "Moyenne de {n} jurés : {judge} · thème {theme}",
 };
 
 export default fr;

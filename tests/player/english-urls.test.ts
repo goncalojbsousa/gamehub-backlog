@@ -45,6 +45,7 @@ const APPROVED = new Set(
     taxi head top
     engine
     forest reveal grid animal shapes word words
+    jam jams entries compute publish
     starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );
 

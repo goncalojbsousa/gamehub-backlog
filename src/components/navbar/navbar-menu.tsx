@@ -1,12 +1,13 @@
 'use client'
 
 import Link from "@/src/components/locale-link";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { HomeIcon } from "@/src/components/svg/navigation/home-icon";
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { PlayIcon } from "@/src/components/svg/navigation/play-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NAV_ITEMS, type NavHref } from "@/src/lib/activeNav";
+import { jamPath, jamsShown } from "@/src/lib/jams/rules";
 import ThemeToggle from "@/src/components/theme-toggle";
 import ChipMenu from "@/src/components/navbar/chip-menu";
 
@@ -56,6 +57,8 @@ export default function NavbarMenu({
     const panel = useRef<HTMLDivElement>(null);
     // On one of Chip's pages his group is open already.
     const [chipOpen, setChipOpen] = useState(active === '/chip');
+    // Docs 70, 73 · the game jams on now, right under "Sự kiện" (this panel only draws in the browser).
+    const [jams] = useState(() => jamsShown(new Date()));
 
     useEffect(() => {
         const outside = (e: MouseEvent) => {
@@ -106,8 +109,8 @@ export default function NavbarMenu({
                                 {chipOpen ? <ChipMenu variant="group" id="chip-menu-group" onDone={() => onClose()} /> : null}
                             </div>
                         ) : (
+                            <Fragment key={item.href}>
                             <Link
-                                key={item.href}
                                 href={item.href}
                                 onClick={() => onClose()}
                                 aria-current={item.href === active ? 'page' : undefined}
@@ -123,6 +126,15 @@ export default function NavbarMenu({
                                     t(item.label)
                                 )}
                             </Link>
+                            {item.href === '/events'
+                                ? jams.map((jam) => (
+                                      <Link key={jam.slug} href={jamPath(jam)} onClick={() => onClose()} data-testid="menu-jam" className={`${row} font-medium text-color_text hover:bg-color_hover`}>
+                                          <span aria-hidden="true" className="me-3 flex h-5 w-5 shrink-0 items-center justify-center text-sm">{jam.emoji}</span>
+                                          {t(jam.copy.name)}
+                                      </Link>
+                                  ))
+                                : null}
+                            </Fragment>
                         ),
                     )}
                 </div>
