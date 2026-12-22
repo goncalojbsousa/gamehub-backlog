@@ -102,7 +102,8 @@
     }
 
     function layout() {
-        var stage = $('stage'), w = stage.clientWidth - 16, h = stage.clientHeight - 12;
+        var stage = $('stage'), w = stage.clientWidth - 16, h = stage.clientHeight - 12, o = $('orbs');
+        if (o && !o.hidden) h -= o.offsetHeight + 6; // materials chapter: the orbs sit right under the board
         if (getComputedStyle($('strip')).display !== 'none') strip();
         B = Math.max(200, Math.floor(Math.min(w, h / RATIO)));
         BH = Math.round(B * RATIO);
@@ -129,6 +130,15 @@
             if (l.closed) c.closePath();
             c.stroke();
         });
+        // Materials chapter: the pattern stays off the animal; the seams between materials are drawn instead.
+        if (pic.cut) {
+            var rub = function (polys) {
+                c.globalCompositeOperation = 'destination-out'; c.beginPath();
+                polys.forEach(function (poly) { poly.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0] * s, q[1] * s); }); c.closePath(); });
+                c.fill('nonzero'); c.globalCompositeOperation = 'source-over';
+            }, lines = function (list) { list.forEach(function (l) { c.beginPath(); for (var j = 0; j < l.p.length; j += 2) c[j ? 'lineTo' : 'moveTo'](l.p[j] * s, l.p[j + 1] * s); c.stroke(); }); };
+            rub(pic.shape.solid); lines(pic.panes); rub(pic.cut); lines(pic.seams);
+        }
         // Outline: a stroke twice the line width, with the inside rubbed out, so it sits just outside the fill.
         var o = document.createElement('canvas'); o.width = px; o.height = py;
         var oc = o.getContext('2d');
@@ -146,7 +156,7 @@
         // Like stained glass: the pattern keeps running through the animal as thin cream lines.
         var sc = silCv.getContext('2d');
         sc.clearRect(0, 0, px, py);
-        if (rmat) M.drawAnimal(sc, level, 0, { page: true, scale: s, fill: M.fillFor(sc) });
+        if (rmat) M.drawAnimal(sc, level, 0, { page: true, scale: s, fill: M.fillFor(sc, level) });
         else C.drawAnimal(sc, level, 0, { page: true, scale: s });
     }
 
@@ -378,8 +388,10 @@
     // ─── Touch ───────────────────────────────────────────────────────────────
     var drag = null; // { mode: 'fill' | 'erase' | 'wait', first, moved }
     function gridAt(e) {
-        var r = board.getBoundingClientRect();
-        return [(e.clientX - r.left) / r.width * N, (e.clientY - r.top) / r.height * NH];
+        // The frame shakes after a slip (FX.shake moves it a few pixels): read the board where it rests.
+        var r = board.getBoundingClientRect(), t = getComputedStyle(frame).transform, m = t && t !== 'none' ? /matrix\(([^)]+)\)/.exec(t) : null;
+        var sx = m ? +m[1].split(',')[4] || 0 : 0, sy = m ? +m[1].split(',')[5] || 0 : 0;
+        return [(e.clientX - r.left + sx) / r.width * N, (e.clientY - r.top + sy) / r.height * NH];
     }
     function regionAt(g) { return C.areaAt(pic, g[0], g[1], 15); }
     function fillArea(id, g, e) {
@@ -387,7 +399,7 @@
         if (rmat && rmat[id] !== MU.sel) return MU.wrong(id, g, e);
         filled[id] = 1; left--;
         var c = rgb(rmat ? M.MATS[rmat[id]].flat : ch.ink);
-        paint(id, g[0], g[1], [c[0], c[1], c[2], 255], function () { if (filled[id]) edges(id, true); }, rmat ? rmat[id] : -1);
+        paint(id, g[0], g[1], [c[0], c[1], c[2], 255], function () { if (filled[id]) edges(id, true); }, rmat ? id : -1);
         if (rmat) MU.after();
         var rg = pic.regions[id];
         pops.push({ x: rg.dot[0] / N * B, y: rg.dot[1] / N * B, t: performance.now() });
@@ -399,7 +411,7 @@
         if (!filled[id]) return;
         filled[id] = 0; left++;
         edges(id, false);
-        paint(id, g[0], g[1], null, null, rmat ? rmat[id] : -1);
+        paint(id, g[0], g[1], null, null, rmat ? id : -1);
         if (rmat) MU.orbs();
         $('dotsLeft').textContent = left;
         FX.sound('drop');
@@ -463,7 +475,7 @@
         pic.regions.forEach(function (rg) {
             if (!rg.inside || rg.need) return;
             var cc = rmat ? rgb(M.MATS[rmat[rg.id]].flat) : c;
-            paint(rg.id, rg.dot ? rg.dot[0] : rg.cx, rg.dot ? rg.dot[1] : rg.cy, [cc[0], cc[1], cc[2], 255], function () { edges(rg.id, true); }, rmat ? rmat[rg.id] : -1);
+            paint(rg.id, rg.dot ? rg.dot[0] : rg.cx, rg.dot ? rg.dot[1] : rg.cy, [cc[0], cc[1], cc[2], 255], function () { edges(rg.id, true); }, rmat ? rg.id : -1);
         });
         revealAt = performance.now();
         need();
@@ -566,7 +578,7 @@
             c.fillText('?', w / 2, w / 2 + w * 0.03);
             return;
         }
-        if (isMat(lv) && M) M.drawAnimal(c, lv, w, { fill: M.fillFor(c) });
+        if (isMat(lv) && M) M.drawAnimal(c, lv, w, { fill: M.fillFor(c, lv) });
         else if (!isMat(lv)) C.drawAnimal(c, lv, w);
     }
     function result(score, stars, hearts, sec, record, prev) {

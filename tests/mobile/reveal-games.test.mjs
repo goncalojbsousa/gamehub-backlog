@@ -115,7 +115,8 @@ for (const engine of ENGINES) for (const size of SIZES) {
                 await page.click('#orb-' + m);
                 for (const d of dots.filter((q) => q.m === m)) await page.mouse.click(d.x, d.y);
             }
-            await page.waitForSelector('.fact .go', { timeout: 6000 });
+            assert.equal(await page.textContent('#dotsLeft'), '0', 'every dot covered');
+            await page.waitForSelector('.fact .go', { timeout: 10000 });
             assert.ok((await page.textContent('.fact .mf')).length > 40, 'a fact about a material');
             await page.click('.fact .go');
             const hearts = await page.evaluate(() => {

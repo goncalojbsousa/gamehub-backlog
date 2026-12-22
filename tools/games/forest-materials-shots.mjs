@@ -121,8 +121,8 @@ for (const [name, query] of [['all-pictures', ''], ['all-pictures-tex-off', '&te
     await page.goto(BASE + '/g/forest-reveal.html?materials=0' + query);
     await page.waitForTimeout(600);
     if (!query) {
-        await page.evaluate(() => ForestMat.loadTextures([0, 1, 2, 3, 4, 5], () => {}));
-        await page.waitForFunction(() => window.G9KTex && G9KTex.stats().made >= 6 && G9KTex.stats().queued === 0, null, { timeout: 20000 });
+        await page.evaluate(() => ForestCore.MAT_LEVELS.forEach((lv) => ForestMat.loadTextures(lv, [0, 1, 2, 3, 4, 5], () => {})));
+        await page.waitForFunction(() => window.G9KTex && G9KTex.stats().made >= 10 && G9KTex.stats().queued === 0, null, { timeout: 30000 });
     }
     await page.evaluate(() => {
         const L = ForestCore.MAT_LEVELS, S = 300, pad = 16, lab = 64, cols = 3;
@@ -135,7 +135,7 @@ for (const [name, query] of [['all-pictures', ''], ['all-pictures-tex-off', '&te
             const ox = pad + (i % cols) * (S + pad), oy = pad + Math.floor(i / cols) * (S + pad + lab), ch = ForestCore.chapter(lv.chapter);
             const t = document.createElement('canvas'); t.width = t.height = S; const tc = t.getContext('2d');
             tc.fillStyle = ch.paper; tc.fillRect(0, 0, S, S);
-            ForestMat.drawAnimal(tc, lv, S, { fill: ForestMat.fillFor(tc) });
+            ForestMat.drawAnimal(tc, lv, S, { fill: ForestMat.fillFor(tc, lv) });
             x.drawImage(t, ox, oy);
             const a = ForestCore.animal(lv.animal), art = ForestMat.art(lv);
             const mats = [...new Set(ForestMat.partMats(lv))].map((m) => ForestMat.MATS[m].vi).join(', ');

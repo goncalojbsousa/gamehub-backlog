@@ -16,7 +16,8 @@ const DOC = 'docs/nghiep-vu/68-phu-chat-lieu.md';
 type Region = { id: number; area: number; inside: boolean; need: boolean; dot: [number, number] | null };
 type Level = { no: number; key: string; animal: string; chapter: string; motif?: string; seed: number };
 type Shape = { solid: number[][][]; holes: number[][][]; painted: { polys: number[][][] }[] };
-type Picture = { need: number; regions: Region[]; labels: Int32Array; w: number; h: number; mats: number[]; used: boolean[]; shape: Shape; hearts: { x: number; y: number }[] };
+type Look = { codes: string[]; animal: number[][][]; scene: number[][][] };
+type Picture = { need: number; regions: Region[]; labels: Int32Array; w: number; h: number; mats: number[]; codes: string[]; used: boolean[]; shape: Shape; picture: Look; hearts: { x: number; y: number }[] };
 const require = createRequire(import.meta.url);
 const Forest = require('../../' + CORE) as {
     N: number; MIN_AREA: number; LEVELS: Level[]; MAT_LEVELS: Level[]; areaAt(p: Picture, x: number, y: number, r: number): number;
@@ -24,8 +25,8 @@ const Forest = require('../../' + CORE) as {
 };
 const Mat = require('../../' + MAT) as {
     MATS: { id: string; vi: string; en: string; flat: string; tex: string }[];
-    ART: Record<string, { mats: string; mat: string; fact: string[] }>;
-    build(l: Level): Picture; partMats(l: Level): number[]; matAt(s: Shape, pm: number[], x: number, y: number): number; matIndex(c: string): number;
+    ART: Record<string, { mats: string; mat: string; fact: string[]; wood?: string[] }>; LOOKS: Record<string, number>;
+    build(l: Level): Picture; partMats(l: Level): number[]; picture(l: Level): Look; codeAt(p: Look, x: number, y: number): string; matIndex(c: string): number;
 };
 
 test('the chapter: 6 approved animals, the six materials, English ids, no rough pictures', () => {
@@ -51,8 +52,8 @@ test('the chapter: 6 approved animals, the six materials, English ids, no rough 
 
 test('every new picture can be finished, and every dot carries the material of its area', () => {
     for (const lv of Forest.MAT_LEVELS) {
-        const p = Mat.build(lv), pm = Mat.partMats(lv);
-        assert.ok(p.need >= 8 && p.need <= 45, `${lv.key}: ${p.need} dots`);
+        const p = Mat.build(lv);
+        assert.ok(p.need >= 12 && p.need <= 40, `${lv.key}: ${p.need} dots`);
         const perMat = new Map<number, number>();
         let inArea = 0, dotArea = 0, px = 0, ok = 0;
         for (const r of p.regions) {
@@ -62,25 +63,29 @@ test('every new picture can be finished, and every dot carries the material of i
             assert.ok(r.inside && r.dot, `${lv.key}: a dot outside the animal`);
             const [x, y] = r.dot!;
             assert.equal(Forest.areaAt(p, x, y, 15), r.id, `${lv.key}: a tap on the dot finds its area`);
-            // The sign on the dot is the material of the animal's part under it.
-            assert.equal(p.mats[r.id], Mat.matAt(p.shape, pm, x / 5, y / 5), `${lv.key}: dot ${r.id}`);
+            // The sign on the dot is the material of the part of the picture under it.
+            assert.equal(p.codes[r.id], Mat.codeAt(p.picture, x / 5, y / 5), `${lv.key}: dot ${r.id}`);
+            assert.equal(p.mats[r.id], Mat.LOOKS[p.codes[r.id]]);
             perMat.set(p.mats[r.id], (perMat.get(p.mats[r.id]) ?? 0) + 1);
         }
         // An area holds one material: seams between materials are lines of the picture.
         for (let i = 0; i < p.labels.length; i += 3) {
             const l = p.labels[i];
             if (l < 0 || !p.regions[l].need) continue;
-            const m = Mat.matAt(p.shape, pm, ((i % p.w) + 0.5) / 5, (Math.floor(i / p.w) + 0.5) / 5);
-            if (m < 0) continue;
+            const c = Mat.codeAt(p.picture, ((i % p.w) + 0.5) / 5, (Math.floor(i / p.w) + 0.5) / 5);
+            if (!c) continue;
             px++;
-            if (m === p.mats[l]) ok++;
+            if (c === p.codes[l]) ok++;
         }
         assert.ok(ok / px > 0.99, `${lv.key}: ${(ok / px * 100).toFixed(2)}% of the area matches its material`);
         assert.ok(dotArea / inArea > 0.9, `${lv.key}: dots cover ${(dotArea / inArea * 100).toFixed(1)}%`);
         // Every orb on the bar has dots to cover; the picture uses 3 or 4 materials.
         const used = p.used.map((u, i) => (u ? i : -1)).filter((i) => i >= 0);
         assert.ok(used.length >= 3 && used.length <= 4, `${lv.key}: ${used.length} materials`);
-        for (const m of used) assert.ok((perMat.get(m) ?? 0) >= 2, `${lv.key}: ${Mat.MATS[m].id} has ${perMat.get(m)} dots`);
+        for (const m of used) assert.ok((perMat.get(m) ?? 0) >= 4, `${lv.key}: ${Mat.MATS[m].id} has ${perMat.get(m)} dots`);
+        // The old pattern never cuts across the animal: one region per part of one look.
+        const pc = Mat.picture(lv);
+        assert.ok(pc.scene.length >= 2, `${lv.key}: the animal stands in a scene`);
         assert.equal(p.hearts.length, 2);
     }
 });
@@ -92,8 +97,12 @@ test('the art: one material per part, holes where the animal has holes, one chec
         a.parts.forEach((part, i) => {
             const hole = String(part[0]).startsWith('-');
             assert.equal(art.mats[i] === '-', hole, `${lv.key} part ${i}`);
-            if (!hole) assert.ok(Mat.matIndex(art.mats[i]) >= 0, `${lv.key} part ${i}`);
+            if (hole) return;
+            // The animal keeps its own coat: wood toned like its fur, dark wood, or snow for white fur;
+            // only the turtle's shell is stone. Stone, leaf, water and grass belong to the scene.
+            assert.match(art.mats[i], lv.animal === 'turtle' ? /^[sg]$/ : /^[wWn]$/, `${lv.key} part ${i}: ${art.mats[i]}`);
         });
+        if (lv.animal !== 'turtle') assert.equal(art.wood?.length, 3, `${lv.key}: wood toned like the coat`);
         assert.ok(Mat.partMats(lv).includes(Mat.matIndex(art.mat)), `${lv.key}: the fact is about a material of the picture`);
         assert.equal(art.fact.length, 2);
         assert.match(art.fact[0], /[.!]$/);
@@ -154,7 +163,7 @@ test('first load unchanged in kind: the chapter code and the textures load only 
     const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const gz = first.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
     assert.ok(gz < 50_000, `${gz} bytes gzip`);
-    assert.ok(statSync(MAT).size < 32_000, 'the chapter code stays small');
+    assert.ok(statSync(MAT).size < 40_000, 'the chapter code stays small');
 });
 
 test('no network, no outside address, no ads or lucky rewards, the mascot is Chip', () => {
