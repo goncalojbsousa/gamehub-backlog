@@ -1,6 +1,6 @@
 # 84 · Chip Trồng Vườn Đậu (Pea Garden): lai đậu Hà Lan, học di truyền lớp 12
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7). Kiến thức **chờ tiến sĩ xác nhận** (tài liệu [84b](84b-pea-garden-sources.md)); phiên kiểm chứng đã soát 20 câu, 4 câu cần sửa đã sửa.
+Trạng thái (22/12/2026): xong bản đầu. **Chủ dự án đã duyệt ảnh và tên** (22/12/2026, phiên cha báo lại). Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7). Kiến thức **chờ tiến sĩ xác nhận** (tài liệu [84b](84b-pea-garden-sources.md)); phiên kiểm chứng đã soát 20 câu, 4 câu cần sửa đã sửa.
 
 | | |
 | --- | --- |
@@ -8,7 +8,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Thể loại | Vườn tự cho hạt (idle) kết hợp giải đố suy luận. Xếp vào `puzzle` |
 | Kỹ năng | LOGIC (suy ra kiểu gene), phụ MATH (tỉ lệ, xác suất) |
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng. Ký hiệu gene dùng Atkinson Hyperlegible (SIL OFL 1.1), chữ l có đuôi nên không lẫn với chữ I |
-| Tên đề xuất | **Chip Trồng Vườn Đậu** (Chip and the Pea Garden), đang dùng. Hai tên khác: **Chip Lai Đậu Hà Lan** (Chip Breeds Peas), **Chip Và Hạt Đậu Nhăn** (Chip and the Wrinkled Pea) |
+| Tên đã duyệt | **Chip Trồng Vườn Đậu** (Chip and the Pea Garden). Đã cân nhắc và bỏ: **Chip Lai Đậu Hà Lan** (Chip Breeds Peas), **Chip Và Hạt Đậu Nhăn** (Chip and the Wrinkled Pea) |
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -153,7 +153,7 @@ Tự nhận xét:
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và tên game.
+1. So ảnh với game top cùng thể loại (mục 7).
 2. Tiến sĩ sinh học đọc tài liệu 84b.
 3. Đối chiếu số bài với sách in.
 4. Thử với người thật trong 5 phút đầu, trên một điện thoại tầm trung.
