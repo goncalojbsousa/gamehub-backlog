@@ -110,6 +110,10 @@ Tiến độ trên máy (cookie `g9k_forest`, `g9k_grid`) lưu theo **id ổn đ
 
 Mỗi con (kể cả các con đã bỏ khỏi danh sách tranh, dữ liệu vẫn giữ) một câu, chọn điều đã được ghi nhận rộng rãi, viết thận trọng (không con số gây tranh cãi): cá thở bằng mang; cáo đỏ nghe được chuột dưới tuyết; răng cửa thỏ mọc suốt đời; sóc quên hạt thành cây; nhím gai cuộn tròn; gấu nâu thính mũi; gạc nai rụng và mọc lại mỗi năm; lông cừu mọc liên tục; chất nhờn của ốc sên; ria mèo; bướm nếm bằng chân; gà trống gáy theo đồng hồ sinh học; ngựa ngủ đứng nhờ khớp chân tự khoá; dầu lông vịt; mai rùa liền xương sống; râu cá chép; thiên nga sống đôi; cò rình cá; đệm móng dê núi; mắt đại bàng; bầy sói là gia đình; bò Tây Tạng sống trên 4.000 m; đuôi báo tuyết; cua bò ngang; cá heo là thú thở bằng phổi; bạch tuộc ba tim, máu xanh lam; cá ngựa bố mang trứng; lớp mỡ của hải cẩu.
 
+### 2.7. Chương "Phủ chất liệu" (22/12/2026)
+
+Chủ dự án chọn hướng A của tài liệu 67: thêm chương thứ bảy, 6 tranh, các vùng phủ bằng vân chất liệu (gỗ, đá, lá, nước, cỏ, tuyết) từ bộ vân chung, thẻ kiến thức thêm một câu về chất liệu. Chi tiết, số liệu tải và cách đọc tỉ lệ chọn chương: [tài liệu 68](68-phu-chat-lieu.md).
+
 ## 3. Game B: Chip Tranh Ô Số
 
 ### 3.1. Cách chơi

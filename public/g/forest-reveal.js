@@ -12,8 +12,22 @@
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var CH_NAMES = {
         practice: ['Trang tập', 'Practice'], forest: ['Rừng', 'Forest'], meadow: ['Đồng cỏ', 'Meadow'],
-        river: ['Sông', 'River'], mountain: ['Núi', 'Mountain'], sea: ['Biển', 'Sea'],
+        river: ['Sông', 'River'], mountain: ['Núi', 'Mountain'], sea: ['Biển', 'Sea'], materials: ['Phủ chất liệu', 'Materials'],
     };
+    // The materials chapter (doc 68): its code and textures load only when it opens.
+    var M = null, MU = null;
+    function isMat(lv) { return !!lv && lv.chapter === 'materials'; }
+    function listOf(lv) { return isMat(lv) ? C.MAT_LEVELS : C.LEVELS; }
+    /** The first open picture of the chapter not solved yet. */
+    function openMat() { start(C.MAT_LEVELS.filter(function (l) { return !saved[l.key] && unlocked(l); })[0] || C.MAT_LEVELS[0]); }
+    function withMat(cb) {
+        if (M) return cb();
+        var s = document.createElement('script');
+        s.src = 'forest-reveal-materials.js';
+        s.onload = function () { M = window.ForestMat; MU = M.ui(G); cb(); };
+        s.onerror = function () { coach(T('Chưa mở được chương này, thử lại sau.', 'This chapter could not open; try again later.')); };
+        document.head.appendChild(s);
+    }
     function chName(id) { var n = CH_NAMES[id]; return T(n[0], n[1]); }
     function animalName(id) { var a = C.animal(id); return T(a.vi, a.en); }
     function today() {
@@ -24,7 +38,7 @@
     // ─── Saved on this device: best score, stars and hearts of every picture (cookie for /g/ only) ───
     var COOKIE = 'g9k_forest';
     var KNOWN = {};
-    C.LEVELS.forEach(function (l) { KNOWN[l.key] = true; });
+    C.LEVELS.concat(C.MAT_LEVELS).forEach(function (l) { KNOWN[l.key] = true; });
     function loadSave() {
         var m = new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]*)').exec(document.cookie), out = {};
         if (!m) return out;
@@ -48,13 +62,14 @@
         return rec;
     }
     function doneCount() { var n = 0; C.LEVELS.forEach(function (l) { if (saved[l.key]) n++; }); return n; }
-    function unlocked(no) {
+    /** Solving picture k opens up to k+3, within its own list (the materials chapter has its own). */
+    function unlocked(lv) {
         var top = -1;
-        C.LEVELS.forEach(function (l) { if (saved[l.key]) top = Math.max(top, l.no); });
-        return no <= top + 3;
+        listOf(lv).forEach(function (l) { if (saved[l.key]) top = Math.max(top, l.no); });
+        return lv.no <= top + 3;
     }
     function nextLevel() {
-        for (var i = 0; i < C.LEVELS.length; i++) if (!saved[C.LEVELS[i].key] && unlocked(i)) return i;
+        for (var i = 0; i < C.LEVELS.length; i++) if (!saved[C.LEVELS[i].key] && unlocked(C.LEVELS[i])) return i;
         return 1;
     }
 
@@ -64,6 +79,7 @@
     var found = [false, false], heartStart = 0, heartHint = [0, 0], coloredMs = 0;
     var clock = Clock(function (ms) { $('time').textContent = clockText(Math.floor(ms / 1000)); });
     var order = null, offs = null, boxes = null; // pixels of every area, grouped
+    var rmat = null; // materials chapter: the material of every area (the orbs and fill layers live in forest-reveal-materials.js)
 
     // ─── Canvas ──────────────────────────────────────────────────────────────
     var board = $('board'), frame = $('frame'), ctx = board.getContext('2d');
@@ -130,7 +146,8 @@
         // Like stained glass: the pattern keeps running through the animal as thin cream lines.
         var sc = silCv.getContext('2d');
         sc.clearRect(0, 0, px, py);
-        C.drawAnimal(sc, level, 0, { page: true, scale: s });
+        if (rmat) M.drawAnimal(sc, level, 0, { page: true, scale: s, fill: M.fillFor(sc) });
+        else C.drawAnimal(sc, level, 0, { page: true, scale: s });
     }
 
     function heartPath(c, x, y, r) {
@@ -150,6 +167,7 @@
         }
         ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(fillCv, 0, 0, B, BH);
+        if (rmat) MU.draw(ctx, B, BH);
         ctx.globalAlpha = 1 - 0.62 * reveal;
         ctx.drawImage(lineCv, 0, 0, B, BH);
         ctx.globalAlpha = 1;
@@ -165,10 +183,11 @@
         }
         // Dots still to colour.
         if (phase === 'color') {
-            var rd = Math.max(2.8, 0.78 * k);
+            var rd = Math.max(2.8, 0.78 * k), rb = Math.max(6.5, Math.min(10, 1.2 * k));
             pic.regions.forEach(function (rg) {
                 if (!rg.need || filled[rg.id]) return;
                 var x = rg.dot[0] / N * B, y = rg.dot[1] / N * B;
+                if (rmat) return M.drawIcon(ctx, rmat[rg.id], x, y, rmat[rg.id] === MU.sel ? rb * 1.12 : rb, rmat[rg.id] === MU.sel ? ch.accent : null);
                 ctx.beginPath(); ctx.arc(x, y, rd + 1.2, 0, 7); ctx.fillStyle = ch.paper; ctx.fill();
                 ctx.beginPath(); ctx.arc(x, y, rd, 0, 7); ctx.fillStyle = ch.accent; ctx.fill();
             });
@@ -207,6 +226,7 @@
     }
 
     function frameLoop(now) {
+        if (!pic) { raf = 0; return; }
         if (pops.some(function (p) { return p.text; })) dirty = true;
         raf = 0;
         var busy = stepAnims(now);
@@ -218,6 +238,13 @@
     }
     function need() { if (!raf && !document.hidden) raf = requestAnimationFrame(frameLoop); }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { dirty = true; need(); } });
+
+    /** What the materials chapter's code may see and do in this screen. */
+    var G = {
+        get pic() { return pic; }, get level() { return level; }, get filled() { return filled; }, get phase() { return phase; },
+        board: board, ctx: ctx, T: T, FX: FX, coach: coach, miss: function (id, g, e) { miss(id, g, e); },
+        redraw: function () { if (pic) drawLines(); dirty = true; need(); },
+    };
 
     // ─── Areas: pixel lists and the spreading fill ───────────────────────────
     var edge = null, edgeOffs = null, cover2 = null; // ink pixels next to each area, and how many coloured areas cover each
@@ -275,19 +302,18 @@
         var b = boxes[id], e = [Math.max(0, b[0] - 2), Math.max(0, b[1] - 2), Math.min(N - 1, b[2] + 2), Math.min(NH - 1, b[3] + 2)];
         dirtyBox = dirtyBox ? [Math.min(dirtyBox[0], e[0]), Math.min(dirtyBox[1], e[1]), Math.max(dirtyBox[2], e[2]), Math.max(dirtyBox[3], e[3])] : e;
     }
-    function paint(id, x, y, color, done) {
+    function paint(id, x, y, color, done, layer) {
         var b = boxes[id];
         var far = Math.max(Math.hypot(b[0] - x, b[1] - y), Math.hypot(b[2] - x, b[1] - y), Math.hypot(b[0] - x, b[3] - y), Math.hypot(b[2] - x, b[3] - y));
         anims = anims.filter(function (a) { return a.id !== id; });
-        anims.push({ id: id, x: x, y: y, r: reduce ? far + 1 : 0, far: far + 1, color: color, start: performance.now(), done: done });
+        anims.push({ id: id, x: x, y: y, r: reduce ? far + 1 : 0, far: far + 1, color: color, start: performance.now(), done: done, layer: layer >= 0 ? layer : -1 });
         need();
     }
     function stepAnims(now) {
         if (!anims.length) return false;
-        var data = fillImg.data;
         anims.forEach(function (a) {
             a.r = reduce ? a.far : Math.min(a.far, (now - a.start) * 0.9 + 4); // grid pixels per ms
-            var r2 = a.r * a.r, c = a.color;
+            var r2 = a.r * a.r, c = a.color, L = a.layer >= 0 ? MU.layer(a.layer) : null, data = L ? L.img.data : fillImg.data;
             for (var j = offs[a.id]; j < offs[a.id + 1]; j++) {
                 var p = order[j], px = p % N, py = (p - px) / N, dx = px - a.x, dy = py - a.y;
                 if (dx * dx + dy * dy <= r2) {
@@ -296,6 +322,7 @@
                 }
             }
             var b = boxes[a.id];
+            if (L) return MU.touched(L, b);
             dirtyBox = dirtyBox ? [Math.min(dirtyBox[0], b[0]), Math.min(dirtyBox[1], b[1]), Math.max(dirtyBox[2], b[2]), Math.max(dirtyBox[3], b[3])] : b.slice();
         });
         var finished = anims.filter(function (a) { return a.r >= a.far; });
@@ -310,27 +337,31 @@
         clock.stop();
     }
     function start(lv) {
+        if (isMat(lv) && !M) return withMat(function () { start(lv); });
         quit();
         level = lv; dailyKey = lv.date ? 'd' + lv.date.replace(/-/g, '') : null;
         ch = C.chapter(lv.chapter);
         var root = document.documentElement.style;
         root.setProperty('--paper', ch.paper); root.setProperty('--ink', ch.ink); root.setProperty('--tint', ch.tint); root.setProperty('--accent', ch.accent);
-        pic = C.build(lv);
+        pic = isMat(lv) ? M.build(lv) : C.build(lv);
+        rmat = isMat(lv) ? pic.mats : null;
         filled = new Uint8Array(pic.regions.length);
         left = pic.need; mistakes = 0; phase = 'color'; found = [false, false]; heartHint = [0, 0];
         reveal = 0; revealAt = 0; anims = []; pops = [];
         fillImg = fctx.createImageData(N, NH); fctx.clearRect(0, 0, N, NH); dirtyBox = null; cover2 = new Uint8Array(N * NH); edgeOn = null;
         index();
         clock.stop(); $('time').textContent = '0:00';
-        $('chapName').textContent = lv.date ? T('Tranh của ngày', 'Picture of the day') : chName(lv.chapter) + ' · ' + T('Tranh ', 'Picture ') + lv.no;
+        $('chapName').textContent = lv.date ? T('Tranh của ngày', 'Picture of the day') : chName(lv.chapter) + ' · ' + T('Tranh ', 'Picture ') + (isMat(lv) ? lv.no + 1 : lv.no);
         $('lvName').textContent = '? ? ?';
         $('dotsLeft').textContent = left; $('miss').textContent = '0'; $('miss').classList.remove('bad');
         $('bSkip').hidden = true; $('bDaily').hidden = false;
         $('banner').classList.remove('on');
         var oldCard = frame.querySelector('.fact'); if (oldCard) oldCard.remove();
-        coach(lv.no === 0 && !lv.date
+        coach(rmat ? MU.intro()
+            : lv.no === 0 && !lv.date
             ? T('Chạm vào vùng có <b>chấm cam</b> để tô. Kéo ngón tay để tô liền nhiều vùng.', 'Tap every area with an <b>orange dot</b>. Drag to colour several at once.')
             : T('Tô mọi vùng có <b>chấm</b>, để trắng vùng không chấm. Con gì đang trốn?', 'Colour every area with a <b>dot</b>, leave the rest. Who is hiding?'));
+        if (MU && MU.start()) layout();
         drawLines();
         dirty = true; need();
         side();
@@ -353,9 +384,11 @@
     function regionAt(g) { return C.areaAt(pic, g[0], g[1], 15); }
     function fillArea(id, g, e) {
         if (filled[id]) return;
+        if (rmat && rmat[id] !== MU.sel) return MU.wrong(id, g, e);
         filled[id] = 1; left--;
-        var c = rgb(ch.ink);
-        paint(id, g[0], g[1], [c[0], c[1], c[2], 255], function () { if (filled[id]) edges(id, true); });
+        var c = rgb(rmat ? M.MATS[rmat[id]].flat : ch.ink);
+        paint(id, g[0], g[1], [c[0], c[1], c[2], 255], function () { if (filled[id]) edges(id, true); }, rmat ? rmat[id] : -1);
+        if (rmat) MU.after();
         var rg = pic.regions[id];
         pops.push({ x: rg.dot[0] / N * B, y: rg.dot[1] / N * B, t: performance.now() });
         FX.sound('tap');
@@ -366,7 +399,8 @@
         if (!filled[id]) return;
         filled[id] = 0; left++;
         edges(id, false);
-        paint(id, g[0], g[1], null);
+        paint(id, g[0], g[1], null, null, rmat ? rmat[id] : -1);
+        if (rmat) MU.orbs();
         $('dotsLeft').textContent = left;
         FX.sound('drop');
     }
@@ -408,6 +442,7 @@
         if (drag.mode === 'wait') drag.mode = 'fill'; // a drag that starts off the dots only paints dots
         var rg = pic.regions[id];
         if (!rg.need) return;
+        if (rmat && drag.mode === 'fill' && rmat[id] !== MU.sel) return; // a drag only covers dots of the chosen material
         if (drag.mode === 'fill') fillArea(id, g, e); else eraseArea(id, g);
     });
     function up() {
@@ -425,7 +460,11 @@
         drag = null;
         // Slivers of the animal too small for a dot fill themselves.
         var c = rgb(ch.ink);
-        pic.regions.forEach(function (rg) { if (rg.inside && !rg.need) paint(rg.id, rg.dot ? rg.dot[0] : rg.cx, rg.dot ? rg.dot[1] : rg.cy, [c[0], c[1], c[2], 255], function () { edges(rg.id, true); }); });
+        pic.regions.forEach(function (rg) {
+            if (!rg.inside || rg.need) return;
+            var cc = rmat ? rgb(M.MATS[rmat[rg.id]].flat) : c;
+            paint(rg.id, rg.dot ? rg.dot[0] : rg.cx, rg.dot ? rg.dot[1] : rg.cy, [cc[0], cc[1], cc[2], 255], function () { edges(rg.id, true); }, rmat ? rmat[rg.id] : -1);
+        });
         revealAt = performance.now();
         need();
         FX.sound('win');
@@ -446,15 +485,17 @@
     }
     /** The animal's card: its picture, its name and one short true fact. Then the hearts. */
     function factCard() {
-        var a = C.animal(level.animal), card = document.createElement('div');
-        card.className = 'fact';
+        var a = C.animal(level.animal), card = document.createElement('div'), mf = rmat ? M.art(level) : null;
+        card.className = 'fact' + (mf ? ' mat' : '');
         card.setAttribute('role', 'dialog');
         card.innerHTML = '<canvas width="168" height="168"></canvas><div><small>' + T('Bạn có biết?', 'Did you know?') + '</small><b>' + animalName(level.animal) + '</b><p>' + T(a.fact[0], a.fact[1]) + '</p>' +
+            (mf ? MU.factHtml() : '') +
             '<button type="button" class="go">' + T('Tìm 2 trái tim', 'Find the 2 hearts') + ' <span aria-hidden="true">♥</span></button></div>';
         frame.appendChild(card);
         var cv = card.querySelector('canvas'), c2 = cv.getContext('2d');
         c2.fillStyle = ch.paper; c2.fillRect(0, 0, 168, 168);
-        C.drawAnimal(c2, level, 168);
+        if (mf) MU.factDraw(card, c2);
+        else C.drawAnimal(c2, level, 168);
         var go = card.querySelector('button');
         go.onclick = function () {
             card.remove();
@@ -516,7 +557,7 @@
     function miniPicture(cv, lv, solved) {
         var c = cv.getContext('2d'), w = cv.width, chp = C.chapter(lv.chapter);
         c.fillStyle = chp.paper; c.fillRect(0, 0, w, w);
-        if (!solved) {
+        if (!solved || isMat(lv) && !M) {
             // Not done yet: a few pattern-like strokes and a question mark.
             c.strokeStyle = chp.ink + '55'; c.lineWidth = Math.max(1, w / 90);
             var r = C.rng(lv.seed);
@@ -525,7 +566,8 @@
             c.fillText('?', w / 2, w / 2 + w * 0.03);
             return;
         }
-        C.drawAnimal(c, lv, w);
+        if (isMat(lv) && M) M.drawAnimal(c, lv, w, { fill: M.fillFor(c) });
+        else if (!isMat(lv)) C.drawAnimal(c, lv, w);
     }
     function result(score, stars, hearts, sec, record, prev) {
         closeCover();
@@ -546,12 +588,13 @@
         go.onclick = function () {
             closeCover();
             if (level.date) return openPicker();
-            start(C.LEVELS[Math.min(C.LEVELS.length - 1, level.no + 1 <= C.LEVELS.length - 1 ? level.no + 1 : nextLevel())]);
+            var list = listOf(level);
+            start(level.no + 1 < list.length ? list[level.no + 1] : C.LEVELS[nextLevel()]);
         };
         again.onclick = function () { closeCover(); start(level); };
         go.focus({ preventScroll: true });
         var mine = cover;
-        Chip(function () { return cover === mine; }, 'result', { el: cover, score: score, won: true, key: dailyKey ? 'day' : 'p' + level.no, isRecord: record, best: record ? undefined : prev || undefined });
+        Chip(function () { return cover === mine; }, 'result', { el: cover, score: score, won: true, key: dailyKey ? 'day' : (isMat(level) ? 'm' : 'p') + level.no, isRecord: record, best: record ? undefined : prev || undefined });
     }
     function starTip(stars, hearts) {
         if (stars === 3) return T('Ba sao: nhanh, chính xác và tìm đủ tim.', 'Three stars: quick, careful, both hearts.');
@@ -561,6 +604,8 @@
 
     // ─── Picture picker ──────────────────────────────────────────────────────
     function openPicker() {
+        // Solved pictures of the materials chapter are drawn by its code: load it first (a small local file).
+        if (!M && C.MAT_LEVELS.some(function (l) { return saved[l.key]; })) return withMat(openPicker);
         var box = $('sheetBox');
         box.innerHTML = '<h2><span id="sheetTitle">' + T('Chọn tranh', 'Pictures') + '</span><button class="x" type="button" aria-label="' + T('Đóng', 'Close') + '">✕</button></h2>';
         var day = C.daily(today()), dk = 'd' + today().replace(/-/g, '');
@@ -568,10 +613,14 @@
         d.type = 'button'; d.className = 'card daily';
         d.innerHTML = '<i>📅</i><span><b>' + T('Tranh của ngày', 'Picture of the day') + '</b><small>' + (saved[dk] ? T('Điểm hôm nay: ', 'Today: ') + num(saved[dk].p) : T('Cùng một tranh cho mọi người hôm nay', 'The same picture for everyone today')) + '</small></span>';
         d.onclick = function () { closePicker(); start(day); };
-        var top = document.createElement('div'); top.className = 'cards'; top.appendChild(d);
+        var m = document.createElement('button'), mg = C.MAT_LEVELS.filter(function (l) { return saved[l.key]; }).length;
+        m.type = 'button'; m.className = 'card daily matc';
+        m.innerHTML = '<i>🪵</i><span><b>' + chName('materials') + ' · ' + T('Mới', 'New') + '</b><small>' + T('Gỗ, đá, lá, nước, cỏ, tuyết', 'Wood, stone, leaf, water, grass, snow') + ' · ' + mg + '/' + C.MAT_LEVELS.length + '</small></span>';
+        m.onclick = function () { closePicker(); openMat(); };
+        var top = document.createElement('div'); top.className = 'cards'; top.appendChild(d); top.appendChild(m);
         box.appendChild(top);
-        C.CHAPTERS.forEach(function (chp) {
-            var lvls = C.LEVELS.filter(function (l) { return l.chapter === chp.id; });
+        C.CHAPTERS.concat([C.chapter('materials')]).forEach(function (chp) {
+            var lvls = (chp.id === 'materials' ? C.MAT_LEVELS : C.LEVELS).filter(function (l) { return l.chapter === chp.id; });
             var got = lvls.filter(function (l) { return saved[l.key]; }).length;
             var hearts = lvls.reduce(function (n, l) { return n + (saved[l.key] ? saved[l.key].h : 0); }, 0);
             var head = document.createElement('div'); head.className = 'chap';
@@ -580,12 +629,12 @@
             var grid = document.createElement('div'); grid.className = 'cards';
             lvls.forEach(function (l) {
                 var b = document.createElement('button'), s = saved[l.key];
-                b.type = 'button'; b.className = 'card' + (level && !level.date && level.no === l.no ? ' cur' : '');
-                b.disabled = !unlocked(l.no);
-                b.setAttribute('aria-label', (s ? animalName(l.animal) : T('Tranh ', 'Picture ') + l.no) + (b.disabled ? T(' (chưa mở)', ' (locked)') : ''));
+                b.type = 'button'; b.className = 'card' + (level === l ? ' cur' : '');
+                b.disabled = !unlocked(l);
+                b.setAttribute('aria-label', (s ? animalName(l.animal) : T('Tranh ', 'Picture ') + (isMat(l) ? l.no + 1 : l.no)) + (b.disabled ? T(' (chưa mở)', ' (locked)') : ''));
                 var cv = document.createElement('canvas'); cv.width = cv.height = 160;
                 b.appendChild(cv);
-                b.insertAdjacentHTML('beforeend', '<span class="no">' + (l.no || T('Tập', 'Try')) + '</span>' + (s ? '<span class="st">' + '★★★'.slice(0, s.s) + '</span>' + (s.h ? '<span class="ht">♥' + s.h + '</span>' : '') : ''));
+                b.insertAdjacentHTML('beforeend', '<span class="no">' + (isMat(l) ? l.no + 1 : l.no || T('Tập', 'Try')) + '</span>' + (s ? '<span class="st">' + '★★★'.slice(0, s.s) + '</span>' + (s.h ? '<span class="ht">♥' + s.h + '</span>' : '') : ''));
                 miniPicture(cv, l, !!s);
                 b.onclick = function () { closePicker(); start(l); };
                 grid.appendChild(b);
@@ -611,11 +660,11 @@
             el.insertAdjacentHTML('beforeend', '<span>📅 ' + T('Tranh của ngày', 'Picture of the day') + '</span>');
             return;
         }
-        var lvls = C.LEVELS.filter(function (l) { return l.chapter === level.chapter; });
+        var lvls = listOf(level).filter(function (l) { return l.chapter === level.chapter; });
         lvls.forEach(function (l) {
             var b = document.createElement('button'), cv = document.createElement('canvas');
             b.type = 'button'; b.className = l.no === level.no ? 'cur' : '';
-            b.disabled = !unlocked(l.no);
+            b.disabled = !unlocked(l);
             b.setAttribute('aria-label', saved[l.key] ? animalName(l.animal) : T('Tranh ', 'Picture ') + (l.no || T('tập', 'practice')));
             cv.width = cv.height = 92; b.appendChild(cv);
             miniPicture(cv, l, !!saved[l.key]);
@@ -631,8 +680,8 @@
         if (getComputedStyle($('strip')).display !== 'none') strip();
         var el = $('side');
         if (getComputedStyle(el).display === 'none') return;
-        var rows = C.CHAPTERS.filter(function (c) { return c.id !== 'practice'; }).map(function (chp) {
-            var lvls = C.LEVELS.filter(function (l) { return l.chapter === chp.id; });
+        var rows = C.CHAPTERS.filter(function (c) { return c.id !== 'practice'; }).concat([C.chapter('materials')]).map(function (chp) {
+            var lvls = (chp.id === 'materials' ? C.MAT_LEVELS : C.LEVELS).filter(function (l) { return l.chapter === chp.id; });
             var got = lvls.filter(function (l) { return saved[l.key]; }).length;
             var h = lvls.reduce(function (n, l) { return n + (saved[l.key] ? saved[l.key].h : 0); }, 0);
             return '<span>' + chName(chp.id) + '</span><span>' + got + '/' + lvls.length + '</span><span>♥ ' + h + '</span>';
@@ -645,11 +694,14 @@
             '<li>' + T('Bấm hoặc kéo chuột qua các chấm để tô.', 'Click or drag across the dots.') + '</li>' +
             '<li>' + T('Bấm vào vùng đã tô để bỏ tô.', 'Click a coloured area to clear it.') + '</li>' +
             '<li>' + T('Bấm nhầm vùng không chấm: cộng 5 giây.', 'A click on an area without a dot adds 5 s.') + '</li>' +
+            (rmat ? MU.tip() : '') +
             '</ul></section>' +
             '<section><h3>' + T('Tiến độ', 'Progress') + ' · ' + doneCount() + '/' + C.LEVELS.length + '</h3><div class="prog">' + rows + '</div>' +
             (s ? '<p style="margin-top:8px">' + T('Kỷ lục tranh này: ', 'Best for this picture: ') + '<b>' + num(s.p) + '</b></p>' : '') +
-            '<button type="button" id="sPick">🗂 ' + T('Chọn tranh', 'Pictures') + '</button><button type="button" id="sDaily">📅 ' + T('Tranh của ngày', 'Picture of the day') + '</button></section>';
+            '<button type="button" id="sPick">🗂 ' + T('Chọn tranh', 'Pictures') + '</button><button type="button" id="sDaily">📅 ' + T('Tranh của ngày', 'Picture of the day') + '</button>' +
+            '<button type="button" id="sMat">🪵 ' + chName('materials') + '</button></section>';
         $('sPick').onclick = openPicker;
+        $('sMat').onclick = function () { closeCover(); openMat(); };
         $('sDaily').onclick = function () { closeCover(); start(C.daily(today())); };
     }
 
@@ -660,8 +712,9 @@
     board.setAttribute('aria-label', T('Tranh tô: chạm vào các vùng có chấm', 'Picture: tap the areas with a dot'));
     FX.soundButton(document.querySelector('.top'));
     addEventListener('resize', function () { layout(); side(); });
-    var wanted = /[?&]level=(\d+)/.exec(location.search);
-    start(C.LEVELS[wanted ? Math.min(C.LEVELS.length - 1, +wanted[1]) : nextLevel()]);
+    var wanted = /[?&]level=(\d+)/.exec(location.search), wantMat = /[?&]materials=(\d+)/.exec(location.search);
+    if (wantMat) start(C.MAT_LEVELS[Math.min(C.MAT_LEVELS.length - 1, +wantMat[1])]);
+    else start(C.LEVELS[wanted ? Math.min(C.LEVELS.length - 1, +wanted[1]) : nextLevel()]);
     layout();
     G9K.ready();
 })();
