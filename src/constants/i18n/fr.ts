@@ -6518,6 +6518,8 @@ const fr: Catalogue = {
         "Balade au marché du Jam9K de Noël",
     "badge.jamMarketXmas.desc":
         "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
+    "card.smooth":
+        "Fluide sur votre appareil",
     "xp.view.knowledge":
         "Vérification des faits",
     "xp.err.build_needed":

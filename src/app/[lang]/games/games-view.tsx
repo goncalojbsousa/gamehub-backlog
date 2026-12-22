@@ -9,6 +9,8 @@ import { useLanguage } from '@/src/context/languageContext';
 import { categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import type { HomeShelfId } from '@/src/lib/shelves/shared';
 import { CATEGORY_SORTS, type CategorySort } from '@/src/lib/shelves/category';
+import { lightFirst } from '@/src/lib/shelves/shared';
+import { useLightDevice } from '@/src/lib/device/use-light-device';
 import { FACT_CHECKED } from '@/src/lib/shelves/games-route';
 import type { TranslationKey } from '@/src/constants/translations';
 
@@ -43,6 +45,10 @@ export function GamesView({
     factChecked?: boolean;
 }) {
     const { t } = useLanguage();
+    // Doc 80: on a light device the light games of this page lead. "Mới nhất" and "Chơi nhiều" are the
+    // player's own choice of order, so they stay. globals.css (.fit-grid) paints this order from the start.
+    const lead = useLightDevice() && sort === 'q';
+    const shown = lead ? lightFirst(games) : games;
     const onlyChecked = 'shelf' in heading && heading.shelf === FACT_CHECKED;
     const label = onlyChecked ? t('kc.badge.title') : 'shelf' in heading ? t(`home.shelf.${heading.shelf}` as TranslationKey) : categoryLabel(heading.category, t);
     const subtitle = onlyChecked ? t('kc.badge.shelf') : 'shelf' in heading ? t(`home.shelf.${heading.shelf}Sub` as TranslationKey) : undefined;
@@ -103,9 +109,9 @@ export function GamesView({
                 {/* Same mobile-first grid as /play: 2 cols on a phone, growing
                     with the viewport — cards keep their 4:3 covers so the
                     rows never jump while images stream in. */}
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                    {games.map((game, i) => (
-                        <li key={game.id}>
+                <ul className={`${sort === 'q' ? 'fit-grid ' : ''}grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6`}>
+                    {shown.map((game, i) => (
+                        <li key={game.id} data-fit={game.fit}>
                             <PlayComboCard game={game} priority={i < 4} />
                         </li>
                     ))}

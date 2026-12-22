@@ -6518,6 +6518,8 @@ const ko: Catalogue = {
         "크리스마스 Jam9K 장터 나들이",
     "badge.jamMarketXmas.desc":
         "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "card.smooth":
+        "내 기기에서 부드럽게 실행돼요",
     "xp.view.knowledge":
         "지식 검증",
     "xp.err.build_needed":

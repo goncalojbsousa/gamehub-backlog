@@ -6520,6 +6520,8 @@ const vi = {
         "Đi chợ Jam9K Giáng Sinh",
     "badge.jamMarketXmas.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
+    "card.smooth":
+        "Chạy mượt trên máy bạn",
     "xp.view.knowledge":
         "Kiểm chứng kiến thức",
     "xp.err.build_needed":

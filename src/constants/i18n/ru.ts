@@ -6518,6 +6518,8 @@ const ru: Catalogue = {
         "Прогулка по ярмарке Jam9K: Рождество",
     "badge.jamMarketXmas.desc":
         "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
+    "card.smooth":
+        "Идёт плавно на вашем устройстве",
     "xp.view.knowledge":
         "Проверка фактов",
     "xp.err.build_needed":

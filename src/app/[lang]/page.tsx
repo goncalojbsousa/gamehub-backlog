@@ -1,6 +1,7 @@
 import { PROMOTED_AGE } from "@/src/data/age-ratings";
 import HomePage from "@/src/app/[lang]/home";
-import { homeShelves } from "@/src/lib/shelves/server";
+import { homeShelves, loadSpeed } from "@/src/lib/shelves/server";
+import { withFit } from "@/src/lib/shelves/weight";
 import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
 import { HOME_EXCLUDED, buildLobby, trim } from "@/src/lib/shelves/lobby";
 import { vnDay } from "@/src/lib/player/ids";
@@ -29,23 +30,27 @@ export const revalidate = 600;
 export default async function Home({ params }: { params: Promise<{ lang?: string }> }) {
   const locale = langParam(await params);
   // Without a known age (D3) the home leaves out 18+ games.
-  const [allShelves, hidden, ratings, games, verified] = await Promise.all([
+  const [allShelves, hidden, ratings, games, verified, speed] = await Promise.all([
     homeShelves(PROMOTED_AGE),
     hiddenSlugs(),
     ageRatings(),
     playableGames(),
     // S5 · S4's cached read; a failure answers [] (no row, no marks).
     expertVerifiedSlugs().catch(() => [] as string[]),
+    loadSpeed(),
   ]);
+  // Doc 80: which games are light, for the browser to use on a light device (the page is the same for everyone).
+  const fit = withFit(speed);
   // Dice games stay playable but are never offered from the home (owner, 18/12/2026).
   const shelves = {
     ...allShelves,
     // The home's cards show no description: keep them out of the page's data.
-    games: allShelves.games.map(trim),
+    games: allShelves.games.map(trim).map(fit),
     shelves: allShelves.shelves.map((s) => ({ ...s, games: s.games.filter((g) => !HOME_EXCLUDED.has(g.slug)) })),
   };
   const today = vnDay();
-  const lobby = buildLobby(today, new Set(hidden), ratings);
+  const built = buildLobby(today, new Set(hidden), ratings);
+  const lobby = { ...built, top: built.top.map(fit), together: built.together.map(fit), rows: built.rows.map((r) => ({ ...r, games: r.games.map(fit) })) };
   // A door that opens on a near-empty page is worse than no door.
   // Each season's festive row, resolved here so only playable games reach the page.
   const byId = new Map(games.map((g) => [g.id, g]));
