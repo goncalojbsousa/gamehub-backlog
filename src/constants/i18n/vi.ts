@@ -6676,6 +6676,8 @@ const vi = {
         "Chip Chăm Ruộng Lúa",
     "owngame.g9k-pea-garden.title":
         "Chip Trồng Vườn Đậu",
+    "owngame.g9k-meal-journey.title":
+        "Chip Du Lịch Trong Bụng",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -45,7 +45,7 @@ const APPROVED = new Set(
     courier display text latin vietnamese licenses fonts index
     taxi head top
     engine
-    art life pond drop rice field lens leaf cell mitosis molecule forest reveal grid animal shapes word words news page
+    art life pond drop meal rice field lens leaf cell mitosis molecule forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style

@@ -35,7 +35,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-nerve-path' in 20261222160800_own_game_nerve_path (docs/nghiep-vu/88-nerve-path.md),
  * 'g9k-heart-beat' in 20261222160700_own_game_heart_beat (docs/nghiep-vu/87-heart-beat.md),
  * 'g9k-rice-field' in 20261222185000_own_game_rice_field (docs/nghiep-vu/85-rice-field.md),
- * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md).
+ * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md),
+ * 'g9k-meal-journey' in 20261222180600_own_game_meal_journey (docs/nghiep-vu/86-meal-journey.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -280,6 +281,14 @@ export const ownGames: OwnGame[] = [
         description: 'Trồng và lai đậu Hà Lan như Mendel: đoán tỉ lệ đời con, đếm 160 cây, xem ô Punnett rồi tìm giống thuần chủng. Năm vụ đi từ một tính trạng tới liên kết gene và di truyền quần thể. Pea breeding genetics idle garden.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-meal-journey',
+        title: 'Chip Du Lịch Trong Bụng',
+        url: '/g/meal-journey/index.html',
+        image: '/g/covers/meal-journey.png',
+        description: 'Gắp từng món rồi theo chân thức ăn từ miệng tới ruột già: nhỏ đúng enzyme đúng chỗ, đánh thức mười trợ thủ, giữ đủ năm nhóm chất và nấu bữa mới. Digestive system idle game.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -376,6 +385,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-heart-beat': ['LOGIC', 'MATH'],
     'g9k-rice-field': ['LOGIC', 'MATH'],
     'g9k-pea-garden': ['LOGIC', 'MATH'],
+    'g9k-meal-journey': ['LOGIC', 'REFLEX'],
 };
 
 /**

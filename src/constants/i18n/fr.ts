@@ -6674,6 +6674,8 @@ const fr: Catalogue = {
         "Chip prend soin de la rizière",
     "owngame.g9k-pea-garden.title":
         "Chip et le jardin de petits pois",
+    "owngame.g9k-meal-journey.title":
+        "Chip en voyage dans le ventre",
 };
 
 export default fr;

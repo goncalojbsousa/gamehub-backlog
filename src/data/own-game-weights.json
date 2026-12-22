@@ -178,5 +178,11 @@
         "webgl": false,
         "fps": 45,
         "slow": 3
+    },
+    "g9k-meal-journey": {
+        "kb": 127,
+        "webgl": false,
+        "fps": 40,
+        "slow": 3
     }
 }

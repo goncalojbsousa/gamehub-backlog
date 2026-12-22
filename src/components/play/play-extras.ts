@@ -69,6 +69,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-heart-beat': { controls: ['touch', 'mouse', 'space'] },
     'g9k-rice-field': { controls: ['touch', 'mouse', 'space'] },
     'g9k-pea-garden': { controls: ['touch', 'mouse'] },
+    'g9k-meal-journey': { controls: ['touch', 'mouse'] },
 };
 
 /**

@@ -6674,6 +6674,8 @@ const ja: Catalogue = {
         "Chip の田んぼのお世話",
     "owngame.g9k-pea-garden.title":
         "Chip のえんどう豆ガーデン",
+    "owngame.g9k-meal-journey.title":
+        "Chip のおなか探検",
 };
 
 export default ja;

@@ -6674,6 +6674,8 @@ const hi: Catalogue = {
         "Chip धान के खेत की देखभाल करे",
     "owngame.g9k-pea-garden.title":
         "Chip का मटर का बाग़",
+    "owngame.g9k-meal-journey.title":
+        "Chip की पेट के अंदर सैर",
 };
 
 export default hi;

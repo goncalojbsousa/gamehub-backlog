@@ -6674,6 +6674,8 @@ const ko: Catalogue = {
         "Chip 논 돌보기",
     "owngame.g9k-pea-garden.title":
         "Chip의 완두콩 정원",
+    "owngame.g9k-meal-journey.title":
+        "Chip의 배 속 여행",
 };
 
 export default ko;
