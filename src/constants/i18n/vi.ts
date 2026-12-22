@@ -6354,6 +6354,140 @@ const vi = {
         "Chip Tranh Ô Số",
     "owngame.g9k-pond-drop.title":
         "Giọt Nước Ao",
+    "home.shelf.updated":
+        "Có bản mới cho bạn",
+    "home.updated.badge":
+        "Bản mới",
+    "home.updated.today":
+        "Hôm nay",
+    "home.updated.yesterday":
+        "Hôm qua",
+    "home.updated.daysAgo":
+        "{n} ngày trước",
+    "devlog.play.whatsNew":
+        "Có gì mới",
+    "devlog.play.version":
+        "Bản {version}",
+    "jam.christmas2026.name":
+        "Hội làm game Giáng Sinh 2026",
+    "jam.christmas2026.theme":
+        "Món quà trao tay",
+    "jam.tet2027.name":
+        "Hội làm game Tết 2027",
+    "jam.tet2027.theme":
+        "Sum họp",
+    "seo.jam.christmas2026.title":
+        "Hội làm game Giáng Sinh 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Studio làm game chủ đề \"Món quà trao tay\" cho mùa Giáng Sinh. Gửi bài 23/12/2026–04/01/2027, chơi miễn phí 08–18/01. Không giải tiền, không cờ bạc.",
+    "seo.jam.lunarNewYear2027.title":
+        "Hội làm game Tết 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Studio làm game chủ đề \"Sum họp\" cho Tết Đinh Mùi. Gửi bài 05–24/01/2027, chơi miễn phí 30/01–12/02. Không giải tiền, không cờ bạc.",
+    "jam.tag.open":
+        "Đang nhận bài",
+    "jam.tag.play":
+        "Đang chơi",
+    "jam.tag.results":
+        "Kết quả",
+    "jam.card.open":
+        "Chủ đề \"{theme}\". Studio gửi game tới hết {date}.",
+    "jam.card.play":
+        "Chủ đề \"{theme}\". Chơi miễn phí, tới hết {date}.",
+    "jam.card.results":
+        "Chủ đề \"{theme}\". Xem kết quả và chơi các game của hội.",
+    "jam.card.wait":
+        "Chủ đề \"{theme}\". Kệ game mở ngày {date}.",
+    "jam.card.link":
+        "Xem trang hội",
+    "jam.card.players":
+        "{n} người chơi",
+    "jam.submit.label":
+        "Dự {jam}",
+    "jam.submit.hint":
+        "Chủ đề \"{theme}\". Hạn chót {deadline}, giờ Việt Nam. Mỗi studio một bài, tối đa {max} bài; còn {left} chỗ.",
+    "jam.submit.rules":
+        "Luật của hội",
+    "jam.submit.entered":
+        "{jam}: studio đã có bài dự.",
+    "jam.submit.update":
+        "Gửi bản mới dự {jam}",
+    "jam.submit.updateNote":
+        "Bản này có gì mới: màn, chế độ hay sự kiện theo chủ đề \"{theme}\" (10–300 chữ)",
+    "jam.submit.updateSend":
+        "Gửi dự hội",
+    "jam.submit.updateDone":
+        "Đã gửi dự hội. Gửi bản build mới ở nút \"Gửi bản mới\" để QA kiểm tra.",
+    "jam.err.full":
+        "Hội đã đủ bài, cảm ơn bạn. Bạn vẫn gửi game thường được.",
+    "jam.err.closed":
+        "Đã hết hạn gửi bài dự hội. Bạn vẫn gửi game thường được.",
+    "jam.err.notOpen":
+        "Hội chưa mở nhận bài. Bạn vẫn gửi game thường được.",
+    "jam.err.already":
+        "Mỗi studio chỉ dự hội một bài.",
+    "jam.err.otherJam":
+        "Game này đã dự một hội khác. Hãy gửi một game khác.",
+    "badge.jamMarket.name":
+        "Đi chợ Jam Tết",
+    "badge.jamMarket.desc":
+        "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Tết 2027.",
+    "jam.ad.onlyJam":
+        "Chỉ bài dự hội",
+    "jam.ad.count":
+        "{n}/{max} bài đang dự",
+    "jam.ad.none":
+        "Chưa có bài dự hội.",
+    "jam.ad.kind.NEW":
+        "Game mới",
+    "jam.ad.kind.UPDATE":
+        "Bản mới",
+    "jam.ad.status.ENTERED":
+        "Chờ QA",
+    "jam.ad.status.ACCEPTED":
+        "Đạt QA",
+    "jam.ad.status.RETURNED":
+        "Trả về",
+    "jam.ad.status.WITHDRAWN":
+        "Đã rút",
+    "jam.ad.saveJudges":
+        "Lưu điểm giám khảo",
+    "jam.ad.accept":
+        "Cho đạt QA jam",
+    "jam.ad.return":
+        "Trả về",
+    "jam.ad.compute":
+        "Tính điểm",
+    "jam.ad.publish":
+        "Công bố",
+    "jam.ad.confirmPublish":
+        "Công bố kết quả? Sau khi công bố, điểm không sửa được nữa. Trang jam hiện điểm từ ngày {day}.",
+    "jam.ad.scoredAt":
+        "Tính lần cuối: {at}",
+    "jam.ad.publishedAt":
+        "Đã công bố: {at}",
+    "jam.ad.metrics":
+        "{players} người chơi · TB {minutes} phút · D1 {d1}% · D7 {d7}% · bấm chơi {rate}%",
+    "jam.ad.final":
+        "Điểm jam {score} · số liệu {metrics}",
+    "jam.ad.unranked":
+        "Dưới {min} người chơi: không vào xếp hạng số liệu, vẫn được giám khảo chọn.",
+    "jam.ad.unjudged":
+        "Chưa chấm giám khảo",
+    "jam.ad.error":
+        "Không làm được: {code}",
+    "jam.ad.page":
+        "Trang hội",
+    "jam.card.full":
+        "Chủ đề \"{theme}\". Đã nhận đủ bài, kệ game mở ngày {date}.",
+    "jam.ad.judge.judgeScore":
+        "Đẹp, dễ hiểu, thương nhau",
+    "jam.ad.judge.themeScore":
+        "Đúng chủ đề",
+    "jam.ad.judge.title":
+        "Điểm của bạn (0–100)",
+    "jam.ad.judge.average":
+        "TB {n} giám khảo: {judge} · chủ đề {theme}",
 };
 
 export type TranslationKey = keyof typeof vi;

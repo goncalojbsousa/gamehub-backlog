@@ -6352,6 +6352,140 @@ const zh: Catalogue = {
         "Chip 数字填格画",
     "owngame.g9k-pond-drop.title":
         "池塘水滴",
+    "home.shelf.updated":
+        "为你更新",
+    "home.updated.badge":
+        "新版本",
+    "home.updated.today":
+        "今天",
+    "home.updated.yesterday":
+        "昨天",
+    "home.updated.daysAgo":
+        "{n} 天前",
+    "devlog.play.whatsNew":
+        "新内容",
+    "devlog.play.version":
+        "版本 {version}",
+    "jam.christmas2026.name":
+        "2026 圣诞游戏节",
+    "jam.christmas2026.theme":
+        "送给某个人的礼物",
+    "jam.tet2027.name":
+        "2027 农历新年游戏节",
+    "jam.tet2027.theme":
+        "团聚",
+    "seo.jam.christmas2026.title":
+        "2026 圣诞游戏节 — Game9K",
+    "seo.jam.christmas2026.description":
+        "工作室以“送给某个人的礼物”为主题制作圣诞游戏。2026 年 12 月 23 日至 2027 年 1 月 4 日投稿，1 月 8–18 日免费游玩。无奖金、无赌博。",
+    "seo.jam.lunarNewYear2027.title":
+        "2027 农历新年游戏节 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "工作室以“团聚”为主题为 2027 年 Tết（春节）制作游戏。2027 年 1 月 5–24 日投稿，1 月 30 日–2 月 12 日免费游玩。无奖金、无赌博。",
+    "jam.tag.open":
+        "投稿进行中",
+    "jam.tag.play":
+        "正在游玩",
+    "jam.tag.results":
+        "结果",
+    "jam.card.open":
+        "主题“{theme}”。工作室投稿截至 {date}。",
+    "jam.card.play":
+        "主题“{theme}”。免费游玩至 {date}。",
+    "jam.card.results":
+        "主题“{theme}”。查看结果，畅玩参赛游戏。",
+    "jam.card.wait":
+        "主题“{theme}”。货架于 {date}开放。",
+    "jam.card.link":
+        "查看游戏节页面",
+    "jam.card.players":
+        "{n} 位玩家",
+    "jam.submit.label":
+        "参加：{jam}",
+    "jam.submit.hint":
+        "主题“{theme}”。截止时间为越南时间 {deadline}。每个工作室一款，最多 {max} 款；还剩 {left} 个名额。",
+    "jam.submit.rules":
+        "游戏节规则",
+    "jam.submit.entered":
+        "{jam}：你的工作室已有一款游戏参加。",
+    "jam.submit.update":
+        "以新版本参加：{jam}",
+    "jam.submit.updateNote":
+        "新版本新增了什么：围绕“{theme}”主题的关卡、模式或活动（10–300 字）",
+    "jam.submit.updateSend":
+        "提交参赛",
+    "jam.submit.updateDone":
+        "已提交参赛。请用“发送新版本”提交，供 QA 检查。",
+    "jam.err.full":
+        "游戏节名额已满，谢谢。你仍可以照常提交游戏。",
+    "jam.err.closed":
+        "游戏节投稿已截止。你仍可以照常提交游戏。",
+    "jam.err.notOpen":
+        "投稿尚未开始。你仍可以照常提交游戏。",
+    "jam.err.already":
+        "每个工作室只能参加一款游戏。",
+    "jam.err.otherJam":
+        "这款游戏已参加另一届活动，请提交另一款。",
+    "badge.jamMarket.name":
+        "Tết 游戏节逛集市",
+    "badge.jamMarket.desc":
+        "在 2027 Tết 游戏节的 {target} 款不同游戏中各玩完一局。",
+    "jam.ad.onlyJam":
+        "仅游戏节作品",
+    "jam.ad.count":
+        "已参赛 {n}/{max} 款",
+    "jam.ad.none":
+        "暂无参赛作品。",
+    "jam.ad.kind.NEW":
+        "新游戏",
+    "jam.ad.kind.UPDATE":
+        "新版本",
+    "jam.ad.status.ENTERED":
+        "等待 QA",
+    "jam.ad.status.ACCEPTED":
+        "已通过 QA",
+    "jam.ad.status.RETURNED":
+        "已退回",
+    "jam.ad.status.WITHDRAWN":
+        "已撤回",
+    "jam.ad.saveJudges":
+        "保存评委打分",
+    "jam.ad.accept":
+        "通过游戏节 QA",
+    "jam.ad.return":
+        "退回",
+    "jam.ad.compute":
+        "计算分数",
+    "jam.ad.publish":
+        "公布",
+    "jam.ad.confirmPublish":
+        "确定公布结果？公布后分数无法修改。游戏节页面自 {day} 起显示分数。",
+    "jam.ad.scoredAt":
+        "最近计算：{at}",
+    "jam.ad.publishedAt":
+        "已公布：{at}",
+    "jam.ad.metrics":
+        "{players} 位玩家 · 平均 {minutes} 分钟 · D1 {d1}% · D7 {d7}% · 开玩率 {rate}%",
+    "jam.ad.final":
+        "游戏节得分 {score} · 数据 {metrics}",
+    "jam.ad.unranked":
+        "玩家少于 {min} 人：不进入数据排名，评委仍可选择。",
+    "jam.ad.unjudged":
+        "尚未评分",
+    "jam.ad.error":
+        "操作失败：{code}",
+    "jam.ad.page":
+        "游戏节页面",
+    "jam.card.full":
+        "主题“{theme}”。名额已满，货架于 {date}开放。",
+    "jam.ad.judge.judgeScore":
+        "美观、易懂、关爱",
+    "jam.ad.judge.themeScore":
+        "切合主题",
+    "jam.ad.judge.title":
+        "你的评分（0–100）",
+    "jam.ad.judge.average":
+        "{n} 位评委平均：{judge} · 主题 {theme}",
 };
 
 export default zh;

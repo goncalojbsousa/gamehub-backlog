@@ -22,7 +22,7 @@ const fr: BuildsCopy = {
     orient: ['Portrait', 'Paysage', 'Les deux'],
     usesSdk: 'Cette version appelle g9k.js (envoie les parties et les scores)',
     changeNote: 'Qu’est-ce qui change dans cette version ?',
-    changeHint: 'Au moins 10 caractères : ce que tu as corrigé, ce que tu as ajouté. La personne qui examine le lit ; c’est aussi affiché dans Échanges.',
+    changeHint: 'Au moins 10 caractères : ce que tu as corrigé, ce que tu as ajouté. La personne qui examine le lit ; c’est aussi affiché dans Échanges. Les personnes qui ont déjà joué la voient aussi : fais court et dis ce que le joueur remarquera. Par exemple : 5 nouveaux niveaux du Tết, jouable à deux.',
     gatesTitle: 'Les 4 engagements pour cette version',
     sameRights: 'La déclaration de droits signée pour ce jeu reste valable pour la nouvelle version.',
     send: 'Envoyer la version',

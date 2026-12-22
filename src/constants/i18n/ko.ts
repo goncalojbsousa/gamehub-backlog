@@ -6352,6 +6352,140 @@ const ko: Catalogue = {
         "Chip 네모 로직",
     "owngame.g9k-pond-drop.title":
         "연못 물방울",
+    "home.shelf.updated":
+        "새 버전이 나왔어요",
+    "home.updated.badge":
+        "새 버전",
+    "home.updated.today":
+        "오늘",
+    "home.updated.yesterday":
+        "어제",
+    "home.updated.daysAgo":
+        "{n}일 전",
+    "devlog.play.whatsNew":
+        "새로운 점",
+    "devlog.play.version":
+        "버전 {version}",
+    "jam.christmas2026.name":
+        "크리스마스 게임잼 2026",
+    "jam.christmas2026.theme":
+        "누군가를 위한 선물",
+    "jam.tet2027.name":
+        "설 게임잼 2027",
+    "jam.tet2027.theme":
+        "함께 모여요",
+    "seo.jam.christmas2026.title":
+        "크리스마스 게임잼 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "스튜디오들이 크리스마스를 위해 \"누군가를 위한 선물\"을 주제로 게임을 만들어요. 접수 2026년 12월 23일–2027년 1월 4일, 1월 8–18일 무료 플레이. 상금 없음, 도박 없음.",
+    "seo.jam.lunarNewYear2027.title":
+        "설 게임잼 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "스튜디오들이 설 2027을 위해 \"함께 모여요\"를 주제로 게임을 만듭니다. 접수 2027년 1월 5–24일, 1월 30일–2월 12일 무료 플레이. 상금 없음, 도박 없음.",
+    "jam.tag.open":
+        "접수 중",
+    "jam.tag.play":
+        "플레이 기간",
+    "jam.tag.results":
+        "결과",
+    "jam.card.open":
+        "주제 \"{theme}\". 스튜디오 접수는 {date}까지.",
+    "jam.card.play":
+        "주제 \"{theme}\". {date}까지 무료 플레이.",
+    "jam.card.results":
+        "주제 \"{theme}\". 결과를 보고 게임을 즐겨요.",
+    "jam.card.wait":
+        "주제 \"{theme}\". 선반은 {date}에 열려요.",
+    "jam.card.link":
+        "잼 페이지 보기",
+    "jam.card.players":
+        "{n}명 플레이",
+    "jam.submit.label":
+        "참가: {jam}",
+    "jam.submit.hint":
+        "주제 \"{theme}\". 마감 {deadline}(베트남 시간). 스튜디오당 1개, 최대 {max}개, 남은 자리 {left}개.",
+    "jam.submit.rules":
+        "잼 규칙",
+    "jam.submit.entered":
+        "{jam}: 이 스튜디오는 이미 참가했어요.",
+    "jam.submit.update":
+        "새 버전으로 참가: {jam}",
+    "jam.submit.updateNote":
+        "이 버전에 추가된 것: \"{theme}\" 주제의 스테이지, 모드 또는 이벤트(10–300자)",
+    "jam.submit.updateSend":
+        "잼 참가",
+    "jam.submit.updateDone":
+        "참가 완료. QA 확인을 위해 \"새 빌드\"로 보내 주세요.",
+    "jam.err.full":
+        "잼 정원이 찼어요. 게임은 평소처럼 보낼 수 있어요.",
+    "jam.err.closed":
+        "잼 접수가 마감됐어요. 게임은 평소처럼 보낼 수 있어요.",
+    "jam.err.notOpen":
+        "잼 접수가 아직 시작되지 않았어요. 게임은 평소처럼 보낼 수 있어요.",
+    "jam.err.already":
+        "스튜디오당 한 게임만 참가할 수 있어요.",
+    "jam.err.otherJam":
+        "이 게임은 이미 다른 잼에 참가했어요. 다른 게임으로 참가해 주세요.",
+    "badge.jamMarket.name":
+        "설 잼 장터 나들이",
+    "badge.jamMarket.desc":
+        "설 게임잼 2027의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "jam.ad.onlyJam":
+        "잼 게임만",
+    "jam.ad.count":
+        "참가 {n}/{max}개",
+    "jam.ad.none":
+        "아직 참가 게임이 없어요.",
+    "jam.ad.kind.NEW":
+        "새 게임",
+    "jam.ad.kind.UPDATE":
+        "새 버전",
+    "jam.ad.status.ENTERED":
+        "QA 대기",
+    "jam.ad.status.ACCEPTED":
+        "QA 통과",
+    "jam.ad.status.RETURNED":
+        "반려",
+    "jam.ad.status.WITHDRAWN":
+        "철회",
+    "jam.ad.saveJudges":
+        "심사 점수 저장",
+    "jam.ad.accept":
+        "잼 QA 통과",
+    "jam.ad.return":
+        "반려",
+    "jam.ad.compute":
+        "점수 계산",
+    "jam.ad.publish":
+        "발표",
+    "jam.ad.confirmPublish":
+        "결과를 발표할까요? 발표 후에는 점수를 바꿀 수 없어요. 잼 페이지에는 {day}부터 보여요.",
+    "jam.ad.scoredAt":
+        "마지막 계산: {at}",
+    "jam.ad.publishedAt":
+        "발표됨: {at}",
+    "jam.ad.metrics":
+        "{players}명 · 평균 {minutes}분 · D1 {d1}% · D7 {d7}% · 플레이율 {rate}%",
+    "jam.ad.final":
+        "잼 점수 {score} · 데이터 {metrics}",
+    "jam.ad.unranked":
+        "{min}명 미만: 데이터 순위에서 제외, 심사위원 선정은 가능해요.",
+    "jam.ad.unjudged":
+        "아직 심사 전",
+    "jam.ad.error":
+        "실패: {code}",
+    "jam.ad.page":
+        "잼 페이지",
+    "jam.card.full":
+        "주제 \"{theme}\". 자리가 모두 찼어요. 선반은 {date}에 열려요.",
+    "jam.ad.judge.judgeScore":
+        "아름다움, 명확함, 배려",
+    "jam.ad.judge.themeScore":
+        "주제에 맞음",
+    "jam.ad.judge.title":
+        "내 점수(0–100)",
+    "jam.ad.judge.average":
+        "심사위원 {n}명 평균: {judge} · 주제 {theme}",
 };
 
 export default ko;

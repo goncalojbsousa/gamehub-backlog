@@ -6352,6 +6352,140 @@ const en: Catalogue = {
         "Chip Grid Reveal",
     "owngame.g9k-pond-drop.title":
         "Pond Drop",
+    "home.shelf.updated":
+        "Updated for you",
+    "home.updated.badge":
+        "New version",
+    "home.updated.today":
+        "Today",
+    "home.updated.yesterday":
+        "Yesterday",
+    "home.updated.daysAgo":
+        "{n} days ago",
+    "devlog.play.whatsNew":
+        "What's new",
+    "devlog.play.version":
+        "Version {version}",
+    "jam.christmas2026.name":
+        "Christmas 2026 Game Jam",
+    "jam.christmas2026.theme":
+        "A gift for someone",
+    "jam.tet2027.name":
+        "Lunar New Year 2027 Game Jam",
+    "jam.tet2027.theme":
+        "Together",
+    "seo.jam.christmas2026.title":
+        "Christmas 2026 Game Jam — Game9K",
+    "seo.jam.christmas2026.description":
+        "Studios make games on the theme \"A gift for someone\" for Christmas. Entries 23 Dec 2026–4 Jan 2027, free to play 8–18 Jan. No prize money, no gambling.",
+    "seo.jam.lunarNewYear2027.title":
+        "Lunar New Year 2027 Game Jam — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Studios make games on the theme \"Together\" for Tết 2027. Entries 5–24 Jan 2027, free to play 30 Jan–12 Feb. No prize money, no gambling.",
+    "jam.tag.open":
+        "Taking entries",
+    "jam.tag.play":
+        "Play now",
+    "jam.tag.results":
+        "Results",
+    "jam.card.open":
+        "Theme \"{theme}\". Studios send their games until {date}.",
+    "jam.card.play":
+        "Theme \"{theme}\". Free to play, until {date}.",
+    "jam.card.results":
+        "Theme \"{theme}\". See the results and play the games.",
+    "jam.card.wait":
+        "Theme \"{theme}\". The shelf opens on {date}.",
+    "jam.card.link":
+        "Open the jam page",
+    "jam.card.players":
+        "{n} players",
+    "jam.submit.label":
+        "Enter: {jam}",
+    "jam.submit.hint":
+        "Theme \"{theme}\". Deadline {deadline}, Vietnam time. One game per studio, at most {max} games; {left} places left.",
+    "jam.submit.rules":
+        "Jam rules",
+    "jam.submit.entered":
+        "{jam}: your studio already has a game in it.",
+    "jam.submit.update":
+        "Enter a new edition: {jam}",
+    "jam.submit.updateNote":
+        "What this edition adds: a level, mode or event on the theme \"{theme}\" (10–300 characters)",
+    "jam.submit.updateSend":
+        "Enter the jam",
+    "jam.submit.updateDone":
+        "Entered. Send the build with \"New build\" so QA can check it.",
+    "jam.err.full":
+        "The jam is full, thank you. You can still send the game as usual.",
+    "jam.err.closed":
+        "Jam entries are closed. You can still send the game as usual.",
+    "jam.err.notOpen":
+        "Jam entries are not open yet. You can still send the game as usual.",
+    "jam.err.already":
+        "Each studio enters one game only.",
+    "jam.err.otherJam":
+        "This game is already in another jam. Enter a different game.",
+    "badge.jamMarket.name":
+        "Tết Jam market stroll",
+    "badge.jamMarket.desc":
+        "Finish one round in {target} different games of the Lunar New Year 2027 Game Jam.",
+    "jam.ad.onlyJam":
+        "Jam games only",
+    "jam.ad.count":
+        "{n}/{max} games entered",
+    "jam.ad.none":
+        "No jam entries yet.",
+    "jam.ad.kind.NEW":
+        "New game",
+    "jam.ad.kind.UPDATE":
+        "New edition",
+    "jam.ad.status.ENTERED":
+        "Waiting for QA",
+    "jam.ad.status.ACCEPTED":
+        "Passed QA",
+    "jam.ad.status.RETURNED":
+        "Sent back",
+    "jam.ad.status.WITHDRAWN":
+        "Withdrawn",
+    "jam.ad.saveJudges":
+        "Save judges’ marks",
+    "jam.ad.accept":
+        "Pass jam QA",
+    "jam.ad.return":
+        "Send back",
+    "jam.ad.compute":
+        "Compute scores",
+    "jam.ad.publish":
+        "Publish",
+    "jam.ad.confirmPublish":
+        "Publish the results? Scores cannot change afterwards. The jam page shows them from {day}.",
+    "jam.ad.scoredAt":
+        "Last computed: {at}",
+    "jam.ad.publishedAt":
+        "Published: {at}",
+    "jam.ad.metrics":
+        "{players} players · avg {minutes} min · D1 {d1}% · D7 {d7}% · play rate {rate}%",
+    "jam.ad.final":
+        "Jam score {score} · data {metrics}",
+    "jam.ad.unranked":
+        "Under {min} players: not in the data ranking, judges may still pick it.",
+    "jam.ad.unjudged":
+        "Not judged yet",
+    "jam.ad.error":
+        "Could not do it: {code}",
+    "jam.ad.page":
+        "Jam page",
+    "jam.card.full":
+        "Theme \"{theme}\". All places are taken; the shelf opens on {date}.",
+    "jam.ad.judge.judgeScore":
+        "Looks, clarity, kindness",
+    "jam.ad.judge.themeScore":
+        "On theme",
+    "jam.ad.judge.title":
+        "Your marks (0–100)",
+    "jam.ad.judge.average":
+        "Average of {n} judges: {judge} · theme {theme}",
 };
 
 export default en;
