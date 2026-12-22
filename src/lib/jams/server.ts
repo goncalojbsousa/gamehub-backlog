@@ -17,6 +17,8 @@ export interface JamCard {
     gameSlug: string;
     title: string;
     studio: string;
+    /** Usernames of the studio's members (§5: never real names). */
+    team: string[];
     image: string;
     category: string;
     players: number;
@@ -33,6 +35,16 @@ export interface JamPublic {
     active: number;
     cards: JamCard[];
     showScores: boolean;
+    /** The panel, once an admin has named it (§7a). Empty: the page says "Ban giám khảo Game9K". */
+    judges: Array<{ name: string; bio: string }>;
+}
+
+async function publicJudges(jamId: string): Promise<JamPublic['judges']> {
+    const rows = await prisma.jamJudge.findMany({ where: { jamId }, orderBy: { createdAt: 'asc' }, select: { bio: true, user: { select: { name: true, username: true } } } });
+    return rows.flatMap((r) => {
+        const name = r.user.name ?? r.user.username;
+        return name ? [{ name, bio: r.bio }] : [];
+    });
 }
 
 async function jamRow(slug: string) {
@@ -45,18 +57,19 @@ export async function jamPublic(slug: string, now: Date = new Date()): Promise<J
     if (!jam) return null;
     try {
         const row = await jamRow(slug);
-        if (!row) return { jam, published: false, active: 0, cards: [], showScores: false };
+        if (!row) return { jam, published: false, active: 0, cards: [], showScores: false, judges: [] };
         const published = row.publishedAt !== null;
         const showScores = scoresVisible(now, jam, published);
-        const [active, entries, metrics, games] = await Promise.all([
+        const [active, entries, metrics, games, judges] = await Promise.all([
             prisma.jamEntry.count({ where: { jamId: row.id, status: { in: ACTIVE } } }),
             prisma.jamEntry.findMany({
                 where: { jamId: row.id, status: 'ACCEPTED', factCheck: { not: 'FAIL' }, submission: { gameSlug: { not: null } } },
-                select: { id: true, finalScore: true, ranked: true, submission: { select: { gameSlug: true, title: true, imageUrl: true, category: true } }, studio: { select: { name: true } } },
+                select: { id: true, finalScore: true, ranked: true, submission: { select: { gameSlug: true, title: true, imageUrl: true, category: true } }, studio: { select: { name: true, members: { orderBy: { joinedAt: 'asc' }, select: { user: { select: { username: true } } } } } } },
             }),
             prisma.$queryRaw<Array<{ entryId: string; players: number; avgPlayMs: number }>>`
                 SELECT "entryId", "players", "avgPlayMs" FROM app_private.jam_metrics(${row.id}::uuid)`,
             playableGames(),
+            publicJudges(row.id),
         ]);
         const byId = new Map(metrics.map((m) => [m.entryId, m]));
         // An admin can hide any game: a hidden jam game leaves the grid too.
@@ -72,6 +85,7 @@ export async function jamPublic(slug: string, now: Date = new Date()): Promise<J
                 gameSlug: slugOf,
                 title: e.submission.title,
                 studio: e.studio.name,
+                team: e.studio.members.flatMap((m) => (m.user.username ? [m.user.username] : [])),
                 image: e.submission.imageUrl || game.image,
                 category: e.submission.category,
                 players: Number(m?.players ?? 0),
@@ -80,10 +94,10 @@ export async function jamPublic(slug: string, now: Date = new Date()): Promise<J
                 ranked: showScores && e.ranked,
             });
         }
-        return { jam, published, active, cards, showScores };
+        return { jam, published, active, cards, showScores, judges };
     } catch (error) {
         console.error('jam public failed:', error);
-        return { jam, published: false, active: 0, cards: [], showScores: false };
+        return { jam, published: false, active: 0, cards: [], showScores: false, judges: [] };
     }
 }
 
@@ -131,10 +145,11 @@ export async function studioJamState(slug: string, studioId: string | null, now:
 
 /** Database refusals of the jam ("jam.full" …) as short codes for the API. */
 export function jamError(error: unknown): string | null {
-    const text = error instanceof Error ? error.message : String(error);
-    const m = /jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam|judge_only|recused)/.exec(text);
-    if (m) return m[1];
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return 'already';
+    const text = error instanceof Error ? error.message : String(error);
+    // Prisma quotes the calling source before the database's answer, and that source may name a code: take the last.
+    const m = [...text.matchAll(/jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam|judge_only|recused|vote_closed|vote_entry|vote_new_account|vote_own|vote_not_played|vote_banned)\b/g)].at(-1);
+    if (m) return m[1];
     return null;
 }
 
@@ -153,6 +168,12 @@ export const JAM_ERROR_STATUS: Record<string, number> = {
     admin_only: 403,
     judge_only: 403,
     recused: 403,
+    vote_closed: 409,
+    vote_entry: 404,
+    vote_new_account: 403,
+    vote_own: 403,
+    vote_not_played: 403,
+    vote_banned: 403,
     bad_submission: 400,
     frozen: 400,
     not_found: 404,

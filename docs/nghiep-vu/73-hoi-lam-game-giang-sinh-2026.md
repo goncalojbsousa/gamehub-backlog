@@ -35,6 +35,10 @@ Ngoài §4 của tài liệu 70 (không cờ bạc, không hộp quà ngẫu nhi
 
 Theo §7a tài liệu 70: chủ dự án, 1 giáo sư hoặc tiến sĩ, 1 người làm game. Giáo sư hoặc tiến sĩ kiểm chứng kiến thức (đạt/trượt) trong đợt QA 05–07/01, nên ban phải mời xong **trước 05/01/2027**.
 
+## 3b. Huy hiệu người chơi
+
+"Đi chợ Jam9K Giáng Sinh" (chủ dự án chọn 22/12/2026): chơi xong một lượt ở 5 game khác nhau của hội, từ 08/01 đến 18/01/2027. Không chuỗi ngày, không đếm ngược, không đổi quà.
+
 ## 4. Bản đầu phải chạy trước 23/12, 08:00
 
 Vì hội mở ngay ngày mai, phiên Jam làm theo hai đợt:

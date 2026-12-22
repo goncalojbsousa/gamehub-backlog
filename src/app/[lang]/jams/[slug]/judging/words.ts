@@ -1,0 +1,58 @@
+/**
+ * Words of the judges' page (/jams/<slug>/judging). Only a handful of invited people ever open it, so
+ * it speaks Vietnamese, and English for everyone else; the public pages have all 12 languages.
+ */
+const vi = {
+    heading: 'Bàn giám khảo',
+    lead: 'Chủ đề: "{theme}". Chơi từng game rồi cho điểm 0–100. Chỉ bạn thấy điểm của mình; công bố kết quả rồi thì điểm khoá.',
+    progress: 'Đã chấm {n}/{total}',
+    locked: 'Kết quả đã công bố, điểm đã khoá.',
+    empty: 'Chưa có bài nào để xem.',
+    failed: 'Không tải được danh sách. Bạn thử tải lại trang nhé.',
+    by: 'của {studio}',
+    play: 'Mở game',
+    external: 'Bài đang chờ QA: game mở ở địa chỉ của studio.',
+    waiting: 'Chấm điểm được sau khi bài đạt QA.',
+    judge: 'Giám khảo',
+    judgeHint: 'Đẹp, phút đầu dễ hiểu, tinh thần thương nhau',
+    themeMark: 'Chủ đề',
+    themeHint: 'Chủ đề là một phần của cách chơi, không chỉ là hình trang trí',
+    save: 'Lưu điểm',
+    saved: 'Đã lưu',
+    fact: 'Kiểm chứng kiến thức',
+    facts: { PENDING: 'Chưa kiểm', PASS: 'Đạt', FAIL: 'Trượt', NOT_NEEDED: 'Không cần kiểm' },
+    factNote: 'Ghi chú cho studio (bắt buộc khi trượt, từ 10 chữ)',
+    factSave: 'Lưu kết quả kiểm chứng',
+    recused: 'Bạn không chấm bài này vì có quan hệ với studio.',
+    recuse: 'Tôi có quan hệ với studio này',
+    recuseAsk: 'Bạn sẽ không chấm và không kiểm chứng bài này nữa; điểm bạn đã cho (nếu có) không được tính. Tiếp tục?',
+    error: 'Chưa lưu được. Bạn thử lại nhé.',
+};
+const en: typeof vi = {
+    heading: 'Judges’ table',
+    lead: 'Theme: "{theme}". Play each game, then give marks from 0 to 100. Only you see your marks; they lock once the results are published.',
+    progress: '{n}/{total} marked',
+    locked: 'The results are published and the marks are locked.',
+    empty: 'No games to look at yet.',
+    failed: 'The list did not load. Please reload the page.',
+    by: 'by {studio}',
+    play: 'Open the game',
+    external: 'Waiting for QA: the game opens at the studio’s own address.',
+    waiting: 'You can give marks once the game has passed QA.',
+    judge: 'Judges’ mark',
+    judgeHint: 'Looks, a clear first minute, the spirit of kindness',
+    themeMark: 'Theme',
+    themeHint: 'The theme is part of how the game plays, not only decoration',
+    save: 'Save marks',
+    saved: 'Saved',
+    fact: 'Fact check',
+    facts: { PENDING: 'Not checked', PASS: 'Pass', FAIL: 'Fail', NOT_NEEDED: 'Not needed' },
+    factNote: 'Note for the studio (required for a fail, 10 characters or more)',
+    factSave: 'Save the fact check',
+    recused: 'You are not judging this game because you have ties with the studio.',
+    recuse: 'I have ties with this studio',
+    recuseAsk: 'You will no longer mark or fact-check this game, and any marks you gave will not count. Continue?',
+    error: 'Not saved. Please try again.',
+};
+export const judgingWords = (vietnamese: boolean) => (vietnamese ? vi : en);
+export type JudgingWords = typeof vi;
