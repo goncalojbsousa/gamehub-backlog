@@ -72,6 +72,27 @@ Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đ
 
 **Ghim món:** ở thẻ của món chưa sửa có nút "📌 Ghim món này". Món đã ghim luôn đứng ở thẻ cho tới khi sửa xong hoặc bỏ ghim. Ghim không tiêu gì, không đổi mốc, chỉ đổi món hiển thị; nhớ trên máy ở IndexedDB `chipPin:<playerId>`.
 
+### 4.2 Thanh kéo "Trước / Sau"
+
+Ở thẻ của món đã sửa có nút "↔ Trước và sau": mở khung so món lúc hỏng với lúc đã sửa, kéo tay cầm ngang để xem.
+
+**Thành phần dùng chung:** `src/components/before-after/before-after.tsx`. Kéo bằng chuột hoặc ngón tay (vuốt dọc vẫn cuộn trang), phím ← → mỗi lần 5%, thêm Shift thì 1%, Home và End tới hai đầu. Bắt đầu ở giữa, không tự chạy, không gọi mạng, không thư viện.
+
+```tsx
+<BeforeAfter
+    label="Sao Hỏa: hình vẽ và ảnh thật"
+    before={<img src="…" alt="" className="h-full w-full object-cover" />}
+    after={<img src="…" alt="" className="h-full w-full object-cover" />}
+    beforeLabel="Hình vẽ"
+    afterLabel="Ảnh NASA"
+    ratio={16 / 10}
+/>
+```
+
+- Hai hình phải cùng cỡ và cùng khung cắt thì so mới đúng. Bên trái luôn là "trước", kể cả tiếng Ả Rập.
+- Trang cần nhẹ thì tải bằng `dynamic(() => optional(import(…)))`, như ở trạm.
+- Dự kiến dùng tiếp: Hành trình (hình vẽ hành tinh so với ảnh NASA, ghi rõ nguồn ảnh), Giọt Nước Ao (×40 so với ×400), kệ "Có bản mới".
+
 ## 5. Luật
 
 - Không trường giá, không tiền tệ, không "tiêu". Test chặn các chữ này trong mã, giống Garage.
@@ -182,6 +203,7 @@ Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ
 | Vali đang mở | ![](anh/75-vali-dang-mo-390.webp) | ![](anh/75-vali-dang-mo-1440.webp) |
 | Vali đã mở, đủ 4 món | ![](anh/75-vali-da-mo-390.webp) | ![](anh/75-vali-da-mo-1440.webp) |
 | Sổ tay hành trình | ![](anh/75-so-tay-390.webp) | ![](anh/75-so-tay-1440.webp) |
+| Thanh kéo Trước / Sau | ![](anh/75-truoc-sau-390.webp) | ![](anh/75-truoc-sau-1440.webp) |
 | Bản tin Hành trình | ![](anh/75-ban-tin-390.webp) | ![](anh/75-ban-tin-1440.webp) |
 | Ghim món | ![](anh/75-ghim-390.webp) | ![](anh/75-ghim-1440.webp) |
 | Màn lên cấp | ![](anh/75-len-cap-390.webp) | ![](anh/75-len-cap-1440.webp) |

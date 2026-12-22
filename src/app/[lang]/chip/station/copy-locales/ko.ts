@@ -14,6 +14,8 @@ const ko: StationCopy = {
         bests: '남은 기록 경신: {n}',
     },
     firstGame: '첫 게임 하기',
+    compare: '전과 후',
+    wasBroken: '고장 났을 때',
     pin: '이 물건 고정',
     unpin: '고정 해제',
     pinned: '고정한 물건',

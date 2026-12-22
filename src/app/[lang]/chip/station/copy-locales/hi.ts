@@ -14,6 +14,8 @@ const hi: StationCopy = {
         bests: 'बाकी रिकॉर्ड: {n}',
     },
     firstGame: 'अपना पहला गेम खेलो',
+    compare: 'पहले और बाद',
+    wasBroken: 'टूटा हुआ',
     pin: 'इसे पिन करो',
     unpin: 'पिन हटाओ',
     pinned: 'तुम्हारी पिन की हुई चीज़',

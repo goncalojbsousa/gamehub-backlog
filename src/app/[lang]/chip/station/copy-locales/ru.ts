@@ -14,6 +14,8 @@ const ru: StationCopy = {
         bests: 'Осталось рекордов: {n}',
     },
     firstGame: 'Сыграй в первую игру',
+    compare: 'До и после',
+    wasBroken: 'Сломано',
     pin: 'Закрепить',
     unpin: 'Открепить',
     pinned: 'Закреплено тобой',

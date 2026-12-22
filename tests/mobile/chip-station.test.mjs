@@ -145,6 +145,47 @@ for (const engine of ENGINES) {
             }
         });
 
+        for (const size of [PHONE, [1440, 900]])
+            test(`Trước / Sau at ${size.join('×')}: starts in the middle, follows the drag and the arrow keys, never moves alone`, async () => {
+                const { page, errors } = await open(browser, BASE, '/chip/station', size, false, 0, 34, numbers(540, 7, 2, 520));
+                try {
+                    await page.locator('button[data-piece=telescope]').click();
+                    await page.getByRole('button', { name: 'Trước và sau' }).click();
+                    const slider = page.getByRole('slider', { name: 'Kính thiên văn: Trước và sau' });
+                    await slider.waitFor();
+                    const now = async () => Number(await slider.getAttribute('aria-valuenow'));
+                    assert.equal(await now(), 50);
+                    await page.waitForTimeout(600);
+                    assert.equal(await now(), 50, 'does not move by itself');
+                    const frame = page.getByTestId('before-after');
+                    await frame.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+                    const box = await frame.boundingBox();
+                    const y = box.y + box.height / 2;
+                    await page.mouse.move(box.x + box.width / 2, y);
+                    await page.mouse.down();
+                    await page.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
+                    await page.mouse.up();
+                    assert.ok(Math.abs((await now()) - 20) <= 1, `dragged to ${await now()}`);
+                    await page.mouse.move(box.x + box.width * 0.9, y);
+                    assert.ok(Math.abs((await now()) - 20) <= 1, 'let go: the pointer alone does nothing');
+                    const at = await now();
+                    await page.keyboard.press('ArrowRight');
+                    assert.equal(await now(), at + 5);
+                    await page.keyboard.press('ArrowLeft');
+                    await page.keyboard.press('ArrowLeft');
+                    assert.equal(await now(), at - 5);
+                    await page.keyboard.press('End');
+                    assert.equal(await now(), 100);
+                    const h = await slider.boundingBox();
+                    assert.ok(h.width >= 44 && h.x + h.width <= box.x + box.width + 1, 'the handle stays inside, thumb-sized');
+                    await page.keyboard.press('Home');
+                    assert.equal(await now(), 0);
+                    assert.deepEqual(errors, []);
+                } finally {
+                    await page.close();
+                }
+            });
+
         test('Bản tin Hành trình: a page for the finished stage, shared by the stage card, closed by its button', async () => {
             const done = numbers(2050, 24, 9, 390, 600);
             done.journey.stamps = [{ id: 41, stage: 1, completedAt: '2026-12-22T06:00:00.000Z' }];

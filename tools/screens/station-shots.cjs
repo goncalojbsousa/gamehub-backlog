@@ -48,6 +48,7 @@ const SHOTS = [
         ['kit', size, { look: 'logbook', name: 'logbook' }],
         ['late', size, { look: 'logbook', name: 'logbook-news' }],
         ['late', size, { look: 'logbook', news: true, name: 'news' }],
+        ['late', size, { piece: 'telescope', compare: true, name: 'compare' }],
         ['half', size, { pin: 'star-map', name: 'pin' }],
     ]),
 ];
@@ -114,6 +115,10 @@ async function levelUp(page) {
             await page.getByRole('button', { name: 'Ghim món này' }).click();
         }
         if (o.piece) await page.locator(`button[data-piece=${o.piece}]`).click();
+        if (o.compare) {
+            await page.getByRole('button', { name: 'Trước và sau' }).click();
+            await page.getByTestId('before-after').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+        }
         if (o.level) await levelUp(page);
         await page.waitForTimeout(o.kit ? 0 : 900);
         const name = ['station', stage, size, o.full && 'full', o.dark && 'dark', o.lang, o.piece, o.name].filter(Boolean).join('-');

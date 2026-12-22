@@ -14,6 +14,8 @@ const fr: StationCopy = {
         bests: 'Records restants : {n}',
     },
     firstGame: 'Joue à ton premier jeu',
+    compare: 'Avant et après',
+    wasBroken: 'Cassé',
     pin: 'Épingler cet objet',
     unpin: 'Désépingler',
     pinned: 'Ton objet épinglé',

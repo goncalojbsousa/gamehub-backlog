@@ -14,6 +14,8 @@ const it: StationCopy = {
         bests: 'Record mancanti: {n}',
     },
     firstGame: 'Gioca al tuo primo gioco',
+    compare: 'Prima e dopo',
+    wasBroken: 'Rotto',
     pin: 'Fissa questo pezzo',
     unpin: 'Togli',
     pinned: 'Il pezzo fissato',

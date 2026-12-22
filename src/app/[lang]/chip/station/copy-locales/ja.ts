@@ -14,6 +14,8 @@ const ja: StationCopy = {
         bests: '記録更新あと {n} 回',
     },
     firstGame: '最初のゲームを遊ぶ',
+    compare: '前と後',
+    wasBroken: 'こわれていたとき',
     pin: 'これをピン留め',
     unpin: 'ピンを外す',
     pinned: 'ピン留め中',

@@ -14,6 +14,8 @@ const ar: StationCopy = {
         bests: 'أرقام قياسية متبقية: {n}',
     },
     firstGame: 'العب لعبتك الأولى',
+    compare: 'قبل وبعد',
+    wasBroken: 'قبل الإصلاح',
     pin: 'ثبّت هذه القطعة',
     unpin: 'إلغاء التثبيت',
     pinned: 'القطعة المثبّتة',

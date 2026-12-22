@@ -49,3 +49,10 @@ test('shared by the stage card that exists already, with nothing of the page in 
     assert.doesNotMatch(view, /fetch\(|\.record\(|setInterval|Countdown/);
     assert.doesNotMatch(JSON.stringify([CHIP_ASK_COPY_VI.news, CHIP_ASK_COPY_EN.news]), /hurry|kẻo|đừng bỏ lỡ|chỉ còn|don't miss/i);
 });
+
+test('Trước / Sau: one shared slider with its keys and values, no timer, no request, no library', () => {
+    const src = read('src/components/before-after/before-after.tsx');
+    for (const a of ['role="slider"', 'aria-valuenow={at}', 'aria-valuemin={0}', 'aria-valuemax={100}', 'tabIndex={0}', 'touch-pan-y', 'useState(50)']) assert.ok(src.includes(a), a);
+    assert.doesNotMatch(src.replace(/\/\*[\s\S]*?\*\//g, ''), /fetch\(|setTimeout|setInterval|requestAnimationFrame/);
+    assert.deepEqual([...src.matchAll(/from '([^']+)'/g)].map((m) => m[1]), ['react']);
+});

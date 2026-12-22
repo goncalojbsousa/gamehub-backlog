@@ -14,6 +14,8 @@ const zh: StationCopy = {
         bests: '还差 {n} 次纪录',
     },
     firstGame: '玩第一款游戏',
+    compare: '修好前后',
+    wasBroken: '坏的时候',
     pin: '置顶这一件',
     unpin: '取消置顶',
     pinned: '你置顶的',
