@@ -28,7 +28,7 @@ const L = require('../../' + DIR + 'core.js') as {
     finished(t: Table, i: number): { id: string | null; atoms: number[] } | null; take(t: Table, l: number[]): number[]; phOf(a: number, b: number): number; neutral(s: State, a: number, b: number): boolean; rankMetals(s: State, o: string[]): boolean;
     reaction(id: string): { l: Term[]; r: Term[]; needs?: string }; fresh(): State; flow(s: State): { ratio: Counts; supply: Counts; want: Counts }; shortOf(s: State, id: string): string; sourceOf(f: string): string; uses(id: string): Term[]; income(s: State): number; opened(s: State, id: string): boolean; needs(s: State, id: string): string;
     solve(s: State, id: string, c: number[]): number; build(s: State, id: string): { first: boolean }; cost(s: State, id: string, k: number): number; maxBuy(s: State, id: string): number; buy(s: State, id: string, k: number): boolean; buyBoost(s: State, id: string): boolean; tap(s: State): number; step(s: State, t: number): void;
-    away(s: State, t: number): { seconds: number; amount: number; capped: boolean }; task(s: State): { id: string; done: number; of: number } | null; finishTask(s: State): unknown; pagesFor(s: State): number; canClose(s: State): boolean; close(s: State): { score: number } | null; homeOpen(s: State, id: string): boolean; start(s: State, id: string): void; load(t: string): State | null; save(s: State, now: number): string;
+    away(s: State, t: number): { seconds: number; amount: number; capped: boolean }; task(s: State): { id: string; done: number; of: number } | null; finishTask(s: State): unknown; pagesFor(s: State): number; canClose(s: State): boolean; close(s: State): { score: number } | null; homeOpen(s: State, id: string): boolean; start(s: State, id: string): void; load(t: string): State | null; save(s: State, now: number): string; short(n: number, vi: boolean): string; span(a: number, b: number, vi: boolean): [string, string];
 };
 const X = require('../../' + DIR + 'text.js') as { MOLECULES: Record<string, { name: Pair; fact: Pair }>; REACTIONS: Record<string, { name: Pair; see: Pair; fact: Pair; boost: Pair; why: Pair; safe?: boolean }>; ADULT: Pair; RISK: Record<string, Pair>; IONS: Pair; FORMULA_NAMES: Record<string, Pair>; LIQUIDS: Record<string, Pair>; HOMES: Record<string, unknown>; TASKS: Record<string, Pair>; HOME_TASKS: Record<string, Pair>; HOW: Record<string, Pair>; FACTS: Pair[]; MODEL: Pair };
 const answer = (id: string) => [...L.reaction(id).l, ...L.reaction(id).r].map((t) => t[1]);
@@ -205,6 +205,16 @@ test('saving: a round trip keeps everything, a broken or edited save never break
     for (const bad of ['', '{', 'null', '{"v":9}', '[]']) assert.equal(L.load(bad), null);
     const odd = L.load(JSON.stringify({ v: 1, stars: 999, best: 999, task: 1, samples: 'x', n: { fes: 5, zinc: -3 }, home: 'garden' }))!;
     assert.deepEqual([odd.stars, odd.best, odd.samples, odd.n.fes, odd.home], [1, 30, 0, 0, 'class']);
+});
+
+test('big numbers: words in Vietnamese, letters in English, and never a letter in Vietnamese', () => {
+    const vi = (n: number) => L.short(n, true).replace(/\u00a0/g, ' '), en = (n: number) => L.short(n, false);
+    for (const [n, a, b] of [[0, '0', '0'], [0.4, '0,4', '0.4'], [999, '999', '999'], [1000, '1.000', '1.00K'], [14100, '14.100', '14.1K'], [99999, '99.999', '100K'], [250000, '250 nghìn', '250K'], [999999, '1,00 triệu', '1.00M'],
+        [2160000, '2,16 triệu', '2.16M'], [3e11, '300 tỷ', '300B'], [2.16e12, '2,16 nghìn tỷ', '2.16T'], [5e15, '5,00 triệu tỷ', '5.00Qa'], [7e18, '7,00 tỷ tỷ', '7.00Qi']] as const) { assert.equal(vi(n), a); assert.equal(en(n), b); }
+    for (let e = 0; e < 40; e++) assert.doesNotMatch(vi(3.7 * 10 ** e), /[A-Z]/, String(e));
+    const plain = (a: number, b: number, v: boolean) => L.span(a, b, v).join(' → ').replace(/\u00a0/g, ' ');
+    assert.equal(plain(2.62e6, 2.66e6, true), '2,62 → 2,66 triệu'); assert.equal(plain(9.9e8, 1.1e9, true), '990 triệu → 1,10 tỷ'); assert.equal(plain(2.62e6, 2.66e6, false), '2.62M → 2.66M');
+    assert.doesNotMatch(read(DIR + 'game.js'), /'Qa'/, 'one place for units');
 });
 
 test('words: every molecule, reaction and formula has both languages, and safety stands beside heat, acids and bases', () => {

@@ -13,12 +13,8 @@
     };
     function sub(f) { return f.replace(/\d+/g, function (n) { return '<sub>' + n + '</sub>'; }); }
     function dec(s) { return T(1, 0) ? String(s).replace('.', ',') : String(s); }
-    var UNITS = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
-    function short(n) {
-        if (n < 1000) return n < 10 && n % 1 > 0.05 ? dec(n.toFixed(1)) : String(Math.floor(n + 1e-9));
-        var i = Math.min(UNITS.length - 1, Math.floor(Math.log(n) / Math.LN10 / 3 + 1e-9)), v = n / Math.pow(1000, i); if (v >= 999.5 && i < UNITS.length - 1) { v /= 1000; i++; }
-        return dec(v >= 100 ? String(Math.floor(v)) : v.toFixed(v >= 10 ? 1 : 2)) + UNITS[i];
-    }
+    var VI = !!T(1, 0);
+    function short(n) { return L.short(n, VI); }
     function equation(id, coefs) {
         var r = L.reaction(id), all = r.l.concat(r.r);
         function part(list, from) { return list.map(function (t, i) { var k = coefs ? coefs[from + i] : all[from + i][1]; return (k > 1 || k === 0 ? '<i>' + (k || '?') + '</i>' : '') + sub(t[0]); }).join(' + '); }
@@ -87,7 +83,7 @@
             if (!ok) { r.buy.hidden = !can; r.buy.className = 'buy ask'; var m = L.needs(state, id); set(r.price, m ? T('Ghép ', 'Build ') + sub(m) : T('Cân bằng', 'Balance')); set(r.sub, m ? T('trước đã', 'first') : ''); r.info.className = ''; set(r.info, can ? (m ? T('Cần biết phân tử này trước', 'You need this molecule first') : T('Tìm hệ số cho phương trình', 'Find the numbers')) : T('Mở sau phản ứng phía trên', 'Opens after the one above')); return; }
             var k = want(id), price = L.cost(state, id, k), lack = L.shortOf(state, id); r.buy.hidden = false; r.buy.className = 'buy' + (price > state.samples ? ' cant' : ''); set(r.price, short(price)); set(r.sub, '+' + k + T(' bình', k > 1 ? ' flasks' : ' flask'));
             var was = L.rate(state, id), will = L.rate(state, id, k); r.info.className = lack ? 'short' : '';
-            set(r.info, lack ? T('Thiếu ', 'Short of ') + sub(lack) + ': ' + Math.round(f.ratio[id] * 100) + T('% tốc độ', '% speed') : will <= was * 1.0001 ? T('Thêm bình cần thêm nguyên liệu', 'More flasks need more supply') : short(was) + ' → <em>' + short(will) + '</em>' + T('/giây', '/s'));
+            set(r.info, lack ? T('Thiếu ', 'Short of ') + sub(lack) + ': ' + Math.round(f.ratio[id] * 100) + T('% tốc độ', '% speed') : will <= was * 1.0001 ? T('Thêm bình cần thêm nguyên liệu', 'More flasks need more supply') : L.span(was, will, VI).join(' → <em>') + '</em>' + T('/giây', '/s'));
             var nx = L.nextMile(state.n[id]), pv = L.MILES.filter(function (z) { return z <= state.n[id]; }).pop() || 0; r.fill.style.transform = 'scaleX(' + (nx ? (state.n[id] - pv) / (nx - pv) : 1) + ')';
             if (!r.fast.hidden) { r.fast.classList.toggle('cant', L.boostCost(id) > state.samples); set(r.fast.firstChild, tx(X.REACTIONS[id].boost) + ' <b>×' + L.BOOST_MULT + '</b>'); set(r.fast.lastChild, short(L.boostCost(id))); }
         });
@@ -245,7 +241,7 @@
 
     // ─── Time ────────────────────────────────────────────────────────────────
     function refresh() {
-        set($('samples'), short(Math.floor(state.samples))); set($('rate'), T('mẫu · +', 'samples · +') + short(L.income(state)) + T('/giây', '/s')); set($('starBox'), '<span>' + SVG.star + '</span><b>' + state.stars + '</b>');
+        var big = L.parts(Math.floor(state.samples), VI); set($('samples'), big[0] + (big[1] ? '<i>' + (VI ? ' ' : '') + big[1] + '</i>' : '')); set($('rate'), '<i>' + T('mẫu · ', 'samples · ') + '</i>+' + short(L.income(state)) + T('/giây', '/s')); set($('starBox'), '<span>' + SVG.star + '</span><b>' + state.stars + '</b>');
         if (tab === 'react' && !solving) showList(); if (tab === 'build') showBuild(); if (tab === 'lab') showLab(); if (tab === 'next') showNext(); showSide(); showTask();
         stage.shelf(L.IDS.filter(function (i) { return state.n[i]; })); tabs.react.classList.toggle('isNew', tab !== 'react' && state.task > 0 && L.IDS.some(function (i) { return !state.solved[i] && L.opened(state, i) && !L.needs(state, i); }));
     }

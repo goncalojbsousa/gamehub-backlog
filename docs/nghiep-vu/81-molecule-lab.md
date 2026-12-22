@@ -163,6 +163,7 @@ Không có nhãn "Đã kiểm chứng kiến thức". Phiên kiểm chứng (AI)
 - Đo bằng `tools/perf/own-game-weight.mjs` (làm chậm CPU 6 lần, không GPU): 47 khung hình/giây, 2% khung chậm. Phép đo chạy khi vừa vào game, **chưa đo trên điện thoại thật**.
 - Máy yếu thì game tự giảm độ phân giải.
 - Lưu ở `localStorage`, khoá `g9k_molecule_lab_v1`. Dữ liệu hỏng thì bắt đầu mới.
+- Số lớn viết bằng chữ ở tiếng Việt ("2,16 nghìn tỷ", dưới 100 nghìn thì viết đủ "14.100"), và K, M, B, T ở tiếng Anh.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; 10 bản dịch ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 - Migration `20270122140000_own_game_molecule_lab`: một dòng `GameCuration`. Áp lên Supabase sau khi chủ dự án duyệt.
 - Test: `tests/player/molecule-lab.test.ts`, `tests/mobile/molecule-lab.test.mjs`, `tools/db-test/own_game_molecule_lab.test.sql`.

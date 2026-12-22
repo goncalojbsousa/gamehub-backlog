@@ -26,6 +26,7 @@ button:disabled { cursor: default; }
 .bank { text-align: center; padding: 2px 16px 4px; border-radius: 24px; background: rgba(31, 58, 77, .9); color: #fff; min-width: 132px; box-shadow: 0 3px 0 rgba(31, 58, 77, .3); margin-inline-start: 40px; }
 .bank b { display: block; font-size: 28px; line-height: 1.12; font-variant-numeric: tabular-nums; }
 .bank span { display: block; font-size: 14px; line-height: 1.2; color: #ffe3bd; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bank { white-space: nowrap; } .bank i { font-style: normal; } .bank b i { font-size: max(14px, .62em); } .top > *:not(.bank), .round { flex: none; }
 .low { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 7px; justify-items: center; pointer-events: none; }
 .eq { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 7px; align-items: center; padding: 4px 16px; border-radius: 16px; background: rgba(31, 58, 77, .9); color: #fff; font: 800 18px/1.5 'Baloo 2', Jakarta, sans-serif; max-width: 100%; }
 .eq span { opacity: .5; transition: opacity .3s; } .eq span.on { opacity: 1; } .eq i { font-style: normal; color: var(--honey); }
@@ -92,7 +93,8 @@ button:disabled { cursor: default; }
 /* A phone lying on its side, or a short frame */
 @media (orientation: landscape) and (max-height: 560px), (min-width: 760px) { .app { flex-direction: row; } .bench { flex: 1 1 55%; min-height: 0; } .panel { flex: 0 0 min(45%, 420px); border-radius: 24px 0 0 24px; margin: 0 0 0 -2px; } }
 @media (max-height: 420px) { .toast { top: 60px; } .bank b { font-size: 22px; } .task { min-height: 46px; } }
-@media (max-width: 380px) { .tabs button { font-size: 14px; padding: 0 3px; } .bank { margin-inline-start: 0; min-width: 104px; padding-inline: 10px; } .bank b { font-size: 24px; } .tray { gap: 4px; } .tray .wipe { min-width: 46px; } .term { padding: 2px; } .term.long div { font-size: 14px; letter-spacing: -.6px; } .terms { gap: 2px; } .buy { min-width: 76px; padding: 3px 7px; } .row { grid-template-columns: 48px minmax(0, 1fr) auto; } .pic { width: 48px; height: 48px; } .pic canvas { width: 46px; height: 46px; } }
+@media (max-width: 430px) { .bank { margin-inline-start: 0; padding-inline: 9px; } .bank span { letter-spacing: -.2px; } }
+@media (max-width: 380px) { .bank span i { display: none; } .bank span { letter-spacing: -.2px; } .tabs button { font-size: 14px; padding: 0 3px; } .bank { margin-inline-start: 0; min-width: 104px; padding-inline: 10px; } .bank b { font-size: 24px; } .tray { gap: 4px; } .tray .wipe { min-width: 46px; } .term { padding: 2px; } .term.long div { font-size: 14px; letter-spacing: -.6px; } .terms { gap: 2px; } .buy { min-width: 76px; padding: 3px 7px; } .row { grid-template-columns: 48px minmax(0, 1fr) auto; } .pic { width: 48px; height: 48px; } .pic canvas { width: 46px; height: 46px; } }
 @media (min-width: 1160px) {
     .panel { flex-basis: 430px; } .side { display: flex; flex-direction: column; gap: 8px; flex: 0 0 290px; padding: 18px 16px; background: var(--paper); overflow-y: auto; box-shadow: 6px 0 24px rgba(31, 58, 77, .12); z-index: 1; }
     .side h1 { margin: 0; font-size: 25px; line-height: 1.1; } .side h3 { margin: 10px 0 0; font-size: 17px; } .side p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft); }

@@ -96,6 +96,17 @@ for (const engine of ENGINES) {
         } finally { await browser.close(); }
     });
 
+    for (const size of SIZES) test(`${engine}: Chip Ghép Phân Tử, the longest numbers fit on the ${size.name}`, async () => {
+        const browser = await launch(engine);
+        try {
+            const s = JSON.parse(JSON.stringify(READY)); for (const id of L.IDS) { s.solved[id] = 1; s.n[id] = 230; } s.samples = 2.16e23; s.total = 1e24; s.pages = 60; s.at = 0;
+            const { page, errors, ctx } = await open(browser, size, s); await layoutOk(page, 'late');
+            assert.match(await page.textContent('#samples'), /nghìn tỷ tỷ$/);
+            assert.deepEqual(await page.evaluate(() => { const b = document.querySelector('.bank').getBoundingClientRect(); return [document.querySelector('#bPause'), document.querySelector('.right')].map((e) => e.getBoundingClientRect()).filter((r) => r.left < b.right && r.right > b.left).length; }), 0, 'the bank covers no button');
+            assert.deepEqual(errors, []); await ctx.close();
+        } finally { await browser.close(); }
+    });
+
     test(`${engine}: Chip Ghép Phân Tử tells the time away once, and stands still while the tab is hidden`, async () => {
         const browser = await launch(engine);
         try {
