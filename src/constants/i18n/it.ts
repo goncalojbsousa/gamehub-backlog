@@ -6676,6 +6676,8 @@ const it: Catalogue = {
         "Chip e l'orto dei piselli",
     "owngame.g9k-meal-journey.title":
         "Chip in viaggio nella pancia",
+    "owngame.g9k-carbon-chain.title":
+        "Chip unisce catene di carbonio",
 };
 
 export default it;

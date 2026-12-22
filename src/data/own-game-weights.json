@@ -184,5 +184,11 @@
         "webgl": false,
         "fps": 40,
         "slow": 3
+    },
+    "g9k-carbon-chain": {
+        "kb": 113,
+        "webgl": false,
+        "fps": 40,
+        "slow": 2
     }
 }

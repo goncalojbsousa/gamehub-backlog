@@ -6676,6 +6676,8 @@ const ar: Catalogue = {
         "Chip وحديقة البازلاء",
     "owngame.g9k-meal-journey.title":
         "Chip ورحلة داخل البطن",
+    "owngame.g9k-carbon-chain.title":
+        "Chip يبني سلاسل الكربون",
 };
 
 export default ar;

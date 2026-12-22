@@ -6676,6 +6676,8 @@ const pt: Catalogue = {
         "Chip e a horta de ervilhas",
     "owngame.g9k-meal-journey.title":
         "Chip viaja pela barriga",
+    "owngame.g9k-carbon-chain.title":
+        "Chip une cadeias de carbono",
 };
 
 export default pt;

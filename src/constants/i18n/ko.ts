@@ -6676,6 +6676,8 @@ const ko: Catalogue = {
         "Chip의 완두콩 정원",
     "owngame.g9k-meal-journey.title":
         "Chip의 배 속 여행",
+    "owngame.g9k-carbon-chain.title":
+        "Chip 탄소 사슬 잇기",
 };
 
 export default ko;

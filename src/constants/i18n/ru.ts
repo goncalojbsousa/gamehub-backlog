@@ -6676,6 +6676,8 @@ const ru: Catalogue = {
         "Chip и гороховый сад",
     "owngame.g9k-meal-journey.title":
         "Chip: путешествие по животику",
+    "owngame.g9k-carbon-chain.title":
+        "Chip собирает углеродные цепи",
 };
 
 export default ru;

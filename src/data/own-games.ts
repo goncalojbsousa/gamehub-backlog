@@ -36,7 +36,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-heart-beat' in 20261222160700_own_game_heart_beat (docs/nghiep-vu/87-heart-beat.md),
  * 'g9k-rice-field' in 20261222185000_own_game_rice_field (docs/nghiep-vu/85-rice-field.md),
  * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md),
- * 'g9k-meal-journey' in 20261222180600_own_game_meal_journey (docs/nghiep-vu/86-meal-journey.md).
+ * 'g9k-meal-journey' in 20261222180600_own_game_meal_journey (docs/nghiep-vu/86-meal-journey.md),
+ * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -289,6 +290,14 @@ export const ownGames: OwnGame[] = [
         description: 'Gắp từng món rồi theo chân thức ăn từ miệng tới ruột già: nhỏ đúng enzyme đúng chỗ, đánh thức mười trợ thủ, giữ đủ năm nhóm chất và nấu bữa mới. Digestive system idle game.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-carbon-chain',
+        title: 'Chip Nối Mạch Carbon',
+        url: '/g/carbon-chain/index.html',
+        image: '/g/covers/carbon-chain.png',
+        description: 'Nối carbon và nhóm chức thành 30 chất hữu cơ có thật, xâu chúng thành 10 loại polymer như PE, nylon, tơ tằm, rồi chọn đúng vật liệu để làm đồ dùng. Hoá hữu cơ lớp 11, 12. Organic chemistry idle builder.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -386,6 +395,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-rice-field': ['LOGIC', 'MATH'],
     'g9k-pea-garden': ['LOGIC', 'MATH'],
     'g9k-meal-journey': ['LOGIC', 'REFLEX'],
+    'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
 };
 
 /**

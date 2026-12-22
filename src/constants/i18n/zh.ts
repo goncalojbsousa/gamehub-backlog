@@ -6676,6 +6676,8 @@ const zh: Catalogue = {
         "Chip 种豌豆园",
     "owngame.g9k-meal-journey.title":
         "Chip 的肚子之旅",
+    "owngame.g9k-carbon-chain.title":
+        "Chip 连接碳链",
 };
 
 export default zh;

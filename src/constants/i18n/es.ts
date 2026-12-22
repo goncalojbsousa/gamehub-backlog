@@ -6676,6 +6676,8 @@ const es: Catalogue = {
         "Chip y el huerto de guisantes",
     "owngame.g9k-meal-journey.title":
         "Chip de viaje por la barriga",
+    "owngame.g9k-carbon-chain.title":
+        "Chip une cadenas de carbono",
 };
 
 export default es;

@@ -6676,6 +6676,8 @@ const hi: Catalogue = {
         "Chip का मटर का बाग़",
     "owngame.g9k-meal-journey.title":
         "Chip की पेट के अंदर सैर",
+    "owngame.g9k-carbon-chain.title":
+        "Chip कार्बन शृंखला जोड़े",
 };
 
 export default hi;

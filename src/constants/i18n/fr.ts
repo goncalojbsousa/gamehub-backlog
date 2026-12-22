@@ -6676,6 +6676,8 @@ const fr: Catalogue = {
         "Chip et le jardin de petits pois",
     "owngame.g9k-meal-journey.title":
         "Chip en voyage dans le ventre",
+    "owngame.g9k-carbon-chain.title":
+        "Chip assemble des chaînes de carbone",
 };
 
 export default fr;
