@@ -83,6 +83,22 @@
         chain: ['Chuỗi ba bậc: 3 đàn amip đủ trùng giày, trùng giày đủ vi khuẩn', 'Three levels: 3 groups of amoebas, all hunters below them well fed'],
         web: ['Lưới thức ăn có 8 loài', 'A food web of 8 kinds'],
     };
+    // One line on how, shown when the player presses "go to".
+    var HOW = {
+        tap: ['Chạm vào chỗ nào trong nước cũng được', 'Tap anywhere in the water'],
+        colony: ['Bấm nút vàng cạnh vi khuẩn để nuôi thêm', 'Press the yellow button next to bacteria'],
+        water: ['Chọn Lá mục hoặc Nhiều oxy, rồi xem loài nào khoẻ hơn', 'Pick another water and see which kinds do better'],
+        hunter: ['Mỗi đàn trùng giày cần 2 đàn vi khuẩn', 'Each group of paramecia needs 2 groups of bacteria'],
+        mutations: ['Thanh tím đầy là có một đột biến', 'A mutation comes when the purple bar is full'],
+        leaf: ['Cứ 45 giây có một chiếc lá rơi vào nước', 'A leaf sinks into the water every 45 seconds'],
+        trait: ['Loài có đủ 10 đàn thì tiến hoá được', 'A kind with 10 groups can evolve'],
+        kinds: ['Thả loài mới đang sáng viền', 'Release the new kind that is lit up'],
+        balance: ['Có 2 loài thợ săn trở lên, loài nào thiếu mồi thì nuôi thêm mồi', 'Have 2 or more kinds of hunters and add prey where it is short'],
+        traits: ['Loài có đủ 10 đàn thì tiến hoá được', 'A kind with 10 groups can evolve'],
+        home: ['Nuôi thêm loài đang sáng viền', 'Raise more of the kind that is lit up'],
+        chain: ['Amip ăn trùng giày, trùng giày ăn vi khuẩn', 'Amoebas eat paramecia, paramecia eat bacteria'],
+        web: ['Thả loài mới đang sáng viền', 'Release the new kind that is lit up'],
+    };
     var HOME_TASKS = {
         pond: ['Ao sen: 10 đàn mỗi loài tảo lục, vi khuẩn lam, trùng roi xanh', 'Lotus pond: 10 groups each of green algae, cyanobacteria, Euglena'],
         paddy: ['Ruộng lúa: nuôi 40 đàn vi khuẩn lam', 'Rice paddy: raise 40 groups of cyanobacteria'],
@@ -102,6 +118,6 @@
         margulis: { year: '1967', who: 'Lynn Margulis', id: 'euglena', did: ['Lập luận rằng ti thể và lục lạp từng là vi khuẩn sống tự do. Khi đó bà ký tên Lynn Sagan.', 'Argued that mitochondria and chloroplasts were once free-living bacteria. She then signed as Lynn Sagan.'], means: ['Tế bào của cây và của chúng ta mang bên trong dấu vết của vi khuẩn cổ đại.', 'The cells of plants, and ours, carry traces of ancient bacteria inside.'], src: 'Journal of Theoretical Biology, 1967' },
         herron: { year: '2019', who: 'Matthew Herron', id: 'algae', did: ['Cùng cộng sự nuôi tảo đơn bào chung với trùng giày săn mồi trong khoảng 750 thế hệ. Hai trong năm quần thể thành dạng nhiều tế bào.', 'With colleagues, kept single-celled algae with hunting paramecia for about 750 generations. Two of five populations became many-celled.'], means: ['Bị săn có thể là một lý do khiến sinh vật nhiều tế bào ra đời.', 'Being hunted may be one reason many-celled life began.'], src: 'Scientific Reports, 2019' },
     };
-    root.PondText = { HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
+    root.PondText = { HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.PondText;
 })(typeof window !== 'undefined' ? window : globalThis);

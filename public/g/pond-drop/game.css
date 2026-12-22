@@ -22,9 +22,12 @@ button:focus-visible { outline-color: var(--violet); }
 .bank b { display: block; font-size: 30px; line-height: 1.12; font-variant-numeric: tabular-nums; }
 .bank span { display: block; font-size: 14px; line-height: 1.2; color: #c9f2dd; font-variant-numeric: tabular-nums; }
 /* One task at a time, above the water buttons. */
-.task { position: absolute; left: 10px; right: 10px; bottom: 72px; margin: 0 auto; max-width: 440px; min-height: 48px; display: grid; grid-template-columns: auto auto 1fr auto; gap: 0 5px; align-items: center; padding: 6px 13px 11px; border-radius: 17px; background: var(--card); font-size: 14px; line-height: 1.25; box-shadow: 0 3px 0 rgba(15, 74, 78, .2), 0 8px 20px rgba(15, 74, 78, .16); pointer-events: none; animation: rise .4s cubic-bezier(.2, 1.5, .4, 1); overflow: hidden; }
-.star { color: #f0a900; font-size: 20px; } .task b { font-size: 17px; line-height: 1; color: #8a5b00; margin-inline-end: 5px; }
-.task .what { text-wrap: pretty; } .task .count { font: 800 16px/1 'Baloo 2', Jakarta, sans-serif; color: var(--leaf); font-variant-numeric: tabular-nums; padding-inline-start: 6px; }
+.task { position: absolute; left: 10px; right: 10px; bottom: 72px; margin: 0 auto; max-width: 440px; min-height: 48px; display: grid; grid-template-columns: auto 1fr auto; gap: 0 9px; align-items: center; padding: 5px 6px 10px 11px; border-radius: 17px; background: var(--card); font-size: 14px; line-height: 1.25; box-shadow: 0 3px 0 rgba(15, 74, 78, .2), 0 8px 20px rgba(15, 74, 78, .16); pointer-events: none; animation: rise .4s cubic-bezier(.2, 1.5, .4, 1); overflow: hidden; }
+.worth { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 3px; } .worth .count { grid-column: span 2; text-align: center; }
+.goTo { pointer-events: auto; min-height: 44px; min-width: 58px; padding: 0 11px; border-radius: 13px; background: #dcefe0; color: var(--deep); font-size: 14px; font-weight: 800; white-space: nowrap; } .goTo:active { background: #c4e4cb; }
+.goTo[hidden] { display: none; }
+.star { color: #f0a900; font-size: 20px; } .task b { font-size: 17px; line-height: 1; color: #8a5b00; }
+.task .what { text-wrap: pretty; } .task .count { font: 800 16px/1 'Baloo 2', Jakarta, sans-serif; color: var(--leaf); font-variant-numeric: tabular-nums; }
 .taskBar { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(15, 74, 78, .1); }
 .taskBar i { display: block; height: 100%; background: var(--sun); transform-origin: left; transition: transform .25s; }
 .task.done { background: #dff5e1; } .task.done .taskBar i { background: var(--leaf); } .task.all { background: #fff3cf; }
@@ -91,6 +94,18 @@ button:focus-visible { outline-color: var(--violet); }
 .kHead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .kHead span { font-weight: 800; color: var(--leaf); font-variant-numeric: tabular-nums; }
 .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 4px 0 6px; } .four i { height: 6px; border-radius: 5px; background: rgba(15, 74, 78, .13); } .four i.on { background: var(--leaf); }
 .know p strong { font-weight: 800; color: #1d7f4a; } .know p.todo, .know p.todo strong { color: var(--soft); font-weight: 600; }
+/* "Go to": the thing to use glows for a while. */
+.lit { animation: lit .9s ease-in-out 5; position: relative; z-index: 3; }
+@keyframes lit { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 20, 0); } 30%, 70% { box-shadow: 0 0 0 5px #ffb414, 0 0 18px 6px rgba(255, 180, 20, .55); } }
+.gene.lit { border-radius: 20px; }
+.who small em, .toolLine em { font-style: normal; font-weight: 800; color: #1d7f4a; }
+/* Why 1 in X: the square of all cases */
+.odds { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 12px; display: flex; flex-direction: column; gap: 11px; align-items: center; }
+.odds h2 { margin: 0; font-size: 21px; line-height: 1.2; text-wrap: balance; } .odds p { margin: 0; font-size: 15px; line-height: 1.4; }
+.pickOne { display: flex; gap: 5px; width: 100%; } .pickOne button { flex: 1; min-height: 46px; border-radius: 13px; background: #eef3e6; font-size: 15px; font-weight: 800; color: var(--soft); } .pickOne button[aria-checked=true] { background: var(--violet); color: #fff; }
+.square { display: grid; gap: 3px; width: min(100%, 250px); } .square i { height: 17px; border-radius: 4px; background: #e2e9da; } .square i.row { background: #cfc4ef; } .square i.col { background: #cdeadb; } .square i.hit { background: var(--sun); box-shadow: inset 0 0 0 2px #c98a12; }
+.square .pic { width: 34px; height: 34px; justify-self: center; border-radius: 10px; } .square .pic.on { box-shadow: 0 0 0 3px var(--leaf); }
+.sumLine { font: 800 24px/1.2 'Baloo 2', Jakarta, sans-serif; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; } .frac { display: inline-grid; text-align: center; line-height: 1.05; } .frac u { text-decoration: none; border-bottom: 3px solid currentColor; padding: 0 5px; } .frac.v { color: var(--violet); } .frac.g { color: var(--leaf); } .frac.s { color: #a86a00; }
 /* Food web: three levels, prey below, hunters above. */
 .webBox { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 1.12; }
 .webBox svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -119,6 +134,7 @@ button:focus-visible { outline-color: var(--violet); }
 .sheet > * { flex: none; }
 .sheet h1 { margin: 0; font-size: 26px; line-height: 1.1; }
 .sheet .big { font-size: 56px; line-height: .95; color: var(--leaf); font-variant-numeric: tabular-nums; }
+.sheet > h2 { margin: 0; font-size: 21px; width: 100%; text-align: start; }
 .sheet .sub { margin: 0; font-size: 15px; line-height: 1.4; color: var(--soft); text-wrap: balance; }
 .sheet .band { background: var(--violet); color: #fff; border-radius: 999px; padding: 3px 16px; font-weight: 800; font-size: 15px; }
 .crew { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -155,7 +171,7 @@ button:focus-visible { outline-color: var(--violet); }
     .gene { padding-top: 14px; }
     .geneText { white-space: normal; min-height: 36px; }
     .bank b { font-size: 36px; } .bank span { font-size: 16px; } .bank { min-width: 200px; }
-    .top { inset: 14px 16px auto; } .envs { bottom: 14px; } .task { bottom: 88px; font-size: 16px; }
+    .top { inset: 14px 16px auto; } .envs { bottom: 14px; } .task { bottom: 88px; font-size: 15px; }
     .envs button { min-height: 60px; } .envs b { font-size: 18px; } .envs small { font-size: 14px; }
     .sheet { max-width: 540px; padding: 24px; }
     .buy:not([aria-disabled=true]):hover, .cta:not(:disabled):hover { filter: brightness(1.05); }

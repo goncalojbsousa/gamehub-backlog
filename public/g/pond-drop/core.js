@@ -201,10 +201,55 @@
     /** More cells, more mutations: the bar fills faster in a bigger population. 100 = one mutation. */
     function genRate(state) { var g = groups(state); return g < 5 ? 0 : 2 + 0.55 * Math.log(g + 1) / Math.LN2; }
 
+    /** The kinds the next mutation can happen in, each as likely as the others: those the water suits, or all. */
+    function mutationPool(state) {
+        var suited = IDS.filter(function (id) { return state.n[id] > 0 && BY_ID[id].g === state.env; });
+        return suited.length ? suited : IDS.filter(function (id) { return state.n[id] > 0; });
+    }
+    /**
+     * "Why 1 in X?": two separate draws of the rules below, so their chances multiply: what the mutation
+     * is (ODDS) and which kind it happens in (1 of the pool). Whole numbers only: a/b x 1/k = a/(b*k).
+     */
+    function chance(state, kind) {
+        var b = { good: 5, neutral: 2, bad: 10 }[kind], a = Math.round(ODDS[kind] * b), k = Math.max(1, mutationPool(state).length), x = a, y = b * k;
+        while (y) { var z = x % y; x = y; y = z; }
+        return { a: a, b: b, k: k, top: a, all: b * k, low: a / x, of: b * k / x };
+    }
+    /** Biomass per second of one kind now and after a purchase: the row shows both. */
+    function preview(state, id, count, trait) {
+        var next = Object.assign({}, state, { n: Object.assign({}, state.n), traits: Object.assign({}, state.traits) });
+        next.n[id] += count || 0; if (trait) next.traits[id] = 1;
+        return [state.n[id] * perGroup(state, id), next.n[id] * perGroup(next, id)];
+    }
+    /** Where the "go to" button leads for the task being done: { at, id }. */
+    function guide(state) {
+        var q = task(state); if (!q) return null;
+        function kind(id) { return { at: 'kind', id: id }; }
+        function short(ids) { return ids.filter(function (p) { return preyMissing(state, p) > 0; })[0]; }
+        function newest() { return kind(IDS.filter(function (id) { return !state.n[id]; })[0]); }
+        var lacking;
+        switch (q.id) {
+            case 'tap': return { at: 'drop' };
+            case 'colony': return kind('bacteria');
+            case 'water': return { at: 'water' };
+            case 'hunter': return kind(state.n.bacteria < (Math.min(2, state.n.paramecium) + 1) * PREY_PER_HUNTER ? 'bacteria' : 'paramecium');
+            case 'mutations': return { at: 'gene' };
+            case 'leaf': return { at: 'leaf' };
+            case 'trait': case 'traits':
+                var open = IDS.filter(function (id) { return traitOpen(state, id); })[0];
+                return open ? { at: 'trait', id: open } : kind(IDS.filter(function (id) { return !state.traits[id]; })[0]);
+            case 'kinds': case 'web': return newest();
+            case 'balance':
+                lacking = short(IDS); if (lacking) return kind(lacking);
+                return balanced(state) ? { at: 'web' } : kind(state.n.paramecium ? 'phage' : 'paramecium');
+            case 'home': var h = habitat(state.habitat).task; return kind(h.ids.filter(function (id) { return state.n[id] < h.each; })[0] || h.ids[0]);
+            case 'chain': lacking = short(['bacteria', 'paramecium']); return kind(lacking || 'amoeba');
+        }
+        return null;
+    }
     /** One mutation. Chance decides what it is; the water decides whether it spreads. */
     function mutate(state, random) {
-        var alive = IDS.filter(function (id) { return state.n[id] > 0 && BY_ID[id].g === state.env; });
-        if (!alive.length) alive = IDS.filter(function (id) { return state.n[id] > 0; });
+        var alive = mutationPool(state);
         var id = alive[Math.min(alive.length - 1, Math.floor(random() * alive.length))];
         var r = random(), kind = r < ODDS.good ? 'good' : r < ODDS.good + ODDS.neutral ? 'neutral' : 'bad';
         state.mutations[kind]++;
@@ -294,6 +339,7 @@
         SPECIES: SPECIES, ENVS: ENVS, HABITATS: HABITATS, HUNTERS: HUNTERS, ODDS: ODDS, MILESTONES: MILESTONES, TRAIT_AT: TRAIT_AT, TRAIT_MULT: TRAIT_MULT,
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
         DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
+        mutationPool: mutationPool, chance: chance, preview: preview, guide: guide,
         TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, seenOf: seenOf, seenAll: seenAll,
         species: function (id) { return BY_ID[id]; }, habitat: habitat, fresh: fresh, rate: rate, perGroup: perGroup, tapValue: tapValue, fedOn: fedOn, preyMissing: preyMissing, hasHunter: hasHunter,
         cost: cost, maxBuy: maxBuy, buy: buy, traitCost: traitCost, traitOpen: traitOpen, buyTrait: buyTrait, nextMilestone: nextMilestone, groups: groups, kinds: kinds, genRate: genRate, mutate: mutate,

@@ -15,7 +15,7 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.j
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
-type State = { dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type State = { did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
 type Counts2 = Record<string, [string, string]>;
 type Event = { type: string; kind?: string; species?: string; env?: string };
 const require = createRequire(import.meta.url);
@@ -23,9 +23,9 @@ const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
-const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOME_TASKS: Counts2 };
+const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOW: Counts2; HOME_TASKS: Counts2 };
 const half = () => 0.5;
 
 test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
@@ -285,6 +285,53 @@ test('the dropper feeds at a steady pace, does not tap for the player, and start
     assert.equal(got.seconds, P.AWAY_CAP); assert.ok(got.capped);
     assert.equal(P.load(P.save(s, 1))!.dropper, 1);
     P.start(s, 'pond'); assert.equal(s.dropper, 0);
+});
+
+test('why 1 in X: the fractions are the real odds of the rules, and the rules really behave that way', () => {
+    const s = P.fresh(); s.n.algae = 3; s.n.cyano = 2; s.n.euglena = 1; s.env = 'sun';
+    assert.deepEqual(P.mutationPool(s), ['algae', 'cyano', 'euglena']);
+    const good = P.chance(s, 'good');
+    assert.deepEqual([good.a, good.b, good.k, good.low, good.of], [1, 5, 3, 1, 15]);
+    const bad = P.chance(s, 'bad');
+    assert.deepEqual([bad.top, bad.all, bad.low, bad.of], [3, 30, 1, 10], 'reduced');
+    for (const k of ['good', 'neutral', 'bad'] as const) { const c = P.chance(s, k); assert.ok(Math.abs(c.a / c.b - P.ODDS[k]) < 1e-9); }
+    let seed = 11, hit = 0;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < 30_000; i++) { const e = P.mutate(s, rnd); if (e.kind === 'good' && e.species === 'algae') hit++; }
+    assert.ok(Math.abs(hit / 30_000 - 1 / 15) < 0.006, `${hit / 30_000}`);
+    // No rarity labels, no crossing of species.
+    for (const f of FILES) assert.doesNotMatch(read(f), /\buncommon\b|\brare drop|legendary|\bepic\b|hiếm gặp|cấp hiếm|lai giống|ghép loài/i, f);
+    for (const f of FILES) assert.doesNotMatch(read(f), /\b(COMMON|RARE)\b/, f);
+});
+
+test('go to: every task has a line on how and a place that exists, and following it finishes the task', () => {
+    for (const q of P.TASKS) assert.ok(X.HOW[q.id][0] && X.HOW[q.id][1], q.id);
+    for (const home of P.HABITATS) {
+        const s = P.fresh(); s.habitat = home.id; s.bio = 1e60;
+        for (let guard = 0; P.task(s) && guard < 3000; guard++) {
+            if (P.finishTask(s)) continue;
+            const g = P.guide(s)!; s.bio = 1e60;
+            if (g.at === 'drop') P.tap(s, half);
+            else if (g.at === 'water') P.setEnv(s, 'leaf');
+            else if (g.at === 'leaf') s.did.leaves++;
+            else if (g.at === 'gene' || g.at === 'web') P.step(s, 1, half);
+            else if (g.at === 'trait') assert.ok(P.buyTrait(s, g.id!), g.id);
+            else assert.ok(P.buy(s, g.id!, 1), g.id);
+        }
+        assert.equal(P.task(s), null, `${home.id}: stuck at ${P.task(s)?.id}`);
+        assert.equal(P.guide(s), null);
+    }
+    assert.match(read(DIR + 'game.js'), /finishTask\(state\); doneFor/, 'stars come by themselves');
+});
+
+test('before and after: the shown numbers are what the purchase gives', () => {
+    const s = P.fresh(); s.n.bacteria = 9; s.bio = 1e9;
+    const [now, then] = P.preview(s, 'bacteria', 1);
+    assert.equal(now, 9 * P.perGroup(s, 'bacteria')); assert.equal(s.n.bacteria, 9, 'only a preview');
+    P.buy(s, 'bacteria', 1);
+    assert.equal(10 * P.perGroup(s, 'bacteria'), then, 'the doubling at 10 groups is counted');
+    const [, evolved] = P.preview(s, 'bacteria', 0, true);
+    P.buyTrait(s, 'bacteria'); assert.equal(10 * P.perGroup(s, 'bacteria'), evolved);
 });
 
 test('a saved game comes back the same; broken or odd ones never crash', () => {

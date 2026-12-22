@@ -58,6 +58,10 @@ for (const engine of ENGINES) {
             await g.page.waitForSelector('.task.done');
             await g.page.waitForFunction(() => /5 đàn vi khuẩn/.test(document.getElementById('taskText').textContent) && !document.querySelector('.task.done'));
             await layoutOk(g.page, 'second task');
+            await g.page.click('.t-trait'); await g.page.click('#taskGo');
+            await g.page.waitForSelector('.row.lit');
+            assert.match(await g.page.textContent('.row.lit .who b'), /Vi khuẩn/, 'go to leads to the kind the task needs');
+            assert.match(await g.page.textContent('.row.lit .who small'), /→/, 'before and after');
             await g.page.locator('.buy:visible').first().click();
             await g.page.waitForFunction(() => document.querySelector('.who b i').textContent === '×2');
             await g.page.reload(); await g.page.waitForTimeout(300);
@@ -83,6 +87,8 @@ for (const engine of ENGINES) {
             assert.equal(await g.page.locator('.four').count(), 10);
             await g.page.click('.k-history'); await layoutOk(g.page, 'science history');
             assert.equal(await g.page.locator('.sheet .year').count(), 9);
+            await g.page.click('.k-odds'); await layoutOk(g.page, 'why 1 in X');
+            assert.match(await g.page.textContent('.odds h2'), /là \d+\/\d+\?$/);
             await g.page.click('.sheet .cta');
             assert.deepEqual(g.errors, []);
             await g.ctx.close();

@@ -30,7 +30,7 @@
             if (rx > ry * 1.25) rx = ry * 1.25; if (ry > rx * 1.2) ry = rx * 1.2;
             R = { x: W / 2, y: H / 2, rx: rx, ry: ry };
             // The part of the drop free of the counter above and the buttons below: life stays there.
-            var top = Math.max(H / 2 - ry + 10, 64), low = Math.min(H / 2 + ry - 10, H - (H > 300 ? 124 : 66));
+            var top = Math.max(H / 2 - ry + 10, 64), low = Math.min(H / 2 + ry - 10, H - (H > 300 ? 130 : 66));
             S = { x: W / 2, y: (top + low) / 2, rx: rx - 6, ry: Math.max(40, (low - top) / 2) };
             zoom = Math.max(0.6, Math.min(1.6, Math.sqrt(S.rx * S.ry) / 190)); room = Math.max(0.55, Math.min(1, Math.sqrt(S.rx * S.ry) / 260));
             back = null; water = {};
@@ -261,6 +261,8 @@
                 frames++; if (frames > 30) { slow = slow * 0.95 + dt * 0.05; if (slow > 0.026 && frames > 150) { frames = 31; slow = 0; if (maxDpr > 1.25) { maxDpr = maxDpr > 1.5 ? 1.5 : 1.25; resize(); } else if (lod > 0.6) lod -= 0.2; } }
                 step(Math.min(0.05, dt)); draw();
             },
+            /** "Go to": shows where in the water, a leaf if there is one. */
+            point: function (leaf) { var l = leaf && leaves.filter(function (q) { return !q.taken; })[0], x = l ? l.x : S.x, y = l ? l.y : S.y; [0, 450, 900].forEach(function (ms) { setTimeout(function () { ring(x, y, 12, l ? 70 : 110 * zoom, '#ffb414'); }, ms); }); return !!l; },
             /** The dropper lets one drop fall. */
             drip: function (text) { var x = tubeX(), to = S.y - S.ry * rnd(0.1, 0.55); if (still) return word(x, to, text, '#fff3c4', 17); tubeFull = 0; drip = { x: x, y: 72 * (W < 480 ? 0.8 : 1.15), v: 60, to: to, text: text }; },
             /** Feed the water at a point: ripple, crumbs, and the nearest cell divides or wriggles. */
