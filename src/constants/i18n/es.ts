@@ -6662,6 +6662,8 @@ const es: Catalogue = {
         "Elección de los jugadores",
     "jam.award.judges":
         "Elección del jurado",
+    "owngame.g9k-pea-garden.title":
+        "Chip y el huerto de guisantes",
 };
 
 export default es;

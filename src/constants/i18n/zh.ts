@@ -6662,6 +6662,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-pea-garden.title":
+        "Chip 种豌豆园",
 };
 
 export default zh;

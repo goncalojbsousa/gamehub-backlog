@@ -6662,6 +6662,8 @@ const it: Catalogue = {
         "Scelta dei giocatori",
     "jam.award.judges":
         "Scelta della giuria",
+    "owngame.g9k-pea-garden.title":
+        "Chip e l'orto dei piselli",
 };
 
 export default it;

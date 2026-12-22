@@ -6662,6 +6662,8 @@ const ru: Catalogue = {
         "Выбор игроков",
     "jam.award.judges":
         "Выбор жюри",
+    "owngame.g9k-pea-garden.title":
+        "Chip и гороховый сад",
 };
 
 export default ru;

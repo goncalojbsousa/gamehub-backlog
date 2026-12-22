@@ -6662,6 +6662,8 @@ const ko: Catalogue = {
         "플레이어의 선택",
     "jam.award.judges":
         "심사위원 선정",
+    "owngame.g9k-pea-garden.title":
+        "Chip의 완두콩 정원",
 };
 
 export default ko;

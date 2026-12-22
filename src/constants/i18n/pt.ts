@@ -6662,6 +6662,8 @@ const pt: Catalogue = {
         "Escolha dos jogadores",
     "jam.award.judges":
         "Escolha do júri",
+    "owngame.g9k-pea-garden.title":
+        "Chip e a horta de ervilhas",
 };
 
 export default pt;

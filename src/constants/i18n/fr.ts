@@ -6662,6 +6662,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-pea-garden.title":
+        "Chip et le jardin de petits pois",
 };
 
 export default fr;

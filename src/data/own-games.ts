@@ -30,6 +30,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md).
+ * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -226,6 +227,14 @@ export const ownGames: OwnGame[] = [
         description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-pea-garden',
+        title: 'Chip Trồng Vườn Đậu',
+        url: '/g/pea-garden/index.html',
+        image: '/g/covers/pea-garden.png',
+        description: 'Trồng và lai đậu Hà Lan như Mendel: đoán tỉ lệ đời con, đếm 160 cây, xem ô Punnett rồi tìm giống thuần chủng. Năm vụ đi từ một tính trạng tới liên kết gene và di truyền quần thể. Pea breeding genetics idle garden.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -316,6 +325,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-forest-reveal': ['CREATIVITY', 'REFLEX'],
     'g9k-grid-reveal': ['LOGIC'],
     'g9k-pond-drop': ['LOGIC', 'MATH'],
+    'g9k-pea-garden': ['LOGIC', 'MATH'],
 };
 
 /**
