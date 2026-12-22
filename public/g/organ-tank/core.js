@@ -1,5 +1,5 @@
 /**
- * Chip Và Xe Tăng Tí Hon · the rules (docs/nghiep-vu/90-organ-tank.md). No drawing, no page: also runs in Node for tests.
+ * Chip Và Xe Tăng Tí Hon · the rules (docs/nghiep-vu/91-organ-tank.md). No drawing, no page: also runs in Node for tests.
  *
  * Grown from the project owner's own "tank" pages (repo bao-ve-co-the): a tiny make-believe tank patrols an organ, shoots,
  * and holds a shield line; six organs; one player, two together, or one against one. The board is the same 11 x 13 tiles

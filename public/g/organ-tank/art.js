@@ -1,4 +1,4 @@
-/** Chip Và Xe Tăng Tí Hon · every picture, drawn by code (docs/nghiep-vu/90-organ-tank.md). Game9K's own drawings; real germs and organs have no faces.
+/** Chip Và Xe Tăng Tí Hon · every picture, drawn by code (docs/nghiep-vu/91-organ-tank.md). Game9K's own drawings; real germs and organs have no faces.
  * The germs and organs are the same characters as in Chip Và Đội Bạch Cầu (public/g/immune-team/art.js), so the two games read as one series. */
 (function () {
     'use strict';
@@ -94,7 +94,7 @@
     var COLS = 11, ROWS = 13;
     /** One smooth outline of all the tissue: a rounded tile each, joined to its neighbours. */
     function tissue(c, map, u, dy) {
-        var r = u * 0.34, m = u * 0.05; c.beginPath(); function is(x, y) { return y >= 0 && y < ROWS && x >= 0 && x < COLS && map[y][x] === '#'; }
+        var r = u * 0.32, m = u * 0.11; /* the tissue stands back a little, so tank and germs can be drawn larger than their lane */ c.beginPath(); function is(x, y) { return y >= 0 && y < ROWS && x >= 0 && x < COLS && map[y][x] === '#'; }
         for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) { if (!is(x, y)) continue; var px = x * u, py = y * u + dy; c.roundRect(px + m, py + m, u - 2 * m, u - 2 * m, r); if (is(x + 1, y)) c.rect(px + u / 2, py + m, u, u - 2 * m); if (is(x, y + 1)) c.rect(px + m, py + u / 2, u - 2 * m, u); if (is(x + 1, y) && is(x, y + 1) && is(x + 1, y + 1)) c.rect(px + u / 2, py + u / 2, u, u); }
     }
     var DECO = {

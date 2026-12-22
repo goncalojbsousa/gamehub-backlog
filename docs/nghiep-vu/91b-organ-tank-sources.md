@@ -1,4 +1,4 @@
-# 90b · Nguồn kiến thức của Chip Và Xe Tăng Tí Hon
+# 91b · Nguồn kiến thức của Chip Và Xe Tăng Tí Hon
 
 Ngày 22/12/2026. Bản này do AI chuẩn bị, **chưa phải chữ ký kiểm chứng của tiến sĩ**. Nguồn được đọc qua **trích đoạn kết quả tìm kiếm, chưa mở toàn văn**.
 

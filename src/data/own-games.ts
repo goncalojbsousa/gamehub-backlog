@@ -32,7 +32,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
  * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
- * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/90-organ-tank.md).
+ * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md).
  */
 export const ownGames: OwnGame[] = [
     {

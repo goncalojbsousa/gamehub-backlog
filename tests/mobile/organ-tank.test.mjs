@@ -1,4 +1,4 @@
-// Chip Và Xe Tăng Tí Hon (docs/nghiep-vu/90-organ-tank.md) on phones and a laptop: one tap starts, the stick drives, the star shoots,
+// Chip Và Xe Tăng Tí Hon (docs/nghiep-vu/91-organ-tank.md) on phones and a laptop: one tap starts, the stick drives, the star shoots,
 // every button is thumb-sized and off the board, two players have their own hands, a round ends with one whole score.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

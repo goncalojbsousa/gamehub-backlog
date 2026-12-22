@@ -7,9 +7,9 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from 
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip Và Xe Tăng Tí Hon: lái xe tăng tưởng tượng, bắn và dựng khiên giữ đường tới cơ quan. docs/nghiep-vu/90-organ-tank.md
+// Chip Và Xe Tăng Tí Hon: lái xe tăng tưởng tượng, bắn và dựng khiên giữ đường tới cơ quan. docs/nghiep-vu/91-organ-tank.md
 const read = (f: string) => readFileSync(f, 'utf8');
-const ID = 'g9k-organ-tank', DIR = 'public/g/organ-tank/', DOC = 'docs/nghiep-vu/90-organ-tank.md', SOURCES = 'docs/nghiep-vu/90b-organ-tank-sources.md';
+const ID = 'g9k-organ-tank', DIR = 'public/g/organ-tank/', DOC = 'docs/nghiep-vu/91-organ-tank.md', SOURCES = 'docs/nghiep-vu/91b-organ-tank-sources.md';
 const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'game.js'].map((f) => DIR + f);
 type Germ = { type: string; x: number; y: number; hp: number; look?: string };
 type Tank = { x: number; y: number; dir: string; stuck: number; shields: number; chain: number };

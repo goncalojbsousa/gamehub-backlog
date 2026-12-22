@@ -1,4 +1,4 @@
-# 90 · Chip Và Xe Tăng Tí Hon: game thứ hai từ các trang "Bảo vệ cơ thể" của chủ dự án
+# 91 · Chip Và Xe Tăng Tí Hon: game thứ hai từ các trang "Bảo vệ cơ thể" của chủ dự án
 
 Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và chọn tên**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 6). Đây là phần thứ hai của tài liệu 89; tách riêng để hai PR không sửa cùng một file.
 
@@ -10,7 +10,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Kỹ năng | REFLEX, phụ LOGIC |
 | Mã và hình | Viết lại từ đầu, hình vẽ bằng code. Mặt Chip và Em Đậu là hình có sẵn của Game9K (`docs/brand/chip-fox/gia-pha/`). Vi khuẩn và cơ quan dùng chung nhân vật với Chip Và Đội Bạch Cầu. Font SIL OFL 1.1 |
 
-Nguồn khoa học của từng câu: [90b](90b-organ-tank-sources.md).
+Nguồn khoa học của từng câu: [91b](91b-organ-tank-sources.md).
 
 ## 1. Cổng 1: Vì sao làm
 
@@ -115,7 +115,7 @@ Game **không** ghi nhãn "Đã kiểm chứng kiến thức".
 Ảnh ở `docs/nghiep-vu/anh/organ-tank/`, chụp lại bằng `node tools/games/organ-tank-shots.mjs`. **Chưa so được cạnh game top** vì phiên này không mở được Poki và CrazyGames.
 
 - **Được:** sáu bàn khác hẳn nhau về dáng và màu; mô có chiều dày; nút không bao giờ nằm trên bàn chơi, có test ở sáu cỡ màn hình.
-- **Còn yếu:** (1) trên điện thoại, xe và vi khuẩn khá nhỏ vì cả bàn phải hiện đủ, ô khoảng 32 điểm ảnh; (2) người chơi giỏi hay đứng gần vạch trên; (3) trên máy tính, hai bên bàn còn thoáng; (4) lái bằng cần trên màn hình cần làm quen; (5) chưa có người thật chơi thử.
+- **Còn yếu:** (1) trên điện thoại cả bàn phải hiện đủ nên mỗi ô chỉ khoảng 33 điểm ảnh; xe và vi khuẩn đã vẽ to hơn ô (khoảng 37 điểm ảnh), vẫn nhỏ hơn game kia; (2) người chơi giỏi hay đứng gần vạch trên; (3) trên máy tính, hai bên bàn còn thoáng; (4) lái bằng cần trên màn hình cần làm quen; (5) chưa có người thật chơi thử.
 
 ## 7. Tên đề xuất
 
@@ -139,5 +139,5 @@ Game **không** ghi nhãn "Đã kiểm chứng kiến thức".
 
 1. Chủ dự án duyệt ảnh và tên, so với game top.
 2. Vài người thật chơi thử, nhất là lái bằng cần và chế độ đấu nhau.
-3. Tiến sĩ xem 90b.
+3. Tiến sĩ xem 91b.
 4. Áp migration.
