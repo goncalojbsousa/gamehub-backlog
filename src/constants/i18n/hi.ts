@@ -6427,7 +6427,7 @@ const hi: Catalogue = {
     "jam.err.otherJam":
         "यह गेम पहले से दूसरे जैम में है। कोई दूसरा गेम भेजें।",
     "badge.jamMarket.name":
-        "टेट जैम बाज़ार की सैर",
+        "टेट Jam9K बाज़ार की सैर",
     "badge.jamMarket.desc":
         "टेट गेम जैम 2027 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const hi: Catalogue = {
         "9KShip स्टेशन",
     "seo.chipStation.description":
         "Chip के यान का हैंगर शुरू में अँधेरा और बिखरा हुआ है। गेम खेलो और चीज़ें ठीक होती जाएँगी: बत्ती, दूरबीन, तारा-मानचित्र की मेज़। मुफ़्त, कुछ बिकता नहीं।",
+    "jam.ad.panel.title":
+        "निर्णायक मंडल",
+    "jam.ad.panel.public":
+        "खाते का नाम और परिचय जैम पेज पर सबको दिखता है। सहमति मिलने पर ही जोड़ें।",
+    "jam.ad.panel.email":
+        "Game9K खाते का ईमेल",
+    "jam.ad.panel.bio":
+        "छोटा परिचय",
+    "jam.ad.panel.role.SCORE":
+        "अंक देना",
+    "jam.ad.panel.role.FACT_CHECK":
+        "तथ्य-जाँच",
+    "jam.ad.panel.role.BOTH":
+        "अंक और तथ्य-जाँच",
+    "jam.ad.panel.save":
+        "जोड़ें या बदलें",
+    "jam.ad.panel.remove":
+        "हटाएँ",
+    "jam.ad.panel.noUser":
+        "इस ईमेल का कोई Game9K खाता नहीं है।",
+    "jam.ad.panel.open":
+        "निर्णायक पेज खोलें",
+    "jam.ad.panel.scored":
+        "{n} गेम को अंक दिए",
+    "jam.ad.votes.title":
+        "खिलाड़ियों के वोट",
+    "jam.ad.votes.lead":
+        "नए खाते सबसे ऊपर। घोषणा से पहले धोखे वाले वोट हटाएँ।",
+    "jam.ad.votes.voter":
+        "बना {date} · {games} गेम खेले · {votes} वोट",
+    "jam.ad.votes.void":
+        "हटाएँ",
+    "jam.ad.votes.restore":
+        "फिर गिनें",
+    "badge.jamMarketXmas.name":
+        "क्रिसमस Jam9K बाज़ार की सैर",
+    "badge.jamMarketXmas.desc":
+        "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
 };
 
 export default hi;

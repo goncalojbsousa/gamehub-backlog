@@ -6427,7 +6427,7 @@ const ko: Catalogue = {
     "jam.err.otherJam":
         "이 게임은 이미 다른 잼에 참가했어요. 다른 게임으로 참가해 주세요.",
     "badge.jamMarket.name":
-        "설 잼 장터 나들이",
+        "설 Jam9K 장터 나들이",
     "badge.jamMarket.desc":
         "설 게임잼 2027의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const ko: Catalogue = {
         "9KShip 정거장",
     "seo.chipStation.description":
         "Chip의 우주선 격납고는 처음엔 어둡고 어수선해. 게임을 하면 조명, 망원경, 별 지도 탁자가 하나씩 고쳐져. 무료이고 아무것도 팔지 않아.",
+    "jam.ad.panel.title":
+        "심사위원단",
+    "jam.ad.panel.public":
+        "계정 이름과 소개가 잼 페이지에 공개돼요. 본인이 동의한 뒤에만 추가하세요.",
+    "jam.ad.panel.email":
+        "Game9K 계정 이메일",
+    "jam.ad.panel.bio":
+        "짧은 소개",
+    "jam.ad.panel.role.SCORE":
+        "채점",
+    "jam.ad.panel.role.FACT_CHECK":
+        "사실 확인",
+    "jam.ad.panel.role.BOTH":
+        "채점과 사실 확인",
+    "jam.ad.panel.save":
+        "추가 또는 수정",
+    "jam.ad.panel.remove":
+        "제외",
+    "jam.ad.panel.noUser":
+        "이 이메일의 Game9K 계정이 없어요.",
+    "jam.ad.panel.open":
+        "심사 페이지 열기",
+    "jam.ad.panel.scored":
+        "{n}개 채점",
+    "jam.ad.votes.title":
+        "플레이어 투표",
+    "jam.ad.votes.lead":
+        "새 계정이 먼저 보여요. 발표 전에 부정 투표를 제외하세요.",
+    "jam.ad.votes.voter":
+        "{date} 생성 · 게임 {games}개 · {votes}표",
+    "jam.ad.votes.void":
+        "제외",
+    "jam.ad.votes.restore":
+        "복원",
+    "badge.jamMarketXmas.name":
+        "크리스마스 Jam9K 장터 나들이",
+    "badge.jamMarketXmas.desc":
+        "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
 };
 
 export default ko;

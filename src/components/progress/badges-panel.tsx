@@ -39,6 +39,7 @@ export function BadgesPanel() {
                 threeBodySteps: progress?.stats?.threeBodySteps,
                 chipCareDays: progress?.stats?.chipCareDays,
                 jamTet2027Games: progress?.stats?.jamTet2027Games,
+                jamChristmas2026Games: progress?.stats?.jamChristmas2026Games,
             }),
         [progress]
     );

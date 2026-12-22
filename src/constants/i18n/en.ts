@@ -6427,7 +6427,7 @@ const en: Catalogue = {
     "jam.err.otherJam":
         "This game is already in another jam. Enter a different game.",
     "badge.jamMarket.name":
-        "Tết Jam market stroll",
+        "Tết Jam9K market stroll",
     "badge.jamMarket.desc":
         "Finish one round in {target} different games of the Lunar New Year 2027 Game Jam.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const en: Catalogue = {
         "9KShip Station",
     "seo.chipStation.description":
         "The hangar of Chip's ship starts dark and messy. Play games and things get mended: the lights, the telescope, the star map table. Free, nothing for sale.",
+    "jam.ad.panel.title":
+        "Judging panel",
+    "jam.ad.panel.public":
+        "The account name and introduction show publicly on the jam page. Add a person only once they have agreed.",
+    "jam.ad.panel.email":
+        "Game9K account email",
+    "jam.ad.panel.bio":
+        "Short introduction",
+    "jam.ad.panel.role.SCORE":
+        "Marks",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Fact check",
+    "jam.ad.panel.role.BOTH":
+        "Marks and fact check",
+    "jam.ad.panel.save":
+        "Add or update",
+    "jam.ad.panel.remove":
+        "Remove",
+    "jam.ad.panel.noUser":
+        "No Game9K account uses this email.",
+    "jam.ad.panel.open":
+        "Open the judges’ table",
+    "jam.ad.panel.scored":
+        "{n} games marked",
+    "jam.ad.votes.title":
+        "Players’ choice votes",
+    "jam.ad.votes.lead":
+        "Newest accounts first. Set dishonest votes aside before publishing.",
+    "jam.ad.votes.voter":
+        "created {date} · {games} games played · {votes} votes",
+    "jam.ad.votes.void":
+        "Set aside",
+    "jam.ad.votes.restore":
+        "Count again",
+    "badge.jamMarketXmas.name":
+        "Christmas Jam9K market stroll",
+    "badge.jamMarketXmas.desc":
+        "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
 };
 
 export default en;

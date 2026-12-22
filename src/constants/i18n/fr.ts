@@ -6427,7 +6427,7 @@ const fr: Catalogue = {
     "jam.err.otherJam":
         "Ce jeu participe déjà à un autre jam. Inscrivez-en un autre.",
     "badge.jamMarket.name":
-        "Balade au marché du Jam du Têt",
+        "Balade au marché du Jam9K du Têt",
     "badge.jamMarket.desc":
         "Termine une partie dans {target} jeux différents du Game Jam du Têt 2027.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const fr: Catalogue = {
         "Station 9KShip",
     "seo.chipStation.description":
         "Le hangar du vaisseau de Chip est d’abord sombre et en désordre. Joue et tout se répare : les lumières, le télescope, la table de la carte du ciel. Gratuit, rien à vendre.",
+    "jam.ad.panel.title":
+        "Jury",
+    "jam.ad.panel.public":
+        "Le nom du compte et la présentation sont publics sur la page du jam. N’ajoutez quelqu’un qu’avec son accord.",
+    "jam.ad.panel.email":
+        "E-mail du compte Game9K",
+    "jam.ad.panel.bio":
+        "Courte présentation",
+    "jam.ad.panel.role.SCORE":
+        "Note",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Vérification",
+    "jam.ad.panel.role.BOTH":
+        "Note et vérification",
+    "jam.ad.panel.save":
+        "Ajouter ou mettre à jour",
+    "jam.ad.panel.remove":
+        "Retirer",
+    "jam.ad.panel.noUser":
+        "Aucun compte Game9K n’utilise cet e-mail.",
+    "jam.ad.panel.open":
+        "Ouvrir la page du jury",
+    "jam.ad.panel.scored":
+        "{n} jeux notés",
+    "jam.ad.votes.title":
+        "Votes des joueurs",
+    "jam.ad.votes.lead":
+        "Comptes les plus récents d’abord. Écartez les votes frauduleux avant la publication.",
+    "jam.ad.votes.voter":
+        "créé le {date} · {games} jeux joués · {votes} votes",
+    "jam.ad.votes.void":
+        "Écarter",
+    "jam.ad.votes.restore":
+        "Rétablir",
+    "badge.jamMarketXmas.name":
+        "Balade au marché du Jam9K de Noël",
+    "badge.jamMarketXmas.desc":
+        "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
 };
 
 export default fr;

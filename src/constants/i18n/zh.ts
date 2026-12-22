@@ -6427,7 +6427,7 @@ const zh: Catalogue = {
     "jam.err.otherJam":
         "这款游戏已参加另一届活动，请提交另一款。",
     "badge.jamMarket.name":
-        "Tết 游戏节逛集市",
+        "Tết Jam9K 逛集市",
     "badge.jamMarket.desc":
         "在 2027 Tết 游戏节的 {target} 款不同游戏中各玩完一局。",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const zh: Catalogue = {
         "9KShip 机库",
     "seo.chipStation.description":
         "停放 Chip 飞船的机库一开始又暗又乱。玩游戏就能把东西一件件修好：灯、望远镜、星图桌。免费，不卖任何东西。",
+    "jam.ad.panel.title":
+        "评委团",
+    "jam.ad.panel.public":
+        "账号名称和简介会在活动页面公开显示。请在对方同意后再添加。",
+    "jam.ad.panel.email":
+        "Game9K 账号邮箱",
+    "jam.ad.panel.bio":
+        "简介",
+    "jam.ad.panel.role.SCORE":
+        "评分",
+    "jam.ad.panel.role.FACT_CHECK":
+        "核实",
+    "jam.ad.panel.role.BOTH":
+        "评分和核实",
+    "jam.ad.panel.save":
+        "添加或更新",
+    "jam.ad.panel.remove":
+        "移除",
+    "jam.ad.panel.noUser":
+        "没有使用此邮箱的 Game9K 账号。",
+    "jam.ad.panel.open":
+        "打开评审页面",
+    "jam.ad.panel.scored":
+        "已评 {n} 款",
+    "jam.ad.votes.title":
+        "“玩家之选”投票",
+    "jam.ad.votes.lead":
+        "最新账号排在最前。公布前请剔除作弊票。",
+    "jam.ad.votes.voter":
+        "创建于 {date} · 玩过 {games} 款 · {votes} 票",
+    "jam.ad.votes.void":
+        "剔除",
+    "jam.ad.votes.restore":
+        "恢复",
+    "badge.jamMarketXmas.name":
+        "圣诞 Jam9K 逛集市",
+    "badge.jamMarketXmas.desc":
+        "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
 };
 
 export default zh;

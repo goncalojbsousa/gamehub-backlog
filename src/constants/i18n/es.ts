@@ -6427,7 +6427,7 @@ const es: Catalogue = {
     "jam.err.otherJam":
         "Este juego ya participa en otro jam. Presenta uno distinto.",
     "badge.jamMarket.name":
-        "Paseo por el mercado del Jam del Tết",
+        "Paseo por el mercado del Jam9K del Tết",
     "badge.jamMarket.desc":
         "Termina una ronda en {target} juegos distintos del Game Jam del Tết 2027.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const es: Catalogue = {
         "Estación 9KShip",
     "seo.chipStation.description":
         "El hangar de la nave de Chip empieza oscuro y desordenado. Juega y todo se va arreglando: las luces, el telescopio, la mesa del mapa estelar. Gratis, sin ventas.",
+    "jam.ad.panel.title":
+        "Jurado",
+    "jam.ad.panel.public":
+        "El nombre de la cuenta y la presentación son públicos en la página del jam. Añade a alguien solo si ha aceptado.",
+    "jam.ad.panel.email":
+        "Correo de la cuenta Game9K",
+    "jam.ad.panel.bio":
+        "Presentación breve",
+    "jam.ad.panel.role.SCORE":
+        "Puntúa",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Verifica datos",
+    "jam.ad.panel.role.BOTH":
+        "Puntúa y verifica",
+    "jam.ad.panel.save":
+        "Añadir o actualizar",
+    "jam.ad.panel.remove":
+        "Quitar",
+    "jam.ad.panel.noUser":
+        "Ninguna cuenta de Game9K usa este correo.",
+    "jam.ad.panel.open":
+        "Abrir la mesa del jurado",
+    "jam.ad.panel.scored":
+        "{n} juegos puntuados",
+    "jam.ad.votes.title":
+        "Votos de los jugadores",
+    "jam.ad.votes.lead":
+        "Cuentas más nuevas primero. Aparta los votos falsos antes de publicar.",
+    "jam.ad.votes.voter":
+        "creada {date} · {games} juegos · {votes} votos",
+    "jam.ad.votes.void":
+        "Apartar",
+    "jam.ad.votes.restore":
+        "Restaurar",
+    "badge.jamMarketXmas.name":
+        "Paseo por el mercado del Jam9K de Navidad",
+    "badge.jamMarketXmas.desc":
+        "Termina una ronda en {target} juegos distintos del Game Jam de Navidad 2026.",
 };
 
 export default es;

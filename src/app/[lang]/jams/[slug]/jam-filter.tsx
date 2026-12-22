@@ -20,7 +20,7 @@ export function JamFilter({ label, all, genres, grid }: { label: string; all: st
         }`;
     return (
         <div role="group" aria-label={label} className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-            <button type="button" aria-pressed={on === null} onClick={() => setOn(null)} className={chip(on === null)}>
+            <button type="button" aria-pressed={on === null} onClick={() => setOn(null)} className={`${chip(on === null)} shrink-0`}>
                 {all}
             </button>
             {genres.map((g) => (

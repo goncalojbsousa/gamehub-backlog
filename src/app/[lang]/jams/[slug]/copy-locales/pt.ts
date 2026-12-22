@@ -40,6 +40,7 @@ const pt: JamCopy = {
         'No máximo 40 jogos. Ao chegar a 40, as inscrições fecham antes e esta página avisa.',
         'Ferramentas de IA são permitidas, mas você precisa ter os direitos de cada imagem, som e linha de código, e declará-los no formulário de direitos como em qualquer envio.',
         'Jogos com fatos de ciência, história ou geografia são verificados durante o controle de qualidade. Erros podem ser corrigidos uma vez; se continuarem, o jogo não vai para a prateleira do jam.',
+        'A página do jam mostra os nomes de usuário dos membros do estúdio, nunca os nomes reais.',
         'Os jogos próprios do Game9K não participam, porque o Game9K é o organizador.',
     ],
     bannedTitle: 'Não aceitamos',
@@ -84,6 +85,16 @@ const pt: JamCopy = {
         'As notas do jam só aparecem a partir do dia dos resultados, para que os estúdios façam bons jogos em vez de correr atrás de números.',
     ],
     judges: 'Júri do Game9K',
+    vote: {
+        title: 'Vote na escolha dos jogadores',
+        lead: 'Um voto por dia para todo o jam, em um jogo em que você terminou uma rodada. A contagem só aparece no dia dos resultados.',
+        signIn: 'Entre para votar. Para jogar não precisa de conta.',
+        none: 'Termine uma rodada de qualquer jogo abaixo e volte aqui para votar.',
+        send: 'Votar neste jogo',
+        done: 'Hoje você votou em {game}. Obrigado! Amanhã você pode votar de novo.',
+        tooNew: 'A conta pode votar depois de 7 dias. Enquanto isso, aproveite os jogos.',
+        error: 'Seu voto não foi enviado. Tente de novo.',
+    },
     gridTitle: 'Jogos do jam',
     gridLead: 'Ordem aleatória, nova a cada dia, para que todo jogo tenha sua vez no topo.',
     filterLabel: 'Filtrar por gênero',
@@ -94,6 +105,7 @@ const pt: JamCopy = {
     empty: 'Os jogos estão no controle de qualidade. A prateleira abre em {date}.',
     scoresHidden: 'As notas do jam saem em {date}.',
     finalScore: 'Nota do jam {score}',
+    badge: 'Termine uma rodada em 5 jogos diferentes do jam para ganhar o selo "{badge}".',
     rulesFold: 'Calendário e regras do jam',
     jams: {
         'christmas-2026': {
@@ -110,7 +122,6 @@ const pt: JamCopy = {
                 'Premiar atos religiosos (ir à missa, rezar) ou falar mal de outra religião.',
             ],
             note: 'A festa convida todo mundo: qualquer pessoa pode jogar, seja qual for a sua crença. Papai Noel, renas, pinheiros, neve, presentes e luzes podem ser usados.',
-            badge: '',
             backEvent: 'Evento de Natal 2026',
         },
         'lunar-new-year-2027': {
@@ -125,7 +136,6 @@ const pt: JamCopy = {
                 'Envelopes vermelhos aleatórios estilo caixa de recompensa (abre e ganha muito ou pouco). Envelope fixo por terminar uma tarefa pode.',
             ],
             note: '',
-            badge: 'Termine uma rodada em 5 jogos diferentes do jam para ganhar o selo "Passeio na feira do Jam do Tết".',
             backEvent: 'Evento do Tết 2027',
         },
     },

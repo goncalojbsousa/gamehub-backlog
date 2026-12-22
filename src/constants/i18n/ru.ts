@@ -6427,7 +6427,7 @@ const ru: Catalogue = {
     "jam.err.otherJam":
         "Эта игра уже участвует в другом джеме. Подайте другую.",
     "badge.jamMarket.name":
-        "Прогулка по ярмарке Джема Тет",
+        "Прогулка по ярмарке Jam9K: Тет",
     "badge.jamMarket.desc":
         "Пройдите по одному раунду в {target} разных играх Геймджема Тет 2027.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const ru: Catalogue = {
         "Станция 9KShip",
     "seo.chipStation.description":
         "Ангар корабля Chip сначала тёмный и захламлённый. Играй, и вещи починятся: свет, телескоп, стол со звёздной картой. Бесплатно, ничего не продаётся.",
+    "jam.ad.panel.title":
+        "Жюри",
+    "jam.ad.panel.public":
+        "Имя аккаунта и представление видны всем на странице джема. Добавляйте человека только с его согласия.",
+    "jam.ad.panel.email":
+        "Почта аккаунта Game9K",
+    "jam.ad.panel.bio":
+        "Краткое представление",
+    "jam.ad.panel.role.SCORE":
+        "Оценки",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Проверка фактов",
+    "jam.ad.panel.role.BOTH":
+        "Оценки и проверка",
+    "jam.ad.panel.save":
+        "Добавить или обновить",
+    "jam.ad.panel.remove":
+        "Убрать",
+    "jam.ad.panel.noUser":
+        "Нет аккаунта Game9K с этой почтой.",
+    "jam.ad.panel.open":
+        "Открыть страницу жюри",
+    "jam.ad.panel.scored":
+        "оценено игр: {n}",
+    "jam.ad.votes.title":
+        "Голоса игроков",
+    "jam.ad.votes.lead":
+        "Сначала новые аккаунты. Исключите нечестные голоса до публикации.",
+    "jam.ad.votes.voter":
+        "создан {date} · игр: {games} · голосов: {votes}",
+    "jam.ad.votes.void":
+        "Исключить",
+    "jam.ad.votes.restore":
+        "Вернуть",
+    "badge.jamMarketXmas.name":
+        "Прогулка по ярмарке Jam9K: Рождество",
+    "badge.jamMarketXmas.desc":
+        "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
 };
 
 export default ru;

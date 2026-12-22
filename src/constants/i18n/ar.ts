@@ -6427,7 +6427,7 @@ const ar: Catalogue = {
     "jam.err.otherJam":
         "هذه اللعبة مشاركة في جام آخر. شارك بلعبة مختلفة.",
     "badge.jamMarket.name":
-        "جولة في سوق جام تيت",
+        "جولة في سوق Jam9K لعيد تيت",
     "badge.jamMarket.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب تيت 2027.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const ar: Catalogue = {
         "محطة 9KShip",
     "seo.chipStation.description":
         "تبدأ حظيرة سفينة Chip مظلمة وفوضوية. العب لتُصلَح الأشياء: الأضواء والتلسكوب وطاولة خريطة النجوم. مجانًا، ولا شيء للبيع.",
+    "jam.ad.panel.title":
+        "لجنة التحكيم",
+    "jam.ad.panel.public":
+        "يظهر اسم الحساب والتعريف للجميع في صفحة الجام. أضف الشخص بعد موافقته فقط.",
+    "jam.ad.panel.email":
+        "بريد حساب Game9K",
+    "jam.ad.panel.bio":
+        "تعريف قصير",
+    "jam.ad.panel.role.SCORE":
+        "تقييم",
+    "jam.ad.panel.role.FACT_CHECK":
+        "تدقيق",
+    "jam.ad.panel.role.BOTH":
+        "تقييم وتدقيق",
+    "jam.ad.panel.save":
+        "إضافة أو تحديث",
+    "jam.ad.panel.remove":
+        "إزالة",
+    "jam.ad.panel.noUser":
+        "لا يوجد حساب Game9K بهذا البريد.",
+    "jam.ad.panel.open":
+        "افتح صفحة التحكيم",
+    "jam.ad.panel.scored":
+        "قيّم {n} لعبة",
+    "jam.ad.votes.title":
+        "أصوات اللاعبين",
+    "jam.ad.votes.lead":
+        "الحسابات الأحدث أولًا. استبعد الأصوات المزيفة قبل النشر.",
+    "jam.ad.votes.voter":
+        "أُنشئ {date} · لعب {games} ألعاب · {votes} أصوات",
+    "jam.ad.votes.void":
+        "استبعاد",
+    "jam.ad.votes.restore":
+        "إعادة",
+    "badge.jamMarketXmas.name":
+        "جولة في سوق Jam9K للميلاد",
+    "badge.jamMarketXmas.desc":
+        "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
 };
 
 export default ar;

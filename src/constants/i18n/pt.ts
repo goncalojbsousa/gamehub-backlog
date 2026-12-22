@@ -6427,7 +6427,7 @@ const pt: Catalogue = {
     "jam.err.otherJam":
         "Este jogo já está em outro jam. Inscreva um jogo diferente.",
     "badge.jamMarket.name":
-        "Passeio na feira do Jam do Tết",
+        "Passeio na feira do Jam9K do Tết",
     "badge.jamMarket.desc":
         "Termine uma rodada em {target} jogos diferentes do Game Jam do Tết 2027.",
     "jam.ad.onlyJam":
@@ -6492,6 +6492,44 @@ const pt: Catalogue = {
         "Estação 9KShip",
     "seo.chipStation.description":
         "O hangar da nave do Chip começa escuro e bagunçado. Jogue e tudo vai sendo consertado: as luzes, o telescópio, a mesa do mapa estelar. Grátis, nada à venda.",
+    "jam.ad.panel.title":
+        "Júri",
+    "jam.ad.panel.public":
+        "O nome da conta e a apresentação ficam públicos na página do jam. Adicione alguém só depois que concordar.",
+    "jam.ad.panel.email":
+        "E-mail da conta Game9K",
+    "jam.ad.panel.bio":
+        "Apresentação curta",
+    "jam.ad.panel.role.SCORE":
+        "Pontua",
+    "jam.ad.panel.role.FACT_CHECK":
+        "Verificação",
+    "jam.ad.panel.role.BOTH":
+        "Pontua e verifica",
+    "jam.ad.panel.save":
+        "Adicionar ou atualizar",
+    "jam.ad.panel.remove":
+        "Remover",
+    "jam.ad.panel.noUser":
+        "Nenhuma conta do Game9K usa este e-mail.",
+    "jam.ad.panel.open":
+        "Abrir a mesa do júri",
+    "jam.ad.panel.scored":
+        "{n} jogos pontuados",
+    "jam.ad.votes.title":
+        "Votos dos jogadores",
+    "jam.ad.votes.lead":
+        "Contas mais novas primeiro. Descarte votos falsos antes de publicar.",
+    "jam.ad.votes.voter":
+        "criada em {date} · {games} jogos · {votes} votos",
+    "jam.ad.votes.void":
+        "Descartar",
+    "jam.ad.votes.restore":
+        "Restaurar",
+    "badge.jamMarketXmas.name":
+        "Passeio na feira do Jam9K de Natal",
+    "badge.jamMarketXmas.desc":
+        "Termine uma rodada em {target} jogos diferentes do Game Jam de Natal 2026.",
 };
 
 export default pt;

@@ -8,7 +8,7 @@
  * copy-locales/, loaded by the server for that language only (nothing is sent to the browser).
  *
  * Rules: no prize money, no paid entry, no virtual currency (docs/quy-tac/02). The mascot is always "Chip".
- * An empty `note` or `badge` is not drawn.
+ * An empty `note` is not drawn. {badge} is the badge's name, kept only in the catalogue (badge.jamMarket….name).
  */
 import type { LocaleCode } from '@/src/constants/locales';
 
@@ -52,6 +52,7 @@ const vi = {
         'Tối đa 40 bài. Đủ 40 thì đóng nhận bài sớm và báo ngay trên trang này.',
         'Được dùng công cụ AI, nhưng phải có quyền với mọi hình, tiếng, mã, và khai trong tờ khai quyền như bài gửi thường.',
         'Bài có kiến thức khoa học, lịch sử hay địa lý được kiểm chứng trong đợt QA. Sai thì được sửa một lần; sửa không đạt thì không lên kệ của hội.',
+        'Trang hội ghi tên người dùng của các thành viên studio, không ghi tên thật.',
         'Game tự làm của Game9K không dự, vì Game9K là ban tổ chức.',
     ],
     bannedTitle: 'Không nhận',
@@ -96,6 +97,16 @@ const vi = {
         'Điểm chỉ hiện từ ngày công bố, để studio làm game hay chứ không chạy theo con số.',
     ],
     judges: 'Ban giám khảo Game9K',
+    vote: {
+        title: 'Bầu "Người chơi chọn"',
+        lead: 'Mỗi ngày một phiếu cho cả hội, dành cho game bạn đã chơi hết một lượt. Số phiếu chỉ hiện ngày công bố.',
+        signIn: 'Đăng nhập để bầu. Chơi thì không cần tài khoản.',
+        none: 'Chơi hết một lượt một game bên dưới, rồi quay lại đây để bầu.',
+        send: 'Bầu cho game này',
+        done: 'Hôm nay bạn đã bầu cho {game}. Cảm ơn bạn! Ngày mai bạn bầu tiếp được.',
+        tooNew: 'Tài khoản cần có từ 7 ngày mới bầu được. Bạn cứ chơi trước nhé.',
+        error: 'Chưa gửi được phiếu. Bạn thử lại nhé.',
+    },
     gridTitle: 'Bài dự hội',
     gridLead: 'Sắp ngẫu nhiên, đổi mỗi ngày, để bài nào cũng có lượt đứng đầu.',
     filterLabel: 'Lọc theo thể loại',
@@ -106,6 +117,7 @@ const vi = {
     empty: 'Các game đang qua QA. Kệ mở từ {date}.',
     scoresHidden: 'Điểm của hội công bố ngày {date}.',
     finalScore: 'Điểm {score}',
+    badge: 'Chơi xong một lượt ở 5 game khác nhau của hội để nhận huy hiệu "{badge}".',
     rulesFold: 'Lịch và luật của hội',
     jams: {
         'christmas-2026': {
@@ -122,7 +134,6 @@ const vi = {
                 'Thưởng cho việc đạo (đi lễ, cầu nguyện), chê đạo khác.',
             ],
             note: 'Mùa lễ mời mọi người: ai cũng chơi được, không cần theo đạo nào. Ông già Noel, tuần lộc, cây thông, tuyết, quà, đèn đều dùng được.',
-            badge: '',
             backEvent: 'Sự kiện Giáng Sinh 2026',
         },
         'lunar-new-year-2027': {
@@ -137,7 +148,6 @@ const vi = {
                 'Lì xì ngẫu nhiên kiểu hộp quà (mở ra trúng nhiều, trúng ít). Lì xì cố định khi làm xong việc thì được.',
             ],
             note: '',
-            badge: 'Chơi xong một lượt ở 5 game jam khác nhau để nhận huy hiệu "Đi chợ Jam Tết".',
             backEvent: 'Sự kiện Tết Đinh Mùi 2027',
         },
     },
@@ -183,6 +193,7 @@ const en: typeof vi = {
         'At most 40 games. Once there are 40, entries close early and this page says so.',
         'AI tools are allowed, but you must hold the rights to every image, sound and line of code, and declare them in the rights form as for any game.',
         'Games with science, history or geography facts are fact-checked during QA. Mistakes may be fixed once; a game that still fails does not go on the jam’s shelf.',
+        'The jam page lists the usernames of the studio’s members, never their real names.',
         'Game9K’s own games do not enter, because Game9K is the organiser.',
     ],
     bannedTitle: 'Not accepted',
@@ -227,6 +238,16 @@ const en: typeof vi = {
         'Jam scores only show from results day, so studios make good games instead of chasing numbers.',
     ],
     judges: 'Game9K judges',
+    vote: {
+        title: 'Vote for the players’ choice',
+        lead: 'One vote a day for the whole jam, for a game you have finished a round of. Counts show on results day only.',
+        signIn: 'Sign in to vote. Playing needs no account.',
+        none: 'Finish a round of any game below, then come back here to vote.',
+        send: 'Vote for this game',
+        done: 'You voted for {game} today. Thank you! You can vote again tomorrow.',
+        tooNew: 'Accounts can vote once they are 7 days old. Enjoy the games in the meantime.',
+        error: 'Your vote was not sent. Please try again.',
+    },
     gridTitle: 'Jam games',
     gridLead: 'Shuffled, with a new order every day, so every game gets its turn at the top.',
     filterLabel: 'Filter by genre',
@@ -237,6 +258,7 @@ const en: typeof vi = {
     empty: 'The games are in QA. The shelf opens on {date}.',
     scoresHidden: 'Jam scores are announced on {date}.',
     finalScore: 'Jam score {score}',
+    badge: 'Finish one round in 5 different jam games to earn the "{badge}" badge.',
     rulesFold: 'Jam schedule and rules',
     jams: {
         'christmas-2026': {
@@ -253,7 +275,6 @@ const en: typeof vi = {
                 'Rewards for religious acts (going to church, praying), speaking ill of any religion.',
             ],
             note: 'The season welcomes everyone: anyone can play, whatever they believe. Santa, reindeer, fir trees, snow, presents and lights are all fine.',
-            badge: '',
             backEvent: 'Christmas 2026 event',
         },
         'lunar-new-year-2027': {
@@ -268,7 +289,6 @@ const en: typeof vi = {
                 'Random lucky money like a loot box (open it and win a lot or a little). Fixed lucky money for finishing a task is fine.',
             ],
             note: '',
-            badge: 'Finish one round in 5 different jam games to earn the "Tết Jam market stroll" badge.',
             backEvent: 'Tết 2027 event',
         },
     },
