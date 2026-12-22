@@ -24,7 +24,8 @@
         function word(x, y, text, color, size) { words.push({ x: Math.max(40, Math.min(W - 40, x)), y: y, text: text, color: color || '#fff', size: size || 21, life: 1 }); }
         function mid() { return S.top + (S.low - S.top) * (H < 480 ? 0.5 : thingsShown() ? 0.42 : 0.52); }
         function thingsShown() { return state && P.count(state.made) > 0; }
-        function head() { return { x: W * 0.8, y: mid() }; }
+        function band() { return Math.min(64, Math.max(34, (S.low - S.top) * 0.24)); }
+        function head() { return { x: W < 480 ? W - 72 - band() * 1.15 : W * 0.8, y: mid() }; } // on a phone the machine stands clear of the star box
         /** One more link arrives from (x, y) and clicks on to the end of the chain. */
         function link(x, y, text) {
             var long = Math.min(4, A.lengthOf(A.CHAIN[front])); if (comers.length > 10) comers.shift();
@@ -34,7 +35,7 @@
         function takeDrift(x, y) { if (!old || Math.hypot(old.x - x, old.y - y) > 48) return null; var o = old; old = null; burst(o.x, o.y, '#67b84d', 16); return o; }
 
         function drawChain(dt) {
-            var h = head(), color = A.COLOR[front], units = A.CHAIN[front], wide = Math.min(64, Math.max(34, (S.low - S.top) * 0.24)); step = Math.max(21, Math.min(44, (S.low - S.top) * 0.15));
+            var h = head(), color = A.COLOR[front], units = A.CHAIN[front], wide = band(); step = Math.max(21, Math.min(44, (S.low - S.top) * 0.15));
             // The other chains: beads on a string, behind.
             list.filter(function (id) { return id !== front; }).slice(-6).forEach(function (id, i, all) {
                 var y0 = S.top + 14 + (S.low - S.top - 28) * (all.length > 1 ? i / (all.length - 1) : 0.05), gap = 23, off = (t * (6 + i * 2.2)) % (gap * 2), n; c.globalAlpha = 0.82;
