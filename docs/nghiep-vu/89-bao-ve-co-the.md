@@ -5,7 +5,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | | |
 | --- | --- |
 | Mã game | `g9k-immune-team`, chơi ở `/play/g9k-immune-team`, file ở `public/g/immune-team/` |
-| Nguồn | Repo riêng `xuankhanh1612/bao-ve-co-the` của chính chủ dự án, commit `55320ca`. Chỉ đọc, không sửa gì ở repo đó |
+| Nguồn | Ba repo của chính chủ dự án: `xuankhanh1612/bao-ve-co-the` (`55320ca`), `xuankhanh1612/ai-doctor-admin` (`f5efe84`) và `khanhlegood3/ai-doctor-admin` (`2a570a8`), thư mục `public/games`. Chỉ đọc, không sửa gì ở các repo đó |
 | Thể loại | Hành động bảo vệ, chơi một mình hoặc hai người trên một máy |
 | Kỹ năng | REFLEX, phụ LOGIC |
 | Mã và hình | Viết lại từ đầu, hình vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng |
@@ -14,7 +14,7 @@ Nguồn khoa học của từng câu: [89b](89b-nguon-bao-ve-co-the.md).
 
 ## 1. Cổng 1: chấm từng game trong repo
 
-Repo có 12 trang game. Chúng là các bản của bốn ý tưởng. Điểm từng mục là **đánh giá của người làm, không phải số đo**: Nhu cầu (0,40), Khoảng trống (0,25), Điểm và Thách bạn (0,20), Làm đẹp trong một đợt (0,15).
+Repo `bao-ve-co-the` có 12 trang game, là các bản của bốn ý tưởng (hai repo `ai-doctor-admin` ở phần dưới). Điểm từng mục là **đánh giá của người làm, không phải số đo**: Nhu cầu (0,40), Khoảng trống (0,25), Điểm và Thách bạn (0,20), Làm đẹp trong một đợt (0,15).
 
 | Trang | Là gì | Nhu cầu | Trống | Điểm | Đẹp | **G** | Kết quả |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,26 @@ Repo có 12 trang game. Chúng là các bản của bốn ý tưởng. Điểm t
 | `human-camera-key-1angrybird.html` | Như trên | 45 | 50 | 50 | 10 | **42,0** | Loại, cùng lý do |
 | `gesture-slingshot-demo.html` | Kéo ná bằng tay trước camera, bắn tê giác | 35 | 30 | 45 | 15 | **32,8** | Loại: camera, không liên quan cơ thể, bắn thú |
 | **Bản gộp** (tài liệu này) | Một game: bố cục của bản tank, ba chế độ và sáu cơ quan của bản không camera, luật mới | 74 | 84 | 82 | 80 | **79,0** | **Làm** |
+
+### Hai repo `ai-doctor-admin`
+
+Đã so từng dòng với `bao-ve-co-the`. **Không có game mới nào khác hẳn, nên vẫn chỉ làm một game.**
+
+| Trang | Kết quả so | G | Kết quả |
+| --- | --- | --- | --- |
+| `hanh-trinh-bao-ve-co-the.html` | Giống hệt nhau ở hai repo. Chính là `bao-ve-co-the-camera-no-key.html`, chỉ thiếu đoạn báo điểm cho cổng cũ (24 dòng) | **52,0** | Trùng, loại: điều khiển chính bằng camera |
+| `bao-ve-co-the-camera-key.html` ở `khanhlegood3` | Khác khoảng 820 dòng: thêm chọn kiểu nhân vật, tải ảnh đại diện, tiếng động, và một "MCP" giả lập để đổi hình | **57,2** (60, 80, 50, 21) | Loại: camera, tải ảnh người chơi. Tiếng động và hình riêng từng cơ quan thì bản gộp đã có |
+| Hai bản tank | Chỉ thiếu đoạn báo điểm cho cổng cũ | **55,3** | Trùng |
+| `bao-ve-co-the-auto.html` ở `xuankhanh1612` | Bản cũ hơn, chưa co theo điện thoại | **60,2** | Trùng |
+| Hai bản "angrybird", bản camera-key ở `xuankhanh1612` | Giống hệt | như bảng trên | Trùng |
+| `chess-chat/` | Trang ghi "Chess Chat by @pitaru", có gọi micro | không chấm | Loại: Game9K cấm micro, đã có cờ vua riêng, và **tên tác giả trên trang không phải chủ dự án** nên cần xem giấy phép nếu muốn dùng ở nơi khác |
+| `kxl_game_mcp_studio.html` | Bản demo công cụ tạo hình | không chấm | Loại: không phải game |
+| `remix-suc-khoe-tu-kol.html` | Bản mô phỏng: chỉnh hình người que cho khớp tư thế mẫu. **Không** gọi camera thật, chữ "Camera" chỉ là nhãn góc nhìn | **48,8** (45, 70, 40, 35) | Loại: điểm thấp, chưa thành game có lượt và điểm |
+| `portal-index.html` | Cổng game cũ, nhúng game ngoài | không chấm | Loại: không phải game |
+
+Thư mục `contract/` liên quan crypto: không mở.
+
+### Nhận xét
 
 Không trang nào tự đạt 70. Bản gộp đạt vì thêm luật có thật, điểm so được giữa mọi người, và vẽ lại toàn bộ.
 
