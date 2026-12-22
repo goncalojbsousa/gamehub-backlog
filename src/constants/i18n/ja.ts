@@ -6342,6 +6342,10 @@ const ja: Catalogue = {
         "ランキングのしくみ",
     "lb.page.podium":
         "{game} の今日のトップ3",
+    "owngame.g9k-forest-reveal.title":
+        "Chip の森ぬりえ",
+    "owngame.g9k-grid-reveal.title":
+        "Chip のお絵かきロジック",
 };
 
 export default ja;

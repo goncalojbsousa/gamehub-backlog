@@ -6342,6 +6342,10 @@ const hi: Catalogue = {
         "रैंकिंग कैसे होती है",
     "lb.page.podium":
         "{game} में आज के टॉप 3",
+    "owngame.g9k-forest-reveal.title":
+        "Chip जंगल रंग",
+    "owngame.g9k-grid-reveal.title":
+        "Chip ग्रिड पहेली",
 };
 
 export default hi;

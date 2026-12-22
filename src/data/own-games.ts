@@ -14,7 +14,8 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-me-cung-giang-sinh' in 20270116090000_own_game_me_cung_giang_sinh (docs/nghiep-vu/36-me-cung-giang-sinh.md),
  * 'g9k-co-vua-thang-dau' in 20270117090000_own_game_co_vua_thang_dau (docs/nghiep-vu/40-co-vua-thang-dau.md),
  * 'g9k-chip-courier' in 20270121110000_own_game_chip_courier (docs/nghiep-vu/59-chip-giao-hang.md),
- * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md).
+ * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
+ * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md).
  */
 export const ownGames: PlayComboGame[] = [
     {
@@ -185,6 +186,22 @@ export const ownGames: PlayComboGame[] = [
         description: 'Kéo các xe trên bãi đỗ 6x6 để mở đường cho taxi của Chip ra cổng. 40 màn từ dễ tới rất khó, mỗi màn có số nước tối thiểu: càng ít nước càng nhiều sao. Có đi lùi, làm lại, gợi ý miễn phí, bàn 2D và 3D. Sliding car parking puzzle.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-forest-reveal',
+        title: 'Chip Tô Rừng',
+        url: '/g/forest-reveal.html',
+        image: '/g/covers/forest-reveal.png',
+        description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 24 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày. Dot colouring reveal.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-grid-reveal',
+        title: 'Chip Tranh Ô Số',
+        url: '/g/grid-reveal.html',
+        image: '/g/covers/grid-reveal.png',
+        description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 31 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày. Logic picture puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -272,6 +289,8 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-gap-chuoi': ['LOGIC'],
     'g9k-chip-courier': ['REFLEX', 'LOGIC'],
     'g9k-chip-taxi-puzzle': ['LOGIC'],
+    'g9k-forest-reveal': ['CREATIVITY', 'REFLEX'],
+    'g9k-grid-reveal': ['LOGIC'],
 };
 
 /**

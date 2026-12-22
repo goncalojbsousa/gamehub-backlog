@@ -6342,6 +6342,10 @@ const ar: Catalogue = {
         "كيف يعمل الترتيب",
     "lb.page.podium":
         "أفضل 3 اليوم في {game}",
+    "owngame.g9k-forest-reveal.title":
+        "Chip يلوّن الغابة",
+    "owngame.g9k-grid-reveal.title":
+        "شبكة Chip المخفية",
 };
 
 export default ar;

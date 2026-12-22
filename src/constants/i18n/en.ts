@@ -6342,6 +6342,10 @@ const en: Catalogue = {
         "How ranking works",
     "lb.page.podium":
         "Today’s top 3 in {game}",
+    "owngame.g9k-forest-reveal.title":
+        "Chip Forest Reveal",
+    "owngame.g9k-grid-reveal.title":
+        "Chip Grid Reveal",
 };
 
 export default en;

@@ -6342,6 +6342,10 @@ const ko: Catalogue = {
         "순위 정하는 법",
     "lb.page.podium":
         "{game} 오늘의 톱 3",
+    "owngame.g9k-forest-reveal.title":
+        "Chip 숲 색칠",
+    "owngame.g9k-grid-reveal.title":
+        "Chip 네모 로직",
 };
 
 export default ko;

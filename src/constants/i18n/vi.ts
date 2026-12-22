@@ -6344,6 +6344,10 @@ const vi = {
         "Cách xếp hạng",
     "lb.page.podium":
         "Top 3 hôm nay của {game}",
+    "owngame.g9k-forest-reveal.title":
+        "Chip Tô Rừng",
+    "owngame.g9k-grid-reveal.title":
+        "Chip Tranh Ô Số",
 };
 
 export type TranslationKey = keyof typeof vi;
