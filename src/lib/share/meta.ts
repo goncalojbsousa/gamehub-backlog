@@ -26,7 +26,7 @@ export async function shareCopy(link: ShareView | null): Promise<{ title: string
     const name = link?.nickname ?? 'Bạn của bạn';
     const score = link?.score === null || link?.score === undefined ? null : link.score.toLocaleString('vi-VN');
     if (!link || !game) {
-        return { title: 'Game9K — chơi ngay, không cần cài đặt', description: 'Hơn 400 game chọn lọc, chơi ngay trên trình duyệt.', gameTitle: null };
+        return { title: 'Game9K — chơi ngay, không cần cài đặt', description: 'Hơn 1.970 game chọn lọc, chơi ngay trên trình duyệt.', gameTitle: null };
     }
     if (link.kind === 'CHALLENGE' && score) {
         return { title: `${name} thách bạn: ${score} điểm ở ${game.title}`, description: 'Bạn vượt được không? Chơi ngay trên Game9K, không cần cài đặt.', gameTitle: game.title };
