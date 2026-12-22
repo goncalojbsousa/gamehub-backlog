@@ -13,15 +13,17 @@ export interface SignCodeMail {
     gameTitle: string;
     buildVersion: string;
     minutes: number;
+    /** The kind of form the code signs; the verification form when left out. */
+    form?: 'verification' | 'knowledge';
 }
 
 export type ExpertMailer = (mail: SignCodeMail) => Promise<boolean>;
 
 export function signCodeText(m: SignCodeMail): { subject: string; text: string } {
     return {
-        subject: `Game9K · Mã ký xác nhận ${m.code}`,
+        subject: `Game9K · Mã ký ${m.form === 'knowledge' ? 'kiểm chứng kiến thức' : 'xác nhận'} ${m.code}`,
         text: [
-            `Mã ký phiếu xác nhận của bạn: ${m.code}`,
+            `Mã ký phiếu ${m.form === 'knowledge' ? 'kiểm chứng kiến thức' : 'xác nhận'} của bạn: ${m.code}`,
             `Game: ${m.gameTitle} · bản ${m.buildVersion}`,
             `Mã dùng một lần, hết hạn sau ${m.minutes} phút.`,
             'Nếu bạn không yêu cầu mã này, hãy bỏ qua thư.',

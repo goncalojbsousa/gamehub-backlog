@@ -2229,8 +2229,6 @@ const ko: Catalogue = {
         "성탄 시즌 2026",
     "event.xmas.subtitle":
         "12월 18일부터 31일까지 14일 동안 매일 엄선한 게임 하나. 친구 그룹과 함께 플레이하고 성탄 시즌 2026 배지를 받으세요.",
-    "event.phase.upcoming":
-        "{n}일 후 시작",
     "event.phase.live":
         "진행 중",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ko: Catalogue = {
         "라운드 시작 시 G9K.roundStart(), 종료 시 G9K.roundEnd(score)를 호출하세요. 파일:",
     "season.playToday":
         "오늘의 챌린지 플레이",
-    "season.nextIn":
-        "다음 게임까지 {time}",
-    "season.startsIn":
-        "{time} 후 시작",
+    "season.nextAtMidnight":
+        "새 게임은 밤 12시에 공개 (베트남 시간)",
+    "season.startsAtMidnight":
+        "밤 12시에 시작 (베트남 시간)",
     "season.startsInDays":
-        "{d}일 {time} 후 시작",
+        "{d}일 후 시작",
     "season.badgeLeft":
         "{n}일만 더 하면 배지 획득",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ko: Catalogue = {
         "꽃잎 켜기",
     "season.seeCalendar":
         "14일 달력 보기",
-    "season.giftHint":
-        "{time} 후 열림",
     "nav.events":
         "이벤트",
     "events.title":
@@ -4940,8 +4936,8 @@ const ko: Catalogue = {
         "도전",
     "astro.vnTime":
         "베트남 시간 {time}",
-    "astro.days":
-        "{n}일",
+    "astro.left":
+        "{time} 남음",
     "astro.live":
         "지금이에요!",
     "astro.past":
@@ -5098,8 +5094,6 @@ const ko: Catalogue = {
         "무료예요. 보상은 배지와 꾸미기 아이템뿐이고, 충분히 하면 누구나 받아요. 밤늦게 깨어 있을 필요 없어요.",
     "love.phase.live":
         "진행 중",
-    "love.phase.locked":
-        "열리기까지",
     "love.phase.past":
         "끝났어요",
     "love.ship.me":
@@ -6530,6 +6524,96 @@ const ko: Catalogue = {
         "크리스마스 Jam9K 장터 나들이",
     "badge.jamMarketXmas.desc":
         "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "card.smooth":
+        "내 기기에서 부드럽게 실행돼요",
+    "xp.view.knowledge":
+        "지식 검증",
+    "xp.err.build_needed":
+        "이 게임은 외부 사이트에 있습니다. 버전과 빌드 코드를 입력하세요.",
+    "xp.err.build_changed":
+        "지금 실행 중인 빌드가 이 양식과 다릅니다. 현재 빌드용 새 양식을 여세요.",
+    "kc.badge.title":
+        "지식 검증 완료",
+    "kc.badge.what":
+        "전문가가 게임 속 지식을 신뢰할 수 있는 자료와 대조했습니다. 확인한 문장 수: {n}.",
+    "kc.badge.counts":
+        "맞음: {ok} · 맞지만 더 분명하면 좋음: {clarify} · 아직 출처 없음: {none}",
+    "kc.badge.who":
+        "{who} · {date} · 버전 {v}",
+    "kc.badge.sources":
+        "사용한 출처 ({n})",
+    "kc.badge.more":
+        "검증된 게임 모두 보기",
+    "kc.badge.shelf":
+        "전문가가 이 게임들의 지식을 신뢰할 수 있는 자료와 대조했습니다.",
+    "kc.form.new":
+        "새 검증 양식",
+    "kc.form.create":
+        "현재 빌드용 양식 열기",
+    "kc.form.external":
+        "외부 사이트 게임",
+    "kc.form.none":
+        "아직 양식이 없습니다.",
+    "kc.form.pick":
+        "양식을 고르거나 새로 여세요.",
+    "kc.form.st.DRAFT":
+        "작성 중",
+    "kc.form.st.SIGNED":
+        "서명됨",
+    "kc.form.st.SUPERSEDED":
+        "대체됨",
+    "kc.form.stale":
+        "새 빌드, 재검증 대기",
+    "kc.form.live":
+        "라벨이 게임 페이지에 표시되고 있습니다.",
+    "kc.form.total":
+        "확인한 문장 수: {n}",
+    "kc.form.count.correctCount":
+        "맞음",
+    "kc.form.count.clarifyCount":
+        "더 분명하게",
+    "kc.form.count.wrongCount":
+        "틀림",
+    "kc.form.count.unsourcedCount":
+        "출처 없음",
+    "kc.form.sources":
+        "출처, 한 줄에 하나: 이름 | https://…",
+    "kc.form.badLines":
+        "읽을 수 없는 줄: {lines}. 각 줄에 이름과 https 링크가 필요합니다.",
+    "kc.form.note":
+        "게임 제작자에게 남기는 메모 (비공개)",
+    "kc.form.verdict":
+        "결론",
+    "kc.form.v.PENDING":
+        "미정",
+    "kc.form.v.PASS":
+        "통과",
+    "kc.form.v.FAIL":
+        "미통과",
+    "kc.form.v.NOT_NEEDED":
+        "필요 없음",
+    "kc.form.problem.verdict":
+        "결론을 고르세요.",
+    "kc.form.problem.wrong":
+        "틀린 문장이 남아 있으면 통과할 수 없습니다.",
+    "kc.form.problem.empty":
+        "확인한 문장 수를 입력하세요.",
+    "kc.form.problem.sources":
+        "출처를 하나 이상 추가하세요.",
+    "kc.form.problem.note":
+        "미통과일 때는 10자 이상의 메모가 필요합니다: 무엇이 틀렸고 어떻게 고칠지.",
+    "kc.form.problem.notNeeded":
+        "필요 없음은 게임에 지식 문장이 없다는 뜻입니다. 모두 0으로 두세요.",
+    "kc.form.save":
+        "양식 저장",
+    "kc.form.saved":
+        "저장했습니다.",
+    "kc.form.attest":
+        "모든 문장을 직접 출처와 대조했습니다. AI 검토는 준비 자료일 뿐입니다.",
+    "kc.form.sign":
+        "서명 코드를 이메일로 받기",
+    "kc.form.signed":
+        "양식에 서명했습니다.",
 };
 
 export default ko;

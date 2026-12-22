@@ -6,12 +6,15 @@ import { localePath } from '@/src/lib/i18n/locale-path';
 import { PLAYCOMBO_CATEGORIES, categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import { parseSort, sortCategory } from '@/src/lib/shelves/category';
 import { HOME_SHELF_IDS, type HomeShelfId } from '@/src/lib/shelves/shared';
-import { categorySignals, shelfLists } from '@/src/lib/shelves/server';
+import { categorySignals, loadSpeed, shelfLists } from '@/src/lib/shelves/server';
+import { withFit } from '@/src/lib/shelves/weight';
+import { LIGHT_SCRIPT } from '@/src/lib/device/light-script';
+import { knowledgeCheckedSlugs } from '@/src/lib/expert/knowledge-checked';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { addedOrder } from '@/src/data/playcombo-games';
 import { PROMOTED_AGE } from '@/src/data/age-ratings';
 import { paginate } from '@/src/lib/paginate';
-import { gamesHref } from '@/src/lib/shelves/games-route';
+import { FACT_CHECKED, gamesHref } from '@/src/lib/shelves/games-route';
 import { GamesView } from '../../../../games-view';
 import { langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
@@ -39,7 +42,7 @@ export function generateStaticParams(): Params[] {
     return [];
 }
 
-function parseList(list: string): { shelf: HomeShelfId } | { category: PlayComboCategoryId } | null {
+function parseList(list: string): { shelf: HomeShelfId | typeof FACT_CHECKED } | { category: PlayComboCategoryId } | null {
     let text: string;
     try {
         text = decodeURIComponent(list);
@@ -51,6 +54,7 @@ function parseList(list: string): { shelf: HomeShelfId } | { category: PlayCombo
     const kind = text.slice(0, dot);
     const id = text.slice(dot + 1);
     if (dot < 0) return null;
+    if (kind === 'shelf' && id === FACT_CHECKED) return { shelf: FACT_CHECKED };
     if (kind === 'shelf' && (HOME_SHELF_IDS as string[]).includes(id)) return { shelf: id as HomeShelfId };
     if (kind === 'category' && PLAYCOMBO_CATEGORIES.some((c) => c.id === id)) return { category: id as PlayComboCategoryId };
     return null;
@@ -58,19 +62,21 @@ function parseList(list: string): { shelf: HomeShelfId } | { category: PlayCombo
 
 function labelOf(heading: NonNullable<ReturnType<typeof parseList>>, locale: LocaleCode): string {
     const t = translations[locale];
+    if ('shelf' in heading && heading.shelf === FACT_CHECKED) return t['kc.badge.title'];
     return 'shelf' in heading ? t[`home.shelf.${heading.shelf}` as TranslationKey] : categoryLabel(heading.category, (key: TranslationKey) => t[key] ?? key);
 }
 
-/** Every game of the list in the asked order; null for a category the selection left empty. */
+/** Every game of the list in the asked order; null for a category the selection left empty, or no checked game yet. */
 async function listGames(heading: NonNullable<ReturnType<typeof parseList>>, sort: ReturnType<typeof parseSort>): Promise<PlayComboGame[] | null> {
     const [playable, signals] = await Promise.all([playableGames(), categorySignals()]);
     if ('shelf' in heading) {
-        const slugs = (await shelfLists(PROMOTED_AGE))[heading.shelf] ?? [];
+        const slugs = heading.shelf === FACT_CHECKED ? await knowledgeCheckedSlugs() : (await shelfLists(PROMOTED_AGE))[heading.shelf] ?? [];
         const byId = new Map(playable.map((game) => [game.id, game]));
         const games = slugs.map((slug) => byId.get(slug)).filter((game): game is PlayComboGame => Boolean(game));
         // The default is the shelf's own order, so page 1 opens like the rail did.
         const hidden = new Set(signals.hidden);
-        return sort === 'q' ? games.filter((game) => !hidden.has(game.id)) : sortCategory(games, sort, signals, addedOrder);
+        const shown = sort === 'q' ? games.filter((game) => !hidden.has(game.id)) : sortCategory(games, sort, signals, addedOrder);
+        return heading.shelf === FACT_CHECKED && !shown.length ? null : shown;
     }
     const inCategory = playable.filter((game) => game.category === heading.category);
     return inCategory.length ? sortCategory(inCategory, sort, signals, addedOrder) : null;
@@ -101,11 +107,12 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
     if (!heading) notFound();
     const sort = parseSort(raw.sort);
     const all = await listGames(heading, sort);
-    // Categories the selection left empty: old links go to the whole arcade.
+    // Categories the selection left empty, and the checked list before its first game: go to the whole arcade.
     const locale = langParam(raw);
     if (!all) redirect(localePath('/play', locale));
     const { items, page, totalPages, total } = paginate(all, Number(raw.page), GAMES_PER_PAGE);
     const list = 'shelf' in heading ? `shelf=${heading.shelf}` : `category=${heading.category}`;
+    const fit = withFit(await loadSpeed());
 
     const label = labelOf(heading, locale);
     const at = (path: string) => localePath(path, locale);
@@ -121,7 +128,9 @@ export default async function GamesPage({ params }: { params: Promise<Params> })
                     ]),
                 }}
             />
-            <GamesView list={list} sort={sort} heading={heading} games={items} page={page} totalPages={totalPages} total={total} />
+            {/* Doc 80: before the grid is painted, so a light device never sees the cards move. */}
+            {sort === 'q' ? <script dangerouslySetInnerHTML={{ __html: LIGHT_SCRIPT }} /> : null}
+            <GamesView list={list} sort={sort} heading={heading} games={items.map(fit)} page={page} totalPages={totalPages} total={total} factChecked={(await knowledgeCheckedSlugs()).length > 0} />
         </>
     );
 }

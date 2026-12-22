@@ -2231,8 +2231,6 @@ const vi = {
         "Mùa Giáng Sinh 2026",
     "event.xmas.subtitle":
         "14 ngày, mỗi ngày một game tuyển chọn, từ 18/12 đến 31/12. Chơi cùng nhóm bạn và nhận huy hiệu Mùa Giáng Sinh 2026.",
-    "event.phase.upcoming":
-        "Còn {n} ngày nữa bắt đầu",
     "event.phase.live":
         "Đang diễn ra",
     "event.phase.ended":
@@ -2767,12 +2765,12 @@ const vi = {
         "Gọi G9K.roundStart() khi bắt đầu lượt và G9K.roundEnd(điểm) khi hết lượt. Tải file:",
     "season.playToday":
         "Chơi thử thách hôm nay",
-    "season.nextIn":
-        "Game mới mở sau {time}",
-    "season.startsIn":
-        "Bắt đầu sau {time}",
+    "season.nextAtMidnight":
+        "Game mới mở lúc 0 giờ",
+    "season.startsAtMidnight":
+        "Bắt đầu lúc 0 giờ",
     "season.startsInDays":
-        "Bắt đầu sau {d} ngày {time}",
+        "Bắt đầu sau {d} ngày",
     "season.badgeLeft":
         "Thêm {n} ngày nữa là bạn có huy hiệu",
     "season.daysDone":
@@ -2791,8 +2789,6 @@ const vi = {
         "Bật hoa rơi",
     "season.seeCalendar":
         "Xem lịch 14 ngày",
-    "season.giftHint":
-        "Mở sau {time}",
     "nav.events":
         "Sự kiện",
     "events.title":
@@ -4942,8 +4938,8 @@ const vi = {
         "Có thử thách",
     "astro.vnTime":
         "{time} giờ Việt Nam",
-    "astro.days":
-        "{n} ngày",
+    "astro.left":
+        "Còn {time}",
     "astro.live":
         "Đang diễn ra!",
     "astro.past":
@@ -5100,8 +5096,6 @@ const vi = {
         "Miễn phí. Phần thưởng chỉ là huy hiệu và đồ trang trí; ai làm đủ cũng đạt. Không cần thức khuya.",
     "love.phase.live":
         "Đang diễn ra",
-    "love.phase.locked":
-        "Mở sau",
     "love.phase.past":
         "Đã khép lại",
     "love.ship.me":
@@ -6532,6 +6526,96 @@ const vi = {
         "Đi chợ Jam9K Giáng Sinh",
     "badge.jamMarketXmas.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
+    "card.smooth":
+        "Chạy mượt trên máy bạn",
+    "xp.view.knowledge":
+        "Kiểm chứng kiến thức",
+    "xp.err.build_needed":
+        "Game này nằm ở trang ngoài: ghi thêm số bản và mã bản.",
+    "xp.err.build_changed":
+        "Game đã có bản khác với phiếu này. Hãy mở phiếu mới cho bản đang chạy.",
+    "kc.badge.title":
+        "Đã kiểm chứng kiến thức",
+    "kc.badge.what":
+        "Tiến sĩ đã đối chiếu các câu kiến thức trong game với nguồn chuẩn. Số câu đã kiểm: {n}.",
+    "kc.badge.counts":
+        "Đúng: {ok} · Đúng nhưng nên nói rõ hơn: {clarify} · Chưa có nguồn: {none}",
+    "kc.badge.who":
+        "{who} · {date} · bản {v}",
+    "kc.badge.sources":
+        "Nguồn đã dùng ({n})",
+    "kc.badge.more":
+        "Xem mọi game đã kiểm chứng",
+    "kc.badge.shelf":
+        "Tiến sĩ đã đối chiếu các câu kiến thức trong những game này với nguồn chuẩn.",
+    "kc.form.new":
+        "Phiếu kiểm chứng mới",
+    "kc.form.create":
+        "Mở phiếu cho bản đang chạy",
+    "kc.form.external":
+        "Game nằm ở trang ngoài",
+    "kc.form.none":
+        "Chưa có phiếu nào.",
+    "kc.form.pick":
+        "Chọn một phiếu, hoặc mở phiếu mới.",
+    "kc.form.st.DRAFT":
+        "Đang ghi",
+    "kc.form.st.SIGNED":
+        "Đã ký",
+    "kc.form.st.SUPERSEDED":
+        "Đã thay",
+    "kc.form.stale":
+        "Bản mới, chờ kiểm lại",
+    "kc.form.live":
+        "Nhãn đang hiện trên trang game.",
+    "kc.form.total":
+        "Số câu đã đối chiếu: {n}",
+    "kc.form.count.correctCount":
+        "Đúng",
+    "kc.form.count.clarifyCount":
+        "Nên nói rõ hơn",
+    "kc.form.count.wrongCount":
+        "Sai",
+    "kc.form.count.unsourcedCount":
+        "Chưa có nguồn",
+    "kc.form.sources":
+        "Nguồn, mỗi dòng một nguồn: Tên | https://…",
+    "kc.form.badLines":
+        "Chưa đọc được dòng: {lines}. Mỗi dòng cần tên và link https.",
+    "kc.form.note":
+        "Ghi chú cho người làm game (không hiện công khai)",
+    "kc.form.verdict":
+        "Kết luận",
+    "kc.form.v.PENDING":
+        "Chưa kết luận",
+    "kc.form.v.PASS":
+        "Đạt",
+    "kc.form.v.FAIL":
+        "Chưa đạt",
+    "kc.form.v.NOT_NEEDED":
+        "Không cần kiểm",
+    "kc.form.problem.verdict":
+        "Chọn một kết luận.",
+    "kc.form.problem.wrong":
+        "Còn câu sai thì chưa thể kết luận Đạt.",
+    "kc.form.problem.empty":
+        "Ghi số câu đã đối chiếu.",
+    "kc.form.problem.sources":
+        "Ghi ít nhất một nguồn.",
+    "kc.form.problem.note":
+        "Kết luận Chưa đạt cần ghi chú ít nhất 10 chữ cái: câu nào sai, sửa ra sao.",
+    "kc.form.problem.notNeeded":
+        "Không cần kiểm nghĩa là game không có câu kiến thức nào: để mọi số bằng 0.",
+    "kc.form.save":
+        "Lưu phiếu",
+    "kc.form.saved":
+        "Đã lưu.",
+    "kc.form.attest":
+        "Tôi đã tự đối chiếu từng câu với nguồn. Bản rà soát do AI làm chỉ là tài liệu chuẩn bị.",
+    "kc.form.sign":
+        "Gửi mã ký tới email của tôi",
+    "kc.form.signed":
+        "Đã ký phiếu.",
 };
 
 export type TranslationKey = keyof typeof vi;

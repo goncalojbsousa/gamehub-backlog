@@ -2229,8 +2229,6 @@ const zh: Catalogue = {
         "2026 圣诞季",
     "event.xmas.subtitle":
         "12 月 18 日至 31 日，共 14 天，每天一款精选游戏。和好友群组一起玩，赢取 2026 圣诞季徽章。",
-    "event.phase.upcoming":
-        "{n} 天后开始",
     "event.phase.live":
         "进行中",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const zh: Catalogue = {
         "回合开始时调用 G9K.roundStart()，结束时调用 G9K.roundEnd(分数)。下载文件：",
     "season.playToday":
         "开始今日挑战",
-    "season.nextIn":
-        "下一款游戏 {time} 后开启",
-    "season.startsIn":
-        "{time} 后开始",
+    "season.nextAtMidnight":
+        "新游戏越南时间 0 点开启",
+    "season.startsAtMidnight":
+        "越南时间 0 点开始",
     "season.startsInDays":
-        "{d} 天 {time} 后开始",
+        "{d} 天后开始",
     "season.badgeLeft":
         "再完成 {n} 天即可获得徽章",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const zh: Catalogue = {
         "开启飘花",
     "season.seeCalendar":
         "查看 14 天日历",
-    "season.giftHint":
-        "{time} 后开启",
     "nav.events":
         "活动",
     "events.title":
@@ -4940,8 +4936,8 @@ const zh: Catalogue = {
         "有挑战",
     "astro.vnTime":
         "越南时间 {time}",
-    "astro.days":
-        "{n} 天",
+    "astro.left":
+        "还有 {time}",
     "astro.live":
         "正在发生！",
     "astro.past":
@@ -5098,8 +5094,6 @@ const zh: Catalogue = {
         "免费。奖励只有徽章和装饰；做到的人都能得到。不需要熬夜。",
     "love.phase.live":
         "进行中",
-    "love.phase.locked":
-        "开启倒计时",
     "love.phase.past":
         "已结束",
     "love.ship.me":
@@ -6530,6 +6524,96 @@ const zh: Catalogue = {
         "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
+    "card.smooth":
+        "在你的设备上运行流畅",
+    "xp.view.knowledge":
+        "知识核查",
+    "xp.err.build_needed":
+        "该游戏托管在外部网站：请填写版本号和构建码。",
+    "xp.err.build_changed":
+        "游戏当前运行的版本与此表不同。请为当前版本新建核查表。",
+    "kc.badge.title":
+        "知识已核查",
+    "kc.badge.what":
+        "专家已将游戏中的知识内容与可靠来源逐条核对。已核查条数：{n}。",
+    "kc.badge.counts":
+        "正确：{ok} · 正确但可更清楚：{clarify} · 暂无来源：{none}",
+    "kc.badge.who":
+        "{who} · {date} · 版本 {v}",
+    "kc.badge.sources":
+        "使用的来源（{n}）",
+    "kc.badge.more":
+        "查看所有已核查的游戏",
+    "kc.badge.shelf":
+        "专家已将这些游戏中的知识内容与可靠来源核对。",
+    "kc.form.new":
+        "新建核查表",
+    "kc.form.create":
+        "为当前版本新建核查表",
+    "kc.form.external":
+        "外部托管的游戏",
+    "kc.form.none":
+        "还没有核查表。",
+    "kc.form.pick":
+        "选择一张核查表，或新建一张。",
+    "kc.form.st.DRAFT":
+        "草稿",
+    "kc.form.st.SIGNED":
+        "已签署",
+    "kc.form.st.SUPERSEDED":
+        "已被替代",
+    "kc.form.stale":
+        "有新版本，待重新核查",
+    "kc.form.live":
+        "标签正在游戏页面显示。",
+    "kc.form.total":
+        "已核对条数：{n}",
+    "kc.form.count.correctCount":
+        "正确",
+    "kc.form.count.clarifyCount":
+        "可更清楚",
+    "kc.form.count.wrongCount":
+        "错误",
+    "kc.form.count.unsourcedCount":
+        "暂无来源",
+    "kc.form.sources":
+        "来源，每行一个：名称 | https://…",
+    "kc.form.badLines":
+        "无法识别的行：{lines}。每行需要名称和 https 链接。",
+    "kc.form.note":
+        "给游戏制作者的备注（不公开）",
+    "kc.form.verdict":
+        "结论",
+    "kc.form.v.PENDING":
+        "未定",
+    "kc.form.v.PASS":
+        "通过",
+    "kc.form.v.FAIL":
+        "未通过",
+    "kc.form.v.NOT_NEEDED":
+        "无需核查",
+    "kc.form.problem.verdict":
+        "请选择结论。",
+    "kc.form.problem.wrong":
+        "仍有错误内容，不能判定为通过。",
+    "kc.form.problem.empty":
+        "请填写已核对的条数。",
+    "kc.form.problem.sources":
+        "请至少填写一个来源。",
+    "kc.form.problem.note":
+        "未通过时需填写至少 10 个字符的备注：哪里有误、如何修改。",
+    "kc.form.problem.notNeeded":
+        "无需核查表示游戏没有知识内容：所有数量应为 0。",
+    "kc.form.save":
+        "保存",
+    "kc.form.saved":
+        "已保存。",
+    "kc.form.attest":
+        "我已亲自将每条内容与来源核对。AI 审查仅为准备材料。",
+    "kc.form.sign":
+        "将签署码发送到我的邮箱",
+    "kc.form.signed":
+        "已签署。",
 };
 
 export default zh;

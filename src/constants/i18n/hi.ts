@@ -2229,8 +2229,6 @@ const hi: Catalogue = {
         "क्रिसमस का मौसम 2026",
     "event.xmas.subtitle":
         "18 से 31 दिसंबर तक 14 दिन, हर दिन एक चुना हुआ गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस का मौसम 2026 बैज पाएँ।",
-    "event.phase.upcoming":
-        "{n} दिन में शुरू",
     "event.phase.live":
         "अभी चल रहा है",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const hi: Catalogue = {
         "राउंड शुरू होने पर G9K.roundStart() और ख़त्म होने पर G9K.roundEnd(score) कॉल करें। फ़ाइल:",
     "season.playToday":
         "आज की चुनौती खेलें",
-    "season.nextIn":
-        "अगला गेम {time} में खुलेगा",
-    "season.startsIn":
-        "{time} में शुरू",
+    "season.nextAtMidnight":
+        "नया गेम आधी रात को (वियतनाम समय)",
+    "season.startsAtMidnight":
+        "आधी रात को शुरू (वियतनाम समय)",
     "season.startsInDays":
-        "{d} दिन {time} में शुरू",
+        "{d} दिन में शुरू",
     "season.badgeLeft":
         "बैज पाने के लिए {n} दिन और",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const hi: Catalogue = {
         "पंखुड़ियाँ गिरने दें",
     "season.seeCalendar":
         "14 दिन का कैलेंडर देखें",
-    "season.giftHint":
-        "{time} में खुलेगा",
     "nav.events":
         "इवेंट",
     "events.title":
@@ -4940,8 +4936,8 @@ const hi: Catalogue = {
         "चुनौती",
     "astro.vnTime":
         "{time} वियतनाम समय",
-    "astro.days":
-        "{n} दिन",
+    "astro.left":
+        "{time} बाकी",
     "astro.live":
         "अभी हो रहा है!",
     "astro.past":
@@ -5098,8 +5094,6 @@ const hi: Catalogue = {
         "मुफ़्त। इनाम सिर्फ़ बैज और सजावट हैं; जो पूरा करे, सबको मिलते हैं। देर रात जागने की ज़रूरत नहीं।",
     "love.phase.live":
         "अभी चल रहा है",
-    "love.phase.locked":
-        "खुलने में",
     "love.phase.past":
         "समाप्त",
     "love.ship.me":
@@ -6530,6 +6524,96 @@ const hi: Catalogue = {
         "क्रिसमस Jam9K बाज़ार की सैर",
     "badge.jamMarketXmas.desc":
         "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
+    "card.smooth":
+        "आपके डिवाइस पर आराम से चलता है",
+    "xp.view.knowledge":
+        "तथ्य जाँच",
+    "xp.err.build_needed":
+        "यह गेम बाहरी साइट पर है: संस्करण और बिल्ड कोड भी लिखें।",
+    "xp.err.build_changed":
+        "गेम का चालू बिल्ड इस फ़ॉर्म से अलग है। चालू बिल्ड के लिए नया फ़ॉर्म खोलें।",
+    "kc.badge.title":
+        "तथ्य जाँचे गए",
+    "kc.badge.what":
+        "एक विशेषज्ञ ने गेम के तथ्यों को विश्वसनीय स्रोतों से मिलाया है। जाँचे गए कथन: {n}।",
+    "kc.badge.counts":
+        "सही: {ok} · सही, पर और स्पष्ट हो सकते हैं: {clarify} · अभी स्रोत नहीं: {none}",
+    "kc.badge.who":
+        "{who} · {date} · संस्करण {v}",
+    "kc.badge.sources":
+        "उपयोग किए गए स्रोत ({n})",
+    "kc.badge.more":
+        "जाँचे गए सभी गेम देखें",
+    "kc.badge.shelf":
+        "विशेषज्ञ ने इन गेम के तथ्यों को विश्वसनीय स्रोतों से मिलाया है।",
+    "kc.form.new":
+        "नई तथ्य जाँच",
+    "kc.form.create":
+        "चालू बिल्ड के लिए फ़ॉर्म खोलें",
+    "kc.form.external":
+        "बाहरी साइट का गेम",
+    "kc.form.none":
+        "अभी कोई फ़ॉर्म नहीं है।",
+    "kc.form.pick":
+        "कोई फ़ॉर्म चुनें, या नया खोलें।",
+    "kc.form.st.DRAFT":
+        "मसौदा",
+    "kc.form.st.SIGNED":
+        "हस्ताक्षरित",
+    "kc.form.st.SUPERSEDED":
+        "बदला गया",
+    "kc.form.stale":
+        "नया बिल्ड, फिर जाँच बाकी",
+    "kc.form.live":
+        "लेबल गेम पेज पर दिख रहा है।",
+    "kc.form.total":
+        "जाँचे गए कथन: {n}",
+    "kc.form.count.correctCount":
+        "सही",
+    "kc.form.count.clarifyCount":
+        "और स्पष्ट हो",
+    "kc.form.count.wrongCount":
+        "गलत",
+    "kc.form.count.unsourcedCount":
+        "स्रोत नहीं",
+    "kc.form.sources":
+        "स्रोत, हर पंक्ति में एक: नाम | https://…",
+    "kc.form.badLines":
+        "ये पंक्तियाँ नहीं पढ़ी गईं: {lines}। हर पंक्ति में नाम और https लिंक चाहिए।",
+    "kc.form.note":
+        "गेम बनाने वालों के लिए नोट (सार्वजनिक नहीं)",
+    "kc.form.verdict":
+        "निष्कर्ष",
+    "kc.form.v.PENDING":
+        "तय नहीं",
+    "kc.form.v.PASS":
+        "पास",
+    "kc.form.v.FAIL":
+        "पास नहीं",
+    "kc.form.v.NOT_NEEDED":
+        "ज़रूरी नहीं",
+    "kc.form.problem.verdict":
+        "निष्कर्ष चुनें।",
+    "kc.form.problem.wrong":
+        "कोई कथन गलत हो तो पास नहीं हो सकता।",
+    "kc.form.problem.empty":
+        "कितने कथन जाँचे, यह लिखें।",
+    "kc.form.problem.sources":
+        "कम से कम एक स्रोत जोड़ें।",
+    "kc.form.problem.note":
+        "पास न होने पर कम से कम 10 अक्षरों का नोट लिखें: क्या गलत है और कैसे ठीक करें।",
+    "kc.form.problem.notNeeded":
+        "ज़रूरी नहीं का मतलब गेम में कोई तथ्य नहीं है: हर संख्या 0 रखें।",
+    "kc.form.save":
+        "फ़ॉर्म सहेजें",
+    "kc.form.saved":
+        "सहेजा गया।",
+    "kc.form.attest":
+        "मैंने हर कथन को खुद उसके स्रोत से मिलाया है। AI की समीक्षा केवल तैयारी है।",
+    "kc.form.sign":
+        "मुझे हस्ताक्षर कोड ईमेल करें",
+    "kc.form.signed":
+        "फ़ॉर्म पर हस्ताक्षर हो गए।",
 };
 
 export default hi;

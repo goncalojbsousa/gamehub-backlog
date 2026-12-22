@@ -19,8 +19,14 @@ import type { AccountIdentity, ActiveIdentity, GuestIdentity, OutboxEvent } from
 
 export const IDENTITY_CHANNEL = 'game9k-identity';
 
-/** Read the pending guest, creating it if there is none. One transaction. */
+/**
+ * Read the pending guest, creating it if there is none. Read first: a browser runs one write at a
+ * time, so opening a page must not queue behind a write that is stuck when there is nothing to
+ * write. Creating stays one transaction, which looks again (another tab may have been first).
+ */
 export async function getOrCreateGuest(): Promise<GuestIdentity> {
+    const known = await inTx(['identity'], 'readonly', async (tx) => (await req(tx.objectStore('identity').get('guest'))) as GuestIdentity | undefined);
+    if (known?.playerId && known.secret) return known;
     return inTx(['identity'], 'readwrite', async (tx) => {
         const store = tx.objectStore('identity');
         const existing = (await req(store.get('guest'))) as GuestIdentity | undefined;

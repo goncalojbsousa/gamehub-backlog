@@ -80,6 +80,11 @@ export function isNewGame(game: Pick<PlayComboGame, 'added'>, today: string): bo
     return age >= 0 && age < NEW_DAYS;
 }
 
+/** Doc 80 · Light games first, everything else after them; both keep their order and nothing is dropped. */
+export function lightFirst<T extends Pick<PlayComboGame, 'fit'>>(games: readonly T[]): T[] {
+    return [...games.filter((g) => g.fit), ...games.filter((g) => !g.fit)];
+}
+
 /** How many cards lead a rail: a phone's first swipe, a laptop's first row. */
 export const RAIL_LEAD = 6;
 

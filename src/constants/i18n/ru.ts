@@ -2229,8 +2229,6 @@ const ru: Catalogue = {
         "Рождественский сезон 2026",
     "event.xmas.subtitle":
         "14 дней, каждый день — отобранная игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождественский сезон 2026».",
-    "event.phase.upcoming":
-        "Начнётся через {n} дн.",
     "event.phase.live":
         "Идёт сейчас",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ru: Catalogue = {
         "Вызывайте G9K.roundStart() в начале раунда и G9K.roundEnd(score) в конце. Файл:",
     "season.playToday":
         "Пройти испытание дня",
-    "season.nextIn":
-        "Следующая игра через {time}",
-    "season.startsIn":
-        "Начало через {time}",
+    "season.nextAtMidnight":
+        "Новая игра в полночь (по времени Вьетнама)",
+    "season.startsAtMidnight":
+        "Начало в полночь (по времени Вьетнама)",
     "season.startsInDays":
-        "Начало через {d} дн. {time}",
+        "Начало через {d} дн.",
     "season.badgeLeft":
         "Ещё {n} дн. до значка",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ru: Catalogue = {
         "Включить лепестки",
     "season.seeCalendar":
         "Календарь на 14 дней",
-    "season.giftHint":
-        "Откроется через {time}",
     "nav.events":
         "События",
     "events.title":
@@ -4940,8 +4936,8 @@ const ru: Catalogue = {
         "Испытание",
     "astro.vnTime":
         "{time} по времени Вьетнама",
-    "astro.days":
-        "{n} д",
+    "astro.left":
+        "Осталось: {time}",
     "astro.live":
         "Прямо сейчас!",
     "astro.past":
@@ -5098,8 +5094,6 @@ const ru: Catalogue = {
         "Бесплатно. Награды — только значки и украшения; их получает каждый, кто сделал достаточно. Не нужно не спать ночью.",
     "love.phase.live":
         "Идёт сейчас",
-    "love.phase.locked":
-        "Откроется через",
     "love.phase.past":
         "Завершено",
     "love.ship.me":
@@ -6530,6 +6524,96 @@ const ru: Catalogue = {
         "Прогулка по ярмарке Jam9K: Рождество",
     "badge.jamMarketXmas.desc":
         "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
+    "card.smooth":
+        "Идёт плавно на вашем устройстве",
+    "xp.view.knowledge":
+        "Проверка фактов",
+    "xp.err.build_needed":
+        "Игра размещена на другом сайте: укажите версию и код сборки.",
+    "xp.err.build_changed":
+        "Сейчас работает другая сборка игры. Откройте новую форму для текущей сборки.",
+    "kc.badge.title":
+        "Факты проверены",
+    "kc.badge.what":
+        "Эксперт сверил факты в игре с надёжными источниками. Проверено утверждений: {n}.",
+    "kc.badge.counts":
+        "Верно: {ok} · Верно, но стоит уточнить: {clarify} · Пока без источника: {none}",
+    "kc.badge.who":
+        "{who} · {date} · версия {v}",
+    "kc.badge.sources":
+        "Использованные источники ({n})",
+    "kc.badge.more":
+        "Все проверенные игры",
+    "kc.badge.shelf":
+        "Эксперт сверил факты в этих играх с надёжными источниками.",
+    "kc.form.new":
+        "Новая проверка",
+    "kc.form.create":
+        "Открыть форму для текущей сборки",
+    "kc.form.external":
+        "Игра на другом сайте",
+    "kc.form.none":
+        "Форм пока нет.",
+    "kc.form.pick":
+        "Выберите форму или откройте новую.",
+    "kc.form.st.DRAFT":
+        "Черновик",
+    "kc.form.st.SIGNED":
+        "Подписана",
+    "kc.form.st.SUPERSEDED":
+        "Заменена",
+    "kc.form.stale":
+        "Новая сборка, нужна проверка",
+    "kc.form.live":
+        "Метка показана на странице игры.",
+    "kc.form.total":
+        "Проверено утверждений: {n}",
+    "kc.form.count.correctCount":
+        "Верно",
+    "kc.form.count.clarifyCount":
+        "Стоит уточнить",
+    "kc.form.count.wrongCount":
+        "Неверно",
+    "kc.form.count.unsourcedCount":
+        "Без источника",
+    "kc.form.sources":
+        "Источники, по одному в строке: Название | https://…",
+    "kc.form.badLines":
+        "Не удалось прочитать строку: {lines}. В каждой строке нужны название и ссылка https.",
+    "kc.form.note":
+        "Заметка для авторов игры (не публикуется)",
+    "kc.form.verdict":
+        "Вывод",
+    "kc.form.v.PENDING":
+        "Не решено",
+    "kc.form.v.PASS":
+        "Пройдено",
+    "kc.form.v.FAIL":
+        "Не пройдено",
+    "kc.form.v.NOT_NEEDED":
+        "Не требуется",
+    "kc.form.problem.verdict":
+        "Выберите вывод.",
+    "kc.form.problem.wrong":
+        "Нельзя пройти проверку, пока есть неверное утверждение.",
+    "kc.form.problem.empty":
+        "Укажите число проверенных утверждений.",
+    "kc.form.problem.sources":
+        "Добавьте хотя бы один источник.",
+    "kc.form.problem.note":
+        "Если проверка не пройдена, нужна заметка от 10 символов: что неверно и как исправить.",
+    "kc.form.problem.notNeeded":
+        "«Не требуется» значит, что в игре нет фактов: оставьте везде 0.",
+    "kc.form.save":
+        "Сохранить форму",
+    "kc.form.saved":
+        "Сохранено.",
+    "kc.form.attest":
+        "Проверка каждого утверждения по источнику выполнена мной лично. Обзор ИИ — лишь подготовка.",
+    "kc.form.sign":
+        "Прислать мне код подписи",
+    "kc.form.signed":
+        "Форма подписана.",
 };
 
 export default ru;

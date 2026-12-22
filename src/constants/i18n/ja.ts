@@ -2229,8 +2229,6 @@ const ja: Catalogue = {
         "クリスマスシーズン 2026",
     "event.xmas.subtitle":
         "12月18日から31日までの14日間、毎日ひとつの厳選ゲーム。フレンドグループと遊んでクリスマスシーズン 2026 バッジを手に入れよう。",
-    "event.phase.upcoming":
-        "あと{n}日で開始",
     "event.phase.live":
         "開催中",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ja: Catalogue = {
         "ラウンド開始時に G9K.roundStart()、終了時に G9K.roundEnd(score) を呼びます。ファイル：",
     "season.playToday":
         "今日のチャレンジをプレイ",
-    "season.nextIn":
-        "次のゲームまで {time}",
-    "season.startsIn":
-        "開始まで {time}",
+    "season.nextAtMidnight":
+        "新しいゲームは0時に登場（ベトナム時間）",
+    "season.startsAtMidnight":
+        "0時に開始（ベトナム時間）",
     "season.startsInDays":
-        "開始まで {d}日 {time}",
+        "{d}日後に開始",
     "season.badgeLeft":
         "あと{n}日でバッジ獲得",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ja: Catalogue = {
         "花びらを降らせる",
     "season.seeCalendar":
         "14日間のカレンダー",
-    "season.giftHint":
-        "{time} 後に開く",
     "nav.events":
         "イベント",
     "events.title":
@@ -4940,8 +4936,8 @@ const ja: Catalogue = {
         "チャレンジ",
     "astro.vnTime":
         "ベトナム時間 {time}",
-    "astro.days":
-        "{n}日",
+    "astro.left":
+        "あと {time}",
     "astro.live":
         "今まさに！",
     "astro.past":
@@ -5098,8 +5094,6 @@ const ja: Catalogue = {
         "無料。ごほうびはバッジと飾りだけ。条件を満たせば誰でももらえます。夜ふかしは不要です。",
     "love.phase.live":
         "開催中",
-    "love.phase.locked":
-        "開始まで",
     "love.phase.past":
         "終了",
     "love.ship.me":
@@ -6530,6 +6524,96 @@ const ja: Catalogue = {
         "クリスマス Jam9K の市場めぐり",
     "badge.jamMarketXmas.desc":
         "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "card.smooth":
+        "お使いの端末で快適に動作",
+    "xp.view.knowledge":
+        "知識の検証",
+    "xp.err.build_needed":
+        "このゲームは外部サイトにあります。バージョンとビルドコードを入力してください。",
+    "xp.err.build_changed":
+        "現在のゲームはこの用紙とは別のビルドです。現在のビルド用に新しい用紙を開いてください。",
+    "kc.badge.title":
+        "知識を検証済み",
+    "kc.badge.what":
+        "専門家がゲーム内の知識を信頼できる資料と照合しました。確認した文の数：{n}。",
+    "kc.badge.counts":
+        "正しい：{ok} · 正しいが説明を補うべき：{clarify} · 出典なし：{none}",
+    "kc.badge.who":
+        "{who} · {date} · バージョン {v}",
+    "kc.badge.sources":
+        "使用した資料（{n}）",
+    "kc.badge.more":
+        "検証済みゲームをすべて見る",
+    "kc.badge.shelf":
+        "専門家がこれらのゲーム内の知識を信頼できる資料と照合しました。",
+    "kc.form.new":
+        "新しい検証用紙",
+    "kc.form.create":
+        "現在のビルドの用紙を開く",
+    "kc.form.external":
+        "外部サイトのゲーム",
+    "kc.form.none":
+        "用紙はまだありません。",
+    "kc.form.pick":
+        "用紙を選ぶか、新しく開いてください。",
+    "kc.form.st.DRAFT":
+        "下書き",
+    "kc.form.st.SIGNED":
+        "署名済み",
+    "kc.form.st.SUPERSEDED":
+        "差し替え済み",
+    "kc.form.stale":
+        "新しいビルド、再検証待ち",
+    "kc.form.live":
+        "ラベルはゲームページに表示中です。",
+    "kc.form.total":
+        "確認した文の数：{n}",
+    "kc.form.count.correctCount":
+        "正しい",
+    "kc.form.count.clarifyCount":
+        "説明を補うべき",
+    "kc.form.count.wrongCount":
+        "誤り",
+    "kc.form.count.unsourcedCount":
+        "出典なし",
+    "kc.form.sources":
+        "資料は1行に1件：名前 | https://…",
+    "kc.form.badLines":
+        "読み取れない行：{lines}。各行に名前と https のリンクが必要です。",
+    "kc.form.note":
+        "ゲーム制作者へのメモ（非公開）",
+    "kc.form.verdict":
+        "結論",
+    "kc.form.v.PENDING":
+        "未定",
+    "kc.form.v.PASS":
+        "合格",
+    "kc.form.v.FAIL":
+        "不合格",
+    "kc.form.v.NOT_NEEDED":
+        "検証不要",
+    "kc.form.problem.verdict":
+        "結論を選んでください。",
+    "kc.form.problem.wrong":
+        "誤りが残っている間は合格にできません。",
+    "kc.form.problem.empty":
+        "確認した文の数を入力してください。",
+    "kc.form.problem.sources":
+        "資料を1件以上追加してください。",
+    "kc.form.problem.note":
+        "不合格の場合は10文字以上のメモが必要です：誤りと直し方。",
+    "kc.form.problem.notNeeded":
+        "検証不要は、ゲームに知識の文がないという意味です。すべて0にしてください。",
+    "kc.form.save":
+        "用紙を保存",
+    "kc.form.saved":
+        "保存しました。",
+    "kc.form.attest":
+        "すべての文を自分で資料と照合しました。AIによる確認は準備資料にすぎません。",
+    "kc.form.sign":
+        "署名コードをメールで受け取る",
+    "kc.form.signed":
+        "用紙に署名しました。",
 };
 
 export default ja;

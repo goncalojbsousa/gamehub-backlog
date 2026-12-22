@@ -2229,8 +2229,6 @@ const fr: Catalogue = {
         "Saison de Noël 2026",
     "event.xmas.subtitle":
         "14 jours, un jeu sélectionné par jour, du 18 au 31 décembre. Jouez avec votre groupe d'amis et gagnez le badge Saison de Noël 2026.",
-    "event.phase.upcoming":
-        "Commence dans {n} jours",
     "event.phase.live":
         "En cours",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const fr: Catalogue = {
         "Appelle G9K.roundStart() au début de la manche et G9K.roundEnd(score) à la fin. Fichier :",
     "season.playToday":
         "Jouer au défi du jour",
-    "season.nextIn":
-        "Prochain jeu dans {time}",
-    "season.startsIn":
-        "Commence dans {time}",
+    "season.nextAtMidnight":
+        "Nouveau jeu à minuit (heure du Vietnam)",
+    "season.startsAtMidnight":
+        "Commence à minuit (heure du Vietnam)",
     "season.startsInDays":
-        "Commence dans {d} j {time}",
+        "Commence dans {d} jours",
     "season.badgeLeft":
         "Encore {n} jours pour gagner le badge",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const fr: Catalogue = {
         "Faire tomber les pétales",
     "season.seeCalendar":
         "Voir le calendrier des 14 jours",
-    "season.giftHint":
-        "S'ouvre dans {time}",
     "nav.events":
         "Événements",
     "events.title":
@@ -4940,8 +4936,8 @@ const fr: Catalogue = {
         "Défi",
     "astro.vnTime":
         "{time} heure du Vietnam",
-    "astro.days":
-        "{n} j",
+    "astro.left":
+        "Dans {time}",
     "astro.live":
         "C’est maintenant !",
     "astro.past":
@@ -5098,8 +5094,6 @@ const fr: Catalogue = {
         "Gratuit. Les récompenses ne sont que des badges et des décorations ; tous ceux qui en font assez les obtiennent. Inutile de veiller tard.",
     "love.phase.live":
         "En cours",
-    "love.phase.locked":
-        "Ouvre dans",
     "love.phase.past":
         "Terminé",
     "love.ship.me":
@@ -6530,6 +6524,96 @@ const fr: Catalogue = {
         "Balade au marché du Jam9K de Noël",
     "badge.jamMarketXmas.desc":
         "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
+    "card.smooth":
+        "Fluide sur votre appareil",
+    "xp.view.knowledge":
+        "Vérification des faits",
+    "xp.err.build_needed":
+        "Ce jeu est hébergé ailleurs : ajoutez sa version et son code de build.",
+    "xp.err.build_changed":
+        "Le jeu utilise maintenant un autre build que cette fiche. Ouvrez une nouvelle fiche pour le build actuel.",
+    "kc.badge.title":
+        "Faits vérifiés",
+    "kc.badge.what":
+        "Un spécialiste a comparé les faits du jeu à des sources fiables. Affirmations vérifiées : {n}.",
+    "kc.badge.counts":
+        "Exactes : {ok} · Exactes mais à préciser : {clarify} · Sans source pour l’instant : {none}",
+    "kc.badge.who":
+        "{who} · {date} · version {v}",
+    "kc.badge.sources":
+        "Sources utilisées ({n})",
+    "kc.badge.more":
+        "Voir tous les jeux vérifiés",
+    "kc.badge.shelf":
+        "Un spécialiste a comparé les faits de ces jeux à des sources fiables.",
+    "kc.form.new":
+        "Nouvelle vérification",
+    "kc.form.create":
+        "Ouvrir une fiche pour le build actuel",
+    "kc.form.external":
+        "Jeu hébergé ailleurs",
+    "kc.form.none":
+        "Aucune fiche pour l’instant.",
+    "kc.form.pick":
+        "Choisissez une fiche ou ouvrez-en une nouvelle.",
+    "kc.form.st.DRAFT":
+        "Brouillon",
+    "kc.form.st.SIGNED":
+        "Signée",
+    "kc.form.st.SUPERSEDED":
+        "Remplacée",
+    "kc.form.stale":
+        "Nouveau build, à revérifier",
+    "kc.form.live":
+        "Le label est affiché sur la page du jeu.",
+    "kc.form.total":
+        "Affirmations vérifiées : {n}",
+    "kc.form.count.correctCount":
+        "Exactes",
+    "kc.form.count.clarifyCount":
+        "À préciser",
+    "kc.form.count.wrongCount":
+        "Fausses",
+    "kc.form.count.unsourcedCount":
+        "Sans source",
+    "kc.form.sources":
+        "Sources, une par ligne : Nom | https://…",
+    "kc.form.badLines":
+        "Ligne illisible : {lines}. Chaque ligne doit avoir un nom et un lien https.",
+    "kc.form.note":
+        "Note pour les créateurs du jeu (non publique)",
+    "kc.form.verdict":
+        "Conclusion",
+    "kc.form.v.PENDING":
+        "Pas encore décidé",
+    "kc.form.v.PASS":
+        "Validé",
+    "kc.form.v.FAIL":
+        "Non validé",
+    "kc.form.v.NOT_NEEDED":
+        "Pas nécessaire",
+    "kc.form.problem.verdict":
+        "Choisissez une conclusion.",
+    "kc.form.problem.wrong":
+        "Impossible de valider tant qu’une affirmation est fausse.",
+    "kc.form.problem.empty":
+        "Indiquez combien d’affirmations ont été vérifiées.",
+    "kc.form.problem.sources":
+        "Ajoutez au moins une source.",
+    "kc.form.problem.note":
+        "Un refus demande une note d’au moins 10 caractères : ce qui est faux et comment le corriger.",
+    "kc.form.problem.notNeeded":
+        "Pas nécessaire veut dire que le jeu n’énonce aucun fait : laissez tout à 0.",
+    "kc.form.save":
+        "Enregistrer la fiche",
+    "kc.form.saved":
+        "Enregistrée.",
+    "kc.form.attest":
+        "J’ai comparé moi-même chaque affirmation à sa source. Une relecture par IA n’est qu’une préparation.",
+    "kc.form.sign":
+        "M’envoyer un code de signature",
+    "kc.form.signed":
+        "Fiche signée.",
 };
 
 export default fr;

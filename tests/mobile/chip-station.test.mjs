@@ -93,7 +93,14 @@ for (const engine of ENGINES) {
                 // The page says so only once it is written on the device, so a reload may follow at once.
                 await kit.getByText('Đã cất vào trạm').waitFor();
                 await page.reload({ waitUntil: 'networkidle' });
-                await page.getByRole('button', { name: 'Xem lại vali' }).waitFor();
+                // If it does not come, say what the page and the device hold: WebKit runs only in CI.
+                await page.getByRole('button', { name: 'Xem lại vali' }).waitFor().catch(async (e) => {
+                    const held = await page.evaluate(() => Promise.race([
+                        new Promise((done) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const k = o.result.transaction('meta').objectStore('meta').getAllKeys(); k.onsuccess = () => done(k.result.filter((x) => /^chip/.test(x)).join(' ')); }; }),
+                        new Promise((done) => setTimeout(() => done('IndexedDB does not answer'), 3000)),
+                    ])).catch((x) => String(x));
+                    throw new Error(`${e.message}\n  device: ${held}\n  panel: ${(await page.getByTestId('station-panel').innerText()).slice(0, 200)}\n  kit: ${await kit.count() ? (await kit.innerText()).slice(-120) : 'not on the page'}`);
+                });
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
                 assert.deepEqual(errors, []);
             } finally {
@@ -252,6 +259,62 @@ for (const engine of ENGINES) {
                 assert.deepEqual(errors, []);
             } finally {
                 await page.close();
+            }
+        });
+
+        test('an outbox that is stuck (another page holds it) does not leave the page without the player’s numbers', async () => {
+            const context = await browser.newContext({ viewport: { width: PHONE[0], height: PHONE[1] }, serviceWorkers: 'block' });
+            const { page } = await open({ newPage: () => context.newPage() }, BASE, '/chip/station', PHONE, false, 0, 53, numbers(540, 7, 2, 800));
+            try {
+                const holder = await context.newPage();
+                await holder.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '<p>' }));
+                await holder.goto(`${BASE}/hold`);
+                await holder.evaluate(() => new Promise((done) => {
+                    const o = indexedDB.open('game9k');
+                    o.onsuccess = () => {
+                        const store = o.result.transaction('outbox', 'readwrite').objectStore('outbox');
+                        const spin = () => { store.get('none').onsuccess = spin; done(); };
+                        spin();
+                    };
+                }));
+                await page.bringToFront();
+                await page.reload();
+                await page.getByTestId('station-count').waitFor({ timeout: 15_000 });
+                assert.match(await count(page), /^7\/10/);
+                await page.getByTestId('starter-kit').waitFor({ timeout: 10_000 });
+                // The other page lets go: the outbox goes out, and the numbers are read once more.
+                await page.route('**/api/player/me', (r) => r.fulfill({ json: { playerId: 'shot', status: 'GUEST', level: 3, currentStreak: 1, longestStreak: 1, lastActiveDay: null, today: { day: '2026-12-22', rounds: 1, playMs: 0, challengeDone: false }, totalXp: 700, stats: { gamesPlayed: 7, personalBests: 5, qualifiedReferrals: 0 } } }));
+                await holder.close();
+                await page.getByRole('button', { name: /^Bảng kỷ lục: / }).and(page.locator('[aria-label*="sửa xong"], [aria-label$="Đã sửa"]')).waitFor({ timeout: 15_000 });
+                assert.match(await count(page), /^8\/10/);
+            } finally {
+                await context.close();
+            }
+        });
+
+        test('a new device: two tabs opened at the same moment share one player', async () => {
+            for (let round = 0; round < 3; round++) {
+                const context = await browser.newContext({ viewport: { width: PHONE[0], height: PHONE[1] }, serviceWorkers: 'block' });
+                try {
+                    await context.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+                    await context.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
+                    const ids = [];
+                    await context.route('**/api/player/register', (r) => {
+                        ids.push(r.request().postDataJSON().playerId);
+                        return r.fulfill({ status: 201, json: { created: true } });
+                    });
+                    const tabs = await Promise.all([context.newPage(), context.newPage()]);
+                    await Promise.all(tabs.map((t) => t.goto(`${BASE}/chip/garage`, { waitUntil: 'load' })));
+                    const kept = () => tabs[0].evaluate(() => new Promise((done) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const g = o.result.transaction('identity').objectStore('identity').getAll(); g.onsuccess = () => done(g.result.map((x) => x.playerId)); }; }));
+                    for (let i = 0; i < 40 && !ids.length; i++) await tabs[0].waitForTimeout(250);
+                    await tabs[0].waitForTimeout(500);
+                    const device = await kept();
+                    assert.equal(device.length, 1, 'one identity on the device');
+                    assert.ok(ids.length > 0, 'a new player is introduced to the server');
+                    assert.deepEqual([...new Set(ids)], device, 'both tabs speak as that player');
+                } finally {
+                    await context.close();
+                }
             }
         });
 

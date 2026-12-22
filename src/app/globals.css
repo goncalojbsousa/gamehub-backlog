@@ -724,3 +724,9 @@ html[data-ship-lifted] .chip-ship-dock[data-out] .chip-ship-bubble {
 @media (prefers-reduced-motion: reduce) {
   .chip-ship-wave { animation: none; }
 }
+
+/* Doc 80 · /games on a light device: light games first from the first paint (LIGHT_SCRIPT marks
+   <html>); React then sorts the cards the same way, so the order here changes nothing any more. */
+html[data-fit='light'] .fit-grid > li:not([data-fit]) {
+    order: 1;
+}

@@ -9,6 +9,9 @@ import { useLanguage } from '@/src/context/languageContext';
 import { categoryLabel, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
 import type { HomeShelfId } from '@/src/lib/shelves/shared';
 import { CATEGORY_SORTS, type CategorySort } from '@/src/lib/shelves/category';
+import { lightFirst } from '@/src/lib/shelves/shared';
+import { useLightDevice } from '@/src/lib/device/use-light-device';
+import { FACT_CHECKED } from '@/src/lib/shelves/games-route';
 import type { TranslationKey } from '@/src/constants/translations';
 
 const SORT_LABEL: Record<CategorySort, TranslationKey> = { q: 'games.sortQ', new: 'games.sortNew', popular: 'games.sortPopular' };
@@ -27,20 +30,28 @@ export function GamesView({
     page,
     totalPages,
     total,
+    factChecked = false,
 }: {
     /** What is listed: the query that names it, e.g. `category=puzzle` or `shelf=quick`. */
     list: string;
     sort?: CategorySort;
     /** Named on the client, in the player's language: the page itself is cached for everyone. */
-    heading: { shelf: HomeShelfId } | { category: PlayComboCategoryId };
+    heading: { shelf: HomeShelfId | typeof FACT_CHECKED } | { category: PlayComboCategoryId };
     games: PlayComboGame[];
     page: number;
     totalPages: number;
     total: number;
+    /** Some game carries the knowledge label (doc 76): offer the filter. */
+    factChecked?: boolean;
 }) {
     const { t } = useLanguage();
-    const label = 'shelf' in heading ? t(`home.shelf.${heading.shelf}` as TranslationKey) : categoryLabel(heading.category, t);
-    const subtitle = 'shelf' in heading ? t(`home.shelf.${heading.shelf}Sub` as TranslationKey) : undefined;
+    // Doc 80: on a light device the light games of this page lead. "Mới nhất" and "Chơi nhiều" are the
+    // player's own choice of order, so they stay. globals.css (.fit-grid) paints this order from the start.
+    const lead = useLightDevice() && sort === 'q';
+    const shown = lead ? lightFirst(games) : games;
+    const onlyChecked = 'shelf' in heading && heading.shelf === FACT_CHECKED;
+    const label = onlyChecked ? t('kc.badge.title') : 'shelf' in heading ? t(`home.shelf.${heading.shelf}` as TranslationKey) : categoryLabel(heading.category, t);
+    const subtitle = onlyChecked ? t('kc.badge.shelf') : 'shelf' in heading ? t(`home.shelf.${heading.shelf}Sub` as TranslationKey) : undefined;
 
     const href = (n: number, by: CategorySort) =>
         `/games?${list}${by !== 'q' ? `&sort=${by}` : ''}${n > 1 ? `&page=${n}` : ''}`;
@@ -87,14 +98,20 @@ export function GamesView({
                             {t(SORT_LABEL[by])}
                         </Link>
                     ))}
+                    {factChecked && !onlyChecked ? (
+                        <Link href={`/games?shelf=${FACT_CHECKED}`} className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border_detail px-4 text-sm text-color_text hover:bg-color_hover">
+                            <span aria-hidden>✓</span>
+                            {t('kc.badge.title')}
+                        </Link>
+                    ) : null}
                 </nav>
 
                 {/* Same mobile-first grid as /play: 2 cols on a phone, growing
                     with the viewport — cards keep their 4:3 covers so the
                     rows never jump while images stream in. */}
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                    {games.map((game, i) => (
-                        <li key={game.id}>
+                <ul className={`${sort === 'q' ? 'fit-grid ' : ''}grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6`}>
+                    {shown.map((game, i) => (
+                        <li key={game.id} data-fit={game.fit}>
                             <PlayComboCard game={game} priority={i < 4} />
                         </li>
                     ))}

@@ -8,6 +8,7 @@
 <!-- Giọt Nước Ao · Game9K tự làm: luật, hình, chữ, tiếng. docs/nghiep-vu/74-pond-drop.md
      Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt -->
 <link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../news-page.css">
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
@@ -16,9 +17,9 @@
     <main class="lens">
         <canvas id="drop" aria-label="Giọt nước"></canvas>
         <header class="top">
-            <button class="round" id="bPause" type="button"></button>
+            <div class="left"><button class="round" id="bPause" type="button"></button><button class="round lensBtn" id="bScope" type="button"></button></div>
             <div class="bank"><b id="bio">0</b><span id="rate"></span></div>
-            <span id="soundSlot"></span>
+            <div class="left"><span id="soundSlot"></span><div class="round starBox" id="starBox"></div></div>
         </header>
         <div class="task" id="task"><span class="worth"><span class="star"></span><b id="taskStars"></b><span class="count" id="taskCount"></span></span><span class="what" id="taskText" role="status" aria-live="polite"></span><button class="goTo" id="taskGo" type="button"></button><div class="taskBar"><i id="taskFill"></i></div></div>
         <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -34,10 +35,12 @@
 <script src="../g9k.js"></script>
 <script src="../shell.js"></script>
 <script src="../fx.js"></script>
+<script src="../news-page.js"></script>
 <script src="core.js"></script>
 <script src="text.js"></script>
 <script src="art.js"></script>
 <script src="life.js"></script>
+<script src="lab.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

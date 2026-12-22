@@ -16,6 +16,7 @@ import { ECLIPSES, eclipseAt } from '../../src/lib/astro/eclipses';
 import { shipPlace, stageFromDone } from '../../src/lib/journey/ship-position';
 import { bodyPosition } from '../../src/components/journey/solar/bodies';
 import { tallyWeek, DAILY_CAP } from '../../src/lib/planet/progress';
+import { timeLeft, unitsText } from '../../src/lib/astro/time-left';
 import { momentCopy, eventTitleVi } from '../../src/lib/astro/copy';
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -235,4 +236,21 @@ test('every astro key is in all 12 languages', () => {
     assert.ok(vi.length >= 80);
     for (const l of LANGS) assert.deepEqual(keysOf(l), vi, l);
     for (const e of EVENTS) assert.ok(vi.includes(`astro.kind.${e.kind}`), e.kind);
+});
+
+test('the time left shows days and hours, minutes in the last hour, never seconds', () => {
+    const HOUR = 60 * MIN;
+    const vi = (ms: number) => {
+        const left = timeLeft(ms);
+        return typeof left === 'string' ? left : unitsText(left, 'vi');
+    };
+    assert.equal(vi(3 * DAY + 4 * HOUR + 59 * MIN + 59_000), '3 ngày 4 giờ');
+    assert.equal(vi(3 * DAY + 5 * MIN), '3 ngày');
+    assert.equal(vi(HOUR), '1 giờ');
+    assert.equal(vi(HOUR - 1), '59 phút');
+    assert.equal(vi(25 * MIN + 30_000), '25 phút');
+    assert.equal(vi(10 * MIN), 'live');
+    assert.equal(vi(-10 * MIN), 'live');
+    assert.equal(vi(-10 * MIN - 1), 'past');
+    assert.equal(unitsText([[1, 'day'], [2, 'hour']], 'en'), '1 day 2 hours');
 });
