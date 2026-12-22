@@ -2,17 +2,26 @@
 
 Lập ngày 22/12/2026. **Chủ dự án duyệt theo đề xuất mặc định (22/12/2026): "Duyệt mặc định"**. Quyết định ở §10.
 
-Nguồn ý tưởng: Winter Jam "Snow Surprise" trên RUN.world (chủ dự án gửi ảnh chụp 22/12/2026). Máy chủ của phiên làm việc không mở được run.world (ngoài danh sách địa chỉ được phép), nên phần về RUN chỉ dựa trên ảnh chụp và bài báo về nền tảng RUN ([ECI Research](https://www.efficientlyconnected.com/run-platform-ai-game-creator-launch/)).
+Nguồn ý tưởng: Winter Jam "Snow Surprise" trên RUN.world (chủ dự án gửi ảnh chụp 22/12/2026). Chủ dự án cấp quyền đọc run.world cùng ngày; phần về RUN dựa trên [luật thi chính thức](https://policy.run.world/winterjam-rules.html), [trang sự kiện](https://events.run.world/events/winterjam/) và dữ liệu 709 bài dự thi lấy từ API công khai của trang ngày 22/12/2026.
 
 Luật nền: [`docs/quy-tac/02-noi-dung-an-toan.md`](../quy-tac/02-noi-dung-an-toan.md), [`05-studio-va-tuyen-chon-game.md`](../quy-tac/05-studio-va-tuyen-chon-game.md), [tài liệu 36](36-nha-tai-tro-su-kien.md) (nhà tài trợ), skill `game9k-own-game-quality` (cổng 5).
 
 ## 1. Học gì từ RUN.world, bỏ gì
 
+**RUN Winter Jam (số liệu thật):**
+- RUN là nền tảng làm game bằng AI ("Game Studio" trên trình duyệt hoặc công cụ dòng lệnh `rundot`), đăng một lần ra iOS, Android, web. Tiền: tín dụng AI để làm game (jam tặng 50.000), tiền ảo RUN Bits nạp bằng tiền thật (chat 10 tin miễn phí mỗi ngày, 15 Bits cho 20 tin, hoặc xem quảng cáo có thưởng), chia doanh thu cho người làm.
+- Jam: làm 17/12/2026–11/01/2027 (25 ngày), bình chọn 11–15/01, giải **20.000 USD**: 10 giải biên tập chọn (10.000 → 400 USD) và 1 giải cộng đồng bình chọn (500 USD). Từ 18 tuổi.
+- Biên tập chấm **40% số liệu** (số người chơi và giữ chân), **40% đánh giá** (vui, chỉn chu, độc đáo, điểm hút, khả năng thành hit), **20% dùng chủ đề**.
+- Game cũ được dự nếu thêm **sự kiện hoặc chế độ mới đáng kể** theo chủ đề; thay vỏ hay đổi màn hình tiêu đề không tính. Cập nhật trong jam không mất suất. Chơi thử riêng trước khi công khai. Phải ghi tên mọi thành viên.
+- Bình chọn: mỗi người 1 phiếu mỗi bài mỗi ngày, tối đa 10 phiếu mỗi ngày.
+- **Dữ liệu 709 bài (22/12/2026, sau 5 ngày):** trung vị **9 lượt chơi**; 391 bài từ 10 lượt trở xuống; 10 bài đầu chiếm **43%** tổng 23.038 lượt; **một người gửi 143 bài** (20%); 126 bài nhãn người lớn, 41 bài kinh dị.
+
+
 | RUN.world Winter Jam | Game9K Jam Tết 2027 |
 | --- | --- |
 | Ai cũng làm game bằng công cụ của nền tảng (có AI, không cần code) | Chỉ **studio** đã có tài khoản (người gửi từ 18 tuổi), game làm bằng công cụ gì cũng được |
-| 708 bài, phần lớn 0–160 lượt chơi, chất lượng không đều | **Tối đa 40 bài**, mỗi studio 1 bài, mọi bài qua QA 4 cam kết trước khi hiện công khai |
-| Bảng xếp theo lượt chơi, bình chọn, lượt thích | Bảng hiện người chơi và thời gian chơi; **không có bình chọn công khai** (dễ cày, dễ mua) |
+| 709 bài, trung vị 9 lượt chơi, một người gửi 143 bài | **Tối đa 40 bài**, mỗi studio 1 bài, mọi bài qua QA 4 cam kết trước khi hiện công khai |
+| Bình chọn 10 phiếu mỗi ngày, số phiếu hiện công khai | Giải "Người chơi chọn": **1 phiếu mỗi ngày**, chỉ cho game đã chơi hết một lượt, tài khoản từ 7 ngày; **không hiện số phiếu** tới ngày công bố (§6a) |
 | Tiền ảo RUN Bits, nút nạp tiền (Top Up) | **Không có tiền ảo, không nạp tiền** |
 | Chủ đề mùa đông, có zombie, yeti (quái vật) | Chủ đề Tết là văn hoá chung; không máu me, không ma quỷ, không cờ bạc ngày Tết |
 | Quỹ RUN Fund hơn 1 triệu USD cho game trên nền tảng | Game9K không có quỹ; giải là quyền lợi trên trang (§6) và hồ sơ ra mắt để studio đi xin quỹ ở nơi khác |
@@ -58,7 +67,10 @@ Ngoài 14 quy tắc G9K và QA 4 cam kết, jam ghi rõ các điểm dễ vấp 
 - Studio có tài khoản Game9K; người gửi từ 18 tuổi (như luật gửi game hiện tại).
 - Mỗi studio **1 bài**. Nhận hai loại, chấm chung một bảng:
   1. game mới làm trong jam;
-  2. bản Tết của game đã lên kệ Game9K (chương, màn hoặc chế độ mới theo chủ đề), gửi qua tab "Cập nhật game".
+  2. bản Tết của game đã lên kệ Game9K: phải có **màn, chế độ hoặc sự kiện mới đáng kể** theo chủ đề, làm trong thời gian jam; chỉ thay vỏ, đổi ảnh bìa hay màn hình tiêu đề **không tính**. Gửi qua tab "Cập nhật game"; QA quyết định có đạt "đáng kể" không.
+- **Cập nhật trong jam không mất suất:** studio gửi bản mới (`GameBuild`) tới hạn chót 24/01; bài dự thi luôn trỏ tới bản đang chạy.
+- **Chơi thử riêng trước:** studio có link chơi thử chỉ thành viên studio mở được, trước khi bài công khai từ 30/01.
+- **Ghi tên mọi thành viên** làm game trên trang bài dự thi (tên người dùng, không tên thật).
 - Game chạy trên điện thoại, có tiếng Việt, khuyến khích gọi `g9k.js` (`round_start`, `round_end`). Game không gọi SDK vẫn dự được, nhưng phần số liệu chỉ có thời gian chơi (§7).
 - Game tự làm của Game9K **không dự** (Game9K là ban tổ chức).
 - Tối đa **40 bài** (theo sức QA trong 5 ngày). Đủ 40 thì đóng nhận bài sớm và báo trên trang.
@@ -74,17 +86,32 @@ Luật sự kiện hiện tại ghi "không giải thưởng tiền", và nhà t
 | **Giám khảo chọn** (đẹp nhất, đúng tinh thần "thương nhau" nhất) | 2 | Kệ "Jam Tết" giữ thêm 30 ngày; huy hiệu studio |
 | Mọi bài đạt QA | tất cả | Lên kho Game9K như game studio thường, có **hồ sơ ra mắt** với số liệu 14 ngày Tết |
 
+### 6a. Giải "Người chơi chọn"
+
+| Giải | Số lượng | Quyền lợi |
+| --- | --- | --- |
+| **Người chơi chọn** (nhiều phiếu hợp lệ nhất) | 1 | Thẻ nổi bật trang chủ 7 ngày; huy hiệu studio "Hội làm game Tết 2027 · Người chơi chọn" |
+
+- Bình chọn 30/01–12/02. Mỗi tài khoản **1 phiếu mỗi ngày** cho cả jam (không phải mỗi bài), chỉ cho game **đã chơi hết ít nhất một lượt** (có `round_end`, hoặc 3 phút `PLAY_TIME` nếu game không gọi SDK), tài khoản tạo **từ 7 ngày trước**; thành viên studio không bầu cho bài của mình.
+- **Không hiện số phiếu** tới ngày công bố, không bảng phiếu, không nút "kêu gọi bầu" trong game. Studio được chia sẻ link bài như thường, không được hứa quà đổi phiếu.
+- Admin rà phiếu trước khi công bố (nhiều tài khoản cùng thiết bị, đột biến); phiếu gian lận bị loại, bài cố ý cày phiếu bị loại khỏi mọi giải.
+- Phần bình chọn **không cộng vào** điểm jam ở §7: là giải riêng, như Community Choice của RUN.
+
 Người chơi không có giải, chỉ có một huy hiệu nhỏ "Đi chợ Jam Tết" khi chơi xong một lượt ở 5 game jam khác nhau. Không chuỗi ngày, không đếm ngược gây sốt ruột, không đổi điểm lấy quà.
 
 ## 7. Chấm điểm
 
 Chỉ những bài có từ **100 người chơi khác nhau** trở lên mới vào xếp hạng số liệu. Bài dưới mức này vẫn được giám khảo chọn.
 
-`Điểm jam = 0,25·pct(thời gian chơi TB/người) + 0,20·pct(D1) + 0,15·pct(D7) + 0,10·pct(tỉ lệ bấm vào chơi) + 0,30·Giám khảo`
+`Điểm jam = 0,20·pct(thời gian chơi TB/người) + 0,15·pct(D1) + 0,15·pct(D7) + 0,10·pct(tỉ lệ bấm vào chơi) + 0,25·Giám khảo + 0,15·Chủ đề`
+
+Tức là **60% số liệu, 25% giám khảo, 15% dùng chủ đề "Sum họp"** (RUN: 40/40/20). Điểm chủ đề tách riêng để một game hay sẵn có nhưng không liên quan Tết không thắng chỉ nhờ số liệu.
 
 - `pct` là phân vị **trong các bài jam**, theo cách của cổng 5.
 - Bài không gọi SDK lấy thời gian chơi từ `PLAY_TIME`. D1, D7 tính theo `GAME_LOAD`, nên vẫn có điểm.
-- Giám khảo (3 người, gồm chủ dự án) chấm thang 0–100 theo 4 tiêu chí ngang nhau: đẹp, phút đầu dễ hiểu, đúng chủ đề, tinh thần thương nhau.
+- Giám khảo (3 người, gồm chủ dự án) chấm hai điểm thang 0–100, lấy trung bình 3 người:
+  - **Giám khảo**: đẹp, phút đầu dễ hiểu, tinh thần thương nhau (3 tiêu chí ngang nhau);
+  - **Chủ đề**: "Sum họp" có là một phần của cách chơi không, hay chỉ là hình trang trí.
 - **Chống cày:**
   - không tính lượt của thành viên studio đó, của tài khoản tạo trong 24 giờ trước lượt chơi, hay lượt có cờ bất thường (`PlayEvent.flags`);
   - mỗi người chỉ góp 1 lần cho D1 và D7, và thời gian chơi tối đa 60 phút mỗi người mỗi bài.
@@ -96,6 +123,11 @@ Chỉ những bài có từ **100 người chơi khác nhau** trở lên mới v
   - Trước 30/01: giới thiệu, lịch, luật, nút "Gửi game dự jam" cho studio.
   - Từ 30/01: lưới bài dự thi giống ảnh RUN, gồm ảnh bìa, tên, studio, người chơi. Sắp xếp mặc định **ngẫu nhiên theo ngày**, để bài nào cũng có lượt đầu bảng; có lọc theo thể loại.
 - Trang sự kiện Tết thêm một kệ "Jam Tết" ngay dưới kệ chính.
+- **Thẻ lớn đầu trang chủ tự bật, tự tắt theo ngày** (như hero của RUN có nhãn "JAM"), nhãn "Hội làm game":
+  - 05/01–24/01: "Đang nhận bài", nút cho studio;
+  - 30/01–12/02: "Đang chơi", nút vào trang jam;
+  - 20/02–06/03: "Kết quả", 14 ngày rồi tự tắt.
+  Thẻ dùng chung khung với thẻ sự kiện mùa sẵn có, không thêm ảnh động hay đếm ngược.
 - Lúc đang chơi chỉ có game (luật P2): không đếm ngược, không bảng xếp hạng chen vào.
 
 ## 9. Kỹ thuật (ước lượng, làm sau khi duyệt)
@@ -103,7 +135,8 @@ Chỉ những bài có từ **100 người chơi khác nhau** trở lên mới v
 - **Một migration cho cả tính năng** (CLAUDE.md):
   - bảng `GameJam` (slug, chủ đề, các mốc ngày, `maxEntries`);
   - bảng `JamEntry` (`jamId`, `submissionId` duy nhất trong jam, `studioId` duy nhất trong jam, trạng thái, điểm giám khảo, điểm cuối);
-  - RLS chỉ cho admin ghi điểm.
+  - bảng `JamVote` (`jamId`, người bầu, `entryId`, ngày giờ Việt Nam; duy nhất theo người bầu và ngày);
+  - RLS chỉ cho admin ghi điểm; người chơi chỉ ghi phiếu của mình qua API có kiểm điều kiện §6a.
   - Test trên PGlite trước, áp Supabase một lần.
 - Form `/studio/submit` thêm ô "Dự Jam Tết 2027" khi jam đang mở nhận bài. QA dùng luồng sẵn có, thêm cột "Jam" trong tab Duyệt game.
 - Tính điểm bằng một job chạy một lần sau 12/02, ghi kết quả vào `JamEntry`; admin xem lại rồi bấm công bố.
@@ -121,3 +154,4 @@ Chủ dự án duyệt mặc định:
 4. Chủ đề **"Sum họp"**, lịch như §3.
 5. Ban giám khảo 3 người: chủ dự án và 2 người do chủ dự án chọn trước 13/02/2027. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
 6. **Tên:** tên tiếng Việt hiện cho người chơi là **"Hội làm game Tết 2027"** (chữ "jam" dễ bị hiểu là mứt). "Game Jam Tết 2027" là tên phụ cho studio. Tên tiếng Anh: "Lunar New Year 2027 Game Jam". Đường dẫn giữ `/jams/lunar-new-year-2027`.
+7. **Áp dụng mọi đề xuất sau khi đọc RUN (22/12/2026, "Áp dụng tất cả"):** luật bài cũ phải có nội dung mới đáng kể, cập nhật không mất suất, chơi thử riêng, ghi tên thành viên (§5); điểm tách 60/25/15 (§7); giải "Người chơi chọn" với 1 phiếu mỗi ngày, không hiện số phiếu (§6a; thay quyết định "không bình chọn" lúc đầu); thẻ trang chủ tự bật theo ngày (§8). Hai đề xuất còn lại có tài liệu riêng: kệ "Có bản mới cho bạn" ([tài liệu 71](71-ke-co-ban-moi.md)) và bộ mẫu khởi đầu cho studio ([tài liệu 72](72-bo-mau-khoi-dau-studio.md)).
