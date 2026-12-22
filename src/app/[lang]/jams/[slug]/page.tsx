@@ -9,16 +9,18 @@ import type { TranslationKey } from '@/src/constants/translations';
 import type { LocaleCode } from '@/src/constants/locales';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
-import { JAMS, dailyOrder, findJam, gridVisible, jamPhase, minutesOf, vnDayOf, type JamPhase } from '@/src/lib/jams/rules';
+import { findSeasonalEvent } from '@/src/lib/events/seasonal';
+import { dayAfter, daysCounted, jamDate, jamMoment, jamRange } from '@/src/lib/jams/dates';
+import { JAMS, dailyOrder, findJam, gridVisible, jamPhase, minutesOf, vnDayOf, type JamPhase, type JamRules } from '@/src/lib/jams/rules';
 import { jamPublic, type JamCard, type JamPublic } from '@/src/lib/jams/server';
-import { JAM_DEMO_NOW, demoCards, jamDemoOn } from '@/src/lib/jams/demo';
-import { jamCopy, type JamCopy } from './copy';
+import { demoCards, jamDemoOn, jamNow } from '@/src/lib/jams/demo';
+import { jamCopy, type JamCopy, type JamOwnCopy } from './copy';
 import { JamFilter } from './jam-filter';
 
 /**
- * Doc 70 · /jams/lunar-new-year-2027: the Tết Game Jam, drawn on the server.
- * Before 30/01: what the jam is, the schedule, the rules (with the Tết don'ts), the studio button.
- * From 30/01: the grid of games that passed QA, shuffled by day, filtered by genre, with players
+ * Docs 70, 73 · /jams/<slug>: a game jam for studios (Christmas 2026, Tết 2027), drawn on the server.
+ * Before the play window: what the jam is, the schedule, the rules (with the season's own don'ts), the
+ * studio button and the starter kit. From its first play day: the grid of games that passed QA, shuffled by day, filtered by genre, with players
  * and average play time. Jam scores only show from the results day, once published.
  * While a game is played, nothing of this page is around it (rule P2): the cards open /play.
  */
@@ -33,6 +35,7 @@ interface PageProps {
 }
 
 const SEO: Record<string, { title: TranslationKey; description: TranslationKey }> = {
+    'christmas-2026': { title: 'seo.jam.christmas2026.title', description: 'seo.jam.christmas2026.description' },
     'lunar-new-year-2027': { title: 'seo.jam.lunarNewYear2027.title', description: 'seo.jam.lunarNewYear2027.description' },
 };
 
@@ -59,44 +62,65 @@ export default async function JamPage({ params }: PageProps) {
     if (!jam) notFound();
     const locale = langParam(p);
     const demo = jamDemoOn();
-    const now = demo ? JAM_DEMO_NOW : new Date();
+    const now = jamNow();
     const [c, data] = await Promise.all([jamCopy(locale), jamPublic(jam.slug, now)]);
     const view: JamPublic = data ?? { jam, published: false, active: 0, cards: [], showScores: false };
-    const cards = demo && view.cards.length === 0 ? demoCards() : view.cards;
+    const cards = demo && view.cards.length === 0 ? demoCards(jam.slug) : view.cards;
     const phase = jamPhase(now, jam, view.published);
     const t = serverT(locale);
     const href = (path: string) => localePath(path, locale);
     const full = view.active >= jam.maxEntries;
     const showGrid = gridVisible(phase);
+    const own = c.jams[jam.slug as keyof JamCopy['jams']];
+    const event = findSeasonalEvent(jam.eventSlug);
+    const both = JAMS.map((j) => c.jams[j.slug as keyof JamCopy['jams']].title).join(', ');
+    const rules = <Rules c={c} own={own} both={both} href={href} />;
+    const schedule = <Schedule c={c} jam={jam} locale={locale} />;
 
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <div className="container mx-auto max-w-6xl px-4 py-6 lg:px-8">
                 <a href={href(`/events/${jam.eventSlug}`)} className="mb-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-color_text_sec hover:text-color_text">
-                    <span aria-hidden="true" className="rtl:rotate-180">‹</span> {c.backEvent}
+                    <span aria-hidden="true" className="rtl:rotate-180">‹</span> {own.backEvent}
                 </a>
-                <Hero c={c} phase={phase} full={full} left={Math.max(0, jam.maxEntries - view.active)} max={jam.maxEntries} href={href} />
+                <Hero
+                    c={c}
+                    own={own}
+                    jam={jam}
+                    look={event?.theme.header ?? 'bg-gradient-to-br from-emerald-800 via-emerald-900 to-red-900'}
+                    phase={phase}
+                    phaseText={fill(c.phase[phase], { date: phaseDate(jam, phase, locale) })}
+                    full={full}
+                    left={Math.max(0, jam.maxEntries - view.active)}
+                    href={href}
+                />
 
                 {showGrid ? (
                     <>
-                        <Grid c={c} cards={cards} day={vnDayOf(now)} showScores={view.showScores} locale={locale} t={t} />
+                        <Grid c={c} own={own} jam={jam} cards={cards} day={vnDayOf(now)} showScores={view.showScores} locale={locale} t={t} />
                         <details className={`${BOX} mt-8`}>
                             <summary className="flex min-h-11 cursor-pointer items-center text-lg font-bold text-color_text">{c.rulesFold}</summary>
                             <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-                                <Rules c={c} href={href} />
-                                <Schedule c={c} />
+                                <div className="grid min-w-0 gap-6">{rules}</div>
+                                <div className="grid content-start gap-6">
+                                    {schedule}
+                                    <ScoreBox c={c} />
+                                </div>
                             </div>
                         </details>
                     </>
                 ) : (
-                    <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-                        <div className="grid min-w-0 gap-6">
-                            <Rules c={c} href={href} />
-                        </div>
-                        <aside className="grid gap-6 lg:sticky lg:top-24">
-                            <Schedule c={c} />
-                            <p className={`${BOX} text-[15px] leading-relaxed text-color_text`}>{c.badge}</p>
+                    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+                        {/* On the phone: schedule, starter kit, rules, then scoring. On a laptop the aside is the side column. */}
+                        <div className="order-2 grid min-w-0 gap-6 lg:order-none">{rules}</div>
+                        <aside className="contents lg:grid lg:gap-6">
+                            {schedule}
+                            {phase === 'soon' || phase === 'open' ? <StarterKit c={c} href={href} /> : null}
+                            <div className="order-3 lg:order-none">
+                                <ScoreBox c={c} />
+                            </div>
+                            {own.badge ? <p className={`${BOX} order-4 text-[15px] leading-relaxed text-color_text`}>{own.badge}</p> : null}
                         </aside>
                     </div>
                 )}
@@ -108,25 +132,48 @@ export default async function JamPage({ params }: PageProps) {
     );
 }
 
-function Hero({ c, phase, full, left, max, href }: { c: JamCopy; phase: JamPhase; full: boolean; left: number; max: number; href: (p: string) => string }) {
+/** The date that goes with each phase: what happens next, or when this ends. */
+function phaseDate(jam: JamRules, phase: JamPhase, locale: LocaleCode): string {
+    if (phase === 'soon') return jamMoment(jam.opensAt, locale, true);
+    if (phase === 'open') return jamDate(jam.closesAt, locale);
+    if (phase === 'review') return jamDate(jam.playStartsOn, locale);
+    if (phase === 'play') return jamDate(jam.playEndsOn, locale);
+    return jamDate(jam.resultsOn, locale);
+}
+
+interface HeroProps {
+    c: JamCopy;
+    own: JamOwnCopy;
+    jam: JamRules;
+    /** The season's gradient, the same as on its event page. */
+    look: string;
+    phase: JamPhase;
+    phaseText: string;
+    full: boolean;
+    left: number;
+    href: (p: string) => string;
+}
+
+function Hero({ c, own, jam, look, phase, phaseText, full, left, href }: HeroProps) {
+    const max = jam.maxEntries;
     const taking = phase === 'open' || phase === 'soon';
     return (
-        <header className="relative overflow-hidden rounded-xl bg-gradient-to-br from-red-700 via-red-800 to-amber-700 text-white shadow-lg">
+        <header className={`relative overflow-hidden rounded-xl ${look} text-white shadow-lg`}>
             <div aria-hidden="true" className="pointer-events-none absolute -end-6 -top-8 select-none text-[9rem] leading-none opacity-25 sm:text-[12rem]">
-                🌸
+                {jam.emoji}
             </div>
             <div className="relative grid gap-5 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                 <div className="max-w-2xl">
                     <p className="text-sm font-semibold uppercase tracking-widest text-amber-200">
-                        {c.kicker} · {c.phase[phase]}
+                        {c.kicker} · {phaseText}
                     </p>
-                    <h1 className="mt-2 text-3xl font-extrabold tracking-tight drop-shadow sm:text-5xl">{c.title}</h1>
-                    <p className="mt-3 text-[15px] leading-relaxed text-amber-50 sm:text-base">{c.lead}</p>
+                    <h1 className="mt-2 text-balance text-3xl font-extrabold tracking-tight drop-shadow sm:text-4xl xl:text-5xl">{own.title}</h1>
+                    <p className="mt-3 text-[15px] leading-relaxed text-amber-50 sm:text-base">{own.lead}</p>
                     <p className="mt-4 inline-flex flex-wrap items-baseline gap-x-2 rounded-lg bg-black/25 px-3 py-2 text-amber-50">
                         <span className="text-sm font-semibold uppercase tracking-wide text-amber-200">{c.themeLabel}</span>
-                        <span className="text-lg font-bold text-white">“{c.theme}”</span>
+                        <span className="text-lg font-bold text-white">“{own.theme}”</span>
                     </p>
-                    <p className="mt-2 max-w-xl text-sm text-amber-100">{c.themeIdeas}</p>
+                    <p className="mt-2 max-w-xl text-sm text-amber-100">{own.themeIdeas}</p>
                 </div>
                 {taking ? (
                     <div className="grid gap-2 lg:w-72">
@@ -134,11 +181,11 @@ function Hero({ c, phase, full, left, max, href }: { c: JamCopy; phase: JamPhase
                             <p className="rounded-lg bg-black/30 px-4 py-3 text-[15px] font-semibold">{fill(c.full, { max })}</p>
                         ) : (
                             <>
-                                <a href={href('/studio/submit?jam=lunar-new-year-2027')} className={AMBER}>
+                                <a href={href(`/studio/submit?jam=${jam.slug}`)} className={AMBER}>
                                     {c.submit}
                                 </a>
-                                <a href={href('/studio/submit?tab=update')} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/40 px-4 text-sm font-semibold text-white hover:bg-white/10">
-                                    {c.update}
+                                <a href={href(`/studio/submit?tab=update&jam=${jam.slug}`)} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/40 px-4 py-2 text-balance text-center text-sm font-semibold text-white hover:bg-white/10">
+                                    {own.update}
                                 </a>
                                 <p className="text-xs leading-snug text-amber-100">
                                     {phase === 'open' ? `${fill(c.places, { left, max })} · ` : ''}
@@ -153,20 +200,58 @@ function Hero({ c, phase, full, left, max, href }: { c: JamCopy; phase: JamPhase
     );
 }
 
-function Schedule({ c }: { c: JamCopy }) {
+function Schedule({ c, jam, locale }: { c: JamCopy; jam: JamRules; locale: LocaleCode }) {
+    const judgingStarts = dayAfter(jam.playEndsOn, 1);
+    const when = [
+        jamMoment(jam.opensAt, locale, true),
+        jamRange(jam.opensAt, jam.closesAt, locale),
+        jamMoment(jam.closesAt, locale),
+        jamRange(dayAfter(jam.closesAt, 1), dayAfter(jam.playStartsOn, -1), locale),
+        jamRange(jam.playStartsOn, jam.playEndsOn, locale),
+        jamRange(judgingStarts, dayAfter(jam.resultsOn, -1), locale),
+        jamDate(jam.resultsOn, locale, true),
+    ];
+    const values = { days: daysCounted(jam.opensAt, jam.closesAt), fix: jamDate(jam.fixDeadline, locale) };
     return (
         <section aria-labelledby="jam-schedule" className={BOX}>
             <h2 id="jam-schedule" className={H2}>
                 {c.scheduleTitle}
             </h2>
             <ol className="mt-3 grid gap-3">
-                {c.schedule.map((row) => (
-                    <li key={row.when} className="grid gap-0.5 border-s-2 border-red-600 ps-3">
-                        <span className="text-sm font-bold text-color_text">{row.when}</span>
-                        <span className="text-sm leading-snug text-color_text_sec">{row.what}</span>
+                {c.schedule.map((what, i) => (
+                    <li key={what} className="grid gap-0.5 border-s-2 border-red-600 ps-3">
+                        <span className="text-sm font-bold text-color_text">{when[i]}</span>
+                        <span className="text-sm leading-snug text-color_text_sec">{fill(what, values)}</span>
                     </li>
                 ))}
             </ol>
+        </section>
+    );
+}
+
+/** Doc 72 · a small game wired to g9k.js, for studios starting from nothing. */
+function StarterKit({ c, href }: { c: JamCopy; href: (p: string) => string }) {
+    return (
+        <section aria-labelledby="jam-starter" className={BOX}>
+            <h2 id="jam-starter" className={H2}>
+                {c.starter.title}
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-color_text_sec">{c.starter.text}</p>
+            <a href={href('/studio/starter-kit')} className={`${SECONDARY} mt-4 w-full`}>
+                {c.starter.link}
+            </a>
+        </section>
+    );
+}
+
+function ScoreBox({ c }: { c: JamCopy }) {
+    return (
+        <section aria-labelledby="jam-score" className={BOX}>
+            <h2 id="jam-score" className={H2}>
+                {c.scoreTitle}
+            </h2>
+            <List items={c.score} />
+            <p className="mt-3 text-sm font-semibold text-color_text_sec">{c.judges}</p>
         </section>
     );
 }
@@ -181,21 +266,22 @@ function List({ items }: { items: readonly string[] }) {
     );
 }
 
-function Rules({ c, href }: { c: JamCopy; href: (p: string) => string }) {
+function Rules({ c, own, both, href }: { c: JamCopy; own: JamOwnCopy; both: string; href: (p: string) => string }) {
     return (
         <>
             <section aria-labelledby="jam-who" className={BOX}>
                 <h2 id="jam-who" className={H2}>
                     {c.whoTitle}
                 </h2>
-                <List items={c.who} />
+                <List items={c.who.map((x) => fill(x, { jams: both }))} />
             </section>
             <section aria-labelledby="jam-banned" className={`${BOX} border-red-300 dark:border-red-900`}>
                 <h2 id="jam-banned" className={H2}>
                     <span aria-hidden="true">✕ </span>
                     {c.bannedTitle}
                 </h2>
-                <List items={c.banned} />
+                <List items={[...own.banned, ...c.banned]} />
+                {own.note ? <p className="mt-4 border-s-2 border-emerald-600 ps-3 text-[15px] leading-relaxed text-color_text">{own.note}</p> : null}
                 <p className="mt-3 text-sm text-color_text_sec">
                     {c.rulesNote}{' '}
                     <a href={href('/studio/rules')} className="font-semibold underline">
@@ -203,34 +289,25 @@ function Rules({ c, href }: { c: JamCopy; href: (p: string) => string }) {
                     </a>
                 </p>
             </section>
-            <div className="grid gap-6 md:grid-cols-2">
-                <section aria-labelledby="jam-prizes" className={BOX}>
-                    <h2 id="jam-prizes" className={H2}>
-                        {c.prizesTitle}
-                    </h2>
-                    <p className="mt-2 text-sm font-semibold text-color_text">{c.prizesLead}</p>
-                    <dl className="mt-3 grid gap-3">
-                        {c.prizes.map((p) => (
-                            <div key={p.name}>
-                                <dt className="font-bold text-color_text">{p.name}</dt>
-                                <dd className="text-sm leading-relaxed text-color_text_sec">{p.what}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                </section>
-                <section aria-labelledby="jam-score" className={BOX}>
-                    <h2 id="jam-score" className={H2}>
-                        {c.scoreTitle}
-                    </h2>
-                    <List items={c.score} />
-                    <p className="mt-3 text-sm font-semibold text-color_text_sec">{c.judges}</p>
-                </section>
-            </div>
+            <section aria-labelledby="jam-prizes" className={BOX}>
+                <h2 id="jam-prizes" className={H2}>
+                    {c.prizesTitle}
+                </h2>
+                <p className="mt-2 text-sm font-semibold text-color_text">{c.prizesLead}</p>
+                <dl className="mt-3 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                    {c.prizes.map((p) => (
+                        <div key={p.name} className="last:sm:col-span-2">
+                            <dt className="font-bold text-color_text">{p.name}</dt>
+                            <dd className="text-sm leading-relaxed text-color_text_sec">{p.what}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
         </>
     );
 }
 
-function Grid({ c, cards, day, showScores, locale, t }: { c: JamCopy; cards: JamCard[]; day: string; showScores: boolean; locale: LocaleCode; t: ReturnType<typeof serverT> }) {
+function Grid({ c, own, jam, cards, day, showScores, locale, t }: { c: JamCopy; own: JamOwnCopy; jam: JamRules; cards: JamCard[]; day: string; showScores: boolean; locale: LocaleCode; t: ReturnType<typeof serverT> }) {
     // Results day: by score (ranked first); before it, a new random order every day.
     const ordered = showScores
         ? [...cards].sort((a, b) => Number(b.ranked) - Number(a.ranked) || (b.finalScore ?? -1) - (a.finalScore ?? -1) || a.title.localeCompare(b.title, 'vi'))
@@ -246,13 +323,13 @@ function Grid({ c, cards, day, showScores, locale, t }: { c: JamCopy; cards: Jam
                     </h2>
                     <p className="mt-1 text-sm text-color_text_sec">{showScores ? '' : c.gridLead}</p>
                 </div>
-                {!showScores ? <p className="text-sm font-semibold text-color_text_sec">{c.scoresHidden}</p> : null}
+                {!showScores ? <p className="text-sm font-semibold text-color_text_sec">{fill(c.scoresHidden, { date: jamDate(jam.resultsOn, locale, true) })}</p> : null}
             </div>
             <div className="mt-4">
                 <JamFilter label={c.filterLabel} all={c.filterAll} genres={genres} grid="jam-grid" />
             </div>
             {ordered.length === 0 ? (
-                <p className={`${BOX} mt-4 text-color_text`}>{c.empty}</p>
+                <p className={`${BOX} mt-4 text-color_text`}>{fill(c.empty, { date: jamDate(jam.playStartsOn, locale, true) })}</p>
             ) : (
                 <ul id="jam-grid" className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
                     {ordered.map((g, i) => (
@@ -289,7 +366,7 @@ function Grid({ c, cards, day, showScores, locale, t }: { c: JamCopy; cards: Jam
                     ))}
                 </ul>
             )}
-            <p className="mt-4 text-sm text-color_text_sec">{c.badge}</p>
+            {own.badge ? <p className="mt-4 text-sm text-color_text_sec">{own.badge}</p> : null}
         </section>
     );
 }

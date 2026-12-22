@@ -20,6 +20,7 @@ import { EventShowcase } from '@/src/components/season/season-hero';
 import { useToday } from '@/src/components/season/use-season';
 import { upcomingLabel } from './upcoming';
 import { SeasonBanner } from '@/src/components/love-season/season-banner';
+import type { ReactNode } from 'react';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -48,7 +49,7 @@ const CHIP: Record<EventPhase, string> = {
     ended: 'bg-zinc-200 text-zinc-700 dark:bg-zinc-700 dark:text-zinc-200',
 };
 
-export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayComboGame[]>; initialDay?: string }) {
+export function EventsHub({ picks, initialDay, jams = null }: { picks: Record<string, PlayComboGame[]>; initialDay?: string; jams?: ReactNode }) {
     const { t, locale } = useLanguage();
     const today = useToday();
     // S11 · The season's headline game opens the page while its event is announced or on: from the
@@ -68,6 +69,8 @@ export function EventsHub({ picks, initialDay }: { picks: Record<string, PlayCom
             <SeasonBanner initialDay={initialDay} className="mb-6" big />
 
             {headline && headlineGame ? <SeasonFeatureCard event={headline.event} feature={headline.feature} title={headlineGame.title} where="events" /> : null}
+
+            {jams}
 
             {!today ? (
                 <div className="h-96 animate-pulse rounded-xl border border-border_detail bg-color_sec" aria-busy="true" />

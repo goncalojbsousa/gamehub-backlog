@@ -1,6 +1,6 @@
 import 'server-only';
 /**
- * Game Jam Tết 2027 on the server: the jam row, the public grid, a studio's entry state, entering,
+ * Hội làm game (docs 70, 73) on the server: the jam row, the public grid, a studio's entry state, entering,
  * and the admin side (judges, compute, publish). Every read tolerates a missing table or database
  * (build machines, before the migration is applied): the page then shows its rules and no grid.
  */
@@ -87,6 +87,19 @@ export async function jamPublic(slug: string, now: Date = new Date()): Promise<J
     }
 }
 
+/** What the home card and the shelves need of a jam: published or not, and whether it is full. */
+export async function jamState(slug: string): Promise<{ published: boolean; full: boolean }> {
+    const jam = findJam(slug);
+    try {
+        const row = await jamRow(slug);
+        if (!jam || !row) return { published: false, full: false };
+        const active = await prisma.jamEntry.count({ where: { jamId: row.id, status: { in: ACTIVE } } });
+        return { published: row.publishedAt !== null, full: active >= jam.maxEntries };
+    } catch {
+        return { published: false, full: false };
+    }
+}
+
 export interface StudioJamState {
     slug: string;
     /** Why entering is refused now, or null. */
@@ -119,7 +132,7 @@ export async function studioJamState(slug: string, studioId: string | null, now:
 /** Database refusals of the jam ("jam.full" …) as short codes for the API. */
 export function jamError(error: unknown): string | null {
     const text = error instanceof Error ? error.message : String(error);
-    const m = /jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found)/.exec(text);
+    const m = /jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam)/.exec(text);
     if (m) return m[1];
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return 'already';
     return null;
@@ -130,6 +143,7 @@ export const JAM_ERROR_STATUS: Record<string, number> = {
     closed: 409,
     full: 409,
     already: 409,
+    other_jam: 409,
     published: 409,
     too_early: 409,
     not_scored: 409,
@@ -142,7 +156,7 @@ export const JAM_ERROR_STATUS: Record<string, number> = {
     not_found: 404,
 };
 
-/** Enter a game the studio already has on the shelf, as its Tết edition (kind UPDATE). */
+/** Enter a game the studio already has on the shelf, as an edition for the jam (kind UPDATE). */
 export async function enterUpdate(slug: string, input: { submissionId: string; studioId: string; note: string }) {
     const row = await jamRow(slug);
     if (!row) throw new Error('jam.not_found');

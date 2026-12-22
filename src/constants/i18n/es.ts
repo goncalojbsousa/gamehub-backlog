@@ -6346,52 +6346,70 @@ const es: Catalogue = {
         "Chip colorea el bosque",
     "owngame.g9k-grid-reveal.title":
         "Chip: cuadrícula oculta",
-    "badge.jamMarket.name":
-        "Paseo por el mercado del Jam del Tết",
-    "badge.jamMarket.desc":
-        "Termina una ronda en {target} juegos distintos del Game Jam del Tết 2027.",
+    "jam.christmas2026.name":
+        "Game Jam de Navidad 2026",
+    "jam.christmas2026.theme":
+        "Un regalo para alguien",
+    "jam.tet2027.name":
+        "Game Jam del Año Nuevo Lunar 2027",
+    "jam.tet2027.theme":
+        "Juntos",
+    "seo.jam.christmas2026.title":
+        "Game Jam de Navidad 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Los estudios crean juegos con el tema \"Un regalo para alguien\" para Navidad. Envíos del 23 de diciembre de 2026 al 4 de enero de 2027; juega gratis del 8 al 18 de enero. Sin premios en dinero ni apuestas.",
     "seo.jam.lunarNewYear2027.title":
-        "Game Jam del Tết 2027 — Game9K",
+        "Game Jam del Año Nuevo Lunar 2027 — Game9K",
     "seo.jam.lunarNewYear2027.description":
-        "Los estudios crean juegos con el tema \"Juntos\" para el Tết 2027. Envíos del 5 al 24 de enero de 2027; juega gratis del 30 de enero al 12 de febrero. Sin premios en dinero, sin votaciones, sin apuestas.",
-    "jam.tet.name":
-        "Game Jam del Tết 2027",
-    "jam.tet.shelf":
-        "Jam del Tết",
-    "jam.tet.shelfLead":
-        "Juegos nuevos de estudios vietnamitas para el Tết, con el tema \"Juntos\".",
-    "jam.tet.soon":
-        "El estante abre el 30 de enero de 2027, cuando los juegos pasen el control de calidad.",
-    "jam.tet.open":
+        "Los estudios crean juegos con el tema \"Juntos\" para el Tết 2027. Envíos del 5 al 24 de enero de 2027; juega gratis del 30 de enero al 12 de febrero. Sin premios en dinero, sin apuestas.",
+    "jam.tag.open":
+        "Recibiendo juegos",
+    "jam.tag.play":
+        "A jugar",
+    "jam.tag.results":
+        "Resultados",
+    "jam.card.open":
+        "Tema \"{theme}\". Los estudios envían sus juegos hasta el {date}.",
+    "jam.card.play":
+        "Tema \"{theme}\". Juega gratis hasta el {date}.",
+    "jam.card.results":
+        "Tema \"{theme}\". Mira los resultados y juega a los juegos.",
+    "jam.card.wait":
+        "Tema \"{theme}\". El estante abre el {date}.",
+    "jam.card.link":
         "Ver la página del jam",
-    "jam.tet.hubLead":
-        "Los estudios crean juegos con el tema \"Juntos\"; todos juegan gratis desde el 30 de enero. Sin premios en dinero ni votaciones.",
-    "jam.tet.players":
+    "jam.card.players":
         "{n} jugadores",
     "jam.submit.label":
-        "Participar en el Jam del Tết 2027",
+        "Participar: {jam}",
     "jam.submit.hint":
-        "Tema \"Juntos\". Fecha límite: 23:59 del 24 de enero de 2027, hora de Vietnam. Un juego por estudio, máximo {max}; quedan {left} plazas.",
+        "Tema \"{theme}\". Fecha límite: {deadline}, hora de Vietnam. Un juego por estudio, máximo {max}; quedan {left} plazas.",
     "jam.submit.rules":
         "Reglas del jam",
     "jam.submit.entered":
-        "Tu estudio ya tiene un juego en el Jam del Tết 2027.",
+        "{jam}: tu estudio ya tiene un juego inscrito.",
     "jam.submit.update":
-        "Presenta una edición de Tết al Jam del Tết 2027",
+        "Presentar una edición nueva: {jam}",
     "jam.submit.updateNote":
-        "Qué añade la edición de Tết: un capítulo, nivel o modo con el tema \"Juntos\" (10–300 caracteres)",
+        "Qué añade esta edición: un nivel, modo o evento con el tema \"{theme}\" (10–300 caracteres)",
     "jam.submit.updateSend":
         "Participar",
     "jam.submit.updateDone":
-        "Inscrito. Envía la versión de Tết con \"Nueva versión\" para que QA la revise.",
+        "Inscrito. Envía la versión con \"Nueva versión\" para que QA la revise.",
     "jam.err.full":
         "El jam está completo, gracias. Aún puedes enviar el juego normalmente.",
     "jam.err.closed":
         "El plazo del jam terminó. Aún puedes enviar el juego normalmente.",
+    "jam.err.notOpen":
+        "El plazo del jam aún no se ha abierto. Puedes enviar el juego normalmente.",
     "jam.err.already":
         "Cada estudio participa con un solo juego.",
-    "jam.ad.title":
-        "Game Jam del Tết 2027",
+    "jam.err.otherJam":
+        "Este juego ya participa en otro jam. Presenta uno distinto.",
+    "badge.jamMarket.name":
+        "Paseo por el mercado del Jam del Tết",
+    "badge.jamMarket.desc":
+        "Termina una ronda en {target} juegos distintos del Game Jam del Tết 2027.",
     "jam.ad.onlyJam":
         "Solo juegos del jam",
     "jam.ad.count":
@@ -6401,7 +6419,7 @@ const es: Catalogue = {
     "jam.ad.kind.NEW":
         "Juego nuevo",
     "jam.ad.kind.UPDATE":
-        "Edición de Tết",
+        "Edición nueva",
     "jam.ad.status.ENTERED":
         "Esperando QA",
     "jam.ad.status.ACCEPTED":
@@ -6448,6 +6466,8 @@ const es: Catalogue = {
         "No se pudo: {code}",
     "jam.ad.page":
         "Página del jam",
+    "jam.card.full":
+        "Tema \"{theme}\". Plazas completas; el estante abre el {date}.",
 };
 
 export default es;

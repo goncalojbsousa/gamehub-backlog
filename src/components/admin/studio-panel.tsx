@@ -23,7 +23,7 @@ import { RuleChips } from '@/src/components/studio/rule-chips';
 import { useRuleText } from '@/src/components/studio/use-rule-text';
 import { SuspendedStudios } from './suspended-studios';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
-import { JamSection } from './jam-section';
+import { JamSections } from './jam-section';
 
 interface Invite {
     id: string;
@@ -159,7 +159,7 @@ export function StudioPanel() {
 
     return (
         <div className="space-y-6 p-4 sm:p-6">
-            <JamSection />
+            <JamSections />
             <ClaimsSection />
             <SuspendedStudios />
             <LaunchpadSection />
@@ -216,7 +216,7 @@ export function StudioPanel() {
                             {t(`studio.status.${s}` as TranslationKey)} ({counts[s] ?? 0})
                         </button>
                     ))}
-                    {/* Doc 70 · only games entered in the Tết jam. */}
+                    {/* Doc 70 · only games entered in a jam. */}
                     <button
                         type="button"
                         aria-pressed={jamOnly}
@@ -225,7 +225,7 @@ export function StudioPanel() {
                             jamOnly ? 'border-red-700 bg-red-700 text-white' : 'border-red-300 text-color_text hover:bg-color_hover dark:border-red-900'
                         }`}
                     >
-                        🌸 {t('jam.ad.onlyJam')}
+                        {t('jam.ad.onlyJam')}
                     </button>
                 </div>
                 {error && (
@@ -244,7 +244,7 @@ export function StudioPanel() {
                                         {r.title} <span className="font-normal text-color_text_sec">· {r.studioName}</span>
                                         {r.jam && (
                                             <span className="ms-2 inline-flex rounded-full bg-red-700 px-2 py-0.5 align-middle text-xs font-semibold text-white">
-                                                🌸 Jam · {t(`jam.ad.kind.${r.jam.kind}` as TranslationKey)} · {t(`jam.ad.status.${r.jam.status}` as TranslationKey)}
+                                                Jam · {t(`jam.ad.kind.${r.jam.kind}` as TranslationKey)} · {t(`jam.ad.status.${r.jam.status}` as TranslationKey)}
                                             </span>
                                         )}
                                     </p>

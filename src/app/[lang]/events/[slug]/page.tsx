@@ -10,8 +10,7 @@ import { langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
 import type { TranslationKey } from '@/src/constants/translations';
 import { SeasonParentLink } from '@/src/components/love-season/season-banner';
 import { approvedSponsors } from '@/src/lib/sponsors/server';
-import { JamShelf } from '@/src/components/jams/jam-shelf';
-import { JAM_TET_2027 } from '@/src/lib/jams/rules';
+import { JamShelves } from '@/src/components/jams/jam-shelf';
 
 /** Every event is known at build time; its numbers load in the browser. */
 export const generateStaticParams = () => SEASONAL_EVENTS.map(({ slug }) => ({ slug }));
@@ -66,8 +65,8 @@ export default async function EventPage({ params }: PageProps) {
                 initialDay={vnDay()}
                 featureTitle={featureTitle}
                 sponsors={sponsors}
-                // Doc 70 · the "Jam Tết" shelf, drawn on the server, under the headline game of the Tết page.
-                jamShelf={slug === JAM_TET_2027.eventSlug ? <JamShelf locale={langParam(p)} className="mt-6" /> : null}
+                // Docs 70, 73 · the shelf of this season's game jam, drawn on the server, under the headline game.
+                jamShelf={<JamShelves locale={langParam(p)} event={slug} className="mt-6" />}
             />
             <div className="mt-16">
                 <Footer />

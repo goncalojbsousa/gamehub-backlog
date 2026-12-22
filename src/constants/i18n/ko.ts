@@ -6346,52 +6346,70 @@ const ko: Catalogue = {
         "Chip 숲 색칠",
     "owngame.g9k-grid-reveal.title":
         "Chip 네모 로직",
-    "badge.jamMarket.name":
-        "설 잼 장터 나들이",
-    "badge.jamMarket.desc":
-        "설 게임잼 2027의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "jam.christmas2026.name":
+        "크리스마스 게임잼 2026",
+    "jam.christmas2026.theme":
+        "누군가를 위한 선물",
+    "jam.tet2027.name":
+        "설 게임잼 2027",
+    "jam.tet2027.theme":
+        "함께 모여요",
+    "seo.jam.christmas2026.title":
+        "크리스마스 게임잼 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "스튜디오들이 크리스마스를 위해 \"누군가를 위한 선물\"을 주제로 게임을 만들어요. 접수 2026년 12월 23일–2027년 1월 4일, 1월 8–18일 무료 플레이. 상금 없음, 도박 없음.",
     "seo.jam.lunarNewYear2027.title":
         "설 게임잼 2027 — Game9K",
     "seo.jam.lunarNewYear2027.description":
-        "스튜디오들이 설 2027을 위해 \"함께 모여요\"를 주제로 게임을 만듭니다. 접수 2027년 1월 5–24일, 1월 30일–2월 12일 무료 플레이. 상금 없음, 투표 없음, 도박 없음.",
-    "jam.tet.name":
-        "설 게임잼 2027",
-    "jam.tet.shelf":
-        "설 잼",
-    "jam.tet.shelfLead":
-        "베트남 스튜디오가 설을 위해 만든 새 게임, 주제는 \"함께 모여요\".",
-    "jam.tet.soon":
-        "QA를 통과한 게임이 진열되는 선반은 2027년 1월 30일에 열려요.",
-    "jam.tet.open":
+        "스튜디오들이 설 2027을 위해 \"함께 모여요\"를 주제로 게임을 만듭니다. 접수 2027년 1월 5–24일, 1월 30일–2월 12일 무료 플레이. 상금 없음, 도박 없음.",
+    "jam.tag.open":
+        "접수 중",
+    "jam.tag.play":
+        "플레이 기간",
+    "jam.tag.results":
+        "결과",
+    "jam.card.open":
+        "주제 \"{theme}\". 스튜디오 접수는 {date}까지.",
+    "jam.card.play":
+        "주제 \"{theme}\". {date}까지 무료 플레이.",
+    "jam.card.results":
+        "주제 \"{theme}\". 결과를 보고 게임을 즐겨요.",
+    "jam.card.wait":
+        "주제 \"{theme}\". 선반은 {date}에 열려요.",
+    "jam.card.link":
         "잼 페이지 보기",
-    "jam.tet.hubLead":
-        "스튜디오가 \"함께 모여요\"를 주제로 게임을 만들고, 1월 30일부터 누구나 무료로 즐겨요. 상금도 투표도 없어요.",
-    "jam.tet.players":
+    "jam.card.players":
         "{n}명 플레이",
     "jam.submit.label":
-        "설 잼 2027 참가",
+        "참가: {jam}",
     "jam.submit.hint":
-        "주제 \"함께 모여요\". 마감 2027년 1월 24일 23:59(베트남 시간). 스튜디오당 1개, 최대 {max}개, 남은 자리 {left}개.",
+        "주제 \"{theme}\". 마감 {deadline}(베트남 시간). 스튜디오당 1개, 최대 {max}개, 남은 자리 {left}개.",
     "jam.submit.rules":
         "잼 규칙",
     "jam.submit.entered":
-        "이 스튜디오는 이미 설 잼 2027에 참가했어요.",
+        "{jam}: 이 스튜디오는 이미 참가했어요.",
     "jam.submit.update":
-        "설 버전으로 설 잼 2027 참가",
+        "새 버전으로 참가: {jam}",
     "jam.submit.updateNote":
-        "설 버전에 추가된 것: \"함께 모여요\" 주제의 챕터, 스테이지 또는 모드(10–300자)",
+        "이 버전에 추가된 것: \"{theme}\" 주제의 스테이지, 모드 또는 이벤트(10–300자)",
     "jam.submit.updateSend":
         "잼 참가",
     "jam.submit.updateDone":
-        "참가 완료. QA 확인을 위해 \"새 빌드\"로 설 버전을 보내 주세요.",
+        "참가 완료. QA 확인을 위해 \"새 빌드\"로 보내 주세요.",
     "jam.err.full":
         "잼 정원이 찼어요. 게임은 평소처럼 보낼 수 있어요.",
     "jam.err.closed":
         "잼 접수가 마감됐어요. 게임은 평소처럼 보낼 수 있어요.",
+    "jam.err.notOpen":
+        "잼 접수가 아직 시작되지 않았어요. 게임은 평소처럼 보낼 수 있어요.",
     "jam.err.already":
         "스튜디오당 한 게임만 참가할 수 있어요.",
-    "jam.ad.title":
-        "설 게임잼 2027",
+    "jam.err.otherJam":
+        "이 게임은 이미 다른 잼에 참가했어요. 다른 게임으로 참가해 주세요.",
+    "badge.jamMarket.name":
+        "설 잼 장터 나들이",
+    "badge.jamMarket.desc":
+        "설 게임잼 2027의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
     "jam.ad.onlyJam":
         "잼 게임만",
     "jam.ad.count":
@@ -6401,7 +6419,7 @@ const ko: Catalogue = {
     "jam.ad.kind.NEW":
         "새 게임",
     "jam.ad.kind.UPDATE":
-        "설 버전",
+        "새 버전",
     "jam.ad.status.ENTERED":
         "QA 대기",
     "jam.ad.status.ACCEPTED":
@@ -6448,6 +6466,8 @@ const ko: Catalogue = {
         "실패: {code}",
     "jam.ad.page":
         "잼 페이지",
+    "jam.card.full":
+        "주제 \"{theme}\". 자리가 모두 찼어요. 선반은 {date}에 열려요.",
 };
 
 export default ko;

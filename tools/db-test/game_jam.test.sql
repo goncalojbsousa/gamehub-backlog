@@ -1,4 +1,4 @@
--- Game Jam Tết 2027 (20270123100000_game_jam): jam đã seed đúng mốc giờ Việt Nam; một bài một studio;
+-- Hội làm game (20261222120000_game_jam): Giáng Sinh 2026 và Tết 2027 đã seed đúng mốc giờ Việt Nam; một bài một studio;
 -- chặn ngoài khung nhận bài và khi đủ bài; chỉ admin duyệt, ghi điểm, tính điểm, công bố; công thức
 -- điểm §7 (phân vị, ngưỡng người chơi, loại lượt của studio, tài khoản mới, lượt có cờ, tối đa 60
 -- phút, D7 chỉ người chơi lần đầu tới hạn); huy hiệu "Đi chợ Jam Tết".
@@ -36,6 +36,16 @@ begin
     raise exception 'jam: seeded dates or limits wrong %', row_to_json(j);
   end if;
 
+  -- Giáng Sinh 2026: mở 08:00 giờ Việt Nam ngày 23/12 (tài liệu 73 §2).
+  select * into j from "GameJam" where slug = 'christmas-2026';
+  if j.id is null or j."opensAt" <> timestamptz '2026-12-23 01:00:00Z' or j."closesAt" <> timestamptz '2027-01-04 16:59:59Z'
+     or j."fixDeadline" <> timestamptz '2027-01-06 16:59:59Z' or j."playStartsOn" <> date '2027-01-08' or j."playEndsOn" <> date '2027-01-18'
+     or j."d7LastFirstDay" <> date '2027-01-11' or j."resultsOn" <> date '2027-01-23'
+     or j."maxEntries" <> 40 or j."minPlayers" <> 100 or j."playCapMinutes" <> 60 or j.theme <> 'Món quà trao tay' or j."publishedAt" is not null then
+    raise exception 'jam: christmas-2026 dates or limits wrong %', row_to_json(j);
+  end if;
+  select * into j from "GameJam" where slug = 'lunar-new-year-2027';
+
   -- Người dùng, studio, bài gửi.
   insert into "User"(email, role) values ('jam-admin@example.com', 'ADMIN') returning id into adm;
   insert into "User"(email) values ('jam-user@example.com') returning id into usr;
@@ -54,7 +64,11 @@ begin
   insert into "GameSubmission"("studioId", title, "playUrl", category, description) values (st4, 'Về quê', 'https://d.example.com/', 'racing', 'Lái xe về quê ăn Tết với ông bà.') returning id into g4;
   insert into "GameSubmission"("studioId", title, "playUrl", category, description) values (stOff, 'Ngưng', 'https://e.example.com/', 'puzzle', 'Studio đang tạm ngưng không dự được.') returning id into gOff;
 
-  -- 2. Chưa tới ngày mở: jam Tết thật (05/01/2027) chưa nhận bài.
+  -- Test chạy ngày nào cũng đúng: dời hội Tết về tương lai so với hôm nay (trong giao dịch, sẽ hoàn lại).
+  update "GameJam" set "opensAt" = now() + interval '10 days', "closesAt" = now() + interval '20 days', "fixDeadline" = now() + interval '21 days',
+         "playStartsOn" = current_date + 30, "playEndsOn" = current_date + 43, "d7LastFirstDay" = current_date + 36, "resultsOn" = current_date + 50 where id = j.id;
+
+  -- 2. Chưa tới ngày mở: hội Tết chưa nhận bài.
   ok := false;
   begin insert into "JamEntry"("jamId", "submissionId", "studioId") values (j.id, g1, st1);
   exception when raise_exception then ok := sqlerrm = 'jam.not_open'; end;
@@ -201,11 +215,11 @@ begin
   if n <> 3 then raise exception 'jam: compute wrote % rows', n; end if;
 
   -- Bài 1 cao hơn bài 2 ở mọi số liệu: phân vị 1 (bài 2: 0). Hai bài đủ ngưỡng.
-  -- Điểm = 100·(0,25+0,20+0,15+0,10) + 0,30·75 = 70 + 22,5 = 92,5; bài 2 = 0 + 0,30·40 = 12.
+  -- Bài 1: 60 + 0,25·(80+60+60)/3 + 0,15·100 = 60 + 16,67 + 15 = 91,67; bài 2: 0 + 0,25·40 + 0,15·40 = 16.
   select * into e from "JamEntry" where id = e1;
-  if not e.ranked or e."metricsScore" <> 100 or e."finalScore" <> 92.5 then raise exception 'jam: entry 1 score %', row_to_json(e); end if;
+  if not e.ranked or e."metricsScore" <> 100 or e."finalScore" <> 91.67 then raise exception 'jam: entry 1 score %', row_to_json(e); end if;
   select * into e from "JamEntry" where id = e2;
-  if not e.ranked or e."metricsScore" <> 0 or e."finalScore" <> 12 then raise exception 'jam: entry 2 score %', row_to_json(e); end if;
+  if not e.ranked or e."metricsScore" <> 0 or e."finalScore" <> 16 then raise exception 'jam: entry 2 score %', row_to_json(e); end if;
   -- Bài 3 dưới ngưỡng: có số liệu, không điểm jam.
   select * into e from "JamEntry" where id = e3;
   if e.ranked or e."finalScore" is not null or e.players <> 2 or e."avgPlayMs" <> 3600000 then raise exception 'jam: entry 3 %', row_to_json(e); end if;
@@ -250,14 +264,106 @@ begin
   if (select status from "JamEntry" where id = e2) <> 'WITHDRAWN' then raise exception 'jam: withdrawal did not follow'; end if;
 end $$;
 
+-- Một game không dự hai kỳ; mỗi studio dự được cả hai kỳ. Phiếu "Người chơi chọn" (§6a).
+do $$
+declare
+  a uuid; b uuid; adm uuid; own uuid; st uuid; s1 uuid; s2 uuid; s3 uuid; en uuid; en2 uuid; v uuid; p uuid; v2 uuid; p2 uuid; fresh uuid; pf uuid;
+  ok boolean; i int; today date := (now() at time zone 'Asia/Ho_Chi_Minh')::date;
+begin
+  insert into "User"(email, role) values ('vote-admin@example.com', 'ADMIN') returning id into adm;
+  insert into "User"(email, "createdAt") values ('vote-owner@example.com', now() - interval '60 days') returning id into own;
+  insert into "Studio"(name, "contactEmail") values ('Hội Một', 'v@example.com') returning id into st;
+  insert into "StudioMember"("studioId", "userId", role) values (st, own, 'OWNER');
+  insert into "GameSubmission"("studioId", title, "playUrl", category, description) values (st, 'Gói quà', 'https://v.example.com/qua/', 'puzzle', 'Gói quà cho người hàng xóm đêm đông.') returning id into s1;
+  insert into "GameSubmission"("studioId", title, "playUrl", category, description) values (st, 'Gói quà lần hai', 'https://V.example.com/qua', 'puzzle', 'Vẫn địa chỉ game cũ, gửi thành bài mới.') returning id into s2;
+  insert into "GameSubmission"("studioId", title, "playUrl", category, description) values (st, 'Về nhà', 'https://v.example.com/nha', 'puzzle', 'Một game khác hẳn cho kỳ thứ hai.') returning id into s3;
+  insert into "GameJam"(slug, title, theme, "opensAt", "closesAt", "fixDeadline", "playStartsOn", "playEndsOn", "d7LastFirstDay", "resultsOn")
+  values ('vote-a', 'Kỳ A', 'Quà', now() - interval '1 day', now() + interval '1 day', now() + interval '2 days', today + 5, today + 9, today + 6, today + 12) returning id into a;
+  insert into "GameJam"(slug, title, theme, "opensAt", "closesAt", "fixDeadline", "playStartsOn", "playEndsOn", "d7LastFirstDay", "resultsOn")
+  values ('vote-b', 'Kỳ B', 'Nhà', now() - interval '1 day', now() + interval '1 day', now() + interval '2 days', today + 5, today + 9, today + 6, today + 12) returning id into b;
+  insert into "JamEntry"("jamId", "submissionId", "studioId") values (a, s1, st) returning id into en;
+  for i in 1..2 loop
+    ok := false;
+    begin insert into "JamEntry"("jamId", "submissionId", "studioId") values (b, case i when 1 then s1 else s2 end, st);
+    exception when raise_exception then ok := sqlerrm = 'jam.other_jam'; end;
+    if not ok then raise exception 'jam: the same game entered two jams (%)', i; end if;
+  end loop;
+  insert into "JamEntry"("jamId", "submissionId", "studioId") values (b, s3, st) returning id into en2;
+
+  -- Người bầu: v đủ điều kiện, v2 chưa chơi, fresh mới tạo 6 ngày.
+  insert into "User"(email, "createdAt") values ('voter@example.com', now() at time zone 'UTC' - interval '8 days') returning id into v;
+  insert into "User"(email, "createdAt") values ('voter2@example.com', now() at time zone 'UTC' - interval '30 days') returning id into v2;
+  insert into "User"(email, "createdAt") values ('voter-new@example.com', now() at time zone 'UTC' - interval '6 days') returning id into fresh;
+  p := gen_random_uuid(); p2 := gen_random_uuid(); pf := gen_random_uuid();
+  insert into "Player"(id, "userId", status) values (p, v, 'LINKED'), (p2, v2, 'LINKED'), (pf, fresh, 'LINKED');
+
+  -- Ngoài khung chơi: chưa bầu được.
+  update "GameSubmission" set status = 'APPROVED', "gameSlug" = 'st-vote0001', "reviewedById" = adm, "qaGates" = '{"legal": "pass", "safety": "pass", "fair": "pass", "tech": "pass"}' where id = s1;
+  ok := false;
+  begin insert into "JamVote"("jamId", "entryId", "voterId", day) values (a, en, v, today);
+  exception when raise_exception then ok := sqlerrm = 'jam.vote_closed'; end;
+  if not ok then raise exception 'jam: vote outside the play window'; end if;
+  update "GameJam" set "opensAt" = now() - interval '20 days', "closesAt" = now() - interval '10 days', "fixDeadline" = now() - interval '9 days',
+         "playStartsOn" = today - 3, "playEndsOn" = today + 3, "d7LastFirstDay" = today, "resultsOn" = today + 8 where id in (a, b);
+
+  perform pg_temp.play('st-vote0001', p, today, 1000, 'ROUND_END');
+  perform pg_temp.play('st-vote0001', pf, today, 1000, 'ROUND_END');
+  perform pg_temp.play('st-vote0001', p2, today, 170000);                    -- 2 phút 50: chưa đủ
+  perform pg_temp.play('st-vote0001', p2, today, 600000, 'PLAY_TIME', 2);    -- lượt có cờ: không tính
+  perform pg_temp.play('st-vote0001', p2, today - 5, 600000, 'ROUND_END');   -- trước khung chơi: không tính
+  for i in 1..5 loop
+    ok := false;
+    begin
+      insert into "JamVote"("jamId", "entryId", "voterId", day)
+      values (a, case i when 4 then en2 else en end, case i when 1 then fresh when 2 then own when 3 then v2 else v end, today);
+      if i = 5 then ok := true; end if;
+    exception when raise_exception then
+      ok := sqlerrm = case i when 1 then 'jam.vote_new_account' when 2 then 'jam.vote_own' when 3 then 'jam.vote_not_played' when 4 then 'jam.vote_entry' end;
+    end;
+    if not ok then raise exception 'jam: vote case % wrong', i; end if;
+  end loop;
+  -- Bài chưa đạt QA: không bầu được.
+  ok := false;
+  begin insert into "JamVote"("jamId", "entryId", "voterId", day) values (b, en2, v, today);
+  exception when raise_exception then ok := sqlerrm = 'jam.vote_entry'; end;
+  if not ok then raise exception 'jam: vote for an entry not accepted'; end if;
+  -- Phiếu thứ hai trong ngày, kể cả khai ngày khác: chặn (ngày do database đặt).
+  ok := false;
+  begin insert into "JamVote"("jamId", "entryId", "voterId", day) values (a, en, v, today - 1);
+  exception when unique_violation then ok := true; end;
+  if not ok then raise exception 'jam: two votes in one day'; end if;
+  -- Game không gọi SDK: cộng lại đủ 3 phút PLAY_TIME thì bầu được.
+  perform pg_temp.play('st-vote0001', p2, today, 10000);
+  insert into "JamVote"("jamId", "entryId", "voterId", day) values (a, en, v2, today);
+  -- Tài khoản bị khoá.
+  update "User" set "isBanned" = true, "createdAt" = now() - interval '30 days' where id = fresh;
+  ok := false;
+  begin insert into "JamVote"("jamId", "entryId", "voterId", day) values (a, en, fresh, today);
+  exception when raise_exception then ok := sqlerrm = 'jam.vote_banned'; end;
+  if not ok then raise exception 'jam: banned account voted'; end if;
+  -- Phiếu không sửa được; chỉ admin loại phiếu.
+  ok := false;
+  begin update "JamVote" set "voterId" = adm where "voterId" = v;
+  exception when raise_exception then ok := sqlerrm = 'jam.frozen'; end;
+  if not ok then raise exception 'jam: vote changed'; end if;
+  ok := false;
+  begin update "JamVote" set "voidedAt" = now(), "voidedById" = v where "voterId" = v2;
+  exception when raise_exception then ok := sqlerrm = 'jam.admin_only'; end;
+  if not ok then raise exception 'jam: a player voided a vote'; end if;
+  update "JamVote" set "voidedAt" = now(), "voidedById" = adm where "voterId" = v2;
+  if (select count(*) from "JamVote" where "jamId" = a and "voidedAt" is null) <> 1 then raise exception 'jam: valid votes wrong'; end if;
+end $$;
+
 -- RLS bật, anon/authenticated không đọc ghi được, hàm không gọi được.
 do $$
 begin
-  if not (select relrowsecurity from pg_class where oid = '"GameJam"'::regclass) or not (select relrowsecurity from pg_class where oid = '"JamEntry"'::regclass) then
+  if not (select relrowsecurity from pg_class where oid = '"GameJam"'::regclass) or not (select relrowsecurity from pg_class where oid = '"JamEntry"'::regclass)
+     or not (select relrowsecurity from pg_class where oid = '"JamVote"'::regclass) then
     raise exception 'jam: RLS off';
   end if;
   if has_table_privilege('anon', '"JamEntry"', 'SELECT') or has_table_privilege('authenticated', '"JamEntry"', 'UPDATE')
      or has_table_privilege('authenticated', '"GameJam"', 'SELECT')
+     or has_table_privilege('anon', '"JamVote"', 'SELECT') or has_table_privilege('authenticated', '"JamVote"', 'INSERT')
      or has_function_privilege('authenticated', 'app_private.jam_compute(text, uuid)', 'EXECUTE')
      or has_function_privilege('anon', 'app_private.jam_metrics(uuid)', 'EXECUTE') then
     raise exception 'jam: open to anon/authenticated';

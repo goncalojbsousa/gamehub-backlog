@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Doc 70 · Admin "Duyệt game" tab: Game Jam Tết 2027. Every entry with its QA state, the judges'
+ * Doc 70 · Admin "Duyệt game" tab: game jams (docs 70, 73). Every entry with its QA state, the judges'
  * four marks (0–100), the numbers and scores; "Tính điểm" then "Công bố", by hand (no cron).
  * The database checks the admin again, and locks the scores once published.
  */
@@ -9,12 +9,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { JAM_TET_2027, JUDGE_CRITERIA, judgeAverage, minutesOf, type JudgeScores } from '@/src/lib/jams/rules';
+import { JAMS, JUDGE_CRITERIA, judgeAverage, minutesOf, type JamRules, type JudgeScores } from '@/src/lib/jams/rules';
 import type { AdminJamEntry } from '@/src/lib/jams/server';
 
 const field = 'min-h-11 w-20 rounded-lg border border-border_detail bg-color_main px-2 py-1.5 text-base text-color_text sm:min-h-0 sm:text-sm';
 const btn = 'min-h-11 rounded-lg border border-border_detail px-3 py-1.5 text-sm font-medium text-color_text hover:bg-color_hover disabled:opacity-50 sm:min-h-9';
-const JAM = JAM_TET_2027.slug;
 
 interface AdminJam {
     scoredAt: string | null;
@@ -29,7 +28,17 @@ async function call<T>(url: string, init?: RequestInit): Promise<{ ok: boolean; 
 
 const pct = (v: number | null) => (v === null ? '—' : String(Math.round(v * 100)));
 
-export function JamSection() {
+export function JamSections() {
+    return (
+        <>
+            {JAMS.map((jam) => (
+                <JamSection key={jam.slug} jam={jam} />
+            ))}
+        </>
+    );
+}
+
+function JamSection({ jam }: { jam: JamRules }) {
     const { t, locale } = useLanguage();
     const [data, setData] = useState<AdminJam | null>(null);
     const [missing, setMissing] = useState(false);
@@ -37,10 +46,10 @@ export function JamSection() {
     const [error, setError] = useState<string | null>(null);
 
     const load = useCallback(async () => {
-        const r = await call<AdminJam>(`/api/admin/jams/${JAM}`);
+        const r = await call<AdminJam>(`/api/admin/jams/${jam.slug}`);
         if (r.ok) setData(r.data);
         else setMissing(true);
-    }, []);
+    }, [jam.slug]);
     useEffect(() => {
         void load();
     }, [load]);
@@ -60,21 +69,21 @@ export function JamSection() {
     const active = data?.entries.filter((e) => e.status === 'ENTERED' || e.status === 'ACCEPTED').length ?? 0;
     const at = (iso: string) => new Date(iso).toLocaleString(locale);
     const published = Boolean(data?.publishedAt);
-    const day = new Date(`${JAM_TET_2027.resultsOn}T00:00:00Z`).toLocaleDateString(locale, { timeZone: 'UTC' });
+    const day = new Date(`${jam.resultsOn}T00:00:00Z`).toLocaleDateString(locale, { timeZone: 'UTC' });
 
     return (
-        <section aria-labelledby="ad-jam" className="space-y-3 rounded-lg border border-red-300 p-3 dark:border-red-900">
+        <section aria-labelledby={`ad-jam-${jam.slug}`} className="space-y-3 rounded-lg border border-red-300 p-3 dark:border-red-900">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="ad-jam" className="text-lg font-semibold text-color_text">
-                    <span aria-hidden="true">🌸 </span>
-                    {t('jam.ad.title')} <span className="text-sm font-normal text-color_text_sec">· {t('jam.ad.count', { n: active, max: JAM_TET_2027.maxEntries })}</span>
+                <h2 id={`ad-jam-${jam.slug}`} className="text-lg font-semibold text-color_text">
+                    <span aria-hidden="true">{jam.emoji} </span>
+                    {t(jam.copy.name)} <span className="text-sm font-normal text-color_text_sec">· {t('jam.ad.count', { n: active, max: jam.maxEntries })}</span>
                 </h2>
-                <a href={`/jams/${JAM}`} target="_blank" rel="noopener noreferrer" className="text-sm text-sky-700 underline dark:text-sky-300">
+                <a href={`/jams/${jam.slug}`} target="_blank" rel="noopener noreferrer" className="text-sm text-sky-700 underline dark:text-sky-300">
                     {t('jam.ad.page')}
                 </a>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-sm text-color_text_sec">
-                <button type="button" className={btn} disabled={busy !== null || published} onClick={() => void act('compute', `/api/admin/jams/${JAM}/compute`, { method: 'POST' })}>
+                <button type="button" className={btn} disabled={busy !== null || published} onClick={() => void act('compute', `/api/admin/jams/${jam.slug}/compute`, { method: 'POST' })}>
                     {t('jam.ad.compute')}
                 </button>
                 <button
@@ -82,7 +91,7 @@ export function JamSection() {
                     className={btn}
                     disabled={busy !== null || published || !data?.scoredAt}
                     onClick={() => {
-                        if (window.confirm(t('jam.ad.confirmPublish', { day }))) void act('publish', `/api/admin/jams/${JAM}/publish`, { method: 'POST' });
+                        if (window.confirm(t('jam.ad.confirmPublish', { day }))) void act('publish', `/api/admin/jams/${jam.slug}/publish`, { method: 'POST' });
                     }}
                 >
                     {t('jam.ad.publish')}
@@ -98,14 +107,14 @@ export function JamSection() {
             {data && data.entries.length === 0 && <p className="text-sm text-color_text_sec">{t('jam.ad.none')}</p>}
             <ul className="space-y-3">
                 {data?.entries.map((e) => (
-                    <Entry key={e.id} entry={e} locked={published} busy={busy === e.id} act={(init) => act(e.id, `/api/admin/jams/${JAM}/entries/${e.id}`, init)} />
+                    <Entry key={e.id} entry={e} minPlayers={jam.minPlayers} locked={published} busy={busy === e.id} act={(init) => act(e.id, `/api/admin/jams/${jam.slug}/entries/${e.id}`, init)} />
                 ))}
             </ul>
         </section>
     );
 }
 
-function Entry({ entry: e, locked, busy, act }: { entry: AdminJamEntry; locked: boolean; busy: boolean; act: (init: RequestInit) => Promise<boolean> }) {
+function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEntry; minPlayers: number; locked: boolean; busy: boolean; act: (init: RequestInit) => Promise<boolean> }) {
     const { t } = useLanguage();
     const [marks, setMarks] = useState<Record<keyof JudgeScores, string>>(() => {
         const j = e.judges;
@@ -146,10 +155,10 @@ function Entry({ entry: e, locked, busy, act }: { entry: AdminJamEntry; locked: 
                         ? e.finalScore !== null
                             ? t('jam.ad.final', { score: e.finalScore, metrics: e.metricsScore ?? '—' })
                             : `${t('jam.ad.final', { score: '—', metrics: e.metricsScore ?? '—' })} · ${t('jam.ad.unjudged')}`
-                        : t('jam.ad.unranked', { min: JAM_TET_2027.minPlayers })}
+                        : t('jam.ad.unranked', { min: minPlayers })}
                 </p>
             )}
-            {/* A Tết edition waits here for the jam QA; a new game follows the QA queue above. */}
+            {/* A new edition waits here for the jam QA; a new game follows the QA queue above. */}
             {e.kind === 'UPDATE' && e.status === 'ENTERED' && (
                 <div className="mt-2 flex flex-wrap gap-2">
                     <button type="button" className={btn} disabled={busy} onClick={() => void act({ method: 'PATCH', body: JSON.stringify({ status: 'ACCEPTED' }) })}>
@@ -186,7 +195,7 @@ function Entry({ entry: e, locked, busy, act }: { entry: AdminJamEntry; locked: 
                                 />
                             </label>
                         ))}
-                        <span className="pb-2 text-sm font-semibold tabular-nums text-color_text">{scores ? judgeAverage(scores).toFixed(1) : '—'}</span>
+                        <span className="pb-2 text-sm font-semibold tabular-nums text-color_text">{scores ? `${judgeAverage(scores).toFixed(1)} · ${t('jam.ad.judge.theme')} ${scores.theme}` : '—'}</span>
                         <button type="button" className={btn} disabled={!scores} onClick={() => scores && void act({ method: 'PATCH', body: JSON.stringify({ judges: scores }) })}>
                             {t('jam.ad.saveJudges')}
                         </button>

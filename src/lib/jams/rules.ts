@@ -1,14 +1,19 @@
 /**
- * Game Jam Tết 2027 (docs/nghiep-vu/70-game-jam-tet-2027.md): pure rules, safe on the client.
- * The same dates and limits live in SQL (migration 20270123100000_game_jam seeds "GameJam");
+ * Hội làm game (game jams for studios): pure rules, safe on the client. Everything goes by the jam's slug.
+ * docs/nghiep-vu/70-game-jam-tet-2027.md (shared rules, Tết 2027), 73-hoi-lam-game-giang-sinh-2026.md.
+ * The same dates and limits live in SQL (migration 20261222120000_game_jam seeds "GameJam");
  * tests/player/game-jam.test.ts pins both.
  *
- * No money anywhere: no prize money, no paid entry, no virtual currency, no public vote.
- * The page shows players and average play time; the jam score stays hidden until the results day.
+ * No money anywhere: no prize money, no paid entry, no virtual currency. The page shows players and
+ * average play time; the jam score stays hidden until the results day.
  */
+import { dayAfter } from './dates';
 
 export interface JamRules {
     slug: string;
+    /** Catalogue keys of the name and the theme (the page's own wording is in its copy.ts). */
+    copy: { name: 'jam.christmas2026.name' | 'jam.tet2027.name'; theme: 'jam.christmas2026.theme' | 'jam.tet2027.theme' };
+    emoji: string;
     /** The seasonal event the jam belongs to (its shelf sits on that event page). */
     eventSlug: string;
     /** Submissions open and close (Vietnam time, inclusive). */
@@ -21,19 +26,39 @@ export interface JamRules {
     playEndsOn: string;
     /** D7 only counts players whose first day is on or before this day. */
     d7LastFirstDay: string;
-    /** Results day (Rằm tháng Giêng). Scores never show before it. */
+    /** Results day. Scores never show before it. */
     resultsOn: string;
     maxEntries: number;
     /** Different players a game needs to enter the data ranking. */
     minPlayers: number;
     /** Play time counted per player per game, at most. */
     playCapMinutes: number;
-    /** Different jam games finished once for the player badge "Đi chợ Jam Tết". */
+    /** Different jam games finished once for the player badge. */
     marketGames: number;
 }
 
+export const JAM_CHRISTMAS_2026: JamRules = {
+    slug: 'christmas-2026',
+    copy: { name: 'jam.christmas2026.name', theme: 'jam.christmas2026.theme' },
+    emoji: '🎁',
+    eventSlug: 'christmas-2026',
+    opensAt: '2026-12-23T08:00:00+07:00',
+    closesAt: '2027-01-04T23:59:59+07:00',
+    fixDeadline: '2027-01-06T23:59:59+07:00',
+    playStartsOn: '2027-01-08',
+    playEndsOn: '2027-01-18',
+    d7LastFirstDay: '2027-01-11',
+    resultsOn: '2027-01-23',
+    maxEntries: 40,
+    minPlayers: 100,
+    playCapMinutes: 60,
+    marketGames: 5,
+};
+
 export const JAM_TET_2027: JamRules = {
     slug: 'lunar-new-year-2027',
+    copy: { name: 'jam.tet2027.name', theme: 'jam.tet2027.theme' },
+    emoji: '🌸',
     eventSlug: 'lunar-new-year-2027',
     opensAt: '2027-01-05T00:00:00+07:00',
     closesAt: '2027-01-24T23:59:59+07:00',
@@ -48,7 +73,7 @@ export const JAM_TET_2027: JamRules = {
     marketGames: 5,
 };
 
-export const JAMS: readonly JamRules[] = [JAM_TET_2027];
+export const JAMS: readonly JamRules[] = [JAM_CHRISTMAS_2026, JAM_TET_2027];
 
 export function findJam(slug: string): JamRules | null {
     return JAMS.find((j) => j.slug === slug) ?? null;
@@ -80,6 +105,33 @@ export function jamPhase(now: Date, jam: JamRules, published: boolean): JamPhase
     if (day <= jam.playEndsOn) return 'play';
     if (published && day >= jam.resultsOn) return 'results';
     return 'judging';
+}
+
+/** The jam taking games now: the one `/studio/submit` offers when the address names none. */
+export function openJam(now: Date): JamRules | null {
+    return JAMS.find((j) => jamPhase(now, j, false) === 'open') ?? null;
+}
+
+/** Jams with a shelf on their event page, on /events and in the menu: from the opening to 30 days after the results. */
+export function jamsShown(now: Date): JamRules[] {
+    const t = now.getTime();
+    return JAMS.filter((j) => t >= Date.parse(j.opensAt) && vnDayOf(now) <= dayAfter(j.resultsOn, 30));
+}
+
+export type HomeJamPhase = 'open' | 'play' | 'results';
+
+/**
+ * §8 · The card at the top of the home page turns itself on and off by date: taking games, being
+ * played, then the published results for 14 days. When two jams overlap, the one to play wins,
+ * then fresh results, then the one taking games.
+ */
+export function homeJam(now: Date, published: ReadonlySet<string>): { jam: JamRules; phase: HomeJamPhase } | null {
+    const found = JAMS.map((jam) => ({ jam, phase: jamPhase(now, jam, published.has(jam.slug)) }));
+    for (const want of ['play', 'results', 'open'] as const) {
+        const hit = found.find((x) => x.phase === want && (want !== 'results' || vnDayOf(now) <= dayAfter(x.jam.resultsOn, 14)));
+        if (hit) return { jam: hit.jam, phase: want };
+    }
+    return null;
 }
 
 /** Whether the jam grid (accepted games) shows: from the first play day. */
@@ -121,7 +173,7 @@ export function dailyOrder<T extends { id: string }>(items: readonly T[], day: s
     return [...items].sort((a, b) => hash(`${day}:${a.id}`) - hash(`${day}:${b.id}`) || a.id.localeCompare(b.id));
 }
 
-export const JUDGE_CRITERIA = ['looks', 'firstMinute', 'theme', 'kindness'] as const;
+export const JUDGE_CRITERIA = ['looks', 'firstMinute', 'kindness', 'theme'] as const;
 export type JudgeCriterion = (typeof JUDGE_CRITERIA)[number];
 export type JudgeScores = Record<JudgeCriterion, number>;
 
@@ -131,13 +183,13 @@ export function validJudgeScores(v: unknown): v is JudgeScores {
     return JUDGE_CRITERIA.every((k) => Number.isInteger(o[k]) && (o[k] as number) >= 0 && (o[k] as number) <= 100) && Object.keys(o).length === JUDGE_CRITERIA.length;
 }
 
-/** The judges' mark: the four criteria weigh the same. */
+/** The judges' mark: looks, first minute and kindness weigh the same. The theme is a score of its own. */
 export function judgeAverage(s: JudgeScores): number {
-    return (s.looks + s.firstMinute + s.theme + s.kindness) / 4;
+    return (s.looks + s.firstMinute + s.kindness) / 3;
 }
 
-/** §7 weights; the data part adds up to 0.70, the judges to 0.30. */
-export const JAM_WEIGHTS = { time: 0.25, d1: 0.2, d7: 0.15, playRate: 0.1, judges: 0.3 } as const;
+/** §7 weights: data 0.60, judges 0.25, theme 0.15. */
+export const JAM_WEIGHTS = { time: 0.2, d1: 0.15, d7: 0.15, playRate: 0.1, judges: 0.25, theme: 0.15 } as const;
 
 /**
  * Percentile ranks (0..1) of each value in the list, as Postgres percent_rank() and gate 5:
@@ -187,8 +239,8 @@ export function jamScores(entries: readonly JamMetrics[], minPlayers: number): J
         return {
             id: e.id,
             ranked: true,
-            metricsScore: round2(p / 0.7),
-            finalScore: e.judges ? round2(p + JAM_WEIGHTS.judges * judgeAverage(e.judges)) : null,
+            metricsScore: round2(p / 0.6),
+            finalScore: e.judges ? round2(p + JAM_WEIGHTS.judges * judgeAverage(e.judges) + JAM_WEIGHTS.theme * e.judges.theme) : null,
         };
     });
 }

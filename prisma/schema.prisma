@@ -113,6 +113,8 @@ model User {
   jamEntriesReviewed                JamEntry[]                 @relation("JamEntry_reviewedBy")
   jamEntriesJudged                  JamEntry[]                 @relation("JamEntry_judgedBy")
   jamEntriesComputed                JamEntry[]                 @relation("JamEntry_computedBy")
+  jamVotes                          JamVote[]                  @relation("JamVote_voter")
+  jamVotesVoided                    JamVote[]                  @relation("JamVote_voidedBy")
 }
 
 // Account model - OAuth provider connections
@@ -1018,7 +1020,7 @@ model GameSubmission {
   notices      StudioNotice[]
   messages     SubmissionMessage[]
   builds       GameBuild[]
-  jamEntries   JamEntry[]              @relation("JamEntry_submission")
+  jamEntry     JamEntry?               @relation("JamEntry_submission")
 
   @@index([studioId, submittedAt(sort: Desc)], name: "idx_game_submission_studio")
   @@index([status, submittedAt], name: "idx_game_submission_queue")
@@ -2191,7 +2193,7 @@ model GroupMomentDay {
   @@id([day, kind])
 }
 
-// Game Jam Tết 2027 (docs/nghiep-vu/70-game-jam-tet-2027.md, migration 20270123100000_game_jam).
+// Hội làm game cho studio (docs/nghiep-vu/70-game-jam-tet-2027.md, 73-hoi-lam-game-giang-sinh-2026.md, migration 20261222120000_game_jam).
 // Một kỳ jam: mốc giờ Việt Nam, tối đa bao nhiêu bài, ngưỡng người chơi. Tính điểm và công bố chỉ
 // qua app_private.jam_compute / jam_publish (chỉ admin); trigger "game_jam_guard" giữ luật.
 model GameJam {
@@ -2218,18 +2220,19 @@ model GameJam {
   scoredBy    User?      @relation("GameJam_scoredBy", fields: [scoredById], references: [id], onDelete: SetNull)
   publishedBy User?      @relation("GameJam_publishedBy", fields: [publishedById], references: [id], onDelete: SetNull)
   entries     JamEntry[]
+  votes       JamVote[]
 
   @@index([scoredById], name: "idx_game_jam_scored_by")
   @@index([publishedById], name: "idx_game_jam_published_by")
 }
 
-// Một bài dự jam: một bài một studio, một bài gửi một lần mỗi jam. NEW | UPDATE (bản Tết của game đã lên kệ).
+// Một bài dự: mỗi kỳ một bài một studio, một bài gửi chỉ dự một kỳ. NEW | UPDATE (bản mới của game đã lên kệ).
 // ENTERED → ACCEPTED | RETURNED | WITHDRAWN; ACCEPTED → RETURNED | WITHDRAWN. Trigger "jam_entry_guard":
 // khung nhận bài, tối đa bài, chỉ admin duyệt, chấm, ghi điểm; công bố rồi thì điểm khoá.
 model JamEntry {
   id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   jamId            String    @db.Uuid
-  submissionId     String    @db.Uuid
+  submissionId     String    @unique(map: "JamEntry_submission_key") @db.Uuid
   studioId         String    @db.Uuid
   kind             String    @default("NEW") @db.VarChar(6)
   note             String    @default("") @db.VarChar(300)
@@ -2261,13 +2264,36 @@ model JamEntry {
   reviewedBy User?          @relation("JamEntry_reviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
   judgedBy   User?          @relation("JamEntry_judgedBy", fields: [judgedById], references: [id], onDelete: SetNull)
   computedBy User?          @relation("JamEntry_computedBy", fields: [computedById], references: [id], onDelete: SetNull)
+  votes      JamVote[]
 
-  @@unique([jamId, submissionId], map: "JamEntry_submission_key")
   @@unique([jamId, studioId], map: "JamEntry_studio_key")
   @@index([jamId, status], name: "idx_jam_entry_jam_status")
-  @@index([submissionId], name: "idx_jam_entry_submission")
   @@index([studioId], name: "idx_jam_entry_studio")
   @@index([reviewedById], name: "idx_jam_entry_reviewed_by")
   @@index([judgedById], name: "idx_jam_entry_judged_by")
   @@index([computedById], name: "idx_jam_entry_computed_by")
+}
+
+// Phiếu "Người chơi chọn" (tài liệu 70 §6a): mỗi tài khoản một phiếu mỗi ngày Việt Nam cho cả kỳ.
+// Trigger "jam_vote_guard": khung chơi, tài khoản từ 7 ngày, đã chơi hết một lượt, không phải bài của
+// studio mình; chỉ admin loại phiếu. Không hiện số phiếu công khai trước ngày công bố.
+model JamVote {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jamId      String    @db.Uuid
+  entryId    String    @db.Uuid
+  voterId    String    @db.Uuid
+  day        DateTime  @db.Date // do trigger đặt
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+  voidedAt   DateTime? @db.Timestamptz
+  voidedById String?   @db.Uuid
+
+  jam      GameJam  @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  entry    JamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  voter    User     @relation("JamVote_voter", fields: [voterId], references: [id], onDelete: Cascade)
+  voidedBy User?    @relation("JamVote_voidedBy", fields: [voidedById], references: [id], onDelete: SetNull)
+
+  @@unique([jamId, voterId, day], map: "JamVote_day_key")
+  @@index([entryId], name: "idx_jam_vote_entry")
+  @@index([voterId], name: "idx_jam_vote_voter")
+  @@index([voidedById], name: "idx_jam_vote_voided_by")
 }

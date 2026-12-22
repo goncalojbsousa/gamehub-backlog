@@ -6346,52 +6346,70 @@ const en: Catalogue = {
         "Chip Forest Reveal",
     "owngame.g9k-grid-reveal.title":
         "Chip Grid Reveal",
-    "badge.jamMarket.name":
-        "Tết Jam market stroll",
-    "badge.jamMarket.desc":
-        "Finish one round in {target} different games of the Tết Game Jam 2027.",
+    "jam.christmas2026.name":
+        "Christmas 2026 Game Jam",
+    "jam.christmas2026.theme":
+        "A gift for someone",
+    "jam.tet2027.name":
+        "Lunar New Year 2027 Game Jam",
+    "jam.tet2027.theme":
+        "Together",
+    "seo.jam.christmas2026.title":
+        "Christmas 2026 Game Jam — Game9K",
+    "seo.jam.christmas2026.description":
+        "Studios make games on the theme \"A gift for someone\" for Christmas. Entries 23 Dec 2026–4 Jan 2027, free to play 8–18 Jan. No prize money, no gambling.",
     "seo.jam.lunarNewYear2027.title":
-        "Tết Game Jam 2027 — Game9K",
+        "Lunar New Year 2027 Game Jam — Game9K",
     "seo.jam.lunarNewYear2027.description":
-        "Studios make games on the theme \"Together\" for Tết 2027. Entries 5–24 Jan 2027, free to play 30 Jan–12 Feb. No prize money, no voting, no gambling.",
-    "jam.tet.name":
-        "Tết Game Jam 2027",
-    "jam.tet.shelf":
-        "Tết Jam",
-    "jam.tet.shelfLead":
-        "New games Vietnamese studios made for Tết, on the theme \"Together\".",
-    "jam.tet.soon":
-        "The shelf opens on 30 Jan 2027, once the games pass QA.",
-    "jam.tet.open":
+        "Studios make games on the theme \"Together\" for Tết 2027. Entries 5–24 Jan 2027, free to play 30 Jan–12 Feb. No prize money, no gambling.",
+    "jam.tag.open":
+        "Taking entries",
+    "jam.tag.play":
+        "Play now",
+    "jam.tag.results":
+        "Results",
+    "jam.card.open":
+        "Theme \"{theme}\". Studios send their games until {date}.",
+    "jam.card.play":
+        "Theme \"{theme}\". Free to play, until {date}.",
+    "jam.card.results":
+        "Theme \"{theme}\". See the results and play the games.",
+    "jam.card.wait":
+        "Theme \"{theme}\". The shelf opens on {date}.",
+    "jam.card.link":
         "Open the jam page",
-    "jam.tet.hubLead":
-        "Studios make games on the theme \"Together\"; everyone plays free from 30 Jan. No prize money, no voting.",
-    "jam.tet.players":
+    "jam.card.players":
         "{n} players",
     "jam.submit.label":
-        "Enter the Tết Jam 2027",
+        "Enter: {jam}",
     "jam.submit.hint":
-        "Theme \"Together\". Deadline 23:59 on 24 Jan 2027, Vietnam time. One game per studio, at most {max} games; {left} places left.",
+        "Theme \"{theme}\". Deadline {deadline}, Vietnam time. One game per studio, at most {max} games; {left} places left.",
     "jam.submit.rules":
         "Jam rules",
     "jam.submit.entered":
-        "Your studio already has a game in the Tết Jam 2027.",
+        "{jam}: your studio already has a game in it.",
     "jam.submit.update":
-        "Enter a Tết edition in the Tết Jam 2027",
+        "Enter a new edition: {jam}",
     "jam.submit.updateNote":
-        "What the Tết edition adds: a chapter, level or mode on the theme \"Together\" (10–300 characters)",
+        "What this edition adds: a level, mode or event on the theme \"{theme}\" (10–300 characters)",
     "jam.submit.updateSend":
         "Enter the jam",
     "jam.submit.updateDone":
-        "Entered. Send the Tết build with \"New build\" so QA can check it.",
+        "Entered. Send the build with \"New build\" so QA can check it.",
     "jam.err.full":
         "The jam is full, thank you. You can still send the game as usual.",
     "jam.err.closed":
         "Jam entries are closed. You can still send the game as usual.",
+    "jam.err.notOpen":
+        "Jam entries are not open yet. You can still send the game as usual.",
     "jam.err.already":
         "Each studio enters one game only.",
-    "jam.ad.title":
-        "Tết Game Jam 2027",
+    "jam.err.otherJam":
+        "This game is already in another jam. Enter a different game.",
+    "badge.jamMarket.name":
+        "Tết Jam market stroll",
+    "badge.jamMarket.desc":
+        "Finish one round in {target} different games of the Lunar New Year 2027 Game Jam.",
     "jam.ad.onlyJam":
         "Jam games only",
     "jam.ad.count":
@@ -6401,7 +6419,7 @@ const en: Catalogue = {
     "jam.ad.kind.NEW":
         "New game",
     "jam.ad.kind.UPDATE":
-        "Tết edition",
+        "New edition",
     "jam.ad.status.ENTERED":
         "Waiting for QA",
     "jam.ad.status.ACCEPTED":
@@ -6448,6 +6466,8 @@ const en: Catalogue = {
         "Could not do it: {code}",
     "jam.ad.page":
         "Jam page",
+    "jam.card.full":
+        "Theme \"{theme}\". All places are taken; the shelf opens on {date}.",
 };
 
 export default en;

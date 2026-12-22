@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 
     const [rows, counts] = await Promise.all([
         prisma.gameSubmission.findMany({
-            where: { status, ...(jamOnly ? { jamEntries: { some: {} } } : {}) },
+            where: { status, ...(jamOnly ? { jamEntry: { isNot: null } } : {}) },
             orderBy: { submittedAt: done ? 'desc' : 'asc' },
             take: 100,
             include: { studio: { select: { name: true, status: true, contactEmail: true } }, declarations: { orderBy: { createdAt: 'desc' }, take: 1 } },

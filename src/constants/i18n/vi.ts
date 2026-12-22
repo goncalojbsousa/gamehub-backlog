@@ -6348,62 +6348,80 @@ const vi = {
         "Chip Tô Rừng",
     "owngame.g9k-grid-reveal.title":
         "Chip Tranh Ô Số",
+    "jam.christmas2026.name":
+        "Hội làm game Giáng Sinh 2026",
+    "jam.christmas2026.theme":
+        "Món quà trao tay",
+    "jam.tet2027.name":
+        "Hội làm game Tết 2027",
+    "jam.tet2027.theme":
+        "Sum họp",
+    "seo.jam.christmas2026.title":
+        "Hội làm game Giáng Sinh 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Studio làm game chủ đề \"Món quà trao tay\" cho mùa Giáng Sinh. Gửi bài 23/12/2026–04/01/2027, chơi miễn phí 08–18/01. Không giải tiền, không cờ bạc.",
+    "seo.jam.lunarNewYear2027.title":
+        "Hội làm game Tết 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Studio làm game chủ đề \"Sum họp\" cho Tết Đinh Mùi. Gửi bài 05–24/01/2027, chơi miễn phí 30/01–12/02. Không giải tiền, không cờ bạc.",
+    "jam.tag.open":
+        "Đang nhận bài",
+    "jam.tag.play":
+        "Đang chơi",
+    "jam.tag.results":
+        "Kết quả",
+    "jam.card.open":
+        "Chủ đề \"{theme}\". Studio gửi game tới hết {date}.",
+    "jam.card.play":
+        "Chủ đề \"{theme}\". Chơi miễn phí, tới hết {date}.",
+    "jam.card.results":
+        "Chủ đề \"{theme}\". Xem kết quả và chơi các game của hội.",
+    "jam.card.wait":
+        "Chủ đề \"{theme}\". Kệ game mở ngày {date}.",
+    "jam.card.link":
+        "Xem trang hội",
+    "jam.card.players":
+        "{n} người chơi",
+    "jam.submit.label":
+        "Dự {jam}",
+    "jam.submit.hint":
+        "Chủ đề \"{theme}\". Hạn chót {deadline}, giờ Việt Nam. Mỗi studio một bài, tối đa {max} bài; còn {left} chỗ.",
+    "jam.submit.rules":
+        "Luật của hội",
+    "jam.submit.entered":
+        "{jam}: studio đã có bài dự.",
+    "jam.submit.update":
+        "Gửi bản mới dự {jam}",
+    "jam.submit.updateNote":
+        "Bản này có gì mới: màn, chế độ hay sự kiện theo chủ đề \"{theme}\" (10–300 chữ)",
+    "jam.submit.updateSend":
+        "Gửi dự hội",
+    "jam.submit.updateDone":
+        "Đã gửi dự hội. Gửi bản build mới ở nút \"Gửi bản mới\" để QA kiểm tra.",
+    "jam.err.full":
+        "Hội đã đủ bài, cảm ơn bạn. Bạn vẫn gửi game thường được.",
+    "jam.err.closed":
+        "Đã hết hạn gửi bài dự hội. Bạn vẫn gửi game thường được.",
+    "jam.err.notOpen":
+        "Hội chưa mở nhận bài. Bạn vẫn gửi game thường được.",
+    "jam.err.already":
+        "Mỗi studio chỉ dự hội một bài.",
+    "jam.err.otherJam":
+        "Game này đã dự một hội khác. Hãy gửi một game khác.",
     "badge.jamMarket.name":
         "Đi chợ Jam Tết",
     "badge.jamMarket.desc":
-        "Chơi xong một lượt ở {target} game khác nhau của Game Jam Tết 2027.",
-    "seo.jam.lunarNewYear2027.title":
-        "Game Jam Tết 2027 — Game9K",
-    "seo.jam.lunarNewYear2027.description":
-        "Studio làm game chủ đề \"Sum họp\" cho Tết Đinh Mùi. Gửi bài 05–24/01/2027, chơi miễn phí 30/01–12/02. Không giải tiền, không bình chọn, không cờ bạc.",
-    "jam.tet.name":
-        "Game Jam Tết 2027",
-    "jam.tet.shelf":
-        "Jam Tết",
-    "jam.tet.shelfLead":
-        "Game mới của studio Việt làm cho Tết, chủ đề \"Sum họp\".",
-    "jam.tet.soon":
-        "Kệ mở từ 30/01/2027, khi các game đã qua QA.",
-    "jam.tet.open":
-        "Xem trang jam",
-    "jam.tet.hubLead":
-        "Studio làm game chủ đề \"Sum họp\", người chơi chơi miễn phí từ 30/01. Không giải tiền, không bình chọn.",
-    "jam.tet.players":
-        "{n} người chơi",
-    "jam.submit.label":
-        "Dự Jam Tết 2027",
-    "jam.submit.hint":
-        "Chủ đề \"Sum họp\". Hạn chót 23:59 ngày 24/01/2027, giờ Việt Nam. Mỗi studio một bài, tối đa {max} bài; còn {left} chỗ.",
-    "jam.submit.rules":
-        "Luật jam",
-    "jam.submit.entered":
-        "Studio đã có bài dự Jam Tết 2027.",
-    "jam.submit.update":
-        "Gửi bản Tết dự Jam Tết 2027",
-    "jam.submit.updateNote":
-        "Bản Tết có gì mới: chương, màn hay chế độ theo chủ đề \"Sum họp\" (10–300 chữ)",
-    "jam.submit.updateSend":
-        "Gửi dự jam",
-    "jam.submit.updateDone":
-        "Đã gửi dự jam. Gửi bản build Tết ở nút \"Gửi bản mới\" để QA kiểm tra.",
-    "jam.err.full":
-        "Jam đã đủ bài, cảm ơn bạn. Bạn vẫn gửi game thường được.",
-    "jam.err.closed":
-        "Đã hết hạn gửi bài dự jam. Bạn vẫn gửi game thường được.",
-    "jam.err.already":
-        "Mỗi studio chỉ dự jam một bài.",
-    "jam.ad.title":
-        "Game Jam Tết 2027",
+        "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Tết 2027.",
     "jam.ad.onlyJam":
-        "Chỉ bài Jam",
+        "Chỉ bài dự hội",
     "jam.ad.count":
         "{n}/{max} bài đang dự",
     "jam.ad.none":
-        "Chưa có bài dự jam.",
+        "Chưa có bài dự hội.",
     "jam.ad.kind.NEW":
         "Game mới",
     "jam.ad.kind.UPDATE":
-        "Bản Tết",
+        "Bản mới",
     "jam.ad.status.ENTERED":
         "Chờ QA",
     "jam.ad.status.ACCEPTED":
@@ -6449,7 +6467,9 @@ const vi = {
     "jam.ad.error":
         "Không làm được: {code}",
     "jam.ad.page":
-        "Trang jam",
+        "Trang hội",
+    "jam.card.full":
+        "Chủ đề \"{theme}\". Đã nhận đủ bài, kệ game mở ngày {date}.",
 };
 
 export type TranslationKey = keyof typeof vi;

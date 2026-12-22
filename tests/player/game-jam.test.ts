@@ -1,5 +1,5 @@
 /**
- * Game Jam Tết 2027 (docs/nghiep-vu/70-game-jam-tet-2027.md): phases and deadline, one game per studio
+ * Hội làm game (docs/nghiep-vu/70, 73; Christmas 2026 and Tết 2027): phases and deadline, one game per studio
  * and the 40-game limit (in SQL, mirrored here), the day's shuffle, the §7 score, the English address,
  * the sitemap, the badge, and wording rules (no money, "Chip" never "Chíp").
  */
@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { JAM_TET_2027, dailyOrder, entryRefusal, findJam, gridVisible, jamPath, jamPhase, jamScores, judgeAverage, percentRanks, scoresVisible, validJudgeScores, vnDayOf } from '../../src/lib/jams/rules';
-import { TET_2027 } from '../../src/lib/events/seasonal';
+import { JAMS, JAM_CHRISTMAS_2026, JAM_TET_2027, dailyOrder, entryRefusal, findJam, gridVisible, homeJam, jamPath, jamPhase, jamScores, jamsShown, openJam, judgeAverage, percentRanks, scoresVisible, validJudgeScores, vnDayOf } from '../../src/lib/jams/rules';
+import { dayAfter, daysCounted, jamDate, jamMoment, jamRange } from '../../src/lib/jams/dates';
+import { TET_2027, findSeasonalEvent } from '../../src/lib/events/seasonal';
 import { computeDataBadges } from '../../src/lib/player/badges';
 import { JAM_COPY_EN, JAM_COPY_VI } from '../../src/app/[lang]/jams/[slug]/copy';
 
@@ -30,12 +31,64 @@ test('jam: dates match §3 and sit inside the Tết event', () => {
     assert.equal(findJam('tet'), null);
 });
 
+test('jam: Christmas 2026 follows doc 73 §2, by slug like any other', () => {
+    const j = JAM_CHRISTMAS_2026;
+    assert.equal(findJam('christmas-2026'), j);
+    assert.equal(jamPath(j), '/jams/christmas-2026');
+    assert.equal(new Date(j.opensAt).toISOString(), '2026-12-23T01:00:00.000Z');
+    assert.equal(jamPhase(vn('2026-12-23T07:59:59'), j, false), 'soon');
+    assert.equal(jamPhase(vn('2026-12-23T08:00:00'), j, false), 'open');
+    assert.equal(jamPhase(vn('2027-01-04T23:59:59'), j, false), 'open');
+    assert.equal(jamPhase(vn('2027-01-05T00:00:00'), j, false), 'review');
+    assert.equal(jamPhase(vn('2027-01-08T00:00:00'), j, false), 'play');
+    assert.equal(jamPhase(vn('2027-01-19T00:00:00'), j, false), 'judging');
+    assert.equal(jamPhase(vn('2027-01-23T00:00:00'), j, true), 'results');
+    for (const jam of JAMS) {
+        assert.ok(findSeasonalEvent(jam.eventSlug), jam.slug);
+        assert.ok(jam.slug in JAM_COPY_VI.jams, `${jam.slug}: wording`);
+    }
+});
+
+test('jam: the home card turns itself on and off by date', () => {
+    const at = (s: string, published: string[] = []) => {
+        const hit = homeJam(vn(s), new Set(published));
+        return hit ? `${hit.jam.slug}:${hit.phase}` : null;
+    };
+    assert.equal(at('2026-12-23T07:59:00'), null);
+    assert.equal(at('2026-12-23T08:00:00'), 'christmas-2026:open');
+    assert.equal(at('2027-01-05T09:00:00'), 'lunar-new-year-2027:open');
+    // Christmas is being played while Tết takes games: the one to play wins.
+    assert.equal(at('2027-01-10T09:00:00'), 'christmas-2026:play');
+    assert.equal(at('2027-01-23T09:00:00'), 'lunar-new-year-2027:open', 'no results card before they are published');
+    assert.equal(at('2027-01-23T09:00:00', ['christmas-2026']), 'christmas-2026:results');
+    assert.equal(at('2027-01-30T09:00:00', ['christmas-2026']), 'lunar-new-year-2027:play');
+    assert.equal(at('2027-03-06T09:00:00', ['lunar-new-year-2027']), 'lunar-new-year-2027:results');
+    assert.equal(at('2027-03-07T00:00:00', ['lunar-new-year-2027']), null);
+    assert.equal(openJam(vn('2026-12-24T09:00:00'))?.slug, 'christmas-2026');
+    assert.equal(openJam(vn('2027-01-26T09:00:00')), null);
+    assert.deepEqual(jamsShown(vn('2026-12-23T07:00:00')), []);
+    assert.deepEqual(jamsShown(vn('2027-01-06T07:00:00')).map((j) => j.slug), ['christmas-2026', 'lunar-new-year-2027']);
+});
+
+test('jam: dates on the page are Vietnam days, in the reader\'s language', () => {
+    const j = JAM_CHRISTMAS_2026;
+    assert.equal(jamMoment(j.opensAt, 'vi', true), '23/12/2026, 08:00');
+    assert.equal(jamMoment(j.closesAt, 'vi'), '04/01, 23:59');
+    assert.equal(jamMoment(JAM_TET_2027.opensAt, 'vi', true), '05/01/2027');
+    assert.equal(jamRange(j.opensAt, j.closesAt, 'vi'), '23/12 – 04/01/2027');
+    assert.equal(jamDate(j.playStartsOn, 'en'), '8 Jan');
+    assert.equal(dayAfter(j.closesAt, 1), '2027-01-05');
+    assert.equal(daysCounted(j.opensAt, j.closesAt), 13);
+    assert.equal(daysCounted(JAM_TET_2027.opensAt, JAM_TET_2027.closesAt), 20);
+});
+
 test('jam: the migration seeds the same dates and limits as the rules', () => {
     const dir = readdirSync(path.join(root, 'prisma/migrations')).find((d) => d.endsWith('_game_jam'));
     assert.ok(dir, 'one migration for the whole feature');
     const sql = readFileSync(path.join(root, 'prisma/migrations', dir, 'migration.sql'), 'utf8');
     const seed = sql.slice(sql.lastIndexOf('INSERT INTO "GameJam"'));
-    for (const v of ["'lunar-new-year-2027'", "'2027-01-05 00:00:00+07'", "'2027-01-24 23:59:59+07'", "'2027-01-28 23:59:59+07'", "'2027-01-30'", "'2027-02-12'", "'2027-02-05'", "'2027-02-20', 40, 100, 60"]) {
+    for (const v of ["'lunar-new-year-2027'", "'2027-01-05 00:00:00+07'", "'2027-01-24 23:59:59+07'", "'2027-01-28 23:59:59+07'", "'2027-01-30'", "'2027-02-12'", "'2027-02-05'", "'2027-02-20', 40, 100, 60",
+        "'christmas-2026'", "'Món quà trao tay'", "'2026-12-23 08:00:00+07'", "'2027-01-04 23:59:59+07'", "'2027-01-06 23:59:59+07'", "'2027-01-08', '2027-01-18', '2027-01-11', '2027-01-23', 40, 100, 60"]) {
         assert.ok(seed.includes(v), `seed has ${v}`);
     }
     assert.equal(readdirSync(path.join(root, 'prisma/migrations')).filter((d) => d.includes('jam')).length, 1, 'one migration, not several');
@@ -86,7 +139,7 @@ test('jam: the grid order is random by day, the same all day, every game kept', 
 test('jam: §7 score, as app_private.jam_compute (same case as game_jam.test.sql)', () => {
     assert.deepEqual(percentRanks([5]), [0.5]);
     assert.deepEqual(percentRanks([1, 3, 3, 9]), [0, 1 / 3, 1 / 3, 1]);
-    assert.equal(judgeAverage({ looks: 80, firstMinute: 60, theme: 100, kindness: 60 }), 75);
+    assert.equal(judgeAverage({ looks: 80, firstMinute: 60, theme: 100, kindness: 60 }), 200 / 3);
     const scores = jamScores(
         [
             { id: 'a', players: 4, avgPlayMs: 1_800_000, d1: 0.25, d7: 1 / 3, playRate: 1, judges: { looks: 80, firstMinute: 60, theme: 100, kindness: 60 } },
@@ -96,8 +149,8 @@ test('jam: §7 score, as app_private.jam_compute (same case as game_jam.test.sql
         3,
     );
     assert.deepEqual(scores, [
-        { id: 'a', ranked: true, metricsScore: 100, finalScore: 92.5 },
-        { id: 'b', ranked: true, metricsScore: 0, finalScore: 12 },
+        { id: 'a', ranked: true, metricsScore: 100, finalScore: 91.67 },
+        { id: 'b', ranked: true, metricsScore: 0, finalScore: 16 },
         // Under the threshold: no data rank, whatever its numbers.
         { id: 'c', ranked: false, metricsScore: null, finalScore: null },
     ]);
@@ -144,8 +197,12 @@ test('jam: wording has no prize money, no countdown, and writes "Chip" right', (
         assert.ok(!/Chíp/.test(text), `${f}: "Chíp"`);
     }
     const all = JSON.stringify([JAM_COPY_VI, JAM_COPY_EN]);
+    const tet = JAM_COPY_VI.jams['lunar-new-year-2027'].banned.concat(JAM_COPY_VI.banned).join(' ');
+    const xmas = JAM_COPY_VI.jams['christmas-2026'].banned.concat(JAM_COPY_VI.banned).join(' ');
     assert.ok(/Không có giải tiền/.test(JAM_COPY_VI.prizesLead) && /No prize money/.test(JAM_COPY_EN.prizesLead));
     assert.ok(!/nạp tiền|top up|coin|xu ảo|vòng quay|countdown|đếm ngược/i.test(all));
     // §4: the Tết don'ts are on the page.
-    for (const word of ['Bầu cua', 'lô tô', 'xóc đĩa', 'Lì xì ngẫu nhiên', 'ngoài hành tinh']) assert.ok(JAM_COPY_VI.banned.join(' ').includes(word), word);
+    for (const word of ['Bầu cua', 'lô tô', 'xóc đĩa', 'Lì xì ngẫu nhiên', 'ngoài hành tinh']) assert.ok(tet.includes(word), word);
+    // Doc 73 §3: no gambling, no random gifts, nothing that asks or scores faith.
+    for (const word of ['Cờ bạc', 'Quà ngẫu nhiên', 'đức tin', 'Kinh Thánh', 'Ma quỷ', 'ngoài hành tinh']) assert.ok(xmas.includes(word), word);
 });

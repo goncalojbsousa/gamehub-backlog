@@ -7,7 +7,7 @@ import { JAM_ERROR_STATUS, jamError, publishJam } from '@/src/lib/jams/server';
 
 /**
  * POST /api/admin/jams/{slug}/publish — doc 70: "Công bố", once, after "Tính điểm" and the play window.
- * The page shows the scores from the results day (20/02/2027) on; the scores are locked from now.
+ * The page shows the scores from the results day on; the scores are locked from now.
  */
 export async function POST(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
     const banned = await refuseBanned();

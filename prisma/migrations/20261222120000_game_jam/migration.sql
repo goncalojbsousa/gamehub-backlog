@@ -1,29 +1,32 @@
--- Game Jam Tết 2027 cho studio (docs/nghiep-vu/70-game-jam-tet-2027.md, chủ dự án duyệt 22/12/2026).
+-- Hội làm game (game jam) cho studio: docs/nghiep-vu/70-game-jam-tet-2027.md (luật chung, Tết 2027) và
+-- docs/nghiep-vu/73-hoi-lam-game-giang-sinh-2026.md (Giáng Sinh 2026). Chủ dự án duyệt 22/12/2026.
 --
--- Hai bảng:
---   "GameJam"  : một kỳ jam (slug tiếng Anh, chủ đề, các mốc giờ Việt Nam, tối đa bao nhiêu bài, ngưỡng
+-- Ba bảng, dùng chung cho mọi kỳ (mỗi kỳ là một dòng "GameJam", tìm theo slug):
+--   "GameJam"  : một kỳ (slug tiếng Anh, chủ đề, các mốc giờ Việt Nam, tối đa bao nhiêu bài, ngưỡng
 --                người chơi, giờ công bố kết quả).
---   "JamEntry" : một bài dự jam. Mỗi jam: một bài một studio, một bài gửi (GameSubmission) chỉ dự một lần.
---                NEW = game mới gửi trong jam; UPDATE = bản Tết của game đã lên kệ (chấm chung một bảng).
+--   "JamEntry" : một bài dự. Mỗi kỳ một bài một studio; một bài gửi (GameSubmission) chỉ dự một kỳ.
+--                NEW = game mới gửi trong kỳ; UPDATE = bản mới của game đã lên kệ (chấm chung một bảng).
+--   "JamVote"  : giải "Người chơi chọn" (§6a): mỗi tài khoản một phiếu mỗi ngày (giờ Việt Nam) cho cả kỳ.
 --
--- Không tiền, không giải tiền, không bình chọn công khai: bảng này chỉ có trạng thái, điểm giám khảo
--- (4 tiêu chí 0–100) và điểm số liệu tính từ PlayEvent. Không có cột nào về người chơi.
+-- Không tiền, không giải tiền. Số phiếu không hiện công khai tới ngày công bố và không cộng vào điểm.
 --
 -- Quyền: RLS bật, không cấp gì cho anon, authenticated; đọc và ghi chỉ qua máy chủ. Database tự giữ:
 --   - nhận bài chỉ trong khung opensAt..closesAt, studio đang hoạt động, đúng studio của bài gửi,
---     tối đa "maxEntries" bài đang dự (khoá theo jam để hai bài cùng lúc không vượt);
---   - bài mới đặt trạng thái ENTERED, không điểm; jam, bài gửi, studio, loại không đổi được;
+--     tối đa "maxEntries" bài đang dự (khoá theo kỳ để hai bài cùng lúc không vượt);
+--   - bài mới đặt trạng thái ENTERED, không điểm; kỳ, bài gửi, studio, loại không đổi được;
 --   - chỉ admin (app_private.is_admin) duyệt bài, ghi điểm giám khảo, tính điểm và công bố;
---   - công bố rồi thì điểm khoá lại; công bố chỉ được sau khi hết khung chơi.
+--   - công bố rồi thì điểm khoá lại; công bố chỉ được sau khi hết khung chơi;
+--   - phiếu chỉ trong khung chơi, tài khoản từ 7 ngày, đã chơi hết một lượt game đó, không phải bài của
+--     studio mình; phiếu không sửa được, chỉ admin loại phiếu gian lận trước khi công bố.
 --
 -- Hàm:
 --   app_private.jam_metrics(jam)           số liệu từng bài (người chơi, thời gian TB, D1, D7, tỉ lệ bấm chơi)
 --                                          sau khi loại lượt chơi của thành viên studio, tài khoản tạo chưa
 --                                          tới 24 giờ trước lượt chơi, lượt có cờ; tối đa 60 phút/người/bài.
---   app_private.jam_compute(slug, admin)   ghi số liệu và điểm jam theo §7 vào "JamEntry" (bấm "Tính điểm").
+--   app_private.jam_compute(slug, admin)   ghi số liệu và điểm theo §7 vào "JamEntry" (bấm "Tính điểm").
 --   app_private.jam_publish(slug, admin)   công bố (bấm "Công bố").
---   app_private.jam_market_games(player, slug)  số game jam khác nhau người chơi đã chơi xong một lượt,
---                                          cho huy hiệu "Đi chợ Jam Tết" (5 game).
+--   app_private.jam_market_games(player, slug)  số game khác nhau của kỳ mà người chơi đã chơi xong một lượt,
+--                                          cho huy hiệu người chơi (5 game).
 
 -- ── GameJam ─────────────────────────────────────────────────────────────────
 CREATE TABLE "GameJam" (
@@ -74,7 +77,8 @@ CREATE TABLE "JamEntry" (
     "status"           VARCHAR(9)   NOT NULL DEFAULT 'ENTERED',
     "reviewedById"     UUID,
     "reviewedAt"       TIMESTAMPTZ,
-    -- Giám khảo: 4 tiêu chí ngang nhau, 0–100.
+    -- Giám khảo, 0–100, trung bình của ban giám khảo: đẹp, phút đầu, thương nhau (ngang nhau, chung 25%);
+    -- chủ đề là điểm riêng (15%).
     "judgeLooks"       SMALLINT,
     "judgeFirstMinute" SMALLINT,
     "judgeTheme"       SMALLINT,
@@ -95,7 +99,7 @@ CREATE TABLE "JamEntry" (
     "createdAt"        TIMESTAMPTZ  NOT NULL DEFAULT now(),
     "updatedAt"        TIMESTAMPTZ  NOT NULL DEFAULT now(),
     CONSTRAINT "JamEntry_pkey" PRIMARY KEY ("id"),
-    CONSTRAINT "JamEntry_submission_key" UNIQUE ("jamId", "submissionId"),
+    CONSTRAINT "JamEntry_submission_key" UNIQUE ("submissionId"),
     CONSTRAINT "JamEntry_studio_key" UNIQUE ("jamId", "studioId"),
     CONSTRAINT "JamEntry_jamId_fkey" FOREIGN KEY ("jamId") REFERENCES "GameJam"("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "JamEntry_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "GameSubmission"("id") ON DELETE CASCADE ON UPDATE CASCADE,
@@ -120,7 +124,6 @@ CREATE TABLE "JamEntry" (
     )
 );
 CREATE INDEX "idx_jam_entry_jam_status" ON "JamEntry" ("jamId", "status");
-CREATE INDEX "idx_jam_entry_submission" ON "JamEntry" ("submissionId");
 CREATE INDEX "idx_jam_entry_studio" ON "JamEntry" ("studioId");
 CREATE INDEX "idx_jam_entry_reviewed_by" ON "JamEntry" ("reviewedById");
 CREATE INDEX "idx_jam_entry_judged_by" ON "JamEntry" ("judgedById");
@@ -141,7 +144,7 @@ BEGIN
     IF TG_OP = 'INSERT' THEN
         IF now() < j."opensAt" THEN RAISE EXCEPTION 'jam.not_open' USING ERRCODE = 'P0001'; END IF;
         IF now() > j."closesAt" THEN RAISE EXCEPTION 'jam.closed' USING ERRCODE = 'P0001'; END IF;
-        SELECT g."studioId", g."status", g."gameSlug", st."status" AS studio_status INTO s
+        SELECT g."studioId", g."status", g."gameSlug", g."playUrl", st."status" AS studio_status INTO s
           FROM public."GameSubmission" g JOIN public."Studio" st ON st."id" = g."studioId"
          WHERE g."id" = NEW."submissionId";
         IF s."studioId" IS DISTINCT FROM NEW."studioId" THEN RAISE EXCEPTION 'jam.wrong_studio' USING ERRCODE = 'P0001'; END IF;
@@ -149,6 +152,13 @@ BEGIN
         -- Game mới: bài đang chờ QA. Bản Tết: game đã lên kệ.
         IF NEW."kind" = 'NEW' AND s."status" NOT IN ('SUBMITTED', 'IN_QA') THEN RAISE EXCEPTION 'jam.bad_submission' USING ERRCODE = 'P0001'; END IF;
         IF NEW."kind" = 'UPDATE' AND (s."status" <> 'APPROVED' OR s."gameSlug" IS NULL) THEN RAISE EXCEPTION 'jam.bad_submission' USING ERRCODE = 'P0001'; END IF;
+        -- Một game không dự hai kỳ: cùng bài gửi, hoặc gửi lại cùng địa chỉ game thành bài mới.
+        IF EXISTS (
+            SELECT 1 FROM public."JamEntry" o
+              JOIN public."GameSubmission" og ON og."id" = o."submissionId"
+             WHERE o."jamId" <> NEW."jamId" AND o."studioId" = NEW."studioId"
+               AND (o."submissionId" = NEW."submissionId" OR lower(rtrim(og."playUrl", '/')) = lower(rtrim(s."playUrl", '/')))
+        ) THEN RAISE EXCEPTION 'jam.other_jam' USING ERRCODE = 'P0001'; END IF;
         PERFORM pg_advisory_xact_lock(hashtext('game_jam:' || NEW."jamId"::text));
         SELECT count(*) INTO n FROM public."JamEntry" e WHERE e."jamId" = NEW."jamId" AND e."status" IN ('ENTERED', 'ACCEPTED');
         IF n >= j."maxEntries" THEN RAISE EXCEPTION 'jam.full' USING ERRCODE = 'P0001'; END IF;
@@ -292,10 +302,12 @@ LANGUAGE sql STABLE SET search_path = '' AS $$
 $$;
 
 -- ── Tính điểm (§7): bấm "Tính điểm" ở trang admin ────────────────────────────
--- Điểm jam = 0,25·pct(thời gian TB) + 0,20·pct(D1) + 0,15·pct(D7) + 0,10·pct(tỉ lệ bấm chơi) + 0,30·giám khảo.
--- pct là phân vị (percent_rank × 100) trong các bài jam đủ minPlayers người chơi, như cổng 5 (một bài
--- duy nhất: 50). Giám khảo là trung bình 4 tiêu chí. Bài chưa đủ người chơi có số liệu, không điểm jam
--- (vẫn được giám khảo chọn). Bài đủ người mà chưa chấm giám khảo: có điểm số liệu, điểm jam để trống.
+-- Điểm = 0,20·pct(thời gian TB) + 0,15·pct(D1) + 0,15·pct(D7) + 0,10·pct(tỉ lệ bấm chơi)
+--        + 0,25·giám khảo + 0,15·chủ đề   (60% số liệu, 25% giám khảo, 15% chủ đề).
+-- pct là phân vị (percent_rank × 100) trong các bài đủ minPlayers người chơi, như cổng 5 (một bài
+-- duy nhất: 50). Giám khảo là trung bình 3 tiêu chí đẹp, phút đầu, thương nhau. Bài chưa đủ người chơi
+-- có số liệu, không điểm (vẫn được giám khảo chọn). Bài đủ người mà chưa chấm: có điểm số liệu
+-- (quy về thang 100), điểm cuối để trống.
 CREATE FUNCTION app_private.jam_compute(p_slug text, p_admin uuid) RETURNS int
 LANGUAGE plpgsql SET search_path = '' AS $$
 DECLARE
@@ -320,8 +332,8 @@ BEGIN
           FROM r WHERE r.ok
     ),
     s AS (
-        SELECT r.*, (100 * (0.25 * pr.p_time + 0.20 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play) / 0.70)::numeric AS metrics,
-               (100 * (0.25 * pr.p_time + 0.20 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play))::numeric AS part
+        SELECT r.*, (100 * (0.20 * pr.p_time + 0.15 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play) / 0.60)::numeric AS metrics,
+               (100 * (0.20 * pr.p_time + 0.15 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play))::numeric AS part
           FROM r LEFT JOIN pr ON pr."entryId" = r."entryId"
     )
     UPDATE public."JamEntry" en
@@ -329,7 +341,7 @@ BEGIN
            "ranked" = s.ok,
            "metricsScore" = CASE WHEN s.ok THEN round(s.metrics, 2) END,
            "finalScore" = CASE WHEN s.ok AND en."judgeLooks" IS NOT NULL
-                               THEN round(s.part + 0.30 * (en."judgeLooks" + en."judgeFirstMinute" + en."judgeTheme" + en."judgeKindness") / 4.0, 2) END,
+                               THEN round(s.part + 0.25 * (en."judgeLooks" + en."judgeFirstMinute" + en."judgeKindness") / 3.0 + 0.15 * en."judgeTheme", 2) END,
            "computedById" = p_admin
       FROM s WHERE en."id" = s."entryId";
     GET DIAGNOSTICS n = ROW_COUNT;
@@ -355,7 +367,7 @@ BEGIN
     RETURN v;
 END $$;
 
--- ── Huy hiệu "Đi chợ Jam Tết": game jam khác nhau đã chơi xong một lượt trong khung chơi ──
+-- ── Huy hiệu người chơi: game khác nhau của kỳ đã chơi xong một lượt trong khung chơi ──
 -- "Một lượt": một ROUND_END (PlayerGameDay.rounds), hoặc 3 phút chơi với game không gọi SDK.
 CREATE FUNCTION app_private.jam_market_games(p_player uuid, p_slug text) RETURNS int
 LANGUAGE sql STABLE SET search_path = '' AS $$
@@ -368,11 +380,87 @@ LANGUAGE sql STABLE SET search_path = '' AS $$
      WHERE j."slug" = p_slug AND (d."rounds" >= 1 OR d."playMs" >= 180000);
 $$;
 
+-- ── JamVote: giải "Người chơi chọn" (§6a) ────────────────────────────────────
+CREATE TABLE "JamVote" (
+    "id"         UUID        NOT NULL DEFAULT gen_random_uuid(),
+    "jamId"      UUID        NOT NULL,
+    "entryId"    UUID        NOT NULL,
+    "voterId"    UUID        NOT NULL,
+    "day"        DATE        NOT NULL, -- ngày Việt Nam, do trigger đặt
+    "createdAt"  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    -- Admin loại phiếu gian lận; phiếu đã loại vẫn giữ dòng để ngày đó không bầu lại được.
+    "voidedAt"   TIMESTAMPTZ,
+    "voidedById" UUID,
+    CONSTRAINT "JamVote_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "JamVote_day_key" UNIQUE ("jamId", "voterId", "day"),
+    CONSTRAINT "JamVote_jamId_fkey" FOREIGN KEY ("jamId") REFERENCES "GameJam"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamVote_entryId_fkey" FOREIGN KEY ("entryId") REFERENCES "JamEntry"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamVote_voterId_fkey" FOREIGN KEY ("voterId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamVote_voidedById_fkey" FOREIGN KEY ("voidedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE
+);
+CREATE INDEX "idx_jam_vote_entry" ON "JamVote" ("entryId");
+CREATE INDEX "idx_jam_vote_voter" ON "JamVote" ("voterId");
+CREATE INDEX "idx_jam_vote_voided_by" ON "JamVote" ("voidedById");
+
+CREATE FUNCTION app_private.jam_vote_guard() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    j public."GameJam"%ROWTYPE;
+    e record;
+    u record;
+    today date := (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date;
+BEGIN
+    SELECT * INTO j FROM public."GameJam" WHERE "id" = NEW."jamId";
+
+    IF TG_OP = 'UPDATE' THEN
+        IF (NEW."id", NEW."jamId", NEW."entryId", NEW."voterId", NEW."day", NEW."createdAt")
+           IS DISTINCT FROM (OLD."id", OLD."jamId", OLD."entryId", OLD."voterId", OLD."day", OLD."createdAt") THEN
+            RAISE EXCEPTION 'jam.frozen' USING ERRCODE = 'P0001';
+        END IF;
+        IF NEW."voidedAt" IS DISTINCT FROM OLD."voidedAt" THEN
+            IF j."publishedAt" IS NOT NULL THEN RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001'; END IF;
+            IF NOT coalesce(app_private.is_admin(NEW."voidedById"), false) THEN RAISE EXCEPTION 'jam.admin_only' USING ERRCODE = 'P0001'; END IF;
+        END IF;
+        RETURN NEW;
+    END IF;
+
+    NEW."day" := today;
+    NEW."createdAt" := now();
+    NEW."voidedAt" := NULL;
+    NEW."voidedById" := NULL;
+    IF today NOT BETWEEN j."playStartsOn" AND j."playEndsOn" THEN RAISE EXCEPTION 'jam.vote_closed' USING ERRCODE = 'P0001'; END IF;
+
+    SELECT en."studioId", en."status", g."gameSlug" INTO e
+      FROM public."JamEntry" en JOIN public."GameSubmission" g ON g."id" = en."submissionId"
+     WHERE en."id" = NEW."entryId" AND en."jamId" = NEW."jamId";
+    IF NOT FOUND OR e."status" <> 'ACCEPTED' OR e."gameSlug" IS NULL THEN RAISE EXCEPTION 'jam.vote_entry' USING ERRCODE = 'P0001'; END IF;
+
+    -- "User"."createdAt" là timestamp không múi giờ, ghi theo UTC.
+    SELECT x."isBanned", x."createdAt" AT TIME ZONE 'UTC' AS since INTO u FROM public."User" x WHERE x."id" = NEW."voterId";
+    IF u."isBanned" THEN RAISE EXCEPTION 'jam.vote_banned' USING ERRCODE = 'P0001'; END IF;
+    IF u.since > now() - interval '7 days' THEN RAISE EXCEPTION 'jam.vote_new_account' USING ERRCODE = 'P0001'; END IF;
+    IF EXISTS (SELECT 1 FROM public."StudioMember" m WHERE m."studioId" = e."studioId" AND m."userId" = NEW."voterId") THEN
+        RAISE EXCEPTION 'jam.vote_own' USING ERRCODE = 'P0001';
+    END IF;
+
+    -- Đã chơi hết một lượt trong khung chơi: có ROUND_END, hoặc cộng lại từ 3 phút PLAY_TIME (game không gọi SDK).
+    IF NOT EXISTS (
+        SELECT 1 FROM public."PlayEvent" pe JOIN public."Player" p ON p."id" = pe."playerId"
+         WHERE p."userId" = NEW."voterId" AND pe."gameSlug" = e."gameSlug" AND pe."flags" = 0
+           AND pe."day" BETWEEN j."playStartsOn" AND j."playEndsOn"
+        HAVING bool_or(pe."type" = 'ROUND_END') OR sum(pe."durationMs") FILTER (WHERE pe."type" = 'PLAY_TIME') >= 180000
+    ) THEN RAISE EXCEPTION 'jam.vote_not_played' USING ERRCODE = 'P0001'; END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER "jam_vote_guard" BEFORE INSERT OR UPDATE ON "JamVote" FOR EACH ROW EXECUTE FUNCTION app_private.jam_vote_guard();
+
 ALTER TABLE "GameJam" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "JamVote" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "JamEntry" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON FUNCTION app_private.jam_entry_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_jam_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_entry_follow_submission() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.jam_vote_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_metrics(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_compute(text, uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_publish(text, uuid) FROM PUBLIC;
@@ -380,13 +468,17 @@ REVOKE ALL ON FUNCTION app_private.jam_market_games(uuid, text) FROM PUBLIC;
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-        EXECUTE 'REVOKE ALL ON "GameJam", "JamEntry" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON "GameJam", "JamEntry", "JamVote" FROM anon, authenticated';
     END IF;
 END $$;
 
--- ── Jam Tết 2027 (§3), giờ Việt Nam ─────────────────────────────────────────
+-- ── Hai kỳ đầu, giờ Việt Nam (tài liệu 73 §2, tài liệu 70 §3) ─────────────────
 INSERT INTO "GameJam" ("slug", "title", "theme", "opensAt", "closesAt", "fixDeadline", "playStartsOn", "playEndsOn", "d7LastFirstDay", "resultsOn", "maxEntries", "minPlayers", "playCapMinutes")
-VALUES ('lunar-new-year-2027', 'Game Jam Tết 2027', 'Sum họp',
-        '2027-01-05 00:00:00+07', '2027-01-24 23:59:59+07', '2027-01-28 23:59:59+07',
-        '2027-01-30', '2027-02-12', '2027-02-05', '2027-02-20', 40, 100, 60)
+VALUES
+    ('christmas-2026', 'Hội làm game Giáng Sinh 2026', 'Món quà trao tay',
+     '2026-12-23 08:00:00+07', '2027-01-04 23:59:59+07', '2027-01-06 23:59:59+07',
+     '2027-01-08', '2027-01-18', '2027-01-11', '2027-01-23', 40, 100, 60),
+    ('lunar-new-year-2027', 'Hội làm game Tết 2027', 'Sum họp',
+     '2027-01-05 00:00:00+07', '2027-01-24 23:59:59+07', '2027-01-28 23:59:59+07',
+     '2027-01-30', '2027-02-12', '2027-02-05', '2027-02-20', 40, 100, 60)
 ON CONFLICT ("slug") DO NOTHING;

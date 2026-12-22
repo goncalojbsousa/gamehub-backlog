@@ -6346,52 +6346,70 @@ const ja: Catalogue = {
         "Chip の森ぬりえ",
     "owngame.g9k-grid-reveal.title":
         "Chip のお絵かきロジック",
-    "badge.jamMarket.name":
-        "テト・ジャムの市場めぐり",
-    "badge.jamMarket.desc":
-        "テト・ゲームジャム 2027 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
+    "jam.christmas2026.name":
+        "クリスマス・ゲームジャム 2026",
+    "jam.christmas2026.theme":
+        "だれかへの贈り物",
+    "jam.tet2027.name":
+        "テト・ゲームジャム 2027",
+    "jam.tet2027.theme":
+        "みんなで集まる",
+    "seo.jam.christmas2026.title":
+        "クリスマス・ゲームジャム 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "スタジオがクリスマスに「だれかへの贈り物」をテーマにゲームを作ります。応募は 2026 年 12 月 23 日〜2027 年 1 月 4 日、1 月 8〜18 日は無料で遊べます。賞金なし、ギャンブルなし。",
     "seo.jam.lunarNewYear2027.title":
         "テト・ゲームジャム 2027 — Game9K",
     "seo.jam.lunarNewYear2027.description":
-        "スタジオがテト 2027 のために「みんなで集まる」をテーマにゲームを作ります。応募は 2027 年 1 月 5〜24 日、1 月 30 日〜2 月 12 日は無料で遊べます。賞金なし、投票なし、ギャンブルなし。",
-    "jam.tet.name":
-        "テト・ゲームジャム 2027",
-    "jam.tet.shelf":
-        "テト・ジャム",
-    "jam.tet.shelfLead":
-        "ベトナムのスタジオがテトのために作った新作。テーマは「みんなで集まる」。",
-    "jam.tet.soon":
-        "QA を通ったゲームが並ぶ棚は 2027 年 1 月 30 日にオープン。",
-    "jam.tet.open":
+        "スタジオがテト 2027 のために「みんなで集まる」をテーマにゲームを作ります。応募は 2027 年 1 月 5〜24 日、1 月 30 日〜2 月 12 日は無料で遊べます。賞金なし、ギャンブルなし。",
+    "jam.tag.open":
+        "応募受付中",
+    "jam.tag.play":
+        "プレイ期間",
+    "jam.tag.results":
+        "結果",
+    "jam.card.open":
+        "テーマは「{theme}」。スタジオの応募は {date}まで。",
+    "jam.card.play":
+        "テーマは「{theme}」。{date}まで無料で遊べます。",
+    "jam.card.results":
+        "テーマは「{theme}」。結果を見て、作品を遊ぼう。",
+    "jam.card.wait":
+        "テーマは「{theme}」。棚は {date}にオープン。",
+    "jam.card.link":
         "ジャムのページへ",
-    "jam.tet.hubLead":
-        "スタジオが「みんなで集まる」をテーマにゲームを作り、1 月 30 日から誰でも無料で遊べます。賞金も投票もありません。",
-    "jam.tet.players":
+    "jam.card.players":
         "{n} 人がプレイ",
     "jam.submit.label":
-        "テト・ジャム 2027 に参加",
+        "参加する：{jam}",
     "jam.submit.hint":
-        "テーマは「みんなで集まる」。締め切りはベトナム時間 2027 年 1 月 24 日 23:59。1 スタジオ 1 本、最大 {max} 本、残り {left} 枠。",
+        "テーマは「{theme}」。締め切りはベトナム時間 {deadline}。1 スタジオ 1 本、最大 {max} 本、残り {left} 枠。",
     "jam.submit.rules":
         "ジャムのルール",
     "jam.submit.entered":
-        "このスタジオはすでにテト・ジャム 2027 に参加しています。",
+        "{jam}：このスタジオはすでに参加しています。",
     "jam.submit.update":
-        "テト版でテト・ジャム 2027 に参加",
+        "新しい版で参加：{jam}",
     "jam.submit.updateNote":
-        "テト版で増えるもの：「みんなで集まる」をテーマにした章・ステージ・モード（10〜300 文字）",
+        "この版で増えるもの：「{theme}」をテーマにしたステージ・モード・イベント（10〜300 文字）",
     "jam.submit.updateSend":
         "ジャムに参加",
     "jam.submit.updateDone":
-        "参加を受け付けました。「新しいビルド」からテト版を送り、QA の確認を受けてください。",
+        "参加を受け付けました。「新しいビルド」から送り、QA の確認を受けてください。",
     "jam.err.full":
         "ジャムは定員に達しました。通常の応募はいつでもできます。",
     "jam.err.closed":
         "ジャムの応募は締め切りました。通常の応募はいつでもできます。",
+    "jam.err.notOpen":
+        "ジャムの応募はまだ始まっていません。通常の応募はいつでもできます。",
     "jam.err.already":
         "1 スタジオにつき 1 本だけ参加できます。",
-    "jam.ad.title":
-        "テト・ゲームジャム 2027",
+    "jam.err.otherJam":
+        "このゲームは別のジャムに参加しています。別のゲームで応募してください。",
+    "badge.jamMarket.name":
+        "テト・ジャムの市場めぐり",
+    "badge.jamMarket.desc":
+        "テト・ゲームジャム 2027 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
     "jam.ad.onlyJam":
         "ジャム作品のみ",
     "jam.ad.count":
@@ -6401,7 +6419,7 @@ const ja: Catalogue = {
     "jam.ad.kind.NEW":
         "新作",
     "jam.ad.kind.UPDATE":
-        "テト版",
+        "新しい版",
     "jam.ad.status.ENTERED":
         "QA 待ち",
     "jam.ad.status.ACCEPTED":
@@ -6448,6 +6466,8 @@ const ja: Catalogue = {
         "できませんでした：{code}",
     "jam.ad.page":
         "ジャムのページ",
+    "jam.card.full":
+        "テーマは「{theme}」。定員に達しました。棚は {date}にオープン。",
 };
 
 export default ja;

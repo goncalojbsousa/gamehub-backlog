@@ -48,7 +48,7 @@ export function EventView({
     initialDay?: string;
     featureTitle?: string;
     sponsors?: PublicSponsor[];
-    /** Doc 70 · the "Jam Tết" shelf (a server component), right under the headline game. */
+    /** Docs 70, 73 · the shelf of the season's game jam (a server component), right under the headline game. */
     jamShelf?: ReactNode;
 }) {
     // The page only renders known slugs (page.tsx), so the event is always found.

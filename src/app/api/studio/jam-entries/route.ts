@@ -11,14 +11,14 @@ const schema = z
     .object({
         jam: z.string().max(60),
         submissionId: z.uuid(),
-        /** What the Tết edition adds (a chapter, a level, a mode). */
+        /** What the new edition adds (a chapter, a level, a mode). */
         note: z.string().trim().min(10).max(300).refine((v) => !/[<>]/.test(v)),
     })
     .strict();
 
 /**
  * POST /api/studio/jam-entries — doc 70: enter a game the studio already has on the shelf, as its
- * Tết edition ("Cập nhật game"). The new build goes through the usual build QA; the jam entry waits
+ * edition for the jam ("Cập nhật game"). The new build goes through the usual build QA; the jam entry waits
  * for an admin to accept it. One game per studio per jam; the database keeps the deadline and the limit.
  */
 export async function POST(request: Request) {

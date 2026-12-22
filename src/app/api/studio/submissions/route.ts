@@ -10,7 +10,7 @@ import { JAM_ERROR_STATUS, jamError, jamIdOf, studioJamState } from '@/src/lib/j
 
 /**
  * POST /api/studio/submissions — E1: a studio member sends a game for QA.
- * Doc 70: `jam: "lunar-new-year-2027"` also enters the game in the jam, in the same transaction
+ * Doc 70: `jam: "<slug>"` also enters the game in the jam, in the same transaction
  * (refused after the deadline, when the jam is full or the studio has entered already).
  */
 export async function POST(request: Request) {

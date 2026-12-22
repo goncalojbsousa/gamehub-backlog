@@ -11,7 +11,7 @@ import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { approvedSponsorsByEvent } from '@/src/lib/sponsors/server';
 import { SPONSOR_EVENTS } from '@/src/lib/sponsors/rules';
 import { HubSponsors } from './hub-sponsors';
-import { JamShelf } from '@/src/components/jams/jam-shelf';
+import { JamShelves } from '@/src/components/jams/jam-shelf';
 
 /**
  * Rebuilt every 10 minutes: the festive rows change with the catalogue, and the
@@ -37,11 +37,8 @@ export default async function EventsPage({ params }: { params: Promise<{ lang?: 
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             {/* S11 · The day the page was built for: the spotlight and the season's headline game are in the HTML. */}
-            <EventsHub picks={picks} initialDay={vnDay()} />
-            {/* Doc 70 · Game Jam Tết 2027: announced here from the start, its games from 30/01. */}
-            <div className="container mx-auto mt-8 max-w-5xl px-4 lg:px-8">
-                <JamShelf locale={locale} />
-            </div>
+            {/* Docs 70, 73 · Game jams, drawn on the server, under the season's headline game. */}
+            <EventsHub picks={picks} initialDay={vnDay()} jams={<JamShelves locale={locale} className="mb-6" />} />
             {/* A2 · Hẹn giờ thiên văn: real events worked out ahead, a countdown for each one announced. */}
             <div className="mt-10">
                 <AstroCalendar events={calendar} />
