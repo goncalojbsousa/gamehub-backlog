@@ -6486,6 +6486,12 @@ const ko: Catalogue = {
         "내 점수(0–100)",
     "jam.ad.judge.average":
         "심사위원 {n}명 평균: {judge} · 주제 {theme}",
+    "nav.chip.station":
+        "정거장",
+    "seo.chipStation.title":
+        "9KShip 정거장",
+    "seo.chipStation.description":
+        "Chip의 우주선 격납고는 처음엔 어둡고 어수선해. 게임을 하면 조명, 망원경, 별 지도 탁자가 하나씩 고쳐져. 무료이고 아무것도 팔지 않아.",
     "jam.ad.panel.title":
         "심사위원단",
     "jam.ad.panel.public":

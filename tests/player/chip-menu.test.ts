@@ -2,12 +2,12 @@
  * Menu của Chip (chủ dự án 20/12/2026, docs/nghiep-vu/61-menu-cua-chip.md).
  *
  *  - "Chip" is a main menu entry, current on every /chip/* page and nowhere else;
- *  - the entries: Chip's four pages (English paths), then "Hỏi Chip" and
+ *  - the entries: Chip's five pages (English paths), then "Hỏi Chip" and
  *    "Phóng sao", which call the features already there (the chat event, the
  *    9KShip in the corner), no new page;
  *  - the words in all 12 languages, "Chip" in Latin letters;
  *  - light: the dropdown and the menu panel are import()ed, never in a page's first load;
- *  - the tab bar sits on the four Chip pages.
+ *  - the tab bar sits on the five Chip pages.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ const LOCALES = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko
 
 test('Chip is a main menu entry, current on every page under /chip and nowhere else', () => {
     assert.ok(NAV_ITEMS.some((i) => i.href === '/chip'));
-    for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/family']) assert.equal(activeNav(p), '/chip', p);
+    for (const p of ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family']) assert.equal(activeNav(p), '/chip', p);
     assert.equal(activeNav('/family'), '/family', '/family is the family hub, not Họ nhà Cún');
     assert.equal(activeNav('/chipper'), null);
     assert.equal(chipPageOf('/chip'), '/chip');
@@ -31,10 +31,10 @@ test('Chip is a main menu entry, current on every page under /chip and nowhere e
     assert.equal(chipPageOf('/family'), null);
 });
 
-test('the entries: four Chip pages with English paths, then the two features', () => {
+test('the entries: five Chip pages with English paths, then the two features', () => {
     assert.deepEqual(
         CHIP_PAGES.map((p) => p.href),
-        ['/chip', '/chip/home', '/chip/garage', '/chip/family'],
+        ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family'],
     );
     for (const p of CHIP_PAGES) assert.match(p.href, /^\/chip(\/[a-z-]+)?$/);
     assert.deepEqual(
@@ -98,7 +98,7 @@ test('keyboard and ARIA of the dropdown', () => {
     assert.match(panel, /min-h-12/);
 });
 
-test('the tab bar is on the four Chip pages', () => {
+test('the tab bar is on the five Chip pages', () => {
     for (const p of CHIP_PAGES) {
         const page = read(`src/app/[lang]${p.href}/page.tsx`);
         assert.match(page, new RegExp(`<ChipTabs current="${p.href}"`), p.href);

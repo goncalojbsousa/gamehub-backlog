@@ -6486,6 +6486,12 @@ const hi: Catalogue = {
         "आपके अंक (0–100)",
     "jam.ad.judge.average":
         "{n} निर्णायकों का औसत: {judge} · थीम {theme}",
+    "nav.chip.station":
+        "स्टेशन",
+    "seo.chipStation.title":
+        "9KShip स्टेशन",
+    "seo.chipStation.description":
+        "Chip के यान का हैंगर शुरू में अँधेरा और बिखरा हुआ है। गेम खेलो और चीज़ें ठीक होती जाएँगी: बत्ती, दूरबीन, तारा-मानचित्र की मेज़। मुफ़्त, कुछ बिकता नहीं।",
     "jam.ad.panel.title":
         "निर्णायक मंडल",
     "jam.ad.panel.public":

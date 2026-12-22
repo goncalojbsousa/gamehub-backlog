@@ -26,6 +26,8 @@ export interface ItemFacts {
     gamesPlayed: number;
     /** Personal bests beaten. */
     personalBests: number;
+    /** Things done for Chip: challenge days + Journey marks (src/lib/chip/asks.ts). */
+    asksDone: number;
     /** Rounds finished, per game id (only the games an item asks for). */
     gameRounds: Readonly<Record<string, number>>;
     /** Season numbers sent by the server once a season has started (absent before). */
@@ -41,6 +43,7 @@ export const EMPTY_FACTS: ItemFacts = {
     longestStreak: 0,
     gamesPlayed: 0,
     personalBests: 0,
+    asksDone: 0,
     gameRounds: {},
     seasons: {},
     today: '1970-01-01',
@@ -53,7 +56,8 @@ export interface UnlockProgress {
     done: boolean;
 }
 
-function single(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFacts): UnlockProgress {
+/** Progress of one plain condition. The 9KShip station (src/lib/chip/station.ts) uses it too. */
+export function unlockProgress(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFacts): UnlockProgress {
     const p = (have: number, need: number): UnlockProgress => ({ have: Math.max(0, Math.min(have, need)), need, done: have >= need });
     switch (u.kind) {
         case 'start':
@@ -71,6 +75,8 @@ function single(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFacts): UnlockPro
             return p(f.gamesPlayed, u.count);
         case 'bests':
             return p(f.personalBests, u.count);
+        case 'asks':
+            return p(f.asksDone, u.count);
         case 'gameRounds':
             return p(f.gameRounds[u.game] ?? 0, u.rounds);
     }
@@ -82,8 +88,8 @@ function single(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFacts): UnlockPro
  */
 export function progressOf(item: ItemDef, f: ItemFacts): UnlockProgress {
     const u = item.unlock;
-    if (u.kind !== 'season') return single(u, f);
-    const later = single(u.later, f);
+    if (u.kind !== 'season') return unlockProgress(u, f);
+    const later = unlockProgress(u.later, f);
     const inSeason = f.seasons[u.season] ?? 0;
     if (inSeason >= u.need) return { have: u.need, need: u.need, done: true };
     if (later.done) return later;
@@ -160,6 +166,21 @@ export function toggleItem(loadout: Loadout, id: string, owned: ReadonlySet<stri
 /** Ship parts fitted on a ship that has these numbers (own or family). */
 export function fittedParts(f: ItemFacts): string[] {
     return ITEMS.filter((i) => i.kind === 'shipPart' && isOwned(i, f)).map((i) => i.id);
+}
+
+/** Chip as dressed: the files to stack, back to front, in public/brand/chip-items/. */
+export function chipLayers(l: Loadout): string[] {
+    const out: string[] = [];
+    const back = l.back ? ITEM_BY_ID.get(l.back) : undefined;
+    if (back) out.push(`${back.id}.svg`);
+    out.push('chip-base.svg');
+    if (back?.strap) out.push(`${back.id}-strap.svg`);
+    for (const slot of ['neck', 'face', 'head'] as const) {
+        const id = l[slot];
+        // The blue scarf is part of Chip's own drawing.
+        if (id && id !== 'scarf-blue') out.push(`${id}.svg`);
+    }
+    return out;
 }
 
 /** Device key of the loadout, per player (IndexedDB `meta`). */

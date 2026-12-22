@@ -1,0 +1,139 @@
+/**
+ * Wording of the "Chip nhờ" cards, the level-up screen and the 9KShip starter kit
+ * (docs/nghiep-vu/75-sua-tram-9kship.md §7–9). Vietnamese and English are here; the other ten
+ * languages are in copy-locales/, loaded when chosen.
+ *
+ * Rules (tests/player/chip-ask.test.ts): Chip asks, never orders; no deadline, no loss, no "come
+ * back tomorrow"; nothing is accepted, bought or drawn by chance; a "why" says what a game trains
+ * or what the ship and the station gain, and claims no more than that.
+ */
+import { useLanguage } from '@/src/context/languageContext';
+import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
+
+const vi = {
+    ask: {
+        title: 'Chip nhờ bạn',
+        today: 'Hôm nay',
+        trip: 'Hành trình',
+        tripTask: 'Góp thêm {n} XP Hành trình',
+        tripLeft: '{have}/{need} XP, chơi game nào cũng được',
+        done: 'Xong rồi, cảm ơn bạn!',
+        why: {
+            LOGIC: 'Trò này tập suy luận: thử, xem kết quả rồi tìm ra quy luật.',
+            MEMORY: 'Trò này tập trí nhớ: nhớ vị trí và thứ tự của mọi thứ.',
+            REFLEX: 'Trò này tập phản xạ: mắt nhìn, tay làm thật khớp.',
+            LANGUAGE: 'Trò này tập ngôn ngữ: gặp từ quen trong tình huống mới.',
+            MATH: 'Trò này tập tính nhẩm: đổi số khó thành số dễ.',
+            CREATIVITY: 'Trò này tập sáng tạo: một đề bài, nhiều cách làm.',
+            any: 'Mỗi lượt chơi giúp sửa thêm một chút cho trạm 9KShip.',
+        },
+        tripWhy: {
+            frame: 'Để dựng khung 9KShip và sửa bàn đồ nghề trong trạm.',
+            hull: 'Để lắp vỏ tàu và sửa mô hình Hệ Mặt Trời trong trạm.',
+            engines: 'Để lắp động cơ, tàu cần đẩy mạnh mới rời được mặt đất.',
+            nose: 'Để lắp mũi tàu và sửa bàn bản đồ sao, rồi bay tới Mặt Trăng.',
+            car: 'Để có 9KCar, xe sáu bánh chạy êm trên đất gồ ghề.',
+            later: 'Để 9KShip bay tiếp tới chặng sau.',
+        },
+    },
+    level: {
+        title: 'Lên cấp!',
+        opened: 'Vừa mở',
+        trick: 'Chip học được trò mới.',
+    },
+    log: {
+        lead: 'Những lần đầu tiên của bạn, Chip ghi lại giúp.',
+        game: 'Lần đầu chơi game: {name}',
+        skill: 'Lần đầu tập: {name}',
+        empty: 'Chơi xong một lượt là sổ có dòng đầu tiên.',
+    },
+    kit: {
+        title: 'Bộ khởi hành 9KShip',
+        lead: 'Vali đồ nghề Chip soạn cho bạn, miễn phí, ai cũng nhận như nhau.',
+        count: 'Đã xong {n}/{total} việc Chip nhờ',
+        ready: 'Vali sẵn sàng rồi!',
+        open: 'Mở vali',
+        stowed: 'Đã cất vào trạm',
+        again: 'Xem lại vali',
+        stow: 'Cất vào trạm',
+        always: 'Làm ngày nào cũng được. Vali luôn ở đây chờ bạn.',
+        scope: 'Kính thiên văn mini',
+        scopeWhy: 'Sửa luôn kính thiên văn của trạm, để xem Hẹn giờ thiên văn.',
+    },
+};
+
+const en: typeof vi = {
+    ask: {
+        title: 'Chip asks you',
+        today: 'Today',
+        trip: 'Journey',
+        tripTask: 'Add {n} more Journey XP',
+        tripLeft: '{have}/{need} XP, any game counts',
+        done: 'All done, thank you!',
+        why: {
+            LOGIC: 'This one trains logic: try, look at the result, find the rule.',
+            MEMORY: 'This one trains memory: where things are and in what order.',
+            REFLEX: 'This one trains reflexes: eyes and hands working together.',
+            LANGUAGE: 'This one trains language: words you know in new places.',
+            MATH: 'This one trains mental maths: turn hard numbers into easy ones.',
+            CREATIVITY: 'This one trains creativity: one task, many ways to do it.',
+            any: 'Every round helps mend the 9KShip station a little more.',
+        },
+        tripWhy: {
+            frame: 'To set up the 9KShip frame and mend the station workbench.',
+            hull: 'To fit the hull and mend the Solar System model in the station.',
+            engines: 'To fit the engines: a ship needs a strong push to leave the ground.',
+            nose: 'To fit the nose cone, mend the star map table and fly to the Moon.',
+            car: 'To get the 9KCar, whose six wheels stay steady on rough ground.',
+            later: 'So the 9KShip can fly on to the next stage.',
+        },
+    },
+    level: {
+        title: 'Level up!',
+        opened: 'Just opened',
+        trick: 'Chip learned a new trick.',
+    },
+    log: {
+        lead: 'Your first times, written down by Chip.',
+        game: 'First time playing: {name}',
+        skill: 'First time training: {name}',
+        empty: 'Finish one round and the book gets its first line.',
+    },
+    kit: {
+        title: '9KShip starter kit',
+        lead: 'The tool case Chip packed for you. Free, and the same for everyone.',
+        count: '{n}/{total} things done for Chip',
+        ready: 'The case is ready!',
+        open: 'Open the case',
+        stowed: 'Put away in the station',
+        again: 'See the case again',
+        stow: 'Put it in the station',
+        always: 'Any day is fine. The case will always be here.',
+        scope: 'Small telescope',
+        scopeWhy: 'Mends the station telescope too, for the Sky appointments.',
+    },
+};
+
+export type ChipAskCopy = typeof vi;
+
+const loaders: CopyLoaders<ChipAskCopy> = {
+    zh: () => import('./copy-locales/zh'),
+    es: () => import('./copy-locales/es'),
+    hi: () => import('./copy-locales/hi'),
+    ar: () => import('./copy-locales/ar'),
+    fr: () => import('./copy-locales/fr'),
+    pt: () => import('./copy-locales/pt'),
+    ru: () => import('./copy-locales/ru'),
+    ja: () => import('./copy-locales/ja'),
+    ko: () => import('./copy-locales/ko'),
+    it: () => import('./copy-locales/it'),
+};
+
+export function useChipAskCopy() {
+    const { locale } = useLanguage();
+    return usePageCopy(locale, vi, en, loaders);
+}
+
+/** For tests and tools: the two languages that ship together. */
+export const CHIP_ASK_COPY_VI = vi;
+export const CHIP_ASK_COPY_EN = en;

@@ -1,6 +1,6 @@
 /**
  * Chip's menu (chủ dự án 20/12/2026, docs/nghiep-vu/61-menu-cua-chip.md): his
- * four pages, in the order of the tab bar on /chip/*, then two features that
+ * five pages (the station since 22/12/2026, doc 75), in the order of the tab bar on /chip/*, then two features that
  * open where the player already is instead of a page of their own.
  *
  * Pure data, no React. Only the lazy menu (src/components/navbar/chip-menu.tsx)
@@ -11,6 +11,7 @@ export const CHIP_PAGES = [
     { href: '/chip', label: 'nav.chip.phone', icon: '📱' },
     { href: '/chip/home', label: 'nav.chip.home', icon: '🏡' },
     { href: '/chip/garage', label: 'nav.chip.garage', icon: '🔧' },
+    { href: '/chip/station', label: 'nav.chip.station', icon: '🚀' },
     { href: '/chip/family', label: 'nav.chip.family', icon: '🌳' },
 ] as const;
 

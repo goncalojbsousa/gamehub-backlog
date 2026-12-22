@@ -6486,6 +6486,12 @@ const ru: Catalogue = {
         "Ваши оценки (0–100)",
     "jam.ad.judge.average":
         "Среднее ({n} судей): {judge} · тема {theme}",
+    "nav.chip.station":
+        "Станция",
+    "seo.chipStation.title":
+        "Станция 9KShip",
+    "seo.chipStation.description":
+        "Ангар корабля Chip сначала тёмный и захламлённый. Играй, и вещи починятся: свет, телескоп, стол со звёздной картой. Бесплатно, ничего не продаётся.",
     "jam.ad.panel.title":
         "Жюри",
     "jam.ad.panel.public":

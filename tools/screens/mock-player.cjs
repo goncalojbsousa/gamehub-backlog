@@ -28,15 +28,17 @@ const journey = (done, percent) => ({
     moments: [],
 });
 
-/** Open the page as a registered guest whose journey is at `done` stages, `percent` into the next. */
-async function open(browser, base, route, [w, h], dark, done, percent) {
+/** Open the page as a registered guest whose journey is at `done` stages, `percent` into the next; `over` replaces fields of the two answers. */
+async function open(browser, base, route, [w, h], dark, done, percent, over = {}) {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light' });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
-    await page.route('**/api/player/me', (r) => r.fulfill({ json: progress('shot') }));
-    await page.route('**/api/journey', (r) => r.fulfill({ json: journey(done, percent) }));
+    await page.route('**/api/player/me', (r) => r.fulfill({ json: { ...progress('shot'), ...over.progress } }));
+    await page.route('**/api/journey', (r) => r.fulfill({ json: { ...journey(done, percent), ...over.journey } }));
+    if (over.firsts) await page.route('**/api/chip/firsts', (r) => r.fulfill({ json: { firsts: over.firsts } }));
+    if (over.daily) await page.route('**/api/daily', (r) => r.fulfill({ json: over.daily }));
     await page.addInitScript((d) => localStorage.setItem('darkMode', String(d)), dark);
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' }).catch(() => {});
     // Mark this device's guest as registered, so the page asks the (mocked) journey, then reload.

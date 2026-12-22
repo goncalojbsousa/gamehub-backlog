@@ -6486,6 +6486,12 @@ const en: Catalogue = {
         "Your marks (0–100)",
     "jam.ad.judge.average":
         "Average of {n} judges: {judge} · theme {theme}",
+    "nav.chip.station":
+        "Station",
+    "seo.chipStation.title":
+        "9KShip Station",
+    "seo.chipStation.description":
+        "The hangar of Chip's ship starts dark and messy. Play games and things get mended: the lights, the telescope, the star map table. Free, nothing for sale.",
     "jam.ad.panel.title":
         "Judging panel",
     "jam.ad.panel.public":

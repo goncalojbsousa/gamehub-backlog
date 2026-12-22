@@ -39,6 +39,8 @@ export type Unlock =
     | { kind: 'streak'; days: number }
     | { kind: 'games'; count: number }
     | { kind: 'bests'; count: number }
+    /** Things done for Chip ("Chip nhờ", src/lib/chip/asks.ts): challenge days and Journey marks. */
+    | { kind: 'asks'; count: number }
     | { kind: 'gameRounds'; game: string; rounds: number }
     /**
      * A season: done by taking part in it (days or chapters, the event's own numbers).
@@ -121,6 +123,8 @@ export const ITEMS: readonly ItemDef[] = [
         // "Mùa Giáng Sinh" 18–31/12/2026: one chapter. Missed it? Level 4 gets it too, any time.
         unlock: { kind: 'season', season: 'loveSeasonChapters', need: 1, until: '2026-12-31', later: { kind: 'level', level: 4 } },
     },
+    // The 9KShip starter kit (doc 75 §8): the same three items for everyone, by the same three asks.
+    { id: 'scarf-voyage', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'asks', count: 3 } },
     { id: 'sunglasses', kind: 'accessory', slot: 'face', layer: 'face', unlock: { kind: 'stageDone', stage: 10 } },
     { id: 'parka', kind: 'accessory', slot: 'neck', layer: 'neck', unlock: { kind: 'stageDone', stage: 9 } },
 
@@ -132,6 +136,7 @@ export const ITEMS: readonly ItemDef[] = [
 
     // ── Decals ───────────────────────────────────────────────────────────────────────
     { id: 'decal-star', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'start' }, signature: true },
+    { id: 'decal-ship', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'asks', count: 3 } },
     { id: 'decal-earth', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'stageDone', stage: 1 } },
     { id: 'decal-boot', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'stageDone', stage: 2 } },
     { id: 'decal-rings', kind: 'decal', slot: 'decal', fits: ['ship', 'car', 'plow'], unlock: { kind: 'stageDone', stage: 7 } },
@@ -146,6 +151,7 @@ export const ITEMS: readonly ItemDef[] = [
 
     // ── Display shelf (Garage wall) ───────────────────────────────────────────────────
     { id: 'shelf-globe', kind: 'display', unlock: { kind: 'level', level: 2 } },
+    { id: 'shelf-logbook', kind: 'display', unlock: { kind: 'asks', count: 3 } },
     { id: 'shelf-trophy', kind: 'display', unlock: { kind: 'bests', count: 20 } },
     { id: 'shelf-moon-rock', kind: 'display', unlock: { kind: 'stageDone', stage: 2 } },
 ];

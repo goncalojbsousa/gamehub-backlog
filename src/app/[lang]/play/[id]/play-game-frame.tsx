@@ -938,6 +938,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                     navigator={navigatorInput()}
                     lowerIsBetter={lowerIsBetter}
                     gameSlug={game.id}
+                    category={game.category}
                     onOpenBoard={board ? openBoard : undefined}
                     ageAsk={session.ageAsk ? { onDone: session.dismissAgeAsk } : null}
                 />

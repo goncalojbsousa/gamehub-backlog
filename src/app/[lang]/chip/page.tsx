@@ -4,6 +4,7 @@ import { ChipTabs } from '@/src/components/chip/chip-tabs';
 import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import dynamic from 'next/dynamic';
 import { ChipPhone } from './chip-phone';
+import { AskEntry } from '@/src/components/chip-ask/ask-entry';
 import { GarageEntry } from '@/src/components/chip/garage-entry';
 
 /** Họ nhà Cún below the phone (docs/nghiep-vu/42): its own chunk, so the phone loads as before. */
@@ -18,6 +19,7 @@ export default function ChipPage() {
             <Navbar />
             <ChipTabs current="/chip" width="max-w-5xl px-3 sm:px-4 lg:px-8" />
             <ChipPhone />
+            <AskEntry />
             <GarageEntry />
             <ChipFamily variant="section" />
             <Footer />
