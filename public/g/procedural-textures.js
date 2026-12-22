@@ -31,6 +31,7 @@ var G9KTex = (() => {
     SLICE_MS: () => SLICE_MS,
     apply: () => apply,
     cacheKey: () => cacheKey,
+    canvas: () => canvas,
     createJob: () => createJob,
     enabled: () => enabled,
     fbm: () => fbm,
@@ -596,6 +597,17 @@ var G9KTex = (() => {
     img.data.set(rgba);
     ctx.putImageData(img, 0, 0);
     return c;
+  }
+  var canvasCache = /* @__PURE__ */ new Map();
+  function canvas(name, opts = {}) {
+    if (!enabled() || stripped) return Promise.resolve(null);
+    const key = cacheKey(name, opts);
+    let p = canvasCache.get(key);
+    if (!p) {
+      p = load(name, opts).then((d) => toCanvas(d.color, d.size));
+      canvasCache.set(key, p);
+    }
+    return p.then((c) => enabled() && !stripped ? c : null);
   }
   var texCache = /* @__PURE__ */ new Map();
   function three(T, name, opts = {}) {
