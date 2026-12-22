@@ -122,7 +122,8 @@
     // Breeding page. The four genes are the game's own names; which kinds can mate is checked in doc 74b, section 20.
     var BREED = {
         genes: [['Roi khoẻ', 'Strong flagella'], ['Điểm mắt nhạy', 'Keen eyespot'], ['Lục lạp tốt', 'Good chloroplast'], ['Vỏ chắc', 'Sturdy wall']],
-        algae: ['Tảo lục bình thường chỉ có một bản của mỗi gen. Hai giống hợp lại, rồi mỗi hợp tử cho bốn con. Với mỗi gen, con nhận ngẫu nhiên bản của một trong hai bên.', 'Green algae normally have just one copy of each gene. two lines join, then each zygote gives four young. For each gene a young gets, at random, the copy of one side.'],
+        algae: ['Tảo lục bình thường chỉ có một bản của mỗi gen. Hai giống hợp lại, rồi mỗi hợp tử cho bốn con. Với mỗi gen, con nhận ngẫu nhiên bản của một trong hai bên.', 'Green algae normally have just one copy of each gene. Two lines join, then each zygote gives four young. For each gene a young gets, at random, the copy of one side.'],
+        chosen: ['Bạn chọn con nào được lai tiếp: đó là chọn lọc nhân tạo. Ngoài tự nhiên không có ai chọn. Chọn lọc không tạo ra gen mới, và đời sau không phải lúc nào cũng tốt hơn.', 'You choose who breeds on: that is artificial selection. In nature nobody chooses. Selection makes no new genes, and the next generation is not always better.'],
         paramecium: ['Hai con trùng giày cùng loài, khác kiểu bắt cặp, áp vào nhau và trao đổi nhân. Tiếp hợp không tạo thêm con: số con tăng nhờ phân đôi sau đó.', 'Two paramecia of the same species but different mating types press together and trade nuclei. Conjugation makes no young: their number grows later, by splitting.'],
         joined: ['Hai tế bào đã tách ra, cùng mang một bộ gen mới. Trong game, đàn trùng giày khoẻ hơn cho tới hết giọt.', 'The two cells have parted, both with the same new set of genes. In this game the paramecia are stronger until the drop ends.'],
         chip: ['Khác loài thì không thể sinh con chung. Còn những nhóm này thì mình không ghép, và đây là lý do:', 'Different species cannot have young together. These kinds I do not pair at all, and here is why:'],
@@ -132,7 +133,7 @@
             euglena: ['Chưa ai quan sát thấy nó sinh sản hữu tính.', 'Nobody has ever seen it reproduce sexually.'],
             amoeba: ['Các nhà khoa học chưa thống nhất, nên game để trống.', 'Scientists do not agree yet, so the game leaves it open.'],
             rotifer: ['Loài này chỉ có con cái, đẻ con không cần con đực.', 'This species has only females, which need no males.'],
-            didinium: ['Có tiếp hợp, nhưng nguồn còn đang được kiểm tra.', 'It does conjugate, but the source is still being checked.'],
+            didinium: ['Có tiếp hợp như trùng giày, nhưng game chưa làm phần này.', 'It conjugates as Paramecium does, but this game does not show it yet.'],
             tardigrade: ['Loài này sinh sản không cần con đực.', 'This species reproduces without males.'],
             phage: ['Là virus, chỉ nhân lên bên trong vi khuẩn.', 'It is a virus and only multiplies inside bacteria.'],
         },

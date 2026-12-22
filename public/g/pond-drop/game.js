@@ -558,7 +558,8 @@
         var why = P.crossBlock(state, i, j), go = button('cta', T('Lai hai giống', 'Cross them'), function () { if (P.cross(state, picked[0], picked[1])) { FX.sound('drop'); breedPage(); } }); go.disabled = !!why; parts.push(go);
         if (why === 'young') parts.push(line('fine', 'p', T('Cần 10 đàn tảo lục đã lớn.', 'You need 10 grown groups of green algae.')));
         if (b.chart.length) parts.push(chart(b.chart));
-        var key = el('p', 'fine'); key.textContent = X.BREED.genes.map(function (g, k) { return 'ABCD'[k] + ': ' + tx(g).toLowerCase(); }).join(' · ') + T('. Chữ hoa là gen tốt. Tên gen là của game. Giống tốt nhất giúp tảo lục ', '. A capital letter is a good gene. The names are the game\'s own. The best line gives green algae ') + x(Math.round((1 + P.BREED.algae * (P.bestStrain(state) - 1)) * 10) / 10) + '.'; parts.push(key);
+        parts.push(line('fine', 'p', tx(X.BREED.chosen)));
+        var key = el('p', 'fine'); key.textContent = X.BREED.genes.map(function (g, k) { return 'ABCD'[k] + ': ' + tx(g).toLowerCase(); }).join(' · ') + T('. Chữ hoa là gen có lợi trong game. Đây là gen minh hoạ, không phải gen có thật. Giống tốt nhất giúp tảo lục ', '. A capital letter helps in this game. These genes are examples, not real ones. The best line gives green algae ') + x(Math.round((1 + P.BREED.algae * (P.bestStrain(state) - 1)) * 10) / 10) + '.'; parts.push(key);
     }
     function breedParamecium(parts) {
         var b = state.breed; parts.push(line('fine', 'p', tx(X.BREED.paramecium)));

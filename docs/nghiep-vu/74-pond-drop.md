@@ -196,7 +196,8 @@ Mở từ tab Tiến hoá khi có 10 đàn tảo lục. Căn cứ khoa học: t�
 
 **Tảo lục (*Chlamydomonas*): chọn giống qua nhiều thế hệ**
 
-- Người chơi có bốn giống, mỗi giống mang một gen tốt trong bốn gen A, B, C, D. Tên gen là của game.
+- Người chơi có bốn giống, mỗi giống mang một gen tốt trong bốn gen A, B, C, D. Bốn gen là gen minh hoạ, không phải gen có thật, và màn hình ghi rõ như vậy.
+- Màn hình nói đây là chọn lọc nhân tạo, không tạo ra gen mới, và đời sau không phải lúc nào cũng tốt hơn.
 - Tảo lục bình thường chỉ có **một bản** mỗi gen, nên không có trội hay lặn.
 - Lai hai giống mất 12 giây, có hình hai tế bào áp sát. Hai hợp tử cho tám con. Với mỗi gen, trong bốn con của một hợp tử có đúng hai con theo bên này, hai con theo bên kia, như giảm phân thật.
 - Ô vuông 2×2 cho thấy 1/2 × 1/2 = 1/4 số con mang cả hai gen tốt.
@@ -208,7 +209,7 @@ Mở từ tab Tiến hoá khi có 10 đàn tảo lục. Căn cứ khoa học: t�
 - Hai con áp vào nhau 12 giây rồi tách ra, cùng mang một bộ gen mới. **Số con không tăng.** Không có ô vuông Mendel.
 - Trong game, đàn trùng giày được ×1,2 tới hết giọt. Mỗi giọt một lần. Con số này là luật chơi.
 
-**Nhóm khác không có nút ghép.** Chip nói một câu, kèm lý do của từng nhóm. Chip chỉ ở trang này, không ở bàn chơi (tài liệu 43). Didinium có tiếp hợp nhưng nguồn mới là trích đoạn, nên chưa cho ghép.
+**Nhóm khác không có nút ghép.** Chip nói một câu, kèm lý do của từng nhóm. Chip chỉ ở trang này, không ở bàn chơi (tài liệu 43). Didinium có tiếp hợp (toàn văn PMC2917757), nhưng game chưa làm phần này.
 
 **Đơn giản hoá:** game bỏ qua hai kiểu bắt cặp cộng và trừ của tảo lục, coi như giống nào cũng ghép được với giống khác; bốn gen được coi là phân li độc lập.
 
