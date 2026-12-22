@@ -1304,6 +1304,8 @@
     `;
 
     const SNOW_TUFT_FRAGMENT = `
+      uniform sampler2D uSnowTex;
+      uniform float uTexMix;
       uniform vec3 uSnowTopColor;
       uniform vec3 uSnowMidColor;
       uniform vec3 uSnowBaseColor;
@@ -1346,6 +1348,18 @@
         vec3 litTone    = mix(basePowder, uSnowTopColor * 1.03, warmCrest);
         vec3 finalColor = mix(shadowTone, litTone, powderLight);
 
+        // Vân tuyết viết bằng code (procedural-textures.js, tài liệu 66): lấy mẫu theo ba mặt phẳng toạ độ thế giới
+        // (tuyết không có UV), gợn mềm và hạt sáng bám chặt mặt cầu, không trôi theo màn hình.
+        if (uTexMix > 0.0) {
+          vec3 tw = abs(normalize(vSurfNormal));
+          tw = tw / (tw.x + tw.y + tw.z);
+          vec3 tp = vWorldPos * 0.22;
+          vec3 powder = texture2D(uSnowTex, tp.yz).rgb * tw.x + texture2D(uSnowTex, tp.xz).rgb * tw.y + texture2D(uSnowTex, tp.xy).rgb * tw.z;
+          finalColor *= mix(vec3(1.0), powder, uTexMix);
+          float sparkTex = smoothstep(0.985, 1.0, min(powder.r, powder.b));
+          finalColor += vec3(1.0) * sparkTex * uTexMix * 0.5 * smoothstep(0.0, 0.5, ndotl);
+        }
+
         float rimPowder = pow(1.0 - max(0.0, dot(normalize(vSurfNormal), V)), 2.6) * smoothstep(-0.2, 0.5, ndotl);
         finalColor += uSnowTopColor * rimPowder * 0.14;
 
@@ -1372,6 +1386,8 @@
       fragmentShader: SNOW_TUFT_FRAGMENT,
       uniforms: {
         uTime: { value: 0.0 },
+        uSnowTex: { value: null },
+        uTexMix: { value: 0.0 },
         uSnowTopColor: { value: new THREE.Color(PLANET_THEMES[0].snowTop) },
         uSnowMidColor: { value: new THREE.Color(PLANET_THEMES[0].snowMid) },
         uSnowBaseColor: { value: new THREE.Color(PLANET_THEMES[0].snowShadow) },
@@ -1379,6 +1395,26 @@
       }
     });
     const snowTuftMat = snowShaderMat;
+
+    // Vân tuyết viết bằng code (procedural-textures.js, docs/nghiep-vu/66-van-be-mat-bang-code.md): nạp sau khi cảnh đã hiện,
+    // vẽ dần trong nền rồi phủ lên. Không bật trên máy hạng thấp (trừ ?tex=on); tắt bằng ?tex=off; FPS thấp thì
+    // degradeOnce() gỡ vân trước tiên.
+    let snowTexOn = false;
+    if ((QUALITY.tier !== 'low' || /[?&]tex=on\b/.test(location.search))) {
+      const sc = document.createElement('script');
+      sc.src = 'procedural-textures.js';
+      sc.onload = () => {
+        const TX = window.G9KTex;
+        if (!TX || !TX.enabled()) return;
+        TX.three(THREE, 'snow', { size: TX.pickSize(512), seed: 11 }).then((t) => {
+          if (perf.step > 0 || !TX.enabled()) return;
+          snowShaderMat.uniforms.uSnowTex.value = t.map;
+          snowShaderMat.uniforms.uTexMix.value = 1.0;
+          snowTexOn = true;
+        });
+      };
+      document.head.appendChild(sc);
+    }
 
     const snowInstancedMesh = new THREE.InstancedMesh(tuftGeo, snowShaderMat, TUFT_COUNT);
     const instanceNormals = new Float32Array(TUFT_COUNT * 3);
@@ -10038,7 +10074,10 @@ function updateCharacterAnimationSystem(racer, idx, dt, rawDt, elapsed) {
       snowflakeMat.uniforms.uPixelRatio.value = dpr;
     }
     function degradeOnce() {
-      if (perf.dpr > MIN_DPR + 0.01) {
+      if (snowTexOn) {
+        snowTexOn = false;
+        snowShaderMat.uniforms.uTexMix.value = 0.0;
+      } else if (perf.dpr > MIN_DPR + 0.01) {
         applyDpr(Math.max(MIN_DPR, Math.round((perf.dpr - 0.25) * 100) / 100));
       } else if (activeSnowflakeCount > 600) {
         activeSnowflakeCount = Math.max(600, Math.floor(activeSnowflakeCount / 2));
