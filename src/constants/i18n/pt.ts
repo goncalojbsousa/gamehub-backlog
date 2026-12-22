@@ -6662,6 +6662,8 @@ const pt: Catalogue = {
         "Escolha dos jogadores",
     "jam.award.judges":
         "Escolha do júri",
+    "owngame.g9k-rice-field.title":
+        "Chip cuida do arrozal",
 };
 
 export default pt;

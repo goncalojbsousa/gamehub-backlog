@@ -6662,6 +6662,8 @@ const ar: Catalogue = {
         "اختيار اللاعبين",
     "jam.award.judges":
         "اختيار لجنة التحكيم",
+    "owngame.g9k-rice-field.title":
+        "Chip يعتني بحقل الأرز",
 };
 
 export default ar;

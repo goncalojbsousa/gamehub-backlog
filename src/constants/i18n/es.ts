@@ -6662,6 +6662,8 @@ const es: Catalogue = {
         "Elección de los jugadores",
     "jam.award.judges":
         "Elección del jurado",
+    "owngame.g9k-rice-field.title":
+        "Chip cuida el arrozal",
 };
 
 export default es;

@@ -6662,6 +6662,8 @@ const en: Catalogue = {
         "Players’ choice",
     "jam.award.judges":
         "Judges’ picks",
+    "owngame.g9k-rice-field.title":
+        "Chip and the Rice Field",
 };
 
 export default en;

@@ -6662,6 +6662,8 @@ const hi: Catalogue = {
         "खिलाड़ियों की पसंद",
     "jam.award.judges":
         "निर्णायकों की पसंद",
+    "owngame.g9k-rice-field.title":
+        "Chip धान के खेत की देखभाल करे",
 };
 
 export default hi;

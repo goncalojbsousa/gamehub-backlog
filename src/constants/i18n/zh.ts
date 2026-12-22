@@ -6662,6 +6662,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-rice-field.title":
+        "Chip 照顾稻田",
 };
 
 export default zh;

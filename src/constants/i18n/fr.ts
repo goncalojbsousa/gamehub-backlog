@@ -6662,6 +6662,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-rice-field.title":
+        "Chip prend soin de la rizière",
 };
 
 export default fr;
