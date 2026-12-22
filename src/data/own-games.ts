@@ -29,7 +29,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-courier' in 20270121110000_own_game_chip_courier (docs/nghiep-vu/59-chip-giao-hang.md),
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
- * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md).
+ * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
+ * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -226,6 +227,14 @@ export const ownGames: OwnGame[] = [
         description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-leaf-cell',
+        title: 'Chip Thăm Tế Bào Lá',
+        url: '/g/leaf-cell/index.html',
+        image: '/g/covers/leaf-cell.png',
+        description: 'Xây một tế bào lá có thật từ bên trong: lục lạp làm đường ban ngày, ty thể tạo ATP, ribosome dựng protein. Tìm chỗ nghẽn để nới, cất tinh bột cho ban đêm, rồi tự tay chia tế bào. Plant cell biology idle clicker.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -316,6 +325,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-forest-reveal': ['CREATIVITY', 'REFLEX'],
     'g9k-grid-reveal': ['LOGIC'],
     'g9k-pond-drop': ['LOGIC', 'MATH'],
+    'g9k-leaf-cell': ['LOGIC', 'MATH'],
 };
 
 /**

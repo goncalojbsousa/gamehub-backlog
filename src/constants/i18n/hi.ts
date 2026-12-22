@@ -6662,6 +6662,8 @@ const hi: Catalogue = {
         "खिलाड़ियों की पसंद",
     "jam.award.judges":
         "निर्णायकों की पसंद",
+    "owngame.g9k-leaf-cell.title":
+        "Chip पत्ती की कोशिका में",
 };
 
 export default hi;

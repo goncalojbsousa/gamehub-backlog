@@ -6662,6 +6662,8 @@ const ja: Catalogue = {
         "プレイヤーが選ぶ賞",
     "jam.award.judges":
         "審査員賞",
+    "owngame.g9k-leaf-cell.title":
+        "Chip の葉の細胞たんけん",
 };
 
 export default ja;
