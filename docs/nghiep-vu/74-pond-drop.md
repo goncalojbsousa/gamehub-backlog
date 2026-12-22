@@ -233,7 +233,7 @@ Tab "Bài viết" trong sổ quan sát, mở khi đã thấy 10 trong 40 đặc 
 - Bài về gen dẫn tới trang "Vì sao là 1/X?".
 - **Khung trang báo dùng chung:** `public/g/news-page.js` và `public/g/news-page.css`. Nó không biết gì về game và không gọi mạng.
 
-**Chưa làm:** tên tác giả hiện luôn là "Nhà quan sát", vì SDK chưa cho game biết tên người chơi. Nút chia sẻ nằm ở trang chơi, ngoài khung game, và chỉ gửi kèm số sao.
+**Đã quyết:** tác giả luôn ghi "Nhà quan sát". Không truyền tên thật vào game, vì đó là dữ liệu cá nhân của trẻ; muốn đổi thì xin chủ dự án duyệt riêng. Thẻ chia sẻ trang báo làm ở PR sau, chung với "Bản tin hành trình" của Trạm.
 
 **Chờ tiến sĩ xác nhận:** chín câu hỏi và kết luận đầy đủ. Mỗi bằng chứng rút gọn từ câu đã có trong sổ quan sát.
 
