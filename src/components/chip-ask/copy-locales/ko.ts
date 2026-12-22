@@ -37,6 +37,15 @@ const ko: ChipAskCopy = {
         skill: '처음 연습: {name}',
         empty: '한 판을 끝내면 수첩에 첫 줄이 생겨.',
     },
+    news: {
+        paper: '여정 소식',
+        read: '소식 읽기',
+        firsts: '처음 해 본 일',
+        bests: '기록',
+        bestCount: '내 기록을 깬 횟수: {n}',
+        by: '글: ',
+        foot: 'Chip이 여행 수첩을 보고 썼어.',
+    },
     kit: {
         title: '9KShip 출발 키트',
         lead: 'Chip이 챙겨 준 공구 가방이야. 무료이고 모두에게 똑같아.',
