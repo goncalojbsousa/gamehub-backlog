@@ -4936,8 +4936,8 @@ const hi: Catalogue = {
         "चुनौती",
     "astro.vnTime":
         "{time} वियतनाम समय",
-    "astro.days":
-        "{n} दिन",
+    "astro.left":
+        "{time} बाकी",
     "astro.live":
         "अभी हो रहा है!",
     "astro.past":

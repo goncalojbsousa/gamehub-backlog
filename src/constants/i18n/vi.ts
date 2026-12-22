@@ -4938,8 +4938,8 @@ const vi = {
         "Có thử thách",
     "astro.vnTime":
         "{time} giờ Việt Nam",
-    "astro.days":
-        "{n} ngày",
+    "astro.left":
+        "Còn {time}",
     "astro.live":
         "Đang diễn ra!",
     "astro.past":

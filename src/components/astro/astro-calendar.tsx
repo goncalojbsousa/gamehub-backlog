@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * A2 · "Hẹn giờ thiên văn" on /events: the appointments announced (a countdown each, Vietnam time),
+ * A2 · "Hẹn giờ thiên văn" on /events: the appointments announced (the days and hours left, Vietnam time),
  * then the ones further off (date only). Real events worked out ahead, never drawn by lot; nothing
  * to pay, nothing to win but a badge (docs/nghiep-vu/23, mục 18).
  */
@@ -18,7 +18,7 @@ const DAY = 86_400_000;
 
 export function AstroCalendar({ events }: { events: CalendarEvent[] }) {
     const { t, locale } = useLanguage();
-    const now = useNow(60_000);
+    const now = useNow();
     // Until the device clock is read, the split the server made (the page is rebuilt every 10 minutes).
     const live = events.filter((e) => (now === null ? true : now <= Date.parse(e.at) + DAY));
     const isSoon = (e: CalendarEvent) => (now === null ? e.announced : Date.parse(e.announceAt) <= now);
