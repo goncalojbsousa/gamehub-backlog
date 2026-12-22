@@ -407,7 +407,7 @@
         '.orbs { display: flex; gap: 8px; justify-content: center; width: min(100% - 4px, var(--bw, 100%)); padding: 2px 0 0; }' +
         '.orbs[hidden] { display: none; }' +
         '.mat-on .stage { flex-direction: column; justify-content: flex-start; gap: 6px; }' +
-        '.mat-on .coach { min-height: 42px; } /* two lines, so a new hint never moves the board */' +
+        '.mat-on .coach { height: 42px; line-height: 21px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } /* always two lines, so a new hint never moves the board */' +
         '.orb { position: relative; flex: 0 1 88px; min-width: 68px; min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 2px 3px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 3px 0 rgba(31, 77, 58, .12); font-size: 14px; font-weight: 700; color: var(--ink); transition: transform .12s, background-color .2s; }' +
         '.orb canvas { width: 48px; height: 48px; }' +
         '.orb b { position: absolute; top: 2px; inset-inline-end: 7px; font-size: 14px; color: var(--soft); }' +
@@ -519,7 +519,7 @@
         };
         function hint() {
             var m = MATS[U.sel];
-            if (G.phase === 'color') G.coach(T('Đang phủ <b>' + m.vi + '</b>: chạm các chấm có hình giống quả cầu.', 'Covering with <b>' + m.en + '</b>: tap the dots with the same sign.'));
+            if (G.phase === 'color') G.coach(T('Đang phủ <b>' + m.vi + '</b>: chạm các chấm cùng hình.', 'Covering with <b>' + m.en + '</b>: tap the dots with its sign.'));
         }
         /** After a fill: count down on the orbs, and move on to the next material when this one is done. */
         U.after = function () {
@@ -533,7 +533,7 @@
             G.coach(T('Chấm này là <b>' + m.vi + '</b>: chọn quả cầu ' + m.vi + ' ở dưới.', 'This dot is <b>' + m.en + '</b>: pick the ' + m.en + ' orb below.'));
             if (b) { b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash'); }
         };
-        U.intro = function () { return T('Chọn <b>quả cầu chất liệu</b> ở dưới, rồi chạm các chấm cùng hình: giọt nước là Nước, chiếc lá là Lá.', 'Pick a <b>material orb</b> below, then tap the dots with its sign: a drop is Water, a leaf is Leaf.'); };
+        U.intro = function () { return T('Chọn <b>quả cầu chất liệu</b> ở dưới, rồi chạm các chấm cùng hình.', 'Pick a <b>material orb</b> below, then tap the dots with its sign.'); };
         U.tip = function () { return '<li>' + T('Phủ chất liệu: chọn quả cầu, rồi bấm chấm cùng hình; sai chất liệu cũng cộng 5 giây.', 'Materials: pick an orb, then click the dots with its sign; a wrong material also adds 5 s.') + '</li>'; };
         /** The material fact on the animal's card. */
         U.factHtml = function () {

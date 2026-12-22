@@ -18,7 +18,7 @@ Chủ dự án chọn **hướng A** trong [tài liệu 67](67-xuong-to-cua-chip
   - Chạm vào vùng đã phủ để bỏ phủ.
 - Phủ xong, cả tranh hiện ra **như kính màu nhiều chất liệu**: con vật, mặt đất, đá, nước, lá, mỗi mảnh một chất liệu; nét chì đậm ở ranh giới; một vệt sáng chéo như mặt kính; mắt để trắng. Sau đó có pháo giấy và tên con vật.
 - **Thẻ "Bạn có biết?"** giữ câu kiến thức về con vật như cũ, thêm **một câu về chất liệu** của cảnh, kèm quả cầu của chất liệu đó.
-- Sau đó tìm 2 trái tim như mọi tranh.
+- Sau đó tìm 2 hình trái tim giấu trong hoa văn như mọi tranh.
 
 ### Luật vẽ (sau góp ý của phiên cha, 22/12/2026)
 

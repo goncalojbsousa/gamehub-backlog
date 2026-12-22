@@ -502,7 +502,7 @@
         card.setAttribute('role', 'dialog');
         card.innerHTML = '<canvas width="168" height="168"></canvas><div><small>' + T('Bạn có biết?', 'Did you know?') + '</small><b>' + animalName(level.animal) + '</b><p>' + T(a.fact[0], a.fact[1]) + '</p>' +
             (mf ? MU.factHtml() : '') +
-            '<button type="button" class="go">' + T('Tìm 2 trái tim', 'Find the 2 hearts') + ' <span aria-hidden="true">♥</span></button></div>';
+            '<button type="button" class="go">' + T('Tìm 2 hình trái tim <span aria-hidden="true">♥</span> giấu trong hoa văn', 'Find the 2 heart shapes <span aria-hidden="true">♥</span> hidden in the pattern') + '</button></div>';
         frame.appendChild(card);
         var cv = card.querySelector('canvas'), c2 = cv.getContext('2d');
         c2.fillStyle = ch.paper; c2.fillRect(0, 0, 168, 168);
@@ -523,7 +523,7 @@
     }
     function heartCoach() {
         var n = found.filter(Boolean).length;
-        coach(T('Tìm <span class="h">2 trái tim</span> giấu trong hoa văn: ', 'Find the <span class="h">2 hearts</span> hidden in the pattern: ') + '<b>' + n + '/2</b>');
+        coach(T('Tìm <span class="h">2 hình trái tim ♥</span> giấu trong hoa văn: ', 'Find the <span class="h">2 heart shapes ♥</span> hidden in the pattern: ') + '<b>' + n + '/2</b>');
     }
     function hintHeart() {
         if (phase !== 'hearts') return;
@@ -610,7 +610,7 @@
     }
     function starTip(stars, hearts) {
         if (stars === 3) return T('Ba sao: nhanh, chính xác và tìm đủ tim.', 'Three stars: quick, careful, both hearts.');
-        if (hearts < 2) return T('Tìm đủ 2 trái tim để có thêm một sao.', 'Find both hearts for one more star.');
+        if (hearts < 2) return T('Tìm đủ 2 hình trái tim để có thêm một sao.', 'Find both heart shapes for one more star.');
         return T('Tô nhanh hơn, ít chạm nhầm hơn để có thêm một sao.', 'Colour faster with fewer slips for one more star.');
     }
 
@@ -700,7 +700,7 @@
         }).join('');
         var s = saved[level && !level.date ? level.key : dailyKey];
         el.innerHTML = '<section><h2>' + T('Chip Tô Rừng', 'Chip Forest Reveal') + '</h2><p>' +
-            T('Tô mọi vùng có chấm cam, để trắng vùng không chấm. Tô đủ thì một con vật hiện ra; rồi tìm 2 trái tim giấu trong hoa văn.', 'Colour every area with an orange dot and leave the rest. An animal appears; then find the 2 hearts hidden in the pattern.') +
+            T('Tô mọi vùng có chấm cam, để trắng vùng không chấm. Tô đủ thì một con vật hiện ra; rồi tìm 2 hình trái tim giấu trong hoa văn.', 'Colour every area with an orange dot and leave the rest. An animal appears; then find the 2 heart shapes hidden in the pattern.') +
             '</p></section>' +
             '<section><h3>' + T('Cách chơi', 'How to play') + '</h3><ul>' +
             '<li>' + T('Bấm hoặc kéo chuột qua các chấm để tô.', 'Click or drag across the dots.') + '</li>' +

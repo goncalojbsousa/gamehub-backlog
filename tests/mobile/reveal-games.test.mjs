@@ -108,9 +108,14 @@ for (const engine of ENGINES) for (const size of SIZES) {
             assert.ok(mats.length >= 3, mats.join());
             // A dot of another material than the chosen orb is a slip.
             await page.click('#orb-' + mats[0]);
+            const top = () => page.evaluate(() => document.getElementById('board').getBoundingClientRect().top);
+            const before = await top();
             const other = dots.find((d) => d.m !== mats[0]);
             await page.mouse.click(other.x, other.y);
             assert.equal(await page.textContent('#miss'), '1');
+            // The hint changes after a slip; the board must not move under the player's finger.
+            await page.waitForTimeout(300);
+            assert.equal(await top(), before, 'the board stays put when the hint changes');
             for (const m of mats) {
                 await page.click('#orb-' + m);
                 for (const d of dots.filter((q) => q.m === m)) await page.mouse.click(d.x, d.y);
