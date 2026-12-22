@@ -3,6 +3,7 @@ import { PLAYCOMBO_CATEGORIES, cardImageUrl, isRemovedGame } from '@/src/data/pl
 import { isSelectedGame } from '@/src/data/playcombo-games';
 import { isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
+import { JAMS, jamPath } from '@/src/lib/jams/rules';
 import { eventsAround } from '@/src/lib/astro/events';
 import { gamesHref } from '@/src/lib/shelves/games-route';
 import { absoluteUrl } from '@/src/lib/site';
@@ -28,7 +29,7 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
         const astro = eventsAround(now)
             .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
             .map((e) => `/events/sky/${e.id}`);
-        const paths = [...SITEMAP_PAGES, ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...astro];
+        const paths = [...SITEMAP_PAGES, ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...JAMS.map(jamPath), ...astro];
         return paths.filter((p) => !isPrivatePath(p)).map((p) => ({ loc: absoluteUrl(p) }));
     }
     const games = await indexableGames();

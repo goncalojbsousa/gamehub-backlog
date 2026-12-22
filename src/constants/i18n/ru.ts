@@ -6350,6 +6350,126 @@ const ru: Catalogue = {
         "Chip раскрашивает лес",
     "owngame.g9k-grid-reveal.title":
         "Chip: картинка по числам",
+    "jam.christmas2026.name":
+        "Рождественский геймджем 2026",
+    "jam.christmas2026.theme":
+        "Подарок для кого-то",
+    "jam.tet2027.name":
+        "Геймджем Тет 2027",
+    "jam.tet2027.theme":
+        "Вместе",
+    "seo.jam.christmas2026.title":
+        "Рождественский геймджем 2026 — Game9K",
+    "seo.jam.christmas2026.description":
+        "Студии делают к Рождеству игры на тему «Подарок для кого-то». Приём работ 23 декабря 2026 – 4 января 2027, бесплатная игра 8–18 января. Без денежных призов и азартных игр.",
+    "seo.jam.lunarNewYear2027.title":
+        "Геймджем Тет 2027 — Game9K",
+    "seo.jam.lunarNewYear2027.description":
+        "Студии делают игры на тему «Вместе» к Тету 2027. Приём работ 5–24 января 2027, бесплатная игра 30 января – 12 февраля. Без денежных призов, без азартных игр.",
+    "jam.tag.open":
+        "Идёт приём работ",
+    "jam.tag.play":
+        "Играем",
+    "jam.tag.results":
+        "Итоги",
+    "jam.card.open":
+        "Тема «{theme}». Студии присылают игры до {date}.",
+    "jam.card.play":
+        "Тема «{theme}». Играйте бесплатно до {date}.",
+    "jam.card.results":
+        "Тема «{theme}». Смотрите итоги и играйте.",
+    "jam.card.wait":
+        "Тема «{theme}». Полка откроется {date}.",
+    "jam.card.link":
+        "Открыть страницу джема",
+    "jam.card.players":
+        "Игроков: {n}",
+    "jam.submit.label":
+        "Участвовать: {jam}",
+    "jam.submit.hint":
+        "Тема «{theme}». Срок: {deadline} по времени Вьетнама. Одна игра от студии, не более {max} игр; осталось мест: {left}.",
+    "jam.submit.rules":
+        "Правила джема",
+    "jam.submit.entered":
+        "{jam}: у вашей студии уже есть игра.",
+    "jam.submit.update":
+        "Подать новую версию: {jam}",
+    "jam.submit.updateNote":
+        "Что нового в этой версии: уровень, режим или событие на тему «{theme}» (10–300 символов)",
+    "jam.submit.updateSend":
+        "Участвовать",
+    "jam.submit.updateDone":
+        "Заявка принята. Отправьте сборку кнопкой «Новая сборка» для проверки.",
+    "jam.err.full":
+        "Мест в джеме больше нет, спасибо. Игру можно отправить как обычно.",
+    "jam.err.closed":
+        "Приём работ на джем закрыт. Игру можно отправить как обычно.",
+    "jam.err.notOpen":
+        "Приём работ на джем ещё не начался. Игру можно отправить как обычно.",
+    "jam.err.already":
+        "Каждая студия участвует только одной игрой.",
+    "jam.err.otherJam":
+        "Эта игра уже участвует в другом джеме. Подайте другую.",
+    "badge.jamMarket.name":
+        "Прогулка по ярмарке Джема Тет",
+    "badge.jamMarket.desc":
+        "Пройдите по одному раунду в {target} разных играх Геймджема Тет 2027.",
+    "jam.ad.onlyJam":
+        "Только игры джема",
+    "jam.ad.count":
+        "Заявлено игр: {n}/{max}",
+    "jam.ad.none":
+        "Заявок пока нет.",
+    "jam.ad.kind.NEW":
+        "Новая игра",
+    "jam.ad.kind.UPDATE":
+        "Новая версия",
+    "jam.ad.status.ENTERED":
+        "Ждёт проверки",
+    "jam.ad.status.ACCEPTED":
+        "Проверку прошла",
+    "jam.ad.status.RETURNED":
+        "Возвращена",
+    "jam.ad.status.WITHDRAWN":
+        "Отозвана",
+    "jam.ad.saveJudges":
+        "Сохранить оценки жюри",
+    "jam.ad.accept":
+        "Принять в джем",
+    "jam.ad.return":
+        "Вернуть",
+    "jam.ad.compute":
+        "Посчитать баллы",
+    "jam.ad.publish":
+        "Опубликовать",
+    "jam.ad.confirmPublish":
+        "Опубликовать результаты? Потом баллы изменить нельзя. Страница джема покажет их с {day}.",
+    "jam.ad.scoredAt":
+        "Последний расчёт: {at}",
+    "jam.ad.publishedAt":
+        "Опубликовано: {at}",
+    "jam.ad.metrics":
+        "Игроков: {players} · в среднем {minutes} мин · D1 {d1}% · D7 {d7}% · доля игравших {rate}%",
+    "jam.ad.final":
+        "Балл джема {score} · данные {metrics}",
+    "jam.ad.unranked":
+        "Меньше {min} игроков: вне рейтинга по данным, жюри всё равно может выбрать.",
+    "jam.ad.unjudged":
+        "Ещё не оценена",
+    "jam.ad.error":
+        "Не получилось: {code}",
+    "jam.ad.page":
+        "Страница джема",
+    "jam.card.full":
+        "Тема «{theme}». Все места заняты; полка откроется {date}.",
+    "jam.ad.judge.judgeScore":
+        "Красота, ясность, доброта",
+    "jam.ad.judge.themeScore":
+        "В теме",
+    "jam.ad.judge.title":
+        "Ваши оценки (0–100)",
+    "jam.ad.judge.average":
+        "Среднее ({n} судей): {judge} · тема {theme}",
 };
 
 export default ru;

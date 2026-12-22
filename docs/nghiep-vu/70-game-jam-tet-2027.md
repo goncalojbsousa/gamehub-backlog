@@ -109,13 +109,23 @@ Tức là **60% số liệu, 25% giám khảo, 15% dùng chủ đề "Sum họp"
 
 - `pct` là phân vị **trong các bài jam**, theo cách của cổng 5.
 - Bài không gọi SDK lấy thời gian chơi từ `PLAY_TIME`. D1, D7 tính theo `GAME_LOAD`, nên vẫn có điểm.
-- Giám khảo (3 người, gồm chủ dự án) chấm hai điểm thang 0–100, lấy trung bình 3 người:
+- Giám khảo (3 người, gồm chủ dự án; xem §7a) chấm hai điểm thang 0–100, lấy trung bình 3 người:
   - **Giám khảo**: đẹp, phút đầu dễ hiểu, tinh thần thương nhau (3 tiêu chí ngang nhau);
   - **Chủ đề**: "Sum họp" có là một phần của cách chơi không, hay chỉ là hình trang trí.
 - **Chống cày:**
   - không tính lượt của thành viên studio đó, của tài khoản tạo trong 24 giờ trước lượt chơi, hay lượt có cờ bất thường (`PlayEvent.flags`);
   - mỗi người chỉ góp 1 lần cho D1 và D7, và thời gian chơi tối đa 60 phút mỗi người mỗi bài.
 - Bảng công khai hiện người chơi và thời gian chơi TB, **không hiện điểm jam** cho tới ngày công bố, để studio không chạy theo con số giữa chừng.
+
+### 7a. Ban giám khảo và kiểm chứng kiến thức (chủ dự án duyệt 22/12/2026)
+
+- **3 ghế:** chủ dự án; **1 giáo sư hoặc tiến sĩ** ngành gần với game (thiết kế game, tương tác người–máy, tâm lý, giáo dục, khoa học máy tính); **1 người làm game có kinh nghiệm** (chấm độ vui, cảm giác chơi).
+- Cả ba chấm cùng thang ở §7. **Không có "điểm giá trị giáo dục"** riêng. Số liệu người chơi vẫn chiếm 60%.
+- **Kiểm chứng kiến thức (đạt/trượt, không cộng điểm):** trong đợt QA, giáo sư hoặc tiến sĩ kiểm các bài có nội dung khoa học, lịch sử, địa lý. Bài sai kiến thức được sửa một lần như bài bị trả về; sửa không đạt thì không lên kệ jam. Việc này hợp với vai trò "xác nhận game và định hướng game", không thêm lớp học tập nào vào lúc chơi.
+- **Vai trò "giám khảo" trong hệ thống:** giám khảo mời không phải admin. Họ chỉ được xem bài và ghi điểm, ghi kết quả kiểm chứng cho **bài của jam mình được giao**, không sửa gì khác; công bố rồi thì điểm khoá như admin.
+- **Xung đột lợi ích:** giám khảo khai quan hệ với studio dự thi (ví dụ có sinh viên trong đội) và không chấm bài đó. Bài ấy lấy trung bình của những giám khảo còn lại.
+- **Công khai:** tên và giới thiệu ngắn của giám khảo hiện trên trang jam và trang kết quả. Jam không có giải tiền; có thù lao riêng hay không do chủ dự án quyết.
+- **Hạn mời:** jam Giáng Sinh trước **05/01/2027** (kịp đợt QA 05–07/01); jam Tết trước **25/01/2027**. Có thể mời cùng một ban cho cả hai jam.
 
 ## 8. Người chơi thấy gì
 
@@ -136,7 +146,8 @@ Tức là **60% số liệu, 25% giám khảo, 15% dùng chủ đề "Sum họp"
   - bảng `GameJam` (slug, chủ đề, các mốc ngày, `maxEntries`);
   - bảng `JamEntry` (`jamId`, `submissionId` duy nhất trong jam, `studioId` duy nhất trong jam, trạng thái, điểm giám khảo, điểm cuối);
   - bảng `JamVote` (`jamId`, người bầu, `entryId`, ngày giờ Việt Nam; duy nhất theo người bầu và ngày);
-  - RLS chỉ cho admin ghi điểm; người chơi chỉ ghi phiếu của mình qua API có kiểm điều kiện §6a.
+  - bảng `JamJudge` (`jamId`, `userId`, vai trò: chấm điểm, kiểm chứng kiến thức, hoặc cả hai; giới thiệu ngắn) và bảng tránh chấm (`jamId`, `userId`, `entryId`) cho xung đột lợi ích (§7a);
+  - RLS chỉ cho admin và giám khảo của jam đó ghi điểm, ghi kiểm chứng; người chơi chỉ ghi phiếu của mình qua API có kiểm điều kiện §6a.
   - Test trên PGlite trước, áp Supabase một lần.
 - Form `/studio/submit` thêm ô "Dự Jam Tết 2027" khi jam đang mở nhận bài. QA dùng luồng sẵn có, thêm cột "Jam" trong tab Duyệt game.
 - Tính điểm bằng một job chạy một lần sau 12/02, ghi kết quả vào `JamEntry`; admin xem lại rồi bấm công bố.
@@ -152,6 +163,55 @@ Chủ dự án duyệt mặc định:
 2. **Nhận cả bản Tết của game đã lên kệ**, chấm chung một bảng với game mới.
 3. **Tối đa 40 bài**; từ **100 người chơi** khác nhau mới vào xếp hạng số liệu.
 4. Chủ đề **"Sum họp"**, lịch như §3.
-5. Ban giám khảo 3 người: chủ dự án và 2 người do chủ dự án chọn trước 13/02/2027. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
+5. Ban giám khảo 3 người: chủ dự án, 1 giáo sư hoặc tiến sĩ, 1 người làm game (§7a, duyệt 22/12/2026). Mời trước 25/01/2027 cho jam Tết, trước 05/01/2027 cho jam Giáng Sinh. Trang jam chỉ ghi "Ban giám khảo Game9K" cho tới khi có tên.
 6. **Tên:** tên tiếng Việt hiện cho người chơi là **"Hội làm game Tết 2027"** (chữ "jam" dễ bị hiểu là mứt). "Game Jam Tết 2027" là tên phụ cho studio. Tên tiếng Anh: "Lunar New Year 2027 Game Jam". Đường dẫn giữ `/jams/lunar-new-year-2027`.
 7. **Áp dụng mọi đề xuất sau khi đọc RUN (22/12/2026, "Áp dụng tất cả"):** luật bài cũ phải có nội dung mới đáng kể, cập nhật không mất suất, chơi thử riêng, ghi tên thành viên (§5); điểm tách 60/25/15 (§7); giải "Người chơi chọn" với 1 phiếu mỗi ngày, không hiện số phiếu (§6a; thay quyết định "không bình chọn" lúc đầu); thẻ trang chủ tự bật theo ngày (§8). Hai đề xuất còn lại có tài liệu riêng: kệ "Có bản mới cho bạn" ([tài liệu 71](71-ke-co-ban-moi.md)) và bộ mẫu khởi đầu cho studio ([tài liệu 72](72-bo-mau-khoi-dau-studio.md)).
+
+## 11. Đã làm: đợt A (22/12/2026)
+
+Áp dụng cho cả hai hội, `christmas-2026` ([tài liệu 73](73-hoi-lam-game-giang-sinh-2026.md)) và `lunar-new-year-2027`. Mọi thứ đi theo slug: thêm một hội mới là thêm một dòng `GameJam`, một mục trong `src/lib/jams/rules.ts`, chữ riêng trong `copy.ts` và khoá dịch.
+
+### Database
+
+Một migration cho cả tính năng: `prisma/migrations/20261222120000_game_jam/migration.sql`. **Chưa áp lên Supabase.**
+
+- `GameJam`, `JamEntry`, `JamVote`, `JamJudge`, `JamScore`, `JamRecusal`, RLS bật, không cấp quyền cho `anon` và `authenticated`. Seed cả hai hội.
+- `JamEntry`: mỗi studio một bài mỗi hội. Một bài gửi chỉ dự một hội; gửi lại cùng địa chỉ game thành bài mới cũng bị chặn (`jam.other_jam`).
+- `JamVote` (§6a): `UNIQUE (jamId, voterId, day)`, ngày do database đặt theo giờ Việt Nam. Trigger `jam_vote_guard` kiểm khung chơi, tài khoản từ 7 ngày, không bị khoá, không phải thành viên studio của bài, và đã chơi hết một lượt **trong khung chơi** (có `ROUND_END`, hoặc cộng `PLAY_TIME` từ 3 phút, bỏ lượt có cờ). Phiếu không sửa được; admin loại phiếu gian lận bằng `voidedAt`, `voidedById` trước khi công bố.
+- `jam_compute` theo §7: 0,20 thời gian + 0,15 D1 + 0,15 D7 + 0,10 tỉ lệ bấm chơi + 0,25 giám khảo + 0,15 chủ đề. Giám khảo và chủ đề là trung bình những người thật sự đã chấm.
+- Ban giám khảo (§7a):
+  - `JamJudge`: vai trò `SCORE`, `FACT_CHECK` hoặc `BOTH`, chỉ admin thêm. `JamScore`: mỗi giám khảo một dòng mỗi bài. Admin cũng chấm được.
+  - `JamRecusal`: khai tránh một bài. Người đã khai tránh, và thành viên studio của bài, không chấm và không kiểm chứng được bài đó. Khai tránh **sau** khi đã chấm thì điểm cũ bị bỏ khỏi trung bình.
+  - `JamEntry.factCheck`: `PENDING`, `PASS`, `FAIL`, `NOT_NEEDED`. `FAIL` phải có ghi chú từ 10 chữ; bài `FAIL` không lên kệ, không xếp hạng, không nhận phiếu, không tính vào huy hiệu.
+  - Có điểm, khai tránh hay kiểm chứng mới sau lần tính cuối thì `jam_publish` từ chối (`jam.not_scored`) cho tới khi tính lại. Công bố rồi thì mọi thứ khoá.
+
+### Trang và chỗ hiển thị
+
+- `/jams/<slug>`: chủ đề, lịch (tính từ `rules.ts`, không gõ tay), ai được dự, không nhận gì, giải, chấm điểm, nút gửi game, liên kết `/studio/starter-kit`. Chữ 12 ngôn ngữ.
+- `/studio/submit`: ô "Dự <tên hội>" khi hội đang nhận bài; `?jam=<slug>` tích sẵn. Tab "Cập nhật game" cho gửi bản mới của game đã lên kệ.
+- Thẻ đầu trang chủ (`src/components/jams/home-jam-card.tsx`) tự bật theo ngày: nhận bài, đang chơi, kết quả 14 ngày. Hai hội chồng ngày thì ưu tiên hội đang chơi, rồi kết quả, rồi hội đang nhận bài. Vẽ ở máy chủ, trang dựng lại mỗi 10 phút nên thẻ có thể bật trễ tối đa khoảng 10 phút.
+- Bảng menu có liên kết hội ngay dưới "Sự kiện"; kệ hội trên `/events` và trang sự kiện của mùa; sitemap.
+- Trang admin "Duyệt game": một khối cho mỗi hội.
+
+### Xem thử ở một thời điểm khác
+
+`G9K_JAM_DEMO=<thời điểm>` lúc build **và** lúc start, ví dụ `2026-12-23T09:00:00+07:00` (đang nhận bài) hay `2027-01-10T12:00:00+07:00` (đang chơi, có bài mẫu bịa). Không bao giờ đọc trên Vercel. `tests/mobile/game-jam.test.mjs` nhận cùng biến; thêm `JAM_SHOTS=docs/screenshots/game-jam` để chụp.
+
+## 12. Bàn giao cho đợt B (hạn 05/01/2027; bình chọn cần trước 08/01)
+
+- API và giao diện bình chọn. Trigger trả lỗi `jam.vote_closed`, `vote_entry`, `vote_new_account`, `vote_own`, `vote_not_played`, `vote_banned`; hai phiếu một ngày là `P2002`. Thêm các mã này vào `jamError` trong `src/lib/jams/server.ts`. Trang admin rà và loại phiếu.
+- Trang hội đã hứa giải "Người chơi chọn" và bình chọn trong khung chơi, nên phần này phải xong trước 08/01/2027.
+- Lưới bài đã vẽ được từ ngày chơi đầu; còn trang riêng của từng bài, **ghi tên thành viên** và **link chơi thử riêng** (§5). Hai điều này chưa có, nên trang hội chưa nói tới.
+- Ban giám khảo: đã có dữ liệu và luật (§11), chưa có màn hình. Cần: admin mời và gỡ giám khảo, màn hình chấm và kiểm chứng cho giám khảo, khai tránh, tên và giới thiệu trên trang hội. Trang hội đã nói về ban giám khảo 3 người và việc kiểm chứng kiến thức; tên giám khảo vẫn ghi "Ban giám khảo Game9K". Cần xong trước đợt QA 05/01/2027. Mã lỗi: `jam_judge_only`, `jam_recused`.
+- Huy hiệu người chơi: hiện chỉ có "Đi chợ Jam Tết" cho hội Tết. Hội Giáng Sinh chưa có tên huy hiệu, chờ chủ dự án chọn; trang chưa nhắc tới.
+- Huy hiệu studio và thẻ trang chủ cho bài thắng giải.
+
+### Chỗ dễ sai
+
+- Luật nằm trong trigger SQL (`jam_entry_guard`, `game_jam_guard`, `jam_entry_follow_submission`, `jam_vote_guard`, `jam_judge_guard`, `jam_score_guard`, `jam_recusal_guard`). Lỗi `jam.full`… được `jamError` đổi thành mã API `jam_full`….
+- Mốc ngày có ở hai chỗ: seed trong migration và `src/lib/jams/rules.ts`. Test player so hai chỗ này. Migration đã áp rồi thì không được sửa.
+- `is_admin` được tạo ở migration `20261223090000_expert_verification`, sau migration này. Không sao, vì hàm plpgsql chỉ tìm `is_admin` lúc chạy; đừng đổi hàm nào gọi nó sang `LANGUAGE sql`.
+- `GameSubmission` lên APPROVED phải có `qaGates` đủ 4 "pass"; `PlayEvent.durationMs` tối đa 3.600.000 mỗi sự kiện.
+- Chữ của trang hội tải bằng `jamCopy(locale)` ở máy chủ, không dùng `usePageCopy`. Kiểm bản dịch: `node --import tsx tools/i18n/check-page-copy.mjs 'jams/[slug]'`.
+- Sitemap thêm trang hội trong `src/lib/seo/sitemap-data.ts`, **không** thêm vào `SITEMAP_PAGES`.
+- `src/lib/player/store.ts` gọi thẳng `app_private.jam_market_games`, không import `src/lib/jams/server.ts` (file đó có `server-only`).

@@ -17,7 +17,7 @@ import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
 import dynamic from "next/dynamic";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 // H1 · J3: the journey card and its loader load after the page, never in the first bundle.
 const JourneyHomeCardLoader = dynamic(() => import("@/src/components/journey/hub/home-card-loader").then((m) => m.JourneyHomeCardLoader), { ssr: false });
 // Parts that show nothing in the prebuilt page (they wait for the session or an
@@ -49,6 +49,8 @@ interface HomePageProps {
   verifiedSlugs?: string[];
   /** S5 · "Mới ra mắt · Tiến sĩ xác nhận"; empty = no row. */
   verifiedGames?: PlayComboGame[];
+  /** Docs 70, 73 · The game jam card, drawn on the server; nothing when no jam is on. */
+  jamCard?: ReactNode;
 }
 
 /**
@@ -65,7 +67,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [] }: HomePageProps) {
+export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [], jamCard = null }: HomePageProps) {
   const { t } = useLanguage();
   // S11 · "Game Noel nổi bật": from the server's day, so the big tile is in the prebuilt HTML.
   const season = seasonFeature(today);
@@ -112,6 +114,8 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
               top. The card renders nothing until /api/daily answers, so the
               shelves never wait on it. */}
           <FamilyInbox />
+          {/* Docs 70, 73 · One line at the top while a game jam takes games, is played, or has fresh results. */}
+          {jamCard}
           {/* Poki and CrazyGames open on games, not on a banner: categories
               first, then a tight grid with today's pick in it, so the first
               screen is playable. The season is one festive row; its full

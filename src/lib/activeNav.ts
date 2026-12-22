@@ -2,7 +2,7 @@
 export const NAV_ITEMS = [
     { href: '/', label: 'nav.home' },
     { href: '/play', label: 'play.nav', also: ['/games'] },
-    { href: '/events', label: 'nav.events' },
+    { href: '/events', label: 'nav.events', also: ['/jams'] },
     // Chip's own pages (/chip/*) and two features; a dropdown on a computer, a group in the phone menu (docs/nghiep-vu/61).
     { href: '/chip', label: 'nav.chip' },
     { href: '/daily', label: 'nav.daily' },
