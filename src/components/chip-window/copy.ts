@@ -20,7 +20,7 @@ const vi = {
         moon: { from: 'Nhìn từ mặt gần của Mặt Trăng', life: 'Từ mặt gần của Mặt Trăng, Trái Đất gần như đứng yên trên bầu trời đen, và cũng có lúc tròn lúc khuyết.' },
         mars: { from: 'Nhìn từ mặt đất Sao Hỏa, lúc hoàng hôn', life: 'Bụi mịn làm bầu trời quanh Mặt Trời lặn có màu xanh lam, còn phần trời xa hơn có màu vàng cam.' },
         venus: { from: 'Nhìn từ mặt đất Sao Kim', life: 'Năm 1982, tàu Venera 13 đáp xuống Sao Kim và chụp được những phiến đá phẳng trong ánh sáng màu cam.' },
-        mercury: { from: 'Nhìn từ mặt đất Sao Thủy, ban ngày', life: 'Khi Sao Thủy ở gần Mặt Trời nhất, Mặt Trời trông to gấp hơn ba lần so với nhìn từ Trái Đất.' },
+        mercury: { from: 'Nhìn từ mặt đất Sao Thủy, ban ngày', life: 'Khi Sao Thủy ở gần Mặt Trời nhất, Mặt Trời trông rộng gấp hơn ba lần so với nhìn từ Trái Đất.' },
         jupiter: { from: 'Nhìn từ vệ tinh Europa', life: 'Europa luôn quay một mặt về phía Sao Mộc. Vỏ băng của nó đầy vết nứt và gờ dài.' },
         saturn: { from: 'Nhìn từ tàu', life: 'Vành đai Sao Thổ gồm vô số mảnh băng, phần lớn chỗ chỉ dày khoảng 10 mét.' },
         uranus: { from: 'Nhìn từ vệ tinh Miranda', life: 'Miranda có vách đá Verona Rupes cao nhiều kilômét, do tàu Voyager 2 chụp được năm 1986.' },

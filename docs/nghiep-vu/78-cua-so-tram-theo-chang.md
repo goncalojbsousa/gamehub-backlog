@@ -2,7 +2,7 @@
 
 Chủ dự án duyệt hướng ngày 22/12/2026 (qua phiên cha). Nhánh `claude/station-window-scenes`, nối tiếp tài liệu 75. Không có SQL, không có bảng mới.
 
-**Trạng thái:** chờ phiên kiểm chứng soát kiến thức và chờ duyệt ảnh.
+**Trạng thái:** đã soát kiến thức (tài liệu 78b) và đã sửa theo kết quả; chờ chủ dự án duyệt ảnh.
 
 ## 1. Ý chính
 
@@ -26,10 +26,10 @@ Cột "Ngoài đời" là câu người chơi đọc. Nguồn **đậm** là ngu
 | Chặng | Nhìn từ đâu | Trong hình | Ngoài đời | Nguồn |
 | --- | --- | --- | --- | --- |
 | 1 Trái Đất | Mặt đất, buổi tối tháng 12 ở Việt Nam | Sao thật quanh chòm Lạp Hộ đang mọc nằm nghiêng ở phía đông; Sirius, Aldebaran, Capella | Betelgeuse màu cam đỏ nguội hơn Rigel màu trắng xanh | **[NASA · Betelgeuse](https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star/)**, [NASA · Visible light](https://science.nasa.gov/ems/09_visiblelight/) |
-| 2 Mặt Trăng | Mặt gần, vùng gần cực bắc | Trời đen giữa ban ngày, Trái Đất có pha, đất xám nhiều hố, bóng dài | Trái Đất gần như đứng yên trên trời và có pha | **[NASA StarChild](https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question58.html)**, [trời đen cả ngày lẫn đêm](https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question52.html) |
+| 2 Mặt Trăng | Mặt gần, vùng gần cực bắc | Trời đen giữa ban ngày, Trái Đất có pha, đất xám nhiều hố, bóng dài | Trái Đất gần như đứng yên trên trời và có pha | **[NASA StarChild](https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question58.html)**, **[trời đen cả ngày lẫn đêm](https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question52.html)** |
 | 3 Sao Hỏa | Mặt đất, hoàng hôn | Trời vàng nâu, quầng xanh lam quanh Mặt Trời nhỏ | Bụi mịn làm trời quanh Mặt Trời lặn xanh lam, phần còn lại vàng tới cam | **[NASA JPL · Curiosity](https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/)**, [ảnh PIA19400](https://photojournal.jpl.nasa.gov/catalog/PIA19400) |
-| 4 Sao Kim | Mặt đất | Phiến đá phẳng, ánh sáng cam, xa thì mờ, không thấy Mặt Trời | Venera 13 đáp năm 1982, chụp phiến đá phẳng trong ánh sáng cam | **[ESA](https://www.esa.int/ESA_Multimedia/Images/2007/11/Surface_of_Venus_seen_by_Venera_13)**, **[NASA NSSDC](https://nssdc.gsfc.nasa.gov/imgcat/html/mission_page/VN_Venera_13_Lander_page1.html)**, [ánh sáng cam do khí quyển dày, NTRS](https://ntrs.nasa.gov/citations/19870039592) |
-| 5 Sao Thủy | Mặt đất, ban ngày | Trời đen, Mặt Trời to, nhiều hố | Lúc gần nhất, Mặt Trời to gấp hơn ba lần nhìn từ Trái Đất | **[NASA · Mercury](https://www.nasa.gov/wp-content/uploads/2009/12/mercury_lithograph.pdf)** |
+| 4 Sao Kim | Mặt đất | Phiến đá phẳng, ánh sáng cam, xa thì mờ, không thấy Mặt Trời | Venera 13 đáp năm 1982, chụp phiến đá phẳng trong ánh sáng cam | **[NASA NTRS · ánh sáng cam](https://ntrs.nasa.gov/citations/19870039592)**, **[NASA NSSDC](https://nssdc.gsfc.nasa.gov/imgcat/html/mission_page/VN_Venera_13_Lander_page1.html)** |
+| 5 Sao Thủy | Mặt đất, ban ngày | Trời đen (suy ra, xem mục 4), Mặt Trời to, nhiều hố | Lúc gần nhất, Mặt Trời rộng gấp hơn ba lần nhìn từ Trái Đất | **[NASA · Mercury](https://www.nasa.gov/wp-content/uploads/2009/12/mercury_lithograph.pdf)** |
 | 6 Sao Mộc | **Vệ tinh Europa** | Vỏ băng có gờ đôi và khe; Sao Mộc với dải mây và Vết Đỏ Lớn ở nam bán cầu | Europa luôn quay một mặt về Sao Mộc, vỏ băng nhiều vết nứt và gờ | **[ESA · Europa](https://sci.esa.int/web/juice/-/59906-juice-s-secondary-target-europa)**, **[NASA · Europa](https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/)** |
 | 7 Sao Thổ | **Từ tàu** | Vành C, B, khe Cassini, vành A, khe Encke; bóng hành tinh in lên vành | Vành là vô số mảnh băng, phần lớn dày khoảng 10 m | **[NASA · Cassini](https://science.nasa.gov/mission/cassini/science/rings/)** |
 | 8 Sao Thiên Vương | **Vệ tinh Miranda** | Đĩa xanh nhạt rất to, vành mảnh nhìn gần như nghiêng cạnh, vách đá cao | Verona Rupes cao nhiều kilômét, Voyager 2 chụp năm 1986 | **[NASA APOD](https://science.nasa.gov/image-article/apod-2020-november-29-verona-rupes-tallest-known-cliff-in-the-solar-system/)**, [NASA Space Place](https://spaceplace.nasa.gov/cliff-jumping/en/) |
@@ -63,19 +63,21 @@ Màu Sao Thiên Vương và Sao Hải Vương vẽ gần giống nhau, Sao Hải
 ### Chỗ đã đơn giản hoá
 
 - Lục địa, mây, đồi núi, hố, khe băng là hình phác, không phải một địa điểm có thật. Chiều cao vách Miranda và cột phun Triton không theo tỉ lệ.
+- Vách trong hình không phải Verona Rupes thật. Chỗ đứng gần cực bắc của Miranda và Triton chỉ để vẽ; vách và cột phun thật đều ở nửa nam.
 - Vành Sao Thiên Vương ngoài đời rất tối; hình vẽ sáng hơn để nhìn thấy.
 - Vết đen vẽ màu nâu cho dễ thấy. Thật ra vết đen vẫn sáng, chỉ tối hơn phần xung quanh.
 - Quầng sáng quanh Mặt Trời ở Sao Thủy là độ chói, không phải khí quyển hay vành nhật hoa.
 
-### Cần phiên kiểm chứng xem kỹ
+### Đã kiểm chứng (tài liệu 78b)
 
-Phiên làm bài **không mở được trang NASA/ESA** vì mạng bị chặn. Nguồn được đối chiếu qua **bản tóm tắt của công cụ tìm kiếm**, chưa đọc nguyên trang. Xin mở lại từng đường dẫn, nhất là:
+Phiên kiểm chứng soát ngày 22/12/2026, kết quả ở `78b-kiem-chung-cua-so-tram.md` (PR #307): 9 cảnh đúng, 1 cảnh sửa câu (Sao Thủy, bản tiếng Việt), 0 sai. Đã sửa theo danh sách ở mục 4 của tài liệu đó.
 
-1. Trang ESA về Venera 13: có nói tới ánh sáng hoặc màu cam không (bản tóm tắt chỉ chắc "phiến đá phẳng" và "đá nâu cam").
-2. Trời đen ban ngày ở Sao Thủy: suy ra từ việc gần như không có khí quyển, chưa có trang nguồn nói thẳng.
-3. Chiều cao Verona Rupes: các trang NASA ghi từ hơn 5 km tới 20 km, nên câu chữ chỉ nói "nhiều kilômét".
-4. Bán kính, quỹ đạo, mép vành và toạ độ sao trong `windows.cjs` là số quen dùng nhập từ hiểu biết sẵn có, chưa đối chiếu bảng số của NASA.
-5. Bản dịch 10 ngôn ngữ chưa có người bản ngữ đọc.
+1. **Sao Kim:** trang ESA không nói tới màu cam nên đã bỏ khỏi nguồn hiển thị, thay bằng bản ghi NASA NTRS nói thẳng ánh sáng chiếu xuống có màu cam. Câu viết "trong ánh sáng màu cam", không viết "đá màu cam".
+2. **Trời đen ban ngày ở Sao Thủy** là suy ra: StarChild 52 nói trời trên Mặt Trăng đen cả ngày vì không có khí quyển, và Sao Thủy chỉ có lớp khí cực loãng. Chưa có trang NASA/ESA nói thẳng về Sao Thủy.
+3. **Chiều cao Verona Rupes:** các trang NASA ghi từ 5 km tới 20 km, nên câu chữ giữ "nhiều kilômét".
+4. **Số trong `windows.cjs`:** bán kính các hành tinh lớn, quỹ đạo ba vệ tinh, mép vành Sao Thổ và toạ độ 66 sao đã đối chiếu, xem mục 3 của 78b. Mép vành Sao Thiên Vương, bán kính Mặt Trời, Trái Đất và khoảng cách Sao Hỏa, Sao Thủy, Mặt Trăng chưa thấy bảng NASA, mới khớp kiến thức nền.
+
+Còn lại: cả hai phiên **chưa mở được nguyên trang NASA/ESA** vì mạng bị chặn, mới đọc trích đoạn qua công cụ tìm kiếm; và 10 bản dịch chưa có người bản ngữ đọc.
 
 ## 5. Kỹ thuật
 
