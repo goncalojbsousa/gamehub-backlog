@@ -3,8 +3,7 @@
 // with exactly one round_start and one scored round_end, and no page error.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
-import { BASE } from './helpers.mjs';
+import { BASE, ENGINES, launch } from './helpers.mjs';
 
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true },
@@ -42,9 +41,9 @@ async function layoutOk(page, label) {
     assert.deepEqual(r.small, [], `${label}: buttons under 44 px`);
 }
 
-for (const size of SIZES) {
-    test(`Chip Tô Rừng plays a whole picture on the ${size.name}`, async () => {
-        const browser = await chromium.launch();
+for (const engine of ENGINES) for (const size of SIZES) {
+    test(`${engine}: Chip Tô Rừng plays a whole picture on the ${size.name}`, async () => {
+        const browser = await launch(engine);
         try {
             const { ctx, page, errors, rounds } = await open(browser, size, '/g/forest-reveal.html?level=1');
             await layoutOk(page, `forest ${size.name}`);
@@ -68,8 +67,8 @@ for (const size of SIZES) {
         } finally { await browser.close(); }
     });
 
-    test(`Chip Tranh Ô Số solves a whole puzzle on the ${size.name}`, async () => {
-        const browser = await chromium.launch();
+    test(`${engine}: Chip Tranh Ô Số solves a whole puzzle on the ${size.name}`, async () => {
+        const browser = await launch(engine);
         try {
             const { ctx, page, errors, rounds } = await open(browser, size, '/g/grid-reveal.html?level=4');
             await layoutOk(page, `grid ${size.name}`);
