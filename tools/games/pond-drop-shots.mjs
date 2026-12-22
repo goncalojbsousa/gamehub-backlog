@@ -16,9 +16,9 @@ const server = http.createServer((q, r) => { const f = path.join('public', new U
 const base = `http://localhost:${server.address().port}/g/pond-drop/index.html`;
 
 const five = P.fresh(); playDrop(five, 300);
-const late = P.fresh(); late.cysts = 44; late.drops = 7; late.best = 27; late.bestBy = { pond: 30, paddy: 27, puddle: 24 }; P.start(late, 'moss'); playDrop(late, 560); late.leaf = 1;
+const late = P.fresh(); late.cysts = 56; late.drops = 7; late.best = 27; late.bestBy = { pond: 30, paddy: 27, puddle: 24 }; P.start(late, 'moss'); playDrop(late, 560); late.leaf = 1;
 const browser = await chromium.launch(), errors = [];
-for (const [name, viewport] of [['390x844', { width: 390, height: 844 }], ['1440x900', { width: 1440, height: 900 }]]) {
+await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { width: 1440, height: 900 }]].map(async ([name, viewport]) => {
     const phone = viewport.width < 900;
     async function page(state) {
         const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, isMobile: phone, hasTouch: phone, locale: process.env.LOCALE || 'vi-VN' }), p = await ctx.newPage();
@@ -34,13 +34,17 @@ for (const [name, viewport] of [['390x844', { width: 390, height: 844 }], ['1440
     for (let i = 0; i < 3; i++) await p.mouse.click(box.x + box.width / 2, box.y + box.height * 0.42);
     await p.waitForTimeout(500); await shot(p, '1c-task-done');
     p = await page(five); await p.waitForTimeout(5000); await shot(p, '2-five-minutes');
+    await p.click('#taskGo'); await p.waitForTimeout(1250); await shot(p, '2b-go-to'); await p.click('.t-trait'); await p.waitForTimeout(4200); await shot(p, '5-evolve');
+    await p.click('#bPause'); await p.click('.sheet .plain'); await p.waitForTimeout(450);
+    await p.evaluate(() => { const b = document.querySelector('.sheet'); b.scrollTop = document.querySelector('.unmet').offsetTop - 420; }); await p.waitForTimeout(200); await shot(p, '6e-not-met-yet');
     p = await page(late); await p.waitForTimeout(3600); await shot(p, '3-full-web');
     if (phone) { await p.click('.t-web'); await p.waitForTimeout(300); await shot(p, '4-food-web'); }
-    await p.click('.t-trait'); await p.waitForTimeout(300); await shot(p, '5-evolve');
-    await p.click('#bPause'); await p.waitForTimeout(500); await shot(p, '6-pause'); await p.click('.sheet .plain'); await p.waitForTimeout(500); await shot(p, '6b-notebook'); await p.click('.sheet .cta');
+    await p.click('.t-trait'); await p.waitForTimeout(300);
+    await p.click('#bPause'); await p.waitForTimeout(500); await shot(p, '6-pause'); await p.click('.sheet .plain'); await p.waitForTimeout(500); await shot(p, '6b-notebook'); await p.click('.k-history'); await p.waitForTimeout(500); await shot(p, '6c-science-history'); await p.click('.k-odds'); await p.waitForTimeout(500); await shot(p, '6d-why-one-in-x'); await p.click('.sheet .cta');
     await p.click('.t-next'); await p.waitForTimeout(400); await shot(p, '7-new-drop');
     await p.click('#gGo'); await p.waitForTimeout(2600); await shot(p, '8-result');
-}
+    await p.click('.sheet .cta'); await p.waitForTimeout(750); await shot(p, '8b-next-drop');
+}));
 await browser.close(); server.close();
 if (errors.length) throw new Error(errors.join('\n'));
 console.log('ảnh ở', OUT);
