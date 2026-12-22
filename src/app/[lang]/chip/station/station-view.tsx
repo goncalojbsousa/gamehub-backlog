@@ -448,7 +448,10 @@ function Opens({ c, p, door }: { c: C; p: PieceDef; door: string }) {
 /** Said plainly: a page behind a quick way was open to everyone all along. */
 function Notes({ c, p }: { c: C; p: PieceDef }) {
     return (
-        <div className="mt-2 pe-14 text-xs text-color_text_sec lg:pe-0">
+        <div className="mt-2 flex flex-col gap-1 pe-14 text-xs text-color_text_sec lg:pe-0">
+            <p className="text-sm" data-testid="station-life">
+                <span className="font-semibold text-color_text">{c.life}:</span> {c.pieces[p.id].life}
+            </p>
             {p.opens === 'shortcut' ? <p>{c.shortcutNote}</p> : null}
             <GarageItems p={p} text={c.garage} />
         </div>

@@ -42,7 +42,7 @@ const SHOTS = [
         ['half', size, { path: '/chip', look: 'chip-asks', name: 'asks-chip' }],
         ['half', size, { path: '/', look: 'chip-asks', name: 'asks-home' }],
         ['half', size, { look: 'starter-kit', name: 'kit-closed' }],
-        ['kit', size, { look: 'starter-kit', kit: 1750, name: 'kit-opening' }],
+        ['kit', size, { look: 'starter-kit', kit: 1650, name: 'kit-opening' }],
         ['kit', size, { look: 'starter-kit', kit: 3200, name: 'kit-open' }],
         ['half', size, { level: true, name: 'level-up' }],
         ['kit', size, { look: 'logbook', name: 'logbook' }],

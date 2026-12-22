@@ -53,6 +53,8 @@ Mã: `src/lib/chip/station.ts`. Thứ tự trong bảng là thứ tự trên tra
 
 **Cặp kính:** kính hiển vi và kính thiên văn là hai đầu của thang kích thước. Ở thẻ của cả hai món, Chip nói: "Từ một giọt nước tới cả Hệ Mặt Trời, thứ nào mình cũng muốn ngắm!"
 
+**Ngoài đời dùng để làm gì:** thẻ của mỗi món có một dòng "Ngoài đời: …" đúng khoa học, ví dụ kính thiên văn "gom ánh sáng để thấy vật ở rất xa, như Mặt Trăng và các hành tinh". 9KCar được ghi rõ là xe trong trò chơi. Mô hình Hệ Mặt Trời ghi rõ kích thước và khoảng cách không theo tỉ lệ thật. Câu chữ khoa học cần chuyên gia đọc lại như mọi nội dung khác.
+
 Vì sao dừng ở chặng 2: tới nay mới mở hai chặng (`RELEASED_UP_TO = 2`). Đặt món ở chặng 3 trở đi thì người chơi đạt đủ XP vẫn phải chờ. Khi mở thêm chặng có thể thêm món; thêm món không làm mất món đã sửa.
 
 Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đầu. Hành trình tính tối đa 60 XP mỗi ngày, nên món 9 (1.500 XP) cần ít nhất 25 ngày chơi và món 10 (thêm 600 XP) ít nhất 35 ngày.
@@ -98,7 +100,7 @@ Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đ
 | `tools/screens/station-shots.cjs` | Chụp ảnh với người chơi giả, không mạng |
 | `tests/player/chip-ask.test.ts`, `tests/player/chip-station.test.ts`, `tests/mobile/chip-station.test.mjs` | Test luật, số "còn lại", hình, chữ; test trên trình duyệt |
 
-- **Ngân sách tải:** `/chip/station` 169,6/175 kB gzip (chữ và danh mục Garage tải sau); `/` 185,0/190; `/chip` 171,8/175; `/play/[id]` 190,0/210.
+- **Ngân sách tải:** `/chip/station` 170,4/175 kB gzip (chữ và danh mục Garage tải sau); `/` 185,0/190; `/chip` 171,8/175; `/play/[id]` 190,0/210.
 
 ## 7. Thẻ "Chip nhờ"
 
@@ -155,7 +157,7 @@ Trước đây Game9K chưa có hiệu ứng lên cấp nào (đã tìm trong m�
 
 ## 10. Ảnh
 
-Số liệu trong ảnh là người chơi giả lập.
+Số liệu trong ảnh là người chơi giả lập. Ảnh bìa game ở kệ Top 10 trống vì công cụ chụp chặn mạng ra ngoài, không phải lỗi của trang.
 
 | | 390×844 | 1440×900 |
 | --- | --- | --- |
@@ -170,6 +172,7 @@ Số liệu trong ảnh là người chơi giả lập.
 | Chip nhờ, trang chủ | ![](anh/75-chip-nho-390.webp) | ![](anh/75-chip-nho-1440.webp) |
 | Vali đóng, thấy trước 4 món | ![](anh/75-vali-dong-390.webp) | ![](anh/75-vali-dong-1440.webp) |
 | Vali đang mở | ![](anh/75-vali-dang-mo-390.webp) | ![](anh/75-vali-dang-mo-1440.webp) |
+| Vali đã mở, đủ 4 món | ![](anh/75-vali-da-mo-390.webp) | ![](anh/75-vali-da-mo-1440.webp) |
 | Sổ tay hành trình | ![](anh/75-so-tay-390.webp) | ![](anh/75-so-tay-1440.webp) |
 | Ghim món | ![](anh/75-ghim-390.webp) | ![](anh/75-ghim-1440.webp) |
 | Màn lên cấp | ![](anh/75-len-cap-390.webp) | ![](anh/75-len-cap-1440.webp) |

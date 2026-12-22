@@ -158,6 +158,13 @@ test('the wording: no hurry, no loss, no shop, no sky tales; open pages are said
     for (const c of [STATION_COPY_VI, STATION_COPY_EN]) assert.deepEqual(Object.keys(c.pieces), [...PIECE_IDS]);
 });
 
+test('every piece says what the thing is for in real life; the made-up car is said to be made up', () => {
+    for (const c of [STATION_COPY_VI, STATION_COPY_EN]) for (const id of PIECE_IDS) assert.ok(c.pieces[id].life.length > 20, id);
+    assert.match(STATION_COPY_VI.pieces['car-bay'].life, /xe trong trò chơi/);
+    assert.match(STATION_COPY_EN.pieces['car-bay'].life, /made up for the game/);
+    assert.match(STATION_COPY_VI.pieces.orrery.life, /không theo tỉ lệ thật/);
+});
+
 test('every piece has a mended and a broken drawing the size of its place, big enough for a thumb', () => {
     const svg = (n: string) => readFileSync(path.join(ART, `${n}.svg`), 'utf8');
     for (const { id, box: [x, y, w, h] } of PIECES) {

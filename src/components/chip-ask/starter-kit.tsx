@@ -162,17 +162,18 @@ function Opened({ title, stow, things, onStow }: { title: string; stow: string; 
                         <Case className="w-44" opening />
                     </div>
                     <ul className="mt-2">
+                        {/* The farthest flies first, so none crosses a place already filled. */}
                         {things.map((x, i) => (
                             <li key={x.id} className="flex items-center gap-3 py-1.5">
                                 <span
                                     aria-hidden
                                     className="kit-fly flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-200 p-1.5 dark:bg-slate-400/80"
-                                    style={{ '--from': `${-80 - i * 68}px`, animationDelay: `${0.8 + i * 0.35}s` } as React.CSSProperties}
+                                    style={{ '--from': `${-80 - i * 68}px`, animationDelay: `${0.8 + (things.length - 1 - i) * 0.35}s` } as React.CSSProperties}
                                 >
                                     {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG */}
                                     <img src={x.art} alt="" width={48} height={48} className="h-full w-full object-contain" />
                                 </span>
-                                <span className="kit-line min-w-0" style={{ animationDelay: `${1.2 + i * 0.35}s` }}>
+                                <span className="kit-line min-w-0" style={{ animationDelay: `${1.2 + (things.length - 1 - i) * 0.35}s` }}>
                                     <span className="block font-semibold leading-tight text-color_text">{x.name}</span>
                                     <span className="block text-sm text-color_text_sec">{x.line}</span>
                                 </span>
