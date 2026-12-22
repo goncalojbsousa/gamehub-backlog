@@ -42,7 +42,7 @@ Phần tăng là đúng một tệp `public/g/procedural-textures.js` (23 kB, 7,
 - `public/g/procedural-textures.js` (`window.G9KTex`) là **bản build** của đúng hai tệp trên: `node tools/textures/build-procedural-textures.mjs`. Test so từng byte nên bản build không thể lệch lõi.
 - Chip Giao Hàng import lõi qua `games/chip-courier/src/game/procedural-textures.ts`.
 
-**11 chất liệu** (`MATERIALS`): gỗ có vòng năm, đá cẩm thạch, đá cuội, nhựa đường, lá có gân, nước gợn sóng, cỏ, tuyết có hạt lấp lánh, vải dệt, kim loại xước, vảy. Mỗi chất liệu cho ảnh màu sRGB, độ cao, và normal map tính từ độ cao (Sobel, kiểu OpenGL như three.js). Đổi màu bằng `colors` cùng thứ tự `PALETTES`.
+**12 chất liệu** (`MATERIALS`): gỗ có vòng năm, đá cẩm thạch, đá cuội, nhựa đường, lá có gân, nước gợn sóng, cỏ, thảm cỏ nhìn từ trên (`turf`, thêm cho Pocket World, tài liệu 69), tuyết có hạt lấp lánh, vải dệt, kim loại xước, vảy. Mỗi chất liệu cho ảnh màu sRGB, độ cao, và normal map tính từ độ cao (Sobel, kiểu OpenGL như three.js). Đổi màu bằng `colors` cùng thứ tự `PALETTES`.
 
 **Chạy trên máy người chơi:**
 
@@ -68,7 +68,7 @@ Luật chơi, điểm, lượt, `g9k.js` không đổi: chỉ chất liệu đ�
 ## 4. Không đổi, và vì sao
 
 - **Hành tinh (Hành trình Hệ Mặt Trời, Bầu trời hành tinh xa): không đổi.** Đang dùng ảnh bề mặt thật có giấy phép hợp lệ (CC BY 4.0, NASA) và bản đồ vẽ bằng code đã đúng khoa học (Sao Mộc có dải mây và Vết Đỏ Lớn ở 22° Nam, Sao Hoả đỏ có chỏm băng, Sao Thổ có vành, đất liền Trái Đất từ Natural Earth). Thêm normal map địa hình từ nhiễu sẽ là núi non bịa, không phải dữ liệu thật; theo luật "không chắc thì không đổi hành tinh".
-- **Pocket World: chưa làm trong đợt này.** Địa hình tô màu theo đỉnh, phong cách đồ chơi, không xấu; cảnh chỉ tải khi bấm "Xem 3D" và có bộ chụp riêng (`tools/planets/shoot.mjs`). Ba hàm vân gỗ/vải/bậu cửa trong `utils/textures.ts` đang không được gọi: nên gỡ hoặc thay bằng lõi chung ở một đợt sau.
+- **Pocket World: làm ở đợt sau, xem [tài liệu 69](69-pocket-world-van-be-mat.md).** Ghi chép lúc đó: Địa hình tô màu theo đỉnh, phong cách đồ chơi, không xấu; cảnh chỉ tải khi bấm "Xem 3D" và có bộ chụp riêng (`tools/planets/shoot.mjs`). Ba hàm vân gỗ/vải/bậu cửa trong `utils/textures.ts` đang không được gọi: nên gỡ hoặc thay bằng lõi chung ở một đợt sau.
 - **Phòng thí nghiệm quỹ đạo**: không có bề mặt lớn để phủ vân.
 
 ## 5. Đo

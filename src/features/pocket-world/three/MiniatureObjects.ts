@@ -161,16 +161,19 @@ export function createPastelHouseMesh(variantIndex: number): {
   const windowMaterials: THREE.MeshStandardMaterial[] = [];
 
   const plinthMat = new THREE.MeshStandardMaterial({
+    name: 'plinthMat',
     color: '#9c9891',
     roughness: 0.88,
     flatShading: true,
   });
   const stoneQuoinMat = new THREE.MeshStandardMaterial({
+    name: 'stoneQuoinMat',
     color: '#858079',
     roughness: 0.9,
     flatShading: true,
   });
   const timberMat = new THREE.MeshStandardMaterial({
+    name: 'timberMat',
     color: '#6b4930',
     roughness: 0.82,
   });
@@ -200,6 +203,7 @@ export function createPastelHouseMesh(variantIndex: number): {
   group.add(frontStone);
 
   const wallMat = new THREE.MeshStandardMaterial({
+    name: 'wallMat',
     color: palette.wall,
     roughness: 0.76,
     flatShading: true,
@@ -257,11 +261,13 @@ export function createPastelHouseMesh(variantIndex: number): {
   }
 
   const tileMat = new THREE.MeshStandardMaterial({
+    name: 'tileMat',
     color: palette.roof,
     roughness: 0.65,
     flatShading: true,
   });
   const tileAltMat = new THREE.MeshStandardMaterial({
+    name: 'tileAltMat',
     color: new THREE.Color(palette.roof).offsetHSL(0.01, 0.03, -0.05),
     roughness: 0.65,
     flatShading: true,
@@ -298,10 +304,12 @@ export function createPastelHouseMesh(variantIndex: number): {
 
   // Brick Chimney + Rim + Terracotta Chimney Pot
   const chimneyMat = new THREE.MeshStandardMaterial({
+    name: 'chimneyMat',
     color: '#b85d4b',
     roughness: 0.8,
   });
   const chimneyRimMat = new THREE.MeshStandardMaterial({
+    name: 'chimneyRimMat',
     color: '#e6dcd2',
     roughness: 0.7,
   });
@@ -330,10 +338,12 @@ export function createPastelHouseMesh(variantIndex: number): {
 
   // Arched wooden plank door + timber canopy awning + brass doorknob + iron strap hinges
   const doorMat = new THREE.MeshStandardMaterial({
+    name: 'doorMat',
     color: palette.door,
     roughness: 0.8,
   });
   const frameMat = new THREE.MeshStandardMaterial({
+    name: 'frameMat',
     color: palette.trim,
     roughness: 0.7,
   });
@@ -392,6 +402,7 @@ export function createPastelHouseMesh(variantIndex: number): {
   }
 
   const winMat = new THREE.MeshStandardMaterial({
+    name: 'winMat',
     color: '#fff3c4',
     emissive: new THREE.Color('#ffae38'),
     emissiveIntensity: 0.25,
@@ -400,6 +411,7 @@ export function createPastelHouseMesh(variantIndex: number): {
   windowMaterials.push(winMat);
 
   const shutterMat = new THREE.MeshStandardMaterial({
+    name: 'shutterMat',
     color: palette.shutter,
     roughness: 0.75,
   });
@@ -499,11 +511,13 @@ export function createWhiteWindmillMesh(): {
   const windowMaterials: THREE.MeshStandardMaterial[] = [];
 
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#9e978d',
     roughness: 0.88,
     flatShading: true,
   });
   const darkStoneMat = new THREE.MeshStandardMaterial({
+    name: 'darkStoneMat',
     color: '#827c73',
     roughness: 0.9,
     flatShading: true,
@@ -530,6 +544,7 @@ export function createWhiteWindmillMesh(): {
   }
 
   const whiteMat = new THREE.MeshStandardMaterial({
+    name: 'whiteMat',
     color: '#f8f6f0',
     roughness: 0.72,
     flatShading: true,
@@ -544,6 +559,7 @@ export function createWhiteWindmillMesh(): {
   group.add(tower);
 
   const woodMat = new THREE.MeshStandardMaterial({
+    name: 'woodMat',
     color: '#785235',
     roughness: 0.8,
   });
@@ -571,6 +587,7 @@ export function createWhiteWindmillMesh(): {
   group.add(step);
 
   const sackMat = new THREE.MeshStandardMaterial({
+    name: 'sackMat',
     color: '#e8dec3',
     roughness: 0.88,
     flatShading: true,
@@ -635,6 +652,7 @@ export function createWhiteWindmillMesh(): {
     Math.PI * 0.6,
   );
   const capMat = new THREE.MeshStandardMaterial({
+    name: 'capMat',
     color: '#63442d',
     roughness: 0.75,
     flatShading: true,
@@ -670,6 +688,7 @@ export function createWhiteWindmillMesh(): {
   }
 
   const winMat = new THREE.MeshStandardMaterial({
+    name: 'winMat',
     color: '#fff3c4',
     emissive: new THREE.Color('#ffae38'),
     emissiveIntensity: 0.25,
@@ -719,6 +738,7 @@ export function createWhiteWindmillMesh(): {
   rotor.add(hubCap);
 
   const canvasSailMat = new THREE.MeshStandardMaterial({
+    name: 'canvasSailMat',
     color: '#fcf6e6',
     roughness: 0.85,
     side: THREE.DoubleSide,
@@ -779,11 +799,13 @@ export function createStripedLighthouseMesh(): {
   const windowMaterials: THREE.MeshStandardMaterial[] = [];
 
   const rockMat = new THREE.MeshStandardMaterial({
+    name: 'rockMat',
     color: '#7d828c',
     roughness: 0.9,
     flatShading: true,
   });
   const darkRockMat = new THREE.MeshStandardMaterial({
+    name: 'darkRockMat',
     color: '#636873',
     roughness: 0.92,
     flatShading: true,
@@ -817,21 +839,25 @@ export function createStripedLighthouseMesh(): {
   });
 
   const redMat = new THREE.MeshStandardMaterial({
+    name: 'redMat',
     color: '#d6473c',
     roughness: 0.65,
     flatShading: true,
   });
   const whiteMat = new THREE.MeshStandardMaterial({
+    name: 'whiteMat',
     color: '#f7f4eb',
     roughness: 0.68,
     flatShading: true,
   });
   const ironMat = new THREE.MeshStandardMaterial({
+    name: 'ironMat',
     color: '#2d3138',
     roughness: 0.5,
     metalness: 0.5,
   });
   const brassMat = new THREE.MeshStandardMaterial({
+    name: 'brassMat',
     color: '#e5bc57',
     metalness: 0.72,
     roughness: 0.25,
@@ -944,6 +970,7 @@ export function createStripedLighthouseMesh(): {
   group.add(lifebuoy);
 
   const lanternMat = new THREE.MeshStandardMaterial({
+    name: 'lanternMat',
     color: '#fff7d6',
     emissive: new THREE.Color('#ffca57'),
     emissiveIntensity: 0.4,
@@ -1095,11 +1122,13 @@ export function createStoneWellMesh(): THREE.Group {
   const group = new THREE.Group();
 
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#918d86',
     roughness: 0.88,
     flatShading: true,
   });
   const stoneAltMat = new THREE.MeshStandardMaterial({
+    name: 'stoneAltMat',
     color: '#7d7972',
     roughness: 0.88,
     flatShading: true,
@@ -1157,14 +1186,17 @@ export function createStoneWellMesh(): THREE.Group {
   group.add(waterDisk);
 
   const woodMat = new THREE.MeshStandardMaterial({
+    name: 'woodMat',
     color: '#734f34',
     roughness: 0.82,
   });
   const ropeMat = new THREE.MeshStandardMaterial({
+    name: 'ropeMat',
     color: '#c9ad79',
     roughness: 0.88,
   });
   const ironMat = new THREE.MeshStandardMaterial({
+    name: 'ironMat',
     color: '#2e3238',
     metalness: 0.55,
     roughness: 0.45,
@@ -1250,11 +1282,13 @@ export function createStoneWellMesh(): THREE.Group {
 
   // Layered shingle gable roof + ridge beam
   const roofMat = new THREE.MeshStandardMaterial({
+    name: 'roofMat',
     color: '#8c583a',
     roughness: 0.78,
     flatShading: true,
   });
   const roofAltMat = new THREE.MeshStandardMaterial({
+    name: 'roofAltMat',
     color: '#78482d',
     roughness: 0.8,
     flatShading: true,
@@ -1285,16 +1319,19 @@ export function createStoneWellMesh(): THREE.Group {
 export function createWoodenFenceMesh(): THREE.Group {
   const group = new THREE.Group();
   const woodMat = new THREE.MeshStandardMaterial({
+    name: 'woodMat',
     color: '#a87c56',
     roughness: 0.84,
     flatShading: true,
   });
   const darkWoodMat = new THREE.MeshStandardMaterial({
+    name: 'darkWoodMat',
     color: '#8a6240',
     roughness: 0.86,
     flatShading: true,
   });
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#918d86',
     roughness: 0.9,
     flatShading: true,
@@ -1353,16 +1390,19 @@ export function createWoodenFenceMesh(): THREE.Group {
 export function createSteppingPathMesh(): THREE.Group {
   const group = new THREE.Group();
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#c9bfa8',
     roughness: 0.9,
     flatShading: true,
   });
   const warmStoneMat = new THREE.MeshStandardMaterial({
+    name: 'warmStoneMat',
     color: '#b8ac93',
     roughness: 0.9,
     flatShading: true,
   });
   const mossMat = new THREE.MeshStandardMaterial({
+    name: 'mossMat',
     color: '#6eb856',
     roughness: 0.85,
     flatShading: true,
@@ -1408,11 +1448,13 @@ export function createSteppingPathMesh(): THREE.Group {
 export function createOakTreeMesh(): THREE.Group {
   const group = new THREE.Group();
   const trunkMat = new THREE.MeshStandardMaterial({
+    name: 'trunkMat',
     color: '#734e34',
     roughness: 0.86,
     flatShading: true,
   });
   const darkBarkMat = new THREE.MeshStandardMaterial({
+    name: 'darkBarkMat',
     color: '#5c3d27',
     roughness: 0.9,
     flatShading: true,
@@ -1496,6 +1538,7 @@ export function createOakTreeMesh(): THREE.Group {
   ];
   puffs.forEach((p) => {
     const mat = new THREE.MeshStandardMaterial({
+      name: 'mat',
       color: greens[p.c],
       roughness: 0.78,
       flatShading: true,
@@ -1514,15 +1557,18 @@ export function createOakTreeMesh(): THREE.Group {
 export function createPineTreeMesh(snowCapped = false): THREE.Group {
   const group = new THREE.Group();
   const trunkMat = new THREE.MeshStandardMaterial({
+    name: 'trunkMat',
     color: '#63422b',
     roughness: 0.88,
     flatShading: true,
   });
   const coneNutMat = new THREE.MeshStandardMaterial({
+    name: 'coneNutMat',
     color: '#4a2f1d',
     roughness: 0.85,
   });
   const snowMat = new THREE.MeshStandardMaterial({
+    name: 'snowMat',
     color: '#f2f8fc',
     roughness: 0.65,
     flatShading: true,
@@ -1602,11 +1648,13 @@ export function createPineTreeMesh(snowCapped = false): THREE.Group {
 export function createPalmTreeMesh(): THREE.Group {
   const group = new THREE.Group();
   const trunkMat = new THREE.MeshStandardMaterial({
+    name: 'trunkMat',
     color: '#9c734e',
     roughness: 0.85,
     flatShading: true,
   });
   const ringMat = new THREE.MeshStandardMaterial({
+    name: 'ringMat',
     color: '#7d5938',
     roughness: 0.88,
     flatShading: true,
@@ -1644,11 +1692,13 @@ export function createPalmTreeMesh(): THREE.Group {
   crown.position.set(curX + 0.002, curY + 0.003, 0);
 
   const frondMat = new THREE.MeshStandardMaterial({
+    name: 'frondMat',
     color: '#6ec454',
     roughness: 0.72,
     flatShading: true,
   });
   const frondAltMat = new THREE.MeshStandardMaterial({
+    name: 'frondAltMat',
     color: '#56ab40',
     roughness: 0.75,
     flatShading: true,
@@ -1696,6 +1746,7 @@ export function createPalmTreeMesh(): THREE.Group {
 
   // Cluster of 4 coconuts nestled under the fronds
   const cocoMat = new THREE.MeshStandardMaterial({
+    name: 'cocoMat',
     color: '#573a22',
     roughness: 0.8,
   });
@@ -1714,15 +1765,18 @@ export function createPalmTreeMesh(): THREE.Group {
 export function createFlowerClusterMesh(): THREE.Group {
   const group = new THREE.Group();
   const stemMat = new THREE.MeshStandardMaterial({
+    name: 'stemMat',
     color: '#4f9c49',
     roughness: 0.8,
   });
   const leafMat = new THREE.MeshStandardMaterial({
+    name: 'leafMat',
     color: '#5eb352',
     roughness: 0.78,
     flatShading: true,
   });
   const pollenMat = new THREE.MeshStandardMaterial({
+    name: 'pollenMat',
     color: '#ffcf33',
     roughness: 0.5,
   });
@@ -1770,6 +1824,7 @@ export function createFlowerClusterMesh(): THREE.Group {
     headGroup.add(center);
 
     const petalMat = new THREE.MeshStandardMaterial({
+      name: 'petalMat',
       color: petalColors[i % petalColors.length],
       roughness: 0.58,
       flatShading: true,
@@ -1808,21 +1863,25 @@ export function createSailboatMesh(variantIdx: number): {
   const hullGroup = new THREE.Group();
 
   const hullMat = new THREE.MeshStandardMaterial({
+    name: 'hullMat',
     color: '#754829',
     roughness: 0.78,
     flatShading: true,
   });
   const darkWoodMat = new THREE.MeshStandardMaterial({
+    name: 'darkWoodMat',
     color: '#54321b',
     roughness: 0.82,
     flatShading: true,
   });
   const trimMat = new THREE.MeshStandardMaterial({
+    name: 'trimMat',
     color: '#f7f0e1',
     roughness: 0.72,
     flatShading: true,
   });
   const ropeMat = new THREE.MeshStandardMaterial({
+    name: 'ropeMat',
     color: '#cfb482',
     roughness: 0.88,
   });
@@ -1948,6 +2007,7 @@ export function createSailboatMesh(variantIdx: number): {
   // Pastel canvas mainsail + foresail jib + masthead pennant
   const sailColor = SAIL_PALETTES[variantIdx % SAIL_PALETTES.length];
   const sailMat = new THREE.MeshStandardMaterial({
+    name: 'sailMat',
     color: sailColor,
     roughness: 0.72,
     side: THREE.DoubleSide,
@@ -1999,6 +2059,7 @@ export function createSailboatMesh(variantIdx: number): {
 
   // Tiny brass bow lantern that glows warm amber at night
   const lanternMat = new THREE.MeshStandardMaterial({
+    name: 'lanternMat',
     color: '#fff4c2',
     emissive: new THREE.Color('#ffba42'),
     emissiveIntensity: 0.3,
@@ -2030,36 +2091,43 @@ export function createWoodenDockMesh(isBridge = false): {
   const windowMaterials: THREE.MeshStandardMaterial[] = [];
 
   const woodMat = new THREE.MeshStandardMaterial({
+    name: 'woodMat',
     color: '#8f6340',
     roughness: 0.85,
     flatShading: true,
   });
   const plankAltMat = new THREE.MeshStandardMaterial({
+    name: 'plankAltMat',
     color: '#a3754f',
     roughness: 0.84,
     flatShading: true,
   });
   const darkWoodMat = new THREE.MeshStandardMaterial({
+    name: 'darkWoodMat',
     color: '#69452a',
     roughness: 0.88,
     flatShading: true,
   });
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#8c8881',
     roughness: 0.9,
     flatShading: true,
   });
   const ironMat = new THREE.MeshStandardMaterial({
+    name: 'ironMat',
     color: '#2e3238',
     metalness: 0.55,
     roughness: 0.45,
   });
   const ropeMat = new THREE.MeshStandardMaterial({
+    name: 'ropeMat',
     color: '#cfb482',
     roughness: 0.88,
   });
 
   const lanternMat = new THREE.MeshStandardMaterial({
+    name: 'lanternMat',
     color: '#fff4c2',
     emissive: new THREE.Color('#ffba42'),
     emissiveIntensity: 0.35,
@@ -2325,25 +2393,30 @@ export function createSwanDuckFlockMesh(): {
   const rippleRings: THREE.Mesh[] = [];
 
   const whitePlumageMat = new THREE.MeshStandardMaterial({
+    name: 'whitePlumageMat',
     color: '#fdfbf7',
     roughness: 0.65,
     flatShading: true,
   });
   const wingFeatherMat = new THREE.MeshStandardMaterial({
+    name: 'wingFeatherMat',
     color: '#f4efe6',
     roughness: 0.68,
     flatShading: true,
   });
   const cygnetMat = new THREE.MeshStandardMaterial({
+    name: 'cygnetMat',
     color: '#f7eed7',
     roughness: 0.72,
     flatShading: true,
   });
   const beakMat = new THREE.MeshStandardMaterial({
+    name: 'beakMat',
     color: '#f08324',
     roughness: 0.5,
   });
   const darkMat = new THREE.MeshStandardMaterial({
+    name: 'darkMat',
     color: '#24201d',
     roughness: 0.4,
   });
@@ -2541,11 +2614,13 @@ export function createCampfireMesh(): {
   const group = new THREE.Group();
 
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#87837c',
     roughness: 0.9,
     flatShading: true,
   });
   const darkStoneMat = new THREE.MeshStandardMaterial({
+    name: 'darkStoneMat',
     color: '#6e6a64',
     roughness: 0.92,
     flatShading: true,
@@ -2578,10 +2653,12 @@ export function createCampfireMesh(): {
   group.add(coalBed);
 
   const logMat = new THREE.MeshStandardMaterial({
+    name: 'logMat',
     color: '#5e3c23',
     roughness: 0.88,
   });
   const benchLogMat = new THREE.MeshStandardMaterial({
+    name: 'benchLogMat',
     color: '#785032',
     roughness: 0.85,
     flatShading: true,
@@ -2615,6 +2692,7 @@ export function createCampfireMesh(): {
 
   // Rustic wooden tripod cooking frame + hanging cast-iron kettle pot over the fire
   const ironMat = new THREE.MeshStandardMaterial({
+    name: 'ironMat',
     color: '#282a2e',
     metalness: 0.6,
     roughness: 0.45,
@@ -2705,15 +2783,18 @@ export function createHotAirBalloonMesh(variantIdx: number): {
   const group = new THREE.Group();
 
   const basketMat = new THREE.MeshStandardMaterial({
+    name: 'basketMat',
     color: '#9c6f44',
     roughness: 0.86,
     flatShading: true,
   });
   const leatherRimMat = new THREE.MeshStandardMaterial({
+    name: 'leatherRimMat',
     color: '#634126',
     roughness: 0.78,
   });
   const sandbagMat = new THREE.MeshStandardMaterial({
+    name: 'sandbagMat',
     color: '#d9c49a',
     roughness: 0.88,
   });
@@ -2736,6 +2817,7 @@ export function createHotAirBalloonMesh(variantIdx: number): {
 
   // 4 rigging lines + corner ballast sandbags
   const ropeMat = new THREE.MeshStandardMaterial({
+    name: 'ropeMat',
     color: '#5c432c',
     roughness: 0.8,
   });
@@ -2768,6 +2850,7 @@ export function createHotAirBalloonMesh(variantIdx: number): {
   group.add(throatRing);
 
   const burnerMat = new THREE.MeshStandardMaterial({
+    name: 'burnerMat',
     color: '#fff3b8',
     emissive: new THREE.Color('#ff9d2e'),
     emissiveIntensity: 1.4,
@@ -2826,6 +2909,7 @@ export function createHotAirBalloonMesh(variantIdx: number): {
 
   // Decorative gold equator band & top crown cap on the envelope
   const goldTrimMat = new THREE.MeshStandardMaterial({
+    name: 'goldTrimMat',
     color: '#f2c968',
     roughness: 0.45,
     metalness: 0.35,
@@ -2857,25 +2941,30 @@ export function createStoneWatchtowerMesh(): {
   const windowMaterials: THREE.MeshStandardMaterial[] = [];
 
   const stoneMat = new THREE.MeshStandardMaterial({
+    name: 'stoneMat',
     color: '#918d86',
     roughness: 0.88,
     flatShading: true,
   });
   const darkStoneMat = new THREE.MeshStandardMaterial({
+    name: 'darkStoneMat',
     color: '#78746d',
     roughness: 0.9,
     flatShading: true,
   });
   const slateRoofMat = new THREE.MeshStandardMaterial({
+    name: 'slateRoofMat',
     color: '#4c5d78',
     roughness: 0.68,
     flatShading: true,
   });
   const woodMat = new THREE.MeshStandardMaterial({
+    name: 'woodMat',
     color: '#5e3e26',
     roughness: 0.82,
   });
   const brassMat = new THREE.MeshStandardMaterial({
+    name: 'brassMat',
     color: '#d4af63',
     metalness: 0.65,
     roughness: 0.3,
@@ -2992,6 +3081,7 @@ export function createStoneWatchtowerMesh(): {
 
   // Glowing lancet windows on main tower & side bartizan
   const winMat = new THREE.MeshStandardMaterial({
+    name: 'winMat',
     color: '#fff3c4',
     emissive: new THREE.Color('#ffae38'),
     emissiveIntensity: 0.3,
@@ -3059,10 +3149,12 @@ export function createBeehiveMesh(): {
   const group = new THREE.Group();
 
   const woodMat = new THREE.MeshStandardMaterial({
+    name: 'woodMat',
     color: '#8c623d',
     roughness: 0.85,
   });
   const darkSlotMat = new THREE.MeshStandardMaterial({
+    name: 'darkSlotMat',
     color: '#26180d',
     roughness: 0.9,
   });
@@ -3162,10 +3254,12 @@ export function createBeehiveMesh(): {
   butterflySwarm.position.y = 0.048;
 
   const darkBodyMat = new THREE.MeshStandardMaterial({
+    name: 'darkBodyMat',
     color: '#2e2621',
     roughness: 0.7,
   });
   const beeGoldMat = new THREE.MeshStandardMaterial({
+    name: 'beeGoldMat',
     color: '#f5b82e',
     roughness: 0.55,
   });
@@ -3290,11 +3384,13 @@ export function createLanternPostMesh(): {
   group.add(cobbleGroup);
 
   const ironMat = new THREE.MeshStandardMaterial({
+    name: 'ironMat',
     color: '#2c3038',
     roughness: 0.5,
     metalness: 0.5,
   });
   const brassMat = new THREE.MeshStandardMaterial({
+    name: 'brassMat',
     color: '#d9b15b',
     metalness: 0.65,
     roughness: 0.3,
@@ -3348,6 +3444,7 @@ export function createLanternPostMesh(): {
   group.add(scrollBrace);
 
   const lanternMat = new THREE.MeshStandardMaterial({
+    name: 'lanternMat',
     color: '#fff5c8',
     emissive: new THREE.Color('#ffba3b'),
     emissiveIntensity: 0.35,
@@ -3413,6 +3510,7 @@ export function createRainbowArchMesh(): THREE.Group {
 
   // Soft white cloud anchor puffs at both feet of the rainbow arch
   const cloudFootMat = new THREE.MeshStandardMaterial({
+    name: 'cloudFootMat',
     color: '#ffffff',
     roughness: 0.85,
     flatShading: true,
@@ -3519,42 +3617,51 @@ export function createVillagerMesh(colorIdx: number): {
 
   const tunicColor = VILLAGER_COLORS[colorIdx % VILLAGER_COLORS.length];
   const tunicMat = new THREE.MeshStandardMaterial({
+    name: 'tunicMat',
     color: tunicColor,
     roughness: 0.72,
     flatShading: true,
   });
   const trouserMat = new THREE.MeshStandardMaterial({
+    name: 'trouserMat',
     color: TROUSER_COLORS[colorIdx % TROUSER_COLORS.length],
     roughness: 0.8,
     flatShading: true,
   });
   const bootMat = new THREE.MeshStandardMaterial({
+    name: 'bootMat',
     color: '#3b2618',
     roughness: 0.78,
   });
   const skinMat = new THREE.MeshStandardMaterial({
+    name: 'skinMat',
     color: '#f7d2b5',
     roughness: 0.65,
   });
   const cheekMat = new THREE.MeshStandardMaterial({
+    name: 'cheekMat',
     color: '#f29488',
     roughness: 0.7,
   });
   const hairMat = new THREE.MeshStandardMaterial({
+    name: 'hairMat',
     color: HAIR_COLORS[colorIdx % HAIR_COLORS.length],
     roughness: 0.82,
     flatShading: true,
   });
   const creamClothMat = new THREE.MeshStandardMaterial({
+    name: 'creamClothMat',
     color: '#fcf7eb',
     roughness: 0.75,
     flatShading: true,
   });
   const beltMat = new THREE.MeshStandardMaterial({
+    name: 'beltMat',
     color: '#4f3522',
     roughness: 0.75,
   });
   const buckleMat = new THREE.MeshStandardMaterial({
+    name: 'buckleMat',
     color: '#e5bc57',
     metalness: 0.65,
     roughness: 0.3,
@@ -3702,6 +3809,7 @@ export function createVillagerMesh(colorIdx: number): {
 
   // Glossy dark eyes + rosy cheeks
   const eyeMat = new THREE.MeshStandardMaterial({
+    name: 'eyeMat',
     color: '#1f1916',
     roughness: 0.3,
   });
@@ -3758,6 +3866,7 @@ export function createVillagerMesh(colorIdx: number): {
   if (hatStyle === 0) {
     // Straw Sunhat with colored ribbon band
     const strawMat = new THREE.MeshStandardMaterial({
+      name: 'strawMat',
       color: '#edd495',
       roughness: 0.82,
     });
@@ -3830,25 +3939,30 @@ export function createSheepMesh(): {
   inner.scale.setScalar(1.18);
 
   const woolMat = new THREE.MeshStandardMaterial({
+    name: 'woolMat',
     color: '#fcfaf2',
     roughness: 0.9,
     flatShading: true,
   });
   const woolWarmMat = new THREE.MeshStandardMaterial({
+    name: 'woolWarmMat',
     color: '#f5efe1',
     roughness: 0.92,
     flatShading: true,
   });
   const darkMat = new THREE.MeshStandardMaterial({
+    name: 'darkMat',
     color: '#38302a',
     roughness: 0.82,
     flatShading: true,
   });
   const hoofMat = new THREE.MeshStandardMaterial({
+    name: 'hoofMat',
     color: '#1f1a17',
     roughness: 0.7,
   });
   const noseMat = new THREE.MeshStandardMaterial({
+    name: 'noseMat',
     color: '#e89b96',
     roughness: 0.65,
   });
@@ -4003,6 +4117,7 @@ export function createPuffyCloudMesh(isSnow = false): {
 } {
   const group = new THREE.Group();
   const cloudMat = new THREE.MeshStandardMaterial({
+    name: 'cloudMat',
     color: isSnow ? '#e8f4ff' : '#ffffff',
     roughness: 0.88,
     metalness: 0.0,
@@ -4011,6 +4126,7 @@ export function createPuffyCloudMesh(isSnow = false): {
     opacity: 0.96,
   });
   const underCloudMat = new THREE.MeshStandardMaterial({
+    name: 'underCloudMat',
     color: isSnow ? '#cce4fc' : '#e6eef7',
     roughness: 0.92,
     metalness: 0.0,
@@ -4045,6 +4161,7 @@ export function createPuffyCloudMesh(isSnow = false): {
   // Subtle icy crystal crown on Snow Clouds
   if (isSnow) {
     const crystalMat = new THREE.MeshStandardMaterial({
+      name: 'crystalMat',
       color: '#ffffff',
       emissive: new THREE.Color('#bfe3ff'),
       emissiveIntensity: 0.35,
