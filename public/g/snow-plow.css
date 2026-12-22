@@ -1259,6 +1259,12 @@ body.ui-hidden:not(.hud-hidden) #show-ui-pill:hover {
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
+/* Đã bấm nhưng game còn đang tải. */
+.deploy-btn[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .deploy-btn:hover {
   background: rgba(28, 36, 56, 0.86);
   border-color: rgba(245, 212, 135, 0.85);

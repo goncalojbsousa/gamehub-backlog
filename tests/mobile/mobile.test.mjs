@@ -399,5 +399,27 @@ if (ENGINES.includes('chromium')) {
                 }
             });
         }
+
+        // 22/12/2026: CI đỏ vì cú bấm rơi vào lúc nút đã hiện mà script chưa tải xong, và bị mất.
+        test('bấm "Bắt đầu" khi game còn đang tải: vẫn vào lượt, một lần', { timeout: 60_000 }, async () => {
+            const { page, context, errors } = await phonePage(browser, PHONES[2]);
+            try {
+                let release;
+                const held = new Promise((resolve) => (release = resolve));
+                await page.route('**/g/snow-plow.js', async (r) => {
+                    await held;
+                    await r.continue();
+                });
+                await page.goto(`${BASE}/g/snow-plow.html`, { waitUntil: 'commit', timeout: 30_000 });
+                await page.click('#start-mission-btn');
+                assert.equal(await page.getAttribute('#start-mission-btn', 'aria-busy'), 'true', 'nút cho biết đang tải');
+                release();
+                await page.waitForFunction(() => document.body.classList.contains('round-on'), null, { timeout: 30_000 });
+                assert.equal(await page.getAttribute('#start-mission-btn', 'aria-busy'), null);
+                assert.deepEqual(errors, []);
+            } finally {
+                await context.close();
+            }
+        });
     });
 }
