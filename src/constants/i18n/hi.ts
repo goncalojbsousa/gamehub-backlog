@@ -2229,8 +2229,6 @@ const hi: Catalogue = {
         "क्रिसमस का मौसम 2026",
     "event.xmas.subtitle":
         "18 से 31 दिसंबर तक 14 दिन, हर दिन एक चुना हुआ गेम। अपने दोस्तों के समूह के साथ खेलें और क्रिसमस का मौसम 2026 बैज पाएँ।",
-    "event.phase.upcoming":
-        "{n} दिन में शुरू",
     "event.phase.live":
         "अभी चल रहा है",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const hi: Catalogue = {
         "राउंड शुरू होने पर G9K.roundStart() और ख़त्म होने पर G9K.roundEnd(score) कॉल करें। फ़ाइल:",
     "season.playToday":
         "आज की चुनौती खेलें",
-    "season.nextIn":
-        "अगला गेम {time} में खुलेगा",
-    "season.startsIn":
-        "{time} में शुरू",
+    "season.nextAtMidnight":
+        "नया गेम आधी रात को (वियतनाम समय)",
+    "season.startsAtMidnight":
+        "आधी रात को शुरू (वियतनाम समय)",
     "season.startsInDays":
-        "{d} दिन {time} में शुरू",
+        "{d} दिन में शुरू",
     "season.badgeLeft":
         "बैज पाने के लिए {n} दिन और",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const hi: Catalogue = {
         "पंखुड़ियाँ गिरने दें",
     "season.seeCalendar":
         "14 दिन का कैलेंडर देखें",
-    "season.giftHint":
-        "{time} में खुलेगा",
     "nav.events":
         "इवेंट",
     "events.title":
@@ -5098,8 +5094,6 @@ const hi: Catalogue = {
         "मुफ़्त। इनाम सिर्फ़ बैज और सजावट हैं; जो पूरा करे, सबको मिलते हैं। देर रात जागने की ज़रूरत नहीं।",
     "love.phase.live":
         "अभी चल रहा है",
-    "love.phase.locked":
-        "खुलने में",
     "love.phase.past":
         "समाप्त",
     "love.ship.me":
