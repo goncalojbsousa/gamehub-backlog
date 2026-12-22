@@ -272,7 +272,7 @@ export function jamScores(entries: readonly JamMetrics[], minPlayers: number): J
 /**
  * §6, §6a · The awards. first: highest jam score. data ("Người chơi thương nhất"): highest data score.
  * votes ("Người chơi chọn"): most valid votes. judges ("Giám khảo chọn"): the two highest judges' marks
- * among games with no other award, under the player threshold too. One game may hold the first three together.
+ * of all, under the player threshold too. One game may hold several awards (owner, 22/12/2026).
  */
 export const JAM_AWARDS = ['first', 'data', 'votes', 'judges'] as const;
 export type JamAward = (typeof JAM_AWARDS)[number];
@@ -308,8 +308,7 @@ export function jamAwards(entries: readonly AwardEntry[]): Map<string, JamAward[
     give(best(ranked, (e) => e.finalScore)[0], 'first');
     give(best(ranked, (e) => e.metricsScore)[0], 'data');
     give(best(entries, (e) => e.votes)[0], 'votes');
-    const free = entries.filter((e) => !won.has(e.id));
-    for (const e of best(free, (x) => x.judgeScore).slice(0, JUDGES_PICKS)) give(e, 'judges');
+    for (const e of best(entries, (x) => x.judgeScore).slice(0, JUDGES_PICKS)) give(e, 'judges');
     return won;
 }
 

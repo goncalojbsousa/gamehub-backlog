@@ -220,7 +220,7 @@ test('awards: nothing until published, then the valid votes and the locked marks
         update "GameJam" set "scoredAt" = now(), "publishedAt" = now(), "publishedById" = '${ADMIN}' where slug = '${JAM}';
         set session_replication_role = origin;`);
     const results = (await readJamResults(JAM))!;
-    assert.deepEqual(results.winners.map((w) => [w.gameSlug, w.studio, w.awards]).sort(), [['st-one00001', 'Một', ['first', 'data', 'votes']], ['st-two00001', 'Hai', ['judges']]]);
+    assert.deepEqual(results.winners.map((w) => [w.gameSlug, w.studio, w.awards]).sort(), [['st-one00001', 'Một', ['first', 'data', 'votes', 'judges']], ['st-two00001', 'Hai', ['judges']]]);
     assert.deepEqual(results.votes, { [E1]: 1 });
     // A vote set aside does not count.
     await db.exec(`set session_replication_role = replica; update "JamVote" set "voidedAt" = now(); set session_replication_role = origin;`);

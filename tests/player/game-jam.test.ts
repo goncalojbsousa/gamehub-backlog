@@ -224,18 +224,18 @@ test('jam: the awards of §6 and §6a, the same for everyone', () => {
     const won = jamAwards([
         e('a', { finalScore: 90, metricsScore: 70, judgeScore: 99, votes: 3 }),
         e('b', { finalScore: 80, metricsScore: 95, judgeScore: 60 }),
+        // Under 100 players: no data rank, still the judges' to pick, with or without another award.
         e('c', { ranked: false, judgeScore: 88, votes: 9 }),
-        // Under 100 players: no data rank, still the judges' to pick.
         e('d', { ranked: false, judgeScore: 85 }),
         e('f', { finalScore: 50, metricsScore: 50, judgeScore: 80 }),
         e('g', { finalScore: 40, metricsScore: 40, judgeScore: 79 }),
     ]);
-    assert.deepEqual(Object.fromEntries(won), { a: ['first'], b: ['data'], c: ['votes'], d: ['judges'], f: ['judges'] });
+    assert.deepEqual(Object.fromEntries(won), { a: ['first', 'judges'], b: ['data'], c: ['votes', 'judges'] });
     // One game may hold several; nobody wins with nothing; ties go to the higher jam score, then the id.
     assert.deepEqual(jamAwards([e('x', { finalScore: 1, metricsScore: 1, votes: 1 })]).get('x'), ['first', 'data', 'votes']);
     assert.equal(jamAwards([e('x'), e('y', { ranked: false })]).size, 0);
     assert.deepEqual([...jamAwards([e('z', { votes: 5 }), e('y', { votes: 5 }), e('x', { votes: 5, finalScore: 10 })])].filter(([, a]) => a.includes('votes')).map(([id]) => id), ['x']);
-    assert.deepEqual(awardOrder(['n', 'd', 'a'], (id) => won.get(id) ?? []), ['a', 'd', 'n']);
+    assert.deepEqual(awardOrder(['n', 'c', 'a'], (id) => won.get(id) ?? []), ['a', 'c', 'n']);
 });
 
 test('jam: winners stay on the home page 14 days (first) and 7 days (players), from the day the results are out', () => {

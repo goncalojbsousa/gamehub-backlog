@@ -213,8 +213,8 @@ Không có migration mới.
 
 - **Link chơi thử riêng (§5):** `/studio/preview/<mã bài gửi>`, mở từ trang Studio (nút "Chơi thử riêng" và "Sao chép link chơi thử"). Chỉ thành viên studio và admin mở được; người khác thấy "không tìm thấy". Chạy bản đang chờ duyệt, rồi tới bản đang lên kệ. Link gốc của game nằm ở máy chủ của studio, nên ai có link gốc thì vẫn mở được.
 - **Giải (§6, §6a):** tự tính khi đã công bố và tới ngày kết quả, luật ở `jamAwards` trong `src/lib/jams/rules.ts`.
-  - Giải Nhất: điểm cuối cao nhất. Người chơi thương nhất: điểm số liệu cao nhất. Người chơi chọn: nhiều phiếu hợp lệ nhất. Một game có thể giữ cả ba.
-  - Giám khảo chọn: hai bài có điểm giám khảo cao nhất trong các bài **chưa có giải nào**, kể cả bài dưới 100 người chơi.
+  - Giải Nhất: điểm cuối cao nhất. Người chơi thương nhất: điểm số liệu cao nhất. Người chơi chọn: nhiều phiếu hợp lệ nhất.
+  - Giám khảo chọn: hai bài có điểm giám khảo cao nhất, kể cả bài đã có giải khác và bài dưới 100 người chơi. Một game có thể giữ nhiều giải (chủ dự án chọn 22/12/2026).
   - Bằng nhau thì xét điểm cuối, điểm giám khảo, điểm chủ đề. Bài thắng bị admin ẩn thì rời trang, không bài nào thế chỗ.
   - Hiện ở: lưới bài và kệ của hội (bài thắng đứng đầu, kèm số phiếu), thẻ đầu trang chủ (Giải Nhất 14 ngày, hai giải người chơi 7 ngày, tính từ ngày kết quả hiện ra), trang của game, trang Studio.
 
