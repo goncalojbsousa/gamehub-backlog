@@ -1,6 +1,6 @@
 # 83 · Chip Nối Mạch Carbon (Chip Builds Carbon Chains): nối chất hữu cơ và polymer
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và tên**. Có một migration, **chưa áp lên Supabase**. Kiến thức **chờ tiến sĩ xác nhận**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7).
+Trạng thái (22/12/2026): xong bản đầu. **Chủ dự án đã duyệt ảnh và tên** (22/12/2026, phiên cha báo lại). Có một migration, **chưa áp lên Supabase**. Kiến thức **chờ tiến sĩ xác nhận**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7).
 
 | | |
 | --- | --- |
@@ -10,7 +10,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Kỹ năng | LOGIC (đủ bốn liên kết), phụ MEMORY (nhớ cấu tạo) |
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1) đã có sẵn |
 
-**Tên đề xuất:** (1) **Chip Nối Mạch Carbon** / Chip Builds Carbon Chains, đang dùng; (2) Chip Xâu Chuỗi Phân Tử / Chip Strings Molecules; (3) Chip Mở Xưởng Polymer / Chip's Polymer Workshop.
+**Tên đã duyệt:** **Chip Nối Mạch Carbon** / Chip Builds Carbon Chains. Hai tên không chọn: Chip Xâu Chuỗi Phân Tử / Chip Strings Molecules; Chip Mở Xưởng Polymer / Chip's Polymer Workshop.
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -276,7 +276,7 @@ Tự nhận xét:
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và tên, so với game top như mục 7.
+1. So ảnh với game top như mục 7. Ảnh và tên đã được duyệt.
 2. Tiến sĩ hoá học đọc tài liệu 83b.
 3. Thử với người thật trong 5 phút đầu, trên một điện thoại tầm trung.
 4. Áp migration sau khi gộp.
