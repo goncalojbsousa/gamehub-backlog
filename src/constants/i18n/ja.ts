@@ -6346,6 +6346,8 @@ const ja: Catalogue = {
         "Chip のお絵かきロジック",
     "owngame.g9k-pond-drop.title":
         "Chip のカラフルなしずく観察",
+    "owngame.g9k-molecule-lab.title":
+        "Chip の分子づくり",
     "home.shelf.updated":
         "あなたへのアップデート",
     "home.updated.badge":
@@ -6662,6 +6664,14 @@ const ja: Catalogue = {
         "プレイヤーが選ぶ賞",
     "jam.award.judges":
         "審査員賞",
+    "owngame.g9k-leaf-cell.title":
+        "Chip の葉の細胞たんけん",
+    "owngame.g9k-nerve-path.title":
+        "Chip と神経の道",
+    "owngame.g9k-heart-beat.title":
+        "Chip と心臓のリズム",
+    "owngame.g9k-rice-field.title":
+        "Chip の田んぼのお世話",
     "owngame.g9k-pea-garden.title":
         "Chip のえんどう豆ガーデン",
 };

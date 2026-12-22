@@ -29,7 +29,12 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-courier' in 20270121110000_own_game_chip_courier (docs/nghiep-vu/59-chip-giao-hang.md),
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
- * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md).
+ * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
+ * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
+ * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
+ * 'g9k-nerve-path' in 20261222160800_own_game_nerve_path (docs/nghiep-vu/88-nerve-path.md),
+ * 'g9k-heart-beat' in 20261222160700_own_game_heart_beat (docs/nghiep-vu/87-heart-beat.md),
+ * 'g9k-rice-field' in 20261222185000_own_game_rice_field (docs/nghiep-vu/85-rice-field.md),
  * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md).
  */
 export const ownGames: OwnGame[] = [
@@ -228,6 +233,46 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-leaf-cell',
+        title: 'Chip Thăm Tế Bào Lá',
+        url: '/g/leaf-cell/index.html',
+        image: '/g/covers/leaf-cell.png',
+        description: 'Xây một tế bào lá có thật từ bên trong: lục lạp làm đường ban ngày, ty thể tạo ATP, ribosome dựng protein. Tìm chỗ nghẽn để nới, cất tinh bột cho ban đêm, rồi tự tay chia tế bào. Plant cell biology idle clicker.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-molecule-lab',
+        title: 'Chip Ghép Phân Tử',
+        url: '/g/molecule-lab/index.html',
+        image: '/g/covers/molecule-lab.png',
+        description: 'Kéo các nguyên tử chạm nhau để ghép phân tử đúng hoá trị, cân bằng 13 phản ứng hoá học có thật trên cân hai đĩa, rồi cho bình này làm ra nguyên liệu cho bình kia. Có thí nghiệm pH, kim loại và sổ phòng thí nghiệm. Chemistry lab idle puzzle.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-nerve-path',
+        title: 'Chip Nối Đường Thần Kinh',
+        url: '/g/nerve-path/index.html',
+        image: '/g/covers/nerve-path.png',
+        description: 'Nối đường tín hiệu từ mắt, tai, da tới não, tuỷ sống rồi tới cơ, qua 30 tình huống đời thường: chạm cốc nóng, bắt bóng, dừng đèn đỏ. Chọn đường ngắn, bọc bao myelin đúng chỗ để tín hiệu kịp nhịp. Nervous system connect puzzle.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-heart-beat',
+        title: 'Chip Hoà Cùng Nhịp Đập',
+        url: '/g/heart-beat/index.html',
+        image: '/g/covers/heart-beat.png',
+        description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch. Heart and lungs idle management game.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-rice-field',
+        title: 'Chip Chăm Ruộng Lúa',
+        url: '/g/rice-field/index.html',
+        image: '/g/covers/rice-field.png',
+        description: 'Nuôi một khóm lúa qua 120 ngày, từ hạt nảy mầm tới bông chín: giữ rễ, thân và lá cân nhau, chỉnh mực nước, đọc màu lá để biết cây thiếu đạm, lân hay kali, rồi gặt hạt giống cho vụ sau. Rice plant growing idle game.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-pea-garden',
         title: 'Chip Trồng Vườn Đậu',
         url: '/g/pea-garden/index.html',
@@ -325,6 +370,11 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-forest-reveal': ['CREATIVITY', 'REFLEX'],
     'g9k-grid-reveal': ['LOGIC'],
     'g9k-pond-drop': ['LOGIC', 'MATH'],
+    'g9k-leaf-cell': ['LOGIC', 'MATH'],
+    'g9k-molecule-lab': ['LOGIC', 'MATH'],
+    'g9k-nerve-path': ['LOGIC', 'MATH'],
+    'g9k-heart-beat': ['LOGIC', 'MATH'],
+    'g9k-rice-field': ['LOGIC', 'MATH'],
     'g9k-pea-garden': ['LOGIC', 'MATH'],
 };
 

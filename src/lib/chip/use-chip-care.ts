@@ -54,6 +54,9 @@ const AGE_GATE_META = 'ageGate';
 
 const NO_DAY: DayFacts = { playedMs: 0, highlight: false, newThing: false, limit: 'ok' };
 
+/** The first frame's clock, before mount: noon in Vietnam, so Chip is awake (matches the server render). */
+const FIRST_FRAME = new Date('2026-01-01T05:00:00.000Z');
+
 export function useChipCare(options: { onChipHome: boolean; highlight?: boolean }): ChipCare {
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -63,7 +66,10 @@ export function useChipCare(options: { onChipHome: boolean; highlight?: boolean 
     const [day, setDay] = useState<DayFacts>(NO_DAY);
     const [ready, setReady] = useState(false);
     const [welcome, setWelcome] = useState<Welcome | null>(null);
-    const [now, setNow] = useState(() => new Date());
+    // Null until mounted: a page built at 20:59 and opened at 21:01 must render the same first frame
+    // on server and client (React #418), so the clock is read only after hydration.
+    const [clock, setNow] = useState<Date | null>(null);
+    const now = clock ?? FIRST_FRAME;
     const metaRef = useRef(meta);
     metaRef.current = meta;
     const persistent = identity !== null && !identity.ephemeral;
@@ -71,6 +77,7 @@ export function useChipCare(options: { onChipHome: boolean; highlight?: boolean 
 
     // A clock for night and wake-up, once a minute.
     useEffect(() => {
+        setNow(new Date());
         const t = window.setInterval(() => setNow(new Date()), 60_000);
         return () => window.clearInterval(t);
     }, []);
@@ -133,13 +140,13 @@ export function useChipCare(options: { onChipHome: boolean; highlight?: boolean 
 
     // Cầu g9kc_mood: the end screen of own games (chip-kit) reads Chip's mood from here.
     useEffect(() => {
-        if (!ready) return;
+        if (!ready || !clock) return;
         try {
             localStorage.setItem(MOOD_BRIDGE_KEY, moodBridgeValue(day.limit === 'hit' ? 'asleep' : mood, now));
         } catch {
             // Private mode: the kit just goes without.
         }
-    }, [ready, mood, now, day.limit]);
+    }, [ready, clock, mood, now, day.limit]);
 
     const save = useCallback(
         async (next: ChipCareMeta) => {
