@@ -79,7 +79,7 @@ Những chỗ **không giấu được**:
 
 ## 6. Kỹ thuật
 
-- Migration `prisma/migrations/20270122120000_jam_pairwise_judging/migration.sql`. **Chưa áp lên Supabase.** Phải áp **trước** khi gộp mã, vì trang giám khảo và khối hội ở trang admin đọc cột mới.
+- Migration `prisma/migrations/20270122130000_jam_pairwise_judging/migration.sql`. **Chưa áp lên Supabase.** Phải áp **trước** khi gộp mã, vì trang giám khảo và khối hội ở trang admin đọc cột mới.
   - `GameJam`: thêm `judgingMode`, `pairRounds`, `judgingSetById`, `judgingSetAt`.
   - Bảng `JamPair`, RLS bật, không cấp quyền cho `anon`, `authenticated`.
   - Thay thân bốn hàm cũ: `game_jam_guard`, `jam_score_guard`, `jam_compute`, `jam_publish`. Hội "Chấm từng bài" tính ra điểm như trước.

@@ -92,7 +92,7 @@ test('jam: the migration seeds the same dates and limits as the rules', () => {
         assert.ok(seed.includes(v), `seed has ${v}`);
     }
     const all = readdirSync(path.join(root, 'prisma/migrations')).filter((d) => d.includes('jam')).sort();
-    assert.deepEqual(all, ['20261222120000_game_jam', '20270122120000_jam_pairwise_judging'], 'one migration per feature: the jams, then blind judging (doc 79)');
+    assert.deepEqual(all, ['20261222120000_game_jam', '20270122130000_jam_pairwise_judging'], 'one migration per feature: the jams, then blind judging (doc 79)');
 });
 
 test('jam: phases follow Vietnam time', () => {

@@ -1,4 +1,4 @@
--- Chấm jam giấu tên (20270122120000_jam_pairwise_judging, tài liệu 79): mặc định chấm từng bài; chỉ admin đổi cách
+-- Chấm jam giấu tên (20270122130000_jam_pairwise_judging, tài liệu 79): mặc định chấm từng bài; chỉ admin đổi cách
 -- chấm; mỗi giám khảo so mỗi bài đủ số lần, không lặp cặp, không bao giờ gặp bài của studio mình hay bài đã
 -- khai tránh; trả lời rồi thì khoá; công thức điểm; công bố chặn khi có cặp mới hoặc đổi cách chấm.
 do $$
