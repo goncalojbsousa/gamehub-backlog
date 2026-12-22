@@ -12,6 +12,7 @@ import { EMPTY_FACTS } from '../../src/lib/chip-items/unlock';
 import { factsFrom } from '../../src/lib/chip-items/facts';
 import { LEVEL_FLOORS, levelForXp } from '../../src/lib/gamification/rules';
 import { RELEASED_UP_TO, STAGES, viewJourney } from '../../src/lib/journey/stages';
+import { ownGames, playPath } from '../../src/data/own-games';
 import { STATION_COPY_EN, STATION_COPY_VI } from '../../src/app/[lang]/chip/station/copy';
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -31,10 +32,13 @@ function player(o: { xp?: number; journeyXp?: number; games?: number; bests?: nu
 }
 const ALL = { xp: 2500, journeyXp: 2100, games: 5, bests: 5 };
 
-test('nine pieces, one per id, each on an existing page with an English address', () => {
+test('ten pieces, one per id, each on an existing page with an English address', () => {
     assert.deepEqual(PIECES.map((p) => p.id), [...PIECE_IDS]);
     assert.ok(PIECES.length >= 6 && PIECES.length <= 10);
-    for (const p of PIECES) assert.ok(existsSync(path.join(ROOT, 'src/app/[lang]', p.href, 'page.tsx')), `${p.id}: ${p.href}`);
+    for (const p of PIECES) {
+        if (p.id === 'microscope') assert.equal(p.href, playPath('g9k-pond-drop'), 'Giọt Nước Ao, at its public address');
+        else assert.ok(existsSync(path.join(ROOT, 'src/app/[lang]', p.href, 'page.tsx')), `${p.id}: ${p.href}`);
+    }
     assert.ok(existsSync(path.join(ROOT, 'src/app/[lang]/events/sky/[id]/page.tsx')));
 });
 
@@ -75,7 +79,7 @@ test('each piece is mended exactly at its mark, and "left" is the true distance'
     }
 });
 
-test('a mended piece never breaks again: every number only adds pieces, all the way to nine', () => {
+test('a mended piece never breaks again: every number only adds pieces, all the way to ten', () => {
     let before: string[] = [];
     for (let k = 0; k <= 60; k++) {
         const f = player({ xp: k * 45, journeyXp: k * 40, games: Math.floor(k / 4), bests: Math.floor(k / 6) });
@@ -89,6 +93,17 @@ test('a mended piece never breaks again: every number only adds pieces, all the 
     }
     assert.equal(before.length, PIECES.length);
     assert.equal(nextPiece(player(ALL)), null);
+});
+
+test('the microscope and the telescope: a drop of water and the sky, and the kit’s small telescope mends the second', () => {
+    assert.ok(ownGames.some((g) => g.id === 'g9k-pond-drop'));
+    assert.deepEqual(mendedIds(player({ games: 3 })), ['lights', 'microscope']);
+    const scope = PIECES.find((p) => p.id === 'telescope')!;
+    const three = { ...player({ games: 1 }), asksDone: 3 };
+    assert.ok(!isMended(scope, { ...three, asksDone: 2 }));
+    assert.ok(isMended(scope, three));
+    assert.equal(leftOf(scope, three).n, 0);
+    for (const c of [STATION_COPY_VI, STATION_COPY_EN]) assert.match(c.pair, /giọt nước|drop of water/);
 });
 
 test('the station reads the player’s own ship, whose percent cannot fall when a group grows', () => {

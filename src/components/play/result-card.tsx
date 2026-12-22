@@ -30,6 +30,8 @@ const ChipNavigator = dynamic(() => import('@/src/components/play/chip-navigator
     ssr: false,
     loading: () => <div className="mt-4 min-h-[4.5rem] rounded-xl bg-color_sec" aria-hidden />,
 });
+// The level-up screen (doc 75 §9): only with this card, so never while a round is played.
+const LevelUpHost = dynamic(() => import('@/src/components/chip-ask/level-up-host').then((m) => m.LevelUpHost), { ssr: false });
 const NAVI_LINE_ID = 'chip-navigator-line';
 
 /** What Chip hoa tiêu needs from the play screen (read when the round ends). */
@@ -139,6 +141,7 @@ export function ResultCard(props: ResultCardProps) {
     const shownLine = early?.kind === 'record' && line?.kind === 'toBest' ? null : line;
 
     return (
+        <>
         <div
             data-testid="result-card"
             data-size={big ? 'big' : 'light'}
@@ -365,5 +368,7 @@ export function ResultCard(props: ResultCardProps) {
                 ) : null}
             </div>
         </div>
+        <LevelUpHost />
+        </>
     );
 }

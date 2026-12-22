@@ -14,17 +14,20 @@
 import { ITEMS, type Unlock } from '../chip-items/catalog';
 import { unlockProgress, type ItemFacts } from '../chip-items/unlock';
 import { LEVEL_FLOORS } from '../gamification/rules';
+import { KIT_ASKS } from './asks';
 import { stageTarget } from '../journey/stages';
 
 /** The marks a piece may use: only numbers that never go down, and no streak. */
 export type StationMark = Extract<Unlock, { kind: 'level' | 'stagePercent' | 'stageDone' | 'games' | 'bests' }>;
 
-export const PIECE_IDS = ['lights', 'radio', 'telescope', 'workbench', 'window', 'orrery', 'records', 'star-map', 'car-bay'] as const;
+export const PIECE_IDS = ['lights', 'radio', 'microscope', 'telescope', 'workbench', 'window', 'orrery', 'records', 'star-map', 'car-bay'] as const;
 export type PieceId = (typeof PIECE_IDS)[number];
 
 export interface PieceDef {
     id: PieceId;
     mark: StationMark;
+    /** A second way in: the small telescope of the starter kit mends the telescope (§8). */
+    also?: Extract<Unlock, { kind: 'asks' }>;
     /** The Game9K page behind the piece. The telescope's is the next sky event when there is one. */
     href: string;
     /**
@@ -38,11 +41,13 @@ export interface PieceDef {
 
 export const ROOM = { w: 800, h: 600 } as const;
 
-/** Order on the page. Every mark can be reached with the stages released today (RELEASED_UP_TO = 2). */
+/** Order on the page. Ten is the most the room holds. Every mark can be reached with the stages released today (RELEASED_UP_TO = 2). */
 export const PIECES: readonly PieceDef[] = [
     { id: 'lights', mark: { kind: 'games', count: 1 }, href: '/daily', opens: 'shortcut', box: [60, 0, 130, 130] },
     { id: 'radio', mark: { kind: 'level', level: 2 }, href: '/friends', opens: 'shortcut', box: [40, 160, 140, 120] },
-    { id: 'telescope', mark: { kind: 'games', count: 5 }, href: '/events', opens: 'shortcut', box: [612, 210, 170, 220] },
+    // The two ends of the scale: a drop of water, and the whole Solar System.
+    { id: 'microscope', mark: { kind: 'games', count: 3 }, href: '/play/g9k-pond-drop', opens: 'shortcut', box: [508, 312, 104, 128] },
+    { id: 'telescope', mark: { kind: 'games', count: 5 }, also: { kind: 'asks', count: KIT_ASKS }, href: '/events', opens: 'shortcut', box: [612, 210, 170, 220] },
     { id: 'workbench', mark: { kind: 'stagePercent', stage: 1, percent: 25 }, href: '/chip/garage', opens: 'real', box: [20, 300, 230, 150] },
     { id: 'window', mark: { kind: 'level', level: 3 }, href: '/journey/sky', opens: 'shortcut', box: [230, 26, 340, 190] },
     { id: 'orrery', mark: { kind: 'stagePercent', stage: 1, percent: 50 }, href: '/journey/system', opens: 'shortcut', box: [24, 456, 180, 134] },
@@ -59,7 +64,7 @@ export interface StationFacts extends ItemFacts {
 }
 
 export function isMended(p: PieceDef, f: ItemFacts): boolean {
-    return unlockProgress(p.mark, f).done;
+    return unlockProgress(p.mark, f).done || Boolean(p.also && unlockProgress(p.also, f).done);
 }
 
 export function mendedIds(f: ItemFacts): PieceId[] {
@@ -121,7 +126,7 @@ export function nextPiece(f: StationFacts): PieceDef | null {
 }
 
 /** Garage items earned at exactly this mark, read from the catalogue so the two never disagree. */
-export function garageItemsAt(mark: StationMark): string[] {
+export function garageItemsAt(mark: Unlock): string[] {
     const key = JSON.stringify(mark);
     return ITEMS.filter((i) => JSON.stringify(i.unlock) === key).map((i) => i.id);
 }
@@ -137,3 +142,17 @@ export function cleanSeen(raw: unknown): PieceId[] {
     const has = new Set(Array.isArray(raw) ? raw : []);
     return PIECE_IDS.filter((id) => has.has(id));
 }
+
+/** What opened on the way from one level to another (the level-up screen, §9): the station's pieces and the Garage's items. */
+export function openedByLevels(from: number, to: number): { pieces: PieceId[]; items: string[] } {
+    const pieces: PieceId[] = [];
+    const items: string[] = [];
+    for (let level = from + 1; level <= to; level++) {
+        for (const p of PIECES) if (p.mark.kind === 'level' && p.mark.level === level) pieces.push(p.id);
+        items.push(...garageItemsAt({ kind: 'level', level }));
+    }
+    return { pieces, items };
+}
+
+/** The Garage items inside the starter kit (§8); the fourth thing is the telescope above. */
+export const KIT_ITEMS: readonly string[] = garageItemsAt({ kind: 'asks', count: KIT_ASKS });

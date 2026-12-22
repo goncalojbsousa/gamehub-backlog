@@ -20,6 +20,8 @@ export function conditionText(c: GarageCopy, item: ItemDef, f: ItemFacts): strin
             return fill(c.unlock.games, { n: u.count });
         case 'bests':
             return fill(c.unlock.bests, { n: u.count });
+        case 'asks':
+            return fill(c.unlock.asks, { n: u.count });
         case 'gameRounds':
             return fill(c.unlock.gameRounds, { n: u.rounds });
         case 'season':

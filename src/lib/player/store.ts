@@ -89,7 +89,7 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
     const started = SEASONAL_EVENTS.filter((e) => today >= e.start);
     const labStarted = today >= ORBIT_LAB_WINDOW.start;
     const jamStarted = today >= JAM_TET_2027.playStartsOn;
-    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps, chipCareDays, jamTet2027Games] = await Promise.all([
+    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps, chipCareDays, jamTet2027Games, challengeDays] = await Promise.all([
         prisma.playerGameStat.count({ where: { playerId } }),
         prisma.xpLedgerEntry.count({ where: { playerId, eventType: 'PERSONAL_BEST' } }),
         prisma.referral.count({ where: { status: 'QUALIFIED', shareLink: { creatorPlayerId: playerId } } }),
@@ -114,6 +114,8 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         jamStarted
             ? prisma.$queryRaw<Array<{ n: number }>>`SELECT app_private.jam_market_games(${playerId}::uuid, ${JAM_TET_2027.slug}) AS n`.then((r) => Number(r[0]?.n ?? 0)).catch(() => 0)
             : Promise.resolve(undefined),
+        // "Chip nhờ" (doc 75): days with the daily challenge done, ever.
+        prisma.playerDay.count({ where: { playerId, challengeDoneAt: { not: null } } }),
     ]);
     // "Mùa Giáng Sinh": chapters done, once the event has started (0 before the migration is applied).
     const signals = today >= SEASON_START ? { loveSeasonChapters: doneCount(await chaptersOfPlayer(playerId).catch(() => [])) } : {};
@@ -124,6 +126,7 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         qualifiedReferrals,
         astroMoments,
         chipCareDays,
+        challengeDays,
         ...(threeBodySteps === undefined ? {} : { threeBodySteps }),
         ...(jamTet2027Games === undefined ? {} : { jamTet2027Games }),
         ...days,

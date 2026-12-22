@@ -310,3 +310,7 @@ Bảng món lắp theo chặng ở mục 3.2 là bảng chuẩn (PM chốt cùng
 | `src/components/chip/garage-entry.tsx`, `src/app/chip/page.tsx` | Thẻ lối vào ở `/chip` |
 | `src/components/journey/hub/home-card.tsx` | Nút "Garage" trên thẻ Hành trình |
 | `src/constants/i18n/*.ts` | 5 khoá mới (`garage.homeCard`, `garage.homeCardLabel`, `chip.garage.*`) × 12 ngôn ngữ |
+
+## 9. Cập nhật 22/12/2026: ba món của Bộ khởi hành 9KShip (tài liệu 75, chờ duyệt ảnh)
+
+Thêm `scarf-voyage` (khăn hành trình, cổ), `decal-ship` (nhãn 9KShip) và `shelf-logbook` (sổ tay hành trình, đồ trưng bày); danh mục nay 41 món. Điều kiện mới `asks`: xong 3 việc Chip nhờ, đếm lại từ số ngày xong thử thách và số mốc Hành trình. Vẫn không giá, không ngẫu nhiên, đã có thì không mất.

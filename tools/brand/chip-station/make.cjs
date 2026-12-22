@@ -53,7 +53,7 @@ const put = (name, w, h, body) => (files[`${name}.svg`] = `<svg xmlns="http://ww
 put('beam', 800, 600, `<defs><radialGradient id="g" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#FEF3C7" stop-opacity="0.55"/><stop offset="1" stop-color="#FEF3C7" stop-opacity="0"/></radialGradient></defs><path d="M96 92H154L420 600H-120Z" fill="url(#g)"/>`);
 {
     const crate = (x, y, s, c) => rect(x, y, s, s, c, 3) + mark(`M${x + 6} ${y + 6}L${x + s - 6} ${y + s - 6}M${x + s - 6} ${y + 6}L${x + 6} ${y + s - 6}`, O, 2.4);
-    put('clutter-1', 800, 600, web(0, 12, 1, 1) + web(800, 12, -1, 1) + shade(590, 440, 46) + crate(548, 372, 62, '#B08968') + crate(556, 324, 48, '#C9A27E'));
+    put('clutter-1', 800, 600, web(0, 12, 1, 1) + web(800, 12, -1, 1) + crate(742, 392, 46, '#B08968') + crate(748, 352, 38, '#C9A27E'));
     // Rags, bolts and a puddle on the floor.
     put(
         'clutter-2',
@@ -92,6 +92,16 @@ put('radio-broken', 140, 120, shelf(5) + p('M98 44L112 28L128 40', 'none', 4) + 
 const tripod = p('M96 112L58 208M96 112L136 208M96 112V204', 'none', 10) + `<path d="M96 112L58 208M96 112L136 208M96 112V204" fill="none" stroke="#B08968" stroke-width="5" stroke-linecap="round"/>`;
 put('telescope', 170, 220, shade(96, 210, 60) + tripod + turn(32, 96, 96, rect(14, 76, 112, 38, '#F8FAFC', 6) + rect(4, 70, 22, 50, '#F97316', 6) + rect(126, 84, 26, 22, '#2563EB', 4) + rect(150, 88, 12, 14, '#64748B', 3, 2.6) + flat(54, 78, 10, 34, '#2563EB') + mark('M34 86H48', '#CBD5E1', 4)) + dot(96, 108, 9, '#FBBF24'));
 put('telescope-broken', 170, 220, shade(92, 210, 66) + p('M100 130L70 206M100 130L138 206', 'none', 10) + `<path d="M100 130L70 206M100 130L138 206" fill="none" stroke="#8D7B68" stroke-width="5" stroke-linecap="round"/>` + turn(-30, 90, 146, rect(20, 142, 104, 36, '#CBD5E1', 6) + rect(10, 136, 22, 48, '#94A3B8', 6) + p('M16 142L26 158L18 172', 'none', 2.2) + rect(124, 150, 24, 20, '#64748B', 4)) + mark('M22 208L52 204', '#8D7B68', 7));
+
+// ── Microscope, on its little stand ─────────────────────────────────────────────────────
+{
+    const stand = shade(52, 124, 44) + rect(18, 92, 9, 32, '#8D6E4F', 2) + rect(77, 92, 9, 32, '#8D6E4F', 2) + rect(8, 84, 88, 11, '#C08552', 3);
+    const scope = (a, b, glass) =>
+        rect(26, 72, 52, 11, a, 4) + `<path d="M66 74Q86 50 62 28" fill="none" ${line(13)}/><path d="M66 74Q86 50 62 28" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/>` +
+        rect(28, 57, 36, 6, a, 2, 2.6) + turn(-18, 50, 34, rect(41, 10, 18, 34, b, 4) + rect(43, 2, 14, 11, a, 3, 2.6) + rect(45, 43, 10, 10, a, 2, 2.6)) + `<ellipse cx="45" cy="56" rx="8" ry="3.4" fill="${glass}" ${line(2)}/>` + dot(72, 50, 6, '#FBBF24', 2.4);
+    put('microscope', 104, 128, stand + scope('#2563EB', '#F8FAFC', '#7DD3FC'));
+    put('microscope-broken', 104, 128, turn(-4, 52, 90, stand) + turn(62, 50, 62, scope('#64748B', '#CBD5E1', '#64748B')) + mark('M14 66L24 58M12 54L20 52', '#94A3B8', 2.4));
+}
 
 // ── 4 · Workbench ───────────────────────────────────────────────────────────────────────
 const hammer = (x, y) => p(`M${x} ${y}V${y + 34}`, 'none', 7) + mark(`M${x} ${y}V${y + 34}`, '#B08968', 3.4) + rect(x - 11, y - 7, 22, 11, '#94A3B8', 3, 2.6);
@@ -187,6 +197,15 @@ const frame = rect(4, 4, 332, 182, '#5A6A92', 22, 4);
     const car = fs.readFileSync(path.join(ROOT, 'public/brand/chip-items/9kcar.svg'), 'utf8').replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
     put('car-bay', 180, 146, `${pad}<ellipse cx="90" cy="126" rx="72" ry="10" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="12 9"/><svg x="16" y="0" width="148" height="138.3" viewBox="8 54 184 172">${car}</svg>`);
     put('car-bay-broken', 180, 146, pad + [46, 90, 134].map((x) => dot(x, 122, 13, '#475569')).join('') + p('M22 122Q20 74 52 66Q62 34 96 44Q134 38 142 72Q164 84 160 122Q146 114 132 124Q114 114 98 124Q80 114 62 125Q42 114 22 122Z', '#94A3B8') + mark('M54 70Q58 92 50 112M98 48Q92 84 100 114M140 76Q132 94 140 112', '#64748B', 3) + rect(66, 78, 22, 18, '#B7C6E0', 2, 2.2));
+}
+
+// ── The starter kit: Chip's tool case, lid apart so it can swing open (doc 75 §8) ───────
+{
+    const badge = dot(100, 40, 15, '#FFF7ED', 2.8) + star(100, 40, 11, '#F97316');
+    put('kit-lid', 200, 84, `<path d="M82 14V10Q82 4 88 4H112Q118 4 118 10V14" fill="none" ${line(6)}/>` + rect(10, 14, 180, 68, '#2563EB', 14) + rect(40, 14, 12, 68, '#F97316', 0, 2.4) + rect(148, 14, 12, 68, '#F97316', 0, 2.4) + mark('M66 24H92', '#93C5FD', 4) + badge.replace(/cy="40"/, 'cy="46"').replace(star(100, 40, 11, '#F97316'), star(100, 46, 11, '#F97316')));
+    // The lid standing open, seen from inside: lining, a strap with tools, and the dark mouth of the case.
+    put('kit-inside', 200, 84, rect(14, 4, 172, 76, '#2563EB', 14) + rect(24, 13, 152, 58, '#FDE68A', 8, 2.6) + star(100, 32, 9, '#F97316') + rect(24, 48, 152, 9, '#F97316', 0, 2.4) + hammer(54, 32) + p('M146 34V64', 'none', 6) + mark('M146 34V64', '#CBD5E1', 3) + rect(14, 70, 172, 14, '#0F1433', 4));
+    put('kit-base', 200, 76, shade(100, 70, 88) + rect(10, 2, 180, 66, '#1D4ED8', 12) + rect(40, 2, 12, 66, '#EA580C', 0, 2.4) + rect(148, 2, 12, 66, '#EA580C', 0, 2.4) + rect(88, 0, 24, 18, '#FBBF24', 4, 2.6) + dot(100, 9, 2.6, O, 0));
 }
 
 fs.mkdirSync(OUT, { recursive: true });

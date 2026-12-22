@@ -10,6 +10,7 @@
  * The ship and Chip are drawn as the player has them in the Garage. No other request.
  */
 
+import dynamic from 'next/dynamic';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -29,6 +30,10 @@ import type { AstroEvent } from '@/src/lib/astro/events';
 import { fill, useGarageCopy } from '../garage/copy';
 import { conditionText } from '../garage/condition';
 import { useStationCopy } from './copy';
+
+// "Chip nhờ" and the starter kit load after the room.
+const AskCards = dynamic(() => import('@/src/components/chip-ask/ask-cards').then((m) => m.AskCards), { ssr: false });
+const StarterKit = dynamic(() => import('@/src/components/chip-ask/starter-kit').then((m) => m.StarterKit), { ssr: false });
 
 const ART = '/brand/chip-station';
 const CARD = 'rounded-2xl border border-border_detail bg-color_sec';
@@ -138,6 +143,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                 return t('daily.title');
             case 'radio':
                 return t('friends.title');
+            case 'microscope':
+                return t('owngame.g9k-pond-drop.title');
             case 'telescope':
                 return t('astro.title');
             case 'window':
@@ -175,6 +182,22 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
         void player?.refresh();
         void reload();
     };
+
+    // Under the room on a laptop, after the next piece on a phone: drawn once, where it belongs.
+    const [wide, setWide] = useState<boolean | null>(null);
+    useEffect(() => {
+        const q = window.matchMedia('(min-width: 1024px)');
+        const on = () => setWide(q.matches);
+        on();
+        q.addEventListener('change', on);
+        return () => q.removeEventListener('change', on);
+    }, []);
+    const extras = ready ? (
+        <>
+            <AskCards where="station" journey={journey} />
+            <StarterKit done={facts.asksDone} />
+        </>
+    ) : null;
 
     const count = mended.size;
     const lit = mended.has('lights');
@@ -234,6 +257,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                         ))}
                     </section>
                     <p className="mt-3 hidden text-sm text-color_text_sec lg:block">{c.fair}</p>
+                    <div className="mt-4 hidden flex-col gap-4 lg:flex">{wide === true ? extras : null}</div>
                 </div>
 
                 <div className="flex min-w-0 flex-col gap-4">
@@ -280,6 +304,12 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                                 ▶ {c.play}
                                             </Link>
                                         )}
+                                        {shown.id === 'telescope' && mended.has('telescope') ? (
+                                            <Link href="/journey/system" className={`mt-1 flex min-h-11 items-center justify-center text-sm font-semibold text-color_accent hover:underline ${FOCUS}`}>
+                                                {t('j2.system.title')} ›
+                                            </Link>
+                                        ) : null}
+                                        {shown.id === 'telescope' || shown.id === 'microscope' ? <p className="mt-2 pe-14 text-sm text-color_text lg:pe-0">🦊 {c.pair}</p> : null}
                                         {/* Under the button, so it stays on the first screen of a phone. */}
                                         <Notes c={c} p={shown} items={garageItemsAt(shown.mark).map((id) => g.items[id]?.name ?? id)} />
                                     </PieceCard>
@@ -300,6 +330,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                         )}
                     </section>
 
+                    {wide === false ? extras : null}
                     <section aria-labelledby="station-list-title" className={`${CARD} p-2`}>
                         <h2 id="station-list-title" className="px-2 pt-2 text-lg font-bold text-color_text">
                             {c.list}

@@ -37,6 +37,7 @@ async function open(browser, base, route, [w, h], dark, done, percent, over = {}
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' })); // signed out: NextAuth reads {} as a session
     await page.route('**/api/player/me', (r) => r.fulfill({ json: { ...progress('shot'), ...over.progress } }));
     await page.route('**/api/journey', (r) => r.fulfill({ json: { ...journey(done, percent), ...over.journey } }));
+    if (over.daily) await page.route('**/api/daily', (r) => r.fulfill({ json: over.daily }));
     await page.addInitScript((d) => localStorage.setItem('darkMode', String(d)), dark);
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle' }).catch(() => {});
     // Mark this device's guest as registered, so the page asks the (mocked) journey, then reload.

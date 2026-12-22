@@ -26,6 +26,8 @@ export interface ItemFacts {
     gamesPlayed: number;
     /** Personal bests beaten. */
     personalBests: number;
+    /** Things done for Chip: challenge days + Journey marks (src/lib/chip/asks.ts). */
+    asksDone: number;
     /** Rounds finished, per game id (only the games an item asks for). */
     gameRounds: Readonly<Record<string, number>>;
     /** Season numbers sent by the server once a season has started (absent before). */
@@ -41,6 +43,7 @@ export const EMPTY_FACTS: ItemFacts = {
     longestStreak: 0,
     gamesPlayed: 0,
     personalBests: 0,
+    asksDone: 0,
     gameRounds: {},
     seasons: {},
     today: '1970-01-01',
@@ -72,6 +75,8 @@ export function unlockProgress(u: Exclude<Unlock, { kind: 'season' }>, f: ItemFa
             return p(f.gamesPlayed, u.count);
         case 'bests':
             return p(f.personalBests, u.count);
+        case 'asks':
+            return p(f.asksDone, u.count);
         case 'gameRounds':
             return p(f.gameRounds[u.game] ?? 0, u.rounds);
     }
