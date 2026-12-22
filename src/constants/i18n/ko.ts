@@ -6554,6 +6554,94 @@ const ko: Catalogue = {
         "우리 그룹 톱 10",
     "home.groupTop.sub":
         "{name}, 최근 7일간 가장 많이 한 게임",
+    "xp.view.knowledge":
+        "지식 검증",
+    "xp.err.build_needed":
+        "이 게임은 외부 사이트에 있습니다. 버전과 빌드 코드를 입력하세요.",
+    "xp.err.build_changed":
+        "지금 실행 중인 빌드가 이 양식과 다릅니다. 현재 빌드용 새 양식을 여세요.",
+    "kc.badge.title":
+        "지식 검증 완료",
+    "kc.badge.what":
+        "전문가가 게임 속 지식을 신뢰할 수 있는 자료와 대조했습니다. 확인한 문장 수: {n}.",
+    "kc.badge.counts":
+        "맞음: {ok} · 맞지만 더 분명하면 좋음: {clarify} · 아직 출처 없음: {none}",
+    "kc.badge.who":
+        "{who} · {date} · 버전 {v}",
+    "kc.badge.sources":
+        "사용한 출처 ({n})",
+    "kc.badge.more":
+        "검증된 게임 모두 보기",
+    "kc.badge.shelf":
+        "전문가가 이 게임들의 지식을 신뢰할 수 있는 자료와 대조했습니다.",
+    "kc.form.new":
+        "새 검증 양식",
+    "kc.form.create":
+        "현재 빌드용 양식 열기",
+    "kc.form.external":
+        "외부 사이트 게임",
+    "kc.form.none":
+        "아직 양식이 없습니다.",
+    "kc.form.pick":
+        "양식을 고르거나 새로 여세요.",
+    "kc.form.st.DRAFT":
+        "작성 중",
+    "kc.form.st.SIGNED":
+        "서명됨",
+    "kc.form.st.SUPERSEDED":
+        "대체됨",
+    "kc.form.stale":
+        "새 빌드, 재검증 대기",
+    "kc.form.live":
+        "라벨이 게임 페이지에 표시되고 있습니다.",
+    "kc.form.total":
+        "확인한 문장 수: {n}",
+    "kc.form.count.correctCount":
+        "맞음",
+    "kc.form.count.clarifyCount":
+        "더 분명하게",
+    "kc.form.count.wrongCount":
+        "틀림",
+    "kc.form.count.unsourcedCount":
+        "출처 없음",
+    "kc.form.sources":
+        "출처, 한 줄에 하나: 이름 | https://…",
+    "kc.form.badLines":
+        "읽을 수 없는 줄: {lines}. 각 줄에 이름과 https 링크가 필요합니다.",
+    "kc.form.note":
+        "게임 제작자에게 남기는 메모 (비공개)",
+    "kc.form.verdict":
+        "결론",
+    "kc.form.v.PENDING":
+        "미정",
+    "kc.form.v.PASS":
+        "통과",
+    "kc.form.v.FAIL":
+        "미통과",
+    "kc.form.v.NOT_NEEDED":
+        "필요 없음",
+    "kc.form.problem.verdict":
+        "결론을 고르세요.",
+    "kc.form.problem.wrong":
+        "틀린 문장이 남아 있으면 통과할 수 없습니다.",
+    "kc.form.problem.empty":
+        "확인한 문장 수를 입력하세요.",
+    "kc.form.problem.sources":
+        "출처를 하나 이상 추가하세요.",
+    "kc.form.problem.note":
+        "미통과일 때는 10자 이상의 메모가 필요합니다: 무엇이 틀렸고 어떻게 고칠지.",
+    "kc.form.problem.notNeeded":
+        "필요 없음은 게임에 지식 문장이 없다는 뜻입니다. 모두 0으로 두세요.",
+    "kc.form.save":
+        "양식 저장",
+    "kc.form.saved":
+        "저장했습니다.",
+    "kc.form.attest":
+        "모든 문장을 직접 출처와 대조했습니다. AI 검토는 준비 자료일 뿐입니다.",
+    "kc.form.sign":
+        "서명 코드를 이메일로 받기",
+    "kc.form.signed":
+        "양식에 서명했습니다.",
 };
 
 export default ko;

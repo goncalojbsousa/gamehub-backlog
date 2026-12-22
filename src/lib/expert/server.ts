@@ -11,15 +11,15 @@ import { findAnyGame } from '@/src/lib/catalog/studio';
 import { playComboGames } from '@/src/data/playcombo-games';
 import { parseQaGates } from '@/src/lib/studio/rules';
 import { canWriteBriefs, hasConflict, isF1, type Viewer } from './auth';
-import { hashSignCode, newSignCode } from './codes';
-import { sendSignCode } from './mailer';
 import { launchDefaults, softLaunchBoard, thresholdsForGame } from './soft-launch';
+import { fail, guarded, ok, type Result } from './result';
+import { issueSignCode, matchSignCode } from './signing';
 import { EXPERT_VERIFIED_TAG } from './verified';
 import {
-    PAYOUT, GATE_IDS, SIGN_CODE_TRIES, SIGN_CODE_TTL_MS, SIGN_CODES_PER_HOUR, REQ_KINDS,
+    PAYOUT, GATE_IDS, SIGN_CODE_TRIES, REQ_KINDS,
     briefMissing, canExpand, changeAllowed, expertLabel, formProblems, gateBlockers, killKeys, nextBriefCode,
     nextRequirementCode, parseScores, requiredSignatures, versionLabel,
-    type BriefFields, type ChangePatch, type Decision, type ErrorCode, type EvidenceKind, type GateId, type GateStatus,
+    type BriefFields, type ChangePatch, type Decision, type EvidenceKind, type GateId, type GateStatus,
     type Metrics, type ReqKind, type StopAction, type Verb,
 } from './rules';
 import type {
@@ -27,24 +27,6 @@ import type {
 } from './types';
 import type { z } from 'zod';
 import type { decisionSchema, gateActionSchema, verificationCreateSchema, verificationEditSchema } from './rules';
-
-export type Result<T> = { ok: true; data: T } | { ok: false; error: ErrorCode; status: number };
-const ok = <T>(data: T): Result<T> => ({ ok: true, data });
-const fail = (error: ErrorCode, status = 409): Result<never> => ({ ok: false, error, status });
-
-/** A rule the database refused (a trigger or a check), as a plain conflict. */
-async function guarded<T>(run: () => Promise<Result<T>>): Promise<Result<T>> {
-    try {
-        return await run();
-    } catch (error) {
-        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return fail('open_change');
-        if (error instanceof Prisma.PrismaClientKnownRequestError || error instanceof Prisma.PrismaClientUnknownRequestError) {
-            console.warn('[expert] refused by the database:', error.message.split('\n').pop());
-            return fail('invalid');
-        }
-        throw error;
-    }
-}
 
 // ── names ──────────────────────────────────────────────────────────────────
 async function names(ids: (string | null | undefined)[]): Promise<Map<string, string>> {
@@ -596,18 +578,8 @@ export async function sendCode(v: Viewer, id: string): Promise<Result<{ minutes:
     if (f.signatures.some((s) => s.expertId === v.id)) return fail('signed');
     if (await hasConflict(v.id, f.gameSlug)) return fail('conflict', 403);
     if (formProblems({ commitments: parseQaGates(f.commitments), killHits: f.killHits, scores: parseScores(f.scores), playtesters: f.playtesters }).length) return fail('not_ready');
-    const hour = new Date(Date.now() - 60 * 60_000);
-    if ((await prisma.expertSignCode.count({ where: { userId: v.id, createdAt: { gte: hour } } })) >= SIGN_CODES_PER_HOUR) return fail('invalid', 429);
-    const code = newSignCode();
-    const now = new Date();
-    await prisma.$transaction([
-        // A new code ends the older ones of the same person for the same form.
-        prisma.expertSignCode.updateMany({ where: { verificationId: id, userId: v.id, usedAt: null }, data: { attempts: SIGN_CODE_TRIES } }),
-        prisma.expertSignCode.create({ data: { verificationId: id, userId: v.id, codeHash: hashSignCode(id, v.id, code), createdAt: now, expiresAt: new Date(now.getTime() + SIGN_CODE_TTL_MS) } }),
-    ]);
     const title = (await findAnyGame(f.gameSlug))?.title ?? f.gameSlug;
-    const sent = await sendSignCode({ to: v.email, code, gameTitle: title, buildVersion: f.buildVersion, minutes: SIGN_CODE_TTL_MS / 60_000 });
-    return sent ? ok({ minutes: SIGN_CODE_TTL_MS / 60_000 }) : fail('mail', 503);
+    return issueSignCode(v, { verificationId: id }, { gameTitle: title, buildVersion: f.buildVersion });
 }
 
 export async function signWithCode(v: Viewer, id: string, code: string): Promise<Result<{ verified: boolean }>> {
@@ -617,21 +589,14 @@ export async function signWithCode(v: Viewer, id: string, code: string): Promise
     if (f.status !== 'DRAFT' && f.status !== 'CHANGES') return fail('invalid');
     if (f.signatures.some((s) => s.expertId === v.id)) return fail('signed');
     const now = new Date();
-    const live = await prisma.expertSignCode.findFirst({
-        where: { verificationId: id, userId: v.id, usedAt: null, expiresAt: { gt: now }, attempts: { lt: SIGN_CODE_TRIES } },
-        orderBy: { createdAt: 'desc' },
-    });
-    if (!live) return fail('code');
-    if (live.codeHash !== hashSignCode(id, v.id, code)) {
-        await prisma.expertSignCode.update({ where: { id: live.id }, data: { attempts: { increment: 1 } } });
-        return fail('code');
-    }
+    const codeId = await matchSignCode(v, { verificationId: id }, code, now);
+    if (!codeId) return fail('code');
     const needed = requiredSignatures(f.riskHigh);
     const verified = f.signatures.length + 1 >= needed;
     return guarded(async () => {
         await prisma.$transaction(async (tx) => {
-            await tx.expertSignCode.update({ where: { id: live.id }, data: { usedAt: now } });
-            await tx.expertSignature.create({ data: { verificationId: id, expertId: v.id, codeId: live.id, signedAt: now } });
+            await tx.expertSignCode.update({ where: { id: codeId }, data: { usedAt: now } });
+            await tx.expertSignature.create({ data: { verificationId: id, expertId: v.id, codeId, signedAt: now } });
             if (verified) {
                 // The new build replaces the one players see now.
                 await tx.expertVerification.updateMany({ where: { gameSlug: f.gameSlug, status: 'VERIFIED', id: { not: id } }, data: { status: 'SUPERSEDED', supersededAt: now } });

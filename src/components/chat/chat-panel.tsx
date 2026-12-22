@@ -179,7 +179,7 @@ export function ChatPanel({ open, onClose, chipNew = false }: { open: boolean; o
             >
                 <span aria-hidden="true">📩</span>
                 <span className="flex-1 truncate">{t('chip.open')}</span>
-                {chipNew ? <span className="rounded-full bg-rose-500 px-2 py-0.5 text-xs font-semibold text-white">{t('chip.new')}</span> : <span aria-hidden="true" className="text-color_text_sec">›</span>}
+                {chipNew ? <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('chip.new')}</span> : <span aria-hidden="true" className="text-color_text_sec">›</span>}
             </Link>
 
             {/* Hỏi Chip về game vừa chơi (doc 39): ready-made questions, opens its own sheet. */}

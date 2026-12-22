@@ -74,7 +74,7 @@
     // The dropper: a lab tool that feeds the drop by itself. Bought with biomass, for this drop only.
     var DROPPER = { every: 4, power: [0, 1, 2, 4, 6, 8, 10], cost: [300, 9000, 2.5e5, 8e6, 3e8, 1e10] };
     // Moments of real science open by features SEEN in the notebook: earned, never bought or spent.
-    var HISTORY = ['leeuwenhoek', 'pasteur', 'koch', 'winogradsky', 'phage', 'gause', 'luria', 'margulis', 'herron'], HISTORY_STEP = 4;
+    var HISTORY = ['leeuwenhoek', 'pasteur', 'mendel', 'koch', 'winogradsky', 'phage', 'gause', 'luria', 'margulis', 'herron'], HISTORY_STEP = 4;
     // Carrying capacity: the fuller the drop, the slower it grows. Each new group costs x(1 + (n/ROOM)^2):
     // a curve without a wall, and nothing already living ever makes less.
     var ROOM = 300;
@@ -83,6 +83,11 @@
     var SIZE = { bacteria: [2, 4, 3.1], algae: [7, 13, 10], paramecium: [140, 311, 242], cyano: [4, 6, 40], phage: [0.2, 0.2, 0.2], euglena: [45, 50, 47], amoeba: [500, 500, 500], rotifer: [350, 400, 375], didinium: [80, 200, 126], tardigrade: [125, 240, 240] };
     var SCOPE = [40, 100, 400], FIELD = 1400; // at x40 the short side of the view is 1400 µm; x100 and x400 shrink it by the same ratio
     var SCALE_BAR = { 40: 500, 100: 200, 400: 50 }; // µm
+    // Breeding, only within one kind and only where sex is known (doc 74b, section 20).
+    // Green algae carry ONE copy of each gene: no dominant, no recessive. two lines join, and each zygote
+    // gives four young by meiosis: for every gene, two of the four take it from one side and two from the other.
+    // Paramecia conjugate: two cells trade half of their nuclei and part with the same new genome; no young.
+    var BREED = { genes: 4, seconds: 12, grown: 10, zygotes: 2, keep: 6, algae: 0.2, paramecium: 0.2 };
     var MANY = 25; // groups needed to see how a kind reproduces (notebook)
 
     var BY_ID = {};
@@ -94,7 +99,9 @@
     var IDS = SPECIES.map(function (s) { return s.id; });
     var LIVING = IDS.filter(function (id) { return !BY_ID[id].virus; });
 
+    function freshBreed() { return { strains: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], pair: null, left: 0, kids: null, chart: [], first: '', conj: 0, joined: 0 }; }
     function freshDrop(state, habitat) {
+        if (state.breed) { state.breed.pair = null; state.breed.left = 0; state.breed.conj = 0; state.breed.joined = 0; } // strains stay, a cross under way does not
         state.habitat = habitat;
         state.bio = 0; state.total = 0; state.time = 0;
         state.n = zeros(IDS, 0); state.n.bacteria = 1; state.seen.bacteria = 1; state.traits = zeros(IDS, 0);
@@ -106,7 +113,7 @@
         return state;
     }
     function fresh() {
-        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0), spotted: {} }, 'pond');
+        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0), spotted: {}, breed: freshBreed() }, 'pond');
     }
 
     function habitat(id) { for (var i = 0; i < HABITATS.length; i++) if (HABITATS[i].id === id) return HABITATS[i]; return HABITATS[0]; }
@@ -127,6 +134,70 @@
     }
     function hasHunter(state, id) { return (HUNTERS[id] || []).some(function (h) { return state.n[h] > 0; }); }
 
+    function goodGenes(line) { return line.reduce(function (a, g) { return a + g; }, 0); }
+    function bestStrain(state) { return Math.max.apply(null, state.breed.strains.map(goodGenes)); }
+    function busy(state) { return state.breed.left > 0 || state.breed.conj > 0; }
+    /** Why a cross cannot start now, or '' when it can. */
+    function crossBlock(state, i, j) {
+        var b = state.breed;
+        if (state.n.algae < BREED.grown) return 'young';
+        if (busy(state)) return 'busy';
+        if (b.kids) return 'choose';
+        return i === j || !b.strains[i] || !b.strains[j] ? 'pair' : '';
+    }
+    function cross(state, i, j) { if (crossBlock(state, i, j)) return false; state.breed.pair = [i, j]; state.breed.left = BREED.seconds; return true; }
+    function young(a, b, random) {
+        var out = [];
+        for (var z = 0; z < BREED.zygotes; z++) {
+            var four = [[], [], [], []];
+            for (var g = 0; g < BREED.genes; g++) {
+                var from = [a, a, b, b]; // meiosis: two and two, in random order, each gene by itself
+                for (var k = 3; k > 0; k--) { var r = Math.min(k, Math.floor(random() * (k + 1))), t = from[k]; from[k] = from[r]; from[r] = t; }
+                for (k = 0; k < 4; k++) four[k].push(from[k][g]);
+            }
+            out = out.concat(four);
+        }
+        return out;
+    }
+    /** Chance that one young has every good gene of both parents: 1/2 for each gene only one of them has. */
+    function crossChance(a, b) {
+        var differ = []; for (var g = 0; g < BREED.genes; g++) if (a[g] !== b[g]) differ.push(g);
+        return { differ: differ, of: Math.pow(2, differ.length) };
+    }
+    /** The weakest line that can go: every good gene it has is in another line too. The newest always stays. */
+    function spare(lines) {
+        var low = -1;
+        for (var i = 0; i < lines.length - 1; i++) {
+            var safe = lines[i].every(function (g, k) { return !g || lines.some(function (o, j) { return j !== i && o[k]; }); });
+            if (safe && (low < 0 || goodGenes(lines[i]) < goodGenes(lines[low]))) low = i;
+        }
+        return Math.max(0, low);
+    }
+    /** The player picks which young to breed on with, or none (-1). */
+    function keepYoung(state, k, day) {
+        var b = state.breed; if (!b.kids) return false;
+        if (k >= 0 && b.kids[k]) {
+            if (!b.first && goodGenes(b.kids[k]) > bestStrain(state)) b.first = day || '';
+            var id = b.kids[k].join(''); if (!b.strains.some(function (s) { return s.join('') === id; })) b.strains.push(b.kids[k]);
+            while (b.strains.length > BREED.keep) b.strains.splice(spare(b.strains), 1);
+        }
+        b.kids = null; b.pair = null; return true;
+    }
+    function conjugate(state) { if (state.n.paramecium < BREED.grown || busy(state) || state.breed.joined) return false; state.breed.conj = BREED.seconds; return true; }
+    /** Moves only the breeding on: also while its own page is open. */
+    function stepBreed(state, dt, random) {
+        var b = state.breed, out = [];
+        if (b.left > 0) {
+            b.left = Math.max(0, b.left - dt);
+            if (!b.left && b.pair) {
+                b.kids = young(b.strains[b.pair[0]], b.strains[b.pair[1]], random);
+                var sum = b.kids.map(goodGenes); b.chart.push([Math.round(sum.reduce(function (a, n) { return a + n; }, 0) / sum.length * 100) / 100, Math.max.apply(null, sum)]); if (b.chart.length > 12) b.chart.shift();
+                out.push({ type: 'young' });
+            }
+        }
+        if (b.conj > 0) { b.conj = Math.max(0, b.conj - dt); if (!b.conj) { b.joined = 1; out.push({ type: 'joined' }); } }
+        return out;
+    }
     /** Biomass per second of one group of a species, everything counted. */
     function perGroup(state, id) {
         var s = BY_ID[id], m = s.rate * Math.pow(2, milestoneCount(state.n[id]));
@@ -135,6 +206,8 @@
         m *= Math.pow(ADAPT, state.adapt[s.g]);
         m *= habitat(state.habitat).boost[id] || 1;
         m *= 1 + CYST_BONUS * state.cysts;
+        if (id === 'algae') m *= 1 + BREED.algae * (bestStrain(state) - 1);
+        if (id === 'paramecium' && state.breed.joined) m *= 1 + BREED.paramecium;
         if (s.eats) m *= fedOn(state, s.eats);
         if (hasHunter(state, id)) m *= 1 + RECYCLE * fedOn(state, id);
         return m;
@@ -290,7 +363,7 @@
         earn(state, rate(state) * dt);
         state.time += dt; look(state);
         if (balanced(state)) state.did.calm += dt;
-        var out = addGen(state, genRate(state) * dt, random);
+        var out = addGen(state, genRate(state) * dt, random).concat(stepBreed(state, dt, random));
         if (state.dropper) {
             state.drip += dt;
             if (state.drip >= DROPPER.every) { state.drip %= DROPPER.every; var v = dripValue(state); earn(state, v); out.push({ type: 'drip', value: v }); }
@@ -350,6 +423,19 @@
             Object.keys(s[k]).forEach(function (id) { if (raw[k] && good(raw[k][id])) s[k][id] = Math.min(1e5, Math.floor(raw[k][id])); });
         });
         IDS.forEach(function (id) { var q = raw.spotted && raw.spotted[id]; if (q && /^\d{4}-\d{2}-\d{2}$/.test(q.day) && scopesOf(id).indexOf(q.power) >= 0) s.spotted[id] = { day: q.day, power: q.power }; });
+        var rb = raw.breed;
+        if (rb && Array.isArray(rb.strains)) {
+            var clean = function (list) { return (Array.isArray(list) ? list : []).filter(function (x) { return Array.isArray(x) && x.length === BREED.genes && x.every(function (g) { return g === 0 || g === 1; }); }); };
+            var st = clean(rb.strains).slice(0, BREED.keep), kids = clean(rb.kids);
+            if (st.length >= 2) s.breed.strains = st;
+            if (kids.length === BREED.zygotes * 4) s.breed.kids = kids;
+            s.breed.chart = (Array.isArray(rb.chart) ? rb.chart : []).filter(function (c) { return Array.isArray(c) && c.length === 2 && c.every(function (n) { return good(n) && n <= BREED.genes; }); }).slice(-12);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(rb.first)) s.breed.first = rb.first;
+            if (rb.joined === 1) s.breed.joined = 1;
+            // A cross under way when the page closed is simply finished later by its own clock.
+            if (Array.isArray(rb.pair) && rb.pair.length === 2 && s.breed.strains[rb.pair[0]] && s.breed.strains[rb.pair[1]] && good(rb.left) && rb.left > 0) { s.breed.pair = rb.pair.slice(); s.breed.left = Math.min(BREED.seconds, rb.left); }
+            if (good(rb.conj)) s.breed.conj = Math.min(BREED.seconds, rb.conj);
+        }
         if (ENVS.indexOf(raw.env) >= 0) s.env = raw.env;
         s.habitat = habitat(raw.habitat).id;
         HABITATS.forEach(function (h) { if (raw.bestBy && good(raw.bestBy[h.id])) s.bestBy[h.id] = Math.min(MAX_STARS, raw.bestBy[h.id]); });
@@ -362,6 +448,7 @@
         SPECIES: SPECIES, ENVS: ENVS, HABITATS: HABITATS, HUNTERS: HUNTERS, ODDS: ODDS, MILESTONES: MILESTONES, TRAIT_AT: TRAIT_AT, TRAIT_MULT: TRAIT_MULT,
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
         DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
+        BREED: BREED, goodGenes: goodGenes, bestStrain: bestStrain, crossBlock: crossBlock, cross: cross, young: young, crossChance: crossChance, keepYoung: keepYoung, conjugate: conjugate, stepBreed: stepBreed,
         ROOM: ROOM, crowd: crowd, crowdCost: crowdCost, SIZE: SIZE, SCOPE: SCOPE, SCALE_BAR: SCALE_BAR, fieldOf: fieldOf, scopesOf: scopesOf,
         LIVING: LIVING, mutationPool: mutationPool, chance: chance, preview: preview, guide: guide,
         TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, spot: spot, seenOf: seenOf, seenAll: seenAll,
