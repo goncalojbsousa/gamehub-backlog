@@ -177,7 +177,7 @@ test('jam: English address, in the sitemap, page and APIs on disk', () => {
     }
 });
 
-test('jam: badge "Đi chợ Jam Tết" at 5 games, listed only once the server sends its number', () => {
+test('jam: badge "Đi chợ Jam9K Tết" at 5 games, listed only once the server sends its number', () => {
     const before = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0 });
     assert.ok(!before.some((b) => b.id === 'jamMarket'));
     const four = computeDataBadges({ gamesPlayed: 0, longestStreak: 0, personalBests: 0, qualifiedReferrals: 0, jamTet2027Games: 4 }).find((b) => b.id === 'jamMarket');
@@ -190,6 +190,11 @@ test('jam: badge "Đi chợ Jam Tết" at 5 games, listed only once the server s
     assert.deepEqual(xmas.filter((b) => b.id.startsWith('jamMarket')).map((b) => [b.id, b.tier]), [['jamMarketXmas', 1]]);
     assert.equal(new Set(JAMS.map((j) => j.copy.badge)).size, JAMS.length);
     assert.ok(JAM_COPY_VI.badge.includes('{badge}'));
+    // The owner's names (22/12/2026): "Jam9K" is written the same in all 12 languages.
+    const batch = JSON.parse(readFileSync(path.join(root, 'tools/i18n/batches/game-jam.json'), 'utf8')) as Record<string, string[]>;
+    assert.equal(batch['badge.jamMarketXmas.name'][0], 'Đi chợ Jam9K Giáng Sinh');
+    assert.equal(batch['badge.jamMarket.name'][0], 'Đi chợ Jam9K Tết');
+    for (const j of JAMS) assert.ok(batch[j.copy.badge].every((n) => n.includes('Jam9K')), j.slug);
 });
 
 test('jam: wording has no prize money, no countdown, and writes "Chip" right', () => {

@@ -6425,7 +6425,7 @@ const es: Catalogue = {
     "jam.err.otherJam":
         "Este juego ya participa en otro jam. Presenta uno distinto.",
     "badge.jamMarket.name":
-        "Paseo por el mercado del Jam del Tết",
+        "Paseo por el mercado del Jam9K del Tết",
     "badge.jamMarket.desc":
         "Termina una ronda en {target} juegos distintos del Game Jam del Tết 2027.",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const es: Catalogue = {
     "jam.ad.votes.restore":
         "Restaurar",
     "badge.jamMarketXmas.name":
-        "Paseo por el mercado del Jam de Navidad",
+        "Paseo por el mercado del Jam9K de Navidad",
     "badge.jamMarketXmas.desc":
         "Termina una ronda en {target} juegos distintos del Game Jam de Navidad 2026.",
 };

@@ -6425,7 +6425,7 @@ const ja: Catalogue = {
     "jam.err.otherJam":
         "このゲームは別のジャムに参加しています。別のゲームで応募してください。",
     "badge.jamMarket.name":
-        "テト・ジャムの市場めぐり",
+        "テト Jam9K の市場めぐり",
     "badge.jamMarket.desc":
         "テト・ゲームジャム 2027 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const ja: Catalogue = {
     "jam.ad.votes.restore":
         "戻す",
     "badge.jamMarketXmas.name":
-        "クリスマス・ジャムの市場めぐり",
+        "クリスマス Jam9K の市場めぐり",
     "badge.jamMarketXmas.desc":
         "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
 };

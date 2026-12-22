@@ -6425,7 +6425,7 @@ const hi: Catalogue = {
     "jam.err.otherJam":
         "यह गेम पहले से दूसरे जैम में है। कोई दूसरा गेम भेजें।",
     "badge.jamMarket.name":
-        "टेट जैम बाज़ार की सैर",
+        "टेट Jam9K बाज़ार की सैर",
     "badge.jamMarket.desc":
         "टेट गेम जैम 2027 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const hi: Catalogue = {
     "jam.ad.votes.restore":
         "फिर गिनें",
     "badge.jamMarketXmas.name":
-        "क्रिसमस जैम बाज़ार की सैर",
+        "क्रिसमस Jam9K बाज़ार की सैर",
     "badge.jamMarketXmas.desc":
         "क्रिसमस गेम जैम 2026 के {target} अलग-अलग गेम में एक-एक राउंड पूरा करें।",
 };

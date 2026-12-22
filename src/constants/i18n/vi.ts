@@ -6427,7 +6427,7 @@ const vi = {
     "jam.err.otherJam":
         "Game này đã dự một hội khác. Hãy gửi một game khác.",
     "badge.jamMarket.name":
-        "Đi chợ Jam Tết",
+        "Đi chợ Jam9K Tết",
     "badge.jamMarket.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Tết 2027.",
     "jam.ad.onlyJam":
@@ -6521,7 +6521,7 @@ const vi = {
     "jam.ad.votes.restore":
         "Tính lại",
     "badge.jamMarketXmas.name":
-        "Đi chợ Jam Giáng Sinh",
+        "Đi chợ Jam9K Giáng Sinh",
     "badge.jamMarketXmas.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
 };

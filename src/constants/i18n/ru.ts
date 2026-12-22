@@ -6425,7 +6425,7 @@ const ru: Catalogue = {
     "jam.err.otherJam":
         "Эта игра уже участвует в другом джеме. Подайте другую.",
     "badge.jamMarket.name":
-        "Прогулка по ярмарке Джема Тет",
+        "Прогулка по ярмарке Jam9K: Тет",
     "badge.jamMarket.desc":
         "Пройдите по одному раунду в {target} разных играх Геймджема Тет 2027.",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const ru: Catalogue = {
     "jam.ad.votes.restore":
         "Вернуть",
     "badge.jamMarketXmas.name":
-        "Прогулка по ярмарке Рождественского джема",
+        "Прогулка по ярмарке Jam9K: Рождество",
     "badge.jamMarketXmas.desc":
         "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
 };

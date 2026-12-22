@@ -97,7 +97,7 @@ Luật sự kiện hiện tại ghi "không giải thưởng tiền", và nhà t
 - Admin rà phiếu trước khi công bố (nhiều tài khoản cùng thiết bị, đột biến); phiếu gian lận bị loại, bài cố ý cày phiếu bị loại khỏi mọi giải.
 - Phần bình chọn **không cộng vào** điểm jam ở §7: là giải riêng, như Community Choice của RUN.
 
-Người chơi không có giải, chỉ có một huy hiệu nhỏ "Đi chợ Jam Tết" khi chơi xong một lượt ở 5 game jam khác nhau. Không chuỗi ngày, không đếm ngược gây sốt ruột, không đổi điểm lấy quà.
+Người chơi không có giải, chỉ có một huy hiệu nhỏ "Đi chợ Jam9K Tết" khi chơi xong một lượt ở 5 game jam khác nhau. Không chuỗi ngày, không đếm ngược gây sốt ruột, không đổi điểm lấy quà.
 
 ## 7. Chấm điểm
 
@@ -206,12 +206,12 @@ Không có migration mới.
 - **Bình chọn (§6a):** ô "Bầu Người chơi chọn" trên trang hội trong khung chơi. Chỉ hiện game người chơi đã chơi hết một lượt; không hiện số phiếu. API `/api/jams/<slug>/votes`. Admin rà phiếu ngay dưới khối của hội: tài khoản mới nhất đứng đầu, kèm số game đã chơi và số phiếu, có nút loại và tính lại.
 - **Ban giám khảo (§7a):** admin mời bằng email tài khoản Game9K, chọn vai trò, viết giới thiệu. Bàn giám khảo ở `/jams/<slug>/judging` (tiếng Việt và tiếng Anh, không cho máy tìm kiếm): chấm hai điểm, kiểm chứng, khai tránh. Giám khảo chỉ thấy điểm của mình, không thấy số liệu người chơi. Có người trong ban thì trang hội hiện tên và giới thiệu.
 - **Tên thành viên (§5):** thẻ bài dự ghi `@tên người dùng` của thành viên studio, không ghi tên thật; câu này có trong luật trên trang.
+- **Huy hiệu người chơi:** "Đi chợ Jam9K Giáng Sinh" và "Đi chợ Jam9K Tết" (chủ dự án chọn 22/12/2026; chữ "Jam9K" giữ nguyên ở 12 ngôn ngữ). Chơi xong một lượt ở 5 game khác nhau của hội. Tên chỉ nằm ở khoá dịch `badge.jamMarketXmas.name` và `badge.jamMarket.name`.
 - Test `tests/player/jam-voting-judging.test.ts` chạy đúng truy vấn của Prisma trên database tạm.
 
 ### Còn lại
 
 - **Link chơi thử riêng** (§5): chỉ thành viên studio mở được. Chưa có, trang chưa nhắc.
-- **Tên huy hiệu người chơi của hội Giáng Sinh:** tạm là "Đi chợ Jam Giáng Sinh", chờ chủ dự án chọn. Đổi ở một chỗ: khoá `badge.jamMarketXmas.name` trong `tools/i18n/batches/game-jam.json`, rồi chạy `node tools/i18n/add-keys.mjs --replace` với file đó.
 - **Huy hiệu studio, thẻ trang chủ cho bài thắng giải, nhãn "Người chơi chọn"** trên trang kết quả: cần trước 23/01/2027.
 - Phiếu từ **cùng một thiết bị**: hệ thống chưa lưu dấu thiết bị của tài khoản, nên admin xem theo ngày tạo tài khoản và số game đã chơi.
 

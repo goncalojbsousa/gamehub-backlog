@@ -6425,7 +6425,7 @@ const ko: Catalogue = {
     "jam.err.otherJam":
         "이 게임은 이미 다른 잼에 참가했어요. 다른 게임으로 참가해 주세요.",
     "badge.jamMarket.name":
-        "설 잼 장터 나들이",
+        "설 Jam9K 장터 나들이",
     "badge.jamMarket.desc":
         "설 게임잼 2027의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const ko: Catalogue = {
     "jam.ad.votes.restore":
         "복원",
     "badge.jamMarketXmas.name":
-        "크리스마스 잼 장터 나들이",
+        "크리스마스 Jam9K 장터 나들이",
     "badge.jamMarketXmas.desc":
         "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
 };

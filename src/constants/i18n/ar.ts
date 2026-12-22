@@ -6425,7 +6425,7 @@ const ar: Catalogue = {
     "jam.err.otherJam":
         "هذه اللعبة مشاركة في جام آخر. شارك بلعبة مختلفة.",
     "badge.jamMarket.name":
-        "جولة في سوق جام تيت",
+        "جولة في سوق Jam9K لعيد تيت",
     "badge.jamMarket.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب تيت 2027.",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const ar: Catalogue = {
     "jam.ad.votes.restore":
         "إعادة",
     "badge.jamMarketXmas.name":
-        "جولة في سوق جام الميلاد",
+        "جولة في سوق Jam9K للميلاد",
     "badge.jamMarketXmas.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
 };

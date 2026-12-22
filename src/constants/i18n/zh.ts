@@ -6425,7 +6425,7 @@ const zh: Catalogue = {
     "jam.err.otherJam":
         "这款游戏已参加另一届活动，请提交另一款。",
     "badge.jamMarket.name":
-        "Tết 游戏节逛集市",
+        "Tết Jam9K 逛集市",
     "badge.jamMarket.desc":
         "在 2027 Tết 游戏节的 {target} 款不同游戏中各玩完一局。",
     "jam.ad.onlyJam":
@@ -6519,7 +6519,7 @@ const zh: Catalogue = {
     "jam.ad.votes.restore":
         "恢复",
     "badge.jamMarketXmas.name":
-        "圣诞游戏节逛集市",
+        "圣诞 Jam9K 逛集市",
     "badge.jamMarketXmas.desc":
         "在 2026 圣诞游戏节的 {target} 款不同游戏中各玩完一局。",
 };
