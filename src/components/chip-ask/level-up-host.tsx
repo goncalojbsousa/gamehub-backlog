@@ -10,12 +10,13 @@
  */
 
 import dynamic from 'next/dynamic';
+import { optional } from '@/src/lib/perf/optional';
 import { useCallback, useEffect, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, setMeta } from '@/src/lib/player/record';
 import { levelKey } from '@/src/lib/chip/station-keys';
 
-const LevelUp = dynamic(() => import('./level-up').then((m) => m.LevelUp), { ssr: false });
+const LevelUp = dynamic(() => optional(import('./level-up').then((m) => m.LevelUp)), { ssr: false });
 
 export function LevelUpHost() {
     const player = useOptionalPlayer();
@@ -39,10 +40,11 @@ export function LevelUpHost() {
         };
     }, [playerId, level]);
 
-    const close = useCallback(() => {
+    const close = useCallback(() => setUp(null), []);
+    // Written down as soon as it is on the screen, not on closing: leaving right after "Tiếp tục" must not show it twice.
+    const shown = useCallback(() => {
         if (playerId && up) void setMeta(levelKey(playerId), up.to).catch(() => undefined);
-        setUp(null);
     }, [playerId, up]);
 
-    return up ? <LevelUp from={up.from} to={up.to} onClose={close} /> : null;
+    return up ? <LevelUp from={up.from} to={up.to} onShown={shown} onClose={close} /> : null;
 }

@@ -1,8 +1,9 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { optional } from '@/src/lib/perf/optional';
 
-const AskCards = dynamic(() => import('./ask-cards').then((m) => m.AskCards), { ssr: false });
+const AskCards = dynamic(() => optional(import('./ask-cards').then((m) => m.AskCards)), { ssr: false });
 
 /** "Chip nhờ" on /chip, under the phone and in its column; its own chunk, so the phone loads as before. */
 export function AskEntry() {

@@ -90,7 +90,8 @@ for (const engine of ENGINES) {
                 assert.equal(await opened.getByRole('listitem').count(), 4);
                 await page.waitForTimeout(2800);
                 await opened.getByRole('button', { name: 'Cất vào trạm' }).click();
-                assert.match(await kit.innerText(), /Đã cất vào trạm/);
+                // The page says so only once it is written on the device, so a reload may follow at once.
+                await kit.getByText('Đã cất vào trạm').waitFor();
                 await page.reload({ waitUntil: 'networkidle' });
                 await page.getByRole('button', { name: 'Xem lại vali' }).waitFor();
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
@@ -131,13 +132,13 @@ for (const engine of ENGINES) {
                 const panel = page.getByTestId('station-panel');
                 await page.locator('button[data-piece=star-map]').click();
                 await panel.getByRole('button', { name: 'Ghim món này' }).click();
-                assert.match(await panel.innerText(), /Món bạn ghim/i);
+                await panel.getByText('Món bạn ghim').waitFor();
                 await page.reload({ waitUntil: 'networkidle' });
                 await panel.getByRole('button', { name: 'Bỏ ghim' }).waitFor();
                 assert.match(await panel.innerText(), /Bàn bản đồ sao/);
                 assert.match(await count(page), /^6\/10/, 'a pin mends nothing');
                 await panel.getByRole('button', { name: 'Bỏ ghim' }).click();
-                assert.match(await panel.innerText(), /Mô hình Hệ Mặt Trời/);
+                await panel.getByText('Mô hình Hệ Mặt Trời').first().waitFor();
                 assert.deepEqual(errors, []);
             } finally {
                 await page.close();
