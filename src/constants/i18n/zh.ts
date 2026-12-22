@@ -6480,6 +6480,12 @@ const zh: Catalogue = {
         "你的评分（0–100）",
     "jam.ad.judge.average":
         "{n} 位评委平均：{judge} · 主题 {theme}",
+    "nav.chip.station":
+        "机库",
+    "seo.chipStation.title":
+        "9KShip 机库",
+    "seo.chipStation.description":
+        "停放 Chip 飞船的机库一开始又暗又乱。玩游戏就能把东西一件件修好：灯、望远镜、星图桌。免费，不卖任何东西。",
     "jam.ad.panel.title":
         "评委团",
     "jam.ad.panel.public":

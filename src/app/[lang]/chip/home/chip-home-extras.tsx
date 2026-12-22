@@ -16,8 +16,8 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, readGameStat } from '@/src/lib/player/record';
 import { vnDay } from '@/src/lib/player/ids';
 import type { DiaryLine, GardenPayload } from '@/src/lib/chip/garden';
-import { ITEMS, ITEM_BY_ID, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
-import { cleanLoadout, DEFAULT_LOADOUT, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
+import { ITEMS, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
+import { chipLayers, cleanLoadout, DEFAULT_LOADOUT, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
 import { useGarageCopy } from '@/src/app/[lang]/chip/garage/copy';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
@@ -131,16 +131,6 @@ export function ChipThings({ c, journey }: { c: ChipHomeCopy; journey: JourneyPa
     const owned = useMemo(() => ownedIds(facts), [facts]);
     const loadout = useMemo(() => cleanLoadout(saved ?? DEFAULT_LOADOUT, owned), [saved, owned]);
     const worn = (['head', 'face', 'neck', 'back'] as const).map((s) => loadout[s]).filter((id): id is string => Boolean(id));
-    const layers: string[] = [];
-    const back = loadout.back ? ITEM_BY_ID.get(loadout.back) : undefined;
-    if (back) layers.push(`${back.id}.svg`);
-    layers.push('chip-base.svg');
-    if (back?.strap) layers.push(`${back.id}-strap.svg`);
-    for (const slot of ['neck', 'face', 'head'] as const) {
-        const id = loadout[slot];
-        if (id && id !== 'scarf-blue') layers.push(`${id}.svg`);
-    }
-
     return (
         <section aria-labelledby="chip-things-title" className={CARD} data-testid="chip-things">
             <div className="flex items-baseline justify-between gap-2">
@@ -151,7 +141,7 @@ export function ChipThings({ c, journey }: { c: ChipHomeCopy; journey: JourneyPa
             </div>
             <div className="mt-2 flex items-center gap-3">
                 <div className="relative aspect-[196/206] w-24 shrink-0 rounded-xl bg-sky-50 dark:bg-slate-800">
-                    {layers.map((f) => (
+                    {chipLayers(loadout).map((f) => (
                         // eslint-disable-next-line @next/next/no-img-element -- small stacked SVG layers, as in the Garage
                         <img key={f} src={`${ART}/${f}`} alt="" width={96} height={101} decoding="async" className="absolute inset-0 h-full w-full" />
                     ))}

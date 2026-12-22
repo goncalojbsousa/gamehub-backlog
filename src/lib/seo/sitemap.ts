@@ -14,6 +14,7 @@ export const SITEMAP_PAGES = [
     '/daily',
     '/chip',
     '/chip/home',
+    '/chip/station',
     '/chip/family',
     '/events',
     '/events/christmas-season',
