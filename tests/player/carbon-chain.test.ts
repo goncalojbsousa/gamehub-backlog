@@ -64,7 +64,7 @@ test('nothing dangerous to copy: no explosives, drugs or poisons, no steps or am
     assert.doesNotMatch(text, /nitro|tnt|thuốc nổ|explosive|ma tu[ýy]|morphin|cocain|amphetamin|nicotin|thuốc trừ sâu|pesticide|sarin|chloroform/);
     assert.doesNotMatch(text, /\d+\s?(ml|gam|°c)\b|pha chế theo|đun ở|h₂so₄|sulfuric/, 'no recipe');
     for (const id of ['methane', 'propane', 'ethylene', 'propylene', 'acetylene', 'isoprene', 'toluene', 'styrene', 'vinylchloride', 'ethanol', 'glycol', 'isoamylol', 'ethanal', 'acetone', 'acetic', 'hexanediamine', 'ethylacetate', 'isoamylacetate']) assert.match(X.SUBSTANCES[id].safe?.[0] ?? '', /người lớn|nhà máy kín/, id);
-    assert.match(X.NOTE[0], /chờ tiến sĩ xác nhận.*không phải cách pha chế: đừng tự trộn hoá chất/); assert.match(X.NOTE[1], /never mix chemicals yourself/);
+    assert.match(X.NOTE[0], /chờ tiến sĩ xác nhận.*không phải cách pha chế\. Không ngửi, không trộn hoá chất, không làm thử ở nhà/); assert.match(X.NOTE[1], /Never sniff or mix chemicals/);
     const js = read(DIR + 'game.js'); assert.equal(js.match(/tx\(X\.NOTE\)/g)?.length, 2, 'pause and notebook'); assert.match(js, /if \(t\.safe\) card\.appendChild/, 'on the bench too');
 });
 

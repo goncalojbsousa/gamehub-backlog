@@ -28,7 +28,7 @@ Công thức phân tử của 30 chất được **tính từ chính cách nối
 | Cinnamaldehyde | (E)-3-phenylprop-2-enal | C₉H₈O | Phần lớn tinh dầu vỏ quế là chất này: nó cho mùi quế. | [PMC8433798](https://pmc.ncbi.nlm.nih.gov/articles/PMC8433798/table/molecules-26-05299-t001): 65–80%, **đã mở trang đọc**. Các nguồn khác ghi 50–90% |
 | Acetic acid | ethanoic acid | C₂H₄O₂ | Vị chua của giấm ăn. Trong giấm chỉ có vài phần trăm. | [Wikipedia Vinegar](https://en.wikipedia.org/wiki/Vinegar): thường 4–8% |
 | Lactic acid | 2-hydroxypropanoic acid | C₃H₆O₃ | Vị chua của sữa chua: vi khuẩn lactic tạo ra nó từ đường của sữa. | [Harvard Nutrition Source](https://nutritionsource.hsph.harvard.edu/?p=13600) |
-| Malic acid | 2-hydroxybutanedioic acid | C₄H₆O₅ | Acid có nhiều nhất trong quả táo. | [Wikipedia Malic acid](https://en.wikipedia.org/wiki/Malic_acid) |
+| Malic acid | 2-hydroxybutanedioic acid | C₄H₆O₅ | Acid hữu cơ có nhiều nhất trong quả táo. | [Wikipedia Malic acid](https://en.wikipedia.org/wiki/Malic_acid) |
 | Adipic acid | hexanedioic acid | C₆H₁₀O₄ | Một trong hai nguyên liệu của nylon-6,6. | [Wikipedia Nylon 66](https://en.wikipedia.org/wiki/Nylon_66) |
 | Glucose | 2,3,4,5,6-pentahydroxyhexanal | C₆H₁₂O₆ | Đường trong máu và trong quả nho chín. Đa số phân tử glucose cuộn thành vòng, trên bàn nối là dạng mạch hở. | Sách giáo khoa, chưa tra riêng |
 | Fructose | 1,3,4,5,6-pentahydroxyhexan-2-one | C₆H₁₂O₆ | Đường có nhiều trong mật ong và quả ngọt. | [Lời giải hay, Hoá 12](https://loigiaihay.com/ly-thuyet-gioi-thieu-ve-carbohydrate-glucose-va-fructose-hoa-12-ket-noi-tri-thuc-a164470.html) |
@@ -36,7 +36,7 @@ Công thức phân tử của 30 chất được **tính từ chính cách nối
 | Glycine | aminoethanoic acid | C₂H₅NO₂ | Amino acid nhỏ nhất. Gần một nửa số amino acid trong lõi sợi tơ tằm là glycine. | Shimura 1980 và một nghiên cứu năm 1976, đọc qua trích đoạn: 43–48%. Cần mở bài gốc |
 | Alanine | 2-aminopropanoic acid | C₃H₇NO₂ | Một amino acid có trong hầu hết protein, và có nhiều trong tơ tằm. | như glycine: 30–32% |
 | Ethyl acetate | ethyl ethanoate | C₄H₈O₂ | Mùi thơm như trái cây. Có trong một số nước tẩy sơn móng tay. | [NJ RTK 0841](https://www.nj.gov/health/eoh/rtkweb/documents/fs/0841.pdf) |
-| Isoamyl acetate | 3-methylbutyl ethanoate | C₇H₁₄O₂ | Một trong những chất tạo mùi chính của chuối chín. | [Sigma-Aldrich W205508](https://b2b.sigmaaldrich.com/US/en/product/aldrich/w205508) |
+| Isoamyl acetate | 3-methylbutyl ethanoate | C₇H₁₄O₂ | Một trong những chất tạo mùi chính của chuối chín. | [PMC6222428](https://pmc.ncbi.nlm.nih.gov/articles/PMC6222428), ACS Molecule of the Week (phiên kiểm chứng) |
 | Maltose | (không ghi, chỉ ghi cách ghép) | C₁₂H₂₂O₁₁ | Đường mạch nha, dùng làm kẹo. | Sách giáo khoa, chưa tra riêng |
 | Saccharose | (không ghi, chỉ ghi cách ghép) | C₁₂H₂₂O₁₁ | Đường ăn hằng ngày, lấy từ cây mía và củ cải đường. | Sách giáo khoa, chưa tra riêng |
 | Glycylglycine | (không ghi, chỉ ghi cách ghép) | C₄H₈N₂O₃ | Dipeptide đơn giản nhất. Protein cũng nối các amino acid bằng liên kết peptide như thế. | Sách giáo khoa, chưa tra riêng |
@@ -49,7 +49,7 @@ Công thức phân tử của 30 chất được **tính từ chính cách nối
 | Polypropylene | Trùng hợp | Giống PE nhưng cứ hai carbon trên mạch chính lại có một nhánh –CH₃. | **Ép khuôn**: Nhựa nóng chảy được ép vào khuôn, nguội thì thành hộp và nắp. | Sách giáo khoa, chưa tra riêng |
 | Poly(vinyl chloride) | Trùng hợp | Mỗi mắt xích có một nguyên tử chlorine. | **Đùn ống**: Nhựa nóng chảy được đẩy qua khe hình vành tròn, đi ra thành ống dài. | Sách giáo khoa, chưa tra riêng |
 | Polystyrene | Trùng hợp | Mỗi mắt xích mang một vòng benzene. | **Làm xốp**: Hạt nhựa nở phồng lên. Hộp xốp có hơn chín phần mười thể tích là khí. | [Wikipedia Styrofoam](https://en.wikipedia.org/wiki/Styrofoam) 98%, một hướng dẫn đóng gói 90%. Phần gia công: chưa tra riêng |
-| Poly(ethylene terephthalate) | Trùng ngưng | Nối từ ethylene glycol và terephthalic acid. Mỗi chỗ nối tách ra một phân tử nước. | **Thổi chai**: Một ống nhựa ngắn được hơ nóng, kéo dài và thổi phồng trong khuôn thành chai. | [PT Online](https://ptonline.com/articles/tracing-the-history-of-polymeric-materials-part-6). Phần gia công: chưa tra riêng |
+| Poly(ethylene terephthalate) | Trùng ngưng | Nối từ ethylene glycol và terephthalic acid. Tính cả quá trình, mỗi chỗ nối ứng với một phân tử nước tách ra. Trong nhà máy, PET đi qua chất trung gian. | **Thổi chai**: Một ống nhựa ngắn được hơ nóng, kéo dài và thổi phồng trong khuôn thành chai. | [PT Online](https://ptonline.com/articles/tracing-the-history-of-polymeric-materials-part-6). Phần gia công: chưa tra riêng |
 | Cao su thiên nhiên | Thiên nhiên | Có trong mủ cây cao su. Các mắt xích gập cùng một phía (cis), nên mạch cuộn lại và co giãn được. | **Lưu hoá**: Đun với sulfur, các mạch được nối với nhau bằng cầu sulfur, nên cao su bền và đàn hồi hơn. | [Wikipedia Natural rubber](https://en.wikipedia.org/wiki/Natural_rubber). Phần gia công: chưa tra riêng |
 | Tinh bột | Thiên nhiên | Cây nối nhiều glucose để dành năng lượng: gạo, khoai, ngô có nhiều tinh bột. Mạch xoắn lại, có mạch còn phân nhánh. | **Hồ hoá**: Nấu với nước nóng, hạt tinh bột hút nước, nở ra và thành hồ dẻo. Nhờ vậy cơm chín mềm. | [Colorado State](https://vivo.colostate.edu/hbooks/pathphys/digestion/basics/polysac.html). Phần gia công: chưa tra riêng |
 | Cellulose | Thiên nhiên | Cũng nối từ glucose như tinh bột, nhưng nối kiểu khác (β) nên mạch thẳng. Người không có enzyme để cắt kiểu nối này. | **Kéo sợi bông**: Sợi bông gần như toàn là cellulose. Nhiều sợi ngắn được chải thẳng và xoắn lại thành chỉ. | [Colorado State](https://vivo.colostate.edu/hbooks/pathphys/digestion/basics/polysac.html). Phần gia công: chưa tra riêng |
@@ -69,16 +69,28 @@ Công thức phân tử của 30 chất được **tính từ chính cách nối
 | 1935 | Wallace Carothers | Nhóm của ông ở công ty DuPont làm ra nylon-6,6. Đó là sợi tổng hợp hoàn toàn đầu tiên dùng cho hàng tiêu dùng. | [nguồn](https://acs.org/education/whatischemistry/landmarks/carotherspolymers.html) |  |
 | 1941 | John Whinfield, James Dickson | Nối ethylene glycol với terephthalic acid thành PET. Cùng một chất làm được cả sợi vải và chai nước. | [nguồn](https://birmingham.ac.uk/research/plastics/exhibition/timeline-of-plastics-development) |  |
 | 1953 | Karl Ziegler | Tìm ra chất xúc tác nối ethylene ở áp suất thấp. Mạch ít nhánh hơn, nên nhựa cứng và chắc hơn. | [nguồn](https://www.mpg.de/8361429/flashback-ziegler) | Cùng làm với Erhard Holzkamp |
-| 1954 | Giulio Natta | Dùng loại xúc tác đó cho propylene. Các nhánh –CH₃ nằm đều một phía, nhờ vậy polypropylene cứng và chịu nóng. | [nguồn](https://ptonline.com/articles/tracing-the-history-of-polymeric-materials-part-6) | Có nguồn chỉ ghi sản xuất năm 1957 |
+| 1954 | Giulio Natta | Dùng loại xúc tác đó để làm polypropylene đều mạch (isotactic). Các nhánh –CH₃ nằm đều một phía, nhờ vậy nhựa cứng và chịu nóng hơn PE. | [nguồn](https://ptonline.com/articles/tracing-the-history-of-polymeric-materials-part-6) | Hogan và Banks (Phillips) đã có polypropylene kết tinh năm 1951, nên không ghi Natta là người đầu tiên |
 
 ## 4. Xin tiến sĩ xem kỹ
 
 1. Tên tiếng Việt và IUPAC có đúng cách dùng của chương trình 2018 không, nhất là glucose và fructose dạng mạch hở.
 2. Câu "hơn chín phần mười thể tích hộp xốp là khí": hai nguồn ghi 90% và 98%.
-3. Câu "Mỗi lần nấu chảy để tái chế, một số mạch polymer bị đứt ngắn" ([PMC9962495](https://pmc.ncbi.nlm.nih.gov/articles/PMC9962495), [PubMed 39384773](https://pubmed.ncbi.nlm.nih.gov/39384773/)): với HDPE còn có phân nhánh.
+3. PET: câu "tính cả quá trình" đúng cho đường đi từ terephthalic acid. Đi từ dimethyl terephthalate thì tách methanol.
 4. Vật liệu cho 20 món đồ (tài liệu 83, mục 2) có món nào còn vật liệu khác đúng mà game đang tính là sai không.
 5. Các chỗ đơn giản hoá ở tài liệu 83, mục 5.
 
-## 5. Kết quả của phiên kiểm chứng
+## 5. Kết quả của phiên kiểm chứng (22/12/2026)
 
-Chưa có trả lời lúc viết bản này.
+Phiên kiểm chứng soát 17 mục câu gửi qua tin nhắn: **13 đúng, 4 cần sửa, 0 sai**. Phiên đó cũng mới đọc trích đoạn, chưa đọc file chữ của game và chưa xem hình. Đây **không phải** xác nhận của tiến sĩ.
+
+| Mục | Kết luận | Đã làm |
+| --- | --- | --- |
+| PET tách nước ở mỗi chỗ nối | Cần sửa: trong nhà máy, bước nối dài tách ethylene glycol ([PMC11205646](https://pmc.ncbi.nlm.nih.gov/articles/PMC11205646)) | Đổi thành "tính cả quá trình" và nhắc chất trung gian |
+| Nấu chảy làm đứt mạch | Quá rộng: PE còn phân nhánh, nối chéo ([PMC9231274](https://pmc.ncbi.nlm.nih.gov/articles/PMC9231274), [PMC12471776](https://pmc.ncbi.nlm.nih.gov/articles/PMC12471776)) | Chỉ nêu PP và PET làm ví dụ |
+| "Enzyme nối mắt xích" cho cả tơ tằm | Ribosome nối amino acid, phần xúc tác là RNA ([NBK26829](https://www.ncbi.nlm.nih.gov/books/NBK26829)) | "Tế bào nối các mắt xích, phần lớn nhờ enzyme" |
+| Natta 1954 | Không viết là người đầu tiên | "Làm polypropylene đều mạch (isotactic)" |
+| Malic acid | Nên thêm chữ "hữu cơ" | Đã thêm |
+| Hộp xốp "hơn chín phần mười là khí" | Đúng; theo khối lượng riêng thì khoảng 97–99% | Giữ nguyên |
+| An toàn | Nên có câu "không làm ở nhà", không rủ ngửi hoá chất | Màn tạm dừng và sổ ghi: không ngửi, không trộn hoá chất, không làm thử ở nhà |
+
+Phiên kiểm chứng đánh dấu một số mục là "kiến thức nền, chưa tra được nguồn": ethyl acetate, malic acid, lactic acid, nguồn β-1,4 của cellulose, isotactic và bốn tên IUPAC. Tiến sĩ nên xem kỹ các mục này.
