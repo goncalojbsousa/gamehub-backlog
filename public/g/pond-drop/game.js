@@ -11,6 +11,7 @@
         leaf: '<svg viewBox="0 0 24 24"><path d="M4 20C3 9 9 4 21 4c0 11-5 17-14 14z" fill="currentColor" fill-opacity=".35"/><path d="M4 21c2-6 6-9 11-11"/></svg>',
         air: '<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="6" fill="currentColor" fill-opacity=".3"/><circle cx="18" cy="7" r="3.4"/><circle cx="18.5" cy="18" r="2"/></svg>',
         star: '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5-5.9-3.2-5.9 3.2 1.3-6.5L2.6 9.4l6.5-.8z" fill="currentColor"/></svg>',
+        dropper: '<svg viewBox="0 0 48 48" stroke-width="2.4"><path d="M18 17v13q0 5 4 7v5h4v-5q4-2 4-7V17z" fill="#fffdf6"/><path d="M18 27h12v3q0 5-4 7v5h-4v-5q-4-2-4-7z" fill="#ffc542" stroke="none"/><path d="M18 17v13q0 5 4 7v5h4v-5q4-2 4-7V17z"/><rect x="16" y="5" width="16" height="12" rx="5" fill="#e0583c"/></svg>',
         pause: '<svg viewBox="0 0 24 24" stroke-width="4"><path d="M8 5v14M16 5v14"/></svg>',
         close: '<svg viewBox="0 0 24 24" stroke-width="3.4"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     };
@@ -50,7 +51,7 @@
     // ─── Fixed parts ─────────────────────────────────────────────────────────
     document.title = T('Giọt Nước Ao', 'Pond Drop');
     $('bPause').innerHTML = SVG.pause; $('bPause').setAttribute('aria-label', T('Tạm dừng', 'Pause'));
-    $('task').firstElementChild.innerHTML = SVG.star; $('drop').setAttribute('aria-label', T('Giọt nước ao: chạm để cho ăn', 'Pond drop: tap to feed'));
+    $('task').querySelector('.star').innerHTML = SVG.star; $('drop').setAttribute('aria-label', T('Giọt nước ao: chạm để cho ăn', 'Pond drop: tap to feed'));
     $('web').setAttribute('aria-label', T('Lưới thức ăn', 'Food web'));
     FX.soundButton($('soundSlot'));
     var envButtons = {};
@@ -75,7 +76,7 @@
     pages.life.appendChild(bar);
     var rows = {};
     P.SPECIES.forEach(function (s) {
-        var r = el('div', 'row'), name = tx(X.SPECIES[s.id].name), p = pic(s.id, true); p.appendChild(el('u', '', SVG[s.g]));
+        var r = el('div', 'row'), name = tx(X.SPECIES[s.id].name), p = pic(s.id, true); p.appendChild(el('u', '', s.virus ? '' : SVG[s.g])); if (s.virus) p.lastChild.hidden = true;
         p.lastChild.style.color = { sun: '#c98500', leaf: '#a8641f', air: '#2489b5' }[s.g];
         var who = el('div', 'who', '<b><span></span><i></i></b><small></small><small></small><div class="mile"><i></i></div>'), b = el('button', 'buy', '<span></span><small></small>'); b.type = 'button';
         b.onclick = function () { buy(s.id, b); };
@@ -83,7 +84,23 @@
         rows[s.id] = { row: r, pic: p, name: name, title: who.querySelector('b span'), n: who.querySelector('b i'), a: who.children[1], b: who.children[2], mile: who.children[3], fill: who.querySelector('.mile i'), buy: b, price: b.firstChild, count: b.lastChild };
         r.hidden = true;
     });
-    pages.trait.appendChild(el('p', 'note', T('Nuôi đủ 10 đàn để một loài tiến hoá đặc điểm riêng, giúp cả loài tạo sinh khối ' + x(P.TRAIT_MULT) + '.', 'Raise 10 groups and a kind can evolve its own trait: ' + x(P.TRAIT_MULT) + ' biomass for all of them.')));
+    pages.trait.appendChild(el('p', 'note', T('Nuôi đủ 10 đàn để một nhóm tiến hoá đặc điểm riêng, giúp cả nhóm tạo sinh khối ' + x(P.TRAIT_MULT) + '.', 'Raise 10 groups and a kind can evolve its own trait: ' + x(P.TRAIT_MULT) + ' biomass for all of them.')));
+    // The dropper: buys time with biomass, never stars. It is a tool, not a character (doc 43: only the game while playing).
+    var tool = (function () {
+        var r = el('div', 'row'), p = el('div', 'pic tool', SVG.dropper), who = el('div', 'who', '<b><span></span><i></i></b><small class="wrap"></small>'), b = el('button', 'buy', '<span></span><small></small>'); b.type = 'button';
+        b.onclick = function () { begin(); if (P.buyDropper(state)) { FX.sound('good'); refresh(); write(); } else if (P.dropperCost(state) !== null) deny(b); };
+        who.querySelector('span').textContent = T('Ống nhỏ giọt', 'Dropper');
+        r.appendChild(p); r.appendChild(who); r.appendChild(b); pages.trait.appendChild(r);
+        return { n: who.querySelector('i'), text: who.lastChild, buy: b, price: b.firstChild, note: b.lastChild };
+    })();
+    function showTool() {
+        var n = state.dropper, price = P.dropperCost(state), unit = P.tapValue(state), every = T('Mỗi ' + P.DROPPER.every + ' giây tự nhỏ: ', 'Every ' + P.DROPPER.every + ' s by itself: ');
+        function worth(i) { var k = P.DROPPER.power[i]; return k ? '+' + short(unit * k) : '0'; }
+        set(tool.n, n ? T('bậc ', 'level ') + n : '');
+        if (price === null) { tool.text.seen = ''; set(tool.text, every + worth(n)); } else change(tool.text, every + worth(n), worth(n + 1), '');
+        tool.buy.classList.toggle('done', price === null); tool.buy.setAttribute('aria-disabled', String(price !== null && state.bio < price));
+        set(tool.price, price === null ? '✓' : short(price)); set(tool.note, price === null ? T('Cao nhất', 'Best') : n ? T('Nâng bậc', 'Upgrade') : T('Lắp vào', 'Set up'));
+    }
     var traitRows = {};
     P.SPECIES.forEach(function (s) {
         var r = el('div', 'row'), p = pic(s.id, true), who = el('div', 'who', '<b><span></span></b><small class="wrap"></small>'), b = el('button', 'buy', '<span></span><small></small>'); b.type = 'button';
@@ -93,7 +110,7 @@
     });
 
     // Food web, on a phone tab and in the laptop's left column
-    var AT = { bacteria: [14, 84], algae: [40, 88], cyano: [66, 88], euglena: [89, 82], paramecium: [28, 49], phage: [7, 47], rotifer: [58, 51], amoeba: [20, 13], didinium: [44, 11], tardigrade: [73, 16] }, webs = [];
+    var AT = { bacteria: [14, 84], algae: [40, 88], cyano: [66, 88], euglena: [89, 88], paramecium: [28, 49], phage: [7, 47], rotifer: [55, 50], amoeba: [20, 13], didinium: [44, 11], tardigrade: [82, 45] }, webs = [];
     function foodWeb(parent) {
         var box = el('div', 'webBox'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), w = { nodes: {}, lines: {} };
         svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); box.appendChild(svg);
@@ -103,7 +120,7 @@
         P.SPECIES.forEach(function (s) { var n = el('div', 'node'), p = pic(s.id, true, 54), c = el('small'); n.style.left = AT[s.id][0] + '%'; n.style.top = AT[s.id][1] + '%'; n.appendChild(p); n.appendChild(c); box.appendChild(n); w.nodes[s.id] = { pic: p, n: c, box: n }; });
         parent.appendChild(box);
         parent.appendChild(el('div', 'webKey', '<span><i style="background:#2f9e63"></i>' + T('Đủ mồi', 'Well fed') + '</span><span><i style="background:#e0583c"></i>' + T('Thiếu mồi', 'Short of prey') + '</span>'));
-        parent.appendChild(el('p', 'note', T('Mỗi đàn thợ săn cần ' + P.PREY_PER_HUNTER + ' đàn mồi. Thợ săn ăn no trả dưỡng chất lại cho nước, nên loài bị ăn tạo thêm tới 50% sinh khối.', 'Each group of hunters needs ' + P.PREY_PER_HUNTER + ' groups of prey. Well-fed hunters return nutrients to the water, so their prey makes up to 50% more.')));
+        parent.appendChild(el('p', 'note', T('Mỗi đàn thợ săn cần ' + P.PREY_PER_HUNTER + ' đàn mồi. Thợ săn ăn no trả dưỡng chất lại cho nước, nên nhóm bị ăn tạo thêm tới 50% sinh khối.', 'Each group of hunters needs ' + P.PREY_PER_HUNTER + ' groups of prey. Well-fed hunters return nutrients to the water, so their prey makes up to 50% more.')));
         webs.push(w);
     }
     var side = $('web'); side.appendChild(el('h2', '', T('Giọt Nước Ao', 'Pond Drop'))); var where = el('p', 'where'); side.appendChild(where); side.appendChild(el('h3', '', T('Lưới thức ăn', 'Food web'))); foodWeb(side);
@@ -123,8 +140,9 @@
         if (!P.buy(state, id, k)) return deny(b);
         FX.sound('good'); life.set(state); life.born(id, k);
         var s = P.species(id), name = tx(X.SPECIES[id].name);
-        if (before && state.n[id] >= before) { life.party(); FX.sound('win'); say('<em class="good">' + before + T(' đàn ', ' groups of ') + name + '!</em> ' + T('Sinh khối của loài ×2', 'They make ×2 biomass'), 4); }
-        else if (first && s.eats) say('<em>' + name + (s.id === 'phage' ? T(' lây vào ', ' infects ') : T(' ăn ', ' eats ')) + tx(X.SPECIES[s.eats].name).toLowerCase() + '.</em> ' + T('Giữ ' + P.PREY_PER_HUNTER + ' đàn mồi cho mỗi đàn thợ săn', 'Keep ' + P.PREY_PER_HUNTER + ' groups of prey for each'), 7);
+        if (before && state.n[id] >= before) { life.party(); FX.sound('win'); say('<em class="good">' + before + T(' đàn ', ' groups of ') + name + '!</em> ' + T('Sinh khối của nhóm ×2', 'They make ×2 biomass'), 4); }
+        else if (first && s.virus) say('<em>' + name + T(' lây vào vi khuẩn.</em> Giữ ', ' infect bacteria.</em> Keep ') + P.PREY_PER_HUNTER + T(' đàn vi khuẩn cho mỗi đàn phage', ' groups of bacteria for each'), 7);
+        else if (first && s.eats) say('<em>' + name + T(' ăn ', ' eats ') + tx(X.SPECIES[s.eats].name).toLowerCase() + '.</em> ' + T('Giữ ' + P.PREY_PER_HUNTER + ' đàn mồi cho mỗi đàn thợ săn', 'Keep ' + P.PREY_PER_HUNTER + ' groups of prey for each'), 7);
         refresh(); write();
     }
     $('drop').addEventListener('pointerdown', function (e) {
@@ -142,27 +160,46 @@
     function events(list) {
         list.forEach(function (e) {
             if (e.type === 'leaf') { life.leaf(); return; }
+            if (e.type === 'drip') { life.drip('+' + short(e.value)); return; }
             life.mutation(e);
             var name = tx(X.SPECIES[e.species].name);
-            if (e.kind === 'good') { FX.sound('win'); say('<em class="good">' + T('Có lợi', 'Helpful') + ' · ' + name + ':</em> ' + T('hợp môi trường, lan ra cả nhóm ', 'suits the water and spreads, ') + x(P.ADAPT), 6); }
+            if (e.kind === 'good') { FX.sound('win'); say('<em class="good">' + T('Có lợi', 'Helpful') + ' · ' + name + ':</em> ' + T('hợp môi trường, lan ra trong đàn. Trong game, mọi bên hợp nước cùng được ', 'suits the water and spreads in its groups. In this game all that suit the water get ') + x(P.ADAPT), 6); }
             else if (e.kind === 'neutral') say('<em class="neutral">' + T('Trung tính', 'Neutral') + ' · ' + name + ':</em> ' + T('chỉ đổi màu, không hơn không kém', 'only the colour changes'), 4);
             else say('<em class="bad">' + T('Bất lợi', 'Harmful') + ' · ' + name + ':</em> ' + T('không hợp nên không lan ra', 'does not suit the water, does not spread'), 4);
         });
     }
-    function say(html, sec) { $('geneText').innerHTML = html; message = sec; }
+    function say(html, sec) { $('geneText').innerHTML = '<span>' + html + '</span>'; message = sec; }
 
     // ─── The task card: one at a time, the first three teach the game ────────
-    var doneCard = null, doneFor = 0, cardKey = '';
+    var doneCard = null, doneFor = 0, cardKey = '', howFor = 0;
+    $('taskGo').textContent = T('Đi tới', 'Go to');
+    /** Leads to what the task needs and lights it up. It never does the task and never has to be pressed for the stars. */
+    $('taskGo').onclick = function () {
+        var g = P.guide(state); if (!g) return;
+        FX.sound('tap'); howFor = 6;
+        if (g.at === 'drop' || g.at === 'leaf') life.point(g.at === 'leaf');
+        else if (g.at === 'water') P.ENVS.forEach(function (e) { if (e !== state.env) light(envButtons[e]); });
+        else if (g.at === 'gene') light($('gene'));
+        else if (g.at === 'web') { if (side.offsetWidth) light(side.querySelector('.webBox')); else { tab = 'web'; showTab(); light(pages.web.querySelector('.webBox')); } }
+        else { tab = g.at === 'trait' ? 'trait' : 'life'; showTab(); light((g.at === 'trait' ? traitRows : rows)[g.id].row); }
+        showTask();
+    };
+    function light(node) {
+        [].forEach.call(document.querySelectorAll('.lit'), function (n) { if (n.className.indexOf('envs') < 0) n.classList.remove('lit'); });
+        setTimeout(function () { node.classList.add('lit'); }, 0); setTimeout(function () { node.classList.remove('lit'); }, 4600);
+        if (node.scrollIntoView) node.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    }
     function taskText(id) { return tx(id === 'home' ? X.HOME_TASKS[state.habitat] : X.TASKS[id]); }
     function showTask() {
-        var q = doneCard || P.task(state), c = $('task'), key = q ? q.id + (doneCard ? '!' : '') : 'all';
+        var q = doneCard || P.task(state), c = $('task'), key = q ? q.id + (doneCard ? '!' : howFor > 0 ? '?' : '') : 'all';
         if (!doneCard && q && q.done >= q.of && !paused && last) { // stars are given once, by the rules
-            doneCard = P.finishTask(state); doneFor = 1.7; FX.sound('win'); var m = life.center(); life.word(m.x, m.y, '+' + q.stars + ' ★', '#ffe08a', 34); life.party(); write(); return showTask();
+            doneCard = P.finishTask(state); doneFor = 1.7; howFor = 0; FX.sound('win'); var m = life.center(); life.word(m.x, m.y, '+' + q.stars + ' ★', '#ffe08a', 34); life.party(); write(); return showTask();
         }
         if (key !== cardKey) {
             cardKey = key; c.classList.toggle('done', !!doneCard); c.classList.toggle('all', !q);
-            set($('taskText'), q ? (doneCard ? T('Xong: ', 'Done: ') : '') + taskText(q.id) : T('Đã đủ sao của giọt này. Kết giọt lúc nào cũng được.', 'All stars of this drop are yours. Finish whenever you like.'));
+            set($('taskText'), q ? (doneCard ? T('Xong: ', 'Done: ') : '') + (howFor > 0 && !doneCard ? tx(X.HOW[q.id]) : taskText(q.id)) : T('Đã đủ sao của giọt này. Kết giọt lúc nào cũng được.', 'All stars of this drop are yours. Finish whenever you like.'));
             set($('taskStars'), q ? '+' + q.stars : P.MAX_STARS + '/' + P.MAX_STARS);
+            $('taskGo').hidden = !q || !!doneCard;
             c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
         }
         set($('taskCount'), q ? q.done + '/' + q.of : ''); $('taskFill').style.transform = 'scaleX(' + (q ? q.done / q.of : 1) + ')';
@@ -174,18 +211,20 @@
     }
 
     // ─── Showing the state, five times a second ──────────────────────────────
+    /** "before → after" of a purchase. */
+    function change(node, before, after, unit) { var h = before + ' → <em>' + after + '</em>' + unit; if (node.seen !== h) { node.seen = h; node.innerHTML = h; } }
     function set(node, text) { if (node.textContent !== text) node.textContent = text; }
     function refresh() {
-        var rate = P.rate(state);
+        var rate = P.income(state);
         set($('bio'), short(Math.floor(state.bio))); set($('rate'), T('sinh khối · +', 'biomass · +') + short(rate) + T('/giây', '/s'));
         P.ENVS.forEach(function (e) { envButtons[e].setAttribute('aria-checked', String(state.env === e)); set(envButtons[e].lastChild, state.adapt[e] ? T('Tăng ', 'Boost ') + x(Math.round(Math.pow(P.ADAPT, state.adapt[e]) * 10) / 10) : tx(X.ENVS[e].who)); });
         amountButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === String(amount))); });
-        if (tab === 'life') showLife(); if (tab === 'trait') showTraits(); if (tab === 'next') showNext();
+        if (tab === 'life') showLife(); if (tab === 'trait') { showTool(); showTraits(); } if (tab === 'next') showNext();
         webs.forEach(showWeb);
         tabs.trait.classList.toggle('dot', P.SPECIES.some(function (s) { return P.traitOpen(state, s.id) && state.bio >= P.traitCost(s.id); }));
         tabs.next.classList.toggle('dot', P.canPack(state) && P.cystsFor(state) >= Math.max(3, state.cysts * 0.5));
         set(where, tx(X.HABITATS[state.habitat].name) + T(' · giọt số ', ' · drop no. ') + (state.drops + 1));
-        var html = [[T('loài đang sống', 'kinds alive'), P.kinds(state) + '/10'], [T('đặc điểm đã thấy', 'features seen'), P.seenAll(state) + '/' + P.SEEN_TOTAL], [T('bào nang', 'cysts'), num(state.cysts)], [T('sao nhiều nhất', 'most stars'), state.best + '/' + P.MAX_STARS]].map(function (c) { return '<div><b>' + c[1] + '</b>' + c[0] + '</div>'; }).join('');
+        var html = [[T('nhóm sinh vật', 'kinds of life'), P.kinds(state) + '/' + P.LIVING.length], [T('đặc điểm đã thấy', 'features seen'), P.seenAll(state) + '/' + P.SEEN_TOTAL], [T('bào nang', 'cysts'), num(state.cysts)], [T('sao nhiều nhất', 'most stars'), state.best + '/' + P.MAX_STARS]].map(function (c) { return '<div><b>' + c[1] + '</b>' + c[0] + '</div>'; }).join('');
         if (totals.seen !== html) { totals.seen = html; totals.innerHTML = html; }
         html = P.HABITATS.map(function (h) { var open = P.habitatOpen(state, h.id); return '<div class="' + (open ? h.id === state.habitat ? 'here' : '' : 'shut') + '"><b>' + tx(X.HABITATS[h.id].name) + '</b><span>' + (open ? state.bestBy[h.id] ? state.bestBy[h.id] + '/' + P.MAX_STARS + T(' sao', ' stars') : T('chưa có sao', 'no stars yet') : T('cần ' + h.need + ' bào nang', 'needs ' + h.need + ' cysts')) + '</span></div>'; }).join('');
         if (homes.seen !== html) { homes.seen = html; homes.innerHTML = html; }
@@ -199,14 +238,16 @@
             if (r.row.hidden === show) { r.row.hidden = !show; if (show && last) { r.row.classList.add('new'); } }
             if (!show) return;
             repaint(r.pic, s.id, !near);
-            set(r.title, near ? r.name : '???'); set(r.n, n ? '×' + n : '');
+            set(r.title, r.name); set(r.n, n ? '×' + n : '');
             var k = near ? want(s.id) : 1, price = P.cost(state, s.id, k), can = state.bio >= price && near;
-            set(r.a, n ? '+' + short(n * P.perGroup(state, s.id)) + T('/giây', '/s') : near ? tx(X.SPECIES[s.id].role) : T('Chưa quan sát được', 'Not seen yet'));
+            var step = near ? P.preview(state, s.id, k) : null;
+            if (n) change(r.a, short(step[0]), short(step[1]), T('/giây', '/s')); else r.a.seen = '';
+            if (!n) set(r.a, near ? tx(X.SPECIES[s.id].role) : s.virus ? T('Chưa gặp virus này', 'A virus not met yet') : T('Chưa gặp', 'Not met yet'));
             r.a.classList.toggle('wrap', !n);
             var cls = '', line = '';
             if (s.eats && near) { var fed = P.fedOn(state, s.eats), miss = P.preyMissing(state, s.eats), prey = tx(X.SPECIES[s.eats].name).toLowerCase(); if (n && fed < 1) { cls = 'lack'; line = T('Thiếu ' + miss + ' đàn ' + prey, 'Needs ' + miss + ' more ' + prey); } else if (n) { cls = 'full'; line = (s.id === 'phage' ? T('Đủ vật chủ: ', 'Enough hosts: ') : T('Đủ mồi: ', 'Well fed: ')) + prey; } }
             else if (P.hasHunter(state, s.id) && n) { line = T('Được trả dưỡng chất +', 'Nutrients returned +') + Math.round(P.RECYCLE * 100 * P.fedOn(state, s.id)) + '%'; cls = 'full'; }
-            set(r.b, line); r.b.className = cls; r.b.hidden = !line;
+            if (near && !n) { change(r.b, '0', short(step[1]), T('/giây', '/s')); line = ' '; } else { r.b.seen = ''; set(r.b, line); } r.b.className = cls; r.b.hidden = !line;
             var next = P.nextMilestone(n); r.mile.hidden = !n || !next; if (n && next) { var from = 0; P.MILESTONES.forEach(function (m) { if (m <= n) from = m; }); r.fill.style.transform = 'scaleX(' + (n - from) / (next - from) + ')'; r.mile.title = T('Tới ' + next + ' đàn: ×2', 'At ' + next + ' groups: ×2'); }
             r.buy.setAttribute('aria-disabled', String(!can)); set(r.price, short(price)); set(r.count, near ? (n ? T('Nuôi +', 'Add +') + k : T('Thả vào', 'Release') + (k > 1 ? ' ' + k : '')) : T('sinh khối', 'biomass'));
             r.buy.setAttribute('aria-label', r.name + ': +' + k + ', ' + short(price) + T(' sinh khối', ' biomass'));
@@ -217,7 +258,10 @@
             var r = traitRows[s.id], n = state.n[s.id], known = n > 0 || !!state.seenTraits[s.id]; r.row.hidden = !known; if (!known) return;
             repaint(r.pic, s.id, false);
             var done = !!state.traits[s.id], open = P.traitOpen(state, s.id), price = P.traitCost(s.id);
-            set(r.title, tx(X.SPECIES[s.id].trait)); set(r.text, tx(X.SPECIES[s.id].name) + ' ' + x(P.TRAIT_MULT) + (done || open ? '' : ' · ' + n + '/' + P.TRAIT_AT + T(' đàn', ' groups')));
+            set(r.title, tx(X.SPECIES[s.id].trait));
+            var pre = P.preview(state, s.id, 0, true), name = tx(X.SPECIES[s.id].name);
+            if (done || !n) { r.text.seen = ''; set(r.text, name + ' ' + x(P.TRAIT_MULT)); }
+            else change(r.text, name + (open ? '' : ' ' + n + '/' + P.TRAIT_AT + T(' đàn', ' groups')) + ': ' + short(pre[0]), short(pre[1]), T('/giây', '/s'));
             r.buy.classList.toggle('done', done); r.buy.setAttribute('aria-disabled', String(!done && (!open || state.bio < price)));
             set(r.price, done ? '✓' : short(price)); set(r.note, done ? T('Đã có', 'Evolved') : T('Tiến hoá', 'Evolve'));
         });
@@ -225,7 +269,7 @@
     function showWeb(w) {
         P.SPECIES.forEach(function (s) {
             var n = state.n[s.id], q = w.nodes[s.id], fed = s.eats ? P.fedOn(state, s.eats) : 1; repaint(q.pic, s.id, !n); set(q.n, n ? '×' + n : '?'); q.n.style.opacity = n ? 1 : 0.45;
-            q.box.title = state.seen[s.id] ? tx(X.SPECIES[s.id].name) : '???'; q.pic.classList.toggle('lack', n > 0 && fed < 1);
+            q.box.title = tx(X.SPECIES[s.id].name); q.pic.classList.toggle('lack', n > 0 && fed < 1);
             if (w.lines[s.id]) w.lines[s.id].style.stroke = !n ? 'rgba(15,74,78,.16)' : fed >= 1 ? '#2f9e63' : '#e0583c';
         });
     }
@@ -233,7 +277,7 @@
         var can = P.canPack(state), c = P.cystsFor(state), kinds = P.kinds(state);
         set($('gCyst'), '+' + num(kinds >= P.MIN_KINDS ? c : 0)); set($('gScore'), P.score(state) + '/' + P.MAX_STARS);
         set($('gText'), can ? T('Mỗi bào nang giúp mọi giọt sau tạo thêm ' + Math.round(P.CYST_BONUS * 100) + '% sinh khối, giữ mãi. Bào nang không cộng vào sao. Các đàn, đặc điểm và thích nghi của giọt này sẽ bắt đầu lại.', 'Each cyst gives every later drop ' + Math.round(P.CYST_BONUS * 100) + '% more biomass, for good. Cysts add no stars. Groups, traits and adaptations of this drop start over.')
-            : kinds < P.MIN_KINDS ? T('Nhiều vi sinh vật kết bào nang để chờ nơi sống mới. Cần ít nhất ' + P.MIN_KINDS + ' loài đang sống, bạn có ' + kinds + '.', 'Many microbes form cysts and wait for a new home. You need ' + P.MIN_KINDS + ' kinds alive, you have ' + kinds + '.')
+            : kinds < P.MIN_KINDS ? T('Một số sinh vật tí hon, như Didinium và trùng roi xanh, kết bào nang khi gặp điều kiện xấu. Trong game, bào nang là điểm chung của cả giọt. Cần ít nhất ' + P.MIN_KINDS + ' nhóm sinh vật, bạn có ' + kinds + '.', 'Some tiny living things, such as Didinium and Euglena, form cysts when conditions turn bad. In this game cysts belong to the whole drop. You need ' + P.MIN_KINDS + ' kinds of life, you have ' + kinds + '.')
             : T('Nuôi thêm sinh khối để có bào nang đầu tiên.', 'Grow more biomass for the first cyst.'));
         $('gGo').disabled = !can;
     }
@@ -242,6 +286,7 @@
     function facts() {
         var list = X.GENERAL.map(function (g) { return { text: tx(g) }; });
         P.SPECIES.forEach(function (s) { if (state.seen[s.id]) list.push({ id: s.id, text: tx(X.SPECIES[s.id].fact) }); if (state.seenTraits[s.id]) list.push({ id: s.id, text: tx(X.SPECIES[s.id].traitFact) }); });
+        P.historyOpen(state).forEach(function (h) { var m = X.HISTORY[h]; list.push({ id: m.id, text: m.year + ', ' + m.who + ': ' + tx(m.did) }); });
         return list;
     }
     function know() {
@@ -265,34 +310,81 @@
         open([line('', 'h1', T('Nuôi lại từ đầu?', 'Start all over?')), line('sub', 'p', T('Mọi giọt nước, bào nang và sổ quan sát trên máy này sẽ bị xoá.', 'All drops, cysts and the notebook on this device will be erased.')), button('cta', T('Giữ lại', 'Keep everything'), pause), b]);
     }
     /** Four things to see of each kind; a missing one says how to see it. Nothing expires, nothing depends on luck. */
+    function latin(s) { var l = X.SPECIES[s.id].latin; return line('latin' + (s.virus ? ' virus' : ''), 'small', (s.virus ? T('Virus, lớp ', 'Virus, class ') : l.indexOf(' ') < 0 ? T('Chi ', 'Genus ') : '') + l); }
+    var bookPage = 'kinds';
+    function bookTabs() {
+        var n = el('div', 'tabs bookTabs'); n.setAttribute('role', 'tablist');
+        [['kinds', T('Đã thấy ', 'Seen ') + P.seenAll(state) + '/' + P.SEEN_TOTAL], ['history', T('Lịch sử ', 'History ') + P.historyOpen(state).length + '/' + P.HISTORY.length], ['odds', T('Xác suất', 'Chances')]].forEach(function (d) {
+            var b = button('', d[1], function () { bookPage = d[0]; book(); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(bookPage === d[0])); b.className = 'k-' + d[0]; n.appendChild(b);
+        });
+        return n;
+    }
+    /** Real moments of science, oldest first. They open by what was seen, with nothing to buy and no title to win. */
+    function historyList() {
+        var list = el('div', 'book line'), n = P.seenAll(state), open = P.historyOpen(state);
+        P.HISTORY.forEach(function (h, i) {
+            var m = X.HISTORY[h], ok = open.indexOf(h) >= 0, k = el('div', 'know' + (ok ? '' : ' un')), d = el('div'); k.appendChild(pic(m.id, !ok, 64));
+            d.appendChild(line('year', 'b', m.year)); 
+            if (ok) { d.appendChild(line('name', 'b', m.who)); d.appendChild(line('', 'p', tx(m.did))); d.appendChild(line('means', 'p', tx(m.means))); d.appendChild(line('src', 'p', T('Nguồn: ', 'Source: ') + m.src)); }
+            else d.appendChild(line('todo', 'p', T('Thấy ' + P.historyNeed(i) + ' đặc điểm để đọc mốc này, bạn có ' + n + '.', 'See ' + P.historyNeed(i) + ' features to read this one, you have ' + n + '.')));
+            k.appendChild(d); list.appendChild(k);
+        });
+        return list;
+    }
+    var oddsKind = 'good';
+    function frac(a, b, cls) { return '<span class="frac ' + cls + '"><u>' + a + '</u><span>' + b + '</span></span>'; }
+    /** Why 1 in X: the two draws of the game's own rules as rows and columns of one square. */
+    function oddsPage() {
+        var c = P.chance(state, oddsKind), pool = P.mutationPool(state), id = pool[0], name = tx(X.SPECIES[id].name).toLowerCase(), box = el('div', 'odds');
+        var KIND = { good: T('có lợi', 'helpful'), neutral: T('trung tính', 'neutral'), bad: T('có hại', 'harmful') };
+        box.appendChild(line('', 'h2', T('Vì sao đột biến ' + KIND[oddsKind] + ' ở ' + name + ' là ' + c.low + '/' + c.of + '?', 'Why is a ' + KIND[oddsKind] + ' mutation in ' + name + ' ' + c.low + ' in ' + c.of + '?')));
+        var picks = el('div', 'pickOne'); picks.setAttribute('role', 'radiogroup');
+        ['good', 'neutral', 'bad'].forEach(function (k) { var b = button('', KIND[k], function () { oddsKind = k; book(); }); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(k === oddsKind)); picks.appendChild(b); }); box.appendChild(picks);
+        var sq = el('div', 'square'), i, j; sq.style.gridTemplateColumns = 'repeat(' + c.k + ', minmax(0, 1fr))'; sq.setAttribute('aria-hidden', 'true');
+        pool.forEach(function (p, n) { var q = pic(p, false, 34); if (!n) q.classList.add('on'); sq.appendChild(q); });
+        for (i = 0; i < c.b; i++) for (j = 0; j < c.k; j++) sq.appendChild(el('i', i < c.a ? j ? 'row' : 'hit' : j ? '' : 'col'));
+        box.appendChild(sq);
+        box.appendChild(el('div', 'sumLine', frac(c.a, c.b, 'v') + '×' + frac(1, c.k, 'g') + '=' + frac(c.top, c.all, 's') + (c.low !== c.top ? '=' + frac(c.low, c.of, 's') : '')));
+        box.appendChild(line('', 'p', T('Mỗi khi có đột biến, game chọn ngẫu nhiên hai lần riêng biệt. Lần một xem là loại nào: ' + KIND[oddsKind] + ' chiếm ' + c.a + ' phần trong ' + c.b + '. Lần hai xem ở nhóm nào: ' + (c.k > 1 ? c.k + ' nhóm hợp nước bây giờ có phần như nhau.' : 'bây giờ chỉ có một nhóm.'), 'For each mutation the game picks at random twice, separately. First what it is: ' + KIND[oddsKind] + ' is ' + c.a + ' part in ' + c.b + '. Then which kind it happens in: ' + (c.k > 1 ? 'the ' + c.k + ' kinds that suit the water now have equal parts.' : 'there is only one kind now.'))));
+        box.appendChild(line('', 'p', T('Hai việc không ảnh hưởng nhau thì nhân xác suất với nhau. Trong hình, ô vàng là ' + c.top + ' ô trong tất cả ' + c.all + ' ô.', 'When two things do not affect each other, their chances multiply. In the picture the yellow part is ' + c.top + ' of all ' + c.all + ' squares.')));
+        box.appendChild(line('', 'p', T('Đây là luật của game. Ngoài đời, nhóm nào cũng có đột biến, dù nước hợp hay không, và đàn càng đông càng nhiều đột biến.', 'This is a rule of the game. In nature every kind has mutations, whether the water suits it or not, and bigger groups have more.')));
+        return box;
+    }
     function book() {
         var list = el('div', 'book'), all = P.seenAll(state);
         P.SPECIES.forEach(function (s) {
-            var t = X.SPECIES[s.id], seen = !!state.seen[s.id], n = P.seenOf(state, s.id), k = el('div', 'know' + (seen ? '' : ' un')), d = el('div'); k.appendChild(pic(s.id, !seen, 64));
-            var h = el('div', 'kHead'); h.appendChild(line('', 'b', seen ? tx(t.name) + (s.id === 'phage' || t.latin === tx(t.name) || t.latin.indexOf(tx(t.name)) === 0 ? '' : ' · ' + t.latin) : '???')); h.appendChild(line('', 'span', n + '/4')); d.appendChild(h);
+            if (!state.seen[s.id]) return;
+            var t = X.SPECIES[s.id], n = P.seenOf(state, s.id), k = el('div', 'know'), d = el('div'); k.appendChild(pic(s.id, false, 64));
+            var h = el('div', 'kHead'); h.appendChild(line('', 'b', tx(t.name))); h.appendChild(line('', 'span', n + '/4')); d.appendChild(h); d.appendChild(latin(s));
             var bar = el('div', 'four'); for (var i = 0; i < 4; i++) bar.appendChild(el('i', i < n ? 'on' : '')); bar.setAttribute('aria-hidden', 'true'); d.appendChild(bar);
             function row(ok, title, text, how) { var p = el('p', ok ? '' : 'todo'), b = el('strong'); b.textContent = title + ': '; p.appendChild(b); p.appendChild(document.createTextNode(ok ? text : how)); d.appendChild(p); }
-            if (!seen) d.appendChild(line('todo', 'p', T('Chưa gặp loài này.', 'Not met yet.')));
-            else {
-                d.appendChild(line('', 'p', tx(t.fact)));
-                row(state.seenWater[s.id], T('Nước hợp', 'Water it likes'), tx(X.ENVS[s.g].name), T('đổi điều kiện nước để tìm', 'change the water to find out'));
-                row(state.seenMany[s.id], T('Sinh sản', 'Reproduction'), tx(t.born), T('nuôi ' + P.MANY + ' đàn để thấy', 'raise ' + P.MANY + ' groups to see'));
-                row(state.seenTraits[s.id], tx(t.trait), tx(t.traitFact), T('tiến hoá đặc điểm này để đọc', 'evolve this trait to read'));
-            }
+            d.appendChild(line('', 'p', tx(t.fact)));
+            if (s.virus) row(state.seenWater[s.id], T('Cần có', 'Needs'), T('vi khuẩn làm vật chủ', 'bacteria as hosts'), T('nuôi đủ vi khuẩn để thấy', 'raise enough bacteria to see'));
+            else row(state.seenWater[s.id], T('Nước hợp trong game', 'Water it likes in this game'), tx(X.ENVS[s.g].name), T('đổi điều kiện nước để tìm', 'change the water to find out'));
+            row(state.seenMany[s.id], s.virus ? T('Nhân lên', 'How it multiplies') : T('Sinh sản', 'Reproduction'), tx(t.born), T('nuôi ' + P.MANY + ' đàn để thấy', 'raise ' + P.MANY + ' groups to see'));
+            row(state.seenTraits[s.id], tx(t.trait), tx(t.traitFact), T('tiến hoá đặc điểm này để đọc', 'evolve this trait to read'));
             k.appendChild(d); list.appendChild(k);
         });
+        // Only what is in the game, by its real name, to make one curious.
+        var rest = P.SPECIES.filter(function (s) { return !state.seen[s.id]; });
+        if (rest.length) {
+            list.appendChild(line('', 'h2', T('Chưa gặp', 'Not met yet')));
+            var un = el('div', 'unmet'); rest.forEach(function (s) { var q = el('div', s.virus ? 'wide' : ''), d = el('div'); q.appendChild(pic(s.id, true, 44)); d.appendChild(line('', 'b', tx(X.SPECIES[s.id].name))); d.appendChild(latin(s)); q.appendChild(d); un.appendChild(q); }); list.appendChild(un);
+        }
         var head = el('div', 'head', '<h1>' + T('Sổ quan sát', 'Notebook') + '</h1>'), c = button('round', SVG.close, pause); c.setAttribute('aria-label', T('Đóng', 'Close')); head.appendChild(c);
         var sum = el('div', 'sum', '<b>' + T('Đã thấy ', 'Seen ') + all + '/' + P.SEEN_TOTAL + T(' đặc điểm', ' features') + '</b><div class="mile"><i style="transform:scaleX(' + all / P.SEEN_TOTAL + ')"></i></div>');
-        open([head, sum, list, line('fine', 'p', tx(X.ODDS_NOTE)), line('fine', 'p', T('Hình vẽ cách điệu: sinh vật thật không có khuôn mặt như vậy và kích thước không theo tỉ lệ. Luật chơi là mô hình đơn giản.', 'The drawings are stylised: real microbes have no such faces and sizes are not to scale. The rules are a simple model.')), button('cta', T('Chơi tiếp', 'Continue'), close)]);
+        if (bookPage === 'odds') return open([head, bookTabs(), oddsPage(), line('fine', 'p', T('Đây là số của game. ', 'These are the numbers of the game. ') + tx(X.ODDS_NOTE)), button('cta', T('Chơi tiếp', 'Continue'), close)]);
+        if (bookPage === 'history') return open([head, bookTabs(), line('', 'h2', T('Lịch sử khoa học', 'Moments of science')), sum, historyList(), button('cta', T('Chơi tiếp', 'Continue'), close)]);
+        open([head, bookTabs(), sum, list, line('fine', 'p', tx(X.ODDS_NOTE)), line('fine', 'p', T('Hình vẽ cách điệu: sinh vật thật không có khuôn mặt như vậy và kích thước không theo tỉ lệ. Luật chơi là mô hình đơn giản.', 'The drawings are stylised: real microbes have no such faces and sizes are not to scale. The rules are a simple model.')), button('cta', T('Chơi tiếp', 'Continue'), close)]);
     }
     function welcome(got) { open([line('', 'h1', T('Giọt nước vẫn sống', 'The drop lived on')), line('big', 'div', '+' + short(got.amount)), line('sub', 'p', T('sinh khối trong ', 'biomass in ') + span(got.seconds) + T(' bạn vắng', ' away') + (got.capped ? T(' (tính tối đa 8 giờ)', ' (8 hours at most)') : '')), know(), button('cta', T('Chơi tiếp', 'Continue'), close)]); }
 
     function finish() {
         begin();
         var r = P.pack(state); if (!r) return;
-        inRound = false; G9K.roundEnd(r.score); write(); FX.sound('win'); if (!still) FX.confetti();
+        inRound = false; G9K.roundEnd(r.score); write(); FX.sound('win'); 
         var crew = el('div', 'crew'); P.SPECIES.forEach(function (s) { if (r.n[s.id]) { var p = pic(s.id, false, 50); p.appendChild(el('u', '', '×' + r.n[s.id])); crew.appendChild(p); } });
-        var stats = el('div', 'stats', [['+' + num(r.cysts), T('bào nang', 'cysts')], [r.kinds + '/10', T('loài', 'kinds')], [r.good, T('đột biến có lợi', 'helpful mutations')], [clockText(Math.round(r.time)), T('thời gian', 'time')]].map(function (c) { return '<div><b>' + c[0] + '</b>' + c[1] + '</div>'; }).join(''));
+        var stats = el('div', 'stats', [['+' + num(r.cysts), T('bào nang', 'cysts')], [r.kinds + '/' + P.LIVING.length, T('nhóm', 'kinds')], [r.good, T('đột biến có lợi', 'helpful mutations')], [clockText(Math.round(r.time)), T('thời gian', 'time')]].map(function (c) { return '<div><b>' + c[0] + '</b>' + c[1] + '</div>'; }).join(''));
         var chosen = P.habitatOpen(state, r.habitat) ? r.habitat : 'pond', places = el('div', 'places'); places.setAttribute('role', 'radiogroup');
         // Suggest the newest place the player has just reached.
         P.HABITATS.forEach(function (h) { if (P.habitatOpen(state, h.id) && !state.bestBy[h.id]) chosen = h.id; });
@@ -302,8 +394,34 @@
         });
         function mark() { [].forEach.call(places.children, function (b) { b.setAttribute('aria-checked', String(b.dataset.h === chosen)); }); } mark();
         open([line('', 'h1', T('Hệ sinh thái của bạn', 'Your ecosystem')), r.record ? line('band', 'div', T('Kỷ lục mới', 'New best')) : null, starLine(r.score), crew, stats, know(), line('sub', 'p', T('Nhỏ giọt mới ở đâu?', 'Where will the next drop come from?')), places, button('cta', T('Nhỏ giọt mới', 'Start the new drop'), function () {
-            P.start(state, chosen); doneCard = null; doneFor = 0; life.set(state, true); tab = 'life'; close(); showTab(); say('<em>' + tx(X.HABITATS[state.habitat].name) + ':</em> ' + tx(X.HABITATS[state.habitat].text), 6); write();
+            P.start(state, chosen); doneCard = null; doneFor = 0; life.set(state, true); write(); rankUp(r);
         })]);
+    }
+
+    /** The step up between two drops: what it brings, what starts over, what stays. Everything here is read from the state. */
+    function rankUp(r) {
+        var before = state.cysts - r.cysts, name = tx(X.HABITATS[state.habitat].name), top = el('div', 'rise'), i;
+        top.appendChild(el('div', 'rays'));
+        for (i = 0; i < 7; i++) { var st = el('i', 'fly', SVG.star); st.style.left = 8 + i * 14 + '%'; st.style.animationDelay = i % 4 * 0.18 + 's'; st.style.fontSize = 14 + i % 3 * 7 + 'px'; top.appendChild(st); }
+        var art = el('canvas'); art.width = art.height = 260; PondArt.icon(art, 'tardigrade', 0, false); top.appendChild(art);
+        top.appendChild(line('', 'h1', T('Giọt thứ ' + (state.drops + 1), 'Drop no. ' + (state.drops + 1)))); top.appendChild(line('place', 'div', name));
+        function boost(c) { return x((1 + P.CYST_BONUS * c).toFixed(2).replace(/\.?0+$/, '')); }
+        var gain = el('div', 'gainLine', '<small>' + T('Sinh khối nhờ bào nang', 'Biomass from cysts') + '</small><b>' + boost(before) + ' → <em>' + boost(state.cysts) + '</em></b>');
+        function column(cls, title, items) { var c = el('div', cls); c.appendChild(line('', 'b', title)); items.forEach(function (t) { c.appendChild(line('', 'span', t)); }); return c; }
+        var two = el('div', 'twoCols');
+        two.appendChild(column('again', T('Làm lại từ đầu', 'Starts over'), [T('Sinh khối', 'Biomass'), T('Các đàn', 'Groups'), T('Đặc điểm, thích nghi', 'Traits, adaptation'), T('Ống nhỏ giọt', 'Dropper'), T('Yêu cầu và sao của giọt', 'Tasks and stars of a drop')]));
+        two.appendChild(column('keep', T('Giữ lại', 'Stays'), [num(state.cysts) + T(' bào nang', ' cysts'), T('Sao nhiều nhất: ', 'Most stars: ') + state.best + '/' + P.MAX_STARS, T('Sổ quan sát: ', 'Notebook: ') + P.seenAll(state) + '/' + P.SEEN_TOTAL, T('Mốc lịch sử: ', 'Moments: ') + P.historyOpen(state).length + '/' + P.HISTORY.length]));
+        var opened = P.HABITATS.filter(function (h) { return h.need > before && h.need <= state.cysts; }), news = null;
+        if (opened.length) { news = el('div', 'news'); news.appendChild(line('', 'b', T('Mở mới', 'Newly open'))); opened.forEach(function (h) { var p = el('p'), n = el('strong'); n.textContent = tx(X.HABITATS[h.id].name) + ': '; p.appendChild(n); p.appendChild(document.createTextNode(tx(X.HABITATS[h.id].text))); news.appendChild(p); }); }
+        open([top, gain, two, news, button('cta', T('Bắt đầu nuôi', 'Start growing'), function () { tab = 'life'; close(); showTab(); say('<em>' + name + ':</em> ' + tx(X.HABITATS[state.habitat].text), 6); })]).classList.add('up');
+    }
+    /** A small note when the notebook opens a moment of history. It never stops the game and leaves by itself. */
+    var noted = P.historyOpen(state).length, noteFor = 0;
+    function notebookNote(dt) {
+        var n = P.historyOpen(state).length, t = $('toast');
+        if (n > noted) { t.textContent = T('Sổ quan sát: ' + P.seenAll(state) + ' đặc điểm. Mở mốc năm ', 'Notebook: ' + P.seenAll(state) + ' features. Opened the year ') + X.HISTORY[P.HISTORY[n - 1]].year; t.hidden = false; noteFor = 2.6; }
+        noted = n;
+        if (noteFor > 0) { noteFor -= dt; if (noteFor <= 0) t.hidden = true; }
     }
 
     // ─── The clock ───────────────────────────────────────────────────────────
@@ -315,7 +433,9 @@
         if (paused) return;
         events(P.step(state, dt, Math.random)); life.frame(dt);
         $('geneFill').style.transform = 'scaleX(' + state.gen / 100 + ')';
-        if (message > 0) message -= dt; if (message <= 0 && message > -9) { $('geneText').innerHTML = geneIdle(); message = P.groups(state) < 5 ? 0 : -10; }
+        if (message > 0) message -= dt; if (message <= 0 && message > -9) { $('geneText').innerHTML = '<span>' + geneIdle() + '</span>'; message = P.groups(state) < 5 ? 0 : -10; }
+        notebookNote(dt);
+        if (howFor > 0) howFor -= dt;
         if (doneFor > 0) { doneFor -= dt; if (doneFor <= 0) doneCard = null; }
         tick -= dt; if (tick <= 0) { tick = 0.2; refresh(); }
         saveIn -= dt; if (saveIn <= 0) { saveIn = 5; write(); }
@@ -330,7 +450,7 @@
     addEventListener('pagehide', write);
     var sizing = 0; addEventListener('resize', function () { clearTimeout(sizing); sizing = setTimeout(function () { if (tab === 'web' && !tabs.web.offsetWidth) { tab = 'life'; showTab(); } life.resize(); life.set(state, true); if (paused) life.frame(0.016); }, 120); });
 
-    showTab(); life.frame(0.016); $('geneText').innerHTML = geneIdle(); message = 0;
+    showTab(); life.frame(0.016); $('geneText').innerHTML = '<span>' + geneIdle() + '</span>'; message = 0;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     if (returning) back(returning);
     last = performance.now(); requestAnimationFrame(frame); G9K.ready();

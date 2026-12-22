@@ -11,7 +11,7 @@ Vì vậy tiến sĩ làm đúng hai việc:
 
 Không có lớp học tập, thẻ kiến thức hay cố vấn ngoài game (tài liệu [12](12-hoc-tu-the-gioi-that.md) và [13](13-mang-luoi-tien-si.md) đã viết lại theo hướng này).
 
-Từ 22/12/2026 có thêm việc thứ ba: **kiểm chứng kiến thức** có sẵn trong game, bằng phiếu riêng, cho nhãn "Đã kiểm chứng kiến thức". Luồng, quyền, dữ liệu và điều kiện hiện nhãn ở [tài liệu 76](76-nhan-kiem-chung-kien-thuc.md).
+**Bổ sung 22/12/2026 (chủ dự án, luật P7 và P8 mới):** tiến sĩ còn **kiểm chứng kiến thức có sẵn trong game** (sổ, lịch sử, thí nghiệm do studio hay Game9K viết vào game) với nguồn chuẩn. Game đạt được nhãn "Đã kiểm chứng kiến thức" trên trang game. Cổng vẫn không chèn gì vào lúc đang chơi. Mẫu làm: [74b](74b-kiem-chung-giot-nuoc-ao.md). Luồng, quyền, dữ liệu và điều kiện hiện nhãn: [tài liệu 76](76-nhan-kiem-chung-kien-thuc.md).
 
 Quy trình lấy mẫu kiểu PRD/SOW chuẩn (tham khảo MentorStar): mỗi yêu cầu có mã riêng; 5 cổng có người duyệt và bằng chứng; chỉ bản chạy trên thiết bị thật mới tính; điều kiện loại ngay và ngưỡng mở rộng viết sẵn từ đầu; trả tiền theo cổng đạt.
 

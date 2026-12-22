@@ -7,7 +7,7 @@
     'use strict';
     var Art = root.PondArt, Core = root.PondCore, TAU = Math.PI * 2;
     var CAP = { bacteria: 13, algae: 11, paramecium: 5, cyano: 3, phage: 6, euglena: 4, amoeba: 2, rotifer: 3, didinium: 3, tardigrade: 2 };
-    var SPEED = { bacteria: 20, algae: 17, paramecium: 34, cyano: 6, phage: 8, euglena: 22, amoeba: 7, rotifer: 13, didinium: 38, tardigrade: 9 };
+    var SPEED = { bacteria: 20, algae: 17, paramecium: 34, cyano: 6, phage: 0, euglena: 22, amoeba: 7, rotifer: 13, didinium: 38, tardigrade: 9 };
     var SPLITS = { bacteria: 1, algae: 1, paramecium: 1, cyano: 1, euglena: 1, amoeba: 1, didinium: 1 }; // the two animals hatch, the phage bursts out of a cell
     var PLACE = { // colours: far water, near water, plants; what floats behind the drop
         pond: ['#bfe9d2', '#5fb8a0', '#3f9a72', 'lily'], paddy: ['#e6efb0', '#9cc76a', '#6fa63f', 'rice'], puddle: ['#d3ecfa', '#86bfe0', '#7aa7bd', 'sky'],
@@ -18,7 +18,7 @@
     root.PondLife = function (canvas, still) {
         var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1, maxDpr = 2, R = { x: 0, y: 0, rx: 1, ry: 1 }, S = R, room = 1, zoom = 1;
         var list = [], parts = [], rings = [], leaves = [], motes = [], t = 0, back = null, water = {}, state = null, place = '', env = 'sun', envMix = 1, envFrom = 'sun', wobble = 0;
-        var variant = {}, slow = 0, frames = 0, lod = 1, hunts = 0;
+        var variant = {}, slow = 0, frames = 0, lod = 1, hunts = 0, drip = null, tubeFull = 0;
 
         function rnd(a, b) { return a + Math.random() * (b - a); }
         function resize() {
@@ -30,7 +30,7 @@
             if (rx > ry * 1.25) rx = ry * 1.25; if (ry > rx * 1.2) ry = rx * 1.2;
             R = { x: W / 2, y: H / 2, rx: rx, ry: ry };
             // The part of the drop free of the counter above and the buttons below: life stays there.
-            var top = Math.max(H / 2 - ry + 10, 64), low = Math.min(H / 2 + ry - 10, H - (H > 300 ? 124 : 66));
+            var top = Math.max(H / 2 - ry + 10, 64), low = Math.min(H / 2 + ry - 10, H - (H > 300 ? 130 : 66));
             S = { x: W / 2, y: (top + low) / 2, rx: rx - 6, ry: Math.max(40, (low - top) / 2) };
             zoom = Math.max(0.6, Math.min(1.6, Math.sqrt(S.rx * S.ry) / 190)); room = Math.max(0.55, Math.min(1, Math.sqrt(S.rx * S.ry) / 260));
             back = null; water = {};
@@ -117,8 +117,8 @@
             var sp = SPEED[e.id] * zoom * (still ? 0.4 : 1), s = Core.species(e.id);
             e.turn -= dt;
             if (e.turn <= 0) { e.turn = rnd(1.4, 4.5); e.want = e.a + rnd(-1.3, 1.3); }
-            if (s.eats) hunt(e, s.eats, dt);
-            if (e.prey) sp *= e.id === 'phage' ? 2.6 : 1.7;
+            if (e.id === 'phage') drift(e, s.eats, dt); else if (s.eats) hunt(e, s.eats, dt);
+            if (e.prey) sp *= 1.7;
             // Stay in the water.
             var nx = (e.x - S.x) / S.rx, ny = (e.y - S.y) / S.ry, far = Math.sqrt(nx * nx + ny * ny), edge = 1 - len(e) * 0.5 / Math.min(S.rx, S.ry);
             if (far > edge) { e.want = Math.atan2(S.y - e.y, S.x - e.x) + Math.sin(e.p * 0.3 + e.k * 40) * 1.2; e.vx -= nx * 60 * dt * (1 + (far - edge) * 12); e.vy -= ny * 60 * dt * (1 + (far - edge) * 12); }
@@ -135,6 +135,12 @@
                 var dx = b.x - a.x, dy = b.y - a.y, want = (len(a) + len(b)) * 0.44, d2 = dx * dx + dy * dy;
                 if (d2 < want * want && d2 > 0.01) { var d = Math.sqrt(d2), f = (want - d) / d * 3 * dt, wa = len(b) / (len(a) + len(b)); a.x -= dx * f * wa; a.y -= dy * f * wa; b.x += dx * f * (1 - wa); b.y += dy * f * (1 - wa); }
             }
+        }
+        /** A phage cannot swim or aim: water shakes it about, and it sticks only to a bacterium it happens to touch. */
+        function drift(e, hostId, dt) {
+            e.a += rnd(-1, 1) * 5 * dt; e.want = e.a; e.vx += rnd(-1, 1) * 260 * dt; e.vy += rnd(-1, 1) * 260 * dt;
+            e.rest -= dt; if (e.rest > 0 || e.s < 0.95 || count(hostId) < 2) return;
+            for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.id === hostId && !q.gone && q.s >= 0.8 && Math.hypot(q.x - e.x, q.y - e.y) < (len(e) + len(q)) * 0.46) { swallow(e, q); return; } }
         }
         function hunt(e, preyId, dt) {
             if (e.prey) {
@@ -171,6 +177,8 @@
             parts.forEach(function (p) { p.life -= dt * p.d; p.x += p.vx * dt; p.y += p.vy * dt; if (!p.text) { p.vx *= 0.96; p.vy *= 0.96; } });
             parts = parts.filter(function (p) { return p.life > 0; });
             rings.forEach(function (r) { r.life -= dt * 1.9; }); rings = rings.filter(function (r) { return r.life > 0; });
+            if (drip) { drip.v += 420 * dt; drip.y += drip.v * dt; if (drip.y >= drip.to) { var d = drip; drip = null; feed(d.x, d.to, d.text, true); } }
+            tubeFull = Math.min(1, tubeFull + dt / 3.6);
             leaves.forEach(function (l) { l.p += dt; l.y += (l.taken ? 0 : 13 * zoom * dt); l.x += Math.sin(l.p * 1.4) * 10 * dt; if (l.taken) l.taken += dt * 3; });
             leaves = leaves.filter(function (l) { return l.y < R.y + R.ry * 0.86 && !(l.taken > 1); });
         }
@@ -181,6 +189,19 @@
             c.beginPath(); c.moveTo(-26, 2); c.bezierCurveTo(-14, -19, 12, -17, 27, 0); c.bezierCurveTo(12, 15, -12, 17, -26, 2); c.closePath(); c.fillStyle = '#d98a35'; c.fill(); c.strokeStyle = '#8d4f16'; c.lineWidth = 2.6; c.stroke();
             c.lineWidth = 1.8; c.beginPath(); c.moveTo(-33, 4); c.lineTo(22, 0); [-12, -1, 10].forEach(function (x) { c.moveTo(x, 1); c.lineTo(x + 6, -8); c.moveTo(x, 1); c.lineTo(x + 6, 8); }); c.stroke();
             c.restore();
+        }
+        function tubeX() { return W < 480 ? Math.min(W / 2 + 104, W - 70) : R.x + Math.min(190, R.rx * 0.5); }
+        /** The dropper comes in from above; one lab tool, no face and no words. */
+        function drawTube() {
+            var x = tubeX(), k = W < 480 ? 0.8 : 1.15, end = 72 * k;
+            ctx.save(); ctx.translate(x, 0); ctx.scale(k, k); ctx.lineJoin = 'round';
+            ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(-9, 44); ctx.quadraticCurveTo(-8, 54, -3, 58); ctx.lineTo(-2.4, 72); ctx.lineTo(2.4, 72); ctx.lineTo(3, 58); ctx.quadraticCurveTo(8, 54, 9, 44); ctx.lineTo(9, -4); ctx.closePath();
+            ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#ffc542'; ctx.fillRect(-10, 72 - 50 * tubeFull, 20, 60); ctx.restore();
+            ctx.lineWidth = 2.6; ctx.strokeStyle = '#14595d'; ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-4.5, 6); ctx.lineTo(-4.5, 40); ctx.stroke();
+            ctx.fillStyle = '#e0583c'; ctx.beginPath(); ctx.roundRect(-13, -16, 26, 26, 8); ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#8f2f1c'; ctx.stroke(); ctx.restore();
+            if (drip) { ctx.beginPath(); ctx.moveTo(drip.x, drip.y - 9); ctx.quadraticCurveTo(drip.x + 7, drip.y + 1, drip.x, drip.y + 5); ctx.quadraticCurveTo(drip.x - 7, drip.y + 1, drip.x, drip.y - 9); ctx.fillStyle = '#ffb92e'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#a86a00'; ctx.stroke(); }
+            return end;
         }
         function draw() {
             if (!W) return;
@@ -223,6 +244,7 @@
             ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(18,88,92,.4)'; ctx.stroke(path); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(225,247,238,.9)'; ctx.stroke(path);
             ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.62)'; ctx.lineWidth = 9 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.9, R.ry * 0.9, 0, Math.PI * 1.13, Math.PI * 1.3); ctx.stroke(); ctx.lineWidth = 7 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.9, R.ry * 0.9, 0, Math.PI * 1.345, Math.PI * 1.365); ctx.stroke();
             ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 6 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.92, R.ry * 0.92, 0, Math.PI * 0.12, Math.PI * 0.34); ctx.stroke();
+            if (state && state.dropper) drawTube();
             ctx.textAlign = 'center'; ctx.lineJoin = 'round';
             parts.forEach(function (p) {
                 ctx.globalAlpha = Math.min(1, p.life * 1.6);
@@ -231,29 +253,35 @@
             }); ctx.globalAlpha = 1;
         }
 
+        function feed(x, y, text, quiet) {
+                if (!quiet) wobble = 1; ring(x, y, 6, 62 * zoom, 'rgba(255,255,255,.95)'); ring(x, y, 2, 34 * zoom, 'rgba(255,214,102,.95)'); spark(x, y, '#ffd666', 6, 0.7); word(x, y - 14, text, '#fff3c4', 21);
+                var near = null, best = 1e9; list.forEach(function (e) { if (e.gone) return; var d = Math.hypot(e.x - x, e.y - y); if (d < best) { best = d; near = e; } if (!quiet) e.want = d < 130 * zoom && e.id !== 'phage' ? Math.atan2(y - e.y, x - e.x) : e.want; });
+                if (near && best < 90 * zoom) { near.eat = 1; if (SPLITS[near.id] && near.s >= 1 && count(near.id) <= wanted(near.id)) divide(near); }
+            }
+
         var self = {
             next: 0, onEat: null, resize: resize,
-            set: function (s, fresh) { state = s; if (fresh) { list = []; parts = []; leaves = []; variant = {}; Core.SPECIES.forEach(function (x) { variant[x.id] = s.adapt[x.g] % 6; for (var i = wanted(x.id); i > 0; i--) { var q = inside(s.n.bacteria < 3 ? 0.4 : 0.85); make(x.id, q.x, q.y); } }); } if (place !== s.habitat) { place = s.habitat; back = null; } if (env !== s.env) { envFrom = env; env = s.env; envMix = 0; if (fresh) envMix = 1; } },
+            set: function (s, fresh) { state = s; if (fresh) { list = []; parts = []; leaves = []; variant = {}; Core.SPECIES.forEach(function (x) { variant[x.id] = 0; for (var i = wanted(x.id); i > 0; i--) { var q = inside(s.n.bacteria < 3 ? 0.4 : 0.85); make(x.id, q.x, q.y); } }); } if (place !== s.habitat) { place = s.habitat; back = null; } if (env !== s.env) { envFrom = env; env = s.env; envMix = 0; if (fresh) envMix = 1; } },
             frame: function (dt) {
                 // A phone that cannot keep up gets fewer pixels first, then fewer swimmers.
                 frames++; if (frames > 30) { slow = slow * 0.95 + dt * 0.05; if (slow > 0.026 && frames > 150) { frames = 31; slow = 0; if (maxDpr > 1.25) { maxDpr = maxDpr > 1.5 ? 1.5 : 1.25; resize(); } else if (lod > 0.6) lod -= 0.2; } }
                 step(Math.min(0.05, dt)); draw();
             },
+            /** "Go to": shows where in the water, a leaf if there is one. */
+            point: function (leaf) { var l = leaf && leaves.filter(function (q) { return !q.taken; })[0], x = l ? l.x : S.x, y = l ? l.y : S.y; [0, 450, 900].forEach(function (ms) { setTimeout(function () { ring(x, y, 12, l ? 70 : 110 * zoom, '#ffb414'); }, ms); }); return !!l; },
+            /** The dropper lets one drop fall. */
+            drip: function (text) { var x = tubeX(), to = S.y - S.ry * rnd(0.1, 0.55); if (still) return word(x, to, text, '#fff3c4', 17); tubeFull = 0; drip = { x: x, y: 72 * (W < 480 ? 0.8 : 1.15), v: 60, to: to, text: text }; },
             /** Feed the water at a point: ripple, crumbs, and the nearest cell divides or wriggles. */
-            feed: function (x, y, text) {
-                wobble = 1; ring(x, y, 6, 62 * zoom, 'rgba(255,255,255,.95)'); ring(x, y, 2, 34 * zoom, 'rgba(255,214,102,.95)'); spark(x, y, '#ffd666', 6, 0.7); word(x, y - 14, text, '#fff3c4', 21);
-                var near = null, best = 1e9; list.forEach(function (e) { if (e.gone) return; var d = Math.hypot(e.x - x, e.y - y); if (d < best) { best = d; near = e; } e.want = d < 130 * zoom && e.id !== 'phage' ? Math.atan2(y - e.y, x - e.x) : e.want; });
-                if (near && best < 90 * zoom) { near.eat = 1; if (SPLITS[near.id] && near.s >= 1 && count(near.id) <= wanted(near.id)) divide(near); }
-            },
+            feed: feed,
             inDrop: function (x, y) { var a = (x - R.x) / R.rx, b = (y - R.y) / R.ry; return a * a + b * b < 1.12; },
             leaf: function () { leaves.push({ x: R.x + rnd(-0.45, 0.45) * R.rx, y: R.y - R.ry * 0.8, p: 0 }); },
             takeLeaf: function (x, y) { for (var i = 0; i < leaves.length; i++) { var l = leaves[i]; if (!l.taken && Math.hypot(l.x - x, l.y - y) < 44 * zoom) { l.taken = 0.01; spark(l.x, l.y, '#ffb74a', 16, 1.2); ring(l.x, l.y, 10, 90, '#ffe08a'); return { x: l.x, y: l.y }; } } return null; },
             born: function (id, n) { self.next = 0; var e = pick(id); if (e) { for (var i = 0; i < Math.min(2, n); i++) if (count(id) < Math.max(1, wanted(id))) divide(e); spark(e.x, e.y, Art.tones(id, e.v).light, 8, 0.8); } },
-            /** Shows one mutation: helpful ones spread to the whole group, neutral ones only colour one cell, bad ones fade. */
+            /** Shows one mutation: helpful ones spread through that kind only, neutral ones only colour one cell, bad ones fade. */
             mutation: function (m) {
                 var e = pick(m.species); if (!e) return;
                 e.glow = 1.6; e.good = m.kind === 'good';
-                if (m.kind === 'good') { Core.SPECIES.forEach(function (s) { if (s.g === m.env) variant[s.id] = ((variant[s.id] || 0) + 1) % 6; }); ring(e.x, e.y, 10, Math.max(R.rx, R.ry) * 1.5, '#ffe98a'); list.forEach(function (q) { if (Core.species(q.id).g === m.env) setTimeout(function () { q.v = variant[q.id]; q.glow = 0.7; q.good = true; }, still ? 0 : Math.hypot(q.x - e.x, q.y - e.y) * 6); }); }
+                if (m.kind === 'good') { variant[m.species] = ((variant[m.species] || 0) + 1) % 6; ring(e.x, e.y, 10, Math.max(R.rx, R.ry) * 1.5, '#ffe98a'); list.forEach(function (q) { if (q.id === m.species) setTimeout(function () { q.v = variant[q.id]; q.glow = 0.7; q.good = true; }, still ? 0 : Math.hypot(q.x - e.x, q.y - e.y) * 6); }); }
                 else if (m.kind === 'neutral') { e.v = (e.v + 1 + Math.floor(Math.random() * 4)) % 6; ring(e.x, e.y, 6, 44, '#fff'); }
                 else { e.gone = 0.01; ring(e.x, e.y, 6, 34, 'rgba(255,255,255,.7)'); spark(e.x, e.y, 'rgba(255,255,255,.8)', 5, 0.4); }
             },
