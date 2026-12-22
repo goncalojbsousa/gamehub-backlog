@@ -14,7 +14,7 @@ Ngày 22/12/2026. Chỉ kiểm chứng, không sửa game. Bản game được �
 
 **Giới hạn cần biết:**
 
-- **Đã mở toàn văn 26 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19, phần lai giống ở mục 20. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
+- **Đã mở toàn văn 33 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19, phần lai giống ở mục 20, bàn thí nghiệm ở mục 21. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
 - **Các nguồn còn lại chỉ đọc qua tóm tắt và trích đoạn** do công cụ tìm kiếm trả về.
 - **Không mở được:** trang của Royal Society và PubMed chặn truy cập tự động (bài Lane 2015 đọc bản toàn văn trên PubMed Central). ggause.com không kết nối được, nên **chưa đọc được sách của Gause**.
 - Bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
@@ -326,6 +326,47 @@ Ba kết quả 9/16, 1/4 và 1 đã được kiểm bằng cách đếm hết m�
 | Ghép tảo lục | "Ghép tảo Ab với tảo aB. Mỗi tế bào con có 1/4 khả năng mang cả A và B." Đúng khi hai gen phân li độc lập | [Genomics of Volvocine Algae](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/), [Giảm phân, ĐH Berkeley](https://mcb.berkeley.edu/courses/mcb142/lecture%20topics/Amacher/LECTURE_6_TETRADS_F08.pdf) |
 | Vi khuẩn | "Vi khuẩn cũng có thể truyền gen cho nhau, nhưng đó không phải sinh sản: không có con mới ra đời." | [OpenStax 11.6](https://openstax.org/books/microbiology/pages/11-6-how-asexual-prokaryotes-achieve-genetic-diversity) |
 | Chọn giống | "Bạn chọn con nào được ghép: đó là chọn lọc nhân tạo. Ngoài tự nhiên không có ai chọn. Chọn lọc không tạo ra gen mới, và đời sau không phải lúc nào cũng tốt hơn." | [Chọn lọc nhân tạo, UC Berkeley](https://evolution.berkeley.edu/lines-of-evidence/artificial-selection), [Giới hạn của chọn giống, FAO](https://www.fao.org/4/X6526E/X6526E22.htm) |
+
+## 21. Bàn thí nghiệm
+
+Chuẩn bị cho phần chưa có trong game. Không cộng vào 93 câu.
+
+### Tủ ấm
+
+Các số dưới đây tới từ những thí nghiệm khác nhau, nên chỉ dùng để so gần đúng. "Quá nóng" ở mỗi dòng nghĩa khác nhau: ngừng lớn, ngừng chia hay chết.
+
+| Loài | Khoảng hợp | Quá nóng | Mức đọc | Nguồn |
+| --- | --- | --- | --- | --- |
+| *Pseudomonas fluorescens* | 25–30 °C, chủng ngoài môi trường | Không mọc ở 37 °C, chủng ngoài môi trường | trích đoạn | [P. fluorescens 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4187640/), [P. fluorescens MFN1032](https://pmc.ncbi.nlm.nih.gov/articles/PMC2871272/) |
+| *Chlamydomonas reinhardtii* | khoảng 25–28 °C; các nguồn ghi khác nhau, 20–32 | Báo động sốc nhiệt từ 36 °C; ngừng chia ở 39 °C | trích đoạn | [Chlamydomonas và nhiệt](https://pmc.ncbi.nlm.nih.gov/articles/PMC13457920/), [Chlamydomonas, sốc nhiệt](https://pmc.ncbi.nlm.nih.gov/articles/PMC4224343/), [Chlamydomonas ngừng chia](https://pmc.ncbi.nlm.nih.gov/articles/PMC6829867/) |
+| *Paramecium caudatum* | lớn nhanh nhất ở 28–31 °C | Ngừng lớn ở 32–37 °C, tuỳ dòng | toàn văn | [P. caudatum, 18 dòng](https://pmc.ncbi.nlm.nih.gov/articles/PMC3302864/) |
+| *Anabaena cylindrica* | **Chưa có** số đo cho loài này. *Anabaena* nói chung nuôi tốt ở khoảng 23–35 °C | Chết trên 42 °C (chủng B629) | trích đoạn | [Golden Lab, UCSD](https://goldenlab.biology.ucsd.edu/wp-content/uploads/2021/03/Golden-Lab-Cyano-Growth-Information-Anabaena.pdf), [A. cylindrica B629, 1979](https://www.sciencedirect.com/science/article/pii/0014579379813095) |
+| *Euglena gracilis* | 29–32 °C | 35 °C: tạo ít protein hơn hẳn. Chưa có ngưỡng chết | toàn văn | [Euglena, tối ưu nuôi](https://pmc.ncbi.nlm.nih.gov/articles/PMC10608195/) |
+| *Amoeba proteus* | khoảng 22 °C | Bất thường ở 28 °C. Chưa có ngưỡng chết | trích đoạn | [A. proteus 1979](https://link.springer.com/article/10.1007/BF01293432) |
+| *Philodina roseola* | khoảng 20 °C | Trên mức hợp thì sinh sản kém. Chưa có ngưỡng chết | trích đoạn | [Philodina 9–35 °C](https://www.nies.go.jp/chiiki1/protoz/refere/id999/740.htm) |
+| *Didinium nasutum* | khoảng 27 °C, đo khi nuôi cùng *Paramecium* | Càng nóng chết càng nhiều, thử tới 31 °C. Chưa có ngưỡng chết | toàn văn | [Didinium và nhiệt độ](https://pmc.ncbi.nlm.nih.gov/articles/PMC7307560/) |
+| *Hypsibius exemplaris* | nuôi chuẩn ở 20 °C; **chưa có** số đo mức hợp nhất | Còn cử động sau khi hơ nóng tới 36 °C, không thấy ở mức cao hơn | toàn văn; mức nuôi là trích đoạn | [Gấu nước và nhiệt](https://pmc.ncbi.nlm.nih.gov/articles/PMC11451804/), [Gấu nước, nuôi 20 °C](https://escholarship.org/uc/item/5tk9797n) |
+
+### Các câu dự kiến
+
+| Dụng cụ | Kết luận | Câu nên dùng | Nguồn |
+| --- | --- | --- | --- |
+| Tủ ấm | **Đúng nhưng nên nói rõ hơn** | "Mỗi loài lớn nhanh nhất trong một khoảng nhiệt. Lạnh hơn thì lớn chậm. Nóng quá thì protein hỏng, tế bào ngừng lớn rồi có thể chết." | [OpenStax 9.4](https://openstax.org/books/microbiology/pages/9-4-temperature-and-microbial-growth) |
+| Đèn UV | **Đúng nhưng nên nói rõ hơn** | "Tia UV làm hỏng ADN. Chiếu nhiều thì phần lớn tế bào chết. Trong số còn sống có thêm đột biến: đa số không có tác dụng hoặc có hại, rất ít cái có lợi." | [OpenStax 13.2](https://openstax.org/books/microbiology/pages/13-2-using-physical-methods-to-control-microorganisms), [UV ở Chlamydomonas](https://pmc.ncbi.nlm.nih.gov/articles/PMC7261848/), [UC Berkeley, đột biến](https://evolution.berkeley.edu/taking-advantage-of-mutation) |
+| Máy ly tâm | **Đúng nhưng nên nói rõ hơn** | "Quay nhanh thì hạt to hơn hoặc đặc hơn lắng xuống đáy trước." "Đặc hơn" chính xác hơn "nặng hơn" | [Hướng dẫn ly tâm 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10709023/) |
+| Pipet | **Đúng nhưng nên nói rõ hơn** | "Pipet hút và nhả một lượng nước rất nhỏ, gần như giống nhau mỗi lần." Pipet nào cũng có sai số | [Micropipet, CDC](https://reach.cdc.gov/sites/default/files/video-transcripts/What%20is%20a%20Micropipette_script.pdf), [Micropipet, Eppendorf](https://www.eppendorf.com/us-en/lab-academy/topics-methods-technology/pipetting-dispensing/how-to-pipette-small-volumes-with-handheld-manual-pipettes/) |
+
+**UV:**
+
+- UV liều cao giết nhiều tế bào hơn: đúng. Một nhóm chọn liều chỉ còn khoảng 10% tế bào *Chlamydomonas* sống để tạo đột biến (toàn văn, [UV ở Chlamydomonas](https://pmc.ncbi.nlm.nih.gov/articles/PMC7261848/)).
+- Người ta dùng UV để tạo giống tảo đột biến: đúng, cả ở *Chlamydomonas* và *Euglena* ([UV ở Euglena](https://pmc.ncbi.nlm.nih.gov/articles/PMC12645731/), trích đoạn).
+- Không cần tách "theo gen" và "theo cả bộ gen". Câu trên đủ đúng cho cả hai, vì không nói loại nào nhiều hơn giữa "không có tác dụng" và "có hại".
+
+**Máy ly tâm:**
+
+- Tách trùng giày khỏi vi khuẩn: **đúng, có làm thật.** Với *Paramecium bursaria*: "centrifuged at 150 × g for 30 min, and the cells were recovered as a precipitate", rồi nước còn lại quay 4.500 × g để lấy vi khuẩn (toàn văn, [Tách P. bursaria](https://pmc.ncbi.nlm.nih.gov/articles/PMC10029143/)).
+- Tảo khỏi vi khuẩn: cùng nguyên lý, nhưng chưa có nguồn riêng cho *Chlamydomonas*. Tách không sạch hoàn toàn, nhất là vi khuẩn bám trên tế bào.
+- Tách tế bào **cùng loài** theo cỡ: làm được, nhưng cần máy ly tâm đặc biệt và thường làm ở nấm men ([Ly tâm tách cỡ, nấm men](https://pmc.ncbi.nlm.nih.gov/articles/PMC5790165/), trích đoạn). Trong game nên chỉ cho tách **loài**.
 
 ## Danh sách câu Sai, để phiên sửa game làm
 
