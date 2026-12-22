@@ -246,7 +246,7 @@ for (const engine of ENGINES) {
                         // This test navigates three times. WebKit reports a same-origin
                         // player or Chip request cut short by a navigation as "… due to access
                         // control checks", although the app catches it.
-                        const cutByNavigation = /localhost:\d+\/api\/(player|chip)\/\S+ due to access control checks/;
+                        const cutByNavigation = /localhost:\d+\/api\/((player|chip)\/\S+|daily) due to access control checks/;
                         assert.deepEqual(errors.filter((m) => !cutByNavigation.test(m)), [], 'uncaught JavaScript errors');
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chip`);

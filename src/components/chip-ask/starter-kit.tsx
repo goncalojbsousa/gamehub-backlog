@@ -62,8 +62,9 @@ export function StarterKit({ done, onStowed }: { done: number; onStowed?: () => 
 
     const stow = () => {
         setOpen(false);
-        setStowed(true);
-        if (playerId) void setMeta(kitKey(playerId), true).catch(() => undefined);
+        // Say "put away" once it is written: on a slow phone a reload right after the tap lost it.
+        const saved = playerId ? setMeta(kitKey(playerId), true).catch(() => undefined) : Promise.resolve();
+        void saved.then(() => setStowed(true));
         onStowed?.();
     };
     const count = c.kit.count.replace('{n}', String(have)).replace('{total}', String(KIT_ASKS));

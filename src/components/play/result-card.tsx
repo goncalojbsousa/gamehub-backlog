@@ -17,6 +17,7 @@
  */
 
 import dynamic from 'next/dynamic';
+import { optional } from '@/src/lib/perf/optional';
 import { useEffect, useRef, useState } from 'react';
 import { isBigResult, resultLine, shownBest, topPercent } from '@/src/components/play/play-extras';
 import { useLanguage } from '@/src/context/languageContext';
@@ -31,9 +32,9 @@ const ChipNavigator = dynamic(() => import('@/src/components/play/chip-navigator
     loading: () => <div className="mt-4 min-h-[4.5rem] rounded-xl bg-color_sec" aria-hidden />,
 });
 // The level-up screen (doc 75 §9): only with this card, so never while a round is played.
-const LevelUpHost = dynamic(() => import('@/src/components/chip-ask/level-up-host').then((m) => m.LevelUpHost), { ssr: false });
+const LevelUpHost = dynamic(() => optional(import('@/src/components/chip-ask/level-up-host').then((m) => m.LevelUpHost)), { ssr: false });
 // "Lần đầu chơi…" (doc 75 §8.1): one line, loaded with the card.
-const FirstTime = dynamic(() => import('@/src/components/chip-ask/first-time').then((m) => m.FirstTime), { ssr: false });
+const FirstTime = dynamic(() => optional(import('@/src/components/chip-ask/first-time').then((m) => m.FirstTime)), { ssr: false });
 const NAVI_LINE_ID = 'chip-navigator-line';
 
 /** What Chip hoa tiêu needs from the play screen (read when the round ends). */

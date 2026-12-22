@@ -26,7 +26,7 @@ const CSS = `
 .lv-pop { animation: lv-pop .45s ease-out both }
 @media (prefers-reduced-motion: reduce) { .lv-rays { display: none } .lv-pop { animation: none } }`;
 
-export function LevelUp({ from, to, onClose }: { from: number; to: number; onClose: () => void }) {
+export function LevelUp({ from, to, onShown, onClose }: { from: number; to: number; onShown: () => void; onClose: () => void }) {
     const { t } = useLanguage();
     const c = useChipAskCopy();
     const s = useStationCopy();
@@ -34,6 +34,7 @@ export function LevelUp({ from, to, onClose }: { from: number; to: number; onClo
     const h = useChipHomeCopy();
     const button = useRef<HTMLButtonElement>(null);
     useScrollLock(true);
+    useEffect(() => onShown(), [onShown]);
 
     useEffect(() => {
         const before = document.activeElement as HTMLElement | null;

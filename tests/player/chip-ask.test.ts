@@ -121,9 +121,9 @@ test('the logbook: one line per new category and skill, from the play history, o
 });
 
 test('light and out of the way: loaded after the page, never while a round is played', () => {
-    assert.match(read('src/app/[lang]/home.tsx'), /dynamic\(\(\) => import\("@\/src\/components\/chip-ask\/home-asks"\)/);
-    assert.match(read('src/components/chip/chip-tabs.tsx'), /dynamic\(\(\) => import\('@\/src\/components\/chip-ask\/level-up-host'\)/);
-    assert.match(read(`${DIR}/level-up-host.tsx`), /dynamic\(\(\) => import\('\.\/level-up'\)/);
+    assert.match(read('src/app/[lang]/home.tsx'), /dynamic\(\(\) => optional\(import\("@\/src\/components\/chip-ask\/home-asks"\)/);
+    assert.match(read('src/components/chip/chip-tabs.tsx'), /dynamic\(\(\) => optional\(import\('@\/src\/components\/chip-ask\/level-up-host'\)/);
+    assert.match(read(`${DIR}/level-up-host.tsx`), /dynamic\(\(\) => optional\(import\('\.\/level-up'\)/);
     // On a game page only the result card carries the level-up check; the cards are not there at all.
     const dir = path.join(ROOT, 'src/app/[lang]/play/[id]');
     for (const f of readdirSync(dir, { recursive: true }) as string[]) if (/\.tsx?$/.test(f)) assert.doesNotMatch(readFileSync(path.join(dir, f), 'utf8'), /chip-ask/, f);
