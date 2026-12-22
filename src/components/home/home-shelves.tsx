@@ -43,6 +43,9 @@ import dynamic from "next/dynamic";
 // the page and adds nothing to the first bundle; it renders nothing until it has games.
 const UpdatedForYou = dynamic(() => import("./updated-for-you").then((m) => m.UpdatedForYou), { ssr: false });
 
+// Doc 79 · "Top 10 nhà mình": members of a group only, loaded after the page like the shelf above.
+const GroupTop = dynamic(() => import("./group-top").then((m) => m.GroupTop), { ssr: false });
+
 const CONTINUE_SIZE = 12;
 /** Every game's taste is 0.5: the server's order with the day's discovery picks. */
 const NO_TASTE: SkillWeights = new Map();
@@ -196,6 +199,7 @@ export function HomeShelves({
       ) : null}
       {/* Doc 71: right under "Chơi tiếp"; nothing at all for a player without a new version. */}
       {identity && !identity.ephemeral ? <UpdatedForYou className={`${box} mb-5 sm:mb-8`} /> : null}
+      {identity?.kind === "account" ? <GroupTop className={`${box} mb-5 sm:mb-8`} /> : null}
       {daily ? <div className="mb-5 sm:mb-8">{daily}</div> : null}
       <div className={box}>
         <GameRail

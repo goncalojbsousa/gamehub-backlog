@@ -16,7 +16,9 @@ import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
-import { QualityBadge } from '@/src/components/play/quality-badge';
+import { QualityBadge, usePlays } from '@/src/components/play/quality-badge';
+import { cardCredit } from '@/src/lib/catalog/card-credit';
+import { playsText } from '@/src/lib/catalog/plays';
 import { warmGame } from '@/src/lib/perf/warm';
 
 /**
@@ -62,7 +64,8 @@ export function PlayComboCard({
     onStatusChange?: () => void;
 }) {
     const { isAuthenticated } = useUser();
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
+    const plays = playsText(usePlays(game.id), locale);
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
 
     const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([], [game.id]);
@@ -181,7 +184,11 @@ export function PlayComboCard({
                         {gameTitle(game, t)}
                     </h3>
                 </Link>
-                <CreditLine game={game} />
+                {/* Who made it and, from 1,000 rounds up, how often it was played here: one line, so the number moves nothing when it arrives. */}
+                <div className="flex min-h-4 items-center gap-1 text-xs leading-4 text-color_text_sec">
+                    <CreditLine game={game} className="min-w-0" />
+                    {plays ? <span data-testid="game-plays" className="shrink-0 tabular-nums">{cardCredit(game) ? '· ' : ''}{t('card.plays', { n: plays })}</span> : null}
+                </div>
                 <div className="mt-0.5 flex items-center justify-between gap-2">
                     <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t)}</p>
                     <QualityBadge slug={game.id} title={gameTitle(game, t)} />

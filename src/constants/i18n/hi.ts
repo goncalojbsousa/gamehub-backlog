@@ -6546,6 +6546,14 @@ const hi: Catalogue = {
         "क्रिसमस का मौसम",
     "nav.pin.tet":
         "चंद्र नव वर्ष",
+    "card.plays":
+        "{n} बार खेला गया",
+    "home.groupTop.family":
+        "हमारे परिवार के टॉप 10",
+    "home.groupTop.friends":
+        "हमारे ग्रुप के टॉप 10",
+    "home.groupTop.sub":
+        "{name}, पिछले 7 दिनों में सबसे ज़्यादा खेले गए",
 };
 
 export default hi;

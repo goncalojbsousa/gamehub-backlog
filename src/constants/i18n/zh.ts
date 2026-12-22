@@ -6546,6 +6546,14 @@ const zh: Catalogue = {
         "圣诞季",
     "nav.pin.tet":
         "春节",
+    "card.plays":
+        "{n} 次游玩",
+    "home.groupTop.family":
+        "我家的前 10 名",
+    "home.groupTop.friends":
+        "我们小组的前 10 名",
+    "home.groupTop.sub":
+        "{name}，近 7 天玩得最多",
 };
 
 export default zh;

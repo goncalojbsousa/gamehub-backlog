@@ -6546,6 +6546,14 @@ const ja: Catalogue = {
         "クリスマスシーズン",
     "nav.pin.tet":
         "旧正月",
+    "card.plays":
+        "{n} プレイ",
+    "home.groupTop.family":
+        "わが家のトップ10",
+    "home.groupTop.friends":
+        "グループのトップ10",
+    "home.groupTop.sub":
+        "{name}・この7日間でよく遊んだゲーム",
 };
 
 export default ja;

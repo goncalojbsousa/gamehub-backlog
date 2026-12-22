@@ -6546,6 +6546,14 @@ const ru: Catalogue = {
         "Рождественский сезон",
     "nav.pin.tet":
         "Лунный Новый год",
+    "card.plays":
+        "Сыграно: {n}",
+    "home.groupTop.family":
+        "Топ-10 нашей семьи",
+    "home.groupTop.friends":
+        "Топ-10 нашей группы",
+    "home.groupTop.sub":
+        "{name}: чаще всего за 7 дней",
 };
 
 export default ru;

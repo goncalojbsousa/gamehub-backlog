@@ -6546,6 +6546,14 @@ const es: Catalogue = {
         "Temporada Navideña",
     "nav.pin.tet":
         "Año Nuevo Lunar",
+    "card.plays":
+        "{n} partidas",
+    "home.groupTop.family":
+        "El Top 10 de casa",
+    "home.groupTop.friends":
+        "El Top 10 del grupo",
+    "home.groupTop.sub":
+        "{name}, lo más jugado en 7 días",
 };
 
 export default es;

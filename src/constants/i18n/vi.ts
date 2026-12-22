@@ -6548,6 +6548,14 @@ const vi = {
         "Mùa Giáng Sinh",
     "nav.pin.tet":
         "Mùa Tết",
+    "card.plays":
+        "{n} lượt",
+    "home.groupTop.family":
+        "Top 10 nhà mình",
+    "home.groupTop.friends":
+        "Top 10 nhóm mình",
+    "home.groupTop.sub":
+        "{name}, chơi nhiều nhất 7 ngày qua",
 };
 
 export type TranslationKey = keyof typeof vi;

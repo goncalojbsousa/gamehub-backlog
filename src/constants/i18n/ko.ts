@@ -6546,6 +6546,14 @@ const ko: Catalogue = {
         "성탄 시즌",
     "nav.pin.tet":
         "설날",
+    "card.plays":
+        "{n}회 플레이",
+    "home.groupTop.family":
+        "우리 가족 톱 10",
+    "home.groupTop.friends":
+        "우리 그룹 톱 10",
+    "home.groupTop.sub":
+        "{name}, 최근 7일간 가장 많이 한 게임",
 };
 
 export default ko;

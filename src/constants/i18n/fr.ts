@@ -6546,6 +6546,14 @@ const fr: Catalogue = {
         "Saison de Noël",
     "nav.pin.tet":
         "Nouvel An lunaire",
+    "card.plays":
+        "{n} parties",
+    "home.groupTop.family":
+        "Le Top 10 de la famille",
+    "home.groupTop.friends":
+        "Le Top 10 du groupe",
+    "home.groupTop.sub":
+        "{name}, les plus joués depuis 7 jours",
 };
 
 export default fr;

@@ -6546,6 +6546,14 @@ const ar: Catalogue = {
         "موسم عيد الميلاد",
     "nav.pin.tet":
         "رأس السنة القمرية",
+    "card.plays":
+        "{n} مرة لعب",
+    "home.groupTop.family":
+        "أفضل 10 في عائلتنا",
+    "home.groupTop.friends":
+        "أفضل 10 في مجموعتنا",
+    "home.groupTop.sub":
+        "{name}، الأكثر لعبًا خلال 7 أيام",
 };
 
 export default ar;
