@@ -12,6 +12,7 @@
         air: '<svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="6" fill="currentColor" fill-opacity=".3"/><circle cx="18" cy="7" r="3.4"/><circle cx="18.5" cy="18" r="2"/></svg>',
         star: '<svg viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.3 6.5-5.9-3.2-5.9 3.2 1.3-6.5L2.6 9.4l6.5-.8z" fill="currentColor"/></svg>',
         dropper: '<svg viewBox="0 0 48 48" stroke-width="2.4"><path d="M18 17v13q0 5 4 7v5h4v-5q4-2 4-7V17z" fill="#fffdf6"/><path d="M18 27h12v3q0 5-4 7v5h-4v-5q-4-2-4-7z" fill="#ffc542" stroke="none"/><path d="M18 17v13q0 5 4 7v5h4v-5q4-2 4-7V17z"/><rect x="16" y="5" width="16" height="12" rx="5" fill="#e0583c"/></svg>',
+        pea: '<svg viewBox="0 0 48 48" stroke-width="2.2"><path d="M5 30C12 14 34 8 44 12c-2 16-20 28-39 18z" fill="#8cc85a"/><circle cx="15" cy="27" r="4.5" fill="#c7e88f"/><circle cx="25" cy="23" r="5" fill="#c7e88f"/><circle cx="35" cy="18" r="4" fill="#c7e88f"/></svg>',
         pause: '<svg viewBox="0 0 24 24" stroke-width="4"><path d="M8 5v14M16 5v14"/></svg>',
         scope: '<svg viewBox="0 0 24 24"><path d="M9 3l4 2-4 9-4-2z" fill="currentColor" fill-opacity=".3"/><path d="M13 8a6.5 6.5 0 0 1 1 12M4 20h16M7 16h5"/></svg>',
         close: '<svg viewBox="0 0 24 24" stroke-width="3.4"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -128,6 +129,19 @@
         tool.buy.classList.toggle('done', price === null); tool.buy.setAttribute('aria-disabled', String(price !== null && state.bio < price));
         set(tool.price, price === null ? '✓' : short(price)); set(tool.note, price === null ? T('Cao nhất', 'Best') : n ? T('Nâng bậc', 'Upgrade') : T('Lắp vào', 'Set up'));
     }
+    // Breeding opens its own page; the row says what is going on.
+    var breedRow = (function () {
+        var r = el('div', 'row'), p = pic('algae', false), who = el('div', 'who', '<b><span></span><i></i></b><small class="wrap"></small>'), b = el('button', 'buy', '<span></span><small></small>'); b.type = 'button';
+        b.onclick = function () { begin(); breedPage(); };
+        who.querySelector('span').textContent = T('Chọn giống', 'Breeding'); b.firstChild.textContent = T('Mở', 'Open'); b.lastChild.textContent = T('phòng lai', 'the lab');
+        r.appendChild(p); r.appendChild(who); r.appendChild(b); pages.trait.appendChild(r);
+        return { row: r, n: who.querySelector('i'), text: who.lastChild };
+    })();
+    function showBreedRow() {
+        var b = state.breed; breedRow.row.hidden = state.n.algae < P.BREED.grown && !b.chart.length;
+        set(breedRow.n, P.bestStrain(state) + '/' + P.BREED.genes + T(' gen tốt', ' good genes'));
+        set(breedRow.text, b.kids ? T('Có con mới, vào chọn con để giữ', 'New young: choose one to keep') : b.left > 0 ? T('Hai giống tảo đang hợp lại', 'Two lines are joining') : b.conj > 0 ? T('Hai trùng giày đang tiếp hợp', 'Two paramecia are conjugating') : T('Lai hai giống cùng loài, chọn con tốt để lai tiếp', 'Cross two lines of one species, breed on with the best'));
+    }
     var traitRows = {};
     P.SPECIES.forEach(function (s) {
         var r = el('div', 'row'), p = pic(s.id, true), who = el('div', 'who', '<b><span></span></b><small class="wrap"></small>'), b = el('button', 'buy', '<span></span><small></small>'); b.type = 'button';
@@ -188,6 +202,7 @@
         list.forEach(function (e) {
             if (e.type === 'leaf') { life.leaf(); return; }
             if (e.type === 'drip') { life.drip('+' + short(e.value)); return; }
+            if (e.type === 'young' || e.type === 'joined') { FX.sound('good'); later(e.type === 'young' ? T('Tảo lục đã có con mới. Vào phòng lai để chọn', 'The algae have young. Visit the lab to choose') : T('Hai trùng giày đã tiếp hợp xong', 'Two paramecia have finished conjugating')); return; }
             life.mutation(e);
             var name = tx(X.SPECIES[e.species].name);
             if (e.kind === 'good') { FX.sound('win'); say('<em class="good">' + T('Có lợi', 'Helpful') + ' · ' + name + ':</em> ' + T('hợp môi trường, lan ra trong đàn. Trong game, mọi bên hợp nước cùng được ', 'suits the water and spreads in its groups. In this game all that suit the water get ') + x(P.ADAPT), 6); }
@@ -256,7 +271,7 @@
         set($('bio'), short(Math.floor(state.bio))); set($('rate'), T('sinh khối · +', 'biomass · +') + short(rate) + T('/giây', '/s'));
         P.ENVS.forEach(function (e) { envButtons[e].setAttribute('aria-checked', String(state.env === e)); set(envButtons[e].lastChild, state.adapt[e] ? T('Tăng ', 'Boost ') + x(Math.round(Math.pow(P.ADAPT, state.adapt[e]) * 10) / 10) : tx(X.ENVS[e].who)); });
         amountButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a === String(amount))); });
-        if (tab === 'life') showLife(); if (tab === 'trait') { showTool(); showTraits(); } if (tab === 'next') showNext();
+        if (tab === 'life') showLife(); if (tab === 'trait') { showTool(); showBreedRow(); showTraits(); } if (tab === 'next') showNext();
         webs.forEach(showWeb);
         var canEvolve = P.SPECIES.filter(function (s) { return P.traitOpen(state, s.id) && state.bio >= P.traitCost(s.id); }).map(function (s) { return s.id; });
         fresh('trait', canEvolve); fresh('next', P.canPack(state) && P.cystsFor(state) >= Math.max(3, state.cysts * 0.5) ? ['ready'] : []);
@@ -347,8 +362,8 @@
         var list = facts(), f = list[(factAt = factAt + 7) % list.length], k = el('div', 'know' + (f.id ? '' : ' wide'));
         if (f.id) k.appendChild(pic(f.id, false, 64)); var d = el('div', '', '<b>' + T('Bạn có biết', 'Did you know') + '</b>'), p = el('p'); p.textContent = f.text; d.appendChild(p); k.appendChild(d); return k;
     }
-    function open(parts) { var v = $('veil'), s = el('div', 'sheet'); parts.forEach(function (p) { if (p) s.appendChild(p); }); v.innerHTML = ''; v.appendChild(s); v.hidden = false; paused = true; var b = s.querySelector('.cta'); if (b) b.focus({ preventScroll: true }); return s; }
-    function close() { $('veil').hidden = true; paused = false; last = performance.now(); refresh(); }
+    function open(parts) { breedOpen = false; var v = $('veil'), s = el('div', 'sheet'); parts.forEach(function (p) { if (p) s.appendChild(p); }); v.innerHTML = ''; v.appendChild(s); v.hidden = false; paused = true; var b = s.querySelector('.cta'); if (b) b.focus({ preventScroll: true }); return s; }
+    function close() { $('veil').hidden = true; breedOpen = false; breedDraw = null; paused = false; last = performance.now(); refresh(); }
     function button(cls, text, fn) { var b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; }
     function line(cls, tag, text) { var e = el(tag || 'p', cls); e.textContent = text; return e; }
 
@@ -365,6 +380,12 @@
     }
     /** Four things to see of each kind; a missing one says how to see it. Nothing expires, nothing depends on luck. */
     function latin(s) { var l = X.SPECIES[s.id].latin; return line('latin' + (s.virus ? ' virus' : ''), 'small', (s.virus ? T('Virus, lớp ', 'Virus, class ') : l.indexOf(' ') < 0 ? T('Chi ', 'Genus ') : '') + l); }
+    /** Mendel's peas, AaBb x AaBb: the only place where 9 in 16 is right. */
+    function peaSquare() {
+        var g = ['AB', 'Ab', 'aB', 'ab'], sq = el('div', 'peas'); sq.setAttribute('role', 'img'); sq.setAttribute('aria-label', T('Trong 16 ô, 9 ô mang cả A và B', '9 of 16 squares have both A and B'));
+        g.forEach(function (x1) { g.forEach(function (y1) { var both = (x1[0] === 'A' || y1[0] === 'A') && (x1[1] === 'B' || y1[1] === 'B'); sq.appendChild(el('i', both ? 'on' : '')); }); });
+        return sq;
+    }
     var bookPage = 'kinds';
     function bookTabs() {
         var n = el('div', 'tabs bookTabs'); n.setAttribute('role', 'tablist');
@@ -377,9 +398,9 @@
     function historyList() {
         var list = el('div', 'book line'), n = P.seenAll(state), open = P.historyOpen(state);
         P.HISTORY.forEach(function (h, i) {
-            var m = X.HISTORY[h], ok = open.indexOf(h) >= 0, k = el('div', 'know' + (ok ? '' : ' un')), d = el('div'); k.appendChild(pic(m.id, !ok, 64));
+            var m = X.HISTORY[h], ok = open.indexOf(h) >= 0, k = el('div', 'know' + (ok ? '' : ' un')), d = el('div'); k.appendChild(m.id ? pic(m.id, !ok, 64) : el('div', 'pic tool', SVG.pea));
             d.appendChild(line('year', 'b', m.year)); 
-            if (ok) { d.appendChild(line('name', 'b', m.who)); d.appendChild(line('', 'p', tx(m.did))); d.appendChild(line('means', 'p', tx(m.means))); d.appendChild(line('src', 'p', T('Nguồn: ', 'Source: ') + m.src)); }
+            if (ok) { d.appendChild(line('name', 'b', m.who)); d.appendChild(line('', 'p', tx(m.did))); d.appendChild(line('means', 'p', tx(m.means))); if (h === 'mendel') d.appendChild(peaSquare()); d.appendChild(line('src', 'p', T('Nguồn: ', 'Source: ') + m.src)); }
             else d.appendChild(line('todo', 'p', T('Thấy ' + P.historyNeed(i) + ' đặc điểm để đọc mốc này, bạn có ' + n + '.', 'See ' + P.historyNeed(i) + ' features to read this one, you have ' + n + '.')));
             k.appendChild(d); list.appendChild(k);
         });
@@ -482,13 +503,91 @@
         else if (waiting.length) note(waiting.shift(), 2.5);
     }
 
+    // ─── Breeding page ───────────────────────────────────────────────────────
+    var breedTab = 'algae', picked = [], breedOpen = false, breedDraw = null;
+    function geneText(s) { return s.map(function (g, i) { return 'ABCD'[i][g ? 'toUpperCase' : 'toLowerCase'](); }).join(''); }
+    function strainCard(s, cls) {
+        var b = el('button', 'genLine ' + (cls || '')); b.type = 'button'; b.appendChild(pic('algae', false, 40));
+        var d = el('span', 'genes'); s.forEach(function (g, i) { var q = el('i', g ? 'on' : ''); q.textContent = 'ABCD'[i][g ? 'toUpperCase' : 'toLowerCase'](); d.appendChild(q); }); b.appendChild(d);
+        b.setAttribute('aria-label', T('Giống ', 'Line ') + geneText(s) + ', ' + P.goodGenes(s) + '/' + P.BREED.genes + T(' gen tốt', ' good genes')); return b;
+    }
+    /** Two cells swim together while the cross lasts. */
+    function pairScene(id, part) {
+        var c = document.createElement('canvas'), k = Math.min(3, Math.max(2, devicePixelRatio || 1)); c.width = 300 * k; c.height = 110 * k; c.className = 'pairScene'; c.setAttribute('aria-hidden', 'true');
+        var g = c.getContext('2d'), t = 0;
+        breedDraw = function (dt) {
+            t += dt; var p = part(), near = id === 'algae' ? 24 : 0, gap = near + (1 - Math.min(1, p * 2.2)) * 84, L = id === 'algae' ? 58 : 112;
+            g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 300, 110);
+            if (p > 0.45 && p < 1) { g.beginPath(); g.arc(150, 55, 34 + 4 * Math.sin(t * 5), 0, 7); g.fillStyle = 'rgba(255,214,102,.45)'; g.fill(); }
+            [-1, 1].forEach(function (s) { g.save(); if (id === 'algae') { g.translate(150 + s * gap, 55); g.rotate(s < 0 ? 0 : Math.PI); PondArt.draw(g, id, L, { t: t + s, px: L * k, v: s < 0 ? 0 : 1, a: s < 0 ? 0 : Math.PI }); } else { g.translate(150 + s * gap * 0.7, 55 + s * (13 + gap * 0.1)); PondArt.draw(g, id, L, { t: t + s, px: L * k, v: s < 0 || p >= 1 ? 0 : 1, a: 0 }); } g.restore(); });
+        };
+        breedDraw(0); return c;
+    }
+    function chart(rows) {
+        var W = 280, H = 84, n = Math.max(2, rows.length), px = function (i) { return 26 + i * (W - 40) / (n - 1); }, py = function (v) { return H - 14 - v * (H - 26) / P.BREED.genes; };
+        function path(k) { return rows.map(function (r, i) { return (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + py(r[k]).toFixed(1); }).join(''); }
+        var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T('Số gen tốt qua các thế hệ', 'Good genes over the generations') + '">';
+        [0, 2, 4].forEach(function (v) { s += '<path class="grid" d="M22 ' + py(v) + 'H' + (W - 8) + '"/><text x="14" y="' + (py(v) + 4) + '">' + v + '</text>'; });
+        s += '<path class="avg" d="' + path(0) + '"/><path class="top" d="' + path(1) + '"/>'; rows.forEach(function (r, i) { s += '<circle cx="' + px(i) + '" cy="' + py(r[1]) + '" r="4"/>'; });
+        var d = el('div', 'chart', s + '</svg>'); d.appendChild(el('div', 'webKey', '<span><i style="background:#2f9e63"></i>' + T('Con tốt nhất', 'Best young') + '</span><span><i style="background:#b9a7ee"></i>' + T('Trung bình', 'Average') + '</span>')); return d;
+    }
+    function square(a, b, c) {
+        var g1 = c.differ[0], g2 = c.differ[1], L = 'ABCD', box = el('div', 'cross2'), up = function (g, on) { return on ? L[g] : L[g].toLowerCase(); };
+        [1, 0].forEach(function (x1) { [1, 0].forEach(function (y1) { var q = el('i', x1 && y1 ? 'on' : ''); q.textContent = up(g1, x1) + up(g2, y1); box.appendChild(q); }); }); return box;
+    }
+    function breedAlgae(parts) {
+        var b = state.breed, i = picked[0], j = picked[1], top = el('p', 'fine'); top.textContent = tx(X.BREED.algae); parts.push(top);
+        if (b.left > 0) { parts.push(pairScene('algae', function () { return 1 - state.breed.left / P.BREED.seconds; }), line('sub', 'p', T('Hai giống đang hợp lại…', 'The two lines are joining…'))); return; }
+        if (b.kids) {
+            parts.push(line('', 'h2', T('Chọn một con để giữ', 'Choose one to keep'))); var g = el('div', 'strains'), best = Math.max.apply(null, b.kids.map(P.goodGenes));
+            b.kids.forEach(function (s, k) { var c = strainCard(s, P.goodGenes(s) === best ? 'best' : ''); c.onclick = function () { var was = P.bestStrain(state); P.keepYoung(state, k, day()); picked = []; FX.sound(P.bestStrain(state) > was ? 'win' : 'good'); write(); breedPage(); }; g.appendChild(c); });
+            parts.push(g, button('plain', T('Không giữ con nào', 'Keep none'), function () { P.keepYoung(state, -1); write(); breedPage(); })); return;
+        }
+        parts.push(line('', 'h2', T('Chọn hai giống để lai', 'Choose two lines to cross')));
+        var list = el('div', 'strains');
+        b.strains.forEach(function (s, k) { var c = strainCard(s, picked.indexOf(k) >= 0 ? 'on' : ''); c.setAttribute('aria-pressed', String(picked.indexOf(k) >= 0)); c.onclick = function () { var at = picked.indexOf(k); if (at >= 0) picked.splice(at, 1); else { picked.push(k); if (picked.length > 2) picked.shift(); } FX.sound('tap'); breedPage(); }; list.appendChild(c); }); parts.push(list);
+        if (picked.length === 2) {
+            var c = P.crossChance(b.strains[i], b.strains[j]), odds = el('div', 'odds');
+            if (!c.differ.length) odds.appendChild(line('', 'p', T('Hai giống này giống hệt nhau, con cũng sẽ như vậy.', 'These two are the same, and so will be their young.')));
+            else {
+                if (c.differ.length >= 2) odds.appendChild(square(b.strains[i], b.strains[j], c));
+                odds.appendChild(line('', 'p', T('Mỗi con có ' + (c.differ.length > 1 ? c.differ.map(function () { return '1/2'; }).join(' × ') + ' = ' : '') + '1/' + c.of + ' khả năng mang mọi gen tốt của cả hai bên.', 'Each young has a ' + (c.differ.length > 1 ? c.differ.map(function () { return '1/2'; }).join(' × ') + ' = ' : '') + '1/' + c.of + ' chance of all the good genes of both sides.')));
+            }
+            parts.push(odds);
+        }
+        var why = P.crossBlock(state, i, j), go = button('cta', T('Lai hai giống', 'Cross them'), function () { if (P.cross(state, picked[0], picked[1])) { FX.sound('drop'); breedPage(); } }); go.disabled = !!why; parts.push(go);
+        if (why === 'young') parts.push(line('fine', 'p', T('Cần 10 đàn tảo lục đã lớn.', 'You need 10 grown groups of green algae.')));
+        if (b.chart.length) parts.push(chart(b.chart));
+        parts.push(line('fine', 'p', tx(X.BREED.chosen)));
+        var key = el('p', 'fine'); key.textContent = X.BREED.genes.map(function (g, k) { return 'ABCD'[k] + ': ' + tx(g).toLowerCase(); }).join(' · ') + T('. Chữ hoa là gen có lợi trong game. Đây là gen minh hoạ, không phải gen có thật. Giống tốt nhất giúp tảo lục ', '. A capital letter helps in this game. These genes are examples, not real ones. The best line gives green algae ') + x(Math.round((1 + P.BREED.algae * (P.bestStrain(state) - 1)) * 10) / 10) + '.'; parts.push(key);
+    }
+    function breedParamecium(parts) {
+        var b = state.breed; parts.push(line('fine', 'p', tx(X.BREED.paramecium)));
+        parts.push(pairScene('paramecium', function () { return state.breed.joined ? 1 : state.breed.conj > 0 ? 1 - state.breed.conj / P.BREED.seconds : 0; }));
+        if (b.joined) parts.push(line('sub', 'p', tx(X.BREED.joined)));
+        else { var go = button('cta', b.conj > 0 ? T('Đang tiếp hợp…', 'Conjugating…') : T('Cho tiếp hợp', 'Let them conjugate'), function () { if (P.conjugate(state)) { FX.sound('drop'); breedPage(); } }); go.disabled = b.conj > 0 || b.left > 0 || state.n.paramecium < P.BREED.grown; parts.push(go); if (state.n.paramecium < P.BREED.grown) parts.push(line('fine', 'p', T('Cần 10 đàn trùng giày đã lớn.', 'You need 10 grown groups of paramecia.'))); }
+    }
+    function breedOthers(parts) {
+        var talk = el('div', 'chipTalk'), art = el('div', 'chipArt'), p = el('p'); p.textContent = tx(X.BREED.chip); talk.appendChild(art); talk.appendChild(p); parts.push(talk);
+        Chip(function () { return art.isConnected; }, 'loading', art);
+        var list = el('div', 'book'); P.SPECIES.forEach(function (s) { if (!X.BREED.why[s.id]) return; var k = el('div', 'know'), d = el('div'); k.appendChild(pic(s.id, false, 64)); d.appendChild(line('', 'b', tx(X.SPECIES[s.id].name))); d.appendChild(line('', 'p', tx(X.BREED.why[s.id]))); k.appendChild(d); list.appendChild(k); }); parts.push(list);
+    }
+    function breedPage() {
+        var keep = $('veil').querySelector('.sheet'), again = !!keep && breedOpen && !$('veil').hidden, at = again ? keep.scrollTop : 0;
+        breedDraw = null; var head = el('div', 'head', '<h1>' + T('Chọn giống', 'Breeding') + '</h1>'), c = button('round', SVG.close, close); c.setAttribute('aria-label', T('Đóng', 'Close')); head.appendChild(c);
+        var n = el('div', 'tabs bookTabs'); n.setAttribute('role', 'tablist');
+        [['algae', T('Tảo lục', 'Green algae')], ['paramecium', T('Trùng giày', 'Paramecia')], ['others', T('Nhóm khác', 'Others')]].forEach(function (d) { var b = button('b-' + d[0], d[1], function () { breedTab = d[0]; breedPage(); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(breedTab === d[0])); n.appendChild(b); });
+        var parts = [head, n]; ({ algae: breedAlgae, paramecium: breedParamecium, others: breedOthers })[breedTab](parts);
+        var sheet = open(parts); if (again) sheet.classList.add('calm'); sheet.scrollTop = at; breedOpen = true;
+    }
+
     // ─── The clock ───────────────────────────────────────────────────────────
     function geneIdle() { var o = P.ODDS; return P.groups(state) < 5 ? T('Nuôi đủ 5 đàn để thấy đột biến', 'Raise 5 groups to see mutations') : T('Trong game: ', 'In this game: ') + '<em class="good">' + T('lợi ', 'helps ') + o.good * 100 + '%</em> · <em class="neutral">' + T('trung tính ', 'neutral ') + o.neutral * 100 + '%</em> · <em class="bad">' + T('hại ', 'harms ') + o.bad * 100 + '%</em>'; }
     function frame(now) {
         requestAnimationFrame(frame);
         if (document.hidden) return;
         var dt = Math.min(0.25, Math.max(0, (now - last) / 1000)); last = now;
-        if (paused) return;
+        if (paused) { if (breedOpen) { if (breedDraw && !still) breedDraw(dt); if (P.stepBreed(state, dt, Math.random).length) { FX.sound('good'); write(); breedPage(); } } return; }
         events(P.step(state, dt, Math.random)); life.frame(dt);
         $('geneFill').style.transform = 'scaleX(' + state.gen / 100 + ')';
         if (message > 0) message -= dt; if (message <= 0 && message > -9) { $('geneText').innerHTML = '<span>' + geneIdle() + '</span>'; message = P.groups(state) < 5 ? 0 : -10; }
