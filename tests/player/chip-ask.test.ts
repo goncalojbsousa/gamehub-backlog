@@ -134,3 +134,19 @@ test('light and out of the way: loaded after the page, never while a round is pl
     assert.match(read(`${DIR}/level-up.tsx`), /prefers-reduced-motion: reduce\) \{ \.lv-rays \{ display: none \}/);
     assert.match(read(`${DIR}/starter-kit.tsx`), /prefers-reduced-motion: reduce\) \{ \.kit-case \{ display: none \}/);
 });
+
+test('Chip’s torch: battery only, the wall-socket line is always there, nothing to win, not on the home page', () => {
+    const code = read(`${DIR}/lamp-ask.tsx`);
+    // Outside every condition: the line before it closes the last one.
+    assert.match(code, /: null\}\n\s*<p data-testid="lamp-safety"/);
+    assert.doesNotMatch(bare(`${DIR}/lamp-ask.tsx`), /fetch\(|record\(|xp\b|setTimeout/i);
+    assert.match(read(`${DIR}/ask-cards.tsx`), /where === 'home' \? null : <LampAsk/);
+    assert.match(CHIP_ASK_COPY_VI.lamp.safety, /không chạm, không chọc.*ổ điện 220 V.*người lớn.*chỉ dùng pin AA loại thường, không dùng pin sạc.*hai cực pin/);
+    assert.match(CHIP_ASK_COPY_EN.lamp.safety, /never touch a wall socket.*adult.*ordinary AA battery, not a rechargeable/);
+    for (const f of readdirSync(path.join(ROOT, DIR, 'copy-locales'))) {
+        const lamp = read(`${DIR}/copy-locales/${f}`).match(/lamp: \{[\s\S]*?\n    \},/)![0];
+        assert.match(lamp, /safety: '[^']*100–240/, f);
+        assert.match(lamp, /safety: '[^']*(AA|単3)/, f);
+        assert.match(lamp, /title: '[^']*Chip/, f);
+    }
+});
