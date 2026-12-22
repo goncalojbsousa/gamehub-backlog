@@ -1,8 +1,8 @@
 /**
  * Giọt Nước Ao · rules without a screen (docs/nghiep-vu/74-pond-drop.md). Game9K's own code.
  *
- * One drop of pond water. Nine real species and one kind of virus (the phage: not a
- * species, not alive by itself, so it never counts as a kind) make "biomass" by themselves; hunters
+ * One drop of pond water. Nine kinds of real living things and one virus (the phage: it
+ * has no cell and does not live by itself, so it is never counted with them) make "biomass" by themselves; hunters
  * need prey, prey grows faster when hunters recycle nutrients; mutations are random (odds shown) and
  * the environment the player sets decides which of them spread. A drop ends when the player packs the
  * survivors into cysts and starts the next drop: that is the round. Its score is the stars of the tasks
@@ -195,8 +195,8 @@
     function setEnv(state, env) { if (ENVS.indexOf(env) < 0 || state.env === env) return false; state.env = env; state.did.waters++; return true; }
     function takeLeaf(state) { var v = leafValue(state); earn(state, v); state.did.leaves++; return v; }
     /** The notebook: four things to see of each kind (body, water it likes, how it reproduces, own trait). */
-    function look(state) {
-        IDS.forEach(function (id) { if (state.n[id] > 0 && BY_ID[id].g === state.env) state.seenWater[id] = 1; if (state.n[id] >= MANY) state.seenMany[id] = 1; });
+    function look(state) { // a virus needs its host, not a kind of water
+        IDS.forEach(function (id) { if (state.n[id] > 0 && (BY_ID[id].virus ? fedOn(state, BY_ID[id].eats) >= 1 : BY_ID[id].g === state.env)) state.seenWater[id] = 1; if (state.n[id] >= MANY) state.seenMany[id] = 1; });
     }
     function seenOf(state, id) { return (state.seen[id] ? 1 : 0) + (state.seenWater[id] ? 1 : 0) + (state.seenMany[id] ? 1 : 0) + (state.seenTraits[id] ? 1 : 0); }
     function seenAll(state) { return IDS.reduce(function (a, id) { return a + seenOf(state, id); }, 0); }

@@ -223,7 +223,7 @@ export const ownGames: OwnGame[] = [
         title: 'Giọt Nước Ao',
         url: '/g/pond-drop/index.html',
         image: '/g/covers/pond-drop.png',
-        description: 'Nuôi chín loài sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',
+        description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',
         category: 'puzzle',
     },
 ];

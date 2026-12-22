@@ -42,8 +42,9 @@ button:focus-visible { outline-color: var(--violet); }
 .envs button[aria-checked=true] { background: var(--deep); color: #fff; transform: translateY(-3px); box-shadow: 0 6px 0 rgba(15, 74, 78, .35); }
 .envs button[aria-checked=true] small { color: #c9f2dd; } .envs button[aria-checked=true] svg { color: var(--sun); }
 .panel { flex: 1 1 50%; min-height: 0; display: flex; flex-direction: column; background: var(--paper); border-radius: 24px 24px 0 0; margin-top: -2px; box-shadow: 0 -6px 24px rgba(15, 74, 78, .18); position: relative; z-index: 1; }
-.gene { padding: 9px 16px 0; }
-.geneText { font-size: 14px; line-height: 1.25; min-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gene { padding: 6px 16px 0; }
+.geneText { font-size: 13.5px; line-height: 1.25; height: 34px; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.geneText > span { display: block; }
 .geneText em { font-style: normal; font-weight: 800; }
 .good { color: #1d7f4a; } .neutral { color: #6650b4; } .bad { color: #b8452c; }
 .geneBar { height: 8px; border-radius: 9px; background: rgba(15, 74, 78, .13); overflow: hidden; margin-top: 4px; }
@@ -65,6 +66,7 @@ button:focus-visible { outline-color: var(--violet); }
 @keyframes pop { from { transform: scale(.85); opacity: 0; } }
 .pic { position: relative; width: 58px; height: 58px; border-radius: 16px; background: radial-gradient(circle at 35% 25%, #eafbe9, #a5dccb); }
 .pic canvas { width: 100%; height: 100%; display: block; }
+.pic u[hidden] { display: none; }
 .pic u { position: absolute; right: -5px; bottom: -4px; width: 23px; height: 23px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; font-size: 14px; }
 .who { min-width: 0; }
 .who b { font-size: 17px; line-height: 1.1; display: flex; gap: 6px; align-items: baseline; }
@@ -184,7 +186,7 @@ button:focus-visible { outline-color: var(--violet); }
     .lens { flex: 1 1 auto; min-width: 0; }
     .panel { flex: 0 0 clamp(340px, 29vw, 420px); border-radius: 0; margin: 0; }
     .gene { padding-top: 14px; }
-    .geneText { white-space: normal; min-height: 36px; }
+    .geneText { font-size: 14px; height: 36px; }
     .bank b { font-size: 36px; } .bank span { font-size: 16px; } .bank { min-width: 200px; }
     .top { inset: 14px 16px auto; } .envs { bottom: 14px; } .task { bottom: 88px; font-size: 15px; }
     .envs button { min-height: 60px; } .envs b { font-size: 18px; } .envs small { font-size: 14px; }

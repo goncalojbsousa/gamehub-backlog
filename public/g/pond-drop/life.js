@@ -7,7 +7,7 @@
     'use strict';
     var Art = root.PondArt, Core = root.PondCore, TAU = Math.PI * 2;
     var CAP = { bacteria: 13, algae: 11, paramecium: 5, cyano: 3, phage: 6, euglena: 4, amoeba: 2, rotifer: 3, didinium: 3, tardigrade: 2 };
-    var SPEED = { bacteria: 20, algae: 17, paramecium: 34, cyano: 6, phage: 8, euglena: 22, amoeba: 7, rotifer: 13, didinium: 38, tardigrade: 9 };
+    var SPEED = { bacteria: 20, algae: 17, paramecium: 34, cyano: 6, phage: 0, euglena: 22, amoeba: 7, rotifer: 13, didinium: 38, tardigrade: 9 };
     var SPLITS = { bacteria: 1, algae: 1, paramecium: 1, cyano: 1, euglena: 1, amoeba: 1, didinium: 1 }; // the two animals hatch, the phage bursts out of a cell
     var PLACE = { // colours: far water, near water, plants; what floats behind the drop
         pond: ['#bfe9d2', '#5fb8a0', '#3f9a72', 'lily'], paddy: ['#e6efb0', '#9cc76a', '#6fa63f', 'rice'], puddle: ['#d3ecfa', '#86bfe0', '#7aa7bd', 'sky'],
@@ -117,8 +117,8 @@
             var sp = SPEED[e.id] * zoom * (still ? 0.4 : 1), s = Core.species(e.id);
             e.turn -= dt;
             if (e.turn <= 0) { e.turn = rnd(1.4, 4.5); e.want = e.a + rnd(-1.3, 1.3); }
-            if (s.eats) hunt(e, s.eats, dt);
-            if (e.prey) sp *= e.id === 'phage' ? 2.6 : 1.7;
+            if (e.id === 'phage') drift(e, s.eats, dt); else if (s.eats) hunt(e, s.eats, dt);
+            if (e.prey) sp *= 1.7;
             // Stay in the water.
             var nx = (e.x - S.x) / S.rx, ny = (e.y - S.y) / S.ry, far = Math.sqrt(nx * nx + ny * ny), edge = 1 - len(e) * 0.5 / Math.min(S.rx, S.ry);
             if (far > edge) { e.want = Math.atan2(S.y - e.y, S.x - e.x) + Math.sin(e.p * 0.3 + e.k * 40) * 1.2; e.vx -= nx * 60 * dt * (1 + (far - edge) * 12); e.vy -= ny * 60 * dt * (1 + (far - edge) * 12); }
@@ -135,6 +135,12 @@
                 var dx = b.x - a.x, dy = b.y - a.y, want = (len(a) + len(b)) * 0.44, d2 = dx * dx + dy * dy;
                 if (d2 < want * want && d2 > 0.01) { var d = Math.sqrt(d2), f = (want - d) / d * 3 * dt, wa = len(b) / (len(a) + len(b)); a.x -= dx * f * wa; a.y -= dy * f * wa; b.x += dx * f * (1 - wa); b.y += dy * f * (1 - wa); }
             }
+        }
+        /** A phage cannot swim or aim: water shakes it about, and it sticks only to a bacterium it happens to touch. */
+        function drift(e, hostId, dt) {
+            e.a += rnd(-1, 1) * 5 * dt; e.want = e.a; e.vx += rnd(-1, 1) * 260 * dt; e.vy += rnd(-1, 1) * 260 * dt;
+            e.rest -= dt; if (e.rest > 0 || e.s < 0.95 || count(hostId) < 2) return;
+            for (var i = 0; i < list.length; i++) { var q = list[i]; if (q.id === hostId && !q.gone && q.s >= 0.8 && Math.hypot(q.x - e.x, q.y - e.y) < (len(e) + len(q)) * 0.46) { swallow(e, q); return; } }
         }
         function hunt(e, preyId, dt) {
             if (e.prey) {
@@ -255,7 +261,7 @@
 
         var self = {
             next: 0, onEat: null, resize: resize,
-            set: function (s, fresh) { state = s; if (fresh) { list = []; parts = []; leaves = []; variant = {}; Core.SPECIES.forEach(function (x) { variant[x.id] = s.adapt[x.g] % 6; for (var i = wanted(x.id); i > 0; i--) { var q = inside(s.n.bacteria < 3 ? 0.4 : 0.85); make(x.id, q.x, q.y); } }); } if (place !== s.habitat) { place = s.habitat; back = null; } if (env !== s.env) { envFrom = env; env = s.env; envMix = 0; if (fresh) envMix = 1; } },
+            set: function (s, fresh) { state = s; if (fresh) { list = []; parts = []; leaves = []; variant = {}; Core.SPECIES.forEach(function (x) { variant[x.id] = 0; for (var i = wanted(x.id); i > 0; i--) { var q = inside(s.n.bacteria < 3 ? 0.4 : 0.85); make(x.id, q.x, q.y); } }); } if (place !== s.habitat) { place = s.habitat; back = null; } if (env !== s.env) { envFrom = env; env = s.env; envMix = 0; if (fresh) envMix = 1; } },
             frame: function (dt) {
                 // A phone that cannot keep up gets fewer pixels first, then fewer swimmers.
                 frames++; if (frames > 30) { slow = slow * 0.95 + dt * 0.05; if (slow > 0.026 && frames > 150) { frames = 31; slow = 0; if (maxDpr > 1.25) { maxDpr = maxDpr > 1.5 ? 1.5 : 1.25; resize(); } else if (lod > 0.6) lod -= 0.2; } }
@@ -271,11 +277,11 @@
             leaf: function () { leaves.push({ x: R.x + rnd(-0.45, 0.45) * R.rx, y: R.y - R.ry * 0.8, p: 0 }); },
             takeLeaf: function (x, y) { for (var i = 0; i < leaves.length; i++) { var l = leaves[i]; if (!l.taken && Math.hypot(l.x - x, l.y - y) < 44 * zoom) { l.taken = 0.01; spark(l.x, l.y, '#ffb74a', 16, 1.2); ring(l.x, l.y, 10, 90, '#ffe08a'); return { x: l.x, y: l.y }; } } return null; },
             born: function (id, n) { self.next = 0; var e = pick(id); if (e) { for (var i = 0; i < Math.min(2, n); i++) if (count(id) < Math.max(1, wanted(id))) divide(e); spark(e.x, e.y, Art.tones(id, e.v).light, 8, 0.8); } },
-            /** Shows one mutation: helpful ones spread to the whole group, neutral ones only colour one cell, bad ones fade. */
+            /** Shows one mutation: helpful ones spread through that kind only, neutral ones only colour one cell, bad ones fade. */
             mutation: function (m) {
                 var e = pick(m.species); if (!e) return;
                 e.glow = 1.6; e.good = m.kind === 'good';
-                if (m.kind === 'good') { Core.SPECIES.forEach(function (s) { if (s.g === m.env) variant[s.id] = ((variant[s.id] || 0) + 1) % 6; }); ring(e.x, e.y, 10, Math.max(R.rx, R.ry) * 1.5, '#ffe98a'); list.forEach(function (q) { if (Core.species(q.id).g === m.env) setTimeout(function () { q.v = variant[q.id]; q.glow = 0.7; q.good = true; }, still ? 0 : Math.hypot(q.x - e.x, q.y - e.y) * 6); }); }
+                if (m.kind === 'good') { variant[m.species] = ((variant[m.species] || 0) + 1) % 6; ring(e.x, e.y, 10, Math.max(R.rx, R.ry) * 1.5, '#ffe98a'); list.forEach(function (q) { if (q.id === m.species) setTimeout(function () { q.v = variant[q.id]; q.glow = 0.7; q.good = true; }, still ? 0 : Math.hypot(q.x - e.x, q.y - e.y) * 6); }); }
                 else if (m.kind === 'neutral') { e.v = (e.v + 1 + Math.floor(Math.random() * 4)) % 6; ring(e.x, e.y, 6, 44, '#fff'); }
                 else { e.gone = 0.01; ring(e.x, e.y, 6, 34, 'rgba(255,255,255,.7)'); spark(e.x, e.y, 'rgba(255,255,255,.8)', 5, 0.4); }
             },

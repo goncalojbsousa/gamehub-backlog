@@ -6,11 +6,11 @@
 (function (root) {
     'use strict';
     var SPECIES = {
-        bacteria: { name: ['Vi khuẩn', 'Bacteria'], latin: 'Pseudomonas fluorescens', role: ['Phân huỷ lá mục', 'Breaks down dead leaves'],
+        bacteria: { name: ['Vi khuẩn', 'Bacteria'], latin: 'Pseudomonas fluorescens', role: ['Cùng nấm phân huỷ lá mục', 'Breaks down dead leaves, with fungi'],
             fact: ['Pseudomonas fluorescens sống phổ biến trong đất và nước. Vi khuẩn sinh sôi rất nhanh: trong phòng thí nghiệm, E. coli có thể nhân đôi sau khoảng 20 phút.', 'Pseudomonas fluorescens is common in soil and water. Bacteria multiply fast: in the lab, E. coli can double in about 20 minutes.'],
             born: ['Phân đôi: một tế bào tách thành hai.', 'By splitting: one cell becomes two.'],
             trait: ['Màng sinh học', 'Biofilm'], traitFact: ['Vi khuẩn có thể dính vào nhau trong lớp chất nhầy tự tạo, gọi là màng sinh học. Mảng bám trên răng là một ví dụ.', 'Bacteria can stick together in a slime they make themselves, called a biofilm. Plaque on teeth is one example.'] },
-        algae: { name: ['Tảo lục', 'Green algae'], latin: 'Chlamydomonas reinhardtii', role: ['Quang hợp nhờ ánh sáng', 'Lives on sunlight'],
+        algae: { name: ['Tảo lục', 'Green algae'], latin: 'Chlamydomonas', role: ['Quang hợp nhờ ánh sáng', 'Lives on sunlight'],
             fact: ['Tảo lục Chlamydomonas chỉ có một tế bào và bơi bằng hai roi, trông giống người bơi ếch.', 'The green alga Chlamydomonas is a single cell that swims with two flagella, much like a breaststroke.'],
             born: ['Tế bào mẹ thường chia thành 4 hoặc 8 tế bào con bên trong vỏ rồi mới tách ra.', 'The mother cell often divides into 4 or 8 daughters inside its wall before they leave.'],
             trait: ['Sống thành cụm', 'Living in clusters'], traitFact: ['Trong một thí nghiệm công bố năm 2019, 2 trong 5 quần thể tảo đơn bào sống cùng trùng giày săn mồi đã tiến hoá thành dạng nhiều tế bào đơn giản sau khoảng 750 thế hệ.', 'In an experiment published in 2019, 2 of 5 single-celled algae populations living with a hunting ciliate evolved simple many-celled forms after about 750 generations.'] },
@@ -23,7 +23,7 @@
             born: ['Tế bào phân đôi làm chuỗi dài ra, rồi chuỗi đứt thành các đoạn mới.', 'Cells split and the chain grows, then breaks into new chains.'],
             trait: ['Tế bào dị hình', 'Heterocysts'], traitFact: ['Khi nước thiếu đạm, chuỗi Anabaena tạo ra vài tế bào dị hình để lấy nitơ từ không khí. Nông dân trồng lúa dùng bèo hoa dâu có vi khuẩn lam sống bên trong làm phân xanh.', 'When water is short of nitrogen compounds, an Anabaena chain grows a few heterocysts that take nitrogen from the air. Rice farmers use Azolla ferns, which house such cyanobacteria, as green manure.'] },
         phage: { name: ['Thể thực khuẩn', 'Bacteriophage'], latin: 'Caudoviricetes', role: ['Virus lây vào vi khuẩn', 'A virus of bacteria'],
-            fact: ['Thể thực khuẩn là virus lây nhiễm vi khuẩn. Nó không có tế bào và chỉ nhân lên được khi ở bên trong vi khuẩn, nên sổ này không đếm nó cùng chín sinh vật kia.', 'A bacteriophage is a virus that infects bacteria. It has no cell and can only multiply inside a bacterium, so this notebook does not count it with the other nine.'],
+            fact: ['Thể thực khuẩn là virus lây nhiễm vi khuẩn. Nó không có tế bào và chỉ nhân lên được khi ở bên trong vi khuẩn, nên không được đếm cùng chín nhóm sinh vật.', 'A bacteriophage is a virus that infects bacteria. It has no cell and can only multiply inside a bacterium, so this notebook does not count it with the other nine.'],
             born: ['Nhân lên bên trong vi khuẩn, rồi vi khuẩn vỡ ra và thả chúng.', 'It multiplies inside a bacterium, which then bursts and sets them free.'],
             trait: ['Sợi đuôi nhận chủ', 'Tail fibres'], traitFact: ['Sợi đuôi của thể thực khuẩn T4 nhận ra bề mặt của vi khuẩn chủ. Mỗi loại thường chỉ lây được cho một số chủng vi khuẩn.', 'The tail fibres of phage T4 recognise the surface of its host. Each kind can usually infect only certain strains of bacteria.'] },
         euglena: { name: ['Trùng roi xanh', 'Euglena'], latin: 'Euglena gracilis', role: ['Vừa quang hợp vừa hút chất hữu cơ', 'Sunlight and dissolved food'],
@@ -50,12 +50,12 @@
     var GENERAL = [
         ['Đột biến xảy ra ngẫu nhiên, không theo ý sinh vật. Ở E. coli, trung bình khoảng 1.000 lần sao chép bộ gen mới có một đột biến.', 'Mutations happen at random, not because a living thing wants them. In E. coli there is about one for every 1,000 copies of the genome.'],
         ['Chọn lọc tự nhiên không tạo ra đột biến. Môi trường chỉ khiến những cá thể hợp với nó sống sót và sinh sôi nhiều hơn.', 'Natural selection does not make mutations. The environment only lets those that suit it survive and multiply more.'],
-        ['Khi sinh vật đơn bào ăn vi khuẩn, một phần dưỡng chất được trả lại vào nước cho sinh vật khác dùng. Các nhà khoa học gọi đường đi này là vòng vi sinh vật.', 'When single-celled grazers eat bacteria, part of the nutrients goes back into the water for others to use. Scientists call this pathway the microbial loop.'],
+        ['Vi khuẩn dùng chất hữu cơ hoà tan trong nước, sinh vật đơn bào ăn vi khuẩn, rồi con lớn hơn ăn chúng. Đường đi này gọi là vòng vi sinh vật. Nó cũng trả một phần dưỡng chất lại cho nước.', 'Bacteria use organic matter dissolved in water, single-celled grazers eat the bacteria, and bigger ones eat the grazers. This path is called the microbial loop. It also returns part of the nutrients to the water.'],
         ['Tính trung bình, chỉ khoảng một phần mười năng lượng ở một bậc thức ăn lên được bậc kế tiếp. Vì vậy một bậc thợ săn cần nhiều con mồi mới đủ ăn.', 'On average only about a tenth of the energy at one feeding level reaches the next. That is why a level of hunters needs a lot of prey.'],
         ['Năm 2021, các nhà khoa học công bố đã làm sống lại một con luân trùng nằm trong đất đóng băng ở Siberia khoảng 24.000 năm.', 'In 2021 scientists reported reviving a rotifer that had been frozen in Siberian soil for about 24,000 years.'],
     ];
     var HABITATS = {
-        pond: { name: ['Ao sen', 'Lotus pond'], text: ['Nước yên, loài nào cũng sống được', 'Calm water, a home for all'] },
+        pond: { name: ['Ao sen', 'Lotus pond'], text: ['Nước yên, nhóm nào cũng sống được', 'Calm water, a home for all'] },
         paddy: { name: ['Ruộng lúa', 'Rice paddy'], text: ['Vi khuẩn lam ×2,5 · tảo lục ×1,5', 'Cyanobacteria ×2.5 · green algae ×1.5'] },
         puddle: { name: ['Vũng mưa', 'Rain puddle'], text: ['Trùng roi xanh ×2,5 · tảo lục ×2', 'Euglena ×2.5 · green algae ×2'] },
         moss: { name: ['Rêu ẩm', 'Wet moss'], text: ['Gấu nước ×2,5 · luân trùng ×2', 'Water bears ×2.5 · rotifers ×2'] },
@@ -77,30 +77,30 @@
         mutations: ['Quan sát 3 đột biến', 'Watch 3 mutations'],
         leaf: ['Chạm vào 2 chiếc lá rơi', 'Tap 2 sinking leaves'],
         trait: ['Tiến hoá một đặc điểm', 'Evolve one trait'],
-        kinds: ['Có 5 loài cùng sống', 'Have 5 species living together'],
+        kinds: ['Có 5 nhóm sinh vật trong giọt nước', 'Have 5 kinds of living things in the drop'],
         balance: ['Giữ mọi thợ săn đủ mồi 60 giây', 'Keep all hunters well fed for 60 seconds'],
         traits: ['Tiến hoá 4 đặc điểm', 'Evolve 4 traits'],
         chain: ['Chuỗi ba bậc: 3 đàn amip đủ trùng giày, trùng giày đủ vi khuẩn', 'Three levels: 3 groups of amoebas, all hunters below them well fed'],
-        web: ['Lưới thức ăn có 7 loài', 'A food web of 7 species'],
+        web: ['Lưới thức ăn có 7 nhóm sinh vật', 'A food web of 7 kinds of living things'],
     };
     // One line on how, shown when the player presses "go to".
     var HOW = {
         tap: ['Chạm vào chỗ nào trong nước cũng được', 'Tap anywhere in the water'],
         colony: ['Bấm nút vàng cạnh vi khuẩn để nuôi thêm', 'Press the yellow button next to bacteria'],
-        water: ['Chọn Lá mục hoặc Nhiều oxy, rồi xem loài nào khoẻ hơn', 'Pick another water and see which kinds do better'],
+        water: ['Chọn Lá mục hoặc Nhiều oxy, rồi xem nhóm nào khoẻ hơn', 'Pick another water and see which kinds do better'],
         hunter: ['Mỗi đàn trùng giày cần 2 đàn vi khuẩn', 'Each group of paramecia needs 2 groups of bacteria'],
         mutations: ['Thanh tím đầy là có một đột biến', 'A mutation comes when the purple bar is full'],
         leaf: ['Cứ 45 giây có một chiếc lá rơi vào nước', 'A leaf sinks into the water every 45 seconds'],
         trait: ['Nhóm có đủ 10 đàn thì tiến hoá được', 'A kind with 10 groups can evolve'],
-        kinds: ['Thả loài mới đang sáng viền', 'Release the new kind that is lit up'],
+        kinds: ['Thả nhóm mới đang sáng viền', 'Release the new kind that is lit up'],
         balance: ['Có 2 nhóm ăn mồi trở lên, kể cả thể thực khuẩn, và nhóm nào cũng đủ mồi', 'Have 2 or more groups that need prey, phages included, all well fed'],
         traits: ['Nhóm có đủ 10 đàn thì tiến hoá được', 'A kind with 10 groups can evolve'],
         home: ['Nuôi thêm nhóm đang sáng viền', 'Raise more of the kind that is lit up'],
         chain: ['Amip ăn trùng giày, trùng giày ăn vi khuẩn', 'Amoebas eat paramecia, paramecia eat bacteria'],
-        web: ['Thả loài mới đang sáng viền', 'Release the new kind that is lit up'],
+        web: ['Thả nhóm mới đang sáng viền', 'Release the new kind that is lit up'],
     };
     var HOME_TASKS = {
-        pond: ['Ao sen: 10 đàn mỗi loài tảo lục, vi khuẩn lam, trùng roi xanh', 'Lotus pond: 10 groups each of green algae, cyanobacteria, Euglena'],
+        pond: ['Ao sen: tảo lục, vi khuẩn lam, trùng roi xanh, mỗi nhóm 10 đàn', 'Lotus pond: 10 groups each of green algae, cyanobacteria, Euglena'],
         paddy: ['Ruộng lúa: nuôi 40 đàn vi khuẩn lam', 'Rice paddy: raise 40 groups of cyanobacteria'],
         puddle: ['Vũng mưa: nuôi 20 đàn trùng roi xanh', 'Rain puddle: raise 20 groups of Euglena'],
         moss: ['Rêu ẩm: nuôi 5 đàn luân trùng', 'Wet moss: raise 5 groups of rotifers'],
@@ -108,14 +108,14 @@
     };
     // Real moments of science. No prize or title: a moment opens by what the player has seen. Links are in doc 74.
     var HISTORY = {
-        leeuwenhoek: { year: '1676', who: 'Antonie van Leeuwenhoek', id: 'bacteria', did: ['Viết thư kể về những sinh vật tí hon ông thấy trong nước mưa và nước giếng, qua kính tự mài.', 'Wrote a letter about tiny living things he saw in rain and well water, through lenses he ground himself.'], means: ['Lần đầu con người biết trong một giọt nước có cả một thế giới sống.', 'People learned for the first time that a drop of water holds a living world.'], src: 'Philosophical Transactions, 1677' },
+        leeuwenhoek: { year: '1676', who: 'Antonie van Leeuwenhoek', id: 'bacteria', did: ['Viết thư kể về những sinh vật tí hon ông thấy trong nước mưa và nước giếng, qua kính tự mài.', 'Wrote a letter about tiny living things he saw in rain and well water, through lenses he ground himself.'], means: ['Thư này tả cả những sinh vật nhỏ tới mức ngày nay được cho là vi khuẩn. Hai năm trước, ông đã thấy sinh vật tí hon trong nước hồ.', 'The letter describes living things so small that today they are thought to be bacteria. Two years earlier he had seen tiny living things in lake water.'], src: 'Philosophical Transactions, 1677' },
         pasteur: { year: '1862', who: 'Louis Pasteur', id: 'bacteria', did: ['Đun sôi nước dùng trong bình cổ cong. Bụi mắc lại ở cổ bình nên nước dùng vẫn trong.', 'Boiled broth in flasks with curved necks. Dust was caught in the neck, so the broth stayed clear.'], means: ['Vi sinh vật sinh ra từ vi sinh vật khác, không tự sinh ra từ nước dùng.', 'Microbes come from other microbes, not from the broth itself.'], src: 'Institut Pasteur' },
         koch: { year: '1876', who: 'Robert Koch', id: 'bacteria', did: ['Theo dõi vòng đời của vi khuẩn bệnh than và chỉ ra nó gây ra bệnh này.', 'Followed the life cycle of the anthrax bacterium and showed that it causes the disease.'], means: ['Một loài vi khuẩn cụ thể có thể gây ra một bệnh cụ thể. Phần lớn vi khuẩn khác không gây bệnh.', 'One kind of bacterium can cause one disease. Most other bacteria cause none.'], src: 'Beiträge zur Biologie der Pflanzen, 1876' },
-        winogradsky: { year: '1887', who: 'Sergei Winogradsky', id: 'cyano', did: ['Phát hiện vi khuẩn Beggiatoa lấy năng lượng từ khí hydro sunfua trong nước.', 'Found that Beggiatoa bacteria get energy from hydrogen sulfide in the water.'], means: ['Có sinh vật sống nhờ năng lượng của chất vô cơ, không phải của ánh nắng hay thức ăn.', 'Some living things run on the energy of minerals, not of sunlight or food.'], src: 'Botanische Zeitung, 1887' },
+        winogradsky: { year: '1887', who: 'Sergei Winogradsky', id: 'bacteria', did: ['Phát hiện vi khuẩn Beggiatoa lấy năng lượng từ khí hydro sunfua trong nước.', 'Found that Beggiatoa bacteria get energy from hydrogen sulfide in the water.'], means: ['Có sinh vật sống nhờ năng lượng của chất vô cơ, không phải của ánh nắng hay thức ăn.', 'Some living things run on the energy of inorganic chemicals, not of sunlight or food.'], src: 'Botanische Zeitung, 1887' },
         phage: { year: '1917', who: 'Félix d’Herelle', id: 'phage', did: ['Mô tả một loại virus ăn vi khuẩn và đặt tên là bacteriophage. Frederick Twort đã thấy hiện tượng tương tự năm 1915.', 'Described a virus that eats bacteria and named it bacteriophage. Frederick Twort had seen the like in 1915.'], means: ['Vi khuẩn cũng bị virus lây.', 'Bacteria catch viruses too.'], src: 'Comptes rendus, 1917' },
-        gause: { year: '1934', who: 'Georgy Gause', id: 'didinium', did: ['Nuôi Didinium chung với trùng giày rồi đếm số lượng từng ngày.', 'Raised Didinium together with paramecia and counted them day by day.'], means: ['Số thợ săn và số con mồi phụ thuộc vào nhau, có thể cùng lên xuống theo nhịp.', 'The numbers of hunters and prey depend on each other and can rise and fall in turn.'], src: 'The Struggle for Existence, 1934' },
+        gause: { year: '1934', who: 'Georgy Gause', id: 'didinium', did: ['Nuôi Didinium chung với trùng giày rồi theo dõi số lượng theo thời gian.', 'Raised Didinium together with paramecia and followed their numbers over time.'], means: ['Nuôi chung thì Didinium ăn hết trùng giày rồi chết đói. Số lượng chỉ lên xuống theo nhịp khi ông cứ ba ngày lại thả thêm mỗi loài một con.', 'Kept together, Didinium ate all the paramecia and then starved. The numbers rose and fell in turn only when he added one of each every three days.'], src: 'The Struggle for Existence, 1934' },
         luria: { year: '1943', who: 'Salvador Luria, Max Delbrück', id: 'phage', did: ['Nuôi nhiều ống vi khuẩn riêng rẽ, rồi đếm số vi khuẩn chống được thể thực khuẩn trong từng ống.', 'Grew many separate tubes of bacteria, then counted those that resisted a phage in each tube.'], means: ['Đột biến kháng thể thực khuẩn đã có từ trước khi vi khuẩn gặp nó, chứ không phải do gặp nó mà sinh ra.', 'The mutations were there before the bacteria met the phage; meeting it did not cause them.'], src: 'Genetics, 1943' },
-        margulis: { year: '1967', who: 'Lynn Margulis', id: 'euglena', did: ['Lập luận rằng ti thể và lục lạp từng là vi khuẩn sống tự do. Khi đó bà ký tên Lynn Sagan.', 'Argued that mitochondria and chloroplasts were once free-living bacteria. She then signed as Lynn Sagan.'], means: ['Tế bào của cây và của chúng ta mang bên trong dấu vết của vi khuẩn cổ đại.', 'The cells of plants, and ours, carry traces of ancient bacteria inside.'], src: 'Journal of Theoretical Biology, 1967' },
+        margulis: { year: '1967', who: 'Lynn Margulis', id: 'algae', did: ['Lập luận rằng ti thể và lục lạp từng là vi khuẩn sống tự do. Khi đó bà ký tên Lynn Sagan.', 'Argued that mitochondria and chloroplasts were once free-living bacteria. She then signed as Lynn Sagan.'], means: ['Tế bào của cây và của chúng ta mang bên trong dấu vết của vi khuẩn cổ đại.', 'The cells of plants, and ours, carry traces of ancient bacteria inside.'], src: 'Journal of Theoretical Biology, 1967' },
         herron: { year: '2019', who: 'Matthew Herron', id: 'algae', did: ['Cùng cộng sự nuôi tảo đơn bào chung với trùng giày săn mồi trong khoảng 750 thế hệ. Hai trong năm quần thể thành dạng nhiều tế bào.', 'With colleagues, kept single-celled algae with hunting paramecia for about 750 generations. Two of five populations became many-celled.'], means: ['Bị săn có thể là một lý do khiến sinh vật nhiều tế bào ra đời.', 'Being hunted may be one reason many-celled life began.'], src: 'Scientific Reports, 2019' },
     };
     root.PondText = { HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };

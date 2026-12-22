@@ -15,7 +15,7 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.j
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
-type State = { did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type State = { seenWater: Counts; did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
 type Counts2 = Record<string, [string, string]>;
 type Event = { type: string; kind?: string; species?: string; env?: string };
 const require = createRequire(import.meta.url);
@@ -338,7 +338,7 @@ test('only real kinds, by their real names; a virus is never counted or called a
     const doc = read(DOC);
     assert.equal(P.LIVING.length, 9);
     assert.ok(!P.LIVING.includes('phage'));
-    for (const s of P.SPECIES) assert.match((X.SPECIES[s.id] as unknown as { latin: string }).latin, s.id === 'phage' ? /^Caudoviricetes$/ : /^[A-Z][a-z]+ [a-z]+$/, `${s.id}: genus and species`);
+    for (const s of P.SPECIES) assert.match((X.SPECIES[s.id] as unknown as { latin: string }).latin, s.id === 'phage' ? /^Caudoviricetes$/ : s.id === 'algae' ? /^Chlamydomonas$/ : /^[A-Z][a-z]+ [a-z]+$/, `${s.id}: genus and species`);
     for (const s of P.SPECIES) assert.ok(doc.includes((X.SPECIES[s.id] as unknown as { latin: string }).latin), s.id);
     const s = P.fresh(); s.n.phage = 50;
     assert.equal(P.kinds(s), 1, 'bacteria only');
@@ -352,6 +352,30 @@ test('only real kinds, by their real names; a virus is never counted or called a
         assert.doesNotMatch(text, /loài (thể thực khuẩn|virus|phage)|(virus|thể thực khuẩn|phage) (là|is|are) (một |a )?(loài|sinh vật|species|organism)/i, f);
         assert.doesNotMatch(text, /'\?\?\?'/, `${f}: unmet kinds show their real names`);
     }
+});
+
+test('fact check of 22/12/2026 (doc 74b): the seven wrong statements stay fixed', () => {
+    const js = read(DIR + 'game.js'), life = read(DIR + 'life.js'), text = read(DIR + 'text.js');
+    // 1, 2: counted as kinds of living things, never as species.
+    assert.doesNotMatch(js + text, /loài đang sống|loài cùng sống|\d+ loài\b|mười loài/i);
+    assert.match(js, /Chưa gặp virus này/);
+    assert.match(ownGames.find((x) => x.id === ID)!.description, /chín nhóm sinh vật.*một loại virus/);
+    // 3: a virus has hosts, not a favourite water; it is seen when bacteria are enough, whatever the water.
+    assert.match(js, /if \(s\.virus\) row\(.*vi khuẩn làm vật chủ/);
+    const s = P.fresh(); s.n.phage = 2; s.n.bacteria = 1; s.env = 'leaf';
+    P.step(s, 0.1, half); assert.equal(s.seenWater.phage, 0, 'not by its water');
+    s.n.bacteria = 9; s.env = 'air'; P.step(s, 0.1, half); assert.equal(s.seenWater.phage, 1);
+    // 4: no steering for the phage.
+    const drift = life.slice(life.indexOf('function drift('), life.indexOf('function hunt('));
+    assert.match(life, /if \(e\.id === 'phage'\) drift\(/); assert.doesNotMatch(drift, /atan2|e\.prey|near/); assert.match(life, /phage: 0,/);
+    // 5: a mutation spreads in its own kind.
+    assert.match(js, /lan ra trong đàn\. Trong game, mọi bên hợp nước cùng được/); assert.match(life, /if \(q\.id === m\.species\)/);
+    // 6, 7
+    assert.match(X.HISTORY.leeuwenhoek.means[0], /Hai năm trước/);
+    assert.equal(X.HISTORY.winogradsky.id, 'bacteria');
+    assert.equal(X.HISTORY.margulis.id, 'algae');
+    assert.match(X.HISTORY.gause.means[0], /cứ ba ngày/);
+    assert.doesNotMatch(js.slice(js.indexOf('function showNext('), js.indexOf('function facts(')), /trùng giày|thực khuẩn|phage/i);
 });
 
 test('the step up says what really starts over and what really stays', () => {
