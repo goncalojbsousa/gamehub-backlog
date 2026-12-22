@@ -385,6 +385,35 @@ Chín kết luận dự kiến, chưa có trong game. Không cộng vào 93 câu
 | i. Lai có tạo ra bản gen mới | **Đúng nhưng nên nói rõ hơn** | Cần rào: trao đổi chéo ngay bên trong một gen có thể tạo bản mới (trích đoạn, [nghiên cứu ở ngô](https://pmc.ncbi.nlm.nih.gov/articles/PMC6231493/)). Câu nên dùng: "Lai chủ yếu trộn lại các bản gen đã có. Bản gen mới phần lớn bắt đầu từ đột biến." |
 | Mốc 1676: "Ông công bố bằng cách viết thư gửi Hội Hoàng gia" | **Đúng nhưng nên nói rõ hơn** | "Ông viết thư gửi Hội Hoàng gia Anh; thư được dịch và in năm 1677." Người dịch và in là Oldenburg, thư ký của Hội: "Oldenburg excerpted, translated and published as the 1677 paper" (toàn văn, [Lane 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124/)) |
 
+## 23. Bàn thí nghiệm: phần thêm sau
+
+| Phần | Kết luận | Câu nên dùng hoặc ghi chú |
+| --- | --- | --- |
+| Kính ×400 | **Đúng nhưng nên nói rõ hơn** | "Kính hiển vi quang học dùng thấu kính để phóng to hình. ×400 nghĩa là hình trông dài gấp 400 lần." Gấp 400 lần là chiều dài, không phải diện tích. Nguồn đúng là [OpenStax Microbiology 2.3](https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy) (trích đoạn): thị kính 10× nhân vật kính 40× bằng 400× |
+| Tách trùng giày khỏi vi khuẩn, không sạch hoàn toàn | **Đúng** | Phần tách: toàn văn, [Tách P. bursaria](https://pmc.ncbi.nlm.nih.gov/articles/PMC10029143/). Phần "không sạch hoàn toàn" suy từ trích đoạn ở mục 21, bài này không đo |
+| Nhiệt độ trong game | **Đúng nhưng nên nói rõ hơn** | Khoảng "cộng trừ 2" là số của game, không có nguồn. Ghi rõ như vậy |
+| Gấu nước quá nóng từ 37 °C | **Đúng** | Chấp nhận được. Mẫu được hơ 45 phút; mức thử trên 36 °C là 38 °C (toàn văn, [Gấu nước và nhiệt](https://pmc.ncbi.nlm.nih.gov/articles/PMC11451804/)) |
+| Tảo lục vơi dần từ 39 °C | **Đúng** | Ở 39 °C tảo ngừng chia trước; sau khoảng 33 giờ thì bạc màu và chết (trích đoạn, [Chlamydomonas ngừng chia](https://pmc.ncbi.nlm.nih.gov/articles/PMC6829867/)) |
+| "Vơi dần" gộp ngừng lớn, ngừng chia và chết | **Đúng nhưng nên nói rõ hơn** | Thêm: "Ngoài đời, nóng quá thì có loài ngừng lớn, có loài ngừng chia, có loài chết. Trong game, cả ba đều làm đàn vơi dần." |
+| Ba lớp ly tâm theo cỡ | **Đúng nhưng nên nói rõ hơn** | Chuyển **chuỗi vi khuẩn lam** xuống lớp thứ hai, cùng tảo lục. Chuỗi dài nhưng mảnh, chỉ rộng khoảng 4 µm, nên theo phép ước lượng thì lắng chậm hơn tảo tròn 10 µm. Đây là phép tính, chưa có nguồn đo |
+
+Trùng roi xanh lắng khi quay nhẹ: có nguồn, 400–500 × g (trích đoạn, [Euglena, trữ lạnh](https://pmc.ncbi.nlm.nih.gov/articles/PMC8686060/)).
+
+## 24. Tám thí nghiệm có câu ví von
+
+Chấm cả ý khoa học lẫn hướng ví von. Phần lớn dựa trên nguồn ở mục 18, 21 và 23; nhận xét về ví von là đánh giá của người kiểm chứng.
+
+| # | Kết luận | Câu nên dùng hoặc ghi chú |
+| --- | --- | --- |
+| 1. Kính | **Đúng** | Giữ nguyên. Thước 500 µm bằng nửa milimét là đúng |
+| 2. Pipet như ống hút | **Đúng nhưng nên nói rõ hơn** | Trẻ có thể bắt chước hút bằng miệng. "Pipet giống như ống hút, nhưng hút bằng nút bấm, không bao giờ bằng miệng: giữ nước lại rồi nhả ra từng chút." Lời dặn là kiến thức an toàn chung, chưa tra nguồn |
+| 3. Nhiệt như nước tắm | **Đúng nhưng nên nói rõ hơn** | Tế bào không biết "khó chịu". "Nhiệt độ với sinh vật giống như nước tắm: có một khoảng vừa nhất. Lạnh quá hay nóng quá thì đều lớn chậm." |
+| 4. Hai loài | **Đúng nhưng nên nói rõ hơn** | 28 °C vẫn nằm trong khoảng hợp của tảo lục, nên "lúc này lớn chậm lại" là sai ở đúng 28 °C. "Trong game, hai khoảng gặp nhau ở 28 °C. Nóng hơn nữa thì tảo lục lớn chậm lại, còn trùng giày vẫn lớn nhanh." Cần chữ "trong game" vì hai số từ hai thí nghiệm khác nhau |
+| 5. ×400 như bản đồ | **Đúng** | Giữ nguyên. Vi khuẩn khoảng 3 µm, tảo lục 7–13 µm |
+| 6. Cát và bụi | **Đúng nhưng nên nói rõ hơn** | "Vi khuẩn nhỏ hơn nên phần lớn còn trong nước." Quay nhanh nữa thì vi khuẩn cũng lắng |
+| 7. UV ít, sách công thức | **Đúng nhưng nên nói rõ hơn** | Hỏng chưa phải là đột biến: tế bào sửa được nhiều chỗ hỏng ([OpenStax Microbiology 11.5](https://openstax.org/books/microbiology/pages/11-5-mutations), trích đoạn). "Bộ gen giống như một cuốn sách công thức. Tia UV làm hỏng vài chữ. Tế bào sửa lại được nhiều chỗ; chỗ nào thành chữ khác thì gọi là đột biến." |
+| 8. UV nhiều | **Đúng** | Giữ nguyên. Chữ "thường" là cần, vì đổi một chữ đôi khi cũng gây hại |
+
 ## Danh sách câu Sai, để phiên sửa game làm
 
 1. **own-games.ts:226, game.js:226, 315, 357, 379, text.js:80, 84**
