@@ -21,14 +21,9 @@
     };
 
     // ─── Numbers ─────────────────────────────────────────────────────────────
-    var UNITS = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
-    function dec(s) { return T(1, 0) ? s.replace('.', ',') : s; }
-    function short(n) {
-        if (n < 1000) return n < 10 && n % 1 > 0.05 ? dec(n.toFixed(1)) : String(Math.floor(n + 1e-9));
-        var i = Math.floor(Math.log(n) / Math.LN10 / 3 + 1e-9), e = Math.floor(Math.log(n) / Math.LN10 + 1e-9); if (i >= UNITS.length) return dec((n / Math.pow(10, e)).toFixed(2)) + 'e' + e;
-        var v = n / Math.pow(1000, i); if (v >= 999.5 && i < UNITS.length - 1) { v /= 1000; i++; }
-        return dec(v >= 100 ? String(Math.floor(v)) : (Math.floor(v * (v >= 10 ? 10 : 100) + 1e-6) / (v >= 10 ? 10 : 100)).toFixed(v >= 10 ? 1 : 2)) + UNITS[i];
-    }
+    var VI = !!T(1, 0); // the words and letters live in ../number-text.js
+    function dec(s) { return VI ? s.replace('.', ',') : s; }
+    function short(n) { return NumberText.short(n, VI); }
     function x(n) { return '×' + dec(String(n)); }
     function span(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h ? h + T(' giờ', ' h') + (m ? ' ' + m + T(' phút', ' min') : '') : Math.max(1, m) + T(' phút', ' min'); }
 
@@ -219,7 +214,7 @@
     }
 
     // ─── Showing the state, five times a second ──────────────────────────────
-    function change(node, before, after, unit) { var h = before + ' → <em>' + after + '</em>' + unit; if (node.seen !== h) { node.seen = h; node.innerHTML = h; } }
+    function change(node, before, after, unit, lead) { var p = NumberText.span(before, after, VI), h = (lead || '') + p[0] + ' → <em>' + p[1] + '</em>' + unit; if (node.seen !== h) { node.seen = h; node.innerHTML = h; } }
     function plain(node, text) { node.seen = ''; set(node, text); }
     function refresh() {
         set($('pts'), short(Math.floor(state.pts))); set($('rate'), T('điểm nối · +', 'link points · +') + short(P.income(state)) + T('/giây', '/s')); var star = '<span>★</span><b>' + state.stars + '</b>'; if ($('starBox').innerHTML !== star) $('starBox').innerHTML = star;
@@ -240,7 +235,7 @@
             paint(r.pic, s.id, !n && !open); r.pic.classList.toggle('front', n > 0 && view.front() === s.id); set(r.title, tx(t.name).length > 18 ? t.short : tx(t.name)); r.title.title = tx(t.name); set(r.n, n ? '×' + n : ''); var k = near ? want(s.id) : 1, price = P.cost(state, s.id, k), can = open && near && state.pts >= price, step = P.preview(state, s.id, k);
             r.a.className = open ? '' : 'wrap'; r.b.className = '';
             if (!open) { var m = P.missing(state, s.id)[0]; plain(r.a, T('Cần nối ', 'First build ') + tx(X.SUBSTANCES[m].name)); set(r.b, tx(X.TAGS[m])); r.b.hidden = false; r.b.className = 'todo'; }
-            else { if (n) change(r.a, short(step[0]), short(step[1]), T('/giây', '/s')); else change(r.a, '0', short(step[1]), T('/giây', '/s')); set(r.b, tx(X.WAYS[s.way].name) + (state.way === s.way ? ' ' + x(P.WAY_BOOST) : '')); r.b.hidden = false; if (state.way === s.way) r.b.className = 'full'; }
+            else { if (n) change(r.a, step[0], step[1], T('/giây', '/s')); else change(r.a, 0, step[1], T('/giây', '/s')); set(r.b, tx(X.WAYS[s.way].name) + (state.way === s.way ? ' ' + x(P.WAY_BOOST) : '')); r.b.hidden = false; if (state.way === s.way) r.b.className = 'full'; }
             var next = P.nextMilestone(n); r.mile.hidden = !n || !next; if (n && next) { var from = 0; P.MILESTONES.forEach(function (q) { if (q <= n) from = q; }); r.fill.style.transform = 'scaleX(' + (n - from) / (next - from) + ')'; r.mile.title = T('Tới ' + next + ' chuỗi: ×2', 'At ' + next + ' chains: ×2'); }
             r.buy.classList.toggle('go', !open); r.buy.setAttribute('aria-disabled', String(open && !can)); set(r.price, open ? short(price) : T('Bàn nối', 'Bench')); set(r.count, open ? (n ? T('Thêm ', 'Add ') : T('Nối ', 'Start ')) + k : T('nối nguyên liệu', 'build it')); r.buy.setAttribute('aria-label', tx(t.name) + (open ? ': +' + k + ', ' + short(price) + T(' điểm nối', ' link points') : ': ' + T('lên bàn nối', 'go to the bench')));
         });
@@ -250,7 +245,7 @@
         var any = false;
         P.POLYMERS.forEach(function (s) {
             var r = shapeRows[s.id], n = state.n[s.id], done = !!state.shape[s.id], open = P.shapeOpen(state, s.id), price = P.shapeCost(s.id), step = P.preview(state, s.id, 0, true), name = tx(X.POLYMERS[s.id].short); r.row.hidden = !n; if (!n) return; any = true;
-            set(r.title, tx(X.POLYMERS[s.id].shape)); if (done) plain(r.text, name + ' ' + x(P.SHAPE_MULT)); else change(r.text, name + (open ? '' : ' ' + n + '/' + P.SHAPE_AT + T(' chuỗi', ' chains')) + ': ' + short(step[0]), short(step[1]), T('/giây', '/s'));
+            set(r.title, tx(X.POLYMERS[s.id].shape)); if (done) plain(r.text, name + ' ' + x(P.SHAPE_MULT)); else change(r.text, step[0], step[1], T('/giây', '/s'), name + (open ? '' : ' ' + n + '/' + P.SHAPE_AT + T(' chuỗi', ' chains')) + ': ');
             r.buy.classList.toggle('done', done); r.buy.setAttribute('aria-disabled', String(!done && (!open || state.pts < price))); set(r.price, done ? '✓' : short(price)); set(r.note, done ? T('Đã học', 'Learned') : T('Học', 'Learn'));
         }); return any;
     }

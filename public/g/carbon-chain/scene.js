@@ -34,6 +34,15 @@
         function drift() { old = { x: -50, y: S.top + (S.low - S.top) * 0.82, k: 0 }; }
         function takeDrift(x, y) { if (!old || Math.hypot(old.x - x, old.y - y) > 48) return null; var o = old; old = null; burst(o.x, o.y, '#67b84d', 16); return o; }
 
+        /** Free molecules in the air: what the chain in front is made from. They show where its links come from. */
+        function drawFree() {
+            var need = P.polymer(front).needs, n = W < 480 ? 3 : 5, size = W < 480 ? 62 : 92, h = mid(); if (H < 300) return;
+            for (var i = 0; i < n; i++) {
+                var m = P.substance(need[i % need.length]).build, x = (W + size * 2) * (((still ? 0 : t * 0.018) + i / n + 0.08) % 1) - size, y = (i % 2 ? h + band() + size * 0.42 : h - band() - size * 0.36) + (still ? 0 : Math.sin(t * 0.9 + i * 2) * 5);
+                c.save(); c.translate(x, y); c.rotate(still ? 0 : Math.sin(t * 0.5 + i) * 0.35); c.globalAlpha = 0.92; c.translate(-size / 2, -size / 2); A.molecule(c, m, size, size, { px: dpr, max: size * 0.44 }); c.restore();
+            }
+            c.globalAlpha = 1;
+        }
         function drawChain(dt) {
             var h = head(), color = A.COLOR[front], units = A.CHAIN[front], wide = band(); step = Math.max(21, Math.min(44, (S.low - S.top) * 0.15));
             // The other chains: beads on a string, behind.
@@ -42,7 +51,7 @@
                 function at(x) { return y0 + Math.sin(x * 0.018 + t * 0.5 + i * 1.7) * 9; }
                 c.beginPath(); for (var x = -30; x <= W + 30; x += 14) c.lineTo(x, at(x)); c.lineWidth = 5; c.strokeStyle = 'rgba(42,51,88,.3)'; c.stroke();
                 for (n = -1; n * gap - off < W + 30; n++) { x = n * gap - off; y = at(x); c.beginPath(); c.arc(x, y, 9, 0, TAU); c.fillStyle = A.COLOR[id]; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(42,51,88,.45)'; c.stroke(); c.beginPath(); c.arc(x - 3, y - 3, 2.6, 0, TAU); c.fillStyle = 'rgba(255,255,255,.75)'; c.fill(); } var y;
-            }); c.globalAlpha = 1; drawThings(dt);
+            }); c.globalAlpha = 1; if (list.length < 3) drawFree(); drawThings(dt);
             // The band the front chain runs on, and the machine at its end.
             function pos(d) { var x = h.x - (shift - d) * step, k = Math.max(0, h.x - x); return { x: x, y: h.y + Math.sin(k * 0.013 - t * 0.7) * Math.min(12, k * 0.1), a: 0 }; }
             c.beginPath(); for (var x = -40; x <= h.x; x += 12) c.lineTo(x, pos(shift - (h.x - x) / step).y); c.lineWidth = wide * 2 + 8; c.lineCap = 'butt'; c.strokeStyle = 'rgba(42,51,88,.16)'; c.stroke(); c.lineWidth = wide * 2; c.strokeStyle = 'rgba(255,255,255,.8)'; c.stroke(); c.lineCap = 'round';

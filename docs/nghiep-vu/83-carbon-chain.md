@@ -258,6 +258,7 @@ Toàn bộ câu, nguồn và mức độ chắc chắn ở **tài liệu [83b](8
 
 - `core.js` luật (chạy được trong Node), `text.js` chữ, `art.js` hình, `scene.js` khung vẽ, `game.js` nút và lưu.
 - Dưới 330 KB kể cả font, không gọi mạng ngoài. Máy yếu thì tự giảm độ phân giải. Dừng khi chuyển tab.
+- Số lớn viết bằng chữ trong tiếng Việt ("1,34 tỷ", "2,46 nghìn tỷ"), bằng K, M, B, T trong tiếng Anh. Hàm dùng chung cho game tự làm: `public/g/number-text.js`, cùng kiểu với game của tài liệu 81.
 - Phân tử được nhận ra bằng một khoá chuẩn, nên nối từ đầu nào cũng đúng.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; 10 bản dịch chưa có người bản ngữ đọc lại.
 - Migration `20261222170300_own_game_carbon_chain`: một dòng `GameCuration`. Phiên cha áp lên Supabase sau khi chủ dự án duyệt.
@@ -270,8 +271,8 @@ Toàn bộ câu, nguồn và mức độ chắc chắn ở **tài liệu [83b](8
 
 Tự nhận xét:
 
-- **Được:** nguyên tử bóng, có màu theo quy ước mô hình, nhận ra được ở cỡ nhỏ. Bàn nối phản hồi ngay ở mỗi lần chạm. Năm nơi có năm nền. Đồ làm xong hiện trên cảnh.
-- **Còn yếu:** hình 2D phẳng, không có nhân vật chuyển động như game idle 3D. Phút đầu cảnh căn bếp còn ít chi tiết. Trên điện thoại, khi đủ mười chuỗi thì các dây hạt khá dày. Nhiều tên chất dài và khó đọc với người chưa học lớp 11.
+- **Được:** nguyên tử bóng, có màu theo quy ước mô hình, nhận ra được ở cỡ nhỏ. Bàn nối phản hồi ngay ở mỗi lần chạm. Năm nơi có năm nền. Đồ làm xong hiện trên cảnh. Phút đầu có căn bếp đủ đồ và các phân tử nguyên liệu bay quanh mạch.
+- **Còn yếu:** hình 2D phẳng, không có nhân vật chuyển động như game idle 3D. Trên điện thoại, khi đủ mười chuỗi thì các dây hạt khá dày. Nhiều tên chất dài và khó đọc với người chưa học lớp 11.
 
 ## 8. Việc còn lại
 

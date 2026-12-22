@@ -44,7 +44,7 @@ async function layoutOk(page, label) {
     const r = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth > innerWidth + 1 || [...document.querySelectorAll('.page:not([hidden]), .sheet:not(.up)')].some((p) => p.scrollWidth > p.clientWidth + 1),
         small: [...document.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return q.width > 0 && (q.width < 43.5 || q.height < 43.5); }).map((b) => b.id || b.className || b.textContent),
-        cut: [...document.querySelectorAll('.envs b, .envs small, .tabs button, .task .what, .groups button, .molName')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent),
+        cut: [...document.querySelectorAll('.buy, .bank b, .envs b, .envs small, .tabs button, .task .what, .groups button, .molName')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent),
     }));
     assert.deepEqual(r, { sideways: false, small: [], cut: [] }, label);
 }
@@ -79,6 +79,7 @@ for (const engine of ENGINES) {
 
             g = await open(browser, size, ready); p = g.page;
             for (const t of ['bench', 'things', 'next', 'chain']) { await p.click('.t-' + t); await layoutOk(p, t); }
+            for (const b of await p.locator('.row:visible .buy span').allTextContents()) assert.doesNotMatch(b, /\d[KMBTQ]/, 'words, not letters');
             // Joining two substances of the notebook.
             await p.click('.t-bench'); const chip = (n) => p.locator('.joinBox .chips button', { hasText: n }).first().click();
             await chip('Isoamyl alcohol'); await chip('Acetic acid'); await p.click('.joinBox .cta'); assert.match(await p.textContent('.joinBox .sum2'), /^Isoamyl acetate \+ H₂O$/);

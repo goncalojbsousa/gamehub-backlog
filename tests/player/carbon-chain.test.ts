@@ -42,7 +42,7 @@ test('in the catalogue with page, cover, skills, controls and 12 names', () => {
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../number-text.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]); assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 330_000); assert.ok(all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0) < 150_000);
@@ -185,6 +185,14 @@ test('saved games: kept as they were, odd ones cleaned, impossible molecules dro
 test('history: real dates in order, each with a source, opened only by the notebook', () => {
     assert.deepEqual(P.HISTORY, Object.keys(X.HISTORY)); const years = P.HISTORY.map((h) => Number(X.HISTORY[h].year)); assert.deepEqual(years, [...years].sort((a, b) => a - b)); assert.equal(P.PAGES, 70); assert.equal(P.historyNeed(P.HISTORY.length - 1), P.PAGES);
     const doc = read(DOC); for (const h of P.HISTORY) { const m = X.HISTORY[h]; assert.ok(m.did[1] && m.means[1] && m.src); assert.match(doc, new RegExp(`\\| ${m.year} \\| ${m.who.split(',')[0]}[^\\n]*https://`), h); } assert.match(doc, /[Cc]hờ tiến sĩ xác nhận/);
+});
+
+test('big numbers: words in Vietnamese, letters in English, one place for all of them', () => {
+    const N = require('../../public/g/number-text.js') as { short(n: number, vi: boolean): string; span(a: number, b: number, vi: boolean): [string, string] }, clean = (t: string) => t.replace(/\u00a0/g, ' ');
+    for (const [n, vi, en] of [[0, '0', '0'], [0.4, '0,4', '0.4'], [999, '999', '999'], [1000, '1.000', '1.00K'], [99999, '99.999', '100K'], [250000, '250 nghìn', '250K'], [999999, '1,00 triệu', '1.00M'], [1.34e9, '1,34 tỷ', '1.34B'], [4.74e11, '474 tỷ', '474B'], [2.46e12, '2,46 nghìn tỷ', '2.46T'], [7e18, '7,00 tỷ tỷ', '7.00Qi'], [2.5e31, '2,50 × 10³¹', '2.50 × 10³¹']] as const) { assert.equal(clean(N.short(n, true)), vi); assert.equal(N.short(n, false), en); }
+    for (let e = 0; e < 299; e++) assert.doesNotMatch(N.short(3.7 * 10 ** e, true), /undefined|NaN|[A-Z]/, String(e));
+    assert.deepEqual(N.span(2.62e6, 2.66e6, true).map(clean), ['2,62', '2,66 triệu']); assert.deepEqual(N.span(9.9e8, 1.1e9, true).map(clean), ['990 triệu', '1,10 tỷ']); assert.deepEqual(N.span(2.62e6, 2.66e6, false), ['2.62M', '2.66M']);
+    assert.doesNotMatch(read(DIR + 'game.js'), /'Qa'/);
 });
 
 test('facts are only on still screens', () => {
