@@ -6526,6 +6526,22 @@ const vi = {
         "Đi chợ Jam9K Giáng Sinh",
     "badge.jamMarketXmas.desc":
         "Chơi xong một lượt ở {target} game khác nhau của Hội làm game Giáng Sinh 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Đang mở",
+    "nav.pin.play":
+        "Đang chơi",
+    "nav.pin.live":
+        "Đang diễn ra",
+    "nav.pin.jamChristmas":
+        "Game Jam Giáng Sinh",
+    "nav.pin.jamTet":
+        "Game Jam Tết",
+    "nav.pin.christmas":
+        "Mùa Giáng Sinh",
+    "nav.pin.tet":
+        "Mùa Tết",
 };
 
 export type TranslationKey = keyof typeof vi;

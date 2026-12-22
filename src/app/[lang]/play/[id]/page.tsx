@@ -137,7 +137,7 @@ export default async function PlayGamePage({ params }: PageProps) {
         .filter((g, i, all) => all.findIndex((o) => o.id === g.id) === i)
         .slice(0, MORE)
         // Chip hoa tiêu offers one of these only when it fits the player's own age.
-        .map((g) => ({ id: g.id, title: g.title, image: g.image, age: minAge(g, ratings[g.id]), ...(blockedForMinors(g.url) ? { tp: true } : {}) }));
+        .map((g) => ({ id: g.id, title: g.title, image: g.image, url: g.url, ...(g.studio ? { studio: g.studio } : {}), age: minAge(g, ratings[g.id]), ...(blockedForMinors(g.url) ? { tp: true } : {}) }));
 
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
     const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);

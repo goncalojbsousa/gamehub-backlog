@@ -1,11 +1,12 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useRouter } from '@/src/lib/i18n/locale-router';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { cardImageUrl } from '@/src/data/playcombo';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { authHeaders } from '@/src/lib/player/sync';
 import type { ShareView } from '@/src/lib/share/server';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
@@ -71,8 +72,7 @@ export function ChallengeView({ link, game }: { link: ShareView | null; game: { 
             <section aria-labelledby="challenge-title" className="overflow-hidden rounded-2xl border border-border_detail bg-color_sec shadow-lg">
                 <div className="relative aspect-[16/9] bg-zinc-200 dark:bg-zinc-800">
                     {game.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cardImageUrl(game.image, 600)} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                        <GameCover title={gameTitle(game, t)} src={cardImageUrl(game.image, 600)} className="absolute inset-0 h-full w-full object-cover" />
                     ) : null}
                 </div>
                 <div className="p-6">

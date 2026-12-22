@@ -79,7 +79,7 @@ export function GameStatsView({ slug }: { slug: string }) {
                 title={stats.game.title}
                 lead={`${t(`play.category.${stats.game.category}` as TranslationKey)} · ${t(`cur.shelf.${stats.game.shelf}` as TranslationKey)}`}
                 size="md"
-                visual={<Cover src={stats.game.image} eager className="aspect-[16/10] rounded-3xl ring-1 ring-sui-line" />}
+                visual={<Cover title={stats.game.title} src={stats.game.image} eager className="aspect-[16/10] rounded-3xl ring-1 ring-sui-line" />}
             >
                 <section aria-labelledby="trial-title" className="max-w-xl">
                     <h2 id="trial-title" className="text-[15px] font-semibold text-sui-mute">

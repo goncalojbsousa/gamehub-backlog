@@ -724,3 +724,11 @@ html[data-ship-lifted] .chip-ship-dock[data-out] .chip-ship-bubble {
 @media (prefers-reduced-motion: reduce) {
   .chip-ship-wave { animation: none; }
 }
+
+/*
+ * A cover that did not load (marked by the inline script in app-shell.tsx) never shows the browser's
+ * broken-picture icon; GameCover (src/components/play/game-cover.tsx) puts the game's name there.
+ */
+img[alt=""][data-broken] {
+  visibility: hidden;
+}

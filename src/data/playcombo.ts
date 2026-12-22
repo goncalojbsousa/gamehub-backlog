@@ -29,6 +29,8 @@ export interface PlayComboGame {
     category: PlayComboCategoryId;
     /** Day (YYYY-MM-DD) the game joined the selection; absent for the first catalogue. */
     added?: string;
+    /** Studio games (from the database): the studio's public name, for the line under the title. */
+    studio?: string;
 }
 
 export type PlayComboCategoryId =

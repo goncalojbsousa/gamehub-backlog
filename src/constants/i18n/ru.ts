@@ -6524,6 +6524,22 @@ const ru: Catalogue = {
         "Прогулка по ярмарке Jam9K: Рождество",
     "badge.jamMarketXmas.desc":
         "Пройдите по одному раунду в {target} разных играх Рождественского геймджема 2026.",
+    "card.studio":
+        "Студия {name}",
+    "nav.pin.open":
+        "Открыт",
+    "nav.pin.play":
+        "Можно играть",
+    "nav.pin.live":
+        "Идёт сейчас",
+    "nav.pin.jamChristmas":
+        "Рождественский геймджем",
+    "nav.pin.jamTet":
+        "Геймджем Тет",
+    "nav.pin.christmas":
+        "Рождественский сезон",
+    "nav.pin.tet":
+        "Лунный Новый год",
 };
 
 export default ru;

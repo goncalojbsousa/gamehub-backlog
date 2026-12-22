@@ -6524,6 +6524,22 @@ const ko: Catalogue = {
         "크리스마스 Jam9K 장터 나들이",
     "badge.jamMarketXmas.desc":
         "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
+    "card.studio":
+        "{name} 스튜디오",
+    "nav.pin.open":
+        "접수 중",
+    "nav.pin.play":
+        "플레이 기간",
+    "nav.pin.live":
+        "진행 중",
+    "nav.pin.jamChristmas":
+        "크리스마스 게임잼",
+    "nav.pin.jamTet":
+        "설 게임잼",
+    "nav.pin.christmas":
+        "성탄 시즌",
+    "nav.pin.tet":
+        "설날",
 };
 
 export default ko;

@@ -7,6 +7,7 @@
 
 import Link from '@/src/components/locale-link';
 import type { ReactNode } from 'react';
+import { GameCover } from '@/src/components/play/game-cover';
 import { Icon, type StudioIconName } from './icons';
 
 export { Icon, type StudioIconName } from './icons';
@@ -248,12 +249,11 @@ export function Note({ label, children }: { label: ReactNode; children: ReactNod
 }
 
 /** A cover picture that fills its frame; a quiet tile while there is none. */
-export function Cover({ src, className = '', eager = false }: { src: string | null | undefined; className?: string; eager?: boolean }) {
+export function Cover({ src, title, className = '', eager = false }: { src: string | null | undefined; /** The game's name, shown when the picture does not load. */ title: string; className?: string; eager?: boolean }) {
     return (
         <div className={`relative overflow-hidden bg-sui-raised ${className}`}>
             {src ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={src} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                <GameCover src={src} title={title} loading={eager ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
             ) : (
                 <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-sui-mute">
                     <Icon name="gamepad" className="h-10 w-10" />

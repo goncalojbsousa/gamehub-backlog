@@ -11,6 +11,7 @@
  * Friend boards stay on the event page.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -75,8 +76,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
 
                     {challenge && todayGame ? (
                         <div className="mt-4 flex max-w-xl items-center gap-3 rounded-lg bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-sm">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={cardImageUrl(todayGame.image, 160)} alt="" width={80} height={60} loading="lazy" decoding="async" className="h-[60px] w-20 shrink-0 rounded-md object-cover" />
+                            <GameCover title={gameTitle(todayGame, t)} src={cardImageUrl(todayGame.image, 160)} width={80} height={60} loading="lazy" decoding="async" className="h-[60px] w-20 shrink-0 rounded-md object-cover" />
                             <div className="min-w-0 flex-1">
                                 <p className="text-xs font-semibold uppercase tracking-wide text-amber-200">{t('event.today')}</p>
                                 <p className="truncate font-semibold">
@@ -145,10 +145,9 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                             <li key={g.id} className="w-36 shrink-0 snap-start sm:w-44">
                                 <Link href={playPath(g.id)} onClick={() => track(g.id, i + 1)} className="group block rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                                     <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-zinc-800 ring-1 ring-white/10">
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img
+                                        <GameCover
                                             src={cardImageUrl(g.image, 260)}
-                                            alt=""
+                                            title={gameTitle(g, t)}
                                             loading="lazy"
                                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                                         />

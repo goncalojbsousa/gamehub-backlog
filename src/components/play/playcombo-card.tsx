@@ -1,5 +1,7 @@
 'use client'
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import { playHref } from '@/src/components/play/play-extras';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import Link from '@/src/components/locale-link';
@@ -148,19 +150,16 @@ export function PlayComboCard({
                     so it stays out of the tab order and the accessibility tree (Lighthouse: a link with no name). */}
                 <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
                     <div className="aspect-[8/5] overflow-hidden">
-                        {image ? (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                                src={image}
-                                alt=""
-                                loading={priority ? 'eager' : 'lazy'}
-                                fetchPriority={priority ? 'high' : undefined}
-                                decoding="async"
-                                width={320}
-                                height={200}
-                                className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                            />
-                        ) : null}
+                        <GameCover
+                            src={image}
+                            title={gameTitle(game, t)}
+                            loading={priority ? 'eager' : 'lazy'}
+                            fetchPriority={priority ? 'high' : undefined}
+                            decoding="async"
+                            width={320}
+                            height={200}
+                            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                        />
                     </div>
                 </Link>
 
@@ -176,13 +175,14 @@ export function PlayComboCard({
                 ) : null}
             </div>
 
-            <div className="p-3">
+            <div className="px-3 pb-2.5 pt-2">
                 <Link href={href} className="block py-1">
                     <h3 className="line-clamp-2 text-sm font-semibold text-color_text transition-colors group-hover:text-color_reverse_sec">
                         {gameTitle(game, t)}
                     </h3>
                 </Link>
-                <div className="mt-1 flex items-center justify-between gap-2">
+                <CreditLine game={game} />
+                <div className="mt-0.5 flex items-center justify-between gap-2">
                     <p className="truncate text-xs text-color_text_sec">{categoryLabel(game.category, t)}</p>
                     <QualityBadge slug={game.id} title={gameTitle(game, t)} />
                 </div>

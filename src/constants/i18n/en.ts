@@ -6524,6 +6524,22 @@ const en: Catalogue = {
         "Christmas Jam9K market stroll",
     "badge.jamMarketXmas.desc":
         "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Open now",
+    "nav.pin.play":
+        "Play now",
+    "nav.pin.live":
+        "On now",
+    "nav.pin.jamChristmas":
+        "Christmas Game Jam",
+    "nav.pin.jamTet":
+        "Lunar New Year Game Jam",
+    "nav.pin.christmas":
+        "Christmas Season",
+    "nav.pin.tet":
+        "Lunar New Year",
 };
 
 export default en;

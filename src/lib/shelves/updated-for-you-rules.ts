@@ -29,6 +29,8 @@ export interface UpdatedCard {
     image: string;
     url: string;
     category: string;
+    /** The studio's public name; absent for Game9K's own games. */
+    studio?: string;
     /** When the new version went live (ISO). */
     liveAt: string;
     /** What changed, in the studio's own words, cut to one line. An own game: its Vietnamese note. */

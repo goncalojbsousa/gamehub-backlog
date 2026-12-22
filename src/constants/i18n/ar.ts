@@ -6524,6 +6524,22 @@ const ar: Catalogue = {
         "جولة في سوق Jam9K للميلاد",
     "badge.jamMarketXmas.desc":
         "أكمل جولة واحدة في {target} ألعاب مختلفة من جام ألعاب الميلاد 2026.",
+    "card.studio":
+        "استوديو {name}",
+    "nav.pin.open":
+        "مفتوح الآن",
+    "nav.pin.play":
+        "العب الآن",
+    "nav.pin.live":
+        "جارٍ الآن",
+    "nav.pin.jamChristmas":
+        "جام ألعاب الميلاد",
+    "nav.pin.jamTet":
+        "جام ألعاب تيت",
+    "nav.pin.christmas":
+        "موسم عيد الميلاد",
+    "nav.pin.tet":
+        "رأس السنة القمرية",
 };
 
 export default ar;
