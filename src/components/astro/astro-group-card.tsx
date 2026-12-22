@@ -3,7 +3,7 @@
 /**
  * A1–A5 on a group page: where the group's ship really is (the body of its stage, AU, heliocentric
  * J2000, never random), today's "Hành tinh của bạn vào cuộc" when it applies, the next astronomy
- * appointments with their countdown, and what the group earned (decorations on its Earth). No rank.
+ * appointments with the days and hours left, and what the group earned (decorations on its Earth). No rank.
  */
 
 import Link from '@/src/components/locale-link';
@@ -67,7 +67,7 @@ export function AstroGroupCard({ groupId, current, known }: { groupId: string; c
                                     <span className="block truncate text-sm font-semibold text-color_text">{eventTitle(t, e)}</span>
                                     <span className="block text-xs text-color_text_sec">{vnText(e.at, locale)}</span>
                                 </span>
-                                <Countdown at={e.at} className="flex-none text-sm font-bold text-color_text" />
+                                <Countdown at={e.at} className="max-w-[45%] flex-none text-end text-sm font-bold text-color_text" />
                             </Link>
                         </li>
                     ))}
