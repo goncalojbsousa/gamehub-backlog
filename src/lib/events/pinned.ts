@@ -7,8 +7,11 @@
  * deadline and its first play day nothing can be done there, so it is not pinned.
  */
 import type { TranslationKey } from '@/src/constants/translations';
-import { SEASONAL_EVENTS, eventPhase, vnDayStart } from './seasonal';
+import { SEASONAL_EVENTS, eventPhase } from './seasonal';
 import { JAMS, jamPath, jamPhase, vnDayOf } from '@/src/lib/jams/rules';
+
+/** The instant a Vietnam calendar day begins. */
+const dayStart = (day: string): number => Date.parse(`${day}T00:00:00+07:00`);
 
 /** Short names for the menu; an event without one uses its full title. */
 const SHORT: Partial<Record<string, TranslationKey>> = {
@@ -32,13 +35,13 @@ export function pinnedEvent(now: Date): PinnedEvent | null {
     for (const e of SEASONAL_EVENTS) {
         if (eventPhase(today, e) !== 'live') continue;
         const href = `/events/${e.slug}`;
-        on.push({ href, emoji: e.emoji, name: SHORT[href] ?? e.copy.title, status: 'nav.pin.live', since: vnDayStart(e.start).getTime() });
+        on.push({ href, emoji: e.emoji, name: SHORT[href] ?? e.copy.title, status: 'nav.pin.live', since: dayStart(e.start) });
     }
     for (const j of JAMS) {
         const phase = jamPhase(now, j, false);
         if (phase !== 'open' && phase !== 'play') continue;
         const href = jamPath(j);
-        const since = phase === 'open' ? Date.parse(j.opensAt) : vnDayStart(j.playStartsOn).getTime();
+        const since = phase === 'open' ? Date.parse(j.opensAt) : dayStart(j.playStartsOn);
         on.push({ href, emoji: j.emoji, name: SHORT[href] ?? j.copy.name, status: phase === 'open' ? 'nav.pin.open' : 'nav.pin.play', since });
     }
     const top = on.sort((a, b) => b.since - a.since)[0];
