@@ -6664,6 +6664,8 @@ const ru: Catalogue = {
         "Выбор игроков",
     "jam.award.judges":
         "Выбор жюри",
+    "owngame.g9k-leaf-cell.title":
+        "Chip в гостях у клетки листа",
 };
 
 export default ru;

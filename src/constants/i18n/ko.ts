@@ -6664,6 +6664,8 @@ const ko: Catalogue = {
         "플레이어의 선택",
     "jam.award.judges":
         "심사위원 선정",
+    "owngame.g9k-leaf-cell.title":
+        "Chip 잎 세포 탐험",
 };
 
 export default ko;

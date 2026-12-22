@@ -6664,6 +6664,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-leaf-cell.title":
+        "Chip visite une cellule de feuille",
 };
 
 export default fr;
