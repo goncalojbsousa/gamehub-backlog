@@ -14,7 +14,7 @@ const SIZES = [
     { name: 'play page frame on a laptop', viewport: { width: 902, height: 660 }, hasTouch: false },
     { name: 'laptop', viewport: { width: 1440, height: 900 }, hasTouch: false },
 ];
-const READY = { v: 2, task: 7, bio: 5e8, total: 1e9, time: 700, gen: 10, env: 'sun', habitat: 'pond', cysts: 0, drops: 0, best: 0, n: { bacteria: 40, algae: 30, paramecium: 12, cyano: 20, phage: 6, euglena: 8, amoeba: 3 }, seen: { bacteria: 1, algae: 1 } };
+const READY = { v: 2, task: 7, bio: 5e8, total: 1e9, time: 700, gen: 10, env: 'sun', habitat: 'pond', cysts: 0, drops: 0, best: 0, n: { bacteria: 40, algae: 30, paramecium: 12, cyano: 20, phage: 6, euglena: 8, amoeba: 3 }, seen: { bacteria: 1, algae: 1, paramecium: 1, cyano: 1, phage: 1, euglena: 1, amoeba: 1 } };
 
 async function open(browser, size, state) {
     const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale: 'vi-VN' });
@@ -35,7 +35,9 @@ async function open(browser, size, state) {
     return { ctx, page, errors, rounds, outside };
 }
 async function layoutOk(page, label) {
-    await page.waitForTimeout(450); // let a card finish popping in
+    // A card pops in from 85% of its size: measure when that has really ended, however slow the machine is.
+    await page.waitForTimeout(150);
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect && a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
     const r = await page.evaluate(() => ({
         sideways: document.documentElement.scrollWidth > innerWidth + 1,
         small: [...document.querySelectorAll('button')].filter((b) => { const q = b.getBoundingClientRect(); return q.width > 0 && (q.width < 43.5 || q.height < 43.5); }).map((b) => b.id || b.className || b.textContent),
@@ -72,6 +74,8 @@ for (const engine of ENGINES) {
             g = await open(browser, size, READY);
             await g.page.waitForSelector('#toast:not([hidden])');
             assert.match(await g.page.textContent('#toast'), /^Sổ quan sát: \d+ đặc điểm\. Mở mốc năm \d{4}$/);
+            // The next note waits its turn, then both are gone by themselves.
+            await g.page.waitForFunction(() => /viết bài khoa học đầu tiên/.test(document.getElementById('toast').textContent), null, { timeout: 6000 });
             await g.page.waitForSelector('#toast', { state: 'hidden', timeout: 5000 });
             await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
             assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
@@ -110,6 +114,18 @@ for (const engine of ENGINES) {
             await g.page.click('#bPause'); await layoutOk(g.page, 'pause');
             await g.page.click('.sheet .plain'); await layoutOk(g.page, 'notebook');
             assert.match(await g.page.textContent('.sum b'), /^Đã thấy \d+\/40 đặc điểm$/);
+            // A paper: vague first, hint for a page about something else, then the first letter in print.
+            await g.page.click('.k-papers'); await layoutOk(g.page, 'papers');
+            await g.page.locator('.paper', { hasText: 'tảo lục và trùng giày di chuyển' }).locator('.go').click(); await layoutOk(g.page, 'write a paper');
+            assert.ok(await g.page.locator('.sheet .cta').isDisabled());
+            await g.page.locator('.choice', { hasText: 'bơi bằng hai roi.' }).first().click(); await g.page.locator('.choice', { hasText: 'hàng nghìn lông bơi.' }).first().click();
+            await g.page.locator('.choice', { hasText: 'chỉ trôi theo dòng nước' }).click(); await g.page.click('.sheet .cta');
+            assert.match(await g.page.textContent('.chipTalk p'), /bộ phận để bơi/); await layoutOk(g.page, 'review');
+            await g.page.locator('.choice', { hasText: 'còn trùng giày bơi' }).click(); await g.page.click('.sheet .cta');
+            await g.page.waitForSelector('.newsPage'); await layoutOk(g.page, 'news page'); await g.page.waitForSelector('.chipArt > *');
+            assert.equal(await g.page.textContent('.newsStamp'), 'Thư gửi Hội');
+            await g.page.click('.sheet .cta'); assert.equal(await g.page.locator('.paper .stamp').count(), 1);
+            await g.page.click('.k-kinds');
             assert.equal(await g.page.locator('.four').count() + await g.page.locator('.unmet > div').count(), 10);
             assert.ok(await g.page.locator('.unmet .latin').count() > 0, 'real names of those not met yet');
             await g.page.click('.k-history'); await layoutOk(g.page, 'science history');

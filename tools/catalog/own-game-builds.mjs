@@ -12,7 +12,7 @@ import path from 'node:path';
  * the files it names, followed through. The kit every game shares is left out:
  * it states no facts, and a fix in it should not send every game back to an expert.
  */
-export const SHARED_KIT = new Set(['g9k.js', 'shell.js', 'shell.css', 'fx.js', 'realtime-config.js', 'chip-kit.js', 'procedural-textures.js']);
+export const SHARED_KIT = new Set(['g9k.js', 'shell.js', 'shell.css', 'fx.js', 'realtime-config.js', 'chip-kit.js', 'procedural-textures.js', 'news-page.js', 'news-page.css']);
 const SHARED_DIRS = ['vendor', 'covers'];
 const NAMED_FILE = /[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:js|mjs|css|json|wasm|html)\b/g;
 

@@ -4936,8 +4936,8 @@ const it: Catalogue = {
         "Sfida",
     "astro.vnTime":
         "{time} ora del Vietnam",
-    "astro.days":
-        "{n} g",
+    "astro.left":
+        "Tra {time}",
     "astro.live":
         "Sta succedendo!",
     "astro.past":

@@ -4936,8 +4936,8 @@ const ko: Catalogue = {
         "도전",
     "astro.vnTime":
         "베트남 시간 {time}",
-    "astro.days":
-        "{n}일",
+    "astro.left":
+        "{time} 남음",
     "astro.live":
         "지금이에요!",
     "astro.past":

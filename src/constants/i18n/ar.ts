@@ -4936,8 +4936,8 @@ const ar: Catalogue = {
         "تحدٍّ",
     "astro.vnTime":
         "{time} بتوقيت فيتنام",
-    "astro.days":
-        "{n} يوم",
+    "astro.left":
+        "المتبقي: {time}",
     "astro.live":
         "يحدث الآن!",
     "astro.past":

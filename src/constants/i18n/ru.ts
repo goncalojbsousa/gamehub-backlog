@@ -4936,8 +4936,8 @@ const ru: Catalogue = {
         "Испытание",
     "astro.vnTime":
         "{time} по времени Вьетнама",
-    "astro.days":
-        "{n} д",
+    "astro.left":
+        "Осталось: {time}",
     "astro.live":
         "Прямо сейчас!",
     "astro.past":
