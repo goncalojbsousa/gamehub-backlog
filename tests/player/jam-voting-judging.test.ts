@@ -1,5 +1,5 @@
 /**
- * Doc 70 §6a, §7a, doc 79 · Voting, judging and blind pairs as the pages do them: the queries Prisma sends, on a Postgres
+ * Doc 70 §6a, §7a, doc 79 · Voting, judging, blind pairs and their admin log as the pages do them: the queries Prisma sends, on a Postgres
  * with every migration replayed (PGlite over a local socket) and its triggers on. The rules of each
  * trigger on its own are in tools/db-test/game_jam.test.sql and jam_pairwise.test.sql.
  */
@@ -209,4 +209,18 @@ test('blind pairs: the server tells no name while the judge has a pair left', as
     const end = await pairs.nextPair(seat, JAM, OTHER, 'https://game9k.com');
     assert.equal(end.history!.length, 3);
     for (const title of secrets.slice(0, 3)) assert.equal(JSON.stringify(end.history).split(title).length - 1, 2, `${title} was compared twice`);
+});
+
+test('admin log: a jam goes by its slug, and its rows are written', async () => {
+    const { logAdminAction } = await import('../../src/utils/adminLogger');
+    const who = { adminId: ADMIN, adminEmail: 'adm@example.com', targetType: 'GameJam' };
+    await logAdminAction({ ...who, action: 'JAM_PUBLISH', details: JSON.stringify({ slug: JAM }) });
+    await logAdminAction({ ...who, action: 'JAM_COMPUTE', targetId: JAM, details: '{"entries":3}' });
+    await logAdminAction({ ...who, action: 'JAM_JUDGE', targetId: E1 });
+    const rows = await prisma.adminLog.findMany({ where: { adminId: ADMIN }, orderBy: { action: 'asc' }, select: { action: true, targetId: true, details: true } });
+    assert.deepEqual(rows, [
+        { action: 'JAM_COMPUTE', targetId: null, details: `target: ${JAM} {"entries":3}` },
+        { action: 'JAM_JUDGE', targetId: E1, details: null },
+        { action: 'JAM_PUBLISH', targetId: null, details: `{"slug":"${JAM}"}` },
+    ]);
 });
