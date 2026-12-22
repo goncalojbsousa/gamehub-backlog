@@ -6678,6 +6678,8 @@ const hi: Catalogue = {
         "Chip की पेट के अंदर सैर",
     "owngame.g9k-carbon-chain.title":
         "Chip कार्बन शृंखला जोड़े",
+    "owngame.g9k-immune-team.title":
+        "Chip और श्वेत कोशिका टीम",
 };
 
 export default hi;

@@ -37,7 +37,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-rice-field' in 20261222185000_own_game_rice_field (docs/nghiep-vu/85-rice-field.md),
  * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md),
  * 'g9k-meal-journey' in 20261222180600_own_game_meal_journey (docs/nghiep-vu/86-meal-journey.md),
- * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md).
+ * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
+ * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -298,6 +299,14 @@ export const ownGames: OwnGame[] = [
         description: 'Nối carbon và nhóm chức thành 30 chất hữu cơ có thật, xâu chúng thành 10 loại polymer như PE, nylon, tơ tằm, rồi chọn đúng vật liệu để làm đồ dùng. Hoá hữu cơ lớp 11, 12. Organic chemistry idle builder.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-immune-team',
+        title: 'Chip Và Đội Bạch Cầu',
+        url: '/g/immune-team/index.html',
+        image: '/g/covers/immune-team.png',
+        description: 'Điều khiển đại thực bào bảo vệ phổi, dạ dày, thận, gan, tim, não: kháng thể dán nhãn vi khuẩn, bạn ăn thật nhanh thành chuỗi. Chơi một mình, hai người cùng đội hoặc đấu nhau trên một máy. Immune system defense, 2 player.',
+        category: 'arcade',
+    },
 ];
 
 /**
@@ -396,6 +405,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-pea-garden': ['LOGIC', 'MATH'],
     'g9k-meal-journey': ['LOGIC', 'REFLEX'],
     'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
+    'g9k-immune-team': ['REFLEX', 'LOGIC'],
 };
 
 /**

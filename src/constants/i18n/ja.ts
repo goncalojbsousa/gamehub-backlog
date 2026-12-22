@@ -6678,6 +6678,8 @@ const ja: Catalogue = {
         "Chip のおなか探検",
     "owngame.g9k-carbon-chain.title":
         "Chip の炭素チェーンづくり",
+    "owngame.g9k-immune-team.title":
+        "Chip と白血球チーム",
 };
 
 export default ja;

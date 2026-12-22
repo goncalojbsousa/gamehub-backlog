@@ -6678,6 +6678,8 @@ const ru: Catalogue = {
         "Chip: путешествие по животику",
     "owngame.g9k-carbon-chain.title":
         "Chip собирает углеродные цепи",
+    "owngame.g9k-immune-team.title":
+        "Chip и команда белых клеток",
 };
 
 export default ru;

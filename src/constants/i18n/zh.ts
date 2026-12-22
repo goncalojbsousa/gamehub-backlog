@@ -6678,6 +6678,8 @@ const zh: Catalogue = {
         "Chip 的肚子之旅",
     "owngame.g9k-carbon-chain.title":
         "Chip 连接碳链",
+    "owngame.g9k-immune-team.title":
+        "Chip 与白细胞小队",
 };
 
 export default zh;

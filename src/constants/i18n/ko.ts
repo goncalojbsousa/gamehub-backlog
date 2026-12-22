@@ -6678,6 +6678,8 @@ const ko: Catalogue = {
         "Chip의 배 속 여행",
     "owngame.g9k-carbon-chain.title":
         "Chip 탄소 사슬 잇기",
+    "owngame.g9k-immune-team.title":
+        "Chip과 백혈구 팀",
 };
 
 export default ko;

@@ -6680,6 +6680,8 @@ const vi = {
         "Chip Du Lịch Trong Bụng",
     "owngame.g9k-carbon-chain.title":
         "Chip Nối Mạch Carbon",
+    "owngame.g9k-immune-team.title":
+        "Chip Và Đội Bạch Cầu",
 };
 
 export type TranslationKey = keyof typeof vi;

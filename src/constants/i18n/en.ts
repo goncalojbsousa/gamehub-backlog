@@ -6678,6 +6678,8 @@ const en: Catalogue = {
         "Chip's Tummy Trip",
     "owngame.g9k-carbon-chain.title":
         "Chip Builds Carbon Chains",
+    "owngame.g9k-immune-team.title":
+        "Chip and the White Cell Team",
 };
 
 export default en;

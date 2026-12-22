@@ -6678,6 +6678,8 @@ const ar: Catalogue = {
         "Chip ورحلة داخل البطن",
     "owngame.g9k-carbon-chain.title":
         "Chip يبني سلاسل الكربون",
+    "owngame.g9k-immune-team.title":
+        "Chip وفريق الخلايا البيضاء",
 };
 
 export default ar;
