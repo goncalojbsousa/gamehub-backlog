@@ -3,7 +3,7 @@
 // the menu pins the event that is on.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BASE, ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
+import { ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
 
 for (const engine of ENGINES) {
     let browser;
@@ -62,7 +62,8 @@ for (const engine of ENGINES) {
         ]) {
             const { page, context, errors } = await phonePage(browser, PHONES[0]);
             await page.clock.setFixedTime(new Date(now));
-            await page.goto(`${BASE}/about`, { waitUntil: 'load' });
+            // Settled first: while a page still streams in, its bar is in the document more than once.
+            await open(page, '/about');
             await page.locator('button[aria-controls="navbar-menu"]').click();
             const pin = page.getByTestId('menu-pin');
             await pin.waitFor({ timeout: 10_000 });
