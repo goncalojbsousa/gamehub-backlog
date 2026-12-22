@@ -6668,6 +6668,8 @@ const zh: Catalogue = {
         "Chip 探访叶片细胞",
     "owngame.g9k-nerve-path.title":
         "Chip 连接神经通路",
+    "owngame.g9k-heart-beat.title":
+        "Chip 与心跳同拍",
 };
 
 export default zh;

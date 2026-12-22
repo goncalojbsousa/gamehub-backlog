@@ -48,7 +48,8 @@ const APPROVED = new Set(
     art life pond drop leaf cell mitosis molecule forest reveal grid animal shapes word words news page
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
-    nerve path levels`.split(/\s+/).filter(Boolean),
+    nerve path levels
+    heart beat music`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

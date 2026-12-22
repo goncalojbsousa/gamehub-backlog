@@ -6668,6 +6668,8 @@ const ja: Catalogue = {
         "Chip の葉の細胞たんけん",
     "owngame.g9k-nerve-path.title":
         "Chip と神経の道",
+    "owngame.g9k-heart-beat.title":
+        "Chip と心臓のリズム",
 };
 
 export default ja;

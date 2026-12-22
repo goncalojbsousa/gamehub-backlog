@@ -6668,6 +6668,8 @@ const ko: Catalogue = {
         "Chip 잎 세포 탐험",
     "owngame.g9k-nerve-path.title":
         "Chip 신경 길 잇기",
+    "owngame.g9k-heart-beat.title":
+        "Chip 심장 박동에 맞춰",
 };
 
 export default ko;

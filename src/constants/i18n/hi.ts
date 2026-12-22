@@ -6668,6 +6668,8 @@ const hi: Catalogue = {
         "Chip पत्ती की कोशिका में",
     "owngame.g9k-nerve-path.title":
         "Chip और तंत्रिका पथ",
+    "owngame.g9k-heart-beat.title":
+        "Chip दिल की धड़कन के संग",
 };
 
 export default hi;

@@ -6668,6 +6668,8 @@ const en: Catalogue = {
         "Chip Visits a Leaf Cell",
     "owngame.g9k-nerve-path.title":
         "Chip and the Nerve Path",
+    "owngame.g9k-heart-beat.title":
+        "Chip in Tune with the Heartbeat",
 };
 
 export default en;

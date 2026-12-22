@@ -32,7 +32,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
  * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
- * 'g9k-nerve-path' in 20261222160800_own_game_nerve_path (docs/nghiep-vu/88-nerve-path.md).
+ * 'g9k-nerve-path' in 20261222160800_own_game_nerve_path (docs/nghiep-vu/88-nerve-path.md),
+ * 'g9k-heart-beat' in 20261222160700_own_game_heart_beat (docs/nghiep-vu/87-heart-beat.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -253,6 +254,14 @@ export const ownGames: OwnGame[] = [
         description: 'Nối đường tín hiệu từ mắt, tai, da tới não, tuỷ sống rồi tới cơ, qua 30 tình huống đời thường: chạm cốc nóng, bắt bóng, dừng đèn đỏ. Chọn đường ngắn, bọc bao myelin đúng chỗ để tín hiệu kịp nhịp. Nervous system connect puzzle.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-heart-beat',
+        title: 'Chip Hoà Cùng Nhịp Đập',
+        url: '/g/heart-beat/index.html',
+        image: '/g/covers/heart-beat.png',
+        description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch. Heart and lungs idle management game.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -346,6 +355,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-leaf-cell': ['LOGIC', 'MATH'],
     'g9k-molecule-lab': ['LOGIC', 'MATH'],
     'g9k-nerve-path': ['LOGIC', 'MATH'],
+    'g9k-heart-beat': ['LOGIC', 'MATH'],
 };
 
 /**

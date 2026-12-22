@@ -6668,6 +6668,8 @@ const it: Catalogue = {
         "Chip visita una cellula della foglia",
     "owngame.g9k-nerve-path.title":
         "Chip e il percorso dei nervi",
+    "owngame.g9k-heart-beat.title":
+        "Chip a ritmo di cuore",
 };
 
 export default it;

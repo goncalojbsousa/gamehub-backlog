@@ -6668,6 +6668,8 @@ const ru: Catalogue = {
         "Chip в гостях у клетки листа",
     "owngame.g9k-nerve-path.title":
         "Chip и нервный путь",
+    "owngame.g9k-heart-beat.title":
+        "Chip в ритме сердца",
 };
 
 export default ru;

@@ -160,5 +160,11 @@
         "webgl": false,
         "fps": 35,
         "slow": 6
+    },
+    "g9k-heart-beat": {
+        "kb": 93,
+        "webgl": false,
+        "fps": 16,
+        "slow": 52
     }
 }
