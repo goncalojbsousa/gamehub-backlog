@@ -14,7 +14,7 @@ Ngày 22/12/2026. Chỉ kiểm chứng, không sửa game. Bản game được �
 
 **Giới hạn cần biết:**
 
-- **Đã mở toàn văn 25 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19, phần lai giống ở mục 20. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
+- **Đã mở toàn văn 26 bài** trên PubMed Central và đọc các đoạn liên quan; trích nguyên văn ở mục 17, kích thước ở mục 18, phần mới của PR #284 ở mục 19, phần lai giống ở mục 20. Các bài này phủ phần lớn câu Sai, mốc Leeuwenhoek, bào nang *Paramecium*, phage, *Beggiatoa* và kích thước.
 - **Các nguồn còn lại chỉ đọc qua tóm tắt và trích đoạn** do công cụ tìm kiếm trả về.
 - **Không mở được:** trang của Royal Society và PubMed chặn truy cập tự động (bài Lane 2015 đọc bản toàn văn trên PubMed Central). ggause.com không kết nối được, nên **chưa đọc được sách của Gause**.
 - Bảng này giúp tiến sĩ xem nhanh hơn, không thay cho việc thẩm định.
@@ -286,7 +286,7 @@ Chuẩn bị cho phần lai giống, chưa có trong game. Không cộng vào 93
 | Trong game | Có không | Mức đọc | Nguồn |
 | --- | --- | --- | --- |
 | Trùng giày | **Có quá trình hữu tính: tiếp hợp.** Hai tế bào khác kiểu bắt cặp ghép vào nhau rồi trao đổi nhân. Tiếp hợp không tạo thêm con; số con tăng nhờ phân đôi. "mating type cells will fuse over part of their surface and exchange haploid nuclei" | toàn văn | [Paramecium 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/) |
-| Didinium | **Có tiếp hợp** | trích đoạn | [Dileptus, tiếp hợp](https://pmc.ncbi.nlm.nih.gov/articles/PMC2917757/) |
+| Didinium | **Có tiếp hợp** | toàn văn | [Dileptus, tiếp hợp](https://pmc.ncbi.nlm.nih.gov/articles/PMC2917757/) |
 | Tảo lục *Chlamydomonas* | **Có.** Hai kiểu bắt cặp cộng và trừ hợp lại thành hợp tử, rồi "the spores undergo meiosis and germinate to yield four haploid progeny" | toàn văn | [Genomics of Volvocine Algae](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/) |
 | *Volvox* (chưa có trong game) | **Có**, với tinh trùng nhỏ và trứng lớn. Khi hợp tử nảy mầm, "only one of the four meiotic products survives" | toàn văn | [Genomics of Volvocine Algae](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/) |
 | Trùng roi xanh *Euglena gracilis* | **Chưa từng quan sát thấy** | trích đoạn | [Euglena 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10455851/), [Euglena, tổng quan 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9605500/) |
@@ -316,7 +316,16 @@ Ba kết quả 9/16, 1/4 và 1 đã được kiểm bằng cách đếm hết m�
 
 **Không dùng 9/16 cho tảo lục.** Tế bào *Chlamydomonas* sống bình thường chỉ có **một** bản của mỗi gen, nên không có trội hay lặn. Lai AB × ab với hai gen độc lập thì mỗi con có 1/4 khả năng mang cả A và B (suy ra từ hai lần chọn 1/2). Con số 9/16 cần sinh vật có hai bản mỗi gen, như đậu Hà Lan.
 
-**Trùng giày cũng cần cẩn thận:** sau tiếp hợp, hai tế bào bạn mang cùng một bộ gen mới, nên không giống cây đậu cho nhiều hạt khác nhau. Điểm này là kiến thức nền, chưa tra nguồn riêng; cần tiến sĩ xác nhận trước khi dùng.
+**Trùng giày: tính theo từng cặp.** Sau tiếp hợp, hai tế bào bạn "are always genetically identical, whatever the genotypes of the parental cells" (trích đoạn, [Paramecium, ASM 2015](https://journals.asm.org/doi/10.1128/microbiolspec.mdna3-0035-2014)). Lý do, theo toàn văn [Paramecium 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/): mỗi bên nhân đôi một nhân đơn bội, cho đi một và giữ lại một. Vì vậy khi ghép Aa × Aa, **mỗi cặp** có khả năng 1/4 AA, 1/2 Aa, 1/4 aa, và cả hai con trong cặp giống nhau. Không vẽ một cặp cho ra bốn con khác nhau.
+
+### Bốn câu dùng được cho màn ghép
+
+| Ý | Câu nên dùng | Nguồn |
+| --- | --- | --- |
+| Tiếp hợp | "Hai con trùng giày cùng loài, khác kiểu bắt cặp, áp vào nhau. Mỗi con trao cho con kia một nhân mang một nửa bộ gen. Số con chưa tăng; sau đó chúng mới phân đôi." | [Paramecium 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10143506/) |
+| Ghép tảo lục | "Ghép tảo Ab với tảo aB. Mỗi tế bào con có 1/4 khả năng mang cả A và B." Đúng khi hai gen phân li độc lập | [Genomics of Volvocine Algae](https://pmc.ncbi.nlm.nih.gov/articles/PMC4396658/), [Giảm phân, ĐH Berkeley](https://mcb.berkeley.edu/courses/mcb142/lecture%20topics/Amacher/LECTURE_6_TETRADS_F08.pdf) |
+| Vi khuẩn | "Vi khuẩn cũng có thể truyền gen cho nhau, nhưng đó không phải sinh sản: không có con mới ra đời." | [OpenStax 11.6](https://openstax.org/books/microbiology/pages/11-6-how-asexual-prokaryotes-achieve-genetic-diversity) |
+| Chọn giống | "Bạn chọn con nào được ghép: đó là chọn lọc nhân tạo. Ngoài tự nhiên không có ai chọn. Chọn lọc không tạo ra gen mới, và đời sau không phải lúc nào cũng tốt hơn." | [Chọn lọc nhân tạo, UC Berkeley](https://evolution.berkeley.edu/lines-of-evidence/artificial-selection), [Giới hạn của chọn giống, FAO](https://www.fao.org/4/X6526E/X6526E22.htm) |
 
 ## Danh sách câu Sai, để phiên sửa game làm
 
