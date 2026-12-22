@@ -96,7 +96,13 @@ button:focus-visible { outline-color: var(--violet); }
 @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(255, 197, 66, .55); } }
 .big.stars { display: flex; align-items: center; gap: 8px; color: #8a5b00; } .big.stars svg { font-size: 50px; color: #f0a900; } .big.stars small { font-size: 26px; color: var(--soft); align-self: flex-end; margin-inline-start: -4px; padding-bottom: 4px; }
 .pic.tool { display: grid; place-items: center; color: var(--deep); } .pic.tool svg { font-size: 46px; }
-.bookTabs { width: 100%; padding: 0; } .bookTabs button { font-size: 16px; }
+.bookTabs { width: 100%; padding: 0; display: grid; grid-template-columns: 1fr 1fr; } .bookTabs button { font-size: 16px; }
+.paper b { font-size: 17px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .plain.go { background: var(--leaf); color: #fff; border-color: transparent; }
+.stamp { display: inline-block; margin-top: 6px; padding: 1px 9px; border: 2px solid var(--violet); border-radius: 8px; color: var(--violet); font-size: 14px; font-weight: 800; } .stamp.r2 { color: #1d7f4a; border-color: #1d7f4a; } .stamp.r3 { color: #8a5b00; border-color: #8a5b00; }
+.sheet > .step { display: flex; align-items: center; gap: 9px; } .step i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--deep); color: #fff; font: 800 17px/28px 'Baloo 2', Jakarta, sans-serif; text-align: center; }
+.sheet .asked { width: 100%; margin: 0; text-align: start; font-size: 17px; font-weight: 800; line-height: 1.35; }
+.choices { width: 100%; display: grid; gap: 7px; } .choice { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 7px 12px 7px 8px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--deep); text-align: start; font-size: 15px; line-height: 1.35; font-weight: 600; } .choice > span { flex: 1; padding-inline-start: 4px; } .choice .pic { flex: none; width: 44px; height: 44px; }
+.choice[aria-checked=true] { border-color: var(--leaf); background: #e6f6e6; } .tick { flex: none; width: 20px; height: 20px; border: 2px solid #8ba39d; border-radius: 6px; } .choice[role=radio] .tick { border-radius: 50%; } .choice[aria-checked=true] .tick { background: var(--leaf); border-color: var(--leaf); box-shadow: inset 0 0 0 3px #fff; }
 .know .year { display: inline-block; background: var(--violet); color: #fff; border-radius: 9px; padding: 2px 9px 0; font-size: 15px; margin-inline-end: 7px; } .know .name { font-size: 17px; }
 .book .know p.means { color: #1d7f4a; font-weight: 800; } .book .know p.src { font-size: 13px; color: var(--soft); }
 .sum { width: 100%; text-align: start; } .sum b { font-size: 18px; } .sum .mile { height: 10px; border-radius: 9px; }
