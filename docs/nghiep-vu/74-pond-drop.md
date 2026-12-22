@@ -133,7 +133,7 @@ Không có tiền tệ thứ hai, không bán gì, không có nút bỏ qua th�
 - Khi vắng, phần của nó gộp vào nửa tốc độ, tối đa 8 giờ như mọi loài. Thẻ tạm dừng ghi sẵn trần này.
 - **Vì sao không phải Chip:** tài liệu 43 đã chốt "lúc chơi chỉ thấy game", Chip không che bàn chơi, không gắn với phần thưởng. Trợ lý vì vậy là một dụng cụ phòng thí nghiệm có thật, không có mặt, không nói.
 
-**Lịch sử khoa học** trong sổ quan sát có chín mốc. Cứ thấy thêm 4 đặc điểm thì mở một mốc: mốc đầu cần 4, mốc cuối cần 36. Không có danh hiệu hay giải thưởng nào gắn với các mốc. Khi mở mốc, một dòng nhỏ hiện trong 2,6 giây rồi tự tắt. Dòng này không chặn thao tác và không chứa câu kiến thức.
+**Lịch sử khoa học** trong sổ quan sát có mười mốc. Cứ thấy thêm 4 đặc điểm thì mở một mốc: mốc đầu cần 4, mốc cuối cần 40. Không có danh hiệu hay giải thưởng nào gắn với các mốc. Khi mở mốc, một dòng nhỏ hiện trong 2,6 giây rồi tự tắt. Dòng này không chặn thao tác và không chứa câu kiến thức.
 
 **Màn "Giọt thứ N"** hiện sau khi bấm "Nhỏ giọt mới", có tia sáng và vài ngôi sao bay, một nút duy nhất. Mọi con số đọc từ trạng thái thật:
 
@@ -190,6 +190,31 @@ Bề rộng khung nhìn (1.400 µm ở ×40) là lựa chọn để vừa màn h
 - Câu hiện trên màn: "Thức ăn và chỗ ở có hạn, nên đàn càng đông càng khó tăng. Trong game: nuôi thêm tốn ×1,9".
 - **Đơn giản hoá, chờ tiến sĩ xác nhận:** ngoài đời, sức chứa làm quần thể tăng chậm lại rồi dừng quanh một mức. Game chỉ làm phần chậm lại.
 
+## 3f. Tiếp hợp và chọn giống
+
+Mở từ tab Tiến hoá khi có 10 đàn tảo lục. Căn cứ khoa học: tài liệu 74b, mục 20. **Chờ tiến sĩ xác nhận cả mục này.**
+
+**Tảo lục (*Chlamydomonas*): chọn giống qua nhiều thế hệ**
+
+- Người chơi có bốn giống, mỗi giống mang một gen tốt trong bốn gen A, B, C, D. Bốn gen là gen minh hoạ, không phải gen có thật, và màn hình ghi rõ như vậy.
+- Màn hình nói đây là chọn lọc nhân tạo, không tạo ra gen mới, và đời sau không phải lúc nào cũng tốt hơn.
+- Tảo lục bình thường chỉ có **một bản** mỗi gen, nên không có trội hay lặn.
+- Lai hai giống mất 12 giây, có hình hai tế bào áp sát. Hai hợp tử cho tám con. Với mỗi gen, trong bốn con của một hợp tử có đúng hai con theo bên này, hai con theo bên kia, như giảm phân thật.
+- Ô vuông 2×2 cho thấy 1/2 × 1/2 = 1/4 số con mang cả hai gen tốt.
+- Người chơi chọn một con để giữ và lai tiếp. Biểu đồ nhỏ cho thấy con tốt nhất và mức trung bình qua các thế hệ. Đủ bốn gen tốt thường mất khoảng 4 thế hệ, chừng một phút.
+- Giống tốt giúp tảo lục tạo sinh khối tới ×1,6, giữ qua các giọt. Không cộng sao.
+
+**Trùng giày: tiếp hợp**
+
+- Hai con áp vào nhau 12 giây rồi tách ra, cùng mang một bộ gen mới. **Số con không tăng.** Không có ô vuông Mendel.
+- Trong game, đàn trùng giày được ×1,2 tới hết giọt. Mỗi giọt một lần. Con số này là luật chơi.
+
+**Nhóm khác không có nút ghép.** Chip nói một câu, kèm lý do của từng nhóm. Chip chỉ ở trang này, không ở bàn chơi (tài liệu 43). Didinium có tiếp hợp (toàn văn PMC2917757), nhưng game chưa làm phần này.
+
+**Đơn giản hoá:** game bỏ qua hai kiểu bắt cặp cộng và trừ của tảo lục, coi như giống nào cũng ghép được với giống khác; bốn gen được coi là phân li độc lập.
+
+**Không có:** vật phẩm bỏ qua thời gian, nhãn độ hiếm, đồng hồ sự kiện, ghép khác loài, "luôn lấy cái tốt nhất". Ngày chọn giống thành công lần đầu lưu ở `breed.first`, để sổ hành trình của Chip dùng sau.
+
 ## 4. Nhịp chơi
 
 Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
@@ -241,7 +266,7 @@ Năm câu chung:
 | Khoảng một phần mười năng lượng lên bậc kế tiếp | Sách giáo khoa |
 | Luân trùng sống lại sau khoảng 24.000 năm | Đã tra: [NSF](https://www.nsf.gov/news/arctic-rotifers-still-alive-after-24000-years) |
 
-### Chờ tiến sĩ xác nhận: chín mốc lịch sử khoa học
+### Chờ tiến sĩ xác nhận: mười mốc lịch sử khoa học
 
 Tra ngày 22/12/2026 bằng bản tóm tắt kết quả tìm kiếm, **chưa đọc toàn văn**. Cột cuối là chỗ người thẩm định nên xem kỹ.
 
@@ -249,6 +274,7 @@ Tra ngày 22/12/2026 bằng bản tóm tắt kết quả tìm kiếm, **chưa đ
 | --- | --- | --- | --- | --- |
 | 1676 | Antonie van Leeuwenhoek | Thư về sinh vật tí hon trong nước mưa, nước giếng | [PMC4360124](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124), [UC Berkeley](https://ucmp.berkeley.edu/history/leeuwenhoek.html) | Thư đề 09/10/1676, in năm 1677. Có nguồn nói ông đã thấy từ 1674 |
 | 1862 | Louis Pasteur | Bình cổ cong, bác bỏ thuyết tự sinh | [Institut Pasteur](https://www.pasteur.fr/en/institut-pasteur/history/middle-years-1862-1877), [Đại học Memorial](https://mun.ca/biology/scarr/4270_Pasteur_experiment.html) | 1862 là năm bài báo và giải Alhumbert; thí nghiệm làm trước đó |
+| 1866 | Gregor Mendel | Lai đậu Hà Lan, *Versuche über Pflanzen-Hybriden* | [Mendel, tiểu sử](https://pmc.ncbi.nlm.nih.gov/articles/PMC4707027/), [Mendel 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5161265/) | Trình bày 1865, in 1866. Số tập 4 mới đọc trích đoạn. Hình là quả đậu, không gắn với nhóm nào trong game |
 | 1876 | Robert Koch | Vòng đời vi khuẩn bệnh than | [Tiểu sử Koch](https://www.nobelprize.org/prizes/medicine/1905/koch/biographical/) | |
 | 1887 | Sergei Winogradsky | Beggiatoa lấy năng lượng từ hydro sunfua | [Họ Beggiatoaceae](https://doi.org/10.1007/978-3-642-38922-1_290), [PMC7431685](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431685) | Hình minh hoạ là một vi khuẩn hình que chung, không phải Beggiatoa |
 | 1917 | Félix d’Herelle | Đặt tên bacteriophage | [PMC5221746](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746), [PMC3109447](https://pmc.ncbi.nlm.nih.gov/articles/PMC3109447) | Tranh cãi công đầu với Twort (1915); game nhắc cả hai |
@@ -312,7 +338,7 @@ Bảy câu bị kết luận Sai đã sửa hết và có test giữ: cách đ�
 ## 6. Kỹ thuật
 
 - `core.js`: luật, không vẽ, chạy được trong Node. `life.js`: giọt nước trên canvas. `art.js`: mười hình. `text.js`: tên và câu kiến thức. `game.js`: nút, lưu, lượt chơi.
-- Toàn bộ dưới 300 KB kể cả font, không gọi mạng ngoài.
+- Toàn bộ dưới 330 KB kể cả font, không gọi mạng ngoài.
 - Máy yếu: tự giảm độ phân giải trước, rồi giảm số con vật.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; 10 bản dịch ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 - Migration `20261222140000_own_game_pond_drop`: một dòng `GameCuration`. Áp lên Supabase sau khi chủ dự án duyệt.

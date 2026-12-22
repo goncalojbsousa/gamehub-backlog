@@ -6524,6 +6524,94 @@ const es: Catalogue = {
         "Paseo por el mercado del Jam9K de Navidad",
     "badge.jamMarketXmas.desc":
         "Termina una ronda en {target} juegos distintos del Game Jam de Navidad 2026.",
+    "xp.view.knowledge":
+        "Verificación de datos",
+    "xp.err.build_needed":
+        "Este juego está alojado en otro sitio: añade la versión y el código de compilación.",
+    "xp.err.build_changed":
+        "El juego ya usa una versión distinta a la de esta ficha. Abre una nueva para la versión actual.",
+    "kc.badge.title":
+        "Datos verificados",
+    "kc.badge.what":
+        "Una persona experta comparó los datos del juego con fuentes fiables. Afirmaciones revisadas: {n}.",
+    "kc.badge.counts":
+        "Correctas: {ok} · Correctas, pero mejorables: {clarify} · Sin fuente aún: {none}",
+    "kc.badge.who":
+        "{who} · {date} · versión {v}",
+    "kc.badge.sources":
+        "Fuentes utilizadas ({n})",
+    "kc.badge.more":
+        "Ver todos los juegos verificados",
+    "kc.badge.shelf":
+        "Una persona experta comparó los datos de estos juegos con fuentes fiables.",
+    "kc.form.new":
+        "Nueva verificación",
+    "kc.form.create":
+        "Abrir ficha para la versión actual",
+    "kc.form.external":
+        "Juego alojado en otro sitio",
+    "kc.form.none":
+        "Todavía no hay fichas.",
+    "kc.form.pick":
+        "Elige una ficha o abre una nueva.",
+    "kc.form.st.DRAFT":
+        "Borrador",
+    "kc.form.st.SIGNED":
+        "Firmada",
+    "kc.form.st.SUPERSEDED":
+        "Sustituida",
+    "kc.form.stale":
+        "Versión nueva, pendiente de revisar",
+    "kc.form.live":
+        "La etiqueta se muestra en la página del juego.",
+    "kc.form.total":
+        "Afirmaciones revisadas: {n}",
+    "kc.form.count.correctCount":
+        "Correctas",
+    "kc.form.count.clarifyCount":
+        "Mejorables",
+    "kc.form.count.wrongCount":
+        "Incorrectas",
+    "kc.form.count.unsourcedCount":
+        "Sin fuente",
+    "kc.form.sources":
+        "Fuentes, una por línea: Nombre | https://…",
+    "kc.form.badLines":
+        "No se pudo leer la línea: {lines}. Cada línea necesita un nombre y un enlace https.",
+    "kc.form.note":
+        "Nota para quienes hacen el juego (no es pública)",
+    "kc.form.verdict":
+        "Conclusión",
+    "kc.form.v.PENDING":
+        "Sin decidir",
+    "kc.form.v.PASS":
+        "Aprobado",
+    "kc.form.v.FAIL":
+        "No aprobado",
+    "kc.form.v.NOT_NEEDED":
+        "No necesario",
+    "kc.form.problem.verdict":
+        "Elige una conclusión.",
+    "kc.form.problem.wrong":
+        "No puede aprobarse mientras haya una afirmación incorrecta.",
+    "kc.form.problem.empty":
+        "Indica cuántas afirmaciones revisaste.",
+    "kc.form.problem.sources":
+        "Añade al menos una fuente.",
+    "kc.form.problem.note":
+        "Si no se aprueba, escribe una nota de al menos 10 caracteres: qué está mal y cómo corregirlo.",
+    "kc.form.problem.notNeeded":
+        "No necesario significa que el juego no contiene datos: deja todo en 0.",
+    "kc.form.save":
+        "Guardar ficha",
+    "kc.form.saved":
+        "Guardada.",
+    "kc.form.attest":
+        "He comparado personalmente cada afirmación con su fuente. Una revisión hecha por IA es solo preparación.",
+    "kc.form.sign":
+        "Enviarme un código de firma",
+    "kc.form.signed":
+        "Ficha firmada.",
 };
 
 export default es;

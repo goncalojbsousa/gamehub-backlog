@@ -27,6 +27,19 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
         await p.goto(base); await p.waitForTimeout(700); return p;
     }
     const shot = async (p, n) => { const png = await p.screenshot(); await sharp(png).webp({ quality: 80 }).toFile(`${OUT}/${n}-${name}.webp`); };
+    const breeding = (async () => {
+    const p = await page(late); await p.click('.t-trait');
+    await p.locator('.row:visible .buy', { hasText: 'phòng lai' }).click(); await p.locator('.genLine').nth(0).click(); await p.locator('.genLine').nth(1).click(); await p.waitForTimeout(500); await shot(p, '11-breed-choose');
+    await p.click('.sheet .cta'); await p.waitForTimeout(4500); await shot(p, '11b-breed-joining');
+    for (let round = 0; round < 3; round++) {
+        await p.waitForFunction(() => document.querySelectorAll('.genLine.best').length > 0, null, { timeout: 20000 }); if (!round) await shot(p, '11c-breed-young');
+        await p.locator('.genLine.best').first().click(); if (round === 2) break;
+        const n = await p.locator('.genLine').count(); await p.locator('.genLine').nth(n - 1).click(); await p.locator('.genLine').nth(round + 2).click(); await p.click('.sheet .cta');
+    }
+    await p.waitForTimeout(400); await shot(p, '11d-breed-generations');
+    await p.click('.b-paramecium'); await p.click('.sheet .cta'); await p.waitForTimeout(6500); await shot(p, '11e-conjugation');
+    await p.click('.b-others'); await p.waitForTimeout(700); await shot(p, '11f-breed-others'); await p.click('.sheet .round');
+    })();
     let p = await page(); await shot(p, '1-start');
     const box = await p.locator('#drop').boundingBox();
     for (let i = 0; i < 12; i++) await p.mouse.click(box.x + box.width / 2 + (i % 4) * 14 - 20, box.y + box.height * 0.42);
@@ -46,6 +59,7 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
     await p.click('.t-next'); await p.waitForTimeout(400); await shot(p, '7-new-drop');
     await p.click('#gGo'); await p.waitForTimeout(2600); await shot(p, '8-result');
     await p.click('.sheet .cta'); await p.waitForTimeout(750); await shot(p, '8b-next-drop');
+    await breeding;
 }));
 await browser.close(); server.close();
 if (errors.length) throw new Error(errors.join('\n'));
