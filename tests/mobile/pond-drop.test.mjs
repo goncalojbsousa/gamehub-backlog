@@ -72,6 +72,8 @@ for (const engine of ENGINES) {
             g = await open(browser, size, READY);
             await g.page.waitForSelector('#toast:not([hidden])');
             assert.match(await g.page.textContent('#toast'), /^Sổ quan sát: \d+ đặc điểm\. Mở mốc năm \d{4}$/);
+            // The next note waits its turn, then both are gone by themselves.
+            await g.page.waitForFunction(() => /viết bài khoa học đầu tiên/.test(document.getElementById('toast').textContent), null, { timeout: 6000 });
             await g.page.waitForSelector('#toast', { state: 'hidden', timeout: 5000 });
             await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
             assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
