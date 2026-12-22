@@ -14,7 +14,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ sl
     const { slug } = await params;
     try {
         const entries = await computeJam(slug, admin.id);
-        await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_COMPUTE', targetType: 'GameJam', targetId: slug, details: JSON.stringify({ entries }) });
+        await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_COMPUTE', targetType: 'GameJam', details: JSON.stringify({ slug, entries }) });
         return NextResponse.json({ ok: true, entries });
     } catch (error) {
         const code = jamError(error);
