@@ -6662,6 +6662,8 @@ const ru: Catalogue = {
         "Выбор игроков",
     "jam.award.judges":
         "Выбор жюри",
+    "owngame.g9k-nerve-path.title":
+        "Chip и нервный путь",
 };
 
 export default ru;

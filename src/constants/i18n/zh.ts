@@ -6662,6 +6662,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-nerve-path.title":
+        "Chip 连接神经通路",
 };
 
 export default zh;

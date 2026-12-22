@@ -6662,6 +6662,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-nerve-path.title":
+        "Chip et le chemin nerveux",
 };
 
 export default fr;

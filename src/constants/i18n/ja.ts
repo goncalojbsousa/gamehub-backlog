@@ -6662,6 +6662,8 @@ const ja: Catalogue = {
         "プレイヤーが選ぶ賞",
     "jam.award.judges":
         "審査員賞",
+    "owngame.g9k-nerve-path.title":
+        "Chip と神経の道",
 };
 
 export default ja;

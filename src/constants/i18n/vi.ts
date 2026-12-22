@@ -6664,6 +6664,8 @@ const vi = {
         "Người chơi chọn",
     "jam.award.judges":
         "Giám khảo chọn",
+    "owngame.g9k-nerve-path.title":
+        "Chip Nối Đường Thần Kinh",
 };
 
 export type TranslationKey = keyof typeof vi;

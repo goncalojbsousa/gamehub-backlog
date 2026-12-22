@@ -6662,6 +6662,8 @@ const ar: Catalogue = {
         "اختيار اللاعبين",
     "jam.award.judges":
         "اختيار لجنة التحكيم",
+    "owngame.g9k-nerve-path.title":
+        "Chip ومسار الأعصاب",
 };
 
 export default ar;
