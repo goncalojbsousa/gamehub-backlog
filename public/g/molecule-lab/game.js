@@ -143,7 +143,7 @@
     var wipe = button('wipe', SVG.again + '<small>' + T('Dọn', 'Clear') + '</small>', function () { stage.clear(); FX.sound('drop'); refresh(); }); tray.appendChild(wipe); pages.build.appendChild(tray); pages.build.appendChild(goals);
     L.MOLECULES.forEach(function (m) { var c = L.count(m.id), g = el('div', 'goal'), i = iconOf(m.id, true); g.appendChild(i); g.appendChild(el('div', '', '<b>' + tx(X.MOLECULES[m.id].name) + '</b><small>' + Object.keys(c).map(function (e) { return c[e] + ' ' + e; }).join(' + ') + '</small>')); goals.appendChild(g); goalNodes[m.id] = { node: g, icon: i, got: false }; });
     pages.build.appendChild(el('p', 'note', T('Số tay là hoá trị của nguyên tử trong các phân tử ở đây: H 1, O 2, N 3, C 4, Cl 1. Chạm dấu + trên thanh nối để nối thêm một tay.', 'The number of hands is the valence of each atom in these molecules: H 1, O 2, N 3, C 4, Cl 1. Tap the + on a link to join one more hand.')));
-    stage.guide(T('Chạm O và H ở dưới để lấy nguyên tử,\nrồi kéo chúng chạm vào nhau', 'Tap O and H below to take atoms,\nthen drag them together'));
+    stage.guide(T('Chạm O và H ở khay để lấy nguyên tử,\nrồi kéo chúng chạm vào nhau', 'Tap O and H on the tray to take atoms,\nthen drag them together'));
     stage.onFull = function (e) { FX.sound('bad'); note('<b>' + e + '</b> ' + T('hết tay rồi. Mỗi nguyên tử ' + tx(X.ELEMENTS[e]).toLowerCase() + ' có ' + L.HANDS[e] + ' tay', 'has no free hand. Each ' + tx(X.ELEMENTS[e]).toLowerCase() + ' atom has ' + L.HANDS[e])); };
     stage.onJoin = function (i) {
         begin(); FX.sound('good'); var f = L.finished(stage.table(), i); if (!f) return refresh();
