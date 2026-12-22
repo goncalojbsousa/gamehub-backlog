@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip Theo Chân Bữa Cơm</title>
+<!-- Game9K tự làm: luật, hình, chữ, tiếng. docs/nghiep-vu/86-meal-journey.md
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="app">
+    <aside class="side" id="side"></aside>
+    <main class="stage2">
+        <div class="lens">
+            <canvas id="body"></canvas>
+            <div class="bank"><b id="food">0</b><span id="rate"></span></div>
+            <button class="petals" id="petals" type="button"><canvas width="132" height="132"></canvas><b></b></button>
+            <div class="corner"><button class="round" id="bPause" type="button"></button><span id="soundSlot"></span><button class="round" id="bRuler" type="button"></button><div class="round starBox" id="starBox"></div></div>
+            <div class="story" id="story" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="task" id="task"><span class="worth"><span class="star"></span><b id="taskStars"></b></span><span class="what"><span id="taskText" role="status" aria-live="polite"></span> <b id="taskCount"></b></span><button class="goTo" id="taskGo" type="button"></button><div class="taskBar"><i id="taskFill"></i></div></div>
+        <div class="doses" id="doses"></div>
+        <div class="plate" id="plate"></div>
+    </main>
+    <section class="panel">
+        <nav class="tabs" id="tabs" role="tablist"></nav>
+        <div class="pages" id="pages"></div>
+    </section>
+</div>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="lab.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

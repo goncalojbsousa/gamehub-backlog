@@ -6662,6 +6662,8 @@ const pt: Catalogue = {
         "Escolha dos jogadores",
     "jam.award.judges":
         "Escolha do júri",
+    "owngame.g9k-meal-journey.title":
+        "Chip e a viagem da comida",
 };
 
 export default pt;

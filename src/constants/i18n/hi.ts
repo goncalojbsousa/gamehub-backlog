@@ -6662,6 +6662,8 @@ const hi: Catalogue = {
         "खिलाड़ियों की पसंद",
     "jam.award.judges":
         "निर्णायकों की पसंद",
+    "owngame.g9k-meal-journey.title":
+        "Chip और खाने का सफ़र",
 };
 
 export default hi;
