@@ -1,6 +1,6 @@
 # 89 · Chip Và Đội Bạch Cầu: đưa các game "Bảo vệ cơ thể" của chủ dự án vào Game9K
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và chọn tên**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 6).
+Trạng thái (22/12/2026): **chủ dự án đã duyệt ảnh và tên "Chip Và Đội Bạch Cầu"**, theo tin của phiên cha. Chưa gộp. Có một migration, **chưa áp lên Supabase**; phiên cha áp sau khi gộp. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 6).
 
 | | |
 | --- | --- |
@@ -162,7 +162,7 @@ Tự nhận xét:
 
 | Tiếng Việt | Tiếng Anh | Ghi chú |
 | --- | --- | --- |
-| **Chip Và Đội Bạch Cầu** (đang dùng) | Chip and the White Cell Team | Nói đúng ai đang làm việc |
+| **Chip Và Đội Bạch Cầu** (đã duyệt 22/12/2026) | Chip and the White Cell Team | Nói đúng ai đang làm việc |
 | Chip Bảo Vệ Cơ Thể | Chip Guards the Body | Gần tên gốc của chủ dự án nhất |
 | Đại Thực Bào Ham Ăn | The Hungry Macrophage | Vui, dễ nhớ, nhưng từ "đại thực bào" khó với trẻ nhỏ |
 
@@ -177,7 +177,7 @@ Tự nhận xét:
 
 ## 9. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và tên, so với game top.
+1. So ảnh với game top.
 2. Vài người thật chơi thử, trên điện thoại và máy tính, rồi chỉnh độ khó.
 3. Tiến sĩ xem 89b.
 4. Áp migration.
