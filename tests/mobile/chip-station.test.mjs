@@ -244,6 +244,41 @@ for (const engine of ENGINES) {
             }
         });
 
+        test('the window shows the stage reached; an earlier view can be chosen and stays, and none is ever lost', async () => {
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 1, 20, numbers(2050, 24, 9, 120, 600));
+            try {
+                const art = page.locator('[data-testid=station-room] img[src*="chip-station/window"]');
+                assert.match(await art.getAttribute('src'), /window-moon\.svg$/);
+                await page.locator('button[data-piece=window]').click();
+                const scenes = page.getByTestId('window-scenes');
+                await scenes.waitFor();
+                assert.match(await scenes.innerText(), /Mặt Trăng[\s\S]*Nhìn từ mặt gần[\s\S]*Ngoài đời:[\s\S]*Nguồn:/);
+                assert.equal(await scenes.locator('button[data-scene-pick]').count(), 2, 'only the views already open');
+                const earth = scenes.locator('button[data-scene-pick=earth]');
+                assert.ok((await earth.boundingBox()).height >= 44);
+                await earth.click();
+                assert.match(await art.getAttribute('src'), /window\.svg$/);
+                assert.match(await scenes.innerText(), /Betelgeuse/);
+                await page.reload({ waitUntil: 'networkidle' });
+                await page.getByTestId('station-count').waitFor();
+                assert.match(await art.getAttribute('src'), /window\.svg$/, 'the choice is kept');
+                // Without the numbers both views are still there.
+                await page.route('**/api/player/me', (r) => r.abort());
+                await page.route('**/api/journey', (r) => r.abort());
+                await page.reload({ waitUntil: 'load' });
+                await page.getByRole('button', { name: 'Thử lại' }).waitFor({ timeout: 15_000 });
+                await page.locator('button[data-piece=window]').click();
+                await scenes.waitFor();
+                assert.equal(await scenes.locator('button[data-scene-pick]').count(), 2);
+                await scenes.locator('button[data-scene-pick=moon]').click();
+                assert.match(await art.getAttribute('src'), /window-moon\.svg$/);
+                assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+                assert.deepEqual(errors, []);
+            } finally {
+                await page.close();
+            }
+        });
+
         test('a piece mended since the last visit is marked; without the numbers the room stays as it was', async () => {
             const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 0, numbers(20, 1, 0, 20));
             try {

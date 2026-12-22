@@ -12,6 +12,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { SCENES } = require('./windows.cjs');
 
 const ROOT = path.resolve(__dirname, '../../..');
 const OUT = path.join(ROOT, 'public/brand/chip-station');
@@ -131,19 +132,11 @@ put(
 // ── 5 · Window ──────────────────────────────────────────────────────────────────────────
 const frame = rect(4, 4, 332, 182, '#5A6A92', 22, 4);
 {
-    const sky = [[40, 40], [58, 104], [98, 62], [128, 148], [150, 34], [186, 92], [214, 150], [236, 44], [296, 60], [306, 132], [270, 104], [112, 104], [196, 40]];
-    put(
-        'window',
-        340,
-        190,
-        frame + flat(18, 18, 304, 154, '#131A3F', 14) +
-            `<path d="M18 128Q120 60 322 44V84Q150 96 30 170Q18 168 18 158Z" fill="#6D7BC8" opacity="0.28"/>` +
-            sky.map(([x, y], i) => (i % 4 === 0 ? star(x, y, 6, '#FDE68A') : `<circle cx="${x}" cy="${y}" r="${1.4 + (i % 3) * 0.5}" fill="#E0E7FF"/>`)).join('') +
-            // Saturn with its rings, and the cratered Moon, half lit.
-            saturn(252, 76, 19) +
-            `<circle cx="84" cy="134" r="22" fill="#475069"/><path d="M84 112A22 22 0 0 1 84 156A9 22 0 0 0 84 112Z" fill="#E5E7EB"/><circle cx="97" cy="128" r="3" fill="#B6BCC9"/><circle cx="99" cy="141" r="2.2" fill="#B6BCC9"/>` +
-            p('M170 18V172', 'none', 6) + mark('M170 20V170', '#8FA2C6', 2.4) + mark('M290 164L308 156M298 168L310 163', '#C7D2FE', 2.4)
-    );
+    // Behind the same frame, one view for each stage of the Journey (windows.cjs). Earth's is the
+    // window as first mended, so it keeps the plain name.
+    const glass = '<clipPath id="w"><rect x="18" y="18" width="304" height="154" rx="14"/></clipPath>';
+    const bars = p('M170 18V172', 'none', 6) + mark('M170 20V170', '#8FA2C6', 2.4) + `<rect x="18" y="18" width="304" height="154" rx="14" fill="none" ${line(3)}/>` + mark('M290 164L308 156M298 168L310 163', '#C7D2FE', 2.4);
+    for (const [stage, draw] of Object.entries(SCENES)) put(stage === 'earth' ? 'window' : `window-${stage}`, 340, 190, frame + glass + `<g clip-path="url(#w)">${draw()}</g>` + bars);
     const plank = (x, y, w, deg) => turn(deg, x + w / 2, y + 12, rect(x, y, w, 24, '#A08468', 3) + dot(x + 12, y + 12, 2.6, '#475569', 0) + dot(x + w - 12, y + 12, 2.6, '#475569', 0));
     put('window-broken', 340, 190, frame + flat(18, 18, 304, 154, '#2B3350', 14) + mark('M250 20L236 60L262 92L244 128M236 60L200 72M262 92L304 100', '#7C89AE', 2.4) + p('M170 18V172', 'none', 6) + plank(2, 42, 300, -9) + plank(34, 92, 304, 7) + plank(10, 134, 250, -4));
 }

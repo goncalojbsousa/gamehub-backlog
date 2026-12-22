@@ -59,6 +59,8 @@ Vì sao dừng ở chặng 2: tới nay mới mở hai chặng (`RELEASED_UP_TO 
 
 Nhịp: món 1 xong sau một lượt chơi, món 2 đến 4 trong vài ngày đầu. Hành trình tính tối đa 60 XP mỗi ngày, nên món 9 (1.500 XP) cần ít nhất 25 ngày chơi và món 10 (thêm 600 XP) ít nhất 35 ngày.
 
+**Cửa sổ ngắm sao** khi đã sửa thì hiện cảnh của chặng Hành trình đang tới: tài liệu 78. Ảnh ở mục 10 chụp trước khi có phần này nên còn cảnh sao cũ.
+
 ## 4. Luồng
 
 1. Vào từ tab **Trạm** trên các trang `/chip/*`, hoặc menu Chip.

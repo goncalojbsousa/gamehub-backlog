@@ -16,6 +16,7 @@ Chi tiết: `docs/nghiep-vu/23-hanh-trinh-he-mat-troi.md`, bản vẽ trang "H" 
 ## Hành tinh thật, toạ độ thật
 
 - **Bỏ việc đổi "theme" hành tinh** của nguyên mẫu Terrarium (Sao Hỏa, Sao Mộc… làm da cho cùng địa hình).
+- **Cửa sổ Trạm 9KShip** (duyệt 22/12/2026) đổi cảnh theo chặng tàu riêng đã tới. Chỉ cảnh ngoài cửa sổ đổi, trạm và trang giữ nguyên, nên không phải đổi theme. Cảnh vẽ theo ảnh và số đo thật; nơi không có mặt đất thì ghi rõ nhìn từ vệ tinh nào hoặc từ tàu. Chi tiết: `docs/nghiep-vu/78-cua-so-tram-theo-chang.md`.
 - Hành tinh đã thu thập xem lại bằng 2D trước, rồi 3D.
 - Hệ Mặt Trời đặt đúng khoa học: **hệ hoàng đạo J2000, Mặt Trời ở (0, 0, 0)**, vị trí theo phần tử quỹ đạo xấp xỉ của NASA JPL tại ngày giờ thật, đơn vị AU. Có hai chế độ khoảng cách: "Thật" và "Dễ nhìn".
 - Có **trục X·Y·Z gốc Mặt Trời** để nhìn tổng quan (yêu cầu 17/12/2026).
