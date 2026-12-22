@@ -1,0 +1,264 @@
+# Danh sách chặn của "Ghép tiếng cùng Chip". Game9K tự soạn, CC0 1.0.
+# Tài liệu: docs/nghiep-vu/64-danh-sach-tu-ghep-tieng.md. File này KHÔNG được chép vào public/.
+#
+# Cách đọc:
+# - Một tiếng trên một dòng: tiếng không bao giờ có trong từ của danh sách, cũng không được đặt lên bàn.
+# - Hai hoặc ba tiếng trên một dòng: không từ nào được trùng hay chứa cụm này, và trên bàn không được có
+#   đường ô kề nhau đọc ra cụm này theo bất kỳ chiều nào. Các tiếng trong cụm thường là tiếng bình thường
+#   có trong danh sách (vd. "đỏ", "đen"); chỉ khi đứng cạnh nhau mới thành nghĩa xấu.
+# - Chữ sau dấu # là ghi chú.
+
+# --- Nhóm 1. Tiếng tục, chửi, chỉ bộ phận kín hay chuyện tình dục
+lồn
+buồi
+cặc
+đụ
+địt
+đéo
+đít
+dái
+cu
+bím
+vú
+háng
+nứng
+dâm
+chịch
+xoạc
+đĩ
+điếm
+phò
+bướm  # nghĩa lóng tục phổ biến, nên bỏ cả "bươm bướm"
+bưởi  # nghĩa lóng phổ biến
+dế  # có nơi dùng làm nghĩa lóng tục
+liếm
+bú
+sục
+rên
+cởi
+khoả
+đái
+ỉa
+cứt
+tao
+thằng
+mẹ mày
+bố mày
+cha mày
+con mày
+quay tay
+thổi kèn
+lên đỉnh
+làm tình
+lên giường
+chuyện ấy
+cái ấy
+vùng kín
+của quý
+đi khách
+chơi gái
+gái gọi
+gái bao
+gái điếm
+bán thân
+nhà nghỉ
+tàu nhanh
+ăn bánh
+gà móng
+chim to
+chim bé
+chim nhỏ
+chim non  # có người dùng theo nghĩa lóng tục; bỏ khỏi danh sách để chắc chắn
+mặt dày
+trà xanh  # nghĩa lóng chê bai phổ biến
+râu xanh
+áo mưa  # nghĩa lóng phổ biến; bỏ khỏi danh sách ở lượt rà
+bao cao su
+quan hệ
+tình dục
+tình một đêm
+gái nhảy
+trai bao
+phi công trẻ
+
+# --- Nhóm 2. Chửi, xúc phạm, kỳ thị
+ngu
+khốn
+điên
+khùng
+ngáo
+láo
+câm
+điếc
+què
+lùn
+mọi
+mán
+khựa
+đần  # bỏ "đỡ đần" ở lượt rà để tiếng này không đứng lẻ trên bàn
+cút đi
+trẻ trâu
+mặt lợn
+mặt khỉ
+đồ khỉ
+da đen
+đồ chó
+đồ đần
+chó má
+mặt chó
+đồ lợn
+đồ heo
+đồ bò
+đầu bò
+đầu đất
+đầu gấu
+con mẹ
+mất dạy
+đồng bóng
+tây đen
+bê đê
+pê đê
+
+# --- Nhóm 3. Bạo lực, vũ khí, chiến tranh, chết chóc, bệnh nặng
+chết
+giết
+máu
+súng
+đạn
+bom
+kiếm
+chém
+bắn
+cướp
+trộm
+cắp
+tù
+ngục
+chiến
+giặc
+đấm
+tát
+mồ
+mả
+tang
+vong
+ung
+đánh nhau
+đâm chém
+tự tử
+tử vong
+quan tài
+ung thư
+ăn trộm
+đi tù
+hội đen
+hàng nóng
+đánh người
+cắt cổ
+cắt tay
+nhảy cầu
+phóng hoả
+bắt cóc
+bệnh nặng
+bệnh tim
+đuối nước
+quân đội
+bộ đội
+lính thuỷ
+pháo đài
+
+# --- Nhóm 4. Rượu, bia, thuốc lá, chất cấm
+rượu
+bia
+nhậu
+thuốc
+say
+phê
+ke
+hút cỏ
+chơi đá
+hít đá
+đập đá
+kẹo lắc
+bóng cười
+bột trắng
+hàng trắng
+chơi hàng
+cần sa
+bay lắc
+
+# --- Nhóm 5. Cờ bạc, đỏ đen, cá cược, xổ số
+cược
+xổ
+sòng
+xỉu
+xóc
+đỏ đen
+cờ bạc
+đánh bạc
+đánh bài
+chơi bài
+lá bài
+cá độ
+xổ số
+lô đề
+đánh đề
+lô tô
+bầu cua
+nhà cái
+ăn tiền
+quay thưởng
+trúng thưởng
+trúng số
+
+# --- Nhóm 6. Tôn giáo, mê tín, ma quỷ, chuyện kỳ bí chưa kiểm chứng
+chùa
+thờ
+phật
+thánh
+chúa
+bùa
+xem bói
+bói toán
+thầy cúng
+cúng bái
+thầy bói
+bói bài
+mâm cúng
+đồ cúng
+cúng cơm
+ông trời
+đền
+miếu
+bụt
+thần
+ma
+quỷ
+phù
+nhà thờ
+đi lễ
+lễ chùa
+đi chùa
+nhà sư
+sư thầy
+cầu nguyện
+yêu tinh
+cô tiên
+nàng tiên
+bà tiên
+linh hồn
+âm phủ
+thiên đường
+phù thuỷ
+ngoài hành
+đĩa bay
+
+# --- Nhóm 7. Chính trị
+đảng
+cộng sản
+chính trị
+biểu tình
+phản động
+lãnh tụ
+bác hồ
+cờ đỏ
