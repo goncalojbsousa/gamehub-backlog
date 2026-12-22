@@ -65,6 +65,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-pond-drop': { controls: ['touch', 'mouse', 'space'] },
     'g9k-leaf-cell': { controls: ['touch', 'mouse', 'space'] },
     'g9k-molecule-lab': { controls: ['touch', 'mouse'] },
+    'g9k-nerve-path': { controls: ['touch', 'mouse'] },
 };
 
 /**

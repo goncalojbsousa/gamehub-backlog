@@ -6666,6 +6666,8 @@ const ar: Catalogue = {
         "اختيار لجنة التحكيم",
     "owngame.g9k-leaf-cell.title":
         "Chip يزور خلية الورقة",
+    "owngame.g9k-nerve-path.title":
+        "Chip ومسار الأعصاب",
 };
 
 export default ar;

@@ -31,7 +31,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
- * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md).
+ * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
+ * 'g9k-nerve-path' in 20261222160800_own_game_nerve_path (docs/nghiep-vu/88-nerve-path.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -244,6 +245,14 @@ export const ownGames: OwnGame[] = [
         description: 'Kéo các nguyên tử chạm nhau để ghép phân tử đúng hoá trị, cân bằng 13 phản ứng hoá học có thật trên cân hai đĩa, rồi cho bình này làm ra nguyên liệu cho bình kia. Có thí nghiệm pH, kim loại và sổ phòng thí nghiệm. Chemistry lab idle puzzle.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-nerve-path',
+        title: 'Chip Nối Đường Thần Kinh',
+        url: '/g/nerve-path/index.html',
+        image: '/g/covers/nerve-path.png',
+        description: 'Nối đường tín hiệu từ mắt, tai, da tới não, tuỷ sống rồi tới cơ, qua 30 tình huống đời thường: chạm cốc nóng, bắt bóng, dừng đèn đỏ. Chọn đường ngắn, bọc bao myelin đúng chỗ để tín hiệu kịp nhịp. Nervous system connect puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -336,6 +345,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-pond-drop': ['LOGIC', 'MATH'],
     'g9k-leaf-cell': ['LOGIC', 'MATH'],
     'g9k-molecule-lab': ['LOGIC', 'MATH'],
+    'g9k-nerve-path': ['LOGIC', 'MATH'],
 };
 
 /**

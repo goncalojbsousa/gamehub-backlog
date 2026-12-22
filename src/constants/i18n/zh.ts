@@ -6666,6 +6666,8 @@ const zh: Catalogue = {
         "评委之选",
     "owngame.g9k-leaf-cell.title":
         "Chip 探访叶片细胞",
+    "owngame.g9k-nerve-path.title":
+        "Chip 连接神经通路",
 };
 
 export default zh;

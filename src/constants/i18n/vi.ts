@@ -6668,6 +6668,8 @@ const vi = {
         "Giám khảo chọn",
     "owngame.g9k-leaf-cell.title":
         "Chip Thăm Tế Bào Lá",
+    "owngame.g9k-nerve-path.title":
+        "Chip Nối Đường Thần Kinh",
 };
 
 export type TranslationKey = keyof typeof vi;

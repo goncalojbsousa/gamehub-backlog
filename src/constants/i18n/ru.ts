@@ -6666,6 +6666,8 @@ const ru: Catalogue = {
         "Выбор жюри",
     "owngame.g9k-leaf-cell.title":
         "Chip в гостях у клетки листа",
+    "owngame.g9k-nerve-path.title":
+        "Chip и нервный путь",
 };
 
 export default ru;

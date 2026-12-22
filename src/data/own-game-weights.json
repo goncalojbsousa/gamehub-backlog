@@ -154,5 +154,11 @@
         "webgl": false,
         "fps": 47,
         "slow": 2
+    },
+    "g9k-nerve-path": {
+        "kb": 99,
+        "webgl": false,
+        "fps": 35,
+        "slow": 6
     }
 }
