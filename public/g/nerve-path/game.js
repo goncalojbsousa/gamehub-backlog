@@ -34,7 +34,7 @@
         var days = $('days'); days.innerHTML = ''; days.setAttribute('aria-label', T('Chọn ngày', 'Choose a day'));
         N.DAYS.forEach(function (d, i) {
             var o = N.open(state, i), q = button('day', '', function () { if (i !== state.day) switchDay(i); }); q.setAttribute('role', 'radio'); q.setAttribute('aria-checked', String(i === state.day)); q.disabled = !o;
-            q.appendChild(el('span', '', L(X.SHORT[d.id]))); var s = el('small'); s.innerHTML = o ? star(state.best[i] > 0) + state.best[i] : ''; if (!o) s.textContent = T('Mở sau', 'Later'); q.appendChild(s); days.appendChild(q);
+            q.appendChild(el('span', '', L(X.SHORT[d.id]))); var s = el('small'); var got = N.dayStars(state, i); s.innerHTML = o ? star(got > 0) + got + '/' + N.MAX_STARS : ''; if (o) q.setAttribute('aria-label', L(X.DAYS[d.id]) + ', ' + (i === state.day ? T('đang có ', 'now ') : T('nhiều nhất ', 'best ')) + got + '/' + N.MAX_STARS + T(' sao', ' stars')); if (!o) s.textContent = T('Mở sau', 'Later'); q.appendChild(s); days.appendChild(q);
         });
         var stops = $('stops'), n = N.next(state); stops.innerHTML = '';
         state.got.forEach(function (g, i) { var q = button('stop' + (i === n ? ' next' : ''), '', function () { play(i); }); q.disabled = n >= 0 && i > n; q.setAttribute('aria-label', (i + 1) + '. ' + title(i) + (g ? ', ' + g + T(' sao', ' stars') : '')); q.innerHTML = '<b>' + (i + 1) + '</b><span>' + star(g > 0) + star(g > 1) + star(g > 2) + '</span>'; stops.appendChild(q); });

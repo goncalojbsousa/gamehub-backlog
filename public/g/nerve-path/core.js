@@ -168,6 +168,8 @@
     // ─── The day ─────────────────────────────────────────────────────────────
     function fresh() { return { v: SAVE, day: 0, turn: 0, got: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], best: [0, 0, 0], turns: [0, 0, 0], learned: {}, lab: {} }; }
     function score(s) { return s.got.reduce(function (a, n) { return a + n; }, 0); }
+    /** Stars shown for a day: the running count for the day being played, the best for the others. */
+    function dayStars(s, day) { return day === s.day ? score(s) : s.best[day]; }
     function next(s) { var i = s.got.indexOf(0); return i; }
     function dayDone(s) { return next(s) < 0; }
     function open(s, day) { return day === 0 || s.best[day - 1] > 0; }
@@ -215,7 +217,7 @@
         W: W, H: H, BARE: BARE, WRAPPED: WRAPPED, NODES: NODES, CASES: CASES, CASE_IDS: CASE_IDS, DAYS: DAYS, LAB: LAB, MAX_STARS: MAX_STARS,
         xy: xy, near: near, mirror: mirror, routesOf: routesOf, legsOf: legsOf, board: board, begin: begin, move: move, lift: lift, lineAt: lineAt, tip: tip, used: used,
         wrap: wrap, wrapsLeft: wrapsLeft, joined: joined, times: times, legTime: legTime, inTime: inTime, stars: stars, clear: clear, snap: snap, restore: restore, hint: hint,
-        fresh: fresh, score: score, next: next, dayDone: dayDone, open: open, finish: finish, known: known, labOpen: labOpen, start: start, endDay: endDay, save: save, load: load,
+        fresh: fresh, score: score, dayStars: dayStars, next: next, dayDone: dayDone, open: open, finish: finish, known: known, labOpen: labOpen, start: start, endDay: endDay, save: save, load: load,
         pupilWidth: pupilWidth, pitch: pitch, cochleaPlace: cochleaPlace,
     };
 });

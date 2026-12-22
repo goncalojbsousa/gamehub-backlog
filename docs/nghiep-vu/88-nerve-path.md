@@ -1,6 +1,6 @@
 # 88 · Chip Nối Đường Thần Kinh (Chip and the Nerve Path): câu đố nối đường tín hiệu
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh**. Kiến thức **chờ tiến sĩ xác nhận**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top, xem mục 6.
+Trạng thái (22/12/2026): xong bản đầu, **chủ dự án đã duyệt ảnh, tên và dạng câu đố, không thêm idle** (phiên cha chuyển lời). Kiến thức **chờ tiến sĩ xác nhận**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top, xem mục 6.
 
 | | |
 | --- | --- |
@@ -11,7 +11,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng |
 | Nguồn khoa học | [88b-nguon-he-than-kinh.md](88b-nguon-he-than-kinh.md) |
 
-**Tên đề xuất:** đang dùng **Chip Nối Đường Thần Kinh** (Chip and the Nerve Path). Hai tên khác: **Chip Truyền Tín Hiệu** (Chip Sends a Signal), **Chip Nối Phản Xạ** (Chip and the Reflexes).
+**Tên đã chốt:** **Chip Nối Đường Thần Kinh** (Chip and the Nerve Path). Đã cân nhắc: **Chip Truyền Tín Hiệu** (Chip Sends a Signal), **Chip Nối Phản Xạ** (Chip and the Reflexes).
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -90,7 +90,7 @@ Một bạn nhỏ gặp một tình huống đời thường. Người chơi n�
 - **Không tính tốc độ tay** hay thời gian suy nghĩ của người chơi. "Nhịp" là của tín hiệu, không phải của người chơi.
 - **Đánh đổi:** nhiều người sẽ hoà nhau ở 30 sao.
 
-Ba ngày: ở nhà, đi học, công viên. Ngày sau mở khi xong ngày trước. Chơi lại một ngày thì bàn được lật trái sang phải.
+Ba ngày: ở nhà, đi học, công viên. Ngày sau mở khi xong ngày trước. Chơi lại một ngày thì bàn được lật trái sang phải. Ô chọn ngày ghi sao trên tối đa: ngày đang chơi ghi số sao hiện có (11/30), ngày khác ghi kỷ lục (30/30).
 
 | Thứ | Khi sang ngày mới |
 | --- | --- |
@@ -117,7 +117,7 @@ Game **không có tiền tệ nào**. Khác Chip Soi Giọt Nước Màu, game n
 - Lưu trên máy ở khoá `g9k_nerve_path_v1`. Dữ liệu hỏng thì bắt đầu mới, không lỗi.
 - Tên game có 12 ngôn ngữ; 10 bản dịch ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 - Test: `tests/player/nerve-path.test.ts`, `tests/mobile/nerve-path.test.mjs` (sáu cỡ màn hình), `tools/db-test/own_game_nerve_path.test.sql`.
-- Migration `20261222160800_own_game_nerve_path`: một dòng `GameCuration`. Áp lên Supabase sau khi chủ dự án duyệt.
+- Migration `20261222160800_own_game_nerve_path`: một dòng `GameCuration`. Áp lên Supabase sau khi gộp.
 
 ## 6. Cổng 2: giao diện
 
@@ -137,7 +137,7 @@ Tự nhận xét từ ảnh của game này:
 
 ## 7. Việc còn lại
 
-1. Chủ dự án chọn tên và duyệt ảnh, so với game top như mục 6.
+1. So ảnh với game top như mục 6.
 2. Tiến sĩ đọc tài liệu 88b.
 3. Thử với người thật trong 5 phút đầu, trên một điện thoại tầm trung. Độ khó của 30 bàn mới chỉ được máy giải.
 4. Áp migration sau khi gộp.

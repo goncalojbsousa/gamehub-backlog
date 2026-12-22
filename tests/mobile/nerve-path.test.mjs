@@ -42,7 +42,7 @@ for (const engine of ENGINES) {
         const browser = await launch(engine), mid = { ...N.fresh(), day: 2, best: [30, 30, 0], got: [3, 2, 3, 0, 0, 0, 0, 0, 0, 0], learned: Object.fromEntries(N.CASE_IDS.map((id) => [id, '2026-12-22'])) };
         try {
             await Promise.all(SIZES.map(async (size) => {
-                const { ctx, page, errors, outside } = await open(browser, size, mid); await fits(page, `${size.name}: home`);
+                const { ctx, page, errors, outside } = await open(browser, size, mid); await fits(page, `${size.name}: home`); assert.deepEqual(await page.locator('.day small').allTextContents(), ['30/30', '30/30', '8/30']);
                 await page.click('#bMain'); await page.waitForTimeout(150); await fits(page, `${size.name}: three routes`); // pupil + ouch, the fullest board
                 const board = await page.locator('#board').boundingBox(); assert.ok(board.width / 7 >= 30, `${size.name}: cells ${board.width / 7}`); const scene = await page.locator('.scene').boundingBox(); assert.ok(scene.height >= 60, `${size.name}: scene ${scene.height}`);
                 await page.click('#bHome'); await page.click('#bBook'); await fits(page, `${size.name}: notebook`); await page.keyboard.press('Escape'); await page.click('#bLab'); await fits(page, `${size.name}: lab`);

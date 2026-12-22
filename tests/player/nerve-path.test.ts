@@ -22,7 +22,7 @@ const N = require('../../' + DIR + 'core.js') as {
     W: number; H: number; NODES: Record<string, string>; CASES: Record<string, { learned?: boolean; routes: { via: string[]; syn: number }[] }>; CASE_IDS: string[]; DAYS: { id: string; list: string[][] }[]; LAB: [string, number][]; MAX_STARS: number;
     xy(c: number): [number, number]; near(a: number, b: number): boolean; board(d: number, i: number, flip?: boolean): Board; begin(b: Board, c: number): string; move(b: Board, c: number): string; lift(b: Board): void; used(b: Board): number;
     wrap(b: Board, c: number, on?: boolean): string; wrapsLeft(b: Board): number; joined(b: Board): boolean; times(b: Board): (number | null)[]; inTime(b: Board): boolean; stars(b: Board): number; hint(b: Board): string; clear(b: Board): void; snap(b: Board): string; restore(b: Board, t: string): void;
-    fresh(): State; score(s: State): number; next(s: State): number; dayDone(s: State): boolean; open(s: State, d: number): boolean; finish(s: State, i: number, n: number, cases: string[], day?: string): { gained: number; first: string[] }; known(s: State): number; labOpen(s: State): string[]; start(s: State, d: number): boolean; endDay(s: State): { score: number; record: boolean; opens: number } | null; save(s: State): string; load(t: string | null): State | null;
+    fresh(): State; score(s: State): number; dayStars(s: State, d: number): number; next(s: State): number; dayDone(s: State): boolean; open(s: State, d: number): boolean; finish(s: State, i: number, n: number, cases: string[], day?: string): { gained: number; first: string[] }; known(s: State): number; labOpen(s: State): string[]; start(s: State, d: number): boolean; endDay(s: State): { score: number; record: boolean; opens: number } | null; save(s: State): string; load(t: string | null): State | null;
     pupilWidth(l: number): number; pitch(x: number): number; cochleaPlace(hz: number): number;
 };
 const X = require('../../' + DIR + 'text.js') as { TITLE: Pair; NODES: Record<string, Pair>; CASES: Record<string, { title: Pair; ask: Pair; fact: Pair }>; LAB: Record<string, { title: Pair; say: Pair; fact: Pair; scale: Pair }>; CARE: [Pair, string][]; MODEL: Pair[]; DAYS: Record<string, Pair>; SHORT: Record<string, Pair>; AREAS: Record<string, Pair> };
@@ -126,6 +126,12 @@ test('a day is a round: 0 to 30 whole stars, trying again never lowers them, a n
     assert.equal(N.score(s), 10); assert.ok(N.dayDone(s)); N.finish(s, 3, 3, [], ''); N.finish(s, 3, 1, [], ''); assert.equal(s.got[3], 3); for (let i = 0; i < 10; i++) N.finish(s, i, 3, [], ''); assert.equal(N.score(s), N.MAX_STARS); assert.equal(N.MAX_STARS, 30);
     const known = N.known(s), r = N.endDay(s)!; assert.deepEqual([r.score, r.record, r.opens], [30, true, 1]); assert.equal(N.score(s), 0, 'the new day starts over'); assert.equal(N.known(s), known, 'the notebook stays'); assert.equal(s.best[0], 30); assert.equal(s.day, 1);
     assert.equal(N.open(s, 2), false); assert.equal(N.start(s, 2), false); assert.ok(N.start(s, 0)); assert.equal(s.turn, 1, 'a day played again is mirrored');
+});
+
+test('day buttons: the day being played shows its running stars, the others their best, always out of 30', () => {
+    const s = N.fresh(); s.day = 1; s.best = [30, 24, 0]; s.got = [3, 3, 2, 3, 0, 0, 0, 0, 0, 0];
+    assert.deepEqual([0, 1, 2].map((d) => N.dayStars(s, d)), [30, 11, 0]);
+    assert.match(read(DIR + 'game.js'), /star\(got > 0\) \+ got \+ '\/' \+ N\.MAX_STARS/);
 });
 
 test('the lab opens by wiring, from the first route on, with nothing to pay', () => {
