@@ -37,7 +37,7 @@ for (const [name, viewport] of [['390x844', { width: 390, height: 844 }], ['1440
     p = await page(late); await p.waitForTimeout(3600); await shot(p, '3-full-web');
     if (phone) { await p.click('.t-web'); await p.waitForTimeout(300); await shot(p, '4-food-web'); }
     await p.click('.t-trait'); await p.waitForTimeout(300); await shot(p, '5-evolve');
-    await p.click('#bPause'); await p.waitForTimeout(500); await shot(p, '6-pause'); await p.click('.sheet .plain'); await p.waitForTimeout(500); await shot(p, '6b-notebook'); await p.click('.sheet .cta');
+    await p.click('#bPause'); await p.waitForTimeout(500); await shot(p, '6-pause'); await p.click('.sheet .plain'); await p.waitForTimeout(500); await shot(p, '6b-notebook'); await p.click('.k-history'); await p.waitForTimeout(500); await shot(p, '6c-science-history'); await p.click('.sheet .cta');
     await p.click('.t-next'); await p.waitForTimeout(400); await shot(p, '7-new-drop');
     await p.click('#gGo'); await p.waitForTimeout(2600); await shot(p, '8-result');
 }

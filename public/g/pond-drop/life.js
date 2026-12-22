@@ -18,7 +18,7 @@
     root.PondLife = function (canvas, still) {
         var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1, maxDpr = 2, R = { x: 0, y: 0, rx: 1, ry: 1 }, S = R, room = 1, zoom = 1;
         var list = [], parts = [], rings = [], leaves = [], motes = [], t = 0, back = null, water = {}, state = null, place = '', env = 'sun', envMix = 1, envFrom = 'sun', wobble = 0;
-        var variant = {}, slow = 0, frames = 0, lod = 1, hunts = 0;
+        var variant = {}, slow = 0, frames = 0, lod = 1, hunts = 0, drip = null, tubeFull = 0;
 
         function rnd(a, b) { return a + Math.random() * (b - a); }
         function resize() {
@@ -171,6 +171,8 @@
             parts.forEach(function (p) { p.life -= dt * p.d; p.x += p.vx * dt; p.y += p.vy * dt; if (!p.text) { p.vx *= 0.96; p.vy *= 0.96; } });
             parts = parts.filter(function (p) { return p.life > 0; });
             rings.forEach(function (r) { r.life -= dt * 1.9; }); rings = rings.filter(function (r) { return r.life > 0; });
+            if (drip) { drip.v += 420 * dt; drip.y += drip.v * dt; if (drip.y >= drip.to) { var d = drip; drip = null; feed(d.x, d.to, d.text, true); } }
+            tubeFull = Math.min(1, tubeFull + dt / 3.6);
             leaves.forEach(function (l) { l.p += dt; l.y += (l.taken ? 0 : 13 * zoom * dt); l.x += Math.sin(l.p * 1.4) * 10 * dt; if (l.taken) l.taken += dt * 3; });
             leaves = leaves.filter(function (l) { return l.y < R.y + R.ry * 0.86 && !(l.taken > 1); });
         }
@@ -181,6 +183,19 @@
             c.beginPath(); c.moveTo(-26, 2); c.bezierCurveTo(-14, -19, 12, -17, 27, 0); c.bezierCurveTo(12, 15, -12, 17, -26, 2); c.closePath(); c.fillStyle = '#d98a35'; c.fill(); c.strokeStyle = '#8d4f16'; c.lineWidth = 2.6; c.stroke();
             c.lineWidth = 1.8; c.beginPath(); c.moveTo(-33, 4); c.lineTo(22, 0); [-12, -1, 10].forEach(function (x) { c.moveTo(x, 1); c.lineTo(x + 6, -8); c.moveTo(x, 1); c.lineTo(x + 6, 8); }); c.stroke();
             c.restore();
+        }
+        function tubeX() { return W < 480 ? Math.min(W / 2 + 104, W - 70) : R.x + Math.min(190, R.rx * 0.5); }
+        /** The dropper comes in from above; one lab tool, no face and no words. */
+        function drawTube() {
+            var x = tubeX(), k = W < 480 ? 0.8 : 1.15, end = 72 * k;
+            ctx.save(); ctx.translate(x, 0); ctx.scale(k, k); ctx.lineJoin = 'round';
+            ctx.beginPath(); ctx.moveTo(-9, -4); ctx.lineTo(-9, 44); ctx.quadraticCurveTo(-8, 54, -3, 58); ctx.lineTo(-2.4, 72); ctx.lineTo(2.4, 72); ctx.lineTo(3, 58); ctx.quadraticCurveTo(8, 54, 9, 44); ctx.lineTo(9, -4); ctx.closePath();
+            ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = '#ffc542'; ctx.fillRect(-10, 72 - 50 * tubeFull, 20, 60); ctx.restore();
+            ctx.lineWidth = 2.6; ctx.strokeStyle = '#14595d'; ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-4.5, 6); ctx.lineTo(-4.5, 40); ctx.stroke();
+            ctx.fillStyle = '#e0583c'; ctx.beginPath(); ctx.roundRect(-13, -16, 26, 26, 8); ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = '#8f2f1c'; ctx.stroke(); ctx.restore();
+            if (drip) { ctx.beginPath(); ctx.moveTo(drip.x, drip.y - 9); ctx.quadraticCurveTo(drip.x + 7, drip.y + 1, drip.x, drip.y + 5); ctx.quadraticCurveTo(drip.x - 7, drip.y + 1, drip.x, drip.y - 9); ctx.fillStyle = '#ffb92e'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#a86a00'; ctx.stroke(); }
+            return end;
         }
         function draw() {
             if (!W) return;
@@ -223,6 +238,7 @@
             ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(18,88,92,.4)'; ctx.stroke(path); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(225,247,238,.9)'; ctx.stroke(path);
             ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.62)'; ctx.lineWidth = 9 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.9, R.ry * 0.9, 0, Math.PI * 1.13, Math.PI * 1.3); ctx.stroke(); ctx.lineWidth = 7 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.9, R.ry * 0.9, 0, Math.PI * 1.345, Math.PI * 1.365); ctx.stroke();
             ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 6 * zoom; ctx.beginPath(); ctx.ellipse(R.x, R.y, R.rx * 0.92, R.ry * 0.92, 0, Math.PI * 0.12, Math.PI * 0.34); ctx.stroke();
+            if (state && state.dropper) drawTube();
             ctx.textAlign = 'center'; ctx.lineJoin = 'round';
             parts.forEach(function (p) {
                 ctx.globalAlpha = Math.min(1, p.life * 1.6);
@@ -230,6 +246,12 @@
                 else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.4 + 0.6 * p.life), 0, TAU); ctx.fillStyle = p.color; ctx.fill(); }
             }); ctx.globalAlpha = 1;
         }
+
+        function feed(x, y, text, quiet) {
+                if (!quiet) wobble = 1; ring(x, y, 6, 62 * zoom, 'rgba(255,255,255,.95)'); ring(x, y, 2, 34 * zoom, 'rgba(255,214,102,.95)'); spark(x, y, '#ffd666', 6, 0.7); word(x, y - 14, text, '#fff3c4', 21);
+                var near = null, best = 1e9; list.forEach(function (e) { if (e.gone) return; var d = Math.hypot(e.x - x, e.y - y); if (d < best) { best = d; near = e; } if (!quiet) e.want = d < 130 * zoom && e.id !== 'phage' ? Math.atan2(y - e.y, x - e.x) : e.want; });
+                if (near && best < 90 * zoom) { near.eat = 1; if (SPLITS[near.id] && near.s >= 1 && count(near.id) <= wanted(near.id)) divide(near); }
+            }
 
         var self = {
             next: 0, onEat: null, resize: resize,
@@ -239,12 +261,10 @@
                 frames++; if (frames > 30) { slow = slow * 0.95 + dt * 0.05; if (slow > 0.026 && frames > 150) { frames = 31; slow = 0; if (maxDpr > 1.25) { maxDpr = maxDpr > 1.5 ? 1.5 : 1.25; resize(); } else if (lod > 0.6) lod -= 0.2; } }
                 step(Math.min(0.05, dt)); draw();
             },
+            /** The dropper lets one drop fall. */
+            drip: function (text) { var x = tubeX(), to = S.y - S.ry * rnd(0.1, 0.55); if (still) return word(x, to, text, '#fff3c4', 17); tubeFull = 0; drip = { x: x, y: 72 * (W < 480 ? 0.8 : 1.15), v: 60, to: to, text: text }; },
             /** Feed the water at a point: ripple, crumbs, and the nearest cell divides or wriggles. */
-            feed: function (x, y, text) {
-                wobble = 1; ring(x, y, 6, 62 * zoom, 'rgba(255,255,255,.95)'); ring(x, y, 2, 34 * zoom, 'rgba(255,214,102,.95)'); spark(x, y, '#ffd666', 6, 0.7); word(x, y - 14, text, '#fff3c4', 21);
-                var near = null, best = 1e9; list.forEach(function (e) { if (e.gone) return; var d = Math.hypot(e.x - x, e.y - y); if (d < best) { best = d; near = e; } e.want = d < 130 * zoom && e.id !== 'phage' ? Math.atan2(y - e.y, x - e.x) : e.want; });
-                if (near && best < 90 * zoom) { near.eat = 1; if (SPLITS[near.id] && near.s >= 1 && count(near.id) <= wanted(near.id)) divide(near); }
-            },
+            feed: feed,
             inDrop: function (x, y) { var a = (x - R.x) / R.rx, b = (y - R.y) / R.ry; return a * a + b * b < 1.12; },
             leaf: function () { leaves.push({ x: R.x + rnd(-0.45, 0.45) * R.rx, y: R.y - R.ry * 0.8, p: 0 }); },
             takeLeaf: function (x, y) { for (var i = 0; i < leaves.length; i++) { var l = leaves[i]; if (!l.taken && Math.hypot(l.x - x, l.y - y) < 44 * zoom) { l.taken = 0.01; spark(l.x, l.y, '#ffb74a', 16, 1.2); ring(l.x, l.y, 10, 90, '#ffe08a'); return { x: l.x, y: l.y }; } } return null; },

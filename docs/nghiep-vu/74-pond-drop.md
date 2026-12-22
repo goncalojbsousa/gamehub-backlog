@@ -107,6 +107,28 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 | Sinh sản | Nuôi đủ 25 đàn |
 | Đặc điểm riêng | Tiến hoá đặc điểm của loài |
 
+## 3b. Kiếm được và để tiêu
+
+Chủ dự án duyệt ngày 22/12/2026: tách hẳn hai thứ, tiêu không bao giờ làm tụt hạng.
+
+| Thứ | Loại | Ghi chú |
+| --- | --- | --- |
+| Sao | **Đã kiếm** | Thứ duy nhất lên bảng xếp hạng. Không tiêu được |
+| Đặc điểm đã thấy, mốc lịch sử | **Đã kiếm** | Giữ mãi trên máy. Không mua được |
+| Bào nang | **Đã kiếm** | Giúp nuôi nhanh hơn. Không tiêu được, không cộng điểm |
+| Sinh khối | Để tiêu | Loại tiền duy nhất: nuôi đàn, tiến hoá đặc điểm, ống nhỏ giọt. Hết giọt thì bắt đầu lại |
+
+Không có tiền tệ thứ hai, không bán gì, không có nút bỏ qua thời gian.
+
+**Ống nhỏ giọt** là trợ lý tự cho ăn, mua và nâng bậc bằng sinh khối:
+
+- Cứ 4 giây nhỏ một giọt. Sáu bậc, mỗi giọt bằng 1, 2, 4, 6, 8, 10 lần chạm. Bậc cao nhất thêm khoảng 15% sinh khối, nên đây là phần phụ, không phải cách chơi chính.
+- Không tính vào yêu cầu "chạm 15 lần". Mỗi giọt nước mới phải lắp lại.
+- Khi vắng, phần của nó gộp vào nửa tốc độ, tối đa 8 giờ như mọi loài. Thẻ tạm dừng ghi sẵn trần này.
+- **Vì sao không phải Chip:** tài liệu 43 đã chốt "lúc chơi chỉ thấy game", Chip không che bàn chơi, không gắn với phần thưởng. Trợ lý vì vậy là một dụng cụ phòng thí nghiệm có thật, không có mặt, không nói.
+
+**Lịch sử khoa học** trong sổ quan sát có chín mốc. Cứ thấy thêm 4 đặc điểm thì mở một mốc: mốc đầu cần 4, mốc cuối cần 36. Không có danh hiệu hay giải thưởng nào gắn với các mốc. Khi mở mốc, game không chen thông báo lúc chơi.
+
 ## 4. Nhịp chơi
 
 Đo bằng người chơi máy (`node tools/games/pond-drop-sim.mjs`), làm theo yêu cầu, mua món hoàn vốn nhanh nhất và chạm 4 lần mỗi giây trong phút đầu, sau đó 1 lần mỗi giây. **Người thật sẽ chậm hơn; chưa thử với người thật.**
@@ -158,6 +180,24 @@ Năm câu chung:
 | Khoảng một phần mười năng lượng lên bậc kế tiếp | Sách giáo khoa |
 | Luân trùng sống lại sau khoảng 24.000 năm | Đã tra: [NSF](https://www.nsf.gov/news/arctic-rotifers-still-alive-after-24000-years) |
 
+### Chờ tiến sĩ xác nhận: chín mốc lịch sử khoa học
+
+Tra ngày 22/12/2026 bằng bản tóm tắt kết quả tìm kiếm, **chưa đọc toàn văn**. Cột cuối là chỗ người thẩm định nên xem kỹ.
+
+| Năm | Người | Việc đã làm | Nguồn | Cần xem kỹ |
+| --- | --- | --- | --- | --- |
+| 1676 | Antonie van Leeuwenhoek | Thư về sinh vật tí hon trong nước mưa, nước giếng | [PMC4360124](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360124), [UC Berkeley](https://ucmp.berkeley.edu/history/leeuwenhoek.html) | Thư đề 09/10/1676, in năm 1677. Có nguồn nói ông đã thấy từ 1674 |
+| 1862 | Louis Pasteur | Bình cổ cong, bác bỏ thuyết tự sinh | [Institut Pasteur](https://www.pasteur.fr/en/institut-pasteur/history/middle-years-1862-1877), [Đại học Memorial](https://mun.ca/biology/scarr/4270_Pasteur_experiment.html) | 1862 là năm bài báo và giải Alhumbert; thí nghiệm làm trước đó |
+| 1876 | Robert Koch | Vòng đời vi khuẩn bệnh than | [Tiểu sử Koch](https://www.nobelprize.org/prizes/medicine/1905/koch/biographical/) | |
+| 1887 | Sergei Winogradsky | Beggiatoa lấy năng lượng từ hydro sunfua | [Beggiatoa](https://en.wikipedia.org/wiki/Beggiatoa), [PMC7431685](https://pmc.ncbi.nlm.nih.gov/articles/PMC7431685) | Hình minh hoạ dùng vi khuẩn lam, không phải Beggiatoa. Tên tạp chí Botanische Zeitung chưa tra |
+| 1917 | Félix d’Herelle | Đặt tên bacteriophage | [PMC5221746](https://pmc.ncbi.nlm.nih.gov/articles/PMC5221746), [PMC3109447](https://pmc.ncbi.nlm.nih.gov/articles/PMC3109447) | Tranh cãi công đầu với Twort (1915); game nhắc cả hai |
+| 1934 | Georgy Gause | Nuôi Didinium với trùng giày | [Bộ số liệu Gause](https://search.r-project.org/CRAN/refmans/gauseR/html/gause_1934_science_f01.html) | Số lượng chỉ dao động trong điều kiện được kiểm soát; nhiều lần cả hai loài chết hết |
+| 1943 | Salvador Luria, Max Delbrück | Đột biến có trước khi gặp thể thực khuẩn | [PMC4788220](https://pmc.ncbi.nlm.nih.gov/articles/PMC4788220), [PMC11495157](https://pmc.ncbi.nlm.nih.gov/articles/PMC11495157/) | |
+| 1967 | Lynn Margulis | Ti thể và lục lạp từng là vi khuẩn tự do | [ASU Embryo Project](https://embryo.asu.edu/pages/origin-mitosing-cells-1967-lynn-sagan) | Ý tưởng có từ trước bà; lục lạp của trùng roi xanh đến qua một tảo lục |
+| 2019 | Matthew Herron | Tảo đơn bào thành nhiều tế bào khi bị săn | [Scientific Reports](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6382799/) | |
+
+Game không dùng chữ "Nobel" ở bất cứ đâu; link tiểu sử Koch ở trên chỉ nằm trong tài liệu này. Có test chặn chữ đó trong file game.
+
 ### Chỗ game đơn giản hoá, để người thẩm định biết trước
 
 - **Tỉ lệ 2 mồi cho 1 thợ săn** là luật chơi. Ngoài đời tỉ lệ khác và thay đổi theo loài.
@@ -169,6 +209,7 @@ Năm câu chung:
 - **Thể thực khuẩn nằm chung nhóm với thợ săn** về luật. Chữ trong game dùng "lây vào" và "vật chủ".
 - **Vi khuẩn và thợ săn hợp môi trường nào** (lá mục, nhiều oxy) là chia nhóm cho dễ chơi.
 - **Không phải loài nào cũng kết bào nang.** Màn giọt mới chỉ nói "nhiều vi sinh vật".
+- **Ống nhỏ giọt** cho dưỡng chất làm mọi loài tăng, kể cả loài sống nhờ ánh nắng. Ngoài đời không đơn giản như vậy.
 - **Khuôn mặt và kích thước** là cách điệu. Sổ quan sát có một dòng nói rõ. Thể thực khuẩn không có mặt vì không phải tế bào.
 
 ## 6. Kỹ thuật

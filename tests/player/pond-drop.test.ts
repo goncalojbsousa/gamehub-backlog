@@ -15,7 +15,7 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.j
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
-type State = { stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type State = { dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
 type Counts2 = Record<string, [string, string]>;
 type Event = { type: string; kind?: string; species?: string; env?: string };
 const require = createRequire(import.meta.url);
@@ -23,9 +23,9 @@ const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
-const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; ODDS_NOTE: [string, string]; TASKS: Counts2; HOME_TASKS: Counts2 };
+const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOME_TASKS: Counts2 };
 const half = () => 0.5;
 
 test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
@@ -238,6 +238,53 @@ test('the notebook counts four features of each kind, kept from drop to drop', (
     P.start(s, 'pond');
     assert.equal(P.seenAll(s), 5);
     assert.equal(P.seenAll(P.load(P.save(s, 1))!), 5);
+});
+
+test('science history: real dates in order, opened by what was seen, each with a source here and a link in the document', () => {
+    const doc = read(DOC);
+    assert.deepEqual(P.HISTORY, Object.keys(X.HISTORY));
+    const years = P.HISTORY.map((h) => Number(X.HISTORY[h].year));
+    assert.deepEqual(years, [...years].sort((a, b) => a - b));
+    for (const h of P.HISTORY) {
+        const m = X.HISTORY[h];
+        assert.ok(m.did[0] && m.did[1] && m.means[0] && m.means[1] && m.src, h);
+        assert.ok(P.SPECIES.some((s) => s.id === m.id), h);
+        assert.match(doc, new RegExp(`\\| ${m.year} \\| ${m.who.split(',')[0]}[^\\n]*https://`), `${h}: row with a link`);
+    }
+    assert.match(doc, /Chờ tiến sĩ xác nhận/);
+    const s = P.fresh();
+    s.cysts = 9999; s.bio = 1e200; s.total = 1e200;
+    assert.deepEqual(P.historyOpen(s), [], 'riches open nothing');
+    for (const x of P.SPECIES.slice(0, 4)) s.seen[x.id] = 1;
+    assert.deepEqual(P.historyOpen(s), ['leeuwenhoek']);
+    assert.ok(P.historyNeed(P.HISTORY.length - 1) <= P.SEEN_TOTAL);
+    for (const f of FILES) assert.doesNotMatch(read(f), /nobel/i, f); // a protected name, never a reward
+});
+
+test('what is earned and what is spent are apart: buying never lowers stars, tasks, cysts or the notebook', () => {
+    const s = P.fresh(); s.stars = 12; s.task = 6; s.cysts = 5; s.bio = 1e15; s.n.algae = 20; s.seen.algae = 1;
+    P.buy(s, 'bacteria', 10); P.buyTrait(s, 'algae');
+    while (P.buyDropper(s));
+    assert.ok(s.bio < 1e15);
+    assert.equal(P.score(s), 12); assert.equal(s.task, 6); assert.equal(s.cysts, 5);
+    assert.ok(P.seenAll(s) >= 2);
+});
+
+test('the dropper feeds at a steady pace, does not tap for the player, and starts over with each drop', () => {
+    const s = P.fresh(); s.n.bacteria = 20;
+    assert.equal(P.buyDropper(s), false, 'not free');
+    const before = P.income(s);
+    s.bio = P.dropperCost(s)!; assert.ok(P.buyDropper(s));
+    assert.equal(s.dropper, 1);
+    assert.ok(P.income(s) > before && P.income(s) < before * 1.2, 'a help, not the game');
+    let drips = 0;
+    for (let i = 0; i < 80; i++) drips += P.step(s, 0.5, half).filter((e) => e.type === 'drip').length;
+    assert.equal(drips, 40 / P.DROPPER.every);
+    assert.equal(P.task(s)!.done, 0, 'the task counts only real taps');
+    const got = P.away(s, 1000 * 3600);
+    assert.equal(got.seconds, P.AWAY_CAP); assert.ok(got.capped);
+    assert.equal(P.load(P.save(s, 1))!.dropper, 1);
+    P.start(s, 'pond'); assert.equal(s.dropper, 0);
 });
 
 test('a saved game comes back the same; broken or odd ones never crash', () => {

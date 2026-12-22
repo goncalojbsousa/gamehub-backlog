@@ -70,6 +70,10 @@
         { id: 'web', stars: 3, now: function (s) { return [kinds(s), 8]; } },
     ];
     var MAX_STARS = TASKS.reduce(function (a, q) { return a + q.stars; }, 0);
+    // The dropper: a lab tool that feeds the drop by itself. Bought with biomass, for this drop only.
+    var DROPPER = { every: 4, power: [0, 1, 2, 4, 6, 8, 10], cost: [300, 9000, 2.5e5, 8e6, 3e8, 1e10] };
+    // Moments of real science open by features SEEN in the notebook: earned, never bought or spent.
+    var HISTORY = ['leeuwenhoek', 'pasteur', 'koch', 'winogradsky', 'phage', 'gause', 'luria', 'margulis', 'herron'], HISTORY_STEP = 4;
     var MANY = 25; // groups needed to see how a kind reproduces (notebook)
 
     var BY_ID = {};
@@ -87,6 +91,7 @@
         state.env = 'sun'; state.adapt = zeros(ENVS, 0);
         state.gen = 0; state.mutations = { good: 0, neutral: 0, bad: 0 };
         state.leaf = LEAF_EVERY * 0.6;
+        state.dropper = 0; state.drip = 0;
         state.task = 0; state.stars = 0; state.did = { taps: 0, waters: 0, leaves: 0, calm: 0 };
         return state;
     }
@@ -175,6 +180,16 @@
         var q = task(state); if (!q || q.done < q.of) return null;
         state.stars += q.stars; state.task++; return q;
     }
+    function dropperCost(state) { return state.dropper < DROPPER.cost.length ? DROPPER.cost[state.dropper] : null; }
+    function buyDropper(state) {
+        var price = dropperCost(state); if (price === null || state.bio < price) return false;
+        state.bio -= price; state.dropper++; return true;
+    }
+    function dripValue(state) { return tapValue(state) * DROPPER.power[state.dropper]; }
+    /** Everything made in a second: the living kinds and the dropper. */
+    function income(state) { return Math.min(LIMIT, rate(state) + dripValue(state) / DROPPER.every); }
+    function historyNeed(i) { return (i + 1) * HISTORY_STEP; }
+    function historyOpen(state) { var n = seenAll(state); return HISTORY.filter(function (h, i) { return n >= historyNeed(i); }); }
     function setEnv(state, env) { if (ENVS.indexOf(env) < 0 || state.env === env) return false; state.env = env; state.did.waters++; return true; }
     function takeLeaf(state) { var v = leafValue(state); earn(state, v); state.did.leaves++; return v; }
     /** The notebook: four things to see of each kind (body, water it likes, how it reproduces, own trait). */
@@ -209,6 +224,10 @@
         state.time += dt; look(state);
         if (balanced(state)) state.did.calm += dt;
         var out = addGen(state, genRate(state) * dt, random);
+        if (state.dropper) {
+            state.drip += dt;
+            if (state.drip >= DROPPER.every) { state.drip %= DROPPER.every; var v = dripValue(state); earn(state, v); out.push({ type: 'drip', value: v }); }
+        }
         if (groups(state) >= 5) {
             state.leaf -= dt;
             if (state.leaf <= 0) { state.leaf += LEAF_EVERY; out.push({ type: 'leaf' }); }
@@ -225,7 +244,7 @@
     /** What the drop made while the player was away: half speed, at most 8 hours, nothing ever lost. */
     function away(state, seconds) {
         var s = Math.max(0, Math.min(AWAY_CAP, seconds || 0));
-        var amount = rate(state) * s * AWAY_RATE;
+        var amount = income(state) * s * AWAY_RATE;
         earn(state, amount);
         return { seconds: s, amount: amount, capped: seconds > AWAY_CAP };
     }
@@ -259,6 +278,7 @@
         ['cysts', 'drops', 'best', 'bio', 'total', 'time', 'gen', 'task'].forEach(function (k) { if (good(raw[k])) s[k] = raw[k]; });
         s.gen = Math.min(99, s.gen); s.task = Math.min(TASKS.length, Math.floor(s.task)); s.best = Math.min(MAX_STARS, s.best);
         s.stars = TASKS.slice(0, s.task).reduce(function (a, q) { return a + q.stars; }, 0); // stars always follow the tasks
+        if (good(raw.dropper)) s.dropper = Math.min(DROPPER.cost.length, Math.floor(raw.dropper));
         ['n', 'traits', 'seen', 'seenTraits', 'seenWater', 'seenMany', 'adapt', 'mutations', 'did'].forEach(function (k) {
             Object.keys(s[k]).forEach(function (id) { if (raw[k] && good(raw[k][id])) s[k][id] = Math.min(1e5, Math.floor(raw[k][id])); });
         });
@@ -273,6 +293,7 @@
     var api = {
         SPECIES: SPECIES, ENVS: ENVS, HABITATS: HABITATS, HUNTERS: HUNTERS, ODDS: ODDS, MILESTONES: MILESTONES, TRAIT_AT: TRAIT_AT, TRAIT_MULT: TRAIT_MULT,
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
+        DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
         TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, seenOf: seenOf, seenAll: seenAll,
         species: function (id) { return BY_ID[id]; }, habitat: habitat, fresh: fresh, rate: rate, perGroup: perGroup, tapValue: tapValue, fedOn: fedOn, preyMissing: preyMissing, hasHunter: hasHunter,
         cost: cost, maxBuy: maxBuy, buy: buy, traitCost: traitCost, traitOpen: traitOpen, buyTrait: buyTrait, nextMilestone: nextMilestone, groups: groups, kinds: kinds, genRate: genRate, mutate: mutate,

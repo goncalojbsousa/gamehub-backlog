@@ -21,6 +21,7 @@ export function playDrop(s, maxSeconds, log = () => {}, stopAt = 0) {
         if (stopAt && s.stars >= stopAt && P.canPack(s)) return { t, first, longest, tasks };
         const now = P.rate(s) + P.tapValue(s);
         // A player follows the task: buys what it asks for once it costs no more than a few seconds' work.
+        if (P.dropperCost(s) !== null && P.dropperCost(s) < s.bio * 0.25) P.buyDropper(s);
         const h = P.habitat(s.habitat).task;
         const short = ['balance', 'chain'].includes(want?.id) && P.SPECIES.find((x) => P.preyMissing(s, x.id) > 0); // the row says "Thiếu N đàn"
         const ask = short ? short.id : want?.id === 'hunter' ? (s.n.bacteria < 6 ? 'bacteria' : 'paramecium') : want?.id === 'home' ? h.ids.find((id) => s.n[id] < h.each) : want?.id === 'chain' ? 'amoeba' : want?.id === 'kinds' || want?.id === 'web' ? P.SPECIES.find((x) => !s.n[x.id])?.id : null;

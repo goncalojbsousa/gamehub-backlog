@@ -66,6 +66,8 @@ for (const engine of ENGINES) {
             await g.ctx.close();
 
             g = await open(browser, size, READY);
+            await g.page.click('.t-trait'); await g.page.locator('.page:not([hidden]) .buy').first().click();
+            assert.match(await g.page.locator('.page:not([hidden]) .who i').first().textContent(), /bậc 1/, 'the dropper is set up');
             for (const t of ['trait', 'life', 'next']) { await g.page.click('.t-' + t); await layoutOk(g.page, t); }
             await g.page.click('#gGo');
             await g.page.waitForSelector('.sheet .big');
@@ -79,6 +81,8 @@ for (const engine of ENGINES) {
             await g.page.click('.sheet .plain'); await layoutOk(g.page, 'notebook');
             assert.match(await g.page.textContent('.sum b'), /^Đã thấy \d+\/40 đặc điểm$/);
             assert.equal(await g.page.locator('.four').count(), 10);
+            await g.page.click('.k-history'); await layoutOk(g.page, 'science history');
+            assert.equal(await g.page.locator('.sheet .year').count(), 9);
             await g.page.click('.sheet .cta');
             assert.deepEqual(g.errors, []);
             await g.ctx.close();
