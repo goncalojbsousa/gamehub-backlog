@@ -31,6 +31,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
  * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md),
  * 'g9k-leaf-cell' in 20270122140100_own_game_leaf_cell (docs/nghiep-vu/82-leaf-cell.md),
+ * 'g9k-molecule-lab' in 20270122140000_own_game_molecule_lab (docs/nghiep-vu/81-molecule-lab.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/90-organ-tank.md).
  */
 export const ownGames: OwnGame[] = [
@@ -237,6 +238,14 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-molecule-lab',
+        title: 'Chip Ghép Phân Tử',
+        url: '/g/molecule-lab/index.html',
+        image: '/g/covers/molecule-lab.png',
+        description: 'Kéo các nguyên tử chạm nhau để ghép phân tử đúng hoá trị, cân bằng 13 phản ứng hoá học có thật trên cân hai đĩa, rồi cho bình này làm ra nguyên liệu cho bình kia. Có thí nghiệm pH, kim loại và sổ phòng thí nghiệm. Chemistry lab idle puzzle.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-organ-tank',
         title: 'Chip Và Xe Tăng Tí Hon',
         url: '/g/organ-tank/index.html',
@@ -335,6 +344,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-grid-reveal': ['LOGIC'],
     'g9k-pond-drop': ['LOGIC', 'MATH'],
     'g9k-leaf-cell': ['LOGIC', 'MATH'],
+    'g9k-molecule-lab': ['LOGIC', 'MATH'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
 };
 

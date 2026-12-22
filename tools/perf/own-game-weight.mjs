@@ -10,9 +10,10 @@
  *   fps    frames per second while playing;
  *   slow   share of frames longer than 50 ms, in %.
  * Run it again when a game is added or changes a lot (about 2 minutes; keep the machine idle).
+ * --only=<game id> measures one game and keeps the other rows as they are.
  * --shots saves the screen at the end of each run: check that the game was really being played.
  */
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { ownGames } from '../../src/data/own-games.ts';
 
@@ -20,7 +21,9 @@ const args = process.argv.slice(2);
 const base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:3005';
 const browser = await chromium.launch();
 const shots = args.find((a) => a.startsWith('--shots='))?.slice(8);
-const found = new Map();
+const only = args.find((a) => a.startsWith('--only='))?.slice(7);
+const OUT = new URL('../../src/data/own-game-weights.json', import.meta.url);
+const found = new Map(only ? Object.entries(JSON.parse(readFileSync(OUT, 'utf8'))) : []);
 async function measure(game) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, serviceWorkers: 'block' });
     const page = await context.newPage();
@@ -71,10 +74,10 @@ async function measure(game) {
     if (shots) await page.screenshot({ path: `${shots}/${game.id}.png`, scale: 'css' });
     await context.close();
 }
-const queue = [...ownGames];
+const queue = ownGames.filter((g) => !only || g.id === only);
 await Promise.all([1, 2].map(async () => {
     for (let game = queue.shift(); game; game = queue.shift()) await measure(game);
 }));
 const out = Object.fromEntries(ownGames.map((g) => [g.id, found.get(g.id)]));
 await browser.close();
-if (args.includes('--write')) writeFileSync(new URL('../../src/data/own-game-weights.json', import.meta.url), `${JSON.stringify(out, null, 4)}\n`);
+if (args.includes('--write')) writeFileSync(OUT, `${JSON.stringify(out, null, 4)}\n`);

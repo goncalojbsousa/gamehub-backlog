@@ -6346,6 +6346,8 @@ const ar: Catalogue = {
         "شبكة Chip المخفية",
     "owngame.g9k-pond-drop.title":
         "Chip يتأمّل القطرة الملوّنة",
+    "owngame.g9k-molecule-lab.title":
+        "Chip يركّب الجزيئات",
     "home.shelf.updated":
         "تحديثات لك",
     "home.updated.badge":

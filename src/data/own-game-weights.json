@@ -149,6 +149,12 @@
         "fps": 27,
         "slow": 13
     },
+    "g9k-molecule-lab": {
+        "kb": 104,
+        "webgl": false,
+        "fps": 47,
+        "slow": 2
+    },
     "g9k-organ-tank": {
         "kb": 102,
         "webgl": false,
