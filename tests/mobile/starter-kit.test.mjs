@@ -25,6 +25,8 @@ async function openKit(browser, viewport, touch) {
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await page.route('**/api/auth/session', (r) => r.fulfill({ json: null }));
     await page.goto(`${BASE}/studio/starter-kit`, { waitUntil: 'load', timeout: 45_000 });
+    // While the page still streams in, its content is in the document more than once: wait for the one that stays.
+    for (let i = 0; i < 100 && (await page.locator('a[download]').count()) !== 1; i++) await new Promise((r) => setTimeout(r, 100));
     const shot = async (name) => SHOTS && page.screenshot({ path: path.join(SHOTS, `${name}.png`) });
     return { page, context, errors, kitRequests, shot };
 }
