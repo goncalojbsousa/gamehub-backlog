@@ -5,10 +5,12 @@
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
-    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) put(e, text); return e; }
+    /** Gene symbols anywhere in a text get their own font: there a small l has a tail and cannot be read as a capital I. */
+    function put(e, text) { e.textContent = ''; X.splitGenes(String(text)).forEach(function (s, i) { if (i % 2) { var g = document.createElement('span'); g.className = 'gene'; g.textContent = s; e.appendChild(g); } else if (s) e.appendChild(document.createTextNode(s)); }); }
     function add(e) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) e.appendChild(arguments[i]); return e; }
     function button(cls, text, fn) { var b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; }
-    function set(e, v) { if (e.seen !== v) { e.seen = v; e.textContent = v; } }
+    function set(e, v) { if (e.seen !== v) { e.seen = v; put(e, v); } }
     function icon(d) { var s = el('span'); s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; return s.firstChild; }
     var I = { pause: '<path d="M8 5v14M16 5v14"/>', book: '<path d="M4 5.5c3-1.5 6-1.2 8 .5 2-1.700 5-2 8-.5V19c-3-1.500-6-1.200-8 .5-2-1.700-5-2-8-.5zM12 6v13.500"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', star: '<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>', trellis: '<path d="M6 21V3M12 21V3M18 21V3M4 8h16M4 15h16"/>', soil: '<path d="M12 12V4M12 7c-2-3-5-3-6-2 0 2 3 4 6 3M4 14h16M7 18h.01M12 19h.01M17 18h.01"/>', house: '<path d="M4 20V10l8-6 8 6v10zM12 4v16M4 13h16"/>', field: '<path d="M3 19c4-3 14-3 18 0M5 14v-4M10 13V8M15 13V8M19 14v-4M4 9l1 1 1-1M9 7l1 1 1-1M14 7l1 1 1-1M18 9l1 1 1-1"/>', lock: '<path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/>' };
     function short(n) { if (n < 1000) return num(n < 10 && n % 1 ? Math.round(n * 10) / 10 : Math.floor(n)); if (n < 100000) return num(Math.floor(n)); var u = n < 1e6 ? [1e3, T(' nghìn', 'K')] : n < 1e9 ? [1e6, T(' triệu', 'M')] : [1e9, T(' tỉ', 'B')]; return num(Math.floor(n / u[0] * 10) / 10) + u[1]; }
@@ -59,7 +61,7 @@
     }
     function openPlot(x, y) { if (P.buyPlot(state)) { begin(); FX.sound('good'); FX.burst(x, y, '#ffc542', 16); refresh(true); } else { FX.sound('bad'); toast(T('Cần ', 'You need ') + short(P.plotCost(state)) + T(' hạt để mở luống này', ' seeds to open this bed')); } }
     function flyFrom(i, n) { var x = P.lineOf(state, state.plots[i]), l = loci(); if (!x) return; var r = l.indexOf('R'), y = l.indexOf('I'); scene.fly(i, r < 0 || P.look(x.g[r], 'R') === 1, y < 0 || P.look(x.g[y], 'I') === 1, n); }
-    function toast(text, ms) { var t = $('toast'); t.textContent = text; t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200); }
+    function toast(text, ms) { var t = $('toast'); put(t, text); t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, ms || 3200); }
 
     // ─── Tabs ────────────────────────────────────────────────────────────────
     var TABS = [['garden', ['Vườn', 'Garden']], ['cross', ['Lai giống', 'Cross']], ['store', ['Kho hạt', 'Seeds']], ['end', ['Kết vụ', 'Finish']]], tabEls = {}, pages = {};
@@ -189,7 +191,7 @@
         var d = P.season(state), a = P.lineOf(state, cross.a), b = P.lineOf(state, cross.b), ga = P.gametes(a.g, d.link), gb = P.gametes(b.g, d.link), target = cross.q ? cross.q.look : cross.groups[cross.groups.length - 1].c.look, hit = 0, sum = 0, linked = d.link !== undefined && (ga.length > 2 || gb.length > 2); if (gb.length > ga.length) { var t = ga; ga = gb; gb = t; }
         function cellName(x) { return x.h.map(function (v, i) { return X.LOCI[d.loci[i]][v ? 'up' : 'low']; }).join(' '); }
         var sq = el('div', 'square'); sq.style.gridTemplateColumns = 'minmax(48px,.7fr) repeat(' + gb.length + ', minmax(0, 1fr))'; add(sq, el('span', 'h', '♀ × ♂'));
-        function top(x) { var h = el('span', 'h', cellName(x)); if (linked) add(h, el('small', '', percent(x.p))); return h; }
+        function top(x) { var h = add(el('span', 'h'), el('span', '', cellName(x))); if (linked) add(h, el('small', '', percent(x.p))); return h; }
         gb.forEach(function (y) { add(sq, top(y)); });
         ga.forEach(function (x) { add(sq, top(x)); gb.forEach(function (y) { var g = [[x.h[0], y.h[0]], [x.h[1], y.h[1]]], look = P.looks(g, d.loci), on = look.join() === target.join(), c = el('span', on ? 'on' : ''); if (on) { hit++; sum += x.p * y.p; } add(c, A.picture(d.loci, look, gb.length > 2 ? 28 : 34), el('span', '', d.loci.map(function (l, i) { return gene(l, g[i]); }).join(' '))); add(sq, c); }); });
         var all = ga.length * gb.length, name = looksText(target, vary()), parts = [head(T('Vì sao là ', 'Why ') + part(sum).toLowerCase() + '?', function () { results(bed); })];
@@ -295,5 +297,5 @@
     enter(); var gone = !isNew && state.at ? (Date.now() - state.at) / 1000 : 0;
     if (gone >= 120) { var got = P.away(state, gone), hours = Math.floor(got.seconds / 3600), mins = Math.round(got.seconds % 3600 / 60); P.check(state); write(); sheet([el('h1', '', T('Vườn vẫn lớn', 'The garden kept growing')), el('div', 'big', '+' + short(got.amount)), el('p', 'sub', T('hạt trong ', 'seeds in ') + (hours ? hours + T(' giờ ', ' h ') : '') + (mins ? mins + T(' phút', ' min') : '') + (got.capped ? T(' (tính tối đa 8 giờ)', ' (8 hours at most)') : '')), factCard(X.FACTS[factAt % X.FACTS.length]), button('cta', T('Vào vườn', 'To the garden'), close)]); }
     last = performance.now(); requestAnimationFrame(frame); G9K.ready();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scene.repaint(); });
+    if (document.fonts && document.fonts.ready) { document.fonts.load('700 16px Gene', 'TlI'); document.fonts.ready.then(function () { scene.repaint(); }); }
 })();

@@ -64,6 +64,19 @@ for (const engine of ENGINES) {
         } finally { await browser.close(); }
     });
 
+    test(`${engine}: Chip Trồng Vườn Đậu, gene symbols are drawn in the font where l and I differ`, async () => {
+        const browser = await launch(engine);
+        try {
+            const g = await open(browser, SIZES[0], upTo(3, 3)), p = g.page; await p.click('.t-store'); await p.waitForTimeout(200);
+            const r = await p.evaluate(() => {
+                const wide = (t) => { const c = document.createElement('canvas').getContext('2d'); c.font = '700 40px Gene'; return c.measureText(t).width; };
+                const bare = []; const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (walk.nextNode()) { const e = walk.currentNode.parentElement; if (!e.closest('script') && /(?:^|[^\p{L}])(?:TlTl|Tltl|tltl|Tl|tl)(?![\p{L}])/u.test(walk.currentNode.data) && !/^"?Gene/.test(getComputedStyle(e).fontFamily)) bare.push(walk.currentNode.data); }
+                return { loaded: document.fonts.check('700 16px Gene'), labels: document.querySelectorAll('.line .gene').length, bare, same: Math.abs(wide('l') - wide('I')) < 0.5 };
+            });
+            assert.ok(r.labels > 0); assert.deepEqual({ loaded: r.loaded, bare: r.bare, same: r.same }, { loaded: true, bare: [], same: false }); assert.deepEqual(g.errors, []); await g.ctx.close();
+        } finally { await browser.close(); }
+    });
+
     test(`${engine}: Chip Trồng Vườn Đậu, reading genes and the big field, in English too`, async () => {
         const browser = await launch(engine);
         try {

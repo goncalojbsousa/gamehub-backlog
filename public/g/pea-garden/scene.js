@@ -42,7 +42,7 @@
                 c.fillStyle = '#c98f52'; rr(x, y + d * 0.42, w, h * 0.74, 5); c.fill(); c.fillStyle = 'rgba(255,240,200,.35)'; c.fillRect(x + 4, y + d * 0.42 + 1.5, w - 8, 2);
             }, function () {
                 var who = picked[0] === i ? 1 : picked[1] === i ? 2 : 0; if (!line) return;
-                var text = opt.label(line), fs = Math.max(14, Math.min(19, p.w * 0.135)); c.font = '800 ' + fs + 'px "Baloo 2", system-ui, sans-serif'; var tw = Math.min(c.measureText(text).width + 14, p.w * 0.98), ly = y + d * 0.42 + h * 0.37;
+                var text = opt.label(line), fs = Math.max(14, Math.min(19, p.w * 0.135)); c.font = '700 ' + fs + 'px Gene, "Baloo 2", system-ui, sans-serif'; var tw = Math.min(c.measureText(text).width + 14, p.w * 0.98), ly = y + d * 0.42 + h * 0.37;
                 c.fillStyle = who ? '#ffc542' : line.open.length ? '#efe3ff' : '#fffdf6'; rr(p.x - tw / 2, ly - fs * 0.68, tw, fs * 1.36, fs * 0.5); c.fill(); c.fillStyle = line.open.length ? '#5b3f9d' : '#23462c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, p.x, ly + 1, tw - 8);
             }];
         }

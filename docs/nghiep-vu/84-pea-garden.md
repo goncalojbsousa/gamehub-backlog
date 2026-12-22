@@ -7,7 +7,7 @@ Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt �
 | Mã game | `g9k-pea-garden`, chơi ở `/play/g9k-pea-garden`, file ở `public/g/pea-garden/` |
 | Thể loại | Vườn tự cho hạt (idle) kết hợp giải đố suy luận. Xếp vào `puzzle` |
 | Kỹ năng | LOGIC (suy ra kiểu gene), phụ MATH (tỉ lệ, xác suất) |
-| Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng |
+| Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1), dùng lại từ Chip Giao Hàng. Ký hiệu gene dùng Atkinson Hyperlegible (SIL OFL 1.1), chữ l có đuôi nên không lẫn với chữ I |
 | Tên đề xuất | **Chip Trồng Vườn Đậu** (Chip and the Pea Garden), đang dùng. Hai tên khác: **Chip Lai Đậu Hà Lan** (Chip Breeds Peas), **Chip Và Hạt Đậu Nhăn** (Chip and the Wrinkled Pea) |
 
 ## 1. Cổng 1: Vì sao làm game này
@@ -149,7 +149,7 @@ Trong game, các ý chính nằm ở sổ tay, trang Gene, với dòng "Đơn gi
 Tự nhận xét:
 
 - **Được:** cây đậu thay đổi đúng theo từng gene nên nhìn là phân biệt được. Năm vụ có năm bầu trời khác nhau. Cảnh 160 cây tự xếp thành nhóm cho thấy tỉ lệ mà không cần đọc.
-- **Còn yếu:** đầu vụ vườn thưa vì mới có hai cây. Hình phẳng, không có chiều sâu như game 3D. Nhãn kiểu gene như `Tltl` khó đọc vì chữ l và I gần giống nhau trong font Baloo 2.
+- **Còn yếu:** đầu vụ vườn thưa vì mới có hai cây. Hình phẳng, không có chiều sâu như game 3D.
 
 ## 8. Việc còn lại
 

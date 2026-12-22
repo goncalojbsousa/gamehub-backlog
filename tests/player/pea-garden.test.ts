@@ -29,7 +29,7 @@ const P = require('../../' + DIR + 'core.js') as {
     addLine(s: State, g: Pair[], open: string[]): Line; water(s: State, i: number): number; step(s: State, dt: number): void; rate(s: State): number; away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; buyTool(s: State, t: string): boolean; toolAfter(s: State, t: string): number; toolCost(s: State, t: string): number; plotCost(s: State): number; buyPlot(s: State): boolean; plant(s: State, i: number, id: number | null): boolean; check(s: State): Task | null; canEnd(s: State): boolean; finish(s: State): number; open(s: State, i: number): boolean; fieldAct(s: State): boolean; fieldAnswer(s: State, v: number): boolean; load(t: string): State | null;
 };
 type Words = [string, string];
-const X = require('../../' + DIR + 'text.js') as { LOCI: Record<string, Record<string, unknown>>; TASKS: Record<string, Record<string, { t: Words; how: Words }>>; FIELD: Record<string, Record<string, Words>>; FACTS: { t: Words; src: string }[]; HISTORY: { year: string; who: string; did: Words; src: string }[]; COUNTS: { n: Pair }[]; EXPERT: Words };
+const X = require('../../' + DIR + 'text.js') as { LOCI: Record<string, Record<string, unknown>>; TASKS: Record<string, Record<string, { t: Words; how: Words }>>; FIELD: Record<string, Record<string, Words>>; FACTS: { t: Words; src: string }[]; HISTORY: { year: string; who: string; did: Words; src: string }[]; COUNTS: { n: Pair }[]; EXPERT: Words; splitGenes(t: string): string[] };
 const sim = async () => (await import('../../tools/games/pea-garden-sim.mjs')) as { playSeason(s: State, limit?: number, r?: Rnd): { log: [string, number][]; minutes: number }; dice(n: number): Rnd };
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
 const shares = (g: Group[]) => Object.fromEntries(g.map((x) => [x.key, x.p]));
@@ -47,6 +47,18 @@ test('Chip Trồng Vườn Đậu is in the catalogue with page, cover, skills, 
     for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) assert.match(read(`src/constants/i18n/${code}.ts`), /"owngame\.g9k-pea-garden\.title":\s*\n?\s*"[^"]*Chip[^"]*"/, code);
 });
 
+test('gene symbols have their own font everywhere, so Tl is never read as TI', () => {
+    const genes = (t: string) => X.splitGenes(t).filter((_, i) => i % 2);
+    assert.deepEqual(genes('Trồng cây con Rr Tltl'), ['Rr Tltl']); assert.deepEqual(genes('Gene R và Tl nằm gần nhau, A? Le?'), ['R', 'Tl', 'A? Le?']); assert.deepEqual(genes('AA vv.'), ['AA vv']);
+    for (const plain of ['lẻ loi, lên giàn leo', 'A pea tendril is a leaflet', 'What is it?', 'Leu, Ile, Val']) assert.deepEqual(genes(plain), [], plain);
+    for (const d of P.SEASONS) for (const t of Object.values(X.TASKS[d.id])) for (const w of [...t.t, ...t.how]) { assert.equal(X.splitGenes(w).join(''), w); for (const [i, s] of X.splitGenes(w).entries()) if (i % 2 === 0) assert.doesNotMatch(s, /(?<!\p{L})(Tl|tl|TlTl|Tltl|tltl)(?!\p{L})/u, w); }
+    for (const f of FILES) assert.doesNotMatch(read(f), /\(\?<[!=]/, `${f}: lookbehind breaks iPhones before iOS 16.4`);
+    const js = read(DIR + 'game.js'), css = read(DIR + 'game.css');
+    assert.match(js, /if \(text !== undefined\) put\(e, text\)/); assert.match(js, /e\.seen = v; put\(e, v\)/); assert.match(js, /put\(t, text\)/);
+    assert.match(read(DIR + 'scene.js'), /'px Gene, /); assert.match(css, /\.gene, \.square, \.square \.h, \.chroms div \{ font-family: Gene/);
+    assert.match(read(DIR + 'fonts/licenses.txt'), /SIL OPEN FONT LICENSE Version 1\.1/);
+});
+
 test('one migration: shelf, all ages, score SDK, higher is better', () => {
     const sql = read('prisma/migrations/20270123084000_own_game_pea_garden/migration.sql');
     assert.match(sql, /\('g9k-pea-garden', 'SHELF', 'ALL', 'LOGIC', 'MATH', 'DESC', true\)/);
@@ -57,7 +69,7 @@ test('the SDK loads first and everything with its fonts is far under 1 MB', () =
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'art.js', 'scene.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
-    assert.equal(fonts.length, 6);
+    assert.equal(fonts.length, 7);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 300_000);
     assert.ok(all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0) < 140_000);

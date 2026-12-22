@@ -135,6 +135,15 @@
         ['Game đặt 10% hoán vị giữa R và Tl để dễ thấy. Ngoài đời hai gene này nằm rất gần nhau: số đếm năm 1911 cho khoảng 1,6%.', 'The game sets crossing over between R and Tl at 10% so it is easy to see. The real genes are very close: counts from 1911 give about 1.6%.'],
         ['Cây nào cũng cho số hạt như nhau. Ngoài đời, mỗi giống cho nhiều ít khác nhau.', 'All plants give the same amount of seed. Real lines differ.'],
     ];
+    /** "Cây Rr Tltl" to ['Cây ', 'Rr Tltl', '']: every second part is a run of gene symbols. */
+    var ONE = '(?:(?:A|Le|R|I|Gp|V)\\?|AA|Aa|aa|LeLe|Lele|lele|RR|Rr|rr|II|Ii|ii|GpGp|Gpgp|gpgp|VV|Vv|vv|TlTl|Tltl|tltl|Tl|tl|Le|le|Gp|gp|R(?= (?:và|and) Tl))';
+    // No lookbehind here: Safari before iOS 16.4 stops at it and the whole game would not start.
+    var GENES = new RegExp('(^|[^\\p{L}\\d])(' + ONE + '(?: ' + ONE + ')*)(?![\\p{L}\\d])', 'gu');
+    function splitGenes(text) {
+        var out = [], at = 0, m; GENES.lastIndex = 0;
+        while ((m = GENES.exec(text))) { out.push(text.slice(at, m.index + m[1].length), m[2]); at = m.index + m[0].length; }
+        out.push(text.slice(at)); return out;
+    }
     var EXPERT = ['Đơn giản hoá, chờ tiến sĩ xác nhận', 'Simplified, awaiting review by a scientist'];
-    return { LOCI: LOCI, SEASONS: SEASONS, TOOLS: TOOLS, TASKS: TASKS, FIELD: FIELD, AMINO: AMINO, CODES: CODES, CODE_NOTE: CODE_NOTE, FACTS: FACTS, COUNTS: COUNTS, HISTORY: HISTORY, SIMPLE: SIMPLE, EXPERT: EXPERT };
+    return { LOCI: LOCI, SEASONS: SEASONS, TOOLS: TOOLS, TASKS: TASKS, FIELD: FIELD, AMINO: AMINO, CODES: CODES, CODE_NOTE: CODE_NOTE, FACTS: FACTS, COUNTS: COUNTS, HISTORY: HISTORY, SIMPLE: SIMPLE, splitGenes: splitGenes, EXPERT: EXPERT };
 });
