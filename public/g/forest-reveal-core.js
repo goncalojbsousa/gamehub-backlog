@@ -40,12 +40,21 @@
         ['crab', 'sea', 23], ['dolphin', 'sea', 24], ['octopus', 'sea', 25], ['seahorse', 'sea', 26], ['seal', 'sea', 27],
     ];
 
+    // The materials chapter (docs/nghiep-vu/68-phu-chat-lieu.md): approved animals again, each dressed in
+    // the materials of where it lives. [animal, habitat pattern, pattern number]. Saved as 'mat-<animal>',
+    // so the pictures above keep their progress. The art (which part takes which material, the material
+    // fact) lives in forest-reveal-materials.js, loaded only when the chapter opens.
+    var MAT_ORDER = [['chip', 'forest', 40], ['squirrel', 'forest', 41], ['bear', 'forest', 42], ['horse', 'meadow', 43], ['turtle', 'river', 44], ['seal', 'sea', 45]];
+    var MAT_CHAPTER = { id: 'materials', ink: '#2f3a48', tint: '#e2e4dc', paper: '#f6f1e6', accent: '#ee9a2f' };
+
     function animal(id) {
         for (var i = 0; i < Shapes.ANIMALS.length; i++) if (Shapes.ANIMALS[i].id === id) return Shapes.ANIMALS[i];
         throw new Error('no animal ' + id);
     }
     var LEVELS = ORDER.map(function (o, i) { return { no: i, key: o[0], animal: o[0], chapter: o[1], seed: 7919 * (o[2] + 3) }; });
-    function chapter(id) { for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i]; return CHAPTERS[1]; }
+    var MAT_LEVELS = MAT_ORDER.map(function (o, i) { return { no: i, key: 'mat-' + o[0], animal: o[0], chapter: 'materials', motif: o[1], seed: 7919 * (o[2] + 3) }; });
+    function chapter(id) { if (id === 'materials') return MAT_CHAPTER; for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return CHAPTERS[i]; return CHAPTERS[1]; }
+    function motif(level) { return level.motif || level.chapter; }
 
     // ─── Random numbers with a seed ──────────────────────────────────────────
     function rng(seed) {
@@ -68,6 +77,7 @@
     /** The animal's polygons moved into board units: its larger side about 74 units, centred, a little off-centre by seed. */
     function place(level) {
         var poly = Shapes.polygons(animal(level.animal)), r = rng(level.seed ^ 0x51ed);
+        if (level.motif) level = { chapter: level.motif, seed: level.seed };
         var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
         poly.solid.forEach(function (p) { p.forEach(function (q) { x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }); });
         var k = (level.chapter === 'practice' ? 70 : 74) / Math.max(x1 - x0, y1 - y0);
@@ -75,7 +85,10 @@
         var ox = (100 - w) / 2 + (r() - 0.5) * Math.max(0, 88 - w) * 0.5 - x0 * k;
         var oy = (UH - h) / 2 + (r() - 0.5) * Math.max(0, UH - 14 - h) * 0.4 + 3 - y0 * k;
         function move(p) { return p.map(function (q) { return [ox + q[0] * k, oy + q[1] * k]; }); }
-        return { solid: poly.solid.map(move), holes: poly.holes.map(move), box: [ox + x0 * k, oy + y0 * k, ox + x1 * k, oy + y1 * k] };
+        return {
+            solid: poly.solid.map(move), holes: poly.holes.map(move), box: [ox + x0 * k, oy + y0 * k, ox + x1 * k, oy + y1 * k],
+            painted: poly.painted.map(function (p) { return { polys: p.polys.map(move), colour: p.colour }; }),
+        };
     }
     function inside(shape, x, y) { return Shapes.contains(shape, x, y); }
 
@@ -327,18 +340,53 @@
      * every pixel (labels, -1 on a line), and per area its size, whether it is inside the animal,
      * where its dot sits and whether it needs colouring.
      */
-    function build(level) {
-        var shape = place(level), lines = pattern(level.chapter, level.seed);
+    /**
+     * opts (materials chapter): scene, polygons around the animal that also take dots (ground, rocks,
+     * water...); panes, lines that cut the scene into panes of glass; seams, lines between two
+     * materials. The pattern then stays outside the picture.
+     */
+    function build(level, opts) {
+        opts = opts || {};
+        var shape = place(level), lines = pattern(motif(level), level.seed), animalSolid = shape.solid;
+        if (opts.scene) shape.solid = opts.scene.concat(shape.solid);
         var hs = hearts(level, shape, level.seed);
         var all = lines.slice();
-        hs.forEach(function (h) { all.push.apply(all, heartMotif(level.chapter, h)); });
+        hs.forEach(function (h) { all.push.apply(all, heartMotif(motif(level), h)); });
         var ink = new Uint8Array(N * NH), mask = new Uint8Array(N * NH), half = LINE * N / 100 / 2;
-        all.forEach(function (l) { drawLine(ink, l.p, l.closed, half); });
         fillPolys(mask, shape.solid, 1);
         fillPolys(mask, shape.holes, 0);
+        var keep = null, i;
+        if (opts.scene) { keep = new Uint8Array(N * NH); fillPolys(keep, animalSolid, 1); }
+        var pen = keep ? new Uint8Array(N * NH) : ink;
+        all.forEach(function (l) { drawLine(pen, l.p, l.closed, half); });
+        if (keep) {
+            for (i = 0; i < N * NH; i++) if (pen[i] && !mask[i]) ink[i] = 1;
+            pen.fill(0);
+            (opts.panes || []).forEach(function (l) { drawLine(pen, l.p, l.closed, half); });
+            for (i = 0; i < N * NH; i++) if (pen[i] && mask[i] && !keep[i]) ink[i] = 1;
+        }
         // The animal's outline: a line just outside its fill (and inside each hole).
-        var out = distance(mask, false), i;
+        var out = distance(mask, false);
         for (i = 0; i < N * NH; i++) if (!mask[i] && out[i] <= half * 2) ink[i] = 1;
+        // Seams between two materials (materials chapter): lines that cut only inside the animal.
+        var seams = opts.seams || [];
+        if (seams.length) {
+            var cut = new Uint8Array(N * NH);
+            seams.forEach(function (l) { drawLine(cut, l.p, false, half); });
+            for (i = 0; i < N * NH; i++) if (cut[i] && mask[i]) ink[i] = 1;
+        }
+        // And on the grid itself: wherever two looks meet (opts.parts, painted in order), a line, so no area holds two.
+        if (opts.parts) {
+            var look = new Uint8Array(N * NH);
+            opts.parts.forEach(function (pt) { fillPolys(look, pt.polys, pt.look); });
+            fillPolys(look, shape.holes, 0);
+            for (i = 0; i < N * NH; i++) {
+                var v = look[i];
+                if (!v) continue;
+                if (i % N < N - 1 && look[i + 1] && look[i + 1] !== v) ink[i] = ink[i + 1] = 1;
+                if (i + N < N * NH && look[i + N] && look[i + N] !== v) ink[i] = ink[i + N] = 1;
+            }
+        }
         // Areas: 4-connected pixels off the lines.
         var labels = new Int32Array(N * NH).fill(-1), regions = [], stack = new Int32Array(N * NH);
         for (i = 0; i < N * NH; i++) {
@@ -367,7 +415,7 @@
             if (rg.need) need++;
         });
         var heartAreas = hs.map(function (h) { return labels[Math.round(h.y * N / 100) * N + Math.round(h.x * N / 100)]; });
-        return { level: level, shape: shape, lines: all, hearts: hs, heartAreas: heartAreas, labels: labels, ink: ink, mask: mask, regions: regions, need: need, w: N, h: NH };
+        return { level: level, shape: shape, lines: all, seams: seams, panes: opts.panes || [], cut: keep ? animalSolid : null, hearts: hs, heartAreas: heartAreas, labels: labels, ink: ink, mask: mask, regions: regions, need: need, w: N, h: NH };
     }
 
     /** The area under a point of the grid, or the nearest area with a dot within `reach` pixels when the point is on a line. */
@@ -376,14 +424,18 @@
         if (xi < 0 || yi < 0 || xi >= N || yi >= NH) return -1;
         var lab = pic.labels[yi * N + xi];
         if (lab >= 0 && (pic.regions[lab].area >= MIN_AREA || pic.regions[lab].need)) return lab;
-        var best = -1, bd = 1e9;
+        // On a line: the nearest area with a dot within a few pixels wins (a finger on the edge of a thin
+        // leg means the leg), else the nearest area at all.
+        var best = -1, bd = 1e9, dot = -1, dd = 1e9, near = 4 * 4;
         for (var dy = -reach; dy <= reach; dy++) for (var dx = -reach; dx <= reach; dx++) {
             var px = xi + dx, py = yi + dy;
             if (px < 0 || py < 0 || px >= N || py >= NH) continue;
             var l = pic.labels[py * N + px], d = dx * dx + dy * dy;
-            if (l >= 0 && d < bd && (pic.regions[l].need || pic.regions[l].area >= MIN_AREA)) { bd = d; best = l; }
+            if (l < 0) continue;
+            if (pic.regions[l].need && d <= near && d < dd) { dd = d; dot = l; }
+            if (d < bd && (pic.regions[l].need || pic.regions[l].area >= MIN_AREA)) { bd = d; best = l; }
         }
-        return best >= 0 ? best : lab;
+        return dot >= 0 ? dot : best >= 0 ? best : lab;
     }
 
     // ─── The animal as it appears ────────────────────────────────────────────
@@ -411,7 +463,7 @@
         ctx.clip('nonzero');
         ctx.strokeStyle = opts.glass || 'rgba(250,243,226,.78)';
         ctx.lineWidth = Math.max(0.6, 0.28 * k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        pattern(level.chapter, level.seed).forEach(function (l) {
+        pattern(motif(level), level.seed).forEach(function (l) {
             ctx.beginPath();
             for (var j = 0; j < l.p.length; j += 2) ctx[j ? 'lineTo' : 'moveTo'](ox + l.p[j] * k, oy + l.p[j + 1] * k);
             if (l.closed) ctx.closePath();
@@ -445,7 +497,7 @@
     }
 
     var api = {
-        N: N, NH: NH, UH: UH, LINE: LINE, MIN_AREA: MIN_AREA, CHAPTERS: CHAPTERS, LEVELS: LEVELS, chapter: chapter, animal: animal,
+        N: N, NH: NH, UH: UH, LINE: LINE, MIN_AREA: MIN_AREA, MIN_DEPTH: MIN_DEPTH, CHAPTERS: CHAPTERS, LEVELS: LEVELS, MAT_LEVELS: MAT_LEVELS, chapter: chapter, animal: animal, motif: motif,
         build: build, areaAt: areaAt, place: place, heartLine: heartLine, drawAnimal: drawAnimal, pattern: pattern, par: par, score: score, stars: stars, daily: daily, rng: rng, hash: hash,
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

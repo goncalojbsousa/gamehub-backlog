@@ -7,6 +7,7 @@
  * - pickSize(): 256 trên điện thoại yếu, 512 máy vừa, 1024 máy mạnh.
  * - enabled()/setEnabled(): tắt vân bằng ?tex=off hoặc localStorage "g9k-tex" = "off".
  * - fpsGuard(): FPS thấp kéo dài thì gỡ vân, trả chất liệu về màu phẳng như trước.
+ * - canvas(): vân thành canvas thuần cho game 2D (createPattern), không cần three.js.
  * - three(): nối với three.js r128 (public/g) hoặc mới hơn (src/, chip-courier), nhận THREE qua tham số.
  */
 
@@ -208,6 +209,23 @@ function toCanvas(rgba: Uint8ClampedArray, size: number): HTMLCanvasElement {
     img.data.set(rgba);
     ctx.putImageData(img, 0, 0);
     return c;
+}
+
+const canvasCache = new Map<string, Promise<HTMLCanvasElement>>();
+
+/**
+ * Vân màu thành một canvas thuần (lặp liền mép), cho game 2D: `ctx.createPattern(c, 'repeat')`.
+ * Không cần three.js. Resolve null khi vân đang tắt (?tex=off, localStorage hoặc FPS thấp): game giữ màu phẳng.
+ */
+export function canvas(name: MaterialName, opts: TexOptions = {}): Promise<HTMLCanvasElement | null> {
+    if (!enabled() || stripped) return Promise.resolve(null);
+    const key = cacheKey(name, opts);
+    let p = canvasCache.get(key);
+    if (!p) {
+        p = load(name, opts).then((d) => toCanvas(d.color, d.size));
+        canvasCache.set(key, p);
+    }
+    return p.then((c) => (enabled() && !stripped ? c : null));
 }
 
 const texCache = new Map<string, Promise<{ map: ThreeTexture; normalMap: ThreeTexture }>>();

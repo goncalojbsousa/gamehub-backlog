@@ -90,3 +90,51 @@ for (const engine of ENGINES) for (const size of SIZES) {
         } finally { await browser.close(); }
     });
 }
+
+// Chip Tô Rừng, chapter "Phủ chất liệu" (docs/nghiep-vu/68-phu-chat-lieu.md): pick each material orb, cover its
+// dots, one wrong material on purpose (+5 s), then the whole picture to the end with one scored round.
+for (const engine of ENGINES) for (const size of SIZES) {
+    test(`${engine}: Chip Tô Rừng materials chapter plays a whole picture on the ${size.name}`, async () => {
+        const browser = await launch(engine);
+        try {
+            const { ctx, page, errors, rounds } = await open(browser, size, '/g/forest-reveal.html?materials=0');
+            await page.waitForSelector('.orb', { timeout: 5000 });
+            await layoutOk(page, `materials ${size.name}`);
+            const dots = await page.evaluate(() => {
+                const p = ForestMat.build(ForestCore.MAT_LEVELS[0]), r = document.getElementById('board').getBoundingClientRect();
+                return p.regions.filter((g) => g.need).map((g) => ({ m: ForestMat.MATS[p.mats[g.id]].id, x: r.left + g.dot[0] / p.w * r.width, y: r.top + g.dot[1] / p.h * r.height }));
+            });
+            const mats = [...new Set(dots.map((d) => d.m))];
+            assert.ok(mats.length >= 3, mats.join());
+            // A dot of another material than the chosen orb is a slip.
+            await page.click('#orb-' + mats[0]);
+            const top = () => page.evaluate(() => document.getElementById('board').getBoundingClientRect().top);
+            const before = await top();
+            const other = dots.find((d) => d.m !== mats[0]);
+            await page.mouse.click(other.x, other.y);
+            assert.equal(await page.textContent('#miss'), '1');
+            // The hint changes after a slip; the board must not move under the player's finger.
+            await page.waitForTimeout(300);
+            assert.equal(await top(), before, 'the board stays put when the hint changes');
+            for (const m of mats) {
+                await page.click('#orb-' + m);
+                for (const d of dots.filter((q) => q.m === m)) await page.mouse.click(d.x, d.y);
+            }
+            assert.equal(await page.textContent('#dotsLeft'), '0', 'every dot covered');
+            await page.waitForSelector('.fact .go', { timeout: 10000 });
+            assert.ok((await page.textContent('.fact .mf')).length > 40, 'a fact about a material');
+            await page.click('.fact .go');
+            const hearts = await page.evaluate(() => {
+                const p = ForestMat.build(ForestCore.MAT_LEVELS[0]), r = document.getElementById('board').getBoundingClientRect();
+                return p.hearts.map((h) => [r.left + h.x * 5 / p.w * r.width, r.top + h.y * 5 / p.h * r.height]);
+            });
+            for (const [x, y] of hearts) { await page.mouse.click(x, y); await page.waitForTimeout(150); }
+            await page.waitForSelector('.cover .go', { timeout: 5000 });
+            assert.equal(rounds.length, 2, rounds.join());
+            assert.equal(rounds[0], 'start');
+            assert.match(rounds[1], /^end:\d+$/);
+            assert.deepEqual(errors, []);
+            await ctx.close();
+        } finally { await browser.close(); }
+    });
+}
