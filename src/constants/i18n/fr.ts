@@ -6526,6 +6526,94 @@ const fr: Catalogue = {
         "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
     "card.smooth":
         "Fluide sur votre appareil",
+    "xp.view.knowledge":
+        "Vérification des faits",
+    "xp.err.build_needed":
+        "Ce jeu est hébergé ailleurs : ajoutez sa version et son code de build.",
+    "xp.err.build_changed":
+        "Le jeu utilise maintenant un autre build que cette fiche. Ouvrez une nouvelle fiche pour le build actuel.",
+    "kc.badge.title":
+        "Faits vérifiés",
+    "kc.badge.what":
+        "Un spécialiste a comparé les faits du jeu à des sources fiables. Affirmations vérifiées : {n}.",
+    "kc.badge.counts":
+        "Exactes : {ok} · Exactes mais à préciser : {clarify} · Sans source pour l’instant : {none}",
+    "kc.badge.who":
+        "{who} · {date} · version {v}",
+    "kc.badge.sources":
+        "Sources utilisées ({n})",
+    "kc.badge.more":
+        "Voir tous les jeux vérifiés",
+    "kc.badge.shelf":
+        "Un spécialiste a comparé les faits de ces jeux à des sources fiables.",
+    "kc.form.new":
+        "Nouvelle vérification",
+    "kc.form.create":
+        "Ouvrir une fiche pour le build actuel",
+    "kc.form.external":
+        "Jeu hébergé ailleurs",
+    "kc.form.none":
+        "Aucune fiche pour l’instant.",
+    "kc.form.pick":
+        "Choisissez une fiche ou ouvrez-en une nouvelle.",
+    "kc.form.st.DRAFT":
+        "Brouillon",
+    "kc.form.st.SIGNED":
+        "Signée",
+    "kc.form.st.SUPERSEDED":
+        "Remplacée",
+    "kc.form.stale":
+        "Nouveau build, à revérifier",
+    "kc.form.live":
+        "Le label est affiché sur la page du jeu.",
+    "kc.form.total":
+        "Affirmations vérifiées : {n}",
+    "kc.form.count.correctCount":
+        "Exactes",
+    "kc.form.count.clarifyCount":
+        "À préciser",
+    "kc.form.count.wrongCount":
+        "Fausses",
+    "kc.form.count.unsourcedCount":
+        "Sans source",
+    "kc.form.sources":
+        "Sources, une par ligne : Nom | https://…",
+    "kc.form.badLines":
+        "Ligne illisible : {lines}. Chaque ligne doit avoir un nom et un lien https.",
+    "kc.form.note":
+        "Note pour les créateurs du jeu (non publique)",
+    "kc.form.verdict":
+        "Conclusion",
+    "kc.form.v.PENDING":
+        "Pas encore décidé",
+    "kc.form.v.PASS":
+        "Validé",
+    "kc.form.v.FAIL":
+        "Non validé",
+    "kc.form.v.NOT_NEEDED":
+        "Pas nécessaire",
+    "kc.form.problem.verdict":
+        "Choisissez une conclusion.",
+    "kc.form.problem.wrong":
+        "Impossible de valider tant qu’une affirmation est fausse.",
+    "kc.form.problem.empty":
+        "Indiquez combien d’affirmations ont été vérifiées.",
+    "kc.form.problem.sources":
+        "Ajoutez au moins une source.",
+    "kc.form.problem.note":
+        "Un refus demande une note d’au moins 10 caractères : ce qui est faux et comment le corriger.",
+    "kc.form.problem.notNeeded":
+        "Pas nécessaire veut dire que le jeu n’énonce aucun fait : laissez tout à 0.",
+    "kc.form.save":
+        "Enregistrer la fiche",
+    "kc.form.saved":
+        "Enregistrée.",
+    "kc.form.attest":
+        "J’ai comparé moi-même chaque affirmation à sa source. Une relecture par IA n’est qu’une préparation.",
+    "kc.form.sign":
+        "M’envoyer un code de signature",
+    "kc.form.signed":
+        "Fiche signée.",
 };
 
 export default fr;

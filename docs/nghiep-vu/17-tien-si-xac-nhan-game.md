@@ -11,7 +11,7 @@ Vì vậy tiến sĩ làm đúng hai việc:
 
 Không có lớp học tập, thẻ kiến thức hay cố vấn ngoài game (tài liệu [12](12-hoc-tu-the-gioi-that.md) và [13](13-mang-luoi-tien-si.md) đã viết lại theo hướng này).
 
-**Bổ sung 22/12/2026 (chủ dự án, luật P7 và P8 mới):** tiến sĩ còn **kiểm chứng kiến thức có sẵn trong game** (sổ, lịch sử, thí nghiệm do studio hay Game9K viết vào game) với nguồn chuẩn. Game đạt được nhãn "Đã kiểm chứng kiến thức" trên trang game. Cổng vẫn không chèn gì vào lúc đang chơi. Mẫu làm: [74b](74b-kiem-chung-giot-nuoc-ao.md).
+**Bổ sung 22/12/2026 (chủ dự án, luật P7 và P8 mới):** tiến sĩ còn **kiểm chứng kiến thức có sẵn trong game** (sổ, lịch sử, thí nghiệm do studio hay Game9K viết vào game) với nguồn chuẩn. Game đạt được nhãn "Đã kiểm chứng kiến thức" trên trang game. Cổng vẫn không chèn gì vào lúc đang chơi. Mẫu làm: [74b](74b-kiem-chung-giot-nuoc-ao.md). Luồng, quyền, dữ liệu và điều kiện hiện nhãn: [tài liệu 76](76-nhan-kiem-chung-kien-thuc.md).
 
 Quy trình lấy mẫu kiểu PRD/SOW chuẩn (tham khảo MentorStar): mỗi yêu cầu có mã riêng; 5 cổng có người duyệt và bằng chứng; chỉ bản chạy trên thiết bị thật mới tính; điều kiện loại ngay và ngưỡng mở rộng viết sẵn từ đầu; trả tiền theo cổng đạt.
 
@@ -107,8 +107,8 @@ Huy hiệu (X5) đọc phiếu VERIFIED mới nhất của game.
 | Tải xong | ≤ 5 giây (trung vị `GAME_LOAD`) | Tự động |
 | Xong lượt đầu | ≥ 85% người mở game có ít nhất 1 lượt chơi | Tự động |
 | Thích | ≥ 80% | **Nhập tay** (bấm thích, đánh giá từ studio hoặc khảo sát) |
-| Quay lại ngày 1 | ≥ 30% (chỉnh được) | Tự động |
-| Quay lại ngày 7 | ≥ 12% (chỉnh được) | Tự động |
+| Quay lại ngày 1 | ≥ 12% mặc định, mỗi thể loại có ngưỡng riêng (chỉnh được; chủ dự án chốt 22/12/2026 theo luật 05) | Tự động |
+| Quay lại ngày 7 | ≥ 4% mặc định, mỗi thể loại có ngưỡng riêng (chỉnh được) | Tự động |
 
 - Ngưỡng lấy từ đề bài đã chốt ở G0 nếu game đặt hàng, không thì lấy mặc định hiện hành. Hai ngưỡng cuối là đề xuất, ADMIN chỉnh mặc định sau 2 tháng có dữ liệu.
 - Mỗi dòng: đạt thì xanh, chưa đạt hoặc thiếu số thì đỏ.
@@ -155,7 +155,7 @@ Bật RLS, không policy: chỉ server truy cập qua Prisma. Không thêm quan 
 | `ExpertGate` | `briefId` hoặc `gameSlug`, `gate` G0–G4, `status` PENDING/PASSED/CHANGES, `stopAction`, `note`, `expertById`, `adminById`, `passedAt`, `payoutPct`, `paidAt` | Một dòng mỗi cổng mỗi game |
 | `ExpertGateEvidence` | `gateId`, `kind`, `title`, `detail`, `url`, `device`, `status` PENDING/OK/REVIEW, `addedById` | Video, slide không tính |
 | `ExpertVerification` | `gameSlug`, `briefId`, `buildVersion`, `buildHash`, `devices`, `riskHigh`, `playtesters`, `commitments` (JSON 4 cam kết), `killHits[]`, `scores` (JSON 8 mục), `note`, `status` DRAFT/CHANGES/VERIFIED/SUPERSEDED, `createdById`, `verifiedAt` | Phiếu |
-| `ExpertSignCode` | `verificationId`, `userId`, `codeHash` (SHA-256), `expiresAt` (≤ 10 phút), `attempts` (≤ 5), `usedAt` | Mã ký email |
+| `ExpertSignCode` | `verificationId` hoặc `knowledgeCheckId` (tài liệu 76), `userId`, `codeHash` (SHA-256), `expiresAt` (≤ 10 phút), `attempts` (≤ 5), `usedAt` | Mã ký email |
 | `ExpertSignature` | `verificationId` + `expertId` (PK), `codeId` (duy nhất), `signedAt` | Ai ký, lúc nào, bằng mã nào |
 | `ExpertSoftLaunchDecision` | `gameSlug`, `briefId`, `decision` EXPAND/FIX_RETRY/STOP, `reason`, `metrics` (JSON), `thresholds` (JSON), `fromDay`, `toDay`, `decidedById`, `decidedAt` | Quyết định X4 |
 | `ExpertLaunchDefaults` | `id = 1`, `d1Pct`, `d7Pct`, `updatedById`, `updatedAt` | Hai ngưỡng chỉnh được |
@@ -200,7 +200,7 @@ Mọi route dưới `/api/admin/expert/**`, trả JSON `{ error: <mã> }` khi l�
 | `POST /api/admin/expert/soft-launch` | `{slug, decision, reason, manual: {crashFreePct, likePct}}` | ADMIN |
 | `PATCH /api/admin/expert/soft-launch` | `{d1Pct, d7Pct}` mặc định | ADMIN |
 
-Mã lỗi: `unauthorized`, `forbidden`, `not_found`, `invalid`, `locked` (đề bài đã chốt), `order` (cổng trước chưa đạt), `evidence` (thiếu bằng chứng), `devices` (G1 thiếu 2 điện thoại thật), `stop_rule` (G1 cần chọn luật dừng, hoặc thêm việc khi G1 đang cần sửa), `not_ready` (phiếu chưa đạt điều kiện ký), `signed` (đã ký), `code` (mã sai hoặc hết hạn), `mail` (không gửi được mã), `conflict` (xung đột lợi ích), `thresholds` (Mở rộng khi chưa đạt), `same_person` (tự duyệt yêu cầu của mình), `open_change` (đã có yêu cầu đang mở).
+Mã lỗi: `unauthorized`, `forbidden`, `not_found`, `invalid`, `locked` (đề bài đã chốt), `order` (cổng trước chưa đạt), `evidence` (thiếu bằng chứng), `devices` (G1 thiếu 2 điện thoại thật), `stop_rule` (G1 cần chọn luật dừng, hoặc thêm việc khi G1 đang cần sửa), `not_ready` (phiếu chưa đạt điều kiện ký), `signed` (đã ký), `code` (mã sai hoặc hết hạn), `mail` (không gửi được mã), `conflict` (xung đột lợi ích), `thresholds` (Mở rộng khi chưa đạt), `same_person` (tự duyệt yêu cầu của mình), `open_change` (đã có yêu cầu đang mở), `build_needed` và `build_changed` (tài liệu 76).
 
 ## 6. Gửi mã ký qua email
 
