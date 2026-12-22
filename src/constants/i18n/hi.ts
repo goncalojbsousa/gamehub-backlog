@@ -6090,6 +6090,10 @@ const hi: Catalogue = {
         "Game9K पर HTML5 गेम भेजें",
     "seo.studioSubmit.description":
         "स्टूडियो और गेम बनाने वाले Game9K पर HTML5 गेम भेजते हैं: प्रोटोटाइप, परीक्षण में, धन जुटा रहे या जारी गेम। हर गेम 5 कार्यदिवसों में एक व्यक्ति जाँचता है, मुफ़्त और बिना विशेष अधिकार।",
+    "seo.studioStarterKit.title":
+        "स्टूडियो के लिए HTML5 गेम स्टार्टर किट",
+    "seo.studioStarterKit.description":
+        "Game9K के लिए HTML5 गेम बनाने की मुफ़्त किट: SDK से जुड़ा छोटा गेम, इवेंट जाँचने का पेज और भेजने से पहले की चेकलिस्ट। MIT लाइसेंस।",
     "seo.studioTerms.title":
         "स्टूडियो के लिए शर्तें",
     "seo.studioTerms.description":

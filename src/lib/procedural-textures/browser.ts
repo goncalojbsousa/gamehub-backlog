@@ -132,8 +132,19 @@ export function setEnabled(on: boolean): void {
     else stripped = false;
 }
 
+const undos: (() => void)[] = [];
+/**
+ * Đăng ký cách gỡ một vân tự nối (shader riêng, như địa hình Pocket World): strip() gọi nó một lần.
+ * Đã gỡ rồi thì gọi ngay.
+ */
+export function onStrip(undo: () => void): void {
+    if (stripped) undo();
+    else undos.push(undo);
+}
+
 /** Gỡ vân khỏi mọi chất liệu đã phủ (FPS thấp hoặc người chơi tắt). */
 export function strip(): void {
+    for (const u of undos.splice(0)) u();
     for (const a of applied.splice(0)) {
         a.mat.map = a.map;
         a.mat.normalMap = a.normalMap;
@@ -162,7 +173,7 @@ export function fpsGuard(onLow?: () => void): { frame(t?: number): void; readonl
             const sorted = gaps.slice().sort((a, b) => a - b);
             const median = sorted[sorted.length >> 1];
             gaps.length = 0;
-            if (median > 45 && applied.length) {
+            if (median > 45 && (applied.length || undos.length)) {
                 low = true;
                 strip();
                 if (onLow) onLow();

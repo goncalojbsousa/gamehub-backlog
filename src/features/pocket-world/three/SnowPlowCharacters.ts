@@ -253,40 +253,47 @@ function buildRigVisuals(
   const headlightMats: THREE.MeshStandardMaterial[] = [];
 
   const bodyMat = new THREE.MeshStandardMaterial({
+    name: 'bodyMat',
     color: def.bodyColor,
     roughness: 0.55,
     metalness: 0.12,
     flatShading: true,
   });
   const cabinMat = new THREE.MeshStandardMaterial({
+    name: 'cabinMat',
     color: def.cabinColor,
     roughness: 0.45,
     metalness: 0.08,
     flatShading: true,
   });
   const bladeMat = new THREE.MeshStandardMaterial({
+    name: 'bladeMat',
     color: def.bladeColor,
     roughness: 0.42,
     metalness: 0.25,
     flatShading: true,
   });
   const darkMetalMat = new THREE.MeshStandardMaterial({
+    name: 'darkMetalMat',
     color: '#343036',
     roughness: 0.72,
     metalness: 0.25,
     flatShading: true,
   });
   const tireMat = new THREE.MeshStandardMaterial({
+    name: 'tireMat',
     color: '#252328',
     roughness: 0.88,
     flatShading: true,
   });
   const hubMat = new THREE.MeshStandardMaterial({
+    name: 'hubMat',
     color: '#ece4d7',
     roughness: 0.45,
     flatShading: true,
   });
   const glassMat = new THREE.MeshStandardMaterial({
+    name: 'glassMat',
     color: '#cfe8f7',
     roughness: 0.2,
     metalness: 0.15,
@@ -294,11 +301,13 @@ function buildRigVisuals(
     opacity: 0.78,
   });
   const beanieMat = new THREE.MeshStandardMaterial({
+    name: 'beanieMat',
     color: def.beanieColor,
     roughness: 0.8,
     flatShading: true,
   });
   const scarfMat = new THREE.MeshStandardMaterial({
+    name: 'scarfMat',
     color: def.scarfColor,
     roughness: 0.75,
     flatShading: true,
@@ -370,6 +379,7 @@ function buildRigVisuals(
             : '#f5cfa8';
 
   const headMat = new THREE.MeshStandardMaterial({
+    name: 'headMat',
     color: skinColor,
     roughness: 0.72,
     flatShading: true,
@@ -462,6 +472,7 @@ function buildRigVisuals(
   // 4. Twin Warm Headlights at front hood (+Z)
   for (const lx of [-0.0082, 0.0082]) {
     const lampMat = new THREE.MeshStandardMaterial({
+      name: 'lampMat',
       color: '#fff3c4',
       emissive: new THREE.Color('#ffd369'),
       emissiveIntensity: 0.85,
@@ -610,6 +621,7 @@ function buildRigVisuals(
   rigGroup.add(cargoBallPivot);
 
   const cargoBallMat = new THREE.MeshStandardMaterial({
+    name: 'cargoBallMat',
     color: '#f7fbff',
     emissive: new THREE.Color('#c7e4ff'),
     emissiveIntensity: 0.18,
@@ -624,6 +636,7 @@ function buildRigVisuals(
   cargoBallPivot.add(cargoBallMesh);
 
   const cargoFlecksMat = new THREE.MeshStandardMaterial({
+    name: 'cargoFlecksMat',
     color: '#dff2ff',
     roughness: 0.78,
     flatShading: true,
@@ -811,6 +824,7 @@ export function createSnowNodeEntity(node: SnowNodeState): SnowNodeEntity {
   const isLarge = node.amount >= 20;
 
   const snowMat = new THREE.MeshStandardMaterial({
+    name: 'snowMat',
     color: '#f8fcff',
     emissive: new THREE.Color('#cbe2f8'),
     emissiveIntensity: 0.22,
@@ -879,22 +893,26 @@ export function createFrostTitanBossEntity(boss: BossState): BossEntity {
   mesh.add(bodyGroup);
 
   const furMat = new THREE.MeshStandardMaterial({
+    name: 'furMat',
     color: '#dceeff',
     roughness: 0.76,
     flatShading: true,
   });
   const iceArmorMat = new THREE.MeshStandardMaterial({
+    name: 'iceArmorMat',
     color: '#6bb8eb',
     roughness: 0.3,
     metalness: 0.25,
     flatShading: true,
   });
   const darkHornMat = new THREE.MeshStandardMaterial({
+    name: 'darkHornMat',
     color: '#2d3b54',
     roughness: 0.45,
     flatShading: true,
   });
   const coreMat = new THREE.MeshStandardMaterial({
+    name: 'coreMat',
     color: '#7ee8ff',
     emissive: new THREE.Color('#2ec4ff'),
     emissiveIntensity: 1.0,
@@ -972,6 +990,7 @@ export function createFrostTitanBossEntity(boss: BossState): BossEntity {
 
   for (const ex of [-0.0065, 0.0065]) {
     const eyeMat = new THREE.MeshStandardMaterial({
+      name: 'eyeMat',
       color: '#99f6ff',
       emissive: new THREE.Color('#22d3ee'),
       emissiveIntensity: 1.4,

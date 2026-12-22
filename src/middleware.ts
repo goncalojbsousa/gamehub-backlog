@@ -67,8 +67,9 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   
   // Apply essential security headers to all routes
   // These headers help protect against common web vulnerabilities
-  // Game9K's own games (/g/) are played inside a frame of this site.
-  const ownGame = pathname.startsWith('/g/');
+  // Game9K's own games (/g/) are played inside a frame of this site, and so is the studio
+  // starter kit's sample (/kits/, framed by /studio/starter-kit; doc 72).
+  const ownGame = pathname.startsWith('/g/') || pathname.startsWith('/kits/');
   response.headers.set('X-Frame-Options', ownGame ? 'SAMEORIGIN' : 'DENY'); // Prevents clickjacking attacks
   response.headers.set('X-Content-Type-Options', 'nosniff'); // Prevents MIME type sniffing
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin'); // Controls referrer information

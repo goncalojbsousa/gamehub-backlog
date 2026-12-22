@@ -77,6 +77,8 @@ import {
 } from './MiniatureObjects';
 import { createPlanetTerrain } from './PlanetTerrain';
 import { createRoomEnvironment } from './RoomEnvironment';
+import type { SurfaceTextures } from './SurfaceTextures';
+import { terrainTexturesAllowed } from './textureRules';
 
 /** Game9K: the real sky handed to `setRealSky` (unit vectors, planet frame; terrarium time 0.22 = noon). */
 export interface RealSky {
@@ -187,6 +189,9 @@ export class PocketWorldController {
 
   // Theme 3D Decor (Planetary rings, Zodiac astrolabe) & Theme Particles (Snow, Petals, Leaves, Embers, Stars)
   private activeThemeId: WorldThemeId = 'meadow';
+  // Game9K: vân bề mặt (docs/nghiep-vu/69-pocket-world-van-be-mat.md), nạp bằng import() sau khung đầu.
+  private surfaceTex: SurfaceTextures | null = null;
+  private disposed = false;
   private activeParticleType: ThemeParticleType = 'none';
   private activeRingStyle: ThemeRingStyle = 'none';
   private themeDecorGroup!: THREE.Group;
@@ -327,6 +332,28 @@ export class PocketWorldController {
     this.bindEvents();
     this.syncWorldStats();
     this.animate();
+    this.loadSurfaceTextures();
+  }
+
+  /** Game9K: vân bề mặt nạp riêng một chunk sau khung hình đầu, không vào tải đầu của trang. */
+  private loadSurfaceTextures() {
+    requestAnimationFrame(() => {
+      import('./SurfaceTextures')
+        .then(({ attachSurfaceTextures }) => {
+          if (this.disposed) return;
+          this.surfaceTex = attachSurfaceTextures(
+            {
+              terrainMaterial: this.terrain.terrainMesh.material as THREE.Material,
+              waterMaterial: this.terrain.waterMesh.material as THREE.Material,
+              objectGroups: [this.objectsGroup, this.inhabitantsGroup, this.snowPlowGroup],
+            },
+            terrainTexturesAllowed(this.activeThemeId),
+          );
+        })
+        .catch(() => {
+          /* không có vân thì vẫn là cảnh màu phẳng như cũ */
+        });
+    });
   }
 
   private initScene() {
@@ -2637,6 +2664,7 @@ export class PocketWorldController {
 
     this.activeThemeId = theme.id;
     this.terrain.setThemePalette(theme.terrain);
+    this.surfaceTex?.setTerrainAllowed(terrainTexturesAllowed(theme.id));
     this.roomEnv.setThemeAtmosphere(
       theme.skyTint,
       theme.skyTintStrength,
@@ -4649,6 +4677,7 @@ export class PocketWorldController {
 
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const elapsed = this.clock.getElapsedTime();
+    this.surfaceTex?.frame(elapsed);
 
     if (this.shootingStarGazeTimer > 0) {
       this.shootingStarGazeTimer = Math.max(0, this.shootingStarGazeTimer - dt);
@@ -6612,6 +6641,9 @@ export class PocketWorldController {
   }
 
   public dispose() {
+    this.disposed = true;
+    this.surfaceTex?.dispose();
+    this.surfaceTex = null;
     if (this.animFrameId !== null) {
       cancelAnimationFrame(this.animFrameId);
     }
@@ -6637,3 +6669,4 @@ export class PocketWorldController {
     this.renderer.dispose();
   }
 }
+

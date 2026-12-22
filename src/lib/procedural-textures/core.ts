@@ -19,6 +19,7 @@ export type MaterialName =
     | 'leaf'
     | 'water'
     | 'grass'
+    | 'turf'
     | 'snow'
     | 'fabric'
     | 'metal'
@@ -166,6 +167,7 @@ export const PALETTES: Record<MaterialName, string[]> = {
     leaf: ['#3f8a37', '#6cba4c', '#c2e48a'],
     water: ['#1d679e', '#3eaee8', '#d4f1ff'],
     grass: ['#2f6b1f', '#4f9230', '#86c64a', '#c3e47a'],
+    turf: ['#3f7a2a', '#5c9a38', '#8cc45a', '#c8e88a'],
     snow: ['#ffffff', '#e3ebf6', '#c3d1e6'],
     fabric: ['#d2c3ae', '#b09d84'],
     metal: ['#b6bac1', '#878c94', '#e6e9ed'],
@@ -181,6 +183,7 @@ const NORMAL: Record<MaterialName, number> = {
     leaf: 1.6,
     water: 6,
     grass: 2,
+    turf: 1.8,
     snow: 1.4,
     fabric: 2.4,
     metal: 0.8,
@@ -319,6 +322,20 @@ const FACTORIES: Record<MaterialName, (x: Ctx) => Pixel> = {
             blend(o, c[2], blade * blade);
             if (blade > 0.82) blend(o, c[3], (blade - 0.82) * 3);
             o[3] = 0.25 + 0.55 * blade + 0.2 * clump;
+        };
+    },
+    /** Thảm cỏ nhìn từ trên (mặt đất hành tinh, bãi cỏ): búi cỏ tròn nhỏ, đốm ngọn cỏ sáng, loang đậm nhạt. */
+    turf({ seed, c }) {
+        const cell: Cell = { f1: 0, f2: 0, id: 0 };
+        return (u, v, o) => {
+            const patch = fbm(u * 3, v * 3, 3, 3, seed, 4);
+            worley(u * 16, v * 16, 16, 16, seed + 5, cell);
+            const tuft = 1 - smooth(0.05, 0.55, cell.f1);
+            const tip = valueNoise(u * 96, v * 96, 96, 96, seed + 9);
+            mixTo(o, c[0], c[1], clamp01(0.2 + 0.6 * patch + 0.25 * (cell.id - 0.5)));
+            blend(o, c[2], tuft * 0.5);
+            if (tip > 0.8) blend(o, c[3], (tip - 0.8) * 3);
+            o[3] = 0.3 + 0.45 * tuft + 0.15 * tip + 0.1 * patch;
         };
     },
     /** Tuyết: gợn mềm nhiều tầng, bóng xanh nhạt trong chỗ trũng, hạt lấp lánh rải rác. */

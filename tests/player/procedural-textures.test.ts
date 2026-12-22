@@ -36,7 +36,7 @@ const same = (a: TexData, b: TexData) =>
     Buffer.compare(Buffer.from(a.height.buffer), Buffer.from(b.height.buffer)) === 0;
 
 test('the nine asked materials and more are there', () => {
-    for (const m of ['wood', 'stone', 'leaf', 'water', 'grass', 'snow', 'fabric', 'metal', 'scales', 'marble', 'asphalt']) {
+    for (const m of ['wood', 'stone', 'leaf', 'water', 'grass', 'turf', 'snow', 'fabric', 'metal', 'scales', 'marble', 'asphalt']) {
         assert.ok(MATERIALS.includes(m as MaterialName), m);
     }
 });

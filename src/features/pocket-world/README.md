@@ -29,6 +29,10 @@ the day / twilight / night sky stay as they were.
   lucide icons, and a padlock with the group XP on every menu, tool, theme, view, time, ring and
   space slot. The multiplayer snow plow (MultiplayerPlowPanel, its WebSocket client and server)
   is not ported: it is listed as "coming soon".
+- Surface textures (12/2026, docs/nghiep-vu/69-pocket-world-van-be-mat.md): `three/SurfaceTextures.ts`, loaded with
+  `import()` after the first frame, puts the shared code-made textures (`src/lib/procedural-textures`) on the group
+  planet's ground and water and on the objects (by material name). The Sun, the Moon, the space planets and themes
+  named after another real planet keep their plain surface (`three/textureRules.ts`). `?tex=off` turns it off.
 - Only dependency: `three`.
 
 ## How Game9K uses it

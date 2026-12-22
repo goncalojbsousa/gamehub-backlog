@@ -31,6 +31,7 @@ export const SITEMAP_PAGES = [
     '/studio',
     '/studio/rules',
     '/studio/submit',
+    '/studio/starter-kit',
     '/studio/terms',
     '/launchpad',
     '/support',

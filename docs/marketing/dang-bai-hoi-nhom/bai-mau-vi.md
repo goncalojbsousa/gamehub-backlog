@@ -7,13 +7,13 @@ Dùng cho nhóm Facebook, Voz, Tinhte, Spiderum, Discord Việt. Mỗi loại c�
 | Nói được | Nguồn trong repo |
 | --- | --- |
 | Miễn phí, chơi ngay trong trình duyệt, không cần cài, không bắt đăng ký trước khi chơi | `docs/quy-tac/01-san-pham.md` P3 |
-| Khoảng 300 game tuyển chọn (lọc từ hơn 20.000 game của nhà phát hành), cộng gần 20 game Game9K tự làm | `src/data/selection.json` (324 mục), `src/data/own-games.ts`, trang `/parents` |
+| Khoảng 300 game tuyển chọn (lọc từ hơn 20.000 game của nhà phát hành), cộng 21 game Game9K tự làm (21/12) | `src/data/selection.json` (324 mục), `src/data/own-games.ts`, trang `/parents` |
 | Game tự làm: Ô ăn quan, Cờ caro, Sudoku 4 mức, Ghép số 2048, Dò mìn, Lật thẻ trí nhớ, Tính nhẩm 60 giây, Rắn săn mồi, Xếp 5 bi, Cờ vua 3D, Xe ủi tuyết, Đấu pháo tuyết… | `src/data/own-games.ts` |
 | Không game bài, cờ bạc, cá cược, không hộp quà may rủi, không crypto/NFT | `docs/quy-tac/02-noi-dung-an-toan.md` |
 | Nhóm bạn và nhóm gia đình vào bằng mã mời (hết hạn sau 24 giờ), "Thách bạn" bằng một đường link | `/parents`, `src/constants/i18n/vi.ts` |
 | Dưới 18 tuổi (khi đã khai năm sinh): tối đa 60 phút mỗi game, 180 phút mỗi ngày; ba mẹ đặt được mức thấp hơn | `/parents` |
 | Không có chat, không tin nhắn riêng giữa người với người | `/parents`, `docs/nghiep-vu/39-hoi-chip-ve-game.md` |
-| Chip (trợ lý robot): trẻ em, dưới 18 và khách chỉ bấm câu hỏi soạn sẵn, Chip trả lời theo kịch bản, không gửi gì ra ngoài | `docs/nghiep-vu/39-hoi-chip-ve-game.md`, `src/lib/search/ai-gate.ts` |
+| Chip (chú cáo hoa tiêu, không phải robot): trẻ em, dưới 18 và khách chỉ bấm câu hỏi soạn sẵn, Chip trả lời theo kịch bản, không gửi gì ra ngoài | `docs/nghiep-vu/39-hoi-chip-ve-game.md`, `src/lib/search/ai-gate.ts` |
 | 12 ngôn ngữ | `src/constants/locales.ts`, trang `/about` |
 | Studio nộp game miễn phí ở `/studio/submit` (cần đăng nhập, mở studio), Game9K duyệt theo bộ quy tắc G9K | `src/app/studio/`, `docs/quy-tac/05` |
 
@@ -179,7 +179,7 @@ Giọng diễn đàn, kể chuyện làm sản phẩm, xin chửi nhẹ tay. Voz
 >
 > **Làm gì?**
 > • Kéo danh mục hơn 20.000 game HTML5 của nhà phát hành, lọc theo điểm người chơi chấm, đọc lại tên, mô tả, ảnh bìa, gỡ game bài, cờ bạc, hòm may rủi, máu me. Còn khoảng 300.
-> • Tự code gần 20 game nhẹ: Ô ăn quan, Cờ caro, Sudoku, Dò mìn, Tính nhẩm 60 giây, Xếp 5 bi…
+> • Tự code 21 game nhẹ: Ô ăn quan, Cờ caro, Sudoku, Dò mìn, Tính nhẩm 60 giây, Xếp 5 bi…
 > • Nhóm bạn bằng mã mời, điểm chung, "Thách bạn" bằng link.
 > • Next.js, ưu tiên điện thoại; 12 ngôn ngữ.
 >

@@ -25,6 +25,10 @@ export function StudioGuide() {
                     <Icon name="file" className="h-4 w-4" />
                     {c.readTerms}
                 </Link>
+                <Link href="/studio/starter-kit" className={ui.link}>
+                    <Icon name="download" className="h-4 w-4" />
+                    {c.kitLink}
+                </Link>
             </p>
         </Band>
     );
