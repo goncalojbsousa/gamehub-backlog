@@ -32,13 +32,13 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
     for (let i = 0; i < 12; i++) await p.mouse.click(box.x + box.width / 2 + (i % 4) * 14 - 20, box.y + box.height * 0.42);
     await p.waitForTimeout(500); await shot(p, '1b-first-task');
     for (let i = 0; i < 3; i++) await p.mouse.click(box.x + box.width / 2, box.y + box.height * 0.42);
-    await p.waitForTimeout(500); await shot(p, '1c-task-done');
+    await p.waitForTimeout(620); await shot(p, '1c-task-done');
     p = await page(five); await p.waitForTimeout(5000); await shot(p, '2-five-minutes');
     await p.click('#taskGo'); await p.waitForTimeout(1250); await shot(p, '2b-go-to'); await p.click('.t-trait'); await p.waitForTimeout(4200); await shot(p, '5-evolve');
     await p.click('#bPause'); await p.click('.sheet .plain'); await p.waitForTimeout(450);
     await p.evaluate(() => { const b = document.querySelector('.sheet'); b.scrollTop = document.querySelector('.unmet').offsetTop - 420; }); await p.waitForTimeout(200); await shot(p, '6e-not-met-yet');
     p = await page(late); await p.waitForTimeout(3600); await shot(p, '3-full-web');
-    for (const power of [40, 100, 400]) { await p.click('#bScope'); await p.waitForTimeout(2600); await shot(p, `10-scope-${power}`); }
+    for (const power of [40, 100, 400]) { await p.click('#bScope'); await p.waitForTimeout(power === 40 ? 3600 : 2700); await shot(p, `10-scope-${power}`); }
     await p.click('#bScope'); await p.waitForTimeout(300);
     if (phone) { await p.click('.t-web'); await p.waitForTimeout(300); await shot(p, '4-food-web'); }
     await p.click('.t-trait'); await p.waitForTimeout(300);

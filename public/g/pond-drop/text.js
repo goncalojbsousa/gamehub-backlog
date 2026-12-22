@@ -120,9 +120,11 @@
     };
     var SIZE_NOTE = {
         phage: ['khoảng 0,2 µm (200 nm). Kính hiển vi quang học không thấy được, phải dùng kính hiển vi điện tử.', 'about 0.2 µm (200 nm). A light microscope cannot show it; it takes an electron microscope.'],
-        cyano: ['mỗi tế bào khoảng 3–5 µm, chuỗi dài hơn nhiều', 'each cell about 3–5 µm, the chain much longer'],
-        algae: ['khoảng 10 µm', 'about 10 µm'],
-        bacteria: ['khoảng 2–3 µm', 'about 2–3 µm'],
+        cyano: ['mỗi tế bào khoảng 3 µm, chuỗi dài hơn nhiều', 'each cell about 3 µm, the chain much longer'],
+        bacteria: ['khoảng 2,5 µm', 'about 2.5 µm'],
+        amoeba: ['khoảng 500 µm khi đang bò', 'about 500 µm when crawling'],
+        rotifer: ['350–400 µm khi duỗi thẳng', '350–400 µm when stretched out'],
+        tardigrade: ['khoảng 125 µm khi mới nở, 240 µm khi trưởng thành', 'about 125 µm when hatched, 240 µm as an adult'],
     };
     root.PondText = { SIZE_NOTE: SIZE_NOTE, HOW: HOW, HISTORY: HISTORY, TASKS: TASKS, HOME_TASKS: HOME_TASKS, ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.PondText;

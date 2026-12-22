@@ -15,7 +15,7 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'life.j
 const DOC = 'docs/nghiep-vu/74-pond-drop.md';
 
 type Counts = Record<string, number>;
-type State = { seenWater: Counts; did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
+type State = { spotted: Record<string, { day: string; power: number }>; seenWater: Counts; did: Counts; dropper: number; task: number; stars: number;  bio: number; total: number; time: number; env: string; habitat: string; gen: number; cysts: number; drops: number; best: number; leaf: number; at?: number; n: Counts; traits: Counts; adapt: Counts; seen: Counts; mutations: Counts };
 type Counts2 = Record<string, [string, string]>;
 type Event = { type: string; kind?: string; species?: string; env?: string };
 const require = createRequire(import.meta.url);
@@ -23,7 +23,7 @@ const P = require('../../' + DIR + 'core.js') as {
     SPECIES: { id: string; g: string; cost: number; eats?: string }[]; HABITATS: { id: string; need: number }[]; ODDS: { good: number; neutral: number; bad: number }; AWAY_CAP: number; AWAY_RATE: number; LEAF_EVERY: number; CYST_BONUS: number;
     fresh(): State; rate(s: State): number; perGroup(s: State, id: string): number; fedOn(s: State, prey: string): number; preyMissing(s: State, prey: string): number; cost(s: State, id: string, n: number): number; maxBuy(s: State, id: string): number;
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
-    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; SIZE: Record<string, [number, number, number]>; SCOPE: number[]; SCALE_BAR: Record<number, number>; fieldOf(p: number): number; scopesOf(id: string): number[]; crowd(s: State): number; crowdCost(n: number): number; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
+    away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; TASKS: { id: string; stars: number }[]; MAX_STARS: number; SEEN_TOTAL: number; HISTORY: string[]; SIZE: Record<string, [number, number, number]>; spot(s: State, id: string, power: number, day: string): boolean; SCOPE: number[]; SCALE_BAR: Record<number, number>; fieldOf(p: number): number; scopesOf(id: string): number[]; crowd(s: State): number; crowdCost(n: number): number; LIVING: string[]; kinds(s: State): number; mutationPool(s: State): string[]; chance(s: State, kind: string): { a: number; b: number; k: number; top: number; all: number; low: number; of: number }; preview(s: State, id: string, n: number, trait?: boolean): [number, number]; guide(s: State): { at: string; id?: string } | null; historyNeed(i: number): number; historyOpen(s: State): string[]; DROPPER: { every: number; power: number[]; cost: number[] }; dropperCost(s: State): number | null; buyDropper(s: State): boolean; income(s: State): number; task(s: State): { id: string; stars: number; done: number; of: number } | null; finishTask(s: State): { id: string } | null; setEnv(s: State, e: string): boolean; seenOf(s: State, id: string): number; seenAll(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
 const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'born' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; HISTORY: Record<string, { year: string; who: string; id: string; did: [string, string]; means: [string, string]; src: string }>; ODDS_NOTE: [string, string]; TASKS: Counts2; HOW: Counts2; HOME_TASKS: Counts2 };
 const half = () => 0.5;
@@ -389,8 +389,28 @@ test('microscope: three powers, true to scale, each kind only where its real siz
     for (const s of P.SPECIES) { const [lo, hi, mid] = P.SIZE[s.id]; assert.ok(lo > 0 && lo <= hi && mid > 0, s.id); if (s.id !== 'cyano') assert.ok(mid >= lo && mid <= hi, s.id); }
     for (const p of P.SCOPE) { const part = P.SCALE_BAR[p] / P.fieldOf(p); assert.ok(part > 0.2 && part < 0.5, `bar at x${p}`); }
     const doc = read(DOC);
-    for (const id of ['paramecium', 'euglena', 'amoeba', 'rotifer', 'didinium', 'tardigrade']) assert.ok(doc.includes(`${P.SIZE[id][0]}–${P.SIZE[id][1]}`), `${id}: size in the document`);
+    for (const id of ['paramecium', 'euglena', 'algae', 'rotifer', 'didinium']) assert.ok(doc.includes(`${P.SIZE[id][0]}–${P.SIZE[id][1]}`), `${id}: size in the document`);
     assert.match(read(DIR + 'text.js'), /Kính hiển vi quang học không thấy được, phải dùng kính hiển vi điện tử/);
+});
+
+test('first seen under the microscope: once per kind, only at a power that shows it, kept with its day', () => {
+    const s = P.fresh();
+    assert.equal(P.spot(s, 'bacteria', 40, '2026-12-22'), false, 'too small at x40');
+    assert.equal(P.spot(s, 'phage', 400, '2026-12-22'), false, 'never a virus');
+    assert.equal(P.spot(s, 'bacteria', 400, '2026-12-22'), true);
+    assert.equal(P.spot(s, 'bacteria', 400, '2026-12-23'), false, 'once');
+    P.start(s, 'pond');
+    assert.deepEqual(P.load(P.save(s, 1))!.spotted, { bacteria: { day: '2026-12-22', power: 400 } });
+    const odd = P.load('{"v":2,"spotted":{"phage":{"day":"2026-01-01","power":400},"algae":{"day":"<b>","power":100},"amoeba":{"day":"2026-01-01","power":40}}}')!;
+    assert.deepEqual(odd.spotted, { amoeba: { day: '2026-01-01', power: 40 } });
+});
+
+test('rewards come by themselves, tabs carry no red dot or number', () => {
+    const js = read(DIR + 'game.js'), css = read(DIR + 'game.css');
+    assert.doesNotMatch(js, /'Claim|Nhận thưởng|Nhận sao|classList\.toggle\('dot'/);
+    assert.match(js, /flyStars\(q\.stars\)/);
+    assert.doesNotMatch(css, /\.dot|::after/);
+    assert.match(js, /if \(tab === name\) items\.forEach/, 'the edge goes once the tab is opened');
 });
 
 test('carrying capacity: a curve without a wall; buying never lowers what the drop makes', () => {

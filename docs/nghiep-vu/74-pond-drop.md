@@ -102,6 +102,8 @@ Yêu cầu 11 theo nơi sống: Ao sen 10 đàn mỗi loài quang hợp; Ruộng
 
 **Thẻ mua ghi rõ trước và sau**, ví dụ "342 → 351/giây", cho cả nuôi đàn, đặc điểm và ống nhỏ giọt. Số sau đã tính mốc nhân đôi và mồi, nên khi thợ săn thiếu mồi, người chơi thấy ngay mua thêm không giúp gì.
 
+**Thưởng tự vào chỗ:** xong yêu cầu thì sao bay từ thẻ lên ô sao ở góc trên. Không có nút nhận. Tab có việc mới chỉ có viền sáng nhẹ, tắt khi đã mở; không chấm đỏ, không số đếm.
+
 **Sổ quan sát:** "Đã thấy X/40 đặc điểm", mỗi loài có bốn điều để thấy và một thanh bốn nấc. Tiến trình lưu trên máy, giữ qua các giọt.
 
 | Điều để thấy | Cách thấy |
@@ -161,18 +163,22 @@ Nút kính dưới nút tạm dừng đổi lần lượt: Toàn cảnh → ×40
 - Ở ×400, vi khuẩn chỉ là những que nhỏ. Virus không hiện ở nấc nào; game ghi rõ phải dùng kính hiển vi điện tử.
 - Đổi nấc chỉ đổi cách nhìn, không đổi sinh khối hay yêu cầu.
 
-| Nhóm | Dài | Thấy ở | Nguồn, và chỗ **chờ tiến sĩ xác nhận** |
+| Nhóm | Dài | Thấy ở | Ghi chú, **chờ tiến sĩ xác nhận** |
 | --- | --- | --- | --- |
-| Vi khuẩn | khoảng 2–3 µm | ×400 | **Chưa có nguồn** trong đợt này |
-| Tảo lục | khoảng 10 µm | ×100, ×400 | [BioNumbers 108914](https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108914): đường kính trung bình của *C. reinhardtii*, không phải cả chi |
-| Trùng giày | 170–330 µm | ×40, ×100 | [Paramecium caudatum](https://wikipedia.com/wiki/Paramecium_caudatum); nguồn khác ghi từ 120 µm |
-| Vi khuẩn lam | tế bào 3–5 µm; chuỗi vẽ 40 µm | cả ba | **Chưa có nguồn** trong đợt này |
-| Trùng roi xanh | 35–55 µm | cả ba | [Bảng kích thước Ward's](https://www.wardsci.com/assetsvc/asset/en_US/id/16920368/contents), cho *Euglena* nói chung |
-| Amip | 220–760 µm | ×40 | [Arcella.nl](https://arcella.nl/amoeba-proteus/), khi đang bò, trung bình 425 µm |
-| Luân trùng | 350–430 µm | ×40, ×100 | [NIES](https://www.nies.go.jp/chiiki1/protoz/morpho/rotifera/r-philod.htm), [nghiên cứu 2016](https://www.scielo.br/j/aabc/a/VTTnY75jmfZNjcwpFJXPRGM/) |
-| Didinium | 80–200 µm | ×40, ×100 | Bảng kích thước Ward's |
-| Gấu nước | 150–250 µm | ×40, ×100 | [PMC7062702](https://pmc.ncbi.nlm.nih.gov/articles/PMC7062702), [PMC8932574](https://pmc.ncbi.nlm.nih.gov/articles/PMC8932574) |
-| Thể thực khuẩn | khoảng 0,2 µm | không thấy | [Phage T4](https://en.wikipedia.org/wiki/Escherichia_virus_T4): dài khoảng 200 nm. Giới hạn của kính quang học khoảng 0,2 µm: kiến thức sách giáo khoa |
+| Vi khuẩn | khoảng 2,5 µm | ×400 | Số đo của *E. coli* |
+| Tảo lục | 7–13 µm | ×100, ×400 | Số đo của *C. reinhardtii* |
+| Trùng giày | 140–311 µm | ×40, ×100 | Trung bình 242 µm |
+| Vi khuẩn lam | mỗi tế bào khoảng 3 µm; chuỗi vẽ chín tế bào | cả ba | Mới đọc trích đoạn |
+| Trùng roi xanh | 45–50 µm | cả ba | Chưa kể roi |
+| Amip | khoảng 500 µm | ×40 | Khi đang bò |
+| Luân trùng | 350–400 µm | ×40, ×100 | Khi duỗi thẳng; mới đọc trích đoạn |
+| Didinium | 80–200 µm | ×40, ×100 | Trung bình 126 µm |
+| Gấu nước | 125 µm khi mới nở, 240 µm khi trưởng thành | ×40, ×100 | Hình vẽ theo con trưởng thành |
+| Thể thực khuẩn | khoảng 0,2 µm | không thấy | Ở ×400 chỉ thấy dấu tích: một vi khuẩn vỡ ra |
+
+Nguồn của từng số ở tài liệu 74b, mục 18.
+
+**"Lần đầu thấy":** khi một nhóm hiện dưới kính lần đầu, một dòng nhỏ hiện 2,5 giây với tên, tên khoa học và chiều dài. Nhiều nhóm cùng hiện thì các dòng lần lượt nối nhau. Sổ quan sát ghi ngày và nấc kính.
 
 Bề rộng khung nhìn (1.400 µm ở ×40) là lựa chọn để vừa màn hình; khung nhìn của kính thật rộng hơn. Tỉ lệ giữa ba nấc thì đúng 40 : 100 : 400.
 

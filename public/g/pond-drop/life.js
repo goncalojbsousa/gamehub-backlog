@@ -18,7 +18,7 @@
     root.PondLife = function (canvas, still) {
         var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1, maxDpr = 2, R = { x: 0, y: 0, rx: 1, ry: 1 }, S = R, room = 1, zoom = 1;
         var list = [], parts = [], rings = [], leaves = [], motes = [], t = 0, back = null, water = {}, state = null, place = '', env = 'sun', envMix = 1, envFrom = 'sun', wobble = 0;
-        var variant = {}, slow = 0, frames = 0, lod = 1, scope = 0, blur = 0, hunts = 0, drip = null, tubeFull = 0;
+        var variant = {}, slow = 0, frames = 0, lod = 1, scope = 0, blur = 0, burst = 3, hunts = 0, drip = null, tubeFull = 0;
 
         function rnd(a, b) { return a + Math.random() * (b - a); }
         function resize() {
@@ -177,6 +177,8 @@
             t += dt; blur = Math.max(0, blur - dt * 2.6); wobble *= Math.pow(0.05, dt); envMix = Math.min(1, envMix + dt * 1.2);
             for (var i = 0; i < list.length; i++) move(list[i], dt);
             apart(dt);
+            // At x400 the phages themselves stay out of sight: only their work shows, a bacterium that bursts.
+            if (scope === 400 && state.n.phage) { burst -= dt; if (burst <= 0) { burst = rnd(5, 9); var b = pick('bacteria'); if (b) { b.gone = 0.01; ring(b.x, b.y, 2, 26 * zoom, '#fff'); spark(b.x, b.y, '#ffd9b8', 9, 0.5); if (self.onBurst) self.onBurst(); } } }
             list = list.filter(function (e) { return e.gone < 1; });
             self.next -= dt; if (self.next <= 0) { self.next = 0.32; sync(); }
             parts.forEach(function (p) { p.life -= dt * p.d; p.x += p.vx * dt; p.y += p.vy * dt; if (!p.text) { p.vx *= 0.96; p.vy *= 0.96; } });
@@ -280,7 +282,9 @@
             }
 
         var self = {
-            next: 0, onEat: null, resize: resize,
+            next: 0, onEat: null, onBurst: null, resize: resize,
+            /** The kinds in view now, for "first seen". */
+            shown: function () { var o = {}; list.forEach(function (e) { if (!e.gone && e.s >= 0.9) o[e.id] = 1; }); return Object.keys(o); },
             /** 0: the drawn overview. 40, 100, 400: true to scale, only what that power shows. */
             look: function (power) { scope = power; blur = still ? 0 : 0.95; self.set(state, true); }, scope: function () { return scope; },
             set: function (s, fresh) { state = s; if (fresh) { list = []; parts = []; leaves = []; variant = {}; Core.SPECIES.forEach(function (x) { variant[x.id] = 0; for (var i = wanted(x.id); i > 0; i--) { var q = inside(s.n.bacteria < 3 ? 0.4 : 0.85); make(x.id, q.x, q.y); } }); } if (place !== s.habitat) { place = s.habitat; back = null; } if (env !== s.env) { envFrom = env; env = s.env; envMix = 0; if (fresh) envMix = 1; } },
