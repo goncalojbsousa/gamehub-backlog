@@ -9,7 +9,6 @@ const vi = {
     title: 'Bộ mẫu khởi đầu cho studio',
     lead: 'Một game HTML5 nhỏ đã nối sẵn SDK Game9K, chạy được ngay trên điện thoại và laptop. Tải về, đổi thành game của bạn rồi gửi cho chúng tôi.',
     download: 'Tải bộ mẫu (.zip)',
-    source: 'Xem mã trên GitHub',
     fileNote: 'Dưới 50 kB, giấy phép MIT, miễn phí. Không cần đăng nhập.',
     calls: [
         'Báo phần trăm đang tải',
@@ -53,7 +52,6 @@ const en: StarterKitCopy = {
     title: 'Starter kit for studios',
     lead: 'A small HTML5 game with the Game9K SDK already wired in, ready to run on phones and laptops. Download it, turn it into your own game, then send it to us.',
     download: 'Download the kit (.zip)',
-    source: 'View the code on GitHub',
     fileNote: 'Under 50 kB, MIT licence, free. No sign-in needed.',
     calls: [
         'Reports loading progress',

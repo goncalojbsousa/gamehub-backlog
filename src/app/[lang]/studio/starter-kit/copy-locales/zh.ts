@@ -4,7 +4,6 @@ const zh: StarterKitCopy = {
     title: '工作室入门套件',
     lead: '一个已接入 Game9K SDK 的小型 HTML5 游戏，在手机和电脑上即可运行。下载它，改成你自己的游戏，然后提交给我们。',
     download: '下载套件 (.zip)',
-    source: '在 GitHub 查看代码',
     fileNote: '不到 50 kB，MIT 许可证，免费，无需登录。',
     calls: [
         '报告加载进度',
