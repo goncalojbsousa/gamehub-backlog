@@ -44,7 +44,7 @@ const APPROVED = new Set(
     courier display text latin vietnamese licenses fonts index
     taxi head top
     engine
-    forest reveal grid animal shapes word words
+    art life pond drop forest reveal grid animal shapes word words
     jam jams entries compute publish
     starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );
