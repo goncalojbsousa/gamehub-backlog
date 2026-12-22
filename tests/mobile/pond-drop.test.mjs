@@ -81,6 +81,17 @@ for (const engine of ENGINES) {
                 if (p === '×40') await g.page.waitForFunction(() => /^Lần đầu thấy: .+\(.+\), dài /.test(document.getElementById('toast').textContent), null, { timeout: 9000 });
             }
             assert.ok(await g.page.locator('.room').isHidden(), 'the crowd bar lives with the kinds');
+            // Breeding: pick two strains, wait a moment, keep a young one.
+            await g.page.click('.t-trait'); await g.page.locator('.row:visible .buy', { hasText: 'phòng lai' }).click(); await layoutOk(g.page, 'breeding');
+            await g.page.locator('.genLine').nth(0).click(); await g.page.locator('.genLine').nth(1).click();
+            assert.match(await g.page.textContent('.odds p'), /1\/2 × 1\/2 = 1\/4/);
+            if (size.name === 'phone' || size.name === 'laptop') { // the cross takes 12 seconds: once on each kind of screen
+            await g.page.click('.sheet .cta'); await g.page.waitForSelector('.pairScene');
+            await g.page.waitForFunction(() => document.querySelectorAll('.genLine').length === 8, null, { timeout: 25000 }); await layoutOk(g.page, 'young');
+            await g.page.locator('.genLine').first().click(); await g.page.waitForSelector('.chart');
+            }
+            for (const t of ['paramecium', 'others']) { await g.page.click('.b-' + t); await layoutOk(g.page, 'breeding: ' + t); }
+            await g.page.click('.sheet .round');
             const widths = await g.page.$$eval('.tabs button', (b) => b.filter((x) => x.offsetWidth).map((x) => x.scrollWidth <= x.clientWidth + 1));
             assert.ok(widths.every(Boolean), 'a tab with something new keeps its size');
             for (const t of ['trait', 'life', 'next']) { await g.page.click('.t-' + t); await layoutOk(g.page, t); }
@@ -102,7 +113,7 @@ for (const engine of ENGINES) {
             assert.equal(await g.page.locator('.four').count() + await g.page.locator('.unmet > div').count(), 10);
             assert.ok(await g.page.locator('.unmet .latin').count() > 0, 'real names of those not met yet');
             await g.page.click('.k-history'); await layoutOk(g.page, 'science history');
-            assert.equal(await g.page.locator('.sheet .year').count(), 9);
+            assert.equal(await g.page.locator('.sheet .year').count(), 10);
             await g.page.click('.k-odds'); await layoutOk(g.page, 'why 1 in X');
             assert.match(await g.page.textContent('.odds h2'), /là \d+\/\d+\?$/);
             await g.page.click('.sheet .cta');
