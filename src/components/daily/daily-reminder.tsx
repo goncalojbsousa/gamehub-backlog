@@ -25,7 +25,7 @@ export function vnHour(date: Date = new Date()): number {
 
 /** Pages where the banner would interrupt or repeat what is on screen. */
 function quietPath(pathname: string | null): boolean {
-    return !pathname || pathname.startsWith('/play/') || pathname.startsWith('/s/') || pathname.startsWith('/c/') || pathname === '/daily' || pathname.startsWith('/admin') || pathname.startsWith('/auth');
+    return !pathname || pathname.startsWith('/play/') || pathname.startsWith('/s/') || pathname.startsWith('/c/') || pathname === '/daily' || pathname === '/chip' || pathname === '/chip/station' || pathname.startsWith('/admin') || pathname.startsWith('/auth');
 }
 
 export function DailyReminder() {

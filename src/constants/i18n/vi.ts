@@ -6482,6 +6482,12 @@ const vi = {
         "Điểm của bạn (0–100)",
     "jam.ad.judge.average":
         "TB {n} giám khảo: {judge} · chủ đề {theme}",
+    "nav.chip.station":
+        "Trạm",
+    "seo.chipStation.title":
+        "Trạm 9KShip",
+    "seo.chipStation.description":
+        "Nhà chứa phi thuyền của Chip lúc đầu tối và bừa bộn. Chơi game là từng món được sửa: đèn, kính thiên văn, bàn bản đồ sao. Miễn phí, không bán gì.",
     "jam.ad.panel.title":
         "Ban giám khảo",
     "jam.ad.panel.public":

@@ -6480,6 +6480,12 @@ const it: Catalogue = {
         "I tuoi voti (0–100)",
     "jam.ad.judge.average":
         "Media di {n} giudici: {judge} · tema {theme}",
+    "nav.chip.station":
+        "Stazione",
+    "seo.chipStation.title":
+        "Stazione 9KShip",
+    "seo.chipStation.description":
+        "L’hangar della nave di Chip all’inizio è buio e in disordine. Gioca e tutto si ripara: le luci, il telescopio, il tavolo della mappa stellare. Gratis, niente in vendita.",
     "jam.ad.panel.title":
         "Giuria",
     "jam.ad.panel.public":

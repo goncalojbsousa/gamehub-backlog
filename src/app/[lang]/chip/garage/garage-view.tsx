@@ -18,7 +18,7 @@ import { getMeta, readGameStat, setMeta } from '@/src/lib/player/record';
 import { vnDay } from '@/src/lib/player/ids';
 import { ITEMS, ITEM_BY_ID, SNOW_PLOW_GAME, TABS, tabOf, type ItemDef, type Tab } from '@/src/lib/chip-items/catalog';
 import {
-    activeUnlock,
+    chipLayers,
     cleanLoadout,
     DEFAULT_LOADOUT,
     LOADOUT_EVENT,
@@ -31,35 +31,12 @@ import {
     type Loadout,
 } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
+import { Vehicle, type VehicleId } from '@/src/components/chip/vehicle';
+import { conditionText } from './condition';
 import { fill, useGarageCopy, type GarageCopy } from './copy';
 
 const ART = '/brand/chip-items';
 const card = 'rounded-lg border border-border_detail bg-color_sec';
-
-/** The condition of an item in words, with the season's "later" way once the season is over. */
-function conditionText(c: GarageCopy, item: ItemDef, f: ItemFacts): string {
-    const u = activeUnlock(item, f);
-    switch (u.kind) {
-        case 'start':
-            return c.unlock.start;
-        case 'level':
-            return fill(c.unlock.level, { n: u.level });
-        case 'stagePercent':
-            return fill(c.unlock.stagePercent, { n: u.percent });
-        case 'stageDone':
-            return fill(c.unlock.stageDone, { n: u.stage, planet: c.planets[u.stage - 1] });
-        case 'streak':
-            return fill(c.unlock.streak, { n: u.days });
-        case 'games':
-            return fill(c.unlock.games, { n: u.count });
-        case 'bests':
-            return fill(c.unlock.bests, { n: u.count });
-        case 'gameRounds':
-            return fill(c.unlock.gameRounds, { n: u.rounds });
-        case 'season':
-            return fill(c.unlock[u.season], { n: u.need });
-    }
-}
 
 /** The always-open way of a season item, shown under its season condition. */
 function laterText(c: GarageCopy, item: ItemDef, f: ItemFacts): string | null {
@@ -67,58 +44,6 @@ function laterText(c: GarageCopy, item: ItemDef, f: ItemFacts): string | null {
     if (u.kind !== 'season') return null;
     if (f.today > u.until) return null; // already shown as the main condition
     return fill(c.later, { cond: conditionText(c, { ...item, unlock: u.later }, f) });
-}
-
-/**
- * The vehicles approved on 19/12/2026 (PR #195, drawn by tools/brand/9kship/ships.cjs): 9KShip,
- * 9KCar and 9KPlow, one picture per paint in public/brand/chip-items/. Every layer of a vehicle
- * shares its crop `box` (units of the 200 × 240 drawing), so the <img> tags stack exactly:
- * parts behind the hull, the vehicle (9KShip shows its build step until the hull is done),
- * parts in front, then the decal at `decal` (centre x, y and size). Keep in step with GARAGE there.
- */
-const VEHICLE: Record<'9kship' | '9kcar' | 'plow', { box: [number, number, number, number]; decal: [number, number, number] }> = {
-    '9kship': { box: [-6, -8, 212, 236], decal: [44, 176, 15] },
-    '9kcar': { box: [8, 54, 184, 172], decal: [134, 146, 16] },
-    plow: { box: [2, 54, 200, 172], decal: [66, 162, 15] },
-};
-/** Parts drawn behind the ship's hull (the rest sit in front). */
-const PART_BACK = new Set(['part-legs', 'part-solar', 'part-dish', 'part-sunshade', 'part-heat-shield']);
-/** Parts with a layer in front of the hull. */
-const PART_FRONT = new Set(['part-legs', 'part-chute', 'part-lamp', 'part-foil', 'part-filter']);
-
-/** File suffix of a paint ("" for the original "Trắng xanh"). */
-const paintSuffix = (paint: string | null) => (paint && paint !== 'paint-classic' ? `-${paint.replace('paint-', '')}` : '');
-
-function Vehicle({ id, paint, parts, decal, hullBuilt }: { id: keyof typeof VEHICLE; paint: string | null; parts: ItemDef[]; decal: string | null; hullBuilt: number }) {
-    const v = VEHICLE[id];
-    const [x, y, w, h] = v.box;
-    const sx = paintSuffix(paint);
-    // While the hull is still being built (stage 1), 9KShip stands in its yard: 25 / 50 / 75 %.
-    const building = id === '9kship' && hullBuilt < 4;
-    const body = building ? `9kship-build-${Math.max(1, hullBuilt) * 25}${sx}` : `${id}${sx}`;
-    const fitted = id === '9kship' && !building ? parts : [];
-    const layer = (f: string) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={f} src={`${ART}/${f}.svg`} alt="" width={w} height={h} decoding="async" className="absolute inset-0 h-full w-full" />
-    );
-    return (
-        <div className="relative mx-auto w-full max-w-[15rem]" style={{ aspectRatio: `${w} / ${h}` }}>
-            {fitted.filter((p) => PART_BACK.has(p.id)).map((p) => layer(`${p.id}-back`))}
-            {layer(body)}
-            {fitted.filter((p) => PART_FRONT.has(p.id)).map((p) => layer(p.id))}
-            {decal && !building && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    src={`${ART}/${decal}-icon.svg`}
-                    alt=""
-                    width={32}
-                    height={32}
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: `${((v.decal[0] - x) / w) * 100}%`, top: `${((v.decal[1] - y) / h) * 100}%`, width: `${(v.decal[2] / w) * 100}%` }}
-                />
-            )}
-        </div>
-    );
 }
 
 export function GarageView() {
@@ -184,20 +109,10 @@ export function GarageView() {
     // What the stage shows: the loadout, with the item being tried on put in its place.
     const tried = trying ? ITEM_BY_ID.get(trying) : undefined;
     const view: Loadout = tried?.slot ? { ...loadout, [tried.slot]: tried.id } : loadout;
-    const vehicle = (view.vehicle ?? '9kship') as '9kship' | '9kcar' | 'plow';
+    const vehicle = (view.vehicle ?? '9kship') as VehicleId;
     const parts = ITEMS.filter((i) => i.kind === 'shipPart' && (i.stage ?? 1) >= 2 && (owned.has(i.id) || i.id === trying));
     const hullBuilt = ITEMS.filter((i) => i.kind === 'shipPart' && i.stage === 1 && owned.has(i.id)).length;
     const shelf = ITEMS.filter((i) => i.kind === 'display' && (owned.has(i.id) || i.id === trying));
-    const chipLayers: string[] = [];
-    const back = view.back ? ITEM_BY_ID.get(view.back) : undefined;
-    if (back) chipLayers.push(`${back.id}.svg`);
-    chipLayers.push('chip-base.svg');
-    if (back?.strap) chipLayers.push(`${back.id}-strap.svg`);
-    for (const slot of ['neck', 'face', 'head'] as const) {
-        const id = view[slot];
-        if (id && id !== 'scarf-blue') chipLayers.push(`${id}.svg`);
-    }
-
     const list = ITEMS.filter((i) => tabOf(i) === tab);
     const ownedCount = ITEMS.filter((i) => owned.has(i.id)).length;
     const loading = !player?.identity || state === 'loading';
@@ -221,7 +136,7 @@ export function GarageView() {
                     <div className="grid grid-cols-2 bg-gradient-to-b from-sky-100 to-sky-50 dark:from-slate-800 dark:to-slate-900">
                         <figure className="relative m-0 p-2">
                             <div className="relative mx-auto aspect-[196/206] w-full max-w-[15rem]">
-                                {chipLayers.map((f) => (
+                                {chipLayers(view).map((f) => (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img key={f} src={`${ART}/${f}`} alt="" width={196} height={206} decoding="async" className="absolute inset-0 h-full w-full" />
                                 ))}

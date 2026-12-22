@@ -129,6 +129,17 @@ const ACC = {
         icon: '40 62 120 40',
     },
     /** Khăn len đỏ mùa đông ("Mùa Giáng Sinh 2026"): replaces the blue scarf, same cut, knitted stripes. */
+    /** Khăn hành trình (starter kit, doc 75): night blue, a gold hem and the brand star. */
+    'scarf-voyage': {
+        layer: [
+            `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.night}" ${ol()}/>`,
+            `<path d="M124 160L136 157" stroke="${C.gold}" stroke-width="4" stroke-linecap="round"/>`,
+            `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="#4338CA" ${ol()}/>`,
+            `<path d="M58 130Q100 150 142 130" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+            starPath(80, 136, 7.5),
+        ],
+        icon: '50 112 100 70',
+    },
     'scarf-winter': {
         layer: [
             `<path d="M124 130L138 166L124 170L114 136Z" fill="${X.red}" ${ol()}/>`,
@@ -181,6 +192,14 @@ const VEHICLES = require('../9kship/ships.cjs');
 // ─────────────────────────────────────────────────────────────── decals and paints (tile icons)
 const DECAL = {
     'decal-star': [starPath(50, 50, 34)],
+    'decal-ship': [
+        `<circle cx="50" cy="50" r="38" fill="#4338CA" ${ol()}/>`,
+        `<path d="M36 60L26 74L38 70ZM64 60L74 74L62 70Z" fill="${C.orange}" ${ol(2.6)}/>`,
+        `<path d="M50 18Q68 34 64 68H36Q32 34 50 18Z" fill="${C.cream}" ${ol(2.8)}/>`,
+        `<path d="M50 18Q59 26 62 38H38Q41 26 50 18Z" fill="${C.orange}" ${ol(2.6)}/>`,
+        `<circle cx="50" cy="50" r="7.5" fill="${X.sea}" ${ol(2.6)}/>`,
+        `<path d="M44 70L50 82L56 70Z" fill="${C.gold}" ${ol(2.4)}/>`,
+    ],
     'decal-earth': [
         `<circle cx="50" cy="50" r="34" fill="${X.sea}" ${ol()}/>`,
         `<path d="M30 30Q40 26 48 34Q44 44 52 48Q60 58 50 70Q40 66 38 56Q28 50 30 30ZM60 22Q74 28 80 42Q70 44 64 36Q58 32 60 22ZM66 58Q76 56 80 62Q74 74 64 76Q60 68 66 58Z" fill="${X.green}"/>`,
@@ -211,6 +230,15 @@ const DISPLAY = {
         `<circle cx="50" cy="52" r="28" fill="${X.sea}" ${ol()}/>`,
         `<path d="M34 38Q42 34 48 42Q44 50 52 54Q58 62 50 72Q42 68 40 60Q32 54 34 38ZM58 30Q70 36 74 48Q66 48 62 42Q56 38 58 30Z" fill="${X.green}"/>`,
         `<circle cx="50" cy="52" r="28" fill="none" ${ol()}/>`,
+    ],
+    'shelf-logbook': [
+        `<path d="M22 16H74Q80 16 80 22V80Q80 86 74 86H22Z" fill="#4338CA" ${ol()}/>`,
+        `<path d="M30 78H80V84Q80 86 74 86H30Z" fill="${C.cream}" ${ol(2.4)}/>`,
+        `<path d="M32 16V78" stroke="${C.gold}" stroke-width="4"/>`,
+        `<path d="M42 62Q50 40 60 48T72 30" stroke="${C.cream}" stroke-width="3" fill="none" stroke-dasharray="5 5" stroke-linecap="round"/>`,
+        `<circle cx="42" cy="62" r="4.5" fill="${X.sea}" ${ol(2)}/>`,
+        starPath(71, 30, 8),
+        `<path d="M62 86V96L66 92L70 96V86Z" fill="${C.orange}" ${ol(2)}/>`,
     ],
     'shelf-trophy': [
         `<path d="M30 22H70V40Q70 62 50 64Q30 62 30 40Z" fill="${C.gold}" ${ol()}/>`,

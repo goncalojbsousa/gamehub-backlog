@@ -95,7 +95,7 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
     const today = vnDay();
     const started = SEASONAL_EVENTS.filter((e) => today >= e.start);
     const labStarted = today >= ORBIT_LAB_WINDOW.start;
-    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps, chipCareDays, jamTet2027Games, jamChristmas2026Games] = await Promise.all([
+    const [gamesPlayed, personalBests, qualifiedReferrals, seasonal, astroMoments, threeBodySteps, chipCareDays, jamTet2027Games, jamChristmas2026Games, challengeDays] = await Promise.all([
         prisma.playerGameStat.count({ where: { playerId } }),
         prisma.xpLedgerEntry.count({ where: { playerId, eventType: 'PERSONAL_BEST' } }),
         prisma.referral.count({ where: { status: 'QUALIFIED', shareLink: { creatorPlayerId: playerId } } }),
@@ -119,6 +119,8 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         // Docs 70, 73 · the jams' player badges: listed from each jam's first play day (0 before the migration is applied).
         jamGamesOf(playerId, JAM_TET_2027, today),
         jamGamesOf(playerId, JAM_CHRISTMAS_2026, today),
+        // "Chip nhờ" (doc 75): days with the daily challenge done, ever.
+        prisma.playerDay.count({ where: { playerId, challengeDoneAt: { not: null } } }),
     ]);
     // "Mùa Giáng Sinh": chapters done, once the event has started (0 before the migration is applied).
     const signals = today >= SEASON_START ? { loveSeasonChapters: doneCount(await chaptersOfPlayer(playerId).catch(() => [])) } : {};
@@ -129,6 +131,7 @@ export async function badgeStats(playerId: string): Promise<NonNullable<Progress
         qualifiedReferrals,
         astroMoments,
         chipCareDays,
+        challengeDays,
         ...(threeBodySteps === undefined ? {} : { threeBodySteps }),
         ...(jamTet2027Games === undefined ? {} : { jamTet2027Games }),
         ...(jamChristmas2026Games === undefined ? {} : { jamChristmas2026Games }),

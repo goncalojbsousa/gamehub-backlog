@@ -1,9 +1,14 @@
 'use client';
 
 import Link from '@/src/components/locale-link';
+import dynamic from 'next/dynamic';
+import { optional } from '@/src/lib/perf/optional';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { CHIP_PAGES, type ChipPageHref } from '@/src/lib/chip/menu';
+
+/** The level-up screen, on every page of Chip's (doc 75 §9); loads after the page. */
+const LevelUpHost = dynamic(() => optional(import('@/src/components/chip-ask/level-up-host').then((m) => m.LevelUpHost)), { ssr: false });
 
 /**
  * The tab bar of Chip's pages (docs/nghiep-vu/61-menu-cua-chip.md): one row of
@@ -51,6 +56,7 @@ export function ChipTabs({ current, width = 'max-w-[1680px] px-4 lg:px-6 2xl:px-
                     );
                 })}
             </ul>
+            <LevelUpHost />
         </nav>
     );
 }

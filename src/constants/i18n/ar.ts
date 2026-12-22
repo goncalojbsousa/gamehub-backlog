@@ -6480,6 +6480,12 @@ const ar: Catalogue = {
         "درجاتك (0–100)",
     "jam.ad.judge.average":
         "متوسط {n} محكّمين: {judge} · الموضوع {theme}",
+    "nav.chip.station":
+        "المحطة",
+    "seo.chipStation.title":
+        "محطة 9KShip",
+    "seo.chipStation.description":
+        "تبدأ حظيرة سفينة Chip مظلمة وفوضوية. العب لتُصلَح الأشياء: الأضواء والتلسكوب وطاولة خريطة النجوم. مجانًا، ولا شيء للبيع.",
     "jam.ad.panel.title":
         "لجنة التحكيم",
     "jam.ad.panel.public":
