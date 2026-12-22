@@ -6662,6 +6662,8 @@ const ru: Catalogue = {
         "Выбор игроков",
     "jam.award.judges":
         "Выбор жюри",
+    "owngame.g9k-heart-beat.title":
+        "Chip и ритм сердца",
 };
 
 export default ru;

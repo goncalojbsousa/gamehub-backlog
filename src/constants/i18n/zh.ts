@@ -6662,6 +6662,8 @@ const zh: Catalogue = {
         "玩家之选",
     "jam.award.judges":
         "评委之选",
+    "owngame.g9k-heart-beat.title":
+        "Chip 守护心跳",
 };
 
 export default zh;

@@ -6662,6 +6662,8 @@ const en: Catalogue = {
         "Players’ choice",
     "jam.award.judges":
         "Judges’ picks",
+    "owngame.g9k-heart-beat.title":
+        "Chip Keeps the Beat",
 };
 
 export default en;

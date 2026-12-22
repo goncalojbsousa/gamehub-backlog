@@ -6662,6 +6662,8 @@ const hi: Catalogue = {
         "खिलाड़ियों की पसंद",
     "jam.award.judges":
         "निर्णायकों की पसंद",
+    "owngame.g9k-heart-beat.title":
+        "Chip और दिल की धड़कन",
 };
 
 export default hi;

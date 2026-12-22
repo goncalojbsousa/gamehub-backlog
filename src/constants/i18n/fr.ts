@@ -6662,6 +6662,8 @@ const fr: Catalogue = {
         "Choix des joueurs",
     "jam.award.judges":
         "Choix du jury",
+    "owngame.g9k-heart-beat.title":
+        "Chip garde le rythme du cœur",
 };
 
 export default fr;
