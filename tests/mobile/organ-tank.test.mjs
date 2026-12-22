@@ -30,12 +30,14 @@ async function layoutOk(page, label, playing = false) {
     assert.deepEqual(r, { sideways: false, small: [], cut: [], out: [], onBoard: [], together: [] }, label);
 }
 const send = (page, sel, type, id, dx = 0, dy = 0) => page.evaluate(([sel, type, id, dx, dy]) => { const n = document.querySelector(sel), q = n.getBoundingClientRect(); n.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: q.left + q.width / 2 + dx, clientY: q.top + q.height / 2 + dy, bubbles: true, cancelable: true })); }, [sel, type, id, dx, dy]);
+/** Waits for what a hand should do, instead of for a fixed time. */
+const until = (page, what, arg) => page.waitForFunction(what, arg, { timeout: 8000 });
 const state = (page) => page.evaluate(() => { const s = OrganTankNow.state(); return { x: s.tanks.map((t) => t.x), shots: s.shots.length, shields: s.shields.length, rival: s.rival && { x: s.rival.x, y: s.rival.y } }; });
 
 for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: the tank, alone and together, on the ${size.name}`, async () => {
     const browser = await launch(engine);
     try {
-        for (const locale of ['vi-VN', 'en-US']) {
+        await Promise.all(['vi-VN', 'en-US'].map(async (locale) => { // both languages at once: the whole phone suite is close to its time limit on CI
             const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale }), page = await ctx.newPage(), errors = [], rounds = [], outside = [];
             page.on('pageerror', (e) => errors.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(BASE)) outside.push(r.url()); });
             await page.exposeFunction('__round', (x) => rounds.push(x));
@@ -43,20 +45,20 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: the tan
             await page.goto(BASE + '/g/organ-tank/index.html', { waitUntil: 'load' }); await page.waitForTimeout(300); await layoutOk(page, 'home'); assert.deepEqual(rounds, []);
             await page.locator('.cta').click(); await layoutOk(page, 'playing', true); assert.deepEqual(rounds, ['start']); assert.ok(await page.locator('#chipSays').isVisible(), 'Chip says how to drive');
             const [x0] = (await state(page)).x;
-            if (size.hasTouch) { await send(page, '#hands0 .stick', 'pointerdown', 1, -30, 0); await page.waitForTimeout(450); await send(page, '#hands0 .stick', 'pointerup', 1); await send(page, '.act.fire', 'pointerdown', 2); await page.waitForFunction(() => OrganTankNow.state().shots.length > 0); await send(page, '.act.fire', 'pointerup', 2); }
-            else { await page.keyboard.down('a'); await page.waitForTimeout(450); await page.keyboard.up('a'); await page.keyboard.down('Space'); await page.waitForFunction(() => OrganTankNow.state().shots.length > 0); await page.keyboard.up('Space'); }
+            if (size.hasTouch) { await send(page, '#hands0 .stick', 'pointerdown', 1, -30, 0); await until(page, (x) => OrganTankNow.state().tanks[0].x < x - 0.8, x0); await send(page, '#hands0 .stick', 'pointerup', 1); await send(page, '.act.fire', 'pointerdown', 2); await page.waitForFunction(() => OrganTankNow.state().shots.length > 0); await send(page, '.act.fire', 'pointerup', 2); }
+            else { await page.keyboard.down('a'); await until(page, (x) => OrganTankNow.state().tanks[0].x < x - 0.8, x0); await page.keyboard.up('a'); await page.keyboard.down('Space'); await page.waitForFunction(() => OrganTankNow.state().shots.length > 0); await page.keyboard.up('Space'); }
             assert.ok((await state(page)).x[0] < x0 - 0.8, 'the tank drives'); await send(page, '.shieldBtn', 'pointerdown', 3); assert.equal((await state(page)).shields, 1);
             await page.evaluate(() => { OrganTankNow.state().charge = 14; }); await send(page, '#guard', 'pointerdown', 4); assert.ok(await page.evaluate(() => !!OrganTankNow.state().guard), 'the organ defends itself');
             await page.locator('#bPause').click(); await layoutOk(page, 'pause'); await page.locator('.sheet .plain').first().click(); await layoutOk(page, 'notebook'); await page.locator('.sheet .round').click();
             await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); await page.waitForSelector('.sheet .g9kc-result'); await layoutOk(page, 'result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
             await page.locator('.sheet .plain').click(); await page.locator('.two .plain').nth(0).click(); await layoutOk(page, 'team rules'); await page.locator('.cta').click(); await layoutOk(page, 'team', true);
             const a = (await state(page)).x;
-            if (size.hasTouch) { await send(page, '#hands0 .stick', 'pointerdown', 1, -25, 0); await send(page, '#hands1 .stick', 'pointerdown', 2, 25, 0); await page.waitForTimeout(400); } else { await page.keyboard.down('a'); await page.keyboard.down('ArrowRight'); await page.waitForTimeout(400); await page.keyboard.up('a'); await page.keyboard.up('ArrowRight'); }
+            if (size.hasTouch) { await send(page, '#hands0 .stick', 'pointerdown', 1, -25, 0); await send(page, '#hands1 .stick', 'pointerdown', 2, 25, 0); await until(page, (x) => { const t = OrganTankNow.state().tanks; return t[0].x < x[0] - 0.5 && t[1].x > x[1] + 0.5; }, a); } else { await page.keyboard.down('a'); await page.keyboard.down('ArrowRight'); await until(page, (x) => { const t = OrganTankNow.state().tanks; return t[0].x < x[0] - 0.5 && t[1].x > x[1] + 0.5; }, a); await page.keyboard.up('a'); await page.keyboard.up('ArrowRight'); }
             const b = (await state(page)).x; assert.ok(b[0] < a[0] - 0.5 && b[1] > a[1] + 0.5, 'two players, two tanks');
             await page.keyboard.press('Escape'); await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); assert.equal(rounds.at(-1), 'end:undefined', 'no score from a team round');
             await page.locator('.sheet .plain').click(); await page.locator('.two .plain').nth(1).click(); await layoutOk(page, 'duel rules'); await page.locator('.cta').click(); await layoutOk(page, 'duel', true);
-            const r = (await state(page)).rival; if (size.hasTouch) { await send(page, '#hands1 .stick', 'pointerdown', 5, 25, 0); await page.waitForTimeout(400); } else { await page.keyboard.down('ArrowRight'); await page.waitForTimeout(400); await page.keyboard.up('ArrowRight'); }
+            const r = (await state(page)).rival; if (size.hasTouch) { await send(page, '#hands1 .stick', 'pointerdown', 5, 25, 0); await until(page, (x) => OrganTankNow.state().rival.x > x + 0.4, r.x); } else { await page.keyboard.down('ArrowRight'); await until(page, (x) => OrganTankNow.state().rival.x > x + 0.4, r.x); await page.keyboard.up('ArrowRight'); }
             assert.ok((await state(page)).rival.x > r.x + 0.4, 'the captain moves'); assert.deepEqual(errors, []); assert.deepEqual(outside, []); await ctx.close();
-        }
+        }));
     } finally { await browser.close(); }
 });
