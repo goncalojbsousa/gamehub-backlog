@@ -48,23 +48,16 @@ Game mẫu **không lên kệ** Game9K và không phải game tự làm mới; n
 - Tệp zip nhỏ (mục tiêu dưới 50 kB). Trang `/studio/starter-kit` không làm tăng ngân sách tải của các trang khác.
 - Ước lượng: khoảng 1 ngày.
 
-## 5. Bàn giao (22/12/2026, dở dang)
+## 5. Đã làm (22/12/2026)
 
-Phiên đầu dừng giữa chừng vì chủ dự án chuyển mọi phiên sang model khác. Commit "WIP" trên nhánh `claude/studio-starter-kit`.
+- **Bộ mẫu** `kits/starter-html5/`: game Hứng Quả, `host.html`, README song ngữ, CHECKLIST, AGENTS, CLAUDE, LICENSE MIT. `g9k.js` không commit trong thư mục này, chỉ chép từ `public/g/g9k.js` lúc đóng gói.
+- **Đóng gói** `tools/studio/build-starter-kit.mjs`, chạy trước `npm run build`, `npm run dev` và trong workflow Mobile. Ghi `public/downloads/game9k-starter-kit.zip` (21,9 kB, 10 tệp) và bản chơi thử `public/kits/starter-html5/`; cả hai không commit. Không thư viện, build lại ra cùng byte.
+- **Trang** `/studio/starter-kit` (12 ngôn ngữ, có trong sitemap): nút tải zip, liên kết GitHub, bốn lệnh gọi SDK, 3 bước, chơi thử game mẫu trong `host.html`, nội dung bộ mẫu, việc cần làm trước khi gửi. Khung game chỉ tải khi bấm "Chơi thử". JS lần tải đầu 161,5 kB (ngân sách 170 kB). Game mẫu và README chỉ có tiếng Việt và tiếng Anh: trang tiếng Việt mở game tiếng Việt, 11 ngôn ngữ còn lại mở game tiếng Anh.
+- **Liên kết** từ thẻ "Yêu cầu kỹ thuật" ở `/studio/submit` và phần hướng dẫn ở `/studio`.
+- **Middleware** cho Game9K nhúng `/kits/` cùng nguồn, như `/g/`.
+- **Test**: `tests/player/starter-kit.test.ts` (đủ tệp, `g9k.js` giống hệt, không gọi mạng ngoài, MIT, đúng một `roundStart` và một `roundEnd` mỗi lượt, dừng khi ẩn tab, không có trong kho game) và `tests/mobile/starter-kit.test.mjs` (chơi hết một lượt trên 390×844 và 1440×900, `host.html` hiện năm dấu xanh).
+- **Ảnh**: `docs/screenshots/studio-starter-kit/`.
 
-### Đã xong (chưa chạy tsc, lint, test, build)
+Game mẫu không lên kệ, không có trong `own-games.ts`.
 
-- `kits/starter-html5/`: `index.html`, `style.css`, `game.js` (Hứng Quả, 60 giây, chạm/chuột/phím, vẽ theo `devicePixelRatio`, tạm dừng và tắt tiếng khi chuyển tab, tiếng tự tạo bằng Web Audio, có nút tắt nhớ lựa chọn; gọi `loading`, `ready`, `roundStart`, `roundEnd` với chú thích Việt và Anh; dùng bản rỗng nếu thiếu `g9k.js`), `host.html` (khung game + 5 dấu kiểm + nhật ký sự kiện, chuyển `?lang=` cho game), `README.md` song ngữ, `CHECKLIST.md` (theo G9K-1…14), `AGENTS.md`, `CLAUDE.md` trỏ tới `AGENTS.md`, `LICENSE` MIT. `g9k.js` **không** commit trong thư mục kit, chỉ chép vào lúc đóng gói.
-- `tools/studio/build-starter-kit.mjs`: tự viết ZIP (không thư viện), ngày cố định nên build lại ra cùng byte. Ghi `public/downloads/game9k-starter-kit.zip` (đo 21,8 kB, 10 tệp, `g9k.js` giống hệt `public/g/g9k.js`) và bản chơi được `public/kits/starter-html5/` (chỉ 5 tệp chạy). Cả hai trong `.gitignore`. Xuất `kitFiles`, `makeZip`, `readZip`, `crc32`, `buildStarterKit` để test dùng.
-- Chạy script trong `package.json` (`dev`, `build`) và `.github/workflows/mobile.yml` (bước "Starter kit" trước `npx next build`).
-- `src/middleware.ts`: `/kits/` được nhúng cùng nguồn như `/g/` (X-Frame-Options SAMEORIGIN, CSP frame-ancestors 'self').
-
-### Còn dở, việc tiếp theo
-
-1. Trang `/studio/starter-kit` (`src/app/[lang]/studio/starter-kit/`): `page.tsx` theo mẫu `studio/rules/page.tsx`, `copy.ts` theo mẫu `studio/submit/copy.ts` (vi, en + 10 tệp `copy-locales/`). Nội dung: Hero, 3 bước (tải về, sửa thành game của bạn, gửi bài), nút tải `/downloads/game9k-starter-kit.zip`, liên kết GitHub `https://github.com/xuankhanh1612/gamehub-backlog/tree/main/kits/starter-html5`, khung chơi thử `/kits/starter-html5/host.html?lang=<vi|en>` nạp khi bấm (không tải iframe sẵn).
-2. SEO: thêm `studioStarterKit` vào `src/lib/seo/pages.ts` (SEO_PAGES, SEO_PATHS), khoá `seo.studioStarterKit.title/description` vào 12 tệp `src/constants/i18n/*.ts`, đường dẫn vào `SITEMAP_PAGES` (`src/lib/seo/sitemap.ts`).
-3. Liên kết: thêm khoá `kitLink` vào `src/app/[lang]/studio/copy.ts` (vi, en, 10 `copy-locales/`), dùng trong `submit/criteria.tsx` (thẻ "Yêu cầu kỹ thuật") và `studio-guide.tsx`.
-4. `tests/player/english-urls.test.ts`: thêm từ `starter kits html5 downloads host style` vào APPROVED.
-5. Test `tests/player/starter-kit.test.ts` theo §4 (SDK đủ và đúng thứ tự, không địa chỉ mạng ngoài trong mã trừ README/CHECKLIST/AGENTS, LICENSE MIT + dòng bản quyền, zip chứa `g9k.js` giống hệt, zip < 50 kB, đường dẫn tiếng Anh). Test điện thoại `tests/mobile/starter-kit.test.mjs` dùng `launch(engine)`/`ENGINES`: chơi hết lượt ở 390×844 (có thể rút ngắn bằng `page.clock`), `host.html` ghi `round_end`. Thêm `/studio/starter-kit` vào `PAGES` và `BUDGETS` của `tools/perf/budget.mjs`.
-6. Kiểm tra: `rm -rf .next/types && npx tsc --noEmit`, `npm run lint`, `npm run test:player`, `npm run build`, `npm run perf:budget`; chụp trang và game ở 390×844, 1440×900 vào `docs/screenshots/studio-starter-kit/`.
-7. Mở PR vào `main`, không gộp; ghi §6 "Đã làm" thay cho mục này.
+**Còn lại:** trang Hội làm game Tết 2027 chưa có; khi làm trang đó thì thêm liên kết tới `/studio/starter-kit`.

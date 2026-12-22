@@ -44,7 +44,8 @@ const APPROVED = new Set(
     courier display text latin vietnamese licenses fonts index
     taxi head top
     engine
-    forest reveal grid animal shapes word words`.split(/\s+/).filter(Boolean),
+    forest reveal grid animal shapes word words
+    starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

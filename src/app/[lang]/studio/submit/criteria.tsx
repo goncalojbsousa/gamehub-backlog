@@ -25,10 +25,16 @@ export function SubmitCriteria() {
             <section className={ui.card}>
                 <h2 className={`${ui.h3} mb-4`}>{s.techTitle}</h2>
                 <Checklist items={c.need} />
-                <Link href="/studio/rules" className={`${ui.link} mt-3`}>
-                    <Icon name="book" className="h-4 w-4" />
-                    {c.readRules}
-                </Link>
+                <p className="mt-3 flex flex-wrap gap-x-6">
+                    <Link href="/studio/rules" className={ui.link}>
+                        <Icon name="book" className="h-4 w-4" />
+                        {c.readRules}
+                    </Link>
+                    <Link href="/studio/starter-kit" className={ui.link}>
+                        <Icon name="download" className="h-4 w-4" />
+                        {c.kitLink}
+                    </Link>
+                </p>
             </section>
         </aside>
     );

@@ -102,7 +102,8 @@
     showMute();
 
     // ─── Điều khiển: chạm, chuột, phím / Controls: touch, mouse, keys ────────
-    function aim(clientX) { basket.target = clientX; }
+    // Chỉ khi đang chơi: ở màn hình chờ, giỏ đứng yên giữa màn. / Only while playing: on the menu the basket waits in the middle.
+    function aim(clientX) { if (state === 'playing') basket.target = clientX; }
     canvas.addEventListener('pointerdown', function (e) { aim(e.clientX); });
     canvas.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.buttons) aim(e.clientX); });
     var keys = {};

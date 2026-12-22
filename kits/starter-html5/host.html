@@ -26,6 +26,7 @@
         .ok .dot { background: #16a34a; }
         .bad .dot { background: #dc2626; }
         .log { flex: 1; min-height: 120px; overflow: auto; margin: 0; padding: 8px; border-radius: 10px; background: #0f172a; color: #e2e8f0; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; list-style: none; }
+        @media (max-width: 759px) { .log { flex: none; height: 160px; } }
         .log li { white-space: pre-wrap; word-break: break-word; }
         .log .err { color: #fca5a5; }
         button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #f97316; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
