@@ -14,11 +14,14 @@ import { ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
 const SHOTS = process.env.JAM_SHOTS || '';
 const NOW = Number.isFinite(Date.parse(process.env.G9K_JAM_DEMO ?? '')) ? Date.parse(process.env.G9K_JAM_DEMO) : Date.now();
 const JAMS = [
-    { slug: 'christmas-2026', dont: 'Kinh Thánh', opens: '2026-12-23T08:00:00+07:00', closes: '2027-01-04T23:59:59+07:00', plays: '2027-01-08T00:00:00+07:00', ends: '2027-01-19T00:00:00+07:00' },
-    { slug: 'lunar-new-year-2027', dont: 'Bầu cua', opens: '2027-01-05T00:00:00+07:00', closes: '2027-01-24T23:59:59+07:00', plays: '2027-01-30T00:00:00+07:00', ends: '2027-02-13T00:00:00+07:00' },
+    { slug: 'christmas-2026', dont: 'Kinh Thánh', opens: '2026-12-23T08:00:00+07:00', closes: '2027-01-04T23:59:59+07:00', plays: '2027-01-08T00:00:00+07:00', ends: '2027-01-19T00:00:00+07:00', results: '2027-01-23T00:00:00+07:00' },
+    { slug: 'lunar-new-year-2027', dont: 'Bầu cua', opens: '2027-01-05T00:00:00+07:00', closes: '2027-01-24T23:59:59+07:00', plays: '2027-01-30T00:00:00+07:00', ends: '2027-02-13T00:00:00+07:00', results: '2027-02-20T00:00:00+07:00' },
 ];
-const phaseOf = (j) => (NOW < Date.parse(j.opens) ? 'soon' : NOW <= Date.parse(j.closes) ? 'open' : NOW < Date.parse(j.plays) ? 'review' : NOW < Date.parse(j.ends) ? 'play' : 'after');
-const onHome = JAMS.find((j) => phaseOf(j) === 'play') ?? JAMS.find((j) => phaseOf(j) === 'open') ?? null;
+const phaseOf = (j) => (NOW < Date.parse(j.opens) ? 'soon' : NOW <= Date.parse(j.closes) ? 'open' : NOW < Date.parse(j.plays) ? 'review' : NOW < Date.parse(j.ends) ? 'play' : NOW < Date.parse(j.results) ? 'judging' : 'results');
+// Results need publishing, which only the demo pretends; its card and winners stay 14 days (7 for the player prizes).
+const DEMO = Boolean(process.env.G9K_JAM_DEMO);
+const fresh = (j, days) => DEMO && phaseOf(j) === 'results' && NOW < Date.parse(j.results) + days * 86_400_000;
+const onHome = JAMS.find((j) => phaseOf(j) === 'play') ?? JAMS.find((j) => fresh(j, 14)) ?? JAMS.find((j) => phaseOf(j) === 'open') ?? null;
 
 /** Links and buttons of `scope` under 44px, except links inside a sentence. */
 const smallTargets = (page, scope) =>
@@ -45,8 +48,10 @@ for (const engine of ENGINES) {
                     assert.ok((await sideways(page)) <= 1, `${phone.name}: sideways scroll`);
                     assert.deepEqual(await smallTargets(page, 'main'), [], `${phone.name}: targets under 44px`);
                     const text = await page.locator('main').innerText();
-                    assert.ok(!/Điểm \d/.test(text), 'no score before the results day');
                     const phase = phaseOf(jam);
+                    const grid = (await page.locator('#jam-grid').allInnerTexts()).join('\n');
+                    if (phase === 'results' && DEMO) assert.ok(/Điểm \d/.test(grid) && /Giải Nhất/.test(grid) && /phiếu/.test(grid), 'scores, winners and votes');
+                    else assert.ok(!/Điểm \d|🏆|phiếu/.test(grid), 'no score, winner or vote count before the results day');
                     if (phase === 'soon' || phase === 'open') {
                         assert.ok(text.includes(jam.dont) && text.includes('Gửi game dự hội'), 'rules and studio button');
                         assert.equal(await page.locator(`main a[href="/studio/submit?jam=${jam.slug}"]`).count(), 1, 'submit link carries the slug');
@@ -73,7 +78,46 @@ for (const engine of ENGINES) {
                 const box = await card.boundingBox();
                 assert.ok(box.height >= 44 && box.height <= 130, `card ${box.height}px tall: games stay on the first screen`);
             }
+            // §6: the winners' own cards, straight into their games.
+            const winners = page.getByTestId('home-jam-winners').locator('a');
+            assert.equal(await winners.count() > 0, JAMS.some((j) => fresh(j, 14)));
+            if (await winners.count()) {
+                assert.match(await winners.first().innerText(), /Giải Nhất/);
+                assert.match(await winners.first().getAttribute('href'), /^\/play\//);
+            }
             assert.ok((await sideways(page)) <= 1);
+            assert.deepEqual(errors, []);
+            await context.close();
+        } finally {
+            await browser.close();
+        }
+    });
+
+    test(`${engine}: the studio page shows its awards and a private trial link`, async () => {
+        const browser = await launch(engine);
+        try {
+            const { page, context, errors } = await phonePage(browser, PHONES[0]);
+            const id = '33333333-3333-4333-8333-333333333333';
+            await page.route('**/api/auth/session', (r) => r.fulfill({ json: { user: { id: '22222222-2222-4222-8222-222222222222', name: 'Studio' }, expires: '2099-01-01T00:00:00.000Z' } }));
+            const game = { id, title: 'Gói quà cho bà', category: 'puzzle', status: 'IN_QA', reviewerNote: null, submittedAt: '2026-12-28T00:00:00.000Z', waitingDays: 1, eta: null, canResubmit: false, canWithdraw: false, gameSlug: null, stage: null, live: false, failedGates: [], ruleCodes: [], messages: 0, canMessage: false };
+            await page.route(/\/api\/studio(\?.*)?$/, (r) =>
+                r.fulfill({ json: { studios: [{ id: '11111111-1111-4111-8111-111111111111', name: 'Giấy Gói Studio', contactEmail: 'a@example.com', status: 'ACTIVE', role: 'MEMBER', submissions: [game], claims: [], signer: null, expert: { briefs: [], decisions: [], changes: [] }, jamAwards: [{ jam: 'christmas-2026', award: 'first', game: 'Gói quà cho bà' }] }] } }),
+            );
+            await open(page, '/studio');
+            const award = page.getByRole('link', { name: /Hội làm game Giáng Sinh 2026 · Giải Nhất · Gói quà cho bà/ });
+            await award.waitFor({ timeout: 10_000 });
+            assert.equal(await award.getAttribute('href'), '/jams/christmas-2026');
+            const trial = page.getByRole('link', { name: 'Chơi thử riêng' });
+            assert.equal(await trial.getAttribute('href'), `/studio/preview/${id}`);
+            assert.ok((await trial.boundingBox()).height >= 43.5);
+            assert.ok((await sideways(page)) <= 1);
+            if (SHOTS) {
+                await award.evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' }));
+                await page.screenshot({ path: path.join(SHOTS, 'studio-awards-320.png') });
+            }
+            // Nobody signed in reaches the game through the link: the server sends them to sign in.
+            const res = await context.request.get(`${page.url().split('/studio')[0]}/studio/preview/${id}`, { maxRedirects: 0 });
+            assert.match(await res.text(), /auth\/sign-in/);
             assert.deepEqual(errors, []);
             await context.close();
         } finally {

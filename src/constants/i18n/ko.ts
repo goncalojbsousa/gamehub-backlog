@@ -6654,6 +6654,14 @@ const ko: Catalogue = {
         "심사위원은 모든 쌍을 비교하기 전까지 ‘게임 A’, ‘게임 B’만 봐요. 바꾼 뒤에는 점수를 다시 계산하세요.",
     "jam.ad.panel.pairs":
         "{n}쌍 비교",
+    "jam.award.first":
+        "1등상",
+    "jam.award.data":
+        "플레이어가 가장 아낀 게임",
+    "jam.award.votes":
+        "플레이어의 선택",
+    "jam.award.judges":
+        "심사위원 선정",
 };
 
 export default ko;

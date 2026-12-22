@@ -31,6 +31,8 @@ const StudioMembers = dynamic(() => import('./studio-members').then((m) => m.Stu
 // G2 · inbox and how to be told (doc 55), after the studio list arrives.
 const StudioNotices = dynamic(() => import('./studio-notices').then((m) => m.StudioNotices));
 import { useStudioCopy } from './copy';
+import { TryLink } from './try-link';
+import { AWARD_KEYS, findJam, jamPath } from '@/src/lib/jams/rules';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
 
@@ -174,6 +176,21 @@ export function StudioView() {
                                     )}
                                 </div>
                                 {s.role === 'OWNER' && s.status === 'ACTIVE' && <StudioEdit studio={s} onSaved={() => void load()} />}
+                                {s.jamAwards?.length ? (
+                                    <ul aria-label={c.awardsTitle} className="mt-4 flex flex-wrap gap-2">
+                                        {s.jamAwards.flatMap((a) => {
+                                            const jam = findJam(a.jam);
+                                            return jam ? [{ ...a, jam }] : [];
+                                        }).map((a) => (
+                                            <li key={`${a.jam.slug}-${a.award}`}>
+                                                <Link href={jamPath(a.jam)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-amber-400 bg-amber-100 px-4 py-1 text-sm font-semibold text-stone-900 hover:bg-amber-200">
+                                                    <span aria-hidden="true">🏆</span>
+                                                    {t(a.jam.copy.name)} · {t(AWARD_KEYS[a.award])} · {a.game}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                ) : null}
                                 <Tally statuses={s.submissions.map((g) => g.status)} />
 
                                 {s.submissions.length === 0 ? (
@@ -207,7 +224,7 @@ export function StudioView() {
                                                 )}
                                                 <RuleChips codes={g.ruleCodes} label={c.rulesCited} />
                                                 {g.reviewerNote && <Note label={t('studio.note')}>{g.reviewerNote}</Note>}
-                                                {((g.gameSlug && g.status === 'APPROVED') || g.canResubmit || g.canWithdraw) && (
+                                                {((g.status !== 'WITHDRAWN' && s.status === 'ACTIVE') || (g.gameSlug && g.status === 'APPROVED') || g.canResubmit || g.canWithdraw) && (
                                                     <div className="mt-3 flex flex-wrap items-center gap-2">
                                                         {g.gameSlug && g.status === 'APPROVED' && (
                                                             <>
@@ -237,6 +254,7 @@ export function StudioView() {
                                                                 )}
                                                             </>
                                                         )}
+                                                        {s.status === 'ACTIVE' && g.status !== 'WITHDRAWN' && <TryLink id={g.id} />}
                                                         {g.canResubmit && (
                                                             <Link href={`/studio/submit?id=${g.id}`} className={ui.primary}>
                                                                 {t(g.status === 'REJECTED' ? 'studio.resubmitOnce' : 'studio.resubmit')}

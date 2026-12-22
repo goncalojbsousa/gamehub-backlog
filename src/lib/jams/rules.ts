@@ -269,6 +269,65 @@ export function jamScores(entries: readonly JamMetrics[], minPlayers: number): J
     });
 }
 
+/**
+ * §6, §6a · The awards. first: highest jam score. data ("Người chơi thương nhất"): highest data score.
+ * votes ("Người chơi chọn"): most valid votes. judges ("Giám khảo chọn"): the two highest judges' marks
+ * of all, under the player threshold too. One game may hold several awards (owner, 22/12/2026).
+ */
+export const JAM_AWARDS = ['first', 'data', 'votes', 'judges'] as const;
+export type JamAward = (typeof JAM_AWARDS)[number];
+export const AWARD_KEYS = { first: 'jam.award.first', data: 'jam.award.data', votes: 'jam.award.votes', judges: 'jam.award.judges' } as const;
+const JUDGES_PICKS = 2;
+
+export interface AwardEntry {
+    id: string;
+    ranked: boolean;
+    finalScore: number | null;
+    metricsScore: number | null;
+    judgeScore: number | null;
+    themeScore: number | null;
+    votes: number;
+}
+
+/** Ties: the higher jam score, then the judges, the theme, and last the id, so everyone always sees the same winners. */
+export function jamAwards(entries: readonly AwardEntry[]): Map<string, JamAward[]> {
+    const won = new Map<string, JamAward[]>();
+    const best = (list: readonly AwardEntry[], value: (e: AwardEntry) => number | null) =>
+        [...list]
+            .filter((e) => (value(e) ?? 0) > 0)
+            .sort(
+                (a, b) =>
+                    value(b)! - value(a)! ||
+                    (b.finalScore ?? -1) - (a.finalScore ?? -1) ||
+                    (b.judgeScore ?? -1) - (a.judgeScore ?? -1) ||
+                    (b.themeScore ?? -1) - (a.themeScore ?? -1) ||
+                    a.id.localeCompare(b.id),
+            );
+    const give = (e: AwardEntry | undefined, award: JamAward) => e && won.set(e.id, [...(won.get(e.id) ?? []), award]);
+    const ranked = entries.filter((e) => e.ranked);
+    give(best(ranked, (e) => e.finalScore)[0], 'first');
+    give(best(ranked, (e) => e.metricsScore)[0], 'data');
+    give(best(entries, (e) => e.votes)[0], 'votes');
+    for (const e of best(entries, (x) => x.judgeScore).slice(0, JUDGES_PICKS)) give(e, 'judges');
+    return won;
+}
+
+/** Winners first (in the order of the awards), everything else after, as it was. */
+export function awardOrder<T>(items: readonly T[], awardsOf: (item: T) => readonly JamAward[]): T[] {
+    const rank = (x: T) => Math.min(JAM_AWARDS.length, ...awardsOf(x).map((a) => JAM_AWARDS.indexOf(a)));
+    return [...items].sort((a, b) => rank(a) - rank(b));
+}
+
+const HOME_DAYS: Record<JamAward, number> = { first: 14, data: 7, votes: 7, judges: 0 };
+
+/** §6 · Winners with a card on the home page: 14 days for the first prize, 7 for the two player prizes, from the day the results are out. */
+export function winnersOnHome<T extends { awards: readonly JamAward[] }>(now: Date, jam: JamRules, publishedOn: string, winners: readonly T[]): T[] {
+    const from = publishedOn > jam.resultsOn ? publishedOn : jam.resultsOn;
+    const today = vnDayOf(now);
+    if (today < from) return [];
+    return awardOrder(winners.filter((w) => w.awards.some((a) => today < dayAfter(from, HOME_DAYS[a]))), (w) => w.awards);
+}
+
 /** "12 phút" style minutes for the public board (rounded, at least 1 once anyone played). */
 export function minutesOf(ms: number): number {
     return ms <= 0 ? 0 : Math.max(1, Math.round(ms / 60_000));

@@ -6654,6 +6654,14 @@ const pt: Catalogue = {
         "O júri só vê “Jogo A” e “Jogo B” até comparar todos os pares. Depois de mudar, calcule as notas de novo.",
     "jam.ad.panel.pairs":
         "{n} pares comparados",
+    "jam.award.first":
+        "Primeiro prêmio",
+    "jam.award.data":
+        "Favorito dos jogadores",
+    "jam.award.votes":
+        "Escolha dos jogadores",
+    "jam.award.judges":
+        "Escolha do júri",
 };
 
 export default pt;

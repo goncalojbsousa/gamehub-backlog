@@ -6654,6 +6654,14 @@ const en: Catalogue = {
         "Judges only see “Game A” and “Game B” until they have compared every pair. After a change, compute the scores again.",
     "jam.ad.panel.pairs":
         "{n} pairs compared",
+    "jam.award.first":
+        "First prize",
+    "jam.award.data":
+        "Players’ favourite",
+    "jam.award.votes":
+        "Players’ choice",
+    "jam.award.judges":
+        "Judges’ picks",
 };
 
 export default en;

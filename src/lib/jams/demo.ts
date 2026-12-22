@@ -1,10 +1,12 @@
 /**
  * The jam pages at another moment, without a database, for screenshots and phone tests:
  * G9K_JAM_DEMO=<instant> (e.g. 2026-12-23T09:00:00+07:00) at build and at start. Never read on
- * Vercel. During the play window an empty grid is filled with made-up entries (titles, studios and
+ * Vercel. From the play window on an empty grid is filled with made-up entries (titles, studios and
  * numbers are invented; the covers are Game9K's own game covers).
  */
 import type { JamCard } from './server';
+import type { JamResults } from './awards';
+import { jamAwards, type JamRules } from './rules';
 
 const demoInstant = (): number => (process.env.VERCEL === '1' ? NaN : Date.parse(process.env.G9K_JAM_DEMO ?? ''));
 
@@ -38,6 +40,9 @@ const SAMPLE: Record<string, Array<[string, string]>> = {
     ],
 };
 
+const DEMO_SCORES = [71.5, 64.2, 88.4, 52.1, null, null, 79.3, 47.8] as const;
+
+/** Scores are filled in; the pages show them only from the results day. */
 export function demoCards(slug: string): JamCard[] {
     return (SAMPLE[slug] ?? []).map(([title, studio], i) => ({
         id: `demo-${i + 1}`,
@@ -49,7 +54,30 @@ export function demoCards(slug: string): JamCard[] {
         category: GENRES[i],
         players: [412, 268, 191, 150, 97, 64, 233, 120][i],
         avgPlayMs: [540, 380, 720, 300, 240, 420, 660, 280][i] * 1000,
-        finalScore: null,
-        ranked: false,
+        finalScore: DEMO_SCORES[i],
+        ranked: DEMO_SCORES[i] !== null,
     }));
+}
+
+/** Made-up results over the sample games, as if published on the results day. */
+export function demoWinners(jam: JamRules): JamResults {
+    const cards = demoCards(jam.slug);
+    const marks = cards.map((c, i) => ({
+        id: c.id,
+        ranked: c.players >= jam.minPlayers,
+        finalScore: c.players >= jam.minPlayers ? DEMO_SCORES[i] : null,
+        metricsScore: c.players >= jam.minPlayers ? [66, 58, 81, 44, 0, 0, 90, 39][i] : null,
+        judgeScore: [82, 74, 88, 70, 91, 86, 77, 68][i],
+        themeScore: [85, 70, 90, 65, 88, 92, 72, 80][i],
+        votes: [96, 31, 74, 12, 18, 9, 40, 15][i],
+    }));
+    const won = jamAwards(marks);
+    return {
+        publishedOn: jam.resultsOn,
+        votes: Object.fromEntries(marks.map((m) => [m.id, m.votes])),
+        winners: cards.flatMap((c) => {
+            const awards = won.get(c.id);
+            return awards ? [{ entryId: c.id, gameSlug: c.gameSlug, title: c.title, image: c.image, studioId: '', studio: c.studio, awards }] : [];
+        }),
+    };
 }
