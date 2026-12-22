@@ -409,5 +409,6 @@ export function softLaunchWindow(trialDay: string, today: string): { from: strin
 export const ERROR_CODES = [
     'unauthorized', 'forbidden', 'not_found', 'invalid', 'locked', 'order', 'evidence', 'devices', 'stop_rule',
     'not_ready', 'signed', 'code', 'mail', 'conflict', 'thresholds', 'same_person', 'open_change', 'verified', 'expand', 'approved', 'sample',
+    'build_needed', 'build_changed',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];

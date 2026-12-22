@@ -6524,6 +6524,94 @@ const en: Catalogue = {
         "Christmas Jam9K market stroll",
     "badge.jamMarketXmas.desc":
         "Finish one round in {target} different games of the Christmas 2026 Game Jam.",
+    "xp.view.knowledge":
+        "Fact checks",
+    "xp.err.build_needed":
+        "This game is hosted elsewhere: add its version and build hash.",
+    "xp.err.build_changed":
+        "The game now runs a different build from this form. Open a new form for the current build.",
+    "kc.badge.title":
+        "Fact-checked",
+    "kc.badge.what":
+        "An expert compared the facts in this game with reliable sources. Statements checked: {n}.",
+    "kc.badge.counts":
+        "Correct: {ok} · Correct but could be clearer: {clarify} · No source yet: {none}",
+    "kc.badge.who":
+        "{who} · {date} · version {v}",
+    "kc.badge.sources":
+        "Sources used ({n})",
+    "kc.badge.more":
+        "See all fact-checked games",
+    "kc.badge.shelf":
+        "An expert compared the facts in these games with reliable sources.",
+    "kc.form.new":
+        "New fact check",
+    "kc.form.create":
+        "Open a form for the current build",
+    "kc.form.external":
+        "Game hosted elsewhere",
+    "kc.form.none":
+        "No forms yet.",
+    "kc.form.pick":
+        "Pick a form, or open a new one.",
+    "kc.form.st.DRAFT":
+        "Draft",
+    "kc.form.st.SIGNED":
+        "Signed",
+    "kc.form.st.SUPERSEDED":
+        "Replaced",
+    "kc.form.stale":
+        "New build, needs a new check",
+    "kc.form.live":
+        "The label is showing on the game page.",
+    "kc.form.total":
+        "Statements checked: {n}",
+    "kc.form.count.correctCount":
+        "Correct",
+    "kc.form.count.clarifyCount":
+        "Could be clearer",
+    "kc.form.count.wrongCount":
+        "Wrong",
+    "kc.form.count.unsourcedCount":
+        "No source yet",
+    "kc.form.sources":
+        "Sources, one per line: Name | https://…",
+    "kc.form.badLines":
+        "Could not read line: {lines}. Each line needs a name and an https link.",
+    "kc.form.note":
+        "Note for the game's makers (not public)",
+    "kc.form.verdict":
+        "Verdict",
+    "kc.form.v.PENDING":
+        "Not decided",
+    "kc.form.v.PASS":
+        "Pass",
+    "kc.form.v.FAIL":
+        "Fail",
+    "kc.form.v.NOT_NEEDED":
+        "Not needed",
+    "kc.form.problem.verdict":
+        "Choose a verdict.",
+    "kc.form.problem.wrong":
+        "It cannot pass while a statement is wrong.",
+    "kc.form.problem.empty":
+        "Enter how many statements you checked.",
+    "kc.form.problem.sources":
+        "Add at least one source.",
+    "kc.form.problem.note":
+        "A fail needs a note of at least 10 characters: what is wrong and how to fix it.",
+    "kc.form.problem.notNeeded":
+        "Not needed means the game states no facts: leave every count at 0.",
+    "kc.form.save":
+        "Save form",
+    "kc.form.saved":
+        "Saved.",
+    "kc.form.attest":
+        "I compared every statement with its source myself. An AI review is only preparation.",
+    "kc.form.sign":
+        "Email me a signing code",
+    "kc.form.signed":
+        "Form signed.",
 };
 
 export default en;
