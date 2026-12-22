@@ -6534,6 +6534,8 @@ const zh: Catalogue = {
         "圣诞季",
     "nav.pin.tet":
         "春节",
+    "card.smooth":
+        "在你的设备上运行流畅",
     "xp.view.knowledge":
         "知识核查",
     "xp.err.build_needed":

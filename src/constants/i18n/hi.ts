@@ -6534,6 +6534,8 @@ const hi: Catalogue = {
         "क्रिसमस का मौसम",
     "nav.pin.tet":
         "चंद्र नव वर्ष",
+    "card.smooth":
+        "आपके डिवाइस पर आराम से चलता है",
     "xp.view.knowledge":
         "तथ्य जाँच",
     "xp.err.build_needed":

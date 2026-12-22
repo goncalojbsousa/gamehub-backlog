@@ -73,6 +73,25 @@
     var MAX_STARS = TASKS.reduce(function (a, q) { return a + q.stars; }, 0);
     // The dropper: a lab tool that feeds the drop by itself. Bought with biomass, for this drop only.
     var DROPPER = { every: 4, power: [0, 1, 2, 4, 6, 8, 10], cost: [300, 9000, 2.5e5, 8e6, 3e8, 1e10] };
+    // The lab bench: five real tools, bought only with biomass (the fifth is the dropper above, shown as an automatic
+    // pipette). The first step of the microscope is cheap on purpose. A lens stays for good; the rest is set up anew in each drop.
+    var LAB = { scope: [60, 8000, 4e5], heat: [30000, 2e7, 5e9], uv: [1.5e5, 5e7], spin: [1e6, 1e9] };
+    // Incubator, in °C: from, to = grows best; hot = where doc 74b, section 21, has a source for "stops growing or dies".
+    // 0 means no such number was found: that kind only slows down and never dwindles. A single number is taken as ±2.
+    var HEAT = { min: 10, max: 45, room: 20, every: 8, bonus: [0, 0.25, 0.4, 0.5] };
+    var WARM = { bacteria: [25, 30, 37], algae: [25, 28, 39], paramecium: [28, 31, 37], cyano: [23, 35, 42], phage: [25, 30, 37], euglena: [29, 32, 0], amoeba: [20, 24, 0], rotifer: [18, 22, 0], didinium: [25, 29, 0], tardigrade: [18, 22, 37] };
+    // Experiments: one sentence, one thing to do, the result at once on the bench. Short chapters, easy first; a later one
+    // uses what an earlier one showed. They may be done in any order, give nothing but the result, and never expire.
+    var TRIALS = [
+        { id: 'lens', chapter: 0, tool: 'scope' }, { id: 'drop', chapter: 0, tool: 'drip' },
+        { id: 'warm', chapter: 1, tool: 'heat' }, { id: 'both', chapter: 1, tool: 'heat', after: 'warm' },
+        { id: 'closer', chapter: 2, tool: 'scope', after: 'lens' }, { id: 'sink', chapter: 2, tool: 'spin', after: 'closer' },
+        { id: 'flash', chapter: 3, tool: 'uv' }, { id: 'more', chapter: 3, tool: 'uv', after: 'flash' },
+    ];
+    // UV: the share of groups a dose kills and the mutations it brings among the rest (numbers of the game).
+    var UV = { low: { level: 1, kill: 0.1, mutations: 1 }, high: { level: 2, kill: 0.5, mutations: 6 } };
+    var SPIN_WITH = ['algae', 'cyano']; // down in the second layer: a chain is long but only about 4 µm wide (doc 74b, section 23)
+    var SPIN = [2, 3, 4]; // zygotes in the next cross, by level: cleaner algae, more young to choose from, never rarer ones
     // Moments of real science open by features SEEN in the notebook: earned, never bought or spent.
     var HISTORY = ['leeuwenhoek', 'pasteur', 'mendel', 'koch', 'winogradsky', 'phage', 'gause', 'luria', 'margulis', 'herron'], HISTORY_STEP = 4;
     // Carrying capacity: the fuller the drop, the slower it grows. Each new group costs x(1 + (n/ROOM)^2):
@@ -101,6 +120,7 @@
 
     function freshBreed() { return { strains: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], pair: null, left: 0, kids: null, chart: [], first: '', conj: 0, joined: 0 }; }
     function freshDrop(state, habitat) {
+        if (state.lab) { state.lab.heat = 0; state.lab.on = 0; state.lab.temp = HEAT.room; state.lab.warm = 0; state.lab.uv = 0; state.lab.spin = 0; state.lab.clean = 0; }
         if (state.breed) { state.breed.pair = null; state.breed.left = 0; state.breed.conj = 0; state.breed.joined = 0; } // strains stay, a cross under way does not
         state.habitat = habitat;
         state.bio = 0; state.total = 0; state.time = 0;
@@ -113,7 +133,7 @@
         return state;
     }
     function fresh() {
-        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0), spotted: {}, papers: {}, breed: freshBreed() }, 'pond');
+        return freshDrop({ v: 2, cysts: 0, drops: 0, best: 0, bestBy: {}, seen: zeros(IDS, 0), seenTraits: zeros(IDS, 0), seenWater: zeros(IDS, 0), seenMany: zeros(IDS, 0), spotted: {}, papers: {}, breed: freshBreed(), lab: { scope: 0, heat: 0, on: 0, temp: HEAT.room, warm: 0, uv: 0, spin: 0, clean: 0, done: {} } }, 'pond');
     }
 
     function habitat(id) { for (var i = 0; i < HABITATS.length; i++) if (HABITATS[i].id === id) return HABITATS[i]; return HABITATS[0]; }
@@ -146,9 +166,9 @@
         return i === j || !b.strains[i] || !b.strains[j] ? 'pair' : '';
     }
     function cross(state, i, j) { if (crossBlock(state, i, j)) return false; state.breed.pair = [i, j]; state.breed.left = BREED.seconds; return true; }
-    function young(a, b, random) {
+    function young(a, b, random, count) {
         var out = [];
-        for (var z = 0; z < BREED.zygotes; z++) {
+        for (var z = 0; z < (count || BREED.zygotes); z++) {
             var four = [[], [], [], []];
             for (var g = 0; g < BREED.genes; g++) {
                 var from = [a, a, b, b]; // meiosis: two and two, in random order, each gene by itself
@@ -190,7 +210,7 @@
         if (b.left > 0) {
             b.left = Math.max(0, b.left - dt);
             if (!b.left && b.pair) {
-                b.kids = young(b.strains[b.pair[0]], b.strains[b.pair[1]], random);
+                b.kids = young(b.strains[b.pair[0]], b.strains[b.pair[1]], random, zygotes(state)); state.lab.clean = 0;
                 var sum = b.kids.map(goodGenes); b.chart.push([Math.round(sum.reduce(function (a, n) { return a + n; }, 0) / sum.length * 100) / 100, Math.max.apply(null, sum)]); if (b.chart.length > 12) b.chart.shift();
                 out.push({ type: 'young' });
             }
@@ -208,6 +228,7 @@
         m *= 1 + CYST_BONUS * state.cysts;
         if (id === 'algae') m *= 1 + BREED.algae * (bestStrain(state) - 1);
         if (id === 'paramecium' && state.breed.joined) m *= 1 + BREED.paramecium;
+        m *= warmth(state, id);
         if (s.eats) m *= fedOn(state, s.eats);
         if (hasHunter(state, id)) m *= 1 + RECYCLE * fedOn(state, id);
         return m;
@@ -270,6 +291,49 @@
         var q = task(state); if (!q || q.done < q.of) return null;
         state.stars += q.stars; state.task++; return q;
     }
+    function labCost(state, tool) { var c = LAB[tool][state.lab[tool]]; return c === undefined ? null : c; }
+    function buyLab(state, tool) {
+        var price = labCost(state, tool); if (price === null || state.bio < price) return false;
+        state.bio -= price; state.lab[tool]++; if (tool === 'heat') state.lab.on = 1; return true;
+    }
+    /** The next experiment of the whole bench, or of one tool; null when all are done. */
+    function trial(state, tool) { return TRIALS.filter(function (q) { return !state.lab.done[q.id] && (!tool || q.tool === tool); })[0] || null; }
+    /** Has it just worked? power: the lens in use now; dose: the UV flash just given. */
+    function tried(state, id, power, dose) {
+        switch (id) {
+            case 'lens': return power === 40; case 'closer': return power === 400;
+            case 'drop': return state.dropper > 0;
+            case 'warm': return state.n.algae > 0 && warmth(state, 'algae') > 1;
+            case 'both': return state.n.algae > 0 && state.n.paramecium > 0 && warmth(state, 'algae') > 1 && warmth(state, 'paramecium') > 1;
+            case 'sink': return !!state.lab.clean;
+            case 'flash': return dose === 'low'; case 'more': return dose === 'high';
+        }
+        return false;
+    }
+    /** Is this kind too hot now? Only where a source says so. */
+    function overheated(state, id) { return !!state.lab.on && WARM[id][2] > 0 && state.lab.temp >= WARM[id][2]; }
+    /** What the incubator does to one kind: x1 when off, best inside its range, slower on both sides. */
+    function warmth(state, id) {
+        if (!state.lab.on || !state.lab.heat) return 1;
+        var w = WARM[id], t = state.lab.temp;
+        if (t >= w[0] && t <= w[1]) return 1 + HEAT.bonus[state.lab.heat];
+        if (overheated(state, id)) return 0.2;
+        return t < w[0] ? Math.max(0.5, 1 - 0.05 * (w[0] - t)) : Math.max(0.3, 1 - 0.1 * (t - w[1]));
+    }
+    function setHeat(state, on, temp) { if (!state.lab.heat) return false; state.lab.on = on ? 1 : 0; state.lab.temp = Math.max(HEAT.min, Math.min(HEAT.max, Math.round(temp))); state.lab.warm = 0; return true; }
+    /** Groups a dose would kill in each kind. One group of every kind always lives on. */
+    function uvLoss(state, dose) { var out = {}; IDS.forEach(function (id) { var n = state.n[id]; if (n > 1) out[id] = Math.min(n - 1, Math.ceil(n * UV[dose].kill)); }); return out; }
+    /** One flash: fewer cells, more mutations among the rest, drawn with the same odds as always. */
+    function flash(state, dose, random) {
+        if (!UV[dose] || state.lab.uv < UV[dose].level || groups(state) < 5) return null;
+        var lost = uvLoss(state, dose), n = 0, out = [], i;
+        Object.keys(lost).forEach(function (id) { state.n[id] -= lost[id]; n += lost[id]; });
+        for (i = 0; i < UV[dose].mutations; i++) out.push(mutate(state, random));
+        return { lost: n, events: out };
+    }
+    /** A gentle spin takes the big cells out, a faster one brings the algae down and leaves bacteria in the water. */
+    function spin(state) { if (!state.lab.spin || state.lab.clean || state.n.algae < BREED.grown || busy(state) || state.breed.kids) return false; state.lab.clean = 1; return true; }
+    function zygotes(state) { return state.lab.clean ? SPIN[state.lab.spin] : BREED.zygotes; }
     function dropperCost(state) { return state.dropper < DROPPER.cost.length ? DROPPER.cost[state.dropper] : null; }
     function buyDropper(state) {
         var price = dropperCost(state); if (price === null || state.bio < price) return false;
@@ -409,6 +473,9 @@
         state.time += dt; look(state);
         if (balanced(state)) state.did.calm += dt;
         var out = addGen(state, genRate(state) * dt, random).concat(stepBreed(state, dt, random));
+        var hot = IDS.filter(function (id) { return state.n[id] > 1 && overheated(state, id); });
+        state.lab.warm = hot.length ? state.lab.warm + dt : 0;
+        if (state.lab.warm >= HEAT.every) { state.lab.warm -= HEAT.every; hot.forEach(function (id) { state.n[id]--; }); out.push({ type: 'hot', species: hot }); }
         if (state.dropper) {
             state.drip += dt;
             if (state.drip >= DROPPER.every) { state.drip %= DROPPER.every; var v = dripValue(state); earn(state, v); out.push({ type: 'drip', value: v }); }
@@ -472,12 +539,19 @@
             var p = raw.papers && raw.papers[q.id]; if (!p || !Array.isArray(p.notes) || !/^\d{4}-\d{2}-\d{2}$/.test(p.day)) return;
             var r = review(q.id, p.notes, p.end); if (r.ok && good(p.rank) && p.rank >= 1) s.papers[q.id] = { rank: Math.min(r.rank, Math.floor(p.rank)), notes: p.notes.slice(), end: p.end, day: p.day };
         });
+        var rl = raw.lab, cap = function (v, max) { return good(v) ? Math.min(max, Math.floor(v)) : 0; };
+        if (rl) {
+            ['scope', 'heat', 'uv', 'spin'].forEach(function (k) { s.lab[k] = cap(rl[k], LAB[k].length); });
+            if (s.lab.heat && good(rl.temp)) { s.lab.on = rl.on ? 1 : 0; s.lab.temp = Math.max(HEAT.min, Math.min(HEAT.max, Math.round(rl.temp))); }
+            s.lab.clean = s.lab.spin && rl.clean ? 1 : 0;
+            TRIALS.forEach(function (q) { if (rl.done && rl.done[q.id]) s.lab.done[q.id] = 1; });
+        } else s.lab.scope = LAB.scope.length; // a save from before the bench keeps the lenses it already had
         var rb = raw.breed;
         if (rb && Array.isArray(rb.strains)) {
             var clean = function (list) { return (Array.isArray(list) ? list : []).filter(function (x) { return Array.isArray(x) && x.length === BREED.genes && x.every(function (g) { return g === 0 || g === 1; }); }); };
             var st = clean(rb.strains).slice(0, BREED.keep), kids = clean(rb.kids);
             if (st.length >= 2) s.breed.strains = st;
-            if (kids.length === BREED.zygotes * 4) s.breed.kids = kids;
+            if (SPIN.some(function (z) { return kids.length === z * 4; })) s.breed.kids = kids;
             s.breed.chart = (Array.isArray(rb.chart) ? rb.chart : []).filter(function (c) { return Array.isArray(c) && c.length === 2 && c.every(function (n) { return good(n) && n <= BREED.genes; }); }).slice(-12);
             if (/^\d{4}-\d{2}-\d{2}$/.test(rb.first)) s.breed.first = rb.first;
             if (rb.joined === 1) s.breed.joined = 1;
@@ -498,6 +572,7 @@
         PREY_PER_HUNTER: PREY_PER_HUNTER, RECYCLE: RECYCLE, ENV_BOOST: ENV_BOOST, ADAPT: ADAPT, CYST_BONUS: CYST_BONUS, MIN_KINDS: MIN_KINDS, LEAF_EVERY: LEAF_EVERY, AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE,
         DROPPER: DROPPER, HISTORY: HISTORY, dropperCost: dropperCost, buyDropper: buyDropper, dripValue: dripValue, income: income, historyNeed: historyNeed, historyOpen: historyOpen,
         BREED: BREED, goodGenes: goodGenes, bestStrain: bestStrain, crossBlock: crossBlock, cross: cross, young: young, crossChance: crossChance, keepYoung: keepYoung, conjugate: conjugate, stepBreed: stepBreed,
+        TRIALS: TRIALS, trial: trial, tried: tried, LAB: LAB, HEAT: HEAT, WARM: WARM, UV: UV, SPIN: SPIN, SPIN_WITH: SPIN_WITH, labCost: labCost, buyLab: buyLab, warmth: warmth, overheated: overheated, setHeat: setHeat, uvLoss: uvLoss, flash: flash, spin: spin, zygotes: zygotes,
         PAPERS: PAPERS, PAPER_AT: PAPER_AT, noted: noted, notesFor: notesFor, paperNeeds: paperNeeds, papersReady: papersReady, paperOpen: paperOpen, review: review, publish: publish,
         ROOM: ROOM, crowd: crowd, crowdCost: crowdCost, SIZE: SIZE, SCOPE: SCOPE, SCALE_BAR: SCALE_BAR, fieldOf: fieldOf, scopesOf: scopesOf,
         LIVING: LIVING, mutationPool: mutationPool, chance: chance, preview: preview, guide: guide,

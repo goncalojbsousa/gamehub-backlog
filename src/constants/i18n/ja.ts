@@ -6534,6 +6534,8 @@ const ja: Catalogue = {
         "クリスマスシーズン",
     "nav.pin.tet":
         "旧正月",
+    "card.smooth":
+        "お使いの端末で快適に動作",
     "xp.view.knowledge":
         "知識の検証",
     "xp.err.build_needed":

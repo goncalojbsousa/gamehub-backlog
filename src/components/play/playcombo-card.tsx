@@ -17,6 +17,7 @@ import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
 import { QualityBadge } from '@/src/components/play/quality-badge';
+import { useLightDevice } from '@/src/lib/device/use-light-device';
 import { warmGame } from '@/src/lib/perf/warm';
 
 /**
@@ -73,6 +74,8 @@ export function PlayComboCard({
     const image = cardImageUrl(game.image, 320);
     const href = playHref(game.id, game.title);
     const age = ageLabel(game);
+    // Doc 80: said only when measured, only on a light device; never the other way round ("máy bạn yếu").
+    const smooth = useLightDevice() && game.fit === 'smooth';
 
     /**
      * Clicking the active status clears it, matching the IGDB card: one control
@@ -171,6 +174,11 @@ export function PlayComboCard({
                 {currentStatus ? (
                     <span className="absolute bottom-2 left-2 max-w-[calc(100%-3.5rem)] truncate rounded-full bg-color_reverse_sec px-2 py-0.5 text-[11px] font-semibold text-color_main shadow">
                         {gameStatusLabel(currentStatus, t)}
+                    </span>
+                ) : smooth ? (
+                    // On the cover, over nothing that takes space: the card keeps its height when this appears.
+                    <span data-testid="fit-label" className={`pointer-events-none absolute bottom-1.5 left-1.5 line-clamp-2 text-balance rounded-md bg-black/75 px-1 py-0.5 text-[11px] font-semibold leading-tight tracking-tight text-white ${age ? 'max-w-[calc(100%-3.5rem)]' : 'max-w-[calc(100%-0.75rem)]'}`}>
+                        {t('card.smooth')}
                     </span>
                 ) : null}
             </div>

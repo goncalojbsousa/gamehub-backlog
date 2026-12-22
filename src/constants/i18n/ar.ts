@@ -6534,6 +6534,8 @@ const ar: Catalogue = {
         "موسم عيد الميلاد",
     "nav.pin.tet":
         "رأس السنة القمرية",
+    "card.smooth":
+        "تعمل بسلاسة على جهازك",
     "xp.view.knowledge":
         "التحقق من المعلومات",
     "xp.err.build_needed":

@@ -6534,6 +6534,8 @@ const ru: Catalogue = {
         "Рождественский сезон",
     "nav.pin.tet":
         "Лунный Новый год",
+    "card.smooth":
+        "Идёт плавно на вашем устройстве",
     "xp.view.knowledge":
         "Проверка фактов",
     "xp.err.build_needed":

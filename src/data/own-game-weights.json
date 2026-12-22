@@ -1,0 +1,146 @@
+{
+    "g9k-lat-the": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-tinh-nham": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-2048": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-cham-nhanh": {
+        "kb": 28,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-xe-ui-tuyet": {
+        "kb": 282,
+        "webgl": true,
+        "fps": 8,
+        "slow": 12
+    },
+    "g9k-dau-phao-tuyet": {
+        "kb": 54,
+        "webgl": false,
+        "fps": 20,
+        "slow": 34
+    },
+    "g9k-me-cung-giang-sinh": {
+        "kb": 47,
+        "webgl": false,
+        "fps": 29,
+        "slow": 6
+    },
+    "g9k-xay-thap": {
+        "kb": 41,
+        "webgl": false,
+        "fps": 16,
+        "slow": 68
+    },
+    "g9k-ban-sao": {
+        "kb": 49,
+        "webgl": false,
+        "fps": 8,
+        "slow": 98
+    },
+    "g9k-sudoku": {
+        "kb": 46,
+        "webgl": false,
+        "fps": 58,
+        "slow": 0
+    },
+    "g9k-o-an-quan": {
+        "kb": 42,
+        "webgl": false,
+        "fps": 26,
+        "slow": 25
+    },
+    "g9k-co-caro": {
+        "kb": 38,
+        "webgl": false,
+        "fps": 27,
+        "slow": 15
+    },
+    "g9k-co-vua-3d": {
+        "kb": 224,
+        "webgl": true,
+        "fps": 23,
+        "slow": 15
+    },
+    "g9k-co-vua-thang-dau": {
+        "kb": 228,
+        "webgl": true,
+        "fps": 22,
+        "slow": 16
+    },
+    "g9k-xep-bi": {
+        "kb": 35,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-ran-san-moi": {
+        "kb": 35,
+        "webgl": false,
+        "fps": 55,
+        "slow": 0
+    },
+    "g9k-do-min": {
+        "kb": 38,
+        "webgl": false,
+        "fps": 44,
+        "slow": 2
+    },
+    "g9k-noi-so": {
+        "kb": 35,
+        "webgl": false,
+        "fps": 48,
+        "slow": 2
+    },
+    "g9k-gap-chuoi": {
+        "kb": 46,
+        "webgl": true,
+        "fps": 22,
+        "slow": 12
+    },
+    "g9k-chip-courier": {
+        "kb": 310,
+        "webgl": true,
+        "fps": 18,
+        "slow": 10
+    },
+    "g9k-chip-taxi-puzzle": {
+        "kb": 63,
+        "webgl": true,
+        "fps": 20,
+        "slow": 32
+    },
+    "g9k-forest-reveal": {
+        "kb": 84,
+        "webgl": false,
+        "fps": 5,
+        "slow": 66
+    },
+    "g9k-grid-reveal": {
+        "kb": 54,
+        "webgl": false,
+        "fps": 50,
+        "slow": 1
+    },
+    "g9k-pond-drop": {
+        "kb": 133,
+        "webgl": false,
+        "fps": 15,
+        "slow": 61
+    }
+}

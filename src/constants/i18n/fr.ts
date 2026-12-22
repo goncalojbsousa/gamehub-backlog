@@ -6534,6 +6534,8 @@ const fr: Catalogue = {
         "Saison de Noël",
     "nav.pin.tet":
         "Nouvel An lunaire",
+    "card.smooth":
+        "Fluide sur votre appareil",
     "xp.view.knowledge":
         "Vérification des faits",
     "xp.err.build_needed":

@@ -6536,6 +6536,8 @@ const vi = {
         "Mùa Giáng Sinh",
     "nav.pin.tet":
         "Mùa Tết",
+    "card.smooth":
+        "Chạy mượt trên máy bạn",
     "xp.view.knowledge":
         "Kiểm chứng kiến thức",
     "xp.err.build_needed":

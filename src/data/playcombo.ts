@@ -31,7 +31,14 @@ export interface PlayComboGame {
     added?: string;
     /** Studio games (from the database): the studio's public name, for the line under the title. */
     studio?: string;
+    /**
+     * Doc 80 · Set by the server for listings (src/lib/shelves/weight.ts): `light` goes first on a
+     * light device; `smooth` is light and measured, so it may also say "Chạy mượt trên máy bạn".
+     */
+    fit?: GameFit;
 }
+
+export type GameFit = 'light' | 'smooth';
 
 export type PlayComboCategoryId =
     | 'puzzle'

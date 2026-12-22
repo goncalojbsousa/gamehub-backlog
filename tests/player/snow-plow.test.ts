@@ -22,7 +22,7 @@ test('the home page carries only the starter; the show loads through import()', 
 
 test('it waits, and it gives way: less motion, less data, weak devices, snowy months', () => {
     const loader = read('src/components/home/snow-plow/loader.tsx');
-    for (const re of [/prefers-reduced-motion: reduce/, /saveData/, /2g/, /deviceMemory/, /hardwareConcurrency/, /requestIdleCallback/, /readyState === 'complete'/, /vnToday\(\)/, /month !== 12 && month > 2/]) {
+    for (const re of [/prefers-reduced-motion: reduce/, /readDevice\(\)/, /if \(lowData\) return false/, /memory < 2 \|\| cores < 4/, /requestIdleCallback/, /readyState === 'complete'/, /vnToday\(\)/, /month !== 12 && month > 2/]) {
         assert.match(loader, re);
     }
     // Reduced motion is checked before the test switch, so nothing forces motion on someone who asked for less.

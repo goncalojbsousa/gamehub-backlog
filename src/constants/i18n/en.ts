@@ -6534,6 +6534,8 @@ const en: Catalogue = {
         "Christmas Season",
     "nav.pin.tet":
         "Lunar New Year",
+    "card.smooth":
+        "Runs smoothly on your device",
     "xp.view.knowledge":
         "Fact checks",
     "xp.err.build_needed":
