@@ -10,6 +10,7 @@
  * loads after the page. Never on a page where a game is played.
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -87,8 +88,7 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
                 label={label}
                 picture={
                     game.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element -- a small cover from the game's own host
-                        <img src={cardImageUrl(game.image, 160)} alt="" width={96} height={72} loading="lazy" decoding="async" className="hidden h-[72px] w-24 shrink-0 rounded-lg object-cover min-[380px]:block" />
+                        <GameCover title={gameTitle(game, t)} src={cardImageUrl(game.image, 160)} width={96} height={72} loading="lazy" decoding="async" className="hidden h-[72px] w-24 shrink-0 rounded-lg object-cover min-[380px]:block" />
                     ) : null
                 }
                 action={

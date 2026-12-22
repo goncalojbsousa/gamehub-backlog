@@ -37,6 +37,15 @@ const ja: ChipAskCopy = {
         skill: 'はじめて練習した：{name}',
         empty: '1回遊び終えると、最初の1行が入るよ。',
     },
+    news: {
+        paper: '旅のニュース',
+        read: 'ニュースを読む',
+        firsts: 'はじめてのこと',
+        bests: '記録',
+        bestCount: '自分の記録をこえた：{n} 回',
+        by: '書いた人：',
+        foot: 'Chipが旅の手帳をもとに書いたよ。',
+    },
     kit: {
         title: '9KShip出発キット',
         lead: 'Chipが用意した道具かばん。無料で、だれでも同じ中身。',

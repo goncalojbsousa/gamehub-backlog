@@ -38,6 +38,8 @@ export function AppShell({ locale, children }: { locale: LocaleCode; children: R
         {/* Nearly every page shows game covers from these two image hosts. */}
         <link rel="preconnect" href="https://img.gamepix.com" />
         <link rel="preconnect" href="https://img.gamemonetize.com" />
+        {/* A picture that does not load is marked before the browser draws its broken-picture icon
+            (globals.css hides it); GameCover then puts the game's name in its place. */}
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
@@ -50,6 +52,8 @@ export function AppShell({ locale, children }: { locale: LocaleCode; children: R
                   document.documentElement.setAttribute('data-theme', 'light');
                 }
               })();
+              addEventListener('error', function (e) { if (e.target.tagName === 'IMG') e.target.setAttribute('data-broken', ''); }, true);
+              addEventListener('load', function (e) { if (e.target.tagName === 'IMG') e.target.removeAttribute('data-broken'); }, true);
             `,
           }}
         />

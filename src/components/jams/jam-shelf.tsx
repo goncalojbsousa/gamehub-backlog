@@ -1,3 +1,5 @@
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import 'server-only';
 /**
  * Docs 70, 73 · A jam's shelf, drawn on the server: on its season's event page and on /events, from the
@@ -72,10 +74,10 @@ async function JamShelf({ jam, locale }: { jam: JamRules; locale: LocaleCode }) 
                     {games.map((g) => (
                         <li key={g.id} className="w-36 shrink-0 snap-start sm:w-44">
                             <a href={localePath(playHref(g.gameSlug, g.title), locale)} className="group block overflow-hidden rounded-lg border border-border_detail bg-color_main hover:bg-color_hover">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={cardImageUrl(g.image, 320)} alt="" width={176} height={132} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+                                <GameCover title={g.title} src={cardImageUrl(g.image, 320)} width={176} height={132} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
                                 <span className="block p-2">
                                     <span className="line-clamp-1 text-sm font-bold text-color_text">{g.title}</span>
+                                    <CreditLine game={{ url: '', studio: g.studio }} />
                                     <span className="block truncate text-xs text-color_text_sec">{t('jam.card.players', { n: nf.format(g.players) })}</span>
                                 </span>
                             </a>

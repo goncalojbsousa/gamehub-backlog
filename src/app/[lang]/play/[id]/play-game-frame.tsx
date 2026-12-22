@@ -1,5 +1,7 @@
 'use client'
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Link from '@/src/components/locale-link';
@@ -97,6 +99,9 @@ export interface GameSuggestion {
     id: string;
     title: string;
     image: string;
+    /** For the line under the title (who made it); only the "Game giống thế này" cards show it. */
+    url?: string;
+    studio?: string;
     /** Minimum age of the game (src/data/age-ratings.ts), when the page knows it. */
     age?: number;
     /** Its player tracks before consent: never offered to an under-18 (src/lib/catalog/minor-blocked.ts). */
@@ -655,8 +660,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                             href={playHref(s.id, s.title)}
                                                             className="flex items-center gap-2 rounded-lg border border-border_detail bg-color_main px-3 py-2 text-color_text hover:bg-color_hover"
                                                         >
-                                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                            <img src={cardImageUrl(s.image, 80)} alt="" width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 rounded" />
+                                                            <GameCover title={gameTitle(s, t)} src={cardImageUrl(s.image, 80)} width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 rounded" />
                                                             <span className="max-w-[10rem] truncate">{gameTitle(s, t)}</span>
                                                         </Link>
                                                     </li>
@@ -772,8 +776,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     href={playHref(more[0].id, more[0].title)}
                                     className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full border border-border_detail py-1 pl-1 pr-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                                 >
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={cardImageUrl(more[0].image, 80)} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
+                                    <GameCover title={gameTitle(more[0], t)} src={cardImageUrl(more[0].image, 80)} width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
                                     <span className="text-color_text_sec">{t('result.next')}:</span>
                                     <span className="max-w-[10rem] truncate">{gameTitle(more[0], t)}</span>
                                 </Link>
@@ -864,9 +867,9 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                                 href={playHref(g.id, g.title)}
                                                 className="group block overflow-hidden rounded-lg border border-border_detail bg-color_sec transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                                             >
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img src={cardImageUrl(g.image, 320)} alt="" width={320} height={240} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" draggable={false} />
-                                                <span className="line-clamp-1 block px-2 py-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
+                                                <GameCover title={gameTitle(g, t)} src={cardImageUrl(g.image, 320)} width={320} height={240} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" draggable={false} />
+                                                <span className="line-clamp-1 block px-2 pt-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
+                                                <CreditLine game={{ url: g.url ?? '', studio: g.studio }} className="px-2 pb-2" />
                                             </Link>
                                         </li>
                                     ))}

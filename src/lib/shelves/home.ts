@@ -160,6 +160,6 @@ export function withGames(data: Omit<HomeShelves, 'games'>, studio: PlayComboGam
     const slugs = new Set(data.shelves.flatMap((s) => s.games.map((g) => g.slug)));
     const games: PlayComboGame[] = [...studio, ...openPlayComboGames]
         .filter((g) => slugs.has(g.id))
-        .map((g) => ({ id: g.id, title: g.title, url: g.url, image: g.image, category: g.category, description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
+        .map((g) => ({ id: g.id, title: g.title, url: g.url, image: g.image, category: g.category, ...(g.studio ? { studio: g.studio } : {}), description: g.description.length > 160 ? `${g.description.slice(0, 157)}…` : g.description }));
     return { ...data, games };
 }

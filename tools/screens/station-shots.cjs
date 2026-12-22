@@ -19,7 +19,7 @@ fs.mkdirSync(out, { recursive: true });
 const who = (totalXp, gamesPlayed, personalBests, done, have, target) => ({
     done,
     percent: Math.floor((have * 100) / target),
-    over: { progress: { totalXp, stats: { gamesPlayed, personalBests, qualifiedReferrals: 0, challengeDays: gamesPlayed ? 1 : 0 } }, journey: { have, target } },
+    over: { progress: { totalXp, stats: { gamesPlayed, personalBests, qualifiedReferrals: 0, challengeDays: gamesPlayed ? 1 : 0 } }, journey: { have, target, stamps: done ? [{ id: 41, stage: 1, completedAt: '2026-12-22T06:00:00.000Z' }] : [] } },
 });
 const STAGES = {
     new: who(0, 0, 0, 0, 0, 1500),
@@ -46,6 +46,9 @@ const SHOTS = [
         ['kit', size, { look: 'starter-kit', kit: 3200, name: 'kit-open' }],
         ['half', size, { level: true, name: 'level-up' }],
         ['kit', size, { look: 'logbook', name: 'logbook' }],
+        ['late', size, { look: 'logbook', name: 'logbook-news' }],
+        ['late', size, { look: 'logbook', news: true, name: 'news' }],
+        ['late', size, { piece: 'telescope', compare: true, name: 'compare' }],
         ['half', size, { pin: 'star-map', name: 'pin' }],
     ]),
 ];
@@ -58,6 +61,7 @@ const FIRSTS = [
     first('skill', 'MATH', 'g9k-tinh-nham', 'Tính nhẩm 60 giây', 21),
     first('game', '2048', 'g9k-2048', 'Ghép số 2048', 22),
 ];
+const NEWS = [{ stage: 1, completedAt: '2026-12-22T06:00:00.000Z', firsts: FIRSTS, bests: 9, bestGames: [{ gameSlug: 'g9k-2048', title: 'Ghép số 2048' }, { gameSlug: 'g9k-gap-chuoi', title: 'Gấp Chuỗi' }] }];
 const DAY = {
     challenge: { day: '2026-12-22', gameSlug: 'g9k-gap-chuoi', goal: 'ROUNDS', target: 3, skill: 'LOGIC' },
     game: { id: 'g9k-gap-chuoi', title: 'Gấp Chuỗi', image: '/g/covers/chain-fold.png', category: 'puzzle' },
@@ -92,7 +96,7 @@ async function levelUp(page) {
     const browser = await chromium.launch();
     const one = async ([stage, size, o = {}]) => {
         const s = STAGES[stage];
-        const { page, errors } = await open(browser, BASE, `${o.lang ? `/${o.lang}` : ''}${o.path ?? '/chip/station'}`, SIZES[size], !!o.dark, s.done, s.percent, { ...s.over, daily: DAY, firsts: FIRSTS });
+        const { page, errors } = await open(browser, BASE, `${o.lang ? `/${o.lang}` : ''}${o.path ?? '/chip/station'}`, SIZES[size], !!o.dark, s.done, s.percent, { ...s.over, daily: DAY, firsts: FIRSTS, news: NEWS });
         if (o.look) {
             const box = page.getByTestId(o.look);
             await box.waitFor();
@@ -102,11 +106,19 @@ async function levelUp(page) {
             await page.getByRole('button', { name: 'Mở vali' }).click();
             await page.waitForTimeout(o.kit);
         }
+        if (o.news) {
+            await page.getByRole('button', { name: /Bản tin Hành trình/ }).click();
+            await page.getByTestId('journey-news').waitFor();
+        }
         if (o.pin) {
             await page.locator(`button[data-piece=${o.pin}]`).click();
             await page.getByRole('button', { name: 'Ghim món này' }).click();
         }
         if (o.piece) await page.locator(`button[data-piece=${o.piece}]`).click();
+        if (o.compare) {
+            await page.getByRole('button', { name: 'Trước và sau' }).click();
+            await page.getByTestId('before-after').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+        }
         if (o.level) await levelUp(page);
         await page.waitForTimeout(o.kit ? 0 : 900);
         const name = ['station', stage, size, o.full && 'full', o.dark && 'dark', o.lang, o.piece, o.name].filter(Boolean).join('-');

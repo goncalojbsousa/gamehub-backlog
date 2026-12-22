@@ -1,5 +1,6 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import { playPath } from '@/src/data/own-games';
 import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
@@ -70,15 +71,14 @@ export default function RecentlyPlayed() {
                                 title={gameTitle(game, t)}
                                 className="group block rounded-lg border border-border_detail bg-color_main p-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                             >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <GameCover
                                     src={cardImageUrl(game.image, 160)}
-                                    alt={t('a11y.gameCover', { name: game.title })}
+                                    title={gameTitle(game, t)}
                                     width={160}
                                     height={120}
                                     loading="lazy"
                                     draggable={false}
-                                    className="h-auto w-full rounded-md"
+                                    className="aspect-[8/5] w-full rounded-md object-cover"
                                 />
                                 <span className="mt-1 block truncate px-1 text-center text-xs font-medium text-color_text">
                                     {gameTitle(game, t)}

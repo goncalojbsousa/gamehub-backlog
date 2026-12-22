@@ -1,5 +1,6 @@
 'use client'
 
+import { GameCover } from '@/src/components/play/game-cover';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from '@/src/components/locale-link';
@@ -270,8 +271,7 @@ function StillCovers({ games, onPick }: { games: LaunchPick[]; onPick: (p: Launc
                         data-testid="chip-launch-cover"
                         className="flex min-h-11 flex-col items-center gap-1 rounded-lg p-1 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element -- remote cover, sized by cardImageUrl */}
-                        <img src={g.image} alt="" width={72} height={72} decoding="async" className="aspect-square w-full max-w-[72px] rounded-lg object-cover ring-2 ring-white/30" />
+                        <GameCover title={g.title} src={g.image} width={72} height={72} decoding="async" className="aspect-square w-full max-w-[72px] rounded-lg object-cover ring-2 ring-white/30" />
                         <span className="w-full truncate text-[11px] font-medium text-indigo-50">{g.title}</span>
                     </Link>
                 </li>
