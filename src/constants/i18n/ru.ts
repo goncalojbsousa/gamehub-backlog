@@ -2229,8 +2229,6 @@ const ru: Catalogue = {
         "Рождественский сезон 2026",
     "event.xmas.subtitle":
         "14 дней, каждый день — отобранная игра, с 18 по 31 декабря. Играйте с группой друзей и получите значок «Рождественский сезон 2026».",
-    "event.phase.upcoming":
-        "Начнётся через {n} дн.",
     "event.phase.live":
         "Идёт сейчас",
     "event.phase.ended":
@@ -2765,12 +2763,12 @@ const ru: Catalogue = {
         "Вызывайте G9K.roundStart() в начале раунда и G9K.roundEnd(score) в конце. Файл:",
     "season.playToday":
         "Пройти испытание дня",
-    "season.nextIn":
-        "Следующая игра через {time}",
-    "season.startsIn":
-        "Начало через {time}",
+    "season.nextAtMidnight":
+        "Новая игра в полночь (по времени Вьетнама)",
+    "season.startsAtMidnight":
+        "Начало в полночь (по времени Вьетнама)",
     "season.startsInDays":
-        "Начало через {d} дн. {time}",
+        "Начало через {d} дн.",
     "season.badgeLeft":
         "Ещё {n} дн. до значка",
     "season.daysDone":
@@ -2789,8 +2787,6 @@ const ru: Catalogue = {
         "Включить лепестки",
     "season.seeCalendar":
         "Календарь на 14 дней",
-    "season.giftHint":
-        "Откроется через {time}",
     "nav.events":
         "События",
     "events.title":
@@ -5098,8 +5094,6 @@ const ru: Catalogue = {
         "Бесплатно. Награды — только значки и украшения; их получает каждый, кто сделал достаточно. Не нужно не спать ночью.",
     "love.phase.live":
         "Идёт сейчас",
-    "love.phase.locked":
-        "Откроется через",
     "love.phase.past":
         "Завершено",
     "love.ship.me":

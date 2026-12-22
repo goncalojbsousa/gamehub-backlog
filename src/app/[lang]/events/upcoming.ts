@@ -1,8 +1,8 @@
 /**
  * S12 · The "not started yet" label of an event. Counting calendar days gave
- * "Còn 1 ngày nữa bắt đầu" next to a live timer "Bắt đầu sau 10:33:22" (tester
- * report 17/12/2026). The label names the opening day instead, so it can never
- * disagree with the timer: "Mở ngày mai" or "Mở ngày 24/12".
+ * "Còn 1 ngày nữa bắt đầu" a few hours before the opening (tester report
+ * 17/12/2026). The label names the opening day instead: "Mở ngày mai" or
+ * "Mở ngày 24/12".
  */
 
 import type { TranslationKey } from '@/src/constants/translations';
