@@ -249,7 +249,7 @@ Ngày 22/12/2026. "Đã đọc toàn văn" ở đây nghĩa là đã mở đư�
 | Trùng giày | 140–311 µm, trung bình 242 µm | *P. caudatum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Luân trùng | 350–400 µm khi duỗi thẳng | *Philodina roseola* | trích đoạn | [Philodina, NIES](https://www.nies.go.jp/chiiki1/protoz/refere/id3999/3061.htm) |
 | Amip | khoảng 500 µm khi đang bò | *A. proteus* | toàn văn | [Amip, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC3522064/) |
-| Gấu nước, loài game vừa chọn | 100–300 µm | *Hypsibius exemplaris* | trích đoạn | [Hypsibius 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8382173/) |
+| Gấu nước, loài game vừa chọn | khoảng 125 µm khi mới nở, 240 µm khi trưởng thành | *Hypsibius exemplaris* | toàn văn | [Hypsibius 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213/) |
 | Gấu nước, loài săn mồi | 400–734 µm | *Milnesium berladnicorum* | toàn văn | [Milnesium berladnicorum](https://pmc.ncbi.nlm.nih.gov/articles/PMC4137295/) |
 
 **Gợi ý chia ba nấc:**
