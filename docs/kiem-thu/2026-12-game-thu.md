@@ -171,7 +171,7 @@ So theo hiểu biết chung (máy thử không mở được poki.com).
 
 ### P0 (vi phạm luật cấm)
 
-Không có. Có một điểm nên cân nhắc: khối Mùa Giáng Sinh đếm từng giây "Game mới mở sau 20:59:59". Giờ là thật (game ngày mai mở lúc 0 giờ), không phải đếm ngược giả, nhưng số giây nhảy liên tục dễ tạo cảm giác hối thúc. Đề xuất đổi thành "Game mới mở lúc 0 giờ".
+Không có. Có một điểm nên cân nhắc: khối Mùa Giáng Sinh đếm từng giây "Game mới mở sau 20:59:59". Giờ là thật (game ngày mai mở lúc 0 giờ), không phải đếm ngược giả, nhưng số giây nhảy liên tục dễ tạo cảm giác hối thúc. **Đã sửa** (22/12/2026): câu tĩnh "Game mới mở lúc 0 giờ", không còn đồng hồ giây ở khối mùa lễ, lịch quà và trang Đêm Giáng Sinh.
 
 ### P1
 

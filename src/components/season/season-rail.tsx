@@ -3,7 +3,7 @@
 /**
  * The season on the home page: a collection of festive games the way Netflix
  * shows its holiday titles and CrazyGames its Christmas tag. The full showcase
- * (scene, today's challenge, countdown, badge steps) lives on /events.
+ * (scene, today's challenge, badge steps) lives on /events.
  *
  * Owner 17/12/2026: laid out like the first grid of the page (the big "Xe ủi
  * tuyết" tile): the first game large on the left, two rows of small tiles on
@@ -20,8 +20,8 @@ import { cardImageUrl, categoryLabel, type PlayComboGame, gameTitle } from '@/sr
 import { playHref } from '@/src/components/play/play-extras';
 import { VerifiedMark } from '@/src/components/home/verified';
 import { bannerEvent, eventDays, eventPhase, type SeasonalEvent } from '@/src/lib/events/seasonal';
-import { useNow, useSeason } from '@/src/components/season/use-season';
-import { useSeasonTimer } from '@/src/components/season/season-hero';
+import { useSeason } from '@/src/components/season/use-season';
+import { useSeasonNote } from '@/src/components/season/season-hero';
 import { SeasonChip } from '@/src/components/love-season/season-banner';
 import type { ReactNode } from 'react';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
@@ -45,7 +45,7 @@ export function SeasonRail({ picks, initialDay, fallback = null }: { picks: Reco
 function Rail({ event, today, games }: { event: SeasonalEvent; today: string; games: PlayComboGame[] }) {
     const { t } = useLanguage();
     const player = useOptionalPlayer();
-    const timer = useSeasonTimer(event, today, useNow());
+    const note = useSeasonNote(event, today);
     const days = eventDays(event);
     const live = eventPhase(today, event) === 'live';
     const title = `${event.emoji} ${t(event.copy.title)}${live ? ` · ${t('events.dayOf', { day: days.indexOf(today) + 1, total: days.length })}` : ''}`;
@@ -67,9 +67,9 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                         <span aria-hidden="true" className="ml-1.5 text-amber-200">›</span>
                     </Link>
                 </h2>
-                {/* One line always: the subtitle (server) and the countdown (after load) differ in
-                    length, and a wrap change pushed the cards down (CLS 0.044, PageSpeed 19/12/2026). */}
-                <p className="truncate text-sm text-zinc-200">{timer ?? t(event.copy.subtitle)}</p>
+                {/* One line always: the note and the subtitle differ in length, and a wrap change
+                    pushed the cards down (CLS 0.044, PageSpeed 19/12/2026). */}
+                <p className="truncate text-sm text-zinc-200">{note ?? t(event.copy.subtitle)}</p>
                 </div>
                 <SeasonChip today={today} />
             </div>

@@ -19,9 +19,15 @@ const FX_EVENT = 'g9k:season-fx';
 export function useToday(): string | null {
     const [today, setToday] = useState<string | null>(null);
     useEffect(() => {
-        setToday(vnDay());
-        const id = window.setInterval(() => setToday(vnDay()), 60_000);
-        return () => window.clearInterval(id);
+        const update = () => setToday(vnDay());
+        update();
+        const id = window.setInterval(update, 60_000);
+        // A phone that slept past midnight shows the new day as soon as the tab is back.
+        document.addEventListener('visibilitychange', update);
+        return () => {
+            window.clearInterval(id);
+            document.removeEventListener('visibilitychange', update);
+        };
     }, []);
     return today;
 }
@@ -77,15 +83,4 @@ export function useSeasonFx(): [boolean, (on: boolean) => void] {
         window.dispatchEvent(new Event(FX_EVENT));
     }, []);
     return [on, set];
-}
-
-/** A clock that ticks every second while mounted (for countdowns). */
-export function useNow(): Date | null {
-    const [now, setNow] = useState<Date | null>(null);
-    useEffect(() => {
-        setNow(new Date());
-        const id = window.setInterval(() => setNow(new Date()), 1000);
-        return () => window.clearInterval(id);
-    }, []);
-    return now;
 }

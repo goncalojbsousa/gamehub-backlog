@@ -2,7 +2,7 @@
 
 /**
  * A seasonal event in the spotlight of /events: an illustrated scene, today's challenge with the player's
- * own progress, a live countdown to the next game, the steps left to the
+ * own progress, when the next game opens, the steps left to the
  * badge, and a row of hand-picked games for the season.
  *
  * Feedback here is about the player's own progress (days done, days left to
@@ -18,10 +18,11 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
 import { playPath } from '@/src/data/own-games';
-import { clockText, daysUntilStart, eventDays, eventPhase, nextVnMidnight, splitDuration, vnDayStart, type SeasonalEvent } from '@/src/lib/events/seasonal';
+import { eventDays, eventPhase, seasonNote, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SeasonScene } from '@/src/components/season/season-scene';
-import { useNow, useReducedMotion, useSeasonFx } from '@/src/components/season/use-season';
+import { upcomingLabel } from '@/src/app/[lang]/events/upcoming';
+import { useReducedMotion, useSeasonFx } from '@/src/components/season/use-season';
 
 type T = ReturnType<typeof useLanguage>['t'];
 
@@ -35,10 +36,9 @@ function progressRatio(c: NonNullable<EventData['todayChallenge']>): number {
 
 /** The spotlight of /events: one event, in full. */
 export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; today: string; picks: PlayComboGame[] }) {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const { data } = useEvent(event.slug);
-    const now = useNow();
     const days = eventDays(event);
     const live = eventPhase(today, event) === 'live';
     const dayNo = days.indexOf(today) + 1;
@@ -54,7 +54,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
     const track = (gameSlug: string, position: number) =>
         void player?.record({ kind: 'track', name: 'shelf_click', props: { shelf: `season_${event.season}`, gameSlug, position } });
 
-    const timer = useSeasonTimer(event, today, now);
+    const note = useSeasonNote(event, today);
 
     return (
         <section aria-labelledby="season-title" className="relative mb-6 overflow-hidden rounded-xl bg-zinc-950 text-white shadow-lg sm:mb-8">
@@ -66,7 +66,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                 />
                 <div className="relative flex min-h-[26rem] flex-col justify-end p-5 pt-16 sm:min-h-[21rem] sm:max-w-[62%] sm:justify-center sm:p-8">
                     <p className="text-xs font-semibold uppercase tracking-widest text-amber-200 sm:text-sm">
-                        {live ? `${t('event.phase.live')} · ${dayNo}/${days.length}` : eventPhase(today, event) === 'ended' ? t('event.phase.ended') : t('event.phase.upcoming', { n: daysUntilStart(today, event) })}
+                        {live ? `${t('event.phase.live')} · ${dayNo}/${days.length}` : eventPhase(today, event) === 'ended' ? t('event.phase.ended') : upcomingLabel(today, event.start, t, locale)}
                     </p>
                     <h2 id="season-title" className="mt-1 text-3xl font-extrabold tracking-tight drop-shadow sm:text-5xl">
                         <span aria-hidden="true">{event.emoji} </span>
@@ -123,14 +123,7 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
                     </div>
 
                     <div className="mt-3 flex flex-col gap-1 text-sm text-zinc-200">
-                        {timer ? (
-                            <p role="timer" className="font-medium tabular-nums">
-                                <span aria-hidden="true">⏳ </span>
-                                {timer}
-                            </p>
-                        ) : (
-                            <p aria-hidden="true">&nbsp;</p>
-                        )}
+                        {note ? <p className="font-medium">{note}</p> : null}
                         {live ? <BadgeSteps event={event} daysDone={score.daysDone} badge={score.badge} left={left} total={days.length} t={t} /> : null}
                     </div>
                 </div>
@@ -163,20 +156,11 @@ export function EventShowcase({ event, today, picks }: { event: SeasonalEvent; t
     );
 }
 
-/** The live line under a seasonal header: time to the next game, or to the opening day. */
-export function useSeasonTimer(event: SeasonalEvent, today: string, now: Date | null): string | null {
+/** The line under a seasonal header: when the next game, or the event itself, opens. */
+export function useSeasonNote(event: SeasonalEvent, today: string): string | null {
     const { t } = useLanguage();
-    if (!now) return null;
-    const phase = eventPhase(today, event);
-    if (phase === 'ended') return null;
-    if (phase === 'live') {
-        const days = eventDays(event);
-        if (days.indexOf(today) + 1 >= days.length) return null;
-        return t('season.nextIn', { time: clockText(nextVnMidnight(now).getTime() - now.getTime()) });
-    }
-    const ms = vnDayStart(event.start).getTime() - now.getTime();
-    const { d } = splitDuration(ms);
-    return d > 0 ? t('season.startsInDays', { d, time: clockText(ms) }) : t('season.startsIn', { time: clockText(ms) });
+    const note = seasonNote(today, event);
+    return note ? t(note.key, note.params) : null;
 }
 
 function BadgeSteps({ event, daysDone, badge, left, total, t }: { event: SeasonalEvent; daysDone: number; badge: boolean; left: number; total: number; t: T }) {
