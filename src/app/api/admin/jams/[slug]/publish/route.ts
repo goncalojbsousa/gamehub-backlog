@@ -18,7 +18,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ sl
     const { slug } = await params;
     try {
         const publishedAt = await publishJam(slug, admin.id);
-        await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_PUBLISH', targetType: 'GameJam', targetId: slug, details: JSON.stringify({}) });
+        await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_PUBLISH', targetType: 'GameJam', details: JSON.stringify({ slug }) });
         revalidateTag(JAM_RESULTS_TAG);
         revalidatePath('/[lang]/jams/[slug]', 'page');
         return NextResponse.json({ ok: true, publishedAt });

@@ -27,6 +27,8 @@ import { ITEMS, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
 import { chipLayers, cleanLoadout, DEFAULT_LOADOUT, fittedParts, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
 import { cleanSeen, leftOf, mendedIds, nextPiece, pinKey, PIECE_IDS, PIECES, ROOM, shareOf, stationKey, type PieceDef, type PieceId, type StationFacts } from '@/src/lib/chip/station';
+import { cleanMemo, followShip, NO_MEMO, sceneArt, sceneShown, windowKey, type WindowMemo } from '@/src/lib/chip/window';
+import type { StageId } from '@/src/lib/journey/stages';
 import type { AstroEvent } from '@/src/lib/astro/events';
 import { useStationCopy } from './copy';
 
@@ -37,6 +39,7 @@ const BeforeAfter = dynamic(() => optional(import('@/src/components/before-after
 const Logbook = dynamic(() => optional(import('@/src/components/chip-ask/logbook').then((m) => m.Logbook)), { ssr: false });
 const Mark = dynamic(() => optional(import('./garage-bits').then((m) => m.Mark)), { ssr: false });
 const GarageItems = dynamic(() => optional(import('./garage-bits').then((m) => m.GarageItems)), { ssr: false });
+const WindowScenes = dynamic(() => optional(import('@/src/components/chip-window/window-scenes').then((m) => m.WindowScenes)), { ssr: false });
 const StarterKit = dynamic(() => optional(import('@/src/components/chip-ask/starter-kit').then((m) => m.StarterKit)), { ssr: false });
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all));
@@ -76,6 +79,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     const [waited, setWaited] = useState(false);
     /** The piece the player wants to see first on the card (§4); it changes nothing else. */
     const [pinned, setPinned] = useState<PieceId | null>(null);
+    /** The view outside the window (doc 78), as this device last showed it; null until read. */
+    const [memo, setMemo] = useState<WindowMemo | null>(null);
     /** The mended piece shown beside its broken self. */
     const [compared, setCompared] = useState<PieceId | null>(null);
     const [picked, setPicked] = useState<PieceId | null>(null);
@@ -89,16 +94,21 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
         if (!identity) return;
         if (!playerId) {
             setSeen(null);
+            setMemo(NO_MEMO);
             return;
         }
         let live = true;
         setSeen(undefined);
+        setMemo(null);
         getMeta<unknown>(stationKey(playerId))
             .then((raw) => live && setSeen(raw === null ? null : cleanSeen(raw)))
             .catch(() => live && setSeen(null));
         getMeta<unknown>(pinKey(playerId))
             .then((raw) => live && setPinned(cleanSeen([raw])[0] ?? null))
             .catch(() => undefined);
+        getMeta<unknown>(windowKey(playerId))
+            .then((raw) => live && setMemo(cleanMemo(raw)))
+            .catch(() => live && setMemo(NO_MEMO));
         getMeta<unknown>(loadoutKey(playerId))
             .then((raw) => live && setSaved(raw))
             .catch(() => undefined);
@@ -112,7 +122,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
 
     // A guest the server has not met yet has no numbers to wait for.
     const hasNumbers = Boolean(progress) || Boolean(identity && (identity.ephemeral || (identity.kind === 'guest' && !identity.registered)));
-    const ready = Boolean(identity) && hasNumbers && journeyState === 'ready' && seen !== undefined;
+    const ready = Boolean(identity) && hasNumbers && journeyState === 'ready' && seen !== undefined && memo !== null;
     useEffect(() => {
         if (ready) {
             setWaited(false);
@@ -137,6 +147,13 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
     useEffect(() => {
         if (ready && playerId) void setMeta(stationKey(playerId), mendedKey ? mendedKey.split(' ') : []).catch(() => undefined);
     }, [ready, playerId, mendedKey]);
+
+    // The window follows the ship; a scene once open stays, also when the numbers cannot be read.
+    const view = useMemo(() => (ready ? followShip(memo ?? NO_MEMO, facts.stagesDone) : (memo ?? NO_MEMO)), [memo, ready, facts.stagesDone]);
+    useEffect(() => {
+        if (ready && playerId) void setMeta(windowKey(playerId), view).catch(() => undefined);
+    }, [ready, playerId, view]);
+    const artOf = (p: PieceDef) => (!mended.has(p.id) ? `${p.id}-broken` : p.id === 'window' ? sceneArt(sceneShown(view)) : p.id);
 
     const isNew = (id: PieceId) => ready && Array.isArray(seen) && mended.has(id) && !seen.includes(id);
     const next = ready ? nextPiece(facts, pinned) : null;
@@ -241,14 +258,14 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                         {count < 4 ? <Full file="clutter-1" /> : null}
                         {count < 7 ? <Full file="clutter-2" /> : null}
                         {PIECES.filter((p) => !mended.has(p.id)).map((p) => (
-                            <Piece key={p.id} p={p} broken />
+                            <Piece key={p.id} p={p} file={artOf(p)} />
                         ))}
                         {/* The dark lifts with every piece. */}
                         <span aria-hidden className="absolute inset-0 bg-[#0b1030] motion-safe:transition-opacity motion-safe:duration-700" style={{ opacity: lit ? 0.42 * (1 - count / PIECES.length) : 0.55 }} />
                         {lit ? <Full file="beam" /> : null}
                         {finished ? <Full file="pennants" /> : null}
                         {PIECES.filter((p) => mended.has(p.id)).map((p) => (
-                            <Piece key={p.id} p={p} />
+                            <Piece key={p.id} p={p} file={artOf(p)} />
                         ))}
                         <span aria-hidden className="absolute" style={place(SHIP_BOX)}>
                             <Vehicle id="9kship" paint={loadout.paint} parts={parts} decal={loadout.decal} hullBuilt={hull} />
@@ -297,7 +314,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                         kicker={mended.has(shown.id) ? status(shown) : shown.id === next?.id ? (pinned === shown.id ? `📌 ${c.pinned}` : c.next) : c.broken}
                                         name={c.pieces[shown.id].name}
                                         say={c.pieces[shown.id].say}
-                                        art={`${ART}/${shown.id}${mended.has(shown.id) ? '' : '-broken'}.svg`}
+                                        art={`${ART}/${artOf(shown)}.svg`}
                                     >
                                         {mended.has(shown.id) ? null : (
                                             <div className="mt-3">
@@ -337,8 +354,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                             <BeforeAfter
                                                 key={shown.id}
                                                 label={`${c.pieces[shown.id].name}: ${c.compare}`}
-                                                before={<Compared p={shown} broken />}
-                                                after={<Compared p={shown} />}
+                                                before={<Compared p={shown} file={`${shown.id}-broken`} broken />}
+                                                after={<Compared p={shown} file={artOf(shown)} />}
                                                 beforeLabel={c.wasBroken}
                                                 afterLabel={c.mended}
                                                 ratio={16 / 10}
@@ -351,6 +368,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                             </Link>
                                         ) : null}
                                         {shown.id === 'telescope' || shown.id === 'microscope' ? <p className="mt-2 pe-14 text-sm text-color_text lg:pe-0">🦊 {c.pair}</p> : null}
+                                        {shown.id === 'window' && mended.has('window') ? <WindowScenes memo={view} onPick={(id: StageId) => setMemo({ ...view, pick: id })} /> : null}
                                         {/* Under the button, so it stays on the first screen of a phone. */}
                                         <Notes c={c} p={shown} />
                                     </PieceCard>
@@ -389,7 +407,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                         >
                                             <span aria-hidden className="flex h-11 w-14 shrink-0 items-center justify-center rounded-lg bg-slate-200 p-1 dark:bg-slate-400/80">
                                                 {/* eslint-disable-next-line @next/next/no-img-element -- small SVG */}
-                                                <img src={`${ART}/${p.id}${has ? '' : '-broken'}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="h-full w-full object-contain" />
+                                                <img src={`${ART}/${artOf(p)}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="h-full w-full object-contain" />
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="flex items-baseline justify-between gap-2">
@@ -423,17 +441,17 @@ function Full({ file }: { file: string }) {
     return <img src={`${ART}/${file}.svg`} alt="" width={ROOM.w} height={ROOM.h} decoding="async" className="absolute inset-0 h-full w-full" />;
 }
 
-function Piece({ p, broken = false }: { p: PieceDef; broken?: boolean }) {
+function Piece({ p, file }: { p: PieceDef; file: string }) {
     // eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise
-    return <img src={`${ART}/${p.id}${broken ? '-broken' : ''}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="absolute" style={place(p.box)} />;
+    return <img src={`${ART}/${file}.svg`} alt="" width={p.box[2]} height={p.box[3]} decoding="async" className="absolute" style={place(p.box)} />;
 }
 
 /** One side of the comparison: the same size on both, dark for the broken one, as in the room. */
-function Compared({ p, broken = false }: { p: PieceDef; broken?: boolean }) {
+function Compared({ p, file, broken = false }: { p: PieceDef; file: string; broken?: boolean }) {
     return (
         <span className={`flex h-full w-full items-center justify-center p-5 pb-10 ${broken ? 'bg-[#5b678f]' : 'bg-[#C4D1E8]'}`}>
             {/* eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimise */}
-            <img src={`${ART}/${p.id}${broken ? '-broken' : ''}.svg`} alt="" width={p.box[2]} height={p.box[3]} draggable={false} className="h-full w-full object-contain" />
+            <img src={`${ART}/${file}.svg`} alt="" width={p.box[2]} height={p.box[3]} draggable={false} className="h-full w-full object-contain" />
         </span>
     );
 }

@@ -29,7 +29,7 @@ export async function POST(request: Request, { params }: Ctx) {
     if (!parsed.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
     const result = await saveJudge(slug, parsed.data, admin.id);
     if (result !== 'ok') return NextResponse.json({ error: result }, { status: 404 });
-    await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_JUDGE_SAVE', targetType: 'GameJam', targetId: slug, details: JSON.stringify({ role: parsed.data.role }) });
+    await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_JUDGE_SAVE', targetType: 'GameJam', details: JSON.stringify({ slug, role: parsed.data.role }) });
     revalidatePath('/[lang]/jams/[slug]', 'page');
     return NextResponse.json({ ok: true });
 }
@@ -44,7 +44,7 @@ export async function DELETE(request: Request, { params }: Ctx) {
     const user = z.uuid().safeParse(new URL(request.url).searchParams.get('user'));
     if (!user.success) return NextResponse.json({ error: 'Invalid input' }, { status: 400 });
     if (!(await removeJudge(slug, user.data))) return NextResponse.json({ error: 'Not found' }, { status: 404 });
-    await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_JUDGE_REMOVE', targetType: 'GameJam', targetId: slug, details: JSON.stringify({ userId: user.data }) });
+    await logAdminAction({ adminId: admin.id, adminEmail: admin.email, action: 'JAM_JUDGE_REMOVE', targetType: 'GameJam', details: JSON.stringify({ slug, userId: user.data }) });
     revalidatePath('/[lang]/jams/[slug]', 'page');
     return NextResponse.json({ ok: true });
 }
