@@ -6550,6 +6550,8 @@ const vi = {
         "Top 10 nhóm mình",
     "home.groupTop.sub":
         "{name}, chơi nhiều nhất 7 ngày qua",
+    "card.smooth":
+        "Chạy mượt trên máy bạn",
     "xp.view.knowledge":
         "Kiểm chứng kiến thức",
     "xp.err.build_needed":

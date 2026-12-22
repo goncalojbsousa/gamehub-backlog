@@ -6548,6 +6548,8 @@ const hi: Catalogue = {
         "हमारे ग्रुप के टॉप 10",
     "home.groupTop.sub":
         "{name}, पिछले 7 दिनों में सबसे ज़्यादा खेले गए",
+    "card.smooth":
+        "आपके डिवाइस पर आराम से चलता है",
     "xp.view.knowledge":
         "तथ्य जाँच",
     "xp.err.build_needed":

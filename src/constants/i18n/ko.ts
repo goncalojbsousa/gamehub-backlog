@@ -6548,6 +6548,8 @@ const ko: Catalogue = {
         "우리 그룹 톱 10",
     "home.groupTop.sub":
         "{name}, 최근 7일간 가장 많이 한 게임",
+    "card.smooth":
+        "내 기기에서 부드럽게 실행돼요",
     "xp.view.knowledge":
         "지식 검증",
     "xp.err.build_needed":

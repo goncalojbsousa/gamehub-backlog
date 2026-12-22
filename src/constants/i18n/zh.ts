@@ -6548,6 +6548,8 @@ const zh: Catalogue = {
         "我们小组的前 10 名",
     "home.groupTop.sub":
         "{name}，近 7 天玩得最多",
+    "card.smooth":
+        "在你的设备上运行流畅",
     "xp.view.knowledge":
         "知识核查",
     "xp.err.build_needed":

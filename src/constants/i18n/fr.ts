@@ -6548,6 +6548,8 @@ const fr: Catalogue = {
         "Le Top 10 du groupe",
     "home.groupTop.sub":
         "{name}, les plus joués depuis 7 jours",
+    "card.smooth":
+        "Fluide sur votre appareil",
     "xp.view.knowledge":
         "Vérification des faits",
     "xp.err.build_needed":

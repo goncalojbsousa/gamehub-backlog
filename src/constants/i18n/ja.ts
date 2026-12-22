@@ -6548,6 +6548,8 @@ const ja: Catalogue = {
         "グループのトップ10",
     "home.groupTop.sub":
         "{name}・この7日間でよく遊んだゲーム",
+    "card.smooth":
+        "お使いの端末で快適に動作",
     "xp.view.knowledge":
         "知識の検証",
     "xp.err.build_needed":

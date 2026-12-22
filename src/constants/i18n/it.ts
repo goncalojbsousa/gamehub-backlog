@@ -6548,6 +6548,8 @@ const it: Catalogue = {
         "La Top 10 del gruppo",
     "home.groupTop.sub":
         "{name}, i più giocati negli ultimi 7 giorni",
+    "card.smooth":
+        "Gira fluido sul tuo dispositivo",
     "xp.view.knowledge":
         "Verifica dei fatti",
     "xp.err.build_needed":

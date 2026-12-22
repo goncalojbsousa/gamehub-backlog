@@ -6548,6 +6548,8 @@ const en: Catalogue = {
         "Our group's Top 10",
     "home.groupTop.sub":
         "{name}, most played in the last 7 days",
+    "card.smooth":
+        "Runs smoothly on your device",
     "xp.view.knowledge":
         "Fact checks",
     "xp.err.build_needed":

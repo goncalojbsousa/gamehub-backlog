@@ -1,4 +1,4 @@
-import { lowData } from '@/src/lib/perf/warm';
+import { readDevice } from '@/src/lib/device/tier';
 
 /**
  * Whether this device should be offered the 3D planet. The scene is about 200 kB of gzip
@@ -7,10 +7,9 @@ import { lowData } from '@/src/lib/perf/warm';
  */
 export function canRender3d(): boolean {
     if (typeof window === 'undefined') return false;
-    if (lowData()) return false;
-    const nav = navigator as Navigator & { deviceMemory?: number };
-    if (nav.deviceMemory !== undefined && nav.deviceMemory < 4) return false;
-    if ((nav.hardwareConcurrency ?? 4) < 4) return false;
+    const device = readDevice();
+    // The core count is checked by itself too: without memory (Safari) the tier alone does not look at it.
+    if (device.lowData || device.tier === 'light' || device.cores < 4) return false;
     try {
         return Boolean(document.createElement('canvas').getContext('webgl2'));
     } catch {

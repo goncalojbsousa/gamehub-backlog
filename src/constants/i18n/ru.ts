@@ -6548,6 +6548,8 @@ const ru: Catalogue = {
         "Топ-10 нашей группы",
     "home.groupTop.sub":
         "{name}: чаще всего за 7 дней",
+    "card.smooth":
+        "Идёт плавно на вашем устройстве",
     "xp.view.knowledge":
         "Проверка фактов",
     "xp.err.build_needed":

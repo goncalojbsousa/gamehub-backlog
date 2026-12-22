@@ -14,6 +14,7 @@
 
 import { useEffect } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { readDevice } from '@/src/lib/device/tier';
 
 const KEY = 'game9k.snowPlow';
 
@@ -24,16 +25,16 @@ function vnToday(): string {
 function allowed(): boolean {
     // Less motion and less data always win, even in tests.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string }; deviceMemory?: number };
-    if (nav.connection?.saveData || /2g/.test(nav.connection?.effectiveType ?? '')) return false;
+    const { lowData, memory, cores } = readDevice();
+    if (lowData) return false;
     if (localStorage.getItem(KEY) === 'force') return true;
     localStorage.removeItem(KEY); // the day stamp of the old once-a-day limit
     const month = Number(vnToday().slice(5, 7));
     if (month !== 12 && month > 2) return false;
     // Weak devices only: iPhone Safari has no deviceMemory and may report few cores, so it is judged by cores
     // alone (≥ 2); Android reports both, and a mid-range phone (3–4 GB, deviceMemory 2–4) passes.
-    const cores = navigator.hardwareConcurrency || 4;
-    if (nav.deviceMemory === undefined ? cores < 2 : nav.deviceMemory < 2 || cores < 4) return false;
+    // Looser than the "light" tier on purpose: a 2 GB phone still gets this short 2D show.
+    if (memory === undefined ? cores < 2 : memory < 2 || cores < 4) return false;
     return document.visibilityState === 'visible';
 }
 

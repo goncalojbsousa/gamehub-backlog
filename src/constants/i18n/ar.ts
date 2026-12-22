@@ -6548,6 +6548,8 @@ const ar: Catalogue = {
         "أفضل 10 في مجموعتنا",
     "home.groupTop.sub":
         "{name}، الأكثر لعبًا خلال 7 أيام",
+    "card.smooth":
+        "تعمل بسلاسة على جهازك",
     "xp.view.knowledge":
         "التحقق من المعلومات",
     "xp.err.build_needed":
