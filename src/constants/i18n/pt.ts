@@ -6428,16 +6428,6 @@ const pt: Catalogue = {
         "Devolvido",
     "jam.ad.status.WITHDRAWN":
         "Retirado",
-    "jam.ad.judge.looks":
-        "Visual",
-    "jam.ad.judge.firstMinute":
-        "Primeiro minuto claro",
-    "jam.ad.judge.theme":
-        "Dentro do tema",
-    "jam.ad.judge.kindness":
-        "Espírito de carinho",
-    "jam.ad.judgesTitle":
-        "Notas do júri (0–100)",
     "jam.ad.saveJudges":
         "Salvar notas do júri",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const pt: Catalogue = {
         "Página do jam",
     "jam.card.full":
         "Tema \"{theme}\". Vagas preenchidas; a prateleira abre em {date}.",
+    "jam.ad.judge.judgeScore":
+        "Beleza, clareza, carinho",
+    "jam.ad.judge.themeScore":
+        "Dentro do tema",
+    "jam.ad.judge.title":
+        "Suas notas (0–100)",
+    "jam.ad.judge.average":
+        "Média de {n} jurados: {judge} · tema {theme}",
 };
 
 export default pt;

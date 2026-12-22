@@ -111,7 +111,11 @@ model User {
   gameJamsScored                    GameJam[]                  @relation("GameJam_scoredBy")
   gameJamsPublished                 GameJam[]                  @relation("GameJam_publishedBy")
   jamEntriesReviewed                JamEntry[]                 @relation("JamEntry_reviewedBy")
-  jamEntriesJudged                  JamEntry[]                 @relation("JamEntry_judgedBy")
+  jamEntriesFactChecked             JamEntry[]                 @relation("JamEntry_factCheckedBy")
+  jamJudges                         JamJudge[]                 @relation("JamJudge_user")
+  jamJudgesAdded                    JamJudge[]                 @relation("JamJudge_addedBy")
+  jamScores                         JamScore[]                 @relation("JamScore_judge")
+  jamRecusals                       JamRecusal[]               @relation("JamRecusal_judge")
   jamEntriesComputed                JamEntry[]                 @relation("JamEntry_computedBy")
   jamVotes                          JamVote[]                  @relation("JamVote_voter")
   jamVotesVoided                    JamVote[]                  @relation("JamVote_voidedBy")
@@ -2221,6 +2225,8 @@ model GameJam {
   publishedBy User?      @relation("GameJam_publishedBy", fields: [publishedById], references: [id], onDelete: SetNull)
   entries     JamEntry[]
   votes       JamVote[]
+  judges      JamJudge[]
+  recusals    JamRecusal[]
 
   @@index([scoredById], name: "idx_game_jam_scored_by")
   @@index([publishedById], name: "idx_game_jam_published_by")
@@ -2239,12 +2245,10 @@ model JamEntry {
   status           String    @default("ENTERED") @db.VarChar(9)
   reviewedById     String?   @db.Uuid
   reviewedAt       DateTime? @db.Timestamptz
-  judgeLooks       Int?      @db.SmallInt
-  judgeFirstMinute Int?      @db.SmallInt
-  judgeTheme       Int?      @db.SmallInt
-  judgeKindness    Int?      @db.SmallInt
-  judgedById       String?   @db.Uuid
-  judgedAt         DateTime? @db.Timestamptz
+  factCheck        String    @default("PENDING") @db.VarChar(10) // PENDING | PASS | FAIL | NOT_NEEDED; FAIL: không lên kệ
+  factCheckNote    String    @default("") @db.VarChar(500)
+  factCheckedById  String?   @db.Uuid
+  factCheckedAt    DateTime? @db.Timestamptz
   players          Int?
   avgPlayMs        Int?
   d1               Decimal?  @db.Decimal(5, 4)
@@ -2252,6 +2256,9 @@ model JamEntry {
   playRate         Decimal?  @db.Decimal(5, 4)
   ranked           Boolean   @default(false)
   metricsScore     Decimal?  @db.Decimal(5, 2)
+  judgeScore       Decimal?  @db.Decimal(5, 2) // trung bình "JamScore", ghi bởi jam_compute
+  themeScore       Decimal?  @db.Decimal(5, 2)
+  judgeCount       Int       @default(0) @db.SmallInt
   finalScore       Decimal?  @db.Decimal(5, 2)
   computedById     String?   @db.Uuid
   computedAt       DateTime? @db.Timestamptz
@@ -2262,15 +2269,17 @@ model JamEntry {
   submission GameSubmission @relation("JamEntry_submission", fields: [submissionId], references: [id], onDelete: Cascade)
   studio     Studio         @relation("JamEntry_studio", fields: [studioId], references: [id], onDelete: Cascade)
   reviewedBy User?          @relation("JamEntry_reviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
-  judgedBy   User?          @relation("JamEntry_judgedBy", fields: [judgedById], references: [id], onDelete: SetNull)
+  factCheckedBy User?       @relation("JamEntry_factCheckedBy", fields: [factCheckedById], references: [id], onDelete: SetNull)
   computedBy User?          @relation("JamEntry_computedBy", fields: [computedById], references: [id], onDelete: SetNull)
   votes      JamVote[]
+  scores     JamScore[]
+  recusals   JamRecusal[]
 
   @@unique([jamId, studioId], map: "JamEntry_studio_key")
   @@index([jamId, status], name: "idx_jam_entry_jam_status")
   @@index([studioId], name: "idx_jam_entry_studio")
   @@index([reviewedById], name: "idx_jam_entry_reviewed_by")
-  @@index([judgedById], name: "idx_jam_entry_judged_by")
+  @@index([factCheckedById], name: "idx_jam_entry_fact_checked_by")
   @@index([computedById], name: "idx_jam_entry_computed_by")
 }
 
@@ -2296,4 +2305,57 @@ model JamVote {
   @@index([entryId], name: "idx_jam_vote_entry")
   @@index([voterId], name: "idx_jam_vote_voter")
   @@index([voidedById], name: "idx_jam_vote_voided_by")
+}
+
+// Ban giám khảo của một kỳ (tài liệu 70 §7a). Giám khảo mời không phải admin: chỉ chấm và kiểm chứng
+// bài của kỳ mình. role: SCORE | FACT_CHECK | BOTH. Chỉ admin thêm (trigger "jam_judge_guard").
+model JamJudge {
+  jamId     String   @db.Uuid
+  userId    String   @db.Uuid
+  role      String   @default("SCORE") @db.VarChar(10)
+  bio       String   @default("") @db.VarChar(300)
+  addedById String?  @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  jam     GameJam @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  user    User    @relation("JamJudge_user", fields: [userId], references: [id], onDelete: Cascade)
+  addedBy User?   @relation("JamJudge_addedBy", fields: [addedById], references: [id], onDelete: SetNull)
+
+  @@id([jamId, userId])
+  @@index([userId], name: "idx_jam_judge_user")
+  @@index([addedById], name: "idx_jam_judge_added_by")
+}
+
+// Điểm của một giám khảo cho một bài, 0–100. Trigger "jam_score_guard": admin hoặc giám khảo của kỳ,
+// không phải bài đã khai tránh hay bài của studio mình, chưa công bố.
+model JamScore {
+  entryId    String   @db.Uuid
+  judgeId    String   @db.Uuid
+  judgeScore Int      @db.SmallInt
+  themeScore Int      @db.SmallInt
+  createdAt  DateTime @default(now()) @db.Timestamptz
+  updatedAt  DateTime @default(now()) @db.Timestamptz
+
+  entry JamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  judge User     @relation("JamScore_judge", fields: [judgeId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, judgeId])
+  @@index([judgeId], name: "idx_jam_score_judge")
+}
+
+// Giám khảo khai tránh một bài vì quan hệ với studio (tài liệu 70 §7a).
+model JamRecusal {
+  jamId     String   @db.Uuid
+  entryId   String   @db.Uuid
+  judgeId   String   @db.Uuid
+  reason    String   @default("") @db.VarChar(300)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  jam   GameJam  @relation(fields: [jamId], references: [id], onDelete: Cascade)
+  entry JamEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  judge User     @relation("JamRecusal_judge", fields: [judgeId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, judgeId])
+  @@index([jamId], name: "idx_jam_recusal_jam")
+  @@index([judgeId], name: "idx_jam_recusal_judge")
 }

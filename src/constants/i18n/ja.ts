@@ -6428,16 +6428,6 @@ const ja: Catalogue = {
         "差し戻し",
     "jam.ad.status.WITHDRAWN":
         "取り下げ",
-    "jam.ad.judge.looks":
-        "見た目",
-    "jam.ad.judge.firstMinute":
-        "最初の 1 分がわかりやすい",
-    "jam.ad.judge.theme":
-        "テーマに合う",
-    "jam.ad.judge.kindness":
-        "思いやりの心",
-    "jam.ad.judgesTitle":
-        "審査員の点数（0〜100）",
     "jam.ad.saveJudges":
         "審査点を保存",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const ja: Catalogue = {
         "ジャムのページ",
     "jam.card.full":
         "テーマは「{theme}」。定員に達しました。棚は {date}にオープン。",
+    "jam.ad.judge.judgeScore":
+        "見た目・わかりやすさ・思いやり",
+    "jam.ad.judge.themeScore":
+        "テーマに合う",
+    "jam.ad.judge.title":
+        "あなたの採点（0–100）",
+    "jam.ad.judge.average":
+        "審査員 {n} 人の平均：{judge} · テーマ {theme}",
 };
 
 export default ja;

@@ -6428,16 +6428,6 @@ const ar: Catalogue = {
         "أُعيد",
     "jam.ad.status.WITHDRAWN":
         "مسحوب",
-    "jam.ad.judge.looks":
-        "الجمال",
-    "jam.ad.judge.firstMinute":
-        "دقيقة أولى واضحة",
-    "jam.ad.judge.theme":
-        "مطابقة للموضوع",
-    "jam.ad.judge.kindness":
-        "روح المحبة",
-    "jam.ad.judgesTitle":
-        "درجات لجنة التحكيم (0–100)",
     "jam.ad.saveJudges":
         "احفظ درجات التحكيم",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const ar: Catalogue = {
         "صفحة الجام",
     "jam.card.full":
         "الموضوع \"{theme}\". اكتملت الأماكن؛ يُفتح الرف في {date}.",
+    "jam.ad.judge.judgeScore":
+        "الجمال والوضوح والمحبة",
+    "jam.ad.judge.themeScore":
+        "مطابقة للموضوع",
+    "jam.ad.judge.title":
+        "درجاتك (0–100)",
+    "jam.ad.judge.average":
+        "متوسط {n} محكّمين: {judge} · الموضوع {theme}",
 };
 
 export default ar;

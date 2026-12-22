@@ -23,7 +23,7 @@ declare
   jam uuid; adm uuid; usr uuid; member uuid;
   st1 uuid; st2 uuid; st3 uuid; st4 uuid; stOff uuid;
   g1 uuid; g2 uuid; g3 uuid; g4 uuid; g1b uuid; gOff uuid;
-  e1 uuid; e2 uuid; e3 uuid;
+  e1 uuid; e2 uuid; e3 uuid; jdg1 uuid; jdg2 uuid; jdg3 uuid; jdgX uuid;
   p uuid; i int; n int; ok boolean; d0 date;
 begin
   -- 1. Jam Tết 2027 đã seed, mốc giờ Việt Nam đúng §3.
@@ -81,9 +81,9 @@ begin
   returning id into jam;
 
   -- 3. Bài mới: trạng thái và điểm do database đặt.
-  insert into "JamEntry"("jamId", "submissionId", "studioId", status, "finalScore", "ranked", "judgeLooks", "judgeFirstMinute", "judgeTheme", "judgeKindness")
-  values (jam, g1, st1, 'ACCEPTED', 99, true, 100, 100, 100, 100) returning * into e;
-  if e.status <> 'ENTERED' or e."finalScore" is not null or e.ranked or e."judgeLooks" is not null then raise exception 'jam: insert not reset %', row_to_json(e); end if;
+  insert into "JamEntry"("jamId", "submissionId", "studioId", status, "finalScore", "ranked", "factCheck", "judgeScore")
+  values (jam, g1, st1, 'ACCEPTED', 99, true, 'PASS', 100) returning * into e;
+  if e.status <> 'ENTERED' or e."finalScore" is not null or e.ranked or e."factCheck" <> 'PENDING' or e."judgeScore" is not null then raise exception 'jam: insert not reset %', row_to_json(e); end if;
   e1 := e.id;
 
   -- 4. Bài sai bị chặn: hai bài một studio, studio khác, studio ngưng, bản Tết của game chưa lên kệ, ghi chú thiếu.
@@ -145,22 +145,85 @@ begin
   exception when raise_exception then ok := sqlerrm = 'jam.bad_state'; end;
   if not ok then raise exception 'jam: status went back'; end if;
 
-  -- 9. Điểm giám khảo: chỉ admin, 0–100, đủ bốn tiêu chí.
+  -- 9. Giám khảo (§7a): mời hai người không phải admin; jdg3 chỉ kiểm chứng; jdgX thuộc kỳ khác.
+  insert into "User"(email) values ('jam-judge1@example.com') returning id into jdg1;
+  insert into "User"(email) values ('jam-judge2@example.com') returning id into jdg2;
+  insert into "User"(email) values ('jam-judge3@example.com') returning id into jdg3;
+  insert into "User"(email) values ('jam-judgex@example.com') returning id into jdgX;
   ok := false;
-  begin update "JamEntry" set "judgeLooks" = 80, "judgeFirstMinute" = 80, "judgeTheme" = 80, "judgeKindness" = 80, "judgedById" = usr where id = e1;
+  begin insert into "JamJudge"("jamId", "userId", "addedById") values (jam, usr, usr);
   exception when raise_exception then ok := sqlerrm = 'jam.admin_only'; end;
-  if not ok then raise exception 'jam: non-admin judged'; end if;
-  for i in 1..2 loop
+  if not ok then raise exception 'jam: a player made themselves judge'; end if;
+  insert into "JamJudge"("jamId", "userId", role, bio, "addedById") values
+    (jam, jdg1, 'BOTH', 'Tiến sĩ thiết kế game', adm), (jam, jdg2, 'SCORE', '', adm), (jam, jdg3, 'FACT_CHECK', '', adm), (j.id, jdgX, 'BOTH', '', adm);
+  ok := false;
+  begin update "JamJudge" set role = 'BOTH', "addedById" = jdg2 where "jamId" = jam and "userId" = jdg2;
+  exception when raise_exception then ok := sqlerrm = 'jam.admin_only'; end;
+  if not ok then raise exception 'jam: a judge changed their role'; end if;
+
+  -- Giám khảo của kỳ chấm được; admin chấm được.
+  insert into "JamScore"("entryId", "judgeId", "judgeScore", "themeScore") values (e1, jdg1, 80, 100), (e1, jdg2, 60, 80), (e1, adm, 40, 90), (e2, jdg1, 40, 40);
+  update "JamScore" set "judgeScore" = 70 where "entryId" = e1 and "judgeId" = jdg2;
+  -- jdg2 chấm bài 2 rồi mới khai tránh: điểm cũ không được tính (xem mục 11).
+  insert into "JamScore"("entryId", "judgeId", "judgeScore", "themeScore") values (e2, jdg2, 100, 100);
+  insert into "JamRecusal"("jamId", "entryId", "judgeId", reason) values (jam, e2, jdg2, 'Có sinh viên trong đội');
+  -- Bị chặn: người thường, giám khảo kỳ khác, người chỉ kiểm chứng, thành viên studio dù là giám khảo, bài đã tránh.
+  insert into "JamJudge"("jamId", "userId", role, "addedById") values (jam, member, 'BOTH', adm);
+  for i in 1..5 loop
     ok := false;
     begin
-      if i = 1 then update "JamEntry" set "judgeLooks" = 101, "judgeFirstMinute" = 80, "judgeTheme" = 80, "judgeKindness" = 80, "judgedById" = adm where id = e1;
-      else update "JamEntry" set "judgeLooks" = 80, "judgedById" = adm where id = e1; end if;
-    exception when check_violation then ok := true; end;
-    if not ok then raise exception 'jam: bad judge score % accepted', i; end if;
+      insert into "JamScore"("entryId", "judgeId", "judgeScore", "themeScore")
+      values (case i when 5 then e3 else e1 end, case i when 1 then usr when 2 then jdgX when 3 then jdg3 when 4 then member else jdg2 end, 50, 50);
+    exception when raise_exception then ok := sqlerrm = case when i <= 3 then 'jam.judge_only' else 'jam.recused' end; end;
+    if i = 5 then
+      if ok then raise exception 'jam: judge blocked on an entry not recused'; end if;
+      delete from "JamScore" where "entryId" = e3;
+      begin update "JamScore" set "judgeScore" = 90 where "entryId" = e2 and "judgeId" = jdg2;
+      exception when raise_exception then ok := sqlerrm = 'jam.recused'; end;
+    end if;
+    if not ok then raise exception 'jam: score case % not refused', i; end if;
   end loop;
-  update "JamEntry" set "judgeLooks" = 80, "judgeFirstMinute" = 60, "judgeTheme" = 100, "judgeKindness" = 60, "judgedById" = adm where id = e1;
-  update "JamEntry" set "judgeLooks" = 40, "judgeFirstMinute" = 40, "judgeTheme" = 40, "judgeKindness" = 40, "judgedById" = adm where id = e2;
-  if (select "judgedAt" from "JamEntry" where id = e1) is null then raise exception 'jam: judgedAt not set'; end if;
+  for i in 1..2 loop
+    ok := false;
+    begin update "JamScore" set "judgeScore" = case i when 1 then 101 else -1 end where "entryId" = e1 and "judgeId" = jdg1;
+    exception when check_violation then ok := true; end;
+    if not ok then raise exception 'jam: score out of range accepted'; end if;
+  end loop;
+  -- Khai tránh: chỉ giám khảo của kỳ, và bài phải thuộc kỳ đó.
+  ok := false;
+  begin insert into "JamRecusal"("jamId", "entryId", "judgeId") values (jam, e1, usr);
+  exception when raise_exception then ok := sqlerrm = 'jam.judge_only'; end;
+  if not ok then raise exception 'jam: a player recused'; end if;
+  ok := false;
+  begin insert into "JamRecusal"("jamId", "entryId", "judgeId") values (j.id, e1, jdgX);
+  exception when raise_exception then ok := sqlerrm = 'jam.not_found'; end;
+  if not ok then raise exception 'jam: recusal for an entry of another jam'; end if;
+
+  -- Kiểm chứng kiến thức: BOTH hoặc FACT_CHECK của kỳ; SCORE, người thường, kỳ khác, bài đã tránh thì không.
+  update "JamEntry" set "factCheck" = 'PASS', "factCheckedById" = jdg3 where id = e1 returning * into e;
+  if e."factCheckedAt" is null then raise exception 'jam: factCheckedAt not set'; end if;
+  update "JamEntry" set "factCheck" = 'NOT_NEEDED', "factCheckedById" = jdg1 where id = e2;
+  insert into "JamRecusal"("jamId", "entryId", "judgeId") values (jam, e2, jdg3);
+  for i in 1..4 loop
+    ok := false;
+    begin update "JamEntry" set "factCheck" = 'FAIL', "factCheckNote" = 'Sai năm sự kiện', "factCheckedById" = case i when 1 then jdg2 when 2 then usr when 3 then jdgX else jdg3 end where id = e2;
+    exception when raise_exception then ok := sqlerrm = case when i <= 3 then 'jam.judge_only' else 'jam.recused' end; end;
+    if not ok then raise exception 'jam: fact check case % not refused', i; end if;
+  end loop;
+  ok := false;
+  begin update "JamEntry" set "factCheck" = 'FAIL', "factCheckedById" = jdg1 where id = e1;
+  exception when check_violation then ok := true; end;
+  if not ok then raise exception 'jam: FAIL without a note'; end if;
+  -- Giám khảo không duyệt bài, không tính điểm, không công bố.
+  for i in 1..3 loop
+    ok := false;
+    begin
+      case i when 1 then update "JamEntry" set status = 'RETURNED', "reviewedById" = jdg1 where id = e1;
+             when 2 then perform app_private.jam_compute('test-jam', jdg1);
+             else perform app_private.jam_publish('test-jam', jdg1); end case;
+    exception when raise_exception then ok := sqlerrm = 'jam.admin_only'; end;
+    if not ok then raise exception 'jam: a judge did an admin action (%)', i; end if;
+  end loop;
   -- Số liệu chỉ admin ghi.
   ok := false;
   begin update "JamEntry" set "finalScore" = 100, ranked = true, "computedById" = usr where id = e1;
@@ -215,11 +278,12 @@ begin
   if n <> 3 then raise exception 'jam: compute wrote % rows', n; end if;
 
   -- Bài 1 cao hơn bài 2 ở mọi số liệu: phân vị 1 (bài 2: 0). Hai bài đủ ngưỡng.
-  -- Bài 1: 60 + 0,25·(80+60+60)/3 + 0,15·100 = 60 + 16,67 + 15 = 91,67; bài 2: 0 + 0,25·40 + 0,15·40 = 16.
+  -- Bài 1: ba người chấm, 60 + 0,25·(80+70+40)/3 + 0,15·(100+80+90)/3 = 60 + 15,83 + 13,5 = 89,33.
+  -- Bài 2: jdg2 đã khai tránh nên chỉ còn jdg1: 0 + 0,25·40 + 0,15·40 = 16.
   select * into e from "JamEntry" where id = e1;
-  if not e.ranked or e."metricsScore" <> 100 or e."finalScore" <> 91.67 then raise exception 'jam: entry 1 score %', row_to_json(e); end if;
+  if not e.ranked or e."metricsScore" <> 100 or e."finalScore" <> 89.33 or e."judgeCount" <> 3 or e."judgeScore" <> 63.33 or e."themeScore" <> 90 then raise exception 'jam: entry 1 score %', row_to_json(e); end if;
   select * into e from "JamEntry" where id = e2;
-  if not e.ranked or e."metricsScore" <> 0 or e."finalScore" <> 16 then raise exception 'jam: entry 2 score %', row_to_json(e); end if;
+  if not e.ranked or e."metricsScore" <> 0 or e."finalScore" <> 16 or e."judgeCount" <> 1 or e."judgeScore" <> 40 then raise exception 'jam: entry 2 score %', row_to_json(e); end if;
   -- Bài 3 dưới ngưỡng: có số liệu, không điểm jam.
   select * into e from "JamEntry" where id = e3;
   if e.ranked or e."finalScore" is not null or e.players <> 2 or e."avgPlayMs" <> 3600000 then raise exception 'jam: entry 3 %', row_to_json(e); end if;
@@ -229,12 +293,40 @@ begin
   begin perform app_private.jam_publish('test-jam', usr);
   exception when raise_exception then ok := sqlerrm = 'jam.admin_only'; end;
   if not ok then raise exception 'jam: non-admin published'; end if;
+  -- Điểm sửa sau lần tính cuối: phải tính lại rồi mới công bố được.
+  update "JamScore" set "judgeScore" = 80 where "entryId" = e1 and "judgeId" = jdg1;
+  ok := false;
+  begin perform app_private.jam_publish('test-jam', adm);
+  exception when raise_exception then ok := sqlerrm = 'jam.not_scored'; end;
+  if not ok then raise exception 'jam: published with stale scores'; end if;
+  -- Bài 2 trượt kiểm chứng: rời bảng xếp hạng, số liệu và kệ.
+  update "JamEntry" set "factCheck" = 'FAIL', "factCheckNote" = 'Sai thứ tự các triều đại.', "factCheckedById" = jdg1 where id = e2;
+  if exists (select 1 from app_private.jam_metrics(jam) where "entryId" = e2) then raise exception 'jam: failed entry still measured'; end if;
+  perform app_private.jam_compute('test-jam', adm);
+  select * into e from "JamEntry" where id = e2;
+  if e.ranked or e."finalScore" is not null then raise exception 'jam: failed entry still ranked'; end if;
+  update "JamEntry" set "factCheck" = 'PASS', "factCheckNote" = '', "factCheckedById" = jdg1 where id = e2;
+  perform app_private.jam_compute('test-jam', adm);
   perform app_private.jam_publish('test-jam', adm);
   if (select "publishedAt" from "GameJam" where id = jam) is null then raise exception 'jam: not published'; end if;
   ok := false;
-  begin update "JamEntry" set "judgeLooks" = 0, "judgeFirstMinute" = 0, "judgeTheme" = 0, "judgeKindness" = 0, "judgedById" = adm where id = e1;
+  begin update "JamScore" set "judgeScore" = 0 where "entryId" = e1 and "judgeId" = jdg1;
   exception when raise_exception then ok := sqlerrm = 'jam.published'; end;
   if not ok then raise exception 'jam: judge score changed after publishing'; end if;
+  for i in 1..4 loop
+    ok := false;
+    begin
+      case i when 1 then insert into "JamScore"("entryId", "judgeId", "judgeScore", "themeScore") values (e3, jdg1, 50, 50);
+             when 2 then delete from "JamScore" where "entryId" = e1 and "judgeId" = jdg1;
+             when 3 then update "JamEntry" set "factCheck" = 'FAIL', "factCheckNote" = 'Sau khi công bố', "factCheckedById" = jdg1 where id = e1;
+             else insert into "JamRecusal"("jamId", "entryId", "judgeId") values (jam, e1, jdg1); end case;
+    exception when raise_exception then ok := sqlerrm = 'jam.published'; end;
+    if not ok then raise exception 'jam: change % after publishing', i; end if;
+  end loop;
+  -- Xoá tài khoản giám khảo vẫn được; điểm đã công bố giữ nguyên.
+  delete from "User" where id = jdg2;
+  delete from "User" where id = jdg1;
+  if (select "finalScore" from "JamEntry" where id = e1) <> 89.33 then raise exception 'jam: published score moved'; end if;
   ok := false;
   begin perform app_private.jam_compute('test-jam', adm);
   exception when raise_exception then ok := sqlerrm = 'jam.published'; end;
@@ -358,10 +450,11 @@ end $$;
 do $$
 begin
   if not (select relrowsecurity from pg_class where oid = '"GameJam"'::regclass) or not (select relrowsecurity from pg_class where oid = '"JamEntry"'::regclass)
-     or not (select relrowsecurity from pg_class where oid = '"JamVote"'::regclass) then
+     or exists (select 1 from pg_class where oid in ('"JamVote"'::regclass, '"JamJudge"'::regclass, '"JamScore"'::regclass, '"JamRecusal"'::regclass) and not relrowsecurity) then
     raise exception 'jam: RLS off';
   end if;
-  if has_table_privilege('anon', '"JamEntry"', 'SELECT') or has_table_privilege('authenticated', '"JamEntry"', 'UPDATE')
+  if has_table_privilege('authenticated', '"JamScore"', 'INSERT') or has_table_privilege('anon', '"JamJudge"', 'SELECT') or has_table_privilege('authenticated', '"JamRecusal"', 'SELECT')
+     or has_table_privilege('anon', '"JamEntry"', 'SELECT') or has_table_privilege('authenticated', '"JamEntry"', 'UPDATE')
      or has_table_privilege('authenticated', '"GameJam"', 'SELECT')
      or has_table_privilege('anon', '"JamVote"', 'SELECT') or has_table_privilege('authenticated', '"JamVote"', 'INSERT')
      or has_function_privilege('authenticated', 'app_private.jam_compute(text, uuid)', 'EXECUTE')

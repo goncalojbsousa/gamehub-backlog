@@ -6428,16 +6428,6 @@ const en: Catalogue = {
         "Sent back",
     "jam.ad.status.WITHDRAWN":
         "Withdrawn",
-    "jam.ad.judge.looks":
-        "Looks",
-    "jam.ad.judge.firstMinute":
-        "Clear first minute",
-    "jam.ad.judge.theme":
-        "On theme",
-    "jam.ad.judge.kindness":
-        "Spirit of kindness",
-    "jam.ad.judgesTitle":
-        "Judges’ marks (0–100)",
     "jam.ad.saveJudges":
         "Save judges’ marks",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const en: Catalogue = {
         "Jam page",
     "jam.card.full":
         "Theme \"{theme}\". All places are taken; the shelf opens on {date}.",
+    "jam.ad.judge.judgeScore":
+        "Looks, clarity, kindness",
+    "jam.ad.judge.themeScore":
+        "On theme",
+    "jam.ad.judge.title":
+        "Your marks (0–100)",
+    "jam.ad.judge.average":
+        "Average of {n} judges: {judge} · theme {theme}",
 };
 
 export default en;

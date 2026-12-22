@@ -173,7 +173,8 @@ export function dailyOrder<T extends { id: string }>(items: readonly T[], day: s
     return [...items].sort((a, b) => hash(`${day}:${a.id}`) - hash(`${day}:${b.id}`) || a.id.localeCompare(b.id));
 }
 
-export const JUDGE_CRITERIA = ['looks', 'firstMinute', 'kindness', 'theme'] as const;
+/** What one judge gives a game (0–100 each): looks, first minute and kindness together; the theme on its own. */
+export const JUDGE_CRITERIA = ['judgeScore', 'themeScore'] as const;
 export type JudgeCriterion = (typeof JUDGE_CRITERIA)[number];
 export type JudgeScores = Record<JudgeCriterion, number>;
 
@@ -183,9 +184,11 @@ export function validJudgeScores(v: unknown): v is JudgeScores {
     return JUDGE_CRITERIA.every((k) => Number.isInteger(o[k]) && (o[k] as number) >= 0 && (o[k] as number) <= 100) && Object.keys(o).length === JUDGE_CRITERIA.length;
 }
 
-/** The judges' mark: looks, first minute and kindness weigh the same. The theme is a score of its own. */
-export function judgeAverage(s: JudgeScores): number {
-    return (s.looks + s.firstMinute + s.kindness) / 3;
+/** The average of the judges who did mark the game (a recused judge has no row here); null when nobody has. */
+export function judgeAverage(list: readonly JudgeScores[]): JudgeScores | null {
+    if (!list.length) return null;
+    const avg = (k: JudgeCriterion) => list.reduce((sum, x) => sum + x[k], 0) / list.length;
+    return { judgeScore: avg('judgeScore'), themeScore: avg('themeScore') };
 }
 
 /** §7 weights: data 0.60, judges 0.25, theme 0.15. */
@@ -207,7 +210,8 @@ export interface JamMetrics {
     d1: number;
     d7: number;
     playRate: number;
-    judges: JudgeScores | null;
+    /** One mark per judge who marked it. */
+    judges: readonly JudgeScores[];
 }
 
 export interface JamScore {
@@ -236,11 +240,12 @@ export function jamScores(entries: readonly JamMetrics[], minPlayers: number): J
     return entries.map((e) => {
         const p = part.get(e.id);
         if (p === undefined) return { id: e.id, ranked: false, metricsScore: null, finalScore: null };
+        const marks = judgeAverage(e.judges);
         return {
             id: e.id,
             ranked: true,
             metricsScore: round2(p / 0.6),
-            finalScore: e.judges ? round2(p + JAM_WEIGHTS.judges * judgeAverage(e.judges) + JAM_WEIGHTS.theme * e.judges.theme) : null,
+            finalScore: marks ? round2(p + JAM_WEIGHTS.judges * marks.judgeScore + JAM_WEIGHTS.theme * marks.themeScore) : null,
         };
     });
 }

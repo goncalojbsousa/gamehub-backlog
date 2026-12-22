@@ -6428,16 +6428,6 @@ const zh: Catalogue = {
         "已退回",
     "jam.ad.status.WITHDRAWN":
         "已撤回",
-    "jam.ad.judge.looks":
-        "美观",
-    "jam.ad.judge.firstMinute":
-        "第一分钟易懂",
-    "jam.ad.judge.theme":
-        "切合主题",
-    "jam.ad.judge.kindness":
-        "友爱精神",
-    "jam.ad.judgesTitle":
-        "评委打分（0–100）",
     "jam.ad.saveJudges":
         "保存评委打分",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const zh: Catalogue = {
         "游戏节页面",
     "jam.card.full":
         "主题“{theme}”。名额已满，货架于 {date}开放。",
+    "jam.ad.judge.judgeScore":
+        "美观、易懂、关爱",
+    "jam.ad.judge.themeScore":
+        "切合主题",
+    "jam.ad.judge.title":
+        "你的评分（0–100）",
+    "jam.ad.judge.average":
+        "{n} 位评委平均：{judge} · 主题 {theme}",
 };
 
 export default zh;

@@ -139,31 +139,32 @@ test('jam: the grid order is random by day, the same all day, every game kept', 
 test('jam: §7 score, as app_private.jam_compute (same case as game_jam.test.sql)', () => {
     assert.deepEqual(percentRanks([5]), [0.5]);
     assert.deepEqual(percentRanks([1, 3, 3, 9]), [0, 1 / 3, 1 / 3, 1]);
-    assert.equal(judgeAverage({ looks: 80, firstMinute: 60, theme: 100, kindness: 60 }), 200 / 3);
+    assert.equal(judgeAverage([]), null);
+    assert.deepEqual(judgeAverage([{ judgeScore: 80, themeScore: 100 }, { judgeScore: 40, themeScore: 50 }]), { judgeScore: 60, themeScore: 75 });
     const scores = jamScores(
         [
-            { id: 'a', players: 4, avgPlayMs: 1_800_000, d1: 0.25, d7: 1 / 3, playRate: 1, judges: { looks: 80, firstMinute: 60, theme: 100, kindness: 60 } },
-            { id: 'b', players: 3, avgPlayMs: 250_000, d1: 0, d7: 0, playRate: 2 / 3, judges: { looks: 40, firstMinute: 40, theme: 40, kindness: 40 } },
-            { id: 'c', players: 2, avgPlayMs: 3_600_000, d1: 1, d7: 1, playRate: 1, judges: null },
+            { id: 'a', players: 4, avgPlayMs: 1_800_000, d1: 0.25, d7: 1 / 3, playRate: 1, judges: [{ judgeScore: 80, themeScore: 100 }, { judgeScore: 70, themeScore: 80 }, { judgeScore: 40, themeScore: 90 }] },
+            { id: 'b', players: 3, avgPlayMs: 250_000, d1: 0, d7: 0, playRate: 2 / 3, judges: [{ judgeScore: 40, themeScore: 40 }] },
+            { id: 'c', players: 2, avgPlayMs: 3_600_000, d1: 1, d7: 1, playRate: 1, judges: [] },
         ],
         3,
     );
     assert.deepEqual(scores, [
-        { id: 'a', ranked: true, metricsScore: 100, finalScore: 91.67 },
+        { id: 'a', ranked: true, metricsScore: 100, finalScore: 89.33 },
         { id: 'b', ranked: true, metricsScore: 0, finalScore: 16 },
         // Under the threshold: no data rank, whatever its numbers.
         { id: 'c', ranked: false, metricsScore: null, finalScore: null },
     ]);
     // Ranked but not judged yet: data score, no jam score.
-    assert.equal(jamScores([{ id: 'x', players: 200, avgPlayMs: 1, d1: 0, d7: 0, playRate: 0, judges: null }], 100)[0].finalScore, null);
+    assert.equal(jamScores([{ id: 'x', players: 200, avgPlayMs: 1, d1: 0, d7: 0, playRate: 0, judges: [] }], 100)[0].finalScore, null);
 });
 
-test('jam: judges give four marks from 0 to 100', () => {
-    assert.ok(validJudgeScores({ looks: 0, firstMinute: 100, theme: 50, kindness: 75 }));
-    assert.ok(!validJudgeScores({ looks: 101, firstMinute: 100, theme: 50, kindness: 75 }));
-    assert.ok(!validJudgeScores({ looks: 10, firstMinute: 10, theme: 10 }));
-    assert.ok(!validJudgeScores({ looks: 10.5, firstMinute: 10, theme: 10, kindness: 10 }));
-    assert.ok(!validJudgeScores({ looks: 10, firstMinute: 10, theme: 10, kindness: 10, extra: 1 }));
+test('jam: a judge gives two marks from 0 to 100', () => {
+    assert.ok(validJudgeScores({ judgeScore: 0, themeScore: 100 }));
+    assert.ok(!validJudgeScores({ judgeScore: 101, themeScore: 50 }));
+    assert.ok(!validJudgeScores({ judgeScore: 10 }));
+    assert.ok(!validJudgeScores({ judgeScore: 10.5, themeScore: 10 }));
+    assert.ok(!validJudgeScores({ judgeScore: 10, themeScore: 10, extra: 1 }));
 });
 
 test('jam: English address, in the sitemap, page and APIs on disk', () => {

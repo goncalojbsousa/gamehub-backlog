@@ -6428,16 +6428,6 @@ const ru: Catalogue = {
         "Возвращена",
     "jam.ad.status.WITHDRAWN":
         "Отозвана",
-    "jam.ad.judge.looks":
-        "Красота",
-    "jam.ad.judge.firstMinute":
-        "Понятная первая минута",
-    "jam.ad.judge.theme":
-        "В теме",
-    "jam.ad.judge.kindness":
-        "Дух доброты",
-    "jam.ad.judgesTitle":
-        "Оценки жюри (0–100)",
     "jam.ad.saveJudges":
         "Сохранить оценки жюри",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const ru: Catalogue = {
         "Страница джема",
     "jam.card.full":
         "Тема «{theme}». Все места заняты; полка откроется {date}.",
+    "jam.ad.judge.judgeScore":
+        "Красота, ясность, доброта",
+    "jam.ad.judge.themeScore":
+        "В теме",
+    "jam.ad.judge.title":
+        "Ваши оценки (0–100)",
+    "jam.ad.judge.average":
+        "Среднее ({n} судей): {judge} · тема {theme}",
 };
 
 export default ru;

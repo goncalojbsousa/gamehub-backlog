@@ -6428,16 +6428,6 @@ const it: Catalogue = {
         "Rimandato",
     "jam.ad.status.WITHDRAWN":
         "Ritirato",
-    "jam.ad.judge.looks":
-        "Aspetto",
-    "jam.ad.judge.firstMinute":
-        "Primo minuto chiaro",
-    "jam.ad.judge.theme":
-        "In tema",
-    "jam.ad.judge.kindness":
-        "Spirito di affetto",
-    "jam.ad.judgesTitle":
-        "Voti della giuria (0–100)",
     "jam.ad.saveJudges":
         "Salva i voti della giuria",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const it: Catalogue = {
         "Pagina del jam",
     "jam.card.full":
         "Tema \"{theme}\". Posti esauriti; lo scaffale apre il {date}.",
+    "jam.ad.judge.judgeScore":
+        "Bellezza, chiarezza, gentilezza",
+    "jam.ad.judge.themeScore":
+        "In tema",
+    "jam.ad.judge.title":
+        "I tuoi voti (0–100)",
+    "jam.ad.judge.average":
+        "Media di {n} giudici: {judge} · tema {theme}",
 };
 
 export default it;

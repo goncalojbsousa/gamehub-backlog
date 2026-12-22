@@ -1,15 +1,15 @@
 'use client';
 
 /**
- * Doc 70 · Admin "Duyệt game" tab: game jams (docs 70, 73). Every entry with its QA state, the judges'
- * four marks (0–100), the numbers and scores; "Tính điểm" then "Công bố", by hand (no cron).
+ * Doc 70 · Admin "Duyệt game" tab: game jams (docs 70, 73). Every entry with its QA state, the admin's
+ * own two marks (0–100), the numbers and scores; "Tính điểm" then "Công bố", by hand (no cron).
  * The database checks the admin again, and locks the scores once published.
  */
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
-import { JAMS, JUDGE_CRITERIA, judgeAverage, minutesOf, type JamRules, type JudgeScores } from '@/src/lib/jams/rules';
+import { JAMS, JUDGE_CRITERIA, minutesOf, type JamRules, type JudgeScores } from '@/src/lib/jams/rules';
 import type { AdminJamEntry } from '@/src/lib/jams/server';
 
 const field = 'min-h-11 w-20 rounded-lg border border-border_detail bg-color_main px-2 py-1.5 text-base text-color_text sm:min-h-0 sm:text-sm';
@@ -117,8 +117,7 @@ function JamSection({ jam }: { jam: JamRules }) {
 function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEntry; minPlayers: number; locked: boolean; busy: boolean; act: (init: RequestInit) => Promise<boolean> }) {
     const { t } = useLanguage();
     const [marks, setMarks] = useState<Record<keyof JudgeScores, string>>(() => {
-        const j = e.judges;
-        return { looks: j ? String(j.looks) : '', firstMinute: j ? String(j.firstMinute) : '', theme: j ? String(j.theme) : '', kindness: j ? String(j.kindness) : '' };
+        return { judgeScore: e.mine ? String(e.mine.judgeScore) : '', themeScore: e.mine ? String(e.mine.themeScore) : '' };
     });
     const parsed = JUDGE_CRITERIA.map((k) => Number(marks[k]));
     const valid = JUDGE_CRITERIA.every((k, i) => marks[k] !== '' && Number.isInteger(parsed[i]) && parsed[i] >= 0 && parsed[i] <= 100);
@@ -178,7 +177,7 @@ function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEnt
             )}
             {e.status === 'ACCEPTED' && (
                 <fieldset className="mt-3 rounded-lg border border-border_detail p-2" disabled={locked || busy}>
-                    <legend className="px-1 text-xs font-semibold text-color_text">{t('jam.ad.judgesTitle')}</legend>
+                    <legend className="px-1 text-xs font-semibold text-color_text">{t('jam.ad.judge.title')}</legend>
                     <div className="flex flex-wrap items-end gap-3">
                         {JUDGE_CRITERIA.map((k) => (
                             <label key={k} className="grid gap-1 text-xs text-color_text">
@@ -195,8 +194,8 @@ function Entry({ entry: e, minPlayers, locked, busy, act }: { entry: AdminJamEnt
                                 />
                             </label>
                         ))}
-                        <span className="pb-2 text-sm font-semibold tabular-nums text-color_text">{scores ? `${judgeAverage(scores).toFixed(1)} · ${t('jam.ad.judge.theme')} ${scores.theme}` : '—'}</span>
-                        <button type="button" className={btn} disabled={!scores} onClick={() => scores && void act({ method: 'PATCH', body: JSON.stringify({ judges: scores }) })}>
+                        <span className="pb-2 text-sm font-semibold tabular-nums text-color_text">{t('jam.ad.judge.average', { n: e.judgeCount, judge: e.judgeScore ?? '—', theme: e.themeScore ?? '—' })}</span>
+                        <button type="button" className={btn} disabled={!scores} onClick={() => scores && void act({ method: 'PATCH', body: JSON.stringify({ scores }) })}>
                             {t('jam.ad.saveJudges')}
                         </button>
                     </div>

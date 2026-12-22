@@ -6430,16 +6430,6 @@ const vi = {
         "Trả về",
     "jam.ad.status.WITHDRAWN":
         "Đã rút",
-    "jam.ad.judge.looks":
-        "Đẹp",
-    "jam.ad.judge.firstMinute":
-        "Phút đầu dễ hiểu",
-    "jam.ad.judge.theme":
-        "Đúng chủ đề",
-    "jam.ad.judge.kindness":
-        "Tinh thần thương nhau",
-    "jam.ad.judgesTitle":
-        "Điểm giám khảo (0–100)",
     "jam.ad.saveJudges":
         "Lưu điểm giám khảo",
     "jam.ad.accept":
@@ -6470,6 +6460,14 @@ const vi = {
         "Trang hội",
     "jam.card.full":
         "Chủ đề \"{theme}\". Đã nhận đủ bài, kệ game mở ngày {date}.",
+    "jam.ad.judge.judgeScore":
+        "Đẹp, dễ hiểu, thương nhau",
+    "jam.ad.judge.themeScore":
+        "Đúng chủ đề",
+    "jam.ad.judge.title":
+        "Điểm của bạn (0–100)",
+    "jam.ad.judge.average":
+        "TB {n} giám khảo: {judge} · chủ đề {theme}",
 };
 
 export type TranslationKey = keyof typeof vi;

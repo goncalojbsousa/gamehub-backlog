@@ -6428,16 +6428,6 @@ const hi: Catalogue = {
         "लौटाया गया",
     "jam.ad.status.WITHDRAWN":
         "वापस लिया",
-    "jam.ad.judge.looks":
-        "सुंदरता",
-    "jam.ad.judge.firstMinute":
-        "पहला मिनट समझने में आसान",
-    "jam.ad.judge.theme":
-        "थीम के अनुरूप",
-    "jam.ad.judge.kindness":
-        "आपसी प्रेम की भावना",
-    "jam.ad.judgesTitle":
-        "निर्णायकों के अंक (0–100)",
     "jam.ad.saveJudges":
         "निर्णायक अंक सहेजें",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const hi: Catalogue = {
         "जैम पेज",
     "jam.card.full":
         "थीम \"{theme}\"। सभी जगहें भर गईं; शेल्फ़ {date} को खुलेगी।",
+    "jam.ad.judge.judgeScore":
+        "सुंदरता, स्पष्टता, प्रेम",
+    "jam.ad.judge.themeScore":
+        "थीम के अनुरूप",
+    "jam.ad.judge.title":
+        "आपके अंक (0–100)",
+    "jam.ad.judge.average":
+        "{n} निर्णायकों का औसत: {judge} · थीम {theme}",
 };
 
 export default hi;

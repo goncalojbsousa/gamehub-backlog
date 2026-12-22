@@ -51,7 +51,7 @@ export async function jamPublic(slug: string, now: Date = new Date()): Promise<J
         const [active, entries, metrics, games] = await Promise.all([
             prisma.jamEntry.count({ where: { jamId: row.id, status: { in: ACTIVE } } }),
             prisma.jamEntry.findMany({
-                where: { jamId: row.id, status: 'ACCEPTED', submission: { gameSlug: { not: null } } },
+                where: { jamId: row.id, status: 'ACCEPTED', factCheck: { not: 'FAIL' }, submission: { gameSlug: { not: null } } },
                 select: { id: true, finalScore: true, ranked: true, submission: { select: { gameSlug: true, title: true, imageUrl: true, category: true } }, studio: { select: { name: true } } },
             }),
             prisma.$queryRaw<Array<{ entryId: string; players: number; avgPlayMs: number }>>`
@@ -132,7 +132,7 @@ export async function studioJamState(slug: string, studioId: string | null, now:
 /** Database refusals of the jam ("jam.full" …) as short codes for the API. */
 export function jamError(error: unknown): string | null {
     const text = error instanceof Error ? error.message : String(error);
-    const m = /jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam)/.exec(text);
+    const m = /jam\.(not_open|closed|full|wrong_studio|studio_suspended|bad_submission|bad_state|admin_only|published|too_early|not_scored|frozen|not_found|other_jam|judge_only|recused)/.exec(text);
     if (m) return m[1];
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return 'already';
     return null;
@@ -151,6 +151,8 @@ export const JAM_ERROR_STATUS: Record<string, number> = {
     wrong_studio: 403,
     studio_suspended: 403,
     admin_only: 403,
+    judge_only: 403,
+    recused: 403,
     bad_submission: 400,
     frozen: 400,
     not_found: 404,
@@ -184,7 +186,12 @@ export interface AdminJamEntry {
     studio: string;
     gameSlug: string | null;
     category: string;
-    judges: JudgeScores | null;
+    /** The marks of the admin who is looking, if they gave any. */
+    mine: JudgeScores | null;
+    /** The judges' averages, as of the last "Tính điểm". */
+    judgeScore: number | null;
+    themeScore: number | null;
+    judgeCount: number;
     players: number | null;
     avgPlayMs: number | null;
     d1: number | null;
@@ -195,7 +202,7 @@ export interface AdminJamEntry {
     finalScore: number | null;
 }
 
-export async function adminJam(slug: string) {
+export async function adminJam(slug: string, adminId: string) {
     const jam = findJam(slug);
     if (!jam) return null;
     const row = await prisma.gameJam.findUnique({ where: { slug }, select: { id: true, scoredAt: true, publishedAt: true } });
@@ -203,7 +210,7 @@ export async function adminJam(slug: string) {
     const entries = await prisma.jamEntry.findMany({
         where: { jamId: row.id },
         orderBy: { createdAt: 'asc' },
-        include: { submission: { select: { title: true, status: true, gameSlug: true, category: true } }, studio: { select: { name: true } } },
+        include: { scores: { where: { judgeId: adminId }, select: { judgeScore: true, themeScore: true } }, submission: { select: { title: true, status: true, gameSlug: true, category: true } }, studio: { select: { name: true } } },
     });
     const num = (v: Prisma.Decimal | null) => (v === null ? null : Number(v));
     return {
@@ -222,10 +229,10 @@ export async function adminJam(slug: string) {
                 studio: e.studio.name,
                 gameSlug: e.submission.gameSlug,
                 category: e.submission.category,
-                judges:
-                    e.judgeLooks === null || e.judgeFirstMinute === null || e.judgeTheme === null || e.judgeKindness === null
-                        ? null
-                        : { looks: e.judgeLooks, firstMinute: e.judgeFirstMinute, theme: e.judgeTheme, kindness: e.judgeKindness },
+                mine: e.scores[0] ?? null,
+                judgeScore: num(e.judgeScore),
+                themeScore: num(e.themeScore),
+                judgeCount: e.judgeCount,
                 players: e.players,
                 avgPlayMs: e.avgPlayMs,
                 d1: num(e.d1),
@@ -250,11 +257,14 @@ export async function jamOfSubmissions(ids: string[]): Promise<Map<string, { slu
     }
 }
 
-export async function setJudges(entryId: string, scores: JudgeScores, adminId: string) {
-    return prisma.jamEntry.update({
-        where: { id: entryId },
-        data: { judgeLooks: scores.looks, judgeFirstMinute: scores.firstMinute, judgeTheme: scores.theme, judgeKindness: scores.kindness, judgedById: adminId },
-        select: { id: true },
+/** One judge's marks. The database checks that `judgeId` is an admin or a judge of this jam, and not recused. */
+export async function setJudgeScores(entryId: string, scores: JudgeScores, judgeId: string) {
+    const marks = { judgeScore: scores.judgeScore, themeScore: scores.themeScore };
+    return prisma.jamScore.upsert({
+        where: { entryId_judgeId: { entryId, judgeId } },
+        create: { entryId, judgeId, ...marks },
+        update: marks,
+        select: { entryId: true },
     });
 }
 

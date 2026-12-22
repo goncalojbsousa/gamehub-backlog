@@ -1,11 +1,15 @@
 -- Hội làm game (game jam) cho studio: docs/nghiep-vu/70-game-jam-tet-2027.md (luật chung, Tết 2027) và
 -- docs/nghiep-vu/73-hoi-lam-game-giang-sinh-2026.md (Giáng Sinh 2026). Chủ dự án duyệt 22/12/2026.
 --
--- Ba bảng, dùng chung cho mọi kỳ (mỗi kỳ là một dòng "GameJam", tìm theo slug):
+-- Sáu bảng, dùng chung cho mọi kỳ (mỗi kỳ là một dòng "GameJam", tìm theo slug):
 --   "GameJam"  : một kỳ (slug tiếng Anh, chủ đề, các mốc giờ Việt Nam, tối đa bao nhiêu bài, ngưỡng
 --                người chơi, giờ công bố kết quả).
 --   "JamEntry" : một bài dự. Mỗi kỳ một bài một studio; một bài gửi (GameSubmission) chỉ dự một kỳ.
 --                NEW = game mới gửi trong kỳ; UPDATE = bản mới của game đã lên kệ (chấm chung một bảng).
+--   "JamJudge" : ban giám khảo của một kỳ (§7a): chấm điểm (SCORE), kiểm chứng kiến thức (FACT_CHECK)
+--                hoặc cả hai (BOTH). Giám khảo mời không phải admin.
+--   "JamScore" : điểm của từng giám khảo cho từng bài, mỗi người một dòng.
+--   "JamRecusal": giám khảo khai tránh một bài vì quan hệ với studio; không chấm, không kiểm chứng bài đó.
 --   "JamVote"  : giải "Người chơi chọn" (§6a): mỗi tài khoản một phiếu mỗi ngày (giờ Việt Nam) cho cả kỳ.
 --
 -- Không tiền, không giải tiền. Số phiếu không hiện công khai tới ngày công bố và không cộng vào điểm.
@@ -14,7 +18,9 @@
 --   - nhận bài chỉ trong khung opensAt..closesAt, studio đang hoạt động, đúng studio của bài gửi,
 --     tối đa "maxEntries" bài đang dự (khoá theo kỳ để hai bài cùng lúc không vượt);
 --   - bài mới đặt trạng thái ENTERED, không điểm; kỳ, bài gửi, studio, loại không đổi được;
---   - chỉ admin (app_private.is_admin) duyệt bài, ghi điểm giám khảo, tính điểm và công bố;
+--   - chỉ admin (app_private.is_admin) duyệt bài, lập ban giám khảo, tính điểm và công bố;
+--   - chỉ admin hoặc giám khảo của chính kỳ đó chấm điểm và ghi kết quả kiểm chứng, trừ bài đã khai tránh
+--     và bài của studio mình; bài kiểm chứng FAIL không lên kệ, không xếp hạng, không nhận phiếu;
 --   - công bố rồi thì điểm khoá lại; công bố chỉ được sau khi hết khung chơi;
 --   - phiếu chỉ trong khung chơi, tài khoản từ 7 ngày, đã chơi hết một lượt game đó, không phải bài của
 --     studio mình; phiếu không sửa được, chỉ admin loại phiếu gian lận trước khi công bố.
@@ -77,14 +83,11 @@ CREATE TABLE "JamEntry" (
     "status"           VARCHAR(9)   NOT NULL DEFAULT 'ENTERED',
     "reviewedById"     UUID,
     "reviewedAt"       TIMESTAMPTZ,
-    -- Giám khảo, 0–100, trung bình của ban giám khảo: đẹp, phút đầu, thương nhau (ngang nhau, chung 25%);
-    -- chủ đề là điểm riêng (15%).
-    "judgeLooks"       SMALLINT,
-    "judgeFirstMinute" SMALLINT,
-    "judgeTheme"       SMALLINT,
-    "judgeKindness"    SMALLINT,
-    "judgedById"       UUID,
-    "judgedAt"         TIMESTAMPTZ,
+    -- Kiểm chứng kiến thức (§7a): đạt hay trượt, không cộng điểm.
+    "factCheck"        VARCHAR(10)  NOT NULL DEFAULT 'PENDING',
+    "factCheckNote"    VARCHAR(500) NOT NULL DEFAULT '',
+    "factCheckedById"  UUID,
+    "factCheckedAt"    TIMESTAMPTZ,
     -- Số liệu và điểm, ghi bởi app_private.jam_compute.
     "players"          INTEGER,
     "avgPlayMs"        INTEGER,
@@ -93,6 +96,10 @@ CREATE TABLE "JamEntry" (
     "playRate"         NUMERIC(5,4),
     "ranked"           BOOLEAN      NOT NULL DEFAULT false,
     "metricsScore"     NUMERIC(5,2),
+    -- Trung bình các giám khảo đã chấm (từ "JamScore"), và số người đã chấm.
+    "judgeScore"       NUMERIC(5,2),
+    "themeScore"       NUMERIC(5,2),
+    "judgeCount"       SMALLINT     NOT NULL DEFAULT 0,
     "finalScore"       NUMERIC(5,2),
     "computedById"     UUID,
     "computedAt"       TIMESTAMPTZ,
@@ -105,29 +112,162 @@ CREATE TABLE "JamEntry" (
     CONSTRAINT "JamEntry_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "GameSubmission"("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "JamEntry_studioId_fkey" FOREIGN KEY ("studioId") REFERENCES "Studio"("id") ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT "JamEntry_reviewedById_fkey" FOREIGN KEY ("reviewedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE,
-    CONSTRAINT "JamEntry_judgedById_fkey" FOREIGN KEY ("judgedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT "JamEntry_factCheckedById_fkey" FOREIGN KEY ("factCheckedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT "JamEntry_computedById_fkey" FOREIGN KEY ("computedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT "JamEntry_kind_check" CHECK ("kind" IN ('NEW', 'UPDATE')),
     CONSTRAINT "JamEntry_status_check" CHECK ("status" IN ('ENTERED', 'ACCEPTED', 'RETURNED', 'WITHDRAWN')),
     CONSTRAINT "JamEntry_note_check" CHECK ("note" !~ '[<>]' AND ("kind" = 'NEW' OR char_length(btrim("note")) >= 10)),
-    CONSTRAINT "JamEntry_judge_check" CHECK (
-        coalesce("judgeLooks", 0) BETWEEN 0 AND 100 AND coalesce("judgeFirstMinute", 0) BETWEEN 0 AND 100
-        AND coalesce("judgeTheme", 0) BETWEEN 0 AND 100 AND coalesce("judgeKindness", 0) BETWEEN 0 AND 100
-        -- Cả bốn tiêu chí cùng có hoặc cùng trống.
-        AND num_nulls("judgeLooks", "judgeFirstMinute", "judgeTheme", "judgeKindness") IN (0, 4)
+    CONSTRAINT "JamEntry_fact_check" CHECK (
+        "factCheck" IN ('PENDING', 'PASS', 'FAIL', 'NOT_NEEDED') AND "factCheckNote" !~ '[<>]'
+        -- Trượt thì phải nói sai chỗ nào để studio sửa.
+        AND ("factCheck" <> 'FAIL' OR char_length(btrim("factCheckNote")) >= 10)
     ),
     CONSTRAINT "JamEntry_metrics_check" CHECK (
         coalesce("players", 0) >= 0 AND coalesce("avgPlayMs", 0) >= 0
         AND coalesce("d1", 0) BETWEEN 0 AND 1 AND coalesce("d7", 0) BETWEEN 0 AND 1 AND coalesce("playRate", 0) BETWEEN 0 AND 1
         AND coalesce("metricsScore", 0) BETWEEN 0 AND 100 AND coalesce("finalScore", 0) BETWEEN 0 AND 100
+        AND coalesce("judgeScore", 0) BETWEEN 0 AND 100 AND coalesce("themeScore", 0) BETWEEN 0 AND 100 AND "judgeCount" >= 0
         AND ("finalScore" IS NULL OR "ranked")
     )
 );
 CREATE INDEX "idx_jam_entry_jam_status" ON "JamEntry" ("jamId", "status");
 CREATE INDEX "idx_jam_entry_studio" ON "JamEntry" ("studioId");
 CREATE INDEX "idx_jam_entry_reviewed_by" ON "JamEntry" ("reviewedById");
-CREATE INDEX "idx_jam_entry_judged_by" ON "JamEntry" ("judgedById");
+CREATE INDEX "idx_jam_entry_fact_checked_by" ON "JamEntry" ("factCheckedById");
 CREATE INDEX "idx_jam_entry_computed_by" ON "JamEntry" ("computedById");
+
+-- ── Ban giám khảo (§7a) ──────────────────────────────────────────────────────
+CREATE TABLE "JamJudge" (
+    "jamId"     UUID         NOT NULL,
+    "userId"    UUID         NOT NULL,
+    "role"      VARCHAR(10)  NOT NULL DEFAULT 'SCORE',
+    "bio"       VARCHAR(300) NOT NULL DEFAULT '',
+    "addedById" UUID,
+    "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT "JamJudge_pkey" PRIMARY KEY ("jamId", "userId"),
+    CONSTRAINT "JamJudge_jamId_fkey" FOREIGN KEY ("jamId") REFERENCES "GameJam"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamJudge_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamJudge_addedById_fkey" FOREIGN KEY ("addedById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT "JamJudge_role_check" CHECK ("role" IN ('SCORE', 'FACT_CHECK', 'BOTH')),
+    CONSTRAINT "JamJudge_bio_check" CHECK ("bio" !~ '[<>]')
+);
+CREATE INDEX "idx_jam_judge_user" ON "JamJudge" ("userId");
+CREATE INDEX "idx_jam_judge_added_by" ON "JamJudge" ("addedById");
+
+CREATE TABLE "JamScore" (
+    "entryId"    UUID        NOT NULL,
+    "judgeId"    UUID        NOT NULL,
+    "judgeScore" SMALLINT    NOT NULL, -- đẹp, phút đầu dễ hiểu, tinh thần thương nhau
+    "themeScore" SMALLINT    NOT NULL,
+    "createdAt"  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    "updatedAt"  TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT "JamScore_pkey" PRIMARY KEY ("entryId", "judgeId"),
+    CONSTRAINT "JamScore_entryId_fkey" FOREIGN KEY ("entryId") REFERENCES "JamEntry"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamScore_judgeId_fkey" FOREIGN KEY ("judgeId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamScore_range_check" CHECK ("judgeScore" BETWEEN 0 AND 100 AND "themeScore" BETWEEN 0 AND 100)
+);
+CREATE INDEX "idx_jam_score_judge" ON "JamScore" ("judgeId");
+
+CREATE TABLE "JamRecusal" (
+    "jamId"     UUID         NOT NULL,
+    "entryId"   UUID         NOT NULL,
+    "judgeId"   UUID         NOT NULL,
+    "reason"    VARCHAR(300) NOT NULL DEFAULT '',
+    "createdAt" TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT "JamRecusal_pkey" PRIMARY KEY ("entryId", "judgeId"),
+    CONSTRAINT "JamRecusal_jamId_fkey" FOREIGN KEY ("jamId") REFERENCES "GameJam"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamRecusal_entryId_fkey" FOREIGN KEY ("entryId") REFERENCES "JamEntry"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamRecusal_judgeId_fkey" FOREIGN KEY ("judgeId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "JamRecusal_reason_check" CHECK ("reason" !~ '[<>]')
+);
+CREATE INDEX "idx_jam_recusal_jam" ON "JamRecusal" ("jamId");
+CREATE INDEX "idx_jam_recusal_judge" ON "JamRecusal" ("judgeId");
+
+-- Admin, hoặc giám khảo của kỳ này có vai trò p_role ('SCORE' | 'FACT_CHECK'). plpgsql, không phải sql:
+-- is_admin được tạo ở migration sau (20261223090000), chỉ tìm thấy lúc chạy.
+CREATE FUNCTION app_private.jam_may_judge(p_jam uuid, p_user uuid, p_role text) RETURNS boolean
+LANGUAGE plpgsql STABLE SET search_path = '' AS $$
+BEGIN
+    RETURN coalesce(app_private.is_admin(p_user), false)
+        OR EXISTS (SELECT 1 FROM public."JamJudge" g WHERE g."jamId" = p_jam AND g."userId" = p_user AND g."role" IN (p_role, 'BOTH'));
+END $$;
+
+-- Người này phải tránh bài này: đã khai tránh, hoặc là thành viên studio của bài.
+CREATE FUNCTION app_private.jam_recused(p_entry uuid, p_user uuid) RETURNS boolean
+LANGUAGE sql STABLE SET search_path = '' AS $$
+    SELECT EXISTS (SELECT 1 FROM public."JamRecusal" x WHERE x."entryId" = p_entry AND x."judgeId" = p_user)
+        OR EXISTS (SELECT 1 FROM public."JamEntry" en JOIN public."StudioMember" m ON m."studioId" = en."studioId"
+                    WHERE en."id" = p_entry AND m."userId" = p_user);
+$$;
+
+CREATE FUNCTION app_private.jam_judge_guard() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' AND (NEW."jamId", NEW."userId", NEW."createdAt") IS DISTINCT FROM (OLD."jamId", OLD."userId", OLD."createdAt") THEN
+        RAISE EXCEPTION 'jam.frozen' USING ERRCODE = 'P0001';
+    END IF;
+    IF TG_OP = 'INSERT' OR (NEW."role", NEW."bio") IS DISTINCT FROM (OLD."role", OLD."bio") THEN
+        IF NOT coalesce(app_private.is_admin(NEW."addedById"), false) THEN RAISE EXCEPTION 'jam.admin_only' USING ERRCODE = 'P0001'; END IF;
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER "jam_judge_guard" BEFORE INSERT OR UPDATE ON "JamJudge" FOR EACH ROW EXECUTE FUNCTION app_private.jam_judge_guard();
+
+CREATE FUNCTION app_private.jam_score_guard() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    e record;
+    published timestamptz;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        -- Xoá theo khoá ngoại (xoá tài khoản, xoá kỳ) thì qua; xoá thẳng sau khi công bố thì chặn.
+        IF pg_trigger_depth() = 1 AND EXISTS (
+            SELECT 1 FROM public."JamEntry" en JOIN public."GameJam" j ON j."id" = en."jamId"
+             WHERE en."id" = OLD."entryId" AND j."publishedAt" IS NOT NULL
+        ) THEN RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001'; END IF;
+        RETURN OLD;
+    END IF;
+    IF TG_OP = 'UPDATE' AND (NEW."entryId", NEW."judgeId", NEW."createdAt") IS DISTINCT FROM (OLD."entryId", OLD."judgeId", OLD."createdAt") THEN
+        RAISE EXCEPTION 'jam.frozen' USING ERRCODE = 'P0001';
+    END IF;
+    SELECT en."jamId", en."status" INTO e FROM public."JamEntry" en WHERE en."id" = NEW."entryId";
+    -- Khoá dòng kỳ để không chấm chen vào giữa lúc đang tính điểm hay công bố.
+    SELECT j."publishedAt" INTO published FROM public."GameJam" j WHERE j."id" = e."jamId" FOR SHARE;
+    IF published IS NOT NULL THEN RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001'; END IF;
+    IF NOT app_private.jam_may_judge(e."jamId", NEW."judgeId", 'SCORE') THEN RAISE EXCEPTION 'jam.judge_only' USING ERRCODE = 'P0001'; END IF;
+    IF app_private.jam_recused(NEW."entryId", NEW."judgeId") THEN RAISE EXCEPTION 'jam.recused' USING ERRCODE = 'P0001'; END IF;
+    IF e."status" <> 'ACCEPTED' THEN RAISE EXCEPTION 'jam.bad_state' USING ERRCODE = 'P0001'; END IF;
+    NEW."updatedAt" := clock_timestamp();
+    RETURN NEW;
+END $$;
+CREATE TRIGGER "jam_score_guard" BEFORE INSERT OR UPDATE OR DELETE ON "JamScore" FOR EACH ROW EXECUTE FUNCTION app_private.jam_score_guard();
+
+CREATE FUNCTION app_private.jam_recusal_guard() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    published timestamptz;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        IF pg_trigger_depth() = 1 AND EXISTS (SELECT 1 FROM public."GameJam" j WHERE j."id" = OLD."jamId" AND j."publishedAt" IS NOT NULL) THEN
+            RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001';
+        END IF;
+        RETURN OLD;
+    END IF;
+    IF TG_OP = 'UPDATE' AND (NEW."jamId", NEW."entryId", NEW."judgeId", NEW."createdAt") IS DISTINCT FROM (OLD."jamId", OLD."entryId", OLD."judgeId", OLD."createdAt") THEN
+        RAISE EXCEPTION 'jam.frozen' USING ERRCODE = 'P0001';
+    END IF;
+    SELECT j."publishedAt" INTO published FROM public."GameJam" j WHERE j."id" = NEW."jamId" FOR SHARE;
+    IF published IS NOT NULL THEN RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001'; END IF;
+    IF NOT EXISTS (SELECT 1 FROM public."JamEntry" en WHERE en."id" = NEW."entryId" AND en."jamId" = NEW."jamId") THEN
+        RAISE EXCEPTION 'jam.not_found' USING ERRCODE = 'P0001';
+    END IF;
+    IF NOT (app_private.jam_may_judge(NEW."jamId", NEW."judgeId", 'SCORE') OR app_private.jam_may_judge(NEW."jamId", NEW."judgeId", 'FACT_CHECK')) THEN
+        RAISE EXCEPTION 'jam.judge_only' USING ERRCODE = 'P0001';
+    END IF;
+    IF TG_OP = 'INSERT' THEN NEW."createdAt" := clock_timestamp(); END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER "jam_recusal_guard" BEFORE INSERT OR UPDATE OR DELETE ON "JamRecusal" FOR EACH ROW EXECUTE FUNCTION app_private.jam_recusal_guard();
 
 -- ── Luật của JamEntry ────────────────────────────────────────────────────────
 CREATE FUNCTION app_private.jam_entry_guard() RETURNS trigger
@@ -165,8 +305,8 @@ BEGIN
         NEW."status" := 'ENTERED';
         NEW."createdAt" := now();
         NEW."reviewedById" := NULL; NEW."reviewedAt" := NULL;
-        NEW."judgeLooks" := NULL; NEW."judgeFirstMinute" := NULL; NEW."judgeTheme" := NULL; NEW."judgeKindness" := NULL;
-        NEW."judgedById" := NULL; NEW."judgedAt" := NULL;
+        NEW."factCheck" := 'PENDING'; NEW."factCheckNote" := ''; NEW."factCheckedById" := NULL; NEW."factCheckedAt" := NULL;
+        NEW."judgeScore" := NULL; NEW."themeScore" := NULL; NEW."judgeCount" := 0;
         NEW."players" := NULL; NEW."avgPlayMs" := NULL; NEW."d1" := NULL; NEW."d7" := NULL; NEW."playRate" := NULL;
         NEW."ranked" := false; NEW."metricsScore" := NULL; NEW."finalScore" := NULL;
         NEW."computedById" := NULL; NEW."computedAt" := NULL;
@@ -190,19 +330,22 @@ BEGIN
         END IF;
     END IF;
 
-    -- Điểm giám khảo: chỉ admin, và chưa công bố.
-    IF (NEW."judgeLooks", NEW."judgeFirstMinute", NEW."judgeTheme", NEW."judgeKindness")
-       IS DISTINCT FROM (OLD."judgeLooks", OLD."judgeFirstMinute", OLD."judgeTheme", OLD."judgeKindness") THEN
+    -- Kiểm chứng kiến thức: admin hoặc giám khảo FACT_CHECK của kỳ này, không phải bài mình tránh, chưa công bố.
+    IF (NEW."factCheck", NEW."factCheckNote") IS DISTINCT FROM (OLD."factCheck", OLD."factCheckNote") THEN
         IF j."publishedAt" IS NOT NULL THEN RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001'; END IF;
-        IF NOT coalesce(app_private.is_admin(NEW."judgedById"), false) THEN RAISE EXCEPTION 'jam.admin_only' USING ERRCODE = 'P0001'; END IF;
-        NEW."judgedAt" := now();
-    ELSIF (NEW."judgedById", NEW."judgedAt") IS DISTINCT FROM (OLD."judgedById", OLD."judgedAt") THEN
+        IF NOT app_private.jam_may_judge(NEW."jamId", NEW."factCheckedById", 'FACT_CHECK') THEN RAISE EXCEPTION 'jam.judge_only' USING ERRCODE = 'P0001'; END IF;
+        IF app_private.jam_recused(NEW."id", NEW."factCheckedById") THEN RAISE EXCEPTION 'jam.recused' USING ERRCODE = 'P0001'; END IF;
+        NEW."factCheckNote" := btrim(NEW."factCheckNote");
+        NEW."factCheckedAt" := clock_timestamp();
+    ELSIF NEW."factCheckedAt" IS DISTINCT FROM OLD."factCheckedAt"
+          -- Khoá ngoại được đặt NULL khi người kiểm chứng xoá tài khoản.
+          OR (NEW."factCheckedById" IS NOT NULL AND NEW."factCheckedById" IS DISTINCT FROM OLD."factCheckedById") THEN
         RAISE EXCEPTION 'jam.frozen' USING ERRCODE = 'P0001';
     END IF;
 
     -- Số liệu và điểm cuối: chỉ admin (qua app_private.jam_compute), và chưa công bố.
-    IF (NEW."players", NEW."avgPlayMs", NEW."d1", NEW."d7", NEW."playRate", NEW."ranked", NEW."metricsScore", NEW."finalScore")
-       IS DISTINCT FROM (OLD."players", OLD."avgPlayMs", OLD."d1", OLD."d7", OLD."playRate", OLD."ranked", OLD."metricsScore", OLD."finalScore") THEN
+    IF (NEW."players", NEW."avgPlayMs", NEW."d1", NEW."d7", NEW."playRate", NEW."ranked", NEW."metricsScore", NEW."finalScore", NEW."judgeScore", NEW."themeScore", NEW."judgeCount")
+       IS DISTINCT FROM (OLD."players", OLD."avgPlayMs", OLD."d1", OLD."d7", OLD."playRate", OLD."ranked", OLD."metricsScore", OLD."finalScore", OLD."judgeScore", OLD."themeScore", OLD."judgeCount") THEN
         IF j."publishedAt" IS NOT NULL THEN RAISE EXCEPTION 'jam.published' USING ERRCODE = 'P0001'; END IF;
         IF NOT coalesce(app_private.is_admin(NEW."computedById"), false) THEN RAISE EXCEPTION 'jam.admin_only' USING ERRCODE = 'P0001'; END IF;
         NEW."computedAt" := now();
@@ -264,7 +407,7 @@ LANGUAGE sql STABLE SET search_path = '' AS $$
     e AS (
         SELECT en."id", en."studioId", g."gameSlug" AS slug
           FROM public."JamEntry" en JOIN public."GameSubmission" g ON g."id" = en."submissionId"
-         WHERE en."jamId" = p_jam AND en."status" = 'ACCEPTED' AND g."gameSlug" IS NOT NULL
+         WHERE en."jamId" = p_jam AND en."status" = 'ACCEPTED' AND en."factCheck" <> 'FAIL' AND g."gameSlug" IS NOT NULL
     ),
     ev AS (
         SELECT e."id" AS entry, pe."playerId", pe."type", pe."day", coalesce(pe."durationMs", 0)::bigint AS ms
@@ -305,8 +448,9 @@ $$;
 -- Điểm = 0,20·pct(thời gian TB) + 0,15·pct(D1) + 0,15·pct(D7) + 0,10·pct(tỉ lệ bấm chơi)
 --        + 0,25·giám khảo + 0,15·chủ đề   (60% số liệu, 25% giám khảo, 15% chủ đề).
 -- pct là phân vị (percent_rank × 100) trong các bài đủ minPlayers người chơi, như cổng 5 (một bài
--- duy nhất: 50). Giám khảo là trung bình 3 tiêu chí đẹp, phút đầu, thương nhau. Bài chưa đủ người chơi
--- có số liệu, không điểm (vẫn được giám khảo chọn). Bài đủ người mà chưa chấm: có điểm số liệu
+-- duy nhất: 50). Giám khảo, chủ đề là trung bình của những người thật sự đã chấm, bỏ người phải tránh bài
+-- (kể cả khi khai tránh sau lúc chấm). Bài chưa đủ người chơi có số liệu, không điểm (vẫn được giám khảo
+-- chọn). Bài trượt kiểm chứng: xoá điểm, không xếp hạng. Bài đủ người mà chưa ai chấm: có điểm số liệu
 -- (quy về thang 100), điểm cuối để trống.
 CREATE FUNCTION app_private.jam_compute(p_slug text, p_admin uuid) RETURNS int
 LANGUAGE plpgsql SET search_path = '' AS $$
@@ -331,22 +475,33 @@ BEGIN
                CASE WHEN count(*) OVER () > 1 THEN percent_rank() OVER (ORDER BY r."playRate") ELSE 0.5 END AS p_play
           FROM r WHERE r.ok
     ),
+    jd AS (
+        SELECT sc."entryId", count(*) AS judges, avg(sc."judgeScore") AS judge, avg(sc."themeScore") AS theme
+          FROM public."JamScore" sc JOIN r ON r."entryId" = sc."entryId"
+         WHERE NOT app_private.jam_recused(sc."entryId", sc."judgeId")
+         GROUP BY sc."entryId"
+    ),
     s AS (
-        SELECT r.*, (100 * (0.20 * pr.p_time + 0.15 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play) / 0.60)::numeric AS metrics,
+        SELECT r.*, coalesce(jd.judges, 0) AS judges, jd.judge, jd.theme, (100 * (0.20 * pr.p_time + 0.15 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play) / 0.60)::numeric AS metrics,
                (100 * (0.20 * pr.p_time + 0.15 * pr.p_d1 + 0.15 * pr.p_d7 + 0.10 * pr.p_play))::numeric AS part
-          FROM r LEFT JOIN pr ON pr."entryId" = r."entryId"
+          FROM r LEFT JOIN pr ON pr."entryId" = r."entryId" LEFT JOIN jd ON jd."entryId" = r."entryId"
     )
     UPDATE public."JamEntry" en
        SET "players" = s."players", "avgPlayMs" = s."avgPlayMs", "d1" = s."d1", "d7" = s."d7", "playRate" = s."playRate",
            "ranked" = s.ok,
            "metricsScore" = CASE WHEN s.ok THEN round(s.metrics, 2) END,
-           "finalScore" = CASE WHEN s.ok AND en."judgeLooks" IS NOT NULL
-                               THEN round(s.part + 0.25 * (en."judgeLooks" + en."judgeFirstMinute" + en."judgeKindness") / 3.0 + 0.15 * en."judgeTheme", 2) END,
+           "judgeScore" = round(s.judge, 2), "themeScore" = round(s.theme, 2), "judgeCount" = s.judges,
+           "finalScore" = CASE WHEN s.ok AND s.judges > 0 THEN round(s.part + 0.25 * s.judge + 0.15 * s.theme, 2) END,
            "computedById" = p_admin
       FROM s WHERE en."id" = s."entryId";
     GET DIAGNOSTICS n = ROW_COUNT;
 
-    UPDATE public."GameJam" SET "scoredAt" = now(), "scoredById" = p_admin WHERE "id" = j."id";
+    -- Bài trượt kiểm chứng hay bị trả về sau lần tính trước: bỏ khỏi bảng.
+    UPDATE public."JamEntry" en
+       SET "ranked" = false, "metricsScore" = NULL, "finalScore" = NULL, "computedById" = p_admin
+     WHERE en."jamId" = j."id" AND (en."factCheck" = 'FAIL' OR en."status" <> 'ACCEPTED') AND (en."ranked" OR en."metricsScore" IS NOT NULL);
+
+    UPDATE public."GameJam" SET "scoredAt" = clock_timestamp(), "scoredById" = p_admin WHERE "id" = j."id";
     RETURN n;
 END $$;
 
@@ -360,6 +515,15 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM public."GameJam" WHERE "slug" = p_slug AND "scoredAt" IS NOT NULL) THEN
         RAISE EXCEPTION 'jam.not_scored' USING ERRCODE = 'P0001';
     END IF;
+    -- Có người chấm, khai tránh hay kiểm chứng sau lần tính cuối: phải tính lại trước khi công bố.
+    PERFORM 1 FROM public."GameJam" WHERE "slug" = p_slug FOR UPDATE;
+    IF EXISTS (
+        SELECT 1 FROM public."GameJam" j JOIN public."JamEntry" en ON en."jamId" = j."id"
+         WHERE j."slug" = p_slug AND j."publishedAt" IS NULL
+           AND (en."factCheckedAt" > j."scoredAt"
+                OR EXISTS (SELECT 1 FROM public."JamScore" sc WHERE sc."entryId" = en."id" AND sc."updatedAt" > j."scoredAt")
+                OR EXISTS (SELECT 1 FROM public."JamRecusal" x WHERE x."entryId" = en."id" AND x."createdAt" > j."scoredAt"))
+    ) THEN RAISE EXCEPTION 'jam.not_scored' USING ERRCODE = 'P0001'; END IF;
     UPDATE public."GameJam" SET "publishedAt" = now(), "publishedById" = p_admin
      WHERE "slug" = p_slug AND "publishedAt" IS NULL
     RETURNING "publishedAt" INTO v;
@@ -373,7 +537,7 @@ CREATE FUNCTION app_private.jam_market_games(p_player uuid, p_slug text) RETURNS
 LANGUAGE sql STABLE SET search_path = '' AS $$
     SELECT count(DISTINCT d."gameSlug")::int
       FROM public."GameJam" j
-      JOIN public."JamEntry" en ON en."jamId" = j."id" AND en."status" = 'ACCEPTED'
+      JOIN public."JamEntry" en ON en."jamId" = j."id" AND en."status" = 'ACCEPTED' AND en."factCheck" <> 'FAIL'
       JOIN public."GameSubmission" g ON g."id" = en."submissionId"
       JOIN public."PlayerGameDay" d ON d."gameSlug" = g."gameSlug" AND d."playerId" = p_player
                                     AND d."day" BETWEEN j."playStartsOn" AND j."playEndsOn"
@@ -430,10 +594,10 @@ BEGIN
     NEW."voidedById" := NULL;
     IF today NOT BETWEEN j."playStartsOn" AND j."playEndsOn" THEN RAISE EXCEPTION 'jam.vote_closed' USING ERRCODE = 'P0001'; END IF;
 
-    SELECT en."studioId", en."status", g."gameSlug" INTO e
+    SELECT en."studioId", en."status", en."factCheck", g."gameSlug" INTO e
       FROM public."JamEntry" en JOIN public."GameSubmission" g ON g."id" = en."submissionId"
      WHERE en."id" = NEW."entryId" AND en."jamId" = NEW."jamId";
-    IF NOT FOUND OR e."status" <> 'ACCEPTED' OR e."gameSlug" IS NULL THEN RAISE EXCEPTION 'jam.vote_entry' USING ERRCODE = 'P0001'; END IF;
+    IF NOT FOUND OR e."status" <> 'ACCEPTED' OR e."factCheck" = 'FAIL' OR e."gameSlug" IS NULL THEN RAISE EXCEPTION 'jam.vote_entry' USING ERRCODE = 'P0001'; END IF;
 
     -- "User"."createdAt" là timestamp không múi giờ, ghi theo UTC.
     SELECT x."isBanned", x."createdAt" AT TIME ZONE 'UTC' AS since INTO u FROM public."User" x WHERE x."id" = NEW."voterId";
@@ -456,11 +620,19 @@ CREATE TRIGGER "jam_vote_guard" BEFORE INSERT OR UPDATE ON "JamVote" FOR EACH RO
 
 ALTER TABLE "GameJam" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "JamVote" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "JamJudge" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "JamScore" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "JamRecusal" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "JamEntry" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON FUNCTION app_private.jam_entry_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_jam_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_entry_follow_submission() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_vote_guard() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.jam_judge_guard() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.jam_score_guard() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.jam_recusal_guard() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.jam_may_judge(uuid, uuid, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.jam_recused(uuid, uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_metrics(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_compute(text, uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.jam_publish(text, uuid) FROM PUBLIC;
@@ -468,7 +640,7 @@ REVOKE ALL ON FUNCTION app_private.jam_market_games(uuid, text) FROM PUBLIC;
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-        EXECUTE 'REVOKE ALL ON "GameJam", "JamEntry", "JamVote" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON "GameJam", "JamEntry", "JamVote", "JamJudge", "JamScore", "JamRecusal" FROM anon, authenticated';
     END IF;
 END $$;
 

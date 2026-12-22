@@ -6428,16 +6428,6 @@ const ko: Catalogue = {
         "반려",
     "jam.ad.status.WITHDRAWN":
         "철회",
-    "jam.ad.judge.looks":
-        "아름다움",
-    "jam.ad.judge.firstMinute":
-        "첫 1분이 쉬움",
-    "jam.ad.judge.theme":
-        "주제에 맞음",
-    "jam.ad.judge.kindness":
-        "서로 아끼는 마음",
-    "jam.ad.judgesTitle":
-        "심사 점수(0–100)",
     "jam.ad.saveJudges":
         "심사 점수 저장",
     "jam.ad.accept":
@@ -6468,6 +6458,14 @@ const ko: Catalogue = {
         "잼 페이지",
     "jam.card.full":
         "주제 \"{theme}\". 자리가 모두 찼어요. 선반은 {date}에 열려요.",
+    "jam.ad.judge.judgeScore":
+        "아름다움, 명확함, 배려",
+    "jam.ad.judge.themeScore":
+        "주제에 맞음",
+    "jam.ad.judge.title":
+        "내 점수(0–100)",
+    "jam.ad.judge.average":
+        "심사위원 {n}명 평균: {judge} · 주제 {theme}",
 };
 
 export default ko;
