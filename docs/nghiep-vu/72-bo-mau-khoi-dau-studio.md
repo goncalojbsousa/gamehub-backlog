@@ -32,7 +32,7 @@ Game mẫu **không lên kệ** Game9K và không phải game tự làm mới; n
 - Trang `/studio/starter-kit` (đường dẫn tiếng Anh, công khai, Google tìm thấy được):
   - giới thiệu 3 bước: tải về, sửa thành game của bạn, gửi bài;
   - nút **tải tệp zip** `/downloads/game9k-starter-kit.zip`, tạo lúc build bằng `tools/studio/build-starter-kit.mjs` (đóng gói thư mục và bản `g9k.js` mới nhất);
-  - liên kết tới thư mục trên GitHub để xem mã;
+  - (đã bỏ 22/12/2026 theo yêu cầu chủ dự án) liên kết tới thư mục trên GitHub;
   - **chơi thử game mẫu** ngay trên trang (khung `host.html`), để studio thấy sự kiện SDK chạy.
 - Liên kết từ `/studio/submit` (dưới thẻ "Yêu cầu kỹ thuật"), hướng dẫn studio và trang Hội làm game Tết 2027.
 
@@ -52,7 +52,7 @@ Game mẫu **không lên kệ** Game9K và không phải game tự làm mới; n
 
 - **Bộ mẫu** `kits/starter-html5/`: game Hứng Quả, `host.html`, README song ngữ, CHECKLIST, AGENTS, CLAUDE, LICENSE MIT. `g9k.js` không commit trong thư mục này, chỉ chép từ `public/g/g9k.js` lúc đóng gói.
 - **Đóng gói** `tools/studio/build-starter-kit.mjs`, chạy trước `npm run build`, `npm run dev` và trong workflow Mobile. Ghi `public/downloads/game9k-starter-kit.zip` (21,9 kB, 10 tệp) và bản chơi thử `public/kits/starter-html5/`; cả hai không commit. Không thư viện, build lại ra cùng byte.
-- **Trang** `/studio/starter-kit` (12 ngôn ngữ, có trong sitemap): nút tải zip, liên kết GitHub, bốn lệnh gọi SDK, 3 bước, chơi thử game mẫu trong `host.html`, nội dung bộ mẫu, việc cần làm trước khi gửi. Khung game chỉ tải khi bấm "Chơi thử". JS lần tải đầu 161,5 kB (ngân sách 170 kB). Game mẫu và README chỉ có tiếng Việt và tiếng Anh: trang tiếng Việt mở game tiếng Việt, 11 ngôn ngữ còn lại mở game tiếng Anh.
+- **Trang** `/studio/starter-kit` (12 ngôn ngữ, có trong sitemap): nút tải zip (không còn liên kết GitHub, bỏ 22/12/2026 theo yêu cầu chủ dự án), bốn lệnh gọi SDK, 3 bước, chơi thử game mẫu trong `host.html`, nội dung bộ mẫu, việc cần làm trước khi gửi. Khung game chỉ tải khi bấm "Chơi thử". JS lần tải đầu 161,5 kB (ngân sách 170 kB). Game mẫu và README chỉ có tiếng Việt và tiếng Anh: trang tiếng Việt mở game tiếng Việt, 11 ngôn ngữ còn lại mở game tiếng Anh.
 - **Liên kết** từ thẻ "Yêu cầu kỹ thuật" ở `/studio/submit` và phần hướng dẫn ở `/studio`.
 - **Middleware** cho Game9K nhúng `/kits/` cùng nguồn, như `/g/`.
 - **Test**: `tests/player/starter-kit.test.ts` (đủ tệp, `g9k.js` giống hệt, không gọi mạng ngoài, MIT, đúng một `roundStart` và một `roundEnd` mỗi lượt, dừng khi ẩn tab, không có trong kho game) và `tests/mobile/starter-kit.test.mjs` (chơi hết một lượt trên 390×844 và 1440×900, `host.html` hiện năm dấu xanh).

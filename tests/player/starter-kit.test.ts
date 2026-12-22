@@ -170,7 +170,9 @@ test('/studio/starter-kit is public, links the real files and is linked from the
     assert.equal(isPrivatePath('/studio/starter-kit'), false);
     const view = read('src/app/[lang]/studio/starter-kit/starter-kit-view.tsx');
     assert.ok(ZIP_PATH.replaceAll('\\', '/').endsWith(`public${/ZIP_URL = '([^']+)'/.exec(view)![1]}`));
-    for (const k of ['/kits/starter-html5/host.html', 'tree/main/kits/starter-html5', '/studio/submit', '/studio/rules']) assert.ok(view.includes(k), k);
+    for (const k of ['/kits/starter-html5/host.html', '/studio/submit', '/studio/rules']) assert.ok(view.includes(k), k);
+    // Owner 22/12/2026: no "view on GitHub" link on this page.
+    assert.ok(!/github\.com/i.test(view), 'no GitHub link');
     for (const f of ['studio-guide.tsx', 'submit/criteria.tsx']) assert.ok(read(`src/app/[lang]/studio/${f}`).includes('/studio/starter-kit'), f);
     // Written before every build, so the download is never missing.
     assert.match(JSON.parse(read('package.json')).scripts.build, /^node tools\/studio\/build-starter-kit\.mjs && /);

@@ -4,7 +4,6 @@ const it: StarterKitCopy = {
     title: 'Kit iniziale per gli studi',
     lead: 'Un piccolo gioco HTML5 già collegato all’SDK di Game9K, pronto per telefono e portatile. Scaricalo, trasformalo nel tuo gioco e inviacelo.',
     download: 'Scarica il kit (.zip)',
-    source: 'Vedi il codice su GitHub',
     fileNote: 'Meno di 50 kB, licenza MIT, gratis. Nessun accesso richiesto.',
     calls: [
         'Comunica l’avanzamento del caricamento',
