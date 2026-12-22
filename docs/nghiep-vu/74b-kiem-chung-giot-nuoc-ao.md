@@ -241,14 +241,14 @@ Ngày 22/12/2026. "Đã đọc toàn văn" ở đây nghĩa là đã mở đư�
 | Trong game | Chiều dài | Loài được đo | Mức đọc | Nguồn |
 | --- | --- | --- | --- | --- |
 | Thể thực khuẩn T4 | khoảng 0,2 µm (đầu 0,115 µm và đuôi 0,09 µm, chưa kể sợi đuôi) | Phage T4 | toàn văn | [T4, cấu trúc](https://pmc.ncbi.nlm.nih.gov/articles/PMC4275845/) |
-| Vi khuẩn | khoảng 2,5 µm | *E. coli* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
-| Vi khuẩn lam | mỗi tế bào khoảng 3 µm; cả chuỗi dài hơn nhiều, tuỳ số tế bào | *Anabaena* | trích đoạn | [Anabaena, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC1540088/) |
+| Vi khuẩn | khoảng 3 µm (3,1 ± 0,8); rộng 0,9 µm | *Pseudomonas fluorescens* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
+| Vi khuẩn lam | mỗi tế bào dài 3,9–5,6 µm, rộng 3,4–4,6 µm; cả chuỗi dài hơn nhiều, tuỳ số tế bào | *Anabaena cylindrica* | trích đoạn | [A. cylindrica 2018](https://publication.plazi.org/GgServer/html/6B6487B21806261AEB9A552CD1A9AEC3) |
 | Tảo lục | 7–13 µm | *C. reinhardtii* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Trùng roi xanh | 45–50 µm, chưa kể roi | *E. gracilis* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Didinium | 80–200 µm, trung bình 126 µm | *D. nasutum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Trùng giày | 140–311 µm, trung bình 242 µm | *P. caudatum* | toàn văn | [Dữ liệu sinh vật bơi (BOSO)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191957/) |
 | Luân trùng | 350–400 µm khi duỗi thẳng | *Philodina roseola* | trích đoạn | [Philodina, NIES](https://www.nies.go.jp/chiiki1/protoz/refere/id3999/3061.htm) |
-| Amip | khoảng 500 µm khi đang bò | *A. proteus* | toàn văn | [Amip, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC3522064/) |
+| Amip | khoảng 500 µm khi đang bò; trang chuyên về amip ghi 220–760 µm | *A. proteus* | toàn văn; khoảng 220–760 là trích đoạn | [Amip, kích thước](https://pmc.ncbi.nlm.nih.gov/articles/PMC3522064/), [Arcella.nl](https://arcella.nl/amoeba-proteus/) |
 | Gấu nước, loài game vừa chọn | khoảng 125 µm khi mới nở, 240 µm khi trưởng thành | *Hypsibius exemplaris* | toàn văn | [Hypsibius 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213/) |
 | Gấu nước, loài săn mồi | 400–734 µm | *Milnesium berladnicorum* | toàn văn | [Milnesium berladnicorum](https://pmc.ncbi.nlm.nih.gov/articles/PMC4137295/) |
 
@@ -256,7 +256,7 @@ Ngày 22/12/2026. "Đã đọc toàn văn" ở đây nghĩa là đã mở đư�
 
 1. **Nấc thấp:** gấu nước, amip, luân trùng, trùng giày, Didinium (khoảng 80–730 µm).
 2. **Nấc giữa:** trùng roi xanh, tảo lục, chuỗi vi khuẩn lam (khoảng 3–50 µm).
-3. **Nấc cao:** vi khuẩn (khoảng 2,5 µm).
+3. **Nấc cao:** vi khuẩn (khoảng 3 µm).
 
 **Virus cần lưu ý:** phage T4 dài khoảng 0,2 µm, nhỏ hơn vi khuẩn hơn mười lần và ở ngưỡng kính hiển vi ánh sáng thường không thấy rõ hình. Nếu nấc cao vẫn vẽ phage có đầu và sợi đuôi, nên ghi "hình này chỉ thấy bằng kính hiển vi điện tử". Kính hiển vi ánh sáng thường chỉ phân biệt được tới khoảng 0,2 µm: "The resolution limit of light microscopy of approximately 200 nm" ([bài trên PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC7126980/), đã đọc toàn văn).
 
