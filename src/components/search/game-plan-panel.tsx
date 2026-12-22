@@ -1,5 +1,6 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { planHash, type GamePlan } from '@/src/lib/gamePlanIntent';
@@ -215,10 +216,9 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
                                         key={pick.game.id}
                                         className="flex flex-wrap items-center gap-3 rounded-lg border border-border_detail bg-color_sec p-2"
                                     >
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img
+                                        <GameCover
                                             src={cardImageUrl(pick.game.image, 320)}
-                                            alt=""
+                                            title={pick.game.title}
                                             width={64}
                                             height={48}
                                             loading="lazy"

@@ -1,5 +1,7 @@
 'use client'
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import { useRouter } from "@/src/lib/i18n/locale-router";
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
@@ -141,10 +143,9 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                                                         href={playHref(game.id, game.title)}
                                                         className="group block overflow-hidden rounded-lg border border-border_detail bg-color_main transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
                                                     >
-                                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                        <img
+                                                        <GameCover
                                                             src={cardImageUrl(game.image, 320)}
-                                                            alt=""
+                                                            title={gameTitle(game, t)}
                                                             width={320}
                                                             height={240}
                                                             loading="lazy"
@@ -152,9 +153,10 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                                                             className="aspect-[4/3] w-full object-cover"
                                                             draggable={false}
                                                         />
-                                                        <span className="line-clamp-2 block px-2 py-2 text-sm font-semibold text-color_text">
+                                                        <span className="line-clamp-2 block px-2 pt-2 text-sm font-semibold text-color_text">
                                                             {gameTitle(game, t)}
                                                         </span>
+                                                        <CreditLine game={game} className="px-2 pb-2" />
                                                     </Link>
                                                 </li>
                                             ))}

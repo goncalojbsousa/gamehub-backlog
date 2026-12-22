@@ -7,6 +7,7 @@
  * The viewer is loaded on the first tap; `?moment={id}` opens one straight away (a shared link).
  */
 
+import { GameCover } from '@/src/components/play/game-cover';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -91,8 +92,7 @@ export function MomentRow({ groupId, data, reload, deepLink = false, className =
                                 className="flex w-20 flex-col items-center gap-1 rounded-xl p-1 text-center hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent lg:w-full"
                             >
                                 <span className="block rounded-full bg-gradient-to-tr from-amber-400 to-color_accent p-[3px]">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src={m.game.image} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 rounded-full border-2 border-color_sec object-cover lg:h-[4.5rem] lg:w-[4.5rem]" />
+                                    <GameCover title={m.game.title} src={m.game.image} width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 rounded-full border-2 border-color_sec object-cover lg:h-[4.5rem] lg:w-[4.5rem]" />
                                 </span>
                                 <span className="w-full truncate text-xs font-semibold text-color_text">{m.nickname}</span>
                                 <span className="w-full truncate text-[11px] text-color_text_sec">{m.game.title}</span>
@@ -109,8 +109,7 @@ export function MomentRow({ groupId, data, reload, deepLink = false, className =
                     <ul className="mt-1 divide-y divide-border_detail">
                         {data.sent.map((s) => (
                             <li key={s.id} className="flex items-center gap-3 py-2">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={s.game.image} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 flex-none rounded-lg object-cover" />
+                                <GameCover title={s.game.title} src={s.game.image} width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 flex-none rounded-lg object-cover" />
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-medium text-color_text">{s.game.title}</span>
                                     <span className="block truncate text-xs text-color_text_sec">

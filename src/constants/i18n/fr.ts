@@ -6524,6 +6524,30 @@ const fr: Catalogue = {
         "Balade au marché du Jam9K de Noël",
     "badge.jamMarketXmas.desc":
         "Termine une partie dans {target} jeux différents du Game Jam de Noël 2026.",
+    "card.studio":
+        "Studio {name}",
+    "nav.pin.open":
+        "Ouvert",
+    "nav.pin.play":
+        "À jouer",
+    "nav.pin.live":
+        "En cours",
+    "nav.pin.jamChristmas":
+        "Game Jam de Noël",
+    "nav.pin.jamTet":
+        "Game Jam du Têt",
+    "nav.pin.christmas":
+        "Saison de Noël",
+    "nav.pin.tet":
+        "Nouvel An lunaire",
+    "card.plays":
+        "{n} parties",
+    "home.groupTop.family":
+        "Le Top 10 de la famille",
+    "home.groupTop.friends":
+        "Le Top 10 du groupe",
+    "home.groupTop.sub":
+        "{name}, les plus joués depuis 7 jours",
     "card.smooth":
         "Fluide sur votre appareil",
     "xp.view.knowledge":

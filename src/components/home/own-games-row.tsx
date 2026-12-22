@@ -7,6 +7,8 @@
  * keep no score). A swipeable row on phones, a grid on laptops, like Poki.
  */
 
+import { CreditLine } from '@/src/components/play/credit-line';
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -42,13 +44,13 @@ export function OwnGamesRow({ skip }: { skip?: string }) {
                             className="group block overflow-hidden rounded-xl border border-border_detail bg-color_sec shadow-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transform-none"
                         >
                             <span className="relative block aspect-[8/5] bg-zinc-800">
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img src={cardImageUrl(g.image, 320)} alt="" width={320} height={200} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                                <GameCover title={gameTitle(g, t)} src={cardImageUrl(g.image, 320)} width={320} height={200} loading={i < 4 ? 'eager' : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                                 <span className="absolute start-1.5 top-1.5 rounded-full bg-black/65 px-2 py-0.5 text-[11px] font-semibold text-amber-200 backdrop-blur">
                                     🏆 {t('s12.home.scoredTag')}
                                 </span>
                             </span>
-                            <span className="line-clamp-1 block px-2.5 py-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
+                            <span className="line-clamp-1 block px-2.5 pt-2 text-sm font-semibold text-color_text">{gameTitle(g, t)}</span>
+                            <CreditLine game={g} className="px-2.5 pb-2" />
                         </Link>
                     </li>
                 ))}

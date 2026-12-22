@@ -1,5 +1,6 @@
 'use client';
 
+import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useEffect } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -166,10 +167,9 @@ export function FinderAnswer({
                                 onClick={() => count('finder_pick', { gameSlug: lead.game.id, position: 0, via })}
                                 className="group mt-3 flex flex-col overflow-hidden rounded-xl border border-border_detail bg-color_main transition hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:flex-row"
                             >
-                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                <img
+                                <GameCover
                                     src={cardImageUrl(lead.game.image, 480)}
-                                    alt=""
+                                    title={lead.game.title}
                                     width={480}
                                     height={360}
                                     className="aspect-[4/3] w-full object-cover sm:w-64"
@@ -196,10 +196,9 @@ export function FinderAnswer({
                                                 onClick={() => count('finder_pick', { gameSlug: pick.game.id, position: i + 1, via })}
                                                 className="group block h-full overflow-hidden rounded-lg border border-border_detail bg-color_main transition-transform duration-200 hover:-translate-y-1 hover:border-color_accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transition-none"
                                             >
-                                                {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                <img
+                                                <GameCover
                                                     src={cardImageUrl(pick.game.image, 320)}
-                                                    alt=""
+                                                    title={pick.game.title}
                                                     width={320}
                                                     height={240}
                                                     loading="lazy"

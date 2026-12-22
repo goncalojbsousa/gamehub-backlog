@@ -83,7 +83,7 @@ function Featured({ round: r }: { round: RoundView }) {
     const { c, vnd } = useLaunchpadCopy();
     return (
         <Link href={`/launchpad/${r.id}`} className="group block overflow-hidden rounded-3xl bg-sui-raised ring-1 ring-sui-line transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sui-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-            <Cover src={r.gameImage ? cardImageUrl(r.gameImage, 960) : null} eager className="aspect-[16/9]" />
+            <Cover title={r.gameTitle} src={r.gameImage ? cardImageUrl(r.gameImage, 960) : null} eager className="aspect-[16/9]" />
             <div className="p-5 sm:p-6">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <RoundPill status={r.status} onBand />
@@ -118,7 +118,7 @@ function RoundCard({ round: r }: { round: RoundView }) {
             href={`/launchpad/${r.id}`}
             className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border_detail bg-color_sec transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent motion-reduce:transition-none"
         >
-            <Cover src={r.gameImage ? cardImageUrl(r.gameImage, 640) : null} className="aspect-[16/9]" />
+            <Cover title={r.gameTitle} src={r.gameImage ? cardImageUrl(r.gameImage, 640) : null} className="aspect-[16/9]" />
             <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center gap-2">
                     <RoundPill status={r.status} />
