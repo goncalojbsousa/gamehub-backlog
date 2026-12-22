@@ -206,6 +206,8 @@ export const ownGames: OwnGame[] = [
         image: '/g/covers/forest-reveal.png',
         description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 24 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày. Dot colouring reveal.',
         category: 'puzzle',
+        updatedOn: '2026-12-22T12:10:00+07:00',
+        updateNote: { vi: 'Chương mới Phủ chất liệu: 6 tranh ghép từ gỗ, đá, lá, nước, cỏ và tuyết', en: 'New Materials chapter: 6 pictures in wood, stone, leaf, water, grass and snow' },
     },
     {
         id: 'g9k-grid-reveal',

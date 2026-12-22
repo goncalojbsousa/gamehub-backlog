@@ -61,7 +61,7 @@ Trang game của kho là `/play/[id]` (`/game/[slug]` là trang IGDB, không có
 
 ### Game tự làm
 
-`updatedOn` và `updateNote` trong `src/data/own-games.ts`, điền cả hai hoặc không điền gì. `updatedOn` ghi đủ giờ Việt Nam, ví dụ `'2026-12-23T10:00:00+07:00'`; test chặn sai dạng và ghi chú quá 120 ký tự. **Chưa điền cho game nào**: Chip Tô Rừng chờ PR #276.
+`updatedOn` và `updateNote` trong `src/data/own-games.ts`, điền cả hai hoặc không điền gì. `updatedOn` ghi đủ giờ Việt Nam, ví dụ `'2026-12-23T10:00:00+07:00'`; test chặn sai dạng và ghi chú quá 120 ký tự. Đã điền cho **Chip Tô Rừng**: chương Phủ chất liệu (PR #276, gộp 12:05 ngày 22/12/2026).
 
 ### Studio
 
