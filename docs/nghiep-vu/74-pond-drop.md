@@ -251,7 +251,7 @@ Luật của chủ dự án (22/12/2026): **chỉ dùng tế bào và loài có 
 | Amip | *Amoeba proteus* | Nước ngọt | |
 | Luân trùng | *Philodina roseola* | [Nước ngọt](https://microbewiki.kenyon.edu/index.php/Bdelloid_rotifer), ăn tảo và vi khuẩn | |
 | Didinium | *Didinium nasutum* | Nước ngọt | |
-| Gấu nước | *Hypsibius exemplaris* | [Nước ngọt](https://www.wikipedia.org/wiki/Hypsibius_dujardini) | Nguồn đã đọc nói mẫu gốc từ Darcy Lever, Anh, không nói rõ là ao; chuyện ăn tảo chưa có nguồn trong đợt này |
+| Gấu nước | *Hypsibius exemplaris* | [Nước ngọt](https://www.wikipedia.org/wiki/Hypsibius_dujardini) | [Hypsibius 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924213/): nước ngọt, ăn tảo. Loài này ngủ khô kém, thẻ đã ghi rõ |
 
 **Không phải loài:** Thể thực khuẩn, lớp [*Caudoviricetes*](https://en.wikipedia.org/wiki/Caudoviricetes), là virus. Game không đếm nó vào số loài, sổ ghi "Virus, lớp Caudoviricetes".
 
@@ -266,6 +266,8 @@ Cuối sổ quan sát có danh sách **"Chưa gặp"** ghi tên tiếng Việt v
 ### Đã sửa theo phiên kiểm chứng (tài liệu 74b, 22/12/2026)
 
 Bảy câu bị kết luận Sai đã sửa hết và có test giữ: cách đếm virus; gọi nhóm là loài; "nước hợp" của virus; phage đuổi theo vi khuẩn; đột biến lan sang loài khác; câu của mốc 1676; hình của mốc *Beggiatoa*. Đã sửa thêm: vòng vi sinh vật, Gause, bào nang, hình của mốc Margulis, "cùng nấm phân huỷ lá mục".
+
+Đợt soát toàn văn (mục 17–19 của 74b) sửa thêm: câu Gause bỏ "cứ ba ngày"; d’Herelle "mô tả một thứ vô hình làm tan vi khuẩn"; T4 ghi rõ lây *E. coli*; gấu nước ngủ khô; nhãn sổ đổi thành "Nước hợp trong game" vì đó là cách chia nhóm của luật chơi.
 
 **Còn để tiến sĩ quyết:** nhãn "Nhiều oxy" chưa có nguồn cho amip, luân trùng và Didinium; "Hồ lớn" có hợp thể thực khuẩn và trùng giày hơn nơi khác không.
 
