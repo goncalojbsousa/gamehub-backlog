@@ -46,7 +46,7 @@ const APPROVED = new Set(
     carbon
     taxi head top
     engine
-    art life pond drop forest reveal grid animal shapes word words news page
+    art life pond drop leaf cell mitosis forest reveal grid animal shapes word words news page
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style`.split(/\s+/).filter(Boolean),
 );

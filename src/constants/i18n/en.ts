@@ -6662,6 +6662,8 @@ const en: Catalogue = {
         "Players’ choice",
     "jam.award.judges":
         "Judges’ picks",
+    "owngame.g9k-leaf-cell.title":
+        "Chip Visits a Leaf Cell",
     "owngame.g9k-carbon-chain.title":
         "Chip Builds Carbon Chains",
 };

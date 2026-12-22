@@ -6662,6 +6662,8 @@ const ar: Catalogue = {
         "اختيار اللاعبين",
     "jam.award.judges":
         "اختيار لجنة التحكيم",
+    "owngame.g9k-leaf-cell.title":
+        "Chip يزور خلية الورقة",
     "owngame.g9k-carbon-chain.title":
         "Chip يبني سلاسل الكربون",
 };

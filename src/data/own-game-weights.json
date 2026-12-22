@@ -143,6 +143,12 @@
         "fps": 15,
         "slow": 61
     },
+    "g9k-leaf-cell": {
+        "kb": 127,
+        "webgl": false,
+        "fps": 27,
+        "slow": 13
+    },
     "g9k-carbon-chain": {
         "kb": 113,
         "webgl": false,
