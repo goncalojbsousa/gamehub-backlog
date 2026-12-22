@@ -21,14 +21,15 @@ const ahead = (p, sec, organ) => p.evaluate(([sec, organ]) => {
 
 await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { width: 1440, height: 900 }]].map(async ([name, viewport]) => {
     const phone = viewport.width < 900;
-    async function page(lang = 'vi') {
+    async function page(lang = 'vi', fresh = false) {
         const ctx = await browser.newContext({ viewport, deviceScaleFactor: phone ? 2 : 1.25, isMobile: phone, hasTouch: phone, locale: lang === 'vi' ? 'vi-VN' : 'en-US' }), p = await ctx.newPage();
         p.on('pageerror', (e) => errors.push(e.message));
-        await p.addInitScript(() => localStorage.setItem('g9k_immune_team_v1', JSON.stringify({ far: 5, best: 9400, plays: 9, met: { pneumo: 1, flu: 1, hpylori: 1, ecoli: 1, hbv: 1 } })));
+        if (!fresh) await p.addInitScript(() => localStorage.setItem('g9k_immune_team_v1', JSON.stringify({ far: 5, best: 9400, plays: 9, met: { pneumo: 1, flu: 1, hpylori: 1, ecoli: 1, hbv: 1 } })));
         await p.goto(base); await p.waitForTimeout(900); return p;
     }
     const shot = async (p, n) => sharp(await p.screenshot()).webp({ quality: 76 }).toFile(`${OUT}/${n}-${name}.webp`);
     await Promise.all([
+        (async () => { const p = await page('vi', true); await p.click('.cta'); await p.waitForTimeout(1200); await shot(p, '2-chip-tip'); await p.context().close(); })(),
         (async () => { for (const lang of ['vi', 'en']) { const p = await page(lang); await shot(p, `1-start-${lang}`); await p.context().close(); } })(),
         (async () => { const p = await page(); await p.click('.cta'); for (const [i, sec] of [8, 9, 9, 7, 9, 8].entries()) { await ahead(p, sec, i); await p.waitForTimeout(1500); await shot(p, `2-play-${['lungs', 'gut', 'kidneys', 'liver', 'heart', 'brain'][i]}`); } await p.context().close(); })(),
         (async () => { const p = await page(); await p.click('.cta'); await p.evaluate(() => { const s = ImmuneTeamNow.state(); s.organ = 4; s.wave = 3; s.germs = []; document.getElementById('where').textContent = TeamText.ORGANS.heart.name[0]; }); await ahead(p, 7.5); await p.evaluate(() => TeamCore.castNet(ImmuneTeamNow.state(), 0)); await p.waitForTimeout(700); await shot(p, '3-colony'); await p.click('#bPause'); await p.waitForTimeout(400); await p.locator('.plain').nth(1).click(); await p.waitForTimeout(1500); await shot(p, '6-result'); await p.context().close(); })(),

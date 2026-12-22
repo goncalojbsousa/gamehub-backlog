@@ -56,4 +56,10 @@ Vai trò "Não": đợt cuối gặp lại phế cầu, E. coli và tụ cầu. 
 | 1982 | H. pylori | như trên |
 | 2004 | Lưới DNA, nhóm Brinkmann và Zychlinsky | như trên |
 
+## Tấm lưới là của ai
+
+- **NET do bạch cầu trung tính tung ra**, không phải đại thực bào của người chơi: [Brinkmann 2004](https://pubmed.ncbi.nlm.nih.gov/15001782/), [Max Planck](https://www.mpg.de/494603/pressRelease200402091). Vì vậy bấm nút thì một bạch cầu trung tính hiện ra giữa lưới, nút cũng vẽ hình nó.
+- Về sau người ta thấy vài loại khác, kể cả đại thực bào, cũng có thể tung lưới tương tự (gọi chung là ETosis). Ý này nằm trong phần tóm tắt kết quả tìm kiếm, chưa xác định được bài gốc. Game chỉ kể trường hợp điển hình.
+- **Đơn giản hoá:** ngoài đời, tung lưới thường là một cách kết thúc đời sống của bạch cầu trung tính (NETosis). Trong game nó chỉ hiện ra rồi đi. Chuyện này không viết trong game, chờ tiến sĩ xem có nên nói không.
+
 Tổng: 17 câu có nguồn, 7 câu chưa tra, 1 phép tính. Các mốc lịch sử dùng lại nguồn ở trên, riêng 1882 có nguồn riêng.

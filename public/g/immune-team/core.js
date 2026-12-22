@@ -9,7 +9,7 @@
     'use strict';
     var AREA = 12600, CELLS = 8, HERO_R = 6.6, REACH = 50, SHOT_EVERY = 0.42, SHOT_SPEED = 105, NET_CD = 9, NET_R = 27, NET_HOLD = 3;
     var COMBO_KEEP = 2.4, COMBO_STEP = 4, COMBO_MAX = 5, SIGNAL = 12, SPLIT_AT = 7, HELP_FOR = 9, DUEL_TIME = 75, DUEL_ENERGY = 6;
-    var TOP = 0.36, POINT = 10, CELL_BONUS = 50;
+    var TOP = 0.46, POINT = 10, CELL_BONUS = 50;
     /** cross: seconds from the top edge to the wall; need: antibodies before it can be eaten; splits: bacteria divide, viruses cannot. */
     var GERMS = {
         pneumo: { r: 4.3, cross: 19, need: 2, splits: true, move: 'drift' },
@@ -103,6 +103,7 @@
         else { for (var i = 0, n = 0; i < CELLS && n < 2; i++) if (!s.cells[i]) { s.cells[i] = true; n++; ev.push({ type: 'wake', cell: i }); } if (!n) { s.score += CELL_BONUS; ev.push({ type: 'bonus', x: p.x, y: p.y, points: CELL_BONUS }); } }
         ev.push({ type: 'use', id: p.id, x: p.x, y: p.y });
     }
+    /** Calls a neutrophil, and it casts the net: in the body too, nets come from neutrophils (89b). */
     function castNet(s, i) {
         var h = s.heroes[i || 0]; if (!h || s.phase !== 'play' || h.net > 0) return false;
         var r = NET_R * Math.max(1, Math.sqrt(s.W / 88)); h.net = NET_CD; s.nets.push({ x: h.x, y: Math.max(r * 0.6, h.y - 24), r: r, left: NET_HOLD, age: 0 }); return true;
@@ -132,7 +133,7 @@
         if (Math.abs(h.vx) > 8) h.face = h.vx > 0 ? 1 : -1;
     }
     function moveGerm(s, g, dt) {
-        var d = GERMS[g.type], v = s.wallY / d.cross * pace(s) * (g.tagged ? 0.38 : 1); g.age += dt;
+        var d = GERMS[g.type], v = s.wallY / d.cross * pace(s) * (g.tagged ? 0.5 : 1); g.age += dt;
         if (g.held > 0) { g.held -= dt; return; }
         if (g.push) { g.x += g.push.x * dt; g.y += g.push.y * dt; g.push.left -= dt; if (g.push.left <= 0) g.push = null; }
         var w = g.tagged ? 0.35 : 1, side = 0;
@@ -202,7 +203,7 @@
     }
     function target(s, h) {
         var best = null, bd = REACH * Math.max(1, Math.sqrt(s.W / 88)), colony = s.boss && s.boss.members.length && ++h.count % 3 === 0; // one antibody in three goes to the colony
-        if (!colony) s.germs.forEach(function (g) { if (g.tagged || g.y < s.H * 0.07 || s.shots.filter(function (a) { return a.to === g; }).length >= g.need - g.tags) return; var d = dist(h, g) - g.y / s.H * 14; if (d < bd) { bd = d; best = { g: g }; } });
+        if (!colony) s.germs.forEach(function (g) { if (g.tagged || g.y < s.H * 0.15 || s.shots.filter(function (a) { return a.to === g; }).length >= g.need - g.tags) return; var d = dist(h, g) - g.y / s.H * 14; if (d < bd) { bd = d; best = { g: g }; } });
         if (!best && s.boss) s.boss.members.forEach(function (m) { if (s.shots.some(function (a) { return a.m === m; })) return; var p = memberAt(s.boss, m), d = dist(h, p); if (p.y > 0 && d < bd + 8) { bd = d - 8; best = { m: m }; } });
         return best;
     }
@@ -225,7 +226,7 @@
 
     // ─ one against one, on the same device: the rival steers a colony along the top edge
     function duelStep(s, dt, ev, inp) {
-        var d = s.duel; inp = inp || {}; d.left -= dt; d.energy = Math.min(DUEL_ENERGY, d.energy + dt * 1.15); if (d.wait > 0) d.wait -= dt;
+        var d = s.duel; inp = inp || {}; d.left -= dt; d.energy = Math.min(DUEL_ENERGY, d.energy + dt * 0.95 * Math.min(1, 88 / s.W)); if (d.wait > 0) d.wait -= dt;
         if (inp.tx !== undefined) d.x += clamp(inp.tx - d.x, -110 * dt, 110 * dt); else d.x += (inp.x || 0) * 62 * dt;
         d.x = clamp(d.x, 9, s.W - 9);
         if (inp.send && d.energy >= 1 && d.wait <= 0) { d.energy--; d.wait = 0.22; var o = ORGANS[s.organ].germs; addGerm(s, o[d.n++ % o.length], d.x, 9, { gen: 1 }); ev.push({ type: 'drop' }); }

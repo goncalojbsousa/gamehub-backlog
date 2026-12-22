@@ -33,8 +33,10 @@
     }
 
     // ─── Small things that fly about ───
-    var bits = [], nudge = 0, jump = [], wake = [], flash = 0, clock = 0;
+    var bits = [], lastGain = null, nudge = 0, jump = [], wake = [], flash = 0, clock = 0;
     function burst(x, y, col, n, sp) { if (still) return; for (var i = 0; i < n && bits.length < 160; i++) { var a = Math.random() * TAU, v = (0.4 + Math.random() * 0.6) * (sp || 40); bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 0.5 + Math.random() * 1.2, left: 0.5 + Math.random() * 0.35, of: 0.85, col: col }); } }
+    /** Points eaten close together become one number that grows, instead of a pile of small ones. */
+    function gain(x, y, points, many) { var b = lastGain; if (b && b.left > 0.3 && Math.hypot(b.x - x, b.y - y) < 26) { b.sum += points; b.text = '+' + b.sum; b.left = b.of; b.size = Math.min(8, b.size + 0.35); b.col = '#ffd84a'; return; } word(x, y, '+' + points, many ? '#ffd84a' : '#fff', 4.8); lastGain = bits[bits.length - 1]; lastGain.sum = points; }
     function word(x, y, text, col, size) { bits.push({ x: x, y: y, vx: 0, vy: still ? 0 : -16, text: text, col: col, size: size || 5, left: 0.85, of: 0.85 }); }
     var COL = { pneumo: '#ff7d97', flu: '#3fd0c3', hpylori: '#93d63c', ecoli: '#6fb0ff', hbv: '#b98aff', staph: '#ffb02e' };
 
@@ -53,12 +55,15 @@
         s.powers.forEach(function (p) { var bob = Math.sin(clock * 3) * 1.2, r = 6.6 * u; c.beginPath(); c.arc(p.x * u, (p.y + bob) * u, r * 1.34 + Math.sin(clock * 4) * 2, 0, TAU); c.fillStyle = 'rgba(255,255,255,.55)'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#fff'; c.stroke(); A.put(c, p.id, p.x * u, (p.y + bob) * u, r * 1.9, 0, dpr); });
         if (s.duel) { var dx = s.duel.x * u, id = P.ORGANS[s.organ].germs[s.duel.n % P.ORGANS[s.organ].germs.length]; for (i = 0; i < 7; i++) { var a = i * 2.4, d = Math.sqrt(i) * 5.4 * u; A.put(c, P.ORGANS[s.organ].boss, dx + Math.cos(a + clock * 0.4) * d, 12 * u + Math.sin(a + clock * 0.4) * d * 0.5, 9 * u, 0, dpr, 'sly'); } c.globalAlpha = 0.35; c.setLineDash([6, 9]); c.beginPath(); c.moveTo(dx, 21 * u); c.lineTo(dx, wy); c.lineWidth = 2; c.strokeStyle = '#c2375b'; c.stroke(); c.setLineDash([]); c.globalAlpha = 1; A.put(c, id, dx, 22 * u, 7 * u, 0, dpr, 'sly'); }
         s.shots.forEach(function (q) { A.put(c, 'antibody', q.x * u, q.y * u, 5.4 * u, (q.angle || 0) + Math.PI / 2, dpr); });
+        s.nets.forEach(drawCaster);
         if (s.helper) { var he = s.helper, blink = he.left < 2 && Math.floor(clock * 6) % 2; if (!blink) A.put(c, 'neutrophil', he.x * u, he.y * u, he.r * 2.3 * u * (he.chew > 0 ? 1.12 : 1), Math.sin(clock * 5) * 0.1, dpr); }
         s.heroes.forEach(drawHero);
         c.textAlign = 'center'; for (i = bits.length - 1; i >= 0; i--) { var b = bits[i]; b.left -= dt; if (b.left <= 0) { bits.splice(i, 1); continue; } b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.96; b.vy *= 0.96; c.globalAlpha = Math.min(1, b.left / b.of * 1.8); if (b.text) { c.font = '800 ' + Math.max(16, b.size * u) + 'px "Baloo 2", Jakarta, sans-serif'; c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = 'rgba(51,38,94,.9)'; c.strokeText(b.text, b.x * u, b.y * u); c.fillStyle = b.col; c.fillText(b.text, b.x * u, b.y * u); } else { c.beginPath(); c.arc(b.x * u, b.y * u, b.r * u * (0.4 + b.left), 0, TAU); c.fillStyle = b.col; c.fill(); } } c.globalAlpha = 1; c.textAlign = 'start';
         if (flash > 0) { flash -= dt * 2; if (!still) { c.fillStyle = 'rgba(255,240,170,' + Math.max(0, flash) * 0.5 + ')'; c.fillRect(-20, 0, W + 40, H); } }
     }
     function drawNet(n) { var k = Math.min(1, n.age * 5), r = n.r * u * (0.4 + 0.6 * k); c.save(); c.translate(n.x * u, n.y * u); c.globalAlpha = Math.min(1, n.left * 2) * 0.95; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fillStyle = 'rgba(122,85,208,.16)'; c.fill(); c.lineCap = 'round'; c.strokeStyle = 'rgba(110,76,196,.5)'; A.web(c, r, 5.5); c.strokeStyle = '#fff'; A.web(c, r, 3); c.restore(); }
+    /** The neutrophil that cast it stays on top, so the player sees who did it. */
+    function drawCaster(n) { var q = Math.min(1, n.age * 6) * Math.min(1, n.left * 3); c.globalAlpha = q; A.put(c, 'neutrophil', n.x * u, (n.y - (1 - q) * 8) * u, 13 * u, Math.sin(n.age * 7) * 0.12, dpr); c.globalAlpha = 1; }
     function germLook(type, x, y, r, tilt, tagged, need, tags, t) {
         var len = r * 2.35 * u;
         if (tagged) { c.beginPath(); c.arc(x, y, r * 1.42 * u + Math.sin(t * 7) * 1.5, 0, TAU); c.fillStyle = 'rgba(120,240,170,.5)'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#12b886'; // green: ready to be eaten
@@ -120,14 +125,16 @@
     // ─── What happens, seen and heard ───
     var toastFor = 0, told = {}, NET = [$('net0'), $('net1')];
     function toast(text, sec, big) { var t = $('toast'); t.hidden = true; t.textContent = text; t.className = 'toast' + (big ? ' big' : ''); void t.offsetWidth; t.hidden = false; toastFor = sec || 2.2; }
-    function tip(id, sec) { if (told[id] || kept.plays > 3 || demo) return; told[id] = true; toast(tx(X.TIPS[id]), sec || 3); }
+    function tip(id, sec) { if (told[id] || kept.plays > 3 || demo) return; told[id] = true; chipSays(tx(X.TIPS[id]), sec || 3.4); }
+    /** Chip helps from under the cell wall, never over the field, and only in the first rounds (docs/nghiep-vu/43). */
+    var chipFor = 0; function chipSays(text, sec) { var b = $('chipSays'); b.hidden = true; set($('chipText'), text); void b.offsetWidth; b.hidden = false; chipFor = sec; }
     function net(i) { if (P.castNet(s, i)) { FX.sound('drop'); tick(0); } else if (running && !paused) FX.sound('bad'); }
     function events(list) {
         for (var i = 0; i < list.length; i++) { var e = list[i];
-            if (e.type === 'eat') { burst(e.x, e.y, COL[e.germ], 9); word(e.x, e.y - 5, '+' + e.points, e.mult > 1 ? '#ffd84a' : '#fff', 4.4 + e.mult * 0.5); if (!demo) FX.sound(e.mult > 2 ? 'good' : 'tap'); }
+            if (e.type === 'eat') { burst(e.x, e.y, COL[e.germ], 9); gain(e.x, e.y - 5, e.points, e.mult > 1); if (!demo) FX.sound(e.mult > 2 ? 'good' : 'tap'); }
             else if (e.type === 'tagged') { burst(e.x, e.y, '#4fdc9f', 5, 22); tip('eat'); }
             else if (e.type === 'stick') burst(e.x, e.y, '#ffe08a', 2, 14);
-            else if (e.type === 'slip') { burst(e.x, e.y, '#ffffff', 7, 34); if (!demo) { FX.sound('drop'); if (!told.slip) { told.slip = true; toast(tx(X.TIPS.slip), 2.6); } } }
+            else if (e.type === 'slip') { burst(e.x, e.y, '#ffffff', 7, 34); if (!demo) { FX.sound('drop'); tip('slip'); } }
             else if (e.type === 'hit') { jump[e.cell] = 1; nudge = 0.32; burst((e.cell + 0.5) * s.W / P.CELLS, s.wallY, '#c8c1d4', 12); if (!demo) { FX.sound('bad'); if (navigator.vibrate) navigator.vibrate(30); tip('net', 3.2); } }
             else if (e.type === 'wake') { wake[e.cell] = 1; burst((e.cell + 0.5) * s.W / P.CELLS, s.wallY, '#8fe07a', 12); }
             else if (demo) continue;
@@ -136,13 +143,13 @@
             else if (e.type === 'power') tip('power');
             else if (e.type === 'use') { flash = 1; FX.sound('win'); burst(e.x, e.y, '#fff', 18, 60); toast(tx(X.POWER[e.id]), 2); }
             else if (e.type === 'bonus') word(e.x, e.y - 6, '+' + e.points, '#8ff0b0', 6);
-            else if (e.type === 'split' && !told.split) { told.split = true; if (kept.plays < 5) toast(T('Vi khuẩn tự chia đôi! Dán nhãn sớm nhé', 'Bacteria divide! Mark them early'), 2.6); }
+            else if (e.type === 'split') tip('split');
             else if (e.type === 'clear') organSafe(e); else if (e.type === 'over') finish(false); else if (e.type === 'held') finish(true);
         }
     }
     var hud = 0;
     function tick(dt) {
-        if (toastFor > 0 && (toastFor -= dt) <= 0) $('toast').hidden = true; hud -= dt; if (hud > 0 && dt) return; hud = 0.08;
+        if (chipFor > 0 && (chipFor -= dt) <= 0) $('chipSays').hidden = true; if (toastFor > 0 && (toastFor -= dt) <= 0) $('toast').hidden = true; hud -= dt; if (hud > 0 && dt) return; hud = 0.08;
         set($('score'), num(s.score)); var h = s.heroes.reduce(function (a, b) { return b.combo > a.combo ? b : a; }), m = P.mult(h); set($('chain'), h.combo > 1 ? T('Chuỗi ', 'Chain ') + h.combo + (m > 1 ? ' · ×' + m : '') : '');
         $('callFill').style.transform = 'scaleX(' + (s.powers.length ? 1 : s.signal / P.SIGNAL) + ')'; var next = P.POWERS[s.powerNo % 3]; if ($('callPic').dataset.id !== next) { $('callPic').dataset.id = next; A.icon($('callPic'), next); }
         var stage = s.boss ? P.WAVES : Math.min(P.WAVES, s.wave); [].forEach.call($('pips').children, function (n, i) { n.className = i < stage ? 'on' : i === stage ? 'now' : ''; });
@@ -156,7 +163,7 @@
         if (mode === 'duel') toast(T('Phía trên: chạm để thả vi khuẩn. Phía dưới: kéo để bảo vệ.', 'Top: tap to send germs. Bottom: drag to defend.'), 3); else if (kept.plays <= 3) { tip(fine ? 'moveKeys' : 'move', 3.4); setTimeout(function () { if (running && s.score === 0) tip('mark', 3); }, 4200); }
     }
     function dress() {
-        var duel = !!s.duel; $('top').hidden = false; $('call').hidden = duel; $('rival').hidden = !duel; document.querySelector('.mid').style.visibility = duel ? 'hidden' : ''; NET[0].hidden = false; NET[1].hidden = s.heroes.length < 2; NET[0].classList.toggle('swap', s.heroes.length > 1); set($('where'), tx(X.ORGANS[P.ORGANS[s.organ].id].name)); hud = 0; groundKey = ''; tick(0);
+        var duel = !!s.duel; $('top').hidden = false; $('call').hidden = duel; $('rival').hidden = !duel; document.querySelector('.mid').style.visibility = duel ? 'hidden' : ''; NET[0].hidden = false; NET[1].hidden = s.heroes.length < 2; NET[0].classList.toggle('swap', s.heroes.length > 1); $('chipSays').classList.toggle('between', s.heroes.length > 1); set($('where'), tx(X.ORGANS[P.ORGANS[s.organ].id].name)); hud = 0; groundKey = ''; tick(0);
     }
     function meet() { Object.keys(s.met).forEach(function (g) { kept.met[g] = 1; }); }
     function organSafe(e) {
@@ -193,14 +200,14 @@
     // ─── Pages ───
     var onClose = null;
     function closeVeil() { $('veil').hidden = true; $('veil').innerHTML = ''; onClose = null; }
-    function sheet(fill, cls) { var v = $('veil'), box = el('div', 'sheet'); v.className = 'veil ' + (cls || ''); v.innerHTML = ''; onClose = null; box.tabIndex = -1; fill(box); v.appendChild(box); v.hidden = false; $('toast').hidden = true; box.focus({ preventScroll: true }); }
+    function sheet(fill, cls) { var v = $('veil'), box = el('div', 'sheet'); v.className = 'veil ' + (cls || ''); v.innerHTML = ''; onClose = null; box.tabIndex = -1; v.appendChild(box); fill(box); v.hidden = false; $('toast').hidden = $('chipSays').hidden = true; box.focus({ preventScroll: true }); }
     /** list: [picture, size, left %, top px] */
     function stage(list) { var d = el('div', 'stagePic'); list.forEach(function (q) { var k = pic(q[0], q[1], q[4]); k.style.cssText = 'width:' + q[1] + 'px;height:' + q[1] + 'px;left:calc(' + q[2] + '% - ' + q[1] / 2 + 'px);top:' + q[3] + 'px'; d.appendChild(k); }); return d; }
     function factCard(id, name, text, small, ghost) { var f = el('div', 'fact'), d = el('div'); f.appendChild(pic(id, 62, { ghost: ghost })); d.appendChild(el('b', '', tx(name))); if (small) d.appendChild(el('small', '', tx(small))); d.appendChild(el('p', '', tx(text))); f.appendChild(d); return f; }
     function home() {
         running = false; paused = false; demo = true; s = P.create('solo', Math.min(choice, kept.far), W / H); s.organ = choice; bits = []; groundKey = ''; $('top').hidden = $('call').hidden = $('rival').hidden = NET[0].hidden = NET[1].hidden = true;
         sheet(function (box) {
-            box.appendChild(stage([['pneumo', 58, 13, 8], ['hbv', 46, 27, 66], ['macrophage', 128, 50, 0], ['plasma', 56, 71, 2], ['antibody', 34, 82, 54], ['ecoli', 60, 90, 74]])); box.appendChild(el('h1', '', tx(X.TITLE))); box.appendChild(el('p', 'sub', tx(X.HELLO)));
+            box.appendChild(stage([['pneumo', 52, 27, 2], ['macrophage', 128, 50, 0], ['plasma', 56, 71, 2], ['antibody', 34, 82, 54], ['ecoli', 60, 90, 74]])); Chip(function () { return box.isConnected; }, 'loading', box.firstChild); box.appendChild(el('h1', '', tx(X.TITLE))); box.appendChild(el('p', 'sub', tx(X.HELLO)));
             var row = el('div', 'body'), from = el('p', 'from'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', T('Bắt đầu từ cơ quan', 'Start from'));
             function show() { set(from, T('Bắt đầu từ: ', 'Start from: ') + tx(X.ORGANS[P.ORGANS[choice].id].name)); [].forEach.call(row.children, function (b, i) { b.setAttribute('aria-checked', String(i === choice)); }); }
             P.ORGANS.forEach(function (o, i) { var open = i <= kept.far, b = button('', undefined, function () { choice = i; s = P.create('solo', i, W / H); groundKey = ''; show(); }); b.appendChild(pic(o.id, 44, { ghost: !open })); b.disabled = !open; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', tx(X.ORGANS[o.id].name) + (open ? '' : T(', chưa tới', ', not reached yet'))); row.appendChild(b); }); show(); box.appendChild(row); box.appendChild(from);
@@ -238,7 +245,7 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) { keys = {}; fingers = {}; pause(); } });
     $('bPause').innerHTML = PAUSE; $('bPause').setAttribute('aria-label', T('Tạm dừng', 'Pause')); $('bPause').onclick = function () { FX.sound('tap'); pause(); }; FX.soundButton($('soundSlot')); document.title = tx(X.TITLE); view.setAttribute('role', 'img'); view.setAttribute('aria-label', T('Sân chơi: kéo để di chuyển đại thực bào', 'Field: drag to move the macrophage'));
     for (var i = 0; i <= P.WAVES; i++) $('pips').appendChild(el('i')); for (i = 0; i < P.DUEL_ENERGY; i++) $('rivalPips').appendChild(el('i'));
-    NET.forEach(function (b, i) { b.setAttribute('aria-label', T('Tung lưới', 'Cast the net')); b.appendChild(pic('net', 72)); b.appendChild(el('kbd', '', i ? 'Enter' : 'E')); b.appendChild(el('span', 'cool')); b.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); net(i); }); b.addEventListener('click', function (e) { if (e.detail === 0) net(i); }); });
-    window.ImmuneTeamNow = { state: function () { return s; }, scale: function () { return u; } }; // read by the tests only
+    NET.forEach(function (b, i) { b.setAttribute('aria-label', T('Gọi bạch cầu trung tính tung lưới', 'Call a neutrophil to cast a net')); b.appendChild(pic('net', 72)); b.appendChild(el('kbd', '', i ? 'Enter' : 'E')); b.appendChild(el('span', 'cool')); b.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); net(i); }); b.addEventListener('click', function (e) { if (e.detail === 0) net(i); }); });
+    Chip('loading', $('chipFace')); window.ImmuneTeamNow = { state: function () { return s; }, scale: function () { return u; } }; // read by the tests only
     resize(); home(); requestAnimationFrame(frame); G9K.ready();
 })();

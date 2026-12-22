@@ -17,7 +17,7 @@ export function play(mode, organ, aspect, skill, { idle = false, max = 60 * 60 *
     return { phase: s.phase, organs: s.cleared, score: s.score, seconds: Math.round(s.t), best: s.best, eaten: s.eaten, at };
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     for (const aspect of [0.5, 0.8, 1.6]) for (const skill of [0, 0.15, 0.3, 0.6, 1]) { const r = play('solo', 0, aspect, skill); console.log('solo', aspect, 'skill', skill, r.phase, 'organs', r.organs, 'score', r.score, r.seconds + 's', 'combo', r.best, r.at.join(' ')); }
     console.log('idle', play('solo', 0, 0.5, 0, { idle: true }));
     for (const skill of [0.3, 1]) console.log('coop', skill, play('coop', 0, 0.6, skill));

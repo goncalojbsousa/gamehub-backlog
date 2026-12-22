@@ -35,11 +35,14 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: guardin
             await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
             await page.goto(BASE + '/g/immune-team/index.html', { waitUntil: 'load' }); await page.waitForTimeout(300); await layoutOk(page, 'home'); assert.deepEqual(rounds, []);
             await page.locator('.cta').click(); await layoutOk(page, 'playing'); assert.deepEqual(rounds, ['start']);
+            await page.waitForSelector('#chipFace svg', { state: 'attached' }); // Chip's hint: under the cell wall, clear of the net button
+            const hint = await page.evaluate(() => { const q = (id) => document.getElementById(id).getBoundingClientRect(), s = ImmuneTeamNow.state(), b = q('chipSays'), n = q('net0'); return { shown: b.width > 0, field: b.top >= s.wallY * innerHeight / s.H - 1, net: b.right <= n.left }; });
+            assert.deepEqual(hint, { shown: true, field: true, net: true });
             const { width: w, height: h } = size.viewport, [x0] = await heroes(page);
             await finger(page, 'pointerdown', 1, w * 0.5, h * 0.7); await finger(page, 'pointermove', 1, w * 0.72, h * 0.7); await page.waitForTimeout(500); assert.ok((await heroes(page))[0] > x0 + 4, 'the cell follows the finger'); await finger(page, 'pointerup', 1, w * 0.72, h * 0.7);
             await page.locator('#net0').dispatchEvent('pointerdown'); assert.equal(await page.evaluate(() => ImmuneTeamNow.state().nets.length), 1);
             await page.locator('#bPause').click(); await layoutOk(page, 'pause'); await page.locator('.sheet .plain').first().click(); await layoutOk(page, 'notebook'); await page.locator('.sheet .round').click();
-            await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); await page.waitForTimeout(600); await layoutOk(page, 'result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
+            await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); await page.waitForTimeout(600); await layoutOk(page, 'result'); await page.waitForSelector('.sheet .g9kc-result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
             await page.locator('.sheet .plain').click(); await page.locator('.two .plain').nth(0).click(); await layoutOk(page, 'team rules'); await page.locator('.cta').click(); await page.waitForTimeout(100); await layoutOk(page, 'team');
             const [a, b] = await heroes(page); assert.ok(a < b, 'player 1 on the left');
             await finger(page, 'pointerdown', 1, w * 0.25, h * 0.7); await finger(page, 'pointerdown', 2, w * 0.75, h * 0.7); await finger(page, 'pointermove', 1, w * 0.12, h * 0.7); await finger(page, 'pointermove', 2, w * 0.88, h * 0.7); await page.waitForTimeout(500);

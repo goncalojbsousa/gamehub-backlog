@@ -79,7 +79,7 @@ Người chơi là **đại thực bào**, có một **tương bào** bay bên c
 3. **Vòng xanh thì ăn được.** Chưa có vòng xanh thì trơn tuột: đại thực bào choáng một chút và mất chuỗi.
 4. **Ăn liền nhau thành chuỗi**, điểm nhân tới 5 lần, tương bào cũng bắn nhanh hơn.
 5. **Vi khuẩn để lâu thì tự chia đôi**, một lần. Virus không tự chia được.
-6. **Tung lưới** (nút tròn, phím E hoặc Space): giữ mọi con trong lưới 3 giây, 9 giây dùng lại được.
+6. **Gọi bạch cầu trung tính tung lưới** (nút tròn, phím E hoặc Space). Nó hiện ra giữa lưới, giữ mọi con trong lưới 3 giây, 9 giây dùng lại được.
 7. **Chi viện:** cứ ăn 12 con thì một bong bóng tới, luôn theo thứ tự Bổ thể (dán nhãn tất cả), Bạch cầu trung tính (đi ăn cùng), Tế bào gốc (hai tế bào tỉnh lại). Bong bóng chờ tới khi được chạm.
 8. **Hàng tế bào:** con nào lọt xuống thì một tế bào ngủ thiếp đi, mọi vi khuẩn khựng lại một giây. Tám tế bào ngủ hết thì lượt kết thúc.
 9. **Mỗi cơ quan** có ba đợt rồi một đàn lớn. Xong thì sang cơ quan kế: Phổi, Dạ dày và ruột, Thận, Gan, Tim, Não.
@@ -97,6 +97,10 @@ Người chơi là **đại thực bào**, có một **tương bào** bay bên c
 | Một người, cùng đội, đấu nhau | Giữ cả ba |
 | Huy chương theo giây | Điểm theo chuỗi và số tế bào còn tỉnh |
 
+### Chip trong trận
+
+Theo yêu cầu của phiên cha ngày 22/12/2026, Chip nhắc mẹo bằng một bong bóng nhỏ **dưới hàng tế bào**, không che sân và không chắn chạm. Bong bóng chỉ có trong ba lượt đầu, mỗi mẹo một lần, tự tắt sau khoảng 3 giây. Giới hạn này giữ đúng tài liệu 43 (lúc chơi chỉ thấy game, Chip chỉ gợi ý vài lượt đầu) và luật P15. Chip cũng có ở màn đầu, màn kết và ảnh bìa.
+
 ## 3. Lượt chơi và điểm
 
 - `round_start` khi bấm Chơi, `round_end` khi hàng tế bào ngủ hết, khi xong cả sáu cơ quan, hoặc khi bấm "Dừng ở đây và ghi điểm".
@@ -108,11 +112,13 @@ Người chơi là **đại thực bào**, có một **tương bào** bay bên c
 
 | Tay nghề máy | Màn dọc (0,5) | Màn ngang (1,6) |
 | --- | --- | --- |
-| 0 (vụng) | 5 cơ quan, 13.720 điểm, 11 phút | 4 cơ quan, 8.790 điểm, 9 phút |
-| 0,3 | 5 cơ quan, 14.050 điểm | 2 cơ quan, 3.440 điểm |
-| 0,6 | 6 cơ quan, 14.800 điểm | 4 cơ quan, 10.060 điểm |
-| 1 | 5 cơ quan, 13.930 điểm | 4 cơ quan, 8.770 điểm |
+| 0 (vụng) | 5 cơ quan, 14.380 điểm, 12 phút | 3 cơ quan, 6.460 điểm, 7 phút |
+| 0,3 | 6 cơ quan, 16.880 điểm | 4 cơ quan, 8.470 điểm |
+| 0,6 | 5 cơ quan, 15.160 điểm | 3 cơ quan, 6.090 điểm |
+| 1 | 5 cơ quan, 14.870 điểm | 4 cơ quan, 7.730 điểm |
 | Đứng yên | 0 cơ quan | (không đo) |
+
+Đấu nhau: qua 12 ván máy đấu máy, bên bảo vệ thắng 7, bên thả vi khuẩn thắng 5.
 
 Đọc bảng này cẩn thận: máy ngắm rất chuẩn nên cả "tay vụng" cũng giỏi hơn người mới, và điểm của máy **không tăng đều theo tay nghề**. Bảng chỉ cho thấy game không quá dễ hay không thể thắng. **Màn ngang khó hơn màn dọc**: diện tích sân bằng nhau nhưng phải chạy ngang xa hơn. Đã bù một phần (đi, bắn và tung lưới xa hơn), chưa hết.
 
@@ -150,7 +156,7 @@ Trong game có dòng "Đây là trò chơi, không phải lời khuyên y tế".
 Tự nhận xét:
 
 - **Được:** sáu nơi có màu và nền khác hẳn nhau; sáu con vi khuẩn, virus nhận ra được bằng dáng thật; luật "xanh thì ăn" thấy ngay.
-- **Còn yếu:** (1) khi đông, các con dán nhãn chồng lên nhau; (2) người chơi giỏi hay đứng ở mép trên nên nửa dưới sân trống; (3) trên máy tính, tế bào của hàng rào khá bẹt và cơ quan chỉ ló một phần; (4) Chip chỉ có ở ảnh bìa và màn kết; (5) chưa có người thật chơi thử.
+- **Còn yếu:** (1) khi đông, các con dán nhãn chồng lên nhau; (2) đã hạ vùng chơi xuống giữa sân, nhưng khoảng một phần ba dưới vẫn thoáng khi người chơi giữ tốt, đó là chỗ chạy về cứu; (3) trên máy tính, tế bào của hàng rào khá bẹt và cơ quan chỉ ló một phần; (4) chưa có người thật chơi thử.
 
 ## 7. Tên đề xuất
 

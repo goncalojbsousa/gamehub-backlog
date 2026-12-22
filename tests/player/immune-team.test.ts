@@ -20,7 +20,7 @@ const P = require('../../' + DIR + 'core.js') as {
     CELLS: number; AREA: number; SPLIT_AT: number; SIGNAL: number; DUEL_TIME: number; POWERS: string[]; GERMS: Record<string, { need: number; splits: boolean }>; ORGANS: { id: string; germs: string[]; boss: string }[];
     create(mode: string, organ: number, aspect: number): State; step(s: State, dt: number, inputs?: unknown): Event[]; next(s: State): boolean; awake(s: State): number; castNet(s: State, i: number): boolean; addGerm(s: State, type: string, x: number, y: number, o?: object): Germ; waves(o: number): unknown; fit(s: State, a: number): void; bot(s: State, i: number, skill: number, mem: object): unknown;
 };
-const X = require('../../' + DIR + 'text.js') as { TITLE: string[]; ORGANS: Record<string, { name: string[]; hero: string[]; fact: string[] }>; GERMS: Record<string, { name: string[]; kind: string[]; text: string[] }>; TEAM: Record<string, { name: string[]; text: string[] }>; HISTORY: [string, string[]][]; FINE: string[] };
+const X = require('../../' + DIR + 'text.js') as { TITLE: string[]; ORGANS: Record<string, { name: string[]; hero: string[]; fact: string[] }>; GERMS: Record<string, { name: string[]; kind: string[]; text: string[] }>; TEAM: Record<string, { name: string[]; text: string[] }>; TIPS: Record<string, string[]>; HISTORY: [string, string[]][]; FINE: string[] };
 /** A field with nothing coming, so one rule can be looked at alone. */
 const quiet = (mode = 'solo') => { const s = P.create(mode, 0, 0.62); s.rest = 1e9; return s; };
 const run = (s: State, sec: number, inputs?: unknown) => { const all: Event[] = []; for (let i = 0; i < sec * 60; i++) all.push(...P.step(s, 1 / 60, inputs)); return all; };
@@ -89,6 +89,10 @@ test('help comes in a fixed order, never by luck, and waits until it is touched'
         order.push(p.id); s.cells[0] = s.cells[1] = false; s.heroes[0].x = p.x; s.heroes[0].y = p.y; P.step(s, 1 / 60); assert.equal(s.powers.length, 0);
     }
     assert.deepEqual(order, P.POWERS); assert.equal(P.awake(s), P.CELLS, 'stem cells wake two cells');
+});
+
+test('the net belongs to the neutrophil, not to the macrophage', () => {
+    assert.match(X.TIPS.net[0], /bạch cầu trung tính/); assert.match(read(DIR + 'game.js'), /A\.put\(c, 'neutrophil', n\.x/); assert.match(read(SOURCES), /NET do bạch cầu trung tính/);
 });
 
 test('a net holds germs still and then rests', () => {
