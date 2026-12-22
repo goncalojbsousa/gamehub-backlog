@@ -6656,6 +6656,14 @@ const vi = {
         "Giám khảo chỉ thấy “Bài A”, “Bài B” cho tới khi so xong tất cả các cặp. Đổi cách chấm thì phải bấm Tính điểm lại.",
     "jam.ad.panel.pairs":
         "đã so {n} cặp",
+    "jam.award.first":
+        "Giải Nhất",
+    "jam.award.data":
+        "Người chơi thương nhất",
+    "jam.award.votes":
+        "Người chơi chọn",
+    "jam.award.judges":
+        "Giám khảo chọn",
 };
 
 export type TranslationKey = keyof typeof vi;

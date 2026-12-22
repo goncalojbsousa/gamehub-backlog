@@ -1104,5 +1104,61 @@
     "クリスマス・ゲームジャム 2026 の異なる {target} 本のゲームで 1 回ずつ遊び切ろう。",
     "크리스마스 게임잼 2026의 서로 다른 게임 {target}개에서 한 판씩 끝내세요.",
     "Completa un round in {target} giochi diversi del Game Jam di Natale 2026."
+  ],
+  "jam.award.first": [
+    "Giải Nhất",
+    "First prize",
+    "第一名",
+    "Primer premio",
+    "प्रथम पुरस्कार",
+    "الجائزة الأولى",
+    "Premier prix",
+    "Primeiro prêmio",
+    "Первое место",
+    "最優秀賞",
+    "1등상",
+    "Primo premio"
+  ],
+  "jam.award.data": [
+    "Người chơi thương nhất",
+    "Players’ favourite",
+    "玩家最爱",
+    "Favorito del público",
+    "खिलाड़ियों का पसंदीदा",
+    "المفضلة لدى اللاعبين",
+    "Coup de cœur des joueurs",
+    "Favorito dos jogadores",
+    "Любимица игроков",
+    "プレイヤー賞",
+    "플레이어가 가장 아낀 게임",
+    "Preferito dei giocatori"
+  ],
+  "jam.award.votes": [
+    "Người chơi chọn",
+    "Players’ choice",
+    "玩家之选",
+    "Elección de los jugadores",
+    "खिलाड़ियों की पसंद",
+    "اختيار اللاعبين",
+    "Choix des joueurs",
+    "Escolha dos jogadores",
+    "Выбор игроков",
+    "プレイヤーが選ぶ賞",
+    "플레이어의 선택",
+    "Scelta dei giocatori"
+  ],
+  "jam.award.judges": [
+    "Giám khảo chọn",
+    "Judges’ picks",
+    "评委之选",
+    "Elección del jurado",
+    "निर्णायकों की पसंद",
+    "اختيار لجنة التحكيم",
+    "Choix du jury",
+    "Escolha do júri",
+    "Выбор жюри",
+    "審査員賞",
+    "심사위원 선정",
+    "Scelta della giuria"
   ]
 }

@@ -12,7 +12,8 @@ import { cardImageUrl } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
 import { findSeasonalEvent } from '@/src/lib/events/seasonal';
 import { dayAfter, daysCounted, jamDate, jamMoment, jamRange } from '@/src/lib/jams/dates';
-import { JAMS, dailyOrder, findJam, gridVisible, jamPhase, minutesOf, vnDayOf, type JamPhase, type JamRules } from '@/src/lib/jams/rules';
+import { AWARD_KEYS, JAMS, awardOrder, dailyOrder, findJam, gridVisible, jamPhase, minutesOf, vnDayOf, type JamPhase, type JamRules } from '@/src/lib/jams/rules';
+import { jamResults, type JamResults } from '@/src/lib/jams/awards';
 import { jamPublic, type JamCard, type JamPublic } from '@/src/lib/jams/server';
 import { demoCards, jamDemoOn, jamNow } from '@/src/lib/jams/demo';
 import { jamCopy, type JamCopy, type JamOwnCopy } from './copy';
@@ -68,7 +69,11 @@ export default async function JamPage({ params }: PageProps) {
     const [c, data] = await Promise.all([jamCopy(locale), jamPublic(jam.slug, now)]);
     const view: JamPublic = data ?? { jam, published: false, active: 0, cards: [], showScores: false, judges: [] };
     const cards = demo && view.cards.length === 0 ? demoCards(jam.slug) : view.cards;
-    const phase = jamPhase(now, jam, view.published);
+    // The demo's results are published on their day.
+    const published = view.published || (demo && vnDayOf(now) >= jam.resultsOn);
+    const showScores = view.showScores || (published && demo);
+    const results = showScores ? await jamResults(jam.slug, now) : null;
+    const phase = jamPhase(now, jam, published);
     const t = serverT(locale);
     const href = (path: string) => localePath(path, locale);
     const full = view.active >= jam.maxEntries;
@@ -100,7 +105,7 @@ export default async function JamPage({ params }: PageProps) {
 
                 {showGrid ? (
                     <>
-                        <Grid c={c} jam={jam} cards={cards} day={vnDayOf(now)} showScores={view.showScores} locale={locale} t={t} />
+                        <Grid c={c} jam={jam} cards={cards} day={vnDayOf(now)} showScores={showScores} results={results} locale={locale} t={t} />
                         {/* Under the games: they come first, and only a finished one can be voted for. */}
                         {phase === 'play' && cards.length ? <JamVotePanel slug={jam.slug} words={c.vote} games={cards.map((g) => ({ id: g.id, title: g.title }))} signIn={t('nav.signIn')} /> : null}
                         <details className={`${BOX} mt-8`}>
@@ -321,10 +326,11 @@ function Rules({ c, own, both, href }: { c: JamCopy; own: JamOwnCopy; both: stri
     );
 }
 
-function Grid({ c, jam, cards, day, showScores, locale, t }: { c: JamCopy; jam: JamRules; cards: JamCard[]; day: string; showScores: boolean; locale: LocaleCode; t: ReturnType<typeof serverT> }) {
-    // Results day: by score (ranked first); before it, a new random order every day.
+function Grid({ c, jam, cards, day, showScores, results, locale, t }: { c: JamCopy; jam: JamRules; cards: JamCard[]; day: string; showScores: boolean; results: JamResults | null; locale: LocaleCode; t: ReturnType<typeof serverT> }) {
+    const awardsOf = (id: string) => results?.winners.find((w) => w.entryId === id)?.awards ?? [];
+    // Results day: the winners, then by score (ranked first); before it, a new random order every day.
     const ordered = showScores
-        ? [...cards].sort((a, b) => Number(b.ranked) - Number(a.ranked) || (b.finalScore ?? -1) - (a.finalScore ?? -1) || a.title.localeCompare(b.title, 'vi'))
+        ? awardOrder([...cards].sort((a, b) => Number(b.ranked) - Number(a.ranked) || (b.finalScore ?? -1) - (a.finalScore ?? -1) || a.title.localeCompare(b.title, 'vi')), (g) => awardsOf(g.id))
         : dailyOrder(cards, day);
     const genres = [...new Set(ordered.map((g) => g.category))].map((id) => ({ id, name: t(`play.category.${id}` as TranslationKey) || id }));
     const nf = new Intl.NumberFormat(locale);
@@ -367,12 +373,19 @@ function Grid({ c, jam, cards, day, showScores, locale, t }: { c: JamCopy; jam: 
                                     ) : null}
                                 </span>
                                 <span className="flex flex-1 flex-col gap-1 p-3">
+                                    {awardsOf(g.id).map((a) => (
+                                        <span key={a} className="self-start rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-stone-900 ring-1 ring-amber-400">
+                                            <span aria-hidden="true">🏆 </span>
+                                            {t(AWARD_KEYS[a])}
+                                        </span>
+                                    ))}
                                     <span className="line-clamp-2 font-bold leading-snug text-color_text">{g.title}</span>
                                     <span className="truncate text-xs text-color_text_sec">{fill(c.by, { studio: g.studio })}</span>
                                     {g.team.length ? <span className="truncate text-xs text-color_text_sec">{g.team.map((x) => `@${x}`).join(' ')}</span> : null}
                                     <span className="mt-auto flex flex-wrap gap-x-2 pt-1 text-xs font-semibold text-color_text_sec">
                                         <span>{fill(c.players, { n: nf.format(g.players) })}</span>
                                         {g.avgPlayMs > 0 ? <span>· {fill(c.avgTime, { n: minutesOf(g.avgPlayMs) })}</span> : null}
+                                        {results ? <span>· {fill(c.voteCount, { n: nf.format(results.votes[g.id] ?? 0) })}</span> : null}
                                     </span>
                                 </span>
                             </a>

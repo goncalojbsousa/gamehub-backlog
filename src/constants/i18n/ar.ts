@@ -6654,6 +6654,14 @@ const ar: Catalogue = {
         "لا يرى المحكّمون سوى «اللعبة A» و«اللعبة B» حتى ينهوا مقارنة كل الأزواج. بعد أي تغيير أعد حساب الدرجات.",
     "jam.ad.panel.pairs":
         "قارن {n} أزواج",
+    "jam.award.first":
+        "الجائزة الأولى",
+    "jam.award.data":
+        "المفضلة لدى اللاعبين",
+    "jam.award.votes":
+        "اختيار اللاعبين",
+    "jam.award.judges":
+        "اختيار لجنة التحكيم",
 };
 
 export default ar;

@@ -9,6 +9,7 @@ import { SITE_URL } from '@/src/lib/site';
 import { studioExpert, type StudioExpertView } from './expert';
 import { messageCounts } from './messages';
 import { waitingEtas } from './qa-queue';
+import type { JamAward } from '@/src/lib/jams/rules';
 import { canMessage, canResubmit, canWithdraw, failedGates, isStudioAge, parseQaGates, workingDaysBetween, type StudioSubmissionView, type SubmissionStatus } from './rules';
 
 export interface StudioUser {
@@ -75,6 +76,8 @@ export interface StudioView {
     signer: Partial<Declaration> | null;
     /** S7: locked briefs to quote on, soft-launch decisions, "changes needed" notes. */
     expert: StudioExpertView;
+    /** Doc 70 §6 · Awards of game jams, added by GET /api/studio. */
+    jamAwards?: Array<{ jam: string; award: JamAward; game: string }>;
 }
 
 export async function studiosOf(userId: string, now: Date = new Date()): Promise<StudioView[]> {

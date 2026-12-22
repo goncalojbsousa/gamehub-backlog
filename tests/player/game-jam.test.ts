@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { JAMS, JAM_CHRISTMAS_2026, JAM_TET_2027, dailyOrder, entryRefusal, findJam, gridVisible, homeJam, jamPath, jamPhase, jamScores, jamsShown, openJam, judgeAverage, percentRanks, scoresVisible, validJudgeScores, vnDayOf } from '../../src/lib/jams/rules';
+import { JAMS, JAM_CHRISTMAS_2026, JAM_TET_2027, awardOrder, jamAwards, winnersOnHome, dailyOrder, entryRefusal, findJam, gridVisible, homeJam, jamPath, jamPhase, jamScores, jamsShown, openJam, judgeAverage, percentRanks, scoresVisible, validJudgeScores, vnDayOf } from '../../src/lib/jams/rules';
 import { dayAfter, daysCounted, jamDate, jamMoment, jamRange } from '../../src/lib/jams/dates';
 import { TET_2027, findSeasonalEvent } from '../../src/lib/events/seasonal';
 import { computeDataBadges } from '../../src/lib/player/badges';
@@ -217,4 +217,36 @@ test('jam: wording has no prize money, no countdown, and writes "Chip" right', (
     for (const word of ['Bầu cua', 'lô tô', 'xóc đĩa', 'Lì xì ngẫu nhiên', 'ngoài hành tinh']) assert.ok(tet.includes(word), word);
     // Doc 73 §3: no gambling, no random gifts, nothing that asks or scores faith.
     for (const word of ['Cờ bạc', 'Quà ngẫu nhiên', 'đức tin', 'Kinh Thánh', 'Ma quỷ', 'ngoài hành tinh']) assert.ok(xmas.includes(word), word);
+});
+
+test('jam: the awards of §6 and §6a, the same for everyone', () => {
+    const e = (id: string, o: Partial<Parameters<typeof jamAwards>[0][number]> = {}) => ({ id, ranked: true, finalScore: null, metricsScore: null, judgeScore: null, themeScore: null, votes: 0, ...o });
+    const won = jamAwards([
+        e('a', { finalScore: 90, metricsScore: 70, judgeScore: 99, votes: 3 }),
+        e('b', { finalScore: 80, metricsScore: 95, judgeScore: 60 }),
+        e('c', { ranked: false, judgeScore: 88, votes: 9 }),
+        // Under 100 players: no data rank, still the judges' to pick.
+        e('d', { ranked: false, judgeScore: 85 }),
+        e('f', { finalScore: 50, metricsScore: 50, judgeScore: 80 }),
+        e('g', { finalScore: 40, metricsScore: 40, judgeScore: 79 }),
+    ]);
+    assert.deepEqual(Object.fromEntries(won), { a: ['first'], b: ['data'], c: ['votes'], d: ['judges'], f: ['judges'] });
+    // One game may hold several; nobody wins with nothing; ties go to the higher jam score, then the id.
+    assert.deepEqual(jamAwards([e('x', { finalScore: 1, metricsScore: 1, votes: 1 })]).get('x'), ['first', 'data', 'votes']);
+    assert.equal(jamAwards([e('x'), e('y', { ranked: false })]).size, 0);
+    assert.deepEqual([...jamAwards([e('z', { votes: 5 }), e('y', { votes: 5 }), e('x', { votes: 5, finalScore: 10 })])].filter(([, a]) => a.includes('votes')).map(([id]) => id), ['x']);
+    assert.deepEqual(awardOrder(['n', 'd', 'a'], (id) => won.get(id) ?? []), ['a', 'd', 'n']);
+});
+
+test('jam: winners stay on the home page 14 days (first) and 7 days (players), from the day the results are out', () => {
+    const j = JAM_CHRISTMAS_2026;
+    const winners = [{ id: 'j', awards: ['judges'] as const }, { id: 'v', awards: ['votes'] as const }, { id: 'f', awards: ['first'] as const }];
+    const on = (day: string, published = '2027-01-20') => winnersOnHome(vn(`${day}T12:00:00`), j, published, winners).map((w) => w.id);
+    assert.deepEqual(on('2027-01-22'), [], 'published early: still nothing before the results day');
+    assert.deepEqual(on('2027-01-23'), ['f', 'v']);
+    assert.deepEqual(on('2027-01-29'), ['f', 'v']);
+    assert.deepEqual(on('2027-01-30'), ['f']);
+    assert.deepEqual(on('2027-02-05'), ['f']);
+    assert.deepEqual(on('2027-02-06'), []);
+    assert.deepEqual(on('2027-02-06', '2027-01-25'), ['f'], 'published late: the days run from then');
 });

@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { MAX_STUDIOS_PER_USER, studioOpenSchema } from '@/src/lib/studio/rules';
 import { hashStudioCode } from '@/src/lib/studio/codes';
 import { requireStudioUser, studiosOf } from '@/src/lib/studio/server';
+import { prizesOfStudios } from '@/src/lib/jams/awards';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 import { enforceRateLimit } from '@/src/lib/gamification/http';
 
@@ -10,7 +11,13 @@ import { enforceRateLimit } from '@/src/lib/gamification/http';
 export async function GET() {
     const user = await requireStudioUser();
     if (user instanceof NextResponse) return user;
-    return NextResponse.json({ studios: await studiosOf(user.id) }, { headers: { 'Cache-Control': 'no-store' } });
+    const studios = await studiosOf(user.id);
+    const prizes = await prizesOfStudios(studios.map((s) => s.id));
+    const withAwards = studios.map((s) => ({
+        ...s,
+        jamAwards: prizes.filter((p) => p.winner.studioId === s.id).flatMap((p) => p.winner.awards.map((a) => ({ jam: p.jam.slug, award: a, game: p.winner.title }))),
+    }));
+    return NextResponse.json({ studios: withAwards }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 /** POST /api/studio {code, name, contactEmail} — E1: open a studio. The invite code is optional: every game is reviewed before players see it. */

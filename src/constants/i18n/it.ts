@@ -6654,6 +6654,14 @@ const it: Catalogue = {
         "I giudici vedono solo «Gioco A» e «Gioco B» finché non hanno confrontato tutte le coppie. Dopo una modifica, ricalcola i punteggi.",
     "jam.ad.panel.pairs":
         "{n} coppie confrontate",
+    "jam.award.first":
+        "Primo premio",
+    "jam.award.data":
+        "Preferito dei giocatori",
+    "jam.award.votes":
+        "Scelta dei giocatori",
+    "jam.award.judges":
+        "Scelta della giuria",
 };
 
 export default it;

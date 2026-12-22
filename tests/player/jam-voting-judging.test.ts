@@ -210,3 +210,33 @@ test('blind pairs: the server tells no name while the judge has a pair left', as
     assert.equal(end.history!.length, 3);
     for (const title of secrets.slice(0, 3)) assert.equal(JSON.stringify(end.history).split(title).length - 1, 2, `${title} was compared twice`);
 });
+
+test('awards: nothing until published, then the valid votes and the locked marks', async () => {
+    const { readJamResults } = await import('../../src/lib/jams/awards');
+    assert.equal(await readJamResults(JAM), null);
+    await db.exec(`set session_replication_role = replica;
+        update "JamEntry" set "factCheck" = 'PASS', ranked = true, "metricsScore" = 60, "finalScore" = 70, "judgeScore" = 80, "themeScore" = 80 where id = '${E1}';
+        update "JamEntry" set "factCheck" = 'NOT_NEEDED', ranked = false, "judgeScore" = 75, "themeScore" = 75 where id = '${E2}';
+        update "GameJam" set "scoredAt" = now(), "publishedAt" = now(), "publishedById" = '${ADMIN}' where slug = '${JAM}';
+        set session_replication_role = origin;`);
+    const results = (await readJamResults(JAM))!;
+    assert.deepEqual(results.winners.map((w) => [w.gameSlug, w.studio, w.awards]).sort(), [['st-one00001', 'Một', ['first', 'data', 'votes']], ['st-two00001', 'Hai', ['judges']]]);
+    assert.deepEqual(results.votes, { [E1]: 1 });
+    // A vote set aside does not count.
+    await db.exec(`set session_replication_role = replica; update "JamVote" set "voidedAt" = now(); set session_replication_role = origin;`);
+    assert.deepEqual((await readJamResults(JAM))!.votes, {});
+});
+
+test('private trial link: members and admins only, the build under review first', async () => {
+    const { privatePreview } = await import('../../src/lib/studio/private-preview');
+    const member = { id: OWNER, isAdmin: false };
+    assert.deepEqual(await privatePreview(S1, member), { title: 'Gói quà', url: 'https://a.example.com/' });
+    assert.equal(await privatePreview(S1, { id: PLAYER, isAdmin: false }), null, 'a player');
+    assert.equal(await privatePreview(S2, member), null, 'another studio');
+    assert.equal(await privatePreview('not-an-id', member), null);
+    assert.ok(await privatePreview(S2, { id: ADMIN, isAdmin: true }), 'QA');
+    await db.exec(`set session_replication_role = replica;
+        insert into "GameBuild"("submissionId", number, version, "changeNote", "playUrl", status) values ('${S1}', 1, '1.0', 'Bản đầu', 'https://a.example.com/v1/', 'CANCELLED'), ('${S1}', 2, '1.1', 'Thêm màn Noel', 'https://a.example.com/v2/', 'IN_QA');
+        set session_replication_role = origin;`);
+    assert.equal((await privatePreview(S1, member))?.url, 'https://a.example.com/v2/');
+});

@@ -6654,6 +6654,14 @@ const zh: Catalogue = {
         "评委比较完所有组合之前，只看到“游戏 A”和“游戏 B”。更改方式后需重新计算分数。",
     "jam.ad.panel.pairs":
         "已比较 {n} 组",
+    "jam.award.first":
+        "第一名",
+    "jam.award.data":
+        "玩家最爱",
+    "jam.award.votes":
+        "玩家之选",
+    "jam.award.judges":
+        "评委之选",
 };
 
 export default zh;

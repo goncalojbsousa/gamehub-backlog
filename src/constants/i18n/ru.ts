@@ -6654,6 +6654,14 @@ const ru: Catalogue = {
         "Пока судья не сравнит все пары, он видит только «Игра A» и «Игра B». После изменения посчитайте баллы заново.",
     "jam.ad.panel.pairs":
         "сравнено пар: {n}",
+    "jam.award.first":
+        "Первое место",
+    "jam.award.data":
+        "Любимица игроков",
+    "jam.award.votes":
+        "Выбор игроков",
+    "jam.award.judges":
+        "Выбор жюри",
 };
 
 export default ru;

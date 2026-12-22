@@ -6654,6 +6654,14 @@ const ja: Catalogue = {
         "審査員にはすべての組を比べ終えるまで「作品 A」「作品 B」とだけ表示されます。変更後は得点を計算し直してください。",
     "jam.ad.panel.pairs":
         "{n} 組比較済み",
+    "jam.award.first":
+        "最優秀賞",
+    "jam.award.data":
+        "プレイヤー賞",
+    "jam.award.votes":
+        "プレイヤーが選ぶ賞",
+    "jam.award.judges":
+        "審査員賞",
 };
 
 export default ja;

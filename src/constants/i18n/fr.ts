@@ -6654,6 +6654,14 @@ const fr: Catalogue = {
         "Les jurés ne voient que « Jeu A » et « Jeu B » tant qu’ils n’ont pas comparé toutes les paires. Après un changement, recalculez les scores.",
     "jam.ad.panel.pairs":
         "{n} paires comparées",
+    "jam.award.first":
+        "Premier prix",
+    "jam.award.data":
+        "Coup de cœur des joueurs",
+    "jam.award.votes":
+        "Choix des joueurs",
+    "jam.award.judges":
+        "Choix du jury",
 };
 
 export default fr;

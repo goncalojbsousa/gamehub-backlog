@@ -211,10 +211,16 @@ Không có migration mới.
 
 - **Chấm giấu tên (22/12/2026):** ban tổ chức chọn cho mỗi hội: chấm từng bài, so hai bài giấu tên, hoặc cả hai. Xem [tài liệu 79](79-cham-jam-giau-ten.md). Phần này có migration riêng.
 
+- **Link chơi thử riêng (§5):** `/studio/preview/<mã bài gửi>`, mở từ trang Studio (nút "Chơi thử riêng" và "Sao chép link chơi thử"). Chỉ thành viên studio và admin mở được; người khác thấy "không tìm thấy". Chạy bản đang chờ duyệt, rồi tới bản đang lên kệ. Link gốc của game nằm ở máy chủ của studio, nên ai có link gốc thì vẫn mở được.
+- **Giải (§6, §6a):** tự tính khi đã công bố và tới ngày kết quả, luật ở `jamAwards` trong `src/lib/jams/rules.ts`.
+  - Giải Nhất: điểm cuối cao nhất. Người chơi thương nhất: điểm số liệu cao nhất. Người chơi chọn: nhiều phiếu hợp lệ nhất. Một game có thể giữ cả ba.
+  - Giám khảo chọn: hai bài có điểm giám khảo cao nhất trong các bài **chưa có giải nào**, kể cả bài dưới 100 người chơi.
+  - Bằng nhau thì xét điểm cuối, điểm giám khảo, điểm chủ đề. Bài thắng bị admin ẩn thì rời trang, không bài nào thế chỗ.
+  - Hiện ở: lưới bài và kệ của hội (bài thắng đứng đầu, kèm số phiếu), thẻ đầu trang chủ (Giải Nhất 14 ngày, hai giải người chơi 7 ngày, tính từ ngày kết quả hiện ra), trang của game, trang Studio.
+
 ### Còn lại
 
-- **Link chơi thử riêng** (§5): chỉ thành viên studio mở được. Chưa có, trang chưa nhắc.
-- **Huy hiệu studio, thẻ trang chủ cho bài thắng giải, nhãn "Người chơi chọn"** trên trang kết quả: cần trước 23/01/2027.
+- **Một ngày thử thách ngày** cho Giải Nhất và Người chơi thương nhất, và **ưu tiên QA Launchpad**: admin làm bằng tay ở trang Thử thách ngày và Launchpad.
 - Phiếu từ **cùng một thiết bị**: hệ thống chưa lưu dấu thiết bị của tài khoản, nên admin xem theo ngày tạo tài khoản và số game đã chơi.
 
 ### Chỗ dễ sai

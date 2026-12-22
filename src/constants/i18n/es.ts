@@ -6654,6 +6654,14 @@ const es: Catalogue = {
         "El jurado solo ve «Juego A» y «Juego B» hasta comparar todas las parejas. Tras un cambio, vuelve a calcular la puntuación.",
     "jam.ad.panel.pairs":
         "{n} parejas comparadas",
+    "jam.award.first":
+        "Primer premio",
+    "jam.award.data":
+        "Favorito del público",
+    "jam.award.votes":
+        "Elección de los jugadores",
+    "jam.award.judges":
+        "Elección del jurado",
 };
 
 export default es;

@@ -13,8 +13,9 @@ import { localePath } from '@/src/lib/i18n/locale-path';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
 import { jamDate } from '@/src/lib/jams/dates';
-import { dailyOrder, gridVisible, jamPath, jamPhase, jamsShown, vnDayOf, type JamPhase, type JamRules } from '@/src/lib/jams/rules';
+import { AWARD_KEYS, awardOrder, dailyOrder, gridVisible, jamPath, jamPhase, jamsShown, vnDayOf, type JamPhase, type JamRules } from '@/src/lib/jams/rules';
 import { jamPublic } from '@/src/lib/jams/server';
+import { jamResults } from '@/src/lib/jams/awards';
 import { demoCards, jamDemoOn, jamNow } from '@/src/lib/jams/demo';
 
 /** The shelves on now: every jam (`/events`), or only the one of a season's event page. */
@@ -37,7 +38,10 @@ async function JamShelf({ jam, locale }: { jam: JamRules; locale: LocaleCode }) 
     const phase = jamPhase(now, jam, data?.published ?? false);
     const t = serverT(locale);
     const cards = demo && !data?.cards.length ? demoCards(jam.slug) : (data?.cards ?? []);
-    const games = gridVisible(phase) ? dailyOrder(cards, vnDayOf(now)).slice(0, 8) : [];
+    // Results day on: the winners lead the shelf, the judges' picks among them.
+    const winners = (await jamResults(jam.slug, now))?.winners ?? [];
+    const awardsOf = (g: { id: string }) => winners.find((w) => w.entryId === g.id)?.awards ?? [];
+    const games = gridVisible(phase) ? awardOrder(dailyOrder(cards, vnDayOf(now)), awardsOf).slice(0, 8) : [];
     const lead: Record<JamPhase, readonly [TranslationKey, string]> = {
         soon: ['jam.card.wait', jam.playStartsOn],
         open: (data?.active ?? 0) >= jam.maxEntries ? ['jam.card.full', jam.playStartsOn] : ['jam.card.open', jam.closesAt],
@@ -76,6 +80,7 @@ async function JamShelf({ jam, locale }: { jam: JamRules; locale: LocaleCode }) 
                             <a href={localePath(playHref(g.gameSlug, g.title), locale)} className="group block overflow-hidden rounded-lg border border-border_detail bg-color_main hover:bg-color_hover">
                                 <GameCover title={g.title} src={cardImageUrl(g.image, 320)} width={176} height={132} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
                                 <span className="block p-2">
+                                    {awardsOf(g)[0] ? <span className="mb-0.5 block truncate text-xs font-bold text-amber-800 dark:text-amber-300">🏆 {t(AWARD_KEYS[awardsOf(g)[0]])}</span> : null}
                                     <span className="line-clamp-1 text-sm font-bold text-color_text">{g.title}</span>
                                     <CreditLine game={{ url: '', studio: g.studio }} />
                                     <span className="block truncate text-xs text-color_text_sec">{t('jam.card.players', { n: nf.format(g.players) })}</span>
