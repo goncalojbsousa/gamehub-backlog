@@ -6348,6 +6348,8 @@ const vi = {
         "Chip Tranh Ô Số",
     "owngame.g9k-pond-drop.title":
         "Chip Soi Giọt Nước Màu",
+    "owngame.g9k-molecule-lab.title":
+        "Chip Ghép Phân Tử",
     "home.shelf.updated":
         "Có bản mới cho bạn",
     "home.updated.badge":
@@ -6664,6 +6666,10 @@ const vi = {
         "Người chơi chọn",
     "jam.award.judges":
         "Giám khảo chọn",
+    "owngame.g9k-leaf-cell.title":
+        "Chip Thăm Tế Bào Lá",
+    "owngame.g9k-nerve-path.title":
+        "Chip Nối Đường Thần Kinh",
     "owngame.g9k-heart-beat.title":
         "Chip Hoà Cùng Nhịp Đập",
 };

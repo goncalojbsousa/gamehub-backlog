@@ -6346,6 +6346,8 @@ const it: Catalogue = {
         "Chip: griglia segreta",
     "owngame.g9k-pond-drop.title":
         "Chip osserva la goccia colorata",
+    "owngame.g9k-molecule-lab.title":
+        "Chip costruisce molecole",
     "home.shelf.updated":
         "Aggiornati per te",
     "home.updated.badge":
@@ -6662,6 +6664,10 @@ const it: Catalogue = {
         "Scelta dei giocatori",
     "jam.award.judges":
         "Scelta della giuria",
+    "owngame.g9k-leaf-cell.title":
+        "Chip visita una cellula della foglia",
+    "owngame.g9k-nerve-path.title":
+        "Chip e il percorso dei nervi",
     "owngame.g9k-heart-beat.title":
         "Chip a ritmo di cuore",
 };
