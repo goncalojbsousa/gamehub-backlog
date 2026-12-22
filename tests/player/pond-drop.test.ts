@@ -590,7 +590,7 @@ test('papers: the first is always a letter, a rewrite never lowers it, and they 
     const bad = JSON.parse(PP.save(s, 1)); bad.papers = { hunt: { rank: 9, notes: ['didinium.seen', 'amoeba.seen'], end: 'short', day }, size: { rank: 3, notes: ['x', 'y'], end: 'full', day }, nope: 1 };
     assert.deepEqual(Object.entries(PP.load(JSON.stringify(bad)).papers).map(([k, v]) => k + v.rank), ['hunt1']);
     const old = JSON.parse(PP.save(s, 1)); delete old.papers; assert.deepEqual(PP.load(JSON.stringify(old)).papers, {});
-    assert.match(X.HISTORY.leeuwenhoek.did[0], /Ông công bố bằng cách viết thư gửi Hội Hoàng gia/);
+    assert.match(X.HISTORY.leeuwenhoek.did[0], /Ông viết thư gửi Hội Hoàng gia Anh; thư được dịch và in năm 1677/);
 });
 
 test('papers: only pages really seen can be used, and nothing opens too early', () => {

@@ -240,14 +240,14 @@ Tab "Bài viết" trong sổ quan sát, mở khi đã thấy 10 trong 40 đặc 
 | Câu hỏi | Bằng chứng | Kết luận đầy đủ |
 | --- | --- | --- |
 | Không có chân, tảo lục và trùng giày di chuyển bằng gì? | Tảo lục chỉ có một tế bào, quang hợp và bơi bằng hai roi.<br>Trùng giày chỉ là một tế bào nhưng có hàng nghìn lông bơi. | Tảo lục bơi bằng hai roi, còn trùng giày bơi bằng hàng nghìn lông bơi. |
-| Có phải lúc nào cũng cần hai con mới có con mới không? | Vi khuẩn phân đôi: một tế bào tách thành hai.<br>Ở nhiều loài luân trùng, con cái đẻ trứng nở thành con cái mà không cần con đực. | Không. Có nhóm phân đôi, và ở nhiều loài luân trùng, con cái đẻ con không cần con đực. |
+| Có phải lúc nào cũng cần hai con mới có con mới không? | Vi khuẩn phân đôi: một tế bào tách thành hai.<br>Ở nhiều loài luân trùng, con cái đẻ trứng nở thành con cái mà không cần con đực. | Không. Có nhóm phân đôi, và ở nhiều loài luân trùng, con cái đẻ trứng nở ra con cái mà không cần con đực. |
 | Điểm mắt giúp gì cho trùng roi xanh? | Điểm mắt che bớt ánh sáng cho phần cảm nhận sáng ở gần gốc roi.<br>Trùng roi xanh quang hợp khi có ánh sáng. | Điểm mắt giúp nó tìm hướng có ánh sáng, và nó dùng ánh sáng để quang hợp. |
 | Vì sao vi khuẩn lam Anabaena sống được ở nước thiếu đạm? | Khi nước thiếu đạm, vài tế bào dị hình trong chuỗi lấy nitơ từ không khí.<br>Vi khuẩn lam sống thành chuỗi và quang hợp. | Vài tế bào dị hình lấy nitơ từ không khí cho chuỗi, còn các tế bào khác quang hợp. |
 | Thể thực khuẩn có tự nhân lên một mình được không? | Thể thực khuẩn nhân lên bên trong vi khuẩn, rồi vi khuẩn vỡ ra.<br>Sợi đuôi của phage T4 nhận ra bề mặt của vi khuẩn chủ. | Không. Nó phải nhận ra vi khuẩn chủ rồi nhân lên ở bên trong. |
 | Vì sao trùng giày ít đi khi có Didinium? | Didinium săn trùng giày, kể cả con to hơn chính nó.<br>Didinium phóng sợi cực nhỏ làm tê liệt con mồi. Hết mồi, nó có thể kết bào nang để chờ. | Didinium làm tê liệt và ăn trùng giày. Bị ăn nhanh hơn sinh ra thì trùng giày ít đi. |
-| Sinh vật nhiều tế bào có luôn dài hơn sinh vật một tế bào không? | Luân trùng Philodina có nhiều tế bào, dài 350–400 µm khi duỗi thẳng.<br>Amip chỉ có một tế bào, dài khoảng 500 µm khi đang bò. | Không. Amip chỉ có một tế bào mà dài hơn luân trùng có nhiều tế bào. |
+| Sinh vật nhiều tế bào có luôn dài hơn sinh vật một tế bào không? | Luân trùng Philodina có nhiều tế bào, dài 350–400 µm khi duỗi thẳng.<br>Amip chỉ có một tế bào, dài khoảng 500 µm khi đang bò. | Không. Amip chỉ có một tế bào mà khi bò có thể dài khoảng 500 µm, hơn luân trùng Philodina có nhiều tế bào (350–400 µm). |
 | Khi hết nước hoặc hết mồi, sinh vật tí hon có luôn chết ngay không? | Khi khô dần, nhiều loài gấu nước co lại, mất gần hết nước và gần như ngừng hoạt động sống.<br>Didinium phóng sợi cực nhỏ làm tê liệt con mồi. Hết mồi, nó có thể kết bào nang để chờ. | Không. Nhiều loài gấu nước co lại khi khô dần, và Didinium có thể kết bào nang khi hết mồi. |
-| Lai hai giống tảo có tạo ra bản gen mới không? | Lai hai giống tảo: với mỗi gen, con nhận bản của một trong hai bên.<br>Đột biến xảy ra ngẫu nhiên khi bộ gen được sao chép. | Lai trộn lại các bản gen đã có. Bản gen mới đến từ đột biến. |
+| Lai hai giống tảo có tạo ra bản gen mới không? | Lai hai giống tảo: với mỗi gen, con nhận bản của một trong hai bên.<br>Đột biến xảy ra ngẫu nhiên khi bộ gen được sao chép. | Lai chủ yếu trộn lại các bản gen đã có. Bản gen mới phần lớn bắt đầu từ đột biến. |
 
 ## 4. Nhịp chơi
 
