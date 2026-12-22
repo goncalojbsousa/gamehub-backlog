@@ -56,6 +56,8 @@
         leaf: { name: ['Lá mục', 'Dead leaves'], who: ['Vi khuẩn', 'Bacteria'] },
         air: { name: ['Nhiều oxy', 'Oxygen'], who: ['Thợ săn', 'Big hunters'] },
     };
-    root.PondText = { SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
+    // The odds in core.js are far kinder than nature: said on every pause card and in the notebook.
+    var ODDS_NOTE = ['Trong game, đột biến có lợi được tăng lên cho dễ chơi. Ngoài đời, phần lớn đột biến là trung tính hoặc có hại, đột biến có lợi rất hiếm.', 'In this game helpful mutations are made more common so that it is fun to play. In nature most mutations are neutral or harmful, and helpful ones are very rare.'];
+    root.PondText = { ODDS_NOTE: ODDS_NOTE, SPECIES: SPECIES, GENERAL: GENERAL, HABITATS: HABITATS, ENVS: ENVS };
     if (typeof module !== 'undefined' && module.exports) module.exports = root.PondText;
 })(typeof window !== 'undefined' ? window : globalThis);

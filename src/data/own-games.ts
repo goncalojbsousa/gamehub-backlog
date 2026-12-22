@@ -16,7 +16,7 @@ import type { PlayComboGame } from './playcombo';
  * 'g9k-chip-courier' in 20270121110000_own_game_chip_courier (docs/nghiep-vu/59-chip-giao-hang.md),
  * 'g9k-chip-taxi-puzzle' in 20270121100000_own_game_chip_taxi_puzzle (docs/nghiep-vu/60-chip-taxi-xep-xe.md),
  * 'g9k-forest-reveal' and 'g9k-grid-reveal' in 20270122100000_own_games_reveal (docs/nghiep-vu/65-game-to-hien-hinh.md),
- * 'g9k-pond-drop' in 20270123100000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md).
+ * 'g9k-pond-drop' in 20261222140000_own_game_pond_drop (docs/nghiep-vu/74-pond-drop.md).
  */
 export const ownGames: PlayComboGame[] = [
     {

@@ -247,7 +247,7 @@
     function pause() {
         write();
         var b = el('div', 'btns'); b.appendChild(button('plain', T('Sổ quan sát', 'Notebook'), book)); b.appendChild(button('plain', T('Nuôi lại từ đầu', 'Start all over'), wipe));
-        open([line('', 'h1', T('Tạm dừng', 'Paused')), line('sub', 'p', T('Tiến trình đã lưu trên máy này. Khi bạn vắng, giọt nước vẫn sống với nửa tốc độ, tính tối đa 8 giờ.', 'Your progress is saved on this device. While you are away the drop lives on at half speed, for up to 8 hours.')), know(), button('cta', T('Chơi tiếp', 'Continue'), close), b]);
+        open([line('', 'h1', T('Tạm dừng', 'Paused')), line('sub', 'p', T('Tiến trình đã lưu trên máy này. Khi bạn vắng, giọt nước vẫn sống với nửa tốc độ, tính tối đa 8 giờ.', 'Your progress is saved on this device. While you are away the drop lives on at half speed, for up to 8 hours.')), know(), line('fine', 'p', tx(X.ODDS_NOTE)), button('cta', T('Chơi tiếp', 'Continue'), close), b]);
     }
     $('bPause').onclick = pause;
     function wipe() {
@@ -262,7 +262,7 @@
             if (state.seenTraits[s.id]) { d.appendChild(line('', 'b', tx(t.trait))); d.appendChild(line('', 'p', tx(t.traitFact))); } k.appendChild(d); list.appendChild(k);
         });
         var head = el('div', 'head', '<h1>' + T('Sổ quan sát', 'Notebook') + '</h1>'), c = button('round', SVG.close, pause); c.setAttribute('aria-label', T('Đóng', 'Close')); head.appendChild(c);
-        open([head, list, line('fine', 'p', T('Hình vẽ cách điệu: sinh vật thật không có khuôn mặt như vậy và kích thước không theo tỉ lệ. Luật chơi là mô hình đơn giản.', 'The drawings are stylised: real microbes have no such faces and sizes are not to scale. The rules are a simple model.')), button('cta', T('Chơi tiếp', 'Continue'), close)]);
+        open([head, list, line('fine', 'p', tx(X.ODDS_NOTE)), line('fine', 'p', T('Hình vẽ cách điệu: sinh vật thật không có khuôn mặt như vậy và kích thước không theo tỉ lệ. Luật chơi là mô hình đơn giản.', 'The drawings are stylised: real microbes have no such faces and sizes are not to scale. The rules are a simple model.')), button('cta', T('Chơi tiếp', 'Continue'), close)]);
     }
     function welcome(got) { open([line('', 'h1', T('Giọt nước vẫn sống', 'The drop lived on')), line('big', 'div', '+' + short(got.amount)), line('sub', 'p', T('sinh khối trong ', 'biomass in ') + span(got.seconds) + T(' bạn vắng', ' away') + (got.capped ? T(' (tính tối đa 8 giờ)', ' (8 hours at most)') : '')), know(), button('cta', T('Chơi tiếp', 'Continue'), close)]); }
 
@@ -286,7 +286,7 @@
     }
 
     // ─── The clock ───────────────────────────────────────────────────────────
-    function geneIdle() { var o = P.ODDS; return P.groups(state) < 5 ? T('Nuôi đủ 5 đàn để thấy đột biến', 'Raise 5 groups to see mutations') : T('Đột biến: ', 'Mutation: ') + '<em class="good">' + T('lợi ', 'helps ') + o.good * 100 + '%</em> · <em class="neutral">' + T('trung tính ', 'neutral ') + o.neutral * 100 + '%</em> · <em class="bad">' + T('hại ', 'harms ') + o.bad * 100 + '%</em>'; }
+    function geneIdle() { var o = P.ODDS; return P.groups(state) < 5 ? T('Nuôi đủ 5 đàn để thấy đột biến', 'Raise 5 groups to see mutations') : T('Trong game: ', 'In this game: ') + '<em class="good">' + T('lợi ', 'helps ') + o.good * 100 + '%</em> · <em class="neutral">' + T('trung tính ', 'neutral ') + o.neutral * 100 + '%</em> · <em class="bad">' + T('hại ', 'harms ') + o.bad * 100 + '%</em>'; }
     function frame(now) {
         requestAnimationFrame(frame);
         if (document.hidden) return;

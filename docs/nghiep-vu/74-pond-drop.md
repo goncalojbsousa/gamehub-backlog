@@ -44,7 +44,7 @@ Người chơi nuôi một giọt nước ao dưới kính hiển vi. Mười lo
    - Thiếu mồi: thợ săn làm ít đi theo tỉ lệ. Không loài nào chết.
    - Đủ mồi: loài bị ăn được thêm tới 50%, vì dưỡng chất quay lại nước.
 4. **Chọn môi trường:** Nắng, Lá mục hoặc Nhiều oxy. Nhóm hợp môi trường được ×1,5 ngay.
-5. **Đột biến** đến khi thanh thế hệ đầy; càng nhiều đàn thì càng nhanh. Xác suất luôn hiện trên màn hình: **lợi 20%, trung tính 50%, hại 30%**.
+5. **Đột biến** đến khi thanh thế hệ đầy; càng nhiều đàn thì càng nhanh. Xác suất luôn hiện trên màn hình: **lợi 20%, trung tính 50%, hại 30%** (tăng lên cho dễ chơi, xem mục 5).
    - Lợi: lan ra cả nhóm đang hợp môi trường, ×1,15 cho tới hết giọt.
    - Trung tính: chỉ một tế bào đổi màu.
    - Hại: tế bào đó biến mất, người chơi không mất gì.
@@ -116,7 +116,9 @@ Năm câu chung:
 
 - **Tỉ lệ 2 mồi cho 1 thợ săn** là luật chơi. Ngoài đời tỉ lệ khác và thay đổi theo loài.
 - **Mỗi thợ săn chỉ có một loại mồi.** Ngoài đời trùng giày, amip, luân trùng ăn nhiều thứ.
-- **Xác suất 20/50/30** là luật chơi. Ngoài đời đột biến có lợi hiếm hơn rất nhiều.
+- **Xác suất 20/50/30** là luật chơi, sai xa thực tế. Ngoài đời phần lớn đột biến là trung tính hoặc có hại, đột biến có lợi rất hiếm.
+  - Game nói thẳng điều này ở thẻ tạm dừng và sổ quan sát. Dòng xác suất trên màn chơi mở đầu bằng "Trong game".
+  - Vì sao không hạ tỉ lệ rồi tăng số đột biến: một giọt có khoảng 20–30 đột biến. Để 1% mà vẫn được 5–6 đột biến có lợi thì cần khoảng 500 đột biến mỗi giọt, tức gần một cái mỗi giây. Người chơi sẽ không còn thấy từng đột biến lan ra hay biến mất, là điều game muốn cho thấy.
 - **Đột biến có lợi lan ra cả nhóm loài.** Ngoài đời nó chỉ lan trong một quần thể cùng loài.
 - **Thể thực khuẩn nằm chung nhóm với thợ săn** về luật. Chữ trong game dùng "lây vào" và "vật chủ".
 - **Vi khuẩn và thợ săn hợp môi trường nào** (lá mục, nhiều oxy) là chia nhóm cho dễ chơi.
@@ -129,7 +131,7 @@ Năm câu chung:
 - Toàn bộ dưới 250 KB kể cả font, không gọi mạng ngoài.
 - Máy yếu: tự giảm độ phân giải trước, rồi giảm số con vật.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; 10 bản dịch ngoài Việt và Anh chưa có người bản ngữ đọc lại.
-- Migration `20270123100000_own_game_pond_drop`: một dòng `GameCuration`. Áp lên Supabase sau khi chủ dự án duyệt.
+- Migration `20261222140000_own_game_pond_drop`: một dòng `GameCuration`. Áp lên Supabase sau khi chủ dự án duyệt.
 
 ## 7. Cổng 2: giao diện
 

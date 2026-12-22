@@ -37,7 +37,7 @@
     var RECYCLE = 0.5;        // prey of well-fed hunters: +50% (nutrients come back faster)
     var ENV_BOOST = 1.5;      // the chosen condition helps its group at once
     var ADAPT = 1.15;         // each helpful mutation that spread: x1.15 for that group
-    var ODDS = { good: 0.2, neutral: 0.5, bad: 0.3 }; // shown to the player as they are
+    var ODDS = { good: 0.2, neutral: 0.5, bad: 0.3 }; // shown as they are; helpful ones are far rarer in nature (text.js ODDS_NOTE)
     var MILESTONES = [10, 25, 50, 100, 150, 200, 300, 400];
     var TRAIT_AT = 10;        // groups needed before the species' own trait can evolve
     var TRAIT_COST = 40;      // times the base cost

@@ -24,7 +24,7 @@ const P = require('../../' + DIR + 'core.js') as {
     buy(s: State, id: string, n: number): boolean; buyTrait(s: State, id: string): boolean; mutate(s: State, r: () => number): Event; step(s: State, dt: number, r: () => number): Event[]; tap(s: State, r: () => number): { value: number };
     away(s: State, sec: number): { seconds: number; amount: number; capped: boolean }; canPack(s: State): boolean; cystsFor(s: State): number; score(s: State): number; pack(s: State): { score: number; cysts: number; record: boolean } | null; start(s: State, id: string): void; load(t: string | null): State | null; save(s: State, now: number): string;
 };
-const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][] };
+const X = require('../../' + DIR + 'text.js') as { SPECIES: Record<string, Record<'name' | 'role' | 'fact' | 'trait' | 'traitFact', [string, string]>>; GENERAL: [string, string][]; ODDS_NOTE: [string, string] };
 const half = () => 0.5;
 
 test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls and 12 names', () => {
@@ -44,7 +44,7 @@ test('Giọt Nước Ao is in the catalogue with page, cover, skills, controls a
 });
 
 test('one migration: shelf, all ages, score SDK, higher is better', () => {
-    const sql = read('prisma/migrations/20270123100000_own_game_pond_drop/migration.sql');
+    const sql = read('prisma/migrations/20261222140000_own_game_pond_drop/migration.sql');
     assert.match(sql, /\('g9k-pond-drop', 'SHELF', 'ALL', 'LOGIC', 'MATH', 'DESC', true\)/);
     assert.match(sql, /ON CONFLICT \("gameSlug"\) DO NOTHING/);
 });
@@ -127,6 +127,16 @@ test('mutation: the odds add up to 1, are what happens, and only helpful ones sp
     assert.ok(Math.abs(s.mutations.bad / 20_000 - P.ODDS.bad) < 0.02);
     assert.equal(s.adapt.sun, s.mutations.good);
     assert.equal(s.adapt.leaf + s.adapt.air, 0);
+});
+
+test('the player is told that helpful mutations are far rarer in nature, on the pause card and in the notebook', () => {
+    assert.match(X.ODDS_NOTE[0], /Trong game.*Ngoài đời.*đột biến có lợi rất hiếm/);
+    assert.match(X.ODDS_NOTE[1], /In nature.*very rare/);
+    const js = read(DIR + 'game.js');
+    for (const f of ['pause', 'book']) {
+        const at = js.indexOf(`function ${f}(`);
+        assert.match(js.slice(at, js.indexOf('\n    function ', at + 5)), /X\.ODDS_NOTE/, f);
+    }
 });
 
 test('buying: the shown price is what is paid, the most one can buy is affordable, no overspending', () => {
