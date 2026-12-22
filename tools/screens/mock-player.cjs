@@ -30,7 +30,9 @@ const journey = (done, percent) => ({
 
 /** Open the page as a registered guest whose journey is at `done` stages, `percent` into the next; `over` replaces fields of the two answers. */
 async function open(browser, base, route, [w, h], dark, done, percent, over = {}) {
-    const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light' });
+    // serviceWorkers: 'block', as in tests/mobile/moments.test.mjs: once public/sw.js claims the page, WebKit
+    // no longer hands its requests to page.route, and the answers below never reach the page after a reload.
+    const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light', serviceWorkers: 'block' });
     const errors = [];
     // WebKit reports a fetch cut short by the reload below as "… due to access control checks"; the app
     // catches it, and the phone tests filter it the same way (tests/mobile/mobile.test.mjs).
