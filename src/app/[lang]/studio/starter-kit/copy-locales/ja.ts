@@ -4,7 +4,6 @@ const ja: StarterKitCopy = {
     title: 'スタジオ向けスターターキット',
     lead: 'Game9K SDK を組み込み済みの小さな HTML5 ゲームです。スマホでもノートパソコンでもすぐに動きます。ダウンロードして自分のゲームに作り変え、送ってください。',
     download: 'キットをダウンロード (.zip)',
-    source: 'GitHub でコードを見る',
     fileNote: '50 kB 未満、MIT ライセンス、無料。ログインは不要です。',
     calls: [
         '読み込みの進み具合を伝える',

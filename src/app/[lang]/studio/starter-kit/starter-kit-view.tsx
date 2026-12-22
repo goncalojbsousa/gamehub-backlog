@@ -13,7 +13,6 @@ import { Band, Checklist, Hero, Icon, SectionHead, Steps, ui } from '@/src/compo
 import { useStarterKitCopy } from './copy';
 
 const ZIP_URL = '/downloads/game9k-starter-kit.zip';
-const SOURCE_URL = 'https://github.com/xuankhanh1612/gamehub-backlog/tree/main/kits/starter-html5';
 const HOST_URL = '/kits/starter-html5/host.html';
 
 /** The calls already wired into the sample, with what each one tells Game9K. */
@@ -29,10 +28,6 @@ export function StarterKitView() {
                     <a href={ZIP_URL} download className={ui.accent}>
                         <Icon name="download" />
                         {k.download}
-                    </a>
-                    <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className={ui.onBand}>
-                        <Icon name="external" className="h-4 w-4" />
-                        {k.source}
                     </a>
                 </div>
                 <p className="mt-3 text-[15px] text-sui-mute">{k.fileNote}</p>

@@ -4,7 +4,6 @@ const ko: StarterKitCopy = {
     title: '스튜디오용 스타터 키트',
     lead: 'Game9K SDK가 이미 연결된 작은 HTML5 게임으로, 휴대폰과 노트북에서 바로 실행됩니다. 내려받아 나만의 게임으로 바꾼 뒤 보내 주세요.',
     download: '키트 다운로드 (.zip)',
-    source: 'GitHub에서 코드 보기',
     fileNote: '50 kB 미만, MIT 라이선스, 무료. 로그인이 필요 없습니다.',
     calls: [
         '로딩 진행률 알림',
