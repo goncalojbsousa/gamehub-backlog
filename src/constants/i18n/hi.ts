@@ -6680,6 +6680,8 @@ const hi: Catalogue = {
         "Chip कार्बन शृंखला जोड़े",
     "owngame.g9k-immune-team.title":
         "Chip और श्वेत कोशिका टीम",
+    "owngame.g9k-organ-tank.title":
+        "Chip और नन्हा टैंक",
 };
 
 export default hi;

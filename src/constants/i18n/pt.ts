@@ -6680,6 +6680,8 @@ const pt: Catalogue = {
         "Chip une cadeias de carbono",
     "owngame.g9k-immune-team.title":
         "Chip e a equipe dos glóbulos brancos",
+    "owngame.g9k-organ-tank.title":
+        "Chip e o tanque minúsculo",
 };
 
 export default pt;

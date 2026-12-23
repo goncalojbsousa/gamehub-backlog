@@ -6680,6 +6680,8 @@ const ar: Catalogue = {
         "Chip يبني سلاسل الكربون",
     "owngame.g9k-immune-team.title":
         "Chip وفريق الخلايا البيضاء",
+    "owngame.g9k-organ-tank.title":
+        "Chip والدبابة الصغيرة",
 };
 
 export default ar;

@@ -6680,6 +6680,8 @@ const ru: Catalogue = {
         "Chip собирает углеродные цепи",
     "owngame.g9k-immune-team.title":
         "Chip и команда белых клеток",
+    "owngame.g9k-organ-tank.title":
+        "Chip и крошечный танк",
 };
 
 export default ru;

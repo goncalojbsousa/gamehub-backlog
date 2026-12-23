@@ -38,7 +38,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-pea-garden' in 20270123084000_own_game_pea_garden (docs/nghiep-vu/84-pea-garden.md),
  * 'g9k-meal-journey' in 20261222180600_own_game_meal_journey (docs/nghiep-vu/86-meal-journey.md),
  * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
- * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md).
+ * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
+ * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -307,6 +308,14 @@ export const ownGames: OwnGame[] = [
         description: 'Điều khiển đại thực bào bảo vệ phổi, dạ dày, thận, gan, tim, não: kháng thể dán nhãn vi khuẩn, bạn ăn thật nhanh thành chuỗi. Chơi một mình, hai người cùng đội hoặc đấu nhau trên một máy. Immune system defense, 2 player.',
         category: 'arcade',
     },
+    {
+        id: 'g9k-organ-tank',
+        title: 'Chip Và Xe Tăng Tí Hon',
+        url: '/g/organ-tank/index.html',
+        image: '/g/covers/organ-tank.png',
+        description: 'Lái xe tăng tưởng tượng cùng Chip trong phổi, dạ dày, thận, gan, tim, não: bắn vi khuẩn, dựng khiên chặn đường, gọi hàng phòng thủ thật của cơ quan. Một mình, hai người cùng đội hoặc đấu nhau trên một máy. Tiny tank defense, 2 player.',
+        category: 'arcade',
+    },
 ];
 
 /**
@@ -406,6 +415,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-meal-journey': ['LOGIC', 'REFLEX'],
     'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
+    'g9k-organ-tank': ['REFLEX', 'LOGIC'],
 };
 
 /**

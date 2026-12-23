@@ -6680,6 +6680,8 @@ const ko: Catalogue = {
         "Chip 탄소 사슬 잇기",
     "owngame.g9k-immune-team.title":
         "Chip과 백혈구 팀",
+    "owngame.g9k-organ-tank.title":
+        "Chip과 꼬마 탱크",
 };
 
 export default ko;

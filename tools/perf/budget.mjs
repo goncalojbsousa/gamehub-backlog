@@ -39,7 +39,9 @@ const next = path.join(root, '.next');
  */
 const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
-    '/page': 190,
+    // Raised 190 → 192 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each);
+    // with Chip Và Xe Tăng Tí Hon it measured 189.7 on a local build, and CI can read up to 1 kB more.
+    '/page': 192,
     '/play/[id]/page': 210,
     // The arcade (20/12/2026: 168.7 → 171.0 with the Chip launch shell; its canvas game, ~4.5 kB, loads when the card is in view).
     '/play/page': 180,
@@ -59,7 +61,8 @@ const BUDGETS = {
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
-    '/chip/station/page': 175,
+    // Raised 175 → 177 (23/12/2026), same reason as the home: 174.0 on a local build.
+    '/chip/station/page': 177,
     // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
     '/chip/family/page': 165,
     // Gia đình & Kids (20/12/2026): two static SVG files for the hero, five game rails (GameRail, as on the home page),

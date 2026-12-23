@@ -196,5 +196,11 @@
         "webgl": false,
         "fps": 44,
         "slow": 0
+    },
+    "g9k-organ-tank": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 45,
+        "slow": 2
     }
 }
