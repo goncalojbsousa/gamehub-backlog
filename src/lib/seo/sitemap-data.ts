@@ -3,6 +3,7 @@ import { PLAYCOMBO_CATEGORIES, cardImageUrl, isRemovedGame } from '@/src/data/pl
 import { isSelectedGame } from '@/src/data/playcombo-games';
 import { isStudioSlug, playableGames } from '@/src/lib/catalog/studio';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
+import { EDU_SUBJECTS, eduPath } from '@/src/data/education';
 import { JAMS, jamPath } from '@/src/lib/jams/rules';
 import { eventsAround } from '@/src/lib/astro/events';
 import { gamesHref } from '@/src/lib/shelves/games-route';
@@ -30,8 +31,8 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
         const astro = eventsAround(now)
             .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
             .map((e) => `/events/sky/${e.id}`);
-        const paths = [...SITEMAP_PAGES, ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...JAMS.map(jamPath), ...astro];
-        // Tin của Chip: each article in the two languages it is written in, with its picture.
+        const paths = [...SITEMAP_PAGES, ...EDU_SUBJECTS.map((s) => eduPath(s)), ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...JAMS.map(jamPath), ...astro];
+        // Bài Viết từ Chip: each article in the two languages it is written in, with its picture.
         const news = NEWS.map((n) => ({ loc: absoluteUrl(newsPath(n.slug)), lastmod: n.date.slice(0, 10), images: [absoluteUrl(newsCover(n))], only: NEWS_LOCALES }));
         return [...paths.filter((p) => !isPrivatePath(p)).map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), ...news];
     }

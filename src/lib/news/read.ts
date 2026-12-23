@@ -1,4 +1,4 @@
-/** Server side of Tin của Chip: an article's words in the page's language. Never import it from a 'use client' file. */
+/** Server side of Bài Viết từ Chip: an article's words in the page's language. Never import it from a 'use client' file. */
 import type { LocaleCode } from '@/src/constants/locales';
 import type { ServerT } from '@/src/lib/i18n/server-t';
 import type { TranslationKey } from '@/src/constants/translations';

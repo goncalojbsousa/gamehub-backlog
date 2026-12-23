@@ -14,7 +14,7 @@
  */
 
 import Link from '@/src/components/locale-link';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import type { PlayComboGame } from '@/src/data/playcombo';
@@ -33,6 +33,7 @@ export function GameRail({
     pagerBelow = false,
     bleed = false,
     byDevice = false,
+    children,
 }: {
     id: string;
     title: string;
@@ -52,6 +53,8 @@ export function GameRail({
     bleed?: boolean;
     /** Doc 80: `games` is in the order for a light device (known only once the page runs). */
     byDevice?: boolean;
+    /** Between the title and the games: the chips of "Game giáo dục". */
+    children?: ReactNode;
 }) {
     const { t } = useLanguage();
     const railRef = useRef<HTMLOListElement>(null);
@@ -187,6 +190,7 @@ export function GameRail({
                     </button>
                 </div>
             </div>
+            {children}
             <ol ref={railRef} className={`flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide sm:gap-4 ${bleed ? 'max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4' : ''} ${grid ? 'lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0 xl:grid-cols-6' : ''}`}>
                 {shown.map((game, i) => (
                     <li key={game.id} className={`relative shrink-0 snap-start ${ranked ? 'w-40 ps-7 sm:w-56 sm:ps-12' : `w-[9.5rem] sm:w-52 ${grid ? 'lg:w-auto lg:min-w-0' : ''}`} ${cellHide(i)}`} onClickCapture={() => onOpen?.(game, i)}>

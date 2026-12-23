@@ -1,0 +1,41 @@
+/**
+ * "Game giáo dục" (owner, 23/12/2026): the one list of learning games by subject. The side column of a
+ * game's page, the shelf on the home and /play, and /games/education all read it. No game data here, so
+ * client code may import it. A game belongs to one subject, by what the player really does or meets in it
+ * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
+ * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
+ */
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math'] as const;
+export type EduSubject = (typeof EDU_SUBJECTS)[number];
+
+export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
+
+/** In the order they are offered. */
+export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = {
+    health: ['g9k-chip-runner', 'g9k-heart-beat', 'g9k-meal-journey', 'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-nerve-path'],
+    chemistry: ['g9k-molecule-lab', 'g9k-carbon-chain'],
+    // Plants, a pond's microbes, and how a protein chain folds (HP model).
+    biology: ['g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi'],
+    math: [
+        'g9k-tinh-nham', 'g9k-sudoku', 'g9k-2048', 'g9k-o-an-quan',
+        'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', 'math-fight-club', 'kobadoo-numbers', 'daily-sudoku', 'daily-mini-sudoku',
+    ],
+};
+
+/** Astronomy has no game on the shelf yet: its chip opens the orbit lab of the Solar System journey. */
+export const ASTRONOMY_PATH = '/journey/system/lab';
+
+export const eduPath = (subject?: EduSubject | null): string => `/games/education${subject ? `/${subject}` : ''}`;
+
+/** One of each subject in turn, so the first cards of "Tất cả" are about different things. */
+export function mixSubjects<T extends { subject: EduSubject }>(games: readonly T[]): T[] {
+    const rows = EDU_SUBJECTS.map((s) => games.filter((g) => g.subject === s));
+    return Array.from({ length: Math.max(0, ...rows.map((r) => r.length)) }, (_, i) => rows.flatMap((r) => r[i] ?? [])).flat();
+}
+
+/** For the side column: the subject of the game on the page first, then the others in turn; never that game. */
+export function eduFor<T extends { id: string; subject: EduSubject }>(games: readonly T[], current: string | null, count: number): T[] {
+    const subject = games.find((g) => g.id === current)?.subject;
+    const others = games.filter((g) => g.id !== current);
+    return [...others.filter((g) => g.subject === subject), ...mixSubjects(others.filter((g) => g.subject !== subject))].slice(0, count);
+}

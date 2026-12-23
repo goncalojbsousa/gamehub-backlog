@@ -62,10 +62,13 @@ export function HomeShelves({
   data,
   lobby,
   daily,
+  education,
 }: {
   data: HomeShelvesData;
   lobby: Lobby;
   daily?: ReactNode;
+  /** "Game giáo dục", right under the top 10 (owner, 23/12/2026). */
+  education?: ReactNode;
 }) {
   const { t } = useLanguage();
   const player = useOptionalPlayer();
@@ -216,6 +219,7 @@ export function HomeShelves({
           onOpen={track("top10")}
           ranked
         />
+        {education}
         <GameRail
             bleed
             gridOnLaptop

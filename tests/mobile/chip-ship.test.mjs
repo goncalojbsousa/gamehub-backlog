@@ -191,12 +191,12 @@ async function tapAt(page, p) {
     } else await page.mouse.click(p.x, p.y);
 }
 
-/** A bare part of the page (no link or button there). */
+/** A bare part of the page: no link or button there nor within a fingertip (Chrome gives a near miss to the link beside it). */
 const bareSpot = (page) =>
     page.evaluate(() => {
-        for (let y = 120; y < innerHeight - 140; y += 20)
-            for (let x = 150; x < innerWidth - 10; x += 20)
-                if (!document.elementFromPoint(x, y)?.closest('a, button, input, [role=button], .chip-ship-dock')) return { x, y };
+        for (let y = 120; y < innerHeight - 140; y += 10)
+            for (let x = 150; x < innerWidth - 24; x += 10)
+                if ([[0, 0], [-20, 0], [20, 0], [0, -20], [0, 20], [-14, -14], [14, -14], [-14, 14], [14, 14]].every(([dx, dy]) => !document.elementFromPoint(x + dx, y + dy)?.closest('a, button, input, [role=button], .chip-ship-dock'))) return { x, y };
         return null;
     });
 

@@ -1,4 +1,4 @@
-// Owner's request of 23/12/2026: the guide button is solid and easy to read, "Game sức khoẻ" fills the side
+// Owner's request of 23/12/2026: the guide button is solid and easy to read, "Game giáo dục" fills the side
 // column of a game's page (phones: right under "Game giống thế này"), and "Bài khác của Chip" with the way
 // into /news stands above the footer of every page, but never on /news itself nor over a game being played.
 import { test } from 'node:test';
@@ -7,6 +7,8 @@ import { BASE, ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
 
 const GAME = '/play/g9k-chip-runner';
 const GUIDE = '/news/chip-runner-guide';
+/** WebKit reports a fetch cut short by a page change as a page error, though the app catches it (as in news.test.mjs). */
+const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const shown = (page, id) => page.locator(`[data-testid=${id}]:visible`);
 
@@ -28,7 +30,7 @@ const contrast = (el) => {
 };
 
 for (const engine of ENGINES) {
-    test(`${engine}: a game's page on a phone: solid guide button, health games, the game's own guide first`, async () => {
+    test(`${engine}: a game's page on a phone: solid guide button, learning games, the game's own guide first`, async () => {
         const browser = await launch(engine);
         try {
             for (const phone of PHONES) {
@@ -51,14 +53,14 @@ for (const engine of ENGINES) {
                 }
                 await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
 
-                const health = shown(page, 'health-games');
-                assert.equal(await health.count(), 1, 'one list on screen');
-                const links = await health.locator('a').evaluateAll((els) => els.map((e) => ({ href: e.getAttribute('href'), h: e.getBoundingClientRect().height })));
+                const edu = shown(page, 'education-games');
+                assert.equal(await edu.count(), 1, 'one list on screen');
+                const links = await edu.locator('li a').evaluateAll((els) => els.map((e) => ({ href: e.getAttribute('href'), h: e.getBoundingClientRect().height })));
                 assert.ok(links.length >= 5);
                 assert.ok(!links.some((l) => l.href === GAME), 'not the game on the page');
                 assert.ok(links.every((l) => l.h >= 44));
                 const like = await page.locator('section[aria-labelledby=more-like-title]').boundingBox();
-                const box = await health.boundingBox();
+                const box = await edu.boundingBox();
                 const gap = box.y - (like.y + like.height);
                 assert.ok(gap >= 0 && gap < 60, `${phone.name}: right under "Game giống thế này" (${gap}px)`);
 
@@ -95,7 +97,7 @@ for (const engine of ENGINES) {
         const browser = await launch(engine);
         try {
             const { page, context } = await phonePage(browser, PHONES[1]);
-            for (const at of ['/', '/play', '/games', '/events', '/daily', '/leaderboard', '/about', '/terms', '/studio', '/chip', '/gamification', '/en/games', '/ar/games']) {
+            for (const at of ['/', '/play', '/games', '/games/education', '/events', '/daily', '/leaderboard', '/about', '/terms', '/studio', '/chip', '/gamification', '/en/games', '/ar/games']) {
                 await open(page, at);
                 const strip = page.getByTestId('news-strip');
                 assert.equal(await strip.count(), 1, at);
@@ -119,15 +121,60 @@ for (const engine of ENGINES) {
     });
 }
 
-test('1440: the health games stand in the side column of the game page', async () => {
+test('"Game giáo dục" on the home and /play: chips choose a subject, only their row scrolls sideways', async () => {
+    const browser = await launch(ENGINES[0]);
+    try {
+        const { page, context, errors } = await phonePage(browser, PHONES[1]);
+        for (const at of ['/', '/play']) {
+            await open(page, at);
+            const rail = page.getByTestId('education-rail');
+            const order = await page.evaluate(() => {
+                const y = (s) => document.querySelector(s)?.getBoundingClientRect().top;
+                const chips = [...document.querySelectorAll('nav a, nav button')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim());
+                return { rail: y('[data-testid=education-rail]'), top10: y('[aria-labelledby=rail-top10]'), together: y('[aria-labelledby=rail-together]'), puzzle: y('[aria-labelledby=rail-cat-puzzle]'), edu: chips.findIndex((c) => /Giáo dục( · \d+)?$/.test(c)), puzzleChip: chips.findIndex((c) => /Giải đố( · \d+)?$/.test(c)) };
+            });
+            if (at === '/') assert.ok(order.top10 < order.rail && order.rail < order.together, 'home: right under the top 10');
+            else assert.ok(order.rail < order.puzzle, '/play: before "Giải đố"');
+            assert.ok(order.edu >= 0 && order.edu === order.puzzleChip - 1, `${at}: the chip right before "Giải đố"`);
+            await rail.scrollIntoViewIfNeeded();
+            const chips = rail.getByRole('group').locator('button, a');
+            assert.equal(await chips.count(), 6);
+            for (const h of await chips.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(h >= 44);
+            const ids = () => rail.locator('ol > li a[tabindex="-1"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+            const all = await ids();
+            assert.ok(all.length >= 20, `${at}: ${all.length} games`);
+            await rail.getByRole('button', { name: 'Hoá học' }).click();
+            assert.deepEqual(await ids(), ['/play/g9k-molecule-lab', '/play/g9k-carbon-chain']);
+            assert.equal(await rail.locator('h2 a').getAttribute('href'), '/games/education/chemistry');
+            await rail.getByRole('button', { name: 'Sức khoẻ' }).click();
+            await rail.getByText('không phải lời khuyên y tế').waitFor();
+            await rail.getByRole('button', { name: 'Tất cả' }).click();
+            assert.deepEqual(await ids(), all);
+            assert.ok((await sideways(page)) <= 1, `${at}: scrolls sideways`);
+        }
+        await open(page, '/games/education/health');
+        assert.equal(await page.locator('h1').innerText(), 'Game giáo dục: Sức khoẻ');
+        assert.equal(await page.locator('main section ul.grid > li').count(), 7);
+        assert.match(await (await fetch(`${BASE}/games/education/nothing`)).text(), /noindex/);
+        assert.deepEqual(errors.filter((e) => !cutByNavigation.test(e)), []);
+        await context.close();
+    } finally {
+        await browser.close();
+    }
+});
+
+test('1440: the learning games stand in the side column of the game page', async () => {
     const browser = await launch(ENGINES[0]);
     try {
         const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'vi-VN' });
         await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
-        await page.goto(`${BASE}${GAME}`, { waitUntil: 'networkidle' });
-        const health = shown(page, 'health-games');
-        assert.equal(await health.count(), 1);
-        const [box, like] = [await health.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]').boundingBox()];
+        // Nothing from outside, and no wait for a quiet network: the game in the frame keeps loading.
+        await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        await page.goto(`${BASE}${GAME}`, { waitUntil: 'load' });
+        await shown(page, 'education-games').waitFor();
+        const edu = shown(page, 'education-games');
+        assert.equal(await edu.count(), 1);
+        const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]').boundingBox()];
         assert.ok(box.x >= like.x + like.width, 'beside "Game giống thế này", on the right');
         assert.ok(box.width < 400);
         assert.ok((await sideways(page)) <= 1);
