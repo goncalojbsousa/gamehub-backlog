@@ -33,7 +33,7 @@ Kiểm lúc 11:20–11:40 UTC (18:20–18:40 giờ Việt Nam) ngày 23/12/2026.
 | #354 bảy lời giới thiệu | Chưa gộp | **Chưa thử được 7 mẫu.** Bài hiện có một câu mời cố định |
 | #355 trang admin Chia sẻ & SEO | Chưa gộp | Phần SEO dưới đây là bản trước #355, sẽ kiểm lại sau |
 
-**Cần xem ngay:** trạng thái Vercel trên GitHub báo "Account is blocked" ở cả 9 lần gộp gần nhất vào `main` (từ 14:33) và ở #353, #354. Địa chỉ cũ `game9khub.vercel.app` trả mã 402. Trang thật vẫn chạy và đã có nội dung gộp buổi chiều, nên có vẻ nó được triển khai bằng đường khác. Nên xác nhận đường đó còn chạy, nếu không #351 sẽ không tự lên.
+**Về triển khai:** theo phiên điều phối, trang thật được đẩy qua repo `khanhlegood1/game9k.com` sau khi CI của `main` xanh, nên #351 lên chậm hơn lúc gộp. Dòng "Account is blocked" của Vercel trên GitHub thuộc kết nối cũ, không ảnh hưởng trang thật. Nên gỡ kết nối cũ để dấu đỏ này không gây hiểu lầm.
 
 ## Vấn đề
 
