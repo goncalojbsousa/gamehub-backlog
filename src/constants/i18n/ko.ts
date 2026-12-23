@@ -1965,6 +1965,8 @@ const ko: Catalogue = {
         "이번 주 인기",
     "skills.title":
         "기술 프로필",
+    "learn.title":
+        "학습 노트",
     "skills.intro":
         "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
     "skills.thisDevice":

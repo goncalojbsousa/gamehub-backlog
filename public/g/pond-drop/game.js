@@ -1,7 +1,8 @@
 /** Giọt Nước Ao · screens, buttons, saving and rounds (docs/nghiep-vu/74-pond-drop.md). Game9K's own code. */
-(function () {
+// The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): the drop opens where they left it.
+G9K.load({ old: 'g9k_pond_drop_v2', progress: PondCore.reached }).then(function (saved) {
     'use strict';
-    var P = PondCore, X = PondText, KEY = 'g9k_pond_drop_v2';
+    var P = PondCore, X = PondText;
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function $(id) { return document.getElementById(id); }
     function tx(pair) { return T(pair[0], pair[1]); }
@@ -32,10 +33,8 @@
     function span(sec) { var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return h ? h + T(' giờ', ' h') + (m ? ' ' + m + T(' phút', ' min') : '') : Math.max(1, m) + T(' phút', ' min'); }
 
     // ─── State, saving, rounds ───────────────────────────────────────────────
-    var memory = null; // when the browser refuses storage, the game still plays
-    function read() { try { return localStorage.getItem(KEY); } catch (e) { return memory; } }
-    function write() { var s = P.save(state, Date.now()); try { localStorage.setItem(KEY, s); } catch (e) { memory = s; } }
-    var state = P.load(read()) || P.fresh(), returning = state.at || 0;
+    function write(restart) { state.at = Date.now(); G9K.save(state, { restart: restart === true }); }
+    var state = P.load(JSON.stringify(saved)) || P.fresh(), returning = state.at || 0;
     var inRound = false, paused = false, amount = 1, tab = 'life', last = 0, tick = 0, saveIn = 5, message = 0, factAt = Math.floor(Math.random() * 40);
     var life = PondLife($('drop'), still);
     life.set(state, true);
@@ -363,13 +362,15 @@
     function starLine(n) { var e = el('div', 'big stars', SVG.star + '<span>' + n + '</span><small>/' + P.MAX_STARS + '</small>'); e.setAttribute('aria-label', n + '/' + P.MAX_STARS + T(' sao', ' stars')); return e; }
     function pause() {
         write();
-        var b = el('div', 'btns'); b.appendChild(button('plain', T('Sổ quan sát ', 'Notebook ') + P.seenAll(state) + '/' + P.SEEN_TOTAL, book)); b.appendChild(button('plain', T('Nuôi lại từ đầu', 'Start all over'), wipe));
-        open([line('', 'h1', T('Tạm dừng', 'Paused')), line('sub', 'p', T('Tiến trình đã lưu trên máy này. Khi bạn vắng, giọt nước vẫn sống với nửa tốc độ, tính tối đa 8 giờ.', 'Your progress is saved on this device. While you are away the drop lives on at half speed, for up to 8 hours.')), know(), line('fine', 'p', tx(X.ODDS_NOTE)), button('cta', T('Chơi tiếp', 'Continue'), close), b]);
+        var b = el('div', 'btns'); b.appendChild(button('plain', T('Sổ quan sát ', 'Notebook ') + P.seenAll(state) + '/' + P.SEEN_TOTAL, book)); b.appendChild(button('plain b-restart', T('Chơi lại từ đầu', 'Start over'), wipe)); if (G9K.canRestore()) b.appendChild(button('plain b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack));
+        open([line('', 'h1', T('Tạm dừng', 'Paused')), line('sub', 'p', T('Tiến trình được tự lưu. Khi bạn vắng, giọt nước vẫn sống với nửa tốc độ, tính tối đa 8 giờ.', 'Your progress is saved by itself. While you are away the drop lives on at half speed, for up to 8 hours.')), know(), line('fine', 'p', tx(X.ODDS_NOTE)), button('cta', T('Chơi tiếp', 'Continue'), close), b]);
     }
     $('bPause').onclick = pause;
+    function swap(next, restart) { if (inRound) { inRound = false; G9K.roundEnd(); } state = next; doneCard = null; doneFor = 0; life.set(state, true); if (restart) write(true); close(); }
+    function goBack() { G9K.restore().then(function (old) { var s = old && P.load(JSON.stringify(old)); if (s) swap(s); else close(); }); }
     function wipe() {
-        var b = el('div', 'btns'); b.appendChild(button('plain', T('Xoá và nuôi lại', 'Erase and start over'), function () { if (inRound) { inRound = false; G9K.roundEnd(); } state = P.fresh(); doneCard = null; doneFor = 0; life.set(state, true); write(); close(); }));
-        open([line('', 'h1', T('Nuôi lại từ đầu?', 'Start all over?')), line('sub', 'p', T('Mọi giọt nước, bào nang và sổ quan sát trên máy này sẽ bị xoá.', 'All drops, cysts and the notebook on this device will be erased.')), button('cta', T('Giữ lại', 'Keep everything'), pause), b]);
+        var b = el('div', 'btns'); b.appendChild(button('plain x-restart', T('Chơi lại từ đầu', 'Start over'), function () { swap(P.again(state), true); }));
+        open([line('', 'h1', T('Chơi lại từ đầu?', 'Start over?')), line('sub', 'p', T('Bạn nuôi lại từ giọt nước đầu tiên, chưa có bào nang nào. Kỷ lục, bảng xếp hạng và sổ quan sát vẫn giữ nguyên. Đổi ý thì mở lại được từ màn tạm dừng.', 'You start again from the first drop, with no cysts. Your records, the leaderboard and the notebook stay. If you change your mind, you can go back from the pause screen.')), button('cta', T('Giữ lại', 'Keep everything'), pause), b]);
     }
     /** Four things to see of each kind; a missing one says how to see it. Nothing expires, nothing depends on luck. */
     function latin(s) { var l = X.SPECIES[s.id].latin; return line('latin' + (s.virus ? ' virus' : ''), 'small', (s.virus ? T('Virus, lớp ', 'Virus, class ') : l.indexOf(' ') < 0 ? T('Chi ', 'Genus ') : '') + l); }
@@ -662,4 +663,4 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
     if (returning) back(returning);
     last = performance.now(); requestAnimationFrame(frame); G9K.ready();
-})();
+});

@@ -108,7 +108,7 @@
         var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
         canvas.className = 'board2d';
         host.appendChild(canvas);
-        var b = new Int8Array(64), mk = {}, anim = null, lifted = -1, size = 0, ox = 0, oy = 0, dpr = 1, frames = 0, dead = false, safe = 1;
+        var b = new Int8Array(64), mk = {}, anim = null, lifted = -1, size = 0, ox = 0, oy = 0, dpr = 1, frames = 0, dead = false, safe = 1, flip = false, faceUp = 0;
         var paths = {};
         function piecePath(t, flip) {
             var k = t + (flip ? 'f' : '');
@@ -128,11 +128,13 @@
             ox = (w - size) / 2; oy = (h - size) / 2;
             draw();
         }
-        function sqXY(sq) { var s = size / 8.7, m = (size - 8 * s) / 2; return [ox + m + (sq & 7) * s, oy + m + (7 - (sq >> 3)) * s, s]; }
+        function sqXY(sq) { var s = size / 8.7, m = (size - 8 * s) / 2; var f = sq & 7, r = sq >> 3; return [ox + m + (flip ? 7 - f : f) * s, oy + m + (flip ? r : 7 - r) * s, s]; }
         function drawPiece(v, x, y, s, alpha, grow) {
             var t = Math.abs(v), dark = v < 0, k = s * 0.74 * (grow || 1), c = th[dark ? 'black' : 'white'];
             ctx.save();
             ctx.globalAlpha = alpha == null ? 1 : alpha;
+            // Hai người ngồi đối diện: quân của người ngồi phía trên quay đầu về phía họ.
+            if (faceUp && (v > 0) === (faceUp > 0)) { ctx.translate(x + s / 2, y + s / 2); ctx.rotate(Math.PI); ctx.translate(-x - s / 2, -y - s / 2); }
             ctx.translate(x + s / 2, y + s * 0.9);
             ctx.fillStyle = 'rgba(0,0,0,.28)';
             ctx.beginPath(); ctx.ellipse(0, 0, s * 0.3, s * 0.07, 0, 0, 7); ctx.fill();
@@ -221,7 +223,7 @@
         function squareAt(x, y) {
             var box = canvas.getBoundingClientRect(), px = x - box.left, py = y - box.top, s = size / 8.7, m = (size - 8 * s) / 2;
             var f = Math.floor((px - ox - m) / s), r = 7 - Math.floor((py - oy - m) / s);
-            return f < 0 || f > 7 || r < 0 || r > 7 ? -1 : r * 8 + f;
+            return f < 0 || f > 7 || r < 0 || r > 7 ? -1 : flip ? 63 - (r * 8 + f) : r * 8 + f;
         }
         var ro = null;
         if (window.ResizeObserver) { ro = new ResizeObserver(fit); ro.observe(host); } else addEventListener('resize', fit);
@@ -232,6 +234,8 @@
             move: move, marks: function (m) { mk = m; draw(); },
             lift: function (sq, y) { lifted = y > 0 ? sq : -1; draw(); },
             squareAt: squareAt,
+            /** Chơi 2 người: black = true thì bên đen ở dưới; facing = màu quân (1, -1) quay đầu về phía trên, 0 là không. */
+            seat: function (black, facing, done) { flip = !!black; faceUp = facing || 0; draw(); if (done) done(); },
             screenOf: function (sq) { var q = sqXY(sq), box = canvas.getBoundingClientRect(); return [box.left + q[0] + q[2] / 2, box.top + q[1] + q[2] / 2]; },
             setSafe: function (f) { if (f !== safe) { safe = f; fit(); } }, orbit: function () {}, view: function () { return { az: 0, el: 0 }; }, resetView: function () {}, resize: fit,
             frames: function () { return frames; }, spin: function () {},

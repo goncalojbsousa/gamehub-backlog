@@ -68,7 +68,7 @@ test('light: no model files, three.js only for the 3D board, first load under 1 
     const page = read(PAGE);
     assert.match(page, /<html lang="vi">/);
     const scripts = [...page.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'chess-core.js', 'chess-board-2d.js', 'chess-3d-scene.js', 'chess-3d.js']);
+    assert.deepEqual(scripts, ['g9k.js', 'shell.js', 'fx.js', 'two-players.js', 'chess-core.js', 'chess-board-2d.js', 'chess-3d-scene.js', 'chess-3d.js']);
     const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`), `public/g/${THREE_JS}`].reduce((n, f) => n + statSync(f).size, 0);
     assert.ok(first < 1_000_000, `${first} bytes with three.js`);
     // Pieces are built in code: nothing else is fetched.

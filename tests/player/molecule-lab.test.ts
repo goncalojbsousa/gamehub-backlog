@@ -54,7 +54,7 @@ test('Chip Ghép Phân Tử is in the catalogue with page, cover, skills, contro
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'stage.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../chip-coach.js', 'core.js', 'text.js', 'notes.js', 'stage.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 300_000);
@@ -75,7 +75,8 @@ test('no network, no outside address, nothing for sale, nothing left to chance, 
 test('one round per session: it starts with the first thing done and ends with one whole score', () => {
     const js = read(DIR + 'game.js');
     assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1);
-    assert.equal(js.match(/G9K\.roundEnd\(/g)?.length, 1);
+    assert.equal(js.match(/G9K\.roundEnd\([^)]/g)?.length, 1, 'one place sends a score');
+    assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1, 'starting over closes an open round without one');
     assert.match(js, /inRound = false; G9K\.roundEnd\(out\.score\);/);
     assert.match(js, /G9K\.ready\(\)/);
     assert.match(js, /if \(document\.hidden\) \{ last = 0; return; \}/, 'stops with the tab');

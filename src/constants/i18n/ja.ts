@@ -1965,6 +1965,8 @@ const ja: Catalogue = {
         "今週の人気",
     "skills.title":
         "スキルプロフィール",
+    "learn.title":
+        "まなびノート",
     "skills.intro":
         "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
     "skills.thisDevice":

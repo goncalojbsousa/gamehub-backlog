@@ -21,7 +21,7 @@ test('the zip holds every kit file, unchanged, under one folder, and is under 50
     assert.ok(zip.length < 50 * 1024, `${zip.length} bytes`);
     assert.deepEqual(makeZip(files), zip, 'same files, same bytes');
     const out = (await readZip(zip)) as Map<string, Buffer>;
-    const expected = ['AGENTS.md', 'CHECKLIST.md', 'CLAUDE.md', 'LICENSE', 'README.md', 'g9k.js', 'game.js', 'host.html', 'index.html', 'style.css'];
+    const expected = ['AGENTS.md', 'CHECKLIST.md', 'CLAUDE.md', 'LICENSE', 'README.md', 'g9k-notes.json', 'g9k.js', 'game.js', 'host.html', 'index.html', 'style.css'];
     assert.deepEqual([...out.keys()].sort(), expected.map((f) => `${ZIP_FOLDER}/${f}`).sort());
     for (const [name, data] of files) assert.ok(out.get(`${ZIP_FOLDER}/${name}`)!.equals(data), name);
     for (const f of PLAY_FILES) assert.ok(files.has(f), f);
