@@ -6734,6 +6734,10 @@ const zh: Catalogue = {
         "音乐",
     "owngame.g9k-winter-bells.title":
         "Chip 冬夜摇铃",
+    "owngame.g9k-english-hunt.title":
+        "Chip 找物学英语",
+    "edu.subject.language":
+        "外语",
 };
 
 export default zh;

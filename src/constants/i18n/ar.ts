@@ -6734,6 +6734,10 @@ const ar: Catalogue = {
         "الموسيقى",
     "owngame.g9k-winter-bells.title":
         "Chip يقرع أجراس الشتاء",
+    "owngame.g9k-english-hunt.title":
+        "Chip يبحث بالإنجليزية",
+    "edu.subject.language":
+        "اللغات",
 };
 
 export default ar;

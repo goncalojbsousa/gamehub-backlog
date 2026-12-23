@@ -37,6 +37,7 @@ const ko: FamilyCopy = {
         'family.only_adult': '이 사람은 출생 연도를 입력하지 않았거나 18세 미만이에요.',
         'family.only_child': '18세 미만 계정만 이 설정이 필요해요.',
         'family.no_game': '이 게임은 더 이상 플레이할 수 없어요.',
+        'family.dice_game': '주사위 게임은 선물로 보낼 수 없어요.',
         'family.too_old': '받는 사람이 이 게임을 하기에는 아직 어려요.',
         'friends.slow_down': '오늘 게임을 20개 보냈어요. 내일 다시 보내 주세요.',
     },
