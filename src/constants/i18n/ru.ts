@@ -6740,6 +6740,10 @@ const ru: Catalogue = {
         "Chip ищет по-английски",
     "edu.subject.language":
         "Языки",
+    "owngame.g9k-earth-pin.title":
+        "Chip ставит метки на Земле",
+    "edu.subject.geography":
+        "География",
     "owngame.g9k-time-train.title":
         "Поезд времени",
 };

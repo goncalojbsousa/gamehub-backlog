@@ -58,6 +58,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md),
  * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
  * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
+ * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
  */
 export const ownGames: OwnGame[] = [
@@ -451,6 +452,15 @@ export const ownGames: OwnGame[] = [
         category: 'quiz',
     },
     {
+        id: 'g9k-earth-pin',
+        title: 'Chip Thả Ghim Trái Đất',
+        url: '/g/earth-pin/index.html',
+        image: '/g/covers/earth-pin.png',
+        description: 'Chip đưa manh mối về một nơi có thật: cảnh vật, khí hậu, con vật chỉ sống ở đó. Bạn thả ghim lên bản đồ thế giới, càng gần càng nhiều điểm. 10 chuyến đi, 50 nơi, mỗi ngày một đề chung cho mọi người. Chơi một mình hoặc hai người trên một máy.',
+        searchEn: 'World map geography quiz, 2 player.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-time-train',
         title: 'Đoàn Tàu Thời Gian',
         url: '/g/time-train/index.html',
@@ -528,6 +538,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-music-hall': ['REFLEX', 'MEMORY'],
     'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
+    'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
 };
 
