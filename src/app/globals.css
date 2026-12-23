@@ -9,6 +9,10 @@
    Keep in step with PHONE_LANDSCAPE in src/lib/mobile/phone-landscape.ts. */
 @custom-variant phone-land (@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px));
 
+/* A real mouse or trackpad. Not `hover:` alone: some Android phones report hover with a finger,
+   and game tiles would then hide the name nobody can hover for. */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
 /* Tailwind v4 tokens mapped to existing CSS variables */
 @theme {
   --breakpoint-xs: 30rem; /* 480px — labels/chips use hidden xs:inline; must stay defined */

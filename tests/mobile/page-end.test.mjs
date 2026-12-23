@@ -140,7 +140,7 @@ test('"Game giáo dục" on the home and /play: chips choose a subject, only the
             const chips = rail.getByRole('group').locator('button, a');
             assert.equal(await chips.count(), 6);
             for (const h of await chips.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(h >= 44);
-            const ids = () => rail.locator('ol > li a[tabindex="-1"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+            const ids = () => rail.locator('ol > li [data-testid="game-tile"] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
             const all = await ids();
             assert.ok(all.length >= 20, `${at}: ${all.length} games`);
             await rail.getByRole('button', { name: 'Hoá học' }).click();

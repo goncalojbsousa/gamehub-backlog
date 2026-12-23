@@ -5,7 +5,7 @@ import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
-import { PlayComboCard } from '@/src/components/play/playcombo-card';
+import { GameTile } from '@/src/components/play/game-tile';
 import RecentlyPlayed from '@/src/components/play/recently-played';
 import { EducationRail } from '@/src/components/home/education-rail';
 import { eduPath, type EduSubject } from '@/src/data/education';
@@ -117,7 +117,7 @@ export default function PlayArcade({ initial, education = [] }: { initial: Arcad
                 thay thẻ "Chip bay tìm Game9K" cũ, để các ô game lên màn hình đầu. */}
             <ChipShipCorner />
 
-            <div className="container mx-auto px-4 pb-8 pt-2 lg:px-8 sm:pt-4">
+            <div className="mx-auto w-full max-w-[1680px] px-4 pb-8 pt-2 sm:pt-4 lg:px-6 2xl:px-8">
                 {/* Owner 20/12/2026: the page opens straight on the games. The
                     heading stays for search engines and screen readers only; the
                     visible title, blurb, source note and the page's own search box
@@ -265,10 +265,11 @@ function MoreButton({ list, label }: { list: ArcadeList; label: string }) {
 
 function Grid({ games }: { games: readonly PlayComboGame[] }) {
     return (
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-            {games.map((game) => (
-                <li key={game.id}>
-                    <PlayComboCard game={game} />
+        // The first game is double size on every screen; the next ones fill in beside it.
+        <ul data-testid="tile-grid" className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 2xl:grid-cols-9">
+            {games.map((game, i) => (
+                <li key={game.id} className={i === 0 ? 'col-span-2 row-span-2' : undefined}>
+                    <GameTile game={game} priority={i < 5} large={i === 0} className={i === 0 ? 'aspect-auto' : undefined} />
                 </li>
             ))}
         </ul>

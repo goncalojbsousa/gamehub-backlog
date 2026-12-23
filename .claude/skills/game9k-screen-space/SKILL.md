@@ -41,7 +41,8 @@ Poki và CrazyGames không để chỗ trống: trên laptop lưới chạy gầ
   `grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:items-start`
 - Nhóm thẻ nhỏ: `grid gap-4 sm:grid-cols-2 xl:grid-cols-1`: đứng đôi trên tablet, xếp dọc khi đã nằm cạnh sân khấu.
 - Thẻ rộng (bảng cài đặt có lưới ảnh) để ở cột chính, lưới trong thẻ tăng cột theo chỗ: `grid-cols-4 sm:grid-cols-6 xl:grid-cols-8`.
-- Lưới thẻ game: theo mật độ của `GameGrid`/`GameRail` có sẵn, tự thêm cột khi rộng (`grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]`), không cố định 4 cột ở 1920.
+- Ô game ở trang chủ và `/play`: khe `gap-2`, 3 cột ở điện thoại, 6/8/9 cột ở `lg`/`xl`/`2xl`, mở đầu bằng 1–2 ô to gấp đôi và luôn khép kín hàng (`src/components/home/tile-grid.ts`, 23/12/2026).
+- Lưới thẻ game (có chữ dưới ảnh): theo mật độ của `GameGrid`/`GameRail` có sẵn, tự thêm cột khi rộng (`grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]`), không cố định 4 cột ở 1920.
 
 ## 4. Cột phụ (sidebar) laptop
 

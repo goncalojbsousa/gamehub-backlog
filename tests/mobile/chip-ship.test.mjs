@@ -105,10 +105,13 @@ const laneOf = (page) =>
         const b = document.querySelector('[data-testid=chip-ship]').closest('.chip-ship-dock').getBoundingClientRect();
         const c = { x: b.left + 28, y: b.top + 28 };
         const o = { x: c.x + OUT.x, y: c.y - OUT.y };
-        const tiles = [...document.querySelectorAll('[data-snow-tile]')]
+        // A star may land on any tile it crosses, also one level with the ship or cut by the screen's edge: `dist` knows them all.
+        const seen = [...document.querySelectorAll('[data-snow-tile]')]
             .map((e) => ({ r: e.getBoundingClientRect(), href: (e.matches('a') ? e : e.querySelector('a[href]'))?.getAttribute('href') }))
-            .filter(({ r }) => r.width > 30 && r.top > 90 && r.bottom < innerHeight && r.right < innerWidth && r.left >= 0)
-            .map((t) => ({ ...t, m: { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 } }))
+            .filter(({ r }) => r.width > 30 && r.bottom > 90 && r.top < innerHeight && r.left < innerWidth && r.right > 0)
+            .map((t) => ({ ...t, m: { x: t.r.left + t.r.width / 2, y: t.r.top + t.r.height / 2 } }));
+        const tiles = seen
+            .filter(({ r }) => r.top > 90 && r.bottom < innerHeight && r.right < innerWidth && r.left >= 0)
             .filter((t) => t.m.y < o.y - 60);
         const crosses = (d, r) => {
             let t0 = 0;
@@ -126,7 +129,7 @@ const laneOf = (page) =>
             const len = dist(far);
             const d = { x: (far.m.x - o.x) / len, y: (far.m.y - o.y) / len };
             const near = tiles.filter((t) => t !== far && dist(t) < len - 60 && crosses(d, t.r)).sort((a, z) => dist(a) - dist(z))[0];
-            if (near) return { c, o, far: { ...far.m, href: far.href }, near: near.href, dist: Object.fromEntries(tiles.map((t) => [t.href, dist(t)])) };
+            if (near) return { c, o, far: { ...far.m, href: far.href }, near: near.href, dist: Object.fromEntries([...seen, ...tiles].map((t) => [t.href, dist(t)])) };
         }
         return null;
     }, OUT);

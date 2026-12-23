@@ -64,11 +64,12 @@ test('the billboard changes every day and is for everyone; the top ten is varied
 });
 
 test('the tiles beside the billboard fill the first screen without repeats', () => {
-    for (const day of ['2026-12-01', '2026-12-22', '2027-02-07']) {
+    for (let d = 1; d <= 31; d++) {
+        const day = `2026-12-${String(d).padStart(2, '0')}`;
         const { pick, top, featured } = buildLobby(day);
-        assert.equal(featured.length, 6, day);
+        assert.equal(featured.length, 15, day);
         const shown = [pick!.id, ...top.map((g) => g.id)];
-        assert.equal(new Set(featured.map((g) => g.id)).size, 6, day);
+        assert.equal(new Set(featured.map((g) => g.id)).size, 15, day);
         assert.ok(featured.every((g) => !shown.includes(g.id) && minAge(g) === 0), day);
     }
     assert.notDeepEqual(buildLobby('2026-12-01').featured, buildLobby('2026-12-02').featured);
