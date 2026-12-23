@@ -13,7 +13,7 @@ import { withAnswer, type ClarifyFacet, type ClarifyPlan } from '@/src/lib/searc
 import { Mascot } from '@/src/components/chat/mascot';
 import { fill, useStudyCopy } from '@/src/components/study/copy';
 import { ValueDot, sayKey, searchHref } from './finder-box';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 /**
  * The finder's answer, laid out as one turn of a conversation: the question

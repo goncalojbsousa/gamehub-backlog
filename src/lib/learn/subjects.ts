@@ -37,14 +37,18 @@ export function soonFor(subject: Subject, onShelf: (id: string) => boolean): str
     return id && !onShelf(id) ? id : null;
 }
 
-/** Games where the player really practises the subject, best first (titles and descriptions read on 23/12/2026). */
+/** The same subject on the learning-games page (src/data/education.ts), where it has another name. */
+const EDU_NAME: Partial<Record<Subject, string>> = { english: 'language', coding: 'computing' };
+/** What that page lists for the subject: a game put there is known to Chip at once. */
+const onEduPage = (subject: Subject): readonly string[] => (EDUCATION_GAMES as Readonly<Record<string, readonly string[]>>)[EDU_NAME[subject] ?? subject] ?? [];
+
+/** Games where the player really practises the subject, best first (titles and descriptions read on 23/12/2026); the page's own list follows. */
 const REAL: Partial<Record<Subject, readonly string[]>> = {
     english: ['my-100-first-words', 'picturewords', 'bee-english', 'letter-scramble', 'alphabet-writing-for-kids', 'daily-word-search'],
     // Sums first: the plan's goal is about them; the number puzzles follow.
-    math: [...new Set(['g9k-tinh-nham', 'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', ...EDUCATION_GAMES.math])],
-    chemistry: EDUCATION_GAMES.chemistry,
-    biology: EDUCATION_GAMES.biology,
-    health: EDUCATION_GAMES.health,
+    math: ['g9k-tinh-nham', 'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle'],
+    // Electric power for a city is physics too.
+    physics: ['g9k-light-city'],
     geography: ['flags-maniac', 'kobadoo-flags'],
 };
 
@@ -61,6 +65,6 @@ const NEAR: Partial<Record<Subject, readonly string[]>> = {
 /** A game that has reached the shelf leads its subject. */
 export function subjectGames(subject: Subject): string[] {
     const coming = comingGame(subject);
-    return [...new Set([...(coming ? [coming] : []), ...(REAL[subject] ?? [])])];
+    return [...new Set([...(coming ? [coming] : []), ...(REAL[subject] ?? []), ...onEduPage(subject)])];
 }
 export const nearGames = (subject: Subject): readonly string[] => NEAR[subject] ?? [];

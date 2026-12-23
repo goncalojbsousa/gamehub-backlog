@@ -2,6 +2,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { translations } from '../../src/constants/translations';
+import { EDUCATION_GAMES } from '../../src/data/education';
 import { playComboGames } from '../../src/data/playcombo-games';
 import { buildGamePlan } from '../../src/lib/gamePlan';
 import { afterReview, dueAt, GAPS, isDue, mergeReviews, planDays, schedule } from '../../src/lib/learn/review';
@@ -80,6 +81,16 @@ test('a subject without a game says so, with the nearest games and what is being
     const a = answerQuestion('học vật lý', { hidden: subjectGames('physics') });
     assert.equal(a.study?.ready, false);
     assert.ok(a.picks.length > 0 && a.picks.every((p) => p.why[0] === 'near'));
+});
+
+test('a game listed on the learning-games page is known to Chip under the same subject', () => {
+    const same: Record<string, Subject> = { language: 'english', computing: 'coding' };
+    for (const [name, ids] of Object.entries(EDUCATION_GAMES)) {
+        const s = same[name] ?? (name as Subject);
+        assert.ok((SUBJECTS as readonly string[]).includes(s), `${name}: a new subject on the page, unknown to Chip`);
+        for (const id of ids) assert.ok(subjectGames(s).includes(id), `${name}: ${id}`);
+    }
+    assert.equal(answerQuestion('học vật lý').study?.ready, true);
 });
 
 /** What a player types for each subject with a game being made. */

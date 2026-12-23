@@ -6572,6 +6572,8 @@ const ko: Catalogue = {
         "Chip과 백혈구 팀",
     "owngame.g9k-organ-tank.title":
         "Chip과 꼬마 탱크",
+    "owngame.g9k-light-city.title":
+        "Chip, 도시에 불을 밝혀라",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
     "nav.chip.news":

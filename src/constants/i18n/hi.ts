@@ -6572,6 +6572,8 @@ const hi: Catalogue = {
         "Chip और श्वेत कोशिका टीम",
     "owngame.g9k-organ-tank.title":
         "Chip और नन्हा टैंक",
+    "owngame.g9k-light-city.title":
+        "Chip ने शहर रोशन किया",
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
     "nav.chip.news":

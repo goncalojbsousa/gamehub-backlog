@@ -15,7 +15,7 @@ import { useReducedMotion } from '@/src/components/season/use-season';
 import { fill, useStudyCopy } from '@/src/components/study/copy';
 import { Mascot } from './mascot';
 import { ChipTalkChatEntry } from '@/src/components/chip-talk/chat-entry';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 type Msg =
     | { id: number; from: 'me'; text: string }

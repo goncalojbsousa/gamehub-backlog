@@ -6,6 +6,7 @@ import { execFile } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { cutByNavigation } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.STUDY_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -13,11 +14,8 @@ const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true },
     { name: 'laptop', viewport: { width: 1440, height: 900 }, hasTouch: false },
 ];
-/**
- * This test goes from page to page, and WebKit reports a fetch cut short by that as a page error though the app
- * catches it (as in study-notebook.test.mjs). Only the player's own calls and Next's prefetches (_rsc); a real error still fails.
- */
-const cutByNavigation = /localhost:\d+\/(api\/player\/(register|sync|me|notes)|[^ ]*[?&]_rsc=[^ ]*) due to access control checks/;
+/** The player's own calls, cut when this test goes to another page: caught by the app, a page error to WebKit. */
+const OWN_CALLS = { api: /player\/(?:register|sync|me|notes)/ };
 
 /** Pictures show the publishers' real covers; where one cannot be fetched, the site's own stand-in with the title. */
 async function cover(route) {
@@ -31,7 +29,7 @@ async function start(browser, size) {
     const context = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, deviceScaleFactor: SHOTS ? 2 : 1, locale: 'vi-VN', serviceWorkers: 'block' });
     const page = await context.newPage(), errors = [];
     page.setDefaultTimeout(15_000);
-    page.on('pageerror', (e) => { if (!cutByNavigation.test(e.message)) errors.push(e.message); });
+    page.on('pageerror', (e) => { if (!cutByNavigation(e.message, OWN_CALLS)) errors.push(e.message); });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, cover);
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
     const shot = async (name, target) => {
@@ -81,11 +79,10 @@ for (const engine of ENGINES) for (const size of SIZES) {
                 assert.equal(await page.locator('#plan-search-input').inputValue(), term.trim());
                 await fits(); await shot(name);
             }
-            await search(page, 'học vật lý');
-            // Until a physics game is on the shelf Chip says there is none and makes no plan; from that day both turn around.
-            const making = (await page.getByTestId('study-soon').count()) === 1;
-            assert.match(await page.getByTestId('study-line').textContent(), making ? /chưa có game đúng môn này/ : /Chip gợi ý/);
-            assert.equal(await page.locator('#game-plan').count(), making ? 0 : 1); await fits(); await shot('search-hoc-vat-ly');
+            await search(page, 'học lịch sử');
+            // A subject without a game yet gets the nearest ones and no plan. Which subject that is changes as games arrive.
+            const none = /chưa có game đúng môn này/.test(await page.getByTestId('study-line').textContent());
+            assert.equal(await page.locator('#game-plan').count(), none ? 0 : 1); await fits(); await shot('search-hoc-lich-su');
             await search(page, '', 'chip-line');
             assert.ok((await page.getByTestId('chip-line').boundingBox()).height <= 80, 'Chip is one line');
             await fits(); await shot('search-empty');

@@ -16,7 +16,7 @@ import dynamic from 'next/dynamic';
 import { ChipLine } from '@/src/components/study/chip-line';
 import { fill, useStudyCopy } from '@/src/components/study/copy';
 import { planDays } from '@/src/lib/learn/review';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 interface GamePlanPanelProps {
     /** The raw search term from the URL — already rendered as text only. */

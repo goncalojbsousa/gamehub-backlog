@@ -8,6 +8,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#0ea5e9"/></svg>';
 const STUB = '<!doctype html><title>game</title><h1>game</h1>';
@@ -92,7 +93,7 @@ for (const engine of ENGINES) {
                     const box = await card.getByRole(name === 'Bỏ qua, chơi ngay' ? 'link' : 'button', { name, exact: true }).first().boundingBox();
                     assert.ok(box && box.height >= 44, `${name}: ${box?.height}px`);
                 }
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-fit-${engine}`);
                 throw e;
@@ -142,7 +143,7 @@ for (const engine of ENGINES) {
                 }
                 assert.ok(landedOn, 'one of the shots landed');
                 assert.ok(covers.some((c) => c.href === landedOn), `${landedOn} was one of the covers`);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-pull-${engine}`);
                 throw e;
@@ -214,7 +215,7 @@ for (const engine of ENGINES) {
                 assert.equal(images.length, 4, 'a full stage, from the draw without GamePix');
                 assert.deepEqual(images.filter((src) => /gamepix\.com/.test(src)), []);
                 assert.ok(asked.every((u) => !/kid|age|band|minor/.test(new URL(u).search)), asked.join(' '));
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-kid-${engine}`);
                 throw e;
@@ -234,7 +235,7 @@ for (const engine of ENGINES) {
                 const href = await still.locator('a').first().getAttribute('href');
                 await still.locator('a').first().click();
                 await page.waitForURL((u) => u.pathname === href, { timeout: 20_000 });
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-still-${engine}`);
                 throw e;
@@ -259,7 +260,7 @@ for (const engine of ENGINES) {
                     page.getByText('Chip bay vòng về bệ. Ngắm lại nhé!').waitFor({ timeout: 6_000 }).then(() => 'miss'),
                 ]).catch(() => 'none');
                 assert.notEqual(result, 'none', 'Enter launched Chip');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-launch-keys-${engine}`);
                 throw e;
