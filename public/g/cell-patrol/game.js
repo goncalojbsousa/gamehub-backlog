@@ -144,7 +144,7 @@
 
     // ─── Rounds ───
     function start(mode, boss) {
-        s = P.create(mode, boss, W / H); scale(); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; fingers = {}; mouse = null; toastFor = chipFor = 0; closeVeil(); kept.plays++; save(); inRound = true; G9K.roundStart(); dress(); tip(fine ? 'moveKeys' : 'move', 4.2);
+        s = P.create(mode, boss, W / H); scale(); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; fingers = {}; mouse = null; toastFor = chipFor = 0; closeVeil(); kept.plays++; save(); inRound = true; G9K.together(mode !== 'solo'); G9K.roundStart(); dress(); tip(fine ? 'moveKeys' : 'move', 4.2);
     }
     function dress() {
         var two = s.heroes.length > 1; $('top').hidden = false; $('dock').hidden = false; $('bPick').classList.toggle('both', two); $('bPick').disabled = two; $('pips').innerHTML = ''; for (var i = 0; i < s.most; i++) $('pips').appendChild(el('i')); set($('who'), tx(X.BOSSES[P.BOSSES[s.boss].id].name)); hud = 0; resize(); toast(tx(X.BOSSES[P.BOSSES[s.boss].id].name), 1.7); tick(0);

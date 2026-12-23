@@ -51,7 +51,7 @@
     function begin(i, mode) {
         leave(); close(); snd.wake(); var level = mode === 'duo' ? Math.max(1, kept.level) : kept.level, ch = C.chart(S[i], level, mode === 'duo' ? 4 : 0);
         g = { i: i, stage: S[i], level: level, mode: mode, ch: ch, r: C.create(ch, level), hit: [0, 0, 0, 0], lamp: [0, 0, 0, 0, 0, 0, 0, 0], phase: 'tune', since: now(), fresh: true, next: 0, finger: {}, key: {}, sound: {}, glad: 0, list: null, open: mode !== 'demo' };
-        if (g.open) { kept.plays++; save(); G9K.roundStart(); } $('top').hidden = false; backKey = ''; resize(); hud(); cue(); view.focus({ preventScroll: true }); wind();
+        if (g.open) { kept.plays++; save(); G9K.together(mode === 'duo'); G9K.roundStart(); } $('top').hidden = false; backKey = ''; resize(); hud(); cue(); view.focus({ preventScroll: true }); wind();
     }
     function now() { return performance.now() / 1000; }
     /** Seconds since the first beat, as the band plays, and as it is heard. */

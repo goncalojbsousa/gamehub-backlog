@@ -18,7 +18,7 @@
     /** mode: 'free', 'day' or 'duel'. who = whose turn (0 or 1) in a duel. */
     function play(mode, seed) {
         leave(); S.close(); var all = P.round(seed); g = { mode: mode, seed: seed, tasks: mode === 'duel' ? DUEL.map(function (i) { return all[i]; }) : all, i: -1, sum: 0, marks: [], wins: [0, 0], phase: 'aim', at: 0 };
-        kept.plays++; save(); inRound = true; G9K.roundStart(); $('play').hidden = false; next();
+        kept.plays++; save(); inRound = true; G9K.together(mode === 'duel'); G9K.roundStart(); $('play').hidden = false; next();
     }
     function next() { g.i++; if (g.i >= g.tasks.length) return finish(); g.t = g.tasks[g.i]; g.first = g.i % 2; g.who = g.mode === 'duel' ? g.first : 0; g.seen = []; serve(); }
     function serve() {
