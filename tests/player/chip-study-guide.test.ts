@@ -2,7 +2,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { translations } from '../../src/constants/translations';
-import { ownGames } from '../../src/data/own-games';
 import { playComboGames } from '../../src/data/playcombo-games';
 import { buildGamePlan } from '../../src/lib/gamePlan';
 import { afterReview, dueAt, GAPS, isDue, mergeReviews, planDays, schedule } from '../../src/lib/learn/review';
@@ -76,16 +75,40 @@ test('a subject without a game says so, with the nearest games and what is being
         const shelf = (id: string) => playComboGames.some((g) => g.id === id);
         assert.ok(subjectGames(s).some(shelf) || nearGames(s).some(shelf), `${s} has something to show`);
     }
-    const a = answerQuestion('học vật lý');
+    // Every teaching game hidden: the same answer whatever has reached the shelf since.
+    const a = answerQuestion('học vật lý', { hidden: subjectGames('physics') });
     assert.equal(a.study?.ready, false);
     assert.ok(a.picks.length > 0 && a.picks.every((p) => p.why[0] === 'near'));
-    assert.equal(a.study?.soon, 'g9k-bridge-builder');
 });
 
-test('"sắp có" only for a game that is not on the shelf; the day it is, it leads its subject', () => {
+/** What a player types for each subject with a game being made. */
+const ASKED: Record<keyof typeof COMING_GAMES, string> = {
+    english: 'học anh văn', math: 'học phân số', biology: 'học con vật', geography: 'học địa lý', history: 'học lịch sử',
+    coding: 'học lập trình', music: 'học nhạc', astronomy: 'học thiên văn', physics: 'học vật lý', energy: 'học năng lượng',
+};
+
+test('a subject whose game is on the shelf: no "sắp có", the game comes first, and a plan uses it', () => {
+    let landed = 0;
+    for (const [s, id] of Object.entries(COMING_GAMES) as [keyof typeof COMING_GAMES, string][]) {
+        const a = answerQuestion(ASKED[s]);
+        assert.equal(a.study?.subject, s);
+        if (!playComboGames.some((g) => g.id === id)) {
+            assert.equal(a.study?.soon, id, `${s}: still being made`);
+            continue;
+        }
+        landed++;
+        assert.equal(a.study?.soon, null, `${s}: on the shelf, yet still "sắp có"`);
+        assert.equal(a.study?.ready, true, s);
+        assert.equal(a.picks[0].game.id, id, s);
+        const plan = buildGamePlan(ASKED[s]);
+        assert.equal(plan.subject, s);
+        assert.equal(plan.stages[0].picks[0].game.id, id, s);
+    }
+    // Chip Chia Phần and Chip Đoán Con Gì are in since #369.
+    assert.ok(landed >= 2);
     for (const [s, id] of Object.entries(COMING_GAMES)) {
-        assert.equal(answerQuestion(`học ${s}`).study?.soon ?? null, ownGames.some((g) => g.id === id) || !answerQuestion(`học ${s}`).study ? null : id, s);
-        assert.equal(soonFor(s as Subject, () => true), null);
+        assert.equal(soonFor(s as Subject, (g) => g === id), null);
+        assert.equal(soonFor(s as Subject, () => false), id);
         assert.equal(subjectGames(s as Subject)[0], id);
     }
 });
@@ -106,8 +129,8 @@ test('a plan for a subject: a goal to check, three stages of 5 to 15 minutes, on
             for (const p of s.picks) assert.ok(subjectGames(plan.subject!).includes(p.game.id), `${q}: ${p.game.id}`);
         }
     }
-    // Nothing teaches physics yet: never called a physics plan.
-    assert.equal(buildGamePlan('học vật lý').subject, null);
+    // Nothing left that teaches physics: never called a physics plan.
+    assert.equal(buildGamePlan('học vật lý', subjectGames('physics')).subject, null);
     assert.equal(buildGamePlan('luyện ghi nhớ mỗi ngày').goal, 'memory');
 });
 

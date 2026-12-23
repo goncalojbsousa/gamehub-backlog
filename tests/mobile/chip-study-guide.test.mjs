@@ -2,6 +2,7 @@
 // and notes of the study notebook come back to be looked at. STUDY_SHOTS=<dir> saves pictures.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
@@ -14,16 +15,25 @@ const SIZES = [
 ];
 const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
 
+/** Pictures show the publishers' real covers; where one cannot be fetched, the site's own stand-in with the title. */
+async function cover(route) {
+    const url = route.request().url();
+    if (!SHOTS || route.request().resourceType() !== 'image') return route.abort();
+    const body = await new Promise((ok) => execFile('curl', ['-sf', '-m', '10', url], { encoding: 'buffer', maxBuffer: 5e6 }, (e, out) => ok(e ? null : out)));
+    return body?.length ? route.fulfill({ body }) : route.abort();
+}
+
 async function start(browser, size) {
     const context = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, deviceScaleFactor: SHOTS ? 2 : 1, locale: 'vi-VN', serviceWorkers: 'block' });
     const page = await context.newPage(), errors = [];
     page.setDefaultTimeout(15_000);
     page.on('pageerror', (e) => { if (!cutByNavigation.test(e.message)) errors.push(e.message); });
-    await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => (r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3"><rect width="4" height="3" fill="#0ea5e9"/></svg>' }) : r.abort()));
+    await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, cover);
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
     const shot = async (name, target) => {
         if (!SHOTS) return;
         if (target) await target.evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 90));
+        await page.waitForLoadState('networkidle').catch(() => undefined);
         await page.waitForTimeout(500);
         await page.screenshot({ path: path.join(SHOTS, `${name}-${size.viewport.width}.png`) });
     };
@@ -61,12 +71,13 @@ for (const engine of ENGINES) for (const size of SIZES) {
                 const text = await page.locator('main').innerText();
                 assert.doesNotMatch(text, /chưa rõ ý bạn|chưa có game nào khớp|Trợ lý|\b9K\b/i);
                 assert.equal(await page.locator('#plan-search-input').inputValue(), term.trim());
-                assert.match(await page.getByTestId('study-soon').textContent(), /^Sắp có: /);
                 await fits(); await shot(name);
             }
             await search(page, 'học vật lý'); await page.getByTestId('study-line').waitFor();
-            assert.match(await page.getByTestId('study-line').textContent(), /chưa có game đúng môn này/);
-            assert.equal(await page.locator('#game-plan').count(), 0); await fits(); await shot('search-hoc-vat-ly');
+            // Until a physics game is on the shelf Chip says there is none and makes no plan; from that day both turn around.
+            const making = (await page.getByTestId('study-soon').count()) === 1;
+            assert.match(await page.getByTestId('study-line').textContent(), making ? /chưa có game đúng môn này/ : /Chip gợi ý/);
+            assert.equal(await page.locator('#game-plan').count(), making ? 0 : 1); await fits(); await shot('search-hoc-vat-ly');
             await page.goto(BASE + '/search', { waitUntil: 'load' });
             await page.getByTestId('chip-line').waitFor(); // the page streams in behind its loading frame
             assert.ok((await page.getByTestId('chip-line').boundingBox()).height <= 80, 'Chip is one line');
