@@ -112,7 +112,8 @@ async function endRound(page) {
         if (!frame) await page.waitForTimeout(250);
     }
     assert.ok(frame, 'the game frame loaded');
-    await frame.waitForFunction(() => window.G9K && window.G9K.scene, null, { timeout: 15_000 });
+    // The whole page of the game, not only g9k.js: merge-2048.js runs after it and registers its own scene over ours.
+    await frame.waitForFunction(() => document.readyState === 'complete' && window.G9K && window.G9K.scene, null, { timeout: 15_000 });
     await frame.evaluate(() => {
         window.G9K.scene(() => ({ g: [2, 4, 8, 16, 0, 32, 64, 128, 0, 0, 256, 512, 2, 0, 1024, 2048] }));
         window.parent.postMessage({ type: 'g9k:round_start' }, '*');
