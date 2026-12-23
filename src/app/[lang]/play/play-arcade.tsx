@@ -1,12 +1,14 @@
 'use client'
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
+import { EducationRail } from '@/src/components/home/education-rail';
+import type { EduSubject } from '@/src/data/education';
 import { GameRail } from '@/src/components/home/game-rail';
 import { ChipShipCorner } from '@/src/components/play/chip-ship/chip-ship';
 import {
@@ -92,7 +94,7 @@ function useArcadeList(query: string, category: PlayComboCategoryId | 'all', ena
     };
 }
 
-export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
+export default function PlayArcade({ initial, education = [] }: { initial: ArcadeInitial; education?: Array<PlayComboGame & { subject: EduSubject }> }) {
     const { t } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
 
@@ -202,19 +204,22 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     // Every category is one swipeable row, in the editorial order:
                     // a browse page of rows, not twelve walls of tiles, so the
                     // whole catalogue fits in a few screens.
-                    PLAYCOMBO_CATEGORIES.map((category) => {
+                    PLAYCOMBO_CATEGORIES.map((category, i) => {
                         const first = initial.rows[category.id] ?? [];
                         const count = counts.get(category.id) ?? 0;
                         if (!first.length) return null;
                         return (
+                            <Fragment key={category.id}>
                             <GameRail
-                                key={category.id}
                                 id={`cat-${category.id}`}
                                 title={label(category.id)}
                                 subtitle={t('play.gameCount', { count })}
                                 href={`/games?category=${category.id}`}
                                 games={first}
                             />
+                            {/* "Game giáo dục" (owner, 23/12/2026): second row, so the page still opens on games. */}
+                            {i === 0 ? <EducationRail games={education} /> : null}
+                            </Fragment>
                         );
                     })
                 )}

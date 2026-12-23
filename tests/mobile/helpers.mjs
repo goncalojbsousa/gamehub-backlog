@@ -32,6 +32,8 @@ export const PAGES = [
     // Bầu trời hành tinh xa: sky canvas, year bar, challenges, kind filter.
     '/journey/sky',
     '/games',
+    '/games/education',
+    '/games/education/health',
     '/daily',
     // Điện thoại của Chip: chat bubbles, answer buttons, mission card.
     '/chip',
@@ -42,7 +44,7 @@ export const PAGES = [
     '/chip/station',
     // Họ nhà Cún; the Chip tab bar sits on all five Chip pages (doc 61).
     '/chip/family',
-    // Tin của Chip (doc 94): the list and one article.
+    // Bài viết từ Chip (doc 94): the list and one article.
     '/news',
     '/news/molecule-lab-guide',
     '/leaderboard',

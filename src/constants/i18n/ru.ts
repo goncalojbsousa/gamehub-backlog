@@ -2410,7 +2410,7 @@ const ru: Catalogue = {
     "about.reason3Title":
         "Chip показывает дорогу",
     "about.reason3Text":
-        "Лис Chip идёт с вами через научные игры и пишет руководства по играм в разделе «Новости Chip».",
+        "Лис Chip идёт с вами через научные игры и пишет руководства по играм в разделе «Статьи Chip».",
     "about.reason4Title":
         "Сначала вьетнамский, одно касание — и играете",
     "about.reason4Text":
@@ -6685,9 +6685,9 @@ const ru: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
     "nav.chip.news":
-        "Новости Chip",
+        "Статьи Chip",
     "seo.news.title":
-        "Новости Chip: гайды и советы по играм",
+        "Статьи Chip: гайды и советы по играм",
     "seo.news.description":
         "Chip рассказывает, как играть в собственные игры Game9K, собрать все звёзды и что в них правда: клетки, химия, рис, сердце и мозг.",
     "news.intro":
@@ -6750,10 +6750,30 @@ const ru: Catalogue = {
         "Chip — речной детектив",
     "owngame.g9k-chip-runner.title":
         "Chip исследует тело",
-    "play.health":
-        "Игры о здоровье",
-    "play.healthLine":
-        "Играй и изучай своё тело вместе с Chip.",
+    "edu.title":
+        "Обучающие игры",
+    "edu.line":
+        "Играй и узнавай о теле, природе и числах.",
+    "edu.subjects":
+        "Выберите предмет",
+    "edu.all":
+        "Все",
+    "edu.seeAll":
+        "Все обучающие игры",
+    "edu.subject.health":
+        "Здоровье",
+    "edu.subject.chemistry":
+        "Химия",
+    "edu.subject.biology":
+        "Биология",
+    "edu.subject.math":
+        "Математика",
+    "edu.astronomy":
+        "Астрономия",
+    "edu.healthNote":
+        "Игры дают общие знания, а не медицинские советы.",
+    "seo.education.description":
+        "Бесплатные обучающие игры в браузере: тело человека, химия, биология и математика. Без установки.",
 };
 
 export default ru;

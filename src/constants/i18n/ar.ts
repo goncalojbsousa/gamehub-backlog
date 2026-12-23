@@ -2410,7 +2410,7 @@ const ar: Catalogue = {
     "about.reason3Title":
         "Chip يدلّك على الطريق",
     "about.reason3Text":
-        "الثعلب Chip يرافقك في الألعاب العلمية ويكتب أدلة اللعب في «أخبار Chip».",
+        "الثعلب Chip يرافقك في الألعاب العلمية ويكتب أدلة اللعب في «مقالات Chip».",
     "about.reason4Title":
         "الفيتنامية أولًا، والعب بضغطة واحدة",
     "about.reason4Text":
@@ -6685,9 +6685,9 @@ const ar: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip ودورية الخلايا",
     "nav.chip.news":
-        "أخبار Chip",
+        "مقالات Chip",
     "seo.news.title":
-        "أخبار Chip: أدلة ونصائح للألعاب",
+        "مقالات Chip: أدلة ونصائح للألعاب",
     "seo.news.description":
         "يشرح Chip طريقة لعب ألعاب Game9K الخاصة وكيف تجمع كل النجوم والعلم الحقيقي وراءها: الخلايا والكيمياء والأرز والقلب والدماغ.",
     "news.intro":
@@ -6750,10 +6750,30 @@ const ar: Catalogue = {
         "Chip محقّق النهر",
     "owngame.g9k-chip-runner.title":
         "Chip يستكشف الجسم",
-    "play.health":
-        "ألعاب عن الصحة",
-    "play.healthLine":
-        "العب واستكشف جسمك مع Chip.",
+    "edu.title":
+        "ألعاب تعليمية",
+    "edu.line":
+        "العب وتعلّم عن الجسم والطبيعة والأرقام.",
+    "edu.subjects":
+        "اختر المادة",
+    "edu.all":
+        "الكل",
+    "edu.seeAll":
+        "عرض كل الألعاب التعليمية",
+    "edu.subject.health":
+        "الصحة",
+    "edu.subject.chemistry":
+        "الكيمياء",
+    "edu.subject.biology":
+        "الأحياء",
+    "edu.subject.math":
+        "الرياضيات",
+    "edu.astronomy":
+        "الفلك",
+    "edu.healthNote":
+        "تقدّم الألعاب معلومات عامة وليست نصيحة طبية.",
+    "seo.education.description":
+        "ألعاب تعليمية مجانية في المتصفح: جسم الإنسان والكيمياء والأحياء والرياضيات. بلا تثبيت، العب فورًا.",
 };
 
 export default ar;

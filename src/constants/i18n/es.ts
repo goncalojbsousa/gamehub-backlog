@@ -2410,7 +2410,7 @@ const es: Catalogue = {
     "about.reason3Title":
         "Chip marca el camino",
     "about.reason3Text":
-        "El zorro Chip te acompaña por los juegos de ciencia y escribe guías para jugar en «Noticias de Chip».",
+        "El zorro Chip te acompaña por los juegos de ciencia y escribe guías para jugar en «Artículos de Chip».",
     "about.reason4Title":
         "Primero en vietnamita, un toque y a jugar",
     "about.reason4Text":
@@ -6685,9 +6685,9 @@ const es: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip y la patrulla celular",
     "nav.chip.news":
-        "Noticias de Chip",
+        "Artículos de Chip",
     "seo.news.title":
-        "Noticias de Chip: guías y trucos de juegos",
+        "Artículos de Chip: guías y trucos de juegos",
     "seo.news.description":
         "Chip explica cómo jugar a los juegos propios de Game9K, cómo lograr todas las estrellas y la ciencia real detrás: células, química, arroz, corazón y cerebro.",
     "news.intro":
@@ -6750,10 +6750,30 @@ const es: Catalogue = {
         "Chip, detective del río",
     "owngame.g9k-chip-runner.title":
         "Chip explora el cuerpo",
-    "play.health":
-        "Juegos de salud",
-    "play.healthLine":
-        "Juega y explora tu cuerpo con Chip.",
+    "edu.title":
+        "Juegos educativos",
+    "edu.line":
+        "Juega y aprende sobre el cuerpo, la naturaleza y los números.",
+    "edu.subjects":
+        "Elige una materia",
+    "edu.all":
+        "Todos",
+    "edu.seeAll":
+        "Ver todos los juegos educativos",
+    "edu.subject.health":
+        "Salud",
+    "edu.subject.chemistry":
+        "Química",
+    "edu.subject.biology":
+        "Biología",
+    "edu.subject.math":
+        "Matemáticas",
+    "edu.astronomy":
+        "Astronomía",
+    "edu.healthNote":
+        "Los juegos ofrecen conocimientos generales, no consejos médicos.",
+    "seo.education.description":
+        "Juegos educativos gratis en el navegador: cuerpo humano, química, biología y matemáticas. Sin instalar nada.",
 };
 
 export default es;

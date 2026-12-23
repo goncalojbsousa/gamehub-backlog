@@ -2410,7 +2410,7 @@ const ko: Catalogue = {
     "about.reason3Title":
         "Chip이 길을 안내해요",
     "about.reason3Text":
-        "여우 Chip이 과학 게임을 함께하고 \"Chip의 소식\"에 게임 방법 안내를 써요.",
+        "여우 Chip이 과학 게임을 함께하고 \"Chip의 글\"에 게임 방법 안내를 써요.",
     "about.reason4Title":
         "베트남어 먼저, 한 번 누르면 플레이",
     "about.reason4Text":
@@ -6685,9 +6685,9 @@ const ko: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
     "nav.chip.news":
-        "Chip의 소식",
+        "Chip의 글",
     "seo.news.title":
-        "Chip의 소식: 게임 가이드와 팁",
+        "Chip의 글: 게임 가이드와 팁",
     "seo.news.description":
         "Chip이 Game9K 자체 게임의 방법, 별을 모두 얻는 팁, 진짜 과학을 알려 줍니다. 세포, 화학, 벼, 심장, 뇌. 읽고 바로 플레이하세요.",
     "news.intro":
@@ -6750,10 +6750,30 @@ const ko: Catalogue = {
         "Chip, 강 건너기 탐정",
     "owngame.g9k-chip-runner.title":
         "Chip의 몸속 탐험",
-    "play.health":
-        "건강 게임",
-    "play.healthLine":
-        "Chip과 함께 놀면서 우리 몸을 탐험해요.",
+    "edu.title":
+        "교육 게임",
+    "edu.line":
+        "놀면서 몸과 자연, 숫자를 알아가요.",
+    "edu.subjects":
+        "과목 선택",
+    "edu.all":
+        "전체",
+    "edu.seeAll":
+        "교육 게임 모두 보기",
+    "edu.subject.health":
+        "건강",
+    "edu.subject.chemistry":
+        "화학",
+    "edu.subject.biology":
+        "생물",
+    "edu.subject.math":
+        "수학",
+    "edu.astronomy":
+        "천문",
+    "edu.healthNote":
+        "게임은 일반 상식이며 의학적 조언이 아닙니다.",
+    "seo.education.description":
+        "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
 };
 
 export default ko;

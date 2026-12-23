@@ -52,7 +52,7 @@ export default async function Image({ params }: { params: Promise<{ code: string
         const idea = await sharedIdea(link.score);
         if (idea) return ideaImage(idea.card, idea.game, size);
     }
-    // An article of Tin của Chip: its ready-made 1200×630 picture, title included (tools/news/build-images.mjs).
+    // An article of Bài viết từ Chip: its ready-made 1200×630 picture, title included (tools/news/build-images.mjs).
     const news = sharedNews(link);
     const newsPicture = news ? await loadImage(new URL(newsOgImage(news, 'vi'), await requestBase()).toString()) : null;
     if (newsPicture) {

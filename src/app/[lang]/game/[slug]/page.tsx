@@ -14,7 +14,8 @@ import { targetWhere } from "@/src/lib/gameTarget";
 import { getPlayComboGame } from "@/src/data/playcombo-games";
 import { playPath } from "@/src/data/own-games";
 import { NewsStrip } from "@/src/components/news/news-strip";
-import { HealthGames, healthGames } from "@/src/components/play/health-games";
+import { EducationGames } from "@/src/components/play/education-games";
+import { educationGames } from "@/src/lib/shelves/education";
 import { talkMode } from "@/src/lib/chip/talk";
 
 // USE CACHE TO REQUEST IGDB ONLY 1 TIME
@@ -87,7 +88,7 @@ export default async function GamePageServer({ params }: { params: Promise<{ slu
             playHref={playable ? playPath(playable.id) : null}
             playId={playable?.id ?? null}
             chipTalk={talkMode(process.env.CHIP_TALK)}
-            health={<HealthGames games={healthGames(playable?.id ?? null)} locale={locale} />}
+            education={<EducationGames games={await educationGames()} current={playable?.id ?? null} locale={locale} />}
             news={<NewsStrip gameId={playable?.id ?? null} locale={locale} />}
         />
     );

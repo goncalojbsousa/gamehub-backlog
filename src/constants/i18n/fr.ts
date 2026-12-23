@@ -2410,7 +2410,7 @@ const fr: Catalogue = {
     "about.reason3Title":
         "Chip montre le chemin",
     "about.reason3Text":
-        "Chip le renard t'accompagne dans les jeux de science et écrit des guides de jeu dans « Les nouvelles de Chip ».",
+        "Chip le renard t'accompagne dans les jeux de science et écrit des guides de jeu dans « Articles de Chip ».",
     "about.reason4Title":
         "Le vietnamien d'abord, un geste pour jouer",
     "about.reason4Text":
@@ -6685,9 +6685,9 @@ const fr: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip et la patrouille des cellules",
     "nav.chip.news":
-        "Les nouvelles de Chip",
+        "Articles de Chip",
     "seo.news.title":
-        "Les nouvelles de Chip : guides et astuces de jeux",
+        "Articles de Chip : guides et astuces de jeux",
     "seo.news.description":
         "Chip explique comment jouer aux jeux maison de Game9K, gagner toutes les étoiles et la vraie science derrière : cellules, chimie, riz, cœur et cerveau.",
     "news.intro":
@@ -6750,10 +6750,30 @@ const fr: Catalogue = {
         "Chip, détective de la rivière",
     "owngame.g9k-chip-runner.title":
         "Chip explore le corps",
-    "play.health":
-        "Jeux sur la santé",
-    "play.healthLine":
-        "Joue et explore ton corps avec Chip.",
+    "edu.title":
+        "Jeux éducatifs",
+    "edu.line":
+        "Joue et découvre le corps, la nature et les nombres.",
+    "edu.subjects":
+        "Choisir une matière",
+    "edu.all":
+        "Tous",
+    "edu.seeAll":
+        "Voir tous les jeux éducatifs",
+    "edu.subject.health":
+        "Santé",
+    "edu.subject.chemistry":
+        "Chimie",
+    "edu.subject.biology":
+        "Biologie",
+    "edu.subject.math":
+        "Maths",
+    "edu.astronomy":
+        "Astronomie",
+    "edu.healthNote":
+        "Ces jeux donnent des connaissances générales, pas un avis médical.",
+    "seo.education.description":
+        "Jeux éducatifs gratuits dans le navigateur : corps humain, chimie, biologie et maths. Rien à installer.",
 };
 
 export default fr;

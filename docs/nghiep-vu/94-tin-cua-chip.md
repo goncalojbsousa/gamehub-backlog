@@ -1,4 +1,6 @@
-# 94 · Tin của Chip (`/news`)
+# 94 · Bài viết từ Chip (`/news`)
+
+> Từ 23/12/2026 chuyên mục có tên hiển thị **"Bài viết từ Chip"** (tiếng Anh: **"News"**), thay cho "Tin của Chip". Địa chỉ `/news` giữ nguyên. Giao diện không gọi chuyên mục là báo, tạp chí hay tin tức thời sự.
 
 Chủ dự án, 23/12/2026: cần một trang tin để Chip viết hướng dẫn chi tiết các game Game9K tự làm, tạo hứng thú cho game thủ, có nút chia sẻ nhanh lên mạng xã hội và link vào game để chơi liền.
 
@@ -52,15 +54,23 @@ Từ 23/12/2026 (chủ dự án: "phải là màu xanh hoặc màu cam để d�
 
 ### Cuối mọi trang: "Bài khác của Chip"
 
-Ngay trên chân trang của **mọi trang có chân trang** là khối "Bài khác của Chip" (`src/components/news/news-strip.tsx`) với 4 bài (điện thoại hiện 3) và link vào `/news`.
+Ngay trên chân trang của **mọi trang có chân trang** là khối "Bài khác của Chip" (`src/components/news/news-strip.tsx`) với 4 bài (điện thoại hiện 3) và nút "Xem tất cả Bài viết từ Chip" vào `/news`.
 
 - Trang của một game: bài hướng dẫn của chính game đó đứng đầu, rồi bài cùng chủ đề, rồi bài mới nhất. Trang khác: bài mới nhất của mỗi chủ đề (`stripNews`).
 - Layout dựng khối ở máy chủ và chuyển cho `<Footer>` qua `NewsSlot`, nên bài viết không vào JavaScript của trang. Trang mới chỉ cần có `<Footer />`.
 - Không hiện ở `/news`, trang bài (đã có danh sách riêng), trang quản trị, và khi game đang phủ toàn màn hình (P15).
 
-### Cột bên của trang game: "Game sức khoẻ"
+Khối này là phần nội dung cuối cùng, dưới mọi phần Sự kiện. Không hiện trong khu làm việc của studio (`/studio/games`, `/studio/insights`, `/studio/preview`).
 
-`src/components/play/health-games.tsx` liệt kê các game về cơ thể (`HEALTH_GAMES` trong `src/data/own-games.ts`), bỏ game đang xem. Máy tính: ở cột bên. Điện thoại: ngay dưới "Game giống thế này". Có ở `/play/[id]` và `/game/[slug]`. Game mới về cơ thể thì thêm id vào `HEALTH_GAMES`.
+### Game giáo dục
+
+Chủ dự án, 23/12/2026: "Game sức khoẻ: nên là con của Game Giáo dục". Danh sách duy nhất ở `src/data/education.ts`, chia Sức khoẻ, Hoá học, Sinh học, Toán; mỗi game một môn. Game của studio có kỹ năng chính `MATH` trong GameCuration tự vào môn Toán. Dùng ở:
+
+- cột bên trang game (`education-games.tsx`): cùng môn với game đang xem đứng trước; điện thoại thì nằm dưới "Game giống thế này";
+- kệ trên trang chủ và `/play` (`education-rail.tsx`), có thẻ chọn môn;
+- trang danh sách `/games/education` và `/games/education/<môn>`.
+
+Thiên văn chưa có game trên kệ nên thẻ "Thiên văn" mở Phòng thí nghiệm quỹ đạo của Hành trình. Có game thật thì thêm môn vào `EDU_SUBJECTS`.
 
 ## 5. Cách viết một bài
 

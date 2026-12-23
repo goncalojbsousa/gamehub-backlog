@@ -23,7 +23,7 @@ export const CHIP_ACTIONS = [
     { id: 'ship', label: 'nav.chip.ship', icon: '⭐' },
 ] as const;
 
-/** Pages about Chip's games outside /chip: a link in the menu, not a tab of /chip/* (Tin của Chip, doc 94). */
+/** Pages about Chip's games outside /chip: a link in the menu, not a tab of /chip/* (Bài viết từ Chip, doc 94). */
 export const CHIP_LINKS = [{ href: '/news', label: 'nav.chip.news', icon: '📰' }] as const;
 
 /** Pages where the 9KShip sits in the corner (docs/nghiep-vu/58): the home page and /play. */

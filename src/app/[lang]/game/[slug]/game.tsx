@@ -31,12 +31,12 @@ interface GamePageProps {
     playId?: string | null;
     /** CHIP_TALK on the server (doc 39). */
     chipTalk?: TalkMode;
-    /** "Game sức khoẻ" and "Bài khác của Chip", drawn on the server. */
-    health?: ReactNode;
+    /** "Game giáo dục" and "Bài khác của Chip", drawn on the server. */
+    education?: ReactNode;
     news?: ReactNode;
 }
 
-export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref, playId = null, chipTalk = 'rules', health = null, news }) => {
+export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref, playId = null, chipTalk = 'rules', education = null, news }) => {
     const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
     const [selectedScreenshot, setSelectedScreenshot] = useState(game.screenshots?.[0] || null);
@@ -257,7 +257,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHr
                             <MobileFold id="info" title={t('gamepage.foldInfo')} open={openFold === 'info'} onToggle={() => toggleFold('info')}>
                                 <GameInfo game={game} />
                             </MobileFold>
-                            <div className="mt-6 hidden lg:block">{health}</div>
+                            <div className="mt-6 hidden lg:block">{education}</div>
                         </div>
 
                         {/* Main Content Area */}
@@ -278,7 +278,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHr
                             
                             {/* Reviews Section */}
                             <GameReviews target={{ source: 'IGDB', gameId: game.id }} />
-                            <div className="mt-8 lg:hidden">{health}</div>
+                            <div className="mt-8 lg:hidden">{education}</div>
                         </div>
                     </div>
                 </div>

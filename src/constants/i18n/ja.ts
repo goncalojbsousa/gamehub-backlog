@@ -2410,7 +2410,7 @@ const ja: Catalogue = {
     "about.reason3Title":
         "Chipが道案内",
     "about.reason3Text":
-        "キツネのChipが科学ゲームを一緒に進み、「Chipのニュース」に遊び方ガイドを書きます。",
+        "キツネのChipが科学ゲームを一緒に進み、「Chipの記事」に遊び方ガイドを書きます。",
     "about.reason4Title":
         "ベトナム語が第一、タップですぐ遊べる",
     "about.reason4Text":
@@ -6685,9 +6685,9 @@ const ja: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip の細胞パトロール",
     "nav.chip.news":
-        "Chipのニュース",
+        "Chipの記事",
     "seo.news.title":
-        "Chipのニュース：ゲームの遊び方とコツ",
+        "Chipの記事：ゲームの遊び方とコツ",
     "seo.news.description":
         "ChipがGame9Kオリジナルゲームの遊び方、星を全部とるコツ、本当の科学を紹介します。細胞、化学、稲、心臓、脳。読んだらすぐ遊べます。",
     "news.intro":
@@ -6750,10 +6750,30 @@ const ja: Catalogue = {
         "Chip は川の名探偵",
     "owngame.g9k-chip-runner.title":
         "Chip のからだ探検",
-    "play.health":
-        "からだと健康のゲーム",
-    "play.healthLine":
-        "Chip と遊びながら、からだを探検しよう。",
+    "edu.title":
+        "学べるゲーム",
+    "edu.line":
+        "遊びながら、からだ・自然・数がもっとわかる。",
+    "edu.subjects":
+        "科目を選ぶ",
+    "edu.all":
+        "すべて",
+    "edu.seeAll":
+        "学べるゲームをすべて見る",
+    "edu.subject.health":
+        "からだと健康",
+    "edu.subject.chemistry":
+        "化学",
+    "edu.subject.biology":
+        "生物",
+    "edu.subject.math":
+        "算数・数学",
+    "edu.astronomy":
+        "天文",
+    "edu.healthNote":
+        "ゲームの内容は一般的な知識で、医学的な助言ではありません。",
+    "seo.education.description":
+        "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
 };
 
 export default ja;
