@@ -22,7 +22,7 @@ import { gameNotes } from '@/src/lib/learn/catalog';
 import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn/notes';
 import type { NoteText, Words } from '@/src/lib/learn/standard';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
-import { useNotebookCopy } from './copy';
+import { useChipAskCopy } from '@/src/components/chip-ask/copy';
 import type { ActiveIdentity } from '@/src/lib/player/types';
 
 /** Notes of one kind shown before the list is opened further. */
@@ -71,7 +71,7 @@ async function chaptersOf(book: NoteBook): Promise<Chapter[]> {
 
 export function MyNotebookView() {
     const { t } = useLanguage();
-    const c = useNotebookCopy();
+    const c = useChipAskCopy().study;
     const identity = useOptionalPlayer()?.identity ?? null;
     const [chapters, setChapters] = useState<Chapter[] | null>(null);
     const [offline, setOffline] = useState(false);
@@ -134,7 +134,7 @@ export function MyNotebookView() {
 
 function GameChapter({ chapter: { game, studio, subject, tips, found } }: { chapter: Chapter }) {
     const { t } = useLanguage();
-    const c = useNotebookCopy();
+    const c = useChipAskCopy().study;
     const title = gameTitle(game, t);
     const id = `notes-${game.id}`;
     return (
@@ -162,7 +162,7 @@ function GameChapter({ chapter: { game, studio, subject, tips, found } }: { chap
 }
 
 function NoteList({ heading, notes }: { heading: string; notes: NoteText[] }) {
-    const c = useNotebookCopy();
+    const c = useChipAskCopy().study;
     if (!notes.length) return null;
     const grid = 'grid gap-3 sm:grid-cols-2 xl:grid-cols-3';
     const row = (n: NoteText) => <Note key={n.id} note={n} />;

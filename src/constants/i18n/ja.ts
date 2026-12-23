@@ -1965,6 +1965,8 @@ const ja: Catalogue = {
         "今週の人気",
     "skills.title":
         "スキルプロフィール",
+    "learn.title":
+        "まなびノート",
     "skills.intro":
         "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
     "skills.thisDevice":
@@ -6664,8 +6666,20 @@ const ja: Catalogue = {
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
     "edu.chip":
         "学べる",
-    "learn.title":
-        "まなびノート",
+    "friends.remove.title":
+        "グループから外す",
+    "friends.remove.hint":
+        "オーナーだけが操作できます。相手に通知は届きません。",
+    "friends.remove.button":
+        "外す",
+    "friends.remove.aria":
+        "{name} さんをグループから外す",
+    "friends.remove.ask":
+        "{name} さんをグループから外しますか？",
+    "friends.remove.text":
+        "{name} さんはこのグループを見られなくなり、ここで送った瞬間は削除されます。今の招待コードも無効になります。必要なときに新しく作れます。{name} さん自身のスコアと XP はそのままです。",
+    "friends.remove.done":
+        "{name} さんはグループから外れました。",
     "share.introTitle":
         "用意された紹介文",
     "share.introHint":
@@ -6710,6 +6724,10 @@ const ja: Catalogue = {
         "Chip は Game9K のキツネの案内役です。保護者の方もご安心ください：\n• Chip はアニメのキャラクターで、本物の人ではなく、個別メッセージも送りません。\n• 18歳未満の方とログインしていないゲストは、用意された質問で Chip にゲームのことを聞きます。ゲーム検索に入力した文字は Game9K のサーバーだけで読み取り、外部には送りません。\n• 人と人のチャットや個別メッセージはありません。\n• カードゲーム、ギャンブル、ガチャはありません。18歳未満と申告した方は、1ゲーム60分まで、1日180分までです。\n今日の記事：{title} – {link}",
     "news.intro.7":
         "「{game}」：{line}タップですぐ遊べます 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip のぴったり切り分け",
+    "owngame.g9k-animal-guess.title":
+        "Chip のどうぶつ当て",
 };
 
 export default ja;

@@ -59,7 +59,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
     return (
         <div
-            className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirm-dialog-title"
@@ -100,7 +100,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                         type="button"
                         onClick={onCancel}
                         disabled={isBusy}
-                        className="flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="min-h-11 flex-1 px-4 py-2 border border-border_detail text-color_text rounded-lg hover:bg-color_hover transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {cancelLabel ?? t('cancel')}
                     </button>
@@ -108,7 +108,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
                         type="button"
                         onClick={onConfirm}
                         disabled={isBusy}
-                        className={`flex-1 px-4 py-2 rounded-lg transition duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed ${destructive ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-color_reverse_sec hover:bg-color_reverse text-color_main'}`}
+                        className={`min-h-11 flex-1 px-4 py-2 rounded-lg transition duration-200 font-semibold disabled:opacity-50 disabled:cursor-not-allowed ${destructive ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-color_reverse_sec hover:bg-color_reverse text-color_main'}`}
                     >
                         {isBusy ? t('working') : confirmLabel}
                     </button>

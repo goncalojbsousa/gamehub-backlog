@@ -38,6 +38,9 @@ test('a file brings the groups of the keys it names, whole or started', () => {
     assert.ok(used(`t('home.shelf.' + id)`).includes('home.shelf'));
     assert.ok(used(`t('about.reason' + n)`).includes('about'));
     assert.ok(used('`owngame.${id}.title`').includes('owngame.g9k-2048'));
+    // A key without a dot, only where t() asks for it (23/12/2026: the "Huỷ" button of the dialogs was blank).
+    assert.deepEqual(used(`t('cancel'); isBusy ? t("working") : x`), ['cancel', 'working']);
+    assert.deepEqual(used(`if (action === 'cancel') act('working')`), []);
     // Words that only look like keys bring nothing.
     assert.deepEqual(used(`import x from './a.b'; const u = 'example.com'; const v = "1.5";`), []);
 });

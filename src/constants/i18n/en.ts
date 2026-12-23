@@ -1965,6 +1965,8 @@ const en: Catalogue = {
         "Most played this week",
     "skills.title":
         "Skill profile",
+    "learn.title":
+        "Study notebook",
     "skills.intro":
         "Each week your best scores are compared with everyone who played the same games in the last 28 days, on a 0–100 scale. There is no overall score.",
     "skills.thisDevice":
@@ -6664,8 +6666,20 @@ const en: Catalogue = {
         "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
     "edu.chip":
         "Educational",
-    "learn.title":
-        "Study notebook",
+    "friends.remove.title":
+        "Remove from the group",
+    "friends.remove.hint":
+        "Only the owner can do this. The person gets no notification.",
+    "friends.remove.button":
+        "Remove",
+    "friends.remove.aria":
+        "Remove {name} from the group",
+    "friends.remove.ask":
+        "Remove {name} from the group?",
+    "friends.remove.text":
+        "{name} will no longer see this group, and the moments {name} sent here are deleted. The current invite code is cancelled too; make a new one when you need it. {name} keeps their own scores and XP.",
+    "friends.remove.done":
+        "{name} is no longer in the group.",
     "share.introTitle":
         "Ready-made introductions",
     "share.introHint":
@@ -6710,6 +6724,10 @@ const en: Catalogue = {
         "Chip is the fox navigator of Game9K. Good to know for parents:\n• Chip is a cartoon character, not a real person, and sends no private messages.\n• Under-18s and guests who are not signed in ask Chip about a game with ready-made questions. Words typed into the game finder are read only on Game9K’s own server and are not sent outside.\n• There is no chat and there are no private messages between people.\n• No card games, gambling or loot boxes. Players who say they are under 18: at most 60 minutes per game and 180 minutes a day.\nToday’s article: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Tap to play 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip's Fair Slices",
+    "owngame.g9k-animal-guess.title":
+        "Chip's Animal Guess",
 };
 
 export default en;
