@@ -73,7 +73,8 @@ const BUDGETS = {
     // Bảng xếp hạng: server-rendered cards, no board script on this page.
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,
-    '/me/time/page': 165,
+    // Raised by 2 for now (23/12/2026), as '/page': own games' titles in the shared words; measured 164.8 on a local build.
+    '/me/time/page': 167,
     // Sổ tay học tập (doc 101): each game's notes load after, only for games the player learnt from.
     '/me/notebook/page': 172,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
@@ -100,7 +101,8 @@ const BUDGETS = {
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // Raised 205 → 207 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Đội Bạch Cầu it measured just over 205.0 on CI (204.3 on a local build).
-    '/studio/page': 207,
+    // Raised by 2 for now (23/12/2026), as '/page': own games' titles in the shared words; measured 207.1 on a local build.
+    '/studio/page': 209,
     // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
     '/studio/starter-kit/page': 170,
     // Raised by 2 (23/12/2026): words of two new own games, the study notebook and the saves' loader; measured 170.0 on a local build.
