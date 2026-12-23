@@ -74,14 +74,12 @@ test('the content rules hold (docs/quy-tac/02)', () => {
 
 test('Chip Tuần Tra Tế Bào keeps the approved words', () => {
     const t = ALL_NEWS.find((n) => n.slug === 'cell-patrol-guide')!.vi;
-    const withWord = lines(t).filter((l) => /ung thư/i.test(l));
-    assert.equal(withWord.length, 1, 'said once, as the game notebook does');
-    assert.match(withWord[0], /ngoài đời có tế bào ung thư vẫn trốn được/);
-    assert.ok(t.facts.includes(withWord[0]));
+    // The medical word stays in the game's own notebook (docs/nghiep-vu/90, "Chữ dùng"); an article says "tế bào lạ".
+    for (const line of all) assert.doesNotMatch(line, /ung thư|cancer|tumou?r/i);
+    assert.ok(t.facts.some((l) => /ngoài đời có những tế bào lạ vẫn trốn được/.test(l)), 'still honest: some cells escape');
     assert.equal(t.note, 'Game là kiến thức phổ thông, không phải lời khuyên y tế.');
     assert.match(t.title, /khối tế bào lạ/);
     assert.doesNotMatch(lines(t).join(' '), /khối u\b|chữa|khỏi bệnh|giết/i);
-    for (const n of ALL_NEWS) if (n.slug !== 'cell-patrol-guide') assert.doesNotMatch(lines(n.vi).join(' '), /ung thư/i, n.slug);
 });
 
 test('every picture exists; the share picture is a 1200×630 JPEG', () => {

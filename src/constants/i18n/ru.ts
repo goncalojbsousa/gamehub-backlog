@@ -2410,7 +2410,7 @@ const ru: Catalogue = {
     "about.reason3Title":
         "Chip показывает дорогу",
     "about.reason3Text":
-        "Лис Chip идёт с вами через научные игры.",
+        "Лис Chip идёт с вами через научные игры и пишет руководства по играм в разделе «Новости Chip».",
     "about.reason4Title":
         "Сначала вьетнамский, одно касание — и играете",
     "about.reason4Text":
