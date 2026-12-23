@@ -5,12 +5,12 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { cutByNavigation } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.SAVE_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const SIZES = [{ viewport: { width: 390, height: 844 }, hasTouch: true }, { viewport: { width: 1440, height: 900 }, hasTouch: false }];
 const ME = '98000000-0000-4000-8000-000000000098', RIVER = 'g9k-river-detective';
-const cutByNavigation = /localhost:\d+\/api\/.* due to access control checks/;
 const uuid = (n) => `98000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 /** A river save with the first `n` cases solved, as the SDK writes it. */
 const river = (n, extra = {}) => JSON.stringify({ g9k: { level: n + 1, done: false }, stars: { kg: Array(n).fill(3), guard: [], lamp: [] }, plays: n + 1, day: {}, record: n * 3, now: null, ...extra });
@@ -20,7 +20,7 @@ async function start(browser, size, account) {
     const context = await browser.newContext({ ...size, deviceScaleFactor: SHOTS ? 2 : 1, locale: 'vi-VN', serviceWorkers: 'block' });
     const page = await context.newPage(), errors = [], posts = [];
     page.setDefaultTimeout(20_000);
-    page.on('pageerror', (e) => { if (!cutByNavigation.test(e.message)) errors.push(e.message); });
+    page.on('pageerror', (e) => { if (!cutByNavigation(e.message, { api: /player\/\S+/ })) errors.push(e.message); });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await page.route('**/api/auth/session', (r) => r.fulfill({ json: account ? { user: { id: ME, name: 'Phi hành gia' }, expires: '2099-01-01T00:00:00.000Z' } : null }));
     if (account) {
@@ -87,7 +87,11 @@ for (const engine of ENGINES) for (const size of SIZES) {
         const { page, errors, shot, play, fits } = await start(browser, size);
         let g = await play(RIVER); await g.locator('.cta').click(); await g.waitForFunction(() => RiverNow.state());
         await g.evaluate(() => { const s = RiverNow.state(), m = RiverCore.solve(s.p, s.far, s.side).path[0]; s.p.who.forEach((_, i) => { if (m >> i & 1) document.querySelector(`.who[data-n="${i + 1}"]`).click(); }); document.getElementById('hull').click(); });
-        await g.waitForFunction(() => RiverNow.state().trips === 1 && !RiverNow.busy()); await page.waitForTimeout(1_300);
+        await g.waitForFunction(() => RiverNow.state().trips === 1 && !RiverNow.busy()); 
+        // The page holds the save, not the game's own storage: without an answer from the page the SDK would keep it there, and every step below would still pass.
+        let row, now; for (let i = 0; i < 60 && !(now = (row = await device(page, RIVER)) && JSON.parse(row.state).now)?.log.length; i++) await page.waitForTimeout(100);
+        assert.equal(now?.log.length, 1, 'the crossing is in the page store');
+        assert.deepEqual(await g.evaluate(() => Object.keys(localStorage).filter((k) => /"now":/.test(localStorage.getItem(k)))), [], 'and not in the storage of the game');
         for (const [q, words] of [['?c=abcd1234', /Ván thách luôn bắt đầu mới/], ['?daily=1', /Thử thách hôm nay bắt đầu bằng ván mới/]]) {
             g = await play(RIVER + q, () => document.querySelector('.cta'));
             assert.equal(await g.evaluate(() => RiverNow.state()), null, 'at the pier, not in the old case');
