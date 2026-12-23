@@ -75,7 +75,7 @@ Test tự kiểm: game có thật, link Chơi ngay đúng, đủ ảnh, ảnh ch
 
 - **Đăng (bài ra mắt và 3 bài mẫu):** Chip ra mắt Tin của Chip, Chip Thám Tử Qua Sông, Chip Và Đội Bạch Cầu, Chip Ghép Phân Tử.
 - **Đã hoàn thiện, chờ duyệt ảnh ở PR #340 (5 bài):** Chip Tuần Tra Tế Bào, Chip Và Xe Tăng Tí Hon, Chip Hoà Cùng Nhịp Đập, Chip Nối Đường Thần Kinh, Chip Du Lịch Trong Bụng. Mỗi bài có ba ảnh trong game.
-- **Bản nháp, `draft: true` (5 bài):** viết xong trước khi có yêu cầu dừng, giữ lại để khỏi làm hai lần: Chip Nối Mạch Carbon, Chip Trồng Vườn Đậu, Chip Chăm Ruộng Lúa, Chip Thăm Tế Bào Lá, Chip Soi Giọt Nước Màu. Mỗi bài mới có một ảnh trong game.
+- **Đã hoàn thiện, đã duyệt ảnh, ở PR #339 (5 bài):** Chip Soi Giọt Nước Màu, Chip Thăm Tế Bào Lá, Chip Trồng Vườn Đậu, Chip Chăm Ruộng Lúa, Chip Nối Mạch Carbon. Mỗi bài ba ảnh; lượt đầu của từng game đã chơi tới đủ 30 sao bằng Playwright.
 - **Chưa viết:** Tính nhẩm 60 giây, Ghép số 2048, Xe ủi tuyết, Đấu pháo tuyết, Mê cung Giáng Sinh, Xây tháp, Bắn sao trong vòng tròn, Sudoku 4 mức, Ô ăn quan, Cờ caro, Cờ vua 3D, Cờ vua Thang Đấu, Dò mìn, Gấp chuỗi, Chip Giao Hàng, Chip Taxi Xếp Xe, Chip Tô Rừng, Chip Tranh Ô Số.
 
 Cách chơi viết sau khi mở từng game bằng Playwright ngày 23/12/2026. Phần sau vài phút đầu dựa vào tài liệu của game và ảnh có sẵn, chưa chơi tay tới cuối. Thời gian chơi là ước lượng từ số đo của người chơi máy, nới thêm cho người thật.
