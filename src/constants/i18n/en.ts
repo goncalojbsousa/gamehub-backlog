@@ -6726,6 +6726,8 @@ const en: Catalogue = {
         "Chip's Fair Slices",
     "owngame.g9k-animal-guess.title":
         "Chip's Animal Guess",
+    "owngame.g9k-orbit-launch.title":
+        "Chip’s Orbit Launch",
 };
 
 export default en;

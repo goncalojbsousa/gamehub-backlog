@@ -6726,6 +6726,8 @@ const ar: Catalogue = {
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":
         "Chip وتخمين الحيوان",
+    "owngame.g9k-orbit-launch.title":
+        "Chip يطلق المركبة",
 };
 
 export default ar;

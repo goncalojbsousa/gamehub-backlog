@@ -22,8 +22,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     ],
 };
 
-/** Astronomy has no game on the shelf yet: its chip opens the orbit lab of the Solar System journey. */
-export const ASTRONOMY_PATH = '/journey/system/lab';
+/** Astronomy has one game so far, and a subject needs two: its chip opens that game (docs/nghiep-vu/108-chip-phong-tau.md). */
+export const ASTRONOMY_PATH = '/play/g9k-orbit-launch';
 
 export const eduPath = (subject?: EduSubject | null): string => `/games/education${subject ? `/${subject}` : ''}`;
 

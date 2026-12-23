@@ -6726,6 +6726,8 @@ const fr: Catalogue = {
         "Chip et les parts égales",
     "owngame.g9k-animal-guess.title":
         "Chip devine l'animal",
+    "owngame.g9k-orbit-launch.title":
+        "Chip, décollage spatial",
 };
 
 export default fr;

@@ -51,7 +51,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
- * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
+ * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -407,6 +408,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Animal guessing yes or no questions, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-orbit-launch',
+        title: 'Chip Phóng Tàu',
+        url: '/g/orbit-launch/index.html',
+        image: '/g/covers/orbit-launch.png',
+        description: 'Xoay hướng, chọn lực rồi phóng tàu cùng Chip. Lướt qua các hành tinh để mượn lực hút, như Voyager và Cassini từng làm, và tới đích với ít nhiên liệu nhất. 24 chuyến bay, mỗi ngày một bản đồ mới, hai người chơi trên một máy.',
+        searchEn: 'Gravity slingshot space puzzle, planets, astronomy, 2 player.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -512,6 +522,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
     'g9k-fair-slice': ['MATH', 'REFLEX'],
     'g9k-animal-guess': ['LOGIC', 'MEMORY'],
+    'g9k-orbit-launch': ['LOGIC', 'MATH'],
 };
 
 /**
