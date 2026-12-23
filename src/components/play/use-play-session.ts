@@ -28,6 +28,7 @@ import {
     savePromptDue,
     type SavePromptState,
 } from '@/src/lib/player/playSession';
+import { NOTE_LIMITS } from '@/src/lib/learn/standard';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
@@ -116,6 +117,12 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const frameAt = useRef(Date.now());
     const readySent = useRef(false);
     const errorsSent = useRef(0);
+    /** Notes this page view has already passed on (docs/nghiep-vu/97). */
+    const learnt = useRef(new Set<string>());
+    const keeper = useRef(player);
+    useEffect(() => {
+        keeper.current = player;
+    }, [player]);
 
     const track = useCallback<PlaySession['track']>(
         (name, props) => {
@@ -288,6 +295,15 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             if (msg.type === 'coop') {
                 // S11 · which path a co-op room took (P2P or the Supabase fallback), for the traffic numbers.
                 void record?.({ kind: 'track', name: 'coop_join', props: { gameSlug, via: msg.via, players: msg.players } });
+                return;
+            }
+            if (msg.type === 'learn') {
+                // Study notebook: only notes Game9K has approved for this game are kept (keepNote); nothing shows during play.
+                const { current: p } = keeper;
+                const key = `${gameSlug}/${msg.id}`;
+                if (!p || learnt.current.has(key) || learnt.current.size >= NOTE_LIMITS.notes) return;
+                learnt.current.add(key);
+                void import('@/src/lib/learn/device').then((m) => m.keepNote(p, gameSlug, msg.id)).catch(() => learnt.current.delete(key));
                 return;
             }
             if (msg.type === 'loading') {

@@ -16,6 +16,7 @@ You are helping a studio turn this starter kit into their own HTML5 game for Gam
    - `G9K.roundStart()` đúng một lần khi bắt đầu mỗi lượt / exactly once when each round starts;
    - `G9K.roundEnd(score)` đúng một lần khi hết lượt, `score` là số nguyên / exactly once when it ends, `score` a whole number.
    Bắt đầu và kết thúc luôn xen kẽ. Starts and ends always alternate.
+   - `G9K.learn(id)` (không bắt buộc) khi người chơi vừa gặp một mục trong `g9k-notes.json`; chỉ gửi mã, không gửi chữ. Kiến thức phải thật và có nguồn, đừng tự bịa / optional, when the player has just met a note of `g9k-notes.json`; send the id, never text. Facts must be true and sourced; do not make them up.
 3. Không sửa `g9k.js`. Do not edit `g9k.js`.
 4. Dòng bản quyền đầu mỗi tệp và tệp `LICENSE`. The copyright line on top of each file and `LICENSE`.
 

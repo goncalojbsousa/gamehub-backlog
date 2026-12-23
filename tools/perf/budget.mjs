@@ -72,6 +72,8 @@ const BUDGETS = {
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,
     '/me/time/page': 165,
+    // Sổ tay học tập (doc 97): each game's notes load after, only for games the player learnt from.
+    '/me/notebook/page': 172,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 220,
     '/friends/[id]/planet/page': 155,

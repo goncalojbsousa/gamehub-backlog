@@ -98,6 +98,7 @@ export default function GamificationView() {
               {(
                 [
                   ['/daily', 'daily.title'],
+                  ['/me/notebook', 'learn.title'],
                   ['/me/skills', 'skills.title'],
                   ['/me/recap', 'recap.title'],
                   ['/me/challenges', 'mych.title'],

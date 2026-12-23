@@ -6664,6 +6664,8 @@ const fr: Catalogue = {
         "Jeux éducatifs gratuits dans le navigateur : corps humain, chimie, biologie et maths. Rien à installer.",
     "edu.chip":
         "Éducatifs",
+    "learn.title":
+        "Carnet d’apprentissage",
 };
 
 export default fr;

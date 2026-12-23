@@ -114,6 +114,18 @@
         var bonds = t.bonds.filter(function (b) { return at[b[0]] !== undefined; }).map(function (b) { return [at[b[0]], at[b[1]], b[2]]; });
         return { id: SHAPES[shape(g.map(function (a) { return t.atoms[a]; }), bonds)] || null, atoms: g };
     }
+    /** The element with the most free hands on the table, other than `not`; '' when there is none. */
+    function spare(t, not) {
+        var best = '', most = 0;
+        t.atoms.forEach(function (el, i) { var n = freeHands(t, i); if (el !== not && n > most) { most = n; best = el; } });
+        return best;
+    }
+    /** The right atoms for a molecule of the notebook, but some hands are still free: a second or third link is missing. */
+    function nearly(t, i) {
+        var g = group(t, i); if (g.length < 2 || !g.some(function (a) { return freeHands(t, a) > 0; })) return null;
+        var have = g.map(function (a) { return t.atoms[a]; }).sort().join();
+        return MOLECULES.filter(function (m) { return m.atoms.slice().sort().join() === have; }).map(function (m) { return m.id; })[0] || null;
+    }
     function take(t, list) {
         var keep = t.atoms.map(function (e, i) { return i; }).filter(function (i) { return list.indexOf(i) < 0; }), to = {};
         keep.forEach(function (i, k) { to[i] = k; });
@@ -310,7 +322,7 @@
     var api = {
         MASS: MASS, HANDS: HANDS, TRAY: TRAY, MOLECULES: MOLECULES, REACTIONS: REACTIONS, IDS: IDS, FED: FED, FLOW: FLOW, HOMES: HOMES, MILES: MILES, BOOST_AT: BOOST_AT, BOOST_MULT: BOOST_MULT, HOME_BOOST: HOME_BOOST,
         AWAY_CAP: AWAY_CAP, AWAY_RATE: AWAY_RATE, BOOK_BONUS: BOOK_BONUS, PAGE_BONUS: PAGE_BONUS, BOOK_TOTAL: BOOK_TOTAL, DROP: DROP, CONC: CONC, CUPS: CUPS, LIQUIDS: LIQUIDS, METALS: METALS, TASKS: TASKS, MAX_STARS: MAX_STARS,
-        count: count, mass: mass, weigh: weigh, table: table, freeHands: freeHands, addAtom: addAtom, join: join, group: group, finished: finished, take: take, phOf: phOf, neutral: neutral, rankMetals: rankMetals,
+        count: count, mass: mass, weigh: weigh, table: table, freeHands: freeHands, addAtom: addAtom, join: join, group: group, finished: finished, spare: spare, nearly: nearly, take: take, phOf: phOf, neutral: neutral, rankMetals: rankMetals,
         reaction: function (id) { return BY[id]; }, molecule: function (id) { return MOL[id]; }, home: home, fresh: fresh, made: made, booked: booked, atomOpen: atomOpen, flow: flow, shortOf: shortOf, sourceOf: sourceOf, uses: uses, allFed: allFed,
         nextMile: nextMile, income: income, rate: rate, opened: opened, needs: needs, solve: solve, build: build, cost: cost, maxBuy: maxBuy, buy: buy, boostCost: boostCost, boostOpen: boostOpen, buyBoost: buyBoost, tapValue: tapValue, tap: tap,
         step: step, away: away, task: task, finishTask: finishTask, pagesFor: pagesFor, solvedCount: solvedCount, canClose: canClose, close: close, homeOpen: homeOpen, start: start, load: load, save: save, parts: parts, short: short, span: span,

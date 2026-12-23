@@ -54,7 +54,7 @@ test('Chip Ghép Phân Tử is in the catalogue with page, cover, skills, contro
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {
     const scripts = [...read(FILES[0]).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', 'core.js', 'text.js', 'stage.js', 'game.js']);
+    assert.deepEqual(scripts, ['../g9k.js', '../shell.js', '../fx.js', '../chip-coach.js', 'core.js', 'text.js', 'notes.js', 'stage.js', 'game.js']);
     const fonts = [...read(DIR + 'game.css').matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
     const all = ['index.html', 'game.css', '../shell.css', ...scripts, ...fonts].map((f) => DIR + f);
     assert.ok(all.reduce((n, f) => n + statSync(f).size, 0) < 300_000);

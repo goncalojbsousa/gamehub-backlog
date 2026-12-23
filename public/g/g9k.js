@@ -28,6 +28,15 @@
  *   Automatic mode maps PokiSDK.gameLoadingFinished() and CrazyGames
  *   game.loadingStop() to G9K.ready(), so those games need nothing more.
  *
+ * STUDY NOTEBOOK (optional, for a game that teaches something):
+ *
+ *   G9K.learn('vitamin-c'); // the player met this note; saying it again is harmless
+ *
+ *   The notes' words are in g9k-notes.json beside your index.html, in Vietnamese and
+ *   English. Game9K reads that file when it reviews the game and shows its own approved
+ *   copy in the player's study notebook (/me/notebook). Only the id travels; an id that
+ *   is not in the approved file is ignored. Format and checker: /playground/test-game#study-notes
+ *
  * ERRORS: once this file is on the page, an uncaught error or a rejected
  * promise is reported as { type: 'g9k:error', kind } where kind is only the
  * error's class name (TypeError, ScriptError...). No message, no stack, no
@@ -111,6 +120,11 @@
             playing = false;
             var n = whole(score === undefined ? lastScore : score);
             post(n === undefined ? { type: 'g9k:round_end' } : { type: 'g9k:round_end', score: n });
+        },
+        /** The player met a note of g9k-notes.json. Only its id travels, never text. */
+        learn: function (id) {
+            if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
+            post({ type: 'g9k:learn', id: id });
         },
         /** The score so far; used by a round that ends without its own number. */
         score: function (score) {

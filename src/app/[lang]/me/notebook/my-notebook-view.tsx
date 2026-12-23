@@ -1,0 +1,203 @@
+'use client';
+
+/**
+ * `/me/notebook` · Sổ tay học tập (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md): what the player met
+ * in the games, by game. A book to look back in: no count to fill, no dot, nothing to claim.
+ * A guest's book is on this device; an account's is the device and the server together. The words come
+ * from src/data/learn (approved by Game9K, own and studio games alike), never from the game's frame.
+ */
+
+import { useEffect, useState } from 'react';
+import Link from '@/src/components/locale-link';
+import { EmptyNext } from '@/src/components/ui/empty-next';
+import { GameCover } from '@/src/components/play/game-cover';
+import { useLanguage } from '@/src/context/languageContext';
+import { useOptionalPlayer } from '@/src/context/playerContext';
+import { authHeaders } from '@/src/lib/player/sync';
+import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
+import { EDU_SUBJECTS, EDUCATION_GAMES, eduPath, type EduSubject } from '@/src/data/education';
+import { ownGames, playPath } from '@/src/data/own-games';
+import { addToNotebook, readNotebook } from '@/src/lib/learn/device';
+import { gameNotes } from '@/src/lib/learn/catalog';
+import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn/notes';
+import type { NoteText, Words } from '@/src/lib/learn/standard';
+import { fetchArcadeGames } from '@/src/lib/arcadeClient';
+import { useNotebookCopy } from './copy';
+import type { ActiveIdentity } from '@/src/lib/player/types';
+
+/** Notes of one kind shown before the list is opened further. */
+const FIRST_PAGE = 6;
+const LINK = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
+
+interface Chapter {
+    game: { id: string; title: string; image: string };
+    /** A studio wrote these notes; Game9K approved them. */
+    studio: boolean;
+    subject: EduSubject | null;
+    tips: NoteText[];
+    found: NoteText[];
+}
+
+/** null: the account's part cannot be read now. */
+async function serverBook(identity: ActiveIdentity): Promise<NoteBook | null> {
+    // A device the server has not met has nothing there.
+    if (identity.kind === 'guest' && !identity.registered) return {};
+    try {
+        const r = await fetch('/api/player/notes', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' });
+        return r.ok ? ((await r.json()) as { notes: NoteBook }).notes : null;
+    } catch {
+        return null;
+    }
+}
+
+async function chaptersOf(book: NoteBook): Promise<Chapter[]> {
+    const games = byGame(book);
+    // Own games are known here; a studio's game is asked for by its slug.
+    const others = games.map((g) => g.game).filter((id) => !ownGames.some((o) => o.id === id));
+    const looked = others.length ? await fetchArcadeGames(others).catch(() => null) : null;
+    const all = await Promise.all(
+        games.map(async ({ game: id, notes }) => {
+            const own = ownGames.find((g) => g.id === id);
+            const game = own ?? looked?.get(id);
+            if (!game) return null; // taken off the site
+            const words = await gameNotes(id);
+            const mine = notes.flatMap((n) => words.filter((w) => w.id === n));
+            if (!mine.length) return null;
+            return { game, studio: !own, subject: EDU_SUBJECTS.find((s) => EDUCATION_GAMES[s].includes(id)) ?? null, tips: mine.filter((n) => n.kind === 'tip'), found: mine.filter((n) => n.kind === 'found') };
+        })
+    );
+    return all.filter((c) => c !== null);
+}
+
+export function MyNotebookView() {
+    const { t } = useLanguage();
+    const c = useNotebookCopy();
+    const identity = useOptionalPlayer()?.identity ?? null;
+    const [chapters, setChapters] = useState<Chapter[] | null>(null);
+    const [offline, setOffline] = useState(false);
+
+    useEffect(() => {
+        if (!identity) return;
+        let live = true;
+        (async () => {
+            const here = identity.ephemeral ? {} : await readNotebook(identity.playerId).catch(() => ({}));
+            const first = await chaptersOf(here);
+            // What this device knows is shown at once; an empty device waits for the account's answer.
+            if (live && first.length) setChapters(first);
+            const there = identity.ephemeral ? {} : await serverBook(identity);
+            if (!live) return;
+            setOffline(there === null);
+            const book = mergeBooks(here, there);
+            if (there && !identity.ephemeral && Object.keys(there).some((k) => !(k in here))) await addToNotebook(identity.playerId, there).catch(() => undefined);
+            const next = await chaptersOf(book);
+            if (live) setChapters(next);
+        })();
+        return () => {
+            live = false;
+        };
+    }, [identity]);
+
+    return (
+        <div className="mx-auto w-full max-w-[1680px] px-4 py-6 lg:px-6 2xl:px-8" data-testid="study-notebook">
+            <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('learn.title')}</h1>
+            <p className="mt-2 max-w-3xl text-sm text-color_text_sec">{c.intro}</p>
+            {identity && identity.kind !== 'account' ? <p className="mt-1 text-sm text-color_text_sec">{c.guest}</p> : null}
+            {offline ? (
+                <p role="status" className="mt-4 rounded-lg border border-border_detail bg-color_sec p-3 text-sm text-color_text">
+                    {c.offline}
+                </p>
+            ) : null}
+
+            {chapters === null ? (
+                <div aria-hidden className="mt-6 h-40 rounded-2xl border border-border_detail bg-color_sec motion-safe:animate-pulse" />
+            ) : chapters.length === 0 ? (
+                <EmptyNext text={c.empty} href={eduPath()} cta={t('edu.seeAll')} />
+            ) : (
+                <>
+                    <div className="mt-6 grid gap-6">
+                        {chapters.map((ch) => (
+                            <GameChapter key={ch.game.id} chapter={ch} />
+                        ))}
+                    </div>
+                    <p className="mt-6 text-sm text-color_text_sec">
+                        {c.foot}
+                        {chapters.some((ch) => ch.subject === 'health') ? ` ${t('edu.healthNote')}` : ''}
+                    </p>
+                    <Link href={eduPath()} className={`mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-color_accent hover:underline ${LINK}`}>
+                        {t('edu.seeAll')} →
+                    </Link>
+                </>
+            )}
+        </div>
+    );
+}
+
+function GameChapter({ chapter: { game, studio, subject, tips, found } }: { chapter: Chapter }) {
+    const { t } = useLanguage();
+    const c = useNotebookCopy();
+    const title = gameTitle(game, t);
+    const id = `notes-${game.id}`;
+    return (
+        <section aria-labelledby={id} data-game={game.id} className="rounded-2xl border border-border_detail bg-color_sec p-4">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                <span className="block h-14 w-[4.6rem] shrink-0 overflow-hidden rounded-lg bg-border_detail">
+                    <GameCover title={title} src={cardImageUrl(game.image, 320)} loading="lazy" decoding="async" width={148} height={112} className="h-full w-full object-cover" />
+                </span>
+                <div className="min-w-0 flex-1">
+                    <h2 id={id} className="text-lg font-bold text-color_text">{title}</h2>
+                    {subject ? <p className="text-sm text-color_text_sec">{t(`edu.subject.${subject}`)}</p> : null}
+                </div>
+                <Link
+                    href={playPath(game.id)}
+                    className={`inline-flex min-h-11 w-full items-center justify-center rounded-full bg-color_accent px-5 text-sm font-semibold text-white hover:opacity-90 sm:w-auto dark:text-background ${LINK}`}
+                >
+                    {c.again}
+                </Link>
+            </div>
+            <NoteList heading={c.tips} notes={tips} />
+            <NoteList heading={c.found} notes={found} />
+            {studio ? <p className="mt-3 text-sm text-color_text_sec">{c.studio}</p> : null}
+        </section>
+    );
+}
+
+function NoteList({ heading, notes }: { heading: string; notes: NoteText[] }) {
+    const c = useNotebookCopy();
+    if (!notes.length) return null;
+    const grid = 'grid gap-3 sm:grid-cols-2 xl:grid-cols-3';
+    const row = (n: NoteText) => <Note key={n.id} note={n} />;
+    return (
+        <div className="mt-4">
+            <h3 className="mb-2 text-sm font-semibold text-color_text_sec">{heading}</h3>
+            <ul className={grid}>{notes.slice(0, FIRST_PAGE).map(row)}</ul>
+            {notes.length > FIRST_PAGE ? (
+                <details className="group">
+                    <summary className={`mt-1 flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-color_accent [&::-webkit-details-marker]:hidden ${LINK}`}>
+                        <span aria-hidden className="transition-transform group-open:rotate-90">▸</span>
+                        {c.more}
+                    </summary>
+                    <ul className={grid}>{notes.slice(FIRST_PAGE).map(row)}</ul>
+                </details>
+            ) : null}
+        </div>
+    );
+}
+
+/** The games speak Vietnamese and English; a reader of another language gets the English page. */
+function Note({ note }: { note: NoteText }) {
+    const { locale } = useLanguage();
+    const lang = locale === 'vi' ? 'vi' : 'en';
+    const say = (w: Words) => w[lang];
+    return (
+        <li lang={lang} data-note={note.id} className="rounded-xl border border-border_detail bg-background p-3">
+            <p className="font-semibold text-color_text">{say(note.title)}</p>
+            {note.formula ? (
+                <p className="text-sm font-semibold text-color_accent">
+                    {formulaParts(note.formula).map(([part, small], i) => (small ? <sub key={i}>{part}</sub> : part))}
+                </p>
+            ) : null}
+            <p className="mt-1 text-sm leading-relaxed text-color_text">{say(note.text)}</p>
+            {note.care ? <p className="mt-2 text-sm leading-relaxed text-color_text_sec">{say(note.care)}</p> : null}
+        </li>
+    );
+}

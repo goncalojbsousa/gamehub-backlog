@@ -6664,6 +6664,8 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
+    "learn.title":
+        "학습 노트",
 };
 
 export default ko;

@@ -11,6 +11,7 @@
 
 import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
 import { CONTINUOUS_RESET_MS } from './age';
+import { NOTE_ID_RE } from '@/src/lib/learn/standard';
 
 // ─── Play time ───────────────────────────────────────────────────────────────
 
@@ -102,7 +103,9 @@ export type SdkMessage =
     /** P0 · SDK 3: loading progress, ready to play, and the class name of an uncaught error. */
     | { type: 'loading'; pct: number }
     | { type: 'ready' }
-    | { type: 'error'; kind: string };
+    | { type: 'error'; kind: string }
+    /** A note for the study notebook: its id only, kept when Game9K has approved it for that game (src/lib/learn). */
+    | { type: 'learn'; id: string };
 
 /** An error kind as g9k.js sends it: a class name, nothing else. */
 export const ERROR_KIND_RE = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
@@ -149,6 +152,10 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         // Only a class name goes on: anything longer could carry a message or player data.
         const kind = (data as { kind?: unknown }).kind;
         return { type: 'error', kind: typeof kind === 'string' && ERROR_KIND_RE.test(kind) ? kind : 'Error' };
+    }
+    if (type === 'g9k:learn') {
+        const id = (data as { id?: unknown }).id;
+        return typeof id === 'string' && NOTE_ID_RE.test(id) ? { type: 'learn', id } : null;
     }
     if (type === 'g9k:coop') {
         const via = (data as { via?: unknown }).via;

@@ -16,6 +16,7 @@
  *                                       say(r): game tự có chữ đủ 12 ngôn ngữ thì tự nói câu của Chip
  *                                       (r: score, has, best, isRecord, won, plays, rest).
  *   G9KChip.hide()                      tắt bong bóng gợi ý
+ *   G9KChip.draw(el, pose)              chỉ vẽ hình Chip vào el (chip-coach.js)
  *
  * Hình lấy từ bản vẽ chuẩn qua tools/brand/chip-fox/kit.cjs: không sửa tay khối ART.
  */
@@ -268,5 +269,13 @@
         return w;
     }
 
-    window.G9KChip = { version: 1, loading: loading, hint: hint, result: result, hide: hide, poses: Object.keys(ART) };
+    /** Chip's picture alone, for chip-coach.js. */
+    function draw(el, pose) {
+        if (!el) return;
+        style();
+        el.textContent = '';
+        el.appendChild(pic(pose));
+    }
+
+    window.G9KChip = { version: 1, loading: loading, hint: hint, result: result, hide: hide, draw: draw, poses: Object.keys(ART) };
 })();

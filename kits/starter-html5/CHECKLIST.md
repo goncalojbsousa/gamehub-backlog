@@ -50,4 +50,6 @@ Tick every line. Each one names its G9K rule (full rules: https://game9k.com/en/
 ## 5. Chữ · Text
 
 - [ ] Tiếng Việt có dấu đầy đủ, ngắn gọn; có tiếng Anh nếu được. · Vietnamese with full accents, short; English too if you can.
+- [ ] Có dạy kiến thức: `g9k-notes.json` đúng chuẩn, đúng sự thật, có nguồn; mọi mã trong `G9K.learn()` đều có trong tệp. Không dạy gì thì bỏ tệp.
+      Teaches something: `g9k-notes.json` meets the standard, is true and sourced; every id in `G9K.learn()` is in the file. Otherwise remove it.
 - [ ] Hiểu cách chơi trong 10 giây, không cần đọc chữ dài. · Players get it within 10 seconds, without long text.

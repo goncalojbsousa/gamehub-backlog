@@ -196,6 +196,9 @@
                 score = Math.max(0, score + it.k.points);
                 burst(it.x, it.y, it.k.color, it.k.points > 0 ? 14 : 8);
                 floats.push({ x: it.x, y: basket.y - 30, text: (it.k.points > 0 ? '+' : '') + it.k.points, color: it.k.points > 0 ? '#16a34a' : '#dc2626', life: 1 });
+                // G9K: người chơi vừa gặp mục "vitamin-c" trong g9k-notes.json; gọi lại nhiều lần cũng không sao. Game không dạy gì thì bỏ dòng này và tệp đó.
+                // G9K: the player has just met the note "vitamin-c" of g9k-notes.json; repeats are harmless. Delete this line and that file if your game teaches nothing.
+                if ((it.k.kind === 'orange' || it.k.kind === 'lime') && SDK.learn) SDK.learn('vitamin-c');
                 if (it.k.points > 0) { basket.squash = 1; beep(it.k.kind === 'star' ? 1046 : 520 + 60 * it.k.points, 90); }
                 else { shake = 1; beep(140, 200, 'square'); if (navigator.vibrate) navigator.vibrate(40); }
                 items.splice(i, 1);

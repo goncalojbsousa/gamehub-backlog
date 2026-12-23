@@ -103,6 +103,7 @@
                     return write('round_end  score=' + (m.score === undefined ? '—' : m.score), !numeric);
                 }
                 if (type === 'error') { seen.errors++; mark('errors', false); return write('error  ' + m.kind, true); }
+                if (type === 'learn') return write('learn  ' + m.id);
                 write(type);
             });
             // ?lang=en của trang này được chuyển cho game / this page's ?lang=en is passed on to the game.

@@ -35,6 +35,8 @@ export const PAGES = [
     '/games/education',
     '/games/education/health',
     '/daily',
+    // Sổ tay học tập (doc 97), empty for a new guest.
+    '/me/notebook',
     // Điện thoại của Chip: chat bubbles, answer buttons, mission card.
     '/chip',
     // Nhà của Chip (doc 45): garden, care buttons, growth card.
