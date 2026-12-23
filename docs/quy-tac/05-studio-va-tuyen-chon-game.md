@@ -19,6 +19,7 @@ Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
 
 ## Studio nộp game
 
+- **Nhận studio từ mọi nước, không chỉ Việt Nam** (chủ dự án 23/12/2026). Có game chỉ studio quốc tế làm được, vì năng lực hoặc vì yêu cầu pháp lý. Mọi studio theo cùng quy tắc G9K. Câu chữ mời gọi viết "studio Việt Nam và quốc tế", trừ sự kiện dành riêng cho studio Việt.
 - Nộp qua `/studio/submit`. Từ 21/12/2026 trang này **công khai và cho Google tìm thấy** (học trang gửi game của IGVN):
   - trên là tab và form; dưới là hai thẻ tiêu chí cao bằng nhau: "Game9K chào đón" (✓) và "Yêu cầu kỹ thuật" (đã gồm không cờ bạc, bài lá, casino, crypto, NFT). Không có thẻ "không nhận" riêng vì trùng ý (chủ dự án, 21/12/2026);
   - người chưa đăng nhập thấy 3 bước (đăng nhập, mở studio không cần mã mời, dán link); người gửi cần từ 18 tuổi;
