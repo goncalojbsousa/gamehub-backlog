@@ -74,7 +74,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-immune-team': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
     'g9k-organ-tank': { controls: ['wasd', 'arrows', 'space', 'touch'] },
     'g9k-cell-patrol': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
-    'g9k-river-crossing': { controls: ['touch', 'mouse', 'space'] },
+    'g9k-river-detective': { controls: ['touch', 'mouse', 'space'] },
 };
 
 /**

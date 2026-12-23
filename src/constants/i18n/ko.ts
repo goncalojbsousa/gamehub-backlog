@@ -6684,8 +6684,8 @@ const ko: Catalogue = {
         "Chip과 꼬마 탱크",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
-    "owngame.g9k-river-crossing.title":
-        "Chip과 강 건너기",
+    "owngame.g9k-river-detective.title":
+        "Chip, 강 건너기 탐정",
 };
 
 export default ko;

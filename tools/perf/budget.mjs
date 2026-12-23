@@ -104,7 +104,7 @@ const BUDGETS = {
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
     '/support/page': 170,
     // Bộ tài liệu báo chí (20/12/2026): static text, lazy <img> screenshots, copy buttons; labels in vi/en, ten languages load when chosen.
-    // Raised 170 → 171 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each); with Chip Chở Đò Qua Sông
+    // Raised 170 → 171 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each); with Chip Thám Tử Qua Sông
     // it measured 169.1 on a local build, and CI can read up to 1 kB more.
     '/press/page': 171,
     // Game Jam Tết 2027 (doc 70): drawn on the server, its words never reach the browser; only the genre chips are page JavaScript.

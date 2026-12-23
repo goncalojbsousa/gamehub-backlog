@@ -6684,8 +6684,8 @@ const ru: Catalogue = {
         "Chip и крошечный танк",
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
-    "owngame.g9k-river-crossing.title":
-        "Chip: переправа через реку",
+    "owngame.g9k-river-detective.title":
+        "Chip — речной детектив",
 };
 
 export default ru;

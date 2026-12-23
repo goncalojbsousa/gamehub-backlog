@@ -41,7 +41,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
- * 'g9k-river-crossing' in 20261223030000_own_game_river_crossing (docs/nghiep-vu/92-river-crossing.md).
+ * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -327,11 +327,11 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
-        id: 'g9k-river-crossing',
-        title: 'Chip Chở Đò Qua Sông',
-        url: '/g/river-crossing/index.html',
-        image: '/g/covers/river-crossing.png',
-        description: 'Câu đố qua sông: xếp ai lên đò để không quá cân, đừng để sói ở riêng với dê, qua cầu đêm với một chiếc đèn. 28 màn, mỗi ngày một câu đố mới, thách bạn bằng mã. River crossing logic puzzle.',
+        id: 'g9k-river-detective',
+        title: 'Chip Thám Tử Qua Sông',
+        url: '/g/river-detective/index.html',
+        image: '/g/covers/river-detective.png',
+        description: 'Cùng thám tử nhí Chip suy luận 28 vụ qua sông: ai lên đò trước để không quá cân, sói và dê ngồi đâu, chiếc đèn qua cầu đêm. Mỗi ngày một câu đố mới, thách bạn bằng mã. River crossing logic puzzle.',
         category: 'puzzle',
     },
 ];
@@ -435,7 +435,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
-    'g9k-river-crossing': ['LOGIC', 'MATH'],
+    'g9k-river-detective': ['LOGIC', 'MATH'],
 };
 
 /**
