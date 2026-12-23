@@ -5,6 +5,7 @@ import { CARD, FOCUS, NewsCard, PlayButton } from '@/src/components/news/news-bi
 import { serverT } from '@/src/lib/i18n/server-t';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { NEWS, NEWS_TOPICS, newsCover, newsPath, type NewsMeta, type NewsTopic } from '@/src/lib/news/articles';
+import { topicRows } from '@/src/lib/news/rows';
 import { newsCard } from '@/src/lib/news/read';
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
 import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
@@ -25,9 +26,12 @@ export default async function NewsPage({ params }: { params: Promise<{ lang?: st
     const t = serverT(locale);
     // The newest article opens the page; the others stand under their topic, newest first.
     const [lead, ...rest] = NEWS;
-    const topics = NEWS_TOPICS.map((id): [NewsTopic, NewsMeta[]] => [id, rest.filter((n) => n.topic === id)]).filter(([, list]) => list.length > 0);
+    const byTopic = NEWS_TOPICS.map((id): [NewsTopic, NewsMeta[]] => [id, rest.filter((n) => n.topic === id)]).filter(([, list]) => list.length > 0);
     // Until six stand under the topics: the topics side by side with wide cards, instead of a mostly empty row.
     const few = rest.length < 6;
+    const topics = few
+        ? byTopic.map(([id, list]) => ({ id, list, span: 1, side: true }))
+        : topicRows(byTopic.map(([id, list]): [NewsTopic, number] => [id, list.length])).map(({ topic, span, wide }) => ({ id: topic, list: rest.filter((n) => n.topic === topic), span, side: wide }));
     const first = newsCard(lead, locale, t);
 
     return (
@@ -50,7 +54,7 @@ export default async function NewsPage({ params }: { params: Promise<{ lang?: st
                     </div>
                     <nav aria-label={t('news.topics')} className="-mx-4 mt-3 overflow-x-auto px-4 lg:mx-0 lg:mt-0 lg:px-0">
                         <ul className="flex w-max gap-2">
-                            {topics.map(([id]) => (
+                            {topics.map(({ id }) => (
                                 <li key={id}>
                                     <a href={`#${id}`} className={`flex min-h-11 items-center whitespace-nowrap rounded-full border border-border_detail bg-color_sec px-4 text-sm font-medium text-color_text hover:bg-color_hover ${FOCUS}`}>
                                         {t(`news.topic.${id}`)}
@@ -81,17 +85,17 @@ export default async function NewsPage({ params }: { params: Promise<{ lang?: st
                 </article>
 
                 <div className={`mt-6 grid gap-x-4 gap-y-6 lg:grid-flow-row-dense ${few ? (topics.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3') : 'lg:grid-cols-3 xl:grid-cols-6'}`}>
-                    {topics.map(([id, list]) => {
+                    {topics.map(({ id, list, span, side }) => {
                         const lg = Math.min(list.length, 3);
                         const xl = Math.min(list.length, 6);
                         return (
-                            <section key={id} id={id} aria-labelledby={`${id}-title`} className={`min-w-0 scroll-mt-24 ${few ? '' : `${LG[lg]} ${XL[xl]}`}`}>
+                            <section key={id} id={id} aria-labelledby={`${id}-title`} className={`min-w-0 scroll-mt-24 ${few ? '' : `${LG[lg]} ${XL[span]}`}`}>
                                 <h2 id={`${id}-title`} className="mb-2.5 text-lg font-bold text-color_text">
                                     {t(`news.topic.${id}`)}
                                 </h2>
                                 <div className={few ? 'grid gap-3' : `grid gap-3 sm:grid-cols-2 lg:gap-4 ${LG_IN[lg]} ${XL_IN[xl]}`}>
                                     {list.map((n) => (
-                                        <NewsCard key={n.no} news={n} locale={locale} t={t} side={few} />
+                                        <NewsCard key={n.no} news={n} locale={locale} t={t} side={side} />
                                     ))}
                                 </div>
                             </section>

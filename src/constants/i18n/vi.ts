@@ -6708,6 +6708,8 @@ const vi = {
         "Hoá học",
     "news.topic.microbes":
         "Vi sinh vật",
+    "news.topic.arcade":
+        "Game hành động",
     "news.play":
         "Chơi ngay",
     "news.playGame":

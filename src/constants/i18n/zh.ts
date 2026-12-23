@@ -6706,6 +6706,8 @@ const zh: Catalogue = {
         "化学",
     "news.topic.microbes":
         "微生物",
+    "news.topic.arcade":
+        "动作游戏",
     "news.play":
         "马上玩",
     "news.playGame":

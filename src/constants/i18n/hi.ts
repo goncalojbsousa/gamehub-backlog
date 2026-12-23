@@ -6706,6 +6706,8 @@ const hi: Catalogue = {
         "रसायन",
     "news.topic.microbes":
         "सूक्ष्मजीव",
+    "news.topic.arcade":
+        "एक्शन गेम",
     "news.play":
         "अभी खेलें",
     "news.playGame":

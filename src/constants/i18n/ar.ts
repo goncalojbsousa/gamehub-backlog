@@ -6706,6 +6706,8 @@ const ar: Catalogue = {
         "الكيمياء",
     "news.topic.microbes":
         "الأحياء الدقيقة",
+    "news.topic.arcade":
+        "ألعاب الحركة",
     "news.play":
         "العب الآن",
     "news.playGame":

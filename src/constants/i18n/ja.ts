@@ -6706,6 +6706,8 @@ const ja: Catalogue = {
         "化学",
     "news.topic.microbes":
         "微生物",
+    "news.topic.arcade":
+        "アクションゲーム",
     "news.play":
         "今すぐ遊ぶ",
     "news.playGame":
