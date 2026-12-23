@@ -43,16 +43,22 @@ Ba nhóm thẻ đúng như chủ dự án yêu cầu:
 
 Trên trang chỉ hiện **số đếm gộp**: "Điều game thủ thích nhất: Hình đẹp (128)". Không hiện tên, không hiện lời của ai. Không lưu mã thiết bị; mỗi lượt bấm chỉ giới hạn tần suất như `/feedback`.
 
-### 3.2 Chữ tự do theo độ tuổi
+### 3.2 Chữ chi tiết, riêng tư, cho mọi người
 
-| Nhóm | Được làm gì | Hiện công khai? |
-| --- | --- | --- |
-| Khách, chưa rõ tuổi, dưới 13 | Chỉ thẻ | Chỉ số đếm |
-| 13–15 | Thẻ. Chữ tự do để sau, chỉ khi cha mẹ đồng ý qua nhóm gia đình và luật sư đã trả lời | Không |
-| 16–17 | Thẻ + một câu ngắn gửi riêng tới đội Game9K | Không |
-| Người lớn đã đăng nhập | Thẻ + chữ tự do (Điều tốt / Chưa ổn / Gợi ý) | Chỉ khi đội Game9K duyệt và viết lại thành ý tưởng (3.3) |
+Chủ dự án, 23/12/2026: "Trẻ em thì góp ý cải tiến game bằng các nút chọn có sẵn, cộng với nếu nhập chữ chi tiết thì ở chế độ private và chỉ admin của Game9K xem được ... để các góp ý này cũng có thể đến được với các game studio để họ cải thiện cho các game phiên bản version mới ... Chỉ cần UUID ẩn danh của game thủ nhỏ tuổi."
 
-Mọi chữ đều qua bộ lọc thông tin cá nhân: số điện thoại (kể cả viết bằng chữ), email, đường link, Zalo/Facebook/TikTok, địa chỉ, tên trường, lời hẹn gặp. Chữ bị chặn thì người viết được nhắc nhẹ, không phạt.
+- **Mọi người chơi**, kể cả trẻ em và khách, ngoài thẻ còn được viết thêm chữ (tuỳ chọn, tối đa 500 ký tự). Mỗi đoạn chữ gắn với một game và một nhóm: Điều tốt, Chưa ổn hoặc Gợi ý.
+- **Chữ không bao giờ hiện công khai.** Không ai trả lời công khai, người chơi không thấy chữ của nhau.
+- **Ai đọc được:**
+  - Admin Game9K đọc tất cả.
+  - Studio của game đọc góp ý về game của mình trong khu studio, kèm bản build (version) người chơi đang chơi lúc gửi, để làm bản mới (quy trình bản build ở tài liệu 71).
+  - Admin có thể ẩn một góp ý khỏi studio.
+  - Game tự làm của Game9K thì chỉ admin đọc.
+- **Danh tính:** không tên, không biệt danh, không email.
+  - Database chỉ lưu UUID ẩn danh của người chơi.
+  - Studio thấy một mã rút gọn băm riêng cho từng studio (vd. "Game thủ #a3f9"), nên hai studio không ghép được cùng một người.
+  - Không lưu IP thô.
+- **Bộ lọc thông tin cá nhân** chạy trước khi lưu. Bộ lọc che số điện thoại (kể cả số viết bằng chữ), email, đường link, Zalo/Facebook/TikTok, địa chỉ, tên trường và lời hẹn gặp, thay bằng "•••". Người viết được nhắc nhẹ: "Chip đã che thông tin cá nhân để giữ an toàn cho bạn". Không chặn cả góp ý, không phạt.
 
 ### 3.3 Bảng ý tưởng của từng game
 
@@ -75,13 +81,12 @@ Mọi chữ đều qua bộ lọc thông tin cá nhân: số điện thoại (k�
 
 ### 3.6 Admin
 
-Bảng quản trị › Góp ý thêm bộ lọc theo game. Từ đó có thể gom góp ý thành ý tưởng, đổi trạng thái, gắn ý tưởng vào tin cập nhật, và xem thẻ nào được bấm nhiều nhất cho mỗi game. Studio của game xem được số đếm thẻ và các ý tưởng; không xem được góp ý riêng hay danh tính người gửi.
+Bảng quản trị › Góp ý thêm bộ lọc theo game. Từ đó có thể gom góp ý thành ý tưởng, đổi trạng thái, gắn ý tưởng vào tin cập nhật, và xem thẻ nào được bấm nhiều nhất cho mỗi game. Studio của game xem được số đếm thẻ, các ý tưởng và chữ góp ý về game của mình (theo 3.2), chỉ với mã ẩn danh riêng cho studio; không bao giờ thấy danh tính người gửi.
 
 ## 4. Làm theo đợt
 
-1. **Đợt 1 (làm được ngay, không cần luật sư):** thẻ góp ý + số đếm, bảng ý tưởng do đội Game9K viết, nút +1, dải "Đã làm theo N góp ý", thẻ chia sẻ ý tưởng. Một migration cho cả đợt (bảng thẻ góp ý theo game, bảng ý tưởng, bảng +1, gắn ý tưởng vào `SiteUpdate`).
-2. **Đợt 2:** chữ tự do riêng tư cho người lớn và cho 16–17, đi qua bộ lọc thông tin cá nhân.
-3. **Đợt 3:** chỉ sau khi luật sư trả lời: có mở chữ cho 13–15 không, trang có thành "mạng xã hội" theo Nghị định 147 không, và có phải xác thực số điện thoại không.
+1. **Đợt 1 (chủ dự án đã duyệt 23/12/2026, đang làm):** thẻ góp ý + số đếm, chữ chi tiết riêng tư cho mọi người (3.2), studio đọc góp ý về game của mình theo bản build, bảng ý tưởng do đội Game9K viết, nút +1, dải "Đã làm theo N góp ý", thẻ chia sẻ ý tưởng. Một migration cho cả đợt.
+2. **Để sau, chỉ khi có lý do:** bất cứ chữ nào của người chơi hiện công khai (đánh giá công khai, bình luận). Khi đó mới cần hỏi luật sư về Nghị định 147 (mạng xã hội, xác thực số điện thoại).
 
 ## 5. Không làm
 
