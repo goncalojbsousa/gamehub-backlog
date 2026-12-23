@@ -18,7 +18,7 @@ import { openPlayComboGames, playComboGames } from '@/src/data/playcombo-games';
 import { ownGames, RETIRED_OWN_GAMES } from '@/src/data/own-games';
 import { isAdWalledGame, type PlayComboGame } from '@/src/data/playcombo';
 import selection from '@/src/data/selection.json';
-import { HOME_EXCLUDED, TOGETHER_IDS, trim } from './lobby';
+import { HOME_EXCLUDED, OWN_TOGETHER_IDS, TOGETHER_IDS, trim } from './lobby';
 
 export const FAMILY_ROWS = ['little', 'together', 'learn', 'calm', 'move'] as const;
 export type FamilyRowId = (typeof FAMILY_ROWS)[number];
@@ -35,8 +35,6 @@ const LITTLE = /\b(kids?|baby|babies|toddlers?|preschool|kindergarten|for childr
 /** Nothing spooky next to the little ones' games, even where the catalogue allows it (A8). */
 const SPOOKY = /\b(tomb|ghosts?|ghouls?|zombies?|skulls?|horror|haunted|monsters?|halloween|vampires?|witch(es)?|demons?|dead)\b/i;
 const CALM = /\b(jigsaw|puzzles?|hidden objects?|coloring|colouring|paint|bubble|connect|sort)\b/i;
-/** Own games that two people play on one device (turn by turn). */
-const OWN_TOGETHER = ['g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d'];
 /** Own games for the learn row, in this order: memory, numbers, then logic. */
 const OWN_LEARN = ['g9k-lat-the', 'g9k-tinh-nham', 'g9k-noi-so', 'g9k-2048', 'g9k-sudoku', 'g9k-gap-chuoi', 'g9k-xep-bi', 'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-thang-dau'];
 
@@ -67,7 +65,7 @@ export function buildFamilyRows(hidden: ReadonlySet<string> = new Set(), ratings
     };
 
     const rows: Record<FamilyRowId, PlayComboGame[]> = {
-        together: take([...ids(TOGETHER_IDS), ...ids(OWN_TOGETHER)]),
+        together: take([...ids(OWN_TOGETHER_IDS), ...ids(TOGETHER_IDS)]),
         little: take([
             ...catalogue.filter((g) => LITTLE.test(g.title)),
             ...openPlayComboGames.filter((g) => ok(g) && !own.has(g.id) && LITTLE.test(g.title)).sort(byRank),

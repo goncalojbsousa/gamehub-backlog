@@ -25,10 +25,23 @@ const MAX_PER_CATEGORY = 2;
 /** The billboard turns through this many of the best games before one comes back. */
 const BILLBOARD_POOL = 60;
 
-/** Two people on one device, as the makers describe their games: a parent and a child, or two friends. */
+/**
+ * Two people on one device, as the makers describe their games: a parent and a child, or two friends.
+ * Checkers Legend and Chess Master 3D left the list on 23/12/2026: their makers only speak of an AI opponent.
+ */
 export const TOGETHER_IDS = [
-    'ludo-legend', 'checkers-legend', 'snakes-and-ladders', 'master-checkers', 'chess-master-3d',
+    'ludo-legend', 'snakes-and-ladders', 'master-checkers',
     'block-vs-block-ii', 'archery-king', 'racing-ball-3d', 'head-soccer-2023', 'j6t3h3sw8', '81lzoewoz', '12-minibattles-two-players',
+];
+
+/**
+ * Game9K's own games with a real mode for two on one device (docs 97 and 98), best for a family first.
+ * tests/player/two-players.test.ts checks that each one has the mode in its code: add a game here
+ * only once it does. Chip Khám Phá Cơ Thể is last, because small phones hide its two-player button.
+ */
+export const OWN_TOGETHER_IDS = [
+    'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-dau-phao-tuyet',
+    'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-chip-runner',
 ];
 
 /**

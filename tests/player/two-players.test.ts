@@ -1,0 +1,95 @@
+/**
+ * Two players on one device (docs/nghiep-vu/98-hai-nguoi-cung-may.md): the shared part
+ * (public/g/two-players.js), the three turn-based games that use it, and the places that promise
+ * "two on one device" (/family and the finder), which may only name games that keep the promise.
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { ownGames } from '../../src/data/own-games';
+import { playComboGames } from '../../src/data/playcombo-games';
+import { buildFamilyRows } from '../../src/lib/shelves/family';
+import { OWN_TOGETHER_IDS, TOGETHER_IDS } from '../../src/lib/shelves/lobby';
+import { answerQuestion } from '../../src/lib/search/finder';
+import { searchArcadeGames } from '../../src/lib/searchArcade';
+
+const read = (f: string) => readFileSync(f, 'utf8');
+const KIT = 'public/g/two-players.js';
+const TURN_BASED: Record<string, string> = {
+    'g9k-co-caro': 'gomoku',
+    'g9k-o-an-quan': 'mandarin-square-capturing',
+    'g9k-co-vua-3d': 'chess-3d',
+};
+/** Where each own game's two-player mode shows in its code. */
+const PROOF: Record<string, [string, RegExp]> = {
+    ...Object.fromEntries(Object.entries(TURN_BASED).map(([id, f]) => [id, [`public/g/${f}.js`, /duo = TwoPlayers\(\{/] as [string, RegExp]])),
+    'g9k-dau-phao-tuyet': ['public/g/snow-duel.js', /T\('2 người', '2 players'\)/],
+    'g9k-immune-team': ['public/g/immune-team/game.js', /T\('2 người cùng đội'/],
+    'g9k-organ-tank': ['public/g/organ-tank/game.js', /T\('2 người cùng đội'/],
+    'g9k-cell-patrol': ['public/g/cell-patrol/game.js', /T\('2 người cùng đội'/],
+    'g9k-chip-runner': ['public/g/chip-runner/game.js', /T\('2 người cùng đội'/],
+};
+
+test('every own game promised for two has the mode in its code and says so in its description', () => {
+    assert.deepEqual([...OWN_TOGETHER_IDS].sort(), Object.keys(PROOF).sort());
+    for (const id of OWN_TOGETHER_IDS) {
+        const [file, re] = PROOF[id];
+        assert.match(read(file), re, id);
+        assert.match(ownGames.find((g) => g.id === id)!.description, /hai người/i, id);
+    }
+});
+
+test('a publisher’s game is on the list only when its maker speaks of a second person', () => {
+    for (const id of TOGETHER_IDS) {
+        const g = playComboGames.find((x) => x.id === id);
+        assert.ok(g, id);
+        assert.match(`${g.title} ${g.description}`, /friend|two[- ]player|two players/i, id);
+    }
+});
+
+test('/family: the play-together row holds all eight own games, and only games for two', () => {
+    const row = buildFamilyRows().find((r) => r.id === 'together')!;
+    const ids = row.games.map((g) => g.id);
+    for (const id of OWN_TOGETHER_IDS) assert.ok(ids.includes(id), id);
+    for (const id of ids) assert.ok([...OWN_TOGETHER_IDS, ...TOGETHER_IDS].includes(id), id);
+});
+
+test('the finder’s "two on one device" keeps every own game for two and shows some at once', () => {
+    const picks = answerQuestion('Game 2 người chơi chung một máy').picks.map((p) => p.game.id);
+    assert.ok(picks.filter((id) => OWN_TOGETHER_IDS.includes(id)).length >= 3, picks.join());
+    assert.ok(picks.some((id) => TOGETHER_IDS.includes(id)), picks.join());
+    const found = searchArcadeGames('hai người').map((g) => g.id);
+    for (const id of OWN_TOGETHER_IDS) assert.ok(found.includes(id), id);
+    assert.ok(!picks.includes('g9k-co-vua-thang-dau') && !found.includes('chess-master-3d'));
+});
+
+test('the three games load the shared part before their own script', () => {
+    for (const f of Object.values(TURN_BASED)) {
+        const scripts = [...read(`public/g/${f}.html`).matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
+        assert.ok(scripts.indexOf('two-players.js') > scripts.indexOf('shell.js'), f);
+        assert.ok(scripts.indexOf('two-players.js') < scripts.indexOf(`${f}.js`), f);
+    }
+});
+
+test('a two-player game sends no score, so no record and no leaderboard', () => {
+    for (const f of Object.values(TURN_BASED)) {
+        const js = read(`public/g/${f}.js`);
+        assert.match(js, /round\.end\(undefined, (end|res)\)/, f);
+        assert.doesNotMatch(js, /G9K\.round(Start|End)/, `${f}: Round() reports the round, once`);
+    }
+    // The page counts play time by itself, so the limit for under-18s holds in both modes.
+    assert.doesNotMatch(read(KIT), /G9K\.|postMessage/);
+    assert.match(read('public/g/gomoku.js'), /!moves \|\| duo\.on\) return null/, 'the moment card means "you against the computer"');
+});
+
+test('the shared part: computer first, no clock, no real names, no network, nothing stored', () => {
+    const js = read(KIT);
+    assert.match(js, /var picked = false/, 'playing the computer stays the default');
+    assert.match(js, /T\('Người 1', 'Player 1'\), T\('Người 2', 'Player 2'\)/);
+    assert.doesNotMatch(js, /Clock\(|setInterval|localStorage|sessionStorage|\bfetch\s*\(|XMLHttpRequest|WebSocket|https?:|nickname|email/i);
+    assert.doesNotMatch(js, /cược|đặt điểm|\bbet\b/i);
+    // Taps of 44px or more, words of 14px or more.
+    for (const m of js.matchAll(/min-height:(\d+)px/g)) assert.ok(+m[1] >= 44, m[0]);
+    for (const m of js.matchAll(/font-size:(\d+)px/g)) assert.ok(+m[1] >= 14, m[0]);
+    for (const [, en] of js.matchAll(/T\('[^']*', '([^']*)'\)/g)) assert.doesNotMatch(en, /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i);
+});

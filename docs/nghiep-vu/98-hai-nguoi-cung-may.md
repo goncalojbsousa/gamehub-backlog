@@ -1,0 +1,38 @@
+# 98 · Hai người cùng máy: Cờ caro, Ô ăn quan, Cờ vua 3D
+
+Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-choi-hai-nguoi.md`, PR #360), chủ dự án đã duyệt cả 4 đề xuất. Phần online (bước 2) chưa làm. Tính nhẩm 60 giây do phiên khác làm.
+
+## Người chơi thấy gì
+
+- Màn đầu có hai nút: **Chơi với máy** (chọn sẵn, như trước) và **2 người cùng máy**.
+- Chọn 2 người thì chọn thêm chỗ ngồi:
+  - **Ngồi cạnh nhau** (chọn sẵn trên máy tính và khi cầm ngang): hai thẻ người chơi nằm cạnh nhau ở trên.
+  - **Ngồi đối diện** (chọn sẵn trên điện thoại cầm dọc): mỗi người một thẻ ở phía mình, thẻ và chữ của Người 2 xoay 180°.
+- **Đến lượt ai:** thẻ của người đó sáng màu (Người 1 đỏ, Người 2 xanh), có quân của họ và chữ "▶ Đến lượt". Không chỉ dựa vào màu.
+- Không đồng hồ, không đếm ngược, không tên thật.
+- **Dừng ván** phải chạm hai lần trong 3 giây, vì hai người với tay qua bàn dễ chạm nhầm. Dừng giữa ván thì không ai thắng.
+- Hết ván: ai thắng, tỉ số từ lúc mở game (không lưu), và người đi trước ván sau. Người đi trước đổi sau mỗi ván xong.
+
+| Game | Riêng của game |
+| --- | --- |
+| Cờ caro | Người 1 là X, Người 2 là O. Bàn đọc được từ mọi phía nên không xoay |
+| Ô ăn quan | Hàng của mỗi người có màu theo thẻ. Đối diện thì số trên hàng và kho của Người 2 xoay lại; số 6 và 9 có gạch chân để khỏi lẫn |
+| Cờ vua 3D | Người đi trước cầm trắng. Cạnh nhau: bàn tự xoay về phía người đang đi, tắt được bằng nút "Tự xoay". Đối diện: bàn đứng yên, bàn 3D nhìn gần như từ trên xuống, bàn 2D thì quân của người phía trên quay đầu về phía họ |
+
+## Điểm và giờ chơi
+
+- Ván 2 người gửi `round_start` và `round_end` **không có điểm**, như năm game có 2 người trước đó. Vì vậy không có kỷ lục, không lên bảng xếp hạng, không Thách bạn. Ván vẫn được đếm là một lượt chơi và có XP hoàn thành lượt theo trần mỗi ngày.
+- Giờ chơi do trang chơi đếm, không phụ thuộc chế độ, nên giới hạn giờ của người dưới 18 vẫn áp dụng.
+- Thẻ Khoảnh khắc của Cờ caro vẽ "bạn đấu với máy", nên ván 2 người không tạo thẻ này.
+
+## Hàng chơi đôi và bộ lọc
+
+- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 8 game: ba game ở trên, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Khám Phá Cơ Thể.
+- Bỏ **Checkers Legend** và **Chess Master 3D** khỏi `TOGETHER_IDS`, vì mô tả của nhà phát hành chỉ nói đấu với AI. Hàng chơi đôi ở trang chủ dùng chung danh sách này.
+- Game của nhà phát hành còn lại mới được xét theo mô tả của họ, chưa chơi thử từng game.
+
+## Tệp
+
+- `public/g/two-players.js`: phần chung (nút chọn, thẻ người chơi, tỉ số, nút dừng hai lần chạm). Game theo lượt khác muốn có 2 người thì dùng tệp này.
+- `chess-board-2d.js`, `chess-3d-scene.js`: thêm `seat()` để xoay bàn. Cờ vua Thang Đấu dùng chung bàn 2D nhưng không gọi hàm này.
+- Test: `tests/player/two-players.test.ts`; `tests/mobile/two-players.test.mjs` chơi trọn ván ở 390×844 và 1440×900.
