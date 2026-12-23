@@ -55,6 +55,7 @@ const APPROVED = new Set(
     heart beat music
     fair slice sheet
     hall songs synth
+    english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

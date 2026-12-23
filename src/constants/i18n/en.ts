@@ -6732,6 +6732,10 @@ const en: Catalogue = {
         "Music",
     "owngame.g9k-winter-bells.title":
         "Chip Rings the Winter Bells",
+    "owngame.g9k-english-hunt.title":
+        "Chip’s English Hunt",
+    "edu.subject.language":
+        "Languages",
 };
 
 export default en;

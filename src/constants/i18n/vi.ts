@@ -6734,6 +6734,10 @@ const vi = {
         "Âm nhạc",
     "owngame.g9k-winter-bells.title":
         "Chip Rung Chuông Đêm Đông",
+    "owngame.g9k-english-hunt.title":
+        "Chip Tìm Đồ Bằng Tiếng Anh",
+    "edu.subject.language":
+        "Ngoại ngữ",
 };
 
 export type TranslationKey = keyof typeof vi;
