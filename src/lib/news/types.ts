@@ -3,6 +3,24 @@ import type { LocaleCode } from '@/src/constants/locales';
 export const NEWS_TOPICS = ['chip', 'body', 'puzzle', 'plants', 'chemistry', 'microbes', 'arcade'] as const;
 export type NewsTopic = (typeof NEWS_TOPICS)[number];
 
+/** Words for the ready-made share messages (intros.ts). All optional: what is missing comes from the article, or the message is not offered. */
+export interface NewsShareText {
+    /** Opening line; else the first paragraph of the story. */
+    hook?: string;
+    /** One or two sentences; else the dek. */
+    summary?: string;
+    /** One question, "?" optional; else a title or dare that asks one. */
+    question?: string;
+    /** What a child understands better: "giúp con hiểu {topic}"; else the topic's name when it is a school subject. */
+    topic?: string;
+    /** School subject: "giờ {subject}"; same fallback. */
+    subject?: string;
+    /** Else the first three tips. */
+    tips?: [string, string, string];
+    /** One sentence; else the first of the dek. */
+    oneLiner?: string;
+}
+
 /** The words of one article. Every line is plain text. */
 export interface NewsText {
     title: string;
@@ -17,6 +35,7 @@ export interface NewsText {
     time: string;
     /** The friendly dare that goes with a shared link. */
     dare: string;
+    share?: NewsShareText;
     /** A plain note under the facts (not medical advice, grown-ups only…). */
     note?: string;
     /** Section names other than the usual ones, for an article that is not a guide. */
@@ -44,6 +63,8 @@ export interface NewsArticle {
     /** The own game it is about (src/data/own-games.ts); null when it is about Game9K itself. */
     game: string | null;
     topic: NewsTopic;
+    /** About health though its topic is another one; `body` articles always are. Adds the "not medical advice" line to the message for parents. */
+    health?: true;
     /** Vietnam time of publication; the newest comes first. */
     date: string;
     /** The game can also be played by two people on one device. */

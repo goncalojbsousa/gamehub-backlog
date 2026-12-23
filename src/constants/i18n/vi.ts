@@ -6666,6 +6666,50 @@ const vi = {
         "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
     "edu.chip":
         "Giáo dục",
+    "share.introTitle":
+        "Lời giới thiệu soạn sẵn",
+    "share.introHint":
+        "Chọn một mẫu, sao chép rồi dán vào Facebook hoặc Zalo.",
+    "share.introCopy":
+        "Sao chép lời giới thiệu",
+    "share.introCopied":
+        "Đã sao chép lời giới thiệu. Dán vào bài đăng hoặc tin nhắn nhé.",
+    "share.introFacebook":
+        "Đã sao chép lời giới thiệu. Dán vào Facebook nhé.",
+    "share.introZalo":
+        "Đã sao chép lời giới thiệu. Dán vào Zalo nhé.",
+    "share.introMessenger":
+        "Đã sao chép lời giới thiệu. Dán vào Messenger nhé.",
+    "news.introName.1":
+        "Chip kể",
+    "news.introName.2":
+        "Hỏi bạn bè",
+    "news.introName.3":
+        "Gửi ba mẹ",
+    "news.introName.4":
+        "Gửi thầy cô",
+    "news.introName.5":
+        "3 mẹo nhanh",
+    "news.introName.6":
+        "Chip và an toàn cho trẻ",
+    "news.introName.7":
+        "Nhóm gia đình",
+    "news.introHealth":
+        "Game là kiến thức phổ thông, không phải lời khuyên y tế.",
+    "news.intro.1":
+        "Chip đang kể: {hook}\n\n{summary}\nChơi {game} cùng Chip, miễn phí, không cần cài: {link}",
+    "news.intro.2":
+        "{question} Mình vừa đọc mẹo của Chip, bạn thử xem sao: {link}",
+    "news.intro.3":
+        "Một bài ngắn giúp con hiểu {topic} qua game {game}. Đọc 2 phút, chơi ngay trên trình duyệt, miễn phí, không quảng cáo trong game: {link}",
+    "news.intro.4":
+        "Gợi ý 10 phút cho giờ {subject}: đọc bài \"{title}\" rồi cho cả lớp chơi {game}. Chạy trên trình duyệt, không cần tài khoản: {link}",
+    "news.intro.5":
+        "3 mẹo chơi {game} từ Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nĐọc đủ: {link}",
+    "news.intro.6":
+        "Chip là chú cáo hoa tiêu trên Game9K. Ba mẹ yên tâm:\n• Chip là nhân vật hoạt hình, không phải người thật, không nhắn tin riêng.\n• Dưới 18 tuổi và khách chưa đăng nhập hỏi Chip về game bằng câu hỏi soạn sẵn. Chữ con gõ vào ô tìm game chỉ được đọc trên máy chủ Game9K, không gửi ra ngoài.\n• Không có chat hay tin nhắn riêng giữa người với người.\n• Không game bài, cờ bạc, hộp quà may rủi. Đã khai dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày.\nBài hôm nay: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} Bấm là chơi 👉 {link}",
     "owngame.g9k-fair-slice.title":
         "Chip Chia Phần",
     "owngame.g9k-animal-guess.title":

@@ -3,6 +3,7 @@ import type { NewsArticle } from '@/src/lib/news/types';
 const article: NewsArticle = {
     game: 'g9k-nerve-path',
     topic: 'puzzle',
+    health: true,
     date: '2026-12-23T10:04',
     shots: [
         {
@@ -55,6 +56,11 @@ const article: NewsArticle = {
         who: 'Bạn thích câu đố. Không tính tốc độ tay, nên ông bà chơi cũng được.',
         time: 'Mỗi bàn khoảng một phút, một ngày trong game có mười bàn.',
         dare: 'Chip lấy 3 sao ở bàn bắt bóng rồi. Bạn có tìm ra đường ngắn nhất không?',
+        share: {
+            question: 'Chạm cốc nóng, vì sao tay rụt lại trước khi bạn kịp kêu',
+            topic: 'đường đi của tín hiệu thần kinh',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Đây là kiến thức chung, không thay lời khuyên của bác sĩ.',
     },
     en: {
@@ -88,6 +94,11 @@ const article: NewsArticle = {
         who: 'Puzzle lovers. Hand speed does not count, so grandparents can play too.',
         time: 'About a minute a board, ten boards in each game day.',
         dare: 'Chip got 3 stars for catching the ball. Can you find the shortest path too?',
+        share: {
+            question: 'Why does your hand leave a hot cup before you can say “hot”',
+            topic: 'how nerve signals travel',
+            subject: 'science',
+        },
         note: 'This is general knowledge, not a replacement for a doctor’s advice.',
     },
     cards: {
