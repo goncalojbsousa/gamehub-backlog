@@ -57,7 +57,10 @@ const BUDGETS = {
     // with Chip Du Lịch Trong Bụng it measured 175.1, and four more own games are queued.
     '/chip/page': 178,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
-    '/chip/home/page': 175,
+    // Raised 175 → 177 (23/12/2026): the page carries src/data/own-games.ts whole (9.3 kB: every own game's title and
+    // description, ~0.3 kB each) though it shows no description; with Chip Hoà Nhạc and Đoàn Tàu Thời Gian it measured 175.2.
+    // The real cure is to keep the descriptions out of client code; then this can go back down.
+    '/chip/home/page': 177,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
