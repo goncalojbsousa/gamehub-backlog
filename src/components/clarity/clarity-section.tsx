@@ -42,6 +42,7 @@ export function ClaritySection() {
                 <ul className="list-disc list-inside space-y-2 ml-4">
                     {c.collect.map((line) => <li key={line}>{line}</li>)}
                 </ul>
+                <p>{c.search}</p>
                 <p className="font-medium">{c.notTitle}</p>
                 <ul className="list-disc list-inside space-y-2 ml-4">
                     {c.not.map((line) => <li key={line}>{line}</li>)}

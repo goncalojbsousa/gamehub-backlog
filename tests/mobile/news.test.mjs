@@ -68,6 +68,9 @@ for (const engine of ENGINES) {
                 if (r.resourceType() === 'script' && !r.url().startsWith(BASE)) outside.push(r.url());
             });
             await page.route('**/api/player/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+            // An empty player is no answer the server gives: from 19:00 in Vietnam the daily reminder reads today's play from it
+            // and the page would break. No answer at all is what a guest without a connection has.
+            await page.route('**/api/player/me', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
             await page.route('**/api/share', (r) => {
                 sent.push(r.request().postDataJSON());
                 return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });

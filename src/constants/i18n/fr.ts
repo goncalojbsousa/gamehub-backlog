@@ -2181,6 +2181,8 @@ const fr: Catalogue = {
         "Réussissez le défi {target} jours pendant Saison de Noël 2026",
     "adm.tabGrowth":
         "Croissance",
+    "adm.tabShareSeo":
+        "Partage et SEO",
     "growth.weekly":
         "Facteur K hebdomadaire",
     "growth.kTarget":

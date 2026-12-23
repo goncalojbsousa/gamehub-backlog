@@ -2,7 +2,7 @@ import type { ClarityCopy } from '../copy';
 
 const ko: ClarityCopy = {
     askTitle: 'Game9K를 더 쓰기 쉽게 만드는 데 도움을 주시겠어요?',
-    askText: '동의하시면 Game9K는 Microsoft Clarity로 사람들이 어떻게 탭하고 스크롤하며 페이지를 이동하는지 살펴봐요. 입력하신 글자는 항상 가려져요. 광고에는 쓰지 않아요.',
+    askText: '동의하시면 Game9K는 Microsoft Clarity로 사람들이 어떻게 탭하고 스크롤하며 페이지를 이동하는지 살펴봐요. Game9K는 어떤 검색 엔진에서 글로 오셨는지도 기록해요. 입력하신 글자는 항상 가려져요. 광고에는 쓰지 않아요.',
     yes: '동의해요',
     no: '괜찮아요',
     more: '자세히 보기',
@@ -15,6 +15,7 @@ const ko: ClarityCopy = {
         '방문 과정을 다시 보여 주는 기록. 입력한 모든 글자와 페이지의 글자는 가려져요(엄격한 마스킹);',
         '방문을 묶기 위한 일반 라벨: 언어, 기기 종류, 페이지 영역.',
     ],
+    search: '동의하시면 Game9K는 어떤 검색 엔진(Google, Bing, Cốc Cốc, DuckDuckGo)에서 글로 오셨는지도 기록하지만, 검색어는 기록하지 않아요.',
     notTitle: 'Clarity가 받지 않는 것:',
     not: [
         '이름, 이메일, 플레이어 ID, 출생 연도. Game9K는 이 정보를 Clarity에 보내지 않아요;',
