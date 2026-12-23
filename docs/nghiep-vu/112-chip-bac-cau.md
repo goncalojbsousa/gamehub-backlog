@@ -78,7 +78,7 @@ Lọc `src/data/playcombo-games.json` theo "bridge" và "xây cầu", đọc mô
 
 - **PR #364** (Chip gợi ý, sổ chung) chưa vào main. `notes.js` đã theo đúng mẫu, game đã gọi `G9K.learn(id)` nếu có. Khi #364 vào: nạp `chip-coach.js` và chạy `node --import tsx tools/learn/build-notes.mts`. Hiện sổ trong game đã có tab "Chip mách", và lần gãy thứ hai cùng kiểu thì Chip đổi sang câu gợi mở.
 - **`G9K.save/load`** chưa vào main.
-- `/games/education` chưa có môn Vật lý, nên game chưa nằm trong danh sách đó. Thêm môn mới là việc chung của nhiều game, để phiên điều phối quyết.
+- Môn **Vật lý** (`physics`, `/games/education/physics`) mở trong PR này, với `g9k-bridge-builder` và `g9k-light-city` (PR #373). Phiên điều phối gộp #373 trước; tới lúc đó test danh mục còn đỏ vì chưa có mã `g9k-light-city`.
 - Chưa có chế độ hai người.
 
 ## 6. Cổng 2: tự chấm

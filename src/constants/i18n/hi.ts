@@ -6710,6 +6710,8 @@ const hi: Catalogue = {
         "{game}: {line} टैप करें और खेलें 👉 {link}",
     "owngame.g9k-bridge-builder.title":
         "Chip का पुल निर्माण",
+    "edu.subject.physics":
+        "भौतिकी",
 };
 
 export default hi;

@@ -6710,6 +6710,8 @@ const ar: Catalogue = {
         "{game}: {line} اضغط والعب 👉 {link}",
     "owngame.g9k-bridge-builder.title":
         "Chip يبني الجسور",
+    "edu.subject.physics":
+        "الفيزياء",
 };
 
 export default ar;

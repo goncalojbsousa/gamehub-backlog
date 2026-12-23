@@ -6710,6 +6710,8 @@ const es: Catalogue = {
         "{game}: {line} Toca y juega 👉 {link}",
     "owngame.g9k-bridge-builder.title":
         "Chip construye puentes",
+    "edu.subject.physics":
+        "Física",
 };
 
 export default es;

@@ -6710,6 +6710,8 @@ const ja: Catalogue = {
         "「{game}」：{line}タップですぐ遊べます 👉 {link}",
     "owngame.g9k-bridge-builder.title":
         "Chip の橋づくり",
+    "edu.subject.physics":
+        "物理",
 };
 
 export default ja;

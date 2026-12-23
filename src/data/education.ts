@@ -5,7 +5,7 @@
  * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
  * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
  */
-export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math'] as const;
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'physics', 'math'] as const;
 export type EduSubject = (typeof EDU_SUBJECTS)[number];
 
 export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
@@ -16,6 +16,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     chemistry: ['g9k-molecule-lab', 'g9k-carbon-chain'],
     // Plants, a pond's microbes, and how a protein chain folds (HP model).
     biology: ['g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi'],
+    // Forces in a bridge, and electric power for a city.
+    physics: ['g9k-bridge-builder', 'g9k-light-city'],
     math: [
         'g9k-tinh-nham', 'g9k-sudoku', 'g9k-2048', 'g9k-o-an-quan',
         'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', 'math-fight-club', 'kobadoo-numbers', 'daily-sudoku', 'daily-mini-sudoku',
