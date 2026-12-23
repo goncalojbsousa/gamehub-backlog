@@ -1,7 +1,7 @@
 import catalog from './playcombo-games.json';
 import selection from './selection.json';
 import { ownGames, RETIRED_OWN_GAMES } from './own-games';
-import { isRemovedGame, type PlayComboGame } from './playcombo';
+import { isRemovedGame, matchText, type PlayComboGame } from './playcombo';
 
 /**
  * The mirrored PlayCombo catalog.
@@ -127,7 +127,7 @@ export function searchPlayComboGames(query: string, limit = 60): PlayComboGame[]
         .filter(
             (game) =>
                 game.title.toLowerCase().includes(needle) ||
-                game.description.toLowerCase().includes(needle)
+                matchText(game).toLowerCase().includes(needle)
         )
         .slice(0, limit);
 }
