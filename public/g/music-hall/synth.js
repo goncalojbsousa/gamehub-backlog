@@ -6,6 +6,7 @@
  */
 (function (root) {
     'use strict';
+    var FILE = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : '';
     var RATE = 32000, TAU = Math.PI * 2;
     function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
     function noise(seed) { var s = seed >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 2147483648 - 1; }; }
@@ -87,14 +88,16 @@
             var n = Math.round(ctx.sampleRate * 1.3), hall = ctx.createBuffer(2, n, ctx.sampleRate); for (var c = 0; c < 2; c++) { var d = hall.getChannelData(c), r = noise(91 + c), low = 0; for (var i = 0; i < n; i++) { low += (r() - low) * 0.45; d[i] = low * Math.pow(1 - i / n, 3.2); } }
             var room = ctx.createConvolver(); room.buffer = hall; wet = ctx.createGain(); wet.gain.value = 0.2; wet.connect(room); room.connect(bus);
         }
-        function buffer(who, seg) {
-            // One struck or plucked pitch rings the same however long it is written: one sound per pitch.
-            if (seg.length === 1 && who !== 'flute' && who !== 'gourd') seg = [[seg[0][0], 0.4]];
-            var key = who + seg.map(function (s) { return s[0] + '.' + Math.round(s[1] * 50); }).join(); if (kept[key]) return kept[key];
-            var data = make(who, seg), b = ctx.createBuffer(1, data.length, RATE); b.getChannelData(0).set(data); kept[key] = b; order.push(key); if (order.length > 220) delete kept[order.shift()]; return b;
-        }
+        // A second thread works the sounds out (this same file), so the picture never waits for them. Without it they are made here.
+        var helper = null, asked = {}, waiting = 0; try { helper = new Worker(FILE); helper.onmessage = function (e) { var d = e.data; if (asked[d.key]) { delete asked[d.key]; waiting--; } if (ctx && !kept[d.key]) keep(d.key, d.data); }; helper.onerror = function () { helper = null; asked = {}; waiting = 0; }; } catch (e) { helper = null; }
+        function plain(who, seg) { return seg.length === 1 && who !== 'flute' && who !== 'gourd' ? [[seg[0][0], 0.4]] : seg; } // one struck or plucked pitch rings the same however long it is written
+        function name(who, seg) { return who + seg.map(function (s) { return s[0] + '.' + Math.round(s[1] * 50); }).join(); }
+        function keep(key, data) { var b = ctx.createBuffer(1, data.length, RATE); b.getChannelData(0).set(data); kept[key] = b; order.push(key); if (order.length > 220) delete kept[order.shift()]; return b; }
+        function buffer(who, seg) { seg = plain(who, seg); var key = name(who, seg); return kept[key] || keep(key, make(who, seg)); }
+        /** How many sounds the second thread still owes. */
+        me.waiting = function () { return waiting; };
         /** Works a sound out before it is needed. */
-        me.prepare = function (who, seg) { if (ctx) buffer(who, seg); };
+        me.prepare = function (who, seg) { if (!ctx) return; seg = plain(who, seg); var key = name(who, seg); if (kept[key] || asked[key]) return; if (!helper) { buffer(who, seg); return; } asked[key] = 1; waiting++; helper.postMessage({ key: key, who: who, seg: seg }); };
         me.on = function () { return !!ctx && ctx.state === 'running'; };
         me.now = function () { return ctx ? ctx.currentTime : 0; };
         /** Plays now, or at `when` on the sound clock. → a handle for stop(). */
@@ -111,6 +114,8 @@
         me.gap = function () { var g = performance.now() / 1000 - ctx.currentTime; ahead = ahead === null || g < ahead || g > ahead + 0.12 ? g : ahead + 0.00002; return ahead; };
         me.regap = function () { ahead = null; };
     }
+    // As a second thread: a request comes in, the finished sound goes back.
+    if (typeof document === 'undefined' && typeof postMessage === 'function' && typeof module === 'undefined') root.onmessage = function (e) { var d = make(e.data.who, e.data.seg); root.postMessage({ key: e.data.key, data: d }, [d.buffer]); };
     var api = { RATE: RATE, hz: hz, make: make, WHO: Object.keys(MAKE), Player: Player };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HallSynth = api;
 })(typeof self !== 'undefined' ? self : this);

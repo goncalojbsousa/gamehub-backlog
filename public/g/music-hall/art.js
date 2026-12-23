@@ -103,6 +103,20 @@
     function star(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 - Math.PI / 2, k = i % 2 ? r * 0.36 : r; c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); } c.closePath(); c.fill(); }
     function instrument(c, id, x, y, s, hit) { c.save(); c.translate(x, y); c.scale(s, s); INSTRUMENT[id](c, hit || []); c.restore(); }
 
+    /**
+     * Pictures drawn once and then only copied: on a phone, copying is many times cheaper than drawing lines again in every frame.
+     * box: [left, top, width, height] around 0,0. fresh() forgets them when the size of things changes.
+     */
+    var kept = {}, px = 1;
+    function fresh(dpr) { kept = {}; px = dpr; }
+    function copy(c, key, box, s, paint) {
+        var k = key + '|' + s.toFixed(3), q = kept[k];
+        if (!q) { q = kept[k] = document.createElement('canvas'); q.width = Math.max(1, Math.ceil(box[2] * s * px)); q.height = Math.max(1, Math.ceil(box[3] * s * px)); var x = q.getContext('2d'); x.scale(s * px, s * px); x.translate(-box[0], -box[1]); paint(x); }
+        c.drawImage(q, box[0], box[1], box[2], box[3]);
+    }
+    /** An instrument at rest, and over it the same one ringing, as strong as the last touch. s: how large it ends up. */
+    function ringing(c, id, s, q) { var box = [-132, -100, 264, 160]; copy(c, id, box, s, function (x) { INSTRUMENT[id](x, []); }); if (q > 0.06) { var a = c.globalAlpha; c.globalAlpha = a * Math.min(1, q); copy(c, id + '!', box, s, function (x) { INSTRUMENT[id](x, [0.9, 0.9, 0.9, 0.9]); }); c.globalAlpha = a; } }
+
     // ─── Chip playing. Feet at x,y; s: size of one unit of Chip's own drawing (206 high). ───
     /** Where the instrument sits, how big, and where the paws rest and strike, in Chip's own numbers. */
     var POSE = {
@@ -115,14 +129,18 @@
     function player(c, img, id, x, y, s, o) {
         var p = POSE[id] || POSE.trung, hit = o.hit || [], l = Math.max(hit[0] || 0, hit[1] || 0), r = Math.max(hit[2] || 0, hit[3] || 0), one = id === 'drum'; if (one) { l = hit[0] || 0; r = hit[1] || 0; }
         var bob = Math.sin(o.beat * Math.PI) * 5 * (o.calm ? 0.3 : 1), tilt = Math.sin(o.t * 1.7) * 0.02 + (r - l) * 0.035; c.save(); c.translate(x, y); c.scale(s, s); ring(c, 0, 0, 62, 9); c.fillStyle = 'rgba(8,2,12,.4)'; c.fill();
-        c.translate(0, -bob * 0.5); c.rotate(tilt); c.translate(-100, -196); c.save(); c.translate(100, 196); c.scale(1 + bob * 0.004, 1 - bob * 0.006); c.translate(-100, -196); if (img && img.complete && img.naturalWidth) c.drawImage(img, 6, 0, 196, 206); c.restore();
-        c.save(); c.translate(p.at[0], p.at[1]); c.rotate(p.at[3] || 0); c.scale(p.at[2], p.at[2]); INSTRUMENT[id](c, one ? hit : hit); c.restore();
+        c.translate(0, -bob * 0.5); c.rotate(tilt); c.translate(-100, -196); c.save(); c.translate(100, 196); c.scale(1 + bob * 0.004, 1 - bob * 0.006); c.translate(-100, -196); if (img && img.complete && img.naturalWidth) copy(c, 'chip', [6, 0, 196, 206], s, function (x) { x.drawImage(img, 6, 0, 196, 206); }); c.restore();
+        c.save(); c.translate(p.at[0], p.at[1]); c.rotate(p.at[3] || 0); c.scale(p.at[2], p.at[2]); ringing(c, id, s * p.at[2], Math.max(l, r)); c.restore();
         var lx = p.l[0] + p.hl[0] * l, ly = p.l[1] + p.hl[1] * l, rx = p.r[0] + p.hr[0] * r, ry = p.r[1] + p.hr[1] * r;
         if (p.sticks) { c.lineCap = 'round'; [[lx, ly, lx - 6, ly + 17], [rx, ry, rx + 6, ry + 17]].forEach(function (q) { c.beginPath(); c.moveTo(q[0], q[1] - 6); c.lineTo(q[2], q[3]); line(c, 6, INK); line(c, 2.8, '#f0cf8a'); ring(c, q[2], q[3], 4.6); c.fillStyle = '#c9302c'; c.fill(); body(c, 2); }); }
         arm(c, 72, 140, lx, ly, -9); arm(c, 128, 140, rx, ry, 9); c.restore();
     }
     /** One of the family behind an instrument: only a head and the instrument are seen. */
-    function friend(c, img, id, x, y, s, o) { var bob = Math.sin(o.beat * Math.PI) * 4; c.save(); c.translate(x, y); c.scale(s, s); ring(c, 0, 2, 58, 8); c.fillStyle = 'rgba(8,2,12,.4)'; c.fill(); shape(c, [[-34, 0], [-36, -50, 0, -52], [36, -50, 34, 0]]); c.fillStyle = o.coat; c.fill(); body(c); if (img && img.complete && img.naturalWidth) c.drawImage(img, -44, -128 - bob, 88, 88); c.translate(0, id === 'flute' ? -52 : -24); c.rotate(id === 'flute' ? 0.08 : 0); c.scale(0.62, 0.62); INSTRUMENT[id](c, o.hit || []); c.restore(); }
+    function friend(c, img, id, x, y, s, o) {
+        var bob = Math.sin(o.beat * Math.PI) * 3, q = Math.max.apply(null, (o.hit || []).concat(0)), here = img && img.complete && img.naturalWidth; c.save(); c.translate(x, y); c.scale(s, s); c.translate(0, -bob);
+        copy(c, 'pal' + id + o.coat + !!here, [-84, -132, 168, 146], s, function (k) { ring(k, 0, 4, 58, 8); k.fillStyle = 'rgba(8,2,12,.4)'; k.fill(); shape(k, [[-34, 0], [-36, -50, 0, -52], [36, -50, 34, 0]]); k.fillStyle = o.coat; k.fill(); body(k); if (here) k.drawImage(img, -44, -128, 88, 88); });
+        c.translate(0, id === 'flute' ? -52 : -24); c.rotate(id === 'flute' ? 0.08 : 0); c.scale(0.62, 0.62); ringing(c, id, s * 0.62, q); c.restore();
+    }
 
     // ─── The board: strings that run from the stage to the player ───
     /** g: { x, w, top, hit, bottom, k } — k: width at the top compared with the width at the rings. */
@@ -146,25 +164,31 @@
         }
         c.restore();
     }
-    /** The place to tap. q: 0–1 just struck, beat: 0–1 through the beat, held: the string is being held. */
-    function pad(c, x, y, r, lane, kind, q, beat, held, strong) {
-        var col = LANE[lane], ry = r * 0.6, pulse = 1 + (1 - beat) * (strong ? 0.09 : 0.03);
-        if (kind === 'drum') { ring(c, x, y + r * 0.12, r * 1.08, ry * 1.12); c.fillStyle = '#5b0f13'; c.fill(); body(c, 2.4); ring(c, x, y, r * (1 - q * 0.03), ry * (1 - q * 0.05)); var g = c.createRadialGradient(x, y, r * 0.1, x, y, r); g.addColorStop(0, '#f0c98a'); g.addColorStop(0.32, '#e8b976'); g.addColorStop(0.34, '#fbeac4'); g.addColorStop(1, '#e6c48b'); c.fillStyle = g; c.fill(); body(c, 2); }
+    /** The place to tap: the part that never moves. */
+    function seat(c, x, y, r, lane, kind) {
+        var ry = r * 0.6;
+        if (kind === 'drum') { ring(c, x, y + r * 0.12, r * 1.08, ry * 1.12); c.fillStyle = '#5b0f13'; c.fill(); body(c, 2.4); ring(c, x, y, r, ry); var g = c.createRadialGradient(x, y, r * 0.1, x, y, r); g.addColorStop(0, '#f0c98a'); g.addColorStop(0.32, '#e8b976'); g.addColorStop(0.34, '#fbeac4'); g.addColorStop(1, '#e6c48b'); c.fillStyle = g; c.fill(); body(c, 2); }
         else { ring(c, x, y, r * 0.9, ry * 0.9); c.fillStyle = kind === 'trung' ? 'rgba(14,4,14,.34)' : 'rgba(14,4,14,.72)'; c.fill(); }
-        ring(c, x, y, r * pulse, ry * pulse); line(c, 7, INK); line(c, 4.4, held || q > 0.05 ? '#fff6cf' : col[0]); if (q > 0.01) { c.globalAlpha = q; ring(c, x, y, r * (1.05 + (1 - q) * 0.75), ry * (1.05 + (1 - q) * 0.75)); line(c, 5 * q + 1, col[0]); c.globalAlpha = 1; }
+        ring(c, x, y, r, ry); line(c, 7, INK); line(c, 4.4, LANE[lane][0]);
+    }
+    /** What moves on it. q: 0–1 just struck, beat: 0–1 through the beat, held: the string is being held. */
+    function pad(c, x, y, r, lane, q, beat, held, strong) {
+        var ry = r * 0.6, col = LANE[lane][0]; if (held || q > 0.05) { ring(c, x, y, r, ry); line(c, 4.4, '#fff6cf'); } else if (strong && beat < 0.4) { c.globalAlpha = 1 - beat * 2.5; ring(c, x, y, r * (1.02 + beat * 0.3), ry * (1.02 + beat * 0.3)); line(c, 2.4, col); c.globalAlpha = 1; }
+        if (q > 0.01) { c.globalAlpha = q; ring(c, x, y, r * (1.05 + (1 - q) * 0.75), ry * (1.05 + (1 - q) * 0.75)); line(c, 5 * q + 1, col); c.globalAlpha = 1; }
     }
     /** A note, drawn once at each size: a lacquer disc with a gold rim. kind changes the pattern on it. */
-    function disc(r, lane, kind, dpr) {
+    function disc(r, lane, kind, dpr, word) {
         var k = document.createElement('canvas'), w = Math.ceil(r * 2.4), h = Math.ceil(r * 2), c, col = LANE[lane], ry = r * 0.66, x = w / 2, y = h * 0.44, i; k.width = w * dpr; k.height = h * dpr; c = k.getContext('2d'); c.scale(dpr, dpr);
         ring(c, x, y + r * 0.26, r, ry); c.fillStyle = col[2]; c.fill(); body(c, Math.max(1, r * 0.06)); ring(c, x, y, r, ry); c.fillStyle = fall(c, y - ry, y + ry, ['#fff0b8', '#f6c453', '#c78618']); c.fill(); body(c, Math.max(1, r * 0.06)); ring(c, x, y, r * 0.84, ry * 0.82); var g = c.createRadialGradient(x - r * 0.25, y - ry * 0.4, 1, x, y, r); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]); c.fillStyle = g; c.fill();
         c.save(); ring(c, x, y, r * 0.84, ry * 0.82); c.clip(); c.strokeStyle = 'rgba(255,240,190,.5)'; c.fillStyle = 'rgba(255,240,190,.3)'; c.lineWidth = Math.max(1, r * 0.05);
         if (kind === 'trung') for (i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(x + i * r * 0.42, y - ry); c.lineTo(x + i * r * 0.42, y + ry); c.stroke(); }
         else if (kind === 'flute') for (i = 0; i < 6; i++) { c.save(); c.translate(x, y); c.scale(1, 0.66); c.rotate(i * TAU / 6); ring(c, r * 0.52, 0, r * 0.3, r * 0.12); c.fill(); c.restore(); }
         else for (i = 0; i < 12; i++) { c.save(); c.translate(x, y); c.scale(1, 0.66); c.rotate(i * TAU / 12); shape(c, [[r * 0.6, -r * 0.09], [r * 0.8, 0], [r * 0.6, r * 0.09]]); c.fill(); c.restore(); }
-        c.restore(); ring(c, x - r * 0.3, y - ry * 0.46, r * 0.3, ry * 0.14); c.fillStyle = 'rgba(255,255,255,.55)'; c.fill(); return { k: k, w: w, h: h, x: x, y: y };
+        c.restore(); ring(c, x - r * 0.3, y - ry * 0.46, r * 0.3, ry * 0.14); c.fillStyle = 'rgba(255,255,255,.55)'; c.fill(); if (word) { c.font = '800 ' + r * 0.52 + "px 'Baloo 2', Jakarta, sans-serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = Math.max(3, r * 0.12); c.strokeStyle = 'rgba(36,4,14,.88)'; c.strokeText(word, x, y + 1); c.fillStyle = '#fffbe8'; c.fillText(word, x, y + 1); } return { k: k, w: w, h: h, x: x, y: y };
     }
-    function lantern(c, x, y, r, lit, sway) { c.save(); c.translate(x, y); c.rotate(sway); if (lit > 0.02) glow(c, 0, r * 1.2, r * 3.4, '#ff9a3c', 0.55 * lit); c.beginPath(); c.moveTo(0, -r * 0.5); c.lineTo(0, r * 0.3); line(c, 1.6, GOLD); ring(c, 0, r * 1.2, r, r * 0.86); c.fillStyle = lit > 0.02 ? mix('#5b1218', '#ff5a36', lit) : '#5b1218'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = lit > 0.4 ? '#ffd98a' : '#8c4a2a'; c.stroke(); ring(c, 0, r * 1.2, r * 0.5, r * 0.86); c.stroke(); c.fillStyle = GOLD; c.fillRect(-r * 0.45, r * 0.24, r * 0.9, r * 0.2); c.fillRect(-r * 0.45, r * 1.98, r * 0.9, r * 0.2); c.beginPath(); c.moveTo(0, r * 2.1); c.lineTo(0, r * 3); line(c, 2, '#d8362b'); c.restore(); }
+    function lantern(c, x, y, r, lit, sway) { c.save(); c.translate(x, y); c.rotate(sway); var box = [-r * 3.5, -r * 2.4, r * 7, r * 7]; copy(c, 'lamp', box, 1, function (k) { lamp(k, r, 0); }); if (lit > 0.03) { c.globalAlpha = lit; copy(c, 'lamp!', box, 1, function (k) { lamp(k, r, 1); }); c.globalAlpha = 1; } c.restore(); }
+    function lamp(c, r, lit) { c.save(); if (lit > 0.02) glow(c, 0, r * 1.2, r * 3.4, '#ff9a3c', 0.55 * lit); c.beginPath(); c.moveTo(0, -r * 0.5); c.lineTo(0, r * 0.3); line(c, 1.6, GOLD); ring(c, 0, r * 1.2, r, r * 0.86); c.fillStyle = lit > 0.02 ? mix('#5b1218', '#ff5a36', lit) : '#5b1218'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = lit > 0.4 ? '#ffd98a' : '#8c4a2a'; c.stroke(); ring(c, 0, r * 1.2, r * 0.5, r * 0.86); c.stroke(); c.fillStyle = GOLD; c.fillRect(-r * 0.45, r * 0.24, r * 0.9, r * 0.2); c.fillRect(-r * 0.45, r * 1.98, r * 0.9, r * 0.2); c.beginPath(); c.moveTo(0, r * 2.1); c.lineTo(0, r * 3); line(c, 2, '#d8362b'); c.restore(); }
     function mix(a, b, t) { function n(h, i) { return parseInt(h.slice(1 + i * 2, 3 + i * 2), 16); } return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(n(a, i) + (n(b, i) - n(a, i)) * t); }).join() + ')'; }
 
-    root.HallArt = { LANE: LANE, PLACE: PLACE, INK: INK, GOLD: GOLD, EGG: EGG, KINDS: Object.keys(INSTRUMENT), backdrop: backdrop, instrument: instrument, player: player, friend: friend, board: board, pad: pad, disc: disc, lantern: lantern, glow: glow, star: star, ring: ring, crane: crane, lotus: lotus };
+    root.HallArt = { LANE: LANE, PLACE: PLACE, INK: INK, GOLD: GOLD, EGG: EGG, KINDS: Object.keys(INSTRUMENT), backdrop: backdrop, instrument: instrument, player: player, friend: friend, board: board, pad: pad, disc: disc, lantern: lantern, glow: glow, copy: copy, fresh: fresh, seat: seat, star: star, ring: ring, crane: crane, lotus: lotus };
 })(typeof self !== 'undefined' ? self : this);

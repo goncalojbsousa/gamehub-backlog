@@ -74,6 +74,8 @@ Nốt nhạc trôi theo dây đàn về phía người chơi. Chạm khi nốt v
 ## 7. Kỹ thuật
 
 - `songs.js` bài hát, `core.js` luật và chấm điểm, `synth.js` tiếng, `art.js` hình, `text.js` chữ, `notes.js` sổ, `game.js` màn chơi.
+- **Tải:** khoảng 140 kB. Tiếng tính ở luồng phụ (`synth.js` chạy như một Worker), hình vẽ sẵn một lần rồi sao chép.
+- **Tốc độ:** máy tính thử đạt 60 khung hình/giây. Khi giả lập CPU chậm 6 lần và không có GPU: khoảng 45 khung hình/giây ở bài trống cơm, 25 theo `own-game-weight.mjs` vì phép đo tính cả lúc lên dây. Máy không theo kịp thì game tự giảm độ nét của lớp chuyển động, phông nền giữ nguyên. Chưa đo trên điện thoại thật.
 - Thêm môn **Âm nhạc** vào `src/data/education.ts`, cùng hai game có sẵn trong kho.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên có 12 ngôn ngữ; mười bản ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 - Test: `tests/player/music-hall.test.ts`, `tests/mobile/music-hall.test.mjs`, `tools/db-test/own_game_music_hall.test.sql`.
