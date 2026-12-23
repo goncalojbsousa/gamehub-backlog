@@ -1,4 +1,4 @@
-/** Chip Đoán Con Gì · 24 animals drawn by code, each in a 120 x 120 box (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md). Game9K's own drawings. */
+/** Chip Đoán Con Gì · 24 animals drawn by code, each in a 120 x 120 box (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md). Game9K's own drawings. */
 (function (root) {
     'use strict';
     var INK = '#1E1B4B', SK = ' stroke="' + INK + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';

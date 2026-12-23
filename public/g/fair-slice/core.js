@@ -1,6 +1,6 @@
 /**
  * Chip Chia Phần · foods as shapes, cutting them with straight lines, measuring, tasks, scoring
- * (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md). Game9K's own code. Runs in the page and in Node.
+ * (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md). Game9K's own code. Runs in the page and in Node.
  *
  * A food is a closed outline around (0, 0), about 2 units across. A cut is a whole straight line
  * { x, y, a }: a point on it and its direction. Areas are exact for the outline (shoelace formula).

@@ -51,7 +51,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
- * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md).
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
  */
 export const ownGames: OwnGame[] = [
     {

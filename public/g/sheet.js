@@ -1,4 +1,4 @@
-/** Small page helpers shared by Chip Chia Phần and Chip Đoán Con Gì (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md). Needs shell.js, fx.js and an element #veil. */
+/** Small page helpers shared by Chip Chia Phần and Chip Đoán Con Gì (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md). Needs shell.js, fx.js and an element #veil. */
 (function () {
     'use strict';
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }

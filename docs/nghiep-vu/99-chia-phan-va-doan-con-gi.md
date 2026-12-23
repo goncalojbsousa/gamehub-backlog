@@ -1,4 +1,4 @@
-# 98 · Hai game giáo dục đợt 1: Chip Chia Phần và Chip Đoán Con Gì
+# 99 · Hai game giáo dục đợt 1: Chip Chia Phần và Chip Đoán Con Gì
 
 Ngày 23/12/2026. Chủ dự án duyệt đợt 1 cùng ngày ("Duyệt đợt 1"), theo đề xuất ở [nghiên cứu game giáo dục](https://github.com/xuankhanh1612/gamehub-backlog/pull/361). **Trạng thái: xong trên nhánh `claude/edu-games-batch1`, chờ chủ dự án duyệt ảnh.** Có một migration, **chưa áp lên Supabase**.
 
@@ -57,7 +57,7 @@ Diện tích tính bằng công thức dây giày trên đường viền của m
 - Hỏi tốt nhất thì nhiều nhất 5 câu là ra. Hỏi bừa thì trung vị khoảng 150 điểm mỗi con.
 - **Sổ loài vật:** 24 loài theo 9 nhóm, đọc được hết ngay từ đầu. Loài chưa gặp được ưu tiên, nên sau 5 lượt là gặp đủ; không có loài hiếm.
 - **Hai người:** chung một bảng, mỗi lượt hỏi một câu hoặc đoán một con. Ai trúng 3 con trước thì thắng.
-- Nguồn từng loài và các chỗ chưa có nguồn: [98b](98b-nguon-doan-con-gi.md).
+- Nguồn từng loài và các chỗ chưa có nguồn: [99b](99b-nguon-doan-con-gi.md).
 
 ## 5. Lượt chơi
 
@@ -83,5 +83,5 @@ Mỗi lượt gọi `round_start` một lần. Xong lượt thì `round_end` kè
 1. Chủ dự án duyệt ảnh và đồng ý gộp.
 2. Áp migration lên Supabase, một lần, sau khi được duyệt.
 3. Vài gia đình chơi thử, nhất là trẻ 6–8 tuổi.
-4. Chuyên gia sinh học xem 98b.
+4. chuyên gia sinh học xem 99b.
 5. Chấm theo cổng 5 sau 21 ngày. Dưới phân vị 40 thì sửa một lần, rồi gỡ nếu vẫn thấp. Kết quả này quyết định có làm đợt 2 không.

@@ -1,4 +1,4 @@
-/** Chip Chia Phần · every line, [Vietnamese, English]. The maths is proved in docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md §3. */
+/** Chip Chia Phần · every line, [Vietnamese, English]. The maths is proved in docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md §3. */
 (function (root) {
     'use strict';
     var X = {

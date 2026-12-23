@@ -8,8 +8,8 @@ import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 import { EDUCATION_GAMES } from '../../src/data/education';
 
-// Chip Chia Phần và Chip Đoán Con Gì. docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md
-const read = (f: string) => readFileSync(f, 'utf8'), require = createRequire(import.meta.url), DOC = 'docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md', SOURCES = 'docs/nghiep-vu/98b-nguon-doan-con-gi.md';
+// Chip Chia Phần và Chip Đoán Con Gì. docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md
+const read = (f: string) => readFileSync(f, 'utf8'), require = createRequire(import.meta.url), DOC = 'docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md', SOURCES = 'docs/nghiep-vu/99b-nguon-doan-con-gi.md';
 const GAMES = [{ id: 'g9k-fair-slice', dir: 'fair-slice', skills: ['MATH', 'REFLEX'], subject: 'math' }, { id: 'g9k-animal-guess', dir: 'animal-guess', skills: ['LOGIC', 'MEMORY'], subject: 'biology' }] as const;
 const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'game.js'];
 type Cut = { x: number; y: number; a: number };

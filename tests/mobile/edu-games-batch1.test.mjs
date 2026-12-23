@@ -1,4 +1,4 @@
-// Chip Chia Phần and Chip Đoán Con Gì (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md) on phones and a laptop: a swipe cuts, a tap asks,
+// Chip Chia Phần and Chip Đoán Con Gì (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md) on phones and a laptop: a swipe cuts, a tap asks,
 // nothing is cut off, buttons are thumb-sized, one round is one start and one end, two players send no score.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

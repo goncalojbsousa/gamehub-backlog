@@ -1,4 +1,4 @@
-# 98b · Nguồn kiến thức của Chip Đoán Con Gì
+# 99b · Nguồn kiến thức của Chip Đoán Con Gì
 
 Ngày 23/12/2026. Bản này do AI chuẩn bị, **chưa phải chữ ký kiểm chứng của tiến sĩ**. Nguồn được đọc qua **trích đoạn kết quả tìm kiếm, chưa mở toàn văn**. Câu nào chưa tra được thì ghi rõ ở mục 3.
 

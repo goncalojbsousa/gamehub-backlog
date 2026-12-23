@@ -1,8 +1,8 @@
 /**
- * Chip Đoán Con Gì · 24 real animals, yes/no questions, scoring (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md).
+ * Chip Đoán Con Gì · 24 real animals, yes/no questions, scoring (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
  * Game9K's own code. Runs in the page and in Node; no network, no clock.
  *
- * Every animal answers every question with a plain yes or no. Sources: docs/nghiep-vu/98b-nguon-doan-con-gi.md
+ * Every animal answers every question with a plain yes or no. Sources: docs/nghiep-vu/99b-nguon-doan-con-gi.md
  */
 (function (root) {
     'use strict';

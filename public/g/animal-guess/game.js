@@ -1,4 +1,4 @@
-/** Chip Đoán Con Gì · screens, asking, naming, rounds, notebook (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md). Game9K's own code. */
+/** Chip Đoán Con Gì · screens, asking, naming, rounds, notebook (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md). Game9K's own code. */
 (function () {
     'use strict';
     var P = GuessCore, X = GuessText, A = GuessArt, S = Sheet, el = S.el, put = S.put, button = S.button, KEY = 'g9k_animal_guess_v1', WIN = 3;

@@ -1,4 +1,4 @@
-/** Chip Chia Phần · screens, swiping, showing the pieces, rounds (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md). Game9K's own code. */
+/** Chip Chia Phần · screens, swiping, showing the pieces, rounds (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md). Game9K's own code. */
 (function () {
     'use strict';
     var P = SliceCore, X = SliceText, A = SliceArt, S = Sheet, el = S.el, put = S.put, button = S.button, KEY = 'g9k_fair_slice_v1', DUEL = [0, 1, 2, 3, 4, 6, 7];

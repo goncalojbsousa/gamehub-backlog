@@ -1,4 +1,4 @@
-/** Chip Đoán Con Gì · every line, [Vietnamese, English]. Sources of each trait and fact: docs/nghiep-vu/98b-nguon-doan-con-gi.md */
+/** Chip Đoán Con Gì · every line, [Vietnamese, English]. Sources of each trait and fact: docs/nghiep-vu/99b-nguon-doan-con-gi.md */
 (function (root) {
     'use strict';
     var X = {
