@@ -32,6 +32,7 @@ const PROOF: Record<string, [string, RegExp]> = {
     'g9k-cell-patrol': ['public/g/cell-patrol/game.js', /T\('2 người cùng đội'/],
     'g9k-music-hall': ['public/g/music-hall/text.js', /DUO: \['Hai bạn', 'Two players'\]/],
     'g9k-winter-bells': ['public/g/winter-bells/text.js', /TWO: \['Hai người', 'Two players'\]/],
+    'g9k-earth-pin': ['public/g/earth-pin/game.js', /T\('Hai người', 'Two players'\)/],
     'g9k-chip-runner': ['public/g/chip-runner/game.js', /T\('2 người cùng đội'/],
 };
 

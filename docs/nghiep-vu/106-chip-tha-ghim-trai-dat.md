@@ -46,7 +46,7 @@ Năm nơi là một lượt. Không có đồng hồ, không mất mạng.
 - Chuyến Việt Nam tính chặt hơn: mẫu số là 260 km.
 - Hai manh mối còn tối đa 900, ba manh mối còn 750.
 - Khoảng cách tính theo đường ngắn nhất trên mặt cầu.
-- Một lượt là một `round_start` và một `round_end` với tổng điểm, tối đa 5.000, **cao hơn là tốt hơn**. Bỏ giữa chừng thì không gửi điểm.
+- Một lượt là một `round_start` và một `round_end` với tổng điểm, tối đa 5.000, **cao hơn là tốt hơn**. Bỏ giữa chừng thì không gửi điểm. Chơi hai người thì không gửi `round_end` (`G9K.together(true)`), nên không có XP.
 - Sao: 3 từ 4.000, 2 từ 2.800, 1 từ 1.500.
 
 ## 4. Bản đồ và chủ quyền: cần chủ dự án duyệt
