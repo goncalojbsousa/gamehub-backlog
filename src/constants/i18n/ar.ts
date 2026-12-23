@@ -1965,6 +1965,8 @@ const ar: Catalogue = {
         "الأكثر لعبًا هذا الأسبوع",
     "skills.title":
         "ملف المهارات",
+    "learn.title":
+        "دفتر التعلّم",
     "skills.intro":
         "كل أسبوع تُقارن أفضل نتائجك بكل من لعب الألعاب نفسها خلال آخر 28 يومًا، على مقياس من 0 إلى 100. لا توجد نتيجة إجمالية.",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const ar: Catalogue = {
         "Chip وفريق الخلايا البيضاء",
     "owngame.g9k-organ-tank.title":
         "Chip والدبابة الصغيرة",
+    "owngame.g9k-light-city.title":
+        "Chip يضيء المدينة",
     "owngame.g9k-cell-patrol.title":
         "Chip ودورية الخلايا",
     "nav.chip.news":

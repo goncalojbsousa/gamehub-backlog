@@ -22,7 +22,7 @@ import { REPORT_REASONS, type PlanetVisit, type ReportReason } from '@/src/lib/u
 import { HeartButton } from '@/src/components/universe/heart-button';
 import { Stamps, useStopName } from '@/src/components/universe/stage-road';
 import { UniverseNotice, api, card, secondary, useUniverseError } from '@/src/components/universe/shared';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 /** Every group's planet is the Earth (J4). */
 const EARTH = PLANET_THEMES.find((x) => x.id === 'earth') ?? groupPlanetTheme('earth');

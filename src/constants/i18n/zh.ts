@@ -1965,6 +1965,8 @@ const zh: Catalogue = {
         "本周最多人玩",
     "skills.title":
         "技能档案",
+    "learn.title":
+        "学习笔记本",
     "skills.intro":
         "每周将你的最佳成绩与过去 28 天玩过同一游戏的所有玩家比较，按 0–100 计分。没有总分。",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const zh: Catalogue = {
         "Chip 与白细胞小队",
     "owngame.g9k-organ-tank.title":
         "Chip 与迷你坦克",
+    "owngame.g9k-light-city.title":
+        "Chip 点亮城市",
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
     "nav.chip.news":

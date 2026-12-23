@@ -203,6 +203,12 @@
         "fps": 45,
         "slow": 2
     },
+    "g9k-light-city": {
+        "kb": 125,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
     "g9k-cell-patrol": {
         "kb": 116,
         "webgl": false,

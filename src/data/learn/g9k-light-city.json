@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "tip-reach",
+   "kind": "tip",
+   "title": {
+    "vi": "Dây chỉ dài tới một mức",
+    "en": "A line only reaches so far"
+   },
+   "text": {
+    "vi": "Chỗ ở xa thì nối qua một khu ở giữa. Điện đi tiếp được qua khu đó.",
+    "en": "For a far place, go through a district in between. Power passes on through it."
+   }
+  },
+  {
+   "id": "tip-lines",
+   "kind": "tip",
+   "title": {
+    "vi": "Hết dây thì đi vòng",
+    "en": "Out of lines? Share the way"
+   },
+   "text": {
+    "vi": "Hai khu có thể nhận điện qua cùng một đường. Gỡ một dây ít dùng để lấy lại.",
+    "en": "Two districts can share one path. Take back a line that carries little."
+   }
+  },
+  {
+   "id": "tip-place",
+   "kind": "tip",
+   "title": {
+    "vi": "Mỗi nguồn hợp một chỗ",
+    "en": "Each source has its place"
+   },
+   "text": {
+    "vi": "Tua-bin cần bãi nhiều gió, đập cần sông, tấm pin cần chỗ trống nhiều nắng.",
+    "en": "Turbines need windy ground, a dam needs a river, panels need open sunny ground."
+   }
+  },
+  {
+   "id": "tip-evening",
+   "kind": "tip",
+   "title": {
+    "vi": "Buổi tối trông vào đâu",
+    "en": "What the evening runs on"
+   },
+   "text": {
+    "vi": "Hết nắng thì còn gió, nước trong hồ và điện đã cất trong pin.",
+    "en": "After sunset there is still wind, water in the lake and power stored in batteries."
+   }
+  },
+  {
+   "id": "tip-full-line",
+   "kind": "tip",
+   "title": {
+    "vi": "Dây màu cam là dây đã đầy",
+    "en": "An orange line is full"
+   },
+   "text": {
+    "vi": "Nối thêm một đường khác để điện có lối đi.",
+    "en": "Add another path so that power can get through."
+   }
+  },
+  {
+   "id": "power-sun",
+   "kind": "found",
+   "title": {
+    "vi": "Điện mặt trời",
+    "en": "Solar power"
+   },
+   "text": {
+    "vi": "Tấm pin đổi ánh sáng thành điện, nên chỉ có điện khi trời sáng. Tính cả đêm và ngày mây, nhà máy mới trên thế giới làm ra trung bình khoảng 17% mức tối đa. Vùng Ninh Thuận (nay thuộc Khánh Hòa) nhiều nắng, có nhà máy Trung Nam Thuận Nam 450 MW. Tính cả lúc làm ra tấm pin, mỗi kWh ứng với khoảng 48 gam CO₂.",
+    "en": "Panels turn light into electricity, so they only work while the sky is bright. Counting nights and cloudy days, new plants worldwide make about 17% of their maximum on average. Sunny Ninh Thuan (now part of Khanh Hoa) has the 450 MW Trung Nam Thuan Nam plant. Counting the making of the panels, each kWh comes with about 48 grams of CO₂."
+   }
+  },
+  {
+   "id": "power-wind",
+   "kind": "found",
+   "title": {
+    "vi": "Điện gió",
+    "en": "Wind power"
+   },
+   "text": {
+    "vi": "Gió đẩy cánh quạt, cánh quạt làm quay máy phát. Gió đổi liên tục nên điện cũng lên xuống. Điện gió làm việc được cả ban đêm. Ở vùng biển Bạc Liêu (nay thuộc Cà Mau) có 62 tua-bin đứng gần bờ, tổng công suất 99,2 MW. Mỗi kWh ứng với khoảng 11 gam CO₂ tính cả vòng đời.",
+    "en": "Wind pushes the blades, and the blades turn a generator. Wind changes all the time, so the power goes up and down. It can work at night too. Off Bac Lieu (now part of Ca Mau), 62 turbines stand near the shore, 99.2 MW in total. Each kWh comes with about 11 grams of CO₂ over the whole life cycle."
+   }
+  },
+  {
+   "id": "power-hydro",
+   "kind": "found",
+   "title": {
+    "vi": "Thuỷ điện",
+    "en": "Hydropower"
+   },
+   "text": {
+    "vi": "Nước chảy từ cao xuống làm quay tua-bin. Hồ chứa giữ nước lại để dùng khi cần, nhưng nước trong hồ có hạn. Thuỷ điện Sơn La có 6 tổ máy, 2.400 MW, mỗi năm khoảng 10 tỷ kWh: bằng gần một nửa mức chạy hết công suất suốt năm. Mỗi kWh ứng với khoảng 24 gam CO₂, nhưng con số này khác nhau nhiều giữa các hồ.",
+    "en": "Falling water turns a turbine. A reservoir keeps water for when it is needed, but there is only so much of it. Son La has six units, 2,400 MW, and makes about 10 billion kWh a year: nearly half of what it would make running flat out all year. Each kWh comes with about 24 grams of CO₂, though this differs a lot between reservoirs."
+   }
+  },
+  {
+   "id": "power-battery",
+   "kind": "found",
+   "title": {
+    "vi": "Pin lưu trữ",
+    "en": "Battery storage"
+   },
+   "text": {
+    "vi": "Pin không tự làm ra điện. Nó cất điện lúc thừa và trả lại lúc thiếu. Mỗi lần cất rồi lấy ra hao mất một phần: ở Mỹ năm 2019, các trạm pin lớn trả lại trung bình 82%. Còn một cách cất khác: bơm nước lên hồ cao rồi thả xuống. Việt Nam đang xây nhà máy như vậy ở Bác Ái, 1.200 MW.",
+    "en": "A battery makes no electricity. It stores what is spare and gives it back when needed. Some is lost on the way: in the United States in 2019, large batteries gave back 82% on average. Another way to store is to pump water up to a high lake and let it down later. Vietnam is building such a plant at Bac Ai, 1,200 MW."
+   }
+  },
+  {
+   "id": "power-gas",
+   "kind": "found",
+   "title": {
+    "vi": "Nhà máy điện khí",
+    "en": "Gas power plant"
+   },
+   "text": {
+    "vi": "Nhà máy đốt khí để làm quay tua-bin. Người vận hành bật được khi cần, không phải chờ nắng hay gió, nên nhiều nơi giữ nó làm nguồn dự phòng. Đổi lại, mỗi kWh ứng với khoảng 490 gam CO₂, gấp khoảng mười lần điện mặt trời.",
+    "en": "The plant burns gas to turn a turbine. Operators can switch it on when needed, without waiting for sun or wind, so many places keep it as a backup. In return, each kWh comes with about 490 grams of CO₂, around ten times solar power."
+   }
+  },
+  {
+   "id": "evening-peak",
+   "kind": "found",
+   "title": {
+    "vi": "Giờ cao điểm buổi tối",
+    "en": "The evening peak"
+   },
+   "text": {
+    "vi": "Buổi tối mọi nhà cùng bật đèn, nấu cơm, chạy quạt, nên cần nhiều điện nhất đúng lúc trời hết nắng. Năm 2026, Bộ Công Thương xếp giờ cao điểm của Việt Nam từ 17 giờ 30 đến 22 giờ 30, trừ Chủ nhật.",
+    "en": "In the evening every home turns on lights, cookers and fans, so demand is highest just when the sun is gone. In 2026 Vietnam’s Ministry of Industry and Trade set the peak hours from 5:30 pm to 10:30 pm, except on Sundays."
+   }
+  },
+  {
+   "id": "power-line",
+   "kind": "found",
+   "title": {
+    "vi": "Đường dây tải điện",
+    "en": "Power lines"
+   },
+   "text": {
+    "vi": "Mỗi đường dây chỉ chở được một mức điện nhất định. Chở quá thì dây nóng lên, nên thiết bị bảo vệ sẽ ngắt nó ra. Vì vậy lưới điện thường có nhiều đường: đường này đầy thì điện đi đường khác. Trong game, mỗi dây chở nhiều nhất 4 MW.",
+    "en": "A line can only carry so much power. Beyond that it heats up, and protective equipment switches it off. That is why a grid has many paths: when one is full, power takes another. In this game each line carries at most 4 MW."
+   }
+  },
+  {
+   "id": "storm-stop",
+   "kind": "found",
+   "title": {
+    "vi": "Gió quá mạnh thì tua-bin dừng",
+    "en": "Turbines stop in very strong wind"
+   },
+   "text": {
+    "vi": "Nhiều tua-bin bắt đầu phát điện khi gió đạt khoảng 3,5 mét mỗi giây. Từ khoảng 25 mét mỗi giây, chúng tự dừng để không bị hỏng. Vì vậy ngày bão lại có thể ít điện gió.",
+    "en": "Many turbines start making power at about 3.5 metres per second. From about 25 metres per second they stop by themselves so nothing breaks. So a stormy day can bring little wind power."
+   }
+  },
+  {
+   "id": "power-mix",
+   "kind": "found",
+   "title": {
+    "vi": "Nhiều nguồn cùng làm",
+    "en": "Many sources together"
+   },
+   "text": {
+    "vi": "Lúc nào điện làm ra cũng phải bằng điện đang dùng. Không nguồn nào hợp với mọi giờ: nắng mạnh buổi trưa, gió có khi mạnh về đêm, nước và pin bù vào chỗ thiếu. Ghép nhiều loại lại thì đỡ phụ thuộc vào một loại.",
+    "en": "At every moment the power made must match the power used. No source fits every hour: sun is strong at noon, wind may be strong at night, water and batteries fill the gaps. Using several kinds means relying less on any one of them."
+   }
+  }
+ ]
+}

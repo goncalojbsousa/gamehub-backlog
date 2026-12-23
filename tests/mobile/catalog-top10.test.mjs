@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.CATALOG_SHOTS || '';
 const SIZES = [[390, 844], [1440, 900]];
@@ -89,7 +90,7 @@ for (const engine of ENGINES) {
             assert.ok(await card.evaluate((el) => el.scrollHeight <= el.clientHeight + 1), 'fits its box');
             assert.deepEqual(await page.getByTestId('game-plays').allInnerTexts(), ['· 77,2K lượt'], 'only the game past 1,000');
             assert.ok((await sideways(page)) <= 1);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await save(page, `games-chip-card-${size[0]}`);
             await context.close();
         });
@@ -106,7 +107,7 @@ for (const engine of ENGINES) {
             assert.match(said, /Nhà Cún/);
             assert.equal(await shelf.locator('li').count(), 5);
             assert.ok((await sideways(page)) <= 1);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await shelf.evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - 110));
             await save(page, `home-group-top-${size[0]}`);
             await context.close();

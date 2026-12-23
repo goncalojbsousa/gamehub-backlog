@@ -1965,6 +1965,8 @@ const ja: Catalogue = {
         "今週の人気",
     "skills.title":
         "スキルプロフィール",
+    "learn.title":
+        "まなびノート",
     "skills.intro":
         "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const ja: Catalogue = {
         "Chip と白血球チーム",
     "owngame.g9k-organ-tank.title":
         "Chip とちびっこ戦車",
+    "owngame.g9k-light-city.title":
+        "Chip と街のあかり",
     "owngame.g9k-cell-patrol.title":
         "Chip の細胞パトロール",
     "nav.chip.news":

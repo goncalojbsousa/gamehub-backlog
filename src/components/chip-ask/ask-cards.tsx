@@ -23,7 +23,7 @@ import { goalRatio, useDaily } from '@/src/components/daily/use-daily';
 import { fetchMyShip } from '@/src/components/journey/hub/my-ship';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import { tripAsk } from '@/src/lib/chip/asks';
 import { HOME_EXCLUDED } from '@/src/lib/shelves/home-excluded';
 import type { TranslationKey } from '@/src/constants/translations';

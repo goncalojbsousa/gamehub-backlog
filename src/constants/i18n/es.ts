@@ -1965,6 +1965,8 @@ const es: Catalogue = {
         "Más jugados esta semana",
     "skills.title":
         "Perfil de habilidades",
+    "learn.title":
+        "Cuaderno de estudio",
     "skills.intro":
         "Cada semana tus mejores marcas se comparan con todos los que jugaron los mismos juegos en los últimos 28 días, en una escala de 0 a 100. No hay puntuación total.",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const es: Catalogue = {
         "Chip y el equipo de glóbulos blancos",
     "owngame.g9k-organ-tank.title":
         "Chip y el tanque diminuto",
+    "owngame.g9k-light-city.title":
+        "Chip ilumina la ciudad",
     "owngame.g9k-cell-patrol.title":
         "Chip y la patrulla celular",
     "nav.chip.news":

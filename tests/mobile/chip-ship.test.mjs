@@ -15,6 +15,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#0ea5e9"/></svg>';
 const STUB = '<!doctype html><title>game</title><h1>game</h1>';
@@ -251,7 +252,7 @@ for (const engine of ENGINES) {
                     await page.waitForURL((u) => u.pathname === href, { timeout: 30_000 });
                     // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
                     await page.waitForLoadState('networkidle');
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } catch (e) {
                     await shotOnFailure(page, `chip-ship-${route}-${engine}`);
                     throw e;
@@ -273,7 +274,7 @@ for (const engine of ENGINES) {
                 assert.equal(await page.getByTestId('chip-ship-hit').count(), 0);
                 assert.equal(await page.evaluate(() => document.documentElement.hasAttribute('data-chip-ship')), false, 'free again');
                 assert.ok(await ship.isVisible());
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-again-${engine}`);
                 throw e;
@@ -304,7 +305,7 @@ for (const engine of ENGINES) {
                     await page.waitForLoadState('networkidle');
                     const path = new URL(page.url()).pathname;
                     assert.ok(seen.includes(path), `${path} was on the screen (${seen.join(', ')})`);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } catch (e) {
                     await shotOnFailure(page, `chip-ship-dash-${route}-${engine}`);
                     throw e;
@@ -328,7 +329,7 @@ for (const engine of ENGINES) {
                 assert.equal(new URL(page.url()).pathname, '/play', 'still on /play');
                 assert.equal(await page.evaluate(() => document.documentElement.hasAttribute('data-chip-ship')), false, 'free again');
                 assert.equal(await isOut(page), false);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-dash-stop-${engine}`);
                 throw e;
@@ -373,7 +374,7 @@ for (const engine of ENGINES) {
                 const strong = await hit.getByRole('link').first().getAttribute('href');
                 assert.ok(lane.dist[strong] >= lane.dist[lane.far.href] - 1, `strong ${strong} (${lane.dist[strong]}) vs far ${lane.far.href} (${lane.dist[lane.far.href]})`);
                 assert.ok(await ship.isVisible());
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-tap-pull-${engine}`);
                 throw e;
@@ -401,7 +402,7 @@ for (const engine of ENGINES) {
                 await hit.waitFor({ timeout: 6_000 });
                 const weak = await hit.getByRole('link').first().getAttribute('href');
                 assert.ok(lane.dist[weak] < lane.dist[strong], `weak ${weak} (${lane.dist[weak]}) nearer than strong ${strong} (${lane.dist[strong]})`);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-pull-now-${engine}`);
                 throw e;
@@ -434,7 +435,7 @@ for (const engine of ENGINES) {
                 assert.equal(await isOut(page), true);
                 await page.waitForTimeout(4_600);
                 await back('4 s untouched');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-back-${engine}`);
                 throw e;
@@ -498,7 +499,7 @@ for (const engine of ENGINES) {
                 await page.waitForLoadState('networkidle');
                 const path = new URL(page.url()).pathname;
                 assert.ok(seen.includes(path), `${path} was on the screen`);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-still-${engine}`);
                 throw e;
@@ -519,7 +520,7 @@ for (const engine of ENGINES) {
                 // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
                 await page.waitForLoadState('networkidle');
                 assert.ok(seen.includes(new URL(page.url()).pathname));
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-still-keys-${engine}`);
                 throw e;
@@ -555,7 +556,7 @@ for (const engine of ENGINES) {
                 }
             }
             assert.equal(picked.length, 6);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
         });
 
         test('never with the snow plow: touching the ship ends its round', async () => {
@@ -572,7 +573,7 @@ for (const engine of ENGINES) {
                 await page.waitForTimeout(6_000);
                 assert.equal(await show.count(), 0, 'no new round while the ship is busy');
                 assert.ok(await ship.isVisible());
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-snow-${engine}`);
                 throw e;
@@ -592,7 +593,7 @@ for (const engine of ENGINES) {
                 const href = await hit.getByRole('link', { name: 'Play this game' }).getAttribute('href');
                 assert.match(href, /^\/en\/play\/[a-z0-9-]+$/);
                 assert.ok(t.onLine.includes(href), `${href} is on the aim line`);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-en-${engine}`);
                 throw e;
@@ -613,7 +614,7 @@ for (const engine of ENGINES) {
                 await page.waitForLoadState('networkidle');
                 const path = new URL(page.url()).pathname;
                 assert.ok(seen.includes(path) || seen.includes(path.replace(/^\/en/, '')), `${path} was on the screen`);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-en-dash-${engine}`);
                 throw e;
@@ -676,7 +677,7 @@ for (const engine of ENGINES) {
                 await page.evaluate(() => document.activeElement.blur());
                 assert.equal(await isOut(page), false, 'blur: back');
                 assert.ok(await nothingLaunched(page));
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-ship-keys-${engine}`);
                 throw e;

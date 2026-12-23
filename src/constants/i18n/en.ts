@@ -1965,6 +1965,8 @@ const en: Catalogue = {
         "Most played this week",
     "skills.title":
         "Skill profile",
+    "learn.title":
+        "Study notebook",
     "skills.intro":
         "Each week your best scores are compared with everyone who played the same games in the last 28 days, on a 0–100 scale. There is no overall score.",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const en: Catalogue = {
         "Chip and the White Cell Team",
     "owngame.g9k-organ-tank.title":
         "Chip and the Tiny Tank",
+    "owngame.g9k-light-city.title":
+        "Chip Lights Up the City",
     "owngame.g9k-cell-patrol.title":
         "Chip and the Cell Patrol",
     "nav.chip.news":

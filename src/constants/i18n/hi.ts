@@ -1965,6 +1965,8 @@ const hi: Catalogue = {
         "इस हफ़्ते सबसे ज़्यादा खेले गए",
     "skills.title":
         "कौशल प्रोफ़ाइल",
+    "learn.title":
+        "पढ़ाई की कॉपी",
     "skills.intro":
         "हर सप्ताह आपके सर्वश्रेष्ठ स्कोर की तुलना पिछले 28 दिनों में वही गेम खेलने वाले सभी खिलाड़ियों से 0–100 पैमाने पर की जाती है। कोई कुल स्कोर नहीं है।",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const hi: Catalogue = {
         "Chip और श्वेत कोशिका टीम",
     "owngame.g9k-organ-tank.title":
         "Chip और नन्हा टैंक",
+    "owngame.g9k-light-city.title":
+        "Chip ने शहर रोशन किया",
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
     "nav.chip.news":
