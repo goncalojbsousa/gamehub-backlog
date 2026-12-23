@@ -47,7 +47,7 @@ test('every article is about a game that exists, and "Chơi ngay" opens its play
 test('a game page links to its guide only when one is published', () => {
     for (const g of ownGames) assert.equal(guideOf(g.id)?.slug, NEWS.find((n) => n.game === g.id)?.slug);
     assert.equal(guideOf('g9k-immune-team')?.slug, 'immune-team-guide');
-    assert.equal(guideOf('g9k-sudoku'), undefined);
+    assert.equal(guideOf('g9k-lat-the'), undefined, 'a retired game never gets a guide');
     for (const n of ALL_NEWS) if (n.draft && n.game) assert.equal(guideOf(n.game), undefined, `${n.slug} is a draft`);
 });
 

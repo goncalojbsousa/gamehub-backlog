@@ -127,7 +127,7 @@ for (const engine of ENGINES) {
             assert.ok((await invite.boundingBox()).y >= frame.y + frame.height, 'under the game, never over it');
             assert.equal(await invite.evaluate((el) => el.getAnimations({ subtree: true }).length), 0, 'nothing blinks or shakes');
             assert.ok((await sideways(page)) <= 1);
-            await open(page, '/play/g9k-sudoku');
+            await open(page, '/play/g9k-memory-match'); // retired: never gets a guide
             assert.equal(await page.getByTestId('game-guide').count(), 0);
             assert.deepEqual(real(errors), []);
             await context.close();
