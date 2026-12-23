@@ -257,7 +257,7 @@
                 if (restart) { send(); api.previous = true; }
                 waiting = { type: 'g9k:save', state: text, progress: n, restart: restart };
                 if (restart || leaving || document.hidden || Date.now() - sentAt >= GAP_MS) send();
-                else if (!timer) timer = setTimeout(send, GAP_MS);
+                else if (!timer) timer = setTimeout(send, GAP_MS - (Date.now() - sentAt)); // what is left of the second, not a new one
                 return true;
             },
             restore: function () {

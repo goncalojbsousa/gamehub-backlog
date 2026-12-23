@@ -209,6 +209,12 @@ test('a page that cannot keep anything, and a game opened on its own: localStora
     }
 });
 
+test('a save just inside the second goes when that second is over, not a second later', async () => {
+    const m = machine(), a = openGame(m, await guest(m)), count = () => a.sent.filter((x) => x.type === 'g9k:save').length;
+    await a.load(far); a.save({ level: 1 }); await tick(800); a.save({ level: 2 }); assert.equal(count(), 1);
+    await tick(450); assert.equal(count(), 2);
+});
+
 test('the studio testers keep nothing and say so at once', () => {
     const said: unknown[] = [], source = { postMessage: (m: unknown) => said.push(m) } as unknown as Window;
     for (const data of [{ type: 'g9k:save' }, null, 'x', { type: 'g9k:load' }]) answerSaves({ data, source });
