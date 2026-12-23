@@ -315,7 +315,17 @@ UNICEF, Disrupting Harm Việt Nam, trang 29: 994 trẻ có dùng internet, kh�
 | Doanh thu game di động Việt Nam hơn 800 triệu USD năm 2024 | Chính thức của Gamota, Đọc bản gốc: [Appota](https://appota.com/en/insights/vietnam-digital-economy-data-index) | Không chia tuổi |
 | 70% người chơi game di động 18–34 tuổi; 63% nam | Ước tính, dẫn lại Cimigo, Trích đoạn: [Dirox](https://dirox.com/blog/mobile-gaming-in-vietnam) | Chưa thấy bản gốc, không nên dùng |
 | 18–34: 58%; 13–17: khoảng 22%; 35–50: 15% | Ước tính, 2026, Trích đoạn: [Pokeduko](https://pokeduko.net/mobile-gaming/vietnam-gaming-industry-the-rising-powerhouse-of-southeast-asia-in-2026/) | Không rõ phương pháp, lệch với dòng trên, không nên dùng |
-| 56% người dùng mạng chơi game di động; nữ 59%, nam 54% | Chính thức, khoảng 2017, Trích đoạn: [Decision Lab](https://www.decisionlab.co/blog/what-you-should-know-about-mobile-gamers-in-vietnam) | Quá cũ |
+
+### Người chơi game di động (Decision Lab, POKKT, MMA; bài đăng 3/2019)
+
+| Nhóm | Số liệu |
+| --- | --- |
+| Người dùng mạng ở Việt Nam | 56% chơi game trên điện thoại hoặc máy tính bảng; nữ 59%, nam 54% |
+| Sinh năm 1981–1996 | 65% là người chơi game di động, cao nhất trong các thế hệ; 48 phút mỗi phiên |
+| Mẹ có con dưới 12 tuổi | 42% chơi nhiều lần mỗi ngày; 43 phút mỗi phiên |
+| Nơi và giờ chơi | 96% chơi ở nhà, đông nhất từ 19 đến 22 giờ |
+
+Chính thức, Đọc bản gốc: [Decision Lab](https://www.decisionlab.co/blog/what-you-should-know-about-mobile-gamers-in-vietnam). Bài không nêu thời điểm khảo sát hay cỡ mẫu, và số đã rất cũ, nên **chỉ để hiểu xu hướng, không đưa vào hồ sơ gọi vốn**. Báo cáo Connected Consumer nửa đầu 2026 của Decision Lab không có mục game trên trang giới thiệu.
 
 Chưa có số đáng tin về thể loại theo tuổi ở Việt Nam. Dữ liệu lượt chơi của Game9K sẽ đáng tin hơn các dòng cuối bảng.
 
@@ -333,7 +343,7 @@ Những chỗ dưới đây để trống, không đoán:
 8. **Tuổi người chơi YouTube Playables, ABCya, PBS Kids.** Playables chỉ có một số lẻ: 2,8% phiên là người từ 65 tuổi, trong danh mục của một công ty ([Mediacube](https://mediacube.io/en-US/blog/youtube-playables-updates), Trích đoạn).
 9. **Newzoo, Statista, Sensor Tower theo tuổi:** Newzoo không mở được; Statista chỉ hiện tiêu đề, số nằm sau đăng nhập; bài Sensor Tower mở được nhưng không chia tuổi.
 
-Nên mở tiếp: [sách trắng của Super League](https://www.superleague.com/instantplayreport2026). Thông cáo của họ nói có số khán giả theo nền tảng và nhóm tuổi, nhưng trang này chưa mở được.
+Nên mở tiếp: [sách trắng của Super League](https://www.superleague.com/instantplayreport2026). Thông cáo của họ nói có số khán giả theo nền tảng và nhóm tuổi, nhưng trang này chuyển sang `www.superplanet.media`, máy chủ còn bị chặn mạng.
 
 ## 7. Áp dụng cho Game9K
 
