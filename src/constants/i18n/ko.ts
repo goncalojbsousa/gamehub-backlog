@@ -6666,6 +6666,20 @@ const ko: Catalogue = {
         "심사위원 선정",
     "owngame.g9k-leaf-cell.title":
         "Chip 잎 세포 탐험",
+    "owngame.g9k-nerve-path.title":
+        "Chip 신경 길 잇기",
+    "owngame.g9k-heart-beat.title":
+        "Chip 심장 박동에 맞춰",
+    "owngame.g9k-rice-field.title":
+        "Chip 논 돌보기",
+    "owngame.g9k-pea-garden.title":
+        "Chip의 완두콩 정원",
+    "owngame.g9k-meal-journey.title":
+        "Chip의 배 속 여행",
+    "owngame.g9k-carbon-chain.title":
+        "Chip 탄소 사슬 잇기",
+    "owngame.g9k-immune-team.title":
+        "Chip과 백혈구 팀",
     "owngame.g9k-organ-tank.title":
         "Chip과 꼬마 탱크",
 };

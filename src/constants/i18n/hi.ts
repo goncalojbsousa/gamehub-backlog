@@ -6666,6 +6666,20 @@ const hi: Catalogue = {
         "निर्णायकों की पसंद",
     "owngame.g9k-leaf-cell.title":
         "Chip पत्ती की कोशिका में",
+    "owngame.g9k-nerve-path.title":
+        "Chip और तंत्रिका पथ",
+    "owngame.g9k-heart-beat.title":
+        "Chip दिल की धड़कन के संग",
+    "owngame.g9k-rice-field.title":
+        "Chip धान के खेत की देखभाल करे",
+    "owngame.g9k-pea-garden.title":
+        "Chip का मटर का बाग़",
+    "owngame.g9k-meal-journey.title":
+        "Chip की पेट के अंदर सैर",
+    "owngame.g9k-carbon-chain.title":
+        "Chip कार्बन शृंखला जोड़े",
+    "owngame.g9k-immune-team.title":
+        "Chip और श्वेत कोशिका टीम",
     "owngame.g9k-organ-tank.title":
         "Chip और नन्हा टैंक",
 };

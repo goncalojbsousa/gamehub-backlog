@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip Trồng Vườn Đậu</title>
+<!-- Chip Trồng Vườn Đậu · Game9K tự làm: luật, hình, chữ, tiếng. docs/nghiep-vu/84-pea-garden.md
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt
+     Font ký hiệu gene Atkinson Hyperlegible: SIL Open Font License 1.1, xem fonts/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="app">
+    <header class="top">
+        <div class="side"><button class="round" id="bPause" type="button"></button><button class="round" id="bBook" type="button"></button></div>
+        <div class="bank"><b id="seeds">0</b><span id="rate"></span></div>
+        <div class="side end"><span id="soundSlot"></span><div class="round starBox" id="starBox"></div></div>
+    </header>
+    <div class="task" id="task"><span class="worth"><span id="taskIcon"></span><span id="taskStars"></span><small id="taskCount"></small></span><span class="what" id="taskText" role="status" aria-live="polite"></span><button class="goTo" id="taskGo" type="button"></button><div class="bar"><i id="taskFill"></i></div></div>
+    <main class="garden" id="garden"><canvas id="scene" aria-hidden="true"></canvas><div id="spots"></div><div class="toast" id="toast" role="status" aria-live="polite" hidden></div></main>
+    <section class="panel"><nav class="tabs" id="tabs" role="tablist"></nav><div id="pages" style="display:contents"></div></section>
+</div>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

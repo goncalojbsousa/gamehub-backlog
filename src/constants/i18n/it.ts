@@ -6666,6 +6666,20 @@ const it: Catalogue = {
         "Scelta della giuria",
     "owngame.g9k-leaf-cell.title":
         "Chip visita una cellula della foglia",
+    "owngame.g9k-nerve-path.title":
+        "Chip e il percorso dei nervi",
+    "owngame.g9k-heart-beat.title":
+        "Chip a ritmo di cuore",
+    "owngame.g9k-rice-field.title":
+        "Chip cura la risaia",
+    "owngame.g9k-pea-garden.title":
+        "Chip e l'orto dei piselli",
+    "owngame.g9k-meal-journey.title":
+        "Chip in viaggio nella pancia",
+    "owngame.g9k-carbon-chain.title":
+        "Chip unisce catene di carbonio",
+    "owngame.g9k-immune-team.title":
+        "Chip e la squadra dei globuli bianchi",
     "owngame.g9k-organ-tank.title":
         "Chip e il carro armato piccolissimo",
 };

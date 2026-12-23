@@ -6666,6 +6666,20 @@ const ru: Catalogue = {
         "Выбор жюри",
     "owngame.g9k-leaf-cell.title":
         "Chip в гостях у клетки листа",
+    "owngame.g9k-nerve-path.title":
+        "Chip и нервный путь",
+    "owngame.g9k-heart-beat.title":
+        "Chip в ритме сердца",
+    "owngame.g9k-rice-field.title":
+        "Chip ухаживает за рисовым полем",
+    "owngame.g9k-pea-garden.title":
+        "Chip и гороховый сад",
+    "owngame.g9k-meal-journey.title":
+        "Chip: путешествие по животику",
+    "owngame.g9k-carbon-chain.title":
+        "Chip собирает углеродные цепи",
+    "owngame.g9k-immune-team.title":
+        "Chip и команда белых клеток",
     "owngame.g9k-organ-tank.title":
         "Chip и крошечный танк",
 };

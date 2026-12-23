@@ -1,6 +1,6 @@
 # 91 · Chip Và Xe Tăng Tí Hon: game thứ hai từ các trang "Bảo vệ cơ thể" của chủ dự án
 
-Trạng thái (22/12/2026): xong bản đầu, **chờ chủ dự án duyệt ảnh và chọn tên**. Có một migration, **chưa áp lên Supabase**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 6). Đây là phần thứ hai của tài liệu 89; tách riêng để hai PR không sửa cùng một file.
+Trạng thái (22/12/2026): **chủ dự án đã duyệt ảnh, nội dung và tên "Chip Và Xe Tăng Tí Hon"** (23/12/2026), theo tin của phiên cha. Có một migration, **chưa áp lên Supabase**; phiên cha áp sau khi gộp. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 6). Đây là phần thứ hai của tài liệu 89; tách riêng để hai PR không sửa cùng một file.
 
 | | |
 | --- | --- |
@@ -121,7 +121,7 @@ Game **không** ghi nhãn "Đã kiểm chứng kiến thức".
 
 | Tiếng Việt | Tiếng Anh | Ghi chú |
 | --- | --- | --- |
-| **Chip Và Xe Tăng Tí Hon** (đang dùng) | Chip and the Tiny Tank | Vui, rõ, không nặng về đánh nhau |
+| **Chip Và Xe Tăng Tí Hon** (đã duyệt) | Chip and the Tiny Tank | Vui, rõ, không nặng về đánh nhau |
 | Xe Tăng Bảo Vệ Nội Tạng | Organ Guard Tank | Gần ý gốc nhất, từ "nội tạng" hơi nặng với trẻ nhỏ |
 | Chip Giữ Cửa Cơ Quan | Chip Guards the Gate | Nói đúng việc phải làm, kém rõ là có xe tăng |
 
@@ -137,7 +137,7 @@ Game **không** ghi nhãn "Đã kiểm chứng kiến thức".
 
 ## 9. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và tên, so với game top.
+1. So ảnh với game top.
 2. Vài người thật chơi thử, nhất là lái bằng cần và chế độ đấu nhau.
 3. Tiến sĩ xem 91b.
 4. Áp migration.

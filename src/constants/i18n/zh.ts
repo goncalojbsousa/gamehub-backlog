@@ -6666,6 +6666,20 @@ const zh: Catalogue = {
         "评委之选",
     "owngame.g9k-leaf-cell.title":
         "Chip 探访叶片细胞",
+    "owngame.g9k-nerve-path.title":
+        "Chip 连接神经通路",
+    "owngame.g9k-heart-beat.title":
+        "Chip 与心跳同拍",
+    "owngame.g9k-rice-field.title":
+        "Chip 照顾稻田",
+    "owngame.g9k-pea-garden.title":
+        "Chip 种豌豆园",
+    "owngame.g9k-meal-journey.title":
+        "Chip 的肚子之旅",
+    "owngame.g9k-carbon-chain.title":
+        "Chip 连接碳链",
+    "owngame.g9k-immune-team.title":
+        "Chip 与白细胞小队",
     "owngame.g9k-organ-tank.title":
         "Chip 与迷你坦克",
 };

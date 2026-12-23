@@ -6666,6 +6666,20 @@ const ar: Catalogue = {
         "اختيار لجنة التحكيم",
     "owngame.g9k-leaf-cell.title":
         "Chip يزور خلية الورقة",
+    "owngame.g9k-nerve-path.title":
+        "Chip ومسار الأعصاب",
+    "owngame.g9k-heart-beat.title":
+        "Chip على إيقاع نبض القلب",
+    "owngame.g9k-rice-field.title":
+        "Chip يعتني بحقل الأرز",
+    "owngame.g9k-pea-garden.title":
+        "Chip وحديقة البازلاء",
+    "owngame.g9k-meal-journey.title":
+        "Chip ورحلة داخل البطن",
+    "owngame.g9k-carbon-chain.title":
+        "Chip يبني سلاسل الكربون",
+    "owngame.g9k-immune-team.title":
+        "Chip وفريق الخلايا البيضاء",
     "owngame.g9k-organ-tank.title":
         "Chip والدبابة الصغيرة",
 };

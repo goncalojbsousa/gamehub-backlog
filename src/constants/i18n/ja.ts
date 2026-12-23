@@ -6666,6 +6666,20 @@ const ja: Catalogue = {
         "審査員賞",
     "owngame.g9k-leaf-cell.title":
         "Chip の葉の細胞たんけん",
+    "owngame.g9k-nerve-path.title":
+        "Chip と神経の道",
+    "owngame.g9k-heart-beat.title":
+        "Chip と心臓のリズム",
+    "owngame.g9k-rice-field.title":
+        "Chip の田んぼのお世話",
+    "owngame.g9k-pea-garden.title":
+        "Chip のえんどう豆ガーデン",
+    "owngame.g9k-meal-journey.title":
+        "Chip のおなか探検",
+    "owngame.g9k-carbon-chain.title":
+        "Chip の炭素チェーンづくり",
+    "owngame.g9k-immune-team.title":
+        "Chip と白血球チーム",
     "owngame.g9k-organ-tank.title":
         "Chip とちびっこ戦車",
 };
