@@ -7,6 +7,7 @@
  * from src/data/learn (approved by Game9K, own and studio games alike), never from the game's frame.
  */
 
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { EmptyNext } from '@/src/components/ui/empty-next';
@@ -23,8 +24,10 @@ import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn
 import type { NoteText, Words } from '@/src/lib/learn/standard';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import { useChipAskCopy } from '@/src/components/chip-ask/copy';
-import { UnfinishedGames } from '@/src/components/saves/unfinished-games';
 import type { ActiveIdentity } from '@/src/lib/player/types';
+
+/** Loaded after the page: it waits for the saves anyway, and most visits have none. */
+const UnfinishedGames = dynamic(() => import('@/src/components/saves/unfinished-games').then((m) => m.UnfinishedGames), { ssr: false });
 
 /** Notes of one kind shown before the list is opened further. */
 const FIRST_PAGE = 6;
