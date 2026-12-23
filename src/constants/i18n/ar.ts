@@ -6726,6 +6726,10 @@ const ar: Catalogue = {
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":
         "Chip وتخمين الحيوان",
+    "owngame.g9k-english-hunt.title":
+        "Chip يبحث بالإنجليزية",
+    "edu.subject.language":
+        "اللغات",
 };
 
 export default ar;

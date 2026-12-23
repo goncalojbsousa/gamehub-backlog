@@ -6726,6 +6726,10 @@ const en: Catalogue = {
         "Chip's Fair Slices",
     "owngame.g9k-animal-guess.title":
         "Chip's Animal Guess",
+    "owngame.g9k-english-hunt.title":
+        "Chip’s English Hunt",
+    "edu.subject.language":
+        "Languages",
 };
 
 export default en;

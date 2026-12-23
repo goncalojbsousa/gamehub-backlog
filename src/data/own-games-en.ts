@@ -48,6 +48,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-chip-runner': 'A tiny Chip runs and double-jumps through the lungs, stomach, kidneys, liver, heart and brain, fires antibodies at real bacteria and viruses, blocks bubbles with a shield and calls white blood cells to run along. A big swarm ends each organ. Play alone or as a team of two on one device.',
     'g9k-fair-slice': 'Swipe once to cut off exactly a half, a third or 30% of the food, then share it fairly with the family. Ten foods a round, measured to a tenth of a percent. A new table every day, and two players on one device.',
     'g9k-animal-guess': 'Chip is thinking of one of 24 real animals, from the saola to the octopus. Ask clever yes or no questions, rule animals out and name the right one. With an animal notebook and two players on one device.',
+    'g9k-english-hunt': 'Listen to Chip say an English word, then tap the right thing in the picture: a kitchen, a classroom, a park, a market, a bedroom and a beach. Start with single words, move on to phrases, then short sentences. With a word book and a new picture every day.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

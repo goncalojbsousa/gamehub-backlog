@@ -54,6 +54,7 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     fair slice sheet
+    english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

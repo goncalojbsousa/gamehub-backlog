@@ -232,5 +232,11 @@
         "webgl": false,
         "fps": 60,
         "slow": 0
+    },
+    "g9k-english-hunt": {
+        "kb": 363,
+        "webgl": false,
+        "fps": 57,
+        "slow": 0
     }
 }

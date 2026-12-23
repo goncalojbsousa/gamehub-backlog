@@ -6726,6 +6726,10 @@ const es: Catalogue = {
         "Chip y las porciones justas",
     "owngame.g9k-animal-guess.title":
         "Chip adivina el animal",
+    "owngame.g9k-english-hunt.title":
+        "Chip busca en inglés",
+    "edu.subject.language":
+        "Idiomas",
 };
 
 export default es;

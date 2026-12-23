@@ -6726,6 +6726,10 @@ const it: Catalogue = {
         "Chip e le fette giuste",
     "owngame.g9k-animal-guess.title":
         "Chip indovina l'animale",
+    "owngame.g9k-english-hunt.title":
+        "Chip cerca in inglese",
+    "edu.subject.language":
+        "Lingue",
 };
 
 export default it;

@@ -6728,6 +6728,10 @@ const vi = {
         "Chip Chia Phần",
     "owngame.g9k-animal-guess.title":
         "Chip Đoán Con Gì",
+    "owngame.g9k-english-hunt.title":
+        "Chip Tìm Đồ Bằng Tiếng Anh",
+    "edu.subject.language":
+        "Ngoại ngữ",
 };
 
 export type TranslationKey = keyof typeof vi;
