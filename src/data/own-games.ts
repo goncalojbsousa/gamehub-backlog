@@ -51,6 +51,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md).
+ * 'g9k-light-city' in 20261223173000_own_game_light_city (docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -388,6 +389,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
     },
+    {
+        id: 'g9k-light-city',
+        title: 'Chip Thắp Sáng Thành Phố',
+        url: '/g/light-city/index.html',
+        image: '/g/covers/light-city.png',
+        description: 'Đặt tấm pin mặt trời, tua-bin gió, đập thuỷ điện và pin trữ, rồi kéo dây tới nhà, trường học, bệnh viện. Xem biểu đồ để biết giờ nào thiếu điện, chạy cả ngày và nhìn thành phố lên đèn. Mười hai thành phố, thêm một thành phố lớn dần mỗi ngày.',
+        searchEn: 'City building strategy: power grid, renewable energy.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -491,6 +501,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
+    'g9k-light-city': ['LOGIC', 'MATH'],
 };
 
 /**

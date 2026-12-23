@@ -6708,6 +6708,8 @@ const fr: Catalogue = {
         "Chip est le renard navigateur de Game9K. De quoi rassurer les parents :\n• Chip est un personnage de dessin animé, pas une vraie personne, et n’envoie pas de messages privés.\n• Les moins de 18 ans et les visiteurs non connectés interrogent Chip sur un jeu avec des questions toutes prêtes. Les mots tapés dans la recherche de jeux sont lus uniquement sur le serveur de Game9K et ne sont pas envoyés ailleurs.\n• Il n’y a ni discussion ni messages privés entre les personnes.\n• Pas de jeux de cartes, de jeux d’argent ni de boîtes à butin. Âge déclaré de moins de 18 ans : 60 minutes maximum par jeu et 180 minutes par jour.\nL’article du jour : {title} – {link}",
     "news.intro.7":
         "{game} : {line} Touche et joue 👉 {link}",
+    "owngame.g9k-light-city.title":
+        "Chip illumine la ville",
 };
 
 export default fr;
