@@ -29,7 +29,6 @@ test('Đấu pháo tuyết is on the shelf, with page, cover and skills', () => 
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'MATH']);
     assert.ok(!OWN_GAMES_LOWER_IS_BETTER.has(ID), 'a higher score is better');
     assert.ok(g.description.length > 40 && g.description.length < 300);
-    assert.match(g.description, /\. [A-Z][\w -]+\.$/, 'ends with a short English sentence');
     for (const f of [PAGE, SCRIPT]) assert.ok(existsSync(f), f);
     assert.equal(g.image, '/g/covers/snow-duel.png');
     assert.ok(statSync(`public${g.image}`).size < 60_000, 'cover is too heavy for a card');

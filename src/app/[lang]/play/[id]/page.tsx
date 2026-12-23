@@ -1,4 +1,5 @@
 import { playPath } from '@/src/data/own-games';
+import { inLocale } from '@/src/data/own-games-en';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import type { LocaleCode } from '@/src/constants/locales';
@@ -82,8 +83,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const image = shareCover(game.image);
     return pageMeta({
         title: game.title,
-        // The page's language first, then the game's own blurb, often in English.
-        description: `${pageText(locale, 'seo.playGame.description', { title: game.title, genre: genreOf(game.category, locale).toLowerCase() })} ${game.description}`,
+        // The page's language first, then the game's own blurb, in English for most (an own game: Vietnamese, English on /en).
+        description: `${pageText(locale, 'seo.playGame.description', { title: game.title, genre: genreOf(game.category, locale).toLowerCase() })} ${inLocale(game, locale).description}`,
         path: playHref(game.id, game.title),
         locale,
         // Covers are square or 4:3: the small card shows them whole.
@@ -150,10 +151,12 @@ export default async function PlayGamePage({ params }: PageProps) {
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
     const [credit, boards, education] = await Promise.all([gameCredit(id), scoreGames(), educationGames()]);
     const genre = genreOf(game.category, locale);
+    // Own games: the summary in English on /en, in Vietnamese elsewhere.
+    const told = inLocale(game, locale);
     const at = (path: string) => localePath(path, locale);
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, genre, locale) }} />
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(told, age, genre, locale) }} />
             {/* Trang chủ › category › game, as search results show the path. */}
             <script
                 type="application/ld+json"
@@ -168,7 +171,7 @@ export default async function PlayGamePage({ params }: PageProps) {
                 }}
             />
             <PlayGameFrame
-                game={game}
+                game={told}
                 suggestions={suggestions}
                 more={more}
                 credit={credit}

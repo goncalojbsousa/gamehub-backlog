@@ -9,6 +9,14 @@ import type { PlayComboGame } from './playcombo';
  * what the player will see, in Vietnamese and English. Leave both out otherwise.
  */
 export interface OwnGame extends PlayComboGame {
+    /** Vietnamese only, no English sentence at the end (owner, 23/12/2026; tests/player/own-games.test.ts). */
+    description: string;
+    /**
+     * What kind of game it is, in a few English words ("Memory matching game."): searched and compared
+     * with the publishers' English blurbs (`matchText`), never shown. The English description shown
+     * on /en goes in own-games-en.ts.
+     */
+    searchEn: string;
     updatedOn?: string;
     updateNote?: { vi: string; en: string };
 }
@@ -50,7 +58,8 @@ export const ownGames: OwnGame[] = [
         title: 'Lật thẻ trí nhớ',
         url: '/g/memory-match.html',
         image: '/g/covers/memory-match.png',
-        description: 'Lật hai thẻ giống nhau để ghi điểm qua 3 bàn. Càng ít lật sai và càng nhanh thì điểm càng cao. Memory matching game.',
+        description: 'Lật hai thẻ giống nhau để ghi điểm qua 3 bàn. Càng ít lật sai và càng nhanh thì điểm càng cao.',
+        searchEn: 'Memory matching game.',
         category: 'memory',
     },
     {
@@ -58,7 +67,8 @@ export const ownGames: OwnGame[] = [
         title: 'Tính nhẩm 60 giây',
         url: '/g/mental-math.html',
         image: '/g/covers/mental-math.png',
-        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây. Mental maths game.',
+        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây.',
+        searchEn: 'Mental maths game.',
         category: 'quiz',
     },
     {
@@ -66,7 +76,8 @@ export const ownGames: OwnGame[] = [
         title: 'Ghép số 2048',
         url: '/g/merge-2048.html',
         image: '/g/covers/merge-2048.png',
-        description: 'Vuốt để dồn ô, hai ô giống nhau ghép thành một. Tính trước vài nước để đi xa hơn 2048. Classic number merging.',
+        description: 'Vuốt để dồn ô, hai ô giống nhau ghép thành một. Tính trước vài nước để đi xa hơn 2048.',
+        searchEn: 'Classic number merging.',
         category: '2048',
     },
     {
@@ -74,7 +85,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chạm nhanh',
         url: '/g/quick-tap.html',
         image: '/g/covers/quick-tap.png',
-        description: 'Chạm hình tròn xanh thật nhanh và tránh ô đỏ trong 45 giây. Càng phản xạ nhanh càng nhiều điểm. Reaction game.',
+        description: 'Chạm hình tròn xanh thật nhanh và tránh ô đỏ trong 45 giây. Càng phản xạ nhanh càng nhiều điểm.',
+        searchEn: 'Reaction game.',
         category: 'arcade',
     },
     {
@@ -82,7 +94,8 @@ export const ownGames: OwnGame[] = [
         title: 'Xe ủi tuyết',
         url: '/g/snow-plow.html',
         image: '/g/covers/snow-plow.png',
-        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. Chơi một mình hoặc chơi cùng tối đa 4 bạn. 3D snow plow game, up to 4 players.',
+        description: 'Lái xe ủi trên hành tinh tuyết 3D, dọn càng nhiều tuyết càng tốt trong 3 phút, ném bóng tuyết hạ trùm và nâng cấp máy ủi. Chơi một mình hoặc chơi cùng tối đa 4 bạn.',
+        searchEn: '3D snow plow game, up to 4 players.',
         category: 'arcade',
     },
     {
@@ -90,7 +103,8 @@ export const ownGames: OwnGame[] = [
         title: 'Đấu pháo tuyết',
         url: '/g/snow-duel.html',
         image: '/g/covers/snow-duel.png',
-        description: 'Hai người tuyết ném bóng tuyết qua đồi theo lượt: canh góc, lực và gió, chọn sáu kiểu ném từ chùm bông tuyết tới tuyết lăn. Đấu máy ba mức hoặc hai người chung máy. Turn-based snowball duel.',
+        description: 'Hai người tuyết ném bóng tuyết qua đồi theo lượt: canh góc, lực và gió, chọn sáu kiểu ném từ chùm bông tuyết tới tuyết lăn. Đấu máy ba mức hoặc hai người chung máy.',
+        searchEn: 'Turn-based snowball duel.',
         category: 'arcade',
     },
     {
@@ -98,7 +112,8 @@ export const ownGames: OwnGame[] = [
         title: 'Mê cung Giáng Sinh',
         url: '/g/snow-maze.html',
         image: '/g/covers/snow-maze.png',
-        description: 'Vuốt để đưa chim cánh cụt qua mê cung tuyết, nhặt chữ dọc đường cho đủ một từ Giáng Sinh rồi tới cây thông. 6 màn, mê cung mới mỗi lượt, bông tuyết thưởng điểm. Christmas word maze.',
+        description: 'Vuốt để đưa chim cánh cụt qua mê cung tuyết, nhặt chữ dọc đường cho đủ một từ Giáng Sinh rồi tới cây thông. 6 màn, mê cung mới mỗi lượt, bông tuyết thưởng điểm.',
+        searchEn: 'Christmas word maze.',
         category: 'puzzle',
     },
     {
@@ -106,7 +121,8 @@ export const ownGames: OwnGame[] = [
         title: 'Xây tháp',
         url: '/g/tower-stack.html',
         image: '/g/covers/tower-stack.png',
-        description: 'Canh lúc cần cẩu đung đưa để thả từng tầng nhà cho thẳng. Đặt khít được thưởng, rơi ba lần là hết lượt. Điểm là số tầng. Tower stacking game.',
+        description: 'Canh lúc cần cẩu đung đưa để thả từng tầng nhà cho thẳng. Đặt khít được thưởng, rơi ba lần là hết lượt. Điểm là số tầng.',
+        searchEn: 'Tower stacking game.',
         category: 'arcade',
     },
     {
@@ -114,7 +130,8 @@ export const ownGames: OwnGame[] = [
         title: 'Bắn sao trong vòng tròn',
         url: '/g/star-raid.html',
         image: '/g/covers/star-raid.png',
-        description: 'Lái phi thuyền, bắn hạ những ngôi sao và hình khối tròn bay tới từ mọi phía, nhặt vật phẩm tăng sức mạnh qua từng cấp. Arena shooter with shapes.',
+        description: 'Lái phi thuyền, bắn hạ những ngôi sao và hình khối tròn bay tới từ mọi phía, nhặt vật phẩm tăng sức mạnh qua từng cấp.',
+        searchEn: 'Arena shooter with shapes.',
         category: 'arcade',
     },
     {
@@ -122,7 +139,8 @@ export const ownGames: OwnGame[] = [
         title: 'Sudoku 4 mức',
         url: '/g/sudoku.html',
         image: '/g/covers/sudoku.png',
-        description: 'Điền số 1 đến 9 sao cho mỗi hàng, cột và khối 3×3 đủ chín số. Bốn mức từ Dễ đến Rất khó, giải càng nhanh càng tốt. Sudoku puzzle.',
+        description: 'Điền số 1 đến 9 sao cho mỗi hàng, cột và khối 3×3 đủ chín số. Bốn mức từ Dễ đến Rất khó, giải càng nhanh càng tốt.',
+        searchEn: 'Sudoku puzzle.',
         category: 'puzzle',
     },
     {
@@ -130,7 +148,8 @@ export const ownGames: OwnGame[] = [
         title: 'Ô ăn quan',
         url: '/g/mandarin-square-capturing.html',
         image: '/g/covers/mandarin-square-capturing.png',
-        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân của máy. Mỗi quan tính 10 điểm. Vietnamese mancala.',
+        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân của máy. Mỗi quan tính 10 điểm.',
+        searchEn: 'Vietnamese mancala.',
         category: 'puzzle',
     },
     {
@@ -138,7 +157,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ caro',
         url: '/g/gomoku.html',
         image: '/g/covers/gomoku.png',
-        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước máy. Ba mức Dễ, Vừa, Khó; thắng càng ít nước điểm càng cao. Gomoku against the computer.',
+        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước máy. Ba mức Dễ, Vừa, Khó; thắng càng ít nước điểm càng cao.',
+        searchEn: 'Gomoku against the computer.',
         category: 'puzzle',
     },
     {
@@ -146,7 +166,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ vua 3D',
         url: '/g/chess-3d.html',
         image: '/g/covers/chess-3d.png',
-        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng càng ít nước, điểm càng cao. 3D chess against the computer.',
+        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng càng ít nước, điểm càng cao.',
+        searchEn: '3D chess against the computer.',
         category: 'puzzle',
     },
     {
@@ -154,7 +175,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ vua Thang Đấu',
         url: '/g/chess-ladder.html',
         image: '/g/covers/chess-ladder.png',
-        description: 'Leo thang 8 đối thủ cờ vua, từ Bé Su 600 Elo tới Ông Đức 2000 Elo, mỗi người một lối đánh. Thắng để mở khoá người kế, có bảng ghi nước, đi lại và thành tích từng đối thủ. Chess ladder vs 8 bots.',
+        description: 'Leo thang 8 đối thủ cờ vua, từ Bé Su 600 Elo tới Ông Đức 2000 Elo, mỗi người một lối đánh. Thắng để mở khoá người kế, có bảng ghi nước, đi lại và thành tích từng đối thủ.',
+        searchEn: 'Chess ladder vs 8 bots.',
         category: 'puzzle',
     },
     {
@@ -162,7 +184,8 @@ export const ownGames: OwnGame[] = [
         title: 'Xếp 5 bi cùng màu',
         url: '/g/five-balls.html',
         image: '/g/covers/five-balls.png',
-        description: 'Đưa bi tới ô trống để xếp 5 bi cùng màu thẳng hàng và dọn chúng. Mỗi nước hụt lại có 3 bi mới, bàn đầy là hết lượt. Colour balls puzzle.',
+        description: 'Đưa bi tới ô trống để xếp 5 bi cùng màu thẳng hàng và dọn chúng. Mỗi nước hụt lại có 3 bi mới, bàn đầy là hết lượt.',
+        searchEn: 'Colour balls puzzle.',
         category: 'puzzle',
     },
     {
@@ -170,7 +193,8 @@ export const ownGames: OwnGame[] = [
         title: 'Rắn săn mồi',
         url: '/g/snake.html',
         image: '/g/covers/snake.png',
-        description: 'Vuốt để lái rắn ăn mồi và dài ra, tránh đâm tường hay cắn vào thân. Rắn càng dài càng nhanh. Điểm là độ dài con rắn. Snake game.',
+        description: 'Vuốt để lái rắn ăn mồi và dài ra, tránh đâm tường hay cắn vào thân. Rắn càng dài càng nhanh. Điểm là độ dài con rắn.',
+        searchEn: 'Snake game.',
         category: 'arcade',
     },
     {
@@ -178,7 +202,8 @@ export const ownGames: OwnGame[] = [
         title: 'Dò mìn',
         url: '/g/minesweeper.html',
         image: '/g/covers/minesweeper.png',
-        description: 'Mở hết các ô không có mìn, dựa vào con số cho biết số mìn xung quanh. Ba mức, cắm cờ bằng nhấn giữ. Giải càng nhanh càng tốt. Minesweeper.',
+        description: 'Mở hết các ô không có mìn, dựa vào con số cho biết số mìn xung quanh. Ba mức, cắm cờ bằng nhấn giữ. Giải càng nhanh càng tốt.',
+        searchEn: 'Minesweeper.',
         category: 'puzzle',
     },
     {
@@ -186,7 +211,8 @@ export const ownGames: OwnGame[] = [
         title: 'Nối số 1→25',
         url: '/g/number-order.html',
         image: '/g/covers/number-order.png',
-        description: 'Chạm lần lượt từ 1 đến 25 trên lưới xáo trộn càng nhanh càng tốt. Chạm nhầm bị cộng 2 giây. Rèn mắt và sự tập trung. Number order game.',
+        description: 'Chạm lần lượt từ 1 đến 25 trên lưới xáo trộn càng nhanh càng tốt. Chạm nhầm bị cộng 2 giây. Rèn mắt và sự tập trung.',
+        searchEn: 'Number order game.',
         category: 'quiz',
     },
     {
@@ -194,7 +220,8 @@ export const ownGames: OwnGame[] = [
         title: 'Gấp chuỗi',
         url: '/g/chain-fold.html',
         image: '/g/covers/chain-fold.png',
-        description: 'Kéo và xoay chuỗi hạt trên lưới để giấu các hạt cam sợ nước vào trong, cho chúng chạm nhau. 11 màn, từ 8 hạt tới các chuỗi chuẩn của giới khoa học. 2D folding puzzle (HP model).',
+        description: 'Kéo và xoay chuỗi hạt trên lưới để giấu các hạt cam sợ nước vào trong, cho chúng chạm nhau. 11 màn, từ 8 hạt tới các chuỗi chuẩn của giới khoa học.',
+        searchEn: '2D folding puzzle (HP model).',
         category: 'puzzle',
     },
     {
@@ -202,7 +229,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Giao Hàng',
         url: '/g/chip-courier/index.html',
         image: '/g/covers/chip-courier.png',
-        description: 'Lái xe cùng Chip qua thị trấn kênh đào 3D, giao hàng đúng thứ tự trước khi hết giờ, ném trúng tâm để nhân đôi điểm. 3D delivery driving.',
+        description: 'Lái xe cùng Chip qua thị trấn kênh đào 3D, giao hàng đúng thứ tự trước khi hết giờ, ném trúng tâm để nhân đôi điểm.',
+        searchEn: '3D delivery driving.',
         category: 'racing',
     },
     {
@@ -210,7 +238,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Taxi Xếp Xe',
         url: '/g/chip-taxi-puzzle.html',
         image: '/g/covers/chip-taxi-puzzle.png',
-        description: 'Kéo các xe trên bãi đỗ 6x6 để mở đường cho taxi của Chip ra cổng. 40 màn từ dễ tới rất khó, mỗi màn có số nước tối thiểu: càng ít nước càng nhiều sao. Có đi lùi, làm lại, gợi ý miễn phí, bàn 2D và 3D. Sliding car parking puzzle.',
+        description: 'Kéo các xe trên bãi đỗ 6x6 để mở đường cho taxi của Chip ra cổng. 40 màn từ dễ tới rất khó, mỗi màn có số nước tối thiểu: càng ít nước càng nhiều sao. Có đi lùi, làm lại, gợi ý miễn phí, bàn 2D và 3D.',
+        searchEn: 'Sliding car parking puzzle.',
         category: 'puzzle',
     },
     {
@@ -218,7 +247,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Tô Rừng',
         url: '/g/forest-reveal.html',
         image: '/g/covers/forest-reveal.png',
-        description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 24 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày. Dot colouring reveal.',
+        description: 'Chạm hoặc kéo để tô mọi vùng có chấm, để trắng vùng không chấm: một con vật hiện ra giữa hoa văn lá, sóng, núi. Rồi tìm 2 trái tim giấu trong tranh. 24 tranh qua rừng, đồng cỏ, sông, núi, biển, có tranh của ngày.',
+        searchEn: 'Dot colouring reveal.',
         category: 'puzzle',
         updatedOn: '2026-12-22T12:10:00+07:00',
         updateNote: { vi: 'Chương mới Phủ chất liệu: 6 tranh ghép từ gỗ, đá, lá, nước, cỏ và tuyết', en: 'New Materials chapter: 6 pictures in wood, stone, leaf, water, grass and snow' },
@@ -228,7 +258,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Tranh Ô Số',
         url: '/g/grid-reveal.html',
         image: '/g/covers/grid-reveal.png',
-        description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 31 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày. Logic picture puzzle.',
+        description: 'Tô ô theo gợi ý số ở mỗi hàng và cột để hiện ra tranh con vật. 31 màn từ 5x5 tới 15x15, mỗi màn có đúng một lời giải, tìm bằng suy luận, không cần đoán. Có gợi ý, chế độ gạch ô và tranh của ngày.',
+        searchEn: 'Logic picture puzzle.',
         category: 'puzzle',
     },
     {
@@ -236,7 +267,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Soi Giọt Nước Màu',
         url: '/g/pond-drop/index.html',
         image: '/g/covers/pond-drop.png',
-        description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới. Microbe evolution idle clicker.',
+        description: 'Nuôi chín nhóm sinh vật tí hon có thật và một loại virus trong một giọt nước: giữ đủ mồi cho thợ săn, chọn môi trường để đột biến có lợi lan ra, rồi mang bào nang sang giọt mới.',
+        searchEn: 'Microbe evolution idle clicker.',
         category: 'puzzle',
     },
     {
@@ -244,7 +276,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Thăm Tế Bào Lá',
         url: '/g/leaf-cell/index.html',
         image: '/g/covers/leaf-cell.png',
-        description: 'Xây một tế bào lá có thật từ bên trong: lục lạp làm đường ban ngày, ty thể tạo ATP, ribosome dựng protein. Tìm chỗ nghẽn để nới, cất tinh bột cho ban đêm, rồi tự tay chia tế bào. Plant cell biology idle clicker.',
+        description: 'Xây một tế bào lá có thật từ bên trong: lục lạp làm đường ban ngày, ty thể tạo ATP, ribosome dựng protein. Tìm chỗ nghẽn để nới, cất tinh bột cho ban đêm, rồi tự tay chia tế bào.',
+        searchEn: 'Plant cell biology idle clicker.',
         category: 'puzzle',
     },
     {
@@ -252,7 +285,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Ghép Phân Tử',
         url: '/g/molecule-lab/index.html',
         image: '/g/covers/molecule-lab.png',
-        description: 'Kéo các nguyên tử chạm nhau để ghép phân tử đúng hoá trị, cân bằng 13 phản ứng hoá học có thật trên cân hai đĩa, rồi cho bình này làm ra nguyên liệu cho bình kia. Có thí nghiệm pH, kim loại và sổ phòng thí nghiệm. Chemistry lab idle puzzle.',
+        description: 'Kéo các nguyên tử chạm nhau để ghép phân tử đúng hoá trị, cân bằng 13 phản ứng hoá học có thật trên cân hai đĩa, rồi cho bình này làm ra nguyên liệu cho bình kia. Có thí nghiệm pH, kim loại và sổ phòng thí nghiệm.',
+        searchEn: 'Chemistry lab idle puzzle.',
         category: 'puzzle',
     },
     {
@@ -260,7 +294,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Nối Đường Thần Kinh',
         url: '/g/nerve-path/index.html',
         image: '/g/covers/nerve-path.png',
-        description: 'Nối đường tín hiệu từ mắt, tai, da tới não, tuỷ sống rồi tới cơ, qua 30 tình huống đời thường: chạm cốc nóng, bắt bóng, dừng đèn đỏ. Chọn đường ngắn, bọc bao myelin đúng chỗ để tín hiệu kịp nhịp. Nervous system connect puzzle.',
+        description: 'Nối đường tín hiệu từ mắt, tai, da tới não, tuỷ sống rồi tới cơ, qua 30 tình huống đời thường: chạm cốc nóng, bắt bóng, dừng đèn đỏ. Chọn đường ngắn, bọc bao myelin đúng chỗ để tín hiệu kịp nhịp.',
+        searchEn: 'Nervous system connect puzzle.',
         category: 'puzzle',
     },
     {
@@ -268,7 +303,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Hoà Cùng Nhịp Đập',
         url: '/g/heart-beat/index.html',
         image: '/g/covers/heart-beat.png',
-        description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch. Heart and lungs idle management game.',
+        description: 'Giúp tim, phổi và những hồng cầu dễ thương đưa O₂ tới sáu cơ quan: chỉnh nhịp tim, nhịp thở theo lúc nghỉ, đi nhanh hay đá bóng, tìm chỗ nghẽn để mở rộng mạng mao mạch.',
+        searchEn: 'Heart and lungs idle management game.',
         category: 'puzzle',
     },
     {
@@ -276,7 +312,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Chăm Ruộng Lúa',
         url: '/g/rice-field/index.html',
         image: '/g/covers/rice-field.png',
-        description: 'Nuôi một khóm lúa qua 120 ngày, từ hạt nảy mầm tới bông chín: giữ rễ, thân và lá cân nhau, chỉnh mực nước, đọc màu lá để biết cây thiếu đạm, lân hay kali, rồi gặt hạt giống cho vụ sau. Rice plant growing idle game.',
+        description: 'Nuôi một khóm lúa qua 120 ngày, từ hạt nảy mầm tới bông chín: giữ rễ, thân và lá cân nhau, chỉnh mực nước, đọc màu lá để biết cây thiếu đạm, lân hay kali, rồi gặt hạt giống cho vụ sau.',
+        searchEn: 'Rice plant growing idle game.',
         category: 'puzzle',
     },
     {
@@ -284,7 +321,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Trồng Vườn Đậu',
         url: '/g/pea-garden/index.html',
         image: '/g/covers/pea-garden.png',
-        description: 'Trồng và lai đậu Hà Lan như Mendel: đoán tỉ lệ đời con, đếm 160 cây, xem ô Punnett rồi tìm giống thuần chủng. Năm vụ đi từ một tính trạng tới liên kết gene và di truyền quần thể. Pea breeding genetics idle garden.',
+        description: 'Trồng và lai đậu Hà Lan như Mendel: đoán tỉ lệ đời con, đếm 160 cây, xem ô Punnett rồi tìm giống thuần chủng. Năm vụ đi từ một tính trạng tới liên kết gene và di truyền quần thể.',
+        searchEn: 'Pea breeding genetics idle garden.',
         category: 'puzzle',
     },
     {
@@ -292,7 +330,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Du Lịch Trong Bụng',
         url: '/g/meal-journey/index.html',
         image: '/g/covers/meal-journey.png',
-        description: 'Gắp từng món rồi theo chân thức ăn từ miệng tới ruột già: nhỏ đúng enzyme đúng chỗ, đánh thức mười trợ thủ, giữ đủ năm nhóm chất và nấu bữa mới. Digestive system idle game.',
+        description: 'Gắp từng món rồi theo chân thức ăn từ miệng tới ruột già: nhỏ đúng enzyme đúng chỗ, đánh thức mười trợ thủ, giữ đủ năm nhóm chất và nấu bữa mới.',
+        searchEn: 'Digestive system idle game.',
         category: 'puzzle',
     },
     {
@@ -300,7 +339,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Nối Mạch Carbon',
         url: '/g/carbon-chain/index.html',
         image: '/g/covers/carbon-chain.png',
-        description: 'Nối carbon và nhóm chức thành 30 chất hữu cơ có thật, xâu chúng thành 10 loại polymer như PE, nylon, tơ tằm, rồi chọn đúng vật liệu để làm đồ dùng. Hoá hữu cơ lớp 11, 12. Organic chemistry idle builder.',
+        description: 'Nối carbon và nhóm chức thành 30 chất hữu cơ có thật, xâu chúng thành 10 loại polymer như PE, nylon, tơ tằm, rồi chọn đúng vật liệu để làm đồ dùng. Hoá hữu cơ lớp 11, 12.',
+        searchEn: 'Organic chemistry idle builder.',
         category: 'puzzle',
     },
     {
@@ -308,7 +348,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Và Đội Bạch Cầu',
         url: '/g/immune-team/index.html',
         image: '/g/covers/immune-team.png',
-        description: 'Điều khiển đại thực bào bảo vệ phổi, dạ dày, thận, gan, tim, não: kháng thể dán nhãn vi khuẩn, bạn ăn thật nhanh thành chuỗi. Chơi một mình, hai người cùng đội hoặc đấu nhau trên một máy. Immune system defense, 2 player.',
+        description: 'Điều khiển đại thực bào bảo vệ phổi, dạ dày, thận, gan, tim, não: kháng thể dán nhãn vi khuẩn, bạn ăn thật nhanh thành chuỗi. Chơi một mình, hai người cùng đội hoặc đấu nhau trên một máy.',
+        searchEn: 'Immune system defense, 2 player.',
         category: 'arcade',
     },
     {
@@ -316,7 +357,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Và Xe Tăng Tí Hon',
         url: '/g/organ-tank/index.html',
         image: '/g/covers/organ-tank.png',
-        description: 'Lái xe tăng tưởng tượng cùng Chip trong phổi, dạ dày, thận, gan, tim, não: bắn vi khuẩn, dựng khiên chặn đường, gọi hàng phòng thủ thật của cơ quan. Một mình, hai người cùng đội hoặc đấu nhau trên một máy. Tiny tank defense, 2 player.',
+        description: 'Lái xe tăng tưởng tượng cùng Chip trong phổi, dạ dày, thận, gan, tim, não: bắn vi khuẩn, dựng khiên chặn đường, gọi hàng phòng thủ thật của cơ quan. Một mình, hai người cùng đội hoặc đấu nhau trên một máy.',
+        searchEn: 'Tiny tank defense, 2 player.',
         category: 'arcade',
     },
     {
@@ -324,7 +366,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Tuần Tra Tế Bào',
         url: '/g/cell-patrol/index.html',
         image: '/g/covers/cell-patrol.png',
-        description: 'Ăn virus để gọi đội bạch cầu, rồi cử tế bào T hay tế bào NK đi dọn năm khối tế bào lạ biết giấu thẻ và giơ phanh. Né bóng ru ngủ, dán kháng thể, chơi một mình hoặc hai người một máy. Immune system boss battle shooter.',
+        description: 'Ăn virus để gọi đội bạch cầu, rồi cử tế bào T hay tế bào NK đi dọn năm khối tế bào lạ biết giấu thẻ và giơ phanh. Né bóng ru ngủ, dán kháng thể, chơi một mình hoặc hai người một máy.',
+        searchEn: 'Immune system boss battle shooter.',
         category: 'arcade',
     },
     {
@@ -332,7 +375,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Thám Tử Qua Sông',
         url: '/g/river-detective/index.html',
         image: '/g/covers/river-detective.png',
-        description: 'Cùng thám tử nhí Chip suy luận 28 vụ qua sông: ai lên đò trước để không quá cân, sói và dê ngồi đâu, chiếc đèn qua cầu đêm. Mỗi ngày một câu đố mới, thách bạn bằng mã. River crossing logic puzzle.',
+        description: 'Cùng thám tử nhí Chip suy luận 28 vụ qua sông: ai lên đò trước để không quá cân, sói và dê ngồi đâu, chiếc đèn qua cầu đêm. Mỗi ngày một câu đố mới, thách bạn bằng mã.',
+        searchEn: 'River crossing logic puzzle.',
         category: 'puzzle',
     },
     {
@@ -340,7 +384,8 @@ export const ownGames: OwnGame[] = [
         title: 'Chip Khám Phá Cơ Thể',
         url: '/g/chip-runner/index.html',
         image: '/g/covers/chip-runner.png',
-        description: 'Chip thu nhỏ, chạy và nhảy đôi qua phổi, dạ dày, thận, gan, tim, não, phóng kháng thể vào vi khuẩn và virus có thật, giữ khiên đỡ bong bóng, gọi bạch cầu chạy cùng. Mỗi cơ quan có một đàn lớn ở cuối. Một người hoặc hai người cùng đội trên một máy. Side-scrolling platformer, 2 player.',
+        description: 'Chip thu nhỏ, chạy và nhảy đôi qua phổi, dạ dày, thận, gan, tim, não, phóng kháng thể vào vi khuẩn và virus có thật, giữ khiên đỡ bong bóng, gọi bạch cầu chạy cùng. Mỗi cơ quan có một đàn lớn ở cuối. Một người hoặc hai người cùng đội trên một máy.',
+        searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
     },
 ];

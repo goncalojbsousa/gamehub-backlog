@@ -61,4 +61,5 @@ Sau đó:
 
 - Trả lời chủ dự án bằng **tiếng Việt**.
 - Câu chữ trên trang đi qua i18n (`src/constants/translations.ts`, `tools/i18n/`). Tiếng Việt là chính.
+- **Không lẫn ngôn ngữ trong một đoạn** (chủ dự án 23/12/2026). Mô tả game tự làm (`description` trong `src/data/own-games.ts`) chỉ có tiếng Việt. Từ khoá tiếng Anh để tìm kiếm nằm ở `searchEn` (không hiện ra trang), mô tả tiếng Anh đầy đủ ở `src/data/own-games-en.ts` (hiện ở `/en`).
 - **Đường dẫn theo ngôn ngữ** (chủ dự án 20/12/2026, tài liệu 52): mọi trang nằm trong `src/app/[lang]/`; tiếng Việt ở gốc, 11 ngôn ngữ có tiền tố `/en`, `/ja`… Máy chủ dựng HTML đúng ngôn ngữ, trang vẫn tạo sẵn. Link nội bộ dùng `@/src/components/locale-link` và `@/src/lib/i18n/locale-router`. Đường không khớp trả về `src/app/global-not-found.tsx` (404 thật).
