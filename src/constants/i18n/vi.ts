@@ -6732,6 +6732,8 @@ const vi = {
         "Chip Hoà Nhạc",
     "edu.subject.music":
         "Âm nhạc",
+    "owngame.g9k-winter-bells.title":
+        "Chip Rung Chuông Đêm Đông",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
 };
