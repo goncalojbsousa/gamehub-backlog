@@ -40,7 +40,12 @@ async function start(browser, size) {
     const fits = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'no sideways scroll');
     return { page, errors, shot, fits };
 }
-const search = (page, term) => page.goto(`${BASE}/search?term=${encodeURIComponent(term)}`, { waitUntil: 'load' });
+/** The page streams in: for a moment it is in the document twice, once hidden. Ready is one page, with what the test reads on it. */
+const settled = (page, id) => page.waitForFunction((t) => document.querySelectorAll('main').length === 1 && document.querySelectorAll(`[data-testid="${t}"]`).length === 1, id);
+async function search(page, term, id = 'study-line') {
+    await page.goto(BASE + '/search' + (term ? `?term=${encodeURIComponent(term)}` : ''), { waitUntil: 'load' });
+    await settled(page, id);
+}
 
 /** Five notes met six days ago, straight into the device's notebook, as a player who played last week has them. */
 const seed = (page) => page.evaluate(async () => {
@@ -65,21 +70,19 @@ for (const engine of ENGINES) for (const size of SIZES) {
             const { page, errors, shot, fits } = await start(browser, size);
             for (const [term, name] of [['học anh văn ', 'search-hoc-anh-van'], ['game học anh', 'search-game-hoc-anh']]) {
                 await search(page, term);
-                // The page streams in behind its loading frame: read it only once it is the one on screen.
-                await page.getByTestId('study-line').waitFor(); await page.waitForFunction(() => document.querySelectorAll('main').length === 1);
                 assert.match(await page.getByTestId('study-line').textContent(), /Bạn muốn học tiếng Anh\. Chip gợi ý/);
-                const text = await page.locator('main').innerText();
+                // Chip's answer and the results, not the menu and the footer around them, which change with the day.
+                const text = (await page.locator('main section, main [role="status"], main h2').allInnerTexts()).join('\n');
                 assert.doesNotMatch(text, /chưa rõ ý bạn|chưa có game nào khớp|Trợ lý|\b9K\b/i);
                 assert.equal(await page.locator('#plan-search-input').inputValue(), term.trim());
                 await fits(); await shot(name);
             }
-            await search(page, 'học vật lý'); await page.getByTestId('study-line').waitFor();
+            await search(page, 'học vật lý');
             // Until a physics game is on the shelf Chip says there is none and makes no plan; from that day both turn around.
             const making = (await page.getByTestId('study-soon').count()) === 1;
             assert.match(await page.getByTestId('study-line').textContent(), making ? /chưa có game đúng môn này/ : /Chip gợi ý/);
             assert.equal(await page.locator('#game-plan').count(), making ? 0 : 1); await fits(); await shot('search-hoc-vat-ly');
-            await page.goto(BASE + '/search', { waitUntil: 'load' });
-            await page.getByTestId('chip-line').waitFor(); // the page streams in behind its loading frame
+            await search(page, '', 'chip-line');
             assert.ok((await page.getByTestId('chip-line').boundingBox()).height <= 80, 'Chip is one line');
             await fits(); await shot('search-empty');
             assert.deepEqual(errors, []);
@@ -90,13 +93,13 @@ for (const engine of ENGINES) for (const size of SIZES) {
         const browser = await launch(engine);
         try {
             const { page, errors, shot, fits } = await start(browser, size);
-            await search(page, 'học hoá học');
+            await search(page, 'học hoá học', 'plan-goal');
             const plan = page.locator('#game-plan');
             assert.match(await plan.getByTestId('plan-goal').textContent(), /Mục tiêu: Sau 20 phút, bạn kể lại được 3 điều/);
             await plan.getByTestId('chip-line').waitFor();
             await page.getByTestId('review-card').waitFor(); await shot('plan', plan);
             assert.ok(await seed(page), 'the device has a guest');
-            await page.reload({ waitUntil: 'load' });
+            await page.reload({ waitUntil: 'load' }); await settled(page, 'plan-goal');
             const card = page.getByTestId('review-card');
             await card.locator('[data-review]').first().waitFor();
             assert.equal(await card.locator('[data-review]').count(), 3, 'three at a time');
