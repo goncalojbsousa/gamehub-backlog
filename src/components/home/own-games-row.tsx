@@ -13,7 +13,7 @@ import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import { scoredRow } from './own-games-row-model';
 
 /** `skip`: a game already on the big tile below (the season's game). */

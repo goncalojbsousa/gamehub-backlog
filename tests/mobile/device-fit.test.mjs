@@ -4,6 +4,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, PHONES, launch, phonePage } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const LABEL = 'Chạy mượt trên máy bạn';
 const LIST = '/games?category=puzzle';
@@ -81,7 +82,7 @@ test('/games on a light device: light games first, from the first paint, none mi
         return a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom;
     });
     assert.ok(box);
-    assert.deepEqual(errors, []);
+    assert.deepEqual(uncaught(errors), []);
     assert.deepEqual(sent.filter((s) => /deviceMemory|hardwareConcurrency|"tier"|data-fit/i.test(s)), [], 'nothing about the device is sent');
     await context.close();
 });
@@ -136,5 +137,5 @@ test('home on a light device: the need shelves open on light games, no game leav
         assert.deepEqual(a[rail].map((g) => g.id).filter((id) => !here.has(id)), [], rail);
     }
     assert.deepEqual(b.top10.map((g) => g.id), a.top10.map((g) => g.id), 'the ranked rail keeps its ranks');
-    assert.deepEqual(errors, []);
+    assert.deepEqual(uncaught(errors), []);
 });

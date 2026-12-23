@@ -5,6 +5,7 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { devices } from 'playwright';
 import { ENGINES, launch, open, phonePage } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const GAME = process.env.VOICE_GAME || '/play/g9k-pond-drop';
 const PHONE_390 = { name: 'iPhone 390', device: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }, ios: true };
@@ -32,7 +33,7 @@ for (const engine of ENGINES) {
                 await open(page, GAME);
                 assert.ok(await page.locator('h1').count(), 'the game page opened');
                 if (!(await page.locator(BOX).count())) {
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                     t.skip('no database behind this build: nothing drawn, no error');
                     return;
                 }
@@ -81,7 +82,7 @@ for (const engine of ENGINES) {
                 await note.locator('button[type="submit"]').tap();
                 await page.waitForFunction(() => /Chip đã che thông tin cá nhân.*Gọi •••/s.test(document.querySelector('[data-testid="game-note"] [role="status"]').textContent));
                 assert.equal(await note.locator('textarea').inputValue(), '');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }

@@ -6570,6 +6570,8 @@ const ru: Catalogue = {
         "Chip и команда белых клеток",
     "owngame.g9k-organ-tank.title":
         "Chip и крошечный танк",
+    "owngame.g9k-light-city.title":
+        "Chip зажигает огни города",
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
     "nav.chip.news":
@@ -6732,6 +6734,10 @@ const ru: Catalogue = {
         "Музыка",
     "owngame.g9k-winter-bells.title":
         "Chip звонит в зимние колокольчики",
+    "owngame.g9k-english-hunt.title":
+        "Chip ищет по-английски",
+    "edu.subject.language":
+        "Языки",
     "owngame.g9k-time-train.title":
         "Поезд времени",
 };
