@@ -1,6 +1,6 @@
 # 93 · Chip Vượt Ải Cơ Thể: đi cảnh, vừa chạy vừa bắn kháng thể
 
-Trạng thái (23/12/2026): viết xong, **chờ chủ dự án chọn tên và duyệt ảnh**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 còn thiếu bước đặt ảnh cạnh game top (mục 7).
+Trạng thái (23/12/2026): viết xong, **chờ chủ dự án chọn tên và duyệt ảnh**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 mới so được ảnh bìa, chưa so được cảnh chơi (mục 7).
 
 | | |
 | --- | --- |
@@ -23,18 +23,32 @@ Nguồn khoa học từng câu: [93b](93b-chip-runner-sources.md).
 | Cuphead, một game run-and-gun | 5 triệu bản tính tới 9/2019 | [Windows Central](https://www.windowscentral.com/cuphead-reaches-5-million-sold-20-percent-one-week-celebrate) |
 | Chơi hai người trên một máy | Poki có mục riêng, hơn 130 game, không có số lượt | [Poki](https://poki.com/en/two-player), theo tài liệu 89 |
 
-**Chưa tìm được:** số lượt chơi riêng của thể loại platformer trên Poki, CrazyGames hay YouTube Playables, và số liệu của chính Game9K. Số trên đọc qua trích đoạn tìm kiếm, chưa mở toàn văn. Cuphead là game trả tiền trên máy tính và console, nên chỉ cho thấy thể loại có người mê, không cho thấy lượt chơi web.
+**Số phiếu bầu trên hai cổng**, đọc thẳng từ trang từng game ngày 23/12/2026 (sau khi chủ dự án cho mở Poki và CrazyGames):
+
+| Game | Kiểu | Cổng | Số phiếu | Điểm |
+| --- | --- | --- | --- | --- |
+| [Level Devil](https://poki.com/en/g/level-devil) | Đi cảnh, né bẫy | Poki | 4.430.620 | 4,4/5 |
+| [Red Ball 4](https://poki.com/en/g/red-ball-4) | Đi cảnh cổ điển | Poki | 1.291.093 | 4,5/5 |
+| [Dreadhead Parkour](https://poki.com/en/g/dreadhead-parkour) | Chạy, nhảy cuộn ngang | Poki | 985.438 | 4,5/5 |
+| [Johnny Trigger](https://poki.com/en/g/johnny-trigger-action-shooter) | Vừa chạy vừa bắn, nhìn ngang | Poki | 311.830 | 4,6/5 |
+| [Dadish](https://poki.com/en/g/dadish) | Đi cảnh, nhân vật dễ thương | Poki | 152.209 | 4,5/5 |
+| [Adventure Jumper](https://www.crazygames.com/game/adventure-jumper) | Đi cảnh, ra 11/2025 | CrazyGames | 23.018 | 8,7/10 |
+| Để so: [Subway Surfers](https://poki.com/en/g/subway-surfers) | Chạy vô tận, đứng đầu Poki | Poki | 21.765.685 | 4,4/5 |
+
+Trang Level Devil của Poki ghi đây là một trong những platform game được ưa chuộng nhất ở đó. Số phiếu **không phải số lượt chơi**, và tích luỹ từ lúc ra mắt nên game cũ có lợi. Bảng chọn các game nổi bật nên cho thấy trần của thể loại, không phải mức trung bình.
+
+**Chưa tìm được:** số lượt chơi theo thể loại của Poki, CrazyGames hay riêng platformer trên YouTube Playables, và số liệu của chính Game9K. Số ở bảng đầu đọc qua trích đoạn tìm kiếm, chưa mở toàn văn. Cuphead là game trả tiền trên máy tính và console, nên chỉ cho thấy thể loại có người mê, không cho thấy lượt chơi web.
 
 **Khoảng trống kho** (đếm trên 2.177 game): 89 game loại platform, 150 loại shooter. Không game nào có mô tả "run and gun". Chỉ một platformer nhắc tới virus trong mô tả (Virology). Trong game tự làm chưa có game đi cảnh nào.
 
 | Mục | Trọng số | Điểm | Lý do |
 | --- | --- | --- | --- |
-| Nhu cầu | 0,40 | 74 | Hành động có số tốt; riêng đi cảnh thì chưa có số trên cổng web |
+| Nhu cầu | 0,40 | 78 | Đi cảnh có vài game từ 1 đến 4 triệu phiếu trên Poki; vừa chạy vừa bắn thì ít hơn (0,3 triệu). Chủ đề miễn dịch chưa có hit |
 | Khoảng trống | 0,25 | 76 | Chưa có game đi cảnh nhà làm; trừ điểm vì đây là game thứ tư về hệ miễn dịch |
 | Điểm, kỷ lục, Thách bạn | 0,20 | 84 | Kịch bản cố định, ai cũng gặp như nhau nên điểm so được |
 | Làm đẹp trong một đợt | 0,15 | 80 | Có sẵn nhân vật; cảnh cuộn và Chip toàn thân phải vẽ mới |
 
-G = 0,40·74 + 0,25·76 + 0,20·84 + 0,15·80 = **77,4**. Đạt (từ 70). Điểm từng mục là đánh giá của người làm, không phải số đo. Trang gốc nguyên bản từng chấm 61,9 ở tài liệu 89.
+G = 0,40·78 + 0,25·76 + 0,20·84 + 0,15·80 = **79,0** (bản đầu, chưa có số phiếu: 77,4). Đạt (từ 70). Điểm từng mục là đánh giá của người làm, không phải số đo. Trang gốc nguyên bản từng chấm 61,9 ở tài liệu 89.
 
 ## 2. Khác ba game cùng chủ đề
 
@@ -117,7 +131,10 @@ Tìm nhanh tên đầu không thấy game trùng. Chưa tra cứu nhãn hiệu.
 
 Ảnh ở `docs/nghiep-vu/anh/chip-runner/`, chụp lại bằng `node tools/games/chip-runner-shots.mjs`, đủ 390×844, 844×390 và 1440×900. Nên xem: `1-start-vi`, `3-play-lungs`, `3-play-liver`, `4-boss-kidneys`, `4-boss-heart`, `5b-two-together`, `6-notebook`.
 
-**Chưa đặt được ảnh cạnh ảnh** của game top: mạng của phiên này chặn poki.com. Người duyệt nên tự so.
+**So với game top (23/12/2026), mới so được ảnh bìa.** Cảnh chơi chưa xem được: khung game nằm trên `*.gdn.poki.com` và `builds.crazygames.com`, video ngắn nằm trên `v.poki-cdn.com`, các host này chưa mở. Ảnh của game khác không đưa vào repo.
+
+- Đặt cạnh bìa Dadish, Dreadhead Parkour, Johnny Trigger, Adventure Jumper: bìa của mình ngang về độ nét và màu, có nhân vật rõ, và nhiều chi tiết hơn.
+- Họ hơn ở chỗ chỉ có một nhân vật lớn trên nền gần như trơn, dáng chạy hoặc nhảy rất mạnh, nên nhận ra nhanh hơn khi thẻ nhỏ. Nếu số bấm thấp thì thử bìa ít chi tiết hơn.
 
 - **Được:** Chip toàn thân có đủ dáng chạy, nhảy, lộn vòng, trúng đòn, vui; sáu cảnh khác hẳn nhau, có chiều sâu; đàn cuối to, nhận ra ngay loài hay loại nào; điều khiển cầm dọc nằm dưới khung hình nên tay không che cảnh.
 - **Chưa đạt hoặc còn yếu:** (1) chưa có người thật chơi thử, nên độ khó và cảm giác nhảy chưa được kiểm chứng; (2) cầm ngang, nút chạm nằm đè lên phần đất phía dưới; (3) cầm dọc chỉ thấy trước khoảng 6 ô; (4) các đàn dùng chung mười chiêu nên người giỏi có thể thấy giống nhau; (5) nhạc nền ngắn, lặp lại; (6) hai người chỉ có trên máy tính và máy tính bảng, điện thoại không đủ chỗ cho hai bộ nút.
@@ -138,5 +155,5 @@ Tìm nhanh tên đầu không thấy game trùng. Chưa tra cứu nhãn hiệu.
 1. Chủ dự án chọn tên và duyệt ảnh.
 2. Vài người thật chơi thử trên điện thoại và máy tính, rồi chỉnh độ khó.
 3. Tiến sĩ xem 93b.
-4. So ảnh với game top.
+4. So cảnh chơi với game top, khi mở được ba host ở mục 7.
 5. Áp migration sau khi gộp.
