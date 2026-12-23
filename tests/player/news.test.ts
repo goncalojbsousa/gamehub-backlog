@@ -1,61 +1,67 @@
 /** Tin của Chip (docs/nghiep-vu/94-tin-cua-chip.md): every article is complete, leads into a real game and shares well. */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { ownGames, playPath, RETIRED_OWN_GAMES } from '../../src/data/own-games';
 import { locales } from '../../src/constants/locale-labels';
-import { NEWS, NEWS_LOCALES, NEWS_TOPICS, newsCover, newsCoverSmall, newsOgImage, newsPath, newsShot, relatedNews, sharedNews } from '../../src/lib/news/articles';
-import { NEWS_VI } from '../../src/lib/news/content/vi';
-import { NEWS_EN } from '../../src/lib/news/content/en';
-import { NEWS_CARDS, cardDek } from '../../src/lib/news/content/cards';
+import { ALL_NEWS, NEWS, NEWS_LOCALES, NEWS_TOPICS, guideOf, newsCover, newsCoverSmall, newsNumber, newsOgImage, newsPath, newsShots, pictureName, relatedNews, sharedNews } from '../../src/lib/news/articles';
 import { newsPlayHref } from '../../src/lib/news/read';
-import type { NewsText } from '../../src/lib/news/content/types';
+import type { NewsText } from '../../src/lib/news/types';
 import { shareCopy, shareTarget } from '../../src/lib/share/meta';
 import { sitemapEntries } from '../../src/lib/seo/sitemap-data';
 import { pageMeta } from '../../src/lib/seo/meta';
 
 const pub = (p: string) => path.resolve(__dirname, '../../public', p.slice(1));
-const lines = (t: NewsText) => [t.title, t.dek, ...t.story, ...t.steps, ...t.tips, ...t.facts, t.who, t.time, t.dare, t.shot ?? '', t.note ?? '', ...Object.values(t.heads ?? {})];
-const all = NEWS.flatMap((n) => [NEWS_VI[n.slug], NEWS_EN[n.slug]].flatMap(lines).concat(NEWS_CARDS[n.slug]));
+const lines = (t: NewsText) => [t.title, t.dek, ...t.story, ...t.steps, ...t.tips, ...t.facts, t.who, t.time, t.dare, t.note ?? '', ...Object.values(t.heads ?? {})];
+const all = ALL_NEWS.flatMap((n) => [...lines(n.vi), ...lines(n.en), ...Object.values(n.cards), ...n.shots.flatMap((x) => [x.vi, x.en])]);
+const words = (t: NewsText) => lines(t).join(' ').split(/\s+/).length;
 
-test('addresses and numbers are unique, addresses are plain English words, dates run newest first', () => {
-    assert.equal(new Set(NEWS.map((n) => n.slug)).size, NEWS.length);
-    assert.equal(new Set(NEWS.map((n) => n.no)).size, NEWS.length);
-    for (const n of NEWS) {
-        assert.match(n.slug, /^[a-z]+(-[a-z]+)*$/);
-        assert.match(n.slug, /-(guide|launch)$/);
-        assert.ok(NEWS_TOPICS.includes(n.topic));
-        assert.match(n.date, /^\d{4}-\d{2}-\d{2}$/);
+test('every file of src/data/news is an article; its name is its address', () => {
+    const files = readdirSync(path.resolve(__dirname, '../../src/data/news')).map((f) => f.replace(/\.ts$/, ''));
+    assert.deepEqual(ALL_NEWS.map((n) => n.slug).sort(), files.sort());
+    assert.equal(new Set(ALL_NEWS.map((n) => n.no)).size, ALL_NEWS.length, 'two slugs share a number: rename one');
+    assert.equal(newsNumber('leaf-cell-guide'), newsNumber('leaf-cell-guide'));
+    for (const n of ALL_NEWS) {
+        assert.match(n.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/);
+        // Named after the game, so two sessions cannot pick two names for one guide.
+        if (n.game) assert.equal(n.slug, `${pictureName(n)}-guide`);
+        assert.ok(NEWS_TOPICS.includes(n.topic), n.slug);
+        assert.match(n.date, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, n.slug);
     }
-    NEWS.slice(1).forEach((n, i) => assert.ok(NEWS[i].no > n.no && NEWS[i].date >= n.date, n.slug));
+    assert.ok(NEWS.length > 0 && NEWS.every((n) => !n.draft));
+    NEWS.slice(1).forEach((n, i) => assert.ok(NEWS[i].date >= n.date, n.slug));
 });
 
 test('every article is about a game that exists, and "Chơi ngay" opens its play page', () => {
-    for (const n of NEWS) {
+    for (const n of ALL_NEWS) {
         if (!n.game) {
             assert.equal(newsPlayHref(n), '/play');
             continue;
         }
         assert.ok(ownGames.some((g) => g.id === n.game) && !RETIRED_OWN_GAMES.has(n.game), n.slug);
         assert.equal(newsPlayHref(n), playPath(n.game));
-        assert.match(newsPlayHref(n), /^\/play\/g9k-[a-z-]+$/);
     }
 });
 
+test('a game page links to its guide only when one is published', () => {
+    for (const g of ownGames) assert.equal(guideOf(g.id)?.slug, NEWS.find((n) => n.game === g.id)?.slug);
+    assert.equal(guideOf('g9k-immune-team')?.slug, 'immune-team-guide');
+    assert.equal(guideOf('g9k-sudoku'), undefined);
+    for (const n of ALL_NEWS) if (n.draft && n.game) assert.equal(guideOf(n.game), undefined, `${n.slug} is a draft`);
+});
+
 test('every article is written in full in Vietnamese and English, with a card line in the ten other languages', () => {
-    assert.deepEqual(Object.keys(NEWS_VI).sort(), NEWS.map((n) => n.slug).sort());
-    assert.deepEqual(Object.keys(NEWS_EN).sort(), NEWS.map((n) => n.slug).sort());
-    for (const n of NEWS) {
-        const [vi, en] = [NEWS_VI[n.slug], NEWS_EN[n.slug]];
-        for (const t of [vi, en]) {
-            assert.ok(t.dek.length <= 160, `${n.slug}: summary of ${t.dek.length} letters is cut in search results`);
+    for (const n of ALL_NEWS) {
+        for (const t of [n.vi, n.en]) {
+            assert.ok(t.dek.length >= 60 && t.dek.length <= 160, `${n.slug}: summary of ${t.dek.length} letters`);
             assert.ok(t.story.length >= 2 && t.steps.length >= 4 && t.tips.length >= 4 && t.facts.length >= 3, n.slug);
-            assert.equal(Boolean(t.shot), Boolean(n.game), n.slug);
+            assert.ok(words(t) >= 250, `${n.slug}: only ${words(t)} words`);
         }
-        for (const part of ['story', 'steps', 'tips', 'facts'] as const) assert.equal(vi[part].length, en[part].length, `${n.slug} ${part}`);
-        assert.equal(Boolean(vi.note), Boolean(en.note), n.slug);
-        for (const { code } of locales) if (code !== 'vi' && code !== 'en') assert.ok(cardDek(n.slug, code), `${n.slug} ${code}`);
+        assert.ok(!n.game || n.shots.length > 0, `${n.slug}: a picture of the game`);
+        for (const part of ['story', 'steps', 'tips', 'facts'] as const) assert.equal(n.vi[part].length, n.en[part].length, `${n.slug} ${part}`);
+        assert.equal(Boolean(n.vi.note), Boolean(n.en.note), n.slug);
+        for (const { code } of locales) if (code !== 'vi' && code !== 'en') assert.ok(n.cards[code]?.length > 10, `${n.slug} ${code}`);
     }
 });
 
@@ -67,7 +73,7 @@ test('the content rules hold (docs/quy-tac/02)', () => {
 });
 
 test('Chip Tuần Tra Tế Bào keeps the approved words', () => {
-    const t = NEWS_VI['cell-patrol-guide'];
+    const t = ALL_NEWS.find((n) => n.slug === 'cell-patrol-guide')!.vi;
     const withWord = lines(t).filter((l) => /ung thư/i.test(l));
     assert.equal(withWord.length, 1, 'said once, as the game notebook does');
     assert.match(withWord[0], /ngoài đời có tế bào ung thư vẫn trốn được/);
@@ -75,12 +81,12 @@ test('Chip Tuần Tra Tế Bào keeps the approved words', () => {
     assert.equal(t.note, 'Game là kiến thức phổ thông, không phải lời khuyên y tế.');
     assert.match(t.title, /khối tế bào lạ/);
     assert.doesNotMatch(lines(t).join(' '), /khối u\b|chữa|khỏi bệnh|giết/i);
-    for (const n of NEWS) if (n.slug !== 'cell-patrol-guide') assert.doesNotMatch(lines(NEWS_VI[n.slug]).join(' '), /ung thư/i, n.slug);
+    for (const n of ALL_NEWS) if (n.slug !== 'cell-patrol-guide') assert.doesNotMatch(lines(n.vi).join(' '), /ung thư/i, n.slug);
 });
 
 test('every picture exists; the share picture is a 1200×630 JPEG', () => {
-    for (const n of NEWS) {
-        for (const file of [newsCover(n), newsCoverSmall(n), newsShot(n)]) if (file) assert.ok(existsSync(pub(file)), file);
+    for (const n of ALL_NEWS) {
+        for (const file of [newsCover(n), newsCoverSmall(n), ...newsShots(n)]) assert.ok(existsSync(pub(file)), file);
         for (const lang of NEWS_LOCALES) {
             const bytes = readFileSync(pub(newsOgImage(n, lang)));
             assert.deepEqual(jpegSize(bytes), [1200, 630], newsOgImage(n, lang));
@@ -107,8 +113,8 @@ test('a shared link opens the article with its own title; a plain game link is l
         assert.equal(sharedNews(link), n);
         assert.equal(shareTarget(link), newsPath(n.slug));
         const copy = await shareCopy(link);
-        assert.equal(copy.title, NEWS_VI[n.slug].title);
-        assert.equal(copy.description, NEWS_VI[n.slug].dek);
+        assert.equal(copy.title, n.vi.title);
+        assert.equal(copy.description, n.vi.dek);
     }
     assert.equal(shareTarget({ ...view, kind: 'GAME', gameSlug: 'g9k-leaf-cell', score: null }), '/play/g9k-leaf-cell');
     assert.equal(shareTarget({ ...view, kind: 'RESULT', gameSlug: 'g9k-leaf-cell', score: 2 }), '/play/g9k-leaf-cell');
@@ -130,8 +136,8 @@ test('search engines get each article in the two languages it is written in', as
 test('related articles: never itself, never twice, same topic first', () => {
     for (const n of NEWS) {
         const list = relatedNews(n, 6);
-        assert.equal(list.length, 6);
-        assert.equal(new Set([n.no, ...list.map((x) => x.no)]).size, 7);
+        assert.equal(list.length, Math.min(6, NEWS.length - 1));
+        assert.equal(new Set([n.no, ...list.map((x) => x.no)]).size, list.length + 1);
         const same = NEWS.filter((x) => x.topic === n.topic && x.no !== n.no).length;
         assert.ok(list.slice(0, Math.min(same, 6)).every((x) => x.topic === n.topic), n.slug);
     }

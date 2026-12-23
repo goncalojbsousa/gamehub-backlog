@@ -6738,6 +6738,12 @@ const ja: Catalogue = {
         "記事をすべて見る",
     "news.english":
         "この記事はベトナム語と英語のみです。下は英語版です。",
+    "news.guide":
+        "このゲームの遊び方",
+    "news.guideLine":
+        "Chipがくわしい遊び方を書いたよ！",
+    "news.contents":
+        "この記事の内容",
 };
 
 export default ja;

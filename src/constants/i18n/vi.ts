@@ -6740,6 +6740,12 @@ const vi = {
         "Xem tất cả bài",
     "news.english":
         "Bài này viết bằng tiếng Việt và tiếng Anh.",
+    "news.guide":
+        "Hướng dẫn chơi game này",
+    "news.guideLine":
+        "Chip viết cách chơi đầy đủ ở đây nè!",
+    "news.contents":
+        "Trong bài",
 };
 
 export type TranslationKey = keyof typeof vi;

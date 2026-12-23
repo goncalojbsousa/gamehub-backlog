@@ -4,50 +4,34 @@
  *
  *   node --import tsx tools/news/build-images.mjs [slug ...]
  *
- * - public/news/<game>-play.webp: 720×720, cut from a screenshot of the game kept in docs/ (SHOTS below).
+ * - public/news/<game>-play-1.webp, -2…: 720×720, cut from a screenshot of the game kept in docs/ (`shots` of the article).
  * - public/news/share/<slug>-vi.jpg and -en.jpg: 1200×630, cover + title + Chip, for Facebook and Zalo.
  * - public/news/<slug>.webp and -320.webp: the cover of an article without a game.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import articles from '../../src/lib/news/articles.ts';
-import vi from '../../src/lib/news/content/vi.ts';
-import en from '../../src/lib/news/content/en.ts';
 
+const list = createRequire(import.meta.url)('./list.cjs');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const at = (p) => path.join(root, p);
 const data = (p, type) => `data:${type};base64,${readFileSync(at(p)).toString('base64')}`;
-const { NEWS } = articles;
+list.write();
+const { ALL_NEWS: NEWS, pictureName } = await import('../../src/lib/news/articles.ts');
 const only = process.argv.slice(2);
-const list = NEWS.filter((n) => !only.length || only.includes(n.slug));
+const todo = NEWS.filter((n) => !only.length || only.includes(n.slug));
 mkdirSync(at('public/news/share'), { recursive: true });
 
-const A = 'docs/nghiep-vu/anh/';
-/** Screenshot, and the square to keep: [x, y, side] on a 1440×900 page. */
-const SHOTS = {
-    'leaf-cell': [`${A}leaf-cell/2-middle-vi-1440x900.webp`, 325, 105, 690],
-    'molecule-lab': [`${A}molecule-lab/3b-after-1440x900-vi.webp`, 285, 110, 720],
-    'nerve-path': [`${A}nerve-path/desktop-vi-5-mid-game.webp`, 800, 62, 636],
-    'heart-beat': [`${A}heart-beat/2-middle-1440x900-vi.webp`, 90, 70, 760],
-    'rice-field': [`${A}rice-field/4-flowering-vi-1440x900.webp`, 315, 80, 700],
-    'pea-garden': [`${A}pea-garden/6-middle-1440x900-vi.webp`, 60, 110, 790],
-    'meal-journey': [`${A}meal-journey/2-mid-game-vi-1440x900.webp`, 310, 0, 665],
-    'carbon-chain': [`${A}carbon-chain/8-mid-game-1440x900-vi.webp`, 345, 90, 660],
-    'immune-team': [`${A}immune-team/3-colony-1440x900.webp`, 170, 20, 860],
-    'organ-tank': [`${A}organ-tank/3-play-stomach-1440x900.webp`, 270, 0, 900],
-    'cell-patrol': [`${A}cell-patrol/3-boss-3-stopper-1440x900.webp`, 340, 0, 900],
-    'pond-drop': ['docs/screenshots/pond-drop/2-five-minutes-1440x900.webp', 312, 80, 700],
-};
 
-for (const n of list.filter((x) => x.game)) {
-    const name = n.game.replace(/^g9k-/, '');
-    const [file, x, y, side] = SHOTS[name];
-    const { width } = await sharp(at(file)).metadata();
-    const k = width / 1440;
-    await sharp(at(file)).extract({ left: Math.round(x * k), top: Math.round(y * k), width: Math.round(side * k), height: Math.round(side * k) }).resize(720, 720).webp({ quality: 78 }).toFile(at(`public/news/${name}-play.webp`));
+for (const n of todo) {
+    for (const [i, { from, crop }] of n.shots.entries()) {
+        const { width } = await sharp(at(from)).metadata();
+        const [left, top, side] = crop.map((v) => Math.round((v * width) / 1440));
+        await sharp(at(from)).extract({ left, top, width: side, height: side }).resize(720, 720).webp({ quality: 78 }).toFile(at(`public/news/${pictureName(n)}-play-${i + 1}.webp`));
+    }
 }
 
 const font = data('src/components/family-hub/fonts/be-vietnam-pro-900.woff2', 'font/woff2');
@@ -58,7 +42,7 @@ const css = `@font-face{font-family:BVP;src:url(${font}) format('woff2');font-we
 body{overflow:hidden;font-family:BVP,sans-serif;font-weight:900;color:#fff;position:relative;background:linear-gradient(135deg,#0B1026,#1E1B4B 60%,#1E3A8A)}`;
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** The covers on the launch picture: a wall of the first twelve games. */
-const wall = NEWS.filter((n) => n.game).slice(0, 12).map((n) => `<img src="${cover(n.game.replace(/^g9k-/, ''))}">`).join('');
+const wall = NEWS.filter((n) => n.game).slice(0, 12).map((n) => `<img src="${cover(pictureName(n))}">`).join('');
 
 /** Covers that already show Chip where the share picture keeps him, and those with him on the left edge, cut away. */
 const CHIP_ON_COVER = new Set(['g9k-heart-beat', 'g9k-organ-tank']);
@@ -74,11 +58,11 @@ async function draw(width, height, html) {
     return png;
 }
 
-for (const n of list) {
-    for (const [lang, words, label] of [['vi', vi.NEWS_VI, 'Tin của Chip'], ['en', en.NEWS_EN, 'Chip’s News']]) {
-        const { title } = words[n.slug];
+for (const n of todo) {
+    for (const [lang, words, label] of [['vi', n.vi, 'Tin của Chip'], ['en', n.en, 'Chip’s News']]) {
+        const { title } = words;
         const art = n.game
-            ? `<img src="${cover(n.game.replace(/^g9k-/, ''))}" style="position:absolute;right:0;top:0;width:700px;height:630px;object-fit:cover;object-position:${CHIP_LEFT.has(n.game) ? 100 : 50}% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 34%)">`
+            ? `<img src="${cover(pictureName(n))}" style="position:absolute;right:0;top:0;width:700px;height:630px;object-fit:cover;object-position:${CHIP_LEFT.has(n.game) ? 100 : 50}% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 34%)">`
             : `<div class="w" style="position:absolute;right:-30px;top:-20px;width:720px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(4deg);-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 34%)"><style>.w>img{width:100%;border-radius:14px}</style>${wall}</div>`;
         const fox = CHIP_ON_COVER.has(n.game) ? '' : `<img src="${chip(n.game ? 'point' : 'wave')}" style="position:absolute;right:16px;bottom:-14px;height:${n.game ? 270 : 420}px;filter:drop-shadow(0 6px 14px #0009)">`;
         const html = `${art}${fox}
@@ -95,4 +79,4 @@ for (const n of list) {
     }
 }
 await browser.close();
-console.log(`${list.length} articles`);
+console.log(`${todo.length} articles`);

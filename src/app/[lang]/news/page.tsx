@@ -26,6 +26,8 @@ export default async function NewsPage({ params }: { params: Promise<{ lang?: st
     // The newest article opens the page; the others stand under their topic, newest first.
     const [lead, ...rest] = NEWS;
     const topics = NEWS_TOPICS.map((id): [NewsTopic, NewsMeta[]] => [id, rest.filter((n) => n.topic === id)]).filter(([, list]) => list.length > 0);
+    // Until six stand under the topics: two topics side by side with wide cards, instead of a mostly empty row.
+    const few = rest.length < 6;
     const first = newsCard(lead, locale, t);
 
     return (
@@ -78,18 +80,18 @@ export default async function NewsPage({ params }: { params: Promise<{ lang?: st
                     </div>
                 </article>
 
-                <div className="mt-6 grid gap-x-4 gap-y-6 lg:grid-flow-row-dense lg:grid-cols-3 xl:grid-cols-6">
+                <div className={`mt-6 grid gap-x-4 gap-y-6 lg:grid-flow-row-dense ${few ? 'lg:grid-cols-2' : 'lg:grid-cols-3 xl:grid-cols-6'}`}>
                     {topics.map(([id, list]) => {
                         const lg = Math.min(list.length, 3);
                         const xl = Math.min(list.length, 6);
                         return (
-                            <section key={id} id={id} aria-labelledby={`${id}-title`} className={`min-w-0 scroll-mt-24 ${LG[lg]} ${XL[xl]}`}>
+                            <section key={id} id={id} aria-labelledby={`${id}-title`} className={`min-w-0 scroll-mt-24 ${few ? '' : `${LG[lg]} ${XL[xl]}`}`}>
                                 <h2 id={`${id}-title`} className="mb-2.5 text-lg font-bold text-color_text">
                                     {t(`news.topic.${id}`)}
                                 </h2>
-                                <div className={`grid gap-3 sm:grid-cols-2 lg:gap-4 ${LG_IN[lg]} ${XL_IN[xl]}`}>
+                                <div className={few ? 'grid gap-3' : `grid gap-3 sm:grid-cols-2 lg:gap-4 ${LG_IN[lg]} ${XL_IN[xl]}`}>
                                     {list.map((n) => (
-                                        <NewsCard key={n.no} news={n} locale={locale} t={t} />
+                                        <NewsCard key={n.no} news={n} locale={locale} t={t} side={few} />
                                     ))}
                                 </div>
                             </section>

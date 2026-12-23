@@ -6738,6 +6738,12 @@ const en: Catalogue = {
         "See all articles",
     "news.english":
         "This article is written in Vietnamese and English.",
+    "news.guide":
+        "How to play this game",
+    "news.guideLine":
+        "Chip wrote the full guide right here!",
+    "news.contents":
+        "In this article",
 };
 
 export default en;

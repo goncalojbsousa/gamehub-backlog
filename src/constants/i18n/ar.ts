@@ -6738,6 +6738,12 @@ const ar: Catalogue = {
         "كل المقالات",
     "news.english":
         "هذا المقال متوفر بالفيتنامية والإنجليزية، وتجد أدناه النسخة الإنجليزية.",
+    "news.guide":
+        "طريقة لعب هذه اللعبة",
+    "news.guideLine":
+        "كتب Chip الدليل الكامل هنا!",
+    "news.contents":
+        "في هذا المقال",
 };
 
 export default ar;

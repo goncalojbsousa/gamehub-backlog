@@ -3,7 +3,6 @@ import type { PlayComboGame } from '@/src/data/playcombo';
 import { findGame } from '@/src/lib/catalog/studio';
 import type { ShareView } from './server';
 import { newsPath, sharedNews } from '@/src/lib/news/articles';
-import { NEWS_VI } from '@/src/lib/news/content/vi';
 import { SEASON_PATH } from '@/src/lib/love-season/campaign';
 
 /** Absolute base URL of this request, for Open Graph tags on custom domains. */
@@ -26,10 +25,7 @@ export async function shareGame(link: Pick<ShareView, 'gameSlug'> | null): Promi
 export async function shareCopy(link: ShareView | null): Promise<{ title: string; description: string; gameTitle: string | null }> {
     // An article of Tin của Chip: its own title and summary.
     const news = sharedNews(link);
-    if (news) {
-        const words = NEWS_VI[news.slug];
-        return { title: words.title, description: words.dek, gameTitle: null };
-    }
+    if (news) return { title: news.vi.title, description: news.vi.dek, gameTitle: null };
     const game = await shareGame(link);
     const name = link?.nickname ?? 'Bạn của bạn';
     const score = link?.score === null || link?.score === undefined ? null : link.score.toLocaleString('vi-VN');

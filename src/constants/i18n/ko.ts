@@ -6738,6 +6738,12 @@ const ko: Catalogue = {
         "모든 글 보기",
     "news.english":
         "이 글은 베트남어와 영어로만 있습니다. 아래는 영어판입니다.",
+    "news.guide":
+        "이 게임 하는 방법",
+    "news.guideLine":
+        "Chip이 자세한 방법을 여기에 써 두었어요!",
+    "news.contents":
+        "이 글의 내용",
 };
 
 export default ko;

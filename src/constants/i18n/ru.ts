@@ -6738,6 +6738,12 @@ const ru: Catalogue = {
         "Все статьи",
     "news.english":
         "Статья есть на вьетнамском и английском; ниже английская версия.",
+    "news.guide":
+        "Как играть в эту игру",
+    "news.guideLine":
+        "Chip написал полный гайд вот здесь!",
+    "news.contents":
+        "В этой статье",
 };
 
 export default ru;

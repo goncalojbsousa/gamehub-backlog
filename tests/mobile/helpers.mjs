@@ -44,7 +44,7 @@ export const PAGES = [
     '/chip/family',
     // Tin của Chip (doc 94): the list and one article.
     '/news',
-    '/news/leaf-cell-guide',
+    '/news/molecule-lab-guide',
     '/leaderboard',
     '/friends',
     '/family',

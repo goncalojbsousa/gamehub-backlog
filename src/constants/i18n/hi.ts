@@ -6738,6 +6738,12 @@ const hi: Catalogue = {
         "सभी लेख देखें",
     "news.english":
         "यह लेख अभी वियतनामी और अंग्रेज़ी में है; नीचे अंग्रेज़ी संस्करण है।",
+    "news.guide":
+        "यह गेम कैसे खेलें",
+    "news.guideLine":
+        "Chip ने पूरी गाइड यहीं लिखी है!",
+    "news.contents":
+        "इस लेख में",
 };
 
 export default hi;

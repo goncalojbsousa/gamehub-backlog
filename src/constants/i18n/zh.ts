@@ -6738,6 +6738,12 @@ const zh: Catalogue = {
         "查看全部文章",
     "news.english":
         "本文目前只有越南语和英语版本，下面是英语版。",
+    "news.guide":
+        "本游戏玩法攻略",
+    "news.guideLine":
+        "Chip 把完整玩法写在这里啦！",
+    "news.contents":
+        "本文内容",
 };
 
 export default zh;

@@ -6738,6 +6738,12 @@ const es: Catalogue = {
         "Ver todos los artículos",
     "news.english":
         "Este artículo está en vietnamita y en inglés; aquí ves la versión en inglés.",
+    "news.guide":
+        "Cómo jugar a este juego",
+    "news.guideLine":
+        "¡Chip escribió aquí la guía completa!",
+    "news.contents":
+        "En este artículo",
 };
 
 export default es;
