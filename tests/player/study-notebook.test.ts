@@ -1,4 +1,4 @@
-// Chip gợi ý khi kẹt, chuẩn g9k-notes.json và Sổ tay học tập (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md).
+// Chip gợi ý khi kẹt, chuẩn g9k-notes.json và Sổ tay học tập (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md).
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';

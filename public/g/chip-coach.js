@@ -1,5 +1,5 @@
 /**
- * Chip gợi ý khi kẹt, và sổ học tập trong game (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md).
+ * Chip gợi ý khi kẹt, và sổ học tập trong game (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md).
  * Dùng chung cho game Game9K tự làm. Nạp sau g9k.js và shell.js, trước tệp của game.
  *
  * Sai lần đầu thì game tự phản hồi như cũ. Sai lặp lại cùng một kiểu, hoặc đứng yên lâu, thì Chip ló ra

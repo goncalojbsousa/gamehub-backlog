@@ -57,6 +57,10 @@ const article: NewsArticle = {
         who: 'Người mới học cờ và ai thích ngắm quân cờ 3D. Mức Khó dành cho bạn đã quen nhìn trước vài nước.',
         time: 'Khoảng 10–20 phút một ván.',
         dare: 'Chip chiếu hết mức Dễ sau 16 nước, còn mức Khó mới hoà. Bạn thắng mức Khó giúp Chip nhé?',
+        share: {
+            question: 'Đang hơn quân mà vẫn hoà, bạn có biết vì sao không',
+            topic: 'cách mở ván cờ vua',
+        },
     },
     en: {
         title: 'Chess 3D: a stone board under the stars for beginners',
@@ -91,6 +95,10 @@ const article: NewsArticle = {
         who: 'Beginners, and anyone who likes looking at 3D pieces. Hard is for players used to thinking a few moves ahead.',
         time: 'About 10–20 minutes a game.',
         dare: 'Chip gave checkmate on Easy in 16 moves but only drew on Hard. Will you win on Hard for him?',
+        share: {
+            question: 'You are ahead in pieces and still draw: do you know why',
+            topic: 'how to open a game of chess',
+        },
     },
     cards: {
         zh: '星空下的 3D 石头棋盘：新手开局怎么走，怎样避免把赢棋下成和棋。',

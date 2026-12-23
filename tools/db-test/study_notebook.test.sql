@@ -1,4 +1,4 @@
--- Sổ tay học tập (docs/nghiep-vu/97): learn_note goes through ingest_events, a retry and a second device
+-- Sổ tay học tập (docs/nghiep-vu/99): learn_note goes through ingest_events, a retry and a second device
 -- change nothing, and the notes follow a guest into the account. No migration of its own.
 do $$
 declare

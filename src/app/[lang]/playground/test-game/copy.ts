@@ -1,4 +1,4 @@
-/** Wording of the study-note section on /playground/test-game (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md). Vietnamese and English are here; the other ten languages are in copy-locales/, loaded when chosen. */
+/** Wording of the study-note section on /playground/test-game (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md). Vietnamese and English are here; the other ten languages are in copy-locales/, loaded when chosen. */
 import { useLanguage } from '@/src/context/languageContext';
 import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
