@@ -158,7 +158,10 @@ test('1440: the learning games stand in the side column of the game page', async
     try {
         const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: 'vi-VN' });
         await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
-        await page.goto(`${BASE}${GAME}`, { waitUntil: 'networkidle' });
+        // Nothing from outside, and no wait for a quiet network: the game in the frame keeps loading.
+        await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        await page.goto(`${BASE}${GAME}`, { waitUntil: 'load' });
+        await shown(page, 'education-games').waitFor();
         const edu = shown(page, 'education-games');
         assert.equal(await edu.count(), 1);
         const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]').boundingBox()];
