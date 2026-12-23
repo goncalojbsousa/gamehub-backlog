@@ -51,7 +51,8 @@ const APPROVED = new Set(
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
-    heart beat music`.split(/\s+/).filter(Boolean),
+    heart beat music
+    idea ideas tag tags tap taps`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

@@ -47,6 +47,7 @@ const PrivacyVi = () => (
                 <li>Nhóm bạn: thành viên trong nhóm thấy điểm và chuỗi ngày của nhau, không có tin nhắn.</li>
                 <li>Báo cáo vi phạm bạn gửi cho chúng tôi.</li>
                 <li>Góp ý bạn gửi ở trang Góp ý: loại góp ý, lời bạn viết, trang bạn vừa xem (nếu bạn để đánh dấu), ngôn ngữ và loại thiết bị (điện thoại, máy tính bảng, máy tính). Không hỏi tên, email hay số điện thoại. Không lưu địa chỉ IP: chỉ lưu một mã băm đổi mỗi ngày để giới hạn 5 góp ý một giờ. Chỉ đội Game9K đọc.</li>
+                <li>Thẻ góp ý và nút +1 bạn bấm ở một game: chỉ lưu thẻ hoặc ý tưởng, game, thời điểm và mã băm đổi mỗi ngày như trên; trang chỉ hiện số đếm gộp. Nếu bạn đã đăng nhập, lượt +1 gắn với tài khoản để báo cho bạn khi ý tưởng được làm, và bị xoá khi bạn xoá tài khoản.</li>
                 <li>
                     Khiếu nại bản quyền: tên, địa chỉ, email, điện thoại, số giấy tờ (nếu bạn nhập) và chứng cứ. Bên đưa game chỉ nhận tên, tác phẩm, căn cứ và chứng cứ của
                     bạn. Hồ sơ được giữ để giải quyết tranh chấp.

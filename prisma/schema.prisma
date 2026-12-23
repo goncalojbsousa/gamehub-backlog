@@ -85,6 +85,7 @@ model User {
   roundSupports           RoundSupport[]
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
   siteUpdates             SiteUpdate[]            @relation("SiteUpdate_author")
+  gameIdeaVotes           GameIdeaVote[] // "+1 Mình cũng muốn" on the ideas of a game (deleted with the account)
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
 
@@ -727,7 +728,7 @@ model DailyChallenge {
 
 model ShareLink {
   code            String    @id @db.VarChar(12)
-  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT
+  kind            String    @db.VarChar(10) // GAME | RESULT | CHALLENGE | RECAP | PLAN | JOURNEY | ASTRO | ORBIT | SEASON | IDEA
   creatorPlayerId String    @db.Uuid
   channel         String    @db.VarChar(10) // zalo | messenger | facebook | tiktok | copy | native | qr
   gameSlug        String?   @db.VarChar(64)
@@ -2053,9 +2054,79 @@ model SiteUpdate {
 
   author    User?      @relation("SiteUpdate_author", fields: [authorId], references: [id], onDelete: SetNull, map: "SiteUpdate_author_fkey")
   feedbacks Feedback[]
+  ideas     GameIdea[]
   // Chỉ mục một phần "idx_site_update_author" (authorId) WHERE authorId IS NOT NULL: chỉ có trong migration.
 
   @@index([createdAt(sort: Desc)], name: "idx_site_update_created")
+}
+
+/// Góp ý theo từng game (doc 95, migration 20270124090000_game_feedback_ideas): a tag a player can tap.
+/// gameSlug NULL = common tag, worded in 12 languages by `code` (src/lib/game-voice/tags.ts); else one game's own.
+model GameFeedbackTag {
+  id        BigInt   @id @default(autoincrement())
+  gameSlug  String?  @db.VarChar(64)
+  code      String?  @unique(map: "GameFeedbackTag_code_key") @db.VarChar(24)
+  kind      String   @db.VarChar(8) // LIKE | PROBLEM | IDEA
+  label     String   @db.VarChar(40)
+  labelEn   String?  @db.VarChar(40)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  taps GameFeedbackTap[]
+
+  @@unique([gameSlug, kind, label], map: "GameFeedbackTag_game_label_key")
+}
+
+/// One tap on a tag: no account, no IP, only the daily senderKey (as in Feedback).
+model GameFeedbackTap {
+  id        BigInt   @id @default(autoincrement())
+  tagId     BigInt
+  gameSlug  String   @db.VarChar(64)
+  senderKey String   @db.Char(64)
+  createdAt DateTime @default(now()) @db.Timestamptz
+
+  tag GameFeedbackTag @relation(fields: [tagId], references: [id], onDelete: Cascade, map: "GameFeedbackTap_tag_fkey")
+
+  @@unique([gameSlug, tagId, senderKey], map: "GameFeedbackTap_once_key")
+  @@index([tagId], name: "idx_game_feedback_tap_tag")
+  @@index([senderKey, createdAt], name: "idx_game_feedback_tap_sender")
+}
+
+/// An idea for one game, always in the Game9K team's words. DECLINED needs a reason; a linked SiteUpdate means DONE.
+model GameIdea {
+  id        BigInt    @id @default(autoincrement())
+  gameSlug  String    @db.VarChar(64)
+  title     String    @db.VarChar(80)
+  titleEn   String?   @db.VarChar(80)
+  status    String    @default("REVIEW") @db.VarChar(8) // REVIEW | PLANNED | DONE | DECLINED
+  reason    String?   @db.VarChar(300)
+  reasonEn  String?   @db.VarChar(300)
+  updateId  BigInt?
+  changedAt DateTime? @db.Timestamptz // stamped by the database: news for the players who tapped +1
+  createdAt DateTime  @default(now()) @db.Timestamptz
+
+  update SiteUpdate?    @relation(fields: [updateId], references: [id], onDelete: SetNull, map: "GameIdea_update_fkey")
+  votes  GameIdeaVote[]
+  // Chỉ mục một phần "idx_game_idea_update" (updateId) WHERE updateId IS NOT NULL: chỉ có trong migration.
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_game_idea_game")
+}
+
+/// "+1 Mình cũng muốn": once per account, or once per senderKey for a guest.
+model GameIdeaVote {
+  id        BigInt   @id @default(autoincrement())
+  ideaId    BigInt
+  userId    String?  @db.Uuid
+  senderKey String   @db.Char(64)
+  createdAt DateTime @default(now()) @db.Timestamptz
+  seenAt    DateTime @default(now()) @db.Timestamptz
+
+  idea GameIdea @relation(fields: [ideaId], references: [id], onDelete: Cascade, map: "GameIdeaVote_idea_fkey")
+  user User?    @relation(fields: [userId], references: [id], onDelete: Cascade, map: "GameIdeaVote_user_fkey")
+  // Hai chỉ mục duy nhất một phần "uq_game_idea_vote_user", "uq_game_idea_vote_guest": chỉ có trong migration.
+
+  @@index([ideaId], name: "idx_game_idea_vote_idea")
+  @@index([senderKey, createdAt], name: "idx_game_idea_vote_sender")
 }
 
 /// Điện thoại của Chip: one answer per player per day (a or b), final. Only for "x% chose like you".

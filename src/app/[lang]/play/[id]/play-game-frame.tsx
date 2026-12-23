@@ -620,7 +620,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
 
                     {/* Player + reviews */}
                     <div className="space-y-8 lg:col-span-3">
-                        <div>
+                        <div id="stage" className="scroll-mt-24 sm:scroll-mt-36 lg:scroll-mt-28">
                         <div
                             ref={stageRef}
                             data-testid="game-stage"

@@ -11,9 +11,10 @@ import { validRecapYear } from '@/src/lib/recap/window';
 import { shareableStage } from './journey';
 import { shareableMoment } from '@/src/lib/astro/server';
 import { shareableChapter } from '@/src/lib/love-season/server';
+import { ideaById } from '@/src/lib/game-voice/db';
 import { shareableRun } from '@/src/lib/astro/orbit-lab-server';
 
-export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT', 'SEASON'] as const;
+export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT', 'SEASON', 'IDEA'] as const;
 export const SHARE_CHANNELS = ['zalo', 'messenger', 'facebook', 'tiktok', 'copy', 'native', 'qr'] as const;
 export type ShareKind = (typeof SHARE_KINDS)[number];
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
@@ -24,7 +25,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter';
+export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea';
 
 export interface ShareInput {
     code: string;
@@ -57,6 +58,10 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     // "Mùa Giáng Sinh": a card names a chapter (1..3) the player completed.
     if (input.kind === 'SEASON' && (input.gameSlug || input.score === undefined || !(await shareableChapter(playerId, input.score)))) {
         return { ok: false, error: 'share.season_chapter' };
+    }
+    // Góp ý theo từng game (doc 95): a card names an idea the Game9K team wrote, in `score`.
+    if (input.kind === 'IDEA' && (input.gameSlug || input.score === undefined || !(await ideaById(input.score)))) {
+        return { ok: false, error: 'share.game_idea' };
     }
     // Phòng thí nghiệm quỹ đạo: an orbit card names the player's own "OrbitLabRun" row in `score`.
     if (input.kind === 'ORBIT' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableRun(playerId, input.score)))) {

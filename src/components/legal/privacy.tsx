@@ -39,6 +39,7 @@ const Privacy = () => {
                     <li>Studio rights declarations: legal name, country, signer and time of signing, seen only by the Game9K team</li>
                     <li>Launchpad plans you follow, the amount you say you would give and whether you want to test. The studio sees totals only, never your name. This is not a payment</li>
                     <li>Feedback you send from the Feedback page: its kind, your words, the page you came from (if you leave it ticked), your language and device type (phone, tablet, computer). No name, email or phone is asked. Your IP address is not stored: only a hash that changes every day, to allow at most 5 messages an hour. Only the Game9K team reads it</li>
+                    <li>Feedback tags and &quot;+1&quot; you tap on a game: only the tag or idea, the game, the time and the same daily hash as above; pages show totals only. If you are signed in, your +1 is linked to your account so we can tell you when the idea is done, and is deleted with your account</li>
                     <li>Any other information which you supply us with</li>
                 </ul>
 
