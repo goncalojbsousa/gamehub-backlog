@@ -92,7 +92,7 @@ G9K.load({ old: 'g9k_music_hall_v1', progress: HallCore.reached }).then(function
 
     // ─── Tapping ───
     function press(lane, at, id) {
-        if (!g || g.phase !== 'run' || g.mode === 'demo') return; var t = at - g.t0 - g.lag, r = C.press(g.r, lane, t); if (g.r.L.any && r && r.note) lane = r.note.lane; g.hit[lane] = 1; if (id !== undefined) g.finger[id] = lane;
+        if (!g || g.phase !== 'run' || g.mode === 'demo') return; var t = at - g.t0 - g.lag, r = C.press(g.r, lane, t, id); if (g.r.L.any && r && r.note) lane = r.note.lane; g.hit[lane] = 1; if (typeof id === 'number') g.finger[id] = lane;
         if (!r) return; var x = laneX(lane), y = G.hit; if (r.wrong) { say(x, y - 54, tx(g.stage.inst === 'drum' ? X.HEAD : X.WRONG), '#ffd9c9', 15); return; }
         strike(r, lane);
     }
@@ -102,19 +102,19 @@ G9K.load({ old: 'g9k_music_hall_v1', progress: HallCore.reached }).then(function
         spark(x, y, A.LANE[lane][0], full ? 13 : 6, full); if (g.mode !== 'demo') { say(x, y - 58, tx(full ? X.FULL : g.level && Math.abs(r.off) > 0.02 ? r.off < 0 ? X.EARLY : X.LATE : X.NEAR), full ? '#ffe58a' : '#fff6e3', full ? 19 : 16); if (navigator.vibrate && !FX.soundOn()) try { navigator.vibrate(12); } catch (e) { /* not allowed */ } }
         hud();
     }
-    function lift(lane, at) { if (!g || !g.r.held[lane] || g.phase !== 'run') return; var r = C.release(g.r, lane, at - g.t0 - g.lag); if (r && r.early) { snd.stop(g.sound[lane], 0.12); say(laneX(lane), G.hit - 58, tx(['Giữ lâu hơn nhé', 'Hold a bit longer']), '#ffd9c9', 15); } hud(); }
+    function lift(lane, at, id) { if (!g || !g.r.held[lane] || g.phase !== 'run') return; var r = C.release(g.r, lane, at - g.t0 - g.lag, id); if (r && r.early) { snd.stop(g.sound[lane], 0.12); say(laneX(lane), G.hit - 58, tx(['Giữ lâu hơn nhé', 'Hold a bit longer']), '#ffd9c9', 15); } hud(); }
     function laneAt(x, y) { var half = G.w / 2; if (y > G.top && y < G.hit) half *= (y - G.far) / (G.hit - G.far); return clamp(Math.floor((x - G.x + half) / (half * 2) * g.ch.lanes), 0, g.ch.lanes - 1); }
     function when(e) { var t = e.timeStamp / 1000, n = now(); return t > n - 0.25 && t <= n ? t : n; }
     field.addEventListener('pointerdown', function (e) { snd.wake(); if (!g || e.button > 0 || e.target.closest('button')) return; e.preventDefault(); var b = field.getBoundingClientRect(); try { field.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } press(laneAt(e.clientX - b.left, e.clientY - b.top), when(e), e.pointerId); });
-    function up(e) { if (!g || g.finger[e.pointerId] === undefined) return; var l = g.finger[e.pointerId]; delete g.finger[e.pointerId]; lift(l, when(e)); }
+    function up(e) { if (!g || g.finger[e.pointerId] === undefined) return; var l = g.finger[e.pointerId]; delete g.finger[e.pointerId]; lift(l, when(e), e.pointerId); }
     field.addEventListener('pointerup', up); field.addEventListener('pointercancel', up); field.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     var KEYS = { 2: [['KeyF', 'KeyD', 'Digit1', 'ArrowLeft'], ['KeyJ', 'KeyK', 'Digit2', 'ArrowRight']], 3: [['KeyF', 'KeyD', 'Digit1', 'ArrowLeft'], ['KeyJ', 'Space', 'Digit2', 'ArrowDown'], ['KeyK', 'Digit3', 'ArrowRight']], 4: [['KeyD', 'Digit1', 'ArrowLeft'], ['KeyF', 'Digit2', 'ArrowDown'], ['KeyJ', 'Digit3', 'ArrowUp'], ['KeyK', 'Digit4', 'ArrowRight']] }, CAP = { 2: 'FJ', 3: 'FJK', 4: 'DFJK' };
     function laneOf(code) { var list = KEYS[g.ch.lanes]; for (var i = 0; i < list.length; i++) if (list[i].indexOf(code) >= 0) return i; return g.r.L.any && (code === 'Space' || code === 'Enter') ? 0 : -1; }
     addEventListener('keydown', function (e) {
         if (e.code === 'Escape' || e.code === 'KeyP') { if (g && $('veil').hidden) pause(); else if (g && g.phase === 'wait') carryOn(); else if (!g && !$('veil').classList.contains('home')) home(); return; }
-        if (!g || !$('veil').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target && e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return; var l = laneOf(e.code); if (l < 0) return; e.preventDefault(); snd.wake(); g.key[e.code] = l; press(l, when(e));
+        if (!g || !$('veil').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target && e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return; var l = laneOf(e.code); if (l < 0) return; e.preventDefault(); snd.wake(); g.key[e.code] = l; press(l, when(e), e.code);
     });
-    addEventListener('keyup', function (e) { if (g && g.key[e.code] !== undefined) { var l = g.key[e.code]; delete g.key[e.code]; lift(l, when(e)); } });
+    addEventListener('keyup', function (e) { if (g && g.key[e.code] !== undefined) { var l = g.key[e.code]; delete g.key[e.code]; lift(l, when(e), e.code); } });
 
     // ─── Sparks and small words ───
     function spark(x, y, col, n, big) { if (still) return; for (var i = 0; i < n; i++) { var a = -Math.PI * Math.random(), v = 90 + Math.random() * (big ? 260 : 130); bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.1, life: 0.4 + Math.random() * 0.35, max: 0.75, col: i % 3 ? col : '#fff0b8', r: 2 + Math.random() * 3.4, star: i % 4 === 0 }); } if (bits.length > 160) bits.splice(0, bits.length - 160); }

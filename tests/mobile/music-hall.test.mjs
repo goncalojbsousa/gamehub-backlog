@@ -31,9 +31,12 @@ async function open(browser, size, locale, init) {
 }
 /** Presses the strings of the notes at their time, with real pointer or key events, for `sec` seconds. */
 const player = (page, sec, keys) => page.evaluate(({ sec, keys }) => new Promise((done) => {
-    const view = document.getElementById('view'), hit = {}, codes = { 2: ['KeyF', 'KeyJ'], 3: ['KeyF', 'KeyJ', 'KeyK'], 4: ['KeyD', 'KeyF', 'KeyJ', 'KeyK'] }, end = performance.now() + sec * 1000;
+    const view = document.getElementById('view'), hit = {}, down = {}, codes = { 2: ['KeyF', 'KeyJ'], 3: ['KeyF', 'KeyJ', 'KeyK'], 4: ['KeyD', 'KeyF', 'KeyJ', 'KeyK'] }, end = performance.now() + sec * 1000;
     const act = (n, down, lanes) => { if (keys) dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code: codes[lanes][n.lane], bubbles: true })); else view.dispatchEvent(new PointerEvent(down ? 'pointerdown' : 'pointerup', { pointerId: 50 + n.i, clientX: HallNow.laneX(n.lane), clientY: HallNow.geo().hit, bubbles: true, cancelable: true })); };
-    (function look() { const g = HallNow.state(); if (!g || performance.now() > end) return done(); if (g.phase === 'run') for (const n of g.ch.notes) if (!hit[n.i] && HallNow.heard() >= n.t - 0.01) { hit[n.i] = 1; act(n, true, g.ch.lanes); setTimeout(() => act(n, false, g.ch.lanes), n.hold ? n.d * 1000 + 60 : 50); } requestAnimationFrame(look); })();
+    (function look() { const g = HallNow.state(); if (!g || performance.now() > end) return done(); if (g.phase === 'run') for (const n of g.ch.notes) if (!hit[n.i] && HallNow.heard() >= n.t - 0.01) {
+        // A key comes up before it can go down again, on a slow machine too. Fingers may overlap: the next one lands before the last one leaves.
+        hit[n.i] = 1; if (keys && down[n.lane]) down[n.lane](); act(n, true, g.ch.lanes); let up = false; const lift = down[n.lane] = () => { if (!up) { up = true; act(n, false, g.ch.lanes); } }; setTimeout(lift, n.hold ? n.d * 1000 + 60 : 50);
+    } requestAnimationFrame(look); })();
 }), { sec, keys });
 
 for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: a concert on the ${size.name}`, async () => {
@@ -75,6 +78,15 @@ for (const engine of ENGINES) test(`${engine}: after a song with the same slip a
         await slips(); await layoutOk(page, 'result with a hint'); assert.equal(await page.locator('.sheet .g9kh').count(), 1); await page.locator('.g9kh-say').click(); await layoutOk(page, 'the tip in the notebook'); assert.equal(await page.locator('[data-note=high-low]').count(), 1); await page.locator('.head .round').click();
         const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('g9k_music_hall_v1'))); assert.equal('lag' in kept, false, 'the delay of one device is not part of the save'); assert.equal(kept.best.drum1, 640); assert.ok(kept.best.zither1 > 0);
         await page.reload(); await page.waitForFunction(() => window.HallNow); assert.deepEqual(await page.evaluate(() => HallNow.kept()), kept); assert.match(await page.locator('.hall .cta').textContent(), /T’rưng/, 'the next song not played yet');
+        assert.deepEqual([log.errors, log.outside], [[], []]); await ctx.close();
+    } finally { await browser.close(); }
+});
+
+for (const engine of ENGINES) test(`${engine}: a machine that stalls does not cut long notes short, and only the finger that holds a note lets it go`, async () => {
+    const browser = await launch(engine);
+    try {
+        const { ctx, page, log } = await open(browser, SIZES[4], 'vi-VN'), stall = () => page.evaluate(() => setInterval(() => { const end = performance.now() + 130; while (performance.now() < end); }, 175));
+        for (const keys of [false, true]) { await page.evaluate(() => HallNow.begin(2, 'play')); await page.waitForFunction(() => HallNow.state().phase === 'run'); const timer = await stall(); await player(page, 13, keys); await page.evaluate((t) => clearInterval(t), timer); const r = await page.evaluate(() => { const g = HallNow.state(); return { short: g.r.short, miss: g.r.miss, enough: g.r.full + g.r.near >= 8 }; }); assert.deepEqual(r, { short: 0, miss: 0, enough: true }, keys ? 'keys' : 'fingers'); }
         assert.deepEqual([log.errors, log.outside], [[], []]); await ctx.close();
     } finally { await browser.close(); }
 });

@@ -19,7 +19,7 @@ type Stage = { id: string; inst: string; lanes: number; song: string[]; from: st
 type Kept = { v: number; best: Record<string, number>; stars: Record<string, number>; level: number; plays: number; met: string[] };
 const C = require('../../public/g/music-hall/core.js') as {
     LEVELS: { cap: number; full: number; near: number; any: boolean }[]; parse(t: string): { notes: { b: number; d: number; seg: Seg }[]; beats: number }; strings(l: number[], n: number): Record<number, number>; chart(s: Stage, l: number, lanes?: number): Chart; create(c: Chart, l: number): Round;
-    press(g: Round, lane: number, t: number): { note?: Note; grade?: string; wrong?: boolean } | null; release(g: Round, lane: number, t: number): { early: boolean } | null; tick(g: Round, t: number): { missed: Note[]; done: Note[] }; score(g: Round): number; stars(g: Round): number; advice(g: Round): string; lagOf(t: number[]): number | null; reached(raw: unknown): number; lagFrom(x: unknown): number | null; load(raw: unknown, ids: string[]): Kept; fresh(): Kept;
+    press(g: Round, lane: number, t: number, by?: unknown): { note?: Note; grade?: string; wrong?: boolean } | null; release(g: Round, lane: number, t: number, by?: unknown): { early: boolean } | null; tick(g: Round, t: number): { missed: Note[]; done: Note[] }; score(g: Round): number; stars(g: Round): number; advice(g: Round): string; lagOf(t: number[]): number | null; reached(raw: unknown): number; lagFrom(x: unknown): number | null; load(raw: unknown, ids: string[]): Kept; fresh(): Kept;
 };
 const { STAGES } = require('../../public/g/music-hall/songs.js') as { STAGES: Stage[] };
 const Y = require('../../public/g/music-hall/synth.js') as { RATE: number; WHO: string[]; hz(m: number): number; make(who: string, seg: Seg): Float32Array };
@@ -67,6 +67,8 @@ test('a clean round gets every point; on Easy any string will do; sloppy, absent
     const mash = C.create(C.chart(s, 1), 1); for (let t = -1; t < mash.ch.end; t += 0.1) { C.tick(mash, t); for (let i = 0; i < 4; i++) C.press(mash, i, t); } assert.ok(C.stars(mash) <= 1, `hitting everything all the time: ${C.stars(mash)} stars`);
 });
 test('letting go of a long note early costs a part, holding on costs nothing', () => {
+    // Two fingers on one string: the second lands on the next long note before the first has left. The first must not end it.
+    const g = C.create(C.chart(STAGES[5], 1), 1), pair = g.ch.notes.map((n) => [n, g.ch.notes.find((o) => o.t > n.t && o.lane === n.lane)] as const).find(([a, b]) => a.hold && b?.hold)!; const [a, b] = pair; C.press(g, a.lane, a.t, 1); C.press(g, a.lane, b!.t, 2); assert.equal(C.release(g, a.lane, b!.t + 0.02, 1), null); assert.equal(g.short, 0); assert.equal(C.release(g, a.lane, b!.t + 0.05, 2)!.early, true); assert.equal(g.short, 1);
     const s = STAGES[2], held = play(s, 1), cut = play(s, 1, () => 0, 0.3); assert.ok(held.ch.notes.some((n) => n.hold)); assert.ok(cut.short > 10); assert.ok(C.score(cut) < C.score(held)); assert.equal(Object.keys(held.held).length, 0);
 });
 test('late sound: the middle of the taps, no guess when they do not agree', () => {

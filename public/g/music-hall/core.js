@@ -86,8 +86,9 @@
     // ─── A round ───
     function create(chart, level) { return { ch: chart, L: LEVELS[level], level: level, st: chart.notes.map(function () { return 0; }), at: 0, sum: 0, run: 0, best: 0, full: 0, near: 0, miss: 0, early: 0, late: 0, wrong: 0, stray: 0, short: 0, held: {}, off: 0, hits: 0, side: [[0, 0], [0, 0]] }; }
     function side(g, n) { return n.lane < g.ch.lanes / 2 ? 0 : 1; }
-    /** A finger or key on string `lane` at `t`. → { note, grade: 'full'|'near', off } or { wrong: true } or null (nothing was near). */
-    function press(g, lane, t) {
+    /** `by`: which finger or key. Only the one that holds a long note can let it go.
+     *  A finger or key on string `lane` at `t`. → { note, grade: 'full'|'near', off } or { wrong: true } or null (nothing was near). */
+    function press(g, lane, t, by) {
         var notes = g.ch.notes, pick = null, near = g.L.near, other = false;
         for (var i = g.at; i < notes.length; i++) {
             var n = notes[i]; if (n.t - t > near) break; if (g.st[i] || Math.abs(n.t - t) > near) continue;
@@ -96,13 +97,13 @@
         }
         if (!pick) { if (other) g.wrong++; g.stray++; return other ? { wrong: true } : null; }
         var off = t - pick.t, full = Math.abs(off) <= g.L.full, worth = full ? 1 : 0.6; g.st[pick.i] = pick.hold ? 2 : 1;
-        if (pick.hold) g.held[pick.lane] = { n: pick, worth: worth };
+        if (pick.hold) { if (g.held[pick.lane]) g.st[g.held[pick.lane].n.i] = 1; g.held[pick.lane] = { n: pick, worth: worth, by: by }; } // the note before on this string is over
         g.sum += worth; g[full ? 'full' : 'near']++; if (!full) g[off < 0 ? 'early' : 'late']++; g.off += off; g.hits++; g.run++; g.best = Math.max(g.best, g.run); g.side[side(g, pick)][0]++; g.side[side(g, pick)][1]++;
         return { note: pick, grade: full ? 'full' : 'near', off: off };
     }
     /** The finger leaves the string. Letting go of a long note well before its end keeps most of its worth. */
-    function release(g, lane, t) {
-        var h = g.held[lane]; if (!h) return null; delete g.held[lane]; g.st[h.n.i] = 1; var left = h.n.t + h.n.d - t;
+    function release(g, lane, t, by) {
+        var h = g.held[lane]; if (!h || h.by !== by) return null; delete g.held[lane]; g.st[h.n.i] = 1; var left = h.n.t + h.n.d - t;
         if (left > Math.max(0.2, h.n.d * 0.35)) { g.sum -= h.worth * 0.4; g.short++; return { note: h.n, early: true }; } return { note: h.n, early: false };
     }
     /** Moves on to `t`: → notes that went by and long notes that were held to the end. */
