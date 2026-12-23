@@ -171,3 +171,12 @@ test('the three model games: without the round keys they open on a new round and
     assert.deepEqual(R.label({ stars: { kg: [3, 2] }, now: null }), { level: 3, done: false });
     assert.equal(R.label({ stars: {}, now: null }).done, true); assert.equal(R.label({ stars: {}, now: {} }).done, false);
 });
+
+test('two saves within a second: the later one goes when that second is over, not a second after itself', async () => {
+    const g = openGame(new IDBFactory()); await g.load();
+    const times = () => g.sent.filter((m) => m.type === 'g9k:save').length;
+    g.save({ level: 1 }); const at = Date.now(); assert.equal(times(), 1);
+    await tick(700); g.save({ level: 2 }); assert.equal(times(), 1);
+    await until(() => times() === 2);
+    assert.ok(Date.now() - at < 1_400, `${Date.now() - at} ms`);
+});
