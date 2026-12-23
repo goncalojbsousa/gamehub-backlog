@@ -49,7 +49,7 @@
     var plain = WHO.chip;
     WHO.chip = function () { return plain() + d('M104 150l27 -5l5 31l-27 5Z', '#2478C4') + d('M109 151l21 -4l4 25l-21 4Z', '#FFFAF0', '') + line('M113 156l14 -2.6M114 162l14 -2.6M115 168l9 -1.7', 2.4, '#8f97ad') + glass(31, 146, 19); };
     var THINGS = { cabbage: 1, corn: 1, carrot: 1, honey: 1 };
-    function svg(id) { return '<svg viewBox="0 -8 160 218" aria-hidden="true" focusable="false">' + WHO[id]() + '</svg>'; }
+    function svg(id) { return '<svg viewBox="0 -8 160 218" aria-hidden="true" focusable="false">' + WHO[id]() + (THINGS[id] ? '' : '<g class="fear">' + d('M132 34q13 17 0 25q-13 -8 0 -25Z', '#7CD0FF') + d('M24 46q9 12 0 18q-9 -6 0 -18Z', '#7CD0FF') + '</g>') + '</svg>'; }
 
     // ─── The boat: the back half is drawn behind those aboard, the front half over them ───
     function boatBack() { return '<svg viewBox="0 0 320 120" aria-hidden="true"><path d="M8 34Q160 6 312 34L296 62Q160 78 24 62Z" fill="#8A5430"' + SK + '/><path d="M34 40Q160 20 286 40L278 54Q160 64 42 54Z" fill="#5E3820"/></svg>'; }

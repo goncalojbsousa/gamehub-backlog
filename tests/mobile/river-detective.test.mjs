@@ -22,10 +22,11 @@ async function layoutOk(page, label) {
             cut: [...root.querySelectorAll('button:not(.who):not(#hull), .bank, .fact, .code')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.className + ' ' + b.textContent),
             scrolled: ['field', 'play'].filter((id) => document.getElementById(id).scrollTop || document.getElementById(id).scrollLeft),
             unread: [...root.querySelectorAll('.toast:not([hidden]), .bad')].filter((e) => getComputedStyle(e).color === getComputedStyle(e).backgroundColor).length,
+            narrow: pages || innerHeight < 460 ? [] : [...root.querySelectorAll('button.who:not(.on)')].filter((e) => e.offsetWidth < 64).map((e) => e.offsetWidth),
             outside: pages ? [] : [...root.querySelectorAll('.who, .pairs, .tools, .bank, #hull')].filter((e) => e.offsetWidth && out(e)).map((e) => e.id || e.className),
         };
     });
-    assert.deepEqual(r, { sideways: false, small: [], cut: [], scrolled: [], unread: 0, outside: [] }, label);
+    assert.deepEqual(r, { sideways: false, small: [], cut: [], scrolled: [], unread: 0, narrow: [], outside: [] }, label);
 }
 const open = (page, type, n) => page.evaluate(([type, n]) => RiverNow.play({ type, n }), [type, n]);
 /** The next group of the shortest way, sent across by tapping each of them and then the boat. */
@@ -54,6 +55,7 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: crossin
             await page.locator('.sheet .two .plain').nth(2).click(); await layoutOk(page, 'code'); await page.locator('input.code').fill('ABCDEFG'); await page.locator('.cta').click(); assert.notEqual(await page.locator('.sub.bad').textContent(), ''); await page.locator('input.code').fill(code); await page.locator('.cta').click();
             assert.match(await page.locator('#goal').textContent(), /: 3$/, 'the friend’s result is shown'); assert.equal(rounds.at(-1), 'start');
             for (const [type, n] of [['kg', 11], ['guard', 6], ['guard', 7], ['lamp', 7]]) { await open(page, type, n); await layoutOk(page, `${type} ${n + 1}`); await trip(page); await layoutOk(page, `${type} ${n + 1}, one trip`); }
+            await open(page, 'guard', 1); assert.equal(await page.locator('.who.scared').count(), 1, 'the goat is afraid of the wolf'); await page.locator('[data-n="2"]').click(); assert.equal(await page.locator('.who.scared').count(), 0); await page.locator('#hull').click(); await page.waitForFunction(() => !RiverNow.busy());
             await page.locator('#bUndo').click(); assert.equal(await page.evaluate(() => RiverNow.state().trips), 0); await page.locator('#bHint').click(); assert.ok(await page.locator('.who.glow').count() > 0);
             await page.locator('#bHome').click(); assert.equal(rounds.at(-1), 'end:undefined', 'leaving early sends no score'); assert.equal(rounds.filter((r) => r === 'start').length, rounds.length / 2);
             await page.locator('.sheet .two .plain').nth(0).click(); await layoutOk(page, 'ferry of the day');

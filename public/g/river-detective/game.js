@@ -39,7 +39,7 @@
     function measure() {
         var W = field.clientWidth || 1, H = field.clientHeight || 1, low = H < 460, n = s ? s.p.who.length : 4, side = low ? 62 : 0, room = W - side;
         document.body.classList.toggle('low', low);
-        var slot = Math.min(low ? 84 : 128, (room - 10) / n), zig = H > 700 && n > 4 && slot < 90, h = Math.min(slot * (zig ? 1.95 : 1.34), H * (low ? 0.23 : 0.158)), w = h / 1.3625, step = zig ? h * 0.5 : 0, top = low ? 6 : 62, foot = low ? 20 : 78; if (zig) slot = Math.min(slot, (room - w - 8) / (n - 1));
+        var slot = Math.min(low ? 84 : 128, (room - 10) / n), zig = H > 700 && n > 4 && slot < 90, tight = !low && !zig && n > 4 && slot < 72, h = Math.min(tight ? 90 : slot * (zig ? 1.95 : 1.34), H * (low ? 0.23 : 0.158)), w = h / 1.3625, step = zig ? h * 0.5 : tight ? 15 : 0, top = low ? 6 : 62, foot = low ? 20 : 78; if (zig || tight) slot = Math.min(slot, (room - w - 8) / (n - 1));
         var pairs = !low && s && s.p.kind === 'guard' ? 34 : 0, slack = Math.max(0, H - 640), farFeet = top + pairs + h * 0.9 + step + slack * 0.24 + (low ? 0 : 4), nearFeet = H - foot, farEdge = farFeet + 15, nearEdge = nearFeet - h - step - 2, river = nearEdge - farEdge;
         var sign = s && s.p.kind === 'lamp', bw = Math.min(room * 0.74, 400, river * (low ? 1.9 : 1.25)); bw = Math.max(bw, Math.min(room * 0.7, 226)); var bh = sign ? 58 : bw * 0.375; if (sign) bw = Math.min(bw, Math.max(250, w * 2.5));
         var seatW = Math.min(w * 0.94, bw * (sign ? 0.36 : s && s.p.kind === 'kg' ? 0.215 : 0.27)), nearBoat = nearEdge + (sign ? -bh * 0.3 : 5) - bh, farBoat = Math.min(nearBoat - 20, farEdge + h * (sign ? 0.86 : 0.55) - (sign ? 0 : bh * 0.2));
@@ -65,6 +65,8 @@
             if (up) seatAt(node, seats.indexOf(i) + (chipUp ? 1 : 0)); else at(node, g.room / 2 + (i - (n - 1) / 2) * g.slot - g.w / 2, (far ? g.farFeet : g.nearFeet) - g.h - (i % 2 ? 0 : g.step));
             node.setAttribute('aria-pressed', String(up)); node.setAttribute('aria-label', name(p.who[i].a) + (p.kind === 'guard' ? '' : ', ' + p.who[i].v + (p.kind === 'kg' ? ' kg' : T(' phút', ' min'))) + (up ? T(', đã lên', ', aboard') : far ? T(', đã sang bờ', ', across') : ''));
         });
+        // whoever would be left alone with somebody they fear shows it before the boat goes
+        var here = (s.side ? s.far : ~s.far) & ~(s.aboard | carry), left = s.done ? 0 : here; cast.forEach(function (node, i) { node.classList.toggle('scared', i < n && !A.THINGS[p.who[i].a] && !!(p.clash || []).some(function (q) { return q[1] === i && left >> i & 1 && left >> q[0] & 1; })); });
         [$('back'), $('front')].forEach(function (b) { b.style.width = g.bw + 'px'; b.style.height = g.bh + 'px'; at(b, g.x, by); });
         if (g.sign) { var r = Math.hypot(g.W, g.H) * 2.1, lh = g.h * 0.42; $('light').style.width = $('light').style.height = r + 'px'; at($('light'), g.room / 2 - r / 2, by - g.h * 0.5 - r / 2); $('lampPic').style.height = lh + 'px'; $('lampPic').style.width = lh * 0.72 + 'px'; at($('lampPic'), g.room / 2 - lh * 0.36, by - lh); }
         paintHud();

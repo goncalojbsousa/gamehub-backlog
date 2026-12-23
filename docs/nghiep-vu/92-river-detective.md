@@ -18,11 +18,11 @@ Chủ dự án gửi một ảnh câu đố qua sông đang lan truyền, theo t
 | Bằng chứng | Số | Nguồn |
 | --- | --- | --- |
 | River Crossing – Logic Puzzles (Wavvy Labs), Google Play | Hơn 10 triệu lượt cài, khoảng 53 nghìn đánh giá, điểm 4,38 đến 4,57 tuỳ nguồn | [AndroidRank](https://www.androidrank.org/application/river_crossing_logic_puzzles/com.androyal.rivercrossing.complete), [AppBrain](https://www.appbrain.com/dev/Wavvy+Labs/), [AppGoblin](https://appgoblin.info/apps/com.androyal.rivercrossing.complete) |
-| CrazyGames | Có "River Crossing! Puzzle Adventure", điểm 7,8, ra tháng 10/2026. Con số 46 lượt đánh giá là do phiên điều phối đưa, chưa tự kiểm | [CrazyGames](https://www.crazygames.com/fi/game/river-crossing-puzzle-adventure) |
-| Poki | Phiên điều phối báo không có game cùng loại. Tìm kiếm của phiên này cũng không ra kết quả nào, nhưng **chưa mở được Poki để xác nhận** | |
+| CrazyGames | Có "River Crossing! Puzzle Adventure", 7,8 điểm từ 714 lượt đánh giá (560 thích, 154 không thích), ra tháng 10/2026. Tự mở trang ngày 23/12/2026; con số 46 lượt trong tin giao việc đã cũ hoặc nhầm | [CrazyGames](https://www.crazygames.com/game/river-crossing-puzzle-adventure) |
+| Poki | Sơ đồ trang có 1.553 game, không đường dẫn nào là game qua sông (tự kiểm ngày 23/12/2026, theo tên đường dẫn) | [Poki](https://poki.com/en/sitemaps/games.xml) |
 | Việt Nam | "Qua Sông IQ" (27 màn) và "Qua Sông Phá Án" | [App Store](https://apps.apple.com/us/app/qua-song-iq/id909868070) |
 
-Số liệu đọc qua trích đoạn kết quả tìm kiếm vì mạng của phiên chặn các trang này. **Chưa có** số liệu của chính Game9K.
+Trừ CrazyGames và Poki, số liệu đọc qua trích đoạn kết quả tìm kiếm vì mạng của phiên chặn các trang còn lại. **Chưa có** số liệu của chính Game9K.
 
 | Mục | Điểm | Lý do |
 | --- | --- | --- |
@@ -77,10 +77,20 @@ Chip chèo đò ở chương Trông nhau, là nhân vật trên thuyền. Bong b
 
 Ảnh ở `docs/nghiep-vu/anh/river-detective/`, chụp lại bằng `node tools/games/river-detective-shots.mjs`.
 
-**Chưa đặt được ảnh cạnh game top**: phiên này không mở được Poki, CrazyGames và Google Play. Vì vậy cổng 2 **chưa đạt trọn vẹn**.
+**So với game cùng loại** (23/12/2026, chỉ xem, không chép): đã xem ảnh bìa của River Crossing! Puzzle Adventure trên CrazyGames và trang Brain Games của Poki. **Chưa xem được cảnh chơi bên trong** vì bản chạy của CrazyGames nằm ở máy chủ mà phiên này chưa vào được; vì vậy phần so cảnh chơi còn thiếu.
+
+| | Ảnh bìa game CrazyGames | Game này |
+| --- | --- | --- |
+| Góc nhìn | Nhìn ngang, hai bờ ở trái và phải; trang ghi màn hình ngang | Bờ xa ở trên, bờ gần ở dưới, chơi được cả dọc và ngang |
+| Nhân vật | Bác lái đò, cừu, bắp cải, sói; nét mặt rõ | Chip và 13 loài thú, cùng nét vẽ với Chip; đầu to, dễ nhận khi nhỏ |
+| Biểu cảm | Hơn: cừu và bắp cải trông lo thật | Mới thêm giọt mồ hôi và run nhẹ khi bị để cạnh bạn mình sợ; nét mặt vẫn chưa đổi |
+| Nước | Hơn: nước trong, thấy đáy thuyền | Sóng phẳng, có gợn trôi |
+| Ảnh bìa | Có tên game bằng chữ to | Chip to ở giữa, cầm kính lúp, không chữ (luật bìa của ta) |
+
+Nhận xét: đặt cạnh trang Brain Games của Poki, bìa của ta rõ chủ đề và không lép. So về cảnh chơi thì chưa kết luận được.
 
 - **Được:** 21 nhân vật và đồ vật cùng một nét vẽ với Chip; bốn khung cảnh sáng, trưa, chiều, đêm; cân nằm ngay trên mạn đò; không nhân vật hay nút nào ra ngoài màn hình ở sáu cỡ, có test.
-- **Còn yếu:** (1) màn sáu bạn trong khung chơi trên điện thoại (357×592), mỗi bạn chỉ rộng khoảng 56 điểm ảnh; (2) sói, dê, thỏ chưa đổi nét mặt khi lo, mới chỉ lắc người; (3) trên máy tính hai bên sông còn thoáng; (4) chưa có nhạc nền, chỉ có tiếng động chung; (5) chưa có người thật chơi thử.
+- **Còn yếu:** (1) màn sáu bạn trong khung chơi trên điện thoại (357×592): mỗi bạn rộng ít nhất 64 điểm ảnh, xếp so le, nhưng các bạn đứng sát nhau; (2) nét mặt chưa đổi khi lo; (3) trên máy tính hai bên sông còn thoáng; (4) chưa có nhạc nền, chỉ có tiếng động chung; (5) chưa có người thật chơi thử.
 
 ## 6. Tên
 
@@ -99,7 +109,7 @@ Chip chèo đò ở chương Trông nhau, là nhân vật trên thuyền. Bong b
 ## 8. Việc còn lại
 
 1. Chủ dự án duyệt ảnh.
-2. So ảnh với game top.
+2. So cảnh chơi với game CrazyGames, sau khi mở được `builds.crazygames.com`.
 3. Vài người thật chơi thử, nhất là trẻ em ở bốn màn đầu.
 4. Tiến sĩ xem 92b.
 5. Áp migration sau khi gộp.
