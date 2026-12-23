@@ -6746,6 +6746,8 @@ const es: Catalogue = {
         "En este artículo",
     "owngame.g9k-river-detective.title":
         "Chip, detective del río",
+    "owngame.g9k-chip-runner.title":
+        "Chip explora el cuerpo",
 };
 
 export default es;
