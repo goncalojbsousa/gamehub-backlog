@@ -68,6 +68,7 @@ for (const engine of ENGINES) {
                 if (r.resourceType() === 'script' && !r.url().startsWith(BASE)) outside.push(r.url());
             });
             await page.route('**/api/player/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+            await page.route('**/api/player/me', noProgress); // the route added last wins
             await page.route('**/api/share', (r) => {
                 sent.push(r.request().postDataJSON());
                 return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
@@ -97,6 +98,9 @@ for (const engine of ENGINES) {
     });
 }
 
+/** No numbers for this player, as when the database is away. A made-up `{}` would be an answer the server never gives. */
+const noProgress = (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
+
 /** A guest's page with the share API answered, the clipboard and the system share sheet recorded. */
 async function sharePage(browser, phone, at) {
     const { page, context, errors } = await phonePage(browser, phone);
@@ -105,6 +109,10 @@ async function sharePage(browser, phone, at) {
     await page.addInitScript(() => {
         window.__copied = [];
         window.__shared = [];
+        // A real phone is a touch screen; WebKit on Linux does not say so, and the page would take the computer's way.
+        Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, value: 5 });
+        const media = window.matchMedia.bind(window);
+        window.matchMedia = (q) => (q === '(pointer: coarse)' ? media('all') : media(q));
         Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => void window.__copied.push(t) } });
         // Before a new tab the words are copied by selection: Chrome refuses writeText once the page lost focus.
         document.execCommand = (what) => what === 'copy' && !window.__opening && Boolean(window.__copied.push(document.activeElement.value));
@@ -115,6 +123,7 @@ async function sharePage(browser, phone, at) {
         if (r.request().url().endsWith('/sync')) events.push(...(r.request().postDataJSON()?.events ?? []));
         return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
     });
+    await page.route('**/api/player/me', noProgress);
     await page.route('**/api/share', (r) => {
         links.push(r.request().postDataJSON());
         return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
@@ -122,6 +131,29 @@ async function sharePage(browser, phone, at) {
     await open(page, at);
     return { page, context, errors, links, events, linkOf: (channel) => `${BASE}/s/${links.filter((x) => x.channel === channel).at(-1)?.code}` };
 }
+
+test('the evening reminder: no crash and no banner when the player answer has no `today`', async () => {
+    const browser = await launch(ENGINES[0]);
+    try {
+        const { page, context, errors } = await phonePage(browser, PHONES[1]);
+        await page.clock.setSystemTime(new Date('2026-12-23T20:00:00+07:00'));
+        let asked = 0;
+        await page.route('**/api/player/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+        await page.route('**/api/player/me', (r) => {
+            asked += 1;
+            return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+        });
+        await open(page, HEART);
+        await page.waitForTimeout(1500);
+        assert.ok(asked > 0, 'the page read the player');
+        assert.equal(await page.locator('h1').count(), 1, 'the article still stands');
+        assert.equal(await page.locator('[data-corner-busy]').count(), 0, 'no banner');
+        assert.deepEqual(real(errors), []);
+        await context.close();
+    } finally {
+        await browser.close();
+    }
+});
 
 const HEART = '/news/heart-beat-guide';
 for (const engine of ENGINES) {
