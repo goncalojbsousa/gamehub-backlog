@@ -209,6 +209,13 @@ for (const engine of ENGINES) {
                     const slider = page.getByRole('slider', { name: 'Kính thiên văn: Trước và sau' });
                     await slider.waitFor();
                     const now = async () => Number(await slider.getAttribute('aria-valuenow'));
+                    // The page draws a new value a moment after the key or the pointer: wait for it (WebKit on CI, 23/12/2026).
+                    const reaches = async (want, off, what) => {
+                        const end = Date.now() + 3000;
+                        while (Math.abs((await now()) - want) > off && Date.now() < end) await page.waitForTimeout(20);
+                        const got = await now();
+                        assert.ok(Math.abs(got - want) <= off, `${what}: ${got}, not ${want}`);
+                    };
                     assert.equal(await now(), 50);
                     await page.waitForTimeout(600);
                     assert.equal(await now(), 50, 'does not move by itself');
@@ -220,21 +227,22 @@ for (const engine of ENGINES) {
                     await page.mouse.down();
                     await page.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
                     await page.mouse.up();
-                    assert.ok(Math.abs((await now()) - 20) <= 1, `dragged to ${await now()}`);
+                    await reaches(20, 1, 'dragged');
                     await page.mouse.move(box.x + box.width * 0.9, y);
+                    await page.waitForTimeout(300);
                     assert.ok(Math.abs((await now()) - 20) <= 1, 'let go: the pointer alone does nothing');
                     const at = await now();
                     await page.keyboard.press('ArrowRight');
-                    assert.equal(await now(), at + 5);
+                    await reaches(at + 5, 0, 'arrow right');
                     await page.keyboard.press('ArrowLeft');
                     await page.keyboard.press('ArrowLeft');
-                    assert.equal(await now(), at - 5);
+                    await reaches(at - 5, 0, 'arrow left twice');
                     await page.keyboard.press('End');
-                    assert.equal(await now(), 100);
+                    await reaches(100, 0, 'End');
                     const h = await slider.boundingBox();
                     assert.ok(h.width >= 44 && h.x + h.width <= box.x + box.width + 1, 'the handle stays inside, thumb-sized');
                     await page.keyboard.press('Home');
-                    assert.equal(await now(), 0);
+                    await reaches(0, 0, 'Home');
                     assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await page.close();
