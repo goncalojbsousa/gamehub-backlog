@@ -30,6 +30,8 @@ const PROOF: Record<string, [string, RegExp]> = {
     'g9k-immune-team': ['public/g/immune-team/game.js', /T\('2 người cùng đội'/],
     'g9k-organ-tank': ['public/g/organ-tank/game.js', /T\('2 người cùng đội'/],
     'g9k-cell-patrol': ['public/g/cell-patrol/game.js', /T\('2 người cùng đội'/],
+    'g9k-music-hall': ['public/g/music-hall/text.js', /DUO: \['Hai bạn', 'Two players'\]/],
+    'g9k-winter-bells': ['public/g/winter-bells/text.js', /TWO: \['Hai người', 'Two players'\]/],
     'g9k-chip-runner': ['public/g/chip-runner/game.js', /T\('2 người cùng đội'/],
 };
 
@@ -38,7 +40,7 @@ test('every own game promised for two has the mode in its code and says so in it
     for (const id of OWN_TOGETHER_IDS) {
         const [file, re] = PROOF[id];
         assert.match(read(file), re, id);
-        assert.match(ownGames.find((g) => g.id === id)!.description, /(hai|2) người/i, id);
+        assert.match(ownGames.find((g) => g.id === id)!.description, /(hai|2) (người|bạn)/i, id);
     }
 });
 

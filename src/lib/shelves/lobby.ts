@@ -45,7 +45,8 @@ export const OWNER_TOGETHER_IDS = ['checkers-legend', 'chess-master-3d'];
 export const OWN_TOGETHER_IDS = [
     'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-tinh-nham',
     'g9k-fair-slice', 'g9k-animal-guess', 'g9k-dau-phao-tuyet',
-    'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-chip-runner',
+    'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol',
+    'g9k-music-hall', 'g9k-winter-bells', 'g9k-chip-runner',
 ];
 
 /**
