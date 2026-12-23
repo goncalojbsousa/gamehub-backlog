@@ -6,11 +6,13 @@
  * planet is the Earth. What is left:
  *  - greeting (friend groups): one line, 120 characters, read by visitors;
  *  - show on the 9K map (friend groups, off by default; a family group never shows);
- *  - deputies (owner only, two at most).
+ *  - deputies (owner only, two at most);
+ *  - taking a member out of the group (owner only, asked again before it happens; V-18).
  * Every change goes in the planet log the whole group reads.
  */
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { ConfirmDialog } from '@/src/components/confirm-dialog';
 import { useLanguage } from '@/src/context/languageContext';
 import type { PlanetView } from '@/src/lib/friends/planet';
 import type { GroupKind } from '@/src/lib/friends/rules';
@@ -32,6 +34,7 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
     const [greeting, setGreeting] = useState(planet.greeting ?? '');
     const [working, setWorking] = useState(false);
     const [note, setNote] = useState<{ text: string; error: boolean } | null>(null);
+    const [leaving, setLeaving] = useState<{ playerId: string; nickname: string } | null>(null);
     const family = kind === 'FAMILY';
     const off = busy || working;
 
@@ -45,6 +48,18 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
     };
     const patch = (body: object) => send(`/api/friends/${groupId}/planet`, 'PATCH', body);
 
+    const keep = useCallback(() => setLeaving(null), []);
+    const remove = async (m: { playerId: string; nickname: string }) => {
+        setWorking(true);
+        setNote(null);
+        const r = await api(`/api/friends/${groupId}/members/${m.playerId}`, { method: 'DELETE' });
+        setWorking(false);
+        setLeaving(null);
+        setNote(r.ok ? { text: t('friends.remove.done', { name: m.nickname }), error: false } : { text: errorText(r.data.code), error: true });
+        await onChanged();
+    };
+
+    const others = planet.members?.filter((m) => m.role !== 'OWNER') ?? [];
     const deputies = planet.members?.filter((m) => m.role === 'DEPUTY').length ?? 0;
 
     return (
@@ -112,6 +127,39 @@ export default function PlanetSettings({ groupId, kind, owner, planet, busy, onC
                     </ul>
                 </fieldset>
             ) : null}
+
+            {owner && others.length ? (
+                <fieldset className="mt-4">
+                    <legend className="text-sm font-medium text-color_text">{t('friends.remove.title')}</legend>
+                    <p className="mt-1 text-xs text-color_text_sec">{t('friends.remove.hint')}</p>
+                    <ul className="mt-2 divide-y divide-border_detail">
+                        {others.map((m) => (
+                            <li key={m.playerId} className="flex items-center justify-between gap-3 py-2 text-sm">
+                                <span data-clarity-mask="true" className="min-w-0 truncate text-color_text">{m.nickname}</span>
+                                <button
+                                    type="button"
+                                    className={`${secondary} flex-none text-red-600 dark:text-red-400`}
+                                    aria-label={t('friends.remove.aria', { name: m.nickname })}
+                                    disabled={off}
+                                    onClick={() => setLeaving(m)}
+                                >
+                                    {t('friends.remove.button')}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </fieldset>
+            ) : null}
+            <ConfirmDialog
+                open={leaving !== null}
+                title={t('friends.remove.ask', { name: leaving?.nickname ?? '' })}
+                message={t('friends.remove.text', { name: leaving?.nickname ?? '' })}
+                confirmLabel={t('friends.remove.button')}
+                destructive
+                isBusy={working}
+                onCancel={keep}
+                onConfirm={() => leaving && void remove(leaving)}
+            />
 
             {note ? (
                 <p role={note.error ? 'alert' : 'status'} className={`mt-3 text-sm ${note.error ? 'text-red-600' : 'text-color_success'}`}>

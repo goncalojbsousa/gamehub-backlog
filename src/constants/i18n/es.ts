@@ -6664,6 +6664,20 @@ const es: Catalogue = {
         "Juegos educativos gratis en el navegador: cuerpo humano, química, biología y matemáticas. Sin instalar nada.",
     "edu.chip":
         "Educativos",
+    "friends.remove.title":
+        "Sacar del grupo",
+    "friends.remove.hint":
+        "Solo puede hacerlo quien dirige el grupo. La persona no recibe ningún aviso.",
+    "friends.remove.button":
+        "Sacar",
+    "friends.remove.aria":
+        "Sacar a {name} del grupo",
+    "friends.remove.ask":
+        "¿Sacar a {name} del grupo?",
+    "friends.remove.text":
+        "{name} ya no verá este grupo y se borrarán los momentos que envió aquí. También se anula el código de invitación actual; crea otro cuando lo necesites. {name} conserva sus puntuaciones y su XP.",
+    "friends.remove.done":
+        "{name} ya no está en el grupo.",
     "share.introTitle":
         "Presentaciones listas",
     "share.introHint":
@@ -6708,6 +6722,10 @@ const es: Catalogue = {
         "Chip es el zorro navegante de Game9K. Para tranquilidad de los padres:\n• Chip es un personaje de dibujos, no una persona real, y no envía mensajes privados.\n• Los menores de 18 años y los invitados sin sesión preguntan a Chip sobre un juego con preguntas preparadas. Lo que se escribe en el buscador de juegos se lee solo en el servidor de Game9K y no se envía fuera.\n• No hay chat ni mensajes privados entre personas.\n• Sin juegos de cartas, apuestas ni cajas sorpresa. Si se indica una edad menor de 18: máximo 60 minutos por juego y 180 minutos al día.\nArtículo de hoy: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Toca y juega 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip y las porciones justas",
+    "owngame.g9k-animal-guess.title":
+        "Chip adivina el animal",
     "owngame.g9k-winter-bells.title":
         "Chip toca las campanas de invierno",
 };

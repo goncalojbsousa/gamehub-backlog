@@ -53,6 +53,7 @@ const APPROVED = new Set(
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
+    fair slice sheet
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 
