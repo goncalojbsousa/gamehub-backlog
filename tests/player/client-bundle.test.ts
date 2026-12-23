@@ -97,8 +97,11 @@ test('no page carries the list of own games: a new game adds nothing to first-lo
         while (queue.length) {
             const file = queue.shift()!;
             const source = readFileSync(file, 'utf8');
-            // The controls table sits in play-extras.ts: the build drops it only while no browser code names it.
-            if (/import[^;]*\bOWN_GAME_PLAY\b/.test(source)) problems.add(`${path.relative(ROOT, file)} imports OWN_GAME_PLAY`);
+            // The controls table (play-extras.ts) and the games of each subject (education.ts) sit in files the browser
+            // does load: the build drops them only while no browser code names them.
+            for (const table of ['OWN_GAME_PLAY', 'EDUCATION_GAMES']) {
+                if (new RegExp(`import[^;]*\\b${table}\\b`).test(source)) problems.add(`${path.relative(ROOT, file)} imports ${table}`);
+            }
             for (const spec of imports(file)) {
                 const next = resolve(file, spec);
                 if (!next || seen.has(next) || next.endsWith('.json')) continue;

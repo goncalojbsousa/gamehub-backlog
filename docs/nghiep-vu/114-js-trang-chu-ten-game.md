@@ -72,9 +72,9 @@ Lập ngày 23/12/2026. Trang chủ đã sát ngân sách 192 kB và mỗi game 
 2. `id` bắt đầu bằng `g9k-`; tên tiếng Việt trong `vi.ts` giống hệt `title`.
 3. Hiện tên game bằng `gameTitle(game, t)`. Không viết thẳng `t('owngame.g9k-….title')` trong code trình duyệt: tên đó sẽ theo trang.
 4. File trình duyệt cần `playPath` hay danh sách game đã gỡ: import từ `own-game-paths.ts`. Cần tên hoặc ảnh của vài game: trang server gọi `ownGameCards([...])` rồi truyền props.
-5. Không thêm danh sách game vào `own-game-paths.ts`.
+5. Không thêm danh sách game vào `own-game-paths.ts`. File trình duyệt không import `EDUCATION_GAMES` (`education.ts`): trang server tra môn rồi truyền props.
 
-Test `tests/player/client-bundle.test.ts` báo đỏ, kèm chuỗi import, khi một file trình duyệt chạm tới `own-games.ts` hoặc `OWN_GAME_PLAY`. Ngoại lệ có ghi lý do: `kid-blocked.tsx` (chỉ tải khi hiện) và `own-games-row.tsx` (không trang nào dùng).
+Test `tests/player/client-bundle.test.ts` báo đỏ, kèm chuỗi import, khi một file trình duyệt chạm tới `own-games.ts`, `OWN_GAME_PLAY` hoặc `EDUCATION_GAMES`. Ngoại lệ có ghi lý do: `kid-blocked.tsx` (chỉ tải khi hiện) và `own-games-row.tsx` (không trang nào dùng).
 
 ## 5. Kiểm chứng giao diện không đổi
 
