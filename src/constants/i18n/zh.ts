@@ -6748,6 +6748,8 @@ const zh: Catalogue = {
         "本文内容",
     "owngame.g9k-river-detective.title":
         "Chip 渡河小侦探",
+    "owngame.g9k-chip-runner.title":
+        "Chip 探索人体",
 };
 
 export default zh;

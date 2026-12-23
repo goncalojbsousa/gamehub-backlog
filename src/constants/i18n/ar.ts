@@ -6748,6 +6748,8 @@ const ar: Catalogue = {
         "في هذا المقال",
     "owngame.g9k-river-detective.title":
         "Chip محقّق النهر",
+    "owngame.g9k-chip-runner.title":
+        "Chip يستكشف الجسم",
 };
 
 export default ar;

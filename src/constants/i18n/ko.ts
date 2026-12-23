@@ -6748,6 +6748,8 @@ const ko: Catalogue = {
         "이 글의 내용",
     "owngame.g9k-river-detective.title":
         "Chip, 강 건너기 탐정",
+    "owngame.g9k-chip-runner.title":
+        "Chip의 몸속 탐험",
 };
 
 export default ko;

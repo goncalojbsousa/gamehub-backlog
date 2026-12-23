@@ -6748,6 +6748,8 @@ const ja: Catalogue = {
         "この記事の内容",
     "owngame.g9k-river-detective.title":
         "Chip は川の名探偵",
+    "owngame.g9k-chip-runner.title":
+        "Chip のからだ探検",
 };
 
 export default ja;
