@@ -36,7 +36,7 @@ const APPROVED = new Set(
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
     sunshade trophy blossom back build
-    inside lid logbook voyage microscope firsts station car room map beam broken bay clutter lights orrery pennants radio records telescope window workbench
+    inside lid logbook notebook coach voyage microscope firsts station car room map beam broken bay clutter lights orrery pennants radio records telescope window workbench
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
     complete current role unlink
@@ -55,10 +55,12 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     command car blocks computing
+    two players
     fair slice sheet
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
-    idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
+    idea ideas tag tags tap taps note notes
+    notebook coach saves`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

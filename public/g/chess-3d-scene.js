@@ -217,9 +217,12 @@
 
         // ─── Máy quay: khung bàn luôn vừa màn hình, kéo để xoay ─────────────
         function baseEl() { return host.clientWidth < host.clientHeight * 0.85 ? 1.2 : 0.98; }
+        // base: 0 là bên trắng ở gần, π là bên đen ở gần (chơi 2 người). facing: nhìn gần như từ trên xuống cho cả hai phía.
+        var base0 = 0, facing = false;
         var safe = 1, az = 0, el = baseEl(), target = new THREE.Vector3(0, 0, 0.25), FIT = [];
         [-1, 1].forEach(function (x) { [-1, 1].forEach(function (z) { FIT.push(new THREE.Vector3(x * (HALF + 0.35), -0.4, z * (HALF + 0.35)), new THREE.Vector3(x * 3.5, 1.1, z * 3.5)); }); });
         function place() {
+            target.z = facing ? 0 : 0.25 * Math.cos(az);
             var w = host.clientWidth || 1, h = host.clientHeight || 1;
             renderer.setSize(w, h, false);
             camera.aspect = w / h;
@@ -244,11 +247,20 @@
             request();
         }
         function orbit(dAz, dEl, base) {
-            az = Math.max(-0.85, Math.min(0.85, base.az - dAz));
+            az = Math.max(base0 - 0.85, Math.min(base0 + 0.85, base.az - dAz));
             el = Math.max(0.62, Math.min(1.38, base.el + dEl));
             place();
         }
-        function resetView() { az = 0; el = baseEl(); place(); }
+        function restEl() { return facing ? 1.36 : baseEl(); }
+        function resetView() { az = base0; el = restEl(); place(); }
+        /** Chơi 2 người: xoay bàn để bên đen (black) hoặc bên trắng ở gần; done gọi khi xoay xong. */
+        function seat(black, face, done) {
+            var next = black ? Math.PI : 0;
+            if (next === base0 && !!face === facing) { if (done) done(); return; } // giữ góc nhìn người chơi đã kéo
+            base0 = next; facing = !!face;
+            var a0 = az, e0 = el, a1 = base0, e1 = restEl();
+            tween(reduce ? 1 : 650, function (k) { var e = ease(k); az = a0 + (a1 - a0) * e; el = e0 + (e1 - e0) * e; place(); }, function () { resetView(); if (done) done(); });
+        }
 
         // ─── Vòng vẽ: chỉ chạy khi có gì đang động ──────────────────────────
         var tweens = [], shards = [], raf = 0, lastT = 0, frames = 0, dead = false;
@@ -360,7 +372,7 @@
         return {
             kind: '3d', canvas: canvas, set: set, move: move, marks: marks, lift: lift, squareAt: squareAt, screenOf: screenOf,
             setSafe: function (f) { if (f !== safe) { safe = f; place(); } },
-            orbit: orbit, view: function () { return { az: az, el: el }; }, resetView: resetView, resize: place,
+            seat: seat, orbit: orbit, view: function () { return { az: az, el: el }; }, resetView: resetView, resize: place,
             frames: function () { return frames; },
             spin: function (ms) { var a0 = az; tween(ms, function (k) { az = a0 + Math.sin(k * Math.PI * 2) * 0.5; place(); }, function () { az = a0; place(); }); },
             dispose: function () {

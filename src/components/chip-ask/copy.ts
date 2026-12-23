@@ -11,6 +11,19 @@ import { useLanguage } from '@/src/context/languageContext';
 import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
 const vi = {
+    /** /me/notebook, the study notebook (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md). */
+    study: {
+        intro: 'Những điều bạn gặp trong các game của Game9K, Chip ghi lại để bạn xem khi muốn.',
+        guest: 'Sổ đang lưu trên máy này. Đăng nhập để mở được trên mọi máy.',
+        offline: 'Chưa đọc được phần sổ lưu trong tài khoản. Đây là phần có trên máy này.',
+        empty: 'Sổ còn trắng. Khi chơi game giáo dục, những điều bạn tìm ra và mẹo Chip mách sẽ tự vào đây.',
+        tips: 'Chip mách',
+        found: 'Bạn đã tìm ra',
+        again: 'Chơi lại game này',
+        more: 'Xem thêm',
+        foot: 'Kiến thức phổ thông, viết đơn giản cho dễ nhớ, đang chờ tiến sĩ xác nhận.',
+        studio: 'Studio làm game soạn phần này, Game9K đã duyệt.',
+    },
     ask: {
         title: 'Chip nhờ bạn',
         today: 'Hôm nay',
@@ -87,6 +100,19 @@ const vi = {
 };
 
 const en: typeof vi = {
+    /** /me/notebook, the study notebook (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md). */
+    study: {
+        intro: 'Things you met in Game9K’s own games. Chip wrote them down so you can look back whenever you like.',
+        guest: 'This notebook is kept on this device. Sign in to open it on any device.',
+        offline: 'The part kept with your account cannot be read right now. This is what this device has.',
+        empty: 'The pages are still blank. Play a learning game: what you find out and the tips Chip gives you will land here.',
+        tips: 'Tips from Chip',
+        found: 'What you found out',
+        again: 'Play this game again',
+        more: 'Show more',
+        foot: 'General knowledge, written simply so it is easy to remember. Waiting for an expert to confirm it.',
+        studio: 'Written by the game’s studio and approved by Game9K.',
+    },
     ask: {
         title: 'Chip asks you',
         today: 'Today',

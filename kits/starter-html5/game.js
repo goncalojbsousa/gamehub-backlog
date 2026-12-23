@@ -14,10 +14,10 @@
     // G9K: g9k.js nạp trước file này. Nếu thiếu (mở ở nơi khác), dùng bản rỗng để game vẫn chạy.
     // G9K: g9k.js loads before this file. If it is missing (opened elsewhere), a no-op keeps the game running.
     var noop = function () {};
-    var SDK = window.G9K || { loading: noop, ready: noop, roundStart: noop, roundEnd: noop };
+    var SDK = window.G9K || { loading: noop, ready: noop, roundStart: noop, roundEnd: noop, load: function () { return Promise.resolve(null); }, save: noop };
 
     var ROUND_SECONDS = 60;
-    var BEST_KEY = 'starter-kit-best';
+    var best = 0;
     var MUTE_KEY = 'starter-kit-muted';
 
     // ─── Chữ trên màn hình / On-screen text ──────────────────────────────────
@@ -135,12 +135,12 @@
         var final = Math.max(0, Math.round(score)); // điểm là số nguyên / the score is a whole number
         // G9K: hết lượt, kèm điểm là số. Gọi đúng một lần mỗi lượt. / The round is over, with a numeric score. Once per round.
         SDK.roundEnd(final);
-        var best = 0;
-        try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { /* storage blocked */ }
         var isBest = final > best;
-        if (isBest) { try { localStorage.setItem(BEST_KEY, String(final)); } catch (e) { /* storage blocked */ } }
+        // G9K: giữ lại điều người chơi cần khi quay lại, trên máy nào cũng được. Game có màn thì lưu số màn, đồ đã có…
+        // G9K: keep what the player needs when they come back, on any machine. A game with levels saves the level, items...
+        if (isBest && SDK.save) SDK.save({ best: final }, { progress: final });
         $('final').textContent = String(final);
-        $('best').textContent = isBest && final > 0 ? T.newBest : T.best.replace('{n}', String(Math.max(best, final)));
+        $('best').textContent = isBest && final > 0 ? T.newBest : T.best.replace('{n}', String(best = Math.max(best, final)));
         $('end').classList.remove('hidden');
         $('again').focus({ preventScroll: true });
         beep(isBest ? 880 : 330, 300, 'triangle');
@@ -196,6 +196,9 @@
                 score = Math.max(0, score + it.k.points);
                 burst(it.x, it.y, it.k.color, it.k.points > 0 ? 14 : 8);
                 floats.push({ x: it.x, y: basket.y - 30, text: (it.k.points > 0 ? '+' : '') + it.k.points, color: it.k.points > 0 ? '#16a34a' : '#dc2626', life: 1 });
+                // G9K: người chơi vừa gặp mục "vitamin-c" trong g9k-notes.json; gọi lại nhiều lần cũng không sao. Game không dạy gì thì bỏ dòng này và tệp đó.
+                // G9K: the player has just met the note "vitamin-c" of g9k-notes.json; repeats are harmless. Delete this line and that file if your game teaches nothing.
+                if ((it.k.kind === 'orange' || it.k.kind === 'lime') && SDK.learn) SDK.learn('vitamin-c');
                 if (it.k.points > 0) { basket.squash = 1; beep(it.k.kind === 'star' ? 1046 : 520 + 60 * it.k.points, 90); }
                 else { shake = 1; beep(140, 200, 'square'); if (navigator.vibrate) navigator.vibrate(40); }
                 items.splice(i, 1);
@@ -332,6 +335,9 @@
     resize();
     basket.x = basket.target = W / 2;
     draw();
+    // G9K: lấy bản lưu của người chơi, gọi một lần trước khi bắt đầu. Luôn kiểm tra dữ liệu nhận về. Game có màn thì vào đúng màn ở đây.
+    // G9K: get the player's save, once, before the start. Always check what comes back. A game with levels opens the right one here.
+    if (SDK.load) SDK.load().then(function (saved) { if (saved && saved.best > best) best = Math.floor(saved.best); });
     // G9K: màn đầu đã chơi được. / The first screen can be played now.
     SDK.loading(100);
     SDK.ready();

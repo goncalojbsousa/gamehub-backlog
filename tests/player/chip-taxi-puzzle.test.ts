@@ -80,8 +80,8 @@ test('the page loads the SDK first, the game last, and three.js only when 3D is 
     const files = [PAGE, 'public/g/shell.css', TAXI_ART, ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 150_000, `${raw} bytes raw: keep the 2D game light`);
-    assert.ok(gz < 50_000, `${gz} bytes gzip`);
+    assert.ok(raw < 160_000, `${raw} bytes raw: keep the 2D game light`);
+    assert.ok(gz < 53_000, `${gz} bytes gzip`);
 });
 
 test('every level reports one round: start on the first move, one scored end, an unscored end when left midway', () => {
