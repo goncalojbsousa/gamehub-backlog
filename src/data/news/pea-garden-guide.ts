@@ -55,6 +55,11 @@ const article: NewsArticle = {
         who: 'Rất hợp với các bạn học Sinh lớp 12. Nhỏ tuổi hơn thì bắt đầu với vụ một, mỗi lần chỉ có một việc để làm.',
         time: 'Khoảng 7–12 phút một vụ, có năm vụ. Game tự lưu trên máy.',
         dare: 'Hai cây hoa tím có thể sinh ra cây hoa trắng không? Đoán trước, rồi vào vườn của Chip kiểm tra!',
+        share: {
+            question: 'Hai cây đậu hoa tím có sinh ra cây hoa trắng được không',
+            topic: 'màu hoa truyền từ đời này sang đời sau',
+            subject: 'Sinh học',
+        },
     },
     en: {
         title: 'Chip and the Pea Garden: guess flower colours like Mendel',
@@ -87,6 +92,11 @@ const article: NewsArticle = {
         who: 'Great for students of genetics. Younger players can start with season one, where there is one thing to do at a time.',
         time: 'About 7–12 minutes a season, five seasons in all. The game saves on your device.',
         dare: 'Can two purple peas have a white child? Guess first, then check in Chip’s garden!',
+        share: {
+            question: 'Can two purple peas have a white child',
+            topic: 'how flower colours are passed on',
+            subject: 'biology',
+        },
     },
     cards: {
         zh: '像孟德尔一样给豌豆杂交，先猜比例，再数 160 株幼苗。',

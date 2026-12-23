@@ -57,6 +57,11 @@ const article: NewsArticle = {
         who: 'Bạn thích game né bóng và đánh khối lớn. Hai người chơi cùng một máy được, mỗi người giữ một loại bạch cầu.',
         time: 'Mỗi lượt vài phút. Tới khối nào rồi thì lần sau bắt đầu từ khối đó được.',
         dare: 'Năm khối tế bào lạ, mỗi khối ba chiêu. Chip dọn rồi, tới lượt bạn!',
+        share: {
+            question: 'Tế bào lạ giấu thẻ đi, bạn cử tế bào T hay tế bào NK',
+            topic: 'tế bào T và tế bào NK',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Game là kiến thức phổ thông, không phải lời khuyên y tế.',
     },
     en: {
@@ -90,6 +95,11 @@ const article: NewsArticle = {
         who: 'Players who like dodging and big multi-stage opponents. Two can play on one device, each with one kind of white cell.',
         time: 'A few minutes a round. Next time you can start from any lump you have reached.',
         dare: 'Five lumps, three tricks each. Chip cleared them. Your turn!',
+        share: {
+            question: 'A strange cell hides its card: do you send a T cell or an NK cell',
+            topic: 'T cells and NK cells',
+            subject: 'science',
+        },
         note: 'The game shares general knowledge. It is not medical advice.',
     },
     cards: {

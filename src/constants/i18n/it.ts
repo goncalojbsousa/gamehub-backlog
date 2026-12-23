@@ -6666,6 +6666,50 @@ const it: Catalogue = {
         "Educativi",
     "learn.title":
         "Quaderno di studio",
+    "share.introTitle":
+        "Presentazioni pronte",
+    "share.introHint":
+        "Scegline una, copiala e incollala su Facebook o Zalo.",
+    "share.introCopy":
+        "Copia presentazione",
+    "share.introCopied":
+        "Presentazione copiata. Incollala nel post o nel messaggio.",
+    "share.introFacebook":
+        "Presentazione copiata. Incollala su Facebook.",
+    "share.introZalo":
+        "Presentazione copiata. Incollala su Zalo.",
+    "share.introMessenger":
+        "Presentazione copiata. Incollala su Messenger.",
+    "news.introName.1":
+        "Chip racconta",
+    "news.introName.2":
+        "Chiedi a un amico",
+    "news.introName.3":
+        "Per i genitori",
+    "news.introName.4":
+        "Per gli insegnanti",
+    "news.introName.5":
+        "3 consigli rapidi",
+    "news.introName.6":
+        "Chip e la sicurezza dei bambini",
+    "news.introName.7":
+        "Gruppo di famiglia",
+    "news.introHealth":
+        "Il gioco offre conoscenze generali, non consigli medici.",
+    "news.intro.1":
+        "Chip racconta: {hook}\n\n{summary}\nGioca a {game} con Chip, gratis e senza installare nulla: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "Un breve articolo che aiuta tuo figlio a capire «{topic}» con il gioco {game}. Si legge in 2 minuti, si gioca nel browser, gratis e senza pubblicità nel gioco: {link}",
+    "news.intro.4":
+        "Un’idea di 10 minuti per una lezione di «{subject}»: leggere “{title}” e poi far giocare la classe a {game}. Funziona nel browser, senza account: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip è la volpe navigatrice di Game9K. Per la tranquillità dei genitori:\n• Chip è un personaggio dei cartoni, non una persona reale, e non invia messaggi privati.\n• I minori di 18 anni e gli ospiti senza accesso chiedono a Chip di un gioco con domande già pronte. Le parole scritte nella ricerca dei giochi vengono lette solo sul server di Game9K e non sono inviate all’esterno.\n• Non ci sono chat né messaggi privati tra persone.\n• Niente giochi di carte, gioco d’azzardo o loot box. Per chi dichiara meno di 18 anni: al massimo 60 minuti per gioco e 180 minuti al giorno.\nL’articolo di oggi: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} Tocca e gioca 👉 {link}",
 };
 
 export default it;

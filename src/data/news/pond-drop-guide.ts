@@ -55,6 +55,11 @@ const article: NewsArticle = {
         who: 'Bạn mê khám phá, mê kính hiển vi và thích nhìn mọi thứ lớn dần.',
         time: 'Khoảng 10–20 phút một giọt. Game tự lưu trên máy.',
         dare: 'Trong một giọt nước ao có bao nhiêu bạn đang bơi? Vào soi cùng Chip nhé!',
+        share: {
+            question: 'Trong một giọt nước ao có những ai đang bơi',
+            topic: 'lưới thức ăn trong một giọt nước',
+            subject: 'Sinh học',
+        },
     },
     en: {
         title: 'Chip and the Colorful Drop: a whole world in one drop of pond water',
@@ -87,6 +92,11 @@ const article: NewsArticle = {
         who: 'Explorers, microscope fans and anyone who likes to watch things grow.',
         time: 'About 10–20 minutes a drop. The game saves on your device.',
         dare: 'How many tiny swimmers live in one drop of pond water? Come and look with Chip!',
+        share: {
+            question: 'Who is swimming in a single drop of pond water',
+            topic: 'the food web in a drop of water',
+            subject: 'biology',
+        },
     },
     cards: {
         zh: '细菌、草履虫、变形虫和水熊虫同住一滴池水。让猎手吃饱，保持平衡。',

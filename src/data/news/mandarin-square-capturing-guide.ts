@@ -56,6 +56,10 @@ const article: NewsArticle = {
         who: 'Cả nhà. Bạn nhỏ tập đếm, ông bà nhớ lại sân nhà ngày xưa.',
         time: 'Khoảng 3–5 phút một ván. Bấm "Tua nhanh" nếu không muốn chờ rải sỏi.',
         dare: 'Chip thắng máy mức Khó 48 – 22, ăn được cả hai quan. Bạn ăn được mấy quan?',
+        share: {
+            question: 'Bạn còn nhớ cách chơi ô ăn quan không',
+            topic: 'cách đếm và tính trước',
+        },
     },
     en: {
         title: 'O An Quan: sow the stones, take the lord',
@@ -89,6 +93,10 @@ const article: NewsArticle = {
         who: 'The whole family. Children practise counting, and grandparents remember the yard at home.',
         time: 'About 3–5 minutes a round. Press "Fast forward" if you would rather not watch the sowing.',
         dare: 'Chip beat the computer 48 to 22 on Hard and took both lords. How many can you take?',
+        share: {
+            question: 'Have you ever played O An Quan, Vietnam’s sowing game',
+            topic: 'counting and planning ahead',
+        },
     },
     cards: {
         zh: '越南民间播石子游戏：一步步学规则，等官格里有 5 颗石子再吃官。',
