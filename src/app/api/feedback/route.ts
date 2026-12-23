@@ -1,11 +1,10 @@
-import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { headers } from 'next/headers';
 import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { ERROR_KEYS } from '@/src/constants/errorCodes';
 import { jsonError, readJson } from '@/src/lib/gamification/http';
 import { parseFeedback } from '@/src/lib/feedback/rules';
+import { senderKeyOf } from '@/src/lib/feedback/sender';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
@@ -26,10 +25,7 @@ export async function POST(request: Request) {
     const input = parseFeedback(body);
     if (!input) return jsonError(400, 'Invalid feedback', ERROR_KEYS.VALIDATION);
 
-    const h = await headers();
-    const ip = (h.get('x-forwarded-for') ?? '').split(',')[0].trim() || h.get('x-real-ip') || 'unknown';
-    const day = new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
-    const senderKey = createHash('sha256').update(`g9k-feedback:${day}:${ip}:${process.env.AUTH_SECRET ?? ''}`).digest('hex');
+    const senderKey = await senderKeyOf();
     const userId = (await getUserId()) ?? null;
 
     try {
