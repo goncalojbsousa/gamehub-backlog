@@ -57,6 +57,10 @@ const article: NewsArticle = {
         who: 'Bạn thích xếp hình và gỡ rối. Năm màn đầu ngắn, hợp để làm quen.',
         time: 'Vài phút một màn đầu, chuỗi 48 và 50 hạt có thể mất cả buổi. Game nhớ kết quả tốt nhất trên máy.',
         dare: 'Chip gấp chuỗi 20 hạt xuống −9 trong 7 nước. Bạn gấp thử xem có ra nếp khác không?',
+        share: {
+            question: 'Mưa xuống, hạt nào trốn vào trong, hạt nào thích ở ngoài',
+            topic: 'vì sao những hạt sợ nước trốn vào trong',
+        },
         note: 'Game là mô hình đơn giản để học, chưa góp gì cho nghiên cứu thật. Trang chơi có chỉ chỗ cho bạn nào muốn góp sức thật.',
     },
     en: {
@@ -92,6 +96,10 @@ const article: NewsArticle = {
         who: 'Anyone who likes puzzles and untangling. The first five levels are short and gentle.',
         time: 'A few minutes for an early level. The chains with 48 and 50 beads can fill an afternoon. The game remembers your best on this device.',
         dare: 'I folded the 20-bead chain to −9 in 7 moves. Can you find a different fold?',
+        share: {
+            question: 'When it rains, which beads hide inside and which stay out',
+            topic: 'why beads that fear water hide inside',
+        },
         note: 'The game is a simple model for learning and adds nothing to real research. Its play page shows where you can help for real.',
     },
     cards: {
