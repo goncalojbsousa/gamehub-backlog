@@ -209,6 +209,12 @@
         "fps": 36,
         "slow": 1
     },
+    "g9k-river-detective": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
     "g9k-chip-runner": {
         "kb": 131,
         "webgl": false,

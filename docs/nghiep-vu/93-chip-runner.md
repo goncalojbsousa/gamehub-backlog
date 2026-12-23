@@ -1,6 +1,6 @@
 # 93 · Chip Khám Phá Cơ Thể: đi cảnh, vừa chạy vừa bắn kháng thể
 
-Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Khám Phá Cơ Thể"** (23/12/2026, theo tin của phiên điều phối); **ảnh còn chờ duyệt**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. So với game top ở mục 7.
+Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Khám Phá Cơ Thể"** (23/12/2026, theo tin của phiên điều phối) và **đã duyệt ảnh**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. So với game top ở mục 7.
 
 | | |
 | --- | --- |
@@ -154,8 +154,7 @@ Chủ dự án đổi tên một lần trong ngày 23/12; mã game và đường
 
 ## 9. Việc còn lại
 
-1. Chủ dự án duyệt ảnh.
-2. Vài người thật chơi thử trên điện thoại và máy tính, rồi chỉnh độ khó.
-3. Tiến sĩ xem 93b.
-4. Tự tay chơi thử hai game top để so cảm giác điều khiển.
-5. Áp migration sau khi gộp.
+1. Vài người thật chơi thử trên điện thoại và máy tính, rồi chỉnh độ khó.
+2. Tiến sĩ xem 93b.
+3. Tự tay chơi thử hai game top để so cảm giác điều khiển.
+4. Áp migration sau khi gộp.
