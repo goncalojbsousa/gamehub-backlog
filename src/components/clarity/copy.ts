@@ -4,7 +4,7 @@ import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 
 const vi = {
     askTitle: 'Giúp Game9K dễ dùng hơn?',
-    askText: 'Nếu bạn đồng ý, Game9K dùng Microsoft Clarity để xem mọi người bấm, cuộn và đi qua các trang thế nào. Chữ bạn gõ luôn được che. Không dùng để quảng cáo.',
+    askText: 'Nếu bạn đồng ý, Game9K dùng Microsoft Clarity để xem mọi người bấm, cuộn và đi qua các trang thế nào. Game9K cũng ghi bạn tới bài viết từ công cụ tìm kiếm nào. Chữ bạn gõ luôn được che. Không dùng để quảng cáo.',
     yes: 'Đồng ý',
     no: 'Không, cảm ơn',
     more: 'Tìm hiểu thêm',
@@ -17,6 +17,7 @@ const vi = {
         'bản ghi lại phiên dùng trang, trong đó mọi chữ bạn gõ và chữ trên trang đều bị che (chế độ che chặt);',
         'nhãn chung để nhóm phiên: ngôn ngữ, loại thiết bị, mục trang.',
     ],
+    search: 'Khi bạn đồng ý, Game9K cũng ghi bạn tới bài viết từ công cụ tìm kiếm nào (Google, Bing, Cốc Cốc, DuckDuckGo), không ghi từ khoá.',
     notTitle: 'Clarity không nhận:',
     not: [
         'tên, email, mã người chơi hay năm sinh của bạn; Game9K không gửi các thông tin này cho Clarity;',
@@ -40,7 +41,7 @@ const vi = {
 
 const en: typeof vi = {
     askTitle: 'Help make Game9K easier to use?',
-    askText: 'If you agree, Game9K uses Microsoft Clarity to see how people tap, scroll and move between pages. What you type is always hidden. Not used for ads.',
+    askText: 'If you agree, Game9K uses Microsoft Clarity to see how people tap, scroll and move between pages. Game9K also records which search engine brought you to an article. What you type is always hidden. Not used for ads.',
     yes: 'Agree',
     no: 'No, thanks',
     more: 'Learn more',
@@ -53,6 +54,7 @@ const en: typeof vi = {
         'a replay of your visit in which everything you type and the text on the page is hidden (strict masking);',
         'general labels to group visits: language, device type, page section.',
     ],
+    search: 'When you agree, Game9K also records which search engine brought you to an article (Google, Bing, Cốc Cốc, DuckDuckGo), but not the words you searched for.',
     notTitle: 'Clarity does not receive:',
     not: [
         'your name, email, player id or birth year; Game9K does not send these to Clarity;',
