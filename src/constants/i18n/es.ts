@@ -6732,6 +6732,8 @@ const es: Catalogue = {
         "El concierto de Chip",
     "edu.subject.music":
         "Música",
+    "owngame.g9k-winter-bells.title":
+        "Chip toca las campanas de invierno",
 };
 
 export default es;

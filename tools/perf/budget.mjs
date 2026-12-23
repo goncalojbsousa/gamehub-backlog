@@ -41,6 +41,7 @@ const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
     // Raised 190 → 192 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Xe Tăng Tí Hon it measured 189.7 on a local build, and CI can read up to 1 kB more.
+    // 23/12/2026: at 194 for a few hours; back to 192 once play-path.ts kept our games' descriptions out of client code (186.5).
     '/page': 192,
     '/play/[id]/page': 210,
     // The arcade (20/12/2026: 168.7 → 171.0 with the Chip launch shell; its canvas game, ~4.5 kB, loads when the card is in view).

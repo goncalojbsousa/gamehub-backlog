@@ -44,11 +44,11 @@ const APPROVED = new Set(
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     carbon
+    light city
     taxi head top
     engine
     runner sound
-    light city
-    river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
+    winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
