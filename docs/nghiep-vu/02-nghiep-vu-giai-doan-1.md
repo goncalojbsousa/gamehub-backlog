@@ -58,8 +58,8 @@ Tên viết `snake_case`. `props` tối đa 2 KB và không chứa tên, email h
 | `save_prompt_view` / `save_prompt_accept` / `save_prompt_dismiss` | `trigger: 'round3'\|'first_best'` | A8 |
 | `share_sheet_open` | `surface: 'A3'\|'A4'\|'A6'\|'B5'\|'C2'` | C1 |
 | `share_click` | `channel`, `kind`, `code` | C1 |
-| `share_template_select` | `template` (1–7), `kind`, `surface` | Tài liệu 94 |
-| `share_template_copy` | `template` (1–7), `channel`, `code`, `surface` | Tài liệu 94 |
+| `share_template_select` | `template` (1–7), `article` (slug), `surface` | Tài liệu 94 |
+| `share_template_copy` | `template` (1–7), `article` (slug), `channel`, `code`, `surface` | Tài liệu 94 |
 | `share_link_open` | `code`, `isNewPlayer` | C1, C2 |
 | `challenge_view` / `challenge_accept` / `challenge_result` | `code`, `won` | C2 |
 | `group_create` / `group_join` / `group_leave` | `groupSize` | C3 |

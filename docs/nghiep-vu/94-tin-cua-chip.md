@@ -50,7 +50,7 @@ Chủ dự án duyệt 7 mẫu, 23/12/2026. Nút "Lời giới thiệu soạn s�
 
 - Facebook, Zalo, Messenger: lời giới thiệu chỉ vào bộ nhớ tạm, người dùng tự dán; hộp chia sẻ chỉ nhận link (Facebook cấm điền sẵn chữ). Nút "Khác…" của điện thoại gửi kèm chữ. "Sao chép link" vẫn là câu ngắn như trước.
 - Link trong lời giới thiệu là `/s/<mã>` của đúng kênh vừa bấm.
-- Sự kiện: `share_template_select` (`template`, `surface`), `share_template_copy` (`template`, `channel`, `code`, `surface`), cùng đường với `share_click`.
+- Sự kiện: `share_template_select` (`template` 1–7, `article` là slug bài, `surface`), `share_template_copy` (`template`, `article`, `channel`, `code`, `surface`), cùng đường với `share_click`.
 - Câu chữ: khoá `news.intro.*`. Ghép ở máy chủ (`src/lib/news/intros.ts`) từ trường `share` tuỳ chọn của bài; thiếu thì lấy từ bài (mở bài, tóm tắt, ba mẹo đầu, câu hỏi trong tiêu đề hoặc lời thách). Thiếu hẳn dữ liệu thì ẩn mẫu đó. Bài mới nên viết `question`, `topic`, và `subject` nếu hợp một môn học.
 - Dòng "không phải lời khuyên y tế" có ở mẫu 3 của bài chủ đề `body` hoặc bài có `health: true`.
 - Mẫu 6 nói về an toàn: đổi giờ chơi, luật Hỏi Chip hay ô tìm game thì phải sửa câu này.

@@ -77,6 +77,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
         title: text.title,
         text: text.dare,
         fallbackPath: localePath(newsPath(news.slug), locale),
+        article: news.slug,
         intros: newsIntros(news, locale, t, serverT('en')),
     };
     const day = new Intl.DateTimeFormat(lang === 'vi' ? 'vi' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${news.date}:00Z`));

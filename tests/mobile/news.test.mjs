@@ -169,8 +169,8 @@ for (const engine of ENGINES) {
 
                 await page.waitForFunction(() => new Promise((r) => setTimeout(() => r(true), 4000)));
                 const named = (name) => events.filter((e) => e.name === name).map((e) => e.props);
-                assert.deepEqual(named('share_template_select').map((x) => x.template), [2]);
-                assert.deepEqual(named('share_template_copy').map((x) => [x.template, x.channel]), [[2, 'copy'], [2, 'facebook'], [2, 'zalo']]);
+                assert.deepEqual(named('share_template_select').map((x) => [x.template, x.article]), [[2, 'heart-beat-guide']]);
+                assert.deepEqual(named('share_template_copy').map((x) => [x.template, x.article, x.channel]), ['copy', 'facebook', 'zalo'].map((c) => [2, 'heart-beat-guide', c]));
 
                 await page.reload({ waitUntil: 'networkidle' });
                 await page.locator('[data-share=intros]').first().click();

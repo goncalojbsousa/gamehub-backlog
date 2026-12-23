@@ -22,6 +22,8 @@ export interface ShareTarget {
     fallbackPath?: string;
     /** Ready-made messages to choose from (articles); each holds `{link}`. */
     intros?: ShareIntro[];
+    /** Slug of the article, for the events about its messages. */
+    article?: string;
 }
 
 export const SHARE_BUTTONS: Array<{ id: ShareChannel; labelKey: TranslationKey; mark: string; className: string }> = [
@@ -143,7 +145,7 @@ export async function sendIntro(player: PlayerApi, identity: ActiveIdentity, tar
         let copied = Boolean(await copying);
         // Offline: the page's address works at once. If it cannot be copied now, the first link still does once the server has it.
         if (url !== first) copied = (await copy(introText(intro, url))) || copied;
-        if (copied) void player.record({ kind: 'track', name: 'share_template_copy', props: { template: intro.no, channel, code, surface } });
+        if (copied) void player.record({ kind: 'track', name: 'share_template_copy', props: { template: intro.no, article: target.article ?? null, channel, code, surface } });
 
         if (channel === 'facebook') {
             const to = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
