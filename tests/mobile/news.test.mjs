@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.NEWS_SHOTS || '';
 const ARTICLE = '/news/molecule-lab-guide';
@@ -14,10 +15,9 @@ const GAME = '/play/g9k-molecule-lab';
 const numberOf = (at) => [...at.replace('/news/', '')].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0, 0x811c9dc5);
 /**
  * WebKit reports a fetch cut short by a page change as a page error "… due to access control checks",
- * though the app catches it; mobile.test.mjs filters the same way. Only the guest's register and sync calls.
+ * though the app catches it (lib/nav-cut.mjs). Only the guest's register and sync calls.
  */
-const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
-const real = (errors) => errors.filter((e) => !cutByNavigation.test(e));
+const real = (errors) => uncaught(errors, { api: /player\/(register|sync)/ });
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const small = (page) =>
     page.evaluate(() =>
