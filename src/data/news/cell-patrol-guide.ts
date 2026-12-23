@@ -1,7 +1,6 @@
 import type { NewsArticle } from '@/src/lib/news/types';
 
 const article: NewsArticle = {
-    draft: true,
     game: 'g9k-cell-patrol',
     topic: 'body',
     date: '2026-12-23T10:12',
@@ -9,10 +8,22 @@ const article: NewsArticle = {
     chipOnCover: 'left',
     shots: [
         {
-            from: 'docs/nghiep-vu/anh/cell-patrol/3-boss-3-stopper-1440x900.webp',
+            from: 'docs/nghiep-vu/anh/cell-patrol/3-boss-5-tricks-1440x900.webp',
             crop: [340, 0, 900],
-            vi: 'Cục Giơ Phanh cùng các tế bào giơ phanh, đeo mặt nạ và tế bào khoẻ mang thẻ trái tim.',
-            en: 'The brake blob with cells raising brakes, cells in masks and healthy cells with heart tags.',
+            vi: 'Cục Đủ Trò: thẻ sao, mặt nạ, phanh và thẻ trái tim cùng lúc. Bóng chữ Z là bóng ru ngủ, né nhé.',
+            en: 'The Lump of All Tricks: star cards, masks, brakes and heart cards at once. The Z bubbles make you sleepy, so dodge.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/cell-patrol/4-antibodies-1440x900.webp',
+            crop: [420, 0, 900],
+            vi: 'Vừa dán kháng thể: các tế bào lạ đội những chữ Y xanh, tế bào NK bay tới.',
+            en: 'Antibodies just attached: the strange cells wear green Ys, and NK cells fly in.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/cell-patrol/guide-sweep-1440x900.webp',
+            crop: [330, 0, 900],
+            vi: 'Dọn xong một khối. Tế bào khoẻ mang thẻ trái tim vẫn ở lại, còn bạn hứng nốt mảnh vụn.',
+            en: 'One lump cleared. The healthy cells with heart cards stay, and you catch the last crumbs.',
         },
     ],
     vi: {
@@ -24,17 +35,17 @@ const article: NewsArticle = {
             'Từ đó Chip hiểu: ở đây không cần bắn nhanh. Cần nhìn kỹ rồi cử đúng bạn.',
         ],
         steps: [
-            'Kéo ngón tay để đi, hoặc dùng chuột, W A S D, phím mũi tên. Bạn là đại thực bào ở nửa dưới màn hình.',
+            'Chọn khối rồi bấm "Chơi". Kéo ngón tay để đi, hoặc dùng chuột, W A S D, phím mũi tên. Bạn là đại thực bào ở nửa dưới màn hình.',
             'Ăn virus trôi qua để gọi thêm bạch cầu. Đội sẽ tự bay tới tế bào mà nó nhận ra.',
             'Chạm nhanh (hoặc bấm Space) để đổi giữa tế bào T và tế bào NK.',
-            'Thẻ xanh có ngôi sao: cử tế bào T. Giấu thẻ sau mặt nạ: cử tế bào NK. Thẻ trái tim là tế bào khoẻ, cả đội để yên.',
+            'Thẻ xanh dương có ngôi sao: cử tế bào T. Giấu thẻ sau mặt nạ: cử tế bào NK. Thẻ trái tim là tế bào khoẻ, cả đội để yên.',
             'Gặp bạn giơ phanh thì bấm nút chữ Y (phím E) để dán kháng thể, rồi cử NK.',
             'Né bóng ru ngủ. Trúng sáu lần là đội đi nghỉ, lượt kết thúc.',
         ],
         tips: [
-            'Giữ kháng thể cho Cục Giơ Phanh và Cục Đủ Trò. Trong 7 giây dán nhãn, tế bào NK nhận ra mọi tế bào lạ.',
+            'Đừng dán kháng thể ngay khi nút sáng. Đợi lúc có nhiều bạn giơ phanh, vì trong 7 giây đó tế bào NK nhận ra mọi tế bào lạ.',
             'Hứng mảnh vụn rơi xuống: vừa có điểm vừa nạp lại kháng thể.',
-            'Khi khối còn hai phần ba và một phần ba, nó đổi chiêu. Thấy sắp tới mốc thì lùi ra trước.',
+            'Khi khối còn hai phần ba và một phần ba, nó đổi chiêu và bóng ru ngủ trên sân tan hết. Đó là lúc đẹp nhất để đi ăn virus.',
             'Trúng liên tục thì điểm nhân tới 5 lần. Đứng lâu để chờ virus không thêm được bao nhiêu điểm đâu.',
         ],
         facts: [
@@ -49,36 +60,36 @@ const article: NewsArticle = {
         note: 'Game là kiến thức phổ thông, không phải lời khuyên y tế.',
     },
     en: {
-        title: 'Chip and the Cell Patrol: read the tag, send the right friend',
-        dek: 'One blob hides its tags, one raises a brake, one splits in two. T cells or NK cells? Here is how to tell at a glance.',
+        title: 'Chip and the Cell Patrol: read the card, send the right friend',
+        dek: 'One lump hides its cards, one holds a brake, one splits in two. T cells or NK cells? Here is how to tell at a glance.',
         story: [
-            'I thought patrol meant running in circles. Then I met the Masked Blob. It hid its tags, and my T cells flew right past it.',
-            'Luckily I had NK cells. They notice exactly the ones that show no tag!',
+            'I thought patrol meant running in circles. Then I met the Masked Lump. It hid its cards, and my T cells flew right past it.',
+            'Luckily I had NK cells. They notice exactly the ones that show no card!',
             'So you do not need to be the fastest here. Look closely, then send the right friend.',
         ],
         steps: [
-            'Drag to move, or use the mouse, W A S D or the arrow keys. You are the macrophage in the lower half.',
+            'Pick a lump and press Play. Drag to move, or use the mouse, W A S D or the arrow keys. You are the macrophage in the lower half.',
             'Eat the viruses drifting by to call more white cells. They fly to the cells they recognise.',
             'Tap quickly (or press Space) to switch between T cells and NK cells.',
-            'Green tag with a star: send T cells. Tag hidden behind a mask: send NK cells. A heart tag is a healthy cell, and the team leaves it alone.',
-            'Someone raises a brake? Press the Y button (E) to attach antibodies, then send NK cells.',
+            'Blue card with a star: send T cells. Card hidden behind a mask: send NK cells. A heart card is a healthy cell, and the team leaves it alone.',
+            'Someone holds a brake? Press the Y button (E) to attach antibodies, then send NK cells.',
             'Dodge the sleepy bubbles. After six hits the team goes to rest and the round ends.',
         ],
         tips: [
-            'Save antibodies for the brake blob and the last blob. For 7 seconds NK cells recognise every abnormal cell.',
-            'Catch the falling bits: they give points and refill your antibodies.',
-            'At two thirds and one third a blob changes its trick. Back off just before that.',
+            'Do not use antibodies the moment the button lights up. Wait for a crowd of brakes: for 7 seconds NK cells recognise every strange cell.',
+            'Catch the falling crumbs: they give points and refill your antibodies.',
+            'At two thirds and one third a lump changes its trick and every sleepy bubble on the field disappears. Best time to go and eat viruses.',
             'Hits in a row multiply your points up to 5 times. Waiting around for viruses adds little.',
         ],
         facts: [
             'CD8+ T cells read small protein pieces shown on MHC-I molecules. When a piece is foreign, they move in close.',
             'NK cells find cells that lack MHC-I more easily. They can also hold the stem of an antibody.',
             'An antibody is a Y-shaped protein that sticks to a cell like a label.',
-            'The game’s notebook is honest: the immune system clears many abnormal cells, but in real life some cancer cells still escape it. That is why scientists keep studying it.',
+            'The game’s notebook is honest: the immune system clears many strange cells, but in real life some cancer cells still escape it. That is why scientists keep studying it.',
         ],
         who: 'Players who like dodging and big multi-stage opponents. Two can play on one device, each with one kind of white cell.',
-        time: 'A few minutes a round. Next time you can start from any blob you have reached.',
-        dare: 'Five blobs, three tricks each. Chip cleared them. Your turn!',
+        time: 'A few minutes a round. Next time you can start from any lump you have reached.',
+        dare: 'Five lumps, three tricks each. Chip cleared them. Your turn!',
         note: 'The game shares general knowledge. It is not medical advice.',
     },
     cards: {
