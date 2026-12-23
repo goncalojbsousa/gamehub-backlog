@@ -18,19 +18,21 @@ h3{font-size:20px;line-height:1.3}
 .band{padding:clamp(56px,7vw,104px) max(20px,calc((100% - 1200px)/2))}
 .lead{font-size:clamp(17px,1.4vw,20px);max-width:62ch;margin-top:18px}
 .two{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px}
+.skip{position:absolute;top:-999px;left:12px}.skip:focus{top:12px;z-index:9;background:#fff;padding:12px}
 
 header{gap:12px;position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:0 max(20px,calc((100% - 1200px)/2));min-height:68px;display:flex;align-items:center}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none;min-height:44px}
 .brand svg{height:34px;width:auto}
-nav{display:none;margin-left:auto;gap:4px}
-nav a,.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;font-size:16px;border-radius:10px}
-nav a:hover,.lang:hover{background:var(--soft)}
-.lang{font-weight:700;white-space:nowrap;margin-left:auto}
+nav{display:none;margin-inline-start:auto;gap:2px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;text-decoration:none;font-size:16px;border-radius:10px}
+nav a:hover,header li a:hover{border-radius:10px;background:var(--soft)}
+.langs{margin-inline-start:auto}
+.langs ul{max-height:calc(100vh - 90px);overflow:auto;width:210px}
+[aria-current]{font-weight:700}
 header details{position:relative}
-header summary{list-style:none;min-height:44px;padding:0 14px;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}
+header summary{white-space:nowrap;list-style:none;min-height:44px;padding:0 14px;display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}
 header summary::-webkit-details-marker{display:none}
-header details ul{position:absolute;right:0;top:52px;width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px #1e1b4b33}
+header details ul{position:absolute;inset-inline-end:0;top:52px;width:240px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px #1e1b4b33}
 header details a{display:flex;align-items:center;min-height:46px;padding:0 12px;text-decoration:none}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:14px;font-weight:700;text-decoration:none;text-align:center;overflow-wrap:anywhere}
@@ -60,7 +62,7 @@ header details a{display:flex;align-items:center;min-height:46px;padding:0 12px;
 .mission h2{max-width:20em;margin-inline:auto;font-size:clamp(30px,4.2vw,54px)}
 .mission .lead{margin-inline:auto}
 .mission img{width:max(100%,900px);max-width:none;margin:0 50%;transform:translateX(-50%)}
-.wide{margin-top:clamp(-170px,-9vw,-60px);margin-inline:calc(max(20px,(100vw - 1200px)/2)*-1);overflow:hidden}
+.wide{direction:ltr;margin-top:clamp(-170px,-9vw,-60px);margin-inline:calc(max(20px,(100vw - 1200px)/2)*-1);overflow:hidden}
 
 .check{background:var(--soft)}
 .steps{counter-reset:s;display:grid;gap:18px;margin-top:28px}
@@ -71,12 +73,12 @@ header details a{display:flex;align-items:center;min-height:46px;padding:0 12px;
 .bar i{display:block}
 .key{display:grid;gap:10px}
 .key li{display:flex;gap:12px;align-items:center}
-.key b{margin-left:auto;font-size:22px}
+.key b{margin-inline-start:auto;font-size:22px}
 .key i{width:18px;height:18px;border-radius:5px;flex:none}
 .c1{background:#1d4ed8}.c2{background:#7aa7ff}.c3{background:#f97316}.c4{background:#a9b0c4}
 
 table{width:100%;border-collapse:collapse;margin-top:32px;font-size:17px}
-th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:start;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{font-size:16px;color:var(--mute)}
 tbody th{width:28%}
 .us{background:var(--soft);font-weight:700}
@@ -96,19 +98,25 @@ thead .us{color:var(--blue);border-radius:14px 14px 0 0}
 
 .phd{background:#fff3e8}
 .ticks{display:grid;gap:12px;margin-top:22px}
-.ticks li{padding-left:32px;position:relative}
-.ticks li::before{content:"";position:absolute;left:4px;top:7px;width:15px;height:8px;border:solid var(--blue);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.ticks li{padding-inline-start:32px;position:relative}
+.ticks li::before{content:"";position:absolute;inset-inline-start:4px;top:7px;width:15px;height:8px;border:solid var(--blue);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .pic{justify-self:center;width:min(400px,68vw)}
 footer{background:var(--blue);color:#fff;padding-block:44px}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 24px;margin:18px 0}
 footer li a{display:inline-flex;min-height:44px;align-items:center}
 footer .brand svg path:first-of-type{fill:#fff}
 
+/* Chữ các nước dùng font có sẵn trong máy: Be Vietnam Pro không có những chữ này. */
+:lang(ar),:lang(hi),:lang(zh),:lang(ja),:lang(ko),:lang(ru){letter-spacing:0}
+:lang(ar) :is(h1,h2),:lang(hi) :is(h1,h2){line-height:1.35}
+:lang(ja) :is(h1,h2,h3),:lang(zh) :is(h1,h2,h3){line-height:1.3;line-break:strict}
+:lang(ja){word-break:auto-phrase}
+:lang(ko){word-break:keep-all}
 @media(max-width:700px){
- thead{position:absolute;left:-999px}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  tr{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
  tbody th,td{display:block;width:auto;border:0;padding:6px 12px}
- tbody th{padding-left:0;font-size:19px}
+ tbody th{padding-inline-start:0;font-size:19px}
  td::before{content:attr(data-l);display:block;font-weight:400;font-size:15px;color:var(--mute)}
  .us{border-radius:12px;padding-block:10px;margin-top:6px}
  .shot .chip{left:-3%;width:34%}
@@ -120,7 +128,7 @@ footer .brand svg path:first-of-type{fill:#fff}
  .facts,.state{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(min-width:1000px){
- nav{display:flex}nav+.lang{margin-left:0}header details{display:none}
+ nav{display:flex}nav+.langs{margin-inline-start:4px}header .menu{display:none}
  .two{grid-template-columns:1fr 1fr}
  .hero{grid-template-columns:minmax(0,9fr) minmax(0,11fr)}
  .hero>div:first-child{padding-bottom:72px}
@@ -130,3 +138,4 @@ footer .brand svg path:first-of-type{fill:#fff}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .w1{flex:69}.w2{flex:12}.w3{flex:7}.w4{flex:5}
+.langs summary{gap:8px}.langs summary::after{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}

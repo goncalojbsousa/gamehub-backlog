@@ -1,6 +1,6 @@
 # Deploy trang công ty mẹ 9kholdings.com lên Spaceship Hyperlift
 
-Trang tĩnh giới thiệu 9K Holdings và sản phẩm Game9K, nằm ở `sites/9kholdings/`. Hai bản: tiếng Việt ở `/`, tiếng Anh ở `/en/`. Không JavaScript, không cookie, không gọi mạng ngoài.
+Trang tĩnh giới thiệu 9K Holdings và sản phẩm Game9K, nằm ở `sites/9kholdings/`. Đủ 12 ngôn ngữ của Game9K: tiếng Việt ở `/`, các ngôn ngữ khác ở `/en/`, `/zh/`, `/es/`, `/hi/`, `/ar/`, `/fr/`, `/pt/`, `/ru/`, `/ja/`, `/ko/`, `/it/`. Không JavaScript, không cookie, không gọi mạng ngoài.
 
 > **Đọc trước khi làm.** 9kholdings.com hiện đang chạy **bản đầy đủ của Game9K** ([hyperlift.md](hyperlift.md)). Đưa landing lên đúng tên miền này sẽ **thay** bản đó. Chưa có DNS hay cài đặt Hyperlift nào bị đổi.
 
@@ -27,7 +27,7 @@ Mở `sites/9kholdings/build.mjs`, phần "Chủ dự án điền ở đây":
 | `EMAIL.reviewers` | Có | Email nhận thư tiến sĩ, có thể trùng email trên |
 | `LEGAL.vi`, `LEGAL.en` | Không | Pháp nhân ở Mỹ: tên chính xác, bang đăng ký, địa chỉ. Để trống thì trang không hiện. Nên hỏi luật sư trước khi công khai |
 
-Dựng lại hai trang:
+Dựng lại mọi trang:
 
 ```bash
 node sites/9kholdings/build.mjs
@@ -51,7 +51,7 @@ Hyperlift có [ô đường dẫn Dockerfile](https://www.spaceship.com/knowledg
 
 Dựng xong, mở địa chỉ `.hyperlift.io` của app và kiểm:
 
-- `/` và `/en/` hiện đúng, có ảnh và chữ;
+- `/`, `/en/`, `/ar/` và vài ngôn ngữ khác hiện đúng, có ảnh và chữ; nút chọn ngôn ngữ chạy;
 - hai nút email mở đúng địa chỉ;
 - `/play/g9k-heart-beat` chuyển sang game9k.com.
 
@@ -85,11 +85,14 @@ npx serve sites/9kholdings/public
 
 | Muốn đổi | Sửa ở |
 | --- | --- |
-| Chữ, số liệu, danh sách game, link | `sites/9kholdings/build.mjs`, rồi chạy lại file đó |
+| Chữ, số liệu của một ngôn ngữ | `sites/9kholdings/copy/<mã>.mjs`, rồi chạy lại `build.mjs`. Đổi một số thì sửa ở **cả 12 file** |
+| Danh sách game, link, email | `sites/9kholdings/build.mjs`, rồi chạy lại file đó |
 | Màu, bố cục | `sites/9kholdings/public/assets/site.css` |
 | Ảnh hiện khi chia sẻ link | `node sites/9kholdings/og.cjs` |
 | Kiểm tra | `node --import tsx --test tests/player/9kholdings-landing.test.ts` |
 
+Bản dịch 10 ngôn ngữ (ngoài Việt và Anh) do AI viết, **chưa có người bản ngữ đọc lại**. Nên nhờ người đọc trước khi quảng bá ở nước đó.
+
 Số trên trang có ngày đo. Khi có game đầu tiên được tiến sĩ ký, nhớ sửa mục "Chưa có", phần "Kiểm chứng" và câu dưới danh sách game.
 
-Font Be Vietnam Pro dùng giấy phép SIL OFL 1.1, bản giấy phép ở `public/assets/fonts/OFL.txt`. 9K Holdings chưa có logo riêng: trang tạm dùng huy hiệu 9K của Game9K cạnh chữ "Holdings".
+Chữ Trung, Hindi, Ả Rập, Nga, Nhật, Hàn dùng font có sẵn trong máy người xem. Font Be Vietnam Pro dùng giấy phép SIL OFL 1.1, bản giấy phép ở `public/assets/fonts/OFL.txt`. 9K Holdings chưa có logo riêng: trang tạm dùng huy hiệu 9K của Game9K cạnh chữ "Holdings".

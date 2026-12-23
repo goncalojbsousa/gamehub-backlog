@@ -5,7 +5,8 @@ import path from 'node:path';
 import test from 'node:test';
 
 const site = path.resolve('sites/9kholdings');
-const pages = ['public/index.html', 'public/en/index.html'].map((f) => ({ f, html: fs.readFileSync(path.join(site, f), 'utf8') }));
+const LANGS = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
+const pages = LANGS.map((l) => (l === 'vi' ? 'public/index.html' : `public/${l}/index.html`)).map((f) => ({ f, html: fs.readFileSync(path.join(site, f), 'utf8') }));
 const css = fs.readFileSync(path.join(site, 'public/assets/site.css'), 'utf8');
 
 test('9kholdings.com: the pages match build.mjs', () => {
@@ -30,5 +31,19 @@ test('9kholdings.com: every local file a page names is there', () => {
 });
 
 test('9kholdings.com: the copy keeps the content rules', () => {
-    for (const { f, html } of pages) assert.doesNotMatch(html, /Chíp|nobel|crypto|\bNFT\b|gacha|casino|cờ bạc|gambl/i, f);
+    for (const { f, html } of pages) assert.doesNotMatch(html, /Chíp|奇普|チップ|칩(?!니)|Чип|चिप|تشيب|nobel|crypto|\bNFT\b|gacha|casino|cờ bạc|gambl/i, f);
+});
+
+test('9kholdings.com: the 12 languages have the same parts, and link to each other', async () => {
+    const shape = (v: unknown): unknown => Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).sort().map(([k, x]) => [k, shape(x)])) : typeof v;
+    const load = async (l: string) => (await import(path.join(site, 'copy', `${l}.mjs`))).default;
+    const vi = shape(await load('vi'));
+    for (const [i, l] of LANGS.entries()) {
+        assert.deepEqual(shape(await load(l)), vi, l);
+        const { html } = pages[i];
+        assert.ok(html.includes(`<html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}">`), l);
+        assert.equal([...html.matchAll(/rel="alternate" hreflang=/g)].length, 13, l);
+        for (const o of LANGS) assert.ok(html.includes(`href="${o === 'vi' ? '/' : `/${o}/`}" hreflang="${o}"`), `${l} -> ${o}`);
+        assert.doesNotMatch(html, /undefined|\[object/, l);
+    }
 });
