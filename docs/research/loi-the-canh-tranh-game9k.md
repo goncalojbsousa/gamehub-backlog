@@ -438,7 +438,7 @@ Pitch deck, white paper và yellow paper **không nằm trong repo này**, nên 
 
 > 9K Holdings is the parent company of Game9K, a free web game portal made for Vietnamese players. Game9K offers more than 1,970 curated games, including 12 games on the human body, biology and chemistry that Game9K built itself (as of 23 December 2026). Players open a browser and play, alone or with family, guided by Chip the fox.
 >
-> What sets Game9K apart is how it checks facts. Every factual statement in a game is recorded with its source. A PhD in the field checks each statement and signs. The signature covers only the build that was reviewed: if the game changes, the label switches off until it is checked again. Players can see how many statements were checked and the list of sources. Only a real PhD can award the "Facts checked" label; neither software nor administrators can.
+> What sets Game9K apart is how it checks facts. Every factual statement in a game is recorded with its source. A PhD in the field checks each statement and signs. The signature covers only the build that was reviewed: if the game changes, the label switches off until it is checked again. Players can see how many statements were checked and the list of sources. Only a real PhD can award the "Fact-checked" label; neither software nor administrators can.
 >
 > As of 23 December 2026 the workflow is built and no game carries the label yet. We will publish the number of labelled games once real signatures exist.
 
