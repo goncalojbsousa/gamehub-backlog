@@ -1,20 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react";
-import { LoadingIndicator } from "./loading-indicator";
 import dynamic from "next/dynamic";
-import { ArcadeSearchResults } from "./arcade-search-results";
 import { NAVBAR_ARCADE_LIMIT } from "@/src/lib/arcadeGroups";
 import type { PlayComboGame } from "@/src/data/playcombo";
-import { ViewMoreButton } from "./view-more-button";
 import { sanitizeInput } from "@/src/utils/sanitizeInput";
 import { useRouter } from '@/src/lib/i18n/locale-router';
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NavChipFly } from './nav-chip-fly';
 
-// Every page carries this bar, few searches end empty: the line comes only then.
-const NoResults = dynamic(() => import('./no-results').then((m) => m.NoResults), { ssr: false });
+// Every page carries this bar; what drops under it comes with the first focus.
+const loadDropdown = () => import('./search-dropdown').then((m) => m.SearchDropdown);
+const SearchDropdown = dynamic(loadDropdown, { ssr: false });
 
 interface SearchInputProps {
     /** Focus the field as soon as it appears (used by the phone search panel). */
@@ -105,22 +103,16 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
 
     // Detect macOS to display the correct shortcut label
     useEffect(() => {
-        try {
-            const uaRaw = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-            const ua = uaRaw.toLowerCase();
-            setIsMac(
-                ua.includes('mac os x') ||
-                ua.includes('macintosh') ||
-                ua.includes('iphone') ||
-                ua.includes('ipad') ||
-                ua.includes('ipod')
-            );
-        } catch {
-            setIsMac(false);
-        }
+        setIsMac(/mac os x|macintosh|iphone|ipad|ipod/i.test(navigator.userAgent));
     }, []);
 
+    const openPlan = () => {
+        setIsDropdownOpen(false);
+        router.push(`/search?term=${encodeURIComponent(sanitizeInput(searchTerm))}`);
+    };
+
     const handleInputFocus = () => {
+        void loadDropdown().catch(() => undefined);
         if (searchTerm.length >= 1) {
             setIsDropdownOpen(true);
         }
@@ -173,52 +165,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                     <NavChipFly />
                 </div>
                 {isDropdownOpen && searchTerm.length >= 1 && (
-                    <div className="absolute left-0 right-0 w-full bg-color_sec mt-2 shadow-xl border border-border_detail rounded-xl overflow-hidden">
-                        {/* Intent-to-Game-Plan entry: a long descriptive input is
-                            a goal, not a title — offer the plan before the raw
-                            result list so the visitor does not have to read
-                            "no results" to find the right door (charter §8.1). */}
-                        {sanitizeInput(searchTerm).length >= 12 && (
-                            <div className="border-b border-border_detail p-3">
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setIsDropdownOpen(false);
-                                        router.push(`/search?term=${encodeURIComponent(sanitizeInput(searchTerm))}`);
-                                    }}
-                                    className="flex w-full min-h-[44px] items-center gap-2 rounded-lg bg-color_reverse_sec px-3 py-1 text-left text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
-                                >
-                                    {/* Chip stands where a plan is made; the drawing loads only with this row. */}
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img src="/brand/chip-fox/chip-point.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
-                                    <span className="min-w-0">{t('search.plan.badge')}</span>
-                                </button>
-                            </div>
-                        )}
-                        {/* One scroll area, capped to a share of the screen on
-                            phones (field and keyboard stay visible); a flick inside
-                            the list does not drag the page behind it. */}
-                        <div className="scrollbar-thin max-h-[70vh] sm:max-h-[32rem] overflow-y-auto overscroll-contain">
-                            {searchTerm.trim().length < 2 ? (
-                                <p className="p-4 text-sm text-color_text_sec">{t('s12.search.minChars')}</p>
-                            ) : arcadeHits.length > 0 ? (
-                                <>
-                                    <p className="px-5 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-color_text_sec">
-                                        {t('search.arcadeHeading', { count: arcadeHits.length })}
-                                    </p>
-                                    <ArcadeSearchResults games={arcadeHits} />
-                                    <ViewMoreButton searchTerm={sanitizeInput(searchTerm)} />
-                                </>
-                            ) : isLoading ? (
-                                <LoadingIndicator />
-                            ) : (
-                                <>
-                                    <NoResults searchTerm={sanitizeInput(searchTerm).trim()} />
-                                    <ViewMoreButton searchTerm={sanitizeInput(searchTerm)} />
-                                </>
-                            )}
-                        </div>
-                    </div>
+                    <SearchDropdown searchTerm={searchTerm} hits={arcadeHits} loading={isLoading} onPlan={openPlan} />
                 )}
             </div>
         </>

@@ -10,6 +10,7 @@ import { ASK_SUBJECTS } from '../../src/lib/search/ask';
 import { clarify } from '../../src/lib/search/clarify';
 import { answerQuestion, readQuestion } from '../../src/lib/search/finder';
 import { searchArcadeGames } from '../../src/lib/searchArcade';
+import { sanitizeInput } from '../../src/utils/sanitizeInput';
 
 const subject = (q: string) => subjectOf(readQuestion(q));
 
@@ -111,6 +112,12 @@ test('a subject whose game is on the shelf: no "sắp có", the game comes first
         assert.equal(soonFor(s as Subject, () => false), id);
         assert.equal(subjectGames(s as Subject)[0], id);
     }
+});
+
+test('the navbar field keeps every letter typed, accents typed apart included', () => {
+    for (const q of ['học anh văn', 'học anh văn'.normalize('NFD'), 'अंग्रेज़ी शब्द', 'l\'anglais 6-8', 'العربية']) assert.equal(sanitizeInput(q), q);
+    assert.equal(sanitizeInput('<b>toán</b>&"'), 'btoánb');
+    assert.equal(subject(sanitizeInput('học anh văn'.normalize('NFD'))), 'english');
 });
 
 test('an age hides games above it', () => {

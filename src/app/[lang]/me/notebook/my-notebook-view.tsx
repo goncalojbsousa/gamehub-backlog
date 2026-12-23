@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * `/me/notebook` · Sổ tay học tập (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md): what the player met
+ * `/me/notebook` · Sổ tay học tập (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md): what the player met
  * in the games, by game. A book to look back in: no count to fill, no dot, nothing to claim.
  * A guest's book is on this device; an account's is the device and the server together. The words come
  * from src/data/learn (approved by Game9K, own and studio games alike), never from the game's frame.
@@ -22,7 +22,7 @@ import { gameNotes } from '@/src/lib/learn/catalog';
 import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn/notes';
 import type { NoteText, Words } from '@/src/lib/learn/standard';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
-import { useNotebookCopy } from './copy';
+import { useChipAskCopy } from '@/src/components/chip-ask/copy';
 
 /** Looking back on a spaced schedule (doc 100), after the notebook itself. */
 const ReviewCard = dynamic(() => import('@/src/components/study/review-card').then((m) => m.ReviewCard), { ssr: false });
@@ -61,7 +61,7 @@ async function chaptersOf(book: NoteBook): Promise<Chapter[]> {
 
 export function MyNotebookView() {
     const { t } = useLanguage();
-    const c = useNotebookCopy();
+    const c = useChipAskCopy().study;
     const identity = useOptionalPlayer()?.identity ?? null;
     const [chapters, setChapters] = useState<Chapter[] | null>(null);
     const [offline, setOffline] = useState(false);
@@ -125,7 +125,7 @@ export function MyNotebookView() {
 
 function GameChapter({ chapter: { game, studio, subject, tips, found } }: { chapter: Chapter }) {
     const { t } = useLanguage();
-    const c = useNotebookCopy();
+    const c = useChipAskCopy().study;
     const title = gameTitle(game, t);
     const id = `notes-${game.id}`;
     return (
@@ -153,7 +153,7 @@ function GameChapter({ chapter: { game, studio, subject, tips, found } }: { chap
 }
 
 function NoteList({ heading, notes }: { heading: string; notes: NoteText[] }) {
-    const c = useNotebookCopy();
+    const c = useChipAskCopy().study;
     if (!notes.length) return null;
     const grid = 'grid gap-3 sm:grid-cols-2 xl:grid-cols-3';
     const row = (n: NoteText) => <Note key={n.id} note={n} />;

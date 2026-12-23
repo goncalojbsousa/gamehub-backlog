@@ -1965,6 +1965,8 @@ const ja: Catalogue = {
         "今週の人気",
     "skills.title":
         "スキルプロフィール",
+    "learn.title":
+        "まなびノート",
     "skills.intro":
         "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
     "skills.thisDevice":
@@ -6664,8 +6666,6 @@ const ja: Catalogue = {
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
     "edu.chip":
         "学べる",
-    "learn.title":
-        "まなびノート",
     "friends.remove.title":
         "グループから外す",
     "friends.remove.hint":

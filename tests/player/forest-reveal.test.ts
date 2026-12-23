@@ -70,7 +70,8 @@ test('the page loads the SDK first and stays far under 1 MB', () => {
     const files = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 150_000, `${raw} bytes raw`);
+    // 150 kB until G9K.learn joined the shared SDK (23/12/2026, +0.9 kB raw); what travels is the gzip line below.
+    assert.ok(raw < 155_000, `${raw} bytes raw`);
     assert.ok(gz < 50_000, `${gz} bytes gzip`);
 });
 

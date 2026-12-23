@@ -1,6 +1,6 @@
 # 100 · Chip hướng dẫn học ở /search và Game Plan
 
-Ngày 23/12/2026. **Trạng thái: xong trên nhánh `claude/chip-search-learning-plan`, chờ chủ dự án duyệt ảnh.** Không có migration. Dựa trên [nghiên cứu chuẩn học tập](../research/game-plan-chuan-hoc-tap-2026-12.md) và [Sổ tay học tập](97-chip-goi-y-va-so-tay-hoc-tap.md) (PR #364).
+Ngày 23/12/2026. **Trạng thái: xong trên nhánh `claude/chip-search-learning-plan`, chờ chủ dự án duyệt ảnh.** Không có migration. Dựa trên [nghiên cứu chuẩn học tập](../research/game-plan-chuan-hoc-tap-2026-12.md) và [Sổ tay học tập](101-chip-goi-y-va-so-tay-hoc-tap.md) (PR #364).
 
 **Chủ dự án (23/12/2026):** "Phần tìm kiếm và tạo ra game plan thì phải có chip đứng ở đây hướng dẫn. Hãy tìm các open source code trên thế giới để tạo game plan cho đúng chuẩn học tập và kết hợp với sổ tay học tập với Chip"
 

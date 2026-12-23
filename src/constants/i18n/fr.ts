@@ -1965,6 +1965,8 @@ const fr: Catalogue = {
         "Les plus joués cette semaine",
     "skills.title":
         "Profil de compétences",
+    "learn.title":
+        "Carnet d’apprentissage",
     "skills.intro":
         "Chaque semaine, vos meilleurs scores sont comparés à tous ceux qui ont joué aux mêmes jeux ces 28 derniers jours, sur une échelle de 0 à 100. Il n'y a pas de score global.",
     "skills.thisDevice":
@@ -6664,8 +6666,6 @@ const fr: Catalogue = {
         "Jeux éducatifs gratuits dans le navigateur : corps humain, chimie, biologie et maths. Rien à installer.",
     "edu.chip":
         "Éducatifs",
-    "learn.title":
-        "Carnet d’apprentissage",
     "friends.remove.title":
         "Retirer du groupe",
     "friends.remove.hint":

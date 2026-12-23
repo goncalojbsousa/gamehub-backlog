@@ -1,12 +1,12 @@
 'use client';
 
 /**
- * "Sổ tay học tập" for studios (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md §4): what g9k-notes.json looks
+ * "Sổ tay học tập" for studios (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md §4): what g9k-notes.json looks
  * like, the one SDK call, and a checker that runs in this page. The pasted text goes nowhere.
  */
 import { useState } from 'react';
 import { checkNotes, NOTE_LIMITS, NOTES_FILE, NOTES_VERSION } from '@/src/lib/learn/standard';
-import { useStudyNotesCopy } from './copy';
+import { usePlaygroundCopy } from '../copy';
 import { card, input, primary, secondary } from '../shared';
 
 const SAMPLE = JSON.stringify(
@@ -33,7 +33,7 @@ const LIMITS: Record<string, number> = { version: NOTES_VERSION, max: NOTE_LIMIT
 const limits = (line: string) => line.replace(/\{(\w+)\}/g, (_, k: string) => String(LIMITS[k]));
 
 export function StudyNotes() {
-    const c = useStudyNotesCopy();
+    const c = usePlaygroundCopy().studyNotes;
     const [text, setText] = useState('');
     const [report, setReport] = useState<ReturnType<typeof checkNotes> | null>(null);
     const [copied, setCopied] = useState(false);
