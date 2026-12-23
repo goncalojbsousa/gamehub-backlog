@@ -50,7 +50,7 @@ Thẻ ở lộ trình và ở đầu `/me/notebook`. Người chơi tự kể tr
 - Trên máy: kho `meta` của IndexedDB, khoá `review:<playerId>`, đi theo sổ khi đăng nhập và xoá cùng sổ khi đăng xuất.
 - Lên tài khoản: sự kiện mới `learn_review` `{ gameSlug, note, step }` qua outbox vào `TrackEvent` sẵn có, giống `learn_note`. `step` là mốc ôn hiện tại. **Không cần migration.**
 - Không gửi câu trả lời hay điểm. Từ `step` có thể suy ra mục nào vừa được đưa về mốc đầu.
-- **Cần chủ dự án biết:** đây là một loại sự kiện mới, gửi cho cả khách và trẻ em như `learn_note`. Muốn chỉ lưu trên máy thì bỏ một dòng `record` trong `keepReview()`, đổi lại lịch ôn không theo sang máy khác.
+- **Quyết định 23/12/2026:** chủ dự án chọn đồng bộ lịch ôn (phiên điều phối chuyển lời). `learn_review` gửi qua outbox cho mọi người chơi, kể cả khách và trẻ em, như `learn_note`; không bao giờ gửi câu trả lời hay điểm.
 
 ## 6. Test
 
