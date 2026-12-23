@@ -6682,6 +6682,8 @@ const it: Catalogue = {
         "Chip e la squadra dei globuli bianchi",
     "owngame.g9k-organ-tank.title":
         "Chip e il carro armato piccolissimo",
+    "owngame.g9k-river-crossing.title":
+        "Chip attraversa il fiume",
 };
 
 export default it;

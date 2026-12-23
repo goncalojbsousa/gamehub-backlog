@@ -6682,6 +6682,8 @@ const hi: Catalogue = {
         "Chip और श्वेत कोशिका टीम",
     "owngame.g9k-organ-tank.title":
         "Chip और नन्हा टैंक",
+    "owngame.g9k-river-crossing.title":
+        "Chip की नाव, नदी पार",
 };
 
 export default hi;

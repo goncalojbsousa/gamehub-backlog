@@ -6682,6 +6682,8 @@ const ko: Catalogue = {
         "Chip과 백혈구 팀",
     "owngame.g9k-organ-tank.title":
         "Chip과 꼬마 탱크",
+    "owngame.g9k-river-crossing.title":
+        "Chip과 강 건너기",
 };
 
 export default ko;

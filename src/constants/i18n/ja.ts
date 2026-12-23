@@ -6682,6 +6682,8 @@ const ja: Catalogue = {
         "Chip と白血球チーム",
     "owngame.g9k-organ-tank.title":
         "Chip とちびっこ戦車",
+    "owngame.g9k-river-crossing.title":
+        "Chip の川わたり",
 };
 
 export default ja;

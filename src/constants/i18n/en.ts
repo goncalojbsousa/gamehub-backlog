@@ -6682,6 +6682,8 @@ const en: Catalogue = {
         "Chip and the White Cell Team",
     "owngame.g9k-organ-tank.title":
         "Chip and the Tiny Tank",
+    "owngame.g9k-river-crossing.title":
+        "Chip’s River Ferry",
 };
 
 export default en;

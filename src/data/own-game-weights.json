@@ -202,5 +202,11 @@
         "webgl": false,
         "fps": 45,
         "slow": 2
+    },
+    "g9k-river-crossing": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
     }
 }

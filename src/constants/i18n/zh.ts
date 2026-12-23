@@ -6682,6 +6682,8 @@ const zh: Catalogue = {
         "Chip 与白细胞小队",
     "owngame.g9k-organ-tank.title":
         "Chip 与迷你坦克",
+    "owngame.g9k-river-crossing.title":
+        "Chip 渡河记",
 };
 
 export default zh;
