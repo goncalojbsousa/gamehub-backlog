@@ -57,7 +57,8 @@ const BUDGETS = {
     // with Chip Du Lịch Trong Bụng it measured 175.1, and four more own games are queued.
     '/chip/page': 178,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
-    '/chip/home/page': 175,
+    // Raised 175 → 176 (23/12/2026): main measured 174.99 after Chip Hoà Nhạc; the same code in another chunk order gave 175.04.
+    '/chip/home/page': 176,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
