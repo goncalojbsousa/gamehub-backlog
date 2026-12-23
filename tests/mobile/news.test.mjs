@@ -68,6 +68,9 @@ for (const engine of ENGINES) {
                 if (r.resourceType() === 'script' && !r.url().startsWith(BASE)) outside.push(r.url());
             });
             await page.route('**/api/player/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+            // An empty 200 is no answer /me ever gives: from 19:00 in Vietnam the daily reminder reads it and the page broke.
+            await page.route('**/api/player/me', (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+            await page.clock.setFixedTime(new Date('2026-12-23T19:30:00+07:00'));
             await page.route('**/api/share', (r) => {
                 sent.push(r.request().postDataJSON());
                 return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });

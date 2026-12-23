@@ -120,8 +120,10 @@ Gộp vào một migration:
 | `npm run test:db`, `npm run test:schema` | Đạt | Đạt |
 | `npm run test:player` | 1.597 bài: 1.594 đạt, 1 bỏ qua, 2 đỏ do biến `NEXTAUTH_URL` của lần chạy; bỏ biến thì đạt | 1.619 bài (đã gộp #353): 1.617 đạt, 2 `todo` (H-2, H-3) |
 | `npm run build`, `npm run perf:budget` | Đạt | Đạt |
-| `npm run test:mobile` (Chromium) | 389 bài: 383 đạt, 3 bỏ qua, 3 đỏ ở bộ mẫu khởi đầu do bản sao dùng để chạy thiếu `public/kits` | Đang chạy, xem CI của PR |
-| WebKit | Máy này không có | Đang chạy trên CI |
+| `npm run test:mobile` (Chromium) | 389 bài: 383 đạt, 3 bỏ qua, 3 đỏ ở bộ mẫu khởi đầu do bản sao dùng để chạy thiếu `public/kits` | 392 bài: 388 đạt, 3 bỏ qua, 1 đỏ (`news.test.mjs`, đã sửa, xem dưới) |
+| WebKit | Máy này không có | Chạy trên CI của PR #357 |
+
+`tests/mobile/news.test.mjs` đỏ mỗi ngày từ 19:00 giờ VN, trên cả `main`: test trả `{}` cho `/api/player/me` nên banner nhắc thử thách làm hỏng trang. Máy chủ thật luôn trả đủ trường nên người chơi không gặp. Đã sửa phần giả trong test và cố định giờ 19:30.
 
 Test mới: `tests/player/logic-audit.test.ts`, `tests/player/logic-audit-db.test.ts` (PGlite), `tests/mobile/logic-audit.test.mjs` (Playwright; cả ba bài đỏ trên bản cũ).
 
