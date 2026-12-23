@@ -16,7 +16,8 @@ test('the selection is small, real and shown whole', () => {
     const known = new Set(allPlayComboGames.map((g) => g.id));
     assert.deepEqual((selection as string[]).filter((id) => !known.has(id)), []);
     assert.equal(new Set(selection).size, selection.length);
-    // "about 300" is what /about, /parents and /play say. 370: room for own games; the owner approved ten learning games on 23/12/2026 (361 with the music hall and the English hunt).
+    // "about 300" is what /about, /parents and /play say. 360: room for own games such as Gấp chuỗi (351 on 17/12/2026).
+    // 370 (23/12/2026): the owner adds ten learning games of our own; Đoàn Tàu Thời Gian is number 361.
     assert.ok(playComboGames.length >= 250 && playComboGames.length <= 370, String(playComboGames.length));
     for (const id of selection as string[]) assert.ok(isSelectedGame(id), id);
 });

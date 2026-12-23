@@ -6730,6 +6730,8 @@ const fr: Catalogue = {
         "Le concert de Chip",
     "edu.subject.music":
         "Musique",
+    "owngame.g9k-winter-bells.title":
+        "Chip sonne les cloches d’hiver",
     "owngame.g9k-english-hunt.title":
         "Chip cherche en anglais",
     "edu.subject.language":

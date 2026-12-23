@@ -6730,6 +6730,8 @@ const hi: Catalogue = {
         "Chip का संगीत मंच",
     "edu.subject.music":
         "संगीत",
+    "owngame.g9k-winter-bells.title":
+        "Chip की सर्दियों की घंटियाँ",
     "owngame.g9k-english-hunt.title":
         "Chip की अंग्रेज़ी खोज",
     "edu.subject.language":

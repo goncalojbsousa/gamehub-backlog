@@ -6730,6 +6730,8 @@ const ko: Catalogue = {
         "Chip의 음악회",
     "edu.subject.music":
         "음악",
+    "owngame.g9k-winter-bells.title":
+        "Chip의 겨울밤 종소리",
     "owngame.g9k-english-hunt.title":
         "Chip의 영어 찾기",
     "edu.subject.language":
