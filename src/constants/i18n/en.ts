@@ -2704,7 +2704,7 @@ const en: Catalogue = {
     "finder.title":
         "What do you feel like playing?",
     "finder.lead":
-        "Type it like a message: how many minutes you have, who you're playing with, calm or intense. The finder picks from the hand-picked library and says why.",
+        "Type it like a message: how many minutes you have, who you're playing with, calm or intense. Chip picks from the hand-picked library and says why.",
     "finder.example1":
         "I have 5 minutes, something relaxing",
     "finder.example2":
@@ -2766,7 +2766,7 @@ const en: Catalogue = {
     "finder.you":
         "You",
     "finder.bot":
-        "Game finder",
+        "Chip",
     "finder.understood":
         "Here's what I understood:",
     "finder.found":
@@ -5855,7 +5855,7 @@ const en: Catalogue = {
     "snowShow.label":
         "Chip plows the snow on Game9K",
     "search.finderLine":
-        "The finder picked a few games for you below.",
+        "Chip picked a few games for you below.",
     "guestAge.title":
         "How old are you?",
     "guestAge.local":
@@ -6710,6 +6710,30 @@ const en: Catalogue = {
         "Chip is the fox navigator of Game9K. Good to know for parents:\n• Chip is a cartoon character, not a real person, and sends no private messages.\n• Under-18s and guests who are not signed in ask Chip about a game with ready-made questions. Words typed into the game finder are read only on Game9K’s own server and are not sent outside.\n• There is no chat and there are no private messages between people.\n• No card games, gambling or loot boxes. Players who say they are under 18: at most 60 minutes per game and 180 minutes a day.\nToday’s article: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Tap to play 👉 {link}",
+    "finder.say.subject.physics":
+        "Physics",
+    "finder.say.subject.chemistry":
+        "Chemistry",
+    "finder.say.subject.biology":
+        "Biology",
+    "finder.say.subject.health":
+        "Human body",
+    "finder.say.subject.geography":
+        "Geography",
+    "finder.say.subject.history":
+        "History",
+    "finder.say.subject.coding":
+        "Coding",
+    "finder.say.subject.music":
+        "Music",
+    "finder.say.subject.astronomy":
+        "Astronomy",
+    "finder.say.subject.energy":
+        "Renewable energy",
+    "finder.ask.subject":
+        "What would you like to learn?",
+    "finder.group.subject":
+        "Subject",
 };
 
 export default en;

@@ -125,9 +125,9 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
 
     const handleFormSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const sanitizedTerm = sanitizeInput(searchTerm);
+        const sanitizedTerm = sanitizeInput(searchTerm).trim();
         if (sanitizedTerm.length >= 1) {
-            router.push(`/search?term=${sanitizedTerm}`);
+            router.push(`/search?term=${encodeURIComponent(sanitizedTerm)}`);
         }
     };
 
@@ -183,9 +183,12 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                                         setIsDropdownOpen(false);
                                         router.push(`/search?term=${encodeURIComponent(sanitizeInput(searchTerm))}`);
                                     }}
-                                    className="w-full min-h-[44px] rounded-lg bg-color_reverse_sec px-4 py-2 text-left text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
+                                    className="flex w-full min-h-[44px] items-center gap-2 rounded-lg bg-color_reverse_sec px-3 py-1 text-left text-sm font-medium text-color_main transition duration-200 hover:bg-color_reverse focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text"
                                 >
-                                    {t('search.plan.badge')}
+                                    {/* Chip stands where a plan is made; the drawing loads only with this row. */}
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img src="/brand/chip-fox/chip-point.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
+                                    <span className="min-w-0">{t('search.plan.badge')}</span>
                                 </button>
                             </div>
                         )}
@@ -207,7 +210,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
                                 <LoadingIndicator />
                             ) : (
                                 <>
-                                    <NoResults searchTerm={sanitizeInput(searchTerm)} />
+                                    <NoResults searchTerm={sanitizeInput(searchTerm).trim()} />
                                     <ViewMoreButton searchTerm={sanitizeInput(searchTerm)} />
                                 </>
                             )}

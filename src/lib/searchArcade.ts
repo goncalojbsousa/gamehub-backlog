@@ -3,6 +3,8 @@ import { playComboGames } from '@/src/data/playcombo-games';
 import { matchText, type PlayComboGame } from '@/src/data/playcombo';
 import { WORDS } from '@/src/lib/arcadeWords';
 import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
+import { readAsk } from '@/src/lib/search/ask';
+import { subjectGames, subjectOf } from '@/src/lib/learn/subjects';
 import { isUnverifiedLoreQuery } from '@/src/lib/search/lore';
 
 /**
@@ -99,8 +101,17 @@ export function searchArcadeGames(query: string, limit = PAGE_ARCADE_LIMIT): Pla
         hits.push({ game, rank });
     }
 
-    if (!hits.length && needle.length >= 4) {
-        const typed = needle.split(' ').filter((w) => w.length >= 4);
+    // "học vật lý", "game học anh": a subject, not a title. Its games, or none when none teaches it.
+    if (!hits.length || /^(hoc|on|mon) /.test(asked)) {
+        const subject = subjectOf(readAsk(query));
+        const teaching = subject ? subjectGames(subject).flatMap((id) => index.find((g) => g.game.id === id)?.game ?? []) : [];
+        if (teaching.length) return teaching.slice(0, limit);
+        if (!hits.length && subject) return [];
+    }
+
+    // The word "game" itself is no title: "game học anh" once found every title with "Game" in it.
+    if (!hits.length && asked.length >= 4) {
+        const typed = asked.split(' ').filter((w) => w.length >= 4);
         const close = (word: string, words: string) => words.split(' ').some((w) => w.length >= 4 && near(word, w, word.length >= 8 ? 2 : 1));
         for (const { game, titleWords } of index) {
             if (typed.length && typed.every((w) => close(w, titleWords))) hits.push({ game, rank: RANK.typo });

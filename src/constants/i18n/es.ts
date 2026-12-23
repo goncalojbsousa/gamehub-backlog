@@ -2704,7 +2704,7 @@ const es: Catalogue = {
     "finder.title":
         "¿Qué te apetece jugar hoy?",
     "finder.lead":
-        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. El buscador elige de la biblioteca seleccionada y dice por qué.",
+        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. Chip elige de la biblioteca seleccionada y dice por qué.",
     "finder.example1":
         "Tengo 5 minutos, algo relajante",
     "finder.example2":
@@ -2766,7 +2766,7 @@ const es: Catalogue = {
     "finder.you":
         "Tú",
     "finder.bot":
-        "Buscador de juegos",
+        "Chip",
     "finder.understood":
         "Esto es lo que entendí:",
     "finder.found":
@@ -5855,7 +5855,7 @@ const es: Catalogue = {
     "snowShow.label":
         "Chip quita la nieve en Game9K",
     "search.finderLine":
-        "El buscador eligió algunos juegos para ti abajo.",
+        "Chip eligió algunos juegos para ti abajo.",
     "guestAge.title":
         "¿Cuántos años tienes?",
     "guestAge.local":
@@ -6710,6 +6710,30 @@ const es: Catalogue = {
         "Chip es el zorro navegante de Game9K. Para tranquilidad de los padres:\n• Chip es un personaje de dibujos, no una persona real, y no envía mensajes privados.\n• Los menores de 18 años y los invitados sin sesión preguntan a Chip sobre un juego con preguntas preparadas. Lo que se escribe en el buscador de juegos se lee solo en el servidor de Game9K y no se envía fuera.\n• No hay chat ni mensajes privados entre personas.\n• Sin juegos de cartas, apuestas ni cajas sorpresa. Si se indica una edad menor de 18: máximo 60 minutos por juego y 180 minutos al día.\nArtículo de hoy: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Toca y juega 👉 {link}",
+    "finder.say.subject.physics":
+        "Física",
+    "finder.say.subject.chemistry":
+        "Química",
+    "finder.say.subject.biology":
+        "Biología",
+    "finder.say.subject.health":
+        "Cuerpo humano",
+    "finder.say.subject.geography":
+        "Geografía",
+    "finder.say.subject.history":
+        "Historia",
+    "finder.say.subject.coding":
+        "Programación",
+    "finder.say.subject.music":
+        "Música",
+    "finder.say.subject.astronomy":
+        "Astronomía",
+    "finder.say.subject.energy":
+        "Energía",
+    "finder.ask.subject":
+        "¿Qué quieres aprender?",
+    "finder.group.subject":
+        "Materia",
 };
 
 export default es;

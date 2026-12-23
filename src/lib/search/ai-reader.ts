@@ -1,7 +1,7 @@
 import 'server-only';
 import '@/src/lib/zod-jitless';
 import { z } from 'zod';
-import { ASK_VALUES, emptyAsk, type Ask, type AskValue, type Genre, type Skill } from './ask';
+import { ASK_VALUES, emptyAsk, type Ask, type AskSubject, type AskValue, type Genre, type Skill } from './ask';
 import type { Provider } from './finder-model';
 import { askModel, provider } from '@/src/lib/ai/provider';
 
@@ -52,9 +52,10 @@ values: only what the message says or clearly implies, from this list:
 - company.solo: says outright they play alone, by themselves, single player
 - company.kid: for a child, or a parent choosing for a child
 - skill.MEMORY, skill.LOGIC, skill.MATH, skill.LANGUAGE (words, English, spelling), skill.REFLEX, skill.CREATIVITY (dress-up, decorating, drawing, cooking)
+- subject.physics, subject.chemistry, subject.biology (animals, plants, cells), subject.health (the human body), subject.geography (maps, countries, flags), subject.history, subject.coding, subject.music, subject.astronomy, subject.energy: wants to learn that school subject. English is skill.LANGUAGE and maths is skill.MATH
 - path.on: asks for a plan, a step-by-step session, a learning path, practice over time
 - genre.racing (cars, motorbikes, driving), genre.shooter (shooting: "bắn nhau", "bắn súng", bubbles, tanks, targets), genre.action (fighting, ninja, battles), genre.sports (football, basketball...), genre.adventure (platform, running, exploring)
-At most one value per facet (mood, time, company, skill), but several genre values when the message names several kinds ("thích đua xe với bắn nhau" is genre.racing and genre.shooter: "với" there joins two kinds, it does not mean playing with someone). An empty list is fine.
+At most one value per facet (mood, time, company, skill, subject), but several genre values when the message names several kinds ("thích đua xe với bắn nhau" is genre.racing and genre.shooter: "với" there joins two kinds, it does not mean playing with someone). An empty list is fine.
 
 age: the child's or player's age when the message states one, else null.
 
@@ -77,6 +78,7 @@ function toReading(out: z.infer<typeof Reading>): AiReading {
         else if (facet === 'time' && !read.time) read.time = value as Ask['time'];
         else if (facet === 'company' && !read.company) read.company = value as Ask['company'];
         else if (facet === 'skill' && !read.skill) read.skill = value as Skill;
+        else if (facet === 'subject' && !read.subject) read.subject = value as AskSubject;
         else if (facet === 'path') read.path = true;
     }
     if (out.age !== null && out.age >= 2 && out.age <= 17) read.age = out.age;

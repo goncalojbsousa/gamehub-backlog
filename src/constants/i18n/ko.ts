@@ -2704,7 +2704,7 @@ const ko: Catalogue = {
     "finder.title":
         "오늘은 뭘 하고 싶어요?",
     "finder.lead":
-        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
+        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. Chip이 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
     "finder.example1":
         "5분 있어요, 잔잔한 거",
     "finder.example2":
@@ -2766,7 +2766,7 @@ const ko: Catalogue = {
     "finder.you":
         "나",
     "finder.bot":
-        "게임 찾기 도우미",
+        "Chip",
     "finder.understood":
         "이렇게 이해했어요:",
     "finder.found":
@@ -5855,7 +5855,7 @@ const ko: Catalogue = {
     "snowShow.label":
         "Chip이 Game9K의 눈을 치워요",
     "search.finderLine":
-        "아래에 도우미가 고른 게임이 있어요.",
+        "아래에 Chip이 고른 게임이 있어요.",
     "guestAge.title":
         "몇 살이에요?",
     "guestAge.local":
@@ -6710,6 +6710,30 @@ const ko: Catalogue = {
         "Chip은 Game9K의 여우 길잡이예요. 부모님도 안심하세요:\n• Chip은 만화 캐릭터이고 실제 사람이 아니며, 개인 메시지를 보내지 않아요.\n• 18세 미만과 로그인하지 않은 손님은 준비된 질문으로만 Chip에게 게임에 대해 물어봐요. 게임 찾기에 입력한 글은 Game9K 서버에서만 읽고 외부로 보내지 않아요.\n• 사람들 사이의 채팅이나 개인 메시지는 없어요.\n• 카드 게임, 도박, 확률형 상자가 없어요. 18세 미만이라고 알린 경우 게임당 최대 60분, 하루 최대 180분이에요.\n오늘의 글: {title} – {link}",
     "news.intro.7":
         "{game}: {line} 누르면 바로 플레이 👉 {link}",
+    "finder.say.subject.physics":
+        "물리",
+    "finder.say.subject.chemistry":
+        "화학",
+    "finder.say.subject.biology":
+        "생물",
+    "finder.say.subject.health":
+        "우리 몸",
+    "finder.say.subject.geography":
+        "지리",
+    "finder.say.subject.history":
+        "역사",
+    "finder.say.subject.coding":
+        "코딩",
+    "finder.say.subject.music":
+        "음악",
+    "finder.say.subject.astronomy":
+        "천문",
+    "finder.say.subject.energy":
+        "에너지",
+    "finder.ask.subject":
+        "어떤 과목을 배우고 싶어요?",
+    "finder.group.subject":
+        "과목",
 };
 
 export default ko;
