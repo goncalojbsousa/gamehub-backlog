@@ -11,6 +11,8 @@ const SIZES = [
 ];
 async function layoutOk(page, label) {
     await page.waitForTimeout(550);
+    // A slow machine may still be sliding the page in: measure where things stand, not where they pass (the clouds never stop).
+    await page.waitForFunction(() => !document.getAnimations().some((a) => a.effect?.getComputedTiming().endTime !== Infinity && a.playState === 'running'), null, { timeout: 15000 });
     const r = await page.evaluate(() => {
         const roots = !document.getElementById('veil').hidden ? ['veil'] : ['home', 'play', 'card'], all = (q) => roots.flatMap((id) => [...document.getElementById(id).querySelectorAll(q)]).filter((e) => e.offsetWidth), out = (e) => { const b = e.getBoundingClientRect(); return b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1; };
         const name = (e) => `${e.id || e.className} ${e.textContent.slice(0, 20)} ${e.offsetWidth}x${e.offsetHeight}`;
