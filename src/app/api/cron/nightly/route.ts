@@ -3,6 +3,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { runNightlyLinkCheck, type LinkRunSummary } from '@/src/lib/link-health/server';
+import { purgeOldNotes } from '@/src/lib/game-voice/notes';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
 export const dynamic = 'force-dynamic';
@@ -34,6 +35,15 @@ export async function GET(request: Request) {
         console.error('[cron/nightly] failed', error);
     }
 
+    // Doc 95: what players wrote in private about a game is deleted after 180 days.
+    let notes: number | null = null;
+    try {
+        notes = await purgeOldNotes();
+        console.info('[cron/nightly] old game notes deleted', notes);
+    } catch (error) {
+        console.error('[cron/nightly] game notes purge failed', error);
+    }
+
     // The link check never blocks the scores above, and their failure does not stop it.
     let links: LinkRunSummary | { error: string } | null = null;
     try {
@@ -46,7 +56,7 @@ export async function GET(request: Request) {
     }
 
     if (!result) return NextResponse.json({ ok: false, error: 'nightly_failed', links }, { status: 500 });
-    return NextResponse.json({ ok: true, ...result, links, ms: Date.now() - started });
+    return NextResponse.json({ ok: true, ...result, notes, links, ms: Date.now() - started });
 }
 
 /** Seconds kept free at the end for recording the results and answering. */

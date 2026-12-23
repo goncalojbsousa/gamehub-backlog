@@ -6,6 +6,7 @@
  * reads "not enough data". Charts are plain CSS: no chart library.
  */
 
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -15,6 +16,9 @@ import { StudioGate, api } from '../studio-shared';
 import { Hero, Icon, Wrap, ui } from '@/src/components/studio-ui';
 import { fill, useInsightsCopy, type InsightsCopy } from './copy';
 import { Via } from './via-section';
+
+// Doc 95 §3.2: what players tapped and wrote about the studio's games; it loads and fails on its own.
+const StudioFeedbackSection = dynamic(() => import('@/src/components/studio-feedback/studio-feedback'), { ssr: false });
 
 type State = 'loading' | 'ok' | 'age' | 'no_studio' | 'error';
 
@@ -97,6 +101,7 @@ export function InsightsView() {
                         </aside>
                     </div>
                 )}
+                {(state === 'ok' || state === 'error') && <StudioFeedbackSection />}
                 {(state === 'ok' || state === 'error') && <Via />}
             </Wrap>
         </>
