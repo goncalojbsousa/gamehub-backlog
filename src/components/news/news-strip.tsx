@@ -24,7 +24,7 @@ export function NewsStrip({ gameId = null, locale }: { gameId?: string | null; l
                     {t('nav.chip.news')} · {t('news.all')}
                 </Link>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {stripNews(gameId, COUNT).map((n) => (
                     <li key={n.no} className="min-w-0 max-sm:last:hidden">
                         <Link href={newsPath(n.slug)} className={`${CARD} flex h-full min-h-24 overflow-hidden transition hover:border-color_accent ${FOCUS}`}>
@@ -37,7 +37,7 @@ export function NewsStrip({ gameId = null, locale }: { gameId?: string | null; l
                         </Link>
                     </li>
                 ))}
-            </ul>
+            </ol>
         </section>
     );
 }

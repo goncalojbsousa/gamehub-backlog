@@ -54,7 +54,7 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
 /**
  * `playing`: under a game the founders' line stays out, so a game page shows only the game.
  * `news`: the "Bài khác của Chip" block above the footer. Left out, it is the layout's one; a game's page
- * passes its own (that game's guide first); null shows none.
+ * passes its own (that game's guide first); null shows none, as on loading screens.
  */
 export const Footer = ({ playing = false, news }: { playing?: boolean; news?: ReactNode } = {}) => {
     const { t } = useLanguage();

@@ -80,7 +80,7 @@ const ProfileLoading: React.FC = () => {
       </div>
 
       <div className="mt-16">
-        <Footer />
+        <Footer news={null} />
       </div>
     </main>
   );

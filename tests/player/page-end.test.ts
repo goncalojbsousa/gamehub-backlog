@@ -1,7 +1,7 @@
 /** "Game sức khoẻ" beside a game and "Bài khác của Chip" above every footer (owner, 23/12/2026; doc 94 §4). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { HEALTH_GAMES, RETIRED_OWN_GAMES, ownGames } from '@/src/data/own-games';
 import { NEWS, guideOf, stripNews } from '@/src/lib/news/articles';
@@ -38,4 +38,11 @@ test('the articles at the end of a page: the guide of the game first, no article
 test('the articles stay on the server: the slot and the footer import no article', () => {
     for (const file of ['src/components/news/news-slot.tsx', 'src/components/footer.tsx']) assert.doesNotMatch(read(file), /from ['"][^'"]*(lib\/news|news-strip)/, file);
     for (const file of ['src/components/news/news-strip.tsx', 'src/components/play/health-games.tsx']) assert.doesNotMatch(read(file), /^['"]use client/m, file);
+});
+
+test('loading screens leave the articles out, so they do not flash before the page', () => {
+    const files = readdirSync(path.join(ROOT, 'src'), { recursive: true, encoding: 'utf8' }).filter((f) => /(^|\/)(loading|[\w-]*skeleton)\.tsx$/.test(f));
+    const withFooter = files.filter((f) => read(`src/${f}`).includes('<Footer'));
+    assert.ok(withFooter.length >= 5);
+    for (const f of withFooter) assert.match(read(`src/${f}`), /<Footer news=\{null\} \/>/, f);
 });
