@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
@@ -8,7 +8,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
 import { EducationRail } from '@/src/components/home/education-rail';
-import type { EduSubject } from '@/src/data/education';
+import { eduPath, type EduSubject } from '@/src/data/education';
 import { GameRail } from '@/src/components/home/game-rail';
 import { ChipShipCorner } from '@/src/components/play/chip-ship/chip-ship';
 import {
@@ -131,6 +131,10 @@ export default function PlayArcade({ initial, education = [] }: { initial: Arcad
                     have actually opened a game. */}
                 <RecentlyPlayed />
 
+                {/* "Game giáo dục" (owner, 23/12/2026): right under what the player opened lately; for a new
+                    player the first row of the page. Above the chips in both cases, so nothing moves when the
+                    recent games arrive, and before "Giải đố". */}
+                <EducationRail games={education} />
 
                 {/* Category chips: the one chooser, on every screen. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">
@@ -155,6 +159,11 @@ export default function PlayArcade({ initial, education = [] }: { initial: Arcad
                         >
                             {t('play.allGames')} · {playComboCount}
                         </button>
+                        {education.length > 0 ? (
+                            <Link href={eduPath()} className="shrink-0 rounded-lg border border-border_detail bg-color_sec px-3 py-2 text-sm font-medium text-color_text transition-colors hover:bg-color_hover">
+                                {t('edu.chip')} · {education.length}
+                            </Link>
+                        ) : null}
                         {PLAYCOMBO_CATEGORIES.map((category) => {
                             const count = counts.get(category.id) ?? 0;
                             if (!count) return null;
@@ -204,22 +213,19 @@ export default function PlayArcade({ initial, education = [] }: { initial: Arcad
                     // Every category is one swipeable row, in the editorial order:
                     // a browse page of rows, not twelve walls of tiles, so the
                     // whole catalogue fits in a few screens.
-                    PLAYCOMBO_CATEGORIES.map((category, i) => {
+                    PLAYCOMBO_CATEGORIES.map((category) => {
                         const first = initial.rows[category.id] ?? [];
                         const count = counts.get(category.id) ?? 0;
                         if (!first.length) return null;
                         return (
-                            <Fragment key={category.id}>
                             <GameRail
+                                key={category.id}
                                 id={`cat-${category.id}`}
                                 title={label(category.id)}
                                 subtitle={t('play.gameCount', { count })}
                                 href={`/games?category=${category.id}`}
                                 games={first}
                             />
-                            {/* "Game giáo dục" (owner, 23/12/2026): second row, so the page still opens on games. */}
-                            {i === 0 ? <EducationRail games={education} /> : null}
-                            </Fragment>
                         );
                     })
                 )}

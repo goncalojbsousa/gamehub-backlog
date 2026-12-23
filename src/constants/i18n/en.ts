@@ -6774,6 +6774,8 @@ const en: Catalogue = {
         "These games share general knowledge, not medical advice.",
     "seo.education.description":
         "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
+    "edu.chip":
+        "Educational",
 };
 
 export default en;

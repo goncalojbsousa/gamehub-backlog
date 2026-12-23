@@ -44,9 +44,9 @@ test('the side column: the subject of the game on the page first, never that gam
     assert.ok(games.every((g) => g.description === ''), 'no description reaches the page');
 });
 
-test('the section is called "Bài viết từ Chip", "News" in English, at the same address', () => {
-    assert.equal(translations.vi['nav.chip.news'], 'Bài viết từ Chip');
-    assert.equal(translations.vi['news.all'], 'Xem tất cả Bài viết từ Chip');
+test('the section is called "Bài Viết từ Chip", "News" in English, at the same address', () => {
+    assert.equal(translations.vi['nav.chip.news'], 'Bài Viết từ Chip');
+    assert.equal(translations.vi['news.all'], 'Xem tất cả Bài Viết từ Chip');
     assert.equal(translations.en['nav.chip.news'], 'News');
     assert.equal(translations.en['news.all'], 'All News');
     for (const text of [...Object.values(translations.vi), ...NEWS.flatMap((n) => [n.vi.title, n.vi.dek, n.vi.dare])]) assert.doesNotMatch(text, /Tin của Chip|tạp chí|thông tấn|to[àa] soạn|phóng viên|thời sự/i);

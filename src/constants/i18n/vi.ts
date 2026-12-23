@@ -2412,7 +2412,7 @@ const vi = {
     "about.reason3Title":
         "Chip dẫn đường",
     "about.reason3Text":
-        "Chú cáo Chip đi cùng bạn qua các game khoa học và viết hướng dẫn chơi trong Bài viết từ Chip.",
+        "Chú cáo Chip đi cùng bạn qua các game khoa học và viết hướng dẫn chơi trong Bài Viết từ Chip.",
     "about.reason4Title":
         "Tiếng Việt, mở là chơi",
     "about.reason4Text":
@@ -6687,9 +6687,9 @@ const vi = {
     "owngame.g9k-cell-patrol.title":
         "Chip Tuần Tra Tế Bào",
     "nav.chip.news":
-        "Bài viết từ Chip",
+        "Bài Viết từ Chip",
     "seo.news.title":
-        "Bài viết từ Chip: hướng dẫn và mẹo chơi game",
+        "Bài Viết từ Chip: hướng dẫn và mẹo chơi game",
     "seo.news.description":
         "Chip kể cách chơi, mẹo lấy đủ sao và điều lý thú trong các game Game9K tự làm: tế bào, hoá học, cây lúa, tim, não. Đọc xong bấm là chơi.",
     "news.intro":
@@ -6739,7 +6739,7 @@ const vi = {
     "news.more":
         "Bài khác của Chip",
     "news.all":
-        "Xem tất cả Bài viết từ Chip",
+        "Xem tất cả Bài Viết từ Chip",
     "news.english":
         "Bài này viết bằng tiếng Việt và tiếng Anh.",
     "news.guide":
@@ -6776,6 +6776,8 @@ const vi = {
         "Game là kiến thức phổ thông, không phải lời khuyên y tế.",
     "seo.education.description":
         "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
+    "edu.chip":
+        "Giáo dục",
 };
 
 export type TranslationKey = keyof typeof vi;

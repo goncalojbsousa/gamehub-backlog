@@ -6774,6 +6774,8 @@ const zh: Catalogue = {
         "游戏提供的是科普知识，不是医疗建议。",
     "seo.education.description":
         "在浏览器中免费玩的教育游戏：人体、化学、生物和数学。无需安装，点开就玩。",
+    "edu.chip":
+        "教育",
 };
 
 export default zh;

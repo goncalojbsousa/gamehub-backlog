@@ -107,7 +107,7 @@ const BUDGETS = {
     // Raised 170 → 171 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each); with Chip Thám Tử Qua Sông
     // it measured 169.1 on a local build, and CI can read up to 1 kB more.
     '/press/page': 171,
-    // Bài viết từ Chip (doc 94): drawn on the server; an article's share buttons are its only page JavaScript, the sheet and QR load when pressed.
+    // Bài Viết từ Chip (doc 94): drawn on the server; an article's share buttons are its only page JavaScript, the sheet and QR load when pressed.
     // "Game giáo dục" (23/12/2026): drawn on the server; the game cards are its page JavaScript.
     '/games/education/page': 175,
     '/news/page': 163,

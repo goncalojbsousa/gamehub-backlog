@@ -1,4 +1,4 @@
-// Bài viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md) on phones and a laptop: "Chơi ngay" on the first screen
+// Bài Viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md) on phones and a laptop: "Chơi ngay" on the first screen
 // leads to the game, the share buttons make a counted link and need no outside script, the sheet loads only
 // when asked for, nothing scrolls sideways. With NEWS_SHOTS=<dir> it saves the screenshots for review.
 import { test } from 'node:test';

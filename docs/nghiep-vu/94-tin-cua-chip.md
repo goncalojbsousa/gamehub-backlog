@@ -1,6 +1,6 @@
-# 94 · Bài viết từ Chip (`/news`)
+# 94 · Bài Viết từ Chip (`/news`)
 
-> Từ 23/12/2026 chuyên mục có tên hiển thị **"Bài viết từ Chip"** (tiếng Anh: **"News"**), thay cho "Tin của Chip". Địa chỉ `/news` giữ nguyên. Giao diện không gọi chuyên mục là báo, tạp chí hay tin tức thời sự.
+> Từ 23/12/2026 chuyên mục có tên hiển thị **"Bài Viết từ Chip"** (tiếng Anh: **"News"**). Địa chỉ `/news` giữ nguyên. Giao diện không gọi chuyên mục là báo, tạp chí hay tin tức thời sự.
 
 Chủ dự án, 23/12/2026: cần một trang tin để Chip viết hướng dẫn chi tiết các game Game9K tự làm, tạo hứng thú cho game thủ, có nút chia sẻ nhanh lên mạng xã hội và link vào game để chơi liền.
 
@@ -54,7 +54,7 @@ Từ 23/12/2026 (chủ dự án: "phải là màu xanh hoặc màu cam để d�
 
 ### Cuối mọi trang: "Bài khác của Chip"
 
-Ngay trên chân trang của **mọi trang có chân trang** là khối "Bài khác của Chip" (`src/components/news/news-strip.tsx`) với 4 bài (điện thoại hiện 3) và nút "Xem tất cả Bài viết từ Chip" vào `/news`.
+Ngay trên chân trang của **mọi trang có chân trang** là khối "Bài khác của Chip" (`src/components/news/news-strip.tsx`) với 4 bài (điện thoại hiện 3) và nút "Xem tất cả Bài Viết từ Chip" vào `/news`.
 
 - Trang của một game: bài hướng dẫn của chính game đó đứng đầu, rồi bài cùng chủ đề, rồi bài mới nhất. Trang khác: bài mới nhất của mỗi chủ đề (`stripNews`).
 - Layout dựng khối ở máy chủ và chuyển cho `<Footer>` qua `NewsSlot`, nên bài viết không vào JavaScript của trang. Trang mới chỉ cần có `<Footer />`.
@@ -67,7 +67,8 @@ Khối này là phần nội dung cuối cùng, dưới mọi phần Sự kiện
 Chủ dự án, 23/12/2026: "Game sức khoẻ: nên là con của Game Giáo dục". Danh sách duy nhất ở `src/data/education.ts`, chia Sức khoẻ, Hoá học, Sinh học, Toán; mỗi game một môn. Game của studio có kỹ năng chính `MATH` trong GameCuration tự vào môn Toán. Dùng ở:
 
 - cột bên trang game (`education-games.tsx`): cùng môn với game đang xem đứng trước; điện thoại thì nằm dưới "Game giống thế này";
-- kệ trên trang chủ và `/play` (`education-rail.tsx`), có thẻ chọn môn;
+- kệ có thẻ chọn môn (`education-rail.tsx`): trang chủ ngay dưới "Top 10 trong kho tuyển chọn", `/play` ngay dưới "Chơi gần đây trên trang này" (người chưa chơi thì là kệ đầu tiên);
+- chip "Giáo dục" đứng trước "Giải đố" ở hàng danh mục của hai trang đó;
 - trang danh sách `/games/education` và `/games/education/<môn>`.
 
 Thiên văn chưa có game trên kệ nên thẻ "Thiên văn" mở Phòng thí nghiệm quỹ đạo của Hành trình. Có game thật thì thêm môn vào `EDU_SUBJECTS`.
@@ -97,7 +98,7 @@ Test tự kiểm: game có thật, link Chơi ngay đúng, đủ ảnh, ảnh ch
 
 ## 6. Tình trạng các bài
 
-- **Đăng (bài ra mắt và 3 bài mẫu):** Chip ra mắt Tin của Chip, Chip Thám Tử Qua Sông, Chip Và Đội Bạch Cầu, Chip Ghép Phân Tử.
+- **Đăng (bài ra mắt và 3 bài mẫu):** Chip ra mắt Bài Viết từ Chip, Chip Thám Tử Qua Sông, Chip Và Đội Bạch Cầu, Chip Ghép Phân Tử.
 - **Đã hoàn thiện, chờ duyệt ảnh ở PR #340 (5 bài):** Chip Tuần Tra Tế Bào, Chip Và Xe Tăng Tí Hon, Chip Hoà Cùng Nhịp Đập, Chip Nối Đường Thần Kinh, Chip Du Lịch Trong Bụng. Mỗi bài có ba ảnh trong game.
 - **Đã hoàn thiện, đã duyệt ảnh, ở PR #339 (5 bài):** Chip Soi Giọt Nước Màu, Chip Thăm Tế Bào Lá, Chip Trồng Vườn Đậu, Chip Chăm Ruộng Lúa, Chip Nối Mạch Carbon. Mỗi bài ba ảnh; lượt đầu của từng game đã chơi tới đủ 30 sao bằng Playwright.
 - **Chưa viết:** Tính nhẩm 60 giây, Ghép số 2048, Xe ủi tuyết, Đấu pháo tuyết, Mê cung Giáng Sinh, Xây tháp, Bắn sao trong vòng tròn, Sudoku 4 mức, Ô ăn quan, Cờ caro, Cờ vua 3D, Cờ vua Thang Đấu, Dò mìn, Gấp chuỗi, Chip Giao Hàng, Chip Taxi Xếp Xe, Chip Tô Rừng, Chip Tranh Ô Số.

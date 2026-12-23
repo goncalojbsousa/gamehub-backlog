@@ -32,7 +32,7 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
             .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
             .map((e) => `/events/sky/${e.id}`);
         const paths = [...SITEMAP_PAGES, ...EDU_SUBJECTS.map((s) => eduPath(s)), ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...JAMS.map(jamPath), ...astro];
-        // Bài viết từ Chip: each article in the two languages it is written in, with its picture.
+        // Bài Viết từ Chip: each article in the two languages it is written in, with its picture.
         const news = NEWS.map((n) => ({ loc: absoluteUrl(newsPath(n.slug)), lastmod: n.date.slice(0, 10), images: [absoluteUrl(newsCover(n))], only: NEWS_LOCALES }));
         return [...paths.filter((p) => !isPrivatePath(p)).map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), ...news];
     }

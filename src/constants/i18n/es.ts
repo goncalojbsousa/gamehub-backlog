@@ -6774,6 +6774,8 @@ const es: Catalogue = {
         "Los juegos ofrecen conocimientos generales, no consejos médicos.",
     "seo.education.description":
         "Juegos educativos gratis en el navegador: cuerpo humano, química, biología y matemáticas. Sin instalar nada.",
+    "edu.chip":
+        "Educativos",
 };
 
 export default es;

@@ -6774,6 +6774,8 @@ const ko: Catalogue = {
         "게임은 일반 상식이며 의학적 조언이 아닙니다.",
     "seo.education.description":
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
+    "edu.chip":
+        "교육",
 };
 
 export default ko;

@@ -6774,6 +6774,8 @@ const ja: Catalogue = {
         "ゲームの内容は一般的な知識で、医学的な助言ではありません。",
     "seo.education.description":
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
+    "edu.chip":
+        "学べる",
 };
 
 export default ja;

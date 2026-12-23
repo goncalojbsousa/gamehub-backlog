@@ -28,7 +28,7 @@ Nhánh `claude/chip-menu`. Không có SQL. Không có trang mới, không có đ
 
 **Cập nhật 22/12/2026** (tài liệu 75, chờ duyệt): thêm trang **Trạm** 🚀 (`/chip/station`) sau Garage, nên menu có bảy mục và thanh tab có năm trang.
 
-**Cập nhật 23/12/2026** (tài liệu 94, chờ duyệt): thêm link **Tin của Chip** 📰 (`/news`) sau Họ nhà Cún. Menu có tám mục; thanh tab trên `/chip/*` không đổi.
+**Cập nhật 23/12/2026** (tài liệu 94, chờ duyệt): thêm link **Bài Viết từ Chip** 📰 (`/news`) sau Họ nhà Cún. Menu có tám mục; thanh tab trên `/chip/*` không đổi.
 
 Không đưa vào menu:
 

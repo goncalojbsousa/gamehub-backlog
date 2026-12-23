@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pictures of Bài viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md):
+ * Pictures of Bài Viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md):
  *
  *   node --import tsx tools/news/build-images.mjs [slug ...]
  *
@@ -55,7 +55,7 @@ async function draw(width, height, html) {
 }
 
 for (const n of todo) {
-    for (const [lang, words, label] of [['vi', n.vi, 'Bài viết từ Chip'], ['en', n.en, 'News']]) {
+    for (const [lang, words, label] of [['vi', n.vi, 'Bài Viết từ Chip'], ['en', n.en, 'News']]) {
         const { title } = words;
         const art = n.game
             ? `<img src="${cover(pictureName(n))}" style="position:absolute;right:0;top:0;width:700px;height:630px;object-fit:cover;object-position:${n.chipOnCover === 'left' ? 100 : 50}% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 34%)">`

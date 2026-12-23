@@ -126,6 +126,14 @@ test('"Game giáo dục" on the home and /play: chips choose a subject, only the
         for (const at of ['/', '/play']) {
             await open(page, at);
             const rail = page.getByTestId('education-rail');
+            const order = await page.evaluate(() => {
+                const y = (s) => document.querySelector(s)?.getBoundingClientRect().top;
+                const chips = [...document.querySelectorAll('nav a, nav button')].filter((e) => e.getClientRects().length).map((e) => e.textContent.trim());
+                return { rail: y('[data-testid=education-rail]'), top10: y('[aria-labelledby=rail-top10]'), together: y('[aria-labelledby=rail-together]'), puzzle: y('[aria-labelledby=rail-cat-puzzle]'), edu: chips.findIndex((c) => /Giáo dục( · \d+)?$/.test(c)), puzzleChip: chips.findIndex((c) => /Giải đố( · \d+)?$/.test(c)) };
+            });
+            if (at === '/') assert.ok(order.top10 < order.rail && order.rail < order.together, 'home: right under the top 10');
+            else assert.ok(order.rail < order.puzzle, '/play: before "Giải đố"');
+            assert.ok(order.edu >= 0 && order.edu === order.puzzleChip - 1, `${at}: the chip right before "Giải đố"`);
             await rail.scrollIntoViewIfNeeded();
             const chips = rail.getByRole('group').locator('button, a');
             assert.equal(await chips.count(), 6);

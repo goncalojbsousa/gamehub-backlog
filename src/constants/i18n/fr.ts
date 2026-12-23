@@ -6774,6 +6774,8 @@ const fr: Catalogue = {
         "Ces jeux donnent des connaissances générales, pas un avis médical.",
     "seo.education.description":
         "Jeux éducatifs gratuits dans le navigateur : corps humain, chimie, biologie et maths. Rien à installer.",
+    "edu.chip":
+        "Éducatifs",
 };
 
 export default fr;

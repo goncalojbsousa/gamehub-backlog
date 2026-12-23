@@ -1,5 +1,5 @@
 /**
- * Bài viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md): the articles of src/data/news/, gathered by
+ * Bài Viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md): the articles of src/data/news/, gathered by
  * tools/news/list.cjs. Server only: a 'use client' file must not reach it (tests/player/client-bundle.test.ts).
  */
 import { ownGames } from '@/src/data/own-games';

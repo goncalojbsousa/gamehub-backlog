@@ -1,4 +1,4 @@
-/** Bài viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md): every article is complete, leads into a real game and shares well. */
+/** Bài Viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md): every article is complete, leads into a real game and shares well. */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';

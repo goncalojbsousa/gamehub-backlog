@@ -137,9 +137,6 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           {/* "Mùa Giáng Sinh" (18/12 → 10/01): one strip under the first games, the page has the rest. */}
           <GroupStripLoader />
           <JourneyHomeCardLoader />
-          <Suspense>
-            <EducationRail games={education} />
-          </Suspense>
           {/* One event block: the season's games with the season's button in its header; the plain strip only when there is no row. */}
           {/* Each <Suspense> below is a point where React may pause while it wakes
               the prebuilt page up, so a phone's main thread is not held in one
@@ -153,7 +150,7 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           </Suspense>
           <div className="mb-8 sm:mb-16">
             <Suspense>
-              <HomeShelves data={shelves} lobby={lobby} daily={<HomeAsks />} />
+              <HomeShelves data={shelves} lobby={lobby} daily={<HomeAsks />} education={<EducationRail bleed games={education} />} />
             </Suspense>
           </div>
 

@@ -23,7 +23,7 @@ export async function shareGame(link: Pick<ShareView, 'gameSlug'> | null): Promi
 }
 
 export async function shareCopy(link: ShareView | null): Promise<{ title: string; description: string; gameTitle: string | null }> {
-    // An article of Bài viết từ Chip: its own title and summary.
+    // An article of Bài Viết từ Chip: its own title and summary.
     const news = sharedNews(link);
     if (news) return { title: news.vi.title, description: news.vi.dek, gameTitle: null };
     const game = await shareGame(link);

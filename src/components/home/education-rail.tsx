@@ -11,7 +11,7 @@ const CHIP = 'inline-flex min-h-11 shrink-0 items-center rounded-full border px-
 const OFF = 'border-border_detail bg-color_sec text-color_text hover:bg-color_hover';
 
 /** Kệ "Game giáo dục" of the home and /play: chips for the subjects, one swipeable row (two full rows on a laptop). */
-export function EducationRail({ games }: { games: Array<PlayComboGame & { subject: EduSubject }> }) {
+export function EducationRail({ games, bleed = false }: { games: Array<PlayComboGame & { subject: EduSubject }>; /** Phones: the rows run to the screen edge, as in GameRail. */ bleed?: boolean }) {
     const { t } = useLanguage();
     const [subject, setSubject] = useState<EduSubject | null>(null);
     if (!games.length) return null;
@@ -21,12 +21,13 @@ export function EducationRail({ games }: { games: Array<PlayComboGame & { subjec
             <GameRail
                 key={subject ?? 'all'}
                 gridOnLaptop
+                bleed={bleed}
                 id="education"
                 title={t('edu.title')}
                 href={eduPath(subject)}
                 games={subject ? games.filter((g) => g.subject === subject) : mixSubjects(games)}
             >
-                <div role="group" aria-label={t('edu.subjects')} className="mb-2 flex gap-2 overflow-x-auto scrollbar-hide sm:mb-3">
+                <div role="group" aria-label={t('edu.subjects')} className={`mb-2 flex gap-2 overflow-x-auto scrollbar-hide sm:mb-3 ${bleed ? 'max-sm:-mx-4 max-sm:px-4' : ''}`}>
                     {[null, ...EDU_SUBJECTS].map((s) => (
                         <button key={s ?? 'all'} type="button" aria-pressed={s === subject} onClick={() => setSubject(s)} className={`${CHIP} ${s === subject ? 'border-color_accent bg-color_accent text-white dark:text-background' : OFF}`}>
                             {s ? t(`edu.subject.${s}`) : t('edu.all')}

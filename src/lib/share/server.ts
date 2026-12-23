@@ -46,7 +46,7 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
         return existing.creatorPlayerId === playerId ? { ok: true, expiresAt: existing.expiresAt } : { ok: false, error: 'share.taken' };
     }
     if ((input.kind === 'CHALLENGE' || input.kind === 'RESULT') && !input.gameSlug) return { ok: false, error: 'share.game_required' };
-    // Bài viết từ Chip: a GAME link with a number is an article's (src/lib/news/articles.ts), of that same game.
+    // Bài Viết từ Chip: a GAME link with a number is an article's (src/lib/news/articles.ts), of that same game.
     if (input.kind === 'GAME' && input.score !== undefined) {
         const news = sharedNews({ kind: 'GAME', score: input.score });
         if (!news || (news.game ?? undefined) !== input.gameSlug) return { ok: false, error: 'share.news_article' };
