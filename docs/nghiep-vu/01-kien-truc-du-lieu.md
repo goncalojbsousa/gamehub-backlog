@@ -135,7 +135,7 @@ Hàm idempotent: gộp lại lần nữa vào cùng tài khoản thì không đ�
 
 - **Xác thực:** khách dùng header `X-Player-Id` + `X-Player-Secret`. Người đã đăng nhập dùng phiên, và `playerId` phải là player chính của phiên đó.
 - **Idempotent:** `clientEventId` là unique. Gửi lại thì bỏ qua dòng trùng và vẫn trả `accepted`.
-- **Giờ máy:** nếu `occurredAt` lệch quá 5 phút về tương lai hoặc cũ hơn 30 ngày, dùng giờ nhận và bật cờ `flags & 1`.
+- **Giờ máy:** nếu `occurredAt` lệch quá 5 phút về tương lai hoặc cũ hơn 30 ngày, dùng giờ nhận và bật cờ `flags & 1`. Mỗi lô gửi kèm `sentAt` là giờ máy lúc gửi; máy chủ so với giờ của mình, lệch quá 2 phút thì dời mọi sự kiện trong lô đúng bằng độ lệch đó (`src/lib/player/skew.ts`, chủ dự án duyệt 23/12/2026). Nhờ vậy lùi giờ máy không đưa lượt chơi hôm nay sang hôm qua để lách giới hạn dưới 18, còn máy đúng giờ gửi muộn tới 30 ngày vẫn giữ đúng ngày chơi. Chưa chặn được: lùi giờ khi mất mạng rồi chỉnh lại đúng trước khi gửi.
 - **Ngày:** `day` là ngày theo giờ Việt Nam (`Asia/Ho_Chi_Minh`), do server tính.
 - **Kiểm tra hợp lý:**
   - `PLAY_TIME` mỗi khúc tối đa 5 phút.

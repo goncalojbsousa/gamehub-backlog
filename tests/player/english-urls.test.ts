@@ -55,6 +55,7 @@ const APPROVED = new Set(
     heart beat music
     bridge
     fair slice sheet
+    hall songs synth
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

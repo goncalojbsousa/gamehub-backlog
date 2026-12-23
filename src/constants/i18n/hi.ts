@@ -6726,6 +6726,10 @@ const hi: Catalogue = {
         "Chip का बराबर बँटवारा",
     "owngame.g9k-animal-guess.title":
         "Chip की जानवर पहेली",
+    "owngame.g9k-music-hall.title":
+        "Chip का संगीत मंच",
+    "edu.subject.music":
+        "संगीत",
     "owngame.g9k-bridge-builder.title":
         "Chip का पुल निर्माण",
     "edu.subject.physics":

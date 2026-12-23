@@ -6726,6 +6726,10 @@ const it: Catalogue = {
         "Chip e le fette giuste",
     "owngame.g9k-animal-guess.title":
         "Chip indovina l'animale",
+    "owngame.g9k-music-hall.title":
+        "Il concerto di Chip",
+    "edu.subject.music":
+        "Musica",
     "owngame.g9k-bridge-builder.title":
         "Chip costruisce ponti",
     "edu.subject.physics":
