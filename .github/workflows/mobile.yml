@@ -29,9 +29,10 @@ jobs:
       fail-fast: false
       matrix:
         engine: [chromium, webkit]
-        # The test files are split in two halves that run side by side, so each job stays well under the limit
-        # as more games add their own phone tests.
-        shard: [1, 2]
+        # The test files are split in three parts that run side by side, so each job stays well under the limit
+        # as more games add their own phone tests. Two parts until 23/12/2026: WebKit 1 was cancelled at 45 min
+        # with no failing test, 32 min of tests after a slow install.
+        shard: [1, 2, 3]
     env:
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/none
       AUTH_SECRET: ci-placeholder-not-a-secret
@@ -48,8 +49,30 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      # The slow part of this install is not the browser but some hundred Ubuntu packages it needs: 1 minute on a good
+      # day, 37 on 23/12/2026. Both are kept for this Playwright version. A new week starts from the last kept set and
+      # fetches only what changed: apt still asks Ubuntu for the current versions and checks every file it reuses.
+      - name: Where the browser is kept
+        id: kept
+        run: |
+          echo "playwright=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+          mkdir -p /tmp/apt-debs
+          printf 'Dir::Cache::archives "/tmp/apt-debs/";\nAPT::Keep-Downloaded-Packages "true";\n' | sudo tee /etc/apt/apt.conf.d/99-keep-debs
+      - name: Browser cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            /tmp/apt-debs
+          key: playwright-${{ steps.kept.outputs.playwright }}-${{ matrix.engine }}-${{ steps.kept.outputs.week }}
+          restore-keys: playwright-${{ steps.kept.outputs.playwright }}-${{ matrix.engine }}-
       - name: Install browser
-        run: npx playwright install --with-deps ${{ matrix.engine }}
+        run: |
+          npx playwright install --with-deps ${{ matrix.engine }}
+          sudo rm -rf /tmp/apt-debs/partial /tmp/apt-debs/lock
+          sudo chown -R "$USER" /tmp/apt-debs
+          du -sh /tmp/apt-debs ~/.cache/ms-playwright
       - name: Generate Prisma client
         run: npx prisma generate
       # Bộ mẫu khởi đầu cho studio (tài liệu 72): zip and the playable copy under public/.
@@ -71,10 +94,10 @@ jobs:
           done
           cat serve.log
           exit 1
-      # Every other file (sorted by name) goes to each shard; together the two shards run all of tests/mobile.
+      # Every third file (sorted by name) goes to each shard; together the three shards run all of tests/mobile.
       - name: Phone tests
         run: |
-          files=$(ls tests/mobile/*.test.mjs | sort | awk -v s=${{ matrix.shard }} 'NR % 2 == s % 2')
+          files=$(ls tests/mobile/*.test.mjs | sort | awk -v s=${{ matrix.shard }} 'NR % 3 == s % 3')
           echo "$files"
           node --test --test-concurrency=1 $files
         env:
