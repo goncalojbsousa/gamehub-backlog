@@ -57,6 +57,11 @@ const article: NewsArticle = {
         who: 'Cả nhà. Các vụ đầu hợp với bạn nhỏ, các vụ cuối đủ làm bố mẹ gãi đầu.',
         time: 'Vài phút một vụ, có 28 vụ, thêm "Đò của ngày" mỗi ngày một câu đố.',
         dare: 'Sói, dê, bắp cải và một chiếc đò: Chip đưa hết sang sông trong 7 lượt. Bạn mấy lượt?',
+        share: {
+            question: 'Sói, dê, bắp cải và một chiếc đò: ai nên sang sông trước',
+            topic: 'cách suy luận và tính trước',
+            subject: 'Toán',
+        },
         note: 'Cân nặng của thú trong game là số tròn trong khoảng thường gặp. Số phút qua cầu là do câu đố đặt ra.',
     },
     en: {
@@ -91,6 +96,11 @@ const article: NewsArticle = {
         who: 'The whole family. The first cases suit young children, the last ones make parents scratch their heads.',
         time: 'A few minutes a case, 28 cases, plus a new ferry of the day every day.',
         dare: 'A wolf, a goat, a cabbage and one boat: Chip got them across in 7 trips. How many do you need?',
+        share: {
+            question: 'A wolf, a goat, a cabbage and one boat: who goes first',
+            topic: 'reasoning and planning ahead',
+            subject: 'maths',
+        },
         note: 'The animals’ weights are round numbers within the usual range. The minutes on the bridge are made up for the puzzle.',
     },
     cards: {

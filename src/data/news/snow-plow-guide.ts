@@ -56,6 +56,9 @@ const article: NewsArticle = {
         who: 'Hợp với ai thích lái xe và nhìn mọi thứ sạch dần. Bạn nhỏ có thể chỉ dọn tuyết, chẳng cần đánh trùm.',
         time: 'Đúng 3 phút một lượt. Muốn nghỉ sớm thì bấm "Kết thúc lượt".',
         dare: 'Trong một lượt 3 phút, Chip dọn xong bốn hành tinh. Bạn dọn được mấy?',
+        share: {
+            question: 'Trong 3 phút, bạn dọn sạch được mấy hành tinh tuyết',
+        },
         note: 'Chơi cùng bạn qua mạng (tối đa 4 người) chỉ dành cho người lớn đã đăng nhập và khai năm sinh.',
     },
     en: {
@@ -89,6 +92,9 @@ const article: NewsArticle = {
         who: 'For anyone who likes driving and watching things get clean. Young children can just plow and skip the bosses.',
         time: 'Exactly 3 minutes a round. To stop early, press the end button, "Kết thúc lượt".',
         dare: 'Chip cleared four planets in one 3-minute round. How many can you clear?',
+        share: {
+            question: 'How many snowy planets can you clear in 3 minutes',
+        },
         note: 'Online play with friends (up to 4) is only for signed-in adults who have given their year of birth. The words inside this game are in Vietnamese.',
     },
     cards: {

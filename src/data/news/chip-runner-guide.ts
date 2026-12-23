@@ -58,6 +58,11 @@ const article: NewsArticle = {
         who: 'Bạn thích chạy nhảy và tò mò bên trong cơ thể có gì. Hai người cùng đội trên máy tính hoặc máy tính bảng.',
         time: 'Khoảng 1–2 phút một cơ quan, có sáu cơ quan. Bấm tạm dừng lúc nào cũng được.',
         dare: 'Chip tới Não với một tim cuối cùng mà vẫn qua. Bạn còn mấy tim?',
+        share: {
+            question: 'Nếu bé xíu như Chip, bạn chạy qua được mấy cơ quan trong cơ thể',
+            topic: 'các cơ quan trong cơ thể',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Ống bắn và khiên là tưởng tượng. Game là kiến thức phổ thông, không phải lời khuyên y tế.',
     },
     en: {
@@ -92,6 +97,11 @@ const article: NewsArticle = {
         who: 'Anyone who loves running and jumping and wonders what is inside the body. Two on one team on a computer or tablet.',
         time: 'About 1–2 minutes an organ, six organs. You can pause at any time.',
         dare: 'I got through the brain with my very last heart. How many will you have left?',
+        share: {
+            question: 'If you were as tiny as Chip, how many organs could you run through',
+            topic: 'the organs of the body',
+            subject: 'science',
+        },
         note: 'The launcher and the shield are make-believe. This is general knowledge, not medical advice.',
     },
     cards: {

@@ -56,6 +56,11 @@ const article: NewsArticle = {
         who: 'Bạn thích câu đố và suy luận. Mới chơi thì bắt đầu ở chặng Làm quen, hai tranh đầu chỉ 5×5.',
         time: 'Khoảng 1 phút cho tranh nhỏ, 5–10 phút cho tranh 15×15. Mỗi ngày còn có một tranh của ngày.',
         dare: 'Không tô nhầm ô nào trong tranh 10×10 đầu tiên: bạn làm được không?',
+        share: {
+            question: 'Chỉ nhìn những con số bên lề, bạn có đoán ra con vật trong tranh không',
+            topic: 'cách suy luận từng bước từ con số',
+            subject: 'Toán',
+        },
     },
     en: {
         title: 'Chip Grid Reveal: read, fill, meet the animal',
@@ -88,6 +93,11 @@ const article: NewsArticle = {
         who: 'Anyone who likes puzzles and reasoning. New to it? Start with the warm-up pictures; the first two are only 5×5.',
         time: 'About 1 minute for a small one, 5–10 minutes for a 15×15. There is also a puzzle of the day.',
         dare: 'Not one wrong cell in the first 10×10 picture: can you do it?',
+        share: {
+            question: 'From the numbers along the edge alone, can you find the animal in the picture',
+            topic: 'step-by-step reasoning with numbers',
+            subject: 'maths',
+        },
     },
     cards: {
         zh: '看数字，填格子，小动物就会出现。31 幅图，每幅只有一个答案，不用猜。',

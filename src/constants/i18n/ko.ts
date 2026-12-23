@@ -6664,6 +6664,50 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
+    "share.introTitle":
+        "준비된 소개 글",
+    "share.introHint":
+        "하나를 골라 복사한 뒤 Facebook이나 Zalo에 붙여 넣으세요.",
+    "share.introCopy":
+        "소개 글 복사",
+    "share.introCopied":
+        "소개 글을 복사했어요. 게시물이나 메시지에 붙여 넣으세요.",
+    "share.introFacebook":
+        "소개 글을 복사했어요. Facebook에 붙여 넣으세요.",
+    "share.introZalo":
+        "소개 글을 복사했어요. Zalo에 붙여 넣으세요.",
+    "share.introMessenger":
+        "소개 글을 복사했어요. Messenger에 붙여 넣으세요.",
+    "news.introName.1":
+        "Chip의 이야기",
+    "news.introName.2":
+        "친구에게 묻기",
+    "news.introName.3":
+        "부모님께",
+    "news.introName.4":
+        "선생님께",
+    "news.introName.5":
+        "빠른 팁 3가지",
+    "news.introName.6":
+        "Chip과 어린이 안전",
+    "news.introName.7":
+        "가족 단톡방",
+    "news.introHealth":
+        "게임 내용은 일반 상식이며 의학적 조언이 아닙니다.",
+    "news.intro.1":
+        "Chip의 이야기: {hook}\n\n{summary}\nChip과 함께 {game} 플레이하기, 무료, 설치 없음: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "{game} 게임으로 아이가 ‘{topic}’ 주제를 이해하도록 돕는 짧은 글이에요. 읽는 데 2분, 브라우저에서 바로 플레이, 무료, 게임 안에 광고 없음: {link}",
+    "news.intro.4":
+        "‘{subject}’ 수업을 위한 10분 아이디어: “{title}” 글을 읽고 반 전체가 {game} 게임을 해 보세요. 브라우저에서 실행되고 계정이 필요 없어요: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip은 Game9K의 여우 길잡이예요. 부모님도 안심하세요:\n• Chip은 만화 캐릭터이고 실제 사람이 아니며, 개인 메시지를 보내지 않아요.\n• 18세 미만과 로그인하지 않은 손님은 준비된 질문으로만 Chip에게 게임에 대해 물어봐요. 게임 찾기에 입력한 글은 Game9K 서버에서만 읽고 외부로 보내지 않아요.\n• 사람들 사이의 채팅이나 개인 메시지는 없어요.\n• 카드 게임, 도박, 확률형 상자가 없어요. 18세 미만이라고 알린 경우 게임당 최대 60분, 하루 최대 180분이에요.\n오늘의 글: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} 누르면 바로 플레이 👉 {link}",
 };
 
 export default ko;

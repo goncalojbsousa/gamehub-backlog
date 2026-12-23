@@ -55,6 +55,11 @@ const article: NewsArticle = {
         who: 'Hợp nhất với các bạn lớp 7, 8, 9 đang học Khoa học tự nhiên.',
         time: 'Khoảng 10–15 phút một buổi thí nghiệm. Game tự lưu trên máy.',
         dare: 'Bạn cân bằng được phản ứng của nhôm mà không cần giấy nháp không?',
+        share: {
+            question: 'Một nguyên tử O có mấy tay để nắm H',
+            topic: 'các nguyên tử ghép thành phân tử',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô, không làm ở nhà.',
     },
     en: {
@@ -88,6 +93,11 @@ const article: NewsArticle = {
         who: 'Best for secondary school students starting chemistry.',
         time: 'About 10–15 minutes a session. The game saves on your device.',
         dare: 'Can you balance the aluminium reaction without scrap paper?',
+        share: {
+            question: 'How many hands does an O atom have for H',
+            topic: 'how atoms join into molecules',
+            subject: 'science',
+        },
         note: 'Chemicals and fire are for grown-ups only. At school, work with your teacher, and do not try this at home.',
     },
     cards: {
