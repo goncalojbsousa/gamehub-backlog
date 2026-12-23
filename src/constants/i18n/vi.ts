@@ -6728,6 +6728,10 @@ const vi = {
         "Chip Chia Phần",
     "owngame.g9k-animal-guess.title":
         "Chip Đoán Con Gì",
+    "owngame.g9k-music-hall.title":
+        "Chip Hoà Nhạc",
+    "edu.subject.music":
+        "Âm nhạc",
     "owngame.g9k-orbit-launch.title":
         "Chip Phóng Tàu",
 };

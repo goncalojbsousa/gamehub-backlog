@@ -5,6 +5,7 @@ import { playableGames } from '@/src/lib/catalog/studio';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { vnDay } from '@/src/lib/player/ids';
 import { EventsHub } from './events-hub';
+import { publicEvents } from '@/src/lib/astro/challenge';
 import { eventsAround } from '@/src/lib/astro/events';
 import { AstroCalendar } from '@/src/components/astro/astro-calendar';
 import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
@@ -30,8 +31,7 @@ export default async function EventsPage({ params }: { params: Promise<{ lang?: 
     const now = new Date();
     // Doc 36 · approved sponsors of every event, shown last ({} before the migration or without a database).
     const sponsors = await approvedSponsorsByEvent(SPONSOR_EVENTS.map((e) => e.slug));
-    const calendar = eventsAround(now)
-        .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
+    const calendar = publicEvents(eventsAround(now).filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime()), now)
         .map((e) => ({ ...e, announced: Date.parse(e.announceAt) <= now.getTime() }));
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
