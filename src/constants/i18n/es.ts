@@ -6708,6 +6708,10 @@ const es: Catalogue = {
         "Chip es el zorro navegante de Game9K. Para tranquilidad de los padres:\n• Chip es un personaje de dibujos, no una persona real, y no envía mensajes privados.\n• Los menores de 18 años y los invitados sin sesión preguntan a Chip sobre un juego con preguntas preparadas. Lo que se escribe en el buscador de juegos se lee solo en el servidor de Game9K y no se envía fuera.\n• No hay chat ni mensajes privados entre personas.\n• Sin juegos de cartas, apuestas ni cajas sorpresa. Si se indica una edad menor de 18: máximo 60 minutos por juego y 180 minutos al día.\nArtículo de hoy: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Toca y juega 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip y las porciones justas",
+    "owngame.g9k-animal-guess.title":
+        "Chip adivina el animal",
 };
 
 export default es;

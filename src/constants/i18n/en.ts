@@ -6708,6 +6708,10 @@ const en: Catalogue = {
         "Chip is the fox navigator of Game9K. Good to know for parents:\n• Chip is a cartoon character, not a real person, and sends no private messages.\n• Under-18s and guests who are not signed in ask Chip about a game with ready-made questions. Words typed into the game finder are read only on Game9K’s own server and are not sent outside.\n• There is no chat and there are no private messages between people.\n• No card games, gambling or loot boxes. Players who say they are under 18: at most 60 minutes per game and 180 minutes a day.\nToday’s article: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Tap to play 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip's Fair Slices",
+    "owngame.g9k-animal-guess.title":
+        "Chip's Animal Guess",
 };
 
 export default en;
