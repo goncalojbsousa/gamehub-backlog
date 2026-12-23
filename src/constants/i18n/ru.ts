@@ -6570,6 +6570,8 @@ const ru: Catalogue = {
         "Chip и команда белых клеток",
     "owngame.g9k-organ-tank.title":
         "Chip и крошечный танк",
+    "owngame.g9k-light-city.title":
+        "Chip зажигает огни города",
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
     "nav.chip.news":
@@ -6726,8 +6728,10 @@ const ru: Catalogue = {
         "Chip делит поровну",
     "owngame.g9k-animal-guess.title":
         "Chip угадывает зверя",
-    "owngame.g9k-light-city.title":
-        "Chip зажигает огни города",
+    "owngame.g9k-music-hall.title":
+        "Концерт Chip",
+    "edu.subject.music":
+        "Музыка",
 };
 
 export default ru;

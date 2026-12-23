@@ -3,6 +3,7 @@
 // into /news stands above the footer of every page, but never on /news itself nor over a game being played.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { BASE, ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
 
 const GAME = '/play/g9k-chip-runner';
@@ -138,7 +139,9 @@ test('"Game giáo dục" on the home and /play: chips choose a subject, only the
             assert.ok(order.edu >= 0 && order.edu === order.puzzleChip - 1, `${at}: the chip right before "Giải đố"`);
             await rail.scrollIntoViewIfNeeded();
             const chips = rail.getByRole('group').locator('button, a');
-            assert.equal(await chips.count(), 6);
+            // "Tất cả", one chip for each subject, astronomy
+            const subjects = readFileSync('src/data/education.ts', 'utf8').match(/EDU_SUBJECTS = \[([^\]]+)\]/)[1].split(',').length;
+            assert.equal(await chips.count(), subjects + 2);
             for (const h of await chips.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(h >= 44);
             const ids = () => rail.locator('ol > li a[tabindex="-1"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
             const all = await ids();

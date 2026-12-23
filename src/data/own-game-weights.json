@@ -203,6 +203,12 @@
         "fps": 45,
         "slow": 2
     },
+    "g9k-light-city": {
+        "kb": 125,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
     "g9k-cell-patrol": {
         "kb": 116,
         "webgl": false,
@@ -233,10 +239,10 @@
         "fps": 60,
         "slow": 0
     },
-    "g9k-light-city": {
-        "kb": 125,
+    "g9k-music-hall": {
+        "kb": 140,
         "webgl": false,
-        "fps": 59,
-        "slow": 0
+        "fps": 25,
+        "slow": 16
     }
 }
