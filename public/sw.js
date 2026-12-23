@@ -7,7 +7,7 @@
  * 2. Daily-challenge reminders (opt-in, see push-switch.tsx).
  * Change OFFLINE when a file in /g/ changes, so devices fetch it again.
  */
-const OFFLINE = 'g9k-offline-v1';
+const OFFLINE = 'g9k-offline-v2';
 const OFFLINE_FILES = [
     '/offline.html',
     '/g/shell.css',
@@ -18,6 +18,8 @@ const OFFLINE_FILES = [
     '/g/covers/memory-match.png',
     '/g/mental-math.html',
     '/g/mental-math.js',
+    '/g/mental-math-duo.js',
+    '/g/fx.js',
     '/g/covers/mental-math.png',
     '/g/merge-2048.html',
     '/g/merge-2048.js',

@@ -9,7 +9,7 @@
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { AstroEvent } from '@/src/lib/astro/events';
-import { Countdown, useNow, vnDayText, vnText } from './countdown';
+import { Countdown, useNow, vnDayText, weekText, whenText } from './countdown';
 import { EVENT_ICON, eventTitle } from './labels';
 
 export type CalendarEvent = AstroEvent & { announced: boolean };
@@ -48,9 +48,9 @@ export function AstroCalendar({ events }: { events: CalendarEvent[] }) {
                                 {e.kind === 'parade' ? <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[11px] text-white">{t('astro.challengeChip')}</span> : null}
                             </span>
                             <span className="text-lg font-bold leading-tight text-color_text">{eventTitle(t, e)}</span>
-                            <span className="text-sm text-color_text_sec">{t('astro.vnTime', { time: vnText(e.at, locale) })}</span>
+                            <span className="text-sm text-color_text_sec">{t('astro.vnTime', { time: whenText(e, locale) })}</span>
                             <span className="mt-auto pt-2 text-2xl font-extrabold text-color_text">
-                                <Countdown at={e.at} />
+                                {e.week ? null : <Countdown at={e.at} />}
                             </span>
                         </Link>
                     </li>
@@ -65,7 +65,7 @@ export function AstroCalendar({ events }: { events: CalendarEvent[] }) {
                                 <Link href={`/events/sky/${e.id}`} className="flex min-h-11 items-center gap-2 rounded-lg px-1 text-color_text hover:bg-color_hover">
                                     <span aria-hidden>{EVENT_ICON[e.kind] ?? '✨'}</span>
                                     <span className="min-w-0 flex-1 truncate">{eventTitle(t, e)}</span>
-                                    <span className="flex-none tabular-nums text-color_text_sec">{vnDayText(e.at, locale)}</span>
+                                    <span className="flex-none tabular-nums text-color_text_sec">{weekText(e, locale) ?? vnDayText(e.at, locale)}</span>
                                 </Link>
                             </li>
                         ))}

@@ -14,6 +14,9 @@ Nguồn nhạc và kiến thức: [105b](105b-winter-bells-sources.md).
 | Magic Tiles 3, Google Play | 500 triệu+ lượt tải | [Google Play](https://play.google.com/store/apps/details?id=com.youmusic.magictiles) |
 | Kho Game9K | Chưa có game nhịp điệu tự làm; lọc theo tên và mô tả, một game đã chọn rõ là game nhịp | `src/data/selection.json` |
 
+**Cập nhật cùng ngày:** một phiên khác vừa đưa lên `main` game nhịp điệu thứ hai, [Chip Hoà Nhạc](107-chip-hoa-nhac.md) (dân ca, nhạc cụ Việt). Điểm "khoảng trống" ở trên chấm trước khi có game đó, nên G hiện nay thấp hơn. Khác nhau: game này là chuông mùa đông, hai người bắt buộc phối hợp. Sau 21 ngày nên so số liệu hai game (cổng 5) và giữ bản tốt hơn nếu người chơi chỉ chọn một.
+
+
 G = 0,40·82 + 0,25·85 + 0,20·85 + 0,15·75 = **82,3**. Điểm từng mục là đánh giá, không phải số đo. Chưa có số liệu của chính Game9K.
 
 **Vì sao tự làm:** game nổi bật theo mùa, có điểm và hai người một máy. Đây là ngoại lệ được skill `game9k-own-game-quality` cho phép.
