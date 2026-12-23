@@ -6685,7 +6685,7 @@ const ko: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
     "owngame.g9k-chip-runner.title":
-        "Chip의 몸속 달리기",
+        "Chip의 몸속 탐험",
 };
 
 export default ko;

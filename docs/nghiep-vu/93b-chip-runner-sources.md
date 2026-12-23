@@ -1,4 +1,4 @@
-# 93b · Nguồn kiến thức của Chip Vượt Ải Cơ Thể
+# 93b · Nguồn kiến thức của Chip Khám Phá Cơ Thể
 
 Ngày 23/12/2026. Bản này do AI chuẩn bị, **chưa phải chữ ký kiểm chứng của tiến sĩ**. Nguồn được đọc qua **trích đoạn kết quả tìm kiếm, chưa mở toàn văn**. Câu dùng lại từ [89b](89b-nguon-bao-ve-co-the.md) và [91b](91b-organ-tank-sources.md) thì giữ nguồn ở đó.
 

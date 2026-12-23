@@ -2,7 +2,7 @@
 (function (root) {
     'use strict';
     var X = {
-        TITLE: ['Chip Vượt Ải Cơ Thể', 'Chip’s Body Run'],
+        TITLE: ['Chip Khám Phá Cơ Thể', 'Chip Explores the Body'],
         HELLO: ['Chip thu nhỏ, chạy và nhảy qua sáu cơ quan, bắn kháng thể vào vi khuẩn và virus.', 'Chip has shrunk! Run and jump through six organs and shoot antibodies at bacteria and viruses.'],
         SHORT: ['Ống bắn và khiên là tưởng tượng. Game là kiến thức phổ thông, không phải lời khuyên y tế.', 'The launcher and the shield are make-believe. This is general knowledge, not medical advice.'],
         FINE: ['Game đơn giản hoá: Chip thu nhỏ, ống bắn và khiên là tưởng tượng; vi khuẩn, virus và tế bào thật không có mặt, cỡ và tốc độ không theo tỉ lệ. Virus thật nhỏ hơn vi khuẩn rất nhiều. Game là kiến thức phổ thông, không phải lời khuyên y tế.', 'The game simplifies: a tiny Chip, the launcher and the shield are make-believe; real bacteria, viruses and cells have no faces, and sizes and speeds are not to scale. Real viruses are far smaller than bacteria. This is general knowledge, not medical advice.'],

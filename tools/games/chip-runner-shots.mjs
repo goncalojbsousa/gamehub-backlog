@@ -1,4 +1,4 @@
-// Ảnh Chip Vượt Ải Cơ Thể: màn đầu, sáu cơ quan, sáu đàn cuối, hai người, sổ tay, màn kết; điện thoại dọc, ngang và máy tính.
+// Ảnh Chip Khám Phá Cơ Thể: màn đầu, sáu cơ quan, sáu đàn cuối, hai người, sổ tay, màn kết; điện thoại dọc, ngang và máy tính.
 //   node tools/games/chip-runner-shots.mjs [thư mục] [bộ lọc tên]   (không cần chạy server Next)
 import http from 'node:http';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';

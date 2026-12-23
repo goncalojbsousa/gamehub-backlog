@@ -1,4 +1,4 @@
-// Chip Vượt Ải Cơ Thể (docs/nghiep-vu/93-chip-runner.md) on phones and a laptop: one tap starts, thumbs run, jump, shoot and hold the shield,
+// Chip Khám Phá Cơ Thể (docs/nghiep-vu/93-chip-runner.md) on phones and a laptop: one tap starts, thumbs run, jump, shoot and hold the shield,
 // every button is thumb-sized and inside the screen, a round ends with one whole score, two players each have their own keys.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

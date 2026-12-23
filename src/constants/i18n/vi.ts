@@ -6687,7 +6687,7 @@ const vi = {
     "owngame.g9k-cell-patrol.title":
         "Chip Tuần Tra Tế Bào",
     "owngame.g9k-chip-runner.title":
-        "Chip Vượt Ải Cơ Thể",
+        "Chip Khám Phá Cơ Thể",
 };
 
 export type TranslationKey = keyof typeof vi;

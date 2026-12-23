@@ -7,7 +7,7 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from 
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip Vượt Ải Cơ Thể: chạy, nhảy và phóng kháng thể qua sáu cơ quan. docs/nghiep-vu/93-chip-runner.md
+// Chip Khám Phá Cơ Thể: chạy, nhảy và phóng kháng thể qua sáu cơ quan. docs/nghiep-vu/93-chip-runner.md
 const read = (f: string) => readFileSync(f, 'utf8');
 const ID = 'g9k-chip-runner', DIR = 'public/g/chip-runner/', DOC = 'docs/nghiep-vu/93-chip-runner.md', SOURCES = 'docs/nghiep-vu/93b-chip-runner-sources.md';
 const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'sound.js', 'game.js'].map((f) => DIR + f);

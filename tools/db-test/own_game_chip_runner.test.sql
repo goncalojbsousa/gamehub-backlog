@@ -1,4 +1,4 @@
--- Chip Vượt Ải Cơ Thể: đúng một dòng tuyển chọn, lên kệ, mọi tuổi, có SDK điểm, điểm cao hơn là tốt hơn.
+-- Chip Khám Phá Cơ Thể: đúng một dòng tuyển chọn, lên kệ, mọi tuổi, có SDK điểm, điểm cao hơn là tốt hơn.
 DO $$
 DECLARE r RECORD;
 BEGIN

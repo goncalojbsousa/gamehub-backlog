@@ -1,4 +1,4 @@
-// Ảnh bìa Chip Vượt Ải Cơ Thể, vẽ bằng chính hình của game (public/g/chip-runner/art.js).
+// Ảnh bìa Chip Khám Phá Cơ Thể, vẽ bằng chính hình của game (public/g/chip-runner/art.js).
 //   node tools/images/chip-runner-cover.mjs
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';

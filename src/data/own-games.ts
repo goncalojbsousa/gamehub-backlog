@@ -328,7 +328,7 @@ export const ownGames: OwnGame[] = [
     },
     {
         id: 'g9k-chip-runner',
-        title: 'Chip Vượt Ải Cơ Thể',
+        title: 'Chip Khám Phá Cơ Thể',
         url: '/g/chip-runner/index.html',
         image: '/g/covers/chip-runner.png',
         description: 'Chip thu nhỏ, chạy và nhảy đôi qua phổi, dạ dày, thận, gan, tim, não, phóng kháng thể vào vi khuẩn và virus có thật, giữ khiên đỡ bong bóng, gọi bạch cầu chạy cùng. Mỗi cơ quan có một đàn lớn ở cuối. Một người hoặc hai người cùng đội trên một máy. Side-scrolling platformer, 2 player.',

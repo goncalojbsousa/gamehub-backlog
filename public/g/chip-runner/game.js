@@ -1,4 +1,4 @@
-/** Chip Vượt Ải Cơ Thể · screens, hands and keys, drawing, rounds (docs/nghiep-vu/93-chip-runner.md). Game9K's own code. */
+/** Chip Khám Phá Cơ Thể · screens, hands and keys, drawing, rounds (docs/nghiep-vu/93-chip-runner.md). Game9K's own code. */
 (function () {
     'use strict';
     var P = RunnerCore, X = RunnerText, A = RunnerArt, S = RunnerSound, KEY = 'g9k_chip_runner_v1', TAU = Math.PI * 2, LAST = P.ORGANS.length - 1, CH = 6;

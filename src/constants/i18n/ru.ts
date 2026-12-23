@@ -6685,7 +6685,7 @@ const ru: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
     "owngame.g9k-chip-runner.title":
-        "Chip бежит сквозь тело",
+        "Chip исследует тело",
 };
 
 export default ru;

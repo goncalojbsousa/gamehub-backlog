@@ -1,6 +1,6 @@
-# 93 · Chip Vượt Ải Cơ Thể: đi cảnh, vừa chạy vừa bắn kháng thể
+# 93 · Chip Khám Phá Cơ Thể: đi cảnh, vừa chạy vừa bắn kháng thể
 
-Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Vượt Ải Cơ Thể"** (23/12/2026, theo tin của phiên điều phối); **ảnh còn chờ duyệt**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 mới so được ảnh bìa, chưa so được cảnh chơi (mục 7).
+Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Khám Phá Cơ Thể"** (23/12/2026, theo tin của phiên điều phối); **ảnh còn chờ duyệt**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 mới so được ảnh bìa, chưa so được cảnh chơi (mục 7).
 
 | | |
 | --- | --- |
@@ -121,11 +121,11 @@ Chip là nhân vật người chơi điều khiển, như Chip Giao Hàng. Bong 
 
 | Tiếng Việt | Tiếng Anh | Ghi chú |
 | --- | --- | --- |
-| **Chip Vượt Ải Cơ Thể** (đã duyệt 23/12/2026) | Chip’s Body Run | Rõ là đi cảnh, rõ là ở đâu |
+| **Chip Khám Phá Cơ Thể** (chủ dự án chọn 23/12/2026) | Chip Explores the Body | Rõ là đi khám phá, rõ là ở đâu |
 | Chip Xông Pha Tí Hon | Tiny Chip Dash | Vui, mạnh; chưa nói tới cơ thể |
 | Chip Và Kháng Thể Chữ Y | Chip and the Y Antibodies | Nói đúng điều học được; hơi khó với trẻ nhỏ |
 
-Tìm nhanh tên đầu không thấy game trùng. Chưa tra cứu nhãn hiệu.
+Chủ dự án đổi tên một lần trong ngày 23/12; mã game và đường dẫn `chip-runner` giữ nguyên. Chưa tra cứu nhãn hiệu cho tên mới.
 
 ## 7. Cổng 2: giao diện
 

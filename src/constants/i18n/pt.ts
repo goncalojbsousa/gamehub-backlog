@@ -6685,7 +6685,7 @@ const pt: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip e a patrulha das células",
     "owngame.g9k-chip-runner.title":
-        "Chip corre pelo corpo",
+        "Chip explora o corpo",
 };
 
 export default pt;
