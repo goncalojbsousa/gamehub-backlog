@@ -2410,7 +2410,7 @@ const es: Catalogue = {
     "about.reason3Title":
         "Chip marca el camino",
     "about.reason3Text":
-        "El zorro Chip te acompaña por los juegos de ciencia.",
+        "El zorro Chip te acompaña por los juegos de ciencia y escribe guías para jugar en «Noticias de Chip».",
     "about.reason4Title":
         "Primero en vietnamita, un toque y a jugar",
     "about.reason4Text":
