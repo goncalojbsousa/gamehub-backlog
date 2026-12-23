@@ -2183,6 +2183,8 @@ const vi = {
         "Hoàn thành thử thách {target} ngày trong sự kiện Mùa Giáng Sinh 2026",
     "adm.tabGrowth":
         "Lan truyền",
+    "adm.tabShareSeo":
+        "Chia sẻ & SEO",
     "growth.weekly":
         "Hệ số K theo tuần",
     "growth.kTarget":
@@ -6642,8 +6644,6 @@ const vi = {
         "Game sức khoẻ",
     "play.healthLine":
         "Vừa chơi vừa khám phá cơ thể mình cùng Chip.",
-    "adm.tabShareSeo":
-        "Chia sẻ & SEO",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -2181,6 +2181,8 @@ const en: Catalogue = {
         "Complete the challenge on {target} days of Christmas Season 2026",
     "adm.tabGrowth":
         "Growth",
+    "adm.tabShareSeo":
+        "Sharing & SEO",
     "growth.weekly":
         "Weekly K-factor",
     "growth.kTarget":
@@ -6640,8 +6642,6 @@ const en: Catalogue = {
         "Health games",
     "play.healthLine":
         "Play and explore your body with Chip.",
-    "adm.tabShareSeo":
-        "Sharing & SEO",
 };
 
 export default en;

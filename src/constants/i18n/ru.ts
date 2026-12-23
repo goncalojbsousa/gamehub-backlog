@@ -2181,6 +2181,8 @@ const ru: Catalogue = {
         "Выполните задание {target} дней во время «Рождественского сезона 2026»",
     "adm.tabGrowth":
         "Рост",
+    "adm.tabShareSeo":
+        "Репосты и SEO",
     "growth.weekly":
         "K-фактор по неделям",
     "growth.kTarget":
@@ -6640,8 +6642,6 @@ const ru: Catalogue = {
         "Игры о здоровье",
     "play.healthLine":
         "Играй и изучай своё тело вместе с Chip.",
-    "adm.tabShareSeo":
-        "Репосты и SEO",
 };
 
 export default ru;

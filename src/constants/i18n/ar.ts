@@ -2181,6 +2181,8 @@ const ar: Catalogue = {
         "أكمل التحدي في {target} أيام خلال موسم عيد الميلاد 2026",
     "adm.tabGrowth":
         "النمو",
+    "adm.tabShareSeo":
+        "المشاركة وSEO",
     "growth.weekly":
         "معامل K الأسبوعي",
     "growth.kTarget":
@@ -6640,8 +6642,6 @@ const ar: Catalogue = {
         "ألعاب عن الصحة",
     "play.healthLine":
         "العب واستكشف جسمك مع Chip.",
-    "adm.tabShareSeo":
-        "المشاركة وSEO",
 };
 
 export default ar;

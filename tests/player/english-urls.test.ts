@@ -23,7 +23,7 @@ const APPROVED = new Set(
     in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
     love lunar me members memory messages mine name new nightly oauth openapi orbit parents pins planet planets plans
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
-    review roadmap rounds rules run search season security seen seo session settings share shelves ship sign sitemap
+    review roadmap rounds rules run search season security seen seo sharer session settings share shelves ship sign sitemap
     sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
     talk terms test time guide universe update updated updates user verifications visit week withdraw world xml year
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
