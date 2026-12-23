@@ -6686,6 +6686,8 @@ const hi: Catalogue = {
         "Chip और कोशिका गश्ती दल",
     "owngame.g9k-river-detective.title":
         "Chip, नदी का जासूस",
+    "owngame.g9k-chip-runner.title":
+        "Chip की शरीर की खोज",
 };
 
 export default hi;

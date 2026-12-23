@@ -6686,6 +6686,8 @@ const en: Catalogue = {
         "Chip and the Cell Patrol",
     "owngame.g9k-river-detective.title":
         "Chip the River Detective",
+    "owngame.g9k-chip-runner.title":
+        "Chip Explores the Body",
 };
 
 export default en;
