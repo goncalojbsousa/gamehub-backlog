@@ -6710,6 +6710,8 @@ const hi: Catalogue = {
         "{game}: {line} टैप करें और खेलें 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip ने शहर रोशन किया",
+    "edu.subject.physics":
+        "भौतिकी",
 };
 
 export default hi;

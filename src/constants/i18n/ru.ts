@@ -6710,6 +6710,8 @@ const ru: Catalogue = {
         "«{game}»: {line} Нажмите и играйте 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip зажигает огни города",
+    "edu.subject.physics":
+        "Физика",
 };
 
 export default ru;

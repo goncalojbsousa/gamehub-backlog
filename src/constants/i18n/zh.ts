@@ -6710,6 +6710,8 @@ const zh: Catalogue = {
         "《{game}》：{line}点一下就能玩 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip 点亮城市",
+    "edu.subject.physics":
+        "物理",
 };
 
 export default zh;
