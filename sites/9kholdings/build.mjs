@@ -16,7 +16,7 @@ const TODO = '[chủ dự án điền]';
 // ── Chủ dự án điền ở đây ────────────────────────────────────────────────────
 /** Email nhận thư. Còn TODO thì Dockerfile từ chối đóng gói, nên ô trống không lên trang thật. */
 const EMAIL = { investors: TODO, reviewers: TODO };
-/** Dòng pháp nhân ở chân trang (tên đầy đủ, mã số, địa chỉ). Để trống thì trang không hiện dòng này. */
+/** Dòng pháp nhân ở chân trang (tên đầy đủ, bang đăng ký, địa chỉ). Pháp nhân ở Mỹ (chủ dự án, 23/12/2026); chờ tên chính xác. Để trống thì trang không hiện dòng này. */
 const LEGAL = { vi: '', en: '' };
 // ────────────────────────────────────────────────────────────────────────────
 
@@ -74,8 +74,8 @@ const T = {
         factsNote: 'Đây là số của thị trường, không phải số của Game9K.',
         state: [['Đã có', ['Game9K chạy thật tại game9k.com', '12 game khoa học tự làm', 'Quy trình tiến sĩ ký từng bản game', 'Nhóm gia đình, giới hạn giờ chơi']], ['Đang làm', ['Chuẩn bị mời những tiến sĩ đầu tiên', 'Đo tỉ lệ người chơi quay lại', 'Chuẩn bị hồ sơ pháp lý để hỏi luật sư']], ['Chưa có', ['Doanh thu', 'Game có nhãn “Đã kiểm chứng kiến thức”', 'Lượng người chơi lớn']]],
         invBtn: 'Viết cho chúng tôi', invSub: 'Nhà đầu tư quan tâm Game9K',
-        stH: 'Studio Việt, đưa game của bạn lên kệ',
-        stP: 'Game9K nhận game HTML5 từ các studio nhỏ, kể cả bản mẫu đang thử.',
+        stH: 'Studio ở bất cứ nước nào, đưa game của bạn lên kệ',
+        stP: 'Game9K nhận game HTML5 từ studio Việt Nam và quốc tế, kể cả bản mẫu đang thử.',
         st: ['Không đòi độc quyền', 'Mỗi game được người thật xem trước khi lên kệ', 'Có số liệu chơi thật để bạn cải thiện game', 'Bị trả về thì được biết rõ vì sao và gửi lại được'],
         stBtn: 'Gửi game', stHref: 'https://game9k.com/studio/submit',
         phH: 'Mời tiến sĩ làm giám khảo khoa học',
@@ -87,11 +87,11 @@ const T = {
     },
     en: {
         title: '9K Holdings: the parent company of Game9K',
-        desc: '9K Holdings builds Game9K, a free game portal made in Vietnam, with 12 games on the human body, biology and chemistry. Facts are logged with sources for PhDs to check and sign.',
+        desc: '9K Holdings builds Game9K, a free game portal for Vietnamese players, with 12 games on the human body, biology and chemistry. Facts are logged with sources for PhDs to check and sign.',
         skip: 'Skip to main content', menu: 'Menu', other: 'Tiếng Việt', otherHref: '/', play: 'https://game9k.com/en', p: 'https://game9k.com/en',
         nav: [['product', 'Product'], ['fact-checks', 'Fact checks'], ['investors', 'Investors'], ['studios', 'Studios'], ['reviewers', 'PhD reviewers']],
         h1: 'Play for fun. Get the world right.',
-        lead: '9K Holdings is the parent company of Game9K, a free game portal made in Vietnam. We make games about hearts, cells and molecules, and log our sources so PhDs can check the facts and sign.',
+        lead: '9K Holdings is the parent company of Game9K, a free game portal for Vietnamese players. We make games about hearts, cells and molecules, and log our sources so PhDs can check the facts and sign.',
         cta1: 'Play on Game9K', cta2: 'For investors',
         shot: 'The game Chip in Rhythm with the Heart: heart and lungs send red blood cells to the organs',
         nums: [['1,970+', 'curated games'], ['12', 'science games of our own'], ['12', 'interface languages'], ['Free', 'to play, every game']],
@@ -122,8 +122,8 @@ const T = {
         factsNote: 'These figures describe the market, not Game9K.',
         state: [['In place', ['Game9K, live at game9k.com', '12 science games of our own', 'A process for PhDs to sign each build', 'Family groups and play-time limits']], ['In progress', ['Preparing to invite the first PhDs', 'Measuring how many players return', 'Preparing our legal questions for counsel']], ['Not yet', ['Revenue', 'A game with the “Fact-checked” label', 'A large player base']]],
         invBtn: 'Write to us', invSub: 'Investor interest in Game9K',
-        stH: 'Studios, put your game on our shelf',
-        stP: 'Game9K accepts HTML5 games from small studios, including playable prototypes.',
+        stH: 'Studios anywhere, put your game on our shelf',
+        stP: 'Game9K accepts HTML5 games from studios in Vietnam and abroad, including playable prototypes.',
         st: ['No exclusivity', 'A person looks at every game before it goes live', 'Real play data to improve your game', 'If a game is sent back, you learn why and can resubmit'],
         stBtn: 'Submit a game', stHref: 'https://game9k.com/en/studio/submit',
         phH: 'PhDs, be our science reviewers',

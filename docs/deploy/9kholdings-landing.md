@@ -25,7 +25,7 @@ Mở `sites/9kholdings/build.mjs`, phần "Chủ dự án điền ở đây":
 | --- | --- | --- |
 | `EMAIL.investors` | Có | Email nhận thư nhà đầu tư |
 | `EMAIL.reviewers` | Có | Email nhận thư tiến sĩ, có thể trùng email trên |
-| `LEGAL.vi`, `LEGAL.en` | Không | Tên pháp nhân, mã số, địa chỉ. Để trống thì trang không hiện |
+| `LEGAL.vi`, `LEGAL.en` | Không | Pháp nhân ở Mỹ: tên chính xác, bang đăng ký, địa chỉ. Để trống thì trang không hiện. Nên hỏi luật sư trước khi công khai |
 
 Dựng lại hai trang:
 
