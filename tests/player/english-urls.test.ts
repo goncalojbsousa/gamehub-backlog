@@ -44,6 +44,7 @@ const APPROVED = new Set(
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     carbon
+    light city
     taxi head top
     engine
     runner sound
@@ -56,6 +57,7 @@ const APPROVED = new Set(
     command car blocks computing
     fair slice sheet
     hall songs synth
+    english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

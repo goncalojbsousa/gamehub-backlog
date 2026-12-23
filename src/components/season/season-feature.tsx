@@ -20,7 +20,7 @@ import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useOnlineCoop } from '@/src/components/coop/use-online-coop';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import type { SeasonalEvent, SeasonFeature } from '@/src/lib/events/seasonal';
 // The game's own config: its `coopEnabled` switch also hides "Chơi cùng bạn" here (one place to turn co-op off).
 import realtimeConfig from '@/public/g/realtime-config.js';

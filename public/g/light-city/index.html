@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip Thắp Sáng Thành Phố</title>
+<!-- Chip Thắp Sáng Thành Phố · Game9K. docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main class="field" id="field">
+    <canvas id="sky"></canvas>
+    <canvas id="still"></canvas>
+    <canvas id="view"></canvas>
+    <header class="top" id="top" hidden>
+        <button class="round" id="bPause" type="button"></button>
+        <div class="bank"><b id="name"></b><span class="line"><i id="clock"></i><i id="air"></i></span><span class="meter" id="meter"><u></u></span></div>
+        <span id="soundSlot"></span>
+    </header>
+    <div class="slot" id="slot"></div>
+    <div class="tip" id="tip" role="status" aria-live="polite" hidden><img src="chip.svg" alt=""><span></span></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <div class="about" id="about" hidden></div>
+    <section class="panel" id="panel" hidden>
+        <div class="graph"><p id="say"></p><canvas id="chart"></canvas><div class="legend" id="legend"></div></div>
+        <p class="brief" id="brief"></p>
+        <div class="tray" id="tray"></div>
+        <div class="acts"><button class="mini" id="bUndo" type="button"></button><button class="mini" id="bHint" type="button"></button><button class="run" id="bRun" type="button"></button></div>
+    </section>
+</main>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="notes.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

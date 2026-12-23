@@ -6570,6 +6570,8 @@ const ar: Catalogue = {
         "Chip وفريق الخلايا البيضاء",
     "owngame.g9k-organ-tank.title":
         "Chip والدبابة الصغيرة",
+    "owngame.g9k-light-city.title":
+        "Chip يضيء المدينة",
     "owngame.g9k-cell-patrol.title":
         "Chip ودورية الخلايا",
     "nav.chip.news":
@@ -6736,6 +6738,10 @@ const ar: Catalogue = {
         "الموسيقى",
     "owngame.g9k-winter-bells.title":
         "Chip يقرع أجراس الشتاء",
+    "owngame.g9k-english-hunt.title":
+        "Chip يبحث بالإنجليزية",
+    "edu.subject.language":
+        "اللغات",
 };
 
 export default ar;

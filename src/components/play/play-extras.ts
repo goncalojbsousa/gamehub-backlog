@@ -5,7 +5,7 @@
  */
 
 import type { Control } from '@/src/lib/catalog/controls';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import type { TranslationKey } from '@/src/constants/i18n/vi';
 import { hasViString } from '@/src/constants/i18n/vi-strings';
 
@@ -73,6 +73,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-carbon-chain': { controls: ['touch', 'mouse', 'space'] },
     'g9k-immune-team': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
     'g9k-organ-tank': { controls: ['wasd', 'arrows', 'space', 'touch'] },
+    'g9k-light-city': { controls: ['touch', 'mouse', 'space'] },
     'g9k-cell-patrol': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
     'g9k-river-detective': { controls: ['touch', 'mouse', 'space'] },
     'g9k-chip-runner': { controls: ['wasd', 'arrows', 'space', 'touch'] },
@@ -81,6 +82,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-animal-guess': { controls: ['touch', 'mouse'] },
     'g9k-music-hall': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-winter-bells': { controls: ['touch', 'mouse'] },
+    'g9k-english-hunt': { controls: ['touch', 'mouse'] },
 };
 
 /**

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, PHONES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const GAME = 'g9k-2048';
 const SHOTS = process.env.LB_SHOTS || '';
@@ -98,7 +99,7 @@ for (const engine of ENGINES) {
                     assert.match(await page.locator('[data-testid="leaderboard"]').innerText(), /Phi hành gia #ab12/);
                     const width = await page.evaluate(() => document.documentElement.scrollWidth);
                     assert.ok(width <= viewport.width, `page is ${width}px on a ${viewport.width}px screen`);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                     if (SHOTS && phone.name === 'iPhone 13') {
                         await page.setViewportSize({ width: 390, height: 844 });
                         await fold.scrollIntoViewIfNeeded();
@@ -135,7 +136,7 @@ for (const engine of ENGINES) {
                 if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'play-board-global-1440x900.png') });
                 const width = await page.evaluate(() => document.documentElement.scrollWidth);
                 assert.ok(width <= 1440);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -182,7 +183,7 @@ for (const engine of ENGINES) {
                     const width = await page.evaluate(() => document.documentElement.scrollWidth);
                     assert.ok(width <= w, `page is ${width}px wide`);
                     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `leaderboard-${w}x${h}.png`) });
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await context.close();
                 }

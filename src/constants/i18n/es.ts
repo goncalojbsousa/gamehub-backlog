@@ -6570,6 +6570,8 @@ const es: Catalogue = {
         "Chip y el equipo de glóbulos blancos",
     "owngame.g9k-organ-tank.title":
         "Chip y el tanque diminuto",
+    "owngame.g9k-light-city.title":
+        "Chip ilumina la ciudad",
     "owngame.g9k-cell-patrol.title":
         "Chip y la patrulla celular",
     "nav.chip.news":
@@ -6736,6 +6738,10 @@ const es: Catalogue = {
         "Música",
     "owngame.g9k-winter-bells.title":
         "Chip toca las campanas de invierno",
+    "owngame.g9k-english-hunt.title":
+        "Chip busca en inglés",
+    "edu.subject.language":
+        "Idiomas",
 };
 
 export default es;

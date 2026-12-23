@@ -5,13 +5,13 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ENGINES, PHONES, fakeKeyboard, installFakeViewport, launch, open, phonePage, settle, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const GAME = 'g9k-2048';
 const MIN_TAP = 44;
 const MIN_TEXT = 14;
 /** WebKit reports a fetch cut short by a page change as an error; not this page's fault. */
-const cutByNavigation = /localhost:\d+\/api\/(player|chip)\/\S+ due to access control checks/;
-const real = (errors) => errors.filter((m) => !cutByNavigation.test(m));
+const real = (errors) => uncaught(errors, { api: /(player|chip)\/\S+/ });
 
 /** The last game played on this device, as /play would have stored it. */
 async function playedBefore(page) {
