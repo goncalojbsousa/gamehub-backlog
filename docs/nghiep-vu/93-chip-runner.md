@@ -1,6 +1,6 @@
 # 93 · Chip Vượt Ải Cơ Thể: đi cảnh, vừa chạy vừa bắn kháng thể
 
-Trạng thái (23/12/2026): viết xong, **chờ chủ dự án chọn tên và duyệt ảnh**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 mới so được ảnh bìa, chưa so được cảnh chơi (mục 7).
+Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Vượt Ải Cơ Thể"** (23/12/2026, theo tin của phiên điều phối); **ảnh còn chờ duyệt**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 mới so được ảnh bìa, chưa so được cảnh chơi (mục 7).
 
 | | |
 | --- | --- |
@@ -121,7 +121,7 @@ Chip là nhân vật người chơi điều khiển, như Chip Giao Hàng. Bong 
 
 | Tiếng Việt | Tiếng Anh | Ghi chú |
 | --- | --- | --- |
-| **Chip Vượt Ải Cơ Thể** (đang dùng tạm) | Chip’s Body Run | Rõ là đi cảnh, rõ là ở đâu |
+| **Chip Vượt Ải Cơ Thể** (đã duyệt 23/12/2026) | Chip’s Body Run | Rõ là đi cảnh, rõ là ở đâu |
 | Chip Xông Pha Tí Hon | Tiny Chip Dash | Vui, mạnh; chưa nói tới cơ thể |
 | Chip Và Kháng Thể Chữ Y | Chip and the Y Antibodies | Nói đúng điều học được; hơi khó với trẻ nhỏ |
 
@@ -133,8 +133,8 @@ Tìm nhanh tên đầu không thấy game trùng. Chưa tra cứu nhãn hiệu.
 
 **So với game top (23/12/2026), mới so được ảnh bìa.** Cảnh chơi chưa xem được: khung game nằm trên `*.gdn.poki.com` và `builds.crazygames.com`, video ngắn nằm trên `v.poki-cdn.com`, các host này chưa mở. Ảnh của game khác không đưa vào repo.
 
-- Đặt cạnh bìa Dadish, Dreadhead Parkour, Johnny Trigger, Adventure Jumper: bìa của mình ngang về độ nét và màu, có nhân vật rõ, và nhiều chi tiết hơn.
-- Họ hơn ở chỗ chỉ có một nhân vật lớn trên nền gần như trơn, dáng chạy hoặc nhảy rất mạnh, nên nhận ra nhanh hơn khi thẻ nhỏ. Nếu số bấm thấp thì thử bìa ít chi tiết hơn.
+- Đặt cạnh bìa Dadish, Dreadhead Parkour, Johnny Trigger, Adventure Jumper: bìa của mình ngang về độ nét và màu, có nhân vật rõ, và (bản đầu) nhiều chi tiết hơn.
+- Họ hơn ở chỗ chỉ có một nhân vật lớn trên nền gần như trơn, dáng chạy hoặc nhảy rất mạnh, nên nhận ra nhanh hơn khi thẻ nhỏ. Đã sửa bìa theo hướng đó: Chip to hơn, bỏ bớt nhân vật phụ, nền dịu lại.
 
 - **Được:** Chip toàn thân có đủ dáng chạy, nhảy, lộn vòng, trúng đòn, vui; sáu cảnh khác hẳn nhau, có chiều sâu; đàn cuối to, nhận ra ngay loài hay loại nào; điều khiển cầm dọc nằm dưới khung hình nên tay không che cảnh.
 - **Chưa đạt hoặc còn yếu:** (1) chưa có người thật chơi thử, nên độ khó và cảm giác nhảy chưa được kiểm chứng; (2) cầm ngang, nút chạm nằm đè lên phần đất phía dưới; (3) cầm dọc chỉ thấy trước khoảng 6 ô; (4) các đàn dùng chung mười chiêu nên người giỏi có thể thấy giống nhau; (5) nhạc nền ngắn, lặp lại; (6) hai người chỉ có trên máy tính và máy tính bảng, điện thoại không đủ chỗ cho hai bộ nút.
@@ -152,7 +152,7 @@ Tìm nhanh tên đầu không thấy game trùng. Chưa tra cứu nhãn hiệu.
 
 ## 9. Việc còn lại
 
-1. Chủ dự án chọn tên và duyệt ảnh.
+1. Chủ dự án duyệt ảnh.
 2. Vài người thật chơi thử trên điện thoại và máy tính, rồi chỉnh độ khó.
 3. Tiến sĩ xem 93b.
 4. So cảnh chơi với game top, khi mở được ba host ở mục 7.

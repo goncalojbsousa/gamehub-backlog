@@ -10,11 +10,11 @@ const c = document.getElementById('c').getContext('2d'), A = RunnerArt, L = A.LA
 const g = c.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, L.sky[0]); g.addColorStop(0.5, L.sky[1]); g.addColorStop(1, L.sky[2]); c.fillStyle = g; c.fillRect(0, 0, 1200, 900);
 c.globalAlpha = 0.3; c.drawImage(A.backdrop('lungs', 1200, 900, 110, false), 0, 0); c.globalAlpha = 1; c.drawImage(A.backdrop('lungs', 1400, 880, 105, true), -90, 0);
 for (let i = 0; i < 7; i++) at(890, 330, () => { c.rotate(i * 0.9 + 0.2); c.beginPath(); c.moveTo(0, 0); c.lineTo(900, -70); c.lineTo(900, 70); c.closePath(); c.fillStyle = 'rgba(255,255,255,.16)'; c.fill(); });
+c.fillStyle = 'rgba(255,240,245,.38)'; c.fillRect(0, 0, 1200, 900); // a quiet background: one hero, one big crowd
 const land = A.ground('lungs', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 1, 9, u, 2); c.drawImage(land, -land.off - 40, 775 - A.UP * u);
-at(890, 330, () => A.crowd(c, 'pneumo', 225, { t: 0.7, tell: 0, shell: 0, hurt: 0, put: (id, x, y, len, a, m) => { c.save(); c.translate(x, y); c.rotate(a); A.draw(c, id, len, m); c.restore(); } }));
-at(1050, 690, () => A.draw(c, 'flu', 185, 'oops')); at(150, 690, () => A.draw(c, 'neutrophil', 170, 'happy'));
-at(400, 735, () => { c.rotate(-0.05); A.runner(c, 305, { dir: 1, run: 0.6, vx: 6, vy: 6, ground: false, aim: 0.42, t: 0.3, dpr: 1.6, mood: '' }); });
-[[640, 480], [735, 435]].forEach(([x, y]) => at(x, y, () => { c.rotate(Math.PI / 2 - 0.42); A.draw(c, 'antibody', 92); }));`;
+at(930, 330, () => A.crowd(c, 'pneumo', 235, { t: 0.7, tell: 0, shell: 0, hurt: 0, put: (id, x, y, len, a, m) => { c.save(); c.translate(x, y); c.rotate(a); A.draw(c, id, len, m); c.restore(); } }));
+at(410, 812, () => { c.rotate(-0.09); A.runner(c, 372, { dir: 1, run: 0.6, vx: 6, vy: 6, ground: false, aim: 0.5, t: 0.3, dpr: 2, mood: '' }); });
+[[735, 470]].forEach(([x, y]) => at(x, y, () => { c.rotate(Math.PI / 2 - 0.5); A.draw(c, 'antibody', 120); }));`;
 const browser = await chromium.launch(), tab = await browser.newPage({ viewport: { width: 1200, height: 900 } }), errors = [];
 tab.on('pageerror', (e) => errors.push(e.message));
 await tab.setContent(`<body style="margin:0"><canvas id="c" width="1200" height="900"></canvas><script>${art}</script>`); await tab.addScriptTag({ content: paint });
