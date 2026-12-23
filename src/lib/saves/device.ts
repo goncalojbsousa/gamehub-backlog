@@ -5,7 +5,7 @@
 import { inTx } from '@/src/lib/player/db';
 import type { ActiveIdentity } from '@/src/lib/player/types';
 import { follow, isDirty, readRow, rowsOf, writeRow, type DeviceSave } from './book';
-import { mergeSave, type GameSave, type SaveCopy } from './rules';
+import { labelOf, mergeSave, type GameSave, type SaveCopy, type SaveLabel } from './rules';
 
 type FetchLike = typeof fetch;
 export interface SaveOptions {
@@ -18,6 +18,7 @@ export const readSave = (playerId: string, game: string): Promise<DeviceSave | n
 export function keepSave(playerId: string, game: string, copy: SaveCopy, base: string | null, keep = false): Promise<{ row: DeviceSave; won: boolean }> {
     return inTx(['meta'], 'readwrite', async (tx) => {
         const r = follow(await readRow(tx, playerId, game), game, copy, base, keep);
+        r.row.mine = copy.rev;
         await writeRow(tx, playerId, r.row);
         return r;
     });
@@ -28,17 +29,18 @@ export function restoreSave(playerId: string, game: string, now: string): Promis
     return inTx(['meta'], 'readwrite', async (tx) => {
         const row = await readRow(tx, playerId, game);
         if (!row?.previous) return null;
-        return writeRow(tx, playerId, follow(row, game, { ...row.previous, rev: crypto.randomUUID(), savedAt: now }, row.rev, true).row);
+        const rev = crypto.randomUUID();
+        return writeRow(tx, playerId, { ...follow(row, game, { ...row.previous, rev, savedAt: now }, row.rev, true).row, mine: rev });
     });
 }
 
 /** The account's answer to `sent` meets the device copy, which may have moved on meanwhile. */
 function settle(row: DeviceSave, sent: DeviceSave, server: GameSave): DeviceSave {
-    const keep = row.keep === sent.keep ? null : row.keep;
+    const keep = row.keep === sent.keep ? null : row.keep, { mine } = row;
     if (server.rev === sent.rev) return row.rev === sent.rev ? { ...row, ...server, previous: server.previous ?? row.previous, synced: server.rev, keep } : { ...row, synced: server.rev, keep };
-    if (row.rev === sent.rev) return { ...server, game: row.game, synced: server.rev, keep: null };
+    if (row.rev === sent.rev) return { ...server, game: row.game, synced: server.rev, keep: null, mine };
     const { save, won } = mergeSave(server, row, null);
-    return { ...save, game: row.game, synced: server.rev, keep: won ? save.rev : null };
+    return { ...save, game: row.game, synced: server.rev, keep: won ? save.rev : null, mine };
 }
 
 const sending = new Map<string, Promise<void>>();
@@ -84,7 +86,7 @@ async function pull(playerId: string, game: string, { fetchImpl = fetch }: SaveO
         const row = await readRow(tx, playerId, game);
         // Something newer was saved here meanwhile: the next push settles it.
         if (row && isDirty(row)) return;
-        if (row?.rev !== save.rev) await writeRow(tx, playerId, { ...save, game, synced: save.rev, keep: null });
+        if (row?.rev !== save.rev) await writeRow(tx, playerId, { ...save, game, synced: save.rev, keep: null, mine: row?.mine });
     });
 }
 
@@ -108,4 +110,25 @@ export async function pushAll(identity: ActiveIdentity, options: SaveOptions = {
     if (identity.kind !== 'account') return;
     const rows = await inTx(['meta'], 'readonly', (tx) => rowsOf(tx, identity.playerId));
     for (const row of rows) if (isDirty(row)) await pushSave(identity, row.game, options);
+}
+
+export type SavedGame = Pick<SaveLabel, 'level' | 'score'> & { game: string; at: string };
+/** One row of GET /api/player/saves: a save by its label, never its contents. */
+export type SaveListItem = SaveLabel & { game: string; rev: string; at: string };
+
+/** "Đang chơi dở": the games a player can go back to, newest first, from this device and the account together. */
+export async function unfinishedGames(identity: ActiveIdentity, { fetchImpl = fetch }: SaveOptions = {}): Promise<SavedGame[]> {
+    if (identity.ephemeral) return [];
+    const rows = await inTx(['meta'], 'readonly', (tx) => rowsOf(tx, identity.playerId)).catch((): DeviceSave[] => []);
+    const there: SaveListItem[] =
+        identity.kind === 'account'
+            ? await fetchImpl('/api/player/saves', { credentials: 'same-origin' })
+                  .then((r) => (r.ok ? r.json() : { saves: [] }))
+                  .then((d: { saves: SaveListItem[] }) => d.saves)
+                  .catch(() => [])
+            : [];
+    const all = new Map<string, SaveListItem>(there.map((s) => [s.game, s]));
+    // The device's copy counts when the account has not received it, or did not answer for that game.
+    for (const row of rows) if (isDirty(row) || !all.has(row.game)) all.set(row.game, { ...labelOf(row.state), game: row.game, rev: row.rev, at: row.savedAt });
+    return [...all.values()].filter((s) => !s.done).sort((a, b) => b.at.localeCompare(a.at)).map(({ game, level, score, at }) => ({ game, level, score, at }));
 }

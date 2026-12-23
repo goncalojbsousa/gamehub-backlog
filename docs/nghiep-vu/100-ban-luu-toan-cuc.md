@@ -24,6 +24,9 @@ Tối đa 32 KB, không dữ liệu cá nhân, `progress` chỉ tăng. Không t�
 - Vào lại game là chơi tiếp đúng chỗ cũ, kể cả giữa một vụ án đang giải dở.
 - Đã đăng nhập thì đổi máy, xoá dữ liệu trình duyệt vẫn còn. Khách thì bản lưu nằm trên máy, đăng nhập là gộp vào tài khoản.
 - "Chơi lại từ đầu" nằm ở màn tạm dừng (game qua sông: ở bến), có hộp xác nhận, giữ kỷ lục. Đổi ý thì bấm "Mở lại bản trước đó".
+- Hai máy lệch nhau mà bản cũ hơn lại tiến xa hơn rõ rệt: hỏi **"Tiếp tục ở máy này hay máy kia?"** trước khi game mở, một lần. Không bao giờ hỏi giữa ván.
+- Ván Thách bạn, và thử thách ngày khi vào **từ thẻ thử thách**, luôn là ván mới. Dưới khung game có một dòng nói ván đang dở vẫn được giữ. Vào game bằng đường khác thì mở lại ván dở như thường.
+- Đầu trang Sổ tay học tập (`/me/notebook`) có mục **"Đang chơi dở"**: tên game, màn, điểm, nút "Chơi tiếp". Nhiều nhất 6 game.
 - Không chấm đỏ, không đếm ngược, không thông báo.
 
 ## 2. Các phần
@@ -82,6 +85,26 @@ Trường hợp cần biết: chơi lại từ đầu trên điện thoại tron
 
 Không dùng số tiền hay số mẫu của game idle: chúng giảm khi người chơi mua đồ.
 
+### Khi nào hỏi người chơi (chủ dự án chọn 23/12/2026)
+
+Luật trên giữ bản tiến xa hơn, kể cả khi bản kia mới chơi gần đây. Lúc đó người chơi có thể muốn bản mới hơn, nên trang hỏi khi đủ cả ba điều:
+
+1. bản đang giữ **cũ hơn** bản trước đó. Chơi lại từ đầu, lưu lùi, hay đã trả lời rồi đều để bản mới hơn ở trên, nên chỉ xung đột mới có dạng này;
+2. bản đang giữ hơn bản kia quá **10%** `progress`;
+3. một trong hai bản do chính máy này lưu (`mine` trong IndexedDB). Máy thứ ba không hỏi, mở bản đang giữ.
+
+Câu trả lời là một bản lưu mới nằm trên cùng, nên không máy nào hỏi lại. Bản không chọn thành bản trước đó. Mạng chậm quá 1,5 giây thì chưa hỏi, để lần mở sau. Game không khai `progress` thì không hỏi.
+
+### Ván mới khi được thách
+
+- Địa chỉ có `?c=<mã thách>` hoặc `?daily=1` (thẻ thử thách, Chip chỉ đường tới thử thách) là lượt vào bắt đầu ván mới.
+- Game khai khoá nào là ván đang dở: `G9K.load({ round: ['now'] })`. SDK bỏ các khoá đó khi trả bản lưu, và gắn lại vào mọi bản lưu trong lượt vào này. Sao, màn, sổ kiếm được vẫn tính; ván dở không mất.
+- Game không khai `round` thì lượt vào này mở như thường.
+
+### Màn và điểm cho mục "Đang chơi dở"
+
+Game khai `show: function (state) { return { level: 4, score: 1200, done: false }; }`. SDK ghi vào khoá dành riêng `g9k` trong bản lưu và bỏ ra trước khi trả cho game. Trang chỉ đọc khoá này, chỉ nhận số nguyên, không nhận chữ. `done: true` khi chưa chơi gì hoặc đã chơi hết: game không nằm trong mục này. Không cần cột mới trong database.
+
 ## 6. Bảng xếp hạng
 
 **Bản lưu không bao giờ được dùng để tính hạng.** Người chơi sửa được bản lưu trên máy của họ. Hạng chỉ lấy từ sự kiện `ROUND_END`, với các kiểm tra sẵn có. Test chặn: không hàm SQL và không tệp nào ngoài đường lưu được đọc bảng này.
@@ -98,7 +121,7 @@ Giới hạn còn lại: người cố tình sửa bản lưu rồi chơi nốt 
 
 ## 7. Chuẩn cho studio
 
-Studio dùng đúng các lệnh trên. Trang coi bản lưu là khối kín: không đọc, không hiện, không gửi cho ai khác. Không bắt buộc phải dùng.
+Studio dùng đúng các lệnh trên. Trang coi bản lưu là khối kín: không gửi cho ai khác, chỉ đọc màn và điểm mà game khai bằng `show`. Không bắt buộc phải dùng.
 
 - Ghi trong bộ mẫu `kits/starter-html5/`: game mẫu lưu kỷ lục; `host.html` giữ bản lưu để bấm "Tải lại" xem thử.
 - Không để tên hay dữ liệu cá nhân trong `state`.
@@ -113,8 +136,8 @@ Mỗi phiên làm **cả ba việc trong một lượt** cho một game: Chip g�
 ### Các bước
 
 1. **Đọc** luật chơi, chỗ lưu cũ, màn tạm dừng. Ghi ra: lưu gì, `progress` là gì, lượt bắt đầu lúc nào.
-2. **`core.js`:** thêm `reached(state)` và `again(state)` (giữ kỷ lục và sổ). Game đang chơi dở được thì thêm hàm dựng lại bằng luật chơi, như `resume()` của `river-detective`; dữ liệu sai thì trả `null`.
-3. **`game.js`:** bọc phần khởi động trong `G9K.load({ old, progress }).then(function (saved) { … })`, thay hàm ghi cũ bằng `G9K.save()`. Vào lại giữa chừng thì gọi `roundStart()` ở thao tác đầu tiên.
+2. **`core.js`:** thêm `reached(state)`, `again(state)` (giữ kỷ lục và sổ), `label(state)` cho `show`, và danh sách khoá của ván đang dở cho `round`. Game đang chơi dở được thì thêm hàm dựng lại bằng luật chơi, như `resume()` của `river-detective`; dữ liệu sai thì trả `null`.
+3. **`game.js`:** bọc phần khởi động trong `G9K.load({ old, progress, round, show }).then(function (saved) { … })`, thay hàm ghi cũ bằng `G9K.save()`. Vào lại giữa chừng thì gọi `roundStart()` ở thao tác đầu tiên.
 4. **`notes.js` và `chip-coach.js`:** theo tài liệu 101.
 5. **Màn tạm dừng**, theo thứ tự: Chơi tiếp, sổ, bật/tắt Chip gợi ý, "Chơi lại từ đầu", "Mở lại bản trước đó" (chỉ khi `G9K.canRestore()`).
 6. **Test:** thêm game vào `tests/player/game-saves.test.ts` (test cuối) và `tests/mobile/game-saves.test.mjs`; test của tài liệu 101; ảnh 390×844 và 1440×900.

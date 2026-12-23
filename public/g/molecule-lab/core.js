@@ -318,6 +318,10 @@
         return s;
     }
     function save(s, now) { s.at = now; return JSON.stringify(s); }
+    /** The part of a save that is the session on the bench; the rest is kept from session to session. */
+    var SESSION = ['samples', 'total', 'time', 'task', 'stars', 'n', 'boost', 'solved', 'built', 'did', 'at'];
+    /** For "Đang chơi dở" on Game9K. */
+    function label(s) { return { level: (s.sessions | 0) + 1, score: s.stars | 0, done: !s.total && !s.sessions }; }
     /** How far a save is, for G9K.save(): finished sessions first, then the stars of this one. */
     function reached(s) { return Math.floor(+s.sessions || 0) * 100 + Math.floor(+s.stars || 0); }
     /** "Chơi lại từ đầu": the first session again. Records and what the notebook has learnt stay. */
@@ -329,7 +333,7 @@
         count: count, mass: mass, weigh: weigh, table: table, freeHands: freeHands, addAtom: addAtom, join: join, group: group, finished: finished, spare: spare, nearly: nearly, take: take, phOf: phOf, neutral: neutral, rankMetals: rankMetals,
         reaction: function (id) { return BY[id]; }, molecule: function (id) { return MOL[id]; }, home: home, fresh: fresh, made: made, booked: booked, atomOpen: atomOpen, flow: flow, shortOf: shortOf, sourceOf: sourceOf, uses: uses, allFed: allFed,
         nextMile: nextMile, income: income, rate: rate, opened: opened, needs: needs, solve: solve, build: build, cost: cost, maxBuy: maxBuy, buy: buy, boostCost: boostCost, boostOpen: boostOpen, buyBoost: buyBoost, tapValue: tapValue, tap: tap,
-        step: step, away: away, task: task, finishTask: finishTask, pagesFor: pagesFor, solvedCount: solvedCount, canClose: canClose, close: close, homeOpen: homeOpen, start: start, load: load, save: save, reached: reached, again: again, parts: parts, short: short, span: span,
+        step: step, away: away, task: task, finishTask: finishTask, pagesFor: pagesFor, solvedCount: solvedCount, canClose: canClose, close: close, homeOpen: homeOpen, start: start, load: load, save: save, reached: reached, SESSION: SESSION, label: label, again: again, parts: parts, short: short, span: span,
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.LabCore = api;

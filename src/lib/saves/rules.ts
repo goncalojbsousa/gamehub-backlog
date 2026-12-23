@@ -3,8 +3,8 @@
  * decides between two copies. The same rule runs on the device (here) and in Postgres
  * (app_private.save_player_game); tests/player/game-saves.test.ts and tools/db-test hold them to the same table.
  *
- * A save is a closed box: the page never reads or shows what is inside, it only hands it back to the
- * same game. It never counts for a ranking; ranks come from ROUND_END events alone.
+ * A save is a closed box: the page only hands it back to the same game. The one thing it reads is the key
+ * "g9k", written by the SDK when the game says what to show: a level, a score, or that nothing is unfinished. It never counts for a ranking; ranks come from ROUND_END events alone.
  */
 
 /** UTF-8 bytes of the game's JSON. Small enough for a keepalive request (browsers cap those at 64 KB in all). */
@@ -42,6 +42,39 @@ export function goodState(value: unknown): value is string {
 
 export const goodProgress = (value: unknown): number | null =>
     typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.min(MAX_PROGRESS, Math.floor(value)) : null;
+
+export interface SaveLabel {
+    level: number | null;
+    score: number | null;
+    /** Nothing to go back to: just begun, or all played. */
+    done: boolean;
+}
+/** What the game lets the page show about a save ("Màn 4 · 1.200 điểm"). Whole numbers only, never words. */
+export function labelOf(state: string): SaveLabel {
+    let raw: unknown;
+    try {
+        raw = (JSON.parse(state) as { g9k?: unknown } | null)?.g9k;
+    } catch {
+        /* no label */
+    }
+    const said = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+    return { level: goodProgress(said.level), score: goodProgress(said.score), done: said.done === true };
+}
+
+/** The copy kept is ahead by more than this share: worth a question. */
+const FAR_AHEAD = 0.1;
+/**
+ * Two machines went apart and the copy that stayed is the OLDER one, clearly further: the player may want the
+ * newer one. A restart, a lower save and an answer already given all leave the newer copy on top, so only that
+ * case looks like this. `mine`: the last copy made on this machine; without one of the two being it, there is no
+ * "this machine" to ask about.
+ */
+export function wentApart(save: GameSave, mine: string | null | undefined): 'current' | 'previous' | null {
+    const p = save.previous;
+    if (!p || p.progress === null || save.progress === null || Date.parse(p.savedAt) <= Date.parse(save.savedAt)) return null;
+    if (save.progress - p.progress <= p.progress * FAR_AHEAD) return null;
+    return mine === save.rev ? 'current' : mine === p.rev ? 'previous' : null;
+}
 
 /** Two copies that do not come from each other: the further one, or the newer one when the game does not say how far. */
 export function beats(a: SaveCopy, b: SaveCopy): boolean {

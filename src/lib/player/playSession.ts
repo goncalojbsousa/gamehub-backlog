@@ -110,7 +110,9 @@ export type SdkMessage =
     /** Global game saves (docs/nghiep-vu/100): `state` is the game's own JSON text, never read here. `old`: what it kept by itself before. */
     | { type: 'load'; old: { state: string; progress: number | null; savedAt: string } | null }
     | { type: 'save'; state: string; progress: number | null; restart: boolean }
-    | { type: 'restore' };
+    | { type: 'restore' }
+    /** A new round starts while an unfinished one stays in the save. */
+    | { type: 'round_kept' };
 
 /** An error kind as g9k.js sends it: a class name, nothing else. */
 export const ERROR_KIND_RE = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
@@ -174,6 +176,7 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         return { type: 'load', old: { state: old.state, progress: goodProgress(old.progress), savedAt: new Date(at).toISOString() } };
     }
     if (type === 'g9k:restore') return { type: 'restore' };
+    if (type === 'g9k:round_kept') return { type: 'round_kept' };
     if (type === 'g9k:coop') {
         const via = (data as { via?: unknown }).via;
         const players = (data as { players?: unknown }).players;

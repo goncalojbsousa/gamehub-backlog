@@ -168,7 +168,7 @@ export function ChipNavigator(props: ChipNavigatorProps) {
                     {t('navi.restCta')}
                 </Link>
             ) : step.kind === 'daily' ? (
-                <Link href={playHref(step.game.id, step.game.title)} data-testid="chip-navigator-go" className={`mt-3 ${button}`}>
+                <Link href={`${playHref(step.game.id, step.game.title)}?daily=1`} data-testid="chip-navigator-go" className={`mt-3 ${button}`}>
                     {t('navi.dailyCta')}
                 </Link>
             ) : step.kind === 'suggest' ? (

@@ -23,6 +23,7 @@ import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn
 import type { NoteText, Words } from '@/src/lib/learn/standard';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import { useChipAskCopy } from '@/src/components/chip-ask/copy';
+import { UnfinishedGames } from '@/src/components/saves/unfinished-games';
 import type { ActiveIdentity } from '@/src/lib/player/types';
 
 /** Notes of one kind shown before the list is opened further. */
@@ -107,6 +108,8 @@ export function MyNotebookView() {
                     {c.offline}
                 </p>
             ) : null}
+
+            {identity ? <UnfinishedGames identity={identity} /> : null}
 
             {chapters === null ? (
                 <div aria-hidden className="mt-6 h-40 rounded-2xl border border-border_detail bg-color_sec motion-safe:animate-pulse" />
