@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { askValues, nextValues, readAsk, without } from '../../src/lib/search/ask';
 import { answerQuestion, answerRead, readQuestion } from '../../src/lib/search/finder';
-import { TOGETHER_IDS } from '../../src/lib/shelves/lobby';
+import { OWN_TOGETHER_IDS, TOGETHER_IDS } from '../../src/lib/shelves/lobby';
 import { minAge } from '../../src/data/age-ratings';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 
@@ -35,7 +35,7 @@ test('dropping an understood point gives the question back without it', () => {
 test('asking for two players or a child is a hard rule', () => {
     const two = answerQuestion('Game 2 người chơi chung một máy');
     assert.ok(two.picks.length > 0);
-    for (const p of two.picks) assert.ok(TOGETHER_IDS.includes(p.game.id) || /\b(2|two)[ -]?players?\b/i.test(p.game.title), p.game.title);
+    for (const p of two.picks) assert.ok([...TOGETHER_IDS, ...OWN_TOGETHER_IDS].includes(p.game.id) || /\b(2|two)[ -]?players?\b/i.test(p.game.title), p.game.title);
     const kid = answerQuestion('trò chơi cho bé 6 tuổi');
     assert.ok(kid.picks.length > 0);
     for (const p of kid.picks) assert.ok(minAge(getPlayComboGame(p.game.id)!) <= 6, p.game.title);
