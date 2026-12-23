@@ -164,7 +164,7 @@ test('a phone set back a day files its play under today; a late offline batch ke
 
 test('the one-time rename: emails and real names become neutral, chosen names stay, running it twice changes nothing', async () => {
     const { readFileSync } = await import('node:fs');
-    const sql = readFileSync('prisma/migrations/20270126091000_neutral_usernames/migration.sql', 'utf8');
+    const sql = readFileSync('prisma/migrations/20270126090000_logic_audit_fixes/migration.sql', 'utf8');
     const NEUTRAL = /^player-[a-z0-9]{8}$/;
     const made: [string, string, string | null][] = [
         ['email', 'le.an+1@gmail.com', null],

@@ -1,4 +1,4 @@
--- Migration 20270126090000 .. 20270126095000 (docs/bao-cao/test-logic-2026-12-23.md).
+-- Migration 20270126090000_logic_audit_fixes (docs/bao-cao/test-logic-2026-12-23.md).
 DO $$
 DECLARE
     s text; n int; g uuid; a uuid := '00000000-0000-4000-8000-00000000fa01'; b uuid := '00000000-0000-4000-8000-00000000fa02'; i int; ok boolean := false;

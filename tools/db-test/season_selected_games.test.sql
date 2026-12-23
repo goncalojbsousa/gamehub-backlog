@@ -12,7 +12,7 @@ BEGIN
            'daily-word-search','2048','cute-little-dragon-creator','cake-shop-cafe-pastries-waffles-cooking-game',
            'fruit-flip','orange-ranch','water-me-please','diamond-painting-by-number','super-watermelon','ludo-legend',
            'gobang','snakes-and-ladders','treasures-of-montezuma-3','mining-rush','checkers-legend','jigsaw-jam-world',
-           -- 20270126095000: own games in place of the two dice games.
+           -- 20270126090000: own games in place of the two dice games.
            'g9k-o-an-quan','g9k-chip-taxi-puzzle');
     IF missing IS NOT NULL THEN RAISE EXCEPTION 'event days on unselected games: %', missing; END IF;
     IF (SELECT count(*) FROM "DailyChallenge" WHERE "day" BETWEEN DATE '2026-12-18' AND DATE '2026-12-31') <> 14 THEN

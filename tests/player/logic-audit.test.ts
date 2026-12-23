@@ -146,7 +146,7 @@ test('the clock gap of a device moves its whole batch; the network does not', ()
 
 test('the nine games removed on 23/12/2026: same list in code and in the database, and new ones like them are kept out', async () => {
     const { BLOCK } = await import('../../tools/catalog/block.mjs');
-    const sql = read('prisma/migrations/20270126090000_remove_luck_ghost_games/migration.sql');
+    const sql = read('prisma/migrations/20270126090000_logic_audit_fixes/migration.sql');
     const slugs = [...sql.matchAll(/^\s+\('([a-z0-9-]+)',/gm)].map((m) => m[1]);
     assert.equal(slugs.length, 9);
     for (const s of slugs) {

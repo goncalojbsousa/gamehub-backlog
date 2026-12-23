@@ -1,3 +1,140 @@
+-- Các mục chủ dự án duyệt 23/12/2026 sau đợt soát logic (docs/bao-cao/test-logic-2026-12-23.md, mục 9).
+-- Một migration cho cả đợt: V-17, N-1, V-20, H-2 và H-3, H-16, V-16, theo thứ tự này.
+
+-- ===== Phần 1: remove_luck_ghost_games =====
+-- Chủ dự án duyệt gỡ 23/12/2026 (báo cáo docs/bao-cao/test-logic-2026-12-23.md, V-17): chín game
+-- ngoài danh sách tuyển chọn, còn mở được bằng link thẳng. Code bỏ cùng các mã này
+-- (REMOVED_GAME_IDS, LORE_REMOVED_IDS trong src/data/playcombo.ts); tools/catalog/block.mjs chặn game mới cùng loại.
+INSERT INTO "GameCuration" ("gameSlug", "shelf", "hiddenReason", "updatedAt")
+SELECT v.slug, 'REMOVED', v.reason, now()
+  FROM (VALUES
+    -- Luật A1, A2: vòng quay, rút thưởng, úp cốc.
+    ('crazy-stickman-escape',      'Gỡ hẳn: vòng quay, rút thưởng may rủi'),
+    ('scrap-arms-neo',             'Gỡ hẳn: vòng quay, rút thưởng may rủi'),
+    ('midway-malarkey',            'Gỡ hẳn: vòng quay, rút thưởng may rủi'),
+    ('guessthecup',                'Gỡ hẳn: vòng quay, rút thưởng may rủi'),
+    -- Luật A8: ma quỷ.
+    ('dream-kids-monster-blaster', 'Gỡ hẳn: có ma quỷ'),
+    ('kinja-run-on-the-wall',      'Gỡ hẳn: có ma quỷ'),
+    ('doodle-cats',                'Gỡ hẳn: có ma quỷ'),
+    ('unbroken-soul',              'Gỡ hẳn: có ma quỷ'),
+    ('3svc928ww',                  'Gỡ hẳn: có ma quỷ')
+  ) AS v(slug, reason)
+ON CONFLICT ("gameSlug") DO UPDATE
+   SET "shelf" = 'REMOVED', "hiddenReason" = EXCLUDED."hiddenReason", "updatedAt" = now();
+
+-- Bỏ ghim của người chơi, như các lần gỡ trước. Lượt chơi và kỷ lục giữ nguyên.
+UPDATE "PlayerGameStat" s
+   SET "pinned" = false
+  FROM "GameCuration" g
+ WHERE s."gameSlug" = g."gameSlug" AND s."pinned"
+   AND g."hiddenReason" IN ('Gỡ hẳn: vòng quay, rút thưởng may rủi', 'Gỡ hẳn: có ma quỷ');
+
+-- ===== Phần 2: neutral_usernames =====
+-- N-1 (chủ dự án duyệt 23/12/2026): username cũ do máy đặt từ email hoặc tên thật thành tên trung
+-- tính `player-xxxxxxxx`, như tài khoản mới (src/lib/auth/public-username.ts). Chạy một lần.
+--
+-- Đổi khi username:
+--   * không đúng mẫu người dùng tự đặt được (chữ, số, "_", "-"): cả địa chỉ email, hoặc rỗng;
+--   * hoặc là tên hiển thị viết không dấu, có thể thêm số ở cuối ("nguyen-van-an", "nguyen-van-an12").
+-- Không đổi username mà chính người đó đã tự đặt trong cài đặt (có dòng USERNAME_CHANGE).
+-- Tên cũ không được ghi lại ở đâu. Địa chỉ /user/<tên cũ> không còn mở được: chuyển hướng sẽ cho
+-- người biết email cũ tìm ra tài khoản.
+DO $$
+DECLARE
+    v_user record;
+    v_new  text;
+BEGIN
+    FOR v_user IN
+        WITH plain AS (
+            SELECT u."id", u."username",
+                   trim(both '-' from regexp_replace(translate(lower(normalize(coalesce(u."name", ''), NFC)),
+                       'àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđäåçñöüëïîûÿø',
+                       'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyydaacnoueiiuyo'),
+                       '[^a-z0-9]+', '-', 'g')) AS from_name,
+                   trim(both '-' from regexp_replace(lower(u."username"), '[^a-z0-9]+', '-', 'g')) AS plain_username
+              FROM "User" u
+             WHERE u."username" IS NOT NULL
+        )
+        SELECT p."id" FROM plain p
+         WHERE p."username" !~ '^player-[a-z0-9]{8}$'
+           AND (p."username" !~ '^[A-Za-z0-9_-]+$'
+                OR (p.from_name <> '' AND left(p.plain_username, length(p.from_name)) = p.from_name
+                    AND substr(p.plain_username, length(p.from_name) + 1) ~ '^[0-9]*$'
+                    AND NOT EXISTS (SELECT 1 FROM "UserLog" l
+                                     WHERE l."userId" = p."id" AND l."action" = 'USERNAME_CHANGE' AND l."newValue" = p."username")))
+    LOOP
+        LOOP
+            v_new := 'player-' || left(replace(gen_random_uuid()::text, '-', ''), 8);
+            EXIT WHEN NOT EXISTS (SELECT 1 FROM "User" x WHERE x."username" = v_new);
+        END LOOP;
+        UPDATE "User" SET "username" = v_new WHERE "id" = v_user."id";
+    END LOOP;
+END $$;
+
+-- ===== Phần 3: moment_daily_cap =====
+-- V-20: tối đa 10 khoảnh khắc một người mỗi 24 giờ (tài liệu 48). Trigger đếm số dòng còn lại, mà job
+-- mỗi giờ xoá ngay dòng đã thu hồi, nên gửi rồi thu hồi thì gửi được mãi. Nay dòng đã thu hồi cũng ở
+-- lại tới khi đủ 24 giờ như mọi khoảnh khắc. Không ai đọc được nó: mọi câu đọc lọc "withdrawnAt" IS NULL.
+CREATE OR REPLACE FUNCTION app_private.purge_moments(p_now timestamp with time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+    v_batch integer;
+    v_moments integer := 0;
+    v_reports integer;
+    v_round integer := 0;
+BEGIN
+    IF NOT pg_try_advisory_xact_lock(hashtext('game9k-purge-moments')) THEN
+        RETURN jsonb_build_object('skipped', true);
+    END IF;
+    LOOP
+        v_round := v_round + 1;
+        WITH gone AS (
+            DELETE FROM public."GroupMoment" m
+             WHERE m."id" IN (SELECT g."id" FROM public."GroupMoment" g
+                               WHERE g."expiresAt" <= p_now
+                               LIMIT 5000)
+            RETURNING m."id", m."kind", m."withdrawnAt",
+                      (m."createdAt" AT TIME ZONE 'Asia/Ho_Chi_Minh')::date AS "day"
+        ), views AS (
+            SELECT g."day", g."kind", count(*) AS opens, count(v."challengedAt") AS challenges
+              FROM gone g JOIN public."GroupMomentView" v ON v."momentId" = g."id"
+             GROUP BY g."day", g."kind"
+        ), sent AS (
+            SELECT g."day", g."kind", count(*) AS sent, count(g."withdrawnAt") AS withdrawn
+              FROM gone g GROUP BY g."day", g."kind"
+        ), counted AS (
+            INSERT INTO public."GroupMomentDay" AS d ("day", "kind", "sent", "opens", "challenges", "withdrawn")
+            SELECT s."day", s."kind", s.sent, coalesce(v.opens, 0), coalesce(v.challenges, 0), s.withdrawn
+              FROM sent s LEFT JOIN views v ON v."day" = s."day" AND v."kind" = s."kind"
+            ON CONFLICT ("day", "kind") DO UPDATE
+               SET "sent" = d."sent" + EXCLUDED."sent",
+                   "opens" = d."opens" + EXCLUDED."opens",
+                   "challenges" = d."challenges" + EXCLUDED."challenges",
+                   "withdrawn" = d."withdrawn" + EXCLUDED."withdrawn"
+            RETURNING 1
+        )
+        SELECT count(*) INTO v_batch FROM gone;
+        v_moments := v_moments + v_batch;
+        EXIT WHEN v_batch < 5000 OR v_round >= 20;
+    END LOOP;
+
+    DELETE FROM public."GroupMomentReport" r
+     WHERE (r."status" <> 'PENDING' AND r."resolvedAt" < p_now - interval '90 days')
+        OR (r."status" = 'PENDING' AND r."createdAt" < p_now - interval '180 days');
+    GET DIAGNOSTICS v_reports = ROW_COUNT;
+
+    RETURN jsonb_build_object('moments', v_moments, 'reports', v_reports);
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION app_private.purge_moments(timestamptz) FROM PUBLIC;
+
+-- ===== Phần 4: xp_paid_once =====
 -- H-2 và H-3 (báo cáo docs/bao-cao/test-logic-2026-12-23.md): XP "một lần" chỉ trả một lần.
 --   * merge_player: +5 "lần đầu chơi game này" nhận ở cả khách lẫn tài khoản thì bù một dòng âm
 --     MERGE_DEDUP, như các phần thưởng một lần khác (tài liệu 01 §3.6).
@@ -424,3 +561,63 @@ $function$;
 
 REVOKE ALL ON FUNCTION app_private.merge_player(uuid, uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.ingest_events(uuid, jsonb) FROM PUBLIC;
+
+-- ===== Phần 5: week_board_plausible_days =====
+-- H-16: bảng xếp hạng tuần. Một ngày có điểm vô lý (lưu trước khi có giới hạn) từng làm người chơi
+-- mất khỏi cả bảng tuần, vì hàm lấy điểm cao nhất tuần rồi mới lọc. Nay lọc từng ngày trước.
+-- Bảng ngày không đổi; bảng "mọi lúc" vẫn lọc kỷ lục như cũ.
+CREATE OR REPLACE FUNCTION app_private.leaderboard_scores(p_game text, p_from date, p_to date)
+ RETURNS TABLE("playerId" uuid, score bigint, "sortKey" numeric)
+ LANGUAGE sql
+ STABLE
+ SET search_path TO ''
+AS $function$
+    WITH cfg AS (
+        SELECT coalesce((SELECT c."scoreOrder" FROM public."GameCuration" c WHERE c."gameSlug" = p_game), 'DESC') AS ord
+    ), lim AS (
+        SELECT l."limitScore" FROM public."GameScoreLimit" l, cfg
+         WHERE l."gameSlug" = p_game AND l."scoreOrder" = cfg.ord
+    ), raw AS (
+        SELECT d."playerId",
+               CASE WHEN cfg.ord = 'ASC' THEN min(d."bestScore") ELSE max(d."bestScore") END AS score
+          FROM public."PlayerGameDay" d, cfg
+         WHERE p_from IS NOT NULL AND d."gameSlug" = p_game
+           AND d."day" BETWEEN p_from AND p_to AND d."bestScore" IS NOT NULL
+           AND NOT EXISTS (
+                SELECT 1 FROM lim
+                 WHERE CASE WHEN cfg.ord = 'ASC' THEN d."bestScore" < lim."limitScore" ELSE d."bestScore" > lim."limitScore" END)
+         GROUP BY d."playerId", cfg.ord
+        UNION ALL
+        SELECT s."playerId", s."bestScore"
+          FROM public."PlayerGameStat" s
+         WHERE p_from IS NULL AND s."gameSlug" = p_game AND s."bestScore" IS NOT NULL
+    )
+    SELECT r."playerId", r.score,
+           CASE WHEN cfg.ord = 'ASC' THEN r.score::numeric ELSE -r.score::numeric END
+      FROM raw r
+      JOIN public."Player" p ON p."id" = r."playerId"
+      LEFT JOIN public."User" u ON u."id" = p."userId"
+     CROSS JOIN cfg
+     WHERE p."status" <> 'MERGED'
+       AND NOT coalesce(u."isBanned", false)
+       AND (cfg.ord = 'DESC' OR r.score > 0)
+       AND NOT EXISTS (
+            SELECT 1 FROM lim
+             WHERE CASE WHEN cfg.ord = 'ASC' THEN r.score < lim."limitScore" ELSE r.score > lim."limitScore" END)
+$function$;
+
+REVOKE ALL ON FUNCTION app_private.leaderboard_scores(text, date, date) FROM PUBLIC;
+
+-- ===== Phần 6: tet_daily_no_dice =====
+-- V-16 (luật A2, docs/quy-tac/02): game gieo xúc xắc không đặt ở trang chủ, mà trang chủ hiện thử thách
+-- của ngày. Hai ngày Tết 2027 đang xếp Ludo và Rắn và thang: đổi sang game tự làm, giữ mục tiêu 3 lượt.
+-- 06/02 (mùng 1 Tết): Ô ăn quan, trò chơi dân gian. 08/02: Chip Taxi xếp xe, màn ngắn, cả nhà chơi được.
+-- Chỉ đổi khi ngày đó còn đúng game cũ (admin đã đổi thì giữ) và chưa tới.
+UPDATE "DailyChallenge" d
+   SET "gameSlug" = v.new_slug, "goal" = 'ROUNDS', "target" = 3, "skill" = 'LOGIC'
+  FROM (VALUES
+    (DATE '2027-02-06', 'ludo-legend',        'g9k-o-an-quan'),
+    (DATE '2027-02-08', 'snakes-and-ladders', 'g9k-chip-taxi-puzzle')
+  ) AS v(day, old_slug, new_slug)
+ WHERE d."day" = v.day AND d."gameSlug" = v.old_slug
+   AND d."day" > (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date;
