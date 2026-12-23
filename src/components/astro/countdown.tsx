@@ -65,3 +65,13 @@ export function vnDayText(at: string, locale: string): string {
         return new Date(Date.parse(at) + 7 * 3_600_000).toISOString().slice(0, 10);
     }
 }
+
+type When = { at: string; week?: { from: string; to: string } };
+
+/** The week of a parade whose challenge is open ("15/02/2027 – 21/02/2027"), else null: its day is not told yet. */
+export function weekText(e: When, locale: string): string | null {
+    return e.week ? `${vnDayText(`${e.week.from}T05:00:00Z`, locale)} – ${vnDayText(`${e.week.to}T05:00:00Z`, locale)}` : null;
+}
+
+/** When an appointment is, as far as it may be told: its week, or its minute in Vietnam time. */
+export const whenText = (e: When, locale: string): string => weekText(e, locale) ?? vnText(e.at, locale);

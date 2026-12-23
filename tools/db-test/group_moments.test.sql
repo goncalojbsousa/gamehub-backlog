@@ -197,7 +197,10 @@ BEGIN
     -- Job đêm gọi việc xoá.
     INSERT INTO "GroupMoment" ("groupId", "senderPlayerId", "kind", "gameSlug", "chipPose", "note") VALUES (g, c, 'CHEER', 'g9k-night', 'cheer', 'FUN') RETURNING "id" INTO m2;
     UPDATE "GroupMoment" SET "withdrawnAt" = now() WHERE "id" = m2;
-    r := app_private.nightly(now());
+    -- Đã thu hồi vẫn nằm lại tới đủ 24 giờ, để giới hạn 10 mỗi ngày đếm đúng (V-20); không ai mở được.
+    PERFORM app_private.purge_moments(now());
+    IF NOT EXISTS (SELECT 1 FROM "GroupMoment" WHERE "id" = m2) THEN RAISE EXCEPTION 'moments: a withdrawn one was purged before 24 hours'; END IF;
+    r := app_private.nightly(now() + interval '25 hours');
     IF NOT (r ? 'moments') OR EXISTS (SELECT 1 FROM "GroupMoment" WHERE "id" = m2) THEN RAISE EXCEPTION 'moments: nightly did not purge %', r; END IF;
 
     -- Rời nhóm: mọi khoảnh khắc mình gửi trong nhóm đi theo.

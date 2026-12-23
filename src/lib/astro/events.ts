@@ -48,6 +48,11 @@ export interface AstroEvent {
     errorMin: number;
     /** Shown from this day on, with the days and hours left. */
     announceAt: string;
+    /**
+     * Only on the public copy of a parade whose line challenge is still open (publicEvent): the Vietnam
+     * week it falls in, Monday to Sunday. `at` is then that Monday 00:00, not the moment.
+     */
+    week?: { from: string; to: string };
 }
 
 /** Weeks of notice: a big event 9 weeks (time to plan, and to solve the line challenge), others 6. */
@@ -176,7 +181,8 @@ function parades(from: number, to: number): { at: number; planets: PlanetId[]; s
 const vnStamp = (t: number) => new Date(t + 7 * HOUR).toISOString().slice(0, 10).replaceAll('-', '');
 
 function make(kind: AstroKind, t: number, bodies: StageId[], big: boolean, errorMin: number, extra: Partial<AstroEvent> = {}, idPart = ''): AstroEvent {
-    const announce = t - (big ? ANNOUNCE_DAYS_BIG : ANNOUNCE_DAYS) * DAY;
+    // A parade counts from the Monday of its week: counted from the moment, the day would give the answer away.
+    const announce = (kind === 'parade' ? vnWeekStart(t) : t) - (big ? ANNOUNCE_DAYS_BIG : ANNOUNCE_DAYS) * DAY;
     return {
         id: `${kind}${idPart ? `-${idPart}` : ''}-${vnStamp(t)}`,
         kind,
@@ -252,6 +258,7 @@ export function later(list: readonly AstroEvent[], now: Date): AstroEvent[] {
 
 /** An event by id: from the current span, else worked out around the day its id names. */
 export function findAstroEvent(id: string, now: Date = new Date()): AstroEvent | null {
+    if (id.startsWith('parade-')) return findParade(id, now);
     const hit = eventsAround(now).find((e) => e.id === id);
     if (hit || !isAstroId(id)) return hit ?? null;
     const m = /(\d{4})(\d{2})(\d{2})$/.exec(id)!;
@@ -260,7 +267,40 @@ export function findAstroEvent(id: string, now: Date = new Date()): AstroEvent |
     return computeEvents(new Date(day - 40 * DAY), new Date(day + 40 * DAY)).find((e) => e.id === id) ?? null;
 }
 
-export const isAstroId = (v: string) => /^[a-z-]{4,40}-\d{8}$/.test(v);
+/** A stored id, or the public id of a parade ("parade-2027-w07"), which names its week and not its day. */
+export const isAstroId = (v: string) => /^[a-z-]{4,40}-(?:\d{8}|\d{4}-w\d{2})$/.test(v);
+
+/** Monday 00:00 (Vietnam) of the week holding `at`, UTC ms. */
+export function vnWeekStart(at: Date | string | number): number {
+    const local = Math.floor((new Date(at).getTime() + 7 * HOUR) / DAY); // days since 1970-01-01, a Thursday
+    return (local - ((local + 3) % 7)) * DAY - 7 * HOUR;
+}
+
+/** ISO week of `at` in Vietnam: "2027-w07". */
+function weekName(at: Date | string | number): string {
+    const thursday = new Date(vnWeekStart(at) + 3 * DAY + 7 * HOUR);
+    const year = thursday.getUTCFullYear();
+    return `${year}-w${String(Math.floor((thursday.getTime() - Date.UTC(year, 0, 1)) / DAY / 7) + 1).padStart(2, '0')}`;
+}
+
+/** The id players see: a parade's day is the answer of its challenge, so its id names the week only. */
+export const publicId = (e: Pick<AstroEvent, 'id' | 'kind' | 'at'>): string => (e.kind === 'parade' ? `parade-${weekName(e.at)}` : e.id);
+
+/**
+ * A parade by either id. Any day of its week finds it, so trying days one by one tells nothing
+ * (old links carry the stored id, "parade-20270217").
+ */
+function findParade(id: string, now: Date): AstroEvent | null {
+    const day = /^parade-(\d{4})(\d{2})(\d{2})$/.exec(id);
+    const week = /^parade-(\d{4}-w\d{2})$/.exec(id);
+    const name = week ? week[1] : day ? weekName(`${day[1]}-${day[2]}-${day[3]}T05:00:00Z`) : null;
+    if (!name || name.includes('NaN')) return null;
+    const same = (e: AstroEvent) => e.kind === 'parade' && weekName(e.at) === name;
+    const near = eventsAround(now).find(same);
+    if (near) return near;
+    const mid = Date.UTC(Number(name.slice(0, 4)), 0, 4) + (Number(name.slice(6)) - 1) * 7 * DAY;
+    return computeEvents(new Date(mid - 40 * DAY), new Date(mid + 40 * DAY)).find(same) ?? null;
+}
 
 /** "Tôi đã ở đó": the 3D scene opened within this long of the moment (checked by the server's clock). */
 export { PRESENCE_WINDOW_MS };
