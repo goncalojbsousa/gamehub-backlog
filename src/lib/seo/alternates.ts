@@ -19,21 +19,24 @@ import { absoluteUrl } from '@/src/lib/site';
  */
 const pagePath = (path: string): string => path.split('#')[0] || '/';
 
-/** `{ vi: '/games', en: '/en/games', …, 'x-default': '/games' }`: đường dẫn tương đối cho metadata. */
-export function languagePaths(path: string): Record<string, string> {
+/**
+ * `{ vi: '/games', en: '/en/games', …, 'x-default': '/games' }`: đường dẫn tương đối cho metadata.
+ * `only`: trang chỉ có ở vài ngôn ngữ (bài Tin của Chip: vi, en) thì chỉ liệt kê những bản đó.
+ */
+export function languagePaths(path: string, only?: readonly LocaleCode[]): Record<string, string> {
     const bare = pagePath(path);
     const out: Record<string, string> = {};
-    for (const { code } of locales) out[HREFLANG[code]] = localePath(bare, code);
+    for (const { code } of locales) if (!only || only.includes(code)) out[HREFLANG[code]] = localePath(bare, code);
     out[X_DEFAULT] = localePath(bare, 'vi');
     return out;
 }
 
 /** `alternates` của Next metadata cho một trang ở một ngôn ngữ: canonical của chính bản đó và hreflang đủ 13 dòng. */
-export function localeAlternates(path: string, locale: LocaleCode): NonNullable<Metadata['alternates']> {
-    return { canonical: localePath(pagePath(path), locale), languages: languagePaths(path) };
+export function localeAlternates(path: string, locale: LocaleCode, only?: readonly LocaleCode[]): NonNullable<Metadata['alternates']> {
+    return { canonical: localePath(pagePath(path), locale), languages: languagePaths(path, only) };
 }
 
 /** Như `languagePaths` nhưng là địa chỉ tuyệt đối, cho sitemap. Thứ tự: 12 ngôn ngữ rồi x-default. */
-export function languageLinks(path: string): Array<{ hreflang: string; href: string }> {
-    return Object.entries(languagePaths(path)).map(([hreflang, href]) => ({ hreflang, href: absoluteUrl(href) }));
+export function languageLinks(path: string, only?: readonly LocaleCode[]): Array<{ hreflang: string; href: string }> {
+    return Object.entries(languagePaths(path, only)).map(([hreflang, href]) => ({ hreflang, href: absoluteUrl(href) }));
 }

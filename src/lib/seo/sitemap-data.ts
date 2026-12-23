@@ -9,6 +9,7 @@ import { gamesHref } from '@/src/lib/shelves/games-route';
 import { absoluteUrl } from '@/src/lib/site';
 import { SITEMAP_PAGES, isPrivatePath, localizedEntries, type SitemapEntry, type SitemapFile } from './sitemap';
 import { languageLinks } from './alternates';
+import { NEWS, NEWS_LOCALES, newsCover, newsPath } from '@/src/lib/news/articles';
 
 /** Games search engines may index: playable (not hidden by an admin), not removed, in the selection or from a studio. */
 export async function indexableGames() {
@@ -30,7 +31,9 @@ async function pageEntries(file: SitemapFile, now: Date): Promise<SitemapEntry[]
             .filter((e) => Date.parse(e.at) + 86_400_000 >= now.getTime())
             .map((e) => `/events/sky/${e.id}`);
         const paths = [...SITEMAP_PAGES, ...SEASONAL_EVENTS.map((e) => `/events/${e.slug}`), ...JAMS.map(jamPath), ...astro];
-        return paths.filter((p) => !isPrivatePath(p)).map((p) => ({ loc: absoluteUrl(p) }));
+        // Tin của Chip: each article in the two languages it is written in, with its picture.
+        const news = NEWS.map((n) => ({ loc: absoluteUrl(newsPath(n.slug)), lastmod: n.date.slice(0, 10), images: [absoluteUrl(newsCover(n))], only: NEWS_LOCALES }));
+        return [...paths.filter((p) => !isPrivatePath(p)).map((p): SitemapEntry => ({ loc: absoluteUrl(p) })), ...news];
     }
     const games = await indexableGames();
     if (file === 'categories') {

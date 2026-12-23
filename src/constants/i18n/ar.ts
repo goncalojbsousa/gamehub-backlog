@@ -6684,6 +6684,66 @@ const ar: Catalogue = {
         "Chip والدبابة الصغيرة",
     "owngame.g9k-cell-patrol.title":
         "Chip ودورية الخلايا",
+    "nav.chip.news":
+        "أخبار Chip",
+    "seo.news.title":
+        "أخبار Chip: أدلة ونصائح للألعاب",
+    "seo.news.description":
+        "يشرح Chip طريقة لعب ألعاب Game9K الخاصة وكيف تجمع كل النجوم والعلم الحقيقي وراءها: الخلايا والكيمياء والأرز والقلب والدماغ.",
+    "news.intro":
+        "طريقة اللعب ونصائح حقيقية ومعلومات صحيحة من ألعاب Chip. اقرأ بضع دقائق ثم اضغط زرًا واحدًا والعب.",
+    "news.topics":
+        "المواضيع",
+    "news.topic.chip":
+        "من Chip",
+    "news.topic.body":
+        "علم الجسم",
+    "news.topic.puzzle":
+        "ألغاز",
+    "news.topic.plants":
+        "النباتات",
+    "news.topic.chemistry":
+        "الكيمياء",
+    "news.topic.microbes":
+        "الأحياء الدقيقة",
+    "news.play":
+        "العب الآن",
+    "news.playGame":
+        "العب {game} الآن",
+    "news.openGames":
+        "افتح الألعاب",
+    "news.read":
+        "اقرأ",
+    "news.story":
+        "Chip يحكي",
+    "news.steps":
+        "طريقة اللعب",
+    "news.tips":
+        "نصائح Chip",
+    "news.facts":
+        "غريب لكنه حقيقي",
+    "news.who":
+        "لمن هذه اللعبة",
+    "news.time":
+        "كم تستغرق",
+    "news.two":
+        "يمكن لاثنين اللعب على جهاز واحد",
+    "news.share":
+        "ادعُ صديقًا",
+    "news.shareMore":
+        "رمز QR",
+    "news.more":
+        "المزيد من Chip",
+    "news.all":
+        "كل المقالات",
+    "news.english":
+        "هذا المقال متوفر بالفيتنامية والإنجليزية، وتجد أدناه النسخة الإنجليزية.",
+    "news.guide":
+        "طريقة لعب هذه اللعبة",
+    "news.guideLine":
+        "كتب Chip الدليل الكامل هنا!",
+    "news.contents":
+        "في هذا المقال",
     "owngame.g9k-river-detective.title":
         "Chip محقّق النهر",
     "owngame.g9k-chip-runner.title":

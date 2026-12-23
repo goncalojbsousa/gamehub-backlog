@@ -6684,6 +6684,66 @@ const es: Catalogue = {
         "Chip y el tanque diminuto",
     "owngame.g9k-cell-patrol.title":
         "Chip y la patrulla celular",
+    "nav.chip.news":
+        "Noticias de Chip",
+    "seo.news.title":
+        "Noticias de Chip: guías y trucos de juegos",
+    "seo.news.description":
+        "Chip explica cómo jugar a los juegos propios de Game9K, cómo lograr todas las estrellas y la ciencia real detrás: células, química, arroz, corazón y cerebro.",
+    "news.intro":
+        "Cómo jugar, trucos de verdad y datos curiosos de los juegos de Chip. Lee unos minutos, pulsa un botón y juega.",
+    "news.topics":
+        "Temas",
+    "news.topic.chip":
+        "De Chip",
+    "news.topic.body":
+        "El cuerpo",
+    "news.topic.puzzle":
+        "Puzles",
+    "news.topic.plants":
+        "Plantas",
+    "news.topic.chemistry":
+        "Química",
+    "news.topic.microbes":
+        "Microbios",
+    "news.play":
+        "Jugar ya",
+    "news.playGame":
+        "Jugar ya a {game}",
+    "news.openGames":
+        "Ver los juegos",
+    "news.read":
+        "Leer",
+    "news.story":
+        "Chip cuenta",
+    "news.steps":
+        "Cómo se juega",
+    "news.tips":
+        "Trucos de Chip",
+    "news.facts":
+        "Curioso y cierto",
+    "news.who":
+        "Para quién",
+    "news.time":
+        "Cuánto dura",
+    "news.two":
+        "Dos pueden jugar en un dispositivo",
+    "news.share":
+        "Invita a alguien",
+    "news.shareMore":
+        "Código QR",
+    "news.more":
+        "Más de Chip",
+    "news.all":
+        "Ver todos los artículos",
+    "news.english":
+        "Este artículo está en vietnamita y en inglés; aquí ves la versión en inglés.",
+    "news.guide":
+        "Cómo jugar a este juego",
+    "news.guideLine":
+        "¡Chip escribió aquí la guía completa!",
+    "news.contents":
+        "En este artículo",
     "owngame.g9k-river-detective.title":
         "Chip, detective del río",
     "owngame.g9k-chip-runner.title":

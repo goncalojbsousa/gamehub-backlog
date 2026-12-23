@@ -6684,6 +6684,66 @@ const hi: Catalogue = {
         "Chip और नन्हा टैंक",
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
+    "nav.chip.news":
+        "Chip की ख़बरें",
+    "seo.news.title":
+        "Chip की ख़बरें: गेम गाइड और टिप्स",
+    "seo.news.description":
+        "Chip बताता है Game9K के अपने गेम कैसे खेलें, सारे सितारे कैसे पाएँ और उनके पीछे का सच्चा विज्ञान: कोशिका, रसायन, धान, दिल और दिमाग़।",
+    "news.intro":
+        "Chip वाले गेम कैसे खेलें, असली टिप्स और सच्ची बातें। कुछ मिनट पढ़ें, एक बटन दबाएँ और खेलें।",
+    "news.topics":
+        "विषय",
+    "news.topic.chip":
+        "Chip की बातें",
+    "news.topic.body":
+        "शरीर विज्ञान",
+    "news.topic.puzzle":
+        "पहेलियाँ",
+    "news.topic.plants":
+        "पौधे",
+    "news.topic.chemistry":
+        "रसायन",
+    "news.topic.microbes":
+        "सूक्ष्मजीव",
+    "news.play":
+        "अभी खेलें",
+    "news.playGame":
+        "{game} अभी खेलें",
+    "news.openGames":
+        "गेम देखें",
+    "news.read":
+        "पढ़ें",
+    "news.story":
+        "Chip सुनाता है",
+    "news.steps":
+        "कैसे खेलें",
+    "news.tips":
+        "Chip की टिप्स",
+    "news.facts":
+        "अजीब पर सच",
+    "news.who":
+        "किसके लिए",
+    "news.time":
+        "कितना समय",
+    "news.two":
+        "दो लोग एक ही डिवाइस पर खेल सकते हैं",
+    "news.share":
+        "दोस्त को बुलाएँ",
+    "news.shareMore":
+        "QR कोड",
+    "news.more":
+        "Chip के और लेख",
+    "news.all":
+        "सभी लेख देखें",
+    "news.english":
+        "यह लेख अभी वियतनामी और अंग्रेज़ी में है; नीचे अंग्रेज़ी संस्करण है।",
+    "news.guide":
+        "यह गेम कैसे खेलें",
+    "news.guideLine":
+        "Chip ने पूरी गाइड यहीं लिखी है!",
+    "news.contents":
+        "इस लेख में",
     "owngame.g9k-river-detective.title":
         "Chip, नदी का जासूस",
     "owngame.g9k-chip-runner.title":

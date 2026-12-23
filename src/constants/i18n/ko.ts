@@ -6684,6 +6684,66 @@ const ko: Catalogue = {
         "Chip과 꼬마 탱크",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
+    "nav.chip.news":
+        "Chip의 소식",
+    "seo.news.title":
+        "Chip의 소식: 게임 가이드와 팁",
+    "seo.news.description":
+        "Chip이 Game9K 자체 게임의 방법, 별을 모두 얻는 팁, 진짜 과학을 알려 줍니다. 세포, 화학, 벼, 심장, 뇌. 읽고 바로 플레이하세요.",
+    "news.intro":
+        "Chip이 나오는 게임의 방법, 진짜 팁, 재미있는 사실. 몇 분 읽고 버튼 하나로 바로 플레이하세요.",
+    "news.topics":
+        "주제",
+    "news.topic.chip":
+        "Chip 이야기",
+    "news.topic.body":
+        "몸의 과학",
+    "news.topic.puzzle":
+        "퍼즐",
+    "news.topic.plants":
+        "식물",
+    "news.topic.chemistry":
+        "화학",
+    "news.topic.microbes":
+        "미생물",
+    "news.play":
+        "바로 플레이",
+    "news.playGame":
+        "{game} 바로 플레이",
+    "news.openGames":
+        "게임 보러 가기",
+    "news.read":
+        "읽기",
+    "news.story":
+        "Chip이 들려줘요",
+    "news.steps":
+        "게임 방법",
+    "news.tips":
+        "Chip의 팁",
+    "news.facts":
+        "신기하지만 진짜",
+    "news.who":
+        "누구에게 좋을까",
+    "news.time":
+        "얼마나 걸릴까",
+    "news.two":
+        "한 기기에서 둘이 할 수 있어요",
+    "news.share":
+        "친구와 함께 해요",
+    "news.shareMore":
+        "QR 코드",
+    "news.more":
+        "Chip의 다른 글",
+    "news.all":
+        "모든 글 보기",
+    "news.english":
+        "이 글은 베트남어와 영어로만 있습니다. 아래는 영어판입니다.",
+    "news.guide":
+        "이 게임 하는 방법",
+    "news.guideLine":
+        "Chip이 자세한 방법을 여기에 써 두었어요!",
+    "news.contents":
+        "이 글의 내용",
     "owngame.g9k-river-detective.title":
         "Chip, 강 건너기 탐정",
     "owngame.g9k-chip-runner.title":
