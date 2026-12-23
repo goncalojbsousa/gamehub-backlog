@@ -34,7 +34,7 @@
 | ID | Luồng | Lỗi và cách tái hiện | Mong đợi / thực tế | Chỗ | Trạng thái |
 |---|---|---|---|---|---|
 | V-1 | 1 | Mở lộ trình có `term` dài, ký tự thứ 200 rơi vào giữa một emoji. Postgres từ chối nửa emoji trong `jsonb` | Một sự kiện hỏng không được chặn sự kiện khác. Thực tế: cả lô lỗi 500, máy gửi lại mãi, tiến trình không lên máy chủ nữa | `src/lib/player/schema.ts:37`, `src/components/plan/plan-sync.tsx:27` | **Đã sửa** |
-| V-2 | 2 | Người dưới 18 bị dừng lúc 23:55, để nguyên trang qua 00:00 | Giới hạn tính 00:00–23:59 giờ VN (02 §0.2). Thực tế: vẫn khoá tới khi tải lại | `src/components/play/use-time-guard.ts` | **Đã sửa.** Tài khoản hỏi lại máy chủ, nên chỉnh giờ máy tới trước không mở khoá |
+| V-2 | 2 | Người dưới 18 bị dừng lúc 23:55, để nguyên trang qua 00:00 | Giới hạn tính 00:00–23:59 giờ VN (02 §0.2). Thực tế: vẫn khoá tới khi tải lại | `src/components/play/use-time-guard.ts` | **Đã sửa.** Khi có mạng, tài khoản hỏi lại máy chủ nên chỉnh giờ máy tới trước không mở khoá; khi mất mạng thì vẫn mở được |
 | V-3 | 3, 7 | Nghỉ 10 ngày rồi xem chuỗi ngày; bạn trong nhóm xem bảng nhóm | Nghỉ hai ngày liền thì về 0 (B3). Thực tế: vẫn hiện chuỗi cũ, trong nhóm thì hiện mãi | `src/lib/player/store.ts:63`, `src/lib/friends/server.ts:304`, `src/lib/recap/server.ts:79` | **Đã sửa** lúc đọc |
 | V-4 | 10 | Máy của người dưới 18 mất mạng lúc 19:00, có mạng lại 22:30 | Không báo từ 22:00 tới 06:00 (tài liệu 04). Thực tế: thông báo được giữ 4 giờ nên tới lúc 22:30 | `src/lib/push/server.ts:43` | **Đã sửa** |
 | V-5 | 10 | Một địa chỉ nhận thông báo không trả lời | Thực tế: `sendPush` treo quá 60 giây, mọi người phía sau không nhận được, ngày nào cũng vậy | `src/lib/push/server.ts:40` | **Đã sửa**, chờ tối đa 8 giây |
@@ -114,7 +114,14 @@ Gộp vào một migration:
 
 `npm test` và Vitest không có trong repo. Bộ tương đương là `npm run test:player` (`node:test`); test mới viết theo đó.
 
-@@RESULTS@@
+| Lệnh | `main` | Nhánh này |
+|---|---|---|
+| `npm run lint`, `npx tsc --noEmit` | Đạt | Đạt |
+| `npm run test:db`, `npm run test:schema` | Đạt | Đạt |
+| `npm run test:player` | 1.597 bài: 1.594 đạt, 1 bỏ qua, 2 đỏ do biến `NEXTAUTH_URL` của lần chạy; bỏ biến thì đạt | 1.615 bài: 1.613 đạt, 2 `todo` (H-2, H-3) |
+| `npm run build`, `npm run perf:budget` | Đạt | Đạt |
+| `npm run test:mobile` (Chromium) | 389 bài: 383 đạt, 3 bỏ qua, 3 đỏ ở bộ mẫu khởi đầu do bản sao dùng để chạy thiếu `public/kits` | Đang chạy, xem CI của PR |
+| WebKit | Máy này không có | Đang chạy trên CI |
 
 Test mới: `tests/player/logic-audit.test.ts`, `tests/player/logic-audit-db.test.ts` (PGlite), `tests/mobile/logic-audit.test.mjs` (Playwright; cả ba bài đỏ trên bản cũ).
 
