@@ -29,10 +29,11 @@ async function bellsOk(page, label) {
     const bad = await page.evaluate(() => { const { spots } = WinterBellsNow.state(), w = innerWidth, h = innerHeight, out = []; spots.forEach((p, i) => { if (p.size * 2 < 44) out.push('small ' + i); if (p.x - p.size < 0 || p.x + p.size > w || p.y + p.size > h || p.y - p.size * 1.6 < 60) out.push('outside ' + i); spots.forEach((q, j) => { if (j > i && Math.abs(p.x - q.x) < p.size + q.size - 2 && Math.abs(p.y - q.y) < p.size * 1.6) out.push('together ' + i + ' ' + j); }); }); return out; });
     assert.deepEqual(bad, [], label);
 }
-/** Waits until the next note is due, then taps its bell (and its mate) as a finger would. */
+/** Waits until the next note is due, then taps its bell (and its mate) as a finger would. The easy level takes a ring up to
+ * 230 ms off the beat; on a slow machine one frame alone can be 100 ms, so the tap may come anywhere well inside that. */
 const tapNext = (page, pair) => page.evaluate((pair) => new Promise((done, fail) => {
     const until = performance.now() + 14000; (function look() {
-        const s = WinterBellsNow.state(), n = s.round.due.find((x) => !x.got && (!pair || x.pair) && x.t > s.now - 30); if (n && n.t - s.now < 25) { const v = document.getElementById('view'), q = v.getBoundingClientRect(), all = s.round.due.filter((x) => x === n || (n.pair && x.pair === n.pair)); all.forEach((x, i) => { const p = s.spots[x.bell]; v.dispatchEvent(new PointerEvent('pointerdown', { pointerId: i + 1, pointerType: 'touch', clientX: q.left + p.x, clientY: q.top + p.y, bubbles: true, cancelable: true })); }); return done(all.map((x) => x.got)); }
+        const s = WinterBellsNow.state(), n = s.round.due.find((x) => !x.got && (!pair || x.pair) && x.t > s.now - 130); if (n && n.t - s.now < 60) { const v = document.getElementById('view'), q = v.getBoundingClientRect(), all = s.round.due.filter((x) => x === n || (n.pair && x.pair === n.pair)); all.forEach((x, i) => { const p = s.spots[x.bell]; v.dispatchEvent(new PointerEvent('pointerdown', { pointerId: i + 1, pointerType: 'touch', clientX: q.left + p.x, clientY: q.top + p.y, bubbles: true, cancelable: true })); }); return done(all.map((x) => x.got)); }
         if (performance.now() > until) return fail(new Error('no note came')); requestAnimationFrame(look);
     })();
 }), pair);

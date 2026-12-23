@@ -182,11 +182,12 @@
     var bp = $('bPause'); bp.innerHTML = icon('pause'); bp.setAttribute('aria-label', say(X.PAUSE)); bp.onclick = pause; FX.soundButton($('soundSlot'));
 
     // ─── Every frame ─────────────────────────────────────────────────────────
+    // Up to 400 ms at once: slow frames must not hold the song back, the sound goes on.
     function frame(t) {
-        requestAnimationFrame(frame); if (document.hidden) { last = 0; return; } var dt = last ? Math.min(100, t - last) : 0; last = t;
-        if (playing && !paused) { if (breath > 0) breath -= dt; else step(dt); } draw(t, paused ? 0 : dt / 1000);
+        requestAnimationFrame(frame); if (document.hidden) { last = 0; return; } var dt = last ? Math.min(400, t - last) : 0; last = t;
+        if (playing && !paused) { if (breath > 0) breath -= dt; else step(dt); } draw(t, paused ? 0 : Math.min(100, dt) / 1000);
         // A slow phone gets a softer picture instead of late rings.
-        if (playing && !paused && dt) { slowFor = dt > 24 ? slowFor + 1 : Math.max(0, slowFor - 0.5); if (slowFor > 24 && sharp > 1) { sharp = sharp > 1.5 ? 1.5 : 1; slowFor = 0; place(); } }
+        if (playing && !paused && dt) { slowFor = dt > 24 ? slowFor + 1 : Math.max(0, slowFor - 0.5); if (slowFor > 24 && sharp > 0.75) { sharp = sharp > 1.5 ? 1.5 : sharp > 1 ? 1 : 0.75; slowFor = 0; place(); } }
     }
     var again = 0; addEventListener('resize', function () { clearTimeout(again); again = setTimeout(place, 60); });
     document.title = say(X.TITLE); place(); menu(); requestAnimationFrame(frame); G9K.ready(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (chart) place(); });
