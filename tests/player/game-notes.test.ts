@@ -12,7 +12,7 @@ import type { PGlite } from '@electric-sql/pglite';
 import type { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 import { voiceCopy } from '../../src/lib/game-voice/copy';
 import { MASK, maskPersonal } from '../../src/lib/game-voice/mask';
-import { NOTE_MAX, parseNote, parseNoteChange } from '../../src/lib/game-voice/rules';
+import { NOTE_KEEP_DAYS, NOTE_MAX, SEND_MAX, parseNote, parseNoteChange, parseSend } from '../../src/lib/game-voice/rules';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 
@@ -97,20 +97,27 @@ test('a note is parsed: a game, a kind, 2 to 500 characters; an admin never send
     assert.equal(parseNote({ ...ok, kind: 'CHAT' }), null);
     assert.equal(parseNote({ ...ok, build: '1; DROP' })?.build, null);
     assert.ok(!('playerId' in (parseNote({ ...ok, playerId: 'x' }) as object)), 'an id claimed in the body is never read');
-    assert.deepEqual(parseNoteChange({ id: '3', hidden: true, body: 'khác' }), { id: '3', hidden: true });
+    assert.deepEqual(parseNoteChange({ id: '3', ideaId: '4', body: 'khác' }), { id: '3', ideaId: '4' });
     assert.equal(parseNoteChange({ id: '3' }), null);
+    assert.deepEqual(parseSend({ game: 'st-1', items: [{ id: '3' }] }), { game: 'st-1', items: [{ id: '3' }], note: null });
+    assert.deepEqual(parseSend({ game: 'st-1', items: [{ id: '3', text: ' Màn 3 khó ' }], note: ' Nhiều bạn nói ' }), { game: 'st-1', items: [{ id: '3', text: 'Màn 3 khó' }], note: 'Nhiều bạn nói' });
+    for (const items of [[], [{ id: 'x' }], [{ id: '3' }, { id: '3' }], [{ id: '3', text: '' }], Array.from({ length: SEND_MAX + 1 }, (_, i) => ({ id: String(i + 1) }))]) assert.equal(parseSend({ game: 'st-1', items }), null);
 });
 
 // ------------------------------------------------------------------- who may read
 
-test('only the admin, studio and "của tôi" routes can reach the notes; no page does', () => {
+test('only the admin, "của tôi", studio-copy and nightly routes can reach the notes; no page does', () => {
     const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = path.join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.tsx?$/.test(f) ? [p] : []; });
-    const readers = files('src').filter((f) => /import (?!type)[^;]*game-voice\/notes'/.test(read(f)) || (f !== 'src/lib/game-voice/notes.ts' && /gameNote\./.test(read(f)))).sort();
-    assert.deepEqual(readers, ['src/app/api/admin/game-feedback/notes/route.ts', 'src/app/api/feedback/mine/route.ts', 'src/app/api/game-feedback/notes/route.ts', 'src/app/api/studio/feedback/route.ts']);
-    assert.ok(read('src/app/api/admin/game-feedback/notes/route.ts').match(/requireAdmin\(\)/g)!.length === 2);
+    const readers = files('src').filter((f) => /import (?!type)[^;]*game-voice\/notes'/.test(read(f)) || (f !== 'src/lib/game-voice/notes.ts' && /\.gameNote\.|"GameNote"/.test(read(f)) && f !== 'src/lib/game-voice/db.ts')).sort();
+    assert.deepEqual(readers, ['src/app/api/admin/game-feedback/notes/route.ts', 'src/app/api/cron/nightly/route.ts', 'src/app/api/feedback/mine/route.ts', 'src/app/api/game-feedback/notes/route.ts', 'src/app/api/studio/feedback/route.ts']);
+    assert.ok(read('src/app/api/admin/game-feedback/notes/route.ts').match(/requireAdmin\(\)/g)!.length === 4);
     const studio = read('src/app/api/studio/feedback/route.ts');
     assert.ok(studio.includes('requireStudioUser()') && studio.includes("status: 'ACTIVE'"));
     assert.ok(!/export async function (POST|PATCH|PUT|DELETE)/.test(studio), 'a studio cannot answer a player');
+    // What the studio route calls never touches the players' own rows.
+    const lib = read('src/lib/game-voice/notes.ts');
+    const forStudio = lib.slice(lib.indexOf('export async function studioGames'), lib.indexOf('export interface MyNote'));
+    assert.ok(forStudio.includes('gameStudioNote') && !/gameNote\b|"GameNote"/.test(forStudio));
 });
 
 test('the box says who reads before a word is typed, in 12 languages, and nothing is logged', () => {
@@ -183,7 +190,7 @@ after(async () => {
 });
 beforeEach(async () => {
     if (!db) return;
-    await db.exec(`delete from "GameNote"; delete from "GameIdea"; delete from "Player"`);
+    await db.exec(`delete from "GameNote"; delete from "GameStudioNote"; delete from "GameIdea"; delete from "Player"`);
     await db.query(`insert into "Player"(id, status, "userId", "linkedAt") values ($1, 'LINKED', $2, now())`, [P, ME]);
     await db.query(`insert into "Player"(id, "secretHash") values ($1, repeat('a', 64))`, [GUEST]);
 });
@@ -200,33 +207,80 @@ test('what is stored is already covered, with the version played', async () => {
     assert.deepEqual(all.map((n) => n.version).sort(), ['1.1', '1.2', null].sort(), 'the build of the page; the live one when it never ran; none for our own game');
 });
 
-test('a studio reads only its own games, never a hidden note, and never who wrote', async () => {
-    await say(G1, 'Lời cho studio một');
-    await say(G2, 'Lời cho studio hai');
-    assert.equal(await notes.studioFeedback(G2, [S1]), null, 'another studio\'s game looks missing');
-    assert.equal(await notes.studioFeedback('g9k-2048', [S1]), null, 'our own games: admins only');
-    assert.deepEqual((await notes.studioGames([S1])).map((g) => [g.slug, g.notes]), [[G1, 1]]);
-    const mine = (await notes.studioFeedback(G1, [S1]))!;
-    assert.deepEqual(Object.keys(mine.notes[0]).sort(), ['body', 'code', 'createdAt', 'id', 'kind', 'lang', 'masked', 'version']);
-    assert.match(mine.notes[0].createdAt, /^\d{4}-\d{2}-\d{2}$/, 'the day, not the minute');
-    assert.ok(!JSON.stringify(mine).includes(P) && !JSON.stringify(mine).includes(ME));
-    const other = (await notes.studioFeedback(G2, [S2]))!;
-    assert.notEqual(mine.notes[0].code, other.notes[0].code, 'the same player: two studios cannot tell');
-    const [note] = await notes.adminNotes(G1);
-    assert.deepEqual(await notes.changeNote(note.id, { hidden: true }), { ok: true });
-    assert.equal((await notes.studioFeedback(G1, [S1]))!.notes.length, 0);
-    assert.equal((await notes.studioGames([S1]))[0].notes, 0);
-    assert.equal((await notes.adminNotes(G1)).length, 1, 'the admin still reads it');
+const ids = async (game: string) => (await notes.adminNotes(game)).map((n) => n.id).reverse();
+const inbox = async (game: string, studio: string) => (await notes.studioFeedback(game, [studio]))?.notes ?? null;
+
+test('a studio reads nothing players wrote until an admin sends it, and then only a copy', async () => {
+    await say(G1, 'Màn 3 khó quá', { build: 1 });
+    assert.deepEqual(await inbox(G1, S1), [], 'written, not sent: the studio sees nothing');
+    assert.equal((await notes.studioGames([S1]))[0].notes, 0, 'nor how many');
+    const [id] = await ids(G1);
+    assert.equal(await notes.sendToStudio({ game: G1, items: [{ id }], note: null }), 1);
+    const [got] = (await inbox(G1, S1))!;
+    assert.deepEqual({ ...got, id: '', day: '' }, { id: '', kind: 'PROBLEM', body: 'Màn 3 khó quá', adminNote: null, lang: 'vi', version: '1.1', day: '' });
+    assert.match(got.day, /^\d{4}-\d{2}-\d{2}$/);
+    const { rows } = await db.query<{ row: string }>(`select row_to_json(n)::text as row from "GameStudioNote" n`);
+    for (const secret of [P, ME, K]) assert.ok(!rows[0].row.includes(secret), 'nothing leads back to the player');
+    assert.equal(await notes.sendToStudio({ game: G1, items: [{ id }], note: null }), null, 'a double click sends once');
+    assert.ok((await notes.adminNotes(G1))[0].sentAt);
 });
 
-test('one player keeps one code with a studio, also after signing in; no player, a code per note', async () => {
+test('studio A never reads what was sent to studio B; our own games are sent to nobody', async () => {
+    await say(G1, 'Lời cho studio một');
+    await say(G2, 'Lời cho studio hai');
+    await say('g9k-2048', 'Lời về game của Game9K');
+    const [one] = await ids(G1);
+    const [two] = await ids(G2);
+    const [own] = await ids('g9k-2048');
+    assert.equal(await notes.sendToStudio({ game: G2, items: [{ id: two }], note: null }), 1);
+    assert.equal(await inbox(G2, S1), null, 'another studio\'s game looks missing');
+    assert.deepEqual(await inbox(G1, S1), []);
+    assert.equal((await inbox(G2, S2))!.length, 1);
+    assert.equal(await notes.sendToStudio({ game: G1, items: [{ id: one }, { id: two }], note: null }), null, 'a note of another game: nothing is sent at all');
+    assert.equal((await notes.adminNotes(G1))[0].sentAt, null);
+    assert.equal(await notes.sendToStudio({ game: 'g9k-2048', items: [{ id: own }], note: null }), null);
+});
+
+test('quick send: edited, with a note, several at once; personal details are covered once more', async () => {
+    await say(G1, 'Lời một');
+    await say(G1, 'Lời hai');
+    await say(G1, 'Lời ba');
+    const [a, b, c] = await ids(G1);
+    assert.equal(await notes.sendToStudio({ game: G1, items: [{ id: a, text: 'Lời một, gọi 0912345678' }], note: 'Zalo: gamehub' }), 1);
+    assert.equal(await notes.sendToStudio({ game: G1, items: [{ id: b }, { id: c }], note: 'Nhiều bạn cùng nói' }), 2);
+    const got = (await inbox(G1, S1))!;
+    assert.deepEqual(got.map((n) => n.body).sort(), [`Lời một, gọi ${MASK}`, 'Lời hai', 'Lời ba'].sort());
+    assert.equal(got.find((n) => n.body.startsWith('Lời một'))?.adminNote, MASK);
+    assert.equal(got.filter((n) => n.adminNote === 'Nhiều bạn cùng nói').length, 2);
+    assert.equal((await notes.adminNotes(G1)).find((n) => n.id === a)?.body, 'Lời một', 'the player\'s own words never change');
+});
+
+test('the original goes after 180 days or when an admin deletes it; the studio keeps its copy', async () => {
+    await say(G1, 'Lời cũ');
+    await say(G1, 'Lời mới');
+    const [old, fresh] = await ids(G1);
+    await notes.sendToStudio({ game: G1, items: [{ id: old }, { id: fresh }], note: null });
+    await db.exec('set session_replication_role = replica');
+    await db.query(`update "GameNote" set "createdAt" = now() - $1 * interval '1 day' where id = $2`, [NOTE_KEEP_DAYS + 1, old]);
+    await db.exec('set session_replication_role = origin');
+    assert.deepEqual((await notes.adminNotes(G1)).map((n) => n.id), [fresh], 'not read even before the nightly job');
+    assert.equal(await notes.purgeOldNotes(), 1);
+    assert.equal(await notes.deleteNote(fresh), true);
+    assert.equal(await notes.deleteNote(fresh), false);
+    assert.equal(await prisma.gameNote.count(), 0);
+    assert.equal((await inbox(G1, S1))!.length, 2);
+    assert.ok(read('src/app/api/cron/nightly/route.ts').includes('await purgeOldNotes()'));
+});
+
+test('one player keeps one code for the admin, also after signing in; no player, a code per note', async () => {
     await say(G1, 'Viết lúc là khách', { player: GUEST });
     await db.query(`select app_private.merge_player($1, $2)`, [GUEST, P]);
     await say(G1, 'Viết sau khi đăng nhập');
     await say(G1, 'Máy không giữ danh tính', { player: null });
     await say(G1, 'Máy khác không giữ danh tính', { player: null });
-    const codes = (await notes.studioFeedback(G1, [S1]))!.notes.map((n) => n.code);
-    assert.equal(new Set(codes).size, 3);
+    const all = await notes.adminNotes(G1);
+    assert.equal(new Set(all.map((n) => n.code)).size, 3);
+    assert.ok(!JSON.stringify(all).includes(P) && !JSON.stringify(all).includes(GUEST));
     assert.deepEqual((await notes.myNotes(ME)).map((n) => n.body).sort(), ['Viết lúc là khách', 'Viết sau khi đăng nhập'].sort());
     assert.equal((await notes.myNotes(OWNER)).length, 0);
 });
@@ -237,8 +291,8 @@ test('the dot: when the idea made of the words is done, gone once seen', async (
     const id = await voice.createIdea({ gameSlug: G1, title: 'Thêm chế độ hai người', titleEn: null });
     const elsewhere = await voice.createIdea({ gameSlug: G2, title: 'Ý tưởng của game khác', titleEn: null });
     const [note] = await notes.adminNotes(G1);
-    assert.deepEqual(await notes.changeNote(note.id, { ideaId: elsewhere }), { ok: false, error: 'unknown' });
-    assert.deepEqual(await notes.changeNote(note.id, { ideaId: id }), { ok: true });
+    assert.deepEqual(await notes.linkNote(note.id, elsewhere), { ok: false, error: 'unknown' });
+    assert.deepEqual(await notes.linkNote(note.id, id), { ok: true });
     assert.equal(await voice.unreadIdeas(ME), 0, '"đang xem" is not news');
     await voice.changeIdea(id, { status: 'DONE' });
     assert.equal(await voice.unreadIdeas(ME), 1);

@@ -8,9 +8,9 @@ export const dynamic = 'force-dynamic';
 const PRIVATE = { 'Cache-Control': 'private, no-store' };
 
 /**
- * GET /api/studio/feedback — the games of the caller's active studios; `?game=slug` — what players tapped and
- * wrote about one of them (doc 95 §3.2), each note with the version played and a code that means nothing to
- * another studio. Another studio's game looks missing. Hidden notes are never mentioned.
+ * GET /api/studio/feedback — the games of the caller's active studios; `?game=slug` — how often each
+ * tag was tapped, the ideas, and what "Admin Game9K" passed on about one of them (doc 95 §3.2). What players
+ * wrote is never read here, only the copies an admin sent. Another studio's game looks missing.
  */
 export async function GET(request: Request) {
     const user = await requireStudioUser();

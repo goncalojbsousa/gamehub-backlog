@@ -3,7 +3,7 @@
 --
 -- Trang công khai không có chữ của người chơi: họ chỉ bấm, mọi chữ hiện ra do đội Game9K viết (A7).
 -- Trang chỉ hiện số đếm gộp. Chữ chi tiết (chủ dự án 23/12/2026: mọi người chơi, kể cả trẻ em và khách) là
--- riêng tư, nằm ở "GameNote", chỉ admin và studio của game đọc. Không lưu IP hay mã thiết bị: "senderKey" là SHA-256 của IP + ngày + bí mật,
+-- riêng tư, nằm ở "GameNote", CHỈ admin đọc; studio chỉ nhận bản sao admin gửi ("GameStudioNote"). Không lưu IP hay mã thiết bị: "senderKey" là SHA-256 của IP + ngày + bí mật,
 -- đổi mỗi ngày, như bảng "Feedback".
 --
 -- "GameFeedbackTag"  thẻ. "gameSlug" NULL là thẻ chung cho mọi game (có "code", nhãn 12 ngôn ngữ nằm trong
@@ -18,8 +18,12 @@
 -- "GameNote"         một đoạn chữ riêng tư (tối đa 500 ký tự) về một game. Máy chủ đã che thông tin cá nhân
 --                    ("•••") TRƯỚC khi ghi; bản gốc không lưu ở đâu cả. "playerId" là UUID ẩn danh của người chơi,
 --                    NULL khi máy không giữ được danh tính; không tên, không email, không IP. "buildNumber",
---                    "version": bản game đang chơi lúc gửi. "hidden": admin ẩn khỏi studio. "ideaId": ý tưởng
---                    admin rút ra từ đoạn này. Xoá tài khoản thì xoá luôn.
+--                    "version": bản game đang chơi lúc gửi. "sentAt": admin đã gửi cho studio lúc nào. "ideaId":
+--                    ý tưởng admin rút ra từ đoạn này. Xoá tài khoản thì xoá luôn; tự xoá sau 180 ngày
+--                    (/api/cron/nightly).
+-- "GameStudioNote"   bản sao một câu admin gửi cho studio của game, đứng tên "Admin Game9K", có thể kèm ghi chú.
+--                    Không có cột nào trỏ về người viết hay về "GameNote", nên xoá chữ gốc không mất tin studio đã
+--                    nhận, và studio không lần ra được ai viết.
 --
 -- Đọc và ghi chỉ qua máy chủ: RLS bật, không cấp quyền cho anon, authenticated.
 
@@ -109,7 +113,7 @@ CREATE TABLE "GameNote" (
     "version"     VARCHAR(20),
     "playerId"    UUID,
     "senderKey"   CHAR(64)     NOT NULL,
-    "hidden"      BOOLEAN      NOT NULL DEFAULT false,
+    "sentAt"      TIMESTAMPTZ,
     "ideaId"      BIGINT,
     "changedAt"   TIMESTAMPTZ,
     "seenAt"      TIMESTAMPTZ  NOT NULL DEFAULT now(),
@@ -128,6 +132,26 @@ CREATE INDEX "idx_game_note_created" ON "GameNote" ("createdAt" DESC);
 CREATE INDEX "idx_game_note_sender" ON "GameNote" ("senderKey", "createdAt");
 CREATE INDEX "idx_game_note_player" ON "GameNote" ("playerId") WHERE "playerId" IS NOT NULL;
 CREATE INDEX "idx_game_note_idea" ON "GameNote" ("ideaId") WHERE "ideaId" IS NOT NULL;
+
+CREATE TABLE "GameStudioNote" (
+    "id"          BIGSERIAL    NOT NULL,
+    "studioId"    UUID         NOT NULL,
+    "gameSlug"    VARCHAR(64)  NOT NULL,
+    "kind"        VARCHAR(8)   NOT NULL,
+    "body"        VARCHAR(500) NOT NULL,
+    "adminNote"   VARCHAR(300),
+    "lang"        VARCHAR(5),
+    "buildNumber" SMALLINT,
+    "version"     VARCHAR(20),
+    "createdAt"   TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT "GameStudioNote_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "GameStudioNote_studio_fkey" FOREIGN KEY ("studioId") REFERENCES "Studio"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "GameStudioNote_kind_check" CHECK ("kind" IN ('LIKE', 'PROBLEM', 'IDEA')),
+    CONSTRAINT "GameStudioNote_body_check" CHECK (char_length(btrim("body")) BETWEEN 2 AND 500),
+    CONSTRAINT "GameStudioNote_adminNote_check" CHECK ("adminNote" IS NULL OR char_length(btrim("adminNote")) BETWEEN 2 AND 300),
+    CONSTRAINT "GameStudioNote_build_check" CHECK (("buildNumber" IS NULL) = ("version" IS NULL))
+);
+CREATE INDEX "idx_game_studio_note_studio" ON "GameStudioNote" ("studioId", "gameSlug", "createdAt" DESC);
 
 -- Thẻ: game, mã và loại không đổi sau khi tạo (số đếm cũ phải còn đúng nghĩa).
 CREATE FUNCTION app_private.game_feedback_tag_guard() RETURNS trigger
@@ -224,8 +248,8 @@ BEGIN
 END $$;
 CREATE TRIGGER "game_idea_vote_guard" BEFORE INSERT OR UPDATE ON "GameIdeaVote" FOR EACH ROW EXECUTE FUNCTION app_private.game_idea_vote_guard();
 
--- Đoạn chữ: không ai sửa được lời hay chuyển nó sang người khác; admin chỉ ẩn khỏi studio và nối với một ý
--- tưởng của đúng game đó. Tối đa 5 đoạn một giờ mỗi người chơi, 20 một giờ mỗi mạng.
+-- Đoạn chữ: không ai sửa được lời hay chuyển nó sang người khác; admin chỉ đánh dấu đã gửi studio (một lần) và
+-- nối với một ý tưởng của đúng game đó. Tối đa 5 đoạn một giờ mỗi người chơi, 20 một giờ mỗi mạng.
 CREATE FUNCTION app_private.game_note_guard() RETURNS trigger
 LANGUAGE plpgsql SET search_path = '' AS $$
 DECLARE
@@ -235,7 +259,7 @@ BEGIN
         NEW."createdAt" := now();
         NEW."seenAt" := now();
         NEW."changedAt" := NULL;
-        NEW."hidden" := false;
+        NEW."sentAt" := NULL;
         NEW."ideaId" := NULL;
         NEW."body" := btrim(NEW."body");
         PERFORM pg_advisory_xact_lock(hashtext('game-note:' || NEW."senderKey"));
@@ -252,6 +276,11 @@ BEGIN
         RAISE EXCEPTION 'game_note.frozen' USING ERRCODE = 'P0001';
     END IF;
     NEW."changedAt" := OLD."changedAt";
+    IF OLD."sentAt" IS NOT NULL THEN
+        NEW."sentAt" := OLD."sentAt";
+    ELSIF NEW."sentAt" IS NOT NULL THEN
+        NEW."sentAt" := now();
+    END IF;
     IF NEW."ideaId" IS NOT NULL AND NEW."ideaId" IS DISTINCT FROM OLD."ideaId" THEN
         SELECT i."status" INTO v_status FROM public."GameIdea" i WHERE i."id" = NEW."ideaId" AND i."gameSlug" = NEW."gameSlug";
         IF v_status IS NULL THEN
@@ -264,6 +293,23 @@ BEGIN
     RETURN NEW;
 END $$;
 CREATE TRIGGER "game_note_guard" BEFORE INSERT OR UPDATE ON "GameNote" FOR EACH ROW EXECUTE FUNCTION app_private.game_note_guard();
+
+-- Bản gửi studio: chỉ tới studio đang có game đó; gửi rồi thì không sửa.
+CREATE FUNCTION app_private.game_studio_note_guard() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        RAISE EXCEPTION 'studio_note.frozen' USING ERRCODE = 'P0001';
+    END IF;
+    NEW."createdAt" := now();
+    NEW."body" := btrim(NEW."body");
+    NEW."adminNote" := NULLIF(btrim(NEW."adminNote"), '');
+    IF NOT EXISTS (SELECT 1 FROM public."CatalogGame" c WHERE c."slug" = NEW."gameSlug" AND c."studioId" = NEW."studioId") THEN
+        RAISE EXCEPTION 'studio_note.studio' USING ERRCODE = 'P0001';
+    END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER "game_studio_note_guard" BEFORE INSERT OR UPDATE ON "GameStudioNote" FOR EACH ROW EXECUTE FUNCTION app_private.game_studio_note_guard();
 
 -- Bộ thẻ chung. Nhãn tiếng Việt, tiếng Anh ở đây để admin đọc; trang dùng nhãn 12 ngôn ngữ theo "code".
 INSERT INTO "GameFeedbackTag" ("code", "kind", "label", "labelEn") VALUES
@@ -310,15 +356,17 @@ ALTER TABLE "GameFeedbackTap" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "GameIdea" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "GameIdeaVote" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "GameNote" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GameStudioNote" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON FUNCTION app_private.game_feedback_tag_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_feedback_tap_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_idea_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_idea_vote_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_note_guard() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.game_studio_note_guard() FROM PUBLIC;
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-        EXECUTE 'REVOKE ALL ON "GameFeedbackTag", "GameFeedbackTap", "GameIdea", "GameIdeaVote", "GameNote" FROM anon, authenticated';
-        EXECUTE 'REVOKE ALL ON SEQUENCE "GameFeedbackTag_id_seq", "GameFeedbackTap_id_seq", "GameIdea_id_seq", "GameIdeaVote_id_seq", "GameNote_id_seq" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON "GameFeedbackTag", "GameFeedbackTap", "GameIdea", "GameIdeaVote", "GameNote", "GameStudioNote" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON SEQUENCE "GameFeedbackTag_id_seq", "GameFeedbackTap_id_seq", "GameIdea_id_seq", "GameIdeaVote_id_seq", "GameNote_id_seq", "GameStudioNote_id_seq" FROM anon, authenticated';
     END IF;
 END $$;

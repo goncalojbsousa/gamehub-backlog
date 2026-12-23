@@ -47,7 +47,7 @@ const vi = {
             title: 'Ai liên lạc được với con?',
             lines: [
                 'Game9K không có chat và không có tin nhắn riêng.',
-                'Con có thể viết góp ý riêng về một game (không bắt buộc). Chỉ đội Game9K và studio làm game đó đọc, không hiện công khai, không kèm tên con, và không ai trả lời con ở đó. Số điện thoại, địa chỉ, tên trường… được tự động che trước khi lưu, nhưng bộ lọc có thể sót: hãy dặn con đừng ghi.',
+                'Con có thể viết góp ý riêng về một game (không bắt buộc). Chỉ đội Game9K đọc, không hiện công khai, không ai trả lời con ở đó, và tự xoá sau 180 ngày. Đội Game9K có thể chuyển ý đó cho studio làm game, không kèm con là ai. Số điện thoại, địa chỉ, tên trường… được tự động che trước khi lưu, nhưng bộ lọc có thể sót: hãy dặn con đừng ghi.',
                 'Nhóm chỉ vào được bằng mã mời, mã hết hạn sau 24 giờ. Trong nhóm chỉ thấy biệt danh, điểm và kỷ lục con tự ghim.',
                 'Hồ sơ và đánh giá của tài khoản dưới 18 tuổi luôn ở chế độ riêng tư.',
             ],
@@ -106,7 +106,7 @@ const en: typeof vi = {
             title: 'Who can reach my child?',
             lines: [
                 'Game9K has no chat and no private messages.',
-                'Your child can write private feedback about a game (optional). Only the Game9K team and the studio that made the game read it. It is never public, does not carry your child’s name, and nobody answers there. Phone numbers, addresses, school names and the like are covered automatically before anything is stored, but a filter can miss some: please remind your child not to write them.',
+                'Your child can write private feedback about a game (optional). Only the Game9K team reads it. It is never public, nobody answers there, and it is deleted after 180 days. The team may pass the idea on to the game’s studio, without saying who your child is. Phone numbers, addresses, school names and the like are covered automatically before anything is stored, but a filter can miss some: please remind your child not to write them.',
                 'Groups open only with an invite code, which expires after 24 hours. Members see nicknames, points and records your child chose to pin.',
                 'Profiles and reviews of accounts under 18 are always private.',
             ],

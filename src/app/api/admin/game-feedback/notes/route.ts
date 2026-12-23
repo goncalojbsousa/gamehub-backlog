@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 import { findAnyGame } from '@/src/lib/catalog/studio';
-import { adminNotes, changeNote } from '@/src/lib/game-voice/notes';
-import { isSlug, parseNoteChange } from '@/src/lib/game-voice/rules';
+import { adminNotes, deleteNote, linkNote, sendToStudio } from '@/src/lib/game-voice/notes';
+import { isId, isSlug, parseNoteChange, parseSend } from '@/src/lib/game-voice/rules';
 
 const PRIVATE = { 'Cache-Control': 'private, no-store' };
 
@@ -23,7 +23,27 @@ export async function GET(request: Request) {
     }
 }
 
-/** PATCH { id, hidden?, ideaId? } — hide a note from the studio, or link it to an idea of that game. Its words never change. */
+/**
+ * POST { game, items: [{ id, text? }], note? } — pass notes on to the game's studio as "Admin Game9K": word for
+ * word, with a line from the admin, or up to 50 at once. The studio gets copies without anything about the players.
+ */
+export async function POST(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
+    const input = parseSend(await request.json().catch(() => null));
+    if (!input) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    try {
+        const sent = await sendToStudio(input);
+        return sent === null ? NextResponse.json({ error: 'Already sent, or no studio to send to' }, { status: 409 }) : NextResponse.json({ sent }, { status: 201 });
+    } catch (error) {
+        console.error('game note send failed', error instanceof Error ? error.name : 'unknown');
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+/** PATCH { id, ideaId } — link a note to an idea of its game (null unlinks). Its words never change. */
 export async function PATCH(request: Request) {
     const banned = await refuseBanned();
     if (banned) return banned;
@@ -32,12 +52,27 @@ export async function PATCH(request: Request) {
     const change = parseNoteChange(await request.json().catch(() => null));
     if (!change) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
     try {
-        const { id, ...rest } = change;
-        const result = await changeNote(id, rest);
+        const result = await linkNote(change.id, change.ideaId);
         return result.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'Not an idea of this game' }, { status: 400 });
     } catch (error) {
         if ((error as { code?: string }).code === 'P2025') return NextResponse.json({ error: 'Not found' }, { status: 404 });
         console.error('game note update failed', error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+/** DELETE ?id=12 — delete what a player wrote. */
+export async function DELETE(request: Request) {
+    const banned = await refuseBanned();
+    if (banned) return banned;
+    const admin = await requireAdmin();
+    if (admin instanceof NextResponse) return admin;
+    const id = new URL(request.url).searchParams.get('id');
+    if (!isId(id)) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    try {
+        return (await deleteNote(id)) ? NextResponse.json({ ok: true }) : NextResponse.json({ error: 'Not found' }, { status: 404 });
+    } catch (error) {
+        console.error('game note delete failed', error);
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
     }
 }

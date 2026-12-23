@@ -910,6 +910,7 @@ model Studio {
   declarations  SubmissionDeclaration[]
   rounds        VersionRound[]
   viaCode       StudioViaCode?
+  gameNotes     GameStudioNote[]
   viaDays       StudioViaDay[]
 
   // Quan hệ ngược của khoá ngoại có trong migration (DB-4).
@@ -2115,7 +2116,7 @@ model GameIdea {
 }
 
 /// Private words about one game, from anyone (doc 95 §3.2). Personal details are masked before the row is written.
-/// Read by admins and, unless `hidden`, by the studio of the game; never on a public page.
+/// Read by admins only, never on a public page; deleted after 180 days. A studio gets copies (GameStudioNote).
 model GameNote {
   id          BigInt    @id @default(autoincrement())
   gameSlug    String    @db.VarChar(64)
@@ -2127,7 +2128,7 @@ model GameNote {
   version     String?   @db.VarChar(20)
   playerId    String?   @db.Uuid // the anonymous player; NULL when the device keeps no identity
   senderKey   String    @db.Char(64)
-  hidden      Boolean   @default(false) // from the studio, by an admin
+  sentAt      DateTime? @db.Timestamptz // when an admin passed it on to the studio (once)
   ideaId      BigInt?
   changedAt   DateTime? @db.Timestamptz
   seenAt      DateTime  @default(now()) @db.Timestamptz
@@ -2140,6 +2141,25 @@ model GameNote {
   @@index([gameSlug, createdAt(sort: Desc)], name: "idx_game_note_game")
   @@index([createdAt(sort: Desc)], name: "idx_game_note_created")
   @@index([senderKey, createdAt], name: "idx_game_note_sender")
+}
+
+/// A copy an admin passed on to the studio of the game, as "Admin Game9K". Nothing in it leads back to the
+/// player or to the GameNote it came from.
+model GameStudioNote {
+  id          BigInt   @id @default(autoincrement())
+  studioId    String   @db.Uuid
+  gameSlug    String   @db.VarChar(64)
+  kind        String   @db.VarChar(8) // LIKE | PROBLEM | IDEA
+  body        String   @db.VarChar(500)
+  adminNote   String?  @db.VarChar(300)
+  lang        String?  @db.VarChar(5)
+  buildNumber Int?     @db.SmallInt
+  version     String?  @db.VarChar(20)
+  createdAt   DateTime @default(now()) @db.Timestamptz
+
+  studio Studio @relation(fields: [studioId], references: [id], onDelete: Cascade, map: "GameStudioNote_studio_fkey")
+
+  @@index([studioId, gameSlug, createdAt(sort: Desc)], name: "idx_game_studio_note_studio")
 }
 
 /// "+1 Mình cũng muốn": once per account, or once per senderKey for a guest.

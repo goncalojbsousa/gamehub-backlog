@@ -112,7 +112,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ShareLink_idea_check') THEN RAISE EXCEPTION 'game_voice: no idea check'; END IF;
 
     -- Chỉ máy chủ đọc và ghi được.
-    FOREACH t IN ARRAY ARRAY['GameFeedbackTag', 'GameFeedbackTap', 'GameIdea', 'GameIdeaVote', 'GameNote'] LOOP
+    FOREACH t IN ARRAY ARRAY['GameFeedbackTag', 'GameFeedbackTap', 'GameIdea', 'GameIdeaVote', 'GameNote', 'GameStudioNote'] LOOP
         IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid = format('%I', t)::regclass) THEN RAISE EXCEPTION 'game_voice: RLS is off on %', t; END IF;
         IF has_table_privilege('anon', format('%I', t), 'SELECT, INSERT, UPDATE, DELETE') OR has_table_privilege('authenticated', format('%I', t), 'SELECT, INSERT, UPDATE, DELETE') THEN
             RAISE EXCEPTION 'game_voice: anon/authenticated can reach %', t;
@@ -137,9 +137,9 @@ BEGIN
     INSERT INTO "GameIdea" ("gameSlug", "title") VALUES ('st-aaaa0002', 'Ý tưởng của game khác') RETURNING "id" INTO other;
 
     -- Lúc gửi: phần của admin luôn trống, giờ do database đặt.
-    INSERT INTO "GameNote" ("gameSlug", "kind", "body", "playerId", "senderKey", "buildNumber", "version", "hidden", "ideaId", "changedAt", "createdAt")
-    VALUES ('st-aaaa0001', 'PROBLEM', '  Màn 3 khó quá  ', p, k, 2, '1.1', true, i, now(), now() - interval '1 year') RETURNING * INTO n;
-    IF n."body" <> 'Màn 3 khó quá' OR n."hidden" OR n."ideaId" IS NOT NULL OR n."changedAt" IS NOT NULL OR n."createdAt" <> now() THEN
+    INSERT INTO "GameNote" ("gameSlug", "kind", "body", "playerId", "senderKey", "buildNumber", "version", "sentAt", "ideaId", "changedAt", "createdAt")
+    VALUES ('st-aaaa0001', 'PROBLEM', '  Màn 3 khó quá  ', p, k, 2, '1.1', now(), i, now(), now() - interval '1 year') RETURNING * INTO n;
+    IF n."body" <> 'Màn 3 khó quá' OR n."sentAt" IS NOT NULL OR n."ideaId" IS NOT NULL OR n."changedAt" IS NOT NULL OR n."createdAt" <> now() THEN
         RAISE EXCEPTION 'game_note: client filled the admin part %', row_to_json(n);
     END IF;
     PERFORM pg_temp.fails(format('INSERT INTO "GameNote" ("gameSlug", "kind", "body", "senderKey") VALUES (''a'', ''IDEA'', %L, %L)', repeat('x', 501), k), 'too long');
@@ -151,9 +151,11 @@ BEGIN
     PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "playerId" = NULL WHERE "id" = %s', n."id"), 'game_note.frozen');
     PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "version" = ''9.9'' WHERE "id" = %s', n."id"), 'game_note.frozen');
 
-    -- Admin: ẩn khỏi studio, nối với ý tưởng của đúng game; nối vào ý tưởng đã có quyết định thì có tin.
-    UPDATE "GameNote" SET "hidden" = true WHERE "id" = n."id" RETURNING * INTO n;
-    IF NOT n."hidden" OR n."changedAt" IS NOT NULL THEN RAISE EXCEPTION 'game_note: hiding told the player'; END IF;
+    -- Admin: đánh dấu đã gửi (một lần, giờ do database đặt), nối với ý tưởng của đúng game; nối vào ý tưởng đã có quyết định thì có tin.
+    UPDATE "GameNote" SET "sentAt" = now() - interval '9 days' WHERE "id" = n."id" RETURNING * INTO n;
+    IF n."sentAt" <> now() OR n."changedAt" IS NOT NULL THEN RAISE EXCEPTION 'game_note: sentAt %', row_to_json(n); END IF;
+    UPDATE "GameNote" SET "sentAt" = NULL WHERE "id" = n."id" RETURNING * INTO n;
+    IF n."sentAt" IS NULL THEN RAISE EXCEPTION 'game_note: a sent note became unsent'; END IF;
     PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "ideaId" = %s WHERE "id" = %s', other, n."id"), 'game_note.idea');
     UPDATE "GameNote" SET "ideaId" = i WHERE "id" = n."id" RETURNING * INTO n;
     IF n."changedAt" IS NOT NULL THEN RAISE EXCEPTION 'game_note: "đang xem" is not news'; END IF;
@@ -177,4 +179,25 @@ BEGIN
     -- Xoá tài khoản: chữ của người đó đi theo.
     DELETE FROM "User" WHERE id = u;
     IF EXISTS (SELECT 1 FROM "GameNote" WHERE "playerId" = p) THEN RAISE EXCEPTION 'game_note: kept after account deletion'; END IF;
+END $$;
+
+-- Bản sao gửi studio "GameStudioNote": đúng studio có game, không sửa, không cột nào trỏ về người viết.
+DO $$
+DECLARE
+    a uuid; b uuid; n RECORD; bad text;
+BEGIN
+    INSERT INTO "Studio"("name", "contactEmail") VALUES ('Studio A', 'a@example.test') RETURNING id INTO a;
+    INSERT INTO "Studio"("name", "contactEmail") VALUES ('Studio B', 'b@example.test') RETURNING id INTO b;
+    INSERT INTO "CatalogGame"("slug", "studioId", "title", "url", "description", "category", "trialEndsAt")
+    VALUES ('st-aaaa0001', a, 'Game A', 'https://example.com/a', 'Mô tả đủ hai mươi ký tự cho game.', 'puzzle', now() + interval '30 days');
+    INSERT INTO "GameStudioNote" ("studioId", "gameSlug", "kind", "body", "adminNote") VALUES (a, 'st-aaaa0001', 'PROBLEM', ' Màn 3 khó quá ', '  ') RETURNING * INTO n;
+    IF n."body" <> 'Màn 3 khó quá' OR n."adminNote" IS NOT NULL THEN RAISE EXCEPTION 'studio_note: not trimmed %', row_to_json(n); END IF;
+    PERFORM pg_temp.fails(format('INSERT INTO "GameStudioNote" ("studioId", "gameSlug", "kind", "body") VALUES (%L, ''st-aaaa0001'', ''IDEA'', ''Gửi nhầm studio'')', b), 'studio_note.studio');
+    PERFORM pg_temp.fails(format('INSERT INTO "GameStudioNote" ("studioId", "gameSlug", "kind", "body") VALUES (%L, ''g9k-2048'', ''IDEA'', ''Game của Game9K'')', a), 'studio_note.studio');
+    PERFORM pg_temp.fails(format('UPDATE "GameStudioNote" SET "body" = ''Lời khác'' WHERE "id" = %s', n."id"), 'studio_note.frozen');
+    SELECT string_agg(column_name, ', ') INTO bad FROM information_schema.columns
+     WHERE table_name = 'GameStudioNote' AND column_name ~* 'player|user|sender|noteId|email|age|birth';
+    IF bad IS NOT NULL THEN RAISE EXCEPTION 'studio_note: columns lead back to a player: %', bad; END IF;
+    DELETE FROM "GameNote";
+    IF NOT EXISTS (SELECT 1 FROM "GameStudioNote" WHERE "id" = n."id") THEN RAISE EXCEPTION 'studio_note: lost with the original'; END IF;
 END $$;

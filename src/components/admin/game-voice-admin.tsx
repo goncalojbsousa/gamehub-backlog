@@ -3,14 +3,14 @@
 /**
  * Admin › Góp ý › theo game (docs/nghiep-vu/95-gop-y-theo-game.md §3.6): choose a game, see how often
  * each tag was tapped, write the game's own tags and its ideas, move an idea along, link it to a post
- * of the Bảng tin, read what players wrote in private, hide a note from the studio or link it to an idea.
+ * of the Bảng tin, read what players wrote in private, pass it on to the studio or link it to an idea.
  * Who tapped or wrote is not known here either: only a short code.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { AdminTag } from '@/src/lib/game-voice/db';
 import type { AdminNote } from '@/src/lib/game-voice/notes';
-import { IDEA_STATUSES, IDEA_TITLE_MAX, REASON_MAX, TAG_KINDS, TAG_MAX, parseIdeaChange, type IdeaStatus, type TagKind, type VoiceIdea } from '@/src/lib/game-voice/rules';
+import { ADMIN_NOTE_MAX, IDEA_STATUSES, IDEA_TITLE_MAX, NOTE_MAX, NOTE_MIN, REASON_MAX, SEND_MAX, TAG_KINDS, TAG_MAX, parseIdeaChange, type IdeaStatus, type TagKind, type VoiceIdea } from '@/src/lib/game-voice/rules';
 import { call } from './admin-call';
 import { useGameVoiceAdminCopy, type GameVoiceAdminCopy } from './game-voice-copy';
 
@@ -84,63 +84,156 @@ export function GameVoiceAdmin({ game, onPick, updates }: { game: PickedGame | n
                     </ul>
                 </>
             )}
-            {!game || shown ? <Notes key={slug ?? ''} c={c} slug={slug} ideas={shown?.ideas ?? []} studio={shown?.studio ?? false} /> : null}
+            {!game || shown ? <Notes key={slug ?? ''} c={c} slug={slug} ideas={shown?.ideas ?? []} studio={shown?.studio ?? false} onPick={onPick} /> : null}
         </section>
     );
 }
 
-/** Private words, newest first: of the chosen game, else of every game. */
-function Notes({ c, slug, ideas, studio }: { c: GameVoiceAdminCopy; slug: string | null; ideas: VoiceIdea[]; studio: boolean }) {
+type Note = AdminNote & { game: string };
+
+/**
+ * Private words, newest first: of the chosen game, else of every game. Only admins read them; the quick
+ * buttons pass a copy on to the game's studio, as it is, edited, with a note, or several at once.
+ */
+function Notes({ c, slug, ideas, studio, onPick }: { c: GameVoiceAdminCopy; slug: string | null; ideas: VoiceIdea[]; studio: boolean; onPick: (game: PickedGame) => void }) {
     const { t, locale } = useLanguage();
-    const [notes, setNotes] = useState<(AdminNote & { game: string })[] | null>(null);
+    const [notes, setNotes] = useState<Note[] | null>(null);
+    const [picked, setPicked] = useState<string[]>([]);
+    const [together, setTogether] = useState('');
+    const [busy, setBusy] = useState(false);
     const [failed, setFailed] = useState(false);
     const load = useCallback(async () => {
-        const res = await call<{ notes: (AdminNote & { game: string })[] }>(`${API}/notes${slug ? `?game=${slug}` : ''}`).catch(() => null);
+        const res = await call<{ notes: Note[] }>(`${API}/notes${slug ? `?game=${slug}` : ''}`).catch(() => null);
         setFailed(!res?.ok);
         if (res?.ok) setNotes(res.data.notes);
     }, [slug]);
     useEffect(() => {
         void load();
     }, [load]);
-    async function change(id: string, body: object) {
-        const ok = await send('/notes', 'PATCH', { id, ...body }).catch(() => false);
-        if (ok) await load();
-        else setFailed(true);
+    async function act(work: Promise<boolean>): Promise<boolean> {
+        setBusy(true);
+        const ok = await work.catch(() => false);
+        // Also after a refusal: another admin may have sent it already.
+        await load();
+        setFailed(!ok);
+        setBusy(false);
+        return ok;
     }
+    const pass = (items: { id: string; text?: string }[], note?: string) => act(send('/notes', 'POST', { game: slug, items, ...(note?.trim() ? { note } : {}) }));
+
     return (
         <div data-testid="admin-notes" data-clarity-mask="true" className="mt-6 border-t border-border_detail pt-4">
             <h4 className="font-semibold text-color_text">{c.notes}</h4>
             <p className="mt-1 text-sm text-color_text_sec">{c.notesLead}</p>
+            {slug && !studio ? <p className="mt-1 text-sm font-medium text-color_text">{c.noStudio}</p> : null}
             {failed ? <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{t('err.generic')}</p> : null}
             {notes?.length === 0 ? <p className="mt-2 text-sm text-color_text_sec">{c.noNotes}</p> : null}
+            {picked.length ? (
+                <div data-testid="send-together" className="sticky top-24 z-10 mt-3 flex flex-col gap-3 rounded-lg border border-color_accent bg-color_sec p-3 shadow-lg sm:flex-row sm:items-end">
+                    <label className={`${label} flex-1`}>{c.sendNote}<input value={together} maxLength={ADMIN_NOTE_MAX} onChange={(e) => setTogether(e.target.value)} className={`mt-1 ${field}`} /></label>
+                    <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                            if (!(await pass(picked.map((id) => ({ id })), together))) return;
+                            setPicked([]);
+                            setTogether('');
+                        }}
+                        className={primary}
+                    >
+                        {c.sendPicked.replace('{n}', String(picked.length))}
+                    </button>
+                </div>
+            ) : null}
             <ul className="mt-3 grid gap-3 xl:grid-cols-2">
                 {notes?.map((n) => (
                     <li key={n.id} className="min-w-0 rounded-lg border border-border_detail p-3">
-                        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-color_text_sec">
+                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-color_text_sec">
                             <span className="font-semibold text-color_text">{c[`kind_${n.kind}`]}</span>
-                            {slug ? null : <span className="text-color_text">{n.game}</span>}
+                            {slug ? null : <button type="button" onClick={() => onPick({ slug: n.gameSlug, title: n.game })} className="min-h-6 text-left font-medium text-color_accent hover:underline">{n.game}</button>}
                             {n.version ? <span>{c.version.replace('{v}', n.version)}</span> : null}
                             <span>{c.player.replace('{code}', n.code)}</span>
                             <time dateTime={n.createdAt}>{new Date(n.createdAt).toLocaleString(locale)}</time>
                         </p>
                         <p lang={n.lang ?? undefined} dir="auto" className="mt-1 whitespace-pre-wrap break-words text-color_text">{n.body}</p>
+                        {n.sentAt ? <p className="mt-2 text-sm font-medium text-emerald-700 dark:text-emerald-300">✓ {c.sentOn.replace('{date}', new Date(n.sentAt).toLocaleDateString(locale))}</p> : null}
                         {slug ? (
-                            <div className="mt-3 flex flex-wrap items-end gap-3">
-                                {ideas.length ? (
-                                    <label className={`${label} w-full sm:w-auto sm:min-w-64 sm:flex-1`}>
-                                        {c.toIdea}
-                                        <select value={n.ideaId ?? ''} onChange={(e) => void change(n.id, { ideaId: e.target.value || null })} className={`mt-1 ${field}`}>
-                                            <option value="">{c.noIdea}</option>
-                                            {ideas.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
-                                        </select>
-                                    </label>
+                            <>
+                                {studio && !n.sentAt ? (
+                                    <SendRow
+                                        c={c}
+                                        note={n}
+                                        busy={busy}
+                                        picked={picked.includes(n.id)}
+                                        onPick={(on) => setPicked((p) => (on ? [...p, n.id].slice(0, SEND_MAX) : p.filter((x) => x !== n.id)))}
+                                        pass={async (text, note) => {
+                                            const ok = await pass([text === undefined ? { id: n.id } : { id: n.id, text }], note);
+                                            if (ok) setPicked((p) => p.filter((x) => x !== n.id));
+                                            return ok;
+                                        }}
+                                    />
                                 ) : null}
-                                {studio ? <button type="button" aria-pressed={n.hidden} onClick={() => void change(n.id, { hidden: !n.hidden })} className={secondary}>{n.hidden ? c.showStudio : c.hideStudio}</button> : null}
-                            </div>
+                                <div className="mt-3 flex flex-wrap items-end gap-3">
+                                    {ideas.length ? (
+                                        <label className={`${label} w-full sm:w-auto sm:min-w-64 sm:flex-1`}>
+                                            {c.toIdea}
+                                            <select value={n.ideaId ?? ''} disabled={busy} onChange={(e) => void act(send('/notes', 'PATCH', { id: n.id, ideaId: e.target.value || null }))} className={`mt-1 ${field}`}>
+                                                <option value="">{c.noIdea}</option>
+                                                {ideas.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
+                                            </select>
+                                        </label>
+                                    ) : null}
+                                    <button
+                                        type="button"
+                                        disabled={busy}
+                                        onClick={() => {
+                                            if (window.confirm(`${c.removeNote}?`)) void act(send(`/notes?id=${n.id}`, 'DELETE')).then((ok) => ok && setPicked((p) => p.filter((x) => x !== n.id)));
+                                        }}
+                                        className={secondary}
+                                    >
+                                        {c.removeNote}
+                                    </button>
+                                </div>
+                            </>
                         ) : null}
                     </li>
                 ))}
             </ul>
+        </div>
+    );
+}
+
+/** One tap sends the words as they are; the second button opens them for a change or a note first. */
+function SendRow({ c, note, busy, picked, onPick, pass }: { c: GameVoiceAdminCopy; note: AdminNote; busy: boolean; picked: boolean; onPick: (on: boolean) => void; pass: (text?: string, note?: string) => Promise<boolean> }) {
+    const [open, setOpen] = useState(false);
+    const [text, setText] = useState(note.body);
+    const [extra, setExtra] = useState('');
+    if (open) {
+        return (
+            <form
+                className="mt-3 space-y-3 rounded-lg border border-border_detail p-3"
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    void pass(text.trim() === note.body ? undefined : text, extra);
+                }}
+            >
+                <label className={label}>{c.sendText}<textarea required minLength={NOTE_MIN} maxLength={NOTE_MAX} rows={3} value={text} onChange={(e) => setText(e.target.value)} className={`mt-1 py-2 ${field}`} /></label>
+                <label className={label}>{c.sendNote}<input minLength={2} maxLength={ADMIN_NOTE_MAX} value={extra} onChange={(e) => setExtra(e.target.value)} className={`mt-1 ${field}`} /></label>
+                <div className="flex flex-wrap gap-3">
+                    <button type="submit" disabled={busy} className={primary}>{c.send}</button>
+                    <button type="button" onClick={() => setOpen(false)} className={secondary}>{c.cancel}</button>
+                </div>
+            </form>
+        );
+    }
+    return (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" disabled={busy} onClick={() => void pass()} className={primary}>{c.sendAsIs}</button>
+            <button type="button" onClick={() => setOpen(true)} className={secondary}>{c.sendEdit}</button>
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-color_text">
+                <input type="checkbox" checked={picked} onChange={(e) => onPick(e.target.checked)} className="h-5 w-5 accent-color_accent" />
+                {c.pick}
+            </label>
         </div>
     );
 }

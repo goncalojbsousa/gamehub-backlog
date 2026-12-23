@@ -2,7 +2,7 @@
  * Góp ý theo từng game (docs/nghiep-vu/95-gop-y-theo-game.md): the plain rules, shared by the pages,
  * the API, the admin tab and the tests, and kept in step with migration 20270124090000_game_feedback_ideas.
  * On the page players only tap, and every word there is the Game9K team's (A7). What a player writes
- * (GameNote, doc 95 §3.2) is private: admins and the studio of the game read it, nobody else.
+ * (GameNote, doc 95 §3.2) is private: only admins read it. A studio gets the copies an admin sends it.
  */
 import { FEEDBACK_KINDS, isId, type FeedbackKind } from '@/src/lib/feedback/rules';
 
@@ -51,7 +51,7 @@ export interface VoiceIdea {
 }
 
 export interface GameVoice {
-    /** A studio made this game and reads what is written about it; else only the Game9K team does. */
+    /** A studio made this game: the team may pass on to it what is written. */
     studio: boolean;
     /** Number of the build players get now, sent along with what they write. */
     build: number | null;
@@ -117,14 +117,39 @@ export function parseNote(body: unknown): NoteInput | null {
     return { game: b.game, kind: b.kind as TagKind, text, build, lang: typeof b.lang === 'string' && /^[a-z]{2}$/.test(b.lang) ? b.lang : null };
 }
 
-/** An admin's change to a note: hide it from the studio, or name the idea it led to. Never its words. */
-export function parseNoteChange(body: unknown): { id: string; hidden?: boolean; ideaId?: string | null } | null {
+/** A copy for the studio carries at most this much of the admin's own words. */
+export const ADMIN_NOTE_MAX = 300;
+export const SEND_MAX = 50;
+/** What players wrote is deleted after this long; what a studio already received stays with it. */
+export const NOTE_KEEP_DAYS = 180;
+
+/** Link a note to an idea of its game. */
+export function parseNoteChange(body: unknown): { id: string; ideaId: string | null } | null {
     const b = obj(body);
-    if (!b || !isId(b.id)) return null;
-    if (b.hidden !== undefined && typeof b.hidden !== 'boolean') return null;
-    if (b.ideaId !== undefined && b.ideaId !== null && !isId(b.ideaId)) return null;
-    if (b.hidden === undefined && b.ideaId === undefined) return null;
-    return { id: b.id, ...(b.hidden !== undefined ? { hidden: b.hidden } : {}), ...(b.ideaId !== undefined ? { ideaId: b.ideaId as string | null } : {}) };
+    if (!b || !isId(b.id) || (b.ideaId !== null && !isId(b.ideaId))) return null;
+    return { id: b.id, ideaId: b.ideaId as string | null };
+}
+
+export interface SendInput {
+    game: string;
+    /** `text` only when the admin changed the words before sending. */
+    items: { id: string; text?: string }[];
+    note: string | null;
+}
+
+/** "Gửi nguyên văn", "Gửi kèm ghi chú", "Gộp gửi": one or many notes of one game, for its studio. */
+export function parseSend(body: unknown): SendInput | null {
+    const b = obj(body);
+    if (!b || !isSlug(b.game) || !Array.isArray(b.items) || !b.items.length || b.items.length > SEND_MAX) return null;
+    const items: SendInput['items'] = [];
+    for (const raw of b.items) {
+        const item = obj(raw);
+        const text = item ? words(item.text, NOTE_MIN, NOTE_MAX) : false;
+        if (!item || !isId(item.id) || text === false || text === null || items.some((x) => x.id === item.id)) return null;
+        items.push(text === undefined ? { id: item.id } : { id: item.id, text });
+    }
+    const note = words(b.note, 2, ADMIN_NOTE_MAX);
+    return note === false ? null : { game: b.game, items, note: note ?? null };
 }
 
 // ─── Admin input ─────────────────────────────────────────────────────────────

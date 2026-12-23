@@ -1,10 +1,9 @@
 'use client';
 
 /**
- * "Góp ý của game thủ" on /studio/insights (docs/nghiep-vu/95-gop-y-theo-game.md §3.2): what players tapped
- * and wrote about one of the studio's games, by the version they were playing, to make the next build
- * (doc 71). Private words: no name, only a code that means nothing to another studio. Read only: a studio
- * cannot answer a player here (A7).
+ * "Góp ý của game thủ" on /studio/insights (docs/nghiep-vu/95-gop-y-theo-game.md §3.2): how often each tag
+ * was tapped, and the words "Admin Game9K" passed on about one of the studio's games, by the version played,
+ * to make the next build (doc 71). Nothing says who wrote them. Read only: a studio cannot answer (A7).
  */
 import { useCallback, useEffect, useState } from 'react';
 import { ui } from '@/src/components/studio-ui';
@@ -98,17 +97,18 @@ export default function StudioFeedbackSection() {
                                         <p className="flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-color_text_sec">
                                             <span className="font-semibold text-color_text">{c[`kind_${n.kind}`]}</span>
                                             <span>{label(n.version)}</span>
-                                            <span>{c.player.replace('{code}', n.code)}</span>
-                                            <time dateTime={n.createdAt}>{day(n.createdAt)}</time>
+                                            <span>{c.from}</span>
+                                            <time dateTime={n.day}>{day(n.day)}</time>
                                         </p>
                                         <p lang={n.lang ?? undefined} dir="auto" className="mt-1 whitespace-pre-wrap break-words text-color_text">{n.body}</p>
+                                        {n.adminNote ? <p className="mt-2 border-l-4 border-color_accent pl-3 text-[15px] text-color_text_sec"><span className="font-semibold text-color_text">{c.adminNote}:</span> {n.adminNote}</p> : null}
                                     </li>
                                 ))}
                             </ul>
                         ) : (
                             <p className="mt-3 text-[15px] text-color_text_sec">{c.none}</p>
                         )}
-                        {notes.some((n) => n.masked) ? <p className="mt-3 text-[13px] text-color_text_sec">{c.masked}</p> : null}
+                        {notes.some((n) => n.body.includes('•••')) ? <p className="mt-3 text-[13px] text-color_text_sec">{c.masked}</p> : null}
                     </div>
                     <aside className="grid min-w-0 gap-5">
                         <div>
