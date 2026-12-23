@@ -6726,6 +6726,10 @@ const ru: Catalogue = {
         "Chip делит поровну",
     "owngame.g9k-animal-guess.title":
         "Chip угадывает зверя",
+    "owngame.g9k-earth-pin.title":
+        "Chip ставит метки на Земле",
+    "edu.subject.geography":
+        "География",
 };
 
 export default ru;

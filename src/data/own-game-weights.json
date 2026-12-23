@@ -232,5 +232,11 @@
         "webgl": false,
         "fps": 60,
         "slow": 0
+    },
+    "g9k-earth-pin": {
+        "kb": 589,
+        "webgl": false,
+        "fps": 55,
+        "slow": 1
     }
 }

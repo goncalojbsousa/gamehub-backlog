@@ -6726,6 +6726,10 @@ const ar: Catalogue = {
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":
         "Chip وتخمين الحيوان",
+    "owngame.g9k-earth-pin.title":
+        "Chip يثبّت الدبوس على الأرض",
+    "edu.subject.geography":
+        "الجغرافيا",
 };
 
 export default ar;

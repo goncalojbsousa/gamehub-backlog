@@ -6726,6 +6726,10 @@ const pt: Catalogue = {
         "Chip e as fatias justas",
     "owngame.g9k-animal-guess.title":
         "Chip adivinha o animal",
+    "owngame.g9k-earth-pin.title":
+        "Chip marca o planeta",
+    "edu.subject.geography":
+        "Geografia",
 };
 
 export default pt;

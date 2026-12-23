@@ -6726,6 +6726,10 @@ const hi: Catalogue = {
         "Chip का बराबर बँटवारा",
     "owngame.g9k-animal-guess.title":
         "Chip की जानवर पहेली",
+    "owngame.g9k-earth-pin.title":
+        "Chip और धरती का नक़्शा",
+    "edu.subject.geography":
+        "भूगोल",
 };
 
 export default hi;

@@ -6726,6 +6726,10 @@ const zh: Catalogue = {
         "Chip 公平切一切",
     "owngame.g9k-animal-guess.title":
         "Chip 猜动物",
+    "owngame.g9k-earth-pin.title":
+        "Chip 地球插针",
+    "edu.subject.geography":
+        "地理",
 };
 
 export default zh;
