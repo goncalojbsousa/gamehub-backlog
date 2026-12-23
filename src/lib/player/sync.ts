@@ -118,6 +118,8 @@ async function doFlush(
                 keepalive: options.keepalive,
                 body: JSON.stringify({
                     playerId: identity.playerId,
+                    // How wrong this device's clock is: the server moves the batch by it (skew.ts).
+                    sentAt: new Date().toISOString(),
                     events: due.map((row) => ({
                         clientEventId: row.clientEventId,
                         originPlayerId: row.originPlayerId,
