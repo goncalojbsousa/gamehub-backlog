@@ -16,10 +16,10 @@ type Note = { i: number; t: number; d: number; b: number; lane: number; midi: nu
 type Chart = { notes: Note[]; band: { t: number; who: string; seg: Seg }[]; beats: number; spb: number; lanes: number; end: number; roots: number[] };
 type Round = { ch: Chart; sum: number; run: number; best: number; full: number; near: number; miss: number; early: number; late: number; wrong: number; short: number; held: Record<number, unknown> };
 type Stage = { id: string; inst: string; lanes: number; song: string[]; from: string[]; parts: [string, string][]; hold?: boolean };
-type Kept = { v: number; best: Record<string, number>; stars: Record<string, number>; level: number; lag: number | null; plays: number; met: string[] };
+type Kept = { v: number; best: Record<string, number>; stars: Record<string, number>; level: number; plays: number; met: string[] };
 const C = require('../../public/g/music-hall/core.js') as {
     LEVELS: { cap: number; full: number; near: number; any: boolean }[]; parse(t: string): { notes: { b: number; d: number; seg: Seg }[]; beats: number }; strings(l: number[], n: number): Record<number, number>; chart(s: Stage, l: number, lanes?: number): Chart; create(c: Chart, l: number): Round;
-    press(g: Round, lane: number, t: number): { note?: Note; grade?: string; wrong?: boolean } | null; release(g: Round, lane: number, t: number): { early: boolean } | null; tick(g: Round, t: number): { missed: Note[]; done: Note[] }; score(g: Round): number; stars(g: Round): number; advice(g: Round): string; lagOf(t: number[]): number | null; load(raw: unknown, ids: string[]): Kept; fresh(): Kept;
+    press(g: Round, lane: number, t: number): { note?: Note; grade?: string; wrong?: boolean } | null; release(g: Round, lane: number, t: number): { early: boolean } | null; tick(g: Round, t: number): { missed: Note[]; done: Note[] }; score(g: Round): number; stars(g: Round): number; advice(g: Round): string; lagOf(t: number[]): number | null; reached(raw: unknown): number; lagFrom(x: unknown): number | null; load(raw: unknown, ids: string[]): Kept; fresh(): Kept;
 };
 const { STAGES } = require('../../public/g/music-hall/songs.js') as { STAGES: Stage[] };
 const Y = require('../../public/g/music-hall/synth.js') as { RATE: number; WHO: string[]; hz(m: number): number; make(who: string, seg: Seg): Float32Array };
@@ -45,7 +45,7 @@ test('music hall: the SDK loads first and the whole game with its fonts is far u
 });
 test('music hall: no network, no microphone, no recordings, nothing Game9K does not allow, one round closed once', () => {
     for (const f of [...OWN, 'index.html', 'game.css']) { const text = read(DIR + f).replaceAll('http://www.w3.org/2000/svg', ''); for (const banned of [/WebSocket/, /\bfetch\s*\(/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /import\s*\(/, /(?:https?:|wss?:)\/\//i, /getUserMedia|mediaDevices/, /\.(mp3|ogg|wav|m4a)\b/]) assert.doesNotMatch(text, banned, `${f} has ${banned}`); assert.doesNotMatch(text, /quỷ|demon|\bghosts?\b|(?<![\p{L}])giết|zombie|hộp quà|vòng quay|may mắn|\blucky\b|quảng cáo|Chíp|đừng bỏ lỡ|nobel|Đã kiểm chứng|nhận quà/iu, f); }
-    const js = read(DIR + 'game.js'); assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(mode === 'play' \? pts : undefined\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1, 'leaving early sends no points'); assert.match(js, /G9K\.ready\(\)/); assert.match(js, /visibilitychange/);
+    const js = read(DIR + 'game.js'); assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(mode === 'play' \? pts : undefined\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1, 'leaving early sends no points'); assert.match(js, /G9K\.ready\(\)/); assert.match(js, /visibilitychange/); assert.match(js, /G9K\.load\(\{ old: 'g9k_music_hall_v1', progress: HallCore\.reached \}\)/); assert.match(js, /G9K\.save\(kept\)/); assert.match(read(DIR + 'index.html'), /chip-coach\.js/);
 });
 test('seven stages, seven instruments, every tune in whole 2/4 bars, words in two languages', () => {
     assert.deepEqual(STAGES.map((s) => s.id), ['drum', 'trung', 'flute', 'zither', 'moon', 'gourd', 'band']); assert.deepEqual(STAGES.map((s) => s.lanes), [2, 3, 3, 4, 4, 4, 4], 'one more string at a time');
@@ -74,7 +74,7 @@ test('late sound: the middle of the taps, no guess when they do not agree', () =
 });
 test('what is kept is one small object; nonsense in it is dropped', () => {
     const ids = STAGES.map((s) => s.id), k = C.load({ best: { drum1: 640, drum2: 5000, x1: 3 }, stars: { drum1: 2, trung0: 9 }, level: 2, lag: 0.18, plays: 4, met: ['rice-drum', '<b>', 7] }, ids);
-    assert.deepEqual(k, { v: 1, best: { drum1: 640 }, stars: { drum1: 2 }, level: 2, lag: 0.18, plays: 4, met: ['rice-drum'] }); for (const bad of [null, 'x', 5, [], { best: 1, met: 'a' }]) assert.equal(C.load(bad, ids).level, 1);
+    assert.deepEqual(k, { v: 1, best: { drum1: 640 }, stars: { drum1: 2 }, level: 2, plays: 4, met: ['rice-drum'] }, 'the delay of one device does not travel with the account'); assert.equal(C.lagFrom(0.18), 0.18); assert.equal(C.lagFrom(9), null); assert.equal(C.reached(k), 641); assert.equal(C.reached(null), 0); assert.ok(C.reached({ ...k, best: { drum1: 640, drum2: 10 } }) > C.reached(k), 'further is more'); for (const bad of [null, 'x', 5, [], { best: 1, met: 'a' }]) assert.equal(C.load(bad, ids).level, 1);
     const full = C.fresh(); for (const id of ids) for (const l of [0, 1, 2]) { full.best[id + l] = 999; full.stars[id + l] = 3; } full.met = [...Object.keys(N.found), ...Object.keys(N.tips)]; assert.ok(JSON.stringify(full).length < 2000, 'small enough to travel with the account');
 });
 /** Pitch of a sound, from how it repeats itself. */

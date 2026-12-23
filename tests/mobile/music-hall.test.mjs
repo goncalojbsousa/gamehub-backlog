@@ -27,7 +27,7 @@ async function open(browser, size, locale, init) {
     const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale }), page = await ctx.newPage(), log = { errors: [], rounds: [], outside: [] };
     page.on('pageerror', (e) => log.errors.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(BASE)) log.outside.push(r.url()); }); await page.exposeFunction('__round', (x) => log.rounds.push(x)); if (init) await page.addInitScript(init);
     await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
-    await page.goto(`${BASE}/g/music-hall/index.html`, { waitUntil: 'load' }); return { ctx, page, log };
+    await page.goto(`${BASE}/g/music-hall/index.html`, { waitUntil: 'load' }); await page.waitForFunction(() => window.HallNow); return { ctx, page, log };
 }
 /** Presses the strings of the notes at their time, with real pointer or key events, for `sec` seconds. */
 const player = (page, sec, keys) => page.evaluate(({ sec, keys }) => new Promise((done) => {
@@ -63,5 +63,18 @@ for (const engine of ENGINES) test(`${engine}: without sound every point can be 
         await page.evaluate(() => HallNow.begin(0, 'play')); await page.waitForFunction(() => HallNow.state().phase === 'run'); assert.equal(await page.evaluate(() => HallNow.state().lag), 0, 'nothing to make up for without sound');
         const hits = await page.evaluate(() => new Promise((done) => { const hit = {}, view = document.getElementById('view'); (function look() { const g = HallNow.state(); if (HallNow.heard() > 5) return done([g.r.full, g.r.near, g.r.miss]); for (const n of g.ch.notes) if (!hit[n.i] && HallNow.heard() >= n.t) { hit[n.i] = 1; view.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 9, clientX: 12, clientY: 500, bubbles: true })); } requestAnimationFrame(look); })(); }));
         assert.ok(hits[0] >= 5 && hits[1] === 0 && hits[2] === 0, hits.join()); await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }); assert.equal(await page.evaluate(() => HallNow.state().phase), 'wait', 'another tab pauses the song'); assert.deepEqual([log.errors, log.outside], [[], []]); await ctx.close();
+    } finally { await browser.close(); }
+});
+
+for (const engine of ENGINES) test(`${engine}: after a song with the same slip again and again Chip says one thing, and the next visit goes on from there`, async () => {
+    const browser = await launch(engine);
+    try {
+        const { ctx, page, log } = await open(browser, SIZES[3], 'vi-VN', () => { if (!localStorage.getItem('g9k_music_hall_v1')) localStorage.setItem('g9k_music_hall_v1', JSON.stringify({ v: 1, level: 1, lag: 0.05, best: { drum1: 640 }, stars: { drum1: 2 } })); });
+        /** Ends a song in which every tap was on the string beside. */
+        const slips = async () => { await page.evaluate(() => { HallNow.begin(3, 'play'); }); await page.waitForFunction(() => HallNow.state().phase === 'run'); assert.equal(await page.locator('.g9kh').count(), 0, 'never while playing'); await page.evaluate(() => { const g = HallNow.state(); g.r.full = 40; g.r.sum = 40; g.r.wrong = 60; HallNow.finish(); }); };
+        await slips(); await layoutOk(page, 'result with a hint'); assert.equal(await page.locator('.sheet .g9kh').count(), 1); await page.locator('.g9kh-say').click(); await layoutOk(page, 'the tip in the notebook'); assert.equal(await page.locator('[data-note=high-low]').count(), 1); await page.locator('.head .round').click();
+        const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('g9k_music_hall_v1'))); assert.equal('lag' in kept, false, 'the delay of one device is not part of the save'); assert.equal(kept.best.drum1, 640); assert.ok(kept.best.zither1 > 0);
+        await page.reload(); await page.waitForFunction(() => window.HallNow); assert.deepEqual(await page.evaluate(() => HallNow.kept()), kept); assert.match(await page.locator('.hall .cta').textContent(), /T’rưng/, 'the next song not played yet');
+        assert.deepEqual([log.errors, log.outside], [[], []]); await ctx.close();
     } finally { await browser.close(); }
 });
