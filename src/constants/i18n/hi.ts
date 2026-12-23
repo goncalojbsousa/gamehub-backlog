@@ -6750,6 +6750,10 @@ const hi: Catalogue = {
         "Chip, नदी का जासूस",
     "owngame.g9k-chip-runner.title":
         "Chip की शरीर की खोज",
+    "play.health":
+        "सेहत वाले गेम",
+    "play.healthLine":
+        "Chip के साथ खेलें और अपने शरीर को जानें।",
 };
 
 export default hi;

@@ -19,6 +19,8 @@ import { DailyReminder } from "@/src/components/daily/daily-reminder";
 import { BirthYearSheet } from "@/src/components/age/birth-year-sheet";
 import LanguageAutoNote from "@/src/components/language-auto-note";
 import KidMode from "@/src/components/age/kid-mode";
+import { NewsSlot } from "@/src/components/news/news-slot";
+import { NewsStrip } from "@/src/components/news/news-strip";
 import { dirOf, type LocaleCode } from "@/src/constants/locales";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -71,7 +73,8 @@ export function AppShell({ locale, children }: { locale: LocaleCode; children: R
                   <BirthYearSheet />
                   <PlanSync />
                   <SeasonFx />
-                  {children}
+                  {/* "Bài khác của Chip": drawn here on the server, shown by <Footer> at the end of every page. */}
+                  <NewsSlot strip={<NewsStrip locale={locale} />}>{children}</NewsSlot>
                   <ChatLauncher />
                   <LanguageAutoNote />
                   {/* EMB-1: hides tracking game players from a known under-18 (globals.css). */}

@@ -5,6 +5,8 @@ import type { LocaleCode } from '@/src/constants/locales';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
 import { GuideInvite } from '@/src/components/news/guide-invite';
+import { NewsStrip } from '@/src/components/news/news-strip';
+import { HealthGames, healthGames } from '@/src/components/play/health-games';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -148,6 +150,8 @@ export default async function PlayGamePage({ params }: PageProps) {
     const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);
     const genre = genreOf(game.category, locale);
     const at = (path: string) => localePath(path, locale);
+    // Hidden games and games for older players are already out of `others`.
+    const health = healthGames(game.id).filter((g) => others.some((o) => o.id === g.id));
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(game, age, genre, locale) }} />
@@ -171,6 +175,8 @@ export default async function PlayGamePage({ params }: PageProps) {
                 credit={credit}
                 age={age}
                 board={boards[game.id] ?? null}
+                health={<HealthGames games={health} locale={locale} />}
+                news={<NewsStrip gameId={game.id} locale={locale} />}
                 guide={<GuideInvite gameId={game.id} locale={locale} />}
                 notes={
                     // Under the game's summary, in the page's column (not after the footer): the X5

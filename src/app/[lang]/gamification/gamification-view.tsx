@@ -1,5 +1,6 @@
 'use client';
 
+import { Footer } from '@/src/components/footer';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from '@/src/components/navbar/navbar';
@@ -173,6 +174,9 @@ export default function GamificationView() {
             </div>
           )}
           </div>
+        </div>
+        <div className="mt-16">
+          <Footer />
         </div>
       </div>
     </>

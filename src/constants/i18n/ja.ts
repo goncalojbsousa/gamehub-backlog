@@ -6750,6 +6750,10 @@ const ja: Catalogue = {
         "Chip は川の名探偵",
     "owngame.g9k-chip-runner.title":
         "Chip のからだ探検",
+    "play.health":
+        "からだと健康のゲーム",
+    "play.healthLine":
+        "Chip と遊びながら、からだを探検しよう。",
 };
 
 export default ja;

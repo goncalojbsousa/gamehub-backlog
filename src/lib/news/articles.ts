@@ -58,6 +58,17 @@ export const newsShots = (n: NewsMeta): string[] => n.shots.map((_, i) => `/news
 /** The 1200×630 share picture, with the Vietnamese or the English title on it. */
 export const newsOgImage = (n: NewsMeta, lang: 'vi' | 'en'): string => `/news/share/${n.slug}-${lang}.jpg`;
 
+/**
+ * The block at the end of every page: a game's own guide first, then its topic, then the newest.
+ * Without a guide, the newest of each topic, so the few cards are about different things.
+ */
+export function stripNews(gameId: string | null, count: number): NewsMeta[] {
+    const guide = gameId ? guideOf(gameId) : undefined;
+    if (guide) return [guide, ...relatedNews(guide, count - 1)];
+    const lead = NEWS.filter((n, i) => NEWS.findIndex((x) => x.topic === n.topic) === i);
+    return [...lead, ...NEWS.filter((n) => !lead.includes(n))].slice(0, count);
+}
+
 /** Other articles to read next: the same topic first, then the newest. */
 export function relatedNews(n: NewsMeta, count: number): NewsMeta[] {
     const others = NEWS.filter((x) => x.no !== n.no);

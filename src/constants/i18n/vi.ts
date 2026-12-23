@@ -6752,6 +6752,10 @@ const vi = {
         "Chip Thám Tử Qua Sông",
     "owngame.g9k-chip-runner.title":
         "Chip Khám Phá Cơ Thể",
+    "play.health":
+        "Game sức khoẻ",
+    "play.healthLine":
+        "Vừa chơi vừa khám phá cơ thể mình cùng Chip.",
 };
 
 export type TranslationKey = keyof typeof vi;

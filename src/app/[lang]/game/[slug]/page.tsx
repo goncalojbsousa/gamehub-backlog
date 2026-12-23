@@ -13,6 +13,8 @@ import { playNowGames } from "@/src/lib/shelves/server";
 import { targetWhere } from "@/src/lib/gameTarget";
 import { getPlayComboGame } from "@/src/data/playcombo-games";
 import { playPath } from "@/src/data/own-games";
+import { NewsStrip } from "@/src/components/news/news-strip";
+import { HealthGames, healthGames } from "@/src/components/play/health-games";
 import { talkMode } from "@/src/lib/chip/talk";
 
 // USE CACHE TO REQUEST IGDB ONLY 1 TIME
@@ -64,8 +66,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
 }
 
-export default async function GamePageServer({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
+export default async function GamePageServer({ params }: { params: Promise<{ slug: string; lang?: string }> }) {
+    const p = await params;
+    const { slug } = p;
+    const locale = langParam(p);
     const game = await getGameData(slug);
 
     if (!game) {
@@ -83,6 +87,8 @@ export default async function GamePageServer({ params }: { params: Promise<{ slu
             playHref={playable ? playPath(playable.id) : null}
             playId={playable?.id ?? null}
             chipTalk={talkMode(process.env.CHIP_TALK)}
+            health={<HealthGames games={healthGames(playable?.id ?? null)} locale={locale} />}
+            news={<NewsStrip gameId={playable?.id ?? null} locale={locale} />}
         />
     );
 }
