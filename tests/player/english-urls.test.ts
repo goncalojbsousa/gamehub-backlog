@@ -54,6 +54,7 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     fair slice sheet
+    hall songs synth
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 
