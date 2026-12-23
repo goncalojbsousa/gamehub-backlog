@@ -18,9 +18,7 @@
             'Take turns placing X and O. The first to get five in a row wins.'),
     ];
     var HINT = T('Nhớ chặn khi máy có 3 dấu liền nhau.', 'Block the computer when it has three in a row.');
-    var GAME;
     var duo = TwoPlayers({ icons: ['X', 'O'], help: HELP, onMode: function (on) {
-        GAME.chip.hint = on ? '' : HINT; // lời nhắc nói về máy: ván 2 người không hiện
         $('bonusCard').hidden = on;
         $('stop').textContent = on ? T('Dừng ván', 'Stop game') : T('Kết thúc lượt', 'End round');
         $('sb2').textContent = on ? T('Số ván thắng', 'Games won') : T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
@@ -412,12 +410,13 @@
         for (var i = 0; i < b.length; i++) s += b[i] === X ? 'x' : b[i] === O ? 'o' : '.';
         return winLine && winLine.length ? { c: NC, r: NR, b: s, w: winLine.slice(0, 9) } : { c: NC, r: NR, b: s };
     });
-    round = Round(GAME = {
+    round = Round({
         title: T('Cờ caro', 'Gomoku'),
         help: HELP[0],
         chip: { hint: HINT },
         start: function () {
             duo.begin();
+            this.chip.hint = duo.on ? '' : HINT; // lời nhắc nói về máy: ván 2 người không hiện
             pickSize();
             b = new Int8Array(NC * NR); moves = 0; last = -1; winLine = null; turn = duo.on ? duo.starter + 1 : X;
             cursor = ((NR / 2) | 0) * NC + ((NC / 2) | 0); showCursor = false;
