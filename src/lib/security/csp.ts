@@ -8,8 +8,8 @@
  *  - scripts: our own, plus Microsoft Clarity after an adult agrees (doc 37);
  *    'unsafe-inline' because Next.js writes inline hydration scripts without a
  *    nonce (moving to nonces is the step before enforcing);
- *  - images: game covers (GamePix, GameMonetize, htmlgames), IGDB, sign-in
- *    avatars (Google, Discord, Steam, Zalo), CheapShark deals, Clarity;
+ *  - images: game covers (GamePix, GameMonetize, htmlgames), sign-in
+ *    avatars (Google, Discord, Steam, Zalo), Clarity;
  *  - connections: our own API, Clarity, and for Xe ủi tuyết's online rooms the
  *    Supabase Realtime project and the PeerJS server (public/g/realtime-config.js);
  *  - frames: our own games, plus any https game: curated hosts (play.gamepix.com,
@@ -39,10 +39,9 @@ export const CSP_SOURCES: Readonly<Record<string, readonly string[]>> = {
     'img-src': [
         "'self'", 'data:', 'blob:',
         'https://img.gamepix.com', 'https://img.gamemonetize.com', 'https://cdn.htmlgames.com', 'https://www.htmlgames.com',
-        'https://images.igdb.com',
         'https://lh3.googleusercontent.com', 'https://lh4.googleusercontent.com', 'https://lh5.googleusercontent.com', 'https://lh6.googleusercontent.com',
         'https://cdn.discordapp.com', 'https://avatars.steamstatic.com', 'https://*.zadn.vn',
-        'https://www.cheapshark.com', 'https://*.clarity.ms',
+        'https://*.clarity.ms',
     ],
     'font-src': ["'self'", 'data:'],
     'connect-src': ["'self'", 'https://*.clarity.ms', `https://${SUPABASE}`, `wss://${SUPABASE}`, 'https://0.peerjs.com', 'wss://0.peerjs.com'],

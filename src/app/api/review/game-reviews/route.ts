@@ -9,14 +9,14 @@ import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 export async function GET(request: Request) {
   try {
-    // Extract the target (IGDB id or arcade slug) from the URL
+    // Extract the target (catalogue slug) from the URL
     const url = new URL(request.url);
     const target = targetFromSearchParams(url.searchParams);
-    if (target && target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
+    if (target && !(await isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
     }
     if (!target) {
-      return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
+      return NextResponse.json({ error: 'playComboId parameter is missing or invalid' }, { status: 400 });
     }
 
     // Reviews whose author kept them private are hidden from everyone except

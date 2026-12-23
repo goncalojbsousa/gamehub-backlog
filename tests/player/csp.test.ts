@@ -23,7 +23,6 @@ test('the sources Game9K uses today are allowed', () => {
     has('img-src', 'https://img.gamepix.com');
     has('img-src', 'https://img.gamemonetize.com');
     has('img-src', 'https://cdn.htmlgames.com');
-    has('img-src', 'https://images.igdb.com');
     has('script-src', 'https://www.clarity.ms');
     has('connect-src', 'wss://0.peerjs.com');
     // Realtime project of Xe ủi tuyết, read from its config so the two never drift.

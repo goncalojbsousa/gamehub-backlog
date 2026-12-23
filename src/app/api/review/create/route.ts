@@ -17,16 +17,11 @@ import { refuseBanned } from '@/src/lib/auth/active-user';
  * Input validation schema for review creation
  * Ensures data integrity and prevents malicious input
  */
-const createReviewSchema = z
-  .object({
-    gameId: z.number().int().positive().optional(), // IGDB id
-    playComboId: z.string().max(64).optional(), // arcade slug
-    rating: z.number().int().min(1).max(5), // Rating must be between 1-5
-    content: z.string().max(2000, "Review content cannot exceed 2000 characters").optional() // Optional review text
-  })
-  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
-    message: 'Exactly one of gameId or playComboId is required',
-  });
+const createReviewSchema = z.object({
+  playComboId: z.string().max(64), // arcade slug
+  rating: z.number().int().min(1).max(5), // Rating must be between 1-5
+  content: z.string().max(2000, "Review content cannot exceed 2000 characters").optional() // Optional review text
+});
 
 /**
  * POST endpoint for creating new game reviews
@@ -52,7 +47,7 @@ export async function POST(request: Request) {
     // Arcade slugs are validated against the shipped catalogue, so a review can
     // only ever land on a game the arcade can actually render.
     const target = targetFrom(validatedData);
-    if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
+    if (!target || !(await isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
 
@@ -70,17 +65,12 @@ export async function POST(request: Request) {
     }
 
     // Check if user already has a review for this game
-    // Prevents duplicate reviews from the same user. Arcade rows have no
-    // generated composite key, so they are matched with a findFirst on the slug.
-    const existingReview =
-      target.source === 'IGDB'
-        ? await prisma.review.findUnique({
-            where: { userId_gameId: { userId: userId, gameId: target.gameId } },
-          })
-        : await prisma.review.findFirst({
-            where: { userId: userId, playComboId: target.playComboId },
-            select: { id: true },
-          });
+    // Prevents duplicate reviews from the same user. Rows have no
+    // generated composite key on the slug, so they are matched with a findFirst.
+    const existingReview = await prisma.review.findFirst({
+      where: { userId: userId, playComboId: target.playComboId },
+      select: { id: true },
+    });
 
     if (existingReview) {
       return NextResponse.json({ error: 'User already has a review for this game', code: ERROR_KEYS.REVIEW_EXISTS }, { status: 409 });

@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { z } from 'zod';
-import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { canViewProfileOf } from '@/src/lib/auth/profile-visibility';
@@ -60,6 +60,7 @@ export async function GET(request: Request) {
         const totalCount = await prisma.userGameStatus.count({
             where: {
                 userId: userId!,
+                ...CATALOGUE_ROWS,
                 ...statusFilter,
             },
         });
@@ -76,49 +77,30 @@ export async function GET(request: Request) {
         const userGameStatuses = await prisma.userGameStatus.findMany({
             where: {
                 userId: userId!,
+                ...CATALOGUE_ROWS,
                 ...statusFilter,
             },
             select: {
-                gameId: true,
                 playComboId: true,
-                source: true,
                 status: true,
             },
             skip: skip,
             take: limit,
         });
 
-        const gameIds = userGameStatuses
-            .map(status => status.gameId)
-            .filter((id): id is number => id !== null);
-        
-        // Only fetch game details if there are games to fetch
-        let gameDetails: any[] = [];
-        if (gameIds.length > 0) {
-            gameDetails = await fetchGameDetailsByIds(gameIds);
-        }
-
         const games = await gameLookup();
         const combinedData = userGameStatuses.map((status) => {
-            if (status.source === 'PLAYCOMBO') {
-                const arcade = status.playComboId ? games.get(status.playComboId) : undefined;
-                return {
-                    ...status,
-                    gameDetails: null,
-                    playComboGame: arcade
-                        ? {
-                            id: arcade.id,
-                            title: arcade.title,
-                            image: cardImageUrl(arcade.image, 320),
-                            category: arcade.category,
-                        }
-                        : null,
-                };
-            }
+            const arcade = status.playComboId ? games.get(status.playComboId) : undefined;
             return {
                 ...status,
-                gameDetails: gameDetails.find((game: any) => game.id === status.gameId) || null,
-                playComboGame: null,
+                playComboGame: arcade
+                    ? {
+                        id: arcade.id,
+                        title: arcade.title,
+                        image: cardImageUrl(arcade.image, 320),
+                        category: arcade.category,
+                    }
+                    : null,
             };
         });
 
@@ -128,7 +110,7 @@ export async function GET(request: Request) {
             currentPage: page,
         }, { status: 200 });
     } catch (error) {
-        console.error('Error fetching user game statuses or game details:', error);
+        console.error('Error fetching user game statuses:', error);
         return NextResponse.json({ message: 'Internal server error', error: (error as Error).message }, { status: 500 });
     }
 

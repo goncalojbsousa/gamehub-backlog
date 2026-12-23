@@ -8,7 +8,7 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
-import { targetFrom } from '@/src/lib/gameTarget';
+import { targetFrom, targetWhere } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
@@ -16,14 +16,9 @@ import { refuseBanned } from '@/src/lib/auth/active-user';
  * Input validation schema for game status removal
  * Ensures data integrity and prevents malicious input
  */
-const inputSchema = z
-  .object({
-    gameId: z.number().int().positive().optional(),
-    playComboId: z.string().max(64).optional(),
-  })
-  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
-    message: 'Exactly one of gameId or playComboId is required',
-  });
+const inputSchema = z.object({
+  playComboId: z.string().max(64),
+});
 
 /**
  * DELETE endpoint for removing user game status
@@ -60,8 +55,13 @@ export async function DELETE(request: Request) {
   }
 
   // Parse and validate request body
-  const body = await request.json();
-  const validatedInput = inputSchema.parse(body);
+  const body = await request.json().catch(() => null);
+  const parsed = inputSchema.safeParse(body);
+  if (!parsed.success) {
+    // Also what an old page asking about a removed PC/console game (`gameId`) gets.
+    return NextResponse.json({ message: 'Invalid request data' }, { status: 400 });
+  }
+  const validatedInput = parsed.data;
 
   // Get current user ID from session
   const userId = await getUserId();
@@ -70,18 +70,16 @@ export async function DELETE(request: Request) {
   }
 
   const target = targetFrom(validatedInput);
-  if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
+  if (!target || !(await isPlayComboId(target.playComboId))) {
     return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
   }
 
   try {
-    // Delete the game status record for whichever catalogue the target names
+    // Delete the game status record
     const result = await prisma.userGameStatus.deleteMany({
       where: {
         userId: userId as string,
-        ...(target.source === 'IGDB'
-          ? { gameId: target.gameId }
-          : { playComboId: target.playComboId, source: 'PLAYCOMBO' as const }),
+        ...targetWhere(target),
       },
     });
 

@@ -16,7 +16,6 @@ npx next start -p 3005 &                     # chạy nền; dừng bằng pkill
 ```
 
 - Lỗi Prisma trong lúc build là bình thường khi máy không tới được database: trang vẫn build, phần cần dữ liệu sẽ trống.
-- Trang `/game/[slug]` cần IGDB nên không xem được ở máy chạy thử: ghi rõ là chưa kiểm tra.
 
 ## 2. Chụp
 

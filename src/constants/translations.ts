@@ -26,16 +26,9 @@ export type { TranslationKey } from './i18n/vi';
  * statistics, the homepage section headings, the catalog-unavailable banner,
  * the admin dashboard (user, review and report moderation, statistics,
  * security settings and audit logs), the auth success/error screens, the
- * in-navbar search dropdown, the screenshot viewer and the rating widgets,
- * and the accessibility labels (alt text, aria-labels, tooltips).
+ * in-navbar search dropdown, the rating widgets and the accessibility labels (alt text, aria-labels, tooltips).
  *
- * IGDB taxonomy names (genres, themes, platforms, perspectives, game modes,
- * game types) are deliberately not here: they live in taxonomyLabels.ts as a
- * lookup keyed by the English IGDB name, so a translated label stays a display
- * detail and can never leak into a filter or an API query.
- *
- * The `err.*` group is the other side of that coin: those are the messages the
- * server hands back in a JSON `error` field and the UI shows verbatim. The API
+ * The `err.*` group holds the messages the server hands back in a JSON `error` field and the UI shows verbatim. The API
  * returns a stable `code` next to its English sentence, and the client renders
  * the catalogue string for that code - so the English text stays for logs and
  * curl, while the visitor sees their own language.
@@ -44,26 +37,18 @@ export type { TranslationKey } from './i18n/vi';
  * on the server and takes the language from the `language` cookie. That is why
  * the page <title> and description follow the switcher at all.
  *
- * Free game data (titles, prices, publisher names) comes from IGDB/CheapShark
- * and is intentionally not translated here. The same goes for the moderation
- * vocabulary that the database stores as enum values (report statuses, audit
- * action names): the raw value is mapped to a label from this catalogue at
+ * The moderation vocabulary that the database stores as enum values (report
+ * statuses, audit action names) is mapped to a label from this catalogue at
  * render time, never rewritten in the database.
  *
  * The binding legal documents themselves (terms of service, privacy policy
  * bodies) are also left in their original language on purpose - machine
  * translating a contract is a liability, not a feature.
  *
- * The `play.*` group belongs to the second game source: the PlayCombo arcade
- * (src/data/playcombo.ts). Only the chrome around those games is translated -
- * the games' own titles and descriptions ship in English from the source, and
+ * The `play.*` group belongs to the games to play (src/data/playcombo.ts). Only
+ * the chrome around those games is translated - the games' own titles and descriptions ship in English from the source, and
  * the category *ids* stay untranslated because they are lookup keys; the visible
  * category names are `play.category.<id>`.
- *
- * Arcade games are tracked and reviewed exactly like IGDB games, so the review,
- * status and moderation strings above are reused verbatim on both - there is no
- * second vocabulary for "the same action on a browser game". Only the strings
- * that name the *source* are separate (`play.sourceArcade` / `play.sourceIgdb`).
  *
  * Strings may carry `{placeholder}` tokens; `t(key, params)` in
  * languageContext replaces them at render time.

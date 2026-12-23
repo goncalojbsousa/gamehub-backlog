@@ -8,7 +8,7 @@ import {
     utcDayKey,
     type GamificationEventType,
 } from './rules';
-import type { GameTarget } from '@/src/lib/gameTarget';
+import { targetKey, type GameTarget } from '@/src/lib/gameTarget';
 import { ensurePrimaryPlayer } from '@/src/lib/player/store';
 
 /**
@@ -65,7 +65,7 @@ export interface RecordEventInput {
  */
 function gameKey(target: GameTarget | null | undefined): string {
     if (!target) return 'none';
-    return target.source === 'IGDB' ? `igdb:${target.gameId}` : `play:${target.playComboId}`;
+    return targetKey(target);
 }
 
 export function buildIdempotencyKey(
@@ -154,8 +154,7 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
     if (duplicate) return fail('duplicate');
 
     const targetSource = input.target?.source ?? null;
-    const gameId = input.target?.source === 'IGDB' ? input.target.gameId : null;
-    const playComboId = input.target?.source === 'PLAYCOMBO' ? input.target.playComboId : null;
+    const playComboId = input.target?.playComboId ?? null;
 
     try {
         return await prisma.$transaction(async (tx) => {
@@ -183,7 +182,6 @@ export async function recordEvent(input: RecordEventInput): Promise<AwardResult>
                     eventType: input.type,
                     xp: rule.xp,
                     source: targetSource,
-                    gameId,
                     playComboId,
                     utcDay,
                     idempotencyKey: key,

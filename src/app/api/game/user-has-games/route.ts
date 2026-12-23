@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
 import { z } from 'zod';
@@ -37,7 +38,8 @@ export async function GET(request: Request) {
         // Check if user has any games in any status
         const totalCount = await prisma.userGameStatus.count({
             where: {
-                userId: userId!
+                userId: userId!,
+                ...CATALOGUE_ROWS
             },
         });
 
@@ -45,7 +47,8 @@ export async function GET(request: Request) {
         const statusCounts = await prisma.userGameStatus.groupBy({
             by: ['status'],
             where: {
-                userId: userId!
+                userId: userId!,
+                ...CATALOGUE_ROWS
             },
             _count: {
                 status: true

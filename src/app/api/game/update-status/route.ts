@@ -15,25 +15,16 @@ import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /**
  * Input validation schema for game status updates.
- *
- * A target is either an IGDB id or an arcade slug - never both. The refine()
- * rejects a body carrying the two at once rather than silently preferring one,
- * because "which game did I just add to my backlog" must not depend on key order.
  */
-const inputSchema = z
-  .object({
-    gameId: z.number().int().positive().optional(),
-    playComboId: z.string().max(64).optional(),
-    status: z.string().max(20),
-  })
-  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
-    message: 'Exactly one of gameId or playComboId is required',
-  });
+const inputSchema = z.object({
+  playComboId: z.string().max(64),
+  status: z.string().max(20),
+});
 
 /**
  * POST endpoint for updating user game status
  * Allows authenticated users to update their progress and status for games
- * from either catalogue (IGDB backlog or the PlayCombo arcade).
+ * from the catalogue.
  *
  * @param request - The incoming HTTP request containing game status data
  * @returns JSON response with updated game status or error message
@@ -66,8 +57,13 @@ export async function POST(request: Request) {
   }
 
   // Parse and validate request body
-  const body = await request.json();
-  const validatedInput = inputSchema.parse(body);
+  const body = await request.json().catch(() => null);
+  const parsed = inputSchema.safeParse(body);
+  if (!parsed.success) {
+    // Also what an old page asking about a removed PC/console game (`gameId`) gets.
+    return NextResponse.json({ message: 'Invalid request data' }, { status: 400 });
+  }
+  const validatedInput = parsed.data;
 
   // Get current user ID from session
   const userId = await getUserId();
@@ -78,44 +74,30 @@ export async function POST(request: Request) {
   // Arcade slugs are checked against the shipped catalogue, so an unknown id
   // cannot create a row for a game the site has no page for.
   const target = targetFrom(validatedInput);
-  if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
+  if (!target || !(await isPlayComboId(target.playComboId))) {
     return NextResponse.json({ message: 'Unknown game' }, { status: 400 });
   }
 
   try {
-    // IGDB rows use Prisma's composite key. Arcade rows are matched by hand:
-    // their uniqueness comes from a *partial* index (playComboId IS NOT NULL),
-    // which Prisma cannot express as @@unique, so there is no generated key to
-    // hand to upsert().
-    let result;
-    if (target.source === 'IGDB') {
-      result = await prisma.userGameStatus.upsert({
-        where: { userId_gameId: { userId: userId as string, gameId: target.gameId } },
-        update: { status: validatedInput.status, updatedAt: new Date() },
-        create: {
-          userId: userId as string,
-          status: validatedInput.status,
-          ...targetData(target),
-        },
-      });
-    } else {
-      const existing = await prisma.userGameStatus.findFirst({
-        where: { userId: userId as string, playComboId: target.playComboId },
-        select: { id: true },
-      });
-      result = existing
-        ? await prisma.userGameStatus.update({
-            where: { id: existing.id },
-            data: { status: validatedInput.status, updatedAt: new Date() },
-          })
-        : await prisma.userGameStatus.create({
-            data: {
-              userId: userId as string,
-              status: validatedInput.status,
-              ...targetData(target),
-            },
-          });
-    }
+    // Rows are matched by hand: their uniqueness comes from a *partial* index
+    // (playComboId IS NOT NULL), which Prisma cannot express as @@unique, so
+    // there is no generated key to hand to upsert().
+    const existing = await prisma.userGameStatus.findFirst({
+      where: { userId: userId as string, playComboId: target.playComboId },
+      select: { id: true },
+    });
+    const result = existing
+      ? await prisma.userGameStatus.update({
+          where: { id: existing.id },
+          data: { status: validatedInput.status, updatedAt: new Date() },
+        })
+      : await prisma.userGameStatus.create({
+          data: {
+            userId: userId as string,
+            status: validatedInput.status,
+            ...targetData(target),
+          },
+        });
 
     // XP/HP: award from the verified transition, not from anything the client
     // sent. The award is best-effort - a ledger hiccup must not fail the status

@@ -2,7 +2,7 @@
 
 import { prisma } from '@/src/lib/prisma';
 import { redirect } from 'next/navigation';
-import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
+import { playPath } from '@/src/data/own-games';
 
 interface Props {
   params: Promise<{ id: string }>
@@ -16,29 +16,12 @@ export default async function AdminReviewRedirect({ params }: Props) {
     redirect('/admin');
   }
 
-  const review = await prisma.review.findUnique({ where: { id: reviewId } });
-  if (!review) {
+  // Reviews of the PC/console games that left the product have no page to open.
+  const review = await prisma.review.findUnique({ where: { id: reviewId }, select: { playComboId: true } });
+  if (!review?.playComboId) {
     redirect('/admin');
   }
 
-  // An arcade review links to the arcade page; an IGDB review resolves its slug
-  // and deep-links to the review anchor on the game page.
-  if (review.source === 'PLAYCOMBO' && review.playComboId) {
-    redirect(`/play/${review.playComboId}#review-${reviewId}`);
-  }
-
-  const gameId = review.gameId;
-  if (gameId === null) {
-    redirect('/admin');
-  }
-  const gameData = await fetchGameDetailsByIds([gameId]);
-  const slug = gameData?.[0]?.slug;
-
-  if (!slug) {
-    // Fallback: go to admin if slug cannot be resolved
-    redirect('/admin');
-  }
-
-  // Deep link to the specific review using a hash anchor
-  redirect(`/game/${slug}#review-${reviewId}`);
+  // Deep link to the review on the game's page
+  redirect(`${playPath(review.playComboId)}#review-${reviewId}`);
 }

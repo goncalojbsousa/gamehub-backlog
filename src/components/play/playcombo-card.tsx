@@ -23,10 +23,8 @@ import { useLightDevice } from '@/src/lib/device/use-light-device';
 import { warmGame } from '@/src/lib/perf/warm';
 
 /**
- * The four backlog statuses, in the same order and with the same icons as the
- * IGDB `GameCard`. Kept in one array so the two catalogues cannot drift into
- * offering different statuses - the whole point of this round is that an arcade
- * game is tracked exactly like a backlog game.
+ * The four backlog statuses, in the same order and with the same icons as
+ * `GameStatusControls` on the game page.
  */
 const STATUS_OPTIONS = [
     { value: 'Played', key: 'status.played', Icon: IoGameControllerOutline, compact: false },
@@ -36,14 +34,10 @@ const STATUS_OPTIONS = [
 ] as const;
 
 /**
- * A PlayCombo arcade card, with the same backlog controls as an IGDB card.
- *
- * Two things stay deliberately different from `GameCard`:
- *  - the data is static (no IGDB lookup), so the card is cheap to render 444 of;
- *  - the cover is wide (8:5) like the publishers' own covers, not 3:4 poster art.
- *
- * Everything the *visitor* can do is identical: set a status from the hover
- * overlay, and open the game's own page where reviews live.
+ * The card of a game to play. The data is static, so hundreds are cheap to
+ * render; the cover is wide (8:5) like the publishers' own covers. A visitor
+ * can set a status from the hover overlay, and open the game's own page where
+ * reviews live.
  */
 export function PlayComboCard({
     game,
@@ -69,7 +63,7 @@ export function PlayComboCard({
     const plays = playsText(usePlays(game.id), locale);
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
 
-    const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([], [game.id]);
+    const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([game.id]);
     const currentStatus = status ?? gameStatuses[targetKey(target)] ?? '';
     const [isUpdating, setIsUpdating] = useState(false);
     const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
@@ -81,7 +75,7 @@ export function PlayComboCard({
     const smooth = useLightDevice() && game.fit === 'smooth';
 
     /**
-     * Clicking the active status clears it, matching the IGDB card: one control
+     * Clicking the active status clears it: one control
      * sets and unsets, so there is no separate "remove" affordance to hunt for.
      */
     const handleStatusUpdate = async (newStatus: string, event: React.MouseEvent) => {
@@ -120,7 +114,7 @@ export function PlayComboCard({
             onTouchStart={warm}
         >
             <div className="relative">
-                {/* Backlog controls: same four statuses, same behaviour as GameCard */}
+                {/* Backlog controls: the same four statuses as the game page */}
                 {isAuthenticated && (
                     <div className="absolute left-2 right-2 top-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-coarse:hidden">
                         <div className="flex justify-center gap-1">

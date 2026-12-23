@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
-import { fetchGameDetailsByIds } from '@/src/services/igdbServices/getGameByIds';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
@@ -35,21 +35,20 @@ export async function GET(request: NextRequest) {
     // tracked game, so the grid behind it has to be able to ask for every
     // tracked game - without it the query filtered on the literal string "all"
     // and returned nothing, i.e. the page showed "Game (6)" above an empty grid.
-    // Only the review pair has to wait for the viewer, and only IGDB has to
-    // wait for the ids - that is the one deliberately-last, heavy step.
+    // Only the review pair has to wait for the viewer.
     const [viewer, statusGroups, totalGamesForStatus, userGameStatuses] = await Promise.all([
       reviewViewer(),
       prisma.userGameStatus.groupBy({
         by: ['status'],
-        where: { userId },
+        where: { userId, ...CATALOGUE_ROWS },
         _count: { status: true },
       }),
       prisma.userGameStatus.count({
-        where: { userId, ...(gameStatus === 'all' ? {} : { status: gameStatus }) },
+        where: { userId, ...CATALOGUE_ROWS, ...(gameStatus === 'all' ? {} : { status: gameStatus }) },
       }),
       prisma.userGameStatus.findMany({
-        where: { userId, ...(gameStatus === 'all' ? {} : { status: gameStatus }) },
-        select: { gameId: true, playComboId: true, source: true, status: true },
+        where: { userId, ...CATALOGUE_ROWS, ...(gameStatus === 'all' ? {} : { status: gameStatus }) },
+        select: { playComboId: true, status: true },
         skip: (gamePage - 1) * gameLimit,
         take: gameLimit,
       }),
@@ -59,7 +58,7 @@ export async function GET(request: NextRequest) {
     statusGroups.forEach(g => { statusCounts[g.status] = g._count.status; });
 
     // 2) Reviews: both queries need the viewer, so they share one wave.
-    const reviewWhere = { userId, ...visibleReviewWhere(viewer) };
+    const reviewWhere = { userId, ...CATALOGUE_ROWS, ...visibleReviewWhere(viewer) };
     const [totalReviews, reviews] = await Promise.all([
       prisma.review.count({ where: reviewWhere }),
       prisma.review.findMany({
@@ -73,51 +72,23 @@ export async function GET(request: NextRequest) {
       }),
     ]);
 
-    // 3) Build the union of *IGDB* game ids. Arcade rows have no IGDB id and are
-    // resolved from the static catalogue instead of a network call.
-    const gameIdsSet = new Set<number>();
-    userGameStatuses.forEach(g => { if (g.gameId !== null) gameIdsSet.add(g.gameId); });
-    reviews.forEach(r => { if (r.gameId !== null) gameIdsSet.add(r.gameId); });
-
-    const gameIds = Array.from(gameIdsSet);
-
-    // 4) Single IGDB request for all needed games
-    const gameDetails = gameIds.length > 0
-      ? await fetchGameDetailsByIds(gameIds)
-      : [];
-
-    // Map details for fast lookup
-    const detailsById: Record<number, any> = {};
-    for (const g of gameDetails) {
-      detailsById[g.id] = g;
-    }
-
-    // 5) Compose response. Arcade rows carry a `playComboGame` payload shaped
-    // like the fields the profile grid reads, so the client can render them with
-    // the arcade card without a second request.
+    // 3) Compose response. Each row carries a `playComboGame` payload, so the
+    // client can render its card without a second request.
     const games = await gameLookup();
     const combinedGames = userGameStatuses.map(s => {
-      if (s.source === 'PLAYCOMBO') {
-        const arcade = s.playComboId ? games.get(s.playComboId) : undefined;
-        return {
-          ...s,
-          gameDetails: null,
-          playComboGame: arcade
-            ? {
-                id: arcade.id,
-                title: arcade.title,
-                image: cardImageUrl(arcade.image, 320),
-                category: arcade.category,
-                url: arcade.url,
-                description: arcade.description,
-              }
-            : null,
-        };
-      }
+      const arcade = s.playComboId ? games.get(s.playComboId) : undefined;
       return {
         ...s,
-        gameDetails: s.gameId !== null ? detailsById[s.gameId] || null : null,
-        playComboGame: null,
+        playComboGame: arcade
+          ? {
+              id: arcade.id,
+              title: arcade.title,
+              image: cardImageUrl(arcade.image, 320),
+              category: arcade.category,
+              url: arcade.url,
+              description: arcade.description,
+            }
+          : null,
       };
     });
 
@@ -144,7 +115,6 @@ export async function GET(request: NextRequest) {
         sortBy,
         sortOrder,
       },
-      gameDetailsById: detailsById,
     });
   } catch (error) {
     console.error('Error in getInitialData:', error);

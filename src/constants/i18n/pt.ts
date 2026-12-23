@@ -47,10 +47,6 @@ const pt: Catalogue = {
         "O melhor de 2026",
     "home.comingSoon":
         "Em breve",
-    "game.openLater":
-        "A página deste jogo não abre agora. Enquanto isso, experimente um dos jogos abaixo.",
-    "games.none":
-        "Nenhum jogo encontrado",
     "intro.subtitle":
         "**Uma lista de tarefas de jogos \"que valem a pena\"**: os que você já possui ou pretende jogar, mas ainda não teve tempo de começar ou terminar. Ajuda a **gerir a sua biblioteca pessoal** e a decidir qual jogo vem primeiro e qual vem depois, para a lista não te sobrecarregar nem deixar nada de fora. Costuma ser usada **antes ou durante** o jogo (acompanhe o progresso: Não iniciado, Jogando, Concluído, Em pausa).",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const pt: Catalogue = {
         "Avaliações dos jogadores",
     "gameinfo.gameDetails":
         "Detalhes do jogo",
-    "gameinfo.genres":
-        "Gêneros",
-    "gameinfo.themes":
-        "Temas",
-    "gameinfo.perspective":
-        "Perspectiva",
-    "gameinfo.gameModes":
-        "Modos de jogo",
-    "gameinfo.releaseDate":
-        "Data de lançamento",
-    "gameinfo.platforms":
-        "Plataformas",
-    "gameinfo.languageSupport":
-        "Idiomas suportados",
-    "gameinfo.filterLanguages":
-        "Filtrar idiomas...",
-    "gameinfo.noLanguages":
-        "Nenhum idioma encontrado.",
-    "gameinfo.involvedCompanies":
-        "Empresas envolvidas",
-    "gameinfo.developer":
-        "Desenvolvedora",
-    "gameinfo.porting":
-        "Portabilidade",
-    "gameinfo.publisher":
-        "Publicadora",
-    "gameinfo.supporting":
-        "Apoio",
-    "gameinfo.shareThisGame":
-        "Compartilhar este jogo",
     "gamepage.summary":
         "Resumo",
-    "gamepage.story":
-        "História",
-    "gamepage.bestDeals":
-        "Melhores ofertas",
-    "gamepage.viewAllDeals":
-        "Ver todas as {count} ofertas",
-    "gamepage.expandedGames":
-        "Jogos expandidos",
-    "gamepage.expansions":
-        "Expansões",
-    "gamepage.dlcs":
-        "DLCs",
-    "gamepage.bundles":
-        "Pacotes",
-    "gamepage.remakes":
-        "Refilmagens",
-    "gamepage.remasters":
-        "Remasterizações",
-    "gamepage.parentGame":
-        "Jogo original",
-    "gamepage.standaloneExpansions":
-        "Expansões independentes",
-    "gamepage.forks":
-        "Derivados",
-    "gamepage.similarGames":
-        "Jogos semelhantes",
     "reviews.title":
         "Avaliações",
     "reviews.count":
@@ -685,24 +625,6 @@ const pt: Catalogue = {
         "Salvando...",
     "reviewform.selectRating":
         "Escolha uma nota.",
-    "share.text":
-        "Confira {title} no Game9K!",
-    "share.twitter":
-        "Compartilhar no Twitter",
-    "share.facebook":
-        "Compartilhar no Facebook",
-    "share.reddit":
-        "Compartilhar no Reddit",
-    "share.whatsapp":
-        "Compartilhar no WhatsApp",
-    "share.copy":
-        "Copiar link",
-    "share.copied":
-        "Link copiado",
-    "errors.gameNotFoundTitle":
-        "Ops! Jogo não encontrado",
-    "errors.gameNotFoundText":
-        "Desculpe, não encontramos o jogo que você procura.",
     "errors.userNotFoundTitle":
         "Ops! Usuário não encontrado",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const pt: Catalogue = {
         "Foto de perfil",
     "a11y.userProfileImage":
         "{name} — foto de perfil",
-    "a11y.gameScreenshot":
-        "Captura de tela do jogo",
-    "a11y.screenshotIndex":
-        "Captura de tela {index}",
-    "a11y.prevScreenshots":
-        "Capturas de tela anteriores",
-    "a11y.nextScreenshots":
-        "Próximas capturas de tela",
     "rating.clickToViewReviews":
         "Clique para ver as avaliações",
     "rating.reviewCount":
         "({count} avaliações)",
-    "rating.excellent":
-        "Excelente",
-    "rating.veryGood":
-        "Muito bom",
-    "rating.good":
-        "Bom",
-    "rating.regular":
-        "Regular",
-    "rating.bad":
-        "Ruim",
     "search.loading":
         "Carregando...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const pt: Catalogue = {
         "Próxima página",
     "pagination.page":
         "Página {n}",
-    "game.unknownName":
-        "Nome desconhecido",
-    "game.unknownCategory":
-        "Categoria desconhecida",
-    "game.releasedYear":
-        "Lançado em {year}",
     "signIn.steam":
         "Entrar com Steam",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const pt: Catalogue = {
         "O nome de usuário deve começar com uma letra ou número",
     "settings.usernameEnd":
         "O nome de usuário deve terminar com uma letra ou número",
-    "a11y.gameCover":
-        "Capa de {name}",
-    "a11y.storeLogo":
-        "Logotipo de {name}",
     "err.reviewExists":
         "Já avaliaste este jogo",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const pt: Catalogue = {
         "Entre para avaliar este jogo e ajudar outros a escolher.",
     "reviewPrompt.write":
         "Escrever avaliação",
-    "gamepage.foldInfo":
-        "Detalhes",
-    "gamepage.foldAbout":
-        "Sobre",
-    "gamepage.foldRelated":
-        "Jogos relacionados",
     "roadmap.item.4.0.0.title":
         "Fase 1 · Jogue já, evolua, chame os amigos",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const pt: Catalogue = {
         "Como ainda não está claro, aqui estão jogos em destaque da seleção. Adicione um desejo abaixo para afinar.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Labirinto de Natal",
-    "chipTalk.open":
-        "Pergunte ao Chip",
     "chipTalk.card":
         "Pergunte ao Chip sobre {game}",
     "chipTalk.cardGeneral":

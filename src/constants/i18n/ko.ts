@@ -47,10 +47,6 @@ const ko: Catalogue = {
         "2026 최고작",
     "home.comingSoon":
         "출시 예정",
-    "game.openLater":
-        "지금은 이 게임 페이지를 열 수 없어요. 그동안 아래 게임을 즐겨 보세요.",
-    "games.none":
-        "게임을 찾을 수 없습니다",
     "intro.subtitle":
         "**이미 보유하고 있거나 플레이할 예정이지만 아직 시작하거나 끝낼 시간이 없는 \"해 볼 만한\" 게임의 to-do 리스트**입니다. **개인 라이브러리를 관리**하고 어떤 게임을 먼저, 어떤 게임을 나중에 할지 정할 수 있어 부담스럽지 않고 놓치는 게임도 없습니다. 주로 **플레이 전이나 플레이 중**에 사용합니다(진행 상황 추적: 시작 전, 플레이 중, 완료, 일시정지).",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const ko: Catalogue = {
         "플레이어 리뷰",
     "gameinfo.gameDetails":
         "게임 정보",
-    "gameinfo.genres":
-        "장르",
-    "gameinfo.themes":
-        "테마",
-    "gameinfo.perspective":
-        "시점",
-    "gameinfo.gameModes":
-        "게임 모드",
-    "gameinfo.releaseDate":
-        "출시일",
-    "gameinfo.platforms":
-        "플랫폼",
-    "gameinfo.languageSupport":
-        "지원 언어",
-    "gameinfo.filterLanguages":
-        "언어 필터...",
-    "gameinfo.noLanguages":
-        "언어를 찾을 수 없습니다.",
-    "gameinfo.involvedCompanies":
-        "참여 기업",
-    "gameinfo.developer":
-        "개발",
-    "gameinfo.porting":
-        "이식",
-    "gameinfo.publisher":
-        "배급",
-    "gameinfo.supporting":
-        "지원",
-    "gameinfo.shareThisGame":
-        "이 게임 공유하기",
     "gamepage.summary":
         "요약",
-    "gamepage.story":
-        "스토리",
-    "gamepage.bestDeals":
-        "최고의 할인",
-    "gamepage.viewAllDeals":
-        "할인 {count}개 모두 보기",
-    "gamepage.expandedGames":
-        "확장 게임",
-    "gamepage.expansions":
-        "확장팩",
-    "gamepage.dlcs":
-        "DLC",
-    "gamepage.bundles":
-        "번들",
-    "gamepage.remakes":
-        "리메이크",
-    "gamepage.remasters":
-        "리마스터",
-    "gamepage.parentGame":
-        "원작 게임",
-    "gamepage.standaloneExpansions":
-        "독립 확장팩",
-    "gamepage.forks":
-        "파생작",
-    "gamepage.similarGames":
-        "비슷한 게임",
     "reviews.title":
         "리뷰",
     "reviews.count":
@@ -685,24 +625,6 @@ const ko: Catalogue = {
         "저장 중...",
     "reviewform.selectRating":
         "평점을 선택해 주세요.",
-    "share.text":
-        "Game9K에서 {title}을(를) 확인해 보세요!",
-    "share.twitter":
-        "Twitter에 공유",
-    "share.facebook":
-        "Facebook에 공유",
-    "share.reddit":
-        "Reddit에 공유",
-    "share.whatsapp":
-        "WhatsApp에 공유",
-    "share.copy":
-        "링크 복사",
-    "share.copied":
-        "링크가 복사되었습니다",
-    "errors.gameNotFoundTitle":
-        "앗! 게임을 찾을 수 없습니다",
-    "errors.gameNotFoundText":
-        "죄송합니다. 찾으시는 게임을 찾을 수 없습니다.",
     "errors.userNotFoundTitle":
         "앗! 사용자를 찾을 수 없습니다",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const ko: Catalogue = {
         "프로필 사진",
     "a11y.userProfileImage":
         "{name} — 프로필 이미지",
-    "a11y.gameScreenshot":
-        "게임 스크린샷",
-    "a11y.screenshotIndex":
-        "스크린샷 {index}",
-    "a11y.prevScreenshots":
-        "이전 스크린샷",
-    "a11y.nextScreenshots":
-        "다음 스크린샷",
     "rating.clickToViewReviews":
         "클릭하여 리뷰 보기",
     "rating.reviewCount":
         "(리뷰 {count}개)",
-    "rating.excellent":
-        "최고",
-    "rating.veryGood":
-        "매우 좋음",
-    "rating.good":
-        "좋음",
-    "rating.regular":
-        "보통",
-    "rating.bad":
-        "나쁨",
     "search.loading":
         "불러오는 중...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const ko: Catalogue = {
         "다음 페이지",
     "pagination.page":
         "{n} 페이지",
-    "game.unknownName":
-        "이름 없음",
-    "game.unknownCategory":
-        "분류 없음",
-    "game.releasedYear":
-        "{year}년 출시",
     "signIn.steam":
         "Steam으로 로그인",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const ko: Catalogue = {
         "사용자 이름은 문자나 숫자로 시작해야 합니다",
     "settings.usernameEnd":
         "사용자 이름은 문자나 숫자로 끝나야 합니다",
-    "a11y.gameCover":
-        "{name} 커버 이미지",
-    "a11y.storeLogo":
-        "{name} 로고",
     "err.reviewExists":
         "이미 이 게임을 평가했습니다",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const ko: Catalogue = {
         "로그인하고 이 게임을 평가해 다른 사람들을 도와주세요.",
     "reviewPrompt.write":
         "리뷰 쓰기",
-    "gamepage.foldInfo":
-        "정보",
-    "gamepage.foldAbout":
-        "소개",
-    "gamepage.foldRelated":
-        "관련 게임",
     "roadmap.item.4.0.0.title":
         "1단계 · 바로 플레이, 성장, 친구 초대",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const ko: Catalogue = {
         "아직 잘 모르겠어서 엄선한 게임 중 눈에 띄는 것들을 골랐어요. 아래에서 조건을 더하면 더 잘 맞춰 드려요.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "크리스마스 미로",
-    "chipTalk.open":
-        "Chip에게 묻기",
     "chipTalk.card":
         "{game}에 대해 Chip에게 묻기",
     "chipTalk.cardGeneral":

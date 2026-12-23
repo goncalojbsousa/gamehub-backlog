@@ -16,11 +16,11 @@ import { refuseBanned } from '@/src/lib/auth/active-user';
 /**
  * "Hỏi Chip về game" (docs/nghiep-vu/39-hoi-chip-ve-game.md).
  *
- * GET  /api/chip/talk?game=<catalogue id>  or  ?genres=Puzzle,Racing&seed=<slug>
+ * GET  /api/chip/talk?game=<catalogue id>
  *      The facts the ready-made answers are built from, and whether this
  *      visitor may type (only a signed-in adult with a birth year, checked
  *      here on the server, and only with CHIP_TALK=ai and a model key).
- * POST /api/chip/talk  { text, game?, name?, genres?, locale }
+ * POST /api/chip/talk  { text, game?, locale }
  *      A typed question (adults only). Filtered both ways; anything wrong is a
  *      fallback reason and the panel answers with a ready-made line.
  *
@@ -42,17 +42,11 @@ async function adultAsker(): Promise<boolean> {
     }
 }
 
-const cleanList = (raw: unknown): string[] =>
-    (Array.isArray(raw) ? raw : typeof raw === 'string' ? raw.split(',') : [])
-        .filter((g): g is string => typeof g === 'string')
-        .map((g) => g.trim().slice(0, 40))
-        .filter(Boolean)
-        .slice(0, 8);
 const cleanId = (raw: unknown): string | null => (typeof raw === 'string' && /^[\w-]{1,80}$/.test(raw) ? idFromSlug(raw) : null);
 
-async function facts(target: { id: string | null; genres: string[]; seed: string } | null, minor: boolean) {
+async function facts(id: string | null, minor: boolean) {
     const [hidden, ratings] = await Promise.all([hiddenSlugs(), ageRatings()]);
-    return talkFacts(target, { catalogue: playComboGames, hidden, ratings, minor });
+    return talkFacts(id, { catalogue: playComboGames, hidden, ratings, minor });
 }
 
 export async function GET(request: Request) {
@@ -60,11 +54,9 @@ export async function GET(request: Request) {
     if (mode === 'off') return NextResponse.json({ mode, canType: false, minor: true, game: null } satisfies TalkFacts, { headers: NO_STORE });
     const params = new URL(request.url).searchParams;
     const id = cleanId(params.get('game'));
-    const genres = cleanList(params.get('genres'));
-    const seed = (params.get('seed') ?? '').slice(0, 80);
     const adult = await adultAsker();
     const aiOn = aiEnabled();
-    const base = await facts(id || genres.length || seed ? { id, genres, seed } : null, !adult);
+    const base = await facts(id, !adult);
     const body: TalkFacts = { mode, canType: canTypeFor(mode, adult, aiOn), ...base };
     return NextResponse.json(body, { headers: NO_STORE });
 }
@@ -83,8 +75,6 @@ export async function POST(request: Request) {
     const text = typeof input.text === 'string' ? input.text.slice(0, TALK_MAX_CHARS + 1) : '';
     const locale = typeof input.locale === 'string' && /^[a-z]{2}$/.test(input.locale) ? input.locale : 'vi';
     const id = cleanId(input.game);
-    const genres = cleanList(input.genres);
-    const name = typeof input.name === 'string' ? input.name.replace(/[^\p{L}\p{N} :'&!.,-]+/gu, ' ').trim().slice(0, 80) : '';
 
     let allowed: TalkGame[] = [];
     const result: TypedResult = await answerTyped(text, {
@@ -94,10 +84,9 @@ export async function POST(request: Request) {
         allow: () => allowAi(request),
         games: () => allowed,
         ask: async (question) => {
-            const game = (await facts(id || genres.length ? { id, genres, seed: name } : null, false)).game;
+            const game = (await facts(id, false)).game;
             allowed = game?.similar ?? [];
-            const title = game?.title || name;
-            return talkWithModel(question, { locale, title, kind: game?.kind ?? 'other', games: game?.similar ?? [] });
+            return talkWithModel(question, { locale, title: game?.title ?? '', kind: game?.kind ?? 'other', games: game?.similar ?? [] });
         },
     });
     return NextResponse.json(result, { headers: NO_STORE });
