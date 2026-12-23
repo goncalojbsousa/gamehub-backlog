@@ -1,6 +1,6 @@
 # 93 · Chip Khám Phá Cơ Thể: đi cảnh, vừa chạy vừa bắn kháng thể
 
-Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Khám Phá Cơ Thể"** (23/12/2026, theo tin của phiên điều phối); **ảnh còn chờ duyệt**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. Cổng 2 mới so được ảnh bìa, chưa so được cảnh chơi (mục 7).
+Trạng thái (23/12/2026): viết xong, chủ dự án **đã chọn tên "Chip Khám Phá Cơ Thể"** (23/12/2026, theo tin của phiên điều phối); **ảnh còn chờ duyệt**. Migration **chưa áp lên Supabase**. Kiến thức **chưa có tiến sĩ ký**. So với game top ở mục 7.
 
 | | |
 | --- | --- |
@@ -131,8 +131,10 @@ Chủ dự án đổi tên một lần trong ngày 23/12; mã game và đường
 
 Ảnh ở `docs/nghiep-vu/anh/chip-runner/`, chụp lại bằng `node tools/games/chip-runner-shots.mjs`, đủ 390×844, 844×390 và 1440×900. Nên xem: `1-start-vi`, `3-play-lungs`, `3-play-liver`, `4-boss-kidneys`, `4-boss-heart`, `5b-two-together`, `6-notebook`.
 
-**So với game top (23/12/2026), mới so được ảnh bìa.** Cảnh chơi chưa xem được: khung game nằm trên `*.gdn.poki.com` và `builds.crazygames.com`, video ngắn nằm trên `v.poki-cdn.com`, các host này chưa mở. Ảnh của game khác không đưa vào repo.
+**So với game top (23/12/2026).** Cảnh chơi xem qua video ngắn trên trang Poki của ba game (Dadish, Dreadhead Parkour, Johnny Trigger); chưa tự tay chơi được vì game còn gọi thêm host chưa mở. Ảnh của game khác không đưa vào repo.
 
+- **Cảnh chơi, mình ngang hoặc hơn:** nét hơn và nhiều lớp nền hơn Dadish (đồ hoạ điểm ảnh) và Dreadhead Parkour (nền phẳng); nhân vật có nhiều biểu cảm hơn; sáu cảnh khác hẳn màu.
+- **Cảnh chơi, họ hơn:** Dadish xếp chướng ngại dày và khéo hơn, màn có cả đường đi lên xuống; Dreadhead Parkour có dáng chạy sải chân dài, cảm giác nhanh hơn. Đây là hai chỗ nên làm tiếp nếu số liệu sau ra mắt tốt.
 - Đặt cạnh bìa Dadish, Dreadhead Parkour, Johnny Trigger, Adventure Jumper: bìa của mình ngang về độ nét và màu, có nhân vật rõ, và (bản đầu) nhiều chi tiết hơn.
 - Họ hơn ở chỗ chỉ có một nhân vật lớn trên nền gần như trơn, dáng chạy hoặc nhảy rất mạnh, nên nhận ra nhanh hơn khi thẻ nhỏ. Đã sửa bìa theo hướng đó: Chip to hơn, bỏ bớt nhân vật phụ, nền dịu lại.
 
@@ -155,5 +157,5 @@ Chủ dự án đổi tên một lần trong ngày 23/12; mã game và đường
 1. Chủ dự án duyệt ảnh.
 2. Vài người thật chơi thử trên điện thoại và máy tính, rồi chỉnh độ khó.
 3. Tiến sĩ xem 93b.
-4. So cảnh chơi với game top, khi mở được ba host ở mục 7.
+4. Tự tay chơi thử hai game top để so cảm giác điều khiển.
 5. Áp migration sau khi gộp.
