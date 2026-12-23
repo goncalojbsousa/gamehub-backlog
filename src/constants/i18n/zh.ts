@@ -6730,6 +6730,8 @@ const zh: Catalogue = {
         "Chip 民乐音乐会",
     "edu.subject.music":
         "音乐",
+    "owngame.g9k-winter-bells.title":
+        "Chip 冬夜摇铃",
     "owngame.g9k-earth-pin.title":
         "Chip 地球插针",
     "edu.subject.geography":

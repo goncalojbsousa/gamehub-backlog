@@ -6730,6 +6730,8 @@ const it: Catalogue = {
         "Il concerto di Chip",
     "edu.subject.music":
         "Musica",
+    "owngame.g9k-winter-bells.title":
+        "Chip suona le campane d’inverno",
     "owngame.g9k-earth-pin.title":
         "Chip e gli spilli sul pianeta",
     "edu.subject.geography":

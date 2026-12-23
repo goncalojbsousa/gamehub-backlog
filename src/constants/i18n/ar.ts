@@ -6730,6 +6730,8 @@ const ar: Catalogue = {
         "حفلة Chip الموسيقية",
     "edu.subject.music":
         "الموسيقى",
+    "owngame.g9k-winter-bells.title":
+        "Chip يقرع أجراس الشتاء",
     "owngame.g9k-earth-pin.title":
         "Chip يثبّت الدبوس على الأرض",
     "edu.subject.geography":

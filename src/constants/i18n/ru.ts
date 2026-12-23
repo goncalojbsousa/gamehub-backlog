@@ -6730,6 +6730,8 @@ const ru: Catalogue = {
         "Концерт Chip",
     "edu.subject.music":
         "Музыка",
+    "owngame.g9k-winter-bells.title":
+        "Chip звонит в зимние колокольчики",
     "owngame.g9k-earth-pin.title":
         "Chip ставит метки на Земле",
     "edu.subject.geography":
