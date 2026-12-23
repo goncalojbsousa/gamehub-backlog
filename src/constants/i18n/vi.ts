@@ -2402,45 +2402,45 @@ const vi = {
     "about.reasonsTitle":
         "10 điều làm nên Game9K",
     "about.reason1Title":
-        "Chỉ giải trí lành mạnh",
+        "Game khoa học vui, công khai nguồn",
     "about.reason1Text":
-        "Không cờ bạc, game bài, mạt chược hay cá cược. Game9K đã gỡ hết khỏi kho và không nhận loại này từ studio.",
+        "13 game về cơ thể người, sinh học và hoá học. Nguồn kiến thức của từng game được ghi công khai trong tài liệu trên GitHub, kèm những câu còn chờ tra thêm.",
     "about.reason2Title":
-        "Game được chọn lọc",
+        "Tiến sĩ ký mới có nhãn, công khai cả lỗi sai",
     "about.reason2Text":
-        "Hơn 1.970 game, chọn từ hơn 20.000 game của nhà phát hành; chỉ khoảng 300 game hay nhất được bày lên kệ. Điểm chất lượng tính từ cách mọi người chơi thật và tốc độ tải; bấm vào điểm để xem vì sao. Game studio gửi phải có người duyệt.",
+        "Ở phần lớn game khoa học, các câu chính đã được rà trước bằng AI và số câu phải sửa được ghi công khai. Game chỉ mang nhãn \"Đã kiểm chứng kiến thức\" khi tiến sĩ ký cho đúng bản đang chạy, kèm chuyên môn của người ký; đổi bản là nhãn tắt. Hiện chưa game nào có nhãn.",
     "about.reason3Title":
-        "Chơi mà thấy mình tiến bộ",
+        "Chip dẫn đường",
     "about.reason3Text":
-        "Cấp độ, huy hiệu, 6 kỹ năng và chuỗi ngày có ngày nghỉ, gom từ mọi game bạn chơi.",
+        "Chú cáo Chip đi cùng bạn qua các game khoa học.",
     "about.reason4Title":
-        "Chơi cùng nhóm bạn",
+        "Tiếng Việt, mở là chơi",
     "about.reason4Text":
-        "Đua XP mỗi tuần trong nhóm, gửi link thách đấu. Không có chat nên không có người lạ nhắn tin.",
+        "Viết cho người Việt, nhiều game khoa học bám chương trình học. Không cài đặt, không cần tài khoản, làm cho điện thoại trước; có thêm 11 ngôn ngữ.",
     "about.reason5Title":
-        "Cha mẹ yên tâm",
-    "about.reason5Text":
-        "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày, hồ sơ riêng tư, không mở được game quá tuổi.",
-    "about.reason6Title":
         "Cả nhà cùng chơi",
+    "about.reason5Text":
+        "Nhóm gia đình đua điểm mỗi tuần; gửi game thẳng tới trang chủ của con. Không có chat nên không có người lạ nhắn tin.",
+    "about.reason6Title":
+        "Cha mẹ yên tâm",
     "about.reason6Text":
-        "Lập nhóm cho cả nhà, cùng đua điểm mỗi tuần và vượt kỷ lục của nhau.",
+        "Tài khoản dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày, hồ sơ riêng tư, không mở được game quá tuổi.",
     "about.reason7Title":
-        "Gửi game cho con, trực tiếp hoặc qua link",
+        "Chia sẻ theo thói quen người Việt",
     "about.reason7Text":
-        "Trong nhóm gia đình, game hiện thẳng ở trang chủ của con. Hoặc gửi link qua Zalo, Messenger: con bấm là chơi, không cần tài khoản.",
+        "Zalo trước tiên, thẻ kết quả, link \"Thách lại\" và mã QR để chơi cùng tại chỗ.",
     "about.reason8Title":
-        "Mở là chơi",
+        "Chỉ giải trí lành mạnh",
     "about.reason8Text":
-        "Không cài đặt, không cần tài khoản. Làm cho điện thoại trước, có tiếng Việt và 11 ngôn ngữ khác.",
+        "Không cờ bạc, game bài, mạt chược hay cá cược. Game9K đã gỡ hết khỏi kho và không nhận loại này từ studio.",
     "about.reason9Title":
-        "Tự làm game, gửi game",
+        "Chọn lọc và nói rõ vì sao",
     "about.reason9Text":
-        "Vẽ màn chơi của bạn rồi thách bạn bè. Studio gửi game mà vẫn giữ bản quyền.",
+        "Hơn 1.970 game chọn từ hơn 20.000; khoảng 300 game hay nhất được bày lên kệ. Bấm vào điểm để xem cách chấm. Không số người dùng ảo.",
     "about.reason10Title":
-        "Nói thật, làm rõ",
+        "Studio mọi nước, giữ bản quyền",
     "about.reason10Text":
-        "Cách chấm điểm công khai, không thưởng tiền khi mời bạn, không số người dùng ảo.",
+        "Studio ở Việt Nam hay nước khác đều gửi game được, không bị đòi độc quyền, và xem được số liệu game của mình.",
     "adm.tabCuration":
         "Duyệt game",
     "cur.outside":
