@@ -57,7 +57,7 @@ Nốt nhạc trôi theo dây đàn về phía người chơi. Chạm khi nốt v
 
 ## 5. Lượt chơi và bản lưu
 
-- Mỗi lượt một `round_start`. Hết bài thì `round_end` kèm điểm. Bỏ giữa chừng hoặc chơi hai bạn thì `round_end` không điểm.
+- Mỗi lượt một `round_start`. Hết bài thì `round_end` kèm điểm. Bỏ giữa chừng thì `round_end` không điểm. Chơi hai bạn thì không gửi `round_end` (`G9K.together(true)`, PR #388), nên không có XP.
 - Điểm, sao, mức và các trang đã mở nằm trong một đối tượng dưới 2 kB, lưu bằng `G9K.save` (tài liệu 100). Mở lại là gợi ý đúng bài tiếp theo, đổi máy vẫn còn. `progress` là tổng điểm cao nhất cộng số trang sổ. Bản cũ ở `g9k_music_hall_v1` được đưa lên một lần.
 - Độ trễ âm thanh là của từng máy, nằm riêng ở `g9k_music_hall_lag`, không theo tài khoản.
 - Không có "chơi lại từ đầu": game chỉ giữ kỷ lục và sổ, không có lần chơi dở để xoá.
