@@ -2410,7 +2410,7 @@ const ko: Catalogue = {
     "about.reason3Title":
         "Chip이 길을 안내해요",
     "about.reason3Text":
-        "여우 Chip이 과학 게임을 함께해요.",
+        "여우 Chip이 과학 게임을 함께하고 \"Chip의 소식\"에 게임 방법 안내를 써요.",
     "about.reason4Title":
         "베트남어 먼저, 한 번 누르면 플레이",
     "about.reason4Text":

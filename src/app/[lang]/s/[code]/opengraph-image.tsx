@@ -16,6 +16,8 @@ import { seasonImage } from './season-image';
 import { orbitOf } from '@/src/lib/astro/orbit-lab-server';
 import { orbitCopy } from '@/src/lib/astro/orbit-copy';
 import { orbitImage } from './orbit-image';
+import { sharedIdea } from '@/src/lib/game-voice/share';
+import { ideaImage } from './idea-image';
 import { OgLogo } from '@/src/lib/og/logo';
 import { newsOgImage, sharedNews } from '@/src/lib/news/articles';
 
@@ -45,6 +47,10 @@ export default async function Image({ params }: { params: Promise<{ code: string
     if (link?.kind === 'ORBIT') {
         const orbit = await orbitOf(link.score).catch(() => null);
         if (orbit) return orbitImage(orbitCopy(orbit.preset, orbit.outcome, link.nickname), orbit.preset, orbit.bodies, size);
+    }
+    if (link?.kind === 'IDEA') {
+        const idea = await sharedIdea(link.score);
+        if (idea) return ideaImage(idea.card, idea.game, size);
     }
     // An article of Tin của Chip: its ready-made 1200×630 picture, title included (tools/news/build-images.mjs).
     const news = sharedNews(link);

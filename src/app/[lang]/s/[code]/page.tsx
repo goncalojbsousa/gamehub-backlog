@@ -10,6 +10,7 @@ import { momentOf } from '@/src/lib/astro/server';
 import { momentCopy } from '@/src/lib/astro/copy';
 import { seasonCopy } from '@/src/lib/love-season/copy';
 import { orbitOf } from '@/src/lib/astro/orbit-lab-server';
+import { sharedIdea } from '@/src/lib/game-voice/share';
 import { orbitCopy } from '@/src/lib/astro/orbit-copy';
 
 interface PageProps {
@@ -37,6 +38,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const season = link?.kind === 'SEASON' && link.score !== null ? seasonCopy(link.score, link.nickname) : null;
     // Phòng thí nghiệm quỹ đạo: an orbit card ("… vừa thử một quỹ đạo · Quỹ đạo hình số 8: cả ba vẫn ở cùng nhau tới cuối").
     const orbit = link?.kind === 'ORBIT' ? await orbitOf(link.score).catch(() => null) : null;
+    // Doc 95: an idea of one game, in the team's words ("Game thủ Game9K mong: …").
+    const idea = link?.kind === 'IDEA' ? await sharedIdea(link.score) : null;
     const copy = shared
         ? recapCopy(shared.recap, shared.nickname)
         : journey
@@ -47,7 +50,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
               ? orbitCopy(orbit.preset, orbit.outcome, link?.nickname ?? null)
               : season
                 ? season
-                : await shareCopy(link);
+                : idea
+                  ? idea.card
+                  : await shareCopy(link);
     return {
         metadataBase: await requestBase(),
         title: copy.title,
@@ -63,6 +68,7 @@ export default async function SharePage({ params }: PageProps) {
     const link = await load(code);
     const copy = await shareCopy(link);
     const moment = link?.kind === 'ASTRO' ? await momentOf(link.score).catch(() => null) : null;
-    const target = moment ? `/events/sky/${moment.event.id}` : shareTarget(link);
-    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO' || link?.kind === 'ORBIT' || link?.kind === 'SEASON'} />;
+    const idea = link?.kind === 'IDEA' ? await sharedIdea(link.score) : null;
+    const target = moment ? `/events/sky/${moment.event.id}` : (idea?.href ?? shareTarget(link));
+    return <ShareLanding code={code} known={Boolean(link)} target={target} gameTitle={idea?.game ?? copy.gameTitle} journey={link?.kind === 'JOURNEY' || link?.kind === 'ASTRO' || link?.kind === 'ORBIT' || link?.kind === 'SEASON'} />;
 }

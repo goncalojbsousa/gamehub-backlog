@@ -71,7 +71,9 @@ h1, h2, .name { font-family: var(--serif); font-weight: 700; letter-spacing: .01
 .side { padding: 4px 10px max(8px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; }
 .caps { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--soft); min-height: 22px; }
 .caps span { display: inline-flex; align-items: center; gap: 2px; }
-.caps svg { width: 16px; height: 20px; }
+.caps svg { width: 16px; height: 20px; overflow: visible; }
+/* Quân đen nằm trên bảng tối: nền gỗ sáng hơn và viền ngà để đọc rõ (người chơi luôn cầm trắng). */
+#capMe svg path { fill: #6b4029; stroke: #f3dfb8; stroke-width: 5; paint-order: stroke; }
 .caps em { font-style: normal; font-weight: 800; color: var(--accent); margin-left: 4px; }
 .movesbox { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 .movesbox h2 { display: none; }

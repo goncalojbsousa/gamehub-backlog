@@ -2410,7 +2410,7 @@ const en: Catalogue = {
     "about.reason3Title":
         "Chip leads the way",
     "about.reason3Text":
-        "Chip the fox goes with you through the science games.",
+        "Chip the fox goes with you through the science games and writes how-to-play guides in Chip’s News.",
     "about.reason4Title":
         "Vietnamese first, one tap to play",
     "about.reason4Text":

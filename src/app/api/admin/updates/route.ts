@@ -4,7 +4,9 @@ import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 import { isId, parseSiteUpdate } from '@/src/lib/feedback/rules';
-import { allUpdates, SITE_UPDATES_TAG } from '@/src/lib/feedback/server';
+import { gamesOfUpdate } from '@/src/lib/game-voice/db';
+import { refreshVoice } from '@/src/lib/game-voice/server';
+import { allUpdates, extra, SITE_UPDATES_TAG } from '@/src/lib/feedback/server';
 
 const PRIVATE = { 'Cache-Control': 'private, no-store' };
 
@@ -52,7 +54,7 @@ export async function POST(request: Request) {
     }
 }
 
-/** DELETE /api/admin/updates?id=12 — take a post down; the Góp ý linked to it stay, unlinked. */
+/** DELETE /api/admin/updates?id=12 — take a post down; the Góp ý and ideas linked to it stay, unlinked. */
 export async function DELETE(request: Request) {
     const banned = await refuseBanned();
     if (banned) return banned;
@@ -61,7 +63,9 @@ export async function DELETE(request: Request) {
     const id = new URL(request.url).searchParams.get('id');
     if (!isId(id)) return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
     try {
+        const games = await extra(gamesOfUpdate(id), []);
         await prisma.siteUpdate.delete({ where: { id: BigInt(id) } });
+        games.forEach(refreshVoice);
         revalidateTag(SITE_UPDATES_TAG);
         return NextResponse.json({ ok: true });
     } catch {

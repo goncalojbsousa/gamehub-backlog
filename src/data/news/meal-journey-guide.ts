@@ -1,7 +1,6 @@
 import type { NewsArticle } from '@/src/lib/news/types';
 
 const article: NewsArticle = {
-    draft: true,
     game: 'g9k-meal-journey',
     topic: 'body',
     date: '2026-12-23T10:08',
@@ -10,7 +9,19 @@ const article: NewsArticle = {
             from: 'docs/nghiep-vu/anh/meal-journey/2-mid-game-vi-1440x900.webp',
             crop: [310, 0, 665],
             vi: 'Đường đi của thức ăn qua miệng, dạ dày, ruột non và ruột già, với từng cơ quan được ghi tên.',
-            en: 'The path of food through the mouth, stomach, small and large intestine.',
+            en: 'The path of food through the mouth, stomach, small and large intestine, with every organ named.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/meal-journey/4-stretched-vi-1440x900.webp',
+            crop: [370, 25, 700],
+            vi: 'Nút thước cho xem ống tiêu hoá duỗi thẳng: ruột non dài khoảng 3–5 mét.',
+            en: 'The ruler button stretches the whole way out: the small intestine is about 3–5 metres long.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/meal-journey/guide-result-1440x900.webp',
+            crop: [402, 0, 660],
+            vi: 'Dọn xong bữa cơm nhà, nhận 4 công thức và mở được phở gà.',
+            en: 'The home meal is done: 4 recipes, and chicken pho opens.',
         },
     ],
     vi: {
@@ -23,16 +34,16 @@ const article: NewsArticle = {
         ],
         steps: [
             'Chạm vào một món ăn để gắp. Bữa đầu có cơm, cá kho, rau muống và đậu phộng.',
-            'Thức ăn tự đi qua sáu chặng. Lọ enzyme nào sáng lên thì chạm vào để nhỏ.',
+            'Thức ăn tự đi qua sáu chặng. Lọ nào sáng lên thì chạm vào để nhỏ.',
             'Dùng dưỡng chất để nâng trợ thủ và đánh thức những bạn đang ngủ.',
             'Nhìn bông hoa năm cánh: đủ năm nhóm chất thì dưỡng chất nhân 1,5.',
-            'Có 6 trợ thủ thức thì dọn bữa được, nhận công thức và mở món mới như phở gà.',
+            'Có 6 trợ thủ thức và đủ dưỡng chất thì sang "Bữa mới", bấm "Dọn bữa này" để nhận công thức. Đủ 3 công thức là có phở gà.',
         ],
         tips: [
             'Nhỏ sai không mất gì, game còn nói vì sao. Cứ thử!',
-            'Gắp luân phiên bốn món. Chỉ ăn cơm thì hoa chỉ nở một cánh.',
+            'Gắp luân phiên bốn món. Chỉ ăn cơm thì hoa không bao giờ nở đủ năm cánh.',
             'Miếng cũ còn nằm trong miệng thì đợi nó xuống rồi hãy gắp tiếp.',
-            'Lắp đũa tự gắp sớm. Đũa luôn chọn món đang thiếu chất.',
+            'Lắp đũa tự gắp sớm. Đũa hay tìm món có chất bạn đang thiếu.',
             'Protein có hai lần cắt lớn: pepsin ở dạ dày, rồi trypsin ở đầu ruột non. Lỡ lần đầu vẫn còn lần sau.',
         ],
         facts: [
@@ -44,6 +55,7 @@ const article: NewsArticle = {
         who: 'Từ các bạn tiểu học chơi cùng bố mẹ tới các bạn học Khoa học tự nhiên lớp 8.',
         time: 'Khoảng 10–15 phút một bữa. Game tự lưu trên máy.',
         dare: 'Miếng cơm đi đâu sau khi nuốt? Chip vừa đi theo xong, giờ tới bạn!',
+        note: 'Hình vẽ và luật chơi đã đơn giản hoá. Game là kiến thức phổ thông, không phải lời khuyên y tế.',
     },
     en: {
         title: 'Chip’s Tummy Trip: follow a bite of rice all the way down',
@@ -55,16 +67,16 @@ const article: NewsArticle = {
         ],
         steps: [
             'Tap a dish to take a bite. The first meal has rice, braised fish, water spinach and peanuts.',
-            'Food moves through six stops by itself. When an enzyme bottle lights up, tap it.',
+            'Food moves through six stops by itself. When a dropper lights up, tap it.',
             'Spend nutrients to improve helpers and wake the sleeping ones.',
             'Watch the five-petal flower: with all five food groups you earn 1.5 times.',
-            'With 6 helpers awake you can clear the table, get recipes and open new meals such as chicken pho.',
+            'With 6 helpers awake and enough nutrients, open “Next meal” and press “Finish this meal” to get recipes. Three recipes bring chicken pho.',
         ],
         tips: [
             'A wrong drop costs nothing, and the game tells you why. Just try!',
-            'Take turns between the four dishes. Only rice opens only one petal.',
+            'Take turns between the four dishes. With rice alone the flower never opens all five petals.',
             'If the last bite is still in the mouth, let it go down first.',
-            'Get the automatic chopsticks early. They pick the dish you are missing.',
+            'Get the automatic chopsticks early. They often go for the dish with what you are missing.',
             'Protein has two big cuts: pepsin in the stomach, then trypsin at the start of the small intestine. Miss the first and you still have the second.',
         ],
         facts: [
@@ -76,6 +88,7 @@ const article: NewsArticle = {
         who: 'From primary school children playing with a parent to students learning about digestion.',
         time: 'About 10–15 minutes a meal. The game saves on your device.',
         dare: 'Where does a bite go after you swallow? Chip just followed one. Your turn!',
+        note: 'Pictures and rules are simplified. This is general knowledge, not medical advice.',
     },
     cards: {
         zh: '跟着一口饭从嘴巴走到大肠，在对的地方滴对的酶。',

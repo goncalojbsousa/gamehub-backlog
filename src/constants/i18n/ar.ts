@@ -2410,7 +2410,7 @@ const ar: Catalogue = {
     "about.reason3Title":
         "Chip يدلّك على الطريق",
     "about.reason3Text":
-        "الثعلب Chip يرافقك في الألعاب العلمية.",
+        "الثعلب Chip يرافقك في الألعاب العلمية ويكتب أدلة اللعب في «أخبار Chip».",
     "about.reason4Title":
         "الفيتنامية أولًا، والعب بضغطة واحدة",
     "about.reason4Text":

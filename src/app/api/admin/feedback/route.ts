@@ -4,18 +4,27 @@ import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { FEEDBACK_STATUSES, parseAdminChange, type FeedbackStatus } from '@/src/lib/feedback/rules';
 import { SITE_UPDATES_TAG } from '@/src/lib/feedback/server';
+import { findAnyGame } from '@/src/lib/catalog/studio';
+import { playHref } from '@/src/components/play/play-extras';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
-/** GET /api/admin/feedback?status=NEW — the latest 100 Góp ý, newest first, with counts by status. */
+/**
+ * GET /api/admin/feedback?status=NEW&game=slug — the latest 100 Góp ý, newest first, with counts by status.
+ * `game` keeps those sent from that game's page, in any language (`/play/…`, `/en/play/…`).
+ */
 export async function GET(request: Request) {
     const admin = await requireAdmin();
     if (admin instanceof NextResponse) return admin;
-    const raw = new URL(request.url).searchParams.get('status');
+    const query = new URL(request.url).searchParams;
+    const raw = query.get('status');
     const status = FEEDBACK_STATUSES.includes(raw as FeedbackStatus) ? (raw as FeedbackStatus) : undefined;
     try {
+        const slug = query.get('game');
+        const game = slug ? await findAnyGame(slug) : null;
+        const ofGame = slug ? { OR: [...new Set([`/play/${game?.id ?? slug}`, ...(game ? [playHref(game.id, game.title)] : [])])].map((end) => ({ page: { endsWith: end } })) } : {};
         const [rows, counts] = await Promise.all([
             prisma.feedback.findMany({
-                where: status ? { status } : {},
+                where: { ...ofGame, ...(status ? { status } : {}) },
                 orderBy: { createdAt: 'desc' },
                 take: 100,
                 select: {
@@ -23,7 +32,7 @@ export async function GET(request: Request) {
                     reply: true, repliedAt: true, updateId: true, seenAt: true,
                 },
             }),
-            prisma.feedback.groupBy({ by: ['status'], _count: { _all: true } }),
+            prisma.feedback.groupBy({ by: ['status'], where: ofGame, _count: { _all: true } }),
         ]);
         return NextResponse.json(
             {

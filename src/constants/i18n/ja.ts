@@ -2410,7 +2410,7 @@ const ja: Catalogue = {
     "about.reason3Title":
         "Chipが道案内",
     "about.reason3Text":
-        "キツネのChipが科学ゲームを一緒に進みます。",
+        "キツネのChipが科学ゲームを一緒に進み、「Chipのニュース」に遊び方ガイドを書きます。",
     "about.reason4Title":
         "ベトナム語が第一、タップですぐ遊べる",
     "about.reason4Text":

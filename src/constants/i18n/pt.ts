@@ -2410,7 +2410,7 @@ const pt: Catalogue = {
     "about.reason3Title":
         "Chip mostra o caminho",
     "about.reason3Text":
-        "A raposa Chip acompanha você nos jogos de ciência.",
+        "A raposa Chip acompanha você nos jogos de ciência e escreve guias de como jogar em \"Notícias do Chip\".",
     "about.reason4Title":
         "Vietnamita primeiro, um toque para jogar",
     "about.reason4Text":

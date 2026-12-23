@@ -2410,7 +2410,7 @@ const fr: Catalogue = {
     "about.reason3Title":
         "Chip montre le chemin",
     "about.reason3Text":
-        "Chip le renard t'accompagne dans les jeux de science.",
+        "Chip le renard t'accompagne dans les jeux de science et écrit des guides de jeu dans « Les nouvelles de Chip ».",
     "about.reason4Title":
         "Le vietnamien d'abord, un geste pour jouer",
     "about.reason4Text":
