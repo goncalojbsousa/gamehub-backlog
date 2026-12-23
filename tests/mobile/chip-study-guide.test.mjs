@@ -55,14 +55,16 @@ for (const engine of ENGINES) for (const size of SIZES) {
             const { page, errors, shot, fits } = await start(browser, size);
             for (const [term, name] of [['học anh văn ', 'search-hoc-anh-van'], ['game học anh', 'search-game-hoc-anh']]) {
                 await search(page, term);
+                // The page streams in behind its loading frame: read it only once it is the one on screen.
+                await page.getByTestId('study-line').waitFor(); await page.waitForFunction(() => document.querySelectorAll('main').length === 1);
                 assert.match(await page.getByTestId('study-line').textContent(), /Bạn muốn học tiếng Anh\. Chip gợi ý/);
                 const text = await page.locator('main').innerText();
                 assert.doesNotMatch(text, /chưa rõ ý bạn|chưa có game nào khớp|Trợ lý|\b9K\b/i);
                 assert.equal(await page.locator('#plan-search-input').inputValue(), term.trim());
                 assert.match(await page.getByTestId('study-soon').textContent(), /^Sắp có: /);
-                await page.getByTestId('study-line').waitFor(); await fits(); await shot(name);
+                await fits(); await shot(name);
             }
-            await search(page, 'học vật lý');
+            await search(page, 'học vật lý'); await page.getByTestId('study-line').waitFor();
             assert.match(await page.getByTestId('study-line').textContent(), /chưa có game đúng môn này/);
             assert.equal(await page.locator('#game-plan').count(), 0); await fits(); await shot('search-hoc-vat-ly');
             await page.goto(BASE + '/search', { waitUntil: 'load' });
