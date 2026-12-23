@@ -67,7 +67,7 @@ export const ownGames: OwnGame[] = [
         title: 'Tính nhẩm 60 giây',
         url: '/g/mental-math.html',
         image: '/g/covers/mental-math.png',
-        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây.',
+        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây. Có chế độ 2 người cùng máy, mỗi người chọn một mức riêng.',
         searchEn: 'Mental maths game.',
         category: 'quiz',
     },
