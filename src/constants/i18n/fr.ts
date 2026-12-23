@@ -6666,6 +6666,20 @@ const fr: Catalogue = {
         "Éducatifs",
     "learn.title":
         "Carnet d’apprentissage",
+    "friends.remove.title":
+        "Retirer du groupe",
+    "friends.remove.hint":
+        "Seul le propriétaire peut le faire. La personne ne reçoit aucune notification.",
+    "friends.remove.button":
+        "Retirer",
+    "friends.remove.aria":
+        "Retirer {name} du groupe",
+    "friends.remove.ask":
+        "Retirer {name} du groupe ?",
+    "friends.remove.text":
+        "{name} ne verra plus ce groupe et les moments envoyés ici seront supprimés. Le code d’invitation actuel est aussi annulé ; créez-en un autre si besoin. {name} garde ses scores et son XP.",
+    "friends.remove.done":
+        "{name} n’est plus dans le groupe.",
     "share.introTitle":
         "Présentations toutes prêtes",
     "share.introHint":
@@ -6710,6 +6724,10 @@ const fr: Catalogue = {
         "Chip est le renard navigateur de Game9K. De quoi rassurer les parents :\n• Chip est un personnage de dessin animé, pas une vraie personne, et n’envoie pas de messages privés.\n• Les moins de 18 ans et les visiteurs non connectés interrogent Chip sur un jeu avec des questions toutes prêtes. Les mots tapés dans la recherche de jeux sont lus uniquement sur le serveur de Game9K et ne sont pas envoyés ailleurs.\n• Il n’y a ni discussion ni messages privés entre les personnes.\n• Pas de jeux de cartes, de jeux d’argent ni de boîtes à butin. Âge déclaré de moins de 18 ans : 60 minutes maximum par jeu et 180 minutes par jour.\nL’article du jour : {title} – {link}",
     "news.intro.7":
         "{game} : {line} Touche et joue 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip et les parts égales",
+    "owngame.g9k-animal-guess.title":
+        "Chip devine l'animal",
 };
 
 export default fr;

@@ -220,5 +220,17 @@
         "webgl": false,
         "fps": 38,
         "slow": 2
+    },
+    "g9k-fair-slice": {
+        "kb": 88,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
+    "g9k-animal-guess": {
+        "kb": 90,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
     }
 }

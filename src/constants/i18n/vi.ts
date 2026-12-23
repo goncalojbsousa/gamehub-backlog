@@ -6668,6 +6668,20 @@ const vi = {
         "Giáo dục",
     "learn.title":
         "Sổ tay học tập",
+    "friends.remove.title":
+        "Mời ra khỏi nhóm",
+    "friends.remove.hint":
+        "Chỉ chủ nhóm làm được. Người được mời ra không nhận thông báo.",
+    "friends.remove.button":
+        "Mời ra",
+    "friends.remove.aria":
+        "Mời {name} ra khỏi nhóm",
+    "friends.remove.ask":
+        "Mời {name} ra khỏi nhóm?",
+    "friends.remove.text":
+        "{name} sẽ không xem được nhóm này nữa; khoảnh khắc {name} đã gửi trong nhóm bị xoá. Mã mời hiện tại cũng bị huỷ, bạn tạo mã mới khi cần. Điểm và XP riêng của {name} giữ nguyên.",
+    "friends.remove.done":
+        "{name} đã ra khỏi nhóm.",
     "share.introTitle":
         "Lời giới thiệu soạn sẵn",
     "share.introHint":
@@ -6712,6 +6726,10 @@ const vi = {
         "Chip là chú cáo hoa tiêu trên Game9K. Ba mẹ yên tâm:\n• Chip là nhân vật hoạt hình, không phải người thật, không nhắn tin riêng.\n• Dưới 18 tuổi và khách chưa đăng nhập hỏi Chip về game bằng câu hỏi soạn sẵn. Chữ con gõ vào ô tìm game chỉ được đọc trên máy chủ Game9K, không gửi ra ngoài.\n• Không có chat hay tin nhắn riêng giữa người với người.\n• Không game bài, cờ bạc, hộp quà may rủi. Đã khai dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày.\nBài hôm nay: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Bấm là chơi 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip Chia Phần",
+    "owngame.g9k-animal-guess.title":
+        "Chip Đoán Con Gì",
 };
 
 export type TranslationKey = keyof typeof vi;

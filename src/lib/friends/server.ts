@@ -247,6 +247,26 @@ export async function leaveGroup(groupId: string, playerId: string): Promise<{ d
     });
 }
 
+/**
+ * The owner takes a member out (owner decision 23/12/2026, V-18): what was sent in the group goes with
+ * the membership (foreign keys), as when leaving. The group's live invite codes are cancelled in the same
+ * step, or the person could walk back in with the code every member sees.
+ */
+export async function removeMember(groupId: string, playerId: string, targetId: string): Promise<{ removed: true }> {
+    // Oneself: that is "Rời nhóm", which hands the group over.
+    if (targetId === playerId) throw new FriendsError('friends.invalid', 400);
+    return prisma.$transaction(async (tx) => {
+        if (!(await lockGroup(tx, groupId))) throw new FriendsError('friends.not_member', 404);
+        const me = await membership(tx, groupId, playerId);
+        if (!me) throw new FriendsError('friends.not_member', 404);
+        if (me.role !== 'OWNER') throw new FriendsError('friends.forbidden', 403);
+        const gone = await tx.friendGroupMember.deleteMany({ where: { groupId, playerId: targetId, role: { not: 'OWNER' } } });
+        if (gone.count !== 1) throw new FriendsError('friends.not_member', 404);
+        await tx.friendGroupInvite.updateMany({ where: { groupId, revokedAt: null }, data: { revokedAt: new Date() } });
+        return { removed: true as const };
+    });
+}
+
 export async function updateMembership(groupId: string, playerId: string, patch: { nickname?: string; sharePaused?: boolean; name?: string }) {
     const me = await membership(prisma, groupId, playerId);
     if (!me) throw new FriendsError('friends.not_member', 404);
