@@ -1,5 +1,5 @@
 /**
- * A studio's study notes, after a person at Game9K has read them (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md §4):
+ * A studio's study notes, after a person at Game9K has read them (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md §4):
  *
  *   node --import tsx tools/learn/import-notes.mts <game slug, st-…> <g9k-notes.json>
  *

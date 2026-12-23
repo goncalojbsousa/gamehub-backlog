@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * `/me/notebook` · Sổ tay học tập (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md): what the player met
+ * `/me/notebook` · Sổ tay học tập (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md): what the player met
  * in the games, by game. A book to look back in: no count to fill, no dot, nothing to claim.
  * A guest's book is on this device; an account's is the device and the server together. The words come
  * from src/data/learn (approved by Game9K, own and studio games alike), never from the game's frame.

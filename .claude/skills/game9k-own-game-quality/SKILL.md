@@ -58,7 +58,7 @@ Thước đo: đặt ảnh chụp game cạnh **game top cùng thể loại trê
 - Báo lượt chơi qua `public/g/g9k.js`: `round_start` khi bắt đầu, `round_end` với **điểm là số** khi hết lượt, đúng một lần mỗi lượt; khai đúng chiều điểm (cao hơn tốt hơn, hay ít thời gian hơn tốt hơn) để kỷ lục và Thách bạn đúng.
 - 60 khung hình/giây trên điện thoại tầm trung; tải đầu nhỏ (mục tiêu < 1 MB cho game 2D, theo skill `game9k-fast-load`); tạm dừng khi chuyển tab.
 - **Quay lại đúng màn** (chủ dự án 23/12/2026, `docs/nghiep-vu/100-ban-luu-toan-cuc.md`): game có màn, level hay điểm cộng dồn thì mở bằng `G9K.load()` và lưu bằng `G9K.save()`, không tự ghi localStorage hay cookie cho tiến trình. Có nút "Chơi lại từ đầu" kèm hộp xác nhận, giữ kỷ lục. Ván đơn thì không cần.
-- **Chip gợi ý khi kẹt và sổ học tập** (chủ dự án 23/12/2026, `docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md`): sai lặp lại thì Chip gợi mở một câu qua `public/g/chip-coach.js`; mục kiến thức gửi bằng `G9K.learn(id)`, chữ theo chuẩn `g9k-notes.json`.
+- **Chip gợi ý khi kẹt và sổ học tập** (chủ dự án 23/12/2026, `docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md`): sai lặp lại thì Chip gợi mở một câu qua `public/g/chip-coach.js`; mục kiến thức gửi bằng `G9K.learn(id)`, chữ theo chuẩn `g9k-notes.json`.
 - Có test trong `tests/player/` (gọi SDK, không mạng ngoài, có giấy phép) và chơi thử bằng Playwright ở hai cỡ màn hình.
 - **Chữ của game, mỗi ngôn ngữ một chỗ** (chủ dự án 23/12/2026: "Sao vẫn còn tiếng Anh ở trong tiếng Việt?"). `tests/player/own-games.test.ts` chặn khi thiếu hoặc lẫn:
   - `description` trong `src/data/own-games.ts`: **chỉ tiếng Việt**, 40–300 ký tự, không thêm câu tiếng Anh ở cuối;

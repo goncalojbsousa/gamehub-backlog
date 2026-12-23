@@ -3,7 +3,7 @@ import { resolveWriter } from '@/src/lib/player/server';
 import { playerNotes } from '@/src/lib/learn/server';
 
 /**
- * The study notebook (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md): GET with the player's credentials →
+ * The study notebook (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md): GET with the player's credentials →
  * { notes: { "<game>/<note>": first time } }. Only the player reads it. Notes are written by POST /api/player/sync.
  */
 export async function GET(request: Request) {

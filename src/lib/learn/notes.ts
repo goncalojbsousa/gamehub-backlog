@@ -1,5 +1,5 @@
 /**
- * The study notebook (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md): shapes and pure steps shared by
+ * The study notebook (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md): shapes and pure steps shared by
  * the play page, the server and /me/notebook. A note is known by its game and its id; its reviewed words
  * are in src/data/learn/<game>.json, in the format of ./standard.ts, for own games and studio games alike.
  */

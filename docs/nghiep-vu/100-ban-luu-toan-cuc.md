@@ -108,16 +108,16 @@ Studio dùng đúng các lệnh trên. Trang coi bản lưu là khối kín: kh�
 
 ## 8. Kế hoạch cho các game còn lại
 
-Mỗi phiên làm **cả ba việc trong một lượt** cho một game: Chip gợi ý, sổ học tập ([tài liệu 97](97-chip-goi-y-va-so-tay-hoc-tap.md) §6) và bản lưu. Cả ba sửa cùng một tệp `game.js` và cùng màn tạm dừng, nên làm chung sẽ đỡ sửa đi sửa lại.
+Mỗi phiên làm **cả ba việc trong một lượt** cho một game: Chip gợi ý, sổ học tập ([tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md) §6) và bản lưu. Cả ba sửa cùng một tệp `game.js` và cùng màn tạm dừng, nên làm chung sẽ đỡ sửa đi sửa lại.
 
 ### Các bước
 
 1. **Đọc** luật chơi, chỗ lưu cũ, màn tạm dừng. Ghi ra: lưu gì, `progress` là gì, lượt bắt đầu lúc nào.
 2. **`core.js`:** thêm `reached(state)` và `again(state)` (giữ kỷ lục và sổ). Game đang chơi dở được thì thêm hàm dựng lại bằng luật chơi, như `resume()` của `river-detective`; dữ liệu sai thì trả `null`.
 3. **`game.js`:** bọc phần khởi động trong `G9K.load({ old, progress }).then(function (saved) { … })`, thay hàm ghi cũ bằng `G9K.save()`. Vào lại giữa chừng thì gọi `roundStart()` ở thao tác đầu tiên.
-4. **`notes.js` và `chip-coach.js`:** theo tài liệu 97.
+4. **`notes.js` và `chip-coach.js`:** theo tài liệu 101.
 5. **Màn tạm dừng**, theo thứ tự: Chơi tiếp, sổ, bật/tắt Chip gợi ý, "Chơi lại từ đầu", "Mở lại bản trước đó" (chỉ khi `G9K.canRestore()`).
-6. **Test:** thêm game vào `tests/player/game-saves.test.ts` (test cuối) và `tests/mobile/game-saves.test.mjs`; test của tài liệu 97; ảnh 390×844 và 1440×900.
+6. **Test:** thêm game vào `tests/player/game-saves.test.ts` (test cuối) và `tests/mobile/game-saves.test.mjs`; test của tài liệu 101; ảnh 390×844 và 1440×900.
 
 Cài đặt của máy (âm thanh, 2D/3D, tắt Chip gợi ý) vẫn để ở localStorage, không đưa vào bản lưu.
 

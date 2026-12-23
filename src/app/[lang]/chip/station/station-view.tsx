@@ -231,7 +231,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
             <StarterKit done={facts.asksDone} />
             {/* The kit brings the book. */}
             {owned.has('shelf-logbook') ? <Logbook journey={journey} /> : null}
-            {/* Sổ tay học tập (doc 97) lies beside it, open to everyone from the start. */}
+            {/* Sổ tay học tập (doc 101) lies beside it, open to everyone from the start. */}
             <Link
                 href="/me/notebook"
                 data-testid="to-study-notebook"
