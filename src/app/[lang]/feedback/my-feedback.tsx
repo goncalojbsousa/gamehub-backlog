@@ -42,6 +42,18 @@ type Idea = {
     unread: boolean;
 };
 
+/** Private words about a game (doc 95 §3.2), and the idea the team made of them. */
+type Note = {
+    id: string;
+    kind: FeedbackKind;
+    body: string;
+    createdAt: string;
+    game: string | null;
+    href: string | null;
+    idea: Pick<Idea, 'id' | 'title' | 'titleEn' | 'status' | 'update'> | null;
+    unread: boolean;
+};
+
 const IDEA_STATUS = { REVIEW: 'READ', PLANNED: 'PLANNED', DONE: 'DONE', DECLINED: 'DECLINED' } as const;
 
 const STATUS_STYLE: Record<FeedbackStatus | 'DECLINED', string> = {
@@ -57,6 +69,7 @@ export function MyFeedback({ c, refresh }: { c: FeedbackCopy; refresh: number })
     const { isAuthenticated, isLoading } = useUser();
     const [items, setItems] = useState<Item[] | null>(null);
     const [ideas, setIdeas] = useState<Idea[]>([]);
+    const [notes, setNotes] = useState<Note[]>([]);
     const [failed, setFailed] = useState(false);
 
     const load = useCallback(async () => {
@@ -64,9 +77,10 @@ export function MyFeedback({ c, refresh }: { c: FeedbackCopy; refresh: number })
         try {
             const res = await fetch('/api/feedback/mine', { cache: 'no-store' });
             if (!res.ok) throw new Error(String(res.status));
-            const data = (await res.json()) as { items: Item[]; ideas?: Idea[]; unread: number };
+            const data = (await res.json()) as { items: Item[]; ideas?: Idea[]; notes?: Note[]; unread: number };
             setItems(data.items);
             setIdeas(data.ideas ?? []);
+            setNotes(data.notes ?? []);
             if (data.unread > 0) {
                 // Shown now: the dot on the avatar goes away; the "Mới" marks stay until next visit.
                 await fetch('/api/feedback/mine', { method: 'POST' }).catch(() => null);
@@ -108,7 +122,7 @@ export function MyFeedback({ c, refresh }: { c: FeedbackCopy; refresh: number })
                     ) : failed ? (
                         <p role="alert" className="mt-4 text-red-600 dark:text-red-400">{t('err.generic')}</p>
                     ) : items.length === 0 ? (
-                        ideas.length ? null : <p className="mt-4 text-color_text_sec">{c.mine_empty}</p>
+                        ideas.length || notes.length ? null : <p className="mt-4 text-color_text_sec">{c.mine_empty}</p>
                     ) : (
                         <ul className="mt-4 space-y-3">
                             {items.map((f) => (
@@ -139,6 +153,31 @@ export function MyFeedback({ c, refresh }: { c: FeedbackCopy; refresh: number })
                             ))}
                         </ul>
                     )}
+                    {notes.length && !failed ? (
+                        <>
+                            <h3 className="mt-6 font-semibold text-color_text">{c.mine_notes}</h3>
+                            <p className="mt-1 text-sm text-color_text_sec">{c.mine_notesPrivate}</p>
+                            <ul data-testid="my-notes" data-clarity-mask="true" className="mt-3 space-y-3">
+                                {notes.map((n) => (
+                                    <li key={n.id} className="rounded-lg border border-border_detail bg-background p-4">
+                                        <div className="flex flex-wrap items-center gap-2 text-sm">
+                                            <span className="text-color_text_sec">{c[`kind_${n.kind}`]}</span>
+                                            {n.game && n.href ? <Link href={n.href} className="inline-flex min-h-6 min-w-0 items-center break-words font-medium text-color_accent hover:underline">{n.game}</Link> : null}
+                                            <time dateTime={n.createdAt} className="text-color_text_sec">{new Date(n.createdAt).toLocaleDateString(locale)}</time>
+                                            {n.unread ? <span className="rounded-full bg-color_accent px-2 py-0.5 text-xs font-semibold text-white dark:text-background">{c.newBadge}</span> : null}
+                                        </div>
+                                        <p className="mt-2 whitespace-pre-wrap break-words text-color_text">{n.body}</p>
+                                        {n.idea ? (
+                                            <p className="mt-2 text-sm text-color_text">
+                                                {c.noteIdea} <span className="font-semibold">{teamWords(locale, n.idea.title, n.idea.titleEn)}</span> · {c[`st_${IDEA_STATUS[n.idea.status]}`]}
+                                                {n.idea.update ? <>{' · '}<Link href={`/feedback/updates#u${n.idea.update.id}`} className="font-semibold text-color_accent hover:underline">{n.idea.update.title}</Link></> : null}
+                                            </p>
+                                        ) : null}
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    ) : null}
                     {ideas.length && !failed ? (
                         <>
                             <h3 className="mt-6 font-semibold text-color_text">{c.mine_ideas}</h3>

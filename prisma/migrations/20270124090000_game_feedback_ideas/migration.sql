@@ -1,8 +1,9 @@
 -- Góp ý theo từng game, đợt 1 (docs/nghiep-vu/95-gop-y-theo-game.md, chủ dự án duyệt 23/12/2026):
 -- thẻ góp ý, bảng ý tưởng của từng game, nút "+1 Mình cũng muốn" và thẻ chia sẻ ý tưởng.
 --
--- Không có chữ của người chơi ở bất kỳ đâu: họ chỉ bấm. Mọi chữ hiện ra do đội Game9K viết (A7).
--- Trang chỉ hiện số đếm gộp. Không lưu IP hay mã thiết bị: "senderKey" là SHA-256 của IP + ngày + bí mật,
+-- Trang công khai không có chữ của người chơi: họ chỉ bấm, mọi chữ hiện ra do đội Game9K viết (A7).
+-- Trang chỉ hiện số đếm gộp. Chữ chi tiết (chủ dự án 23/12/2026: mọi người chơi, kể cả trẻ em và khách) là
+-- riêng tư, nằm ở "GameNote", chỉ admin và studio của game đọc. Không lưu IP hay mã thiết bị: "senderKey" là SHA-256 của IP + ngày + bí mật,
 -- đổi mỗi ngày, như bảng "Feedback".
 --
 -- "GameFeedbackTag"  thẻ. "gameSlug" NULL là thẻ chung cho mọi game (có "code", nhãn 12 ngôn ngữ nằm trong
@@ -14,6 +15,11 @@
 --                    ("SiteUpdate") đã làm ý tưởng này; gắn tin là "Đã làm", bỏ "Đã làm" là mất liên kết.
 -- "GameIdeaVote"     một "+1". Người đăng nhập: một lần mỗi tài khoản. Khách: một lần mỗi "senderKey".
 --                    "seenAt" so với "GameIdea"."changedAt" cho chấm xanh ở "Góp ý của tôi" (tài liệu 62).
+-- "GameNote"         một đoạn chữ riêng tư (tối đa 500 ký tự) về một game. Máy chủ đã che thông tin cá nhân
+--                    ("•••") TRƯỚC khi ghi; bản gốc không lưu ở đâu cả. "playerId" là UUID ẩn danh của người chơi,
+--                    NULL khi máy không giữ được danh tính; không tên, không email, không IP. "buildNumber",
+--                    "version": bản game đang chơi lúc gửi. "hidden": admin ẩn khỏi studio. "ideaId": ý tưởng
+--                    admin rút ra từ đoạn này. Xoá tài khoản thì xoá luôn.
 --
 -- Đọc và ghi chỉ qua máy chủ: RLS bật, không cấp quyền cho anon, authenticated.
 
@@ -91,6 +97,37 @@ CREATE INDEX "idx_game_idea_vote_idea" ON "GameIdeaVote" ("ideaId");
 CREATE INDEX "idx_game_idea_vote_sender" ON "GameIdeaVote" ("senderKey", "createdAt");
 CREATE UNIQUE INDEX "uq_game_idea_vote_user" ON "GameIdeaVote" ("userId", "ideaId") WHERE "userId" IS NOT NULL;
 CREATE UNIQUE INDEX "uq_game_idea_vote_guest" ON "GameIdeaVote" ("ideaId", "senderKey") WHERE "userId" IS NULL;
+
+CREATE TABLE "GameNote" (
+    "id"          BIGSERIAL    NOT NULL,
+    "gameSlug"    VARCHAR(64)  NOT NULL,
+    "kind"        VARCHAR(8)   NOT NULL,
+    "body"        VARCHAR(500) NOT NULL,
+    "masked"      BOOLEAN      NOT NULL DEFAULT false,
+    "lang"        VARCHAR(5),
+    "buildNumber" SMALLINT,
+    "version"     VARCHAR(20),
+    "playerId"    UUID,
+    "senderKey"   CHAR(64)     NOT NULL,
+    "hidden"      BOOLEAN      NOT NULL DEFAULT false,
+    "ideaId"      BIGINT,
+    "changedAt"   TIMESTAMPTZ,
+    "seenAt"      TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    "createdAt"   TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT "GameNote_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "GameNote_player_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "GameNote_idea_fkey" FOREIGN KEY ("ideaId") REFERENCES "GameIdea"("id") ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT "GameNote_kind_check" CHECK ("kind" IN ('LIKE', 'PROBLEM', 'IDEA')),
+    CONSTRAINT "GameNote_body_check" CHECK (char_length(btrim("body")) BETWEEN 2 AND 500),
+    CONSTRAINT "GameNote_lang_check" CHECK ("lang" IS NULL OR "lang" ~ '^[a-z]{2}$'),
+    CONSTRAINT "GameNote_build_check" CHECK (("buildNumber" IS NULL) = ("version" IS NULL)),
+    CONSTRAINT "GameNote_senderKey_check" CHECK ("senderKey" ~ '^[0-9a-f]{64}$')
+);
+CREATE INDEX "idx_game_note_game" ON "GameNote" ("gameSlug", "createdAt" DESC);
+CREATE INDEX "idx_game_note_created" ON "GameNote" ("createdAt" DESC);
+CREATE INDEX "idx_game_note_sender" ON "GameNote" ("senderKey", "createdAt");
+CREATE INDEX "idx_game_note_player" ON "GameNote" ("playerId") WHERE "playerId" IS NOT NULL;
+CREATE INDEX "idx_game_note_idea" ON "GameNote" ("ideaId") WHERE "ideaId" IS NOT NULL;
 
 -- Thẻ: game, mã và loại không đổi sau khi tạo (số đếm cũ phải còn đúng nghĩa).
 CREATE FUNCTION app_private.game_feedback_tag_guard() RETURNS trigger
@@ -187,6 +224,47 @@ BEGIN
 END $$;
 CREATE TRIGGER "game_idea_vote_guard" BEFORE INSERT OR UPDATE ON "GameIdeaVote" FOR EACH ROW EXECUTE FUNCTION app_private.game_idea_vote_guard();
 
+-- Đoạn chữ: không ai sửa được lời hay chuyển nó sang người khác; admin chỉ ẩn khỏi studio và nối với một ý
+-- tưởng của đúng game đó. Tối đa 5 đoạn một giờ mỗi người chơi, 20 một giờ mỗi mạng.
+CREATE FUNCTION app_private.game_note_guard() RETURNS trigger
+LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    v_status text;
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        NEW."createdAt" := now();
+        NEW."seenAt" := now();
+        NEW."changedAt" := NULL;
+        NEW."hidden" := false;
+        NEW."ideaId" := NULL;
+        NEW."body" := btrim(NEW."body");
+        PERFORM pg_advisory_xact_lock(hashtext('game-note:' || NEW."senderKey"));
+        IF (SELECT count(*) FROM public."GameNote" n
+             WHERE n."senderKey" = NEW."senderKey" AND n."createdAt" > now() - interval '1 hour') >= 20
+           OR (NEW."playerId" IS NOT NULL AND (SELECT count(*) FROM public."GameNote" n
+             WHERE n."playerId" = NEW."playerId" AND n."createdAt" > now() - interval '1 hour') >= 5) THEN
+            RAISE EXCEPTION 'game_note.rate' USING ERRCODE = 'P0001';
+        END IF;
+        RETURN NEW;
+    END IF;
+    IF (NEW."id", NEW."gameSlug", NEW."kind", NEW."body", NEW."masked", NEW."lang", NEW."buildNumber", NEW."version", NEW."playerId", NEW."senderKey", NEW."createdAt")
+       IS DISTINCT FROM (OLD."id", OLD."gameSlug", OLD."kind", OLD."body", OLD."masked", OLD."lang", OLD."buildNumber", OLD."version", OLD."playerId", OLD."senderKey", OLD."createdAt") THEN
+        RAISE EXCEPTION 'game_note.frozen' USING ERRCODE = 'P0001';
+    END IF;
+    NEW."changedAt" := OLD."changedAt";
+    IF NEW."ideaId" IS NOT NULL AND NEW."ideaId" IS DISTINCT FROM OLD."ideaId" THEN
+        SELECT i."status" INTO v_status FROM public."GameIdea" i WHERE i."id" = NEW."ideaId" AND i."gameSlug" = NEW."gameSlug";
+        IF v_status IS NULL THEN
+            RAISE EXCEPTION 'game_note.idea' USING ERRCODE = 'P0001';
+        END IF;
+        -- Nối vào ý tưởng đã có quyết định: đó cũng là tin mới cho người viết.
+        IF v_status <> 'REVIEW' THEN NEW."changedAt" := now(); END IF;
+    END IF;
+    IF NEW."seenAt" IS DISTINCT FROM OLD."seenAt" THEN NEW."seenAt" := now(); END IF;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER "game_note_guard" BEFORE INSERT OR UPDATE ON "GameNote" FOR EACH ROW EXECUTE FUNCTION app_private.game_note_guard();
+
 -- Bộ thẻ chung. Nhãn tiếng Việt, tiếng Anh ở đây để admin đọc; trang dùng nhãn 12 ngôn ngữ theo "code".
 INSERT INTO "GameFeedbackTag" ("code", "kind", "label", "labelEn") VALUES
     ('looks',           'LIKE',    'Hình đẹp',              'Looks great'),
@@ -231,14 +309,16 @@ ALTER TABLE "GameFeedbackTag" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "GameFeedbackTap" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "GameIdea" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE "GameIdeaVote" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "GameNote" ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON FUNCTION app_private.game_feedback_tag_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_feedback_tap_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_idea_guard() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app_private.game_idea_vote_guard() FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.game_note_guard() FROM PUBLIC;
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-        EXECUTE 'REVOKE ALL ON "GameFeedbackTag", "GameFeedbackTap", "GameIdea", "GameIdeaVote" FROM anon, authenticated';
-        EXECUTE 'REVOKE ALL ON SEQUENCE "GameFeedbackTag_id_seq", "GameFeedbackTap_id_seq", "GameIdea_id_seq", "GameIdeaVote_id_seq" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON "GameFeedbackTag", "GameFeedbackTap", "GameIdea", "GameIdeaVote", "GameNote" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON SEQUENCE "GameFeedbackTag_id_seq", "GameFeedbackTap_id_seq", "GameIdea_id_seq", "GameIdeaVote_id_seq", "GameNote_id_seq" FROM anon, authenticated';
     END IF;
 END $$;

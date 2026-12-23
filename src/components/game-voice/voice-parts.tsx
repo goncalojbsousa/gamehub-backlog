@@ -3,13 +3,14 @@
  * parts: once on the server as plain HTML, once in the browser with the buttons working (voice-live).
  * So nothing moves when the working copy takes over. No text of its own: words come from the server.
  */
+import type { ReactNode } from 'react';
 import type { VoiceCopy } from '@/src/lib/game-voice/copy';
 import type { IdeaStatus, TagKind } from '@/src/lib/game-voice/rules';
 
 export interface TagView { id: string; kind: TagKind; words: string; count: number }
 export interface IdeaView { id: string; title: string; status: IdeaStatus; open: boolean; reason: string | null; votes: number; update: { id: string; href: string; title: string } | null }
 /** Everything both copies draw; already in the page's language. */
-export interface VoiceView { game: string; title: string; tags: TagView[]; ideas: IdeaView[]; c: VoiceCopy }
+export interface VoiceView { game: string; title: string; /** The game's studio reads what is written. */ studio: boolean; build: number | null; lang: string; tags: TagView[]; ideas: IdeaView[]; c: VoiceCopy }
 
 export interface VoiceActions {
     tapped: ReadonlySet<string>;
@@ -20,6 +21,8 @@ export interface VoiceActions {
     onVote: (id: string) => void;
     onShare: (idea: IdeaView) => void;
     notice: { text: string; at: 'tags' | string } | null;
+    /** The private box, opened by a tap (voice-note.tsx); the server draws only its button. */
+    note: ReactNode;
 }
 
 const KINDS: readonly TagKind[] = ['LIKE', 'PROBLEM', 'IDEA'];
@@ -33,6 +36,15 @@ const STATUS: Record<IdeaStatus, string> = {
     DONE: 'border-emerald-500 text-emerald-700 dark:text-emerald-300',
     DECLINED: 'border-border_detail text-color_text_sec',
 };
+
+export function NoteButton({ label, onClick }: { label: string; onClick?: () => void }) {
+    return (
+        <button type="button" onClick={onClick} className={`mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-color_accent underline underline-offset-4 ${focus}`}>
+            <span aria-hidden="true">✎</span>
+            {label}
+        </button>
+    );
+}
 
 export function VoiceParts({ view, act }: { view: VoiceView; act?: VoiceActions }) {
     const { c, tags, ideas } = view;
@@ -61,6 +73,8 @@ export function VoiceParts({ view, act }: { view: VoiceView; act?: VoiceActions 
                 ))}
             </div>
             <p role="status" className="mt-2 min-h-5 text-sm text-color_text_sec">{notice('tags')}</p>
+
+            {act?.note ?? <NoteButton label={c.note} />}
 
             {ideas.length ? (
                 <div id="ideas" className="mt-3 scroll-mt-24 border-t border-border_detail pt-4">

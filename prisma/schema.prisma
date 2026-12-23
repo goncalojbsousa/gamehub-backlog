@@ -538,6 +538,7 @@ model Player {
   groupInvites      FriendGroupInvite[]
   pushSubscriptions PushSubscription[]
   chipChoices       ChipChoice[]
+  gameNotes         GameNote[]
   momentViews       GroupMomentView[]
   momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
   momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
@@ -2107,9 +2108,38 @@ model GameIdea {
 
   update SiteUpdate?    @relation(fields: [updateId], references: [id], onDelete: SetNull, map: "GameIdea_update_fkey")
   votes  GameIdeaVote[]
+  notes  GameNote[]
   // Chỉ mục một phần "idx_game_idea_update" (updateId) WHERE updateId IS NOT NULL: chỉ có trong migration.
 
   @@index([gameSlug, createdAt(sort: Desc)], name: "idx_game_idea_game")
+}
+
+/// Private words about one game, from anyone (doc 95 §3.2). Personal details are masked before the row is written.
+/// Read by admins and, unless `hidden`, by the studio of the game; never on a public page.
+model GameNote {
+  id          BigInt    @id @default(autoincrement())
+  gameSlug    String    @db.VarChar(64)
+  kind        String    @db.VarChar(8) // LIKE | PROBLEM | IDEA
+  body        String    @db.VarChar(500)
+  masked      Boolean   @default(false)
+  lang        String?   @db.VarChar(5)
+  buildNumber Int?      @db.SmallInt // the build played when it was sent (studio games)
+  version     String?   @db.VarChar(20)
+  playerId    String?   @db.Uuid // the anonymous player; NULL when the device keeps no identity
+  senderKey   String    @db.Char(64)
+  hidden      Boolean   @default(false) // from the studio, by an admin
+  ideaId      BigInt?
+  changedAt   DateTime? @db.Timestamptz
+  seenAt      DateTime  @default(now()) @db.Timestamptz
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+
+  player Player?   @relation(fields: [playerId], references: [id], onDelete: Cascade, map: "GameNote_player_fkey")
+  idea   GameIdea? @relation(fields: [ideaId], references: [id], onDelete: SetNull, map: "GameNote_idea_fkey")
+  // Chỉ mục một phần "idx_game_note_player" (playerId), "idx_game_note_idea" (ideaId) WHERE … IS NOT NULL: chỉ có trong migration.
+
+  @@index([gameSlug, createdAt(sort: Desc)], name: "idx_game_note_game")
+  @@index([createdAt(sort: Desc)], name: "idx_game_note_created")
+  @@index([senderKey, createdAt], name: "idx_game_note_sender")
 }
 
 /// "+1 Mình cũng muốn": once per account, or once per senderKey for a guest.

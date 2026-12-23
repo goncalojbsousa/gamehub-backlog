@@ -1,12 +1,13 @@
 'use client';
 
 /**
- * Working copy of "Góp ý cùng Chip": tap a tag, "+1" an idea, share it. No account needed (P3) and
- * nothing to type. What was tapped is remembered on this device only; the server keeps totals.
+ * Working copy of "Góp ý cùng Chip": tap a tag, "+1" an idea, share it, or write a private line
+ * (voice-note.tsx). No account needed (P3). What was tapped is remembered on this device only; the server keeps totals.
  */
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useUser } from '@/src/context/userContext';
+import { VoiceNote } from './voice-note';
 import { VoiceParts, type IdeaView, type VoiceView } from './voice-parts';
 
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
@@ -93,7 +94,7 @@ export function VoiceLive({ view }: { view: VoiceView }) {
 
     return (
         <>
-            <VoiceParts view={shown} act={{ tapped, voted, here, notice, onTag: (id) => void tap('tags', id), onVote: (id) => void tap('idea', id), onShare: setSharing }} />
+            <VoiceParts view={shown} act={{ tapped, voted, here, notice, note: <VoiceNote view={view} />, onTag: (id) => void tap('tags', id), onVote: (id) => void tap('idea', id), onShare: setSharing }} />
             {sharing ? (
                 <ShareSheet
                     target={{ kind: 'IDEA', score: Number(sharing.id), title: `${sharing.title} · ${view.title}`, text: (sharing.status === 'DONE' ? c.shareDone : c.shareAsk).replace('{idea}', sharing.title) }}

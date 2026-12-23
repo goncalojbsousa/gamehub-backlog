@@ -3,17 +3,19 @@
 /**
  * Admin › Góp ý › theo game (docs/nghiep-vu/95-gop-y-theo-game.md §3.6): choose a game, see how often
  * each tag was tapped, write the game's own tags and its ideas, move an idea along, link it to a post
- * of the Bảng tin. Totals only: who tapped is not known here either.
+ * of the Bảng tin, read what players wrote in private, hide a note from the studio or link it to an idea.
+ * Who tapped or wrote is not known here either: only a short code.
  */
 import { useCallback, useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import type { AdminTag } from '@/src/lib/game-voice/db';
+import type { AdminNote } from '@/src/lib/game-voice/notes';
 import { IDEA_STATUSES, IDEA_TITLE_MAX, REASON_MAX, TAG_KINDS, TAG_MAX, parseIdeaChange, type IdeaStatus, type TagKind, type VoiceIdea } from '@/src/lib/game-voice/rules';
 import { call } from './admin-call';
 import { useGameVoiceAdminCopy, type GameVoiceAdminCopy } from './game-voice-copy';
 
 export interface PickedGame { slug: string; title: string }
-interface Active extends PickedGame { taps: number; ideas: number; votes: number }
+interface Active extends PickedGame { taps: number; ideas: number; votes: number; notes: number }
 
 const API = '/api/admin/game-feedback';
 const secondary = 'min-h-11 rounded-lg border border-border_detail px-3 text-sm text-color_text hover:bg-color_hover';
@@ -27,15 +29,15 @@ export function GameVoiceAdmin({ game, onPick, updates }: { game: PickedGame | n
     const c = useGameVoiceAdminCopy();
     const { t } = useLanguage();
     const [active, setActive] = useState<Active[] | null>(null);
-    const [data, setData] = useState<{ slug: string; tags: AdminTag[]; ideas: VoiceIdea[] } | null>(null);
+    const [data, setData] = useState<{ slug: string; tags: AdminTag[]; ideas: VoiceIdea[]; studio: boolean } | null>(null);
     const [failed, setFailed] = useState(false);
 
     const slug = game?.slug ?? null;
     const load = useCallback(async () => {
         setFailed(false);
         if (slug) {
-            const res = await call<{ tags: AdminTag[]; ideas: VoiceIdea[] }>(`${API}?game=${slug}`);
-            if (res.ok) setData({ slug, tags: res.data.tags, ideas: res.data.ideas });
+            const res = await call<{ tags: AdminTag[]; ideas: VoiceIdea[]; studio: boolean }>(`${API}?game=${slug}`);
+            if (res.ok) setData({ slug, tags: res.data.tags, ideas: res.data.ideas, studio: res.data.studio });
             else setFailed(true);
         } else {
             const res = await call<{ games: Active[] }>(API);
@@ -75,14 +77,71 @@ export function GameVoiceAdmin({ game, onPick, updates }: { game: PickedGame | n
                         {active?.map((g) => (
                             <li key={g.slug} className="max-w-full">
                                 <button type="button" onClick={() => onPick({ slug: g.slug, title: g.title })} className={`${secondary} max-w-full text-left`}>
-                                    <span className="font-medium">{g.title}</span> <span className="tabular-nums text-color_text_sec">{c.tags} {g.taps} · {c.ideas} {g.ideas} · +1 {g.votes}</span>
+                                    <span className="font-medium">{g.title}</span> <span className="tabular-nums text-color_text_sec">{c.tags} {g.taps} · {c.ideas} {g.ideas} · +1 {g.votes} · ✎ {g.notes}</span>
                                 </button>
                             </li>
                         ))}
                     </ul>
                 </>
             )}
+            {!game || shown ? <Notes key={slug ?? ''} c={c} slug={slug} ideas={shown?.ideas ?? []} studio={shown?.studio ?? false} /> : null}
         </section>
+    );
+}
+
+/** Private words, newest first: of the chosen game, else of every game. */
+function Notes({ c, slug, ideas, studio }: { c: GameVoiceAdminCopy; slug: string | null; ideas: VoiceIdea[]; studio: boolean }) {
+    const { t, locale } = useLanguage();
+    const [notes, setNotes] = useState<(AdminNote & { game: string })[] | null>(null);
+    const [failed, setFailed] = useState(false);
+    const load = useCallback(async () => {
+        const res = await call<{ notes: (AdminNote & { game: string })[] }>(`${API}/notes${slug ? `?game=${slug}` : ''}`).catch(() => null);
+        setFailed(!res?.ok);
+        if (res?.ok) setNotes(res.data.notes);
+    }, [slug]);
+    useEffect(() => {
+        void load();
+    }, [load]);
+    async function change(id: string, body: object) {
+        const ok = await send('/notes', 'PATCH', { id, ...body }).catch(() => false);
+        if (ok) await load();
+        else setFailed(true);
+    }
+    return (
+        <div data-testid="admin-notes" data-clarity-mask="true" className="mt-6 border-t border-border_detail pt-4">
+            <h4 className="font-semibold text-color_text">{c.notes}</h4>
+            <p className="mt-1 text-sm text-color_text_sec">{c.notesLead}</p>
+            {failed ? <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{t('err.generic')}</p> : null}
+            {notes?.length === 0 ? <p className="mt-2 text-sm text-color_text_sec">{c.noNotes}</p> : null}
+            <ul className="mt-3 grid gap-3 xl:grid-cols-2">
+                {notes?.map((n) => (
+                    <li key={n.id} className="min-w-0 rounded-lg border border-border_detail p-3">
+                        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-color_text_sec">
+                            <span className="font-semibold text-color_text">{c[`kind_${n.kind}`]}</span>
+                            {slug ? null : <span className="text-color_text">{n.game}</span>}
+                            {n.version ? <span>{c.version.replace('{v}', n.version)}</span> : null}
+                            <span>{c.player.replace('{code}', n.code)}</span>
+                            <time dateTime={n.createdAt}>{new Date(n.createdAt).toLocaleString(locale)}</time>
+                        </p>
+                        <p lang={n.lang ?? undefined} dir="auto" className="mt-1 whitespace-pre-wrap break-words text-color_text">{n.body}</p>
+                        {slug ? (
+                            <div className="mt-3 flex flex-wrap items-end gap-3">
+                                {ideas.length ? (
+                                    <label className={`${label} w-full sm:w-auto sm:min-w-64 sm:flex-1`}>
+                                        {c.toIdea}
+                                        <select value={n.ideaId ?? ''} onChange={(e) => void change(n.id, { ideaId: e.target.value || null })} className={`mt-1 ${field}`}>
+                                            <option value="">{c.noIdea}</option>
+                                            {ideas.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
+                                        </select>
+                                    </label>
+                                ) : null}
+                                {studio ? <button type="button" aria-pressed={n.hidden} onClick={() => void change(n.id, { hidden: !n.hidden })} className={secondary}>{n.hidden ? c.showStudio : c.hideStudio}</button> : null}
+                            </div>
+                        ) : null}
+                    </li>
+                ))}
+            </ul>
+        </div>
     );
 }
 

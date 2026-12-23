@@ -1,7 +1,8 @@
 /**
  * Góp ý theo từng game (docs/nghiep-vu/95-gop-y-theo-game.md): the plain rules, shared by the pages,
  * the API, the admin tab and the tests, and kept in step with migration 20270124090000_game_feedback_ideas.
- * Players only tap; every word on the page is written by the Game9K team (A7).
+ * On the page players only tap, and every word there is the Game9K team's (A7). What a player writes
+ * (GameNote, doc 95 §3.2) is private: admins and the studio of the game read it, nobody else.
  */
 import { FEEDBACK_KINDS, isId, type FeedbackKind } from '@/src/lib/feedback/rules';
 
@@ -20,6 +21,8 @@ export const IDEA_TITLE_MIN = 6;
 export const IDEA_TITLE_MAX = 80;
 export const REASON_MIN = 10;
 export const REASON_MAX = 300;
+export const NOTE_MIN = 2;
+export const NOTE_MAX = 500;
 /** The "Bản mới" strip stays this long after the post, as the shelf of doc 71. */
 export const STRIP_DAYS = 30;
 
@@ -48,6 +51,10 @@ export interface VoiceIdea {
 }
 
 export interface GameVoice {
+    /** A studio made this game and reads what is written about it; else only the Game9K team does. */
+    studio: boolean;
+    /** Number of the build players get now, sent along with what they write. */
+    build: number | null;
     tags: VoiceTag[];
     ideas: VoiceIdea[];
 }
@@ -88,6 +95,36 @@ const ORDER: Record<IdeaStatus, number> = { PLANNED: 0, REVIEW: 1, DONE: 2, DECL
 /** Being done first, then open ideas; the most wanted first within each. */
 export function sortIdeas(ideas: VoiceIdea[]): VoiceIdea[] {
     return [...ideas].sort((a, b) => ORDER[a.status] - ORDER[b.status] || b.votes - a.votes || Number(b.id) - Number(a.id));
+}
+
+// ─── Private words ───────────────────────────────────────────────────────────
+
+export interface NoteInput {
+    game: string;
+    kind: TagKind;
+    text: string;
+    build: number | null;
+    lang: string | null;
+}
+
+/** What a player wrote, before the personal details are covered (mask.ts). `null` when it cannot be stored. */
+export function parseNote(body: unknown): NoteInput | null {
+    const b = obj(body);
+    if (!b || !isSlug(b.game) || !TAG_KINDS.includes(b.kind as TagKind) || typeof b.text !== 'string') return null;
+    const text = b.text.trim();
+    if (text.length < NOTE_MIN || text.length > NOTE_MAX) return null;
+    const build = typeof b.build === 'number' && Number.isInteger(b.build) && b.build > 0 && b.build < 32_768 ? b.build : null;
+    return { game: b.game, kind: b.kind as TagKind, text, build, lang: typeof b.lang === 'string' && /^[a-z]{2}$/.test(b.lang) ? b.lang : null };
+}
+
+/** An admin's change to a note: hide it from the studio, or name the idea it led to. Never its words. */
+export function parseNoteChange(body: unknown): { id: string; hidden?: boolean; ideaId?: string | null } | null {
+    const b = obj(body);
+    if (!b || !isId(b.id)) return null;
+    if (b.hidden !== undefined && typeof b.hidden !== 'boolean') return null;
+    if (b.ideaId !== undefined && b.ideaId !== null && !isId(b.ideaId)) return null;
+    if (b.hidden === undefined && b.ideaId === undefined) return null;
+    return { id: b.id, ...(b.hidden !== undefined ? { hidden: b.hidden } : {}), ...(b.ideaId !== undefined ? { ideaId: b.ideaId as string | null } : {}) };
 }
 
 // ─── Admin input ─────────────────────────────────────────────────────────────

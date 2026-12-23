@@ -25,6 +25,7 @@ for (const engine of ENGINES) {
             const sent = [];
             try {
                 await page.route('**/api/game-feedback/*', (r) => {
+                    if (r.request().url().endsWith('/notes')) return r.fulfill({ status: 201, json: { text: 'Gọi •••', masked: true } });
                     sent.push([new URL(r.request().url()).pathname, r.request().postDataJSON()]);
                     return r.fulfill(sent.length === 2 ? { status: 429, json: { error: 'x' } } : { status: 201, json: { count: 1234 } });
                 });
@@ -68,6 +69,18 @@ for (const engine of ENGINES) {
                     await page.locator(BOX).scrollIntoViewIfNeeded();
                     await page.waitForSelector(`${BOX} li[id^="idea-"] button[aria-pressed="true"]`, { timeout: 10_000 });
                 }
+                // The private box: who reads it is said first, no zooming field, and Chip says what it covered.
+                await page.locator(`${BOX} button`, { hasText: 'Viết thêm' }).tap();
+                const note = page.locator('[data-testid="game-note"]');
+                assert.match(await note.innerText(), /không hiện công khai/);
+                await note.locator('textarea').fill('Gọi 0912 345 678');
+                assert.equal(await page.evaluate(() => {
+                    const box = document.querySelector('[data-testid="game-note"]');
+                    return parseFloat(getComputedStyle(box.querySelector('textarea')).fontSize) >= 16 && [...box.querySelectorAll('button, label:has(input)')].every((b) => b.getBoundingClientRect().height >= 44) && document.documentElement.scrollWidth <= window.innerWidth + 1;
+                }), true);
+                await note.locator('button[type="submit"]').tap();
+                await page.waitForFunction(() => /Chip đã che thông tin cá nhân.*Gọi •••/s.test(document.querySelector('[data-testid="game-note"] [role="status"]').textContent));
+                assert.equal(await note.locator('textarea').inputValue(), '');
                 assert.deepEqual(errors, []);
             } finally {
                 await context.close();

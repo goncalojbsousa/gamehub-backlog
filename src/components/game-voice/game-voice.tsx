@@ -7,7 +7,8 @@
  *   <GameVoice gameSlug="g9k-pond-drop" gameTitle="…" locale={locale} />        under the text
  *
  * Both draw nothing when there is nothing to say or the database cannot answer. Never inside the game
- * frame (P15). Only totals and the team's own words: no names, no player's text (A7).
+ * frame (P15). Only totals and the team's own words: no names, no player's text (A7);
+ * what a player writes here is private and never comes back to a page (doc 95 §3.2).
  */
 import Link from '@/src/components/locale-link';
 import { playHref } from '@/src/components/play/play-extras';
@@ -36,6 +37,9 @@ export async function GameVoice({ gameSlug, gameTitle, locale }: Props) {
     const view: VoiceView = {
         game: gameSlug,
         title: gameTitle,
+        studio: voice.studio,
+        build: voice.build,
+        lang: locale,
         c,
         tags: voice.tags.map((t) => ({ id: t.id, kind: t.kind, words: tagWords(locale, t), count: t.count })),
         ideas: voice.ideas.map((i) => ({

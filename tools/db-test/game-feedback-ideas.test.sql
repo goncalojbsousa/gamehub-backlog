@@ -112,10 +112,69 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ShareLink_idea_check') THEN RAISE EXCEPTION 'game_voice: no idea check'; END IF;
 
     -- Chỉ máy chủ đọc và ghi được.
-    FOREACH t IN ARRAY ARRAY['GameFeedbackTag', 'GameFeedbackTap', 'GameIdea', 'GameIdeaVote'] LOOP
+    FOREACH t IN ARRAY ARRAY['GameFeedbackTag', 'GameFeedbackTap', 'GameIdea', 'GameIdeaVote', 'GameNote'] LOOP
         IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid = format('%I', t)::regclass) THEN RAISE EXCEPTION 'game_voice: RLS is off on %', t; END IF;
         IF has_table_privilege('anon', format('%I', t), 'SELECT, INSERT, UPDATE, DELETE') OR has_table_privilege('authenticated', format('%I', t), 'SELECT, INSERT, UPDATE, DELETE') THEN
             RAISE EXCEPTION 'game_voice: anon/authenticated can reach %', t;
         END IF;
     END LOOP;
+END $$;
+
+-- Đoạn chữ riêng tư "GameNote".
+DO $$
+DECLARE
+    k text := repeat('f', 64);
+    u uuid;
+    p uuid := gen_random_uuid();
+    i bigint;
+    other bigint;
+    n RECORD;
+    x int;
+BEGIN
+    INSERT INTO "User"(id) VALUES (gen_random_uuid()) RETURNING id INTO u;
+    INSERT INTO "Player"(id, "status", "userId", "linkedAt") VALUES (p, 'LINKED', u, now());
+    INSERT INTO "GameIdea" ("gameSlug", "title") VALUES ('st-aaaa0001', 'Thêm màn dễ cho bé') RETURNING "id" INTO i;
+    INSERT INTO "GameIdea" ("gameSlug", "title") VALUES ('st-aaaa0002', 'Ý tưởng của game khác') RETURNING "id" INTO other;
+
+    -- Lúc gửi: phần của admin luôn trống, giờ do database đặt.
+    INSERT INTO "GameNote" ("gameSlug", "kind", "body", "playerId", "senderKey", "buildNumber", "version", "hidden", "ideaId", "changedAt", "createdAt")
+    VALUES ('st-aaaa0001', 'PROBLEM', '  Màn 3 khó quá  ', p, k, 2, '1.1', true, i, now(), now() - interval '1 year') RETURNING * INTO n;
+    IF n."body" <> 'Màn 3 khó quá' OR n."hidden" OR n."ideaId" IS NOT NULL OR n."changedAt" IS NOT NULL OR n."createdAt" <> now() THEN
+        RAISE EXCEPTION 'game_note: client filled the admin part %', row_to_json(n);
+    END IF;
+    PERFORM pg_temp.fails(format('INSERT INTO "GameNote" ("gameSlug", "kind", "body", "senderKey") VALUES (''a'', ''IDEA'', %L, %L)', repeat('x', 501), k), 'too long');
+    PERFORM pg_temp.fails(format('INSERT INTO "GameNote" ("gameSlug", "kind", "body", "senderKey", "version") VALUES (''a'', ''IDEA'', ''abc'', %L, ''1.0'')', k), 'build_check');
+    PERFORM pg_temp.fails(format('INSERT INTO "GameNote" ("gameSlug", "kind", "body", "senderKey") VALUES (''a'', ''IDEA'', ''abc'', ''1.2.3.4'')'), 'senderKey_check');
+
+    -- Lời, người viết và bản game không đổi được.
+    PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "body" = ''Lời khác'' WHERE "id" = %s', n."id"), 'game_note.frozen');
+    PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "playerId" = NULL WHERE "id" = %s', n."id"), 'game_note.frozen');
+    PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "version" = ''9.9'' WHERE "id" = %s', n."id"), 'game_note.frozen');
+
+    -- Admin: ẩn khỏi studio, nối với ý tưởng của đúng game; nối vào ý tưởng đã có quyết định thì có tin.
+    UPDATE "GameNote" SET "hidden" = true WHERE "id" = n."id" RETURNING * INTO n;
+    IF NOT n."hidden" OR n."changedAt" IS NOT NULL THEN RAISE EXCEPTION 'game_note: hiding told the player'; END IF;
+    PERFORM pg_temp.fails(format('UPDATE "GameNote" SET "ideaId" = %s WHERE "id" = %s', other, n."id"), 'game_note.idea');
+    UPDATE "GameNote" SET "ideaId" = i WHERE "id" = n."id" RETURNING * INTO n;
+    IF n."changedAt" IS NOT NULL THEN RAISE EXCEPTION 'game_note: "đang xem" is not news'; END IF;
+    UPDATE "GameNote" SET "ideaId" = NULL WHERE "id" = n."id";
+    UPDATE "GameIdea" SET "status" = 'DONE' WHERE "id" = i;
+    UPDATE "GameNote" SET "ideaId" = i WHERE "id" = n."id" RETURNING * INTO n;
+    IF n."changedAt" IS NULL THEN RAISE EXCEPTION 'game_note: linked to a done idea without news'; END IF;
+    DELETE FROM "GameIdea" WHERE "id" = i;
+    IF (SELECT "ideaId" FROM "GameNote" WHERE "id" = n."id") IS NOT NULL THEN RAISE EXCEPTION 'game_note: idea gone but still linked'; END IF;
+
+    -- 5 đoạn một giờ mỗi người chơi, 20 mỗi mạng.
+    FOR x IN 2..5 LOOP
+        INSERT INTO "GameNote" ("gameSlug", "kind", "body", "playerId", "senderKey") VALUES ('st-aaaa0001', 'IDEA', 'Đoạn ' || x, p, k);
+    END LOOP;
+    PERFORM pg_temp.fails(format('INSERT INTO "GameNote" ("gameSlug", "kind", "body", "playerId", "senderKey") VALUES (''a'', ''IDEA'', ''Đoạn 6'', %L, %L)', p, repeat('9', 64)), 'game_note.rate');
+    FOR x IN 6..20 LOOP
+        INSERT INTO "GameNote" ("gameSlug", "kind", "body", "senderKey") VALUES ('st-aaaa0001', 'IDEA', 'Đoạn ' || x, k);
+    END LOOP;
+    PERFORM pg_temp.fails(format('INSERT INTO "GameNote" ("gameSlug", "kind", "body", "senderKey") VALUES (''a'', ''IDEA'', ''Đoạn 21'', %L)', k), 'game_note.rate');
+
+    -- Xoá tài khoản: chữ của người đó đi theo.
+    DELETE FROM "User" WHERE id = u;
+    IF EXISTS (SELECT 1 FROM "GameNote" WHERE "playerId" = p) THEN RAISE EXCEPTION 'game_note: kept after account deletion'; END IF;
 END $$;

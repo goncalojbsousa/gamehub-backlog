@@ -44,18 +44,29 @@ export async function readIdeas(slug: string): Promise<VoiceIdea[]> {
 
 /** What the page of one game shows: the active tags and the ideas, with totals. */
 export async function readVoice(slug: string): Promise<GameVoice> {
-    const [tags, ideas] = await Promise.all([tagRows(slug), readIdeas(slug)]);
-    return { tags: tags.filter((t) => t.active).map(view), ideas };
+    const [tags, ideas, now] = await Promise.all([tagRows(slug), readIdeas(slug), studioGame(slug)]);
+    return { tags: tags.filter((t) => t.active).map(view), ideas, studio: Boolean(now?.studioId), build: now?.number ?? null };
+}
+
+interface StudioGame { studioId: string | null; submissionId: string | null; number: number | null; version: string | null }
+
+/** The studio behind a game and the build players get now; null for our own and the catalogue's games. */
+export async function studioGame(slug: string): Promise<StudioGame | null> {
+    const [row] = await prisma.$queryRaw<StudioGame[]>`
+        SELECT c."studioId", c."submissionId", b."number"::int AS number, b."version"
+          FROM "CatalogGame" c LEFT JOIN "GameBuild" b ON b."submissionId" = c."submissionId" AND b."status" = 'LIVE'
+         WHERE c."slug" = ${slug} LIMIT 1`;
+    return row ?? null;
 }
 
 export type TapError = 'rate' | 'unknown' | 'closed';
 export type TapResult = { ok: true; count: number } | { ok: false; error: TapError };
 
-const ERRORS: Array<[string, TapError]> = [['.rate', 'rate'], ['game_tap.tag', 'unknown'], ['game_vote.closed', 'closed']];
+const ERRORS: Array<[string, TapError]> = [['.rate', 'rate'], ['game_note.idea', 'unknown'], ['game_tap.tag', 'unknown'], ['game_vote.closed', 'closed']];
 /** The guard's refusal as a result; anything else is a real failure and is thrown on. */
-function refused(error: unknown): TapResult {
+export function refused(error: unknown): { ok: false; error: TapError } {
     const text = error instanceof Error ? error.message : '';
-    const hit = /game_(tap|vote)\./.test(text) ? ERRORS.find(([mark]) => text.includes(mark)) : undefined;
+    const hit = /game_(tap|vote|note)\./.test(text) ? ERRORS.find(([mark]) => text.includes(mark)) : undefined;
     if (!hit) throw error;
     return { ok: false, error: hit[1] };
 }
@@ -133,10 +144,14 @@ export async function myIdeas(userId: string): Promise<MyIdea[]> {
         .slice(0, 50);
 }
 
+/** "+1" and private words with news the account has not opened. */
 export async function unreadIdeas(userId: string): Promise<number> {
     const [row] = await prisma.$queryRaw<{ n: number }[]>`
-        SELECT count(*)::int AS n FROM "GameIdeaVote" v JOIN "GameIdea" i ON i."id" = v."ideaId"
-         WHERE v."userId" = ${userId}::uuid AND i."changedAt" > v."seenAt"`;
+        SELECT ((SELECT count(*) FROM "GameIdeaVote" v JOIN "GameIdea" i ON i."id" = v."ideaId"
+                  WHERE v."userId" = ${userId}::uuid AND i."changedAt" > v."seenAt")
+              + (SELECT count(*) FROM "GameNote" n LEFT JOIN "GameIdea" i ON i."id" = n."ideaId"
+                  WHERE n."playerId" IN (SELECT p."id" FROM "Player" p LEFT JOIN "Player" m ON m."id" = p."mergedIntoId" WHERE p."userId" = ${userId}::uuid OR m."userId" = ${userId}::uuid)
+                    AND greatest(n."changedAt", i."changedAt") > n."seenAt"))::int AS n`;
     return row?.n ?? 0;
 }
 
@@ -144,6 +159,12 @@ export async function markIdeasSeen(userId: string): Promise<void> {
     await prisma.$executeRaw`
         UPDATE "GameIdeaVote" v SET "seenAt" = now() FROM "GameIdea" i
          WHERE i."id" = v."ideaId" AND v."userId" = ${userId}::uuid AND i."changedAt" > v."seenAt"`;
+    // "seenAt" is stamped by the database whatever is written.
+    await prisma.$executeRaw`
+        UPDATE "GameNote" n SET "seenAt" = now()
+          FROM "GameNote" x LEFT JOIN "GameIdea" i ON i."id" = x."ideaId"
+         WHERE n."id" = x."id" AND greatest(x."changedAt", i."changedAt") > x."seenAt"
+           AND x."playerId" IN (SELECT p."id" FROM "Player" p LEFT JOIN "Player" m ON m."id" = p."mergedIntoId" WHERE p."userId" = ${userId}::uuid OR m."userId" = ${userId}::uuid)`;
 }
 
 /** "+1" behind each post of the Bảng tin, by post id. */
@@ -169,20 +190,27 @@ export interface AdminTag extends VoiceTag {
     active: boolean;
 }
 
-export async function adminVoice(slug: string): Promise<{ tags: AdminTag[]; ideas: VoiceIdea[] }> {
+/** Totals of the tags players see and the ideas, for the studio of the game. */
+export async function tapsAndIdeas(slug: string): Promise<{ tags: VoiceTag[]; ideas: VoiceIdea[] }> {
     const [tags, ideas] = await Promise.all([tagRows(slug), readIdeas(slug)]);
-    return { tags: tags.map((t) => ({ ...view(t), own: t.gameSlug !== null, active: t.active })), ideas };
+    return { tags: tags.filter((t) => t.active).map(view), ideas };
+}
+
+export async function adminVoice(slug: string): Promise<{ tags: AdminTag[]; ideas: VoiceIdea[]; studio: boolean }> {
+    const [tags, ideas, game] = await Promise.all([tagRows(slug), readIdeas(slug), studioGame(slug)]);
+    return { studio: Boolean(game?.studioId), tags: tags.map((t) => ({ ...view(t), own: t.gameSlug !== null, active: t.active })), ideas };
 }
 
 /** Games with taps or ideas, the most active first: where the admin starts. */
-export async function activeGames(): Promise<{ slug: string; taps: number; ideas: number; votes: number }[]> {
+export async function activeGames(): Promise<{ slug: string; taps: number; ideas: number; votes: number; notes: number }[]> {
     return prisma.$queryRaw`
         WITH t AS (SELECT "gameSlug" AS slug, count(*)::int AS taps FROM "GameFeedbackTap" GROUP BY 1),
              i AS (SELECT i."gameSlug" AS slug, count(DISTINCT i."id")::int AS ideas, count(v."id")::int AS votes
-                     FROM "GameIdea" i LEFT JOIN "GameIdeaVote" v ON v."ideaId" = i."id" GROUP BY 1)
-        SELECT coalesce(t.slug, i.slug) AS slug, coalesce(t.taps, 0) AS taps, coalesce(i.ideas, 0) AS ideas, coalesce(i.votes, 0) AS votes
-          FROM t FULL JOIN i ON i.slug = t.slug
-         ORDER BY coalesce(t.taps, 0) + coalesce(i.votes, 0) DESC, 1 LIMIT 40`;
+                     FROM "GameIdea" i LEFT JOIN "GameIdeaVote" v ON v."ideaId" = i."id" GROUP BY 1),
+             n AS (SELECT "gameSlug" AS slug, count(*)::int AS notes FROM "GameNote" GROUP BY 1)
+        SELECT slug, coalesce(t.taps, 0) AS taps, coalesce(i.ideas, 0) AS ideas, coalesce(i.votes, 0) AS votes, coalesce(n.notes, 0) AS notes
+          FROM t FULL JOIN i USING (slug) FULL JOIN n USING (slug)
+         ORDER BY coalesce(t.taps, 0) + coalesce(i.votes, 0) + coalesce(n.notes, 0) DESC, 1 LIMIT 40`;
 }
 
 export async function createTag(input: TagInput): Promise<string> {

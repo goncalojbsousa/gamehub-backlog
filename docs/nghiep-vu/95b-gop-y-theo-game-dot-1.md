@@ -6,12 +6,26 @@ Làm theo đợt 1 của tài liệu 95 (`95-gop-y-theo-game.md`, PR #331, chủ
 
 Trên trang game, dưới phần giới thiệu, ngoài khung game (P15):
 
-- **Góp ý cùng Chip:** ba nhóm thẻ Điều tốt, Chưa ổn, Gợi ý. 14 thẻ chung (12 ngôn ngữ) và thẻ riêng của game do admin soạn. Khách và trẻ em đều bấm được; không có chỗ nào để gõ chữ. Trang chỉ hiện số đếm gộp; số 0 thì không hiện.
+- **Góp ý cùng Chip:** ba nhóm thẻ Điều tốt, Chưa ổn, Gợi ý. 14 thẻ chung (12 ngôn ngữ) và thẻ riêng của game do admin soạn. Khách và trẻ em đều bấm được. Trang chỉ hiện số đếm gộp; số 0 thì không hiện.
+- **Viết thêm, chỉ gửi riêng:** ô chữ tuỳ chọn, tối đa 500 ký tự, cho mọi người chơi, kể cả trẻ em và khách (chủ dự án quyết 23/12/2026). Xem mục 1b.
 - **Ý tưởng cho game này:** admin viết, có trạng thái Đang xem, Sẽ làm, Đã làm, Đã cân nhắc, chưa làm (kèm lý do). Nút "+1 Mình cũng muốn" chỉ có khi ý tưởng đang xem hoặc sẽ làm. Vì vậy số góp ý trên dải bản mới không tăng thêm sau khi đã làm.
 - **Dải "Bản mới ngày dd/mm: đã làm theo N góp ý":** N là số +1 của các ý tưởng gắn vào tin mới nhất. Dải hiện 30 ngày (như kệ tài liệu 71). Ý tưởng không có +1 nào thì không hiện dải, để không nói điều không đúng.
 - **Góp ý của tôi** (`/feedback#mine`): thêm mục "Ý tưởng bạn đã +1". Ý tưởng chuyển sang Sẽ làm, Đã làm, Chưa làm hoặc được gắn vào tin thì ảnh đại diện có chấm xanh, như tài liệu 62. Không email, không thông báo đẩy.
 - **Bảng tin thay đổi:** "Từ N góp ý của game thủ" nay cộng cả số +1.
 - **Chia sẻ:** mỗi ý tưởng (trừ ý tưởng chưa làm) mở bảng chia sẻ sẵn có. Liên kết `/s/<mã>` có ảnh 1200×630 Chip cầm tấm bảng và dẫn về `/play/<game>#idea-<số>`.
+
+## 1b. Chữ riêng tư
+
+- **Trước ô chữ có ghi rõ ai đọc:** game của studio thì đội Game9K và studio đó; game khác thì chỉ đội Game9K. Chữ không bao giờ lên trang công khai, và không ai trả lời ở đó.
+- **Che thông tin cá nhân trước khi lưu** (`src/lib/game-voice/mask.ts`): số điện thoại (kể cả viết bằng chữ), email, liên kết, tài khoản mạng xã hội, địa chỉ, tên trường và lớp, tên người, lời hẹn gặp; có dấu hay không dấu đều nhận ra. Phần bị che thành "•••", phần còn lại vẫn gửi, Chip nhắc nhẹ. Bản gốc không lưu ở đâu cả.
+- **Bộ lọc có thể sót** hoặc che nhầm. Vì vậy trang có câu dặn đừng ghi thông tin cá nhân, và admin nên đọc rồi ẩn khỏi studio đoạn nào còn lộ. **Studio đọc được ngay khi gửi**, không chờ admin duyệt.
+- **Danh tính:** chỉ lưu UUID ẩn danh của người chơi. Máy không giữ được danh tính thì không lưu mã nào. Studio thấy "Game thủ #c95a18": mã 6 ký tự băm riêng cho từng studio, nên hai studio không ghép được cùng một người. Studio chỉ thấy ngày gửi, không thấy giờ.
+- **Bản game:** máy chủ ghi bản (version) mà trang đang cho chơi lúc gửi. Game tự làm và game kho không có bản nên để trống.
+- **Studio đọc ở** `/studio/insights`, mục "Góp ý của game thủ": lọc theo game, bản, nhóm; kèm số đếm thẻ và các ý tưởng.
+- **Góp ý của tôi:** người đăng nhập thấy lời mình viết, kể cả lúc còn là khách trên máy đó. Khi admin nối lời đó vào một ý tưởng và ý tưởng được làm thì có chấm xanh.
+- **Xoá:** xoá tài khoản thì xoá lời đã viết. Khách không hoạt động 400 ngày bị dọn khỏi máy chủ thì lời viết cũng bị xoá theo.
+- Đã cập nhật: trang quyền riêng tư (vi, en), trang cho phụ huynh, luật A7 ở file 02.
+- **Chưa có ý kiến luật sư** về việc trẻ em gửi chữ (Nghị định 330/2026 điều 60, COPPA). Chủ dự án biết và quyết làm trước.
 
 ## 2. Cách đếm và giới hạn
 
@@ -20,6 +34,7 @@ Trên trang game, dưới phần giới thiệu, ngoài khung game (P15):
 | Thẻ | mỗi người gửi, mỗi thẻ, mỗi game, mỗi ngày | 60 lượt một giờ |
 | +1 của khách | mỗi người gửi, mỗi ý tưởng; trình duyệt nhớ đã bấm | 30 lượt một giờ |
 | +1 khi đã đăng nhập | mỗi tài khoản, mỗi ý tưởng | 30 lượt một giờ |
+| Chữ riêng tư | không giới hạn số đoạn | 5 đoạn một giờ mỗi người chơi, 20 mỗi mạng |
 
 - "Người gửi" là mã băm đổi mỗi ngày, dùng chung với `/feedback` (`src/lib/feedback/sender.ts`). Không lưu IP hay mã thiết bị.
 - **Nhiều người chung một mạng** (gia đình, trường học, mạng di động) có chung mã băm trong ngày. Khách thứ hai trên mạng đó bấm cùng một thẻ thì vẫn thấy "đã ghi lại" nhưng số không tăng. Số đếm vì vậy có thể thấp hơn thật.
@@ -31,15 +46,16 @@ Trên trang game, dưới phần giới thiệu, ngoài khung game (P15):
 - **Góp ý theo game:** tìm game, hoặc chọn trong danh sách game có nhiều lượt bấm nhất. Danh sách góp ý bên dưới lọc theo game đó.
 - Xem số đếm từng thẻ; thêm thẻ riêng; ẩn hoặc hiện lại thẻ riêng (số đếm vẫn giữ).
 - Viết, sửa, xoá ý tưởng; đổi trạng thái; gắn vào một tin của Bảng tin (gắn là "Đã làm"). "Đã cân nhắc, chưa làm" bắt buộc có lý do 10–300 ký tự.
+- **Lời game thủ viết:** đọc của mọi game hoặc một game; ẩn khỏi studio; nối với một ý tưởng. Không sửa được lời của người chơi.
 - Ô tiếng Anh nên điền: 11 ngôn ngữ còn lại đọc bản này. Bỏ trống thì họ thấy tiếng Việt.
 - Admin sửa thì trang game đó dựng lại ngay. Số đếm trên trang mới sau tối đa 10 phút; người vừa bấm thấy số mới ngay.
 
 ## 4. Kỹ thuật
 
-- Bốn bảng: `GameFeedbackTag`, `GameFeedbackTap`, `GameIdea`, `GameIdeaVote`. `ShareLink` thêm loại `IDEA`. RLS bật, không cấp quyền cho `anon`, `authenticated`. Giới hạn, giờ và trạng thái do database giữ.
+- Năm bảng: `GameFeedbackTag`, `GameFeedbackTap`, `GameIdea`, `GameIdeaVote`, `GameNote`. `ShareLink` thêm loại `IDEA`. RLS bật, không cấp quyền cho `anon`, `authenticated`. Giới hạn, giờ và trạng thái do database giữ.
 - **Trước khi áp migration, trang vẫn chạy như cũ:** phần góp ý không hiện; `/feedback` và Bảng tin bỏ qua phần +1.
 - Máy chủ vẽ sẵn HTML; mã của các nút (`voice-live.tsx`) chỉ tải khi cuộn gần tới. Không nâng ngân sách JS.
-- Test: `tools/db-test/game-feedback-ideas.test.sql`, `tests/player/game-voice.test.ts`, `tests/mobile/game-voice.test.mjs` (cần dữ liệu mẫu; không có database thì chỉ kiểm tra trang không lỗi rồi bỏ qua).
+- Test: `tools/db-test/game-feedback-ideas.test.sql`, `tests/player/game-voice.test.ts`, `tests/player/game-notes.test.ts` (bộ lọc, ai đọc được, mã ẩn danh), `tests/mobile/game-voice.test.mjs` (cần dữ liệu mẫu; không có database thì chỉ kiểm tra trang không lỗi rồi bỏ qua).
 
 ## 5. Gắn vào bài hướng dẫn `/news/[slug]`
 
@@ -69,6 +85,10 @@ Dữ liệu trong ảnh là dữ liệu mẫu trên Postgres cục bộ.
 | Dải bản mới | ![](anh/95-strip-390.webp) | ![](anh/95-strip-1440.webp) |
 | Bảng chia sẻ | ![](anh/95-share-sheet-390.webp) | ![](anh/95-share-sheet-1440.webp) |
 | Góp ý của tôi | ![](anh/95-mine-390.webp) | ![](anh/95-mine-1440.webp) |
+| Chữ riêng tư | ![](anh/95-note-390.webp) | ![](anh/95-note-1440.webp) |
+| Khu studio | ![](anh/95-studio-390.webp) | ![](anh/95-studio-1440.webp) |
+| Góp ý của tôi: lời đã viết | ![](anh/95-mine-notes-390.webp) | ![](anh/95-mine-notes-1440.webp) |
+| Admin: lời game thủ | ![](anh/95-admin-notes-390.webp) | ![](anh/95-admin-notes-1440.webp) |
 | Admin | ![](anh/95-admin-390.webp) | ![](anh/95-admin-1440.webp) |
 
 Thẻ chia sẻ 1200×630, ý tưởng đang mong: ![](anh/95-share-card-wanted.webp)

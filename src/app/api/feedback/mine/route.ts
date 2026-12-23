@@ -3,6 +3,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 import { extra, markSeen, myFeedback, unreadCount } from '@/src/lib/feedback/server';
 import { myIdeas } from '@/src/lib/game-voice/db';
+import { myNotes } from '@/src/lib/game-voice/notes';
 import { playHref } from '@/src/components/play/play-extras';
 import { findAnyGame } from '@/src/lib/catalog/studio';
 import { ideaAnchor } from '@/src/lib/game-voice/rules';
@@ -21,14 +22,20 @@ export async function GET(request: Request) {
         if (new URL(request.url).searchParams.get('count') === '1') {
             return NextResponse.json({ unread: await unreadCount(userId) }, { headers: PRIVATE });
         }
-        const [items, voted] = await Promise.all([myFeedback(userId), extra(myIdeas(userId), [])]);
+        const [items, voted, written] = await Promise.all([myFeedback(userId), extra(myIdeas(userId), []), extra(myNotes(userId), [])]);
         const ideas = await Promise.all(
             voted.map(async ({ gameSlug, ...idea }) => {
                 const game = await findAnyGame(gameSlug);
                 return { ...idea, game: game?.title ?? null, href: game ? `${playHref(game.id, game.title)}#${ideaAnchor(idea.id)}` : null };
             })
         );
-        return NextResponse.json({ items, ideas, unread: [...items, ...ideas].filter((i) => i.unread).length }, { headers: PRIVATE });
+        const notes = await Promise.all(
+            written.map(async ({ gameSlug, ...note }) => {
+                const game = await findAnyGame(gameSlug);
+                return { ...note, game: game?.title ?? null, href: game ? `${playHref(game.id, game.title)}#${note.idea ? ideaAnchor(note.idea.id) : 'feedback'}` : null };
+            })
+        );
+        return NextResponse.json({ items, ideas, notes, unread: [...items, ...ideas, ...notes].filter((i) => i.unread).length }, { headers: PRIVATE });
     } catch (error) {
         console.error('my feedback failed', error);
         return NextResponse.json({ error: 'Internal Server Error' }, { status: 500, headers: PRIVATE });

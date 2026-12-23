@@ -96,7 +96,7 @@ test('no pressure in the words: no countdown, no "only N left", no hurry', () =>
     assert.ok(!/(text|bg|border)-red/.test(parts), 'no red number');
 });
 
-test('players only tap: nothing to type, and no sender or account in what a page gets', () => {
+test('on the page players only tap: nothing to type outside the private box, no sender or account in what a page gets', () => {
     for (const f of ['voice-parts', 'voice-live', 'game-voice', 'voice-island']) {
         const source = read(`src/components/game-voice/${f}.tsx`);
         assert.ok(!/<textarea|<input|contentEditable/.test(source), f);
@@ -222,7 +222,7 @@ test('a post: its games, its "+1", and what the page says', async () => {
     assert.deepEqual(await voice.gamesOfUpdate(up), [GAME]);
     assert.equal((await voice.votesByUpdate()).get(up), 2);
     assert.equal(doneStrip((await voice.readVoice(GAME)).ideas, new Date())?.n, 2);
-    assert.deepEqual(await voice.activeGames(), [{ slug: GAME, taps: 0, ideas: 1, votes: 2 }]);
+    assert.deepEqual(await voice.activeGames(), [{ slug: GAME, taps: 0, ideas: 1, votes: 2, notes: 0 }]);
     assert.equal((await voice.ideaById(Number(id)))?.votes, 2);
     assert.equal(await voice.ideaById(0), null);
     // Declined without a reason never reaches the page, whatever asks for it.
