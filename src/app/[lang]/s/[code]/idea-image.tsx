@@ -38,7 +38,7 @@ export async function ideaImage(card: IdeaCard, game: string, size: { width: num
                         color: '#1e1b4b',
                     }}
                 >
-                    <div style={{ display: 'flex', fontSize: 32, color: card.done ? '#047857' : '#9a3412' }}>{card.lead}</div>
+                    <div style={{ display: 'flex', fontSize: card.lead.length > 30 ? 28 : 32, color: card.done ? '#047857' : '#9a3412' }}>{card.lead}</div>
                     <div style={{ display: 'flex', fontSize: card.idea.length > 48 ? 48 : card.idea.length > 28 ? 58 : 68, lineHeight: 1.15, marginTop: 14 }}>{card.idea}</div>
                 </div>
                 {chip ? (
