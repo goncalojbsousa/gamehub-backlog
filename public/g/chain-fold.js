@@ -60,6 +60,7 @@
     var beads = [], glow = new Map(), pulses = [], hint = null, hintT = 0, winT = -1, expo = [];
     var cam = { x: 0, y: 0, s: 40, tx: 0, ty: 0, ts: 40 };
     var W = 0, H = 0, DPR = 1, ptr = null, press = null, drag = null, hover = -1, dispE = 0, shownE = 0;
+    var over = false, coverT = 0;   // lượt đã chốt: bàn khoá tới khi nạp màn; hẹn giờ hiện màn kết quả
     var clock = 0, coachTimer = 0, cover = null, firstTouch = true, shock = -1, loaded = false;
     /** Phóng to do người chơi chọn: zoom × cỡ vừa khung, px/py là độ lệch khung (đơn vị ô). */
     var view = { zoom: 1, px: 0, py: 0 }, pointers = new Map(), pinch = null, pan = null;
@@ -101,6 +102,7 @@
     // ─── Màn chơi ──────────────────────────────────────────────────────────────
     function loadLevel(k) {
         if (playing) { playing = false; G9K.score(undefined); G9K.roundEnd(); }   // rời màn giữa chừng: lượt không tính điểm
+        clearTimeout(coverT); over = false;
         hideCover();
         level = (k + LEVELS.length) % LEVELS.length;
         lv = LEVELS[level];
@@ -198,10 +200,12 @@
     function finish(reached) {
         if (!playing) return;
         playing = false;
+        // Chốt nếp gấp: ngón tay còn đang giữ hạt cũng không được xoay hay kéo tiếp.
+        over = true; drag = null; press = null; cv.className = '';
         var score = F.scoreOf(lv, E);
         G9K.roundEnd(score);
         hud();
-        setTimeout(function () { showCover(reached, score); }, reached ? 1600 : 150);
+        coverT = setTimeout(function () { showCover(reached, score); }, reached ? 1600 : 150);
     }
     function win() {
         won = true; winT = 0; shock = 0; hint = null;
@@ -292,7 +296,7 @@
 
     // ─── Thao tác ──────────────────────────────────────────────────────────────
     function pushHist() { hist.push(F.copyPos(pos)); if (hist.length > 300) hist.shift(); }
-    function busy() { return drag || cover || !$('levels').hidden || !$('view3d').hidden; }
+    function busy() { return drag || over || cover || !$('levels').hidden || !$('view3d').hidden; }
     function undo() {
         if (busy() || !hist.length) return;
         FX.sound('tap');
@@ -352,7 +356,7 @@
             drag.moved++; moved();
             if (hint && i === hint.i && F.same(pick[i], hint.to)) hint = null;
             setPos(pick, 'drag');
-            if (won) { drag = null; break; }
+            if (over) break;   // nước này thắng màn: finish() đã thả hạt
         }
     }
 
