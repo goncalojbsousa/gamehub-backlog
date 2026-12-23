@@ -29,7 +29,9 @@ async function start(browser, size, seed = {}) {
     const play = async (game, handle) => {
         await page.goto(BASE + '/play/' + game, { waitUntil: 'load' });
         let f; for (let i = 0; i < 80 && !(f = page.frames().find((x) => x.url().includes('/g/'))); i++) await page.waitForTimeout(250);
-        await f.waitForFunction((h) => window[h], handle); return f;
+        await f.waitForFunction((h) => window[h], handle);
+        if (game === 'g9k-pond-drop') await f.locator('#tabs button').first().waitFor(); // its core is there before the game has opened the save
+        return f;
     };
     /** Every device save, as the page keeps it. */
     const kept = () => page.evaluate(() => new Promise((done, no) => { const r = indexedDB.open('game9k'); r.onerror = no; r.onsuccess = () => { const q = r.result.transaction('meta').objectStore('meta').getAll(); q.onsuccess = () => { r.result.close(); done(q.result.filter((x) => x.key.startsWith('save:')).map((x) => x.value)); }; }; }));
