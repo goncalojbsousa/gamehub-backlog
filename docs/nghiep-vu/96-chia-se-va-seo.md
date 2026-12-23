@@ -14,7 +14,7 @@ Một khoảng 7, 30 hay 90 ngày là **các link tạo trong khoảng đó** v�
 | Mở rồi chơi game | trong số đó, có chơi game của bài **sau** khi mở link. Chỉ mở trang game thì không tính |
 | Quay lại ngày khác | trong số đó, có hoạt động ở một ngày sau ngày mở |
 | Kênh mạnh nhất | kênh có nhiều lượt mở nhất; chưa có lượt mở nào thì "–" |
-| 7 mẫu lời giới thiệu | sự kiện `share_template_copy` `{ template: 1–7, channel, code, surface }`; lượt mở lấy theo `code` |
+| 7 mẫu lời giới thiệu | sự kiện `share_template_copy` `{ template: 1–7, article, channel, code, surface }`; lượt mở lấy theo `code` |
 
 Biểu đồ 12 tuần đếm lượt mở theo ngày mở (`share_open`), nên không trùng khít với `openCount`: máy chặn lưu trữ vẫn tăng `openCount` nhưng không gửi được sự kiện.
 
