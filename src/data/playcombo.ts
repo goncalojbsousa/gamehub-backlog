@@ -18,6 +18,8 @@ export interface PlayComboGame {
     url: string;
     image: string;
     description: string;
+    /** Own games: a few English words for search and likeness, never shown (own-games.ts). */
+    searchEn?: string;
     category: PlayComboCategoryId;
     /** Day (YYYY-MM-DD) the game joined the selection; absent for the first catalogue. */
     added?: string;
@@ -222,6 +224,10 @@ export function gameTitle(game: { id?: string; slug?: string; title: string }, t
     const key = `owngame.${game.id ?? game.slug}.title`;
     return hasViString(key) ? t(key) : game.title;
 }
+
+/** The words a game is searched and compared by: its description, plus an own game's English ones. */
+export const matchText = (game: Pick<PlayComboGame, 'description' | 'searchEn'>): string =>
+    game.searchEn ? `${game.description} ${game.searchEn}` : game.description;
 
 /** Rewrites the source thumbnails to a width that matches the card slot. */
 export function cardImageUrl(image: string, width = 260): string {
