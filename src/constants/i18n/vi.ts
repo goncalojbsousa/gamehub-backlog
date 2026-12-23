@@ -6642,6 +6642,8 @@ const vi = {
         "Game sức khoẻ",
     "play.healthLine":
         "Vừa chơi vừa khám phá cơ thể mình cùng Chip.",
+    "adm.tabShareSeo":
+        "Chia sẻ & SEO",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -6640,6 +6640,8 @@ const ru: Catalogue = {
         "Игры о здоровье",
     "play.healthLine":
         "Играй и изучай своё тело вместе с Chip.",
+    "adm.tabShareSeo":
+        "Репосты и SEO",
 };
 
 export default ru;

@@ -6640,6 +6640,8 @@ const ar: Catalogue = {
         "ألعاب عن الصحة",
     "play.healthLine":
         "العب واستكشف جسمك مع Chip.",
+    "adm.tabShareSeo":
+        "المشاركة وSEO",
 };
 
 export default ar;

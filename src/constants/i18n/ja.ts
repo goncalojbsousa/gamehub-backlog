@@ -6640,6 +6640,8 @@ const ja: Catalogue = {
         "からだと健康のゲーム",
     "play.healthLine":
         "Chip と遊びながら、からだを探検しよう。",
+    "adm.tabShareSeo":
+        "シェアとSEO",
 };
 
 export default ja;

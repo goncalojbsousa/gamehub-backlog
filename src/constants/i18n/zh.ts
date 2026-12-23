@@ -6640,6 +6640,8 @@ const zh: Catalogue = {
         "健康游戏",
     "play.healthLine":
         "和 Chip 一起边玩边探索身体。",
+    "adm.tabShareSeo":
+        "分享与 SEO",
 };
 
 export default zh;

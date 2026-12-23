@@ -6640,6 +6640,8 @@ const ko: Catalogue = {
         "건강 게임",
     "play.healthLine":
         "Chip과 함께 놀면서 우리 몸을 탐험해요.",
+    "adm.tabShareSeo":
+        "공유와 SEO",
 };
 
 export default ko;

@@ -6640,6 +6640,8 @@ const hi: Catalogue = {
         "सेहत वाले गेम",
     "play.healthLine":
         "Chip के साथ खेलें और अपने शरीर को जानें।",
+    "adm.tabShareSeo":
+        "शेयर और SEO",
 };
 
 export default hi;

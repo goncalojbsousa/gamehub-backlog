@@ -6640,6 +6640,8 @@ const fr: Catalogue = {
         "Jeux sur la santé",
     "play.healthLine":
         "Joue et explore ton corps avec Chip.",
+    "adm.tabShareSeo":
+        "Partage et SEO",
 };
 
 export default fr;
