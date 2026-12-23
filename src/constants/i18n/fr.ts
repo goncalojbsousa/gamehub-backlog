@@ -6346,6 +6346,8 @@ const fr: Catalogue = {
         "Chip : grille mystère",
     "owngame.g9k-pond-drop.title":
         "Chip observe la goutte colorée",
+    "owngame.g9k-molecule-lab.title":
+        "Chip assemble des molécules",
     "home.shelf.updated":
         "Mis à jour pour vous",
     "home.updated.badge":
@@ -6664,6 +6666,22 @@ const fr: Catalogue = {
         "Choix du jury",
     "owngame.g9k-leaf-cell.title":
         "Chip visite une cellule de feuille",
+    "owngame.g9k-nerve-path.title":
+        "Chip et le chemin nerveux",
+    "owngame.g9k-heart-beat.title":
+        "Chip au rythme du cœur",
+    "owngame.g9k-rice-field.title":
+        "Chip prend soin de la rizière",
+    "owngame.g9k-pea-garden.title":
+        "Chip et le jardin de petits pois",
+    "owngame.g9k-meal-journey.title":
+        "Chip en voyage dans le ventre",
+    "owngame.g9k-carbon-chain.title":
+        "Chip assemble des chaînes de carbone",
+    "owngame.g9k-immune-team.title":
+        "Chip et l’équipe des globules blancs",
+    "owngame.g9k-organ-tank.title":
+        "Chip et le tout petit tank",
     "owngame.g9k-cell-patrol.title":
         "Chip et la patrouille des cellules",
 };

@@ -113,9 +113,9 @@ test('the page receives the texts without the slot wording', () => {
     }
 });
 
-test('one game figure everywhere: "over" the catalogue count rounded down to ten', () => {
-    assert.equal(libraryFloor() % 10, 0);
-    assert.ok(libraryFloor() <= libraryCount() && libraryCount() - libraryFloor() < 10);
+test('one game figure everywhere: the figure the owner fixed, "over 1,970", true while the catalogue holds that many', () => {
+    assert.equal(libraryFloor(), 1970, 'the owner fixed "hơn 1.970" (22/12/2026); only the owner changes it');
+    assert.ok(libraryFloor() <= libraryCount(), 'the published "over" figure must not exceed the catalogue');
     assert.ok(libraryCount() >= 1970, `catalogue fell to ${libraryCount()}: tell the owner, the published figure is "hơn 1.970"`);
     assert.match(read('src/app/[lang]/press/page.tsx'), /games=\{libraryFloor\(\)\}/);
     assert.equal(PRESS_COPY.vi.values.games, 'Hơn {n} game');

@@ -39,7 +39,9 @@ const next = path.join(root, '.next');
  */
 const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
-    '/page': 190,
+    // Raised 190 → 192 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each);
+    // with Chip Và Xe Tăng Tí Hon it measured 189.7 on a local build, and CI can read up to 1 kB more.
+    '/page': 192,
     '/play/[id]/page': 210,
     // The arcade (20/12/2026: 168.7 → 171.0 with the Chip launch shell; its canvas game, ~4.5 kB, loads when the card is in view).
     '/play/page': 180,
@@ -51,13 +53,16 @@ const BUDGETS = {
     '/events/christmas-season/page': 175,
     '/daily/page': 175,
     // Điện thoại của Chip (18/12/2026): chat page, script in vi/en, the other ten languages load when chosen.
-    '/chip/page': 175,
+    // Raised 175 → 178 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
+    // with Chip Du Lịch Trong Bụng it measured 175.1, and four more own games are queued.
+    '/chip/page': 178,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
     '/chip/home/page': 175,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
-    '/chip/station/page': 175,
+    // Raised 175 → 177 (23/12/2026), same reason as the home: 174.0 on a local build.
+    '/chip/station/page': 177,
     // Họ nhà Cún (19/12/2026): plain SVG tree and <img> portraits, copy in vi/en, the other ten languages load when chosen.
     '/chip/family/page': 165,
     // Gia đình & Kids (20/12/2026): two static SVG files for the hero, five game rails (GameRail, as on the home page),
@@ -89,7 +94,9 @@ const BUDGETS = {
     // Bầu trời hành tinh xa: 2D canvas + timeline in the page; the planet list (JSON, ~114 kB gzip) and three.js load after.
     '/journey/sky/page': 175,
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
-    '/studio/page': 205,
+    // Raised 205 → 207 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
+    // with Chip Và Đội Bạch Cầu it measured just over 205.0 on CI (204.3 on a local build).
+    '/studio/page': 207,
     // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
     '/studio/starter-kit/page': 170,
     '/gamification/page': 170,
