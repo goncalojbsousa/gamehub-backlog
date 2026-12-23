@@ -85,13 +85,15 @@
         var p = s.p, box = $('cast'), front = $('front').querySelector('.rock'); box.textContent = ''; cast = [];
         p.who.forEach(function (w, i) { var b = el('button', 'who'); b.type = 'button'; var inn = el('div', 'in idle'), size = p.kind === 'kg' ? 0.84 + 0.16 * w.v / p.who[0].v : A.THINGS[w.a] ? 0.84 : 1; inn.innerHTML = A.svg(w.a); inn.firstChild.style.cssText = 'transform:scale(' + size.toFixed(2) + ');transform-origin:50% 100%'; inn.firstChild.querySelectorAll('.eye').forEach(function (e) { e.style.animationDelay = -i * 1.7 + 's'; }); b.appendChild(inn); if (p.kind !== 'guard') { var t = el('span', 'tag'); t.innerHTML = p.kind === 'kg' ? w.v + '<small> kg</small>' : w.v + '<small>' + T(' phút', ' min') + '</small>'; b.appendChild(t); } b.dataset.n = i + 1; b.onclick = function () { tap(i); }; cast.push(b); }); // the back row first, so the front row stands before it
         cast.forEach(function (b, i) { if (i % 2 === 0) box.appendChild(b); }); cast.forEach(function (b, i) { if (i % 2) box.appendChild(b); });
-        if (p.kind === 'guard') { var c = el('div', 'who on'), q = el('div', 'in idle'); q.innerHTML = A.svg('chip'); c.appendChild(q); box.insertBefore(c, box.firstChild); cast.push(c); }
+        if (p.kind === 'guard') { var c = el('div', 'who on sail'), q = el('div', 'in idle'); q.innerHTML = A.svg('chip'); c.appendChild(q); box.insertBefore(c, box.firstChild); cast.push(c); }
         $('back').querySelector('.rock').innerHTML = geo.sign ? '' : A.boatBack(); $('front').classList.toggle('sign', geo.sign); $('light').hidden = $('lampPic').hidden = !geo.sign; if (geo.sign) $('lampPic').innerHTML = A.lamp();
         var seat = ''; for (var i = 0; i < p.cap; i++) seat += '<i class="seat"></i>';
         front.innerHTML = (geo.sign ? '<div class="plate"></div>' : A.boatFront()) + '<div class="gauge">' + (p.kind === 'kg' ? '<div><b>0</b><small> / ' + p.cap + ' kg</small></div><div class="bar"><i></i></div>' : p.kind === 'guard' ? '<div>' + seat + '</div>' : '<div><b>+0</b><small>' + T(' phút', ' min') + '</small></div>') + '</div><span class="go">' + UP + '</span>';
         var pairs = $('pairs'); pairs.textContent = ''; pairs.classList.toggle('many', (p.clash || []).length > 4); (p.clash || []).forEach(function (q) { var a = p.who[q[0]].a, b = p.who[q[1]].a, m = el('span'); m.innerHTML = A.svg(a) + '<i>✕</i>' + A.svg(b); m.setAttribute('role', 'img'); m.setAttribute('aria-label', T('Không để riêng: ', 'Never alone together: ') + name(a) + ', ' + name(b)); pairs.appendChild(m); });
     }
-    function resize() { geo = measure(); if (!s) { geo.farTop = geo.H * 0.24; geo.farEdge = geo.H * 0.36; geo.nearEdge = geo.H * 0.74; geo.sign = false; } paint(); if (s) { field.classList.add('snap'); place(); } }
+    function resize() { geo = measure(); if (!s) { geo.farTop = geo.H * 0.24; geo.farEdge = geo.H * 0.36; geo.nearEdge = geo.H * 0.74; geo.sign = false; } paint(); if (s) snap(); }
+    /** A new puzzle or a turned phone: everything is simply there, nothing slides in. */
+    function snap() { field.classList.add('snap'); place(); void field.offsetWidth; requestAnimationFrame(function () { field.classList.remove('snap'); }); }
     addEventListener('resize', resize);
 
     // ─── Saying things ───
@@ -100,13 +102,15 @@
     function chip(id, line) { if (told[id] || (kept.plays > 3 && id.indexOf('kind') !== 0)) return; told[id] = 1; $('toast').hidden = true; $('chipFace').innerHTML = '<svg viewBox="28 -10 144 156"><image href="chip.svg" x="28" y="-10" width="144" height="156"/><g transform="translate(-6 -20)">' + A.glass(134, 124, 22) + '</g></svg>'; $('chipText').textContent = tx(line); $('chipSays').hidden = false; clearTimeout(chip.t); chip.t = setTimeout(hush, 9000); }
     function hush() { $('chipSays').hidden = true; }
     function wiggle(node, cls, ms) { node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); setTimeout(function () { node.classList.remove(cls); }, ms || 450); }
+    /** Chip moves with the boat when the boat moves, and quickly aside when somebody steps in. */
+    function withBoat(yes) { if (s.p.kind === 'guard') cast[s.p.who.length].classList.toggle('sail', yes); }
     function unglow() { cast.forEach(function (n) { n.classList.remove('glow'); }); }
 
     // ─── Playing ───
     function tap(i) {
         if (!s || busy || s.done) return; var node = cast[i], lamp = s.p.kind === 'lamp';
         if (!P.toggle(s, i)) { wiggle(node, 'no'); FX.sound('bad'); toast(tx((s.far >> i & 1) !== s.side ? X.NO.away : X.NO.full), true); return; }
-        node.classList.remove('glow', 'sail'); wiggle(node, 'hop'); FX.sound('tap'); hush(); place();
+        node.classList.remove('glow', 'sail'); wiggle(node, 'hop'); withBoat(false); FX.sound('tap'); hush(); place();
         var no = P.refuse(s.p, s.far, s.side, s.aboard); if (no && no.why === 'heavy') { [$('front'), $('back')].forEach(function (b) { wiggle(b, 'rocky', 650); }); FX.sound('bad'); if (navigator.vibrate) navigator.vibrate(25); toast(tx(X.NO.heavy), true); }
         else if (!s.trips && s.aboard) chip('row', lamp ? X.TIPS.rowLamp : X.TIPS.row);
     }
@@ -119,17 +123,17 @@
         }
         busy = true; carry = group; unglow(); hush(); $('toast').hidden = true; FX.sound('drop'); cast.forEach(function (n, i) { n.classList.toggle('sail', i === p.who.length || !!(group >> i & 1)); }); place();
         var mine = s; timer = setTimeout(function () {
-            if (s !== mine) return; carry = 0; busy = false; cast.forEach(function (n, i) { n.classList.remove('sail'); if (group >> i & 1) wiggle(n, 'hop'); }); place(); FX.sound('tap');
+            if (s !== mine) return; carry = 0; busy = false; cast.forEach(function (n, i) { if (i < p.who.length) n.classList.remove('sail'); if (group >> i & 1) wiggle(n, 'hop'); }); place(); FX.sound('tap');
             if (s.done) finish(); else if (s.trips === 1 && p.kind !== 'guard') chip('back', p.kind === 'lamp' ? X.TIPS.backLamp : X.TIPS.back); else if (s.trips === 1) chip('alone', X.TIPS.alone);
         }, SAIL);
     }
-    function undo() { if (!s || busy || s.done) return; unglow(); if (P.undo(s)) { FX.sound('drop'); place(); } }
-    function again() { if (!s || busy) return; unglow(); P.restart(s); FX.sound('drop'); place(); }
+    function undo() { if (!s || busy || s.done) return; unglow(); withBoat(true); if (P.undo(s)) { FX.sound('drop'); place(); } }
+    function again() { if (!s || busy) return; unglow(); withBoat(true); P.restart(s); FX.sound('drop'); place(); }
     function hint() { if (!s || busy || s.done) return; var m = P.hint(s); s.aboard = 0; unglow(); cast.forEach(function (n, i) { if (m >> i & 1) n.classList.add('glow'); }); place(); toast(m ? T('Thử những bạn đang sáng xem', 'Try the ones that glow') : T('Lượt này Chip chèo một mình', 'Chip rows alone this time')); }
     /** One puzzle opened = one round. Leaving before the end closes it without a score. */
     function leave() { clearTimeout(timer); clearTimeout(chip.t); clearTimeout(toast.t); busy = false; carry = 0; if (inRound) { inRound = false; G9K.roundEnd(); } hush(); $('toast').hidden = true; }
     function play(r, friend) {
-        var p = P.puzzle(r); if (!p) return home(); leave(); ref = r; rival = friend || 0; s = P.create(p); scene = sceneOf(r); kept.plays++; save(); shut(); $('play').hidden = false; geo = measure(); build(); paint(); place();
+        var p = P.puzzle(r); if (!p) return home(); leave(); ref = r; rival = friend || 0; s = P.create(p); scene = sceneOf(r); kept.plays++; save(); shut(); $('play').hidden = false; geo = measure(); build(); paint(); snap();
         inRound = true; G9K.roundStart(); var id = 'kind-' + p.kind, first = P.LEVELS[p.kind].every(function (_, i) { return !got(p.kind, i); });
         if (first && p.kind !== 'kg' && !told[id]) chip(id, X.CHAPTERS[p.kind].say); else if (kept.plays <= 3 && !told.on) chip('on', p.kind === 'lamp' ? X.TIPS.onLamp : X.TIPS.on); else toast(title(r));
         $('hull').focus({ preventScroll: true });
