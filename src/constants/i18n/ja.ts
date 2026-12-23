@@ -6686,6 +6686,8 @@ const ja: Catalogue = {
         "Chip の細胞パトロール",
     "owngame.g9k-river-detective.title":
         "Chip は川の名探偵",
+    "owngame.g9k-chip-runner.title":
+        "Chip のからだ探検",
 };
 
 export default ja;
