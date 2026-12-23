@@ -51,6 +51,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md).
+ * 'g9k-bridge-builder' in 20261223170000_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -388,6 +389,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
     },
+    {
+        id: 'g9k-bridge-builder',
+        title: 'Chip Bắc Cầu',
+        url: '/g/bridge-builder/index.html',
+        image: '/g/covers/bridge-builder.png',
+        description: 'Nối thanh gỗ, thép và dây cáp trong ngân sách để xe của Chip qua sông. Thanh bị kéo màu xanh, thanh bị nén màu cam, nên bạn biết ngay chỗ cần gia cố. 15 màn, từ nhịp gỗ nhỏ tới cầu dây văng, kèm sổ về những cây cầu có thật.',
+        searchEn: 'Bridge building physics puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -491,6 +501,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
+    'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
 };
 
 /**

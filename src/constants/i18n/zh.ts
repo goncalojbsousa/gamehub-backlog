@@ -6708,6 +6708,8 @@ const zh: Catalogue = {
         "Chip 是 Game9K 的狐狸领航员。家长可以放心：\n• Chip 是卡通角色，不是真人，也不会发私信。\n• 未满 18 岁的玩家和未登录的访客，只能用现成的问题向 Chip 了解游戏。在找游戏的输入框里打的字只在 Game9K 自己的服务器上读取，不会发送到外部。\n• 人与人之间没有聊天，也没有私信。\n• 没有纸牌、赌博或开箱抽奖。填写未满 18 岁的玩家：每款游戏最多 60 分钟，每天最多 180 分钟。\n今天的文章：{title} – {link}",
     "news.intro.7":
         "《{game}》：{line}点一下就能玩 👉 {link}",
+    "owngame.g9k-bridge-builder.title":
+        "Chip 造桥记",
 };
 
 export default zh;

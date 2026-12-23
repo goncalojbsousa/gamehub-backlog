@@ -6710,6 +6710,8 @@ const vi = {
         "Chip là chú cáo hoa tiêu trên Game9K. Ba mẹ yên tâm:\n• Chip là nhân vật hoạt hình, không phải người thật, không nhắn tin riêng.\n• Dưới 18 tuổi và khách chưa đăng nhập hỏi Chip về game bằng câu hỏi soạn sẵn. Chữ con gõ vào ô tìm game chỉ được đọc trên máy chủ Game9K, không gửi ra ngoài.\n• Không có chat hay tin nhắn riêng giữa người với người.\n• Không game bài, cờ bạc, hộp quà may rủi. Đã khai dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày.\nBài hôm nay: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Bấm là chơi 👉 {link}",
+    "owngame.g9k-bridge-builder.title":
+        "Chip Bắc Cầu",
 };
 
 export type TranslationKey = keyof typeof vi;
