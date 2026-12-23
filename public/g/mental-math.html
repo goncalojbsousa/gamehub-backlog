@@ -113,6 +113,15 @@
     .card strong { font-size: 64px; }
 }
 @media (orientation: landscape) and (max-height: 480px) { .cover .g9kc-hello { display: none; } .cover .score { font-size: 34px; } .cover .go { padding: 10px 34px; } }
+@media (orientation: portrait) and (max-height: 640px) {
+    .two .cover { gap: 7px; padding: 10px 14px; }
+    .two .cover h1 { font-size: 22px; line-height: 1.2; }
+    .two .go { padding: 12px 34px; }
+    .cards { gap: 8px; }
+    .card { padding: 6px 8px; }
+    .card strong { font-size: 34px; }
+    .card em { margin-top: 0; font-size: 15px; line-height: 1.25; }
+}
 @keyframes duo-pop { from { transform: scale(.8); } 60% { transform: scale(1.08); } }
 @keyframes duo-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 </style>

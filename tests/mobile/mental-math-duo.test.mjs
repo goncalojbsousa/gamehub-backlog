@@ -7,31 +7,34 @@ import { BASE, ENGINES, launch } from './helpers.mjs';
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, touch: true, cls: 'facing' },
     { name: 'small phone', viewport: { width: 320, height: 568 }, touch: true, cls: 'facing' },
+    // A device whose own font is wider than ours: every line of text takes more room.
+    { name: 'small phone with a wide font', viewport: { width: 320, height: 568 }, touch: true, cls: 'facing', wide: true },
     { name: 'play page frame on a phone', viewport: { width: 357, height: 592 }, touch: true, cls: 'facing' },
     { name: 'phone on its side', viewport: { width: 844, height: 390 }, touch: true, cls: 'side' },
     { name: 'tablet', viewport: { width: 820, height: 1180 }, touch: true, cls: 'facing' },
     { name: 'laptop', viewport: { width: 1440, height: 900 }, touch: false, cls: 'side' },
 ];
-/** Sideways scroll, small buttons, small text, cut text or buttons off the screen. */
+/** A cover that needs scrolling, sideways scroll, small buttons, small text, cut text or buttons off the screen. */
 async function ok(page, label) {
     await page.waitForTimeout(500);
     assert.deepEqual(await page.evaluate(() => {
         const seen = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
         const buttons = [...document.querySelectorAll('button')].filter(seen);
         return {
+            scrolls: [...document.querySelectorAll('.cover')].some((c) => seen(c) && c.scrollHeight > c.clientHeight + 1),
             sideways: document.documentElement.scrollWidth > innerWidth + 1,
             small: buttons.filter((b) => b.offsetWidth < 44 || b.offsetHeight < 44).map((b) => b.textContent),
             off: buttons.filter((b) => { const r = b.getBoundingClientRect(); return r.left < 0 || r.top < 0 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1; }).map((b) => b.textContent),
             cut: buttons.filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent),
             tiny: [...document.querySelectorAll('body *')].filter((e) => seen(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 14).map((e) => e.textContent),
         };
-    }), { sideways: false, small: [], off: [], cut: [], tiny: [] }, label);
+    }), { scrolls: false, sideways: false, small: [], off: [], cut: [], tiny: [] }, label);
 }
 const answer = (page, who) => page.evaluate((w) => String(Function('return ' + document.querySelector(`.p${w} .eq div`).textContent.replace(' =', '').replace('×', '*').replace('÷', '/').replace('−', '-'))()), who);
 const score = (page, who) => page.locator(`.half.p${who} .who b`).textContent().then(Number);
 
 describe('Tính nhẩm 60 giây, 2 people', { concurrency: 3 }, () => {
-for (const engine of ENGINES) for (const size of SIZES) for (const locale of size.name === 'small phone' ? ['vi-VN', 'en-US'] : ['vi-VN']) test(`${engine}: ${size.name}, ${locale}`, async () => {
+for (const engine of ENGINES) for (const size of SIZES) for (const locale of size.name.startsWith('small phone') ? ['vi-VN', 'en-US'] : ['vi-VN']) test(`${engine}: ${size.name}, ${locale}`, async () => {
     const browser = await launch(engine);
     try {
         const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.touch, locale }), page = await ctx.newPage();
@@ -46,6 +49,7 @@ for (const engine of ENGINES) for (const size of SIZES) for (const locale of siz
         }));
         await page.clock.install();
         await page.goto(BASE + '/g/mental-math.html', { waitUntil: 'load' });
+        if (size.wide) await page.addStyleTag({ content: 'body { letter-spacing: .05em; }' });
         assert.equal(await page.locator('.seg [aria-checked=true]').textContent(), locale === 'vi-VN' ? 'Một mình' : 'Solo', 'solo is the default');
         await ok(page, 'start');
         await page.locator('.seg button').nth(1).click();
