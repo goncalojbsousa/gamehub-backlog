@@ -54,6 +54,7 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     command car blocks computing
+    fair slice sheet
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

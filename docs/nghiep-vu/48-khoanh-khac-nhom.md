@@ -115,7 +115,7 @@ Nếu chủ dự án muốn lưu ảnh thật cho `SCENE` (câu hỏi Q3): bucke
 - **Ẩn khoảnh khắc của một người** trong một nhóm: không còn thấy khoảnh khắc người đó gửi vào nhóm này. Người kia **không được báo**. Bỏ ẩn trong phần cài đặt nhóm.
 - **Tắt khoảnh khắc của cả nhóm**: một công tắc "Nhận khoảnh khắc trong nhóm này", mặc định bật. Tắt thì không nhận gì từ nhóm đó, vẫn gửi được.
 - **Rời nhóm** (đã có): mọi khoảnh khắc mình gửi trong nhóm bị xoá ngay (khoá ngoại `ON DELETE CASCADE` theo thành viên).
-- **Chủ nhóm, phó nhóm** (`OWNER`, `DEPUTY`): xoá được bất kỳ khoảnh khắc nào trong nhóm, và mời người ra khỏi nhóm như hiện nay.
+- **Chủ nhóm, phó nhóm** (`OWNER`, `DEPUTY`): xoá được bất kỳ khoảnh khắc nào trong nhóm. Mời người ra khỏi nhóm: chỉ chủ nhóm (tài liệu 06).
 - Game9K không có "chặn người dùng" toàn trang; nhóm đã kín (chỉ vào bằng mã mời), nên ẩn + rời nhóm + chủ nhóm mời ra là đủ ở đợt này.
 
 ### 3.7 Báo cáo

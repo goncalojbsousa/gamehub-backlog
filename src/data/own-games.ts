@@ -51,7 +51,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
- * 'g9k-command-car' in 20261223170000_own_game_command_car (docs/nghiep-vu/109-chip-ra-lenh.md).
+ * 'g9k-command-car' in 20261223170000_own_game_command_car (docs/nghiep-vu/109-chip-ra-lenh.md),
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -398,6 +399,24 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Block coding robot puzzle for kids.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-fair-slice',
+        title: 'Chip Chia Phần',
+        url: '/g/fair-slice/index.html',
+        image: '/g/covers/fair-slice.png',
+        description: 'Vuốt một nhát để cắt đúng một nửa, một phần ba hay 30% chiếc bánh, rồi chia đều cho cả nhà. Mười món mỗi lượt, đo lệch từng phần trăm. Có mâm của ngày và chế độ hai người một máy.',
+        searchEn: 'Fraction slicing maths game, 2 player.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-animal-guess',
+        title: 'Chip Đoán Con Gì',
+        url: '/g/animal-guess/index.html',
+        image: '/g/covers/animal-guess.png',
+        description: 'Chip nghĩ tới một trong 24 loài vật có thật, từ sao la tới bạch tuộc. Hỏi câu có hoặc không thật khéo để loại dần và gọi đúng tên. Có sổ loài vật và chế độ hai người một máy.',
+        searchEn: 'Animal guessing yes or no questions, 2 player.',
+        category: 'quiz',
+    },
 ];
 
 /**
@@ -502,6 +521,8 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
     'g9k-command-car': ['LOGIC', 'MATH'],
+    'g9k-fair-slice': ['MATH', 'REFLEX'],
+    'g9k-animal-guess': ['LOGIC', 'MEMORY'],
 };
 
 /**

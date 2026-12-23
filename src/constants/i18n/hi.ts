@@ -6664,6 +6664,20 @@ const hi: Catalogue = {
         "ब्राउज़र में मुफ़्त शिक्षा वाले गेम: मानव शरीर, रसायन, जीव विज्ञान और गणित। कुछ इंस्टॉल नहीं करना, बस खेलें।",
     "edu.chip":
         "शिक्षा",
+    "friends.remove.title":
+        "समूह से हटाएँ",
+    "friends.remove.hint":
+        "यह केवल समूह का मालिक कर सकता है। उस व्यक्ति को कोई सूचना नहीं जाती।",
+    "friends.remove.button":
+        "हटाएँ",
+    "friends.remove.aria":
+        "{name} को समूह से हटाएँ",
+    "friends.remove.ask":
+        "{name} को समूह से हटाएँ?",
+    "friends.remove.text":
+        "{name} अब यह समूह नहीं देख पाएगा/पाएगी और यहाँ भेजे गए उसके पल हट जाएँगे। मौजूदा आमंत्रण कोड भी रद्द होगा; ज़रूरत पर नया बनाएँ। {name} के अपने स्कोर और XP बने रहेंगे।",
+    "friends.remove.done":
+        "{name} अब समूह में नहीं है।",
     "share.introTitle":
         "तैयार परिचय",
     "share.introHint":
@@ -6712,6 +6726,10 @@ const hi: Catalogue = {
         "Chip का आदेश",
     "edu.subject.computing":
         "कंप्यूटर",
+    "owngame.g9k-fair-slice.title":
+        "Chip का बराबर बँटवारा",
+    "owngame.g9k-animal-guess.title":
+        "Chip की जानवर पहेली",
 };
 
 export default hi;
