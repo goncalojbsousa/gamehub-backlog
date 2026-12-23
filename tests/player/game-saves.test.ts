@@ -46,11 +46,11 @@ function account() {
 
 interface Sdk { load(o?: object): Promise<any>; save(s: unknown, o?: object): boolean; restore(): Promise<any>; canRestore(): boolean }
 /** The game's frame with the real SDK. `who` undefined: opened on its own, no page around it. */
-function openGame(m: Machine, who?: ActiveIdentity, server = account(), game = 'g9k-demo') {
+function openGame(m: Machine, who?: ActiveIdentity, server = account(), game = 'g9k-demo', sender?: (win: unknown) => unknown) {
     use(m);
     const listeners: Record<string, ((e: unknown) => void)[]> = {}, sent: any[] = [], warned: string[] = [];
     const parent = {} as Record<string, unknown>;
-    const link = who && createSaveLink(game, async () => who, (reply) => win.dispatch('message', { source: parent, data: reply }), { fetchImpl: server.fetch, waitMs: 60 });
+    const link = who && createSaveLink(game, async () => who, (reply) => win.dispatch('message', { source: sender ? sender(win) : parent, data: reply }), { fetchImpl: server.fetch, waitMs: 60 });
     parent.postMessage = (data: unknown) => {
         const msg = parseSdkMessage(JSON.parse(JSON.stringify(data)), 'http://g', ['http://g']);
         sent.push(data);
@@ -213,6 +213,14 @@ test('a save just inside the second goes when that second is over, not a second 
     const m = machine(), a = openGame(m, await guest(m)), count = () => a.sent.filter((x) => x.type === 'g9k:save').length;
     await a.load(far); a.save({ level: 1 }); await tick(800); a.save({ level: 2 }); assert.equal(count(), 1);
     await tick(450); assert.equal(count(), 2);
+});
+
+test('WebKit names the frame itself as the sender of the page’s answer: it is taken; another window’s is not', async () => {
+    const m = machine(), who = await guest(m), first = openGame(m, who); await first.load(far); first.save({ level: 5 }); await until(async () => (await row(m, who.playerId))?.progress === 5);
+    const g = openGame(m, who, first.server, 'g9k-demo', (win) => vm.runInContext('window', win as vm.Context)), t = Date.now();
+    const back = await Promise.race([g.load(far), tick(1000).then(() => 'waited')]);
+    assert.deepEqual(back, { level: 5 }); assert.ok(Date.now() - t < 1000, 'at once, not after the wait');
+    const stranger = openGame(m, who, first.server, 'g9k-demo', () => ({})); let said = false; void stranger.load(far).then(() => (said = true)); await tick(200); assert.equal(said, false);
 });
 
 test('the studio testers keep nothing and say so at once', () => {

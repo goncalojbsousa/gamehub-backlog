@@ -202,7 +202,10 @@
         }
         if (framed && typeof window.addEventListener === 'function') {
             window.addEventListener('message', function (e) {
-                if (answer && e.source === window.parent && e.data && e.data.type === 'g9k:loaded') answer(e.data);
+                // WebKit (every iPhone browser) can name this frame itself as the sender when the page answers after a
+                // download: the answer to a message is then run in the asker's name. Any other window is still refused.
+                var fromPage = e.source === window.parent || e.source === window;
+                if (answer && fromPage && e.data && e.data.type === 'g9k:loaded') answer(e.data);
             });
             // The game's own handler may come after this one: from here on every save goes at once.
             window.addEventListener('pagehide', function () { leaving = true; send(); });
