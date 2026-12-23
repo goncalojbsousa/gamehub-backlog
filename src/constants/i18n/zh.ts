@@ -2410,7 +2410,7 @@ const zh: Catalogue = {
     "about.reason3Title":
         "Chip 带路",
     "about.reason3Text":
-        "小狐狸 Chip 陪你玩遍科学游戏。",
+        "小狐狸 Chip 陪你玩遍科学游戏，还在“Chip 的新闻”里写玩法攻略。",
     "about.reason4Title":
         "越南语优先，一点就玩",
     "about.reason4Text":
