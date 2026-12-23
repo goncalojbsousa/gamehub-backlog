@@ -13,11 +13,14 @@ const SHOTS = process.env.SAVE_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const SIZES = [{ name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true }, { name: 'laptop', viewport: { width: 1440, height: 900 }, hasTouch: false }];
 
+/** WebKit reports a fetch cut short by a page change as a page error, though the app catches it (as in study-notebook.test.mjs). */
+const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
+
 async function start(browser, size, seed = {}) {
     const context = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, deviceScaleFactor: SHOTS ? 2 : 1, locale: 'vi-VN', serviceWorkers: 'block' });
     const page = await context.newPage(), errors = [];
     page.setDefaultTimeout(20_000);
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => { if (!cutByNavigation.test(e.message)) errors.push(e.message); });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
     await page.goto(BASE + '/robots.txt'); await page.evaluate((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, seed);
