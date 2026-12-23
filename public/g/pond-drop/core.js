@@ -566,6 +566,10 @@
         return s;
     }
     function save(state, now) { state.at = now; return JSON.stringify(state); }
+    /** How far a save is, for G9K.save(): drops packed first, then the stars of this one. */
+    function reached(s) { return Math.floor(+s.drops || 0) * 100 + Math.floor(+s.stars || 0); }
+    /** "Nuôi lại từ đầu": the first drop again. Records and what the notebook has seen stay. */
+    function again(s) { var f = fresh(); ['best', 'bestBy', 'seen', 'seenTraits', 'seenWater', 'seenMany', 'spotted', 'papers'].forEach(function (k) { f[k] = s[k]; }); f.seen.bacteria = 1; return f; }
 
     var api = {
         SPECIES: SPECIES, ENVS: ENVS, HABITATS: HABITATS, HUNTERS: HUNTERS, ODDS: ODDS, MILESTONES: MILESTONES, TRAIT_AT: TRAIT_AT, TRAIT_MULT: TRAIT_MULT,
@@ -579,7 +583,7 @@
         TASKS: TASKS, MAX_STARS: MAX_STARS, MANY: MANY, SEEN_TOTAL: IDS.length * 4, task: task, finishTask: finishTask, setEnv: setEnv, takeLeaf: takeLeaf, balanced: balanced, look: look, spot: spot, seenOf: seenOf, seenAll: seenAll,
         species: function (id) { return BY_ID[id]; }, habitat: habitat, fresh: fresh, rate: rate, perGroup: perGroup, tapValue: tapValue, fedOn: fedOn, preyMissing: preyMissing, hasHunter: hasHunter,
         cost: cost, maxBuy: maxBuy, buy: buy, traitCost: traitCost, traitOpen: traitOpen, buyTrait: buyTrait, nextMilestone: nextMilestone, groups: groups, kinds: kinds, genRate: genRate, mutate: mutate,
-        step: step, tap: tap, leafValue: leafValue, earn: earn, away: away, cystsFor: cystsFor, canPack: canPack, score: score, pack: pack, habitatOpen: habitatOpen, start: start, load: load, save: save,
+        step: step, tap: tap, leafValue: leafValue, earn: earn, away: away, cystsFor: cystsFor, canPack: canPack, score: score, pack: pack, habitatOpen: habitatOpen, start: start, load: load, save: save, reached: reached, again: again,
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.PondCore = api;

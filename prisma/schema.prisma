@@ -539,6 +539,7 @@ model Player {
   pushSubscriptions PushSubscription[]
   chipChoices       ChipChoice[]
   gameNotes         GameNote[]
+  gameSaves         PlayerGameSave[]
   momentViews       GroupMomentView[]
   momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
   momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
@@ -640,6 +641,26 @@ model TrackEvent {
 
   @@index([name, day], name: "idx_track_event_name_day")
   @@index([playerId, occurredAt(sort: Desc)], name: "idx_track_event_player_time")
+}
+
+/// Bản lưu toàn cục của từng game (docs/nghiep-vu/98): khối dữ liệu kín, chỉ trả lại cho đúng game đó. Không dùng để tính hạng.
+/// Ghi qua app_private.save_player_game.
+model PlayerGameSave {
+  playerId     String    @db.Uuid
+  gameSlug     String    @db.VarChar(64)
+  rev          String    @db.Uuid
+  state        String // JSON của game, tối đa 32 KB
+  progress     Int?
+  savedAt      DateTime  @db.Timestamptz
+  prevRev      String?   @db.Uuid
+  prevState    String?
+  prevProgress Int?
+  prevSavedAt  DateTime? @db.Timestamptz
+  updatedAt    DateTime  @default(now()) @db.Timestamptz
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, gameSlug])
 }
 
 model PlayerGameStat {

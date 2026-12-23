@@ -54,7 +54,7 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     idea ideas tag tags tap taps note notes
-    notebook coach`.split(/\s+/).filter(Boolean),
+    notebook coach saves`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

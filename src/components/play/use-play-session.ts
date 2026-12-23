@@ -29,6 +29,8 @@ import {
     type SavePromptState,
 } from '@/src/lib/player/playSession';
 import { NOTE_LIMITS } from '@/src/lib/learn/standard';
+import type { SaveLink, SaveMessage } from '@/src/lib/saves/link';
+import type { ActiveIdentity } from '@/src/lib/player/types';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
@@ -120,8 +122,13 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     /** Notes this page view has already passed on (docs/nghiep-vu/97). */
     const learnt = useRef(new Set<string>());
     const keeper = useRef(player);
+    /** Game saves (docs/nghiep-vu/98) of the current frame, and those waiting to know who plays. */
+    const saves = useRef<Promise<SaveLink> | null>(null);
+    const waiting = useRef<((id: ActiveIdentity) => void)[]>([]);
     useEffect(() => {
         keeper.current = player;
+        const id = player?.identity;
+        if (id) for (const go of waiting.current.splice(0)) go(id);
     }, [player]);
 
     const track = useCallback<PlaySession['track']>(
@@ -285,6 +292,27 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     useEffect(() => {
         const origin = gameOrigin(gameUrl, window.location.href);
         if (!origin) return;
+        const saveLink = () =>
+            (saves.current ??= import('@/src/lib/saves/link').then((m) =>
+                m.createSaveLink(
+                    gameSlug,
+                    async () => keeper.current?.identity ?? new Promise<ActiveIdentity>((go) => waiting.current.push(go)),
+                    // To this game's own origin only: a frame that went elsewhere does not get the save.
+                    (reply) => frameRef.current?.contentWindow?.postMessage(reply, opaqueFrame ? '*' : origin)
+                )
+            ));
+        const onSave = (msg: SaveMessage) => {
+            // A new document in the frame starts a new link; the last one finishes on its own.
+            if (msg.type === 'load') {
+                saves.current = null;
+                frameRef.current?.contentWindow?.postMessage({ type: 'g9k:loaded', wait: true }, opaqueFrame ? '*' : origin);
+            }
+            void saveLink().then((link) => link.handle(msg), () => (saves.current = null));
+        };
+        const onLeave = () => void saves.current?.then((link) => link.leave());
+        const onHidden = () => {
+            if (document.visibilityState === 'hidden') onLeave();
+        };
         const onMessage = (event: MessageEvent) => {
             const frameWindow = frameRef.current?.contentWindow;
             if (frameWindow && event.source !== frameWindow) return;
@@ -306,6 +334,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void import('@/src/lib/learn/device').then((m) => m.keepNote(p, gameSlug, msg.id)).catch(() => learnt.current.delete(key));
                 return;
             }
+            if (msg.type === 'load' || msg.type === 'save' || msg.type === 'restore') return onSave(msg);
             if (msg.type === 'loading') {
                 if (!readySent.current) setLoadingPct(msg.pct);
                 return;
@@ -339,7 +368,14 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             }
         };
         window.addEventListener('message', onMessage);
-        return () => window.removeEventListener('message', onMessage);
+        document.addEventListener('visibilitychange', onHidden);
+        window.addEventListener('pagehide', onLeave);
+        return () => {
+            window.removeEventListener('message', onMessage);
+            document.removeEventListener('visibilitychange', onHidden);
+            window.removeEventListener('pagehide', onLeave);
+            onLeave();
+        };
     }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame]);
 
     const frameStarted = useCallback(() => {

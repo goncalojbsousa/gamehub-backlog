@@ -35,6 +35,7 @@ Mở thẳng `index.html` bằng cách bấm đúp cũng chơi được, nhưng 
 - Sửa `game.js`: phần vẽ, cách ghi điểm, độ dài lượt. Đổi tên trong `index.html`.
 - **Giữ bốn lệnh gọi SDK**: `G9K.loading(pct)` khi đang tải, `G9K.ready()` khi màn đầu chơi được, `G9K.roundStart()` khi bắt đầu lượt, `G9K.roundEnd(diem)` khi hết lượt. Mỗi lượt đúng một lần bắt đầu và một lần kết thúc; điểm là số nguyên.
 - Game có dạy điều gì thì viết vào `g9k-notes.json` (tiếng Việt và tiếng Anh, có nguồn) rồi gọi `G9K.learn('ma-muc')` lúc người chơi vừa gặp. Kiểm tra tệp ở [game9k.com/playground/test-game#study-notes](https://game9k.com/playground/test-game#study-notes). Chữ hiện cho người chơi sau khi Game9K duyệt. Game không dạy gì thì xoá tệp này và dòng gọi đó.
+- Người chơi quay lại thì vào đúng màn: gọi `G9K.load()` một lần trước khi bắt đầu, và `G9K.save(state, { progress })` khi qua màn, khi tạm dừng, khi trang bị ẩn. `state` là JSON tối đa 32 KB, chỉ game của bạn nhận lại; đừng để tên hay dữ liệu cá nhân trong đó. Game9K giữ bản lưu theo tài khoản và không dùng nó để tính hạng. Có nút "Chơi lại từ đầu" thì gọi `G9K.save(moi, { restart: true })`.
 - Mọi hình, tiếng, phông chữ đặt trong thư mục game. Không gọi CDN, không quảng cáo, không công cụ theo dõi.
 - Làm theo `CHECKLIST.md`.
 
@@ -75,6 +76,7 @@ Double-clicking `index.html` also plays the game, without the SDK events.
 - Edit `game.js`: drawing, scoring, round length. Rename it in `index.html`.
 - **Keep the four SDK calls**: `G9K.loading(pct)` while loading, `G9K.ready()` when the first screen is playable, `G9K.roundStart()` when a round starts, `G9K.roundEnd(score)` when it ends. Exactly one start and one end per round; the score is a whole number.
 - If your game teaches something, write it in `g9k-notes.json` (Vietnamese and English, with a source) and call `G9K.learn('note-id')` when the player has just met it. Check the file at [game9k.com/en/playground/test-game#study-notes](https://game9k.com/en/playground/test-game#study-notes). Players see the words once Game9K has approved them. If your game teaches nothing, delete the file and that call.
+- Players come back to the level they were on: call `G9K.load()` once before the start, and `G9K.save(state, { progress })` after a level, on a pause and when the page is hidden. `state` is JSON up to 32 KB that only your game gets back; keep names and personal data out of it. Game9K keeps it with the player's account and never ranks by it. For a "Start over" button call `G9K.save(fresh, { restart: true })`.
 - Keep every picture, sound and font in the game folder. No CDN, no ads, no tracking.
 - Follow `CHECKLIST.md`.
 

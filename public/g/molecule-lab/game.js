@@ -1,7 +1,8 @@
 /** Chip Ghép Phân Tử · screens, buttons, saving and rounds (docs/nghiep-vu/81-molecule-lab.md). Game9K's own code. */
-(function () {
+// The player's save comes first (G9K.load, docs/nghiep-vu/98-ban-luu-toan-cuc.md): the bench opens where they left it.
+G9K.load({ old: 'g9k_molecule_lab_v1', progress: LabCore.reached }).then(function (saved) {
     'use strict';
-    var L = LabCore, X = LabText, N = GameNotes, KEY = 'g9k_molecule_lab_v1', still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var L = LabCore, X = LabText, N = GameNotes, still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
     function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
@@ -22,10 +23,8 @@
     }
 
     // ─── State, saving, rounds ───────────────────────────────────────────────
-    var memory = null;
-    function read() { try { return localStorage.getItem(KEY); } catch (e) { return memory; } }
-    function write() { var s = L.save(state, Date.now()); try { localStorage.setItem(KEY, s); } catch (e) { memory = s; } }
-    var state = L.load(read()) || L.fresh(), returning = state.at || 0, inRound = false, paused = false, tab = state.solved.fes ? 'react' : 'build', amount = 1, last = 0, tick = 0, saveIn = 5, factAt = Math.floor(Math.random() * X.FACTS.length);
+    function write(restart) { state.at = Date.now(); G9K.save(state, { restart: restart === true }); }
+    var state = L.load(JSON.stringify(saved)) || L.fresh(), returning = state.at || 0, inRound = false, paused = false, tab = state.solved.fes ? 'react' : 'build', amount = 1, last = 0, tick = 0, saveIn = 5, factAt = Math.floor(Math.random() * X.FACTS.length);
     var shown = L.IDS.filter(function (i) { return state.n[i]; }).pop() || 'fes', solving = '', coefs = [], locked = false, exp = 'ph', nextHome = '';
     var stage = LabStage($('stage'), still);
     /** A round is one session on the bench; it starts with the first thing done, not with the page. */
@@ -223,7 +222,7 @@
         nextHome = out.opens || place; var s = sheet('new'); s.appendChild(el('h2', '', T('Buổi thí nghiệm thứ ', 'Session ') + (state.sessions + 1))); s.appendChild(el('p', '', T('Mẫu nhờ trang sổ: ', 'Samples from your pages: ') + '<b>×' + dec(out.before.toFixed(2)) + ' → ×' + dec(out.after.toFixed(2)) + '</b>'));
         s.appendChild(el('div', 'cols', '<div><b>' + T('Giữ lại', 'You keep') + '</b>' + T('trang sổ, sổ chất và phản ứng, sao nhiều nhất', 'pages, the notebook, your best stars') + '</div><div><b>' + T('Làm lại', 'Starts over') + '</b>' + T('mẫu, bình, chất trên bàn, hệ số, yêu cầu', 'samples, flasks, molecules, numbers, tasks') + '</div>'));
         if (out.opens) s.appendChild(el('p', 'fact', T('Mở góc mới: ', 'A new place: ') + '<b>' + tx(X.HOMES[out.opens].name) + '</b>')); var box = el('div', 'homes'); homeList(box, true); s.appendChild(box);
-        s.appendChild(button('cta', T('Bắt đầu', 'Start'), function () { L.start(state, nextHome); shown = 'fes'; solving = ''; tab = 'build'; amount = 1; stage.clear(); cardKey = ''; newCup(); picked = []; metalWon = false; write(); resume(); }));
+        s.appendChild(button('cta', T('Bắt đầu', 'Start'), function () { L.start(state, nextHome); clean(); write(); resume(); }));
     }
 
     // ─── The task card: one at a time ────────────────────────────────────────
@@ -253,8 +252,17 @@
     // ─── Still screens ───────────────────────────────────────────────────────
     function nextFact() { return tx(X.FACTS[factAt++ % X.FACTS.length]); }
     function sheet(cls) { paused = true; stage.paused = true; stage.painted = false; var v = $('veil'), s = el('div', 'sheet ' + (cls || '')); v.innerHTML = ''; v.appendChild(s); v.hidden = false; setTimeout(function () { var b = s.querySelector('.cta'); if (b) b.focus({ preventScroll: true }); }, 0); return s; }
+    /** An empty bench: a new session, a restart, or the copy from before. */
+    function clean() { shown = L.IDS.filter(function (i) { return state.n[i]; }).pop() || 'fes'; solving = ''; doneCard = null; tab = state.solved.fes ? 'react' : 'build'; amount = 1; stage.clear(); cardKey = ''; newCup(); picked = []; metalWon = false; }
+    function swap(next, restart) { if (inRound) { inRound = false; G9K.roundEnd(); } state = next; returning = 0; clean(); if (restart) write(true); resume(); }
+    function restart() {
+        var s = sheet(); s.appendChild(el('h2', '', T('Chơi lại từ đầu?', 'Start over?')));
+        s.appendChild(el('p', 'fact', T('Bàn thí nghiệm trở về buổi đầu tiên. Kỷ lục, bảng xếp hạng và sổ phòng thí nghiệm vẫn giữ nguyên. Đổi ý thì mở lại được từ màn tạm dừng.', 'The bench goes back to the first session. Your records, the leaderboard and the lab notebook stay. If you change your mind, you can go back from the pause screen.')));
+        s.appendChild(button('cta', T('Giữ nguyên, chơi tiếp', 'Keep playing'), resume)); s.appendChild(button('plain x-restart', T('Chơi lại từ đầu', 'Start over'), function () { swap(L.again(state), true); }));
+    }
+    function goBack() { G9K.restore().then(function (old) { var s = old && L.load(JSON.stringify(old)); if (s) swap(s); else resume(); }); }
     function resume() { $('veil').hidden = true; $('veil').innerHTML = ''; paused = false; stage.paused = false; last = 0; show(); }
-    function pause() { if (!$('veil').hidden) return; write(); var s = sheet(); s.appendChild(el('h2', '', T('Tạm dừng', 'Paused'))); s.appendChild(el('p', 'fact', '<b>' + T('Bạn có biết? ', 'Did you know? ') + '</b>' + nextFact())); s.appendChild(button('plain', T('Sổ phòng thí nghiệm', 'Lab notebook') + ' · ' + L.booked(state) + '/' + L.BOOK_TOTAL, function () { book('mol'); })); s.appendChild(coach.toggle('plain')); s.appendChild(button('cta', T('Chơi tiếp', 'Keep playing'), resume)); s.appendChild(el('p', 'note', T('Khi bạn vắng, bình vẫn chạy với nửa tốc độ, tối đa 8 giờ. Không mất gì.', 'While you are away the flasks run at half speed, for up to 8 hours. Nothing is lost.'))); }
+    function pause() { if (!$('veil').hidden) return; write(); var s = sheet(); s.appendChild(el('h2', '', T('Tạm dừng', 'Paused'))); s.appendChild(el('p', 'fact', '<b>' + T('Bạn có biết? ', 'Did you know? ') + '</b>' + nextFact())); s.appendChild(button('plain', T('Sổ phòng thí nghiệm', 'Lab notebook') + ' · ' + L.booked(state) + '/' + L.BOOK_TOTAL, function () { book('mol'); })); s.appendChild(coach.toggle('plain')); if (L.reached(state) || state.task || L.made(state)) s.appendChild(button('plain b-restart', T('Chơi lại từ đầu', 'Start over'), restart)); if (G9K.canRestore()) s.appendChild(button('plain b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack)); s.appendChild(button('cta', T('Chơi tiếp', 'Keep playing'), resume)); s.appendChild(el('p', 'note', T('Khi bạn vắng, bình vẫn chạy với nửa tốc độ, tối đa 8 giờ. Không mất gì.', 'While you are away the flasks run at half speed, for up to 8 hours. Nothing is lost.'))); }
     /** Opening a list of pages also brings them to the player's study notebook on Game9K, which keeps each one once. */
     function book(k) {
         if (k === 'mol') L.MOLECULES.forEach(function (m) { if (state.book[m.id]) G9K.learn(N.idOf('mol', m.id)); });
@@ -285,4 +293,4 @@
     function back() { var gone = returning ? (Date.now() - returning) / 1000 : 0; returning = 0; if (gone < 120 || !L.income(state) || !$('veil').hidden) return; var a = L.away(state, gone); write(); var s = sheet(), h = Math.floor(a.seconds / 3600), m = Math.floor(a.seconds % 3600 / 60); s.appendChild(el('h2', '', T('Các bình vẫn chạy', 'The flasks kept going'))); s.appendChild(el('div', 'big', '+' + short(a.amount))); s.appendChild(el('p', 'sub', T('mẫu trong ', 'samples in ') + (h ? h + T(' giờ ', ' h ') : '') + (m ? m + T(' phút', ' min') : ''))); s.appendChild(el('p', 'fact', '<b>' + T('Bạn có biết? ', 'Did you know? ') + '</b>' + nextFact())); s.appendChild(button('cta', T('Vào bàn', 'To the bench'), resume)); }
     show(); back(); requestAnimationFrame(loop); G9K.ready();
     window.LabGame = { stage: stage, coach: coach, state: function () { return state; } };
-})();
+});
