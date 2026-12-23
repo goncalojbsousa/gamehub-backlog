@@ -1,0 +1,701 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "near-equator",
+   "kind": "tip",
+   "title": {
+    "vi": "Càng gần xích đạo càng nóng",
+    "en": "The nearer the equator, the warmer"
+   },
+   "text": {
+    "vi": "Gần xích đạo, nắng chiếu gần như thẳng từ trên xuống nên nóng quanh năm. Rừng mưa lớn thường nằm ở đây.",
+    "en": "Near the equator the sun shines almost straight down, so it is warm all year. The great rainforests lie here."
+   }
+  },
+  {
+   "id": "near-poles",
+   "kind": "tip",
+   "title": {
+    "vi": "Càng gần cực càng lạnh",
+    "en": "The nearer the poles, the colder"
+   },
+   "text": {
+    "vi": "Gần hai cực, nắng chiếu xiên nên yếu. Mùa đông ở đó có ngày mặt trời không mọc.",
+    "en": "Near the poles sunlight comes in at a slant and is weak. In winter there are days when the sun does not rise."
+   }
+  },
+  {
+   "id": "dry-belt",
+   "kind": "tip",
+   "title": {
+    "vi": "Hai dải khô quanh chí tuyến",
+    "en": "Two dry belts near the tropics"
+   },
+   "text": {
+    "vi": "Nhiều sa mạc nóng nằm gần hai chí tuyến. Ở đó không khí khô chìm xuống nên ít mây, ít mưa.",
+    "en": "Many hot deserts lie near the two tropics. Dry air sinks there, so there are few clouds and little rain."
+   }
+  },
+  {
+   "id": "high-cold",
+   "kind": "tip",
+   "title": {
+    "vi": "Lên cao thì lạnh",
+    "en": "High up it is cold"
+   },
+   "text": {
+    "vi": "Núi rất cao có thể có tuyết dù ở vùng nóng. Trên bản đồ, vùng màu cam nâu và trắng xám là nơi cao.",
+    "en": "A very high mountain can have snow even in a warm region. On the map, orange-brown and grey-white areas are high."
+   }
+  },
+  {
+   "id": "south-seasons",
+   "kind": "tip",
+   "title": {
+    "vi": "Mùa ở hai nửa Trái Đất ngược nhau",
+    "en": "Seasons are opposite in the two halves"
+   },
+   "text": {
+    "vi": "Trái Đất nghiêng khi quay quanh Mặt Trời. Phía bắc là mùa hè thì phía nam xích đạo là mùa đông.",
+    "en": "The Earth is tilted as it goes round the Sun. When it is summer in the north, it is winter south of the equator."
+   }
+  },
+  {
+   "id": "islands",
+   "kind": "tip",
+   "title": {
+    "vi": "Sống trên đảo lâu thì khác đi",
+    "en": "Long life on an island makes a difference"
+   },
+   "text": {
+    "vi": "Loài vật trên đảo xa sống tách biệt rất lâu, nên có nhiều loài không nơi nào khác có.",
+    "en": "Animals on far islands live apart for a very long time, so many of them are found nowhere else."
+   }
+  },
+  {
+   "id": "flat-map",
+   "kind": "tip",
+   "title": {
+    "vi": "Bản đồ phẳng làm vùng gần cực to ra",
+    "en": "A flat map stretches the polar lands"
+   },
+   "text": {
+    "vi": "Trái Đất tròn mà bản đồ phẳng, nên vùng gần hai cực bị kéo rộng. Greenland thật ra nhỏ hơn châu Phi khoảng 14 lần.",
+    "en": "The Earth is round and the map is flat, so lands near the poles look too big. Greenland is really about 14 times smaller than Africa."
+   }
+  },
+  {
+   "id": "look-at-coast",
+   "kind": "tip",
+   "title": {
+    "vi": "Đọc bờ biển và sông hồ",
+    "en": "Read coasts, rivers and lakes"
+   },
+   "text": {
+    "vi": "Manh mối nói tới đảo, vịnh, sông hay hồ thì hãy phóng to và tìm đúng hình đó trên bản đồ.",
+    "en": "When a clue speaks of an island, a bay, a river or a lake, zoom in and look for that shape on the map."
+   }
+  },
+  {
+   "id": "ha-long",
+   "kind": "found",
+   "title": {
+    "vi": "Vịnh Hạ Long · Quảng Ninh, Việt Nam",
+    "en": "Ha Long Bay · Quang Ninh, Viet Nam"
+   },
+   "text": {
+    "vi": "Mưa hoà tan đá vôi rất chậm, qua hàng triệu năm tạo thành những ngọn núi nhọn. Rồi biển dâng lên, núi thành đảo.",
+    "en": "Rain slowly dissolved the limestone, leaving steep hills after millions of years. Then the sea rose, and the hills became islands."
+   }
+  },
+  {
+   "id": "phong-nha",
+   "kind": "found",
+   "title": {
+    "vi": "Phong Nha – Kẻ Bàng · Quảng Trị, Việt Nam",
+    "en": "Phong Nha – Ke Bang · Quang Tri, Viet Nam"
+   },
+   "text": {
+    "vi": "Hang Sơn Đoòng ở đây là một trong những hang lớn nhất thế giới. Trong hang có cả một khu rừng mọc dưới chỗ trần bị sập.",
+    "en": "Son Doong here is one of the largest caves in the world. A forest grows inside it, below a place where the roof fell in."
+   }
+  },
+  {
+   "id": "fansipan",
+   "kind": "found",
+   "title": {
+    "vi": "Đỉnh Fansipan · Lào Cai, Việt Nam",
+    "en": "Mount Fansipan · Lao Cai, Viet Nam"
+   },
+   "text": {
+    "vi": "Fansipan cao hơn 3.140 m, cao nhất Việt Nam. Cứ lên cao 1.000 m, không khí lạnh đi khoảng 6 độ C.",
+    "en": "Fansipan is over 3,140 m high, the highest in Viet Nam. For every 1,000 m you climb, the air gets about 6 °C colder."
+   }
+  },
+  {
+   "id": "tram-chim",
+   "kind": "found",
+   "title": {
+    "vi": "Vườn quốc gia Tràm Chim · Đồng Tháp, Việt Nam",
+    "en": "Tram Chim National Park · Dong Thap, Viet Nam"
+   },
+   "text": {
+    "vi": "Phù sa sông Mê Kông bồi nên đồng bằng này. Đất ở đây chỉ cao hơn mặt biển chừng một mét.",
+    "en": "Silt from the Mekong built this delta. The land is only about a metre above the sea."
+   }
+  },
+  {
+   "id": "truong-sa",
+   "kind": "found",
+   "title": {
+    "vi": "Quần đảo Trường Sa · Khánh Hoà, Việt Nam",
+    "en": "Truong Sa Islands · Khanh Hoa, Viet Nam"
+   },
+   "text": {
+    "vi": "San hô là loài vật rất nhỏ. Bộ xương đá vôi của chúng chồng lên nhau qua nhiều nghìn năm mà thành đảo.",
+    "en": "Corals are tiny animals. Their limestone skeletons pile up over thousands of years and become islands."
+   }
+  },
+  {
+   "id": "everest",
+   "kind": "found",
+   "title": {
+    "vi": "Đỉnh Everest · Nepal và Trung Quốc",
+    "en": "Mount Everest · Nepal and China"
+   },
+   "text": {
+    "vi": "Everest cao 8.848,86 m. Mảng Ấn Độ vẫn đang đẩy vào châu Á, nên dãy Himalaya còn được nâng lên.",
+    "en": "Everest is 8,848.86 m high. The Indian plate still pushes into Asia, so the Himalayas are still being lifted."
+   }
+  },
+  {
+   "id": "baikal",
+   "kind": "found",
+   "title": {
+    "vi": "Hồ Baikal · Siberia, Nga",
+    "en": "Lake Baikal · Siberia, Russia"
+   },
+   "text": {
+    "vi": "Baikal sâu hơn 1.600 m, là hồ sâu nhất thế giới. Hồ chứa khoảng một phần năm nước ngọt chưa đóng băng trên mặt đất.",
+    "en": "Baikal is over 1,600 m deep, the deepest lake on Earth. It holds about a fifth of the unfrozen fresh water on the surface."
+   }
+  },
+  {
+   "id": "gobi",
+   "kind": "found",
+   "title": {
+    "vi": "Sa mạc Gobi · Mông Cổ và Trung Quốc",
+    "en": "Gobi Desert · Mongolia and China"
+   },
+   "text": {
+    "vi": "Những dãy núi cao chặn mây mưa nên Gobi rất khô. Sa mạc là nơi ít mưa, không nhất thiết phải nóng.",
+    "en": "High mountains block the rain clouds, so the Gobi is very dry. A desert is a place with little rain; it need not be hot."
+   }
+  },
+  {
+   "id": "fuji",
+   "kind": "found",
+   "title": {
+    "vi": "Núi Phú Sĩ · Nhật Bản",
+    "en": "Mount Fuji · Japan"
+   },
+   "text": {
+    "vi": "Núi cao 3.776 m, phun lần gần nhất năm 1707. Từng lớp dung nham và tro chồng lên nhau tạo nên hình nón.",
+    "en": "It is 3,776 m high and last erupted in 1707. Layer upon layer of lava and ash built the cone."
+   }
+  },
+  {
+   "id": "borneo",
+   "kind": "found",
+   "title": {
+    "vi": "Đảo Borneo · Indonesia, Malaysia và Brunei",
+    "en": "Borneo · Indonesia, Malaysia and Brunei"
+   },
+   "text": {
+    "vi": "Borneo là đảo lớn thứ ba thế giới. Hoa Rafflesia ở đây có loài nở rộng gần một mét.",
+    "en": "Borneo is the third largest island. Some Rafflesia flowers here open almost a metre wide."
+   }
+  },
+  {
+   "id": "sahara",
+   "kind": "found",
+   "title": {
+    "vi": "Sa mạc Sahara · Bắc Phi",
+    "en": "Sahara Desert · North Africa"
+   },
+   "text": {
+    "vi": "Sahara là sa mạc nóng lớn nhất thế giới. Khoảng 6.000 năm trước, nhiều nơi ở đây còn là đồng cỏ có hồ nước.",
+    "en": "The Sahara is the largest hot desert. About 6,000 years ago, much of it was grassland with lakes."
+   }
+  },
+  {
+   "id": "serengeti",
+   "kind": "found",
+   "title": {
+    "vi": "Đồng cỏ Serengeti · Tanzania",
+    "en": "Serengeti · Tanzania"
+   },
+   "text": {
+    "vi": "Đây là một trong những cuộc di cư trên cạn lớn nhất thế giới. Đàn thú đi theo cỏ non mọc sau mưa.",
+    "en": "This is one of the largest land migrations on Earth. The herds follow the fresh grass that grows after rain."
+   }
+  },
+  {
+   "id": "victoria",
+   "kind": "found",
+   "title": {
+    "vi": "Thác Victoria · Zambia và Zimbabwe",
+    "en": "Victoria Falls · Zambia and Zimbabwe"
+   },
+   "text": {
+    "vi": "Người địa phương gọi thác là Mosi-oa-Tunya, nghĩa là \"khói gầm vang\". Màn nước rộng khoảng 1.700 m.",
+    "en": "People here call it Mosi-oa-Tunya, \"the smoke that thunders\". The sheet of water is about 1,700 m wide."
+   }
+  },
+  {
+   "id": "madagascar",
+   "kind": "found",
+   "title": {
+    "vi": "Đảo Madagascar · Ấn Độ Dương",
+    "en": "Madagascar · Indian Ocean"
+   },
+   "text": {
+    "vi": "Đảo tách khỏi Ấn Độ khoảng 88 triệu năm trước. Sống riêng quá lâu nên phần lớn loài ở đây không có ở nơi nào khác.",
+    "en": "It split from India about 88 million years ago. After so long alone, most of its species are found nowhere else."
+   }
+  },
+  {
+   "id": "namib",
+   "kind": "found",
+   "title": {
+    "vi": "Sa mạc Namib · Namibia",
+    "en": "Namib Desert · Namibia"
+   },
+   "text": {
+    "vi": "Dòng biển lạnh ngoài khơi làm không khí mát đi, sinh ra sương mù mà không sinh mưa.",
+    "en": "A cold ocean current cools the air. That makes fog, but not rain."
+   }
+  },
+  {
+   "id": "geiranger",
+   "kind": "found",
+   "title": {
+    "vi": "Vịnh hẹp Geiranger · Na Uy",
+    "en": "Geirangerfjord · Norway"
+   },
+   "text": {
+    "vi": "Sông băng khổng lồ bào thung lũng thành hình chữ U. Băng tan, biển tràn vào, thế là có vịnh hẹp.",
+    "en": "Giant glaciers carved the valley into a U shape. The ice melted, the sea came in, and a fjord was made."
+   }
+  },
+  {
+   "id": "lapland",
+   "kind": "found",
+   "title": {
+    "vi": "Vùng Lapland · Bắc Phần Lan",
+    "en": "Lapland · Northern Finland"
+   },
+   "text": {
+    "vi": "Hạt từ Mặt Trời va vào không khí trên cao gần hai cực, làm không khí phát sáng. Đó là cực quang.",
+    "en": "Particles from the Sun hit the high air near the poles and make it glow. That is the aurora."
+   }
+  },
+  {
+   "id": "iceland",
+   "kind": "found",
+   "title": {
+    "vi": "Iceland · Bắc Đại Tây Dương",
+    "en": "Iceland · North Atlantic"
+   },
+   "text": {
+    "vi": "Đảo nằm trên chỗ hai mảng vỏ Trái Đất tách xa nhau, mỗi năm khoảng 2 cm. Người dân sưởi nhà bằng nước nóng dưới đất.",
+    "en": "It sits where two plates of the Earth move apart, about 2 cm a year. People heat their homes with hot water from the ground."
+   }
+  },
+  {
+   "id": "alps",
+   "kind": "found",
+   "title": {
+    "vi": "Núi Matterhorn, dãy Alps · Thuỵ Sĩ và Ý",
+    "en": "Matterhorn, the Alps · Switzerland and Italy"
+   },
+   "text": {
+    "vi": "Núi cao 4.478 m. Băng gặm đá từ nhiều phía cùng lúc nên đỉnh núi mới nhọn như vậy.",
+    "en": "It is 4,478 m high. Ice wore away the rock from several sides at once, leaving a sharp peak."
+   }
+  },
+  {
+   "id": "kinderdijk",
+   "kind": "found",
+   "title": {
+    "vi": "Cối xay gió Kinderdijk · Hà Lan",
+    "en": "Windmills of Kinderdijk · The Netherlands"
+   },
+   "text": {
+    "vi": "19 cối xay này dựng khoảng năm 1740, dùng gió bơm nước từ đất thấp ra sông.",
+    "en": "These 19 windmills, built around 1740, used the wind to pump water from low land to the river."
+   }
+  },
+  {
+   "id": "grand-canyon",
+   "kind": "found",
+   "title": {
+    "vi": "Hẻm núi Grand Canyon · Arizona, Hoa Kỳ",
+    "en": "Grand Canyon · Arizona, USA"
+   },
+   "text": {
+    "vi": "Sông Colorado cắt qua đá suốt 5 đến 6 triệu năm. Lớp đá dưới đáy già gần 2 tỉ năm.",
+    "en": "The Colorado River has cut the rock for 5 to 6 million years. The rock at the bottom is almost 2 billion years old."
+   }
+  },
+  {
+   "id": "yellowstone",
+   "kind": "found",
+   "title": {
+    "vi": "Vườn quốc gia Yellowstone · Wyoming, Hoa Kỳ",
+    "en": "Yellowstone · Wyoming, USA"
+   },
+   "text": {
+    "vi": "Bên dưới là một núi lửa lớn còn nóng. Vi khuẩn ưa nóng tạo màu vàng, cam, nâu. Màu xanh ở giữa là do nước sâu và trong.",
+    "en": "Below lies a big volcano that is still hot. Heat-loving microbes make the yellow, orange and brown. The blue middle is deep, clear water."
+   }
+  },
+  {
+   "id": "churchill",
+   "kind": "found",
+   "title": {
+    "vi": "Thị trấn Churchill · Vịnh Hudson, Canada",
+    "en": "Churchill · Hudson Bay, Canada"
+   },
+   "text": {
+    "vi": "Gấu trắng cần băng biển để săn hải cẩu. Biển đóng băng muộn hơn thì gấu phải nhịn đói lâu hơn.",
+    "en": "Polar bears need sea ice to hunt seals. When the sea freezes later, they go hungry for longer."
+   }
+  },
+  {
+   "id": "everglades",
+   "kind": "found",
+   "title": {
+    "vi": "Đầm lầy Everglades · Florida, Hoa Kỳ",
+    "en": "The Everglades · Florida, USA"
+   },
+   "text": {
+    "vi": "Rễ cây đước giữ bùn và chắn sóng. Chúng là lá chắn của bờ biển và là nơi cá con lớn lên.",
+    "en": "Mangrove roots hold the mud and break the waves. They shield the coast, and young fish grow up among them."
+   }
+  },
+  {
+   "id": "denali",
+   "kind": "found",
+   "title": {
+    "vi": "Núi Denali · Alaska, Hoa Kỳ",
+    "en": "Denali · Alaska, USA"
+   },
+   "text": {
+    "vi": "Denali cao 6.190 m, cao nhất Bắc Mỹ. Tên núi trong tiếng người Koyukon nghĩa là \"ngọn núi cao\".",
+    "en": "Denali is 6,190 m high, the highest in North America. Its name means \"the tall one\" in the Koyukon language."
+   }
+  },
+  {
+   "id": "amazon",
+   "kind": "found",
+   "title": {
+    "vi": "Rừng mưa Amazon · Nam Mỹ",
+    "en": "Amazon rainforest · South America"
+   },
+   "text": {
+    "vi": "Amazon là con sông nhiều nước nhất, đổ ra biển khoảng một phần năm lượng nước sông của cả thế giới.",
+    "en": "The Amazon carries more water than any other river: about a fifth of all river water that reaches the sea."
+   }
+  },
+  {
+   "id": "machu-picchu",
+   "kind": "found",
+   "title": {
+    "vi": "Machu Picchu · Peru",
+    "en": "Machu Picchu · Peru"
+   },
+   "text": {
+    "vi": "Người Inca xây nơi này vào thế kỷ 15. Họ đẽo đá khít tới mức không cần vữa.",
+    "en": "The Inca built it in the 15th century. They cut stones so exactly that no mortar was needed."
+   }
+  },
+  {
+   "id": "galapagos",
+   "kind": "found",
+   "title": {
+    "vi": "Quần đảo Galápagos · Ecuador, Thái Bình Dương",
+    "en": "Galápagos Islands · Ecuador, Pacific Ocean"
+   },
+   "text": {
+    "vi": "Darwin tới đây năm 1835. Loài vật mỗi đảo hơi khác nhau đã giúp ông hiểu sự tiến hoá.",
+    "en": "Darwin came here in 1835. Animals that differ a little from island to island helped him understand evolution."
+   }
+  },
+  {
+   "id": "uyuni",
+   "kind": "found",
+   "title": {
+    "vi": "Cánh đồng muối Uyuni · Bolivia",
+    "en": "Uyuni salt flat · Bolivia"
+   },
+   "text": {
+    "vi": "Đây là đồng muối lớn nhất thế giới, hơn 10.000 km², ở độ cao khoảng 3.650 m. Xưa kia nơi này là đáy hồ.",
+    "en": "It is the largest salt flat on Earth, over 10,000 km², about 3,650 m up. It was once the bottom of a lake."
+   }
+  },
+  {
+   "id": "perito-moreno",
+   "kind": "found",
+   "title": {
+    "vi": "Sông băng Perito Moreno · Patagonia, Argentina",
+    "en": "Perito Moreno Glacier · Patagonia, Argentina"
+   },
+   "text": {
+    "vi": "Sông băng là tuyết bị nén thành băng, tự trôi rất chậm. Mặt băng ở đây cao khoảng 60 m trên mặt hồ.",
+    "en": "A glacier is snow pressed into ice that slowly flows. The ice front here stands about 60 m above the lake."
+   }
+  },
+  {
+   "id": "barrier-reef",
+   "kind": "found",
+   "title": {
+    "vi": "Rạn san hô Great Barrier · Queensland, Úc",
+    "en": "Great Barrier Reef · Queensland, Australia"
+   },
+   "text": {
+    "vi": "Đây là hệ rạn san hô lớn nhất thế giới. Nước biển nóng quá thì san hô bị tẩy trắng.",
+    "en": "This is the largest coral reef system on Earth. When the sea gets too warm, corals turn white."
+   }
+  },
+  {
+   "id": "uluru",
+   "kind": "found",
+   "title": {
+    "vi": "Núi đá Uluru · Giữa nước Úc",
+    "en": "Uluru · The middle of Australia"
+   },
+   "text": {
+    "vi": "Uluru cao 348 m so với mặt đất. Đá có màu đỏ vì sắt trong đá bị gỉ. Đây là nơi thiêng liêng của người Anangu.",
+    "en": "Uluru rises 348 m above the plain. It is red because the iron in it has rusted. It is sacred to the Anangu people."
+   }
+  },
+  {
+   "id": "new-zealand",
+   "kind": "found",
+   "title": {
+    "vi": "Núi lửa Tongariro · Đảo Bắc, New Zealand",
+    "en": "Tongariro · North Island, New Zealand"
+   },
+   "text": {
+    "vi": "Trước khi có người, đảo gần như không có thú săn mồi trên cạn. Vì vậy nhiều loài chim ở đây quên bay.",
+    "en": "Before people came, there were almost no land mammals to hunt birds. So several birds here gave up flying."
+   }
+  },
+  {
+   "id": "antarctica",
+   "kind": "found",
+   "title": {
+    "vi": "Biển Ross · Châu Nam Cực",
+    "en": "Ross Sea · Antarctica"
+   },
+   "text": {
+    "vi": "Băng Nam Cực dày trung bình hơn 1.900 m và giữ phần lớn nước ngọt của Trái Đất.",
+    "en": "Antarctic ice is over 1,900 m thick on average and holds most of the fresh water on Earth."
+   }
+  },
+  {
+   "id": "new-guinea",
+   "kind": "found",
+   "title": {
+    "vi": "Đảo New Guinea · Indonesia và Papua New Guinea",
+    "en": "New Guinea · Indonesia and Papua New Guinea"
+   },
+   "text": {
+    "vi": "Trên đảo có hơn 800 ngôn ngữ. Núi cao và rừng rậm khiến các làng sống tách biệt suốt nhiều đời.",
+    "en": "More than 800 languages are spoken here. High mountains and thick forest kept villages apart for ages."
+   }
+  },
+  {
+   "id": "giza",
+   "kind": "found",
+   "title": {
+    "vi": "Kim tự tháp Giza · Ai Cập",
+    "en": "Pyramids of Giza · Egypt"
+   },
+   "text": {
+    "vi": "Kim tự tháp lớn từng cao khoảng 147 m và là công trình cao nhất thế giới suốt khoảng 3.800 năm.",
+    "en": "The Great Pyramid once stood about 147 m high. It was the tallest building in the world for about 3,800 years."
+   }
+  },
+  {
+   "id": "great-wall",
+   "kind": "found",
+   "title": {
+    "vi": "Vạn Lý Trường Thành · Gần Bắc Kinh, Trung Quốc",
+    "en": "Great Wall of China · Near Beijing, China"
+   },
+   "text": {
+    "vi": "Gộp các đoạn qua nhiều đời, tường dài hơn 21.000 km. Từ Mặt Trăng không nhìn thấy tường bằng mắt thường.",
+    "en": "All its parts from many ages add up to over 21,000 km. You cannot see it from the Moon with your own eyes."
+   }
+  },
+  {
+   "id": "angkor",
+   "kind": "found",
+   "title": {
+    "vi": "Angkor · Campuchia",
+    "en": "Angkor · Cambodia"
+   },
+   "text": {
+    "vi": "Người Khmer xây Angkor Wat vào thế kỷ 12. Họ đào hồ chứa và kênh để giữ nước cho mùa khô.",
+    "en": "The Khmer built Angkor Wat in the 12th century. They dug reservoirs and canals to keep water for the dry season."
+   }
+  },
+  {
+   "id": "eiffel",
+   "kind": "found",
+   "title": {
+    "vi": "Tháp Eiffel · Paris, Pháp",
+    "en": "Eiffel Tower · Paris, France"
+   },
+   "text": {
+    "vi": "Sắt nóng thì nở ra. Vì vậy ngày hè, tháp cao thêm một chút.",
+    "en": "Iron grows when it warms up. So on hot summer days the tower gets a tiny bit taller."
+   }
+  },
+  {
+   "id": "moai",
+   "kind": "found",
+   "title": {
+    "vi": "Đảo Phục Sinh (Rapa Nui) · Chile, Thái Bình Dương",
+    "en": "Easter Island (Rapa Nui) · Chile, Pacific Ocean"
+   },
+   "text": {
+    "vi": "Tượng tên là moai. Người Rapa Nui tạc chúng từ đá tro núi lửa, vì loại đá này mềm và dễ đẽo.",
+    "en": "The statues are called moai. The Rapa Nui carved them from volcanic ash stone, which is soft to work."
+   }
+  },
+  {
+   "id": "angel",
+   "kind": "found",
+   "title": {
+    "vi": "Thác Angel · Venezuela",
+    "en": "Angel Falls · Venezuela"
+   },
+   "text": {
+    "vi": "Thác cao 979 m, cao nhất thế giới. Người Pemón gọi thác là Kerepakupai Merú.",
+    "en": "At 979 m it is the highest waterfall on Earth. The Pemón people call it Kerepakupai Merú."
+   }
+  },
+  {
+   "id": "mariana",
+   "kind": "found",
+   "title": {
+    "vi": "Rãnh Mariana · Tây Thái Bình Dương",
+    "en": "Mariana Trench · Western Pacific"
+   },
+   "text": {
+    "vi": "Rãnh sâu gần 11.000 m. Đặt đỉnh Everest xuống đây thì vẫn còn ngập hơn 2.000 m.",
+    "en": "It is almost 11,000 m deep. If Everest stood here, its top would still be over 2,000 m under water."
+   }
+  },
+  {
+   "id": "panama",
+   "kind": "found",
+   "title": {
+    "vi": "Kênh đào Panama · Panama",
+    "en": "Panama Canal · Panama"
+   },
+   "text": {
+    "vi": "Kênh mở năm 1914, dài khoảng 80 km. Nhờ kênh, tàu không phải vòng xuống tận mũi nam của Nam Mỹ.",
+    "en": "It opened in 1914 and is about 80 km long. Ships no longer have to sail around the tip of South America."
+   }
+  },
+  {
+   "id": "sundarbans",
+   "kind": "found",
+   "title": {
+    "vi": "Rừng ngập mặn Sundarbans · Bangladesh và Ấn Độ",
+    "en": "The Sundarbans · Bangladesh and India"
+   },
+   "text": {
+    "vi": "Đây là khu rừng ngập mặn liền mảnh lớn nhất thế giới. Rễ cây chĩa lên khỏi bùn để lấy không khí.",
+    "en": "This is the largest single mangrove forest on Earth. Roots stick up out of the mud to breathe air."
+   }
+  },
+  {
+   "id": "okavango",
+   "kind": "found",
+   "title": {
+    "vi": "Đồng bằng Okavango · Botswana",
+    "en": "Okavango Delta · Botswana"
+   },
+   "text": {
+    "vi": "Nước lũ tới đúng mùa khô vì mưa rơi ở vùng cao nguyên rất xa. Nước chủ yếu bốc hơi lên trời.",
+    "en": "The flood arrives in the dry season, because the rain fell on far highlands. Most of the water goes back into the air."
+   }
+  },
+  {
+   "id": "saola",
+   "kind": "found",
+   "title": {
+    "vi": "Dãy Trường Sơn · Việt Nam và Lào",
+    "en": "Annamite Range · Viet Nam and Laos"
+   },
+   "text": {
+    "vi": "Khoa học biết tới sao la năm 1992, nhờ cặp sừng tìm thấy ở Vũ Quang. Loài này đang cực kỳ nguy cấp.",
+    "en": "Science learnt of the saola in 1992, from horns found in Vu Quang. It is critically endangered."
+   }
+  },
+  {
+   "id": "panda",
+   "kind": "found",
+   "title": {
+    "vi": "Vùng núi Tứ Xuyên · Trung Quốc",
+    "en": "Mountains of Sichuan · China"
+   },
+   "text": {
+    "vi": "Trúc có ít chất dinh dưỡng nên gấu trúc phải ăn rất nhiều, mỗi ngày từ 12 đến 38 kg.",
+    "en": "Bamboo has little food value, so pandas must eat a lot: 12 to 38 kg a day."
+   }
+  },
+  {
+   "id": "komodo",
+   "kind": "found",
+   "title": {
+    "vi": "Đảo Komodo · Indonesia",
+    "en": "Komodo Island · Indonesia"
+   },
+   "text": {
+    "vi": "Rồng Komodo thè lưỡi để \"ngửi\" không khí. Nó nhận ra mồi ở cách vài kilômét.",
+    "en": "Komodo dragons \"smell\" the air with their tongues. They can sense food a few kilometres away."
+   }
+  },
+  {
+   "id": "okapi",
+   "kind": "found",
+   "title": {
+    "vi": "Rừng Ituri · Cộng hoà Dân chủ Congo",
+    "en": "Ituri Forest · DR Congo"
+   },
+   "text": {
+    "vi": "Vằn trắng giúp okapi lẫn vào những vệt nắng trong rừng. Lưỡi nó dài đủ để tự liếm tai.",
+    "en": "White stripes hide the okapi among the streaks of sunlight. Its tongue is long enough to lick its own ears."
+   }
+  },
+  {
+   "id": "monarch",
+   "kind": "found",
+   "title": {
+    "vi": "Rừng bướm vua · Michoacán, Mexico",
+    "en": "Monarch butterfly forest · Michoacán, Mexico"
+   },
+   "text": {
+    "vi": "Bướm vua bay hơn 4.000 km từ Canada và Hoa Kỳ xuống đây. Chuyến trở lại phải qua mấy thế hệ mới xong.",
+    "en": "Monarchs fly over 4,000 km here from Canada and the USA. The way back takes several generations."
+   }
+  }
+ ]
+}

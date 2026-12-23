@@ -6742,6 +6742,10 @@ const vi = {
         "Chip Tìm Đồ Bằng Tiếng Anh",
     "edu.subject.language":
         "Ngoại ngữ",
+    "owngame.g9k-earth-pin.title":
+        "Chip Thả Ghim Trái Đất",
+    "edu.subject.geography":
+        "Địa lý",
 };
 
 export type TranslationKey = keyof typeof vi;

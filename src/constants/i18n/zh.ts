@@ -6740,6 +6740,10 @@ const zh: Catalogue = {
         "Chip 找物学英语",
     "edu.subject.language":
         "外语",
+    "owngame.g9k-earth-pin.title":
+        "Chip 地球插针",
+    "edu.subject.geography":
+        "地理",
 };
 
 export default zh;
