@@ -6710,8 +6710,6 @@ const ko: Catalogue = {
         "{game}: {line} 누르면 바로 플레이 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip, 도시에 불을 밝혀라",
-    "edu.subject.physics":
-        "물리",
 };
 
 export default ko;

@@ -6710,8 +6710,6 @@ const ja: Catalogue = {
         "「{game}」：{line}タップですぐ遊べます 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip と街のあかり",
-    "edu.subject.physics":
-        "物理",
 };
 
 export default ja;

@@ -6710,8 +6710,6 @@ const ar: Catalogue = {
         "{game}: {line} اضغط والعب 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip يضيء المدينة",
-    "edu.subject.physics":
-        "الفيزياء",
 };
 
 export default ar;
