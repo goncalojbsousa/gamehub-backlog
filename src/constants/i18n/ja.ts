@@ -6756,6 +6756,12 @@ const ja: Catalogue = {
         "Chipの音楽会",
     "edu.subject.music":
         "音楽",
+    "owngame.g9k-winter-bells.title":
+        "Chip と冬の夜のベル",
+    "owngame.g9k-english-hunt.title":
+        "Chip の英語さがし",
+    "edu.subject.language":
+        "外国語",
 };
 
 export default ja;

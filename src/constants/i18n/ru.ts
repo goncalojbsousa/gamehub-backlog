@@ -6756,6 +6756,12 @@ const ru: Catalogue = {
         "Концерт Chip",
     "edu.subject.music":
         "Музыка",
+    "owngame.g9k-winter-bells.title":
+        "Chip звонит в зимние колокольчики",
+    "owngame.g9k-english-hunt.title":
+        "Chip ищет по-английски",
+    "edu.subject.language":
+        "Языки",
 };
 
 export default ru;

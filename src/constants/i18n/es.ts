@@ -6756,6 +6756,12 @@ const es: Catalogue = {
         "El concierto de Chip",
     "edu.subject.music":
         "Música",
+    "owngame.g9k-winter-bells.title":
+        "Chip toca las campanas de invierno",
+    "owngame.g9k-english-hunt.title":
+        "Chip busca en inglés",
+    "edu.subject.language":
+        "Idiomas",
 };
 
 export default es;
