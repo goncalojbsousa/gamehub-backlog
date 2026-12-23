@@ -3,7 +3,7 @@ import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
 import { minAge } from '@/src/data/age-ratings';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
-import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
+import { OWN_TOGETHER_IDS, TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { nearGames, soonFor, subjectGames, subjectOf, type Subject } from '@/src/lib/learn/subjects';
 import { ASK_VALUES, askValues, foldAsk, readAsk, without, type Ask, type AskValue, type Genre, type Skill } from './ask';
@@ -129,7 +129,7 @@ const KID_FRIENDLY: PlayComboCategoryId[] = ['memory', 'quiz', 'puzzle', 'girls'
 const KID_DEFAULT_AGE = 7;
 
 const words = (title: string) => ` ${foldAsk(title)} `;
-const forTwo = (g: PlayComboGame) => TOGETHER_IDS.includes(g.id) || /\b(2|two)[ -]?players?\b/i.test(g.title);
+const forTwo = (g: PlayComboGame) => OWN_TOGETHER_IDS.includes(g.id) || TOGETHER_IDS.includes(g.id) || /\b(2|two)[ -]?players?\b/i.test(g.title);
 
 /**
  * Picks for a question. Games that meet more of what was asked come first,
@@ -169,7 +169,7 @@ export function answerRead(read: Ask, { hidden = [], ratings = {}, anyway = fals
     const soloOnly = values.every((v) => v === 'company.solo') && !read.rest;
     const hiddenSet = new Set(hidden);
     const ageCap = read.company === 'kid' ? (read.age ?? KID_DEFAULT_AGE) : 12;
-    const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number; direct: number }> = [];
+    const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number; direct: number; turn: number }> = [];
 
     playComboGames.forEach((game, order) => {
         if (hiddenSet.has(game.id)) return;
@@ -208,11 +208,21 @@ export function answerRead(read: Ask, { hidden = [], ratings = {}, anyway = fals
         // "Một mình" alone narrows nothing (almost every game plays solo): the
         // selection's own order answers, best first.
         if (!why.length && !soloOnly) return;
-        scored.push({ game, why, score, order, direct });
+        scored.push({ game, why, score, order, direct, turn: 0 });
     });
 
+    // Two on one device: among equal matches, our own games and the publishers' take turns, so both are seen.
+    if (read.company === 'two') {
+        const seen = new Map<string, number>();
+        for (const s of scored) {
+            const key = [s.direct, s.why.length, s.score, OWN_TOGETHER_IDS.includes(s.game.id)].join('|');
+            s.turn = seen.get(key) ?? 0;
+            seen.set(key, s.turn + 1);
+        }
+    }
+
     // A game of the kind asked beats a stand-in (an action game for "bắn súng").
-    scored.sort((a, b) => b.direct - a.direct || b.why.length - a.why.length || b.score - a.score || a.order - b.order);
+    scored.sort((a, b) => b.direct - a.direct || b.why.length - a.why.length || b.score - a.score || a.turn - b.turn || a.order - b.order);
     const chosen = genres.length > 1 ? takeTurns(scored, genres.map(stand)) : scored.slice(0, FINDER_PICKS);
     answer.picks = chosen.map(({ game, why }) => ({ game: { ...game, description: '' }, why }));
     answer.missing = genres

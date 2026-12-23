@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { cutByNavigation } from './lib/nav-cut.mjs';
 
 const L = createRequire(import.meta.url)('../../public/g/molecule-lab/core.js');
 const SHOTS = process.env.NOTE_SHOTS || '';
@@ -18,17 +19,11 @@ const SIZES = [
 /** Someone who has built five substances: every atom is on the tray. */
 const STATE = L.fresh(); for (const m of ['H2O', 'H2', 'O2', 'CO2', 'CH4']) L.build(STATE, m); while (L.finishTask(STATE)); L.solve(STATE, 'fes', [1, 1, 1]);
 
-/**
- * WebKit reports a fetch cut short by a page change (the test goes from the game to the notebook) as a page
- * error, though the app catches it; news.test.mjs filters the same way. Only the guest's register and sync calls.
- */
-const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
-
 async function start(browser, size) {
     const context = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, deviceScaleFactor: SHOTS ? 2 : 1, locale: 'vi-VN', serviceWorkers: 'block' });
     const page = await context.newPage(), errors = [];
     page.setDefaultTimeout(15_000);
-    page.on('pageerror', (e) => { if (!cutByNavigation.test(e.message)) errors.push(e.message); });
+    page.on('pageerror', (e) => { if (!cutByNavigation(e.message, { api: /player\/(register|sync)/ })) errors.push(e.message); });
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
     await page.addInitScript((s) => { if (!localStorage.getItem('g9k_molecule_lab_v1')) localStorage.setItem('g9k_molecule_lab_v1', s); }, JSON.stringify(STATE));

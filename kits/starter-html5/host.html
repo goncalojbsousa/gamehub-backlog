@@ -56,7 +56,7 @@
             'use strict';
             var frame = document.getElementById('game');
             var log = document.getElementById('log');
-            var seen, playing, orderOk;
+            var seen, playing, orderOk, saved = null, before = null;
             function mark(name, ok) {
                 var li = document.querySelector('[data-check="' + name + '"]');
                 li.classList.toggle('ok', ok === true);
@@ -104,6 +104,23 @@
                 }
                 if (type === 'error') { seen.errors++; mark('errors', false); return write('error  ' + m.kind, true); }
                 if (type === 'learn') return write('learn  ' + m.id);
+                // Bản lưu: giữ trong trang này tới khi đóng, để bấm "Tải lại game" và xem game vào đúng chỗ cũ.
+                // Saves: kept in this page until it closes, so "Reload" shows whether the game comes back to the same place.
+                if (type === 'load') {
+                    if (saved === null && m.old) saved = m.old.state;
+                    frame.contentWindow.postMessage({ type: 'g9k:loaded', kept: true, state: saved, previous: before !== null }, '*');
+                    return write('load  → ' + (saved === null ? 'null' : saved.length + ' ký tự · characters'));
+                }
+                if (type === 'save') {
+                    if (m.restart) before = saved;
+                    saved = m.state;
+                    return write('save  ' + saved.length + ' ký tự · characters' + (m.progress === undefined ? '' : ', progress=' + m.progress) + (m.restart ? ', restart' : ''));
+                }
+                if (type === 'restore') {
+                    var swap = saved; saved = before; before = swap;
+                    frame.contentWindow.postMessage({ type: 'g9k:loaded', kept: true, state: saved, previous: before !== null }, '*');
+                    return write('restore');
+                }
                 write(type);
             });
             // ?lang=en của trang này được chuyển cho game / this page's ?lang=en is passed on to the game.

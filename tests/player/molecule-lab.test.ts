@@ -75,7 +75,8 @@ test('no network, no outside address, nothing for sale, nothing left to chance, 
 test('one round per session: it starts with the first thing done and ends with one whole score', () => {
     const js = read(DIR + 'game.js');
     assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1);
-    assert.equal(js.match(/G9K\.roundEnd\(/g)?.length, 1);
+    assert.equal(js.match(/G9K\.roundEnd\([^)]/g)?.length, 1, 'one place sends a score');
+    assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1, 'starting over closes an open round without one');
     assert.match(js, /inRound = false; G9K\.roundEnd\(out\.score\);/);
     assert.match(js, /G9K\.ready\(\)/);
     assert.match(js, /if \(document\.hidden\) \{ last = 0; return; \}/, 'stops with the tab');

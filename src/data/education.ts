@@ -5,7 +5,7 @@
  * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
  * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
  */
-export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math', 'music', 'language'] as const;
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math', 'music', 'language', 'geography'] as const;
 export type EduSubject = (typeof EDU_SUBJECTS)[number];
 
 export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
@@ -24,6 +24,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     music: ['g9k-music-hall', 'robot-band', 'jump-in-rhythm-to-the-hit-cat-disco'],
     // English words: hearing and finding them, then spelling them.
     language: ['g9k-english-hunt', 'my-100-first-words', 'picturewords', 'bee-english'],
+    // Real places, climates and animals on a world map (doc 106); flags of countries.
+    geography: ['g9k-earth-pin', 'kobadoo-flags', 'flags-maniac'],
 };
 
 /** Astronomy has no game on the shelf yet: its chip opens the orbit lab of the Solar System journey. */

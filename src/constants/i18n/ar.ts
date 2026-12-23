@@ -6764,6 +6764,10 @@ const ar: Catalogue = {
         "Chip يبحث بالإنجليزية",
     "edu.subject.language":
         "اللغات",
+    "owngame.g9k-earth-pin.title":
+        "Chip يثبّت الدبوس على الأرض",
+    "edu.subject.geography":
+        "الجغرافيا",
 };
 
 export default ar;

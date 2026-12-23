@@ -26,7 +26,7 @@ Game nào được xếp vào một môn ở trang Game giáo dục (`src/data/e
 
 | Môn | Kho lúc 24/12/2026 |
 | --- | --- |
-| Tiếng Anh, toán, vật lý, hoá học, sinh học, cơ thể người, địa lý, âm nhạc, năng lượng | Có game đúng môn. Địa lý mới có hai game lá cờ, vật lý và năng lượng mới có Chip Thắp Sáng Thành Phố |
+| Tiếng Anh, toán, vật lý, hoá học, sinh học, cơ thể người, địa lý, âm nhạc, năng lượng | Có game đúng môn. Vật lý và năng lượng mới có Chip Thắp Sáng Thành Phố |
 | Lịch sử, lập trình, thiên văn | Chưa có. Chip nói thật và đưa game gần nhất, ghi "Gần với môn này" |
 
 **"Sắp có"** chỉ hiện khi mã game chưa nằm trong kho. Ngày game lên kệ, dòng này tự mất và game tự đứng đầu môn: đã thấy thật khi Chip Chia Phần và Chip Đoán Con Gì vào `main` (#369). Không ghi ngày ra mắt.
@@ -60,6 +60,6 @@ Thẻ ở lộ trình và ở đầu `/me/notebook`. Người chơi tự kể tr
 
 ## 7. Còn lại
 
-1. Mới có bốn game có mục sổ tay (Ghép Phân Tử, Hoà Nhạc, Tìm Đồ Bằng Tiếng Anh, Thắp Sáng Thành Phố), nên các game khác chưa có gì để ôn. Game mới có `notes.js` thì phải chạy `node --import tsx tools/learn/build-notes.mts`.
+1. Mới có năm game có mục sổ tay (Ghép Phân Tử, Hoà Nhạc, Tìm Đồ Bằng Tiếng Anh, Thắp Sáng Thành Phố, Thả Ghim Trái Đất), nên các game khác chưa có gì để ôn. Game mới có `notes.js` thì phải chạy `node --import tsx tools/learn/build-notes.mts`.
 2. Mười bản dịch ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 3. Tám câu mục tiêu chưa có giáo viên xem.

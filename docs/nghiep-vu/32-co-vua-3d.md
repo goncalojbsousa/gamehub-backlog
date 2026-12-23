@@ -35,6 +35,7 @@ Số liệu:
 ## 2. Luật và cách chơi
 
 - Luật cờ vua đầy đủ: nhập thành, bắt tốt qua đường, phong cấp (chọn ♕♖♗♘), chiếu hết, hết nước đi (hoà), không đủ quân chiếu hết, luật 50 nước, lặp lại 3 lần.
+- Từ 23/12/2026 có thêm **2 người cùng máy** (`98-hai-nguoi-cung-may.md`). Các dòng dưới là khi chơi với máy.
 - Người chơi cầm quân trắng, đi trước. Chọn mức máy trước ván: **Dễ, Vừa, Khó**.
 - **Chạm/nhấp** một quân để chọn: chấm xanh bạc hà là nước đi được, vòng san hô là nước ăn quân. Chạm ô đích để đi.
 - **Kéo** trên bàn để xoay góc nhìn (giới hạn để bàn luôn dễ đọc). Bàn phím: phím mũi tên dời ô, Enter để chọn/đi.

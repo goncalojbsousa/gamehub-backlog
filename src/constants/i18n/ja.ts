@@ -6764,6 +6764,10 @@ const ja: Catalogue = {
         "Chip の英語さがし",
     "edu.subject.language":
         "外国語",
+    "owngame.g9k-earth-pin.title":
+        "Chip の地球ピン",
+    "edu.subject.geography":
+        "地理",
 };
 
 export default ja;
