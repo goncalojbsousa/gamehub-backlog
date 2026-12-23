@@ -6744,6 +6744,8 @@ const fr: Catalogue = {
         "Chip a écrit le guide complet ici !",
     "news.contents":
         "Dans cet article",
+    "owngame.g9k-river-detective.title":
+        "Chip, détective de la rivière",
 };
 
 export default fr;

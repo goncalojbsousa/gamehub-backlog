@@ -44,10 +44,6 @@ const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 /** The covers on the launch picture: a wall of the first twelve games. */
 const wall = NEWS.filter((n) => n.game).slice(0, 12).map((n) => `<img src="${cover(pictureName(n))}">`).join('');
 
-/** Covers that already show Chip where the share picture keeps him, and those with him on the left edge, cut away. */
-const CHIP_ON_COVER = new Set(['g9k-heart-beat', 'g9k-organ-tank']);
-const CHIP_LEFT = new Set(['g9k-immune-team', 'g9k-cell-patrol']);
-
 const browser = await chromium.launch();
 async function draw(width, height, html) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
@@ -62,9 +58,9 @@ for (const n of todo) {
     for (const [lang, words, label] of [['vi', n.vi, 'Tin của Chip'], ['en', n.en, 'Chip’s News']]) {
         const { title } = words;
         const art = n.game
-            ? `<img src="${cover(pictureName(n))}" style="position:absolute;right:0;top:0;width:700px;height:630px;object-fit:cover;object-position:${CHIP_LEFT.has(n.game) ? 100 : 50}% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 34%)">`
+            ? `<img src="${cover(pictureName(n))}" style="position:absolute;right:0;top:0;width:700px;height:630px;object-fit:cover;object-position:${n.chipOnCover === 'left' ? 100 : 50}% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 34%)">`
             : `<div class="w" style="position:absolute;right:-30px;top:-20px;width:720px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;transform:rotate(4deg);-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 34%)"><style>.w>img{width:100%;border-radius:14px}</style>${wall}</div>`;
-        const fox = CHIP_ON_COVER.has(n.game) ? '' : `<img src="${chip(n.game ? 'point' : 'wave')}" style="position:absolute;right:16px;bottom:-14px;height:${n.game ? 270 : 420}px;filter:drop-shadow(0 6px 14px #0009)">`;
+        const fox = n.chipOnCover === 'shown' ? '' : `<img src="${chip(n.game ? 'point' : 'wave')}" style="position:absolute;right:16px;bottom:-14px;height:${n.game ? 270 : 420}px;filter:drop-shadow(0 6px 14px #0009)">`;
         const html = `${art}${fox}
 <div style="position:absolute;left:52px;top:46px;bottom:46px;width:520px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;align-items:center;gap:20px"><img src="${logo}" style="height:58px"><span style="font-size:26px;color:#FDE68A">${label}</span></div>

@@ -6744,6 +6744,8 @@ const ru: Catalogue = {
         "Chip написал полный гайд вот здесь!",
     "news.contents":
         "В этой статье",
+    "owngame.g9k-river-detective.title":
+        "Chip — речной детектив",
 };
 
 export default ru;

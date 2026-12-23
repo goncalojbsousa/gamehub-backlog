@@ -4,7 +4,7 @@ Chủ dự án, 23/12/2026: cần một trang tin để Chip viết hướng d�
 
 Cùng ngày, chủ dự án đổi cách làm: nghiên cứu bố cục các cổng game trước, làm khuôn và 2–3 bài mẫu, **dừng để duyệt**, rồi nhiều phiên mới viết các bài còn lại.
 
-Trạng thái: khuôn và 3 bài mẫu xong, **chờ chủ dự án duyệt ảnh**. Không có migration.
+Trạng thái: khuôn, bài ra mắt và 3 bài mẫu xong, **chờ chủ dự án duyệt ảnh**. Không có migration.
 
 ## 1. Học gì từ các cổng game
 
@@ -21,7 +21,7 @@ Xem ngày 23/12/2026. Chỉ tham khảo bố cục, không chép hình hay chữ
 
 **Bị chặn mạng, chưa xem được:** store.steampowered.com, itch.io, kongregate.com, developer.crazygames.com, docs.crazygames.com, ign.com, gamesradar.com, polygon.com, pockettactics.com.
 
-Chưa làm ảnh động: ảnh tĩnh nhẹ hơn và đủ rõ cho hai game mẫu.
+Chưa làm ảnh động: ảnh tĩnh nhẹ hơn và đủ rõ cho ba game mẫu.
 
 ## 2. Trang và đường dẫn
 
@@ -54,7 +54,7 @@ Game đã có bài đăng thì dưới khung game có Chip chỉ tay vào nút *
 
 1. Tạo `src/data/news/<tên ảnh bìa của game>-guide.ts`, chép khuôn từ `molecule-lab-guide.ts`. Tên file là địa chỉ bài.
 2. Chụp game ở 1440×900, để ảnh trong `docs/`, ghi vào `shots` (ảnh nguồn, ô vuông cần cắt, chú thích). Ảnh đầu đứng cạnh Cách chơi; thêm hai ảnh nữa thì đẹp.
-3. Chạy `node --import tsx tools/news/build-images.mjs <slug>` để có ảnh trong game và ảnh chia sẻ.
+3. Chạy `node --import tsx tools/news/build-images.mjs <slug>` để có ảnh trong game và ảnh chia sẻ. Ảnh bìa đã có Chip thì đặt `chipOnCover`, kẻo ảnh chia sẻ có hai Chip.
 4. Chạy `node tools/news/list.cjs && node --import tsx --test tests/player/news.test.ts`.
 5. Chưa duyệt thì để `draft: true`: test vẫn kiểm, trang không hiện. Duyệt xong thì xoá dòng đó.
 
@@ -73,12 +73,12 @@ Test tự kiểm: game có thật, link Chơi ngay đúng, đủ ảnh, ảnh ch
 
 ## 6. Tình trạng các bài
 
-- **Đăng (3 bài mẫu):** Chip ra mắt Tin của Chip, Chip Và Đội Bạch Cầu, Chip Ghép Phân Tử.
+- **Đăng (bài ra mắt và 3 bài mẫu):** Chip ra mắt Tin của Chip, Chip Thám Tử Qua Sông, Chip Và Đội Bạch Cầu, Chip Ghép Phân Tử.
 - **Bản nháp, `draft: true` (10 bài):** viết xong trước khi có yêu cầu dừng, giữ lại để khỏi làm hai lần: Chip Tuần Tra Tế Bào, Chip Và Xe Tăng Tí Hon, Chip Nối Mạch Carbon, Chip Du Lịch Trong Bụng, Chip Trồng Vườn Đậu, Chip Chăm Ruộng Lúa, Chip Hoà Cùng Nhịp Đập, Chip Nối Đường Thần Kinh, Chip Thăm Tế Bào Lá, Chip Soi Giọt Nước Màu. Mỗi bài mới có một ảnh trong game.
-- **Chưa viết:** Tính nhẩm 60 giây, Ghép số 2048, Xe ủi tuyết, Đấu pháo tuyết, Mê cung Giáng Sinh, Xây tháp, Bắn sao trong vòng tròn, Sudoku 4 mức, Ô ăn quan, Cờ caro, Cờ vua 3D, Cờ vua Thang Đấu, Dò mìn, Gấp chuỗi, Chip Giao Hàng, Chip Taxi Xếp Xe, Chip Tô Rừng, Chip Tranh Ô Số. Thêm Chip Thám Tử Qua Sông khi game đó được gộp.
+- **Chưa viết:** Tính nhẩm 60 giây, Ghép số 2048, Xe ủi tuyết, Đấu pháo tuyết, Mê cung Giáng Sinh, Xây tháp, Bắn sao trong vòng tròn, Sudoku 4 mức, Ô ăn quan, Cờ caro, Cờ vua 3D, Cờ vua Thang Đấu, Dò mìn, Gấp chuỗi, Chip Giao Hàng, Chip Taxi Xếp Xe, Chip Tô Rừng, Chip Tranh Ô Số.
 
 Cách chơi viết sau khi mở từng game bằng Playwright ngày 23/12/2026. Phần sau vài phút đầu dựa vào tài liệu của game và ảnh có sẵn, chưa chơi tay tới cuối. Thời gian chơi là ước lượng từ số đo của người chơi máy, nới thêm cho người thật.
 
 ## 7. Kiểm tra
 
-`tests/player/news.test.ts`, `tests/mobile/news.test.mjs`, hạn mức JS trong `tools/perf/budget.mjs`. Ảnh duyệt: `docs/screenshots/chip-news/`, chụp lại bằng `NEWS_SHOTS=<thư mục> node --test tests/mobile/news.test.mjs`. `list-later-1440x900.webp` cho thấy trang danh sách khi có đủ 13 bài.
+`tests/player/news.test.ts`, `tests/mobile/news.test.mjs`, hạn mức JS trong `tools/perf/budget.mjs`. Ảnh duyệt: `docs/screenshots/chip-news/`, chụp lại bằng `NEWS_SHOTS=<thư mục> node --test tests/mobile/news.test.mjs`. `list-later-1440x900.webp` cho thấy trang danh sách khi có hơn mười bài.

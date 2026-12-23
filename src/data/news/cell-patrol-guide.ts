@@ -6,6 +6,7 @@ const article: NewsArticle = {
     topic: 'body',
     date: '2026-12-23T10:12',
     twoPlayers: true,
+    chipOnCover: 'left',
     shots: [
         {
             from: 'docs/nghiep-vu/anh/cell-patrol/3-boss-3-stopper-1440x900.webp',

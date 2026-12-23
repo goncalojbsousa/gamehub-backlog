@@ -6744,6 +6744,8 @@ const ar: Catalogue = {
         "كتب Chip الدليل الكامل هنا!",
     "news.contents":
         "في هذا المقال",
+    "owngame.g9k-river-detective.title":
+        "Chip محقّق النهر",
 };
 
 export default ar;

@@ -6744,6 +6744,8 @@ const ja: Catalogue = {
         "Chipがくわしい遊び方を書いたよ！",
     "news.contents":
         "この記事の内容",
+    "owngame.g9k-river-detective.title":
+        "Chip は川の名探偵",
 };
 
 export default ja;

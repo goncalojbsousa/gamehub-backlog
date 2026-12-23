@@ -5,6 +5,7 @@ const article: NewsArticle = {
     topic: 'body',
     date: '2026-12-23T10:10',
     twoPlayers: true,
+    chipOnCover: 'left',
     shots: [
         {
             from: 'docs/nghiep-vu/anh/immune-team/3-colony-1440x900.webp',

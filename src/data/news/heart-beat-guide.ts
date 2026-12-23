@@ -5,6 +5,7 @@ const article: NewsArticle = {
     game: 'g9k-heart-beat',
     topic: 'body',
     date: '2026-12-23T10:05',
+    chipOnCover: 'shown',
     shots: [
         {
             from: 'docs/nghiep-vu/anh/heart-beat/2-middle-1440x900-vi.webp',

@@ -6,6 +6,7 @@ const article: NewsArticle = {
     topic: 'body',
     date: '2026-12-23T10:11',
     twoPlayers: true,
+    chipOnCover: 'shown',
     shots: [
         {
             from: 'docs/nghiep-vu/anh/organ-tank/3-play-stomach-1440x900.webp',

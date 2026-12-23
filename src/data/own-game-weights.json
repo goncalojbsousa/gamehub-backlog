@@ -208,5 +208,11 @@
         "webgl": false,
         "fps": 36,
         "slow": 1
+    },
+    "g9k-river-detective": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
     }
 }

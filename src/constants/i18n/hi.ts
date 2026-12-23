@@ -6744,6 +6744,8 @@ const hi: Catalogue = {
         "Chip ने पूरी गाइड यहीं लिखी है!",
     "news.contents":
         "इस लेख में",
+    "owngame.g9k-river-detective.title":
+        "Chip, नदी का जासूस",
 };
 
 export default hi;

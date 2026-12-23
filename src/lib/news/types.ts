@@ -48,6 +48,11 @@ export interface NewsArticle {
     date: string;
     /** The game can also be played by two people on one device. */
     twoPlayers?: boolean;
+    /**
+     * The game's cover already shows Chip. 'shown': the share picture adds no second one.
+     * 'left': he is on the left edge, cut away, and the usual Chip is added.
+     */
+    chipOnCover?: 'shown' | 'left';
     /** The first stands beside the steps, the others in a row under them. */
     shots: NewsShot[];
     vi: NewsText;

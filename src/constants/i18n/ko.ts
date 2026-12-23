@@ -6744,6 +6744,8 @@ const ko: Catalogue = {
         "Chip이 자세한 방법을 여기에 써 두었어요!",
     "news.contents":
         "이 글의 내용",
+    "owngame.g9k-river-detective.title":
+        "Chip, 강 건너기 탐정",
 };
 
 export default ko;

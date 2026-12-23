@@ -6746,6 +6746,8 @@ const vi = {
         "Chip viết cách chơi đầy đủ ở đây nè!",
     "news.contents":
         "Trong bài",
+    "owngame.g9k-river-detective.title":
+        "Chip Thám Tử Qua Sông",
 };
 
 export type TranslationKey = keyof typeof vi;
