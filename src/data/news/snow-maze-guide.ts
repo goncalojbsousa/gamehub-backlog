@@ -55,6 +55,10 @@ const article: NewsArticle = {
         who: 'Bạn nhỏ đang tập đọc rất hợp với những màn đầu. Hai màn cuối đủ rộng cho cả người lớn.',
         time: 'Khoảng 5–8 phút cho cả sáu màn.',
         dare: 'Bạn có qua hết sáu màn mà không cần gợi ý lần nào không?',
+        share: {
+            question: 'Bạn có nhận ra ngõ cụt trước khi rẽ vào không',
+            topic: 'cách ghép chữ thành từ',
+        },
     },
     en: {
         title: 'Christmas Maze: guide the penguin to the tree',
@@ -87,6 +91,10 @@ const article: NewsArticle = {
         who: 'The first levels suit children who are learning to read. The last two are big enough for grown-ups.',
         time: 'About 5–8 minutes for all six levels.',
         dare: 'Can you finish all six levels without a single hint?',
+        share: {
+            question: 'Can you spot a dead end before you turn into it',
+            topic: 'how letters make a word',
+        },
     },
     cards: {
         zh: '带小企鹅穿过雪地迷宫，沿路捡字母拼成节日单词，再走到圣诞树下。共 6 关。',

@@ -55,6 +55,11 @@ const article: NewsArticle = {
         who: 'Từ các bạn tiểu học chơi cùng bố mẹ tới các bạn học Khoa học tự nhiên lớp 8.',
         time: 'Khoảng 10–15 phút một bữa. Game tự lưu trên máy.',
         dare: 'Miếng cơm đi đâu sau khi nuốt? Chip vừa đi theo xong, giờ tới bạn!',
+        share: {
+            question: 'Miếng cơm bạn vừa nuốt giờ đang ở đâu',
+            topic: 'đường đi của miếng cơm trong bụng',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Hình vẽ và luật chơi đã đơn giản hoá. Game là kiến thức phổ thông, không phải lời khuyên y tế.',
     },
     en: {
@@ -88,6 +93,11 @@ const article: NewsArticle = {
         who: 'From primary school children playing with a parent to students learning about digestion.',
         time: 'About 10–15 minutes a meal. The game saves on your device.',
         dare: 'Where does a bite go after you swallow? Chip just followed one. Your turn!',
+        share: {
+            question: 'Where is the bite of rice you just swallowed',
+            topic: 'where a bite of food goes',
+            subject: 'science',
+        },
         note: 'Pictures and rules are simplified. This is general knowledge, not medical advice.',
     },
     cards: {

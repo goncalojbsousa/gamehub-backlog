@@ -55,6 +55,9 @@ const article: NewsArticle = {
         who: 'Ai cũng chơi được, chỉ cần một ngón tay. Hợp lúc chờ xe hay giữa hai việc.',
         time: 'Khoảng 1–3 phút một lượt.',
         dare: 'Chip từng có mười tầng hoàn hảo liên tiếp. Bạn được mấy tầng?',
+        share: {
+            question: 'Bạn xếp được mấy tầng nhà trước khi tháp đổ',
+        },
     },
     en: {
         title: 'Tower Stack: drop at the right moment, build to the sky',
@@ -87,6 +90,9 @@ const article: NewsArticle = {
         who: 'Everybody: one finger is all you need. Good while waiting for the bus or between two chores.',
         time: 'About 1–3 minutes a round.',
         dare: 'Chip once had ten perfect floors in a row. How many can you get?',
+        share: {
+            question: 'How many floors can you stack before the tower falls',
+        },
     },
     cards: {
         zh: '点一下放下一层楼。看准吊车摆动的时机，把楼叠得又齐又高。',

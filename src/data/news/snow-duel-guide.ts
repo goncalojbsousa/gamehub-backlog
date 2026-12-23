@@ -55,6 +55,10 @@ const article: NewsArticle = {
         who: 'Từ bạn nhỏ biết chỉnh số tới ông bà. Chế độ hai người chung máy hợp lúc cả nhà ngồi quây quần.',
         time: 'Vài phút một ván.',
         dare: 'Chip thắng máy mức Dễ sau bốn cú ném. Bạn cần mấy cú?',
+        share: {
+            question: 'Gió đang thổi, bạn chỉnh góc nào để ném trúng qua đồi',
+            topic: 'góc ném và sức gió',
+        },
     },
     en: {
         title: 'Snowball Duel: read the angle, read the wind, throw!',
@@ -86,6 +90,10 @@ const article: NewsArticle = {
         who: 'From children who can adjust a number to grandparents. Two players on one device is lovely when the family is together.',
         time: 'A few minutes a game.',
         dare: 'Chip beat the CPU on Easy in four throws. How many do you need?',
+        share: {
+            question: 'With the wind blowing, which angle hits across the hills',
+            topic: 'throwing angles and wind',
+        },
     },
     cards: {
         zh: '两个雪人隔着山谷打雪仗：看角度、看风向，六种扔法任你选。可两人同机玩。',

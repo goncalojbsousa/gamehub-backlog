@@ -57,6 +57,10 @@ const article: NewsArticle = {
         who: 'Bạn thích lái xe và ngắm phố. Bạn nhỏ chơi được, nhớ dừng đèn đỏ như ngoài đường nhé.',
         time: 'Khoảng 2 phút một màn.',
         dare: 'Màn 1, Chip giao đủ bốn kiện, không vé phạt nào, được 5.246 điểm. Tới lượt bạn cầm lái!',
+        share: {
+            question: 'Bạn có giao đủ bốn kiện hàng mà không bị vé phạt nào không',
+            topic: 'việc dừng đèn đỏ và đi đúng làn đường',
+        },
     },
     en: {
         title: 'Chip Courier: drive by the canals and hit the bullseye',
@@ -90,6 +94,10 @@ const article: NewsArticle = {
         who: 'Anyone who likes driving and looking at a pretty town. Fine for children: stop at red lights, just like on a real street.',
         time: 'About 2 minutes a stage.',
         dare: 'In stage 1 I delivered all four parcels with no ticket and got 5,246 points. Your turn at the wheel!',
+        share: {
+            question: 'Can you deliver all four parcels without a single ticket',
+            topic: 'stopping at red lights and keeping to the right lane',
+        },
     },
     cards: {
         zh: '和 Chip 一起开车穿过运河小镇，红灯停，把包裹投进金色圆圈。',

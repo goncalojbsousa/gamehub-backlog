@@ -56,6 +56,11 @@ const article: NewsArticle = {
         who: 'Các bạn đã học bảng nhân, và cả người lớn muốn khởi động đầu óc buổi sáng.',
         time: 'Mỗi lượt 60 giây, đó là luật của game. Chơi một lượt rồi nghỉ cũng vui.',
         dare: 'Chip giữ được chuỗi ×5 rồi. Bạn thử xem mình nối được bao nhiêu câu liền nhé?',
+        share: {
+            question: '9 cái bánh, mỗi cái 8 nghìn: bạn tính nhẩm mất mấy giây',
+            topic: 'các mẹo tính nhẩm',
+            subject: 'Toán',
+        },
     },
     en: {
         title: '60-Second Maths: Chip’s shortcuts for sums in your head',
@@ -89,6 +94,11 @@ const article: NewsArticle = {
         who: 'Children who know their times tables, and grown-ups who want a morning warm-up.',
         time: 'A round is 60 seconds, that is the rule of the game. One round and a rest is fun too.',
         dare: 'I kept a ×5 streak going. How many can you get right in a row?',
+        share: {
+            question: '9 buns at 8 coins each: how fast can you do it in your head',
+            topic: 'mental maths shortcuts',
+            subject: 'maths',
+        },
     },
     cards: {
         zh: '先看个位数，凑整再补回，把除法读成乘法。Chip 的心算小窍门。',
