@@ -3,7 +3,7 @@
 import { prisma } from '@/src/lib/prisma';
 import { auth } from '@/src/lib/auth/authConfig';
 import { redirect } from 'next/navigation';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 interface Props {
   params: Promise<{ id: string }>

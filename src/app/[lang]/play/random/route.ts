@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { langParam } from '@/src/lib/seo/meta';
 import { pickSome } from '@/src/lib/catalog/random-pool';

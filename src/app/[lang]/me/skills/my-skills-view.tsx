@@ -15,7 +15,8 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { SKILL_PLAN_TERMS, recentWeeks, type SkillReport, type SkillSeries } from '@/src/lib/player/skillMeta';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
+import { ownGames } from '@/src/data/own-games';
 import { SKILL_START_GAME } from '@/src/data/own-game-picks';
 import type { TranslationKey } from '@/src/constants/translations';
 

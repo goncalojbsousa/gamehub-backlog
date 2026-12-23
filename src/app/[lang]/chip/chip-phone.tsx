@@ -18,7 +18,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { vnDay } from '@/src/lib/player/ids';
 import { readRecentlyPlayed } from '@/src/lib/recentlyPlayed';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import { gameTitle } from '@/src/data/playcombo';
 import { useReducedMotion } from '@/src/components/season/use-season';
 import { Mascot } from '@/src/components/chat/mascot';
@@ -45,7 +45,6 @@ type Item =
     | { k: 'same'; n: number; choice: ChipChoice };
 
 const gameOf = (n: number) => CHIP_DAYS[n - 1]?.game;
-const ownGame = (id: string | undefined) => ownGames.find((g) => g.id === id);
 
 /** The messages of day `n`, as far as the state goes (all of them once it is answered). */
 function dayItems(n: number, c: ChipCopy, state: ChipState, gameName: (id: string) => string): Item[] {
@@ -75,7 +74,8 @@ function dayItems(n: number, c: ChipCopy, state: ChipState, gameName: (id: strin
 /** How long Chip "types" before a message: longer for longer messages, never long. */
 const typingTime = (item: Item | undefined) => (item?.k === 'bot' ? Math.min(1800, 450 + item.text.length * 16) : 300);
 
-export function ChipPhone() {
+/** covers: the picture of each mission's game, sent by the page so this file does not load the whole list of own games. */
+export function ChipPhone({ covers }: { covers: Readonly<Record<string, string>> }) {
     const c = useChipCopy();
     const { t } = useLanguage();
     const player = useOptionalPlayer();
@@ -87,10 +87,7 @@ export function ChipPhone() {
     const [shown, setShown] = useState(0);
     const endRef = useRef<HTMLDivElement>(null);
 
-    const gameName = useCallback((id: string) => {
-        const g = ownGame(id);
-        return g ? gameTitle(g, t) : id;
-    }, [t]);
+    const gameName = useCallback((id: string) => gameTitle({ id, title: id }, t), [t]);
 
     useEffect(() => {
         const day = vnDay();
@@ -185,10 +182,10 @@ export function ChipPhone() {
                         {state === null ? <TypingRow label={c.typing} /> : null}
                         {state
                             ? pastDays.map((n) => (
-                                  <ItemsView key={n} items={dayItems(n, c, state, gameName)} c={c} state={state} gameName={gameName} onChoose={choose} />
+                                  <ItemsView covers={covers} key={n} items={dayItems(n, c, state, gameName)} c={c} state={state} gameName={gameName} onChoose={choose} />
                               ))
                             : null}
-                        {state && live ? <ItemsView items={liveItems.slice(0, shown + (liveItems[shown]?.k === 'choices' ? 1 : 0))} c={c} state={state} gameName={gameName} onChoose={choose} /> : null}
+                        {state && live ? <ItemsView covers={covers} items={liveItems.slice(0, shown + (liveItems[shown]?.k === 'choices' ? 1 : 0))} c={c} state={state} gameName={gameName} onChoose={choose} /> : null}
                         {pending && shown > 0 && !reduced ? <TypingRow label={c.typing} /> : null}
 
                         {state && status && !pending && (live === null || shown >= liveItems.length) ? <EndNote c={c} status={status} /> : null}
@@ -234,12 +231,14 @@ export function ChipPhone() {
 }
 
 function ItemsView({
+    covers,
     items,
     c,
     state,
     gameName,
     onChoose,
 }: {
+    covers: Readonly<Record<string, string>>;
     items: Item[];
     c: ChipCopy;
     state: ChipState;
@@ -297,7 +296,7 @@ function ItemsView({
                         ) : null;
                     }
                     case 'mission':
-                        return <MissionCard key={i} n={it.n} c={c} played={Boolean(state.days[it.n]?.played)} gameName={gameName} />;
+                        return <MissionCard key={i} n={it.n} covers={covers} c={c} played={Boolean(state.days[it.n]?.played)} gameName={gameName} />;
                     case 'same':
                         return <SameLine key={i} n={it.n} choice={it.choice} c={c} />;
                 }
@@ -329,15 +328,15 @@ function TypingRow({ label }: { label: string }) {
     );
 }
 
-function MissionCard({ n, c, played, gameName }: { n: number; c: ChipCopy; played: boolean; gameName: (id: string) => string }) {
-    const game = ownGame(gameOf(n));
+function MissionCard({ n, covers, c, played, gameName }: { n: number; covers: Readonly<Record<string, string>>; c: ChipCopy; played: boolean; gameName: (id: string) => string }) {
+    const game = gameOf(n);
     if (!game) return null;
-    const name = gameName(game.id);
+    const name = gameName(game);
     return (
         <div className="pl-9">
             <div className="flex max-w-sm items-center gap-3 rounded-2xl border border-border_detail bg-color_sec p-2.5" data-testid="chip-mission">
                 <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-zinc-200 dark:bg-zinc-800">
-                    {game.image ? <Image src={game.image} alt="" fill sizes="80px" className="object-cover" /> : null}
+                    {covers[game] ? <Image src={covers[game]} alt="" fill sizes="80px" className="object-cover" /> : null}
                 </div>
                 <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-color_accent">{c.missionLabel}</p>
@@ -345,7 +344,7 @@ function MissionCard({ n, c, played, gameName }: { n: number; c: ChipCopy; playe
                     {played ? <p className="text-xs text-emerald-600 dark:text-emerald-400">✓ {c.played}</p> : null}
                 </div>
                 <Link
-                    href={playPath(game.id)}
+                    href={playPath(game)}
                     className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-color_accent px-4 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent dark:text-background"
                     aria-label={`${c.play} ${name}`}
                 >

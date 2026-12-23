@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { ageRatings } from '@/src/lib/shelves/hidden';
 import { pickRandomGame } from '@/src/lib/randomGame';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { langParam } from '@/src/lib/seo/meta';
 

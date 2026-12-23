@@ -12,7 +12,7 @@ import {
 import { recordShare } from '@/src/lib/passport';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 interface GamePlanPanelProps {
     /** The raw search term from the URL — already rendered as text only. */

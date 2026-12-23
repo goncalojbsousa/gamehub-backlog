@@ -10,7 +10,7 @@
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { EventData } from './use-event';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 /** Made-up rows: points per the event rules (+100 a day done, +10 a round up to +50). */
 export const SAMPLE_ROWS: ReadonlyArray<{ name: string; points: number; daysDone: number }> = [

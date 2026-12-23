@@ -5,7 +5,7 @@ import { aiAllowedFor } from '@/src/lib/search/ai-gate';
 import { aiEnabled } from '@/src/lib/search/ai-reader';
 import { allowAi } from '@/src/lib/ai/limit';
 import { playComboGames } from '@/src/data/playcombo-games';
-import { idFromSlug } from '@/src/data/own-games';
+import { idFromSlug } from '@/src/data/own-game-paths';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { canTypeFor, talkMode, TALK_MAX_CHARS, type TalkFacts, type TalkGame } from '@/src/lib/chip/talk';
 import { talkFacts } from '@/src/lib/chip/talk-facts';

@@ -17,7 +17,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { cardImageUrl, type PlayComboGame, gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import { eventDays, eventPhase, seasonNote, type SeasonalEvent } from '@/src/lib/events/seasonal';
 import { useEvent, type EventData } from '@/src/components/events/use-event';
 import { SeasonScene } from '@/src/components/season/season-scene';

@@ -5,7 +5,7 @@
  */
 
 import type { Control } from '@/src/lib/catalog/controls';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import type { TranslationKey } from '@/src/constants/i18n/vi';
 import { hasViString } from '@/src/constants/i18n/vi-strings';
 

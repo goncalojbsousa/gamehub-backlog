@@ -8,7 +8,8 @@
 import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
-import { ownGames, playPath, RETIRED_OWN_GAMES } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
+import { ownGames, RETIRED_OWN_GAMES } from '@/src/data/own-games';
 
 /** Short rounds, every age, no reading needed. */
 const PICKS = ['g9k-lat-the', 'g9k-2048', 'g9k-ran-san-moi', 'g9k-xay-thap', 'g9k-sudoku', 'g9k-tinh-nham'];

@@ -10,7 +10,7 @@ import Link from '@/src/components/locale-link';
 import { card, primary, secondary } from '../friends/friends-shared';
 import { put, useFamilyCopy } from './copy';
 import type { Family } from './use-family';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 export function FamilyPanel({ family }: { family: Family }) {
     const c = useFamilyCopy();

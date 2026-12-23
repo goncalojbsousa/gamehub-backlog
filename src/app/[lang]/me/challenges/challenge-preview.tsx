@@ -10,7 +10,8 @@
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { gameTitle } from '@/src/data/playcombo';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
+import { ownGames } from '@/src/data/own-games';
 import { CHALLENGE_GAMES } from '@/src/data/own-game-picks';
 
 

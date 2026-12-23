@@ -9,7 +9,7 @@ import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { ProfileHighlights as Highlights } from '@/src/lib/player/pins';
 import { levelTitleKey } from '@/src/lib/gamification/rules';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 export function ProfileHighlights({ data }: { data: Highlights }) {
     const { t, locale } = useLanguage();

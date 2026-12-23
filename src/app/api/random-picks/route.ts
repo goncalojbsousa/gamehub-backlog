@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { cardImageUrl, type PlayComboGame } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import { pickSome } from '@/src/lib/catalog/random-pool';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import { loadRandomPool } from '@/src/lib/catalog/random-source';
