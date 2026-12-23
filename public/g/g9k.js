@@ -45,13 +45,9 @@
  *   names or other personal data in it. Check what load() gives you, as with any stored data.
  *   `progress` is a whole number that grows as the player gets further. When two machines were
  *   played apart, the further copy stays; without it, the newer one. The other is kept aside.
- *   Two more functions, both optional, given to load():
- *     round: ['board', 'moves']                      the keys of your state that are the unfinished round
- *     show: function (state) { return { level: 4, score: 1200, done: false }; }
- *   A friend's challenge and the daily card always start a new round: load() then answers without the
- *   `round` keys, and what you save meanwhile keeps the old round, for the next ordinary visit.
- *   `show` is what the player reads in "Unfinished games"; done: true when there is nothing to go back
- *   to. Whole numbers only. It travels in the state under the key "g9k", which is Game9K's.
+ *   Optional, given to load(): round: ['board'] names the keys that are the unfinished round (a challenge
+ *   or the daily card starts a new one; the old one stays for the next visit), and show: function (state)
+ *   { return { level: 4, score: 1200, done: false }; } is what "Unfinished games" says. Whole numbers only.
  *   Your game kept its own save in localStorage before? G9K.load({ old: 'my-key', progress: fn })
  *   takes that JSON in, once; fn(state) says how far it is. Kept some other way (a cookie, many
  *   keys)? Give `old` a function that returns the state, or null. Outside Game9K the same calls keep the
@@ -178,7 +174,7 @@
         function parse(text) { if (!text) return null; try { return JSON.parse(text); } catch (e) { return null; } }
         function bytes(text) { return typeof TextEncoder === 'undefined' ? unescape(encodeURIComponent(text)).length : new TextEncoder().encode(text).length; }
         function reach(state) { try { var n = far ? far(state) : NaN; return typeof n === 'number' && n >= 0 && isFinite(n) ? Math.floor(n) : undefined; } catch (e) { return undefined; } }
-        /** The state as text, with what the game lets the page show in front. */
+        /** The state as text, what the page may show in front (key "g9k"). */
         function write(state) {
             var text = JSON.stringify(state), said = null;
             if (text === undefined || !tell || text.charAt(0) !== '{') return text;
@@ -186,7 +182,7 @@
             return said ? '{"g9k":' + JSON.stringify({ level: said.level, score: said.score, done: said.done === true }) + (text === '{}' ? '}' : ',' + text.slice(1)) : text;
         }
         function open(text) { var state = parse(text); if (state && typeof state === 'object') delete state.g9k; return state; }
-        /** A visit that starts a new round: the unfinished one is taken out, and put back into every save. */
+        /** A new round: the unfinished one is taken out, and put back into every save. */
         function setAside(state) {
             var found = false, over = false;
             try { over = !!tell && !!state && tell(state).done === true; } catch (e) { /* the game did not say */ }
