@@ -35,7 +35,7 @@ test('the game is in the catalogue with its files, cover, skills, controls and c
     for (const f of [...FILES, DIR + 'chip.svg', DOC, SOURCES, 'public/g/covers/bridge-builder.png', 'public/g/covers/bridge-builder.webp', 'public/g/covers/bridge-builder-320.webp']) assert.ok(existsSync(f), f);
     assert.ok(statSync('public/g/covers/bridge-builder.png').size < 80_000, 'cover too heavy for a card');
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'CREATIVITY']); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch')); assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
-    assert.match(read('prisma/migrations/20261223170000_own_game_bridge_builder/migration.sql'), /\('g9k-bridge-builder', 'SHELF', 'ALL', 'LOGIC', 'CREATIVITY', 'DESC', true\)/);
+    assert.match(read('prisma/migrations/20261223171500_own_game_bridge_builder/migration.sql'), /\('g9k-bridge-builder', 'SHELF', 'ALL', 'LOGIC', 'CREATIVITY', 'DESC', true\)/);
 });
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {

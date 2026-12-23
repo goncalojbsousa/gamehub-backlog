@@ -138,7 +138,7 @@ test('"Game giáo dục" on the home and /play: chips choose a subject, only the
             assert.ok(order.edu >= 0 && order.edu === order.puzzleChip - 1, `${at}: the chip right before "Giải đố"`);
             await rail.scrollIntoViewIfNeeded();
             const chips = rail.getByRole('group').locator('button, a');
-            assert.equal(await chips.count(), 6);
+            assert.equal(await chips.count(), 7);
             for (const h of await chips.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(h >= 44);
             const ids = () => rail.locator('ol > li a[tabindex="-1"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
             const all = await ids();
