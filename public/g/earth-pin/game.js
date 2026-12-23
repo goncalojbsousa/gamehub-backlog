@@ -1,7 +1,8 @@
 /** Chip Thả Ghim Trái Đất · screens, pins, rounds and saving (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md). Game9K's own code. */
-(function () {
+// The player's save comes first (docs/nghiep-vu/100-ban-luu-toan-cuc.md): opened again, the game is at the very place it was.
+G9K.load({ old: 'g9k_earth_pin_v1', progress: EarthCore.reached }).then(function (saved) {
     'use strict';
-    var C = EarthCore, D = EarthPlaces, A = EarthArt, N = GameNotes, KEY = 'g9k_earth_pin_v1', still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var C = EarthCore, D = EarthPlaces, A = EarthArt, N = GameNotes, still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var TITLE = ['Chip Thả Ghim Trái Đất', 'Chip Pins the Planet'];
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
@@ -16,8 +17,10 @@
     var FOX = [T('Cáo Cam', 'Orange Fox'), T('Cáo Xanh', 'Blue Fox')], WORDS = [['Trúng luôn!', 'Spot on!'], ['Gần lắm rồi!', 'So close!'], ['Đúng vùng rồi!', 'Right part of the world!'], ['Giờ thì biết rồi nhé!', 'Now you know!']];
 
     // ─── Saving: everything is in this one object, read and written here only ───
-    var kept = C.clean((function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } })());
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* private mode: kept until the page closes */ } }
+    var kept = C.clean(saved);
+    /** Two players on one device are not kept half way: the round belongs to nobody's account. */
+    function save(restart) { if (s && s.kind !== 'two' && (s.phase === 'look' || s.phase === 'seen')) kept.now = C.pack(s); kept.at = Date.now(); G9K.save(kept, { restart: restart === true }); }
+    function half() { return C.resume(kept.now, C.dayOf(Date.now())); }
 
     // ─── Pins ───
     var pins = [], veil = $('veil');
@@ -32,22 +35,28 @@
     }
 
     // ─── A round: five places ───
-    var s = null, inRound = false, misses = 0, coach = null;
-    function leave() { if (inRound) { inRound = false; G9K.roundEnd(); } if (coach) { coach.still(); coach.hide(); } if (window.G9KChip) G9KChip.hide(); }
-    function play(kind, id) {
-        leave(); shut(); var j = kind === 'journey' ? C.journey(id) : null, day = C.dayOf(Date.now());
-        s = { kind: kind, id: id, j: j, day: day, deck: j ? j.list.slice() : kind === 'day' ? C.daily(day) : C.free(Math.floor(Math.random() * 4294967296)), far: (j && j.far) || C.FAR, i: 0, total: 0, totals: [0, 0], marks: [], log: [] };
-        misses = 0; $('play').hidden = false; inRound = true; G9K.roundStart(); if (s.kind === 'journey' && s.j.far) map.fine(); ask();
+    var s = null, inRound = false, waiting = false, misses = 0, coach = null;
+    /** A round opened again counts from the first thing the player does, not from the page. */
+    function begin() { if (waiting) { waiting = false; inRound = true; G9K.roundStart(); } }
+    function leave() { waiting = false; if (inRound) { inRound = false; G9K.roundEnd(); } if (coach) { coach.still(); coach.hide(); } if (window.G9KChip) G9KChip.hide(); }
+    function play(kind, id, from) {
+        leave(); shut(); var seed = Math.floor(Math.random() * 4294967296); if (from) return back(from); var j = kind === 'journey' ? C.journey(id) : null, day = C.dayOf(Date.now());
+        s = { kind: kind, id: id, j: j, day: day, deck: j ? j.list.slice() : kind === 'day' ? C.daily(day) : C.free(seed), seed: seed, far: (j && j.far) || C.FAR, i: 0, total: 0, totals: [0, 0], marks: [], log: [] };
+        misses = 0; $('play').hidden = false; waiting = true; begin(); if (s.kind === 'journey' && s.j.far) map.fine(); ask();
+    }
+    function back(r) {
+        s = r; s.j = r.kind === 'journey' ? C.journey(r.id) : null; s.totals = [r.total, 0]; misses = 0; waiting = true; $('play').hidden = false; if (s.far < C.FAR) map.fine();
+        if (r.seen) { s.turn = 0; show(id(), D.PLACES[id()], s.log[s.i].res, true); } else ask(r.clues);
     }
     function bank() {
         var b = $('score'); b.textContent = ''; if (s.kind === 'two') put(b, el('span', 'p1', num(s.totals[0])), document.createTextNode(' : '), el('span', 'p2', num(s.totals[1]))); else b.textContent = num(s.total);
         var t = $('trail'); t.textContent = ''; for (var i = 0; i < C.ROUND; i++) t.appendChild(el('i', s.marks[i] !== undefined ? 'm' + s.marks[i] : i === s.i ? 'now' : '')); t.setAttribute('role', 'img'); t.setAttribute('aria-label', T('Nơi thứ ' + (s.i + 1) + ' trong ' + C.ROUND, 'Place ' + (s.i + 1) + ' of ' + C.ROUND));
     }
-    function ask() {
-        s.clues = 1; s.show = 1; s.phase = 'look'; s.pin = null; s.got = []; s.turn = s.kind === 'two' ? s.i % 2 : 0; clearPins(); map.wipe(); bank(); panel(); room();
+    function ask(clues) {
+        s.clues = clues || 1; s.show = s.clues; s.phase = 'look'; s.pin = null; s.got = []; s.turn = s.kind === 'two' ? s.i % 2 : 0; clearPins(); map.wipe(); bank(); panel(); room();
         var w = s.j && s.j.view; if (w) map.go(w[0], w[1], Math.min(innerWidth, innerHeight * 0.8) / 30, s.i ? 700 : 0); else map.go(s.i ? map.view().x : 95, 12, 0.1, s.i ? 700 : 0);
         if (s.kind === 'two') toast(T('Lượt của ', 'Your turn, ') + FOX[s.turn], 2.6, s.turn); else if (!s.i && kept.plays < 2) toast(T('Đọc manh mối rồi chạm vào bản đồ để thả ghim', 'Read the clue, then tap the map to drop the pin'), 6);
-        stuck();
+        stuck(); save();
     }
     function id() { return s.deck[s.i]; }
     function stuck() { if (!coach || !s || s.phase !== 'look') return; var tip = N.tipFor(id()); coach.wait(tip, misses >= 2 ? 7 : 30, { note: tip, say: function (n) { return n < 2 ? tx(N.SAY[tip]) : ''; } }); }
@@ -60,9 +69,9 @@
         var more = button('plain', s.clues === 1 ? T('Thêm manh mối', 'Another clue') : s.clues === 2 ? T('Cho biết tên', 'Tell me the name') : T('Đã đủ manh mối', 'All clues shown'), clue), go = button('cta', s.pin ? T('Chốt ghim', 'Pin it here') : T('Chạm bản đồ', 'Tap the map'), settle); go.id = 'bGo'; more.id = 'bClue';
         if (s.clues < 3) more.appendChild(el('small', '', T('tối đa ', 'up to ') + num(C.FULL * C.CLUES[s.clues]) + T(' điểm', ' points'))); more.disabled = s.clues > 2; go.disabled = !s.pin; p.appendChild(put(el('div', 'acts'), more, go));
     }
-    function clue() { if (!s || s.phase !== 'look' || s.clues > 2) return; s.clues++; s.show = s.clues; panel(); room(); stuck(); }
+    function clue() { if (!s || s.phase !== 'look' || s.clues > 2) return; begin(); s.clues++; s.show = s.clues; panel(); room(); stuck(); save(); }
     function drop(at) {
-        if (!s || s.phase !== 'look' || !veil.hidden) return; s.pin = at; setPin(s.turn, at); FX.sound('drop'); $('toast').hidden = true; if (coach) coach.still();
+        if (!s || s.phase !== 'look' || !veil.hidden) return; begin(); s.pin = at; setPin(s.turn, at); FX.sound('drop'); $('toast').hidden = true; if (coach) coach.still();
         var g = $('bGo'); g.disabled = false; g.textContent = T('Chốt ghim', 'Pin it here');
     }
     function settle() {
@@ -71,13 +80,16 @@
         reveal();
     }
     function reveal() {
-        s.phase = 'seen'; $('toast').hidden = true; $('aim').hidden = true; if (coach) { coach.still(); coach.hide(); }
-        var me = id(), d = D.PLACES[me], res = s.got.map(function (g) { var away = C.off(me, g); return { pin: g, away: away, km: C.km(d.at, g), pts: C.points(away, s.clues, s.far), grade: C.grade(away, s.far) }; }), top = res.reduce(function (a, b) { return b.pts > a.pts ? b : a; });
-        res.forEach(function (r, i) { s.totals[i] += r.pts; }); s.total += res[0].pts; s.marks.push(top.grade); s.log.push({ id: me, res: res }); misses = top.grade === 3 ? misses + 1 : 0;
+        var me = id(), d = D.PLACES[me], res = s.got.map(function (g) { return C.judge(me, g, s.clues, s.far); }), top = res.reduce(function (a, b) { return b.pts > a.pts ? b : a; });
+        res.forEach(function (r, i) { s.totals[i] += r.pts; }); s.total += res[0].pts; s.marks.push(top.grade); s.log.push({ id: me, clues: s.clues, res: res }); s.phase = 'seen'; misses = top.grade === 3 ? misses + 1 : 0;
         C.saw(kept, me, top.pts); save(); if (G9K.learn) G9K.learn(N.idOf('found', me));
+        show(me, d, res);
+    }
+    function show(me, d, res, again) {
+        var top = res.reduce(function (a, b) { return b.pts > a.pts ? b : a; }), quick = still || again; s.phase = 'seen'; $('toast').hidden = true; $('aim').hidden = true; if (coach) { coach.still(); coach.hide(); } if (again) { clearPins(); map.wipe(); }
         res.forEach(function (r, i) { setPin(i, r.pin); map.line(C.way(r.pin, d.at, 48), i ? '#bfe4ff' : '#fff'); }); setPin('true', d.at); map.mark(d.at, d.r);
-        told(me, d, res); bank(); room(); var pts = res.reduce(function (l, r) { return l.concat(C.way(d.at, r.pin, 8)); }, []); map.fit(pts, still ? 0 : 1000, s.far < C.FAR ? 26 : 11);
-        var mine = s, at = s.i; setTimeout(function () { if (s !== mine || s.i !== at) return; FX.sound(top.grade < 2 ? 'win' : top.grade < 3 ? 'good' : 'drop'); if (top.grade > 2) return; var q = map.place(d.at); FX.burst(q.x, q.y - 40, '#ffd54f', top.grade ? 14 : 30); FX.float(q.x, q.y - 76, '+' + num(top.pts), '#fff3b0', 30); }, still ? 0 : 1000);
+        told(me, d, res); bank(); room(); var pts = res.reduce(function (l, r) { return l.concat(C.way(d.at, r.pin, 8)); }, []); map.fit(pts, quick ? 0 : 1000, s.far < C.FAR ? 26 : 11);
+        if (again) return; var mine = s, at = s.i; setTimeout(function () { if (s !== mine || s.i !== at) return; FX.sound(top.grade < 2 ? 'win' : top.grade < 3 ? 'good' : 'drop'); if (top.grade > 2) return; var q = map.place(d.at); FX.burst(q.x, q.y - 40, '#ffd54f', top.grade ? 14 : 30); FX.float(q.x, q.y - 76, '+' + num(top.pts), '#fff3b0', 30); }, still ? 0 : 1000);
     }
     function told(me, d, res) {
         var p = $('panel'), a = el('div', 'told'), t = el('div'), gain = el('div', 'gain'); p.textContent = '';
@@ -86,9 +98,9 @@
         put(p, put(a, pic(me, true), t), el('p', 'fact', tx(d.fact)));
         var last = s.i + 1 >= C.ROUND, n = button('cta', last ? T('Xem kết quả', 'See the result') : T('Nơi tiếp theo', 'Next place'), next); n.id = 'bNext'; p.appendChild(n); n.focus({ preventScroll: true });
     }
-    function next() { if (!s || s.phase !== 'seen') return; if (s.i + 1 < C.ROUND) { s.i++; ask(); } else finish(); }
+    function next() { if (!s || s.phase !== 'seen') return; begin(); if (s.i + 1 < C.ROUND) { s.i++; ask(); } else finish(); }
     function finish() {
-        s.phase = 'done'; inRound = false; var first = s.kind === 'day' && kept.day.n !== s.day;
+        s.phase = 'done'; inRound = false; kept.now = null; var first = s.kind === 'day' && kept.day.n !== s.day;
         if (s.kind === 'two') { G9K.roundEnd(); kept.plays++; } else { G9K.roundEnd(s.total); C.keep(kept, s.kind, s.id, s.total, s.marks, s.day); } save(); result(first);
     }
 
@@ -98,16 +110,23 @@
     function dayText(n) { var d = new Date(n * 86400000); return vi2(d.getUTCDate()) + '/' + vi2(d.getUTCMonth() + 1); } function vi2(n) { return (n < 10 ? '0' : '') + n; }
     function starLine(n) { var e = el('span', 'st'); e.innerHTML = '<i>' + '★★★'.slice(0, n) + '</i>' + '★★★'.slice(n); e.setAttribute('role', 'img'); e.setAttribute('aria-label', n + T(' sao', ' stars')); return e; }
     function home() {
-        leave(); s = null; clearPins(); map.wipe(); $('play').hidden = true; $('toast').hidden = true; room(); map.go(100, 10, 0.1, 0);
-        var b = sheet('home'), n = C.nextJourney(kept), today = C.dayOf(Date.now()), done = kept.day.n === today, hero = el('div', 'hero');
+        leave(); if (s) save(); s = null; clearPins(); map.wipe(); $('play').hidden = true; $('toast').hidden = true; room(); map.go(100, 10, 0.1, 0);
+        var b = sheet('home'), n = C.nextJourney(kept), h = half(), today = C.dayOf(Date.now()), done = kept.day.n === today, hero = el('div', 'hero');
         hero.innerHTML = A.card('truong-sa', false) + '<span class="deco" style="left:12%;top:26%;transform:rotate(-14deg)">' + pinArt('true') + '</span><span class="deco" style="right:12%;top:20%;transform:rotate(12deg)">' + pinArt('true') + '</span><img src="chip.svg" alt="">';
-        put(b, hero, el('h1', '', tx(TITLE)), el('p', 'sub', T('Đọc manh mối, tìm đúng nơi trên Trái Đất.', 'Read the clues and find the place on Earth.')), put(button('cta', T('Chơi', 'Play'), function () { play('journey', n.id); }), el('small', '', tx(n.name))));
+        put(b, hero, el('h1', '', tx(TITLE)), el('p', 'sub', T('Đọc manh mối, tìm đúng nơi trên Trái Đất.', 'Read the clues and find the place on Earth.')), h ? put(button('cta', T('Chơi tiếp', 'Play on'), function () { play('', '', half() || h); }), el('small', '', nameOf(h) + ', ' + T('nơi ', 'place ') + (h.i + 1) + '/' + C.ROUND)) : put(button('cta', T('Chơi', 'Play'), function () { play('journey', n.id); }), el('small', '', tx(n.name))));
         put(b, put(el('div', 'trio'), put(button('plain', T('Đề hôm nay', 'Today’s five'), daily), el('small', '', done ? num(kept.day.first) + T(' điểm', ' points') : dayText(today))), put(button('plain', T('Hai người', 'Two players'), function () { play('two'); }), el('small', '', T('một máy', 'one device'))), put(button('plain', T('Sổ tay', 'Notebook'), function () { book(home); }), el('small', '', Object.keys(kept.seen).length + '/' + D.IDS.length + T(' nơi', ' places')))));
-        var g = el('div', 'trips'); D.JOURNEYS.forEach(function (j) { var q = button('trip', '', function () { play('journey', j.id); }), k = C.stars(kept.best[j.id] || 0); put(q, pic(j.list[0], true), el('b', '', tx(j.name)), starLine(k)); g.appendChild(q); }); b.appendChild(g);
+        var g = el('div', 'trips'); D.JOURNEYS.forEach(function (j) { var q = button('trip', '', function () { play('journey', j.id); }), k = kept.stars[j.id] || 0; put(q, pic(j.list[0], true), el('b', '', tx(j.name)), starLine(k)); g.appendChild(q); }); b.appendChild(g);
+        var foot = el('div', 'two'); if (Object.keys(kept.stars).length) foot.appendChild(button('plain b-restart', T('Chơi lại từ đầu', 'Start over'), restart)); if (G9K.canRestore()) foot.appendChild(button('plain b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack)); if (foot.children.length) { if (foot.children.length < 2) foot.firstChild.style.gridColumn = '1 / -1'; b.appendChild(foot); }
         b.appendChild(el('p', 'fine', T('Bản đồ tự nhiên, không vẽ biên giới. Dữ liệu: Natural Earth.', 'A natural map without borders. Data: Natural Earth.')));
     }
+    function nameOf(r) { return r.kind === 'day' ? T('Đề hôm nay', 'Today’s five') : r.kind === 'journey' ? tx(C.journey(r.id).name) : T('Năm nơi', 'Five places'); }
+    function restart() {
+        var b = sheet('home'); head(b, T('Chơi lại từ đầu?', 'Start over?'), home); put(b, el('p', 'sub', T('Sao của các chuyến đi về 0. Điểm cao nhất và sổ tay vẫn còn. Đổi ý thì mở lại được bản này.', 'The stars of your journeys go back to 0. Your best scores and your notebook stay. If you change your mind, you can open this save again.')),
+            button('cta', T('Giữ như cũ', 'Keep it as it is'), home), button('plain x-restart', T('Chơi lại từ đầu', 'Start over'), function () { kept = C.again(kept); s = null; save(true); home(); }));
+    }
+    function goBack() { G9K.restore().then(function (old) { if (old) kept = C.clean(old); home(); }); }
     function daily() {
-        var today = C.dayOf(Date.now()); if (kept.day.n !== today) return play('day');
+        var today = C.dayOf(Date.now()), h = half(); if (h && h.kind === 'day') return play('', '', h); if (kept.day.n !== today) return play('day');
         var b = sheet('home'); head(b, T('Đề hôm nay ', 'Today’s five ') + dayText(today), home); dayCard(b); b.appendChild(button('cta', T('Chơi lại cùng đề', 'Play the same five again'), function () { play('day'); }));
     }
     function dayCard(b) {
@@ -150,6 +169,6 @@
         else if ((e.key === 'Enter' || e.key === ' ') && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) { e.preventDefault(); if (e.repeat) return; if (s.phase === 'seen') next(); else if (s.pin && $('aim').hidden) settle(); else { drop(map.middle()); $('aim').hidden = true; } }
     });
     addEventListener('resize', function () { room(); if (!$('aim').hidden) aim(); });
-    document.title = tx(TITLE); window.EarthNow = { state: function () { return s; }, play: play, map: map, drop: drop, kept: function () { return kept; } };
-    home(); G9K.ready();
-})();
+    document.title = tx(TITLE); var first = half(); window.EarthNow = { state: function () { return s; }, play: play, map: map, drop: drop, kept: function () { return kept; }, coach: coach };
+    if (first) play('', '', first); else home(); G9K.ready();
+});
