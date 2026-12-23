@@ -28,14 +28,9 @@
  *   Automatic mode maps PokiSDK.gameLoadingFinished() and CrazyGames
  *   game.loadingStop() to G9K.ready(), so those games need nothing more.
  *
- * STUDY NOTEBOOK (optional, for a game that teaches something):
- *
- *   G9K.learn('vitamin-c'); // the player met this note; saying it again is harmless
- *
- *   The notes' words are in g9k-notes.json beside your index.html, in Vietnamese and
- *   English. Game9K reads that file when it reviews the game and shows its own approved
- *   copy in the player's study notebook (/me/notebook). Only the id travels; an id that
- *   is not in the approved file is ignored. Format and checker: /playground/test-game#study-notes
+ * STUDY NOTEBOOK (optional): G9K.learn('vitamin-c') when the player meets a note of
+ * g9k-notes.json. Only the id travels; Game9K shows the words it approved.
+ * Format and checker: /playground/test-game#study-notes
  *
  * SAVES (optional): the player comes back, on any machine, to the level they were on.
  *
@@ -139,7 +134,6 @@
             var n = whole(score === undefined ? lastScore : score);
             post(n === undefined ? { type: 'g9k:round_end' } : { type: 'g9k:round_end', score: n });
         },
-        /** The player met a note of g9k-notes.json. Only its id travels, never text. */
         learn: function (id) {
             if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
             post({ type: 'g9k:learn', id: id });
