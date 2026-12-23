@@ -139,6 +139,8 @@ for (const engine of ENGINES) test(`${engine}: stopping takes two taps, and the 
     await t.g.locator('#stop').click();
     assert.equal(await t.g.locator('.cover').isVisible(), false, 'one tap is not enough');
     await t.g.locator('#stop').click();
+    // The end cover comes one timer later; until then .cover still holds the hidden first screen.
+    await t.g.locator('.cover').waitFor();
     assert.equal(await t.g.locator('.cover h1').textContent(), 'Đã dừng ván');
     await t.g.locator('.duo-mode button').first().click();
     await t.g.locator('.cover .go').click();
