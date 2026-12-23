@@ -6,7 +6,7 @@ import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import { isUnverifiedLoreQuery } from '@/src/lib/search/lore';
 
 /**
- * Search over the instant-play arcade, shaped to sit alongside IGDB results.
+ * Search over the instant-play arcade.
  *
  * This is its own module, not a function inside `playcombo-games.ts`, for one
  * reason that matters at runtime: that file is reachable from `'use server'`
@@ -15,8 +15,7 @@ import { isUnverifiedLoreQuery } from '@/src/lib/search/lore';
  * on the server only: `/search` calls it directly, and the navbar and `/play`
  * ask `/api/arcade`. The catalogue must not ship to clients.
  *
- * No start-up cost, no network: the arcade is a static module, so the shelf can
- * be shown before IGDB answers - which is the point of searching it first.
+ * No start-up cost, no network: the arcade is a static module.
  */
 
 export { NAVBAR_ARCADE_LIMIT, PAGE_ARCADE_LIMIT, groupArcadeByCategory } from '@/src/lib/arcadeGroups';

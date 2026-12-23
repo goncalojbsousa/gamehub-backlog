@@ -23,7 +23,6 @@
 - [Environment Variables](#environment-variables)
 - [Contribution](#contribution)
 - [API Documentation](#api-documentation)
-- [IGDB](#igdb)
 - [Two game catalogues](#two-game-catalogues)
 - [Skills](#skills)
 - [Inspirations](#inspirations)
@@ -38,8 +37,8 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
 ### Features
 
 - **Multiple Authentication Methods:** Sign in using Google, Discord, or Steam accounts.
-- **Complete Game Database:** Access detailed information about games worldwide using the IGDB API.
-- **Advanced Search & Filtering:** Find games using advanced filters including Genres, Platforms, and more.
+- **Instant-play catalogue:** 1,970+ curated browser games and Game9K's own games, played on the site.
+- **Search:** Find games to play by name, category or a question in plain words.
 - **Game to-do list ("to-do list game đáng chơi"):** Track games with a simplified status system:
   - **Not started**: Owned or planned, not begun yet
   - **Playing**: Currently playing
@@ -55,45 +54,28 @@ Game9K is a comprehensive game tracking platform designed to help you manage you
 - **Terms of Service & Privacy Policy:** Clear guidelines and policies for all users.
 
 ---
-## Two game catalogues
+## The game catalogue
 
-Game9K ships two deliberately separate catalogues, and the split is visible in
-both the data model and the interface:
+Every game on Game9K is played on Game9K: curated browser games
+(`src/data/playcombo-games.json`), our own games (`src/data/own-games.ts`,
+`public/g/`) and approved studio games (database). Pages: `/games`, `/play`,
+`/play/[id]`. The PC/console catalogue was removed in 12/2026; old `/pc` and
+`/game/<slug>` addresses redirect.
 
-| | **IGDB catalogue** | **PlayCombo arcade** |
-|---|---|---|
-| What it is | Games you track | Browser games you play now |
-| Data | IGDB API, referenced by ID | `src/data/playcombo-games.json` (static, 444 games) |
-| Routes | `/game/[slug]`, `/search` | `/play`, `/play/[id]` |
-| To-do list status | Not started / Playing / Completed / Paused | **the same four** |
-| Reviews | 1-5 stars + text, reportable | **the same** |
-| Component | `GameCard`, `GameSection` | `PlayComboCard` + the shared review/status components |
-| Languages | IGDB free text stays as supplied | UI chrome translated, game text English |
-
-Both catalogues are tracked by the *same* features, not parallel copies of them:
-`GameStatusControls`, `GameReviews`, `ReviewCard`, `GameRatingStars` and the
-review APIs are shared, so a status or review set on an arcade game behaves
-identically to one set on an IGDB game - including moderation, reports and the
-profile tabs.
-
-The two are kept distinguishable structurally rather than by convention:
-
-- **One discriminated pair of tables, not two.** `UserGameStatus` and `Review`
-  carry `source` (`IGDB` | `PLAYCOMBO`) plus either `gameId` (IGDB id) or
-  `playComboId` (arcade slug). A CHECK constraint forbids a row pointing at both.
-- **`GameTarget`** (`src/lib/gameTarget.ts`) is the only thing that turns a
-  source + id into a query. Client caches key on `igdb:1234` / `play:epicduck`, so
-  the two id spaces can never collide.
-- **Arcade slugs are validated against the shipped catalogue** before any write,
-  so a status or review can only exist for a game the site can render.
+- **To-do status and reviews** share one set of components: `GameStatusControls`,
+  `GameReviews`, `ReviewCard`, `GameRatingStars`.
+- **`GameTarget`** (`src/lib/gameTarget.ts`) names a game by its slug
+  (`playComboId`) and is the only thing that turns it into a query.
+- **Slugs are validated against the catalogue** before any write, so a status or
+  review can only exist for a game the site can render.
+- **Old rows:** `UserGameStatus` and `Review` still have `source` and a numeric
+  `gameId` from the removed catalogue. Lists and counts filter with
+  `CATALOGUE_ROWS`, so those rows stay in the database and are never shown.
 
 The arcade is mirrored from
 [khanhlegood2/giochi-playcombo](https://github.com/khanhlegood2/giochi-playcombo)
-and grouped into 14 categories (see `src/data/playcombo.ts`). It sits above the
-IGDB shelves on the homepage and has its own entry in the navbar, because it is
-the only way to play something without an account. Every surface that shows
-these games labels the source, so an embedded third-party game is never mistaken
-for something in your to-do list.
+and grouped into categories (see `src/data/playcombo.ts`). Every surface that
+shows these games labels the source.
 
 The catalogue file is generated, not hand-edited: `src/data/playcombo-games.ts`
 validates it at build time and drops anything that does not match the expected
@@ -197,13 +179,6 @@ Or run the project locally and visit:
 The API documentation includes detailed information about all available endpoints, request/response formats, and authentication requirements.
 
 ---
-## IGDB
-All game data is provided by IGDB
-- [IGDB](https://www.igdb.com)
-- [Discord](https://discord.com/invite/igdb)
-- [X (Old Twitter)](https://x.com/IGDBcom)
-
----
 ## Skills
 
 Conventions that apply to the **whole project** — for humans and for AI
@@ -215,7 +190,7 @@ agents working on this codebase. Read them before touching UI.
   đạo đức. Mọi quyết định sản phẩm đối chiếu tài liệu này.
 - **[Async-first loading](docs/async-first-loading.md)** — pages split their
   data into **early** (DB/session/static → SSR first paint) and **heavy**
-  (IGDB/external → behind a skeleton). Anti-patterns + audit greps live in
+  (external APIs → behind a skeleton). Anti-patterns + audit greps live in
   the skill doc.
 - **[Mobile-first (Poki standard)](docs/mobile-first-poki.md)** — the phone
   (360–430 px) is designed and verified **first**; tablet and laptop are

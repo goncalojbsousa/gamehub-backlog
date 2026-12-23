@@ -28,6 +28,6 @@ export function ChipTalkChatEntry() {
     if (!state || state.facts.mode === 'off') return null;
     const game = state.facts.game;
     // A game no longer in the selection: general questions instead.
-    const target = game?.id && game.title ? { id: game.id, name: game.title, key: `play-${game.id}` } : null;
-    return <AskChipButton source="chat" variant="card" mode={state.facts.mode} target={target} initialFacts={target ? state.facts : { ...state.facts, game: null }} />;
+    const target = game ? { id: game.id, name: game.title, key: `play-${game.id}` } : null;
+    return <AskChipButton source="chat" mode={state.facts.mode} target={target} initialFacts={target ? state.facts : { ...state.facts, game: null }} />;
 }

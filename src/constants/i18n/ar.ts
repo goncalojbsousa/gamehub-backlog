@@ -47,10 +47,6 @@ const ar: Catalogue = {
         "الأفضل في 2026",
     "home.comingSoon":
         "قريبًا",
-    "game.openLater":
-        "لا يمكن فتح صفحة هذه اللعبة الآن. في هذه الأثناء، جرّب إحدى الألعاب أدناه.",
-    "games.none":
-        "لم يتم العثور على ألعاب",
     "intro.subtitle":
         "**قائمة مهام لألعاب \"تستحق اللعب\"** تملكها بالفعل أو تنوي لعبها لكن لم يتسنَّ لك البدء أو الإنهاء بعد. تساعدك على **إدارة مكتبتك الشخصية** وترتيب أيّ لعبة أولًا وأيّها لاحقًا، حتى لا تشعر بالتشتت ولا يفوتك شيء. تكون مفيدة غالبًا **قبل اللعب أو أثناءه** (تابع التقدم: لم تبدأ، ألعبها الآن، مكتملة، متوقفة مؤقتًا).",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const ar: Catalogue = {
         "مراجعات اللاعبين",
     "gameinfo.gameDetails":
         "تفاصيل اللعبة",
-    "gameinfo.genres":
-        "الأنواع",
-    "gameinfo.themes":
-        "المواضيع",
-    "gameinfo.perspective":
-        "زاوية الرؤية",
-    "gameinfo.gameModes":
-        "أنماط اللعب",
-    "gameinfo.releaseDate":
-        "تاريخ الإصدار",
-    "gameinfo.platforms":
-        "المنصات",
-    "gameinfo.languageSupport":
-        "دعم اللغات",
-    "gameinfo.filterLanguages":
-        "تصفية اللغات...",
-    "gameinfo.noLanguages":
-        "لم يتم العثور على لغات.",
-    "gameinfo.involvedCompanies":
-        "الشركات المشاركة",
-    "gameinfo.developer":
-        "تطوير",
-    "gameinfo.porting":
-        "نقل",
-    "gameinfo.publisher":
-        "نشر",
-    "gameinfo.supporting":
-        "دعم",
-    "gameinfo.shareThisGame":
-        "شارك هذه اللعبة",
     "gamepage.summary":
         "ملخص",
-    "gamepage.story":
-        "القصة",
-    "gamepage.bestDeals":
-        "أفضل العروض",
-    "gamepage.viewAllDeals":
-        "عرض كل العروض ({count})",
-    "gamepage.expandedGames":
-        "ألعاب موسّعة",
-    "gamepage.expansions":
-        "التوسعات",
-    "gamepage.dlcs":
-        "إضافات",
-    "gamepage.bundles":
-        "الحزم",
-    "gamepage.remakes":
-        "إعادة الصنع",
-    "gamepage.remasters":
-        "النسخ المحسّنة",
-    "gamepage.parentGame":
-        "اللعبة الأصلية",
-    "gamepage.standaloneExpansions":
-        "توسعات مستقلة",
-    "gamepage.forks":
-        "ألعاب مشتقة",
-    "gamepage.similarGames":
-        "ألعاب مشابهة",
     "reviews.title":
         "المراجعات",
     "reviews.count":
@@ -685,24 +625,6 @@ const ar: Catalogue = {
         "جارٍ الحفظ...",
     "reviewform.selectRating":
         "يرجى اختيار تقييم.",
-    "share.text":
-        "ألقِ نظرة على {title} على Game9K!",
-    "share.twitter":
-        "شارك على Twitter",
-    "share.facebook":
-        "شارك على Facebook",
-    "share.reddit":
-        "شارك على Reddit",
-    "share.whatsapp":
-        "شارك على WhatsApp",
-    "share.copy":
-        "نسخ الرابط",
-    "share.copied":
-        "تم نسخ الرابط",
-    "errors.gameNotFoundTitle":
-        "عذرًا! لم يتم العثور على اللعبة",
-    "errors.gameNotFoundText":
-        "عذرًا، لم نتمكن من العثور على اللعبة التي تبحث عنها.",
     "errors.userNotFoundTitle":
         "عذرًا! لم يتم العثور على المستخدم",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const ar: Catalogue = {
         "صورة الملف الشخصي",
     "a11y.userProfileImage":
         "{name} — صورة الملف الشخصي",
-    "a11y.gameScreenshot":
-        "لقطة شاشة من اللعبة",
-    "a11y.screenshotIndex":
-        "لقطة الشاشة {index}",
-    "a11y.prevScreenshots":
-        "لقطات الشاشة السابقة",
-    "a11y.nextScreenshots":
-        "لقطات الشاشة التالية",
     "rating.clickToViewReviews":
         "انقر لعرض المراجعات",
     "rating.reviewCount":
         "({count} مراجعة)",
-    "rating.excellent":
-        "ممتاز",
-    "rating.veryGood":
-        "جيد جدًا",
-    "rating.good":
-        "جيد",
-    "rating.regular":
-        "متوسط",
-    "rating.bad":
-        "ضعيف",
     "search.loading":
         "جارٍ التحميل...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const ar: Catalogue = {
         "الصفحة التالية",
     "pagination.page":
         "صفحة {n}",
-    "game.unknownName":
-        "اسم غير معروف",
-    "game.unknownCategory":
-        "فئة غير معروفة",
-    "game.releasedYear":
-        "صدر في {year}",
     "signIn.steam":
         "تسجيل الدخول عبر Steam",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const ar: Catalogue = {
         "يجب أن يبدأ اسم المستخدم بحرف أو رقم",
     "settings.usernameEnd":
         "يجب أن ينتهي اسم المستخدم بحرف أو رقم",
-    "a11y.gameCover":
-        "غلاف {name}",
-    "a11y.storeLogo":
-        "شعار {name}",
     "err.reviewExists":
         "لقد قيّمت هذه اللعبة بالفعل",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const ar: Catalogue = {
         "سجّل الدخول لتقييم هذه اللعبة ومساعدة الآخرين.",
     "reviewPrompt.write":
         "اكتب مراجعة",
-    "gamepage.foldInfo":
-        "التفاصيل",
-    "gamepage.foldAbout":
-        "نبذة",
-    "gamepage.foldRelated":
-        "ألعاب ذات صلة",
     "roadmap.item.4.0.0.title":
         "المرحلة 1 · العب فورًا، تقدّم، ادعُ أصدقاءك",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const ar: Catalogue = {
         "بما أن الرغبة غير واضحة بعد، هذه ألعاب مميزة من المجموعة المختارة. أضف رغبة بالأسفل لاقتراحات أدق.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "متاهة عيد الميلاد",
-    "chipTalk.open":
-        "اسأل Chip",
     "chipTalk.card":
         "اسأل Chip عن {game}",
     "chipTalk.cardGeneral":

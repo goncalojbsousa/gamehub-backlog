@@ -24,7 +24,7 @@ import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
 
 interface ReviewCardProps {
   review: Review;
-  /** The reviewed game, in whichever catalogue it lives. */
+  /** The reviewed game. */
   target: GameTarget;
   isOwnReview?: boolean;
   onEdit?: () => void;

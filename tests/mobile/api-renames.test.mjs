@@ -1,4 +1,4 @@
-// URL-1 (20/12/2026): the 33 camelCase API routes moved to lowercase, hyphenated
+// URL-1 (20/12/2026): the camelCase API routes moved to lowercase, hyphenated
 // addresses; each old address is rewritten inside the server to the new one.
 // Against the running build: the old and the new address answer alike (same
 // status, same body), neither is missing, and a POST keeps its method and body
@@ -17,7 +17,7 @@ async function call(path, init) {
 }
 
 test('every old API address answers like its new one, with no redirect', async () => {
-    assert.equal(API_RENAMES.length, 33);
+    assert.equal(API_RENAMES.length, 32);
     for (const [from, to] of API_RENAMES) {
         const [old, now] = await Promise.all([call(`${from}?userId=x&gameId=1`), call(`${to}?userId=x&gameId=1`)]);
         assert.ok(!missing(now), `${to} is missing`);

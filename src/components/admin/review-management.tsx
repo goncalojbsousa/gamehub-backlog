@@ -30,9 +30,8 @@ interface Review {
   isEdited: boolean;             // Whether the review has been edited
   createdAt: string;             // Review creation timestamp
   updatedAt: string;             // Last edit timestamp
-  gameId: number | null;         // IGDB id (null for arcade reviews)
-  playComboId?: string | null;   // Arcade slug (null for IGDB reviews)
-  source?: 'IGDB' | 'PLAYCOMBO'; // Which catalogue the review belongs to
+  playComboId: string | null;    // Catalogue slug of the reviewed game
+  gameTitle: string | null;      // Its name in the catalogue (null when it left)
   user: {                        // User who wrote the review
     id: string;                  // User unique identifier
     name: string;                // User's display name
@@ -90,15 +89,13 @@ export const ReviewManagement: React.FC = () => {
    * Sends delete request to API and refreshes review list on success
    * 
    * @param reviewId - The ID of the review to delete
-   * @param gameId - The ID of the game the review belongs to
+   * @param review - The review, for the game it belongs to
    */
   const handleDeleteReview = async (reviewId: number, review: Review) => {
     try {
       // Admins delete by review id; the target only has to be present for the
       // non-admin path, but sending it keeps one code path on the server.
-      const query = review.playComboId
-        ? `playComboId=${encodeURIComponent(review.playComboId)}`
-        : `gameId=${review.gameId ?? 0}`;
+      const query = `playComboId=${encodeURIComponent(review.playComboId ?? '')}`;
       const response = await fetch(`/api/review/delete?${query}`, {
         method: 'DELETE',
         headers: {
@@ -236,13 +233,8 @@ export const ReviewManagement: React.FC = () => {
                     <p className="text-sm text-color_text_sec">
                       {t('adm.reviewForGame')}{' '}
                       <span className="font-medium">
-                        {review.playComboId ?? review.gameId}
+                        {review.gameTitle ?? review.playComboId}
                       </span>
-                      {review.source === 'PLAYCOMBO' ? (
-                        <span className="ml-2 rounded-full bg-color_accent px-2 py-0.5 text-xs font-semibold text-color_main">
-                          {t('play.nav')}
-                        </span>
-                      ) : null}
                     </p>
                     
                     <p className="text-xs text-color_text_sec">

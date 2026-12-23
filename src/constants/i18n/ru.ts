@@ -47,10 +47,6 @@ const ru: Catalogue = {
         "Лучшее за 2026",
     "home.comingSoon":
         "Скоро",
-    "game.openLater":
-        "Страница этой игры сейчас не открывается. А пока попробуйте одну из игр ниже.",
-    "games.none":
-        "Игры не найдены",
     "intro.subtitle":
         "**Список дел из игр, «в которые стоит сыграть»**: те, что у вас уже есть или которые вы планируете, но ещё не успели начать или пройти. Помогает **вести личную библиотеку** и решать, какую игру пройти первой, а какую — потом, чтобы не растеряться и ничего не упустить. Обычно нужен **до или во время** игры (следите за прогрессом: Не начато, Прохожу, Пройдено, На паузе).",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const ru: Catalogue = {
         "Отзывы игроков",
     "gameinfo.gameDetails":
         "Подробности игры",
-    "gameinfo.genres":
-        "Жанры",
-    "gameinfo.themes":
-        "Темы",
-    "gameinfo.perspective":
-        "Камера",
-    "gameinfo.gameModes":
-        "Режимы игры",
-    "gameinfo.releaseDate":
-        "Дата выхода",
-    "gameinfo.platforms":
-        "Платформы",
-    "gameinfo.languageSupport":
-        "Поддержка языков",
-    "gameinfo.filterLanguages":
-        "Фильтр языков...",
-    "gameinfo.noLanguages":
-        "Языки не найдены.",
-    "gameinfo.involvedCompanies":
-        "Компании-участники",
-    "gameinfo.developer":
-        "Разработчик",
-    "gameinfo.porting":
-        "Портирование",
-    "gameinfo.publisher":
-        "Издатель",
-    "gameinfo.supporting":
-        "Поддержка",
-    "gameinfo.shareThisGame":
-        "Поделиться игрой",
     "gamepage.summary":
         "Описание",
-    "gamepage.story":
-        "Сюжет",
-    "gamepage.bestDeals":
-        "Лучшие предложения",
-    "gamepage.viewAllDeals":
-        "Показать все предложения ({count})",
-    "gamepage.expandedGames":
-        "Расширенные игры",
-    "gamepage.expansions":
-        "Дополнения",
-    "gamepage.dlcs":
-        "DLC",
-    "gamepage.bundles":
-        "Наборы",
-    "gamepage.remakes":
-        "Ремейки",
-    "gamepage.remasters":
-        "Ремастеры",
-    "gamepage.parentGame":
-        "Исходная игра",
-    "gamepage.standaloneExpansions":
-        "Отдельные дополнения",
-    "gamepage.forks":
-        "Ответвления",
-    "gamepage.similarGames":
-        "Похожие игры",
     "reviews.title":
         "Отзывы",
     "reviews.count":
@@ -685,24 +625,6 @@ const ru: Catalogue = {
         "Сохранение...",
     "reviewform.selectRating":
         "Пожалуйста, выберите оценку.",
-    "share.text":
-        "Посмотрите {title} на Game9K!",
-    "share.twitter":
-        "Поделиться в Twitter",
-    "share.facebook":
-        "Поделиться в Facebook",
-    "share.reddit":
-        "Поделиться в Reddit",
-    "share.whatsapp":
-        "Поделиться в WhatsApp",
-    "share.copy":
-        "Скопировать ссылку",
-    "share.copied":
-        "Ссылка скопирована",
-    "errors.gameNotFoundTitle":
-        "Упс! Игра не найдена",
-    "errors.gameNotFoundText":
-        "Извините, мы не смогли найти игру, которую вы ищете.",
     "errors.userNotFoundTitle":
         "Упс! Пользователь не найден",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const ru: Catalogue = {
         "Фото профиля",
     "a11y.userProfileImage":
         "{name} — изображение профиля",
-    "a11y.gameScreenshot":
-        "Скриншот игры",
-    "a11y.screenshotIndex":
-        "Скриншот {index}",
-    "a11y.prevScreenshots":
-        "Предыдущие скриншоты",
-    "a11y.nextScreenshots":
-        "Следующие скриншоты",
     "rating.clickToViewReviews":
         "Нажмите, чтобы посмотреть отзывы",
     "rating.reviewCount":
         "({count} отзывов)",
-    "rating.excellent":
-        "Отлично",
-    "rating.veryGood":
-        "Очень хорошо",
-    "rating.good":
-        "Хорошо",
-    "rating.regular":
-        "Средне",
-    "rating.bad":
-        "Плохо",
     "search.loading":
         "Загрузка...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const ru: Catalogue = {
         "Следующая страница",
     "pagination.page":
         "Страница {n}",
-    "game.unknownName":
-        "Название неизвестно",
-    "game.unknownCategory":
-        "Категория неизвестна",
-    "game.releasedYear":
-        "Выход в {year}",
     "signIn.steam":
         "Войти через Steam",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const ru: Catalogue = {
         "Имя пользователя должно начинаться с буквы или цифры",
     "settings.usernameEnd":
         "Имя пользователя должно заканчиваться буквой или цифрой",
-    "a11y.gameCover":
-        "Обложка {name}",
-    "a11y.storeLogo":
-        "Логотип {name}",
     "err.reviewExists":
         "Вы уже оставили отзыв на эту игру",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const ru: Catalogue = {
         "Войдите, чтобы оценить игру и помочь другим выбрать.",
     "reviewPrompt.write":
         "Написать отзыв",
-    "gamepage.foldInfo":
-        "Сведения",
-    "gamepage.foldAbout":
-        "Об игре",
-    "gamepage.foldRelated":
-        "Похожие игры",
     "roadmap.item.4.0.0.title":
         "Этап 1 · Играй сразу, расти, зови друзей",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const ru: Catalogue = {
         "Пока неясно, поэтому вот заметные игры из подборки. Добавьте пожелание ниже, чтобы уточнить.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Рождественский лабиринт",
-    "chipTalk.open":
-        "Спроси Chip",
     "chipTalk.card":
         "Спроси Chip про {game}",
     "chipTalk.cardGeneral":

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { auth } from '@/src/lib/auth/authConfig';
 
 
@@ -37,16 +38,18 @@ export async function GET() {
     ] = await Promise.all([
       prisma.user.count(),
       prisma.user.count({ where: { isBanned: true } }),
-      prisma.review.count(),
+      prisma.review.count({ where: CATALOGUE_ROWS }),
       prisma.userGameStatus.groupBy({
-        by: ['gameId'],
-        _count: { gameId: true }
+        by: ['playComboId'],
+        where: CATALOGUE_ROWS,
+        _count: { playComboId: true }
       }),
       prisma.review.aggregate({
+        where: CATALOGUE_ROWS,
         _avg: { rating: true }
       }),
       prisma.review.count({
-        where: { createdAt: { gte: firstDayOfMonth } }
+        where: { ...CATALOGUE_ROWS, createdAt: { gte: firstDayOfMonth } }
       }),
       prisma.user.count({
         where: { createdAt: { gte: firstDayOfMonth } }

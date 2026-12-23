@@ -12,10 +12,8 @@ import { apiErrorMessage } from "@/src/constants/errorCodes";
 import { targetQuery, type GameTarget } from '@/src/lib/gameTarget';
 
 /**
- * `target` names the game in either catalogue. The IGDB page passes
- * `{ source: 'IGDB', gameId }`; the arcade page passes `{ source: 'PLAYCOMBO',
- * playComboId }`. The query string is built from it once, so every request in
- * this component addresses the right game without the caller repeating it.
+ * `target` names the game. The query string is built from it once, so every
+ * request in this component addresses the right game.
  */
 interface GameReviewsProps {
   target: GameTarget;
@@ -330,7 +328,6 @@ export const GameReviews: React.FC<GameReviewsProps> = ({ target, openSignal = 0
         >
           <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-color_hover sm:hidden" aria-hidden="true" />
           <ReviewForm
-            gameId={target.source === 'IGDB' ? target.gameId : 0}
             initialRating={userReview?.rating || 0}
             initialContent={userReview?.content || ""}
             onSubmit={isEditing ? handleUpdateReview : handleCreateReview}

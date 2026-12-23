@@ -14,33 +14,6 @@ import { TALK_KINDS, TALK_SKILLS, type TalkFacts, type TalkGame, type TalkKind, 
 /** Similar games shown under "Có game nào giống?". */
 export const TALK_SIMILAR = 3;
 
-/** IGDB genre names (the /game/[slug] pages) to the shelf whose answers fit best; anything else is `other`. */
-const IGDB_KIND: Record<string, TalkKind> = {
-    puzzle: 'puzzle',
-    strategy: 'puzzle',
-    'turn-based strategy (tbs)': 'puzzle',
-    'real time strategy (rts)': 'puzzle',
-    tactical: 'puzzle',
-    racing: 'racing',
-    shooter: 'shooter',
-    sport: 'sports',
-    platform: 'platform',
-    adventure: 'adventure',
-    'role-playing (rpg)': 'adventure',
-    'point-and-click': 'adventure',
-    arcade: 'arcade',
-    music: 'arcade',
-    'quiz/trivia': 'quiz',
-};
-
-export function kindFromGenres(genres: readonly string[]): TalkKind {
-    for (const g of genres) {
-        const kind = IGDB_KIND[g.trim().toLowerCase()];
-        if (kind) return kind;
-    }
-    return 'other';
-}
-
 const asKind = (category: string): TalkKind => ((TALK_KINDS as readonly string[]).includes(category) ? (category as TalkKind) : 'other');
 const asSkills = (list: readonly (string | null | undefined)[]): TalkSkill[] =>
     list.filter((s, i, all): s is TalkSkill => !!s && (TALK_SKILLS as readonly string[]).includes(s) && all.indexOf(s) === i);
@@ -59,12 +32,6 @@ function shortDescription(game: PlayComboGame): { text: string; lang: 'vi' | 'en
 
 const clip = (s: string, max = 220) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);
 
-function hashIndex(id: string, size: number): number {
-    let h = 0;
-    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-    return size ? h % size : 0;
-}
-
 export interface FactsInput {
     /** The selection (playComboGames), already in editorial order. */
     catalogue: readonly PlayComboGame[];
@@ -74,49 +41,34 @@ export interface FactsInput {
 }
 
 /**
- * Facts about a catalogue game (`id`), or about an IGDB-only game known by its
- * genres. Similar games come only from the selection: same shelf, most alike
+ * Facts about one game of the catalogue; no game when `id` is absent, unknown
+ * or hidden. Similar games come only from the selection: same shelf, most alike
  * first, never hidden, never for older players than the game (and at most 12+
  * for children and guests).
  */
-export function talkFacts(
-    target: { id: string | null; genres?: readonly string[]; seed?: string } | null,
-    { catalogue, hidden = [], ratings = {}, minor }: FactsInput,
-): Pick<TalkFacts, 'game' | 'minor'> {
-    if (!target) return { game: null, minor };
+export function talkFacts(id: string | null, { catalogue, hidden = [], ratings = {}, minor }: FactsInput): Pick<TalkFacts, 'game' | 'minor'> {
     const blocked = new Set(hidden);
-    const game = target.id ? catalogue.find((g) => g.id === target.id && !blocked.has(g.id)) ?? null : null;
-    const kind = game ? asKind(game.category) : kindFromGenres(target.genres ?? []);
+    const game = id && !blocked.has(id) ? catalogue.find((g) => g.id === id) : undefined;
+    if (!game) return { game: null, minor };
+    const kind = asKind(game.category);
 
     const ageOf = (g: PlayComboGame) => minAge(g, ratings[g.id]);
-    const cap = Math.min(game ? ageOf(game) : 12, minor ? 12 : 18);
-    const pool = catalogue.filter((g) => g.id !== game?.id && !blocked.has(g.id) && ageOf(g) <= cap && (kind === 'other' || g.category === kind));
-    let similar: PlayComboGame[];
-    if (game) similar = bySimilarity(game, pool).slice(0, TALK_SIMILAR);
-    else if (kind === 'other') similar = [];
-    else {
-        const at = hashIndex(target.seed ?? '', pool.length);
-        similar = [...pool.slice(at), ...pool.slice(0, at)].slice(0, TALK_SIMILAR);
-    }
-
-    const skills = game
-        ? asSkills(OWN_GAME_SKILLS[game.id] ? [...OWN_GAME_SKILLS[game.id]] : CATEGORY_SKILLS[game.category] ?? [])
-        : kind === 'other'
-          ? []
-          : asSkills(CATEGORY_SKILLS[kind as keyof typeof CATEGORY_SKILLS] ?? []);
-    const description = game ? shortDescription(game) : { text: '', lang: null };
-    const brief = (g: PlayComboGame): TalkGame => ({ id: g.id, title: g.title, image: g.image });
+    const cap = Math.min(ageOf(game), minor ? 12 : 18);
+    const pool = catalogue.filter((g) => g.id !== game.id && !blocked.has(g.id) && ageOf(g) <= cap && (kind === 'other' || g.category === kind));
+    const description = shortDescription(game);
 
     return {
         minor,
         game: {
-            id: game?.id ?? null,
-            title: game?.title ?? '',
+            id: game.id,
+            title: game.title,
             kind,
-            skills,
+            skills: asSkills(OWN_GAME_SKILLS[game.id] ? [...OWN_GAME_SKILLS[game.id]] : CATEGORY_SKILLS[game.category] ?? []),
             description: description.text,
             descriptionLang: description.lang,
-            similar: similar.map(brief),
+            similar: bySimilarity(game, pool)
+                .slice(0, TALK_SIMILAR)
+                .map((g): TalkGame => ({ id: g.id, title: g.title, image: g.image })),
         },
     };
 }

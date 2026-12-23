@@ -14,7 +14,7 @@ import {
 } from '../../src/lib/chip/talk';
 import { FORBIDDEN, replyIsSafe, screenInput } from '../../src/lib/chip/talk-filter';
 import { answerTyped, type ModelTalk, type TypedDeps } from '../../src/lib/chip/talk-core';
-import { kindFromGenres, talkFacts } from '../../src/lib/chip/talk-facts';
+import { talkFacts } from '../../src/lib/chip/talk-facts';
 import { aiAllowedFor } from '../../src/lib/search/ai-gate';
 import { playComboGames } from '../../src/data/playcombo-games';
 import { minAge } from '../../src/data/age-ratings';
@@ -224,8 +224,7 @@ test('answers are built from the facts only', () => {
     assert.match(how.text, /Vuốt để dồn ô/, 'Vietnamese description shown in Vietnamese');
     assert.match(how.text, /Bấm Chơi/, 'a playable game says how to start');
     assert.doesNotMatch(answerFor('how', game(), CHIP_TALK_EN.words, 'en').text, /Vuốt/, 'no Vietnamese description in English');
-    assert.doesNotMatch(answerFor('how', game({ id: null, kind: 'other' }), w, 'vi', 'Celeste').text, /Bấm Chơi/, 'not playable here: no play hint');
-    assert.match(answerFor('how', game({ id: null, kind: 'other' }), w, 'vi', 'Celeste').text, /Celeste/);
+    assert.match(answerFor('how', game({ kind: 'other' }), w, 'vi', 'Mahjong').text, /Mahjong/);
 
     const learn = answerFor('learn', game(), w, 'vi');
     assert.match(learn.text, /Tư duy logic/);
@@ -277,7 +276,7 @@ test('every ready-made line, in all 12 languages: nothing forbidden, no urging, 
 test('similar games come from the selection, same shelf, never hidden, within the age', () => {
     const base = playComboGames.find((g) => g.category === 'puzzle')!;
     const hiddenOne = playComboGames.find((g) => g.category === 'puzzle' && g.id !== base.id)!;
-    const f = talkFacts({ id: base.id }, { catalogue: playComboGames, hidden: [hiddenOne.id], minor: true });
+    const f = talkFacts(base.id, { catalogue: playComboGames, hidden: [hiddenOne.id], minor: true });
     assert.equal(f.game?.id, base.id);
     assert.equal(f.game?.title, base.title);
     assert.equal(f.game?.kind, 'puzzle');
@@ -296,23 +295,19 @@ test('similar games come from the selection, same shelf, never hidden, within th
     // Children never get a game above 12+ suggested, even from a 12+ game.
     const shooter = playComboGames.find((g) => g.category === 'shooter');
     if (shooter) {
-        const kid = talkFacts({ id: shooter.id }, { catalogue: playComboGames, ratings: { [shooter.id]: '16+' }, minor: true });
+        const kid = talkFacts(shooter.id, { catalogue: playComboGames, ratings: { [shooter.id]: '16+' }, minor: true });
         for (const s of kid.game!.similar) assert.ok(minAge(playComboGames.find((x) => x.id === s.id)!) <= 12);
     }
 });
 
-test('an IGDB-only game is matched by genre; unknown genres get no suggestions; no game means general', () => {
-    assert.equal(kindFromGenres(['Racing']), 'racing');
-    assert.equal(kindFromGenres(['Role-playing (RPG)']), 'adventure');
-    assert.equal(kindFromGenres(['Card & Board Game']), 'other');
-    assert.equal(kindFromGenres([]), 'other');
-    const racing = talkFacts({ id: null, genres: ['Racing'], seed: 'forza' }, { catalogue: playComboGames, minor: true });
-    assert.equal(racing.game?.id, null);
-    assert.equal(racing.game?.title, '');
-    for (const s of racing.game!.similar) assert.equal(playComboGames.find((g) => g.id === s.id)?.category, 'racing');
-    const other = talkFacts({ id: null, genres: ['Simulator'] }, { catalogue: playComboGames, minor: false });
-    assert.deepEqual(other.game?.similar, []);
-    assert.deepEqual(talkFacts(null, { catalogue: playComboGames, minor: true }), { game: null, minor: true });
+test('Chip only talks about games on Game9K: no id, an unknown id or a hidden game means general questions', () => {
+    const none = { game: null, minor: true };
+    assert.deepEqual(talkFacts(null, { catalogue: playComboGames, minor: true }), none);
+    assert.deepEqual(talkFacts('grand-theft-auto-v', { catalogue: playComboGames, minor: true }), none);
+    const g = playComboGames[0];
+    assert.deepEqual(talkFacts(g.id, { catalogue: playComboGames, hidden: [g.id], minor: true }), none);
+    // The route reads no game name or genre list from the visitor.
+    assert.doesNotMatch(read('src/app/api/chip/talk/route.ts'), /genres|input\.name/);
 });
 
 // ---------- placement and loading ----------

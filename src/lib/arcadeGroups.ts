@@ -9,7 +9,7 @@ import type { PlayComboCategoryId } from '@/src/data/playcombo';
 /** How many arcade hits the navbar dropdown shows before "see all". */
 export const NAVBAR_ARCADE_LIMIT = 6;
 
-/** How many arcade hits the full search page shows above its IGDB grid. */
+/** How many arcade hits the full search page shows. */
 export const PAGE_ARCADE_LIMIT = 24;
 
 /** Editorial category order shared by the arcade and search. */
