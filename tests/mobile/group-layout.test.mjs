@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, PHONES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const ID = '86c32427-0000-4000-8000-000000000001';
 const SHOTS = process.env.GROUP_SHOTS || '';
@@ -102,7 +103,7 @@ for (const engine of ENGINES) {
                     assert.equal(await workshop.count(), 1);
                     assert.ok(((await workshop.boundingBox())?.height ?? 0) >= 44, 'workshop link is thumb-sized');
                     assert.equal(await page.locator(card('fr-me')).evaluate((d) => d.open), false, 'my settings start folded');
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                     if (phone.name === 'iPhone 13') {
                         await page.setViewportSize({ width: 390, height: 844 });
                         await page.waitForTimeout(200);
@@ -138,7 +139,7 @@ for (const engine of ENGINES) {
                     assert.ok(left / w < 0.15 && right / w < 0.15, `side bands ${left}px / ${right}px`);
                     const width = await page.evaluate(() => document.documentElement.scrollWidth);
                     assert.ok(width <= w);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                     if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `group-${w}x${h}.png`), fullPage: w === 1440 });
                 } finally {
                     await context.close();

@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const fx = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', path.join(root, 'tools/screens/group-fixtures.ts')], { cwd: root, encoding: 'utf8' }));
@@ -92,7 +93,7 @@ for (const engine of ENGINES) {
                     assert.equal(await button.count(), 0);
                     await shot('done');
                     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 1);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await ctx.close();
                 }

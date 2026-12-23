@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, PHONES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.MOMENT_SHOTS || '';
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#0ea5e9"/></svg>';
@@ -88,13 +89,6 @@ async function setup(browser, viewport, options = {}) {
     await page.route(`**/api/moments/${GONE}/open`, (route) => route.fulfill({ status: 410, json: { code: 'moment.expired' } }));
     return { page, context, errors, posts };
 }
-
-/**
- * WebKit reports a request cut short by page.goto (this test moves between pages) as "… due to
- * access control checks", although the app catches it; mobile.test.mjs filters the same way.
- */
-const cutByNavigation = /localhost:\d+\/api\/\S+ due to access control checks/;
-const uncaught = (errors) => errors.filter((m) => !cutByNavigation.test(m));
 
 /** Sideways overflow and buttons under 24×24 inside one layer. */
 async function fits(page, selector) {

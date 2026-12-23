@@ -7,6 +7,7 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const { open } = createRequire(import.meta.url)('../../tools/screens/mock-player.cjs');
 const PHONE = [390, 844];
@@ -38,7 +39,7 @@ for (const engine of ENGINES) {
                 const box = await play.boundingBox();
                 assert.ok(box.y + box.height <= 844, `the main button ends at ${box.y + box.height}`);
                 assert.ok(box.height >= 44);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -58,7 +59,7 @@ for (const engine of ENGINES) {
                 assert.equal((await page.request.get(BASE + href)).status(), 200);
                 await page.locator('button[data-piece=orrery]').click();
                 assert.match(await page.getByTestId('station-left').innerText(), /230 XP/);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -102,7 +103,7 @@ for (const engine of ENGINES) {
                     throw new Error(`${e.message}\n  device: ${held}\n  panel: ${(await page.getByTestId('station-panel').innerText()).slice(0, 200)}\n  kit: ${await kit.count() ? (await kit.innerText()).slice(-120) : 'not on the page'}`);
                 });
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -149,7 +150,7 @@ for (const engine of ENGINES) {
                 await safe();
                 assert.ok((await card.getByRole('button').boundingBox()).height >= 44);
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -174,7 +175,7 @@ for (const engine of ENGINES) {
                 await page.goto(`${BASE}/chip/station`, { waitUntil: 'networkidle' });
                 await page.waitForTimeout(800);
                 assert.equal(await up.count(), 0, 'shown once');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -193,7 +194,7 @@ for (const engine of ENGINES) {
                 assert.match(await count(page), /^6\/10/, 'a pin mends nothing');
                 await panel.getByRole('button', { name: 'Bỏ ghim' }).click();
                 await panel.getByText('Mô hình Hệ Mặt Trời').first().waitFor();
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -234,7 +235,7 @@ for (const engine of ENGINES) {
                     assert.ok(h.width >= 44 && h.x + h.width <= box.x + box.width + 1, 'the handle stays inside, thumb-sized');
                     await page.keyboard.press('Home');
                     assert.equal(await now(), 0);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await page.close();
                 }
@@ -267,7 +268,7 @@ for (const engine of ENGINES) {
                     return d.contains(document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 200)));
                 });
                 assert.equal(onTop, true, 'the share sheet is above the page');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -303,7 +304,7 @@ for (const engine of ENGINES) {
                 await page.waitForTimeout(1200);
                 assert.equal(await up.count(), 0, 'once per level');
                 assert.equal(await page.getByTestId('first-time').count(), 0, 'once per game');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -406,7 +407,7 @@ for (const engine of ENGINES) {
                 await page.getByRole('button', { name: 'Trước và sau' }).click();
                 await page.getByTestId('before-after').locator('img[src$="window-moon.svg"]').waitFor({ state: 'attached' });
                 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }
@@ -428,7 +429,7 @@ for (const engine of ENGINES) {
                 await page.reload({ waitUntil: 'load' });
                 await page.getByRole('button', { name: 'Thử lại' }).waitFor({ timeout: 15_000 });
                 assert.match(await count(page), /^2\/10/);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
             }

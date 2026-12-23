@@ -4,11 +4,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const GAME = '/play/g9k-chip-runner';
 const GUIDE = '/news/chip-runner-guide';
 /** WebKit reports a fetch cut short by a page change as a page error, though the app catches it (as in news.test.mjs). */
-const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
+const real = (errors) => uncaught(errors, { api: /player\/(register|sync)/ });
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const shown = (page, id) => page.locator(`[data-testid=${id}]:visible`);
 
@@ -156,7 +157,7 @@ test('"Game giáo dục" on the home and /play: chips choose a subject, only the
         assert.equal(await page.locator('h1').innerText(), 'Game giáo dục: Sức khoẻ');
         assert.equal(await page.locator('main section ul.grid > li').count(), 7);
         assert.match(await (await fetch(`${BASE}/games/education/nothing`)).text(), /noindex/);
-        assert.deepEqual(errors.filter((e) => !cutByNavigation.test(e)), []);
+        assert.deepEqual(real(errors), []);
         await context.close();
     } finally {
         await browser.close();
