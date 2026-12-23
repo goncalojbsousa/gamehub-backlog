@@ -20,8 +20,7 @@ export function NewsStrip({ gameId = null, locale }: { gameId?: string | null; l
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4">
                 <h2 className="text-xl font-bold text-color_text">{t('news.more')}</h2>
                 <Link href="/news" className={`inline-flex min-h-11 items-center gap-1.5 rounded text-sm font-semibold text-color_accent underline-offset-4 hover:underline ${FOCUS}`}>
-                    <span aria-hidden="true">📰</span>
-                    {t('nav.chip.news')} · {t('news.all')}
+                    {t('news.all')} ›
                 </Link>
             </div>
             <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">

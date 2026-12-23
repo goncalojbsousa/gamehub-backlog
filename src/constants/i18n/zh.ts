@@ -2300,7 +2300,7 @@ const zh: Catalogue = {
     "about.reason3Title":
         "Chip 带路",
     "about.reason3Text":
-        "小狐狸 Chip 陪你玩遍科学游戏，还在“Chip 的新闻”里写玩法攻略。",
+        "小狐狸 Chip 陪你玩遍科学游戏，还在“Chip 的文章”里写玩法攻略。",
     "about.reason4Title":
         "越南语优先，一点就玩",
     "about.reason4Text":
@@ -6573,9 +6573,9 @@ const zh: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
     "nav.chip.news":
-        "Chip 的新闻",
+        "Chip 的文章",
     "seo.news.title":
-        "Chip 的新闻：游戏攻略与技巧",
+        "Chip 的文章：游戏攻略与技巧",
     "seo.news.description":
         "Chip 讲解 Game9K 自制游戏的玩法、拿满星星的技巧和背后的真实知识：细胞、化学、水稻、心脏和大脑。读完就能玩。",
     "news.intro":
@@ -6638,10 +6638,32 @@ const zh: Catalogue = {
         "Chip 渡河小侦探",
     "owngame.g9k-chip-runner.title":
         "Chip 探索人体",
-    "play.health":
-        "健康游戏",
-    "play.healthLine":
-        "和 Chip 一起边玩边探索身体。",
+    "edu.title":
+        "教育游戏",
+    "edu.line":
+        "边玩边了解身体、自然和数字。",
+    "edu.subjects":
+        "选择科目",
+    "edu.all":
+        "全部",
+    "edu.seeAll":
+        "查看全部教育游戏",
+    "edu.subject.health":
+        "健康",
+    "edu.subject.chemistry":
+        "化学",
+    "edu.subject.biology":
+        "生物",
+    "edu.subject.math":
+        "数学",
+    "edu.astronomy":
+        "天文",
+    "edu.healthNote":
+        "游戏提供的是科普知识，不是医疗建议。",
+    "seo.education.description":
+        "在浏览器中免费玩的教育游戏：人体、化学、生物和数学。无需安装，点开就玩。",
+    "edu.chip":
+        "教育",
 };
 
 export default zh;

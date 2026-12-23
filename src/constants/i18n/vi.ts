@@ -2302,7 +2302,7 @@ const vi = {
     "about.reason3Title":
         "Chip dẫn đường",
     "about.reason3Text":
-        "Chú cáo Chip đi cùng bạn qua các game khoa học và viết hướng dẫn chơi trong Tin của Chip.",
+        "Chú cáo Chip đi cùng bạn qua các game khoa học và viết hướng dẫn chơi trong Bài Viết từ Chip.",
     "about.reason4Title":
         "Tiếng Việt, mở là chơi",
     "about.reason4Text":
@@ -6575,9 +6575,9 @@ const vi = {
     "owngame.g9k-cell-patrol.title":
         "Chip Tuần Tra Tế Bào",
     "nav.chip.news":
-        "Tin của Chip",
+        "Bài Viết từ Chip",
     "seo.news.title":
-        "Tin của Chip: hướng dẫn và mẹo chơi game",
+        "Bài Viết từ Chip: hướng dẫn và mẹo chơi game",
     "seo.news.description":
         "Chip kể cách chơi, mẹo lấy đủ sao và điều lý thú trong các game Game9K tự làm: tế bào, hoá học, cây lúa, tim, não. Đọc xong bấm là chơi.",
     "news.intro":
@@ -6627,7 +6627,7 @@ const vi = {
     "news.more":
         "Bài khác của Chip",
     "news.all":
-        "Xem tất cả bài",
+        "Xem tất cả Bài Viết từ Chip",
     "news.english":
         "Bài này viết bằng tiếng Việt và tiếng Anh.",
     "news.guide":
@@ -6640,10 +6640,32 @@ const vi = {
         "Chip Thám Tử Qua Sông",
     "owngame.g9k-chip-runner.title":
         "Chip Khám Phá Cơ Thể",
-    "play.health":
-        "Game sức khoẻ",
-    "play.healthLine":
-        "Vừa chơi vừa khám phá cơ thể mình cùng Chip.",
+    "edu.title":
+        "Game giáo dục",
+    "edu.line":
+        "Vừa chơi vừa hiểu thêm về cơ thể, thiên nhiên và con số.",
+    "edu.subjects":
+        "Chọn môn",
+    "edu.all":
+        "Tất cả",
+    "edu.seeAll":
+        "Xem tất cả Game giáo dục",
+    "edu.subject.health":
+        "Sức khoẻ",
+    "edu.subject.chemistry":
+        "Hoá học",
+    "edu.subject.biology":
+        "Sinh học",
+    "edu.subject.math":
+        "Toán",
+    "edu.astronomy":
+        "Thiên văn",
+    "edu.healthNote":
+        "Game là kiến thức phổ thông, không phải lời khuyên y tế.",
+    "seo.education.description":
+        "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
+    "edu.chip":
+        "Giáo dục",
 };
 
 export type TranslationKey = keyof typeof vi;

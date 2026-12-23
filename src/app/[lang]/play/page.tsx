@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import PlayArcade, { type ArcadeInitial } from './play-arcade';
 import { PLAYCOMBO_CATEGORIES, type PlayComboGame } from '@/src/data/playcombo';
 import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
+import { educationGames } from '@/src/lib/shelves/education';
 import { playableGames } from '@/src/lib/catalog/studio';
 
 /**
@@ -38,5 +39,5 @@ async function initialData(): Promise<ArcadeInitial> {
 }
 
 export default async function PlayPage() {
-    return <PlayArcade initial={await initialData()} />;
+    return <PlayArcade initial={await initialData()} education={await educationGames()} />;
 }

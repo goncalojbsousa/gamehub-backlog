@@ -121,7 +121,7 @@ function titleSizeClass(title: string): string {
     return 'text-lg sm:text-xl lg:text-2xl';
 }
 
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null, guide = null, health = null, news = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game sức khoẻ", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ health?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
+export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -607,7 +607,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 </div>
                             </div>
                         </div>
-                        <div className="hidden lg:block">{health}</div>
+                        <div className="hidden lg:block">{education}</div>
                     </aside>
 
                     {/* Player + reviews */}
@@ -871,7 +871,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                         )}
 
                         {/* Phones and tablets: the side column comes last there, so it stands here. */}
-                        <div className="empty:hidden lg:hidden">{health}</div>
+                        <div className="empty:hidden lg:hidden">{education}</div>
 
                         {game.description ? (
                             <div className="rounded-xl border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">

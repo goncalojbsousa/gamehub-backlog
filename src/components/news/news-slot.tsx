@@ -13,9 +13,9 @@ export function NewsSlot({ strip, children }: { strip: ReactNode; children: Reac
     return <Slot.Provider value={strip}>{children}</Slot.Provider>;
 }
 
-/** The block for this page: none on /news and its articles (they list the articles themselves) nor in the admin pages. */
+/** The block for this page: none on /news and its articles (they list the articles themselves) nor in the admin pages and a studio's own workspace. */
 export function useNewsStrip(): ReactNode {
     const strip = useContext(Slot);
     const path = usePathname();
-    return /^\/(news|admin)(\/|$)/.test(path) ? null : strip;
+    return /^\/(news|admin|studio\/(games|insights|preview))(\/|$)/.test(path) ? null : strip;
 }

@@ -11,6 +11,7 @@ import { CiPlay1 } from 'react-icons/ci';
 import { FaList, FaPause } from 'react-icons/fa6';
 import { useUser } from '@/src/context/userContext';
 import { useLanguage } from '@/src/context/languageContext';
+import { useHydrated } from '@/src/hooks/useHydrated';
 import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
 import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
@@ -58,7 +59,8 @@ export function PlayComboCard({
     /** Fired after the server accepted a write, so owning pages can re-count. */
     onStatusChange?: () => void;
 }) {
-    const { isAuthenticated } = useUser();
+    const signedIn = useUser().isAuthenticated;
+    const isAuthenticated = useHydrated() && signedIn;
     const { t, locale } = useLanguage();
     const plays = playsText(usePlays(game.id), locale);
     const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };

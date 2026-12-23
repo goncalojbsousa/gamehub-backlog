@@ -27,7 +27,7 @@ Chủ dự án duyệt các chỗ sửa này ngày 23/12/2026.
 
 - **Điều 1:** trang ghi "hơn 12 game" theo lời chủ dự án khi duyệt; số đếm hiện tại là 13 (Chip Khám Phá Cơ Thể vừa gộp). Bỏ "có nguồn cho từng câu": chỉ một số game hiện nguồn ngay trong game, và tài liệu nguồn còn câu "Chưa tra" hoặc "Chưa có nguồn".
 - **Điều 2:** bỏ "Tiến sĩ kiểm" ở tiêu đề vì chưa tiến sĩ nào kiểm. Bỏ "tự rà từng câu": phần rà do AI làm, thường chỉ các câu chính, và chưa làm cho 4 game (tài liệu 89, 90, 91, 93). Bỏ "đúng chuyên môn" vì code không chặn tiến sĩ khác ngành, chỉ hiện lĩnh vực của người ký. Tên nhãn lấy theo khoá `kc.badge.title` ở từng ngôn ngữ (tiếng Anh: "Fact-checked").
-- **Điều 3:** thêm lại Tin của Chip ngày 23/12/2026, sau khi PR #333 gộp. Trang ghi "viết hướng dẫn chơi", chưa ghi "từng game": lúc này mới 2 trên 13 game khoa học có bài đã đăng (Chip Ghép Phân Tử, Chip Và Đội Bạch Cầu), 10 bài còn `draft: true`, Chip Khám Phá Cơ Thể chưa có bài. Đủ 13 bài đã đăng thì đổi thành "từng game" được. Tên lấy theo khoá `nav.chip.news`.
+- **Điều 3:** thêm lại Bài Viết từ Chip ngày 23/12/2026, sau khi PR #333 gộp. Trang ghi "viết hướng dẫn chơi", chưa ghi "từng game": lúc này mới 2 trên 13 game khoa học có bài đã đăng (Chip Ghép Phân Tử, Chip Và Đội Bạch Cầu), 10 bài còn `draft: true`, Chip Khám Phá Cơ Thể chưa có bài. Đủ 13 bài đã đăng thì đổi thành "từng game" được. Tên lấy theo khoá `nav.chip.news`.
 - **Điều 4:** "nhiều game khoa học bám chương trình học", không nói chung mọi kiến thức.
 
 Nhãn ở điều 2 tự tắt khi đổi bản với game nhà làm và game studio; game ở trang ngoài thì ADMIN phải bấm "Bản mới, cần xác nhận lại" (tài liệu 76, mục 4).

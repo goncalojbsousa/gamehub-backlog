@@ -2300,7 +2300,7 @@ const hi: Catalogue = {
     "about.reason3Title":
         "Chip राह दिखाता है",
     "about.reason3Text":
-        "लोमड़ी Chip विज्ञान गेम में आपके साथ चलता है और \"Chip की ख़बरें\" में खेलने की गाइड लिखता है।",
+        "लोमड़ी Chip विज्ञान गेम में आपके साथ चलता है और \"Chip के लेख\" में खेलने की गाइड लिखता है।",
     "about.reason4Title":
         "पहले वियतनामी, एक टैप में खेल",
     "about.reason4Text":
@@ -6573,9 +6573,9 @@ const hi: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
     "nav.chip.news":
-        "Chip की ख़बरें",
+        "Chip के लेख",
     "seo.news.title":
-        "Chip की ख़बरें: गेम गाइड और टिप्स",
+        "Chip के लेख: गेम गाइड और टिप्स",
     "seo.news.description":
         "Chip बताता है Game9K के अपने गेम कैसे खेलें, सारे सितारे कैसे पाएँ और उनके पीछे का सच्चा विज्ञान: कोशिका, रसायन, धान, दिल और दिमाग़।",
     "news.intro":
@@ -6638,10 +6638,32 @@ const hi: Catalogue = {
         "Chip, नदी का जासूस",
     "owngame.g9k-chip-runner.title":
         "Chip की शरीर की खोज",
-    "play.health":
-        "सेहत वाले गेम",
-    "play.healthLine":
-        "Chip के साथ खेलें और अपने शरीर को जानें।",
+    "edu.title":
+        "शिक्षा वाले गेम",
+    "edu.line":
+        "खेलते-खेलते शरीर, प्रकृति और संख्याओं को समझें।",
+    "edu.subjects":
+        "विषय चुनें",
+    "edu.all":
+        "सभी",
+    "edu.seeAll":
+        "सभी शिक्षा वाले गेम देखें",
+    "edu.subject.health":
+        "सेहत",
+    "edu.subject.chemistry":
+        "रसायन",
+    "edu.subject.biology":
+        "जीव विज्ञान",
+    "edu.subject.math":
+        "गणित",
+    "edu.astronomy":
+        "खगोल",
+    "edu.healthNote":
+        "गेम में सामान्य जानकारी है, यह चिकित्सा सलाह नहीं है।",
+    "seo.education.description":
+        "ब्राउज़र में मुफ़्त शिक्षा वाले गेम: मानव शरीर, रसायन, जीव विज्ञान और गणित। कुछ इंस्टॉल नहीं करना, बस खेलें।",
+    "edu.chip":
+        "शिक्षा",
 };
 
 export default hi;

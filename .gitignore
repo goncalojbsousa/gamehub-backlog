@@ -53,5 +53,5 @@ certificates
 /public/downloads/game9k-starter-kit.zip
 /public/kits/
 
-# Tin của Chip: danh sách bài tự gom từ src/data/news/ (tools/news/list.cjs, tài liệu 94)
+# Bài Viết từ Chip: danh sách bài tự gom từ src/data/news/ (tools/news/list.cjs, tài liệu 94)
 /src/lib/news/all.generated.ts

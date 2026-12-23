@@ -21,7 +21,7 @@ const pagePath = (path: string): string => path.split('#')[0] || '/';
 
 /**
  * `{ vi: '/games', en: '/en/games', …, 'x-default': '/games' }`: đường dẫn tương đối cho metadata.
- * `only`: trang chỉ có ở vài ngôn ngữ (bài Tin của Chip: vi, en) thì chỉ liệt kê những bản đó.
+ * `only`: trang chỉ có ở vài ngôn ngữ (bài Bài Viết từ Chip: vi, en) thì chỉ liệt kê những bản đó.
  */
 export function languagePaths(path: string, only?: readonly LocaleCode[]): Record<string, string> {
     const bare = pagePath(path);

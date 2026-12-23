@@ -10,7 +10,7 @@ import { newsCard } from '@/src/lib/news/read';
 import { breadcrumbJsonLd, itemListJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
 import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 
-/** Tin của Chip (docs/nghiep-vu/94-tin-cua-chip.md): the articles are in the code, so the page is built once per deploy. */
+/** Bài Viết từ Chip (docs/nghiep-vu/94-tin-cua-chip.md): the articles are in the code, so the page is built once per deploy. */
 export const dynamic = 'force-static';
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('news', undefined, { locale }));
