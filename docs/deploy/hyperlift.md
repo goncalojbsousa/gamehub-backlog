@@ -2,6 +2,8 @@
 
 Hyperlift dựng image từ `Dockerfile` ở gốc repo, rồi chạy container đó. Bản trên Vercel (game9khub.vercel.app) vẫn chạy song song. Hai bản dùng chung một cơ sở dữ liệu Supabase.
 
+Trang giới thiệu công ty mẹ cho cùng tên miền, và các cách đặt nó cạnh bản này: [9kholdings-landing.md](9kholdings-landing.md).
+
 ## 1. Repo mà Hyperlift đọc
 
 Hyperlift được nối với repo `khanhlegood1/game9k.com`, nhánh `main`. Repo này phải có cùng mã với `xuankhanh1612/gamehub-backlog`, gồm cả `Dockerfile` và `.dockerignore`. Mỗi lần cập nhật, đẩy `main` sang:
