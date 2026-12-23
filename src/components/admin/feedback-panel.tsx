@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useFeedbackCopy, type FeedbackCopy } from '@/src/app/[lang]/feedback/copy';
+import { GameVoiceAdmin, type PickedGame } from './game-voice-admin';
 import {
     FEEDBACK_STATUSES, REPLY_MAX, SITE_UPDATE_KINDS, UPDATE_BODY_MAX, UPDATE_TITLE_MAX, parseSiteUpdate,
     type FeedbackAdminChange, type FeedbackStatus, type SiteUpdateKind,
@@ -45,12 +46,13 @@ export function FeedbackPanel() {
     const [updates, setUpdates] = useState<Update[]>([]);
     const [picked, setPicked] = useState<string[]>([]);
     const [failed, setFailed] = useState(false);
+    const [game, setGame] = useState<PickedGame | null>(null);
 
     const load = useCallback(async () => {
         setFailed(false);
         try {
             const [res, upd] = await Promise.all([
-                fetch(`/api/admin/feedback${filter === 'ALL' ? '' : `?status=${filter}`}`, { cache: 'no-store' }),
+                fetch(`/api/admin/feedback?${new URLSearchParams({ ...(filter === 'ALL' ? {} : { status: filter }), ...(game ? { game: game.slug } : {}) })}`, { cache: 'no-store' }),
                 fetch('/api/admin/updates', { cache: 'no-store' }),
             ]);
             if (!res.ok) throw new Error(String(res.status));
@@ -62,7 +64,7 @@ export function FeedbackPanel() {
             setFailed(true);
             setItems([]);
         }
-    }, [filter]);
+    }, [filter, game]);
 
     useEffect(() => {
         void load();
@@ -85,6 +87,9 @@ export function FeedbackPanel() {
     return (
         <div className="p-4 sm:p-6">
             <UpdateBoard c={c} locale={locale} updates={updates} picked={picked} onPublished={() => { setPicked([]); void load(); }} onChanged={load} />
+
+            {/* Doc 95: choose a game to see its tags and ideas; the list below then keeps only its Góp ý. */}
+            <GameVoiceAdmin game={game} onPick={setGame} updates={updates} />
 
             <div className="mt-8 flex flex-wrap gap-2">
                 {tabs.map((s) => (

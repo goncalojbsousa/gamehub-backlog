@@ -2410,7 +2410,7 @@ const it: Catalogue = {
     "about.reason3Title":
         "Chip fa strada",
     "about.reason3Text":
-        "La volpe Chip ti accompagna nei giochi di scienza.",
+        "La volpe Chip ti accompagna nei giochi di scienza e scrive guide di gioco in \"Le notizie di Chip\".",
     "about.reason4Title":
         "Prima in vietnamita, un tocco e giochi",
     "about.reason4Text":

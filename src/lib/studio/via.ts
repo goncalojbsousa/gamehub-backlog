@@ -113,7 +113,7 @@ export async function studioVia(studioIds: string[], now: Date = new Date()): Pr
         const out: ViaView['studios'] = [];
         for (const s of studios) {
             const code = await viaCodeFor(s.id);
-            const rows = await prisma.$queryRaw<StatRow[]>`SELECT * FROM app_private.studio_via_stats(${s.id}::uuid, ${from}::date, ${to}::date, ${VIA_K})`;
+            const rows = await prisma.$queryRaw<StatRow[]>`SELECT * FROM app_private.studio_via_stats(${s.id}::uuid, ${from}::date, ${to}::date, ${VIA_K}::int)`;
             const by = new Map(rows.map((r) => [r.slug, r]));
             out.push({
                 id: s.id,
@@ -144,7 +144,7 @@ export async function studioVia(studioIds: string[], now: Date = new Date()): Pr
 /** One game's link totals over [from, to], for the launch dossier. */
 export async function gameViaTotals(studioId: string, slug: string, from: string, to: string): Promise<{ opens: number | null; sessions: number | null; playMin: number | null } | null> {
     try {
-        const rows = await prisma.$queryRaw<StatRow[]>`SELECT * FROM app_private.studio_via_stats(${studioId}::uuid, ${from}::date, ${to}::date, ${VIA_K})`;
+        const rows = await prisma.$queryRaw<StatRow[]>`SELECT * FROM app_private.studio_via_stats(${studioId}::uuid, ${from}::date, ${to}::date, ${VIA_K}::int)`;
         const r = rows.find((x) => x.slug === slug);
         const sessions = overK(num(r?.sessions ?? null));
         return { opens: overK(num(r?.opens ?? null)), sessions, playMin: sessions != null ? num(r!.play_min) : null };

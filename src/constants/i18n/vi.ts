@@ -2412,7 +2412,7 @@ const vi = {
     "about.reason3Title":
         "Chip dẫn đường",
     "about.reason3Text":
-        "Chú cáo Chip đi cùng bạn qua các game khoa học.",
+        "Chú cáo Chip đi cùng bạn qua các game khoa học và viết hướng dẫn chơi trong Tin của Chip.",
     "about.reason4Title":
         "Tiếng Việt, mở là chơi",
     "about.reason4Text":
