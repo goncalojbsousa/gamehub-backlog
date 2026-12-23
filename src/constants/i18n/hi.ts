@@ -6746,6 +6746,8 @@ const hi: Catalogue = {
         "इस लेख में",
     "owngame.g9k-river-detective.title":
         "Chip, नदी का जासूस",
+    "owngame.g9k-chip-runner.title":
+        "Chip की शरीर की खोज",
 };
 
 export default hi;

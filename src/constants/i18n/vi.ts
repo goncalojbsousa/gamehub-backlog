@@ -6748,6 +6748,8 @@ const vi = {
         "Trong bài",
     "owngame.g9k-river-detective.title":
         "Chip Thám Tử Qua Sông",
+    "owngame.g9k-chip-runner.title":
+        "Chip Khám Phá Cơ Thể",
 };
 
 export type TranslationKey = keyof typeof vi;
