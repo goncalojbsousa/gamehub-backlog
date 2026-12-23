@@ -6684,6 +6684,8 @@ const ja: Catalogue = {
         "Chip とちびっこ戦車",
     "owngame.g9k-cell-patrol.title":
         "Chip の細胞パトロール",
+    "owngame.g9k-chip-runner.title":
+        "Chip のからだ大冒険ラン",
 };
 
 export default ja;

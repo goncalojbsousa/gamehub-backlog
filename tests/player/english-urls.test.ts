@@ -46,6 +46,7 @@ const APPROVED = new Set(
     carbon
     taxi head top
     engine
+    runner sound
     immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs

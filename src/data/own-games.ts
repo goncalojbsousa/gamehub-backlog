@@ -40,7 +40,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
  * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
- * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md).
+ * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
+ * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -325,6 +326,14 @@ export const ownGames: OwnGame[] = [
         description: 'Ăn virus để gọi đội bạch cầu, rồi cử tế bào T hay tế bào NK đi dọn năm khối tế bào lạ biết giấu thẻ và giơ phanh. Né bóng ru ngủ, dán kháng thể, chơi một mình hoặc hai người một máy. Immune system boss battle shooter.',
         category: 'arcade',
     },
+    {
+        id: 'g9k-chip-runner',
+        title: 'Chip Vượt Ải Cơ Thể',
+        url: '/g/chip-runner/index.html',
+        image: '/g/covers/chip-runner.png',
+        description: 'Chip thu nhỏ, chạy và nhảy đôi qua phổi, dạ dày, thận, gan, tim, não, phóng kháng thể vào vi khuẩn và virus có thật, giữ khiên đỡ bong bóng, gọi bạch cầu chạy cùng. Mỗi cơ quan có một đàn lớn ở cuối. Một người hoặc hai người cùng đội trên một máy. Side-scrolling platformer, 2 player.',
+        category: 'platform',
+    },
 ];
 
 /**
@@ -426,6 +435,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
+    'g9k-chip-runner': ['REFLEX', 'LOGIC'],
 };
 
 /**

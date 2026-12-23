@@ -6684,6 +6684,8 @@ const zh: Catalogue = {
         "Chip 与迷你坦克",
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
+    "owngame.g9k-chip-runner.title":
+        "Chip 人体大闯关",
 };
 
 export default zh;

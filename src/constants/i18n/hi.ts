@@ -6684,6 +6684,8 @@ const hi: Catalogue = {
         "Chip और नन्हा टैंक",
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
+    "owngame.g9k-chip-runner.title":
+        "Chip की शरीर दौड़",
 };
 
 export default hi;

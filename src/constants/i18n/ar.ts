@@ -6684,6 +6684,8 @@ const ar: Catalogue = {
         "Chip والدبابة الصغيرة",
     "owngame.g9k-cell-patrol.title":
         "Chip ودورية الخلايا",
+    "owngame.g9k-chip-runner.title":
+        "Chip يركض داخل الجسم",
 };
 
 export default ar;

@@ -208,5 +208,11 @@
         "webgl": false,
         "fps": 36,
         "slow": 1
+    },
+    "g9k-chip-runner": {
+        "kb": 131,
+        "webgl": false,
+        "fps": 38,
+        "slow": 2
     }
 }
