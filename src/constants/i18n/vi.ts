@@ -2404,7 +2404,7 @@ const vi = {
     "about.reason1Title":
         "Game khoa học vui, công khai nguồn",
     "about.reason1Text":
-        "13 game về cơ thể người, sinh học và hoá học. Nguồn kiến thức của từng game được ghi công khai trong tài liệu trên GitHub, kèm những câu còn chờ tra thêm.",
+        "Hơn 12 game về cơ thể người, sinh học và hoá học. Nguồn kiến thức của từng game được ghi công khai trong tài liệu trên GitHub, kèm những câu còn chờ tra thêm.",
     "about.reason2Title":
         "Tiến sĩ ký mới có nhãn, công khai cả lỗi sai",
     "about.reason2Text":

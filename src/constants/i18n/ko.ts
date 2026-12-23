@@ -2402,7 +2402,7 @@ const ko: Catalogue = {
     "about.reason1Title":
         "재미있는 과학 게임, 출처 공개",
     "about.reason1Text":
-        "인체, 생물, 화학을 다룬 게임 13개. 게임마다 출처를 GitHub의 공개 문서에 적어 두고, 아직 출처가 필요한 내용도 함께 밝혀요.",
+        "인체, 생물, 화학을 다룬 게임이 12개가 넘어요. 게임마다 출처를 GitHub의 공개 문서에 적어 두고, 아직 출처가 필요한 내용도 함께 밝혀요.",
     "about.reason2Title":
         "박사 서명 없이는 라벨도 없고, 오류도 공개",
     "about.reason2Text":

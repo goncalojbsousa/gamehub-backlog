@@ -2402,7 +2402,7 @@ const es: Catalogue = {
     "about.reason1Title":
         "Juegos de ciencia divertidos con fuentes públicas",
     "about.reason1Text":
-        "13 juegos sobre el cuerpo humano, biología y química. Las fuentes de cada juego están en nuestros documentos públicos de GitHub, junto con los datos que aún necesitan una.",
+        "Más de 12 juegos sobre el cuerpo humano, biología y química. Las fuentes de cada juego están en nuestros documentos públicos de GitHub, junto con los datos que aún necesitan una.",
     "about.reason2Title":
         "Sin doctor no hay etiqueta, y los errores son públicos",
     "about.reason2Text":

@@ -2402,7 +2402,7 @@ const en: Catalogue = {
     "about.reason1Title":
         "Fun science games with public sources",
     "about.reason1Text":
-        "13 games on the human body, biology and chemistry. The sources behind each game are listed in our public documents on GitHub, along with the facts that still need one.",
+        "More than 12 games on the human body, biology and chemistry. The sources behind each game are listed in our public documents on GitHub, along with the facts that still need one.",
     "about.reason2Title":
         "No label without a PhD, mistakes made public",
     "about.reason2Text":

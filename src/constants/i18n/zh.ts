@@ -2402,7 +2402,7 @@ const zh: Catalogue = {
     "about.reason1Title":
         "好玩的科学游戏，来源公开",
     "about.reason1Text":
-        "13 款关于人体、生物和化学的游戏。每款游戏的知识来源都列在我们 GitHub 的公开文档里，仍待补充来源的内容也一并注明。",
+        "超过 12 款关于人体、生物和化学的游戏。每款游戏的知识来源都列在我们 GitHub 的公开文档里，仍待补充来源的内容也一并注明。",
     "about.reason2Title":
         "没有博士签字就没有标签，错误也公开",
     "about.reason2Text":

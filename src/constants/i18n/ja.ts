@@ -2402,7 +2402,7 @@ const ja: Catalogue = {
     "about.reason1Title":
         "楽しい科学ゲーム、出典を公開",
     "about.reason1Text":
-        "人体・生物・化学の13ゲーム。各ゲームの出典はGitHubの公開資料に掲載し、まだ出典が必要な記述も一緒に記しています。",
+        "人体・生物・化学の12本を超えるゲーム。各ゲームの出典はGitHubの公開資料に掲載し、まだ出典が必要な記述も一緒に記しています。",
     "about.reason2Title":
         "博士の署名なしにラベルなし、間違いも公開",
     "about.reason2Text":

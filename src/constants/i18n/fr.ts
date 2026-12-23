@@ -2402,7 +2402,7 @@ const fr: Catalogue = {
     "about.reason1Title":
         "Des jeux de science amusants, aux sources publiques",
     "about.reason1Text":
-        "13 jeux sur le corps humain, la biologie et la chimie. Les sources de chaque jeu sont listées dans nos documents publics sur GitHub, avec les faits qui en attendent encore une.",
+        "Plus de 12 jeux sur le corps humain, la biologie et la chimie. Les sources de chaque jeu sont listées dans nos documents publics sur GitHub, avec les faits qui en attendent encore une.",
     "about.reason2Title":
         "Pas de label sans docteur, erreurs rendues publiques",
     "about.reason2Text":

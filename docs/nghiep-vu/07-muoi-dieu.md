@@ -21,9 +21,11 @@ Chữ trên trang nằm ở khoá `about.reason1Title` … `about.reason10Text` 
 | 9 | Chọn lọc và nói rõ vì sao | [Luật chọn](09-tuyen-chon-game.md); `PUBLISHED_GAMES` trong `src/lib/press/game-count.ts`; bấm điểm: `src/components/play/quality-badge.tsx` |
 | 10 | Studio mọi nước, giữ bản quyền | `/studio/submit`, ô quốc gia trong `src/lib/studio/declaration.ts`; không độc quyền: `src/components/legal/studio-terms.ts`; số liệu: `src/lib/studio/stats.ts`, `/studio/insights` |
 
-### Chỗ khác bản chữ chủ dự án chốt, vì chưa đúng với sản phẩm
+### Chỗ khác bản chữ chốt đầu, vì chưa đúng với sản phẩm
 
-- **Điều 1:** 13 game, không phải 12 (Chip Khám Phá Cơ Thể vừa gộp). Bỏ "có nguồn cho từng câu": chỉ một số game hiện nguồn ngay trong game, và tài liệu nguồn còn câu "Chưa tra" hoặc "Chưa có nguồn".
+Chủ dự án duyệt các chỗ sửa này ngày 23/12/2026.
+
+- **Điều 1:** trang ghi "hơn 12 game" theo lời chủ dự án khi duyệt; số đếm hiện tại là 13 (Chip Khám Phá Cơ Thể vừa gộp). Bỏ "có nguồn cho từng câu": chỉ một số game hiện nguồn ngay trong game, và tài liệu nguồn còn câu "Chưa tra" hoặc "Chưa có nguồn".
 - **Điều 2:** bỏ "Tiến sĩ kiểm" ở tiêu đề vì chưa tiến sĩ nào kiểm. Bỏ "tự rà từng câu": phần rà do AI làm, thường chỉ các câu chính, và chưa làm cho 4 game (tài liệu 89, 90, 91, 93). Bỏ "đúng chuyên môn" vì code không chặn tiến sĩ khác ngành, chỉ hiện lĩnh vực của người ký. Tên nhãn lấy theo khoá `kc.badge.title` ở từng ngôn ngữ (tiếng Anh: "Fact-checked").
 - **Điều 3:** chưa nhắc hướng dẫn chơi trong Tin của Chip vì PR #333 chưa gộp. Gộp rồi thì thêm lại.
 - **Điều 4:** "nhiều game khoa học bám chương trình học", không nói chung mọi kiến thức.
