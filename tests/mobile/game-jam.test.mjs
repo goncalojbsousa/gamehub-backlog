@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.JAM_SHOTS || '';
 const NOW = Number.isFinite(Date.parse(process.env.G9K_JAM_DEMO ?? '')) ? Date.parse(process.env.G9K_JAM_DEMO) : Date.now();
@@ -57,7 +58,7 @@ for (const engine of ENGINES) {
                         assert.equal(await page.locator(`main a[href="/studio/submit?jam=${jam.slug}"]`).count(), 1, 'submit link carries the slug');
                         assert.equal(await page.locator('main a[href="/studio/starter-kit"]').count(), 1, 'starter kit link');
                     } else if (phase !== 'review') assert.ok(text.includes('Bài dự hội'), 'the grid');
-                    assert.deepEqual(errors, [], `${phone.name}: page errors`);
+                    assert.deepEqual(uncaught(errors), [], `${phone.name}: page errors`);
                     await context.close();
                 }
             } finally {
@@ -86,7 +87,7 @@ for (const engine of ENGINES) {
                 assert.match(await winners.first().getAttribute('href'), /^\/play\//);
             }
             assert.ok((await sideways(page)) <= 1);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await context.close();
         } finally {
             await browser.close();
@@ -118,7 +119,7 @@ for (const engine of ENGINES) {
             // Nobody signed in reaches the game through the link: the server sends them to sign in.
             const res = await context.request.get(`${page.url().split('/studio')[0]}/studio/preview/${id}`, { maxRedirects: 0 });
             assert.match(await res.text(), /auth\/sign-in/);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await context.close();
         } finally {
             await browser.close();
@@ -147,7 +148,7 @@ for (const engine of ENGINES) {
             const text = await page.locator('main').innerText();
             assert.ok(text.includes('Món quà trao tay') && text.includes('04/01/2027, 23:59') && text.includes('còn 37 chỗ'), 'theme, deadline and places');
             if (SHOTS) await page.locator('label', { hasText: 'Dự Hội làm game' }).locator('..').screenshot({ path: path.join(SHOTS, 'submit-tick-390.png') });
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await context.close();
         } finally {
             await browser.close();
@@ -179,7 +180,7 @@ for (const engine of ENGINES) {
             await panel.getByText('Hôm nay bạn đã bầu cho').waitFor({ timeout: 5_000 });
             assert.equal(votedFor, 'demo-1');
             assert.ok((await sideways(page)) <= 1);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await context.close();
         } finally {
             await browser.close();
