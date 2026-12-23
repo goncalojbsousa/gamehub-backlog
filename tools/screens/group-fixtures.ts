@@ -9,6 +9,7 @@
 import { STORY_CHAPTERS } from '@/src/data/story/chapters';
 import { isUnlocked, latestChapter, nextLockedChapter } from '@/src/lib/story/chapters';
 import { shipPlace } from '@/src/lib/journey/ship-position';
+import { publicEvents } from '@/src/lib/astro/challenge';
 import { announced, eventsAround } from '@/src/lib/astro/events';
 import { seasonalDecorOn, vnDayOf } from '@/src/lib/friends/seasonal-decor';
 import { decorationsUpTo } from '@/src/lib/friends/planet-rewards';
@@ -166,7 +167,7 @@ const groups = (kind: 'FRIENDS' | 'FAMILY') => {
     return { groups: [{ id: GROUP, name: b.name, kind, members, role: 'OWNER', planet: { level: 3, pos: null, sign: null, theme: 'earth', week: b.planet.week, place: b.planet.place } }] };
 };
 
-const astro = { events: announced(eventsAround(now), now).slice(0, 6), boostToday: null, moments: 2, rightGuesses: 1, serverNow: now.toISOString() };
+const astro = { events: publicEvents(announced(eventsAround(now), now), now).slice(0, 6), boostToday: null, moments: 2, rightGuesses: 1, serverNow: now.toISOString() };
 
 process.stdout.write(
     JSON.stringify({

@@ -352,7 +352,7 @@ Nút “Ghim” trên A4 và trên trang chi tiết game, tối đa 3 game, cầ
 
 **Lịch sử:** cần đăng nhập, ở `/me/challenges`. Khách chỉ thấy link mình tạo trên máy này.
 
-**Biệt danh:** khách dùng “Bạn của bạn”, người đăng nhập dùng biệt danh tự đặt. Không dùng tên thật mặc định.
+**Biệt danh:** khách dùng “Bạn của bạn”, người đăng nhập dùng biệt danh tự đặt. Không dùng tên thật mặc định. Người dưới 18 và người chưa khai năm sinh cũng hiện “Bạn của bạn”, như trên bảng xếp hạng (chủ dự án duyệt 23/12/2026; áp dụng cho mọi link chia sẻ, thách đấu và tổng kết).
 
 **Chống gian lận:** điểm có cờ bất thường (`flags & 2`) không tạo được link thách.
 

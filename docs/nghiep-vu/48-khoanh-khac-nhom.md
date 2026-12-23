@@ -247,7 +247,7 @@ Người gửi **không** thấy ai đã xem, ai chưa xem (K-3). Chỉ thấy t
 Đặt ở schema `app_private`, `SECURITY DEFINER`, `SET search_path = ''`, `REVOKE ALL ... FROM PUBLIC, anon, authenticated`, đúng mẫu `20261217100000_implausible_scores`:
 
 - `app_private.open_moment(p_moment uuid, p_viewer uuid, p_now timestamptz) RETURNS jsonb`: trong một giao dịch, kiểm người xem là thành viên nhóm, không tắt khoảnh khắc, không ẩn người gửi, chưa hết hạn, chưa thu hồi; `INSERT ... ON CONFLICT DO NOTHING` vào `GroupMomentView`; chỉ trả nội dung khi dòng vừa được chèn. Lần hai trả `{"seen": true}`. Hai yêu cầu cùng lúc từ một người cũng chỉ một yêu cầu nhận được nội dung.
-- `app_private.purge_moments(p_now timestamptz) RETURNS jsonb`: xoá `GroupMoment` có `expiresAt <= p_now` (`GroupMomentView` xoá theo cascade); xoá `GroupMomentReport` đã xử lý quá 90 ngày, chưa xử lý quá 180 ngày; trả số dòng đã xoá.
+- `app_private.purge_moments(p_now timestamptz) RETURNS jsonb`: xoá `GroupMoment` có `expiresAt <= p_now` (`GroupMomentView` xoá theo cascade), kể cả khoảnh khắc đã thu hồi: không ai xem được nữa ngay khi thu hồi, nhưng dòng dữ liệu ở lại tới đủ 24 giờ để giới hạn 10 mỗi ngày đếm đúng (migration `20270126092000`); xoá `GroupMomentReport` đã xử lý quá 90 ngày, chưa xử lý quá 180 ngày; trả số dòng đã xoá.
 
 ### 4.3 RLS
 

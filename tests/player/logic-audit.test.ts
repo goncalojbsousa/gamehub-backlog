@@ -7,14 +7,16 @@ import { IDBFactory } from 'fake-indexeddb';
 import { chosenUsername, neutralUsername, safeUsername } from '../../src/lib/auth/public-username';
 import { nameStatus } from '../../src/lib/leaderboard/names';
 import { liveStreak } from '../../src/lib/player/streak';
-import { storableText, syncEventSchema } from '../../src/lib/player/schema';
+import { correctSkew } from '../../src/lib/player/skew';
+import { LORE_REMOVED_IDS, REMOVED_GAME_IDS } from '../../src/data/playcombo';
+import { storableText, syncBodySchema, syncEventSchema } from '../../src/lib/player/schema';
 import { setIndexedDBFactory } from '../../src/lib/player/db';
 import { getOrCreateGuest } from '../../src/lib/player/identity';
 import { recordEvent } from '../../src/lib/player/record';
 import { flushOutbox } from '../../src/lib/player/sync';
 import { viaFromReferer } from '../../src/lib/studio/via-rules';
 import { secondsToQuiet } from '../../src/lib/push/rules';
-import { addedOrder, allPlayComboGames } from '../../src/data/playcombo-games';
+import { addedOrder, allPlayComboGames, getPlayComboGame, openPlayComboGames } from '../../src/data/playcombo-games';
 import { ownGames } from '../../src/data/own-games';
 
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -126,4 +128,34 @@ test('small guards the audit added stay in place', () => {
     assert.match(read('src/app/[lang]/admin/review/[id]/page.tsx'), /role !== 'ADMIN'/);
     assert.match(read('src/app/api/studio/games/[slug]/builds/route.ts'), /report\.ownDomain/);
     assert.match(read('src/lib/daily/server.ts'), /!HOME_EXCLUDED\.has\(g\.gameSlug\)/);
+});
+
+test('the clock gap of a device moves its whole batch; the network does not', () => {
+    const now = Date.parse('2026-12-23T12:00:00Z');
+    const at = (iso: string) => [{ occurredAt: iso, n: 1 }];
+    const moved = (iso: string, sentAt?: string) => correctSkew(at(iso), sentAt, now)[0].occurredAt;
+    assert.equal(moved('2026-12-22T11:59:00.000Z', '2026-12-22T12:00:00.000Z'), '2026-12-23T11:59:00.000Z', 'set back a day');
+    assert.equal(moved('2026-12-24T11:59:00.000Z', '2026-12-24T12:00:00.000Z'), '2026-12-23T11:59:00.000Z', 'set ahead a day');
+    assert.equal(moved('2026-12-01T08:00:00.000Z', '2026-12-23T11:59:30.000Z'), '2026-12-01T08:00:00.000Z', 'offline for weeks, right clock');
+    assert.equal(moved('2026-12-01T08:00:00.000Z'), '2026-12-01T08:00:00.000Z', 'an older page sends no time');
+    assert.equal(moved('2026-12-01T08:00:00.000Z', 'not a time'), '2026-12-01T08:00:00.000Z');
+    const base = { playerId: randomUUID(), events: [] };
+    assert.equal(syncBodySchema.parse({ ...base, sentAt: 'not a time' }).sentAt, undefined, 'a bad time never costs the batch');
+    assert.match(read('src/app/api/player/sync/route.ts'), /correctSkew\(valid, parsed\.data\.sentAt, received\)/);
+});
+
+test('the nine games removed on 23/12/2026: same list in code and in the database, and new ones like them are kept out', async () => {
+    const { BLOCK } = await import('../../tools/catalog/block.mjs');
+    const sql = read('prisma/migrations/20270126090000_remove_luck_ghost_games/migration.sql');
+    const slugs = [...sql.matchAll(/^\s+\('([a-z0-9-]+)',/gm)].map((m) => m[1]);
+    assert.equal(slugs.length, 9);
+    for (const s of slugs) {
+        assert.ok(REMOVED_GAME_IDS.has(s) || LORE_REMOVED_IDS.has(s), s);
+        assert.equal(getPlayComboGame(s), undefined, s);
+    }
+    const blocked = (text: string) => (BLOCK as [string, RegExp][]).some(([, re]) => re.test(text));
+    for (const t of ['Spin the Wheel', 'Lucky Wheel', 'weapon gacha', 'Prize Wheels', 'Guess the Cup', 'loot boxes', 'Ghost Town', 'Ghoul Jigsaw', 'the necromancer']) assert.ok(blocked(t), t);
+    // Only a figure of speech: a "soccer ghost" and a ball that passes through others. Nothing else is open.
+    const ghosts = (BLOCK as [string, RegExp][]).find(([name]) => name === 'ghosts')![1];
+    assert.deepEqual(openPlayComboGames.filter((g) => ghosts.test(`${g.title} ${g.description}`)).map((g) => g.id).sort(), ['basket-fill-ball-puzzle', 'halloween-head-soccer']);
 });
