@@ -34,7 +34,7 @@ test('the game is in the catalogue with its files, cover, skill and curation row
     assert.ok(statSync('public/g/covers/time-train.png').size < 80_000, 'cover too heavy for a card');
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'MEMORY']); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch'));
     assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
-    assert.match(read('prisma/migrations/20261223170000_own_game_time_train/migration.sql'), /\('g9k-time-train', 'SHELF', 'ALL', 'LOGIC', 'MEMORY', 'DESC', true\)/);
+    assert.match(read('prisma/migrations/20261223172000_own_game_time_train/migration.sql'), /\('g9k-time-train', 'SHELF', 'ALL', 'LOGIC', 'MEMORY', 'DESC', true\)/);
 });
 
 test('the SDK loads first and everything with its fonts is far under 1 MB', () => {

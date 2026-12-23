@@ -95,9 +95,9 @@ Tự chấm cổng 2: **8/10**. Đạt so với nhóm đố kiến thức; phầ
 - Hoạt ảnh dùng transform; tự dừng khi chuyển tab. Tôn trọng giảm chuyển động.
 - Bàn phím: mũi tên chọn chỗ, Enter đặt toa, H gợi ý, Esc về sân ga.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; mười bản ngoài Việt và Anh chưa có người bản ngữ đọc lại.
-- **Chưa nằm trong trang Game giáo dục:** `src/data/education.ts` chưa có môn Lịch sử, và luật ở `tests/player/page-end.test.ts` đòi mỗi môn có ít nhất hai game. Khi có thêm một game lịch sử hoặc địa lý thì mở môn chung.
+- **Chưa nằm trong trang Game giáo dục.** Môn Lịch sử (`history`) cần ít nhất hai game (`tests/player/page-end.test.ts`), mà kho chưa có game thứ hai hợp. Đã lọc toàn bộ `playcombo-games.json` theo tên và mô tả ngày 23/12/2026: đa số chỉ mượn chủ đề cổ đại cho ghép 3, bắn bóng, mạt chược. Hai game đáng xét đã mở thử: *Senet* (trò cờ Ai Cập cổ) đi theo số gieo được, luật A2 không cho lên trang chủ, nơi có kệ này; *Ancient Wonders Jigsaw* chỉ ghép tranh, không có mốc hay sự kiện, và hiện màn chặn quảng cáo trước lượt đầu. Địa lý là môn riêng (PR #376).
 - Test: `tests/player/time-train.test.ts` (có test bắt mọi năm trong game phải khớp tài liệu 110b), `tests/mobile/time-train.test.mjs`, `tools/db-test/own_game_time_train.test.sql`.
-- Migration `20261223170000_own_game_time_train`: một dòng `GameCuration`.
+- Migration `20261223172000_own_game_time_train`: một dòng `GameCuration`.
 
 ## 8. Việc còn lại
 
@@ -107,4 +107,4 @@ Tự chấm cổng 2: **8/10**. Đạt so với nhóm đố kiến thức; phầ
 4. Khi API lưu tiến trình vào `main`: nối `adopt()` và `save()`.
 5. Vài người thật chơi thử, nhất là trẻ 10 đến 12 tuổi.
 6. Áp migration sau khi gộp.
-7. Mở môn Lịch sử (hoặc Lịch sử và Địa lý) khi đủ hai game.
+7. Mở môn Lịch sử khi có game lịch sử thứ hai.
