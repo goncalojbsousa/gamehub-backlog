@@ -52,6 +52,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-music-hall': 'Tap in time and play seven Vietnamese folk songs with Chip on the rice drum, bamboo xylophone, bamboo flute, zither, moon lute and one-string gourd. Three levels, playable without sound, an instrument notebook and two players on one song.',
     'g9k-winter-bells': 'Ring a set of handbells on the beat and light up the windows of a snowy town. Six well-known tunes, three levels. Play alone, or two on one device with half of the bells each: the tune only comes out when both ring.',
     'g9k-english-hunt': 'Listen to Chip say an English word, then tap the right thing in the picture: a kitchen, a classroom, a park, a market, a bedroom and a beach. Start with single words, move on to phrases, then short sentences. With a word book and a new picture every day.',
+    'g9k-earth-pin': 'Chip gives clues about a real place: the landscape, the climate, an animal that lives there. Drop your pin on the world map; the closer it is, the more points you get. 10 journeys, 50 places and one shared set of five every day. Play alone or as two on one device.',
     'g9k-bridge-builder': 'Join wood, steel and cables within a budget so Chip can drive across the river. Pulled bars turn blue and pressed bars turn orange, so you see what to strengthen. 15 levels and a notebook of real bridges.',
 };
 
