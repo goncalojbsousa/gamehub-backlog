@@ -27,7 +27,7 @@ Ngày 23/12/2026. **Trạng thái: xong trên nhánh `claude/chip-search-learnin
 | Tiếng Anh, toán, hoá học, sinh học, cơ thể người, địa lý | Có game đúng môn. Địa lý mới có hai game lá cờ |
 | Vật lý, lịch sử, lập trình, âm nhạc, thiên văn, năng lượng | Chưa có. Chip nói thật và đưa game gần nhất, ghi "Gần với môn này" |
 
-**"Sắp có"** chỉ hiện khi mã game chưa nằm trong kho. Ngày game lên kệ, dòng này tự mất và game tự đứng đầu môn. Không ghi ngày ra mắt.
+**"Sắp có"** chỉ hiện khi mã game chưa nằm trong kho. Ngày game lên kệ, dòng này tự mất và game tự đứng đầu môn: đã thấy thật khi Chip Chia Phần và Chip Đoán Con Gì vào `main` (#369). Không ghi ngày ra mắt.
 
 ## 3. Game Plan
 

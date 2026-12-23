@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LoadingIndicator } from "./loading-indicator";
-import { NoResults } from "./no-results";
+import dynamic from "next/dynamic";
 import { ArcadeSearchResults } from "./arcade-search-results";
 import { NAVBAR_ARCADE_LIMIT } from "@/src/lib/arcadeGroups";
 import type { PlayComboGame } from "@/src/data/playcombo";
@@ -12,6 +12,9 @@ import { useRouter } from '@/src/lib/i18n/locale-router';
 import { SearchIcon } from "@/src/components/svg/search-icon";
 import { useLanguage } from "@/src/context/languageContext";
 import { NavChipFly } from './nav-chip-fly';
+
+// Every page carries this bar, few searches end empty: the line comes only then.
+const NoResults = dynamic(() => import('./no-results').then((m) => m.NoResults), { ssr: false });
 
 interface SearchInputProps {
     /** Focus the field as soon as it appears (used by the phone search panel). */
