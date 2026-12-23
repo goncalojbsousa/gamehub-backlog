@@ -35,7 +35,7 @@ Ví dụ đã chấm (17/12/2026, `docs/danh-gia-quinta-cabacos-va-pelican.md`):
   - `G9K.ready()`: game đã chơi được;
   - `G9K.loading(pct)`: phần trăm đang tải;
   - sự kiện `round_start` / `round_end`;
-  - `G9K.learn(id)` (không bắt buộc, 23/12/2026): gửi **mã** một mục kiến thức vào Sổ tay học tập của người chơi. Chữ nằm trong `g9k-notes.json` và chỉ hiện sau khi người của Game9K đọc và duyệt; trang không bao giờ hiện chữ do khung game gửi lên ([tài liệu 99](../nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md) §4);
+  - `G9K.learn(id)` (không bắt buộc, 23/12/2026): gửi **mã** một mục kiến thức vào Sổ tay học tập của người chơi. Chữ nằm trong `g9k-notes.json` và chỉ hiện sau khi người của Game9K đọc và duyệt; trang không bao giờ hiện chữ do khung game gửi lên ([tài liệu 101](../nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md) §4);
   - có lớp tương thích với PokiSDK và CrazyGames.SDK;
   - tự báo loại lỗi, không gửi dữ liệu người chơi.
 

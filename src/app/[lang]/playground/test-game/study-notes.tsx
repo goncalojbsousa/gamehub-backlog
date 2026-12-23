@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * "Sổ tay học tập" for studios (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md §4): what g9k-notes.json looks
+ * "Sổ tay học tập" for studios (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md §4): what g9k-notes.json looks
  * like, the one SDK call, and a checker that runs in this page. The pasted text goes nowhere.
  */
 import { useState } from 'react';

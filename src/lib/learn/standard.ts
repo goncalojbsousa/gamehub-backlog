@@ -1,5 +1,5 @@
 /**
- * The Game9K study-note standard, version 1 (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md §4): one file,
+ * The Game9K study-note standard, version 1 (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md §4): one file,
  * `g9k-notes.json`, beside a game's index.html, for Game9K's own games and every studio's alike.
  *
  *   { "version": 1, "notes": [

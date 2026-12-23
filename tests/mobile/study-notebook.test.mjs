@@ -1,4 +1,4 @@
-// Chip gợi ý khi kẹt và Sổ tay học tập (docs/nghiep-vu/99) on a phone and a laptop: the first slip is the game's own
+// Chip gợi ý khi kẹt và Sổ tay học tập (docs/nghiep-vu/101) on a phone and a laptop: the first slip is the game's own
 // short line, the second brings Chip in the place of the task card, clear of every atom; the tip is in the game's
 // notebook and on /me/notebook, whose words are Game9K's own. NOTE_SHOTS=<dir> saves pictures.
 import { test } from 'node:test';

@@ -1,4 +1,4 @@
-# 99 · Chip gợi ý khi kẹt và Sổ tay học tập
+# 101 · Chip gợi ý khi kẹt và Sổ tay học tập
 
 Lập ngày 23/12/2026.
 

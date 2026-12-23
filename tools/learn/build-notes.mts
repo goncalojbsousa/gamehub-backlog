@@ -1,5 +1,5 @@
 /**
- * Study notes of Game9K's own games (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md): from each game's own
+ * Study notes of Game9K's own games (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md): from each game's own
  * notes file to src/data/learn/<game id>.json, in the format every studio uses (src/lib/learn/standard.ts).
  *
  *   node --import tsx tools/learn/build-notes.mts           writes the files

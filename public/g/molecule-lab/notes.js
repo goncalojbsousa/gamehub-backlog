@@ -1,5 +1,5 @@
 /**
- * Chip Ghép Phân Tử · pages of the study notebook, [Vietnamese, English] (docs/nghiep-vu/99-chip-goi-y-va-so-tay-hoc-tap.md).
+ * Chip Ghép Phân Tử · pages of the study notebook, [Vietnamese, English] (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md).
  * tips: what Chip explains when a player is stuck. found: the lab notebook's own pages.
  * Sources in docs/nghiep-vu/81b-nguon-khoa-hoc-ghep-phan-tu.md §7. After a change here or in text.js run
  * `node --import tsx tools/learn/build-notes.mts`: Game9K's page shows its own copy of these words, never what a frame sends.
