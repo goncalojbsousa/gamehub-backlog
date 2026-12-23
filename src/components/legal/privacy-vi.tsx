@@ -37,7 +37,8 @@ const PrivacyVi = () => (
                 <li>tên hiển thị và ảnh đại diện từ dịch vụ đăng nhập; email nếu dịch vụ đó cung cấp;</li>
                 <li>tên người dùng bạn chọn;</li>
                 <li>năm sinh bạn khai sau lần đăng nhập đầu (chỉ năm, không hỏi ngày tháng), dùng để áp giới hạn giờ chơi cho người dưới 18 tuổi;</li>
-                <li>tiến trình chơi trên thiết bị được gộp vào tài khoản của bạn.</li>
+                <li>tiến trình chơi trên thiết bị được gộp vào tài khoản của bạn;</li>
+                <li>bản lưu của từng game (màn, level, đồ trong game), để bạn đổi máy vẫn chơi tiếp đúng chỗ cũ. Chỉ game đó nhận lại, không dùng để tính hạng, và bị xoá khi bạn xoá tài khoản.</li>
             </UL>
 
             <H2>3. Những gì bạn tự tạo ra</H2>

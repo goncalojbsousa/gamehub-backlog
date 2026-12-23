@@ -11,6 +11,8 @@
 
 import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
 import { CONTINUOUS_RESET_MS } from './age';
+import { NOTE_ID_RE } from '@/src/lib/learn/standard';
+import { goodProgress, goodState } from '@/src/lib/saves/rules';
 
 // ─── Play time ───────────────────────────────────────────────────────────────
 
@@ -102,7 +104,13 @@ export type SdkMessage =
     /** P0 · SDK 3: loading progress, ready to play, and the class name of an uncaught error. */
     | { type: 'loading'; pct: number }
     | { type: 'ready' }
-    | { type: 'error'; kind: string };
+    | { type: 'error'; kind: string }
+    /** A note for the study notebook: its id only, kept when Game9K has approved it for that game (src/lib/learn). */
+    | { type: 'learn'; id: string }
+    /** Global game saves (docs/nghiep-vu/100): `state` is the game's own JSON text, never read here. `old`: what it kept by itself before. */
+    | { type: 'load'; old: { state: string; progress: number | null; savedAt: string } | null }
+    | { type: 'save'; state: string; progress: number | null; restart: boolean }
+    | { type: 'restore' };
 
 /** An error kind as g9k.js sends it: a class name, nothing else. */
 export const ERROR_KIND_RE = /^[A-Za-z][A-Za-z0-9_]{0,39}$/;
@@ -150,6 +158,22 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         const kind = (data as { kind?: unknown }).kind;
         return { type: 'error', kind: typeof kind === 'string' && ERROR_KIND_RE.test(kind) ? kind : 'Error' };
     }
+    if (type === 'g9k:learn') {
+        const id = (data as { id?: unknown }).id;
+        return typeof id === 'string' && NOTE_ID_RE.test(id) ? { type: 'learn', id } : null;
+    }
+    if (type === 'g9k:save') {
+        const { state, progress, restart } = data as { state?: unknown; progress?: unknown; restart?: unknown };
+        return goodState(state) ? { type: 'save', state, progress: goodProgress(progress), restart: restart === true } : null;
+    }
+    if (type === 'g9k:load') {
+        const old = (data as { old?: { state?: unknown; progress?: unknown; at?: unknown } | null }).old;
+        if (!old || typeof old !== 'object' || !goodState(old.state)) return { type: 'load', old: null };
+        // Without a time it counts as very old: anything saved since then is newer.
+        const at = typeof old.at === 'number' && old.at > 0 ? Math.min(old.at, Date.now()) : 0;
+        return { type: 'load', old: { state: old.state, progress: goodProgress(old.progress), savedAt: new Date(at).toISOString() } };
+    }
+    if (type === 'g9k:restore') return { type: 'restore' };
     if (type === 'g9k:coop') {
         const via = (data as { via?: unknown }).via;
         const players = (data as { players?: unknown }).players;

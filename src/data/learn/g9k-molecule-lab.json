@@ -1,0 +1,458 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "hands-h",
+   "kind": "tip",
+   "title": {
+    "vi": "Hydrogen có 1 tay",
+    "en": "Hydrogen has 1 hand"
+   },
+   "text": {
+    "vi": "Hydrogen có 1 electron và cần thêm 1 để lớp electron đầy như khí helium. Nó góp chung electron với một bạn, nên chỉ nối được một lần. Số tay này gọi là hoá trị.",
+    "en": "Hydrogen has 1 electron and needs 1 more to fill its shell, like helium. It shares electrons with one partner, so it joins only once. This number of hands is called valence."
+   }
+  },
+  {
+   "id": "hands-o",
+   "kind": "tip",
+   "title": {
+    "vi": "Oxygen có 2 tay",
+    "en": "Oxygen has 2 hands"
+   },
+   "text": {
+    "vi": "Lớp ngoài cùng của oxygen có 6 electron, còn thiếu 2 để đủ 8. Vì vậy oxygen có 2 tay: nắm hai bạn, hoặc nắm một bạn bằng cả hai tay.",
+    "en": "The outer shell of oxygen has 6 electrons, 2 short of 8. So oxygen has 2 hands: it holds two partners, or one partner with both hands."
+   }
+  },
+  {
+   "id": "hands-n",
+   "kind": "tip",
+   "title": {
+    "vi": "Nitrogen có 3 tay",
+    "en": "Nitrogen has 3 hands"
+   },
+   "text": {
+    "vi": "Lớp ngoài cùng của nitrogen có 5 electron, còn thiếu 3 để đủ 8. Trong các chất ở phòng thí nghiệm này, nitrogen có 3 tay.",
+    "en": "The outer shell of nitrogen has 5 electrons, 3 short of 8. In the substances of this lab, nitrogen has 3 hands."
+   }
+  },
+  {
+   "id": "hands-c",
+   "kind": "tip",
+   "title": {
+    "vi": "Carbon có 4 tay",
+    "en": "Carbon has 4 hands"
+   },
+   "text": {
+    "vi": "Lớp ngoài cùng của carbon có 4 electron, còn thiếu 4 để đủ 8. Nhờ có 4 tay, carbon nối được với nhiều bạn và tạo ra rất nhiều chất khác nhau.",
+    "en": "The outer shell of carbon has 4 electrons, 4 short of 8. With 4 hands, carbon joins many partners and makes a great many different substances."
+   }
+  },
+  {
+   "id": "hands-cl",
+   "kind": "tip",
+   "title": {
+    "vi": "Chlorine có 1 tay",
+    "en": "Chlorine has 1 hand"
+   },
+   "text": {
+    "vi": "Lớp ngoài cùng của chlorine có 7 electron, chỉ thiếu 1 để đủ 8. Trong các chất ở phòng thí nghiệm này, chlorine có 1 tay.",
+    "en": "The outer shell of chlorine has 7 electrons, just 1 short of 8. In the substances of this lab, chlorine has 1 hand."
+   }
+  },
+  {
+   "id": "double-bond",
+   "kind": "tip",
+   "title": {
+    "vi": "Nắm hai tay, nắm ba tay",
+    "en": "Two hands, three hands"
+   },
+   "text": {
+    "vi": "Hai nguyên tử có thể nắm nhau nhiều hơn một tay. Nắm hai tay là liên kết đôi, như trong khí oxygen. Nắm ba tay là liên kết ba, như trong khí nitrogen.",
+    "en": "Two atoms can hold each other with more than one hand. Two hands make a double bond, as in oxygen gas. Three hands make a triple bond, as in nitrogen gas."
+   }
+  },
+  {
+   "id": "free-hands",
+   "kind": "tip",
+   "title": {
+    "vi": "Phân tử xong khi không còn tay rảnh",
+    "en": "A molecule is done when no hand is free"
+   },
+   "text": {
+    "vi": "Mỗi tay trong hình là một chỗ góp chung electron. Khi mọi tay đều được nắm, phân tử đã hoàn chỉnh. Còn tay rảnh thì cụm nguyên tử rất dễ nối thêm với bạn khác.",
+    "en": "Each hand in the picture is a place to share electrons. When every hand is held, the molecule is complete. A group with a free hand joins other atoms very easily."
+   }
+  },
+  {
+   "id": "not-in-book",
+   "kind": "tip",
+   "title": {
+    "vi": "Đủ tay mà chưa có trong sổ",
+    "en": "Every hand held, yet not in the book"
+   },
+   "text": {
+    "vi": "Một cụm nắm đủ tay có thể là chất có thật mà sổ này chưa ghi. Sổ chỉ có 8 chất quen thuộc, còn các nhà hoá học đã biết hàng triệu chất.",
+    "en": "A group with every hand held may be a real substance that this notebook does not list. The notebook has only 8 familiar ones; chemists know millions."
+   }
+  },
+  {
+   "id": "balance",
+   "kind": "tip",
+   "title": {
+    "vi": "Cân từng nguyên tố một",
+    "en": "Balance one element at a time"
+   },
+   "text": {
+    "vi": "Số đứng trước cho biết có bao nhiêu phân tử, nên đổi được. Số nhỏ trong công thức cho biết đó là chất gì, nên giữ nguyên. Nguyên tố chỉ có mặt trong một chất ở mỗi bên thì nên cân trước.",
+    "en": "The number in front counts molecules, so it may change. The small numbers inside a formula say what the substance is, so they stay. Start with an element that is in only one substance on each side."
+   }
+  },
+  {
+   "id": "ph-jump",
+   "kind": "tip",
+   "title": {
+    "vi": "Gần trung hoà, pH đổi rất nhanh",
+    "en": "Near neutral, pH changes fast"
+   },
+   "text": {
+    "vi": "Khi acid mạnh và base mạnh gần vừa hết nhau, chỉ một giọt cũng làm pH đổi nhiều. Vì vậy trong phòng thí nghiệm, người ta nhỏ từng giọt khi sắp tới nơi.",
+    "en": "When a strong acid and a strong base have almost used each other up, a single drop changes the pH a lot. That is why people in a lab go drop by drop near the end."
+   }
+  },
+  {
+   "id": "reactivity",
+   "kind": "tip",
+   "title": {
+    "vi": "Bọt khí cho biết kim loại nào mạnh hơn",
+    "en": "Bubbles show which metal is stronger"
+   },
+   "text": {
+    "vi": "Trong cùng một loại acid loãng, kim loại hoạt động mạnh hơn đẩy hydrogen ra nhanh hơn nên sủi bọt nhiều hơn. Kim loại đứng sau hydrogen trong dãy hoạt động thì không sủi bọt.",
+    "en": "In the same dilute acid, a more reactive metal pushes hydrogen out faster, so it bubbles more. A metal that stands after hydrogen in the reactivity series makes no bubbles."
+   }
+  },
+  {
+   "id": "mol-h2o",
+   "kind": "found",
+   "title": {
+    "vi": "Nước",
+    "en": "Water"
+   },
+   "formula": "H2O",
+   "text": {
+    "vi": "Một nguyên tử oxygen nối với hai nguyên tử hydrogen.",
+    "en": "One oxygen atom joined to two hydrogen atoms."
+   }
+  },
+  {
+   "id": "mol-h2",
+   "kind": "found",
+   "title": {
+    "vi": "Khí hydrogen",
+    "en": "Hydrogen gas"
+   },
+   "formula": "H2",
+   "text": {
+    "vi": "Khí nhẹ nhất trong tất cả các chất khí.",
+    "en": "The lightest of all gases."
+   }
+  },
+  {
+   "id": "mol-o2",
+   "kind": "found",
+   "title": {
+    "vi": "Khí oxygen",
+    "en": "Oxygen gas"
+   },
+   "formula": "O2",
+   "text": {
+    "vi": "Chiếm khoảng 21% thể tích không khí khô. Hai nguyên tử nối nhau bằng liên kết đôi.",
+    "en": "About 21% of dry air by volume. The two atoms share a double bond."
+   }
+  },
+  {
+   "id": "mol-co2",
+   "kind": "found",
+   "title": {
+    "vi": "Carbon dioxide",
+    "en": "Carbon dioxide"
+   },
+   "formula": "CO2",
+   "text": {
+    "vi": "Có trong hơi thở ra và bọt nước có ga. Cây dùng nó để quang hợp.",
+    "en": "In the breath you let out and in fizzy drinks. Plants use it for photosynthesis."
+   }
+  },
+  {
+   "id": "mol-ch4",
+   "kind": "found",
+   "title": {
+    "vi": "Methane",
+    "en": "Methane"
+   },
+   "formula": "CH4",
+   "text": {
+    "vi": "Thành phần chính của khí thiên nhiên. Carbon có bốn tay nên giữ được bốn hydrogen.",
+    "en": "The main part of natural gas. Carbon has four hands, so it holds four hydrogens."
+   }
+  },
+  {
+   "id": "mol-hcl",
+   "kind": "found",
+   "title": {
+    "vi": "Hydrogen chloride",
+    "en": "Hydrogen chloride"
+   },
+   "formula": "HCl",
+   "text": {
+    "vi": "Tan trong nước thành hydrochloric acid. Dịch vị trong dạ dày có acid này.",
+    "en": "Dissolved in water it becomes hydrochloric acid. The juice of your stomach has this acid."
+   }
+  },
+  {
+   "id": "mol-n2",
+   "kind": "found",
+   "title": {
+    "vi": "Khí nitrogen",
+    "en": "Nitrogen gas"
+   },
+   "formula": "N2",
+   "text": {
+    "vi": "Chiếm khoảng 78% thể tích không khí khô. Liên kết ba rất bền nên khí này ít phản ứng.",
+    "en": "About 78% of dry air by volume. Its triple bond is very strong, so the gas seldom reacts."
+   }
+  },
+  {
+   "id": "mol-nh3",
+   "kind": "found",
+   "title": {
+    "vi": "Ammonia",
+    "en": "Ammonia"
+   },
+   "formula": "NH3",
+   "text": {
+    "vi": "Mùi khai. Nhà máy dùng nó để làm phân đạm.",
+    "en": "It has a sharp smell. Factories use it to make nitrogen fertiliser."
+   }
+  },
+  {
+   "id": "rea-fes",
+   "kind": "found",
+   "title": {
+    "vi": "Sắt và lưu huỳnh",
+    "en": "Iron and sulfur"
+   },
+   "formula": "Fe + S → FeS",
+   "text": {
+    "vi": "Bột sắt màu xám, lưu huỳnh màu vàng. Nung nóng thì thành chất rắn màu đen. Chất mới là iron(II) sulfide. Nó không còn là sắt, cũng không còn là lưu huỳnh.",
+    "en": "Grey iron powder and yellow sulfur. When heated they become a black solid. The new substance is iron(II) sulfide. It is no longer iron, and no longer sulfur."
+   },
+   "care": {
+    "vi": "Lưu huỳnh nóng cháy sinh ra khí độc. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Hot sulfur that catches fire makes a poisonous gas. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-electro",
+   "kind": "found",
+   "title": {
+    "vi": "Điện phân nước",
+    "en": "Splitting water"
+   },
+   "formula": "2H2O → 2H2 + O2",
+   "text": {
+    "vi": "Dòng điện tách nước thành hai khí. Thể tích hydrogen gấp đôi oxygen. Đốt nóng nước chỉ làm nước bay hơi. Muốn tách phân tử nước thì phải làm đứt liên kết, ở đây nhờ dòng điện.",
+    "en": "An electric current splits water into two gases. There is twice as much hydrogen as oxygen by volume. Heating water in a pot only makes steam. To split the molecule, bonds must break; here a current does it."
+   },
+   "care": {
+    "vi": "Khí hydrogen rất dễ cháy. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Hydrogen catches fire very easily. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-copper",
+   "kind": "found",
+   "title": {
+    "vi": "Đồng gặp oxygen",
+    "en": "Copper meets oxygen"
+   },
+   "formula": "2Cu + O2 → 2CuO",
+   "text": {
+    "vi": "Lá đồng màu đỏ cam, nung nóng trong không khí thì bề mặt hoá đen. Lớp đen là copper(II) oxide. Lá đồng nặng thêm vì có thêm oxygen từ không khí.",
+    "en": "An orange-red copper sheet turns black on the surface when heated in air. The black layer is copper(II) oxide. The sheet gets heavier because it takes oxygen from the air."
+   },
+   "care": {
+    "vi": "Lửa và đồ vừa nung có thể gây bỏng. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Flames and hot glass or metal can burn. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-zinc",
+   "kind": "found",
+   "title": {
+    "vi": "Kẽm và acid",
+    "en": "Zinc and acid"
+   },
+   "formula": "Zn + 2HCl → ZnCl2 + H2",
+   "text": {
+    "vi": "Viên kẽm sủi bọt khí hydrogen và nhỏ dần. Dung dịch không màu. Kẽm đứng trước hydrogen trong dãy hoạt động hoá học, nên đẩy được hydrogen ra khỏi dung dịch acid như HCl loãng.",
+    "en": "The zinc fizzes with hydrogen and slowly shrinks. The solution stays colourless. Zinc stands before hydrogen in the reactivity series, so it pushes hydrogen out of an acid such as dilute HCl."
+   },
+   "care": {
+    "vi": "Acid có thể gây bỏng, khí hydrogen rất dễ cháy. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Acid can burn, and hydrogen catches fire very easily. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-copperacid",
+   "kind": "found",
+   "title": {
+    "vi": "Oxide đen thành dung dịch xanh",
+    "en": "Black oxide to blue solution"
+   },
+   "formula": "CuO + H2SO4 → CuSO4 + H2O",
+   "text": {
+    "vi": "Bột đen tan dần trong acid loãng ấm, dung dịch chuyển màu xanh lam. Acid tác dụng với oxide kim loại cho ra muối và nước.",
+    "en": "The black powder dissolves in warm dilute acid and the solution turns blue. An acid and a metal oxide give a salt and water."
+   },
+   "care": {
+    "vi": "Acid có thể gây bỏng. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Acid can burn. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-lime",
+   "kind": "found",
+   "title": {
+    "vi": "Nung đá vôi",
+    "en": "Heating limestone"
+   },
+   "formula": "CaCO3 → CaO + CO2",
+   "text": {
+    "vi": "Đá vôi trắng nung rất nóng thì thành vôi sống trắng, và khí carbon dioxide bay ra. Vôi sống nhẹ hơn đá vôi ban đầu. Không có gì mất đi: phần còn lại là khí đã bay ra.",
+    "en": "White limestone, heated very strongly, becomes white quicklime and gives off carbon dioxide. The quicklime is lighter than the limestone. Nothing is lost: the rest is the gas that left."
+   },
+   "care": {
+    "vi": "Lửa và đồ vừa nung có thể gây bỏng. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Flames and hot glass or metal can burn. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-alu",
+   "kind": "found",
+   "title": {
+    "vi": "Áo oxide của nhôm",
+    "en": "The oxide coat of aluminium"
+   },
+   "formula": "4Al + 3O2 → 2Al2O3",
+   "text": {
+    "vi": "Bề mặt nhôm mới cắt sáng bóng, rồi mờ đi rất nhẹ trong không khí. Lớp aluminium oxide chỉ dày khoảng 2 đến 5 nanomet nhưng che kín, nên phần nhôm bên trong được bảo vệ.",
+    "en": "A freshly cut aluminium surface is shiny, then dulls very slightly in air. The layer of aluminium oxide is only about 2 to 5 nanometres thick, but it seals the metal and protects it."
+   },
+   "care": {
+    "vi": "Cạnh lá nhôm sắc. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "The edges of the sheet are sharp. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-photo",
+   "kind": "found",
+   "title": {
+    "vi": "Quang hợp",
+    "en": "Photosynthesis"
+   },
+   "formula": "6CO2 + 6H2O → C6H12O6 + 6O2",
+   "text": {
+    "vi": "Lá xanh dưới ánh sáng, cây thuỷ sinh nhả những bọt khí oxygen nhỏ. Cây dùng năng lượng ánh sáng để làm ra glucose. Phương trình này gộp rất nhiều bước nhỏ.",
+    "en": "Green leaves in the light: the water plant gives off small bubbles of oxygen. The plant uses the energy of light to make glucose. This equation sums up very many small steps."
+   }
+  },
+  {
+   "id": "rea-ironcopper",
+   "kind": "found",
+   "title": {
+    "vi": "Sắt đẩy đồng",
+    "en": "Iron pushes out copper"
+   },
+   "formula": "Fe + CuSO4 → FeSO4 + Cu",
+   "text": {
+    "vi": "Đinh sắt phủ một lớp đồng đỏ, màu xanh lam của dung dịch nhạt dần. Sắt hoạt động mạnh hơn đồng nên thay chỗ đồng trong muối.",
+    "en": "The iron nail gets a red coat of copper and the blue of the solution fades. Iron is more reactive than copper, so it takes copper’s place in the salt."
+   },
+   "care": {
+    "vi": "Copper(II) sulfate có hại nếu nuốt phải và làm cay mắt. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Copper(II) sulfate is harmful if swallowed and stings the eyes. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-slake",
+   "kind": "found",
+   "title": {
+    "vi": "Tôi vôi",
+    "en": "Slaking lime"
+   },
+   "formula": "CaO + H2O → Ca(OH)2",
+   "text": {
+    "vi": "Vôi sống gặp nước thì nóng lên rất mạnh, bốc hơi, rồi nở ra thành vôi tôi trắng. Phản ứng toả nhiệt rất mạnh. Tránh xa hố vôi đang tôi.",
+    "en": "Quicklime meets water, gets very hot, steams, and swells into white slaked lime. The reaction gives off a lot of heat. Stay away from a lime pit."
+   },
+   "care": {
+    "vi": "Vôi sống gặp nước nóng dữ dội, có thể gây bỏng da và mắt. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Quicklime and water get violently hot and can burn skin and eyes. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-cuoh",
+   "kind": "found",
+   "title": {
+    "vi": "Kết tủa xanh lam",
+    "en": "A blue precipitate"
+   },
+   "formula": "CuSO4 + 2NaOH → Cu(OH)2 + Na2SO4",
+   "text": {
+    "vi": "Hai dung dịch gặp nhau, chất rắn màu xanh lam hiện ra rồi lắng xuống. Chất rắn đó là copper(II) hydroxide. Nó không tan nên tách ra khỏi nước.",
+    "en": "Two solutions meet; a blue solid appears and settles. The solid is copper(II) hydroxide. It does not dissolve, so it leaves the water."
+   },
+   "care": {
+    "vi": "Sodium hydroxide ăn mòn da và mắt. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Sodium hydroxide eats into skin and eyes. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-limewater",
+   "kind": "found",
+   "title": {
+    "vi": "Nước vôi trong vẩn đục",
+    "en": "Limewater turns cloudy"
+   },
+   "formula": "Ca(OH)2 + CO2 → CaCO3 + H2O",
+   "text": {
+    "vi": "Thổi khí carbon dioxide vào nước vôi trong, nước trong hoá đục trắng. Chất trắng là calcium carbonate, cùng chất với đá vôi. Đây là cách nhận ra khí carbon dioxide.",
+    "en": "Carbon dioxide bubbles into clear limewater, which turns cloudy white. The white solid is calcium carbonate, the same substance as limestone. This is the test for carbon dioxide."
+   },
+   "care": {
+    "vi": "Nước vôi trong hại mắt. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Limewater harms the eyes. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  },
+  {
+   "id": "rea-feoh",
+   "kind": "found",
+   "title": {
+    "vi": "Kết tủa nâu đỏ",
+    "en": "A red-brown precipitate"
+   },
+   "formula": "FeCl3 + 3NaOH → Fe(OH)3 + 3NaCl",
+   "text": {
+    "vi": "Dung dịch vàng nâu gặp dung dịch base, chất rắn nâu đỏ hiện ra. Sắt ở đây có hoá trị ba, nên giữ ba nhóm OH.",
+    "en": "A yellow-brown solution meets a base; a red-brown solid appears. Iron has a valence of three here, so it holds three OH groups."
+   },
+   "care": {
+    "vi": "Sodium hydroxide ăn mòn da và mắt. Hoá chất và lửa chỉ người lớn được dùng. Ở trường thì làm cùng thầy cô. Không làm ở nhà.",
+    "en": "Sodium hydroxide eats into skin and eyes. Chemicals and flames are for adults only. At school, work with your teacher. Do not do this at home."
+   }
+  }
+ ]
+}

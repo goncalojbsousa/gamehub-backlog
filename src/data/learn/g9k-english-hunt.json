@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "listen-again",
+   "kind": "tip",
+   "title": {
+    "vi": "Nghe lại thật chậm",
+    "en": "Listen once more"
+   },
+   "text": {
+    "vi": "Chạm vào chiếc loa để nghe lại bao nhiêu lần cũng được. Để ý âm đầu và âm cuối của từ: cup và cat bắt đầu giống nhau, nhưng kết thúc khác nhau.",
+    "en": "Tap the speaker to listen as often as you like. Notice the first and the last sound: cup and cat start the same way but end differently."
+   }
+  },
+  {
+   "id": "word-before",
+   "kind": "tip",
+   "title": {
+    "vi": "Từ tả đứng trước tên đồ vật",
+    "en": "The describing word comes first"
+   },
+   "text": {
+    "vi": "Tiếng Việt nói \"cái cốc đỏ\", tiếng Anh nói \"a red cup\": từ chỉ màu, cỡ hay tính chất đứng trước tên đồ vật.",
+    "en": "English puts the word for colour, size or kind before the thing: \"a red cup\", \"a small bowl\", \"dirty shoes\"."
+   }
+  },
+  {
+   "id": "more-than-one",
+   "kind": "tip",
+   "title": {
+    "vi": "Nhiều hơn một thì thường thêm s",
+    "en": "More than one usually adds s"
+   },
+   "text": {
+    "vi": "One carrot là một củ, three carrots là ba củ. Khi có từ hai cái trở lên, phần lớn tên đồ vật thêm s hoặc es ở cuối.",
+    "en": "One carrot, three carrots. For two or more things, most names add s or es at the end."
+   }
+  },
+  {
+   "id": "on-in-under",
+   "kind": "tip",
+   "title": {
+    "vi": "On, in, under",
+    "en": "On, in, under"
+   },
+   "text": {
+    "vi": "On: ở trên và chạm vào mặt đồ vật. In: ở bên trong. Under: ở bên dưới. Ví dụ: on the table, in the box, under the bed.",
+    "en": "On: touching the top of something. In: inside it. Under: below it. For example: on the table, in the box, under the bed."
+   }
+  },
+  {
+   "id": "next-between-front",
+   "kind": "tip",
+   "title": {
+    "vi": "Next to, between, in front of",
+    "en": "Next to, between, in front of"
+   },
+   "text": {
+    "vi": "Next to: ở ngay bên cạnh. Between: ở giữa hai thứ. In front of: ở phía trước. Tìm vật được nhắc cuối câu trước, rồi nhìn quanh nó.",
+    "en": "Next to: right beside. Between: with one thing on each side. In front of: before it. Find the thing at the end of the sentence first, then look around it."
+   }
+  },
+  {
+   "id": "it-and-they",
+   "kind": "tip",
+   "title": {
+    "vi": "It là một, they là nhiều",
+    "en": "It is one, they are many"
+   },
+   "text": {
+    "vi": "It chỉ một con vật hay đồ vật. They và them chỉ từ hai trở lên, và cả những thứ đi thành đôi như scissors, sunglasses.",
+    "en": "It means one animal or thing. They and them mean two or more, and also things that come in pairs, such as scissors and sunglasses."
+   }
+  },
+  {
+   "id": "words-kitchen-1",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Căn bếp, phần 1",
+    "en": "English words: Kitchen, part 1"
+   },
+   "text": {
+    "vi": "cup /kʌp/ cái cốc · bowl /bəʊl/ cái bát · plate /pleɪt/ cái đĩa · spoon /spuːn/ cái thìa · chopsticks /ˈtʃɒpstɪks/ đôi đũa · apple /ˈæpl/ quả táo · egg /eɡ/ quả trứng · bread /bred/ bánh mì",
+    "en": "cup /kʌp/ · bowl /bəʊl/ · plate /pleɪt/ · spoon /spuːn/ · chopsticks /ˈtʃɒpstɪks/ · apple /ˈæpl/ · egg /eɡ/ · bread /bred/"
+   }
+  },
+  {
+   "id": "words-kitchen-2",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Căn bếp, phần 2",
+    "en": "English words: Kitchen, part 2"
+   },
+   "text": {
+    "vi": "milk /mɪlk/ sữa · cat /kæt/ con mèo · clock /klɒk/ đồng hồ · chair /tʃeə/ cái ghế · fridge /frɪdʒ/ tủ lạnh · table /ˈteɪbl/ cái bàn · window /ˈwɪndəʊ/ cửa sổ",
+    "en": "milk /mɪlk/ · cat /kæt/ · clock /klɒk/ · chair /tʃeə/ · fridge /frɪdʒ/ · table /ˈteɪbl/ · window /ˈwɪndəʊ/"
+   }
+  },
+  {
+   "id": "words-classroom-1",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Lớp học, phần 1",
+    "en": "English words: Classroom, part 1"
+   },
+   "text": {
+    "vi": "book /bʊk/ quyển sách · pencil /ˈpensl/ bút chì · ruler /ˈruːlə/ cái thước kẻ · rubber /ˈrʌbə/ cục tẩy · bag /bæɡ/ cái cặp · computer /kəmˈpjuːtə/ máy tính · scissors /ˈsɪzəz/ cái kéo",
+    "en": "book /bʊk/ · pencil /ˈpensl/ · ruler /ˈruːlə/ · rubber /ˈrʌbə/ · bag /bæɡ/ · computer /kəmˈpjuːtə/ · scissors /ˈsɪzəz/"
+   }
+  },
+  {
+   "id": "words-classroom-2",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Lớp học, phần 2",
+    "en": "English words: Classroom, part 2"
+   },
+   "text": {
+    "vi": "glue /ɡluː/ lọ keo dán · plant /plɑːnt/ cây trồng · crayon /ˈkreɪɒn/ bút sáp màu · board /bɔːd/ cái bảng · desk /desk/ bàn học · map /mæp/ bản đồ · door /dɔː/ cánh cửa",
+    "en": "glue /ɡluː/ · plant /plɑːnt/ · crayon /ˈkreɪɒn/ · board /bɔːd/ · desk /desk/ · map /mæp/ · door /dɔː/"
+   }
+  },
+  {
+   "id": "words-park-1",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Công viên, phần 1",
+    "en": "English words: Park, part 1"
+   },
+   "text": {
+    "vi": "kite /kaɪt/ con diều · balloon /bəˈluːn/ bóng bay · bird /bɜːd/ con chim · dog /dɒɡ/ con chó · duck /dʌk/ con vịt · flower /ˈflaʊə/ bông hoa · bike /baɪk/ xe đạp · frog /frɒɡ/ con ếch",
+    "en": "kite /kaɪt/ · balloon /bəˈluːn/ · bird /bɜːd/ · dog /dɒɡ/ · duck /dʌk/ · flower /ˈflaʊə/ · bike /baɪk/ · frog /frɒɡ/"
+   }
+  },
+  {
+   "id": "words-park-2",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Công viên, phần 2",
+    "en": "English words: Park, part 2"
+   },
+   "text": {
+    "vi": "butterfly /ˈbʌtəflaɪ/ con bướm · ball /bɔːl/ quả bóng · tree /triː/ cái cây · lake /leɪk/ cái hồ · sun /sʌn/ mặt trời · cloud /klaʊd/ đám mây · bench /bentʃ/ ghế dài",
+    "en": "butterfly /ˈbʌtəflaɪ/ · ball /bɔːl/ · tree /triː/ · lake /leɪk/ · sun /sʌn/ · cloud /klaʊd/ · bench /bentʃ/"
+   }
+  },
+  {
+   "id": "words-market-1",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Chợ quê, phần 1",
+    "en": "English words: Market, part 1"
+   },
+   "text": {
+    "vi": "banana /bəˈnɑːnə/ quả chuối · mango /ˈmæŋɡəʊ/ quả xoài · pineapple /ˈpaɪnæpl/ quả dứa · watermelon /ˈwɔːtəmelən/ quả dưa hấu · coconut /ˈkəʊkənʌt/ quả dừa · fish /fɪʃ/ con cá · chicken /ˈtʃɪkɪn/ con gà",
+    "en": "banana /bəˈnɑːnə/ · mango /ˈmæŋɡəʊ/ · pineapple /ˈpaɪnæpl/ · watermelon /ˈwɔːtəmelən/ · coconut /ˈkəʊkənʌt/ · fish /fɪʃ/ · chicken /ˈtʃɪkɪn/"
+   }
+  },
+  {
+   "id": "words-market-2",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Chợ quê, phần 2",
+    "en": "English words: Market, part 2"
+   },
+   "text": {
+    "vi": "hat /hæt/ cái nón · basket /ˈbɑːskɪt/ cái giỏ · carrot /ˈkærət/ củ cà rốt · tomato /təˈmɑːtəʊ/ quả cà chua · motorbike /ˈməʊtəbaɪk/ xe máy · box /bɒks/ cái hộp",
+    "en": "hat /hæt/ · basket /ˈbɑːskɪt/ · carrot /ˈkærət/ · tomato /təˈmɑːtəʊ/ · motorbike /ˈməʊtəbaɪk/ · box /bɒks/"
+   }
+  },
+  {
+   "id": "words-bedroom-1",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Phòng ngủ, phần 1",
+    "en": "English words: Bedroom, part 1"
+   },
+   "text": {
+    "vi": "lamp /læmp/ cái đèn · doll /dɒl/ búp bê · robot /ˈrəʊbɒt/ người máy · car /kɑː/ ô tô · shoe /ʃuː/ chiếc giày · guitar /ɡɪˈtɑː/ đàn ghi ta · teddy bear /ˈtedi beə/ gấu bông",
+    "en": "lamp /læmp/ · doll /dɒl/ · robot /ˈrəʊbɒt/ · car /kɑː/ · shoe /ʃuː/ · guitar /ɡɪˈtɑː/ · teddy bear /ˈtedi beə/"
+   }
+  },
+  {
+   "id": "words-bedroom-2",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Phòng ngủ, phần 2",
+    "en": "English words: Bedroom, part 2"
+   },
+   "text": {
+    "vi": "train /treɪn/ tàu hoả · T-shirt /ˈtiː ʃɜːt/ áo phông · sock /sɒk/ chiếc tất · phone /fəʊn/ điện thoại · drum /drʌm/ cái trống · bed /bed/ cái giường · mirror /ˈmɪrə/ cái gương",
+    "en": "train /treɪn/ · T-shirt /ˈtiː ʃɜːt/ · sock /sɒk/ · phone /fəʊn/ · drum /drʌm/ · bed /bed/ · mirror /ˈmɪrə/"
+   }
+  },
+  {
+   "id": "words-beach-1",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Bãi biển, phần 1",
+    "en": "English words: Beach, part 1"
+   },
+   "text": {
+    "vi": "boat /bəʊt/ cái thuyền · shell /ʃel/ vỏ sò · crab /kræb/ con cua · turtle /ˈtɜːtl/ con rùa biển · dolphin /ˈdɒlfɪn/ cá heo · sunglasses /ˈsʌnɡlɑːsɪz/ kính râm · camera /ˈkæmrə/ máy ảnh · ice cream /ˌaɪs ˈkriːm/ kem",
+    "en": "boat /bəʊt/ · shell /ʃel/ · crab /kræb/ · turtle /ˈtɜːtl/ · dolphin /ˈdɒlfɪn/ · sunglasses /ˈsʌnɡlɑːsɪz/ · camera /ˈkæmrə/ · ice cream /ˌaɪs ˈkriːm/"
+   }
+  },
+  {
+   "id": "words-beach-2",
+   "kind": "found",
+   "title": {
+    "vi": "Từ tiếng Anh: Bãi biển, phần 2",
+    "en": "English words: Beach, part 2"
+   },
+   "text": {
+    "vi": "octopus /ˈɒktəpəs/ con bạch tuộc · starfish /ˈstɑːfɪʃ/ sao biển · island /ˈaɪlənd/ hòn đảo · umbrella /ʌmˈbrelə/ cái ô · towel /ˈtaʊəl/ cái khăn tắm · castle /ˈkɑːsl/ lâu đài · bucket /ˈbʌkɪt/ cái xô",
+    "en": "octopus /ˈɒktəpəs/ · starfish /ˈstɑːfɪʃ/ · island /ˈaɪlənd/ · umbrella /ʌmˈbrelə/ · towel /ˈtaʊəl/ · castle /ˈkɑːsl/ · bucket /ˈbʌkɪt/"
+   }
+  }
+ ]
+}

@@ -10,7 +10,7 @@ import { createPortal } from 'react-dom';
 import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 import type { FrameEvent } from '@/src/lib/playground/inspector';
 import type { ScanReport } from '@/src/lib/studio/scan';
-import { PREVIEW_CHECKS, PREVIEW_SIZES, fitScale, previewChecks, previewEvent, previewFrame, type PreviewSize, type PreviewState } from '@/src/lib/studio/preview';
+import { PREVIEW_CHECKS, PREVIEW_SIZES, fitScale, previewChecks, answerSaves, previewEvent, previewFrame, type PreviewSize, type PreviewState } from '@/src/lib/studio/preview';
 
 const BADGE: Record<PreviewState, string> = {
     pass: 'bg-emerald-200 text-emerald-900 dark:bg-emerald-800 dark:text-emerald-50',
@@ -64,6 +64,7 @@ export default function GamePreview({ url, title, scan, onClose }: { url: string
         const onMessage = (e: MessageEvent) => {
             const win = frameRef.current?.contentWindow;
             if (!win || e.source !== win) return;
+            answerSaves(e);
             const event = previewEvent(e.data, e.origin, url, page.origin, frame.opaque, Math.round(performance.now() - openedAt.current));
             if (event) setEvents((list) => [...list, event].slice(-50));
         };

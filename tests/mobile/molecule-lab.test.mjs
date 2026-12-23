@@ -86,8 +86,8 @@ for (const engine of ENGINES) {
             for (let n = 0; n < 9; n++) { const [a, b] = await page.locator('.pour button').evaluateAll((l) => [l[0].disabled, l.length]); assert.equal(b, 4); if (!a) await page.locator('.pour button').nth(0).click(); }
             await page.locator('.liquids button').last().click(); await page.waitForTimeout(200); await layoutOk(page, 'limewater');
             await page.click('.x-metals'); await layoutOk(page, 'metals'); await page.click('.t-build'); await layoutOk(page, 'build');
-            await page.click('#bPause'); await layoutOk(page, 'pause'); await page.locator('.sheet .plain').click();
-            for (const k of ['mol', 'rea', 'model']) { await page.click('.k-' + k); await layoutOk(page, 'notebook ' + k); } await page.click('.sheet .round');
+            await page.click('#bPause'); await layoutOk(page, 'pause'); await page.locator('.sheet .plain').first().click();
+            for (const k of ['mol', 'rea', 'chip', 'model']) { await page.click('.k-' + k); await layoutOk(page, 'notebook ' + k); } await page.click('.sheet .round');
             await page.click('.t-next'); await layoutOk(page, 'next'); await page.click('#gGo'); await page.waitForSelector('.sheet .big'); await layoutOk(page, 'result');
             assert.deepEqual(rounds, ['start', 'end:30']);
             await page.click('.sheet .cta'); await layoutOk(page, 'new session'); await page.click('.sheet .cta');

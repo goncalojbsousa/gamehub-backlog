@@ -2,13 +2,16 @@
  * "Thử game": what the page can tell by itself about a studio's build, from the
  * address, the load time and the Game9K SDK messages (public/g/g9k.js).
  */
+import { NOTE_ID_RE } from '@/src/lib/learn/standard';
+
 export interface FrameEvent {
-    /** ready / error: SDK 3 (G9K.ready() and an uncaught error's class name). */
-    type: 'round_start' | 'round_end' | 'ready' | 'error';
+    /** ready / error: SDK 3 (G9K.ready() and an uncaught error's class name). learn: G9K.learn(id), a study note. */
+    type: 'round_start' | 'round_end' | 'ready' | 'error' | 'learn';
     /** Milliseconds since the frame was opened. */
     at: number;
     score?: number;
     kind?: string;
+    note?: string;
 }
 export type CheckId = 'https' | 'load' | 'start' | 'end' | 'order' | 'ready' | 'errors';
 export type CheckState = 'pass' | 'fail' | 'wait';
@@ -39,6 +42,10 @@ export function readFrameEvent(data: unknown, at: number): FrameEvent | null {
     if (type === 'g9k:error') {
         const kind = (data as { kind?: unknown }).kind;
         return { type: 'error', at, kind: typeof kind === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,39}$/.test(kind) ? kind : 'Error' };
+    }
+    if (type === 'g9k:learn') {
+        const { id } = data as { id?: unknown };
+        return typeof id === 'string' && NOTE_ID_RE.test(id) ? { type: 'learn', at, note: id } : null;
     }
     return null;
 }

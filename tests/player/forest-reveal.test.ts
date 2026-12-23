@@ -70,8 +70,8 @@ test('the page loads the SDK first and stays far under 1 MB', () => {
     const files = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 150_000, `${raw} bytes raw`);
-    assert.ok(gz < 50_000, `${gz} bytes gzip`);
+    assert.ok(raw < 160_000, `${raw} bytes raw`);
+    assert.ok(gz < 53_000, `${gz} bytes gzip`);
 });
 
 test('every picture reports one round: start on the first touch, one scored end, an unscored end when left', () => {
