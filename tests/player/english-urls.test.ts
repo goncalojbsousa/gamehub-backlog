@@ -47,13 +47,14 @@ const APPROVED = new Set(
     taxi head top
     engine
     runner sound
-    river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule forest reveal grid animal shapes word words news page
+    river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
     bridge
+    fair slice sheet
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

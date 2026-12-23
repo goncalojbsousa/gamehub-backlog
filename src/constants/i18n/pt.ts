@@ -6664,6 +6664,20 @@ const pt: Catalogue = {
         "Jogos educativos grátis no navegador: corpo humano, química, biologia e matemática. Sem instalar nada.",
     "edu.chip":
         "Educativos",
+    "friends.remove.title":
+        "Remover do grupo",
+    "friends.remove.hint":
+        "Só o dono pode fazer isso. A pessoa não recebe notificação.",
+    "friends.remove.button":
+        "Remover",
+    "friends.remove.aria":
+        "Remover {name} do grupo",
+    "friends.remove.ask":
+        "Remover {name} do grupo?",
+    "friends.remove.text":
+        "{name} não verá mais este grupo, e os momentos que enviou aqui serão apagados. O código de convite atual também é cancelado; crie outro quando precisar. {name} mantém suas pontuações e seu XP.",
+    "friends.remove.done":
+        "{name} não está mais no grupo.",
     "share.introTitle":
         "Apresentações prontas",
     "share.introHint":
@@ -6708,6 +6722,10 @@ const pt: Catalogue = {
         "Chip é a raposa navegadora do Game9K. Para os pais ficarem tranquilos:\n• Chip é um personagem de desenho, não uma pessoa real, e não envia mensagens privadas.\n• Menores de 18 anos e visitantes sem login perguntam ao Chip sobre um jogo com perguntas prontas. O que se digita na busca de jogos é lido só no servidor do Game9K e não é enviado para fora.\n• Não há chat nem mensagens privadas entre pessoas.\n• Sem jogos de cartas, apostas ou caixas-surpresa. Idade informada abaixo de 18 anos: no máximo 60 minutos por jogo e 180 minutos por dia.\nArtigo de hoje: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Toque e jogue 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip e as fatias justas",
+    "owngame.g9k-animal-guess.title":
+        "Chip adivinha o animal",
     "owngame.g9k-bridge-builder.title":
         "Chip constrói pontes",
     "edu.subject.physics":

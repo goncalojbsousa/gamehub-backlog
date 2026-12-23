@@ -10,7 +10,7 @@ import type { PlayComboGame } from './playcombo';
  */
 export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-lat-the': 'Flip two matching cards to score, over 3 boards. The fewer wrong flips and the faster you are, the higher your score.',
-    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds.',
+    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds. Two people can also play on one device, each at their own level.',
     'g9k-2048': 'Swipe to slide the tiles; two equal tiles merge into one. Think a few moves ahead to go beyond 2048.',
     'g9k-cham-nhanh': 'Tap the green circles fast and avoid the red squares for 45 seconds. The quicker your reactions, the more points you get.',
     'g9k-xe-ui-tuyet': 'Drive a plow on a 3D snow planet: clear as much snow as you can in 3 minutes, throw snowballs to beat the boss and upgrade your plow. Play alone or with up to 4 friends.',
@@ -46,6 +46,8 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-cell-patrol': 'Eat viruses to call the white blood cells, then send T cells or NK cells to clear five clumps of abnormal cells that hide their tags and pull the brakes. Dodge the sleep bubbles, attach antibodies, and play alone or as two on one device.',
     'g9k-river-detective': 'Solve 28 river-crossing cases with Chip, the young detective: who boards first so the boat is not too heavy, where the wolf and the goat sit, and how one lamp crosses the bridge at night. A new puzzle every day, and codes to challenge your friends.',
     'g9k-chip-runner': 'A tiny Chip runs and double-jumps through the lungs, stomach, kidneys, liver, heart and brain, fires antibodies at real bacteria and viruses, blocks bubbles with a shield and calls white blood cells to run along. A big swarm ends each organ. Play alone or as a team of two on one device.',
+    'g9k-fair-slice': 'Swipe once to cut off exactly a half, a third or 30% of the food, then share it fairly with the family. Ten foods a round, measured to a tenth of a percent. A new table every day, and two players on one device.',
+    'g9k-animal-guess': 'Chip is thinking of one of 24 real animals, from the saola to the octopus. Ask clever yes or no questions, rule animals out and name the right one. With an animal notebook and two players on one device.',
     'g9k-bridge-builder': 'Join wood, steel and cables within a budget so Chip can drive across the river. Pulled bars turn blue and pressed bars turn orange, so you see what to strengthen. 15 levels and a notebook of real bridges.',
 };
 
