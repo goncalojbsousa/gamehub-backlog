@@ -1,5 +1,5 @@
 /**
- * Tin của Chip: gathers src/data/news/*.ts into src/lib/news/all.generated.ts (git-ignored), so an
+ * Bài Viết từ Chip: gathers src/data/news/*.ts into src/lib/news/all.generated.ts (git-ignored), so an
  * article is one new file and two sessions writing articles never touch the same line (doc 94).
  * Run by `npm install` (postinstall), next.config.mjs and `npm run test:player`; by hand: node tools/news/list.cjs
  */

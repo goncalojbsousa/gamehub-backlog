@@ -2298,7 +2298,7 @@ const it: Catalogue = {
     "about.reason3Title":
         "Chip fa strada",
     "about.reason3Text":
-        "La volpe Chip ti accompagna nei giochi di scienza e scrive guide di gioco in \"Le notizie di Chip\".",
+        "La volpe Chip ti accompagna nei giochi di scienza e scrive guide di gioco in \"Articoli di Chip\".",
     "about.reason4Title":
         "Prima in vietnamita, un tocco e giochi",
     "about.reason4Text":
@@ -6571,9 +6571,9 @@ const it: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip e la pattuglia delle cellule",
     "nav.chip.news":
-        "Le notizie di Chip",
+        "Articoli di Chip",
     "seo.news.title":
-        "Le notizie di Chip: guide e consigli per i giochi",
+        "Articoli di Chip: guide e consigli per i giochi",
     "seo.news.description":
         "Chip spiega come giocare ai giochi creati da Game9K, come ottenere tutte le stelle e la scienza vera dietro: cellule, chimica, riso, cuore e cervello.",
     "news.intro":
@@ -6636,10 +6636,32 @@ const it: Catalogue = {
         "Chip, detective del fiume",
     "owngame.g9k-chip-runner.title":
         "Chip esplora il corpo",
-    "play.health":
-        "Giochi sulla salute",
-    "play.healthLine":
-        "Gioca ed esplora il tuo corpo con Chip.",
+    "edu.title":
+        "Giochi educativi",
+    "edu.line":
+        "Gioca e scopri il corpo, la natura e i numeri.",
+    "edu.subjects":
+        "Scegli una materia",
+    "edu.all":
+        "Tutti",
+    "edu.seeAll":
+        "Vedi tutti i giochi educativi",
+    "edu.subject.health":
+        "Salute",
+    "edu.subject.chemistry":
+        "Chimica",
+    "edu.subject.biology":
+        "Biologia",
+    "edu.subject.math":
+        "Matematica",
+    "edu.astronomy":
+        "Astronomia",
+    "edu.healthNote":
+        "I giochi offrono conoscenze generali, non consigli medici.",
+    "seo.education.description":
+        "Giochi educativi gratis nel browser: corpo umano, chimica, biologia e matematica. Niente da installare.",
+    "edu.chip":
+        "Educativi",
     "share.introTitle":
         "Presentazioni pronte",
     "share.introHint":

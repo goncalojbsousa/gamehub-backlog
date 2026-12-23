@@ -15,6 +15,7 @@
 import Link from '@/src/components/locale-link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
+import { eduPath } from '@/src/data/education';
 import { categoryLabel, type PlayComboCategoryId } from '@/src/data/playcombo';
 import { useSeason } from '@/src/components/season/use-season';
 
@@ -68,6 +69,13 @@ export function CategoryStrip({ categories }: { categories: PlayComboCategoryId[
                         </Link>
                     </li>
                 ) : null}
+                {/* Owner 23/12/2026: right after the season, before "Giải đố". */}
+                <li>
+                    <Link href={eduPath()} className={`${CHIP} border-border_detail bg-color_sec text-color_text hover:bg-color_hover`}>
+                        <span aria-hidden="true">🎓</span>
+                        {t('edu.chip')}
+                    </Link>
+                </li>
                 {categories.filter((id) => !OFF_HOME.has(id)).map((id) => (
                     <li key={id}>
                         <Link href={`/games?category=${id}`} className={`${CHIP} border-border_detail bg-color_sec text-color_text hover:bg-color_hover`}>

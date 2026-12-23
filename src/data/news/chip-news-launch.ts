@@ -6,7 +6,7 @@ const article: NewsArticle = {
     date: '2026-12-23T12:00',
     shots: [],
     vi: {
-        title: 'Chip ra mắt Tin của Chip',
+        title: 'Chip ra mắt chuyên mục Bài Viết từ Chip',
         dek: 'Chip viết hướng dẫn cho những game mình góp mặt: cách chơi, mẹo hay và một chuyện thật để kể ở bàn ăn tối.',
         story: [
             'Chào bạn, Chip đây! Dạo này Chip bận lắm: chui vào chiếc lá, lội ruộng lúa, rồi lái xe tăng tí hon chạy quanh lá phổi.',
@@ -32,7 +32,7 @@ const article: NewsArticle = {
         ],
         who: 'Bất cứ ai tò mò. Các bạn nhỏ đọc cùng bố mẹ thì vui hơn.',
         time: 'Mỗi bài đọc vài phút.',
-        dare: 'Chip vừa mở Tin của Chip: mẹo chơi những game khoa học vui. Bạn thử game nào trước?',
+        dare: 'Chip vừa mở chuyên mục Bài Viết từ Chip: mẹo chơi những game khoa học vui. Bạn thử game nào trước?',
         share: {
             question: 'Bạn thử game nào của Chip trước',
         },
@@ -43,7 +43,7 @@ const article: NewsArticle = {
         },
     },
     en: {
-        title: 'Chip opens Chip’s News',
+        title: 'Chip opens the News page',
         dek: 'Chip writes guides for the games he stars in: how to play, good tips and one true story to tell at dinner.',
         story: [
             'Hi, Chip here! I have been busy: I climbed inside a leaf, waded through a rice field and drove a tiny tank around a pair of lungs.',
@@ -69,7 +69,7 @@ const article: NewsArticle = {
         ],
         who: 'Anyone curious. Younger children will enjoy it more with a parent.',
         time: 'A few minutes per article.',
-        dare: 'Chip just opened Chip’s News: tips for fun science games. Which one will you try first?',
+        dare: 'Chip just opened the News page: tips for fun science games. Which one will you try first?',
         share: {
             question: 'Which of Chip’s games will you try first',
         },

@@ -13,6 +13,7 @@ import type { LocaleCode } from '@/src/constants/locales';
 export const SITEMAP_PAGES = [
     '/',
     '/play',
+    '/games/education',
     '/daily',
     '/chip',
     '/chip/home',

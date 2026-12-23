@@ -7,6 +7,8 @@ import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { PlayComboCard } from '@/src/components/play/playcombo-card';
 import RecentlyPlayed from '@/src/components/play/recently-played';
+import { EducationRail } from '@/src/components/home/education-rail';
+import { eduPath, type EduSubject } from '@/src/data/education';
 import { GameRail } from '@/src/components/home/game-rail';
 import { ChipShipCorner } from '@/src/components/play/chip-ship/chip-ship';
 import {
@@ -92,7 +94,7 @@ function useArcadeList(query: string, category: PlayComboCategoryId | 'all', ena
     };
 }
 
-export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
+export default function PlayArcade({ initial, education = [] }: { initial: ArcadeInitial; education?: Array<PlayComboGame & { subject: EduSubject }> }) {
     const { t } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
 
@@ -129,6 +131,10 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                     have actually opened a game. */}
                 <RecentlyPlayed />
 
+                {/* "Game giáo dục" (owner, 23/12/2026): right under what the player opened lately; for a new
+                    player the first row of the page. Above the chips in both cases, so nothing moves when the
+                    recent games arrive, and before "Giải đố". */}
+                <EducationRail games={education} />
 
                 {/* Category chips: the one chooser, on every screen. */}
                 <nav aria-label={t('play.categoryLabel')} className="mb-6">
@@ -153,6 +159,11 @@ export default function PlayArcade({ initial }: { initial: ArcadeInitial }) {
                         >
                             {t('play.allGames')} · {playComboCount}
                         </button>
+                        {education.length > 0 ? (
+                            <Link href={eduPath()} className="shrink-0 rounded-lg border border-border_detail bg-color_sec px-3 py-2 text-sm font-medium text-color_text transition-colors hover:bg-color_hover">
+                                {t('edu.chip')} · {education.length}
+                            </Link>
+                        ) : null}
                         {PLAYCOMBO_CATEGORIES.map((category) => {
                             const count = counts.get(category.id) ?? 0;
                             if (!count) return null;

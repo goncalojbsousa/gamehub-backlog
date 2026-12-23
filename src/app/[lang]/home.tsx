@@ -15,6 +15,8 @@ import { SeasonRail } from "@/src/components/season/season-rail";
 import { SeasonBanner } from "@/src/components/love-season/season-banner";
 import type { PlayComboGame } from "@/src/data/playcombo";
 import { VerifiedProvider } from "@/src/components/home/verified";
+import { EducationRail } from "@/src/components/home/education-rail";
+import type { EduSubject } from "@/src/data/education";
 import { VerifiedRail } from "@/src/components/home/verified-rail";
 import dynamic from "next/dynamic";
 import { optional } from "@/src/lib/perf/optional";
@@ -51,6 +53,8 @@ interface HomePageProps {
   verifiedSlugs?: string[];
   /** S5 · "Mới ra mắt · Tiến sĩ xác nhận"; empty = no row. */
   verifiedGames?: PlayComboGame[];
+  /** "Game giáo dục" (owner, 23/12/2026), each game with its subject. */
+  education?: Array<PlayComboGame & { subject: EduSubject }>;
   /** Docs 70, 73 · The game jam card, drawn on the server; nothing when no jam is on. */
   jamCard?: ReactNode;
 }
@@ -69,7 +73,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [], jamCard = null }: HomePageProps) {
+export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [], education = [], jamCard = null }: HomePageProps) {
   const { t } = useLanguage();
   // S11 · "Game Noel nổi bật": from the server's day, so the big tile is in the prebuilt HTML.
   const season = seasonFeature(today);
@@ -146,7 +150,7 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           </Suspense>
           <div className="mb-8 sm:mb-16">
             <Suspense>
-              <HomeShelves data={shelves} lobby={lobby} daily={<HomeAsks />} />
+              <HomeShelves data={shelves} lobby={lobby} daily={<HomeAsks />} education={<EducationRail bleed games={education} />} />
             </Suspense>
           </div>
 
