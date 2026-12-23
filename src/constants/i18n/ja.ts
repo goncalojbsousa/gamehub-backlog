@@ -6726,6 +6726,8 @@ const ja: Catalogue = {
         "Chip のぴったり切り分け",
     "owngame.g9k-animal-guess.title":
         "Chip のどうぶつ当て",
+    "owngame.g9k-time-train.title":
+        "時間列車",
 };
 
 export default ja;

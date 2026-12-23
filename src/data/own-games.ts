@@ -51,7 +51,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
- * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
+ * 'g9k-time-train' in 20261223170000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -407,6 +408,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Animal guessing yes or no questions, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-time-train',
+        title: 'Đoàn Tàu Thời Gian',
+        url: '/g/time-train/index.html',
+        image: '/g/covers/time-train.png',
+        description: 'Chip lái tàu, bạn xếp các toa theo đúng thứ tự thời gian: 54 mốc có thật về phát minh, thế giới và lịch sử Việt Nam. Mỗi ngày một chuyến chung đề để so điểm, chuyến đường dài càng đi càng khó, hoặc hai người thay lượt trên một máy.',
+        searchEn: 'History timeline ordering puzzle, 2 player.',
+        category: 'quiz',
+    },
 ];
 
 /**
@@ -512,6 +522,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
     'g9k-fair-slice': ['MATH', 'REFLEX'],
     'g9k-animal-guess': ['LOGIC', 'MEMORY'],
+    'g9k-time-train': ['LOGIC', 'MEMORY'],
 };
 
 /**

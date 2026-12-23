@@ -47,6 +47,7 @@ const APPROVED = new Set(
     taxi head top
     engine
     runner sound
+    time train facts
     river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs

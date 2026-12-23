@@ -6726,6 +6726,8 @@ const ru: Catalogue = {
         "Chip делит поровну",
     "owngame.g9k-animal-guess.title":
         "Chip угадывает зверя",
+    "owngame.g9k-time-train.title":
+        "Поезд времени",
 };
 
 export default ru;

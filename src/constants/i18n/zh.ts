@@ -6726,6 +6726,8 @@ const zh: Catalogue = {
         "Chip 公平切一切",
     "owngame.g9k-animal-guess.title":
         "Chip 猜动物",
+    "owngame.g9k-time-train.title":
+        "时光列车",
 };
 
 export default zh;

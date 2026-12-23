@@ -6726,6 +6726,8 @@ const ar: Catalogue = {
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":
         "Chip وتخمين الحيوان",
+    "owngame.g9k-time-train.title":
+        "قطار الزمن",
 };
 
 export default ar;

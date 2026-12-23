@@ -6726,6 +6726,8 @@ const pt: Catalogue = {
         "Chip e as fatias justas",
     "owngame.g9k-animal-guess.title":
         "Chip adivinha o animal",
+    "owngame.g9k-time-train.title":
+        "O trem do tempo",
 };
 
 export default pt;

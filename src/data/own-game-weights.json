@@ -232,5 +232,11 @@
         "webgl": false,
         "fps": 60,
         "slow": 0
+    },
+    "g9k-time-train": {
+        "kb": 115,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
     }
 }

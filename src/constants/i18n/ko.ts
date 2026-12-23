@@ -6726,6 +6726,8 @@ const ko: Catalogue = {
         "Chip의 똑같이 나누기",
     "owngame.g9k-animal-guess.title":
         "Chip의 동물 맞히기",
+    "owngame.g9k-time-train.title":
+        "시간 열차",
 };
 
 export default ko;
