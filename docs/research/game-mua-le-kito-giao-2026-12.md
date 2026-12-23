@@ -1,6 +1,6 @@
 # Game chủ đề Kitô giáo và mùa lễ: người chơi thích gì, Game9K nên làm gì
 
-Ngày lập: 23/12/2026. Loại: nghiên cứu và đề xuất, **chưa viết mã**, chưa sửa luật nào.
+Ngày lập: 23/12/2026; bổ sung cùng ngày: nguyên văn luật, số liệu SteamSpy, Steam và Naavik. Loại: nghiên cứu và đề xuất, **chưa viết mã**, chưa sửa luật nào.
 
 Yêu cầu của chủ dự án: tìm hiểu các game về đạo Thiên Chúa giáo được chơi nhiều nhất thế giới, rồi đề xuất vài game có Chip cho Game9K.
 
@@ -11,7 +11,7 @@ Yêu cầu của chủ dự án: tìm hiểu các game về đạo Thiên Chúa 
 3. **Đề xuất làm trước: "Chip Rung Chuông Đêm Đông"** (nhóm A, G = 82). Đây là game nhịp điệu, một hoặc hai người, không cần sửa luật.
 4. **Bốn game đạt G ≥ 70 và hợp luật hiện hành; một game đạt nhưng bản có tên nhân vật thì cần sửa luật.** Xem mục 4.
 5. **Game giống bức ảnh chủ dự án gửi (gia đình đi trong đêm sao) được G = 60, chưa đạt**, và thuộc nhóm B. Mục 5 có cách giữ không khí đó mà không vướng luật.
-6. **Luật tín ngưỡng, tôn giáo 2016 sắp hết hiệu lực.** Theo báo chí, luật mới số 07/2026/QH16 thay từ **01/01/2027** và có quy định về không gian mạng. Mọi việc nhóm B nên chờ luật sư đọc luật mới.
+6. **Luật tín ngưỡng, tôn giáo 2016 hết hiệu lực từ 01/01/2027**, thay bằng Luật số 07/2026/QH16. Luật mới có riêng một điều về không gian mạng. Nhóm A nằm xa vùng này; nhóm B cần luật sư trả lời trước. Xem mục 6.2.
 
 ## 2. Số liệu
 
@@ -42,16 +42,16 @@ Số ước tính của bên thứ ba, chỉ đọc qua trích đoạn tìm ki�
 
 ### 2.2 Máy tính và máy chơi game
 
-| Tên | Năm | Thể loại | Số liệu |
-| --- | --- | --- | --- |
-| [I Am Jesus Christ](https://store.steampowered.com/app/1198970/) | 04/2026 | Nhập vai góc nhìn thứ nhất | 1.791 đánh giá Steam, 88% tốt |
-| [Save Jesus](https://store.steampowered.com/app/509220/) | 2016 | Chưa phân tích | 1.493 đánh giá, 90% tốt |
-| [The Bible](https://store.steampowered.com/app/2167220/) | 2022 | Truyện đọc | 984 đánh giá, 87% tốt |
-| [Super 3-D Noah's Ark](https://store.steampowered.com/app/371180/) | 1994, lên Steam 2015 | Bắn thức ăn cho thú ngủ | 523 đánh giá, 92% tốt |
-| [The Pillars of the Earth](https://store.steampowered.com/app/234270/) | 2017 | Phiêu lưu quanh việc xây nhà thờ thế kỷ 12 | 1.754 đánh giá, 92% tốt |
-| [Bible Adventures](https://en.wikipedia.org/wiki/Bible_Adventures) | 1991, NES | Đi cảnh | Khoảng 350.000 bản theo Wikipedia; giới phê bình chê vì **chen câu Kinh Thánh giữa lúc chơi** |
+| Tên | Năm | Thể loại | Số liệu | Người sở hữu (SteamSpy **ước tính**) | Đang chơi |
+| --- | --- | --- | --- | --- | --- |
+| [I Am Jesus Christ](https://store.steampowered.com/app/1198970/) | 04/2026 | Nhập vai góc nhìn thứ nhất | 1.791 đánh giá Steam, 88% tốt | 20.000–50.000 | 12 |
+| [Save Jesus](https://store.steampowered.com/app/509220/) | 2016 | Chưa phân tích | 1.493 đánh giá, 90% tốt | 100.000–200.000 | 3 |
+| [The Bible](https://store.steampowered.com/app/2167220/) | 2022 | Truyện đọc | 984 đánh giá, 87% tốt | 20.000–50.000 | 8 |
+| [Super 3-D Noah's Ark](https://store.steampowered.com/app/371180/) | 1994, lên Steam 2015 | Bắn thức ăn cho thú ngủ | 523 đánh giá, 92% tốt | 100.000–200.000 | 0 |
+| [The Pillars of the Earth](https://store.steampowered.com/app/234270/) | 2017 | Phiêu lưu quanh việc xây nhà thờ thế kỷ 12 | 1.754 đánh giá, 92% tốt | chưa tra | chưa tra |
+| [Bible Adventures](https://en.wikipedia.org/wiki/Bible_Adventures) | 1991, NES | Đi cảnh | Khoảng 350.000 bản theo Wikipedia; giới phê bình chê vì **chen câu Kinh Thánh giữa lúc chơi** | không áp dụng | không áp dụng |
 
-Số người sở hữu và số người đang chơi: chưa kiểm được, vì SteamSpy và API Steam bị mạng của phiên chặn.
+"Đang chơi" là số từ API Steam tại **một thời điểm** ngày 23/12/2026, không phải đỉnh hay trung bình. Các con số rất nhỏ này củng cố kết luận: game kể chuyện Kitô giáo có tệp hẹp.
 
 ### 2.3 Game mùa Giáng Sinh
 
@@ -73,10 +73,11 @@ Game Phục Sinh yếu hơn game Giáng Sinh nhiều trong những gì tìm đư
 
 ### 2.4 Mùa vụ
 
-- Naavik, phân tích game điện thoại: tuần Giáng Sinh lượt tải tăng **1,41 lần**, doanh thu 1,05 lần ([nguồn](https://naavik.co/weekly-digest/tis-the-season-holiday-live-ops-in-2026/), đọc qua trích đoạn).
+- Naavik và Sensor Tower, nhóm game điện thoại lớn ở Mỹ, tuần Giáng Sinh 2025: lượt tải gấp **1,41 lần** tuần thường, doanh thu 1,05 lần. Naavik kết luận Giáng Sinh chủ yếu mang tới **người chơi mới** ([nguồn](https://naavik.co/weekly-digest/tis-the-season-holiday-live-ops-in-2026/), đã đọc bản gốc).
+- Cùng bài đó: Giáng Sinh đáng 1,12 lần doanh thu tuần thường ở Mỹ nhưng 0,99 lần ở Hàn Quốc; Tết Âm lịch 1,18 lần ở Hàn Quốc. **Không có số cho Việt Nam.**
 - Semrush ước tính crazygames.fr tháng 12/2025 tăng **11,32%** so với tháng 11 ([nguồn](https://www.semrush.com/website/crazygames.fr/overview/), đọc qua trích đoạn, chỉ một tên miền Pháp).
 - Poki viết trang Giáng Sinh mở **quanh năm** và đông hơn vào mùa đông ([nguồn](https://poki.com/en/christmas)). Lượt chơi theo tháng: chưa kiểm được.
-- Google Trends "christmas games": **chưa kiểm được**, bị mạng của phiên chặn.
+- Google Trends "christmas games": **chưa kiểm được**; host đã mở nhưng Google trả lỗi 429 (từ chối truy cập tự động).
 
 ### 2.5 Ai chơi
 
@@ -159,12 +160,12 @@ Game Phục Sinh yếu hơn game Giáng Sinh nhiều trong những gì tìm đư
 | --- | --- | --- | --- | --- |
 | **Đố vui Kinh Thánh** | B | 88 · 95 · 80 · 85 | **87,7** | Nhu cầu cao nhất, nhưng là câu hỏi chấm điểm kiến thức đạo: A6 cấm thẳng, và Hội làm game Giáng Sinh cũng không nhận. Khuyên **giữ lệnh cấm** |
 | **Chuyến đi đêm sao**, có gia đình trong chuyện Giáng Sinh (gần ảnh chủ dự án gửi) | B | 58 · 90 · 40 · 45 | **60,5** | Vướng A6 và dòng 14; cần nhiều nội dung; ít điểm tự nhiên |
-| **Dựng Hang đá** | B | 45 · 95 · 30 · 65 | **57,5** | Little Bethlehem chỉ có 137 đánh giá; không có điểm |
+| **Dựng Hang đá** | B | 45 · 95 · 30 · 65 | **57,5** | Không có điểm hay kỷ lục. Bằng chứng nhu cầu còn mỏng: Little Bethlehem có 137 đánh giá nhưng mới ra ngày 21/11/2026 |
 | Dựng làng Giáng Sinh | A | 80 · 85 · 40 · 50 | **68,8** | Thiếu điểm một chút; làm đẹp tốn sức |
 | Tìm trứng mùa xuân | A | 66 · 70 · 65 · 75 | **68,2** | Nhu cầu Phục Sinh thấp; kho có 51 game tìm vật chưa được chọn, nên tuyển trước |
 | Ghép 3 Giáng Sinh | A | Theo tài liệu 63 | **58** | Kho đã có hơn 200 game ghép 3 |
 
-**Về bức ảnh chủ dự án gửi:** không xác định được đó là game nào. Có một game web cùng đề tài là [Bethlehem của Jcodefox](https://jcodefox.itch.io/bethlehem) (pixel art, làm bằng Godot), nhưng **chưa xác nhận** ảnh thuộc game này. Không dùng lại hình, nhân vật hay phong cách trong ảnh.
+**Về bức ảnh chủ dự án gửi:** không xác định được đó là game nào. Có một game web cùng đề tài là [Bethlehem của Jcodefox](https://jcodefox.itch.io/bethlehem) (pixel art, làm bằng Godot), nhưng **chưa xác nhận** ảnh thuộc game này. Trang itch.io chặn truy cập tự động nên chưa xem được ảnh và giấy phép. Không dùng lại hình, nhân vật hay phong cách trong ảnh.
 
 **Cách giữ không khí đó trong luật:** làm một cảnh nền "đường đêm sao" cho Chip Thắp Đèn hoặc trang sự kiện "Theo ngôi sao". Dùng bầu trời thật và Họ nhà Cún, không có nhân vật tôn giáo.
 
@@ -174,26 +175,51 @@ Game Phục Sinh yếu hơn game Giáng Sinh nhiều trong những gì tìm đư
 
 | Nội dung | Vướng luật Game9K | Rủi ro |
 | --- | --- | --- |
-| Đố vui Kinh Thánh | A6: không câu hỏi hay chấm điểm đức tin | Bị hiểu là truyền đạo, nhất là với trẻ em |
+| Đố vui Kinh Thánh | A6: không câu hỏi hay chấm điểm đức tin | Có thể bị hiểu là truyền bá tôn giáo, nhất là với trẻ em |
 | Nhân vật như Đức Maria, Giuse, Chúa Giêsu | Dòng 14 cấm chữ "Chúa", "Kinh Thánh"; A6 về trung lập | Vẽ sai có thể bị coi là xúc phạm; mỗi hệ phái có cách nhìn riêng |
 | Thuyền Nô-ê có tên | Tinh thần A6 và dòng 14 | Nô-ê cũng được Do Thái giáo và Hồi giáo tôn kính; nhiều người Hồi giáo không chấp nhận vẽ hình ngôn sứ |
 | Hang đá | Dòng 14, và luật không có khu riêng cho một tôn giáo | Có thể bị xem là nghiêng về một đạo |
 
 ### 6.2 Pháp lý: cần luật sư xác nhận
 
-Phần này đọc qua **trích đoạn tìm kiếm**, chưa đối chiếu nguyên văn vì các trang luật bị mạng của phiên chặn. Đây không phải tư vấn pháp lý.
+**Đây không phải tư vấn pháp lý. Cần luật sư xác nhận trước khi chủ dự án sửa luật A6 hoặc dòng 14.** Cột "Đối chiếu" cho biết phần nào đã đọc nguyên văn.
 
-- **Luật Tín ngưỡng, tôn giáo số 07/2026/QH16**, hiệu lực 01/01/2027, thay luật 2016 ([Thư viện Pháp luật](https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/ho-tro-phap-luat/chinh-sach-moi/111062/luat-tin-nguong-ton-giao-2026-co-hieu-luc-tu-01-01-2027)).
-  - Khoản 6 Điều 7 cấm dùng không gian mạng, AI hoặc công nghệ để vi phạm pháp luật về tín ngưỡng, tôn giáo ([Đại biểu Nhân dân](https://daibieunhandan.vn/luat-tin-nguong-ton-giao-nam-2026-nghiem-cam-su-dung-khong-gian-mang-de-vi-pham-phap-luat-ve-tin-nguong-ton-giao-10416932.html)).
-  - Điều 8 nói về nghĩa vụ khi hoạt động tôn giáo trên mạng; doanh nghiệp cung cấp dịch vụ trên mạng phải phối hợp gỡ nội dung vi phạm ([Lao Động](https://laodong.vn/phap-luat/quy-dinh-moi-ve-hoat-dong-ton-giao-tren-khong-gian-mang-tu-112027-1773786.ldo)).
-  - **Chưa rõ** một game có nhân vật tôn giáo do công ty làm có bị coi là "hoạt động tôn giáo trên không gian mạng" hay không. Đây là câu hỏi chính cho luật sư.
-- **Luật Quảng cáo**, Điều 8, cấm quảng cáo xâm phạm tự do tín ngưỡng, tôn giáo ([pháp luật Cà Mau](https://pbgdpl.camau.gov.vn/15-nhom-hanh-vi-bi-nghiem-cam-trong-hoat-dong-quang-cao.7202)). Luật sửa đổi 75/2025/QH15 có hiệu lực từ 01/01/2026. Số khoản: chưa kiểm được.
-- **Nghị định 147/2024** về trò chơi điện tử: chưa tìm thấy điều khoản riêng về tôn giáo, chưa đọc được nguyên văn.
-- **Pháp nhân ở Mỹ:** chưa nghiên cứu luật Mỹ. Pháp nhân ở Mỹ không thay thế việc tuân thủ luật Việt Nam khi phục vụ người chơi ở Việt Nam.
+| Văn bản | Hiệu lực | Điều khoản liên quan | Đối chiếu |
+| --- | --- | --- | --- |
+| **Luật Tín ngưỡng, tôn giáo số 07/2026/QH16** | 01/01/2027 (khoản 1 Điều 60); luật số 02/2016/QH14 hết hiệu lực từ ngày đó (khoản 2), trừ hồ sơ chuyển tiếp | Điều 2, 7, 8, 15 | **Đã đọc nguyên văn** các điều này trong [bản PDF ký số](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/07-qh16.signed.pdf) ở [trang Chính phủ](https://vanban.chinhphu.vn/?classid=1&docid=218096&pageid=27160&typegroupid=3) |
+| **Nghị định 414/2026/NĐ-CP** (17/11/2026), chi tiết luật trên | 01/01/2027 theo trích đoạn; chưa đọc điều khoản hiệu lực | Điều 5–9, chương II về không gian mạng | **Đã đọc nguyên văn** Điều 5–9 trong [bản PDF ký số](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/414_2026_ndcp_17112026-signed.signed.pdf) |
+| **Luật Quảng cáo số 16/2012/QH13** | Luật sửa đổi 75/2025/QH15 hiệu lực 01/01/2026 | Khoản 6 Điều 8 | Đã đọc bản 2012 trên [Wikisource](https://vi.wikisource.org/wiki/Luật_Quảng_cáo_nước_Cộng_hòa_xã_hội_chủ_nghĩa_Việt_Nam_2012), không phải nguồn nhà nước. **Chưa đối chiếu** luật sửa đổi; trích đoạn cho biết khoản 6 không bị sửa |
+| **Nghị định 147/2024/NĐ-CP** | 25/12/2024 theo trích đoạn | Điều 37, 38, 43 | **Đã đọc nguyên văn** Điều 37–47 bản ban hành trong [bản PDF ký số](https://datafiles.chinhphu.vn/cpp/files/vbpq/2024/11/147-nd.signed.pdf). **Chưa kiểm** các văn bản sửa đổi sau đó |
+
+**Luật mới nói gì:**
+
+- Khoản 11 Điều 2: "Hoạt động tôn giáo là hoạt động truyền bá tôn giáo, sinh hoạt tôn giáo và quản lý tổ chức của tôn giáo."
+- Điều 7 cấm, trong các hành vi khác: phân biệt đối xử, kỳ thị (khoản 1); "ép buộc, mua chuộc hoặc cản trở người khác theo hoặc không theo tín ngưỡng, tôn giáo" (khoản 2); "xúc phạm tín ngưỡng, tôn giáo" (khoản 3); lợi dụng tín ngưỡng, tôn giáo để trục lợi (khoản 5); "sử dụng không gian mạng, trí tuệ nhân tạo hoặc công nghệ để vi phạm pháp luật về tín ngưỡng, tôn giáo" (khoản 6).
+- Khoản 1 Điều 8 bắt buộc thông báo, đăng ký hoặc đề nghị khi hoạt động trên mạng. Danh sách nêu tổ chức tôn giáo, chức sắc, nhà tu hành, nhóm sinh hoạt tôn giáo tập trung, và một số người tổ chức hoạt động tín ngưỡng lớn. **Công ty làm game không được nêu tên.**
+- Điểm c khoản 2 Điều 8: doanh nghiệp cung cấp dịch vụ trên không gian mạng phải có giải pháp kỹ thuật và phối hợp gỡ, chặn nội dung vi phạm. Điều 8 Nghị định 414 yêu cầu gỡ **ngay khi nhận yêu cầu** của cơ quan có thẩm quyền.
+
+**Cách hiểu của người viết, cần luật sư xác nhận:**
+
+- **Nhóm A:** game không có nội dung đạo khó bị coi là "truyền bá" hay "sinh hoạt" tôn giáo. Rủi ro thấp.
+- **Nhóm B:** game kể chuyện Kinh Thánh có thể bị nhìn là "truyền bá tôn giáo". Thưởng điểm cho kiến thức đạo có thể bị hỏi có phải "mua chuộc" không. Bán hàng hay chạy quảng cáo quanh nội dung đó làm tăng rủi ro "trục lợi".
+- **Game studio gửi lên:** nếu Game9K được coi là doanh nghiệp cung cấp dịch vụ trên mạng thì cần quy trình gỡ nhanh nội dung bị yêu cầu.
+
+**Luật Quảng cáo và game:**
+
+- Khoản 6 Điều 8 Luật Quảng cáo 2012 cấm quảng cáo "xâm phạm tự do tín ngưỡng, tôn giáo". Khoản này **không cấm nhắc tới tôn giáo**. Dòng 14 của Game9K chặt hơn luật, và đó là lựa chọn thận trọng.
+- Điểm b khoản 1 Điều 43 Nghị định 147 nêu điều kiện nội dung cho game G1. Điểm này không nhắc riêng tôn giáo, nhưng dẫn tới Điều 8 Luật An ninh mạng. Luật đó **chưa đối chiếu**.
+
+**Ngoài phạm vi báo cáo nhưng nên hỏi luật sư cùng lúc:** khoản 3 Điều 37 Nghị định 147 yêu cầu doanh nghiệp có giấy chứng nhận và giấy xác nhận thông báo khi phát hành game G2, G3, G4. Khoản 4 yêu cầu tổ chức nước ngoài cung cấp game cho người chơi tại Việt Nam phải lập doanh nghiệp theo luật Việt Nam. Pháp nhân ở Mỹ vì vậy không thay được phần này. Báo cáo chưa kiểm Game9K đang ở tình trạng nào. Luật Mỹ cũng chưa nghiên cứu.
+
+**Ba câu hỏi cho luật sư:**
+
+1. Game có nhân vật hoặc chuyện Kinh Thánh, do công ty không phải tổ chức tôn giáo làm, có phải "hoạt động tôn giáo trên không gian mạng" không? Nếu có thì thông báo với ai?
+2. Sự kiện "Đêm Giáng Sinh" chạy tới 10/01/2027 có cần làm gì theo luật mới không?
+3. Game9K có thuộc diện "doanh nghiệp cung cấp dịch vụ trên không gian mạng" theo Điều 8 không, và quy trình gỡ cần những gì?
 
 ### 6.3 Cách làm an toàn nhất
 
-1. Luật sư trả lời câu hỏi trên theo luật mới **trước** khi viết mã.
+1. Luật sư trả lời ba câu hỏi trên **trước** khi viết mã.
 2. Chủ dự án sửa A6 và dòng 14 bằng văn bản, nêu đúng game được phép, không mở chung.
 3. Chỉ kể chuyện như di sản văn hoá: không giảng, không chấm điểm, không thưởng việc đạo, không trích câu.
 4. Không vẽ mặt nhân vật thiêng; chỉ dùng con vật, ngôi sao, con đường, căn nhà.
@@ -232,15 +258,16 @@ Game mới vẫn phải qua cổng 2–5. Sau 21 ngày, không đạt thì gỡ.
 ## 9. Chủ dự án cần quyết
 
 1. **Làm game nào trước?** Khuyến nghị: chỉ **Chip Rung Chuông Đêm Đông**, ra mắt dịp Mùa Hồi Sinh, rồi xem số liệu mới làm tiếp.
-2. **Có mở nhóm B không?** Khuyến nghị: **chưa**, giữ nguyên A6 và dòng 14 cho tới khi luật sư đọc luật 07/2026/QH16.
+2. **Có mở nhóm B không?** Khuyến nghị: **chưa**, giữ nguyên A6 và dòng 14 cho tới khi luật sư trả lời ba câu hỏi ở mục 6.2.
 3. **Có duyệt danh sách từ ở tài liệu 64 không?** Cần có trước khi làm Ghép tiếng cùng Chip.
 4. **Chip Thắp Đèn: tự làm hay mời studio?** Khuyến nghị: mời studio trước.
 5. **Có cho chơi thử và chọn thêm game mùa lễ trong kho không?** Khuyến nghị: có.
-6. **Có nhờ luật sư rà luật mới không?** Khuyến nghị: có, kể cả khi không làm nhóm B, vì sự kiện mùa lễ hiện tại vẫn chạy sau 01/01/2027.
+6. **Có gửi ba câu hỏi ở mục 6.2 cho luật sư không?** Khuyến nghị: có, kể cả khi không làm nhóm B, vì sự kiện mùa lễ vẫn chạy sau 01/01/2027. Nên hỏi kèm phần giấy phép game theo Nghị định 147.
 
 ## 10. Giới hạn của báo cáo
 
 - Danh sách game dựa trên tìm kiếm tiếng Anh, cửa hàng Mỹ. Có thể sót game lớn ở Brazil, Philippines, Hàn Quốc.
 - Mục ghi "đọc qua trích đoạn" cần mở bản gốc trước khi trích ra ngoài.
+- Phần luật chỉ đọc các điều nêu ở mục 6.2, từ bản quét, không đọc toàn văn.
 - Chưa chơi thử game tham chiếu nào.
 - Nhóm game Giáng Sinh trên Poki và CrazyGames chỉ lấy vài game nổi bật trong trang chủ đề, và lượt chấm cộng dồn cả năm, không riêng tháng 12.
