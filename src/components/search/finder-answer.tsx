@@ -98,7 +98,7 @@ export function FinderAnswer({
                                             href={left.trim() ? searchHref(left) : '/search'}
                                             aria-label={t('finder.remove', { label: label(v) })}
                                             title={t('finder.remove', { label: label(v) })}
-                                            className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-full text-color_text_sec transition hover:bg-color_hover hover:text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                            className="ml-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-color_text_sec transition hover:bg-color_hover hover:text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
                                         >
                                             ×
                                         </Link>
