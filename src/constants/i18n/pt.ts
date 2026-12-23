@@ -6684,6 +6684,8 @@ const pt: Catalogue = {
         "Chip e o tanque minúsculo",
     "owngame.g9k-cell-patrol.title":
         "Chip e a patrulha das células",
+    "owngame.g9k-river-detective.title":
+        "Chip, detetive do rio",
 };
 
 export default pt;
