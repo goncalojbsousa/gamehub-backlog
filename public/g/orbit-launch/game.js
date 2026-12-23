@@ -157,7 +157,7 @@
         if (why !== 'stop') { var kind = lostKind(why); if (now.duel) toast(tx(X.END[kind][0]), '', 1.6); else { hush(); if (!miss(kind)) toast(tx(X.END[kind][0]), tx(X.END[kind][1]), 5); } }
         deck(); if (now.duel) shot(null);
     }
-    function again() { if (now.duel && now.duel.wait) return; now.old.unshift({ line: now.trail, hand: now.duel ? now.hand : -1 }); now.old.length = Math.min(now.old.length, now.duel ? 6 : 3); now.trail = []; now.s = null; now.mode = 'aim'; now.clock = 0; deck(); if (now.duel) look2(); }
+    function again() { if (now.duel && now.duel.wait) return; now.old.unshift({ line: now.trail, hand: now.duel ? now.hand : -1 }); now.old.length = Math.min(now.old.length, now.duel ? 6 : 3); now.trail = []; now.s = null; now.told2 = false; now.mode = 'aim'; now.clock = 0; deck(); if (now.duel) look2(); }
     function arrive() { release(); now.mode = 'home'; now.clock = 0; slips = {}; row = 0; hush(); S.play('swing'); var q = C.pos(now.level.bodies[now.level.goal], now.s.t); now.ring = { a: Math.atan2(now.s.y - q.y, now.s.x - q.x), t: now.s.t, turn: ((now.s.x - q.x) * now.s.vy - (now.s.y - q.y) * now.s.vx) >= 0 ? 1 : -1 }; var x = sx(q.x, q.y), y = sy(q.x, q.y); for (var i = 0; i < 26; i++) bit(x, y, ['#FFD84D', '#7BF0BE', '#fff', '#FF9A6B'][i % 4], 210, i % 2 ? 'star' : 'dot'); deck(); }
     function done() {
         FX.sound('win'); if (now.duel) { shot(now.s.used); return; }
@@ -268,7 +268,7 @@ for (i = 1; i < 4; i++) { c.globalAlpha = 0.1 / i; c.beginPath(); c.arc(x, y, ne
     function frame(ts) {
         var was = last, dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; wall += dt; requestAnimationFrame(frame); if (document.hidden) return; pace(ts - was); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
         if (!now) { backdrop(0, null); poster(false); return; } backdrop(now.look, now.level); var stop = !veil.hidden;
-        if (!stop) { now.clock += dt; if (now.mode === 'fly') fly(dt); else if (now.mode === 'bonk' && !now.duel && now.clock > 1.5) again(); if (now.mode === 'home') { var g = C.pos(now.level.bodies[now.level.goal], now.ring.t), z = 1 + 0.5 * Math.min(1, now.clock / 0.9); zoom.z += (z - zoom.z) * Math.min(1, dt * 6); zoom.x = sx(g.x, g.y); zoom.y = sy(g.x, g.y); if (now.clock > 1.7 && !now.told2) { now.told2 = true; done(); if (now && now.duel) now.told2 = false; } } else if (zoom.z > 1) zoom.z = 1; if (toastAt && wall > toastAt) { toastAt = 0; $('toast').hidden = true; } }
+        if (!stop) { now.clock += dt; if (now.mode === 'fly') fly(dt); else if (now.mode === 'bonk' && !now.duel && now.clock > 1.5) again(); if (now.mode === 'home') { var g = C.pos(now.level.bodies[now.level.goal], now.ring.t), z = 1 + 0.5 * Math.min(1, now.clock / 0.9); zoom.z += (z - zoom.z) * Math.min(1, dt * 6); zoom.x = sx(g.x, g.y); zoom.y = sy(g.x, g.y); if (now.clock > 1.7 && !now.told2) { now.told2 = true; done(); } } else if (zoom.z > 1) zoom.z = 1; if (toastAt && wall > toastAt) { toastAt = 0; $('toast').hidden = true; } }
         if (now) scene(dt);
     }
 
@@ -294,7 +294,7 @@ for (i = 1; i < 4; i++) { c.globalAlpha = 0.1 / i; c.beginPath(); c.arc(x, y, ne
     function duelAsk() { var p = page(''), h = head(p, ui('duel'), home); add(p, 'p', 'sub', ui('duelSay')); var b = add(p, 'div', 'sides'); add(b, 'div', '', '').appendChild(document.createTextNode(ui('blue'))); add(b, 'div', '', '').appendChild(document.createTextNode(ui('gold'))); [0, 1].forEach(function (i) { add(b.children[i], 'b', '', ['1', '2'][i]); }); button(p, 'cta', ui('start'), duelStart); show(p, h); }
     function entry(p, id, n, b) { var e = add(p, 'div', 'page' + (b ? '' : ' flat')), t; e.setAttribute('data-note', id); if (b) globe(e, b, 58); t = add(e, 'div', ''); add(t, 'b', '', tx(n.title)); t.appendChild(document.createTextNode(tx(n.text))); return e; }
     var FACE = { behind: 'venus', bends: 'neptune', photos: 'mars' };
-    function star(l) { return FACE[l.id] || l.via && l.goal === l.from ? l.bodies[l.via[0]].b : l.bodies[l.goal].b; }
+    function star(l) { return FACE[l.id] || (l.via && l.goal === l.from ? l.bodies[l.via[0]] : l.bodies[l.goal]).b; }
     function book(tab, back2) {
         var p = page('book'), h = head(p, ui('book'), back2), t = add(p, 'div', 'tabs'); t.setAttribute('role', 'tablist'); ['real', 'tips', 'simple'].forEach(function (k, i) { var b = button(t, 'tab', ui(k), function () { book(i, back2); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === tab)); }); var list = add(p, 'div', 'pages');
         if (tab === 0) { var n = 0; L.forEach(function (l) { if (kept.best[l.id]) { n++; entry(list, 'flight-' + l.id, N.found['flight-' + l.id], star(l)); } }); if (!n) add(list, 'p', 'sub', ui('empty')); else if (n < L.length) add(p, 'p', 'sub', n + '/' + L.length + ' ' + ui('pages')); }

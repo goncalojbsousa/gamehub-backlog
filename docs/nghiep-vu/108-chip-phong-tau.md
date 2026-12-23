@@ -37,7 +37,7 @@ Kéo trên bản đồ để chọn hướng và lực, bấm **Phóng**. Tàu b
 | --- | --- | --- | --- |
 | 1 · Bẻ lái | 1–6 | Hành tinh đứng yên | Lực hút đổi hướng bay; bay chậm hoặc đi sát thì cong nhiều; vận tốc thoát |
 | 2 · Mượn lực | 7–12 | Mặt Trời kéo lại, hành tinh chạy quanh Mặt Trời | Lướt sau lưng hành tinh thì nhanh thêm |
-| 3 · Đốt đúng lúc | 13–18 | Bệ phóng yếu, giữ nút để đốt động cơ khi bay | Đốt lúc nào thì lợi |
+| 3 · Đốt đúng lúc | 13–18 | Bệ phóng yếu, giữ nút để đốt động cơ khi bay | Đẩy nhẹ từ xa để chỉnh hướng, đốt sát hành tinh để lấy năng lượng |
 | 4 · Chuyến đi lớn | 19–24 | Chụp ảnh nhiều thế giới trong một chuyến | Ghép nhiều lần mượn lực |
 
 - Chấm trắng cho thấy đoạn đầu của đường bay. Vòng nét đứt cho thấy hành tinh đang chạy sẽ ở đâu khi tàu tới gần.
@@ -91,13 +91,26 @@ Một đối tượng JSON ở `localStorage`, khoá `g9k_orbit_launch_v1`: `{ v
 - Thẻ "Thiên văn" ở kệ Game giáo dục nay mở game này thay cho Phòng thí nghiệm quỹ đạo. Chưa tách thành môn riêng, vì luật của kệ cần ít nhất hai game một môn.
 - Migration `20261223153400_own_game_orbit_launch`: một dòng `GameCuration`.
 - Test: `tests/player/orbit-launch.test.ts`, `tests/mobile/orbit-launch.test.mjs`, `tools/db-test/own_game_orbit_launch.test.sql`.
-@@PERF@@
+- Độ nặng, đo bằng `tools/perf/own-game-weight.mjs`: tải 119 kB, 31 khung hình mỗi giây khi máy bị làm chậm 6 lần và không có GPU. Không làm chậm thì đạt 60 ở cỡ điện thoại. **Chưa đo trên điện thoại thật.** Nền trời và bụi sao vẽ ở hai lớp riêng để đỡ vẽ lại; máy chậm thì game tự giảm độ nét.
+- Số game tự làm tăng lên 35, nên đã chạy lại bộ tài liệu báo chí `public/press/`.
 
 ## 8. Cổng 2: giao diện
 
 Ảnh ở `docs/nghiep-vu/anh/orbit-launch/`, chụp lại bằng `node tools/games/orbit-launch-shots.mjs`.
 
-@@GATE@@
+**So với game cùng loại** (23/12/2026, chỉ xem, không chép). Đã xem **ảnh bìa** của Sticky Orbit, Rocket Prospector, Rocket Fling, Infinite Launch (CrazyGames) và Blumgi Rocket (Poki). **Chưa vào chơi** các game đó trong phiên này, nên phần cảnh chơi chưa so được trực tiếp.
+
+| | Bìa các game trên | Game này |
+| --- | --- | --- |
+| Hành tinh | Sticky Orbit: hành tinh tưởng tượng, nét số hoá, nền đen | Hành tinh thật, nhận ra ngay: Vết Đỏ Lớn, vành Sao Thổ, trái tim Sao Diêm Vương, lục địa Trái Đất |
+| Nhân vật | Không có, trừ chiếc xe của Blumgi Rocket | Chip trong tàu 9KShip, cùng nét mực với hành tinh |
+| Chất liệu | Rocket Prospector và Rocket Fling: hơn về độ thật, ảnh dựng 3D | Tranh phẳng có bóng, một phong cách từ bìa tới màn chơi |
+| Chữ trên bìa | Có tên game to | Không chữ, theo luật bìa của ta |
+
+- **Được:** một phong cách từ đầu tới cuối; lực hút nhìn thấy được (bụi sao nghiêng về hành tinh, vòng sóng); vệt bay đổi màu theo tốc độ; mỗi chương một màu trời; chơi được dọc, ngang, máy tính.
+- **Còn yếu:** (1) ở điện thoại nhỏ, tàu và Mặt Trăng khá bé; (2) màn 24 lúc bốn hành tinh lại gần nhau thì chữ tên có thể chồng lên nhau trong chốc lát; (3) trên máy tính, bản đồ để trống nhiều ở hai chương đầu; (4) chưa có người thật chơi thử; (5) chưa thử trên Safari.
+
+**Tự chấm cổng 2: 8/10.** Bìa và màn chơi đứng ngang nhóm trên về độ rõ và độ gọn. Chưa dám chấm cao hơn khi chưa so cảnh chơi và chưa có người chơi thử.
 
 ## 9. Việc còn lại
 

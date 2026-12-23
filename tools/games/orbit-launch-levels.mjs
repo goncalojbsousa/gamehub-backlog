@@ -30,7 +30,7 @@ export const MISSIONS = [
     // 2 · Mượn lực: from here on the Sun pulls back, and planets run round it; a pass behind one of them gives speed
     S('juno', (u) => chain(u, { from: ['station', [20, 80], [10, 16]], aim: [50, 130], power: [32, 48], stops: [['earth', [1.6, 3], [5, 9], [7, 11]]], goal: ['jupiter', [4, 5.8], 3] }), { save: 4, cells: 140, chain: 1, T: 6.6 }),
     S('pluto', (u) => chain(u, { from: ['earth', [20, 80], [10, 15]], aim: [40, 140], power: [48, 60], stops: [['jupiter', [2.2, 4], [15, 21], [6, 10]]], goal: ['pluto', [4.6, 7.6], 1.5] }), { save: 3, cells: 120, chain: 1, T: 9, gain: 0 }),
-    S('voyager1', (u) => chain(u, { from: ['earth', [20, 80], [10, 15]], aim: [40, 140], power: [48, 60], stops: [['jupiter', [2, 3.4], [15, 21], [6, 10]]], goal: ['saturn', [4.6, 7.4], 3] }), { save: 4, cells: 120, chain: 1, T: 8.4, gain: 0 }),
+    S('voyager1', (u) => chain(u, { from: ['earth', [20, 80], [10, 15]], aim: [40, 140], power: [46, 58], stops: [['jupiter', [2, 3.6], [15, 21], [7, 12]]], goal: ['saturn', [4.6, 7.4], 3] }), { save: 4, cells: 120, chain: 1, T: 8, gain: 5 }),
     S('messenger', (u) => chain(u, { from: ['earth', [20, 80], [10, 15]], aim: [40, 140], power: [50, 62], stops: [['venus', [2, 3.4], [5, 9], [7, 11], 1]], goal: ['mercury', [4.4, 6.4], 5] }), { save: 0, cells: 110, chain: 1 }),
     S('galileo', (u) => chain(u, { from: ['station', [20, 80], [9, 14]], aim: [40, 140], power: [34, 50], stops: [['venus', [1.3, 2.3], [5, 9], [6, 10]], ['earth', [3.2, 4.8], [5, 9], [4, 7]]], goal: ['jupiter', [5, 7.4], 3] }), { save: 4, cells: 80, chain: 1, T: 8 }),
     S('cassini', (u) => chain(u, { from: ['earth', [20, 80], [9, 14]], aim: [40, 140], power: [48, 66], stops: [['venus', [1.4, 2.6], [5, 9], [6, 10]], ['jupiter', [3.4, 5], [15, 21], [3.5, 6]]], goal: ['saturn', [5.2, 7.6], 3] }), { save: 4, cells: 80, chain: 1, T: 8.4, gain: 0 }),
@@ -50,7 +50,7 @@ export const MISSIONS = [
     S('grand', (u) => chain(u, { from: ['earth', [12, 88], [7, 10]], aim: [20, 160], power: [52, 74], stops: [['jupiter', [1.3, 2.2], [15, 19], [4, 7], 1], ['saturn', [2.9, 4.2], [15, 19], [2, 4], 1], ['uranus', [4.6, 6.4], [11, 15], [1.5, 3], 1]], goal: ['neptune', [6.4, 8.8], 1.5] }), { burn: 0, chain: 1, T: 14, near: 55 }),
 ];
 
-const wideOf = (b) => (b === 'saturn' ? 15 : C.size[b]); // the rings
+const wideOf = (b) => (b === 'saturn' ? 13 : C.size[b]); // the rings
 /** Layouts that look wrong are dropped before anybody flies: bodies too close, or shown outside the map at the start. */
 function tidy(l) {
     for (let t = 0; t <= 5; t += 0.5) {
@@ -58,7 +58,7 @@ function tidy(l) {
         for (let i = 0; i < p.length; i++) {
             const m = C.size[l.bodies[i].b] + (l.bodies[i].b === 'saturn' ? 6 : 1);
             if (t === 0 && (p[i].x < m || p[i].x > C.W - m || p[i].y < m || p[i].y > C.H - m)) return false;
-            for (let j = 0; j < i; j++) if (Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y) < wideOf(l.bodies[i].b) + wideOf(l.bodies[j].b) + 6) return false;
+            for (let j = 0; j < i; j++) if (Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y) < wideOf(l.bodies[i].b) + wideOf(l.bodies[j].b) + 5) return false;
         }
     }
     return true;
@@ -136,7 +136,7 @@ function judge(l, want, u) {
     if (want.burn === undefined && (!rough)) return no('r4');
     if (want.hits && rough.hits.length < want.hits) return no('too hard');
     // The same map with every planet on the way made weightless: how much dearer is the trip without borrowing?
-    let plain = null; if (want.save > 0) { plain = sweep({ ...l, light: l.bodies.map((q, i) => i).filter((i) => i !== l.from && i !== l.goal) }, 3, 4); if (plain && rough && plain.par < rough.par + want.save) return no('r5'); }
+    let plain = null; if (want.save > 0) { plain = sweep({ ...l, light: l.bodies.map((q, i) => i).filter((i) => i !== l.from && i !== l.goal) }, 3, 2); if (plain && rough && plain.par < rough.par + want.save) return no('r5'); }
     if (want.burn === undefined) {
         const full = sweep(l, C.STEP_DEG, 1, rough); if (!full || full.par > 78) return no('r6');
         if (plain && plain.par < full.par + want.save) return no('r7');

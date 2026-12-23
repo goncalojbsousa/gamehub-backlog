@@ -28,7 +28,7 @@
             galileo: [['Hai lần mượn lực', 'Borrow twice'], ['Sao Kim rồi Trái Đất, đích là Sao Mộc.', 'Venus, then Earth. The goal is Jupiter.']],
             cassini: [['Đường vòng tới Sao Thổ', 'The long way to Saturn'], ['Đường vòng có khi đỡ tốn nhiên liệu hơn đường thẳng.', 'A detour can cost less fuel than a straight line.']],
             burn: [['Bệ phóng yếu', 'A weak launch pad'], ['Bệ này phóng không đủ mạnh. Vừa bay lên thì giữ nút để đốt thêm.', 'This pad is not strong enough. Hold the button right after launch to burn more.']],
-            deep: [['Đốt thật gần Sao Mộc', 'Burn close to Jupiter'], ['Đốt lúc nào cũng được, nhưng gần Sao Mộc thì lời nhất.', 'Burn anywhere, but it pays most close to Jupiter.']],
+            deep: [['Đẩy nhẹ trước Sao Mộc', 'A nudge before Jupiter'], ['Đốt một chút khi còn ở xa, đường bay phía sau Sao Mộc đổi rất nhiều.', 'A short burn from far away changes the path behind Jupiter a lot.']],
             juice: [['Mặt Trăng rồi Trái Đất', 'Moon, then Earth'], ['Chụp ảnh cả hai rồi sang Sao Kim.', 'Photograph both, then go to Venus.']],
             rosetta: [['Đuổi theo sao chổi', 'Chase the comet'], ['Ghé Sao Hỏa rồi bắt kịp sao chổi 67P.', 'Pass Mars, then catch comet 67P.']],
             uranus: [['Sao Thổ chỉ đường', 'Saturn shows the way'], ['Chụp ảnh Sao Thổ, rồi tới Sao Thiên Vương.', 'Photograph Saturn, then reach Uranus.']],
