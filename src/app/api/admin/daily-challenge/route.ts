@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
 import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { findGame } from '@/src/lib/catalog/studio';
+import { HOME_EXCLUDED } from '@/src/lib/shelves/home-excluded';
 import { vnDay } from '@/src/lib/player/ids';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
@@ -47,6 +48,7 @@ export async function PUT(request: Request) {
     if (!parsed.success) return NextResponse.json({ error: 'Invalid body', issues: parsed.error.issues }, { status: 400 });
     const { day, gameSlug, goal, target } = parsed.data;
     if (day < vnDay()) return NextResponse.json({ error: 'Past days cannot change' }, { status: 409 });
+    if (HOME_EXCLUDED.has(gameSlug)) return NextResponse.json({ error: 'Game gieo xúc xắc không được đặt ở trang chủ (luật A2)', code: 'daily.dice_game' }, { status: 409 });
     if (!(await findGame(gameSlug))) return NextResponse.json({ error: 'Unknown game' }, { status: 400 });
     const curation = await prisma.gameCuration.findUnique({ where: { gameSlug }, select: { shelf: true, primarySkill: true } });
     if (curation && (curation.shelf === 'HIDDEN' || curation.shelf === 'REMOVED')) {
