@@ -1,6 +1,6 @@
-/* Ô ăn quan, người chơi đấu với máy. Luật dân gian, viết mới cho Game9K.
+/* Ô ăn quan, đấu với máy hoặc 2 người cùng máy thay lượt (two-players.js). Luật dân gian, viết mới cho Game9K.
    Ô đánh số theo vòng ngược chiều kim đồng hồ: 0 = quan, 1..5 = dân của người chơi,
-   6 = quan, 7..11 = dân của máy. Bàn ngang: 0 bên trái, hàng người chơi ở dưới.
+   6 = quan, 7..11 = dân của máy (hoặc của người 2). Bàn ngang: 0 bên trái, hàng người chơi ở dưới.
    Bàn dọc (màn đứng): xoay ngược chiều kim đồng hồ, 6 ở trên, hàng người chơi bên phải. */
 (function () {
     'use strict';
@@ -11,6 +11,17 @@
     var STEP = reduce ? 35 : 130;
     var LEVELS = [T('Dễ', 'Easy'), T('Khó', 'Hard')];
     var level = 0, s, turn = -1, turns, busy = true, sel = null, hint = false, timers = [], finishAnim = null;
+
+    var HELP = [
+        T('Bốc sỏi ở hàng của bạn, rải quanh bàn và ăn quân của máy. Nhiều điểm hơn là thắng.', 'Sow stones around the board and capture. More points wins.'),
+        T('Mỗi người giữ một hàng. Thay nhau bốc sỏi ở hàng mình, rải quanh bàn và ăn quân. Nhiều điểm hơn là thắng.', 'Each player owns a row. Take turns sowing from your own row and capturing. More points wins.'),
+    ];
+    var duo = TwoPlayers({ icons: ['●', '●'], help: HELP, onMode: function (on) {
+        $('stop').textContent = on ? T('Dừng ván', 'Stop game') : T('Kết thúc lượt', 'End round');
+    } });
+    /** Bên đang được chọn ô: chơi với máy thì chỉ bạn, chơi 2 người thì cả hai. */
+    function canPlay() { return !busy && (turn === ME || (duo.on && turn === AI)); }
+    function storeName(side) { return duo.on ? T('Kho ', 'Store: ') + duo.names[side] : side === ME ? T('Kho của bạn', 'Your store') : T('Kho của máy', "Computer's store"); }
 
     $('l1').textContent = T('Bạn', 'You');
     $('l2').textContent = T('Máy', 'Computer');
@@ -167,7 +178,7 @@
         n.rects.forEach(function (c, i) { n.slots.push(slotsFor(c, n)); });
         n.fs = Math.max(13, Math.min(16, n.trays[0][3] * 0.28));
         ctx.font = '700 ' + n.fs + 'px system-ui, sans-serif';
-        n.lw = Math.max(ctx.measureText(T('Kho của bạn', 'Your store')).width, ctx.measureText(T('Kho của máy', "Computer's store")).width) + n.fs;
+        n.lw = Math.max(ctx.measureText(storeName(ME)).width, ctx.measureText(storeName(AI)).width) + n.fs;
         L = n;
         paintBoard();
         placeArrows();
@@ -235,8 +246,10 @@
             var rad = shapeRadii({ w: w, h: h, shape: c.shape });
             rr(g, x, y, w, h, rad);
             var gr = g.createRadialGradient(c.cx, c.cy, Math.min(w, h) * 0.1, c.cx, c.cy, Math.max(w, h) * 0.7);
-            var mine = i >= 1 && i <= 5;
-            gr.addColorStop(0, mine ? '#fde9c8' : '#f6e0bd'); gr.addColorStop(1, mine ? '#e8b77c' : '#dcab73');
+            var mine = i >= 1 && i <= 5, hue = ['#fde9c8', '#e8b77c'];
+            if (!mine) hue = ['#f6e0bd', '#dcab73'];
+            if (duo.on && !isQ(i)) hue = mine ? ['#ffe1dc', '#e9988f'] : ['#dbe9ff', '#8fb0e6']; // màu của hai thẻ người chơi
+            gr.addColorStop(0, hue[0]); gr.addColorStop(1, hue[1]);
             g.fillStyle = gr; g.fill();
             g.save(); rr(g, x, y, w, h, rad); g.clip();
             g.shadowColor = 'rgba(110,60,20,.55)'; g.shadowBlur = 8; g.shadowOffsetX = 2; g.shadowOffsetY = 3;
@@ -260,6 +273,12 @@
         ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fillStyle = gr; ctx.fill();
         ctx.lineWidth = Math.max(2, R * 0.12); ctx.strokeStyle = '#fcd34d'; ctx.stroke();
     }
+    /** Ngồi đối diện: chữ ở phía người 2 xoay 180° quanh tâm (x, y). */
+    function turned(x, y, paint) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI); ctx.translate(-x, -y);
+        paint();
+        ctx.restore();
+    }
     function badge(x, y, text, strong) {
         var fs = Math.max(13, Math.min(22, L.unit * 0.24));
         ctx.font = '800 ' + fs + 'px system-ui, sans-serif';
@@ -268,6 +287,8 @@
         ctx.fillStyle = strong ? 'rgba(180,83,9,.92)' : 'rgba(67,40,18,.72)'; ctx.fill();
         ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(text, x, y + 1);
+        // Hai phía cùng đọc một bàn: gạch chân để 6 không lẫn với 9.
+        if (duo.face() && /^[69]+$/.test(text)) { var u = ctx.measureText(text).width; ctx.fillRect(x - u / 2, y + fs * 0.42, u, 2); }
     }
     function traySlot(side, k) {
         var t = L.trays[side], r = L.r * 0.9, step = r * 2.1, cols = Math.max(4, Math.floor((t[2] - t[3] * 1.6 - L.lw - 2 * r) / step)), rows = Math.max(1, Math.min(5, Math.floor((t[3] - 10) / (r * 1.7))));
@@ -288,7 +309,7 @@
         ctx.drawImage(bg, 0, 0);
         ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
         L.rects.forEach(function (c, i) {
-            var mine = i >= 1 && i <= 5, can = mine && turn === ME && !busy && x.d[i] > 0;
+            var can = canPlay() && ROWS[turn].indexOf(i) >= 0 && x.d[i] > 0;
             var glow = i === sel ? 1 : can && hint ? 0.35 + 0.35 * Math.sin(now / 260) : 0;
             var p = pulses[i] ? 1 - (now - pulses[i].t) / 450 : 0;
             if (p > 0) { glow = Math.max(glow, p); live = true; } else delete pulses[i];
@@ -305,6 +326,7 @@
             var bxp = c.shape === 'L' ? c.x + c.w * 0.62 : c.shape === 'R' ? c.x + c.w * 0.38 : c.cx;
             var byp = c.shape === 'T' ? c.y + c.h * 0.2 : c.shape === 'B' ? c.y + c.h * 0.8 : c.shape ? c.y + c.h - L.unit * 0.3 : c.y + c.h - L.unit * 0.2;
             if (c.shape) { badge(bxp, byp, x.q[i] ? QUAN + x.d[i] + '' : x.d[i] + '', x.q[i]); }
+            else if (i > 6 && duo.face()) { var tx = c.x + L.unit * 0.22, ty = c.y + L.unit * 0.2; turned(tx, ty, function () { badge(tx, ty, x.d[i] + '', false); }); }
             else badge(c.x + c.w - L.unit * 0.22, byp, x.d[i] + '', false);
         });
         [ME, AI].forEach(function (side) {
@@ -313,7 +335,9 @@
             for (k = 0; k < info.q; k++) bigStone(t[0] + t[2] - t[3] * (0.5 + k * 0.7), t[1] + t[3] / 2, t[3] * 0.3);
             ctx.font = '700 ' + L.fs + 'px system-ui, sans-serif';
             ctx.fillStyle = 'rgba(92,51,18,.85)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText(side === ME ? T('Kho của bạn', 'Your store') : T('Kho của máy', "Computer's store"), t[0] + t[3] * 0.45, t[1] + t[3] / 2);
+            var lx = t[0] + t[3] * 0.45, ly = t[1] + t[3] / 2;
+            if (side === AI && duo.face()) turned(lx + (L.lw - L.fs) / 2, ly, function () { ctx.fillText(storeName(side), lx, ly); });
+            else ctx.fillText(storeName(side), lx, ly);
         });
         if (hand && hand.n > 0) {
             var hc = L.rects[hand.i], hy = hc.cy - L.unit * 0.15;
@@ -350,15 +374,24 @@
         $('goA').setAttribute('aria-label', T('Rải hướng này', 'Sow this way') + ' ' + $('goA').textContent);
         $('goB').setAttribute('aria-label', T('Rải hướng này', 'Sow this way') + ' ' + $('goB').textContent);
         var off = cv.offsetLeft, top = cv.offsetTop;
-        if (L.vert) { a.style.left = (off + c.x - B - G) + 'px'; a.style.top = (top + c.cy - B - G / 2) + 'px'; }
+        // Hàng của người 2 nằm phía bên kia: mũi tên hiện vào giữa bàn, không che ô vừa chọn.
+        if (sel > 6) {
+            a.style.left = (off + (L.vert ? c.x + c.w + G : c.cx - B - G / 2)) + 'px';
+            a.style.top = (top + (L.vert ? c.cy - B - G / 2 : c.y + c.h + G)) + 'px';
+        } else if (L.vert) { a.style.left = (off + c.x - B - G) + 'px'; a.style.top = (top + c.cy - B - G / 2) + 'px'; }
         else { a.style.left = (off + c.cx - B - G / 2) + 'px'; a.style.top = (top + c.y - B - G) + 'px'; }
         a.hidden = false;
     }
-    function dirOf(btn) { return L.vert ? (btn === 'A' ? 1 : -1) : (btn === 'A' ? -1 : 1); }
+    /** Nút A là ◀ hoặc ▲. Hai hàng chạy ngược chiều nhau quanh bàn, nên hàng người 2 đảo dấu. */
+    function dirOf(btn) { return (L.vert ? (btn === 'A' ? 1 : -1) : (btn === 'A' ? -1 : 1)) * (sel > 6 ? -1 : 1); }
 
-    function say(text) { $('msg').textContent = text; }
+    function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
     function hud() {
         var x = view || s;
+        if (duo.on) {
+            [ME, AI].forEach(function (k) { duo.note(k, num(Math.max(0, x.sc[k] - x.debt[k])), x.debt[k] ? T('nợ ', 'owes ') + x.debt[k] : ''); });
+            return;
+        }
         $('me').textContent = num(Math.max(0, x.sc[ME] - x.debt[ME]));
         $('ai').textContent = num(Math.max(0, x.sc[AI] - x.debt[AI]));
         $('debt').textContent = x.debt[ME] ? T('nợ ', 'owes ') + x.debt[ME] : '';
@@ -405,9 +438,9 @@
                 for (var j = 0; j < Math.min(prev.d[i], 24); j++) fly(L.slots[i][j % L.slots[i].length], traySlot(f.side, info.p + j), STEP * 4, j, false, j * 25);
                 if (cell.shape && prev.q[i]) fly([cell.qx, cell.qy], [L.trays[f.side][0] + L.trays[f.side][2] - L.trays[f.side][3] * 0.5, L.trays[f.side][1] + L.trays[f.side][3] / 2], STEP * 4.5, 0, true);
                 var sp = screenPoint(i);
-                FX.float(sp[0], sp[1] - 10, '+' + gain, f.side === ME ? '#34d399' : '#fb7185', 28);
-                FX.burst(sp[0], sp[1], f.side === ME ? '#fde047' : '#fda4af', 14);
-                FX.sound(f.side === ME ? 'good' : 'bad');
+                FX.float(sp[0], sp[1] - 10, '+' + gain, f.side === ME || duo.on ? '#34d399' : '#fb7185', 28);
+                FX.burst(sp[0], sp[1], f.side === ME || duo.on ? '#fde047' : '#fda4af', 14);
+                FX.sound(f.side === ME || duo.on ? 'good' : 'bad');
                 later(function () { show(f.x); }, STEP * 4.6);
                 wait = STEP * 5.2;
             } else if (f.kind === 'stop') {
@@ -437,6 +470,12 @@
         // Điểm gửi đi không bao giờ âm: một người mới vay dân nhiều lần có thể bị âm,
         // mà số âm làm hỏng bảng kỷ lục và thử thách giữa bạn bè.
         var me = Math.max(0, early ? s.sc[ME] - s.debt[ME] : s.sc[ME]), ai = Math.max(0, s.sc[AI] - (early ? s.debt[AI] : 0));
+        if (duo.on) { // ván 2 người: không gửi điểm
+            var res = early ? duo.stopped() : duo.done(me > ai ? ME : me < ai ? AI : -1, '', T('Ván này ', 'This game ') + me + ' – ' + ai + '.');
+            if (!early) { if (me !== ai) { FX.confetti(); FX.sound('win'); } else FX.sound('good'); }
+            later(function () { round.end(undefined, res); addLevels(); }, early ? 0 : 1100);
+            return;
+        }
         var head = early ? T('Hết lượt', 'Round over') : me > ai ? T('Bạn thắng!', 'You win!') : me < ai ? T('Máy thắng', 'The computer wins') : T('Hoà', 'Draw');
         if (!early) { if (me > ai) { FX.confetti(); FX.sound('win'); } else if (me < ai) FX.sound('lose'); }
         later(function () {
@@ -447,15 +486,16 @@
     function next(side) {
         if (!round.playing()) return;
         turn = side;
+        if (duo.on) duo.turn(side);
         if (over(s) || turns >= MAX_TURNS) return end();
         var had = rowSum(s, side) > 0;
         if (!prepare(s, side)) return end();
         if (!had) {
-            say(side === ME ? T('Hàng bạn hết dân: lấy 5 điểm trong kho rải lại.', 'Your row is empty: 5 points from your store are put back.') : T('Hàng máy hết dân: máy rải lại 5 dân.', "Computer's row is empty: 5 stones put back."));
+            say(duo.on ? T('Hàng hết dân: rải lại 5 viên.', 'Row empty: 5 stones go back.') : side === ME ? T('Hàng bạn hết dân: lấy 5 điểm trong kho rải lại.', 'Your row is empty: 5 points from your store are put back.') : T('Hàng máy hết dân: máy rải lại 5 dân.', "Computer's row is empty: 5 stones put back."));
             ROWS[side].forEach(function (i) { pulses[i] = { t: performance.now() }; });
         }
         show(null);
-        if (side === AI) {
+        if (side === AI && !duo.on) {
             busy = true;
             later(function () {
                 if (!round.playing()) return;
@@ -477,30 +517,31 @@
         return -1;
     }
     function choosePit(i) {
-        if (turn !== ME || busy || !round.playing()) return;
-        if (i < 1 || i > 5 || !s.d[i]) {
-            if (i >= 0) { FX.shake(cv); FX.sound('bad'); say(i >= 7 ? T('Đó là hàng của máy. Chọn ô của bạn.', "That is the computer's row. Pick your own.") : T('Ô này trống. Chọn ô có sỏi.', 'This square is empty.')); }
+        if (!canPlay() || !round.playing()) return;
+        if (ROWS[turn].indexOf(i) < 0 || !s.d[i]) {
+            if (i >= 0) { FX.shake(cv); FX.sound('bad'); say(isQ(i) ? T('Ô quan không bốc được.', 'A lord square cannot be picked.') : duo.on && ROWS[turn].indexOf(i) < 0 ? T('Đó là hàng của bạn kia.', 'That is the other row.') : i >= 7 && !duo.on ? T('Đó là hàng của máy. Chọn ô của bạn.', "That is the computer's row. Pick your own.") : T('Ô này trống. Chọn ô có sỏi.', 'This square is empty.')); }
             sel = null; placeArrows(); request(); return;
         }
         sel = sel === i ? null : i; hint = false;
         pulses[i] = { t: performance.now() }; FX.sound('tap');
         placeArrows(); request();
-        if (sel !== null) say(L.vert ? T('Chọn hướng rải: ▲ hoặc ▼ (phím mũi tên).', 'Pick a direction: ▲ or ▼ (arrow keys).') : T('Chọn hướng rải: ◀ hoặc ▶ (phím ←/→).', 'Pick a direction: ◀ or ▶ (keys ←/→).'));
+        if (sel !== null && duo.face()) say(T('Chọn hướng rải ', 'Pick a direction ') + (L.vert ? '▲ ▼' : '◀ ▶'));
+        else if (sel !== null) say(L.vert ? T('Chọn hướng rải: ▲ hoặc ▼ (phím mũi tên).', 'Pick a direction: ▲ or ▼ (arrow keys).') : T('Chọn hướng rải: ◀ hoặc ▶ (phím ←/→).', 'Pick a direction: ◀ or ▶ (keys ←/→).'));
     }
     cv.addEventListener('pointerdown', function (e) { if (L) choosePit(cellAt(e)); });
     function go(dir) {
-        if (sel === null || turn !== ME || busy) return;
-        move(ME, sel, dir);
+        if (sel === null || !canPlay()) return;
+        move(turn, sel, dir);
     }
     $('goA').onclick = function () { go(dirOf('A')); };
     $('goB').onclick = function () { go(dirOf('B')); };
     $('fast').onclick = function () { if (finishAnim) finishAnim(); };
-    $('stop').onclick = function () {
-        if (!round.playing()) return;
+    duo.stop($('stop'), function () {
+        if (!round.playing() || turn < 0) return;
         timers.forEach(clearTimeout); timers = []; flights = []; hand = null; finishAnim = null;
         $('fast').hidden = true; sel = null; placeArrows();
         end(true);
-    };
+    });
     $('help').onclick = function () { $('rules').hidden = false; $('rules').querySelector('button').focus({ preventScroll: true }); };
     $('rules').innerHTML = '<h2>' + T('Luật chơi', 'Rules') + '</h2><ul>' + [
         T('Chọn một ô dân của bạn và hướng rải: bốc hết, rải mỗi ô một viên (đi qua cả ô quan).', 'Pick one of your squares and a direction: take all stones, drop one per square (lord squares too).'),
@@ -508,7 +549,7 @@
         T('Ô kế trống, ô sau có sỏi: ăn hết ô đó; lại trống – có sỏi thì ăn tiếp.', 'Next is empty and the one after has stones: capture it; repeat for chains.'),
         T('Gặp ô quan hoặc hai ô trống liền: hết lượt.', 'A lord square or two empty squares: turn over.'),
         T('Quan non: ô quan còn quan mà dưới 5 dân thì chưa ăn được.', 'A lord square with its lord and under 5 stones cannot be captured.'),
-        T('Hàng hết dân: lấy 5 điểm trong kho rải lại (thiếu thì vay máy, trả cuối ván).', 'Empty row: put back 5 points from your store (borrow if short, repay at the end).'),
+        T('Hàng hết dân: lấy 5 điểm trong kho rải lại (thiếu thì vay bên kia, trả cuối ván).', 'Empty row: put back 5 points from your store (borrow if short, repay at the end).'),
         T('Hết cả hai quan: mỗi bên thu sỏi trên hàng mình. Quan 10 điểm, dân 1 điểm.', 'Both lords gone: each side takes the stones on its row. Lord 10, stone 1.'),
     ].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul><button class="go">' + T('Đã hiểu', 'Got it') + '</button>';
     $('rules').querySelector('button').onclick = function () { $('rules').hidden = true; };
@@ -516,13 +557,13 @@
         if (!round.playing() || !$('rules').hidden) return;
         if (finishAnim && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); finishAnim(); return; }
         var d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: L && L.vert ? 1 : 0, ArrowDown: L && L.vert ? -1 : 0 }[e.key];
-        if (sel !== null && d) { e.preventDefault(); go(d); return; }
+        if (sel !== null && d) { e.preventDefault(); go(sel > 6 ? -d : d); return; }
         if (e.key === 'Escape') { sel = null; placeArrows(); request(); }
-        if (/^[1-5]$/.test(e.key)) choosePit(+e.key);
+        if (/^[1-5]$/.test(e.key) && turn >= 0) choosePit(ROWS[turn][+e.key - 1]);
     });
     addEventListener('resize', layout);
     function addLevels() {
-        var cover = document.querySelector('.cover'), box = document.createElement('div');
+        var box = document.createElement('div');
         box.className = 'levels';
         LEVELS.forEach(function (name, k) {
             var b = document.createElement('button');
@@ -531,18 +572,19 @@
             b.onclick = function () { level = k; box.querySelectorAll('button').forEach(function (x, j) { x.setAttribute('aria-pressed', String(j === k)); }); };
             box.appendChild(b);
         });
-        cover.insertBefore(box, cover.querySelector('.go'));
+        duo.setup(box);
     }
 
     s = fresh(); turns = 0;
     var round = Round({
         title: T('Ô ăn quan', 'O An Quan'),
-        help: T('Bốc sỏi ở hàng của bạn, rải quanh bàn và ăn quân của máy. Nhiều điểm hơn là thắng.', 'Sow stones around the board and capture. More points wins.'),
+        help: HELP[0],
         chip: {}, // bàn kín khung và game đã có dòng chỉ dẫn từng lượt: không thêm bong bóng
         start: function () {
+            duo.begin();
             s = fresh(); turns = 0; sel = null; flights = []; hand = null; view = null; pulses = {};
             say(''); layout();
-            next(ME);
+            next(duo.on ? duo.starter : ME);
         },
     });
     addLevels();

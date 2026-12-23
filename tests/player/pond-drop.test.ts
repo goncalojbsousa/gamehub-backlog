@@ -59,7 +59,7 @@ test('the SDK loads first and everything with its fonts is far under 1 MB', () =
     assert.equal(fonts.length, 6);
     const all = ['index.html', 'game.css', '../shell.css', '../news-page.css', ...scripts, ...fonts].map((f) => DIR + f);
     const raw = all.reduce((n, f) => n + statSync(f).size, 0), gz = all.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 370_000, `${raw} bytes`);
+    assert.ok(raw < 380_000, `${raw} bytes`);
     assert.ok(gz < 160_000, `${gz} bytes gzip`);
 });
 

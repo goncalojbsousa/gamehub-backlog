@@ -52,10 +52,10 @@ test('no network, no ads, nothing Game9K does not allow', () => {
     }
 });
 
-test('one trip is one round, closed once; the replay of the day and two players send no score', () => {
+test('one trip is one round, closed once; the replay of the day sends no score, and two players on one device report nothing', () => {
     const js = read(DIR + 'game.js');
     assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(g\.score\)/g)?.length, 1); assert.equal(js.match(/G9K\.ready\(\)/g)?.length, 1);
-    assert.match(js, /if \(m === 'two' \|\| g\.replay\) G9K\.roundEnd\(\); else G9K\.roundEnd\(g\.score\)/);
+    assert.match(js, /if \(ref\.mode !== 'two'\) \{ inRound = true; G9K\.roundStart\(\); \}/); assert.match(js, /if \(g\.replay\) G9K\.roundEnd\(\); else if \(m !== 'two'\) G9K\.roundEnd\(g\.score\)/);
 });
 
 test('54 wagons, 18 on each route, all named, drawn, explained in two languages, with no year in the clue', () => {

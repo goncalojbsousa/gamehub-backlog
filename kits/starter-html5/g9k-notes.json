@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "vitamin-c",
+      "kind": "found",
+      "title": {
+        "vi": "Cam và chanh có vitamin C",
+        "en": "Oranges and limes have vitamin C"
+      },
+      "text": {
+        "vi": "Cơ thể người không tự tạo ra vitamin C, nên ta lấy nó từ rau quả.",
+        "en": "The human body cannot make vitamin C, so we get it from fruit and vegetables."
+      },
+      "source": "NIH Office of Dietary Supplements, Vitamin C Fact Sheet"
+    }
+  ]
+}

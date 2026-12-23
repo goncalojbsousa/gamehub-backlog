@@ -46,7 +46,7 @@ Chip lái tàu về phía hôm nay. Bên trái là xưa hơn, bên phải là g�
 
 ## 3. Lượt và điểm
 
-- Mở một chuyến là `round_start`. Tới ga cuối là `round_end` có điểm. Bỏ giữa chừng, chạy lại chuyến của ngày, hay chơi hai người: `round_end` không điểm.
+- Mở một chuyến là `round_start`. Tới ga cuối là `round_end` có điểm. Bỏ giữa chừng hay chạy lại chuyến của ngày: `round_end` không điểm. **Hai người cùng máy: không báo gì** cho Game9K, nên không XP, không kỷ lục, không bảng xếp hạng ([tài liệu 98](98-hai-nguoi-cung-may.md)).
 - Điểm một toa: 100, thêm 20 cho mỗi toa đúng liên tiếp trước đó, nhiều nhất 200. **Cao hơn là tốt hơn** (`DESC`).
 - Kỷ lục chung của game gần như luôn đến từ Đường dài, tối đa khoảng 10.000 điểm.
 - Sao ở ga: 3 khi không lệch và không dùng gợi ý; 2 khi lệch và gợi ý cộng lại tối đa 2; còn lại 1.

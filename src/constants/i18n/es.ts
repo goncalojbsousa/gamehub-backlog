@@ -1965,6 +1965,8 @@ const es: Catalogue = {
         "Más jugados esta semana",
     "skills.title":
         "Perfil de habilidades",
+    "learn.title":
+        "Cuaderno de estudio",
     "skills.intro":
         "Cada semana tus mejores marcas se comparan con todos los que jugaron los mismos juegos en los últimos 28 días, en una escala de 0 a 100. No hay puntuación total.",
     "skills.thisDevice":

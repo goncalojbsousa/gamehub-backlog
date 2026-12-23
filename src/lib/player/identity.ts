@@ -87,6 +87,15 @@ export function ephemeralIdentity(): ActiveIdentity {
     return { kind: 'ephemeral', playerId: crypto.randomUUID(), ephemeral: true };
 }
 
+/**
+ * The study notebook's steps (src/lib/learn/book.ts), only on sign-in and sign-out, so no page carries them.
+ * Fetched before the transaction: IndexedDB closes one that waits for a download. When the file cannot be
+ * had the notebook stays as it is; the account reads its notes back from the server.
+ */
+const notebookSteps = () => import('@/src/lib/learn/book').catch(() => null);
+/** The game saves' steps (src/lib/saves/book.ts), the same way. Without the file a guest's saves stay under the guest's id. */
+const saveSteps = () => import('@/src/lib/saves/book').catch(() => null);
+
 function rekeyedOutbox(row: OutboxEvent, to: string): OutboxEvent {
     return { ...row, playerId: to };
 }
@@ -101,7 +110,8 @@ function rekeyedOutbox(row: OutboxEvent, to: string): OutboxEvent {
  * the server snapshot that follows is the merged truth.
  */
 export async function commitLink(guestPlayerId: string, account: Omit<AccountIdentity, 'key'>): Promise<void> {
-    const stores: StoreName[] = ['identity', 'outbox', 'gameStats', 'days', 'recent', 'plans', 'shares'];
+    const stores: StoreName[] = ['identity', 'outbox', 'gameStats', 'days', 'recent', 'plans', 'shares', 'meta'];
+    const [notebook, saves] = await Promise.all([notebookSteps(), saveSteps()]);
     await inTx(stores, 'readwrite', async (tx) => {
         const identity = tx.objectStore('identity');
         const guest = (await req(identity.get('guest'))) as GuestIdentity | undefined;
@@ -127,6 +137,9 @@ export async function commitLink(guestPlayerId: string, account: Omit<AccountIde
                         await req(store.delete([guestPlayerId, row[keyField] as string]));
                     }
                 }
+                // The study notebook goes along; its events are in the outbox or already merged on the server.
+                await notebook?.moveBook(tx, guestPlayerId, to);
+                await saves?.moveRows(tx, guestPlayerId, to);
                 const recent = tx.objectStore('recent');
                 const fromRecent = (await req(recent.get(guestPlayerId))) as { ids: string[] } | undefined;
                 if (fromRecent) {
@@ -150,7 +163,8 @@ export async function commitLink(guestPlayerId: string, account: Omit<AccountIde
 export async function signOutDevice(): Promise<GuestIdentity> {
     const account = await readAccount();
     if (account) {
-        await inTx(['identity', ...PLAYER_SCOPED_STORES, 'recent'], 'readwrite', async (tx) => {
+        const [notebook, saves] = await Promise.all([notebookSteps(), saveSteps()]);
+        await inTx(['identity', ...PLAYER_SCOPED_STORES, 'recent', 'meta'], 'readwrite', async (tx) => {
             const pending = await getAllByPlayer<OutboxEvent>(tx, 'outbox', account.playerId);
             if (pending.length === 0) {
                 for (const name of ['gameStats', 'days', 'plans', 'shares'] as StoreName[]) {
@@ -159,7 +173,10 @@ export async function signOutDevice(): Promise<GuestIdentity> {
                     for (const key of keys) await req(store.delete(key));
                 }
                 await req(tx.objectStore('recent').delete(account.playerId));
+                await notebook?.dropBook(tx, account.playerId);
             }
+            // A game save the account does not have yet stays, for the next sign-in here.
+            await saves?.dropSent(tx, account.playerId);
             await req(tx.objectStore('identity').delete('account'));
         });
     }

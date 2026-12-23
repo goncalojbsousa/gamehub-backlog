@@ -33,6 +33,11 @@ export function previewFrame(url: string, pageOrigin: string): PreviewFrame {
     return { ...frameSandbox(url, pageOrigin, false), allow: PLAY_FRAME_ALLOW, referrerPolicy: 'no-referrer' };
 }
 
+/** A tester keeps no saves (docs/nghiep-vu/100): the game is told at once, and uses its own storage instead of waiting. */
+export function answerSaves(e: Pick<MessageEvent, 'data' | 'source'>): void {
+    if ((e.data as { type?: unknown } | null)?.type === 'g9k:load') (e.source as Window).postMessage({ type: 'g9k:loaded', kept: false, state: null, previous: false }, '*');
+}
+
 /** A message from the previewed frame as an inspector event, or null (wrong origin, not the SDK). */
 export function previewEvent(data: unknown, origin: string, gameUrl: string, pageOrigin: string, opaque: boolean, at: number): FrameEvent | null {
     const own = gameOrigin(gameUrl, pageOrigin);

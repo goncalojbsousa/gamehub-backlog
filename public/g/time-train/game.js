@@ -152,15 +152,15 @@
     /** Only while the last row is empty: that is where Chip stands. */
     function waitHint() { if (coach && g.train.length < geo.cols * (geo.rows - 1)) coach.wait('sure-first', 30, { note: 'sure-first', say: function () { return tx(X.HINTS['sure-first']); } }); }
 
-    /** One trip opened = one round. Leaving on the way closes it without a score. */
+    /** One trip opened = one round. Leaving on the way closes it without a score. Two players on one device: nothing is reported, so no XP (docs 98). */
     function leave() { view++; if (finger.stop) finger.stop(); drag = null; busy = false; told = null; crossed = []; if (coach) coach.hide(); if (inRound) { inRound = false; G9K.roundEnd(); } Object.keys(cars).forEach(function (id) { cars[id].node.remove(); }); cars = {}; if (engine) { engine.node.remove(); engine = null; } card = null; dock.textContent = ''; $('gaps').textContent = ''; $('mouths').textContent = ''; painted = ''; $('toast') && $('toast').remove(); }
     function play(ref, seed) {
-        leave(); shut(); $('home').hidden = true; g = C.create(ref, seed === undefined ? Math.floor(Math.random() * 1e9) : seed); g.replay = ref.mode === 'day' && kept.day.n === ref.n; kept.plays++; g.train.forEach(learn); save(); geo = measure(); document.body.classList.toggle('low', geo.low); paint(); lay(0); placeDock(); dock.hidden = false; dock.className = 'dock'; inRound = true; G9K.roundStart(); hud(); FX.sound('horn'); arrive(); var mine = view; busy = true; later(still ? 30 : 700, mine, ask);
+        leave(); shut(); $('home').hidden = true; g = C.create(ref, seed === undefined ? Math.floor(Math.random() * 1e9) : seed); g.replay = ref.mode === 'day' && kept.day.n === ref.n; kept.plays++; g.train.forEach(learn); save(); geo = measure(); document.body.classList.toggle('low', geo.low); paint(); lay(0); placeDock(); dock.hidden = false; dock.className = 'dock'; if (ref.mode !== 'two') { inRound = true; G9K.roundStart(); } hud(); FX.sound('horn'); arrive(); var mine = view; busy = true; later(still ? 30 : 700, mine, ask);
     }
     function finish() {
         var m = g.ref.mode, st = C.stars(g), record = m === 'long' && g.score > kept.long; inRound = false; busy = true;
         if (m === 'level') kept.stars[g.ref.route][g.ref.n] = Math.max(got(g.ref.route, g.ref.n), st); if (record) kept.long = g.score; if (m === 'day' && !g.replay) kept.day = { n: g.ref.n, score: g.score, marks: g.marks.map(Number).join('') };
-        if (m === 'two' || g.replay) G9K.roundEnd(); else G9K.roundEnd(g.score); save();
+        if (g.replay) G9K.roundEnd(); else if (m !== 'two') G9K.roundEnd(g.score); save();
         dock.textContent = ''; dock.className = 'dock'; FX.sound('horn'); if (m === 'level' ? st === 3 : m !== 'long' || record) FX.confetti(); leaveAll(); var mine = view; later(still ? 150 : 950, mine, function () { FX.sound('win'); result(st, record); });
     }
     function toast(text) { var old = $('toast'); if (old) old.remove(); var t = el('div', 'toast', text); t.id = 'toast'; t.setAttribute('role', 'status'); field.appendChild(t); setTimeout(function () { t.remove(); }, 2300); }
