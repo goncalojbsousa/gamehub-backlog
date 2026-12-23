@@ -2181,6 +2181,8 @@ const hi: Catalogue = {
         "क्रिसमस का मौसम 2026 में {target} दिन चुनौती पूरी करें",
     "adm.tabGrowth":
         "वृद्धि",
+    "adm.tabShareSeo":
+        "शेयर और SEO",
     "growth.weekly":
         "साप्ताहिक K-फ़ैक्टर",
     "growth.kTarget":

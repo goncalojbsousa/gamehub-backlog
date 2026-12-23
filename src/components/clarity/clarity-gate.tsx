@@ -15,6 +15,7 @@ import { CONSENT_EVENT, CONSENT_KEY, decide, deviceTag, excludedPath, pageTag } 
 import { ageView, browserSignal, readConsent, saveConsent } from './consent-store';
 import { clarityLoaded, loadClarity, setClarityTag, stopClarity } from './load';
 import { ConsentPrompt } from './consent-prompt';
+import { noteSearchVisit } from './search-visit';
 
 export default function ClarityGate({ id }: { id: string }) {
     const pathname = usePathname();
@@ -58,6 +59,11 @@ export default function ClarityGate({ id }: { id: string }) {
             window.location.reload();
         }
     }, [decision, settled, id, locale, pathname]);
+
+    // Doc 96: which search engine brought an agreeing adult to an article.
+    useEffect(() => {
+        if (decision === 'run') noteSearchVisit(pathname, locale, player);
+    }, [decision, pathname, locale, player]);
 
     if (decision !== 'ask') return null;
     return <ConsentPrompt onChoose={(choice) => saveConsent(choice)} />;
