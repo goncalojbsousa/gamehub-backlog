@@ -9,6 +9,7 @@ import { ShareRow } from '@/src/components/news/share-row';
 import { serverT } from '@/src/lib/i18n/server-t';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { NEWS, findNews, newsCover, newsPath, newsShots, relatedNews } from '@/src/lib/news/articles';
+import { newsIntros } from '@/src/lib/news/intros';
 import { newsGameTitle, newsLang, newsText } from '@/src/lib/news/read';
 import { newsJsonLd, newsMetadata } from '@/src/lib/news/seo';
 import { breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
@@ -63,6 +64,8 @@ export default async function NewsArticlePage({ params }: PageProps) {
         title: text.title,
         text: text.dare,
         fallbackPath: localePath(newsPath(news.slug), locale),
+        article: news.slug,
+        intros: newsIntros(news, locale, t, serverT('en')),
     };
     const day = new Intl.DateTimeFormat(lang === 'vi' ? 'vi' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${news.date}:00Z`));
 

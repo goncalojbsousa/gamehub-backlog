@@ -6678,6 +6678,50 @@ const ja: Catalogue = {
         "{name} さんはこのグループを見られなくなり、ここで送った瞬間は削除されます。今の招待コードも無効になります。必要なときに新しく作れます。{name} さん自身のスコアと XP はそのままです。",
     "friends.remove.done":
         "{name} さんはグループから外れました。",
+    "share.introTitle":
+        "用意された紹介文",
+    "share.introHint":
+        "ひとつ選んでコピーし、Facebook や Zalo に貼り付けてください。",
+    "share.introCopy":
+        "紹介文をコピー",
+    "share.introCopied":
+        "紹介文をコピーしました。投稿やメッセージに貼り付けてください。",
+    "share.introFacebook":
+        "紹介文をコピーしました。Facebook に貼り付けてください。",
+    "share.introZalo":
+        "紹介文をコピーしました。Zalo に貼り付けてください。",
+    "share.introMessenger":
+        "紹介文をコピーしました。Messenger に貼り付けてください。",
+    "news.introName.1":
+        "Chip のお話",
+    "news.introName.2":
+        "友だちに聞く",
+    "news.introName.3":
+        "保護者の方へ",
+    "news.introName.4":
+        "先生へ",
+    "news.introName.5":
+        "3つのコツ",
+    "news.introName.6":
+        "Chip と子どもの安全",
+    "news.introName.7":
+        "家族グループ",
+    "news.introHealth":
+        "ゲームの内容は一般的な知識で、医療上の助言ではありません。",
+    "news.intro.1":
+        "Chip のお話：{hook}\n\n{summary}\nChip といっしょに「{game}」で遊ぼう。無料、インストール不要：{link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "ゲーム「{game}」を通して、お子さまが「{topic}」を理解できる短い記事です。読むのは2分、ブラウザですぐ遊べて無料、ゲーム内に広告はありません：{link}",
+    "news.intro.4":
+        "「{subject}」の授業に使える10分のアイデア：“{title}”を読んでから、クラスみんなで「{game}」。ブラウザで動き、アカウントは不要です：{link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip は Game9K のキツネの案内役です。保護者の方もご安心ください：\n• Chip はアニメのキャラクターで、本物の人ではなく、個別メッセージも送りません。\n• 18歳未満の方とログインしていないゲストは、用意された質問で Chip にゲームのことを聞きます。ゲーム検索に入力した文字は Game9K のサーバーだけで読み取り、外部には送りません。\n• 人と人のチャットや個別メッセージはありません。\n• カードゲーム、ギャンブル、ガチャはありません。18歳未満と申告した方は、1ゲーム60分まで、1日180分までです。\n今日の記事：{title} – {link}",
+    "news.intro.7":
+        "「{game}」：{line}タップですぐ遊べます 👉 {link}",
 };
 
 export default ja;

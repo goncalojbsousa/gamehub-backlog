@@ -56,6 +56,11 @@ const article: NewsArticle = {
         who: 'Hợp nhất với các bạn học hoá lớp 11, 12, và bất cứ ai thích lắp ghép.',
         time: 'Khoảng 10–15 phút một mẻ. Game tự lưu trên máy, nghỉ lúc nào cũng được.',
         dare: 'Chip nối được mùi chuối chín chỉ bằng carbon, hydrogen và oxygen. Bạn thử xem!',
+        share: {
+            question: 'Mùi chuối chín được ghép từ những nguyên tử nào',
+            topic: 'chất hữu cơ và polymer',
+            subject: 'Hoá học',
+        },
         note: 'Các chất trong game chỉ để hiểu cấu tạo, không phải cách pha chế. Không ngửi, không trộn hoá chất, không làm thử ở nhà.',
     },
     en: {
@@ -90,6 +95,11 @@ const article: NewsArticle = {
         who: 'Best for students of organic chemistry, and anyone who loves building.',
         time: 'About 10–15 minutes a batch. The game saves on your device, so pause whenever you like.',
         dare: 'Chip built the smell of ripe bananas from carbon, hydrogen and oxygen. Try it!',
+        share: {
+            question: 'Which atoms make the smell of ripe bananas',
+            topic: 'organic compounds and polymers',
+            subject: 'chemistry',
+        },
         note: 'The compounds are only there to understand structure, not to be mixed for real. Never smell or mix chemicals, and do not try this at home.',
     },
     cards: {

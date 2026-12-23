@@ -57,6 +57,11 @@ const article: NewsArticle = {
         who: 'Bạn nhỏ đã biết đếm tới 9 chơi được mức Dễ. Người thích suy luận có mức Rất khó.',
         time: 'Dễ thì vài phút, Rất khó có khi nửa tiếng. Đề đang giải dở chưa lưu lại được.',
         dare: 'Chip vừa xong một đề mức Vừa, không lỗi nào. Bạn thử một đề không cần gợi ý nhé?',
+        share: {
+            question: 'Bạn có giải được một đề Sudoku mà không cần đoán không',
+            topic: 'cách suy luận bằng cách loại trừ',
+            subject: 'Toán',
+        },
     },
     en: {
         title: 'Sudoku in 4 levels: find the square with only one answer',
@@ -91,6 +96,11 @@ const article: NewsArticle = {
         who: 'Children who can count to 9 can play Easy. Lovers of logic have Very hard.',
         time: 'Easy takes a few minutes, Very hard perhaps half an hour. An unfinished puzzle is not saved.',
         dare: 'I just finished a Medium puzzle without a mistake. Will you try one without hints?',
+        share: {
+            question: 'Can you solve a Sudoku without guessing',
+            topic: 'reasoning by elimination',
+            subject: 'maths',
+        },
     },
     cards: {
         zh: '四个难度，道道可以推理解开。和 Chip 一起找出只有一个答案的格子。',
