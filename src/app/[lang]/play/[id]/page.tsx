@@ -7,7 +7,8 @@ import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
 import { GuideInvite } from '@/src/components/news/guide-invite';
 import { NewsStrip } from '@/src/components/news/news-strip';
-import { HealthGames, healthGames } from '@/src/components/play/health-games';
+import { EducationGames } from '@/src/components/play/education-games';
+import { educationGames } from '@/src/lib/shelves/education';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -148,13 +149,11 @@ export default async function PlayGamePage({ params }: PageProps) {
         .map((g) => ({ id: g.id, title: g.title, image: g.image, url: g.url, ...(g.studio ? { studio: g.studio } : {}), age: minAge(g, ratings[g.id]), ...(blockedForMinors(g.url) ? { tp: true } : {}) }));
 
     // Bảng xếp hạng only for games with real scores (own games, SDK games); cached 10 minutes.
-    const [credit, boards] = await Promise.all([gameCredit(id), scoreGames()]);
+    const [credit, boards, education] = await Promise.all([gameCredit(id), scoreGames(), educationGames()]);
     const genre = genreOf(game.category, locale);
     // Own games: the summary in English on /en, in Vietnamese elsewhere.
     const told = inLocale(game, locale);
     const at = (path: string) => localePath(path, locale);
-    // Hidden games and games for older players are already out of `others`.
-    const health = healthGames(game.id).filter((g) => others.some((o) => o.id === g.id));
     return (
         <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: gameJsonLd(told, age, genre, locale) }} />
@@ -178,7 +177,7 @@ export default async function PlayGamePage({ params }: PageProps) {
                 credit={credit}
                 age={age}
                 board={boards[game.id] ?? null}
-                health={<HealthGames games={health} locale={locale} />}
+                education={<EducationGames games={education} current={game.id} locale={locale} />}
                 news={<NewsStrip gameId={game.id} locale={locale} />}
                 guide={<GuideInvite gameId={game.id} locale={locale} />}
                 notes={

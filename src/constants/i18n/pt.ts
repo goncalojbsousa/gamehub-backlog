@@ -2298,7 +2298,7 @@ const pt: Catalogue = {
     "about.reason3Title":
         "Chip mostra o caminho",
     "about.reason3Text":
-        "A raposa Chip acompanha você nos jogos de ciência e escreve guias de como jogar em \"Notícias do Chip\".",
+        "A raposa Chip acompanha você nos jogos de ciência e escreve guias de como jogar em \"Artigos do Chip\".",
     "about.reason4Title":
         "Vietnamita primeiro, um toque para jogar",
     "about.reason4Text":
@@ -6571,9 +6571,9 @@ const pt: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip e a patrulha das células",
     "nav.chip.news":
-        "Notícias do Chip",
+        "Artigos do Chip",
     "seo.news.title":
-        "Notícias do Chip: guias e dicas de jogos",
+        "Artigos do Chip: guias e dicas de jogos",
     "seo.news.description":
         "Chip explica como jogar os jogos próprios do Game9K, ganhar todas as estrelas e a ciência real por trás: células, química, arroz, coração e cérebro.",
     "news.intro":
@@ -6636,10 +6636,32 @@ const pt: Catalogue = {
         "Chip, detetive do rio",
     "owngame.g9k-chip-runner.title":
         "Chip explora o corpo",
-    "play.health":
-        "Jogos de saúde",
-    "play.healthLine":
-        "Jogue e explore o seu corpo com Chip.",
+    "edu.title":
+        "Jogos educativos",
+    "edu.line":
+        "Jogue e aprenda sobre o corpo, a natureza e os números.",
+    "edu.subjects":
+        "Escolha uma matéria",
+    "edu.all":
+        "Todos",
+    "edu.seeAll":
+        "Ver todos os jogos educativos",
+    "edu.subject.health":
+        "Saúde",
+    "edu.subject.chemistry":
+        "Química",
+    "edu.subject.biology":
+        "Biologia",
+    "edu.subject.math":
+        "Matemática",
+    "edu.astronomy":
+        "Astronomia",
+    "edu.healthNote":
+        "Os jogos trazem conhecimentos gerais, não conselhos médicos.",
+    "seo.education.description":
+        "Jogos educativos grátis no navegador: corpo humano, química, biologia e matemática. Sem instalar nada.",
+    "edu.chip":
+        "Educativos",
 };
 
 export default pt;

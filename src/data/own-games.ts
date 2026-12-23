@@ -452,17 +452,6 @@ export function isOwnGame(id: string): boolean {
     return OWN_IDS.has(id);
 }
 
-/** "Game sức khoẻ" beside a game: the own games about the body, in the order they are offered. */
-export const HEALTH_GAMES: readonly string[] = [
-    'g9k-chip-runner',
-    'g9k-heart-beat',
-    'g9k-meal-journey',
-    'g9k-immune-team',
-    'g9k-organ-tank',
-    'g9k-cell-patrol',
-    'g9k-nerve-path',
-];
-
 /** Skills of our own games: the fallback shelves use it when the database is away. */
 export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]>> = {
     'g9k-lat-the': ['MEMORY'],

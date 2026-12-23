@@ -2298,7 +2298,7 @@ const en: Catalogue = {
     "about.reason3Title":
         "Chip leads the way",
     "about.reason3Text":
-        "Chip the fox goes with you through the science games and writes how-to-play guides in Chip’s News.",
+        "Chip the fox goes with you through the science games and writes how-to-play guides in News.",
     "about.reason4Title":
         "Vietnamese first, one tap to play",
     "about.reason4Text":
@@ -6571,9 +6571,9 @@ const en: Catalogue = {
     "owngame.g9k-cell-patrol.title":
         "Chip and the Cell Patrol",
     "nav.chip.news":
-        "Chip’s News",
+        "News",
     "seo.news.title":
-        "Chip’s News: game guides and tips",
+        "News: game guides and tips from Chip",
     "seo.news.description":
         "Chip explains how to play Game9K’s own games, how to get every star and what is true behind them: cells, chemistry, rice, heart and brain. Read, then play.",
     "news.intro":
@@ -6623,7 +6623,7 @@ const en: Catalogue = {
     "news.more":
         "More from Chip",
     "news.all":
-        "See all articles",
+        "All News",
     "news.english":
         "This article is written in Vietnamese and English.",
     "news.guide":
@@ -6636,10 +6636,32 @@ const en: Catalogue = {
         "Chip the River Detective",
     "owngame.g9k-chip-runner.title":
         "Chip Explores the Body",
-    "play.health":
-        "Health games",
-    "play.healthLine":
-        "Play and explore your body with Chip.",
+    "edu.title":
+        "Educational games",
+    "edu.line":
+        "Play and learn about the body, nature and numbers.",
+    "edu.subjects":
+        "Choose a subject",
+    "edu.all":
+        "All",
+    "edu.seeAll":
+        "See all educational games",
+    "edu.subject.health":
+        "Health",
+    "edu.subject.chemistry":
+        "Chemistry",
+    "edu.subject.biology":
+        "Biology",
+    "edu.subject.math":
+        "Math",
+    "edu.astronomy":
+        "Astronomy",
+    "edu.healthNote":
+        "These games share general knowledge, not medical advice.",
+    "seo.education.description":
+        "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
+    "edu.chip":
+        "Educational",
 };
 
 export default en;

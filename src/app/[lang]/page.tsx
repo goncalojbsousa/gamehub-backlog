@@ -10,6 +10,7 @@ import { playableGames } from "@/src/lib/catalog/studio";
 import { SHELF_MIN } from "@/src/lib/shelves/shared";
 import { SEASONAL_EVENTS } from "@/src/lib/events/seasonal";
 import { expertVerifiedSlugs } from "@/src/lib/expert/verified";
+import { educationGames } from "@/src/lib/shelves/education";
 import { verifiedRow } from "@/src/lib/shelves/verified";
 import { metadataFor, seoMetadata } from "@/src/lib/seo/meta";
 import { HomeJamCard } from "@/src/components/jams/home-jam-card";
@@ -30,7 +31,7 @@ export const revalidate = 600;
 export default async function Home({ params }: { params: Promise<{ lang?: string }> }) {
   const locale = langParam(await params);
   // Without a known age (D3) the home leaves out 18+ games.
-  const [allShelves, hidden, ratings, games, verified, speed] = await Promise.all([
+  const [allShelves, hidden, ratings, games, verified, speed, education] = await Promise.all([
     homeShelves(PROMOTED_AGE),
     hiddenSlugs(),
     ageRatings(),
@@ -38,6 +39,7 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
     // S5 · S4's cached read; a failure answers [] (no row, no marks).
     expertVerifiedSlugs().catch(() => [] as string[]),
     loadSpeed(),
+    educationGames(),
   ]);
   // Doc 80: which games are light, for the browser to use on a light device (the page is the same for everyone).
   const fit = withFit(speed);
@@ -74,6 +76,7 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
       jamCard={<HomeJamCard locale={locale} />}
       verifiedSlugs={verified}
       verifiedGames={verifiedGames}
+      education={education}
     />
     </>
   );
