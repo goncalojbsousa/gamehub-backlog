@@ -36,7 +36,8 @@ async function open(browser, base, route, [w, h], dark, done, percent, over = {}
     const errors = [];
     // WebKit reports a fetch cut short by the reload below as "… due to access control checks"; the app
     // catches it, and the phone tests filter it the same way (tests/mobile/mobile.test.mjs).
-    const cutByNavigation = /localhost:\d+\/api\/((player|chip)\/\S+|daily|journey) due to access control checks/;
+    // Next's own page prefetches (?_rsc=) are cut the same way (WebKit on CI, 23/12/2026).
+    const cutByNavigation = /localhost:\d+\/(api\/((player|chip)\/\S+|daily|journey)|\S*\?_rsc=\S+) due to access control checks/;
     page.on('pageerror', (e) => {
         if (!cutByNavigation.test(e.message)) errors.push(e.message);
     });
