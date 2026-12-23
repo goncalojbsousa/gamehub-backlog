@@ -12,7 +12,7 @@ Chữ trên trang nằm ở khoá `about.reason1Title` … `about.reason10Text` 
 |---|---|---|
 | 1 | Game khoa học vui, công khai nguồn | 13 game trong `src/data/own-games.ts`: `g9k-pond-drop`, `g9k-leaf-cell`, `g9k-molecule-lab`, `g9k-nerve-path`, `g9k-heart-beat`, `g9k-rice-field`, `g9k-pea-garden`, `g9k-meal-journey`, `g9k-carbon-chain`, `g9k-immune-team`, `g9k-organ-tank`, `g9k-cell-patrol`, `g9k-chip-runner`. `g9k-river-detective` là câu đố suy luận nên không đếm. Nguồn: tài liệu 74b, 81b–86b, 87 (mục 5), 88b–91b, 93b trong repo công khai |
 | 2 | Tiến sĩ ký mới có nhãn, công khai cả lỗi sai | `showsLabel` trong `src/lib/expert/knowledge-rules.ts`, nhãn ghi lĩnh vực của người ký: `src/lib/expert/knowledge-checked.ts` ([tài liệu 76](76-nhan-kiem-chung-kien-thuc.md)). Số câu phải sửa: 9 trên 13 game (tài liệu 74b, 81b–86b, 87, 88b). Ngày 23/12/2026 `/games?shelf=fact-checked` trên game9k.com chuyển về `/play`, tức chưa game nào có nhãn |
-| 3 | Chip dẫn đường | Chip có mặt trong cả 13 game ở `public/g/` |
+| 3 | Chip dẫn đường | Chip có mặt trong cả 13 game ở `public/g/`; hướng dẫn chơi ở `/news` (`src/data/news/`, [tài liệu 94](94-tin-cua-chip.md)) |
 | 4 | Tiếng Việt, mở là chơi | `src/constants/i18n/` (12 ngôn ngữ); chơi không cần tài khoản. Tài liệu ghi bài trong chương trình cho 8 game: 81–88 |
 | 5 | Cả nhà cùng chơi | Nhóm gia đình ([tài liệu 06](06-nhom-gia-dinh.md)); `/api/family/gifts`, `src/components/home/family-inbox.tsx`; không có chat |
 | 6 | Cha mẹ yên tâm | `GAME_LIMIT_MS`, `DAY_LIMIT_MS` trong `src/lib/player/age.ts`; `isProfilePublic` mặc định tắt; `src/data/age-ratings.ts` |
@@ -27,7 +27,7 @@ Chủ dự án duyệt các chỗ sửa này ngày 23/12/2026.
 
 - **Điều 1:** trang ghi "hơn 12 game" theo lời chủ dự án khi duyệt; số đếm hiện tại là 13 (Chip Khám Phá Cơ Thể vừa gộp). Bỏ "có nguồn cho từng câu": chỉ một số game hiện nguồn ngay trong game, và tài liệu nguồn còn câu "Chưa tra" hoặc "Chưa có nguồn".
 - **Điều 2:** bỏ "Tiến sĩ kiểm" ở tiêu đề vì chưa tiến sĩ nào kiểm. Bỏ "tự rà từng câu": phần rà do AI làm, thường chỉ các câu chính, và chưa làm cho 4 game (tài liệu 89, 90, 91, 93). Bỏ "đúng chuyên môn" vì code không chặn tiến sĩ khác ngành, chỉ hiện lĩnh vực của người ký. Tên nhãn lấy theo khoá `kc.badge.title` ở từng ngôn ngữ (tiếng Anh: "Fact-checked").
-- **Điều 3:** chưa nhắc hướng dẫn chơi trong Tin của Chip vì PR #333 chưa gộp. Gộp rồi thì thêm lại.
+- **Điều 3:** thêm lại Tin của Chip ngày 23/12/2026, sau khi PR #333 gộp. Trang ghi "viết hướng dẫn chơi", chưa ghi "từng game": lúc này mới 2 trên 13 game khoa học có bài đã đăng (Chip Ghép Phân Tử, Chip Và Đội Bạch Cầu), 10 bài còn `draft: true`, Chip Khám Phá Cơ Thể chưa có bài. Đủ 13 bài đã đăng thì đổi thành "từng game" được. Tên lấy theo khoá `nav.chip.news`.
 - **Điều 4:** "nhiều game khoa học bám chương trình học", không nói chung mọi kiến thức.
 
 Nhãn ở điều 2 tự tắt khi đổi bản với game nhà làm và game studio; game ở trang ngoài thì ADMIN phải bấm "Bản mới, cần xác nhận lại" (tài liệu 76, mục 4).
