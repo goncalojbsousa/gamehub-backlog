@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { ownGames } from '../../src/data/own-games';
 import { playComboGames } from '../../src/data/playcombo-games';
 import { buildFamilyRows } from '../../src/lib/shelves/family';
-import { OWN_TOGETHER_IDS, TOGETHER_IDS } from '../../src/lib/shelves/lobby';
+import { OWN_TOGETHER_IDS, OWNER_TOGETHER_IDS, TOGETHER_IDS } from '../../src/lib/shelves/lobby';
 import { answerQuestion } from '../../src/lib/search/finder';
 import { searchArcadeGames } from '../../src/lib/searchArcade';
 
@@ -43,7 +43,7 @@ test('every own game promised for two has the mode in its code and says so in it
 });
 
 /** Kept for two by the owner (23/12/2026), though their makers only speak of an AI opponent. */
-const OWNER_KEEPS = ['checkers-legend', 'chess-master-3d'];
+const OWNER_KEEPS = OWNER_TOGETHER_IDS;
 
 test('a publisher’s game is on the list when its maker speaks of a second person, or the owner keeps it', () => {
     for (const id of OWNER_KEEPS) assert.ok(TOGETHER_IDS.includes(id), id);
@@ -58,7 +58,8 @@ test('/family: the play-together row holds every own game for two, and only game
     const row = buildFamilyRows().find((r) => r.id === 'together')!;
     const ids = row.games.map((g) => g.id);
     for (const id of OWN_TOGETHER_IDS) assert.ok(ids.includes(id), id);
-    for (const id of OWNER_KEEPS) assert.ok(ids.includes(id), id);
+    assert.deepEqual(OWNER_KEEPS, ['checkers-legend', 'chess-master-3d']);
+    for (const id of OWNER_KEEPS) assert.ok(ids.slice(0, 10).includes(id), `${id}: a small laptop shows ten cards`);
     for (const id of ids) assert.ok([...OWN_TOGETHER_IDS, ...TOGETHER_IDS].includes(id), id);
 });
 

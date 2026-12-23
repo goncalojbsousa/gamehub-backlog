@@ -34,6 +34,9 @@ export const TOGETHER_IDS = [
     'block-vs-block-ii', 'archery-king', 'racing-ball-3d', 'head-soccer-2023', 'j6t3h3sw8', '81lzoewoz', '12-minibattles-two-players',
 ];
 
+/** The two above that the owner keeps: /family shows them early, inside the two rows a laptop has room for. */
+export const OWNER_TOGETHER_IDS = ['checkers-legend', 'chess-master-3d'];
+
 /**
  * Game9K's own games with a real mode for two on one device (docs 97 and 98), best for a family first.
  * tests/player/two-players.test.ts checks that each one has the mode in its code: add a game here
