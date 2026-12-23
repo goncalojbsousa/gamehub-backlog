@@ -2557,3 +2557,21 @@ model JamPair {
   @@index([entry1Id, entry2Id], name: "idx_jam_pair_entry1")
   @@index([entry2Id], name: "idx_jam_pair_entry2")
 }
+
+/// Tài liệu 96: số liệu Google Search Console của từng bài /news/* theo ngày, ghi bởi /api/cron/nightly.
+/// query = '' là dòng tổng của địa chỉ trong ngày; đừng cộng nó với các dòng từ khoá.
+model SearchConsoleDay {
+  day         DateTime @db.Date // ngày theo giờ Thái Bình Dương (Google)
+  url         String   @db.VarChar(200)
+  query       String   @default("") @db.VarChar(200)
+  slug        String   @db.VarChar(120)
+  lang        String   @db.VarChar(5)
+  impressions Int
+  clicks      Int
+  ctr         Float
+  position    Float
+  fetchedAt   DateTime @default(now()) @db.Timestamptz
+
+  @@id([day, url, query])
+  @@index([slug, day], name: "idx_search_console_day_slug")
+}

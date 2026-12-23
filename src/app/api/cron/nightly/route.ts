@@ -3,6 +3,8 @@ import { timingSafeEqual } from 'node:crypto';
 import { revalidateTag } from 'next/cache';
 import { prisma } from '@/src/lib/prisma';
 import { runNightlyLinkCheck, type LinkRunSummary } from '@/src/lib/link-health/server';
+import { syncSearchConsole, type GscSync } from '@/src/lib/admin/share-seo/gsc-store';
+import { GscError } from '@/src/lib/admin/share-seo/gsc';
 import { purgeOldNotes } from '@/src/lib/game-voice/notes';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
 
@@ -15,7 +17,7 @@ export const maxDuration = 60;
  * Vercel sends `Authorization: Bearer $CRON_SECRET`. Without CRON_SECRET set
  * the route refuses every call, so it is never open by accident. The work runs
  * in app_private.nightly: skill scores (B2), quality Q (A2/E3) and, on
- * Mondays, cleanup of idle guests. Then the game link check (doc 33) uses
+ * Mondays, cleanup of idle guests. Then Google Search Console (doc 96) and the game link check (doc 33) uses
  * the time left: a few hundred embeds a night, the whole catalogue in a week.
  */
 export async function GET(request: Request) {
@@ -44,6 +46,17 @@ export async function GET(request: Request) {
         console.error('[cron/nightly] game notes purge failed', error);
     }
 
+    // Doc 96: Google Search Console numbers of the articles; skipped without a key. At most 15 seconds.
+    let search: GscSync | { error: string };
+    try {
+        search = await syncSearchConsole();
+        console.info('[cron/nightly] search console', search);
+    } catch (error) {
+        // A GscError is a safe word such as query_http_403; it never carries the key or Google's answer.
+        search = { error: error instanceof GscError ? error.message : 'search_console_failed' };
+        console.error('[cron/nightly] search console failed', error instanceof GscError ? error.message : error);
+    }
+
     // The link check never blocks the scores above, and their failure does not stop it.
     let links: LinkRunSummary | { error: string } | null = null;
     try {
@@ -55,8 +68,8 @@ export async function GET(request: Request) {
         links = { error: 'link_check_failed' };
     }
 
-    if (!result) return NextResponse.json({ ok: false, error: 'nightly_failed', links }, { status: 500 });
-    return NextResponse.json({ ok: true, ...result, notes, links, ms: Date.now() - started });
+    if (!result) return NextResponse.json({ ok: false, error: 'nightly_failed', search, links }, { status: 500 });
+    return NextResponse.json({ ok: true, ...result, notes, search, links, ms: Date.now() - started });
 }
 
 /** Seconds kept free at the end for recording the results and answering. */
