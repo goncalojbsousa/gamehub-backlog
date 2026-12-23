@@ -39,8 +39,12 @@ test('every own game promised for two has the mode in its code and says so in it
     }
 });
 
-test('a publisher’s game is on the list only when its maker speaks of a second person', () => {
-    for (const id of TOGETHER_IDS) {
+/** Kept for two by the owner (23/12/2026), though their makers only speak of an AI opponent. */
+const OWNER_KEEPS = ['checkers-legend', 'chess-master-3d'];
+
+test('a publisher’s game is on the list when its maker speaks of a second person, or the owner keeps it', () => {
+    for (const id of OWNER_KEEPS) assert.ok(TOGETHER_IDS.includes(id), id);
+    for (const id of TOGETHER_IDS.filter((x) => !OWNER_KEEPS.includes(x))) {
         const g = playComboGames.find((x) => x.id === id);
         assert.ok(g, id);
         assert.match(`${g.title} ${g.description}`, /friend|two[- ]player|two players/i, id);
@@ -51,6 +55,7 @@ test('/family: the play-together row holds all eight own games, and only games f
     const row = buildFamilyRows().find((r) => r.id === 'together')!;
     const ids = row.games.map((g) => g.id);
     for (const id of OWN_TOGETHER_IDS) assert.ok(ids.includes(id), id);
+    for (const id of OWNER_KEEPS) assert.ok(ids.includes(id), id);
     for (const id of ids) assert.ok([...OWN_TOGETHER_IDS, ...TOGETHER_IDS].includes(id), id);
 });
 
@@ -60,7 +65,7 @@ test('the finder’s "two on one device" keeps every own game for two and shows 
     assert.ok(picks.some((id) => TOGETHER_IDS.includes(id)), picks.join());
     const found = searchArcadeGames('hai người').map((g) => g.id);
     for (const id of OWN_TOGETHER_IDS) assert.ok(found.includes(id), id);
-    assert.ok(!picks.includes('g9k-co-vua-thang-dau') && !found.includes('chess-master-3d'));
+    assert.ok(!picks.includes('g9k-co-vua-thang-dau'));
 });
 
 test('the three games load the shared part before their own script', () => {

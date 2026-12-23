@@ -27,10 +27,10 @@ const BILLBOARD_POOL = 60;
 
 /**
  * Two people on one device, as the makers describe their games: a parent and a child, or two friends.
- * Checkers Legend and Chess Master 3D left the list on 23/12/2026: their makers only speak of an AI opponent.
+ * Checkers Legend and Chess Master 3D: their makers only speak of an AI opponent; the owner keeps them here (23/12/2026).
  */
 export const TOGETHER_IDS = [
-    'ludo-legend', 'snakes-and-ladders', 'master-checkers',
+    'ludo-legend', 'checkers-legend', 'snakes-and-ladders', 'master-checkers', 'chess-master-3d',
     'block-vs-block-ii', 'archery-king', 'racing-ball-3d', 'head-soccer-2023', 'j6t3h3sw8', '81lzoewoz', '12-minibattles-two-players',
 ];
 

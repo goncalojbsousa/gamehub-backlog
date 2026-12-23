@@ -28,7 +28,7 @@ Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-cho
 ## Hàng chơi đôi và bộ lọc
 
 - `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 8 game: ba game ở trên, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Khám Phá Cơ Thể.
-- Bỏ **Checkers Legend** và **Chess Master 3D** khỏi `TOGETHER_IDS`, vì mô tả của nhà phát hành chỉ nói đấu với AI. Hàng chơi đôi ở trang chủ dùng chung danh sách này.
+- **Checkers Legend** và **Chess Master 3D** ở lại `TOGETHER_IDS` theo quyết định của chủ dự án (23/12/2026), dù mô tả của nhà phát hành chỉ nói đấu với AI.
 - Game của nhà phát hành còn lại mới được xét theo mô tả của họ, chưa chơi thử từng game.
 
 ## Tệp
