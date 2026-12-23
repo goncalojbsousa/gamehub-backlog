@@ -12,6 +12,12 @@ const ARTICLE = '/news/molecule-lab-guide';
 const GAME = '/play/g9k-molecule-lab';
 /** The article's number, as newsNumber() in src/lib/news/articles.ts. */
 const numberOf = (at) => [...at.replace('/news/', '')].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0, 0x811c9dc5);
+/**
+ * WebKit reports a fetch cut short by a page change as a page error "… due to access control checks",
+ * though the app catches it; mobile.test.mjs filters the same way. Only the guest's register and sync calls.
+ */
+const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
+const real = (errors) => errors.filter((e) => !cutByNavigation.test(e));
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const small = (page) =>
     page.evaluate(() =>
@@ -44,7 +50,7 @@ for (const engine of ENGINES) {
                 assert.equal(await plays.count(), 3, 'play at the top, after the steps and at the end');
                 const box = await plays.first().boundingBox();
                 assert.ok(box.y + box.height <= (await page.evaluate(() => window.innerHeight)), `${phone.name}: "Chơi ngay" on the first screen (${Math.round(box.y + box.height)}px)`);
-                assert.deepEqual(errors, [], `${phone.name}: page errors`);
+                assert.deepEqual(real(errors), [], `${phone.name}: page errors`);
                 await context.close();
             }
         } finally {
@@ -83,7 +89,7 @@ for (const engine of ENGINES) {
             await page.keyboard.press('Escape');
             await sheet.waitFor({ state: 'detached' });
             assert.deepEqual(outside, [], 'no outside script');
-            assert.deepEqual(errors, []);
+            assert.deepEqual(real(errors), []);
             await context.close();
         } finally {
             await browser.close();
@@ -123,7 +129,7 @@ for (const engine of ENGINES) {
             assert.ok((await sideways(page)) <= 1);
             await open(page, '/play/g9k-sudoku');
             assert.equal(await page.getByTestId('game-guide').count(), 0);
-            assert.deepEqual(errors, []);
+            assert.deepEqual(real(errors), []);
             await context.close();
         } finally {
             await browser.close();
