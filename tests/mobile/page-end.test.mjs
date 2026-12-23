@@ -60,7 +60,7 @@ for (const engine of ENGINES) {
                 assert.ok(links.length >= 5);
                 assert.ok(!links.some((l) => l.href === GAME), 'not the game on the page');
                 assert.ok(links.every((l) => l.h >= 44));
-                const like = await page.locator('section[aria-labelledby=more-like-title]').boundingBox();
+                const like = await page.locator('section[aria-labelledby=more-like-title]:visible').boundingBox();
                 const box = await edu.boundingBox();
                 const gap = box.y - (like.y + like.height);
                 assert.ok(gap >= 0 && gap < 60, `${phone.name}: right under "Game giống thế này" (${gap}px)`);
@@ -177,7 +177,8 @@ test('1440: the learning games stand in the side column of the game page', async
         await shown(page, 'education-games').waitFor();
         const edu = shown(page, 'education-games');
         assert.equal(await edu.count(), 1);
-        const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]').boundingBox()];
+        // Only the one on the screen: while the page streams in, a hidden copy may still wait to be put in place.
+        const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]:visible').boundingBox()];
         assert.ok(box.x >= like.x + like.width, 'beside "Game giống thế này", on the right');
         assert.ok(box.width < 400);
         assert.ok((await sideways(page)) <= 1);

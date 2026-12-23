@@ -89,6 +89,7 @@ for (const engine of ENGINES) {
                     await page.getByRole('dialog').getByRole('button', { name: 'Mời ra' }).click();
                     await page.getByText(`${nickname} đã ra khỏi nhóm.`).waitFor();
                     assert.deepEqual(removed, [playerId]);
+                    await button.waitFor({ state: 'detached' }); // the message comes first, the list is drawn again right after
                     assert.equal(await button.count(), 0);
                     await shot('done');
                     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 1);
