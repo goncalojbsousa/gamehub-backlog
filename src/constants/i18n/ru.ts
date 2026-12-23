@@ -6732,6 +6732,10 @@ const ru: Catalogue = {
         "Музыка",
     "owngame.g9k-winter-bells.title":
         "Chip звонит в зимние колокольчики",
+    "owngame.g9k-english-hunt.title":
+        "Chip ищет по-английски",
+    "edu.subject.language":
+        "Языки",
     "owngame.g9k-earth-pin.title":
         "Chip ставит метки на Земле",
     "edu.subject.geography":

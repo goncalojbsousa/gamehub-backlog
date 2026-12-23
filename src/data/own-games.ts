@@ -54,6 +54,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
  * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md),
  * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
+ * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md).
  */
 export const ownGames: OwnGame[] = [
@@ -429,6 +430,15 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
+        id: 'g9k-english-hunt',
+        title: 'Chip Tìm Đồ Bằng Tiếng Anh',
+        url: '/g/english-hunt/index.html',
+        image: '/g/covers/english-hunt.png',
+        description: 'Nghe Chip đọc tiếng Anh rồi chạm đúng món đồ trong tranh: căn bếp, lớp học, công viên, chợ quê, phòng ngủ, bãi biển. Đi từ một từ, tới cụm từ, rồi cả câu ngắn. Có sổ từ kèm phiên âm và tranh mới mỗi ngày.',
+        searchEn: 'Hidden object game to learn English words, vocabulary and listening for kids.',
+        category: 'quiz',
+    },
+    {
         id: 'g9k-earth-pin',
         title: 'Chip Thả Ghim Trái Đất',
         url: '/g/earth-pin/index.html',
@@ -507,6 +517,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-animal-guess': ['LOGIC', 'MEMORY'],
     'g9k-music-hall': ['REFLEX', 'MEMORY'],
     'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
+    'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
 };
 

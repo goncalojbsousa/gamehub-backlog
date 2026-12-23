@@ -6732,6 +6732,10 @@ const pt: Catalogue = {
         "Música",
     "owngame.g9k-winter-bells.title":
         "Chip toca os sinos de inverno",
+    "owngame.g9k-english-hunt.title":
+        "Chip procura em inglês",
+    "edu.subject.language":
+        "Línguas",
     "owngame.g9k-earth-pin.title":
         "Chip marca o planeta",
     "edu.subject.geography":

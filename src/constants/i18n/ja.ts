@@ -6732,6 +6732,10 @@ const ja: Catalogue = {
         "音楽",
     "owngame.g9k-winter-bells.title":
         "Chip と冬の夜のベル",
+    "owngame.g9k-english-hunt.title":
+        "Chip の英語さがし",
+    "edu.subject.language":
+        "外国語",
     "owngame.g9k-earth-pin.title":
         "Chip の地球ピン",
     "edu.subject.geography":

@@ -37,6 +37,7 @@ const it: FamilyCopy = {
         'family.only_adult': 'Questa persona non ha indicato l’anno di nascita, oppure ha meno di 18 anni.',
         'family.only_child': 'Serve solo agli account di minori di 18 anni.',
         'family.no_game': 'Questo gioco non è più giocabile.',
+        'family.dice_game': 'I giochi di dadi non si possono inviare in regalo.',
         'family.too_old': 'Questa persona è troppo giovane per questo gioco.',
         'friends.slow_down': 'Oggi hai inviato 20 giochi. Potrai inviarne altri domani.',
     },

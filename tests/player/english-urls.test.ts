@@ -49,7 +49,6 @@ const APPROVED = new Set(
     runner sound
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pin coast ground fine places
-    river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
@@ -57,6 +56,7 @@ const APPROVED = new Set(
     heart beat music
     fair slice sheet
     hall songs synth
+    english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 

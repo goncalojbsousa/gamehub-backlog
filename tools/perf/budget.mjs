@@ -99,10 +99,12 @@ const BUDGETS = {
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // Raised 205 → 207 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Đội Bạch Cầu it measured just over 205.0 on CI (204.3 on a local build).
-    '/studio/page': 207,
+    // Raised 207 → 209 (23/12/2026), same reason as the home (own games' titles): 207.1 on a local build.
+    '/studio/page': 209,
     // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
     '/studio/starter-kit/page': 170,
-    '/gamification/page': 170,
+    // Raised 170 → 172 (23/12/2026), same reason as the home (own games' titles): 170.1 on a local build.
+    '/gamification/page': 172,
     '/(legal)/parents/page': 165,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
     '/support/page': 170,

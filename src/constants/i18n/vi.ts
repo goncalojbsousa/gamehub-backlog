@@ -6734,6 +6734,10 @@ const vi = {
         "Âm nhạc",
     "owngame.g9k-winter-bells.title":
         "Chip Rung Chuông Đêm Đông",
+    "owngame.g9k-english-hunt.title":
+        "Chip Tìm Đồ Bằng Tiếng Anh",
+    "edu.subject.language":
+        "Ngoại ngữ",
     "owngame.g9k-earth-pin.title":
         "Chip Thả Ghim Trái Đất",
     "edu.subject.geography":
