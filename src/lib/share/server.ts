@@ -7,7 +7,7 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
-import { chosenUsername } from '@/src/lib/auth/public-username';
+import { shareNickname } from '@/src/lib/auth/public-username';
 import { validRecapYear } from '@/src/lib/recap/window';
 import { sharedNews } from '@/src/lib/news/articles';
 import { shareableStage } from './journey';
@@ -111,7 +111,7 @@ export interface ShareView {
 export async function readShare(code: string): Promise<ShareView | null> {
     const link = await prisma.shareLink.findUnique({
         where: { code },
-        include: { creator: { select: { user: { select: { username: true, name: true } } } } },
+        include: { creator: { select: { user: { select: { username: true, name: true, birthYear: true } } } } },
     });
     if (!link) return null;
     const curation = link.gameSlug
@@ -124,7 +124,7 @@ export async function readShare(code: string): Promise<ShareView | null> {
         score: link.score === null ? null : Number(link.score),
         expiresAt: link.expiresAt?.toISOString() ?? null,
         expired: Boolean(link.expiresAt && link.expiresAt.getTime() < Date.now()),
-        nickname: chosenUsername(link.creator.user) ?? DEFAULT_NICKNAME,
+        nickname: shareNickname(link.creator.user) ?? DEFAULT_NICKNAME,
         scoreOrder: curation?.scoreOrder === 'ASC' ? 'ASC' : 'DESC',
     };
 }
@@ -198,7 +198,7 @@ export async function myChallenges(playerId: string, limit = 50): Promise<MyChal
         where: { playerId },
         orderBy: { lastAt: 'desc' },
         take: limit,
-        include: { shareLink: { include: { creator: { select: { user: { select: { username: true, name: true } } } } } } },
+        include: { shareLink: { include: { creator: { select: { user: { select: { username: true, name: true, birthYear: true } } } } } } },
     });
     const orders = new Map(
         (
@@ -225,7 +225,7 @@ export async function myChallenges(playerId: string, limit = 50): Promise<MyChal
                 score: Number(a.shareLink.score),
                 expiresAt: a.shareLink.expiresAt?.toISOString() ?? null,
                 myBest: a.bestScore === null ? null : Number(a.bestScore),
-                nickname: chosenUsername(a.shareLink.creator.user),
+                nickname: shareNickname(a.shareLink.creator.user),
                 scoreOrder: orders.get(a.shareLink.gameSlug!) === 'ASC' ? 'ASC' : 'DESC',
             })),
     };

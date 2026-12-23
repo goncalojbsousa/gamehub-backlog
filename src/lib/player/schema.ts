@@ -57,6 +57,8 @@ export type SyncEvent = z.infer<typeof syncEventSchema>;
 export const syncBodySchema = z.object({
     playerId: uuid,
     events: z.array(z.unknown()).max(MAX_BATCH),
+    /** The device's clock as it sends (skew.ts); older pages do not send it. */
+    sentAt: isoTime.optional().catch(undefined),
 });
 
 export const guestProofSchema = z.object({

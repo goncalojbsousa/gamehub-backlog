@@ -19,7 +19,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useJourney } from '@/src/components/journey/hub/use-journey';
 import { Vehicle } from '@/src/components/chip/vehicle';
 import { eventTitle } from '@/src/components/astro/labels';
-import { vnDayText } from '@/src/components/astro/countdown';
+import { vnDayText, weekText } from '@/src/components/astro/countdown';
 import { getMeta, readGameStat, setMeta } from '@/src/lib/player/record';
 import { vnDay } from '@/src/lib/player/ids';
 import { levelForXp, levelTitleKey } from '@/src/lib/gamification/rules';
@@ -50,7 +50,7 @@ const MAIN_BUTTON = `inline-flex min-h-11 w-full items-center justify-center rou
 /** After this long without the player's numbers, show the room as last seen instead of waiting. */
 const WAIT_MS = 8000;
 
-export type SkyEvent = Pick<AstroEvent, 'id' | 'kind' | 'planets' | 'at'>;
+export type SkyEvent = Pick<AstroEvent, 'id' | 'kind' | 'planets' | 'at' | 'week'>;
 
 const place = ([x, y, w, h]: readonly [number, number, number, number]): CSSProperties => ({
     left: `${(x / ROOM.w) * 100}%`,
@@ -337,7 +337,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                         )}
                                         <Opens c={c} p={shown} door={doorName(shown)} />
                                         {shown.id === 'telescope' && event ? (
-                                            <p className="mt-1 text-sm text-color_text">🔭 {fill(c.sky, { title: eventTitle(t, event), date: vnDayText(event.at, locale) })}</p>
+                                            <p className="mt-1 text-sm text-color_text">🔭 {fill(c.sky, { title: eventTitle(t, event), date: weekText(event, locale) ?? vnDayText(event.at, locale) })}</p>
                                         ) : null}
                                         {mended.has(shown.id) ? (
                                             <Link href={shown.id === 'telescope' && event ? `/events/sky/${event.id}` : shown.href} className={`${MAIN_BUTTON} mt-3`}>

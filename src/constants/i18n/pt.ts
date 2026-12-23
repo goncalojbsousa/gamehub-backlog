@@ -6752,6 +6752,10 @@ const pt: Catalogue = {
         "Chip e as fatias justas",
     "owngame.g9k-animal-guess.title":
         "Chip adivinha o animal",
+    "owngame.g9k-music-hall.title":
+        "O concerto do Chip",
+    "edu.subject.music":
+        "Música",
 };
 
 export default pt;
