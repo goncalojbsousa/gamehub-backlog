@@ -1,7 +1,6 @@
 import type { NewsArticle } from '@/src/lib/news/types';
 
 const article: NewsArticle = {
-    draft: true,
     game: 'g9k-organ-tank',
     topic: 'body',
     date: '2026-12-23T10:11',
@@ -14,6 +13,18 @@ const article: NewsArticle = {
             vi: 'Chip lái xe tăng trong màn dạ dày, chặn vi khuẩn ngay ở lối vào.',
             en: 'Chip’s tank in the stomach level, stopping bacteria right at the entrance.',
         },
+        {
+            from: 'docs/nghiep-vu/anh/organ-tank/guide-shield-1440x900.webp',
+            crop: [391, 330, 420],
+            vi: 'Một phế cầu bị khiên chặn đường, phải đứng lại gặm.',
+            en: 'A pneumococcus stopped by a shield has to stand and chew.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/organ-tank/guide-cilia-1440x900.webp',
+            crop: [270, 0, 900],
+            vi: 'Phổi tự vệ: lông mao quét cả đám ngược về cửa vào.',
+            en: 'The lungs defend themselves: cilia sweep the whole group back to the entrance.',
+        },
     ],
     vi: {
         title: 'Chip Và Xe Tăng Tí Hon: chặn đường, dựng khiên, giữ sáu cơ quan',
@@ -24,18 +35,18 @@ const article: NewsArticle = {
             'Xe không bao giờ hỏng. Kẹt bong bóng một giây rồi lại chạy tiếp.',
         ],
         steps: [
-            'Lái bốn hướng bằng cần tròn, W A S D hoặc phím mũi tên. Xe tự vào giữa đường nên rẽ rất dễ.',
+            'Chọn cơ quan rồi bấm "Chơi". Lái bốn hướng bằng cần tròn, W A S D hoặc phím mũi tên. Xe tự vào giữa đường nên rẽ rất dễ.',
             'Giữ nút ngôi sao (Space) để bắn. Con nào hết sức thì tan thành bong bóng.',
             'Bấm nút khiên (E) để dựng khiên chắn ngang ô phía trước. Bạn có 3 khiên, cứ 6 giây hồi một cái.',
-            'Bắn đủ 14 con thì bấm Q để cơ quan tự vệ.',
+            'Bắn đủ 14 con thì nút tự vệ sáng lên. Bấm nút đó (Q) để cơ quan tự lo.',
             'Cơ quan có 5 tim. Mỗi con lọt tới nơi mất 1 tim, cả đàn lớn mất 2.',
         ],
         tips: [
             'Đừng đuổi theo từng con. Đứng ở ngã ba gần cơ quan, bạn chặn được hai đường.',
-            'Dựng khiên ở lối bạn không đứng. Vi khuẩn phải gặm hết khiên mới đi tiếp.',
-            'Để dành nút tự vệ cho đàn lớn cuối màn.',
-            'Ở dạ dày, axit làm mọi con yếu đi, trừ H. pylori. Hãy tự tay lo cho bạn này.',
-            'Xong một cơ quan, mỗi tim còn lại được cộng 60 điểm, nên giữ tim có lợi hơn là bắn thêm.',
+            'Dựng khiên ngay trước mặt con đang đi tới. Nó đứng lại gặm khiên, còn bạn quay sang lo con khác.',
+            'Nút tự vệ đếm lại từ đầu ở mỗi cơ quan. Đông là dùng, đừng để dành sang màn sau.',
+            'Ở dạ dày, axit làm mọi con yếu đi, trừ H. pylori. Đàn lớn cuối màn lại đúng là H. pylori, nên hãy tự tay bắn.',
+            'Xong một cơ quan, mỗi tim còn lại được cộng 60 điểm, còn lọt một con là đứt luôn chuỗi điểm.',
         ],
         facts: [
             'Đường thở có một lớp nhầy giữ bụi và vi khuẩn. Lông mao quét lớp nhầy ấy ngược lên, đưa chúng ra khỏi phổi.',
@@ -57,18 +68,18 @@ const article: NewsArticle = {
             'The tank never breaks. Stuck in a bubble for a second, then off again.',
         ],
         steps: [
-            'Steer in four directions with the round stick, W A S D or the arrow keys. The tank lines itself up, so turning is easy.',
+            'Choose an organ and press Play. Steer in four directions with the round stick, W A S D or the arrow keys. The tank lines itself up, so turning is easy.',
             'Hold the star button (Space) to fire. A tired germ turns into bubbles.',
             'Press the shield button (E) to block the tile ahead. You have 3 shields, and one comes back every 6 seconds.',
-            'After 14 hits, press Q and the organ defends itself.',
-            'The organ has 5 hearts. One germ getting through costs 1, the big colony costs 2.',
+            'Pop 14 germs and the defence button lights up. Press it (Q) and the organ defends itself.',
+            'The organ has 5 hearts. One germ getting through costs 1, the big crowd costs 2.',
         ],
         tips: [
             'Do not chase every germ. Stand at a fork near the organ and you cover two roads.',
-            'Put shields on the road you are not standing on. Germs must chew through before moving on.',
-            'Save the organ’s own defence for the big colony at the end.',
-            'In the stomach, acid weakens everyone except H. pylori. Take care of that one yourself.',
-            'Each heart left adds 60 points when an organ is done, so protecting beats chasing.',
+            'Set a shield right in front of a germ on its way. It stops to chew, and you turn to the next one.',
+            'The defence button counts from zero again at every organ. Use it when it gets crowded, not later.',
+            'In the stomach, acid weakens everyone except H. pylori. The crowd at the end is H. pylori too, so shoot it yourself.',
+            'Each heart left adds 60 points when an organ is done, and one germ getting through also breaks your chain.',
         ],
         facts: [
             'Airways have a layer of mucus that traps dust and bacteria. Cilia sweep it upward and out of the lungs.',
