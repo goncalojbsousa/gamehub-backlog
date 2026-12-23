@@ -128,7 +128,7 @@ Một đối tượng JSON ở khoá `g9k_light_city_v1`: `{ v, stars, best, tow
 
 1. Chủ dự án duyệt ảnh.
 2. Nối "Chip mách" và `G9K.save` khi hai phần đó vào main.
-3. Game **chưa nằm trong kệ Game giáo dục**. Kệ có bốn môn, không môn nào hợp với năng lượng, và mỗi môn phải có ít nhất hai game. Môn Vật lý sẽ mở khi có game cầu hoặc game phóng tàu.
+3. Môn **Vật lý** vừa mở trong kệ Game giáo dục (`src/data/education.ts`) mới có một game này. Khi game cầu hoặc game phóng tàu vào kệ thì đưa mức tối thiểu trong `tests/player/page-end.test.ts` về lại 2 game.
 4. Vài bạn 10 tuổi trở lên chơi thử, nhất là màn 4 đến 6.
 5. Tiến sĩ xem mục 4, mở bản gốc IPCC, IRENA, EIA.
 6. Áp migration sau khi gộp.

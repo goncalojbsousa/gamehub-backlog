@@ -6712,6 +6712,8 @@ const vi = {
         "{game}: {line} Bấm là chơi 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip Thắp Sáng Thành Phố",
+    "edu.subject.physics":
+        "Vật lý",
 };
 
 export type TranslationKey = keyof typeof vi;

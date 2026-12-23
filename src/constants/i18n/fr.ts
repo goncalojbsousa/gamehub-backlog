@@ -6710,6 +6710,8 @@ const fr: Catalogue = {
         "{game} : {line} Touche et joue 👉 {link}",
     "owngame.g9k-light-city.title":
         "Chip illumine la ville",
+    "edu.subject.physics":
+        "Physique",
 };
 
 export default fr;
