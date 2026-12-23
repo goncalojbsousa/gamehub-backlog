@@ -12,6 +12,7 @@ import { commitLink, getOrCreateGuest, signOutDevice } from '../../src/lib/playe
 import { parseSdkMessage } from '../../src/lib/player/playSession';
 import { keepSave, openSave, pushAll, pushSave, readSave } from '../../src/lib/saves/device';
 import { createSaveLink } from '../../src/lib/saves/link';
+import { answerSaves } from '../../src/lib/studio/preview';
 import { MAX_SAVE_BYTES, goodState, mergeSave, type GameSave } from '../../src/lib/saves/rules';
 import type { ActiveIdentity } from '../../src/lib/player/types';
 
@@ -206,6 +207,12 @@ test('a page that cannot keep anything, and a game opened on its own: localStora
         assert.equal((await a.load({ old: 'old', ...far })).level, 2); a.save({ level: 3 }); assert.equal(m.storage.get('old'), '{"level":3}');
         a.save({ level: 0 }, { restart: true }); assert.deepEqual(await a.restore(), { level: 3 }); assert.equal(m.storage.get('old'), '{"level":3}');
     }
+});
+
+test('the studio testers keep nothing and say so at once', () => {
+    const said: unknown[] = [], source = { postMessage: (m: unknown) => said.push(m) } as unknown as Window;
+    for (const data of [{ type: 'g9k:save' }, null, 'x', { type: 'g9k:load' }]) answerSaves({ data, source });
+    assert.deepEqual(said, [{ type: 'g9k:loaded', kept: false, state: null, previous: false }]);
 });
 
 test('one game never reaches the save of another, whatever it sends', async () => {

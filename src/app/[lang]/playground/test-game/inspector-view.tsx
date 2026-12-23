@@ -14,7 +14,7 @@ import { TESTED_KEY, gameUrl, inspect, readFrameEvent, type CheckId, type CheckS
 import { put, usePlaygroundCopy } from '../copy';
 import { PlaygroundShell, card, input, primary } from '../shared';
 import { EXAMPLE_PATH } from './example';
-import { previewFrame } from '@/src/lib/studio/preview';
+import { answerSaves, previewFrame } from '@/src/lib/studio/preview';
 import { SdkExample } from './sdk-example';
 import { SdkKit } from './sdk-kit';
 import { StudyNotes } from './study-notes';
@@ -80,6 +80,7 @@ export function InspectorView({ site, example }: { site: string; example: string
         if (!game) return;
         const onMessage = (e: MessageEvent) => {
             if (e.source !== frameRef.current?.contentWindow) return;
+            answerSaves(e);
             const at = Math.round(performance.now() - openedAt.current);
             const event = readFrameEvent(e.data, at);
             if (event) setEvents((list) => [...list, event].slice(-50));
