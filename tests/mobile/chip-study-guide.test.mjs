@@ -13,7 +13,11 @@ const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true },
     { name: 'laptop', viewport: { width: 1440, height: 900 }, hasTouch: false },
 ];
-const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
+/**
+ * This test goes from page to page, and WebKit reports a fetch cut short by that as a page error though the app
+ * catches it (as in study-notebook.test.mjs). Only the player's own calls and Next's prefetches (_rsc); a real error still fails.
+ */
+const cutByNavigation = /localhost:\d+\/(api\/player\/(register|sync|me|notes)|[^ ]*[?&]_rsc=[^ ]*) due to access control checks/;
 
 /** Pictures show the publishers' real covers; where one cannot be fetched, the site's own stand-in with the title. */
 async function cover(route) {
