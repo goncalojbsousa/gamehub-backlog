@@ -1,0 +1,95 @@
+# Deploy trang công ty mẹ 9kholdings.com lên Spaceship Hyperlift
+
+Trang tĩnh giới thiệu 9K Holdings và sản phẩm Game9K, nằm ở `sites/9kholdings/`. Hai bản: tiếng Việt ở `/`, tiếng Anh ở `/en/`. Không JavaScript, không cookie, không gọi mạng ngoài.
+
+> **Đọc trước khi làm.** 9kholdings.com hiện đang chạy **bản đầy đủ của Game9K** ([hyperlift.md](hyperlift.md)). Đưa landing lên đúng tên miền này sẽ **thay** bản đó. Chưa có DNS hay cài đặt Hyperlift nào bị đổi.
+
+## 1. Chọn cách đặt trang
+
+| | **A. Landing ở 9kholdings.com** (khuyến nghị) | **B. Landing ở tên miền phụ** | **C. Chưa đổi** |
+| --- | --- | --- | --- |
+| Người vào 9kholdings.com thấy | Trang công ty mẹ | Vẫn là Game9K | Vẫn là Game9K |
+| Landing ở đâu | `https://9kholdings.com` | Ví dụ `https://about.9kholdings.com` | Chỉ xem qua địa chỉ `.hyperlift.io` |
+| Game ở đâu | `https://game9k.com` | Cả hai | Cả hai |
+| Được | Công ty mẹ và sản phẩm tách rõ, đúng khi gọi vốn | Không đụng gì tới bản đang chạy | Thử an toàn |
+| Mất | Bản Game9K dự phòng trên 9kholdings.com. Người đang đăng nhập ở đó phải đăng nhập lại ở game9k.com; tiến trình của **khách chưa đăng nhập** lưu trên máy sẽ không đi theo | Tên miền chính vẫn trùng nội dung với game9k.com | Chưa có trang công ty |
+| Việc thêm | Link cũ như `/play/…` tự chuyển sang game9k.com (đã có trong `nginx.conf`) | Sửa `SITE` trong `build.mjs` thành địa chỉ mới, dựng lại | Không |
+
+Nên làm **C trước để xem thử**, rồi chuyển sang A.
+
+## 2. Điền ô trống
+
+Mở `sites/9kholdings/build.mjs`, phần "Chủ dự án điền ở đây":
+
+| Ô | Bắt buộc | Ghi chú |
+| --- | --- | --- |
+| `EMAIL.investors` | Có | Email nhận thư nhà đầu tư |
+| `EMAIL.reviewers` | Có | Email nhận thư tiến sĩ, có thể trùng email trên |
+| `LEGAL.vi`, `LEGAL.en` | Không | Tên pháp nhân, mã số, địa chỉ. Để trống thì trang không hiện |
+
+Dựng lại hai trang:
+
+```bash
+node sites/9kholdings/build.mjs
+```
+
+Còn ô `[chủ dự án điền]` thì **bước dựng Docker báo lỗi và dừng**. Cố ý làm vậy để chữ đó không lên trang thật.
+
+## 3. Tạo app mới trên Hyperlift
+
+Tạo **app thứ hai**, không sửa app `game9k` đang chạy. Nhờ vậy có thể quay lại bất cứ lúc nào.
+
+| Ô | Giá trị |
+| --- | --- |
+| Application name | `9kholdings-landing` |
+| Github repository | `khanhlegood1/game9k.com` (cùng repo với app `game9k`; nhớ đẩy `main` sang đó, xem [hyperlift.md](hyperlift.md) mục 1) |
+| Repository branch | `main` |
+| Dockerfile | `sites/9kholdings/Dockerfile` |
+| Biến môi trường | Không cần. Trang nghe cổng `8080` |
+
+Hyperlift có [ô đường dẫn Dockerfile](https://www.spaceship.com/knowledgebase/hyperlift-deploy-app-github-dockerfile/), nhưng chưa thấy tài liệu nói thư mục gốc lúc dựng là repo hay thư mục chứa Dockerfile. Dockerfile này viết để chạy được với cả hai.
+
+Dựng xong, mở địa chỉ `.hyperlift.io` của app và kiểm:
+
+- `/` và `/en/` hiện đúng, có ảnh và chữ;
+- hai nút email mở đúng địa chỉ;
+- `/play/g9k-heart-beat` chuyển sang game9k.com.
+
+## 4. Chuyển tên miền (chỉ khi chọn A)
+
+1. Trong app `game9k`, gỡ tên miền `9kholdings.com`, và `www.9kholdings.com` nếu có.
+2. Trong app `9kholdings-landing`, thêm `9kholdings.com` và `www.9kholdings.com`.
+3. Trang có thể gián đoạn trong lúc đổi. Chờ chứng chỉ SSL cấp xong rồi mở lại.
+4. Mở https://9kholdings.com trên điện thoại và máy tính.
+5. Giữ app `game9k` vài ngày rồi mới tắt. Các việc chạy theo giờ vẫn ở Vercel nên không bị ảnh hưởng.
+
+**Quay lại:** làm ngược bước 1 và 2.
+
+## 5. Xem thử trên máy
+
+```bash
+docker build -t 9kholdings sites/9kholdings
+```
+
+```bash
+docker run -p 8080:8080 9kholdings
+```
+
+Chưa điền email thì lệnh đầu sẽ báo lỗi. Muốn xem ngay thì mở thư mục bằng một máy chủ tĩnh:
+
+```bash
+npx serve sites/9kholdings/public
+```
+
+## 6. Sửa trang
+
+| Muốn đổi | Sửa ở |
+| --- | --- |
+| Chữ, số liệu, danh sách game, link | `sites/9kholdings/build.mjs`, rồi chạy lại file đó |
+| Màu, bố cục | `sites/9kholdings/public/assets/site.css` |
+| Ảnh hiện khi chia sẻ link | `node sites/9kholdings/og.cjs` |
+| Kiểm tra | `node --import tsx --test tests/player/9kholdings-landing.test.ts` |
+
+Số trên trang có ngày đo. Khi có game đầu tiên được tiến sĩ ký, nhớ sửa mục "Chưa có", phần "Kiểm chứng" và câu dưới danh sách game.
+
+Font Be Vietnam Pro dùng giấy phép SIL OFL 1.1, bản giấy phép ở `public/assets/fonts/OFL.txt`. 9K Holdings chưa có logo riêng: trang tạm dùng huy hiệu 9K của Game9K cạnh chữ "Holdings".
