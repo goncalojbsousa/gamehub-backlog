@@ -1,7 +1,6 @@
 import type { NewsArticle } from '@/src/lib/news/types';
 
 const article: NewsArticle = {
-    draft: true,
     game: 'g9k-leaf-cell',
     topic: 'plants',
     date: '2026-12-23T10:02',
@@ -11,6 +10,18 @@ const article: NewsArticle = {
             crop: [325, 105, 690],
             vi: 'Tế bào lá ban ngày: lục lạp quanh vách, nhân màu tím, không bào màu xanh ở giữa.',
             en: 'A leaf cell by day: chloroplasts along the wall, a purple nucleus and a blue vacuole in the middle.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/leaf-cell/news-2-night-1440x900.webp',
+            crop: [325, 95, 700],
+            vi: 'Ban đêm lục lạp nghỉ, tế bào sống nhờ tinh bột đã cất. Một phân tử CO₂ đang chờ ngoài màng.',
+            en: 'At night the chloroplasts rest and the cell lives on its starch. A CO₂ molecule waits outside.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/leaf-cell/news-3-metaphase-1440x900.webp',
+            crop: [360, 90, 720],
+            vi: 'Kì giữa: chạm từng nhiễm sắc thể để xếp thành hàng, không cần vội.',
+            en: 'Metaphase: tap each chromosome to line it up. Take your time.',
         },
     ],
     vi: {
@@ -36,8 +47,8 @@ const article: NewsArticle = {
         ],
         facts: [
             'Trong ribosome, chỗ nối các axit amin lại với nhau làm bằng RNA.',
-            'Một tế bào lá non có khoảng hai mươi lục lạp, tế bào trưởng thành có khoảng một trăm.',
-            'Ban đêm, cây dùng gần hết số tinh bột đã cất, dùng khá đều cho tới sáng.',
+            'Một tế bào lá non có khoảng hai mươi lục lạp, tế bào trưởng thành có thể có khoảng một trăm.',
+            'Ban đêm, cây Arabidopsis dùng dần tinh bột đã cất, tới sáng thì hết khoảng 95%.',
             'Lá cũng hô hấp, cả khi trời sáng.',
         ],
         who: 'Rất hợp với các bạn học Sinh lớp 10. Bạn nhỏ hơn vẫn chăm tế bào ngon lành.',
@@ -54,7 +65,7 @@ const article: NewsArticle = {
         ],
         steps: [
             'Tap the cell to bring in water, CO₂ and minerals. You get protein at once.',
-            'Watch the line Sugar → ATP → Protein → Shipping. The step marked as the bottleneck needs more parts.',
+            'Watch the line Sugar → ATP → Protein → Shipping. The step marked “Stuck” needs more parts.',
             'Tap the molecule waiting outside the membrane to let it in.',
             'With enough parts, open enzymes and make that step three times faster.',
             'After G1, S and G2, open division and divide the cell by hand. No timer, and you cannot lose.',
@@ -67,8 +78,8 @@ const article: NewsArticle = {
         ],
         facts: [
             'In a ribosome, the spot that joins amino acids is made of RNA.',
-            'A young leaf cell has about twenty chloroplasts, a grown one about a hundred.',
-            'At night a plant uses nearly all its stored starch, at a steady rate until dawn.',
+            'A young leaf cell has about twenty chloroplasts, a grown one can have about a hundred.',
+            'At night the plant Arabidopsis uses its starch steadily, and about 95% is gone by dawn.',
             'Leaves respire too, even in daylight.',
         ],
         who: 'Great for students of cell biology. Younger players can look after a cell just as well.',

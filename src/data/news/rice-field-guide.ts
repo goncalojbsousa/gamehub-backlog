@@ -1,7 +1,6 @@
 import type { NewsArticle } from '@/src/lib/news/types';
 
 const article: NewsArticle = {
-    draft: true,
     game: 'g9k-rice-field',
     topic: 'plants',
     date: '2026-12-23T10:06',
@@ -11,6 +10,18 @@ const article: NewsArticle = {
             crop: [315, 80, 700],
             vi: 'Khóm lúa đang trổ bông trên ruộng bậc thang, thấy cả bộ rễ dưới bùn.',
             en: 'A flowering rice plant on a terraced field, with its roots visible in the mud.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/rice-field/news-2-leaf-sign-1440x900.webp',
+            crop: [311, 50, 729],
+            vi: 'Bong bóng hiện dấu hiệu trên lá: mép lá già cháy nâu. Đoán xem cây thiếu chất gì nhé.',
+            en: 'A bubble shows the sign on the leaves: brown edges on old ones. Can you tell what is missing?',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/rice-field/news-3-ripe-1440x900.webp',
+            crop: [325, 120, 700],
+            vi: 'Ngày 120: bông lúa chín vàng, nặng hạt và cúi xuống.',
+            en: 'Day 120: the ears are golden, heavy with grain and bowing down.',
         },
     ],
     vi: {
@@ -27,7 +38,7 @@ const article: NewsArticle = {
             'Bấm nút giọt nước để thêm hoặc bớt nước, giữ mực nước trong vùng xanh thì đường nhân 1,5.',
             'Lá đổi màu thì chọn Đạm, Lân hoặc Kali cho đúng. Chọn sai không mất gì.',
             'Bật hormone đúng giai đoạn, mỗi loại một lần mỗi vụ.',
-            'Tới ngày 120 thì gặt. Giữ hạt giống để vụ sau lớn nhanh hơn.',
+            'Tới ngày 120 thì vào "Gặt", bấm "Gặt vụ này". Hạt giống giữ lại giúp vụ sau lớn nhanh hơn.',
         ],
         tips: [
             'Lá già vàng trước: thiếu đạm. Cây thấp, lá xanh sẫm: thiếu lân. Mép lá già vàng nâu: thiếu kali.',
@@ -61,7 +72,7 @@ const article: NewsArticle = {
             'Use the drop buttons to add or drain water. Inside the green zone you earn 1.5 times.',
             'When the leaves change colour, choose nitrogen, phosphorus or potassium. A wrong choice costs nothing.',
             'Switch on each hormone at its stage, once per season.',
-            'Harvest on day 120. The seeds you keep help the next season grow faster.',
+            'On day 120, open the harvest tab and bring it in. The seeds you keep help the next season grow faster.',
         ],
         tips: [
             'Old leaves turn yellow first: nitrogen. Short plant, dark green leaves: phosphorus. Brown edges on old leaves: potassium.',

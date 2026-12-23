@@ -1,16 +1,27 @@
 import type { NewsArticle } from '@/src/lib/news/types';
 
 const article: NewsArticle = {
-    draft: true,
     game: 'g9k-carbon-chain',
     topic: 'chemistry',
     date: '2026-12-23T10:09',
     shots: [
         {
+            from: 'docs/nghiep-vu/anh/carbon-chain/news-1-kitchen-1440x900.webp',
+            crop: [330, 180, 700],
+            vi: 'Căn bếp cuối mẻ đầu: các chuỗi polymer đang chạy, túi, hộp cơm, chai nước và găng tay đã làm xong.',
+            en: 'The kitchen at the end of the first batch: polymer chains running, with bag, lunch box, bottle and gloves done.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/carbon-chain/news-2-bench-1440x900.webp',
+            crop: [342, 172, 667],
+            vi: 'Bàn nối: isoamyl alcohol, một trong hai chất ghép thành mùi chuối chín.',
+            en: 'The bench: isoamyl alcohol, one of the two compounds behind the smell of ripe bananas.',
+        },
+        {
             from: 'docs/nghiep-vu/anh/carbon-chain/8-mid-game-1440x900-vi.webp',
             crop: [345, 90, 660],
-            vi: 'Làng dệt với nhiều chuỗi polymer đang chạy và quần áo phơi bên dưới.',
-            en: 'The weaving village with many polymer chains running and clothes on the line below.',
+            vi: 'Làng dệt, nơi mở sau này: nhiều chuỗi polymer chạy cùng lúc, quần áo phơi bên dưới.',
+            en: 'The weaving village, which opens later: many polymer chains at once, with clothes on the line below.',
         },
     ],
     vi: {
@@ -23,17 +34,18 @@ const article: NewsArticle = {
         ],
         steps: [
             'Chạm vào mạch để gắn mắt xích và nhận điểm nối.',
-            'Vào "Bàn nối": thêm carbon, chạm liên kết để đổi đơn, đôi, ba, rồi gắn nhóm như –OH, –Cl, –NH₂. Hydrogen tự điền cho đủ.',
+            'Vào "Bàn nối": bấm "Thêm C", chạm liên kết để đổi đơn, đôi, ba, rồi gắn nhóm như –OH, –Cl, –NH₂. Hydrogen tự điền cho đủ.',
             'Nối đúng nguyên liệu thì polymer của nó mở ra. Thêm chuỗi, nó tự chạy và cho điểm.',
             'Vào "Đồ dùng", đọc món đồ cần gì rồi chọn vật liệu. Chọn sai không mất gì.',
-            'Đủ 10 chuỗi thì học cách gia công, polymer đó cho điểm gấp ba.',
-            'Có từ 5 loại polymer thì được kết mẻ và nhận hạt tái sinh cho mẻ sau.',
+            'Đủ 10 chuỗi thì học cách gia công, cũng ở trang "Đồ dùng". Polymer đó cho điểm gấp ba.',
+            'Có từ 5 loại polymer thì vào "Mẻ mới", bấm "Kết mẻ này" và nhận hạt tái sinh cho mẻ sau.',
         ],
         tips: [
             'Chất đầu tiên cần nối là propylene: ba carbon, một liên kết đôi ở đầu mạch.',
             'Chọn cách nối đang hợp với polymer mạnh nhất của bạn. Nhóm đang chọn được nhân 1,5.',
             'Căn bếp có bốn món: túi hợp với PE, hộp cơm với PP, chai nước có gas với PET, găng rửa bát với cao su.',
             'Cứ 45 giây có một món đồ cũ trôi qua. Chạm để tái chế.',
+            'Muốn có mùi chuối: nối acetic acid và isoamyl alcohol, rồi chọn cả hai ở phần "Ghép hai chất, tách nước".',
         ],
         facts: [
             'Tinh bột và cellulose đều nối từ glucose. Chỉ khác kiểu nối, mà một thứ thành cơm, một thứ thành sợi bông.',
@@ -44,7 +56,7 @@ const article: NewsArticle = {
         who: 'Hợp nhất với các bạn học hoá lớp 11, 12, và bất cứ ai thích lắp ghép.',
         time: 'Khoảng 10–15 phút một mẻ. Game tự lưu trên máy, nghỉ lúc nào cũng được.',
         dare: 'Chip nối được mùi chuối chín chỉ bằng carbon, hydrogen và oxygen. Bạn thử xem!',
-        note: 'Các chất trong game chỉ để hiểu cấu tạo. Không ngửi, không trộn hoá chất, không làm thử ở nhà.',
+        note: 'Các chất trong game chỉ để hiểu cấu tạo, không phải cách pha chế. Không ngửi, không trộn hoá chất, không làm thử ở nhà.',
     },
     en: {
         title: 'Chip Builds Carbon Chains: from three atoms to a windbreaker',
@@ -59,14 +71,15 @@ const article: NewsArticle = {
             'Open the bench: add carbons, tap a bond to make it single, double or triple, then attach groups such as –OH, –Cl or –NH₂. Hydrogen fills in by itself.',
             'Build the right starting compound and its polymer opens. Add chains and they run on their own.',
             'In the things tab, read what an object needs and choose a material. A wrong choice costs nothing.',
-            'With 10 chains you can learn how the polymer is really shaped, and it earns three times as much.',
-            'With 5 kinds of polymer you can finish the batch and take recycled pellets to the next.',
+            'With 10 chains you can learn how the polymer is really shaped, also in the things tab. It then earns three times as much.',
+            'With 5 kinds of polymer, open the new batch tab, finish this one and take recycled pellets to the next.',
         ],
         tips: [
             'The first compound you need is propylene: three carbons, one double bond at the end.',
             'Choose the joining method of your strongest polymer. The chosen group earns 1.5 times.',
             'The kitchen has four things: PE suits the bag, PP the lunch box, PET the fizzy drink bottle, rubber the gloves.',
             'Every 45 seconds an old object floats by. Tap it to recycle.',
+            'For the banana smell, build acetic acid and isoamyl alcohol, then pick both in the part that joins two and lets water go.',
         ],
         facts: [
             'Starch and cellulose are both built from glucose. Only the joint differs, yet one becomes rice and the other cotton.',
@@ -77,7 +90,7 @@ const article: NewsArticle = {
         who: 'Best for students of organic chemistry, and anyone who loves building.',
         time: 'About 10–15 minutes a batch. The game saves on your device, so pause whenever you like.',
         dare: 'Chip built the smell of ripe bananas from carbon, hydrogen and oxygen. Try it!',
-        note: 'The compounds are only there to understand structure. Never smell or mix chemicals, and do not try this at home.',
+        note: 'The compounds are only there to understand structure, not to be mixed for real. Never smell or mix chemicals, and do not try this at home.',
     },
     cards: {
         zh: '搭出 30 种有机物，串成 10 种聚合物，再选对材料做日用品。',
