@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { AstroError, recordPresence } from '@/src/lib/astro/server';
-import { eventsAround, inPresenceWindow, isAstroId } from '@/src/lib/astro/events';
+import { eventsAround, inPresenceWindow, isAstroId, publicId } from '@/src/lib/astro/events';
 import { journeyPlayer } from '../../journey/auth';
 import { astroRun, invalid } from '../http';
 import { refuseBanned } from '@/src/lib/auth/active-user';
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
         const recorded = [];
         for (const e of eventsAround(now).filter((x) => inPresenceWindow(x, now))) {
             try {
-                recorded.push({ eventId: e.id, ...(await recordPresence(playerId, e.id, groupId, now)) });
+                recorded.push({ eventId: publicId(e), ...(await recordPresence(playerId, e.id, groupId, now)) });
             } catch (error) {
                 if (!(error instanceof AstroError)) throw error;
             }

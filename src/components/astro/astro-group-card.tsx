@@ -12,7 +12,7 @@ import { useLanguage } from '@/src/context/languageContext';
 import { shipPlace } from '@/src/lib/journey/ship-position';
 import type { AstroGroupView } from '@/src/lib/astro/server';
 import { PlaceChips } from '@/src/components/group/planet-bits';
-import { Countdown, vnText } from './countdown';
+import { Countdown, whenText } from './countdown';
 import { EVENT_ICON, bodyLabel, eventTitle } from './labels';
 
 export function AstroGroupCard({ groupId, current, known }: { groupId: string; current: number | null; known: boolean }) {
@@ -65,9 +65,9 @@ export function AstroGroupCard({ groupId, current, known }: { groupId: string; c
                                 <span aria-hidden className="text-xl">{EVENT_ICON[e.kind] ?? '✨'}</span>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-semibold text-color_text">{eventTitle(t, e)}</span>
-                                    <span className="block text-xs text-color_text_sec">{vnText(e.at, locale)}</span>
+                                    <span className="block text-xs text-color_text_sec">{whenText(e, locale)}</span>
                                 </span>
-                                <Countdown at={e.at} className="max-w-[45%] flex-none text-end text-sm font-bold text-color_text" />
+                                {e.week ? null : <Countdown at={e.at} className="max-w-[45%] flex-none text-end text-sm font-bold text-color_text" />}
                             </Link>
                         </li>
                     ))}

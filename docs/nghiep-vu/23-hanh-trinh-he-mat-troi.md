@@ -278,7 +278,7 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 | Xuân phân, hạ chí, thu phân, đông chí | Tính: Mặt Trời biểu kiến ở 0°, 90°, 180°, 270° (phần tử JPL + tuế sai, chương động, quang sai) | ≤ 1 phút (USNO: 21/12/2026 20:50, 20/3/2027 20:25, 21/6 14:11, 23/9 06:02, 22/12/2027 02:42 UTC); trang ghi "±5 phút" |
 | Trái Đất cận nhật, viễn nhật | Tính: khoảng cách Trái Đất (đã trừ Mặt Trăng) – Mặt Trời nhỏ/lớn nhất | Cận nhật 3/1/2027: lệch −2 giờ 57 phút; viễn nhật 5/7/2027: +65 phút. Phần tử Kepler bỏ qua lực kéo của các hành tinh khác; trang ghi "±240 phút" |
 | Xung đối (Sao Hỏa 19/02/2027, Sao Mộc, Sao Thổ...) | Tính: hành tinh đối diện Mặt Trời nhìn từ Trái Đất | Sao Hỏa 15:43 UTC so với 15:44 (bảng công bố; nguồn khác 16:10): ≤ 1 phút; trang ghi "±90 phút" |
-| Diễu hành hành tinh | Tính: từ 4 hành tinh trở lên nằm trong góc 15° nhìn từ Mặt Trời (luật 4) | Không có giá trị công bố cùng định nghĩa; lần gần nhất 17/02/2027 13:29 giờ VN: Sao Thủy, Trái Đất, Sao Hỏa, Sao Mộc trong 7,2° |
+| Diễu hành hành tinh | Tính: từ 4 hành tinh trở lên nằm trong góc 15° nhìn từ Mặt Trời (luật 4) | Không có giá trị công bố cùng định nghĩa; lần gần nhất trong tuần 15/02 – 21/02/2027: Sao Thủy, Trái Đất, Sao Hỏa, Sao Mộc |
 | Nhật thực, nguyệt thực | Bảng tĩnh từ danh mục NASA (Espenak), `src/lib/astro/eclipses.ts`; UT = TD − 73 s | Đúng theo bảng; nhật thực toàn phần 02/08/2027 17:06 giờ VN |
 
 - **Báo trước:** sự kiện lớn 9 tuần, sự kiện thường 6 tuần; từ lúc báo có đồng hồ đếm ngược trên `/events` (mục "Hẹn giờ thiên văn") và thẻ trên trang nhóm. Đồng hồ chỉ hiện ngày và giờ, phút khi còn dưới 1 giờ, không nhảy giây (chủ dự án quyết 22/12/2026). Xa hơn thì chỉ hiện ngày, không đếm ngược. Đếm ngược ở đây là giờ hẹn một hiện tượng thật, không phải hạn chót gây áp lực; chặng chưa ra vẫn không bao giờ có đếm ngược (mục 12).
@@ -295,9 +295,10 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 
 ### Luật 4 · Thử thách "Tự tìm ngày thẳng hàng"
 
-- **Thẳng hàng** = các hành tinh nằm trong một góc **≤ 15°** kinh độ hoàng đạo nhật tâm, không đòi trùng 3D. Chọn 15° chứ không 20°: với 20°, Sao Thủy cứ vài tuần lại tạo "3 hành tinh thẳng hàng" và chữ "thẳng hàng" mất nghĩa; với 15°, một hàng từ 4 hành tinh trở lên chỉ có khoảng 2 năm một lần (17/02/2027), đáng để hẹn. Góc 15° trên bản đồ 2D nhìn từ Mặt Trời cũng là cái mắt thấy được là "một hàng".
-- Mỗi lần diễu hành có một thử thách: mở từ lúc báo (9 tuần trước), hạn chót 2 ngày trước sự kiện. Nhóm kéo thanh thời gian (theo ngày, rồi theo giờ) trên bản đồ Hệ Mặt Trời, xem độ rộng góc thay đổi, rồi gửi một thời điểm. Mỗi nhóm một dự đoán, đổi được đến hạn; sau hạn cơ sở dữ liệu từ chối.
+- **Thẳng hàng** = các hành tinh nằm trong một góc **≤ 15°** kinh độ hoàng đạo nhật tâm, không đòi trùng 3D. Chọn 15° chứ không 20°: với 20°, Sao Thủy cứ vài tuần lại tạo "3 hành tinh thẳng hàng" và chữ "thẳng hàng" mất nghĩa; với 15°, một hàng từ 4 hành tinh trở lên chỉ có khoảng 2 năm một lần, đáng để hẹn. Góc 15° trên bản đồ 2D nhìn từ Mặt Trời cũng là cái mắt thấy được là "một hàng".
+- Mỗi lần diễu hành có một thử thách: mở từ lúc báo (9 tuần trước tuần diễn ra), hạn chót 2 ngày trước khi tuần đó bắt đầu (lần 2027: 00:00 thứ Bảy 13/02). Nhóm kéo thanh thời gian (theo ngày, rồi theo giờ) trên bản đồ Hệ Mặt Trời, xem độ rộng góc thay đổi, rồi gửi một thời điểm. Mỗi nhóm một dự đoán, đổi được đến hạn; sau hạn cơ sở dữ liệu từ chối.
 - Thanh kéo bắt đầu từ hôm nay chứ không quanh đáp án, nên không lộ đáp án. Đáp án (thời điểm góc hẹp nhất) chỉ rời máy chủ sau hạn chót.
+- **Trước hạn chót chỉ công bố tuần** (chủ dự án duyệt 23/12/2026, V-15): trang, lịch, thẻ nhóm, API, tiêu đề, sitemap và mã sự kiện (`parade-2027-w07`) không có ngày, giờ hay độ rộng góc; không có đồng hồ đếm ngược. Ngày mở và hạn chót tính từ thứ Hai của tuần nên không suy ngược ra được. Link cũ (`parade-YYYYMMDD`) của bất kỳ ngày nào trong tuần đều mở cùng một trang, nên thử từng ngày không biết thêm gì. Sau hạn chót hiện đủ ngày giờ và bắt đầu đếm ngược, còn ít nhất 2 ngày để hẹn nhau. Code: `publicEvent` trong `src/lib/astro/challenge.ts`.
 - Đúng trong ±1 ngày là đạt. Không mất phí, nhóm nào đúng cũng được, không có "người thắng duy nhất".
 
 ### Luật 5 · Phần thưởng
