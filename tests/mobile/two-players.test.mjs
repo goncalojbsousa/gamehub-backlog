@@ -25,7 +25,7 @@ before(async () => {
     server = createServer(async (q, r) => {
         const p = new URL(q.url, 'http://x').pathname;
         // A page around the game, as on Game9K: it only listens.
-        if (p === '/frame') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe style="border:0;width:100vw;height:100vh;display:block"></iframe>');
+        if (p === '/frame') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe style="border:0;width:100vw;height:100vh;display:block"></iframe>');
         try {
             const body = await readFile(path.join(ROOT, path.normalize(p)));
             r.setHeader('content-type', TYPES[path.extname(p)] || 'application/octet-stream').end(body);
@@ -114,7 +114,17 @@ for (const engine of ENGINES) for (const size of SIZES) for (const face of [true
         const t = await open(engine, size, 'chess-3d.html?view=2d');
         await startTwo(t, face); await fits(t);
         const tap = async (n) => {
-            const [x, y] = await t.frame.evaluate((q) => window.__chess3d.view().screenOf(window.Chess.squareOf(q), 0), n);
+            // The board is sized again a frame or two after the first screen closes: wait until the
+            // canvas has the size of its place and the square stands still.
+            const [x, y] = await t.frame.evaluate((q) => new Promise((done) => {
+                let last = '', same = 0;
+                (function look() {
+                    const v = window.__chess3d.view(), p = v.screenOf(window.Chess.squareOf(q), 0), at = p.map(Math.round).join();
+                    const fitted = Math.abs(v.canvas.width / Math.min(2, devicePixelRatio) - v.canvas.parentElement.clientWidth) < 1 && Math.abs(v.canvas.height / Math.min(2, devicePixelRatio) - v.canvas.parentElement.clientHeight) < 1;
+                    same = fitted && at === last ? same + 1 : 0; last = at;
+                    if (same >= 3) done(p); else requestAnimationFrame(look);
+                })();
+            }), n);
             await t.page.mouse.click(x, y);
         };
         // Fool's mate: Black, the second player, wins.
