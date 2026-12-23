@@ -6682,6 +6682,8 @@ const es: Catalogue = {
         "Chip y el equipo de glóbulos blancos",
     "owngame.g9k-organ-tank.title":
         "Chip y el tanque diminuto",
+    "owngame.g9k-cell-patrol.title":
+        "Chip y la patrulla celular",
     "owngame.g9k-river-crossing.title":
         "Chip cruza el río",
 };

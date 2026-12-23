@@ -46,7 +46,7 @@ const APPROVED = new Set(
     carbon
     taxi head top
     engine
-    river crossing father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell mitosis molecule forest reveal grid animal shapes word words news page
+    river crossing father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style

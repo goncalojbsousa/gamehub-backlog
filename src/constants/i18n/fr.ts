@@ -6682,6 +6682,8 @@ const fr: Catalogue = {
         "Chip et l’équipe des globules blancs",
     "owngame.g9k-organ-tank.title":
         "Chip et le tout petit tank",
+    "owngame.g9k-cell-patrol.title":
+        "Chip et la patrouille des cellules",
     "owngame.g9k-river-crossing.title":
         "Chip traverse la rivière",
 };

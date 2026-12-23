@@ -203,6 +203,12 @@
         "fps": 45,
         "slow": 2
     },
+    "g9k-cell-patrol": {
+        "kb": 116,
+        "webgl": false,
+        "fps": 36,
+        "slow": 1
+    },
     "g9k-river-crossing": {
         "kb": 102,
         "webgl": false,
