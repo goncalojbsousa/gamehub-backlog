@@ -11,7 +11,7 @@ import { GameReviews } from "@/src/components/game-reviews";
 import { categories } from "@/src/constants/categories";
 import { translateTaxonomy } from "@/src/constants/taxonomyLabels";
 import { getScreenShotImageUrl } from "@/src/utils/utils";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
 import Link from "@/src/components/locale-link";
@@ -31,9 +31,12 @@ interface GamePageProps {
     playId?: string | null;
     /** CHIP_TALK on the server (doc 39). */
     chipTalk?: TalkMode;
+    /** "Game sức khoẻ" and "Bài khác của Chip", drawn on the server. */
+    health?: ReactNode;
+    news?: ReactNode;
 }
 
-export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref, playId = null, chipTalk = 'rules' }) => {
+export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHref, playId = null, chipTalk = 'rules', health = null, news }) => {
     const { isAuthenticated } = useUser();
     const { t, locale } = useLanguage();
     const [selectedScreenshot, setSelectedScreenshot] = useState(game.screenshots?.[0] || null);
@@ -254,6 +257,7 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHr
                             <MobileFold id="info" title={t('gamepage.foldInfo')} open={openFold === 'info'} onToggle={() => toggleFold('info')}>
                                 <GameInfo game={game} />
                             </MobileFold>
+                            <div className="mt-6 hidden lg:block">{health}</div>
                         </div>
 
                         {/* Main Content Area */}
@@ -274,13 +278,14 @@ export const GamePage: React.FC<GamePageProps> = ({ game, userGameStatus, playHr
                             
                             {/* Reviews Section */}
                             <GameReviews target={{ source: 'IGDB', gameId: game.id }} />
+                            <div className="mt-8 lg:hidden">{health}</div>
                         </div>
                     </div>
                 </div>
             </div>
             
             <div className="mt-16">
-                <Footer />
+                <Footer news={news} />
             </div>
 
         </main>

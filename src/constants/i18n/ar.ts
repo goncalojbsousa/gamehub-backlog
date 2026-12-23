@@ -6750,6 +6750,10 @@ const ar: Catalogue = {
         "Chip محقّق النهر",
     "owngame.g9k-chip-runner.title":
         "Chip يستكشف الجسم",
+    "play.health":
+        "ألعاب عن الصحة",
+    "play.healthLine":
+        "العب واستكشف جسمك مع Chip.",
 };
 
 export default ar;

@@ -6750,6 +6750,10 @@ const ru: Catalogue = {
         "Chip — речной детектив",
     "owngame.g9k-chip-runner.title":
         "Chip исследует тело",
+    "play.health":
+        "Игры о здоровье",
+    "play.healthLine":
+        "Играй и изучай своё тело вместе с Chip.",
 };
 
 export default ru;

@@ -6750,6 +6750,10 @@ const ko: Catalogue = {
         "Chip, 강 건너기 탐정",
     "owngame.g9k-chip-runner.title":
         "Chip의 몸속 탐험",
+    "play.health":
+        "건강 게임",
+    "play.healthLine":
+        "Chip과 함께 놀면서 우리 몸을 탐험해요.",
 };
 
 export default ko;

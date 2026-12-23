@@ -1,10 +1,11 @@
 'use client'
 
 import { Manifesto } from "@/src/components/manifesto";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from "@/src/components/locale-link";
 import { usePathname } from "@/src/lib/i18n/locale-router";
 import { FooterActions } from "@/src/components/footer-actions";
+import { useNewsStrip } from "@/src/components/news/news-slot";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
 
@@ -50,9 +51,14 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
  * 
  * @returns JSX element representing the complete footer
  */
-/** `playing`: under a game the founders' line stays out, so a game page shows only the game. */
-export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
+/**
+ * `playing`: under a game the founders' line stays out, so a game page shows only the game.
+ * `news`: the "Bài khác của Chip" block above the footer. Left out, it is the layout's one; a game's page
+ * passes its own (that game's guide first); null shows none, as on loading screens.
+ */
+export const Footer = ({ playing = false, news }: { playing?: boolean; news?: ReactNode } = {}) => {
     const { t } = useLanguage();
+    const shared = useNewsStrip();
     // Góp ý names the page the player was on; they can untick it on /feedback.
     const pathname = usePathname();
     const hrefOf = (href: string) => (href === '/feedback' && pathname && pathname !== '/feedback' ? `/feedback?from=${encodeURIComponent(pathname)}` : href);
@@ -63,6 +69,8 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
     useEffect(() => setYear(new Date().getFullYear()), []);
 
     return (
+        <>
+        {news === undefined ? shared : news}
         <footer className="relative bg-gradient-to-b from-color_sec to-color_main border-t border-border_detail">
             <div className="relative z-10 container mx-auto px-4 lg:px-8 py-12">
                 {/* Three columns of links. The first one leads back into games, so the bottom of any page is never a dead end. */}
@@ -101,5 +109,6 @@ export const Footer = ({ playing = false }: { playing?: boolean } = {}) => {
                 </div>
             </div>
         </footer>
+        </>
     );
 };

@@ -6750,6 +6750,10 @@ const en: Catalogue = {
         "Chip the River Detective",
     "owngame.g9k-chip-runner.title":
         "Chip Explores the Body",
+    "play.health":
+        "Health games",
+    "play.healthLine":
+        "Play and explore your body with Chip.",
 };
 
 export default en;

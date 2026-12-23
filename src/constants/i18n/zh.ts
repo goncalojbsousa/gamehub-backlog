@@ -6750,6 +6750,10 @@ const zh: Catalogue = {
         "Chip 渡河小侦探",
     "owngame.g9k-chip-runner.title":
         "Chip 探索人体",
+    "play.health":
+        "健康游戏",
+    "play.healthLine":
+        "和 Chip 一起边玩边探索身体。",
 };
 
 export default zh;

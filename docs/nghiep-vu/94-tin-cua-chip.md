@@ -48,6 +48,20 @@ Chưa làm ảnh động: ảnh tĩnh nhẹ hơn và đủ rõ cho ba game mẫu
 
 Game đã có bài đăng thì dưới khung game có Chip chỉ tay vào nút **"Hướng dẫn chơi game này"** (`src/components/news/guide-invite.tsx`). Game chưa có bài thì không hiện gì. Nút nằm ngoài khung game, đứng yên, không phủ lên game (luật P15), chỉ là HTML từ máy chủ.
 
+Từ 23/12/2026 (chủ dự án: "phải là màu xanh hoặc màu cam để dễ nhìn hơn so với màu trắng") đây là nút chính, nền xanh `bg-color_accent` (#2563EB, chữ trắng, tương phản 5,2:1), cao ≥ 44px.
+
+### Cuối mọi trang: "Bài khác của Chip"
+
+Ngay trên chân trang của **mọi trang có chân trang** là khối "Bài khác của Chip" (`src/components/news/news-strip.tsx`) với 4 bài (điện thoại hiện 3) và link vào `/news`.
+
+- Trang của một game: bài hướng dẫn của chính game đó đứng đầu, rồi bài cùng chủ đề, rồi bài mới nhất. Trang khác: bài mới nhất của mỗi chủ đề (`stripNews`).
+- Layout dựng khối ở máy chủ và chuyển cho `<Footer>` qua `NewsSlot`, nên bài viết không vào JavaScript của trang. Trang mới chỉ cần có `<Footer />`.
+- Không hiện ở `/news`, trang bài (đã có danh sách riêng), trang quản trị, và khi game đang phủ toàn màn hình (P15).
+
+### Cột bên của trang game: "Game sức khoẻ"
+
+`src/components/play/health-games.tsx` liệt kê các game về cơ thể (`HEALTH_GAMES` trong `src/data/own-games.ts`), bỏ game đang xem. Máy tính: ở cột bên. Điện thoại: ngay dưới "Game giống thế này". Có ở `/play/[id]` và `/game/[slug]`. Game mới về cơ thể thì thêm id vào `HEALTH_GAMES`.
+
 ## 5. Cách viết một bài
 
 **Mỗi bài là một file, không sửa file chung nào**, nên nhiều phiên viết cùng lúc không đụng nhau. Danh sách tự gom khi cài, khi build và khi chạy `npm run test:player` (`tools/news/list.cjs`).
@@ -82,4 +96,4 @@ Cách chơi viết sau khi mở từng game bằng Playwright ngày 23/12/2026. 
 
 ## 7. Kiểm tra
 
-`tests/player/news.test.ts`, `tests/mobile/news.test.mjs`, hạn mức JS trong `tools/perf/budget.mjs`. Ảnh duyệt: `docs/screenshots/chip-news/`, chụp lại bằng `NEWS_SHOTS=<thư mục> node --test tests/mobile/news.test.mjs`. `list-later-1440x900.webp` cho thấy trang danh sách khi có hơn mười bài.
+`tests/player/news.test.ts`, `tests/mobile/news.test.mjs`, `tests/player/page-end.test.ts`, `tests/mobile/page-end.test.mjs`, hạn mức JS trong `tools/perf/budget.mjs`. Ảnh duyệt: `docs/screenshots/chip-news/`, chụp lại bằng `NEWS_SHOTS=<thư mục> node --test tests/mobile/news.test.mjs`. `list-later-1440x900.webp` cho thấy trang danh sách khi có hơn mười bài.

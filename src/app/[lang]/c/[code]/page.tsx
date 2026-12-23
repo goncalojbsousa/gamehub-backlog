@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SHARE_CODE_RE } from '@/src/lib/player/ids';
 import { readShare } from '@/src/lib/share/server';
 import { requestBase, shareCopy, shareGame } from '@/src/lib/share/meta';
+import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { ChallengeView } from './challenge-view';
 
@@ -36,6 +37,9 @@ export default async function ChallengePage({ params }: PageProps) {
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <ChallengeView link={link} game={game ? { id: game.id, title: game.title, image: game.image } : null} />
+            <div className="mt-16">
+                <Footer />
+            </div>
         </main>
     );
 }
