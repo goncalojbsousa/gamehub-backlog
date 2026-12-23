@@ -6664,6 +6664,20 @@ const it: Catalogue = {
         "Giochi educativi gratis nel browser: corpo umano, chimica, biologia e matematica. Niente da installare.",
     "edu.chip":
         "Educativi",
+    "friends.remove.title":
+        "Rimuovi dal gruppo",
+    "friends.remove.hint":
+        "Può farlo solo il proprietario. La persona non riceve notifiche.",
+    "friends.remove.button":
+        "Rimuovi",
+    "friends.remove.aria":
+        "Rimuovi {name} dal gruppo",
+    "friends.remove.ask":
+        "Rimuovere {name} dal gruppo?",
+    "friends.remove.text":
+        "{name} non vedrà più questo gruppo e i momenti inviati qui saranno eliminati. Anche il codice d’invito attuale viene annullato; creane uno nuovo quando serve. {name} conserva i propri punteggi e XP.",
+    "friends.remove.done":
+        "{name} non è più nel gruppo.",
 };
 
 export default it;

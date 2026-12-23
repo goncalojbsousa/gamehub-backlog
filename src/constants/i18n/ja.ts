@@ -6664,6 +6664,20 @@ const ja: Catalogue = {
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
     "edu.chip":
         "学べる",
+    "friends.remove.title":
+        "グループから外す",
+    "friends.remove.hint":
+        "オーナーだけが操作できます。相手に通知は届きません。",
+    "friends.remove.button":
+        "外す",
+    "friends.remove.aria":
+        "{name} さんをグループから外す",
+    "friends.remove.ask":
+        "{name} さんをグループから外しますか？",
+    "friends.remove.text":
+        "{name} さんはこのグループを見られなくなり、ここで送った瞬間は削除されます。今の招待コードも無効になります。必要なときに新しく作れます。{name} さん自身のスコアと XP はそのままです。",
+    "friends.remove.done":
+        "{name} さんはグループから外れました。",
 };
 
 export default ja;

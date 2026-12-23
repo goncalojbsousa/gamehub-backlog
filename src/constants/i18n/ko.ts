@@ -6664,6 +6664,20 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
+    "friends.remove.title":
+        "그룹에서 내보내기",
+    "friends.remove.hint":
+        "그룹장만 할 수 있습니다. 상대에게 알림이 가지 않습니다.",
+    "friends.remove.button":
+        "내보내기",
+    "friends.remove.aria":
+        "{name} 님을 그룹에서 내보내기",
+    "friends.remove.ask":
+        "{name} 님을 그룹에서 내보낼까요?",
+    "friends.remove.text":
+        "{name} 님은 더 이상 이 그룹을 볼 수 없고, 여기서 보낸 순간은 삭제됩니다. 현재 초대 코드도 취소되며 필요할 때 새로 만들 수 있습니다. {name} 님의 점수와 XP는 그대로입니다.",
+    "friends.remove.done":
+        "{name} 님이 그룹에서 나갔습니다.",
 };
 
 export default ko;

@@ -6666,6 +6666,20 @@ const vi = {
         "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
     "edu.chip":
         "Giáo dục",
+    "friends.remove.title":
+        "Mời ra khỏi nhóm",
+    "friends.remove.hint":
+        "Chỉ chủ nhóm làm được. Người được mời ra không nhận thông báo.",
+    "friends.remove.button":
+        "Mời ra",
+    "friends.remove.aria":
+        "Mời {name} ra khỏi nhóm",
+    "friends.remove.ask":
+        "Mời {name} ra khỏi nhóm?",
+    "friends.remove.text":
+        "{name} sẽ không xem được nhóm này nữa; khoảnh khắc {name} đã gửi trong nhóm bị xoá. Mã mời hiện tại cũng bị huỷ, bạn tạo mã mới khi cần. Điểm và XP riêng của {name} giữ nguyên.",
+    "friends.remove.done":
+        "{name} đã ra khỏi nhóm.",
 };
 
 export type TranslationKey = keyof typeof vi;

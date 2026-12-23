@@ -6664,6 +6664,20 @@ const zh: Catalogue = {
         "在浏览器中免费玩的教育游戏：人体、化学、生物和数学。无需安装，点开就玩。",
     "edu.chip":
         "教育",
+    "friends.remove.title":
+        "移出群组",
+    "friends.remove.hint":
+        "只有群主可以操作，对方不会收到通知。",
+    "friends.remove.button":
+        "移出",
+    "friends.remove.aria":
+        "将 {name} 移出群组",
+    "friends.remove.ask":
+        "要将 {name} 移出群组吗？",
+    "friends.remove.text":
+        "{name} 将无法再查看本群组，其在群内发送的瞬间会被删除。当前邀请码也会失效，需要时可生成新的。{name} 自己的分数和 XP 保持不变。",
+    "friends.remove.done":
+        "{name} 已不在群组中。",
 };
 
 export default zh;

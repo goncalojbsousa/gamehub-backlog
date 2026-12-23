@@ -6664,6 +6664,20 @@ const en: Catalogue = {
         "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
     "edu.chip":
         "Educational",
+    "friends.remove.title":
+        "Remove from the group",
+    "friends.remove.hint":
+        "Only the owner can do this. The person gets no notification.",
+    "friends.remove.button":
+        "Remove",
+    "friends.remove.aria":
+        "Remove {name} from the group",
+    "friends.remove.ask":
+        "Remove {name} from the group?",
+    "friends.remove.text":
+        "{name} will no longer see this group, and the moments {name} sent here are deleted. The current invite code is cancelled too; make a new one when you need it. {name} keeps their own scores and XP.",
+    "friends.remove.done":
+        "{name} is no longer in the group.",
 };
 
 export default en;
