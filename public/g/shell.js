@@ -81,13 +81,16 @@
      * the score as written (a time such as "1:23"), text the line under it.
      * round.end() with no number ends the round without a score (a lost round
      * of a game where a lower time is better must not become a record).
+     * round.end(undefined, { silent: true }) shows the end cover but tells Game9K
+     * nothing: even a round without a score counts toward the daily challenge and
+     * XP, which two people on one device must not collect. Play time still counts.
      */
     window.Round = function (game) {
         document.title = game.title;
         var cover = document.createElement('div');
         cover.className = 'cover';
         document.querySelector('.stage').appendChild(cover);
-        var playing = false;
+        var playing = false, reported = false; // reported: Game9K knows of a round that has not ended
         var chip = game.chip || null; // each game opts in (docs/nghiep-vu/43)
         var view = 0, rounds = 0;
 
@@ -108,7 +111,7 @@
             cover.hidden = true;
             playing = true;
             rounds++;
-            G9K.roundStart();
+            if (!reported) { reported = true; G9K.roundStart(); }
             game.start();
             if (chip && chip.hint && rounds === 1) {
                 var at = performance.now(), mine = view;
@@ -131,7 +134,7 @@
                 var o = opts || {}, has = typeof score === 'number' && isFinite(score);
                 show(o.heading || T('Hết lượt', 'Round over'), has ? (o.shown || num(score)) : null,
                     o.text || (has ? T('Điểm lượt này', 'Your score this round') : T('Lượt này không tính điểm.', 'No score this round.')), T('Chơi lại', 'Play again'));
-                G9K.roundEnd(has ? score : undefined);
+                if (!o.silent) { reported = false; G9K.roundEnd(has ? score : undefined); }
                 if (chip) Chip('hide');
                 if (chip && chip.result !== false && o.chip !== false) {
                     var mine = view;
