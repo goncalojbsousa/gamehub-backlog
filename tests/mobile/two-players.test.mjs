@@ -120,10 +120,12 @@ for (const engine of ENGINES) for (const size of SIZES) for (const face of [true
         // Fool's mate: Black, the second player, wins.
         const line = [['f2', 'f3'], ['e7', 'e5'], ['g2', 'g4'], ['d8', 'h4']];
         for (const [i, [a, b]] of line.entries()) {
+            // The board takes no tap until the piece has landed and the board has turned.
+            await t.frame.waitForFunction(() => !window.__chess3d.busy());
             assert.equal(await active(t), i % 2 ? 'Người 2' : 'Người 1');
             const low = await t.frame.evaluate(() => { const v = window.__chess3d.view(), C = window.Chess; return v.screenOf(C.squareOf('a1'))[1] > v.screenOf(C.squareOf('a8'))[1] ? 'white' : 'black'; });
             assert.equal(low, face || i % 2 === 0 ? 'white' : 'black', 'side by side, the player to move is near; face to face, the board stays');
-            await tap(a); await tap(b); await t.page.waitForTimeout(450);
+            await tap(a); await tap(b);
         }
         await t.g.locator('.cover h1').waitFor();
         assert.equal(await t.g.locator('.cover h1').textContent(), 'Chiếu hết! Người 2 thắng!');
