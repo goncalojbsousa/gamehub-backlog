@@ -134,11 +134,11 @@
         roundEnd: function (score) {
             if (!playing) return warn('roundEnd() without roundStart(), or called twice; ignored.');
             playing = false;
-            if (together) return; // no XP, no record; the page counts play time by itself
+            if (together) return; // no XP, no record; play time still counts
             var n = whole(score === undefined ? lastScore : score);
             post(n === undefined ? { type: 'g9k:round_end' } : { type: 'g9k:round_end', score: n });
         },
-        /** The coming rounds are for people sharing this device: they end unreported. */
+        /** The coming rounds end unreported. */
         together: function (on) { together = on === true; },
         learn: function (id) {
             if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
