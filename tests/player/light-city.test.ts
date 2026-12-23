@@ -54,7 +54,7 @@ test('no network, no ads, nothing Game9K does not allow, and no scare words', ()
 test('one city is one round: opened once in the code, closed once with points and once without', () => {
     const js = read(DIR + 'game.js');
     assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1); assert.match(js, /G9K\.ready\(\)/);
-    assert.equal(js.match(/localStorage\.setItem/g)?.length, 1, 'one save, in one object');
+    assert.doesNotMatch(js, /localStorage/, 'the save goes through G9K only'); assert.match(js, /^G9K\.load\(\{ old: 'g9k_light_city_v1', progress: LightCore\.reached \}\)/m); assert.match(read(FILES[0]), /shell\.js[\s\S]*chip-coach\.js[\s\S]*game\.js/);
 });
 
 test('twelve cities, each with a name, room between places and a way to three stars', () => {
@@ -127,9 +127,27 @@ test('the growing city: same map for everybody on one day, changes at midnight i
     assert.equal(C.steady(C.runDay(s)), 1);
 });
 
+type Kept = { stars: number[]; best: number[]; town: { best: number; days: number }; met: Record<string, number>; plays: number; now: string | null; city: unknown; run: unknown };
+const K = C as unknown as { read(o: unknown): Kept; reached(k: unknown): number; again(k: Kept): Kept; pack(s: State): Record<string, unknown>; resume(d: unknown): State | null };
+test('a save brings back the very city and the very day, rebuilt by the rules of the game', () => {
+    for (const l of C.LEVELS) { const s = C.solve(l), b = K.resume(JSON.parse(JSON.stringify(K.pack(s))))!; assert.deepEqual([b.put, b.lines.map((w) => [w.a, w.b]), b.inv], [s.put, s.lines.map((w) => [w.a, w.b]), s.inv]); assert.deepEqual(C.runDay(b), C.runDay(s)); }
+    const t = C.startTown(20811); C.put(t, 'bat', 'f'); C.runDay(t); t.calm = 64; t.score = 1234; C.nextDay(t, C.offers(t)[1]); C.nextDay(t, C.offers(t)[0]); C.put(t, 'sun', 'p');
+    const b = K.resume(JSON.parse(JSON.stringify(K.pack(t))))!; assert.deepEqual([b.day, b.calm, b.score, b.inv, b.places, b.level.weather, b.grow, b.put], [2, 64, 1234, t.inv, t.places, t.level.weather, t.grow, t.put]);
+    const good = K.pack(t); assert.ok(JSON.stringify(K.read({ run: good, city: K.pack(C.solve(C.LEVELS[11])) })).length < 3000, 'far under 32 KB');
+    for (const bad of [null, 5, {}, { ...good, seed: -1 }, { ...good, gifts: ['gold'] }, { ...good, calm: 0 }, { ...good, put: { p: 'constructor' } }, { ...good, put: { r: 'sun' } }, { ...good, lines: [['p', 'zz']] }, { put: {}, lines: [], n: 99 }, { put: {}, lines: [], n: '__proto__' }, { put: {}, lines: [], n: 'length' }, { put: { p: 'sun' }, lines: [['p', 'a'], ['a', 'p']], n: 0 }]) assert.equal(K.resume(bad), null, JSON.stringify(bad));
+});
+
+test('how far, a damaged save, the save of the first version, and starting over', () => {
+    assert.deepEqual(K.read({ stars: [9, -1, 'x', 2.7], best: [NaN, 5], met: { 'power-sun': 1, '<b>': 1 }, plays: 'a', now: 'town', run: {} }), { ...K.read(null), stars: [3, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0], best: [0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], met: { 'power-sun': 1 } });
+    const k = K.read({ v: 1, stars: [3, 2], best: [374, 300], town: { best: 9000, days: 8 }, met: { 'power-wind': 1 }, plays: 14, city: K.pack(C.solve(C.LEVELS[2])) }); assert.equal(K.reached(k), 5); assert.equal(k.now, 'city');
+    const a = K.again(k); assert.deepEqual([K.reached(a), a.city, a.now, a.best[0], a.town.best, a.met], [0, null, null, 374, 9000, { 'power-wind': 1 }]); assert.equal(K.reached(null), 0);
+});
+
 test('the notebook keeps to the study-notes standard and every figure is in the document', () => {
     const doc = read(DOC), all = { ...N.found, ...N.tips }; assert.equal(Object.keys(N.found).length, 9);
     for (const [id, n] of Object.entries(all)) { assert.match(id, /^[a-z0-9][a-z0-9-]{0,39}$/); for (const i of [0, 1]) { assert.ok(n.title[i].length > 3 && n.title[i].length <= 80, id); assert.ok(n.text[i].length > 20 && n.text[i].length <= 500, `${id} ${n.text[i].length}`); assert.doesNotMatch(n.text[i], /https?:|</); } }
+    const approved = JSON.parse(read('src/data/learn/g9k-light-city.json')) as { notes: { id: string }[] }; assert.deepEqual(approved.notes.map((n) => n.id).sort(), Object.keys(all).sort(), 'run tools/learn/build-notes.mts');
+    for (const id of [...read(DIR + 'game.js').matchAll(/'(tip-[a-z-]+)'/g)].map((m) => m[1])) assert.ok(N.tips[id], id);
     for (const n of Object.values(N.found)) { assert.ok(n.source); for (const f of n.text[0].match(/\d[\d.,]*\d|\d/g) ?? []) assert.ok(doc.includes(f), `${n.title[0]}: ${f} is not in ${DOC}`); }
     for (const k of ['sun', 'wind', 'hydro', 'gas'] as Kind[]) assert.ok(doc.includes(`| ${C.KIT[k].g} |`), k);
 });
