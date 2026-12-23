@@ -1,0 +1,111 @@
+import type { NewsArticle } from '@/src/lib/news/types';
+
+const article: NewsArticle = {
+    game: 'g9k-chip-runner',
+    topic: 'body',
+    date: '2026-12-23T13:00',
+    twoPlayers: true,
+    chipOnCover: 'shown',
+    shots: [
+        {
+            from: 'docs/nghiep-vu/anh/chip-runner/guide-1-lungs-crowd-1440x900.webp',
+            crop: [480, 0, 900],
+            vi: 'Cuối lá phổi, phế cầu kéo cả đàn tới. Chip đang bắn kháng thể IgM, năm tia toả ra.',
+            en: 'At the end of the lungs the whole pneumococcus crowd is here. Chip is shooting IgM, five shots that spread.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/chip-runner/guide-2-kidneys-1440x900.webp',
+            crop: [440, 0, 900],
+            vi: 'Trong thận: kháng thể IgA bắn hai tia một lúc, bạch cầu trung tính đứng chờ phía dưới.',
+            en: 'In the kidneys: IgA fires two shots at once, and a neutrophil waits below.',
+        },
+        {
+            from: 'docs/nghiep-vu/anh/chip-runner/guide-3-brain-1440x900.webp',
+            crop: [430, 0, 900],
+            vi: 'Trong não, có bệ sáng lên rồi mờ đi. Nhảy khi bệ còn sáng nhé!',
+            en: 'In the brain some platforms light up and then fade. Jump while they still shine!',
+        },
+    ],
+    vi: {
+        title: 'Chip Khám Phá Cơ Thể: chạy, nhảy đôi và bắn kháng thể',
+        dek: 'Chip thu nhỏ, chạy qua phổi, dạ dày, thận, gan, tim và não. Mẹo giữ chuỗi x5, dùng khiên và vượt qua sáu đàn lớn.',
+        story: [
+            'Hôm nay Chip bé xíu, bé tới mức sợi lông mao trong phổi cũng đẩy Chip chạy vèo vèo. Khăn xanh bay phần phật!',
+            'Đang vui thì cả một đàn phế cầu kéo tới, rung rung như thạch. Chip đứng ngó, thế là trúng một bong bóng ngay mũi.',
+            'Lần sau Chip khôn hơn: thấy đàn rung là né trước, rồi mới bắn trả. Hoá ra tụi nó báo trước cho mình hết!',
+        ],
+        steps: [
+            'Bấm "Chơi". Chạy bằng A D hoặc ← →, trên điện thoại thì giữ ◀ ▶.',
+            'Nhảy bằng W, ↑ hoặc Space. Đang trên không, bấm thêm lần nữa để nhảy đôi.',
+            'Giữ J hoặc K để bắn kháng thể. Trên điện thoại, kháng thể tự bắn khi có vi khuẩn ở gần.',
+            'Giữ E để giơ khiên. Bong bóng chạm khiên sẽ bật ngược lại.',
+            'Chạm vào tương bào để nhận kháng thể mới, chạm vào bạch cầu để bạn ấy chạy cùng.',
+            'Cuối mỗi cơ quan có một đàn lớn. Vượt qua thì sang cơ quan mới và thêm 2 tim.',
+        ],
+        tips: [
+            'Cứ 6 con liền nhau thì điểm nhân tăng một bậc, tới x5. Trúng đòn là chuỗi về 0, nên né quan trọng hơn bắn nhanh.',
+            'Con nào đang nằm trong lưới của bạch cầu trung tính thì mỗi phát bắn mạnh gấp đôi. Tranh thủ nhé!',
+            'Khiên giữ lâu sẽ mệt và phải nghỉ. Giơ lên lúc bong bóng tới gần rồi hạ xuống ngay.',
+            'Klebsiella khép vỏ lại thì bắn không ăn thua. Đợi vỏ mở ra rồi hãy bắn.',
+            'Muốn điểm cao thì bắt đầu từ Phổi. Đã tới cơ quan nào, bạn có thể chọn chạy từ đó để tập.',
+        ],
+        facts: [
+            'Lớp nhầy trong đường thở giữ bụi và vi khuẩn lại. Lông mao li ti quét lớp nhầy đó ngược lên phía họng.',
+            'Nếp gấp, nhung mao và vi nhung mao làm diện tích hấp thu của ruột non rộng thêm hơn 600 lần.',
+            'Hồng cầu trưởng thành không có nhân, nên có thêm chỗ chở oxy. Mỗi hồng cầu sống chừng bốn tháng.',
+            'Kháng thể IgM là năm chữ Y ghép lại, và là loại ra đầu tiên khi cơ thể gặp mầm bệnh mới.',
+        ],
+        who: 'Bạn thích chạy nhảy và tò mò bên trong cơ thể có gì. Hai người cùng đội trên máy tính hoặc máy tính bảng.',
+        time: 'Khoảng 1–2 phút một cơ quan, có sáu cơ quan. Bấm tạm dừng lúc nào cũng được.',
+        dare: 'Chip tới Não với một tim cuối cùng mà vẫn qua. Bạn còn mấy tim?',
+        note: 'Ống bắn và khiên là tưởng tượng. Game là kiến thức phổ thông, không phải lời khuyên y tế.',
+    },
+    en: {
+        title: 'Chip Explores the Body: run, double jump, shoot antibodies',
+        dek: 'A tiny Chip runs through lungs, stomach, kidneys, liver, heart and brain. Tips for the x5 chain, the shield and the six crowds.',
+        story: [
+            'Today I am tiny, so tiny that the little hairs in the lungs push me along. Whoosh, my blue scarf is flying!',
+            'Then a whole crowd of pneumococcus rolled in, wobbling like jelly. I stopped to stare and got a bubble right on the nose.',
+            'Next time I was wiser: when the crowd shakes, dodge first, then shoot back. They tell you every time!',
+        ],
+        steps: [
+            'Press "Play". Run with A D or ← →; on a phone hold ◀ ▶.',
+            'Jump with W, ↑ or Space. In the air, press once more for a double jump.',
+            'Hold J or K to shoot antibodies. On a phone they fire by themselves when a germ is near.',
+            'Hold E to raise the shield. Bubbles that touch it bounce back.',
+            'Touch a plasma cell to get a new antibody, touch a white cell and it runs along with you.',
+            'A big crowd waits at the end of each organ. Get past it to reach the next organ with 2 more hearts.',
+        ],
+        tips: [
+            'Every 6 germs in a row raise the multiplier by one, up to x5. One hit sets the chain back to 0, so dodging matters more than fast shooting.',
+            'A germ held in the neutrophil’s net takes double from every shot. Make the most of it!',
+            'A shield held for long gets tired and has to rest. Raise it when a bubble is close, then lower it.',
+            'When Klebsiella closes its capsule, shots do nothing. Wait until it opens, then shoot.',
+            'For a high score start from the lungs. Any organ you have reached can be picked as a start for practice.',
+        ],
+        facts: [
+            'Mucus in the airways traps dust and germs. Tiny hairs called cilia sweep that mucus back up towards the throat.',
+            'Folds, villi and microvilli make the absorbing surface of the small intestine more than 600 times larger.',
+            'Grown red cells have no nucleus, which leaves more room to carry oxygen. Each lives for about four months.',
+            'An IgM antibody is five Ys joined together, and it is the first kind made when a new germ appears.',
+        ],
+        who: 'Anyone who loves running and jumping and wonders what is inside the body. Two on one team on a computer or tablet.',
+        time: 'About 1–2 minutes an organ, six organs. You can pause at any time.',
+        dare: 'I got through the brain with my very last heart. How many will you have left?',
+        note: 'The launcher and the shield are make-believe. This is general knowledge, not medical advice.',
+    },
+    cards: {
+        zh: '小小的 Chip 跑过肺、胃、肾、肝、心脏和大脑，二段跳，发射抗体。',
+        es: 'Un Chip diminuto recorre pulmones, estómago, riñones, hígado, corazón y cerebro lanzando anticuerpos.',
+        hi: 'नन्हा Chip फेफड़ों, पेट, गुर्दों, जिगर, दिल और दिमाग में दौड़ता है और एंटीबॉडी छोड़ता है।',
+        ar: 'يركض Chip الصغير عبر الرئتين والمعدة والكليتين والكبد والقلب والدماغ ويطلق الأجسام المضادة.',
+        fr: 'Un Chip minuscule court dans les poumons, l’estomac, les reins, le foie, le cœur et le cerveau.',
+        pt: 'Um Chip minúsculo corre por pulmões, estômago, rins, fígado, coração e cérebro lançando anticorpos.',
+        ru: 'Крошечный Chip бежит через лёгкие, желудок, почки, печень, сердце и мозг и выпускает антитела.',
+        ja: '小さくなったChipが肺、胃、腎臓、肝臓、心臓、脳を走り、2段ジャンプで抗体を発射！',
+        ko: '작아진 Chip이 폐, 위, 콩팥, 간, 심장, 뇌를 달리며 이단 점프와 항체로 헤쳐 나가요.',
+        it: 'Un Chip minuscolo corre tra polmoni, stomaco, reni, fegato, cuore e cervello lanciando anticorpi.',
+    },
+};
+
+export default article;
