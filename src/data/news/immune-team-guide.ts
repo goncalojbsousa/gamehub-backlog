@@ -57,6 +57,11 @@ const article: NewsArticle = {
         who: 'Bạn thích game tay nhanh mắt tinh. Hai người cùng đội hoặc đấu nhau trên một máy.',
         time: 'Khoảng 5–12 phút mỗi lượt.',
         dare: 'Chuỗi x5 của Chip đây. Bạn nối dài hơn được không?',
+        share: {
+            question: 'Vì sao đại thực bào phải đợi vòng xanh rồi mới ăn vi khuẩn',
+            topic: 'đội bạch cầu trong cơ thể',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Đây là trò chơi, không phải lời khuyên y tế.',
     },
     en: {
@@ -90,6 +95,11 @@ const article: NewsArticle = {
         who: 'Players with quick hands and sharp eyes. Two can team up or face each other on one device.',
         time: 'About 5–12 minutes a round.',
         dare: 'Here is Chip’s x5 chain. Can you make a longer one?',
+        share: {
+            question: 'Why does a macrophage wait for the green ring before it eats a germ',
+            topic: 'the body’s white cell team',
+            subject: 'science',
+        },
         note: 'This is a game, not medical advice.',
     },
     cards: {

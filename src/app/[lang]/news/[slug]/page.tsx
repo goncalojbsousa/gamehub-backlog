@@ -10,6 +10,7 @@ import { OG_LOCALES } from '@/src/constants/ogLocales';
 import { serverT } from '@/src/lib/i18n/server-t';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { NEWS, NEWS_LOCALES, findNews, newsCover, newsOgImage, newsPath, newsShots, relatedNews } from '@/src/lib/news/articles';
+import { newsIntros } from '@/src/lib/news/intros';
 import { newsGameTitle, newsLang, newsText } from '@/src/lib/news/read';
 import { ORGANIZATION_ID, breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
 import { langParam, pageMeta } from '@/src/lib/seo/meta';
@@ -76,6 +77,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
         title: text.title,
         text: text.dare,
         fallbackPath: localePath(newsPath(news.slug), locale),
+        intros: newsIntros(news, locale, t, serverT('en')),
     };
     const day = new Intl.DateTimeFormat(lang === 'vi' ? 'vi' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${news.date}:00Z`));
     const url = absoluteUrl(localePath(newsPath(news.slug), lang));

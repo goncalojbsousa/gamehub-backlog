@@ -97,6 +97,93 @@ for (const engine of ENGINES) {
     });
 }
 
+/** A guest's page with the share API answered, the clipboard and the system share sheet recorded. */
+async function sharePage(browser, phone, at) {
+    const { page, context, errors } = await phonePage(browser, phone);
+    const links = [];
+    const events = [];
+    await page.addInitScript(() => {
+        window.__copied = [];
+        window.__shared = [];
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => void window.__copied.push(t) } });
+        // Before a new tab the words are copied by selection: Chrome refuses writeText once the page lost focus.
+        document.execCommand = (what) => what === 'copy' && !window.__opening && Boolean(window.__copied.push(document.activeElement.value));
+        Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => void window.__shared.push(d) });
+        window.open = () => ((window.__opening = true), setTimeout(() => (window.__opening = false), 50), { location: { set href(to) { window.__opened = to; } }, close() {} });
+    });
+    await page.route('**/api/player/**', (r) => {
+        if (r.request().url().endsWith('/sync')) events.push(...(r.request().postDataJSON()?.events ?? []));
+        return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+    });
+    await page.route('**/api/share', (r) => {
+        links.push(r.request().postDataJSON());
+        return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
+    });
+    await open(page, at);
+    return { page, context, errors, links, events, linkOf: (channel) => `${BASE}/s/${links.filter((x) => x.channel === channel).at(-1)?.code}` };
+}
+
+const HEART = '/news/heart-beat-guide';
+for (const engine of ENGINES) {
+    test(`${engine}: ready-made introductions: seven to pick from, copied with the link of their channel, remembered`, async () => {
+        const browser = await launch(engine);
+        try {
+            for (const phone of [PHONES[0], PHONES[1]]) {
+                const { page, context, errors, events, linkOf } = await sharePage(browser, phone, HEART);
+                await page.locator('[data-share=intros]').first().click();
+                const sheet = page.getByRole('dialog');
+                const intros = sheet.getByTestId('share-intros');
+                await intros.waitFor();
+                assert.equal(await intros.locator('[data-intro]').count(), 7);
+                const preview = intros.getByTestId('intro-preview');
+                assert.equal(await preview.count(), 1, 'one preview at a time');
+                assert.match(await preview.innerText(), /^Chip đang kể: Bạn đặt tay lên ngực xem/, 'the first one is picked');
+                assert.ok(await sheet.evaluate((el) => el.scrollWidth <= el.clientWidth), `${phone.name}: the sheet scrolls sideways`);
+                for (const b of await intros.locator('button').all()) assert.ok((await b.boundingBox()).height >= 43.5, `${phone.name}: thumb-sized`);
+
+                await intros.locator('[data-intro="2"] button').click();
+                await intros.locator('[data-share=intro-copy]').click();
+                await sheet.getByRole('status').waitFor();
+                const words = 'Bạn giữ nhịp tim được bao lâu khi đá bóng? Mình vừa đọc mẹo của Chip, bạn thử xem sao:';
+                assert.deepEqual(await page.evaluate(() => window.__copied), [`${words} ${linkOf('copy')}`]);
+
+                // Facebook takes the address alone; the words wait on the clipboard, with Facebook's own link.
+                await sheet.getByRole('button', { name: 'Facebook' }).click();
+                await sheet.getByText('Dán vào Facebook nhé').waitFor();
+                assert.equal(await page.evaluate(() => window.__copied.at(-1)), `${words} ${linkOf('facebook')}`);
+                assert.equal(await page.evaluate(() => window.__opened), `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(linkOf('facebook'))}`);
+                // Zalo on a phone is in the system sheet: again the link alone.
+                await sheet.getByRole('button', { name: 'Zalo', exact: true }).click();
+                await sheet.getByText('Dán vào Zalo nhé').waitFor();
+                assert.equal(await page.evaluate(() => window.__copied.at(-1)), `${words} ${linkOf('zalo')}`);
+                assert.deepEqual(Object.keys(await page.evaluate(() => window.__shared.at(-1))).sort(), ['title', 'url']);
+                // The phone's own share button sends the words along.
+                await sheet.getByRole('button', { name: 'Khác…' }).click();
+                await page.waitForFunction(() => window.__shared.length === 2);
+                const shared = await page.evaluate(() => window.__shared.at(-1));
+                assert.deepEqual([shared.text, shared.url], [words, linkOf('native')]);
+                // "Sao chép link" is still the short message.
+                await sheet.getByRole('button', { name: 'Sao chép link' }).click();
+                await sheet.getByText('Đã sao chép link.', { exact: true }).waitFor();
+                assert.doesNotMatch(await page.evaluate(() => window.__copied.at(-1)), /Mình vừa đọc/);
+
+                await page.waitForFunction(() => new Promise((r) => setTimeout(() => r(true), 4000)));
+                const named = (name) => events.filter((e) => e.name === name).map((e) => e.props);
+                assert.deepEqual(named('share_template_select').map((x) => x.template), [2]);
+                assert.deepEqual(named('share_template_copy').map((x) => [x.template, x.channel]), [[2, 'copy'], [2, 'facebook'], [2, 'zalo']]);
+
+                await page.reload({ waitUntil: 'networkidle' });
+                await page.locator('[data-share=intros]').first().click();
+                assert.equal(await sheet.locator('[data-intro="2"] button').first().getAttribute('aria-expanded'), 'true', 'remembered');
+                assert.deepEqual(real(errors), []);
+                await context.close();
+            }
+        } finally {
+            await browser.close();
+        }
+    });
+}
+
 test('link previews: title, summary and a 1200×630 picture; the ten other languages point at the English article', async () => {
     const head = async (p) => (await fetch(`${BASE}${p}`)).text();
     const vi = await head(ARTICLE);

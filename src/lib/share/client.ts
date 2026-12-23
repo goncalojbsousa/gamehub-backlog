@@ -58,13 +58,13 @@ export async function pushShare(identity: ActiveIdentity, share: LocalShare, fet
  */
 export async function createShare(
     identity: ActiveIdentity,
-    input: { kind: ShareKind; channel: ShareChannel; gameSlug?: string; score?: number },
+    input: { kind: ShareKind; channel: ShareChannel; gameSlug?: string; score?: number; /** Made beforehand, when the link must be copied inside the click. */ code?: string },
     waitMs = 3000
 ): Promise<LocalShare> {
     const share: LocalShare = {
-        code: newShareCode(),
-        playerId: identity.playerId,
         ...input,
+        code: input.code ?? newShareCode(),
+        playerId: identity.playerId,
         createdAt: new Date().toISOString(),
         state: 'pending',
     };

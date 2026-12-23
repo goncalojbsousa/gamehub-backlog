@@ -6640,6 +6640,50 @@ const fr: Catalogue = {
         "Jeux sur la santé",
     "play.healthLine":
         "Joue et explore ton corps avec Chip.",
+    "share.introTitle":
+        "Présentations toutes prêtes",
+    "share.introHint":
+        "Choisis-en une, copie-la, puis colle-la dans Facebook ou Zalo.",
+    "share.introCopy":
+        "Copier la présentation",
+    "share.introCopied":
+        "Présentation copiée. Colle-la dans ta publication ou ton message.",
+    "share.introFacebook":
+        "Présentation copiée. Colle-la dans Facebook.",
+    "share.introZalo":
+        "Présentation copiée. Colle-la dans Zalo.",
+    "share.introMessenger":
+        "Présentation copiée. Colle-la dans Messenger.",
+    "news.introName.1":
+        "Chip raconte",
+    "news.introName.2":
+        "Demande à un ami",
+    "news.introName.3":
+        "Pour les parents",
+    "news.introName.4":
+        "Pour les enseignants",
+    "news.introName.5":
+        "3 astuces rapides",
+    "news.introName.6":
+        "Chip et la sécurité des enfants",
+    "news.introName.7":
+        "Groupe familial",
+    "news.introHealth":
+        "Le jeu présente des connaissances générales, pas un avis médical.",
+    "news.intro.1":
+        "Chip raconte : {hook}\n\n{summary}\nJoue à {game} avec Chip, gratuit et sans installation : {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "Un court article pour aider votre enfant à comprendre « {topic} » avec le jeu {game}. 2 minutes de lecture, se joue dans le navigateur, gratuit, sans publicité dans le jeu : {link}",
+    "news.intro.4":
+        "Une idée de 10 minutes pour un cours sur « {subject} » : lire “{title}”, puis faire jouer la classe à {game}. Dans le navigateur, sans compte : {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip est le renard navigateur de Game9K. De quoi rassurer les parents :\n• Chip est un personnage de dessin animé, pas une vraie personne, et n’envoie pas de messages privés.\n• Les moins de 18 ans et les visiteurs non connectés interrogent Chip sur un jeu avec des questions toutes prêtes. Les mots tapés dans la recherche de jeux sont lus uniquement sur le serveur de Game9K et ne sont pas envoyés ailleurs.\n• Il n’y a ni discussion ni messages privés entre les personnes.\n• Pas de jeux de cartes, de jeux d’argent ni de boîtes à butin. Âge déclaré de moins de 18 ans : 60 minutes maximum par jeu et 180 minutes par jour.\nL’article du jour : {title} – {link}",
+    "news.intro.7":
+        "{game} : {line} Touche et joue 👉 {link}",
 };
 
 export default fr;

@@ -44,6 +44,18 @@ Chưa làm ảnh động: ảnh tĩnh nhẹ hơn và đủ rõ cho ba game mẫu
 - Link mở bài, từ đó một chạm là vào game. Máy chủ chưa lưu được link thì chia sẻ thẳng địa chỉ bài.
 - Không nhúng script mạng xã hội. Không thưởng, không khoá gì sau việc chia sẻ. Phần gửi dùng chung ở `src/lib/share/send.ts`.
 
+### Lời giới thiệu soạn sẵn
+
+Chủ dự án duyệt 7 mẫu, 23/12/2026. Nút "Lời giới thiệu soạn sẵn" dưới hàng nút chia sẻ mở bảng chia sẻ; mỗi mẫu có phần xem trước và nút "Sao chép lời giới thiệu". Mẫu đã chọn được nhớ trên máy (`g9k:share-intro`), mặc định mẫu 1.
+
+- Facebook, Zalo, Messenger: lời giới thiệu chỉ vào bộ nhớ tạm, người dùng tự dán; hộp chia sẻ chỉ nhận link (Facebook cấm điền sẵn chữ). Nút "Khác…" của điện thoại gửi kèm chữ. "Sao chép link" vẫn là câu ngắn như trước.
+- Link trong lời giới thiệu là `/s/<mã>` của đúng kênh vừa bấm.
+- Sự kiện: `share_template_select` (`template`, `surface`), `share_template_copy` (`template`, `channel`, `code`, `surface`), cùng đường với `share_click`.
+- Câu chữ: khoá `news.intro.*`. Ghép ở máy chủ (`src/lib/news/intros.ts`) từ trường `share` tuỳ chọn của bài; thiếu thì lấy từ bài (mở bài, tóm tắt, ba mẹo đầu, câu hỏi trong tiêu đề hoặc lời thách). Thiếu hẳn dữ liệu thì ẩn mẫu đó. Bài mới nên viết `question`, `topic`, và `subject` nếu hợp một môn học.
+- Dòng "không phải lời khuyên y tế" có ở mẫu 3 của bài chủ đề `body` hoặc bài có `health: true`.
+- Mẫu 6 nói về an toàn: đổi giờ chơi, luật Hỏi Chip hay ô tìm game thì phải sửa câu này.
+- 10 ngôn ngữ còn lại: mẫu 1, 3, 4, 6, 7 đã dịch; mẫu 2 và 5 là tiếng Anh vì dùng nguyên câu của bài.
+
 ## 4. Nút trên trang chơi game
 
 Game đã có bài đăng thì dưới khung game có Chip chỉ tay vào nút **"Hướng dẫn chơi game này"** (`src/components/news/guide-invite.tsx`). Game chưa có bài thì không hiện gì. Nút nằm ngoài khung game, đứng yên, không phủ lên game (luật P15), chỉ là HTML từ máy chủ.
@@ -96,4 +108,4 @@ Cách chơi viết sau khi mở từng game bằng Playwright ngày 23/12/2026. 
 
 ## 7. Kiểm tra
 
-`tests/player/news.test.ts`, `tests/mobile/news.test.mjs`, `tests/player/page-end.test.ts`, `tests/mobile/page-end.test.mjs`, hạn mức JS trong `tools/perf/budget.mjs`. Ảnh duyệt: `docs/screenshots/chip-news/`, chụp lại bằng `NEWS_SHOTS=<thư mục> node --test tests/mobile/news.test.mjs`. `list-later-1440x900.webp` cho thấy trang danh sách khi có hơn mười bài.
+`tests/player/news.test.ts`, `tests/player/news-intros.test.ts`, `tests/mobile/news.test.mjs`, `tests/player/page-end.test.ts`, `tests/mobile/page-end.test.mjs`, hạn mức JS trong `tools/perf/budget.mjs`. Ảnh duyệt: `docs/screenshots/chip-news/`, chụp lại bằng `NEWS_SHOTS=<thư mục> node --test tests/mobile/news.test.mjs`. `list-later-1440x900.webp` cho thấy trang danh sách khi có hơn mười bài.

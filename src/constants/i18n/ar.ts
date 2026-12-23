@@ -6640,6 +6640,50 @@ const ar: Catalogue = {
         "ألعاب عن الصحة",
     "play.healthLine":
         "العب واستكشف جسمك مع Chip.",
+    "share.introTitle":
+        "مقدمات جاهزة",
+    "share.introHint":
+        "اختر واحدة وانسخها ثم الصقها في Facebook أو Zalo.",
+    "share.introCopy":
+        "نسخ المقدمة",
+    "share.introCopied":
+        "تم نسخ المقدمة. الصقها في منشورك أو رسالتك.",
+    "share.introFacebook":
+        "تم نسخ المقدمة. الصقها في Facebook.",
+    "share.introZalo":
+        "تم نسخ المقدمة. الصقها في Zalo.",
+    "share.introMessenger":
+        "تم نسخ المقدمة. الصقها في Messenger.",
+    "news.introName.1":
+        "Chip يحكي",
+    "news.introName.2":
+        "اسأل صديقًا",
+    "news.introName.3":
+        "للوالدين",
+    "news.introName.4":
+        "للمعلمين",
+    "news.introName.5":
+        "3 نصائح سريعة",
+    "news.introName.6":
+        "Chip وسلامة الأطفال",
+    "news.introName.7":
+        "مجموعة العائلة",
+    "news.introHealth":
+        "اللعبة تقدم معلومات عامة وليست نصيحة طبية.",
+    "news.intro.1":
+        "يحكي Chip: {hook}\n\n{summary}\nالعب {game} مع Chip مجانًا ودون تثبيت: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "مقال قصير يساعد طفلك على فهم «{topic}» من خلال لعبة {game}. قراءة دقيقتين، ولعب مباشر في المتصفح، مجانًا ودون إعلانات داخل اللعبة: {link}",
+    "news.intro.4":
+        "فكرة لعشر دقائق في حصة «{subject}»: اقرؤوا “{title}” ثم دعوا الصف يلعب {game}. تعمل في المتصفح ودون حساب: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip هو الثعلب الملّاح في Game9K. ليطمئن الوالدان:\n• Chip شخصية كرتونية وليس شخصًا حقيقيًا، ولا يرسل رسائل خاصة.\n• من هم دون 18 عامًا والزوار غير المسجلين يسألون Chip عن اللعبة بأسئلة جاهزة. ما يُكتب في خانة البحث عن الألعاب يُقرأ على خادم Game9K فقط ولا يُرسل إلى الخارج.\n• لا توجد دردشة ولا رسائل خاصة بين الأشخاص.\n• لا ألعاب ورق ولا قمار ولا صناديق حظ. من ذكر أن عمره دون 18 عامًا: 60 دقيقة كحد أقصى لكل لعبة و180 دقيقة في اليوم.\nمقال اليوم: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} اضغط والعب 👉 {link}",
 };
 
 export default ar;

@@ -13,7 +13,7 @@ import { sitemapEntries } from '../../src/lib/seo/sitemap-data';
 import { pageMeta } from '../../src/lib/seo/meta';
 
 const pub = (p: string) => path.resolve(__dirname, '../../public', p.slice(1));
-const lines = (t: NewsText) => [t.title, t.dek, ...t.story, ...t.steps, ...t.tips, ...t.facts, t.who, t.time, t.dare, t.note ?? '', ...Object.values(t.heads ?? {})];
+const lines = (t: NewsText) => [t.title, t.dek, ...t.story, ...t.steps, ...t.tips, ...t.facts, t.who, t.time, t.dare, t.note ?? '', ...Object.values(t.heads ?? {}), ...Object.values(t.share ?? {}).flat()];
 const all = ALL_NEWS.flatMap((n) => [...lines(n.vi), ...lines(n.en), ...Object.values(n.cards), ...n.shots.flatMap((x) => [x.vi, x.en])]);
 const words = (t: NewsText) => lines(t).join(' ').split(/\s+/).length;
 

@@ -6640,6 +6640,50 @@ const hi: Catalogue = {
         "सेहत वाले गेम",
     "play.healthLine":
         "Chip के साथ खेलें और अपने शरीर को जानें।",
+    "share.introTitle":
+        "तैयार परिचय",
+    "share.introHint":
+        "एक चुनें, कॉपी करें, फिर Facebook या Zalo में पेस्ट करें।",
+    "share.introCopy":
+        "परिचय कॉपी करें",
+    "share.introCopied":
+        "परिचय कॉपी हो गया। इसे पोस्ट या संदेश में पेस्ट करें।",
+    "share.introFacebook":
+        "परिचय कॉपी हो गया। इसे Facebook में पेस्ट करें।",
+    "share.introZalo":
+        "परिचय कॉपी हो गया। इसे Zalo में पेस्ट करें।",
+    "share.introMessenger":
+        "परिचय कॉपी हो गया। इसे Messenger में पेस्ट करें।",
+    "news.introName.1":
+        "Chip सुनाता है",
+    "news.introName.2":
+        "दोस्त से पूछें",
+    "news.introName.3":
+        "माता-पिता के लिए",
+    "news.introName.4":
+        "शिक्षकों के लिए",
+    "news.introName.5":
+        "3 छोटी टिप्स",
+    "news.introName.6":
+        "Chip और बच्चों की सुरक्षा",
+    "news.introName.7":
+        "परिवार ग्रुप",
+    "news.introHealth":
+        "गेम में सामान्य जानकारी है, चिकित्सा सलाह नहीं।",
+    "news.intro.1":
+        "Chip सुना रहा है: {hook}\n\n{summary}\nChip के साथ {game} खेलें, मुफ़्त, कुछ इंस्टॉल नहीं करना: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "एक छोटा लेख जो {game} गेम के ज़रिए बच्चे को “{topic}” समझने में मदद करता है। 2 मिनट में पढ़ें, सीधे ब्राउज़र में खेलें, मुफ़्त, गेम में विज्ञापन नहीं: {link}",
+    "news.intro.4":
+        "“{subject}” की कक्षा के लिए 10 मिनट का सुझाव: “{title}” पढ़ें, फिर पूरी कक्षा {game} खेले। ब्राउज़र में चलता है, खाते की ज़रूरत नहीं: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip, Game9K का लोमड़ी नेविगेटर है। माता-पिता निश्चिंत रहें:\n• Chip एक कार्टून पात्र है, असली इंसान नहीं, और निजी संदेश नहीं भेजता।\n• 18 से कम उम्र के खिलाड़ी और बिना लॉगिन वाले मेहमान Chip से गेम के बारे में तैयार सवालों से ही पूछते हैं। गेम खोज में लिखे शब्द केवल Game9K के अपने सर्वर पर पढ़े जाते हैं, बाहर नहीं भेजे जाते।\n• लोगों के बीच कोई चैट या निजी संदेश नहीं है।\n• ताश, जुआ या लूट बॉक्स नहीं। जिन्होंने उम्र 18 से कम बताई है: हर गेम अधिकतम 60 मिनट, दिन में अधिकतम 180 मिनट।\nआज का लेख: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} टैप करें और खेलें 👉 {link}",
 };
 
 export default hi;

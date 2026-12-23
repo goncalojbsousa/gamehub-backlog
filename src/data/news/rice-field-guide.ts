@@ -56,6 +56,11 @@ const article: NewsArticle = {
         who: 'Hợp với mọi lứa tuổi, nhất là khi có ông bà kể chuyện đồng áng bên cạnh.',
         time: 'Khoảng 10–15 phút một vụ. Vắng mặt thì cây vẫn lớn chậm, không bao giờ chết.',
         dare: 'Chip gặt xong vụ lúa 120 ngày rồi. Khóm lúa của bạn trổ bông chưa?',
+        share: {
+            question: 'Lá lúa già bị vàng trước, cây đang thiếu gì',
+            topic: 'cây lúa lớn lên thế nào',
+            subject: 'Sinh học',
+        },
         note: 'Ngoài đời, phân bón chỉ người lớn được dùng.',
     },
     en: {
@@ -90,6 +95,11 @@ const article: NewsArticle = {
         who: 'All ages, even better with a grandparent who knows the fields.',
         time: 'About 10–15 minutes a season. While you are away the plant grows slowly and never dies.',
         dare: 'Chip has harvested a 120-day season. Is your rice flowering yet?',
+        share: {
+            question: 'The old rice leaves turn yellow first: what is the plant missing',
+            topic: 'how rice grows',
+            subject: 'biology',
+        },
         note: 'In real life, only grown-ups may handle fertiliser.',
     },
     cards: {

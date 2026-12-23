@@ -57,6 +57,10 @@ const article: NewsArticle = {
         who: 'Bạn đã biết cách đi từng quân. Mới học thì chơi vài ván với Bé Su trước.',
         time: 'Khoảng 10–20 phút một ván. Thành tích tự lưu trên máy của bạn.',
         dare: 'Chip hạ Bé Su sau 19 nước mà còn mất cả hậu. Bạn có thắng gọn hơn Chip không?',
+        share: {
+            question: 'Tám đối thủ, tám kiểu đánh: bạn thắng được mấy người',
+            topic: 'những kiểu chơi cờ khác nhau',
+        },
         note: 'Tám đối thủ là nhân vật hư cấu. Số Elo trong game chỉ là ước lượng để so sánh ai mạnh hơn, không phải điểm Elo chính thức.',
     },
     en: {
@@ -92,6 +96,10 @@ const article: NewsArticle = {
         who: 'Players who know how the pieces move. If you are new, start with a few games against Little Su.',
         time: 'About 10–20 minutes a game. Your record is saved on your device.',
         dare: 'Chip needed 19 moves to beat Little Su and lost his queen on the way. Can you do it more neatly?',
+        share: {
+            question: 'Eight opponents, eight styles: how many can you beat',
+            topic: 'different styles of chess',
+        },
         note: 'The eight opponents are made up. Their Elo numbers are estimates to show who is stronger, not official ratings.',
     },
     cards: {

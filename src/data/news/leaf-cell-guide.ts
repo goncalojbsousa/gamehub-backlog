@@ -54,6 +54,11 @@ const article: NewsArticle = {
         who: 'Rất hợp với các bạn học Sinh lớp 10. Bạn nhỏ hơn vẫn chăm tế bào ngon lành.',
         time: 'Khoảng 10–15 phút một tế bào. Game tự lưu trên máy.',
         dare: 'Tế bào lá của Chip vừa chia đôi. Bạn chia được mấy tế bào?',
+        share: {
+            question: 'Trời tối, không còn nắng, tế bào lá lấy gì mà ăn',
+            topic: 'bên trong một tế bào lá',
+            subject: 'Sinh học',
+        },
     },
     en: {
         title: 'Chip Visits a Leaf Cell: find the bottleneck, then divide the cell',
@@ -85,6 +90,11 @@ const article: NewsArticle = {
         who: 'Great for students of cell biology. Younger players can look after a cell just as well.',
         time: 'About 10–15 minutes a cell. The game saves on your device.',
         dare: 'Chip’s leaf cell just divided. How many cells can you make?',
+        share: {
+            question: 'When the sun goes down, what does a leaf cell eat',
+            topic: 'the inside of a leaf cell',
+            subject: 'biology',
+        },
     },
     cards: {
         zh: '叶子里有一条生产线：糖、ATP、蛋白质、运输。找出瓶颈，再亲手分裂细胞。',

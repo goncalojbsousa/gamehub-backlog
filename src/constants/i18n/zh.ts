@@ -6640,6 +6640,50 @@ const zh: Catalogue = {
         "健康游戏",
     "play.healthLine":
         "和 Chip 一起边玩边探索身体。",
+    "share.introTitle":
+        "现成的介绍语",
+    "share.introHint":
+        "选一条，复制后粘贴到 Facebook 或 Zalo。",
+    "share.introCopy":
+        "复制介绍语",
+    "share.introCopied":
+        "介绍语已复制，粘贴到帖子或消息里吧。",
+    "share.introFacebook":
+        "介绍语已复制，粘贴到 Facebook 吧。",
+    "share.introZalo":
+        "介绍语已复制，粘贴到 Zalo 吧。",
+    "share.introMessenger":
+        "介绍语已复制，粘贴到 Messenger 吧。",
+    "news.introName.1":
+        "Chip 讲故事",
+    "news.introName.2":
+        "问问朋友",
+    "news.introName.3":
+        "给爸爸妈妈",
+    "news.introName.4":
+        "给老师",
+    "news.introName.5":
+        "3 个小技巧",
+    "news.introName.6":
+        "Chip 与儿童安全",
+    "news.introName.7":
+        "家庭群",
+    "news.introHealth":
+        "游戏内容是科普知识，不是医疗建议。",
+    "news.intro.1":
+        "Chip 在讲：{hook}\n\n{summary}\n和 Chip 一起玩《{game}》，免费，无需安装：{link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "一篇短文，通过游戏《{game}》帮孩子了解“{topic}”。2 分钟读完，浏览器里直接玩，免费，游戏内无广告：{link}",
+    "news.intro.4":
+        "“{subject}”课的 10 分钟小点子：先读《{title}》，再让全班玩《{game}》。浏览器里就能玩，无需账号：{link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip 是 Game9K 的狐狸领航员。家长可以放心：\n• Chip 是卡通角色，不是真人，也不会发私信。\n• 未满 18 岁的玩家和未登录的访客，只能用现成的问题向 Chip 了解游戏。在找游戏的输入框里打的字只在 Game9K 自己的服务器上读取，不会发送到外部。\n• 人与人之间没有聊天，也没有私信。\n• 没有纸牌、赌博或开箱抽奖。填写未满 18 岁的玩家：每款游戏最多 60 分钟，每天最多 180 分钟。\n今天的文章：{title} – {link}",
+    "news.intro.7":
+        "《{game}》：{line}点一下就能玩 👉 {link}",
 };
 
 export default zh;

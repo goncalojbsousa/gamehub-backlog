@@ -6640,6 +6640,50 @@ const es: Catalogue = {
         "Juegos de salud",
     "play.healthLine":
         "Juega y explora tu cuerpo con Chip.",
+    "share.introTitle":
+        "Presentaciones listas",
+    "share.introHint":
+        "Elige una, cópiala y pégala en Facebook o Zalo.",
+    "share.introCopy":
+        "Copiar presentación",
+    "share.introCopied":
+        "Presentación copiada. Pégala en tu publicación o mensaje.",
+    "share.introFacebook":
+        "Presentación copiada. Pégala en Facebook.",
+    "share.introZalo":
+        "Presentación copiada. Pégala en Zalo.",
+    "share.introMessenger":
+        "Presentación copiada. Pégala en Messenger.",
+    "news.introName.1":
+        "Chip cuenta",
+    "news.introName.2":
+        "Pregunta a un amigo",
+    "news.introName.3":
+        "Para padres",
+    "news.introName.4":
+        "Para docentes",
+    "news.introName.5":
+        "3 trucos rápidos",
+    "news.introName.6":
+        "Chip y la seguridad infantil",
+    "news.introName.7":
+        "Grupo familiar",
+    "news.introHealth":
+        "El juego ofrece conocimientos generales, no consejos médicos.",
+    "news.intro.1":
+        "Chip cuenta: {hook}\n\n{summary}\nJuega a {game} con Chip, gratis y sin instalar nada: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "Un artículo corto para que tu hijo entienda «{topic}» con el juego {game}. Se lee en 2 minutos, se juega en el navegador, gratis y sin anuncios en el juego: {link}",
+    "news.intro.4":
+        "Una idea de 10 minutos para la clase de «{subject}»: leer “{title}” y luego jugar todos a {game}. Funciona en el navegador, sin cuenta: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip es el zorro navegante de Game9K. Para tranquilidad de los padres:\n• Chip es un personaje de dibujos, no una persona real, y no envía mensajes privados.\n• Los menores de 18 años y los invitados sin sesión preguntan a Chip sobre un juego con preguntas preparadas. Lo que se escribe en el buscador de juegos se lee solo en el servidor de Game9K y no se envía fuera.\n• No hay chat ni mensajes privados entre personas.\n• Sin juegos de cartas, apuestas ni cajas sorpresa. Si se indica una edad menor de 18: máximo 60 minutos por juego y 180 minutos al día.\nArtículo de hoy: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} Toca y juega 👉 {link}",
 };
 
 export default es;
