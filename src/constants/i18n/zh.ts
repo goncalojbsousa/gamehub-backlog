@@ -6684,6 +6684,60 @@ const zh: Catalogue = {
         "Chip 与迷你坦克",
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
+    "nav.chip.news":
+        "Chip 的新闻",
+    "seo.news.title":
+        "Chip 的新闻：游戏攻略与技巧",
+    "seo.news.description":
+        "Chip 讲解 Game9K 自制游戏的玩法、拿满星星的技巧和背后的真实知识：细胞、化学、水稻、心脏和大脑。读完就能玩。",
+    "news.intro":
+        "Chip 出演的游戏：玩法、实用技巧和真实趣闻。读几分钟，点一下就能玩。",
+    "news.topics":
+        "主题",
+    "news.topic.chip":
+        "Chip 的故事",
+    "news.topic.body":
+        "人体科学",
+    "news.topic.puzzle":
+        "谜题",
+    "news.topic.plants":
+        "植物",
+    "news.topic.chemistry":
+        "化学",
+    "news.topic.microbes":
+        "微生物",
+    "news.play":
+        "马上玩",
+    "news.playGame":
+        "马上玩《{game}》",
+    "news.openGames":
+        "打开游戏库",
+    "news.read":
+        "阅读",
+    "news.story":
+        "Chip 讲故事",
+    "news.steps":
+        "玩法",
+    "news.tips":
+        "Chip 的技巧",
+    "news.facts":
+        "真实又有趣",
+    "news.who":
+        "适合谁",
+    "news.time":
+        "要玩多久",
+    "news.two":
+        "两人可用一台设备同玩",
+    "news.share":
+        "邀请朋友一起玩",
+    "news.shareMore":
+        "二维码",
+    "news.more":
+        "Chip 的更多文章",
+    "news.all":
+        "查看全部文章",
+    "news.english":
+        "本文目前只有越南语和英语版本，下面是英语版。",
 };
 
 export default zh;

@@ -6686,6 +6686,60 @@ const vi = {
         "Chip Và Xe Tăng Tí Hon",
     "owngame.g9k-cell-patrol.title":
         "Chip Tuần Tra Tế Bào",
+    "nav.chip.news":
+        "Tin của Chip",
+    "seo.news.title":
+        "Tin của Chip: hướng dẫn và mẹo chơi game",
+    "seo.news.description":
+        "Chip kể cách chơi, mẹo lấy đủ sao và điều lý thú trong các game Game9K tự làm: tế bào, hoá học, cây lúa, tim, não. Đọc xong bấm là chơi.",
+    "news.intro":
+        "Cách chơi, mẹo thật và điều lý thú trong những game Chip góp mặt. Đọc vài phút, bấm một nút là chơi.",
+    "news.topics":
+        "Chủ đề",
+    "news.topic.chip":
+        "Chuyện của Chip",
+    "news.topic.body":
+        "Khoa học cơ thể",
+    "news.topic.puzzle":
+        "Câu đố",
+    "news.topic.plants":
+        "Sinh học thực vật",
+    "news.topic.chemistry":
+        "Hoá học",
+    "news.topic.microbes":
+        "Vi sinh vật",
+    "news.play":
+        "Chơi ngay",
+    "news.playGame":
+        "Chơi ngay {game}",
+    "news.openGames":
+        "Vào kho game",
+    "news.read":
+        "Đọc bài",
+    "news.story":
+        "Chip kể",
+    "news.steps":
+        "Cách chơi",
+    "news.tips":
+        "Mẹo của Chip",
+    "news.facts":
+        "Chuyện thật, lạ mà hay",
+    "news.who":
+        "Dành cho ai",
+    "news.time":
+        "Chơi bao lâu",
+    "news.two":
+        "Hai người chơi được trên một máy",
+    "news.share":
+        "Rủ bạn cùng chơi",
+    "news.shareMore":
+        "Mã QR",
+    "news.more":
+        "Bài khác của Chip",
+    "news.all":
+        "Xem tất cả bài",
+    "news.english":
+        "Bài này viết bằng tiếng Việt và tiếng Anh.",
 };
 
 export type TranslationKey = keyof typeof vi;

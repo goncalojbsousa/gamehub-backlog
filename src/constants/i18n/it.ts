@@ -6684,6 +6684,60 @@ const it: Catalogue = {
         "Chip e il carro armato piccolissimo",
     "owngame.g9k-cell-patrol.title":
         "Chip e la pattuglia delle cellule",
+    "nav.chip.news":
+        "Le notizie di Chip",
+    "seo.news.title":
+        "Le notizie di Chip: guide e consigli per i giochi",
+    "seo.news.description":
+        "Chip spiega come giocare ai giochi creati da Game9K, come ottenere tutte le stelle e la scienza vera dietro: cellule, chimica, riso, cuore e cervello.",
+    "news.intro":
+        "Come si gioca, consigli veri e fatti curiosi dei giochi di Chip. Qualche minuto di lettura, un pulsante e si gioca.",
+    "news.topics":
+        "Argomenti",
+    "news.topic.chip":
+        "Da Chip",
+    "news.topic.body":
+        "Il corpo",
+    "news.topic.puzzle":
+        "Rompicapi",
+    "news.topic.plants":
+        "Le piante",
+    "news.topic.chemistry":
+        "Chimica",
+    "news.topic.microbes":
+        "Microbi",
+    "news.play":
+        "Gioca ora",
+    "news.playGame":
+        "Gioca ora a {game}",
+    "news.openGames":
+        "Vai ai giochi",
+    "news.read":
+        "Leggi",
+    "news.story":
+        "Chip racconta",
+    "news.steps":
+        "Come si gioca",
+    "news.tips":
+        "I consigli di Chip",
+    "news.facts":
+        "Strano ma vero",
+    "news.who":
+        "Per chi",
+    "news.time":
+        "Quanto dura",
+    "news.two":
+        "Si gioca in due su un dispositivo",
+    "news.share":
+        "Invita qualcuno a giocare",
+    "news.shareMore":
+        "Codice QR",
+    "news.more":
+        "Altri articoli di Chip",
+    "news.all":
+        "Vedi tutti gli articoli",
+    "news.english":
+        "Questo articolo è in vietnamita e in inglese; qui sotto la versione inglese.",
 };
 
 export default it;

@@ -56,17 +56,19 @@ interface PageMetaOptions {
     maxDescription?: number;
     /** The version's language: its canonical, hreflang and og:locale. Vietnamese by default. */
     locale?: LocaleCode;
+    /** The languages the page is written in, when it is not all 12: only those are in hreflang. */
+    only?: readonly LocaleCode[];
 }
 
 /** Title, description, canonical, Open Graph and Twitter Card of one page, all consistent. */
-export function pageMeta({ title, description, path, images, noindex, card, maxDescription, locale = defaultLocale }: PageMetaOptions): Metadata {
+export function pageMeta({ title, description, path, images, noindex, card, maxDescription, locale = defaultLocale, only }: PageMetaOptions): Metadata {
     const full = brandTitle(title);
     const text = clip(description, maxDescription);
     const shown = images?.length ? images : [DEFAULT_OG_IMAGE];
     return {
         title: full,
         description: text,
-        alternates: localeAlternates(path, locale),
+        alternates: localeAlternates(path, locale, only),
         openGraph: {
             type: 'website',
             siteName: BRAND,

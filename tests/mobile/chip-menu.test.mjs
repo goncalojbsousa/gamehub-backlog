@@ -34,7 +34,7 @@ async function newPage(browser, viewport) {
 const go = (page, path) => page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60_000 });
 const noSideways = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 const focused = (page) => page.evaluate(() => document.activeElement?.getAttribute('data-chip-menu') ?? document.activeElement?.getAttribute('data-testid'));
-const ENTRIES = ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', 'ask', 'ship'];
+const ENTRIES = ['/chip', '/chip/home', '/chip/garage', '/chip/station', '/chip/family', '/news', 'ask', 'ship'];
 
 for (const engine of ENGINES) {
     describe(`Menu của Chip · ${engine}`, () => {
@@ -62,7 +62,7 @@ for (const engine of ENGINES) {
                 await menu.waitFor();
                 assert.equal(await chip.getAttribute('aria-expanded'), 'true');
                 const items = menu.getByRole('menuitem');
-                assert.equal(await items.count(), 7);
+                assert.equal(await items.count(), 8);
                 assert.deepEqual(await items.evaluateAll((els) => els.map((e) => e.getAttribute('data-chip-menu'))), ENTRIES);
                 for (const box of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(box >= 44, `entry ${box}px`);
                 assert.equal(await focused(page), '/chip');
@@ -195,7 +195,7 @@ for (const engine of ENGINES) {
                 const list = page.locator('#chip-menu-group');
                 await list.waitFor();
                 const entries = list.locator('[data-chip-menu]');
-                assert.equal(await entries.count(), 7);
+                assert.equal(await entries.count(), 8);
                 for (const h of await entries.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(h >= 44, `entry ${h}px`);
                 assert.ok(await noSideways(page), 'no sideways scroll with the group open');
                 await group.click();

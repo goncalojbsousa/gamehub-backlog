@@ -20,37 +20,10 @@ import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import QrCode from '@/src/components/qr-code';
 import { SendToFamily } from './send-to-family';
-import { createShare, shareUrl, type ShareChannel, type ShareKind } from '@/src/lib/share/client';
+import type { ShareChannel } from '@/src/lib/share/client';
+import { SHARE_BUTTONS, isPhone, makeLink, sendShare, type ShareTarget } from '@/src/lib/share/send';
 
-export interface ShareTarget {
-    kind: ShareKind;
-    gameSlug?: string;
-    score?: number;
-    /** Message text that goes with the link. */
-    text: string;
-    title: string;
-}
-
-const CHANNELS: Array<{ id: ShareChannel; labelKey: string; mark: string; className: string }> = [
-    { id: 'zalo', labelKey: 'sheet.zalo', mark: 'Z', className: 'bg-[#0068ff] text-white' },
-    { id: 'messenger', labelKey: 'sheet.messenger', mark: 'M', className: 'bg-gradient-to-br from-[#00b2ff] to-[#a033ff] text-white' },
-    { id: 'facebook', labelKey: 'sheet.facebook', mark: 'f', className: 'bg-[#1877f2] text-white' },
-    { id: 'tiktok', labelKey: 'sheet.tiktok', mark: '♪', className: 'bg-black text-white' },
-    { id: 'copy', labelKey: 'sheet.copy', mark: '⧉', className: 'bg-zinc-200 text-zinc-900 dark:bg-zinc-700 dark:text-white' },
-];
-
-function isPhone(): boolean {
-    return typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches && navigator.maxTouchPoints > 0;
-}
-
-async function copy(text: string): Promise<boolean> {
-    try {
-        await navigator.clipboard.writeText(text);
-        return true;
-    } catch {
-        return false;
-    }
-}
+export type { ShareTarget };
 
 export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; surface: string; onClose: () => void }) {
     const { t } = useLanguage();
@@ -82,8 +55,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
         void (async () => {
             try {
                 if (target.kind === 'CHALLENGE') await player.flush();
-                const link = await createShare(identity, { kind: target.kind, channel: 'qr', gameSlug: target.gameSlug, score: target.score });
-                setQrUrl(shareUrl(link.code));
+                setQrUrl((await makeLink(identity, target, 'qr')).url);
             } catch {
                 qrMade.current = false;
             }
@@ -93,45 +65,12 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
 
     const share = async (channel: ShareChannel) => {
         const identity = player?.identity;
-        if (!identity || busy) return;
+        if (!player || !identity || busy) return;
         setBusy(channel);
         setNotice(null);
-        // A popup must open inside the click; its address is set once the link exists.
-        const popup = channel === 'facebook' || ((channel === 'zalo' || channel === 'messenger') && !phone) ? window.open('about:blank', '_blank') : null;
-        try {
-            // Rounds behind a challenge score must reach the server first.
-            if (target.kind === 'CHALLENGE') await player.flush();
-            const link = await createShare(identity, { kind: target.kind, channel, gameSlug: target.gameSlug, score: target.score });
-            const url = shareUrl(link.code);
-            const message = `${target.text} ${url}`;
-            void player.record({ kind: 'track', name: 'share_click', props: { channel, kind: target.kind, code: link.code, surface } });
-
-            if (channel === 'facebook') {
-                const to = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-                if (popup) popup.location.href = to;
-                else window.open(to, '_blank');
-            } else if ((channel === 'zalo' || channel === 'messenger' || channel === 'native') && phone && canNative) {
-                if (channel === 'messenger') {
-                    window.location.href = `fb-messenger://share/?link=${encodeURIComponent(url)}`;
-                } else {
-                    await navigator.share({ title: target.title, text: target.text, url }).catch(() => undefined);
-                }
-            } else if (channel === 'zalo' || channel === 'messenger') {
-                const copied = await copy(message);
-                const web = channel === 'zalo' ? 'https://chat.zalo.me/' : 'https://www.messenger.com/';
-                if (popup) popup.location.href = web;
-                setNotice(copied ? t(channel === 'zalo' ? 'share.copiedZalo' : 'share.copiedMessenger') : url);
-            } else if (channel === 'tiktok') {
-                setNotice((await copy(message)) ? t('share.copiedTiktok') : url);
-            } else {
-                setNotice((await copy(message)) ? t('sheet.copied') : url);
-            }
-        } catch {
-            popup?.close();
-            setNotice(t('share.failed'));
-        } finally {
-            setBusy(null);
-        }
+        const said = await sendShare(player, identity, target, channel, surface);
+        setNotice(said ? ('key' in said ? t(said.key) : said.url) : null);
+        setBusy(null);
     };
 
     return (
@@ -153,7 +92,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                 </div>
                 <p className="mb-4 line-clamp-2 text-sm text-color_text_sec">{target.text}</p>
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-5">
-                    {CHANNELS.map((c, i) => (
+                    {SHARE_BUTTONS.map((c, i) => (
                         <li key={c.id}>
                             <button
                                 ref={i === 0 ? firstRef : undefined}
@@ -165,7 +104,7 @@ export function ShareSheet({ target, surface, onClose }: { target: ShareTarget; 
                                 <span aria-hidden="true" className={`flex h-12 w-12 items-center justify-center rounded-full text-lg font-bold ${c.className}`}>
                                     {busy === c.id ? '…' : c.mark}
                                 </span>
-                                {t(c.labelKey as Parameters<typeof t>[0])}
+                                {t(c.labelKey)}
                             </button>
                         </li>
                     ))}

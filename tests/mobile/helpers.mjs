@@ -42,6 +42,9 @@ export const PAGES = [
     '/chip/station',
     // Họ nhà Cún; the Chip tab bar sits on all five Chip pages (doc 61).
     '/chip/family',
+    // Tin của Chip (doc 94): the list and one article.
+    '/news',
+    '/news/leaf-cell-guide',
     '/leaderboard',
     '/friends',
     '/family',

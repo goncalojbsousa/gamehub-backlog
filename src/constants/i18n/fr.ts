@@ -6684,6 +6684,60 @@ const fr: Catalogue = {
         "Chip et le tout petit tank",
     "owngame.g9k-cell-patrol.title":
         "Chip et la patrouille des cellules",
+    "nav.chip.news":
+        "Les nouvelles de Chip",
+    "seo.news.title":
+        "Les nouvelles de Chip : guides et astuces de jeux",
+    "seo.news.description":
+        "Chip explique comment jouer aux jeux maison de Game9K, gagner toutes les étoiles et la vraie science derrière : cellules, chimie, riz, cœur et cerveau.",
+    "news.intro":
+        "Comment jouer, vraies astuces et faits étonnants des jeux de Chip. Quelques minutes de lecture, un bouton, et on joue.",
+    "news.topics":
+        "Thèmes",
+    "news.topic.chip":
+        "Le mot de Chip",
+    "news.topic.body":
+        "Le corps",
+    "news.topic.puzzle":
+        "Énigmes",
+    "news.topic.plants":
+        "Les plantes",
+    "news.topic.chemistry":
+        "Chimie",
+    "news.topic.microbes":
+        "Microbes",
+    "news.play":
+        "Jouer",
+    "news.playGame":
+        "Jouer à {game}",
+    "news.openGames":
+        "Voir les jeux",
+    "news.read":
+        "Lire",
+    "news.story":
+        "Chip raconte",
+    "news.steps":
+        "Comment jouer",
+    "news.tips":
+        "Les astuces de Chip",
+    "news.facts":
+        "Étonnant mais vrai",
+    "news.who":
+        "Pour qui",
+    "news.time":
+        "Combien de temps",
+    "news.two":
+        "À deux sur un même appareil",
+    "news.share":
+        "Invite quelqu’un à jouer",
+    "news.shareMore":
+        "Code QR",
+    "news.more":
+        "D’autres articles de Chip",
+    "news.all":
+        "Voir tous les articles",
+    "news.english":
+        "Cet article existe en vietnamien et en anglais ; voici la version anglaise.",
 };
 
 export default fr;

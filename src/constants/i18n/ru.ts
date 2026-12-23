@@ -6684,6 +6684,60 @@ const ru: Catalogue = {
         "Chip и крошечный танк",
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
+    "nav.chip.news":
+        "Новости Chip",
+    "seo.news.title":
+        "Новости Chip: гайды и советы по играм",
+    "seo.news.description":
+        "Chip рассказывает, как играть в собственные игры Game9K, собрать все звёзды и что в них правда: клетки, химия, рис, сердце и мозг.",
+    "news.intro":
+        "Как играть, полезные советы и правдивые факты из игр с Chip. Пара минут чтения, одна кнопка — и вы играете.",
+    "news.topics":
+        "Темы",
+    "news.topic.chip":
+        "От Chip",
+    "news.topic.body":
+        "Тело человека",
+    "news.topic.puzzle":
+        "Головоломки",
+    "news.topic.plants":
+        "Растения",
+    "news.topic.chemistry":
+        "Химия",
+    "news.topic.microbes":
+        "Микробы",
+    "news.play":
+        "Играть",
+    "news.playGame":
+        "Играть в «{game}»",
+    "news.openGames":
+        "Открыть игры",
+    "news.read":
+        "Читать",
+    "news.story":
+        "Chip рассказывает",
+    "news.steps":
+        "Как играть",
+    "news.tips":
+        "Советы Chip",
+    "news.facts":
+        "Удивительно, но правда",
+    "news.who":
+        "Для кого",
+    "news.time":
+        "Сколько времени",
+    "news.two":
+        "Можно играть вдвоём на одном устройстве",
+    "news.share":
+        "Позовите друга",
+    "news.shareMore":
+        "QR-код",
+    "news.more":
+        "Ещё от Chip",
+    "news.all":
+        "Все статьи",
+    "news.english":
+        "Статья есть на вьетнамском и английском; ниже английская версия.",
 };
 
 export default ru;

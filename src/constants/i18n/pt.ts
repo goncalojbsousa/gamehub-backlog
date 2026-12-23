@@ -6684,6 +6684,60 @@ const pt: Catalogue = {
         "Chip e o tanque minúsculo",
     "owngame.g9k-cell-patrol.title":
         "Chip e a patrulha das células",
+    "nav.chip.news":
+        "Notícias do Chip",
+    "seo.news.title":
+        "Notícias do Chip: guias e dicas de jogos",
+    "seo.news.description":
+        "Chip explica como jogar os jogos próprios do Game9K, ganhar todas as estrelas e a ciência real por trás: células, química, arroz, coração e cérebro.",
+    "news.intro":
+        "Como jogar, dicas de verdade e curiosidades dos jogos do Chip. Leia por alguns minutos, toque num botão e jogue.",
+    "news.topics":
+        "Temas",
+    "news.topic.chip":
+        "Do Chip",
+    "news.topic.body":
+        "O corpo",
+    "news.topic.puzzle":
+        "Quebra-cabeças",
+    "news.topic.plants":
+        "Plantas",
+    "news.topic.chemistry":
+        "Química",
+    "news.topic.microbes":
+        "Micróbios",
+    "news.play":
+        "Jogar agora",
+    "news.playGame":
+        "Jogar {game} agora",
+    "news.openGames":
+        "Ver os jogos",
+    "news.read":
+        "Ler",
+    "news.story":
+        "Chip conta",
+    "news.steps":
+        "Como jogar",
+    "news.tips":
+        "Dicas do Chip",
+    "news.facts":
+        "Curioso, mas verdade",
+    "news.who":
+        "Para quem",
+    "news.time":
+        "Quanto tempo",
+    "news.two":
+        "Dois podem jogar no mesmo aparelho",
+    "news.share":
+        "Chame alguém para jogar",
+    "news.shareMore":
+        "Código QR",
+    "news.more":
+        "Mais do Chip",
+    "news.all":
+        "Ver todos os artigos",
+    "news.english":
+        "Este artigo existe em vietnamita e inglês; abaixo está a versão em inglês.",
 };
 
 export default pt;

@@ -6684,6 +6684,60 @@ const en: Catalogue = {
         "Chip and the Tiny Tank",
     "owngame.g9k-cell-patrol.title":
         "Chip and the Cell Patrol",
+    "nav.chip.news":
+        "Chip’s News",
+    "seo.news.title":
+        "Chip’s News: game guides and tips",
+    "seo.news.description":
+        "Chip explains how to play Game9K’s own games, how to get every star and what is true behind them: cells, chemistry, rice, heart and brain. Read, then play.",
+    "news.intro":
+        "How to play, real tips and true facts from the games Chip stars in. Read for a few minutes, press one button and play.",
+    "news.topics":
+        "Topics",
+    "news.topic.chip":
+        "From Chip",
+    "news.topic.body":
+        "The body",
+    "news.topic.puzzle":
+        "Puzzles",
+    "news.topic.plants":
+        "Plants",
+    "news.topic.chemistry":
+        "Chemistry",
+    "news.topic.microbes":
+        "Tiny life",
+    "news.play":
+        "Play now",
+    "news.playGame":
+        "Play {game} now",
+    "news.openGames":
+        "Open the games",
+    "news.read":
+        "Read",
+    "news.story":
+        "Chip tells",
+    "news.steps":
+        "How to play",
+    "news.tips":
+        "Chip’s tips",
+    "news.facts":
+        "Strange but true",
+    "news.who":
+        "Who it is for",
+    "news.time":
+        "How long",
+    "news.two":
+        "Two can play on one device",
+    "news.share":
+        "Invite a friend",
+    "news.shareMore":
+        "QR code",
+    "news.more":
+        "More from Chip",
+    "news.all":
+        "See all articles",
+    "news.english":
+        "This article is written in Vietnamese and English.",
 };
 
 export default en;
