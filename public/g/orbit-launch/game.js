@@ -1,17 +1,20 @@
 /** Chip Phóng Tàu · the map on screen, the hands, the pages and the rounds. Rules: core.js. Pictures: art.js. Words: text.js, notes.js. */
-(function () {
+// The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): back to the mission and the aim they left.
+G9K.load({ progress: OrbitCore.reached }).then(function (saved) {
     'use strict';
     var C = OrbitCore, A = OrbitArt, X = OrbitText, S = OrbitSound, N = GameNotes, L = OrbitLevels, D = OrbitDaily;
     var $ = function (id) { return document.getElementById(id); }, tx = function (p) { return T(p[0], p[1]); }, ui = function (k) { return tx(X.UI[k]); };
     var calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var view = $('view'), front = view.getContext('2d'), c = front, back1 = $('sky').getContext('2d'), mid = $('dust').getContext('2d'), veil = $('veil'), KEY = 'g9k_orbit_launch_v1', DAY_N = 8, PACE = 1.3, HAND = ['#6FB4FF', '#FFD84D'];
+    var view = $('view'), front = view.getContext('2d'), c = front, back1 = $('sky').getContext('2d'), mid = $('dust').getContext('2d'), veil = $('veil'), DAY_N = 8, PACE = 1.3, HAND = ['#6FB4FF', '#FFD84D'];
     function icon(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
     var ICON = { home: icon('<path d="M4 11l8-7 8 7M6 10v10h12V10"/>'), close: icon('<path d="M6 6l12 12M18 6L6 18"/>'), left: icon('<path d="M4 4v6h6"/><path d="M4.5 10a8 8 0 1 1-.4 5"/>'), right: icon('<path d="M20 4v6h-6"/><path d="M19.5 10a8 8 0 1 0 .4 5"/>'), less: icon('<path d="M5 12h14"/>'), more: icon('<path d="M5 12h14M12 5v14"/>') };
 
-    // ── What is kept on this device: one small object ──
-    var kept = { v: 1, best: {}, tips: [], plays: 0, day: null, seen: 0 };
-    try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && raw.v === 1) for (var k in kept) if (raw[k] !== undefined) kept[k] = raw[k]; } catch (e) { /* private mode */ }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* private mode */ } }
+    // ── What is kept: one small object, handed to Game9K ──
+    var kept = C.check(saved);
+    function save() { kept.record = Math.max(kept.record, C.reached(kept)); G9K.save(kept); }
+    function startOver() { leave(); now = null; kept = C.check({ record: kept.record, plays: kept.plays, day: kept.day, pages: kept.pages }); G9K.save(kept, { restart: true }); home(); }
+    function putBack() { G9K.restore().then(function (s) { if (!s) return; leave(); now = null; kept = C.check(s); home(); }); }
+    function current() { return kept.now && opened(kept.now.n) ? kept.now.n : nextOpen(); }
     function opened(i) { var last = -1; L.forEach(function (l, j) { if (kept.best[l.id]) last = j; }); return i <= last + 2 || i < 2; }
     function nextOpen() { for (var i = 0; i < L.length; i++) if (!kept.best[L[i].id]) return i; return 0; }
     function today() { return C.dayOf(Date.now()); }
@@ -43,7 +46,7 @@
 
     // ── The mission being flown ──
     var now = null; // { level, ref, look, aim, s (the flight), trail, old, tries, helped, path, mode: aim | fly | bonk | home, clock, note }
-    var coach = null, last = 0, wall = 0, held = false, flash = 0, shake = 0, zoom = { z: 1, x: 0, y: 0 }, floats = [], bits = [];
+    var coach, last = 0, wall = 0, held = false, flash = 0, shake = 0, zoom = { z: 1, x: 0, y: 0 }, floats = [], bits = [];
     function chapter(i) { return Math.floor(i / 6); }
     function levelOf(ref) { return ref.type === 'day' || ref.type === 'duel' ? D[((ref.n % D.length) + D.length) % D.length] : L[ref.n]; }
     function open(ref) {
@@ -51,8 +54,8 @@
         var g = C.pos(l.bodies[l.goal], 0), f = C.pos(l.bodies[l.from], 0), deg = l.goal === l.from ? 90 : Math.atan2(g.y - f.y, g.x - f.x) * 180 / Math.PI;
         now = { level: l, ref: ref, look: look, aim: C.snap(deg, 45, l), s: null, trail: [], old: [], tries: 0, helped: false, path: null, mode: 'aim', clock: 0, note: '', duel: null };
         zoom = { z: 1, x: W / 2, y: H / 2 }; floats = []; bits = []; closePage(); $('play').hidden = false; layout(); look2(); S.music(true);
-        if (ref.type !== 'duel') { G9K.roundStart(); now.round = true; }
-        talk(); deck();
+        if (ref.type === 'level') { var k = kept.now; if (k && k.n === ref.n) { now.aim = C.snap(k.deg, k.power, l); now.touched = true; } else kept.now = { n: ref.n, deg: now.aim.deg, power: now.aim.power }; save(); }
+        G9K.roundStart(); now.round = true; talk(); deck(); idle();
     }
     function leave() { if (now && now.round) { now.round = false; G9K.roundEnd(); } held = false; S.engine(false); hush(); }
     function name(b) { return tx(X.BODY[b]); }
@@ -64,7 +67,7 @@
         g.appendChild(document.createTextNode(what));
     }
 
-    // ── Chip's words: chip-coach.js when Game9K has it (doc 97), otherwise the same two rules here ──
+    // ── Chip's words: when to speak is chip-coach.js (doc 101), what to say is here ──
     var HINT = { sun: 'climb', fall: 'escape', crash: 'closer', lost: 'slower', late: 'closer', photo: 'camera' };
     var ASK = {
         climb: ['Mặt Trời kéo tàu chậm dần. Có hành tinh nào đang chạy để mình đi nhờ không nhỉ?', 'The Sun is slowing the ship. Is there a moving planet that could give it a lift?'],
@@ -74,14 +77,12 @@
         front: ['Tàu chậm lại rồi. Bạn đã lướt qua phía trước hay phía sau hành tinh?', 'The ship slowed down. Did you pass in front of the planet, or behind it?'],
     };
     function tipFor(kind) { var i = now.ref.type === 'level' ? now.ref.n : -1; if (kind === 'lost' || kind === 'late' || kind === 'sun') { if (now.slowed) return 'front'; if (i === 13 || i === 15 || i === 16) return 'deep'; if (i >= 6 && i < 12 && now.tries % 2 === 0) return 'behind'; if (i >= 2 && i < 6 && now.tries > 3) return 'same'; } return HINT[kind]; }
-    var slips = {}, row = 0, rest = 0;
-    function learn(id) { if (kept.tips.indexOf(id) < 0) { kept.tips.unshift(id); save(); } if (G9K.learn) G9K.learn(id); }
-    function miss(kind) {
-        var id = tipFor(kind); if (coach) return coach.miss(kind, { note: id, say: function () { return tx(ASK[id]); } });
-        slips[kind] = (slips[kind] || 0) + 1; row++; if (rest > 0) { rest--; return false; } if (slips[kind] < 2 && row < 3) return false; slips = {}; row = 0; rest = 2; learn(id); say(tx(ASK[id])); return true;
-    }
+    function hintOf(id) { return { note: id, say: function () { return tx(ASK[id]); } }; }
+    function miss(kind) { return coach.miss(kind, hintOf(tipFor(kind))); }
+    /** Nothing touched for a while: one question to think about. */
+    function idle() { if (!now || now.duel) return; coach.wait('idle', 45, hintOf(now.ref.type === 'level' && now.ref.n >= 6 && now.ref.n < 12 ? 'behind' : 'slower')); }
     function say(text) { hush(); var b = document.createElement('div'), pic = document.createElement('span'), p = document.createElement('p'), x = document.createElement('button'); b.className = 'say'; b.setAttribute('role', 'status'); pic.innerHTML = '<img src="ship.svg" alt="">'; x.type = 'button'; x.innerHTML = ICON.close; x.setAttribute('aria-label', ui('close')); x.onclick = hush; b.appendChild(pic); b.appendChild(p); b.appendChild(x); $('coach').appendChild(b); p.textContent = text; }
-    function hush() { if (coach) coach.good(); var o = $('coach').querySelector('.say'); if (o) o.remove(); $('toast').hidden = true; }
+    function hush() { coach.hide(); var o = $('coach').querySelector('.say'); if (o) o.remove(); $('toast').hidden = true; }
     var toastAt = 0;
     function toast(head, text, sec) { var t = $('toast'); t.textContent = ''; if (head) { var b = document.createElement('b'); b.textContent = head; t.appendChild(b); } t.appendChild(document.createTextNode(text)); t.hidden = true; void t.offsetWidth; t.hidden = false; toastAt = wall + (sec || 3.4); }
     function talk() { // what a mission asks, said once at its start; the very first one also shows how to aim
@@ -90,7 +91,7 @@
     }
 
     // ── Hands ──
-    function setAim(deg, power) { var a = C.snap(deg, power, now.level); if (a.deg === now.aim.deg && a.power === now.aim.power) return; now.aim = a; now.touched = true; S.play('tick'); deck(); }
+    function setAim(deg, power) { var a = C.snap(deg, power, now.level); if (a.deg === now.aim.deg && a.power === now.aim.power) return; now.aim = a; now.touched = true; coach.still(); S.play('tick'); deck(); }
     function aimAt(px, py) {
         var p = back(px, py), q = C.pos(now.level.bodies[now.level.from], 0), dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy); if (d < 3) return;
         setAim(Math.atan2(dy, dx) * 180 / Math.PI, C.MIN_P + (d - 12) / 66 * 90);
@@ -131,7 +132,7 @@
 
     // ── A flight ──
     function fire() {
-        hush(); now.tries++; now.slowed = false; now.s = C.launch(now.level, now.aim.deg, now.aim.power); now.trail = [[now.s.x, now.s.y, C.speed(now.s)]]; now.mode = 'fly'; now.clock = 0; now.left = 0; S.play('launch'); shake = 5; var x = sx(now.s.x, now.s.y), y = sy(now.s.x, now.s.y); puff(x, y, 16, '#FFF3D0', 90); deck();
+        hush(); now.tries++; if (now.ref.type === 'level') { kept.now = { n: now.ref.n, deg: now.aim.deg, power: now.aim.power }; save(); } now.slowed = false; now.s = C.launch(now.level, now.aim.deg, now.aim.power); now.trail = [[now.s.x, now.s.y, C.speed(now.s)]]; now.mode = 'fly'; now.clock = 0; now.left = 0; S.play('launch'); shake = 5; var x = sx(now.s.x, now.s.y), y = sy(now.s.x, now.s.y); puff(x, y, 16, '#FFF3D0', 90); deck();
     }
     function fly(dt) {
         var s = now.s, l = now.level; now.left += dt * PACE; var n = 0; var burning = held && l.burn && s.used < C.MAX_P;
@@ -157,12 +158,12 @@
         if (why !== 'stop') { var kind = lostKind(why); if (now.duel) toast(tx(X.END[kind][0]), '', 1.6); else { hush(); if (!miss(kind)) toast(tx(X.END[kind][0]), tx(X.END[kind][1]), 5); } }
         deck(); if (now.duel) shot(null);
     }
-    function again() { if (now.duel && now.duel.wait) return; now.old.unshift({ line: now.trail, hand: now.duel ? now.hand : -1 }); now.old.length = Math.min(now.old.length, now.duel ? 6 : 3); now.trail = []; now.s = null; now.told2 = false; now.mode = 'aim'; now.clock = 0; deck(); if (now.duel) look2(); }
-    function arrive() { release(); now.mode = 'home'; now.clock = 0; slips = {}; row = 0; hush(); S.play('swing'); var q = C.pos(now.level.bodies[now.level.goal], now.s.t); now.ring = { a: Math.atan2(now.s.y - q.y, now.s.x - q.x), t: now.s.t, turn: ((now.s.x - q.x) * now.s.vy - (now.s.y - q.y) * now.s.vx) >= 0 ? 1 : -1 }; var x = sx(q.x, q.y), y = sy(q.x, q.y); for (var i = 0; i < 26; i++) bit(x, y, ['#FFD84D', '#7BF0BE', '#fff', '#FF9A6B'][i % 4], 210, i % 2 ? 'star' : 'dot'); deck(); }
+    function again() { if (now.duel && now.duel.wait) return; now.old.unshift({ line: now.trail, hand: now.duel ? now.hand : -1 }); now.old.length = Math.min(now.old.length, now.duel ? 6 : 3); now.trail = []; now.s = null; now.told2 = false; now.mode = 'aim'; now.clock = 0; deck(); if (now.duel) look2(); else idle(); }
+    function arrive() { release(); now.mode = 'home'; now.clock = 0; coach.good(); hush(); S.play('swing'); var q = C.pos(now.level.bodies[now.level.goal], now.s.t); now.ring = { a: Math.atan2(now.s.y - q.y, now.s.x - q.x), t: now.s.t, turn: ((now.s.x - q.x) * now.s.vy - (now.s.y - q.y) * now.s.vx) >= 0 ? 1 : -1 }; var x = sx(q.x, q.y), y = sy(q.x, q.y); for (var i = 0; i < 26; i++) bit(x, y, ['#FFD84D', '#7BF0BE', '#fff', '#FF9A6B'][i % 4], 210, i % 2 ? 'star' : 'dot'); deck(); }
     function done() {
         FX.sound('win'); if (now.duel) { shot(now.s.used); return; }
         var l = now.level, ref = now.ref, used = Math.round(now.s.used), st = C.stars(l, now.s.used, now.helped), pts = C.points({ par: l.par, n: ref.type === 'day' ? DAY_N : l.n }, now.s.used, now.tries, now.helped), id = ref.type === 'day' ? 'day' : l.id, old = ref.type === 'day' ? (kept.day && kept.day.n === ref.n ? kept.day : null) : kept.best[id];
-        var better = !old || used < old.used; if (ref.type === 'day') { if (better) kept.day = { n: ref.n, used: used, stars: Math.max(st, old ? old.stars : 0) }; } else kept.best[id] = { used: old ? Math.min(old.used, used) : used, stars: Math.max(st, old ? old.stars : 0) }; kept.plays++; save();
+        var better = !old || used < old.used; if (ref.type === 'day') { if (better) kept.day = { n: ref.n, used: used, stars: Math.max(st, old ? old.stars : 0) }; } else kept.best[id] = { used: old ? Math.min(old.used, used) : used, stars: Math.max(st, old ? old.stars : 0) }; if (ref.type === 'level') { kept.now = null; if (kept.pages.indexOf(id) < 0) kept.pages.push(id); } kept.plays++; save();
         now.round = false; G9K.roundEnd(pts); if (ref.type === 'level' && G9K.learn) G9K.learn('flight-' + id); if (st === 3) FX.confetti(); result({ used: used, stars: st, points: pts, fresh: old && better, id: id });
     }
 
@@ -283,22 +284,24 @@ for (i = 1; i < 4; i++) { c.globalAlpha = 0.1 / i; c.beginPath(); c.arc(x, y, ne
     function row3(p, cls, n, w, h) { var v = add(p, 'canvas', cls); v.setAttribute('aria-hidden', 'true'); return draw(v, w, h, function (g) { for (var i = 0; i < 3; i++) { var mid = i === 1; A.five(g, w * (0.2 + 0.3 * i), h * (mid ? 0.46 : 0.58), h * (mid ? 0.42 : 0.34), i < n ? '#FFD84D' : '#E4DFF5', i < n ? A.INK : '#C9C2E6'); } }); }
     function head(p, title, fn) { var h = add(p, 'div', 'head'), t = add(h, 'h1', '', title), b = button(h, 'round', '', fn); b.innerHTML = ICON.close; b.setAttribute('aria-label', ui('close')); return t; }
     function home() {
-        leave(); now = null; $('play').hidden = true; layout(); var p = document.createElement('div'); p.className = 'start'; p.tabIndex = -1; var h = add(p, 'h1', '', tx(X.TITLE)), i = nextOpen(), some = Object.keys(kept.best).length;
+        leave(); now = null; $('play').hidden = true; layout(); var p = document.createElement('div'); p.className = 'start'; p.tabIndex = -1; var h = add(p, 'h1', '', tx(X.TITLE)), i = current(), some = Object.keys(kept.best).length || kept.now;
         add(p, 'p', 'sub', T('Mượn lực hút của hành tinh để bay thật xa mà ít tốn nhiên liệu.', 'Borrow the pull of planets to fly far on little fuel.')); var b = button(p, 'cta', some ? ui('next') : ui('play'), function () { open({ type: 'level', n: i }); }); if (some) add(b, 'small', '', (i + 1) + '. ' + tx(X.MISSION[L[i].id][0]));
         var t = add(p, 'div', 'tiles'); [['missions', 'jupiter', missions], ['day', 'comet', function () { open({ type: 'day', n: today() }); }], ['two', 'station', duelAsk], ['book', 'pluto', function () { book(0, home); }]].forEach(function (q) { var o = button(t, 'tile', '', q[2]); globe(o, q[1], 36); add(o, 'span', '', ui(q[0])); }); add(p, 'p', 'keys', ui('keys')); show(p, h, true); S.music(true);
     }
     function missions() {
         var p = page('list'), h = head(p, ui('missions'), home), first = nextOpen(); X.CHAPTERS.forEach(function (ch, k) { add(p, 'h2', '', (k + 1) + '. ' + tx(ch.name)); add(p, 'p', 'sub', tx(ch.say)); var g = add(p, 'div', 'grid'); for (var i = k * 6; i < k * 6 + 6; i++) (function (i) { var l = L[i], b = button(g, i === first ? 'next' : '', '', function () { open({ type: 'level', n: i }); }), best = kept.best[l.id]; add(b, 'b', 'no', String(i + 1)); globe(b, l.bodies[l.goal].b, 46); add(b, 'span', '', tx(X.MISSION[l.id][0])); if (best) { row3(b, 'st', best.stars, 54, 18); b.setAttribute('aria-label', (i + 1) + '. ' + tx(X.MISSION[l.id][0]) + ', ' + best.stars + '/3'); } b.disabled = !opened(i); if (b.disabled) b.title = ui('locked'); })(i); });
+        if (Object.keys(kept.best).length) button(p, 'plain wide b-restart', ui('restart'), sure); if (G9K.canRestore()) button(p, 'plain wide b-restore', ui('restore'), putBack);
         show(p, h); var n = p.querySelector('.next'); if (n && first > 5) n.scrollIntoView({ block: 'center' });
     }
+    function sure() { var p = page(''), h = head(p, ui('restart'), missions); add(p, 'p', 'sub', ui('restartSay')); button(p, 'cta x-restart', ui('restart'), startOver); button(add(p, 'div', 'two'), 'plain', ui('keep'), missions).style.gridColumn = '1 / -1'; show(p, h); }
     function duelAsk() { var p = page(''), h = head(p, ui('duel'), home); add(p, 'p', 'sub', ui('duelSay')); var b = add(p, 'div', 'sides'); add(b, 'div', '', '').appendChild(document.createTextNode(ui('blue'))); add(b, 'div', '', '').appendChild(document.createTextNode(ui('gold'))); [0, 1].forEach(function (i) { add(b.children[i], 'b', '', ['1', '2'][i]); }); button(p, 'cta', ui('start'), duelStart); show(p, h); }
     function entry(p, id, n, b) { var e = add(p, 'div', 'page' + (b ? '' : ' flat')), t; e.setAttribute('data-note', id); if (b) globe(e, b, 58); t = add(e, 'div', ''); add(t, 'b', '', tx(n.title)); t.appendChild(document.createTextNode(tx(n.text))); return e; }
     var FACE = { behind: 'venus', bends: 'neptune', photos: 'mars' };
     function star(l) { return FACE[l.id] || (l.via && l.goal === l.from ? l.bodies[l.via[0]] : l.bodies[l.goal]).b; }
     function book(tab, back2) {
         var p = page('book'), h = head(p, ui('book'), back2), t = add(p, 'div', 'tabs'); t.setAttribute('role', 'tablist'); ['real', 'tips', 'simple'].forEach(function (k, i) { var b = button(t, 'tab', ui(k), function () { book(i, back2); }); b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === tab)); }); var list = add(p, 'div', 'pages');
-        if (tab === 0) { var n = 0; L.forEach(function (l) { if (kept.best[l.id]) { n++; entry(list, 'flight-' + l.id, N.found['flight-' + l.id], star(l)); } }); if (!n) add(list, 'p', 'sub', ui('empty')); else if (n < L.length) add(p, 'p', 'sub', n + '/' + L.length + ' ' + ui('pages')); }
-        if (tab === 1) { var ids = coach ? coach.noted() : kept.tips; ids.forEach(function (id) { if (N.tips[id]) entry(list, id, N.tips[id], ''); }); if (!ids.length) add(list, 'p', 'sub', ui('noTips')); if (coach) p.appendChild(coach.toggle('plain')); }
+        if (tab === 0) { var n = 0; L.forEach(function (l) { if (kept.pages.indexOf(l.id) >= 0) { n++; entry(list, 'flight-' + l.id, N.found['flight-' + l.id], star(l)); } }); if (!n) add(list, 'p', 'sub', ui('empty')); else if (n < L.length) add(p, 'p', 'sub', n + '/' + L.length + ' ' + ui('pages')); }
+        if (tab === 1) { var ids = coach.noted(); ids.forEach(function (id) { if (N.tips[id]) entry(list, id, N.tips[id], ''); }); if (!ids.length) add(list, 'p', 'sub', ui('noTips')); p.appendChild(coach.toggle('plain wide')); }
         if (tab === 2) { X.SIMPLE.forEach(function (s) { var e = add(list, 'div', 'page flat'); e.textContent = tx(s); }); add(p, 'p', 'sub', T('Số liệu: NASA và ESA. Lục địa Trái Đất vẽ theo ảnh Blue Marble của NASA.', 'Figures: NASA and ESA. Earth’s land is traced from NASA’s Blue Marble.')); }
         show(p, h);
     }
@@ -311,8 +314,8 @@ for (i = 1; i < 4; i++) { c.globalAlpha = 0.1 / i; c.beginPath(); c.arc(x, y, ne
 
     // ── Start ──
     document.title = tx(X.TITLE); $('bHome').innerHTML = ICON.home; $('bHome').setAttribute('aria-label', ui('home')); $('bHome').onclick = home; [['bLeft', 'left'], ['bRight', 'right'], ['bLess', 'less'], ['bMore', 'more']].forEach(function (q) { $(q[0]).innerHTML = ICON[q[1]]; $(q[0]).setAttribute('aria-label', ui(q[1])); }); $('tankName').textContent = ui('fuel'); FX.soundButton($('soundSlot'));
-    if (window.ChipCoach) coach = ChipCoach({ game: 'orbit-launch', notes: N.tips, slot: $('coach'), quiet: function () { return !now || !veil.hidden || now.mode === 'fly'; } });
+    coach = ChipCoach({ game: 'orbit-launch', notes: N.tips, slot: $('coach'), onBook: function () { book(1, closePage); }, onShow: function () { var o = $('coach').querySelector('.say'); if (o) o.remove(); $('toast').hidden = true; }, quiet: function () { return !now || !veil.hidden || now.mode === 'fly'; } });
     addEventListener('resize', function () { layout(); ahead.key = ''; if (now && now.mode !== 'home') zoom.z = 1; });
-    window.OrbitNow = { state: function () { return now; }, open: open, aim: function (d, p) { setAim(d, p); }, exact: function (d, p) { now.aim = { deg: d, power: p }; deck(); }, screen: function (x, y) { return [sx(x, y), sy(x, y)]; }, book: book, home: home, kept: kept, hold: function (yes) { held = yes; if (!yes) S.engine(false); } };
+    window.OrbitNow = { state: function () { return now; }, open: open, aim: function (d, p) { setAim(d, p); }, exact: function (d, p) { now.aim = { deg: d, power: p }; deck(); }, screen: function (x, y) { return [sx(x, y), sy(x, y)]; }, book: book, home: home, kept: function () { return kept; }, coach: function () { return coach; }, hold: function (yes) { held = yes; if (!yes) S.engine(false); } };
     home(); requestAnimationFrame(function (t) { last = t; frame(t); G9K.ready(); });
-})();
+});

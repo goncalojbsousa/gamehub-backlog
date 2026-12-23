@@ -1965,6 +1965,8 @@ const it: Catalogue = {
         "I più giocati della settimana",
     "skills.title":
         "Profilo abilità",
+    "learn.title":
+        "Quaderno di studio",
     "skills.intro":
         "Ogni settimana i tuoi record vengono confrontati con tutti quelli che hanno giocato agli stessi giochi negli ultimi 28 giorni, su una scala da 0 a 100. Non c'è un punteggio totale.",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const it: Catalogue = {
         "Chip e la squadra dei globuli bianchi",
     "owngame.g9k-organ-tank.title":
         "Chip e il carro armato piccolissimo",
+    "owngame.g9k-light-city.title":
+        "Chip illumina la città",
     "owngame.g9k-cell-patrol.title":
         "Chip e la pattuglia delle cellule",
     "nav.chip.news":
@@ -6730,6 +6734,12 @@ const it: Catalogue = {
         "Il concerto di Chip",
     "edu.subject.music":
         "Musica",
+    "owngame.g9k-winter-bells.title":
+        "Chip suona le campane d’inverno",
+    "owngame.g9k-english-hunt.title":
+        "Chip cerca in inglese",
+    "edu.subject.language":
+        "Lingue",
     "owngame.g9k-orbit-launch.title":
         "Chip, il lancio spaziale",
 };

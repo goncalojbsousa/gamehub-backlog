@@ -21,7 +21,7 @@ const require = createRequire(import.meta.url), load = (f: string) => require('.
 const C = load('core.js') as {
     W: number; H: number; V: number; DT: number; MIN_P: number; MAX_P: number; SUN: { x: number; y: number; g: number }; REAL: Record<string, [number, number]>; pull: Record<string, number>; size: Record<string, number>;
     pos(q: Body, t: number): { x: number; y: number; vx: number; vy: number }; launch(l: Level, deg: number, p: number): Ship; step(l: Level, s: Ship, burn?: boolean): string; fly(l: Level, deg: number, p: number, burns?: number[][] | null, trace?: (s: Ship) => void): Ship;
-    speed(s: Ship): number; stars(l: { par: number }, used: number, helped?: boolean): number; points(l: { par: number; n?: number }, used: number, tries: number, helped?: boolean): number; snap(d: number, p: number, l?: Level): { deg: number; power: number }; dayOf(ms: number): number;
+    speed(s: Ship): number; stars(l: { par: number }, used: number, helped?: boolean): number; points(l: { par: number; n?: number }, used: number, tries: number, helped?: boolean): number; snap(d: number, p: number, l?: Level): { deg: number; power: number }; dayOf(ms: number): number; reached(k: unknown): number; check(k: unknown): { best: Record<string, { used: number; stars: number }>; record: number; plays: number; day: unknown; now: { n: number } | null; pages: string[] };
 };
 const L = load('levels.js') as Level[], D = load('daily.js') as Level[], N = load('notes.js') as Record<'tips' | 'found', Record<string, { title: Pair; text: Pair }>>;
 const X = load('text.js') as { TITLE: Pair; BODY: Record<string, Pair>; MISSION: Record<string, Pair[]>; END: Record<string, Pair[]>; CHAPTERS: unknown[]; SIMPLE: Pair[]; UI: Record<string, Pair> };
@@ -52,7 +52,7 @@ test('no network, no ads, nothing Game9K does not allow, and only our own drawin
 
 test('one mission is one round, closed once; a duel ends without a score', () => {
     const js = read(DIR + 'game.js');
-    assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 2, 'left early, and the end of a duel'); assert.match(js, /G9K\.ready\(\)/); assert.equal(js.match(/localStorage\.setItem/g)?.length, 1, 'one saved object');
+    assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 2, 'left early, and the end of a duel'); assert.match(js, /G9K\.ready\(\)/); assert.doesNotMatch(js, /localStorage|cookie/, 'Game9K keeps the save (doc 100)'); assert.match(js, /G9K\.load\(\{ progress: OrbitCore\.reached \}\)/);
 });
 
 test('masses are NASA’s, radii are those of the Solar System journey, and the squeezed order is the real one', () => {
@@ -111,4 +111,10 @@ test('the logbook: two languages, short, plain, sourced; every tip Chip can say 
     for (const id of Object.keys(N.found)) assert.ok(src.includes(`| ${id.replace('flight-', '')} |`), `${id} has no source`); for (const id of Object.keys(N.tips)) assert.ok(src.includes('`' + id + '`'), `${id} has no source`);
     const ask = js.slice(js.indexOf('var ASK'), js.indexOf('function tipFor')); for (const m of ask.matchAll(/(\w+): \[/g)) assert.ok(N.tips[m[1]], m[1]);
     for (const year of ['1974', '1979', '1989', '2004', '2007', '2013', '2014', '2023']) assert.ok(src.includes(year), year);
+});
+
+test('a save opens safely whatever is in it, only grows as the player gets further, and is small', () => {
+    for (const bad of [null, 'x', 7, [], { best: 'no' }, { best: { moon: { used: 'a', stars: 9 } }, now: { n: 99 }, day: { n: -1 }, pages: [1, '<b>'] }]) { const k = C.check(bad); assert.deepEqual([k.best, k.now, k.day, k.pages, C.reached(k)], [{}, null, null, [], 0]); }
+    const full = C.check({ best: Object.fromEntries(L.map((l) => [l.id, { used: l.par, stars: 3 }])), record: 5, plays: 9, now: { n: 3, deg: 90, power: 40 } }); assert.equal(C.reached(full), 72); assert.equal(full.pages.length, 24); assert.deepEqual(C.check(full), full); assert.ok(JSON.stringify(full).length < 3000);
+    const again = C.check({ record: full.record, pages: full.pages }); assert.equal(C.reached(again), 72, 'the record stays after "start over"'); assert.equal(again.pages.length, 24);
 });

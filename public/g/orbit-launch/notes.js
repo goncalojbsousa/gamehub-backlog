@@ -1,5 +1,5 @@
 /**
- * Chip Phóng Tàu · pages of the logbook, [Vietnamese, English] (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md).
+ * Chip Phóng Tàu · pages of the logbook, [Vietnamese, English] (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md).
  * found: one page for each mission, about a real flight. tips: what Chip explains when a player is stuck.
  * Sources: docs/nghiep-vu/108b-orbit-launch-sources.md. After a change run `node --import tsx tools/learn/build-notes.mts`.
  */

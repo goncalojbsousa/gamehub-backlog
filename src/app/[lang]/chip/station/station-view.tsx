@@ -231,6 +231,15 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
             <StarterKit done={facts.asksDone} />
             {/* The kit brings the book. */}
             {owned.has('shelf-logbook') ? <Logbook journey={journey} /> : null}
+            {/* Sổ tay học tập (doc 101) lies beside it, open to everyone from the start. */}
+            <Link
+                href="/me/notebook"
+                data-testid="to-study-notebook"
+                className={`${CARD} flex min-h-14 items-center gap-3 p-4 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent`}
+            >
+                <span aria-hidden className="text-2xl">📒</span>
+                <span className="min-w-0 font-bold text-color_text">{t('learn.title')} ›</span>
+            </Link>
         </>
     ) : null;
 

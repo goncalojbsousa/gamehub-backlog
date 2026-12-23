@@ -108,6 +108,17 @@
     /** Days since 1970 in Vietnam: the flight of the day changes at midnight there. */
     function dayOf(ms) { return Math.floor((ms + 7 * 3600000) / 86400000); }
 
-    var api = { W: W, H: H, DT: DT, V: V, PUSH: PUSH, STEP_DEG: STEP_DEG, MIN_P: MIN_P, MAX_P: MAX_P, MASS_POW: MASS_POW, SIZE_POW: SIZE_POW, SUN: SUN, REAL: REAL, pull: pull, size: size, pos: pos, ring: ring, home: home, photo: photo, reach: reach, launch: launch, step: step, fly: fly, speed: speed, stars: stars, points: points, snap: snap, dayOf: dayOf };
+    /** Saves (doc 100): how far the player ever got, and a save that is safe to use whatever was in it. */
+    function reached(k) { var n = 0, b = (k && k.best) || {}; Object.keys(b).forEach(function (id) { n += b[id] && b[id].stars > 0 ? Math.min(3, b[id].stars | 0) : 0; }); return Math.max(n, Math.min(72, Math.max(0, (k && k.record) | 0))); }
+    function check(k) {
+        var o = { v: 1, best: {}, record: 0, plays: 0, day: null, now: null, pages: [] }, fine = function (q) { return q && q.used >= 1 && q.used <= 100 && q.stars >= 1 && q.stars <= 3; }; if (!k || typeof k !== 'object') return o;
+        Object.keys(k.best || {}).slice(0, 40).forEach(function (id) { if (/^[a-z0-9]{1,20}$/.test(id) && fine(k.best[id])) o.best[id] = { used: Math.round(k.best[id].used), stars: k.best[id].stars | 0 }; });
+        (Array.isArray(k.pages) ? k.pages : []).concat(Object.keys(o.best)).slice(0, 80).forEach(function (id) { if (typeof id === 'string' && /^[a-z0-9]{1,20}$/.test(id) && o.pages.indexOf(id) < 0) o.pages.push(id); }); // the logbook outlives a restart
+        if (k.day && k.day.n > 0 && fine(k.day)) o.day = { n: k.day.n | 0, used: Math.round(k.day.used), stars: k.day.stars | 0 };
+        if (k.now && k.now.n >= 0 && k.now.n < 24 && isFinite(k.now.deg) && isFinite(k.now.power)) o.now = { n: k.now.n | 0, deg: +k.now.deg, power: +k.now.power };
+        o.plays = Math.max(0, k.plays | 0); o.record = reached({ best: o.best, record: k.record }); return o;
+    }
+
+    var api = { reached: reached, check: check, W: W, H: H, DT: DT, V: V, PUSH: PUSH, STEP_DEG: STEP_DEG, MIN_P: MIN_P, MAX_P: MAX_P, MASS_POW: MASS_POW, SIZE_POW: SIZE_POW, SUN: SUN, REAL: REAL, pull: pull, size: size, pos: pos, ring: ring, home: home, photo: photo, reach: reach, launch: launch, step: step, fly: fly, speed: speed, stars: stars, points: points, snap: snap, dayOf: dayOf };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.OrbitCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

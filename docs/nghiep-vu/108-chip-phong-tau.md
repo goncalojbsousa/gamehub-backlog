@@ -76,12 +76,12 @@ Người chơi đọc được các điểm này trong game: Sổ bay, thẻ "Ga
 ## 5. Sổ bay và Chip mách
 
 - Mỗi chuyến mở một trang về một sứ mệnh hay số liệu có thật: 24 trang. Khi bị kẹt, Chip gợi mở một câu và ghi vào thẻ "Chip mách": 9 mẹo.
-- Chữ ở `notes.js`, đúng khuôn của [tài liệu 97](97-chip-goi-y-va-so-tay-hoc-tap.md). Game gọi `G9K.learn(id)` nếu SDK có lệnh này.
-- **Chờ PR #364.** Game đã có sẵn chỗ nối `chip-coach.js`; trước lúc đó dùng một bản nhỏ cùng luật ở trong game. Khi #364 vào main: thêm dòng `<script src="../chip-coach.js">` sau `fx.js` trong `index.html`, chạy `node --import tsx tools/learn/build-notes.mts`, chạy lại test.
+- Chữ ở `notes.js`, bản đã duyệt cho trang sổ chung ở `src/data/learn/g9k-orbit-launch.json` ([tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md)). Sửa chữ thì chạy `node --import tsx tools/learn/build-notes.mts`.
+- Khi nào Chip nói do `chip-coach.js` quyết định: sai hai lần cùng kiểu, ba lần liền, hoặc đứng yên 45 giây. Chạm vào câu nói là mở sổ. Thẻ "Chip mách" có nút tắt gợi ý.
 
 ## 6. Lưu tiến trình
 
-Một đối tượng JSON ở `localStorage`, khoá `g9k_orbit_launch_v1`: `{ v, best: { mã chuyến: { used, stars } }, tips, plays, day }`. Sẵn sàng nối vào `G9K.save` và `G9K.load`.
+Theo [tài liệu 100](100-ban-luu-toan-cuc.md): `G9K.load`, `G9K.save`. Một đối tượng JSON dưới 3 KB: `{ v, best: { mã chuyến: { used, stars } }, record, pages, plays, day, now }`. Vào lại là đúng chuyến đang bay dở, đúng góc và lực. `progress` là tổng số sao cao nhất từng có. "Chơi lại từ đầu" ở trang 24 chuyến bay, có hỏi lại, giữ các trang sổ và mở lại được bản trước.
 
 ## 7. Kỹ thuật
 
@@ -115,7 +115,7 @@ Một đối tượng JSON ở `localStorage`, khoá `g9k_orbit_launch_v1`: `{ v
 ## 9. Việc còn lại
 
 1. Chủ dự án duyệt ảnh và tên.
-2. Nối `chip-coach.js` và sổ học tập chung sau khi #364 vào main.
+2. Thêm game vào môn Vật lý sau khi #375 mở môn này.
 3. Vài người thật chơi thử, nhất là trẻ 9–11 tuổi ở chương 1 và 2.
 4. Tiến sĩ xem 108b.
 5. Áp migration sau khi gộp.

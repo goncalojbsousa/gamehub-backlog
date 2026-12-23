@@ -29,10 +29,15 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opa
 .caps span { background: rgba(13, 15, 41, .55); border-radius: 999px; padding: 4px 10px; min-height: 28px; display: inline-flex; align-items: center; gap: 4px; }
 .caps span:empty { visibility: hidden; }
 .caps small { font-size: 13px; font-weight: 700; color: var(--soft); margin-right: 2px; }
+.caps .far { order: 1; }
+body.duo-face .caps { bottom: 4px; }
+body.duo-face .caps span { position: absolute; left: 0; bottom: 0; }
+body.duo-face .caps .far { left: auto; bottom: auto; right: 0; top: 0; transform: rotate(180deg); }
 .caps em { font-style: normal; font-size: 14px; font-weight: 800; color: var(--accent); margin-left: 4px; }
 .caps .w { color: #f8f1e3; } .caps .b { color: #a8b0c8; }
 .promo { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(13, 15, 41, .72); }
 .promo[hidden] { display: none; }
+.promo.turned { transform: rotate(180deg); }
 .promo p { margin: 0; font-weight: 700; color: var(--soft); }
 .promo div { display: flex; gap: 10px; }
 .promo button { width: 64px; height: 64px; border-radius: 16px; font-size: 40px; line-height: 1; background: linear-gradient(180deg, #f8f1e3, #d9ccb2); color: #2b2440; box-shadow: 0 6px 16px rgba(0, 0, 0, .4); }
@@ -53,6 +58,7 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opa
 #log li { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 6px; padding: 2px 0; }
 #log li i { font-style: normal; color: var(--soft); }
 @media (min-width: 900px) and (min-height: 520px) { .side { display: flex; flex-direction: column; gap: 14px; width: 270px; margin-left: 16px; align-self: center; } }
+.foot .link { padding: 8px 6px; }
 @media (max-height: 460px) { .hud { padding: 4px 12px; } .hud b { font-size: 17px; } .hud small { font-size: 12px; } .cover { gap: 6px; } .cover h1 { font-size: 20px; } .demo { display: none; } }
 </style>
 </head>
@@ -62,10 +68,11 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opa
   <div class="view" id="view" tabindex="0" role="application"><div class="caps" aria-hidden="true"><span class="b" id="capMe"></span><span class="w" id="capCpu"></span></div><div class="promo" id="promo" hidden><p id="promoText"></p><div id="promoBtns"></div></div></div>
   <aside class="side" id="side"><div class="card"><small id="sb1"></small><div id="tally"></div></div><div class="card"><small id="sb2"></small><ol id="log"></ol></div></aside>
 </div>
-<div class="foot" id="foot"><span id="msg" role="status"></span><button class="link" id="mode" hidden></button><button class="link" id="stop"></button></div>
+<div class="foot" id="foot"><span id="msg" role="status"></span><button class="link" id="mode" hidden></button><button class="link" id="spin" hidden></button><button class="link" id="stop"></button></div>
 <script src="g9k.js"></script>
 <script src="shell.js"></script>
 <script src="fx.js"></script>
+<script src="two-players.js"></script>
 <script src="chess-core.js"></script>
 <script src="chess-board-2d.js"></script>
 <script src="chess-3d-scene.js"></script>

@@ -1965,6 +1965,8 @@ const ru: Catalogue = {
         "Популярное за неделю",
     "skills.title":
         "Профиль навыков",
+    "learn.title":
+        "Учебная тетрадь",
     "skills.intro":
         "Каждую неделю ваши рекорды сравниваются со всеми, кто играл в те же игры за последние 28 дней, по шкале 0–100. Общего балла нет.",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const ru: Catalogue = {
         "Chip и команда белых клеток",
     "owngame.g9k-organ-tank.title":
         "Chip и крошечный танк",
+    "owngame.g9k-light-city.title":
+        "Chip зажигает огни города",
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
     "nav.chip.news":
@@ -6730,6 +6734,12 @@ const ru: Catalogue = {
         "Концерт Chip",
     "edu.subject.music":
         "Музыка",
+    "owngame.g9k-winter-bells.title":
+        "Chip звонит в зимние колокольчики",
+    "owngame.g9k-english-hunt.title":
+        "Chip ищет по-английски",
+    "edu.subject.language":
+        "Языки",
     "owngame.g9k-orbit-launch.title":
         "Chip: космический старт",
 };

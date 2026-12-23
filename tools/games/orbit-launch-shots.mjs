@@ -21,7 +21,7 @@ for (const [name, viewport] of [['390x844', { width: 390, height: 844 }], ['1440
     const phone = viewport.width < 900;
     async function page(lang = 'vi', fresh = false) {
         const ctx = await browser.newContext({ viewport, deviceScaleFactor: phone ? 2 : 1.5, isMobile: phone, hasTouch: phone, locale: lang === 'vi' ? 'vi-VN' : 'en-US' }), p = await ctx.newPage(); p.on('pageerror', (e) => errors.push(e.message));
-        if (!fresh) await p.addInitScript(() => localStorage.setItem('g9k_orbit_launch_v1', JSON.stringify({ v: 1, best: Object.fromEntries(['moon', 'mars', 'behind', 'home', 'mercury', 'bends', 'juno', 'pluto'].map((k, i) => [k, { used: 45, stars: [3, 3, 2, 3, 1, 2, 3, 2][i] }])), tips: ['behind', 'closer', 'escape'], plays: 12, day: null })));
+        if (!fresh) await p.addInitScript(() => { localStorage.setItem('g9kc_notes_orbit-launch', JSON.stringify({ behind: 3, closer: 2, escape: 1 })); localStorage.setItem('g9k_save:/g/orbit-launch/index.html', JSON.stringify({ v: 1, best: Object.fromEntries(['moon', 'mars', 'behind', 'home', 'mercury', 'bends', 'juno', 'pluto'].map((k, i) => [k, { used: 45, stars: [3, 3, 2, 3, 1, 2, 3, 2][i] }])), plays: 12, day: null })); });
         await p.goto(base); await p.waitForTimeout(900); return p;
     }
     const shot = async (p, n) => sharp(await p.screenshot()).webp({ quality: 78 }).toFile(`${OUT}/${n}-${name}.webp`), open = (p, n) => p.evaluate((n) => OrbitNow.open({ type: 'level', n }), n);

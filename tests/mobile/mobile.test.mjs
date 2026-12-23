@@ -4,6 +4,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, PAGES, PHONES, fakeKeyboard, shotOnFailure, firstGamePath, installFakeViewport, launch, open, phonePage, settle } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 /** iOS zooms the whole page into any field under 16px when it gets focus, and does not zoom back. */
 const MIN_INPUT_PX = 16;
@@ -91,7 +92,7 @@ for (const engine of ENGINES) {
                             assert.deepEqual(probe.fields, [], `fields under ${MIN_INPUT_PX}px make iPhone zoom in on focus`);
                             assert.equal(probe.smallCount, 0, `buttons/links under ${MIN_TARGET_PX}px are hard to tap: ${probe.small.join(' | ')}`);
                             assert.ok(probe.h1, 'page has no <h1>');
-                            assert.deepEqual(errors, [], 'uncaught JavaScript errors');
+                            assert.deepEqual(uncaught(errors), [], 'uncaught JavaScript errors');
                         } catch (error) {
                             await shotOnFailure(page, `${engine}-${phone.name}-${path}`);
                             throw error;
@@ -135,7 +136,7 @@ for (const engine of ENGINES) {
                             locked: getComputedStyle(document.documentElement).overflow === 'hidden',
                         }));
                         assert.deepEqual(back, { full: false, theater: false, locked: false }, 'fullscreen did not close cleanly');
-                        assert.deepEqual(errors, []);
+                        assert.deepEqual(uncaught(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-fullscreen`);
                         throw error;
@@ -169,7 +170,7 @@ for (const engine of ENGINES) {
                         await page.setViewportSize({ width, height });
                         await page.waitForTimeout(500);
                         assert.ok((await bar()) > 0, 'upright, the bar stays hidden');
-                        assert.deepEqual(errors, []);
+                        assert.deepEqual(uncaught(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-sideways-bar`);
                         throw error;
@@ -206,7 +207,7 @@ for (const engine of ENGINES) {
                         await page.getByTestId('fullscreen-exit').click();
                         await page.waitForTimeout(300);
                         assert.equal((await stage()).theater, false, '✕ did not close the sideways view');
-                        assert.deepEqual(errors, []);
+                        assert.deepEqual(uncaught(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-sideways`);
                         throw error;
@@ -246,8 +247,7 @@ for (const engine of ENGINES) {
                         // This test navigates three times. WebKit reports a same-origin
                         // player or Chip request cut short by a navigation as "… due to access
                         // control checks", although the app catches it.
-                        const cutByNavigation = /localhost:\d+\/api\/((player|chip)\/\S+|daily) due to access control checks/;
-                        assert.deepEqual(errors.filter((m) => !cutByNavigation.test(m)), [], 'uncaught JavaScript errors');
+                        assert.deepEqual(uncaught(errors, { api: /(player|chip)\/\S+|daily/ }), [], 'uncaught JavaScript errors');
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chip`);
                         throw error;
@@ -315,7 +315,7 @@ for (const engine of ENGINES) {
                             (y) => y >= 50 && y <= 60,
                         );
                         assert.ok(restored >= 50 && restored <= 60, `panel top ${restored}px after the keyboard closed`);
-                        assert.deepEqual(errors, []);
+                        assert.deepEqual(uncaught(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-chat`);
                         throw error;
@@ -416,7 +416,7 @@ if (ENGINES.includes('chromium')) {
                 release();
                 await page.waitForFunction(() => document.body.classList.contains('round-on'), null, { timeout: 30_000 });
                 assert.equal(await page.getAttribute('#start-mission-btn', 'aria-busy'), null);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }

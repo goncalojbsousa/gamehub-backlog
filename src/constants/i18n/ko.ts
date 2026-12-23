@@ -1965,6 +1965,8 @@ const ko: Catalogue = {
         "이번 주 인기",
     "skills.title":
         "기술 프로필",
+    "learn.title":
+        "학습 노트",
     "skills.intro":
         "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
     "skills.thisDevice":
@@ -6570,6 +6572,8 @@ const ko: Catalogue = {
         "Chip과 백혈구 팀",
     "owngame.g9k-organ-tank.title":
         "Chip과 꼬마 탱크",
+    "owngame.g9k-light-city.title":
+        "Chip, 도시에 불을 밝혀라",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
     "nav.chip.news":
@@ -6730,6 +6734,12 @@ const ko: Catalogue = {
         "Chip의 음악회",
     "edu.subject.music":
         "음악",
+    "owngame.g9k-winter-bells.title":
+        "Chip의 겨울밤 종소리",
+    "owngame.g9k-english-hunt.title":
+        "Chip의 영어 찾기",
+    "edu.subject.language":
+        "외국어",
     "owngame.g9k-orbit-launch.title":
         "Chip 우주선 발사",
 };

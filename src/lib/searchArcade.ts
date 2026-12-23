@@ -2,7 +2,7 @@ import { translations } from '@/src/constants/translations';
 import { playComboGames } from '@/src/data/playcombo-games';
 import { matchText, type PlayComboGame } from '@/src/data/playcombo';
 import { WORDS } from '@/src/lib/arcadeWords';
-import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
+import { OWN_TOGETHER_IDS, TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import { isUnverifiedLoreQuery } from '@/src/lib/search/lore';
 
 /**
@@ -92,7 +92,7 @@ export function searchArcadeGames(query: string, limit = PAGE_ARCADE_LIMIT): Pla
         if (title.startsWith(needle) && !(short && words.length && !holds(titleWords, needle))) rank = RANK.titleStart;
         else if (title.includes(` ${needle}`) && !(short && words.length && !holds(titleWords, needle))) rank = RANK.titleWord;
         else if (within(title, titleWords)) rank = RANK.title;
-        else if ((forTwo && TOGETHER_IDS.includes(game.id)) || words.some((m) => (m.length > 3 ? ` ${titleWords}`.includes(` ${m}`) : holds(titleWords, m)))) rank = RANK.meaning;
+        else if ((forTwo && (TOGETHER_IDS.includes(game.id) || OWN_TOGETHER_IDS.includes(game.id))) || words.some((m) => (m.length > 3 ? ` ${titleWords}`.includes(` ${m}`) : holds(titleWords, m)))) rank = RANK.meaning;
         else if (categories.has(game.category)) rank = RANK.category;
         else if (within(description, descriptionWords) || words.some((m) => holds(descriptionWords, m))) rank = RANK.description;
         else continue;

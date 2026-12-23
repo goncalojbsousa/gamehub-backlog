@@ -1,5 +1,7 @@
 import type { PlayComboGame } from './playcombo';
 
+export { idFromSlug, playPath, publicPlaySlugs } from './play-path';
+
 /**
  * An own game in the list below. `updatedOn` and `updateNote` (doc 71, kệ "Có bản
  * mới cho bạn") stand in for a studio's live build: set both when a new version
@@ -48,11 +50,14 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
  * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
+ * 'g9k-light-city' in 20261223173000_own_game_light_city (docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
  * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
  * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md),
+ * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
+ * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md).
  */
 export const ownGames: OwnGame[] = [
@@ -151,7 +156,7 @@ export const ownGames: OwnGame[] = [
         title: 'Ô ăn quan',
         url: '/g/mandarin-square-capturing.html',
         image: '/g/covers/mandarin-square-capturing.png',
-        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân của máy. Mỗi quan tính 10 điểm.',
+        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân. Mỗi quan tính 10 điểm. Đấu máy hai mức hoặc hai người chung máy.',
         searchEn: 'Vietnamese mancala.',
         category: 'puzzle',
     },
@@ -160,8 +165,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ caro',
         url: '/g/gomoku.html',
         image: '/g/covers/gomoku.png',
-        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước máy. Ba mức Dễ, Vừa, Khó; thắng càng ít nước điểm càng cao.',
-        searchEn: 'Gomoku against the computer.',
+        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước đối thủ. Đấu máy ba mức Dễ, Vừa, Khó, hoặc hai người chung máy. Thắng máy càng ít nước, điểm càng cao.',
+        searchEn: 'Gomoku, five in a row.',
         category: 'puzzle',
     },
     {
@@ -169,8 +174,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ vua 3D',
         url: '/g/chess-3d.html',
         image: '/g/covers/chess-3d.png',
-        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng càng ít nước, điểm càng cao.',
-        searchEn: '3D chess against the computer.',
+        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó hoặc hai người chung máy, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng máy càng ít nước, điểm càng cao.',
+        searchEn: '3D chess.',
         category: 'puzzle',
     },
     {
@@ -365,6 +370,15 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
+        id: 'g9k-light-city',
+        title: 'Chip Thắp Sáng Thành Phố',
+        url: '/g/light-city/index.html',
+        image: '/g/covers/light-city.png',
+        description: 'Đặt tấm pin mặt trời, tua-bin gió, đập thuỷ điện và pin trữ, rồi kéo dây tới nhà, trường học, bệnh viện. Xem biểu đồ để biết giờ nào thiếu điện, chạy cả ngày và nhìn thành phố lên đèn. Mười hai thành phố, thêm một thành phố lớn dần mỗi ngày.',
+        searchEn: 'City building strategy: power grid, renewable energy.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-cell-patrol',
         title: 'Chip Tuần Tra Tế Bào',
         url: '/g/cell-patrol/index.html',
@@ -419,6 +433,24 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
+        id: 'g9k-winter-bells',
+        title: 'Chip Rung Chuông Đêm Đông',
+        url: '/g/winter-bells/index.html',
+        image: '/g/covers/winter-bells.png',
+        description: 'Rung dàn chuông tay đúng nhịp để thắp sáng từng ô cửa trong phố tuyết. Sáu giai điệu quen thuộc, ba mức từ dễ tới khó. Chơi một mình hoặc hai người một máy, mỗi người giữ nửa bộ chuông, cùng rung mới thành bài.',
+        searchEn: 'Music rhythm game with bells, 2 player.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-english-hunt',
+        title: 'Chip Tìm Đồ Bằng Tiếng Anh',
+        url: '/g/english-hunt/index.html',
+        image: '/g/covers/english-hunt.png',
+        description: 'Nghe Chip đọc tiếng Anh rồi chạm đúng món đồ trong tranh: căn bếp, lớp học, công viên, chợ quê, phòng ngủ, bãi biển. Đi từ một từ, tới cụm từ, rồi cả câu ngắn. Có sổ từ kèm phiên âm và tranh mới mỗi ngày.',
+        searchEn: 'Hidden object game to learn English words, vocabulary and listening for kids.',
+        category: 'quiz',
+    },
+    {
         id: 'g9k-orbit-launch',
         title: 'Chip Phóng Tàu',
         url: '/g/orbit-launch/index.html',
@@ -444,46 +476,6 @@ export const RETIRED_OWN_GAMES: ReadonlySet<string> = new Set([
     'g9k-ran-san-moi',
     'g9k-noi-so',
 ]);
-
-/**
- * The address of each own game, in English like every other address. The ids
- * above stay: play history, scores and GameCuration are stored under them.
- * next.config.mjs holds the same pairs (tests/player/addresses.test.ts).
- */
-const PUBLIC_SLUGS: Readonly<Record<string, string>> = {
-    'g9k-lat-the': 'g9k-memory-match',
-    'g9k-tinh-nham': 'g9k-mental-math',
-    'g9k-cham-nhanh': 'g9k-quick-tap',
-    'g9k-xe-ui-tuyet': 'g9k-snow-plow',
-    'g9k-dau-phao-tuyet': 'g9k-snow-duel',
-    'g9k-me-cung-giang-sinh': 'g9k-snow-maze',
-    'g9k-xay-thap': 'g9k-tower-stack',
-    'g9k-ban-sao': 'g9k-star-raid',
-    'g9k-o-an-quan': 'g9k-mandarin-square-capturing',
-    'g9k-co-caro': 'g9k-gomoku',
-    'g9k-co-vua-3d': 'g9k-chess-3d',
-    'g9k-co-vua-thang-dau': 'g9k-chess-ladder',
-    'g9k-xep-bi': 'g9k-five-balls',
-    'g9k-ran-san-moi': 'g9k-snake',
-    'g9k-do-min': 'g9k-minesweeper',
-    'g9k-noi-so': 'g9k-number-order',
-    'g9k-gap-chuoi': 'g9k-chain-fold',
-};
-
-/** The public addresses of own games (tools/catalog/write-play-ids.mjs). */
-export function publicPlaySlugs(): string[] {
-    return Object.values(PUBLIC_SLUGS);
-}
-
-/** `/play/…` address of a game. */
-export function playPath(id: string): string {
-    return `/play/${PUBLIC_SLUGS[id] ?? id}`;
-}
-
-/** The stored id behind an address, for links people paste. */
-export function idFromSlug(slug: string): string {
-    return Object.keys(PUBLIC_SLUGS).find((id) => PUBLIC_SLUGS[id] === slug) ?? slug;
-}
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
 
@@ -527,12 +519,15 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
+    'g9k-light-city': ['LOGIC', 'MATH'],
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
     'g9k-fair-slice': ['MATH', 'REFLEX'],
     'g9k-animal-guess': ['LOGIC', 'MEMORY'],
     'g9k-music-hall': ['REFLEX', 'MEMORY'],
+    'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
+    'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
 };
 
