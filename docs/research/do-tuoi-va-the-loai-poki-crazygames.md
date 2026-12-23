@@ -343,7 +343,7 @@ Những chỗ dưới đây để trống, không đoán:
 8. **Tuổi người chơi YouTube Playables, ABCya, PBS Kids.** Playables chỉ có một số lẻ: 2,8% phiên là người từ 65 tuổi, trong danh mục của một công ty ([Mediacube](https://mediacube.io/en-US/blog/youtube-playables-updates), Trích đoạn).
 9. **Newzoo, Statista, Sensor Tower theo tuổi:** Newzoo không mở được; Statista chỉ hiện tiêu đề, số nằm sau đăng nhập; bài Sensor Tower mở được nhưng không chia tuổi.
 
-Nên mở tiếp: [sách trắng của Super League](https://www.superleague.com/instantplayreport2026). Thông cáo của họ nói có số khán giả theo nền tảng và nhóm tuổi, nhưng trang này chuyển sang `www.superplanet.media`, máy chủ còn bị chặn mạng.
+**Sách trắng của Super League ("The Renaissance of Instant Play on the Web", 9/2026):** đã mở [trang giới thiệu](https://www.superplanet.media/super-league/instantplayreport2026), chưa đọc được bản đầy đủ 5 trang vì phải điền họ tên, email công ty và tên công ty. Trang giới thiệu không có bảng tuổi theo nền tảng. Trang ghi 46% người dùng mạng 13–55 tuổi chơi game web hằng tháng, dẫn nghiên cứu Google x Newzoo 2026, nhưng không nêu cỡ mẫu, quốc gia hay cách đo, nên **không dùng số này** trong các bảng trên và trong hồ sơ gọi vốn. Con số "86% chơi hằng tuần" trên trang đó lấy lại từ khảo sát của Poki.
 
 ## 7. Áp dụng cho Game9K
 
