@@ -423,7 +423,7 @@ export const ownGames: OwnGame[] = [
         title: 'Đoàn Tàu Thời Gian',
         url: '/g/time-train/index.html',
         image: '/g/covers/time-train.png',
-        description: 'Chip lái tàu, bạn xếp các toa theo đúng thứ tự thời gian: 54 mốc có thật về phát minh, thế giới và lịch sử Việt Nam. Mỗi ngày một chuyến chung đề để so điểm, chuyến đường dài càng đi càng khó, hoặc hai người thay lượt trên một máy.',
+        description: 'Xếp 54 toa tàu theo đúng thứ tự thời gian: phát minh, thế giới và lịch sử Việt Nam. Mỗi ngày một chuyến chung đề, hai người chơi được trên một máy.',
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
     },
