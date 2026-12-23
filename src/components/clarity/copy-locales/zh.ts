@@ -2,7 +2,7 @@ import type { ClarityCopy } from '../copy';
 
 const zh: ClarityCopy = {
     askTitle: '帮助 Game9K 变得更好用？',
-    askText: '如果你同意，Game9K 会使用 Microsoft Clarity 了解大家如何点按、滚动和在页面之间跳转。你输入的内容始终会被隐藏。不用于广告。',
+    askText: '如果你同意，Game9K 会使用 Microsoft Clarity 了解大家如何点按、滚动和在页面之间跳转。Game9K 还会记录你是从哪个搜索引擎来到文章的。你输入的内容始终会被隐藏。不用于广告。',
     yes: '同意',
     no: '不用了',
     more: '了解更多',
@@ -15,6 +15,7 @@ const zh: ClarityCopy = {
         '你访问过程的回放，其中你输入的所有内容和页面上的文字都会被隐藏（严格遮盖模式）；',
         '用于对访问分组的通用标签：语言、设备类型、页面版块。',
     ],
+    search: '你同意后，Game9K 还会记录你是从哪个搜索引擎（Google、Bing、Cốc Cốc、DuckDuckGo）来到文章的，但不记录搜索词。',
     notTitle: 'Clarity 不会收到：',
     not: [
         '你的姓名、电子邮箱、玩家 ID 或出生年份；Game9K 不会把这些信息发送给 Clarity；',

@@ -2,7 +2,7 @@ import type { ClarityCopy } from '../copy';
 
 const pt: ClarityCopy = {
     askTitle: 'Quer ajudar a deixar o Game9K mais fácil de usar?',
-    askText: 'Se você aceitar, o Game9K usa o Microsoft Clarity para ver como as pessoas tocam, rolam e navegam entre as páginas. O que você digita fica sempre oculto. Não é usado para anúncios.',
+    askText: 'Se você aceitar, o Game9K usa o Microsoft Clarity para ver como as pessoas tocam, rolam e navegam entre as páginas. O Game9K também registra de qual buscador você chegou a um artigo. O que você digita fica sempre oculto. Não é usado para anúncios.',
     yes: 'Aceito',
     no: 'Não, obrigado',
     more: 'Saiba mais',
@@ -15,6 +15,7 @@ const pt: ClarityCopy = {
         'uma gravação da sua visita em que tudo o que você digita e o texto da página ficam ocultos (mascaramento rigoroso);',
         'rótulos gerais para agrupar visitas: idioma, tipo de dispositivo, seção do site.',
     ],
+    search: 'Quando você aceita, o Game9K também registra de qual buscador você chegou a um artigo (Google, Bing, Cốc Cốc, DuckDuckGo), mas não as palavras pesquisadas.',
     notTitle: 'O Clarity não recebe:',
     not: [
         'seu nome, e-mail, ID de jogador ou ano de nascimento; o Game9K não envia esses dados ao Clarity;',
