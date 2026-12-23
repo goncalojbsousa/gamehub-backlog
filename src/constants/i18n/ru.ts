@@ -6664,6 +6664,10 @@ const ru: Catalogue = {
         "Бесплатные обучающие игры в браузере: тело человека, химия, биология и математика. Без установки.",
     "edu.chip":
         "Обучающие",
+    "owngame.g9k-fair-slice.title":
+        "Chip делит поровну",
+    "owngame.g9k-animal-guess.title":
+        "Chip угадывает зверя",
 };
 
 export default ru;

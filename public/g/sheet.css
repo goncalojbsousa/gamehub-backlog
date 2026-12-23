@@ -1,0 +1,31 @@
+@font-face { font-family: 'Baloo 2'; font-display: swap; font-weight: 800; src: url(chip-courier/fonts/display-vietnamese.woff2) format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Baloo 2'; font-display: swap; font-weight: 800; src: url(chip-courier/fonts/display-latin.woff2) format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 600; src: url(chip-courier/fonts/text-vietnamese-600.woff2) format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 600; src: url(chip-courier/fonts/text-latin-600.woff2) format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 800; src: url(chip-courier/fonts/text-vietnamese-800.woff2) format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Jakarta'; font-display: swap; font-weight: 800; src: url(chip-courier/fonts/text-latin-800.woff2) format('woff2'); unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+/* Shared by Chip Chia Phần and Chip Đoán Con Gì (docs/nghiep-vu/98-chia-phan-va-doan-con-gi.md): fonts, round buttons, pages over the game.
+   Each game sets its own colours: --deep ink, --paper page, --card, --blue choices, --gold main button, --coral wrong, --green right, --soft, --line, --pale. */
+body { font-family: Jakarta, system-ui, sans-serif; font-weight: 600; color: var(--deep); touch-action: manipulation; }
+b, h1, h2, h3, .cta, .plain { font-family: 'Baloo 2', Jakarta, system-ui, sans-serif; font-weight: 800; }
+[hidden] { display: none !important; }
+svg { display: block; width: 100%; height: 100%; }
+.ico { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin: auto; }
+.field { position: relative; flex: 1; min-height: 0; overflow: hidden; overflow: clip; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.round, .top .fx-sound { position: static; flex: none; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--card); color: var(--deep); font-size: 21px; display: grid; place-items: center; box-shadow: 0 3px 0 rgba(30, 27, 75, .24); }
+.round:active { transform: translateY(2px); }
+.bank { min-width: 0; padding: 3px 18px 5px; border-radius: 22px; background: var(--deep); color: #fff; text-align: center; }
+.bank b { display: block; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; } .bank span { display: block; font-size: 14px; line-height: 1.25; color: #ffe08a; white-space: nowrap; }
+.veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 10px; background: rgba(30, 27, 75, .5); }
+.sheet { width: 100%; max-width: 460px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: var(--paper); border-radius: 30px; padding: 16px 15px; text-align: center; animation: pop .35s cubic-bezier(.2, 1.4, .4, 1); box-shadow: 0 12px 40px rgba(30, 27, 75, .35); } @keyframes pop { from { transform: scale(.88); opacity: 0; } }
+.sheet:focus { outline: none; } .sheet h1 { margin: 0; font-size: 31px; line-height: 1.08; text-wrap: balance; } .sheet h2 { margin: 0 0 3px; font-size: 20px; line-height: 1.15; }
+.sub { margin: 5px 4px 0; font-size: 16px; line-height: 1.4; color: var(--soft); text-wrap: balance; } .fine { margin: 12px 4px 0; font-size: 14px; line-height: 1.45; color: var(--soft); }
+.cta { display: block; width: 100%; max-width: 380px; margin: 12px auto 5px; min-height: 58px; padding: 7px 20px; border-radius: 29px; font-size: 23px; line-height: 1.1; background: linear-gradient(180deg, #ffdc6e, var(--gold)); color: #4a3000; box-shadow: 0 5px 0 #cb8a0e; } .cta small { display: block; font: 600 14px/1.2 Jakarta, sans-serif; } .cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #cb8a0e; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px auto 0; max-width: 420px; } .plain { min-height: 50px; padding: 5px 10px; border-radius: 25px; background: var(--pale); color: var(--deep); font-size: 17px; line-height: 1.12; } .plain small { display: block; font: 600 14px/1.2 Jakarta, sans-serif; color: var(--soft); } .plain.wide { display: block; width: 100%; max-width: 420px; margin: 9px auto 0; }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; margin-bottom: 8px; } .head h1 { font-size: 26px; } .head .round { background: var(--pale); box-shadow: none; }
+.big { display: block; font-size: 52px; line-height: 1.02; color: var(--blue); font-variant-numeric: tabular-nums; }
+.fact { margin: 10px 0 0; padding: 11px 14px 12px; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); text-align: start; font-size: 16px; line-height: 1.45; } .fact p { margin: 0; }
+@media (min-width: 900px) and (min-height: 620px) { .sheet { max-width: 560px; padding: 22px 24px; } .sheet h1 { font-size: 38px; } .bank b { font-size: 28px; } }
+@media (max-height: 640px) { .sheet { padding: 12px 13px; } .sub { font-size: 15px; margin-top: 2px; } .cta { margin-top: 9px; min-height: 52px; } .two { margin-top: 8px; } .plain { min-height: 46px; } }
+@media (max-height: 460px) { .sheet { max-width: 640px; padding: 10px 14px; } .sheet h1 { font-size: 24px; } .cta { margin-top: 7px; min-height: 48px; } .big { font-size: 38px; } }

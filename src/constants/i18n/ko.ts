@@ -6664,6 +6664,10 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
+    "owngame.g9k-fair-slice.title":
+        "Chip의 똑같이 나누기",
+    "owngame.g9k-animal-guess.title":
+        "Chip의 동물 맞히기",
 };
 
 export default ko;

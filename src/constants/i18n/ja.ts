@@ -6664,6 +6664,10 @@ const ja: Catalogue = {
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
     "edu.chip":
         "学べる",
+    "owngame.g9k-fair-slice.title":
+        "Chip のぴったり切り分け",
+    "owngame.g9k-animal-guess.title":
+        "Chip のどうぶつ当て",
 };
 
 export default ja;

@@ -6664,6 +6664,10 @@ const en: Catalogue = {
         "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
     "edu.chip":
         "Educational",
+    "owngame.g9k-fair-slice.title":
+        "Chip's Fair Slices",
+    "owngame.g9k-animal-guess.title":
+        "Chip's Animal Guess",
 };
 
 export default en;

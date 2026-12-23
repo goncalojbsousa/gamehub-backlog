@@ -46,6 +46,8 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-cell-patrol': 'Eat viruses to call the white blood cells, then send T cells or NK cells to clear five clumps of abnormal cells that hide their tags and pull the brakes. Dodge the sleep bubbles, attach antibodies, and play alone or as two on one device.',
     'g9k-river-detective': 'Solve 28 river-crossing cases with Chip, the young detective: who boards first so the boat is not too heavy, where the wolf and the goat sit, and how one lamp crosses the bridge at night. A new puzzle every day, and codes to challenge your friends.',
     'g9k-chip-runner': 'A tiny Chip runs and double-jumps through the lungs, stomach, kidneys, liver, heart and brain, fires antibodies at real bacteria and viruses, blocks bubbles with a shield and calls white blood cells to run along. A big swarm ends each organ. Play alone or as a team of two on one device.',
+    'g9k-fair-slice': 'Swipe once to cut off exactly a half, a third or 30% of the food, then share it fairly with the family. Ten foods a round, measured to a tenth of a percent. A new table every day, and two players on one device.',
+    'g9k-animal-guess': 'Chip is thinking of one of 24 real animals, from the saola to the octopus. Ask clever yes or no questions, rule animals out and name the right one. With an animal notebook and two players on one device.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

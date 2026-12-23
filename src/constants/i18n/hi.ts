@@ -6664,6 +6664,10 @@ const hi: Catalogue = {
         "ब्राउज़र में मुफ़्त शिक्षा वाले गेम: मानव शरीर, रसायन, जीव विज्ञान और गणित। कुछ इंस्टॉल नहीं करना, बस खेलें।",
     "edu.chip":
         "शिक्षा",
+    "owngame.g9k-fair-slice.title":
+        "Chip का बराबर बँटवारा",
+    "owngame.g9k-animal-guess.title":
+        "Chip की जानवर पहेली",
 };
 
 export default hi;

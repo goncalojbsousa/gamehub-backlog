@@ -6664,6 +6664,10 @@ const it: Catalogue = {
         "Giochi educativi gratis nel browser: corpo umano, chimica, biologia e matematica. Niente da installare.",
     "edu.chip":
         "Educativi",
+    "owngame.g9k-fair-slice.title":
+        "Chip e le fette giuste",
+    "owngame.g9k-animal-guess.title":
+        "Chip indovina l'animale",
 };
 
 export default it;

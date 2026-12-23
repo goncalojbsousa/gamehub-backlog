@@ -6666,6 +6666,10 @@ const vi = {
         "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
     "edu.chip":
         "Giáo dục",
+    "owngame.g9k-fair-slice.title":
+        "Chip Chia Phần",
+    "owngame.g9k-animal-guess.title":
+        "Chip Đoán Con Gì",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -6664,6 +6664,10 @@ const ar: Catalogue = {
         "ألعاب تعليمية مجانية في المتصفح: جسم الإنسان والكيمياء والأحياء والرياضيات. بلا تثبيت، العب فورًا.",
     "edu.chip":
         "تعليمية",
+    "owngame.g9k-fair-slice.title":
+        "Chip والقسمة العادلة",
+    "owngame.g9k-animal-guess.title":
+        "Chip وتخمين الحيوان",
 };
 
 export default ar;
