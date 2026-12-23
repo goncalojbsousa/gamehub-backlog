@@ -50,7 +50,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
- * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md).
+ * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
+ * 'g9k-command-car' in 20261223170000_own_game_command_car (docs/nghiep-vu/109-chip-ra-lenh.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -388,6 +389,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
     },
+    {
+        id: 'g9k-command-car',
+        title: 'Chip Ra Lệnh',
+        url: '/g/command-car/index.html',
+        image: '/g/covers/command-car.png',
+        description: 'Ghép khối lệnh để xe tự hành của Chip lấy mẫu đá và về trạm: đi tới, rẽ, lặp, nếu và hàm. 28 màn từ sân tập tới Mặt Trăng, Sao Hoả, càng ít khối càng nhiều sao. Mỗi ngày một đường mới.',
+        searchEn: 'Block coding robot puzzle for kids.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -491,6 +501,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
+    'g9k-command-car': ['LOGIC', 'MATH'],
 };
 
 /**
