@@ -1,5 +1,5 @@
 /**
- * Global game saves (docs/nghiep-vu/98-ban-luu-toan-cuc.md): the shape of a save and the one rule that
+ * Global game saves (docs/nghiep-vu/100-ban-luu-toan-cuc.md): the shape of a save and the one rule that
  * decides between two copies. The same rule runs on the device (here) and in Postgres
  * (app_private.save_player_game); tests/player/game-saves.test.ts and tools/db-test hold them to the same table.
  *

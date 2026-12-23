@@ -122,7 +122,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     /** Notes this page view has already passed on (docs/nghiep-vu/97). */
     const learnt = useRef(new Set<string>());
     const keeper = useRef(player);
-    /** Game saves (docs/nghiep-vu/98) of the current frame, and those waiting to know who plays. */
+    /** Game saves (docs/nghiep-vu/100) of the current frame, and those waiting to know who plays. */
     const saves = useRef<Promise<SaveLink> | null>(null);
     const waiting = useRef<((id: ActiveIdentity) => void)[]>([]);
     useEffect(() => {

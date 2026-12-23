@@ -1,4 +1,4 @@
-/** A signed-in player's game saves (docs/nghiep-vu/98-ban-luu-toan-cuc.md). Written only by app_private.save_player_game. */
+/** A signed-in player's game saves (docs/nghiep-vu/100-ban-luu-toan-cuc.md). Written only by app_private.save_player_game. */
 import { prisma } from '@/src/lib/prisma';
 import type { GameSave, SaveCopy } from './rules';
 

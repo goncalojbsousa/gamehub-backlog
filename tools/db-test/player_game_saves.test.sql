@@ -1,4 +1,4 @@
--- Bản lưu toàn cục (docs/nghiep-vu/98): one row per player and game, the rule between two machines, one copy kept
+-- Bản lưu toàn cục (docs/nghiep-vu/100): one row per player and game, the rule between two machines, one copy kept
 -- behind, the size limit, account deletion, no access for the public roles, and no effect on any ranking.
 do $$
 declare

@@ -1,5 +1,5 @@
 /** Giọt Nước Ao · screens, buttons, saving and rounds (docs/nghiep-vu/74-pond-drop.md). Game9K's own code. */
-// The player's save comes first (G9K.load, docs/nghiep-vu/98-ban-luu-toan-cuc.md): the drop opens where they left it.
+// The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): the drop opens where they left it.
 G9K.load({ old: 'g9k_pond_drop_v2', progress: PondCore.reached }).then(function (saved) {
     'use strict';
     var P = PondCore, X = PondText;

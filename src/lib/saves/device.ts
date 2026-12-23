@@ -1,5 +1,5 @@
 /**
- * Game saves on this device and their way to the account (docs/nghiep-vu/98-ban-luu-toan-cuc.md).
+ * Game saves on this device and their way to the account (docs/nghiep-vu/100-ban-luu-toan-cuc.md).
  * The device copy is written first, always; the account's copy follows. A guest has the device copy only.
  */
 import { inTx } from '@/src/lib/player/db';

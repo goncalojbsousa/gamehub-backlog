@@ -107,7 +107,7 @@ export type SdkMessage =
     | { type: 'error'; kind: string }
     /** A note for the study notebook: its id only, kept when Game9K has approved it for that game (src/lib/learn). */
     | { type: 'learn'; id: string }
-    /** Global game saves (docs/nghiep-vu/98): `state` is the game's own JSON text, never read here. `old`: what it kept by itself before. */
+    /** Global game saves (docs/nghiep-vu/100): `state` is the game's own JSON text, never read here. `old`: what it kept by itself before. */
     | { type: 'load'; old: { state: string; progress: number | null; savedAt: string } | null }
     | { type: 'save'; state: string; progress: number | null; restart: boolean }
     | { type: 'restore' };

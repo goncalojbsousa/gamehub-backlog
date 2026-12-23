@@ -1,4 +1,4 @@
-// Bản lưu toàn cục (docs/nghiep-vu/98-ban-luu-toan-cuc.md): the real g9k.js in a pretend frame, the page's own parser
+// Bản lưu toàn cục (docs/nghiep-vu/100-ban-luu-toan-cuc.md): the real g9k.js in a pretend frame, the page's own parser
 // and link, IndexedDB, and an account shared by two machines that keeps copies by the rule of rules.ts.
 import { beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';

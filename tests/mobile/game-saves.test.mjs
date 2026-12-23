@@ -1,4 +1,4 @@
-// Bản lưu toàn cục (docs/nghiep-vu/98) on the real play page: leave in the middle, come back to the same place, start
+// Bản lưu toàn cục (docs/nghiep-vu/100) on the real play page: leave in the middle, come back to the same place, start
 // over and bring the old run back; the old localStorage is taken in; a resumed game still sends its score. SAVE_SHOTS=<dir> saves pictures.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

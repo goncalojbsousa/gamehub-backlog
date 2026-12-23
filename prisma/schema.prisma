@@ -643,7 +643,7 @@ model TrackEvent {
   @@index([playerId, occurredAt(sort: Desc)], name: "idx_track_event_player_time")
 }
 
-/// Bản lưu toàn cục của từng game (docs/nghiep-vu/98): khối dữ liệu kín, chỉ trả lại cho đúng game đó. Không dùng để tính hạng.
+/// Bản lưu toàn cục của từng game (docs/nghiep-vu/100): khối dữ liệu kín, chỉ trả lại cho đúng game đó. Không dùng để tính hạng.
 /// Ghi qua app_private.save_player_game.
 model PlayerGameSave {
   playerId     String    @db.Uuid

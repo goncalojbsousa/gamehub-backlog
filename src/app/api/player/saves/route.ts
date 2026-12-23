@@ -8,7 +8,7 @@ import { MAX_PROGRESS, goodState } from '@/src/lib/saves/rules';
 import { readGameSave, writeGameSave } from '@/src/lib/saves/server';
 
 /**
- * A signed-in player's save of one game (docs/nghiep-vu/98-ban-luu-toan-cuc.md). A guest's saves stay on the device.
+ * A signed-in player's save of one game (docs/nghiep-vu/100-ban-luu-toan-cuc.md). A guest's saves stay on the device.
  *   GET  ?game=<slug>                                                      → { save | null }
  *   POST { playerId, gameSlug, rev, state, progress, savedAt, base, keep } → { save }: the copy kept, maybe another machine's
  * `state` is the game's own closed box: only this player gets it back, nothing reads it, and it never counts for a ranking.

@@ -1,10 +1,23 @@
-# 98 · Bản lưu toàn cục: quay lại game là vào đúng chỗ cũ
+# 100 · Bản lưu toàn cục: quay lại game là vào đúng chỗ cũ
 
 Lập ngày 23/12/2026.
 
 **Chủ dự án (23/12/2026):** "Nhớ lưu tiến trình chơi từng game của game thủ vào bộ nhớ toàn cục như là sổ tay, để khi game thủ quay lại các game cũ đã chơi thì vào đúng màn, đúng level, đúng số điểm họ đã từng chơi. Để game thủ còn leo thang game leaderboard."
 
 Đợt 1 gồm phần nền và ba game mẫu: Chip Ghép Phân Tử, Chip Thám Tử Qua Sông, Chip Soi Giọt Nước Màu. Kế hoạch cho các game còn lại ở mục 8.
+
+## Game mới: làm đúng bốn việc
+
+```js
+G9K.load({ progress: function (s) { return s.level; } }).then(function (saved) {
+    var state = check(saved) || { level: 1 };                 // 1. mở game từ bản lưu, luôn kiểm tra dữ liệu
+    function save() { G9K.save(state); }                      // 2. gọi khi qua màn, tạm dừng, trang bị ẩn
+    function startOver() { state = { level: 1, best: state.best }; G9K.save(state, { restart: true }); }  // 3. sau hộp xác nhận
+    // 4. vào lại giữa chừng: G9K.roundStart() ở thao tác đầu tiên, không phải lúc trang mở
+});
+```
+
+Tối đa 32 KB, không dữ liệu cá nhân, `progress` chỉ tăng. Không tự ghi localStorage hay cookie cho tiến trình. Chi tiết ở các mục dưới.
 
 ## 1. Người chơi thấy gì
 
@@ -158,6 +171,8 @@ Hai điều phải giữ khi lưu ván đang chơi dở:
 Các game cùng nhóm không đụng tệp của nhau, nên chạy song song được. Riêng `tests/player/game-saves.test.ts` và bảng này là chỗ dùng chung.
 
 ## 9. Trước khi bật trên trang thật
+
+Ghi chú trong tệp migration vẫn ghi số tài liệu cũ là 98. Không sửa, để giữ đúng SHA-256 đã gửi duyệt.
 
 Migration phải được áp **trước** khi mã lên trang. Nếu mã lên trước, API trả 503; bản lưu vẫn nằm trên máy và tự gửi lên sau, người chơi không mất gì.
 
