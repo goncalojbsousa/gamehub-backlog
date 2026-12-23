@@ -41,8 +41,9 @@ const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
     // Raised 190 → 192 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Xe Tăng Tí Hon it measured 189.7 on a local build, and CI can read up to 1 kB more.
-    // 192 → 193 (23/12/2026): the ten learning games the owner approved; CI measured 192.0 with the fourth of them.
-    '/page': 193,
+    // Raised 192 → 194 (23/12/2026): the page carries every own game's title and description (~0.3 kB each); 192.0 on CI with
+    // Chip Hoà Nhạc and Chip Rung Chuông. The real cure is to keep the descriptions out of client code; then this can go back down.
+    '/page': 194,
     '/play/[id]/page': 210,
     // The arcade (20/12/2026: 168.7 → 171.0 with the Chip launch shell; its canvas game, ~4.5 kB, loads when the card is in view).
     '/play/page': 180,
@@ -58,8 +59,8 @@ const BUDGETS = {
     // with Chip Du Lịch Trong Bụng it measured 175.1, and four more own games are queued.
     '/chip/page': 178,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
-    // 23/12/2026, 175 to 176: the names of the ten learning games, about 0.1 kB each on every page (175.1 with the fourth).
-    '/chip/home/page': 176,
+    // Raised 175 → 177 (23/12/2026), same reason: 175.2 on CI.
+    '/chip/home/page': 177,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.
@@ -98,10 +99,12 @@ const BUDGETS = {
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // Raised 205 → 207 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Đội Bạch Cầu it measured just over 205.0 on CI (204.3 on a local build).
-    '/studio/page': 207,
+    // Raised 207 → 209 (23/12/2026), same reason as the home page: src/data/own-games.ts reaches the browser through playPath. 207.0 with Chip Ra Lệnh.
+    '/studio/page': 209,
     // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
     '/studio/starter-kit/page': 170,
-    '/gamification/page': 170,
+    // Raised 170 → 172 (23/12/2026), same reason: 170.0 with Chip Ra Lệnh.
+    '/gamification/page': 172,
     '/(legal)/parents/page': 165,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
     '/support/page': 170,

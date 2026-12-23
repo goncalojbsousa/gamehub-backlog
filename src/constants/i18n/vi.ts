@@ -6736,6 +6736,8 @@ const vi = {
         "Chip Hoà Nhạc",
     "edu.subject.music":
         "Âm nhạc",
+    "owngame.g9k-winter-bells.title":
+        "Chip Rung Chuông Đêm Đông",
 };
 
 export type TranslationKey = keyof typeof vi;

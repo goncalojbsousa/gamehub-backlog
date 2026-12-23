@@ -13,6 +13,7 @@ import { AWARD_KEYS, JAMS, homeJam, jamPath, vnDayOf } from '@/src/lib/jams/rule
 import { jamState } from '@/src/lib/jams/server';
 import { jamDemoOn, jamNow } from '@/src/lib/jams/demo';
 import { homeWinners } from '@/src/lib/jams/awards';
+import { HOME_EXCLUDED } from '@/src/lib/shelves/home-excluded';
 import { playableGames } from '@/src/lib/catalog/studio';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
@@ -34,7 +35,7 @@ async function Winners({ locale }: { locale: LocaleCode }) {
     const prizes = await homeWinners();
     if (!prizes.length) return null;
     const playable = jamDemoOn() ? null : new Map((await playableGames()).map((g) => [g.id, g.image]));
-    const shown = prizes.filter((p) => !playable || playable.has(p.winner.gameSlug));
+    const shown = prizes.filter((p) => !HOME_EXCLUDED.has(p.winner.gameSlug) && (!playable || playable.has(p.winner.gameSlug))); // rule A2: a dice game that won stays on the jam's page
     if (!shown.length) return null;
     const t = serverT(locale);
     return (

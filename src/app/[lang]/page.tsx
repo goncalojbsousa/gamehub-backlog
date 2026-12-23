@@ -3,7 +3,7 @@ import HomePage from "@/src/app/[lang]/home";
 import { homeShelves, loadSpeed } from "@/src/lib/shelves/server";
 import { withFit } from "@/src/lib/shelves/weight";
 import { ageRatings, hiddenSlugs } from "@/src/lib/shelves/hidden";
-import { HOME_EXCLUDED, buildLobby, trim } from "@/src/lib/shelves/lobby";
+import { buildLobby, homeOnly, onHome, trim } from "@/src/lib/shelves/lobby";
 import { vnDay } from "@/src/lib/player/ids";
 import { PLAYCOMBO_CATEGORIES } from "@/src/data/playcombo";
 import { playableGames } from "@/src/lib/catalog/studio";
@@ -44,11 +44,11 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
   // Doc 80: which games are light, for the browser to use on a light device (the page is the same for everyone).
   const fit = withFit(speed);
   // Dice games stay playable but are never offered from the home (owner, 18/12/2026).
+  const offered = homeOnly(allShelves);
   const shelves = {
-    ...allShelves,
+    ...offered,
     // The home's cards show no description: keep them out of the page's data.
-    games: allShelves.games.map(trim).map(fit),
-    shelves: allShelves.shelves.map((s) => ({ ...s, games: s.games.filter((g) => !HOME_EXCLUDED.has(g.slug)) })),
+    games: offered.games.map(trim).map(fit),
   };
   const today = vnDay();
   const built = buildLobby(today, new Set(hidden), ratings);
@@ -57,11 +57,11 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
   // Each season's festive row, resolved here so only playable games reach the page.
   const byId = new Map(games.map((g) => [g.id, g]));
   const seasonPicks = Object.fromEntries(
-    SEASONAL_EVENTS.map((e) => [e.slug, e.picks.filter((id) => !HOME_EXCLUDED.has(id)).map((id) => byId.get(id)).filter((g) => g !== undefined).map(trim)]),
+    SEASONAL_EVENTS.map((e) => [e.slug, onHome(e.picks.map((id) => byId.get(id)).filter((g) => g !== undefined)).map(trim)]),
   );
   // S5 · N1: verified games still on the shelf, newest verification first; none → no row.
   // Cards only: descriptions stay on the server, like the lobby's games (with the shelves above, about 19 kB of page data).
-  const verifiedGames = verifiedRow(verified, games, ratings).map(trim);
+  const verifiedGames = verifiedRow(verified, onHome(games), ratings).map(trim);
   const categories = PLAYCOMBO_CATEGORIES.map((c) => c.id).filter((id) => games.filter((g) => g.category === id).length >= SHELF_MIN);
   return (
     <>
@@ -76,7 +76,7 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
       jamCard={<HomeJamCard locale={locale} />}
       verifiedSlugs={verified}
       verifiedGames={verifiedGames}
-      education={education}
+      education={onHome(education)}
     />
     </>
   );
