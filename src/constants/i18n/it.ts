@@ -6664,6 +6664,20 @@ const it: Catalogue = {
         "Giochi educativi gratis nel browser: corpo umano, chimica, biologia e matematica. Niente da installare.",
     "edu.chip":
         "Educativi",
+    "friends.remove.title":
+        "Rimuovi dal gruppo",
+    "friends.remove.hint":
+        "Può farlo solo il proprietario. La persona non riceve notifiche.",
+    "friends.remove.button":
+        "Rimuovi",
+    "friends.remove.aria":
+        "Rimuovi {name} dal gruppo",
+    "friends.remove.ask":
+        "Rimuovere {name} dal gruppo?",
+    "friends.remove.text":
+        "{name} non vedrà più questo gruppo e i momenti inviati qui saranno eliminati. Anche il codice d’invito attuale viene annullato; creane uno nuovo quando serve. {name} conserva i propri punteggi e XP.",
+    "friends.remove.done":
+        "{name} non è più nel gruppo.",
     "share.introTitle":
         "Presentazioni pronte",
     "share.introHint":
@@ -6708,6 +6722,10 @@ const it: Catalogue = {
         "Chip è la volpe navigatrice di Game9K. Per la tranquillità dei genitori:\n• Chip è un personaggio dei cartoni, non una persona reale, e non invia messaggi privati.\n• I minori di 18 anni e gli ospiti senza accesso chiedono a Chip di un gioco con domande già pronte. Le parole scritte nella ricerca dei giochi vengono lette solo sul server di Game9K e non sono inviate all’esterno.\n• Non ci sono chat né messaggi privati tra persone.\n• Niente giochi di carte, gioco d’azzardo o loot box. Per chi dichiara meno di 18 anni: al massimo 60 minuti per gioco e 180 minuti al giorno.\nL’articolo di oggi: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Tocca e gioca 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip e le fette giuste",
+    "owngame.g9k-animal-guess.title":
+        "Chip indovina l'animale",
     "owngame.g9k-light-city.title":
         "Chip illumina la città",
 };

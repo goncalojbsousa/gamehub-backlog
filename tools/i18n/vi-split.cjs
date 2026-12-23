@@ -78,6 +78,10 @@ function groupOf(key) {
 function partsUsedBy(source, cat = catalogue()) {
     const whole = new Map();
     const open = new Set();
+    // The few keys without a dot ('cancel', 'working') count only inside t('…'): anywhere else they are plain words.
+    for (const m of source.matchAll(/\bt\(\s*(['"`])([A-Za-z0-9_-]+)\1/g)) {
+        if (cat.strings.has(m[2])) whole.set(groupOf(m[2]), new Set([m[2]]));
+    }
     const re = /(['"`])([A-Za-z0-9_-]+\.[A-Za-z0-9_.-]*)(?=(['"`]|\$\{))/g;
     for (const m of source.matchAll(re)) {
         const text = m[2];
