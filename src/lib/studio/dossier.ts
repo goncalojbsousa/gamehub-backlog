@@ -43,7 +43,7 @@ export async function gameDossier(slug: string, now: Date = new Date()): Promise
     const window = dossierWindow(vnDay(game.trialStartedAt), vnDay(now));
     const [stats, launch, curation, snap, verification, decision, rounds, via] = await Promise.all([
         window
-            ? prisma.$queryRaw<StatsRow[]>`SELECT * FROM app_private.studio_dossier_stats(${slug}, ${window.from}::date, ${window.to}::date, ${DOSSIER_K})`.then((r) => r[0] ?? null)
+            ? prisma.$queryRaw<StatsRow[]>`SELECT * FROM app_private.studio_dossier_stats(${slug}, ${window.from}::date, ${window.to}::date, ${DOSSIER_K}::int)`.then((r) => r[0] ?? null)
             : Promise.resolve(null),
         window ? launchStats([slug], window.from, window.to).then((m) => m.get(slug) ?? null) : Promise.resolve(null),
         prisma.gameCuration.findUnique({ where: { gameSlug: slug }, select: { shelf: true } }),
