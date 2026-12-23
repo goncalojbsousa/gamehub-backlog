@@ -48,7 +48,7 @@ Số thị trường của Poki, CrazyGames và Việt Nam lấy từ mục 8 c�
 | Đăng nhập Zalo, chạy trong trình duyệt của Zalo | **Đã có** trong mã; cần xác nhận khoá Zalo đã bật trên trang thật | Dễ về kỹ thuật, nhưng cổng toàn cầu ít có lý do làm riêng cho Việt Nam |
 | Giao diện 12 ngôn ngữ | **Đã có** | **Không phải lợi thế**: cổng lớn cũng có nhiều ngôn ngữ |
 | Giới hạn giờ chơi, hỏi tuổi, quyền phụ huynh | **Đã có trong sản phẩm** | Vừa |
-| Tuân thủ đầy đủ luật Việt Nam | **Chưa kết luận được**: còn việc chờ luật sư ([tài liệu 47](../nghiep-vu/47-luat-du-lieu-ca-nhan-2026.md)); giấy phép cung cấp trò chơi: [chủ dự án điền] | Khó với cổng nước ngoài, **nếu** Game9K làm xong trước |
+| Tuân thủ đầy đủ luật Việt Nam | **Chưa kết luận được**: còn việc chờ luật sư ([tài liệu 47](../nghiep-vu/47-luat-du-lieu-ca-nhan-2026.md)); giấy phép cung cấp trò chơi: [chủ dự án điền]. Pháp nhân đang ở Mỹ nên Game9K cũng có thể bị xem là bên nước ngoài (mục 10) | **Chưa phải lợi thế.** Chỉ thành lợi thế nếu Game9K làm xong trước các cổng nước ngoài khác |
 
 ---
 
@@ -60,7 +60,7 @@ mindmap
     Who
       Người chơi Việt mọi lứa tuổi
       Gia đình và nhóm bạn
-      Studio nhỏ
+      Studio Việt Nam và quốc tế
       Tiến sĩ giám khảo
     What
       Cổng game web miễn phí
@@ -84,7 +84,7 @@ mindmap
 
 | | Trả lời | Bằng chứng |
 | --- | --- | --- |
-| **Who** · Ai | Người chơi Việt mọi lứa tuổi, gia đình, studio nhỏ, tiến sĩ giám khảo. Công ty mẹ: 9K Holdings (9kholdings.com) | [Luật sản phẩm](../quy-tac/01-san-pham.md). Pháp nhân, đội ngũ: [chủ dự án điền] |
+| **Who** · Ai | Người chơi Việt mọi lứa tuổi, gia đình, studio Việt Nam và quốc tế, tiến sĩ giám khảo. Công ty mẹ: 9K Holdings (9kholdings.com) | [Luật sản phẩm](../quy-tac/01-san-pham.md). Pháp nhân của Game9K và 9K Holdings hiện ở Mỹ (chủ dự án, 23/12/2026); tên chính xác, bang đăng ký, đội ngũ: [chủ dự án điền] |
 | **What** · Cái gì | Cổng game HTML5 miễn phí, hơn 1.970 game tuyển chọn, trong đó có 12 game khoa học tự làm | [Bộ báo chí](../press/README.md) |
 | **Where** · Ở đâu | game9k.com, trên điện thoại và máy tính, không cần cài đặt. Việt Nam trước, giao diện 12 ngôn ngữ | Trang thật |
 | **When** · Khi nào | Đã chạy từ 12/2026. Mốc tiếp theo: chữ ký tiến sĩ đầu tiên [chủ dự án điền ngày] | Dữ liệu người chơi đầu tiên: 16/12/2026 |
@@ -110,7 +110,7 @@ mindmap
 | **O1.** Poki, CrazyGames và Y8 ước tính nhận khoảng 17 triệu **lượt truy cập** từ Việt Nam trong 11/2026 (Semrush: [Poki](https://www.semrush.com/website/poki.com/overview/), [CrazyGames](https://www.semrush.com/website/crazygames.com/overview/), [Y8](https://www.semrush.com/website/y8.com/overview/)) [Đ] | **T1.** Cổng lớn tạo mục "chuyên gia duyệt". Poki có 100 triệu người chơi mỗi tháng và tự nuôi được mình |
 | **O2.** Hoá học và lịch sử Việt gần như chưa có game web hay ([báo cáo môn học](<../../reports/Cổng game xếp theo môn học.md>)) | **T2.** Nhu cầu game học trên cổng giải trí có thể nhỏ (xem cảnh báo ở mục 4) |
 | **O3.** Tập đoàn lớn đã mua nền tảng học có uy tín (mục 10) | **T3.** Một game sai kiến thức y tế làm mất niềm tin của cả thương hiệu |
-| **O4.** 75% phụ huynh **Mỹ** chơi game, 81% trong số đó chơi cùng con ([ESA 2026](https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf)) [Đ]. Chưa có số tương đương cho Việt Nam | **T4.** Luật về trò chơi trên mạng và dữ liệu trẻ em thay đổi; chi phí tuân thủ |
+| **O4.** 75% phụ huynh **Mỹ** chơi game, 81% trong số đó chơi cùng con ([ESA 2026](https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf)) [Đ]. Chưa có số tương đương cho Việt Nam | **T4.** Luật về trò chơi trên mạng và dữ liệu trẻ em thay đổi; chi phí tuân thủ. Pháp nhân ở Mỹ nên phải theo cả luật Mỹ lẫn luật Việt Nam |
 | **O5.** Tiến sĩ có thể dùng game cho truyền thông khoa học | **T5.** Tiến sĩ mất hứng sau vài phiếu nếu việc nặng mà không được ghi nhận |
 
 ### TOWS: từ bảng thành việc làm
@@ -228,7 +228,7 @@ flowchart TB
 | **Cạnh tranh hiện có** | Rất cao | Việt Nam ước tính là nguồn truy cập lớn thứ ba của CrazyGames ([Semrush](https://www.semrush.com/website/crazygames.com/overview/), 11/2026) [Đ]. Đối thủ đã ở đây | Không đấu bằng số game. Đấu bằng game Việt có kiểm chứng |
 | **Đối thủ mới** | Cao | Ai cũng mở được cổng với kho game nhúng sẵn | Xây thứ không mua được: chữ ký tiến sĩ, thói quen gia đình |
 | **Người chơi, phụ huynh** | Cao | Miễn phí, đổi trang mất một chạm | Tiến trình nhóm gia đình, Chip nhớ hành trình |
-| **Nhà cung cấp** | Vừa đến cao | Studio đưa game lên nhiều cổng. Tiến sĩ giỏi có ít thời gian | Không ép độc quyền; làm phiếu nhẹ và ghi công tốt |
+| **Nhà cung cấp** | Vừa đến cao | Studio đưa game lên nhiều cổng. Có game chỉ studio quốc tế làm được, vì năng lực hoặc vì yêu cầu pháp lý, nên không thể chỉ dựa vào studio trong nước. Tiến sĩ giỏi có ít thời gian | Nhận studio từ mọi nước, cùng một bộ luật; không ép độc quyền; làm phiếu nhẹ và ghi công tốt |
 | **Thay thế** | Rất cao | Video ngắn, game di động. Game do Việt Nam làm đạt 4,9 tỷ lượt tải ([báo cáo 2025](https://mobidictum.com/vietnam-mobile-game-report-2025/)) [Đ] | Ván ngắn, mở là chơi, chơi cùng nhau |
 
 **Kết luận:** thị trường này khó. Riêng "cổng game" không có lực nào thuận cho người đến sau. Lý do duy nhất để vào là một phân khúc mà cổng lớn chưa phục vụ.
@@ -390,9 +390,30 @@ Biểu đồ trộn hai loại: **bán cả công ty** (BrainPOP, Akili, DragonB
 | Chưa có doanh thu | Cao | Thử một nguồn trước: nhà tài trợ sự kiện hoặc trường học | Một hợp đồng trả tiền đầu tiên |
 | Tiến sĩ không theo lâu | Cao | Mục 9 | Tỉ lệ ký phiếu thứ hai |
 | Sai kiến thức y tế | Cao | Hai chữ ký, công khai bản sửa | Nhật ký sửa lỗi |
-| Pháp lý: giấy phép, dữ liệu trẻ em | Cao | Luật sư đọc trước khi gọi vốn | Ý kiến bằng văn bản |
+| Pháp lý: pháp nhân Mỹ phục vụ người chơi ở Việt Nam, giấy phép, dữ liệu trẻ em | **Rất cao** | Luật sư Việt Nam và luật sư Mỹ trả lời các câu hỏi bên dưới trước khi gọi vốn | Ý kiến bằng văn bản của cả hai bên |
 | Cổng lớn chép | Vừa | Chạy trước 12 tháng về số chữ ký | Số game có nhãn theo tháng |
-| Phụ thuộc game của bên khác | Vừa | Tăng game tự làm và studio Việt | Tỉ lệ lượt chơi từ game tự làm |
+| Phụ thuộc game của bên khác | Vừa | Tăng game tự làm; ký với studio Việt Nam và quốc tế | Tỉ lệ lượt chơi từ game tự làm |
+
+### Pháp nhân ở Mỹ: được gì, phải hỏi gì
+
+Chủ dự án cho biết ngày 23/12/2026: Game9K và 9K Holdings hiện để pháp nhân tại Mỹ. Phần này là câu hỏi cho luật sư, **không phải tư vấn pháp lý**.
+
+| Điểm | Ý nghĩa |
+| --- | --- |
+| **Thuận lợi khi gọi vốn** [S] | Quỹ quốc tế quen đầu tư vào công ty Mỹ. Mức thuận lợi tuỳ loại công ty và bang đăng ký: [chủ dự án điền] |
+| **Ký với studio quốc tế** [S] | Một hợp đồng theo luật Mỹ dễ quen với studio nước ngoài hơn. Game cần studio quốc tế thì có đường để làm |
+| **Phải lập doanh nghiệp ở Việt Nam?** | Trích đoạn Điều 37 khoản 4 của Nghị định 147/2024 nói bên nước ngoài cung cấp trò chơi trên mạng cho người dùng ở Việt Nam, **kể cả xuyên biên giới**, phải lập doanh nghiệp theo luật Việt Nam ([Thư Viện Pháp Luật](https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Nghi-dinh-147-2024-ND-CP-quan-ly-cung-cap-su-dung-dich-vu-Internet-thong-tin-tren-mang-480755.aspx)) [T] |
+| **Sở hữu nước ngoài tối đa bao nhiêu?** | Các trang tư vấn nói khác nhau, có nơi nói nhà đầu tư từ nước thuộc CPTPP được tới 100%. **Mỹ không thuộc CPTPP**, nên không tự áp dụng được [T] |
+| **Luật Mỹ về trẻ dưới 13 tuổi (COPPA)** | Một bản hướng dẫn của hãng luật nói trang web đặt tại Mỹ phải theo COPPA **kể cả với trẻ em nước ngoài** ([Mintz](https://mintz.com/insights-center/viewpoints/2013-06-27-guide-compliance-amended-coppa-rule), 2013) [T]. Luật đã sửa năm 2025, cần đọc bản mới |
+
+**Bốn câu cho luật sư**
+
+1. Game9K có thuộc Điều 37 khoản 4 không? Nếu có thì lập công ty con ở Việt Nam, hay hợp tác với một doanh nghiệp Việt Nam đã có giấy phép?
+2. Game do studio quốc tế làm cần giấy tờ gì để lên kệ cho người chơi Việt Nam?
+3. Giữa công ty mẹ, Game9K và công ty Việt Nam (nếu lập), bên nào giữ mã nguồn, thương hiệu, dữ liệu người chơi?
+4. COPPA áp vào nhóm gia đình và tài khoản trẻ em của Game9K thế nào?
+
+Câu 1 nên hỏi **trước tiên**: nhà đầu tư kỹ tính sẽ hỏi ngay, và câu trả lời có thể đổi cả cấu trúc công ty.
 
 ### Cần có gì trước khi gửi hồ sơ
 
@@ -402,7 +423,8 @@ Biểu đồ trộn hai loại: **bán cả công ty** (BrainPOP, Akili, DragonB
 | Ít nhất 300 lượt chơi và 7 ngày số liệu cho mỗi game đó | Chưa |
 | Một cách đếm người chơi, ghi rõ định nghĩa | Chưa (mục 1) |
 | Ý kiến luật sư về giấy phép và dữ liệu | Chưa |
-| Số vốn cần gọi, dùng vào việc gì, đội ngũ, pháp nhân | [chủ dự án điền] |
+| Tên chính xác và bang đăng ký của hai pháp nhân ở Mỹ; bên nào sở hữu bên nào | [chủ dự án điền] |
+| Số vốn cần gọi, dùng vào việc gì, đội ngũ | [chủ dự án điền] |
 
 **Khuyến nghị:** gặp nhà đầu tư quen để lấy ý kiến ngay bây giờ. Chỉ gửi hồ sơ gọi vốn chính thức khi có 3 chữ ký đầu tiên. Ba nhãn thật thuyết phục hơn mọi biểu đồ trong tài liệu này.
 
@@ -428,7 +450,7 @@ Pitch deck, white paper và yellow paper **không nằm trong repo này**, nên 
 
 **Tiếng Việt**
 
-> 9K Holdings là công ty mẹ của Game9K, cổng game web miễn phí cho người Việt. Kho Game9K có hơn 1.970 game đã tuyển chọn, trong đó có 12 game về cơ thể người, sinh học và hoá học do Game9K tự làm (tính đến 23/12/2026). Người chơi mở trình duyệt là chơi, một mình hoặc cùng gia đình, với chú cáo Chip dẫn đường.
+> 9K Holdings là công ty mẹ của Game9K, cổng game web miễn phí cho người Việt. Hai công ty có pháp nhân tại Mỹ. Game9K nhận game từ studio Việt Nam và quốc tế, theo cùng một bộ luật tuyển chọn. Kho Game9K có hơn 1.970 game đã tuyển chọn, trong đó có 12 game về cơ thể người, sinh học và hoá học do Game9K tự làm (tính đến 23/12/2026). Người chơi mở trình duyệt là chơi, một mình hoặc cùng gia đình, với chú cáo Chip dẫn đường.
 >
 > Điểm khác của Game9K là cách kiểm kiến thức. Mỗi câu kiến thức trong game được ghi lại kèm nguồn. Tiến sĩ đúng chuyên môn đối chiếu từng câu và ký. Chữ ký chỉ có giá trị cho đúng bản game đã xem: game thay đổi thì nhãn tự tắt cho tới khi được kiểm lại. Người chơi xem được số câu đã kiểm và danh sách nguồn. Chỉ tiến sĩ thật mới trao được nhãn "Đã kiểm chứng kiến thức"; phần mềm và quản trị viên không trao được.
 >
@@ -436,7 +458,7 @@ Pitch deck, white paper và yellow paper **không nằm trong repo này**, nên 
 
 **English**
 
-> 9K Holdings is the parent company of Game9K, a free web game portal made for Vietnamese players. Game9K offers more than 1,970 curated games, including 12 games on the human body, biology and chemistry that Game9K built itself (as of 23 December 2026). Players open a browser and play, alone or with family, guided by Chip the fox.
+> 9K Holdings is the parent company of Game9K, a free web game portal made for Vietnamese players. Both companies are legal entities in the United States. Game9K accepts games from studios in Vietnam and abroad under one set of curation rules. It offers more than 1,970 curated games, including 12 games on the human body, biology and chemistry that Game9K built itself (as of 23 December 2026). Players open a browser and play, alone or with family, guided by Chip the fox.
 >
 > What sets Game9K apart is how it checks facts. Every factual statement in a game is recorded with its source. A PhD in the field checks each statement and signs. The signature covers only the build that was reviewed: if the game changes, the label switches off until it is checked again. Players can see how many statements were checked and the list of sources. Only a real PhD can award the "Fact-checked" label; neither software nor administrators can.
 >
@@ -458,7 +480,9 @@ Pitch deck, white paper và yellow paper **không nằm trong repo này**, nên 
 - "27 tiến sĩ đã tham gia" hay bất kỳ số tiến sĩ đã ký nào khi database vẫn là 0.
 - "Đã kiểm chứng" cho game mới chỉ do máy hoặc nhân viên rà soát.
 - "Chữa bệnh", "cải thiện sức khoẻ", "tăng điểm số": chưa có bằng chứng.
-- "Tuân thủ đầy đủ pháp luật": chờ luật sư.
+- "Tuân thủ đầy đủ pháp luật", hay coi tuân thủ luật Việt Nam là lợi thế đã có: chờ luật sư.
+- "Công ty Việt Nam": pháp nhân hiện ở Mỹ. Viết "cổng game cho người Việt".
+- "Chỉ dành cho studio Việt": Game9K nhận studio từ mọi nước.
 - "17 triệu người chơi Việt Nam": đó là lượt truy cập ước tính.
 - "Không ai làm được như chúng tôi": phần mềm chép được. Hãy nói về số chữ ký và thời gian đi trước.
 
@@ -470,7 +494,8 @@ Pitch deck, white paper và yellow paper **không nằm trong repo này**, nên 
 2. **Thù lao:** theo phiếu, theo đề bài, hay danh dự? Dù chọn cách nào, trả như nhau khi đạt và không đạt.
 3. **Ba game đầu tiên** để mời ký: có đồng ý với đề xuất ở mục 9 không?
 4. **Cách đếm "người chơi"** dùng trong hồ sơ gọi vốn.
-5. Điền các ô [chủ dự án điền]: pháp nhân, đội ngũ, giấy phép, số vốn cần gọi.
+5. Hỏi luật sư Việt Nam và luật sư Mỹ bốn câu ở mục 10, câu 1 trước.
+6. Điền các ô [chủ dự án điền]: tên và bang đăng ký của pháp nhân Mỹ, đội ngũ, giấy phép, số vốn cần gọi.
 
 ## 13. Giới hạn của tài liệu
 
