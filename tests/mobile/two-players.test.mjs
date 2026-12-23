@@ -1,7 +1,7 @@
 /**
  * Two players on one device (doc 98), played for real on a phone and a laptop: the first screen
- * starts against the computer, both sides move in turn, the page hears one round start and one
- * round end without a score, and playing the computer still sends one.
+ * starts against the computer, both sides move in turn, the page hears no round end, and playing
+ * the computer still sends one with a score.
  * Serves public/ itself: no build and no network needed.
  */
 import { after, before, test } from 'node:test';
@@ -66,7 +66,8 @@ async function fits(t) {
     });
     assert.deepEqual(r, { wide: false, cut: 0, over: 0 });
 }
-const TWO = [{ type: 'g9k:round_start' }, { type: 'g9k:round_end' }];
+/** No round_end: a two-player game gives no XP and no record (shell.js, silent). */
+const TWO = [{ type: 'g9k:round_start' }];
 
 for (const engine of ENGINES) for (const size of SIZES) for (const face of [true, false]) {
     const seat = face ? 'face to face' : 'side by side';
@@ -144,7 +145,7 @@ for (const engine of ENGINES) test(`${engine}: stopping takes two taps, and the 
     assert.equal(await t.g.locator('.duo-card:visible').count(), 0, 'no trace of the second player');
     await t.g.locator('#stop').click();
     await t.g.locator('.cover .score').waitFor();
-    assert.deepEqual((await t.rounds()).slice(2), [{ type: 'g9k:round_start' }, { type: 'g9k:round_end', score: 0 }]);
+    assert.deepEqual(await t.rounds(), [{ type: 'g9k:round_start' }, { type: 'g9k:round_end', score: 0 }]);
     assert.deepEqual(t.errors, []);
     await t.close();
 });

@@ -21,7 +21,7 @@ Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-cho
 
 ## Điểm và giờ chơi
 
-- Ván 2 người gửi `round_start` và `round_end` **không có điểm**, như năm game có 2 người trước đó. Vì vậy không có kỷ lục, không lên bảng xếp hạng, không Thách bạn. Ván vẫn được đếm là một lượt chơi và có XP hoàn thành lượt theo trần mỗi ngày.
+- Chủ dự án quyết 23/12/2026 (khi duyệt PR #365): ván 2 người **không cho XP**. Ván kết thúc bằng `round.end(undefined, { silent: true })` của `shell.js`, nên Game9K không nhận `round_end`: không kỷ lục, không bảng xếp hạng, không Thách bạn, không XP, không tính vào thử thách "chơi N lượt". Thử thách "chơi N phút" vẫn tính giờ của ván 2 người.
 - Giờ chơi do trang chơi đếm, không phụ thuộc chế độ, nên giới hạn giờ của người dưới 18 vẫn áp dụng.
 - Thẻ Khoảnh khắc của Cờ caro vẽ "bạn đấu với máy", nên ván 2 người không tạo thẻ này.
 

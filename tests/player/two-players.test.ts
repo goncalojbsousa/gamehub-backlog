@@ -71,12 +71,15 @@ test('the three games load the shared part before their own script', () => {
     }
 });
 
-test('a two-player game sends no score, so no record and no leaderboard', () => {
+test('a two-player game reports nothing: no record, no leaderboard, no XP', () => {
     for (const f of Object.values(TURN_BASED)) {
         const js = read(`public/g/${f}.js`);
         assert.match(js, /round\.end\(undefined, (end|res)\)/, f);
         assert.doesNotMatch(js, /G9K\.round(Start|End)/, `${f}: Round() reports the round, once`);
     }
+    // Owner, 23/12/2026: no XP either. The round is not reported at all (shell.js, silent).
+    assert.equal(read(KIT).match(/silent: true, /g)?.length, 2, 'finished and stopped games');
+    assert.match(read('public/g/shell.js'), /if \(!o\.silent\)/);
     // The page counts play time by itself, so the limit for under-18s holds in both modes.
     assert.doesNotMatch(read(KIT), /G9K\.|postMessage/);
     assert.match(read('public/g/gomoku.js'), /!moves \|\| duo\.on\) return null/, 'the moment card means "you against the computer"');

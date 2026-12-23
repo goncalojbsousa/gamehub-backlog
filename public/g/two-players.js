@@ -8,7 +8,7 @@
  *   Ngồi đối diện:  mỗi người một thẻ ở phía mình, thẻ người 2 xoay 180° để đọc xuôi.
  *
  * Không đếm giờ, không tên thật, không gọi mạng, không lưu gì. Ván hai người không có điểm: game gọi
- * round.end(undefined, ...) nên không có kỷ lục, không lên bảng xếp hạng; giờ chơi vẫn do trang tính.
+ * round.end(undefined, { silent: true }) nên không có kỷ lục, bảng xếp hạng hay XP; giờ chơi vẫn do trang tính.
  *
  *   var duo = TwoPlayers({ icons: ['X', 'O'], help: [chữ một người, chữ hai người], onMode: fn });
  *   duo.setup(khối chọn mức)   gắn các nút vào màn đầu hoặc màn kết thúc đang hiện
@@ -145,7 +145,7 @@
                 if (who >= 0) wins[who]++;
                 me.starter = 1 - me.starter;
                 return {
-                    chip: false, // hai người: Chip không chọn phe
+                    chip: false, silent: true, // Chip không chọn phe; không báo ván về Game9K: không XP, không thử thách
                     heading: heading || (who < 0 ? T('Hoà! Hai bạn ngang sức', 'Draw! Evenly matched') : NAMES[who] + T(' thắng!', ' wins!')),
                     text: (extra ? extra + ' ' : '') + T('Tỉ số: ', 'Score: ') + NAMES[0] + ' ' + wins[0] + ' – ' + wins[1] + ' ' + NAMES[1] +
                         T('. Chơi 2 người không tính điểm kỷ lục. Ván sau ', '. Two-player games are not scored. ') + NAMES[me.starter] + T(' đi trước.', ' goes first next.'),
@@ -154,7 +154,7 @@
             /** Dừng giữa ván: không ai thắng, tỉ số và người đi trước giữ nguyên. */
             stopped: function () {
                 me.turn(-1);
-                return { chip: false, heading: T('Đã dừng ván', 'Game stopped'), text: T('Ván này không tính thắng thua.', 'This game has no winner.') };
+                return { chip: false, silent: true, heading: T('Đã dừng ván', 'Game stopped'), text: T('Ván này không tính thắng thua.', 'This game has no winner.') };
             },
             stop: function (btn, fn) {
                 var timer = 0, label = '';
