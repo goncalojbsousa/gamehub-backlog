@@ -238,5 +238,11 @@
         "webgl": false,
         "fps": 25,
         "slow": 16
+    },
+    "g9k-winter-bells": {
+        "kb": 114,
+        "webgl": false,
+        "fps": 33,
+        "slow": 7
     }
 }

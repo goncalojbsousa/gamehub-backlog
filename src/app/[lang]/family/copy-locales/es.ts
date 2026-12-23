@@ -37,6 +37,7 @@ const es: FamilyCopy = {
         'family.only_adult': 'Esta persona no ha indicado su año de nacimiento o es menor de 18.',
         'family.only_child': 'Solo las cuentas de menores de 18 necesitan esto.',
         'family.no_game': 'Este juego ya no se puede jugar.',
+        'family.dice_game': 'Los juegos de dados no se pueden enviar como regalo.',
         'family.too_old': 'Esta persona es demasiado joven para este juego.',
         'friends.slow_down': 'Hoy ya enviaste 20 juegos. Mañana puedes enviar más.',
     },

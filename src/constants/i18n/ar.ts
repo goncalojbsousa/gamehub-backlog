@@ -6732,6 +6732,8 @@ const ar: Catalogue = {
         "حفلة Chip الموسيقية",
     "edu.subject.music":
         "الموسيقى",
+    "owngame.g9k-winter-bells.title":
+        "Chip يقرع أجراس الشتاء",
 };
 
 export default ar;
