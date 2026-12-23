@@ -102,11 +102,11 @@ const BUDGETS = {
     // S7: studio reads the expert track (text only); group badges load after the page on /gamification; /parents stays static.
     // Raised 205 → 207 (22/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Đội Bạch Cầu it measured just over 205.0 on CI (204.3 on a local build).
-    // Raised by 2 for now (23/12/2026), as '/page': own games' titles in the shared words; measured 207.1 on a local build.
+    // Raised 207 → 209 (23/12/2026), same reason as the home (own games' titles): 207.1 on a local build.
     '/studio/page': 209,
     // Bộ mẫu khởi đầu (tài liệu 72): text and one SVG; the sample's frame is added only on "Chơi thử".
     '/studio/starter-kit/page': 170,
-    // Raised by 2 (23/12/2026): words of two new own games, the study notebook and the saves' loader; measured 170.0 on a local build.
+    // Raised 170 → 172 (23/12/2026), same reason as the home (own games' titles): 170.1 on a local build.
     '/gamification/page': 172,
     '/(legal)/parents/page': 165,
     // Ủng hộ Game9K (19/12/2026): static text and the shared studio-ui bands; no data, no share sheet (system share or copy link).
@@ -114,7 +114,8 @@ const BUDGETS = {
     // Bộ tài liệu báo chí (20/12/2026): static text, lazy <img> screenshots, copy buttons; labels in vi/en, ten languages load when chosen.
     // Raised 170 → 171 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each); with Chip Thám Tử Qua Sông
     // it measured 169.1 on a local build, and CI can read up to 1 kB more.
-    '/press/page': 171,
+    // Raised 171 → 173 for now (23/12/2026), same reason as the home (own games' titles): 171.1 on a local build.
+    '/press/page': 173,
     // Bài Viết từ Chip (doc 94): drawn on the server; an article's share buttons are its only page JavaScript, the sheet and QR load when pressed.
     // "Game giáo dục" (23/12/2026): drawn on the server; the game cards are its page JavaScript.
     '/games/education/page': 175,
