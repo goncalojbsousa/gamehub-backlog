@@ -6730,6 +6730,10 @@ const ar: Catalogue = {
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":
         "Chip وتخمين الحيوان",
+    "owngame.g9k-music-hall.title":
+        "حفلة Chip الموسيقية",
+    "edu.subject.music":
+        "الموسيقى",
 };
 
 export default ar;

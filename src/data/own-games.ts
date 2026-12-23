@@ -52,7 +52,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
  * 'g9k-command-car' in 20261223170000_own_game_command_car (docs/nghiep-vu/109-chip-ra-lenh.md),
- * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
+ * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -69,7 +70,7 @@ export const ownGames: OwnGame[] = [
         title: 'Tính nhẩm 60 giây',
         url: '/g/mental-math.html',
         image: '/g/covers/mental-math.png',
-        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây.',
+        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây. Có chế độ 2 người cùng máy, mỗi người chọn một mức riêng.',
         searchEn: 'Mental maths game.',
         category: 'quiz',
     },
@@ -417,6 +418,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Animal guessing yes or no questions, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-music-hall',
+        title: 'Chip Hoà Nhạc',
+        url: '/g/music-hall/index.html',
+        image: '/g/covers/music-hall.png',
+        description: 'Chạm đúng nhịp để cùng Chip chơi bảy bài dân ca trên trống cơm, đàn T’rưng, sáo trúc, đàn tranh, đàn nguyệt và đàn bầu. Ba mức độ khó, chơi được cả khi tắt tiếng, có sổ nhạc cụ và chế độ hai bạn chung một bài.',
+        searchEn: 'Music rhythm tap game, piano, folk instruments, 2 player.',
+        category: 'arcade',
+    },
 ];
 
 /**
@@ -523,6 +533,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-command-car': ['LOGIC', 'MATH'],
     'g9k-fair-slice': ['MATH', 'REFLEX'],
     'g9k-animal-guess': ['LOGIC', 'MEMORY'],
+    'g9k-music-hall': ['REFLEX', 'MEMORY'],
 };
 
 /**

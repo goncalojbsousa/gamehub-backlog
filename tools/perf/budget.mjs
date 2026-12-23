@@ -57,7 +57,8 @@ const BUDGETS = {
     // with Chip Du Lịch Trong Bụng it measured 175.1, and four more own games are queued.
     '/chip/page': 178,
     // Nuôi Chip (doc 45): the garden, three care actions and the growth card; no extra library.
-    '/chip/home/page': 175,
+    // 23/12/2026, 175 to 176: the names of the ten learning games, about 50 bytes each on every page (175.1 with the fourth).
+    '/chip/home/page': 176,
     // Garage của Chip (19/12/2026): item grid + layered SVG <img> (static files, no JS); words in vi/en, ten languages load when chosen.
     '/chip/garage/page': 175,
     // Trạm 9KShip (22/12/2026): stacked SVG <img> (static files), the Garage's catalogue and words, own words in vi/en.

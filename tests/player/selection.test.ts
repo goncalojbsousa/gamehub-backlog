@@ -17,7 +17,8 @@ test('the selection is small, real and shown whole', () => {
     assert.deepEqual((selection as string[]).filter((id) => !known.has(id)), []);
     assert.equal(new Set(selection).size, selection.length);
     // "about 300" is what /about, /parents and /play say. 360: room for own games such as Gấp chuỗi (351 on 17/12/2026).
-    assert.ok(playComboGames.length >= 250 && playComboGames.length <= 360, String(playComboGames.length));
+    // 370: the ten learning games the owner approved on 23/12/2026 (361 with the fourth of them).
+    assert.ok(playComboGames.length >= 250 && playComboGames.length <= 370, String(playComboGames.length));
     for (const id of selection as string[]) assert.ok(isSelectedGame(id), id);
 });
 

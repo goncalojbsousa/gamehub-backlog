@@ -17,8 +17,8 @@ import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import type { PlanetId } from '@/src/lib/journey/ephemeris';
 import { GUESS_TOLERANCE_MS, guessIsRight } from './align';
 import { BOOST_FACTOR, boostEvent, stageBody } from './boost';
-import { CHALLENGE_CLOSE_DAYS, answerVisible, challengeOf, type ChallengeRule } from './challenge';
-import { announced, eventsAround, findAstroEvent, inPresenceWindow, vnDayOf, type AstroEvent } from './events';
+import { CHALLENGE_CLOSE_DAYS, answerVisible, challengeOf, guessInRange, publicEvent, publicEvents, type ChallengeRule } from './challenge';
+import { announced, eventsAround, findAstroEvent, inPresenceWindow, publicId, vnDayOf, type AstroEvent } from './events';
 
 const DAY = 86_400_000;
 export { CHALLENGE_CLOSE_DAYS, challengeOf, type ChallengeRule };
@@ -114,6 +114,7 @@ export async function sendGuess(playerId: string, eventId: string, groupId: stri
     const rule = await ensureChallenge(e);
     if (now < new Date(rule.opensAt)) throw new AstroError('astro.not_open', 409);
     if (now > new Date(rule.deadline)) throw new AstroError('astro.closed', 409);
+    if (!guessInRange(e, rule, guessAt)) throw new AstroError('astro.range', 422);
     try {
         await prisma.$executeRaw`
             INSERT INTO "AstroGuess" ("eventId", "groupId", "playerId", "guessAt") VALUES (${e.id}, ${groupId}::uuid, ${playerId}::uuid, ${guessAt})
@@ -237,6 +238,12 @@ export async function groupBoosts(groupId: string, fromDay: string, now: Date = 
 
 // ── What pages read ─────────────────────────────────────────────────────────
 
+/** The public id of a stored event. */
+export function toPublicId(eventId: string, now: Date = new Date()): string {
+    const e = findAstroEvent(eventId, now);
+    return e ? publicId(e) : eventId;
+}
+
 export interface AstroGroupView {
     events: AstroEvent[];
     /** Today's boost for this group, if any. */
@@ -248,7 +255,7 @@ export interface AstroGroupView {
 
 /** The card on a group page. Caller checked membership. */
 export async function astroForGroup(groupId: string, now: Date = new Date()): Promise<AstroGroupView> {
-    const list = announced(eventsAround(now), now).slice(0, 6);
+    const list = publicEvents(announced(eventsAround(now), now), now).slice(0, 6);
     const today = vnDayOf(now);
     const row = await prisma.$queryRaw<{ eventId: string; factor: number }[]>`
         SELECT "eventId", "factor"::int AS factor FROM "GroupAstroBoost" WHERE "groupId" = ${groupId}::uuid AND "day" = ${today}::date`;
@@ -259,7 +266,7 @@ export async function astroForGroup(groupId: string, now: Date = new Date()): Pr
              WHERE q."groupId" = ${groupId}::uuid AND now() > c."deadline"
                AND abs(extract(epoch FROM (q."guessAt" - c."answerAt"))) <= c."toleranceS"`,
     ]);
-    return { events: list, boostToday: row[0] ?? null, moments, rightGuesses: Number(right[0]?.n ?? 0) };
+    return { events: list, boostToday: row[0] ? { ...row[0], eventId: toPublicId(row[0].eventId, now) } : null, moments, rightGuesses: Number(right[0]?.n ?? 0) };
 }
 
 export interface AstroEventPage {
@@ -280,7 +287,7 @@ export async function astroEventPage(eventId: string, playerId: string | null, n
         goldenBoard(event, now),
         playerId ? prisma.astroPresence.findUnique({ where: { eventId_playerId: { eventId: event.id, playerId } }, select: { id: true, seenAt: true } }) : null,
     ]);
-    return { event, challenge, board, mine: mine ? { id: Number(mine.id), seenAt: mine.seenAt.toISOString() } : null, serverNow: now.toISOString() };
+    return { event: publicEvent(event, now), challenge, board, mine: mine ? { id: Number(mine.id), seenAt: mine.seenAt.toISOString() } : null, serverNow: now.toISOString() };
 }
 
 // ── Share card ──────────────────────────────────────────────────────────────
@@ -301,5 +308,5 @@ export async function momentOf(presenceId: number | null): Promise<MomentCardDat
     const row = await prisma.astroPresence.findUnique({ where: { id: BigInt(presenceId) }, select: { eventId: true, seenAt: true } });
     if (!row) return null;
     const event = findAstroEvent(row.eventId);
-    return event ? { event, seenAt: row.seenAt.toISOString() } : null;
+    return event ? { event: publicEvent(event, new Date()), seenAt: row.seenAt.toISOString() } : null;
 }
