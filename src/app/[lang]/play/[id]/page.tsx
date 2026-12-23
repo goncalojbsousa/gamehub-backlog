@@ -4,6 +4,7 @@ import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import type { LocaleCode } from '@/src/constants/locales';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
+import { GuideInvite } from '@/src/components/news/guide-invite';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -170,6 +171,7 @@ export default async function PlayGamePage({ params }: PageProps) {
                 credit={credit}
                 age={age}
                 board={boards[game.id] ?? null}
+                guide={<GuideInvite gameId={game.id} locale={locale} />}
                 notes={
                     // Under the game's summary, in the page's column (not after the footer): the X5
                     // "Tiến sĩ xác nhận" badge with the knowledge label (doc 76) beside it, then the studio's devlog. Each is nothing for a game without it.

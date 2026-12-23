@@ -2400,45 +2400,45 @@ const ko: Catalogue = {
     "about.reasonsTitle":
         "Game9K를 만드는 10가지",
     "about.reason1Title":
-        "건전한 놀이만",
+        "재미있는 과학 게임, 출처 공개",
     "about.reason1Text":
-        "도박, 카드, 마작, 베팅이 없어요. Game9K는 모두 내렸고 스튜디오에서도 받지 않아요.",
+        "인체, 생물, 화학을 다룬 게임이 12개가 넘어요. 게임마다 출처를 GitHub의 공개 문서에 적어 두고, 아직 출처가 필요한 내용도 함께 밝혀요.",
     "about.reason2Title":
-        "엄선한 게임",
+        "박사 서명 없이는 라벨도 없고, 오류도 공개",
     "about.reason2Text":
-        "배급사의 2만여 개 게임 중 1,970개 이상을 골랐고, 그중 약 300개만 진열해요. 품질 점수는 실제 플레이와 로딩 속도로 계산해요. 누르면 이유를 볼 수 있어요. 스튜디오 게임은 사람이 검토해요.",
+        "과학 게임 대부분은 주요 지식을 AI가 먼저 점검했고, 고쳐야 했던 개수를 공개해요. 박사가 지금 서비스 중인 바로 그 버전에 서명해야만 \"지식 검증 완료\" 라벨이 붙고, 서명한 사람의 전공도 보여요. 버전이 바뀌면 라벨은 꺼져요. 아직 라벨이 붙은 게임은 없어요.",
     "about.reason3Title":
-        "놀면서 성장이 보여요",
+        "Chip이 길을 안내해요",
     "about.reason3Text":
-        "레벨, 배지, 6가지 능력, 쉬는 날이 있는 연속 기록을 모든 게임에서 모아요.",
+        "여우 Chip이 과학 게임을 함께해요.",
     "about.reason4Title":
-        "친구와 함께",
+        "베트남어 먼저, 한 번 누르면 플레이",
     "about.reason4Text":
-        "매주 그룹에서 XP를 겨루고 도전 링크를 보내요. 채팅이 없어서 낯선 사람의 메시지도 없어요.",
+        "베트남 플레이어를 위해 썼고, 많은 과학 게임이 학교 교육과정을 따라요. 설치도 계정도 필요 없고 휴대폰을 먼저 생각했어요. 11개 언어를 더 지원해요.",
     "about.reason5Title":
-        "부모님도 안심",
-    "about.reason5Text":
-        "18세 미만 계정은 게임당 60분, 하루 180분까지. 프로필은 비공개이고 나이에 맞지 않는 게임은 열리지 않아요.",
-    "about.reason6Title":
         "온 가족이 함께",
+    "about.reason5Text":
+        "가족 그룹이 매주 점수를 겨뤄요. 게임을 아이의 홈 화면으로 바로 보낼 수 있어요. 채팅이 없어서 낯선 사람의 메시지도 없어요.",
+    "about.reason6Title":
+        "부모님도 안심",
     "about.reason6Text":
-        "가족 그룹을 만들어 매주 겨루고 서로의 기록을 깨 보세요.",
+        "18세 미만 계정은 게임당 최대 60분, 하루 최대 180분. 프로필은 비공개이고 나이에 맞지 않는 게임은 열리지 않아요.",
     "about.reason7Title":
-        "아이에게 게임을 바로, 또는 링크로 보내기",
+        "베트남식 공유",
     "about.reason7Text":
-        "가족 그룹에서는 게임이 아이의 홈 화면에 바로 나타나요. Zalo나 Messenger로 링크를 보내도 돼요. 한 번 누르면 플레이, 계정이 필요 없어요.",
+        "Zalo가 먼저, 결과 카드, \"다시 도전장 보내기\" 링크, 그 자리에서 함께 노는 QR 코드까지.",
     "about.reason8Title":
-        "열면 바로 플레이",
+        "건전한 놀이만",
     "about.reason8Text":
-        "설치도 계정도 필요 없어요. 휴대폰 우선, 베트남어와 11개 언어 지원.",
+        "도박, 카드, 마작, 베팅이 없어요. Game9K는 모두 내렸고 스튜디오에서도 받지 않아요.",
     "about.reason9Title":
-        "게임을 만들고 보내기",
+        "엄선하고, 이유도 보여 줘요",
     "about.reason9Text":
-        "나만의 스테이지를 그려 친구에게 도전하세요. 스튜디오는 권리를 지키며 게임을 보내요.",
+        "2만여 개가 넘는 게임에서 고른 1,970개 이상. 그중 가장 좋은 약 300개를 진열해요. 점수를 누르면 계산 방법을 볼 수 있어요. 가짜 이용자 수는 없어요.",
     "about.reason10Title":
-        "정직하고 분명하게",
+        "어느 나라 스튜디오든 권리는 그대로",
     "about.reason10Text":
-        "채점 방식은 공개되고, 친구 초대에 현금 보상이 없으며, 이용자 수를 꾸며 내지 않아요.",
+        "베트남이든 다른 나라든 스튜디오는 게임을 보낼 수 있어요. 독점을 요구하지 않고, 자기 게임의 데이터를 볼 수 있어요.",
     "adm.tabCuration":
         "게임 심사",
     "cur.outside":
@@ -6684,6 +6684,66 @@ const ko: Catalogue = {
         "Chip과 꼬마 탱크",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
+    "nav.chip.news":
+        "Chip의 소식",
+    "seo.news.title":
+        "Chip의 소식: 게임 가이드와 팁",
+    "seo.news.description":
+        "Chip이 Game9K 자체 게임의 방법, 별을 모두 얻는 팁, 진짜 과학을 알려 줍니다. 세포, 화학, 벼, 심장, 뇌. 읽고 바로 플레이하세요.",
+    "news.intro":
+        "Chip이 나오는 게임의 방법, 진짜 팁, 재미있는 사실. 몇 분 읽고 버튼 하나로 바로 플레이하세요.",
+    "news.topics":
+        "주제",
+    "news.topic.chip":
+        "Chip 이야기",
+    "news.topic.body":
+        "몸의 과학",
+    "news.topic.puzzle":
+        "퍼즐",
+    "news.topic.plants":
+        "식물",
+    "news.topic.chemistry":
+        "화학",
+    "news.topic.microbes":
+        "미생물",
+    "news.play":
+        "바로 플레이",
+    "news.playGame":
+        "{game} 바로 플레이",
+    "news.openGames":
+        "게임 보러 가기",
+    "news.read":
+        "읽기",
+    "news.story":
+        "Chip이 들려줘요",
+    "news.steps":
+        "게임 방법",
+    "news.tips":
+        "Chip의 팁",
+    "news.facts":
+        "신기하지만 진짜",
+    "news.who":
+        "누구에게 좋을까",
+    "news.time":
+        "얼마나 걸릴까",
+    "news.two":
+        "한 기기에서 둘이 할 수 있어요",
+    "news.share":
+        "친구와 함께 해요",
+    "news.shareMore":
+        "QR 코드",
+    "news.more":
+        "Chip의 다른 글",
+    "news.all":
+        "모든 글 보기",
+    "news.english":
+        "이 글은 베트남어와 영어로만 있습니다. 아래는 영어판입니다.",
+    "news.guide":
+        "이 게임 하는 방법",
+    "news.guideLine":
+        "Chip이 자세한 방법을 여기에 써 두었어요!",
+    "news.contents":
+        "이 글의 내용",
     "owngame.g9k-river-detective.title":
         "Chip, 강 건너기 탐정",
     "owngame.g9k-chip-runner.title":

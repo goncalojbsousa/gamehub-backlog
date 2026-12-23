@@ -2400,45 +2400,45 @@ const it: Catalogue = {
     "about.reasonsTitle":
         "10 cose che fanno Game9K",
     "about.reason1Title":
-        "Solo divertimento sano",
+        "Giochi di scienza divertenti, con fonti pubbliche",
     "about.reason1Text":
-        "Niente azzardo, carte, mahjong o scommesse. Game9K li ha rimossi tutti e non li accetta dagli studi.",
+        "Più di 12 giochi su corpo umano, biologia e chimica. Le fonti di ogni gioco sono elencate nei nostri documenti pubblici su GitHub, insieme ai fatti che ne aspettano ancora una.",
     "about.reason2Title":
-        "Giochi scelti",
+        "Niente etichetta senza un dottorato, errori resi pubblici",
     "about.reason2Text":
-        "Oltre 1.970 giochi, scelti tra oltre 20.000 degli editori; solo circa 300 dei migliori arrivano sugli scaffali. Il punteggio di qualità nasce da come si gioca davvero e dalla velocità di caricamento; toccalo per vedere perché. Una persona controlla ogni gioco inviato dagli studi.",
+        "Per la maggior parte dei giochi di scienza un'IA ha già controllato i fatti principali, e il numero di quelli da correggere è pubblico. Un gioco porta l'etichetta \"Fatti verificati\" solo quando una persona con dottorato firma la versione esatta in uso, con la sua specialità visibile; una nuova versione spegne l'etichetta. Nessun gioco ce l'ha ancora.",
     "about.reason3Title":
-        "Gioca e vedi i tuoi progressi",
+        "Chip fa strada",
     "about.reason3Text":
-        "Livelli, badge, 6 abilità e una serie con giorni di riposo, raccolti da tutti i tuoi giochi.",
+        "La volpe Chip ti accompagna nei giochi di scienza.",
     "about.reason4Title":
-        "Gioca con gli amici",
+        "Prima in vietnamita, un tocco e giochi",
     "about.reason4Text":
-        "Gara di XP ogni settimana nel gruppo e link di sfida. Non c'è chat, quindi nessuno sconosciuto ti scrive.",
+        "Scritto per i giocatori vietnamiti, con molti giochi di scienza che seguono il programma scolastico. Niente da installare, nessun account, pensato prima per il telefono; altre 11 lingue.",
     "about.reason5Title":
-        "Genitori tranquilli",
-    "about.reason5Text":
-        "Account sotto i 18 anni: al massimo 60 minuti per gioco e 180 al giorno, profilo privato, nessun gioco oltre la loro età.",
-    "about.reason6Title":
         "Gioca tutta la famiglia",
+    "about.reason5Text":
+        "I gruppi famiglia gareggiano ogni settimana; manda un gioco direttamente nella home di tuo figlio. Non c'è chat, quindi nessun messaggio da sconosciuti.",
+    "about.reason6Title":
+        "Genitori tranquilli",
     "about.reason6Text":
-        "Crea un gruppo per la famiglia, gareggiate ogni settimana e battete i vostri record.",
+        "Account sotto i 18 anni: al massimo 60 minuti per gioco e 180 minuti al giorno, profilo privato, nessun gioco oltre la loro età.",
     "about.reason7Title":
-        "Manda giochi a tuo figlio, direttamente o con un link",
+        "Condividere alla vietnamita",
     "about.reason7Text":
-        "In un gruppo famiglia, il gioco appare nella home di tuo figlio. Oppure manda un link con Zalo o Messenger: un tocco e gioca, senza account.",
+        "Prima Zalo, poi schede dei risultati, link \"Rilancia la sfida\" e codici QR per giocare insieme sul posto.",
     "about.reason8Title":
-        "Apri e gioca",
+        "Solo divertimento sano",
     "about.reason8Text":
-        "Niente da installare, nessun account. Pensato prima per il telefono, in vietnamita e altre 11 lingue.",
+        "Niente azzardo, carte, mahjong o scommesse. Game9K li ha rimossi tutti e non li accetta dagli studi.",
     "about.reason9Title":
-        "Crea e invia giochi",
+        "Selezionati, spiegando il perché",
     "about.reason9Text":
-        "Disegna il tuo livello e sfida gli amici. Gli studi inviano giochi e tengono i diritti.",
+        "Oltre 1.970 giochi scelti tra oltre 20.000; circa 300 dei migliori sono sugli scaffali. Tocca un punteggio per vedere come è calcolato. Nessun numero di utenti finto.",
     "about.reason10Title":
-        "Onesto e chiaro",
+        "Studi di ogni Paese, diritti loro",
     "about.reason10Text":
-        "Il punteggio è pubblico, invitare amici non dà denaro e non inventiamo numeri di utenti.",
+        "Gli studi in Vietnam o in qualsiasi altro Paese possono inviare giochi, senza esclusiva, e vedere i dati dei propri giochi.",
     "adm.tabCuration":
         "Revisione giochi",
     "cur.outside":
@@ -6684,6 +6684,66 @@ const it: Catalogue = {
         "Chip e il carro armato piccolissimo",
     "owngame.g9k-cell-patrol.title":
         "Chip e la pattuglia delle cellule",
+    "nav.chip.news":
+        "Le notizie di Chip",
+    "seo.news.title":
+        "Le notizie di Chip: guide e consigli per i giochi",
+    "seo.news.description":
+        "Chip spiega come giocare ai giochi creati da Game9K, come ottenere tutte le stelle e la scienza vera dietro: cellule, chimica, riso, cuore e cervello.",
+    "news.intro":
+        "Come si gioca, consigli veri e fatti curiosi dei giochi di Chip. Qualche minuto di lettura, un pulsante e si gioca.",
+    "news.topics":
+        "Argomenti",
+    "news.topic.chip":
+        "Da Chip",
+    "news.topic.body":
+        "Il corpo",
+    "news.topic.puzzle":
+        "Rompicapi",
+    "news.topic.plants":
+        "Le piante",
+    "news.topic.chemistry":
+        "Chimica",
+    "news.topic.microbes":
+        "Microbi",
+    "news.play":
+        "Gioca ora",
+    "news.playGame":
+        "Gioca ora a {game}",
+    "news.openGames":
+        "Vai ai giochi",
+    "news.read":
+        "Leggi",
+    "news.story":
+        "Chip racconta",
+    "news.steps":
+        "Come si gioca",
+    "news.tips":
+        "I consigli di Chip",
+    "news.facts":
+        "Strano ma vero",
+    "news.who":
+        "Per chi",
+    "news.time":
+        "Quanto dura",
+    "news.two":
+        "Si gioca in due su un dispositivo",
+    "news.share":
+        "Invita qualcuno a giocare",
+    "news.shareMore":
+        "Codice QR",
+    "news.more":
+        "Altri articoli di Chip",
+    "news.all":
+        "Vedi tutti gli articoli",
+    "news.english":
+        "Questo articolo è in vietnamita e in inglese; qui sotto la versione inglese.",
+    "news.guide":
+        "Come si gioca a questo gioco",
+    "news.guideLine":
+        "Chip ha scritto qui la guida completa!",
+    "news.contents":
+        "In questo articolo",
     "owngame.g9k-river-detective.title":
         "Chip, detective del fiume",
     "owngame.g9k-chip-runner.title":

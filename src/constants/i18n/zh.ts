@@ -2400,45 +2400,45 @@ const zh: Catalogue = {
     "about.reasonsTitle":
         "Game9K 的 10 个特点",
     "about.reason1Title":
-        "只有健康的娱乐",
+        "好玩的科学游戏，来源公开",
     "about.reason1Text":
-        "没有赌博、纸牌、麻将或投注。Game9K 已全部下架，也不接受工作室提交此类游戏。",
+        "超过 12 款关于人体、生物和化学的游戏。每款游戏的知识来源都列在我们 GitHub 的公开文档里，仍待补充来源的内容也一并注明。",
     "about.reason2Title":
-        "精选游戏",
+        "没有博士签字就没有标签，错误也公开",
     "about.reason2Text":
-        "从发行商的两万多款游戏中精选了 1970 多款，其中只有约 300 款上架。质量分来自大家真实的游玩情况和加载速度，点一下就能看到原因。工作室提交的每款游戏都由人工审核。",
+        "大多数科学游戏的主要知识点已由 AI 预先核对，需要修改的数量对外公开。只有博士为当前运行的这个版本签字，游戏才会带上“知识已核查”标签，并显示签字人的专业；换了版本，标签就会关闭。目前还没有游戏获得标签。",
     "about.reason3Title":
-        "边玩边看到进步",
+        "Chip 带路",
     "about.reason3Text":
-        "等级、徽章、6 项技能和带休息日的连续天数，汇总你玩过的所有游戏。",
+        "小狐狸 Chip 陪你玩遍科学游戏。",
     "about.reason4Title":
-        "和朋友一起玩",
+        "越南语优先，一点就玩",
     "about.reason4Text":
-        "每周在小组里比拼 XP，发送挑战链接。没有聊天，也就没有陌生人发消息。",
+        "为越南玩家而写，许多科学游戏贴合学校课程。无需安装，无需账号，优先为手机设计；另有 11 种语言。",
     "about.reason5Title":
-        "父母放心",
-    "about.reason5Text":
-        "未满 18 岁的账号：每款游戏最多 60 分钟，每天最多 180 分钟，资料不公开，无法打开超龄游戏。",
-    "about.reason6Title":
         "全家一起玩",
+    "about.reason5Text":
+        "家庭小组每周比拼分数；把游戏直接发到孩子的首页。没有聊天，也就没有陌生人发消息。",
+    "about.reason6Title":
+        "父母放心",
     "about.reason6Text":
-        "为家人建一个小组，每周比一比，刷新彼此的纪录。",
+        "未满 18 岁的账号：每款游戏最多 60 分钟，每天最多 180 分钟，资料不公开，无法打开超龄游戏。",
     "about.reason7Title":
-        "直接或用链接把游戏发给孩子",
+        "符合越南人习惯的分享",
     "about.reason7Text":
-        "在家庭小组里，游戏会直接出现在孩子的首页。也可以通过 Zalo、Messenger 发链接：点一下就能玩，无需账号。",
+        "首选 Zalo，还有成绩卡、“反向挑战”链接，以及当场一起玩的二维码。",
     "about.reason8Title":
-        "打开就玩",
+        "只有健康的娱乐",
     "about.reason8Text":
-        "无需安装，无需账号。优先为手机设计，支持越南语和另外 11 种语言。",
+        "没有赌博、纸牌、麻将或投注。Game9K 已全部下架，也不接受工作室提交此类游戏。",
     "about.reason9Title":
-        "自己做游戏，提交游戏",
+        "精选，并说明原因",
     "about.reason9Text":
-        "画出自己的关卡，挑战朋友。工作室提交游戏并保留版权。",
+        "从两万多款游戏中选出 1970 多款，其中最好的约 300 款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
     "about.reason10Title":
-        "诚实、清楚",
+        "各国工作室都保留版权",
     "about.reason10Text":
-        "评分方法公开，邀请朋友没有现金奖励，也不编造用户数。",
+        "无论在越南还是其他国家，工作室都可以提交游戏，不要求独家，还能查看自己游戏的数据。",
     "adm.tabCuration":
         "游戏审核",
     "cur.outside":
@@ -6684,6 +6684,66 @@ const zh: Catalogue = {
         "Chip 与迷你坦克",
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
+    "nav.chip.news":
+        "Chip 的新闻",
+    "seo.news.title":
+        "Chip 的新闻：游戏攻略与技巧",
+    "seo.news.description":
+        "Chip 讲解 Game9K 自制游戏的玩法、拿满星星的技巧和背后的真实知识：细胞、化学、水稻、心脏和大脑。读完就能玩。",
+    "news.intro":
+        "Chip 出演的游戏：玩法、实用技巧和真实趣闻。读几分钟，点一下就能玩。",
+    "news.topics":
+        "主题",
+    "news.topic.chip":
+        "Chip 的故事",
+    "news.topic.body":
+        "人体科学",
+    "news.topic.puzzle":
+        "谜题",
+    "news.topic.plants":
+        "植物",
+    "news.topic.chemistry":
+        "化学",
+    "news.topic.microbes":
+        "微生物",
+    "news.play":
+        "马上玩",
+    "news.playGame":
+        "马上玩《{game}》",
+    "news.openGames":
+        "打开游戏库",
+    "news.read":
+        "阅读",
+    "news.story":
+        "Chip 讲故事",
+    "news.steps":
+        "玩法",
+    "news.tips":
+        "Chip 的技巧",
+    "news.facts":
+        "真实又有趣",
+    "news.who":
+        "适合谁",
+    "news.time":
+        "要玩多久",
+    "news.two":
+        "两人可用一台设备同玩",
+    "news.share":
+        "邀请朋友一起玩",
+    "news.shareMore":
+        "二维码",
+    "news.more":
+        "Chip 的更多文章",
+    "news.all":
+        "查看全部文章",
+    "news.english":
+        "本文目前只有越南语和英语版本，下面是英语版。",
+    "news.guide":
+        "本游戏玩法攻略",
+    "news.guideLine":
+        "Chip 把完整玩法写在这里啦！",
+    "news.contents":
+        "本文内容",
     "owngame.g9k-river-detective.title":
         "Chip 渡河小侦探",
     "owngame.g9k-chip-runner.title":

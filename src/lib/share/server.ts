@@ -8,6 +8,7 @@
 
 import { prisma } from '@/src/lib/prisma';
 import { validRecapYear } from '@/src/lib/recap/window';
+import { sharedNews } from '@/src/lib/news/articles';
 import { shareableStage } from './journey';
 import { shareableMoment } from '@/src/lib/astro/server';
 import { shareableChapter } from '@/src/lib/love-season/server';
@@ -25,7 +26,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea';
+export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article';
 
 export interface ShareInput {
     code: string;
@@ -45,6 +46,11 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
         return existing.creatorPlayerId === playerId ? { ok: true, expiresAt: existing.expiresAt } : { ok: false, error: 'share.taken' };
     }
     if ((input.kind === 'CHALLENGE' || input.kind === 'RESULT') && !input.gameSlug) return { ok: false, error: 'share.game_required' };
+    // Tin của Chip: a GAME link with a number is an article's (src/lib/news/articles.ts), of that same game.
+    if (input.kind === 'GAME' && input.score !== undefined) {
+        const news = sharedNews({ kind: 'GAME', score: input.score });
+        if (!news || (news.game ?? undefined) !== input.gameSlug) return { ok: false, error: 'share.news_article' };
+    }
     // B5: a recap link names its year in `score`; the card is built from it.
     if (input.kind === 'RECAP' && (input.score === undefined || !validRecapYear(input.score))) return { ok: false, error: 'share.recap_year' };
     // H1 · J3: a journey card names a completed stage of a ship the player is on, in `score`.
