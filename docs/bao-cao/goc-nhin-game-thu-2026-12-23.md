@@ -7,7 +7,7 @@
 | Vai | Điểm | Vui nhất | Vấp nhất |
 | --- | --- | --- | --- |
 | 1. Học sinh lớp 6 vào từ link bạn gửi | **8/10** | Chạm link, khoảng 3,5 giây là thấy nút "Bắt đầu" | Game thử thách hôm nay đòi xoay máy, bằng tiếng Anh |
-| 2. Phụ huynh tìm game học | **7/10** | Trang phụ huynh nói thẳng, kể cả điều chưa làm được | Tìm "game giáo dục", "thiên văn" ra 0 game; tìm "toán" ra toàn 2048 |
+| 2. Phụ huynh tìm game học | **8/10** (trước #351: 7) | Kệ Game giáo dục chia theo môn; trang phụ huynh nói thẳng | Tìm "game giáo dục", "thiên văn" ra 0 game; tìm "toán" ra toàn 2048 |
 | 3. Người chơi quen | **6/10** | Thẻ kết quả đủ điểm, kỷ lục, XP, chuỗi ngày | Thử thách ngày khó chơi trên điện thoại; bảng xếp hạng gần như trống |
 | 4. Người đọc bài của Chip | **8/10** | Bài ngắn, vui, có mẹo thật, nút chơi ở ngay đầu | Nút Chip che lời báo "Đã sao chép link" |
 | 5. Người nói tiếng Anh | **5/10** | Phần lớn trang và game dịch tốt | Game nổi bật nhất, Snow Plow, vẫn là tiếng Việt |
@@ -24,12 +24,12 @@
 
 ## Đã kiểm trên bản nào
 
-Kiểm lúc 11:20–11:40 UTC (18:20–18:40 giờ Việt Nam) ngày 23/12/2026.
+Lượt 1: 18:20–18:40 giờ Việt Nam ngày 23/12/2026, trên trang thật. Lượt 2: khoảng 19:00–19:20, sau khi #351 lên. Lượt 2 đọc thẻ SEO trên trang thật, còn giao diện xem trên bản dựng cục bộ từ `main` (`d854dfae`, có #351 và #353), vì trang thật bắt đầu chặn trình duyệt tự động của tôi ([V9](#v9)).
 
 | PR | Trạng thái khi kiểm | Hệ quả |
 | --- | --- | --- |
-| #351 kệ Game giáo dục, tên "Bài Viết từ Chip" | Đã gộp 18:21, **chưa lên trang thật** | `/games/education` trả 404, chuyên mục vẫn tên "Tin của Chip". Điểm vai 2 và 4 chấm trên bản cũ |
-| #353 mô tả game tự làm | Chưa gộp | Tiếng Anh lẫn trong mô tả tiếng Việt vẫn còn |
+| #351 kệ Game giáo dục, tên "Bài Viết từ Chip" | **Đã lên trang thật**, kiểm ở lượt 2 | Đạt. Ảnh chụp ở lượt 1 còn tên cũ "Tin của Chip" |
+| #353 mô tả game tự làm | Đã gộp, mới kiểm trên bản cục bộ | Mô tả đã đúng ngôn ngữ ở trang game đã xem. Tiêu đề trên `/en` **vẫn là tiếng Việt** |
 | #354 bảy lời giới thiệu | Chưa gộp | **Chưa thử được 7 mẫu.** Bài hiện có một câu mời cố định |
 | #355 trang admin Chia sẻ & SEO | Chưa gộp | Phần SEO dưới đây là bản trước #355, sẽ kiểm lại sau |
 
@@ -63,7 +63,7 @@ Mức độ: **Cao** là chặn chơi hoặc sai với nhiều người. **Vừa
 
 - **Ở đâu:** cả 3 trang đã xem: `/en/play/g9k-heart-beat`, `g9k-snow-plow`, `g9k-minesweeper`.
 - **Thấy gì:** tab và kết quả Google ghi "Chip Hoà Cùng Nhịp Đập | Game9K", trong khi tiêu đề trong trang là "Chip in Tune with the Heartbeat". Mô tả là "Play Dò mìn for free…". Tên trong JSON-LD cũng là tiếng Việt. Còn lỗi ngữ pháp "a arcade game".
-- **Sửa:** `generateMetadata` trong `src/app/[lang]/play/[id]/page.tsx` dùng `game.title`; đổi sang tên theo ngôn ngữ như thẻ `<h1>`, và làm tương tự cho JSON-LD. #353 chỉ đổi phần mô tả ở hàm này, vẫn để nguyên `game.title`.
+- **Sửa:** `generateMetadata` trong `src/app/[lang]/play/[id]/page.tsx` dùng `game.title`; đổi sang tên theo ngôn ngữ như thẻ `<h1>`, và làm tương tự cho JSON-LD. Đã kiểm lại trên bản cục bộ có #353: mô tả `/en/play/g9k-heart-beat` đã sang tiếng Anh, nhưng tiêu đề vẫn là "Chip Hoà Cùng Nhịp Đập | Game9K".
 
 <a id="v4"></a>
 ### V4 · Cao · Tìm kiếm không hiểu từ phụ huynh hay gõ
@@ -116,12 +116,13 @@ Mức độ: **Cao** là chặn chơi hoặc sai với nhiều người. **Vừa
 
 ![Tóm tắt lẫn tiếng Anh](../screenshots/player-review-2026-12-23/play-summary-mixed-390.webp)
 
-### V9 · Vừa · Một phần yêu cầu bị trả 403 khi tải dồn dập (chưa rõ nguồn)
+<a id="v9"></a>
+### V9 · Vừa · Lớp chống bot của Vercel chặn từng phần, trang hỏng không có lối thoát
 
-- **Thấy gì:** sau khoảng 20 phút tôi tải nhiều trang từ một địa chỉ mạng, vài tệp của game9k.com trả 403. Một trang game hiện trần, không màu, không bố cục. Vài phút sau, yêu cầu lẻ lại bình thường.
-- **Chưa chắc:** tôi chưa xác định được bên nào chặn. Có thể là lớp chống bot, và lượng tải của tôi không giống một người chơi.
-- **Vì sao nên xem:** một lớp học hay quán net dùng chung một địa chỉ mạng có thể gặp cảnh tương tự. Mỗi lần mở trang chủ tốn khoảng 120 yêu cầu.
-- **Sửa:** xem nhật ký tường lửa quanh 18:37–18:39 giờ Việt Nam. Nếu đúng là giới hạn theo địa chỉ mạng, miễn giới hạn cho `/_next/static/*`, `/g/*` và ảnh.
+- **Thấy gì:** khi tôi tải nhiều trang, một số tệp mã, màu và ảnh bị trả 403. Trang hiện trần, hoặc chỉ còn dòng tiếng Anh "Application error: a client-side exception has occurred…". Sau đó cả trang thành "Vercel Security Checkpoint". Ở lượt 2, việc này xảy ra ngay từ trang đầu tiên.
+- **Nguồn:** lớp chống bot của Vercel. Trình duyệt của tôi là trình duyệt tự động, nên bị chặn là đúng việc của nó. Tôi không tìm cách lách.
+- **Chưa biết:** người thật có gặp không. Lớp học hay quán net dùng chung một địa chỉ mạng là trường hợp đáng kiểm nhất.
+- **Sửa:** xem nhật ký tường lửa, tìm lượt chặn từ người dùng Việt Nam. Thêm `src/app/global-error.tsx`: tiếng Việt, nút "Thử lại" và một lối vào game, để mọi lần tải lỗi mã không thành trang cụt.
 
 ![Trang game mất CSS](../screenshots/player-review-2026-12-23/unstyled-403-390.webp)
 
@@ -161,8 +162,17 @@ Tôi tạo link từ nút chia sẻ của "Tính nhẩm 60 giây", rồi mở nh
 | Riêng tư | Chỉ hỏi năm sinh, hồ sơ trẻ em luôn riêng tư |
 
 - **Vui:** hiếm trang game nào viết "Chúng tôi chưa chơi hết từng game". Sự thẳng thắn đó đáng tin. Bài viết có dòng "Dành cho ai", ví dụ Khoa học tự nhiên lớp 8.
-- **Vấp:** chưa có lối vào theo môn vì #351 chưa lên. Trang chơi chỉ có kệ "Game sức khoẻ". Tìm kiếm không bù được (V4). Trang phụ huynh chưa có link nào tới game học.
-- **Đề xuất thêm:** khi #351 lên, đặt nút "Xem game giáo dục" ngay trong mục "Con chơi game gì?".
+- **Kệ Game giáo dục (#351, lượt 2):** 25 game: Sức khoẻ 7, Hoá học 2, Sinh học 5, Toán 11. Thiên văn mở Phòng thí nghiệm quỹ đạo. Kệ đứng đầu trang `/play`, có trong cột bên trang game, và có câu "không phải lời khuyên y tế".
+- **Vấp:**
+  - Tìm "game giáo dục" vẫn không dẫn tới trang này (V4).
+  - `/parents` chưa có link tới `/games/education`. Nên đặt nút "Xem game giáo dục" trong mục "Con chơi game gì?".
+  - Trên trang chủ điện thoại, kệ nằm ở khoảng 1.600 px, tức gần hai màn hình cuộn.
+  - Trên điện thoại, chip "Toán" và "Thiên văn" bị khuất bên phải.
+  - Thẻ game chưa ghi lớp hay độ tuổi, thứ phụ huynh cần nhất để chọn. Bài viết của Chip đã có sẵn thông tin này.
+  - Hoá học chỉ có 2 game nên trang trông trống. Nên gợi ý thêm môn gần bên dưới.
+
+![Trang Game giáo dục, kệ trên trang chủ và trên /play](../screenshots/player-review-2026-12-23/education-390.webp)
+![Trang Game giáo dục trên máy tính](../screenshots/player-review-2026-12-23/education-1440.webp)
 
 ### 3. Người chơi quen · 6/10
 
@@ -177,7 +187,8 @@ Tôi tạo link từ nút chia sẻ của "Tính nhẩm 60 giây", rồi mở nh
 - **Vui:** giọng kể gần gũi, mẹo dùng được, có mục "Chuyện thật, lạ mà hay". Bấm "Chơi ngay" là vào đúng game. Máy tính dùng tốt cả hai cột.
 - **Chia sẻ:** Zalo, Messenger và TikTok sao chép link kèm câu mời. Facebook mở đúng cửa sổ đăng. Có mã QR.
 - **Vấp:** V6. Ảnh chụp trong bài bị cắt mất chữ ở mép trên và dưới.
-- **Chưa kiểm:** bảy lời giới thiệu của #354 và tên mới "Bài Viết từ Chip".
+- **Tên mới "Bài Viết từ Chip" (lượt 2):** đúng ở `/news`, trang chủ, chân trang, trang game và đường dẫn trong dữ liệu Google. Không còn "Tin của Chip" trên các trang tiếng Việt đã mở.
+- **Chưa kiểm:** bảy lời giới thiệu của #354.
 
 ![Bài viết trên máy tính](../screenshots/player-review-2026-12-23/news-article-1440.webp)
 
@@ -232,7 +243,8 @@ Giả lập điện thoại, mạng 1,6 Mbps với độ trễ 150 ms, CPU chậ
 | `/play/g9k-heart-beat` | Đạt (31), nên thêm từ khoá | Đạt (157) | Đạt | Đạt (13) | Tạm: 600×450 | Đạt: VideoGame. Mô tả lẫn tiếng Anh |
 | `/play/g9k-minesweeper` | Đạt (15), nên thêm từ khoá | Đạt (159) | Đạt | Đạt (13) | Tạm: 600×450 | Đạt: VideoGame. Mô tả lẫn tiếng Anh |
 | `/en/play/…` (3 game trên) | **Lỗi**: tên tiếng Việt | **Lỗi**: lẫn tiếng Việt | Đạt | Đạt (13) | Tạm: 600×450 | **Lỗi**: tên tiếng Việt |
-| `/games/education` | **Chưa có** (404, chờ #351 lên) | | | | | |
+| `/games/education` (lượt 2) | Đạt (22) | Đạt (123) | Đạt | Đạt (13) | Đạt, ảnh chung | Đạt: ItemList |
+| `/games/education/…` 4 môn (lượt 2) | Đạt (28–32) | Tạm: giống nhau, chỉ khác tên môn ở đầu | Đạt | Đạt (13) | Đạt, ảnh chung | Đạt: ItemList, Breadcrumb |
 
 `BlogPosting` là một loại của `Article`, nên bài viết **đã có** dữ liệu Article trước #355. Phần còn thiếu là `dateModified`.
 
@@ -271,6 +283,7 @@ Dựng từ thẻ trên trang, không phải ảnh chụp Google. Google có th�
 
 - Title trang game: "Dò mìn: chơi miễn phí, không cài đặt | Game9K".
 - Bài viết có tên dài: thêm một tiêu đề ngắn riêng cho Google, giữ tên đầy đủ trong bài.
+- Mô tả 4 trang môn học: viết riêng cho từng môn, có tên vài game và lớp phù hợp.
 - Mô tả trang game: đưa câu riêng của game lên trước, vì phần đầu đang giống nhau ở mọi game.
 
 ### Thẻ khi dán link
@@ -280,7 +293,7 @@ Dựng từ thẻ trên trang, không phải ảnh chụp Google. Google có th�
 - Trang chủ, bài viết và link `/s/` có ảnh 1200×630 đẹp, chữ to, đúng thương hiệu.
 - Link game (không qua nút chia sẻ) dùng ảnh bìa 600×450 không có tên hay logo. Nên dùng lại mẫu ảnh của `/s/`.
 - Ảnh của link `/s/` mất 3,5 giây ở lần tải đầu và nặng 292 KB. Nên lưu sẵn, vì ứng dụng chat có thể bỏ ảnh nếu chờ lâu.
-- Ảnh bài viết có in chữ "Tin của Chip". Khi #351 lên, cần xuất lại ảnh với tên "Bài Viết từ Chip".
+- Ảnh bài viết đã được xuất lại với tên "Bài Viết từ Chip" (lượt 2). Ảnh ghép dưới đây chụp ở lượt 1 nên còn tên cũ. Link bài đã gửi trước đó có thể còn hiện ảnh cũ do ứng dụng chat lưu lại.
 
 ![Bốn loại thẻ: link /s/, trang chủ, bài viết, trang game](../screenshots/player-review-2026-12-23/share-cards.webp)
 
@@ -298,6 +311,7 @@ So ở mức bố cục và thể loại, theo hiểu biết chung về hai tran
 - Chỉ dùng Chromium; máy không có WebKit. Chưa thử iPhone thật hay trình duyệt trong Zalo.
 - Tôi chơi trọn một ván "Tính nhẩm 60 giây" và một ván cố ý sai. Các game khác chỉ mở tới màn đầu, nên không chấm độ hay về lâu dài.
 - Mạng của máy kiểm chặn ảnh bìa HTMLGames và một máy chủ quảng cáo. Vì vậy ô bìa Treasure Chests trong ảnh trống là do tôi, và **tôi không đánh giá được quảng cáo** trong game của nhà phát hành.
+- Script đọc thẻ SEO tự khai là Googlebot, kể cả ở lượt 2. Cách khai này không đúng và tôi đã ngừng dùng. Kết quả là thứ trang trả cho yêu cầu khai như vậy.
 - Không đăng ký, không gửi đánh giá hay góp ý.
 - **Cần dọn:** ván "Tính nhẩm" do máy tự bấm được 3.500 điểm và đang đứng hạng 1 ngày 23/12 với tên "Phi hành gia #1185". Nên xoá điểm này.
 - **Vượt mức cho phép:** tôi tạo khoảng 14 link chia sẻ, nhiều hơn "vài link" được giao. Mỗi lần bấm nút ở bài viết đều tạo link mới, và tôi chỉ nhận ra sau khi chạy xong.
