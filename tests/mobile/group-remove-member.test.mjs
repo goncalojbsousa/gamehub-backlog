@@ -90,7 +90,9 @@ for (const engine of ENGINES) {
                     await page.getByRole('dialog').getByRole('button', { name: 'Mời ra' }).click();
                     await page.getByText(`${nickname} đã ra khỏi nhóm.`).waitFor();
                     assert.deepEqual(removed, [playerId]);
-                    assert.equal(await button.count(), 0);
+                    // The note comes before the list is read again: the button goes with the new list.
+                    await button.waitFor({ state: 'detached' });
+                    assert.equal(await page.getByRole('button', { name: /^Mời .+ ra khỏi nhóm$/ }).count(), 2, 'the others stay');
                     await shot('done');
                     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)) <= 1);
                     assert.deepEqual(uncaught(errors), []);

@@ -12,6 +12,11 @@ const GUIDE = '/news/chip-runner-guide';
 const real = (errors) => uncaught(errors, { api: /player\/(register|sync)/ });
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 const shown = (page, id) => page.locator(`[data-testid=${id}]:visible`);
+/**
+ * "Game giống thế này". Only the one on the screen: while the page streams in, React can keep the server's copy
+ * in its <div hidden id="S:…"> for a few frames after the real one is drawn. Two shown at once still fail.
+ */
+const moreLike = (page) => page.locator('section[aria-labelledby=more-like-title]:visible');
 
 /** WCAG contrast of an element's text on its own background, both read back from a canvas as sRGB. */
 const contrast = (el) => {
@@ -60,7 +65,7 @@ for (const engine of ENGINES) {
                 assert.ok(links.length >= 5);
                 assert.ok(!links.some((l) => l.href === GAME), 'not the game on the page');
                 assert.ok(links.every((l) => l.h >= 44));
-                const like = await page.locator('section[aria-labelledby=more-like-title]').boundingBox();
+                const like = await moreLike(page).boundingBox();
                 const box = await edu.boundingBox();
                 const gap = box.y - (like.y + like.height);
                 assert.ok(gap >= 0 && gap < 60, `${phone.name}: right under "Game giống thế này" (${gap}px)`);
@@ -175,7 +180,7 @@ test('1440: the learning games stand in the side column of the game page', async
         await shown(page, 'education-games').waitFor();
         const edu = shown(page, 'education-games');
         assert.equal(await edu.count(), 1);
-        const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]').boundingBox()];
+        const [box, like] = [await edu.boundingBox(), await moreLike(page).boundingBox()];
         assert.ok(box.x >= like.x + like.width, 'beside "Game giống thế này", on the right');
         assert.ok(box.width < 400);
         assert.ok((await sideways(page)) <= 1);
