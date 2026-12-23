@@ -13,7 +13,7 @@ Split every page's data into two buckets and load them in this order:
 | Bucket | What it is | Where it must come from |
 | --- | --- | --- |
 | **Early data** | DB / session / static reads that resolve in milliseconds (profile row, counts, XP snapshot, family links, rule book, labels) | **SSR first paint** — pass to client components as props, or render directly. The HTML itself must already contain it. |
-| **Heavy data** | External APIs (IGDB), large fan-outs, anything that can take hundreds of ms+ | **After** the shell paints — client fetch or streamed `<Suspense>`, always with a skeleton, never blocking the first paint |
+| **Heavy data** | External APIs, large fan-outs, anything that can take hundreds of ms+ | **After** the shell paints — client fetch or streamed `<Suspense>`, always with a skeleton, never blocking the first paint |
 
 If a page waits for heavy data before showing early data, it is wrong —
 restructure it.
@@ -35,7 +35,7 @@ in parallel. Five rules keep it that way:
    stores a failure, keeps the last good value) and `optional(ms, work, fallback)`
    from `src/lib/within.ts` for extras such as prices.
 3. **A block that fails to load is not there.** No error box and no endless
-   skeleton for shelves, IGDB results, reviews or the ledger. Where nothing else
+   skeleton for shelves, reviews or the ledger. Where nothing else
    is left, offer instant-play games (`<PlayNow>`). Two exceptions: a button the
    player pressed must say that it failed, and a page about the player's own data
    must not look as if the data were gone. Never replace "could not ask" by
@@ -78,9 +78,9 @@ Never call `$disconnect` on it. (Swept across ~45 files in round 45;
 Each awaited read adds its latency to TTFB.
 
 **Fix:** `Promise.all` for everything that does not depend on another result;
-keep only true dependencies sequential, and put the heavy step (IGDB) last.
+keep only true dependencies sequential, and put the heavy step last.
 Example: `src/app/api/profile/initial-data/route.ts` — viewer + counts +
-rows in one wave, reviews in the second, single IGDB batch deliberately last.
+rows in one wave, reviews in the second.
 
 ### 4. Repeated `auth()` in one request
 The session callback in `src/lib/auth/authConfig.ts` reads the DB, so every
@@ -112,7 +112,7 @@ be prebuilt must stay so, and loads personal data in the browser (rule 1 above;
 `initialX` props, seed `useState` with it, and let the existing client fetch
 run as *revalidation* (or load only the heavy part). Examples:
 - Profile header counts: prefetched in `src/app/user/[username]/page.tsx`,
-  seeded into `profile.tsx` state; the IGDB grid still loads async after.
+  seeded into `profile.tsx` state; the game grid still loads async after.
 
 ### 7. Missing `loading.tsx` boundary
 Without a route-segment `loading.tsx`, client-side navigation shows a blank

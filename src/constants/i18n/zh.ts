@@ -47,10 +47,6 @@ const zh: Catalogue = {
         "2026 年度最佳",
     "home.comingSoon":
         "即将推出",
-    "game.openLater":
-        "这个游戏的页面暂时打不开。不妨先玩玩下面的游戏。",
-    "games.none":
-        "未找到游戏",
     "intro.subtitle":
         "**「值得玩」的游戏待办清单**：收录你已拥有或打算玩、但还没时间开始或还没通关的游戏。帮你**管理个人游戏库**，安排先玩哪款、后玩哪款，不再感到无从下手，也不会漏掉心仪之作。最常用于**游玩之前或游玩过程中**（跟踪进度：未开始、正在玩、已完成、已暂停）。",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const zh: Catalogue = {
         "玩家评价",
     "gameinfo.gameDetails":
         "游戏详情",
-    "gameinfo.genres":
-        "类型",
-    "gameinfo.themes":
-        "主题",
-    "gameinfo.perspective":
-        "视角",
-    "gameinfo.gameModes":
-        "游戏模式",
-    "gameinfo.releaseDate":
-        "发行日期",
-    "gameinfo.platforms":
-        "平台",
-    "gameinfo.languageSupport":
-        "支持语言",
-    "gameinfo.filterLanguages":
-        "筛选语言...",
-    "gameinfo.noLanguages":
-        "未找到语言。",
-    "gameinfo.involvedCompanies":
-        "参与公司",
-    "gameinfo.developer":
-        "开发",
-    "gameinfo.porting":
-        "移植",
-    "gameinfo.publisher":
-        "发行",
-    "gameinfo.supporting":
-        "支持",
-    "gameinfo.shareThisGame":
-        "分享这款游戏",
     "gamepage.summary":
         "简介",
-    "gamepage.story":
-        "剧情",
-    "gamepage.bestDeals":
-        "最佳优惠",
-    "gamepage.viewAllDeals":
-        "查看全部 {count} 个优惠",
-    "gamepage.expandedGames":
-        "扩展游戏",
-    "gamepage.expansions":
-        "资料片",
-    "gamepage.dlcs":
-        "DLC",
-    "gamepage.bundles":
-        "捆绑包",
-    "gamepage.remakes":
-        "重制版",
-    "gamepage.remasters":
-        "复刻版",
-    "gamepage.parentGame":
-        "母游戏",
-    "gamepage.standaloneExpansions":
-        "独立资料片",
-    "gamepage.forks":
-        "衍生作",
-    "gamepage.similarGames":
-        "相似游戏",
     "reviews.title":
         "评价",
     "reviews.count":
@@ -685,24 +625,6 @@ const zh: Catalogue = {
         "正在保存...",
     "reviewform.selectRating":
         "请选择评分。",
-    "share.text":
-        "在 Game9K 上看看 {title}！",
-    "share.twitter":
-        "分享到 Twitter",
-    "share.facebook":
-        "分享到 Facebook",
-    "share.reddit":
-        "分享到 Reddit",
-    "share.whatsapp":
-        "分享到 WhatsApp",
-    "share.copy":
-        "复制链接",
-    "share.copied":
-        "链接已复制",
-    "errors.gameNotFoundTitle":
-        "哎呀！未找到游戏",
-    "errors.gameNotFoundText":
-        "抱歉，我们找不到你要找的游戏。",
     "errors.userNotFoundTitle":
         "哎呀！未找到用户",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const zh: Catalogue = {
         "头像",
     "a11y.userProfileImage":
         "{name} — 头像",
-    "a11y.gameScreenshot":
-        "游戏截图",
-    "a11y.screenshotIndex":
-        "游戏截图 {index}",
-    "a11y.prevScreenshots":
-        "上一组截图",
-    "a11y.nextScreenshots":
-        "下一组截图",
     "rating.clickToViewReviews":
         "点击查看评论",
     "rating.reviewCount":
         "（{count} 条评论）",
-    "rating.excellent":
-        "极佳",
-    "rating.veryGood":
-        "很好",
-    "rating.good":
-        "好",
-    "rating.regular":
-        "一般",
-    "rating.bad":
-        "差",
     "search.loading":
         "加载中...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const zh: Catalogue = {
         "下一页",
     "pagination.page":
         "第 {n} 页",
-    "game.unknownName":
-        "未知名称",
-    "game.unknownCategory":
-        "未知类型",
-    "game.releasedYear":
-        "发行于 {year}",
     "signIn.steam":
         "使用 Steam 登录",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const zh: Catalogue = {
         "用户名必须以字母或数字开头",
     "settings.usernameEnd":
         "用户名必须以字母或数字结尾",
-    "a11y.gameCover":
-        "{name} 封面图",
-    "a11y.storeLogo":
-        "{name} 标志",
     "err.reviewExists":
         "你已评价过这款游戏",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const zh: Catalogue = {
         "登录后即可评价此游戏，帮助他人找到好游戏。",
     "reviewPrompt.write":
         "写评价",
-    "gamepage.foldInfo":
-        "详情",
-    "gamepage.foldAbout":
-        "简介",
-    "gamepage.foldRelated":
-        "相关游戏",
     "roadmap.item.4.0.0.title":
         "第一阶段 · 即玩、进步、约朋友",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const zh: Catalogue = {
         "还不清楚你的想法，先看看精选库里的热门游戏。在下面加个条件，推荐会更贴切。",
     "owngame.g9k-me-cung-giang-sinh.title":
         "圣诞迷宫",
-    "chipTalk.open":
-        "问问 Chip",
     "chipTalk.card":
         "问问 Chip 关于 {game}",
     "chipTalk.cardGeneral":

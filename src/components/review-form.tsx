@@ -5,7 +5,6 @@ import { RatingStars } from "@/src/components/rating-stars";
 import { useLanguage } from "@/src/context/languageContext";
 
 interface ReviewFormProps {
-  gameId: number;
   initialRating?: number;
   initialContent?: string;
   onSubmit: (rating: number, content: string) => Promise<void>;
@@ -14,7 +13,6 @@ interface ReviewFormProps {
 }
 
 export const ReviewForm: React.FC<ReviewFormProps> = ({
-  gameId,
   initialRating = 0,
   initialContent = "",
   onSubmit,

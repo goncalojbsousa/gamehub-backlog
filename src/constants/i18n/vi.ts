@@ -49,10 +49,6 @@ const vi = {
         "Hay nhất 2026",
     "home.comingSoon":
         "Sắp ra mắt",
-    "game.openLater":
-        "Trang game này chưa mở được. Trong lúc chờ, bạn chơi thử mấy game dưới đây nhé.",
-    "games.none":
-        "Không tìm thấy game nào",
     "intro.subtitle":
         "**Danh sách game \"đáng chơi\"** mà bạn đã sở hữu hoặc dự định sẽ chơi nhưng chưa có thời gian bắt đầu hoặc chưa hoàn thành. Giúp bạn **quản lý thư viện** cá nhân, sắp xếp thứ tự ưu tiên game nào chơi trước, game nào chơi sau để không bị \"ngợp\" hoặc bỏ sót. Thường dùng **trước hoặc trong khi** chơi (theo dõi tiến độ: Chưa chơi, Đang chơi, Đã hoàn thành, Tạm dừng).",
     "intro.joinGamers":
@@ -511,64 +507,8 @@ const vi = {
         "Đánh giá của người chơi",
     "gameinfo.gameDetails":
         "Thông tin game",
-    "gameinfo.genres":
-        "Thể loại",
-    "gameinfo.themes":
-        "Chủ đề",
-    "gameinfo.perspective":
-        "Góc nhìn",
-    "gameinfo.gameModes":
-        "Chế độ chơi",
-    "gameinfo.releaseDate":
-        "Ngày phát hành",
-    "gameinfo.platforms":
-        "Nền tảng",
-    "gameinfo.languageSupport":
-        "Ngôn ngữ hỗ trợ",
-    "gameinfo.filterLanguages":
-        "Lọc ngôn ngữ...",
-    "gameinfo.noLanguages":
-        "Không tìm thấy ngôn ngữ nào.",
-    "gameinfo.involvedCompanies":
-        "Các công ty tham gia",
-    "gameinfo.developer":
-        "Phát triển",
-    "gameinfo.porting":
-        "Chuyển hệ",
-    "gameinfo.publisher":
-        "Phát hành",
-    "gameinfo.supporting":
-        "Hỗ trợ",
-    "gameinfo.shareThisGame":
-        "Chia sẻ game này",
     "gamepage.summary":
         "Tóm tắt",
-    "gamepage.story":
-        "Cốt truyện",
-    "gamepage.bestDeals":
-        "Ưu đãi tốt nhất",
-    "gamepage.viewAllDeals":
-        "Xem tất cả {count} ưu đãi",
-    "gamepage.expandedGames":
-        "Game mở rộng",
-    "gamepage.expansions":
-        "Bản mở rộng",
-    "gamepage.dlcs":
-        "DLC",
-    "gamepage.bundles":
-        "Gói bundle",
-    "gamepage.remakes":
-        "Bản làm lại",
-    "gamepage.remasters":
-        "Bản remaster",
-    "gamepage.parentGame":
-        "Game gốc",
-    "gamepage.standaloneExpansions":
-        "Bản mở rộng độc lập",
-    "gamepage.forks":
-        "Bản phái sinh",
-    "gamepage.similarGames":
-        "Game tương tự",
     "reviews.title":
         "Đánh giá",
     "reviews.count":
@@ -687,24 +627,6 @@ const vi = {
         "Đang lưu...",
     "reviewform.selectRating":
         "Bạn chọn số điểm nhé.",
-    "share.text":
-        "Xem {title} trên Game9K!",
-    "share.twitter":
-        "Chia sẻ lên Twitter",
-    "share.facebook":
-        "Chia sẻ lên Facebook",
-    "share.reddit":
-        "Chia sẻ lên Reddit",
-    "share.whatsapp":
-        "Chia sẻ lên WhatsApp",
-    "share.copy":
-        "Sao chép liên kết",
-    "share.copied":
-        "Đã sao chép liên kết",
-    "errors.gameNotFoundTitle":
-        "Ối! Không tìm thấy game",
-    "errors.gameNotFoundText":
-        "Xin lỗi, chúng tôi không tìm thấy game bạn đang tìm.",
     "errors.userNotFoundTitle":
         "Ối! Không tìm thấy người dùng",
     "errors.userNotFoundText":
@@ -1097,28 +1019,10 @@ const vi = {
         "Ảnh đại diện",
     "a11y.userProfileImage":
         "{name} — ảnh hồ sơ",
-    "a11y.gameScreenshot":
-        "Ảnh chụp màn hình game",
-    "a11y.screenshotIndex":
-        "Ảnh chụp màn hình {index}",
-    "a11y.prevScreenshots":
-        "Ảnh chụp trước",
-    "a11y.nextScreenshots":
-        "Ảnh chụp tiếp theo",
     "rating.clickToViewReviews":
         "Nhấn để xem đánh giá",
     "rating.reviewCount":
         "({count} đánh giá)",
-    "rating.excellent":
-        "Xuất sắc",
-    "rating.veryGood":
-        "Rất tốt",
-    "rating.good":
-        "Tốt",
-    "rating.regular":
-        "Tạm được",
-    "rating.bad":
-        "Kém",
     "search.loading":
         "Đang tải...",
     "search.viewMore":
@@ -1245,12 +1149,6 @@ const vi = {
         "Trang sau",
     "pagination.page":
         "Trang {n}",
-    "game.unknownName":
-        "Không rõ tên",
-    "game.unknownCategory":
-        "Không rõ loại",
-    "game.releasedYear":
-        "Phát hành {year}",
     "signIn.steam":
         "Đăng nhập bằng Steam",
     "auth.errorTitle":
@@ -1293,10 +1191,6 @@ const vi = {
         "Tên người dùng phải bắt đầu bằng chữ cái hoặc số",
     "settings.usernameEnd":
         "Tên người dùng phải kết thúc bằng chữ cái hoặc số",
-    "a11y.gameCover":
-        "{name} — ảnh bìa",
-    "a11y.storeLogo":
-        "Logo {name}",
     "err.reviewExists":
         "Bạn đã đánh giá game này rồi",
     "err.reviewNotFound":
@@ -2341,12 +2235,6 @@ const vi = {
         "Đăng nhập để đánh giá game này và giúp người khác chọn game hay.",
     "reviewPrompt.write":
         "Viết đánh giá",
-    "gamepage.foldInfo":
-        "Thông tin",
-    "gamepage.foldAbout":
-        "Giới thiệu",
-    "gamepage.foldRelated":
-        "Game liên quan",
     "roadmap.item.4.0.0.title":
         "Giai đoạn 1 · Chơi ngay, tiến bộ, rủ bạn",
     "roadmap.item.4.0.0.description":
@@ -5740,8 +5628,6 @@ const vi = {
         "Chưa rõ ý nên đây là game nổi bật trong kho.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Mê cung Giáng Sinh",
-    "chipTalk.open":
-        "Hỏi Chip",
     "chipTalk.card":
         "Hỏi Chip về {game}",
     "chipTalk.cardGeneral":

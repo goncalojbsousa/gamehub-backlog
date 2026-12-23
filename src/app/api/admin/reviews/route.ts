@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
+import { gameLookup } from '@/src/lib/catalog/studio';
 import { auth } from '@/src/lib/auth/authConfig';
 
 
@@ -22,7 +24,8 @@ export async function GET() {
     }
 
     // Get all reviews with user and game information
-    const reviews = await prisma.review.findMany({
+    const rows = await prisma.review.findMany({
+      where: CATALOGUE_ROWS,
       select: {
         id: true,
         content: true,
@@ -30,9 +33,7 @@ export async function GET() {
         isEdited: true,
         createdAt: true,
         updatedAt: true,
-        gameId: true,
         playComboId: true,
-        source: true,
         user: {
           select: {
             id: true,
@@ -47,6 +48,10 @@ export async function GET() {
         createdAt: 'desc'
       }
     });
+
+    // The game's name comes from the catalogue; a game that left it keeps its slug.
+    const games = await gameLookup();
+    const reviews = rows.map((r) => ({ ...r, gameTitle: (r.playComboId && games.get(r.playComboId)?.title) || null }));
 
     return NextResponse.json({ reviews });
   } catch (error) {

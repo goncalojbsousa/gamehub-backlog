@@ -61,7 +61,7 @@ export const MOVED_TREES = [
 ];
 
 /**
- * URL-1 (20/12/2026): the 33 camelCase API routes became lowercase and hyphenated. The old
+ * URL-1 (20/12/2026): the camelCase API routes became lowercase and hyphenated. The old
  * address is rewritten to the new one inside the server (no redirect: method, body, cookies
  * and query string reach the route unchanged), so old clients, cached pages and bookmarks
  * keep working. Keep at least until 12/2027 (docs/nghiep-vu/46-duong-dan-tieng-anh.md).
@@ -75,7 +75,6 @@ export const API_RENAMES = [
     ['/api/admin/testSecurity', '/api/admin/security-test'],
     ['/api/game/checkUserHasGames', '/api/game/user-has-games'],
     ['/api/game/getAllGameStatusByUserId', '/api/game/user-statuses'],
-    ['/api/game/getGameByIds', '/api/game/by-ids'],
     ['/api/game/getGameRating', '/api/game/rating'],
     ['/api/game/getGameStatus', '/api/game/status'],
     ['/api/game/getMultipleGameStatus', '/api/game/statuses'],
@@ -193,10 +192,6 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'images.igdb.com',
-            },
-            {
-                protocol: 'https',
                 hostname: 'lh3.googleusercontent.com',
             },
             {
@@ -214,10 +209,6 @@ const nextConfig = {
             {
                 protocol: 'https',
                 hostname: 'cdn.discordapp.com',
-            },
-            {
-                protocol: 'https',
-                hostname: 'www.cheapshark.com',
             },
         ],
         unoptimized: true, // Disables Next.js image optimization
@@ -278,6 +269,9 @@ const nextConfig = {
             // 17/12/2026: no more PC/console lists; the home page's "Game đáng chờ" shelf went on 18/12/2026.
             { source: '/pc', destination: '/', permanent: true },
             { source: '/pc/:list*', destination: '/', permanent: true },
+            // 23/12/2026: the PC/console game pages went too; old links open the games to play.
+            { source: '/game/:slug', destination: '/games', permanent: true },
+            { source: `/${PREFIXED_LANG}/game/:slug`, destination: '/:lang/games', permanent: true },
             ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/play/${id}`, destination: `/play/${slug}`, permanent: true })),
             ...OWN_GAME_SLUGS.map(([id, slug]) => ({ source: `/${PREFIXED_LANG}/play/${id}`, destination: `/:lang/play/${slug}`, permanent: true })),
         ];

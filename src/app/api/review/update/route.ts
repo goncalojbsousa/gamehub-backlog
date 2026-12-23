@@ -11,16 +11,11 @@ import { isPlayComboId } from '@/src/lib/gameTargetServer';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
 
-const updateReviewSchema = z
-  .object({
-    gameId: z.number().int().positive().optional(),
-    playComboId: z.string().max(64).optional(),
-    rating: z.number().int().min(1).max(5),
-    content: z.string().max(2000, "Review content cannot exceed 2000 characters").optional()
-  })
-  .refine((value) => (value.gameId === undefined) !== (value.playComboId === undefined), {
-    message: 'Exactly one of gameId or playComboId is required',
-  });
+const updateReviewSchema = z.object({
+  playComboId: z.string().max(64),
+  rating: z.number().int().min(1).max(5),
+  content: z.string().max(2000, "Review content cannot exceed 2000 characters").optional()
+});
 
 export async function PUT(request: Request) {
   const banned = await refuseBanned();
@@ -50,26 +45,21 @@ export async function PUT(request: Request) {
     }
 
     const target = targetFrom(validatedData);
-    if (!target || (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId)))) {
+    if (!target || !(await isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game', code: ERROR_KEYS.VALIDATION }, { status: 400 });
     }
 
     // Check if user has a review for this game
-    const existingReview =
-      target.source === 'IGDB'
-        ? await prisma.review.findUnique({
-            where: { userId_gameId: { userId: userId, gameId: target.gameId } },
-          })
-        : await prisma.review.findFirst({
-            where: { userId: userId, playComboId: target.playComboId },
-            select: { id: true },
-          });
+    const existingReview = await prisma.review.findFirst({
+      where: { userId: userId, playComboId: target.playComboId },
+      select: { id: true },
+    });
 
     if (!existingReview) {
       return NextResponse.json({ error: 'Review not found', code: ERROR_KEYS.REVIEW_NOT_FOUND }, { status: 404 });
     }
 
-    // Update the review (addressed by primary key, so both catalogues work)
+    // Update the review (addressed by primary key)
     const review = await prisma.review.update({
       where: {
         id: existingReview.id

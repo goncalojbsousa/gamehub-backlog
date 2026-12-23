@@ -12,10 +12,8 @@ import { targetKey, type GameTarget } from '@/src/lib/gameTarget';
 /**
  * The four backlog controls, in one place.
  *
- * This is the shared state machine behind both game pages: it owns which status
- * is set, which one is in flight, and the remove-on-second-click behaviour. The
- * two pages differ only in layout, so the *semantics* of "Played" cannot drift
- * between an IGDB game and an arcade game.
+ * It owns which status is set, which one is in flight, and the
+ * remove-on-second-click behaviour.
  */
 const STATUS_OPTIONS = [
     { value: 'Played', key: 'status.played', Icon: IoGameControllerOutline },
@@ -32,9 +30,7 @@ export function GameStatusControls({ target, compact = false }: { target: GameTa
     const { isAuthenticated } = useUser();
     const { t } = useLanguage();
 
-    const igdbIds = target.source === 'IGDB' ? [target.gameId] : [];
-    const playComboIds = target.source === 'PLAYCOMBO' ? [target.playComboId] : [];
-    const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized(igdbIds, playComboIds);
+    const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([target.playComboId]);
 
     const currentStatus = gameStatuses[targetKey(target)] ?? '';
     const [isUpdating, setIsUpdating] = useState(false);
@@ -45,7 +41,7 @@ export function GameStatusControls({ target, compact = false }: { target: GameTa
     const handleStatusUpdate = async (newStatus: string) => {
         if (isUpdating) return;
 
-        // Clicking the active status clears it, exactly like the IGDB page.
+        // Clicking the active status clears it.
         const statusToSet = currentStatus === newStatus ? '' : newStatus;
 
         setIsUpdating(true);

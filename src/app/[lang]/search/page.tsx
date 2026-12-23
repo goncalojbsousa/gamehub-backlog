@@ -39,7 +39,7 @@ export async function generateMetadata({ searchParams, params: route }: SearchPr
 }
 
 /**
- * Games to play only: the PC/console (IGDB) results and their filters were
+ * Games to play only: the PC/console results and their filters were
  * dropped on 17/12/2026. Old links with `genres=`, `platforms=`… still open,
  * the extra parameters are ignored.
  */

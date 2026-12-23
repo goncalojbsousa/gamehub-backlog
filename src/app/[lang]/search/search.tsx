@@ -42,8 +42,7 @@ interface SearchPageProps {
 
 /**
  * /search: games to play here, the finder's answer and the Game Plan. The
- * PC/console (IGDB) results and their filters were dropped on 17/12/2026;
- * only the home page keeps its "Game đáng chờ" list.
+ * PC/console results and their filters were dropped on 17/12/2026.
  */
 export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcadeGames = [], suggestions = [], plan = null, finder = null, season = false, asking = null, via = 'direct' }) => {
     const router = useRouter();

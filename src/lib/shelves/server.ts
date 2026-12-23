@@ -113,7 +113,7 @@ export const loadSpeed = cachedRead(
     { revalidate: SHELVES_TTL_S }
 );
 
-/** A handful of quick games for places whose own content is missing (search without hits, IGDB down). */
+/** A handful of quick games for places whose own content is missing (search without hits). */
 export async function playNowGames(count = 12): Promise<PlayComboGame[]> {
     const { shelves, games } = await homeShelves(PROMOTED_AGE);
     const byId = new Map(games.map((g) => [g.id, g]));

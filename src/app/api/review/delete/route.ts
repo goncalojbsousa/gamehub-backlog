@@ -33,18 +33,18 @@ export async function DELETE(request: Request) {
     const userRole = await getUserRole();
     const isAdmin = userRole === 'ADMIN';
 
-    // Extract the target (IGDB id or arcade slug) from the URL
+    // Extract the target (catalogue slug) from the URL
     const url = new URL(request.url);
     const target = targetFromSearchParams(url.searchParams);
 
     // Admins delete via reviewId, so a missing target is only fatal for them
     // when they have not supplied one either.
-    if (target && target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
+    if (target && !(await isPlayComboId(target.playComboId))) {
       return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
     }
 
     if (!target && !isAdmin) {
-      return NextResponse.json({ error: 'gameId or playComboId parameter is missing or invalid' }, { status: 400 });
+      return NextResponse.json({ error: 'playComboId parameter is missing or invalid' }, { status: 400 });
     }
 
     // Check if user has a review for this game (only for non-admin users)

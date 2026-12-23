@@ -6,7 +6,7 @@
 declare interface Review {
   id: number;              // Unique review identifier
   userId: string;          // ID of the user who wrote the review
-  gameId: number;          // ID of the game being reviewed
+  playComboId: string | null; // Catalogue slug of the reviewed game
   rating: number;          // User's rating (1-5 scale)
   content?: string;        // Optional review text content
   isEdited: boolean;       // Whether the review has been edited

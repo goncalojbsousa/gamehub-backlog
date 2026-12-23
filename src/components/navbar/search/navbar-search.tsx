@@ -30,7 +30,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({ autoFocus = false }) =
     /**
      * Hits come from `/api/arcade` (the 2,000-game catalogue stays on the
      * server) with a short 150 ms debounce and a cached public response. Only
-     * games to play here: the PC/console (IGDB) results were dropped (17/12/2026).
+     * games to play here: the PC/console results were dropped (17/12/2026).
      */
     const [arcadeHits, setArcadeHits] = useState<PlayComboGame[]>([]);
     const [isLoading, setIsLoading] = useState(false);

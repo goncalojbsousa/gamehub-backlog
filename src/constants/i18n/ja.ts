@@ -47,10 +47,6 @@ const ja: Catalogue = {
         "2026年のベスト",
     "home.comingSoon":
         "近日発売",
-    "game.openLater":
-        "このゲームのページは今開けません。その間に、下のゲームを遊んでみてください。",
-    "games.none":
-        "ゲームが見つかりません",
     "intro.subtitle":
         "**「プレイする価値あり」なゲームの to-do リスト**。すでに持っている、またはプレイ予定だけど、まだ始める時間もクリアする時間もないゲームをまとめます。**個人のライブラリを管理**し、どのゲームを先に、どれを後にプレイするかを決められるので、圧倒されたり見落としたりしません。**プレイ前やプレイ中**に使うのがおすすめ（進捗を記録：未着手、プレイ中、クリア済み、一時停止）。",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const ja: Catalogue = {
         "プレイヤーのレビュー",
     "gameinfo.gameDetails":
         "ゲーム詳細",
-    "gameinfo.genres":
-        "ジャンル",
-    "gameinfo.themes":
-        "テーマ",
-    "gameinfo.perspective":
-        "視点",
-    "gameinfo.gameModes":
-        "ゲームモード",
-    "gameinfo.releaseDate":
-        "発売日",
-    "gameinfo.platforms":
-        "プラットフォーム",
-    "gameinfo.languageSupport":
-        "対応言語",
-    "gameinfo.filterLanguages":
-        "言語を絞り込む...",
-    "gameinfo.noLanguages":
-        "言語が見つかりません。",
-    "gameinfo.involvedCompanies":
-        "関与企業",
-    "gameinfo.developer":
-        "開発",
-    "gameinfo.porting":
-        "移植",
-    "gameinfo.publisher":
-        "販売",
-    "gameinfo.supporting":
-        "協力",
-    "gameinfo.shareThisGame":
-        "このゲームを共有",
     "gamepage.summary":
         "概要",
-    "gamepage.story":
-        "ストーリー",
-    "gamepage.bestDeals":
-        "おすすめセール",
-    "gamepage.viewAllDeals":
-        "{count} 件のセールをすべて見る",
-    "gamepage.expandedGames":
-        "拡張ゲーム",
-    "gamepage.expansions":
-        "拡張パック",
-    "gamepage.dlcs":
-        "DLC",
-    "gamepage.bundles":
-        "バンドル",
-    "gamepage.remakes":
-        "リメイク",
-    "gamepage.remasters":
-        "リマスター",
-    "gamepage.parentGame":
-        "原作ゲーム",
-    "gamepage.standaloneExpansions":
-        "独立拡張",
-    "gamepage.forks":
-        "派生作品",
-    "gamepage.similarGames":
-        "類似ゲーム",
     "reviews.title":
         "レビュー",
     "reviews.count":
@@ -685,24 +625,6 @@ const ja: Catalogue = {
         "保存中...",
     "reviewform.selectRating":
         "評価を選択してください。",
-    "share.text":
-        "Game9K で {title} をチェック！",
-    "share.twitter":
-        "Twitter で共有",
-    "share.facebook":
-        "Facebook で共有",
-    "share.reddit":
-        "Reddit で共有",
-    "share.whatsapp":
-        "WhatsApp で共有",
-    "share.copy":
-        "リンクをコピー",
-    "share.copied":
-        "リンクをコピーしました",
-    "errors.gameNotFoundTitle":
-        "おっと！ゲームが見つかりません",
-    "errors.gameNotFoundText":
-        "申し訳ありません。お探しのゲームは見つかりませんでした。",
     "errors.userNotFoundTitle":
         "おっと！ユーザーが見つかりません",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const ja: Catalogue = {
         "プロフィール画像",
     "a11y.userProfileImage":
         "{name} — プロフィール画像",
-    "a11y.gameScreenshot":
-        "ゲームのスクリーンショット",
-    "a11y.screenshotIndex":
-        "スクリーンショット {index}",
-    "a11y.prevScreenshots":
-        "前のスクリーンショット",
-    "a11y.nextScreenshots":
-        "次のスクリーンショット",
     "rating.clickToViewReviews":
         "クリックしてレビューを見る",
     "rating.reviewCount":
         "（{count} 件のレビュー）",
-    "rating.excellent":
-        "最高",
-    "rating.veryGood":
-        "とても良い",
-    "rating.good":
-        "良い",
-    "rating.regular":
-        "普通",
-    "rating.bad":
-        "いまいち",
     "search.loading":
         "読み込み中...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const ja: Catalogue = {
         "次のページ",
     "pagination.page":
         "{n} ページ目",
-    "game.unknownName":
-        "名前不明",
-    "game.unknownCategory":
-        "カテゴリ不明",
-    "game.releasedYear":
-        "{year} 年発売",
     "signIn.steam":
         "Steam でサインイン",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const ja: Catalogue = {
         "ユーザー名は英数字で始めてください",
     "settings.usernameEnd":
         "ユーザー名は英数字で終えてください",
-    "a11y.gameCover":
-        "{name} のカバー画像",
-    "a11y.storeLogo":
-        "{name} のロゴ",
     "err.reviewExists":
         "このゲームはすでにレビュー済みです",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const ja: Catalogue = {
         "サインインしてこのゲームを評価し、みんなのゲーム選びを手伝おう。",
     "reviewPrompt.write":
         "レビューを書く",
-    "gamepage.foldInfo":
-        "詳細",
-    "gamepage.foldAbout":
-        "概要",
-    "gamepage.foldRelated":
-        "関連ゲーム",
     "roadmap.item.4.0.0.title":
         "フェーズ1 · すぐ遊ぶ、上達する、友だちを誘う",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const ja: Catalogue = {
         "まだはっきりしないので、厳選コーナーの注目ゲームです。下で条件を足すと、もっと合うものを選べます。",
     "owngame.g9k-me-cung-giang-sinh.title":
         "クリスマス迷路",
-    "chipTalk.open":
-        "Chip に聞く",
     "chipTalk.card":
         "{game} について Chip に聞く",
     "chipTalk.cardGeneral":

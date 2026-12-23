@@ -47,10 +47,6 @@ const en: Catalogue = {
         "Best of 2026",
     "home.comingSoon":
         "Coming Soon",
-    "game.openLater":
-        "This game's page can't be opened right now. Meanwhile, try one of the games below.",
-    "games.none":
-        "No games found",
     "intro.subtitle":
         "**A to-do list of games \"worth playing\"** you already own or plan to play but have not had time to start or finish. It helps you **manage your personal library** and decide which game comes first and which comes later, so your list never feels overwhelming or gets forgotten. Most useful **before or while** you play (track progress: Not started, Playing, Completed, Paused).",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const en: Catalogue = {
         "User Reviews",
     "gameinfo.gameDetails":
         "Game Details",
-    "gameinfo.genres":
-        "Genres",
-    "gameinfo.themes":
-        "Themes",
-    "gameinfo.perspective":
-        "Perspective",
-    "gameinfo.gameModes":
-        "Game Modes",
-    "gameinfo.releaseDate":
-        "Release Date",
-    "gameinfo.platforms":
-        "Platforms",
-    "gameinfo.languageSupport":
-        "Language Support",
-    "gameinfo.filterLanguages":
-        "Filter languages...",
-    "gameinfo.noLanguages":
-        "No languages found.",
-    "gameinfo.involvedCompanies":
-        "Involved Companies",
-    "gameinfo.developer":
-        "Developer",
-    "gameinfo.porting":
-        "Porting",
-    "gameinfo.publisher":
-        "Publisher",
-    "gameinfo.supporting":
-        "Supporting",
-    "gameinfo.shareThisGame":
-        "Share this game",
     "gamepage.summary":
         "Summary",
-    "gamepage.story":
-        "Story",
-    "gamepage.bestDeals":
-        "Best Deals",
-    "gamepage.viewAllDeals":
-        "View All {count} Deals",
-    "gamepage.expandedGames":
-        "Expanded Games",
-    "gamepage.expansions":
-        "Expansions",
-    "gamepage.dlcs":
-        "DLCs",
-    "gamepage.bundles":
-        "Bundles",
-    "gamepage.remakes":
-        "Remakes",
-    "gamepage.remasters":
-        "Remasters",
-    "gamepage.parentGame":
-        "Parent Game",
-    "gamepage.standaloneExpansions":
-        "Standalone Expansions",
-    "gamepage.forks":
-        "Forks",
-    "gamepage.similarGames":
-        "Similar Games",
     "reviews.title":
         "Reviews",
     "reviews.count":
@@ -685,24 +625,6 @@ const en: Catalogue = {
         "Saving...",
     "reviewform.selectRating":
         "Please select a rating.",
-    "share.text":
-        "Check out {title} on Game9K!",
-    "share.twitter":
-        "Share on Twitter",
-    "share.facebook":
-        "Share on Facebook",
-    "share.reddit":
-        "Share on Reddit",
-    "share.whatsapp":
-        "Share on WhatsApp",
-    "share.copy":
-        "Copy link",
-    "share.copied":
-        "Link copied",
-    "errors.gameNotFoundTitle":
-        "UPS! Game Not Found",
-    "errors.gameNotFoundText":
-        "Sorry, we couldn't find the game you're looking for.",
     "errors.userNotFoundTitle":
         "UPS! User Not Found",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const en: Catalogue = {
         "Profile picture",
     "a11y.userProfileImage":
         "{name} — profile image",
-    "a11y.gameScreenshot":
-        "Game screenshot",
-    "a11y.screenshotIndex":
-        "Game screenshot {index}",
-    "a11y.prevScreenshots":
-        "Previous screenshots",
-    "a11y.nextScreenshots":
-        "Next screenshots",
     "rating.clickToViewReviews":
         "Click to view reviews",
     "rating.reviewCount":
         "({count} reviews)",
-    "rating.excellent":
-        "Excellent",
-    "rating.veryGood":
-        "Very Good",
-    "rating.good":
-        "Good",
-    "rating.regular":
-        "Average",
-    "rating.bad":
-        "Poor",
     "search.loading":
         "Loading...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const en: Catalogue = {
         "Next page",
     "pagination.page":
         "Page {n}",
-    "game.unknownName":
-        "Unknown Name",
-    "game.unknownCategory":
-        "Unknown Category",
-    "game.releasedYear":
-        "Released {year}",
     "signIn.steam":
         "Sign in with Steam",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const en: Catalogue = {
         "Username must start with a letter or number",
     "settings.usernameEnd":
         "Username must end with a letter or number",
-    "a11y.gameCover":
-        "{name} cover image",
-    "a11y.storeLogo":
-        "{name} logo",
     "err.reviewExists":
         "You have already reviewed this game",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const en: Catalogue = {
         "Sign in to rate this game and help others find good ones.",
     "reviewPrompt.write":
         "Write a review",
-    "gamepage.foldInfo":
-        "Details",
-    "gamepage.foldAbout":
-        "About",
-    "gamepage.foldRelated":
-        "Related games",
     "roadmap.item.4.0.0.title":
         "Phase 1 · Play now, get better, bring friends",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const en: Catalogue = {
         "Not sure yet, so here are standout games from the selection. Add a wish below for closer picks.",
     "owngame.g9k-me-cung-giang-sinh.title":
         "Christmas Maze",
-    "chipTalk.open":
-        "Ask Chip",
     "chipTalk.card":
         "Ask Chip about {game}",
     "chipTalk.cardGeneral":

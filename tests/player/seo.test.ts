@@ -169,7 +169,7 @@ test('a page can be kept out of the index and still be followed', () => {
 
 test('private and thin pages say noindex in their own files', () => {
     const noindex = /robots:\s*\{\s*index:\s*false/;
-    for (const file of ['src/app/[lang]/user/layout.tsx', 'src/app/[lang]/game/layout.tsx', 'src/app/[lang]/admin/layout.tsx', 'src/app/[lang]/auth/layout.tsx', 'src/app/api/docs/layout.tsx', 'src/app/[lang]/test-security/layout.tsx', 'src/app/[lang]/search/page.tsx', 'src/app/[lang]/journey/page.tsx', 'src/app/[lang]/friends/page.tsx', 'src/app/[lang]/family/page.tsx']) {
+    for (const file of ['src/app/[lang]/user/layout.tsx', 'src/app/[lang]/admin/layout.tsx', 'src/app/[lang]/auth/layout.tsx', 'src/app/api/docs/layout.tsx', 'src/app/[lang]/test-security/layout.tsx', 'src/app/[lang]/search/page.tsx', 'src/app/[lang]/journey/page.tsx', 'src/app/[lang]/friends/page.tsx', 'src/app/[lang]/family/page.tsx']) {
         assert.match(readFileSync(file, 'utf8'), noindex, file);
     }
     // The 404 must not name "/_not-found" as its address.

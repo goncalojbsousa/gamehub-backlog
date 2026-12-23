@@ -2,7 +2,6 @@
 
 import { Footer } from "@/src/components/footer";
 import { Navbar } from "@/src/components/navbar/navbar";
-import { GameCard } from "@/src/components/game-card";
 import { AdminProfileIndicator } from "@/src/components/admin-profile-indicator";
 import { UserReviews } from "@/src/components/user-reviews";
 import Image from "next/image";
@@ -13,7 +12,6 @@ import { IoGameControllerOutline } from "react-icons/io5";
 import { CiPlay1 } from "react-icons/ci";
 import { FaList, FaPause } from "react-icons/fa6";
 import { IoGrid, IoApps } from "react-icons/io5";
-import { getCoverImageUrl } from "@/src/utils/utils";
 import { useUser } from "@/src/context/userContext";
 import { isGoogleImage } from "@/src/utils/imageUtils";
 import type { UserReview } from "@/src/lib/getUserReviews";
@@ -49,7 +47,7 @@ interface UserProps {
     /**
      * DB-only facts already resolved during SSR: the header numbers and the
      * status chips are painted with them immediately, while the heavy grid
-     * (IGDB details) keeps loading asynchronously after hydration.
+     * keeps loading asynchronously after hydration.
      */
     initialStatusCounts?: Record<string, number>;
     initialReviewCount?: number;
@@ -59,7 +57,7 @@ interface UserProps {
     groupBadges?: GroupBadgeItem[] | null;
 }
 
-/** The arcade fields the profile grid needs, shaped like IGDB card data. */
+/** The arcade fields the profile grid needs. */
 interface PlayComboCardData {
     id: string;
     title: string;
@@ -70,9 +68,7 @@ interface PlayComboCardData {
 }
 
 interface GameProps {
-    id: string | number;
     status: string;
-    gameDetails: Game | null;
     playComboGame?: PlayComboCardData | null;
 }
 
@@ -134,16 +130,11 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
     );
     const [reviewCount, setReviewCount] = useState<number>(() => initialReviewCount ?? 0);
 
-    // Tracking targets from both catalogues: IGDB ids and arcade slugs. The
-    // profile shows one grid, so both are fetched through the same hook.
-    const gameIds = games
-        .map(game => game.gameDetails?.id)
-        .filter((id): id is number => typeof id === 'number');
     const playComboIds = games
         .map(game => game.playComboGame?.id)
         .filter((id): id is string => typeof id === 'string');
 
-    const { gameStatuses } = useGameStatusOptimized(gameIds, playComboIds);
+    const { gameStatuses } = useGameStatusOptimized(playComboIds);
     const { invalidateStatuses } = useGameStatusContext();
 
     /**
@@ -158,7 +149,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         setReloadToken((token) => token + 1);
     }, [invalidateStatuses]);
 
-    // Prefetched reviews and game details to avoid extra IGDB call on tab switch
+    // Prefetched reviews to avoid an extra call on tab switch
     const [initialReviews, setInitialReviews] = useState<UserReview[] | null>(null);
     const [initialReviewsPagination, setInitialReviewsPagination] = useState<{
         currentPage: number;
@@ -167,7 +158,6 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         hasNextPage: boolean;
         hasPreviousPage: boolean;
     } | null>(null);
-    const [initialGameDetailsById, setInitialGameDetailsById] = useState<Record<number, Game> | null>(null);
     const [initialSortBy, setInitialSortBy] = useState<string>('createdAt');
     const [initialSortOrder, setInitialSortOrder] = useState<'asc' | 'desc'>('desc');
     const [isInitialLoading, setIsInitialLoading] = useState(true);
@@ -177,7 +167,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         setImageError(false);
     }, [userImage]);
 
-    // Initial load: fetch games + reviews, and make a single IGDB call on backend
+    // Initial load: fetch games + reviews in one call
     useEffect(() => {
         const loadInitialData = async () => {
             try {
@@ -211,10 +201,9 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                     setSelectedCategory(data.games.selectedStatus);
                 }
 
-                // Prefetch reviews and game details for reviews list
+                // Prefetch the reviews list
                 setInitialReviews(data.reviews?.items || []);
                 setInitialReviewsPagination(data.reviews?.pagination || null);
-                setInitialGameDetailsById(data.gameDetailsById || null);
                 setInitialSortBy(data.reviews?.sortBy || 'createdAt');
                 setInitialSortOrder((data.reviews?.sortOrder || 'desc'));
                 setLoadError(false);
@@ -281,10 +270,7 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
         }
     };
 
-    // The grid carries both catalogues, so the search and the labels have to
-    // read whichever payload the row actually has.
-    const gameTitle = (game: GameProps) =>
-        game.playComboGame?.title ?? game.gameDetails?.name ?? '';
+    const gameTitle = (game: GameProps) => game.playComboGame?.title ?? '';
     const filteredGames = games.filter(game =>
         gameTitle(game).toLowerCase().includes(searchTerm.toLowerCase())
     );
@@ -344,18 +330,6 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                         
                         {/* Profile Header */}
                         <div data-clarity-mask="true" className="bg-color_sec rounded-xl p-8 shadow-lg border border-border_detail relative overflow-hidden mb-8 animate-slide-in-up">
-                            {/* Background Image Overlay */}
-                            {!loading && games.length > 0 && games[0]?.gameDetails?.screenshots?.[0]?.url && (
-                                <div className="absolute top-0 right-0 w-1/3 h-full opacity-10">
-                                    <div
-                                        className="absolute top-0 right-0 w-full h-full bg-cover bg-center rounded-xl"
-                                        style={{
-                                            backgroundImage: `url(${getCoverImageUrl(`https://${games[0].gameDetails.screenshots[0].url}`)})`,
-                                        }}
-                                    ></div>
-                                </div>
-                            )}
-                            
                             {/* Content */}
                             <div className="relative z-10">
                                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -605,39 +579,22 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 <div className="animate-slide-in-up">
                                     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                                         {visibleGames.map((game, index) => {
-                                            // Arcade rows render with the arcade card; IGDB rows with GameCard.
-                                            if (game.playComboGame) {
-                                                const playTarget = {
-                                                    source: 'PLAYCOMBO' as const,
-                                                    playComboId: game.playComboGame.id,
-                                                };
-                                                return (
-                                                    <PlayComboCard
-                                                        key={game.playComboGame.id || `play-${index}`}
-                                                        game={{
-                                                            ...game.playComboGame,
-                                                            url: game.playComboGame.url ?? '',
-                                                            description: game.playComboGame.description ?? '',
-                                                        }}
-                                                        status={gameStatuses[targetKey(playTarget)] ?? game.status}
-                                                        onStatusChange={refreshAfterStatusChange}
-                                                    />
-                                                );
-                                            }
+                                            // A game that left the catalogue has no card.
+                                            if (!game.playComboGame) return null;
 
-                                            if (!game.gameDetails) return null;
-
-                                            // Use status from context if available, otherwise use the status from the data
-                                            const statusKey = targetKey({ source: 'IGDB', gameId: game.gameDetails.id });
-                                            const userGameStatus = gameStatuses[statusKey]
-                                                ? { status: gameStatuses[statusKey] }
-                                                : { status: game.status };
-
+                                            const playTarget = {
+                                                source: 'PLAYCOMBO' as const,
+                                                playComboId: game.playComboGame.id,
+                                            };
                                             return (
-                                                <GameCard
-                                                    key={game.id || `game-${index}`}
-                                                    game={game.gameDetails}
-                                                    userGameStatus={userGameStatus}
+                                                <PlayComboCard
+                                                    key={game.playComboGame.id || `play-${index}`}
+                                                    game={{
+                                                        ...game.playComboGame,
+                                                        url: game.playComboGame.url ?? '',
+                                                        description: game.playComboGame.description ?? '',
+                                                    }}
+                                                    status={gameStatuses[targetKey(playTarget)] ?? game.status}
                                                     onStatusChange={refreshAfterStatusChange}
                                                 />
                                             );
@@ -684,7 +641,6 @@ export const ProfilePage: React.FC<UserProps> = ({ userImage, name, userName, jo
                                 username={userName}
                                 initialReviews={initialReviews || undefined}
                                 initialPagination={initialReviewsPagination || undefined}
-                                initialGameDetailsById={initialGameDetailsById || undefined}
                                 initialPage={1}
                                 initialSortBy={initialSortBy}
                                 initialSortOrder={initialSortOrder}

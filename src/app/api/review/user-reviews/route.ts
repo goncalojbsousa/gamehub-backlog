@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest) {
         // author and to admins only, so the count and the page agree on what
         // the viewer may actually see.
         const viewer = await reviewViewer();
-        const where = { userId, ...visibleReviewWhere(viewer) };
+        const where = { userId, ...CATALOGUE_ROWS, ...visibleReviewWhere(viewer) };
 
         // Get total count of reviews for pagination
         const totalReviews = await prisma.review.count({ where });

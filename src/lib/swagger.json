@@ -3,7 +3,7 @@
   "info": {
     "title": "Game9K API",
     "version": "1.0.0",
-    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** Game9K has no API keys and no bearer tokens. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Two catalogues.** Every game is addressed by a target: `gameId` for a PC/console game or `playComboId` for a Game9K arcade game. Send exactly one of the two.",
+    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** Game9K has no API keys and no bearer tokens. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Games.** Every game is addressed by `playComboId`, its slug in the Game9K catalogue.",
     "contact": {
       "name": "Game9K",
       "email": "admin@game9k.com"
@@ -26,7 +26,7 @@
     },
     {
       "name": "Games",
-      "description": "Backlog status and ratings, for PC/console games and for the Game9K arcade catalogue."
+      "description": "Backlog status and ratings, for the Game9K catalogue."
     },
     {
       "name": "Reviews",
@@ -163,22 +163,10 @@
             "type": "string",
             "format": "uuid"
           },
-          "source": {
-            "type": "string",
-            "enum": [
-              "IGDB",
-              "PLAYCOMBO"
-            ]
-          },
-          "gameId": {
-            "type": "integer",
-            "nullable": true,
-            "description": "PC/console game id; null for an arcade review."
-          },
           "playComboId": {
             "type": "string",
             "nullable": true,
-            "description": "Arcade slug; null for a PC/console review."
+            "description": "Catalogue slug of the reviewed game."
           },
           "rating": {
             "type": "integer",
@@ -242,17 +230,6 @@
               "Plan to play"
             ]
           },
-          "source": {
-            "type": "string",
-            "enum": [
-              "IGDB",
-              "PLAYCOMBO"
-            ]
-          },
-          "gameId": {
-            "type": "integer",
-            "nullable": true
-          },
           "playComboId": {
             "type": "string",
             "nullable": true
@@ -269,30 +246,14 @@
           "status": {
             "type": "string"
           },
-          "source": {
-            "type": "string",
-            "enum": [
-              "IGDB",
-              "PLAYCOMBO"
-            ]
-          },
-          "gameId": {
-            "type": "integer",
-            "nullable": true
-          },
           "playComboId": {
             "type": "string",
             "nullable": true
           },
-          "gameDetails": {
-            "type": "object",
-            "nullable": true,
-            "description": "PC/console game details, or null for an arcade game."
-          },
           "playComboGame": {
             "type": "object",
             "nullable": true,
-            "description": "Arcade card data, or null for a PC/console game."
+            "description": "Card data; null when the game left the catalogue."
           }
         }
       },
@@ -378,6 +339,7 @@
       "GamificationEventInput": {
         "type": "object",
         "required": [
+          "playComboId",
           "type"
         ],
         "properties": {
@@ -390,9 +352,6 @@
               "THINKING_GAME_PLAYED",
               "SESSION_ABANDONED"
             ]
-          },
-          "gameId": {
-            "type": "integer"
           },
           "playComboId": {
             "type": "string"
@@ -669,6 +628,7 @@
           {
             "type": "object",
             "required": [
+              "playComboId",
               "action",
               "linkId"
             ],
@@ -685,9 +645,6 @@
               },
               "playComboId": {
                 "type": "string"
-              },
-              "gameId": {
-                "type": "integer"
               },
               "tone": {
                 "type": "string",
@@ -722,14 +679,14 @@
       "FamilyDismissalDeleteInput": {
         "type": "object",
         "properties": {
-          "gameId": {
-            "type": "integer"
-          },
           "playComboId": {
             "type": "string"
           }
         },
-        "description": "Exactly one of gameId or playComboId"
+        "description": "Exactly one of gameId or playComboId",
+        "required": [
+          "playComboId"
+        ]
       }
     }
   },
@@ -1594,7 +1551,7 @@
           "Games"
         ],
         "summary": "One user's status for one game",
-        "description": "Public. `gameId` or `playComboId` selects the game, `userId` selects whose status. Returns `{ status }` or `null` when the user has not tracked the game.",
+        "description": "Public. `playComboId` selects the game, `userId` selects whose status. Returns `{ status }` or `null` when the user has not tracked the game.",
         "security": [],
         "parameters": [
           {
@@ -1607,22 +1564,13 @@
             "description": "UUID of the user"
           },
           {
-            "name": "gameId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "PC/console game id (or use playComboId)"
-          },
-          {
             "name": "playComboId",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Arcade slug (or use gameId)"
+            "description": "Arcade slug"
           }
         ],
         "responses": {
@@ -1660,7 +1608,7 @@
           "Games"
         ],
         "summary": "One page of a user's backlog",
-        "description": "Public. Paged list of the games a user tracks, with status, PC/console game details and arcade card data resolved server-side. Rate-limited per IP.",
+        "description": "Public. Paged list of the games a user tracks, with status and card data resolved server-side. Rate-limited per IP.",
         "security": [],
         "parameters": [
           {
@@ -1802,7 +1750,7 @@
           "Games"
         ],
         "summary": "Signed-in user's status for many games",
-        "description": "Returns the signed-in user's own status for up to 100 games per call, across both catalogues. The map is keyed by target (`igdb:1234`, `play:epicduck`) so the two catalogues cannot collide.",
+        "description": "Returns the signed-in user's own status for up to 100 games per call. The map is keyed by target (`play:epicduck`).",
         "security": [
           {
             "sessionCookie": []
@@ -1815,13 +1763,6 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameIds": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    },
-                    "maxItems": 100
-                  },
                   "playComboIds": {
                     "type": "array",
                     "items": {
@@ -1872,7 +1813,7 @@
           "Games"
         ],
         "summary": "Set a game's status",
-        "description": "Adds or updates the signed-in user's status for one game. Send either `gameId` (PC/console catalogue) or `playComboId` (arcade), never both. Rate-limited per IP.",
+        "description": "Adds or updates the signed-in user's status for one game. Rate-limited per IP.",
         "security": [
           {
             "sessionCookie": []
@@ -1885,13 +1826,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameId": {
-                    "type": "integer",
-                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
-                  },
                   "playComboId": {
                     "type": "string",
-                    "description": "Arcade slug from the Game9K catalogue. Send exactly one of gameId / playComboId."
+                    "description": "Arcade slug from the Game9K catalogue."
                   },
                   "status": {
                     "type": "string",
@@ -1904,6 +1841,7 @@
                   }
                 },
                 "required": [
+                  "playComboId",
                   "status"
                 ]
               }
@@ -1963,15 +1901,14 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameId": {
-                    "type": "integer",
-                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
-                  },
                   "playComboId": {
                     "type": "string",
-                    "description": "Arcade slug from the Game9K catalogue. Send exactly one of gameId / playComboId."
+                    "description": "Arcade slug from the Game9K catalogue."
                   }
-                }
+                },
+                "required": [
+                  "playComboId"
+                ]
               }
             }
           }
@@ -2018,22 +1955,13 @@
         "security": [],
         "parameters": [
           {
-            "name": "gameId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "PC/console game id (or use playComboId)"
-          },
-          {
             "name": "playComboId",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Arcade slug (or use gameId)"
+            "description": "Arcade slug"
           }
         ],
         "responses": {
@@ -2071,63 +1999,6 @@
         }
       }
     },
-    "/api/game/by-ids": {
-      "post": {
-        "tags": [
-          "Games"
-        ],
-        "summary": "PC/console game details for a list of ids",
-        "description": "Public. Fetches PC/console catalogue game details for up to 50 ids. An empty body or more than 50 ids is rejected.",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "gameIds": {
-                    "type": "array",
-                    "items": {
-                      "type": "integer"
-                    },
-                    "maxItems": 50
-                  }
-                },
-                "required": [
-                  "gameIds"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "PC/console games",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid id list",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/review/game-reviews": {
       "get": {
         "tags": [
@@ -2138,22 +2009,13 @@
         "security": [],
         "parameters": [
           {
-            "name": "gameId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "PC/console game id (or use playComboId)"
-          },
-          {
             "name": "playComboId",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Arcade slug (or use gameId)"
+            "description": "Arcade slug"
           }
         ],
         "responses": {
@@ -2332,22 +2194,13 @@
         ],
         "parameters": [
           {
-            "name": "gameId",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer"
-            },
-            "description": "PC/console game id (or use playComboId)"
-          },
-          {
             "name": "playComboId",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "Arcade slug (or use gameId)"
+            "description": "Arcade slug"
           }
         ],
         "responses": {
@@ -2395,7 +2248,7 @@
           "Reviews"
         ],
         "summary": "Create a review",
-        "description": "Creates the signed-in user's review for one game. Content is sanitized and validated; one review per user per game. Send either `gameId` or `playComboId`.",
+        "description": "Creates the signed-in user's review for one game. Content is sanitized and validated; one review per user per game.",
         "security": [
           {
             "sessionCookie": []
@@ -2408,13 +2261,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameId": {
-                    "type": "integer",
-                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
-                  },
                   "playComboId": {
                     "type": "string",
-                    "description": "Arcade slug from the Game9K catalogue. Send exactly one of gameId / playComboId."
+                    "description": "Arcade slug from the Game9K catalogue."
                   },
                   "rating": {
                     "type": "integer",
@@ -2427,6 +2276,7 @@
                   }
                 },
                 "required": [
+                  "playComboId",
                   "rating"
                 ]
               }
@@ -2496,13 +2346,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameId": {
-                    "type": "integer",
-                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
-                  },
                   "playComboId": {
                     "type": "string",
-                    "description": "Arcade slug from the Game9K catalogue. Send exactly one of gameId / playComboId."
+                    "description": "Arcade slug from the Game9K catalogue."
                   },
                   "rating": {
                     "type": "integer",
@@ -2515,6 +2361,7 @@
                   }
                 },
                 "required": [
+                  "playComboId",
                   "rating"
                 ]
               }
@@ -2584,13 +2431,9 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "gameId": {
-                    "type": "integer",
-                    "description": "PC/console game id. Send exactly one of gameId / playComboId."
-                  },
                   "playComboId": {
                     "type": "string",
-                    "description": "Arcade slug from the Game9K catalogue. Send exactly one of gameId / playComboId."
+                    "description": "Arcade slug from the Game9K catalogue."
                   },
                   "reviewId": {
                     "type": "integer",
@@ -2656,7 +2499,7 @@
           "Profile"
         ],
         "summary": "Everything the profile page needs in one call",
-        "description": "Public. A single round-trip for `/user/<username>`: per-status counts, one page of games (PC/console game details and arcade card data resolved), one page of reviews, and a `gameDetailsById` map for the cards.",
+        "description": "Public. A single round-trip for `/user/<username>`: per-status counts, one page of games (card data resolved) and one page of reviews.",
         "security": [],
         "parameters": [
           {

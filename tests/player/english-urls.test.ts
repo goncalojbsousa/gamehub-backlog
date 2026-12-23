@@ -206,9 +206,9 @@ test('renamed addresses: the old one is gone and redirects permanently to the ne
     }
 });
 
-test('URL-1: the 33 camelCase API routes moved, and each old address is rewritten to the new one', async () => {
+test('URL-1: the 32 camelCase API routes moved, and each old address is rewritten to the new one', async () => {
     const renames = API_RENAMES as [string, string][];
-    assert.equal(renames.length, 33);
+    assert.equal(renames.length, 32); // 33 until /api/game/by-ids went with the PC/console catalogue (23/12/2026)
     const rewrites = (await config.rewrites!()) as Array<{ source: string; destination: string }>;
     for (const [from, to] of renames) {
         assert.match(from, /^\/api\/[a-z]+\/[a-z]+[A-Z][A-Za-z]*$/, from);

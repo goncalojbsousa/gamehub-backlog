@@ -24,15 +24,13 @@ import { Mascot } from '@/src/components/chat/mascot';
 import { put, useChipTalkCopy, type ChipTalkCopy } from './copy';
 import { useChipVoice } from './use-voice';
 
-/** What the panel is about: a catalogue game, a game known only by its IGDB page, or nothing (general questions). */
+/** What the panel is about: a game of the catalogue, or nothing (general questions). */
 export interface TalkTarget {
-    /** Catalogue id, when the game is playable here. */
-    id: string | null;
+    /** Catalogue id. */
+    id: string;
     /** Name shown in the title and the answers. */
     name: string;
-    /** IGDB genre names, for a game that is not in the catalogue. */
-    genres?: string[];
-    /** Stable key for this game (slug), for the visit's conversation and similar picks. */
+    /** Stable key for this game, for the visit's conversation. */
     key: string;
 }
 
@@ -62,16 +60,7 @@ function phoneBox(box: VisibleBox | null): React.CSSProperties | undefined {
     return { top: box.top + gap, height: Math.max(0, box.height - gap), bottom: 'auto' };
 }
 
-function factsUrl(target: TalkTarget | null): string {
-    const p = new URLSearchParams();
-    if (target?.id) p.set('game', target.id);
-    else if (target) {
-        if (target.genres?.length) p.set('genres', target.genres.join(','));
-        p.set('seed', target.key);
-    }
-    const q = p.toString();
-    return `/api/chip/talk${q ? `?${q}` : ''}`;
-}
+const factsUrl = (target: TalkTarget | null) => `/api/chip/talk${target ? `?game=${encodeURIComponent(target.id)}` : ''}`;
 
 const FALLBACK_KEY: Record<Extract<TypedResult, { kind: 'fallback' }>['reason'], keyof ChipTalkCopy['fallback']> = {
     'not-allowed': 'notAllowed',
@@ -102,7 +91,7 @@ export function ChipTalkPanel({
     open: boolean;
     onClose: () => void;
     target: TalkTarget | null;
-    source: 'game' | 'chat';
+    source: 'chat';
     initialFacts?: TalkFacts | null;
 }) {
     const { locale } = useLanguage();
@@ -207,7 +196,7 @@ export function ChipTalkPanel({
             const res = await fetch('/api/chip/talk', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: question, game: target?.id ?? null, name: target?.id ? '' : name, genres: target?.genres ?? [], locale }),
+                body: JSON.stringify({ text: question, game: target?.id ?? null, locale }),
             });
             result = res.ok ? ((await res.json()) as TypedResult) : { kind: 'fallback', reason: 'error' };
         } catch {

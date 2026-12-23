@@ -12,6 +12,7 @@ import { ProfileLoadError } from "@/src/components/profile-load-error";
 import { langParam } from "@/src/lib/seo/meta";
 import { translations } from "@/src/constants/translations";
 import { prisma } from "@/src/lib/prisma";
+import { CATALOGUE_ROWS } from "@/src/lib/gameTarget";
 import { reviewViewer, visibleReviewWhere } from "@/src/lib/reviewVisibility";
 import { profileHighlights } from "@/src/lib/player/pins";
 import { loadGroupBadges } from "@/src/app/[lang]/gamification/group-badges/data";
@@ -77,17 +78,17 @@ export default async function Profile({ params }: Props) {
     }
 
     // Fast, DB-only facts that belong in the FIRST paint: the header numbers
-    // and the status chips render server-side while the heavy part (the IGDB
-    // game details for the grid) keeps loading asynchronously on the client
+    // and the status chips render server-side while the heavy part (the
+    // game cards of the grid) keeps loading asynchronously on the client
     // through /api/profile/initial-data. A failure here is non-fatal - that
     // client call fills the same numbers in later.
     const [highlights, statusGroups, initialReviewCount, groupBadges] = await Promise.all([
       profileHighlights(userData.id).catch(skip("highlights")),
       prisma.userGameStatus
-        .groupBy({ by: ["status"], where: { userId: userData.id }, _count: { status: true } })
+        .groupBy({ by: ["status"], where: { userId: userData.id, ...CATALOGUE_ROWS }, _count: { status: true } })
         .catch(skip("status counts")),
       reviewViewer()
-        .then((viewer) => prisma.review.count({ where: { userId: userData.id, ...visibleReviewWhere(viewer) } }))
+        .then((viewer) => prisma.review.count({ where: { userId: userData.id, ...CATALOGUE_ROWS, ...visibleReviewWhere(viewer) } }))
         .catch(skip("review count")),
       // S7: only on a public profile, and without group names (doc 20 §3.2).
       userData.isProfilePublic ? loadGroupBadges(userData.id, "public").catch(skip("group badges")) : null,

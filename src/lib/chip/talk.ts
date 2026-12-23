@@ -23,7 +23,7 @@ export const QUESTION_IDS: readonly QuestionId[] = ['how', 'like', 'tip', 'learn
 
 export const isQuestionId = (v: unknown): v is QuestionId => typeof v === 'string' && (QUESTION_IDS as readonly string[]).includes(v);
 
-/** The shelves a rule answer knows about; `other` for a game we only know by its IGDB genres. */
+/** The shelves a rule answer knows about; `other` for a shelf without its own answers. */
 export const TALK_KINDS = ['puzzle', 'arcade', 'match3', 'memory', 'quiz', 'girls', 'sports', 'racing', 'adventure', 'platform', 'shooter', '2048', 'stickman', 'other'] as const;
 export type TalkKind = (typeof TALK_KINDS)[number];
 
@@ -64,9 +64,8 @@ export interface TalkFacts {
     /** True unless the server knows an adult asks: guests and accounts without a birth year count as children. */
     minor: boolean;
     game: null | {
-        /** Catalogue id, when the game is playable on Game9K. */
-        id: string | null;
-        /** Catalogue title, or '' for a game known only by its IGDB page. */
+        /** Catalogue id: Chip only talks about games on Game9K. */
+        id: string;
         title: string;
         kind: TalkKind;
         skills: TalkSkill[];
@@ -131,7 +130,7 @@ export function answerFor(q: QuestionId, facts: Pick<TalkFacts, 'game' | 'minor'
             if (game.description && game.descriptionLang === (locale === 'vi' ? 'vi' : 'en') && (locale === 'vi' || locale === 'en')) {
                 parts.push(`${words.descriptionLead} “${game.description}”`);
             }
-            if (game.id) parts.push(words.playHint);
+            parts.push(words.playHint);
             return say(parts.join(' '));
         }
         case 'tip':

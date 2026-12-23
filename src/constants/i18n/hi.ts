@@ -47,10 +47,6 @@ const hi: Catalogue = {
         "2026 के सर्वश्रेष्ठ",
     "home.comingSoon":
         "जल्द आ रहा है",
-    "game.openLater":
-        "इस गेम का पेज अभी नहीं खुल रहा है। तब तक नीचे दिए गए गेम खेलकर देखें।",
-    "games.none":
-        "कोई गेम नहीं मिला",
     "intro.subtitle":
         "**\"खेलने लायक\" गेम की एक to-do सूची**, जो आपके पास पहले से हैं या जिन्हें आप खेलने की सोच रखते हैं, पर शुरू करने या पूरा करने का समय नहीं मिला। यह आपकी **निजी लाइब्रेरी संभालने** और तय करने में मदद करती है कि कौन-सा गेम पहले खेलें और कौन-सा बाद में, ताकि न अधिक बोझ लगे और न कोई गेम छूटे। आमतौर पर **खेलने से पहले या खेलते समय** उपयोगी (प्रगति ट्रैक करें: शुरू नहीं किया, खेल रहे हैं, पूरा हुआ, रुका हुआ)।",
     "intro.joinGamers":
@@ -509,64 +505,8 @@ const hi: Catalogue = {
         "उपयोगकर्ता समीक्षाएँ",
     "gameinfo.gameDetails":
         "गेम विवरण",
-    "gameinfo.genres":
-        "शैलियाँ",
-    "gameinfo.themes":
-        "थीम",
-    "gameinfo.perspective":
-        "दृष्टिकोण",
-    "gameinfo.gameModes":
-        "गेम मोड",
-    "gameinfo.releaseDate":
-        "रिलीज़ तिथि",
-    "gameinfo.platforms":
-        "प्लेटफ़ॉर्म",
-    "gameinfo.languageSupport":
-        "भाषा समर्थन",
-    "gameinfo.filterLanguages":
-        "भाषाएँ फ़िल्टर करें...",
-    "gameinfo.noLanguages":
-        "कोई भाषा नहीं मिली।",
-    "gameinfo.involvedCompanies":
-        "शामिल कंपनियाँ",
-    "gameinfo.developer":
-        "डेवलपर",
-    "gameinfo.porting":
-        "पोर्टिंग",
-    "gameinfo.publisher":
-        "प्रकाशक",
-    "gameinfo.supporting":
-        "सहायक",
-    "gameinfo.shareThisGame":
-        "यह गेम साझा करें",
     "gamepage.summary":
         "सारांश",
-    "gamepage.story":
-        "कहानी",
-    "gamepage.bestDeals":
-        "सबसे अच्छे ऑफ़र",
-    "gamepage.viewAllDeals":
-        "सभी {count} ऑफ़र देखें",
-    "gamepage.expandedGames":
-        "विस्तारित गेम",
-    "gamepage.expansions":
-        "विस्तार",
-    "gamepage.dlcs":
-        "DLC",
-    "gamepage.bundles":
-        "बंडल",
-    "gamepage.remakes":
-        "रीमेक",
-    "gamepage.remasters":
-        "रीमास्टर",
-    "gamepage.parentGame":
-        "मूल गेम",
-    "gamepage.standaloneExpansions":
-        "स्वतंत्र विस्तार",
-    "gamepage.forks":
-        "शाखाएँ",
-    "gamepage.similarGames":
-        "मिलते-जुलते गेम",
     "reviews.title":
         "समीक्षाएँ",
     "reviews.count":
@@ -685,24 +625,6 @@ const hi: Catalogue = {
         "सहेजा जा रहा है...",
     "reviewform.selectRating":
         "कृपया रेटिंग चुनें।",
-    "share.text":
-        "Game9K पर {title} देखें!",
-    "share.twitter":
-        "Twitter पर साझा करें",
-    "share.facebook":
-        "Facebook पर साझा करें",
-    "share.reddit":
-        "Reddit पर साझा करें",
-    "share.whatsapp":
-        "WhatsApp पर साझा करें",
-    "share.copy":
-        "लिंक कॉपी करें",
-    "share.copied":
-        "लिंक कॉपी हो गया",
-    "errors.gameNotFoundTitle":
-        "ओह! गेम नहीं मिला",
-    "errors.gameNotFoundText":
-        "क्षमा करें, आप जो गेम खोज रहे हैं वह हमें नहीं मिला।",
     "errors.userNotFoundTitle":
         "ओह! उपयोगकर्ता नहीं मिला",
     "errors.userNotFoundText":
@@ -1095,28 +1017,10 @@ const hi: Catalogue = {
         "प्रोफ़ाइल तस्वीर",
     "a11y.userProfileImage":
         "{name} — प्रोफ़ाइल छवि",
-    "a11y.gameScreenshot":
-        "गेम स्क्रीनशॉट",
-    "a11y.screenshotIndex":
-        "गेम स्क्रीनशॉट {index}",
-    "a11y.prevScreenshots":
-        "पिछले स्क्रीनशॉट",
-    "a11y.nextScreenshots":
-        "अगले स्क्रीनशॉट",
     "rating.clickToViewReviews":
         "समीक्षाएँ देखने के लिए क्लिक करें",
     "rating.reviewCount":
         "({count} समीक्षाएँ)",
-    "rating.excellent":
-        "बेहतरीन",
-    "rating.veryGood":
-        "बहुत अच्छा",
-    "rating.good":
-        "अच्छा",
-    "rating.regular":
-        "साधारण",
-    "rating.bad":
-        "खराब",
     "search.loading":
         "लोड हो रहा है...",
     "search.viewMore":
@@ -1243,12 +1147,6 @@ const hi: Catalogue = {
         "अगला पृष्ठ",
     "pagination.page":
         "पृष्ठ {n}",
-    "game.unknownName":
-        "अज्ञात नाम",
-    "game.unknownCategory":
-        "अज्ञात श्रेणी",
-    "game.releasedYear":
-        "{year} में रिलीज़",
     "signIn.steam":
         "Steam से साइन इन करें",
     "auth.errorTitle":
@@ -1291,10 +1189,6 @@ const hi: Catalogue = {
         "उपयोगकर्ता नाम अक्षर या संख्या से शुरू होना चाहिए",
     "settings.usernameEnd":
         "उपयोगकर्ता नाम अक्षर या संख्या पर समाप्त होना चाहिए",
-    "a11y.gameCover":
-        "{name} कवर चित्र",
-    "a11y.storeLogo":
-        "{name} लोगो",
     "err.reviewExists":
         "आप इस गेम की समीक्षा पहले ही कर चुके हैं",
     "err.reviewNotFound":
@@ -2339,12 +2233,6 @@ const hi: Catalogue = {
         "इस गेम को रेट करने और दूसरों की मदद के लिए साइन इन करें।",
     "reviewPrompt.write":
         "समीक्षा लिखें",
-    "gamepage.foldInfo":
-        "विवरण",
-    "gamepage.foldAbout":
-        "परिचय",
-    "gamepage.foldRelated":
-        "संबंधित गेम",
     "roadmap.item.4.0.0.title":
         "चरण 1 · तुरंत खेलें, बेहतर बनें, दोस्तों को लाएँ",
     "roadmap.item.4.0.0.description":
@@ -5738,8 +5626,6 @@ const hi: Catalogue = {
         "अभी साफ़ नहीं है, इसलिए चुने हुए संग्रह के खास गेम ये रहे। नीचे एक पसंद जोड़ें ताकि सुझाव बेहतर हों।",
     "owngame.g9k-me-cung-giang-sinh.title":
         "क्रिसमस भूलभुलैया",
-    "chipTalk.open":
-        "Chip से पूछो",
     "chipTalk.card":
         "{game} के बारे में Chip से पूछो",
     "chipTalk.cardGeneral":

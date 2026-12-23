@@ -5,18 +5,8 @@ import { useLanguage } from '@/src/context/languageContext';
 import { getUserReviews, UserReview } from '@/src/lib/getUserReviews';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import { cardImageUrl } from '@/src/data/playcombo';
-import { targetKeyOf } from '@/src/lib/gameTarget';
-
-/** Cache/detail key for a review's game, in either catalogue. */
-const reviewKey = (review: UserReview) =>
-    targetKeyOf(review.gameId, (review as UserReview & { playComboId?: string | null }).playComboId);
-
-/** Human-readable fallback when the game could not be resolved. */
-const detailLabel = (review: UserReview) =>
-    (review as UserReview & { playComboId?: string | null }).playComboId ?? review.gameId;
 import { LoadingIcon } from '@/src/components/svg/loading';
 import { RatingStars } from '@/src/components/rating-stars';
-import { getCoverImageUrl } from '@/src/utils/utils';
 import Image from 'next/image';
 import Link from '@/src/components/locale-link';
 import { FiAlertTriangle, FiFileText } from 'react-icons/fi';
@@ -34,16 +24,13 @@ const userReviewsCache: Record<string, {
 }> = {};
 
 interface GameDetails {
-    id: number | string;
     name: string;
-    cover?: {
-        url: string;
-    };
-    slug?: string;
-    /** Set for arcade rows: where the game lives and how to render its art. */
-    href?: string;
-    image?: string;
+    image: string;
 }
+
+/** The catalogue slugs among `reviews` that have no details yet. */
+const missingSlugs = (reviews: UserReview[], known: Record<string, GameDetails>) =>
+    reviews.map((r) => r.playComboId).filter((slug): slug is string => !!slug && !known[slug]);
 
 interface UserReviewsProps {
     userId: string;
@@ -56,7 +43,6 @@ interface UserReviewsProps {
         hasNextPage: boolean;
         hasPreviousPage: boolean;
     };
-    initialGameDetailsById?: Record<string, GameDetails>;
     initialPage?: number;
     initialSortBy?: string;
     initialSortOrder?: 'asc' | 'desc';
@@ -67,14 +53,13 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     username,
     initialReviews,
     initialPagination,
-    initialGameDetailsById,
     initialPage = 1,
     initialSortBy = 'createdAt',
     initialSortOrder = 'desc',
 }) => {
     const { t, locale } = useLanguage();
     const [reviews, setReviews] = useState<UserReview[]>(initialReviews || []);
-    const [gameDetails, setGameDetails] = useState<Record<string, GameDetails>>(initialGameDetailsById || {});
+    const [gameDetails, setGameDetails] = useState<Record<string, GameDetails>>({});
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [currentPage, setCurrentPage] = useState(initialPagination?.currentPage || initialPage);
@@ -85,67 +70,13 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
     const didUseInitial = useRef<boolean>(!!initialReviews);
     const lastFetchedRef = useRef<{ page: number; sortBy: string; sortOrder: 'asc' | 'desc' } | null>(null);
 
-    /**
-     * Resolves the game behind each review.
-     *
-     * Arcade reviews are named through one `/api/arcade?ids=` call (the
-     * catalogue no longer ships with the bundle), and the IGDB ids are batched
-     * into one request. Keys are target strings ("igdb:12" /
-     * "play:epicduck"), because the two catalogues do not share an id space.
-     */
-    const fetchGameDetails = async (reviewKeys: string[]) => {
+    /** Names the game behind each review, in one `/api/arcade?ids=` call (the catalogue never ships with the bundle). */
+    const fetchGameDetails = async (slugs: string[]) => {
         const map: Record<string, GameDetails> = {};
-        const igdbIds: number[] = [];
-
-        const arcadeGames = await fetchArcadeGames(reviewKeys.filter((key) => key.startsWith('play:')).map((key) => key.slice(5)));
-        for (const key of reviewKeys) {
-            if (key.startsWith('play:')) {
-                const slug = key.slice(5);
-                const arcade = arcadeGames.get(slug);
-                if (arcade) {
-                    map[key] = {
-                        id: arcade.id,
-                        name: arcade.title,
-                        image: cardImageUrl(arcade.image, 300),
-                        href: `${playPath(arcade.id)}`,
-                    };
-                }
-            } else {
-                const id = Number(key.slice(5));
-                if (Number.isInteger(id) && id > 0) igdbIds.push(id);
-            }
+        for (const [slug, game] of await fetchArcadeGames(slugs)) {
+            map[slug] = { name: game.title, image: cardImageUrl(game.image, 300) };
         }
-
-        if (Object.keys(map).length > 0) {
-            setGameDetails(prev => ({ ...prev, ...map }));
-        }
-
-        if (igdbIds.length === 0) return;
-
-        try {
-            const response = await fetch('/api/game/by-ids', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ gameIds: igdbIds }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to fetch game details');
-            }
-
-            const games: GameDetails[] = await response.json();
-            const gameDetailsMap: Record<string, GameDetails> = {};
-
-            games.forEach(game => {
-                gameDetailsMap[`igdb:${game.id}`] = game;
-            });
-
-            setGameDetails(prev => ({ ...prev, ...gameDetailsMap }));
-        } catch (error) {
-            console.error('Error fetching game details:', error);
-        }
+        setGameDetails(prev => ({ ...prev, ...map }));
     };
 
     const fetchReviews = async () => {
@@ -159,10 +90,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
             lastFetchedRef.current = { page: currentPage, sortBy, sortOrder };
 
             // Fetch game details for new reviews
-            const newGameIds = data.reviews
-                .map(review => reviewKey(review))
-                .filter(key => !gameDetails[key]);
-            
+            const newGameIds = missingSlugs(data.reviews, gameDetails);
             if (newGameIds.length > 0) {
                 fetchGameDetails(newGameIds);
             }
@@ -179,10 +107,8 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
         if (didUseInitial.current) {
             didUseInitial.current = false;
             setLoading(false);
-            // Ensure we have game details for any IDs missing in the initial map
-            const missingIds = reviews
-                .map(r => reviewKey(r))
-                .filter(key => !gameDetails[key]);
+            // The prefetched reviews come without their games' names
+            const missingIds = missingSlugs(reviews, gameDetails);
             if (missingIds.length > 0) {
                 fetchGameDetails(missingIds);
             }
@@ -417,12 +343,11 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                 )}
                 
                 {reviews.map((review) => {
-                    // One lookup per review, reused for the cover, the link and
-                    // the title, so an arcade review renders from the local
-                    // catalogue and an IGDB review from the fetched details.
-                    const key = reviewKey(review);
-                    const details = gameDetails[key];
-                    const gameHref = details?.href ?? `/game/${details?.slug || review.gameId}`;
+                    // One lookup per review, reused for the cover, the link and the title.
+                    if (!review.playComboId) return null;
+                    const details = gameDetails[review.playComboId];
+                    const gameHref = playPath(review.playComboId);
+                    const gameName = details?.name || review.playComboId;
                     return (
                     <div key={review.id} className="bg-gradient-to-br from-color_main to-color_sec rounded-xl p-6 border border-border_detail hover:shadow-lg transition duration-200 hover:border-color_reverse_sec group relative overflow-hidden">
                         <div className="relative z-10">
@@ -430,30 +355,19 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                             <div className="flex-shrink-0">
                                 <Link href={gameHref}>
                                     <div className="relative w-24 h-32 rounded-xl overflow-hidden bg-color_hover shadow-lg group-hover:shadow-xl transition duration-200 group-hover:scale-105">
-                                        {(() => {
-                                            // Arcade rows ship their art URL; IGDB rows carry an IGDB cover path.
-                                            const computedSrc = details?.image
-                                                ? details.image
-                                                : details?.cover?.url
-                                                  ? getCoverImageUrl(`https://${details.cover.url}`)
-                                                  : '/url-image.webp';
-                                            const altText = details?.name || `Game ${detailLabel(review)}`;
-                                            return (
-                                                <Image
-                                                    src={computedSrc}
-                                                    alt={altText}
-                                                    fill
-                                                    className="object-cover transition-opacity duration-300"
-                                                    onError={(e) => {
-                                                        e.currentTarget.src = '/url-image.webp';
-                                                    }}
-                                                    onLoad={(e) => {
-                                                        e.currentTarget.style.opacity = '1';
-                                                    }}
-                                                    style={{ opacity: 0 }}
-                                                />
-                                            );
-                                        })()}
+                                        <Image
+                                            src={details?.image ?? '/url-image.webp'}
+                                            alt={gameName}
+                                            fill
+                                            className="object-cover transition-opacity duration-300"
+                                            onError={(e) => {
+                                                e.currentTarget.src = '/url-image.webp';
+                                            }}
+                                            onLoad={(e) => {
+                                                e.currentTarget.style.opacity = '1';
+                                            }}
+                                            style={{ opacity: 0 }}
+                                        />
                                     </div>
                                 </Link>
                             </div>
@@ -464,7 +378,7 @@ export const UserReviews: React.FC<UserReviewsProps> = ({
                                             href={gameHref}
                                             className="text-xl font-bold text-color_text hover:text-color_reverse_sec transition-colors duration-200"
                                         >
-                                            {details?.name || `Game ${detailLabel(review)}`}
+                                            {gameName}
                                         </Link>
                                         
                                         <div className="flex items-center gap-4 mt-3">

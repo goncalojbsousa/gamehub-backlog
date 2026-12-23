@@ -10,14 +10,14 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const target = targetFromSearchParams(url.searchParams);
 
-    if (target && target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
+    if (target && !(await isPlayComboId(target.playComboId))) {
 
       return NextResponse.json({ error: 'Unknown game' }, { status: 404 });
 
     }
 
     if (!target) {
-      return NextResponse.json({ error: 'gameId or playComboId is required' }, { status: 400 });
+      return NextResponse.json({ error: 'playComboId is required' }, { status: 400 });
     }
 
     // The aggregate follows the same visibility rule as the list: a reviewer

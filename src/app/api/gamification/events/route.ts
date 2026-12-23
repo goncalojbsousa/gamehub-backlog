@@ -45,7 +45,6 @@ const eventSchema = z.object({
         'THINKING_GAME_PLAYED',
         'SESSION_ABANDONED',
     ]),
-    gameId: z.number().int().positive().optional(),
     playComboId: z.string().max(64).optional(),
     /** Whole seconds spent on the game page; SESSION_ABANDONED needs >= 120. */
     dwellSeconds: z.number().int().min(0).max(86_400).optional(),
@@ -70,7 +69,7 @@ export async function POST(request: Request) {
 
     const target = targetFrom(parsed.data);
     if (!target) return jsonError(400, 'A game target is required', ERROR_KEYS.VALIDATION);
-    if (target.source === 'PLAYCOMBO' && !(await isPlayComboId(target.playComboId))) {
+    if (!(await isPlayComboId(target.playComboId))) {
         return jsonError(400, 'Unknown game', ERROR_KEYS.VALIDATION);
     }
 
@@ -102,9 +101,6 @@ async function verifyEvent(
     dwellSeconds?: number
 ): Promise<{ ok: true } | { ok: false; error: string }> {
     if (type === 'SESSION_ABANDONED') {
-        if (target.source !== 'PLAYCOMBO') {
-            return { ok: false, error: 'SESSION_ABANDONED only applies to arcade games' };
-        }
         const game = await findGame(target.playComboId);
         if (!game || !isThinkingGame(game.category)) {
             return { ok: false, error: 'Not a thinking game' };
@@ -134,9 +130,6 @@ async function verifyEvent(
     }
 
     if (type === 'THINKING_GAME_PLAYED') {
-        if (target.source !== 'PLAYCOMBO') {
-            return { ok: false, error: 'THINKING_GAME_PLAYED only applies to arcade games' };
-        }
         const game = await findGame(target.playComboId);
         if (!game || !isThinkingGame(game.category)) {
             return { ok: false, error: 'Not a thinking game' };

@@ -6,17 +6,9 @@ import type { TranslationKey } from '@/src/constants/translations';
  * Instant-play browser games mirrored from PlayCombo
  * (github.com/khanhlegood2/giochi-playcombo).
  *
- * This is the *second* game source in the project, and the two are deliberately
- * kept apart everywhere they meet:
- *
- *  - `Game` (IGDB) is a catalogue entry you track: status, rating, reviews, price
- *    history. It lives in IGDB and is referenced by ID from `UserGameStatus`.
- *  - `PlayComboGame` (this file) is an arcade cabinet: a third-party embed you
- *    open and play now. Nothing about it is persisted - no row, no status, no
- *    "recently played" list. The catalogue is a read-only static module.
- *
- * They never share an ID space, a route, a card component or a list, so a game can
- * never be half-tracked and half-played.
+ * A `PlayComboGame` is a game you open and play now. The catalogue is a
+ * read-only static module; statuses and reviews name a game by its slug
+ * (`playComboId`, src/lib/gameTarget.ts).
  */
 export interface PlayComboGame {
     /** Stable slug from the source catalog, unique within this source. */

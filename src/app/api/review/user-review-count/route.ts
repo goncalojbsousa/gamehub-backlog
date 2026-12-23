@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { reviewViewer, visibleReviewWhere } from '@/src/lib/reviewVisibility';
 
 
@@ -17,7 +18,7 @@ export async function GET(request: NextRequest) {
 
         const viewer = await reviewViewer();
         const reviewCount = await prisma.review.count({
-            where: { userId: userId, ...visibleReviewWhere(viewer) }
+            where: { userId: userId, ...CATALOGUE_ROWS, ...visibleReviewWhere(viewer) }
         });
 
         return NextResponse.json({ count: reviewCount });

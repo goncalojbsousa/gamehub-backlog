@@ -109,19 +109,10 @@ export interface GameSuggestion {
 }
 
 /**
- * One arcade game's page: the player, plus the same tracking and review surfaces
- * an IGDB game gets.
- *
- * The layout deliberately mirrors `/game/[slug]` - title and status controls in
- * the header, a narrow facts column on the left, the player and the review
- * thread in the main column - so "how do I log and review this" is answered by
- * muscle memory rather than by reading a second, slightly different page.
- *
- * What is genuinely different, and stays different:
- *  - the game runs in a third-party iframe, which may load slowly or never
- *    (see the timers below);
- *  - the facts column shows the arcade category instead of IGDB genres, themes
- *    and platforms, because the source catalogue has none of those.
+ * One game's page: the player, plus tracking and reviews. Title and status
+ * controls in the header, a narrow facts column on the left, the player and the
+ * review thread in the main column. The game runs in a third-party iframe,
+ * which may load slowly or never (see the timers below).
  */
 /** Title font by length, so a long name still fits on one line of a phone. */
 function titleSizeClass(title: string): string {
@@ -564,7 +555,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                 facts and backlog controls sit in the bar under it. */}
             <div className="container mx-auto flex flex-col px-4 py-4 lg:block lg:px-8">
                 <div className="order-2 grid grid-cols-1 gap-8 lg:order-none lg:grid-cols-4">
-                    {/* Facts column, mirroring the IGDB page's sidebar */}
+                    {/* Facts column */}
                     <aside className="order-last space-y-6 lg:col-span-1">
                         {/* Bảng xếp hạng beside the game, as on CrazyGames (laptops only). */}
                         {board ? (
@@ -608,7 +599,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                     </div>
                                 </div>
                             ) : null}
-                            {/* Site reviews average, exactly like the IGDB sidebar */}
+                            {/* Site reviews average */}
                             <div className="border-t border-border_detail pt-4">
                                 <h3 className="mb-3 font-medium text-color_text">{t('gameinfo.userReviews')}</h3>
                                 <div className="flex items-center justify-center">

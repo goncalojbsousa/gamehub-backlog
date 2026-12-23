@@ -65,7 +65,6 @@ Chép giá trị từ Vercel: Project, Settings, Environment Variables, cột Pr
 | `GROQ_API_KEY` hoặc `ANTHROPIC_API_KEY` | Ô tìm game bằng câu tự nhiên |
 | `FINDER_AI`, `FINDER_MODEL` | Ô tìm game bằng câu tự nhiên |
 | `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | Thông báo đẩy |
-| `IGDB_CLIENT`, `IGDB_CLIENT_SECRET`, `IGDB_API_URL` | Dữ liệu game IGDB |
 
 Không cần chép:
 

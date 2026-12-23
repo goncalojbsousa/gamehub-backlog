@@ -12,13 +12,14 @@ Người chơi hỏi **Chip** (chú cáo hoa tiêu, trợ lý của Game9K) về
 | --- | --- |
 | ![Tấm Hỏi Chip trên điện thoại](anh/39-hoi-chip-390.webp) | ![Tấm Hỏi Chip trên máy tính](anh/39-hoi-chip-1440.webp) |
 
-Ảnh chụp tấm mở từ khung chat (thẻ "Hỏi Chip về <game vừa chơi>"), khách chưa đăng nhập. Trang `/game/[slug]` cần IGDB nên máy chạy thử không mở được; nút ở đó mở đúng tấm này.
+Ảnh chụp tấm mở từ khung chat (thẻ "Hỏi Chip về <game vừa chơi>"), khách chưa đăng nhập.
 
 ## 2. Chỗ đặt
 
+Cập nhật 23/12/2026: trang `/game/[slug]` và dữ liệu IGDB đã bỏ. Chip chỉ nói về game có trên Game9K, mở từ khung chat.
+
 | Chỗ | Cách mở | Ghi chú |
 | --- | --- | --- |
-| Trang game `/game/[slug]` | Nút **"Hỏi Chip"** cạnh nút Chơi, ở đầu trang | Game có trong kho: trả lời từ dữ liệu kho. Game chỉ có trên IGDB: đoán loại từ thể loại IGDB (Racing → đua xe…), gợi ý game cùng loại trong kho |
 | Khung chat Chip | Thẻ **"Hỏi Chip về <game vừa chơi>"** ngay dưới dòng "Tin nhắn của Chip" | Game vừa chơi lấy từ `localStorage` của trình duyệt (`game9k.recentlyPlayed.v1`). Chưa chơi game nào: "Hỏi Chip về chơi game" với câu hỏi chung |
 | `/play/*` (đang chơi) | **Không bao giờ** | Khung chat và nút Chip vốn đã ẩn ở `/play/*`; trang chơi không import gì của Hỏi Chip (có test) |
 
