@@ -57,6 +57,10 @@ const article: NewsArticle = {
         who: 'Bạn thích làm thám tử với con số. Mới chơi thì bắt đầu ở mức Dễ, bàn 9×9.',
         time: 'Khoảng 1–3 phút mức Dễ, 10 phút trở lên mức Khó.',
         dare: 'Chip vừa dọn sạch một bàn 45 mìn. Bạn thử bàn 10 mìn trước nhé?',
+        share: {
+            question: 'Thấy ba số 1-2-1 liền nhau, bạn có biết mìn nằm ở đâu không',
+            topic: 'cách suy luận từ con số',
+        },
         note: 'Đây là trò chơi suy luận. Ngoài đời, thấy vật lạ giống bom mìn thì đừng chạm vào, hãy tránh xa và báo người lớn hoặc công an.',
     },
     en: {
@@ -92,6 +96,10 @@ const article: NewsArticle = {
         who: 'Anyone who likes detective work with numbers. New players can start on Easy, a 9×9 board.',
         time: 'About 1–3 minutes on Easy, 10 minutes or more on Hard.',
         dare: 'I just cleared a board with 45 mines. Will you try one with 10 first?',
+        share: {
+            question: 'You see 1-2-1 in a row: do you know where the mines are',
+            topic: 'how to reason from numbers',
+        },
         note: 'This is a logic game. In real life, never touch anything that looks like a bomb or mine. Move away and tell a grown-up or the police.',
     },
     cards: {

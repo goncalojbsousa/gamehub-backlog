@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import type { ShareChannel } from '@/src/lib/share/client';
-import { SHARE_BUTTONS, sendShare, type ShareTarget } from '@/src/lib/share/send';
+import { readIntro } from '@/src/lib/share/intro';
+import { SHARE_BUTTONS, sendIntro, sendShare, type ShareTarget } from '@/src/lib/share/send';
 
 // The sheet (QR code, "Khác…" on phones, send to family) loads only when its button is pressed.
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
@@ -27,7 +28,9 @@ export function ShareRow({ target, surface }: { target: ShareTarget; surface: st
         if (!player || !identity || busy) return;
         setBusy(channel);
         setNotice(null);
-        const said = await sendShare(player, identity, target, channel, surface);
+        // "Sao chép link" stays the short message; the channels that take no text get the picked introduction on the clipboard.
+        const intro = channel === 'copy' ? undefined : readIntro(target.intros);
+        const said = await (intro ? sendIntro(player, identity, target, intro, channel, surface) : sendShare(player, identity, target, channel, surface));
         setNotice(said ? ('key' in said ? t(said.key) : said.url) : null);
         setBusy(null);
     };
@@ -55,8 +58,19 @@ export function ShareRow({ target, surface }: { target: ShareTarget; surface: st
                     </button>
                 </li>
             </ul>
+            {target.intros?.length ? (
+                <button
+                    type="button"
+                    data-share="intros"
+                    aria-haspopup="dialog"
+                    onClick={() => setOpen(true)}
+                    className="mt-2 inline-flex min-h-11 items-center rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-medium text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                >
+                    {t('share.introTitle')}
+                </button>
+            ) : null}
             {notice ? (
-                <p role="status" className="mt-2 max-w-md break-all rounded-lg bg-color_main px-3 py-2 text-sm text-color_text">
+                <p role="status" className="mt-2 max-w-md whitespace-pre-line break-words rounded-lg bg-color_main px-3 py-2 text-sm text-color_text">
                     {notice}
                 </p>
             ) : null}

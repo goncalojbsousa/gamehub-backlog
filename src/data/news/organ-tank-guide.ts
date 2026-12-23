@@ -57,6 +57,11 @@ const article: NewsArticle = {
         who: 'Bạn thích game lái xe bắn nhau kiểu cổ điển. Chơi một mình, hai người cùng đội, hoặc đấu nhau trên một máy.',
         time: 'Khoảng 10 phút nếu đi nhiều cơ quan. Dừng giữa chừng và ghi điểm lúc nào cũng được.',
         dare: 'Chip lái xe tăng giữ được cơ quan rồi. Bạn giữ nổi đủ 5 tim không?',
+        share: {
+            question: 'Phổi và dạ dày tự bảo vệ mình bằng cách nào',
+            topic: 'cách các cơ quan tự bảo vệ',
+            subject: 'Khoa học tự nhiên',
+        },
         note: 'Đây là trò chơi, không phải lời khuyên y tế.',
     },
     en: {
@@ -90,6 +95,11 @@ const article: NewsArticle = {
         who: 'Fans of classic tank games. Play alone, team up, or face each other on one device.',
         time: 'About 10 minutes for several organs. You can stop and keep your score at any time.',
         dare: 'Chip guarded the organ with a tank. Can you keep all 5 hearts?',
+        share: {
+            question: 'How do the lungs and the stomach defend themselves',
+            topic: 'how organs defend themselves',
+            subject: 'science',
+        },
         note: 'This is a game, not medical advice.',
     },
     cards: {
