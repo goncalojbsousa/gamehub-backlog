@@ -18,7 +18,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { vnDay } from '@/src/lib/player/ids';
 import { readRecentlyPlayed } from '@/src/lib/recentlyPlayed';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { playPath, type OwnGameCard } from '@/src/data/own-game-paths';
 import { gameTitle } from '@/src/data/playcombo';
 import { useReducedMotion } from '@/src/components/season/use-season';
 import { Mascot } from '@/src/components/chat/mascot';
@@ -45,7 +45,6 @@ type Item =
     | { k: 'same'; n: number; choice: ChipChoice };
 
 const gameOf = (n: number) => CHIP_DAYS[n - 1]?.game;
-const ownGame = (id: string | undefined) => ownGames.find((g) => g.id === id);
 
 /** The messages of day `n`, as far as the state goes (all of them once it is answered). */
 function dayItems(n: number, c: ChipCopy, state: ChipState, gameName: (id: string) => string): Item[] {
@@ -75,7 +74,8 @@ function dayItems(n: number, c: ChipCopy, state: ChipState, gameName: (id: strin
 /** How long Chip "types" before a message: longer for longer messages, never long. */
 const typingTime = (item: Item | undefined) => (item?.k === 'bot' ? Math.min(1800, 450 + item.text.length * 16) : 300);
 
-export function ChipPhone() {
+/** `games`: the game of each day, from the server (ownGameCards). */
+export function ChipPhone({ games }: { games: readonly OwnGameCard[] }) {
     const c = useChipCopy();
     const { t } = useLanguage();
     const player = useOptionalPlayer();
@@ -88,9 +88,9 @@ export function ChipPhone() {
     const endRef = useRef<HTMLDivElement>(null);
 
     const gameName = useCallback((id: string) => {
-        const g = ownGame(id);
+        const g = games.find((x) => x.id === id);
         return g ? gameTitle(g, t) : id;
-    }, [t]);
+    }, [t, games]);
 
     useEffect(() => {
         const day = vnDay();
@@ -185,10 +185,10 @@ export function ChipPhone() {
                         {state === null ? <TypingRow label={c.typing} /> : null}
                         {state
                             ? pastDays.map((n) => (
-                                  <ItemsView key={n} items={dayItems(n, c, state, gameName)} c={c} state={state} gameName={gameName} onChoose={choose} />
+                                  <ItemsView key={n} items={dayItems(n, c, state, gameName)} c={c} state={state} gameName={gameName} games={games} onChoose={choose} />
                               ))
                             : null}
-                        {state && live ? <ItemsView items={liveItems.slice(0, shown + (liveItems[shown]?.k === 'choices' ? 1 : 0))} c={c} state={state} gameName={gameName} onChoose={choose} /> : null}
+                        {state && live ? <ItemsView items={liveItems.slice(0, shown + (liveItems[shown]?.k === 'choices' ? 1 : 0))} c={c} state={state} gameName={gameName} games={games} onChoose={choose} /> : null}
                         {pending && shown > 0 && !reduced ? <TypingRow label={c.typing} /> : null}
 
                         {state && status && !pending && (live === null || shown >= liveItems.length) ? <EndNote c={c} status={status} /> : null}
@@ -238,12 +238,14 @@ function ItemsView({
     c,
     state,
     gameName,
+    games,
     onChoose,
 }: {
     items: Item[];
     c: ChipCopy;
     state: ChipState;
     gameName: (id: string) => string;
+    games: readonly OwnGameCard[];
     onChoose: (n: number, choice: ChipChoice) => void;
 }) {
     return (
@@ -297,7 +299,7 @@ function ItemsView({
                         ) : null;
                     }
                     case 'mission':
-                        return <MissionCard key={i} n={it.n} c={c} played={Boolean(state.days[it.n]?.played)} gameName={gameName} />;
+                        return <MissionCard key={i} game={games.find((g) => g.id === gameOf(it.n))} c={c} played={Boolean(state.days[it.n]?.played)} gameName={gameName} />;
                     case 'same':
                         return <SameLine key={i} n={it.n} choice={it.choice} c={c} />;
                 }
@@ -329,8 +331,7 @@ function TypingRow({ label }: { label: string }) {
     );
 }
 
-function MissionCard({ n, c, played, gameName }: { n: number; c: ChipCopy; played: boolean; gameName: (id: string) => string }) {
-    const game = ownGame(gameOf(n));
+function MissionCard({ game, c, played, gameName }: { game: OwnGameCard | undefined; c: ChipCopy; played: boolean; gameName: (id: string) => string }) {
     if (!game) return null;
     const name = gameName(game.id);
     return (

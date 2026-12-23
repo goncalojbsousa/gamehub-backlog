@@ -10,7 +10,7 @@ import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { authHeaders } from '@/src/lib/player/sync';
 import type { ShareView } from '@/src/lib/share/server';
 import { beats, pointsToBeat } from '@/src/lib/share/compare';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 type Attempt = { bestScore: number | null; rounds: number } | null;
 

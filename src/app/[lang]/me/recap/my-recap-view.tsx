@@ -18,7 +18,7 @@ import type { WeekRecap, YearRecap } from '@/src/lib/recap/window';
 import type { TranslationKey } from '@/src/constants/translations';
 import { vnDay } from '@/src/lib/player/ids';
 import { thisWeek, weekDays, type ThisWeek } from './this-week';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 interface Payload {
     week: WeekRecap;

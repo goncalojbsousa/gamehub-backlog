@@ -1,7 +1,7 @@
 'use client';
 
 import { GameCover } from '@/src/components/play/game-cover';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';

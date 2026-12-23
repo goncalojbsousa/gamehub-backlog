@@ -15,8 +15,8 @@ import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
-import { isOwnGame, OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
-import { OWN_GAME_PLAY, aboutKey, canChallengeWith, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
+import { OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-paths';
+import { aboutKey, canChallengeWith, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
@@ -122,7 +122,7 @@ function titleSizeClass(title: string): string {
     return 'text-lg sm:text-xl lg:text-2xl';
 }
 
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
+export default function PlayGameFrame({ game, own, ownControls = null, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; /** One of Game9K's own games. */ own: boolean; /** Its controls (OWN_GAME_PLAY): looked up on the server, so the page does not carry the list of every game. */ ownControls?: Control[] | null; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -286,7 +286,6 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
      * the game's own corner (fx.js, Xe ủi tuyết): the page adds none, so there
      * is never a second speaker button out of step with it.
      */
-    const own = isOwnGame(game.id);
     /**
      * Khoảnh khắc Game9K: our own games are on this origin, so the sheet reads the last round's
      * scene straight from the game (G9K.moment(), public/g/g9k.js); checked again on the server.
@@ -337,7 +336,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
     // Our own games list their controls from their code; others are read from the blurb.
-    const controls = OWN_GAME_PLAY[game.id]?.controls ?? controlsFor(game.description);
+    const controls = ownControls ?? controlsFor(game.description);
     const lowerIsBetter = OWN_GAMES_LOWER_IS_BETTER.has(game.id);
     const installer = useInstall();
     // The screen may sleep again during a break or once today's time is up.
@@ -574,8 +573,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </div>
                             <div>
                                 <h3 className="mb-2 font-medium text-color_text">{t('play.sourceLabel')}</h3>
-                                <p className="text-sm text-color_text_sec">{credit?.studio ?? (isOwnGame(game.id) ? 'Game9K' : t('play.sourceArcade'))}</p>
-                                <p className="mt-1 text-xs text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</p>
+                                <p className="text-sm text-color_text_sec">{credit?.studio ?? (own ? 'Game9K' : t('play.sourceArcade'))}</p>
+                                <p className="mt-1 text-xs text-color_text_sec">{t(own ? 'play.ownNote' : 'play.externalNote')}</p>
                                 {credit?.licence && credit.sourceUrl ? (
                                     <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-11 items-center text-sm text-color_accent underline underline-offset-4">
                                         {credit.licence}

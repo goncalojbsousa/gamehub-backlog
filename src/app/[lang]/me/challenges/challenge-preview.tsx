@@ -10,16 +10,14 @@
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { gameTitle } from '@/src/data/playcombo';
-import { ownGames, playPath } from '@/src/data/own-games';
-import { CHALLENGE_GAMES } from '@/src/data/own-game-picks';
-
+import { playPath, type OwnGameCard } from '@/src/data/own-game-paths';
 
 const card = 'rounded-lg border border-border_detail bg-color_sec p-4';
 
-export function ChallengeStart() {
+/** `games`: CHALLENGE_GAMES, from the server (ownGameCards). */
+export function ChallengeStart({ games }: { games: readonly OwnGameCard[] }) {
     const { t } = useLanguage();
-    const games = CHALLENGE_GAMES.map((id) => ownGames.find((g) => g.id === id)).filter((g) => g !== undefined);
-    const first = games[0];
+    const first = games.at(0);
     return (
         <section aria-labelledby="mych-start" className={card}>
             <h2 id="mych-start" className="text-lg font-semibold text-color_text">

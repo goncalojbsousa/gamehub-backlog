@@ -13,7 +13,7 @@ import { cardImageUrl } from '@/src/data/playcombo';
 import { Cover, Hero, Icon, Stat, Wrap, ui, type StudioIconName } from '@/src/components/studio-ui';
 import { useLaunchpadCopy } from '../copy';
 import { MilestoneList, RoundPill, RoundProgress } from '../parts';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 export function RoundPage({ round: r }: { round: RoundView }) {
     const { c, vnd } = useLaunchpadCopy();

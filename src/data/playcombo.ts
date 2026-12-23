@@ -219,10 +219,13 @@ export function categoryLabel(
  * The name a player sees for a game. Game9K's own games carry a translated
  * name (owngame.<id>.title); every other game keeps its source title, and so
  * do URLs, metadata and shares, which stay in the catalogue's language.
+ * In Vietnamese an own game's name is its `title`, which came with the game's
+ * data: the build leaves the owngame.* names out of the page's JavaScript
+ * (tools/i18n/vi-split.cjs) and `t` answers '' for them.
  */
 export function gameTitle(game: { id?: string; slug?: string; title: string }, t: (key: TranslationKey) => string): string {
-    const key = `owngame.${game.id ?? game.slug}.title`;
-    return hasViString(key) ? t(key) : game.title;
+    const id = game.id ?? game.slug ?? '';
+    return (id.startsWith('g9k-') && t(`owngame.${id}.title` as TranslationKey)) || game.title;
 }
 
 /** The words a game is searched and compared by: its description, plus an own game's English ones. */

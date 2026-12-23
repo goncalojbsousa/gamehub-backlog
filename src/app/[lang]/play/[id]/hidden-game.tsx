@@ -6,7 +6,7 @@ import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { useLanguage } from '@/src/context/languageContext';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/own-game-paths';
 
 /**
  * A2 · `/play/[id]` for a game that is off the shelf: say so and offer three

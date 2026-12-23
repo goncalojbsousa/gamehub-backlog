@@ -82,6 +82,38 @@ test('no client component reaches the full game catalogue or a whole string cata
     assert.deepEqual(problems, [], `client code imports the catalogue:\n${problems.join('\n')}`);
 });
 
+// Doc 114: own-games.ts (names, descriptions, skills of every own game, about 7 kB gzip) weighed on every
+// page because playPath lived in it, and each new game added more. These two may read it: neither is part
+// of a page's first load (kid-blocked loads when shown; no page draws own-games-row now).
+const OWN_GAMES_LAZY = ['src/components/play/kid-blocked.tsx', 'src/components/home/own-games-row.tsx'];
+
+test('no page carries the list of own games: a new game adds nothing to first-load JavaScript (doc 114)', () => {
+    const list = path.join(ROOT, 'src/data/own-games.ts');
+    const clients = files(path.join(ROOT, 'src')).filter((f) => /^\s*['"]use client['"]/.test(readFileSync(f, 'utf8')) && !OWN_GAMES_LAZY.includes(path.relative(ROOT, f)));
+    const problems = new Set<string>();
+    for (const start of clients) {
+        const seen = new Map<string, string | null>([[start, null]]);
+        const queue = [start];
+        while (queue.length) {
+            const file = queue.shift()!;
+            const source = readFileSync(file, 'utf8');
+            // The controls table sits in play-extras.ts: the build drops it only while no browser code names it.
+            if (/import[^;]*\bOWN_GAME_PLAY\b/.test(source)) problems.add(`${path.relative(ROOT, file)} imports OWN_GAME_PLAY`);
+            for (const spec of imports(file)) {
+                const next = resolve(file, spec);
+                if (!next || seen.has(next) || next.endsWith('.json')) continue;
+                seen.set(next, file);
+                if (next === list) {
+                    const chain: string[] = [];
+                    for (let at: string | null | undefined = next; at; at = seen.get(at)) chain.unshift(path.relative(ROOT, at));
+                    problems.add(chain.join(' → '));
+                } else queue.push(next);
+            }
+        }
+    }
+    assert.deepEqual([...problems], [], `import from own-game-paths.ts, or get the games in props (own-game-cards.ts):\n${[...problems].join('\n')}`);
+});
+
 test('the browser build really swaps the server catalogue for its stub', () => {
     const config = readFileSync(path.join(ROOT, 'next.config.mjs'), 'utf8');
     assert.match(config, /if \(!isServer\)[\s\S]*NormalModuleReplacementPlugin\(\/\[\\\\\/\]i18n\[\\\\\/\]ssr-catalogue[\s\S]*ssr-catalogue-browser\.ts/);
