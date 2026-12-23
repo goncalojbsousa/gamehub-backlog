@@ -6726,6 +6726,10 @@ const ko: Catalogue = {
         "Chip의 똑같이 나누기",
     "owngame.g9k-animal-guess.title":
         "Chip의 동물 맞히기",
+    "owngame.g9k-music-hall.title":
+        "Chip의 음악회",
+    "edu.subject.music":
+        "음악",
     "owngame.g9k-english-hunt.title":
         "Chip의 영어 찾기",
     "edu.subject.language":

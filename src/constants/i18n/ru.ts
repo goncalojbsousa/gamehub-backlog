@@ -6726,6 +6726,10 @@ const ru: Catalogue = {
         "Chip делит поровну",
     "owngame.g9k-animal-guess.title":
         "Chip угадывает зверя",
+    "owngame.g9k-music-hall.title":
+        "Концерт Chip",
+    "edu.subject.music":
+        "Музыка",
     "owngame.g9k-english-hunt.title":
         "Chip ищет по-английски",
     "edu.subject.language":

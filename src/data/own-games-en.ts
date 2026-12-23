@@ -10,7 +10,7 @@ import type { PlayComboGame } from './playcombo';
  */
 export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-lat-the': 'Flip two matching cards to score, over 3 boards. The fewer wrong flips and the faster you are, the higher your score.',
-    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds.',
+    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds. Two people can also play on one device, each at their own level.',
     'g9k-2048': 'Swipe to slide the tiles; two equal tiles merge into one. Think a few moves ahead to go beyond 2048.',
     'g9k-cham-nhanh': 'Tap the green circles fast and avoid the red squares for 45 seconds. The quicker your reactions, the more points you get.',
     'g9k-xe-ui-tuyet': 'Drive a plow on a 3D snow planet: clear as much snow as you can in 3 minutes, throw snowballs to beat the boss and upgrade your plow. Play alone or with up to 4 friends.',
@@ -48,6 +48,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-chip-runner': 'A tiny Chip runs and double-jumps through the lungs, stomach, kidneys, liver, heart and brain, fires antibodies at real bacteria and viruses, blocks bubbles with a shield and calls white blood cells to run along. A big swarm ends each organ. Play alone or as a team of two on one device.',
     'g9k-fair-slice': 'Swipe once to cut off exactly a half, a third or 30% of the food, then share it fairly with the family. Ten foods a round, measured to a tenth of a percent. A new table every day, and two players on one device.',
     'g9k-animal-guess': 'Chip is thinking of one of 24 real animals, from the saola to the octopus. Ask clever yes or no questions, rule animals out and name the right one. With an animal notebook and two players on one device.',
+    'g9k-music-hall': 'Tap in time and play seven Vietnamese folk songs with Chip on the rice drum, bamboo xylophone, bamboo flute, zither, moon lute and one-string gourd. Three levels, playable without sound, an instrument notebook and two players on one song.',
     'g9k-english-hunt': 'Listen to Chip say an English word, then tap the right thing in the picture: a kitchen, a classroom, a park, a market, a bedroom and a beach. Start with single words, move on to phrases, then short sentences. With a word book and a new picture every day.',
 };
 
