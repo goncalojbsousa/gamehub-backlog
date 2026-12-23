@@ -12,6 +12,8 @@
  */
 
 import Link from '@/src/components/locale-link';
+import { useLanguage } from '@/src/context/languageContext';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { useChipCare } from '@/src/lib/chip/use-chip-care';
@@ -48,6 +50,7 @@ type Sheet = null | 'feed' | 'pet';
 
 export function ChipHome() {
     const c = useChipHomeCopy();
+    const { locale } = useLanguage();
     const player = useOptionalPlayer();
     const care = useChipCare({ onChipHome: true });
     const { garden, loaded: gardenLoaded } = useGarden();
@@ -133,7 +136,7 @@ export function ChipHome() {
                                 {/* A plain <a>: /play/random must not be prefetched (it picks a game on each visit). */}
                                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- see above */}
                                 <a
-                                    href="/play/random"
+                                    href={localePath('/play/random', locale)}
                                     className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-color_accent px-4 font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent dark:text-background"
                                 >
                                     ▶ {c.play}

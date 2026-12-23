@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic';
 import Link from '@/src/components/locale-link';
 import { useRouter } from '@/src/lib/i18n/locale-router';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { CHIP_LAUNCH_KEY, PICKS_SHOWN, type LaunchPick, type LaunchPicks } from './shared';
@@ -56,7 +57,7 @@ export function ChipLaunch({
     const uid = useId();
     const titleId = `chip-launch-title${uid}`;
     const bodyId = `chip-launch-body${uid}`;
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
     const root = useRef<HTMLElement>(null);
@@ -143,7 +144,7 @@ export function ChipLaunch({
         () => (drawn ? (kid ? drawn.forMinors : drawn.games).filter((g) => !(kid && g.tp)).slice(0, PICKS_SHOWN) : null),
         [drawn, kid]
     );
-    const skipHref = category ? `/play/random?category=${encodeURIComponent(category)}` : '/play/random';
+    const skipHref = localePath(category ? `/play/random?category=${encodeURIComponent(category)}` : '/play/random', locale);
 
     return (
         <section

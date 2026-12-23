@@ -1,3 +1,4 @@
+import { safeUsername } from '@/src/lib/auth/public-username';
 import 'server-only';
 /**
  * Hội làm game (docs 70, 73) on the server: the jam row, the public grid, a studio's entry state, entering,
@@ -85,7 +86,7 @@ export async function jamPublic(slug: string, now: Date = new Date()): Promise<J
                 gameSlug: slugOf,
                 title: e.submission.title,
                 studio: e.studio.name,
-                team: e.studio.members.flatMap((m) => (m.user.username ? [m.user.username] : [])),
+                team: e.studio.members.flatMap((m) => safeUsername(m.user.username) ?? []),
                 image: e.submission.imageUrl || game.image,
                 category: e.submission.category,
                 players: Number(m?.players ?? 0),

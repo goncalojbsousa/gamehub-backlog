@@ -6,10 +6,10 @@ import Discord from "next-auth/providers/discord";
 import SteamProvider from "authjs-steam-provider";
 import Zalo from "@/src/lib/auth/zaloProvider";
 import { clearStaleTokens } from "@/src/lib/auth/clearStaleTokenServerAction";
-import { setName } from "@/src/lib/auth/setNameServerAction";
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from '@/src/lib/prisma';
 import { generateUniqueUsername } from "./generateUniqueUsernameServerAction";
+import { neutralUsername } from "./public-username";
 import { syncToken } from "./sessionToken";
 // Shared with the sign-in page through providerStatus, so the buttons and the
 // registered providers are decided by exactly one predicate.
@@ -128,7 +128,9 @@ const buildProviders = (req: Request | undefined) => {
                     return {
                         id: profile.id,
                         name: profile.global_name || profile.username,
-                        email: profile.email,
+                        // Accounts are joined by email (allowDangerousEmailAccountLinking): only an address
+                        // Discord has verified may open the account of whoever owns it.
+                        email: profile.verified === true ? profile.email : null,
                         image: profile.avatar
                             ? `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.png`
                             : undefined,
@@ -296,7 +298,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
          * JWT callback - Handles token creation and updates
          * Runs when a JWT is created or updated
          */
-        async jwt({ token, user, trigger, session }) {
+        async jwt({ token, user }) {
             if (user) await clearStaleTokens();
             // Sync the token from the database, the single source of truth, on
             // sign-in and on every session check; null clears the cookie of a
@@ -309,18 +311,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
             );
             if (!synced) return null;
             token = synced;
-
-            // Handle session updates (e.g., name changes)
-            if (trigger === "update" && session?.name !== token.name) {
-                token.name = session.name;
-                try {
-                    if (token.name) {
-                        await setName(token.name);
-                    }
-                } catch (error) {
-                    console.error("Failed to set user name: ", error);
-                }
-            }
 
             return token;
         },
@@ -347,9 +337,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
     events: {
         async createUser({ user }) {
             try {
-                // Ensure every new user gets a unique username at creation time
-                const base = (user.name || user.email || 'user').toString();
-                const username = await generateUniqueUsername(base);
+                // A7, spec 02 C2: a neutral name, never one made from the email or the real name.
+                const username = await generateUniqueUsername(neutralUsername());
                 await prisma.user.update({ where: { id: user.id }, data: { username } });
             } catch (e) {
                 console.error('createUser event error:', e);

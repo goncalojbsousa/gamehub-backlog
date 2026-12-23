@@ -14,6 +14,7 @@ import { prisma } from '@/src/lib/prisma';
 import { linkDownSlugs } from '@/src/lib/link-health/down';
 import { gameLookup, isStudioSlug } from '@/src/lib/catalog/studio';
 import { isSelectedGame } from '@/src/data/playcombo-games';
+import { HOME_EXCLUDED } from '@/src/lib/shelves/lobby';
 import { vnDay } from '@/src/lib/player/ids';
 
 export const SKILL_ROTATION = ['LOGIC', 'MEMORY', 'REFLEX', 'LANGUAGE', 'MATH', 'CREATIVITY'] as const;
@@ -75,7 +76,8 @@ export async function pickChallengeGame(day: string): Promise<{ gameSlug: string
         linkDownSlugs(), // doc 33: never a game whose link is down
     ]);
     const off = new Set(down);
-    const pool = curated.filter((g) => !off.has(g.gameSlug));
+    // Rule A2: the home page shows the day's game, so dice games never come up by themselves.
+    const pool = curated.filter((g) => !off.has(g.gameSlug) && !HOME_EXCLUDED.has(g.gameSlug));
     // Only games that open today: a built-in game taken out of the catalogue
     // or a studio game taken down can still have a curation row.
     const games = await gameLookup();

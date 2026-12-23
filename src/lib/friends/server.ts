@@ -10,6 +10,8 @@
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
+import { vnDay } from '@/src/lib/player/ids';
+import { liveStreak } from '@/src/lib/player/streak';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import {
     INVITE_MAX_USES,
@@ -301,7 +303,7 @@ export async function groupBoard(groupId: string, playerId: string, givenBy?: Ma
     const since = vnWeekStart();
     const [xp, progress, pins] = await Promise.all([
         prisma.xpLedgerEntry.groupBy({ by: ['playerId'], where: { playerId: { in: ids }, createdAt: { gte: since } }, _sum: { xp: true } }),
-        prisma.playerProgress.findMany({ where: { playerId: { in: ids } }, select: { playerId: true, currentStreak: true } }),
+        prisma.playerProgress.findMany({ where: { playerId: { in: ids } }, select: { playerId: true, currentStreak: true, lastActiveDay: true } }),
         prisma.playerGameStat.findMany({
             where: { playerId: { in: ids }, pinned: true, bestScore: { not: null } },
             orderBy: { bestScoreAt: 'desc' },
@@ -309,7 +311,7 @@ export async function groupBoard(groupId: string, playerId: string, givenBy?: Ma
         }),
     ]);
     const xpBy = new Map(xp.map((r) => [r.playerId as string, r._sum.xp ?? 0]));
-    const streakBy = new Map(progress.map((r) => [r.playerId, r.currentStreak]));
+    const streakBy = new Map(progress.map((r) => [r.playerId, liveStreak(r.currentStreak, r.lastActiveDay, vnDay())]));
     const pinBy = new Map<string, { gameSlug: string; bestScore: bigint | null }>();
     for (const p of pins) if (!pinBy.has(p.playerId)) pinBy.set(p.playerId, p);
 

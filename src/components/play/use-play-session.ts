@@ -138,14 +138,17 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     );
 
     // Play time: sampled while visible + focused (a click into the game frame
-    // keeps document.hasFocus() true), never while the result card is open.
+    // keeps document.hasFocus() true), not while the result card is read.
     useEffect(() => {
         const c = new PlayClock();
         clock.current = c;
         sdkSeen.current = false;
         setManual(false);
         const timer = window.setInterval(() => {
-            const active = pageActive() && !resultOpen.current && !halted.current;
+            // The light card (doc 49 §3) leaves the game in reach: a game without the SDK says nothing
+            // when the player goes on, so a tap into its frame is what tells play from reading the card.
+            const playingOn = !sdkSeen.current && frameRef.current !== null && document.activeElement === frameRef.current;
+            const active = pageActive() && (!resultOpen.current || playingOn) && !halted.current;
             if (c.sample(Date.now(), active)) writePlayTime(0);
             if (!sdkSeen.current && !resultOpen.current && c.msSinceRound >= MANUAL_ROUND_AFTER_MS) setManual(true);
         }, PLAY_SAMPLE_MS);
@@ -175,7 +178,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void record?.({ kind: 'play', type: 'PLAY_TIME', gameSlug, durationMs: ms });
             }
         };
-    }, [gameSlug, record, writePlayTime]);
+    }, [gameSlug, record, writePlayTime, frameRef]);
 
     const finishRound = useCallback<PlaySession['finishRound']>(
         async (score) => {
@@ -311,6 +314,9 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             sdkSeen.current = true;
             setManual(false);
             if (msg.type === 'round_start') {
+                // Restarted inside the game with the light card still up: this round, its score and its
+                // time (D3 limits) count like any other. The card stays until the next one replaces it.
+                resultOpen.current = false;
                 void record?.({ kind: 'play', type: 'ROUND_START', gameSlug });
             } else {
                 void finishRound(msg.score);

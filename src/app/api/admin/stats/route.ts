@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { vnDay } from '@/src/lib/player/ids';
 import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { auth } from '@/src/lib/auth/authConfig';
 
@@ -22,9 +23,8 @@ export async function GET() {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Get current date and first day of current month
-    const now = new Date();
-    const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    // The first of this month, 00:00 in Vietnam, as every other report counts.
+    const firstDayOfMonth = new Date(`${vnDay().slice(0, 7)}-01T00:00:00+07:00`);
 
     // Get all statistics in parallel
     const [

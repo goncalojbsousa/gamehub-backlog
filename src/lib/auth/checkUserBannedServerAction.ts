@@ -8,12 +8,12 @@ export async function checkUserBanned() {
   try {
     const session = await auth();
     
-    if (!session?.user?.email) {
+    if (!session?.user?.id) {
       return { isBanned: false, error: 'Not authenticated' };
     }
 
     const user = await prisma.user.findUnique({
-      where: { email: session.user.email },
+      where: { id: session.user.id },
       select: { isBanned: true }
     });
 
