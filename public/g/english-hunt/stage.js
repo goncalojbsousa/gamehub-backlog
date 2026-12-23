@@ -3,8 +3,8 @@
     'use strict';
     var node = typeof module !== 'undefined' && module.exports, A = node ? require('./art.js') : root.HuntArt, D = node ? require('./scenes.js') : root.HuntScenes;
 
-    /** A tall screen pulls the tall picture apart: the wall stays, the middle row goes down by half of `extra`, the front row by all of it. */
-    function down(scene, form, y, extra) { return form !== 'p' || !extra ? y : y + (y <= (scene.id === 'beach' ? 0 : 340) ? 0 : y < 830 ? extra / 2 : extra); }
+    /** A tall screen pulls the tall picture apart: the wall stays, the middle row goes down by half of `extra`, the front row by all of it. The market's stall is tall already, so it stays near the top. */
+    function down(scene, form, y, extra) { return form !== 'p' || !extra ? y : y + extra * (y <= (scene.id === 'beach' ? 0 : 340) ? 0 : scene.id === 'market' && y < 700 ? 0.1 : y < 830 ? 0.5 : 1); }
     /** Every thing of a picture in drawing order: { id, art, look, k, x, y, w, h, big, how, slot, cut }. at: { slot: item }; cut: how much of its foot is hidden in a box or bowl. */
     function things(scene, at, form, extra) {
         var list = [], big = {};
