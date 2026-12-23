@@ -36,10 +36,10 @@ after(async () => {
     await db?.close();
 });
 
-async function account(username: string, name: string | null): Promise<{ userId: string; playerId: string }> {
+async function account(username: string, name: string | null, birthYear: number | null = 1990): Promise<{ userId: string; playerId: string }> {
     const userId = randomUUID();
     const playerId = randomUUID();
-    await db.query(`insert into "User"(id, name, email, username) values ($1, $2, $3, $4)`, [userId, name, `${userId}@example.com`, username]);
+    await db.query(`insert into "User"(id, name, email, username, "birthYear") values ($1, $2, $3, $4, $5)`, [userId, name, `${userId}@example.com`, username, birthYear]);
     await db.query(`insert into "Player"(id, status, "userId", "linkedAt") values ($1, 'LINKED', $2, now())`, [playerId, userId]);
     return { userId, playerId };
 }
@@ -60,8 +60,8 @@ const round = (playerId: string, daysAgo = 0) => event(playerId, { kind: 'play',
 
 test('a share link shows the chosen nickname, never the email an old account was named after', async () => {
     const { createShareLink, readShare } = await import('../../src/lib/share/server');
-    const share = async (username: string, name: string | null) => {
-        const { playerId } = await account(username, name);
+    const share = async (username: string, name: string | null, birthYear: number | null = 1990) => {
+        const { playerId } = await account(username, name, birthYear);
         const code = randomUUID().replace(/-/g, '').slice(0, 10);
         assert.equal((await createShareLink(playerId, { code, kind: 'GAME', channel: 'zalo', gameSlug: 'g9k-2048' })).ok, true);
         return (await readShare(code))?.nickname;
@@ -69,6 +69,9 @@ test('a share link shows the chosen nickname, never the email an old account was
     assert.equal(await share('be.lan@gmail.com', null), null);
     assert.equal(await share('tran-thi-lan', 'Trần Thị Lan'), null);
     assert.equal(await share('SaoBang_9', 'Trần Thị Lan'), 'SaoBang_9');
+    // V-21: under 18, or no birth year yet: no name, as on the board.
+    assert.equal(await share('BeSao_9', null, new Date().getFullYear() - 12), null);
+    assert.equal(await share('ChuaRo_9', null, null), null);
 });
 
 test('half an emoji in one event no longer blocks the outbox', async () => {
@@ -129,8 +132,7 @@ test('a guess stays right, and its frame stays, long after the event', async () 
     assert.equal((await awardedGroups([g], new Date('2027-06-01T00:00:00Z'))).has(g), true, 'still there months later');
 });
 
-// Known, waiting for a migration (report: H-2, H-3). `todo` keeps the suite green and turns up when fixed.
-test('merging a guest pays "first time in this game" once', { todo: 'cần migration (báo cáo, H-2)' }, async () => {
+test('merging a guest pays "first time in this game" once', async () => {
     const { userId, playerId } = await account('MergeOne', null);
     const g = await guest();
     for (const p of [playerId, g]) await ingest(p, [event(p, { kind: 'play', type: 'GAME_LOAD', gameSlug: 'g9k-2048' })]);
@@ -139,10 +141,59 @@ test('merging a guest pays "first time in this game" once', { todo: 'cần migra
     assert.equal(xp, 5);
 });
 
-test('a 7-day streak pays once, also when an older day syncs later', { todo: 'cần migration (báo cáo, H-3)' }, async () => {
+test('a 7-day streak pays once, also when an older day syncs later', async () => {
     const id = await guest();
     await ingest(id, [6, 5, 4, 3, 2, 1, 0].map((d) => round(id, d)));
     await ingest(id, [round(id, 7)]);
     const n = (await db.query<{ n: number }>(`select count(*)::int n from "XpLedgerEntry" where "playerId" = $1 and "eventType" = 'STREAK_MILESTONE'`, [id])).rows[0].n;
     assert.equal(n, 1);
+});
+
+test('a phone set back a day files its play under today; a late offline batch keeps its own days', async () => {
+    const { correctSkew } = await import('../../src/lib/player/skew');
+    const id = await guest();
+    const DAY = 86_400_000;
+    const days = async () =>
+        (await db.query<{ ago: number; ms: number }>(`select (now() at time zone 'Asia/Ho_Chi_Minh')::date - day ago, "playMs"::int ms from "PlayerDay" where "playerId" = $1 order by 1`, [id])).rows.map((r) => [r.ago, r.ms]);
+    const play = (daysAgo: number) => event(id, { kind: 'play', type: 'PLAY_TIME', gameSlug: 'g9k-2048', durationMs: 60_000 }, daysAgo);
+    await ingest(id, correctSkew([play(1)], new Date(Date.now() - DAY).toISOString()));
+    assert.deepEqual(await days(), [[0, 60_000]]);
+    await ingest(id, correctSkew([play(20)], new Date().toISOString()));
+    assert.deepEqual(await days(), [[0, 60_000], [20, 60_000]]);
+});
+
+test('the one-time rename: emails and real names become neutral, chosen names stay, running it twice changes nothing', async () => {
+    const { readFileSync } = await import('node:fs');
+    const sql = readFileSync('prisma/migrations/20270126090000_logic_audit_fixes/migration.sql', 'utf8');
+    const NEUTRAL = /^player-[a-z0-9]{8}$/;
+    const made: [string, string, string | null][] = [
+        ['email', 'le.an+1@gmail.com', null],
+        ['empty', '', '李小龙'],
+        ['name', 'nguyen-van-an', 'Nguyễn Văn An'],
+        ['name with a number', 'dang-thi-hoa12', 'Đặng Thị Hoà'],
+        ['accents of every kind', 'to-uyen-nhi-ky-duyen', 'Tố Uyên  Nhị Kỳ Duyên'],
+        ['decomposed letters', 'pham-duc', 'Phạm Đức'.normalize('NFD')],
+        ['french', 'francois-noel', 'François Noël'],
+    ];
+    const kept: [string, string, string | null][] = [
+        ['chosen', 'SaoBang_99', 'Nguyễn Văn An'],
+        ['no name', 'be-sao', null],
+        ['starts like the name, goes on', 'an-pro', 'An'],
+        ['chosen in the settings though it is the name', 'tran-binh', 'Trần Bình'],
+        ['already neutral', 'player-abcd2345', 'Player'],
+    ];
+    const ids = new Map<string, string>();
+    for (const [what, username, name] of [...made, ...kept]) ids.set(what, (await account(username, name)).userId);
+    await db.query(`insert into "UserLog"(action, "userId", "oldValue", "newValue") values ('USERNAME_CHANGE', $1, 'x', 'tran-binh')`, [ids.get('chosen in the settings though it is the name')]);
+    const now = async (what: string) => (await db.query<{ u: string }>(`select username u from "User" where id = $1`, [ids.get(what)])).rows[0].u;
+    await db.exec(sql);
+    const first = new Map<string, string>();
+    for (const [what] of made) {
+        first.set(what, await now(what));
+        assert.match(first.get(what)!, NEUTRAL, what);
+    }
+    assert.equal(new Set(first.values()).size, made.length);
+    for (const [what, username] of kept) assert.equal(await now(what), username, what);
+    await db.exec(sql);
+    for (const [what] of made) assert.equal(await now(what), first.get(what), what);
 });

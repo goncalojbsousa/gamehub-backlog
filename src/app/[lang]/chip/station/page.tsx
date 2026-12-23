@@ -1,6 +1,7 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
 import { ChipTabs } from '@/src/components/chip/chip-tabs';
+import { publicEvents } from '@/src/lib/astro/challenge';
 import { eventsAround } from '@/src/lib/astro/events';
 import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { StationView } from './station-view';
@@ -14,10 +15,9 @@ export const generateMetadata = metadataFor((locale) => seoMetadata('chipStation
 export default function StationPage() {
     const now = Date.now();
     // Real events worked out from the JPL elements (src/lib/astro); three, so an open page never runs out.
-    const sky = eventsAround(new Date(now))
-        .filter((e) => Date.parse(e.at) >= now)
+    const sky = publicEvents(eventsAround(new Date(now)).filter((e) => Date.parse(e.at) >= now), new Date(now))
         .slice(0, 3)
-        .map(({ id, kind, planets, at }) => ({ id, kind, planets, at }));
+        .map(({ id, kind, planets, at, week }) => ({ id, kind, planets, at, week }));
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />

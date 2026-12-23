@@ -6726,6 +6726,10 @@ const ja: Catalogue = {
         "Chip のぴったり切り分け",
     "owngame.g9k-animal-guess.title":
         "Chip のどうぶつ当て",
+    "owngame.g9k-music-hall.title":
+        "Chipの音楽会",
+    "edu.subject.music":
+        "音楽",
     "owngame.g9k-earth-pin.title":
         "Chip の地球ピン",
     "edu.subject.geography":

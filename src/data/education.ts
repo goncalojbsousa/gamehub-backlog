@@ -5,7 +5,7 @@
  * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
  * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
  */
-export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math', 'geography'] as const;
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math', 'music', 'geography'] as const;
 export type EduSubject = (typeof EDU_SUBJECTS)[number];
 
 export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
@@ -20,6 +20,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
         'g9k-fair-slice', 'g9k-tinh-nham', 'g9k-sudoku', 'g9k-2048', 'g9k-o-an-quan',
         'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', 'math-fight-club', 'kobadoo-numbers', 'daily-sudoku', 'daily-mini-sudoku',
     ],
+    // Folk songs on Vietnamese instruments; mixing the parts of a band; jumping on the beat.
+    music: ['g9k-music-hall', 'robot-band', 'jump-in-rhythm-to-the-hit-cat-disco'],
     // Real places, climates and animals on a world map (doc 106); flags of countries.
     geography: ['g9k-earth-pin', 'kobadoo-flags', 'flags-maniac'],
 };

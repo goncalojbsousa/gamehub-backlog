@@ -129,3 +129,24 @@ Gộp vào một migration:
 Test mới: `tests/player/logic-audit.test.ts`, `tests/player/logic-audit-db.test.ts` (PGlite), `tests/mobile/logic-audit.test.mjs` (Playwright; cả ba bài đỏ trên bản cũ).
 
 Các lỗi sau chỉ xác nhận bằng cách đọc mã, chưa tái hiện bằng máy: N-2, V-9, V-14, V-17, V-18, V-19, V-21, H-4 tới H-10, H-12 tới H-15. Các lỗi còn lại đã tái hiện bằng test, script hoặc yêu cầu thật.
+
+## 9. Cập nhật: các mục chủ dự án duyệt ngày 23/12/2026
+
+Các bảng ở trên giữ nguyên trạng thái lúc soát. Sau khi duyệt, nhánh `claude/logic-audit-followup` làm tiếp:
+
+| Mục | Đã làm |
+|---|---|
+| V-13 | Máy gửi `sentAt`, máy chủ bù độ lệch giờ. Còn hở: lùi giờ khi mất mạng rồi chỉnh lại đúng trước khi gửi |
+| V-15 | Trước hạn chót chỉ công bố tuần. Hạn chót lần này đổi từ 13:29 ngày 15/02 sang 00:00 ngày 13/02/2027, vì hạn cũ suy ra được đáp án |
+| V-16 | Migration `20270126090000`: 06/02 là Ô ăn quan, 08/02 là Chip Taxi xếp xe |
+| V-17 | Gỡ 9 game trong code và migration `20270126090000`; bộ lọc thêm từ khoá |
+| V-21 | Link chia sẻ, thách đấu, tổng kết không hiện tên người dưới 18 hoặc chưa khai năm sinh |
+| N-1 | Migration `20270126090000` đổi một lần tên cũ là email hoặc tên thật |
+| V-20 | Migration `20270126090000` |
+| H-2, H-3 | Migration `20270126090000` |
+| H-16 | Migration `20270126090000` |
+| V-18 | Làm ở PR riêng vì có giao diện |
+
+**Migration `20270126090000_logic_audit_fixes` chưa áp lên Supabase.** Một file, áp một lần sau khi chủ dự án duyệt SQL. Tên theo dãy `2027…` đang có, vì `20270108090000` và `20270118090000` định nghĩa hai hàm mà file này sửa: đặt tên sớm hơn thì khi dựng lại database, bản cũ đè lên bản sửa.
+
+Không giữ chuyển hướng từ `/user/<tên cũ>`: ai biết email của một người sẽ tìm ra được tài khoản của họ.

@@ -233,6 +233,12 @@
         "fps": 60,
         "slow": 0
     },
+    "g9k-music-hall": {
+        "kb": 140,
+        "webgl": false,
+        "fps": 25,
+        "slow": 16
+    },
     "g9k-earth-pin": {
         "kb": 589,
         "webgl": false,

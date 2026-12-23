@@ -6726,6 +6726,10 @@ const fr: Catalogue = {
         "Chip et les parts égales",
     "owngame.g9k-animal-guess.title":
         "Chip devine l'animal",
+    "owngame.g9k-music-hall.title":
+        "Le concert de Chip",
+    "edu.subject.music":
+        "Musique",
     "owngame.g9k-earth-pin.title":
         "Chip épingle la planète",
     "edu.subject.geography":
