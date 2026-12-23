@@ -123,8 +123,10 @@ async function sharePage(browser, phone, at) {
         window.open = () => ((window.__opening = true), setTimeout(() => (window.__opening = false), 50), { location: { set href(to) { window.__opened = to; } }, close() {} });
     });
     await page.route('**/api/player/**', (r) => {
-        if (r.request().url().endsWith('/sync')) events.push(...(r.request().postDataJSON()?.events ?? []));
-        return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+        if (!r.request().url().endsWith('/sync')) return r.fulfill({ json: {} });
+        const got = r.request().postDataJSON()?.events ?? [];
+        events.push(...got);
+        return r.fulfill({ json: { accepted: got.map((e) => e.clientEventId), rejected: [] } }); // else they are sent again
     });
     await page.route('**/api/player/me', noProgress);
     await page.route('**/api/share', (r) => {
@@ -202,7 +204,8 @@ for (const engine of ENGINES) {
                 await sheet.getByText('Đã sao chép link.', { exact: true }).waitFor();
                 assert.doesNotMatch(await page.evaluate(() => window.__copied.at(-1)), /Mình vừa đọc/);
 
-                await page.waitForFunction(() => new Promise((r) => setTimeout(() => r(true), 4000)));
+                // Events leave together a few seconds after the last one, later on a slow machine: wait for that last one.
+                for (let i = 0; i < 80 && events.filter((e) => e.name === 'share_click').length < 5; i++) await page.waitForTimeout(250);
                 const named = (name) => events.filter((e) => e.name === name).map((e) => e.props);
                 assert.deepEqual(named('share_template_select').map((x) => [x.template, x.article]), [[2, 'heart-beat-guide']]);
                 assert.deepEqual(named('share_template_copy').map((x) => [x.template, x.article, x.channel]), ['copy', 'facebook', 'zalo'].map((c) => [2, 'heart-beat-guide', c]));
