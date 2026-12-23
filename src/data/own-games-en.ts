@@ -10,7 +10,7 @@ import type { PlayComboGame } from './playcombo';
  */
 export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-lat-the': 'Flip two matching cards to score, over 3 boards. The fewer wrong flips and the faster you are, the higher your score.',
-    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds.',
+    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds. Two people can also play on one device, each at their own level.',
     'g9k-2048': 'Swipe to slide the tiles; two equal tiles merge into one. Think a few moves ahead to go beyond 2048.',
     'g9k-cham-nhanh': 'Tap the green circles fast and avoid the red squares for 45 seconds. The quicker your reactions, the more points you get.',
     'g9k-xe-ui-tuyet': 'Drive a plow on a 3D snow planet: clear as much snow as you can in 3 minutes, throw snowballs to beat the boss and upgrade your plow. Play alone or with up to 4 friends.',
