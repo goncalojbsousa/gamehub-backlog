@@ -54,6 +54,7 @@ const APPROVED = new Set(
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
+    two players
     fair slice sheet
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines

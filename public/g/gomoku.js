@@ -1,4 +1,4 @@
-/* Cờ caro đấu với máy: 5 quân liên tiếp thắng. Viết mới cho Game9K. */
+/* Cờ caro: 5 quân liên tiếp thắng. Đấu với máy, hoặc 2 người cùng máy thay lượt (two-players.js). Viết mới cho Game9K. */
 (function () {
     'use strict';
     var $ = function (id) { return document.getElementById(id); };
@@ -10,6 +10,22 @@
     ];
     var level = 0, NC = 15, NR = 15, tally = [[0, 0], [0, 0], [0, 0]], log = [], round, b, turn, moves, last, winLine, cursor, showCursor = false, cell = 24, windows = [];
     var canvas = $('board'), ctx = canvas.getContext('2d');
+
+    var HELP = [
+        T('Xếp 5 dấu X liền nhau (ngang, dọc hoặc chéo) trước máy. Thắng càng nhanh, càng nhiều điểm.',
+            'Get five X in a row (any direction) before the computer. Faster wins score more.'),
+        T('Hai bạn thay nhau đặt X và O. Ai xếp được 5 dấu liền nhau trước thì thắng.',
+            'Take turns placing X and O. The first to get five in a row wins.'),
+    ];
+    var HINT = T('Nhớ chặn khi máy có 3 dấu liền nhau.', 'Block the computer when it has three in a row.');
+    var duo = TwoPlayers({ icons: ['X', 'O'], help: HELP, onMode: function (on) {
+        $('bonusCard').hidden = on;
+        $('stop').textContent = on ? T('Dừng ván', 'Stop game') : T('Kết thúc lượt', 'End round');
+        $('sb2').textContent = on ? T('Số ván thắng', 'Games won') : T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
+    } });
+    /** Người đang được đặt dấu: chơi với máy thì chỉ X, chơi 2 người thì cả X lẫn O. */
+    function canPlay() { return duo.on ? turn === X || turn === O : turn === X; }
+    function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
 
     $('l1').textContent = T('Mức', 'Level');
     $('l2').textContent = T('Nước của bạn', 'Your moves');
@@ -227,7 +243,7 @@
             ctx.fillStyle = b[last] === X ? 'rgba(225,29,72,.10)' : 'rgba(37,99,235,.12)';
             ctx.fillRect((last % NC) * cell + 1.5, ((last / NC) | 0) * cell + 1.5, cell - 2, cell - 2);
         }
-        if (turn === X && moves === 0 && round.playing()) { // gợi ý lượt đầu: ô giữa nhấp nháy
+        if (canPlay() && moves === 0 && round.playing()) { // gợi ý lượt đầu: ô giữa nhấp nháy
             var mc = ((NC / 2) | 0), mr = ((NR / 2) | 0), pulse = 0.5 + 0.5 * Math.sin(now / 250);
             ctx.strokeStyle = 'rgba(245,158,11,' + (0.4 + 0.5 * pulse) + ')'; ctx.lineWidth = 3;
             ctx.strokeRect(mc * cell + 2, mr * cell + 2, cell - 3, cell - 3);
@@ -239,7 +255,7 @@
             if (p < 1) live = true; else delete anims[i];
             mark(i, b[i], p, 1);
         }
-        if (hover >= 0 && !b[hover] && turn === X && round.playing()) mark(hover, X, 1, 0.22);
+        if (hover >= 0 && !b[hover] && canPlay() && round.playing()) mark(hover, turn, 1, 0.22);
         if (win.length) {
             var q = Math.min(1, (now - winAt) / 500), a = win[0], z = win[win.length - 1];
             var ax = (a % NC + 0.5) * cell, ay = (((a / NC) | 0) + 0.5) * cell, zx = (z % NC + 0.5) * cell, zy = (((z / NC) | 0) + 0.5) * cell;
@@ -251,13 +267,25 @@
             win.forEach(function (j) { mark(j, b[j], 1, 1); });
             if (q < 1) live = true;
         }
-        if (showCursor && cursor !== null && turn === X) {
+        if (showCursor && cursor !== null && canPlay()) {
             ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.5;
             ctx.strokeRect((cursor % NC) * cell + 2, ((cursor / NC) | 0) * cell + 2, cell - 3, cell - 3);
         }
         if (live) request();
     }
+    function recent() {
+        $('recent').innerHTML = log.slice(-5).reverse().map(function (m) {
+            return '<li><span class="' + (m.w === X ? 'x">X' : 'o">O') + '</span><span>' + String.fromCharCode(65 + m.i % NC) + (((m.i / NC) | 0) + 1) + '</span></li>';
+        }).join('');
+    }
     function hud() {
+        recent();
+        if (duo.on) {
+            duo.turn(turn ? turn - 1 : -1);
+            var w = duo.wins();
+            $('tally').innerHTML = duo.names.map(function (n, k) { return '<div' + (turn === k + 1 ? ' class="cur"' : '') + '><span>' + (k ? 'O' : 'X') + ' · ' + n + '</span><span>' + w[k] + '</span></div>'; }).join('');
+            return;
+        }
         $('lvl').textContent = LEVELS[level].name;
         $('moves').textContent = moves;
         $('turn').textContent = turn === X ? T('Bạn (X)', 'You (X)') : turn === O ? T('Máy (O)', 'CPU (O)') : '-';
@@ -267,9 +295,6 @@
         $('bonus').textContent = turn ? num(bonus) : '-';
         $('bonusNote').textContent = T('Mức ', 'Level ') + LEVELS[level].name + ': ' + num(LEVELS[level].base) + T(' + 20 mỗi nước dưới 60', ' + 20 per move under 60');
         $('tally').innerHTML = LEVELS.map(function (l, k) { return '<div' + (k === level ? ' class="cur"' : '') + '><span>' + l.name + '</span><span>' + tally[k][0] + ' – ' + tally[k][1] + '</span></div>'; }).join('');
-        $('recent').innerHTML = log.slice(-5).reverse().map(function (m) {
-            return '<li><span class="' + (m.w === X ? 'x">X' : 'o">O') + '</span><span>' + String.fromCharCode(65 + m.i % NC) + (((m.i / NC) | 0) + 1) + '</span></li>';
-        }).join('');
     }
     function cellPoint(i) {
         var box = canvas.getBoundingClientRect();
@@ -277,8 +302,19 @@
     }
 
     // ─── Ván ─────────────────────────────────────────────────────────────────
+    /** Ván 2 người: không gửi điểm, nên không có kỷ lục và không lên bảng xếp hạng. */
+    function finishDuo(result) {
+        var who = result === 'win' ? 0 : result === 'lose' ? 1 : -1, end = result === 'quit' ? duo.stopped() : duo.done(who);
+        hud();
+        if (winLine) winAt = performance.now();
+        draw();
+        if (who >= 0) { FX.confetti(); FX.sound('win'); var p = cellPoint(winLine[2]); FX.burst(p[0], p[1], '#fbbf24', 24); }
+        else if (result === 'draw') FX.sound('good');
+        setTimeout(function () { round.end(undefined, end); addLevels(); }, result === 'quit' ? 0 : 1200);
+    }
     function finish(result) {
-        turn = 0; hover = -1;
+        turn = 0; hover = -1; say('');
+        if (duo.on) return finishDuo(result);
         if (result === 'win') tally[level][0]++; else if (result !== 'draw') tally[level][1]++;
         hud();
         if (winLine) winAt = performance.now();
@@ -296,11 +332,11 @@
     function place(i, who) {
         b[i] = who; last = i; anims[i] = performance.now(); log.push({ w: who, i: i });
         FX.sound(who === X ? 'tap' : 'drop');
-        if (who === X) { moves++; if (moves === 1) $('msg').textContent = ''; }
+        if (who === X || duo.on) { moves++; if (moves === 1) say(''); }
         if (five(i, who)) { winLine = fiveCells(i, who); return finish(who === X ? 'win' : 'lose'); }
         if (b.indexOf(0) < 0) return finish('draw');
         turn = 3 - who; hud(); draw();
-        if (turn === O) {
+        if (turn === O && !duo.on) {
             $('msg').textContent = T('Máy đang nghĩ…', 'Thinking…');
             setTimeout(function () {
                 if (!round.playing() || turn !== O) return;
@@ -311,9 +347,9 @@
         }
     }
     function play(i) {
-        if (!round.playing() || turn !== X || i < 0) return;
+        if (!round.playing() || !canPlay() || i < 0) return;
         if (b[i]) { FX.shake(canvas); FX.sound('bad'); return; }
-        place(i, X);
+        place(i, turn);
     }
     canvas.addEventListener('pointerup', function (e) {
         var box = canvas.getBoundingClientRect();
@@ -341,11 +377,11 @@
             e.preventDefault(); showCursor = true; play(cursor);
         }
     });
-    $('stop').onclick = function () { if (round.playing()) finish('quit'); };
+    duo.stop($('stop'), function () { if (round.playing() && turn) finish('quit'); });
     addEventListener('resize', function () { if (b) layout(); });
 
     function addLevels(first) {
-        var cover = document.querySelector('.cover'), go = cover.querySelector('.go');
+        var cover = document.querySelector('.cover');
         var box = document.createElement('div');
         box.className = 'levels';
         LEVELS.forEach(function (l, k) {
@@ -358,7 +394,7 @@
             };
             box.appendChild(btn);
         });
-        cover.insertBefore(box, go);
+        duo.setup(box);
         if (first) {
             var demo = document.createElement('div');
             demo.className = 'demo'; demo.setAttribute('aria-hidden', 'true');
@@ -369,23 +405,24 @@
 
     // Khoảnh khắc Game9K: the board as letters ('x' you, 'o' the computer), drawn again on the card (no picture).
     if (window.G9K && G9K.scene) G9K.scene(function () {
-        if (!b || !moves) return null;
+        if (!b || !moves || duo.on) return null; // thẻ ghi 'x' là bạn, 'o' là máy: ván 2 người không có thẻ này
         var s = '';
         for (var i = 0; i < b.length; i++) s += b[i] === X ? 'x' : b[i] === O ? 'o' : '.';
         return winLine && winLine.length ? { c: NC, r: NR, b: s, w: winLine.slice(0, 9) } : { c: NC, r: NR, b: s };
     });
     round = Round({
         title: T('Cờ caro', 'Gomoku'),
-        help: T('Xếp 5 dấu X liền nhau (ngang, dọc hoặc chéo) trước máy. Thắng càng nhanh, càng nhiều điểm.',
-            'Get five X in a row (any direction) before the computer. Faster wins score more.'),
-        chip: { hint: T('Nhớ chặn khi máy có 3 dấu liền nhau.', 'Block the computer when it has three in a row.') },
+        help: HELP[0],
+        chip: { hint: HINT },
         start: function () {
+            duo.begin();
+            this.chip.hint = duo.on ? '' : HINT; // lời nhắc nói về máy: ván 2 người không hiện
             pickSize();
-            b = new Int8Array(NC * NR); moves = 0; last = -1; winLine = null; turn = X;
+            b = new Int8Array(NC * NR); moves = 0; last = -1; winLine = null; turn = duo.on ? duo.starter + 1 : X;
             cursor = ((NR / 2) | 0) * NC + ((NC / 2) | 0); showCursor = false;
             anims = {}; hover = -1; winAt = 0; log = [];
-            $('msg').textContent = T('Chạm một ô để đặt X', 'Tap a square to place X');
             hud(); layout();
+            say(turn === O ? T('Chạm một ô để đặt O', 'Tap a square to place O') : T('Chạm một ô để đặt X', 'Tap a square to place X'));
             canvas.focus({ preventScroll: true });
         },
     });

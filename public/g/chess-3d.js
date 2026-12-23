@@ -1,5 +1,5 @@
 /*
- * Cờ vua 3D đấu với máy. Viết mới cho Game9K: quân cờ đá dựng bằng code (không
+ * Cờ vua 3D đấu với máy, hoặc 2 người cùng máy thay lượt (two-players.js). Viết mới cho Game9K: quân cờ đá dựng bằng code (không
  * tải mô hình), bàn cờ dưới trời sao, quân bị ăn vỡ thành mảnh đá.
  * Tệp này là luật ván và giao diện. Luật cờ và máy chơi ở chess-core.js, cảnh 3D ở
  * chess-3d-scene.js, bàn 2D ở chess-board-2d.js (dùng chung với Cờ vua Thang Đấu).
@@ -18,6 +18,32 @@
     var myMoves = 0, moveLog = [], cursor = 12, showCursor = false;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+
+    var HELP = [
+        T('Bạn cầm quân trắng. Chạm một quân rồi chạm ô sáng để đi. Chiếu hết vua đen để thắng; thắng càng nhanh, điểm càng cao. Kéo để xoay bàn 3D; máy yếu thì chọn Bàn 2D.',
+            'You play White. Tap a piece, then a glowing square. Checkmate the black king to win; faster wins score more. Drag to turn the 3D board; on a slow device pick the 2D board.'),
+        T('Hai bạn thay nhau đi, quân trắng đi trước. Ngồi cạnh nhau thì bàn tự xoay về phía người đang đi. Chiếu hết vua bên kia để thắng.',
+            'Take turns, White first. Side by side, the board turns to the player to move. Checkmate the other king to win.'),
+    ];
+    var spin = true; // ngồi cạnh nhau: bàn tự xoay theo lượt, tắt được
+    var duo = TwoPlayers({ icons: ['♚\uFE0E', '♚\uFE0E'], help: HELP, onMode: function (on) {
+        $('stop').textContent = on ? T('Dừng ván', 'Stop game') : T('Xin thua', 'Resign');
+        $('sb1').textContent = on ? T('Số ván thắng', 'Games won') : T('Tỉ số phiên này (Bạn – Máy)', 'This session (You – CPU)');
+        $('spin').hidden = !on || duo.face();
+        spinText();
+    } });
+    function spinText() { $('spin').textContent = spin ? T('Tự xoay: bật', 'Auto-turn: on') : T('Tự xoay: tắt', 'Auto-turn: off'); $('spin').setAttribute('aria-pressed', String(spin)); }
+    /** Người cầm quân màu này (1 trắng, -1 đen). Người đi trước ván này cầm trắng. */
+    function seatOf(color) { return color === 1 ? duo.starter : 1 - duo.starter; }
+    /** Quân đang được đi: chơi với máy thì chỉ trắng, chơi 2 người thì cả hai. */
+    function canPlay() { return duo.on || s.turn === 1; }
+    function say(text) { $('msg').textContent = text; if (duo.on) duo.say(text); }
+    /** Đặt bàn cho ván 2 người: đối diện thì đứng yên, người 1 ở dưới; cạnh nhau thì xoay theo lượt. */
+    function seatBoard(done) {
+        if (!view) { if (done) done(); return; }
+        var low = !duo.on ? 1 : !duo.face() && spin ? s.turn : seatOf(1) === 0 ? 1 : -1;
+        view.seat(low === -1, duo.face() ? -low : 0, done);
+    }
 
     $('l1').textContent = T('Mức', 'Level');
     $('l2').textContent = T('Nước của bạn', 'Your moves');
@@ -87,7 +113,7 @@
         $('mode').textContent = view.kind === '3d' ? T('Bàn 2D', '2D board') : T('Bàn 3D', '3D board');
         $('mode').setAttribute('aria-label', view.kind === '3d' ? T('Chuyển sang bàn 2D', 'Switch to the 2D board') : T('Chuyển sang bàn 3D', 'Switch to the 3D board'));
         document.body.classList.toggle('flat', view.kind === '2d');
-        if (s) { view.set(s.b); if (selected >= 0) view.lift(selected, 0.14); paint(); }
+        if (s) { view.set(s.b); seatBoard(); if (selected >= 0) view.lift(selected, 0.14); paint(); }
         if (!viewReady) { viewReady = true; G9K.ready(); }
     }
     $('mode').onclick = function () {
@@ -96,6 +122,7 @@
         saveMode(wantMode);
         makeView();
     };
+    $('spin').onclick = function () { spin = !spin; spinText(); if (duo.on && round.playing() && !over) seatBoard(); };
     function paint() {
         if (!view) return;
         var check = s && !over && C.inCheck(s) ? s.k[s.turn === 1 ? 0 : 1] : -1;
@@ -126,7 +153,21 @@
         $('capMe').innerHTML = me + (lead > 0 ? '<em>+' + lead + '</em>' : '');
         $('capCpu').innerHTML = cpu + (lead < 0 ? '<em>+' + -lead + '</em>' : '');
     }
+    function moveList() {
+        var rows = '';
+        for (var i = 0; i < moveLog.length; i += 2) rows += '<li><i>' + (i / 2 + 1) + '.</i><span>' + moveLog[i] + '</span><span>' + (moveLog[i + 1] || '') + '</span></li>';
+        $('log').innerHTML = rows;
+        $('log').scrollTop = 1e6;
+        if (s) captures();
+    }
     function hud() {
+        moveList();
+        if (duo.on) {
+            var who = over ? -1 : seatOf(s.turn), w = duo.wins();
+            duo.turn(who);
+            $('tally').innerHTML = duo.names.map(function (n, k) { return '<div' + (k === who ? ' class="cur"' : '') + '><span>' + n + '</span><span>' + w[k] + '</span></div>'; }).join('');
+            return;
+        }
         $('lvl').textContent = LEVELS[level].name;
         $('moves').textContent = myMoves;
         var mine = s && s.turn === 1 && !over;
@@ -135,16 +176,12 @@
         $('tally').innerHTML = LEVELS.map(function (l, k) {
             return '<div' + (k === level ? ' class="cur"' : '') + '><span>' + l.name + '</span><span>' + tally[k][0] + ' – ' + tally[k][1] + '</span></div>';
         }).join('');
-        var rows = '';
-        for (var i = 0; i < moveLog.length; i += 2) rows += '<li><i>' + (i / 2 + 1) + '.</i><span>' + moveLog[i] + '</span><span>' + (moveLog[i + 1] || '') + '</span></li>';
-        $('log').innerHTML = rows;
-        $('log').scrollTop = 1e6;
-        if (s) captures();
     }
 
     // ─── Đi quân ─────────────────────────────────────────────────────────────
     function doMove(m, byPlayer) {
         busy = true;
+        if (duo.on) say('');
         var before = s.turn, text = C.san(s, m), capSq = m.flag === 1 ? m.to - 8 * before : m.cap ? m.to : -1, capV = capSq >= 0 ? s.b[capSq] : 0;
         C.play(s, m);
         moveLog.push(text);
@@ -162,12 +199,15 @@
             paint();
             var st = C.status(s);
             if (st !== 'play') return finish(st);
-            if (s.turn === -1) cpuTurn();
-            else {
+            if (s.turn === -1 && !duo.on) return cpuTurn();
+            var mine = s;
+            function ready() {
+                if (s !== mine || over || !round.playing()) return; // ván đã dừng trong lúc bàn xoay
                 busy = false;
-                $('msg').textContent = C.inCheck(s) ? T('Chiếu! Hãy cứu vua.', 'Check! Save your king.') : '';
                 hud();
+                say(C.inCheck(s) ? T('Chiếu! Hãy cứu vua.', 'Check! Save your king.') : '');
             }
+            if (duo.on) seatBoard(ready); else ready();
         }, function () {
             // Quân bị ăn: bàn 3D vỡ thành mảnh đá, bàn 2D phồng rồi mờ; cả hai bắn hạt và kêu "cạch".
             var p = view.screenOf(capSq, 0.4);
@@ -202,29 +242,30 @@
         paint();
     }
     function tapSquare(sq) {
-        if (busy || over || !view || !round || !round.playing() || s.turn !== 1 || sq < 0) return;
+        if (busy || over || !view || !round || !round.playing() || !canPlay() || sq < 0) return;
         var to = legal.filter(function (m) { return m.to === sq; });
         if (selected >= 0 && to.length) {
             if (to.length > 1) return askPromotion(to);
             view.lift(selected, 0);
             return doMove(to[0], true);
         }
-        if (s.b[sq] > 0) {
+        if (s.b[sq] * s.turn > 0) {
             if (sq === selected) { view.lift(sq, 0); select(-1); return; }
             select(sq);
-            if (!legal.length) { FX.sound('bad'); FX.shake(viewEl); $('msg').textContent = T('Quân này chưa đi được.', 'This piece cannot move now.'); }
-            else if (myMoves === 0) $('msg').textContent = T('Chạm ô sáng để đi', 'Tap a glowing square');
+            if (!legal.length) { FX.sound('bad'); FX.shake(viewEl); say(T('Quân này chưa đi được.', 'This piece cannot move now.')); }
+            else if (moveLog.length < 2) say(T('Chạm ô sáng để đi', 'Tap a glowing square'));
             return;
         }
         if (selected >= 0) { FX.sound('bad'); view.lift(selected, 0); select(-1); }
     }
     function askPromotion(options) {
         busy = true;
-        var box = $('promoBtns');
+        var box = $('promoBtns'), dark = s.turn === -1;
         box.innerHTML = '';
+        $('promo').classList.toggle('turned', duo.face() && seatOf(s.turn) === 1); // chữ quay về phía người 2
         [C.Q, C.R, C.B, C.N].forEach(function (t) {
             var b = document.createElement('button');
-            b.textContent = GLYPH_W[t];
+            b.textContent = (dark ? GLYPH_B : GLYPH_W)[t];
             b.setAttribute('aria-label', [T('Hậu', 'Queen'), T('Xe', 'Rook'), T('Tượng', 'Bishop'), T('Mã', 'Knight')][[C.Q, C.R, C.B, C.N].indexOf(t)]);
             b.onclick = function () {
                 $('promo').hidden = true;
@@ -261,6 +302,7 @@
         var mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
         if (mv) {
             e.preventDefault();
+            if (duo.on && (!duo.face() && spin ? s.turn === -1 : seatOf(1) === 1)) mv = [-mv[0], -mv[1]]; // bên đen đang ở dưới
             cursor = Math.max(0, Math.min(7, (cursor >> 3) + mv[1])) * 8 + Math.max(0, Math.min(7, (cursor & 7) + mv[0]));
             showCursor = true; paint();
         } else if (e.key === 'Enter' || e.key === ' ') {
@@ -275,8 +317,18 @@
         fifty: T('50 nước không ăn quân, không đi tốt: hoà.', '50 moves without a capture or pawn move: draw.'),
         material: T('Không bên nào còn đủ quân để chiếu hết: hoà.', 'Neither side can checkmate: draw.'),
     };
+    /** Ván 2 người: không gửi điểm, nên không có kỷ lục và không lên bảng xếp hạng. */
+    function finishDuo(st) {
+        var who = st === 'mate' ? seatOf(-s.turn) : -1;
+        var end = st === 'quit' ? duo.stopped() : duo.done(who, who < 0 ? '' : T('Chiếu hết! ', 'Checkmate! ') + duo.names[who] + T(' thắng!', ' wins!'), DRAW_WHY[st]);
+        paint(); hud();
+        if (who >= 0) { FX.confetti(); FX.sound('win'); } else if (st !== 'quit') FX.sound('good');
+        $('msg').textContent = '';
+        setTimeout(function () { round.end(undefined, end); addLevels(); }, st === 'quit' ? 0 : 1400);
+    }
     function finish(st) {
         over = true; busy = true; selected = -1; legal = [];
+        if (duo.on) return finishDuo(st);
         var result = st === 'quit' ? 'quit' : st === 'mate' ? (s.turn === -1 ? 'win' : 'lose') : 'draw';
         if (result === 'win') tally[level][0]++; else if (result !== 'draw') tally[level][1]++;
         paint(); hud();
@@ -293,10 +345,10 @@
             addLevels();
         }, result === 'quit' ? 0 : 1100);
     }
-    $('stop').onclick = function () { if (round.playing() && !over) finish('quit'); };
+    duo.stop($('stop'), function () { if (round.playing() && !over) { $('promo').hidden = true; finish('quit'); } });
 
     function addLevels(first) {
-        var cover = document.querySelector('.cover'), go = cover.querySelector('.go');
+        var cover = document.querySelector('.cover');
         var box = document.createElement('div');
         box.className = 'levels';
         LEVELS.forEach(function (l, k) {
@@ -310,7 +362,7 @@
             };
             box.appendChild(btn);
         });
-        cover.insertBefore(box, go);
+        duo.setup(box);
         if (first) {
             var demo = document.createElement('div');
             demo.className = 'demo'; demo.setAttribute('aria-hidden', 'true');
@@ -321,14 +373,17 @@
 
     round = Round({
         title: T('Cờ vua 3D', 'Chess 3D'),
-        help: T('Bạn cầm quân trắng. Chạm một quân rồi chạm ô sáng để đi. Chiếu hết vua đen để thắng; thắng càng nhanh, điểm càng cao. Kéo để xoay bàn 3D; máy yếu thì chọn Bàn 2D.',
-            'You play White. Tap a piece, then a glowing square. Checkmate the black king to win; faster wins score more. Drag to turn the 3D board; on a slow device pick the 2D board.'),
+        help: HELP[0],
         chip: {}, // chỉ màn chờ và màn kết quả: bàn kín khung, bong bóng sẽ che quân
         start: function () {
             s = C.start(); over = false; busy = false; selected = -1; legal = []; lastMove = null; myMoves = 0; moveLog = [];
-            if (view) { view.resetView(); view.set(s.b); }
+            duo.begin();
+            if (duo.on) { duo.icon(seatOf(1), '#3b3f5c', '#fff7e6'); duo.icon(seatOf(-1), '#f8f1e3', '#141827'); }
+            // Quân mỗi người đã ăn nằm về phía người đó.
+            [['capMe', 1], ['capCpu', -1]].forEach(function (c) { $(c[0]).classList.toggle('far', duo.on ? seatOf(c[1]) === 1 : c[1] === -1); });
+            if (view) { view.resetView(); view.set(s.b); seatBoard(); }
             paint(); hud();
-            $('msg').textContent = T('Chạm một quân trắng để đi', 'Tap a white piece to move');
+            say(T('Chạm một quân trắng để đi', 'Tap a white piece to move'));
             viewEl.focus({ preventScroll: true });
         },
     });
