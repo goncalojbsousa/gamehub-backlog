@@ -6664,6 +6664,8 @@ const zh: Catalogue = {
         "在浏览器中免费玩的教育游戏：人体、化学、生物和数学。无需安装，点开就玩。",
     "edu.chip":
         "教育",
+    "owngame.g9k-winter-bells.title":
+        "Chip 冬夜摇铃",
 };
 
 export default zh;

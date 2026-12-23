@@ -50,7 +50,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
- * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md).
+ * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
+ * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/99-winter-bells.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -388,6 +389,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
     },
+    {
+        id: 'g9k-winter-bells',
+        title: 'Chip Rung Chuông Đêm Đông',
+        url: '/g/winter-bells/index.html',
+        image: '/g/covers/winter-bells.png',
+        description: 'Rung dàn chuông tay đúng nhịp để thắp sáng từng ô cửa trong phố tuyết. Sáu giai điệu quen thuộc, ba mức từ dễ tới khó. Chơi một mình hoặc hai người một máy, mỗi người giữ nửa bộ chuông, cùng rung mới thành bài.',
+        searchEn: 'Music rhythm game with bells, 2 player.',
+        category: 'arcade',
+    },
 ];
 
 /**
@@ -491,6 +501,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
+    'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
 };
 
 /**

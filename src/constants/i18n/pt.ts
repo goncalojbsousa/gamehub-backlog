@@ -6664,6 +6664,8 @@ const pt: Catalogue = {
         "Jogos educativos grátis no navegador: corpo humano, química, biologia e matemática. Sem instalar nada.",
     "edu.chip":
         "Educativos",
+    "owngame.g9k-winter-bells.title":
+        "Chip toca os sinos de inverno",
 };
 
 export default pt;

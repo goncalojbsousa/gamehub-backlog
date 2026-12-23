@@ -6664,6 +6664,8 @@ const ja: Catalogue = {
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
     "edu.chip":
         "学べる",
+    "owngame.g9k-winter-bells.title":
+        "Chip と冬の夜のベル",
 };
 
 export default ja;

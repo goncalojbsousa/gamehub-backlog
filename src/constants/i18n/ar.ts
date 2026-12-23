@@ -6664,6 +6664,8 @@ const ar: Catalogue = {
         "ألعاب تعليمية مجانية في المتصفح: جسم الإنسان والكيمياء والأحياء والرياضيات. بلا تثبيت، العب فورًا.",
     "edu.chip":
         "تعليمية",
+    "owngame.g9k-winter-bells.title":
+        "Chip يقرع أجراس الشتاء",
 };
 
 export default ar;
