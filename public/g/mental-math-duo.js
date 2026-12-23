@@ -102,7 +102,9 @@
         var rows = wide ? 2 : 4, room = half - 62 - 48 - 34 - (stack ? 26 : 50) - (rows - 1) * 8;
         return { stack: stack, facing: facing, wide: wide, key: Math.max(44, Math.min(76, Math.floor(room / rows))) };
     }
-    var here = function () { return layout(innerWidth, innerHeight, navigator.maxTouchPoints > 0); };
+    // iPhone cũ (trước iOS 13) không có maxTouchPoints: hỏi thêm sự kiện chạm và loại con trỏ.
+    var hasTouch = function () { return navigator.maxTouchPoints > 0 || 'ontouchstart' in window || matchMedia('(any-pointer: coarse)').matches; };
+    var here = function () { return layout(innerWidth, innerHeight, hasTouch()); };
 
     window.MathDuo = { LEVELS: LEVELS, problem: problem, decks: decks, Player: Player, press: press, next: next, keyOf: keyOf, heading: heading, praise: praise, layout: layout, setup: setup, play: play, result: result };
 

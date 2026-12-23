@@ -8,6 +8,7 @@ const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, touch: true, cls: 'facing' },
     { name: 'small phone', viewport: { width: 320, height: 568 }, touch: true, cls: 'facing' },
     // A device whose own font is wider than ours: every line of text takes more room.
+    // It also stands for an old iPhone, whose Safari has no maxTouchPoints.
     { name: 'small phone with a wide font', viewport: { width: 320, height: 568 }, touch: true, cls: 'facing', wide: true },
     { name: 'play page frame on a phone', viewport: { width: 357, height: 592 }, touch: true, cls: 'facing' },
     { name: 'phone on its side', viewport: { width: 844, height: 390 }, touch: true, cls: 'side' },
@@ -47,6 +48,7 @@ for (const engine of ENGINES) for (const size of SIZES) for (const locale of siz
             G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); };
             G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); };
         }));
+        if (size.wide) await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'maxTouchPoints', { get: () => undefined }));
         await page.clock.install();
         await page.goto(BASE + '/g/mental-math.html', { waitUntil: 'load' });
         if (size.wide) await page.addStyleTag({ content: 'body { letter-spacing: .05em; }' });
