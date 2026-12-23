@@ -203,6 +203,12 @@
         "fps": 45,
         "slow": 2
     },
+    "g9k-light-city": {
+        "kb": 125,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
     "g9k-cell-patrol": {
         "kb": 116,
         "webgl": false,
@@ -238,6 +244,18 @@
         "webgl": false,
         "fps": 25,
         "slow": 16
+    },
+    "g9k-winter-bells": {
+        "kb": 114,
+        "webgl": false,
+        "fps": 33,
+        "slow": 7
+    },
+    "g9k-english-hunt": {
+        "kb": 363,
+        "webgl": false,
+        "fps": 57,
+        "slow": 0
     },
     "g9k-bridge-builder": {
         "kb": 112,

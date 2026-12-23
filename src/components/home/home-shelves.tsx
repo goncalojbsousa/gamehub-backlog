@@ -38,6 +38,7 @@ import {
 import { useLightDevice } from "@/src/lib/device/use-light-device";
 import { vnDay } from "@/src/lib/player/ids";
 import type { Lobby } from "@/src/lib/shelves/lobby";
+import { HOME_EXCLUDED } from "@/src/lib/shelves/home-excluded";
 import { GameRail } from "./game-rail";
 import dynamic from "next/dynamic";
 
@@ -144,7 +145,8 @@ export function HomeShelves({
     () =>
       recent
         .map((id) => byId.get(id))
-        .filter((g): g is PlayComboGame => Boolean(g))
+        // Rule A2: the player finds a dice game again in /play (recently played), not on the home page.
+        .filter((g): g is PlayComboGame => g !== undefined && !HOME_EXCLUDED.has(g.id))
         .slice(0, CONTINUE_SIZE),
     [recent, byId],
   );

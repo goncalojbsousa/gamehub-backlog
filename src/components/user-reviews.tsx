@@ -10,7 +10,7 @@ import { RatingStars } from '@/src/components/rating-stars';
 import Image from 'next/image';
 import Link from '@/src/components/locale-link';
 import { FiAlertTriangle, FiFileText } from 'react-icons/fi';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 // Simple in-memory cache to persist user reviews state across unmounts (e.g., tab switches)
 const userReviewsCache: Record<string, {

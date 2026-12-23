@@ -5,17 +5,17 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { devices } from 'playwright';
 import { ENGINES, launch, open, phonePage, settle, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const PHONE_390 = { name: 'iPhone 13 (390x844)', device: { ...devices['iPhone 13'], viewport: { width: 390, height: 844 } }, ios: true };
 const SHELF = '[data-testid="updated-for-you"]';
 /**
  * `home` opens the page twice: the second visit cuts short the guest registration (or sync) the first
  * one started, which every page makes, shelf or not. The app catches it, but WebKit reports it as an
- * error "… due to access control checks" (mobile.test.mjs filters the same way). The shelf's own
+ * error "… due to access control checks" (lib/nav-cut.mjs). The shelf's own
  * request, /api/player/updated, is not in the list: an error there still fails the test.
  */
-const cutByNavigation = /localhost:\d+\/api\/player\/(register|sync) due to access control checks/;
-const real = (errors) => errors.filter((m) => !cutByNavigation.test(m));
+const real = (errors) => uncaught(errors, { api: /player\/(register|sync)/ });
 const at = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
 const GAMES = [
     { id: 'g9k-2048', title: 'Ghép số 2048', image: '/g/covers/merge-2048.png', url: '/g/merge-2048.html', category: 'puzzle', liveAt: at(0), note: 'Thêm 5 màn Tết, chơi được hai người', noteEn: '5 new Tet levels, now for two players' },

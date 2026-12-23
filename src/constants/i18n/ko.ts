@@ -6570,6 +6570,8 @@ const ko: Catalogue = {
         "Chip과 백혈구 팀",
     "owngame.g9k-organ-tank.title":
         "Chip과 꼬마 탱크",
+    "owngame.g9k-light-city.title":
+        "Chip, 도시에 불을 밝혀라",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
     "nav.chip.news":
@@ -6730,6 +6732,12 @@ const ko: Catalogue = {
         "Chip의 음악회",
     "edu.subject.music":
         "음악",
+    "owngame.g9k-winter-bells.title":
+        "Chip의 겨울밤 종소리",
+    "owngame.g9k-english-hunt.title":
+        "Chip의 영어 찾기",
+    "edu.subject.language":
+        "외국어",
     "owngame.g9k-bridge-builder.title":
         "Chip의 다리 만들기",
     "edu.subject.physics":
