@@ -58,7 +58,7 @@
     }
 
     // ─── Wagons ───
-    function wagon(id, size) { var f = F[id], n = el('div', 'car r-' + f.route); n.innerHTML = '<div class="in">' + A.wagon(f.route) + '<div class="win">' + A.pic(id) + '</div><b class="name"><span></span></b><span class="year"></span></div>'; n.querySelector('.name span').textContent = tx(f.name); n.querySelector('.year').textContent = yearText(f); if (size) sizeOf(n, size); return n; }
+    function wagon(id, size) { var f = F[id], n = el('div', 'car r-' + f.route); n.innerHTML = '<div class="in">' + A.wagon(f.route) + '<div class="win">' + A.pic(id) + '</div><b class="name"><span></span></b><span class="year"></span></div>'; n.querySelector('.name span').textContent = tx(f.name); n.querySelector('.year').textContent = yearText(f); if (yearText(f).length > 6) n.querySelector('.year').classList.add('long'); if (size) sizeOf(n, size); return n; }
     function sizeOf(n, w) { n.style.width = w + 'px'; n.style.height = w * 1.14 + 'px'; n.style.fontSize = w / 10 + 'px'; }
     function at(p, s) { return 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)' + (s ? ' scale(' + s + ')' : ''); }
     /** Moves a wagon to a place; from one row to the next it goes through the tunnel. */
