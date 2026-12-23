@@ -3,6 +3,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { prisma } from '@/src/lib/prisma';
+import { canViewProfileOf } from '@/src/lib/auth/profile-visibility';
 import { targetFromSearchParams, targetWhere } from '@/src/lib/gameTarget';
 import { isPlayComboId } from '@/src/lib/gameTargetServer';
 
@@ -33,6 +34,9 @@ export async function GET(request: Request) {
   }
 
   try {
+    // Private and under-18 profiles: same rule as the page and its other APIs (API-2, API-17).
+    if (!(await canViewProfileOf(userId))) return NextResponse.json(null, { status: 200 });
+
     // FETCH USER GAME STATUS
     const status = await prisma.userGameStatus.findFirst({
       where: {

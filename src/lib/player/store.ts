@@ -6,6 +6,7 @@
 
 import { randomUUID } from 'node:crypto';
 import { prisma } from '@/src/lib/prisma';
+import { liveStreak } from './streak';
 import { levelForXp } from '@/src/lib/gamification/rules';
 import { vnDay } from './ids';
 import { SEASONAL_EVENTS } from '@/src/lib/events/seasonal';
@@ -60,7 +61,7 @@ export async function progressSnapshot(playerId: string): Promise<ProgressSnapsh
         status: player?.status === 'LINKED' ? 'LINKED' : 'GUEST',
         totalXp,
         level: levelForXp(totalXp),
-        currentStreak: progress?.currentStreak ?? 0,
+        currentStreak: liveStreak(progress?.currentStreak, progress?.lastActiveDay, today),
         longestStreak: progress?.longestStreak ?? 0,
         lastActiveDay,
         today: {

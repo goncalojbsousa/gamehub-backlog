@@ -194,13 +194,10 @@ export async function goldenBoard(e: AstroEvent, now: Date): Promise<GoldenBoard
 /** Groups with an astronomy award: a right guess or a member who was there (frame on the 9K map). */
 export async function awardedGroups(groupIds: readonly string[], now: Date = new Date()): Promise<Set<string>> {
     if (!groupIds.length) return new Set();
-    const closedParades = eventsAround(now)
-        .filter((e) => e.kind === 'parade' && now > new Date(Date.parse(e.at) - CHALLENGE_CLOSE_DAYS * DAY))
-        .map((e) => e.id);
     const ids = [...groupIds];
     const rows = await prisma.$queryRaw<{ id: string }[]>`
         SELECT DISTINCT q."groupId"::text AS id FROM "AstroGuess" q JOIN "AstroChallenge" c ON c."eventId" = q."eventId"
-         WHERE q."groupId" = ANY(${ids}::uuid[]) AND q."eventId" = ANY(${closedParades}::text[])
+         WHERE q."groupId" = ANY(${ids}::uuid[]) AND c."deadline" < ${now}
            AND abs(extract(epoch FROM (q."guessAt" - c."answerAt"))) <= c."toleranceS"
         UNION
         SELECT DISTINCT p."groupId"::text FROM "AstroPresence" p WHERE p."groupId" = ANY(${ids}::uuid[])`;

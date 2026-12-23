@@ -86,8 +86,14 @@ export const playComboGames: PlayComboGame[] = [...ownGames.map((game) => game.i
     .map((id) => byId.get(id))
     .filter((game): game is PlayComboGame => game !== undefined && !isRemovedGame(game));
 
-/** Position in the catalogue file, where new games are appended; a studio game (not in the file) counts as newest. */
-const filePosition = new Map(allPlayComboGames.map((game, i) => [game.id, i]));
+/**
+ * Position in the catalogue file, where new games are appended; Game9K's own games, newer than that
+ * file, come after it in the order of their own list; a studio game (in neither) counts as newest.
+ */
+const ownIds = new Set(ownGames.map((game) => game.id));
+const filePosition = new Map(
+    [...allPlayComboGames.filter((game) => !ownIds.has(game.id)), ...allPlayComboGames.filter((game) => ownIds.has(game.id))].map((game, i) => [game.id, i]),
+);
 export const addedOrder = (id: string): number => filePosition.get(id) ?? allPlayComboGames.length;
 
 const selected = new Set(playComboGames.map((game) => game.id));

@@ -16,6 +16,7 @@ import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { optional } from '@/src/lib/perf/optional';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { goalRatio, useDaily } from '@/src/components/daily/use-daily';
@@ -123,7 +124,7 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
                         action={
                             // A plain <a>: /play/random picks a game on each visit and must not be prefetched.
                             // eslint-disable-next-line @next/next/no-html-link-for-pages -- see above
-                            <a href="/play/random" className={BUTTON}>
+                            <a href={localePath('/play/random', locale)} className={BUTTON}>
                                 {t('daily.play')}
                             </a>
                         }

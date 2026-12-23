@@ -161,7 +161,7 @@ async function groupGames(groupId: string): Promise<GroupGame[]> {
         SELECT d."gameSlug"
           FROM "PlayerGameDay" d
           JOIN "FriendGroupMember" m ON m."playerId" = d."playerId" AND m."groupId" = ${groupId}::uuid AND NOT m."sharePaused"
-         WHERE d."day" >= (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - ${GROUP_GAME_DAYS}::int
+         WHERE d."day" >= (now() AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - ${GROUP_GAME_DAYS - 1}::int
          GROUP BY d."gameSlug"
         HAVING count(DISTINCT d."playerId") >= ${GROUP_GAME_MIN_PLAYERS}
          ORDER BY count(DISTINCT d."playerId") DESC, sum(d."rounds") DESC, d."gameSlug"

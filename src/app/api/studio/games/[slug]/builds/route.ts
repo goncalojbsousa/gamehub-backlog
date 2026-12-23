@@ -5,7 +5,7 @@ import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING } from '@/src/lib/studio/rules';
 import { OPEN_BUILD, buildSchema, canSendBuild, nextBuildNumber } from '@/src/lib/studio/builds';
 import { buildGame, gameBuilds } from '@/src/lib/studio/builds-server';
-import { invalidInput, isOwnDomainUrl, requireStudioUser, studioRole } from '@/src/lib/studio/server';
+import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, studioRole, waitingForQa } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/studio/games/{slug}/builds — G1: the builds of one approved game, for members of its studio. */
@@ -44,16 +44,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
         return NextResponse.json({ error: openBuild ? 'build_open' : 'locked' }, { status: 409 });
     }
     // A build joins the same QA queue as new games, so it counts against the same cap.
-    const [waitingGames, waitingBuilds] = await Promise.all([
-        prisma.gameSubmission.count({ where: { studioId: game.studioId, status: { in: ['SUBMITTED', 'IN_QA'] } } }),
-        prisma.gameBuild.count({ where: { submission: { studioId: game.studioId }, status: { in: ['SUBMITTED', 'IN_QA'] } } }),
-    ]);
-    if (waitingGames + waitingBuilds >= MAX_WAITING) return NextResponse.json({ error: 'waiting' }, { status: 429 });
+    if ((await waitingForQa(game.studioId)) >= MAX_WAITING) return NextResponse.json({ error: 'waiting' }, { status: 429 });
 
     const { gates: _gates, sameRights: _same, ...build } = parsed.data;
     // Checked exactly as a new game: never on Game9K's own host, and it must open, allow frames and carry no adult ads.
     if (isOwnDomainUrl(build.playUrl, request)) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
-    const report = await checkGame(build.playUrl, game.title);
+    const report = await checkGame(build.playUrl, game.title, ownHosts(request));
+    // N20: a page elsewhere that redirects to Game9K is refused like a Game9K address.
+    if (report.ownDomain) return NextResponse.json({ error: 'own_domain', fields: ['playUrl'] }, { status: 400 });
     const failed = blockers(report);
     if (failed.length) return NextResponse.json({ error: 'check', failed }, { status: 422 });
 

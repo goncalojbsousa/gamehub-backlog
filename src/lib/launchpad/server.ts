@@ -2,6 +2,8 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
 import { cachedRead } from '@/src/lib/cachedRead';
+import { hiddenSlugs } from '@/src/lib/shelves/hidden';
+import { CURATION_TAG } from '@/src/lib/shelves/tags';
 import { CATALOG_TAG } from '@/src/lib/catalog/shared';
 import type { Funding, MilestoneStatus, PrivateRoundView, RoundStatus, RoundView } from './rules';
 
@@ -87,26 +89,28 @@ function privateView(r: Row, c: Counts): PrivateRoundView {
 }
 
 const PUBLIC: Prisma.VersionRoundWhereInput = { openedAt: { not: null }, game: { active: true }, studio: { status: 'ACTIVE' } };
+/** Not in the arcade: taken off by the team or a copyright claim, or its link is down (none of these clears `active`). */
+const onShelf = async (): Promise<Prisma.VersionRoundWhereInput> => ({ ...PUBLIC, gameSlug: { notIn: await hiddenSlugs() } });
 const ORDER: Partial<Record<RoundStatus, number>> = { OPEN: 0, BUILDING: 1, DELIVERED: 2, CANCELLED: 3 };
 
 /** Every plan players may see: open ones first. Cached for a minute; changes clear it at once. */
 export const publicRounds = cachedRead(
     'launchpad',
     async (): Promise<RoundView[]> => {
-        const rows = await prisma.versionRound.findMany({ where: PUBLIC, include, orderBy: { openedAt: 'desc' }, take: 60 });
+        const rows = await prisma.versionRound.findMany({ where: await onShelf(), include, orderBy: { openedAt: 'desc' }, take: 60 });
         const counts = await countsOf(rows.map((r) => r.id));
         return rows.map((r) => publicView(r, counts.get(r.id)!)).sort((a, b) => (ORDER[a.status] ?? 9) - (ORDER[b.status] ?? 9));
     },
     () => [],
-    ['launchpad-v1'],
-    { revalidate: 60, tags: [LAUNCHPAD_TAG, CATALOG_TAG] }
+    ['launchpad-v2'],
+    { revalidate: 60, tags: [LAUNCHPAD_TAG, CATALOG_TAG, CURATION_TAG] }
 );
 
 const UUID = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
 export async function publicRound(id: string): Promise<RoundView | null> {
     if (!UUID.test(id)) return null;
-    const row = await prisma.versionRound.findFirst({ where: { ...PUBLIC, id }, include });
+    const row = await prisma.versionRound.findFirst({ where: { ...(await onShelf()), id }, include });
     return row ? publicView(row, (await countsOf([id])).get(id)!) : null;
 }
 

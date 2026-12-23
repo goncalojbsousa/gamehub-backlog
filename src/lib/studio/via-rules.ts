@@ -10,6 +10,7 @@
  * Nothing about the person is kept: no cookie, no local storage, no player id,
  * no IP, no browser string. Global Privacy Control or Do Not Track: not counted.
  */
+import { splitLocalePath } from '@/src/lib/i18n/locale-path';
 import { idsFromPlayParam, isStudioSlug } from '@/src/lib/catalog/shared';
 
 /** The query key of the studio link (English, lowercase). */
@@ -60,7 +61,7 @@ export function viaFromReferer(referer: string | null, requestUrl: string): ViaT
     try {
         const from = new URL(referer);
         if (from.origin !== new URL(requestUrl).origin) return null;
-        return viaFromUrl(from.pathname, from.searchParams);
+        return viaFromUrl(splitLocalePath(from.pathname).path, from.searchParams);
     } catch {
         return null;
     }
