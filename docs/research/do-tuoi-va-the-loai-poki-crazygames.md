@@ -6,80 +6,114 @@ Tra cứu ngày 23/12/2026. Tài liệu trả lời câu hỏi của chủ dự 
 
 1. **CrazyGames: khoảng 2/3 là người lớn.** Hãng công bố 66% người dùng từ 18 tuổi, 40% từ 25 tuổi (10/2026). Suy ra 34% dưới 18 và 26% từ 18 đến 24.
 2. **Poki không công bố tỷ lệ tuổi.** Similarweb ước tính nhóm khách đông nhất là 25–34 tuổi (11/2026), nhưng không cho biết có bao nhiêu trẻ em.
-3. **Không cổng nào công bố thể loại theo từng độ tuổi.** Các bảng theo tuổi dưới đây lấy từ khảo sát người chơi game nói chung ở Anh và Mỹ, dùng để tham khảo, không phải số của Poki hay CrazyGames.
-4. **Xu hướng theo tuổi khá rõ:** trẻ nhỏ thích giải đố và xây dựng; 5–12 tuổi thích xây dựng, sáng tạo; 13–17 thích chơi nhiều người và bắn súng; càng lớn tuổi càng thích giải đố.
-5. **Giải đố là thể loại chung của mọi thế hệ**: ít nhất 51% ở mọi nhóm trong khảo sát ESA 2026. Đây là lựa chọn an toàn nhất để cả nhà cùng chơi.
-6. **Việt Nam là thị trường lớn của cả hai cổng**, đứng cạnh Mỹ và Ấn Độ trong nhóm nước nhiều lượt truy cập nhất.
+3. **Không cổng nào công bố thể loại theo từng độ tuổi.** Các bảng theo tuổi dưới đây lấy từ khảo sát người chơi game nói chung ở Anh và Mỹ, không phải số của Poki hay CrazyGames.
+4. **Xu hướng theo tuổi khá rõ:** 3–4 tuổi thích giải đố và xây dựng gần như nhau; 5–12 tuổi thích xây dựng; 13–17 thích chơi nhiều người và bắn súng; càng lớn tuổi càng thích giải đố.
+5. **Giải đố là thể loại chung của mọi thế hệ**: từ 51% trở lên ở mọi nhóm (ESA 2026). Đây là lựa chọn an toàn nhất để cả nhà cùng chơi.
+6. **Việt Nam là thị trường lớn của cổng game web:** đứng thứ 3 ở CrazyGames và Y8, thứ 5 ở Poki. Ba cổng nhận khoảng 17 triệu lượt truy cập từ Việt Nam trong tháng 11/2026 (Semrush ước tính).
+7. **Ở Việt Nam, 49% trẻ 12–17 tuổi có dùng internet chơi game trực tuyến hằng tuần**, nam 69%, nữ 33% (UNICEF, khảo sát 2020–2021).
 
 ## Cách đọc số liệu
 
 | Nhãn | Nghĩa |
 | --- | --- |
 | **Chính thức** | Do chính công ty hoặc cơ quan thực hiện khảo sát công bố |
-| **Ước tính** | Bên thứ ba ước tính, hoặc trang khác dẫn lại mà chưa đối chiếu được bản gốc |
+| **Ước tính** | Bên thứ ba ước tính, hoặc trang khác dẫn lại |
 | **Suy luận** | Tính hoặc suy ra trong tài liệu này |
+| **Đọc bản gốc** | Đã mở trang hoặc PDF gốc |
+| **Trích đoạn** | Chỉ đọc qua kết quả tìm kiếm; cần mở bản gốc trước khi dùng ra ngoài |
 
-| Cách đọc | Nghĩa |
-| --- | --- |
-| **Đọc trang** | Đã mở và đọc trang gốc |
-| **Trích đoạn** | Chỉ đọc qua kết quả tìm kiếm, vì mạng của phiên làm việc chặn trang đó |
+### Bảng nguồn: thời điểm, phạm vi, cách đo, mức tin cậy
 
-Chỉ `poki.com` và `www.crazygames.com` mở được trực tiếp. **Mọi số ghi "Trích đoạn" cần mở lại bản gốc trước khi dùng trong báo chí, quảng cáo hay hồ sơ gọi vốn.**
+Mỗi bảng trong tài liệu ghi tên nguồn; chi tiết đo nằm ở đây.
+
+| Nguồn | Thời điểm đo | Phạm vi | Cách đo | Đã đọc | Tin cậy |
+| --- | --- | --- | --- | --- | --- |
+| [ESA Essential Facts 2026](https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf) | 11–25/02/2026 | Mỹ | Bảng hỏi trực tuyến, 13.545 người, panel YouGov | Bản gốc | Cao |
+| [Common Sense, 0–8 tuổi](https://www.commonsensemedia.org/sites/default/files/research/report/2025-common-sense-census-web-2.pdf) | 2024 | Mỹ | Bảng hỏi phụ huynh | Bản gốc | Cao |
+| [Common Sense, 8–18 tuổi](https://www.commonsensemedia.org/sites/default/files/research/report/8-18-census-integrated-report-final-web_0.pdf) | 2021 | Mỹ | Bảng hỏi | Bản gốc | Cao, nhưng đã cũ |
+| [Pew, thiếu niên và game](https://www.pewresearch.org/internet/2024/05/09/teens-and-video-games-today/) | 26/9–23/10/2023 | Mỹ | Bảng hỏi, panel xác suất, khoảng 1.400 em 13–17 tuổi | Bản gốc | Cao |
+| [UNICEF, Disrupting Harm Việt Nam](https://www.unicef.org/innocenti/media/4181/file/DH-Viet-Nam-Report-2022.pdf) | 11/2020–02/2021 | Việt Nam | Phỏng vấn trực tiếp tại nhà, 994 trẻ 12–17 tuổi có dùng internet | Bản gốc | Cao, nhưng trong thời COVID và đã cũ |
+| Ofcom 2022–2026 (link ở mục 2) | Tùy bản | Anh | Bảng hỏi trẻ và phụ huynh | Trích đoạn; trang chặn công cụ tự động | Vừa: nguồn mạnh, chưa đối chiếu |
+| [Poki, State of Web Gaming](https://poki.com/blog/state-of-web-gaming-report-2026) | 11–19/5/2026 | Mỹ, Anh | Bảng hỏi 2.000 người, **chỉ gồm người chơi game web ít nhất mỗi tuần** | Bản gốc (trang web, chưa đọc PDF) | Vừa: do Poki đặt hàng |
+| [Poki, tổng kết 2025](https://poki.com/blog/2025-at-poki-a-year-in-review) | 2025 | Toàn cầu | Số nội bộ, hãng tự công bố | Bản gốc | Vừa |
+| CrazyGames, thông cáo đổi nhận diện | 14/10/2026 | Toàn cầu | Hãng tự công bố, không nói cách đo tuổi | Trích đoạn | Vừa |
+| CrazyGames, báo cáo Mỹ | 5/2025–5/2026 | Mỹ | Đo trên nền tảng, 1,74 tỷ phiên | Bản gốc của [PocketGamer.biz](https://www.pocketgamer.biz/report-hypercasual-and-puzzle-games-dominate-the-browser-gaming-space/) | Vừa |
+| Semrush | 11/2026 | Toàn cầu, theo nước | Ước tính lưu lượng | Bản gốc | Vừa: là ước tính |
+| Similarweb | 11/2026, trừ khi ghi khác | Toàn cầu | Ước tính lưu lượng và nhân khẩu | Trích đoạn; **không đọc được trực tiếp**, trang trả về màn kiểm tra tự động | Vừa đến thấp |
+| [Playables Radar](https://playablesradar.com/stats) | 22/12/2026 | Toàn cầu | Đếm lượt chơi công khai của 3.345 game | Bản gốc | Vừa |
+| [Quantic Foundry](https://quanticfoundry.com/2016/02/10/gamer-generation/) | 2016 | Người tự làm bài trắc nghiệm | Bảng hỏi, hơn 140.000 người | Bản gốc | Thấp đến vừa: cũ, mẫu tự chọn |
 
 ## 1. Ai chơi Poki và CrazyGames
 
 ### Tỷ lệ theo tuổi
 
-| Cổng | Nhóm | Tỷ lệ | Năm | Loại | Cách đọc | Nguồn |
-| --- | --- | --- | --- | --- | --- | --- |
-| CrazyGames | Từ 18 tuổi | **66%** | 10/2026 | Chính thức | Trích đoạn | [Games Press](https://www.gamespress.com/en-US/CrazyGames-unveils-major-rebrand-with-DixonBaxi-as-the-web-game-rush-a) |
-| CrazyGames | Từ 25 tuổi | **40%** | 10/2026 | Chính thức | Trích đoạn | như trên |
-| CrazyGames | Dưới 18 tuổi | 34% | 10/2026 | Suy luận: 100 − 66 | | |
-| CrazyGames | 18–24 tuổi | 26% | 10/2026 | Suy luận: 66 − 40 | | |
-| CrazyGames | Nhóm đông nhất | 18–24 | 11/2026 | Ước tính | Trích đoạn | [Similarweb](https://www.similarweb.com/website/crazygames.com/) |
-| Poki | Nhóm đông nhất | 25–34 | 11/2026 | Ước tính | Trích đoạn | [Similarweb](https://www.similarweb.com/website/poki.com/) |
-| Poki | Trẻ em, thiếu niên, người lớn | **Chưa có** | | | | |
+| Cổng | Nhóm | Tỷ lệ | Thời điểm | Loại | Nguồn |
+| --- | --- | --- | --- | --- | --- |
+| CrazyGames | Từ 18 tuổi | **66%** | 10/2026 | Chính thức, Trích đoạn | [Games Press](https://www.gamespress.com/en-US/CrazyGames-unveils-major-rebrand-with-DixonBaxi-as-the-web-game-rush-a) |
+| CrazyGames | Từ 25 tuổi | **40%** | 10/2026 | Chính thức, Trích đoạn | như trên |
+| CrazyGames | Dưới 18 tuổi | 34% | 10/2026 | Suy luận: 100 − 66 | |
+| CrazyGames | 18–24 tuổi | 26% | 10/2026 | Suy luận: 66 − 40 | |
+| Poki | Trẻ em, thiếu niên, người lớn | **Chưa có** | | | |
 
-Ba điều cần nhớ khi dùng bảng này:
+Nhóm khách đông nhất và giới tính theo Similarweb (Ước tính, Trích đoạn):
 
-- CrazyGames chưa nói rõ cách đo. Số có thể dựa trên tuổi tự khai, và chưa có bên độc lập kiểm tra. Cũng chưa rõ số này có tính trang trẻ em riêng hay không.
-- Similarweb dùng mô hình và khó thấy trẻ em dùng chung máy với bố mẹ. Không nên đọc "nhóm đông nhất 25–34" thành "Poki chủ yếu là người lớn".
-- CrazyGames đang già đi. CEO Raf Mertens nói trước đây chủ yếu là thiếu niên, nhóm lớn tuổi đang tăng mạnh (khoảng giữa 2024, Chính thức, Trích đoạn: [PocketGamer.biz](https://www.pocketgamer.biz/its-hard-to-distinguish-from-a-native-experience-and-all-at-the-click-of-a-button/)).
+| Trang | Nhóm tuổi đông nhất | Nam | Nữ | Tháng |
+| --- | --- | --- | --- | --- |
+| [Poki](https://www.similarweb.com/website/poki.com/) | 25–34 | 45% | 55% | 11/2026 |
+| [CrazyGames](https://www.similarweb.com/website/crazygames.com/) | 18–24 | 52% | 48% | 11/2026 |
+| [Y8](https://www.similarweb.com/website/y8.com/) | 18–24 | 50% | 50% | 11/2026 |
+| [Coolmath Games](https://www.similarweb.com/website/coolmathgames.com/) | 18–24 | 48% | 52% | 8/2026 |
+| [Miniclip](https://www.similarweb.com/website/miniclip.com/) | 25–34 | 65% | 35% | 9/2026 |
+| Roblox | Không đọc được | | | |
+
+Tỷ lệ của từng nhóm tuổi trên Similarweb: **không đọc được**.
+
+Ba điều cần nhớ:
+
+- CrazyGames chưa nói rõ cách đo tuổi, chưa có bên độc lập kiểm tra, và chưa rõ số này có tính trang trẻ em riêng hay không.
+- Similarweb khó thấy trẻ em dùng chung máy với bố mẹ. Bảng trên không có nhóm dưới 18, nên không được đọc thành "Poki chủ yếu là người lớn".
+- CrazyGames đang già đi: CEO Raf Mertens nói trước đây chủ yếu là thiếu niên, nhóm lớn tuổi đang tăng mạnh (2024, Chính thức, Đọc bản gốc: [PocketGamer.biz](https://www.pocketgamer.biz/its-hard-to-distinguish-from-a-native-experience-and-all-at-the-click-of-a-button/)).
 
 ### Độ tuổi mà mỗi cổng nhắm tới
 
-Đây là quy định của cổng, không phải số đo người chơi.
+Đây là quy định của cổng, không phải số đo người chơi. Cả hai đều Chính thức, Đọc bản gốc.
 
 | Cổng | Trang chính | Trang trẻ em | Nguồn |
 | --- | --- | --- | --- |
-| Poki | Từ 16 tuổi | Poki Kids, dưới 16 tuổi | Chính thức, Đọc trang: [Điều khoản Poki](https://poki.com/en/c/terms-of-use) |
-| CrazyGames | Từ 13 tuổi | CrazyGames Kids, dưới 13 tuổi | Chính thức, Đọc trang: [Thông tin cho phụ huynh](https://www.crazygames.com/information-for-parents) |
+| Poki | Từ 16 tuổi | Poki Kids, dưới 16 tuổi | [Điều khoản Poki](https://poki.com/en/c/terms-of-use) |
+| CrazyGames | Từ 13 tuổi | CrazyGames Kids, dưới 13 tuổi | [Thông tin cho phụ huynh](https://www.crazygames.com/information-for-parents) |
 
 Trang trẻ em của CrazyGames không có chat, không có đăng nhập và không thu thông tin liên lạc của trẻ (Chính thức, Trích đoạn: [chính sách riêng tư](https://kids.crazygames.com/privacy-policy)).
 
-### Giới tính, quốc gia, quy mô
+### Quy mô và quốc gia
 
-| Chỉ số | Poki | CrazyGames | Loại, năm |
+Poki công bố 100 triệu người chơi mỗi tháng, CrazyGames hơn 60 triệu (Chính thức, Đọc bản gốc: [Poki](https://poki.com/blog/2025-at-poki-a-year-in-review), [CrazyGames](https://www.crazygames.com/)).
+
+Lượt truy cập tháng 11/2026 theo Semrush (Ước tính, Đọc bản gốc). Đây là lượt, không phải số người.
+
+| Trang | Tổng lượt | Nước đứng đầu | Việt Nam |
 | --- | --- | --- | --- |
-| Nữ / nam | 55% / 45% | 48% / 52% | Ước tính, 11/2026, Trích đoạn: [Similarweb Poki](https://www.similarweb.com/website/poki.com/), [Similarweb CrazyGames](https://www.similarweb.com/website/crazygames.com/) |
-| Nước đứng đầu | Mỹ 16,5%, Ấn Độ 9,7%, **Việt Nam 5,4%** | Mỹ khoảng 25%, rồi Ấn Độ và **Việt Nam** (tỷ lệ của Việt Nam chưa đọc được rõ) | như trên |
-| Đối chiếu | Mỹ 18,0%, Ấn Độ 10,6%, Việt Nam 4,7% | | Ước tính, 10/2026, Trích đoạn: [Semrush](https://www.semrush.com/website/poki.com/overview/) |
-| Người chơi mỗi tháng | 100 triệu | Hơn 60 triệu | Chính thức, Đọc trang: [Poki, tổng kết 2025](https://poki.com/blog/2025-at-poki-a-year-in-review), [CrazyGames](https://www.crazygames.com/) |
+| [Poki](https://www.semrush.com/website/poki.com/overview/) | 200,1 triệu | Mỹ 16,9%, Ấn Độ 10,9%, Brazil 8,8%, Nhật 4,9% | **4,9%, thứ 5**, 9,79 triệu lượt |
+| [CrazyGames](https://www.semrush.com/website/crazygames.com/overview/) | 129,8 triệu | Mỹ 26,2%, Ấn Độ 9,4% | **4,7%, thứ 3**, 6,09 triệu lượt |
+| [Y8](https://www.semrush.com/website/y8.com/overview/) | 10,8 triệu | Mỹ 17,0%, Philippines 13,8% | **11,4%, thứ 3**, 1,22 triệu lượt |
+| [Coolmath Games](https://www.semrush.com/website/coolmathgames.com/overview/) | 19,5 triệu | Mỹ 73,6%, Úc 8,7% | Ngoài 5 nước đầu |
+| [Miniclip](https://www.semrush.com/website/miniclip.com/overview/) | 2,4 triệu | Mỹ 40,1%, Ấn Độ 12,2% | Ngoài 5 nước đầu |
+| [Roblox](https://www.semrush.com/website/roblox.com/overview/) | 797,2 triệu | Mỹ 29,1%, Brazil 8,9% | Ngoài 5 nước đầu |
 
-Suy luận: Similarweb ước tính Poki có 203,5 triệu lượt truy cập trong tháng 11/2026. Với 5,4% từ Việt Nam, đó là khoảng **11 triệu lượt truy cập mỗi tháng** (lượt, không phải số người).
+Cộng Poki, CrazyGames và Y8: **khoảng 17,1 triệu lượt từ Việt Nam trong một tháng** (Suy luận). Một người có thể vào nhiều trang, nhiều lần. Similarweb cho số gần giống với Poki: Việt Nam 5,4% trong 203,5 triệu lượt.
 
 ### So sánh: người chơi game nói chung ở Mỹ
 
 | Tuổi | Tỷ lệ trong số người chơi |
 | --- | --- |
-| Dưới 18 | 23% |
-| 18–34 | 28% |
+| Dưới 18 | 21% |
+| 18–34 | 29% |
 | 35–49 | 20% |
 | Từ 50 | 29% |
 
-Chính thức, 2026, Trích đoạn: [ESA](https://data.theesa.com/players). So với mốc này, tỷ lệ dưới 18 của CrazyGames (34%) cao hơn khoảng 11 điểm. Phép so chỉ mang tính gợi ý: ESA khảo sát riêng nước Mỹ, CrazyGames tính toàn cầu.
+ESA 2026, trang 7 (Chính thức, Đọc bản gốc); tuổi trung bình là 37. Trang dữ liệu trực tuyến của ESA ghi hơi khác (23% dưới 18, 28% từ 18–34); tài liệu này dùng bản PDF. Tỷ lệ dưới 18 của CrazyGames (34%) cao hơn khoảng 13 điểm, nhưng một bên là Mỹ, một bên là toàn cầu, nên chỉ mang tính gợi ý.
 
-Roblox, nền tảng trẻ hơn hẳn: 34% dưới 13, 37% từ 13 đến 17, 29% từ 18, tính trên người dùng đã kiểm tra tuổi (quý 3/2026, Ước tính vì là trang dẫn lại, Trích đoạn: [Gaming.net](https://www.gaming.net/roblox-q3-revenue-rises-16-as-bookings-fall-12-to-1-7-billion/), [Paysfair](https://paysfair.com/blog/who-plays-roblox/)).
+Roblox trẻ hơn hẳn: 34% dưới 13, 37% từ 13 đến 17, 29% từ 18 (tuần cuối tháng 9/2026, toàn cầu). Số này chỉ tính người đã kiểm tra tuổi, tức 64% người dùng hằng ngày, và Roblox gọi đó là ước tính (Chính thức, Trích đoạn: [thư cổ đông quý 3/2026](https://www.sec.gov/Archives/edgar/data/0001315098/000162828026068235/ex991-q32026earningsshar.htm)).
 
 ## 2. Thể loại theo độ tuổi
 
@@ -115,7 +149,7 @@ Khác biệt nam nữ (3–17 tuổi, 2026): xây dựng được cả hai thíc
 
 ![Bảng nhiệt: phần trăm người chơi ở Mỹ thường chơi từng thể loại, theo thế hệ](anh/the-loai-theo-the-he-esa-2026.png)
 
-| Thể loại | Gen Alpha (đến 13) | Gen Z (14–29) | Millennials (30–45) | Gen X (46–61) | Boomers+ (62–90) |
+| Thể loại | Gen Alpha (8–13) | Gen Z (14–29) | Millennials (30–45) | Gen X (46–61) | Boomers+ (62–90) |
 | --- | --- | --- | --- | --- | --- |
 | Giải đố | 54% | 51% | 58% | 67% | 74% |
 | Arcade và khác | 67% | 57% | 47% | 35% | 21% |
@@ -129,10 +163,9 @@ Khác biệt nam nữ (3–17 tuổi, 2026): xây dựng được cả hai thíc
 | Đối kháng | 31% | 40% | 28% | 13% | 2% |
 | Kỹ năng và may rủi | 21% | 29% | 31% | 44% | 53% |
 
-Ước tính, 2026, Trích đoạn: [rec0ded88.com](https://rec0ded88.com/statistics/game-genre-popularity/) dẫn khảo sát ESA (khảo sát từ 8 tuổi). Chưa đối chiếu được với PDF gốc của ESA. Hai điểm kiểm tra chéo:
+[ESA Essential Facts 2026](https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf), trang 14: tỷ lệ người chơi từ 8 tuổi thường chơi thể loại này trong năm qua (Chính thức, Đọc bản gốc). Tính chung, giải đố đứng đầu với 59%. Nữ chơi giải đố nhiều hơn nam (71% so với 49%), nam chơi bắn súng nhiều hơn nữ (50% so với 23%).
 
-- Bản 2025 cho cùng chiều hướng: Gen Alpha arcade 67%, giải đố 66%, hành động 62%; Gen Z bắn súng 58%; Millennials giải đố 60%; Gen X giải đố 71% ([InvestGame, bản sao báo cáo ESA 2025](https://investgame.net/news/pdf/2025-essential-facts-about-the-u-s-video-game-industry/)). Thứ hạng ở nhóm trẻ thay đổi vài điểm giữa hai năm, nên không nên bám vào chênh lệch nhỏ.
-- ESA xác nhận trực tiếp rằng giải đố đứng đầu trên điện thoại (66%) và máy tính (60%), chủ yếu nhờ người lớn tuổi ([ESA, 6/2026](https://www.theesa.com/two-thirds-of-americans-play-video-games-every-week-according-tonew-report-from-the-entertainment-software-association/)).
+Bản 2025 cho cùng chiều hướng nhưng lệch vài điểm ở nhóm trẻ ([InvestGame, bản sao](https://investgame.net/news/pdf/2025-essential-facts-about-the-u-s-video-game-industry/), Trích đoạn), nên không nên bám vào chênh lệch nhỏ.
 
 ### Người lớn, theo nhóm chủ dự án hỏi
 
@@ -147,13 +180,13 @@ Không tìm được khảo sát chia đúng 18–24, 25–34, 35–44, 45+. B�
 
 ### Vì sao sở thích đổi theo tuổi
 
-Quantic Foundry thấy động lực **cạnh tranh** giảm nhanh nhất theo tuổi, còn **chiến thuật** ổn định nhất; người lớn tuổi thích hoàn thành và tưởng tượng hơn (2016, Chính thức, Trích đoạn: [bài về tuổi](https://quanticfoundry.com/2016/02/10/gamer-generation/), [bài về động lực chính](https://quanticfoundry.com/2016/12/15/primary-motivations/)). Dữ liệu này cũ và nghiêng về người chơi máy tính, console, nên chỉ dùng để hiểu xu hướng.
+Quantic Foundry thấy động lực **cạnh tranh** giảm nhanh nhất theo tuổi, còn **chiến thuật** ổn định nhất; người lớn tuổi thích hoàn thành và tưởng tượng hơn (2016, Chính thức, Đọc bản gốc: [bài về tuổi](https://quanticfoundry.com/2016/02/10/gamer-generation/), [bài về động lực chính](https://quanticfoundry.com/2016/12/15/primary-motivations/)). Dữ liệu này cũ và nghiêng về người chơi máy tính, console, nên chỉ dùng để hiểu xu hướng.
 
 ## 3. Thể loại nổi bật trên hai cổng hiện nay
 
 ### CrazyGames: số game theo nhãn (23/12/2026)
 
-Chính thức, Đọc trang: [trang nhãn](https://www.crazygames.com/tags). Đây là **số game**, không phải lượt chơi. Một game có nhiều nhãn. CrazyGames ghi tổng cộng hơn 4.500 game.
+Chính thức, Đọc bản gốc: [trang nhãn](https://www.crazygames.com/tags). Đây là **số game**, không phải lượt chơi. Một game có nhiều nhãn. CrazyGames ghi tổng cộng hơn 4.500 game.
 
 | Nhãn | Số game | Nhãn | Số game |
 | --- | --- | --- | --- |
@@ -167,20 +200,32 @@ Chính thức, Đọc trang: [trang nhãn](https://www.crazygames.com/tags). Đ�
 | Gun | 309 | Math | 28 |
 | With friends | 287 | Educational | 22 |
 
-Kệ trang chủ đặt theo **tâm trạng**, không theo tuổi: Train your brain, Adrenaline rush, With friends, 5-minute fun, Timeless classics, Just relax, Deep progress ([trang chủ](https://www.crazygames.com/), Đọc trang).
+Kệ trang chủ đặt theo **tâm trạng**, không theo tuổi: Train your brain, Adrenaline rush, With friends, 5-minute fun, Timeless classics, Just relax, Deep progress ([trang chủ](https://www.crazygames.com/), Đọc bản gốc).
 
 ### CrazyGames: lượt chơi
 
-Báo cáo của CrazyGames về Mỹ (5/2025–5/2026, 1,74 tỷ phiên) nói hypercasual và giải đố áp đảo, giải đố mạnh vào buổi sáng (Chính thức, Trích đoạn: [PocketGamer.biz](https://www.pocketgamer.biz/report-hypercasual-and-puzzle-games-dominate-the-browser-gaming-space/)).
+Báo cáo của CrazyGames về Mỹ (5/2025–5/2026, 1,74 tỷ phiên): hypercasual đứng số 1 trong 79% thời gian của năm, giải đố đứng số 1 trong 21%, chủ yếu buổi sáng (Chính thức, Đọc bản gốc: [PocketGamer.biz](https://www.pocketgamer.biz/report-hypercasual-and-puzzle-games-dominate-the-browser-gaming-space/)). Đây là **số lần đứng đầu, không phải thị phần lượt chơi**; một số trang dẫn lại nhầm chỗ này.
 
-Con số 79% và 21% bị các báo hiểu khác nhau: nơi ghi là phần thời gian chơi, nơi ghi là phần thời gian trong năm mà thể loại đứng đầu. Vì vậy **không dùng chúng làm thị phần**.
+### YouTube Playables: lượt chơi theo thể loại
+
+Để so sánh, đây là kho game web có số lượt chơi công khai (22/12/2026, toàn cầu, Ước tính, Đọc bản gốc: [Playables Radar](https://playablesradar.com/stats)). Tỷ lệ tính trên 6,71 tỷ lượt.
+
+| Thể loại | Số game | Lượt chơi | Tỷ lệ lượt chơi |
+| --- | --- | --- | --- |
+| Mô phỏng | 575 | 1,72 tỷ | 26% |
+| Trí não, giải đố | 981 | 1,45 tỷ | 22% |
+| Hành động | 414 | 1,14 tỷ | 17% |
+| Arcade | 717 | 968 triệu | 14% |
+| Đua xe | 224 | 892 triệu | 13% |
+
+Đua xe có ít game nhưng lượt chơi giữa bảng cao nhất trong năm nhóm (352 nghìn mỗi game), gợi ý thể loại này còn chỗ cho game mới. Playables không công bố thể loại theo tuổi.
 
 ### Poki
 
-- Thanh đầu trang có 12 mục: bắn súng, xe, 2 người chơi, hành động, nhiều người, kỹ năng, phiêu lưu, .io, giải đố, trí não, dress up, thể thao ([danh mục](https://poki.com/en/categories), Đọc trang).
-- **Game xe chiếm 10% lượt chơi ở Mỹ**, với 154 game. Riêng Drive Mad chiếm 23,2% lượt chơi của nhóm này (9/2026, Chính thức, Đọc trang: [Game Intelligence](https://poki.com/blog/game-intelligence-car-games)).
-- Có hơn 250 game giải đố nhưng chỉ hơn 35 game học tập. Game học tập được chơi nhiều nhất là Master Chess, hơn 2,5 triệu lượt trong một năm ([giải đố](https://poki.com/en/puzzle), [học tập](https://poki.com/en/educational), Đọc trang).
-- Hai game có kết quả tốt nhất năm 2025 là Plonky và SnapStyle Dress Up ([tổng kết 2025](https://poki.com/blog/2025-at-poki-a-year-in-review), Đọc trang).
+- Thanh đầu trang có 12 mục: bắn súng, xe, 2 người chơi, hành động, nhiều người, kỹ năng, phiêu lưu, .io, giải đố, trí não, dress up, thể thao ([danh mục](https://poki.com/en/categories), Đọc bản gốc).
+- **Game xe chiếm 10% lượt chơi ở Mỹ**, với 154 game. Riêng Drive Mad chiếm 23,2% lượt chơi của nhóm này (9/2026, Chính thức, Đọc bản gốc: [Game Intelligence](https://poki.com/blog/game-intelligence-car-games)).
+- Có hơn 250 game giải đố nhưng chỉ hơn 35 game học tập. Game học tập được chơi nhiều nhất là Master Chess, hơn 2,5 triệu lượt trong một năm ([giải đố](https://poki.com/en/puzzle), [học tập](https://poki.com/en/educational), Đọc bản gốc).
+- Hai game có kết quả tốt nhất năm 2025 là Plonky và SnapStyle Dress Up ([tổng kết 2025](https://poki.com/blog/2025-at-poki-a-year-in-review), Đọc bản gốc).
 
 ### Mục cho trẻ em và chơi chung
 
@@ -196,48 +241,82 @@ Cả hai cổng **tách trẻ nhỏ sang tên miền riêng**, thay vì đặt m
 
 ### Trên cổng game web
 
-| Chỉ số | Số liệu | Loại, năm |
+| Chỉ số | Số liệu | Nguồn |
 | --- | --- | --- |
-| Phiên phổ biến nhất | 11–20 phút, 2–3 game | Chính thức, 5/2026, 2.000 người ở Mỹ và Anh, Đọc trang: [Poki](https://poki.com/blog/state-of-web-gaming-report-2026) |
-| Chơi nhiều lần mỗi ngày | 37% | như trên |
-| Chơi khi thư giãn ở nhà | 80%; lúc nghỉ ngắn 34%; đi lại 22%; ở trường, chỗ làm 15% | như trên |
-| Thường chơi cùng bạn hoặc người nhà | 54% | như trên |
-| Phiên trung bình CrazyGames ở Mỹ | Khoảng 30 phút | Chính thức, 5/2026, Trích đoạn: [tổng hợp](https://biznooz.com/the-98000-year-coffee-break-crazygames-data-reveals-massive-scale-of-us-browser-gaming/) |
-| Thời gian mỗi lần vào Poki | 8 phút 6 giây | Ước tính, 11/2026, Trích đoạn: [Similarweb](https://www.similarweb.com/website/poki.com/) |
+| Phiên phổ biến nhất | 11–20 phút, 2–3 game | Poki 5/2026, tự khai |
+| Chơi nhiều lần mỗi ngày | 37% | Poki 5/2026 |
+| Hoàn cảnh chơi | Ở nhà 80%, nghỉ ngắn 34%, đi lại 22%, ở trường hoặc chỗ làm 15% | Poki 5/2026 |
+| Thường chơi cùng bạn hoặc người nhà | 54% | Poki 5/2026 |
+| Phiên trung bình, CrazyGames ở Mỹ | 30 phút | CrazyGames 5/2025–5/2026, đo trên nền tảng |
+| Thời gian mỗi lượt vào Poki / CrazyGames / Coolmath / Y8 | 13:30 / 12:42 / 7:54 / 11:27 | Semrush 11/2026, ước tính |
+| Thời gian mỗi lượt vào Poki | 8:06 | Similarweb 11/2026, ước tính, Trích đoạn |
 
-Ba số về độ dài phiên dùng ba cách đo khác nhau (tự khai, đo trong cổng, mô hình lượt truy cập), nên không so trực tiếp được. Khảo sát của Poki chưa nêu tuổi người trả lời ở phần tóm tắt trên web.
+Các nguồn đo khác cách nên không so trực tiếp được. Hai bên ước tính cùng một trang còn lệch nhau hơn 5 phút.
 
-### Theo tuổi
+**Thiết bị ở Việt Nam có điểm đáng chú ý.** Semrush ước tính phần lớn lượt vào từ Việt Nam là máy tính:
 
-Đây là thời gian chơi game nói chung, **không phải trên cổng web**.
-
-| Tuổi | Thời gian mỗi ngày | Nguồn |
+| Trang | Máy tính | Điện thoại |
 | --- | --- | --- |
-| 2–4 | 21 phút | Common Sense 2025 (Mỹ), Ước tính vì qua báo, Trích đoạn: [Kidscreen](https://kidscreen.com/2025/02/27/report-kids-are-spending-more-time-gaming-post-pandemic/) |
-| 5–8 | 64 phút | như trên |
-| 8–12 | 1 giờ 27 phút | Common Sense 2021 (Mỹ), Chính thức, Trích đoạn: [tờ số liệu về game](https://www.commonsensemedia.org/sites/default/files/research/report/2021-8-18-census-fact-sheet-gaming_0.pdf) |
-| 13–18 | 1 giờ 46 phút | như trên |
+| Poki, Việt Nam | 79% | 21% |
+| CrazyGames, Việt Nam | 77% | 23% |
+| Y8, Việt Nam | 94% | 6% |
 
-| Tuổi | Thiết bị | Nguồn |
-| --- | --- | --- |
-| 0–8 | Trong 38 phút chơi mỗi ngày: điện thoại, máy tính bảng 21; console 13; máy tính 4 | Kidscreen, như trên |
-| 3–17 | Console 50%, điện thoại 50%, máy tính bảng 47%, máy tính 23% | Chính thức, 2026, Anh, Trích đoạn: [Ofcom](https://www.ofcom.org.uk/siteassets/resources/documents/online-safety/research-statistics-and-data/protecting-children/grow-up-gaming-summary/growing-up-gaming-research-summary.pdf?v=426354) |
-| 13–17 | Console 73%, điện thoại 70% | Ước tính, 2024, Mỹ, Trích đoạn: trang dẫn lại [Pew](https://www.pewresearch.org/internet/2024/05/09/teens-and-video-games-today/) |
-| Từ 8 tuổi | Điện thoại đứng đầu ở mọi nhóm tuổi (80% chung) | Chính thức, 2026, Mỹ, Trích đoạn: [ESA](https://www.theesa.com/two-thirds-of-americans-play-video-games-every-week-according-tonew-report-from-the-entertainment-software-association/) |
+Ước tính kiểu này có thể thiếu lượt mở trong Zalo, Facebook và ứng dụng. Vì vậy chưa đủ để đổi luật "điện thoại trước" (P4), nhưng đủ lý do để kiểm bản máy tính kỹ như bản điện thoại và xem số thật của Game9K.
 
-Trong số phụ huynh Mỹ có chơi game hằng tuần (75%), **81% chơi cùng con** (2026, cùng nguồn ESA).
+### Thời gian theo tuổi
+
+Đây là thời gian chơi game nói chung ở Mỹ, **không phải trên cổng web**. Nguồn: Common Sense, Chính thức, Đọc bản gốc.
+
+| Tuổi | Mỗi ngày | Điện thoại, máy tính bảng | Console | Máy cầm tay | Máy tính | Năm đo |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2–4 | 21 phút | 14 | 2 | 3 | 2 | 2024 |
+| 5–8 | 64 phút | 34 | 16 | 8 | 6 | 2024 |
+| 8–12 | 87 phút | 33 | 40, gồm máy cầm tay | | 13 | 2021 |
+| 13–18 | 106 phút | 25 | 55, gồm máy cầm tay | | 26 | 2021 |
+
+Chênh lệch nam nữ lớn ở 8–18 tuổi: nam 2 giờ 20 phút, nữ 54 phút mỗi ngày.
+
+### Thiết bị theo tuổi
+
+Tỷ lệ người chơi từng dùng thiết bị đó (Mỹ, ESA 2026, trang 16, Chính thức, Đọc bản gốc):
+
+| Thiết bị | Gen Alpha (8–13) | Gen Z (14–29) | Millennials (30–45) | Gen X (46–61) | Boomers+ (62–90) |
+| --- | --- | --- | --- | --- | --- |
+| Điện thoại | 81% | 80% | 75% | 84% | 84% |
+| Máy tính | 39% | 56% | 45% | 30% | 39% |
+| Console | 72% | 67% | 59% | 28% | 7% |
+
+- Thiếu niên 13–17 ở Mỹ (Pew, 2023): console 73%, điện thoại 70%, máy tính 49%, máy tính bảng 33%. Nữ chơi game giảm theo tuổi: 81% ở 13–14, còn 67% ở 15–17; nam gần như không đổi.
+- Trẻ 3–17 ở Anh (Ofcom 2026, Trích đoạn): console 50%, điện thoại 50%, máy tính bảng 47%, máy tính 23%.
+- **Chơi cùng con:** 75% phụ huynh Mỹ có chơi game; trong số đó 81% chơi cùng con, 52% chơi cùng con hằng tuần. Lý do số 1 là "cả nhà đều vui" (ESA 2026, trang 29).
 
 ## 5. Việt Nam
 
-| Số liệu | Loại, năm | Đánh giá |
-| --- | --- | --- |
-| Việt Nam chiếm 5,4% lượt truy cập Poki | Ước tính, 11/2026 (mục 1) | Dùng được, là ước tính |
-| 70% người chơi game di động 18–34 tuổi; 63% nam, 37% nữ | Ước tính, trang dẫn lại Cimigo: [Dirox](https://dirox.com/blog/mobile-gaming-in-vietnam) | Chưa thấy bản gốc |
-| 18–34: 58%; 13–17: khoảng 22%; 35–50: 15% | Ước tính, 2026: [Pokeduko](https://pokeduko.net/mobile-gaming/vietnam-gaming-industry-the-rising-powerhouse-of-southeast-asia-in-2026/) | Không rõ phương pháp, lệch với dòng trên |
-| Nữ thích phiêu lưu, giải đố; nam thích bắn súng, MOBA, đối kháng | Chính thức, năm chưa rõ: [Cốc Cốc](https://advertisingvietnam.com/article/coc-coc-su-that-la-nu-gioi-choi-game-vao-ban-dem-nhieu-hon-nam-gioi-p23883) | Chỉ để biết hướng, không chia tuổi |
-| 82% trẻ 12–13 và 93% trẻ 14–15 dùng internet hằng ngày | Ước tính, UNICEF 2022 qua báo: [Thế giới và Việt Nam](https://baoquocte.vn/xay-la-chan-cho-tre-em-tren-khong-gian-mang-438649.html) | Là dùng internet, **không phải chơi game** |
+### Trẻ 12–17 tuổi chơi game trực tuyến ít nhất mỗi tuần
 
-Tất cả đọc qua trích đoạn. Không nên dùng các số này để chia kệ. Dữ liệu lượt chơi của chính Game9K sẽ đáng tin hơn.
+| Nhóm | Tỷ lệ |
+| --- | --- |
+| Tất cả | **49%** |
+| 12–13 tuổi | 47% |
+| 14–15 tuổi | 47% |
+| 16–17 tuổi | 53% |
+| Nam | 69% |
+| Nữ | 33% |
+
+UNICEF, Disrupting Harm Việt Nam, trang 29: 994 trẻ có dùng internet, khảo sát 11/2020–02/2021 (Chính thức, Đọc bản gốc). Đây là số mạnh nhất tìm được về trẻ em Việt Nam. Cùng báo cáo: 10% trẻ không được phép chơi game trực tuyến, 33% chỉ được chơi khi có phép hoặc có người trông. Tức hơn 4 trên 10 trẻ chơi hay không là do người lớn quyết định, nên Game9K cần thuyết phục cả phụ huynh.
+
+### Các số khác
+
+| Số liệu | Loại, thời điểm | Đánh giá |
+| --- | --- | --- |
+| Khoảng 17,1 triệu lượt mỗi tháng vào Poki, CrazyGames, Y8 | Suy luận từ Semrush, 11/2026 | Dùng được, ghi rõ là ước tính |
+| Game do Việt Nam làm: 4,9 tỷ lượt tải, thứ 2 thế giới; mô phỏng, giải đố, arcade chiếm 66% | Ước tính, báo cáo 2025, Đọc bản gốc: [Mobidictum](https://mobidictum.com/vietnam-mobile-game-report-2025/) | Nói về game **làm ở** Việt Nam, không phải sở thích người Việt |
+| Doanh thu game di động Việt Nam hơn 800 triệu USD năm 2024 | Chính thức của Gamota, Đọc bản gốc: [Appota](https://appota.com/en/insights/vietnam-digital-economy-data-index) | Không chia tuổi |
+| 70% người chơi game di động 18–34 tuổi; 63% nam | Ước tính, dẫn lại Cimigo, Trích đoạn: [Dirox](https://dirox.com/blog/mobile-gaming-in-vietnam) | Chưa thấy bản gốc, không nên dùng |
+| 18–34: 58%; 13–17: khoảng 22%; 35–50: 15% | Ước tính, 2026, Trích đoạn: [Pokeduko](https://pokeduko.net/mobile-gaming/vietnam-gaming-industry-the-rising-powerhouse-of-southeast-asia-in-2026/) | Không rõ phương pháp, lệch với dòng trên, không nên dùng |
+| 56% người dùng mạng chơi game di động; nữ 59%, nam 54% | Chính thức, khoảng 2017, Trích đoạn: [Decision Lab](https://www.decisionlab.co/blog/what-you-should-know-about-mobile-gamers-in-vietnam) | Quá cũ |
+
+Chưa có số đáng tin về thể loại theo tuổi ở Việt Nam. Dữ liệu lượt chơi của Game9K sẽ đáng tin hơn các dòng cuối bảng.
 
 ## 6. Chưa có số liệu
 
@@ -246,13 +325,14 @@ Những chỗ dưới đây để trống, không đoán:
 1. **Tỷ lệ trẻ em, thiếu niên, người lớn của Poki.**
 2. **CrazyGames chia nhỏ dưới 18 tuổi** (dưới 13, 13–15, 16–17) và trên 25 tuổi.
 3. **Thể loại theo tuổi trên chính Poki và CrazyGames.**
-4. **Thời gian phiên và thiết bị theo tuổi trên cổng web.** Nhiều trang thống kê có bảng này nhưng số mâu thuẫn và không dẫn nguồn gốc, nên đã bỏ.
-5. **Tỷ lệ điện thoại và máy tính hiện nay của hai cổng.** Chỉ có lời CEO CrazyGames khoảng giữa 2024: điện thoại chiếm chừng 20% và tăng nhanh.
+4. **Tỷ lệ từng nhóm tuổi trên Similarweb.** Chỉ đọc được nhóm đông nhất.
+5. **Thời gian phiên và thiết bị theo tuổi trên cổng web.** Nhiều trang thống kê có bảng này nhưng số mâu thuẫn và không dẫn nguồn gốc, nên đã bỏ.
 6. **Bảng thể loại đầy đủ của Ofcom cho 8–11 và 12–15 tuổi**; mới có một số thể loại.
-7. **Thể loại theo tuổi ở Việt Nam.** Chưa tìm thấy báo cáo gốc của Appota, Decision Lab hay Bộ TT&TT.
-8. **Tuổi người chơi YouTube Playables, ABCya, PBS Kids.** Playables chỉ có một số lẻ: 2,8% phiên là người từ 65 tuổi, trong danh mục của một công ty ([Mediacube](https://mediacube.io/en-US/blog/youtube-playables-updates)). Với Coolmath Games, Similarweb ước tính nhóm đông nhất là 18–24 ([nguồn](https://www.similarweb.com/website/coolmathgames.com/)).
+7. **Thể loại theo tuổi ở Việt Nam**, và số người chơi game Việt Nam theo tuổi có phương pháp rõ ràng.
+8. **Tuổi người chơi YouTube Playables, ABCya, PBS Kids.** Playables chỉ có một số lẻ: 2,8% phiên là người từ 65 tuổi, trong danh mục của một công ty ([Mediacube](https://mediacube.io/en-US/blog/youtube-playables-updates), Trích đoạn).
+9. **Newzoo, Statista, Sensor Tower theo tuổi:** Newzoo không mở được; Statista chỉ hiện tiêu đề, số nằm sau đăng nhập; bài Sensor Tower mở được nhưng không chia tuổi.
 
-Tài liệu gốc nên mở trước để lấp chỗ trống: [sách trắng của Super League](https://www.superleague.com/instantplayreport2026) (thông cáo nói có số khán giả theo nền tảng và nhóm tuổi), PDF đầy đủ của Poki, Ofcom 2025–26 và ESA 2026.
+Nên mở tiếp: [sách trắng của Super League](https://www.superleague.com/instantplayreport2026) (thông cáo nói có số khán giả theo nền tảng và nhóm tuổi), PDF đầy đủ của Poki, và thông cáo gốc của CrazyGames.
 
 ## 7. Áp dụng cho Game9K
 
@@ -278,10 +358,10 @@ Có thể loại phổ biến ở nơi khác nhưng Game9K **không làm theo**:
 1. **Cho giải đố một chỗ rõ ràng trên trang chủ.** Đây là thể loại duy nhất có từ 51% trở lên ở mọi thế hệ. Trang chủ đã có kệ trí não, nhưng kệ này chọn theo kỹ năng; bốn hàng thể loại (`ROWS` trong `src/lib/shelves/lobby.ts`) là thể thao, đua xe, phiêu lưu, thời trang, chưa có giải đố. Đề xuất thử thêm hàng "Giải đố" gồm ghép hình, xếp màu, nối hình, tránh trùng game với kệ trí não, rồi đo tỷ lệ bấm.
 2. **Chia hàng "Cho bé" ở `/family` thành hai mức: "3–5 tuổi" và "6–8 tuổi".** Sở thích hai nhóm khác nhau rõ: 3–4 tuổi nghiêng về giải đố, 5–7 tuổi về xây dựng (34% so với 53%). Hiện hàng này lọc theo chữ "kids", "baby" trong tên game; nên thay bằng danh sách do người chọn, mỗi mức khoảng 12 game. Nhãn là gợi ý cho phụ huynh, không hỏi tuổi bé.
 3. **Thêm hàng "Xây và sáng tạo".** Xây dựng đứng đầu ở 3–12 tuổi (46%), vẫn đứng thứ hai ở 13–17 (42%), và cả nam lẫn nữ đều thích. Cần tuyển thêm game xếp khối, trang trí, làm vườn, làm bánh trước khi mở hàng.
-4. **Đưa "Chơi cùng nhau" lên cao và chia theo cách chơi.** 54% người chơi web thường chơi với bạn hoặc người nhà. Chia ba nhóm: một máy, mỗi người một máy, cùng phe. Ưu tiên game mà trẻ nhỏ và người lớn cân sức: Ô ăn quan, Cờ caro, Lật thẻ trí nhớ, bóng đá hai người, đua xe hai người.
+4. **Đưa "Chơi cùng nhau" lên cao và chia theo cách chơi.** 54% người chơi web thường chơi với bạn hoặc người nhà, và 81% phụ huynh có chơi game ở Mỹ chơi cùng con. Chia ba nhóm: một máy, mỗi người một máy, cùng phe. Ưu tiên game mà trẻ nhỏ và người lớn cân sức: Ô ăn quan, Cờ caro, Lật thẻ trí nhớ, bóng đá hai người, đua xe hai người.
 5. **Giữ cách đặt kệ theo nhu cầu, thêm kệ "Thư giãn".** CrazyGames đặt kệ theo tâm trạng: "5-minute fun", "Train your brain", "With friends", "Just relax". Game9K đã có kệ chơi nhanh, trí não và bạn bè, còn thiếu kệ thư giãn trên trang chủ. Kệ này hợp người lớn, nhất là từ 35 tuổi, mà không cần biết tuổi ai. Không đặt tên kệ "Game bé gái", "Game bé trai" như Poki.
 6. **Mở góc thi đấu lành mạnh cho 13–17 tuổi.** Nhóm này thích chơi nhiều người (49%) và bắn súng (40%). Đáp ứng nhu cầu cạnh tranh bằng thể thao, .io, đấu pháo tuyết, cờ, thử thách theo điểm. Game bắn súng giữ đúng mức tuổi hiện có, không đưa lên hàng gia đình.
-7. **Đo bằng số của Game9K, không đo trẻ em.** Đếm lượt chơi và tỷ lệ bấm theo **kệ và thể loại**, gộp chung mọi người, trong 4 tuần. Không ghi tuổi, không gắn với tài khoản hay thiết bị, không gửi câu trả lời tuổi của khách lên máy chủ (luật A7). Kệ nào kém thì đổi.
+7. **Đo bằng số của Game9K, không đo trẻ em.** Đếm lượt chơi và tỷ lệ bấm theo **kệ và thể loại**, gộp chung mọi người, trong 4 tuần. Không ghi tuổi, không gắn với tài khoản hay thiết bị, không gửi câu trả lời tuổi của khách lên máy chủ (luật A7). Xem thêm tỷ lệ máy tính và điện thoại, vì Semrush cho thấy người Việt vào cổng game web chủ yếu bằng máy tính. Kệ nào kém thì đổi.
 
 ### Thể loại hợp cho cả nhà
 
@@ -298,3 +378,31 @@ Xếp theo mức hợp, **suy luận** từ mục 2:
 ### Thứ tự nên làm
 
 Đề xuất 1, 5 và 7 trước, vì dùng game đã có. Đề xuất 2 và 4 tiếp theo, vì cần người chọn game. Đề xuất 3 và 6 làm sau, khi đã tuyển đủ game đạt chuẩn. Tất cả đều cần chủ dự án duyệt trước khi sửa kệ.
+
+## 8. Số liệu dùng cho hồ sơ gọi vốn
+
+Mười hai số dưới đây đều **đã đọc trực tiếp ở trang được dẫn**. Số 7 và 12 là báo ngành thuật lại báo cáo, chưa mở được báo cáo gốc. Giữ nguyên phần phạm vi và chữ "ước tính" khi đưa vào pitch deck, white paper hay yellow paper.
+
+| # | Tiếng Việt | English | Nguồn | Tin cậy |
+| --- | --- | --- | --- | --- |
+| 1 | Poki đạt 100 triệu người chơi mỗi tháng, so với 10 triệu năm 2020. | Poki reaches 100 million monthly players, up from 10 million in 2020. | [Poki, 2026](https://poki.com/blog/state-of-web-gaming-report-2026) | Vừa: hãng tự công bố |
+| 2 | CrazyGames có hơn 60 triệu người dùng mỗi tháng. | CrazyGames has over 60 million monthly users. | [CrazyGames, 2026](https://www.crazygames.com/) | Vừa: hãng tự công bố |
+| 3 | Người chơi trên Poki tạo ra 11,1 tỷ lượt chơi trong năm 2025. | Poki players generated 11.1 billion gameplays in 2025. | [Poki, 2025](https://poki.com/blog/2025-at-poki-a-year-in-review) | Vừa: hãng tự công bố |
+| 4 | Ước tính ba cổng Poki, CrazyGames và Y8 nhận khoảng 17 triệu lượt truy cập từ Việt Nam trong tháng 11/2026. | Poki, CrazyGames and Y8 received an estimated 17 million visits from Vietnam in November 2026. | Semrush: [Poki](https://www.semrush.com/website/poki.com/overview/), [CrazyGames](https://www.semrush.com/website/crazygames.com/overview/), [Y8](https://www.semrush.com/website/y8.com/overview/) | Vừa: ước tính, cộng lại |
+| 5 | Việt Nam ước tính là nguồn truy cập lớn thứ ba của CrazyGames, sau Mỹ và Ấn Độ (11/2026). | Vietnam is estimated to be CrazyGames' third-largest source of traffic, after the US and India (November 2026). | [Semrush](https://www.semrush.com/website/crazygames.com/overview/) | Vừa: ước tính |
+| 6 | 49% trẻ 12–17 tuổi có dùng internet ở Việt Nam chơi game trực tuyến ít nhất mỗi tuần (khảo sát 2020–2021). | 49% of internet-using children aged 12–17 in Vietnam play online games at least weekly (2020–2021 survey). | [UNICEF](https://www.unicef.org/innocenti/media/4181/file/DH-Viet-Nam-Report-2022.pdf) | Cao, nhưng đã cũ |
+| 7 | Phiên chơi trung bình trên CrazyGames ở Mỹ dài 30 phút, tính trên 1,74 tỷ phiên. | The average US session on CrazyGames lasts 30 minutes, based on 1.74 billion sessions. | [PocketGamer.biz, 5/2025–5/2026](https://www.pocketgamer.biz/report-hypercasual-and-puzzle-games-dominate-the-browser-gaming-space/) | Vừa: số của hãng |
+| 8 | 37% người chơi game web hằng tuần ở Mỹ và Anh chơi nhiều lần mỗi ngày. | 37% of weekly web gamers in the US and UK play several times a day. | [Poki, 5/2026](https://poki.com/blog/state-of-web-gaming-report-2026) | Vừa: Poki đặt hàng |
+| 9 | 62% người chơi game web hằng tuần ở Mỹ và Anh từng tải hoặc mua một game sau khi chơi thử trên web. | 62% of weekly web gamers in the US and UK have downloaded or bought a game after first playing it on the web. | [Poki, 5/2026](https://poki.com/blog/state-of-web-gaming-report-2026) | Vừa: Poki đặt hàng |
+| 10 | Giải đố là thể loại được chơi nhiều nhất ở Mỹ (59%), và đạt từ 51% ở mọi thế hệ. | Puzzle is the most-played genre in the US (59%), and reaches at least 51% in every generation. | [ESA, 2/2026](https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf) | Cao |
+| 11 | 75% phụ huynh Mỹ chơi game, và 81% trong số đó chơi cùng con. | 75% of US parents play video games, and 81% of them play with their children. | [ESA, 2/2026](https://www.theesa.com/wp-content/uploads/2026/06/2026-Essential-Facts-Booklet-05-27-26.pdf) | Cao |
+| 12 | Game do Việt Nam làm đạt 4,9 tỷ lượt tải, đứng thứ hai thế giới (báo cáo 2025). | Vietnamese-made mobile games reached 4.9 billion downloads, ranking second worldwide (2025 report). | [Mobidictum](https://mobidictum.com/vietnam-mobile-game-report-2025/) | Vừa: ước tính |
+
+**Chờ đối chiếu, chưa đưa vào hồ sơ:** "66% người dùng CrazyGames từ 18 tuổi trở lên" / "66% of CrazyGames users are 18 or older" ([Games Press, 10/2026](https://www.gamespress.com/en-US/CrazyGames-unveils-major-rebrand-with-DixonBaxi-as-the-web-game-rush-a)). Số này rất có ích nhưng mới đọc qua trích đoạn; cần mở thông cáo gốc.
+
+**Không nên viết trong hồ sơ:**
+
+- Không viết 17 triệu **người**: đó là lượt truy cập.
+- Không viết số 8 và 9 là của "người chơi game" nói chung: khảo sát chỉ hỏi người đã chơi game web ít nhất mỗi tuần.
+- Không dùng số của Poki, CrazyGames hay Mỹ như thể là số của Game9K hay của Việt Nam.
+- Không dùng "79% hypercasual" làm thị phần.
