@@ -147,15 +147,19 @@ test('the evening reminder: no crash and no banner when the player answer has no
     try {
         const { page, context, errors } = await phonePage(browser, PHONES[1]);
         await page.clock.setSystemTime(new Date('2026-12-23T20:00:00+07:00'));
-        let asked = 0;
-        await page.route('**/api/player/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
-        await page.route('**/api/player/me', (r) => {
-            asked += 1;
-            return r.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
+        await page.route('**/api/player/**', (r) => r.fulfill({ json: {} }));
+        // Answered in the page, as in sharePage. The page asks once its waiting events are sent, or after 3 seconds.
+        await page.addInitScript(() => {
+            const real = window.fetch.bind(window);
+            window.fetch = async (to, init) => {
+                if (String(to) !== '/api/player/me') return real(to, init);
+                window.__asked = true;
+                return new Response('{}', { headers: { 'Content-Type': 'application/json' } });
+            };
         });
         await open(page, HEART);
-        await page.waitForTimeout(1500);
-        assert.ok(asked > 0, 'the page read the player');
+        await page.waitForFunction(() => window.__asked, null, { timeout: 20_000 });
+        await page.waitForTimeout(1500); // time to draw the answer
         assert.equal(await page.locator('h1').count(), 1, 'the article still stands');
         assert.equal(await page.locator('[data-corner-busy]').count(), 0, 'no banner');
         assert.deepEqual(real(errors), []);
