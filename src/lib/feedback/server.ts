@@ -1,6 +1,7 @@
 import 'server-only';
 import { prisma } from '@/src/lib/prisma';
 import { cachedRead } from '@/src/lib/cachedRead';
+import { markIdeasSeen, unreadIdeas, votesByUpdate } from '@/src/lib/game-voice/db';
 import { isUnread, type FeedbackKind, type FeedbackStatus, type SiteUpdateKind } from './rules';
 
 /** Tag of the public Bảng tin thay đổi; an admin post or delete revalidates it. */
@@ -47,12 +48,25 @@ export async function myFeedback(userId: string): Promise<MyFeedback[]> {
     }));
 }
 
-/** How many of this account's Góp ý have news it has not opened yet (the dot on the avatar). */
+/**
+ * The ideas a player tapped "+1" on (doc 95) are an extra here: until its migration is applied, or
+ * when its read fails, "Góp ý của tôi" and the Bảng tin work as before.
+ */
+export const extra = <T>(work: Promise<T>, without: T): Promise<T> =>
+    work.catch((error) => {
+        console.error('[game-voice] left out of the feedback pages', error);
+        return without;
+    });
+
+/** How many of this account's Góp ý and "+1" have news it has not opened yet (the dot on the avatar). */
 export async function unreadCount(userId: string): Promise<number> {
-    const [row] = await prisma.$queryRaw<{ n: number }[]>`
-        SELECT count(*)::int AS n FROM "Feedback"
-        WHERE "userId" = ${userId}::uuid AND "changedAt" IS NOT NULL AND ("seenAt" IS NULL OR "changedAt" > "seenAt")`;
-    return row?.n ?? 0;
+    const [[row], ideas] = await Promise.all([
+        prisma.$queryRaw<{ n: number }[]>`
+            SELECT count(*)::int AS n FROM "Feedback"
+            WHERE "userId" = ${userId}::uuid AND "changedAt" IS NOT NULL AND ("seenAt" IS NULL OR "changedAt" > "seenAt")`,
+        extra(unreadIdeas(userId), 0),
+    ]);
+    return (row?.n ?? 0) + ideas;
 }
 
 /** The sender opened "Góp ý của tôi": the database stamps the time (it cannot be set to the past). */
@@ -60,21 +74,26 @@ export async function markSeen(userId: string): Promise<void> {
     await prisma.$executeRaw`
         UPDATE "Feedback" SET "seenAt" = now()
         WHERE "userId" = ${userId}::uuid AND "changedAt" IS NOT NULL AND ("seenAt" IS NULL OR "changedAt" > "seenAt")`;
+    await extra(markIdeasSeen(userId), undefined);
 }
 
 async function readUpdates(): Promise<SiteUpdateView[]> {
-    const rows = await prisma.siteUpdate.findMany({
-        orderBy: { createdAt: 'desc' },
-        take: 60,
-        select: { id: true, kind: true, title: true, body: true, createdAt: true, _count: { select: { feedbacks: true } } },
-    });
+    const [rows, votes] = await Promise.all([
+        prisma.siteUpdate.findMany({
+            orderBy: { createdAt: 'desc' },
+            take: 60,
+            select: { id: true, kind: true, title: true, body: true, createdAt: true, _count: { select: { feedbacks: true } } },
+        }),
+        extra(votesByUpdate(), new Map<string, number>()),
+    ]);
     return rows.map((r) => ({
         id: r.id.toString(),
         kind: r.kind as SiteUpdateKind,
         title: r.title,
         body: r.body,
         createdAt: r.createdAt.toISOString(),
-        fromFeedback: r._count.feedbacks,
+        // Written Góp ý and the "+1" of the ideas this post carried out (doc 95).
+        fromFeedback: r._count.feedbacks + (votes.get(r.id.toString()) ?? 0),
     }));
 }
 

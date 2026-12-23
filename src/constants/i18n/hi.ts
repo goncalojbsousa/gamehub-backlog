@@ -2410,7 +2410,7 @@ const hi: Catalogue = {
     "about.reason3Title":
         "Chip राह दिखाता है",
     "about.reason3Text":
-        "लोमड़ी Chip विज्ञान गेम में आपके साथ चलता है।",
+        "लोमड़ी Chip विज्ञान गेम में आपके साथ चलता है और \"Chip की ख़बरें\" में खेलने की गाइड लिखता है।",
     "about.reason4Title":
         "पहले वियतनामी, एक टैप में खेल",
     "about.reason4Text":

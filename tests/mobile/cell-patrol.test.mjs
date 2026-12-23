@@ -2,7 +2,7 @@
 // the white cell, buttons are thumb-sized, nothing is cut, two fingers move two cells, a round ends with one whole score.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BASE, ENGINES, launch } from './helpers.mjs';
+import { BASE, ENGINES, launch, settle } from './helpers.mjs';
 
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true },
@@ -27,7 +27,9 @@ async function layoutOk(page, label) {
 }
 /** A finger, as the browser reports it; Playwright's own touch cannot hold two at once. */
 const finger = (page, type, id, x, y) => page.evaluate(([type, id, x, y]) => document.getElementById('view').dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true })), [type, id, x, y]);
-const heroes = (page) => page.evaluate(() => CellPatrolNow.state().heroes.map((h) => h.x));
+const places = () => CellPatrolNow.state().heroes.map((h) => h.x), heroes = (page) => page.evaluate(places);
+/** A quick tap in one go: two calls from the test can be more than the game's 260 ms apart on a busy machine. */
+const tap = (page, id, x, y) => page.evaluate(([id, x, y]) => ['pointerdown', 'pointerup'].forEach((type) => document.getElementById('view').dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', clientX: x, clientY: y, bubbles: true, cancelable: true }))), [id, x, y]);
 const now = (page) => page.evaluate(() => CellPatrolNow.state().heroes[0].type);
 
 for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: sending the right white cell, alone and together, on the ${size.name}`, async () => {
@@ -41,8 +43,10 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: sending
             await page.goto(BASE + '/g/cell-patrol/index.html', { waitUntil: 'load' }); await page.waitForTimeout(300); await layoutOk(page, 'home'); assert.deepEqual(rounds, []);
             await page.locator('.cta').click(); await page.waitForSelector('#chipSays:not([hidden])'); await layoutOk(page, 'playing, with a hint'); assert.deepEqual(rounds, ['start']);
             const { width: w, height: h } = size.viewport, y = h * 0.7, [x0] = await heroes(page);
-            await finger(page, 'pointerdown', 1, w * 0.5, y); await finger(page, 'pointermove', 1, w * 0.72, y); await page.waitForTimeout(500); assert.ok((await heroes(page))[0] > x0 + 4, 'the cell follows the finger'); await finger(page, 'pointerup', 1, w * 0.72, y); assert.equal(await now(page), 't', 'a drag is not a tap');
-            await finger(page, 'pointerdown', 1, w * 0.5, y); await finger(page, 'pointerup', 1, w * 0.5, y); assert.equal(await now(page), 'nk', 'a quick tap swaps'); await page.locator('#bPick').dispatchEvent('pointerdown'); assert.equal(await now(page), 't'); await page.keyboard.press('Space'); assert.equal(await now(page), 'nk');
+            await finger(page, 'pointerdown', 1, w * 0.5, y); await finger(page, 'pointermove', 1, w * 0.72, y);
+            // The game moves at most 0.05 s per frame, and a browser that has just started may draw only one or two in half a second: wait for the move, not for a fixed time.
+            const followed = (x) => x[0] > x0 + 4; assert.ok(followed(await settle(page, places, followed)), 'the cell follows the finger'); await finger(page, 'pointerup', 1, w * 0.72, y); assert.equal(await now(page), 't', 'a drag is not a tap');
+            await tap(page, 1, w * 0.5, y); assert.equal(await now(page), 'nk', 'a quick tap swaps'); await page.locator('#bPick').dispatchEvent('pointerdown'); assert.equal(await now(page), 't'); await page.keyboard.press('Space'); assert.equal(await now(page), 'nk');
             await page.evaluate(() => { CellPatrolNow.state().gauge = PatrolCore.GAUGE; }); await page.locator('#bMark').dispatchEvent('pointerdown'); assert.ok(await page.evaluate(() => CellPatrolNow.state().mark > 0));
             // every hint fits in the dock
             for (const id of await page.evaluate(() => Object.keys(PatrolText.TIPS))) { await page.evaluate((id) => { const b = document.getElementById('chipSays'); document.getElementById('chipText').textContent = PatrolText.TIPS[id][/^vi/.test(document.documentElement.lang) ? 0 : 1]; b.hidden = false; }, id); await layoutOk(page, 'hint ' + id); }
@@ -50,8 +54,8 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: sending
             await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); await page.waitForTimeout(500); await layoutOk(page, 'result'); await page.waitForSelector('.sheet .g9kc-result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
             await page.locator('.sheet .plain').click(); await page.locator('.two .plain').nth(0).click(); await layoutOk(page, 'team rules'); await page.locator('.cta').click(); await page.waitForTimeout(100); await layoutOk(page, 'team');
             const [a, b] = await heroes(page); assert.ok(a < b, 'player 1 on the left');
-            await finger(page, 'pointerdown', 1, w * 0.25, y); await finger(page, 'pointerdown', 2, w * 0.75, y); await finger(page, 'pointermove', 1, w * 0.12, y); await finger(page, 'pointermove', 2, w * 0.88, y); await page.waitForTimeout(500);
-            const [a2, b2] = await heroes(page); assert.ok(a2 < a - 2 && b2 > b + 2, 'two fingers, two cells');
+            await finger(page, 'pointerdown', 1, w * 0.25, y); await finger(page, 'pointerdown', 2, w * 0.75, y); await finger(page, 'pointermove', 1, w * 0.12, y); await finger(page, 'pointermove', 2, w * 0.88, y);
+            const parted = ([a2, b2]) => a2 < a - 2 && b2 > b + 2; assert.ok(parted(await settle(page, places, parted)), 'two fingers, two cells');
             await page.keyboard.press('Escape'); await page.locator('.sheet .plain').nth(1).click(); await page.waitForSelector('.sheet .stats', { timeout: 4000 }); assert.equal(rounds.at(-1), 'end:undefined', 'no score from a team round');
             assert.deepEqual(errors, []); assert.deepEqual(outside, []); await ctx.close();
         }
