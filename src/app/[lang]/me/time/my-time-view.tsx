@@ -16,7 +16,7 @@ import { vnDay } from '@/src/lib/player/ids';
 import { DAY_LIMIT_MS, GAME_LIMIT_MS, isMinor, pickerYears } from '@/src/lib/player/age';
 import { DayGoal, useDayGoal } from './day-goal';
 import Link from '@/src/components/locale-link';
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
 import { QUICK_GAME } from '@/src/data/own-game-picks';
 import { gameTitle } from '@/src/data/playcombo';
 import { safeReturnPath } from '@/src/lib/auth/safeReturnPath';

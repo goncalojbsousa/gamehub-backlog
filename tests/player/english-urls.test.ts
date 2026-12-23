@@ -44,6 +44,7 @@ const APPROVED = new Set(
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     carbon
+    light city
     taxi head top
     engine
     runner sound

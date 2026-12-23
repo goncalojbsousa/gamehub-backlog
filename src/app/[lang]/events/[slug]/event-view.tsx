@@ -23,7 +23,7 @@ import { FxToggle, useSeasonNote } from '@/src/components/season/season-hero';
 import { useToday } from '@/src/components/season/use-season';
 import { EventSponsors } from '@/src/components/events/event-sponsors';
 import type { PublicSponsor } from '@/src/lib/sponsors/rules';
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
 
 // T2: the Tết goal of the player's groups, only on the Tết 2027 page.
 const TetGroupGoals = dynamic(() => import('@/src/components/story/tet-group-goals').then((m) => m.TetGroupGoals), { ssr: false });

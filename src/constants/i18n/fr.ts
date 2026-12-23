@@ -6570,6 +6570,8 @@ const fr: Catalogue = {
         "Chip et l’équipe des globules blancs",
     "owngame.g9k-organ-tank.title":
         "Chip et le tout petit tank",
+    "owngame.g9k-light-city.title":
+        "Chip illumine la ville",
     "owngame.g9k-cell-patrol.title":
         "Chip et la patrouille des cellules",
     "nav.chip.news":

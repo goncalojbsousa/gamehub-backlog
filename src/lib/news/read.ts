@@ -2,8 +2,7 @@
 import type { LocaleCode } from '@/src/constants/locales';
 import type { ServerT } from '@/src/lib/i18n/server-t';
 import type { TranslationKey } from '@/src/constants/translations';
-import { playPath } from '@/src/data/own-game-paths';
-import { ownGames } from '@/src/data/own-games';
+import { ownGames, playPath } from '@/src/data/own-games';
 import type { NewsMeta } from './articles';
 import type { NewsText } from './types';
 

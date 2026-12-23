@@ -16,7 +16,7 @@ import { getJson, groupHref, storyHref } from '@/src/components/story/use-story'
 import { useStopName } from '@/src/components/universe/stage-name';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { StoryNotice, wrap } from '../story-shared';
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
 
 export function ChapterView({ groupId, chapter }: { groupId: string; chapter: string }) {
     const { t, locale } = useLanguage();

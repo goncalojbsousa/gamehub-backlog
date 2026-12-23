@@ -1,4 +1,4 @@
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/own-games';
 import { inLocale } from '@/src/data/own-games-en';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';

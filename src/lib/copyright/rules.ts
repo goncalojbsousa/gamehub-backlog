@@ -6,7 +6,7 @@
  *  - a written request from an enforcement agency or court: take down within 24 hours.
  * Client-safe.
  */
-import { idFromSlug } from '@/src/data/own-game-paths';
+import { idFromSlug } from '@/src/data/own-games';
 import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { optionalUrl, paragraph, text } from '@/src/lib/studio/fields';

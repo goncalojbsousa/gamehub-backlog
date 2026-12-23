@@ -1,8 +1,11 @@
-/** Addresses of own games, apart from the list itself (own-games.ts) to keep client pages light. */
-
+/**
+ * Addresses of games, apart from own-games.ts: almost every page links to a game, and importing the function from there
+ * brought the descriptions of all our games to the browser with it (about 5 kB gzip on every page, 23/12/2026).
+ * Components take `playPath` from here; own-games.ts hands the same functions on for server code.
+ */
 /**
  * The address of each own game, in English like every other address. The ids
- * of own-games.ts stay: play history, scores and GameCuration are stored under them.
+ * above stay: play history, scores and GameCuration are stored under them.
  * next.config.mjs holds the same pairs (tests/player/addresses.test.ts).
  */
 const PUBLIC_SLUGS: Readonly<Record<string, string>> = {

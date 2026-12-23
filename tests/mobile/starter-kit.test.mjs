@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch, settle } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.KIT_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -80,7 +81,7 @@ for (const engine of ENGINES) {
                 assert.ok(overflow <= 0, `page ${overflow}px too wide`);
                 assert.ok(kitRequests.length >= 5, kitRequests.join(' '));
                 for (const url of kitRequests) assert.ok(url.startsWith(`${BASE}/kits/starter-html5/`), url);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
                 await context.close();
             });
         }

@@ -1,5 +1,7 @@
 import type { PlayComboGame } from './playcombo';
 
+export { idFromSlug, playPath, publicPlaySlugs } from './play-path';
+
 /**
  * An own game in the list below. `updatedOn` and `updateNote` (doc 71, kệ "Có bản
  * mới cho bạn") stand in for a studio's live build: set both when a new version
@@ -48,6 +50,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
  * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
+ * 'g9k-light-city' in 20261223173000_own_game_light_city (docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
@@ -367,6 +370,15 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
+        id: 'g9k-light-city',
+        title: 'Chip Thắp Sáng Thành Phố',
+        url: '/g/light-city/index.html',
+        image: '/g/covers/light-city.png',
+        description: 'Đặt tấm pin mặt trời, tua-bin gió, đập thuỷ điện và pin trữ, rồi kéo dây tới nhà, trường học, bệnh viện. Xem biểu đồ để biết giờ nào thiếu điện, chạy cả ngày và nhìn thành phố lên đèn. Mười hai thành phố, thêm một thành phố lớn dần mỗi ngày.',
+        searchEn: 'City building strategy: power grid, renewable energy.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-cell-patrol',
         title: 'Chip Tuần Tra Tế Bào',
         url: '/g/cell-patrol/index.html',
@@ -465,9 +477,6 @@ export const RETIRED_OWN_GAMES: ReadonlySet<string> = new Set([
     'g9k-noi-so',
 ]);
 
-// The addresses live in own-game-paths.ts, so a page that only links to a game does not load this whole list.
-export { idFromSlug, playPath, publicPlaySlugs } from './own-game-paths';
-
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
 
 export function isOwnGame(id: string): boolean {
@@ -510,6 +519,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
+    'g9k-light-city': ['LOGIC', 'MATH'],
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
