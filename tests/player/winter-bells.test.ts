@@ -7,9 +7,9 @@ import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from 
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip Rung Chuông Đêm Đông: dàn chuông tay, một hoặc hai người. docs/nghiep-vu/99-winter-bells.md
+// Chip Rung Chuông Đêm Đông: dàn chuông tay, một hoặc hai người. docs/nghiep-vu/105-winter-bells.md
 const read = (f: string) => readFileSync(f, 'utf8');
-const ID = 'g9k-winter-bells', DIR = 'public/g/winter-bells/', DOC = 'docs/nghiep-vu/99-winter-bells.md', SOURCES = 'docs/nghiep-vu/99b-winter-bells-sources.md';
+const ID = 'g9k-winter-bells', DIR = 'public/g/winter-bells/', DOC = 'docs/nghiep-vu/105-winter-bells.md', SOURCES = 'docs/nghiep-vu/105b-winter-bells-sources.md';
 const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'art.js', 'sound.js', 'game.js'].map((f) => DIR + f), FACES = ['chip', 'brother', 'father', 'mother', 'grandma', 'grandpa', 'sister'].map((f) => DIR + f + '.svg');
 type Song = { id: string; bpm: number; bar: number; turns: number; up: number; tune: string; under: string };
 type Note = { t: number; midi: number; bell: number; side: number; mine: boolean; pair: number; long: boolean; got: string; beat: number; second?: boolean };

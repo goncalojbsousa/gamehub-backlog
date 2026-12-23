@@ -1,8 +1,8 @@
-# 99 · Chip Rung Chuông Đêm Đông (`g9k-winter-bells`)
+# 105 · Chip Rung Chuông Đêm Đông (`g9k-winter-bells`)
 
 Lập ngày 23/12/2026. **Chủ dự án duyệt làm ngày 23/12/2026** ("ok làm"), theo đề xuất trong [nghiên cứu game mùa lễ](../research/game-mua-le-kito-giao-2026-12.md) (PR #363). Trạng thái: đã làm xong bản đầu, chờ chủ dự án duyệt gộp và áp migration.
 
-Nguồn nhạc và kiến thức: [99b](99b-winter-bells-sources.md).
+Nguồn nhạc và kiến thức: [105b](105b-winter-bells-sources.md).
 
 ## 1. Cổng 1: vì sao làm
 

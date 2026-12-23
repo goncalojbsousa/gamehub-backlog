@@ -1,4 +1,4 @@
-# 99b · Nguồn của Chip Rung Chuông Đêm Đông
+# 105b · Nguồn của Chip Rung Chuông Đêm Đông
 
 Đọc ngày 23/12/2026. Wikipedia là nguồn thứ cấp: đủ cho kiến thức phổ thông trong game, **chưa có tiến sĩ hay nhạc sĩ kiểm chứng**, nên trang game chưa được gắn nhãn "Đã kiểm chứng kiến thức" (luật P7).
 
