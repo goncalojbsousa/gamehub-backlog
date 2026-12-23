@@ -1,7 +1,8 @@
 /**
  * Owner, 23/12/2026: two people on one device earn no XP, though play time still counts for the
  * "play N minutes" challenge. XP comes with ROUND_END, so such a round must never send round_end:
- * G9K.together(true) in the SDK, or `silent` in shell.js for the games built on Round().
+ * G9K.together(true) in the SDK, or `silent` in shell.js for the games built on Round(), or no round
+ * at all: roundStart() only when the mode is not 'two'.
  * tests/mobile/two-players-no-xp.test.mjs plays the games and listens.
  */
 import { test } from 'node:test';
@@ -48,7 +49,7 @@ test('SDK: a round for two starts and ends without a word, and the next one alon
 test('every own game for two on one device keeps its two-player rounds to itself', () => {
     for (const id of OWN_TOGETHER_IDS) {
         const js = code(ownGames.find((g) => g.id === id)!.url);
-        assert.match(js, /G9K\.together\((?!false|true)[^)]+\); G9K\.roundStart\(\)|silent: true/, `${id}: say G9K.together(...) before roundStart()`);
+        assert.match(js, /G9K\.together\((?!false|true)[^)]+\); G9K\.roundStart\(\)|silent: true|if \([\w.]+ !== 'two'\) \{ inRound = true; G9K\.roundStart\(\); \}/, `${id}: say G9K.together(...) before roundStart()`);
     }
 });
 
