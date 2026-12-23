@@ -2181,6 +2181,8 @@ const ko: Catalogue = {
         "성탄 시즌 2026 동안 {target}일 도전 완료",
     "adm.tabGrowth":
         "성장",
+    "adm.tabShareSeo":
+        "공유와 SEO",
     "growth.weekly":
         "주간 K 계수",
     "growth.kTarget":

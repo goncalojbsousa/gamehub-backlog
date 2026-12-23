@@ -2181,6 +2181,8 @@ const ja: Catalogue = {
         "クリスマスシーズン 2026 期間中に{target}日チャレンジを達成",
     "adm.tabGrowth":
         "成長",
+    "adm.tabShareSeo":
+        "シェアとSEO",
     "growth.weekly":
         "週ごとのK係数",
     "growth.kTarget":

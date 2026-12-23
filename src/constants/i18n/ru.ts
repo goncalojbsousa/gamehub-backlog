@@ -2181,6 +2181,8 @@ const ru: Catalogue = {
         "Выполните задание {target} дней во время «Рождественского сезона 2026»",
     "adm.tabGrowth":
         "Рост",
+    "adm.tabShareSeo":
+        "Репосты и SEO",
     "growth.weekly":
         "K-фактор по неделям",
     "growth.kTarget":

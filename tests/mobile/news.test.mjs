@@ -98,7 +98,10 @@ for (const engine of ENGINES) {
     });
 }
 
-/** No numbers for this player, as when the database is away. A made-up `{}` would be an answer the server never gives. */
+/**
+ * No numbers for this player, as when the database is away. A made-up `{}` is an answer the server never gives:
+ * from 19:00 in Vietnam the daily reminder reads today's play from it.
+ */
 const noProgress = (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
 
 /** A guest's page with the share API answered, the clipboard and the system share sheet recorded. */

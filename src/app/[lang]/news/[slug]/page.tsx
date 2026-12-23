@@ -6,15 +6,14 @@ import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { CARD, FOCUS, NewsCard, PlayButton } from '@/src/components/news/news-bits';
 import { ShareRow } from '@/src/components/news/share-row';
-import { OG_LOCALES } from '@/src/constants/ogLocales';
 import { serverT } from '@/src/lib/i18n/server-t';
 import { localePath } from '@/src/lib/i18n/locale-path';
-import { NEWS, NEWS_LOCALES, findNews, newsCover, newsOgImage, newsPath, newsShots, relatedNews } from '@/src/lib/news/articles';
+import { NEWS, findNews, newsCover, newsPath, newsShots, relatedNews } from '@/src/lib/news/articles';
 import { newsIntros } from '@/src/lib/news/intros';
 import { newsGameTitle, newsLang, newsText } from '@/src/lib/news/read';
-import { ORGANIZATION_ID, breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
-import { langParam, pageMeta } from '@/src/lib/seo/meta';
-import { absoluteUrl } from '@/src/lib/site';
+import { newsJsonLd, newsMetadata } from '@/src/lib/news/seo';
+import { breadcrumbJsonLd, jsonLdText } from '@/src/lib/seo/jsonld';
+import { langParam } from '@/src/lib/seo/meta';
 
 /** Every article is known at build time (src/lib/news/articles.ts); any other address is a 404. */
 export const dynamic = 'force-static';
@@ -29,19 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const p = await params;
     const news = findNews(p.slug);
     if (!news) return { title: 'Game9K', robots: { index: false } };
-    // The ten languages that show the English article name /en/news/… as the canonical one.
-    const lang = newsLang(langParam(p));
-    const text = newsText(news, lang);
-    const meta = pageMeta({
-        title: text.title,
-        description: text.dek,
-        path: newsPath(news.slug),
-        locale: lang,
-        only: NEWS_LOCALES,
-        images: [{ url: newsOgImage(news, lang), width: 1200, height: 630, alt: text.title }],
-        card: 'summary_large_image',
-    });
-    return { ...meta, openGraph: { ...meta.openGraph, type: 'article', publishedTime: `${news.date}:00+07:00`, locale: OG_LOCALES[lang] } };
+    return newsMetadata(news, langParam(p));
 }
 
 function Block({ id, title, children, className = '' }: { id: string; title: string; children: ReactNode; className?: string }) {
@@ -81,7 +68,6 @@ export default async function NewsArticlePage({ params }: PageProps) {
         intros: newsIntros(news, locale, t, serverT('en')),
     };
     const day = new Intl.DateTimeFormat(lang === 'vi' ? 'vi' : 'en-GB', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${news.date}:00Z`));
-    const url = absoluteUrl(localePath(newsPath(news.slug), lang));
 
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-36 lg:pt-24">
@@ -95,18 +81,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
                             { name: t('nav.chip.news'), path: localePath('/news', locale) },
                             { name: text.title },
                         ]),
-                        {
-                            '@context': 'https://schema.org',
-                            '@type': 'BlogPosting',
-                            headline: text.title,
-                            description: text.dek,
-                            image: absoluteUrl(newsOgImage(news, lang)),
-                            datePublished: `${news.date}:00+07:00`,
-                            inLanguage: lang,
-                            mainEntityOfPage: url,
-                            author: { '@id': ORGANIZATION_ID },
-                            publisher: { '@id': ORGANIZATION_ID },
-                        },
+                        newsJsonLd(news, locale),
                     ]),
                 }}
             />

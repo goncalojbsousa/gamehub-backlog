@@ -2183,6 +2183,8 @@ const vi = {
         "Hoàn thành thử thách {target} ngày trong sự kiện Mùa Giáng Sinh 2026",
     "adm.tabGrowth":
         "Lan truyền",
+    "adm.tabShareSeo":
+        "Chia sẻ & SEO",
     "growth.weekly":
         "Hệ số K theo tuần",
     "growth.kTarget":

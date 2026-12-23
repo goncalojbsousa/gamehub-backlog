@@ -2181,6 +2181,8 @@ const zh: Catalogue = {
         "在 2026 圣诞季活动中完成 {target} 天挑战",
     "adm.tabGrowth":
         "增长",
+    "adm.tabShareSeo":
+        "分享与 SEO",
     "growth.weekly":
         "每周 K 系数",
     "growth.kTarget":
