@@ -2400,45 +2400,45 @@ const es: Catalogue = {
     "about.reasonsTitle":
         "10 cosas que hacen a Game9K",
     "about.reason1Title":
-        "Solo diversión sana",
+        "Juegos de ciencia divertidos con fuentes públicas",
     "about.reason1Text":
-        "Sin juegos de azar, cartas, mahjong ni apuestas. Game9K los retiró todos y no los acepta de los estudios.",
+        "Más de 12 juegos sobre el cuerpo humano, biología y química. Las fuentes de cada juego están en nuestros documentos públicos de GitHub, junto con los datos que aún necesitan una.",
     "about.reason2Title":
-        "Juegos seleccionados",
+        "Sin doctor no hay etiqueta, y los errores son públicos",
     "about.reason2Text":
-        "Más de 1970 juegos, elegidos entre más de 20 000 de los editores; solo unos 300 de los mejores llegan a los estantes. La puntuación de calidad sale de cómo juega la gente y de la velocidad de carga; tócala para ver por qué. Una persona revisa cada juego de los estudios.",
+        "En la mayoría de los juegos de ciencia, una IA revisó antes los datos principales, y es público cuántos hubo que corregir. Un juego solo lleva la etiqueta «Datos verificados» cuando una persona con doctorado firma la versión exacta en uso, con su especialidad a la vista; una versión nueva apaga la etiqueta. Ningún juego la tiene todavía.",
     "about.reason3Title":
-        "Juega y mira cómo mejoras",
+        "Chip marca el camino",
     "about.reason3Text":
-        "Niveles, insignias, 6 habilidades y una racha con días de descanso, sumando todos tus juegos.",
+        "El zorro Chip te acompaña por los juegos de ciencia.",
     "about.reason4Title":
-        "Juega con amigos",
+        "Primero en vietnamita, un toque y a jugar",
     "about.reason4Text":
-        "Compite por XP cada semana en tu grupo y envía retos. No hay chat: ningún desconocido te escribe.",
+        "Escrito para jugadores vietnamitas, con muchos juegos de ciencia que siguen el programa escolar. Sin instalar, sin cuenta, pensado primero para el móvil; 11 idiomas más.",
     "about.reason5Title":
-        "Padres tranquilos",
-    "about.reason5Text":
-        "Cuentas de menores de 18: hasta 60 minutos por juego y 180 al día, perfil privado y ningún juego por encima de su edad.",
-    "about.reason6Title":
         "Juega toda la familia",
+    "about.reason5Text":
+        "Los grupos familiares compiten cada semana; envía un juego directo a la página de inicio de tu hijo. No hay chat: ningún desconocido escribe.",
+    "about.reason6Title":
+        "Padres tranquilos",
     "about.reason6Text":
-        "Crea un grupo para tu familia, compitan cada semana y superen sus récords.",
+        "Cuentas de menores de 18: como máximo 60 minutos por juego y 180 al día, perfil privado y ningún juego por encima de su edad.",
     "about.reason7Title":
-        "Envía juegos a tu hijo, directo o con un enlace",
+        "Compartir a la vietnamita",
     "about.reason7Text":
-        "En un grupo familiar, el juego aparece en la página de inicio de tu hijo. O envía un enlace por Zalo o Messenger: un toque y a jugar, sin cuenta.",
+        "Zalo primero, tarjetas de resultado, enlaces «Devolver el reto» y códigos QR para jugar juntos en el momento.",
     "about.reason8Title":
-        "Abrir y jugar",
+        "Solo diversión sana",
     "about.reason8Text":
-        "Sin instalar, sin cuenta. Pensado primero para el móvil, en vietnamita y otros 11 idiomas.",
+        "Sin juegos de azar, cartas, mahjong ni apuestas. Game9K los retiró todos y no los acepta de los estudios.",
     "about.reason9Title":
-        "Crea y envía juegos",
+        "Seleccionados, y con el porqué a la vista",
     "about.reason9Text":
-        "Dibuja tu nivel y reta a tus amigos. Los estudios envían juegos y conservan sus derechos.",
+        "Más de 1970 juegos elegidos entre más de 20 000; unos 300 de los mejores están en los estantes. Toca una puntuación para ver cómo se calcula. Sin cifras falsas de usuarios.",
     "about.reason10Title":
-        "Honesto y claro",
+        "Estudios de cualquier país conservan sus derechos",
     "about.reason10Text":
-        "La puntuación es pública, invitar amigos no da dinero y no inventamos cifras de usuarios.",
+        "Los estudios de Vietnam o de cualquier otro país pueden enviar juegos, sin exclusividad, y ver los datos de sus propios juegos.",
     "adm.tabCuration":
         "Revisión de juegos",
     "cur.outside":
@@ -6746,6 +6746,8 @@ const es: Catalogue = {
         "En este artículo",
     "owngame.g9k-river-detective.title":
         "Chip, detective del río",
+    "owngame.g9k-chip-runner.title":
+        "Chip explora el cuerpo",
 };
 
 export default es;
