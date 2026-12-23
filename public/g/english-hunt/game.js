@@ -1,7 +1,8 @@
 /** Chip Tìm Đồ Bằng Tiếng Anh · screens, taps, saving and rounds (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md). Game9K's own code. */
-(function () {
+// The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): stars, words and tips on any machine.
+G9K.load({ old: 'g9k_english_hunt_v1', progress: HuntCore.reached }).then(function (saved) {
     'use strict';
-    var C = HuntCore, D = HuntScenes, S = HuntStage, A = HuntArt, X = HuntText, N = GameNotes, V = HuntSpeech, KEY = 'g9k_english_hunt_v1', WAIT = 1250;
+    var C = HuntCore, D = HuntScenes, S = HuntStage, A = HuntArt, X = HuntText, N = GameNotes, V = HuntSpeech, WAIT = 1250;
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -13,24 +14,25 @@
     var STAR = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 13 14 1.600-10.500 9.600 3 14L24 35l-12.500 7.200 3-14L4 18.600 18 17z" fill="FILL" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/></svg>';
 
     // ─── One object holds everything that is kept ────────────────────────────
-    var state = C.clean(read());
-    function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
-    function keep() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
+    var state = C.clean(saved);
+    function keep(restart) { G9K.save(state, { restart: restart === true }); }
+    /** Pages of the study notebook the player already has; saying one again is harmless. */
+    function tell() { Object.keys(state.tips).forEach(function (id) { if (N.tips[id]) G9K.learn(id); }); D.SCENES.forEach(function (s) { C.halves(s).forEach(function (half, i) { if (half.every(function (w) { return state.met[w]; })) G9K.learn('words-' + s.id + '-' + (i + 1)); }); }); }
 
     // ─── The picture ─────────────────────────────────────────────────────────
     var g = null, list = [], view = null, nodes = {}, timer = 0, idle = 0, box = $('scene'), veil = $('veil');
     /** The picture is as large as fits between the bars; its wall, sky and floor run on to the edges of the screen. */
     function fit() {
         if (!g) return;
-        var W = innerWidth, H = innerHeight, side = H <= 460 && W >= 500, low = document.querySelector('.ask').offsetHeight + 20, a = side ? { x: 220, y: 4, w: W - 224, h: H - 8 } : { x: 0, y: 60, w: W, h: H - 60 - low };
-        var form = Math.min(a.w / 800, a.h / 1000) > Math.min(a.w / 1500, a.h / 840) ? 'p' : 'l', z = D.SIZE[form], k = Math.min(a.w / z[0], a.h / z[1]), extra = form === 'p' ? Math.max(0, Math.min(300, Math.round((a.h / k - z[1]) / 20) * 20)) : 0;
+        var W = innerWidth, H = innerHeight, side = H <= 460 && W >= 500, low = document.querySelector('.low').offsetHeight + 10, a = side ? { x: 220, y: 4, w: W - 224, h: H - 8 } : { x: 0, y: 60, w: W, h: H - 60 - low };
+        var again = false, form = Math.min(a.w / 800, a.h / 1000) > Math.min(a.w / 1500, a.h / 840) ? 'p' : 'l', z = D.SIZE[form], k = Math.min(a.w / z[0], a.h / z[1]), extra = form === 'p' ? Math.max(0, Math.min(300, Math.round((a.h / k - z[1]) / 20) * 20)) : 0;
         if (!view || view.form !== form || view.g !== g || Math.abs(view.extra - extra) > 60 || a.h / k < z[1] + view.extra) {
             box.innerHTML = S.svg(g.scene, g.at, form, true, extra); list = S.things(g.scene, g.at, form, extra); nodes = {};
             [].forEach.call(box.querySelectorAll('[data-id]'), function (e) { var id = e.getAttribute('data-id'), w = C.wordAt(g.scene, id); nodes[id] = e; if (!w) return; e.setAttribute('role', 'button'); e.setAttribute('tabindex', '0'); e.setAttribute('aria-label', nameOf(id).vi); });
-            box.firstChild.removeAttribute('aria-hidden');
+            box.firstChild.removeAttribute('aria-hidden'); again = true;
         } else extra = view.extra;
         view = { form: form, g: g, k: k, extra: extra, x: a.x + (a.w - z[0] * k) / 2, y: a.y + (a.h - (z[1] + extra) * k) / 2 };
-        box.firstChild.setAttribute('viewBox', [-view.x / k, -view.y / k, W / k, H / k].map(function (n) { return n.toFixed(2); }).join(' ')); light();
+        box.firstChild.setAttribute('viewBox', [-view.x / k, -view.y / k, W / k, H / k].map(function (n) { return n.toFixed(2); }).join(' ')); light(); if (again && g.tries >= 3 && !g.busy) glow();
     }
     function spot(id) { var t = list.filter(function (q) { return q.id === id; })[0]; return { x: view.x + t.x * view.k, y: view.y + (t.y - t.h / 2) * view.k, top: view.y + (t.y - t.h) * view.k, bottom: view.y + t.y * view.k, r: Math.max(t.w, t.h) * view.k / 2 }; }
     /** A point where a tap means this thing (used by tests and pictures). */
@@ -50,14 +52,10 @@
         t.style.transform = 'translate(' + Math.round(Math.max(6, Math.min(innerWidth - w - 6, p.x - w / 2))) + 'px,' + Math.round(y) + 'px)';
     }
 
-    // ─── Chip helps when stuck: ../chip-coach.js when the page has it, a line on the card when not ─
-    var coach = window.ChipCoach ? ChipCoach({ game: 'english-hunt', notes: N.tips, slot: $('coach'), quiet: function () { return !g || g.busy || !veil.hidden; }, onBook: function () { book('tips'); } }) : null;
-    function tipSays(id) { return { note: id, say: function () { return tx(X.SAYS[id]); } }; }
-    function tip(id) {
-        if (state.tips[id] !== 1) { state.tips[id] = 1; keep(); }
-        if (coach) return coach.miss(id, tipSays(id));
-        $('sub').textContent = tx(X.SAYS[id]); $('sub').hidden = false; fit(); if (G9K.learn) G9K.learn(id);
-    }
+    // ─── Chip helps when stuck (../chip-coach.js): above the card, and the picture moves up to make room ─
+    var coach = ChipCoach({ game: 'english-hunt', notes: N.tips, slot: $('coach'), quiet: function () { return !g || g.over || g.busy || !veil.hidden; }, onShow: function () { room(true); }, onHide: function () { room(false); }, onBook: function () { book('tips'); } });
+    function room(on) { document.querySelector('.low').classList.toggle('coached', on); fit(); }
+    function idea(t) { var id = N.tipFor(t); return { note: id, say: function () { if (!state.tips[id]) { state.tips[id] = 1; keep(); } return tx(X.SAYS[id]); } }; }
 
     // ─── A round ─────────────────────────────────────────────────────────────
     function play(o) {
@@ -69,7 +67,7 @@
     function now() { return g.tasks[g.i]; }
     function ask() {
         g.tries = 0; g.hint = false; g.busy = false; g.shown = !(g.ears && FX.soundOn()); g.at0 = performance.now(); clearMarks(); $('labels').textContent = ''; $('mask').hidden = true; card(true); fit(); speak(true);
-        if (coach) coach.wait(N.tipFor(now()), 20, tipSays(N.tipFor(now())));
+        coach.wait(N.tipFor(now()), 20, idea(now()));
     }
     function card(fresh) {
         var t = now(), b = $('word'), w = D.WORDS[t.word], n = t.text.length; $('score').textContent = num(g.sum);
@@ -85,16 +83,16 @@
     function choose(id) {
         if (!g || g.over || g.busy) return;
         var t = now(), n = nameOf(id), p = spot(id);
-        if (coach) coach.still();
+        coach.still();
         if (t.ok.indexOf(id) >= 0) return right(id, t, p);
         if (!n) return move(id, 'not'); // a shelf or a cupboard has no word here: nothing is counted
         g.tries++; move(id, 'not'); FX.sound('bad'); mood('no'); tag(id, n.en, n.vi);
-        if (g.tries === 2) tip(N.tipFor(t)); if (g.tries >= 3) glow();
+        coach.miss(N.tipFor(t), idea(t)); if (g.tries >= 3) glow();
         var mine = g, at = g.i, tries = g.tries;
         V.say(g.scene.id, n.kind, n.n).then(function (ok) { if (ok && mine === g && at === g.i && tries === g.tries && !g.busy && !g.over) setTimeout(function () { if (mine === g && at === g.i && tries === g.tries && !g.busy && !g.over && veil.hidden) speak(); }, 250); });
     }
     function right(id, t, p) {
-        g.busy = true; g.tries++; clearTimeout(idle); clearMarks(); $('mask').hidden = true; if (coach) coach.good();
+        g.busy = true; g.tries++; clearTimeout(idle); clearMarks(); $('mask').hidden = true; coach.good();
         var got = C.points({ tries: g.tries, hint: g.hint, sec: (performance.now() - g.at0) / 1000, ears: g.ears && !g.shown }), clear = g.tries === 1 && !g.hint;
         g.sum += got; if (clear) g.first++; g.marks[g.i] = clear ? 'b' : 'a';
         if (!g.shown) { g.shown = true; }
@@ -103,7 +101,7 @@
     }
     function met(w) {
         if (state.met[w]) return; state.met[w] = 1; g.fresh++; keep();
-        C.halves(g.scene).forEach(function (half, i) { if (half.indexOf(w) >= 0 && half.every(function (q) { return state.met[q]; }) && G9K.learn) G9K.learn('words-' + g.scene.id + '-' + (i + 1)); });
+        C.halves(g.scene).forEach(function (half, i) { if (half.indexOf(w) >= 0 && half.every(function (q) { return state.met[q]; })) G9K.learn('words-' + g.scene.id + '-' + (i + 1)); });
     }
     function mood(k) { var c = $('chip'); c.classList.remove('yes', 'no'); void c.offsetWidth; c.classList.add(k); }
     function glow() { now().ok.forEach(function (id) { var e = nodes[id] && nodes[id].querySelector('.it'); if (e) e.classList.add('glow'); }); }
@@ -115,12 +113,12 @@
     }
     function hint() { if (!g || g.over || g.busy) return; $('bHint').classList.remove('call'); FX.sound('tap'); if (g.hint) glow(); g.hint = true; light(); speak(); }
     function finish() {
-        g.over = true; $('labels').textContent = ''; var n = C.stars(g.first, g.tasks.length), day = g.stage < 0;
+        g.over = true; coach.still(); coach.hide(); $('labels').textContent = ''; var n = C.stars(g.first, g.tasks.length), day = g.stage < 0;
         if (day) { state.dayBest = state.day === g.day ? Math.max(state.dayBest, g.sum) : g.sum; state.day = g.day; } else state.stars[g.scene.id][g.stage] = Math.max(state.stars[g.scene.id][g.stage], n);
         keep(); G9K.roundEnd(g.sum); FX.sound('win'); if (n === 3) FX.confetti(); result(n, day);
     }
     /** Leaving early closes the round without a score. */
-    function home() { clearTimeout(timer); clearTimeout(idle); V.stop(); if (coach) { coach.still(); coach.hide(); } if (g && !g.over) { g.over = true; G9K.roundEnd(); } front(); }
+    function home() { clearTimeout(timer); clearTimeout(idle); V.stop(); coach.still(); coach.hide(); if (g && !g.over) { g.over = true; G9K.roundEnd(); } front(); }
 
     // ─── Pages ───────────────────────────────────────────────────────────────
     function closePage() { veil.hidden = true; veil.textContent = ''; document.body.classList.remove('still'); }
@@ -143,6 +141,11 @@
         var more = el('div', 'more'), day = button('plain', tx(X.DAY), function () { FX.sound('tap'); play({ day: today }); }), bk = button('plain', tx(X.BOOK), function () { FX.sound('tap'); book(); }), ears = button('plain', tx(X.EARS), function () { state.ears = !state.ears; keep(); paint(); if (state.ears) FX.sound('good'); else FX.sound('tap'); }), note = el('small');
         put(day, el('small', '', state.day === today ? tx(X.DAY_DONE) + num(state.dayBest) : tx(X.DAY_NEW))); put(bk, el('small', '', Object.keys(state.met).length + '/' + total() + tx(X.BOOK_COUNT))); put(ears, note); function paint() { note.textContent = tx(state.ears ? X.EARS_ON : X.EARS_OFF); ears.setAttribute('aria-pressed', String(state.ears)); } paint();
         put(b, put(more, day, bk, ears));
+        var far = C.reached(state) > 0; if (far || G9K.canRestore()) { var quiet = el('div', 'quiet'); if (far) put(quiet, button('thin b-restart', tx(X.OVER), sure)); if (G9K.canRestore()) put(quiet, button('thin b-restore', tx(X.BACK), function () { FX.sound('tap'); G9K.restore().then(function (old) { if (old) state = C.clean(old); front(); }); })); put(b, quiet); }
+    }
+    function sure() {
+        FX.sound('tap'); var b = page('', 'sheet'); head(b, tx(X.OVER), front);
+        put(b, el('p', 'sub', tx(X.OVER_ASK)), put(el('div', 'two'), button('plain', tx(X.KEEP), function () { FX.sound('tap'); front(); }), button('plain b-sure', tx(X.OVER), function () { FX.sound('drop'); state = C.again(state); keep(true); front(); })));
     }
     function total() { return D.SCENES.reduce(function (n, s) { return n + s.words.length; }, 0); }
     function picture(w) { var x = D.WORDS[w]; return A.one(x[3], x[4]); }
@@ -166,7 +169,7 @@
         V.stop(); head(b, tx(X.BOOK), back); tabs.setAttribute('role', 'tablist'); all.forEach(function (d) { var t = button('', d[1], function () { at = d[0]; FX.sound('tap'); draw(); }); t.setAttribute('role', 'tab'); put(tabs, t); }); put(b, tabs, body);
         function draw() {
             [].forEach.call(tabs.children, function (t, i) { t.setAttribute('aria-selected', String(all[i][0] === at)); if (all[i][0] === at && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = t.offsetLeft - tabs.offsetLeft - 60; }); body.textContent = '';
-            if (at === 'tips') { var had = Object.keys(N.tips).filter(function (id) { return state.tips[id]; }); had.forEach(function (id) { put(body, put(el('div', 'entry'), el('b', '', tx(N.tips[id].title)), el('p', '', tx(N.tips[id].text)))); }); if (!had.length) put(body, el('p', 'sub', tx(X.TIPS_NONE))); if (coach) put(body, put(el('div', 'two'), coach.toggle('plain'))); return; }
+            if (at === 'tips') { var had = Object.keys(N.tips).filter(function (id) { return state.tips[id]; }); had.forEach(function (id) { put(body, put(el('div', 'entry'), el('b', '', tx(N.tips[id].title)), el('p', '', tx(N.tips[id].text)))); }); if (!had.length) put(body, el('p', 'sub', tx(X.TIPS_NONE))); put(body, put(el('div', 'two'), coach.toggle('plain'))); return; }
             var s = D.scene(at), l = el('div', 'list'); V.ready(at); s.words.forEach(function (w, i) { put(l, item(s, 'words', i, w, D.WORDS[w][0], D.WORDS[w][2], !state.met[w])); }); put(body, l, el('p', 'fine', tx(X.VOICE)));
         }
         draw();
@@ -181,5 +184,5 @@
     addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Escape' && !veil.hidden) { var c = veil.querySelector('.head .round'); if (c) c.click(); return; } if (!veil.hidden || !g || g.over) return; if (e.key === 'r' || e.key === 'l') speak(); else if (e.key === 'h') hint(); });
     addEventListener('resize', fit); document.addEventListener('visibilitychange', function () { document.body.classList.toggle('still', document.hidden || !veil.hidden); if (document.hidden && g && !g.over) g.hid = performance.now(); else if (g && g.hid) { g.at0 += performance.now() - g.hid; g.hid = 0; } });
     document.title = tx(X.TITLE); window.HuntNow = { game: function () { return g; }, spot: spot, where: where, show: function (t) { g.tasks[g.i] = t; g.shown = true; card(); fit(); }, play: play, state: function () { return state; }, book: book, front: front };
-    front(); G9K.ready();
-})();
+    tell(); front(); G9K.ready();
+});
