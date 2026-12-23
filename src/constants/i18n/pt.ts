@@ -6706,6 +6706,8 @@ const pt: Catalogue = {
         "Química",
     "news.topic.microbes":
         "Micróbios",
+    "news.topic.arcade":
+        "Jogos de ação",
     "news.play":
         "Jogar agora",
     "news.playGame":

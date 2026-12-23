@@ -6706,6 +6706,8 @@ const ko: Catalogue = {
         "화학",
     "news.topic.microbes":
         "미생물",
+    "news.topic.arcade":
+        "액션 게임",
     "news.play":
         "바로 플레이",
     "news.playGame":

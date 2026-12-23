@@ -1,6 +1,6 @@
 import type { LocaleCode } from '@/src/constants/locales';
 
-export const NEWS_TOPICS = ['chip', 'body', 'puzzle', 'plants', 'chemistry', 'microbes'] as const;
+export const NEWS_TOPICS = ['chip', 'body', 'puzzle', 'plants', 'chemistry', 'microbes', 'arcade'] as const;
 export type NewsTopic = (typeof NEWS_TOPICS)[number];
 
 /** The words of one article. Every line is plain text. */
