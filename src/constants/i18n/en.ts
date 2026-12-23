@@ -6666,6 +6666,20 @@ const en: Catalogue = {
         "Educational",
     "learn.title":
         "Study notebook",
+    "friends.remove.title":
+        "Remove from the group",
+    "friends.remove.hint":
+        "Only the owner can do this. The person gets no notification.",
+    "friends.remove.button":
+        "Remove",
+    "friends.remove.aria":
+        "Remove {name} from the group",
+    "friends.remove.ask":
+        "Remove {name} from the group?",
+    "friends.remove.text":
+        "{name} will no longer see this group, and the moments {name} sent here are deleted. The current invite code is cancelled too; make a new one when you need it. {name} keeps their own scores and XP.",
+    "friends.remove.done":
+        "{name} is no longer in the group.",
     "share.introTitle":
         "Ready-made introductions",
     "share.introHint":
@@ -6734,6 +6748,10 @@ const en: Catalogue = {
         "What would you like to learn?",
     "finder.group.subject":
         "Subject",
+    "owngame.g9k-fair-slice.title":
+        "Chip's Fair Slices",
+    "owngame.g9k-animal-guess.title":
+        "Chip's Animal Guess",
 };
 
 export default en;

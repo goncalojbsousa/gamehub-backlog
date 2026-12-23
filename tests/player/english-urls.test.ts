@@ -53,8 +53,9 @@ const APPROVED = new Set(
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
-    idea ideas tag tags tap taps note notes
-    notebook coach`.split(/\s+/).filter(Boolean),
+     fair slice sheet
+     idea ideas tag tags tap taps note notes
+     notebook coach`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

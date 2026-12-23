@@ -6666,6 +6666,20 @@ const hi: Catalogue = {
         "शिक्षा",
     "learn.title":
         "पढ़ाई की कॉपी",
+    "friends.remove.title":
+        "समूह से हटाएँ",
+    "friends.remove.hint":
+        "यह केवल समूह का मालिक कर सकता है। उस व्यक्ति को कोई सूचना नहीं जाती।",
+    "friends.remove.button":
+        "हटाएँ",
+    "friends.remove.aria":
+        "{name} को समूह से हटाएँ",
+    "friends.remove.ask":
+        "{name} को समूह से हटाएँ?",
+    "friends.remove.text":
+        "{name} अब यह समूह नहीं देख पाएगा/पाएगी और यहाँ भेजे गए उसके पल हट जाएँगे। मौजूदा आमंत्रण कोड भी रद्द होगा; ज़रूरत पर नया बनाएँ। {name} के अपने स्कोर और XP बने रहेंगे।",
+    "friends.remove.done":
+        "{name} अब समूह में नहीं है।",
     "share.introTitle":
         "तैयार परिचय",
     "share.introHint":
@@ -6734,6 +6748,10 @@ const hi: Catalogue = {
         "आप कौन-सा विषय सीखना चाहते हैं?",
     "finder.group.subject":
         "विषय",
+    "owngame.g9k-fair-slice.title":
+        "Chip का बराबर बँटवारा",
+    "owngame.g9k-animal-guess.title":
+        "Chip की जानवर पहेली",
 };
 
 export default hi;

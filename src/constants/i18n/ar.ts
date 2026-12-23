@@ -6666,6 +6666,20 @@ const ar: Catalogue = {
         "تعليمية",
     "learn.title":
         "دفتر التعلّم",
+    "friends.remove.title":
+        "إخراج من المجموعة",
+    "friends.remove.hint":
+        "لا يستطيع ذلك إلا مالك المجموعة، ولا يصل الشخص أي إشعار.",
+    "friends.remove.button":
+        "إخراج",
+    "friends.remove.aria":
+        "إخراج {name} من المجموعة",
+    "friends.remove.ask":
+        "إخراج {name} من المجموعة؟",
+    "friends.remove.text":
+        "لن يرى {name} هذه المجموعة بعد الآن، وستُحذف اللحظات التي أرسلها هنا. يُلغى رمز الدعوة الحالي أيضًا، ويمكنك إنشاء رمز جديد عند الحاجة. تبقى نقاط {name} وXP الخاصة به كما هي.",
+    "friends.remove.done":
+        "لم يعد {name} في المجموعة.",
     "share.introTitle":
         "مقدمات جاهزة",
     "share.introHint":
@@ -6734,6 +6748,10 @@ const ar: Catalogue = {
         "أي مادة تريد أن تتعلم؟",
     "finder.group.subject":
         "المادة",
+    "owngame.g9k-fair-slice.title":
+        "Chip والقسمة العادلة",
+    "owngame.g9k-animal-guess.title":
+        "Chip وتخمين الحيوان",
 };
 
 export default ar;

@@ -6666,6 +6666,20 @@ const es: Catalogue = {
         "Educativos",
     "learn.title":
         "Cuaderno de estudio",
+    "friends.remove.title":
+        "Sacar del grupo",
+    "friends.remove.hint":
+        "Solo puede hacerlo quien dirige el grupo. La persona no recibe ningún aviso.",
+    "friends.remove.button":
+        "Sacar",
+    "friends.remove.aria":
+        "Sacar a {name} del grupo",
+    "friends.remove.ask":
+        "¿Sacar a {name} del grupo?",
+    "friends.remove.text":
+        "{name} ya no verá este grupo y se borrarán los momentos que envió aquí. También se anula el código de invitación actual; crea otro cuando lo necesites. {name} conserva sus puntuaciones y su XP.",
+    "friends.remove.done":
+        "{name} ya no está en el grupo.",
     "share.introTitle":
         "Presentaciones listas",
     "share.introHint":
@@ -6734,6 +6748,10 @@ const es: Catalogue = {
         "¿Qué quieres aprender?",
     "finder.group.subject":
         "Materia",
+    "owngame.g9k-fair-slice.title":
+        "Chip y las porciones justas",
+    "owngame.g9k-animal-guess.title":
+        "Chip adivina el animal",
 };
 
 export default es;

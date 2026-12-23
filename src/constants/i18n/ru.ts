@@ -6666,6 +6666,20 @@ const ru: Catalogue = {
         "Обучающие",
     "learn.title":
         "Учебная тетрадь",
+    "friends.remove.title":
+        "Убрать из группы",
+    "friends.remove.hint":
+        "Это может сделать только владелец. Человек не получит уведомления.",
+    "friends.remove.button":
+        "Убрать",
+    "friends.remove.aria":
+        "Убрать {name} из группы",
+    "friends.remove.ask":
+        "Убрать {name} из группы?",
+    "friends.remove.text":
+        "{name} больше не увидит эту группу, а отправленные здесь моменты будут удалены. Текущий код приглашения тоже отменится; создайте новый, когда понадобится. Личные очки и XP у {name} останутся.",
+    "friends.remove.done":
+        "{name} больше не в группе.",
     "share.introTitle":
         "Готовые тексты",
     "share.introHint":
@@ -6734,6 +6748,10 @@ const ru: Catalogue = {
         "Что хочешь изучать?",
     "finder.group.subject":
         "Предмет",
+    "owngame.g9k-fair-slice.title":
+        "Chip делит поровну",
+    "owngame.g9k-animal-guess.title":
+        "Chip угадывает зверя",
 };
 
 export default ru;

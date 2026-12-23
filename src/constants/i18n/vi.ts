@@ -6668,6 +6668,20 @@ const vi = {
         "Giáo dục",
     "learn.title":
         "Sổ tay học tập",
+    "friends.remove.title":
+        "Mời ra khỏi nhóm",
+    "friends.remove.hint":
+        "Chỉ chủ nhóm làm được. Người được mời ra không nhận thông báo.",
+    "friends.remove.button":
+        "Mời ra",
+    "friends.remove.aria":
+        "Mời {name} ra khỏi nhóm",
+    "friends.remove.ask":
+        "Mời {name} ra khỏi nhóm?",
+    "friends.remove.text":
+        "{name} sẽ không xem được nhóm này nữa; khoảnh khắc {name} đã gửi trong nhóm bị xoá. Mã mời hiện tại cũng bị huỷ, bạn tạo mã mới khi cần. Điểm và XP riêng của {name} giữ nguyên.",
+    "friends.remove.done":
+        "{name} đã ra khỏi nhóm.",
     "share.introTitle":
         "Lời giới thiệu soạn sẵn",
     "share.introHint":
@@ -6736,6 +6750,10 @@ const vi = {
         "Bạn muốn học môn nào?",
     "finder.group.subject":
         "Môn học",
+    "owngame.g9k-fair-slice.title":
+        "Chip Chia Phần",
+    "owngame.g9k-animal-guess.title":
+        "Chip Đoán Con Gì",
 };
 
 export type TranslationKey = keyof typeof vi;

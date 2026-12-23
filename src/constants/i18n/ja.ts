@@ -6666,6 +6666,20 @@ const ja: Catalogue = {
         "学べる",
     "learn.title":
         "まなびノート",
+    "friends.remove.title":
+        "グループから外す",
+    "friends.remove.hint":
+        "オーナーだけが操作できます。相手に通知は届きません。",
+    "friends.remove.button":
+        "外す",
+    "friends.remove.aria":
+        "{name} さんをグループから外す",
+    "friends.remove.ask":
+        "{name} さんをグループから外しますか？",
+    "friends.remove.text":
+        "{name} さんはこのグループを見られなくなり、ここで送った瞬間は削除されます。今の招待コードも無効になります。必要なときに新しく作れます。{name} さん自身のスコアと XP はそのままです。",
+    "friends.remove.done":
+        "{name} さんはグループから外れました。",
     "share.introTitle":
         "用意された紹介文",
     "share.introHint":
@@ -6734,6 +6748,10 @@ const ja: Catalogue = {
         "どの教科を学びたい？",
     "finder.group.subject":
         "教科",
+    "owngame.g9k-fair-slice.title":
+        "Chip のぴったり切り分け",
+    "owngame.g9k-animal-guess.title":
+        "Chip のどうぶつ当て",
 };
 
 export default ja;
