@@ -1967,6 +1967,8 @@ const vi = {
         "Nhiều người chơi tuần này",
     "skills.title":
         "Hồ sơ kỹ năng",
+    "learn.title":
+        "Sổ tay học tập",
     "skills.intro":
         "Mỗi tuần, kỷ lục của bạn được so với mọi người chơi cùng game trong 28 ngày, trên thang 0–100. Không có điểm tổng.",
     "skills.thisDevice":
@@ -6666,8 +6668,6 @@ const vi = {
         "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
     "edu.chip":
         "Giáo dục",
-    "learn.title":
-        "Sổ tay học tập",
     "friends.remove.title":
         "Mời ra khỏi nhóm",
     "friends.remove.hint":

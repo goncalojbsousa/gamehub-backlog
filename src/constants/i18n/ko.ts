@@ -1965,6 +1965,8 @@ const ko: Catalogue = {
         "이번 주 인기",
     "skills.title":
         "기술 프로필",
+    "learn.title":
+        "학습 노트",
     "skills.intro":
         "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
     "skills.thisDevice":
@@ -6664,8 +6666,6 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
-    "learn.title":
-        "학습 노트",
     "friends.remove.title":
         "그룹에서 내보내기",
     "friends.remove.hint":

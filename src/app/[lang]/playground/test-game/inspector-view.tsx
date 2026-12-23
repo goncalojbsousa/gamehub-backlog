@@ -18,7 +18,6 @@ import { answerSaves, previewFrame } from '@/src/lib/studio/preview';
 import { SdkExample } from './sdk-example';
 import { SdkKit } from './sdk-kit';
 import { StudyNotes } from './study-notes';
-import { useStudyNotesCopy } from './copy';
 
 /**
  * Viewports of real devices in CSS pixels (19/12/2026: 360x640 was a 9:16 phone of 2014 and made
@@ -47,7 +46,6 @@ function describe(data: unknown): string {
 
 export function InspectorView({ site, example }: { site: string; example: string }) {
     const c = usePlaygroundCopy();
-    const notes = useStudyNotesCopy();
     const [typed, setTyped] = useState('https://');
     const [game, setGame] = useState<{ url: string; run: number } | null>(null);
     const [bad, setBad] = useState(false);
@@ -218,7 +216,7 @@ export function InspectorView({ site, example }: { site: string; example: string
                             <ol className="mt-2 max-h-48 space-y-1 overflow-y-auto font-mono text-xs text-color_text">
                                 {events.map((e, i) => (
                                     <li key={i}>
-                                        {(e.at / 1000).toFixed(1)}s · {e.type === 'round_start' ? c.logStart : e.type === 'round_end' ? c.logEnd : e.type === 'ready' ? c.logReady : e.type === 'learn' ? notes.log.replace('{id}', e.note ?? '') : `${c.logError} ${e.kind ?? ''}`}
+                                        {(e.at / 1000).toFixed(1)}s · {e.type === 'round_start' ? c.logStart : e.type === 'round_end' ? c.logEnd : e.type === 'ready' ? c.logReady : e.type === 'learn' ? c.studyNotes.log.replace('{id}', e.note ?? '') : `${c.logError} ${e.kind ?? ''}`}
                                         {e.score !== undefined ? ` · ${put(c.logScore, e.score)}` : ''}
                                     </li>
                                 ))}

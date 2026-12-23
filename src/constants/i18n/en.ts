@@ -1965,6 +1965,8 @@ const en: Catalogue = {
         "Most played this week",
     "skills.title":
         "Skill profile",
+    "learn.title":
+        "Study notebook",
     "skills.intro":
         "Each week your best scores are compared with everyone who played the same games in the last 28 days, on a 0–100 scale. There is no overall score.",
     "skills.thisDevice":
@@ -6664,8 +6666,6 @@ const en: Catalogue = {
         "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
     "edu.chip":
         "Educational",
-    "learn.title":
-        "Study notebook",
     "friends.remove.title":
         "Remove from the group",
     "friends.remove.hint":
