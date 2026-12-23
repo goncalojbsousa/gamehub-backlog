@@ -40,7 +40,7 @@ test('the side column: the subject of the game on the page first, never that gam
     const chem = eduFor(games, 'g9k-molecule-lab', 6);
     assert.equal(chem[0].id, 'g9k-carbon-chain');
     assert.equal(chem.length, 6);
-    assert.deepEqual(eduFor(games, null, 4).map((g) => g.subject), [...EDU_SUBJECTS]);
+    assert.deepEqual(eduFor(games, null, EDU_SUBJECTS.length).map((g) => g.subject), [...EDU_SUBJECTS]);
     assert.ok(games.every((g) => g.description === ''), 'no description reaches the page');
 });
 

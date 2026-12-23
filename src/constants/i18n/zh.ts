@@ -6728,6 +6728,10 @@ const zh: Catalogue = {
         "Chip 公平切一切",
     "owngame.g9k-animal-guess.title":
         "Chip 猜动物",
+    "owngame.g9k-music-hall.title":
+        "Chip 民乐音乐会",
+    "edu.subject.music":
+        "音乐",
 };
 
 export default zh;

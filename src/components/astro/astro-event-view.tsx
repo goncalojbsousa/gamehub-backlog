@@ -21,7 +21,7 @@ import type { BodyId, BodyState } from '@/src/components/journey/solar/bodies';
 import type { AstroEvent } from '@/src/lib/astro/events';
 import type { AstroEventPage } from '@/src/lib/astro/server';
 import { AlignmentFinder } from './alignment-finder';
-import { Countdown, useNow, vnDayText, vnText } from './countdown';
+import { Countdown, useNow, vnDayText, vnText, weekText, whenText } from './countdown';
 import { EVENT_ICON, bodyLabel, eventTitle } from './labels';
 import { useAstroPresence } from './use-presence';
 
@@ -34,12 +34,14 @@ const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').th
 const WINDOW = 10 * 60_000;
 const card = 'rounded-2xl border border-border_detail bg-color_sec p-4';
 
-export function AstroEventView({ event }: { event: AstroEvent }) {
+export function AstroEventView({ event: built }: { event: AstroEvent }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
     const now = useNow();
     const [page, setPage] = useState<AstroEventPage | null>(null);
+    // The page is rebuilt every 10 minutes; the answer of the API is the newest (a deadline may have passed).
+    const event = page?.event ?? built;
     const [attempt, setAttempt] = useState(0);
     const [can3d, setCan3d] = useState(false);
     const [show3d, setShow3d] = useState(false);
@@ -61,7 +63,7 @@ export function AstroEventView({ event }: { event: AstroEvent }) {
     }, [event.id, player, identity, attempt]);
 
     const moment = Date.parse(event.at);
-    const inWindow = now !== null && Math.abs(now - moment) <= WINDOW;
+    const inWindow = !event.week && now !== null && Math.abs(now - moment) <= WINDOW;
     const presence = useAstroPresence(show3d && ready3d && inWindow, { eventId: event.id });
     const mine = page?.mine ?? (presence?.recorded[0] ? { id: presence.recorded[0].id, seenAt: presence.recorded[0].seenAt } : null);
 
@@ -97,15 +99,17 @@ export function AstroEventView({ event }: { event: AstroEvent }) {
                         {event.big ? <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[11px] text-stone-900">{t('astro.big')}</span> : null}
                     </p>
                     <h1 className="mt-1 text-2xl font-extrabold leading-tight text-color_text sm:text-3xl">{title}</h1>
-                    <p className="mt-1 text-sm text-color_text_sec">{t('astro.vnTime', { time: vnText(event.at, locale) })}</p>
-                    <p className="mt-3 text-3xl font-extrabold text-color_text sm:text-4xl">
-                        <Countdown at={event.at} />
-                    </p>
+                    <p className="mt-1 text-sm text-color_text_sec">{t('astro.vnTime', { time: whenText(event, locale) })}</p>
+                    {event.week ? null : (
+                        <p className="mt-3 text-3xl font-extrabold text-color_text sm:text-4xl">
+                            <Countdown at={event.at} />
+                        </p>
+                    )}
                     <p className="mt-2 text-xs text-color_text_sec">
-                        {event.kind.startsWith('eclipse') ? t('astro.source.nasa') : event.kind === 'parade' ? t('astro.source.parade', { deg: event.spread ?? 0 }) : t('astro.source.jpl', { min: event.errorMin })}
+                        {event.kind.startsWith('eclipse') ? t('astro.source.nasa') : event.week ? t('astro.challenge.secret') : event.kind === 'parade' ? t('astro.source.parade', { deg: event.spread ?? 0 }) : t('astro.source.jpl', { min: event.errorMin })}
                     </p>
                     {event.where ? <p className="mt-1 text-sm text-color_text">{t(event.vietnam ? 'astro.where.vn' : 'astro.where', { where: event.where })}</p> : null}
-                    {event.big ? <p className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm text-color_text">⚡ {t('astro.boostRule', { bodies, day: vnDayText(event.at, locale) })}</p> : null}
+                    {event.big ? <p className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm text-color_text">⚡ {t('astro.boostRule', { bodies, day: weekText(event, locale) ?? vnDayText(event.at, locale) })}</p> : null}
                 </header>
 
                 <section className={`${card} p-0 lg:col-start-1 lg:row-span-3 lg:row-start-1`} aria-label={title}>
