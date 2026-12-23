@@ -108,10 +108,20 @@ const noProgress = (r) => r.fulfill({ status: 503, contentType: 'application/jso
 async function sharePage(browser, phone, at) {
     const { page, context, errors } = await phonePage(browser, phone);
     const links = [];
-    const events = [];
     await page.addInitScript(() => {
         window.__copied = [];
         window.__shared = [];
+        // Events are counted in the page: on CI a route never saw their request in Playwright's WebKit, though WebKitGTK sends it.
+        window.__events = [];
+        window.__calls = [];
+        const real = window.fetch.bind(window);
+        window.fetch = async (to, init) => {
+            if (String(to).includes('/api/player/')) window.__calls.push(String(to));
+            if (String(to) !== '/api/player/sync') return real(to, init);
+            const got = JSON.parse(init.body).events;
+            window.__events.push(...got);
+            return new Response(JSON.stringify({ accepted: got.map((e) => e.clientEventId), rejected: [] }), { headers: { 'Content-Type': 'application/json' } });
+        };
         // A real phone is a touch screen; WebKit on Linux does not say so, and the page would take the computer's way.
         Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, value: 5 });
         const media = window.matchMedia.bind(window);
@@ -122,19 +132,14 @@ async function sharePage(browser, phone, at) {
         Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => void window.__shared.push(d) });
         window.open = () => ((window.__opening = true), setTimeout(() => (window.__opening = false), 50), { location: { set href(to) { window.__opened = to; } }, close() {} });
     });
-    await page.route('**/api/player/**', (r) => {
-        if (!r.request().url().endsWith('/sync')) return r.fulfill({ json: {} });
-        const got = r.request().postDataJSON()?.events ?? [];
-        events.push(...got);
-        return r.fulfill({ json: { accepted: got.map((e) => e.clientEventId), rejected: [] } }); // else they are sent again
-    });
+    await page.route('**/api/player/**', (r) => r.fulfill({ json: {} }));
     await page.route('**/api/player/me', noProgress);
     await page.route('**/api/share', (r) => {
         links.push(r.request().postDataJSON());
         return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' });
     });
     await open(page, at);
-    return { page, context, errors, links, events, linkOf: (channel) => `${BASE}/s/${links.filter((x) => x.channel === channel).at(-1)?.code}` };
+    return { page, context, errors, links, linkOf: (channel) => `${BASE}/s/${links.filter((x) => x.channel === channel).at(-1)?.code}` };
 }
 
 test('the evening reminder: no crash and no banner when the player answer has no `today`', async () => {
@@ -166,7 +171,7 @@ for (const engine of ENGINES) {
         const browser = await launch(engine);
         try {
             for (const phone of [PHONES[0], PHONES[1]]) {
-                const { page, context, errors, events, linkOf } = await sharePage(browser, phone, HEART);
+                const { page, context, errors, linkOf } = await sharePage(browser, phone, HEART);
                 await page.locator('[data-share=intros]').first().click();
                 const sheet = page.getByRole('dialog');
                 const intros = sheet.getByTestId('share-intros');
@@ -205,7 +210,9 @@ for (const engine of ENGINES) {
                 assert.doesNotMatch(await page.evaluate(() => window.__copied.at(-1)), /Mình vừa đọc/);
 
                 // Events leave together a few seconds after the last one, later on a slow machine: wait for that last one.
-                for (let i = 0; i < 80 && events.filter((e) => e.name === 'share_click').length < 5; i++) await page.waitForTimeout(250);
+                await page.waitForFunction(() => window.__events.filter((e) => e.name === 'share_click').length >= 5, null, { timeout: 20_000 }).catch(() => undefined);
+                const { events, calls } = await page.evaluate(() => ({ events: window.__events, calls: window.__calls }));
+                assert.equal(events.filter((e) => e.name === 'share_click').length, 5, `events sent; calls: ${calls.join(' ')}; page errors: ${errors.join(' | ')}`);
                 const named = (name) => events.filter((e) => e.name === name).map((e) => e.props);
                 assert.deepEqual(named('share_template_select').map((x) => [x.template, x.article]), [[2, 'heart-beat-guide']]);
                 assert.deepEqual(named('share_template_copy').map((x) => [x.template, x.article, x.channel]), ['copy', 'facebook', 'zalo'].map((c) => [2, 'heart-beat-guide', c]));
