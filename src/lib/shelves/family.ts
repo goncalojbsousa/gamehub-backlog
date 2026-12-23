@@ -36,7 +36,7 @@ const LITTLE = /\b(kids?|baby|babies|toddlers?|preschool|kindergarten|for childr
 const SPOOKY = /\b(tomb|ghosts?|ghouls?|zombies?|skulls?|horror|haunted|monsters?|halloween|vampires?|witch(es)?|demons?|dead)\b/i;
 const CALM = /\b(jigsaw|puzzles?|hidden objects?|coloring|colouring|paint|bubble|connect|sort)\b/i;
 /** Own games that two people play on one device (turn by turn). */
-const OWN_TOGETHER = ['g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d'];
+const OWN_TOGETHER = ['g9k-fair-slice', 'g9k-animal-guess', 'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d'];
 /** Own games for the learn row, in this order: memory, numbers, then logic. */
 const OWN_LEARN = ['g9k-lat-the', 'g9k-tinh-nham', 'g9k-noi-so', 'g9k-2048', 'g9k-sudoku', 'g9k-gap-chuoi', 'g9k-xep-bi', 'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-thang-dau'];
 

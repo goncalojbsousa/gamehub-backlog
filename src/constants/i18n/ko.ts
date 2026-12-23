@@ -6664,6 +6664,20 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
+    "friends.remove.title":
+        "그룹에서 내보내기",
+    "friends.remove.hint":
+        "그룹장만 할 수 있습니다. 상대에게 알림이 가지 않습니다.",
+    "friends.remove.button":
+        "내보내기",
+    "friends.remove.aria":
+        "{name} 님을 그룹에서 내보내기",
+    "friends.remove.ask":
+        "{name} 님을 그룹에서 내보낼까요?",
+    "friends.remove.text":
+        "{name} 님은 더 이상 이 그룹을 볼 수 없고, 여기서 보낸 순간은 삭제됩니다. 현재 초대 코드도 취소되며 필요할 때 새로 만들 수 있습니다. {name} 님의 점수와 XP는 그대로입니다.",
+    "friends.remove.done":
+        "{name} 님이 그룹에서 나갔습니다.",
     "share.introTitle":
         "준비된 소개 글",
     "share.introHint":
@@ -6708,6 +6722,10 @@ const ko: Catalogue = {
         "Chip은 Game9K의 여우 길잡이예요. 부모님도 안심하세요:\n• Chip은 만화 캐릭터이고 실제 사람이 아니며, 개인 메시지를 보내지 않아요.\n• 18세 미만과 로그인하지 않은 손님은 준비된 질문으로만 Chip에게 게임에 대해 물어봐요. 게임 찾기에 입력한 글은 Game9K 서버에서만 읽고 외부로 보내지 않아요.\n• 사람들 사이의 채팅이나 개인 메시지는 없어요.\n• 카드 게임, 도박, 확률형 상자가 없어요. 18세 미만이라고 알린 경우 게임당 최대 60분, 하루 최대 180분이에요.\n오늘의 글: {title} – {link}",
     "news.intro.7":
         "{game}: {line} 누르면 바로 플레이 👉 {link}",
+    "owngame.g9k-fair-slice.title":
+        "Chip의 똑같이 나누기",
+    "owngame.g9k-animal-guess.title":
+        "Chip의 동물 맞히기",
 };
 
 export default ko;
