@@ -16,7 +16,7 @@ Lập ngày 23/12/2026. Trước đợt này trang chủ đã sát ngân sách 1
 Bước đầu đã vào `main` cùng PR #373: hàm địa chỉ `playPath`, `idFromSlug` chuyển sang `src/data/play-path.ts`. PR #384 làm nốt phần còn lại:
 
 - `src/data/own-game-rules.ts` (mới, nhẹ): `RETIRED_OWN_GAMES`, `OWN_GAMES_LOWER_IS_BETTER`, `OWN_GAME_SCIENCE_LINKS`. Trước đó trang chơi vẫn kéo cả `own-games.ts` vì cần các hằng số này; `/friends/[id]` cũng vậy, vì `family-panel.tsx` còn lấy `playPath` từ tệp cũ. `own-games.ts` vẫn xuất lại đủ, nên server, test và công cụ không phải đổi.
-- `src/data/own-game-cards.ts` (mới, chỉ server): `ownGameCards(ids)` cho ra `id`, `title`, `image` của vài game để trang truyền qua props. `/chip`, `/me/time`, `/me/skills`, `/me/challenges` dùng cách này.
+- `src/data/own-game-cards.ts` (mới, chỉ server): `ownGameCards(ids)` cho ra `id`, `title`, `image` của vài game để trang truyền qua props. `/chip`, `/me/time`, `/me/skills`, `/me/challenges`, `/me/notebook` dùng cách này.
 - `gameTitle()`: tiếng Việt lấy `title` có sẵn trong dữ liệu game; ngôn ngữ khác vẫn lấy `owngame.<id>.title` của ngôn ngữ đó. Vì vậy luôn phải truyền `title` thật cho `gameTitle()`.
 - Trang chơi: server tra `isOwnGame` và bảng phím `OWN_GAME_PLAY` rồi truyền qua props.
 
@@ -67,6 +67,8 @@ Bước đầu đã vào `main` cùng PR #373: hàm địa chỉ `playPath`, `id
 | `/news` | 158,8 | 153,9 | 151,8 | 163 |
 | `/news/[slug]` | 162,3 | 157,4 | 155,4 | 165 |
 | `/jams/[slug]` | 160,4 | 155,5 | 153,4 | 165 |
+
+**Sau khi gộp #364 và #371** (main `4711da5a`, thêm Sổ tay học tập và bản lưu game): trang chủ 185,0 · `/chip/home` 168,1 · `/play/[id]` 190,5 · `/gamification` 162,8 · `/studio` 199,8 · `/me/time` 157,5 · `/press` 163,4 · `/me/notebook` 160,7 kB. `/me/notebook` cũng nhận danh sách game và môn học từ server qua props. Mọi trần giữ nguyên.
 
 **Thêm game có làm tăng không:** với PR này, trang chủ đo được 184,6 kB khi có 39 game và 184,7 kB sau khi gộp main với bốn game mới cùng các thay đổi khác. Dựng thử riêng với PR #374 (thêm một game và môn "Tin học"): trang chủ không đổi. **Môn học mới** vẫn thêm một nhãn ngắn vào trang có hàng lọc môn.
 

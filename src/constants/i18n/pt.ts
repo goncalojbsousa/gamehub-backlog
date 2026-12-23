@@ -1965,6 +1965,8 @@ const pt: Catalogue = {
         "Mais jogados da semana",
     "skills.title":
         "Perfil de habilidades",
+    "learn.title":
+        "Caderno de estudos",
     "skills.intro":
         "Toda semana suas melhores marcas são comparadas com todos que jogaram os mesmos jogos nos últimos 28 dias, numa escala de 0 a 100. Não há pontuação geral.",
     "skills.thisDevice":

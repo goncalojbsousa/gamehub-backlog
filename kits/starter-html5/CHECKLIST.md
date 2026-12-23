@@ -47,7 +47,12 @@ Tick every line. Each one names its G9K rule (full rules: https://game9k.com/en/
       An https link that may be framed, first screen within 5 seconds on 4G, not a Game9K domain.
 - [ ] Không lỗi trong console trình duyệt khi chơi hết một lượt. **G9K-11** · No console errors over a full round.
 
+- [ ] Có màn hay tiến trình: tải lại game trong `host.html` thì vào đúng chỗ cũ (`G9K.load()`, `G9K.save()`), bản lưu không có dữ liệu cá nhân.
+      Has levels or progress: "Reload" in `host.html` comes back to the same place; the save holds no personal data.
+
 ## 5. Chữ · Text
 
 - [ ] Tiếng Việt có dấu đầy đủ, ngắn gọn; có tiếng Anh nếu được. · Vietnamese with full accents, short; English too if you can.
+- [ ] Có dạy kiến thức: `g9k-notes.json` đúng chuẩn, đúng sự thật, có nguồn; mọi mã trong `G9K.learn()` đều có trong tệp. Không dạy gì thì bỏ tệp.
+      Teaches something: `g9k-notes.json` meets the standard, is true and sourced; every id in `G9K.learn()` is in the file. Otherwise remove it.
 - [ ] Hiểu cách chơi trong 10 giây, không cần đọc chữ dài. · Players get it within 10 seconds, without long text.
