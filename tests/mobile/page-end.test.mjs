@@ -177,7 +177,8 @@ test('1440: the learning games stand in the side column of the game page', async
         await shown(page, 'education-games').waitFor();
         const edu = shown(page, 'education-games');
         assert.equal(await edu.count(), 1);
-        const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]').boundingBox()];
+        // :visible: while the streamed page is put together, a second, hidden copy is in it for a moment.
+        const [box, like] = [await edu.boundingBox(), await page.locator('section[aria-labelledby=more-like-title]:visible').boundingBox()];
         assert.ok(box.x >= like.x + like.width, 'beside "Game giống thế này", on the right');
         assert.ok(box.width < 400);
         assert.ok((await sideways(page)) <= 1);
