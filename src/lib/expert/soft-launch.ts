@@ -87,13 +87,15 @@ export async function softLaunchBoard(slug: string, title: string, trialStartedA
     const trialDay = vnDay(trialStartedAt);
     const today = vnDay(now);
     const { from, to } = softLaunchWindow(trialDay, today);
-    const [rows, launch, { thresholds, briefId, source }, decisions] = await Promise.all([
+    const [rows, fullDays, launch, { thresholds, briefId, source }, decisions] = await Promise.all([
         prisma.$queryRaw<StatsRow[]>`SELECT * FROM app_private.expert_soft_launch_stats(${slug}::text, ${from}::date, ${to}::date)`,
+        // Today is not over: a return day that ends today would count everyone still to come back as lost (doc 35).
+        prisma.$queryRaw<StatsRow[]>`SELECT * FROM app_private.expert_soft_launch_stats(${slug}::text, ${from}::date, ${to}::date - 1)`,
         launchStats([slug], from, to).then((m) => m.get(slug) ?? null),
         thresholdsForGame(slug),
         prisma.expertSoftLaunchDecision.findMany({ where: { gameSlug: slug }, orderBy: { decidedAt: 'desc' }, take: 10 }),
     ]);
-    const r = rows[0];
+    const r = rows[0] && { ...rows[0], d1_pct: fullDays[0]?.d1_pct ?? null, d7_pct: fullDays[0]?.d7_pct ?? null };
     const players = Number(r?.players ?? 0);
     const plays = launch?.plays ?? 0;
     const daysRunning = Math.max(0, daysBetween(trialDay, today));

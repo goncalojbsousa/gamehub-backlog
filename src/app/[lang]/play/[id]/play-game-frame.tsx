@@ -13,6 +13,7 @@ import { Footer } from '@/src/components/footer';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { isOwnGame, OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
 import { OWN_GAME_PLAY, aboutKey, canChallengeWith, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
@@ -753,7 +754,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </button>
                             {/* A plain link: the address answers with a different game each time, so it must not be prefetched. */}
                             <a
-                                href={`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`}
+                                href={localePath(`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`, locale)}
                                 onClick={() => session.track('random_game', { gameSlug: game.id, where: 'play' })}
                                 aria-label={t('play.randomSame')}
                                 title={t('play.randomSame')}

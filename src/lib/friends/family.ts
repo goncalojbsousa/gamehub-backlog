@@ -14,6 +14,7 @@
 import { prisma } from '@/src/lib/prisma';
 import { findGame, gameLookup } from '@/src/lib/catalog/studio';
 import { minAge } from '@/src/data/age-ratings';
+import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import { isMinor, safeAge } from '@/src/lib/player/age';
 import { vnDay } from '@/src/lib/player/ids';
 import { GIFTS_PER_DAY, type GiftNote } from './rules';
@@ -237,6 +238,8 @@ export async function sendGift(playerId: string, gift: { groupId: string; to: st
     // No birth year (a guest): only 18+ games are held back, as on the play page.
     const need = minAge(game, curation?.ageRating);
     if (to.birthYear === null ? need >= 18 : safeAge(to.birthYear) < need) throw new FriendsError('family.too_old', 403);
+    // A host under-18s cannot open here (minor-blocked.ts): the gift would lead to a closed door.
+    if (isMinor(to.birthYear) && blockedForMinors(game.url)) throw new FriendsError('family.too_old', 403);
     await prisma.$transaction(async (tx) => {
         // One sender at a time, so the daily cap holds.
         await tx.$queryRaw`SELECT "id" FROM "Player" WHERE "id" = ${playerId}::uuid FOR UPDATE`;

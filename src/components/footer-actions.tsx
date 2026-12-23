@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from '@/src/lib/i18n/locale-router';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 
 /**
@@ -10,10 +11,10 @@ import { useLanguage } from '@/src/context/languageContext';
  * the same game again.
  */
 export function FooterActions() {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const pathname = usePathname() ?? '';
     const playing = /^\/play\/([^/]+)/.exec(pathname)?.[1];
-    const href = playing ? `/random?from=${encodeURIComponent(decodeURIComponent(playing))}` : '/random';
+    const href = localePath(playing ? `/random?from=${encodeURIComponent(decodeURIComponent(playing))}` : '/random', locale);
 
     const toTop = () => {
         const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

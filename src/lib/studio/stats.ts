@@ -54,11 +54,14 @@ function shiftDay(day: string, days: number): string {
     return d.toISOString().slice(0, 10);
 }
 
-/** Medians over peers that have any players; null below MIN_PEERS. */
+/** Medians over peers that have any players; null when fewer than MIN_PEERS of them have that number. */
 export function peerMedians(peers: Record<Metric, number | null>[]): Record<Metric, number | null> {
     const active = peers.filter((p) => (p.players ?? 0) > 0);
     const out = {} as Record<Metric, number | null>;
-    for (const m of METRICS) out[m] = active.length >= MIN_PEERS ? median(active.map((p) => p[m])) : null;
+    for (const m of METRICS) {
+        const values = active.map((p) => p[m]).filter((v) => v !== null);
+        out[m] = values.length >= MIN_PEERS ? median(values) : null;
+    }
     return out;
 }
 
@@ -73,14 +76,17 @@ export async function gameStats(slug: string, now: Date = new Date()): Promise<G
 
     const peers = (await playableGames()).filter((g) => g.category === game.category && g.id !== slug).map((g) => g.id);
     const slugs = [slug, ...peers];
-    const [rows, launch, curation, snap] = await Promise.all([
+    const [rows, fullDays, launch, curation, snap] = await Promise.all([
         prisma.$queryRaw<RawRow[]>`SELECT * FROM app_private.game_raw_stats(${slugs}::text[], ${from}::date, ${to}::date)`,
+        // D1 stops at yesterday: today's return day is not over (doc 35).
+        prisma.$queryRaw<{ slug: string; d1_pct: number | null }[]>`SELECT slug, d1_pct FROM app_private.game_raw_stats(${slugs}::text[], ${from}::date, ${to}::date - 1)`,
         launchStats(slugs, from, to),
         prisma.gameCuration.findUnique({ where: { gameSlug: slug }, select: { shelf: true } }),
         prisma.gameQualitySnapshot.findFirst({ where: { gameSlug: slug }, orderBy: { computedOn: 'desc' }, select: { q: true } }),
     ]);
     const mine = rows.find((r) => r.slug === slug);
-    const row = (r: RawRow) => toRow(r, launch.get(r.slug)?.over3Pct ?? null);
+    const d1 = new Map(fullDays.map((r) => [r.slug, r.d1_pct]));
+    const row = (r: RawRow) => toRow({ ...r, d1_pct: d1.get(r.slug) ?? null }, launch.get(r.slug)?.over3Pct ?? null);
     const own = mine ? row(mine) : null;
     const med = peerMedians(rows.filter((r) => r.slug !== slug).map(row));
     const q = snap?.q ?? null;

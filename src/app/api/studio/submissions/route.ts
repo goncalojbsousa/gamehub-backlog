@@ -3,7 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING, submissionSchema } from '@/src/lib/studio/rules';
-import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, signature, studioRole } from '@/src/lib/studio/server';
+import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, signature, studioRole, waitingForQa } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 import { findJam } from '@/src/lib/jams/rules';
 import { JAM_ERROR_STATUS, jamError, jamIdOf, studioJamState } from '@/src/lib/jams/server';
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
         jamId = await jamIdOf(jam.slug);
     }
 
-    const waiting = await prisma.gameSubmission.count({ where: { studioId, status: { in: ['SUBMITTED', 'IN_QA'] } } });
+    const waiting = await waitingForQa(studioId);
     if (waiting >= MAX_WAITING) return NextResponse.json({ error: 'waiting' }, { status: 429 });
 
     // A game that does not open, refuses frames or brings adult ads never reaches a reviewer.

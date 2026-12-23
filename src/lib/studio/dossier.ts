@@ -55,7 +55,7 @@ export async function gameDossier(slug: string, now: Date = new Date()): Promise
         }),
         latestSoftLaunchDecision(slug),
         prisma.versionRound.findMany({
-            where: { gameSlug: slug, studioId: game.studioId, status: { in: [...DOSSIER_ROUND_STATES] } },
+            where: { gameSlug: slug, studioId: game.studioId, status: { in: [...DOSSIER_ROUND_STATES] }, openedAt: { not: null } },
             orderBy: { submittedAt: 'desc' },
             take: 5,
             select: { version: true, title: true, status: true, openedAt: true, closedAt: true, milestones: { orderBy: { position: 'asc' } } },

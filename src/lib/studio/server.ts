@@ -175,6 +175,16 @@ function signerOf({ signerKind, legalName, country, signerName }: Partial<Declar
     return { signerKind, legalName, country, signerName };
 }
 
+/** What a studio has in the QA queue: new games and new builds count against one cap (doc 54). */
+export async function waitingForQa(studioId: string): Promise<number> {
+    const status = { in: ['SUBMITTED', 'IN_QA'] };
+    const [games, builds] = await Promise.all([
+        prisma.gameSubmission.count({ where: { studioId, status } }),
+        prisma.gameBuild.count({ where: { submission: { studioId }, status } }),
+    ]);
+    return games + builds;
+}
+
 export function clientIp(request: Request): string | undefined {
     return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || undefined;
 }

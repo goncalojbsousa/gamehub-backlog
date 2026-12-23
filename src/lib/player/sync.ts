@@ -165,6 +165,8 @@ async function doFlush(
             const remaining = (await pendingFor(identity.playerId)).length;
             return { sent, remaining, progress };
         }
+        // More than one batch (played offline for long): the next one inside 500 ms would get a 429.
+        if (gap > 0) await new Promise((r) => setTimeout(r, gap));
     }
 }
 
