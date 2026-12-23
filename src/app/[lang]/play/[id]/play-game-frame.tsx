@@ -130,7 +130,7 @@ function titleSizeClass(title: string): string {
     return 'text-lg sm:text-xl lg:text-2xl';
 }
 
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode }) {
+export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null, guide = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -620,7 +620,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
 
                     {/* Player + reviews */}
                     <div className="space-y-8 lg:col-span-3">
-                        <div>
+                        <div id="stage" className="scroll-mt-24 sm:scroll-mt-36 lg:scroll-mt-28">
                         <div
                             ref={stageRef}
                             data-testid="game-stage"
@@ -792,6 +792,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                                 signInHref={signInHref}
                             />
                         ) : null}
+                        {guide}
                         {/* Phones: the board folded under the game, read only when opened. */}
                         {board ? (
                             <details

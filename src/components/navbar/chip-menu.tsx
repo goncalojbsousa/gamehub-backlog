@@ -5,7 +5,7 @@ import { usePathname } from '@/src/lib/i18n/locale-router';
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { CHAT_HIDDEN, CHAT_OPEN_EVENT } from '@/src/components/chat/chat-launcher';
-import { CHIP_ACTIONS, CHIP_PAGES, SHIP_PAGES, chipPageOf } from '@/src/lib/chip/menu';
+import { CHIP_ACTIONS, CHIP_LINKS, CHIP_PAGES, SHIP_PAGES, chipPageOf } from '@/src/lib/chip/menu';
 
 /**
  * The entries of the Chip menu (docs/nghiep-vu/61-menu-cua-chip.md), loaded
@@ -38,7 +38,7 @@ export default function ChipMenu({
 }) {
     const { t } = useLanguage();
     const path = usePathname();
-    const here = chipPageOf(path);
+    const here = chipPageOf(path) ?? CHIP_LINKS.find((l) => path === l.href)?.href ?? null;
     const box = useRef<HTMLDivElement>(null);
     const menu = variant === 'menu';
 
@@ -91,7 +91,7 @@ export default function ChipMenu({
         </span>
     );
 
-    const pages = CHIP_PAGES.map((p) => (
+    const pages = [...CHIP_PAGES, ...CHIP_LINKS].map((p) => (
         <Link
             key={p.href}
             href={p.href}

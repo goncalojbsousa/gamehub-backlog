@@ -52,3 +52,6 @@ certificates
 # Bộ mẫu khởi đầu cho studio: tạo lúc build bằng tools/studio/build-starter-kit.mjs (tài liệu 72)
 /public/downloads/game9k-starter-kit.zip
 /public/kits/
+
+# Tin của Chip: danh sách bài tự gom từ src/data/news/ (tools/news/list.cjs, tài liệu 94)
+/src/lib/news/all.generated.ts

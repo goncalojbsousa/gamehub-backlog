@@ -17,6 +17,7 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
             { href: '/play', label: 'play.nav' },
             { href: '/events', label: 'nav.events' },
             { href: '/daily', label: 'nav.daily' },
+            { href: '/news', label: 'nav.chip.news' },
             { href: '/search', label: 'nav.search' },
         ],
     },

@@ -34,3 +34,13 @@ export async function loadImage(url: string): Promise<string | null> {
         return null;
     }
 }
+
+/** One of our own SVG drawings (public/…) as a data URL; `base` is this request's address. Null when unreachable. */
+export async function loadSvg(path: string, base: URL): Promise<string | null> {
+    try {
+        const res = await fetch(new URL(path, base), { signal: AbortSignal.timeout(3000) });
+        return res.ok ? `data:image/svg+xml;base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}` : null;
+    } catch {
+        return null;
+    }
+}

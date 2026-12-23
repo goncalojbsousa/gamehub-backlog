@@ -2,6 +2,7 @@ import { headers } from 'next/headers';
 import type { PlayComboGame } from '@/src/data/playcombo';
 import { findGame } from '@/src/lib/catalog/studio';
 import type { ShareView } from './server';
+import { newsPath, sharedNews } from '@/src/lib/news/articles';
 import { SEASON_PATH } from '@/src/lib/love-season/campaign';
 
 /** Absolute base URL of this request, for Open Graph tags on custom domains. */
@@ -22,6 +23,9 @@ export async function shareGame(link: Pick<ShareView, 'gameSlug'> | null): Promi
 }
 
 export async function shareCopy(link: ShareView | null): Promise<{ title: string; description: string; gameTitle: string | null }> {
+    // An article of Tin của Chip: its own title and summary.
+    const news = sharedNews(link);
+    if (news) return { title: news.vi.title, description: news.vi.dek, gameTitle: null };
     const game = await shareGame(link);
     const name = link?.nickname ?? 'Bạn của bạn';
     const score = link?.score === null || link?.score === undefined ? null : link.score.toLocaleString('vi-VN');
@@ -38,8 +42,10 @@ export async function shareCopy(link: ShareView | null): Promise<{ title: string
 }
 
 /** Where a share link leads once the visit is recorded. */
-export function shareTarget(link: Pick<ShareView, 'kind' | 'code' | 'gameSlug'> | null): string {
+export function shareTarget(link: (Pick<ShareView, 'kind' | 'code' | 'gameSlug'> & Partial<Pick<ShareView, 'score'>>) | null): string {
     if (!link) return '/';
+    const news = sharedNews({ kind: link.kind, score: link.score ?? null });
+    if (news) return newsPath(news.slug);
     if (link.kind === 'CHALLENGE') return `/c/${link.code}`;
     if (link.kind === 'RECAP') return '/gamification';
     if (link.kind === 'JOURNEY') return '/journey';

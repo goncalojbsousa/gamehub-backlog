@@ -4,6 +4,7 @@ import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import type { LocaleCode } from '@/src/constants/locales';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
+import { GuideInvite } from '@/src/components/news/guide-invite';
 import { minAge } from '@/src/data/age-ratings';
 import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -22,6 +23,7 @@ import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { ExpertBadge } from '@/src/components/expert/expert-badge';
 import { JamAwardBadge } from '@/src/components/jams/award-badge';
 import { KnowledgeBadge } from '@/src/components/expert/knowledge-badge';
+import { GameVoice, GameVoiceStrip } from '@/src/components/game-voice/game-voice';
 import { GameDevlog } from '@/src/components/play/game-devlog';
 import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
@@ -169,10 +171,13 @@ export default async function PlayGamePage({ params }: PageProps) {
                 credit={credit}
                 age={age}
                 board={boards[game.id] ?? null}
+                guide={<GuideInvite gameId={game.id} locale={locale} />}
                 notes={
                     // Under the game's summary, in the page's column (not after the footer): the X5
                     // "Tiến sĩ xác nhận" badge with the knowledge label (doc 76) beside it, then the studio's devlog. Each is nothing for a game without it.
                     <>
+                        {/* Doc 95 · "Bản mới …: đã làm theo N góp ý"; "Chơi ngay" goes up to the stage. */}
+                        <GameVoiceStrip gameSlug={game.id} gameTitle={game.title} locale={locale} play="#stage" />
                         {/* Doc 70 §6 · a game that won an award of a game jam. */}
                         <JamAwardBadge gameSlug={game.id} locale={locale} />
                         <div className="grid gap-4 empty:hidden xl:grid-cols-2 xl:items-start [&>*:only-child]:col-span-full">
@@ -180,6 +185,8 @@ export default async function PlayGamePage({ params }: PageProps) {
                             <KnowledgeBadge gameSlug={game.id} />
                         </div>
                         <GameDevlog gameSlug={game.id} />
+                        {/* Doc 95 · "Góp ý cùng Chip": tags, the game's ideas and "+1". */}
+                        <GameVoice gameSlug={game.id} gameTitle={game.title} locale={locale} />
                     </>
                 }
             />

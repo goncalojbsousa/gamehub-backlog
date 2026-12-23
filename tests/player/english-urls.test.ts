@@ -25,7 +25,7 @@ const APPROVED = new Set(
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen session settings share shelves ship sign sitemap
     sitemaps skills sky soft sponsors stages steam story streaks studio studios submissions submit success support sync system
-    talk terms test time universe update updated updates user verifications visit week withdraw world xml year
+    talk terms test time guide universe update updated updates user verifications visit week withdraw world xml year
     apple autumn balls bubble campus cat clouds config core cover default dog dragon duel earth element exoplanets
     fire five globe goat halloween horse icon image jupiter knowledge login mars match math maze meadow mental mercury merge
     metal mid minesweeper monkey moon neptune net night number offline order ox pig placeholder plow pop quick raid
@@ -46,12 +46,14 @@ const APPROVED = new Set(
     carbon
     taxi head top
     engine
+    runner sound
     river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule forest reveal grid animal shapes word words news page
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
-    heart beat music`.split(/\s+/).filter(Boolean),
+    heart beat music
+    idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

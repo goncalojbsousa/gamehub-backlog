@@ -7,6 +7,8 @@
  * Pure: the routes gather the data, these functions only write the XML.
  */
 
+import type { LocaleCode } from '@/src/constants/locales';
+
 /** Public pages search engines may list, beyond games, categories and events. */
 export const SITEMAP_PAGES = [
     '/',
@@ -37,6 +39,7 @@ export const SITEMAP_PAGES = [
     '/launchpad',
     '/support',
     '/press',
+    '/news',
     '/privacy',
     '/terms',
     '/copyright',
@@ -68,6 +71,8 @@ export interface SitemapEntry {
     lastmod?: string;
     /** Absolute image addresses (Google image sitemap extension). */
     images?: string[];
+    /** The languages the page exists in, when it is not all 12 (articles: Vietnamese and English). */
+    only?: readonly LocaleCode[];
     /** Every language version of the page, x-default included (`<xhtml:link rel="alternate">`). */
     alternates?: Array<{ hreflang: string; href: string }>;
 }
@@ -114,14 +119,14 @@ export const XML_HEADERS = {
  */
 export function localizedEntries(
     entries: SitemapEntry[],
-    links: (path: string) => Array<{ hreflang: string; href: string }>,
+    links: (path: string, only?: readonly LocaleCode[]) => Array<{ hreflang: string; href: string }>,
     pathOf: (loc: string) => string = (loc) => {
         const url = new URL(loc);
         return `${url.pathname}${url.search}`;
     },
 ): SitemapEntry[] {
     return entries.flatMap((entry) => {
-        const alternates = links(pathOf(entry.loc));
+        const alternates = links(pathOf(entry.loc), entry.only);
         return alternates
             .filter((a) => a.hreflang !== 'x-default')
             .map((a) => ({ ...entry, loc: a.href, alternates }));

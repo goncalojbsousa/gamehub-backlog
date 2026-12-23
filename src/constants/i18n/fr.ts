@@ -2400,45 +2400,45 @@ const fr: Catalogue = {
     "about.reasonsTitle":
         "10 choses qui font Game9K",
     "about.reason1Title":
-        "Que du divertissement sain",
+        "Des jeux de science amusants, aux sources publiques",
     "about.reason1Text":
-        "Pas de jeux d'argent, de cartes, de mahjong ni de paris. Game9K les a tous retirés et n'en accepte pas des studios.",
+        "Plus de 12 jeux sur le corps humain, la biologie et la chimie. Les sources de chaque jeu sont listées dans nos documents publics sur GitHub, avec les faits qui en attendent encore une.",
     "about.reason2Title":
-        "Des jeux choisis",
+        "Pas de label sans docteur, erreurs rendues publiques",
     "about.reason2Text":
-        "Plus de 1 970 jeux, choisis parmi plus de 20 000 proposés par les éditeurs ; seuls les 300 meilleurs environ sont mis en avant. La note de qualité vient de la façon dont les gens jouent et de la vitesse de chargement ; touche-la pour voir pourquoi. Une personne vérifie chaque jeu envoyé par un studio.",
+        "Pour la plupart des jeux de science, une IA a déjà relu les faits principaux, et le nombre de faits à corriger est public. Un jeu ne porte le label « Faits vérifiés » que lorsqu'une personne titulaire d'un doctorat signe la version exacte en ligne, avec sa spécialité affichée ; une nouvelle version éteint le label. Aucun jeu n'a encore ce label.",
     "about.reason3Title":
-        "Joue et vois tes progrès",
+        "Chip montre le chemin",
     "about.reason3Text":
-        "Niveaux, badges, 6 compétences et une série avec jours de repos, réunis depuis tous tes jeux.",
+        "Chip le renard t'accompagne dans les jeux de science et écrit des guides de jeu dans « Les nouvelles de Chip ».",
     "about.reason4Title":
-        "Joue avec tes amis",
+        "Le vietnamien d'abord, un geste pour jouer",
     "about.reason4Text":
-        "Course à l'XP chaque semaine dans ton groupe et liens de défi. Pas de chat, donc aucun inconnu ne t'écrit.",
+        "Écrit pour les joueurs vietnamiens, avec beaucoup de jeux de science qui suivent le programme scolaire. Rien à installer, pas de compte, pensé d'abord pour le téléphone ; 11 autres langues.",
     "about.reason5Title":
-        "Des parents sereins",
-    "about.reason5Text":
-        "Comptes de moins de 18 ans : 60 minutes par jeu et 180 par jour au plus, profil privé, aucun jeu au-dessus de leur âge.",
-    "about.reason6Title":
         "Toute la famille joue",
+    "about.reason5Text":
+        "Les groupes famille s'affrontent chaque semaine ; envoie un jeu directement sur la page d'accueil de ton enfant. Pas de chat, donc aucun message d'inconnus.",
+    "about.reason6Title":
+        "Des parents sereins",
     "about.reason6Text":
-        "Crée un groupe pour ta famille, une course chaque semaine et des records à battre.",
+        "Comptes de moins de 18 ans : 60 minutes par jeu et 180 minutes par jour au plus, profil privé, aucun jeu au-dessus de leur âge.",
     "about.reason7Title":
-        "Envoie des jeux à ton enfant, en direct ou par lien",
+        "Partager à la vietnamienne",
     "about.reason7Text":
-        "Dans un groupe famille, le jeu s'affiche sur la page d'accueil de ton enfant. Ou envoie un lien par Zalo ou Messenger : un geste et il joue, sans compte.",
+        "Zalo d'abord, cartes de résultat, liens « Relancer le défi » et codes QR pour jouer ensemble sur place.",
     "about.reason8Title":
-        "Ouvrir et jouer",
+        "Que du divertissement sain",
     "about.reason8Text":
-        "Rien à installer, pas de compte. Pensé d'abord pour le téléphone, en vietnamien et 11 autres langues.",
+        "Pas de jeux d'argent, de cartes, de mahjong ni de paris. Game9K les a tous retirés et n'en accepte pas des studios.",
     "about.reason9Title":
-        "Créer et envoyer des jeux",
+        "Des jeux choisis, et on dit pourquoi",
     "about.reason9Text":
-        "Dessine ton niveau et défie tes amis. Les studios envoient leurs jeux et gardent leurs droits.",
+        "Plus de 1 970 jeux choisis parmi plus de 20 000 ; environ 300 des meilleurs sont mis en avant. Touche une note pour voir comment elle est calculée. Aucun faux chiffre d'utilisateurs.",
     "about.reason10Title":
-        "Honnête et clair",
+        "Les studios de tous pays gardent leurs droits",
     "about.reason10Text":
-        "La notation est publique, inviter des amis ne rapporte pas d'argent, et nous n'inventons aucun chiffre.",
+        "Les studios du Vietnam ou d'ailleurs peuvent envoyer leurs jeux, sans exclusivité, et voir les données de leurs propres jeux.",
     "adm.tabCuration":
         "Revue des jeux",
     "cur.outside":
@@ -6684,8 +6684,70 @@ const fr: Catalogue = {
         "Chip et le tout petit tank",
     "owngame.g9k-cell-patrol.title":
         "Chip et la patrouille des cellules",
+    "nav.chip.news":
+        "Les nouvelles de Chip",
+    "seo.news.title":
+        "Les nouvelles de Chip : guides et astuces de jeux",
+    "seo.news.description":
+        "Chip explique comment jouer aux jeux maison de Game9K, gagner toutes les étoiles et la vraie science derrière : cellules, chimie, riz, cœur et cerveau.",
+    "news.intro":
+        "Comment jouer, vraies astuces et faits étonnants des jeux de Chip. Quelques minutes de lecture, un bouton, et on joue.",
+    "news.topics":
+        "Thèmes",
+    "news.topic.chip":
+        "Le mot de Chip",
+    "news.topic.body":
+        "Le corps",
+    "news.topic.puzzle":
+        "Énigmes",
+    "news.topic.plants":
+        "Les plantes",
+    "news.topic.chemistry":
+        "Chimie",
+    "news.topic.microbes":
+        "Microbes",
+    "news.play":
+        "Jouer",
+    "news.playGame":
+        "Jouer à {game}",
+    "news.openGames":
+        "Voir les jeux",
+    "news.read":
+        "Lire",
+    "news.story":
+        "Chip raconte",
+    "news.steps":
+        "Comment jouer",
+    "news.tips":
+        "Les astuces de Chip",
+    "news.facts":
+        "Étonnant mais vrai",
+    "news.who":
+        "Pour qui",
+    "news.time":
+        "Combien de temps",
+    "news.two":
+        "À deux sur un même appareil",
+    "news.share":
+        "Invite quelqu’un à jouer",
+    "news.shareMore":
+        "Code QR",
+    "news.more":
+        "D’autres articles de Chip",
+    "news.all":
+        "Voir tous les articles",
+    "news.english":
+        "Cet article existe en vietnamien et en anglais ; voici la version anglaise.",
+    "news.guide":
+        "Comment jouer à ce jeu",
+    "news.guideLine":
+        "Chip a écrit le guide complet ici !",
+    "news.contents":
+        "Dans cet article",
     "owngame.g9k-river-detective.title":
         "Chip, détective de la rivière",
+    "owngame.g9k-chip-runner.title":
+        "Chip explore le corps",
 };
 
 export default fr;
