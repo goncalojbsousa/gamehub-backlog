@@ -50,7 +50,7 @@ Thước đo: đặt ảnh chụp game cạnh **game top cùng thể loại trê
 
 - **Không game bài, cờ bạc, đỏ đen**, quay thưởng, hộp quà ngẫu nhiên; không NFT/crypto; không máu me (skill `game9k-player-delight`).
 - **Không nhái**: không dùng tên, nhân vật, hình, nhạc, màn chơi hay "look" của game thương hiệu (Tetris, Flappy Bird, Pac-Man, Lines 98, Minesweeper của Microsoft...). Làm theo **thể loại**, tự thiết kế hình.
-- **Giấy phép**: chỉ chuyển mã MIT/Apache/BSD/zlib/CC0; giữ dòng bản quyền ở đầu file và ghi nguồn trong tài liệu. Không GPL/AGPL, không "chỉ phi thương mại", không repo thiếu file giấy phép.
+- **Giấy phép**: chỉ chuyển mã MIT/Apache/BSD/zlib/ISC/CC0 (dữ liệu như bản đồ được dùng thêm loại phạm vi công cộng có nguồn rõ ràng); giữ dòng bản quyền ở đầu file và ghi nguồn trong tài liệu. Không GPL/AGPL, không "chỉ phi thương mại", không repo thiếu file giấy phép.
 - **Không quảng cáo, không gọi mạng ra ngoài** (không CDN, fetch, WebSocket tới máy lạ); mọi tài nguyên nằm trong `public/g/`.
 
 ## Cổng 4 - Kỹ thuật
