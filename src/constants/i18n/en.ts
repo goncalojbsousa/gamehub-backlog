@@ -2400,45 +2400,45 @@ const en: Catalogue = {
     "about.reasonsTitle":
         "10 things that make Game9K",
     "about.reason1Title":
-        "Wholesome fun only",
+        "Fun science games with public sources",
     "about.reason1Text":
-        "No gambling, card games, mahjong or betting. Game9K removed them all and does not accept them from studios.",
+        "More than 12 games on the human body, biology and chemistry. The sources behind each game are listed in our public documents on GitHub, along with the facts that still need one.",
     "about.reason2Title":
-        "Carefully chosen games",
+        "No label without a PhD, mistakes made public",
     "about.reason2Text":
-        "Over 1,970 games, chosen from more than 20,000 from publishers; only about 300 of the best make the shelves. The quality score comes from how people really play and how fast a game loads; tap it to see why. A person reviews every game a studio sends.",
+        "For most of the science games, AI has pre-checked the main facts, and the number that needed fixing is public. A game only carries the \"Fact-checked\" label when a PhD signs the exact live version, with the signer's field shown; a new version switches the label off. No game has the label yet.",
     "about.reason3Title":
-        "Play and see yourself improve",
+        "Chip leads the way",
     "about.reason3Text":
-        "Levels, badges, 6 skills and a day streak with rest days, gathered from every game you play.",
+        "Chip the fox goes with you through the science games.",
     "about.reason4Title":
-        "Play with friends",
+        "Vietnamese first, one tap to play",
     "about.reason4Text":
-        "Race for XP in your group every week and send challenge links. There is no chat, so no messages from strangers.",
+        "Written for Vietnamese players, with many science games following the school curriculum. No install, no account, built for phones first; 11 more languages.",
     "about.reason5Title":
-        "Parents can relax",
-    "about.reason5Text":
-        "Accounts under 18: up to 60 minutes per game and 180 minutes a day, a private profile, and no games above their age.",
-    "about.reason6Title":
         "The whole family plays",
+    "about.reason5Text":
+        "Family groups compete each week; send a game straight to your child's home page. No chat, so no messages from strangers.",
+    "about.reason6Title":
+        "Peace of mind for parents",
     "about.reason6Text":
-        "Start a group for your family, race each week and beat each other's records.",
+        "Accounts under 18: at most 60 minutes per game and 180 minutes per day, a private profile, and no games above their age.",
     "about.reason7Title":
-        "Send your child games, directly or by link",
+        "Sharing the Vietnamese way",
     "about.reason7Text":
-        "In a family group, the game appears on your child's home page. Or send a link by Zalo or Messenger: one tap and they play, no account needed.",
+        "Zalo first, result cards, \"Challenge back\" links and QR codes to play together on the spot.",
     "about.reason8Title":
-        "Open and play",
+        "Healthy fun only",
     "about.reason8Text":
-        "No install, no account. Made for phones first, in Vietnamese and 11 other languages.",
+        "No gambling, card games, mahjong or betting. Game9K removed them all and does not accept them from studios.",
     "about.reason9Title":
-        "Make games, send games",
+        "Curated, with the reasons shown",
     "about.reason9Text":
-        "Draw your own level and challenge friends. Studios send games and keep their rights.",
+        "Over 1,970 games picked from over 20,000; about 300 of the best are on the shelves. Tap a score to see how it is worked out. No fake user numbers.",
     "about.reason10Title":
-        "Honest and clear",
+        "Studios from any country keep their rights",
     "about.reason10Text":
-        "The scoring is public, inviting friends earns no money, and we never invent user numbers.",
+        "Studios in Vietnam or anywhere else can submit games, with no exclusivity, and see the data for their own games.",
     "adm.tabCuration":
         "Game review",
     "cur.outside":
@@ -6746,6 +6746,8 @@ const en: Catalogue = {
         "In this article",
     "owngame.g9k-river-detective.title":
         "Chip the River Detective",
+    "owngame.g9k-chip-runner.title":
+        "Chip Explores the Body",
 };
 
 export default en;
