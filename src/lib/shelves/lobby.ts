@@ -6,7 +6,7 @@
 import { PROMOTED_AGE, minAge } from '@/src/data/age-ratings';
 import { playComboGames } from '@/src/data/playcombo-games';
 import { isAdWalledGame, type PlayComboCategoryId, type PlayComboGame } from '@/src/data/playcombo';
-import { SHELF_MIN } from './shared';
+import { SHELF_MIN, type HomeShelves } from './shared';
 
 export interface Lobby {
     pick: PlayComboGame | null;
@@ -35,7 +35,24 @@ export const TOGETHER_IDS = [
  * Pure dice games stay in the catalogue but off the home page (owner,
  * 18/12/2026): no betting in them, yet winning is mostly luck.
  */
-export const HOME_EXCLUDED: ReadonlySet<string> = new Set(['ludo-legend', 'snakes-and-ladders']);
+export const HOME_EXCLUDED: ReadonlySet<string> = new Set([
+    'ludo-legend', // Ludo: the die says how far a piece goes
+    'ludo-maximus', // Ludo, another maker
+    'snakes-and-ladders', // the die alone decides, no choice at all
+    'senet', // Egyptian race game: pieces move by the number thrown
+    'empire-estate-pro', // Monopoly-like: the dice choose the land you stop on
+    'stick-roll-arena', // the number rolled is the size of your army
+]);
+
+/** The games of a list that the home page may offer. Every home row goes through this or HOME_EXCLUDED. */
+export const onHome = <T extends { id: string }>(games: readonly T[]): T[] => games.filter((g) => !HOME_EXCLUDED.has(g.id));
+
+/** The need shelves for the home page: `games` too, because "Vì bạn đã chơi…" picks straight from it. */
+export const homeOnly = (data: HomeShelves): HomeShelves => ({
+    ...data,
+    games: onHome(data.games),
+    shelves: data.shelves.map((s) => ({ ...s, games: s.games.filter((g) => !HOME_EXCLUDED.has(g.slug)) })),
+});
 
 const ROWS: PlayComboCategoryId[] = ['sports', 'racing', 'adventure', 'girls'];
 const ROW_SIZE = 12;
