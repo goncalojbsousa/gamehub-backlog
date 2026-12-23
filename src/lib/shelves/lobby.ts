@@ -40,7 +40,8 @@ export const TOGETHER_IDS = [
  * only once it does. Chip Khám Phá Cơ Thể is last, because small phones hide its two-player button.
  */
 export const OWN_TOGETHER_IDS = [
-    'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-dau-phao-tuyet',
+    'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-tinh-nham',
+    'g9k-fair-slice', 'g9k-animal-guess', 'g9k-dau-phao-tuyet',
     'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-chip-runner',
 ];
 

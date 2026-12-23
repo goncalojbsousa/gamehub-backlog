@@ -57,6 +57,10 @@ const article: NewsArticle = {
         who: 'Bạn nhỏ thích tô màu và con vật, cả người lớn muốn thư giãn một lát.',
         time: 'Khoảng 1–2 phút một tranh. Có 24 tranh và thêm 6 tranh phủ chất liệu.',
         dare: 'Chip giấu hai trái tim trong tranh đầu tiên của Rừng. Bạn tìm ra cả hai không?',
+        share: {
+            question: 'Con gì đang trốn giữa lá và sóng',
+            topic: 'cách quan sát thật kỹ',
+        },
     },
     en: {
         title: 'Chip Forest Reveal: colour the dots, who is hiding?',
@@ -90,6 +94,10 @@ const article: NewsArticle = {
         who: 'Children who love colouring and animals, and grown-ups who want a calm moment.',
         time: 'About 1–2 minutes a picture. There are 24 pictures and 6 more with materials.',
         dare: 'I hid two hearts in the very first forest picture. Can you find both?',
+        share: {
+            question: 'Who is hiding among the leaves and waves',
+            topic: 'how to look closely',
+        },
     },
     cards: {
         zh: '给有橙色圆点的区域上色，小动物就会出现，再找出两颗藏起来的爱心。',

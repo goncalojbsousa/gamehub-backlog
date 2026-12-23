@@ -1,6 +1,6 @@
 # 98 · Hai người cùng máy: Cờ caro, Ô ăn quan, Cờ vua 3D
 
-Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-choi-hai-nguoi.md`, PR #360), chủ dự án đã duyệt cả 4 đề xuất. Phần online (bước 2) chưa làm. Tính nhẩm 60 giây do phiên khác làm.
+Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-choi-hai-nguoi.md`, PR #360), chủ dự án đã duyệt cả 4 đề xuất. Phần online (bước 2) chưa làm. Tính nhẩm 60 giây làm ở PR #365.
 
 ## Người chơi thấy gì
 
@@ -27,7 +27,7 @@ Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-cho
 
 ## Hàng chơi đôi và bộ lọc
 
-- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 8 game: ba game ở trên, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Khám Phá Cơ Thể.
+- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 11 game: ba game ở trên, Tính nhẩm 60 giây, Chip Chia Phần, Chip Đoán Con Gì, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Khám Phá Cơ Thể.
 - **Checkers Legend** và **Chess Master 3D** ở lại `TOGETHER_IDS` theo quyết định của chủ dự án (23/12/2026), dù mô tả của nhà phát hành chỉ nói đấu với AI.
 - Game của nhà phát hành còn lại mới được xét theo mô tả của họ, chưa chơi thử từng game.
 

@@ -55,6 +55,9 @@ const article: NewsArticle = {
         who: 'Hợp với bạn thích game cần mắt tinh, tay khéo. Người mới cứ ở vài cấp đầu để quen lái.',
         time: 'Khoảng 2–5 phút một lượt. Bấm P để tạm dừng.',
         dare: 'Chip bay tới cấp 8 rồi. Bạn bay tới cấp mấy?',
+        share: {
+            question: 'Sao bay tới từ mọi phía, bạn trụ được tới cấp mấy',
+        },
     },
     en: {
         title: 'Star Raid: glide, aim and keep some space around you',
@@ -87,6 +90,9 @@ const article: NewsArticle = {
         who: 'For players who like quick eyes and hands. New pilots can stay on the first levels until steering feels easy.',
         time: 'About 2–5 minutes a round. Press P to pause.',
         dare: 'Chip has flown to level 8. Which level can you reach?',
+        share: {
+            question: 'Stars come in from every side: which level can you reach',
+        },
     },
     cards: {
         zh: '驾驶飞船在光圈里穿梭，击碎从四面飘来的星星和图形，捡道具，冲更高等级。',

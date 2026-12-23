@@ -58,7 +58,8 @@ export function DailyReminder() {
         };
     }, [today, identity]);
 
-    if (!now || !today || hidden || !progress || quietPath(pathname)) return null;
+    // An answer without `today` says nothing about whether the player has played: no banner.
+    if (!now || !today || hidden || !progress?.today || quietPath(pathname)) return null;
     if (vnHour(now) < REMINDER_HOUR) return null;
     const playedToday = progress.today.day === today && (progress.today.rounds > 0 || progress.today.playMs > 0);
     if (playedToday || progress.lastActiveDay === today) return null;

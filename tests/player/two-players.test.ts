@@ -23,6 +23,9 @@ const TURN_BASED: Record<string, string> = {
 /** Where each own game's two-player mode shows in its code. */
 const PROOF: Record<string, [string, RegExp]> = {
     ...Object.fromEntries(Object.entries(TURN_BASED).map(([id, f]) => [id, [`public/g/${f}.js`, /duo = TwoPlayers\(\{/] as [string, RegExp]])),
+    'g9k-tinh-nham': ['public/g/mental-math-duo.js', /T\('2 người cùng máy', '2 on one device'\)/],
+    'g9k-fair-slice': ['public/g/fair-slice/game.js', /T\('Hai người, một máy', 'Two players, one device'\)/],
+    'g9k-animal-guess': ['public/g/animal-guess/game.js', /T\('Hai người, một máy', 'Two players, one device'\)/],
     'g9k-dau-phao-tuyet': ['public/g/snow-duel.js', /T\('2 người', '2 players'\)/],
     'g9k-immune-team': ['public/g/immune-team/game.js', /T\('2 người cùng đội'/],
     'g9k-organ-tank': ['public/g/organ-tank/game.js', /T\('2 người cùng đội'/],
@@ -35,7 +38,7 @@ test('every own game promised for two has the mode in its code and says so in it
     for (const id of OWN_TOGETHER_IDS) {
         const [file, re] = PROOF[id];
         assert.match(read(file), re, id);
-        assert.match(ownGames.find((g) => g.id === id)!.description, /hai người/i, id);
+        assert.match(ownGames.find((g) => g.id === id)!.description, /(hai|2) người/i, id);
     }
 });
 
@@ -51,7 +54,7 @@ test('a publisher’s game is on the list when its maker speaks of a second pers
     }
 });
 
-test('/family: the play-together row holds all eight own games, and only games for two', () => {
+test('/family: the play-together row holds every own game for two, and only games for two', () => {
     const row = buildFamilyRows().find((r) => r.id === 'together')!;
     const ids = row.games.map((g) => g.id);
     for (const id of OWN_TOGETHER_IDS) assert.ok(ids.includes(id), id);

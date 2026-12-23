@@ -28,6 +28,8 @@ export interface FamilyRow {
 }
 
 const ROW_SIZE = 12;
+/** Longer: Game9K's own games for two come first, and the publishers' the owner keeps still fit after them. */
+const TOGETHER_SIZE = 16;
 /** Below this a row is not worth a heading (same floor as the home shelves). */
 const ROW_MIN = 4;
 
@@ -51,12 +53,12 @@ export function buildFamilyRows(hidden: ReadonlySet<string> = new Set(), ratings
     const own = new Set(ownGames.map((g) => g.id));
     const catalogue = all.filter((g) => !own.has(g.id)).sort(byRank);
 
-    // A game shows in one row only, so five rows are sixty different games.
+    // A game shows in one row only, so the five rows never repeat a game.
     const used = new Set<string>();
-    const take = (games: PlayComboGame[]) => {
+    const take = (games: PlayComboGame[], size = ROW_SIZE) => {
         const out: PlayComboGame[] = [];
         for (const g of games) {
-            if (out.length >= ROW_SIZE) break;
+            if (out.length >= size) break;
             if (used.has(g.id)) continue;
             used.add(g.id);
             out.push(g);
@@ -65,7 +67,7 @@ export function buildFamilyRows(hidden: ReadonlySet<string> = new Set(), ratings
     };
 
     const rows: Record<FamilyRowId, PlayComboGame[]> = {
-        together: take([...ids(OWN_TOGETHER_IDS), ...ids(TOGETHER_IDS)]),
+        together: take([...ids(OWN_TOGETHER_IDS), ...ids(TOGETHER_IDS)], TOGETHER_SIZE),
         little: take([
             ...catalogue.filter((g) => LITTLE.test(g.title)),
             ...openPlayComboGames.filter((g) => ok(g) && !own.has(g.id) && LITTLE.test(g.title)).sort(byRank),
