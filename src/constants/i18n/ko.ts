@@ -6740,6 +6740,10 @@ const ko: Catalogue = {
         "Chip의 영어 찾기",
     "edu.subject.language":
         "외국어",
+    "owngame.g9k-earth-pin.title":
+        "Chip의 지구 핀 꽂기",
+    "edu.subject.geography":
+        "지리",
 };
 
 export default ko;
