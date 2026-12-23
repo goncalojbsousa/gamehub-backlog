@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, readAllGameStats, setMeta, totalRounds } from '@/src/lib/player/record';
 import { guestAgeAskDue, markAsked, readGuestAge, writeGuestAge } from '@/src/lib/player/guest-age';
-import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-paths';
+import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-rules';
 import {
     MANUAL_ROUND_AFTER_MS,
     MAX_ERROR_REPORTS,

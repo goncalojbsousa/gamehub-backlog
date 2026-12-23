@@ -15,7 +15,7 @@ import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
-import { OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-paths';
+import { OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-rules';
 import { aboutKey, canChallengeWith, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';

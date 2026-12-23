@@ -6570,6 +6570,8 @@ const ja: Catalogue = {
         "Chip と白血球チーム",
     "owngame.g9k-organ-tank.title":
         "Chip とちびっこ戦車",
+    "owngame.g9k-light-city.title":
+        "Chip と街のあかり",
     "owngame.g9k-cell-patrol.title":
         "Chip の細胞パトロール",
     "nav.chip.news":
@@ -6726,6 +6728,16 @@ const ja: Catalogue = {
         "Chip のぴったり切り分け",
     "owngame.g9k-animal-guess.title":
         "Chip のどうぶつ当て",
+    "owngame.g9k-music-hall.title":
+        "Chipの音楽会",
+    "edu.subject.music":
+        "音楽",
+    "owngame.g9k-winter-bells.title":
+        "Chip と冬の夜のベル",
+    "owngame.g9k-english-hunt.title":
+        "Chip の英語さがし",
+    "edu.subject.language":
+        "外国語",
 };
 
 export default ja;

@@ -19,7 +19,7 @@ import { StageDisc } from '@/src/components/journey/hub/stage-disc';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { levelProgress, levelTitleKey } from '@/src/lib/gamification/rules';
 import { gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
 import type { TranslationKey } from '@/src/constants/translations';
 import { ChipSideFrame } from './chip-side-frame';
 import { useChipAskCopy } from './copy';

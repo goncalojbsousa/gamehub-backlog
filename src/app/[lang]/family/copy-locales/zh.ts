@@ -37,6 +37,7 @@ const zh: FamilyCopy = {
         'family.only_adult': '此人还没有填写出生年份，或未满 18 岁。',
         'family.only_child': '只有未满 18 岁的账号需要开启这一项。',
         'family.no_game': '这个游戏已经不能玩了。',
+        'family.dice_game': '掷骰子的游戏不能作为礼物发送。',
         'family.too_old': '对方年龄还不适合玩这个游戏。',
         'friends.slow_down': '你今天已经发送了 20 个游戏。明天再继续吧。',
     },

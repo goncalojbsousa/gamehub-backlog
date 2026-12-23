@@ -23,8 +23,9 @@ import { goalRatio, useDaily } from '@/src/components/daily/use-daily';
 import { fetchMyShip } from '@/src/components/journey/hub/my-ship';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
 import { tripAsk } from '@/src/lib/chip/asks';
+import { HOME_EXCLUDED } from '@/src/lib/shelves/home-excluded';
 import type { TranslationKey } from '@/src/constants/translations';
 import { useChipAskCopy, type ChipAskCopy } from './copy';
 
@@ -40,7 +41,9 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
-    const { data } = useDaily();
+    const { data: today } = useDaily();
+    // Rule A2: a dice game an admin scheduled before the rule stays on /daily, not on the home page.
+    const data = where === 'home' && today?.challenge && HOME_EXCLUDED.has(today.challenge.gameSlug) ? null : today;
     const [mine, setMine] = useState<JourneyPayload | null>(null);
     const given = journey !== undefined;
     const viewed = useRef(false);

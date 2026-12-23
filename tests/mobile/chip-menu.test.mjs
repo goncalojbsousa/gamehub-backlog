@@ -7,23 +7,18 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#0ea5e9"/></svg>';
 const PHONE = { width: 390, height: 844 };
 const LAPTOP = { width: 1440, height: 900 };
-
-const cutByNavigation = /localhost:\d+\/api\/\S+ due to access control checks/;
 
 async function newPage(browser, viewport) {
     const phone = viewport.width < 600;
     const context = await browser.newContext({ viewport, hasTouch: phone, isMobile: phone, deviceScaleFactor: 1, locale: 'vi-VN' });
     const page = await context.newPage();
     const errors = [];
-    // WebKit reports a fetch cut short by a page change as "… due to access control checks";
-    // the app catches it, and the other phone tests filter it the same way (mobile.test.mjs).
-    page.on('pageerror', (e) => {
-        if (!cutByNavigation.test(e.message)) errors.push(e.message);
-    });
+    page.on('pageerror', (e) => errors.push(e.message));
     await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) =>
         r.request().resourceType() === 'image' ? r.fulfill({ contentType: 'image/svg+xml', body: TILE }) : r.abort(),
     );
@@ -100,7 +95,7 @@ for (const engine of ENGINES) {
                 await page.keyboard.press('ArrowDown');
                 await page.keyboard.press('Enter');
                 await page.waitForURL(/\/chip\/garage$/);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -121,7 +116,7 @@ for (const engine of ENGINES) {
                     assert.equal(await current.getAttribute('data-chip-menu'), path);
                     await page.keyboard.press('Escape');
                 }
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -139,7 +134,7 @@ for (const engine of ENGINES) {
                 await go(page, '/search');
                 await page.getByTestId('nav-chip').click();
                 assert.equal(await page.getByRole('menuitem', { name: 'Hỏi Chip' }).getAttribute('href'), '/search');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -164,7 +159,7 @@ for (const engine of ENGINES) {
                 await page.waitForURL((u) => /^\/play\/[a-z0-9-]+$/.test(u.pathname), { timeout: 30_000 });
                 // Let the game page finish loading: on WebKit a navigation started before that cuts its requests short.
                 await page.waitForLoadState('networkidle');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -175,7 +170,7 @@ for (const engine of ENGINES) {
                 await go(other.page, '/chip');
                 await other.page.getByTestId('nav-chip').click();
                 assert.equal(await other.page.getByRole('menuitem', { name: 'Phóng sao' }).getAttribute('href'), '/play');
-                assert.deepEqual(other.errors, []);
+                assert.deepEqual(uncaught(other.errors), []);
             } finally {
                 await other.context.close();
             }
@@ -210,7 +205,7 @@ for (const engine of ENGINES) {
                 await page.locator('#chip-menu-group [data-chip-menu="/chip/garage"]').click();
                 await page.waitForURL(/\/chip\/garage$/);
                 assert.equal(await page.locator('#navbar-menu').count(), 0, 'the menu closed');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -233,7 +228,7 @@ for (const engine of ENGINES) {
                     const tab = await bar.locator('[aria-current=page]').boundingBox();
                     assert.ok(tab.x >= -1 && tab.x + tab.width <= PHONE.width + 1, `current tab ${JSON.stringify(tab)}`);
                     if (path.startsWith('/ar')) assert.equal(await page.evaluate(() => document.documentElement.dir), 'rtl');
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await context.close();
                 }

@@ -37,6 +37,7 @@ const ja: FamilyCopy = {
         'family.only_adult': 'この人は生まれ年を登録していないか、18歳未満です。',
         'family.only_child': 'これが必要なのは18歳未満のアカウントだけです。',
         'family.no_game': 'このゲームはもう遊べません。',
+        'family.dice_game': 'サイコロを使うゲームは贈れません。',
         'family.too_old': '相手はまだこのゲームの対象年齢に達していません。',
         'friends.slow_down': '今日はもう20本のゲームを送りました。続きはまた明日どうぞ。',
     },

@@ -6570,6 +6570,8 @@ const it: Catalogue = {
         "Chip e la squadra dei globuli bianchi",
     "owngame.g9k-organ-tank.title":
         "Chip e il carro armato piccolissimo",
+    "owngame.g9k-light-city.title":
+        "Chip illumina la città",
     "owngame.g9k-cell-patrol.title":
         "Chip e la pattuglia delle cellule",
     "nav.chip.news":
@@ -6726,6 +6728,16 @@ const it: Catalogue = {
         "Chip e le fette giuste",
     "owngame.g9k-animal-guess.title":
         "Chip indovina l'animale",
+    "owngame.g9k-music-hall.title":
+        "Il concerto di Chip",
+    "edu.subject.music":
+        "Musica",
+    "owngame.g9k-winter-bells.title":
+        "Chip suona le campane d’inverno",
+    "owngame.g9k-english-hunt.title":
+        "Chip cerca in inglese",
+    "edu.subject.language":
+        "Lingue",
 };
 
 export default it;

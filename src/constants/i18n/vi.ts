@@ -6572,6 +6572,8 @@ const vi = {
         "Chip Và Đội Bạch Cầu",
     "owngame.g9k-organ-tank.title":
         "Chip Và Xe Tăng Tí Hon",
+    "owngame.g9k-light-city.title":
+        "Chip Thắp Sáng Thành Phố",
     "owngame.g9k-cell-patrol.title":
         "Chip Tuần Tra Tế Bào",
     "nav.chip.news":
@@ -6728,6 +6730,16 @@ const vi = {
         "Chip Chia Phần",
     "owngame.g9k-animal-guess.title":
         "Chip Đoán Con Gì",
+    "owngame.g9k-music-hall.title":
+        "Chip Hoà Nhạc",
+    "edu.subject.music":
+        "Âm nhạc",
+    "owngame.g9k-winter-bells.title":
+        "Chip Rung Chuông Đêm Đông",
+    "owngame.g9k-english-hunt.title":
+        "Chip Tìm Đồ Bằng Tiếng Anh",
+    "edu.subject.language":
+        "Ngoại ngữ",
 };
 
 export type TranslationKey = keyof typeof vi;

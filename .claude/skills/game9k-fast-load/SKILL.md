@@ -27,7 +27,7 @@ Kiểm tra nhanh gói lớn: `find .next/static/chunks -name "*.js" -size +250k`
 - Dữ liệu cho client đi qua props đã cắt gọn (`brief()`, `trim()`: bỏ mô tả) hoặc qua `/api/arcade`.
 - Test `tests/player/client-bundle.test.ts` (chạy trong CI) lần theo mọi import từ các file `'use client'` và báo lỗi kèm chuỗi import nếu chạm tới kho. Thêm module dữ liệu nặng mới thì thêm vào danh sách `HEAVY` của test.
 
-- **Game tự làm** (tài liệu 114, 23/12/2026): client không import `src/data/own-games.ts` hay `OWN_GAME_PLAY`. `playPath`, game đã gỡ, thứ tự điểm lấy từ `src/data/own-game-paths.ts`; tên và ảnh của vài game do trang server truyền qua props bằng `ownGameCards()`. Nhờ vậy thêm game mới không làm nặng trang nào. Cùng test `client-bundle` canh việc này.
+- **Game tự làm** (tài liệu 114, 23/12/2026): client không import `src/data/own-games.ts` hay `OWN_GAME_PLAY`. `playPath` lấy từ `src/data/play-path.ts`; game đã gỡ, thứ tự điểm lấy từ `src/data/own-game-rules.ts`; tên và ảnh của vài game do trang server truyền qua props bằng `ownGameCards()`. Nhờ vậy thêm game mới không làm nặng trang nào. Cùng test `client-bundle` canh việc này.
 
 ## 1b. Chữ tiếng Việt theo trang (19/12/2026)
 

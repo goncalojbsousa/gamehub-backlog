@@ -1,5 +1,9 @@
 import type { PlayComboGame } from './playcombo';
 
+export { idFromSlug, playPath, publicPlaySlugs } from './play-path';
+// The other light part (retired games, score order, science links): browser code imports it from own-game-rules.ts.
+export * from './own-game-rules';
+
 /**
  * An own game in the list below. `updatedOn` and `updateNote` (doc 71, kệ "Có bản
  * mới cho bạn") stand in for a studio's live build: set both when a new version
@@ -48,10 +52,14 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
  * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
+ * 'g9k-light-city' in 20261223173000_own_game_light_city (docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
  * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
- * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md).
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
+ * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md),
+ * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
+ * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -363,6 +371,15 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
+        id: 'g9k-light-city',
+        title: 'Chip Thắp Sáng Thành Phố',
+        url: '/g/light-city/index.html',
+        image: '/g/covers/light-city.png',
+        description: 'Đặt tấm pin mặt trời, tua-bin gió, đập thuỷ điện và pin trữ, rồi kéo dây tới nhà, trường học, bệnh viện. Xem biểu đồ để biết giờ nào thiếu điện, chạy cả ngày và nhìn thành phố lên đèn. Mười hai thành phố, thêm một thành phố lớn dần mỗi ngày.',
+        searchEn: 'City building strategy: power grid, renewable energy.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-cell-patrol',
         title: 'Chip Tuần Tra Tế Bào',
         url: '/g/cell-patrol/index.html',
@@ -407,10 +424,34 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Animal guessing yes or no questions, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-music-hall',
+        title: 'Chip Hoà Nhạc',
+        url: '/g/music-hall/index.html',
+        image: '/g/covers/music-hall.png',
+        description: 'Chạm đúng nhịp để cùng Chip chơi bảy bài dân ca trên trống cơm, đàn T’rưng, sáo trúc, đàn tranh, đàn nguyệt và đàn bầu. Ba mức độ khó, chơi được cả khi tắt tiếng, có sổ nhạc cụ và chế độ hai bạn chung một bài.',
+        searchEn: 'Music rhythm tap game, piano, folk instruments, 2 player.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-winter-bells',
+        title: 'Chip Rung Chuông Đêm Đông',
+        url: '/g/winter-bells/index.html',
+        image: '/g/covers/winter-bells.png',
+        description: 'Rung dàn chuông tay đúng nhịp để thắp sáng từng ô cửa trong phố tuyết. Sáu giai điệu quen thuộc, ba mức từ dễ tới khó. Chơi một mình hoặc hai người một máy, mỗi người giữ nửa bộ chuông, cùng rung mới thành bài.',
+        searchEn: 'Music rhythm game with bells, 2 player.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-english-hunt',
+        title: 'Chip Tìm Đồ Bằng Tiếng Anh',
+        url: '/g/english-hunt/index.html',
+        image: '/g/covers/english-hunt.png',
+        description: 'Nghe Chip đọc tiếng Anh rồi chạm đúng món đồ trong tranh: căn bếp, lớp học, công viên, chợ quê, phòng ngủ, bãi biển. Đi từ một từ, tới cụm từ, rồi cả câu ngắn. Có sổ từ kèm phiên âm và tranh mới mỗi ngày.',
+        searchEn: 'Hidden object game to learn English words, vocabulary and listening for kids.',
+        category: 'quiz',
+    },
 ];
-
-/** The light part (addresses, retired games, score order): browser code imports it from own-game-paths.ts. */
-export * from './own-game-paths';
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
 
@@ -454,9 +495,13 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
+    'g9k-light-city': ['LOGIC', 'MATH'],
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
     'g9k-fair-slice': ['MATH', 'REFLEX'],
     'g9k-animal-guess': ['LOGIC', 'MEMORY'],
+    'g9k-music-hall': ['REFLEX', 'MEMORY'],
+    'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
+    'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
 };

@@ -114,7 +114,7 @@ test('no page carries the list of own games: a new game adds nothing to first-lo
             }
         }
     }
-    assert.deepEqual([...problems], [], `import from own-game-paths.ts, or get the games in props (own-game-cards.ts):\n${[...problems].join('\n')}`);
+    assert.deepEqual([...problems], [], `import from own-game-rules.ts, or get the games in props (own-game-cards.ts):\n${[...problems].join('\n')}`);
 });
 
 test('the browser build really swaps the server catalogue for its stub', () => {
@@ -146,4 +146,11 @@ test('the player page and the planet workshop never pull zod (about 15 kB gzip):
         }
     }
     assert.deepEqual(problems, [], `a light page imports zod:\n${problems.join('\n')}`);
+});
+
+test('the address of a game reaches the browser without the list of our own games', () => {
+    // 23/12/2026: play-extras.ts took playPath from own-games.ts and every page carried all their descriptions (about 5 kB gzip).
+    assert.deepEqual(imports(path.join(ROOT, 'src/data/play-path.ts')), []);
+    for (const f of [...files(path.join(ROOT, 'src/components')), ...files(path.join(ROOT, 'src/app/[lang]/chip'))])
+        assert.doesNotMatch(readFileSync(f, 'utf8'), /import \{ playPath \} from '@\/src\/data\/own-games'/, `${path.relative(ROOT, f)}: take playPath from play-path.ts`);
 });

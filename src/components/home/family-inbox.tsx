@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { put, useFamilyCopy } from '@/src/app/[lang]/family/copy';
 import { api, primary, secondary } from '@/src/app/[lang]/friends/friends-shared';
 import type { FamilyInbox as Inbox } from '@/src/lib/friends/family';
-import { playPath } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
 
 export function FamilyInbox() {
     const { status } = useSession();

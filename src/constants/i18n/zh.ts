@@ -6570,6 +6570,8 @@ const zh: Catalogue = {
         "Chip 与白细胞小队",
     "owngame.g9k-organ-tank.title":
         "Chip 与迷你坦克",
+    "owngame.g9k-light-city.title":
+        "Chip 点亮城市",
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
     "nav.chip.news":
@@ -6726,6 +6728,16 @@ const zh: Catalogue = {
         "Chip 公平切一切",
     "owngame.g9k-animal-guess.title":
         "Chip 猜动物",
+    "owngame.g9k-music-hall.title":
+        "Chip 民乐音乐会",
+    "edu.subject.music":
+        "音乐",
+    "owngame.g9k-winter-bells.title":
+        "Chip 冬夜摇铃",
+    "owngame.g9k-english-hunt.title":
+        "Chip 找物学英语",
+    "edu.subject.language":
+        "外语",
 };
 
 export default zh;

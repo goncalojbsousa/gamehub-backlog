@@ -10,7 +10,8 @@
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { gameTitle } from '@/src/data/playcombo';
-import { playPath, type OwnGameCard } from '@/src/data/own-game-paths';
+import { playPath } from '@/src/data/play-path';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
 
 const card = 'rounded-lg border border-border_detail bg-color_sec p-4';
 

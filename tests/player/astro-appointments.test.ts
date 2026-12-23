@@ -9,9 +9,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { ALIGN_DEG, GUESS_TOLERANCE_MS, arcSpread, bestAlignment, guessIsRight, spreadAt } from '../../src/lib/astro/align';
-import { ANNOUNCE_DAYS, ANNOUNCE_DAYS_BIG, computeEvents, findAstroEvent, inPresenceWindow, isAstroId, sunLongitude, vnClock, vnDayOf, type AstroEvent } from '../../src/lib/astro/events';
+import { ANNOUNCE_DAYS, ANNOUNCE_DAYS_BIG, computeEvents, findAstroEvent, inPresenceWindow, isAstroId, sunLongitude, vnWeekStart, vnClock, vnDayOf, type AstroEvent } from '../../src/lib/astro/events';
 import { BOOST_FACTOR, boostFactor, stageBody } from '../../src/lib/astro/boost';
-import { challengeOf, answerVisible, CHALLENGE_CLOSE_DAYS } from '../../src/lib/astro/challenge';
+import { challengeOf, answerVisible, CHALLENGE_CLOSE_DAYS, guessInRange, publicEvent, publicEvents } from '../../src/lib/astro/challenge';
 import { ECLIPSES, eclipseAt } from '../../src/lib/astro/eclipses';
 import { shipPlace, stageFromDone } from '../../src/lib/journey/ship-position';
 import { bodyPosition } from '../../src/components/journey/solar/bodies';
@@ -93,8 +93,8 @@ test('the planet parade of 17/02/2027: Mercury, Earth, Mars, Jupiter in line fro
     assert.equal(e.id, 'parade-20270217');
     // It is the narrowest moment around: a day either side is wider.
     for (const d of [-DAY, DAY]) assert.ok(spreadAt(e.planets!, new Date(Date.parse(e.at) + d)) > e.spread!);
-    // Announced nine weeks before (a big event), the others six.
-    assert.equal(Date.parse(e.at) - Date.parse(e.announceAt), ANNOUNCE_DAYS_BIG * DAY);
+    // Announced nine weeks before its week (a big event), the others six weeks before the moment.
+    assert.equal(e.announceAt, new Date(Date.parse('2027-02-15T00:00:00+07:00') - ANNOUNCE_DAYS_BIG * DAY).toISOString());
     const solstice = EVENTS.find((x) => x.kind === 'december-solstice')!;
     assert.equal(Date.parse(solstice.at) - Date.parse(solstice.announceAt), ANNOUNCE_DAYS * DAY);
 });
@@ -130,11 +130,59 @@ test('a guess is right within ±1 day; the answer stays hidden until the deadlin
     assert.ok(guessIsRight(new Date(at.getTime() + GUESS_TOLERANCE_MS), at));
     assert.ok(!guessIsRight(new Date(at.getTime() - GUESS_TOLERANCE_MS - MIN), at));
     const rule = challengeOf(parade)!;
-    assert.equal(Date.parse(parade.at) - Date.parse(rule.deadline), CHALLENGE_CLOSE_DAYS * DAY);
+    // Two days before the Monday of its week, so the deadline does not tell the day.
+    assert.equal(rule.deadline, new Date(Date.parse('2027-02-15T00:00:00+07:00') - CHALLENGE_CLOSE_DAYS * DAY).toISOString());
+    assert.ok(Date.parse(parade.at) - Date.parse(rule.deadline) >= CHALLENGE_CLOSE_DAYS * DAY);
     assert.equal(rule.opensAt, parade.announceAt);
     assert.equal(answerVisible(rule, new Date(Date.parse(rule.deadline) - 1)), false);
     assert.equal(answerVisible(rule, new Date(Date.parse(rule.deadline) + 1)), true);
     assert.equal(challengeOf(EVENTS.find((e) => e.kind === 'opposition')!), null);
+});
+
+test('until the deadline only the week of a parade leaves the server: id, time, width, order, any day of the week', () => {
+    const parade = EVENTS.find((e) => e.kind === 'parade')!;
+    const before = new Date('2026-12-23T00:00:00Z');
+    const pub = publicEvent(parade, before);
+    assert.equal(pub.id, 'parade-2027-w07');
+    assert.ok(isAstroId(pub.id));
+    assert.deepEqual(pub.week, { from: '2027-02-15', to: '2027-02-21' });
+    assert.equal(pub.at, '2027-02-14T17:00:00.000Z', 'Monday 00:00 in Vietnam, not the moment');
+    const text = JSON.stringify({ pub, rule: challengeOf(parade) });
+    assert.doesNotMatch(text, /20270217|2027-02-1[678]|spread|7\.2/);
+    // Dates that would have told the day: the old opening (at − 63 days) and deadline (at − 2 days).
+    for (const d of [2, ANNOUNCE_DAYS_BIG]) assert.ok(!text.includes(new Date(Date.parse(parade.at) - d * DAY).toISOString().slice(11, 19)));
+    // Trying the days one by one: every day of the week opens it, the days around do not.
+    const found = (day: string) => findAstroEvent(`parade-${day}`, before)?.id ?? null;
+    for (let d = 15; d <= 21; d++) assert.equal(found(`202702${d}`), parade.id);
+    assert.equal(found('20270214'), null);
+    assert.equal(found('20270222'), null);
+    assert.equal(findAstroEvent('parade-2027-w07', before)?.id, parade.id);
+    assert.equal(findAstroEvent('parade-2027-w08', before), null);
+    // The list is in the order of what is public.
+    const list = publicEvents(EVENTS, before);
+    assert.deepEqual(list.map((e) => e.at), [...list.map((e) => e.at)].sort());
+    // After the deadline: everything, under the same address.
+    const after = publicEvent(parade, new Date('2027-02-13T00:00:00+07:00'));
+    assert.deepEqual([publicEvent(parade, new Date(Date.parse('2027-02-13T00:00:00+07:00') + 1)).at, after.week?.from, after.id], [parade.at, '2027-02-15', 'parade-2027-w07']);
+    assert.equal(publicEvent(EVENTS.find((e) => e.kind === 'opposition')!, before).week, undefined);
+});
+
+test('the edge of the dates a guess may name is counted from the week, inside what the database takes', () => {
+    const parade = EVENTS.find((e) => e.kind === 'parade')!;
+    const rule = challengeOf(parade)!;
+    const edge = vnWeekStart(parade.at) + 60 * DAY;
+    assert.ok(guessInRange(parade, rule, new Date(edge)));
+    assert.ok(!guessInRange(parade, rule, new Date(edge + 1)));
+    assert.ok(edge <= Date.parse(parade.at) + 60 * DAY);
+    assert.ok(guessInRange(parade, rule, new Date(parade.at)));
+});
+
+test('every page and API that lists events sends the public copy', () => {
+    const root = path.join(ROOT, 'src');
+    const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
+    const readers = files.filter((f) => /\b(eventsAround|findAstroEvent)\(/.test(readFileSync(path.join(root, f), 'utf8')) && !f.includes('lib/astro/events.ts'));
+    assert.ok(readers.length >= 5);
+    for (const f of readers) assert.match(readFileSync(path.join(root, f), 'utf8'), /publicEvents?\(|publicId\(/, f);
 });
 
 test('"Tôi đã ở đó" only within ±10 minutes', () => {

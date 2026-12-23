@@ -6570,6 +6570,8 @@ const hi: Catalogue = {
         "Chip और श्वेत कोशिका टीम",
     "owngame.g9k-organ-tank.title":
         "Chip और नन्हा टैंक",
+    "owngame.g9k-light-city.title":
+        "Chip ने शहर रोशन किया",
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
     "nav.chip.news":
@@ -6726,6 +6728,16 @@ const hi: Catalogue = {
         "Chip का बराबर बँटवारा",
     "owngame.g9k-animal-guess.title":
         "Chip की जानवर पहेली",
+    "owngame.g9k-music-hall.title":
+        "Chip का संगीत मंच",
+    "edu.subject.music":
+        "संगीत",
+    "owngame.g9k-winter-bells.title":
+        "Chip की सर्दियों की घंटियाँ",
+    "owngame.g9k-english-hunt.title":
+        "Chip की अंग्रेज़ी खोज",
+    "edu.subject.language":
+        "भाषाएँ",
 };
 
 export default hi;

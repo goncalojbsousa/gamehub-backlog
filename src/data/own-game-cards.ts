@@ -1,5 +1,5 @@
 import { ownGames } from './own-games';
-import type { OwnGameCard } from './own-game-paths';
+import type { OwnGameCard } from './own-game-rules';
 
 /**
  * Server only: what a client component needs to draw a link to these own games, in the order of `ids`

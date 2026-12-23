@@ -98,6 +98,11 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'zkljs434g', // Penalty Kick Wiz: withdrawn by GamePix
     'kids-and-snowman-dress-up', // frames an "adult-puzzles.com" ad
     'hunting-frog', // loads an adult ad network with push prompts
+    // Owner 23/12/2026 (audit V-17), migration 20270126090000: luck machines, rules A1 and A2.
+    'crazy-stickman-escape', // "Play the Lucky Wheel to earn free cash"
+    'scrap-arms-neo', // weapon gacha
+    'midway-malarkey', // Prize Wheel
+    'guessthecup', // Guess the Cup: the shell game
 ]);
 
 /**
@@ -106,6 +111,12 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
  * planets"; migration 20270109090000. Their page says why, not the gambling text.
  */
 export const LORE_REMOVED_IDS: ReadonlySet<string> = new Set([
+    // Owner 23/12/2026 (audit V-17), migration 20270126090000: ghosts, ghouls, a necromancer.
+    'dream-kids-monster-blaster',
+    'kinja-run-on-the-wall',
+    'doodle-cats',
+    'unbroken-soul',
+    '3svc928ww',
     '3x2udf8cc',
     '4mysb17o2',
     'alien-blocks',

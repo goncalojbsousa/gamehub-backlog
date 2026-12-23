@@ -7,7 +7,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { beats } from '@/src/lib/share/compare';
 import type { MyChallenges } from '@/src/lib/share/server';
-import type { OwnGameCard } from '@/src/data/own-game-paths';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
 import { ChallengeSample, ChallengeStart } from './challenge-preview';
 
 type WithTitle<T> = T & { title: string };
