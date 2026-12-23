@@ -122,7 +122,7 @@ Gộp vào một migration:
 | `npm run test:player` | 1.597 bài: 1.594 đạt, 1 bỏ qua, 2 đỏ do biến `NEXTAUTH_URL` của lần chạy; bỏ biến thì đạt | 1.643 bài (đã gộp #353, #355): 1.641 đạt, 2 `todo` (H-2, H-3) |
 | `npm run build`, `npm run perf:budget` | Đạt | Đạt |
 | `npm run test:mobile` (Chromium) | 389 bài: 383 đạt, 3 bỏ qua, 3 đỏ ở bộ mẫu khởi đầu do bản sao dùng để chạy thiếu `public/kits` | 392 bài: 388 đạt, 3 bỏ qua, 1 đỏ (`news.test.mjs`, xem dưới) |
-| WebKit | Máy này không có | Chạy trên CI của PR #357 |
+| CI của PR #357 (`e540c7f3`): Chromium và WebKit | — | Đạt cả 4 job điện thoại |
 
 `tests/mobile/news.test.mjs` đỏ mỗi ngày từ 19:00 giờ VN, trên cả `main`: test trả `{}` cho `/api/player/me` nên banner nhắc thử thách làm hỏng trang. Máy chủ thật luôn trả đủ trường nên người chơi không gặp. PR #355 đã sửa phần giả trong test.
 
