@@ -18,16 +18,10 @@ const asKind = (category: string): TalkKind => ((TALK_KINDS as readonly string[]
 const asSkills = (list: readonly (string | null | undefined)[]): TalkSkill[] =>
     list.filter((s, i, all): s is TalkSkill => !!s && (TALK_SKILLS as readonly string[]).includes(s) && all.indexOf(s) === i);
 
-/** Vietnamese-only letters: an own game's description mixes Vietnamese sentences with an English tag. */
-const VI = /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
-
+/** The first two sentences; own games are described in Vietnamese, the others in English. */
 function shortDescription(game: PlayComboGame): { text: string; lang: 'vi' | 'en' | null } {
     const sentences = game.description.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
-    if (isOwnGame(game.id)) {
-        const vi = sentences.filter((s) => VI.test(s));
-        return vi.length ? { text: clip(vi.slice(0, 2).join(' ')), lang: 'vi' } : { text: '', lang: null };
-    }
-    return sentences.length ? { text: clip(sentences.slice(0, 2).join(' ')), lang: 'en' } : { text: '', lang: null };
+    return sentences.length ? { text: clip(sentences.slice(0, 2).join(' ')), lang: isOwnGame(game.id) ? 'vi' : 'en' } : { text: '', lang: null };
 }
 
 const clip = (s: string, max = 220) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);

@@ -6,7 +6,7 @@
  * descriptions share, rare words counting more. Server only.
  */
 
-import type { PlayComboGame } from '@/src/data/playcombo';
+import { matchText, type PlayComboGame } from '@/src/data/playcombo';
 import { isOwnGame } from '@/src/data/own-games';
 
 const STOP = new Set(
@@ -28,9 +28,9 @@ export function words(text: string): Set<string> {
  * by rarity (idf over the pool). Our own games (they keep a score) win a
  * tie with another of our own games. Stable: equal scores keep pool order.
  */
-export function bySimilarity<T extends Pick<PlayComboGame, 'id' | 'title' | 'description'>>(game: T, pool: T[]): T[] {
+export function bySimilarity<T extends Pick<PlayComboGame, 'id' | 'title' | 'description' | 'searchEn'>>(game: T, pool: T[]): T[] {
     if (pool.length < 2) return pool;
-    const bag = (g: T) => words(`${g.title} ${g.description}`);
+    const bag = (g: T) => words(`${g.title} ${matchText(g)}`);
     const mine = bag(game);
     const bags = pool.map(bag);
     const df = new Map<string, number>();
