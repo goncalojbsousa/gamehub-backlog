@@ -6572,6 +6572,8 @@ const ja: Catalogue = {
         "Chip と白血球チーム",
     "owngame.g9k-organ-tank.title":
         "Chip とちびっこ戦車",
+    "owngame.g9k-light-city.title":
+        "Chip と街のあかり",
     "owngame.g9k-cell-patrol.title":
         "Chip の細胞パトロール",
     "nav.chip.news":
