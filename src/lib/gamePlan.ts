@@ -1,5 +1,5 @@
 import { playComboGames } from '@/src/data/playcombo-games';
-import { isRemovedGame, type PlayComboGame } from '@/src/data/playcombo';
+import { isRemovedGame, matchText, type PlayComboGame } from '@/src/data/playcombo';
 import { minAge } from '@/src/data/age-ratings';
 import { OWN_GAME_SCIENCE_LINKS } from '@/src/data/own-games';
 import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
@@ -35,7 +35,7 @@ interface ScoredGame {
 /** Relevance over title (×4), description (×1) and category affinity (×2). */
 function scoreGame(game: PlayComboGame, axes: string[]): number {
     const title = fold(game.title);
-    const description = fold(game.description);
+    const description = fold(matchText(game));
     let score = 0;
     for (const axis of axes) {
         const keywords = [...(SKILL_KEYWORDS[axis] ?? []), ...(VIRTUE_KEYWORDS[axis] ?? [])];

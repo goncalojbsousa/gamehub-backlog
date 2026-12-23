@@ -1,6 +1,6 @@
 import { translations } from '@/src/constants/translations';
 import { playComboGames } from '@/src/data/playcombo-games';
-import type { PlayComboGame } from '@/src/data/playcombo';
+import { matchText, type PlayComboGame } from '@/src/data/playcombo';
 import { WORDS } from '@/src/lib/arcadeWords';
 import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import { isUnverifiedLoreQuery } from '@/src/lib/search/lore';
@@ -41,7 +41,7 @@ const holds = (text: string, phrase: string): boolean => ` ${text} `.includes(` 
 
 const index = playComboGames.map((game) => {
     const words = (value: string) => fold(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-    return { game, title: fold(game.title), titleWords: words(game.title), description: fold(game.description), descriptionWords: words(game.description) };
+    return { game, title: fold(game.title), titleWords: words(game.title), description: fold(matchText(game)), descriptionWords: words(matchText(game)) };
 });
 
 /** Category names in every language of the site. */
