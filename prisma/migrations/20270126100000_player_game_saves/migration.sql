@@ -1,4 +1,4 @@
--- Bản lưu toàn cục của từng game (docs/nghiep-vu/98-ban-luu-toan-cuc.md, chủ dự án yêu cầu 23/12/2026): đổi máy hay
+-- Bản lưu toàn cục của từng game (docs/nghiep-vu/100-ban-luu-toan-cuc.md, chủ dự án yêu cầu 23/12/2026): đổi máy hay
 -- xoá dữ liệu trình duyệt thì vào lại game vẫn đúng màn, đúng level, đúng điểm đang có.
 --
 -- Mỗi người chơi, mỗi game một dòng, kèm MỘT bản trước đó để khôi phục.

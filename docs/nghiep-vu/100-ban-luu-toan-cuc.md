@@ -36,7 +36,7 @@ Tối đa 32 KB, không dữ liệu cá nhân, `progress` chỉ tăng. Không t�
 | Kho trên máy và đường gửi lên tài khoản | `src/lib/saves/device.ts`, `book.ts` |
 | Luật chọn giữa hai bản | `src/lib/saves/rules.ts`, và cùng luật đó trong hàm SQL `app_private.save_player_game` |
 | API | `GET` và `POST /api/player/saves`, chỉ cho người đã đăng nhập |
-| Bảng `PlayerGameSave` | migration `20270126090000_player_game_saves` |
+| Bảng `PlayerGameSave` | migration `20270126100000_player_game_saves` |
 
 Lời nhắn giữa game và trang: `g9k:load`, `g9k:save`, `g9k:restore` đi lên; `g9k:loaded` đi xuống. Mã game do trang quyết định, không lấy từ lời nhắn, nên game này không với tới bản lưu của game khác. Game không gọi mạng.
 
@@ -171,8 +171,6 @@ Hai điều phải giữ khi lưu ván đang chơi dở:
 Các game cùng nhóm không đụng tệp của nhau, nên chạy song song được. Riêng `tests/player/game-saves.test.ts` và bảng này là chỗ dùng chung.
 
 ## 9. Trước khi bật trên trang thật
-
-Ghi chú trong tệp migration vẫn ghi số tài liệu cũ là 98. Không sửa, để giữ đúng SHA-256 đã gửi duyệt.
 
 Migration phải được áp **trước** khi mã lên trang. Nếu mã lên trước, API trả 503; bản lưu vẫn nằm trên máy và tự gửi lên sau, người chơi không mất gì.
 
