@@ -115,16 +115,17 @@ export function assembleShelves(
 
     // Trial games below the cut still ride along (a few at most), so the client
     // can give them the discovery slots (E2: 10–15% of a shelf).
-    const pick = (list: CurationRow[]) => {
+    const pick = (list: CurationRow[], every = false) => {
         const sorted = list.map(toGame).sort(byBase);
-        if (whole) return sorted;
+        if (whole || every) return sorted;
         const top = sorted.slice(0, SHELF_SIZE * 2);
         return [...top, ...sorted.slice(SHELF_SIZE * 2).filter((g) => g.trial).slice(0, MAX_TRIAL_EXTRA)];
     };
     const all: HomeShelves['shelves'] = [
         { id: 'quick', games: pick(quick) },
         { id: 'brain', games: pick(brain) },
-        { id: 'friends', games: pick(friends) },
+        // The few games that report scores, all of them: at 49 own games (24/12/2026) the cut dropped one for good.
+        { id: 'friends', games: pick(friends, true) },
         { id: 'fresh', games: pick(fresh) },
     ];
     return all.filter((s) => s.games.length >= SHELF_MIN);

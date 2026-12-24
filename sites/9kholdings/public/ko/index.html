@@ -34,7 +34,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
@@ -75,10 +76,30 @@
 <section class="band"><h2>위험</h2><p class="lead">우리가 실패할 수 있는 이유와 지금 하고 있는 대응입니다.</p>
 <dl class="risks"><div><dt>플레이어가 적음</dt><dd>결론을 내릴 만큼 재방문 데이터가 쌓이지 않았습니다. 그래서 먼저 측정하고, 홍보는 나중에 합니다.</dd></div><div><dt>매출 없음</dt><dd>흔한 수입원 몇 가지를 거절하므로 자립까지 더 오래 걸릴 수 있습니다.</dd></div><div><dt>아직 박사 서명 없음</dt><dd>검토할 사람을 찾고 계속 함께하기가 어려울 수 있습니다. 서명이 없으면 표시도 없습니다.</dd></div><div><dt>법률</dt><dd>온라인 게임과 어린이 데이터에 관한 규정은 나라마다 다르고 계속 바뀝니다. 일부 질문은 아직 변호사의 답을 기다립니다.</dd></div><div><dt>다른 회사 게임에 의존</dt><dd>게임 대부분은 우리 것이 아니며 내려갈 수 있습니다. 일부는 직접 만들고 더 많은 스튜디오를 초대합니다.</dd></div><div><dt>더 큰 회사가 따라 할 수 있음</dt><dd>소프트웨어는 베낄 수 있습니다. 공개된 출처와 책임지고 서명하는 사람은 베끼기 더 어렵습니다.</dd></div></dl></section>
 <section class="band two check"><h2>절대 바뀌지 않는 원칙</h2><div class="card"><ul class="ticks"><li>모든 게임은 무료, 돈으로 이기는 요소 없음</li><li>친구, 가족과 함께하는 플레이에는 요금을 매기지 않음</li><li>내기, 무작위 선물 상자, 암호화폐 없음</li><li>잔인한 장면과 성인용 콘텐츠 없음</li><li>플레이어를 낯선 사람과 연결하지 않음</li><li>광고를 위해 어린이의 행동을 추적하지 않음</li><li>강요하지 않음: 다음 게임을 자동으로 시작하지 않고, 연속 기록이 사라진다고 겁주지 않음</li><li>박사의 서명이 없으면 확인 표시도 없음</li></ul></div></section>
-<section class="band invest ask"><p class="btns"><a class="btn white" href="mailto:?subject=Game9K%20%ED%88%AC%EC%9E%90%20%EB%AC%B8%EC%9D%98">문의하기: [chủ dự án điền]</a></p><p class="small">이 페이지는 안내용이며 증권 판매 제안이 아닙니다.</p></section>
+<section class="band invest ask"><p class="btns"><a class="btn white" href="mailto:admin@game9k.com?subject=Game9K%20%ED%88%AC%EC%9E%90%20%EB%AC%B8%EC%9D%98">문의하기: <span dir="ltr">admin@game9k.com</span></a></p>
+<form class="contact" data-topic="investor" data-sending="보내는 중…" data-done="보냈습니다. 감사합니다! 이메일로 답변드리겠습니다." data-check="세 칸을 모두 채우고 이메일 주소를 확인해 주세요." data-fail="보내지 못했습니다. 작성한 내용은 양식에 그대로 있습니다. 위의 이메일 버튼을 이용해 주세요." aria-label="문의하기" hidden>
+<h3>문의하기</h3>
+<div class="row"><label>이름<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>이메일 주소<input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
+<label>메시지<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input class="trap" name="g9k_leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">메시지는 Resend 서비스를 통해 Game9K 팀의 메일함으로 전달됩니다. 이 사이트는 메시지를 저장하지 않으며, 이메일 주소는 답변에만 사용합니다.</p>
+<button class="btn white" type="submit">보내기</button>
+<p role="status"></p>
+</form><p class="small">이 페이지는 안내용이며 증권 판매 제안이 아닙니다.</p></section>
 <section class="band two"><div><h2>모든 여행에 Chip이 함께해요</h2><p class="lead">Chip은 Game9K의 길잡이 여우입니다. 혈관 속으로 뛰어들고, 태양계를 지나고, 완두콩을 기르고, 벼를 돌봅니다. 익숙한 친구가 있어 다음 게임으로 넘어가기도 쉽습니다.</p></div><img class="pic" src="/assets/chip-in-ship.svg" width="400" height="400" alt="Chip, 9KShip" loading="lazy"></section>
 <section class="band two check" id="studios"><div><h2>어느 나라 스튜디오든, 게임을 올려 보세요</h2><p class="lead">Game9K는 베트남과 세계 여러 나라 스튜디오의 HTML5 게임을 받습니다. 플레이 가능한 시제품도 좋습니다.</p></div><div class="card"><ul class="ticks"><li>독점 조건 없음</li><li>모든 게임을 공개 전에 사람이 직접 확인</li><li>게임 개선에 쓸 실제 플레이 데이터</li><li>반려되면 이유를 알려 드리며 다시 제출 가능</li></ul><p class="btns"><a class="btn blue" href="https://game9k.com/ko/studio/submit">게임 보내기</a></p></div></section>
-<section class="band two phd" id="reviewers"><div><h2>박사님을 과학 검토자로 모십니다</h2><p class="lead">생의학, 생물학, 화학, 교육학, 심리학 박사 학위가 있으시다면 게임을 해 보고 틀린 곳을 알려 주세요.</p><ul class="ticks"><li>자신의 전공에 맞는 게임을 선택</li><li>문장과 출처 목록은 미리 준비됨</li><li>언제든 “불합격”이라고 말할 수 있음</li><li>서명은 직접 확인한 버전에만 적용</li><li>게임 페이지에는 이름이 아닌 분야만 표시</li></ul><p class="btns"><a class="btn blue" href="mailto:?subject=Game9K%20%EA%B3%BC%ED%95%99%20%EA%B2%80%ED%86%A0%EC%9E%90%EB%A1%9C%20%EC%B0%B8%EC%97%AC%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4">참여하고 싶어요: [chủ dự án điền]</a></p></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
+<section class="band two phd" id="reviewers"><div><h2>박사님을 과학 검토자로 모십니다</h2><p class="lead">생의학, 생물학, 화학, 교육학, 심리학 박사 학위가 있으시다면 게임을 해 보고 틀린 곳을 알려 주세요.</p><ul class="ticks"><li>자신의 전공에 맞는 게임을 선택</li><li>문장과 출처 목록은 미리 준비됨</li><li>언제든 “불합격”이라고 말할 수 있음</li><li>서명은 직접 확인한 버전에만 적용</li><li>게임 페이지에는 이름이 아닌 분야만 표시</li></ul><p class="btns"><a class="btn blue" href="mailto:admin@game9k.com?subject=Game9K%20%EA%B3%BC%ED%95%99%20%EA%B2%80%ED%86%A0%EC%9E%90%EB%A1%9C%20%EC%B0%B8%EC%97%AC%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4">참여하고 싶어요: <span dir="ltr">admin@game9k.com</span></a></p>
+<form class="contact" data-topic="reviewer" data-sending="보내는 중…" data-done="보냈습니다. 감사합니다! 이메일로 답변드리겠습니다." data-check="세 칸을 모두 채우고 이메일 주소를 확인해 주세요." data-fail="보내지 못했습니다. 작성한 내용은 양식에 그대로 있습니다. 위의 이메일 버튼을 이용해 주세요." aria-label="참여하고 싶어요" hidden>
+<h3>참여하고 싶어요</h3>
+<div class="row"><label>이름<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>이메일 주소<input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
+<label>메시지<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input class="trap" name="g9k_leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">메시지는 Resend 서비스를 통해 Game9K 팀의 메일함으로 전달됩니다. 이 사이트는 메시지를 저장하지 않으며, 이메일 주소는 답변에만 사용합니다.</p>
+<button class="btn blue" type="submit">보내기</button>
+<p role="status"></p>
+</form></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
 </main>
 <footer class="band"><p><strong>9K Holdings는 Game9K의 모회사입니다.</strong></p>
 <ul><li><a href="https://game9k.com/ko">Game9K</a></li><li><a href="https://game9k.com/ko/press">언론</a></li><li><a href="https://game9k.com/ko/studio">스튜디오</a></li><li><a href="/assets/fonts/OFL.txt">글꼴 라이선스</a></li></ul><ul aria-label="언어"><li><a href="/" hreflang="vi" lang="vi" dir="auto">Tiếng Việt</a></li><li><a href="/en/" hreflang="en" lang="en" dir="auto">English</a></li><li><a href="/zh/" hreflang="zh" lang="zh" dir="auto">中文</a></li><li><a href="/es/" hreflang="es" lang="es" dir="auto">Español</a></li><li><a href="/hi/" hreflang="hi" lang="hi" dir="auto">हिन्दी</a></li><li><a href="/ar/" hreflang="ar" lang="ar" dir="auto">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" dir="auto">Français</a></li><li><a href="/pt/" hreflang="pt" lang="pt" dir="auto">Português</a></li><li><a href="/ru/" hreflang="ru" lang="ru" dir="auto">Русский</a></li><li><a href="/ja/" hreflang="ja" lang="ja" dir="auto">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" dir="auto" aria-current="true">한국어</a></li><li><a href="/it/" hreflang="it" lang="it" dir="auto">Italiano</a></li></ul><p>© 2026 9K Holdings. 이 페이지는 쿠키를 쓰지 않고 방문자를 추적하지 않습니다.</p></footer>

@@ -34,7 +34,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -75,10 +76,30 @@
 <section class="band"><h2>リスク</h2><p class="lead">失敗につながりうることと、そのために今していること。</p>
 <dl class="risks"><div><dt>プレイヤーが少ない</dt><dd>再訪のデータがまだ足りず、結論を出せません。そのため、まず測り、宣伝はその後にします。</dd></div><div><dt>収入がない</dt><dd>よくある収入源のいくつかを断っているため、自立までに時間がかかるかもしれません。</dd></div><div><dt>博士の署名がまだない</dt><dd>確認する人を見つけ、続けてもらうのは難しいかもしれません。署名がなければラベルもつけません。</dd></div><div><dt>法律</dt><dd>オンラインゲームと子どものデータの規則は国ごとに違い、今も変わっています。弁護士の回答を待っている質問があります。</dd></div><div><dt>他社のゲームへの依存</dt><dd>ゲームの大半は他社のもので、取り下げられる可能性があります。自社でも作り、スタジオをさらに招きます。</dd></div><div><dt>大きな会社がまねる可能性</dt><dd>ソフトウェアはまねできます。公開された出典と、責任をもって署名する人は、まねしにくいものです。</dd></div></dl></section>
 <section class="band two check"><h2>決して変わらない原則</h2><div class="card"><ul class="ticks"><li>すべてのゲームが無料。お金で勝つ仕組みはなし</li><li>友だちや家族と遊ぶことに料金をかけない</li><li>賭け、ランダムなギフトボックス、暗号資産はなし</li><li>残酷な描写と成人向けの内容はなし</li><li>知らない人とのマッチングはなし</li><li>広告のために子どもの行動を追跡しない</li><li>遊びを強いない：次のゲームを自動で始めず、連続記録が消えると脅さない</li><li>博士の署名がなければ、確認済みラベルはつけない</li></ul></div></section>
-<section class="band invest ask"><p class="btns"><a class="btn white" href="mailto:?subject=Game9K%20%E3%81%B8%E3%81%AE%E6%8A%95%E8%B3%87%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">お問い合わせ: [chủ dự án điền]</a></p><p class="small">このページは情報提供のみを目的とし、有価証券の販売の申し出ではありません。</p></section>
+<section class="band invest ask"><p class="btns"><a class="btn white" href="mailto:admin@game9k.com?subject=Game9K%20%E3%81%B8%E3%81%AE%E6%8A%95%E8%B3%87%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">お問い合わせ: <span dir="ltr">admin@game9k.com</span></a></p>
+<form class="contact" data-topic="investor" data-sending="送信中…" data-done="送信しました。ありがとうございます！メールでお返事します。" data-check="3つの欄をすべて入力し、メールアドレスを確認してください。" data-fail="送信できませんでした。入力した内容はフォームに残っています。上のメールボタンをお使いください。" aria-label="お問い合わせ" hidden>
+<h3>お問い合わせ</h3>
+<div class="row"><label>お名前<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>メールアドレス<input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
+<label>メッセージ<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input class="trap" name="g9k_leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">メッセージは Resend のサービスを通じて Game9K チームのメールボックスに届きます。このサイトには保存されず、メールアドレスは返信にのみ使います。</p>
+<button class="btn white" type="submit">送信</button>
+<p role="status"></p>
+</form><p class="small">このページは情報提供のみを目的とし、有価証券の販売の申し出ではありません。</p></section>
 <section class="band two"><div><h2>どの旅にも Chip がいっしょ</h2><p class="lead">Chip は Game9K の案内役のキツネです。血流に飛び込み、太陽系を旅し、エンドウを育て、稲を世話します。おなじみの顔がいるので、次のゲームにも入りやすくなります。</p></div><img class="pic" src="/assets/chip-in-ship.svg" width="400" height="400" alt="Chip, 9KShip" loading="lazy"></section>
 <section class="band two check" id="studios"><div><h2>世界中のスタジオへ。あなたのゲームを届けませんか</h2><p class="lead">Game9K は、ベトナムと世界各国のスタジオから HTML5 ゲームを受け付けています。遊べる試作版も歓迎です。</p></div><div class="card"><ul class="ticks"><li>独占契約は不要</li><li>公開前に必ず人が確認</li><li>改善に役立つ実際のプレイデータ</li><li>差し戻しの場合も理由がわかり、再提出できる</li></ul><p class="btns"><a class="btn blue" href="https://game9k.com/ja/studio/submit">ゲームを送る</a></p></div></section>
-<section class="band two phd" id="reviewers"><div><h2>博士の方を科学レビュアーにお招きします</h2><p class="lead">生物医学、生物学、化学、教育学、心理学の博士号をお持ちの方に、遊んで間違いを教えていただきたいと考えています。</p><ul class="ticks"><li>ご自身の専門分野のゲームを選べる</li><li>文と出典の一覧を用意済み</li><li>「不合格」と言う自由がある</li><li>署名は確認した版だけに有効</li><li>ゲームのページには分野だけを表示し、名前は出さない</li></ul><p class="btns"><a class="btn blue" href="mailto:?subject=Game9K%20%E3%81%AE%E7%A7%91%E5%AD%A6%E3%83%AC%E3%83%93%E3%83%A5%E3%82%A2%E3%83%BC%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%84">参加したい: [chủ dự án điền]</a></p></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
+<section class="band two phd" id="reviewers"><div><h2>博士の方を科学レビュアーにお招きします</h2><p class="lead">生物医学、生物学、化学、教育学、心理学の博士号をお持ちの方に、遊んで間違いを教えていただきたいと考えています。</p><ul class="ticks"><li>ご自身の専門分野のゲームを選べる</li><li>文と出典の一覧を用意済み</li><li>「不合格」と言う自由がある</li><li>署名は確認した版だけに有効</li><li>ゲームのページには分野だけを表示し、名前は出さない</li></ul><p class="btns"><a class="btn blue" href="mailto:admin@game9k.com?subject=Game9K%20%E3%81%AE%E7%A7%91%E5%AD%A6%E3%83%AC%E3%83%93%E3%83%A5%E3%82%A2%E3%83%BC%E3%81%AB%E5%8F%82%E5%8A%A0%E3%81%97%E3%81%9F%E3%81%84">参加したい: <span dir="ltr">admin@game9k.com</span></a></p>
+<form class="contact" data-topic="reviewer" data-sending="送信中…" data-done="送信しました。ありがとうございます！メールでお返事します。" data-check="3つの欄をすべて入力し、メールアドレスを確認してください。" data-fail="送信できませんでした。入力した内容はフォームに残っています。上のメールボタンをお使いください。" aria-label="参加したい" hidden>
+<h3>参加したい</h3>
+<div class="row"><label>お名前<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>メールアドレス<input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
+<label>メッセージ<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input class="trap" name="g9k_leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">メッセージは Resend のサービスを通じて Game9K チームのメールボックスに届きます。このサイトには保存されず、メールアドレスは返信にのみ使います。</p>
+<button class="btn blue" type="submit">送信</button>
+<p role="status"></p>
+</form></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
 </main>
 <footer class="band"><p><strong>9K Holdings は Game9K の親会社です。</strong></p>
 <ul><li><a href="https://game9k.com/ja">Game9K</a></li><li><a href="https://game9k.com/ja/press">プレス</a></li><li><a href="https://game9k.com/ja/studio">スタジオ</a></li><li><a href="/assets/fonts/OFL.txt">フォントのライセンス</a></li></ul><ul aria-label="言語"><li><a href="/" hreflang="vi" lang="vi" dir="auto">Tiếng Việt</a></li><li><a href="/en/" hreflang="en" lang="en" dir="auto">English</a></li><li><a href="/zh/" hreflang="zh" lang="zh" dir="auto">中文</a></li><li><a href="/es/" hreflang="es" lang="es" dir="auto">Español</a></li><li><a href="/hi/" hreflang="hi" lang="hi" dir="auto">हिन्दी</a></li><li><a href="/ar/" hreflang="ar" lang="ar" dir="auto">العربية</a></li><li><a href="/fr/" hreflang="fr" lang="fr" dir="auto">Français</a></li><li><a href="/pt/" hreflang="pt" lang="pt" dir="auto">Português</a></li><li><a href="/ru/" hreflang="ru" lang="ru" dir="auto">Русский</a></li><li><a href="/ja/" hreflang="ja" lang="ja" dir="auto" aria-current="true">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" dir="auto">한국어</a></li><li><a href="/it/" hreflang="it" lang="it" dir="auto">Italiano</a></li></ul><p>© 2026 9K Holdings. このページは Cookie を使わず、閲覧者を追跡しません。</p></footer>

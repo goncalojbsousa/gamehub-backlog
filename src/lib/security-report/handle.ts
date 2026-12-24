@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { allowReport } from './limit';
+import { allowMail } from '@/src/lib/mail/limit';
 import { TRAP, parseReport } from './rules';
 import { sendReport } from './send';
 
@@ -26,7 +26,7 @@ export async function handleReport(request: Request) {
     if (body && typeof body === 'object' && (body as Record<string, unknown>)[TRAP]) return refuse(422, 'send');
     const report = parseReport(body);
     if ('bad' in report) return refuse(400, 'input', report.bad);
-    if (!allowReport(request)) return refuse(429, 'limit');
+    if (!allowMail('security-report', request)) return refuse(429, 'limit');
 
     const id = `G9K-${randomBytes(4).toString('hex').toUpperCase()}`;
     return (await sendReport(report, id)) ? NextResponse.json({ ok: true, id }, { status: 201 }) : refuse(502, 'send');

@@ -63,13 +63,14 @@ const APPROVED = new Set(
     command car blocks computing
     made
     passkeys registration options
-    bridge
+    bridge tallest
+    spine disc
     two players
     fair slice sheet
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
-    webhooks
+    webhooks contact holdings
     notebook coach saves
     wiki`.split(/\s+/).filter(Boolean),
 );
