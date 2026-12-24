@@ -24,11 +24,13 @@ export default {
 
 On the night of a Mars opposition, the Sun sets in the west just as Mars rises in the east, a bright orange dot.
 `,
+            infobox: { 'Also called': 'planetary opposition' },
         },
     },
     related: ['glossary/orbit', 'glossary/planet', 'glossary/perihelion'],
     sources: [
         { title: 'NASA: Hubble Takes Mars Portrait Near Close Approach', url: 'https://science.nasa.gov/solar-system/planets/mars/hubble-takes-mars-portrait-near-close-approach/', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;
