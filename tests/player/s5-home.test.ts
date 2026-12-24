@@ -89,7 +89,7 @@ test('guests download and request nothing for the strip; it loads lazily', () =>
 test('verified marks come from one server list, no request per card', () => {
     const page = read('src/app/[lang]/page.tsx');
     assert.match(page, /expertVerifiedSlugs\(\)/);
-    for (const f of ['src/components/home/verified.tsx', 'src/components/home/game-rail.tsx', 'src/components/home/verified-rail.tsx']) {
+    for (const f of ['src/components/home/verified.tsx', 'src/components/home/game-rail.tsx', 'src/components/home/rail.tsx', 'src/components/play/game-tile.tsx', 'src/components/home/verified-rail.tsx']) {
         assert.doesNotMatch(read(f), /fetch\(/, f);
     }
     // The row comes after the event row.

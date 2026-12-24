@@ -77,7 +77,7 @@ test('its official name is "Chip ủi tuyết trên Game9K", with Chip and Game9
 });
 
 test('every game card on the home page can be plowed, and the start is marked on the search field', () => {
-    for (const f of ['src/components/home/featured-mosaic.tsx', 'src/components/play/playcombo-card.tsx', 'src/components/home/own-games-row.tsx', 'src/components/season/season-rail.tsx', 'src/components/season/season-feature.tsx']) {
+    for (const f of ['src/components/home/featured-mosaic.tsx', 'src/components/play/playcombo-card.tsx', 'src/components/play/game-tile.tsx', 'src/components/season/season-rail.tsx', 'src/components/season/season-feature.tsx']) {
         assert.match(read(f), /data-snow-tile=""/, f);
         assert.match(read(f), /data-snow-title=/, f);
     }

@@ -172,6 +172,26 @@ test('the three model games: without the round keys they open on a new round and
     assert.equal(R.label({ stars: {}, now: null }).done, true); assert.equal(R.label({ stars: {}, now: {} }).done, false);
 });
 
+test('light-city, earth-pin, music-hall, english-hunt: what is set aside, and the line of "Đang chơi dở"', () => {
+    const require = createRequire(import.meta.url), copy = (s: State) => JSON.parse(JSON.stringify(s)), page = (g: string) => readFileSync(`public/g/${g}/game.js`, 'utf8');
+    const L = require('../../public/g/light-city/core.js'), E = require('../../public/g/earth-pin/core.js'), M = require('../../public/g/music-hall/core.js'), H = require('../../public/g/english-hunt/core.js');
+    const songs: string[] = require('../../public/g/music-hall/songs.js').STAGES.map((s: State) => s.id);
+    // Two cities lit, the third being built: a challenge takes the building away and leaves the stars.
+    const l = L.read({ stars: [3, 2], plays: 4, now: 'city', city: L.pack(L.solve(L.LEVELS[2])) });
+    assert.ok(l.city, 'the city can be built again'); assert.deepEqual(L.label(l), { level: 3, score: 5, done: false });
+    for (const k of L.ROUND) assert.ok(k in l, k);
+    const l2 = copy(l); for (const k of L.ROUND) delete l2[k];
+    assert.deepEqual([L.read(l2).now, L.read(l2).city, L.read(l2).run, L.reached(L.read(l2))], [null, null, null, 5]);
+    assert.equal(L.label(L.read(null)).done, true); assert.equal(L.label({ stars: Array(L.LEVELS.length).fill(1) }).done, true); assert.equal(L.label({ now: 'city', city: l.city }).done, false);
+    const trip = E.clean(null), id = require('../../public/g/earth-pin/places.js').JOURNEYS[0].id;
+    assert.equal(E.label(trip).done, true); trip.stars[id] = 2; assert.deepEqual(E.label(trip), { level: 2, score: 2, done: false });
+    const first = E.clean(null); first.now = { kind: 'journey', id, clues: 1, seen: false, pins: [[10, 100, 1]] }; assert.ok(E.resume(first.now, 1)); assert.deepEqual(E.label(first), { level: 1, score: 0, done: false });
+    first.now = { kind: 'day', day: 1, clues: 1, seen: false, pins: [[10, 100, 1]] }; assert.equal(E.label(first).done, true, 'the five of a day long gone cannot be gone on with');
+    assert.deepEqual(M.label({ stars: { [songs[0] + 1]: 2, [songs[1] + 0]: 0 } }, songs), { level: 3, score: 2, done: false }); assert.equal(M.label(null, songs).done, true);
+    assert.deepEqual(H.label({ stars: { kitchen: [2, 1, 0] } }), { level: 3, score: 3, done: false }); assert.equal(H.label(null).done, true);
+    assert.match(page('light-city'), /round: LightCore\.ROUND, show: LightCore\.label/); assert.match(page('earth-pin'), /round: \['now'\], show: EarthCore\.label/); assert.match(page('music-hall'), /show: function/); assert.match(page('english-hunt'), /show: HuntCore\.label/);
+});
+
 test('two saves within a second: the later one goes when that second is over, not a second after itself', async () => {
     const g = openGame(new IDBFactory()); await g.load();
     const times = () => g.sent.filter((m) => m.type === 'g9k:save').length;

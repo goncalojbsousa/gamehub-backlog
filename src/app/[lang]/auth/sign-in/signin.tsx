@@ -8,6 +8,7 @@ import { handleZaloSignIn } from "@/src/lib/auth/zaloSignInServerAction";
 import { useEffect, useRef, useState } from "react";
 import { useOptionalPlayer } from "@/src/context/playerContext";
 import type { AuthProviderAvailability } from "@/src/lib/auth/providerStatus";
+import { PasskeySignInButton } from "@/src/components/passkey/passkey-sign-in-button";
 import { useLanguage } from "@/src/context/languageContext";
 import { FcGoogle } from "react-icons/fc";
 import { FaDiscord } from "react-icons/fa";
@@ -23,11 +24,14 @@ interface SignInPageProps {
     providers?: AuthProviderAvailability;
     /** Same-origin path to land on after sign-in (from `?callbackUrl=`). */
     callbackUrl?: string;
+    /** Passkeys are switched on (the table exists; docs/nghiep-vu/116). */
+    passkey?: boolean;
 }
 
 export const SignInPage: React.FC<SignInPageProps> = ({
     providers = { zalo: false, google: true, discord: false, steam: false },
     callbackUrl = '/',
+    passkey = false,
 }) => {
     const { t } = useLanguage();
     // A stale tab can post a provider that has since been disabled; that case
@@ -46,7 +50,7 @@ export const SignInPage: React.FC<SignInPageProps> = ({
         void player.record({ kind: 'track', name: 'sign_in_view', props: { offered: offered.join(','), from: callbackUrl } });
     }, [player, providers, callbackUrl]);
 
-    const start = async (provider: keyof AuthProviderAvailability, go: () => Promise<unknown>) => {
+    const start = async (provider: keyof AuthProviderAvailability | 'passkey', go: () => Promise<unknown>) => {
         setError(null);
         // Flush first so the guest's latest rounds are on the server before the
         // link/merge that runs right after the OAuth round-trip.
@@ -107,6 +111,8 @@ export const SignInPage: React.FC<SignInPageProps> = ({
                                                     <span className="text-base">{t('signIn.google')}</span>
                                                 </button>
                                             )}
+
+                                            {passkey && <PasskeySignInButton callbackUrl={callbackUrl} onStart={() => start('passkey', async () => undefined)} />}
 
                                             {hasOthers && (
                                                 <details className="group text-left" open={!primaryCount}>

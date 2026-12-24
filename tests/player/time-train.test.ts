@@ -13,12 +13,14 @@ const ID = 'g9k-time-train', DIR = 'public/g/time-train/', DOC = 'docs/nghiep-vu
 const FILES = ['index.html', 'game.css', 'facts.js', 'notes.js', 'core.js', 'text.js', 'art.js', 'game.js'].map((f) => DIR + f);
 type Fact = { id: string; route: string; y: number; about: boolean; name: string[]; clue: string[]; text: string[] };
 type Ref = { mode: string; route?: string; n?: number };
-type Game = { ref: Ref; train: string[]; cur: string | null; pool: string[]; marks: boolean[]; score: number; lives: number; total: number; leg: number; turn: number; right: number[]; hinted: boolean; done: boolean };
+type Now = { mode: string; route?: string; n?: number; seed: number; log: number[]; seen: boolean; hint: boolean };
+type Kept = { v: 1; stars: Record<string, number[]>; day: { n: number; score: number; marks: string }; long: number; met: string[]; plays: number; now: Now | null };
+type Game = { ref: Ref; train: string[]; cur: string | null; pool: string[]; marks: boolean[]; score: number; lives: number; total: number; leg: number; turn: number; right: number[]; hinted: boolean; log: number[]; done: boolean };
 const require = createRequire(import.meta.url);
 const D = require('../../' + DIR + 'facts.js') as { FACTS: Record<string, Fact>; IDS: string[]; ROUTES: string[] };
 const C = require('../../' + DIR + 'core.js') as {
     FULL: number; KEEP: number; LIVES: number; LEVELS: Record<string, string[][]>; dayOf(ms: number): number; dayDeck(n: number): string[]; sorted(ids: string[]): string[]; placesOf(t: string[], id: string): number[]; near(t: string[], id: string): number;
-    create(r: Ref, seed?: number): Game; place(g: Game, i: number): { id: string; ok: boolean; at: number; points: number; early: boolean }; full(g: Game): boolean; depart(g: Game): string[]; hint(g: Game): number[]; hits(g: Game): number; stars(g: Game): number;
+    create(r: Ref, seed?: number): Game; place(g: Game, i: number): { id: string; ok: boolean; at: number; points: number; early: boolean }; full(g: Game): boolean; depart(g: Game): string[]; hint(g: Game): number[]; pack(g: Game, seen?: boolean): Now; resume(o: unknown, today: number): { g: Game; last: { id: string; ok: boolean } | null; crossed: number[] } | null; clean(o: unknown): Kept; reached(o: unknown): number; again(o: unknown): Kept; label(o: unknown): { level: number; done: boolean }; hits(g: Game): number; stars(g: Game): number;
 };
 const N = require('../../' + DIR + 'notes.js') as Record<'tips' | 'found', Record<string, { title: string[]; text: string[] }>>;
 const X = require('../../' + DIR + 'text.js') as { TITLE: string[]; STATIONS: Record<string, string[][]>; SIGNS: Record<string, string[]>; HINTS: Record<string, string[]> };
@@ -55,7 +57,7 @@ test('no network, no ads, nothing Game9K does not allow', () => {
 test('one trip is one round, closed once; the replay of the day sends no score, and two players on one device report nothing', () => {
     const js = read(DIR + 'game.js');
     assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(g\.score\)/g)?.length, 1); assert.equal(js.match(/G9K\.ready\(\)/g)?.length, 1);
-    assert.match(js, /if \(ref\.mode !== 'two'\) \{ inRound = true; G9K\.roundStart\(\); \}/); assert.match(js, /if \(g\.replay\) G9K\.roundEnd\(\); else if \(m !== 'two'\) G9K\.roundEnd\(g\.score\)/);
+    assert.match(js, /if \(g\.ref\.mode !== 'two'\) \{ inRound = true; G9K\.roundStart\(\); \}/); assert.match(js, /if \(g\.replay\) G9K\.roundEnd\(\); else if \(m !== 'two'\) G9K\.roundEnd\(g\.score\)/);
 });
 
 test('54 wagons, 18 on each route, all named, drawn, explained in two languages, with no year in the clue', () => {
@@ -124,4 +126,34 @@ test('the trip of the day is the same for everybody, mixes the three routes, and
     for (let d = 20800; d < 20800 + 1500; d++) { const t = C.dayDeck(d); assert.equal(new Set(t).size, C.FULL); assert.equal(new Set(t.map((id) => D.FACTS[id].y)).size, C.FULL); for (const r of D.ROUTES) assert.ok(t.filter((id) => D.FACTS[id].route === r).length >= 2); if (t.join() !== C.dayDeck(d + 1).join()) changed++; }
     assert.ok(changed > 1490); assert.deepEqual(C.dayDeck(20810), C.dayDeck(20810)); assert.deepEqual(C.create({ mode: 'day', n: 20810 }, 1).cur, C.create({ mode: 'day', n: 20810 }, 99).cur);
     assert.equal(C.dayOf(Date.UTC(2026, 11, 23, 16, 59)) + 1, C.dayOf(Date.UTC(2026, 11, 23, 17, 0)));
+});
+
+/** What a player can see of a trip, without the dice inside it. */
+const seenOf = (g: Game) => JSON.stringify({ ...g, rand: undefined });
+
+test('a trip half way comes back wagon by wagon from its places, with its score, hints and lamps; it goes on the same', () => {
+    for (const ref of [{ mode: 'long' }, { mode: 'day', n: 20810 }, ...D.ROUTES.map((route) => ({ mode: 'level', route, n: 5 }))] as Ref[]) for (let seed = 1; seed <= 12; seed++) {
+        const g = C.create(ref, seed * 7919); let k = 0;
+        while (!g.done) {
+            if (k % 4 === 2) C.hint(g);
+            const waiting = C.resume(JSON.parse(JSON.stringify(C.pack(g))), 20810)!; assert.equal(seenOf(waiting.g), seenOf(g)); assert.equal(waiting.last, null); if (k % 4 === 2) assert.ok(waiting.g.hinted, 'a hint asked for is still paid for');
+            const r = C.place(g, k % 5 === 3 ? wrong(g) : right(g)), told = C.resume(JSON.parse(JSON.stringify(C.pack(g, true))), 20810)!; assert.equal(seenOf(told.g), seenOf(g)); assert.deepEqual(told.last, r, 'the same answer is on the screen');
+            if (C.full(g)) { C.depart(g); assert.equal(seenOf(C.resume(C.pack(g), 20810)!.g), seenOf(g)); } k++;
+        }
+        assert.equal(C.resume(C.pack(g), 20810), null, 'a trip that is over does not open again');
+    }
+    const ok = C.pack(C.create({ mode: 'level', route: 'vn', n: 1 }, 5)); assert.ok(C.resume(ok, 0));
+    for (const bad of [null, 7, {}, { ...ok, mode: 'two' }, { ...ok, route: '__proto__' }, { ...ok, n: 6 }, { ...ok, n: 0.5 }, { ...ok, seed: -1 }, { ...ok, seed: 'x' }, { ...ok, log: 'x' }, { ...ok, log: [9] }, { ...ok, log: [-1] }, { ...ok, log: [20] }, { ...ok, log: ['0'] }, { ...ok, log: Array(9).fill(0) }, { ...ok, log: Array(999).fill(0) }, { ...ok, seen: true }, { ...ok, mode: 'day', n: 20809 }]) assert.equal(C.resume(bad, 20810), null, JSON.stringify(bad));
+});
+
+test('the save: the old one is taken in, nothing foreign stays, how far it is, and starting over keeps record and notebook', () => {
+    const old = { v: 1, stars: { sci: [3, 9, -2], world: 'x', vn: [2] }, day: { n: 20810, score: 900, marks: '1101<b>111000' }, long: 3480, plays: 12, met: ['paper', 'paper', 'no-such-wagon', 'dna'], x: '<b>' }, k = C.clean(old);
+    assert.deepEqual([k.stars.sci, k.stars.world[0], k.stars.vn[0], k.day.marks, k.long, k.plays, k.now], [[3, 3, 0, 0, 0, 0], 0, 2, '11011110', 3480, 12, null]); assert.deepEqual([...k.met].sort(), ['dna', 'paper']); assert.ok(!('x' in k));
+    assert.equal(C.reached(old), 802); assert.deepEqual(C.label(k), { level: 4, done: false }); assert.deepEqual(C.label(C.clean(null)), { level: 1, done: true });
+    for (const bad of [null, 'x', 5, [], { stars: null, met: {}, day: 3, now: { log: 1 } }]) assert.equal(C.reached(bad), 0);
+    const g = C.create({ mode: 'long' }, 3); C.place(g, right(g)); const open = C.clean({ ...old, now: { ...C.pack(g, true), junk: 1 } }); assert.deepEqual(open.now, C.pack(g, true)); assert.equal(C.clean({ ...old, now: { mode: 'two' } }).now, null);
+    const f = C.again(open); assert.deepEqual([C.reached(f), f.now, f.long, f.met.length, f.day.score], [2, null, 3480, 2, 900]);
+    const most = C.create({ mode: 'long' }, 4294967295); while (!most.done) { if (C.full(most)) C.depart(most); C.place(most, right(most)); } most.log.pop();
+    const full = C.clean({ stars: Object.fromEntries(D.ROUTES.map((r) => [r, [3, 3, 3, 3, 3, 3]])), met: D.IDS, long: 9e9, plays: 9e9, day: { n: 20810, score: 1160, marks: '1111111' }, now: C.pack(most) }); assert.ok(full.now); assert.equal(C.reached(full), 5454); assert.ok(JSON.stringify(full).length < 2500);
+    const js = read(DIR + 'game.js'); assert.match(js, /G9K\.load\(\{ old: 'g9k_time_train_v1', progress: TrainCore\.reached, round: \['now'\], show: TrainCore\.label \}\)/); assert.doesNotMatch(js, /localStorage|document\.cookie/); assert.match(js, /function choose\(i, dragged\) \{\s*[^;]*\breturn; begin\(\);/, 'a trip opened again starts with the first wagon put in');
 });

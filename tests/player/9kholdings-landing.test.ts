@@ -47,3 +47,14 @@ test('9kholdings.com: the 12 languages have the same parts, and link to each oth
         assert.doesNotMatch(html, /undefined|\[object/, l);
     }
 });
+
+test('9kholdings.com: the investor part has every section, names no other portal, and dates are targets', async () => {
+    for (const [i, l] of LANGS.entries()) {
+        const { default: t } = await import(path.join(site, 'copy', `${l}.mjs`));
+        const visible = pages[i].html.replace(/href="[^"]*"/g, '');
+        assert.doesNotMatch(visible, /poki|crazygames|\by8\b/i, l);
+        for (const k of ['probH', 'advH', 'bizH', 'mapH', 'mapP', 'riskH', 'ruleH', 'offer']) assert.ok(t[k].length > 1, `${l}: ${k}`);
+        assert.deepEqual([t.prob.length, t.biz.length, t.state.length, t.risks.length, t.rules.length], [3, 3, 3, 6, 8], l);
+        assert.ok(pages[i].html.includes(`${l === 'vi' ? 'https://game9k.com' : `https://game9k.com/${l}`}/roadmap`), l);
+    }
+});

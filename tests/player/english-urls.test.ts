@@ -58,6 +58,7 @@ const APPROVED = new Set(
     heart beat music
     command car blocks computing
     made
+    passkeys registration options
     bridge
     two players
     fair slice sheet

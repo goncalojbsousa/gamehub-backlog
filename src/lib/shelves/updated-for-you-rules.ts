@@ -6,6 +6,8 @@
  * tests to check the SQL against it.
  */
 
+import type { PlayComboCategoryId } from '@/src/data/playcombo';
+
 /** At most this many cards on the shelf. */
 export const UPDATED_MAX = 8;
 /** A new version counts for this long after it went live. */
@@ -28,7 +30,7 @@ export interface UpdatedCard {
     title: string;
     image: string;
     url: string;
-    category: string;
+    category: PlayComboCategoryId;
     /** The studio's public name; absent for Game9K's own games. */
     studio?: string;
     /** When the new version went live (ISO). */

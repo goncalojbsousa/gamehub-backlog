@@ -34,6 +34,6 @@ test('the home spreads its rails and lets phone rails run to the screen edge', (
     const src = readFileSync(new URL('../../src/components/home/home-shelves.tsx', import.meta.url), 'utf8');
     assert.match(src, /spreadLeads\(/);
     assert.doesNotMatch(src, /games=\{lobby\.together\}|games=\{because\}/);
-    const rail = readFileSync(new URL('../../src/components/home/game-rail.tsx', import.meta.url), 'utf8');
+    const rail = readFileSync(new URL('../../src/components/home/rail.tsx', import.meta.url), 'utf8');
     assert.match(rail, /max-sm:-mx-4/);
 });

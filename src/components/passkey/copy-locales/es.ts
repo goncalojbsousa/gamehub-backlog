@@ -1,0 +1,38 @@
+import type { PasskeyCopy } from '../copy';
+
+const es: PasskeyCopy = {
+    signIn: 'Iniciar sesión con una llave de acceso',
+    signInHint: 'Para adultos que ya añadieron una llave de acceso en Ajustes.',
+    title: 'Llaves de acceso',
+    intro: 'Inicia sesión desbloqueando tu dispositivo: huella, rostro o PIN. Tu huella y tu rostro nunca salen de tu dispositivo; Game9K no los recibe ni los guarda.',
+    add: 'Añadir una llave de acceso para este dispositivo',
+    adding: 'Esperando a tu dispositivo…',
+    added: 'Llave de acceso añadida. La próxima vez, elige «Iniciar sesión con una llave de acceso».',
+    empty: 'Aún no tienes llaves de acceso.',
+    lost: '¿Perdiste un dispositivo? Inicia sesión como lo hiciste al principio (por ejemplo, con Google) y quita aquí la llave de acceso de ese dispositivo.',
+    remove: 'Quitar',
+    removeAsk: '¿Quitar esta llave de acceso? Ese dispositivo ya no podrá iniciar sesión con ella.',
+    removeYes: 'Quitar llave de acceso',
+    cancel: 'Cancelar',
+    removed: 'Llave de acceso quitada. También puedes borrarla del gestor de contraseñas de tu dispositivo.',
+    addedOn: 'Añadida el {date}',
+    usedOn: 'Último uso: {date}',
+    synced: 'Sincronizada entre tus dispositivos',
+    otherDevice: 'Otro dispositivo',
+    recentText: 'Para añadir una llave de acceso, confirma que eres tú: vuelve a iniciar sesión como máximo 10 minutos antes de añadirla.',
+    recentPasskey: 'Confirmar con una llave de acceso',
+    recentAgain: 'Cerrar sesión y volver a entrar',
+    needsBirthYear: 'Indica primero tu año de nacimiento y luego podrás añadir una llave de acceso.',
+    tooMany: 'Esta cuenta ya tiene 10 llaves de acceso. Quita una para añadir otra.',
+    exists: 'Este dispositivo ya tiene una llave de acceso para tu cuenta.',
+    unsupported: 'Este navegador aún no puede usar llaves de acceso. Abre game9k.com en Safari o Chrome.',
+    cancelled: 'Sin terminar: se cerró el aviso o este dispositivo aún no tiene una llave de acceso.',
+    signInFailed: 'No se pudo iniciar sesión con esta llave de acceso. Inténtalo de nuevo o elige otra forma.',
+    failed: 'No ha funcionado. Inténtalo de nuevo.',
+    inviteTitle: '¿Entrar más rápido la próxima vez?',
+    inviteText: 'Añade una llave de acceso para iniciar sesión desbloqueando tu dispositivo, sin contraseña.',
+    inviteYes: 'Añadir llave de acceso',
+    inviteNo: 'Más tarde',
+};
+
+export default es;
