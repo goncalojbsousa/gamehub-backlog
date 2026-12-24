@@ -6776,6 +6776,8 @@ const ja: Catalogue = {
         "Chip の橋づくり",
     "edu.subject.physics":
         "物理",
+    "owngame.g9k-orbit-launch.title":
+        "Chip の宇宙船うちあげ",
 };
 
 export default ja;

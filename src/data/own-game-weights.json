@@ -270,9 +270,15 @@
         "slow": 1
     },
     "g9k-bridge-builder": {
-        "kb": 121,
+        "kb": 112,
         "webgl": false,
-        "fps": 37,
-        "slow": 1
+        "fps": 25,
+        "slow": 7
+    },
+    "g9k-orbit-launch": {
+        "kb": 119,
+        "webgl": false,
+        "fps": 31,
+        "slow": 5
     }
 }

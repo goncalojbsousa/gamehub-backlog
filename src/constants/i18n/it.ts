@@ -6776,6 +6776,8 @@ const it: Catalogue = {
         "Chip costruisce ponti",
     "edu.subject.physics":
         "Fisica",
+    "owngame.g9k-orbit-launch.title":
+        "Chip, il lancio spaziale",
 };
 
 export default it;

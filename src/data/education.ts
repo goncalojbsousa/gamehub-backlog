@@ -17,7 +17,7 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     // Plants, a pond's microbes, how a protein chain folds (HP model), and telling animals apart.
     biology: ['g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi', 'g9k-animal-guess'],
     // Forces in a bridge, and electric power for a city.
-    physics: ['g9k-bridge-builder', 'g9k-light-city'],
+    physics: ['g9k-bridge-builder', 'g9k-light-city', 'g9k-orbit-launch'],
     math: [
         'g9k-fair-slice', 'g9k-tinh-nham', 'g9k-sudoku', 'g9k-2048', 'g9k-o-an-quan',
         'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', 'math-fight-club', 'kobadoo-numbers', 'daily-sudoku', 'daily-mini-sudoku',
@@ -32,8 +32,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     computing: ['g9k-command-car', 'g9k-river-detective'],
 };
 
-/** Astronomy has no game on the shelf yet: its chip opens the orbit lab of the Solar System journey. */
-export const ASTRONOMY_PATH = '/journey/system/lab';
+/** Astronomy has one game so far, and a subject needs two: its chip opens that game, which stands with physics on the shelf (docs/nghiep-vu/108-chip-phong-tau.md). */
+export const ASTRONOMY_PATH = '/play/g9k-orbit-launch';
 
 export const eduPath = (subject?: EduSubject | null): string => `/games/education${subject ? `/${subject}` : ''}`;
 
