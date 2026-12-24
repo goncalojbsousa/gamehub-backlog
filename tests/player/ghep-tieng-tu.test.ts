@@ -4,6 +4,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import {
     BLOCK_FILE,
+    BOARD_TOPICS,
     LICENSE_LINE,
     MIN_WORDS_PER_BOARD,
     TOPICS,
@@ -81,4 +82,23 @@ test('thử tạo bàn theo hạt giống: ít nhất 90% bàn đạt ≥ 12 t�
     const t = trialBoards(data.rows, block, { n: 200 });
     assert.equal(t.blocked, 0);
     assert.ok(t.rate >= 0.9, `chỉ ${(100 * t.rate).toFixed(1)}% bàn đạt`);
+});
+
+test('chủ đề bàn: đủ mọi chủ đề từ, "Tính cách tốt" gộp với "Cảm xúc tốt" và không đứng riêng', () => {
+    assert.deepEqual(Object.values(BOARD_TOPICS).flatMap((t) => t.topics).sort(), Object.keys(TOPICS).sort());
+    assert.ok(!('tinh-cach' in BOARD_TOPICS));
+    assert.deepEqual(BOARD_TOPICS['cam-xuc'].topics, ['cam-xuc', 'tinh-cach']);
+    assert.throws(() => makeBoard(data.rows, 'x', { topic: 'tinh-cach', block }), /không phải chủ đề bàn/);
+    const t = trialBoards(data.rows, block, { n: 30, topic: 'cam-xuc' });
+    assert.equal(t.blocked, 0);
+    assert.ok(t.rate >= 0.9, `chỉ ${(100 * t.rate).toFixed(1)}% bàn đạt`);
+});
+
+test('tiếng và cụm chủ dự án chốt chặn ngày 25/12/2026 có trong danh sách chặn', () => {
+    for (const s of ['mày', 'cúng', 'bói', 'đâm', 'cút', 'lính']) assert.ok(block.syllables.has(s), s);
+    const cum = [
+        'tử hình', 'tử thi', 'tử trận', 'tử sĩ', 'mê gái', 'tán gái', 'cua gái', 'đại pháo', 'pháo kích', 'ông tiên', 'cô hồn', 'cầu hồn',
+        'cờ vàng', 'bò đỏ', 'ba que', 'thắt cổ', 'cặp bồ', 'tiểu tam', 'ngoại tình', 'sinh dục', 'tổ tôm', 'tam cúc', 'xì tố',
+    ];
+    for (const c of cum) assert.ok(block.sequences.has(c), c);
 });
