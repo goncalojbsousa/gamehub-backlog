@@ -12,7 +12,7 @@ import { ALIGN_DEG, GUESS_TOLERANCE_MS, arcSpread, bestAlignment, guessIsRight, 
 import { ANNOUNCE_DAYS, ANNOUNCE_DAYS_BIG, computeEvents, findAstroEvent, inPresenceWindow, isAstroId, sunLongitude, vnWeekStart, vnClock, vnDayOf, type AstroEvent } from '../../src/lib/astro/events';
 import { BOOST_FACTOR, boostFactor, stageBody } from '../../src/lib/astro/boost';
 import { challengeOf, answerVisible, CHALLENGE_CLOSE_DAYS, guessInRange, publicEvent, publicEvents } from '../../src/lib/astro/challenge';
-import { ECLIPSES, eclipseAt } from '../../src/lib/astro/eclipses';
+import { ECLIPSES, eclipseAt, isSolarEclipse, needsEyeCare } from '../../src/lib/astro/eclipses';
 import { shipPlace, stageFromDone } from '../../src/lib/journey/ship-position';
 import { bodyPosition } from '../../src/components/journey/solar/bodies';
 import { tallyWeek, DAILY_CAP } from '../../src/lib/planet/progress';
@@ -84,6 +84,34 @@ test('total solar eclipse 02/08/2027 from the NASA table: 10:06:37 UT, big, Eart
     assert.deepEqual([...e.bodies].sort(), ['earth', 'moon', 'sun']);
     assert.equal(vnClock(e.at), '02/08/2027 17:06');
     for (const x of ECLIPSES) assert.ok(!Number.isNaN(eclipseAt(x).getTime()));
+});
+
+test('what Vietnam sees of each eclipse: all, only a part, or nothing', () => {
+    const seen = Object.fromEntries(ECLIPSES.map((x) => [x.td.slice(0, 10), x.vietnam]));
+    assert.deepEqual(seen, {
+        '2027-02-06': false, '2027-02-20': true, '2027-07-18': false, '2027-08-02': 'part', '2027-08-17': false,
+        '2028-01-12': false, '2028-01-26': false, '2028-07-06': true, '2028-07-22': 'part', '2028-12-31': true,
+    });
+    // Penumbral magnitude 0.0014: too faint to notice, so no place is named, and the page says why.
+    assert.deepEqual(ECLIPSES.filter((x) => x.where === null).map((x) => x.td.slice(0, 10)), ['2027-07-18']);
+    const e = one((x) => x.kind === 'eclipse-lunar-penumbral' && x.at.startsWith('2027-07-18'));
+    assert.equal(e.where, null);
+    assert.equal(e.big, false);
+    assert.equal(one((x) => x.kind === 'eclipse-solar-total' && x.at.startsWith('2027-08-02')).vietnam, 'part');
+});
+
+test('every solar eclipse page says how to look safely, and every line of one Vietnam sees', () => {
+    assert.equal(EVENTS.filter(isSolarEclipse).length, 4);
+    assert.deepEqual(EVENTS.filter(needsEyeCare).map((e) => e.at.slice(0, 10)), ['2027-08-02', '2028-07-22']);
+    const page = readFileSync(path.join(ROOT, 'src/components/astro/astro-event-view.tsx'), 'utf8');
+    assert.match(page, /isSolarEclipse\(event\) \?.*t\('astro\.eyes'\)/);
+    for (const f of ['src/components/astro/astro-calendar.tsx', 'src/components/astro/astro-group-card.tsx', 'src/app/[lang]/chip/station/station-view.tsx']) {
+        assert.match(readFileSync(path.join(ROOT, f), 'utf8'), /needsEyeCare\(.*t\('astro\.eyes\.short'\)/, f);
+    }
+    for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
+        const text = readFileSync(path.join(ROOT, `src/constants/i18n/${code}.ts`), 'utf8');
+        for (const key of ['astro.eyes', 'astro.eyes.short']) assert.match(text, new RegExp(`"${key.replaceAll('.', '\\.')}":\\s*"[^"\\n]*ISO 12312-2`), `${code} ${key}`);
+    }
 });
 
 test('the planet parade of 17/02/2027: Mercury, Earth, Mars, Jupiter in line from the Sun', () => {

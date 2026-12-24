@@ -6780,6 +6780,10 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "nav.wiki":
+        "Game9K Wiki",
+    "wiki.readOn":
+        "Read on the Wiki",
     "roadmap.datesNote":
         "Dates are targets, not promises. Anything that is not here yet is marked “Coming soon”.",
     "roadmap.lineLive":
@@ -6794,6 +6798,14 @@ const en: Catalogue = {
         "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
     "owngame.g9k-chip-spine-disc.title":
         "Chip Explores the Spinal Disc",
+    "astro.where.vnPart":
+        "Seen from: {where}. In Vietnam only a partial eclipse, in some places.",
+    "astro.where.none":
+        "Too faint to notice: the Earth's outer shadow only touches the very edge of the Moon.",
+    "astro.eyes":
+        "A tip from Chip: never look straight at the Sun, even when part of it is covered. Use eclipse glasses that meet ISO 12312-2, or watch its image cast through a pinhole onto paper. Sunglasses, camera film and smoked glass are not safe. Children should watch with an adult.",
+    "astro.eyes.short":
+        "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
 };
 
 export default en;

@@ -119,6 +119,10 @@ const BUDGETS = {
     '/games/education/page': 175,
     '/news/page': 163,
     '/news/[slug]/page': 165,
+    // Wiki Game9K (doc 117): drawn on the server, Markdown included; the search box is the page JavaScript of /wiki.
+    '/wiki/page': 165,
+    '/wiki/[category]/page': 163,
+    '/wiki/[category]/[slug]/page': 163,
     // Game Jam Tết 2027 (doc 70): drawn on the server, its words never reach the browser; only the genre chips are page JavaScript.
     '/jams/[slug]/page': 165,
 };

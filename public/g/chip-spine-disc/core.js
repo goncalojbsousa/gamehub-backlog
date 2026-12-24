@@ -110,7 +110,8 @@
     function next(k) { for (var i = 0; i < 5; i++) if (!k.done[i]) return i; return LONG; }
     function open(k, day) { return day === 0 || !!k.done[day - 1]; }
     function reached(o) { var k = read(o); return k.done.reduce(function (a, b) { return a + b; }, 0) * 100 + k.stars.reduce(function (a, b) { return a + b; }, 0) + Object.keys(k.met).length; }
-    function label(o) { var k = read(o); return { level: next(k) + 1, score: k.best.reduce(function (a, b) { return Math.max(a, b); }, 0), done: false }; }
+    /** Dòng "Đang chơi dở": chưa xong ngày nào, hoặc xong cả năm ngày, thì không có gì để chơi tiếp. */
+    function label(o) { var k = read(o), n = k.done.reduce(function (a, b) { return a + b; }, 0); return { level: next(k) + 1, score: k.best.reduce(function (a, b) { return Math.max(a, b); }, 0), done: n === 0 || n === 5 }; }
     /** Chơi lại từ đầu: giữ kỷ lục. */
     function again(o) { var k = read(null), was = read(o); k.best = was.best; return k; }
 

@@ -6780,6 +6780,10 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "nav.wiki":
+        "Game9K 위키",
+    "wiki.readOn":
+        "위키에서 읽기",
     "roadmap.datesNote":
         "날짜는 목표이지 약속이 아닙니다. 아직 없는 것에는 ‘출시 예정’이라고 표시합니다.",
     "roadmap.lineLive":
@@ -6794,6 +6798,14 @@ const ko: Catalogue = {
         "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
     "owngame.g9k-chip-spine-disc.title":
         "Chip의 척추 디스크 탐구",
+    "astro.where.vnPart":
+        "보이는 곳: {where}. 베트남에서는 일부 지역에서 부분식만 보입니다.",
+    "astro.where.none":
+        "맨눈으로는 알아볼 수 없어요: 지구의 반그림자가 달 가장자리에 살짝 닿을 뿐입니다.",
+    "astro.eyes":
+        "Chip의 당부: 일부가 가려졌을 때도 태양을 직접 보지 마세요. ISO 12312-2 기준에 맞는 일식 안경을 쓰거나, 작은 구멍을 통해 종이에 비친 태양의 모습을 보세요. 선글라스, 사진 필름, 그을린 유리는 안전하지 않아요. 어린이는 어른과 함께 보세요.",
+    "astro.eyes.short":
+        "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
 };
 
 export default ko;

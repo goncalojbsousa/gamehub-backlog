@@ -1,0 +1,30 @@
+{
+  "astro.where.vnPart": [
+    "Thấy được ở: {where}. Ở Việt Nam chỉ thấy một phần, tuỳ nơi.",
+    "Seen from: {where}. In Vietnam only a partial eclipse, in some places.",
+    "可见地区：{where}。越南只有部分地区能看到偏食。",
+    "Visible desde: {where}. En Vietnam solo se ve parcial, según el lugar.",
+    "कहाँ दिखेगा: {where}। वियतनाम में केवल कुछ जगहों से आंशिक दिखेगा।",
+    "يُرى من: {where}. وفي فيتنام يُرى جزئيًا فقط، حسب المكان.",
+    "Visible depuis : {where}. Au Vietnam, éclipse partielle seulement, selon le lieu.",
+    "Visível de: {where}. No Vietnã, só parcial, dependendo do lugar.",
+    "Видно: {where}. Во Вьетнаме — только частное затмение и не везде.",
+    "見える地域：{where}。ベトナムでは一部の地域で部分食だけが見えます。",
+    "보이는 곳: {where}. 베트남에서는 일부 지역에서 부분식만 보입니다.",
+    "Visibile da: {where}. In Vietnam solo parziale, a seconda del luogo."
+  ],
+  "astro.where.none": [
+    "Mắt thường không nhận ra: bóng mờ của Trái Đất chỉ chạm sát mép Mặt Trăng.",
+    "Too faint to notice: the Earth's outer shadow only touches the very edge of the Moon.",
+    "肉眼无法察觉：地球的半影只擦过月球的边缘。",
+    "No se nota a simple vista: la penumbra de la Tierra apenas roza el borde de la Luna.",
+    "नंगी आँखों से पता नहीं चलेगा: पृथ्वी की उपच्छाया चंद्रमा के किनारे को बस छूती है।",
+    "لا يُلاحَظ بالعين المجردة: شبه ظل الأرض يلامس حافة القمر فقط.",
+    "Imperceptible à l'œil nu : la pénombre de la Terre effleure à peine le bord de la Lune.",
+    "Não dá para notar a olho nu: a penumbra da Terra só toca a borda da Lua.",
+    "Невооружённым глазом не заметить: полутень Земли лишь касается края Луны.",
+    "肉眼では分かりません：地球の半影が月の縁にわずかに触れるだけです。",
+    "맨눈으로는 알아볼 수 없어요: 지구의 반그림자가 달 가장자리에 살짝 닿을 뿐입니다.",
+    "Non si nota a occhio nudo: la penombra della Terra sfiora appena il bordo della Luna."
+  ]
+}
