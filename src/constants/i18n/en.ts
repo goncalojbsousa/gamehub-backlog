@@ -6780,6 +6780,8 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip Designs a Garden",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":
@@ -6796,8 +6798,14 @@ const en: Catalogue = {
         "Taking support for studios on Launchpad, through a licensed payment provider",
     "roadmap.item.5.0.0.features.8":
         "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
-    "owngame.g9k-chip-garden-design.title":
-        "Chip Designs a Garden",
+    "astro.where.vnPart":
+        "Seen from: {where}. In Vietnam only a partial eclipse, in some places.",
+    "astro.where.none":
+        "Too faint to notice: the Earth's outer shadow only touches the very edge of the Moon.",
+    "astro.eyes":
+        "A tip from Chip: never look straight at the Sun, even when part of it is covered. Use eclipse glasses that meet ISO 12312-2, or watch its image cast through a pinhole onto paper. Sunglasses, camera film and smoked glass are not safe. Children should watch with an adult.",
+    "astro.eyes.short":
+        "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
 };
 
 export default en;
