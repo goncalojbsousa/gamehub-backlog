@@ -2326,7 +2326,7 @@ const zh: Catalogue = {
     "about.reason9Title":
         "精选，并说明原因",
     "about.reason9Text":
-        "从两万多款游戏中选出 1970 多款，其中最好的约 300 款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
+        "从两万多款游戏中选出 {games} 多款，其中最好的 {shelf} 多款上架。点一下分数就能看到评分方法。没有虚假的用户数。",
     "about.reason10Title":
         "各国工作室都保留版权",
     "about.reason10Text":
