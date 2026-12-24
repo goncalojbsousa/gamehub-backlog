@@ -594,13 +594,22 @@ model GameQualitySnapshot {
   @@id([gameSlug, computedOn])
 }
 
-// Nightly 99.9th percentile per game: a score past it gets PlayEvent.flags & 2.
+// Nightly, per game: twice the 99.9th percentile (ASC: half the 0.1th). A score past it gets PlayEvent.flags & 2 (docs/nghiep-vu/115).
 model GameScoreLimit {
   gameSlug   String   @id @db.VarChar(64)
   scoreOrder String   @db.VarChar(4) // ASC | DESC
   limitScore BigInt
   samples    Int
   computedOn DateTime @db.Date
+}
+
+// Nightly ceiling of points per second per game (docs/nghiep-vu/115): faster, and past minScore, gets flags & 16.
+model GamePaceLimit {
+  gameSlug     String   @id @db.VarChar(64)
+  maxPerSecond Float
+  minScore     BigInt
+  samples      Int
+  computedOn   DateTime @db.Date
 }
 
 // Append-only play events from the device outbox. clientEventId is the idempotency key.
@@ -613,9 +622,11 @@ model PlayEvent {
   gameSlug       String   @db.VarChar(64)
   score          BigInt?
   durationMs     Int?
+  roundMs        Int? // ROUND_END: ROUND_START to ROUND_END, computed by the server (docs/nghiep-vu/115)
   day            DateTime @db.Date // Vietnam calendar day
   occurredAt     DateTime @db.Timestamptz
   receivedAt     DateTime @default(now()) @db.Timestamptz
+  // 1 clock corrected · 2 off every public board · 4 over 24 hours a day; why 2: 8 no start · 16 too fast · 32 too many
   flags          Int      @default(0) @db.SmallInt
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)

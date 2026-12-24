@@ -22,12 +22,15 @@ export type ShareKind = (typeof SHARE_KINDS)[number];
 export type ShareChannel = (typeof SHARE_CHANNELS)[number];
 
 export const CHALLENGE_DAYS = 7;
+/** New links one player may store in ten minutes. The device keeps the rest and sends them later (doc 115). */
+export const SHARE_LIMIT = 30;
+export const SHARE_LIMIT_MS = 10 * 60_000;
 /** A visitor counts as invited only if their player is this new and has not played. */
 export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article';
+export type ShareError = 'share.taken' | 'share.too_many' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article';
 
 export interface ShareInput {
     code: string;
@@ -46,6 +49,8 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     if (existing) {
         return existing.creatorPlayerId === playerId ? { ok: true, expiresAt: existing.expiresAt } : { ok: false, error: 'share.taken' };
     }
+    const recent = await prisma.shareLink.count({ where: { creatorPlayerId: playerId, createdAt: { gt: new Date(Date.now() - SHARE_LIMIT_MS) } } });
+    if (recent >= SHARE_LIMIT) return { ok: false, error: 'share.too_many' };
     if ((input.kind === 'CHALLENGE' || input.kind === 'RESULT') && !input.gameSlug) return { ok: false, error: 'share.game_required' };
     // Bài Viết từ Chip: a GAME link with a number is an article's (src/lib/news/articles.ts), of that same game.
     if (input.kind === 'GAME' && input.score !== undefined) {
