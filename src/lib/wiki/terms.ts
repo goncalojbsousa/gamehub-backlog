@@ -9,25 +9,35 @@ import type { WikiPage } from './types';
 
 export interface Term {
     title: string;
+    /** Other names of the same thing: they are found in a text as the title is. */
+    also?: string[];
     summary: string;
     href: string;
 }
 
-/** Glossary pages written in the page's own language, except the one about the page's own subject (same slug or same title). */
+/** The info box line of a glossary page that lists its other names, separated by ", ". */
+export const ALSO_LABEL = { vi: 'Cách gọi khác', en: 'Also called' } as const;
+
+const key = (name: string): string => name.normalize('NFC').toLowerCase();
+
+/** Glossary pages written in the page's own language, except the one about the page's own subject (same slug or same name). */
 export function termsFor(page: WikiPage, locale: LocaleCode): Term[] {
     const { lang, text } = wikiText(page, locale);
     return wikiIn('glossary').flatMap((g) => {
         const words = g.text[lang];
-        if (!words || g.slug === page.slug || words.title.toLowerCase() === text.title.toLowerCase()) return [];
-        return [{ title: words.title, summary: words.summary, href: wikiPath(g) }];
+        if (!words || g.slug === page.slug) return [];
+        const also = (words.infobox?.[ALSO_LABEL[lang]] ?? '').split(', ').map((n) => n.trim()).filter(Boolean);
+        if ([words.title, ...also].some((n) => key(n) === key(text.title))) return [];
+        return [{ title: words.title, also, summary: words.summary, href: wikiPath(g) }];
     });
 }
 
 export function linkTerms(blocks: Block[], terms: readonly Term[], lang: 'vi' | 'en'): Block[] {
     if (!terms.length) return blocks;
-    const byTitle = new Map(terms.map((t) => [t.title.normalize('NFC').toLowerCase(), t]));
+    // A title wins over the same words as another page's second name.
+    const byName = new Map([...terms.flatMap((t) => (t.also ?? []).map((n) => [key(n), t] as const)), ...terms.map((t) => [key(t.title), t] as const)]);
     // Longest first: "phản ứng hoá học" before "hoá học". English also takes the plural.
-    const names = [...byTitle.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const names = [...byName.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     const find = new RegExp(`(?<![\\p{L}\\p{N}])(${names.join('|')})${lang === 'en' ? '(?:e?s)?' : ''}(?![\\p{L}\\p{N}])`, 'giu');
     const used = new Set<Term>();
 
@@ -36,7 +46,7 @@ export function linkTerms(blocks: Block[], terms: readonly Term[], lang: 'vi' | 
         const out: Inline[] = [];
         let from = 0;
         for (const m of text.matchAll(find)) {
-            const term = byTitle.get(m[1].toLowerCase());
+            const term = byName.get(key(m[1]));
             if (!term || used.has(term)) continue;
             used.add(term);
             if (m.index > from) out.push({ kind: 'text', text: text.slice(from, m.index) });
