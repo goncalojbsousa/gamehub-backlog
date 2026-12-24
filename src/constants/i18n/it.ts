@@ -6780,6 +6780,8 @@ const it: Catalogue = {
         "Chip, il lancio spaziale",
     "owngame.g9k-time-train.title":
         "Il treno del tempo",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip trova l’errore",
     "nav.wiki":
         "Wiki di Game9K",
     "wiki.readOn":
@@ -6796,8 +6798,14 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
-    "owngame.g9k-chip-spot-the-mistake.title":
-        "Chip trova l’errore",
+    "astro.where.vnPart":
+        "Visibile da: {where}. In Vietnam solo parziale, a seconda del luogo.",
+    "astro.where.none":
+        "Non si nota a occhio nudo: la penombra della Terra sfiora appena il bordo della Luna.",
+    "astro.eyes":
+        "Un consiglio da Chip: non guardare mai direttamente il Sole, neanche quando è in parte coperto. Usa occhiali da eclissi conformi alla norma ISO 12312-2, oppure guarda la sua immagine proiettata su un foglio attraverso un forellino. Occhiali da sole, pellicola fotografica e vetro affumicato non sono sicuri. I bambini guardano insieme a un adulto.",
+    "astro.eyes.short":
+        "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
 };
 
 export default it;

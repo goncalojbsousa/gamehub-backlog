@@ -6780,6 +6780,8 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip のまちがいさがし",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":
@@ -6796,8 +6798,14 @@ const ja: Catalogue = {
         "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
     "roadmap.item.5.0.0.features.8":
         "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
-    "owngame.g9k-chip-spot-the-mistake.title":
-        "Chip のまちがいさがし",
+    "astro.where.vnPart":
+        "見える地域：{where}。ベトナムでは一部の地域で部分食だけが見えます。",
+    "astro.where.none":
+        "肉眼では分かりません：地球の半影が月の縁にわずかに触れるだけです。",
+    "astro.eyes":
+        "Chip からのお願い：一部が欠けているときでも、太陽を直接見ないでね。ISO 12312-2 規格に合った日食グラスを使うか、小さな穴を通して紙に映した太陽の像を見よう。サングラス、写真フィルム、すすをつけたガラスは安全ではありません。子どもは大人と一緒に見てね。",
+    "astro.eyes.short":
+        "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
 };
 
 export default ja;

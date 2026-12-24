@@ -5,68 +5,89 @@ export default {
     slug: 'photosynthesis',
     text: {
         vi: {
-            title: 'Quang hợp',
-            summary: 'Quang hợp là cách cây xanh dùng ánh sáng để biến nước và carbon dioxide thành đường, đồng thời nhả ra oxygen.',
-            body: `Cây không đi chợ, cũng không nấu cơm. Nó tự làm thức ăn ngay trong lá, nhờ ánh sáng. Quá trình đó gọi là quang hợp.
+            title: 'Quang hợp và lục lạp',
+            summary: 'Quang hợp là cách cây, tảo và vi khuẩn lam dùng ánh sáng để biến nước và khí CO₂ thành đường, đồng thời nhả ra oxygen.',
+            body: `Cây không ăn cơm. Cây tự làm ra đường từ nước, khí carbon dioxide và ánh sáng. Việc đó gọi là quang hợp.
 
-## Cây cần gì, làm ra gì?
+## Lục lạp: căn bếp màu xanh
 
-| Cây lấy vào | Cây làm ra |
-| --- | --- |
-| Nước, hút từ rễ | Đường, để dùng và để dành |
-| Carbon dioxide, từ không khí | Oxygen, nhả ra không khí |
-| Năng lượng ánh sáng | |
+Ở cây và tảo, quang hợp diễn ra trong lục lạp. Bên trong có những túi dẹt xếp chồng như chồng đĩa, gọi là thylakoid. Phần dịch quanh chúng gọi là stroma. Lá có màu xanh nhờ diệp lục nằm trên các túi dẹt này.
 
-## Chuyện xảy ra ở đâu?
+## Hai chặng
 
-Trong tế bào lá có những bộ phận nhỏ màu xanh gọi là **lục lạp**. Bên trong lục lạp có các túi dẹt, màng của chúng chứa **diệp lục**. Diệp lục là chất bắt ánh sáng.
+1. **Chặng cần ánh sáng, ở thylakoid.** Ánh sáng giúp tách nước. Oxygen bay ra, còn năng lượng được cất vào ATP và NADPH.
+2. **Chu trình Calvin, ở stroma.** Tế bào dùng ATP và NADPH để gắn CO₂ thành những mảnh nhỏ, từ đó làm ra đường. Enzyme Rubisco lo bước gắn CO₂.
 
-Không khí ra vào lá qua những lỗ rất nhỏ gọi là **khí khổng**. Ở nhiều cây, khí khổng nằm chủ yếu ở mặt dưới lá, nhờ vậy lá đỡ mất nước. Ngày nóng và khô, cây có thể khép bớt các lỗ này lại.
+Phương trình 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ chỉ là bản tóm tắt. Ngoài đời có rất nhiều bước nhỏ ở giữa.
 
-## Hai chặng nối nhau
+## Ban đêm thì sao?
 
-1. **Chặng cần ánh sáng:** năng lượng ánh sáng được dùng để tách nước. Oxygen sinh ra ở chặng này.
-2. **Chặng làm đường:** cây dùng năng lượng vừa giữ được để gắn carbon dioxide thành đường.
+Trời tối, chặng cần ánh sáng dừng lại. Cây dùng dần phần tinh bột đã cất từ ban ngày. Ở cây Arabidopsis, một loài cải nhỏ hay dùng trong phòng thí nghiệm, tới sáng thì khoảng 95% phần tinh bột ấy đã được dùng.
 
-Vậy oxygen mà cây nhả ra đến từ nước, không phải từ carbon dioxide.
+Cây cũng hô hấp suốt ngày đêm, kể cả khi đang quang hợp.
+
+## Vì sao điều này quan trọng với ta?
+
+Gạo, rau, quả đều bắt đầu từ đường do lá làm ra. Phần lớn oxygen trong không khí cũng đến từ quang hợp, qua rất nhiều triệu năm.
+
+## Gặp quang hợp trong game
+
+Chip Thăm Tế Bào Lá có ngày và đêm để bạn cất tinh bột cho kịp. Ở Chip Chăm Ruộng Lúa, lá khoẻ thì hạt mới chắc. Chip Ghép Phân Tử cho bạn cân bằng chính phương trình ở trên.
 `,
-            infobox: { 'Xảy ra ở': 'Lục lạp', 'Chất bắt ánh sáng': 'Diệp lục', 'Lấy vào': 'Nước, carbon dioxide', 'Làm ra': 'Đường, oxygen' },
+            infobox: {
+                'Loại': 'Quá trình trong tế bào',
+                'Diễn ra ở': 'Lục lạp (ở cây và tảo)',
+                'Cần có': 'Ánh sáng, nước, CO₂',
+                'Tạo ra': 'Đường và O₂',
+                'Phương trình gộp': '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+            },
         },
         en: {
-            title: 'Photosynthesis',
-            summary: 'Photosynthesis is how green plants use light to turn water and carbon dioxide into sugar, giving off oxygen.',
-            body: `Plants never go shopping and never cook. They make their own food inside their leaves, with the help of light. That is photosynthesis.
+            title: 'Photosynthesis and chloroplasts',
+            summary: 'Photosynthesis is how plants, algae and cyanobacteria use light to turn water and CO₂ into sugar, releasing oxygen along the way.',
+            body: `Plants do not eat dinner. They make their own sugar from water, carbon dioxide and light. That is photosynthesis.
 
-## What goes in, what comes out?
+## Chloroplasts: the green kitchen
 
-| The plant takes in | The plant makes |
-| --- | --- |
-| Water, from the roots | Sugar, to use now or store |
-| Carbon dioxide, from the air | Oxygen, given off into the air |
-| Energy from light | |
+In plants and algae, photosynthesis happens inside chloroplasts. Each one holds flat sacs stacked like plates, called thylakoids. The fluid around them is the stroma. Leaves look green because of the chlorophyll in those flat sacs.
 
-## Where does it happen?
+## Two stages
 
-Leaf cells hold small green parts called **chloroplasts**. Inside them are flat discs, and the skin of those discs holds **chlorophyll**, the substance that catches light.
+1. **The light stage, in the thylakoids.** Light helps split water. Oxygen leaves, and the energy is stored in ATP and NADPH.
+2. **The Calvin cycle, in the stroma.** The cell uses that ATP and NADPH to fix CO₂ into small pieces that are then built into sugar. The enzyme Rubisco handles the step that grabs CO₂.
 
-Air moves in and out of the leaf through tiny openings called **stomata**. In many plants they sit mostly on the underside, so the leaf loses less water. On hot, dry days a plant can close them.
+The equation 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ is only a summary. In real life there are many small steps in between.
 
-## Two stages, one after the other
+## What about night?
 
-1. **The stage that needs light:** light energy is used to split water. This is where the oxygen comes from.
-2. **The sugar stage:** the plant spends the energy it has just stored to build carbon dioxide into sugar.
+When it gets dark, the light stage stops. The plant lives on the starch it saved during the day. In Arabidopsis, a small cress used in many labs, about 95% of that starch has been used by dawn.
 
-So the oxygen a plant gives off comes from water, not from carbon dioxide.
+Plants also respire all day and all night, even while they photosynthesise.
+
+## Why it matters to us
+
+Rice, vegetables and fruit all begin as sugar made in leaves. Most of the oxygen in the air also comes from photosynthesis, built up over many millions of years.
+
+## Photosynthesis in our games
+
+Chip Visits a Leaf Cell has day and night, so you have to save starch in time. In Chip and the Rice Field, healthy leaves fill the grain. Chip Builds Molecules lets you balance the very equation above.
 `,
-            infobox: { 'Happens in': 'Chloroplasts', 'Catches the light': 'Chlorophyll', 'Takes in': 'Water, carbon dioxide', Makes: 'Sugar, oxygen' },
+            infobox: {
+                Type: 'Process inside cells',
+                Where: 'Chloroplasts (in plants and algae)',
+                Needs: 'Light, water, CO₂',
+                Makes: 'Sugar and O₂',
+                'Overall equation': '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+            },
         },
     },
-    gameIds: ['g9k-leaf-cell'],
-    related: ['chemistry/water-molecule'],
-    newsSlugs: ['leaf-cell-guide'],
+    gameIds: ['g9k-leaf-cell', 'g9k-rice-field', 'g9k-molecule-lab'],
+    related: ['life/cell', 'life/mitochondrion', 'life/rice', 'chemistry/glucose', 'chemistry/carbon-dioxide'],
+    newsSlugs: ['leaf-cell-guide', 'rice-field-guide'],
     sources: [
-        { title: 'OpenStax, Biology 2e: 8.1 Overview of Photosynthesis', url: 'https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis', accessed: '2026-12-24' },
-        { title: 'Johnson, M. P. (2016): Photosynthesis, Essays in Biochemistry', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5264509/', accessed: '2026-12-24' },
+        { title: 'OpenStax Biology, 8.1 Overview of Photosynthesis', url: 'https://openstax.org/books/biology/pages/8-1-overview-of-photosynthesis', accessed: '2026-12-24' },
+        { title: 'OpenStax Biology 2e, 8.3 Using Light Energy to Make Organic Molecules', url: 'https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules', accessed: '2026-12-24' },
+        { title: 'Graf et al. 2010, Circadian control of carbohydrate availability for growth in Arabidopsis plants at night', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2889127/', accessed: '2026-12-24' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;

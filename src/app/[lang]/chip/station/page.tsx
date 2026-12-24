@@ -17,7 +17,7 @@ export default function StationPage() {
     // Real events worked out from the JPL elements (src/lib/astro); three, so an open page never runs out.
     const sky = publicEvents(eventsAround(new Date(now)).filter((e) => Date.parse(e.at) >= now), new Date(now))
         .slice(0, 3)
-        .map(({ id, kind, planets, at, week }) => ({ id, kind, planets, at, week }));
+        .map(({ id, kind, planets, at, week, vietnam }) => ({ id, kind, planets, at, week, vietnam }));
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
