@@ -50,6 +50,7 @@ export const OWN_TOGETHER_IDS = [
     'g9k-fair-slice', 'g9k-animal-guess', 'g9k-dau-phao-tuyet',
     'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol',
     'g9k-music-hall', 'g9k-winter-bells', 'g9k-earth-pin', 'g9k-chip-runner',
+    'g9k-orbit-launch',
 ];
 
 /** The need shelves for the home page: `games` too, because "Vì bạn đã chơi…" picks straight from it. */

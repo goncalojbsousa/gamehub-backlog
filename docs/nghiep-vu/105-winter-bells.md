@@ -82,6 +82,6 @@ Trên máy tính dùng phím A S D F và J K L ;, phím ghi ngay dưới chuông
 
 1. Chủ dự án và vài gia đình chơi thử, nhất là chế độ hai người.
 2. Duyệt gộp, rồi áp migration một lần.
-3. Quyết định có đưa vào kệ mùa lễ không. Bản này **không đổi** `CHRISTMAS_2026.picks`.
+3. Đã đưa vào kệ Mùa Giáng Sinh 2026 (`CHRISTMAS_2026.picks`, vị trí thứ ba, sau Đấu pháo tuyết) theo yêu cầu của chủ dự án ngày 24/12/2026. Kệ hiện tới hết 31/12/2026.
 4. Bài hướng dẫn ở trang tin của Chip.
 5. Nếu số liệu tốt: thêm bài Tết và Trung Thu; chơi hai máy trong phòng gia đình hoặc nhóm bạn.

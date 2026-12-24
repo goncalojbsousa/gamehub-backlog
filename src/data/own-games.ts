@@ -62,7 +62,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
  * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
- * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md).
+ * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
+ * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -481,6 +482,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Bridge building physics puzzle.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-orbit-launch',
+        title: 'Chip Phóng Tàu',
+        url: '/g/orbit-launch/index.html',
+        image: '/g/covers/orbit-launch.png',
+        description: 'Xoay hướng, chọn lực rồi phóng tàu cùng Chip. Lướt qua các hành tinh để mượn lực hút, như Voyager và Cassini từng làm, và tới đích với ít nhiên liệu nhất. 24 chuyến bay, mỗi ngày một bản đồ mới, hai người chơi trên một máy.',
+        searchEn: 'Gravity slingshot space puzzle, planets, astronomy, 2 player.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -537,4 +547,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
+    'g9k-orbit-launch': ['LOGIC', 'MATH'],
 };

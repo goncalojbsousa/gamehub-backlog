@@ -6778,6 +6778,8 @@ const vi = {
         "Chip Bắc Cầu",
     "edu.subject.physics":
         "Vật lý",
+    "owngame.g9k-orbit-launch.title":
+        "Chip Phóng Tàu",
 };
 
 export type TranslationKey = keyof typeof vi;
