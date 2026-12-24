@@ -11,7 +11,7 @@ export const TRAP = 'g9k_leave_empty';
 
 export type SecurityReport = Record<keyof typeof REPORT_MAX, string>;
 
-const EMAIL = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]{2,}$/;
+export const EMAIL = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]{2,}$/;
 const MULTILINE = new Set(['description', 'steps']);
 
 /** The report, trimmed and free of control characters; or the names of the fields to fix. */

@@ -1,5 +1,5 @@
 /**
- * How many reports get through: per address, and in all so that nobody can use up the mail quota.
+ * How many mails a form lets through: per address, and in all so that nobody can use up the mail quota.
  * Kept in this server instance's memory only, as src/lib/ai/limit.ts does; no address is stored.
  */
 export const PER_ADDRESS = 5;
@@ -18,11 +18,12 @@ function take(key: string, max: number, now: number): boolean {
     return true;
 }
 
-export function allowReport(request: Request, now: number = Date.now()): boolean {
+/** `form` keeps the count of one form apart from the others. */
+export function allowMail(form: string, request: Request, now: number = Date.now()): boolean {
     const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || request.headers.get('x-real-ip') || 'unknown';
     if (seen.size > 5000) for (const [key, e] of seen) if (now - e.since > WINDOW_MS) seen.delete(key);
-    return take(`ip:${ip}`, PER_ADDRESS, now) && take('all', PER_INSTANCE, now);
+    return take(`${form}:ip:${ip}`, PER_ADDRESS, now) && take(`${form}:all`, PER_INSTANCE, now);
 }
 
 /** Tests only. */
-export const resetReportLimit = (): void => seen.clear();
+export const resetMailLimit = (): void => seen.clear();

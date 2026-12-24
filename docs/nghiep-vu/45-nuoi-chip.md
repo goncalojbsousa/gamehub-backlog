@@ -53,7 +53,7 @@ Chơi game ──► XP, lượt chơi, kỷ lục ──► Chip vui, lớn, l�
 | 🌙 Đi ngủ | ~5 giây | Từ 21:00, hoặc khi Chip **buồn ngủ** | Chip cuộn đuôi ngủ, trang chuyển nền đêm. Sáng hôm sau chào lại. |
 | ⛄ Tắm tuyết | ~8 giây | Chỉ trong mùa đông (12–2) | Chip lăn trong tuyết, lắc lông. Mùa khác đổi thành "tắm suối". |
 | 🧶 Chơi đùa | ~8 giây | Ném bóng len, Chip chạy bắt | Chip vui. Không có điểm, không thắng thua. |
-| 📸 Chụp ảnh | ~3 giây | Chụp Chip với đồ đang đeo | Ảnh chia sẻ, dùng lại `src/lib/share`. |
+| 📸 Chụp ảnh | ~3 giây | Chụp Chip với đồ đang đeo | Ảnh chia sẻ, dùng lại `src/lib/share`. Đề xuất đi cùng: Bưu thiếp của Chip, [tài liệu 129](129-buu-thiep-cua-chip.md). |
 
 Luật cho các việc nhỏ:
 
