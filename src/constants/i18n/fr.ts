@@ -6796,6 +6796,12 @@ const fr: Catalogue = {
         "Recevoir des soutiens pour les studios sur Launchpad, via un prestataire de paiement agréé",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus, facultatif : salons plus grands, tournois, décorations. Pas encore de date, et jamais payer pour gagner",
+    "footer.security":
+        "Sécurité",
+    "seo.security.title":
+        "Signaler un problème de sécurité",
+    "seo.security.description":
+        "Vous avez trouvé une faille sur Game9K ? Voyez ce que vous pouvez tester, comment la signaler, nos délais de réponse et la protection accordée.",
 };
 
 export default fr;

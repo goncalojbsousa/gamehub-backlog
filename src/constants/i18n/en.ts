@@ -6796,6 +6796,12 @@ const en: Catalogue = {
         "Taking support for studios on Launchpad, through a licensed payment provider",
     "roadmap.item.5.0.0.features.8":
         "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
+    "footer.security":
+        "Security",
+    "seo.security.title":
+        "Report a security problem",
+    "seo.security.description":
+        "Found a vulnerability on Game9K? See what you may test, how to send a report, our response times, the safe harbor promise and how reporters are credited.",
 };
 
 export default en;

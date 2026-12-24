@@ -6798,6 +6798,12 @@ const vi = {
         "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
     "roadmap.item.5.0.0.features.8":
         "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
+    "footer.security":
+        "Báo lỗi bảo mật",
+    "seo.security.title":
+        "Báo lỗi bảo mật",
+    "seo.security.description":
+        "Tìm thấy lỗ hổng trên Game9K? Xem phạm vi được thử, cách gửi báo cáo, thời gian phản hồi, cam kết bảo vệ người báo lỗi và cách ghi công.",
 };
 
 export type TranslationKey = keyof typeof vi;

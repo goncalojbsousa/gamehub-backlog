@@ -44,6 +44,7 @@ export const SITEMAP_PAGES = [
     '/privacy',
     '/terms',
     '/copyright',
+    '/security',
 ] as const;
 
 /** The parts of the site, one sitemap file each (/sitemaps/<name>.xml). */

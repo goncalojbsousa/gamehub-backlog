@@ -1,0 +1,7 @@
+# Game9K: how to report a security problem (RFC 9116).
+# Scope, rules and safe harbor are on the page below, in 12 languages.
+Contact: https://game9k.com/security
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: vi, en
+Canonical: https://game9k.com/.well-known/security.txt
+Policy: https://game9k.com/security

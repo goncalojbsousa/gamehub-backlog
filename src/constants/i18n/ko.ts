@@ -6796,6 +6796,12 @@ const ko: Catalogue = {
         "인가된 결제 업체를 통한 Launchpad 스튜디오 후원 받기",
     "roadmap.item.5.0.0.features.8":
         "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
+    "footer.security":
+        "보안",
+    "seo.security.title":
+        "보안 문제 신고",
+    "seo.security.description":
+        "Game9K에서 취약점을 발견하셨나요? 테스트할 수 있는 범위, 신고 방법, 답변 기간, 신고자 보호 약속과 이름 표기 방식을 확인하세요. 다른 사람에게 말하기 전에 먼저 알려 주세요.",
 };
 
 export default ko;

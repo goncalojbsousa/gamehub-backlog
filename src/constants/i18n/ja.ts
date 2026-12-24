@@ -6796,6 +6796,12 @@ const ja: Catalogue = {
         "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
     "roadmap.item.5.0.0.features.8":
         "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
+    "footer.security":
+        "セキュリティ",
+    "seo.security.title":
+        "セキュリティの問題を報告する",
+    "seo.security.description":
+        "Game9K で脆弱性を見つけた方へ。試してよい範囲、報告の送り方、返信までの期間、報告者を保護する約束、お名前の掲載について説明します。ほかの人に話す前に、まず私たちにお知らせください。",
 };
 
 export default ja;

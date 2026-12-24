@@ -6796,6 +6796,12 @@ const zh: Catalogue = {
         "在 Launchpad 通过持牌支付机构接受对工作室的支持",
     "roadmap.item.5.0.0.features.8":
         "可选的 Game9K Plus：更大的房间、比赛、装饰。日期未定，不能花钱买胜利",
+    "footer.security":
+        "安全问题",
+    "seo.security.title":
+        "报告安全问题",
+    "seo.security.description":
+        "在 Game9K 上发现漏洞？查看可测试的范围、报告方式、回复时间、对报告者的保护承诺以及署名致谢的方式。请先告诉我们，再告诉别人，让我们一起保护玩家的安全。",
 };
 
 export default zh;

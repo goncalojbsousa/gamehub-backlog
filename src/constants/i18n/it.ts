@@ -6796,6 +6796,12 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
+    "footer.security":
+        "Sicurezza",
+    "seo.security.title":
+        "Segnalare un problema di sicurezza",
+    "seo.security.description":
+        "Hai trovato una vulnerabilità su Game9K? Scopri che cosa puoi provare, come inviare una segnalazione, i tempi di risposta e la tutela di chi segnala.",
 };
 
 export default it;
