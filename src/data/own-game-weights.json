@@ -310,5 +310,11 @@
         "webgl": false,
         "fps": 40,
         "slow": 1
+    },
+    "g9k-chip-tallest-tower": {
+        "kb": 129,
+        "webgl": false,
+        "fps": 43,
+        "slow": 0
     }
 }
