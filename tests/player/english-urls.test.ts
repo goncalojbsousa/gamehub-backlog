@@ -57,6 +57,7 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     command car blocks computing
+    made
     passkeys registration options
     bridge
     two players
