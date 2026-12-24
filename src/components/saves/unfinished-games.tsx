@@ -6,7 +6,8 @@ import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { GameCover } from '@/src/components/play/game-cover';
 import { useLanguage } from '@/src/context/languageContext';
-import { ownGames, playPath } from '@/src/data/own-games';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
+import { playPath } from '@/src/data/play-path';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import type { ActiveIdentity } from '@/src/lib/player/types';
@@ -19,7 +20,8 @@ const SHOWN = 6;
 
 type Row = SavedGame & { title: string; image: string };
 
-export function UnfinishedGames({ identity }: { identity: ActiveIdentity }) {
+/** `games`: Game9K's own games, from the server, so the browser does not carry the whole list (doc 114). */
+export function UnfinishedGames({ identity, games }: { identity: ActiveIdentity; games: readonly OwnGameCard[] }) {
     const { t, locale } = useLanguage();
     const c = useSavesCopy();
     const [rows, setRows] = useState<Row[]>([]);
@@ -28,11 +30,11 @@ export function UnfinishedGames({ identity }: { identity: ActiveIdentity }) {
         let live = true;
         (async () => {
             const saves = await unfinishedGames(identity);
-            const others = saves.map((s) => s.game).filter((id) => !ownGames.some((g) => g.id === id));
+            const others = saves.map((s) => s.game).filter((id) => !games.some((g) => g.id === id));
             const looked = others.length ? await fetchArcadeGames(others).catch(() => null) : null;
             // A game taken off the site is left out.
             const found = saves.flatMap((s) => {
-                const g = ownGames.find((o) => o.id === s.game) ?? looked?.get(s.game);
+                const g = games.find((o) => o.id === s.game) ?? looked?.get(s.game);
                 return g ? [{ ...s, title: g.title, image: g.image }] : [];
             });
             if (live) setRows(found.slice(0, SHOWN));
@@ -40,7 +42,7 @@ export function UnfinishedGames({ identity }: { identity: ActiveIdentity }) {
         return () => {
             live = false;
         };
-    }, [identity]);
+    }, [identity, games]);
 
     if (!rows.length) return null;
     return (
