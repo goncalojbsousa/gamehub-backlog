@@ -6792,6 +6792,10 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
+    "astro.where.vnPart":
+        "Visibile da: {where}. In Vietnam solo parziale, a seconda del luogo.",
+    "astro.where.none":
+        "Non si nota a occhio nudo: la penombra della Terra sfiora appena il bordo della Luna.",
 };
 
 export default it;

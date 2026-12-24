@@ -6792,6 +6792,10 @@ const fr: Catalogue = {
         "Recevoir des soutiens pour les studios sur Launchpad, via un prestataire de paiement agréé",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus, facultatif : salons plus grands, tournois, décorations. Pas encore de date, et jamais payer pour gagner",
+    "astro.where.vnPart":
+        "Visible depuis : {where}. Au Vietnam, éclipse partielle seulement, selon le lieu.",
+    "astro.where.none":
+        "Imperceptible à l'œil nu : la pénombre de la Terre effleure à peine le bord de la Lune.",
 };
 
 export default fr;

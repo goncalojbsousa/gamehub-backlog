@@ -6792,6 +6792,10 @@ const zh: Catalogue = {
         "在 Launchpad 通过持牌支付机构接受对工作室的支持",
     "roadmap.item.5.0.0.features.8":
         "可选的 Game9K Plus：更大的房间、比赛、装饰。日期未定，不能花钱买胜利",
+    "astro.where.vnPart":
+        "可见地区：{where}。越南只有部分地区能看到偏食。",
+    "astro.where.none":
+        "肉眼无法察觉：地球的半影只擦过月球的边缘。",
 };
 
 export default zh;

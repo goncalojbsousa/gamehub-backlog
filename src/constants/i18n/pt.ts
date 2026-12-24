@@ -6792,6 +6792,10 @@ const pt: Catalogue = {
         "Receber apoio para estúdios no Launchpad, por um provedor de pagamento licenciado",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus opcional: salas maiores, torneios, enfeites. Ainda sem data e sem pagar para vencer",
+    "astro.where.vnPart":
+        "Visível de: {where}. No Vietnã, só parcial, dependendo do lugar.",
+    "astro.where.none":
+        "Não dá para notar a olho nu: a penumbra da Terra só toca a borda da Lua.",
 };
 
 export default pt;

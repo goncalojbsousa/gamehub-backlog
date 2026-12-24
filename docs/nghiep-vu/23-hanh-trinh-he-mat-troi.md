@@ -314,5 +314,6 @@ Nguyên mẫu đặt hành tinh ở toạ độ XYZ bất kỳ. Hành trình th�
 ### Còn mở
 
 - Giờ cận/viễn nhật lệch vài giờ với mô hình hiện tại; muốn chính xác đến phút thì xuất sẵn bảng từ JPL Horizons.
-- Ba dòng nhật/nguyệt thực (18/7/2027, 12/1/2028, 26/1/2028) chưa đối chiếu lại được trang NASA từ máy build (mạng chặn), đánh dấu `recheck` trong code: kiểm lại trước khi báo.
+- Hai dòng nhật/nguyệt thực (12/1/2028, 26/1/2028) chưa đối chiếu lại được trang NASA từ máy build (mạng chặn), đánh dấu `recheck` trong code: kiểm lại trước khi báo.
+- Nhìn từ Việt Nam (tính lại bằng PyEphem 24/12/2026): nhật thực 2/8/2027 thấy một phần lúc hoàng hôn ở miền Trung và miền Nam (TP.HCM khoảng 20% đường kính), Hà Nội không thấy; nhật thực 22/7/2028 thấy một phần buổi sáng (TP.HCM khoảng 38%, Hà Nội khoảng 4%); nguyệt thực nửa tối 18/7/2027 quá mờ (độ lớn nửa tối 0,0014), mắt thường không nhận ra ở đâu cả.
 - Ảnh chia sẻ là hình 2D vẽ từ toạ độ thật đúng phút sự kiện, chưa phải ảnh chụp canvas 3D của người chơi.

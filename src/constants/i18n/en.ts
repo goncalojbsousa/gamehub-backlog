@@ -6792,6 +6792,10 @@ const en: Catalogue = {
         "Taking support for studios on Launchpad, through a licensed payment provider",
     "roadmap.item.5.0.0.features.8":
         "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
+    "astro.where.vnPart":
+        "Seen from: {where}. In Vietnam only a partial eclipse, in some places.",
+    "astro.where.none":
+        "Too faint to notice: the Earth's outer shadow only touches the very edge of the Moon.",
 };
 
 export default en;

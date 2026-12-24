@@ -108,7 +108,8 @@ export function AstroEventView({ event: built }: { event: AstroEvent }) {
                     <p className="mt-2 text-xs text-color_text_sec">
                         {event.kind.startsWith('eclipse') ? t('astro.source.nasa') : event.week ? t('astro.challenge.secret') : event.kind === 'parade' ? t('astro.source.parade', { deg: event.spread ?? 0 }) : t('astro.source.jpl', { min: event.errorMin })}
                     </p>
-                    {event.where ? <p className="mt-1 text-sm text-color_text">{t(event.vietnam ? 'astro.where.vn' : 'astro.where', { where: event.where })}</p> : null}
+                    {event.where ? <p className="mt-1 text-sm text-color_text">{t(event.vietnam === 'part' ? 'astro.where.vnPart' : event.vietnam ? 'astro.where.vn' : 'astro.where', { where: event.where })}</p> : null}
+                    {event.where === null ? <p className="mt-1 text-sm text-color_text">{t('astro.where.none')}</p> : null}
                     {event.big ? <p className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm text-color_text">⚡ {t('astro.boostRule', { bodies, day: weekText(event, locale) ?? vnDayText(event.at, locale) })}</p> : null}
                 </header>
 

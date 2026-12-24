@@ -86,6 +86,20 @@ test('total solar eclipse 02/08/2027 from the NASA table: 10:06:37 UT, big, Eart
     for (const x of ECLIPSES) assert.ok(!Number.isNaN(eclipseAt(x).getTime()));
 });
 
+test('what Vietnam sees of each eclipse: all, only a part, or nothing', () => {
+    const seen = Object.fromEntries(ECLIPSES.map((x) => [x.td.slice(0, 10), x.vietnam]));
+    assert.deepEqual(seen, {
+        '2027-02-06': false, '2027-02-20': true, '2027-07-18': false, '2027-08-02': 'part', '2027-08-17': false,
+        '2028-01-12': false, '2028-01-26': false, '2028-07-06': true, '2028-07-22': 'part', '2028-12-31': true,
+    });
+    // Penumbral magnitude 0.0014: too faint to notice, so no place is named, and the page says why.
+    assert.deepEqual(ECLIPSES.filter((x) => x.where === null).map((x) => x.td.slice(0, 10)), ['2027-07-18']);
+    const e = one((x) => x.kind === 'eclipse-lunar-penumbral' && x.at.startsWith('2027-07-18'));
+    assert.equal(e.where, null);
+    assert.equal(e.big, false);
+    assert.equal(one((x) => x.kind === 'eclipse-solar-total' && x.at.startsWith('2027-08-02')).vietnam, 'part');
+});
+
 test('the planet parade of 17/02/2027: Mercury, Earth, Mars, Jupiter in line from the Sun', () => {
     const e = one((x) => x.kind === 'parade' && x.at.startsWith('2027-02'));
     assert.deepEqual(e.planets, ['mercury', 'earth', 'mars', 'jupiter']);

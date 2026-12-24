@@ -6794,6 +6794,10 @@ const vi = {
         "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
     "roadmap.item.5.0.0.features.8":
         "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
+    "astro.where.vnPart":
+        "Thấy được ở: {where}. Ở Việt Nam chỉ thấy một phần, tuỳ nơi.",
+    "astro.where.none":
+        "Mắt thường không nhận ra: bóng mờ của Trái Đất chỉ chạm sát mép Mặt Trăng.",
 };
 
 export type TranslationKey = keyof typeof vi;
