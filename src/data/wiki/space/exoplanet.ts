@@ -81,7 +81,7 @@ The [sky of distant planets](/journey/sky) shows every exoplanet in NASA’s dat
             },
         },
     },
-    related: ['space/light-year', 'space/jupiter', 'space/earth', 'space/orbit'],
+    related: ['space/light-year', 'space/jupiter', 'space/earth', 'space/orbit', 'glossary/exoplanet'],
     sources: [
         { title: 'NASA · Exoplanets', url: 'https://science.nasa.gov/exoplanets/', accessed: '2026-12-24' },
         { title: 'NASA · Exoplanets: Facts', url: 'https://science.nasa.gov/exoplanets/facts/', accessed: '2026-12-24' },
