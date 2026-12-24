@@ -167,6 +167,7 @@ Công sức chỉ tính phần bản lưu: **S** là đổi chỗ ghi và thêm 
 | `grid-reveal` | màn | kết quả từng tranh, tranh đang tô | số tranh xong | cookie | M |
 | `forest-reveal` | màn | kết quả từng tranh | số tranh xong | cookie | M |
 | `chain-fold` | màn | năng lượng tốt nhất từng màn | số màn xong | cookie | M |
+| `bridge-builder` | màn | sao, điểm và bản vẽ từng màn, mẹo đã gặp | tổng sao | **đã xong**, cả Chip gợi ý và sổ | — |
 | `chess-ladder` | bậc | bậc, thành tích, ván đang đấu | bậc đang mở | localStorage | M |
 | `snow-maze` | màn trong một lượt | màn đang tới | số màn | chưa lưu | M, xem lại lượt tính điểm trước |
 | `sudoku` | ván dài | bàn đang giải, số giây đã qua | bỏ trống (so theo giờ) | chưa lưu | M |

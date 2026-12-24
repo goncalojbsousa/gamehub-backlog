@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { cutByNavigation } from './lib/nav-cut.mjs';
 
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true }, { name: 'small phone', viewport: { width: 320, height: 568 }, hasTouch: true },
@@ -19,7 +20,7 @@ async function layoutOk(page, label) {
         return {
             sideways: document.documentElement.scrollWidth > innerWidth + 1 || all('.sheet, .menu').some((s) => s.scrollWidth > s.clientWidth + 1),
             small: all('button').filter((b) => b.offsetWidth < 44 || b.offsetHeight < 44).map(name), cut: all('button, .bank').filter((b) => b.scrollWidth > b.clientWidth + 1).map(name),
-            outside: roots[0] === 'veil' ? [] : all('.top button, .bank, .dock button, .chipSays, .card .row button, .pop, .menu').filter(out).map(name),
+            outside: roots[0] === 'veil' ? [] : all('.top button, .bank, .dock button, .chipSays, #coach .g9kh, .card .row button, .pop, .menu').filter(out).map(name),
         };
     });
     assert.deepEqual(r, { sideways: false, small: [], cut: [], outside: [] }, label);
@@ -45,7 +46,10 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: buildin
             await page.waitForSelector('#card .stars', { timeout: 15000 }); await layoutOk(page, 'result'); assert.deepEqual(rounds, ['start', 'end:829']);
             await page.locator('#card .cta').click(); await layoutOk(page, 'level 2'); assert.equal((await state(page)).bars, 'r0,0,2,0;r2,0,4,0', 'the road is laid already');
             await page.locator('#bRun').click(); await page.waitForSelector('#card .row', { timeout: 15000 }); await layoutOk(page, 'fell'); assert.equal(rounds.length, 3, 'a fall does not end the round');
-            await page.locator('#card .cta').click(); await drag(page, 0, -1, 2, 0); assert.equal((await state(page)).bars.split(';').length, 4, 'the other side is built too');
+            assert.equal(await page.locator('#coach .g9kh').count(), 0, 'one fall is only explained');
+            await page.locator('#card .cta').click(); await page.locator('#bRun').click(); await page.waitForSelector('#card .row', { timeout: 15000 }); await page.waitForSelector('#coach .g9kh'); await layoutOk(page, 'Chip helps');
+            assert.ok(await page.evaluate(() => { const a = document.querySelector('#coach .g9kh').getBoundingClientRect(), b = document.getElementById('card').getBoundingClientRect(); return a.left >= 0 && a.right <= innerWidth && a.top >= 0 && (a.bottom <= b.top + 1 || a.right <= b.left + 1); }), 'Chip does not cover the page');
+            await page.locator('#card .cta').click(); await page.locator('#coach .g9kh-x').click(); await drag(page, 0, -1, 2, 0); assert.equal((await state(page)).bars.split(';').length, 4, 'the other side is built too');
             const mid = await page.evaluate(() => BridgeGame.point(1, -0.5)); await page.mouse.click(...mid); await layoutOk(page, 'a bar'); await page.locator('.pop .del').click(); assert.equal((await state(page)).cost, 80); await page.locator('#bUndo').click(); assert.equal((await state(page)).cost, 124);
             // two taps do the same as a drag
             await page.locator('#bUndo').click(); for (const p of [[0, -1], [2, 0]]) await page.mouse.click(...await page.evaluate((q) => BridgeGame.point(...q), p)); assert.equal((await state(page)).cost, 124);
@@ -56,5 +60,22 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: buildin
             await page.reload(); for (const n of [9, 13, 15]) { await page.locator('.cell').nth(n - 1).click(); await layoutOk(page, `level ${n}`); await page.locator('#bHome').click(); }
             assert.deepEqual(errors, []); assert.deepEqual(outside, []); assert.equal(rounds.filter((r) => r === 'start').length, 6); await ctx.close();
         }));
+    } finally { await browser.close(); }
+});
+
+for (const engine of ENGINES) test(`${engine}: on the play page the old progress comes along and stays with the player`, async () => {
+    const browser = await launch(engine);
+    try {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'vi-VN' }), page = await ctx.newPage(), errors = [];
+        page.on('pageerror', (e) => { if (!cutByNavigation(e.message, { api: /player\/(register|sync)/ })) errors.push(e.message); }); await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        await page.addInitScript((d) => { if (location.pathname.includes('/g/') && !localStorage.getItem('seeded')) { localStorage.setItem('seeded', '1'); localStorage.setItem('g9k_bridge_builder', d); } }, JSON.stringify({ v: 1, at: 3, tips: {}, lv: { plank: { s: 3, p: 829, c: 40, d: 'r0,0,2,0' }, strut: { s: 2, p: 700, c: 150, d: '' } } }));
+        const play = async () => { await page.goto(BASE + '/play/g9k-bridge-builder', { waitUntil: 'load' }); let f; for (let i = 0; i < 80 && !(f = page.frames().find((x) => x.url().includes('/g/'))); i++) await page.waitForTimeout(250); await f.waitForFunction(() => window.BridgeGame); return f; };
+        let g = await play(); assert.match(await g.textContent('.menu .cta'), /màn 3/, 'the old localStorage came along');
+        await g.locator('.cell').nth(2).dispatchEvent('click'); await g.evaluate(() => { const b = BridgeLevels[2]; document.getElementById('bPlan').click(); return b.id; });
+        await g.evaluate(() => document.getElementById('bRun').click()); await g.waitForSelector('#card .row', { state: 'attached', timeout: 20000 }); await page.waitForTimeout(1300);
+        await g.evaluate(() => localStorage.removeItem('g9k_bridge_builder'));
+        g = await play(); assert.match(await g.textContent('.menu .cta'), /màn 3/, 'kept by Game9K now, not by the game'); assert.equal(await g.locator('.cell i svg.on').count(), 5);
+        await g.locator('#bBook').dispatchEvent('click'); await g.locator('.tabs button').nth(2).dispatchEvent('click'); assert.equal(await g.locator('[data-note="square-leans"]').count(), 1, 'the notebook came back too');
+        assert.deepEqual(errors, []); await ctx.close();
     } finally { await browser.close(); }
 });

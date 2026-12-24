@@ -1,6 +1,6 @@
 # 112 · Chip Bắc Cầu
 
-Trạng thái (23/12/2026): xong phần game trên nhánh `claude/edu-game-bridge-builder`, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**.
+Trạng thái (24/12/2026): đã vào main (#375). Chip gợi ý và bản lưu theo tài khoản nối ở PR sau đó. Migration `20261223171500_own_game_bridge_builder` do phiên điều phối áp.
 
 | | |
 | --- | --- |
@@ -71,14 +71,13 @@ Lọc `src/data/playcombo-games.json` theo "bridge" và "xây cầu", đọc mô
 - `core.js`: mỗi thanh là một lò xo cứng, 1.200 bước mỗi giây, không số ngẫu nhiên. Cùng một cầu luôn cho cùng kết quả. Test so với lời giải tĩnh học, lệch dưới 2%.
 - `levels.js`: màn và một lời giải mẫu. Test chạy mọi lời giải mẫu, chứng minh màn nào cũng có cách đạt ba sao, và chỉ lát đường thì không màn nào (trừ màn 1) qua được.
 - Mỗi lần mở một màn là một lượt: `round_start` khi mở, `round_end(điểm)` khi xe qua. Cầu gãy không kết thúc lượt. Rời màn giữa chừng thì `round_end()` không điểm.
-- **Lưu:** một đối tượng JSON ở `localStorage`, khoá `g9k_bridge_builder`: `{ v, at, lv: { <màn>: { s, p, c, d } }, tips }`. Sẵn sàng nối vào `G9K.save/load` khi vào main.
+- **Lưu:** `G9K.load/save` ([tài liệu 100](100-ban-luu-toan-cuc.md)), một đối tượng `{ v, at, lv: { <màn>: { s, p, c, d } }, tips }`, `progress` là tổng số sao. Bản cũ ở `localStorage` (khoá `g9k_bridge_builder`) được nhận vào một lần. `Bridge.tidy()` kiểm mọi bản đọc lên.
+- **Chip gợi ý:** `chip-coach.js` ([tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md)). Gãy lần đầu thì thẻ kết quả nói lý do. Gãy lần hai cùng kiểu, hoặc 45 giây không xây gì mà còn chỗ nối chưa ai giữ, thì Chip hỏi một câu gợi mở. Nút bật/tắt nằm ở tab "Chip mách".
 - Tự dừng khi chuyển tab.
 
 ## 5. Còn chờ
 
-- **PR #364** (Chip gợi ý, sổ chung) chưa vào main. `notes.js` đã theo đúng mẫu, game đã gọi `G9K.learn(id)` nếu có. Khi #364 vào: nạp `chip-coach.js` và chạy `node --import tsx tools/learn/build-notes.mts`. Hiện sổ trong game đã có tab "Chip mách", và lần gãy thứ hai cùng kiểu thì Chip đổi sang câu gợi mở.
-- **`G9K.save/load`** chưa vào main.
-- Môn **Vật lý** (`physics`, `/games/education/physics`) mở trong PR này, với `g9k-bridge-builder` và `g9k-light-city`.
+- Môn **Vật lý** (`/games/education/physics`) đã mở, với `g9k-bridge-builder` và `g9k-light-city`.
 - Chưa có chế độ hai người.
 
 ## 6. Cổng 2: tự chấm
