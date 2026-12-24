@@ -242,7 +242,7 @@ const pt: Catalogue = {
     "roadmap.statusInProgress":
         "Em andamento",
     "roadmap.statusPlanned":
-        "Planejado",
+        "Em breve",
     "roadmap.categoryMajor":
         "Maior",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const pt: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "Sistema de denúncias de críticas e perfis",
     "roadmap.item.2.0.0.features.5":
-        "Novos métodos de entrada: Discord e Steam",
+        "Novo método de entrada: Discord",
     "roadmap.item.2.0.0.features.6":
         "Perfil com biografia e definições de privacidade",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const pt: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Lançamento da comparação de preços em tempo real",
     "roadmap.item.1.0.0.description":
-        "Versão oficial com comparação de preços em tempo real e melhorias claras na experiência.",
+        "Versão oficial com comparação de preços em tempo real e melhorias na experiência. A comparação de preços já foi descontinuada.",
     "roadmap.item.1.0.0.features.1":
         "Sistema de comparação de preços em tempo real",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const pt: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Resumos semanais e anuais com cartão para compartilhar",
     "roadmap.item.4.0.0.features.7":
-        "Login com Zalo; o progresso de convidado é mantido",
+        "O progresso de convidado é mantido ao entrar",
     "roadmap.item.4.0.0.features.8":
         "Evento de Natal 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const pt: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Aberto para estúdios de jogos",
     "roadmap.item.5.0.0.description":
-        "Estúdios vietnamitas enviam jogos de graça e veem os números dos jogadores; um plano Plus para quem quiser apoiar.",
+        "Estúdios do Vietnã e de outros países enviam jogos de graça e veem os números dos jogadores. Uma parte já funciona, outra ainda está sendo feita.",
     "roadmap.item.5.0.0.features.1":
         "Portal de estúdios: envio grátis, ainda sem divisão de receita (dito nos termos)",
     "roadmap.item.5.0.0.features.2":
         "Painel para estúdios e teste suave antes de ir para a vitrine",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: financiamento de estúdios por marcos",
+        "Launchpad: estúdios publicam um plano por marcos para cada versão e os jogadores acompanham. Ainda não recebemos dinheiro",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: sem anúncios e histórico completo",
-    "roadmap.item.5.0.0.features.5":
         "Lembretes push do desafio diário (opcional)",
+    "roadmap.item.5.0.0.features.5":
+        "Jogar com um amigo por link no jogo do limpa-neve, para adultos com login",
     "roadmap.item.5.0.0.improvements.1":
-        "Salas para jogar junto por link, após análise jurídica",
+        "Salas para jogar junto por link em mais jogos, após análise jurídica",
     "roadmap.item.6.0.0.title":
         "Fase 3 · Game9K para empresas",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const pt: Catalogue = {
         "Wiki do Game9K",
     "wiki.readOn":
         "Ler na wiki",
+    "roadmap.datesNote":
+        "As datas são metas, não promessas. O que ainda não existe aparece como “Em breve”.",
+    "roadmap.lineLive":
+        "Já disponível",
+    "roadmap.lineRetired":
+        "Descontinuado",
+    "roadmap.item.5.0.0.features.6":
+        "Login com Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Receber apoio para estúdios no Launchpad, por um provedor de pagamento licenciado",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus opcional: salas maiores, torneios, enfeites. Ainda sem data e sem pagar para vencer",
 };
 
 export default pt;

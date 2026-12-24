@@ -121,13 +121,15 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             }
             try {
                 const outcome = await withIdentityLock(() => reconcileIdentity(sessionUserId));
+                // Before the check below: linking tells every tab, this one too, which starts this effect again and
+                // cancels this run. The next run finds the device linked already and has nothing to say.
+                if (outcome.savedRounds !== undefined) {
+                    setSignInSummary({ merged: outcome.merged, rounds: outcome.savedRounds });
+                    if (outcome.merged) setMergedOnSignIn(true);
+                }
                 if (cancelled) return;
                 gate.set(outcome.identity);
                 setIdentity(outcome.identity);
-                if (outcome.merged) setMergedOnSignIn(true);
-                if (outcome.savedRounds !== undefined) {
-                    setSignInSummary({ merged: outcome.merged, rounds: outcome.savedRounds });
-                }
                 if (outcome.progress) setProgress((prev) => keepStats(prev, outcome.progress!));
                 if (outcome.identity.kind === 'guest') await migrateLegacyStorage(outcome.identity.playerId);
                 // Send what is waiting first, so the numbers below include it (and a new guest is known
