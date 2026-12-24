@@ -27,7 +27,7 @@ On a cold day your face glows pink after running around, because more blood is f
         },
     },
     gameIds: ['g9k-heart-beat'],
-    related: ['glossary/red-blood-cell', 'glossary/cell'],
+    related: ['life/heart', 'glossary/red-blood-cell', 'glossary/cell'],
     newsSlugs: ['heart-beat-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e: 20.1 Structure and Function of Blood Vessels', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels', accessed: '2026-12-24' },

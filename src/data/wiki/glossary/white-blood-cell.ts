@@ -28,7 +28,7 @@ You scrape your knee and the skin around it turns a little red and swollen. Whit
         },
     },
     gameIds: ['g9k-immune-team', 'g9k-cell-patrol'],
-    related: ['glossary/antibody', 'glossary/bacteria', 'glossary/virus', 'glossary/red-blood-cell'],
+    related: ['life/immune-system', 'glossary/antibody', 'glossary/bacteria', 'glossary/virus', 'glossary/red-blood-cell'],
     newsSlugs: ['immune-team-guide', 'cell-patrol-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e: 18.4 Leukocytes and Platelets', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets', accessed: '2026-12-24' },
