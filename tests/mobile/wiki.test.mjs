@@ -26,7 +26,8 @@ for (const engine of ENGINES) {
                 const { page, context, errors } = await phonePage(browser, phone);
                 for (const at of ['/wiki', '/wiki/space', GAME_PAGE, '/en/wiki/space/moon']) {
                     assert.equal((await open(page, at))?.status(), 200, at);
-                    assert.equal(await page.locator('h1').count(), 1, at);
+                    // Visible ones: on a busy machine React may keep the server's hidden copy of any page for a moment (app/[lang]/loading.tsx).
+                    assert.equal(await page.locator('h1:visible').count(), 1, at);
                     assert.ok((await sideways(page)) <= 1, `${phone.name}: ${at} scrolls sideways`);
                     assert.deepEqual(await small(page), [], `${phone.name}: ${at} targets`);
                 }
@@ -152,7 +153,7 @@ for (const engine of ENGINES) {
 }
 
 test('laptop: the facts stand open in the side column; "Trang ngẫu nhiên" opens a wiki page', async () => {
-    const browser = await launch('chromium');
+    const browser = await launch(ENGINES[0]);
     try {
         const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'vi-VN' });
         const page = await context.newPage();

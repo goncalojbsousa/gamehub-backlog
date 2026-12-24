@@ -242,7 +242,7 @@ const en: Catalogue = {
     "roadmap.statusInProgress":
         "In Progress",
     "roadmap.statusPlanned":
-        "Planned",
+        "Coming soon",
     "roadmap.categoryMajor":
         "Major",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const en: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "User reporting system for reviews and profiles",
     "roadmap.item.2.0.0.features.5":
-        "New authentication methods: Discord and Steam integration",
+        "New sign-in method: Discord",
     "roadmap.item.2.0.0.features.6":
         "Enhanced user profile system with biography and privacy settings",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const en: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Real-time Price Comparison Release",
     "roadmap.item.1.0.0.description":
-        "Official release featuring real-time price comparison and significant user experience improvements.",
+        "Official release with real-time price comparison and user experience improvements. Price comparison has since been retired.",
     "roadmap.item.1.0.0.features.1":
         "Real-time price comparison system",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const en: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Weekly and yearly recaps with a card to share",
     "roadmap.item.4.0.0.features.7":
-        "Zalo sign-in; guest progress is kept when you sign in",
+        "Guest progress is kept when you sign in",
     "roadmap.item.4.0.0.features.8":
         "Christmas 2026 event",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const en: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Phase 2 · Open to game studios",
     "roadmap.item.5.0.0.description":
-        "Vietnamese studios submit games for free and see their player numbers; a Plus plan for players who want to support.",
+        "Studios in Vietnam and abroad submit games for free and see their player numbers. Part of this is live, part is still being built.",
     "roadmap.item.5.0.0.features.1":
         "Studio portal: free game submission, no revenue share yet (stated in the terms)",
     "roadmap.item.5.0.0.features.2":
         "Studio dashboard and a soft test before going on the shelf",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: studio funding released by milestones",
+        "Launchpad: studios publish a milestone plan for each version and players follow it. No money is taken yet",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: no ads and full history",
-    "roadmap.item.5.0.0.features.5":
         "Push reminders for the daily challenge (opt-in)",
+    "roadmap.item.5.0.0.features.5":
+        "Play with a friend by link in the snow plow game, for signed-in adults",
     "roadmap.item.5.0.0.improvements.1":
-        "Play-together rooms by link, once legal review is done",
+        "Play-together rooms by link in more games, once legal review is done",
     "roadmap.item.6.0.0.title":
         "Phase 3 · Game9K for business",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const en: Catalogue = {
         "Game9K Wiki",
     "wiki.readOn":
         "Read on the Wiki",
+    "roadmap.datesNote":
+        "Dates are targets, not promises. Anything that is not here yet is marked “Coming soon”.",
+    "roadmap.lineLive":
+        "Live now",
+    "roadmap.lineRetired":
+        "Retired",
+    "roadmap.item.5.0.0.features.6":
+        "Sign in with Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Taking support for studios on Launchpad, through a licensed payment provider",
+    "roadmap.item.5.0.0.features.8":
+        "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
 };
 
 export default en;

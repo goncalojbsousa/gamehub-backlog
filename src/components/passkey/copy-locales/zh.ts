@@ -1,0 +1,38 @@
+import type { PasskeyCopy } from '../copy';
+
+const zh: PasskeyCopy = {
+    signIn: '使用通行密钥登录',
+    signInHint: '适用于已在设置中添加通行密钥的成年人。',
+    title: '通行密钥',
+    intro: '通过解锁设备来登录：指纹、面容或 PIN 码。您的指纹和面容绝不会离开您的设备；Game9K 不会接收也不会保存。',
+    add: '为此设备添加通行密钥',
+    adding: '正在等待您的设备…',
+    added: '通行密钥已添加。下次请选择“使用通行密钥登录”。',
+    empty: '您还没有通行密钥。',
+    lost: '设备丢失了？用您最初的方式登录（例如 Google），然后在这里移除那台设备的通行密钥。',
+    remove: '移除',
+    removeAsk: '要移除此通行密钥吗？那台设备将无法再用它登录。',
+    removeYes: '移除通行密钥',
+    cancel: '取消',
+    removed: '通行密钥已移除。您也可以在设备的密码管理器中将其删除。',
+    addedOn: '添加于 {date}',
+    usedOn: '上次使用 {date}',
+    synced: '在您的设备间同步',
+    otherDevice: '其他设备',
+    recentText: '要添加通行密钥，请先确认是您本人：在添加前 10 分钟内重新登录。',
+    recentPasskey: '用通行密钥确认',
+    recentAgain: '退出并重新登录',
+    needsBirthYear: '请先填写出生年份，然后即可添加通行密钥。',
+    tooMany: '此账号已有 10 个通行密钥。请先移除一个再添加。',
+    exists: '此设备已有您账号的通行密钥。',
+    unsupported: '此浏览器暂时无法使用通行密钥。请用 Safari 或 Chrome 打开 game9k.com。',
+    cancelled: '未完成：提示已关闭，或此设备还没有通行密钥。',
+    signInFailed: '无法用此通行密钥登录。请重试或选择其他方式。',
+    failed: '操作未成功，请重试。',
+    inviteTitle: '下次更快登录？',
+    inviteText: '添加通行密钥，解锁设备即可登录，无需密码。',
+    inviteYes: '添加通行密钥',
+    inviteNo: '以后再说',
+};
+
+export default zh;

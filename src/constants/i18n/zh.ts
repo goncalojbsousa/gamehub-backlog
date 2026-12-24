@@ -242,7 +242,7 @@ const zh: Catalogue = {
     "roadmap.statusInProgress":
         "进行中",
     "roadmap.statusPlanned":
-        "计划中",
+        "即将推出",
     "roadmap.categoryMajor":
         "主要",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const zh: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "针对评价与个人资料的举报系统",
     "roadmap.item.2.0.0.features.5":
-        "新增登录方式：Discord 与 Steam",
+        "新增登录方式：Discord",
     "roadmap.item.2.0.0.features.6":
         "个人资料支持简介与隐私设置",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const zh: Catalogue = {
     "roadmap.item.1.0.0.title":
         "实时价格比较发布",
     "roadmap.item.1.0.0.description":
-        "正式版本，带来实时价格比较与显著的体验改进。",
+        "正式版本，带来实时价格比较与体验改进。价格比较功能现已停用。",
     "roadmap.item.1.0.0.features.1":
         "实时价格比较系统",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const zh: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "每周和年度总结，附可分享卡片",
     "roadmap.item.4.0.0.features.7":
-        "Zalo 登录；登录后保留游客进度",
+        "登录后保留游客进度",
     "roadmap.item.4.0.0.features.8":
         "2026 圣诞活动",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const zh: Catalogue = {
     "roadmap.item.5.0.0.title":
         "第二阶段 · 向游戏工作室开放",
     "roadmap.item.5.0.0.description":
-        "越南游戏工作室免费提交游戏并查看玩家数据；为愿意支持的玩家提供 Plus 方案。",
+        "越南和各国工作室可免费提交游戏并查看玩家数据。部分功能已上线，部分仍在开发。",
     "roadmap.item.5.0.0.features.1":
         "工作室入口：免费提交游戏，暂不分成（条款中已写明）",
     "roadmap.item.5.0.0.features.2":
         "工作室数据面板和上架前的软测试",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad：按里程碑拨款支持工作室",
+        "Launchpad：工作室按里程碑公布每个版本的计划，玩家可以关注。目前不收款",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus：去广告并保留完整历史",
-    "roadmap.item.5.0.0.features.5":
         "每日挑战推送提醒（可选开启）",
+    "roadmap.item.5.0.0.features.5":
+        "在铲雪车游戏中通过链接与朋友同玩，限已登录的成年人",
     "roadmap.item.5.0.0.improvements.1":
-        "法律审核完成后推出链接组队房间",
+        "法律审核完成后，在更多游戏中推出链接组队房间",
     "roadmap.item.6.0.0.title":
         "第三阶段 · 企业版 Game9K",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const zh: Catalogue = {
         "Game9K 百科",
     "wiki.readOn":
         "在百科中阅读",
+    "roadmap.datesNote":
+        "日期是目标，不是承诺。尚未上线的内容标为“即将推出”。",
+    "roadmap.lineLive":
+        "已上线",
+    "roadmap.lineRetired":
+        "已停用",
+    "roadmap.item.5.0.0.features.6":
+        "Zalo 登录",
+    "roadmap.item.5.0.0.features.7":
+        "在 Launchpad 通过持牌支付机构接受对工作室的支持",
+    "roadmap.item.5.0.0.features.8":
+        "可选的 Game9K Plus：更大的房间、比赛、装饰。日期未定，不能花钱买胜利",
 };
 
 export default zh;

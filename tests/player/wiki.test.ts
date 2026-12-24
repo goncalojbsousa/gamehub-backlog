@@ -132,6 +132,18 @@ test('"Chip giải thích": the first mention of a glossary word, longest name f
     assert.deepEqual(found('Phản ứng hoá học là gì? Phản ứng hoá học!', ['Hoá học', 'Phản ứng hoá học']), ['Phản ứng hoá học']);
     assert.deepEqual(found('[quỹ đạo](/wiki/a/b) `quỹ đạo` quỹ đạo', ['Quỹ đạo']), ['quỹ đạo']);
     assert.deepEqual(found('Genetic cells and viruses', ['Gene', 'Cell', 'Virus'], 'en'), ['cells', 'viruses']);
+    // Other names lead to the same card; once per page whichever name comes first.
+    const gravity = { ...term('Trọng lực'), also: ['lực hấp dẫn', 'lực hút Trái Đất'] };
+    const names = JSON.stringify(linkTerms(parseMarkdown('Lực hút Trái Đất, lực hấp dẫn, trọng lực.'), [gravity], 'vi'));
+    assert.deepEqual([...names.matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]), ['Lực hút Trái Đất']);
+    // An everyday word is left alone; its more exact name is not.
+    const loop = { ...term('Loop'), common: true, also: ['program loop'] };
+    const spots = (list: Parameters<typeof linkTerms>[1]) => [...JSON.stringify(linkTerms(parseMarkdown('Run a loop. A program loop repeats.'), list, 'en')).matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(spots([loop]), ['program loop']);
+    assert.deepEqual(spots([{ ...loop, also: [] }]), []);
+    for (const p of WIKI) if (p.commonTitle) assert.equal(p.category, 'glossary', `${wikiKey(p)}: commonTitle is for the glossary`);
+    const also = termsFor(findWiki('world', 'chip')!, 'vi').find((t) => t.href === '/wiki/glossary/gravity');
+    assert.ok(also?.also?.includes('lực hấp dẫn'), 'read from the info box');
     for (const p of WIKI) {
         const terms = termsFor(p, 'vi');
         assert.ok(terms.every((t) => t.href !== wikiPath(p) && t.title !== p.text.vi.title), wikiKey(p));

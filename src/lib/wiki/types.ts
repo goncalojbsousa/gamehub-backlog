@@ -37,6 +37,11 @@ export interface WikiPage {
     sources: WikiSource[];
     /** YYYY-MM-DD */
     updated: string;
+    /**
+     * Glossary only: the languages in which the title is also an everyday word ("Loop", "Reflex"). Other pages then do
+     * not underline it by themselves; names under "Cách gọi khác" / "Also called" still are.
+     */
+    commonTitle?: WikiLang[];
     /** Leave empty: only a real reviewer may fill this in. */
     reviewedBy?: string;
 }
