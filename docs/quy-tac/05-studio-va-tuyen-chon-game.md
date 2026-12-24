@@ -9,7 +9,7 @@ Chi tiết:
 
 1. **Đèn xanh thể loại:** chỉ làm thể loại có số liệu cho thấy người chơi muốn nhất.
 2. **Giao diện** đẹp ngang hoặc hơn game top cùng thể loại trên Poki/CrazyGames.
-3. **Giấy phép:** chỉ MIT, Apache-2.0, BSD, zlib, CC0 cho cả mã lẫn ảnh/tiếng. GPL/LGPL/AGPL/MPL hoặc "không rõ nguồn ảnh" là **trượt**. Không dùng thương hiệu của công ty khác (Google, Waymo…) khi chưa có quyền.
+3. **Giấy phép:** chỉ MIT, Apache-2.0, BSD, zlib, ISC, CC0 cho cả mã lẫn ảnh/tiếng. Dữ liệu (bản đồ, số liệu) nhận thêm loại thuộc phạm vi công cộng (public domain) có nguồn rõ ràng; ghi nguồn trong tài liệu game (chủ dự án duyệt 23/12/2026). GPL/LGPL/AGPL/MPL hoặc "không rõ nguồn ảnh" là **trượt**. Không dùng thương hiệu của công ty khác (Google, Waymo…) khi chưa có quyền.
 4. **Kỹ thuật:** nhẹ, chạy trên điện thoại (có điều khiển cảm ứng), có tiếng Việt, gọi SDK `public/g/g9k.js`.
 5. **Chấm sau khi ra mắt** bằng số liệu thật; không đạt thì gỡ.
 
