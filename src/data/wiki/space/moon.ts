@@ -28,6 +28,7 @@ Những vùng tối ta thấy bằng mắt thường gọi là "biển", nhưng 
 ## Con người trên Mặt Trăng
 
 - **Năm 1969**, Neil Armstrong và Buzz Aldrin bước xuống từ tàu Apollo 11.
+- Ở đó, trọng lực chỉ bằng khoảng 1/6 trên Trái Đất. Vì vậy trong phim quay lại, các phi hành gia bước đi như đang nhún nhảy.
 - Các chuyến Apollo mang về tổng cộng 382 kg đá và đất. Tới nay chúng vẫn được nghiên cứu.
 - **Tháng 4/2026**, tàu Artemis II đưa bốn phi hành gia bay vòng qua Mặt Trăng rồi về, lần đầu sau hơn 50 năm.
 
@@ -72,6 +73,7 @@ The dark patches we see are called "seas", but they hold no water. They are basi
 ## People on the Moon
 
 - **In 1969** Neil Armstrong and Buzz Aldrin stepped out of Apollo 11.
+- Gravity there is only about 1/6 of Earth’s, which is why the astronauts seem to bounce along in the films.
 - The Apollo missions brought home 382 kg of rock and soil. Scientists still study them today.
 - **In April 2026** Artemis II carried four astronauts around the Moon and back, the first such trip in more than 50 years.
 
