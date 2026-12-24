@@ -104,7 +104,7 @@ In Chip Visits a Leaf Cell you build a leaf cell from the inside, then divide it
         },
     },
     gameIds: ['g9k-leaf-cell', 'g9k-pond-drop'],
-    related: ['life/photosynthesis', 'life/mitochondrion', 'life/bacteria', 'life/virus'],
+    related: ['life/photosynthesis', 'life/mitochondrion', 'life/bacteria', 'life/virus', 'glossary/cell', 'glossary/ribosome'],
     newsSlugs: ['leaf-cell-guide'],
     sources: [
         { title: 'OpenStax Biology 2e, 4.2 Prokaryotic Cells', url: 'https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells', accessed: '2026-12-24' },

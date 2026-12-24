@@ -90,7 +90,7 @@ Chip in Tune with the Heartbeat lets you set the heart rate and breathing for re
         },
     },
     gameIds: ['g9k-heart-beat'],
-    related: ['life/red-blood-cell', 'life/neuron', 'life/immune-system'],
+    related: ['life/red-blood-cell', 'life/neuron', 'life/immune-system', 'glossary/capillary'],
     newsSlugs: ['heart-beat-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e, 19.1 Heart Anatomy', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy', accessed: '2026-12-24' },

@@ -88,7 +88,7 @@ In Chip in Tune with the Heartbeat, red blood cells bring oxygen to six organs. 
         },
     },
     gameIds: ['g9k-heart-beat', 'g9k-chip-runner'],
-    related: ['life/heart', 'life/immune-system', 'life/cell'],
+    related: ['life/heart', 'life/immune-system', 'life/cell', 'glossary/red-blood-cell', 'glossary/capillary'],
     newsSlugs: ['heart-beat-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e, 18.3 Erythrocytes', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes', accessed: '2026-12-24' },

@@ -81,7 +81,7 @@ Before each parade, Game9K announces the week. Your group drags the time slider 
             },
         },
     },
-    related: ['space/opposition', 'space/orbit', 'space/astronomical-unit', 'space/jupiter'],
+    related: ['space/opposition', 'space/orbit', 'space/astronomical-unit', 'space/jupiter', 'glossary/planet'],
     sources: [
         { title: 'NASA · Planetary Alignments and Planet Parades', url: 'https://science.nasa.gov/solar-system/skywatching/planetary-alignments-and-planet-parades/', accessed: '2026-12-24' },
         { title: 'NASA · Orbits and Kepler’s Laws', url: 'https://science.nasa.gov/solar-system/orbits-and-keplers-laws/', accessed: '2026-12-24' },

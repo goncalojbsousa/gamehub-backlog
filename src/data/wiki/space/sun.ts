@@ -92,7 +92,7 @@ NASA’s Parker Solar Probe became the first spacecraft to fly through the coron
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/earth', 'space/solar-eclipse', 'space/gravity', 'space/astronomical-unit', 'space/light-year'],
+    related: ['space/earth', 'space/solar-eclipse', 'space/gravity', 'space/astronomical-unit', 'space/light-year', 'glossary/astronomical-unit'],
     sources: [
         { title: 'NASA NSSDCA · Sun Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Sun: Facts', url: 'https://science.nasa.gov/sun/facts/', accessed: '2026-12-24' },

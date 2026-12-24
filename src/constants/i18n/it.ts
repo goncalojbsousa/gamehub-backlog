@@ -6806,6 +6806,8 @@ const it: Catalogue = {
         "Un consiglio da Chip: non guardare mai direttamente il Sole, neanche quando è in parte coperto. Usa occhiali da eclissi conformi alla norma ISO 12312-2, oppure guarda la sua immagine proiettata su un foglio attraverso un forellino. Occhiali da sole, pellicola fotografica e vetro affumicato non sono sicuri. I bambini guardano insieme a un adulto.",
     "astro.eyes.short":
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip incrocia le varietà di riso",
 };
 
 export default it;

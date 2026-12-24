@@ -53,6 +53,7 @@ const APPROVED = new Set(
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pin coast ground fine places
     pea garden scene
+    breeder
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
@@ -82,6 +83,7 @@ const EXCEPTIONS: Record<string, string> = {
     v: 'Internal cached list route /games/v/…, reached by a rewrite of /games?…, never shown in the address bar.',
     exo: 'Exoplanets folder (public/planets/exo/), the usual short form in astronomy.',
     og: 'Open Graph, a web standard name (og-default.jpg).',
+    'llms.txt': 'The file name of the llmstxt.org format, for AI search.',
     sw: 'Service worker file name, sw.js.',
     wasm: 'WebAssembly, a web standard name (chess-wasm.js and its chess-engine.wasm, tools/chess-wasm).',
     fx: 'Effects helper public/g/fx.js.',

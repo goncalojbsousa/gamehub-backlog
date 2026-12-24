@@ -23,11 +23,13 @@ Bạn chọn tiếng Anh trên một trang web. Hôm sau quay lại, trang vẫn
 
 You choose English on a website. When you come back the next day it is still in English, because a cookie remembered it.
 `,
+            infobox: { 'Also called': 'browser cookie, web cookie' },
         },
     },
     related: ['glossary/privacy', 'glossary/saved-progress', 'glossary/sign-out'],
     sources: [
         { title: 'MDN Web Docs: Cookie', url: 'https://developer.mozilla.org/en-US/docs/Glossary/cookie', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

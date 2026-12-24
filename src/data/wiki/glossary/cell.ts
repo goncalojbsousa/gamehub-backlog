@@ -23,6 +23,7 @@ Bóc lớp vỏ mỏng của củ hành rồi soi kính hiển vi, bạn sẽ th
 
 Peel the thin skin from a layer of onion and put it under a microscope: you will see cells lying side by side like bricks.
 `,
+            infobox: { 'Also called': 'living cell' },
         },
     },
     gameIds: ['g9k-leaf-cell'],
@@ -31,5 +32,6 @@ Peel the thin skin from a layer of onion and put it under a microscope: you will
     sources: [
         { title: 'OpenStax Biology 2e: 4.3 Eukaryotic Cells', url: 'https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;
