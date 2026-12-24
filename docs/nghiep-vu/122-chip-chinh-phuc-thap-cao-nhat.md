@@ -72,16 +72,18 @@ Lọc 2.177 mục trong `playcombo-games.json` theo tên có chữ tháp, xây, 
 
 ## 5. Cổng 2: tự chấm giao diện
 
-So với **Pocket Tower** ([CrazyGames](https://www.crazygames.com/game/pocket-tower-rtr), xây và quản lý nhà chọc trời, 8,1 điểm). Mạng của phiên không mở được game đó, nên **chỉ so với ảnh bìa và lời giới thiệu**. Ảnh bìa của họ không chép vào kho vì không có quyền.
+So với **Pocket Tower** ([CrazyGames](https://www.crazygames.com/game/pocket-tower-rtr), xây và quản lý nhà chọc trời, 8,1 điểm). Tôi đã mở game và chơi khoảng hai phút đầu phần hướng dẫn, chưa chơi sâu hơn (24/12/2026). Ảnh của họ không chép vào kho vì không có quyền.
 
-| Tiêu chí | Nhận xét |
-| --- | --- |
-| Hình ảnh | Ảnh bìa Pocket Tower vẽ tay nhiều chi tiết, có nhân vật, tương đương tranh minh hoạ. Game này vẽ phẳng bằng code, sáu cảnh cùng bảng màu: gọn và nhất quán, nhưng **ít chi tiết hơn ảnh bìa đó** |
-| Phút đầu | Chặng 1 chỉ có một nút giữ và một vùng xanh. Chưa so được với Pocket Tower |
-| Độ nảy | Khoan rung, đất văng, tháp mọc lên sau từng chặng, đèn đêm và pháo giấy lúc xong. Chưa so được |
-| Điện thoại | Vừa ở 390×844, 320×568 và cầm ngang 844×390, đủ 12 ngôn ngữ, nút từ 44 px |
+| Tiêu chí | Pocket Tower | Game này | Nhận xét |
+| --- | --- | --- | --- |
+| Chi tiết hình | Mỗi tầng là một căn phòng vẽ tay, có đồ đạc và người đi lại | Vẽ phẳng bằng code, tháp nhìn từ xa, chỉ có Chip | **Kém hơn** |
+| Phút đầu | Có mũi tên lớn chỉ đúng nút cần bấm ở từng bước | Một câu nhắc của Chip và một nút lớn, không có mũi tên | **Kém hơn một chút**, rõ nhất ở chặng 3 có nhiều nút |
+| Đa dạng cảnh | Hai phút đầu chỉ có một cảnh toà nhà | Sáu cảnh khác nhau, từ dưới đất lên đỉnh, ngày và đêm | **Hơn**, xét trong phần đã xem |
+| Dùng màn hình máy tính | Một cột hẹp ở giữa, hai bên là nền trống | Cảnh phủ kín khung | **Hơn** |
+| Thao tác | Bấm để thu tiền và nhập hàng | Giữ, cân, kéo, chỉnh; kết quả thấy ngay trên tháp | Khác loại, không so được |
+| Quảng cáo, tiền trong game | Có tiền xu và tiền mặt trong game | Không có | |
 
-**Chưa thể kết luận "đẹp ngang hoặc hơn"** khi chưa nhìn thấy game kia lúc đang chơi. Chủ dự án nên mở hai game cạnh nhau rồi quyết.
+**Kết luận: chưa ngang về độ chi tiết và sức sống của hình, hơn về đa dạng cảnh và cách dùng màn hình.** Theo cổng 2 thì chưa thể ghi là đạt trọn. Nếu chủ dự án muốn nâng, hai việc đáng làm nhất là thêm vài chú thợ xây và xe cộ chuyển động trong các cảnh, và thêm mũi tên chỉ thao tác đầu ở mỗi chặng.
 
 Ảnh: [`anh/chip-tallest-tower/`](anh/chip-tallest-tower/). Chụp lại bằng `node tools/games/chip-tallest-tower-shots.mjs`.
 
