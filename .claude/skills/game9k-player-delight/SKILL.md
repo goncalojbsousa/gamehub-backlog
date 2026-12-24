@@ -37,7 +37,7 @@ Mọi trạng thái trống, lỗi, chưa đăng nhập, 404 đều có **một 
 ## Duyệt game kiểu Netflix
 
 - Kho dài thì dùng **hàng vuốt ngang** (`GameRail`), không dùng lưới dài 12 ô mỗi thể loại.
-- Thẻ không chữ trên ảnh; tên game và nhãn thể loại dưới ảnh.
+- Trang chủ và `/play` (chủ dự án 23/12/2026, theo Poki và CrazyGames): ô chỉ là ảnh bìa, không có dòng chữ bên dưới; tên game nằm **trong** ô (`GameTile`). Có chuột: hiện khi rê hoặc focus bàn phím. Màn cảm ứng: luôn hiện, một dòng, ≥ 12px. Tên luôn có trong `aria-label`. `/games`, `/family`, tìm kiếm vẫn dùng thẻ có chữ dưới ảnh (`PlayComboCard`).
 - Trên điện thoại, bỏ điều khiển trùng (dropdown khi đã có hàng chip) để game lên màn hình đầu.
 - Người chơi tìm game theo thể loại, theo "giống game này" và theo số người chơi: mỗi kiểu phải có một lối.
 

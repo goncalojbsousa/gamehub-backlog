@@ -41,7 +41,8 @@ test('need shelves, and "because you played": even when an admin features every 
     const now = new Date('2026-12-23T12:00:00Z');
     const rows = dice.map((gameSlug) => ({ gameSlug, shelf: 'FEATURED', ageRating: 'ALL', primarySkill: 'LOGIC', secondarySkill: null, hasResultSdk: true, updatedAt: now }));
     const signals = { q: new Map(), rounds: new Map(), medianRoundMs: new Map(dice.map((id) => [id, 60_000])) };
-    const all = withGames({ generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(rows, signals, now, '12+') });
+    // Whole shelves, not the first 48: our own games alone now nearly fill one, and a dice game cut off there would not test the filter.
+    const all = withGames({ generatedAt: now.toISOString(), source: 'db', shelves: assembleShelves(rows, signals, now, '12+', [], true) });
     // They do come in, so the filter below has something to take out.
     for (const id of dice) assert.ok(all.games.some((g) => g.id === id), id);
     const home = homeOnly(all);

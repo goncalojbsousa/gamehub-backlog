@@ -23,7 +23,8 @@ export interface Lobby {
 }
 
 const TOP = 10;
-const FEATURED = 6;
+/** Enough to close the home's first grid on the widest screen; phones show six (featured-mosaic.tsx). */
+const FEATURED = 15;
 const MAX_PER_CATEGORY = 2;
 /** The billboard turns through this many of the best games before one comes back. */
 const BILLBOARD_POOL = 60;
@@ -47,7 +48,7 @@ export const OWNER_TOGETHER_IDS = ['checkers-legend', 'chess-master-3d'];
  */
 export const OWN_TOGETHER_IDS = [
     'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-tinh-nham',
-    'g9k-fair-slice', 'g9k-animal-guess', 'g9k-dau-phao-tuyet',
+    'g9k-fair-slice', 'g9k-animal-guess', 'g9k-time-train', 'g9k-dau-phao-tuyet',
     'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol',
     'g9k-music-hall', 'g9k-winter-bells', 'g9k-earth-pin', 'g9k-chip-runner',
     'g9k-orbit-launch',
@@ -90,9 +91,12 @@ export function buildLobby(day: string, hidden: ReadonlySet<string> = new Set(),
     // The tiles turn with the day too, and never repeat the billboard or the top ten.
     const taken = new Set([pick?.id, ...top.map((g) => g.id)]);
     const rest = pool.filter((g) => !taken.has(g.id));
-    const featured = rest.length
-        ? Array.from({ length: Math.min(FEATURED, rest.length) }, (_, i) => rest[(dayNumber * 11 + i * 7) % rest.length]).filter((g, i, all) => all.indexOf(g) === i)
-        : [];
+    const featured: PlayComboGame[] = [];
+    for (let i = 0, at = dayNumber * 11; i < Math.min(FEATURED, rest.length); i++, at += 7) {
+        // Seven may divide the pool's size and come round early: then the next free game.
+        while (featured.includes(rest[at % rest.length])) at++;
+        featured.push(rest[at % rest.length]);
+    }
     const shown = playComboGames.filter((g) => !hidden.has(g.id) && !HOME_EXCLUDED.has(g.id) && age(g) <= parseInt(PROMOTED_AGE, 10));
     // HTMLGames shows its own ad-blocker wall: its games go after the others (stable sort keeps the rest in order).
     const inRow = (category: PlayComboCategoryId) => shown.filter((g) => g.category === category).sort((a, b) => Number(isAdWalledGame(a)) - Number(isAdWalledGame(b)));

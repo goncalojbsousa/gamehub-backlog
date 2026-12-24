@@ -8,11 +8,11 @@
  * Owner 17/12/2026: laid out like the first grid of the page (the big "Xe ủi
  * tuyết" tile): the first game large on the left, two rows of small tiles on
  * its right, so the panel closes without empty space. Phones and tablets show
- * four small tiles, wide screens six; the rest are on /events.
+ * six small tiles or four, laptops eight; the rest are on /events.
  */
 
-import { CreditLine } from '@/src/components/play/credit-line';
 import { GameCover } from '@/src/components/play/game-cover';
+import { GameTile } from '@/src/components/play/game-tile';
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
@@ -24,7 +24,6 @@ import { useSeason } from '@/src/components/season/use-season';
 import { useSeasonNote } from '@/src/components/season/season-hero';
 import { SeasonChip } from '@/src/components/love-season/season-banner';
 import type { ReactNode } from 'react';
-import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 
 /**
  * `initialDay` is the Vietnam day the page was prebuilt for: the row is in the
@@ -52,12 +51,13 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
     const track = (g: PlayComboGame, position: number) =>
         void player?.record({ kind: 'track', name: 'shelf_click', props: { shelf: `season_${event.season}`, gameSlug: g.id, position } });
     const [lead, ...rest] = games;
-    const small = rest.slice(0, 6);
+    const small = rest.slice(0, rest.length >= 8 ? 8 : 6);
+    const wide = small.length === 8;
     const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200';
     return (
         <section
             aria-labelledby={`rail-season-${event.season}`}
-            className={`mb-6 rounded-xl p-4 shadow-lg sm:mb-8 sm:p-6 ${event.season === 'christmas' ? 'bg-gradient-to-br from-[#0b1430] via-[#15204a] to-[#14532d]' : 'bg-gradient-to-br from-[#450a0a] via-[#991b1b] to-[#c2410c]'}`}
+            className={`mb-5 rounded-xl p-4 shadow-lg sm:mb-6 ${event.season === 'christmas' ? 'bg-gradient-to-br from-[#0b1430] via-[#15204a] to-[#14532d]' : 'bg-gradient-to-br from-[#450a0a] via-[#991b1b] to-[#c2410c]'}`}
         >
             <div className="mb-2 flex flex-wrap items-start justify-between gap-x-4 gap-y-2 sm:mb-3">
                 <div className="min-w-0">
@@ -73,8 +73,8 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                 </div>
                 <SeasonChip today={today} />
             </div>
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
-                <li className="col-span-2 row-span-2">
+            <ul className={`grid grid-cols-3 gap-2 sm:grid-cols-4 ${wide ? 'lg:grid-cols-7' : 'lg:grid-cols-5'}`}>
+                <li className={`col-span-3 sm:col-span-2 sm:row-span-2 ${wide ? 'lg:col-span-3' : ''}`}>
                     <Link
                         href={playHref(lead.id, lead.title)}
                         onClick={() => track(lead, 0)}
@@ -106,29 +106,9 @@ function Rail({ event, today, games }: { event: SeasonalEvent; today: string; ga
                     </Link>
                 </li>
                 {small.map((g, i) => (
-                    // Phones and tablets show four tiles, wide screens six: each grid closes without a gap.
-                    <li key={g.id} className={i >= 4 ? 'hidden lg:block' : undefined}>
-                        <Link
-                            {...minorCardAttr(g.url)}
-                            href={playHref(g.id, g.title)}
-                            onClick={() => track(g, i + 1)}
-                            data-snow-tile=""
-                            data-snow-title={gameTitle(g, t)}
-                            className={`group relative block aspect-[8/5] overflow-hidden rounded-xl bg-zinc-800 shadow ${focus}`}
-                        >
-                            <GameCover nameClass="!hidden"
-                                src={cardImageUrl(g.image, 320)}
-                                title={gameTitle(g, t)}
-                                loading="lazy"
-                                decoding="async"
-                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
-                            />
-                            <VerifiedMark slug={g.id} />
-                            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2.5 pb-2 pt-6 text-sm font-semibold text-white">
-                                <span className="line-clamp-1">{gameTitle(g, t)}</span>
-                                <CreditLine game={g} className="font-normal !text-zinc-300" />
-                            </span>
-                        </Link>
+                    // Phones show six, tablets four, laptops eight: each grid closes without a gap.
+                    <li key={g.id} className={i < 4 ? undefined : i < 6 ? 'sm:max-lg:hidden' : 'max-lg:hidden'}>
+                        <GameTile game={g} onOpen={() => track(g, i + 1)} />
                     </li>
                 ))}
             </ul>

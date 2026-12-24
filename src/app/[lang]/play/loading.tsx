@@ -25,7 +25,7 @@ const PlayLoading: React.FC = () => {
     return (
         <main className="min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24 transition-colors duration-200" style={mainStyle}>
             <Navbar />
-            <div className="container mx-auto px-4 lg:px-8 py-8">
+            <div className="mx-auto w-full max-w-[1680px] px-4 py-8 lg:px-6 2xl:px-8">
                 {/* Heading + search row */}
                 <div className="mb-8 animate-pulse">
                     <div className="h-9 w-64 rounded-lg bg-color_main" />
@@ -40,9 +40,9 @@ const PlayLoading: React.FC = () => {
                 {[0, 1, 2].map((i) => (
                     <div key={i} className="mb-10 animate-pulse">
                         <div className="mb-4 h-6 w-40 rounded bg-color_main" />
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                             {Array.from({ length: 6 }).map((_, j) => (
-                                <div key={j} className="h-32 rounded-xl bg-color_main" />
+                                <div key={j} className="aspect-[8/5] rounded-xl bg-color_main" />
                             ))}
                         </div>
                     </div>
