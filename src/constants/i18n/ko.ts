@@ -6804,6 +6804,10 @@ const ko: Catalogue = {
         "인가된 결제 업체를 통한 Launchpad 스튜디오 후원 받기",
     "roadmap.item.5.0.0.features.8":
         "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip의 세계에서 가장 높은 탑 짓기",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip의 척추 디스크 탐구",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip과 배우는 18대 호칭",
     "astro.where.vnPart":

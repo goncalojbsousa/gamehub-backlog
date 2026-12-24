@@ -1,6 +1,6 @@
 # 119 · Chip tập gọi tên gia phả 18 đời
 
-Ngày: 24/12/2026. Trạng thái: đang chờ duyệt PR. Migration **chưa áp** lên Supabase.
+Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt, game vào main bằng PR #420.
 
 | | |
 | --- | --- |
@@ -23,7 +23,7 @@ Cổng 1 chấm **G = 67,75, dưới ngưỡng 70**:
 | Điểm, kỷ lục, Thách bạn (0,20) | 50 | Chỉ có 19 bậc cố định, thuộc rồi là dễ |
 | Làm đẹp trong một đợt (0,15) | 80 | Một cảnh cây, hình đơn giản |
 
-Điểm là đánh giá của người làm, không phải số đo. Chưa xem số liệu của chính Game9K. Nguồn từng con số nằm trong tài liệu 118, đang ở PR #419.
+Điểm là đánh giá của người làm, không phải số đo. Chưa xem số liệu của chính Game9K. Nguồn từng con số nằm trong [tài liệu 118](118-do-18-doi.md).
 
 **Chủ dự án quyết ngày 24/12/2026: vẫn làm game.** Đây là ngoại lệ của cổng 1. Sau 21 ngày lên kệ thì chấm lại theo cổng 5; dưới phân vị 40 sau một lần sửa thì gỡ, như mọi game khác.
 
@@ -39,13 +39,13 @@ Cây có 19 bậc: 9 đời phía trên, bạn ở giữa, 9 đời phía dướ
 
 - **Sai ở chặng:** Chip nói "Cao hơn nữa" hay "Thấp hơn nữa", được thử lại một lần. Sai lần hai thì đèn đúng tự sáng và kể tên.
 - **Không đếm giờ, không phần thưởng ngẫu nhiên.** Đọc xong mới bấm Tiếp.
-- **Điểm:** đúng ngay 100, thêm 20 cho mỗi câu đúng liền trước, nhiều nhất 200; đúng ở lần thử lại 40. Leo hết 48 câu không sai là 9.300 điểm, đó là điểm cao nhất có thể. Nhiều người giỏi sẽ bằng điểm nhau ở mức này.
+- **Điểm:** đúng ngay 100, thêm 20 cho mỗi câu đúng liền trước, nhiều nhất 200; đúng ở lần thử lại 40. Leo hết 48 câu không sai là 9.300 điểm, đó là điểm cao nhất có thể. Người bằng điểm thì **cùng hạng**. Chủ dự án muốn người nhanh hơn xếp trên, nhưng SDK chưa làm được: `G9K.roundEnd()` chỉ gửi một số điểm, và bảng xếp hạng chỉ so điểm (24/12/2026).
 - **Sao:** 3 khi không sai, 2 khi sai tối đa 2 lần, còn lại 1.
 
 ## 3. Nội dung
 
-- Tên lấy đúng như trang Wiki 18 đời (PR #417). Nguồn từng tên và chỗ các sách khác nhau ghi ở trang đó. Nguồn mới đọc qua trích đoạn kết quả tìm kiếm.
-- **Dữ liệu đang nằm hai nơi:** `public/g/chip-family-tree-18/generations.js` và trang Wiki. Sửa tên thì sửa cả hai. Khi cả hai đã vào main thì gộp về một tệp.
+- Tên lấy đúng như trang Wiki 18 đời (`/wiki/world/eighteen-generations`). Nguồn từng tên và chỗ các sách khác nhau ghi ở trang đó. Nguồn mới đọc qua trích đoạn kết quả tìm kiếm.
+- **Tên gọi nằm ở một tệp:** `public/g/chip-family-tree-18/generations.js`. Game đọc thẳng tệp này; các bảng của trang Wiki dựng từ nó qua `src/lib/wiki/generations.ts`. Câu văn quanh bảng, ba mục từ điển và bài đố thì vẫn viết tay, nên sửa tên xong phải đọc lại các chỗ đó.
 - **Chút và chít:** sách không thống nhất. Game xếp chút ở −4, chít ở −5, luôn kèm tên Hán Việt khi hỏi treo đèn, không bao giờ cho hai chữ này vào cùng một câu chọn, và nói rõ có nơi gọi là chít.
 - Ông cố là cụ (+3), ông sơ là kị (+4).
 - **Không hỏi tên ai, không có ô nhập chữ, không nói về thờ cúng.** Hình người tròn, không phân biệt nam nữ. Màn chờ có câu "Ai cũng có cả họ nội lẫn họ ngoại".
