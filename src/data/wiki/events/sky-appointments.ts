@@ -24,7 +24,7 @@ Giờ Việt Nam. Giờ nhật thực và nguyệt thực theo danh mục của 
 | 21/03 | Xuân phân | 03:26 |
 | 21/06 | Hạ chí | 21:10 |
 | 05/07 | Trái Đất xa Mặt Trời nhất | 13:11, sai số tới 4 giờ |
-| 18/07 | Nguyệt thực nửa tối | 23:02 |
+| 18/07 | Nguyệt thực nửa tối | 23:02, mắt thường không nhận ra |
 | 02/08 | [Nhật thực toàn phần](/wiki/events/total-solar-eclipse-2027) | 17:06 |
 | 17/08 | Nguyệt thực nửa tối | 14:13 |
 | 23/09 | Thu phân | 13:02 |
@@ -73,7 +73,7 @@ All times are Vietnam time (UTC+7). Eclipse times follow NASA's catalogue. Game9
 | 21 March | March equinox | 03:26 |
 | 21 June | June solstice | 21:10 |
 | 5 July | Earth farthest from the Sun | 13:11, within 4 hours |
-| 18 July | Penumbral lunar eclipse | 23:02 |
+| 18 July | Penumbral lunar eclipse | 23:02, too faint to notice |
 | 2 August | [Total solar eclipse](/wiki/events/total-solar-eclipse-2027) | 17:06 |
 | 17 August | Penumbral lunar eclipse | 14:13 |
 | 23 September | September equinox | 13:02 |
