@@ -1,6 +1,6 @@
 'use client';
 
-/** On a group page: the passports its members posted (doc 138). Drawn only when there is one, or while the year is celebrated. */
+/** On a group page: the passports its members posted (doc 136). Drawn only when there is one, or while the year is celebrated. */
 
 import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';

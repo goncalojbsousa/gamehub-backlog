@@ -1,4 +1,4 @@
--- Hộ chiếu Game9K (docs/nghiep-vu/138-ho-chieu-game9k.md), chủ dự án duyệt 24/12/2026.
+-- Hộ chiếu Game9K (docs/nghiep-vu/136-ho-chieu-game9k.md), chủ dự án duyệt 24/12/2026.
 --
 -- 1. "GroupPassport": người chơi tự bấm đăng hộ chiếu của một năm vào nhóm bạn hoặc nhóm gia đình.
 --    Chỉ giữ ai, nhóm nào, năm nào. Số liệu luôn tính lại từ bảng có sẵn, không lưu bản sao, không

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Hộ chiếu Game9K: the little book (doc 138). Cover, games, journey, Chip's postcards, Garage.
+ * Hộ chiếu Game9K: the little book (doc 136). Cover, games, journey, Chip's postcards, Garage.
  * A phone turns one page at a time (swipe or buttons); from `lg` the open book shows two pages and the
  * arrow keys turn them. Paper and leather keep their own colours on a dark page, like a real object;
  * sizes inside a page are shares of its width (cqw), never under 12px for words that matter.

@@ -1,5 +1,5 @@
 /**
- * Hộ chiếu Game9K as a picture (next/og, doc 138): 1080×1920 for a story, 1080×1080 for a post, and the
+ * Hộ chiếu Game9K as a picture (next/og, doc 136): 1080×1920 for a story, 1080×1080 for a post, and the
  * 1200×630 preview of a public link. Drawn from a YearPassport only, which carries no id, email,
  * birth year or play time; `name` is the self-chosen name of a public profile, or null.
  * Vietnamese, like every link preview (crawlers send no language).

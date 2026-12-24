@@ -77,7 +77,7 @@ const BUDGETS = {
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,
     '/me/time/page': 165,
-    // Hộ chiếu Game9K (doc 138): the book is text, small pictures and static SVG; the share sheet loads on the button.
+    // Hộ chiếu Game9K (doc 136): the book is text, small pictures and static SVG; the share sheet loads on the button.
     '/me/passport/[year]/page': 175,
     '/passport/[code]/page': 175,
     '/friends/[id]/passport/[post]/page': 175,

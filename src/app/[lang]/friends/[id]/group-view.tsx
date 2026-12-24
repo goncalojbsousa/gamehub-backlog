@@ -53,7 +53,7 @@ import { MomentRow, MomentSettings, useGroupMoments } from '@/src/components/mom
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 const PlanetSettings = dynamic(() => import('@/src/components/group/planet-settings'), { ssr: false });
-// Hộ chiếu Game9K (doc 138): the passports members posted here.
+// Hộ chiếu Game9K (doc 136): the passports members posted here.
 const GroupPassportRow = dynamic(() => import('@/src/components/year-passport/group-row'), { ssr: false });
 
 interface Invite {

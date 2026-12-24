@@ -1,6 +1,6 @@
 'use client';
 
-/** `/me/passport/[year]`: the holder's passport, with sharing beside it (doc 138). */
+/** `/me/passport/[year]`: the holder's passport, with sharing beside it (doc 136). */
 
 import { useCallback, useEffect, useState } from 'react';
 import { EmptyNext } from '@/src/components/ui/empty-next';

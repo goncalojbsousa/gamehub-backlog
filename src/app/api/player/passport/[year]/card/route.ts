@@ -5,7 +5,7 @@ import { passportAccess, yearPassport } from '@/src/lib/year-passport/server';
 import { passportOpen } from '@/src/lib/year-passport/window';
 
 /**
- * GET /api/player/passport/{year}/card?shape=story|square — the picture to save and post (doc 138):
+ * GET /api/player/passport/{year}/card?shape=story|square — the picture to save and post (doc 136):
  * 1080×1920 or 1080×1080. Made to go public, so it follows the rule of the public link: adults only.
  */
 export async function GET(request: Request, { params }: { params: Promise<{ year: string }> }) {

@@ -1,5 +1,5 @@
 /**
- * Wording of "Hộ chiếu Game9K" (docs/nghiep-vu/138-ho-chieu-game9k.md). Vietnamese and English ship with
+ * Wording of "Hộ chiếu Game9K" (docs/nghiep-vu/136-ho-chieu-game9k.md). Vietnamese and English ship with
  * the page; the other ten languages are in copy-locales/, loaded when chosen.
  *
  * Writing rules: the holder's own year only, never compared with anyone; no "chỉ còn", "sắp hết",

@@ -80,7 +80,7 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     if (input.kind === 'ORBIT' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableRun(playerId, input.score)))) {
         return { ok: false, error: 'share.orbit_run' };
     }
-    // Hộ chiếu Game9K (doc 138): names its year in `score`; only a known adult's passport goes public.
+    // Hộ chiếu Game9K (doc 136): names its year in `score`; only a known adult's passport goes public.
     if (input.kind === 'PASSPORT' && (input.gameSlug || input.score === undefined || !(await shareablePassport(playerId, input.score)))) {
         return { ok: false, error: 'share.passport' };
     }

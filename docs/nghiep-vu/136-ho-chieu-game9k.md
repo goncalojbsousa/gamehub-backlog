@@ -1,4 +1,4 @@
-# 138 · Hộ chiếu Game9K
+# 136 · Hộ chiếu Game9K
 
 Ngày: 24/12/2026. Trạng thái: đã có mã, **chờ chủ dự án duyệt giao diện**. Migration chưa áp lên Supabase.
 
@@ -76,13 +76,13 @@ Một migration: `20270215090000_player_passport`.
 
 | | Sáng | Tối |
 | --- | --- | --- |
-| Điện thoại, bìa | ![](anh/138/cover-390-light.webp) | ![](anh/138/cover-390-dark.webp) |
-| Điện thoại, trang game | ![](anh/138/games-390-light.webp) | ![](anh/138/games-390-dark.webp) |
-| Máy tính, trang 2–3 | ![](anh/138/spread-1440-light.webp) | ![](anh/138/spread-1440-dark.webp) |
+| Điện thoại, bìa | ![](anh/136/cover-390-light.webp) | ![](anh/136/cover-390-dark.webp) |
+| Điện thoại, trang game | ![](anh/136/games-390-light.webp) | ![](anh/136/games-390-dark.webp) |
+| Máy tính, trang 2–3 | ![](anh/136/spread-1440-light.webp) | ![](anh/136/spread-1440-dark.webp) |
 
 Ảnh chia sẻ 9:16 và 1:1:
 
-![](anh/138/card-story.webp) ![](anh/138/card-square.webp)
+![](anh/136/card-story.webp) ![](anh/136/card-square.webp)
 
 ## 7. Kiểm tra
 
