@@ -192,6 +192,8 @@ Giả lập điểm cả lượt: bật chữ được trung bình 684, người
 
 **Đo ngày 24/12/2026** (`tools/perf/own-game-weight.mjs`): tải **97 kB** nén, đúng khoảng đã ước; **57 khung hình/giây** trên Chromium giả lập 390×844, CPU hãm 6 lần, không GPU. Chưa đo trên máy thật.
 
+**Trên kệ:** đây là game tự làm thứ 49 còn trên kệ, còn mỗi kệ gửi tối đa 48 game (chủ dự án giữ mức này ngày 25/12/2026). Khi trang dựng từ danh mục có sẵn, không có database, game chưa hiện ở kệ "Chơi cùng bạn"; vẫn mở được bằng link, trang Game giáo dục và tìm kiếm.
+
 ### Tự chấm giao diện
 
 Ảnh hai cỡ màn hình ở [anh/color-lab](anh/color-lab/), chụp bằng `node tools/games/color-lab-shots.mjs`.

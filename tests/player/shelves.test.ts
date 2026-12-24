@@ -20,7 +20,11 @@ test('catalogue fallback builds need shelves without hidden card games or 18+', 
     assert.ok(ids.includes('quick') && ids.includes('brain'));
     // Only Game9K's own games send scores.
     const friends = data.shelves.find((s) => s.id === 'friends')!;
-    assert.deepEqual(friends.games.map((g) => g.slug).sort(), ownGames.map((g) => g.id).filter((id) => !RETIRED_OWN_GAMES.has(id)).sort());
+    // A shelf carries at most 48 games (owner, 25/12/2026), so past 48 own games the last ranked ones wait on the other shelves and in search.
+    const own = ownGames.map((g) => g.id).filter((id) => !RETIRED_OWN_GAMES.has(id)), shown = friends.games.map((g) => g.slug);
+    assert.deepEqual(shown.filter((id) => !own.includes(id)), []);
+    assert.equal(new Set(shown).size, shown.length);
+    assert.equal(shown.length, Math.min(own.length, 48));
     const brain = data.shelves.find((s) => s.id === 'brain')!;
     assert.ok(brain.games.every((g) => ['MEMORY', 'LOGIC', 'MATH'].includes(g.skills[0])));
     assert.ok(data.shelves.every((s) => s.games.every((g) => g.age !== '18+')));
