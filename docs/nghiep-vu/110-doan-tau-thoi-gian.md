@@ -1,6 +1,6 @@
 # 110 · Đoàn Tàu Thời Gian
 
-Trạng thái (23/12/2026): xong phần game trên nhánh `claude/time-train`, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**.
+Trạng thái (24/12/2026): đã vào main (PR #378). Phiên điều phối báo chủ dự án đã duyệt và sẽ áp migration sau khi gộp. Chip gợi ý và bản lưu theo tài khoản làm ở PR sau đó.
 
 | | |
 | --- | --- |
@@ -63,9 +63,10 @@ Chip lái tàu về phía hôm nay. Bên trái là xưa hơn, bên phải là g�
 ## 5. Sổ học tập và Chip gợi ý
 
 - **Sổ thời gian** trong game: 54 mục, mục nào đã gặp mới hiện.
-- `notes.js` theo chuẩn [tài liệu 97](97-chip-goi-y-va-so-tay-hoc-tap.md): 54 `found` và 6 `tips`, đúng trần 60 mục một game. **Muốn thêm mốc mới thì phải nâng trần hoặc gộp mục.**
-- Game gọi `G9K.learn(id)` khi toa vào tàu, và nối sẵn `ChipCoach`: lệch lần hai cùng kiểu thì Chip hỏi một câu gợi mở (năm TCN đếm lùi, thứ này cần gì có trước, nhìn vật liệu, đoán thế kỷ, bắt đầu từ toa chắc chắn).
-- Xem mục 8 về phần còn chờ PR #364.
+- `notes.js` theo chuẩn [tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md): 54 `found` và 6 `tips`, đúng trần 60 mục một game. **Muốn thêm mốc mới thì phải nâng trần hoặc gộp mục.**
+- Game gọi `G9K.learn(id)` khi toa vào tàu, nên mục đã gặp có trong sổ chung `/me/notebook`.
+- **Chip gợi ý** (`chip-coach.js`): lệch lần hai cùng kiểu, hoặc ba lần liền, thì Chip hỏi một câu gợi mở (năm TCN đếm lùi, thứ này cần gì có trước, nhìn vật liệu, đoán thế kỷ, bắt đầu từ toa chắc chắn). Đứng yên 30 giây cũng được hỏi, khi hàng ray cuối còn trống. Chip đứng ngay trên sân ga, không che toa đang chờ. Mẹo đã nghe nằm ở tab "Chip mách" trong sổ.
+- Sửa `notes.js` xong thì chạy `node --import tsx tools/learn/build-notes.mts`.
 
 ## 6. Cổng 2: giao diện
 
@@ -79,7 +80,7 @@ Phong cách: áp phích đường sắt cổ điển. Bảy màu: chàm, kem, đ
 | --- | --- | --- |
 | Ảnh bìa | Đa số là chữ to hoặc biểu tượng phẳng trên nền một màu | Chip lái đầu tàu, toa có tranh, trời từ sáng sang tối; không chữ, rõ khi nhỏ |
 | Nhân vật | Ít game có nhân vật chính | Chip ở trong mọi khung hình |
-| Độ nặng | Train Adventure báo tải 50 MB | 115 kB |
+| Độ nặng | Train Adventure báo tải 50 MB | 133 kB |
 | Chiều sâu hình | Train Adventure có ánh sáng, hiệu ứng kiểu 3D: hơn ở độ hoành tráng | 2D phẳng, nét viền, cùng một hệ |
 
 Tự chấm cổng 2: **8/10**. Đạt so với nhóm đố kiến thức; phần cảnh chơi thì chưa đủ căn cứ để kết luận.
@@ -90,8 +91,12 @@ Tự chấm cổng 2: **8/10**. Đạt so với nhóm đố kiến thức; phầ
 ## 7. Kỹ thuật
 
 - `facts.js`: 54 mốc. `core.js`: luật, chọn toa, chuyến của ngày. `art.js`: hình. `notes.js`: sổ học tập. `text.js`: chữ màn hình. `game.js`: màn hình, kéo thả, tàu chạy.
-- Độ nặng đo bằng `tools/perf/own-game-weight.mjs`: tải 115 kB, 60 khung hình mỗi giây khi máy bị làm chậm 6 lần và không có GPU. Chưa đo trên điện thoại thật.
-- Trạng thái lưu trong **một** đối tượng JSON nhỏ ở khoá `g9k_time_train_v1`: `{ v, stars, day, long, met, plays }`. Mọi dữ liệu vào đều qua `adopt()`, để nối vào `G9K.load`/`G9K.save` khi API đó vào `main`.
+- Độ nặng đo bằng `tools/perf/own-game-weight.mjs`: tải 133 kB, 59 khung hình mỗi giây khi máy bị làm chậm 6 lần và không có GPU. Chưa đo trên điện thoại thật.
+- **Bản lưu** ([tài liệu 100](100-ban-luu-toan-cuc.md)): `{ v, stars, day, long, met, plays, now }` qua `G9K.load`/`G9K.save`. Bản cũ ở khoá `g9k_time_train_v1` được đưa lên một lần. `progress` là tổng sao × 100 + số toa đã gặp.
+  - `now` là **chuyến đang dở**: hạt giống và các chỗ đã chọn, không ghi điểm. Mở lại thì `resume()` trong `core.js` xếp lại từng toa theo luật, nên điểm, đèn và gợi ý đã dùng đều đúng như lúc rời đi; dữ liệu sai thì bỏ.
+  - Vào lại là thấy đúng toa đang chờ, hoặc đúng lời đáp đang hiện. Lượt tính điểm chỉ bắt đầu ở thao tác đầu tiên.
+  - Chuyến hai người không lưu và không đụng tới chuyến một người đang dở. Chuyến của ngày hôm trước không mở lại. Mở một chuyến mới mà chưa xếp toa nào thì chuyến dở vẫn còn.
+  - Nút **Tuỳ chọn** ở màn chờ: bật tắt Chip gợi ý, chơi lại từ đầu (có hỏi lại, giữ kỷ lục và sổ), mở lại bản trước đó.
 - Hoạt ảnh dùng transform; tự dừng khi chuyển tab. Tôn trọng giảm chuyển động.
 - Bàn phím: mũi tên chọn chỗ, Enter đặt toa, H gợi ý, Esc về sân ga.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game có 12 ngôn ngữ; mười bản ngoài Việt và Anh chưa có người bản ngữ đọc lại.
@@ -101,10 +106,7 @@ Tự chấm cổng 2: **8/10**. Đạt so với nhóm đố kiến thức; phầ
 
 ## 8. Việc còn lại
 
-1. Chủ dự án duyệt ảnh.
-2. Người có sách giáo khoa hiện hành đối chiếu 18 mốc Việt Nam; tiến sĩ xem 110b.
-3. Khi PR #364 vào `main`: nạp `chip-coach.js` trong `index.html`, chạy `tools/learn/build-notes.mts`, thêm test và ảnh cho Chip gợi ý.
-4. Khi API lưu tiến trình vào `main`: nối `adopt()` và `save()`.
-5. Vài người thật chơi thử, nhất là trẻ 10 đến 12 tuổi.
-6. Áp migration sau khi gộp.
-7. Mở môn Lịch sử khi có game lịch sử thứ hai.
+1. Người có sách giáo khoa hiện hành đối chiếu 18 mốc Việt Nam; tiến sĩ xem 110b.
+2. Vài người thật chơi thử, nhất là trẻ 10 đến 12 tuổi.
+3. Áp migration sau khi gộp.
+4. Mở môn Lịch sử khi có game lịch sử thứ hai.

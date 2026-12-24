@@ -242,7 +242,7 @@ const it: Catalogue = {
     "roadmap.statusInProgress":
         "In corso",
     "roadmap.statusPlanned":
-        "Pianificato",
+        "In arrivo",
     "roadmap.categoryMajor":
         "Maggiore",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const it: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "Sistema di segnalazione di recensioni e profili",
     "roadmap.item.2.0.0.features.5":
-        "Nuovi metodi di accesso: Discord e Steam",
+        "Nuovo metodo di accesso: Discord",
     "roadmap.item.2.0.0.features.6":
         "Profilo con biografia e impostazioni sulla privacy",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const it: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Rilascio del confronto prezzi in tempo reale",
     "roadmap.item.1.0.0.description":
-        "Versione ufficiale con confronto prezzi in tempo reale e netti miglioramenti dell'esperienza.",
+        "Versione ufficiale con confronto dei prezzi in tempo reale e miglioramenti dell'esperienza. Il confronto dei prezzi è stato poi ritirato.",
     "roadmap.item.1.0.0.features.1":
         "Confronto prezzi in tempo reale",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const it: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Riepiloghi settimanali e annuali con scheda da condividere",
     "roadmap.item.4.0.0.features.7":
-        "Accesso con Zalo; i progressi da ospite restano all'accesso",
+        "I progressi da ospite restano quando accedi",
     "roadmap.item.4.0.0.features.8":
         "Evento di Natale 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const it: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Aperto agli studi di giochi",
     "roadmap.item.5.0.0.description":
-        "Gli studi vietnamiti inviano giochi gratis e vedono i dati dei giocatori; un piano Plus per chi vuole sostenerci.",
+        "Gli studi in Vietnam e all'estero inviano giochi gratis e vedono i numeri dei loro giocatori. Una parte è già attiva, un'altra è in lavorazione.",
     "roadmap.item.5.0.0.features.1":
         "Portale studi: invio gratuito, ancora nessuna ripartizione dei ricavi (indicato nei termini)",
     "roadmap.item.5.0.0.features.2":
         "Dashboard per studi e test leggero prima dello scaffale",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: finanziamento agli studi per traguardi",
+        "Launchpad: gli studi pubblicano un piano a tappe per ogni versione e i giocatori lo seguono. Per ora non si accetta denaro",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: senza pubblicità e cronologia completa",
+        "Promemoria push per la sfida del giorno (facoltativi)",
     "roadmap.item.5.0.0.features.5":
-        "Notifiche push per la sfida quotidiana (facoltative)",
+        "Giocare con un amico tramite link nel gioco dello spazzaneve, per adulti che hanno effettuato l'accesso",
     "roadmap.item.5.0.0.improvements.1":
-        "Stanze per giocare insieme via link, dopo la verifica legale",
+        "Stanze per giocare insieme tramite link in più giochi, dopo la verifica legale",
     "roadmap.item.6.0.0.title":
         "Fase 3 · Game9K per le aziende",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const it: Catalogue = {
         "Wiki di Game9K",
     "wiki.readOn":
         "Leggi sulla wiki",
+    "roadmap.datesNote":
+        "Le date sono obiettivi, non promesse. Ciò che non c'è ancora è segnato «In arrivo».",
+    "roadmap.lineLive":
+        "Già disponibile",
+    "roadmap.lineRetired":
+        "Ritirato",
+    "roadmap.item.5.0.0.features.6":
+        "Accesso con Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
 };
 
 export default it;
