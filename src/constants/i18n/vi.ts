@@ -6788,6 +6788,8 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip thiết kế vườn",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip soi chỗ sai",
     "nav.wiki":
@@ -6822,6 +6824,16 @@ const vi = {
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
     "owngame.g9k-rice-breeder.title":
         "Chip Lai Giống Lúa",
+    "home.trust.label":
+        "Cam kết của Game9K",
+    "home.trust.picked":
+        "Chọn từng game lên kệ",
+    "home.trust.noGambling":
+        "Không cờ bạc, cá cược",
+    "home.trust.noInstall":
+        "Chơi trên web, không cài đặt",
+    "home.trust.free":
+        "Miễn phí, không cần tài khoản",
     "owngame.g9k-chip-zoo.title":
         "Tìm Chip trong vườn thú",
 };

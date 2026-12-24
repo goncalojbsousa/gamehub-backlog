@@ -6786,6 +6786,8 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip يصمّم حديقة",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip يكتشف الخطأ",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const ar: Catalogue = {
         "لا تنظر إلى الشمس مباشرة. استخدم نظارات ISO 12312-2 أو شاهد صورتها على ورقة عبر ثقب صغير. النظارات الشمسية ليست آمنة.",
     "owngame.g9k-rice-breeder.title":
         "Chip يهجّن أصناف الأرز",
+    "home.trust.label":
+        "وعود Game9K",
+    "home.trust.picked":
+        "كل لعبة على الرف مختارة",
+    "home.trust.noGambling":
+        "لا قمار ولا مراهنات",
+    "home.trust.noInstall":
+        "العب على الويب دون تثبيت",
+    "home.trust.free":
+        "مجاني ودون حساب",
     "owngame.g9k-chip-zoo.title":
         "ابحث عن Chip في حديقة الحيوان",
 };

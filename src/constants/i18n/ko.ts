@@ -6786,6 +6786,8 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip의 정원 설계",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip의 틀린 곳 찾기",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "home.trust.label":
+        "Game9K의 약속",
+    "home.trust.picked":
+        "진열 게임은 하나씩 선정",
+    "home.trust.noGambling":
+        "도박·베팅 없음",
+    "home.trust.noInstall":
+        "웹에서 바로, 설치 불필요",
+    "home.trust.free":
+        "무료, 계정 불필요",
     "owngame.g9k-chip-zoo.title":
         "동물원에서 Chip 찾기",
 };

@@ -6786,6 +6786,8 @@ const fr: Catalogue = {
         "Chip, décollage spatial",
     "owngame.g9k-time-train.title":
         "Le train du temps",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip dessine un jardin",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip cherche l’erreur",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const fr: Catalogue = {
         "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
     "owngame.g9k-rice-breeder.title":
         "Chip croise les riz",
+    "home.trust.label":
+        "Les engagements de Game9K",
+    "home.trust.picked":
+        "Chaque jeu en rayon est choisi",
+    "home.trust.noGambling":
+        "Ni jeux d’argent ni paris",
+    "home.trust.noInstall":
+        "Sur le web, sans installation",
+    "home.trust.free":
+        "Gratuit, sans compte",
     "owngame.g9k-chip-zoo.title":
         "Trouve Chip au zoo",
 };

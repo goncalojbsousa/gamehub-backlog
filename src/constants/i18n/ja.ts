@@ -6786,6 +6786,8 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip の庭づくり",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip のまちがいさがし",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const ja: Catalogue = {
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
     "owngame.g9k-rice-breeder.title":
         "Chip の稲の品種づくり",
+    "home.trust.label":
+        "Game9Kの約束",
+    "home.trust.picked":
+        "棚のゲームは一本ずつ厳選",
+    "home.trust.noGambling":
+        "ギャンブル・賭けなし",
+    "home.trust.noInstall":
+        "ブラウザで遊べる、インストール不要",
+    "home.trust.free":
+        "無料、アカウント不要",
     "owngame.g9k-chip-zoo.title":
         "動物園で Chip をさがせ",
 };

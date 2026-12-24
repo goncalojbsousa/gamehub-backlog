@@ -6786,6 +6786,8 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip создаёт сад",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ищет ошибку",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const ru: Catalogue = {
         "Не смотри прямо на Солнце. Нужны очки ISO 12312-2 или изображение на бумаге через маленькое отверстие. Солнечные очки небезопасны.",
     "owngame.g9k-rice-breeder.title":
         "Chip выводит сорта риса",
+    "home.trust.label":
+        "Обещания Game9K",
+    "home.trust.picked":
+        "Каждая игра на полке отобрана",
+    "home.trust.noGambling":
+        "Без азартных игр и ставок",
+    "home.trust.noInstall":
+        "Играйте в браузере без установки",
+    "home.trust.free":
+        "Бесплатно, без аккаунта",
     "owngame.g9k-chip-zoo.title":
         "Найди Chip в зоопарке",
 };

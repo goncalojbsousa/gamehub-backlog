@@ -6786,6 +6786,8 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip Designs a Garden",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip Spots the Mistake",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const en: Catalogue = {
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
     "owngame.g9k-rice-breeder.title":
         "Chip's Rice Breeders",
+    "home.trust.label":
+        "What Game9K promises",
+    "home.trust.picked":
+        "Every shelf game is chosen",
+    "home.trust.noGambling":
+        "No gambling, no betting",
+    "home.trust.noInstall":
+        "Plays on the web, no install",
+    "home.trust.free":
+        "Free, no account needed",
     "owngame.g9k-chip-zoo.title":
         "Find Chip at the Zoo",
 };

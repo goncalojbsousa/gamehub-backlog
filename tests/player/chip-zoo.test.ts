@@ -34,7 +34,7 @@ test('the game is on the shelf: address, cover, score order, migration, study no
     for (const f of ['.png', '.webp', '-320.webp']) assert.ok(existsSync(`public/g/covers/chip-zoo${f}`), f);
     assert.ok(statSync('public/g/covers/chip-zoo.png').size < 110_000);
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['REFLEX', 'MEMORY']); assert.ok(OWN_GAMES_LOWER_IS_BETTER.has(ID), 'the score is a time'); assert.ok(EDUCATION_GAMES.biology.includes(ID)); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch'));
-    const sql = read('prisma/migrations/20270201090000_own_game_chip_zoo/migration.sql'); assert.match(sql, /\('g9k-chip-zoo', 'SHELF', 'ALL', 'REFLEX', 'MEMORY', 'ASC', true\)/); assert.match(sql, /ON CONFLICT \("gameSlug"\) DO NOTHING/);
+    const sql = read('prisma/migrations/20270202090000_own_game_chip_zoo/migration.sql'); assert.match(sql, /\('g9k-chip-zoo', 'SHELF', 'ALL', 'REFLEX', 'MEMORY', 'ASC', true\)/); assert.match(sql, /ON CONFLICT \("gameSlug"\) DO NOTHING/);
     const notes = JSON.parse(read(`src/data/learn/${ID}.json`)).notes as { id: string; kind: string }[]; assert.deepEqual(notes.filter((n) => n.kind === 'found').map((n) => n.id), C.IDS); assert.equal(notes.length, 24);
     for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) { const line = read(`src/constants/i18n/${code}.ts`).split(`"owngame.${ID}.title":`)[1]?.slice(0, 120); assert.match(line ?? '', /Chip/, code); }
 });

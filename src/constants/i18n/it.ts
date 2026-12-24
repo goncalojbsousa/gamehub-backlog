@@ -6786,6 +6786,8 @@ const it: Catalogue = {
         "Chip, il lancio spaziale",
     "owngame.g9k-time-train.title":
         "Il treno del tempo",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip progetta un giardino",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip trova l’errore",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const it: Catalogue = {
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
     "owngame.g9k-rice-breeder.title":
         "Chip incrocia le varietà di riso",
+    "home.trust.label":
+        "Gli impegni di Game9K",
+    "home.trust.picked":
+        "Ogni gioco in vetrina è scelto",
+    "home.trust.noGambling":
+        "Niente azzardo né scommesse",
+    "home.trust.noInstall":
+        "Si gioca sul web, senza installare",
+    "home.trust.free":
+        "Gratis, senza account",
     "owngame.g9k-chip-zoo.title":
         "Trova Chip allo zoo",
 };

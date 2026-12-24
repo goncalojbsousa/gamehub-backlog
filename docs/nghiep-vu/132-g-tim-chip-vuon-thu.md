@@ -311,7 +311,7 @@ Bản đầu tiên vẽ lại cả cảnh mỗi nhịp nên chỉ được 12 kh
 ### 10.5 Việc còn lại
 
 1. Chủ dự án duyệt ảnh và đồng ý gộp.
-2. Áp migration `20270201090000_own_game_chip_zoo` lên Supabase, sau khi được duyệt.
+2. Áp migration `20270202090000_own_game_chip_zoo` lên Supabase, sau khi được duyệt.
 3. Người có chuyên môn đọc [132b](132b-nguon-tim-chip-vuon-thu.md).
 4. Vài người chơi thử. Mốc ba sao (45 giây) và hai sao (100 giây) là phỏng đoán, chưa đo trên người thật.
 5. Thử trên iPhone và Android thật.

@@ -6786,6 +6786,8 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip 设计花园",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip 找错误",
     "nav.wiki":
@@ -6820,6 +6822,16 @@ const zh: Catalogue = {
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
     "owngame.g9k-rice-breeder.title":
         "Chip 水稻育种记",
+    "home.trust.label":
+        "Game9K 的承诺",
+    "home.trust.picked":
+        "上架游戏逐一挑选",
+    "home.trust.noGambling":
+        "无赌博，无投注",
+    "home.trust.noInstall":
+        "网页即玩，无需安装",
+    "home.trust.free":
+        "免费，无需账号",
     "owngame.g9k-chip-zoo.title":
         "在动物园找 Chip",
 };
