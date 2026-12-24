@@ -2706,7 +2706,7 @@ const zh: Catalogue = {
     "finder.title":
         "今天想玩点什么？",
     "finder.lead":
-        "像发消息一样输入：有几分钟、和谁一起玩、想轻松还是刺激。助手从精选游戏库中挑选，并说明理由。",
+        "像发消息一样输入：有几分钟、和谁一起玩、想轻松还是刺激。Chip 从精选游戏库中挑选，并说明理由。",
     "finder.example1":
         "我有5分钟，想玩点轻松的",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const zh: Catalogue = {
     "finder.you":
         "你",
     "finder.bot":
-        "找游戏助手",
+        "Chip",
     "finder.understood":
         "我理解你想要：",
     "finder.found":
@@ -5857,7 +5857,7 @@ const zh: Catalogue = {
     "snowShow.label":
         "Chip 在 Game9K 上铲雪",
     "search.finderLine":
-        "助手在下方为你挑了几款游戏。",
+        "Chip 在下方为你挑了几款游戏。",
     "guestAge.title":
         "你多大了？",
     "guestAge.local":
@@ -6726,6 +6726,30 @@ const zh: Catalogue = {
         "Chip 是 Game9K 的狐狸领航员。家长可以放心：\n• Chip 是卡通角色，不是真人，也不会发私信。\n• 未满 18 岁的玩家和未登录的访客，只能用现成的问题向 Chip 了解游戏。在找游戏的输入框里打的字只在 Game9K 自己的服务器上读取，不会发送到外部。\n• 人与人之间没有聊天，也没有私信。\n• 没有纸牌、赌博或开箱抽奖。填写未满 18 岁的玩家：每款游戏最多 60 分钟，每天最多 180 分钟。\n今天的文章：{title} – {link}",
     "news.intro.7":
         "《{game}》：{line}点一下就能玩 👉 {link}",
+    "finder.say.subject.physics":
+        "物理",
+    "finder.say.subject.chemistry":
+        "化学",
+    "finder.say.subject.biology":
+        "生物",
+    "finder.say.subject.health":
+        "人体",
+    "finder.say.subject.geography":
+        "地理",
+    "finder.say.subject.history":
+        "历史",
+    "finder.say.subject.coding":
+        "编程",
+    "finder.say.subject.music":
+        "音乐",
+    "finder.say.subject.astronomy":
+        "天文",
+    "finder.say.subject.energy":
+        "能源",
+    "finder.ask.subject":
+        "你想学哪一科？",
+    "finder.group.subject":
+        "科目",
     "owngame.g9k-fair-slice.title":
         "Chip 公平切一切",
     "owngame.g9k-animal-guess.title":
