@@ -169,6 +169,33 @@
         return run(lv, prog).end === 'win' ? lv : null;
     }
 
-    var api = { DX: DX, DY: DY, VOID: VOID, GROUND: GROUND, ROCK: ROCK, BEACON: BEACON, MAX_BLOCKS: MAX_BLOCKS, LOOP_MAX: LOOP_MAX, LEVELS: LEVELS, parse: parse, write: write, count: count, countList: countList, map: map, cell: cell, open: open, test: test, run: run, points: points, stars: stars, dayOf: dayOf, make: make };
+    // ─── The save (docs/nghiep-vu/100-ban-luu-toan-cuc.md) ───
+    // { v, s: { '0.3': [stars, fewest blocks] }, d: { n: day, s: stars, b: blocks }, p: levels solved, r: most stars ever held,
+    //   now: { c, i } or { day }, with t: the program so far and h: hints used }
+    function stars3(q) { return Array.isArray(q) && q[0] > 0 ? Math.min(3, q[0] | 0) : 0; }
+    /** How far a save is: all stars together. */
+    function reached(k) { var n = 0; LEVELS.forEach(function (l, c) { l.forEach(function (_, i) { n += stars3(k && k.s && k.s[c + '.' + i]); }); }); return n; }
+    /** The level that was open, with its program, or null when anything in it does not fit the rules. */
+    function resume(now) {
+        if (!now || typeof now !== 'object' || typeof now.t !== 'string' || now.t.length > 400) return null;
+        var day = now.day !== undefined, r = day ? { day: now.day } : { c: now.c, i: now.i }, lv = null, p;
+        if (day ? !(Number.isInteger(now.day) && now.day > 0 && now.day < 1e6) : !(Array.isArray(LEVELS[now.c]) && Number.isInteger(now.i) && LEVELS[now.c][now.i])) return null;
+        lv = day ? make(now.day) : LEVELS[now.c][now.i];
+        function good(list, inA) { return list.every(function (n) { return n && (n.t === 'n' ? n.n >= 2 && n.n <= LOOP_MAX : true) && lv.pal.indexOf(n.t) >= 0 && !(inA && n.t === 'A') && (n.t !== 'i' && n.t !== 'e' || lv.conds.indexOf(n.c) >= 0 && !!n.c) && ('nuie'.indexOf(n.t) < 0 || Array.isArray(n.b) && good(n.b, inA)) && (n.t !== 'e' || Array.isArray(n.z) && good(n.z, inA)); }); }
+        try { p = parse(now.t); if (write(p) !== now.t || count(p) > MAX_BLOCKS || !good(p.m, false) || !good(p.a, true)) return null; } catch (e) { return null; }
+        return { r: r, t: now.t, h: Math.max(0, Math.min(2, now.h | 0)) };
+    }
+    /** What came back from the save, with only what the game knows left in it. */
+    function tidy(old) {
+        var k = { v: 1, s: {}, d: null, p: 0, r: 0, now: null }; if (!old || typeof old !== 'object' || old.v !== 1) return k;
+        LEVELS.forEach(function (l, c) { l.forEach(function (lv, i) { var key = c + '.' + i, q = old.s && old.s[key], n = stars3(q); if (n) k.s[key] = [n, Math.max(lv.par, Math.min(MAX_BLOCKS, q[1] | 0))]; }); });
+        if (old.d && old.d.n > 0 && old.d.s > 0) k.d = { n: old.d.n | 0, s: Math.min(3, old.d.s | 0), b: Math.max(1, Math.min(MAX_BLOCKS, old.d.b | 0)) };
+        k.p = Math.max(0, old.p | 0); k.r = Math.max(reached(k), Math.min(MOST, old.r | 0)); if (resume(old.now)) k.now = old.now; return k;
+    }
+    var MOST = LEVELS.reduce(function (n, l) { return n + l.length * 3; }, 0);
+    /** Start over: the stars go, the record stays. */
+    function again(k) { return { v: 1, s: {}, d: k.d, p: 0, r: Math.max(k.r | 0, reached(k)), now: null }; }
+
+    var api = { MOST: MOST, reached: reached, resume: resume, tidy: tidy, again: again, DX: DX, DY: DY, VOID: VOID, GROUND: GROUND, ROCK: ROCK, BEACON: BEACON, MAX_BLOCKS: MAX_BLOCKS, LOOP_MAX: LOOP_MAX, LEVELS: LEVELS, parse: parse, write: write, count: count, countList: countList, map: map, cell: cell, open: open, test: test, run: run, points: points, stars: stars, dayOf: dayOf, make: make };
     if (typeof module === 'object' && module.exports) module.exports = api; else window.CarCore = api;
 })();
