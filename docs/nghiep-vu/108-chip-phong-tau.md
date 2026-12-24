@@ -69,7 +69,7 @@ Người chơi đọc được các điểm này trong game: Sổ bay, thẻ "Ga
 
 ## 4. Lượt chơi và điểm
 
-- Mở một chuyến là `round_start`, tới nơi là `round_end` có điểm. Bỏ giữa chừng thì `round_end` không điểm. Ván hai người không gửi điểm.
+- Mở một chuyến là `round_start`, tới nơi là `round_end` có điểm. Bỏ giữa chừng thì `round_end` không điểm. Ván hai người gọi `G9K.together(true)`: không XP, không kỷ lục, vẫn tính giờ chơi.
 - Điểm, **cao hơn là tốt hơn**: (600 + 40 × số chuyến) × (nhiên liệu của Chip ÷ nhiên liệu đã dùng, tối đa 1), trừ 3% mỗi lần phóng thêm (tối đa 30%), còn 60% nếu xem đường của Chip. Kỷ lục tối đa 1.560 ở chuyến 24.
 - Sao: 3 khi dùng nhiều nhất hơn Chip 6 điểm phần trăm, 2 khi hơn tới 18, còn lại 1.
 
@@ -88,7 +88,7 @@ Theo [tài liệu 100](100-ban-luu-toan-cuc.md): `G9K.load`, `G9K.save`. Một �
 - `core.js` luật, `levels.js` và `daily.js` bản đồ, `art.js` hình, `text.js` và `notes.js` chữ, `sound.js` tiếng, `game.js` màn hình.
 - Bản đồ 100 × 150. Màn hình ngang thì xoay cả bản đồ một phần tư vòng, nên lời giải giống nhau trên mọi máy.
 - Bàn phím: mũi tên xoay và đổi lực, Shift đi nhanh hơn, Space phóng và giữ để đốt.
-- Thẻ "Thiên văn" ở kệ Game giáo dục nay mở game này thay cho Phòng thí nghiệm quỹ đạo. Chưa tách thành môn riêng, vì luật của kệ cần ít nhất hai game một môn.
+- Game nằm ở môn Vật lý của kệ Game giáo dục. Thẻ "Thiên văn" cũng mở game này thay cho Phòng thí nghiệm quỹ đạo, vì Thiên văn chưa đủ hai game để thành một môn.
 - Migration `20261223153400_own_game_orbit_launch`: một dòng `GameCuration`.
 - Test: `tests/player/orbit-launch.test.ts`, `tests/mobile/orbit-launch.test.mjs`, `tools/db-test/own_game_orbit_launch.test.sql`.
 - Độ nặng, đo bằng `tools/perf/own-game-weight.mjs`: tải 119 kB, 31 khung hình mỗi giây khi máy bị làm chậm 6 lần và không có GPU. Không làm chậm thì đạt 60 ở cỡ điện thoại. **Chưa đo trên điện thoại thật.** Nền trời và bụi sao vẽ ở hai lớp riêng để đỡ vẽ lại; máy chậm thì game tự giảm độ nét.
@@ -115,7 +115,6 @@ Theo [tài liệu 100](100-ban-luu-toan-cuc.md): `G9K.load`, `G9K.save`. Một �
 ## 9. Việc còn lại
 
 1. Chủ dự án duyệt ảnh và tên.
-2. Thêm game vào môn Vật lý sau khi #375 mở môn này.
-3. Vài người thật chơi thử, nhất là trẻ 9–11 tuổi ở chương 1 và 2.
-4. Tiến sĩ xem 108b.
-5. Áp migration sau khi gộp.
+2. Vài người thật chơi thử, nhất là trẻ 9–11 tuổi ở chương 1 và 2.
+3. Tiến sĩ xem 108b.
+4. Áp migration sau khi gộp.

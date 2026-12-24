@@ -6740,6 +6740,14 @@ const ja: Catalogue = {
         "Chip の英語さがし",
     "edu.subject.language":
         "外国語",
+    "owngame.g9k-earth-pin.title":
+        "Chip の地球ピン",
+    "edu.subject.geography":
+        "地理",
+    "owngame.g9k-bridge-builder.title":
+        "Chip の橋づくり",
+    "edu.subject.physics":
+        "物理",
     "owngame.g9k-orbit-launch.title":
         "Chip の宇宙船うちあげ",
 };

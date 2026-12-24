@@ -6740,6 +6740,14 @@ const ar: Catalogue = {
         "Chip يبحث بالإنجليزية",
     "edu.subject.language":
         "اللغات",
+    "owngame.g9k-earth-pin.title":
+        "Chip يثبّت الدبوس على الأرض",
+    "edu.subject.geography":
+        "الجغرافيا",
+    "owngame.g9k-bridge-builder.title":
+        "Chip يبني الجسور",
+    "edu.subject.physics":
+        "الفيزياء",
     "owngame.g9k-orbit-launch.title":
         "Chip يطلق المركبة",
 };

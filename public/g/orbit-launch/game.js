@@ -55,8 +55,10 @@ G9K.load({ progress: OrbitCore.reached }).then(function (saved) {
         now = { level: l, ref: ref, look: look, aim: C.snap(deg, 45, l), s: null, trail: [], old: [], tries: 0, helped: false, path: null, mode: 'aim', clock: 0, note: '', duel: null };
         zoom = { z: 1, x: W / 2, y: H / 2 }; floats = []; bits = []; closePage(); $('play').hidden = false; layout(); look2(); S.music(true);
         if (ref.type === 'level') { var k = kept.now; if (k && k.n === ref.n) { now.aim = C.snap(k.deg, k.power, l); now.touched = true; } else kept.now = { n: ref.n, deg: now.aim.deg, power: now.aim.power }; save(); }
-        G9K.roundStart(); now.round = true; talk(); deck(); idle();
+        begin(false); now.round = true; talk(); deck(); idle();
     }
+    /** Two people on one device: no XP and no record, play time still counts (owner, 23/12/2026). */
+    function begin(two) { if (G9K.together) G9K.together(two === true); G9K.roundStart(); }
     function leave() { if (now && now.round) { now.round = false; G9K.roundEnd(); } held = false; S.engine(false); hush(); }
     function name(b) { return tx(X.BODY[b]); }
     function look2() {
@@ -170,7 +172,7 @@ G9K.load({ progress: OrbitCore.reached }).then(function (saved) {
     // ── Two players, one device: three maps, three launches each, the least fuel gets the star ──
     function duelStart() { var a = Math.floor(Math.random() * D.length); duelMap({ map: 0, first: 0, turn: 0, shots: [0, 0], best: [null, null], stars: [0, 0], list: [a, a + 41, a + 83] }, true); }
     function duelMap(d, fresh) {
-        d.turn = d.first; d.shots = [0, 0]; d.best = [null, null]; d.wait = false; if (now && !fresh) now.round = false; if (fresh) leave(); now = null; open2(d); if (fresh) { G9K.roundStart(); } now.round = true; look2(); deck();
+        d.turn = d.first; d.shots = [0, 0]; d.best = [null, null]; d.wait = false; if (now && !fresh) now.round = false; if (fresh) leave(); now = null; open2(d); if (fresh) begin(true); now.round = true; look2(); deck();
         toast(ui('turn') + ' ' + ui(d.turn ? 'gold' : 'blue'), T('Mỗi người 3 lần phóng.', '3 launches each.'), 3);
     }
     function open2(d) { var ref = { type: 'duel', n: d.list[d.map] }, l = levelOf(ref); $('play').hidden = false; closePage(); now = { level: l, ref: ref, look: d.map, aim: C.snap(90, 45, l), s: null, trail: [], old: [], tries: 0, helped: false, path: null, mode: 'aim', clock: 0, duel: d }; zoom = { z: 1, x: W / 2, y: H / 2 }; floats = []; bits = []; layout(); S.music(true); aimOf(d); }
