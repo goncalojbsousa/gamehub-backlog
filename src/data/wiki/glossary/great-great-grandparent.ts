@@ -20,6 +20,10 @@ export default {
 
 Trong sử sách, "Cao Tổ" còn là danh hiệu của một số vị vua mở đầu một triều đại.
 
+## Ví dụ
+
+Bà của bạn cũng từng có bà. Người bà ấy là kị (bà sơ) của bạn.
+
 Xem đủ các đời ở trang [18 đời tổ tông](/wiki/world/eighteen-generations).
 `,
             infobox: { 'Cách gọi khác': 'cao tổ phụ, cao tổ mẫu, kị ông, kị bà, ông sơ, bà sơ', 'Chữ Hán': '高祖', 'Đời': '+4' },
@@ -37,6 +41,10 @@ Xem đủ các đời ở trang [18 đời tổ tông](/wiki/world/eighteen-gene
 ## A common mix-up
 
 In the South, "ông cố" is a great-grandfather, one step closer to you.
+
+## Example
+
+Your grandmother had a grandmother of her own. That person is your great-great-grandmother.
 
 See every step on the page [Eighteen generations](/wiki/world/eighteen-generations).
 `,

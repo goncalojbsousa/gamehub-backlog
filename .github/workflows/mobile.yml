@@ -8,20 +8,40 @@
 # placeholders that only let the build start.
 name: Mobile
 
+# Kept cheap (24/12/2026), so the repository can go private without paying for thousands of minutes a day:
+# - a change that only touches writing (docs, reports, Markdown, the 9kholdings page) does not start the phones;
+# - a draft PR waits until it is marked ready;
+# - on a PR, a new push stops the run of the push before it;
+# - on main, a run is never stopped half way (a stopped run is minutes spent for nothing and main was rarely
+#   green): it finishes, and of the merges that land meanwhile only the newest is queued and tested next.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'reports/**'
+      - '**/*.md'
+      - 'sites/9kholdings/**'
+      - '.claude/**'
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - 'docs/**'
+      - 'reports/**'
+      - '**/*.md'
+      - 'sites/9kholdings/**'
+      - '.claude/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: mobile-${{ github.ref }}
-  cancel-in-progress: true
+  group: mobile-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   phones:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     # Raised from 30 (22/12/2026): WebKit runs reached 24-29 min, then 44 min, and one was cancelled with no failing test.
     timeout-minutes: 45

@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { gameClock, isShown, until } from './lib/game-clock.mjs';
 import { cutByNavigation } from './lib/nav-cut.mjs';
 
 const SIZES = [
@@ -38,22 +39,22 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: buildin
             const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, deviceScaleFactor: size.hasTouch ? 2 : 1, locale }), page = await ctx.newPage(), errors = [], rounds = [], outside = [];
             page.on('pageerror', (e) => errors.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(BASE)) outside.push(r.url()); });
             await page.exposeFunction('__round', (x) => rounds.push(x));
-            await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
+            await page.addInitScript(gameClock); await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
             await page.goto(BASE + '/g/bridge-builder/index.html', { waitUntil: 'load' }); await layoutOk(page, 'home'); assert.deepEqual(rounds, []); assert.equal(await page.locator('.cell:enabled').count(), 3);
             await page.locator('.menu .cta').click(); await layoutOk(page, 'level 1'); assert.deepEqual(rounds, ['start']);
             assert.ok(await page.evaluate(() => ['sky', 'land'].every((id) => { const e = document.getElementById(id), [x, y] = [innerWidth - 4, BridgeGame.point(2, 0)[1] + 30], q = e.width / e.clientWidth; return e.getContext('2d').getImageData(x * q, y * q, 1, 1).data[3] > 200; })), 'the scene fills the whole screen');
             await drag(page, 0, 0, 2, 0); assert.equal((await state(page)).bars, 'r0,0,2,0'); await page.locator('#bRun').click(); await layoutOk(page, 'crossing');
-            await page.waitForSelector('#card .stars', { timeout: 15000 }); await layoutOk(page, 'result'); assert.deepEqual(rounds, ['start', 'end:829']);
+            await until(page, '#card .stars', isShown, 15, '#card .stars'); await layoutOk(page, 'result'); assert.deepEqual(rounds, ['start', 'end:829']);
             await page.locator('#card .cta').click(); await layoutOk(page, 'level 2'); assert.equal((await state(page)).bars, 'r0,0,2,0;r2,0,4,0', 'the road is laid already');
-            await page.locator('#bRun').click(); await page.waitForSelector('#card .row', { timeout: 15000 }); await layoutOk(page, 'fell'); assert.equal(rounds.length, 3, 'a fall does not end the round');
+            await page.locator('#bRun').click(); await until(page, '#card .row', isShown, 15, '#card .row'); await layoutOk(page, 'fell'); assert.equal(rounds.length, 3, 'a fall does not end the round');
             assert.equal(await page.locator('#coach .g9kh').count(), 0, 'one fall is only explained');
-            await page.locator('#card .cta').click(); await page.locator('#bRun').click(); await page.waitForSelector('#card .row', { timeout: 15000 }); await page.waitForSelector('#coach .g9kh'); await layoutOk(page, 'Chip helps');
+            await page.locator('#card .cta').click(); await page.locator('#bRun').click(); await until(page, '#card .row', isShown, 15, '#card .row'); await page.waitForSelector('#coach .g9kh'); await layoutOk(page, 'Chip helps');
             assert.ok(await page.evaluate(() => { const a = document.querySelector('#coach .g9kh').getBoundingClientRect(), b = document.getElementById('card').getBoundingClientRect(); return a.left >= 0 && a.right <= innerWidth && a.top >= 0 && (a.bottom <= b.top + 1 || a.right <= b.left + 1); }), 'Chip does not cover the page');
             await page.locator('#card .cta').click(); await page.locator('#coach .g9kh-x').click(); await drag(page, 0, -1, 2, 0); assert.equal((await state(page)).bars.split(';').length, 4, 'the other side is built too');
             const mid = await page.evaluate(() => BridgeGame.point(1, -0.5)); await page.mouse.click(...mid); await layoutOk(page, 'a bar'); await page.locator('.pop .del').click(); assert.equal((await state(page)).cost, 80); await page.locator('#bUndo').click(); assert.equal((await state(page)).cost, 124);
             // two taps do the same as a drag
             await page.locator('#bUndo').click(); for (const p of [[0, -1], [2, 0]]) await page.mouse.click(...await page.evaluate((q) => BridgeGame.point(...q), p)); assert.equal((await state(page)).cost, 124);
-            await page.locator('#bPlan').click(); assert.ok((await state(page)).helped); await page.locator('#bRun').click(); await page.waitForSelector('#card .stars', { timeout: 15000 }); assert.equal(rounds.at(-1), 'end:752', 'the sample plan costs 100 points');
+            await page.locator('#bPlan').click(); assert.ok((await state(page)).helped); await page.locator('#bRun').click(); await until(page, '#card .stars', isShown, 15, '#card .stars'); assert.equal(rounds.at(-1), 'end:752', 'the sample plan costs 100 points');
             await page.locator('#card .cta').click(); await page.locator('#bHome').click(); assert.equal(rounds.at(-1), 'end:undefined', 'leaving early sends no score'); await layoutOk(page, 'home again');
             await page.locator('#bBook').click(); for (let i = 0; i < 3; i++) { await page.locator('.tabs button').nth(i).click(); await layoutOk(page, `notebook ${i}`); } assert.equal(await page.locator('[data-note="square-leans"]').count(), 1); await page.locator('.bookHead .round').click();
             await page.evaluate(() => { const d = JSON.parse(localStorage.getItem('g9k_bridge_builder')); BridgeLevels.forEach((l) => { d.lv[l.id] = { s: 2, p: 900, c: 1, d: '' }; }); localStorage.setItem('g9k_bridge_builder', JSON.stringify(d)); });
@@ -68,11 +69,11 @@ for (const engine of ENGINES) test(`${engine}: on the play page the old progress
     try {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'vi-VN' }), page = await ctx.newPage(), errors = [];
         page.on('pageerror', (e) => { if (!cutByNavigation(e.message, { api: /player\/(register|sync)/ })) errors.push(e.message); }); await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
-        await page.addInitScript((d) => { if (location.pathname.includes('/g/') && !localStorage.getItem('seeded')) { localStorage.setItem('seeded', '1'); localStorage.setItem('g9k_bridge_builder', d); } }, JSON.stringify({ v: 1, at: 3, tips: {}, lv: { plank: { s: 3, p: 829, c: 40, d: 'r0,0,2,0' }, strut: { s: 2, p: 700, c: 150, d: '' } } }));
+        await page.addInitScript(gameClock); await page.addInitScript((d) => { if (location.pathname.includes('/g/') && !localStorage.getItem('seeded')) { localStorage.setItem('seeded', '1'); localStorage.setItem('g9k_bridge_builder', d); } }, JSON.stringify({ v: 1, at: 3, tips: {}, lv: { plank: { s: 3, p: 829, c: 40, d: 'r0,0,2,0' }, strut: { s: 2, p: 700, c: 150, d: '' } } }));
         const play = async () => { await page.goto(BASE + '/play/g9k-bridge-builder', { waitUntil: 'load' }); let f; for (let i = 0; i < 80 && !(f = page.frames().find((x) => x.url().includes('/g/'))); i++) await page.waitForTimeout(250); await f.waitForFunction(() => window.BridgeGame); return f; };
         let g = await play(); assert.match(await g.textContent('.menu .cta'), /màn 3/, 'the old localStorage came along');
         await g.locator('.cell').nth(2).dispatchEvent('click'); await g.evaluate(() => { const b = BridgeLevels[2]; document.getElementById('bPlan').click(); return b.id; });
-        await g.evaluate(() => document.getElementById('bRun').click()); await g.waitForSelector('#card .row', { state: 'attached', timeout: 20000 }); await page.waitForTimeout(1300);
+        await g.evaluate(() => document.getElementById('bRun').click()); await until(g, '#card .row', (q) => !!document.querySelector(q), 20, '#card .row'); await page.waitForTimeout(1300);
         await g.evaluate(() => localStorage.removeItem('g9k_bridge_builder'));
         g = await play(); assert.match(await g.textContent('.menu .cta'), /màn 3/, 'kept by Game9K now, not by the game'); assert.equal(await g.locator('.cell i svg.on').count(), 5);
         await g.locator('#bBook').dispatchEvent('click'); await g.locator('.tabs button').nth(2).dispatchEvent('click'); assert.equal(await g.locator('[data-note="square-leans"]').count(), 1, 'the notebook came back too');
