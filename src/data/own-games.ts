@@ -64,7 +64,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
- * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
+ * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
+ * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -501,6 +502,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-rice-breeder',
+        title: 'Chip Lai Giống Lúa',
+        url: '/g/rice-breeder/index.html',
+        image: '/g/covers/rice-breeder.png',
+        description: 'Lai những giống lúa có thật để qua mùa ngập, mùa mặn và mùa hạn ở đồng bằng sông Cửu Long: chọn cây bố mẹ, xem DNA của tám cây con, gieo ba ruộng rồi đếm giạ lúa qua tám mùa.',
+        searchEn: 'Rice breeding strategy farm game.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -559,4 +569,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
+    'g9k-rice-breeder': ['LOGIC', 'MATH'],
 };

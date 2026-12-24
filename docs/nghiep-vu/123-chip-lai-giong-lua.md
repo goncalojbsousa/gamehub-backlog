@@ -1,8 +1,17 @@
-# 123 · Chip lai giống lúa: chấm cổng 1
+# 123 · Chip Lai Giống Lúa (Rice Breeder)
 
-Ngày chấm: 24/12/2026. Theo skill `game9k-own-game-quality`. Tài liệu này chỉ chấm điểm và kiểm nguồn, **chưa có mã game**.
+Trạng thái (24/12/2026): **đã có bản đầu, chờ chủ dự án duyệt ảnh.** Migration **chưa áp lên Supabase**. Kiến thức **chờ tiến sĩ xác nhận** ([123b](123b-nguon-chip-lai-giong-lua.md)). Mục 1 tới 6 là bản chấm cổng 1, mục 7 trở đi là game.
 
-**Kết luận: G = 68,2, chưa đạt ngưỡng 70.** Ý tưởng tốt và kiến thức có nguồn thật. Điểm bị kéo xuống vì kho đã có hai game tự làm rất gần: một game trồng lúa và một game lai giống. Đề xuất: làm thành **một chế độ mới trong "Chip Chăm Ruộng Lúa"**, không làm game riêng (mục 5). Chủ dự án quyết.
+## Quyết định của chủ dự án (24/12/2026)
+
+**Hướng C: làm game riêng, dù G = 68,2 dưới ngưỡng 70.** Phiên điều phối chuyển lời. Lý do chủ dự án nêu: game nông trại rất được ưa chuộng (vài game trên CrazyGames hơn 20 triệu lượt chơi) và kho chưa có game lai giống cây.
+
+- Đây là **ngoại lệ dưới ngưỡng**. Điểm G giữ nguyên, không sửa lại cho đạt.
+- **Chấm lại theo cổng 5 sau 21 ngày lên kệ.** Dưới phân vị 40 sau 21 ngày và một lần sửa thì gỡ, hoặc gộp thành chế độ của Chip Chăm Ruộng Lúa (hướng A).
+
+---
+
+**Kết luận của bản chấm: G = 68,2, chưa đạt ngưỡng 70.** Ý tưởng tốt và kiến thức có nguồn thật. Điểm bị kéo xuống vì kho đã có hai game tự làm rất gần: một game trồng lúa và một game lai giống. Đề xuất: làm thành **một chế độ mới trong "Chip Chăm Ruộng Lúa"**, không làm game riêng (mục 5). Chủ dự án quyết.
 
 ## 1. Ý tưởng
 
@@ -59,13 +68,13 @@ G = 0,40·70 + 0,25·55 + 0,20·78 + 0,15·72 = 28 + 13,75 + 15,6 + 10,8 = **68,
 
 ## 4. Kiến thức: câu nào đúng, câu nào phải sửa
 
-**Mức kiểm:** mạng của phiên chặn Nature, Springer, IRRI, VAAS và Viện Di truyền Nông nghiệp. Trừ dòng ghi "đã đọc", các câu dưới đây **chỉ dựa trên trích đoạn kết quả tìm kiếm** của đúng trang đó, chưa đọc toàn văn. Nếu làm, phải đọc bài gốc và đưa tiến sĩ xác nhận trước khi viết vào game. Không dùng Wikipedia. Không dùng `plant-genomics-mcp`, vì phiên không vào được kho mã đó.
+**Mức kiểm:** mạng của phiên chặn Nature, Springer, IRRI, VAAS và Viện Di truyền Nông nghiệp. Sau khi có quyết định làm, phiên đọc thêm được 5 bài trên PMC; bảng nguồn đầy đủ và mới nhất là **123b**. Trong bảng dưới, trừ dòng ghi "đã đọc", các câu dưới đây **chỉ dựa trên trích đoạn kết quả tìm kiếm** của đúng trang đó, chưa đọc toàn văn. Nếu làm, phải đọc bài gốc và đưa tiến sĩ xác nhận trước khi viết vào game. Không dùng Wikipedia. Không dùng `plant-genomics-mcp`, vì phiên không vào được kho mã đó.
 
 | Câu | Kết quả | Nguồn |
 | --- | --- | --- |
 | Gen *SUB1A* giúp lúa chịu ngập | Đúng. Dạng chịu ngập là *Sub1A-1* | [Xu và cộng sự, Nature 2006](https://www.nature.com/articles/nature04920) |
 | Sống sót khi ngập khoảng hai tuần | Đúng với **ngập chìm hoàn toàn**. Trích đoạn bài Nature 2006 không có con số này, nên phải dẫn nguồn khác | [Scientific Reports 2018](https://www.nature.com/articles/s41598-018-27648-y), [Rice Today, IRRI](https://ricetoday.irri.org/scuba-rice/) |
-| Có Sub1 là qua được mọi mùa lũ | **Sai.** Phần lớn giống Sub1 kém khi nước đọng lưng chừng cây trong thời gian dài | Kết quả tìm kiếm quanh [PMC6944782](https://pmc.ncbi.nlm.nih.gov/articles/PMC6944782) và [PMC4243076](https://pmc.ncbi.nlm.nih.gov/articles/PMC4243076); cần xác định đúng bài |
+| Có Sub1 là qua được mọi mùa lũ | **Sai.** Khi nước đọng lưng chừng, dòng ưu tú mang Sub1 cho ít hơn 49% so với dòng không mang | [Kato 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6944782/) (**đã đọc**, bản đầu của tài liệu này dẫn nhầm thêm một bài khác) |
 | Mang Sub1 thì mất năng suất khi không ngập | **Không thấy.** Nghiên cứu báo cáo không giảm năng suất chung trong điều kiện thuận lợi | [Scientific Reports 2018](https://www.nature.com/articles/s41598-018-27648-y) |
 | *Saltol* giúp chịu mặn ở giai đoạn mạ | Đúng. *Saltol* là một **vùng gen (QTL)** trên nhiễm sắc thể 1, không phải một gen | [Krishnamurthy 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7300257/) (**đã đọc phần chính**) |
 | Có *Saltol* là qua được mùa mặn | **Không chắc.** Khả năng chịu mặn lúc mạ và lúc trổ liên quan rất yếu, do các vùng gen khác nhau | [Singh và cộng sự 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8519845/) |
@@ -106,3 +115,81 @@ Dù chọn hướng nào:
 - Supabase: chỉ chạy SELECT (`PlayEvent`, `TrackEvent`, `GameCuration`), không ghi gì, không migration.
 - Chưa đặt ảnh cạnh game top (cổng 2), vì chưa có game.
 - Chưa đọc toàn văn phần lớn bài khoa học (mục 4).
+
+## 7. Game
+
+| | |
+| --- | --- |
+| Mã game | `g9k-rice-breeder`, chơi ở `/play/g9k-rice-breeder`, file ở `public/g/rice-breeder/` |
+| Thể loại | Chiến thuật theo mùa. Xếp vào `puzzle`, kỹ năng LOGIC, phụ MATH |
+| Tên | **Chip Lai Giống Lúa** / Chip's Rice Breeders, đủ 12 ngôn ngữ. 10 bản ngoài Việt và Anh chưa có người bản ngữ đọc lại |
+| Chữ trong game | Tiếng Việt và tiếng Anh, như các game tự làm gần đây. Người dùng 10 ngôn ngữ khác thấy tiếng Anh |
+| Mã và hình | Game9K tự viết, tự vẽ bằng code. Font Baloo 2 và Plus Jakarta Sans (SIL OFL 1.1) |
+
+### Khác hai game đã có
+
+| | 85 Ruộng Lúa | 84 Vườn Đậu | Game này |
+| --- | --- | --- | --- |
+| Việc người chơi làm | Chăm một khóm: tưới, bón, nâng rễ thân lá | Đoán tỉ lệ, tìm giống thuần | **Chọn giống cho ba ruộng theo dự báo, lai trước cho mùa sau** |
+| Không có | | | Không tưới, không bón, không chạm liên tục, không chờ |
+| Điểm | Tới 30 sao | Tới 30 sao | **Tổng số giạ, không trần sao**, đề của ngày |
+
+### Luật
+
+1. Ba ruộng: vùng trũng, xa kênh, ven biển. Mỗi ruộng báo thời tiết mùa này và mùa sau.
+2. **Chọn giống** cho từng ruộng. Số trên bao là "nền"; dấu trên bao khớp dấu trên ruộng thì giống đó chịu được. Hoặc cho ruộng nghỉ, thả cá, chắc chắn được 22 giạ.
+3. **Gieo sớm** né được mặn lúc trổ, nhưng bớt 12% giạ.
+4. **Lai** hai lượt mỗi mùa: chọn bố mẹ, được tám cây con. Nhìn bằng mắt chỉ đoán được nền; **xem DNA** (mỗi mùa thêm một bộ) mới thấy dấu và 12 nhiễm sắc thể tô màu theo giống gốc.
+5. Dòng mới có một bao, đủ một ruộng. Sau một mùa thì đủ cho cả ba.
+
+| Mùa | Điều giúp được | Điều không giúp |
+| --- | --- | --- |
+| Ngập chìm 8 tới 13 ngày | Sub1 | Gieo sớm |
+| Ngập chìm 17 ngày | Sub1 chỉ đỡ một phần | |
+| Nước đọng nhiều tuần | Giống không mang Sub1, hoặc ruộng nghỉ | **Sub1 kém hơn** |
+| Mặn lúc cây mạ | Saltol | |
+| Mặn lúc lúa trổ | Gieo sớm | **Saltol không giúp** |
+| Hạn lúc làm bông | Đoạn DNA của Way Rarem, đỡ một phần | |
+
+**Không may rủi:** ở mỗi chỗ bố mẹ khác nhau, đúng bốn cây con theo mỗi bên. Tám mùa luôn có cùng một bộ thời tiết, chỉ đổi thứ tự. Lai lại cùng một cặp ở cùng thời điểm luôn ra cùng tám cây. Test chặn `Math.random` trong `core.js`; `game.js` chỉ dùng nó để chọn đề mới.
+
+**Ba cách chơi:** Tám mùa (điểm là tổng giạ), Đề hôm nay (mọi người cùng đề, chỉ lần đầu tính điểm), Mùa nối mùa (đi tới khi kho thóc cạn).
+
+### Cân bằng
+
+Máy chơi thử, `node tools/games/rice-breeder-sim.mjs`. **Chưa thử với người thật.**
+
+| Cách chơi | Tám mùa (giữa) | Mùa nối mùa (giữa) |
+| --- | --- | --- |
+| Luôn gieo giống nền cao nhất | 801 | 798, 8 mùa |
+| Chọn giống theo mùa, không lai | 1.021 | 1.727, 14 mùa |
+| Lai, chọn bằng mắt | 1.153 | 3.009, 20 mùa |
+| Lai, xem DNA | 1.234, cao nhất 1.355 | 3.907, 24 mùa |
+
+**Điểm yếu:** ở chế độ Mùa nối mùa, điểm một ván phụ thuộc thứ tự thời tiết nhiều hơn hai chế độ kia. Ba chế độ gửi chung một loại điểm nên bảng kỷ lục của game nghiêng về Mùa nối mùa.
+
+### Học tập
+
+17 trang "Điều đã gặp", 5 trang "Chip mách". Trang mở khi người chơi gặp đúng chuyện đó trên ruộng. Lai AS996 với IR64-Sub1 rồi lai trở lại thì mở trang OM351, đúng con đường có thật. Ba cách tạo giống được tách rõ, không khen chê.
+
+## 8. Kỹ thuật
+
+- `core.js` luật, `art.js` hình, `text.js` chữ, `notes.js` sổ, `game.js` màn hình. Tải 128 KB, không gọi mạng ngoài.
+- `G9K.load`/`save`: bản lưu là hạt giống và các bước đã đi, mở lại đúng tám cây con đang xem.
+- Tốc độ, đo như tài liệu 80 (CPU chậm 6 lần, không GPU): **51 khung hình/giây** lúc chọn giống. Lúc mùa đang chạy (4 giây mỗi mùa) đo riêng được **15**; ở CPU thường là 56. Chưa đo trên điện thoại thật.
+- Migration `20270131090000_own_game_rice_breeder`: một dòng `GameCuration`, có test. Phiên điều phối áp sau khi chủ dự án duyệt.
+- Test: `tests/player/rice-breeder.test.ts`, `tests/mobile/rice-breeder.test.mjs` (sáu cỡ màn hình).
+
+## 9. Cổng 2: giao diện
+
+Ảnh ở `docs/nghiep-vu/anh/rice-breeder/`, chụp lại bằng `node tools/games/rice-breeder-shots.mjs`. Đã mở [mục Farm của Poki](https://poki.com/en/farm) ngày 24/12/2026 để so **ảnh bìa**. Chưa so được lúc đang chơi vì khung game của họ không tải trong phiên.
+
+- **Được:** cảnh ba khối ruộng nhìn là hiểu mỗi ruộng gặp gì. Bìa có Chip to, rõ, đọc được khi nhỏ.
+- **Kém hơn game top:** Poki nhiều bìa vẽ khối 3D bóng bẩy; hình ở đây phẳng. Khi mùa chạy, người chơi chỉ xem trong bốn giây. Phần lai nhiều chữ và số hơn một game nông trại thường, có thể khó với trẻ nhỏ.
+
+## 10. Việc còn lại
+
+1. Chủ dự án duyệt ảnh và tên.
+2. Tiến sĩ đọc 123b, trước hết là bốn trang ở mục 4 của tài liệu đó.
+3. Thử với người thật trong phút đầu, trên điện thoại tầm trung.
+4. Áp migration sau khi gộp. Sau 21 ngày chấm lại theo cổng 5.

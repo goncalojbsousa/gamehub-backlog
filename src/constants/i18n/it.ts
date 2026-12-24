@@ -6796,6 +6796,8 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
+    "owngame.g9k-rice-breeder.title":
+        "Chip incrocia le varietà di riso",
 };
 
 export default it;

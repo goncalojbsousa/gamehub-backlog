@@ -6798,6 +6798,8 @@ const vi = {
         "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
     "roadmap.item.5.0.0.features.8":
         "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
+    "owngame.g9k-rice-breeder.title":
+        "Chip Lai Giống Lúa",
 };
 
 export type TranslationKey = keyof typeof vi;
