@@ -55,6 +55,7 @@ const PrivacyVi = () => (
                     Khiếu nại bản quyền: tên, địa chỉ, email, điện thoại, số giấy tờ (nếu bạn nhập) và chứng cứ. Bên đưa game chỉ nhận tên, tác phẩm, căn cứ và chứng cứ của
                     bạn. Hồ sơ được giữ để giải quyết tranh chấp.
                 </li>
+                <li>Báo lỗi bảo mật bạn gửi ở trang Báo lỗi bảo mật: mô tả lỗi, các bước, địa chỉ trang, và email hoặc tên ghi công nếu bạn điền. Báo cáo được gửi tới đội Game9K qua email bằng dịch vụ Resend; trang không lưu báo cáo trong cơ sở dữ liệu.</li>
                 <li>Bản khai quyền của studio: tên pháp lý, quốc gia, họ tên người ký, thời điểm ký. Chỉ đội Game9K xem.</li>
                 <li>Kế hoạch bạn theo dõi ở Launchpad, mức bạn nói sẽ ủng hộ và việc muốn chơi thử. Studio chỉ thấy tổng số, không thấy tên bạn. Đây không phải khoản thanh toán.</li>
             </UL>

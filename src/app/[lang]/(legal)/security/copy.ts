@@ -16,8 +16,6 @@ export interface SecurityCopy {
     contactTitle: string;
     contactText: string;
     contactButton: string;
-    /** Without email: the feedback page, for a first message only. `{link}` is where the link goes. */
-    noEmail: string;
     onThisPage: string;
     sections: Record<SecuritySection, { title: string; text: string; items: string[] }>;
 }
@@ -27,10 +25,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Báo lỗi bảo mật',
         updated: 'Cập nhật 24/12/2026. Bản tiếng Việt là bản chính.',
         lead: 'Bạn tìm thấy một lỗ hổng trên Game9K? Hãy báo cho chúng tôi trước khi kể với người khác. Trang này nói rõ bạn được thử những gì, báo thế nào và Game9K làm gì sau đó.',
-        contactTitle: 'Gửi báo cáo',
+        contactTitle: 'Hoặc gửi email',
         contactText: 'Viết email bằng tiếng Việt hoặc tiếng Anh. Không cần tài khoản.',
         contactButton: 'Gửi email báo lỗi',
-        noEmail: 'Không dùng email? Đăng nhập rồi nhắn qua trang {link}, câu trả lời hiện ngay ở đó. Đừng viết chi tiết lỗi trong tin nhắn đó.',
         onThisPage: 'Trong trang này',
         sections: {
             report: {
@@ -85,10 +82,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Report a security problem',
         updated: 'Updated 24 December 2026. The Vietnamese version is the official one.',
         lead: 'Found a vulnerability on Game9K? Please tell us before you tell anyone else. This page explains what you may test, how to report it and what Game9K does next.',
-        contactTitle: 'Send a report',
+        contactTitle: 'Or send an email',
         contactText: 'Write to us in Vietnamese or English. No account needed.',
         contactButton: 'Email a report',
-        noEmail: 'No email? Sign in and message us on the {link} page; our reply shows up there. Please leave the details of the problem out of that message.',
         onThisPage: 'On this page',
         sections: {
             report: {
@@ -143,10 +139,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: '报告安全问题',
         updated: '更新于 2026 年 12 月 24 日。以越南语版本为准。',
         lead: '在 Game9K 上发现了漏洞？请先告诉我们，再告诉别人。本页说明你可以测试什么、如何报告，以及 Game9K 之后会怎么做。',
-        contactTitle: '提交报告',
+        contactTitle: '或发送邮件',
         contactText: '请用越南语或英语写邮件。无需账号。',
         contactButton: '发送报告邮件',
-        noEmail: '不用邮件？登录后可在{link}页面给我们留言，回复会显示在那里。请不要在留言中写漏洞细节。',
         onThisPage: '本页内容',
         sections: {
             report: { title: '报告应包含的内容', text: '简短也可以，只要我们能重现问题：', items: ['出现问题的页面或 API 地址；', '重现步骤，如有截图或视频请附上；', '攻击者可以利用它做什么；', '如果希望署名，请写明姓名或昵称。'] },
@@ -167,10 +162,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Informar de un problema de seguridad',
         updated: 'Actualizado el 24 de diciembre de 2026. La versión en vietnamita es la oficial.',
         lead: '¿Has encontrado una vulnerabilidad en Game9K? Cuéntanoslo antes que a nadie. Esta página explica qué puedes probar, cómo informar y qué hace Game9K después.',
-        contactTitle: 'Enviar un informe',
+        contactTitle: 'O envía un correo',
         contactText: 'Escríbenos en vietnamita o en inglés. No hace falta tener cuenta.',
         contactButton: 'Enviar informe por correo',
-        noEmail: '¿No usas correo? Inicia sesión y escríbenos en la página {link}; la respuesta aparecerá allí. No incluyas los detalles del problema en ese mensaje.',
         onThisPage: 'En esta página',
         sections: {
             report: { title: 'Qué debe incluir el informe', text: 'Puede ser breve, siempre que podamos reproducir el problema:', items: ['la dirección de la página o de la API;', 'los pasos para reproducirlo, con una captura o un vídeo si los tienes;', 'qué podría hacer un atacante;', 'el nombre o apodo que quieres que mencionemos, si lo deseas.'] },
@@ -191,10 +185,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'सुरक्षा समस्या की रिपोर्ट करें',
         updated: '24 दिसंबर 2026 को अपडेट किया गया। वियतनामी संस्करण ही आधिकारिक है।',
         lead: 'Game9K पर कोई सुरक्षा खामी मिली? किसी और को बताने से पहले हमें बताएँ। यह पेज बताता है कि आप क्या जाँच सकते हैं, रिपोर्ट कैसे करें और उसके बाद Game9K क्या करता है।',
-        contactTitle: 'रिपोर्ट भेजें',
+        contactTitle: 'या ईमेल भेजें',
         contactText: 'वियतनामी या अंग्रेज़ी में ईमेल लिखें। खाते की ज़रूरत नहीं।',
         contactButton: 'ईमेल से रिपोर्ट भेजें',
-        noEmail: 'ईमेल इस्तेमाल नहीं करते? साइन इन करके {link} पेज पर हमें संदेश भेजें, जवाब वहीं दिखेगा। उस संदेश में समस्या का विवरण न लिखें।',
         onThisPage: 'इस पेज पर',
         sections: {
             report: { title: 'रिपोर्ट में क्या लिखें', text: 'छोटी रिपोर्ट भी चलेगी, बस हम समस्या को दोहरा सकें:', items: ['जिस पेज या API में समस्या है उसका पता;', 'समस्या दोहराने के चरण, हो सके तो स्क्रीनशॉट या वीडियो के साथ;', 'हमलावर इससे क्या कर सकता है;', 'श्रेय चाहिए तो आपका नाम या उपनाम।'] },
@@ -215,10 +208,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'الإبلاغ عن مشكلة أمنية',
         updated: 'آخر تحديث: 24 ديسمبر 2026. النسخة الفيتنامية هي النسخة الرسمية.',
         lead: 'هل وجدت ثغرة في Game9K؟ أخبرنا قبل أن تخبر أي شخص آخر. توضح هذه الصفحة ما يمكنك اختباره، وكيف تبلّغ عنه، وما الذي يفعله Game9K بعد ذلك.',
-        contactTitle: 'إرسال بلاغ',
+        contactTitle: 'أو أرسل بريدًا إلكترونيًا',
         contactText: 'راسلنا بالفيتنامية أو الإنجليزية. لا حاجة إلى حساب.',
         contactButton: 'إرسال البلاغ بالبريد',
-        noEmail: 'لا تستخدم البريد الإلكتروني؟ سجّل الدخول وراسلنا عبر صفحة {link}، وسيظهر ردنا هناك. لا تكتب تفاصيل المشكلة في تلك الرسالة.',
         onThisPage: 'في هذه الصفحة',
         sections: {
             report: { title: 'ما الذي يتضمنه البلاغ', text: 'يكفي بلاغ قصير ما دمنا نستطيع إعادة إظهار المشكلة:', items: ['عنوان الصفحة أو واجهة API؛', 'خطوات إعادة إظهار المشكلة، مع صورة أو فيديو إن وُجد؛', 'ما الذي يمكن لمهاجم أن يفعله بها؛', 'الاسم أو اللقب الذي تريد أن نذكره، إن رغبت.'] },
@@ -239,10 +231,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Signaler un problème de sécurité',
         updated: 'Mis à jour le 24 décembre 2026. La version vietnamienne fait foi.',
         lead: 'Vous avez trouvé une faille sur Game9K ? Prévenez-nous avant d’en parler à d’autres. Cette page explique ce que vous pouvez tester, comment nous le signaler et ce que Game9K fait ensuite.',
-        contactTitle: 'Envoyer un signalement',
+        contactTitle: 'Ou envoyez un e-mail',
         contactText: 'Écrivez-nous en vietnamien ou en anglais. Aucun compte nécessaire.',
         contactButton: 'Signaler par e-mail',
-        noEmail: 'Pas d’e-mail ? Connectez-vous et écrivez-nous sur la page {link} ; notre réponse s’y affichera. N’indiquez pas les détails du problème dans ce message.',
         onThisPage: 'Sur cette page',
         sections: {
             report: { title: 'Que doit contenir le signalement', text: 'Il peut être court, tant que nous pouvons reproduire le problème :', items: ['l’adresse de la page ou de l’API ;', 'les étapes pour le reproduire, avec une capture ou une vidéo si possible ;', 'ce qu’un attaquant pourrait en faire ;', 'le nom ou le pseudo à citer, si vous le souhaitez.'] },
@@ -263,10 +254,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Relatar um problema de segurança',
         updated: 'Atualizado em 24 de dezembro de 2026. A versão em vietnamita é a oficial.',
         lead: 'Encontrou uma vulnerabilidade na Game9K? Conte para nós antes de contar a qualquer pessoa. Esta página explica o que você pode testar, como relatar e o que a Game9K faz depois.',
-        contactTitle: 'Enviar um relato',
+        contactTitle: 'Ou envie um e-mail',
         contactText: 'Escreva em vietnamita ou inglês. Não é preciso ter conta.',
         contactButton: 'Enviar relato por e-mail',
-        noEmail: 'Não usa e-mail? Entre na sua conta e escreva para nós na página {link}; a resposta aparece lá. Não coloque os detalhes do problema nessa mensagem.',
         onThisPage: 'Nesta página',
         sections: {
             report: { title: 'O que incluir no relato', text: 'Pode ser curto, desde que possamos reproduzir o problema:', items: ['o endereço da página ou da API;', 'os passos para reproduzir, com captura de tela ou vídeo, se tiver;', 'o que um invasor poderia fazer com isso;', 'o nome ou apelido para o crédito, se quiser.'] },
@@ -287,10 +277,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Сообщить о проблеме безопасности',
         updated: 'Обновлено 24 декабря 2026 года. Официальной считается вьетнамская версия.',
         lead: 'Нашли уязвимость на Game9K? Сообщите нам прежде, чем рассказывать другим. На этой странице сказано, что можно проверять, как сообщить и что Game9K делает дальше.',
-        contactTitle: 'Отправить отчёт',
+        contactTitle: 'Или напишите письмо',
         contactText: 'Пишите на вьетнамском или английском. Аккаунт не нужен.',
         contactButton: 'Сообщить по эл. почте',
-        noEmail: 'Не пользуетесь почтой? Войдите в аккаунт и напишите нам на странице «{link}», ответ появится там же. Не указывайте в этом сообщении подробности проблемы.',
         onThisPage: 'На этой странице',
         sections: {
             report: { title: 'Что указать в отчёте', text: 'Можно коротко, главное, чтобы мы смогли воспроизвести проблему:', items: ['адрес страницы или API;', 'шаги для воспроизведения, по возможности со снимком экрана или видео;', 'что может сделать злоумышленник;', 'имя или псевдоним для упоминания, если хотите.'] },
@@ -311,10 +300,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'セキュリティの問題を報告する',
         updated: '2026年12月24日更新。ベトナム語版を正式版とします。',
         lead: 'Game9K で脆弱性を見つけましたか？ほかの人に話す前に、まず私たちに知らせてください。このページでは、試してよいこと、報告の方法、その後の Game9K の対応を説明します。',
-        contactTitle: '報告を送る',
+        contactTitle: 'メールで送る場合',
         contactText: 'ベトナム語または英語でメールをお送りください。アカウントは不要です。',
         contactButton: 'メールで報告する',
-        noEmail: 'メールを使わない場合は、ログインして「{link}」ページからご連絡ください。返信はそのページに表示されます。そのメッセージには問題の詳細を書かないでください。',
         onThisPage: 'このページの内容',
         sections: {
             report: { title: '報告に含めること', text: '短くてもかまいません。私たちが問題を再現できるように書いてください。', items: ['問題のあるページまたは API のアドレス', '再現の手順（あればスクリーンショットや動画も）', '攻撃者がそれを使って何ができるか', '名前の掲載を希望する場合は、お名前またはニックネーム'] },
@@ -335,10 +323,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: '보안 문제 신고',
         updated: '2026년 12월 24일 업데이트. 베트남어판이 공식 버전입니다.',
         lead: 'Game9K에서 취약점을 발견하셨나요? 다른 사람에게 말하기 전에 먼저 알려 주세요. 이 페이지는 무엇을 테스트할 수 있는지, 어떻게 신고하는지, 그 뒤 Game9K가 무엇을 하는지 설명합니다.',
-        contactTitle: '신고 보내기',
+        contactTitle: '또는 이메일 보내기',
         contactText: '베트남어나 영어로 이메일을 보내 주세요. 계정은 필요 없습니다.',
         contactButton: '이메일로 신고하기',
-        noEmail: '이메일을 쓰지 않으시나요? 로그인한 뒤 {link} 페이지에서 메시지를 남겨 주세요. 답변은 그곳에 표시됩니다. 그 메시지에는 문제의 세부 내용을 적지 마세요.',
         onThisPage: '이 페이지의 내용',
         sections: {
             report: { title: '신고에 담을 내용', text: '짧아도 괜찮습니다. 저희가 문제를 재현할 수 있으면 됩니다.', items: ['문제가 있는 페이지나 API 주소', '재현 단계(있다면 스크린샷이나 동영상도)', '공격자가 이것으로 할 수 있는 일', '이름을 올리고 싶다면 이름이나 닉네임'] },
@@ -359,10 +346,9 @@ export const SECURITY_COPY: Record<LocaleCode, SecurityCopy> = {
         title: 'Segnalare un problema di sicurezza',
         updated: 'Aggiornato il 24 dicembre 2026. Fa fede la versione vietnamita.',
         lead: 'Hai trovato una vulnerabilità su Game9K? Dillo a noi prima che ad altri. Questa pagina spiega che cosa puoi provare, come segnalarlo e che cosa fa Game9K dopo.',
-        contactTitle: 'Invia una segnalazione',
+        contactTitle: 'Oppure invia un’email',
         contactText: 'Scrivici in vietnamita o in inglese. Non serve un account.',
         contactButton: 'Segnala via email',
-        noEmail: 'Non usi l’email? Accedi e scrivici dalla pagina {link}: la risposta comparirà lì. Non inserire i dettagli del problema in quel messaggio.',
         onThisPage: 'In questa pagina',
         sections: {
             report: { title: 'Che cosa includere', text: 'Può essere breve, purché possiamo riprodurre il problema:', items: ['l’indirizzo della pagina o dell’API;', 'i passaggi per riprodurlo, con uno screenshot o un video se li hai;', 'che cosa potrebbe farne un malintenzionato;', 'il nome o il nickname da citare, se lo desideri.'] },
