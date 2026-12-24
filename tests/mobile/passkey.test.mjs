@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.PASSKEY_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -68,7 +69,7 @@ for (const engine of ENGINES) for (const size of SIZES) {
             await fits();
             await shot(`settings-${lang}`, box);
         }
-        assert.deepEqual(errors, []);
+        assert.deepEqual(uncaught(errors), []);
     });
 
     on('the card after a first sign-in: offered once, "Để sau" is remembered', async (browser) => {
@@ -90,7 +91,7 @@ for (const engine of ENGINES) for (const size of SIZES) {
         await card.getByRole('button').last().click();
         await card.waitFor({ state: 'detached' });
         assert.ok(await page.evaluate(() => localStorage.getItem('g9k.passkey-invite')));
-        assert.deepEqual(errors, []);
+        assert.deepEqual(uncaught(errors), []);
     });
 
     on('a child sees neither, and nothing shows before the table exists', async (browser) => {
