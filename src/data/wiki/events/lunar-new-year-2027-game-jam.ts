@@ -7,7 +7,7 @@ export default {
         vi: {
             title: 'Hội làm game Tết 2027',
             summary: 'Game Jam Tết 2027 cho studio, chủ đề "Sum họp": nhận bài 05/01 – 24/01/2027, người chơi chơi 30/01 – 12/02/2027.',
-            body: `Hội làm game Tết 2027, còn gọi là Game Jam Tết 2027, mời các studio làm game theo chủ đề **"Sum họp"**. Về nhà, gói bánh, dọn nhà, chợ hoa, chúc Tết ông bà: studio diễn giải theo cách của mình. Bài đạt được lên kệ đúng dịp Tết để mọi người chơi miễn phí.
+            body: `Hội làm game Tết 2027, còn gọi là Game Jam Tết 2027, mời các studio làm game theo chủ đề **"Sum họp"**. Về nhà, gói bánh, dọn nhà, chợ hoa, chúc Tết ông bà: studio diễn giải theo cách của mình. Bài đạt được lên kệ đúng dịp [Tết](/wiki/events/lunar-new-year-2027) để mọi người chơi miễn phí. Luật đầy đủ nằm ở [trang hội](/jams/lunar-new-year-2027).
 
 ## Lịch
 
@@ -61,7 +61,7 @@ Chơi, và bình chọn game mình thích. Mỗi tài khoản có một phiếu 
         en: {
             title: 'Lunar New Year 2027 Game Jam',
             summary: 'A game jam for studios on the theme "Together": enter from 5 to 24 January 2027, play from 30 January to 12 February.',
-            body: `The Lunar New Year 2027 Game Jam invites studios to make a game on the theme **"Together"**. Going home, wrapping rice cakes, tidying the house, the flower market, New Year wishes for grandparents: each studio reads it in its own way. Games that pass go on the shelf during Tết, free for everyone.
+            body: `The Lunar New Year 2027 Game Jam invites studios to make a game on the theme **"Together"**. Going home, wrapping rice cakes, tidying the house, the flower market, New Year wishes for grandparents: each studio reads it in its own way. Games that pass go on the shelf during [Tết](/wiki/events/lunar-new-year-2027), free for everyone. The full rules are on the [jam page](/jams/lunar-new-year-2027).
 
 ## Schedule
 
@@ -113,7 +113,7 @@ Play, and vote for the games they like. Each account has one vote a day, for a g
             infobox: { Theme: 'Together', Entries: '5–24 January 2027', 'Play and vote': '30 January – 12 February 2027', Results: '20 February 2027', 'Most entries': '40', 'Prize money': 'None' },
         },
     },
-    related: ['events/lunar-new-year-2027', 'studios/game9k-studio'],
+    related: ['events/lunar-new-year-2027', 'studios/game9k'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -14,7 +14,7 @@ export default {
 Chip là một chú cáo đỏ của Trái Đất, được nhân hoá để kể chuyện. Chip không có phép thuật. Điều Chip giỏi nhất là tò mò: thấy gì lạ cũng hỏi "vì sao?".
 
 - **Ấm áp:** Chip rủ "mình cùng làm nhé", không thúc ép.
-- **Khéo tay:** Chip mê lái xe, từ xe ủi tuyết 9KPlow tới con tàu 9KShip.
+- **Khéo tay:** Chip mê lái xe, từ xe ủi tuyết 9KPlow tới con tàu [9KShip](/wiki/world/9kship).
 - **Hay ngủ trưa:** vì thế Chip cũng hay nhắc bạn nghỉ mắt.
 
 ## Chip làm gì trên Game9K?
@@ -51,7 +51,7 @@ Tên "Chip" viết không dấu và giống hệt nhau ở mọi ngôn ngữ. "C
 Chip is a red fox from Earth who walks, talks and tells stories. There is no magic involved. What Chip does best is wonder: anything unusual gets a "why?".
 
 - **Warm:** Chip says "let's try it together" and never pushes.
-- **Good with machines:** Chip loves driving, from the 9KPlow in the snow to the 9KShip.
+- **Good with machines:** Chip loves driving, from the 9KPlow in the snow to the [9KShip](/wiki/world/9kship).
 - **Fond of naps:** which is why Chip also reminds you to rest your eyes.
 
 ## What does Chip do on Game9K?

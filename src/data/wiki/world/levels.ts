@@ -32,7 +32,7 @@ Những cấp đầu lên nhanh, các cấp sau cần nhiều thời gian hơn. 
 | Chơi xong một lượt | +2 | 20 lần mỗi ngày |
 | Thử một game mới | +5 | 5 lần mỗi ngày |
 | Phá kỷ lục của chính mình | +5 | 5 lần mỗi ngày |
-| Xong thử thách ngày | +20 | 1 lần mỗi ngày |
+| Xong [thử thách ngày](/wiki/world/daily-challenge) | +20 | 1 lần mỗi ngày |
 | Chuỗi 7, 30 và 100 ngày | +30 | Ở mỗi mốc |
 | Đánh dấu một game là đang chơi | +5 | Mỗi game 1 lần mỗi ngày |
 | Đánh dấu một game là đã hoàn thành | +30 | Mỗi game 1 lần |
@@ -78,7 +78,7 @@ The first levels come quickly; the later ones take longer. XP never goes down, s
 | Finish a round | +2 | 20 times a day |
 | Try a new game | +5 | 5 times a day |
 | Beat your own record | +5 | 5 times a day |
-| Finish the daily challenge | +20 | Once a day |
+| Finish the [daily challenge](/wiki/world/daily-challenge) | +20 | Once a day |
 | Reach a 7, 30 or 100 day streak | +30 | At each milestone |
 | Mark a game as playing | +5 | Once per game per day |
 | Mark a game as completed | +30 | Once per game |

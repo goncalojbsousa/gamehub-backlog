@@ -99,7 +99,7 @@ Câu trả lời là một bản lưu mới nằm trên cùng, nên không máy 
 
 - Địa chỉ có `?c=<mã thách>` hoặc `?daily=1` (thẻ thử thách, Chip chỉ đường tới thử thách) là lượt vào bắt đầu ván mới.
 - Game khai khoá nào là ván đang dở: `G9K.load({ round: ['now'] })`. SDK bỏ các khoá đó khi trả bản lưu, và gắn lại vào mọi bản lưu trong lượt vào này. Sao, màn, sổ kiếm được vẫn tính; ván dở không mất.
-- Game không khai `round` thì lượt vào này mở như thường.
+- Game không khai `round` thì lượt vào này mở như thường. `music-hall` và `english-hunt` không lưu bài hay lượt đang chơi dở nên không cần khai: vào từ lời thách luôn là lượt mới.
 
 ### Màn và điểm cho mục "Đang chơi dở"
 
@@ -167,6 +167,7 @@ Công sức chỉ tính phần bản lưu: **S** là đổi chỗ ghi và thêm 
 | `grid-reveal` | màn | kết quả từng tranh, tranh đang tô | số tranh xong | cookie | M |
 | `forest-reveal` | màn | kết quả từng tranh | số tranh xong | cookie | M |
 | `chain-fold` | màn | năng lượng tốt nhất từng màn | số màn xong | cookie | M |
+| `bridge-builder` | màn | sao, điểm và bản vẽ từng màn, mẹo đã gặp | tổng sao | **đã xong**, cả Chip gợi ý và sổ | — |
 | `chess-ladder` | bậc | bậc, thành tích, ván đang đấu | bậc đang mở | localStorage | M |
 | `snow-maze` | màn trong một lượt | màn đang tới | số màn | chưa lưu | M, xem lại lượt tính điểm trước |
 | `sudoku` | ván dài | bàn đang giải, số giây đã qua | bỏ trống (so theo giờ) | chưa lưu | M |

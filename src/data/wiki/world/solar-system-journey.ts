@@ -43,7 +43,7 @@ Ai cũng có tàu riêng, kể cả khách chưa đăng nhập. Vào một nhóm
 
 ## Hệ Mặt Trời đúng vị trí thật
 
-Trang Hệ Mặt Trời của tàu đặt các hành tinh theo vị trí thật lúc bạn xem, tính từ số liệu quỹ đạo của NASA JPL. Bạn chọn được khoảng cách "Thật" hoặc "Dễ nhìn", và tua thời gian tới lui.
+[Trang Hệ Mặt Trời của tàu](/journey/system) đặt các hành tinh theo vị trí thật lúc bạn xem, tính từ số liệu quỹ đạo của NASA JPL. Bạn chọn được khoảng cách "Thật" hoặc "Dễ nhìn", và tua thời gian tới lui.
 `,
             infobox: { 'Số chặng': '10', 'Điểm đầu': 'Trái Đất', 'Điểm cuối': 'Mặt Trời', 'Đã mở': 'Chặng 1 và 2', 'Góp tối đa': '60 XP mỗi người mỗi ngày' },
         },
@@ -86,7 +86,7 @@ During the Earth stage, a group unlocks things for its shared Earth one by one: 
 
 ## Planets where they really are
 
-The ship's Solar System page places the planets where they really are at the moment you look, worked out from NASA JPL orbital data. You can switch between true and easy-to-read distances, and move time backwards and forwards.
+The ship's [Solar System page](/journey/system) places the planets where they really are at the moment you look, worked out from NASA JPL orbital data. You can switch between true and easy-to-read distances, and move time backwards and forwards.
 `,
             infobox: { Stages: '10', Start: 'Earth', Finish: 'The Sun', Open: 'Stages 1 and 2', 'Daily limit': '60 XP per person' },
         },

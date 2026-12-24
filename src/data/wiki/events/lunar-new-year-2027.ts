@@ -30,11 +30,11 @@ Tháng Chạp năm Bính Ngọ có 29 ngày, nên giao thừa rơi vào đêm 29
 
 ## Bầu trời đêm mùng 1
 
-Tối 06/02/2027 có nhật thực hình khuyên. Lúc cực đại là 22:59 giờ Việt Nam. Việt Nam đang là ban đêm nên không nhìn thấy, nhưng bạn có thể hẹn nhau mở cảnh 3D trên Game9K.
+Tối 06/02/2027 có [nhật thực hình khuyên](/wiki/events/annular-solar-eclipse-2027). Lúc cực đại là 22:59 giờ Việt Nam. Việt Nam đang là ban đêm nên không nhìn thấy, nhưng bạn có thể hẹn nhau mở cảnh 3D trên Game9K.
 
 ## Hội làm game Tết 2027
 
-Trong đúng 14 ngày này, các game dự Hội làm game Tết 2027 của studio cũng lên kệ để mọi người chơi miễn phí.
+Trong đúng 14 ngày này, các game studio dự [Hội làm game Tết 2027](/wiki/events/lunar-new-year-2027-game-jam) cũng lên kệ để mọi người chơi miễn phí.
 `,
             infobox: { 'Bắt đầu': '30/01/2027 (23 tháng Chạp)', 'Mùng 1': '06/02/2027', 'Kết thúc': '12/02/2027 (mùng 7)', 'Huy hiệu': 'Xong thử thách 10 trong 14 ngày', 'Chi phí': 'Miễn phí' },
         },
@@ -66,11 +66,11 @@ Points are only for friendly comparison within your group. There are no prizes, 
 
 ## The sky on the first night
 
-There is an annular solar eclipse on 6 February 2027. Its peak is at 22:59 in Vietnam. It is night there, so the eclipse cannot be seen, but you can meet up in the 3D scene on Game9K.
+There is an [annular solar eclipse](/wiki/events/annular-solar-eclipse-2027) on 6 February 2027. Its peak is at 22:59 in Vietnam. It is night there, so the eclipse cannot be seen, but you can meet up in the 3D scene on Game9K.
 
 ## The Lunar New Year 2027 Game Jam
 
-During the same 14 days, the studio games entered in the Lunar New Year 2027 Game Jam are on the shelf, free for everyone to play.
+During the same 14 days, the studio games entered in the [Lunar New Year 2027 Game Jam](/wiki/events/lunar-new-year-2027-game-jam) are on the shelf, free for everyone to play.
 `,
             infobox: { Starts: '30 January 2027', 'First day of Tết': '6 February 2027', Ends: '12 February 2027', Badge: 'Challenges on 10 of the 14 days', Price: 'Free' },
         },

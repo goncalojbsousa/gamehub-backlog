@@ -231,6 +231,10 @@
     }
     /** Đã đi tới đâu, cho G9K.save(): tổng số sao. */
     function reached(k) { return (k && k.stars || []).reduce(function (n, v) { return n + whole(v, 3); }, 0); }
+    /** Việc đang dở: lời thách và thẻ thử thách mở ván mới, phần này được cất lại. */
+    var ROUND = ['now', 'city', 'run'];
+    /** Dòng "Đang chơi dở": thành phố kế tiếp và số sao. Chưa có gì hoặc đủ mười hai thành phố thì thôi. */
+    function label(o) { var k = read(o), lit = k.stars.filter(Boolean).length; return { level: Math.min(LEVELS.length, lit + 1), score: reached(k), done: !k.now && (!lit || lit === LEVELS.length) }; }
     /** Chơi lại từ đầu: sao và việc đang dở bỏ đi; điểm cao nhất và sổ học tập ở lại. */
     function again(k) { var f = read(null); f.best = k.best.slice(); f.town = { best: k.town.best, days: k.town.days }; f.met = k.met; f.plays = k.plays; return f; }
     /** Thành phố đang xây, gọn thành các món đã đặt; dựng lại bằng chính luật chơi. */
@@ -247,7 +251,7 @@
         return s;
     }
 
-    var api = { read: read, reached: reached, again: again, pack: pack, resume: resume, REST: REST, STEPS: STEPS, DT: DT, DAWN: DAWN, LINE_MW: LINE_MW, REACH: REACH, EFF: EFF, KIT: KIT, ORDER: ORDER, USE: USE, WIND: WIND, SKY: SKY, LEVELS: LEVELS, hourOf: hourOf, sunAt: sunAt, windAt: windAt, turbine: turbine, need: need, isUse: isUse,
+    var api = { read: read, reached: reached, ROUND: ROUND, label: label, again: again, pack: pack, resume: resume, REST: REST, STEPS: STEPS, DT: DT, DAWN: DAWN, LINE_MW: LINE_MW, REACH: REACH, EFF: EFF, KIT: KIT, ORDER: ORDER, USE: USE, WIND: WIND, SKY: SKY, LEVELS: LEVELS, hourOf: hourOf, sunAt: sunAt, windAt: windAt, turbine: turbine, need: need, isUse: isUse,
         create: create, find: find, wake: wake, canPut: canPut, put: put, take: take, whyNot: whyNot, link: link, cut: cut, lineOf: lineOf, undo: undo, step: step, forecast: forecast, runDay: runDay, steady: steady, carbon: carbon, stars: stars, points: points, thrift: thrift,
         dayOf: dayOf, startTown: startTown, offers: offers, closeDay: closeDay, nextDay: nextDay, hint: hint, solve: solve };
     if (typeof module === 'object' && module.exports) module.exports = api; else root.LightCore = api;

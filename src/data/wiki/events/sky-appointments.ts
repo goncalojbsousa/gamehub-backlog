@@ -15,17 +15,17 @@ Giờ Việt Nam. Giờ nhật thực và nguyệt thực theo danh mục của 
 
 | Ngày | Sự kiện | Giờ |
 | --- | --- | --- |
-| 03/01 | Trái Đất gần Mặt Trời nhất | 06:36, sai số tới 4 giờ |
-| 06/02 | Nhật thực hình khuyên | 22:59 |
-| 11/02 | Sao Mộc xung đối | 08:03, sai số tới 90 phút |
-| Tuần 15 – 21/02 | Diễu hành hành tinh | Tự tìm trong thử thách |
-| 19/02 | Sao Hỏa xung đối | 22:42, sai số tới 90 phút |
+| 03/01 | [Trái Đất gần Mặt Trời nhất](/wiki/events/earth-perihelion-2027) | 06:36, sai số tới 4 giờ |
+| 06/02 | [Nhật thực hình khuyên](/wiki/events/annular-solar-eclipse-2027) | 22:59 |
+| 11/02 | [Sao Mộc xung đối](/wiki/events/jupiter-opposition-2027) | 08:03, sai số tới 90 phút |
+| Tuần 15 – 21/02 | [Diễu hành hành tinh](/wiki/events/planet-parade-february-2027) | Tự tìm trong thử thách |
+| 19/02 | [Sao Hỏa xung đối](/wiki/events/mars-opposition-2027) | 22:42, sai số tới 90 phút |
 | 21/02 | Nguyệt thực nửa tối | 06:12 |
 | 21/03 | Xuân phân | 03:26 |
 | 21/06 | Hạ chí | 21:10 |
 | 05/07 | Trái Đất xa Mặt Trời nhất | 13:11, sai số tới 4 giờ |
 | 18/07 | Nguyệt thực nửa tối | 23:02 |
-| 02/08 | Nhật thực toàn phần | 17:06 |
+| 02/08 | [Nhật thực toàn phần](/wiki/events/total-solar-eclipse-2027) | 17:06 |
 | 17/08 | Nguyệt thực nửa tối | 14:13 |
 | 23/09 | Thu phân | 13:02 |
 | 28/09 | Sao Hải Vương xung đối | 20:54, sai số tới 90 phút |
@@ -64,17 +64,17 @@ All times are Vietnam time (UTC+7). Eclipse times follow NASA's catalogue. Game9
 
 | Date | Event | Time |
 | --- | --- | --- |
-| 3 January | Earth closest to the Sun | 06:36, within 4 hours |
-| 6 February | Annular solar eclipse | 22:59 |
-| 11 February | Jupiter at opposition | 08:03, within 90 minutes |
-| Week of 15–21 February | Planet parade | Find it yourself in the challenge |
-| 19 February | Mars at opposition | 22:42, within 90 minutes |
+| 3 January | [Earth closest to the Sun](/wiki/events/earth-perihelion-2027) | 06:36, within 4 hours |
+| 6 February | [Annular solar eclipse](/wiki/events/annular-solar-eclipse-2027) | 22:59 |
+| 11 February | [Jupiter at opposition](/wiki/events/jupiter-opposition-2027) | 08:03, within 90 minutes |
+| Week of 15–21 February | [Planet parade](/wiki/events/planet-parade-february-2027) | Find it yourself in the challenge |
+| 19 February | [Mars at opposition](/wiki/events/mars-opposition-2027) | 22:42, within 90 minutes |
 | 21 February | Penumbral lunar eclipse | 06:12 |
 | 21 March | March equinox | 03:26 |
 | 21 June | June solstice | 21:10 |
 | 5 July | Earth farthest from the Sun | 13:11, within 4 hours |
 | 18 July | Penumbral lunar eclipse | 23:02 |
-| 2 August | Total solar eclipse | 17:06 |
+| 2 August | [Total solar eclipse](/wiki/events/total-solar-eclipse-2027) | 17:06 |
 | 17 August | Penumbral lunar eclipse | 14:13 |
 | 23 September | September equinox | 13:02 |
 | 28 September | Neptune at opposition | 20:54, within 90 minutes |

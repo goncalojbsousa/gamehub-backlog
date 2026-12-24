@@ -2,7 +2,7 @@ import type { WikiPage } from '@/src/lib/wiki/types';
 
 export default {
     category: 'studios',
-    slug: 'game9k-studio',
+    slug: 'game9k',
     text: {
         vi: {
             title: 'Game9K Studio',
@@ -102,7 +102,7 @@ Các game khoa học ở đây dùng mô hình đơn giản để dễ hiểu. C
 
 ## Studio khác trên Game9K
 
-Studio Việt Nam và quốc tế đều gửi game được tại trang Studio. Người gửi cần từ 18 tuổi. Mỗi game được kiểm tra theo cùng một bộ quy tắc trước khi lên kệ. Game do Game9K tự làm không dự các hội làm game, vì Game9K là ban tổ chức.
+Studio Việt Nam và quốc tế đều gửi game được tại [trang Studio](/studio). Người gửi cần từ 18 tuổi. Mỗi game được kiểm tra theo cùng một bộ quy tắc trước khi lên kệ. Game do Game9K tự làm không dự các hội làm game, vì Game9K là ban tổ chức.
 `,
             infobox: { 'Loại': 'Nhóm làm game của Game9K', 'Vai trò chính của Game9K': 'Cổng chọn lọc game', 'Nền tảng': 'Trình duyệt, điện thoại và máy tính', 'Linh vật': 'Chip' },
         },
@@ -204,13 +204,13 @@ The science games here use simple models so that they are easy to understand. Pl
 
 ## Other studios on Game9K
 
-Studios from Vietnam and abroad can submit games on the Studio page. The person submitting must be 18 or older. Every game is checked against the same rules before it goes on the shelf. Games made by Game9K do not enter its game jams, because Game9K is the organiser.
+Studios from Vietnam and abroad can submit games on the [Studio page](/studio). The person submitting must be 18 or older. Every game is checked against the same rules before it goes on the shelf. Games made by Game9K do not enter its game jams, because Game9K is the organiser.
 `,
             infobox: { Type: "Game9K's own game team", 'What Game9K mainly is': 'A curated game portal', Platform: 'Browser, on phones and computers', Mascot: 'Chip' },
         },
     },
     gameIds: ['g9k-xe-ui-tuyet', 'g9k-o-an-quan', 'g9k-time-train', 'g9k-molecule-lab', 'g9k-orbit-launch', 'g9k-music-hall'],
-    related: ['world/chip', 'world/friend-challenges', 'events/lunar-new-year-2027-game-jam'],
+    related: ['games/time-train', 'world/chip', 'world/friend-challenges', 'events/lunar-new-year-2027-game-jam'],
     newsSlugs: ['snow-plow-guide', 'mandarin-square-capturing-guide', 'molecule-lab-guide'],
     sources: [],
     updated: '2026-12-24',
