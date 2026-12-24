@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
 import { isOwnGame, OWN_GAME_SKILLS, OWN_GAMES_LOWER_IS_BETTER, ownGames } from '../../src/data/own-games';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
+import { findWiki } from '../../src/lib/wiki/pages';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
 // Chip tập gọi tên gia phả 18 đời: tên từng đời, câu hỏi, điểm, bản lưu và 12 ngôn ngữ. docs/nghiep-vu/119-chip-family-tree-18.md
@@ -131,4 +132,17 @@ test('all twelve languages say everything; the slots stay; Chip keeps its name',
 test('the notebook has a page for each of the eighteen and four tips', () => {
     assert.deepEqual(Object.keys(N.found), D.GENS.filter((g) => g.n).map((g) => D.id(g.n))); assert.equal(Object.keys(N.tips).length, 4);
     for (const n of [...Object.values(N.tips), ...Object.values(N.found)]) for (const i of [0, 1]) { assert.ok(n.title[i].length <= 80, n.title[i]); assert.ok(n.text[i].length > 20 && n.text[i].length <= 500, n.title[i]); }
+});
+
+test('the tables of the wiki page are the names of the game, all eighteen, in both languages', () => {
+    const { vi, en } = findWiki('world', 'eighteen-generations')!.text, rows = (body: string) => body.split('\n').filter((l) => /^\| [+−]\d \|/.test(l)).map((l) => l.slice(1, -1).split('|').map((c) => c.trim()));
+    const [a, b] = [rows(vi.body), rows(en!.body)], gens = D.GENS.filter((g) => g.n); assert.deepEqual([a.length, b.length], [18, 18]);
+    gens.forEach((g, i) => {
+        const step = `${g.n > 0 ? '+' : '−'}${Math.abs(g.n)}`, day = (g.day ?? []).join(', ');
+        assert.deepEqual(a[i].slice(0, 3), [step, day, g.hv]); assert.deepEqual([b[i][0], b[i][2]], [step, day]);
+        for (const c of g.han) assert.ok(a[i][3].includes(c) && b[i][3].includes(c), `${step} ${c}`);
+    });
+    assert.deepEqual([3, 4, 5, 9, -1, -4, -5].map((n) => b[gens.findIndex((g) => g.n === n)][1]), ['great-grandparent', 'great-great-grandparent', '3 × great-grandparent', '7 × great-grandparent', 'child', 'great-great-grandchild', '3 × great-grandchild']);
+    for (const n of [3, 4]) for (const word of [D.of(n).north!, D.of(n).south!]) assert.ok(vi.body.includes(`| ${word}`) && en!.body.includes(`| ${word}`), word);
+    assert.doesNotMatch(read('src/data/wiki/world/eighteen-generations.ts'), /^\| [+−]\d/m, 'no name typed into the tables by hand');
 });
