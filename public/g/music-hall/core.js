@@ -140,11 +140,13 @@
     }
     /** How far a player has come, for G9K.save: only ever grows. */
     function reached(raw) { var n = 0, best = raw && raw.best; if (best && typeof best === 'object') Object.keys(best).forEach(function (k) { if (best[k] > 0 && best[k] <= 1000) n += Math.floor(best[k]); }); return n + (raw && Array.isArray(raw.met) ? Math.min(60, raw.met.length) : 0); }
+    /** What "Unfinished games" says: the next song and the stars. A song is never kept half way, so there is nothing to set aside. */
+    function label(raw, ids) { var k = load(raw, ids), n = ids.filter(function (id) { return played(k, id); }).length; return { level: Math.min(ids.length, n + 1), score: ids.reduce(function (sum, id) { return sum + starsOf(k, id); }, 0), done: !n || n === ids.length }; }
     /** The delay of the sound belongs to a device and its headphones, so it is kept apart from the save. null when it makes no sense. */
     function lagFrom(x) { return typeof x === 'number' && x >= 0 && x <= 0.4 ? x : null; }
     function played(k, id) { return [0, 1, 2].some(function (l) { return k.stars[id + l] !== undefined; }); }
     function starsOf(k, id) { return Math.max(0, k.stars[id + 0] || 0, k.stars[id + 1] || 0, k.stars[id + 2] || 0); }
 
-    var api = { LEVELS: LEVELS, BAR: BAR, SUSTAIN: SUSTAIN, midi: midi, parse: parse, strings: strings, roots: roots, chart: chart, create: create, press: press, release: release, tick: tick, accuracy: accuracy, score: score, stars: stars, advice: advice, lagOf: lagOf, fresh: fresh, load: load, reached: reached, lagFrom: lagFrom, played: played, starsOf: starsOf };
+    var api = { LEVELS: LEVELS, BAR: BAR, SUSTAIN: SUSTAIN, midi: midi, parse: parse, strings: strings, roots: roots, chart: chart, create: create, press: press, release: release, tick: tick, accuracy: accuracy, score: score, stars: stars, advice: advice, lagOf: lagOf, fresh: fresh, load: load, reached: reached, label: label, lagFrom: lagFrom, played: played, starsOf: starsOf };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HallCore = api;
 })(typeof self !== 'undefined' ? self : this);

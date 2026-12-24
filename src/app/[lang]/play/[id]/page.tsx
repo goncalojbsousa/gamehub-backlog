@@ -6,6 +6,7 @@ import type { LocaleCode } from '@/src/constants/locales';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { translations } from '@/src/constants/translations';
 import { GuideInvite } from '@/src/components/news/guide-invite';
+import { WikiInvite } from '@/src/components/wiki/wiki-invite';
 import { NewsStrip } from '@/src/components/news/news-strip';
 import { EducationGames } from '@/src/components/play/education-games';
 import { educationGames } from '@/src/lib/shelves/education';
@@ -181,7 +182,13 @@ export default async function PlayGamePage({ params }: PageProps) {
                 board={boards[game.id] ?? null}
                 education={<EducationGames games={education} current={game.id} locale={locale} />}
                 news={<NewsStrip gameId={game.id} locale={locale} />}
-                guide={<GuideInvite gameId={game.id} locale={locale} />}
+                guide={
+                    <>
+                        <GuideInvite gameId={game.id} locale={locale} />
+                        {/* Doc 117 · "Đọc trên Wiki", for a game with a wiki page. */}
+                        <WikiInvite gameId={game.id} locale={locale} />
+                    </>
+                }
                 notes={
                     // Under the game's summary, in the page's column (not after the footer): the X5
                     // "Tiến sĩ xác nhận" badge with the knowledge label (doc 76) beside it, then the studio's devlog. Each is nothing for a game without it.

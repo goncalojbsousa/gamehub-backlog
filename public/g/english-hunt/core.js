@@ -56,6 +56,8 @@
     }
     /** How far the player is, for Game9K's saves: all stars of all pictures. */
     function reached(raw) { var s = clean(raw); return D.SCENES.reduce(function (n, c) { return n + s.stars[c.id][0] + s.stars[c.id][1] + s.stars[c.id][2]; }, 0); }
+    /** What "Unfinished games" says: the next stage and the stars. A round is never kept half way, so there is nothing to set aside. */
+    function label(raw) { var s = clean(raw), all = D.SCENES.length * 3, won = D.SCENES.reduce(function (n, c) { return n + s.stars[c.id].filter(Boolean).length; }, 0); return { level: Math.min(all, won + 1), score: reached(s), done: !won || won === all }; }
     /** Starting over: the stars go, the word book, the tips and today's best stay. */
     function again(state) { var s = clean(state); D.SCENES.forEach(function (c) { s.stars[c.id] = [0, 0, 0]; }); return s; }
     function isOpen(state, id, stage) { return stage === 0 || state.stars[id][stage - 1] > 0; }
@@ -67,6 +69,6 @@
     }
     /** Which half of a picture's words is complete: the pages 'words-kitchen-1', 'words-kitchen-2' of the study notebook. */
     function halves(scene) { var m = Math.ceil(scene.words.length / 2); return [scene.words.slice(0, m), scene.words.slice(m)]; }
-    var api = { TASKS: TASKS, DAILY: DAILY, STAGES: STAGES, random: random, named: named, task: task, wordAt: wordAt, arrange: arrange, round: round, daily: daily, dayOf: dayOf, points: points, stars: stars, clean: clean, reached: reached, again: again, isOpen: isOpen, next: next, halves: halves };
+    var api = { TASKS: TASKS, DAILY: DAILY, STAGES: STAGES, random: random, named: named, task: task, wordAt: wordAt, arrange: arrange, round: round, daily: daily, dayOf: dayOf, points: points, stars: stars, clean: clean, reached: reached, label: label, again: again, isOpen: isOpen, next: next, halves: halves };
     if (node) module.exports = api; else root.HuntCore = api;
 })(this);

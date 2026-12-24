@@ -94,7 +94,7 @@ In Chip and the Pea Garden you cross peas, predict the ratio and count 160 plant
         },
     },
     gameIds: ['g9k-pea-garden', 'g9k-leaf-cell'],
-    related: ['life/garden-pea', 'life/cell', 'life/mitochondrion', 'glossary/gene', 'glossary/dna', 'glossary/mutation'],
+    related: ['life/garden-pea', 'life/cell', 'life/mitochondrion'],
     newsSlugs: ['pea-garden-guide'],
     sources: [
         { title: 'National Human Genome Research Institute (NIH), Gene', url: 'https://www.genome.gov/genetics-glossary/Gene', accessed: '2026-12-24' },

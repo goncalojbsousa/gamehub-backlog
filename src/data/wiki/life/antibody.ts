@@ -98,7 +98,7 @@ In Chip Explores the Body you launch IgG, IgA and IgM. In Chip and the White Cel
         },
     },
     gameIds: ['g9k-chip-runner', 'g9k-immune-team', 'g9k-cell-patrol'],
-    related: ['life/immune-system', 'life/virus', 'life/bacteria', 'glossary/antibody', 'glossary/protein'],
+    related: ['life/immune-system', 'life/virus', 'life/bacteria'],
     newsSlugs: ['immune-team-guide', 'chip-runner-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e, 21.4 B-lymphocytes and Antibodies', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies', accessed: '2026-12-24' },

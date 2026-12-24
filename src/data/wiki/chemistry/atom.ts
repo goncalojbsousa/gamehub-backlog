@@ -90,7 +90,7 @@ In Chip Builds Molecules you drag atoms together until every "hand" is held. Chi
         },
     },
     gameIds: ['g9k-molecule-lab', 'g9k-carbon-chain'],
-    related: ['chemistry/molecule', 'chemistry/chemical-reaction', 'chemistry/water', 'glossary/atom', 'glossary/valence'],
+    related: ['chemistry/molecule', 'chemistry/chemical-reaction', 'chemistry/water-molecule'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism', url: 'https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism', accessed: '2026-12-24' },

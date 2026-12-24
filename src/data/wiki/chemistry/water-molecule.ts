@@ -2,10 +2,10 @@ import type { WikiPage } from '@/src/lib/wiki/types';
 
 export default {
     category: 'chemistry',
-    slug: 'water',
+    slug: 'water-molecule',
     text: {
         vi: {
-            title: 'Nước',
+            title: 'Phân tử nước',
             summary: 'Nước (H₂O) gồm một nguyên tử oxygen nối với hai nguyên tử hydrogen. Các phân tử níu nhau nên nước đọng thành giọt và đá nổi.',
             body: `Nước quen tới mức ta quên rằng nó rất lạ. Đá nổi, giọt nước tròn, cây cao vẫn hút được nước: tất cả nhờ hình dạng của một phân tử nhỏ.
 
@@ -47,7 +47,7 @@ Trong Chip Ghép Phân Tử, nước là một trong những phân tử đầu t
             },
         },
         en: {
-            title: 'Water',
+            title: 'The water molecule',
             summary: 'Water (H₂O) is one oxygen atom joined to two hydrogen atoms. The molecules cling together, so water forms drops and ice floats.',
             body: `Water is so familiar that we forget how strange it is. Ice floats, drops are round, and tall trees can drink: all thanks to the shape of one small molecule.
 

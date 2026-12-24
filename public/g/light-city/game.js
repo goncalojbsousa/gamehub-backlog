@@ -3,7 +3,7 @@
  * Một thành phố mở ra là một lượt (round_start); chạy hết ngày, hoặc thành phố lớn dần dừng lại, là hết lượt (round_end có điểm, cao hơn là tốt hơn).
  */
 // Bản lưu của người chơi tới trước (docs/nghiep-vu/100-ban-luu-toan-cuc.md): mở lại là vào đúng thành phố đang xây.
-G9K.load({ old: 'g9k_light_city_v1', progress: LightCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_light_city_v1', progress: LightCore.reached, round: LightCore.ROUND, show: LightCore.label }).then(function (saved) {
     'use strict';
     var C = LightCore, X = LightText, A = LightArt, N = LightNotes, DAY_SEC = 22, NOON = 20; // NOON: bước 20 là 10 giờ sáng
     var HUE = { sun: '#ffc52e', wind: '#7cc7f2', hydro: '#2f7de0', bat: '#1ea68d', gas: '#a48fd6' };

@@ -112,7 +112,7 @@ Chip Builds Molecules has 13 real reactions to balance on a two-pan scale.
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['chemistry/molecule', 'chemistry/acid-and-base', 'life/enzyme', 'life/photosynthesis', 'glossary/chemical-reaction'],
+    related: ['chemistry/molecule', 'chemistry/acid-and-base', 'life/enzyme', 'life/photosynthesis'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e, Chapter 4 Summary', url: 'https://openstax.org/books/chemistry-2e/pages/4-summary', accessed: '2026-12-24' },

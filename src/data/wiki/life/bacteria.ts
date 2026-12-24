@@ -90,7 +90,7 @@ In Chip and the Colorful Drop you raise decomposer bacteria and cyanobacteria. C
         },
     },
     gameIds: ['g9k-pond-drop', 'g9k-meal-journey', 'g9k-immune-team', 'g9k-chip-runner'],
-    related: ['life/escherichia-coli', 'life/helicobacter-pylori', 'life/virus', 'life/cell', 'life/immune-system', 'glossary/bacteria'],
+    related: ['life/escherichia-coli', 'life/helicobacter-pylori', 'life/virus', 'life/cell', 'life/immune-system'],
     newsSlugs: ['pond-drop-guide', 'immune-team-guide'],
     sources: [
         { title: 'OpenStax Microbiology, 1.3 Types of Microorganisms', url: 'https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms', accessed: '2026-12-24' },

@@ -102,7 +102,7 @@ In Chip's Tummy Trip you drop the right enzyme in the right place. In Chip Visit
         },
     },
     gameIds: ['g9k-meal-journey', 'g9k-leaf-cell'],
-    related: ['life/digestive-system', 'life/cell', 'chemistry/ph-scale', 'chemistry/chemical-reaction', 'glossary/enzyme'],
+    related: ['life/digestive-system', 'life/cell', 'chemistry/ph-scale', 'chemistry/chemical-reaction'],
     newsSlugs: ['meal-journey-guide'],
     sources: [
         { title: 'OpenStax Biology 2e, 6.5 Enzymes', url: 'https://openstax.org/books/biology-2e/pages/6-5-enzymes', accessed: '2026-12-24' },

@@ -74,7 +74,7 @@ In Chip Visits a Leaf Cell, ATP is one link in the chain Sugar → ATP → Prote
         },
     },
     gameIds: ['g9k-leaf-cell'],
-    related: ['life/cell', 'life/photosynthesis', 'chemistry/glucose', 'life/gene', 'glossary/mitochondrion'],
+    related: ['life/cell', 'life/photosynthesis', 'chemistry/glucose', 'life/gene'],
     newsSlugs: ['leaf-cell-guide'],
     sources: [
         { title: 'National Human Genome Research Institute (NIH), Mitochondria', url: 'https://www.genome.gov/genetics-glossary/Mitochondria', accessed: '2026-12-24' },

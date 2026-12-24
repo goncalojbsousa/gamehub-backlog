@@ -18,12 +18,12 @@ Trong nước, acid làm tăng số ion H₃O⁺, còn base làm tăng số ion 
 
 ## Vài ví dụ
 
-| Chất | Công thức | Thuộc nhóm | Gặp ở đâu |
-| --- | --- | --- | --- |
-| Acetic acid | CH₃COOH | Acid | Giấm ăn |
-| Hydrochloric acid | HCl | Acid | Dịch vị trong dạ dày |
-| Baking soda | NaHCO₃ | Base yếu | Làm bánh |
-| Calcium hydroxide | Ca(OH)₂ | Base | Nước vôi trong |
+| Chất | Nhóm | Gặp ở đâu |
+| --- | --- | --- |
+| Acetic acid (CH₃COOH) | Acid | Giấm ăn |
+| Hydrochloric acid (HCl) | Acid | Dịch vị trong dạ dày |
+| Baking soda (NaHCO₃) | Base yếu | Làm bánh |
+| Calcium hydroxide (Ca(OH)₂) | Base | Nước vôi trong |
 
 ## Trung hoà
 
@@ -69,12 +69,12 @@ In water, an acid raises the number of H₃O⁺ ions, and a base raises the numb
 
 ## Some examples
 
-| Substance | Formula | Group | Where you find it |
-| --- | --- | --- | --- |
-| Acetic acid | CH₃COOH | Acid | Vinegar |
-| Hydrochloric acid | HCl | Acid | Stomach juice |
-| Baking soda | NaHCO₃ | Weak base | Baking |
-| Calcium hydroxide | Ca(OH)₂ | Base | Limewater |
+| Substance | Group | Where you find it |
+| --- | --- | --- |
+| Acetic acid (CH₃COOH) | Acid | Vinegar |
+| Hydrochloric acid (HCl) | Acid | Stomach juice |
+| Baking soda (NaHCO₃) | Weak base | Baking |
+| Calcium hydroxide (Ca(OH)₂) | Base | Limewater |
 
 ## Neutralising
 
@@ -108,7 +108,7 @@ Chip Builds Molecules has a virtual lab bench. You drip base into acid and watch
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['chemistry/ph-scale', 'chemistry/chemical-reaction', 'chemistry/water', 'glossary/ph-scale'],
+    related: ['chemistry/ph-scale', 'chemistry/chemical-reaction', 'chemistry/water-molecule'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e, Chapter 14 Key Terms', url: 'https://openstax.org/books/chemistry-2e/pages/14-key-terms', accessed: '2026-12-24' },

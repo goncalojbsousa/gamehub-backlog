@@ -3,9 +3,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ownGameBuilds } from './tools/catalog/own-game-builds.mjs';
 import newsList from './tools/news/list.cjs';
+import wikiList from './tools/wiki/list.cjs';
 
 // Bài Viết từ Chip (doc 94): the list of articles, gathered before anything imports it.
 newsList.write();
+// Wiki Game9K (doc 117): same for its pages.
+wikiList.write();
 
 /** Vietnamese addresses that became English ones (16/12/2026): old links keep working. */
 export const MOVED = [

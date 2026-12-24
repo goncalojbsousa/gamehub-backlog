@@ -100,7 +100,7 @@ Chip and the Nerve Path has 30 everyday situations. You draw the route for the m
         },
     },
     gameIds: ['g9k-nerve-path'],
-    related: ['life/heart', 'life/cell', 'glossary/neuron', 'glossary/reflex'],
+    related: ['life/heart', 'life/cell'],
     newsSlugs: ['nerve-path-guide'],
     sources: [
         { title: 'OpenStax Biology 2e, 35.1 Neurons and Glial Cells', url: 'https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells', accessed: '2026-12-24' },

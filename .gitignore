@@ -55,3 +55,6 @@ certificates
 
 # Bài Viết từ Chip: danh sách bài tự gom từ src/data/news/ (tools/news/list.cjs, tài liệu 94)
 /src/lib/news/all.generated.ts
+
+# Wiki Game9K: danh sách trang tự gom từ src/data/wiki/ (tools/wiki/list.cjs, tài liệu 117)
+/src/lib/wiki/all.generated.ts

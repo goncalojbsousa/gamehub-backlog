@@ -7,7 +7,7 @@ export default {
         vi: {
             title: 'Sao la',
             summary: 'Sao la (Pseudoryx nghetinhensis) là loài thú móng guốc cực hiếm, chỉ sống ở dãy Trường Sơn giữa Việt Nam và Lào.',
-            body: `Năm 1992, trong một chuyến khảo sát ở Vũ Quang, Hà Tĩnh, các nhà khoa học thấy những cặp sừng lạ trong nhà người dân. Chúng thuộc về một loài thú lớn mà khoa học chưa từng biết tới. Năm 1993, loài này được đặt tên khoa học: sao la.
+            body: `Năm 1992, trong một chuyến khảo sát ở Vũ Quang, Hà Tĩnh, các nhà khoa học thấy những cặp sừng lạ trong nhà người dân. Chúng thuộc về một loài thú lớn mà khoa học chưa từng biết tới. Người dân gọi nó là sao la. Năm 1993, loài này có tên khoa học: *Pseudoryx nghetinhensis*.
 
 ## Trông như linh dương, gần với bò
 
@@ -47,7 +47,7 @@ Sao la là một trong 24 loài vật của Chip Đoán Con Gì. Gợi ý: "Con 
         en: {
             title: 'Saola',
             summary: 'The saola (Pseudoryx nghetinhensis) is an extremely rare hoofed mammal found only in the Annamite Mountains of Vietnam and Laos.',
-            body: `In 1992, on a survey in Vu Quang, Vietnam, scientists noticed unusual horns in the homes of local people. They belonged to a large mammal that science had never recorded. In 1993 it received its scientific name.
+            body: `In 1992, on a survey in Vu Quang, Vietnam, scientists noticed unusual horns in the homes of local people. They belonged to a large mammal that science had never recorded. People there called it saola. In 1993 it received its scientific name, *Pseudoryx nghetinhensis*.
 
 ## Looks like an antelope, closer to cattle
 
