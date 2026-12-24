@@ -9,6 +9,10 @@ export default {
             summary: 'Cửu tộc là chín đời trong một dòng họ kể cả mình, thường tính từ cao tổ ở trên xuống tới huyền tôn ở dưới.',
             body: `"Cửu" là chín, "tộc" là họ hàng. Theo cách tính quen thuộc, chín đời ấy là: kị, cụ, ông bà, cha mẹ, **mình**, con, cháu, chắt, chút.
 
+## Ví dụ
+
+Sách dạy chữ xưa *Tam tự kinh* kể chín đời này theo thứ tự từ trên xuống: cao, tằng, tổ, phụ, thân (mình), tử, tôn, rồi tới tằng và huyền.
+
 ## Một cách tính khác
 
 Sách xưa còn có cách tính cửu tộc theo ba bên: bốn nhóm họ bên cha, ba nhóm họ bên mẹ và hai nhóm họ bên vợ.
@@ -23,6 +27,10 @@ Cửu tộc có chín đời và tính cả mình. [18 đời tổ tông](/wiki/
             title: 'Nine kindreds',
             summary: 'The nine kindreds are nine generations of one family including yourself, usually from four generations above to four below.',
             body: `In the usual count the nine are: great-great-grandparents, great-grandparents, grandparents, parents, **you**, children, grandchildren, great-grandchildren and great-great-grandchildren.
+
+## Example
+
+The *Three Character Classic*, an old Chinese schoolbook, lists the nine from the top down, from great-great-grandparents to great-great-grandchildren.
 
 ## Another count
 

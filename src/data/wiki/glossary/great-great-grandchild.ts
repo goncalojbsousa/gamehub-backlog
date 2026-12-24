@@ -13,6 +13,10 @@ export default {
 
 Hay gặp nhất ngày nay: chút là con của chắt, chít là con của chút. Nhưng có nơi, có sách gọi ngược lại. Muốn nói cho rõ thì nói "con của chắt".
 
+## Ví dụ
+
+Kị của bạn có con là cụ, cháu là ông bà, chắt là cha mẹ bạn. Bạn là huyền tôn của kị.
+
 Xem đủ các đời ở trang [18 đời tổ tông](/wiki/world/eighteen-generations).
 `,
             infobox: { 'Tên thường gọi': 'chút, có nơi là chít', 'Chữ Hán': '玄孫', 'Đời': '−4' },
@@ -25,6 +29,10 @@ Xem đủ các đời ở trang [18 đời tổ tông](/wiki/world/eighteen-gene
 ## In Vietnamese
 
 The everyday word is usually *chút*. Some places and some books say *chít*, which more often means the generation after that.
+
+## Example
+
+Your great-great-grandparent’s great-grandchild is your parent. You are the next one down: the great-great-grandchild.
 
 See every step on the page [Eighteen generations](/wiki/world/eighteen-generations).
 `,
