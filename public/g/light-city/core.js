@@ -196,12 +196,12 @@
         for (i = 0; i < 60; i++) { skies.push(i < 2 ? 'clear' : ['clear', 'clear', 'fair', 'fair', 'cloud'][Math.floor(r() * 5)]); winds.push(i < 1 ? 'sea' : ['sea', 'sea', 'even', 'calm', 'gale'][Math.floor(r() * 5)]); }
         return { town: seed, places: map(TOWN.pad).concat(start), rest: rest, inv: { sun: 1, wind: 1, bat: 1, line: 5 }, weather: { sky: skies[0], wind: winds[0] }, skies: skies, winds: winds, coast: 82, flip: r() < 0.5 };
     }
-    function startTown(seed) { var s = create(town(seed)); s.calm = 100; s.score = 0; return s; }
+    function startTown(seed) { var s = create(town(seed)); s.calm = 100; s.score = 0; s.gifts = []; return s; }
     function offers(s) { return OFFER[s.day % OFFER.length]; }
     /** Hết ngày: cộng điểm, trừ độ vững theo phần giờ thiếu điện. Trả false khi độ vững đã hết. */
     function closeDay(s) { s.score += points(s.sum); s.lost = Math.round((1 - steady(s.sum)) * 160); s.calm = Math.max(0, Math.min(100, s.calm - s.lost + (s.lost ? 0 : 8))); return s.calm > 0; }
     function nextDay(s, gift) {
-        if (gift) s.inv[gift] += gift === 'line' ? 3 : 1;
+        if (gift) s.inv[gift] += gift === 'line' ? 3 : 1; if (s.gifts) s.gifts.push(gift);
         s.day++; s.inv.line += 1; if (s.level.rest.length) s.places.push(s.level.rest.shift()); s.grow *= s.day < 3 ? 1.04 : 1.09;
         s.level.weather = { sky: s.level.skies[s.day % 60], wind: s.level.winds[s.day % 60] }; wake(s); s.log = [];
     }
@@ -219,7 +219,35 @@
     }
     function solve(level) { var s = create(level); for (var id in level.sol.put) put(s, level.sol.put[id], id); level.sol.lines.forEach(function (l) { link(s, l[0], l[1]); }); return s; }
 
-    var api = { REST: REST, STEPS: STEPS, DT: DT, DAWN: DAWN, LINE_MW: LINE_MW, REACH: REACH, EFF: EFF, KIT: KIT, ORDER: ORDER, USE: USE, WIND: WIND, SKY: SKY, LEVELS: LEVELS, hourOf: hourOf, sunAt: sunAt, windAt: windAt, turbine: turbine, need: need, isUse: isUse,
+    // ─── Bản lưu (docs/nghiep-vu/100-ban-luu-toan-cuc.md) ────────────────────
+    function whole(v, top) { v = Math.floor(Number(v)); return v > 0 ? Math.min(v, top) : 0; }
+    /** Bản lưu sạch từ dữ liệu bất kỳ. now: chế độ chơi sau cùng; city, run: màn và thành phố lớn dần đang dở. */
+    function read(old) {
+        var o = old && typeof old === 'object' ? old : {}, k = { v: 1, stars: [], best: [], town: { best: 0, days: 0 }, met: {}, plays: whole(o.plays, 1e6), now: null, city: null, run: null };
+        LEVELS.forEach(function (_, i) { k.stars.push(whole(o.stars && o.stars[i], 3)); k.best.push(whole(o.best && o.best[i], 1e5)); });
+        if (o.town) k.town = { best: whole(o.town.best, 1e6), days: whole(o.town.days, 999) };
+        if (o.met && typeof o.met === 'object') Object.keys(o.met).slice(0, 60).forEach(function (id) { if (/^[a-z0-9-]{1,40}$/.test(id)) k.met[id] = 1; });
+        if (resume(o.city)) k.city = o.city; if (resume(o.run)) k.run = o.run; k.now = o.now === 'town' && k.run ? 'town' : k.city ? 'city' : k.run ? 'town' : null; return k;
+    }
+    /** Đã đi tới đâu, cho G9K.save(): tổng số sao. */
+    function reached(k) { return (k && k.stars || []).reduce(function (n, v) { return n + whole(v, 3); }, 0); }
+    /** Chơi lại từ đầu: sao và việc đang dở bỏ đi; điểm cao nhất và sổ học tập ở lại. */
+    function again(k) { var f = read(null); f.best = k.best.slice(); f.town = { best: k.town.best, days: k.town.days }; f.met = k.met; f.plays = k.plays; return f; }
+    /** Thành phố đang xây, gọn thành các món đã đặt; dựng lại bằng chính luật chơi. */
+    function pack(s) { var d = { put: s.put, lines: s.lines.map(function (l) { return [l.a, l.b]; }) }; if (s.gifts) { d.seed = s.level.town; d.gifts = s.gifts; d.calm = s.calm; d.score = s.score; } else d.n = s.level.n; return JSON.parse(JSON.stringify(d)); }
+    function resume(d) {
+        if (!d || typeof d !== 'object' || !d.put || !Array.isArray(d.lines)) return null; var s, i, id;
+        if (Array.isArray(d.gifts)) {
+            if (!(d.seed > 0 && d.seed < 1e6 && d.seed % 1 === 0) || d.gifts.length > 200) return null; s = startTown(d.seed);
+            for (i = 0; i < d.gifts.length; i++) { if (offers(s).indexOf(d.gifts[i]) < 0) return null; nextDay(s, d.gifts[i]); }
+            s.calm = whole(d.calm, 100); s.score = whole(d.score, 1e6); if (!s.calm) return null;
+        } else { if (typeof d.n !== 'number' || !LEVELS[d.n]) return null; s = create(LEVELS[d.n]); }
+        for (id in d.put) if (!Object.prototype.hasOwnProperty.call(KIT, d.put[id]) || !put(s, d.put[id], id)) return null;
+        for (i = 0; i < d.lines.length; i++) if (!Array.isArray(d.lines[i]) || !link(s, d.lines[i][0], d.lines[i][1])) return null;
+        return s;
+    }
+
+    var api = { read: read, reached: reached, again: again, pack: pack, resume: resume, REST: REST, STEPS: STEPS, DT: DT, DAWN: DAWN, LINE_MW: LINE_MW, REACH: REACH, EFF: EFF, KIT: KIT, ORDER: ORDER, USE: USE, WIND: WIND, SKY: SKY, LEVELS: LEVELS, hourOf: hourOf, sunAt: sunAt, windAt: windAt, turbine: turbine, need: need, isUse: isUse,
         create: create, find: find, wake: wake, canPut: canPut, put: put, take: take, whyNot: whyNot, link: link, cut: cut, lineOf: lineOf, undo: undo, step: step, forecast: forecast, runDay: runDay, steady: steady, carbon: carbon, stars: stars, points: points, thrift: thrift,
         dayOf: dayOf, startTown: startTown, offers: offers, closeDay: closeDay, nextDay: nextDay, hint: hint, solve: solve };
     if (typeof module === 'object' && module.exports) module.exports = api; else root.LightCore = api;

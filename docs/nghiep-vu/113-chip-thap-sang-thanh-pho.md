@@ -1,6 +1,6 @@
 # 113 · Chip Thắp Sáng Thành Phố
 
-Trạng thái (23/12/2026): xong trên nhánh `claude/chip-light-city`, **chờ chủ dự án duyệt ảnh**. Có một migration, **chưa áp lên Supabase**.
+Trạng thái (23/12/2026): đã vào main (PR #373). Có một migration, áp lên Supabase khi chủ dự án cho phép.
 
 | | |
 | --- | --- |
@@ -90,11 +90,27 @@ Mức chạy của Sơn La tự tính: 10,246 tỷ kWh ÷ (2.400 MW × 8.760 gi�
 
 Chín mục trong `notes.js`: năm nguồn điện, giờ cao điểm, đường dây, gió quá mạnh, nhiều nguồn cùng làm. Gặp trong lúc chơi thì ghi. Mỗi mục có nguồn.
 
-`notes.js` và mã trong game viết theo chuẩn của [tài liệu 97 về Chip gợi ý](https://github.com/xuankhanh1612/gamehub-backlog/pull/364) (PR #364): game tự dùng `ChipCoach` và `G9K.learn` khi có. **Khi #364 vào main, cần:** thêm thẻ nạp `../chip-coach.js` sau `shell.js`, rồi chạy `node --import tsx tools/learn/build-notes.mts`. Trước lúc đó sổ chỉ có phần nguồn điện, chưa có tab "Chip mách".
+Chuẩn chung: [tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md). Mục gặp được đi vào sổ của game và sổ chung ở `/me/notebook` (`src/data/learn/g9k-light-city.json`, sinh bằng `tools/learn/build-notes.mts`).
+
+Tab "Chip mách" giữ năm mẹo. Chip nói khi sai lần hai cùng kiểu, hoặc khi đứng yên lâu mà vẫn thiếu điện; im ở ba màn đầu (đã có chỉ dẫn từng bước) và lúc ngày đang chạy.
+
+| Kẹt ở đâu | Câu gợi ý |
+| --- | --- |
+| Kéo dây quá xa | "Có khu nào nằm giữa hai chỗ này không nhỉ?" |
+| Hết dây | "Có dây nào chở rất ít điện không? Gỡ thử xem." |
+| Đặt sai bãi | "Nhìn dấu trên bãi: nắng, gió hay nước? Món nào hợp nhỉ?" |
+| Thiếu điện buổi tối | "Hết nắng rồi thì buổi tối trông vào nguồn nào nhỉ?" |
+| Thiếu điện khi có dây đầy | "Có dây màu cam kìa. Điện còn lối nào khác để đi không?" |
 
 ## 6. Bản lưu
 
-Một đối tượng JSON ở khoá `g9k_light_city_v1`: `{ v, stars, best, town: { best, days }, met, plays }`. Chưa đồng bộ theo tài khoản; chờ `G9K.save`/`G9K.load`. Thành phố lớn dần đang chơi dở thì chưa lưu.
+Qua `G9K.load()` và `G9K.save()` ([tài liệu 100](100-ban-luu-toan-cuc.md)), khoá cũ `g9k_light_city_v1` được nhận vào một lần.
+
+- **Lưu gì:** sao và điểm từng màn, kỷ lục, sổ, màn đang xây dở (`city`), thành phố lớn dần đang dở (`run`). Hai việc dở giữ riêng, chơi màn không làm mất thành phố lớn dần. Tổng dưới 3 kB.
+- **`progress`:** tổng số sao, tối đa 36.
+- **Dựng lại** bằng chính luật chơi (`resume()` trong `core.js`); dữ liệu sai thì bỏ phần dở đó, giữ phần còn lại.
+- **Lượt chơi:** mở lại việc dở thì `round_start` ở thao tác đầu tiên. Đóng game khi ngày đang chạy thì ngày đó chạy lại từ sáng.
+- **Chơi lại từ đầu** ở màn tạm dừng: hỏi lại một lần, xoá sao và việc dở, giữ kỷ lục và sổ; lần chơi cũ mở lại được.
 
 ## 7. Cổng 2: giao diện
 
@@ -126,8 +142,8 @@ Một đối tượng JSON ở khoá `g9k_light_city_v1`: `{ v, stars, best, tow
 
 ## 9. Việc còn lại
 
-1. Chủ dự án duyệt ảnh.
-2. Nối "Chip mách" và `G9K.save` khi hai phần đó vào main.
+1. ~~Chủ dự án duyệt ảnh.~~ Đã duyệt 23/12/2026.
+2. ~~Nối "Chip mách" và `G9K.save`.~~ Xong 23/12/2026.
 3. Game **chưa nằm trong kệ Game giáo dục**. Kệ có bốn môn, không môn nào hợp với năng lượng, và mỗi môn phải có ít nhất hai game. Môn Vật lý sẽ mở cùng game cầu.
 4. Vài bạn 10 tuổi trở lên chơi thử, nhất là màn 4 đến 6.
 5. Tiến sĩ xem mục 4, mở bản gốc IPCC, IRENA, EIA.
