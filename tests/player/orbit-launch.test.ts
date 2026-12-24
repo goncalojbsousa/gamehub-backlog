@@ -52,7 +52,7 @@ test('no network, no ads, nothing Game9K does not allow, and only our own drawin
 
 test('one mission is one round, closed once; a duel ends without a score', () => {
     const js = read(DIR + 'game.js');
-    assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 2, 'left early, and the end of a duel'); assert.match(js, /G9K\.ready\(\)/); assert.doesNotMatch(js, /localStorage|cookie/, 'Game9K keeps the save (doc 100)'); assert.match(js, /G9K\.load\(\{ progress: OrbitCore\.reached \}\)/);
+    assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 2, 'left early, and the end of a duel'); assert.match(js, /G9K\.ready\(\)/); assert.doesNotMatch(js, /localStorage|cookie/, 'Game9K keeps the save (doc 100)'); assert.match(js, /G9K\.load\(\{ progress: OrbitCore\.reached, round: \['now'\], show: OrbitCore\.label \}\)/);
 });
 
 test('masses are NASA’s, radii are those of the Solar System journey, and the squeezed order is the real one', () => {
