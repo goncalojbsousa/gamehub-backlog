@@ -1,6 +1,6 @@
 # Deploy trang công ty mẹ 9kholdings.com lên Spaceship Hyperlift
 
-Trang tĩnh giới thiệu 9K Holdings và sản phẩm Game9K, nằm ở `sites/9kholdings/`. Đủ 12 ngôn ngữ của Game9K: tiếng Việt ở `/`, các ngôn ngữ khác ở `/en/`, `/zh/`, `/es/`, `/hi/`, `/ar/`, `/fr/`, `/pt/`, `/ru/`, `/ja/`, `/ko/`, `/it/`. Không JavaScript, không cookie, không gọi mạng ngoài.
+Trang tĩnh giới thiệu 9K Holdings và sản phẩm Game9K, nằm ở `sites/9kholdings/`. Đủ 12 ngôn ngữ của Game9K: tiếng Việt ở `/`, các ngôn ngữ khác ở `/en/`, `/zh/`, `/es/`, `/hi/`, `/ar/`, `/fr/`, `/pt/`, `/ru/`, `/ja/`, `/ko/`, `/it/`. Không cookie. JavaScript duy nhất là `assets/contact.js` cho hai form liên hệ; form gọi `https://game9k.com/api/contact/holdings`, ngoài ra không gọi mạng nào khác.
 
 > **Đọc trước khi làm.** 9kholdings.com hiện đang chạy **bản đầy đủ của Game9K** ([hyperlift.md](hyperlift.md)). Đưa landing lên đúng tên miền này sẽ **thay** bản đó. Chưa có DNS hay cài đặt Hyperlift nào bị đổi.
 
@@ -23,8 +23,7 @@ Mở `sites/9kholdings/build.mjs`, phần "Chủ dự án điền ở đây":
 
 | Ô | Bắt buộc | Ghi chú |
 | --- | --- | --- |
-| `EMAIL.investors` | Có | Email nhận thư nhà đầu tư |
-| `EMAIL.reviewers` | Có | Email nhận thư tiến sĩ, có thể trùng email trên |
+| `EMAIL.investors`, `EMAIL.reviewers` | Đã điền `admin@game9k.com` | Hiện khi không có JavaScript hoặc form gửi lỗi. Không ghi email cá nhân |
 | `LEGAL.vi`, `LEGAL.en` | Không | Pháp nhân ở Mỹ: tên chính xác, bang đăng ký, địa chỉ. Để trống thì trang không hiện. Nên hỏi luật sư trước khi công khai |
 
 Dựng lại mọi trang:
@@ -34,6 +33,16 @@ node sites/9kholdings/build.mjs
 ```
 
 Còn ô `[chủ dự án điền]` thì **bước dựng Docker báo lỗi và dừng**. Cố ý làm vậy để chữ đó không lên trang thật.
+
+### Form liên hệ
+
+Hai form (nhà đầu tư, tiến sĩ) gửi tên, email và lời nhắn sang `POST https://game9k.com/api/contact/holdings`, chạy trên Vercel.
+
+1. API gửi thư qua Resend tới `admin@game9k.com`.
+2. Resend từ chối, hoặc báo `bounced`, `failed`, `suppressed` về webhook `/api/webhooks/resend`: thư được gửi tiếp tới địa chỉ trong biến `ADMIN_EMAIL`.
+3. Cả hai lỗi, hoặc trang không gọi được API: chữ đã viết vẫn còn và nút email hiện lại.
+
+API chỉ nhận từ `https://9kholdings.com` (không nhận `www`), 5 thư mỗi giờ cho một IP, có ô bẫy bot. Lời nhắn không lưu vào database và không ghi vào log; Resend giữ một bản. Biến môi trường đặt trên Vercel, dự án `game9k-com`: `RESEND_API_KEY`, `EXPERT_MAIL_FROM`, `ADMIN_EMAIL`, `RESEND_WEBHOOK_SECRET` ([tài liệu 126](../nghiep-vu/126-bounty-game9k.md)). App Hyperlift không cần biến nào.
 
 ## 3. Tạo app mới trên Hyperlift
 
@@ -52,7 +61,7 @@ Hyperlift có [ô đường dẫn Dockerfile](https://www.spaceship.com/knowledg
 Dựng xong, mở địa chỉ `.hyperlift.io` của app và kiểm:
 
 - `/`, `/en/`, `/ar/` và vài ngôn ngữ khác hiện đúng, có ảnh và chữ; nút chọn ngôn ngữ chạy;
-- hai nút email mở đúng địa chỉ;
+- hai form liên hệ hiện ra; tắt JavaScript thì thấy nút email tới `admin@game9k.com`. Form **chỉ gửi được từ `https://9kholdings.com`**, nên ở địa chỉ `.hyperlift.io` nó báo chưa gửi được, đúng như thiết kế;
 - `/play/g9k-heart-beat` chuyển sang game9k.com.
 
 ## 4. Chuyển tên miền (chỉ khi chọn A)

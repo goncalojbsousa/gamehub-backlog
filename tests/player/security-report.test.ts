@@ -8,9 +8,9 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
 import { POST as bounce } from '../../src/app/api/webhooks/resend/route';
 import { handleReport as report } from '../../src/lib/security-report/handle';
-import { PER_ADDRESS, PER_INSTANCE, resetReportLimit } from '../../src/lib/security-report/limit';
+import { PER_ADDRESS, PER_INSTANCE, resetMailLimit } from '../../src/lib/mail/limit';
 import { REPORT_MAX, TRAP, parseReport } from '../../src/lib/security-report/rules';
-import { validSignature } from '../../src/lib/security-report/signature';
+import { validSignature } from '../../src/lib/mail/signature';
 import { securityFormCopy } from '../../src/app/[lang]/(legal)/security/form-copy';
 import { localeCodes } from '../../src/constants/locales';
 
@@ -32,7 +32,7 @@ beforeEach(() => {
     logged = '';
     answer = () => 200;
     stored = { status: 200, body: { subject: '[Game9K] Báo lỗi bảo mật G9K-1', text: MARK, reply_to: ['finder@example.com'], tags: [{ name: 'kind', value: 'security-report' }] } };
-    resetReportLimit();
+    resetMailLimit();
     Object.assign(process.env, { RESEND_API_KEY: 'test', EXPERT_MAIL_FROM: 'Game9K <x@example.com>', SECURITY_REPORT_TO: FIRST, ADMIN_EMAIL: SECOND, RESEND_WEBHOOK_SECRET: SECRET });
     for (const k of ['error', 'warn', 'info', 'log'] as const)  console[k] = (...a: unknown[]) => void (logged += a.join(' '));
     globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
@@ -175,13 +175,13 @@ for (const type of ['email.bounced', 'email.failed', 'email.suppressed']) {
         assert.deepEqual(sent[0].to, [SECOND]);
         assert.ok(sent[0].text.includes(MARK));
         assert.equal(sent[0].reply_to, 'finder@example.com');
-        assert.equal(sent[0].key, 'security-report-copy-mail-1', 'a repeated event is delivered once');
+        assert.equal(sent[0].key, 'team-mail-copy-mail-1', 'a repeated event is delivered once');
         assert.equal(logged, '');
     });
 }
 
 test('webhook: other mail, other events, the copy itself, or no second address send nothing', async () => {
-    for (const body of [event({}, 'email.delivered'), event({ to: ['someone@example.com'] }), event({ tags: { kind: 'other' } }), event({ to: [SECOND], tags: { kind: 'security-report-copy' } }), 'null']) {
+    for (const body of [event({}, 'email.delivered'), event({ to: ['someone@example.com'] }), event({ tags: { kind: 'other' } }), event({ to: [SECOND], tags: { kind: 'team-mail-copy' } }), 'null']) {
         const res = await hook(body);
         assert.deepEqual([res.status, await res.json()], [200, { result: 'ignored' }], body);
     }
@@ -203,7 +203,7 @@ test('webhook: a send-only key still tells where the report is; a passing failur
 
 // ---- What the code may hold ----
 
-const FILES = ['src/lib/mail/resend.ts', 'src/lib/security-report/send.ts', 'src/lib/security-report/rules.ts', 'src/lib/security-report/limit.ts', 'src/lib/security-report/signature.ts', 'src/lib/security-report/handle.ts', 'src/app/api/security-report/route.ts', 'src/app/api/webhooks/resend/route.ts', 'src/app/[lang]/(legal)/security/report-form.tsx', 'src/app/[lang]/(legal)/security/page.tsx'];
+const FILES = ['src/lib/mail/resend.ts', 'src/lib/security-report/send.ts', 'src/lib/security-report/rules.ts', 'src/lib/mail/limit.ts', 'src/lib/mail/two-step.ts', 'src/lib/mail/signature.ts', 'src/lib/security-report/handle.ts', 'src/app/api/security-report/route.ts', 'src/app/api/webhooks/resend/route.ts', 'src/app/[lang]/(legal)/security/report-form.tsx', 'src/app/[lang]/(legal)/security/page.tsx'];
 
 test('no database, no content in the log, no private address, no outside service from the browser', () => {
     for (const f of FILES) {

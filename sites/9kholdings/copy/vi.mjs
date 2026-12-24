@@ -56,6 +56,7 @@ export default {
     ph: ['Bạn chọn game đúng chuyên môn của mình', 'Danh sách câu và nguồn đã được chuẩn bị sẵn', 'Bạn có toàn quyền nói “không đạt”', 'Chữ ký chỉ gắn với bản game bạn đã xem', 'Trang game chỉ ghi lĩnh vực của bạn, không ghi tên'],
     phBtn: 'Tôi muốn tham gia',
     phSub: 'Tôi muốn làm giám khảo khoa học cho Game9K',
+    form: { name: 'Tên của bạn', email: 'Email của bạn', message: 'Lời nhắn', send: 'Gửi', sending: 'Đang gửi…', done: 'Đã gửi. Cảm ơn bạn! Chúng tôi sẽ trả lời qua email.', check: 'Hãy điền đủ ba ô và kiểm tra lại email.', fail: 'Chưa gửi được. Lời nhắn của bạn vẫn còn ở trên. Hãy bấm nút email bên trên để gửi trực tiếp.', privacy: 'Thư được gửi tới hộp thư của đội Game9K qua dịch vụ Resend. Trang này không lưu lời nhắn; chúng tôi chỉ dùng email của bạn để trả lời.' },
     foot: '9K Holdings là công ty mẹ của Game9K.',
     footNote: 'Trang này không dùng cookie và không theo dõi người xem.',
     links: ['Game9K', 'Báo chí', 'Studio', 'Giấy phép font'],
