@@ -109,7 +109,7 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
       </h1>
       <VerifiedProvider slugs={verifiedSlugs}>
       <div className="relative z-10">
-        <div className="container mx-auto px-4 lg:px-8 py-4">
+        <div className="mx-auto w-full max-w-[1680px] px-4 py-4 lg:px-6 2xl:px-8">
           {/* ── Second game source, first on the page, and always available ──
               PlayCombo games are instant-play embeds: no account, no status, no
               review, and no network call - the catalogue is a static module in

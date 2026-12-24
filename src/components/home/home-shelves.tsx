@@ -189,7 +189,7 @@ export function HomeShelves({
   // Phones: no panel around the rails (its border and padding cost 32px of every
   // row, owner 18/12/2026); the rails run to the screen edge like Poki/CrazyGames.
   const box =
-    "sm:rounded-xl sm:border sm:border-border_detail sm:bg-color_sec sm:p-6 sm:shadow-lg";
+    "sm:rounded-xl sm:border sm:border-border_detail sm:bg-color_sec sm:p-4 sm:shadow-lg";
   return (
     <>
       {/* Spec A1 order: Chơi tiếp, then today's challenge, then the need shelves. */}

@@ -1,11 +1,10 @@
 'use client';
 
-import { GameCover } from '@/src/components/play/game-cover';
-import { playPath } from '@/src/data/play-path';
-import Link from '@/src/components/locale-link';
+import { GameTile } from '@/src/components/play/game-tile';
+import { TILE_COLUMNS } from '@/src/components/home/tile-grid';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
-import { cardImageUrl, isRemovedGame, gameTitle } from '@/src/data/playcombo';
+import { isRemovedGame } from '@/src/data/playcombo';
 import { readRecentlyPlayed } from '@/src/lib/recentlyPlayed';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import type { PlayComboGame } from '@/src/data/playcombo';
@@ -49,45 +48,24 @@ export default function RecentlyPlayed() {
     if (!ready || games.length === 0) return null;
 
     return (
-        <section className="mb-8 animate-slide-in-up" aria-labelledby="recent-title">
-            <div className="bg-color_sec border border-border_detail rounded-xl p-6 shadow-lg">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-                    <h2 id="recent-title" className="text-base font-semibold text-color_text">
-                        {t('play.recentTitle')}
-                    </h2>
-                    <span className="text-sm text-color_text_sec">
-                        {t('play.recentCount', { count: games.length })}
-                    </span>
-                </div>
-
-                {/* A horizontally scrolling rail, like the reference. It does not
-                    wrap: twenty narrow tiles stacked into four rows would push
-                    the whole catalogue below the fold. */}
-                <ul className="-mx-2 flex snap-x snap-mandatory gap-3 overflow-x-auto px-2 pb-2">
-                    {games.map((game) => (
-                        <li key={game.id} className="w-24 shrink-0 snap-start sm:w-28">
-                            <Link
-                                href={playPath(game.id)}
-                                title={gameTitle(game, t)}
-                                className="group block rounded-lg border border-border_detail bg-color_main p-1 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text motion-reduce:transition-none"
-                            >
-                                <GameCover
-                                    src={cardImageUrl(game.image, 160)}
-                                    title={gameTitle(game, t)}
-                                    width={160}
-                                    height={120}
-                                    loading="lazy"
-                                    draggable={false}
-                                    className="aspect-[8/5] w-full rounded-md object-cover"
-                                />
-                                <span className="mt-1 block truncate px-1 text-center text-xs font-medium text-color_text">
-                                    {gameTitle(game, t)}
-                                </span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+        <section className="mb-5 animate-slide-in-up sm:mb-8" aria-labelledby="recent-title">
+            <div className="mb-2 flex items-baseline gap-2">
+                <h2 id="recent-title" className="min-w-0 truncate text-lg font-bold text-color_text sm:text-xl">
+                    {t('play.recentTitle')}
+                </h2>
+                <span className="hidden shrink-0 text-sm text-color_text_sec sm:inline">{t('play.recentCount', { count: games.length })}</span>
             </div>
+
+            {/* A horizontally scrolling rail, like the reference. It does not
+                wrap: twenty tiles stacked into four rows would push the whole
+                catalogue below the fold. */}
+            <ul className={`grid snap-x grid-flow-col gap-2 overflow-x-auto scrollbar-hide ${TILE_COLUMNS.rail}`}>
+                {games.map((game) => (
+                    <li key={game.id} className="min-w-0 snap-start">
+                        <GameTile game={game} />
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 }

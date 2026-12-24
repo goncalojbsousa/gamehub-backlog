@@ -6,19 +6,14 @@
  * (dynamic import from HomeShelves), right under "Chơi tiếp". Nothing at all
  * while loading, on an error or when the list is empty: no empty shelf, no red
  * dot, no count, no popup (skill game9k-player-delight). A tap opens the game.
- * Phones swipe the row; laptops, with no swipe, get all eight in a 4-column grid.
+ * Phones swipe the row; laptops, with no swipe, get all eight in one line.
  */
 
-import { CreditLine } from '@/src/components/play/credit-line';
-import { GameCover } from '@/src/components/play/game-cover';
+import { GameTile } from '@/src/components/play/game-tile';
 import { useEffect, useState } from 'react';
-import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
-import { playHref } from '@/src/components/play/play-extras';
-import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { warmGame } from '@/src/lib/perf/warm';
 import { daysAgo, type UpdatedCard } from '@/src/lib/shelves/updated-for-you-rules';
 
 export function UpdatedForYou({ className = '' }: { className?: string }) {
@@ -57,43 +52,20 @@ export function UpdatedForYou({ className = '' }: { className?: string }) {
             <h2 id="rail-updated" className="mb-2 flex min-h-11 items-center text-lg font-bold text-color_text sm:mb-3 sm:min-h-0 sm:text-xl">
                 {t('home.shelf.updated')}
             </h2>
-            <ol className="flex snap-x gap-3 overflow-x-auto pb-2 scrollbar-hide max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4 sm:gap-4 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+            <ol className="flex snap-x gap-2 overflow-x-auto scrollbar-hide max-sm:-mx-4 max-sm:scroll-px-4 max-sm:px-4 lg:grid lg:grid-cols-8 lg:overflow-visible lg:pb-0">
                 {games.map((game, i) => {
                     const note = locale !== 'vi' && game.noteEn ? game.noteEn : game.note;
-                    const warm = () => warmGame(game.url);
                     return (
-                        <li key={game.id} className="w-[13rem] shrink-0 snap-start sm:w-60 lg:w-auto lg:min-w-0">
-                            <Link
-                                href={playHref(game.id, game.title)}
-                                onClick={() => open(game, i)}
-                                onPointerEnter={warm}
-                                onFocus={warm}
-                                onTouchStart={warm}
-                                className="group block h-full overflow-hidden rounded-xl bg-color_sec shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent"
-                            >
-                                <div className="relative aspect-[8/5] overflow-hidden bg-color_hover">
-                                    <GameCover
-                                        src={cardImageUrl(game.image, 320)}
-                                        title={gameTitle(game, t)}
-                                        width={320}
-                                        height={200}
-                                        loading="lazy"
-                                        decoding="async"
-                                        className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                                    />
-                                </div>
-                                <div className="p-2.5 sm:p-3">
-                                    <p className="truncate text-sm font-semibold text-color_text sm:text-base">{gameTitle(game, t)}</p>
-                                    <CreditLine game={game} />
-                                    <p className="mt-1 flex items-center gap-2 text-xs text-color_text_sec">
-                                        <span className="rounded-full border border-border_detail px-2 py-0.5 font-semibold text-color_accent">{t('home.updated.badge')}</span>
-                                        <time dateTime={game.liveAt}>{when(game.liveAt)}</time>
-                                    </p>
-                                    <p title={note} className="mt-1.5 line-clamp-2 text-xs leading-snug text-color_text_sec">
-                                        {note}
-                                    </p>
-                                </div>
-                            </Link>
+                        <li key={game.id} className="w-[9.5rem] shrink-0 snap-start sm:w-52 lg:w-auto lg:min-w-0">
+                            <GameTile game={game} onOpen={() => open(game, i)} />
+                            {/* Not the name: what is new, the reason this shelf is here. */}
+                            <p className="mt-1.5 flex items-center gap-2 text-xs text-color_text_sec">
+                                <span className="rounded-full border border-border_detail px-2 py-0.5 font-semibold text-color_accent">{t('home.updated.badge')}</span>
+                                <time dateTime={game.liveAt}>{when(game.liveAt)}</time>
+                            </p>
+                            <p title={note} className="mt-1 line-clamp-2 text-xs leading-snug text-color_text_sec">
+                                {note}
+                            </p>
                         </li>
                     );
                 })}

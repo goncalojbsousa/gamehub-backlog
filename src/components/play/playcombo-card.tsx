@@ -1,19 +1,12 @@
 'use client'
 
+import { useCardStatus } from '@/src/components/play/card-status';
 import { CreditLine } from '@/src/components/play/credit-line';
 import { GameCover } from '@/src/components/play/game-cover';
 import { playHref } from '@/src/components/play/play-extras';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
 import Link from '@/src/components/locale-link';
-import { useState } from 'react';
-import { IoGameControllerOutline } from 'react-icons/io5';
-import { CiPlay1 } from 'react-icons/ci';
-import { FaList, FaPause } from 'react-icons/fa6';
-import { useUser } from '@/src/context/userContext';
 import { useLanguage } from '@/src/context/languageContext';
-import { useHydrated } from '@/src/hooks/useHydrated';
-import { useGameStatusOptimized } from '@/src/hooks/useGameStatusOptimized';
-import { targetKey } from '@/src/lib/gameTarget';
 import { gameStatusLabel } from '@/src/constants/gameStatus';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
 import { ageLabel } from '@/src/data/age-ratings';
@@ -22,17 +15,6 @@ import { cardCredit } from '@/src/lib/catalog/card-credit';
 import { playsText } from '@/src/lib/catalog/plays';
 import { useLightDevice } from '@/src/lib/device/use-light-device';
 import { warmGame } from '@/src/lib/perf/warm';
-
-/**
- * The four backlog statuses, in the same order and with the same icons as
- * `GameStatusControls` on the game page.
- */
-const STATUS_OPTIONS = [
-    { value: 'Played', key: 'status.played', Icon: IoGameControllerOutline, compact: false },
-    { value: 'Playing', key: 'status.playing', Icon: CiPlay1, compact: false },
-    { value: 'Dropped', key: 'status.dropped', Icon: FaPause, compact: false },
-    { value: 'Plan to play', key: 'status.planToPlay', Icon: FaList, compact: true },
-] as const;
 
 /**
  * The card of a game to play. The data is static, so hundreds are cheap to
@@ -59,48 +41,15 @@ export function PlayComboCard({
     /** Fired after the server accepted a write, so owning pages can re-count. */
     onStatusChange?: () => void;
 }) {
-    const signedIn = useUser().isAuthenticated;
-    const isAuthenticated = useHydrated() && signedIn;
     const { t, locale } = useLanguage();
     const plays = playsText(usePlays(game.id), locale);
-    const target = { source: 'PLAYCOMBO' as const, playComboId: game.id };
-
-    const { gameStatuses, updateGameStatus, removeGameStatus } = useGameStatusOptimized([game.id]);
-    const currentStatus = status ?? gameStatuses[targetKey(target)] ?? '';
-    const [isUpdating, setIsUpdating] = useState(false);
-    const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
+    const { current: currentStatus, buttons } = useCardStatus(game.id, { status, onChange: onStatusChange });
 
     const image = cardImageUrl(game.image, 320);
     const href = playHref(game.id, game.title);
     const age = ageLabel(game);
     // Doc 80: said only when measured, only on a light device; never the other way round ("máy bạn yếu").
     const smooth = useLightDevice() && game.fit === 'smooth';
-
-    /**
-     * Clicking the active status clears it: one control
-     * sets and unsets, so there is no separate "remove" affordance to hunt for.
-     */
-    const handleStatusUpdate = async (newStatus: string, event: React.MouseEvent) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (isUpdating || !isAuthenticated) return;
-
-        setIsUpdating(true);
-        setUpdatingStatus(newStatus);
-
-        try {
-            if (currentStatus === newStatus) {
-                await removeGameStatus(target);
-            } else {
-                await updateGameStatus(target, newStatus);
-            }
-            onStatusChange?.();
-        } finally {
-            setIsUpdating(false);
-            setUpdatingStatus(null);
-        }
-    };
 
     const warm = () => warmGame(game.url);
 
@@ -117,36 +66,7 @@ export function PlayComboCard({
         >
             <div className="relative">
                 {/* Backlog controls: the same four statuses as the game page */}
-                {isAuthenticated && (
-                    <div className="absolute left-2 right-2 top-2 z-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-coarse:hidden">
-                        <div className="flex justify-center gap-1">
-                            {STATUS_OPTIONS.map(({ value, key, Icon }) => {
-                                const active = currentStatus === value;
-                                return (
-                                    <button
-                                        key={value}
-                                        onClick={(event) => handleStatusUpdate(value, event)}
-                                        disabled={isUpdating}
-                                        aria-pressed={active}
-                                        className={`rounded-lg border-2 p-2 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_text ${
-                                            active
-                                                ? 'border-color_reverse_sec bg-color_reverse_sec text-color_main shadow-lg'
-                                                : 'border-border_detail bg-color_sec text-color_text hover:border-color_reverse_sec hover:bg-color_hover'
-                                        } ${isUpdating ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
-                                        title={active ? t('status.remove') : `${t('status.set')} ${t(key)}`}
-                                        aria-label={active ? t('status.remove') : `${t('status.set')} ${t(key)}`}
-                                    >
-                                        {updatingStatus === value ? (
-                                            <span className="block h-4 w-4 animate-spin rounded-full border-b-2 border-current" />
-                                        ) : (
-                                            <Icon className="h-4 w-4" />
-                                        )}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
-                )}
+                {buttons}
 
                 {/* The title link below names the game; this one is a bigger target for the same page,
                     so it stays out of the tab order and the accessibility tree (Lighthouse: a link with no name). */}
