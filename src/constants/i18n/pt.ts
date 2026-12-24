@@ -6726,6 +6726,10 @@ const pt: Catalogue = {
         "Chip é a raposa navegadora do Game9K. Para os pais ficarem tranquilos:\n• Chip é um personagem de desenho, não uma pessoa real, e não envia mensagens privadas.\n• Menores de 18 anos e visitantes sem login perguntam ao Chip sobre um jogo com perguntas prontas. O que se digita na busca de jogos é lido só no servidor do Game9K e não é enviado para fora.\n• Não há chat nem mensagens privadas entre pessoas.\n• Sem jogos de cartas, apostas ou caixas-surpresa. Idade informada abaixo de 18 anos: no máximo 60 minutos por jogo e 180 minutos por dia.\nArtigo de hoje: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Toque e jogue 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip dá os comandos",
+    "edu.subject.computing":
+        "Informática",
     "finder.say.subject.physics":
         "Física",
     "finder.say.subject.chemistry":
