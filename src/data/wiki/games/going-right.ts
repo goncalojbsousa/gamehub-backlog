@@ -44,6 +44,7 @@ Players who like a simple game that is hard to master. One hand is enough, which
         },
     },
     gameIds: ['going-right'],
+    related: ['games/g9k-tower-stack', 'games/slope-racing-3d', 'games/breakit'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -56,6 +56,7 @@ Players who enjoy growing bit by bit and keeping an eye on everything around the
         },
     },
     gameIds: ['worms-zone'],
+    related: ['games/spider-evolution-runner-game', 'games/g9k-immune-team', 'games/g9k-star-raid'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

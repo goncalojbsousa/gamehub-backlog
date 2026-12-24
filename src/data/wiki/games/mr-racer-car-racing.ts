@@ -64,6 +64,7 @@ Players who love speed and enjoy looking after a car. Race for a goal, or just d
         },
     },
     gameIds: ['mr-racer-car-racing'],
+    related: ['games/g9k-chip-courier', 'games/racing-ball-3d', 'games/road-designer'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -44,6 +44,7 @@ Players who like gentle puzzles and friendly characters. Children and adults can
         },
     },
     gameIds: ['cut-the-rope-2'],
+    related: ['games/cut-the-rope-magic', 'games/g9k-bridge-builder', 'games/g9k-river-detective'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

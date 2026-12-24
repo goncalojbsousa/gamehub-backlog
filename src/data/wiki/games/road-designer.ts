@@ -52,6 +52,7 @@ Players who like building freely without winning or losing. Adults who spend tim
         },
     },
     gameIds: ['road-designer'],
+    related: ['games/g9k-bridge-builder', 'games/g9k-light-city', 'games/g9k-chip-courier'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

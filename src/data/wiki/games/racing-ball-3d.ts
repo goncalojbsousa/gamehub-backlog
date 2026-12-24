@@ -44,6 +44,7 @@ Siblings or friends who want a few quick races, and anyone who likes to play alo
         },
     },
     gameIds: ['racing-ball-3d'],
+    related: ['games/slope-racing-3d', 'games/mr-racer-car-racing', 'games/12-minibattles-two-players'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

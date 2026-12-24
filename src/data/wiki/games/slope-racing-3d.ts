@@ -52,6 +52,7 @@ Players who enjoy speed and short runs, since a new try starts right away. The p
         },
     },
     gameIds: ['slope-racing-3d'],
+    related: ['games/racing-ball-3d', 'games/going-right', 'games/g9k-tower-stack'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

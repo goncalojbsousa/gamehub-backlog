@@ -40,6 +40,7 @@ Players who enjoy arranging things and do not want to be rushed. You can stop an
         },
     },
     gameIds: ['block-puzzle-jewel'],
+    related: ['games/lipuzz-water-sort-puzzle', 'games/g9k-2048', 'games/g9k-chip-taxi-puzzle'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

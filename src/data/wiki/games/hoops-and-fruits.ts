@@ -40,6 +40,7 @@ Younger children, and anyone who wants to unwind for a few minutes. There is rea
         },
     },
     gameIds: ['hoops-and-fruits'],
+    related: ['games/g9k-tower-stack', 'games/breakit', 'games/golf-orbit'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -48,6 +48,7 @@ Two friends or siblings who want a few minutes of laughter. Some duels have cart
         },
     },
     gameIds: ['12-minibattles-two-players'],
+    related: ['games/racing-ball-3d', 'games/g9k-snow-duel', 'games/g9k-fair-slice'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

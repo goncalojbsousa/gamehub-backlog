@@ -42,6 +42,7 @@ Players who like precise aiming and watching balls bounce. Rounds are short, and
         },
     },
     gameIds: ['breakit'],
+    related: ['games/g9k-star-raid', 'games/golf-orbit', 'games/hoops-and-fruits'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

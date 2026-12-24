@@ -66,6 +66,7 @@ Players who like mazes and planning a few steps ahead. The style is bright and c
         },
     },
     gameIds: ['bomber-friends'],
+    related: ['games/g9k-organ-tank', 'games/g9k-snow-maze', 'games/worms-zone'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

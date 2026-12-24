@@ -42,6 +42,7 @@ Anyone who wants a light game with rounds of a few seconds. You do not need to k
         },
     },
     gameIds: ['golf-orbit'],
+    related: ['games/g9k-snow-duel', 'games/g9k-orbit-launch', 'games/breakit'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -44,6 +44,7 @@ People who are new to board games, since the rules are shorter than those of che
         },
     },
     gameIds: ['checkers-legend'],
+    related: ['games/chess-master-3d', 'games/g9k-gomoku', 'games/g9k-mandarin-square-capturing'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

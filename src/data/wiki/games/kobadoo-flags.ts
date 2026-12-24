@@ -56,6 +56,7 @@ Players who like flags and geography, or want a short game that takes real focus
         },
     },
     gameIds: ['kobadoo-flags'],
+    related: ['games/g9k-earth-pin', 'games/g9k-animal-guess', 'games/g9k-time-train'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -58,6 +58,7 @@ Players who know rope-cutting games and want puzzles with one more step. Newcome
         },
     },
     gameIds: ['cut-the-rope-magic'],
+    related: ['games/cut-the-rope-2', 'games/g9k-bridge-builder', 'games/g9k-river-detective'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

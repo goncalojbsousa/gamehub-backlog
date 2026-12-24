@@ -36,6 +36,7 @@ Players who like slow, calm thinking with no need for quick hands. If some colou
         },
     },
     gameIds: ['lipuzz-water-sort-puzzle'],
+    related: ['games/block-puzzle-jewel', 'games/g9k-chip-taxi-puzzle', 'games/g9k-forest-reveal'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

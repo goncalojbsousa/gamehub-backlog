@@ -50,6 +50,7 @@ Players who enjoy watching a character grow bit by bit. If you are afraid of spi
         },
     },
     gameIds: ['spider-evolution-runner-game'],
+    related: ['games/worms-zone', 'games/g9k-chip-runner', 'games/slope-racing-3d'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;
