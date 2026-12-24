@@ -136,6 +136,12 @@ test('"Chip giải thích": the first mention of a glossary word, longest name f
     const gravity = { ...term('Trọng lực'), also: ['lực hấp dẫn', 'lực hút Trái Đất'] };
     const names = JSON.stringify(linkTerms(parseMarkdown('Lực hút Trái Đất, lực hấp dẫn, trọng lực.'), [gravity], 'vi'));
     assert.deepEqual([...names.matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]), ['Lực hút Trái Đất']);
+    // An everyday word is left alone; its more exact name is not.
+    const loop = { ...term('Loop'), common: true, also: ['program loop'] };
+    const spots = (list: Parameters<typeof linkTerms>[1]) => [...JSON.stringify(linkTerms(parseMarkdown('Run a loop. A program loop repeats.'), list, 'en')).matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(spots([loop]), ['program loop']);
+    assert.deepEqual(spots([{ ...loop, also: [] }]), []);
+    for (const p of WIKI) if (p.commonTitle) assert.equal(p.category, 'glossary', `${wikiKey(p)}: commonTitle is for the glossary`);
     const also = termsFor(findWiki('world', 'chip')!, 'vi').find((t) => t.href === '/wiki/glossary/gravity');
     assert.ok(also?.also?.includes('lực hấp dẫn'), 'read from the info box');
     for (const p of WIKI) {

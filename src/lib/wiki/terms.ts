@@ -9,6 +9,8 @@ import type { WikiPage } from './types';
 
 export interface Term {
     title: string;
+    /** The title is an everyday word too (WikiPage.commonTitle): only the other names are looked for. */
+    common?: boolean;
     /** Other names of the same thing: they are found in a text as the title is. */
     also?: string[];
     summary: string;
@@ -28,14 +30,14 @@ export function termsFor(page: WikiPage, locale: LocaleCode): Term[] {
         if (!words || g.slug === page.slug) return [];
         const also = (words.infobox?.[ALSO_LABEL[lang]] ?? '').split(', ').map((n) => n.trim()).filter(Boolean);
         if ([words.title, ...also].some((n) => key(n) === key(text.title))) return [];
-        return [{ title: words.title, also, summary: words.summary, href: wikiPath(g) }];
+        return [{ title: words.title, common: g.commonTitle?.includes(lang), also, summary: words.summary, href: wikiPath(g) }];
     });
 }
 
 export function linkTerms(blocks: Block[], terms: readonly Term[], lang: 'vi' | 'en'): Block[] {
-    if (!terms.length) return blocks;
     // A title wins over the same words as another page's second name.
-    const byName = new Map([...terms.flatMap((t) => (t.also ?? []).map((n) => [key(n), t] as const)), ...terms.map((t) => [key(t.title), t] as const)]);
+    const byName = new Map([...terms.flatMap((t) => (t.also ?? []).map((n) => [key(n), t] as const)), ...terms.filter((t) => !t.common).map((t) => [key(t.title), t] as const)]);
+    if (!byName.size) return blocks;
     // Longest first: "phản ứng hoá học" before "hoá học". English also takes the plural.
     const names = [...byName.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     const find = new RegExp(`(?<![\\p{L}\\p{N}])(${names.join('|')})${lang === 'en' ? '(?:e?s)?' : ''}(?![\\p{L}\\p{N}])`, 'giu');
