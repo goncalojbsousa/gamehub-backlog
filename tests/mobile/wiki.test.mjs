@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
 import { uncaught } from './lib/nav-cut.mjs';
 
-const GAME_PAGE = '/wiki/games/time-train';
+const GAME_PAGE = '/wiki/games/g9k-time-train';
 const real = (errors) => uncaught(errors, { api: /player\/(register|sync)/ });
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 /** Links inside a sentence are as tall as their line, as everywhere on the web. */
