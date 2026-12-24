@@ -8,6 +8,7 @@
 
 import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
+import { needsEyeCare } from '@/src/lib/astro/eclipses';
 import type { AstroEvent } from '@/src/lib/astro/events';
 import { Countdown, useNow, vnDayText, weekText, whenText } from './countdown';
 import { EVENT_ICON, eventTitle } from './labels';
@@ -49,6 +50,7 @@ export function AstroCalendar({ events }: { events: CalendarEvent[] }) {
                             </span>
                             <span className="text-lg font-bold leading-tight text-color_text">{eventTitle(t, e)}</span>
                             <span className="text-sm text-color_text_sec">{t('astro.vnTime', { time: whenText(e, locale) })}</span>
+                            {needsEyeCare(e) ? <span className="text-sm text-color_text">{t('astro.eyes.short')}</span> : null}
                             <span className="mt-auto pt-2 text-2xl font-extrabold text-color_text">
                                 {e.week ? null : <Countdown at={e.at} />}
                             </span>
@@ -59,7 +61,7 @@ export function AstroCalendar({ events }: { events: CalendarEvent[] }) {
             {later.length ? (
                 <details className="mt-4 rounded-xl border border-border_detail bg-color_sec p-4">
                     <summary className="min-h-11 cursor-pointer content-center font-semibold text-color_text">{t('astro.later', { n: later.length })}</summary>
-                    <ul className="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+                    <ul className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
                         {later.map((e) => (
                             <li key={e.id}>
                                 <Link href={`/events/sky/${e.id}`} className="flex min-h-11 items-center gap-2 rounded-lg px-1 text-color_text hover:bg-color_hover">
@@ -67,6 +69,7 @@ export function AstroCalendar({ events }: { events: CalendarEvent[] }) {
                                     <span className="min-w-0 flex-1 truncate">{eventTitle(t, e)}</span>
                                     <span className="flex-none tabular-nums text-color_text_sec">{weekText(e, locale) ?? vnDayText(e.at, locale)}</span>
                                 </Link>
+                                {needsEyeCare(e) ? <p className="px-1 pb-2 text-xs text-color_text_sec">{t('astro.eyes.short')}</p> : null}
                             </li>
                         ))}
                     </ul>

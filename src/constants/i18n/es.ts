@@ -2549,6 +2549,12 @@ const es: Catalogue = {
         "Para estudios de juegos",
     "footer.copyright":
         "Reclamaciones de derechos de autor",
+    "footer.security":
+        "Seguridad",
+    "seo.security.title":
+        "Informar de un problema de seguridad",
+    "seo.security.description":
+        "¿Has encontrado una vulnerabilidad en Game9K? Consulta qué puedes probar, cómo enviar un informe, los plazos de respuesta y la protección para quien informa.",
     "studio.f.image":
         "Enlace de la portada",
     "studio.f.imageHint":
@@ -6796,12 +6802,14 @@ const es: Catalogue = {
         "Recibir apoyo para estudios en Launchpad, mediante un proveedor de pagos autorizado",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus opcional: salas más grandes, torneos, adornos. Aún sin fecha y sin pagar para ganar",
-    "footer.security":
-        "Seguridad",
-    "seo.security.title":
-        "Informar de un problema de seguridad",
-    "seo.security.description":
-        "¿Has encontrado una vulnerabilidad en Game9K? Consulta qué puedes probar, cómo enviar un informe, los plazos de respuesta y la protección para quien informa.",
+    "astro.where.vnPart":
+        "Visible desde: {where}. En Vietnam solo se ve parcial, según el lugar.",
+    "astro.where.none":
+        "No se nota a simple vista: la penumbra de la Tierra apenas roza el borde de la Luna.",
+    "astro.eyes":
+        "Un consejo de Chip: no mires directamente al Sol, ni siquiera cuando esté cubierto en parte. Usa gafas para eclipses que cumplan la norma ISO 12312-2, o mira su imagen proyectada en un papel a través de un agujerito. Las gafas de sol, la película fotográfica y el vidrio ahumado no son seguros. Los niños, siempre con un adulto.",
+    "astro.eyes.short":
+        "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
 };
 
 export default es;

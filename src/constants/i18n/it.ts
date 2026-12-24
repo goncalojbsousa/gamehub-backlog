@@ -2549,6 +2549,12 @@ const it: Catalogue = {
         "Per gli studi di giochi",
     "footer.copyright":
         "Segnalazioni di copyright",
+    "footer.security":
+        "Sicurezza",
+    "seo.security.title":
+        "Segnalare un problema di sicurezza",
+    "seo.security.description":
+        "Hai trovato una vulnerabilità su Game9K? Scopri che cosa puoi provare, come inviare una segnalazione, i tempi di risposta e la tutela di chi segnala.",
     "studio.f.image":
         "Link dell’immagine di copertina",
     "studio.f.imageHint":
@@ -6796,12 +6802,14 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
-    "footer.security":
-        "Sicurezza",
-    "seo.security.title":
-        "Segnalare un problema di sicurezza",
-    "seo.security.description":
-        "Hai trovato una vulnerabilità su Game9K? Scopri che cosa puoi provare, come inviare una segnalazione, i tempi di risposta e la tutela di chi segnala.",
+    "astro.where.vnPart":
+        "Visibile da: {where}. In Vietnam solo parziale, a seconda del luogo.",
+    "astro.where.none":
+        "Non si nota a occhio nudo: la penombra della Terra sfiora appena il bordo della Luna.",
+    "astro.eyes":
+        "Un consiglio da Chip: non guardare mai direttamente il Sole, neanche quando è in parte coperto. Usa occhiali da eclissi conformi alla norma ISO 12312-2, oppure guarda la sua immagine proiettata su un foglio attraverso un forellino. Occhiali da sole, pellicola fotografica e vetro affumicato non sono sicuri. I bambini guardano insieme a un adulto.",
+    "astro.eyes.short":
+        "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
 };
 
 export default it;
