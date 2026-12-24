@@ -2549,6 +2549,12 @@ const es: Catalogue = {
         "Para estudios de juegos",
     "footer.copyright":
         "Reclamaciones de derechos de autor",
+    "footer.security":
+        "Seguridad",
+    "seo.security.title":
+        "Informar de un problema de seguridad",
+    "seo.security.description":
+        "¿Has encontrado una vulnerabilidad en Game9K? Consulta qué puedes probar, cómo enviar un informe, los plazos de respuesta y la protección para quien informa.",
     "studio.f.image":
         "Enlace de la portada",
     "studio.f.imageHint":

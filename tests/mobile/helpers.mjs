@@ -69,6 +69,7 @@ export const PAGES = [
     '/parents',
     '/terms',
     '/privacy',
+    '/security',
 ];
 
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#0ea5e9"/></svg>';

@@ -29,6 +29,7 @@ const COLUMNS: { title: TranslationKey; links: { href: string; label: Translatio
             { href: '/terms', label: 'footer.terms' },
             { href: '/privacy', label: 'footer.privacy' },
             { href: '/copyright', label: 'footer.copyright' },
+            { href: '/security', label: 'footer.security' },
         ],
     },
     {

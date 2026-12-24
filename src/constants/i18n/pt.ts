@@ -2549,6 +2549,12 @@ const pt: Catalogue = {
         "Para estúdios de jogos",
     "footer.copyright":
         "Reclamações de direitos autorais",
+    "footer.security":
+        "Segurança",
+    "seo.security.title":
+        "Relatar um problema de segurança",
+    "seo.security.description":
+        "Encontrou uma vulnerabilidade na Game9K? Veja o que pode testar, como enviar um relato, os prazos de resposta e a proteção para quem relata.",
     "studio.f.image":
         "Link da imagem de capa",
     "studio.f.imageHint":
