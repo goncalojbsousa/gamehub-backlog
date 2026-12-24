@@ -99,7 +99,7 @@ Câu trả lời là một bản lưu mới nằm trên cùng, nên không máy 
 
 - Địa chỉ có `?c=<mã thách>` hoặc `?daily=1` (thẻ thử thách, Chip chỉ đường tới thử thách) là lượt vào bắt đầu ván mới.
 - Game khai khoá nào là ván đang dở: `G9K.load({ round: ['now'] })`. SDK bỏ các khoá đó khi trả bản lưu, và gắn lại vào mọi bản lưu trong lượt vào này. Sao, màn, sổ kiếm được vẫn tính; ván dở không mất.
-- Game không khai `round` thì lượt vào này mở như thường.
+- Game không khai `round` thì lượt vào này mở như thường. `music-hall` và `english-hunt` không lưu bài hay lượt đang chơi dở nên không cần khai: vào từ lời thách luôn là lượt mới.
 
 ### Màn và điểm cho mục "Đang chơi dở"
 

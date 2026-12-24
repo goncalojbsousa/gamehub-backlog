@@ -1,6 +1,6 @@
 /** Chip Thả Ghim Trái Đất · screens, pins, rounds and saving (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md). Game9K's own code. */
 // The player's save comes first (docs/nghiep-vu/100-ban-luu-toan-cuc.md): opened again, the game is at the very place it was.
-G9K.load({ old: 'g9k_earth_pin_v1', progress: EarthCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_earth_pin_v1', progress: EarthCore.reached, round: ['now'], show: EarthCore.label }).then(function (saved) {
     'use strict';
     var C = EarthCore, D = EarthPlaces, A = EarthArt, N = GameNotes, still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var TITLE = ['Chip Thả Ghim Trái Đất', 'Chip Pins the Planet'];
