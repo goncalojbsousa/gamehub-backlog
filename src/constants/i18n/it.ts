@@ -6804,6 +6804,10 @@ const it: Catalogue = {
         "Ricevere sostegno per gli studi su Launchpad, tramite un fornitore di pagamenti autorizzato",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip costruisce la torre più alta del mondo",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip esplora il disco della schiena",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip impara i nomi di 18 generazioni",
     "astro.where.vnPart":

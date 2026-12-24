@@ -305,6 +305,18 @@
         "fps": 46,
         "slow": 5
     },
+    "g9k-chip-spine-disc": {
+        "kb": 110,
+        "webgl": false,
+        "fps": 40,
+        "slow": 1
+    },
+    "g9k-chip-tallest-tower": {
+        "kb": 129,
+        "webgl": false,
+        "fps": 43,
+        "slow": 0
+    },
     "g9k-green-village": {
         "kb": 115,
         "webgl": false,

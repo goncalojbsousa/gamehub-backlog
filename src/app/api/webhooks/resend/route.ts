@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
-import { copyLostReport, type MailEvent } from '@/src/lib/security-report/send';
-import { validSignature } from '@/src/lib/security-report/signature';
+import { validSignature } from '@/src/lib/mail/signature';
+import { copyLostMail, type MailEvent } from '@/src/lib/mail/two-step';
 
 const MAX_BYTES = 256 * 1024;
 
 /**
  * POST /api/webhooks/resend: Resend's webhook (email.bounced, email.failed, email.suppressed).
- * A report that could not be delivered is copied to ADMIN_EMAIL. Nothing is read
+ * A security report or a 9kholdings.com message that could not be delivered is copied to ADMIN_EMAIL. Nothing is read
  * before the signature is checked. 502 makes Resend send the event again later.
  */
 export async function POST(request: Request) {
@@ -20,6 +20,6 @@ export async function POST(request: Request) {
     } catch {
         return NextResponse.json({ error: 'input' }, { status: 400 });
     }
-    const result = await copyLostReport(event ?? {});
+    const result = await copyLostMail(event ?? {});
     return NextResponse.json({ result }, { status: result === 'retry' ? 502 : 200 });
 }

@@ -38,6 +38,8 @@ Tên gọi ở chợ hay trùng nhau. Trước khi tin một cây là an toàn, 
 - Nhặt lá rụng ngay.
 - Nghi thú nuôi đã ăn phải, gọi bác sĩ thú y ngay và mang theo ảnh cây.
 
+Đồ ăn của người cũng có món hại chó mèo. Xem [Chó mèo trong nhà](/wiki/life/pets-at-home).
+
 ## Lỗi hay gặp nhất: tưới quá nhiều
 
 Nhiều cây trong bảng cần đất khô bớt rồi mới tưới tiếp. Rễ cũng cần không khí, ngâm nước lâu sẽ thối. Trước khi tưới, hãy chọc ngón tay vào đất: còn ẩm thì chờ thêm.
@@ -77,13 +79,15 @@ Common names are often shared by several plants. Check the scientific name befor
 - Pick up fallen leaves at once.
 - If you think a pet has eaten some, call a vet straight away and bring a photo of the plant.
 
+Some human foods harm pets too. See [Dogs and cats at home](/wiki/life/pets-at-home).
+
 ## The most common mistake: too much water
 
 Many plants in the table want the soil to dry a little before the next watering. Roots need air too, and rot if they sit in water. Push a finger into the soil first: if it is still damp, wait.
 `,
         },
     },
-    related: ['life/spider-plant', 'life/parlor-palm', 'life/snake-plant', 'life/photosynthesis'],
+    related: ['life/pets-at-home', 'life/spider-plant', 'life/parlor-palm', 'life/snake-plant', 'life/photosynthesis'],
     sources: [
         { title: 'ASPCA Poison Control, Toxic and Non-Toxic Plants', url: 'https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants', accessed: '2026-12-24' },
         { title: 'ASPCA Poison Control, plant list for dogs', url: 'https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list', accessed: '2026-12-24' },

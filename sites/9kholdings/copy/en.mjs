@@ -56,6 +56,7 @@ export default {
     ph: ['You choose games in your own field', 'The statements and sources are prepared for you', 'You are free to say no', 'Your signature covers only the build you reviewed', 'The game page shows your field, not your name'],
     phBtn: 'I would like to join',
     phSub: 'I would like to review science in Game9K games',
+    form: { name: 'Your name', email: 'Your email', message: 'Message', send: 'Send', sending: 'Sending…', done: 'Sent. Thank you! We will reply by email.', check: 'Please fill in all three fields and check your email address.', fail: 'It could not be sent. Your message is still in the form. Please use the email button above instead.', privacy: 'Your message reaches the Game9K team’s mailbox through the Resend service. This site does not store it, and we use your email only to reply.' },
     foot: '9K Holdings is the parent company of Game9K.',
     footNote: 'This page uses no cookies and does not track visitors.',
     links: ['Game9K', 'Press', 'Studio', 'Font licence'],

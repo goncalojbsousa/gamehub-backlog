@@ -68,6 +68,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-family-tree-18' in 20270129090000_own_game_chip_family_tree_18 (docs/nghiep-vu/119-chip-family-tree-18.md),
  * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
  * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
+ * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md),
+ * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
  * 'g9k-green-village' in 20270205090000_own_game_green_village (docs/nghiep-vu/131-cham-cong-1-chip-xay-lang-xanh.md).
  */
 export const ownGames: OwnGame[] = [
@@ -533,6 +535,24 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-chip-spine-disc',
+        title: 'Chip tìm hiểu Thoát Vị',
+        url: '/g/chip-spine-disc/index.html',
+        image: '/g/covers/chip-spine-disc.png',
+        description: 'Chăm đĩa đệm thắt lưng qua một ngày: ngồi học, gõ máy, bê thùng, đi ngủ. Chọn tư thế rồi xem đĩa đệm bị ép hay hút nước, ghi điểm khi lưng được nhẹ. Bốn nhân vật, một ngày dài đổi mỗi hôm, có màn ôn trước và sổ tay.',
+        searchEn: 'Human body health simulation: spine, intervertebral disc, posture, back care.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-chip-tallest-tower',
+        title: 'Chip chinh phục tháp cao nhất Thế Giới',
+        url: '/g/chip-tallest-tower/index.html',
+        image: '/g/covers/chip-tallest-tower.png',
+        description: 'Cùng Chip và đội kỹ sư xây tháp cao 828 m qua sáu chặng: khoan cọc, cân ba cánh, thử hầm gió, bơm bê tông lên cao, trộn đá lạnh ngày nóng và nâng chóp. Càng khéo thì tháp càng ít lắc, điểm càng cao. Kèm sổ kỹ sư có nguồn.',
+        searchEn: 'Skyscraper building engineering game, physics, wind tunnel.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-green-village',
         title: 'Chip Xây Làng Xanh',
         url: '/g/green-village/index.html',
@@ -602,5 +622,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-family-tree-18': ['MEMORY', 'LOGIC'],
     'g9k-rice-breeder': ['LOGIC', 'MATH'],
     'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
+    'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
+    'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
     'g9k-green-village': ['LOGIC', 'CREATIVITY'],
 };

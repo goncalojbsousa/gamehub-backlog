@@ -6804,6 +6804,10 @@ const ja: Catalogue = {
         "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
     "roadmap.item.5.0.0.features.8":
         "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip、世界一高いタワーをつくる",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip と椎間板のひみつ",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip と18世代の呼び名",
     "astro.where.vnPart":
