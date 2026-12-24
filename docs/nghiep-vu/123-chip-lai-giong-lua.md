@@ -1,6 +1,6 @@
 # 123 · Chip Lai Giống Lúa (Rice Breeder)
 
-Trạng thái (24/12/2026): **đã có bản đầu, chờ chủ dự án duyệt ảnh.** Migration **chưa áp lên Supabase**. Kiến thức **chờ tiến sĩ xác nhận** ([123b](123b-nguon-chip-lai-giong-lua.md)). Mục 1 tới 6 là bản chấm cổng 1, mục 7 trở đi là game.
+Trạng thái (24/12/2026): **chủ dự án đã duyệt ảnh và tên "Chip Lai Giống Lúa"** (24/12/2026). Migration **chưa áp lên Supabase**. Kiến thức **chờ tiến sĩ xác nhận** ([123b](123b-nguon-chip-lai-giong-lua.md)). Mục 1 tới 6 là bản chấm cổng 1, mục 7 trở đi là game.
 
 ## Quyết định của chủ dự án (24/12/2026)
 
@@ -189,7 +189,6 @@ Máy chơi thử, `node tools/games/rice-breeder-sim.mjs`. **Chưa thử với n
 
 ## 10. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và tên.
-2. Tiến sĩ đọc 123b, trước hết là bốn trang ở mục 4 của tài liệu đó.
-3. Thử với người thật trong phút đầu, trên điện thoại tầm trung.
-4. Áp migration sau khi gộp. Sau 21 ngày chấm lại theo cổng 5.
+1. Tiến sĩ đọc 123b, trước hết là bốn trang ở mục 4 của tài liệu đó.
+2. Thử với người thật trong phút đầu, trên điện thoại tầm trung.
+3. Áp migration sau khi gộp. Sau 21 ngày chấm lại theo cổng 5.
