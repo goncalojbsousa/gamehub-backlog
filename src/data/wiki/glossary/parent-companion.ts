@@ -28,7 +28,7 @@ Mum sees that her son often plays Chip and the Pea Garden. That evening she asks
         },
     },
     gameIds: ['g9k-pea-garden'],
-    related: ['glossary/screen-time-limit', 'glossary/invite-code', 'glossary/age-rating'],
+    related: ['world/family-groups', 'glossary/screen-time-limit', 'glossary/invite-code', 'glossary/age-rating'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

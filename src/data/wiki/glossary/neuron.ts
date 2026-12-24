@@ -28,7 +28,7 @@ You stroke a cat: neurons in your skin send a message to your brain, and you not
         },
     },
     gameIds: ['g9k-nerve-path'],
-    related: ['glossary/reflex', 'glossary/cell'],
+    related: ['life/neuron', 'glossary/reflex', 'glossary/cell'],
     newsSlugs: ['nerve-path-guide'],
     sources: [
         { title: 'OpenStax Biology 2e: 35.1 Neurons and Glial Cells', url: 'https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells', accessed: '2026-12-24' },
