@@ -2706,7 +2706,7 @@ const ar: Catalogue = {
     "finder.title":
         "ماذا تريد أن تلعب اليوم؟",
     "finder.lead":
-        "اكتبها كرسالة: كم دقيقة لديك، مع من ستلعب، هادئة أم حماسية. يختار المساعد من المكتبة المنتقاة ويقول السبب.",
+        "اكتبها كرسالة: كم دقيقة لديك، مع من ستلعب، هادئة أم حماسية. يختار Chip من المكتبة المنتقاة ويقول السبب.",
     "finder.example1":
         "لدي 5 دقائق، شيء هادئ",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const ar: Catalogue = {
     "finder.you":
         "أنت",
     "finder.bot":
-        "مساعد إيجاد الألعاب",
+        "Chip",
     "finder.understood":
         "هذا ما فهمته:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const ar: Catalogue = {
     "snowShow.label":
         "Chip يزيل الثلج على Game9K",
     "search.finderLine":
-        "اختار المساعد لك بعض الألعاب في الأسفل.",
+        "اختار Chip لك بعض الألعاب في الأسفل.",
     "guestAge.title":
         "كم عمرك؟",
     "guestAge.local":
@@ -6726,6 +6726,34 @@ const ar: Catalogue = {
         "Chip هو الثعلب الملّاح في Game9K. ليطمئن الوالدان:\n• Chip شخصية كرتونية وليس شخصًا حقيقيًا، ولا يرسل رسائل خاصة.\n• من هم دون 18 عامًا والزوار غير المسجلين يسألون Chip عن اللعبة بأسئلة جاهزة. ما يُكتب في خانة البحث عن الألعاب يُقرأ على خادم Game9K فقط ولا يُرسل إلى الخارج.\n• لا توجد دردشة ولا رسائل خاصة بين الأشخاص.\n• لا ألعاب ورق ولا قمار ولا صناديق حظ. من ذكر أن عمره دون 18 عامًا: 60 دقيقة كحد أقصى لكل لعبة و180 دقيقة في اليوم.\nمقال اليوم: {title} – {link}",
     "news.intro.7":
         "{game}: {line} اضغط والعب 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip يعطي الأوامر",
+    "edu.subject.computing":
+        "الحوسبة",
+    "finder.say.subject.physics":
+        "الفيزياء",
+    "finder.say.subject.chemistry":
+        "الكيمياء",
+    "finder.say.subject.biology":
+        "الأحياء",
+    "finder.say.subject.health":
+        "جسم الإنسان",
+    "finder.say.subject.geography":
+        "الجغرافيا",
+    "finder.say.subject.history":
+        "التاريخ",
+    "finder.say.subject.coding":
+        "البرمجة",
+    "finder.say.subject.music":
+        "الموسيقى",
+    "finder.say.subject.astronomy":
+        "علم الفلك",
+    "finder.say.subject.energy":
+        "الطاقة",
+    "finder.ask.subject":
+        "أي مادة تريد أن تتعلم؟",
+    "finder.group.subject":
+        "المادة",
     "owngame.g9k-fair-slice.title":
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":

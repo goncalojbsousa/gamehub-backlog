@@ -168,7 +168,7 @@
     }
 
     // ─── Rounds ───
-    function start(mode, organ) { s = P.create(mode, organ); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; held = [{}, {}]; squash = {}; slowmo = shake = flash = 0; closeVeil(); kept.plays++; save(); inRound = true; G9K.roundStart(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); dress(); jumpCam(); S.music(true); toast(tx(X.ORGANS[P.ORGANS[organ].id].name), 1.4); tip(touch ? 'touch' : 'keys', 4.6); }
+    function start(mode, organ) { s = P.create(mode, organ); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; held = [{}, {}]; squash = {}; slowmo = shake = flash = 0; closeVeil(); kept.plays++; save(); inRound = true; G9K.together(mode !== 'solo'); G9K.roundStart(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); dress(); jumpCam(); S.music(true); toast(tx(X.ORGANS[P.ORGANS[organ].id].name), 1.4); tip(touch ? 'touch' : 'keys', 4.6); }
     function meet() { Object.keys(s.met).forEach(function (g) { if (X.GERMS[g]) kept.met[g] = 1; }); }
     function organClear(e) { slowmo = 1; shake = 0.4; flash = 0.35; light(e.x, e.y, COL[e.boss], 60, 7); light(e.x, e.y, '#ffd84a', 24, 5); word(e.x, e.y + 1.4, '+' + num(e.points), '#ffd84a', 0.9); FX.sound('win'); FX.confetti(); S.music(false); meet(); if (s.mode === 'solo') kept.far = Math.max(kept.far, Math.min(LAST, s.organ + 1)); save(); if (s.organ === LAST) { P.next(s); setTimeout(function () { finish(true); }, 1500); } else setTimeout(function () { if (inRound && s.phase === 'clear') { paused = true; organCard(e); } }, 1500); }
     function organCard(e) {

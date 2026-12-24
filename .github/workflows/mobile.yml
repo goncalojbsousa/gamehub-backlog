@@ -60,7 +60,8 @@ jobs:
           mkdir -p /tmp/apt-debs
           printf 'Dir::Cache::archives "/tmp/apt-debs/";\nAPT::Keep-Downloaded-Packages "true";\n' | sudo tee /etc/apt/apt.conf.d/99-keep-debs
       - name: Browser cache
-        uses: actions/cache@v4
+        id: browsers
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/.cache/ms-playwright
@@ -73,6 +74,16 @@ jobs:
           sudo rm -rf /tmp/apt-debs/partial /tmp/apt-debs/lock
           sudo chown -R "$USER" /tmp/apt-debs
           du -sh /tmp/apt-debs ~/.cache/ms-playwright
+      # Kept right after the install, not at the end of the job: a run cancelled by the next push (most runs of main)
+      # or with a failing test would keep nothing, and WebKit never had a cache (24/12/2026).
+      - name: Keep the browser
+        if: steps.browsers.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            /tmp/apt-debs
+          key: playwright-${{ steps.kept.outputs.playwright }}-${{ matrix.engine }}-${{ steps.kept.outputs.week }}
       - name: Generate Prisma client
         run: npx prisma generate
       # Bộ mẫu khởi đầu cho studio (tài liệu 72): zip and the playable copy under public/.

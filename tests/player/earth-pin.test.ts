@@ -14,12 +14,14 @@ const ID = 'g9k-earth-pin', DIR = 'public/g/earth-pin/', DOC = 'docs/nghiep-vu/1
 const CODE = ['index.html', 'game.css', 'places.js', 'notes.js', 'core.js', 'art.js', 'map.js', 'game.js', 'map/coast.js'].map((f) => DIR + f);
 type Pair = [string, string];
 type Place = { at: [number, number]; r: number; name: Pair; where: Pair; land: Pair; life: Pair; fact: Pair };
-type Kept = { v: 1; plays: number; best: Record<string, number>; seen: Record<string, number>; day: { n: number; first: number; best: number; marks: number[] } };
+type Round = { i: number; total: number; clues: number; seen: boolean; kind: string; deck: string[]; phase?: string; log: { id: string; clues: number; res: { pin: number[]; pts: number }[] }[] };
+type Kept = { v: 1; plays: number; now: unknown; stars: Record<string, number>; best: Record<string, number>; seen: Record<string, number>; day: { n: number; first: number; best: number; marks: number[] } };
 const require = createRequire(import.meta.url);
 const D = require('../../' + DIR + 'places.js') as { PLACES: Record<string, Place>; JOURNEYS: { id: string; name: Pair; list: string[]; far?: number }[]; IDS: string[] };
 const C = require('../../' + DIR + 'core.js') as {
     ROUND: number; FULL: number; km(a: number[], b: number[]): number; way(a: number[], b: number[], n: number): number[][]; off(id: string, pin: number[]): number; points(away: number, clues: number, far?: number): number; grade(away: number, far?: number): number; stars(n: number): number;
     dayOf(ms: number): number; daily(day: number): string[]; free(seed: number): string[]; clean(o: unknown): Kept; keep(s: Kept, kind: string, id: string | undefined, total: number, marks: number[], day: number): Kept; saw(s: Kept, id: string, pts: number): void; nextJourney(s: Kept): { id: string };
+    resume(o: unknown, today: number): Round | null; pack(s: Round): unknown; reached(s: unknown): number; again(s: Kept): Kept;
 };
 const A = require('../../' + DIR + 'art.js') as { card(id: string, full: boolean): string; IDS: string[] };
 const N = require('../../' + DIR + 'notes.js') as { tips: Record<string, { title: Pair; text: Pair }>; found: Record<string, { title: Pair; text: Pair }>; tipFor(id: string): string; SAY: Record<string, Pair> };
@@ -110,6 +112,21 @@ test('what is kept is one small object, survives nonsense, and the first score o
     C.keep(s, 'journey', 'asia', 4000, [], 20810); C.keep(s, 'journey', 'asia', 10, [], 20810); assert.equal(s.best.asia, 4000); D.IDS.forEach((id) => C.saw(s, id, 500)); assert.deepEqual(C.clean(JSON.parse(JSON.stringify(s))), s); assert.ok(JSON.stringify(s).length < 2500); assert.equal(C.nextJourney(s).id, 'viet-nam');
 });
 
+test('a round half played comes back from its pins, counted again by the rules; anything odd is left out', () => {
+    const day = 20810, deck = C.daily(day), pins = [[12.5, 40, 1], [-70, 179.5, 3]], r = C.resume({ kind: 'day', day, clues: 2, seen: false, pins }, day)!;
+    assert.deepEqual([r.i, r.clues, r.seen, r.log.map((l) => l.id)], [2, 2, false, deck.slice(0, 2)]); assert.equal(r.total, pins.reduce((n, [a, b, c], i) => n + C.points(C.off(deck[i], [a, b]), c), 0));
+    assert.deepEqual(C.resume(JSON.parse(JSON.stringify(C.pack({ ...r, phase: 'look' }))), day), r, 'kept and opened again it is the same round');
+    const shown = C.resume({ kind: 'journey', id: 'asia', clues: 1, seen: true, pins: [[1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1], [1, 1, 1]] }, day)!; assert.equal(shown.i, 4, 'the last answer is on the screen');
+    for (const bad of [null, 3, {}, { kind: 'day', day: day - 1, clues: 1, pins: [] }, { kind: 'two', clues: 1, pins: [] }, { kind: 'journey', id: 'moon', clues: 1, pins: [] }, { kind: 'journey', id: 'asia', clues: 9, pins: [] }, { kind: 'journey', id: 'asia', clues: 1, pins: [[999, 0, 1]] }, { kind: 'journey', id: 'asia', clues: 1, pins: ['x'] }, { kind: 'journey', id: 'asia', clues: 1, seen: true, pins: [] }, { kind: 'journey', id: 'asia', clues: 1, pins: [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]] }]) assert.equal(C.resume(bad, day), null, JSON.stringify(bad));
+});
+
+test('the save says how far the player is, takes the old one in, and starting over keeps bests and notebook', () => {
+    const old = { v: 1, plays: 9, best: { asia: 4100, africa: 1600 }, seen: { fuji: 700, everest: 0 }, day: { n: 20810, first: 3000, best: 3100, marks: [1, 2] } }, s = C.clean(old);
+    assert.deepEqual(s.stars, { asia: 3, africa: 1 }); assert.equal(C.reached(old), 402); assert.equal(C.reached(null), 0);
+    const f = C.again(s); assert.deepEqual([f.stars, f.best, f.seen, f.day.first, f.now], [{}, old.best, old.seen, 3000, null]); assert.deepEqual(C.clean(JSON.parse(JSON.stringify(f))).stars, {}, 'the stars do not come back from the bests'); assert.equal(C.nextJourney(f).id, 'viet-nam');
+    const js = read(DIR + 'game.js'); assert.match(js, /G9K\.load\(\{ old: 'g9k_earth_pin_v1', progress: EarthCore\.reached \}\)/); assert.doesNotMatch(js, /localStorage|document\.cookie/);
+});
+
 test('notes fit the study notebook: at most sixty, each place and each tip', () => {
     const all = { ...N.tips, ...N.found }; assert.equal(Object.keys(all).length, Object.keys(N.tips).length + 50); assert.ok(Object.keys(all).length <= 60);
     for (const [id, n] of Object.entries(all)) { assert.match(id, /^[a-z0-9][a-z0-9-]{0,39}$/); for (const i of [0, 1]) { assert.ok(n.title[i].length <= 80, id); assert.ok(n.text[i].length <= 500, id); } }
@@ -117,5 +134,5 @@ test('notes fit the study notebook: at most sixty, each place and each tip', () 
 });
 
 test('a round is told once, with a score only for one player who finished', () => {
-    const js = read(DIR + 'game.js'); assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(s\.total\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 2, 'leaving early; two players'); assert.match(js, /G9K\.ready\(\)/);
+    const js = read(DIR + 'game.js'); assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(s\.total\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 2, 'leaving early; two players'); assert.match(js, /function drop\(at\) \{[^}]*begin\(\)/, 'a round opened again starts with the first pin'); assert.match(js, /G9K\.ready\(\)/);
 });

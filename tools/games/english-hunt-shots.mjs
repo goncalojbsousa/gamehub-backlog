@@ -32,6 +32,7 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
         for (const [i, [id, stage]] of [['kitchen', 0], ['classroom', 1], ['park', 2], ['market', 2], ['bedroom', 1], ['beach', 2]].entries()) { await go(p, { id, stage, seed: 5 }); await shot(p, `2${'abcdef'[i]}-${id}`); }
         await go(p, { id: 'kitchen', stage: 1, seed: 7 }); const want = await target(p); await tapOn(p, want === 'catB' ? 'catW' : 'catB'); await p.waitForTimeout(350); await shot(p, '3-not-that-one');
         await tapOn(p, want); await p.waitForTimeout(260); await shot(p, '4-found');
+        await go(p, { id: 'market', stage: 2, seed: 5 }); await tapOn(p, 'tomato'); await p.waitForTimeout(150); await tapOn(p, 'banana'); await p.waitForTimeout(900); await shot(p, '3b-chip-helps');
         await go(p, { id: 'bedroom', stage: 2, seed: 7 }); await p.click('#bHint'); await p.waitForTimeout(450); await shot(p, '5-hint');
     });
     await run(async (p) => {

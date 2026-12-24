@@ -2706,7 +2706,7 @@ const hi: Catalogue = {
     "finder.title":
         "आज क्या खेलने का मन है?",
     "finder.lead":
-        "मैसेज की तरह लिखें: कितने मिनट हैं, किसके साथ खेलेंगे, आरामदायक या रोमांचक। सहायक चुनी हुई लाइब्रेरी से गेम चुनता है और वजह बताता है।",
+        "मैसेज की तरह लिखें: कितने मिनट हैं, किसके साथ खेलेंगे, आरामदायक या रोमांचक। Chip चुनी हुई लाइब्रेरी से गेम चुनता है और वजह बताता है।",
     "finder.example1":
         "मेरे पास 5 मिनट हैं, कुछ आरामदायक",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const hi: Catalogue = {
     "finder.you":
         "आप",
     "finder.bot":
-        "गेम खोजक",
+        "Chip",
     "finder.understood":
         "मैंने यह समझा:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const hi: Catalogue = {
     "snowShow.label":
         "Chip Game9K पर बर्फ़ हटाता है",
     "search.finderLine":
-        "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
+        "Chip ने नीचे आपके लिए कुछ गेम चुने हैं।",
     "guestAge.title":
         "आपकी उम्र कितनी है?",
     "guestAge.local":
@@ -6726,6 +6726,34 @@ const hi: Catalogue = {
         "Chip, Game9K का लोमड़ी नेविगेटर है। माता-पिता निश्चिंत रहें:\n• Chip एक कार्टून पात्र है, असली इंसान नहीं, और निजी संदेश नहीं भेजता।\n• 18 से कम उम्र के खिलाड़ी और बिना लॉगिन वाले मेहमान Chip से गेम के बारे में तैयार सवालों से ही पूछते हैं। गेम खोज में लिखे शब्द केवल Game9K के अपने सर्वर पर पढ़े जाते हैं, बाहर नहीं भेजे जाते।\n• लोगों के बीच कोई चैट या निजी संदेश नहीं है।\n• ताश, जुआ या लूट बॉक्स नहीं। जिन्होंने उम्र 18 से कम बताई है: हर गेम अधिकतम 60 मिनट, दिन में अधिकतम 180 मिनट।\nआज का लेख: {title} – {link}",
     "news.intro.7":
         "{game}: {line} टैप करें और खेलें 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip का आदेश",
+    "edu.subject.computing":
+        "कंप्यूटर",
+    "finder.say.subject.physics":
+        "भौतिकी",
+    "finder.say.subject.chemistry":
+        "रसायन",
+    "finder.say.subject.biology":
+        "जीव विज्ञान",
+    "finder.say.subject.health":
+        "मानव शरीर",
+    "finder.say.subject.geography":
+        "भूगोल",
+    "finder.say.subject.history":
+        "इतिहास",
+    "finder.say.subject.coding":
+        "कोडिंग",
+    "finder.say.subject.music":
+        "संगीत",
+    "finder.say.subject.astronomy":
+        "खगोल विज्ञान",
+    "finder.say.subject.energy":
+        "ऊर्जा",
+    "finder.ask.subject":
+        "आप कौन-सा विषय सीखना चाहते हैं?",
+    "finder.group.subject":
+        "विषय",
     "owngame.g9k-fair-slice.title":
         "Chip का बराबर बँटवारा",
     "owngame.g9k-animal-guess.title":

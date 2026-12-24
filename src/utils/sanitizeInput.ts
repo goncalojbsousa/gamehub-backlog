@@ -9,9 +9,8 @@ import { escape } from 'html-escaper';
 export const sanitizeInput = (input: string): string => {
     // Remove potentially dangerous characters and limit length
     return input
-        // g - Global flag: replace all occurrences in the string
-        // i - Case insensitive matching
-        .replace(/[^\p{L}\p{N} áàâãéèêíïóôõöúçñ:_\-']/gu, '')
+        // Letters of every script with their marks: without \p{M}, Hindi vowels and "học" typed as o + dot were lost.
+        .replace(/[^\p{L}\p{M}\p{N} :_'-]/gu, '')
         .substring(0, 100); // Limit input to 100 characters
 };
 

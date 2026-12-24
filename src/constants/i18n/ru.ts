@@ -2706,7 +2706,7 @@ const ru: Catalogue = {
     "finder.title":
         "Во что хочется поиграть?",
     "finder.lead":
-        "Напишите как сообщение: сколько у вас минут, с кем играете, спокойно или азартно. Помощник выберет из отобранной библиотеки и объяснит почему.",
+        "Напишите как сообщение: сколько у вас минут, с кем играете, спокойно или азартно. Chip выберет из отобранной библиотеки и объяснит почему.",
     "finder.example1":
         "У меня 5 минут, что-нибудь спокойное",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const ru: Catalogue = {
     "finder.you":
         "Вы",
     "finder.bot":
-        "Подбор игр",
+        "Chip",
     "finder.understood":
         "Я понял так:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const ru: Catalogue = {
     "snowShow.label":
         "Chip чистит снег на Game9K",
     "search.finderLine":
-        "Помощник подобрал для тебя несколько игр ниже.",
+        "Chip подобрал для тебя несколько игр ниже.",
     "guestAge.title":
         "Сколько тебе лет?",
     "guestAge.local":
@@ -6726,6 +6726,34 @@ const ru: Catalogue = {
         "Chip — лис-штурман Game9K. Родители могут быть спокойны:\n• Chip — мультяшный персонаж, а не живой человек, и не пишет личных сообщений.\n• Игроки младше 18 лет и гости без входа спрашивают Chip об игре готовыми вопросами. Слова, набранные в поиске игр, читает только сервер Game9K, наружу они не отправляются.\n• Между людьми нет ни чата, ни личных сообщений.\n• Нет карточных и азартных игр и лутбоксов. Если указан возраст младше 18 лет: не более 60 минут на одну игру и 180 минут в день.\nСтатья дня: {title} – {link}",
     "news.intro.7":
         "«{game}»: {line} Нажмите и играйте 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip отдаёт команды",
+    "edu.subject.computing":
+        "Информатика",
+    "finder.say.subject.physics":
+        "Физика",
+    "finder.say.subject.chemistry":
+        "Химия",
+    "finder.say.subject.biology":
+        "Биология",
+    "finder.say.subject.health":
+        "Тело человека",
+    "finder.say.subject.geography":
+        "География",
+    "finder.say.subject.history":
+        "История",
+    "finder.say.subject.coding":
+        "Программирование",
+    "finder.say.subject.music":
+        "Музыка",
+    "finder.say.subject.astronomy":
+        "Астрономия",
+    "finder.say.subject.energy":
+        "Энергия",
+    "finder.ask.subject":
+        "Что хочешь изучать?",
+    "finder.group.subject":
+        "Предмет",
     "owngame.g9k-fair-slice.title":
         "Chip делит поровну",
     "owngame.g9k-animal-guess.title":
