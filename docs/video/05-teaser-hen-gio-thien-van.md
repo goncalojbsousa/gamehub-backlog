@@ -10,7 +10,7 @@
 | 3 | 10–15s | Nhiều điện thoại cùng mở cảnh 3D ở khắp Việt Nam (bản đồ chấm sáng). Huy hiệu "Tôi đã ở đó" xoay sáng. | "Ai hẹn đúng giờ đều nhận huy hiệu 'Tôi đã ở đó'." | **Ai đến đúng giờ đều nhận** |
 | 4 | 15–20s | Logo Game9K. | "Hẹn giờ thiên văn. Sắp ra mắt trên Game9K." | **SẮP RA MẮT** |
 
-Bản cho nhật thực toàn phần: đổi cảnh 2 thành Mặt Trăng che Mặt Trời và chữ **"Nhật thực toàn phần · 2/8/2027"**. Nhật thực này không nhìn thấy ở Việt Nam, nên nói "xem cùng nhau trên Game9K".
+Bản cho nhật thực toàn phần: đổi cảnh 2 thành Mặt Trăng che Mặt Trời và chữ **"Nhật thực toàn phần · 2/8/2027"**. Ở Việt Nam chỉ thấy một phần, lúc hoàng hôn và tuỳ nơi (Hà Nội không thấy), không thấy toàn phần, nên nói "xem cùng nhau trên Game9K".
 
 **Kiểm tra trước khi đăng:** ngày giờ sự kiện phải khớp lịch do hệ thống Game9K tính (trang /events khi tính năng ra mắt). Nếu chưa khớp thì chỉ ghi tháng.
 
