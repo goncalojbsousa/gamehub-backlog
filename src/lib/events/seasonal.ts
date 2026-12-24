@@ -75,7 +75,7 @@ export const CHRISTMAS_2026: SeasonalEvent = {
     ...POINTS,
     badge: 'christmas2026',
     season: 'christmas',
-    picks: ['g9k-xe-ui-tuyet', 'g9k-dau-phao-tuyet', 'jewel-christmas-mania', 'mr-santa-run-2', 'bff-christmas-cookie-challeng', 'block-ice-puzzle', 'ski-king-2022', 'hockey-hero', 'super-candy-jewels', 'cut-the-rope'],
+    picks: ['g9k-xe-ui-tuyet', 'g9k-dau-phao-tuyet', 'g9k-winter-bells', 'jewel-christmas-mania', 'mr-santa-run-2', 'bff-christmas-cookie-challeng', 'block-ice-puzzle', 'ski-king-2022', 'hockey-hero', 'super-candy-jewels', 'cut-the-rope'],
     featured: {
         id: 'g9k-xe-ui-tuyet',
         cover: { small: '/g/covers/snow-plow-wide-640.webp', large: '/g/covers/snow-plow-wide-1200.webp' },
