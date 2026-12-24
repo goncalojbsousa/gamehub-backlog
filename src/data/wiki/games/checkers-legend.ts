@@ -9,16 +9,9 @@ export default {
             summary: 'Checkers Legend là game cờ đam đấu với máy: đi chéo, nhảy qua quân đối thủ để ăn và ăn hết quân thì thắng.',
             body: `Checkers Legend là game cờ đam chơi với máy. Hai bên đi quân theo đường chéo trên các ô sẫm màu. Bạn ăn quân bằng cách nhảy qua nó, và thắng khi đối thủ hết quân.
 
-## Cách chơi
+## Cách chơi theo nhà phát hành
 
 Chọn một quân, rồi chọn ô chéo muốn đi tới; bấm chuột hay chạm đều được. Khi có quân đối thủ ở ô chéo kề bên và ô phía sau nó còn trống, bạn nhảy qua để ăn.
-
-## Mẹo cho người mới
-
-- **Đi các quân thành nhóm.** Quân có bạn đứng sau thì đối thủ không nhảy qua được.
-- **Giữ hàng cuối càng lâu càng tốt.** Đối thủ khó đi tới cuối bàn phía bạn.
-- **Trước khi đi, hỏi "máy sẽ ăn được gì?".** Nhiều quân mất chỉ vì quên nhìn một ô trống sau lưng.
-- **Đổi quân khi bạn đang nhiều quân hơn.** Càng ít quân trên bàn, lợi thế đó càng rõ.
 
 ## Dành cho ai
 
@@ -35,16 +28,9 @@ Game hợp với người mới làm quen với cờ, vì luật ít hơn cờ v
             summary: 'Checkers Legend is checkers against the computer: move diagonally, jump over pieces to capture them, and take them all to win.',
             body: `Checkers Legend is a game of checkers against the computer. Both sides move diagonally on the dark squares. You capture a piece by jumping over it, and win when your opponent has none left.
 
-## How to play
+## How to play, according to the publisher
 
 Choose a piece, then choose the diagonal square to move to, by click or tap. When an opposing piece is next to yours on a diagonal and the square behind it is empty, you can jump over it.
-
-## Tips for new players
-
-- **Move your pieces as a group.** A piece with a friend right behind it cannot be jumped.
-- **Keep your back row for as long as you can.** It stops the opponent from reaching your end of the board.
-- **Before you move, ask what the computer could take.** Many pieces are lost to one forgotten empty square.
-- **Trade pieces when you are ahead.** The fewer pieces are left, the more your lead counts.
 
 ## Who is it for?
 

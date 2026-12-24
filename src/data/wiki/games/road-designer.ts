@@ -9,7 +9,7 @@ export default {
             summary: 'Road Designer là game làm đường: tự vẽ mạng lưới đường rồi xem xe cộ chạy trên con đường bạn thiết kế.',
             body: `Road Designer là game cho bạn làm người thiết kế đường sá. Bạn đặt đường, nối các ngã rẽ, rồi xem xe chạy trên mạng lưới đó. Chỗ nào kẹt xe thì sửa lại cho thông.
 
-## Cách chơi
+## Cách chơi theo nhà phát hành
 
 | Phím | Việc |
 | --- | --- |
@@ -19,12 +19,7 @@ export default {
 
 Bấm biểu tượng vô lăng để tự lái một chiếc xe trên con đường của bạn.
 
-## Mẹo cho người mới
-
-- **Bật bám lưới từ đầu.** Đường thẳng hàng thì dễ nối hơn.
-- **Làm nhỏ trước, xem xe chạy rồi mở rộng.** Lỗi ở mạng lưới nhỏ dễ tìm hơn nhiều.
 - **Thử hai cách nối cho cùng một ngã rẽ.** Nhìn xe chạy là biết cách nào thông hơn.
-- **Tự lái một vòng.** Ngồi trong xe, bạn thấy ngay khúc cua nào quá gắt.
 
 ## Dành cho ai
 
@@ -37,7 +32,7 @@ Game hợp với người thích xây dựng, thích tự do sắp đặt và kh
             summary: 'Road Designer is a road-building game: lay out your own network and watch the traffic drive on it.',
             body: `Road Designer puts you in charge of the roads. You lay roads, connect junctions, then watch cars use the network you made. Where traffic jams up, you change the layout until it flows.
 
-## How to play
+## How to play, according to the publisher
 
 | Key | What it does |
 | --- | --- |
@@ -47,12 +42,7 @@ Game hợp với người thích xây dựng, thích tự do sắp đặt và kh
 
 Press the steering wheel icon to drive a car on your own roads.
 
-## Tips for new players
-
-- **Turn on the grid from the start.** Lined-up roads are easier to connect.
-- **Build small, watch, then expand.** Mistakes are far easier to find in a small network.
 - **Try two versions of the same junction.** The traffic will show you which one flows better.
-- **Take a drive yourself.** From inside a car you notice at once which bend is too sharp.
 
 ## Who is it for?
 

@@ -9,16 +9,9 @@ export default {
             summary: 'Explainable Minesweeper là game dò mìn giải được hoàn toàn bằng suy luận, có nút gợi ý giải thích từng bước.',
             body: `Explainable Minesweeper là game dò mìn không bắt bạn đoán mò. Bàn nào cũng giải được chỉ bằng suy luận từ các con số. Khi bí, nút gợi ý không chỉ nói ô nào mà còn giải thích vì sao.
 
-## Cách chơi
+## Cách chơi theo nhà phát hành
 
 Mỗi con số cho biết có bao nhiêu quả mìn ở các ô kề bên. Bạn dựa vào đó để mở ô an toàn và chừa lại ô có mìn. Nút Hint ở phía trên màn hình; lời giải thích hiện ra ở phía dưới.
-
-## Mẹo cho người mới
-
-- **Bắt đầu từ góc và mép.** Ở đó mỗi số có ít ô kề bên hơn nên dễ suy ra hơn.
-- **So hai số đứng cạnh nhau.** Phần ô chung của chúng thường cho biết ô nào an toàn.
-- **Nghĩ xong rồi mới bấm gợi ý.** Sau đó so cách nghĩ của bạn với lời giải thích.
-- **Đừng đoán.** Nếu thấy phải đoán, tức là còn một manh mối bạn chưa nhìn ra.
 
 ## Học được gì
 
@@ -39,16 +32,9 @@ Game hợp với người mới học dò mìn, vì có lời giải thích đi 
             summary: 'Explainable Minesweeper can be solved by logic alone, and its hint button explains the reason behind each step.',
             body: `Explainable Minesweeper is minesweeper without guessing. Every board can be solved by reasoning from the numbers. When you are stuck, the hint does not just name a square, it explains why.
 
-## How to play
+## How to play, according to the publisher
 
 Each number tells you how many mines are in the squares around it. Use that to open safe squares and leave the mines alone. The Hint button is at the top of the screen, and its explanation appears at the bottom.
-
-## Tips for new players
-
-- **Start at corners and edges.** Numbers there touch fewer squares, so they are easier to work out.
-- **Compare two numbers side by side.** The squares they share often show which one is safe.
-- **Think first, then ask for a hint.** Compare your reasoning with the explanation.
-- **Do not guess.** If it feels like a guess, there is a clue you have not seen yet.
 
 ## What you can learn
 
