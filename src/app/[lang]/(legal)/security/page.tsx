@@ -1,23 +1,25 @@
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
-import Link from '@/src/components/locale-link';
-import { serverT } from '@/src/lib/i18n/server-t';
 import { langParam, metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import { SECURITY_COPY, SECURITY_SECTIONS } from './copy';
+import { securityFormCopy } from './form-copy';
+import { ReportForm } from './report-form';
 
 export const generateMetadata = metadataFor((locale) => seoMetadata('security', undefined, { locale }));
 
+const CONTACT = 'admin@game9k.com';
 const CARD = 'rounded-xl border border-border_detail bg-color_sec p-5';
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent';
+const TOC = `flex min-h-9 items-center text-color_text_sec underline-offset-4 hover:text-color_text hover:underline ${FOCUS}`;
 
 /**
  * /security: how to report a vulnerability (docs/nghiep-vu/126-bounty-game9k.md). public/.well-known/security.txt
- * points here. Drawn on the server, no form: reports arrive at the site's own contact address.
+ * points here. Drawn on the server except the form, which posts to our own route; email stays as the other way in.
  */
 export default async function SecurityPage({ params }: { params: Promise<{ lang?: string }> }) {
     const locale = langParam(await params);
     const c = SECURITY_COPY[locale];
-    const [before, after] = c.noEmail.split('{link}');
+    const form = securityFormCopy(locale);
     return (
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
@@ -28,30 +30,33 @@ export default async function SecurityPage({ params }: { params: Promise<{ lang?
                     <p className="mt-4 leading-relaxed">{c.lead}</p>
                 </header>
 
-                {/* On a phone the way to write to us comes before the rules; on a laptop it stays beside them. */}
-                <aside className="mt-6 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+                {/* On a phone the two ways to write to us come before the rules; on a laptop email stays beside them. */}
+                <section id="send" aria-labelledby="send-title" className={`${CARD} mt-6 scroll-mt-24 lg:col-start-1`}>
+                    <h2 id="send-title" className="mb-4 text-lg font-semibold sm:text-xl">{form.title}</h2>
+                    <ReportForm c={form} contact={CONTACT} />
+                </section>
+
+                <aside className="mt-6 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0">
                     <section aria-labelledby="contact" className={CARD}>
                         <h2 id="contact" className="text-lg font-semibold">{c.contactTitle}</h2>
                         <p className="mt-2 text-sm text-color_text_sec">{c.contactText}</p>
                         <a
-                            href="mailto:admin@game9k.com?subject=Game9K%20security%20report"
-                            className={`mt-4 flex min-h-11 items-center justify-center rounded-lg bg-color_reverse px-4 text-center font-semibold text-color_main hover:opacity-90 ${FOCUS}`}
+                            href={`mailto:${CONTACT}?subject=Game9K%20security%20report`}
+                            className={`mt-4 flex min-h-11 items-center justify-center rounded-lg border border-border_detail px-4 text-center font-semibold hover:bg-color_hover ${FOCUS}`}
                         >
                             {c.contactButton}
                         </a>
-                        <p dir="ltr" className="mt-2 text-center text-sm text-color_text_sec">admin@game9k.com</p>
-                        <p className="mt-4 text-sm leading-relaxed text-color_text_sec">
-                            {before}
-                            <Link href="/feedback" className={`font-medium text-color_accent underline underline-offset-4 ${FOCUS}`}>{serverT(locale)('footer.feedback')}</Link>
-                            {after}
-                        </p>
+                        <p dir="ltr" className="mt-2 text-center text-sm text-color_text_sec">{CONTACT}</p>
                     </section>
                     <nav aria-label={c.onThisPage} className={`${CARD} mt-4 hidden lg:block`}>
                         <h2 className="font-semibold">{c.onThisPage}</h2>
                         <ul className="mt-2">
+                            <li>
+                                <a href="#send" className={TOC}>{form.title}</a>
+                            </li>
                             {SECURITY_SECTIONS.map((id) => (
                                 <li key={id}>
-                                    <a href={`#${id}`} className={`flex min-h-9 items-center text-color_text_sec underline-offset-4 hover:text-color_text hover:underline ${FOCUS}`}>{c.sections[id].title}</a>
+                                    <a href={`#${id}`} className={TOC}>{c.sections[id].title}</a>
                                 </li>
                             ))}
                         </ul>

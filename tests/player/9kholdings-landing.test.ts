@@ -13,9 +13,10 @@ test('9kholdings.com: the pages match build.mjs', () => {
     execFileSync('node', [path.join(site, 'build.mjs'), '--check'], { stdio: 'pipe' });
 });
 
-test('9kholdings.com: no script, no form, nothing loaded from another site', () => {
+test('9kholdings.com: one script of its own, no other, nothing loaded from another site', () => {
     for (const { f, html } of pages) {
-        assert.doesNotMatch(html, /<script|<form|<iframe|\sstyle=/i, f);
+        assert.deepEqual(html.match(/<script[^>]*>[^<]*/g), ['<script src="/assets/contact.js" defer>'], f);
+        assert.doesNotMatch(html, /<iframe|\sstyle=|\son\w+=/i, f);
         for (const [, url] of html.matchAll(/<(?:img|link rel="(?:stylesheet|preload|icon|apple-touch-icon)")[^>]*?(?:src|href)="([^"]+)"/g)) assert.match(url, /^\/assets\//, f);
     }
     assert.doesNotMatch(css, /@import|https?:/);
@@ -57,4 +58,21 @@ test('9kholdings.com: the investor part has every section, names no other portal
         assert.deepEqual([t.prob.length, t.biz.length, t.state.length, t.risks.length, t.rules.length], [3, 3, 3, 6, 8], l);
         assert.ok(pages[i].html.includes(`${l === 'vi' ? 'https://game9k.com' : `https://game9k.com/${l}`}/roadmap`), l);
     }
+});
+
+test('9kholdings.com: both forms, and an address that works without them', () => {
+    for (const { f, html } of pages) {
+        assert.equal([...html.matchAll(/<form class="contact" data-topic="(investor|reviewer)"[^>]* hidden>/g)].length, 2, f);
+        const mails = [...html.matchAll(/href="mailto:([^?"]*)/g)].map((m) => m[1]);
+        assert.deepEqual(mails, ['admin@game9k.com', 'admin@game9k.com'], f);
+        assert.equal([...html.matchAll(/Resend/g)].length, 2, `${f}: who carries the message`);
+        assert.doesNotMatch(html, /chủ dự án điền/, f);
+    }
+    const js = fs.readFileSync(path.join(site, 'public/assets/contact.js'), 'utf8');
+    assert.deepEqual(js.match(/https?:[^'"]+/g), ['https://game9k.com/api/contact/holdings']);
+    assert.doesNotMatch(js, /cookie|localStorage|sessionStorage|innerHTML/);
+    const csp = /Content-Security-Policy "([^"]+)"/.exec(fs.readFileSync(path.join(site, 'nginx.conf'), 'utf8'))![1];
+    assert.match(csp, /script-src 'self';/);
+    assert.match(csp, /connect-src https:\/\/game9k\.com;/);
+    assert.doesNotMatch(csp, /unsafe|\*/);
 });

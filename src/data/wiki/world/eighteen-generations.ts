@@ -1,5 +1,7 @@
+import { generationsEn, generationsVi, north, south } from '@/src/lib/wiki/generations';
 import type { WikiPage } from '@/src/lib/wiki/types';
 
+// The tables come from the game's list of names: change a name in public/g/chip-family-tree-18/generations.js.
 export default {
     category: 'world',
     slug: 'eighteen-generations',
@@ -13,31 +15,11 @@ export default {
 
 Bạn đọc bảng từ dưới lên: mình đứng ngay dưới bảng, mỗi dòng cao hơn là cha mẹ của dòng ngay dưới nó.
 
-| Đời | Tên thường gọi | Tên Hán Việt | Chữ Hán |
-| ---: | --- | --- | --- |
-| +9 | | tị tổ | 鼻祖 |
-| +8 | | viễn tổ | 遠祖 |
-| +7 | | thái tổ | 太祖 |
-| +6 | | liệt tổ | 烈祖 |
-| +5 | | thiên tổ | 天祖 |
-| +4 | kị, sơ | cao tổ | 高祖 |
-| +3 | cụ, cố | tằng tổ | 曾祖 |
-| +2 | ông, bà | tổ phụ, tổ mẫu | 祖父, 祖母 |
-| +1 | cha, mẹ | phụ, mẫu | 父, 母 |
+${generationsVi(true)}
 
 ## Chín đời phía dưới
 
-| Đời | Tên thường gọi | Tên Hán Việt | Chữ Hán |
-| ---: | --- | --- | --- |
-| −1 | con | tử | 子 |
-| −2 | cháu | tôn | 孫 |
-| −3 | chắt | tằng tôn | 曾孫 |
-| −4 | chút | huyền tôn | 玄孫 |
-| −5 | chít | lai tôn | 來孫 |
-| −6 | | côn tôn | 晜孫 |
-| −7 | | nhưng tôn | 仍孫 |
-| −8 | | vân tôn | 雲孫 |
-| −9 | | nhĩ tôn | 耳孫 |
+${generationsVi(false)}
 
 Ô trống nghĩa là tiếng Việt hằng ngày không có tên quen dùng. Từ đời thứ năm phía trên và đời thứ sáu phía dưới, ta chủ yếu gặp tên Hán Việt trong sách và gia phả, ít ai dùng khi nói chuyện.
 
@@ -45,8 +27,8 @@ Bạn đọc bảng từ dưới lên: mình đứng ngay dưới bảng, mỗi 
 
 | Đời | Miền Bắc | Miền Nam |
 | --- | --- | --- |
-| Cha mẹ của ông bà (+3) | cụ | ông cố, bà cố |
-| Cha mẹ của cụ, cố (+4) | kị (cũng viết là kỵ) | ông sơ, bà sơ |
+| Cha mẹ của ông bà (+3) | ${north(3)} | ${south(3)} |
+| Cha mẹ của cụ, cố (+4) | ${north(4)} (cũng viết là kỵ) | ${south(4)} |
 
 **Miền Trung:** người Nghệ Tĩnh cũng quen dùng chữ "cố" cho cụ. Những nơi khác ở miền Trung có thể gọi khác. Bạn thử hỏi người lớn trong nhà xem quê mình gọi thế nào nhé.
 
@@ -106,31 +88,11 @@ Bạn có 2 cha mẹ, 4 ông bà, 8 cụ và 16 kị. Lên mỗi đời, số ng
 
 Read this table from the bottom up: you stand just below it, and each line is the parents of the line under it.
 
-| Step | English | Today | Old name |
-| ---: | --- | --- | --- |
-| +9 | 7 × great-grandparent |  | tị tổ 鼻祖 |
-| +8 | 6 × great-grandparent |  | viễn tổ 遠祖 |
-| +7 | 5 × great-grandparent |  | thái tổ 太祖 |
-| +6 | 4 × great-grandparent |  | liệt tổ 烈祖 |
-| +5 | 3 × great-grandparent |  | thiên tổ 天祖 |
-| +4 | great-great-grandparent | kị, sơ | cao tổ 高祖 |
-| +3 | great-grandparent | cụ, cố | tằng tổ 曾祖 |
-| +2 | grandparent | ông, bà | tổ phụ 祖父, tổ mẫu 祖母 |
-| +1 | parent | cha, mẹ | phụ 父, mẫu 母 |
+${generationsEn(true)}
 
 ## Nine generations below
 
-| Step | English | Today | Old name |
-| ---: | --- | --- | --- |
-| −1 | child | con | tử 子 |
-| −2 | grandchild | cháu | tôn 孫 |
-| −3 | great-grandchild | chắt | tằng tôn 曾孫 |
-| −4 | great-great-grandchild | chút | huyền tôn 玄孫 |
-| −5 | 3 × great-grandchild | chít | lai tôn 來孫 |
-| −6 | 4 × great-grandchild |  | côn tôn 晜孫 |
-| −7 | 5 × great-grandchild |  | nhưng tôn 仍孫 |
-| −8 | 6 × great-grandchild |  | vân tôn 雲孫 |
-| −9 | 7 × great-grandchild |  | nhĩ tôn 耳孫 |
+${generationsEn(false)}
 
 "3 × great" means the word "great" three times. The old names are Sino-Vietnamese: Chinese characters read the Vietnamese way. An empty box means everyday Vietnamese has no common word. The far names live mostly in books and family records; people hardly ever say them.
 
@@ -138,8 +100,8 @@ Read this table from the bottom up: you stand just below it, and each line is th
 
 | Step | North | South |
 | --- | --- | --- |
-| Grandparents' parents (+3) | cụ | ông cố, bà cố |
-| Their parents (+4) | kị, also spelled kỵ | ông sơ, bà sơ |
+| Grandparents' parents (+3) | ${north(3)} | ${south(3)} |
+| Their parents (+4) | ${north(4)}, also spelled kỵ | ${south(4)} |
 
 **In the Center,** people in Nghệ An and Hà Tĩnh also say "cố" for "cụ". Other places there may say something else.
 

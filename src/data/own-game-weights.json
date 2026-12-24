@@ -287,6 +287,12 @@
         "fps": 59,
         "slow": 0
     },
+    "g9k-chip-family-tree-18": {
+        "kb": 121,
+        "webgl": false,
+        "fps": 59,
+        "slow": 0
+    },
     "g9k-rice-breeder": {
         "kb": 128,
         "webgl": false,
@@ -298,5 +304,17 @@
         "webgl": true,
         "fps": 46,
         "slow": 5
+    },
+    "g9k-chip-spine-disc": {
+        "kb": 110,
+        "webgl": false,
+        "fps": 40,
+        "slow": 1
+    },
+    "g9k-chip-tallest-tower": {
+        "kb": 129,
+        "webgl": false,
+        "fps": 43,
+        "slow": 0
     }
 }

@@ -77,7 +77,6 @@ test('all 12 languages have the same shape as Vietnamese, and only `rules` may h
     for (const [code, copy] of Object.entries(SECURITY_COPY)) {
         assert.deepEqual(leaves(copy).map(([p]) => p), shape, `${code} differs from vi`);
         assert.deepEqual(Object.keys(copy.sections), [...SECURITY_SECTIONS], code);
-        assert.equal(copy.noEmail.split('{link}').length, 2, `${code} noEmail needs one {link}`);
         for (const [p, s] of leaves(copy)) assert.ok(s.trim() || p === 'sections.rules.text', `${code}.${p} is empty`);
         // The same promises everywhere: 90 days, 5 and 15 working days, 30 days, 18 years.
         const { rules, response, credit, reward } = copy.sections;
@@ -105,8 +104,9 @@ test('no other game site is named, on the page or in security.txt', () => {
     for (const f of [PAGE, 'public/.well-known/security.txt', 'tools/i18n/batches/security-page.json']) assert.doesNotMatch(read(f), sites, f);
 });
 
-test('the page is drawn on the server, sends nothing itself, and shows only the site’s own address', () => {
+test('the page is drawn on the server around the form, and shows only the site’s own address', () => {
     const src = read(PAGE);
+    assert.match(src, /<ReportForm /);
     assert.doesNotMatch(src, /['"]use client['"]|<form|<input|fetch\(|\/api\/|https?:\/\//);
     assert.deepEqual([...new Set((src.match(/[\w.+-]+@[\w-]+\.[a-z.]+/g) ?? []))], ['admin@game9k.com']);
     for (const [p, s] of all) assert.doesNotMatch(s, /@/, p);

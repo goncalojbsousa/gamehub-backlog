@@ -6804,6 +6804,12 @@ const ru: Catalogue = {
         "Приём поддержки для студий в Launchpad через лицензированного платёжного партнёра",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus по желанию: комнаты побольше, турниры, украшения. Даты пока нет, победу купить нельзя",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip строит самую высокую башню мира",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip изучает диск позвоночника",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip учит имена 18 поколений",
     "astro.where.vnPart":
         "Видно: {where}. Во Вьетнаме — только частное затмение и не везде.",
     "astro.where.none":

@@ -6806,6 +6806,12 @@ const vi = {
         "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
     "roadmap.item.5.0.0.features.8":
         "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip chinh phục tháp cao nhất Thế Giới",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip tìm hiểu Thoát Vị",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip tập gọi tên gia phả 18 đời",
     "astro.where.vnPart":
         "Thấy được ở: {where}. Ở Việt Nam chỉ thấy một phần, tuỳ nơi.",
     "astro.where.none":

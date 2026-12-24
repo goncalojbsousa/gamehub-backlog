@@ -111,6 +111,24 @@ thead .us{color:var(--blue);border-radius:14px 14px 0 0}
 .ask{padding-block:44px}
 .ask .btns{margin-top:0}
 
+/* Form liên hệ: contact.js bật lên; [hidden] thắng display của .btns. */
+[hidden]{display:none!important}
+.contact{display:grid;gap:16px;max-width:760px;margin-top:30px}
+.btns[hidden]+.contact{margin-top:30px}.ask .btns[hidden]+.contact{margin-top:0}
+.btn{column-gap:.35em}
+.contact .row{display:grid;gap:16px}
+.contact label{display:block;font-weight:700;font-size:16px}
+.contact :is(input,textarea){display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #8b93b5;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:400}
+.contact textarea{resize:vertical}
+.contact :is(input,textarea,button):focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.contact .trap{display:none}
+.contact .small{margin:0}
+.contact button{border:0;font:inherit;font-weight:700;cursor:pointer;justify-self:start;min-width:160px}
+.contact button:disabled{opacity:.6;cursor:default}
+.contact [role=status]{font-weight:700}
+.contact [role=status]:empty{display:none}
+.contact .bad{color:#b42318}.invest .contact .bad{color:#ffb4a8}
+
 .phd{background:#fff3e8}
 .ticks{display:grid;gap:12px;margin-top:22px}
 .ticks li{padding-inline-start:32px;position:relative}
@@ -138,6 +156,7 @@ footer .brand svg path:first-of-type{fill:#fff}
  .hero .btn{flex:1 1 100%}
 }
 @media(min-width:760px){
+ .contact .row{grid-template-columns:1fr 1fr}
  .nums dl{grid-template-columns:repeat(4,minmax(0,1fr))}
  .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
  .facts,.state,.pairs{grid-template-columns:repeat(3,minmax(0,1fr))}
