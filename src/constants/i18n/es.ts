@@ -6744,6 +6744,10 @@ const es: Catalogue = {
         "Chip marca el planeta",
     "edu.subject.geography":
         "Geografía",
+    "owngame.g9k-bridge-builder.title":
+        "Chip construye puentes",
+    "edu.subject.physics":
+        "Física",
     "owngame.g9k-time-train.title":
         "El tren del tiempo",
 };

@@ -6746,6 +6746,10 @@ const vi = {
         "Chip Thả Ghim Trái Đất",
     "edu.subject.geography":
         "Địa lý",
+    "owngame.g9k-bridge-builder.title":
+        "Chip Bắc Cầu",
+    "edu.subject.physics":
+        "Vật lý",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
 };

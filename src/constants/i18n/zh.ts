@@ -6744,6 +6744,10 @@ const zh: Catalogue = {
         "Chip 地球插针",
     "edu.subject.geography":
         "地理",
+    "owngame.g9k-bridge-builder.title":
+        "Chip 造桥记",
+    "edu.subject.physics":
+        "物理",
     "owngame.g9k-time-train.title":
         "时光列车",
 };
