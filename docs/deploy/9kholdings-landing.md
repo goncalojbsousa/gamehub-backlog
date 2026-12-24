@@ -93,6 +93,8 @@ npx serve sites/9kholdings/public
 
 Bản dịch 10 ngôn ngữ (ngoài Việt và Anh) do AI viết, **chưa có người bản ngữ đọc lại**. Nên nhờ người đọc trước khi quảng bá ở nước đó.
 
-Số trên trang có ngày đo. Khi có game đầu tiên được tiến sĩ ký, nhớ sửa mục "Chưa có", phần "Kiểm chứng" và câu dưới danh sách game.
+Phần nhà đầu tư đi theo thứ tự: thị trường, vấn đề và cách giải quyết (`prob`), so sánh (`rows`), mô hình kinh doanh (`biz`), lộ trình (`state`), rủi ro (`risks`), nguyên tắc (`rules`). Ba luật khi sửa: chữ trên trang không nêu tên cổng game hay công ty khác (link nguồn số liệu thì được); chỉ ghi điều đang làm hoặc đã quyết; việc chưa có ghi "Sắp ra mắt" và khớp với `/roadmap` của Game9K.
+
+Số trên trang có ngày đo. Khi có game đầu tiên được tiến sĩ ký, nhớ sửa phần "Kiểm chứng", câu dưới danh sách game, và các chỗ ghi "chưa ai ký" trong `prob`, `rows`, `risks`.
 
 Chữ Trung, Hindi, Ả Rập, Nga, Nhật, Hàn dùng font có sẵn trong máy người xem. Font Be Vietnam Pro dùng giấy phép SIL OFL 1.1, bản giấy phép ở `public/assets/fonts/OFL.txt`. 9K Holdings chưa có logo riêng: trang tạm dùng huy hiệu 9K của Game9K cạnh chữ "Holdings".

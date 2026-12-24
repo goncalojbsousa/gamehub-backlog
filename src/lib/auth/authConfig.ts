@@ -5,6 +5,10 @@ import Nodemailer from "next-auth/providers/nodemailer";
 import Discord from "next-auth/providers/discord";
 import SteamProvider from "authjs-steam-provider";
 import Zalo from "@/src/lib/auth/zaloProvider";
+import Credentials from "next-auth/providers/credentials";
+import { challengeFrom } from "@/src/lib/passkey/challenge";
+import { relyingParty } from "@/src/lib/passkey/relying-party";
+import { MAX_RESPONSE_LENGTH, signInWithPasskey } from "@/src/lib/passkey/server";
 import { clearStaleTokens } from "@/src/lib/auth/clearStaleTokenServerAction";
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from '@/src/lib/prisma';
@@ -32,6 +36,7 @@ declare module "next-auth" {
     interface User {
         username?: string; // Custom username field for profile URLs
         role?: string; // USER / ADMIN, for what the interface shows
+        authAt?: number; // When this session last signed in (ms); adding a passkey asks for a fresh one
     }
 }
 
@@ -175,6 +180,29 @@ const buildProviders = (req: Request | undefined) => {
         )
     }
 
+    // Passkeys (docs/nghiep-vu/116-dang-nhap-passkey.md): added to an existing account, checked here, no password anywhere.
+    providers.push(
+        Credentials({
+            id: 'passkey',
+            name: 'Passkey',
+            credentials: { response: {} },
+            async authorize(credentials, request) {
+                try {
+                    const text = credentials?.response;
+                    const rp = relyingParty(request.headers);
+                    const challenge = challengeFrom(request.headers, 'sign-in', null);
+                    if (!rp || !challenge || typeof text !== 'string' || text.length > MAX_RESPONSE_LENGTH) return null;
+                    const userId = await signInWithPasskey(prisma, { rp, challenge, response: JSON.parse(text) });
+                    if (!userId) return null;
+                    return await prisma.user.findUnique({ where: { id: userId }, select: { id: true, name: true, email: true, image: true } });
+                } catch (error) {
+                    console.error('[auth][passkey] sign-in failed', error);
+                    return null;
+                }
+            },
+        })
+    )
+
     return providers
 }
 
@@ -311,6 +339,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
             );
             if (!synced) return null;
             token = synced;
+            if (user) token.authAt = Date.now();
 
             return token;
         },
@@ -325,6 +354,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth((req) => ({
             (session.user as any).id = token.id as string;
             // For the interface only (admin menu); every admin route checks the database itself.
             (session.user as any).role = (token as any).role ?? undefined;
+            (session.user as any).authAt = token.authAt as number | undefined;
             (session.user as any).username = (token.username as string | null) ?? undefined;
             (session.user as any).name = (token.name as string | null) ?? null;
             (session.user as any).email = (token.email as string | null) ?? null;

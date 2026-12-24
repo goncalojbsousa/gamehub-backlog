@@ -1,0 +1,38 @@
+import type { PasskeyCopy } from '../copy';
+
+const ko: PasskeyCopy = {
+    signIn: '패스키로 로그인',
+    signInHint: '설정에서 패스키를 추가한 성인을 위한 기능입니다.',
+    title: '패스키',
+    intro: '기기 잠금을 해제해 로그인하세요: 지문, 얼굴 또는 PIN. 지문과 얼굴 정보는 절대 기기 밖으로 나가지 않으며, Game9K는 이를 받거나 저장하지 않습니다.',
+    add: '이 기기용 패스키 추가',
+    adding: '기기의 응답을 기다리는 중…',
+    added: '패스키를 추가했습니다. 다음에는 ‘패스키로 로그인’을 선택하세요.',
+    empty: '아직 패스키가 없습니다.',
+    lost: '기기를 잃어버렸나요? 처음 사용한 방법(예: Google)으로 로그인한 뒤, 여기에서 그 기기의 패스키를 삭제하세요.',
+    remove: '삭제',
+    removeAsk: '이 패스키를 삭제할까요? 그 기기에서는 더 이상 이 패스키로 로그인할 수 없습니다.',
+    removeYes: '패스키 삭제',
+    cancel: '취소',
+    removed: '패스키를 삭제했습니다. 기기의 비밀번호 관리자에서도 지울 수 있습니다.',
+    addedOn: '추가한 날 {date}',
+    usedOn: '마지막 사용 {date}',
+    synced: '내 기기 간에 동기화됨',
+    otherDevice: '다른 기기',
+    recentText: '패스키를 추가하려면 본인 확인이 필요합니다. 추가하기 전 10분 이내에 다시 로그인하세요.',
+    recentPasskey: '패스키로 확인',
+    recentAgain: '로그아웃 후 다시 로그인',
+    needsBirthYear: '먼저 출생 연도를 입력하면 패스키를 추가할 수 있습니다.',
+    tooMany: '이 계정에는 이미 패스키가 10개 있습니다. 하나를 삭제한 뒤 추가하세요.',
+    exists: '이 기기에는 이미 내 계정의 패스키가 있습니다.',
+    unsupported: '이 브라우저에서는 아직 패스키를 사용할 수 없습니다. Safari나 Chrome에서 game9k.com을 여세요.',
+    cancelled: '완료되지 않았습니다: 창을 닫았거나 이 기기에 아직 패스키가 없습니다.',
+    signInFailed: '이 패스키로 로그인할 수 없습니다. 다시 시도하거나 다른 방법을 선택하세요.',
+    failed: '처리하지 못했습니다. 다시 시도하세요.',
+    inviteTitle: '다음에는 더 빨리 로그인할까요?',
+    inviteText: '패스키를 추가하면 비밀번호 없이 기기 잠금 해제만으로 로그인할 수 있습니다.',
+    inviteYes: '패스키 추가',
+    inviteNo: '나중에',
+};
+
+export default ko;
