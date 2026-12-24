@@ -1,0 +1,38 @@
+import type { PasskeyCopy } from '../copy';
+
+const it: PasskeyCopy = {
+    signIn: 'Accedi con una passkey',
+    signInHint: 'Per gli adulti che hanno aggiunto una passkey nelle Impostazioni.',
+    title: 'Passkey',
+    intro: 'Accedi sbloccando il tuo dispositivo: impronta, volto o PIN. L’impronta e il volto non lasciano mai il tuo dispositivo; Game9K non li riceve e non li conserva.',
+    add: 'Aggiungi una passkey per questo dispositivo',
+    adding: 'In attesa del tuo dispositivo…',
+    added: 'Passkey aggiunta. La prossima volta scegli “Accedi con una passkey”.',
+    empty: 'Non hai ancora nessuna passkey.',
+    lost: 'Hai perso un dispositivo? Accedi come la prima volta (per esempio con Google), poi rimuovi qui la passkey di quel dispositivo.',
+    remove: 'Rimuovi',
+    removeAsk: 'Rimuovere questa passkey? Quel dispositivo non potrà più usarla per accedere.',
+    removeYes: 'Rimuovi passkey',
+    cancel: 'Annulla',
+    removed: 'Passkey rimossa. Puoi eliminarla anche dal gestore delle password del tuo dispositivo.',
+    addedOn: 'Aggiunta il {date}',
+    usedOn: 'Ultimo uso: {date}',
+    synced: 'Sincronizzata tra i tuoi dispositivi',
+    otherDevice: 'Altro dispositivo',
+    recentText: 'Per aggiungere una passkey, conferma che sei tu: accedi di nuovo non più di 10 minuti prima di aggiungerla.',
+    recentPasskey: 'Conferma con una passkey',
+    recentAgain: 'Esci e accedi di nuovo',
+    needsBirthYear: 'Indica prima il tuo anno di nascita, poi potrai aggiungere una passkey.',
+    tooMany: 'Questo account ha già 10 passkey. Rimuovine una per aggiungerne un’altra.',
+    exists: 'Questo dispositivo ha già una passkey per il tuo account.',
+    unsupported: 'Questo browser non può ancora usare le passkey. Apri game9k.com in Safari o Chrome.',
+    cancelled: 'Non completato: la finestra è stata chiusa o questo dispositivo non ha ancora una passkey.',
+    signInFailed: 'Impossibile accedere con questa passkey. Riprova o scegli un altro modo.',
+    failed: 'Non ha funzionato. Riprova.',
+    inviteTitle: 'Accedere più in fretta la prossima volta?',
+    inviteText: 'Aggiungi una passkey per accedere sbloccando il tuo dispositivo, senza password.',
+    inviteYes: 'Aggiungi passkey',
+    inviteNo: 'Più tardi',
+};
+
+export default it;

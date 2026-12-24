@@ -242,7 +242,7 @@ const es: Catalogue = {
     "roadmap.statusInProgress":
         "En curso",
     "roadmap.statusPlanned":
-        "Planificado",
+        "Próximamente",
     "roadmap.categoryMajor":
         "Mayor",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const es: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "Sistema de reportes de reseñas y perfiles",
     "roadmap.item.2.0.0.features.5":
-        "Nuevos métodos de acceso: Discord y Steam",
+        "Nuevo método de acceso: Discord",
     "roadmap.item.2.0.0.features.6":
         "Perfil con biografía y ajustes de privacidad",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const es: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Lanzamiento de comparación de precios en tiempo real",
     "roadmap.item.1.0.0.description":
-        "Versión oficial con comparación de precios en tiempo real y mejoras notables de experiencia.",
+        "Versión oficial con comparación de precios en tiempo real y mejoras de experiencia. La comparación de precios ya se retiró.",
     "roadmap.item.1.0.0.features.1":
         "Sistema de comparación de precios en tiempo real",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const es: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Resúmenes semanales y anuales con tarjeta para compartir",
     "roadmap.item.4.0.0.features.7":
-        "Inicio de sesión con Zalo; el progreso de invitado se conserva",
+        "El progreso de invitado se conserva al iniciar sesión",
     "roadmap.item.4.0.0.features.8":
         "Evento de Navidad 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const es: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Abierto a estudios de juegos",
     "roadmap.item.5.0.0.description":
-        "Los estudios vietnamitas envían juegos gratis y ven los datos de sus jugadores; un plan Plus para quien quiera apoyar.",
+        "Estudios de Vietnam y de otros países envían juegos gratis y ven los datos de sus jugadores. Una parte ya funciona y otra sigue en desarrollo.",
     "roadmap.item.5.0.0.features.1":
         "Portal de estudios: envío gratis, aún sin reparto de ingresos (así lo dicen los términos)",
     "roadmap.item.5.0.0.features.2":
         "Panel para estudios y prueba suave antes de publicar",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: financiación por hitos para estudios",
+        "Launchpad: los estudios publican un plan por hitos para cada versión y los jugadores lo siguen. Aún no se acepta dinero",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: sin anuncios e historial completo",
-    "roadmap.item.5.0.0.features.5":
         "Avisos push del reto diario (opcionales)",
+    "roadmap.item.5.0.0.features.5":
+        "Jugar con un amigo por enlace en el juego del quitanieves, para adultos con sesión iniciada",
     "roadmap.item.5.0.0.improvements.1":
-        "Salas para jugar juntos por enlace, tras la revisión legal",
+        "Salas para jugar juntos por enlace en más juegos, tras la revisión legal",
     "roadmap.item.6.0.0.title":
         "Fase 3 · Game9K para empresas",
     "roadmap.item.6.0.0.description":
@@ -6780,6 +6780,18 @@ const es: Catalogue = {
         "Chip, el despegue espacial",
     "owngame.g9k-time-train.title":
         "El tren del tiempo",
+    "roadmap.datesNote":
+        "Las fechas son objetivos, no promesas. Lo que aún no existe lleva la etiqueta «Próximamente».",
+    "roadmap.lineLive":
+        "Ya disponible",
+    "roadmap.lineRetired":
+        "Retirado",
+    "roadmap.item.5.0.0.features.6":
+        "Inicio de sesión con Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Recibir apoyo para estudios en Launchpad, mediante un proveedor de pagos autorizado",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus opcional: salas más grandes, torneos, adornos. Aún sin fecha y sin pagar para ganar",
 };
 
 export default es;

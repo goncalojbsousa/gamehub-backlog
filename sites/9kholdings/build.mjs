@@ -61,6 +61,8 @@ function page(lang) {
     const games = (g, cls) => `<ul class="games ${cls}">${GAMES.map(([k, slug], i) => [k, slug, t.games[i]]).filter((x) => x[0] === g).map(([, slug, name]) =>
         `<li><a href="${game9k}/play/g9k-${slug}"><img src="/assets/games/${slug}.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>${esc(name)}</span></a></li>`).join('')}</ul>`;
     const ticks = (a) => `<ul class="ticks">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const cards = (a) => `<div class="state">${a.map(([h, li]) => `<section><h3>${esc(h)}</h3><ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+    const pairs = (a, [l, r]) => `<div class="pairs">${a.map(([p, q]) => `<div><h3><small>${esc(l)}</small>${esc(p)}</h3><p><small>${esc(r)}</small>${esc(q)}</p></div>`).join('')}</div>`;
     const counts = [69, 12, 7, 5];
     return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
@@ -115,14 +117,20 @@ ${Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${S
 <div class="bar" aria-hidden="true">${counts.map((_, i) => `<i class="c${i + 1} w${i + 1}"></i>`).join('')}</div>
 <ul class="key">${counts.map((n, i) => `<li><i class="c${i + 1}"></i>${esc(t.bar[i])}<b>${n}</b></li>`).join('')}</ul>
 <p class="small">${esc(t.barNote)}</p></figure></section>
-<section class="band"><h2>${esc(t.advH)}</h2><p class="lead">${esc(t.advP)}</p>
+<section class="band invest" id="${inv}"><h2>${esc(t.invH)}</h2><p class="lead">${esc(t.invP)}</p>
+<div class="facts">${t.facts.map(([n, l], i) => [n, l, ...SOURCES[i]]).map(([n, l, s, h]) => `<div><b>${esc(n)}</b><p>${esc(l)}</p><a href="${h}" rel="noopener">${esc(s)}</a></div>`).join('')}</div><p class="small">${esc(t.factsNote)}</p></section>
+<section class="band"><h2>${esc(t.probH)}</h2>${pairs(t.prob, t.probL)}</section>
+<section class="band check"><h2>${esc(t.advH)}</h2><p class="lead">${esc(t.advP)}</p>
 <table><thead><tr>${t.cols.map((c, i) => i ? `<th scope="col"${i === 3 ? ' class="us"' : ''}>${esc(c)}</th>` : '<td></td>').join('')}</tr></thead>
 <tbody>${t.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c, i) => `<td data-l="${esc(t.cols[i + 1])}"${i === 2 ? ' class="us"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <p class="small">${esc(t.advNote)}</p></section>
-<section class="band invest" id="${inv}"><h2>${esc(t.invH)}</h2><p class="lead">${esc(t.invP)}</p>
-<div class="facts">${t.facts.map(([n, l], i) => [n, l, ...SOURCES[i]]).map(([n, l, s, h]) => `<div><b>${esc(n)}</b><p>${esc(l)}</p><a href="${h}" rel="noopener">${esc(s)}</a></div>`).join('')}</div><p class="small">${esc(t.factsNote)}</p>
-<div class="state">${t.state.map(([h, a]) => `<section><h3>${esc(h)}</h3><ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
-<p class="btns">${mail(EMAIL.investors, t.invSub, t.invBtn, 'white')}</p></section>
+<section class="band"><h2>${esc(t.bizH)}</h2><p class="lead">${esc(t.bizP)}</p>${cards(t.biz)}</section>
+<section class="band invest"><h2>${esc(t.mapH)}</h2><p class="lead"><strong>${esc(t.mapP)}</strong></p>${cards(t.state)}
+<p class="btns"><a class="btn ghost" href="${game9k}/roadmap">${esc(t.mapLink)}</a></p></section>
+<section class="band"><h2>${esc(t.riskH)}</h2><p class="lead">${esc(t.riskP)}</p>
+<dl class="risks">${t.risks.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+<section class="band two check"><h2>${esc(t.ruleH)}</h2><div class="card">${ticks(t.rules)}</div></section>
+<section class="band invest ask"><p class="btns">${mail(EMAIL.investors, t.invSub, t.invBtn, 'white')}</p><p class="small">${esc(t.offer)}</p></section>
 <section class="band two"><div><h2>${esc(t.chipH)}</h2><p class="lead">${esc(t.chipP)}</p></div><img class="pic" src="/assets/chip-in-ship.svg" width="400" height="400" alt="Chip, 9KShip" loading="lazy"></section>
 <section class="band two check" id="${st}"><div><h2>${esc(t.stH)}</h2><p class="lead">${esc(t.stP)}</p></div><div class="card">${ticks(t.st)}<p class="btns"><a class="btn blue" href="${game9k}/studio/submit">${esc(t.stBtn)}</a></p></div></section>
 <section class="band two phd" id="${ph}"><div><h2>${esc(t.phH)}</h2><p class="lead">${esc(t.phP)}</p>${ticks(t.ph)}<p class="btns">${mail(EMAIL.reviewers, t.phSub, t.phBtn, 'blue')}</p></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
