@@ -41,9 +41,9 @@ export interface AstroEvent {
     planets?: PlanetId[];
     /** Parade: width of the wedge at the moment, degrees. */
     spread?: number;
-    /** Eclipse: where it is seen, and whether from Việt Nam. */
-    where?: string;
-    vietnam?: boolean;
+    /** Eclipse: where it is seen (null: too faint to notice), and whether from Việt Nam ('part': partial only, in some places). */
+    where?: string | null;
+    vietnam?: boolean | 'part';
     /** How far the computed time may be from the published one, minutes (from the tests). */
     errorMin: number;
     /** Shown from this day on, with the days and hours left. */
