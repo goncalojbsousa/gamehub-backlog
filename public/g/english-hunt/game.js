@@ -1,6 +1,6 @@
 /** Chip Tìm Đồ Bằng Tiếng Anh · screens, taps, saving and rounds (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md). Game9K's own code. */
 // The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): stars, words and tips on any machine.
-G9K.load({ old: 'g9k_english_hunt_v1', progress: HuntCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_english_hunt_v1', progress: HuntCore.reached, show: HuntCore.label }).then(function (saved) {
     'use strict';
     var C = HuntCore, D = HuntScenes, S = HuntStage, A = HuntArt, X = HuntText, N = GameNotes, V = HuntSpeech, WAIT = 1250;
     function $(id) { return document.getElementById(id); }
