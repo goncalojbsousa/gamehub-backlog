@@ -21,6 +21,9 @@ import { GameScan } from '@/src/components/studio/game-scan';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { ConfirmDialog } from '@/src/components/confirm-dialog';
 import { fill, useBuildsCopy } from '@/src/components/studio-builds/copy';
+import { MadeByFields } from '@/src/components/made-by/made-by-fields';
+import { useMadeByCopy } from '@/src/components/made-by/use-copy';
+import { aiUseOf, isComplete, type MadeByParts } from '@/src/lib/made-by/rules';
 import { StudioGate, api } from '../../../studio-shared';
 
 // Only for the build in trial, once someone presses "play".
@@ -273,6 +276,11 @@ function SendBuild({ slug, title, live, onSent }: { slug: string; title: string;
         usesSdk: false,
         changeNote: '',
     });
+    // Doc 115: the live build's answers to start from; the studio changes what this build changed.
+    const m = useMadeByCopy();
+    const [madeBy, setMadeBy] = useState<MadeByParts>(live?.madeBy ?? {});
+    const [aiNote, setAiNote] = useState('');
+    const usesAi = aiUseOf(madeBy) !== 'NONE';
     const [gates, setGates] = useState(NO_GATES);
     const [sameRights, setSameRights] = useState(false);
     const [busy, setBusy] = useState(false);
@@ -282,7 +290,8 @@ function SendBuild({ slug, title, live, onSent }: { slug: string; title: string;
     const ticked = GATES.every((g) => gates[g]) && sameRights;
     const versionOk = VERSION_RE.test(draft.version.trim());
     const noteOk = draft.changeNote.trim().length >= CHANGE_NOTE_MIN;
-    const ready = ticked && versionOk && noteOk && /^https:\/\/.+/.test(draft.playUrl) && !isGame9kUrl(draft.playUrl);
+    const madeByOk = isComplete(madeBy) && (!usesAi || aiNote.trim().length >= 2);
+    const ready = ticked && madeByOk && versionOk && noteOk && /^https:\/\/.+/.test(draft.playUrl) && !isGame9kUrl(draft.playUrl);
 
     async function send(e: React.FormEvent) {
         e.preventDefault();
@@ -291,7 +300,7 @@ function SendBuild({ slug, title, live, onSent }: { slug: string; title: string;
         setError(null);
         const r = await api<{ number?: number; error?: string }>(`/api/studio/games/${encodeURIComponent(slug)}/builds`, {
             method: 'POST',
-            body: JSON.stringify({ ...draft, version: draft.version.trim(), gates: { legal: true, safety: true, fair: true, tech: true }, sameRights: true }),
+            body: JSON.stringify({ ...draft, version: draft.version.trim(), gates: { legal: true, safety: true, fair: true, tech: true }, sameRights: true, madeBy, aiNote: usesAi ? aiNote : '' }),
         });
         setBusy(false);
         if (!r.ok || !r.data.number) {
@@ -350,6 +359,17 @@ function SendBuild({ slug, title, live, onSent }: { slug: string; title: string;
                 <textarea className={`${ui.input} mt-1.5 min-h-28`} value={draft.changeNote} onChange={(e) => set('changeNote', e.target.value)} minLength={CHANGE_NOTE_MIN} maxLength={2000} required />
                 <span className={ui.hint}>{c.changeHint}</span>
             </label>
+            <fieldset className="space-y-3 rounded-xl border border-border_detail bg-color_main p-4 [&>legend+*]:clear-both">
+                <legend className="float-left mb-1 w-full text-[15px] font-semibold text-color_text">{m.formTitle}</legend>
+                <p className="text-[13px] text-color_text_sec">{m.formLead}</p>
+                <MadeByFields value={madeBy} onChange={setMadeBy} field={ui.input} required className="grid gap-3" />
+                {usesAi && (
+                    <label className={ui.label}>
+                        {m.aiNote}
+                        <textarea className={`${ui.input} mt-1.5 min-h-16`} value={aiNote} onChange={(e) => setAiNote(e.target.value)} minLength={2} maxLength={500} required />
+                    </label>
+                )}
+            </fieldset>
             <fieldset className="space-y-2 rounded-xl border border-border_detail bg-color_main p-4 [&>legend+*]:clear-both">
                 <legend className="float-left mb-1 w-full text-[15px] font-semibold text-color_text">{c.gatesTitle}</legend>
                 {GATES.map((g) => (

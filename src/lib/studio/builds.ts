@@ -16,6 +16,7 @@
  */
 import '@/src/lib/zod-jitless';
 import { z } from 'zod';
+import { aiUseOf, madeBySchema, type MadeByParts } from '@/src/lib/made-by/rules';
 import { httpsUrl, isGame9kUrl, paragraph } from './fields';
 import { MAX_RULES_PER_VERDICT, RULE_CODE_RE } from './game-rules';
 import { ORIENTATIONS, allGatesPass, qaGatesSchema, type Gate, type QaGates } from './rules';
@@ -50,8 +51,14 @@ export const buildSchema = z
         gates: z.object({ legal: z.literal(true), safety: z.literal(true), fair: z.literal(true), tech: z.literal(true) }).strict(),
         /** The rights declaration signed for this game still holds for this build. */
         sameRights: z.literal(true),
+        /** Doc 115: who made each part of this build, and which AI tools if any. */
+        madeBy: madeBySchema,
+        aiNote: paragraph(0, 500).default(''),
     })
-    .strict();
+    .strict()
+    .superRefine((b, ctx) => {
+        if (aiUseOf(b.madeBy) !== 'NONE' && b.aiNote.length < 2) ctx.addIssue({ code: 'custom', path: ['aiNote'], message: 'ai_note_required' });
+    });
 export type BuildInput = z.infer<typeof buildSchema>;
 
 /** The studio's own actions on its build: say it plays fine in the Game9K frame, or take it back. */
@@ -159,6 +166,8 @@ export interface BuildView {
     reviewerNote: string | null;
     ruleCodes: string[];
     failedGates: Gate[];
+    /** Doc 115; null for builds sent before it. */
+    madeBy: MadeByParts | null;
 }
 
 export interface GameBuildsView {

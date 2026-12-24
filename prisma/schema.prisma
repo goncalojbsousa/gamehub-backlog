@@ -560,17 +560,19 @@ model Player {
 
 // Curation data per arcade game (A2, A5, B2, E3). gameSlug = playcombo-games.json id.
 model GameCuration {
-  gameSlug       String   @id @db.VarChar(64)
-  shelf          String   @default("TRIAL") @db.VarChar(10) // FEATURED | SHELF | TRIAL | REMOVED | HIDDEN
-  ageRating      String   @default("ALL") @db.VarChar(4) // ALL | 12+ | 16+ | 18+
-  primarySkill   String?  @db.VarChar(10) // MEMORY | LOGIC | REFLEX | LANGUAGE | MATH | CREATIVITY
-  secondarySkill String?  @db.VarChar(10)
-  scoreOrder     String   @default("DESC") @db.VarChar(4) // DESC higher is better · ASC lower is better
-  hasResultSdk   Boolean  @default(false)
-  panelScore     Int?     @db.SmallInt
-  hiddenReason   String?  @db.VarChar(200)
-  updatedAt      DateTime @default(now()) @db.Timestamptz
-  updatedById    String?  @db.Uuid
+  gameSlug          String    @id @db.VarChar(64)
+  shelf             String    @default("TRIAL") @db.VarChar(10) // FEATURED | SHELF | TRIAL | REMOVED | HIDDEN
+  ageRating         String    @default("ALL") @db.VarChar(4) // ALL | 12+ | 16+ | 18+
+  primarySkill      String?   @db.VarChar(10) // MEMORY | LOGIC | REFLEX | LANGUAGE | MATH | CREATIVITY
+  secondarySkill    String?   @db.VarChar(10)
+  scoreOrder        String    @default("DESC") @db.VarChar(4) // DESC higher is better · ASC lower is better
+  hasResultSdk      Boolean   @default(false)
+  panelScore        Int?      @db.SmallInt
+  hiddenReason      String?   @db.VarChar(200)
+  madeBy            Json? // doc 115: {art|audio|text|voice|code: HUMAN|ASSISTED|AI|NONE} of the running build; parts may be missing (check "GameCuration_madeBy_check")
+  madeByConfirmedAt DateTime? @db.Timestamptz // doc 115: an admin confirmed it; null = levels not shown yet
+  updatedAt         DateTime  @default(now()) @db.Timestamptz
+  updatedById       String?   @db.Uuid
 
   updatedBy User? @relation("GameCurationEditor", fields: [updatedById], references: [id], onDelete: SetNull)
 
@@ -1030,6 +1032,7 @@ model GameSubmission {
   orientation   String    @default("BOTH") @db.VarChar(10) // PORTRAIT | LANDSCAPE | BOTH
   stage         String?   @db.VarChar(10) // PROTOTYPE | TESTING | FUNDING | RELEASED; null before 21/12/2026 (check "GameSubmission_stage_check")
   usesSdk       Boolean   @default(false)
+  madeBy        Json? // doc 115: what the studio declared, all five parts; null on older rows
   gates         Json      @default("{}")
   status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED | WITHDRAWN
   reviewerNote  String?   @db.VarChar(1000)
@@ -1075,6 +1078,7 @@ model GameBuild {
   imageUrl      String?   @db.VarChar(500)
   orientation   String    @default("BOTH") @db.VarChar(10)
   usesSdk       Boolean   @default(false)
+  madeBy        Json? // doc 115: what the studio declared, all five parts; null on older rows
   status        String    @default("SUBMITTED") @db.VarChar(12)
   qaGates       Json      @default("{}")
   ruleCodes     String[]  @default([]) @db.VarChar(8)

@@ -46,6 +46,7 @@ const good = {
     stage: 'PROTOTYPE',
     usesSdk: false,
     gates: { legal: true, safety: true, fair: true, tech: true },
+    madeBy: { art: 'HUMAN', audio: 'HUMAN', text: 'HUMAN', voice: 'NONE', code: 'HUMAN' },
     declaration,
 };
 

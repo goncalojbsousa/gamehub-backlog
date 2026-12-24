@@ -57,6 +57,7 @@ const APPROVED = new Set(
     nerve path levels
     heart beat music
     command car blocks computing
+    made
     bridge
     two players
     fair slice sheet
