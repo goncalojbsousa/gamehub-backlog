@@ -2,6 +2,8 @@ import { playComboGames } from '@/src/data/playcombo-games';
 import { isRemovedGame, matchText, type PlayComboGame } from '@/src/data/playcombo';
 import { minAge } from '@/src/data/age-ratings';
 import { OWN_GAME_SCIENCE_LINKS } from '@/src/data/own-games';
+import { subjectGames, subjectOf, type Subject } from '@/src/lib/learn/subjects';
+import { readAsk } from '@/src/lib/search/ask';
 import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import {
     CATEGORY_AFFINITY,
@@ -15,6 +17,7 @@ import {
     seedFrom,
     type GamePlan,
     type GamePlanStage,
+    type PlanGoal,
     type PlanPick,
     type ScienceLink,
 } from './gamePlanIntent';
@@ -72,6 +75,13 @@ export function planCatalogue(hidden: readonly string[] = [], ratings: Readonly<
     );
 }
 
+/** What the player can check for themself: the first skill named, else playing together, else what they learnt. */
+function goalOf(axes: readonly string[], together: boolean): PlanGoal | null {
+    const known: Record<string, PlanGoal> = { memory: 'memory', logic: 'logic', math: 'math', language: 'english', focus: 'focus', patience: 'focus', creativity: 'creativity' };
+    for (const axis of axes) if (known[axis]) return known[axis];
+    return axes.length === 0 ? null : together ? 'together' : 'knowledge';
+}
+
 function pickStable(pool: ScoredGame[], offset: number): PlayComboGame | null {
     if (pool.length === 0) return null;
     return pool[offset % pool.length].game;
@@ -88,9 +98,16 @@ export function buildGamePlan(
     rawText: string,
     hidden: readonly string[] = [],
     ratings: Readonly<Record<string, string>> = {},
+    asked?: { subject: Subject | null; age: number | null },
 ): GamePlan {
     const catalogue = planCatalogue(hidden, ratings);
     const intent = parseIntent(rawText);
+    const read = readAsk(rawText);
+    const { subject, age } = asked ?? { subject: subjectOf(read), age: read.age };
+    // The games that teach the subject, for this age. None: the plan is not called a plan for the subject.
+    const teaching = (subject ? subjectGames(subject) : [])
+        .map((id) => catalogue.find((g) => g.id === id))
+        .filter((g): g is PlayComboGame => !!g && (age === null || minAge(g, ratings[g.id]) <= age));
     const axes = [...intent.skills, ...intent.virtues];
     const aboutScience = axes.some((axis) => SCIENCE_AXES.includes(axis));
     const linkScience = axes.some((axis) => SCIENCE_LINK_AXES.includes(axis));
@@ -170,6 +187,27 @@ export function buildGamePlan(
         fallbackOffset + 3,
     ));
 
+    if (teaching.length) {
+        // Meet, practise, then recall: with three games or fewer the last stage goes back to the first one,
+        // which is the point of it. A goal about playing together keeps its game for two at the end.
+        const [first, second = first, third] = teaching;
+        const last = together && closingGame ? closingGame : (teaching[3] ?? first);
+        const pick = (game: PlayComboGame, reasonKey: PlanPick['reasonKey']): PlanPick => ({ game, reasonKey });
+        return {
+            intent,
+            subject,
+            goal: subject === 'english' || subject === 'math' ? subject : 'knowledge',
+            isEmpty: false,
+            scienceLinks: [],
+            together,
+            stages: [
+                { stage: 1, nameKey: 'search.plan.stage1', descKey: 'search.plan.stage1Desc', minutes: 5, picks: [pick(first, 'search.plan.pick2')] },
+                { stage: 2, nameKey: 'search.plan.stage2', descKey: 'search.plan.stage2Desc', minutes: 10, picks: (third ? [second, third] : [second]).map((g) => pick(g, 'search.plan.pick2')) },
+                { stage: 3, nameKey: 'search.plan.stage3', descKey: 'search.plan.stage3Desc', minutes: 5, picks: [pick(last, together ? 'search.plan.pick3Together' : 'search.plan.pick2')] },
+            ],
+        };
+    }
+
     const stages: GamePlanStage[] = [
         {
             stage: 1,
@@ -198,5 +236,5 @@ export function buildGamePlan(
 
     const scienceLinks: ScienceLink[] = linkScience ? (OWN_GAME_SCIENCE_LINKS[FOLDING_GAME] ?? []).map((l) => ({ ...l })) : [];
 
-    return { intent, stages, isEmpty: axes.length === 0, scienceLinks, together };
+    return { intent, subject: null, goal: goalOf(axes, together), stages, isEmpty: axes.length === 0, scienceLinks, together };
 }

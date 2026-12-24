@@ -1,0 +1,21 @@
+/** Chip Ra Lệnh · what Chip says when a player is stuck, kept in the notebook (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md). [Vietnamese, English]. */
+(function () {
+    'use strict';
+    var NOTES = {
+        tips: {
+            'first-wrong-command': { title: ['Tìm lệnh sai đầu tiên', 'Find the first wrong command'], text: ['Khi chương trình chạy sai, chạy từng lệnh một và dừng ở lệnh đầu tiên không đúng ý mình. Sửa đúng lệnh đó trước, đừng làm lại từ đầu.', 'When a program goes wrong, run it one command at a time and stop at the first one that is not what you meant. Fix that one first instead of starting over.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'turn-is-not-a-step': { title: ['Rẽ không phải là đi', 'Turning is not moving'], text: ['Lệnh rẽ chỉ xoay xe tại chỗ một góc vuông. Trái và phải tính theo hướng xe đang nhìn, không tính theo người chơi.', 'A turn only rotates the rover on the spot by a right angle. Left and right are the rover’s own, not the player’s.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'count-the-loop': { title: ['Đếm số vòng lặp', 'Count the turns of a loop'], text: ['Số lần lặp là số lần mẫu xuất hiện. Lặp thừa một lần thì xe đi quá, thiếu một lần thì xe dừng sớm. Lỗi lệch một đơn vị này rất hay gặp khi lập trình.', 'The count is how many times the pattern appears. One too many and the rover goes too far, one too few and it stops early. Being off by one is a very common bug.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'a-loop-must-end': { title: ['Vòng lặp cần có điểm dừng', 'A loop needs an end'], text: ['“Lặp tới trạm” chỉ dừng khi xe đứng ở trạm. Nếu các lệnh bên trong không đưa xe tới gần hơn, vòng lặp sẽ chạy mãi. Lập trình viên gọi đó là lặp vô hạn.', '“Until station” stops only when the rover is there. If the commands inside bring it no closer, the loop never ends. Programmers call that an infinite loop.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'plan-backwards': { title: ['Chia đường thành chặng', 'Split the road into parts'], text: ['Chia một việc khó thành vài việc nhỏ: đi lấy mẫu đá trước, rồi mới tìm đường về trạm. Mỗi chặng xong thì chạy thử ngay.', 'Split a hard job into small ones: reach the sample first, then find the way to the station. Try each part as soon as it is ready.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+        },
+        found: {
+            'commands-in-order': { title: ['Lệnh chạy theo thứ tự', 'Commands run in order'], text: ['Chương trình là các lệnh xếp theo thứ tự. Máy làm đúng từng lệnh, nên đổi chỗ hai lệnh là ra kết quả khác.', 'A program is a list of commands in order. A machine does each one exactly, so swapping two commands changes the result.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'loops': { title: ['Vòng lặp', 'Loops'], text: ['Việc nào lặp lại thì chỉ viết một lần rồi bảo máy làm nhiều lần.', 'Write a repeated job once and tell the machine how many times to do it.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'conditions': { title: ['Điều kiện', 'Conditions'], text: ['“Nếu… thì…” giúp máy tự chọn việc theo điều nó đo được, nên một chương trình chạy được trên nhiều con đường.', '“If… then…” lets a machine choose by what it senses, so one program can handle many roads.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'functions': { title: ['Hàm', 'Functions'], text: ['Hàm là một nhóm lệnh có tên. Đặt tên một lần, gọi bao nhiêu lần cũng được.', 'A function is a group of commands with a name. Name it once and call it as often as you like.'], source: 'Kiến thức phổ thông môn Tin học, xem 109b' },
+            'mars-delay': { title: ['Lệnh đi tới Sao Hoả mất nhiều phút', 'Commands take minutes to reach Mars'], text: ['Tín hiệu từ Trái Đất tới Sao Hoả mất khoảng 3 đến 22 phút. Không lái trực tiếp được, nên người ta gửi trước cả danh sách lệnh cho xe tự hành.', 'A signal takes about 3 to 22 minutes to reach Mars. Rovers cannot be steered live, so people send them a whole list of commands.'], source: 'NASA, xem 109b' },
+        },
+    };
+    if (typeof module === 'object' && module.exports) module.exports = NOTES; else window.GameNotes = NOTES;
+})();

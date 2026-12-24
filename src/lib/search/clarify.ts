@@ -18,7 +18,7 @@
  */
 import { askValues, type Ask, type AskValue } from './ask';
 
-export type ClarifyFacet = 'company' | 'mood' | 'time';
+export type ClarifyFacet = 'company' | 'mood' | 'time' | 'subject';
 
 export interface ClarifyCard {
     facet: ClarifyFacet;
@@ -47,15 +47,20 @@ export const CLARIFY_OPTIONS: Readonly<Record<ClarifyFacet, readonly AskValue[]>
     company: ['company.solo', 'company.two', 'company.kid'],
     mood: ['mood.chill', 'mood.thrill'],
     time: ['time.short', 'time.long'],
+    subject: ['skill.LANGUAGE', 'skill.MATH', 'subject.biology', 'subject.chemistry', 'subject.geography', 'subject.health'],
 };
 
-type Reading = Pick<Ask, 'mood' | 'time' | 'company' | 'skill' | 'path' | 'genres' | 'rest'> & Partial<Pick<Ask, 'age' | 'notGenres'>>;
+type Reading = Pick<Ask, 'mood' | 'time' | 'company' | 'skill' | 'path' | 'genres' | 'rest'> & Partial<Pick<Ask, 'age' | 'notGenres' | 'subject' | 'study'>>;
 
 /** What to ask, if anything, for a question already read. */
 export function clarify(read: Reading, { skip = false }: { skip?: boolean } = {}): ClarifyPlan {
     const known = askValues({ age: null, notGenres: [], ...read });
-    const missing = CLARIFY_ORDER.filter((f) => read[f] === null);
-    const concrete = read.path || read.skill !== null || (read.genres?.length ?? 0) > 0 || read.rest.trim().length > 0;
+    // "game học": learning is clear, only the subject is open. Nothing else is asked.
+    if (read.study && !read.skill && !read.subject && !read.rest.trim() && !(read.genres?.length ?? 0)) {
+        return { known, missing: ['subject'], cards: skip ? [] : [{ facet: 'subject', options: [...CLARIFY_OPTIONS.subject] }] };
+    }
+    const missing = CLARIFY_ORDER.filter((f) => read[f as 'mood' | 'time' | 'company'] === null);
+    const concrete = read.path || !!read.subject || read.skill !== null || (read.genres?.length ?? 0) > 0 || read.rest.trim().length > 0;
     if (skip || concrete || known.length >= ENOUGH) return { known, missing, cards: [] };
     const room = Math.min(MAX_CARDS, ENOUGH - known.length);
     const cards = missing.slice(0, room).map((facet) => ({ facet, options: [...CLARIFY_OPTIONS[facet]] }));

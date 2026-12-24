@@ -2706,7 +2706,7 @@ const pt: Catalogue = {
     "finder.title":
         "O que você quer jogar hoje?",
     "finder.lead":
-        "Escreva como uma mensagem: quantos minutos você tem, com quem vai jogar, calmo ou intenso. O assistente escolhe da biblioteca selecionada e diz por quê.",
+        "Escreva como uma mensagem: quantos minutos você tem, com quem vai jogar, calmo ou intenso. O Chip escolhe da biblioteca selecionada e diz por quê.",
     "finder.example1":
         "Tenho 5 minutos, algo relaxante",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const pt: Catalogue = {
     "finder.you":
         "Você",
     "finder.bot":
-        "Assistente de jogos",
+        "Chip",
     "finder.understood":
         "Entendi assim:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const pt: Catalogue = {
     "snowShow.label":
         "Chip tira a neve no Game9K",
     "search.finderLine":
-        "O assistente escolheu alguns jogos para você abaixo.",
+        "O Chip escolheu alguns jogos para você abaixo.",
     "guestAge.title":
         "Quantos anos você tem?",
     "guestAge.local":
@@ -6726,6 +6726,34 @@ const pt: Catalogue = {
         "Chip é a raposa navegadora do Game9K. Para os pais ficarem tranquilos:\n• Chip é um personagem de desenho, não uma pessoa real, e não envia mensagens privadas.\n• Menores de 18 anos e visitantes sem login perguntam ao Chip sobre um jogo com perguntas prontas. O que se digita na busca de jogos é lido só no servidor do Game9K e não é enviado para fora.\n• Não há chat nem mensagens privadas entre pessoas.\n• Sem jogos de cartas, apostas ou caixas-surpresa. Idade informada abaixo de 18 anos: no máximo 60 minutos por jogo e 180 minutos por dia.\nArtigo de hoje: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Toque e jogue 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip dá os comandos",
+    "edu.subject.computing":
+        "Informática",
+    "finder.say.subject.physics":
+        "Física",
+    "finder.say.subject.chemistry":
+        "Química",
+    "finder.say.subject.biology":
+        "Biologia",
+    "finder.say.subject.health":
+        "Corpo humano",
+    "finder.say.subject.geography":
+        "Geografia",
+    "finder.say.subject.history":
+        "História",
+    "finder.say.subject.coding":
+        "Programação",
+    "finder.say.subject.music":
+        "Música",
+    "finder.say.subject.astronomy":
+        "Astronomia",
+    "finder.say.subject.energy":
+        "Energia",
+    "finder.ask.subject":
+        "O que você quer aprender?",
+    "finder.group.subject":
+        "Matéria",
     "owngame.g9k-fair-slice.title":
         "Chip e as fatias justas",
     "owngame.g9k-animal-guess.title":
