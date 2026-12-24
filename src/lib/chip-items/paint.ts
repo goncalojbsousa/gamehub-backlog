@@ -62,7 +62,8 @@ type Zones = Readonly<Record<string, string>>;
 const ORANGE = '#F97316', CREAM = '#FFF7ED', GOLD = '#FBBF24', BLUE = '#2563EB', BROWN = '#7C2D12', NIGHT = OUTLINE;
 
 /**
- * Every item that can be painted. The four paints are paint themselves; the four hull steps ARE
+ * Every item that can be painted. Chip's blue scarf cannot: it is Chip's mark, always blue (owner,
+ * 25/12/2026); colours someone saved for it earlier are dropped by `cleanPaint`. The four paints are paint themselves; the four hull steps ARE
  * 9KShip and follow it (`paintKey`). tests/player/chip-paint.test.ts checks each zone and colour
  * against the classes in the pictures.
  */
@@ -81,7 +82,6 @@ export const PAINT_ZONES: Readonly<Record<string, Zones>> = {
     'part-foil': { body: GOLD, lines: BROWN },
     'part-filter': { glass: GOLD, edge: BROWN },
 
-    'scarf-blue': { scarf: BLUE, star: GOLD },
     'hat-builder': { cap: GOLD, brim: GOLD, star: ORANGE },
     goggles: { frame: BROWN, strap: BROWN, glass: '#DBEAFE' },
     backpack: { body: BLUE, pocket: '#1D4ED8', buckle: GOLD, star: GOLD },

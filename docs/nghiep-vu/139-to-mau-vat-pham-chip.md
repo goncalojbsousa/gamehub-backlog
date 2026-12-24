@@ -30,7 +30,7 @@ Bốn màu trung tính (trắng, kem, bạc, than chì) và mười hai màu qua
 
 ## 4. Vùng tô
 
-33 món có bảng tô riêng. Bốn bước đóng tàu (khung, vỏ, động cơ, mũi) là chính con tàu nên mang màu của 9KShip. Bốn món còn lại trong 41 món **là** lớp sơn.
+32 món có bảng tô riêng. **Khăn xanh của Chip bị khoá**, luôn màu xanh: đó là dấu nhận diện của Chip (chủ dự án quyết 25/12/2026). Bốn bước đóng tàu (khung, vỏ, động cơ, mũi) là chính con tàu nên mang màu của 9KShip. Bốn món còn lại trong 41 món **là** lớp sơn.
 
 | Món | Vùng |
 | --- | --- |
@@ -38,10 +38,10 @@ Bốn màu trung tính (trắng, kem, bạc, than chì) và mười hai màu qua
 | 9KCar | thân · sọc · viền kính · mâm bánh |
 | 9KPlow | thân · lưỡi ủi · viền kính · mâm bánh |
 | 9 món lắp của tàu | 2–3 vùng mỗi món |
-| 11 phụ kiện của Chip | 2–4 vùng mỗi món |
+| 10 phụ kiện của Chip (trừ khăn xanh) | 2–4 vùng mỗi món |
 | 6 nhãn dán, 4 đồ trưng bày | 2–4 vùng mỗi món |
 
-Danh sách đầy đủ và màu gốc từng vùng: `src/lib/chip-items/paint.ts`. Bộ lông của Chip không tô được: đó là nhận diện thương hiệu (tài liệu 41).
+Danh sách đầy đủ và màu gốc từng vùng: `src/lib/chip-items/paint.ts`. Bộ lông và khăn xanh của Chip không tô được: đó là nhận diện thương hiệu (tài liệu 41).
 
 ## 5. Hình
 

@@ -52,7 +52,6 @@ async function run(browser, size, wh, dark) {
         await page.getByTestId('painter').getByRole('button', { name: 'Xong' }).click();
         await paint(page, '9kship', { Thân: 'Bạc hà', 'Mũi, vây và sọc': 'Tím', 'Dải 9K': 'Vàng', 'Viền kính': 'Hồng' });
         await tab(page, 'Chip');
-        await paint(page, 'scarf-blue', { Khăn: 'Đỏ' });
         await paint(page, 'beanie', { 'Chóp mũ': 'Tím', 'Vành mũ': 'Vàng', 'Quả bông': 'Hồng' });
         await page.getByRole('button', { name: /^Đã có\s*Mũ len/ }).click();
         await shot('da-to');

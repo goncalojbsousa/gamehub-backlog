@@ -282,12 +282,7 @@ function build() {
     if (!fs.existsSync(basePath)) throw new Error('docs/brand/chip-fox/chip-toan-than.svg is missing: merge claude/linh-vat-cao-chip first');
     const base = fs.readFileSync(basePath, 'utf8').replace(/ width="\d+" height="\d+"/, '').replace(/ role="img" aria-label="[^"]*"/, '');
     if (!base.includes(`viewBox="${CHIP_BOX}"`)) throw new Error(`chip-toan-than.svg no longer uses viewBox ${CHIP_BOX}: re-check the accessory positions`);
-    // His blue scarf is an item too: its two pieces and its pin are paint zones (doc 139). Same picture.
-    const zoned = base
-        .replace(/<path (?=d="M(?:124 130L138 166|58 120Q100 140)[^"]*" fill="#2563EB")/g, '<path class="z-scarf" ')
-        .replace(/<path (?=d="M80 128\.5[^"]*" fill="#FBBF24")/, '<path class="z-star" ');
-    if (zoned.split('class="z-').length !== 4) throw new Error('chip-toan-than.svg: the scarf and its pin were not found, check the paint zones');
-    files['chip-base.svg'] = zoned;
+    files['chip-base.svg'] = base;
 
     for (const [id, a] of Object.entries(ACC)) {
         files[`${id}.svg`] = svg(CHIP_BOX, a.layer);
@@ -300,11 +295,11 @@ function build() {
     for (const [id, [h, t]] of Object.entries(paints)) files[`${id}-icon.svg`] = svg('0 0 100 100', swatch(h, t));
     // 9KShip, 9KCar, 9KPlow (per paint), the ship's build steps and the nine part layers.
     Object.assign(files, VEHICLES.garageFiles());
-    // The blue scarf is part of Chip's own drawing: its tile is the scarf cut out of it.
+    // The blue scarf is part of Chip's own drawing (and his mark: no paint zones, doc 139): its tile is the scarf cut out of it.
     files['scarf-blue-icon.svg'] = svg('50 112 100 70', [
-        `<path d="M124 130L138 166L124 170L114 136Z" class="z-scarf" fill="${C.blue}" ${ol()}/>`,
-        `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" class="z-scarf" fill="${C.blue}" ${ol()}/>`,
-        starPath(80, 136, 7.5, C.gold, 'star'),
+        `<path d="M124 130L138 166L124 170L114 136Z" fill="${C.blue}" ${ol()}/>`,
+        `<path d="M58 120Q100 140 142 120L144 133Q100 154 56 133Z" fill="${C.blue}" ${ol()}/>`,
+        starPath(80, 136, 7.5),
     ]);
     return files;
 }

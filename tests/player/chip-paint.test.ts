@@ -46,7 +46,7 @@ const filesOf = (id: string) => ['', '-back', '-strap', '-icon'].map((s) => `${i
 
 test('every item can be painted in 2 to 4 zones; the paints are paint, the hull steps are the ship', () => {
     for (const i of ITEMS) {
-        if (i.kind === 'paint') assert.ok(!canPaint(i.id), i.id);
+        if (i.kind === 'paint' || i.id === 'scarf-blue') assert.ok(!canPaint(i.id), i.id);
         else if (i.stage === 1) assert.equal(paintKey(i.id), '9kship');
         else assert.ok(zonesOf(i.id).length >= 2 && zonesOf(i.id).length <= 4, `${i.id}: ${zonesOf(i.id)}`);
     }
@@ -57,7 +57,7 @@ test('every item can be painted in 2 to 4 zones; the paints are paint, the hull 
 test('the pictures have exactly the zones of the list, in the original colours', () => {
     for (const id of Object.keys(PAINT_ZONES)) {
         const seen = new Map<string, Set<string>>();
-        for (const f of id === 'scarf-blue' ? [...filesOf(id), 'chip-base.svg'] : filesOf(id)) {
+        for (const f of filesOf(id)) {
             for (const [z, colours] of zonesIn(readFileSync(path.join(ART, f), 'utf8'))) seen.set(z, new Set([...(seen.get(z) ?? []), ...colours]));
         }
         assert.deepEqual([...seen.keys()].sort(), zonesOf(id).sort(), id);
@@ -181,7 +181,16 @@ test('one zone, back to its original, the whole item back; no change gives the s
     assert.equal(resetItem(b, 'plow'), b);
 });
 
-test('all 33 items in all zones fit a save many times over', () => {
+test("Chip's blue scarf stays blue: no zones, no saved colour, no class in Chip's own pictures", () => {
+    const red = { zones: { scarf: 'red', star: 'mint' } } as const;
+    assert.deepEqual(zonesOf('scarf-blue'), []);
+    assert.equal(setZone(NO_PAINT, 'scarf-blue', 'scarf', 'red'), NO_PAINT);
+    assert.deepEqual(cleanPaint({ 'scarf-blue': red, 'scarf-winter': { zones: { scarf: 'blue' } } }), { 'scarf-winter': { zones: { scarf: 'blue' } } });
+    assert.deepEqual(paintOfState(paintState({ 'scarf-blue': red })), {});
+    for (const f of ['chip-base.svg', 'scarf-blue-icon.svg']) assert.doesNotMatch(readFileSync(path.join(ART, f), 'utf8'), /class=/, f);
+});
+
+test('all 32 items in all zones fit a save many times over', () => {
     let full: PaintBook = NO_PAINT;
     for (const id of Object.keys(PAINT_ZONES)) for (const z of zonesOf(id)) full = setZone(full, id, z, 'graphite');
     assert.ok(paintState(full).length < 4000, String(paintState(full).length));

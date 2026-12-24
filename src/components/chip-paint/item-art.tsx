@@ -21,10 +21,9 @@ function read(src: string): Promise<string> {
     return p;
 }
 
-/** Whose colours a file wears: "beanie-icon.svg" → beanie, "9kcar-night.svg" → 9kcar, Chip himself → his blue scarf, the station's rover bay → 9kcar. */
+/** Whose colours a file wears: "beanie-icon.svg" → beanie, "9kcar-night.svg" → 9kcar, the station's rover bay → 9kcar. */
 function itemOfFile(src: string): string {
     const name = src.slice(src.lastIndexOf('/') + 1).replace(/\.svg$/, '');
-    if (name === 'chip-base') return 'scarf-blue';
     if (name === 'car-bay') return '9kcar';
     const vehicle = /^(9kship|9kcar|plow)(-|$)/.exec(name);
     return vehicle ? vehicle[1] : paintKey(name.replace(/-(icon|strap|back)$/, ''));

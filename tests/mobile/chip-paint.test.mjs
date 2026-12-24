@@ -24,6 +24,9 @@ for (const engine of ENGINES) {
 
     test(`${engine}: paint, undo, original colours, reload, station`, async () => {
         const { page, errors } = await open(browser, BASE, '/chip/garage', [390, 844], false, 7, 40);
+        // Chip's own blue scarf is owned but never painted; the hat beside it can be.
+        await page.locator('[data-paint="beanie"]').waitFor();
+        assert.equal(await page.locator('[data-paint="scarf-blue"]').count(), 0, 'the blue scarf has a paint button');
         await page.getByRole('tab', { name: 'Xe', exact: true }).click();
         await page.getByRole('button', { name: 'Tô màu 9KPlow' }).waitFor({ state: 'detached' }); // not owned: nothing to paint
         await page.locator('[data-paint="9kcar"]').click();

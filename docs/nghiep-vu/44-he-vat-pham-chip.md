@@ -317,4 +317,4 @@ Thêm `scarf-voyage` (khăn hành trình, cổ), `decal-ship` (nhãn 9KShip) và
 
 ## 10. Cập nhật 24/12/2026: tô màu từng món
 
-Người chơi tự tô 33 món theo vùng, miễn phí, 16 màu có sẵn từ đầu. Màu nằm trên bốn lớp sơn, không đổi danh mục hay điều kiện nhận. Chi tiết: [`139-to-mau-vat-pham-chip.md`](139-to-mau-vat-pham-chip.md).
+Người chơi tự tô 32 món theo vùng (trừ khăn xanh của Chip), miễn phí, 16 màu có sẵn từ đầu. Màu nằm trên bốn lớp sơn, không đổi danh mục hay điều kiện nhận. Chi tiết: [`139-to-mau-vat-pham-chip.md`](139-to-mau-vat-pham-chip.md).
