@@ -1,6 +1,6 @@
 # 137 · Chip Tô Màu Giữ Bóng: chấm cổng 1
 
-Ngày 24/12/2026. Chủ dự án yêu cầu: "https://github.com/khanhlegood3/Prism-Hair : áp dụng cho 1 game tô màu và vật phẩm, gara của chip là làm riêng 2 phần". Tài liệu này chỉ lo phần game tô màu; phần vật phẩm và gara do phiên khác làm. **Chỉ có thiết kế và chấm điểm, chưa có mã game.**
+Ngày 24/12/2026. Chủ dự án yêu cầu: "https://github.com/khanhlegood3/Prism-Hair : áp dụng cho 1 game tô màu và vật phẩm, gara của chip là làm riêng 2 phần". Tài liệu này chỉ lo phần game tô màu; phần vật phẩm và gara do phiên khác làm. Mục 1–12 là thiết kế và chấm điểm. **Bản thử một tranh đã làm, xem mục 13.**
 
 ## 1. Kết luận
 
@@ -178,3 +178,45 @@ Không đủ thì dừng. Khi đó nên đưa ý "đổi màu giữ bóng" vào 
 - Giả lập dùng khối lồi. Rùa và cá có chỗ lõm, mặt này che mặt kia, nên số thật có thể khác.
 - Chưa mở được ba trang nguồn ở mục 8, và chưa có tiến sĩ đọc lại (P7).
 - Chưa có số tìm kiếm "tô màu" trên Game9K.
+
+## 13. Bản thử một tranh (25/12/2026)
+
+Chủ dự án quyết làm bản thử (phiên điều phối chuyển lời, 03:14 ngày 25/12 giờ Việt Nam). **Chưa lên kệ:** game chưa có trong `own-games.ts`, chỉ mở được bằng địa chỉ `/g/chip-gloss-paint/index.html`.
+
+| 390×844 | 1440×900 |
+| --- | --- |
+| ![Tô mai rùa, giữ tay thấy ghim](anh/chip-gloss-paint/6-peg-390x844.webp) | ![Tô mai rùa, giữ tay thấy ghim](anh/chip-gloss-paint/6-peg-1440x900.webp) |
+| ![Kết quả](anh/chip-gloss-paint/7-result-390x844.webp) | ![Kết quả](anh/chip-gloss-paint/7-result-1440x900.webp) |
+| ![Đổi màu, bóng vẫn giữ](anh/chip-gloss-paint/8-recolour-390x844.webp) | ![Đổi màu, bóng vẫn giữ](anh/chip-gloss-paint/8-recolour-1440x900.webp) |
+
+Ảnh các màn khác ở cùng thư mục. Chụp lại: `node tools/games/chip-gloss-paint-shots.mjs <thư mục>`.
+
+**Có gì:**
+
+- Lần đầu: tập với thùng gỗ 3 mặt, không tính điểm. Sau đó là mai rùa biển 13 tấm, mỗi lượt một hướng nắng khác.
+- 7 màu, 5 bậc sáng, quả bóng mẫu, giữ tay thấy ghim, kéo trên cát để xoay nhìn, nút lắc nhẹ, lùi một bước.
+- Bật nắng lần đầu thì chấm và gửi điểm. Sau đó sửa và đổi màu thoải mái, không tính điểm lần hai.
+- Đứng yên 22 giây thì Chip gợi ý. Có tiếng, có phím mũi tên và phím 1–5. Tiếng Việt và tiếng Anh.
+
+**Khác thiết kế ở mục 6–10:**
+
+| Thiết kế | Bản thử | Vì sao |
+| --- | --- | --- |
+| Khoảng 16 mặt | 13 tấm | Đủ to cho ngón tay, và mai rùa tự có đường chia |
+| 3 tranh một lượt | 1 tranh một lượt | Bản thử |
+| Mặt nhỏ nhất từ 44 px | Chiều hẹp nhất **40 px** ở máy 390 px, 23 px ở máy 320 px, 29 px khi cầm ngang | Tấm phía xa bị nghiêng nên dẹt. Tô nhầm thì tô lại được |
+| Hai bậc cách ít nhất 1,6 lần | Ít nhất 1,5 lần với 7 màu thật dùng | Bảng màu cuối khác bảng màu thử |
+| Mã `g9k-light-painter` | `g9k-chip-gloss-paint` | Theo tên nhánh phiên điều phối giao |
+| Tranh của ngày, mã thách bạn, sổ học tập, 12 ngôn ngữ, bìa | Chưa có | Chỉ làm nếu bản thử đạt. Sổ còn chờ đọc lại nguồn ở mục 8 |
+
+**Giả lập lại với đúng mai rùa** (20.000 lượt mỗi dòng, không phải người thật): đọc hướng lệch 5° được 948 điểm, 10° được 847, 20° được 679, tô bừa 378. Người lệch 5° **chạm 1.000 ở 27% số lượt**, vì chỉ có một tranh. Đủ cho bản thử, chưa đủ cho bản lên kệ.
+
+**Dung lượng:** 55 kB cho riêng game, khoảng 38 kB nén kể cả mã dùng chung, chưa tính phông chữ và hình Chip gợi ý. Không gọi mạng ngoài.
+
+**Tự so với game tô màu trên Poki và CrazyGames:** chưa đặt ảnh cạnh nhau được, nên cổng 2 **chưa chấm**.
+
+**Kiểm tra:** `tests/player/chip-gloss-paint.test.ts` (luật, điểm, màu, không mạng) và `tests/mobile/chip-gloss-paint.test.mjs` (chơi trọn lượt bằng chạm ở 390×844, 320×568, 844×390 và chuột ở 1440×900).
+
+**SQL:** `20270215090000_own_game_chip_gloss_paint` thêm một dòng `GameCuration`. **Chưa áp.** Áp là lên kệ, nên chỉ áp cùng lúc với việc thêm game vào `own-games.ts`.
+
+**Việc tiếp theo:** cho ít nhất 5 người chơi, chấm theo ba điều kiện ở mục 9. Nên có một người mù màu.
