@@ -6814,6 +6814,16 @@ const hi: Catalogue = {
         "सूर्य को सीधे न देखें। ISO 12312-2 चश्मा पहनें या बारीक छेद से कागज़ पर पड़ी छवि देखें। धूप का चश्मा सुरक्षित नहीं है।",
     "owngame.g9k-rice-breeder.title":
         "Chip और धान की नई किस्में",
+    "home.trust.label":
+        "Game9K के वादे",
+    "home.trust.picked":
+        "शेल्फ़ का हर गेम चुना हुआ",
+    "home.trust.noGambling":
+        "न जुआ, न सट्टा",
+    "home.trust.noInstall":
+        "वेब पर खेलें, इंस्टॉल नहीं",
+    "home.trust.free":
+        "मुफ़्त, खाता ज़रूरी नहीं",
 };
 
 export default hi;
