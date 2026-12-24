@@ -11,6 +11,7 @@ import Link from '@/src/components/locale-link';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { AGE_RATINGS, SHELVES, needsReason, type CurationRow, type Shelf } from '@/src/lib/admin/curation';
+import { MadeByAdmin } from './made-by-admin';
 import { SKILLS } from '@/src/lib/player/skillMeta';
 
 interface Queue {
@@ -242,6 +243,7 @@ function CurationCard({ row, field }: { row: CurationRow; field: string }) {
                     {t('cur.save')}
                 </button>
             </div>
+            <MadeByAdmin row={row} field={field} />
         </li>
     );
 }

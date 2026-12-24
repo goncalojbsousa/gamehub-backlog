@@ -5,6 +5,8 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/src/lib/prisma';
 import { isStudioSlug } from '@/src/lib/catalog/shared';
+import { parseMadeBy } from '@/src/lib/made-by/rules';
+import { carryMadeBy } from '@/src/lib/made-by/server';
 import { cleanRuleCodes } from './game-rules';
 import { failedGates, parseQaGates } from './rules';
 import { FIRST_BUILD_NOTE, canSendBuild, isOpenBuild, type BuildStatus, type BuildView, type GameBuildsView, type StudioRole } from './builds';
@@ -18,6 +20,7 @@ const BUILD_FIELDS = {
     imageUrl: true,
     orientation: true,
     usesSdk: true,
+    madeBy: true,
     status: true,
     qaGates: true,
     ruleCodes: true,
@@ -52,6 +55,7 @@ export function buildView(b: BuildRow): BuildView {
         reviewerNote: verdict || status === 'ROLLED_BACK' ? b.reviewerNote : null,
         ruleCodes: verdict ? cleanRuleCodes(b.ruleCodes) : [],
         failedGates: verdict ? failedGates(parseQaGates(b.qaGates)) : [],
+        madeBy: parseMadeBy(b.madeBy),
     };
 }
 
@@ -100,7 +104,7 @@ export async function gameBuilds(slug: string, game: BuildGame, role: StudioRole
  */
 export async function pointGameAt(
     tx: Prisma.TransactionClient,
-    p: { submissionId: string; build: { playUrl: string; imageUrl: string | null; orientation: string; usesSdk: boolean }; now: Date; adminId: string },
+    p: { submissionId: string; build: { playUrl: string; imageUrl: string | null; orientation: string; usesSdk: boolean; madeBy: unknown }; now: Date; adminId: string },
 ): Promise<void> {
     const { build, now } = p;
     const cover = build.imageUrl ? { image: build.imageUrl } : {};
@@ -108,6 +112,7 @@ export async function pointGameAt(
     if (!game) throw new Error('game build: no arcade entry');
     await tx.catalogGame.update({ where: { slug: game.slug }, data: { url: build.playUrl, orientation: build.orientation, updatedAt: now, ...cover } });
     await tx.gameCuration.updateMany({ where: { gameSlug: game.slug }, data: { hasResultSdk: build.usesSdk, updatedAt: now, updatedById: p.adminId } });
+    await carryMadeBy(tx, game.slug, build.madeBy);
     await tx.gameSubmission.update({
         where: { id: p.submissionId },
         data: { playUrl: build.playUrl, orientation: build.orientation, usesSdk: build.usesSdk, updatedAt: now, ...(build.imageUrl ? { imageUrl: build.imageUrl } : {}) },

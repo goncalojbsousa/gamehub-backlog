@@ -9,6 +9,7 @@ import { SKILLS } from '@/src/lib/player/skillMeta';
 import { AGE_RATINGS } from '@/src/lib/admin/curation';
 import { PLAYCOMBO_CATEGORIES } from '@/src/data/playcombo';
 import { isMinor } from '@/src/lib/player/age';
+import { aiUseOf, madeBySchema, type MadeBy } from '@/src/lib/made-by/rules';
 import { declarationSchema } from './declaration';
 import { httpsUrl, isGame9kUrl, paragraph, text } from './fields';
 import { MAX_RULES_PER_VERDICT, RULE_CODE_RE } from './game-rules';
@@ -59,7 +60,7 @@ export const studioOpenSchema = z
     })
     .strict();
 
-export const submissionSchema = z
+const submissionFields = z
     .object({
         studioId: z.uuid(),
         title: text(2, 80),
@@ -74,14 +75,23 @@ export const submissionSchema = z
         stage: z.enum(STAGES),
         usesSdk: z.boolean(),
         gates: z.object({ legal: z.literal(true), safety: z.literal(true), fair: z.literal(true), tech: z.literal(true) }).strict(),
+        /** Doc 115: who made each part of the game. */
+        madeBy: madeBySchema,
         declaration: declarationSchema,
     })
     .strict();
 
+/** The rights declaration's word on AI is worked out from `madeBy`, so the two never disagree. */
+function sameAiAnswer(v: { madeBy: MadeBy; declaration: { ai: string } }, ctx: z.RefinementCtx) {
+    if (v.declaration.ai !== aiUseOf(v.madeBy)) ctx.addIssue({ code: 'custom', path: ['madeBy'], message: 'ai_mismatch' });
+}
+
+export const submissionSchema = submissionFields.superRefine(sameAiAnswer);
+
 export type SubmissionInput = z.infer<typeof submissionSchema>;
 
 /** The fields a studio sends again after CHANGES or REJECTED, with an optional word on what changed (goes to the thread). */
-export const resubmitSchema = submissionSchema.omit({ studioId: true }).extend({ changeNote: z.string().trim().max(2000).default('') });
+export const resubmitSchema = submissionFields.omit({ studioId: true }).extend({ changeNote: z.string().trim().max(2000).default('') }).superRefine(sameAiAnswer);
 
 /** P0 · A message on a submission's feedback thread. */
 export const MESSAGE_MAX = 2000;
