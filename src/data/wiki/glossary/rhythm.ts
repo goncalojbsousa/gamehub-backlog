@@ -24,6 +24,7 @@ Vỗ tay theo bài hát bạn thích: tiếng vỗ đều là nhịp, còn cách
 
 Clap along to a song you like: the even claps are the beat, and the way the words move quickly or slowly over them is the rhythm.
 `,
+            infobox: { 'Also called': 'musical rhythm' },
         },
     },
     gameIds: ['g9k-music-hall', 'g9k-winter-bells'],
@@ -31,5 +32,6 @@ Clap along to a song you like: the even claps are the beat, and the way the word
     sources: [
         { title: 'Lumen Learning, Music Appreciation: Rhythm', url: 'https://courses.lumenlearning.com/suny-musicapp-medieval-modern/chapter/rhythm/', accessed: '2026-12-24' },
     ],
+    commonTitle: ['vi', 'en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

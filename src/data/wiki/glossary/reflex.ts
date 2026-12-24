@@ -13,6 +13,7 @@ export default {
 
 Tay chạm vào cốc nóng liền rụt lại, thường là trước cả khi bạn kịp thấy đau.
 `,
+            infobox: { 'Cách gọi khác': 'phản xạ thần kinh' },
         },
         en: {
             title: 'Reflex',
@@ -23,6 +24,7 @@ Tay chạm vào cốc nóng liền rụt lại, thường là trước cả khi 
 
 Your hand touches a hot cup and pulls back, usually before you even feel the pain.
 `,
+            infobox: { 'Also called': 'reflex action' },
         },
     },
     gameIds: ['g9k-nerve-path'],
@@ -31,5 +33,6 @@ Your hand touches a hot cup and pulls back, usually before you even feel the pai
     sources: [
         { title: 'NCBI Bookshelf NBK544292', url: 'https://www.ncbi.nlm.nih.gov/books/NBK544292/', accessed: '2026-12-24' },
     ],
+    commonTitle: ['vi', 'en'],
     updated: '2026-12-24',
 } satisfies WikiPage;
