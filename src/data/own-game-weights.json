@@ -262,5 +262,11 @@
         "webgl": false,
         "fps": 55,
         "slow": 1
+    },
+    "g9k-bridge-builder": {
+        "kb": 112,
+        "webgl": false,
+        "fps": 25,
+        "slow": 7
     }
 }

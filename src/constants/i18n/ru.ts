@@ -6744,6 +6744,10 @@ const ru: Catalogue = {
         "Chip ставит метки на Земле",
     "edu.subject.geography":
         "География",
+    "owngame.g9k-bridge-builder.title":
+        "Chip строит мосты",
+    "edu.subject.physics":
+        "Физика",
 };
 
 export default ru;

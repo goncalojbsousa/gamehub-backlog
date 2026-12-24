@@ -6744,6 +6744,10 @@ const ko: Catalogue = {
         "Chip의 지구 핀 꽂기",
     "edu.subject.geography":
         "지리",
+    "owngame.g9k-bridge-builder.title":
+        "Chip의 다리 만들기",
+    "edu.subject.physics":
+        "물리",
 };
 
 export default ko;

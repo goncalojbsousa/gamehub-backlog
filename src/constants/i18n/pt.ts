@@ -6744,6 +6744,10 @@ const pt: Catalogue = {
         "Chip marca o planeta",
     "edu.subject.geography":
         "Geografia",
+    "owngame.g9k-bridge-builder.title":
+        "Chip constrói pontes",
+    "edu.subject.physics":
+        "Física",
 };
 
 export default pt;
