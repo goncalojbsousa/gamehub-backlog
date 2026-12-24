@@ -1,6 +1,6 @@
 /** Chip Hoà Nhạc · the stage, the clock, the band and the pages (docs/nghiep-vu/107-chip-hoa-nhac.md). Rules are in core.js, sound in synth.js, pictures in art.js. */
 // The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): their stars and songs, on any machine.
-G9K.load({ old: 'g9k_music_hall_v1', progress: HallCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_music_hall_v1', progress: HallCore.reached, show: function (k) { return HallCore.label(k, HallSongs.STAGES.map(function (s) { return s.id; })); } }).then(function (saved) {
     'use strict';
     var C = HallCore, S = HallSongs.STAGES, X = HallText, N = GameNotes, A = HallArt, IDS = S.map(function (s) { return s.id; }), LAG = 'g9k_music_hall_lag', snd = new HallSynth.Player();
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches), vi = document.documentElement.lang === 'vi';

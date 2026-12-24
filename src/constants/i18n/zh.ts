@@ -6780,6 +6780,10 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "nav.wiki":
+        "Game9K 百科",
+    "wiki.readOn":
+        "在百科中阅读",
 };
 
 export default zh;

@@ -206,6 +206,19 @@
         var save = Math.max(0, Math.min(1, (level.budget - cost) / (level.budget - low))), spare = sim.broken ? 0 : Math.max(0, Math.min(1, (1 - sim.worst) / 0.6));
         return { stars: stars, points: Math.max(10, Math.round(100 * n + 600 * save + 300 * spare) - (helped ? 100 : 0)), worst: sim.worst };
     }
-    var api = { G: G, WHEEL: WHEEL, MATS: MATS, CARS: CARS, cost: costOf, parse: parse, write: write, same: same, over: over, longest: longest, open: open, check: check, Sim: Sim, run: run, grade: grade };
+    /** Bản lưu đọc lên có thể cũ, hỏng hay bị sửa: chỉ giữ những gì đúng dạng. ids: mã các màn; tips: các mẹo có thật. */
+    function tidy(raw, ids, tips) {
+        var out = { v: 1, at: 0, lv: {}, tips: {} }, has = Object.prototype.hasOwnProperty;
+        function num(x, max) { return typeof x === 'number' && isFinite(x) ? Math.max(0, Math.min(max, Math.round(x))) : 0; }
+        if (!raw || typeof raw !== 'object' || raw.v !== 1) return out;
+        out.at = num(raw.at, 1e14);
+        if (raw.lv && typeof raw.lv === 'object') ids.forEach(function (id) { var q = has.call(raw.lv, id) ? raw.lv[id] : null; if (q && typeof q === 'object') out.lv[id] = { s: num(q.s, 3), p: num(q.p, 9999), c: num(q.c, 9999), d: typeof q.d === 'string' && q.d.length < 4000 ? write(parse(q.d)) : '' }; });
+        if (raw.tips && typeof raw.tips === 'object') tips.forEach(function (id) { if (has.call(raw.tips, id)) out.tips[id] = num(raw.tips[id], 1e14); });
+        return out;
+    }
+    /** Đã đi được bao xa, cho G9K.save: tổng số sao. */
+    function reached(state) { return Object.keys((state && state.lv) || {}).reduce(function (n, id) { return n + (state.lv[id].s | 0); }, 0); }
+
+    var api = { tidy: tidy, reached: reached, G: G, WHEEL: WHEEL, MATS: MATS, CARS: CARS, cost: costOf, parse: parse, write: write, same: same, over: over, longest: longest, open: open, check: check, Sim: Sim, run: run, grade: grade };
     if (typeof module === 'object' && module.exports) module.exports = api; else root.Bridge = api;
 })(typeof window === 'object' ? window : this);

@@ -110,3 +110,18 @@ test('the notebook: both languages, ids for G9K.learn, and every number is in th
     }
     for (const id of Object.keys(X.FAIL)) assert.ok(N.tips[id], id); assert.equal(Object.keys(N.tips).length, Object.keys(X.FAIL).length);
 });
+
+test('a save is checked before it is used, grows with the stars, and is small even with every bridge drawn', () => {
+    const C = B as unknown as { tidy(raw: unknown, ids: string[], tips: string[]): { v: number; at: number; lv: Record<string, { s: number; p: number; c: number; d: string }>; tips: Record<string, number> }; reached(s: unknown): number };
+    const ids = L.map((l) => l.id), tips = Object.keys(N.tips), tidy = (raw: unknown) => C.tidy(raw, ids, tips), empty = { v: 1, at: 0, lv: {}, tips: {} };
+    for (const bad of [null, 5, 'x', [], {}, { v: 2, lv: { plank: { s: 3 } } }, { v: 1, lv: 7, tips: 'x' }]) assert.deepEqual(tidy(bad), empty);
+    const good = tidy({ v: 1, at: 9, tips: { 'long-bends': 5, 'not-a-tip': 1 }, lv: { plank: { s: 3, p: 829, c: 40, d: 'r0,0,2,0' }, strut: { s: 99, p: '1', c: -4, d: 'q1,2;<b>;w0,-1,2,0' }, __proto__: { s: 3 }, nowhere: { s: 3 } } });
+    assert.deepEqual(good.lv, { plank: { s: 3, p: 829, c: 40, d: 'r0,0,2,0' }, strut: { s: 3, p: 0, c: 0, d: 'w0,-1,2,0' } }); assert.deepEqual(good.tips, { 'long-bends': 5 }); assert.equal(C.reached(good), 6); assert.equal(C.reached(empty), 0);
+    const full = tidy({ v: 1, at: Date.now(), tips: {}, lv: Object.fromEntries(L.map((l) => [l.id, { s: 3, p: 2000, c: 900, d: `${l.plan};${l.plan}` }])) }); assert.equal(C.reached(full), 45); assert.ok(JSON.stringify(full).length < 32_768 / 2);
+    const js = read(DIR + 'game.js'); assert.match(js, /G9K\.load\(\{ old: 'g9k_bridge_builder'/); assert.doesNotMatch(js, /localStorage/, 'only the SDK keeps things');
+});
+
+test('Chip helps after a second slip of the same kind, with a question and never a reproach', () => {
+    assert.match(read(DIR + 'index.html'), /chip-coach\.js/); assert.match(read(DIR + 'game.js'), /coach\.miss\(why, hint\(why\)\)/);
+    for (const [id, f] of Object.entries(X.FAIL)) { assert.match(f[2][0], /\?$/, id); assert.match(f[2][1], /\?$/, id); assert.doesNotMatch(f.flat().join(' '), /sai rồi|kém|thua|wrong|failed/i, id); }
+});
