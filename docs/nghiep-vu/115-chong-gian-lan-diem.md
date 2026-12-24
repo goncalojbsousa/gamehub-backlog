@@ -1,6 +1,6 @@
 # 115 · Chống gian lận điểm: bảng xếp hạng và Thách bạn
 
-Trạng thái: chờ chủ dự án duyệt. Migration `prisma/migrations/20270128090000_score_integrity` **chưa áp** lên Supabase.
+Trạng thái: ngưỡng ở mục 5 đã duyệt 24/12/2026; phần còn lại chờ chủ dự án duyệt. Migration `prisma/migrations/20270128090000_score_integrity` **chưa áp** lên Supabase.
 
 Nguyên tắc: hệ thống chỉ cần biết **điểm có hợp lý không** và **mỗi người một dòng**. Không cần tên thật, email hay ảnh. Mọi luật dưới đây chỉ đọc `PlayEvent` đã có. Không lưu IP, không lấy dấu vân tay trình duyệt, không dùng dịch vụ bên thứ ba.
 
@@ -58,11 +58,18 @@ Mỗi người tạo tối đa 30 link mới trong 10 phút. Quá mức thì má
 - **Game của studio** không bắt buộc có `ROUND_START`, vì có game tự gửi tin nhắn mà không dùng `g9k.js`. Thiếu `ROUND_START` thì cũng không tính được điểm mỗi giây.
 - **Game mới** chưa đủ 100 mẫu thì chưa có trần. Trần học từ các lượt gửi sau khi áp migration.
 
-## 5. Cần chủ dự án quyết
+## 5. Nới ngưỡng 99,9% (chủ dự án duyệt 24/12/2026)
 
-**Ngưỡng 99,9% có sẵn có thể phạt nhầm người giỏi nhất.** Khi một game có 1000 mẫu, ai vượt phân vị 99,9 đều bị ẩn, kể cả kỷ lục thật. Với 5000 mẫu, khoảng 5 mức điểm cao nhất biến khỏi bảng. Đây là luật đã duyệt nên phần này **không đổi**. Đề xuất: chỉ cờ khi điểm hơn 2 lần ngưỡng (game tính giờ: dưới một nửa ngưỡng).
+Ngưỡng cũ là đúng phân vị 99,9, nên khi game có từ 1000 mẫu, kỷ lục thật của người giỏi nhất cũng bị ẩn. Ngưỡng mới:
+
+- Game điểm cao là tốt: chỉ cờ khi điểm **hơn 2 lần** phân vị 99,9.
+- Game tính giờ: chỉ cờ khi thời gian **dưới một nửa** phân vị 0,1.
+- Phân vị bằng 0 hoặc âm thì game đó không có ngưỡng.
+
+`GameScoreLimit.limitScore` chứa sẵn ngưỡng đã nới, nên lúc nhận điểm và lúc đọc bảng luôn dùng chung một số. Ngưỡng mới có hiệu lực từ lần chạy job đêm đầu tiên sau khi áp migration. Điểm đã bị cờ trước đó không được xét lại.
 
 ## 6. Kiểm thử
 
 - `tests/player/score-integrity.test.ts`: từng luật, trên Postgres tạm đã chạy mọi migration.
 - `tools/db-test/score_integrity.test.sql`: job đêm và cách tính thời lượng.
+- `tools/db-test/implausible_scores.test.sql`: ngưỡng mới ở mục 5, cả hai chiều điểm.

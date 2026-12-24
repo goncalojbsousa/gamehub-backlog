@@ -12,6 +12,9 @@
 --   · Cột mới PlayEvent."roundMs": máy chủ tự tính từ ROUND_START tới ROUND_END, tối đa 1 giờ. Không dùng
 --     "durationMs", vì bảng Game Jam cộng cột đó thành thời gian chơi.
 --   · "GamePaceLimit": trần điểm mỗi giây của từng game, job đêm tính lại cùng "GameScoreLimit".
+--   · "GameScoreLimit" nới ra (chủ dự án duyệt 24/12/2026): 2 lần phân vị 99,9, game tính giờ một nửa phân
+--     vị 0,1, để không ẩn kỷ lục thật. "limitScore" chứa sẵn ngưỡng đã nới, nên bảng xếp hạng và lúc nhận
+--     điểm dùng chung một số. Có hiệu lực từ lần chạy job đêm đầu tiên sau khi áp.
 --   · Cờ 8, và lượt có giờ không xác định được (cờ 1), chỉ mất chỗ trên bảng: XP và thử thách ngày
 --     vẫn tính, vì có thể do mạng hay đồng hồ. ROUND_START tới muộn thì điểm lên bảng lại.
 
@@ -35,7 +38,9 @@ BEGIN
     END IF;
 END $$;
 
--- Same as 20261217100000_implausible_scores, plus the pace limits. One sample = a player's best
+-- Same as 20261217100000_implausible_scores, with a wider score limit (twice the 99.9th percentile; half
+-- the 0.1th where lower is better) plus the pace limits. A percentile of 0 or less has no "twice", so
+-- that game gets no limit. One sample = a player's best
 -- of one day, so repeating a score moves nothing. Games where lower is better have no pace: their
 -- score is the time itself.
 CREATE OR REPLACE FUNCTION app_private.compute_score_limits(p_day date)
@@ -58,13 +63,15 @@ BEGIN
          GROUP BY e."gameSlug", c."scoreOrder", e."playerId", e."day"
     )
     INSERT INTO public."GameScoreLimit" ("gameSlug", "scoreOrder", "limitScore", "samples", "computedOn")
-    SELECT slug, ord,
-           CASE WHEN ord = 'ASC' THEN percentile_disc(0.001) WITHIN GROUP (ORDER BY v)
-                ELSE percentile_disc(0.999) WITHIN GROUP (ORDER BY v) END,
-           count(*), p_day
-      FROM daily
-     GROUP BY slug, ord
-    HAVING count(*) >= 1000;
+    SELECT q.slug, q.ord,
+           -- Rounded up: a whole score is under half the percentile exactly when it is under this.
+           CASE WHEN q.ord = 'ASC' THEN ceil(q.edge / 2.0)::bigint ELSE q.edge * 2 END,
+           q.n, p_day
+      FROM (SELECT slug, ord, count(*) AS n,
+                   CASE WHEN ord = 'ASC' THEN percentile_disc(0.001) WITHIN GROUP (ORDER BY v)
+                        ELSE percentile_disc(0.999) WITHIN GROUP (ORDER BY v) END AS edge
+              FROM daily GROUP BY slug, ord) q
+     WHERE q.n >= 1000 AND q.edge > 0;
     GET DIAGNOSTICS v_rows = ROW_COUNT;
 
     DELETE FROM public."GamePaceLimit";
@@ -87,7 +94,7 @@ BEGIN
 END;
 $$;
 
--- Strictly better than the game's GameScoreLimit (99.9th percentile)?
+-- Strictly better than the game's GameScoreLimit (twice the 99.9th percentile, or half the 0.1th)?
 CREATE FUNCTION app_private.score_past_limit(p_game text, p_order text, p_score bigint)
 RETURNS boolean LANGUAGE sql STABLE SET search_path = '' AS $$
     SELECT EXISTS (

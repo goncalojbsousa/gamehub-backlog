@@ -140,9 +140,9 @@ Hàm idempotent: gộp lại lần nữa vào cùng tài khoản thì không đ�
 - **Kiểm tra hợp lý:**
   - `PLAY_TIME` mỗi khúc tối đa 5 phút.
   - Tổng một ngày tối đa 24 giờ.
-  - Điểm vượt phân vị 99,9 của game thì bật cờ `flags & 2`: vẫn lưu, nhưng không lên bảng thách đấu và không tính thưởng.
+  - Điểm hơn 2 lần phân vị 99,9 của game (game tính giờ: dưới một nửa phân vị 0,1) thì bật cờ `flags & 2`: vẫn lưu, nhưng không lên bảng thách đấu và không tính thưởng.
     - Ngưỡng nằm ở bảng `GameScoreLimit`, job đêm tính lại từ 90 ngày gần nhất. Mỗi mẫu là điểm tốt nhất trong ngày của một người chơi.
-    - Game có dưới 1000 mẫu thì chưa có ngưỡng, nên chưa chặn điểm nào. Game tính điểm thấp là tốt dùng phân vị 0,1.
+    - Game có dưới 1000 mẫu thì chưa có ngưỡng, nên chưa chặn điểm nào. Trước 24/12/2026 ngưỡng là đúng phân vị; chủ dự án duyệt nới ra để không ẩn kỷ lục thật (tài liệu 115).
     - Điểm bị cờ không lên kỷ lục, không cộng XP kỷ lục, không hoàn thành thử thách điểm. Lượt chơi vẫn được đếm và vẫn cộng XP lượt.
   - Thêm ba luật chống gian lận: điểm quá cao so với thời gian chơi, lượt không có `ROUND_START`, quá 30 lượt có điểm một phút. Xem [tài liệu 115](115-chong-gian-lan-diem.md).
 - **Projection:** cùng transaction, cập nhật `PlayerGameStat`, `PlayerGameDay`, `PlayerDay`, XP, rồi `recompute_progress`.
