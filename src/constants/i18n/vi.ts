@@ -2708,7 +2708,7 @@ const vi = {
     "finder.title":
         "Hôm nay bạn muốn chơi gì?",
     "finder.lead":
-        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Trợ lý chọn từ kho game tuyển chọn và nói rõ vì sao.",
+        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Chip chọn từ kho game tuyển chọn và nói rõ vì sao.",
     "finder.example1":
         "Mình có 5 phút, muốn chơi gì nhẹ nhàng",
     "finder.example2":
@@ -2770,7 +2770,7 @@ const vi = {
     "finder.you":
         "Bạn",
     "finder.bot":
-        "Trợ lý tìm game",
+        "Chip",
     "finder.understood":
         "Mình hiểu là bạn muốn:",
     "finder.found":
@@ -5859,7 +5859,7 @@ const vi = {
     "snowShow.label":
         "Chip ủi tuyết trên Game9K",
     "search.finderLine":
-        "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
+        "Chip đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
     "guestAge.title":
         "Bạn bao nhiêu tuổi?",
     "guestAge.local":
@@ -6732,6 +6732,30 @@ const vi = {
         "Chip Ra Lệnh",
     "edu.subject.computing":
         "Tin học",
+    "finder.say.subject.physics":
+        "Vật lý",
+    "finder.say.subject.chemistry":
+        "Hoá học",
+    "finder.say.subject.biology":
+        "Sinh học",
+    "finder.say.subject.health":
+        "Cơ thể người",
+    "finder.say.subject.geography":
+        "Địa lý",
+    "finder.say.subject.history":
+        "Lịch sử",
+    "finder.say.subject.coding":
+        "Lập trình",
+    "finder.say.subject.music":
+        "Âm nhạc",
+    "finder.say.subject.astronomy":
+        "Thiên văn",
+    "finder.say.subject.energy":
+        "Năng lượng",
+    "finder.ask.subject":
+        "Bạn muốn học môn nào?",
+    "finder.group.subject":
+        "Môn học",
     "owngame.g9k-fair-slice.title":
         "Chip Chia Phần",
     "owngame.g9k-animal-guess.title":

@@ -2706,7 +2706,7 @@ const ko: Catalogue = {
     "finder.title":
         "오늘은 뭘 하고 싶어요?",
     "finder.lead":
-        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
+        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. Chip이 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
     "finder.example1":
         "5분 있어요, 잔잔한 거",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const ko: Catalogue = {
     "finder.you":
         "나",
     "finder.bot":
-        "게임 찾기 도우미",
+        "Chip",
     "finder.understood":
         "이렇게 이해했어요:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const ko: Catalogue = {
     "snowShow.label":
         "Chip이 Game9K의 눈을 치워요",
     "search.finderLine":
-        "아래에 도우미가 고른 게임이 있어요.",
+        "아래에 Chip이 고른 게임이 있어요.",
     "guestAge.title":
         "몇 살이에요?",
     "guestAge.local":
@@ -6730,6 +6730,30 @@ const ko: Catalogue = {
         "Chip의 명령 블록",
     "edu.subject.computing":
         "정보",
+    "finder.say.subject.physics":
+        "물리",
+    "finder.say.subject.chemistry":
+        "화학",
+    "finder.say.subject.biology":
+        "생물",
+    "finder.say.subject.health":
+        "우리 몸",
+    "finder.say.subject.geography":
+        "지리",
+    "finder.say.subject.history":
+        "역사",
+    "finder.say.subject.coding":
+        "코딩",
+    "finder.say.subject.music":
+        "음악",
+    "finder.say.subject.astronomy":
+        "천문",
+    "finder.say.subject.energy":
+        "에너지",
+    "finder.ask.subject":
+        "어떤 과목을 배우고 싶어요?",
+    "finder.group.subject":
+        "과목",
     "owngame.g9k-fair-slice.title":
         "Chip의 똑같이 나누기",
     "owngame.g9k-animal-guess.title":

@@ -2706,7 +2706,7 @@ const es: Catalogue = {
     "finder.title":
         "¿Qué te apetece jugar hoy?",
     "finder.lead":
-        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. El buscador elige de la biblioteca seleccionada y dice por qué.",
+        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. Chip elige de la biblioteca seleccionada y dice por qué.",
     "finder.example1":
         "Tengo 5 minutos, algo relajante",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const es: Catalogue = {
     "finder.you":
         "Tú",
     "finder.bot":
-        "Buscador de juegos",
+        "Chip",
     "finder.understood":
         "Esto es lo que entendí:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const es: Catalogue = {
     "snowShow.label":
         "Chip quita la nieve en Game9K",
     "search.finderLine":
-        "El buscador eligió algunos juegos para ti abajo.",
+        "Chip eligió algunos juegos para ti abajo.",
     "guestAge.title":
         "¿Cuántos años tienes?",
     "guestAge.local":
@@ -6730,6 +6730,30 @@ const es: Catalogue = {
         "Chip da las órdenes",
     "edu.subject.computing":
         "Informática",
+    "finder.say.subject.physics":
+        "Física",
+    "finder.say.subject.chemistry":
+        "Química",
+    "finder.say.subject.biology":
+        "Biología",
+    "finder.say.subject.health":
+        "Cuerpo humano",
+    "finder.say.subject.geography":
+        "Geografía",
+    "finder.say.subject.history":
+        "Historia",
+    "finder.say.subject.coding":
+        "Programación",
+    "finder.say.subject.music":
+        "Música",
+    "finder.say.subject.astronomy":
+        "Astronomía",
+    "finder.say.subject.energy":
+        "Energía",
+    "finder.ask.subject":
+        "¿Qué quieres aprender?",
+    "finder.group.subject":
+        "Materia",
     "owngame.g9k-fair-slice.title":
         "Chip y las porciones justas",
     "owngame.g9k-animal-guess.title":

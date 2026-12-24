@@ -37,7 +37,7 @@
     function play(kind, id) {
         leave(); shut(); var j = kind === 'journey' ? C.journey(id) : null, day = C.dayOf(Date.now());
         s = { kind: kind, id: id, j: j, day: day, deck: j ? j.list.slice() : kind === 'day' ? C.daily(day) : C.free(Math.floor(Math.random() * 4294967296)), far: (j && j.far) || C.FAR, i: 0, total: 0, totals: [0, 0], marks: [], log: [] };
-        misses = 0; $('play').hidden = false; inRound = true; G9K.roundStart(); if (s.kind === 'journey' && s.j.far) map.fine(); ask();
+        misses = 0; $('play').hidden = false; inRound = true; G9K.together(s.kind === 'two'); G9K.roundStart(); if (s.kind === 'journey' && s.j.far) map.fine(); ask();
     }
     function bank() {
         var b = $('score'); b.textContent = ''; if (s.kind === 'two') put(b, el('span', 'p1', num(s.totals[0])), document.createTextNode(' : '), el('span', 'p2', num(s.totals[1]))); else b.textContent = num(s.total);

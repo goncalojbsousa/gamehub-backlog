@@ -1,3 +1,4 @@
+import type { Subject } from '@/src/lib/learn/subjects';
 import type { PlayComboGame, PlayComboCategoryId } from '@/src/data/playcombo';
 
 /**
@@ -143,8 +144,15 @@ export interface ScienceLink {
     url: string;
 }
 
+/** What the player can check by themself at the end; the words are in src/components/study/copy.ts. */
+export type PlanGoal = 'english' | 'math' | 'knowledge' | 'memory' | 'logic' | 'focus' | 'creativity' | 'together';
+
 export interface GamePlan {
     intent: GameIntent;
+    /** Set when the goal is a school subject the selection has games for: the stages are then meet, practise, recall. */
+    subject: Subject | null;
+    /** Null only for a goal nothing was understood of. */
+    goal: PlanGoal | null;
     stages: GamePlanStage[];
     /**
      * Foldit / Eterna / Phylo when the goal is about science or caring for the

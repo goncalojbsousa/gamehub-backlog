@@ -2706,7 +2706,7 @@ const ar: Catalogue = {
     "finder.title":
         "ماذا تريد أن تلعب اليوم؟",
     "finder.lead":
-        "اكتبها كرسالة: كم دقيقة لديك، مع من ستلعب، هادئة أم حماسية. يختار المساعد من المكتبة المنتقاة ويقول السبب.",
+        "اكتبها كرسالة: كم دقيقة لديك، مع من ستلعب، هادئة أم حماسية. يختار Chip من المكتبة المنتقاة ويقول السبب.",
     "finder.example1":
         "لدي 5 دقائق، شيء هادئ",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const ar: Catalogue = {
     "finder.you":
         "أنت",
     "finder.bot":
-        "مساعد إيجاد الألعاب",
+        "Chip",
     "finder.understood":
         "هذا ما فهمته:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const ar: Catalogue = {
     "snowShow.label":
         "Chip يزيل الثلج على Game9K",
     "search.finderLine":
-        "اختار المساعد لك بعض الألعاب في الأسفل.",
+        "اختار Chip لك بعض الألعاب في الأسفل.",
     "guestAge.title":
         "كم عمرك؟",
     "guestAge.local":
@@ -6730,6 +6730,30 @@ const ar: Catalogue = {
         "Chip يعطي الأوامر",
     "edu.subject.computing":
         "الحوسبة",
+    "finder.say.subject.physics":
+        "الفيزياء",
+    "finder.say.subject.chemistry":
+        "الكيمياء",
+    "finder.say.subject.biology":
+        "الأحياء",
+    "finder.say.subject.health":
+        "جسم الإنسان",
+    "finder.say.subject.geography":
+        "الجغرافيا",
+    "finder.say.subject.history":
+        "التاريخ",
+    "finder.say.subject.coding":
+        "البرمجة",
+    "finder.say.subject.music":
+        "الموسيقى",
+    "finder.say.subject.astronomy":
+        "علم الفلك",
+    "finder.say.subject.energy":
+        "الطاقة",
+    "finder.ask.subject":
+        "أي مادة تريد أن تتعلم؟",
+    "finder.group.subject":
+        "المادة",
     "owngame.g9k-fair-slice.title":
         "Chip والقسمة العادلة",
     "owngame.g9k-animal-guess.title":

@@ -12,6 +12,7 @@ import type { FinderWhy } from '@/src/lib/search/finder';
 import type { FinderReply } from '@/src/app/api/finder/route';
 import { ValueDot, sayKey, searchHref } from '@/src/components/search/finder-box';
 import { useReducedMotion } from '@/src/components/season/use-season';
+import { fill, useStudyCopy } from '@/src/components/study/copy';
 import { Mascot } from './mascot';
 import { ChipTalkChatEntry } from '@/src/components/chip-talk/chat-entry';
 import { playPath } from '@/src/data/play-path';
@@ -325,6 +326,7 @@ function BotTurn({
     isLast: boolean;
 }) {
     const { t } = useLanguage();
+    const c = useStudyCopy();
 
     if (msg.state === 'loading') {
         return (
@@ -350,7 +352,10 @@ function BotTurn({
 
     const reply = msg.reply;
     const understood = reply.values.length > 0;
-    const base = understood
+    const study = reply.study ?? null;
+    const base = study
+        ? fill(study.ready ? c.found : reply.picks.length ? c.nearest : c.nothing, { subject: c.names[study.subject] }) + (study.soon && study.subject in c.making ? ` ${fill(c.soon, { game: c.making[study.subject as keyof typeof c.making] })}` : '')
+        : understood
         ? reply.picks.length
             ? t('finder.found', { count: reply.picks.length })
             : t('finder.none')
@@ -361,7 +366,7 @@ function BotTurn({
     const intro = reply.reply ? (reply.picks.length ? `${reply.reply} ${base}` : reply.reply) : base;
     const label = (v: AskValue) => (v === 'company.kid' && reply.age ? t('finder.kidAge', { age: reply.age }) : t(sayKey(v)));
     const why = (w: FinderWhy) =>
-        w === 'topic' ? t('finder.why.topic', { topic: reply.rest }) : w.startsWith('skill.') ? t(sayKey(w)) : t(`finder.why.${w}` as TranslationKey);
+        w === 'near' ? c.nearWhy : w === 'topic' ? t('finder.why.topic', { topic: reply.rest }) : w.startsWith('skill.') || w.startsWith('subject.') ? t(sayKey(w)) : t(`finder.why.${w}` as TranslationKey);
     const follow = understood ? nextValues(reply.values, 3) : (['mood.chill', 'time.short', 'company.two'] as AskValue[]);
     // S13 · A kind asked for that no game shown is of: said plainly, never papered over.
     const missing = reply.picks.length ? missingKinds(reply) : [];
