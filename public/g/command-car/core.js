@@ -196,6 +196,12 @@
     /** Start over: the stars go, the record stays. */
     function again(k) { return { v: 1, s: {}, d: k.d, p: 0, r: Math.max(k.r | 0, reached(k)), now: null }; }
 
-    var api = { MOST: MOST, reached: reached, resume: resume, tidy: tidy, again: again, DX: DX, DY: DY, VOID: VOID, GROUND: GROUND, ROCK: ROCK, BEACON: BEACON, MAX_BLOCKS: MAX_BLOCKS, LOOP_MAX: LOOP_MAX, LEVELS: LEVELS, parse: parse, write: write, count: count, countList: countList, map: map, cell: cell, open: open, test: test, run: run, points: points, stars: stars, dayOf: dayOf, make: make };
+    /** What "Unfinished games" says: the next level and the stars. Nothing before the first level, once all are solved, or for a job of another day. */
+    function label(k) {
+        var o = tidy(k), all = MOST / 3, n = Object.keys(o.s).length, on = o.now && (o.now.day === undefined || o.now.day === dayOf(Date.now()));
+        return { level: Math.min(all, n + 1), score: reached(o), done: !on && (!n || n === all) };
+    }
+
+    var api = { MOST: MOST, reached: reached, label: label, resume: resume, tidy: tidy, again: again, DX: DX, DY: DY, VOID: VOID, GROUND: GROUND, ROCK: ROCK, BEACON: BEACON, MAX_BLOCKS: MAX_BLOCKS, LOOP_MAX: LOOP_MAX, LEVELS: LEVELS, parse: parse, write: write, count: count, countList: countList, map: map, cell: cell, open: open, test: test, run: run, points: points, stars: stars, dayOf: dayOf, make: make };
     if (typeof module === 'object' && module.exports) module.exports = api; else window.CarCore = api;
 })();
