@@ -4,21 +4,21 @@ Lập ngày 24/12/2026. Chỉ chấm điểm, **chưa viết mã game**. Theo sk
 
 ## 0. Kết luận
 
-**G = 62,5. Chưa đạt (cần từ 70). Đề nghị không làm thành game riêng.**
+**G = 61,5. Chưa đạt (cần từ 70). Đề nghị không làm thành game riêng.**
 
 | Mục | Trọng số | Điểm | Góp vào G |
 | --- | ---: | ---: | ---: |
 | Nhu cầu | 0,40 | 65 | 26,0 |
 | Khoảng trống kho | 0,25 | 48 | 12,0 |
 | Điểm, kỷ lục, Thách bạn | 0,20 | 76 | 15,2 |
-| Làm đẹp trong một đợt | 0,15 | 62 | 9,3 |
-| **G** | | | **62,5** |
+| Làm đẹp trong một đợt | 0,15 | 55 | 8,3 |
+| **G** | | | **61,5** |
 
-Điểm từng mục là đánh giá của người chấm dựa trên số liệu bên dưới, không phải số đo.
+Điểm từng mục là đánh giá của người chấm dựa trên số liệu bên dưới, không phải số đo. Bản đầu của tài liệu ghi "Làm đẹp" 62 và G = 62,5, vì khi đó tính là dùng lại được mã và hình. Kiểm ra không rõ tác giả gốc (mục 5.1) nên phải viết mới, tốn công hơn.
 
 - **Lý do chính:** kho đã nhiều game tìm đồ, có cả game tìm con vật nấp và một game tìm đồ trong vườn thú. Ý tưởng cũng gần với bốn game tự làm.
-- **Kết luận khá chắc:** nâng "Điểm" lên 90 và "Làm đẹp" lên 80 thì G vẫn chỉ là 68,0. Muốn đạt 70 mà chỉ đổi một mục thì "Nhu cầu" phải từ 84, hoặc "Khoảng trống" phải từ 78.
-- **Có một việc cần chủ dự án trả lời trước khi dùng mã của repo:** tệp `metadata.json` ghi tên là "**Remix** Find the Zoo Keeper". Xem mục 5.
+- **Kết luận khá chắc:** nâng "Điểm" lên 90 và "Làm đẹp" lên 80 thì G vẫn chỉ là 68,0. Muốn đạt 70 mà chỉ đổi một mục thì "Nhu cầu" phải từ 87, hoặc "Khoảng trống" phải từ 83.
+- **Không chép mã của repo này.** Repo là bản "Remix" từ Google AI Studio, không ghi tác giả gốc và không có giấy phép. Nếu vẫn làm game thì **viết mới và vẽ mới**. Xem mục 5.1.
 
 ## 1. Repo nguồn
 
@@ -26,7 +26,9 @@ Lập ngày 24/12/2026. Chỉ chấm điểm, **chưa viết mã game**. Theo sk
 | --- | --- |
 | Repo | <https://github.com/khanhlegood3/FindtheZooKeeper> |
 | Commit đã xem | `b24b69c7973735d30d8c3e560d30935b6dd5244d` |
-| Giấy phép | Không có tệp giấy phép, không có dòng bản quyền trong mã. **Dùng với sự đồng ý của chủ dự án** (chủ dự án xác nhận ngày 24/12/2026 rằng tài khoản khanhlegood3 là của họ) |
+| Giấy phép | Không có tệp giấy phép, không có dòng bản quyền trong mã |
+| Sự đồng ý | **Dùng với sự đồng ý của chủ dự án** (chủ dự án xác nhận ngày 24/12/2026 rằng tài khoản khanhlegood3 là của họ). Sự đồng ý này chỉ chắc chắn cho phần chủ dự án tự viết |
+| Tác giả gốc | **Không rõ.** Xem mục 5.1 |
 
 Đã dựng bản gốc và chạy với mạng ngoài bị chặn, ở 390×844 và 1440×900. Đã chạy riêng bộ tạo màn với 400 hạt giống ở mỗi mức khó.
 
@@ -112,36 +114,56 @@ Theo migration `20261215200000_catalog_import_trial`, Zoo Mysteries, Hunting Jac
   - Màn khó dễ khác nhau theo hạt giống, nên kỷ lục giữa các màn tự do khó so.
   - Chỗ nấp nằm trong mã trên máy người chơi, nên thời gian dễ bị gian lận.
 
-### 4.2 Làm đẹp trong một đợt: 62
+### 4.2 Làm đẹp trong một đợt: 55
 
-- **Được:** bộ tạo màn đã chạy tốt, hình pixel gốc đồng bộ và dễ thương trên máy tính.
-- **Trừ điểm:** phải làm lại bố cục cho điện thoại, vẽ Chip kiểu pixel, vẽ lại đám đông, sắp lại loài theo vùng. Cảnh đứng yên. Hình pixel cũng khác nét vẽ mượt mà các game Chip hiện có đang dùng.
+- **Được:** bản gốc chứng minh cách tạo màn này chạy nhanh và nhìn đồng bộ trên máy tính.
+- **Trừ điểm:** phải viết mới mã và vẽ mới toàn bộ hình (mục 5.1), làm bố cục cho điện thoại, sắp lại loài theo vùng. Cảnh đứng yên. Hình pixel cũng khác nét vẽ mượt mà các game Chip hiện có đang dùng.
 - Chưa đặt ảnh cạnh game tìm đồ hàng đầu của Poki và CrazyGames.
 
-## 5. Mã của repo: giữ gì, bỏ gì, nếu vẫn làm
+## 5. Mã của repo, nếu vẫn làm
 
-Với G = 62,5 thì **không chuyển phần nào**. Bảng này chỉ dùng khi chủ dự án quyết làm ngoại lệ, như với tài liệu 130.
+Với G = 61,5 thì **không chuyển phần nào**. Mục này chỉ dùng khi chủ dự án quyết làm ngoại lệ, như với tài liệu 130.
 
-| Phần | Xử lý |
+### 5.1 Ai viết bản gốc: không rõ
+
+Đã tìm trong mọi tệp của repo và cả hai commit:
+
+| Dấu vết | Thấy gì |
 | --- | --- |
-| `zooEngine.ts`: `createRng`, đặt vật, xếp lớp theo chiều sâu | **Giữ**, chuyển sang JavaScript thuần. Bỏ vòng trống quanh nhân vật, cho nấp sau cây và đá nhưng luôn lộ đủ để nhận ra |
-| `zooSprites.ts`: cách vẽ pixel từ bảng ký tự | **Giữ** cách vẽ. Hình loài: sửa theo mục 6 |
-| `zooRaceRules.js`: đồng hồ, pháo giấy | **Giữ một phần nhỏ.** Viết lại luật thắng: chạm trúng Chip, chạm sai cộng giờ |
-| `server.js`, `server/apiHandler.js`, `decideClient.ts`, `DecisionReadout.tsx`, `@google/genai`, `GEMINI_API_KEY`, mọi chữ "Gemini" | **Bỏ hết.** Đối thủ thay bằng đồng hồ trên máy |
+| `metadata.json` | Tên "**Remix** Find the Zoo Keeper". Không có tên tác giả hay đường dẫn tới bản gốc |
+| README | Chỉ có ở commit đầu `26940bb`, commit sau đã xoá. Nội dung ghi ở cuối mục này |
+| "Created by", SPDX, giấy phép, bản quyền | Không có dòng nào |
+| Dấu của Google AI Studio | `server/apiHandler.js` gửi `User-Agent: aistudio-build` và nhắc tới `aistudio.google.com` |
+| Lịch sử Git | Hai commit cách nhau 15 giây; toàn bộ mã vào trong một commit. Không cho biết ai viết |
+| Tìm trên web | Không thấy trang nào của ứng dụng gốc hay điều khoản riêng của nó |
+
+Chữ "Remix" cho thấy bản này được chép từ một ứng dụng có trước. Chủ dự án sở hữu tài khoản GitHub, nhưng điều đó không chứng minh họ là tác giả gốc, và họ không thể thay tác giả gốc cho phép dùng mã. Skill cổng 3 cũng cấm repo thiếu giấy phép.
+
+**Đề xuất: viết mới, vẽ mới.** Không chép tệp, hình pixel, bảng màu hay câu chữ nào. Chỉ mở lại lựa chọn dùng mã khi chủ dự án đưa được đường dẫn bản gốc và giấy phép MIT, Apache, BSD, zlib, ISC hoặc CC0.
+
+README ở commit đầu là mẫu có sẵn của AI Studio: "Built with AI Studio", một ảnh bìa và đường dẫn tới `aistudio.google.com/apps`. Không có tên tác giả hay giấy phép.
+
+### 5.2 Làm lại từng phần
+
+| Phần của repo | Khi viết mới |
+| --- | --- |
+| Tạo màn từ hạt giống, đặt vật không chồng nhau, xếp lớp theo chiều sâu | **Giữ ý tưởng, tự viết mã.** Đây là kỹ thuật phổ biến. Cho Chip nấp sau cây và đá nhưng luôn lộ đủ để nhận ra |
+| Hình pixel các loài, cây, đá, hàng rào | **Vẽ mới**, theo nét chung của các game Chip và danh sách loài ở mục 6 |
+| Luật thắng theo ô | **Bỏ.** Luật mới: chạm trúng Chip, chạm sai cộng giờ |
+| Máy chủ, Gemini, `@google/genai`, `GEMINI_API_KEY`, bảng xác suất của AI | **Bỏ hết.** Đối thủ là đồng hồ trên máy |
 | React, Vite, font tải từ Google, trang giới thiệu | **Bỏ** |
-| Người giữ thú và 4 nhân vật giả dạng | **Bỏ**, thay bằng Chip và vài con vật màu cam dễ nhầm |
-| Khách tham quan | **Vẽ lại** |
+| Người giữ thú, 4 nhân vật giả dạng, khách tham quan | **Bỏ**, thay bằng Chip và nhân vật tự vẽ |
+
+### 5.3 Tên và dung lượng
 
 **Tránh giống thương hiệu khác.** Dòng sách "Where's Wally?" (ở Mỹ là "Where's Waldo?") nổi tiếng với kiểu tìm một nhân vật trong đám đông, và tên này có [hồ sơ nhãn hiệu ở Mỹ](https://trademark.justia.com/740/68/where-s-waldo-74068387.html). Mã gốc có cụm "Where's the Zookeeper?" và `WhereIsZookeeperGame`, không được giữ. Không đặt tên kiểu "Chip ở đâu?". Không dùng áo sọc đỏ trắng, mũ len, kính tròn cho Chip hay cho khách.
-
-**Nguồn gốc mã chưa rõ hẳn.** Chữ "Remix" trong `metadata.json` cho thấy repo có thể được tạo từ một ứng dụng mẫu của người khác trên Google AI Studio. Việc tài khoản là của chủ dự án chưa trả lời được ai viết bản gốc. Trước khi chuyển mã, cần chủ dự án cho biết bản gốc lấy từ đâu và theo điều khoản nào. Nếu không rõ thì viết mới và vẽ mới toàn bộ.
 
 **Ước lượng dung lượng tải (nén gzip):**
 
 | Phần | Cỡ | Loại số |
 | --- | ---: | --- |
 | Bản gốc: JavaScript, đã gồm React | 99 kB | Đo |
-| Riêng bộ tạo màn và hình | 16 kB | Đo, đã rút gọn |
+| Riêng bộ tạo màn và hình của bản gốc | 16 kB | Đo, đã rút gọn. Bản viết mới giả định cỡ tương tự |
 | `g9k.js`, `chip-kit.js`, `chip-coach.js` | 19 kB | Đo |
 | Font dùng chung | 56 kB | Theo tài liệu 111 |
 | Màn hình, chữ, thẻ kiến thức | 25–35 kB | Ước lượng |
