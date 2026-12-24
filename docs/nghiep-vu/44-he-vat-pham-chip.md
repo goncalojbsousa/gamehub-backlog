@@ -314,3 +314,7 @@ Bảng món lắp theo chặng ở mục 3.2 là bảng chuẩn (PM chốt cùng
 ## 9. Cập nhật 22/12/2026: ba món của Bộ khởi hành 9KShip (tài liệu 75, chờ duyệt ảnh)
 
 Thêm `scarf-voyage` (khăn hành trình, cổ), `decal-ship` (nhãn 9KShip) và `shelf-logbook` (sổ tay hành trình, đồ trưng bày); danh mục nay 41 món. Điều kiện mới `asks`: xong 3 việc Chip nhờ, đếm lại từ số ngày xong thử thách và số mốc Hành trình. Vẫn không giá, không ngẫu nhiên, đã có thì không mất.
+
+## 10. Cập nhật 24/12/2026: tô màu từng món
+
+Người chơi tự tô 33 món theo vùng, miễn phí, 16 màu có sẵn từ đầu. Màu nằm trên bốn lớp sơn, không đổi danh mục hay điều kiện nhận. Chi tiết: [`139-to-mau-vat-pham-chip.md`](139-to-mau-vat-pham-chip.md).

@@ -241,7 +241,7 @@ test('no ranking, score or public page reads a save', () => {
     assert.deepEqual(users.sort(), ['src/app/api/player/saves/route.ts', 'src/components/play/use-play-session.ts',
         // The player's own questions and list (doc 100 §1, §5): labels only.
         'src/components/saves/brief.ts', 'src/components/saves/save-panel.tsx', 'src/components/saves/unfinished-games.tsx',
-        'src/lib/player/carry.ts', 'src/lib/player/playSession.ts']);
+        'src/lib/chip-items/paint-store.ts', 'src/lib/player/carry.ts', 'src/lib/player/playSession.ts']);
 });
 
 test('the three model games: how far, start over, and a case put back move by move', () => {

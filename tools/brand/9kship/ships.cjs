@@ -12,6 +12,10 @@
  * Chip in the window, Chip at the build site, the 9K badge and the decals are the existing
  * files (chip-fox portrait, chip-items hat and decals, the live app icon), nested, not redrawn.
  *
+ * Paint zones (docs/nghiep-vu/139-to-mau-vat-pham-chip.md): a shape the player may repaint carries
+ * class="z-<zone>" (its fill), "s-<zone>" (its stroke) or "i-<zone>" (lettering on top of it). The
+ * light strip of `shading` carries class="shine" for the gloss slider. The classes style nothing by themselves; src/lib/chip-items/paint.ts lists the zones of every item.
+ *
  * This file only draws (no side effects); tools/brand/9kship/make.cjs writes the files and boards.
  */
 const fs = require('fs');
@@ -53,6 +57,8 @@ function star(x, y, r) {
     const k = r * 0.28;
     return `M${x} ${y - r}Q${x + k} ${y - k} ${x + r} ${y}Q${x + k} ${y + k} ${x} ${y + r}Q${x - k} ${y + k} ${x - r} ${y}Q${x - k} ${y - k} ${x} ${y - r}Z`;
 }
+/** Marks a shape as part of a paint zone. */
+const zone = (name, kind = 'z') => (name ? `class="${kind}-${name}" ` : '');
 const starPath = (x, y, r, fill = C.gold) => `<path d="${star(x, y, r)}" fill="${fill}" stroke="${C.night}" stroke-width="1.8" stroke-linejoin="round"/>`;
 const mirror = (d) => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${200 - +x} ${y}`).replace(/([MLCQSTH])(-?\d+(?:\.\d+)?)(?=[A-Z]|$)/g, (m, c, x) => (c === 'H' ? `H${200 - +x}` : m));
 
@@ -79,11 +85,11 @@ const nest = (a, x, y, w, h = w) => `<svg x="${+x.toFixed(2)}" y="${+y.toFixed(2
 
 const GLYPHS = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/brand/drafts-02/glyphs.json'), 'utf8')).black;
 /** "9K" set in Be Vietnam Pro Black (as on the draft ship of PR #193), centred on cx, baseline y. */
-function nineK(size, cx, base, fill = '#fff') {
+function nineK(size, cx, base, fill = '#fff', on = '') {
     const sc = size / GLYPHS.upm;
     const w = (GLYPHS.g['9'].adv + GLYPHS.g.K.adv) * sc + 1;
     const x0 = cx - w / 2;
-    return `<g transform="translate(${x0.toFixed(2)} ${base}) scale(${sc.toFixed(4)} ${(-sc).toFixed(4)})" fill="${fill}" fill-rule="evenodd"><path d="${GLYPHS.g['9'].d}"/><path transform="translate(${GLYPHS.g['9'].adv + 1 / sc} 0)" d="${GLYPHS.g.K.d}"/></g>`;
+    return `<g ${zone(on, 'i')}transform="translate(${x0.toFixed(2)} ${base}) scale(${sc.toFixed(4)} ${(-sc).toFixed(4)})" fill="${fill}" fill-rule="evenodd"><path d="${GLYPHS.g['9'].d}"/><path transform="translate(${GLYPHS.g['9'].adv + 1 / sc} 0)" d="${GLYPHS.g.K.d}"/></g>`;
 }
 
 /** The Game9K app-icon badge ("9K" on Chip blue), as a sticker with a thin outline. */
@@ -92,6 +98,8 @@ const decal = (id, { x, y, s }) => (id ? nest(ART[id], x - s / 2, y - s / 2, s) 
 
 // ─────────────────────────────────────────────────────────────── shared drawing helpers
 const fillOf = (k, p) => ({ hull: p.hull, trim: p.trim, trimDark: p.trim, band: p.band, steel: X.steel, steelDark: X.steelDark, tile: X.tile, cream: C.cream, night: C.night })[k] ?? k;
+/** The paint zone of a piece drawn in one of the ship's two paint colours. */
+const ZONE_OF = { hull: 'body', trim: 'accent' };
 const piece = (d, fill, w) => `<path d="${d}" fill="${fill}" ${ol(w)}/>`;
 const ghost = (d) => `<path d="${d}" fill="${X.blueprint}" fill-opacity="0.06" stroke="${X.blueprint}" stroke-width="2.2" stroke-dasharray="5 5" stroke-linejoin="round" opacity="0.8"/>`;
 
@@ -99,7 +107,7 @@ const ghost = (d) => `<path d="${d}" fill="${X.blueprint}" fill-opacity="0.06" s
 function shading(d, [x0, x1], { hi = 0.42, lo = 0.13 } = {}) {
     const id = uid('s');
     const w = x1 - x0;
-    return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><rect x="${x0 + w * 0.12}" y="0" width="${w * 0.1}" height="240" fill="#fff" opacity="${hi}"/><rect x="${x0 + w * 0.76}" y="0" width="${w * 0.3}" height="240" fill="${C.night}" opacity="${lo}"/></g>`;
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><rect x="${x0 + w * 0.12}" y="0" width="${w * 0.1}" height="240" class="shine" fill="#fff" opacity="${hi}"/><rect x="${x0 + w * 0.76}" y="0" width="${w * 0.3}" height="240" fill="${C.night}" opacity="${lo}"/></g>`;
 }
 const clipped = (d, inner) => {
     const id = uid('c');
@@ -107,7 +115,7 @@ const clipped = (d, inner) => {
 };
 
 /** A filled piece with its shading and outline. */
-const solid = (d, fill, span, opt) => `<path d="${d}" fill="${fill}"/>${span ? shading(d, span, opt) : ''}<path d="${d}" fill="none" ${ol()}/>`;
+const solid = (d, fill, span, opt = {}) => `<path ${zone(opt.zone)}d="${d}" fill="${fill}"/>${span ? shading(d, span, opt) : ''}<path d="${d}" fill="none" ${ol()}/>`;
 
 /** Round window. With a pilot, Chip's portrait looks out of it. */
 function windowRound({ x, y, r }, ring, pilot) {
@@ -119,7 +127,7 @@ function windowRound({ x, y, r }, ring, pilot) {
         face,
         `<path d="M${a(196, r * 0.72)}A${r * 0.72} ${r * 0.72} 0 0 1 ${a(250, r * 0.72)}" stroke="#fff" stroke-width="${Math.max(2.4, r * 0.16)}" stroke-linecap="round" fill="none" opacity="${pilot ? 0.75 : 0.95}"/>`,
         `<circle cx="${x}" cy="${y}" r="${r + ring / 2}" fill="none" stroke="${C.night}" stroke-width="${ring + SW * 2}"/>`,
-        `<circle cx="${x}" cy="${y}" r="${r + ring / 2}" fill="none" stroke="${ringColour}" stroke-width="${ring}"/>`,
+        `<circle cx="${x}" cy="${y}" r="${r + ring / 2}" fill="none" class="s-window" stroke="${ringColour}" stroke-width="${ring}"/>`,
     ].join('');
 }
 let ringColour = C.blue;
@@ -136,26 +144,26 @@ function windowPill({ x, y, w, h }, ring, pilot) {
         face,
         `<path d="M${x - w / 2 + h * 0.45} ${y - h * 0.18}Q${x - w / 2 + h * 0.5} ${y - h * 0.34} ${x - w / 2 + h * 0.95} ${y - h * 0.34}" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.9"/>`,
         `<path d="${d}" fill="none" stroke="${C.night}" stroke-width="${ring + SW * 2}" stroke-linejoin="round"/>`,
-        `<path d="${d}" fill="none" stroke="${ringColour}" stroke-width="${ring}" stroke-linejoin="round"/>`,
+        `<path d="${d}" fill="none" class="s-window" stroke="${ringColour}" stroke-width="${ring}" stroke-linejoin="round"/>`,
     ].join('');
 }
 
 /** Visor (Sun stage "kính lọc sáng") over the upper half of a window. */
 function visor(win) {
-    const tint = `fill="${C.gold}" fill-opacity="0.38"`;
+    const tint = `class="z-glass" fill="${C.gold}" fill-opacity="0.38"`;
     const brim = (d) => `<path d="${d}" ${tint}/><path d="${d}" fill="none" ${ol(2.4)}/>`;
     if (win.r) {
         const { x, y, r } = win;
         const yy = y - r * 0.3, half = Math.sqrt(r * r - (r * 0.3) ** 2);
-        return brim(`M${x - half} ${yy}A${r} ${r} 0 0 1 ${x + half} ${yy}Z`) + `<path d="M${x - half} ${yy}H${x + half}" stroke="#7C2D12" stroke-width="3"/>`;
+        return brim(`M${x - half} ${yy}A${r} ${r} 0 0 1 ${x + half} ${yy}Z`) + `<path d="M${x - half} ${yy}H${x + half}" class="s-edge" stroke="#7C2D12" stroke-width="3"/>`;
     }
     const { x, y, w, h } = win;
     const yy = y - h * 0.12;
-    return brim(`M${x - w / 2} ${yy}V${y - h / 2 + h / 2}A${h / 2} ${h / 2} 0 0 1 ${x - w / 2 + h / 2} ${y - h / 2}H${x + w / 2 - h / 2}A${h / 2} ${h / 2} 0 0 1 ${x + w / 2} ${y}V${yy}Z`) + `<path d="M${x - w / 2} ${yy}H${x + w / 2}" stroke="#7C2D12" stroke-width="3"/>`;
+    return brim(`M${x - w / 2} ${yy}V${y - h / 2 + h / 2}A${h / 2} ${h / 2} 0 0 1 ${x - w / 2 + h / 2} ${y - h / 2}H${x + w / 2 - h / 2}A${h / 2} ${h / 2} 0 0 1 ${x + w / 2} ${y}V${yy}Z`) + `<path d="M${x - w / 2} ${yy}H${x + w / 2}" class="s-edge" stroke="#7C2D12" stroke-width="3"/>`;
 }
 
 /** A strut drawn as an outlined bar. */
-const bar = (x1, y1, x2, y2, w = 5, fill = X.steel) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${C.night}" stroke-width="${w + SW * 2}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${fill}" stroke-width="${w}" stroke-linecap="round"/>`;
+const bar = (x1, y1, x2, y2, w = 5, fill = X.steel, on = '') => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${C.night}" stroke-width="${w + SW * 2}" stroke-linecap="round"/><path ${zone(on, 's')}d="M${x1} ${y1}L${x2} ${y2}" stroke="${fill}" stroke-width="${w}" stroke-linecap="round"/>`;
 
 // ─────────────────────────────────────────────────────────────── the nine fitted parts (doc 44 §3.2)
 const PARTS = ['part-legs', 'part-chute', 'part-heat-shield', 'part-sunshade', 'part-solar', 'part-dish', 'part-lamp', 'part-foil', 'part-filter'];
@@ -163,7 +171,7 @@ const BUILD = ['part-frame', 'part-hull', 'part-engines', 'part-nose'];
 
 /** Spring landing legs from two roots to two feet on the ground (Moon). */
 function legs({ roots, feet, centre }, folded, which = 'all') {
-    const mid = centre && which !== 'sides' ? (folded ? '' : bar(centre[0], centre[1], centre[0], GROUND - 4, 7) + `<path d="M${centre[0] - 13} ${GROUND}Q${centre[0]} ${GROUND - 8} ${centre[0] + 13} ${GROUND}Z" fill="${X.steel}" ${ol()}/>`) : '';
+    const mid = centre && which !== 'sides' ? (folded ? '' : bar(centre[0], centre[1], centre[0], GROUND - 4, 7, X.steel, 'legs') + `<path class="z-legs" d="M${centre[0] - 13} ${GROUND}Q${centre[0]} ${GROUND - 8} ${centre[0] + 13} ${GROUND}Z" fill="${X.steel}" ${ol()}/>`) : '';
     return mid + (which === 'centre' ? [] : [0, 1])
         .map((i) => {
             const [x1, y1] = roots[i];
@@ -171,47 +179,47 @@ function legs({ roots, feet, centre }, folded, which = 'all') {
             const mx = x1 + (x2 - x1) * 0.45, my = y1 + (y2 - y1) * 0.45;
             const s = x2 > x1 ? 1 : -1;
             return (
-                bar(x1, y1, x2, y2, 7) +
-                `<path d="M${mx - 4 * s} ${my - 7}l${8 * s} 3l${-9 * s} 4l${8 * s} 3l${-9 * s} 4" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-                (folded ? '' : `<path d="M${x2 - 13} ${y2}Q${x2} ${y2 - 8} ${x2 + 13} ${y2}Z" fill="${X.steel}" ${ol()}/>`)
+                bar(x1, y1, x2, y2, 7, X.steel, 'legs') +
+                `<path d="M${mx - 4 * s} ${my - 7}l${8 * s} 3l${-9 * s} 4l${8 * s} 3l${-9 * s} 4" class="s-spring" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+                (folded ? '' : `<path class="z-legs" d="M${x2 - 13} ${y2}Q${x2} ${y2 - 8} ${x2 + 13} ${y2}Z" fill="${X.steel}" ${ol()}/>`)
             );
         })
         .join('');
 }
 /** Mars: the parachute compartment on the very tip, two red bands (thin air: chute, then engines). */
-const chute = ([x, y]) => `<rect x="${x - 8}" y="${y - 14}" width="16" height="17" rx="6" fill="${C.cream}" ${ol()}/><path d="M${x - 8} ${y - 8}H${x + 8}M${x - 8} ${y - 2}H${x + 8}" stroke="${X.red}" stroke-width="3"/><path d="M${x - 5} ${y - 14}Q${x} ${y - 21} ${x + 5} ${y - 14}" fill="${X.red}" ${ol(2.2)}/>`;
+const chute = ([x, y]) => `<rect x="${x - 8}" y="${y - 14}" width="16" height="17" rx="6" class="z-body" fill="${C.cream}" ${ol()}/><path d="M${x - 8} ${y - 8}H${x + 8}M${x - 8} ${y - 2}H${x + 8}" class="s-stripes" stroke="${X.red}" stroke-width="3"/><path d="M${x - 5} ${y - 14}Q${x} ${y - 21} ${x + 5} ${y - 14}" class="z-stripes" fill="${X.red}" ${ol(2.2)}/>`;
 /** Mercury: a white sunshade on a strut. side -1 = left. */
 function sunshade({ root, side, y0, y1 }) {
     const [rx, ry] = root;
     const sx = rx + side * 20;
     const bulge = sx + side * 14;
-    return `${bar(rx, ry, sx, ry, 5)}<path d="M${sx} ${y0}Q${bulge} ${(y0 + y1) / 2} ${sx} ${y1}L${sx + side * 9} ${y1 + 2}Q${bulge + side * 10} ${(y0 + y1) / 2} ${sx + side * 9} ${y0 - 2}Z" fill="#FFF7ED" ${ol()}/><path d="M${sx + side * 5} ${y0 + 6}Q${bulge + side * 4} ${(y0 + y1) / 2} ${sx + side * 5} ${y1 - 6}" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    return `${bar(rx, ry, sx, ry, 5, X.steel, 'arm')}<path class="z-shield" d="M${sx} ${y0}Q${bulge} ${(y0 + y1) / 2} ${sx} ${y1}L${sx + side * 9} ${y1 + 2}Q${bulge + side * 10} ${(y0 + y1) / 2} ${sx + side * 9} ${y0 - 2}Z" fill="#FFF7ED" ${ol()}/><path d="M${sx + side * 5} ${y0 + 6}Q${bulge + side * 4} ${(y0 + y1) / 2} ${sx + side * 5} ${y1 - 6}" class="s-edge" stroke="${C.gold}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
 }
 /** Jupiter: two solar wings at height y from the hull edges l, r out to the tips. */
 function solar({ y, l, r, tl, tr, h = 22 }) {
     const wing = (a, b) => {
         const lo = Math.min(a, b), hi = Math.max(a, b), w = hi - lo;
-        return `<rect x="${lo}" y="${y - h / 2}" width="${w}" height="${h}" rx="3" fill="${X.cell}" ${ol()}/><path d="M${lo + w / 3} ${y - h / 2}V${y + h / 2}M${lo + (2 * w) / 3} ${y - h / 2}V${y + h / 2}M${lo} ${y}H${hi}" stroke="#DBEAFE" stroke-width="1.6"/><path d="M${lo + 4} ${y - h / 2 + 4}H${lo + 12}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>`;
+        return `<rect x="${lo}" y="${y - h / 2}" width="${w}" height="${h}" rx="3" class="z-cells" fill="${X.cell}" ${ol()}/><path d="M${lo + w / 3} ${y - h / 2}V${y + h / 2}M${lo + (2 * w) / 3} ${y - h / 2}V${y + h / 2}M${lo} ${y}H${hi}" class="s-lines" stroke="#DBEAFE" stroke-width="1.6"/><path d="M${lo + 4} ${y - h / 2 + 4}H${lo + 12}" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>`;
     };
-    return `${bar(l, y, tl + 34, y, 4)}${bar(r, y, tr - 34, y, 4)}${wing(tl, tl + 34 + 4)}${wing(tr - 38, tr)}`;
+    return `${bar(l, y, tl + 34, y, 4, X.steel, 'arm')}${bar(r, y, tr - 34, y, 4, X.steel, 'arm')}${wing(tl, tl + 34 + 4)}${wing(tr - 38, tr)}`;
 }
 /** Saturn: a high-gain dish on a strut. */
 function dish({ root, head, flip }) {
     if (flip) return `<g transform="translate(200 0) scale(-1 1)">${dish({ root, head })}</g>`;
     const [x, y] = head;
-    return `${bar(root[0], root[1], x - 4, y + 6, 4)}<path d="M${x - 16} ${y - 6}Q${x + 10} ${y - 18} ${x + 22} ${y + 6}Q${x - 2} ${y + 18} ${x - 16} ${y - 6}Z" fill="#FFF7ED" ${ol()}/><path d="M${x + 3} ${y}L${x + 16} ${y - 14}" stroke="${C.night}" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x + 17}" cy="${y - 15}" r="3.6" fill="${C.gold}" ${ol(2)}/>`;
+    return `${bar(root[0], root[1], x - 4, y + 6, 4, X.steel, 'arm')}<path class="z-body" d="M${x - 16} ${y - 6}Q${x + 10} ${y - 18} ${x + 22} ${y + 6}Q${x - 2} ${y + 18} ${x - 16} ${y - 6}Z" fill="#FFF7ED" ${ol()}/><path d="M${x + 3} ${y}L${x + 16} ${y - 14}" stroke="${C.night}" stroke-width="2.6" stroke-linecap="round"/><circle cx="${x + 17}" cy="${y - 15}" r="3.6" class="z-tip" fill="${C.gold}" ${ol(2)}/>`;
 }
 /** Uranus: a headlamp with a soft beam. side -1 = beam to the left. */
 function lamp({ at, side }) {
     const [x, y] = at;
-    if (!side) return `<circle cx="${x}" cy="${y}" r="15" fill="${C.gold}" opacity="0.3"/><circle cx="${x}" cy="${y}" r="7.5" fill="${C.gold}" ${ol(2.6)}/><circle cx="${x - 2.4}" cy="${y - 2.4}" r="2.2" fill="#fff"/>`;
+    if (!side) return `<circle cx="${x}" cy="${y}" r="15" class="z-glow" fill="${C.gold}" opacity="0.3"/><circle cx="${x}" cy="${y}" r="7.5" class="z-lamp" fill="${C.gold}" ${ol(2.6)}/><circle cx="${x - 2.4}" cy="${y - 2.4}" r="2.2" fill="#fff"/>`;
     const t = x + side * 10;
     return `<path d="M${t} ${y}L${t + side * 52} ${y - 22}V${y + 22}Z" fill="${C.gold}" opacity="0.32"/><path d="M${x} ${y - 8}H${x + side * 6}V${y + 8}H${x}" fill="${X.steel}" ${ol()}/><path d="M${x + side * 6} ${y - 10}Q${t + side * 4} ${y} ${x + side * 6} ${y + 10}Z" fill="${C.gold}" ${ol()}/>`;
 }
 /** Neptune: a gold insulation blanket wrapped round the hull between y0 and y1. */
 function foil(hullD, [y0, y1]) {
     const creases = Array.from({ length: 9 }, (_, i) => 40 + i * 15).map((x, i) => `M${x} ${y0 + 2}L${x + (i % 2 ? -5 : 5)} ${y1 - 2}`).join('');
-    return clipped(hullD, `<rect x="0" y="${y0}" width="200" height="${y1 - y0}" fill="${C.gold}"/><path d="${creases}" stroke="#7C2D12" stroke-width="1.8" opacity="0.7"/><rect x="0" y="${y0 + 2}" width="200" height="3" fill="#fff" opacity="0.5"/>`) + clipped(hullD, `<path d="M0 ${y0}H200M0 ${y1}H200" ${ol()}/>`);
+    return clipped(hullD, `<rect x="0" y="${y0}" width="200" height="${y1 - y0}" class="z-body" fill="${C.gold}"/><path d="${creases}" class="s-lines" stroke="#7C2D12" stroke-width="1.8" opacity="0.7"/><rect x="0" y="${y0 + 2}" width="200" height="3" fill="#fff" opacity="0.5"/>`) + clipped(hullD, `<path d="M0 ${y0}H200M0 ${y1}H200" ${ol()}/>`);
 }
 
 // ─────────────────────────────────────────────────────────────── the three ship directions
@@ -298,7 +306,7 @@ const SHIPS = {
         lamp: { at: [100, 48], side: 0 },
         foil: [158, 169],
         heatshieldBack: true,
-        heatshield: () => `<path d="M62 168Q100 196 138 168L136 180Q100 206 64 180Z" fill="${C.cream}" ${ol()}/><path d="M78 180L80 192M90 184L91 198M110 184L109 198M122 180L120 192" stroke="${C.brown}" stroke-width="2" opacity="0.6"/>`,
+        heatshield: () => `<path d="M62 168Q100 196 138 168L136 180Q100 206 64 180Z" class="z-shield" fill="${C.cream}" ${ol()}/><path d="M78 180L80 192M90 184L91 198M110 184L109 198M122 180L120 192" class="s-lines" stroke="${C.brown}" stroke-width="2" opacity="0.6"/>`,
         /** Panel seams and rivets: the "much more detail" over the draft. */
         details: (p) => clipped('M64 62Q100 72 136 62C139 74 140 86 140 100V160C140 176 124 186 100 186C76 186 60 176 60 160V100C60 86 61 74 64 62Z', `<path d="M70 66V180M130 66V180" stroke="${C.night}" stroke-width="1.6" fill="none" opacity="0.2"/>${[76, 88, 112, 124].map((x) => `<circle cx="${x}" cy="${172 + (x === 88 || x === 112 ? 4 : 0)}" r="1.6" fill="${C.night}" opacity="0.35"/>`).join('')}`),
     },
@@ -403,7 +411,7 @@ function ship(key, { stage = 4, parts = [], pose = 'idle', paint = 'paint-classi
     const has = (id) => parts.includes(id) || (pose === 'land' && id === 'part-legs');
     const out = [];
     const flying = pose === 'fly';
-    const fins = (list) => (list ?? []).map(([d, f]) => (f === 'trimDark' ? `<path d="${d}" fill="${p.trim}"/><path d="${d}" fill="${C.night}" opacity="0.22"/><path d="${d}" fill="none" ${ol()}/>` : solid(d, fillOf(f, p), null))).join('');
+    const fins = (list) => (list ?? []).map(([d, f]) => (f === 'trimDark' ? `<path class="z-accent" d="${d}" fill="${p.trim}"/><path d="${d}" fill="${C.night}" opacity="0.22"/><path d="${d}" fill="none" ${ol()}/>` : solid(d, fillOf(f, p), null, { zone: ZONE_OF[f] }))).join('');
     const ghosts = (list) => (list ?? []).map(([d]) => ghost(d)).join('');
 
     if (scenery && pose === 'land') out.push(moonGround());
@@ -428,15 +436,15 @@ function ship(key, { stage = 4, parts = [], pose = 'idle', paint = 'paint-classi
     // hull
     if (stage === 1) out.push(frame(s.hull, s.span, [56, 190]));
     else {
-        out.push(`<path d="${s.hull}" fill="${p.hull}"/>`);
+        out.push(`<path class="z-body" d="${s.hull}" fill="${p.hull}"/>`);
         if (s.seams.length) out.push(clipped(s.hull, `<path d="${s.seams.map((y) => `M0 ${y}Q100 ${y + 6} 200 ${y}`).join('')}" stroke="${C.night}" stroke-width="1.6" fill="none" opacity="0.22"/>`));
         if (s.band) out.push(clipped(s.hull, `<path d="M0 ${s.band[0]}Q100 ${s.band[0] + 7} 200 ${s.band[0]}V${s.band[1]}Q100 ${s.band[1] + 7} 0 ${s.band[1]}Z" fill="${p.trim}"/><path d="M0 ${s.band[0]}Q100 ${s.band[0] + 7} 200 ${s.band[0]}M0 ${s.band[1]}Q100 ${s.band[1] + 7} 200 ${s.band[1]}" stroke="${C.night}" stroke-width="2"/>`));
         if (has('part-foil')) out.push(foil(s.hull, s.foil));
         if (has('part-heat-shield')) out.push(s.heatshield(s));
         if (s.band9k) {
             const [b0, b1] = s.band9k;
-            out.push(clipped(s.hull, `<rect x="0" y="${b0}" width="200" height="${b1 - b0}" fill="${p.band}"/><path d="M0 ${b0}H200M0 ${b1}H200" ${ol(2.4)}/>`));
-            out.push(nineK(19, 98, b1 - 5) + `<path d="${star(124, b0 + 7, 4.5)}" fill="${C.gold}"/>`);
+            out.push(clipped(s.hull, `<rect x="0" y="${b0}" width="200" height="${b1 - b0}" class="z-stripe" fill="${p.band}"/><path d="M0 ${b0}H200M0 ${b1}H200" ${ol(2.4)}/>`));
+            out.push(nineK(19, 98, b1 - 5, '#fff', 'stripe') + `<path d="${star(124, b0 + 7, 4.5)}" fill="${C.gold}"/>`);
         }
         if (s.details) out.push(s.details(p));
         out.push(shading(s.hull, s.span));
@@ -470,7 +478,7 @@ function ship(key, { stage = 4, parts = [], pose = 'idle', paint = 'paint-classi
 
     // nose and the forward flaps arrive at 100 %
     if (stage >= 4) {
-        out.push(solid(s.nose, fillOf(s.noseFill, p), s.noseSpan));
+        out.push(solid(s.nose, fillOf(s.noseFill, p), s.noseSpan, { zone: ZONE_OF[s.noseFill] }));
         if (has('part-heat-shield') && key === 'a') out.push(s.heatshield(s));
         out.push(fins(s.fins4));
         if (s.tipStar && !has('part-chute')) out.push(`<path d="M${s.tip[0]} ${s.tip[1]}V${s.tip[1] - 6}" stroke="${C.night}" stroke-width="3.4" stroke-linecap="round"/>${starPath(s.tip[0], s.tip[1] - 9, 7)}`);
@@ -501,7 +509,7 @@ function wheel(x, y, r, spokes = true) {
     const cleats = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6)
         .map((a) => `M${(x + Math.cos(a) * (r - 1)).toFixed(1)} ${(y + Math.sin(a) * (r - 1)).toFixed(1)}L${(x + Math.cos(a) * (r + 2.6)).toFixed(1)} ${(y + Math.sin(a) * (r + 2.6)).toFixed(1)}`)
         .join('');
-    return `<path d="${cleats}" stroke="${C.night}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="${X.tile}" ${ol()}/><circle cx="${x}" cy="${y}" r="${r * 0.55}" fill="${X.steelLight}" ${ol(2.4)}/>${spokes ? `<path d="M${x - r * 0.3} ${y}H${x + r * 0.3}M${x} ${y - r * 0.3}V${y + r * 0.3}" stroke="${C.night}" stroke-width="2" stroke-linecap="round"/>` : ''}<path d="M${x - r * 0.55} ${y - r * 0.55}A${r * 0.8} ${r * 0.8} 0 0 1 ${x + r * 0.1} ${y - r * 0.8}" stroke="#fff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>`;
+    return `<path d="${cleats}" stroke="${C.night}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${r}" fill="${X.tile}" ${ol()}/><circle cx="${x}" cy="${y}" r="${r * 0.55}" class="z-wheels" fill="${X.steelLight}" ${ol(2.4)}/>${spokes ? `<path d="M${x - r * 0.3} ${y}H${x + r * 0.3}M${x} ${y - r * 0.3}V${y + r * 0.3}" stroke="${C.night}" stroke-width="2" stroke-linecap="round"/>` : ''}<path d="M${x - r * 0.55} ${y - r * 0.55}A${r * 0.8} ${r * 0.8} 0 0 1 ${x + r * 0.1} ${y - r * 0.8}" stroke="#fff" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round"/>`;
 }
 const shadowUnder = (x0, x1) => `<ellipse cx="${(x0 + x1) / 2}" cy="${GROUND + 4}" rx="${(x1 - x0) / 2}" ry="6" fill="${C.night}" opacity="0.14"/>`;
 
@@ -516,7 +524,7 @@ const CARS = {
                 shadowUnder(18, 182),
                 // mast behind
                 bar(54, 128, 54, 86, 6),
-                `<rect x="36" y="64" width="38" height="24" rx="9" fill="${p.hull}" ${ol()}/><circle cx="48" cy="76" r="6" fill="${C.night}"/><circle cx="64" cy="76" r="6" fill="${C.night}"/><circle cx="50" cy="74" r="2" fill="#fff"/><circle cx="66" cy="74" r="2" fill="#fff"/><path d="M40 67H70" stroke="${p.trim}" stroke-width="3" stroke-linecap="round"/>`,
+                `<rect x="36" y="64" width="38" height="24" rx="9" class="z-body" fill="${p.hull}" ${ol()}/><circle cx="48" cy="76" r="6" fill="${C.night}"/><circle cx="64" cy="76" r="6" fill="${C.night}"/><circle cx="50" cy="74" r="2" fill="#fff"/><circle cx="66" cy="74" r="2" fill="#fff"/><path d="M40 67H70" class="s-accent" stroke="${p.trim}" stroke-width="3" stroke-linecap="round"/>`,
                 // antenna with the brand star
                 bar(92, 128, 92, 100, 3),
                 starPath(92, 96, 7),
@@ -524,14 +532,14 @@ const CARS = {
                 `<path d="M26 124L106 124L102 116L30 116Z" fill="${X.cell}" ${ol()}/><path d="M46 116L44 124M66 116V124M86 116L88 124" stroke="#DBEAFE" stroke-width="1.6"/>`,
                 // suspension (rocker-bogie)
                 `<path d="M36 190L66 168L96 190M66 168L118 160L160 190" stroke="${C.night}" stroke-width="${6 + SW * 2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 190L66 168L96 190M66 168L118 160L160 190" stroke="${X.steel}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-                `<circle cx="66" cy="168" r="5" fill="${p.trim}" ${ol(2.4)}/><circle cx="118" cy="160" r="5" fill="${p.trim}" ${ol(2.4)}/>`,
+                `<circle cx="66" cy="168" r="5" class="z-accent" fill="${p.trim}" ${ol(2.4)}/><circle cx="118" cy="160" r="5" class="z-accent" fill="${p.trim}" ${ol(2.4)}/>`,
                 // chassis
-                `<path d="${chassis}" fill="${p.hull}"/>`,
-                clipped(chassis, `<rect x="0" y="150" width="200" height="8" fill="${p.trim}"/>`),
+                `<path class="z-body" d="${chassis}" fill="${p.hull}"/>`,
+                clipped(chassis, `<rect x="0" y="150" width="200" height="8" class="z-accent" fill="${p.trim}"/>`),
                 shading(chassis, [28, 174], { hi: 0.3, lo: 0.1 }),
                 `<path d="${chassis}" fill="none" ${ol()}/>`,
                 // bubble cabin with Chip
-                `<path d="M112 130C112 98 128 84 146 84C164 84 176 100 176 130Z" fill="${p.hull}" ${ol()}/>`,
+                `<path d="M112 130C112 98 128 84 146 84C164 84 176 100 176 130Z" class="z-body" fill="${p.hull}" ${ol()}/>`,
                 (ringColour = p.band, windowRound({ x: 145, y: 110, r: 19 }, 5, true)),
                 ...W.map(([x, y]) => wheel(x, y, 15)),
             ].join('');
@@ -576,7 +584,7 @@ function foxCab(x0, x1, y0, y1, p) {
     const cab = `M${x0} ${y1}V${y0 + 14}Q${x0} ${y0} ${x0 + 14} ${y0}H${x1 - 10}Q${x1} ${y0} ${x1} ${y0 + 12}V${y1}Z`;
     const ear = (x, s) => `<path d="M${x - 9 * s} ${y0 + 2}L${x - 2 * s} ${y0 - 18}L${x + 8 * s} ${y0 + 2}Z" fill="${C.orange}" ${ol()}/><path d="M${x - 4 * s} ${y0}L${x - 1.5 * s} ${y0 - 10}L${x + 3 * s} ${y0}Z" fill="${C.cream}"/><path d="M${x - 4.4 * s} ${y0 - 9}L${x - 2 * s} ${y0 - 18}L${x + 1.6 * s} ${y0 - 9}Z" fill="${C.brown}" ${ol(2)}/>`;
     ringColour = p.band;
-    return [ear(x0 + 16, 1), ear(x1 - 14, -1), `<path d="${cab}" fill="${p.hull}"/>`, shading(cab, [x0, x1], { hi: 0.3, lo: 0.1 }), `<path d="${cab}" fill="none" ${ol()}/>`, windowPill({ x: (x0 + x1) / 2 + 2, y: y0 + 26, w: x1 - x0 - 16, h: 28 }, 4, true)].join('');
+    return [ear(x0 + 16, 1), ear(x1 - 14, -1), `<path class="z-body" d="${cab}" fill="${p.hull}"/>`, shading(cab, [x0, x1], { hi: 0.3, lo: 0.1 }), `<path d="${cab}" fill="none" ${ol()}/>`, windowPill({ x: (x0 + x1) / 2 + 2, y: y0 + 26, w: x1 - x0 - 16, h: 28 }, 4, true)].join('');
 }
 /** Fox-tail flag on a whip antenna, at the back. */
 const tailFlag = (x, y) => `${bar(x, y, x - 6, y - 46, 2.6)}<path d="M${x - 6} ${y - 46}C${x - 30} ${y - 52} ${x - 40} ${y - 36} ${x - 32} ${y - 26}C${x - 24} ${y - 32} ${x - 14} ${y - 34} ${x - 6} ${y - 34}Z" fill="${C.orange}" ${ol(2.6)}/><path d="M${x - 32} ${y - 26}C${x - 38} ${y - 34} ${x - 34} ${y - 44} ${x - 26} ${y - 47}C${x - 28} ${y - 40} ${x - 28} ${y - 34} ${x - 32} ${y - 26}Z" fill="${C.cream}" ${ol(2)}/>`;
@@ -596,10 +604,10 @@ const PLOWS = {
                 // track
                 `<rect x="22" y="176" width="150" height="30" rx="15" fill="${X.tile}" ${ol()}/>`,
                 `<path d="M30 180H164M30 202H164" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="4 6"/>`,
-                ...[40, 72, 104, 136].map((x) => `<circle cx="${x}" cy="191" r="8" fill="${X.steelLight}" ${ol(2.4)}/>`),
+                ...[40, 72, 104, 136].map((x) => `<circle cx="${x}" cy="191" r="8" class="z-wheels" fill="${X.steelLight}" ${ol(2.4)}/>`),
                 `<circle cx="158" cy="191" r="11" fill="${X.steel}" ${ol(2.4)}/>`,
                 // hood
-                `<path d="${hood}" fill="${p.hull}"/>`,
+                `<path class="z-body" d="${hood}" fill="${p.hull}"/>`,
                 shading(hood, [100, 170], { hi: 0.3, lo: 0.1 }),
                 `<path d="${hood}" fill="none" ${ol()}/>`,
                 `<path d="M108 150H160M108 158H160M108 166H160" stroke="${C.night}" stroke-width="2.4" opacity="0.4" stroke-linecap="round"/>`,
@@ -609,7 +617,7 @@ const PLOWS = {
                 foxCab(30, 104, 96, 178, p),
                 // arm and curved blade
                 bar(168, 172, 182, 160, 6, X.steelDark),
-                `<path d="${blade}" fill="${p.trim}" ${ol()}/>`,
+                `<path class="z-blade" d="${blade}" fill="${p.trim}" ${ol()}/>`,
                 `<path d="M176 126Q192 146 188 190" stroke="#fff" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round"/>`,
                 `<path d="M170 204H180" stroke="${X.steel}" stroke-width="5" stroke-linecap="round"/>`,
                 snowPile([[192, 200, 9], [186, 192, 7], [198, 186, 6]]),

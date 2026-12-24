@@ -5,6 +5,7 @@
  * other systems.
  *
  * - FamilyGarden: "cả nhà nuôi chung một Chip" and the diary (who cared, which day, never the time).
+ * - GardenShip: the player's own 9KShip, as in the Garage.
  * - ChipThings: what Chip wears, read from the Garage loadout on this device (doc 44), and the way
  *   to the Garage. Nothing here can be bought; the Garage keeps its own rules.
  */
@@ -17,9 +18,12 @@ import { getMeta, readGameStat } from '@/src/lib/player/record';
 import { vnDay } from '@/src/lib/player/ids';
 import type { DiaryLine, GardenPayload } from '@/src/lib/chip/garden';
 import { ITEMS, SNOW_PLOW_GAME } from '@/src/lib/chip-items/catalog';
-import { chipLayers, cleanLoadout, DEFAULT_LOADOUT, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
+import { chipLayers, cleanLoadout, DEFAULT_LOADOUT, fittedParts, loadoutKey, ownedIds } from '@/src/lib/chip-items/unlock';
 import { factsFrom } from '@/src/lib/chip-items/facts';
 import { useGarageCopy } from '@/src/app/[lang]/chip/garage/copy';
+import { Vehicle } from '@/src/components/chip/vehicle';
+import { ItemArt } from '@/src/components/chip-paint/item-art';
+import { useChipPaint } from '@/src/components/chip-paint/use-chip-paint';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { fill, type ChipHomeCopy } from './copy';
 
@@ -105,10 +109,10 @@ export function FamilyGarden({ c, garden, loaded }: { c: ChipHomeCopy; garden: G
     );
 }
 
-/** The accessory layers of the Garage loadout, drawn over Chip's base picture (same 196 × 206 box). */
-export function ChipThings({ c, journey }: { c: ChipHomeCopy; journey: JourneyPayload | null }) {
-    const g = useGarageCopy();
+/** What the player has and uses, worked out as in the Garage, and the player's own colours (doc 139). */
+function useChipItems(journey: JourneyPayload | null) {
     const player = useOptionalPlayer();
+    const { paint: book } = useChipPaint(player?.identity ?? null);
     const playerId = player?.identity?.playerId ?? null;
     const [saved, setSaved] = useState<unknown>(null);
     const [plowRounds, setPlowRounds] = useState(0);
@@ -130,6 +134,22 @@ export function ChipThings({ c, journey }: { c: ChipHomeCopy; journey: JourneyPa
     const facts = useMemo(() => factsFrom(player?.progress ?? null, journey, { [SNOW_PLOW_GAME]: plowRounds }, today), [player?.progress, journey, plowRounds, today]);
     const owned = useMemo(() => ownedIds(facts), [facts]);
     const loadout = useMemo(() => cleanLoadout(saved ?? DEFAULT_LOADOUT, owned), [saved, owned]);
+    return { facts, owned, loadout, book };
+}
+
+/** 9KShip in the garden: the player's own, with its parts, paint and colours. Nothing until the Journey is known, so it never shows a wrong ship. */
+export function GardenShip({ journey }: { journey: JourneyPayload | null }) {
+    const { facts, loadout, book } = useChipItems(journey);
+    const fitted = fittedParts(facts);
+    const parts = ITEMS.filter((i) => fitted.includes(i.id) && (i.stage ?? 1) >= 2);
+    if (!journey) return null;
+    return <Vehicle id="9kship" paint={loadout.paint} parts={parts} decal={loadout.decal} hullBuilt={fitted.length - parts.length} book={book} />;
+}
+
+/** The accessory layers of the Garage loadout, drawn over Chip's base picture (same 196 × 206 box). */
+export function ChipThings({ c, journey }: { c: ChipHomeCopy; journey: JourneyPayload | null }) {
+    const g = useGarageCopy();
+    const { owned, loadout, book } = useChipItems(journey);
     const worn = (['head', 'face', 'neck', 'back'] as const).map((s) => loadout[s]).filter((id): id is string => Boolean(id));
     return (
         <section aria-labelledby="chip-things-title" className={CARD} data-testid="chip-things">
@@ -142,8 +162,7 @@ export function ChipThings({ c, journey }: { c: ChipHomeCopy; journey: JourneyPa
             <div className="mt-2 flex items-center gap-3">
                 <div className="relative aspect-[196/206] w-24 shrink-0 rounded-xl bg-sky-50 dark:bg-slate-800">
                     {chipLayers(loadout).map((f) => (
-                        // eslint-disable-next-line @next/next/no-img-element -- small stacked SVG layers, as in the Garage
-                        <img key={f} src={`${ART}/${f}`} alt="" width={96} height={101} decoding="async" className="absolute inset-0 h-full w-full" />
+                        <ItemArt key={f} src={`${ART}/${f}`} book={book} width={96} height={101} decoding="async" className="absolute inset-0 h-full w-full" />
                     ))}
                 </div>
                 <div className="min-w-0">

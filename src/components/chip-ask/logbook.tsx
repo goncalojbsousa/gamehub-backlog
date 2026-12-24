@@ -16,6 +16,8 @@ import { gameTitle } from '@/src/data/playcombo';
 import { vnDay } from '@/src/lib/player/ids';
 import type { FirstLine } from '@/src/lib/chip/firsts';
 import type { TranslationKey } from '@/src/constants/translations';
+import type { PaintBook } from '@/src/lib/chip-items/paint';
+import { ItemArt } from '@/src/components/chip-paint/item-art';
 import { useChipAskCopy } from './copy';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { STAGE_IDS } from '@/src/lib/journey/stages';
@@ -27,7 +29,8 @@ const JourneyNews = dynamic(() => optional(import('./journey-news').then((m) => 
 /** Lines shown before the book is opened further. */
 const FIRST_PAGE = 6;
 
-export function Logbook({ journey }: { journey: JourneyPayload | null }) {
+/** `paint`: the player's colours, so the book on the page looks like the one on the shelf (doc 139). */
+export function Logbook({ journey, paint }: { journey: JourneyPayload | null; paint: PaintBook }) {
     const c = useChipAskCopy();
     const g = useGarageCopy();
     const { t, locale } = useLanguage();
@@ -62,8 +65,7 @@ export function Logbook({ journey }: { journey: JourneyPayload | null }) {
     return (
         <section aria-labelledby="logbook-title" data-testid="logbook" className="rounded-2xl border border-border_detail bg-color_sec p-4">
             <div className="flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element -- a small SVG */}
-                <img src="/brand/chip-items/shelf-logbook-icon.svg" alt="" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 shrink-0" />
+                <ItemArt src="/brand/chip-items/shelf-logbook-icon.svg" book={paint} width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12 shrink-0" />
                 <div className="min-w-0">
                     <h2 id="logbook-title" className="text-lg font-bold text-color_text">
                         {g.items['shelf-logbook']?.name}
