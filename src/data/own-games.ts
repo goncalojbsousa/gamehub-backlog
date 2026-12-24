@@ -57,7 +57,9 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
  * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md),
  * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
- * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md).
+ * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
+ * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
+ * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -449,6 +451,24 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Hidden object game to learn English words, vocabulary and listening for kids.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-earth-pin',
+        title: 'Chip Thả Ghim Trái Đất',
+        url: '/g/earth-pin/index.html',
+        image: '/g/covers/earth-pin.png',
+        description: 'Chip đưa manh mối về một nơi có thật: cảnh vật, khí hậu, con vật chỉ sống ở đó. Bạn thả ghim lên bản đồ thế giới, càng gần càng nhiều điểm. 10 chuyến đi, 50 nơi, mỗi ngày một đề chung cho mọi người. Chơi một mình hoặc hai người trên một máy.',
+        searchEn: 'World map geography quiz, 2 player.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-bridge-builder',
+        title: 'Chip Bắc Cầu',
+        url: '/g/bridge-builder/index.html',
+        image: '/g/covers/bridge-builder.png',
+        description: 'Nối thanh gỗ, thép và dây cáp trong ngân sách để xe của Chip qua sông. Thanh bị kéo màu xanh, thanh bị nén màu cam, nên bạn biết ngay chỗ cần gia cố. 15 màn, từ nhịp gỗ nhỏ tới cầu dây văng, kèm sổ về những cây cầu có thật.',
+        searchEn: 'Bridge building physics puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 /**
@@ -518,6 +538,8 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-music-hall': ['REFLEX', 'MEMORY'],
     'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
+    'g9k-earth-pin': ['MEMORY', 'LOGIC'],
+    'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
 };
 
 /**

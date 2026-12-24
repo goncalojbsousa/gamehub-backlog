@@ -25,7 +25,7 @@ before(async () => {
     server = createServer(async (q, r) => {
         const p = new URL(q.url, 'http://x').pathname;
         // A page around the game, as on Game9K: it only listens.
-        if (p === '/frame') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe style="border:0;width:100vw;height:100vh;display:block"></iframe>');
+        if (p === '/frame') return r.setHeader('content-type', 'text/html').end('<html lang="vi"><meta name="viewport" content="width=device-width"><body style="margin:0"><script>got=[];addEventListener("message",e=>got.push(e.data))</script><iframe style="border:0;width:100vw;height:100vh;display:block"></iframe>');
         try {
             const body = await readFile(path.join(ROOT, path.normalize(p)));
             r.setHeader('content-type', TYPES[path.extname(p)] || 'application/octet-stream').end(body);
@@ -114,16 +114,28 @@ for (const engine of ENGINES) for (const size of SIZES) for (const face of [true
         const t = await open(engine, size, 'chess-3d.html?view=2d');
         await startTwo(t, face); await fits(t);
         const tap = async (n) => {
-            const [x, y] = await t.frame.evaluate((q) => window.__chess3d.view().screenOf(window.Chess.squareOf(q), 0), n);
+            // The board is sized again a frame or two after the first screen closes: wait until the
+            // canvas has the size of its place and the square stands still.
+            const [x, y] = await t.frame.evaluate((q) => new Promise((done) => {
+                let last = '', same = 0;
+                (function look() {
+                    const v = window.__chess3d.view(), p = v.screenOf(window.Chess.squareOf(q), 0), at = p.map(Math.round).join();
+                    const fitted = Math.abs(v.canvas.width / Math.min(2, devicePixelRatio) - v.canvas.parentElement.clientWidth) < 1 && Math.abs(v.canvas.height / Math.min(2, devicePixelRatio) - v.canvas.parentElement.clientHeight) < 1;
+                    same = fitted && at === last ? same + 1 : 0; last = at;
+                    if (same >= 3) done(p); else requestAnimationFrame(look);
+                })();
+            }), n);
             await t.page.mouse.click(x, y);
         };
         // Fool's mate: Black, the second player, wins.
         const line = [['f2', 'f3'], ['e7', 'e5'], ['g2', 'g4'], ['d8', 'h4']];
         for (const [i, [a, b]] of line.entries()) {
+            // The board takes no tap until the piece has landed and the board has turned.
+            await t.frame.waitForFunction(() => !window.__chess3d.busy());
             assert.equal(await active(t), i % 2 ? 'Người 2' : 'Người 1');
             const low = await t.frame.evaluate(() => { const v = window.__chess3d.view(), C = window.Chess; return v.screenOf(C.squareOf('a1'))[1] > v.screenOf(C.squareOf('a8'))[1] ? 'white' : 'black'; });
             assert.equal(low, face || i % 2 === 0 ? 'white' : 'black', 'side by side, the player to move is near; face to face, the board stays');
-            await tap(a); await tap(b); await t.page.waitForTimeout(450);
+            await tap(a); await tap(b);
         }
         await t.g.locator('.cover h1').waitFor();
         assert.equal(await t.g.locator('.cover h1').textContent(), 'Chiếu hết! Người 2 thắng!');

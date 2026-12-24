@@ -45,7 +45,7 @@ MOBILE_SHOTS=/tmp/shots npm run test:mobile          # lưu ảnh các trang b�
 
 ### CI
 
-- `.github/workflows/mobile.yml` chạy cho mọi PR và mỗi lần push lên `main`, gồm hai job Chromium và WebKit (WebKit là engine của mọi trình duyệt trên iPhone).
+- `.github/workflows/mobile.yml` chạy cho mọi PR và mỗi lần push lên `main`, bằng Chromium và WebKit (WebKit là engine của mọi trình duyệt trên iPhone). Mỗi trình duyệt chia tệp test thành ba phần chạy song song: `phones (webkit, 1)` tới `phones (webkit, 3)`.
 - Không cần database hay secret: kho game có sẵn trong code.
 - Khi job lỗi, ảnh của trang lỗi nằm trong artifact `mobile-shots-<engine>`.
 

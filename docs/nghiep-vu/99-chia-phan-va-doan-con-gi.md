@@ -61,7 +61,7 @@ Diện tích tính bằng công thức dây giày trên đường viền của m
 
 ## 5. Lượt chơi
 
-Mỗi lượt gọi `round_start` một lần. Xong lượt thì `round_end` kèm điểm. Bỏ giữa chừng hoặc chơi hai người thì `round_end` không điểm, để không thành kỷ lục cá nhân. Điểm cao hơn là tốt hơn (`DESC`).
+Mỗi lượt gọi `round_start` một lần. Xong lượt thì `round_end` kèm điểm. Bỏ giữa chừng thì `round_end` không điểm. Chơi hai người thì không gửi `round_end` (`G9K.together(true)`), nên không có XP và kỷ lục. Điểm cao hơn là tốt hơn (`DESC`).
 
 ## 6. Cổng 2: giao diện
 

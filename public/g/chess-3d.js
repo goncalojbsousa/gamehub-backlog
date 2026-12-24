@@ -394,7 +394,7 @@
     makeView(); // báo sẵn sàng khi bàn đầu tiên đã vẽ
     // Cho test và đo đạc (không ảnh hưởng ván chơi).
     window.__chess3d = {
-        view: function () { return view; }, state: function () { return s; },
+        view: function () { return view; }, state: function () { return s; }, busy: function () { return busy; },
         load: function (fen) { s = C.fromFen(fen); lastMove = null; selected = -1; legal = []; if (view) view.set(s.b); paint(); hud(); },
     };
 })();
