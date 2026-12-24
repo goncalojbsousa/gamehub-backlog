@@ -6820,6 +6820,16 @@ const en: Catalogue = {
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
     "owngame.g9k-rice-breeder.title":
         "Chip's Rice Breeders",
+    "home.trust.label":
+        "What Game9K promises",
+    "home.trust.picked":
+        "Every shelf game is chosen",
+    "home.trust.noGambling":
+        "No gambling, no betting",
+    "home.trust.noInstall":
+        "Plays on the web, no install",
+    "home.trust.free":
+        "Free, no account needed",
 };
 
 export default en;

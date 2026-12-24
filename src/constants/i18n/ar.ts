@@ -6820,6 +6820,16 @@ const ar: Catalogue = {
         "لا تنظر إلى الشمس مباشرة. استخدم نظارات ISO 12312-2 أو شاهد صورتها على ورقة عبر ثقب صغير. النظارات الشمسية ليست آمنة.",
     "owngame.g9k-rice-breeder.title":
         "Chip يهجّن أصناف الأرز",
+    "home.trust.label":
+        "وعود Game9K",
+    "home.trust.picked":
+        "كل لعبة على الرف مختارة",
+    "home.trust.noGambling":
+        "لا قمار ولا مراهنات",
+    "home.trust.noInstall":
+        "العب على الويب دون تثبيت",
+    "home.trust.free":
+        "مجاني ودون حساب",
 };
 
 export default ar;

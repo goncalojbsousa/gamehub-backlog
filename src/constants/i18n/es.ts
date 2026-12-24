@@ -6820,6 +6820,16 @@ const es: Catalogue = {
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "home.trust.label":
+        "Lo que promete Game9K",
+    "home.trust.picked":
+        "Cada juego destacado, elegido",
+    "home.trust.noGambling":
+        "Sin casino ni apuestas",
+    "home.trust.noInstall":
+        "Se juega en la web, sin instalar",
+    "home.trust.free":
+        "Gratis, sin necesidad de cuenta",
 };
 
 export default es;
