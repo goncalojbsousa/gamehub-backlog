@@ -12,7 +12,7 @@ import { ALIGN_DEG, GUESS_TOLERANCE_MS, arcSpread, bestAlignment, guessIsRight, 
 import { ANNOUNCE_DAYS, ANNOUNCE_DAYS_BIG, computeEvents, findAstroEvent, inPresenceWindow, isAstroId, sunLongitude, vnWeekStart, vnClock, vnDayOf, type AstroEvent } from '../../src/lib/astro/events';
 import { BOOST_FACTOR, boostFactor, stageBody } from '../../src/lib/astro/boost';
 import { challengeOf, answerVisible, CHALLENGE_CLOSE_DAYS, guessInRange, publicEvent, publicEvents } from '../../src/lib/astro/challenge';
-import { ECLIPSES, eclipseAt } from '../../src/lib/astro/eclipses';
+import { ECLIPSES, eclipseAt, isSolarEclipse, needsEyeCare } from '../../src/lib/astro/eclipses';
 import { shipPlace, stageFromDone } from '../../src/lib/journey/ship-position';
 import { bodyPosition } from '../../src/components/journey/solar/bodies';
 import { tallyWeek, DAILY_CAP } from '../../src/lib/planet/progress';
@@ -98,6 +98,20 @@ test('what Vietnam sees of each eclipse: all, only a part, or nothing', () => {
     assert.equal(e.where, null);
     assert.equal(e.big, false);
     assert.equal(one((x) => x.kind === 'eclipse-solar-total' && x.at.startsWith('2027-08-02')).vietnam, 'part');
+});
+
+test('every solar eclipse page says how to look safely, and every line of one Vietnam sees', () => {
+    assert.equal(EVENTS.filter(isSolarEclipse).length, 4);
+    assert.deepEqual(EVENTS.filter(needsEyeCare).map((e) => e.at.slice(0, 10)), ['2027-08-02', '2028-07-22']);
+    const page = readFileSync(path.join(ROOT, 'src/components/astro/astro-event-view.tsx'), 'utf8');
+    assert.match(page, /isSolarEclipse\(event\) \?.*t\('astro\.eyes'\)/);
+    for (const f of ['src/components/astro/astro-calendar.tsx', 'src/components/astro/astro-group-card.tsx', 'src/app/[lang]/chip/station/station-view.tsx']) {
+        assert.match(readFileSync(path.join(ROOT, f), 'utf8'), /needsEyeCare\(.*t\('astro\.eyes\.short'\)/, f);
+    }
+    for (const code of ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
+        const text = readFileSync(path.join(ROOT, `src/constants/i18n/${code}.ts`), 'utf8');
+        for (const key of ['astro.eyes', 'astro.eyes.short']) assert.match(text, new RegExp(`"${key.replaceAll('.', '\\.')}":\\s*"[^"\\n]*ISO 12312-2`), `${code} ${key}`);
+    }
 });
 
 test('the planet parade of 17/02/2027: Mercury, Earth, Mars, Jupiter in line from the Sun', () => {

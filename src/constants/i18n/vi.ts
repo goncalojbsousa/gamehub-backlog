@@ -6798,6 +6798,10 @@ const vi = {
         "Thấy được ở: {where}. Ở Việt Nam chỉ thấy một phần, tuỳ nơi.",
     "astro.where.none":
         "Mắt thường không nhận ra: bóng mờ của Trái Đất chỉ chạm sát mép Mặt Trăng.",
+    "astro.eyes":
+        "Chip dặn nhé: đừng nhìn thẳng vào Mặt Trời, kể cả khi bị che một phần. Dùng kính xem nhật thực đạt chuẩn ISO 12312-2, hoặc xem bóng qua lỗ kim chiếu lên giấy. Kính râm, phim chụp hay kính hun khói đều không an toàn. Trẻ em xem cùng người lớn.",
+    "astro.eyes.short":
+        "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
 };
 
 export type TranslationKey = keyof typeof vi;

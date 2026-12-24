@@ -45,5 +45,11 @@ export const ECLIPSES: readonly Eclipse[] = [
     { kind: 'lunar-total', td: '2028-12-31T16:53:15', where: 'châu Âu, châu Phi, châu Á, Úc', vietnam: true },
 ];
 
+/** A solar eclipse: its page tells how to look without hurting the eyes. */
+export const isSolarEclipse = (e: { kind: string }): boolean => e.kind.startsWith('eclipse-solar-');
+
+/** A solar eclipse people in Việt Nam can go out and watch: every line that lists it carries the short warning. */
+export const needsEyeCare = (e: { kind: string; vietnam?: boolean | 'part' }): boolean => isSolarEclipse(e) && Boolean(e.vietnam);
+
 /** Greatest eclipse in UT. */
 export const eclipseAt = (e: Eclipse): Date => new Date(Date.parse(`${e.td}Z`) - DELTA_T_S * 1000);
