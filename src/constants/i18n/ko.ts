@@ -6816,6 +6816,8 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "owngame.g9k-green-village.title":
+        "Chip의 초록 마을 만들기",
 };
 
 export default ko;

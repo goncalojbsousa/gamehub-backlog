@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "village-heat",
+   "kind": "found",
+   "title": {
+    "vi": "Vì sao thành phố nóng hơn?",
+    "en": "Why are cities hotter?"
+   },
+   "text": {
+    "vi": "Trong thành phố thường ít cây hơn, nhiều mặt đường và bê tông hơn, nên nóng hơn vùng quê chung quanh. Các nhà khoa học đã nghiên cứu điều này ở Thành phố Hồ Chí Minh.",
+    "en": "Cities usually have fewer trees and more roads and concrete, so they get hotter than the countryside around them. Scientists have studied this in Ho Chi Minh City."
+   }
+  },
+  {
+   "id": "village-trees",
+   "kind": "found",
+   "title": {
+    "vi": "Cây làm mát",
+    "en": "Trees cool the air"
+   },
+   "text": {
+    "vi": "Ở New Haven, nước Mỹ, người ta gắn nhiệt kế lên xe đạp. Giữa trưa trời quang, nơi nhiều tán cây mát hơn khoảng 1,6 độ C. Khi có mây thì mát ít hơn.",
+    "en": "In New Haven, USA, researchers put thermometers on bicycles. At midday under a clear sky, places with many trees were about 1.6 °C cooler. The effect was smaller under clouds."
+   }
+  },
+  {
+   "id": "village-paving",
+   "kind": "found",
+   "title": {
+    "vi": "Mặt đường giữ nóng",
+    "en": "Paving keeps the heat"
+   },
+   "text": {
+    "vi": "Cũng trong nghiên cứu ấy, nơi nhiều mặt đường và bê tông ấm hơn rõ nhất vào lúc 17 tới 20 giờ, khoảng 1,1 độ C.",
+    "en": "In the same study, places with a lot of road and concrete were most clearly warmer between 5 and 8 in the evening, by about 1.1 °C."
+   }
+  },
+  {
+   "id": "village-smoke",
+   "kind": "found",
+   "title": {
+    "vi": "Khói ở gần nhà máy",
+    "en": "Smoke close to a factory"
+   },
+   "text": {
+    "vi": "Xem số liệu của khoảng 1.600 nhà máy ở Mỹ, các nhà nghiên cứu thấy chất độc thải ra làm xấu không khí trong vòng khoảng 1,6 km quanh nhà máy.",
+    "en": "Looking at about 1,600 factories in the USA, researchers found that toxic emissions made the air worse within about 1.6 km of the factory."
+   }
+  },
+  {
+   "id": "village-leaves",
+   "kind": "found",
+   "title": {
+    "vi": "Cây có lọc hết khói không?",
+    "en": "Can trees clear all the smoke?"
+   },
+   "text": {
+    "vi": "Không. Ở Anh, cây trong thành phố chỉ làm bụi mịn giảm trung bình khoảng 1%. Bớt khói ngay từ nơi thải ra thì có ích hơn. Cây vẫn đáng trồng vì cho bóng mát.",
+    "en": "No. In the UK, city trees lower fine dust by only about 1% on average. Cutting smoke where it is made helps more. Trees are still worth planting for their shade."
+   }
+  },
+  {
+   "id": "village-bus",
+   "kind": "found",
+   "title": {
+    "vi": "Đi chung một xe",
+    "en": "Sharing one vehicle"
+   },
+   "text": {
+    "vi": "Một mô hình tính rằng nếu một phần tư người đi xe công cộng và đi chung ở New York đổi sang lái ô tô một mình, mỗi người đi về sẽ lâu thêm khoảng 12 phút một ngày.",
+    "en": "One model found that if a quarter of New York’s transit riders and car sharers drove alone instead, each round trip to work would take about 12 minutes longer."
+   }
+  },
+  {
+   "id": "village-roads",
+   "kind": "found",
+   "title": {
+    "vi": "Kẹt xe là bài toán khó",
+    "en": "Traffic is a hard puzzle"
+   },
+   "text": {
+    "vi": "Khi xe công cộng ở Los Angeles ngừng chạy năm 2003, thời gian chậm trên đường cao tốc tăng 47%. Nhưng một nghiên cứu khác ở Mỹ cho rằng chỉ thêm đường hay thêm xe công cộng thì khó hết kẹt xe.",
+    "en": "When public transit stopped in Los Angeles in 2003, delays on highways grew by 47%. Yet another US study concluded that adding roads or public transit alone is unlikely to end traffic jams."
+   }
+  }
+ ]
+}

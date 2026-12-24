@@ -55,6 +55,7 @@ const APPROVED = new Set(
     pin coast ground fine places
     pea garden scene
     breeder
+    green village
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels

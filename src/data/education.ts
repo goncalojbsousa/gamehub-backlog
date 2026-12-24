@@ -26,8 +26,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     music: ['g9k-music-hall', 'robot-band', 'jump-in-rhythm-to-the-hit-cat-disco'],
     // English words: hearing and finding them, then spelling them.
     language: ['g9k-english-hunt', 'my-100-first-words', 'picturewords', 'bee-english'],
-    // Real places, climates and animals on a world map (doc 106); flags of countries.
-    geography: ['g9k-earth-pin', 'kobadoo-flags', 'flags-maniac'],
+    // Real places, climates and animals on a world map (doc 106); how a village shapes its shade, air and traffic (doc 131); flags of countries.
+    geography: ['g9k-earth-pin', 'g9k-green-village', 'kobadoo-flags', 'flags-maniac'],
     // Writing programs, and how a computer finds the shortest way (the notebook of the river game).
     computing: ['g9k-command-car', 'g9k-river-detective'],
 };
