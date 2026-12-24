@@ -1,6 +1,8 @@
 import type { PlayComboGame } from './playcombo';
 
 export { idFromSlug, playPath, publicPlaySlugs } from './play-path';
+// The other light part (retired games, score order, science links): browser code imports it from own-game-rules.ts.
+export * from './own-game-rules';
 
 /**
  * An own game in the list below. `updatedOn` and `updateNote` (doc 71, kệ "Có bản
@@ -61,6 +63,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
+ * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
  * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
  */
 export const ownGames: OwnGame[] = [
@@ -481,6 +484,15 @@ export const ownGames: OwnGame[] = [
         category: 'puzzle',
     },
     {
+        id: 'g9k-orbit-launch',
+        title: 'Chip Phóng Tàu',
+        url: '/g/orbit-launch/index.html',
+        image: '/g/covers/orbit-launch.png',
+        description: 'Xoay hướng, chọn lực rồi phóng tàu cùng Chip. Lướt qua các hành tinh để mượn lực hút, như Voyager và Cassini từng làm, và tới đích với ít nhiên liệu nhất. 24 chuyến bay, mỗi ngày một bản đồ mới, hai người chơi trên một máy.',
+        searchEn: 'Gravity slingshot space puzzle, planets, astronomy, 2 player.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-time-train',
         title: 'Đoàn Tàu Thời Gian',
         url: '/g/time-train/index.html',
@@ -490,22 +502,6 @@ export const ownGames: OwnGame[] = [
         category: 'quiz',
     },
 ];
-
-/**
- * Own games taken off the shelves (17/12/2026): below the UI gate of skill
- * game9k-own-game-quality next to the top games of their genre
- * (docs/research/steel-storm-va-loc-game-tu-lam.md). They leave every list,
- * search, suggestion, daily challenge and the sitemap, but `/play/<id>` still
- * opens them, so old links, personal bests and "Thách bạn" keep working.
- * Taking one out of this set puts it back.
- */
-export const RETIRED_OWN_GAMES: ReadonlySet<string> = new Set([
-    'g9k-lat-the',
-    'g9k-cham-nhanh',
-    'g9k-xep-bi',
-    'g9k-ran-san-moi',
-    'g9k-noi-so',
-]);
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
 
@@ -561,26 +557,6 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
+    'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
 };
-
-/**
- * Real citizen-science games offered under one of our own games (rule "Không nói
- * quá", docs/quy-tac/01-san-pham.md): our game is a simple model and adds nothing
- * to research; these outside games are where players do help real science.
- * Shown on the Game9K page, never inside the game frame.
- */
-export const OWN_GAME_SCIENCE_LINKS: Readonly<Record<string, ReadonlyArray<{ name: string; url: string }>>> = {
-    'g9k-gap-chuoi': [
-        { name: 'Foldit', url: 'https://fold.it/' },
-        { name: 'Eterna', url: 'https://eternagame.org/' },
-        { name: 'Phylo', url: 'https://phylo.cs.mcgill.ca/' },
-    ],
-};
-
-/**
- * Own games where a lower score is better: the score is a time in seconds.
- * GameCuration.scoreOrder holds the same (migration 20261226090000); a lost
- * round of these games is sent without a score.
- */
-export const OWN_GAMES_LOWER_IS_BETTER: ReadonlySet<string> = new Set(['g9k-sudoku', 'g9k-do-min', 'g9k-noi-so']);

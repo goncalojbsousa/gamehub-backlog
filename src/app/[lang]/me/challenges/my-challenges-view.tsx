@@ -7,12 +7,13 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { beats } from '@/src/lib/share/compare';
 import type { MyChallenges } from '@/src/lib/share/server';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
 import { ChallengeSample, ChallengeStart } from './challenge-preview';
 
 type WithTitle<T> = T & { title: string };
 type Data = { sent: WithTitle<MyChallenges['sent'][number]>[]; taken: WithTitle<MyChallenges['taken'][number]>[]; account: boolean };
 
-export function MyChallengesView() {
+export function MyChallengesView({ games }: { games: readonly OwnGameCard[] }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -45,7 +46,7 @@ export function MyChallengesView() {
                 <div className="min-w-0">
                     {empty ? (
                         <div className="mt-6">
-                            <ChallengeStart />
+                            <ChallengeStart games={games} />
                         </div>
                     ) : null}
 
@@ -109,7 +110,7 @@ export function MyChallengesView() {
                     ) : null}
                 </div>
                 <aside className="mt-6 grid min-w-0 gap-4 lg:mt-6">
-                    {empty ? <ChallengeSample signIn={identity?.kind !== 'account'} /> : <ChallengeStart />}
+                    {empty ? <ChallengeSample signIn={identity?.kind !== 'account'} /> : <ChallengeStart games={games} />}
                 </aside>
             </div>
         </div>

@@ -6776,6 +6776,8 @@ const ar: Catalogue = {
         "Chip يبني الجسور",
     "edu.subject.physics":
         "الفيزياء",
+    "owngame.g9k-orbit-launch.title":
+        "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
 };

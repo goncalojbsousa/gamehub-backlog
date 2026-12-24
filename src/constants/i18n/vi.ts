@@ -6778,6 +6778,8 @@ const vi = {
         "Chip Bắc Cầu",
     "edu.subject.physics":
         "Vật lý",
+    "owngame.g9k-orbit-launch.title":
+        "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
 };

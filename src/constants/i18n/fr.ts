@@ -6776,6 +6776,8 @@ const fr: Catalogue = {
         "Chip bâtisseur de ponts",
     "edu.subject.physics":
         "Physique",
+    "owngame.g9k-orbit-launch.title":
+        "Chip, décollage spatial",
     "owngame.g9k-time-train.title":
         "Le train du temps",
 };

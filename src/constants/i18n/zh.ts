@@ -6776,6 +6776,8 @@ const zh: Catalogue = {
         "Chip 造桥记",
     "edu.subject.physics":
         "物理",
+    "owngame.g9k-orbit-launch.title":
+        "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
 };

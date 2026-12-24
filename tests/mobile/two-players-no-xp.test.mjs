@@ -33,6 +33,7 @@ const GAMES = {
     'music-hall/index.html': { two: { 'one song': async (g, f) => { await f.evaluate(() => HallNow.begin(3, 'duo')); await f.waitForFunction(() => HallNow.state().phase === 'run'); await f.evaluate(() => HallNow.finish()); } }, one: async (g, f) => { await f.evaluate(() => HallNow.begin(1, 'play')); await f.waitForFunction(() => HallNow.state().phase === 'run'); await f.evaluate(() => HallNow.finish()); } },
     'earth-pin/index.html': { two: { 'five places': async (g, f) => { await named(g, /^Hai người/); for (let i = 0; i < 5; i++) { for (let k = 0; k < 2; k++) { await f.evaluate((n) => EarthNow.drop([10 * n, 20 + n]), k); await press(g, '#bGo'); } await press(g, '#bNext'); } }, 'left early': async (g) => { await named(g, /^Hai người/); await press(g, '#bHome'); } }, one: async (g) => { await press(g, '.cta'); await press(g, '#bHome'); } },
     'winter-bells/index.html': { two: { 'one song': async (g) => { await press(g, '.twoB'); await press(g, '.cta'); await press(g, '#bPause'); await press(g, '.stopB'); } }, one: async (g) => { await press(g, '.cta'); await press(g, '#bPause'); await press(g, '.stopB'); } },
+    'orbit-launch/index.html': { two: { duel: async (g) => { await press(g, '.tile', 2); await press(g, '.sheet .cta'); await press(g, '#bHome'); } }, one: async (g) => { await press(g, '.start .cta'); await press(g, '#bHome'); } },
 };
 
 let server, base;

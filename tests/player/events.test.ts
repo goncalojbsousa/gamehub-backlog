@@ -115,6 +115,7 @@ test('the events page puts the live event, else the nearest one, in the spotligh
 
 test('S11 · Xe ủi tuyết is the Christmas headline game, only from the announcement to the last day', () => {
     assert.equal(X.picks[0], 'g9k-xe-ui-tuyet');
+    assert.equal(X.picks[2], 'g9k-winter-bells'); // owner, 24/12/2026
     assert.equal(X.featured?.id, X.picks[0]);
     assert.ok(ownGames.some((g) => g.id === X.featured?.id));
     assert.equal(seasonFeature('2026-12-10'), null);

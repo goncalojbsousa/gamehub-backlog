@@ -55,6 +55,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-english-hunt': 'Listen to Chip say an English word, then tap the right thing in the picture: a kitchen, a classroom, a park, a market, a bedroom and a beach. Start with single words, move on to phrases, then short sentences. With a word book and a new picture every day.',
     'g9k-earth-pin': 'Chip gives clues about a real place: the landscape, the climate, an animal that lives there. Drop your pin on the world map; the closer it is, the more points you get. 10 journeys, 50 places and one shared set of five every day. Play alone or as two on one device.',
     'g9k-bridge-builder': 'Join wood, steel and cables within a budget so Chip can drive across the river. Pulled bars turn blue and pressed bars turn orange, so you see what to strengthen. 15 levels and a notebook of real bridges.',
+    'g9k-orbit-launch': 'Turn the ship, set the power and launch with Chip. Swing past planets to borrow their gravity, as Voyager and Cassini did, and arrive on the least fuel. 24 missions, a new map every day, and a duel for two on one device.',
     'g9k-time-train': 'Chip drives the train and you put its wagons in order of time: 54 real dates from inventions, world history and the history of Viet Nam. One shared trip every day to compare scores, a long haul that gets harder as you go, or two players taking turns on one device.',
 };
 

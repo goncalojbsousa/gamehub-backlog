@@ -35,6 +35,7 @@ const PROOF: Record<string, [string, RegExp]> = {
     'g9k-winter-bells': ['public/g/winter-bells/text.js', /TWO: \['Hai người', 'Two players'\]/],
     'g9k-earth-pin': ['public/g/earth-pin/game.js', /T\('Hai người', 'Two players'\)/],
     'g9k-chip-runner': ['public/g/chip-runner/game.js', /T\('2 người cùng đội'/],
+    'g9k-orbit-launch': ['public/g/orbit-launch/text.js', /duel: \['Hai người, một máy', 'Two players, one device'\]/],
 };
 
 test('every own game promised for two has the mode in its code and says so in its description', () => {

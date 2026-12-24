@@ -6776,6 +6776,8 @@ const es: Catalogue = {
         "Chip construye puentes",
     "edu.subject.physics":
         "Física",
+    "owngame.g9k-orbit-launch.title":
+        "Chip, el despegue espacial",
     "owngame.g9k-time-train.title":
         "El tren del tiempo",
 };

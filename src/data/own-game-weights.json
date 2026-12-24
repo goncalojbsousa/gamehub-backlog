@@ -275,6 +275,12 @@
         "fps": 25,
         "slow": 7
     },
+    "g9k-orbit-launch": {
+        "kb": 119,
+        "webgl": false,
+        "fps": 31,
+        "slow": 5
+    },
     "g9k-time-train": {
         "kb": 115,
         "webgl": false,

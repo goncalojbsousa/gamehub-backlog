@@ -6776,6 +6776,8 @@ const hi: Catalogue = {
         "Chip का पुल निर्माण",
     "edu.subject.physics":
         "भौतिकी",
+    "owngame.g9k-orbit-launch.title":
+        "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
 };
