@@ -6780,6 +6780,10 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "nav.wiki":
+        "Game9K Wiki",
+    "wiki.readOn":
+        "Read on the Wiki",
     "roadmap.datesNote":
         "Dates are targets, not promises. Anything that is not here yet is marked “Coming soon”.",
     "roadmap.lineLive":

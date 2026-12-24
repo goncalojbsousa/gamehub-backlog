@@ -6780,6 +6780,10 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "nav.wiki":
+        "Game9K 위키",
+    "wiki.readOn":
+        "위키에서 읽기",
     "roadmap.datesNote":
         "날짜는 목표이지 약속이 아닙니다. 아직 없는 것에는 ‘출시 예정’이라고 표시합니다.",
     "roadmap.lineLive":

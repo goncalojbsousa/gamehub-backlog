@@ -6780,6 +6780,10 @@ const it: Catalogue = {
         "Chip, il lancio spaziale",
     "owngame.g9k-time-train.title":
         "Il treno del tempo",
+    "nav.wiki":
+        "Wiki di Game9K",
+    "wiki.readOn":
+        "Leggi sulla wiki",
     "roadmap.datesNote":
         "Le date sono obiettivi, non promesse. Ciò che non c'è ancora è segnato «In arrivo».",
     "roadmap.lineLive":
