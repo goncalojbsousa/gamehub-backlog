@@ -100,7 +100,7 @@ In Chip and the White Cell Team you are a macrophage. Chip and the Cell Patrol h
         },
     },
     gameIds: ['g9k-immune-team', 'g9k-cell-patrol', 'g9k-organ-tank', 'g9k-chip-runner'],
-    related: ['life/antibody', 'life/virus', 'life/bacteria', 'life/red-blood-cell'],
+    related: ['life/antibody', 'life/virus', 'life/bacteria', 'life/red-blood-cell', 'glossary/white-blood-cell'],
     newsSlugs: ['immune-team-guide', 'cell-patrol-guide', 'organ-tank-guide'],
     sources: [
         { title: 'NIAID (NIH), Overview of the Immune System', url: 'https://www.niaid.nih.gov/research/immune-system-overview', accessed: '2026-12-24' },

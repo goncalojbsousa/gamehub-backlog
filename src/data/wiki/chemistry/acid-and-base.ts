@@ -108,7 +108,7 @@ Chip Builds Molecules has a virtual lab bench. You drip base into acid and watch
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['chemistry/ph-scale', 'chemistry/chemical-reaction', 'chemistry/water'],
+    related: ['chemistry/ph-scale', 'chemistry/chemical-reaction', 'chemistry/water', 'glossary/ph-scale'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e, Chapter 14 Key Terms', url: 'https://openstax.org/books/chemistry-2e/pages/14-key-terms', accessed: '2026-12-24' },
