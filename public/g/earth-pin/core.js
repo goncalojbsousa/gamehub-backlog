@@ -43,12 +43,31 @@
     function free(seed) { var next = rnd(seed); return mix(D.JOURNEYS, next).slice(0, ROUND).map(function (j) { return j.list[Math.floor(next() * j.list.length)]; }); }
     function journey(id) { return D.JOURNEYS.filter(function (j) { return j.id === id; })[0] || null; }
 
-    // ─── What is kept: one small JSON object (ready for G9K.save) ───
+    // ─── What is kept: one small JSON object, through G9K.save (docs/nghiep-vu/100-ban-luu-toan-cuc.md) ───
+    /** A round half played: the pins are kept, the points are counted again from them. null when anything is not right. */
+    function resume(o, today) {
+        if (!o || typeof o !== 'object' || !Array.isArray(o.pins) || o.pins.length > ROUND || ['journey', 'day', 'free'].indexOf(o.kind) < 0) return null;
+        var j = o.kind === 'journey' ? journey(o.id) : null, deck = j ? j.list.slice() : o.kind === 'day' && o.day === today ? daily(today) : o.kind === 'free' && typeof o.seed === 'number' ? free(o.seed) : null, far = (j && j.far) || FAR, whole = function (v) { return v === 1 || v === 2 || v === 3; };
+        if (!deck || !whole(o.clues)) return null; var r = { kind: o.kind, id: j ? j.id : undefined, seed: o.seed, day: o.kind === 'day' ? today : 0, deck: deck, far: far, total: 0, marks: [], log: [], clues: o.clues, seen: o.seen === true };
+        for (var i = 0; i < o.pins.length; i++) {
+            var p = o.pins[i]; if (!Array.isArray(p) || typeof p[0] !== 'number' || typeof p[1] !== 'number' || !(Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180) || !whole(p[2])) return null;
+            var x = judge(deck[i], [p[0], p[1]], p[2], far); r.log.push({ id: deck[i], clues: p[2], res: [x] }); r.total += x.pts; r.marks.push(x.grade);
+        }
+        if (r.seen ? !r.log.length : r.log.length === ROUND) return null; r.i = r.log.length - (r.seen ? 1 : 0); return r;
+    }
+    function pack(s) { return { kind: s.kind, id: s.id, seed: s.seed, day: s.day, clues: s.clues, seen: s.phase === 'seen', pins: s.log.map(function (l) { return [Math.round(l.res[0].pin[0] * 1000) / 1000, Math.round(l.res[0].pin[1] * 1000) / 1000, l.clues]; }) }; }
+    /** One pin judged: how far, how many points. */
+    function judge(id, pin, clues, far) { var away = off(id, pin); return { pin: pin, away: away, km: km(D.PLACES[id].at, pin), pts: points(away, clues, far), grade: grade(away, far) }; }
+    /** How far the player has come, a number that only grows: stars of the journeys, then places met. */
+    function reached(s) { var o = clean(s), n = 0; D.JOURNEYS.forEach(function (j) { n += o.stars[j.id] || 0; }); return n * 100 + Object.keys(o.seen).length; }
+    /** Start over: the stars go; the best scores, the notebook and today's score stay. */
+    function again(s) { var f = clean(s); f.stars = {}; f.now = null; return f; }
     function clean(o) {
-        var s = { v: 1, plays: 0, best: {}, seen: {}, day: { n: 0, first: 0, best: 0, marks: [] } }, n = function (x, top) { return typeof x === 'number' && isFinite(x) ? Math.max(0, Math.min(top, Math.round(x))) : 0; };
+        var s = { v: 1, plays: 0, best: {}, stars: {}, now: null, seen: {}, day: { n: 0, first: 0, best: 0, marks: [] } }, n = function (x, top) { return typeof x === 'number' && isFinite(x) ? Math.max(0, Math.min(top, Math.round(x))) : 0; };
         if (!o || typeof o !== 'object' || o.v !== 1) return s;
         s.plays = n(o.plays, 1e6);
-        D.JOURNEYS.forEach(function (j) { var b = n(o.best && o.best[j.id], ROUND * FULL); if (b) s.best[j.id] = b; });
+        D.JOURNEYS.forEach(function (j) { var b = n(o.best && o.best[j.id], ROUND * FULL); if (b) s.best[j.id] = b; var k = o.stars && typeof o.stars === 'object' ? n(o.stars[j.id], 3) : stars(b); if (k) s.stars[j.id] = k; });
+        if (o.now && typeof o.now === 'object') s.now = o.now;
         D.IDS.forEach(function (id) { if (o.seen && typeof o.seen[id] === 'number') s.seen[id] = n(o.seen[id], FULL); });
         if (o.day && typeof o.day === 'object') s.day = { n: n(o.day.n, 1e6), first: n(o.day.first, ROUND * FULL), best: n(o.day.best, ROUND * FULL), marks: Array.isArray(o.day.marks) ? o.day.marks.slice(0, ROUND).map(function (m) { return n(m, 3); }) : [] };
         return s;
@@ -56,14 +75,14 @@
     /** After a whole round. The first score of the day stays: that is the one friends compare. */
     function keep(s, kind, id, total, marks, day) {
         s.plays++;
-        if (kind === 'journey') s.best[id] = Math.max(s.best[id] || 0, total);
+        if (kind === 'journey') { s.best[id] = Math.max(s.best[id] || 0, total); s.stars[id] = Math.max(s.stars[id] || 0, stars(total)); }
         if (kind === 'day') { if (s.day.n !== day) s.day = { n: day, first: total, best: total, marks: marks.slice() }; else s.day.best = Math.max(s.day.best, total); }
         return s;
     }
     function saw(s, id, pts) { s.seen[id] = Math.max(s.seen[id] || 0, pts); }
     /** The first journey without a star yet, then the one with the lowest score. */
-    function nextJourney(s) { var open = D.JOURNEYS.filter(function (j) { return !stars(s.best[j.id] || 0); }); return open[0] || D.JOURNEYS.slice().sort(function (a, b) { return s.best[a.id] - s.best[b.id]; })[0]; }
+    function nextJourney(s) { var open = D.JOURNEYS.filter(function (j) { return !s.stars[j.id]; }); return open[0] || D.JOURNEYS.slice().sort(function (a, b) { return (s.best[a.id] || 0) - (s.best[b.id] || 0); })[0]; }
 
-    var api = { ROUND: ROUND, FULL: FULL, FAR: FAR, CLUES: CLUES, km: km, way: way, off: off, points: points, grade: grade, stars: stars, dayOf: dayOf, daily: daily, free: free, journey: journey, clean: clean, keep: keep, saw: saw, nextJourney: nextJourney };
+    var api = { ROUND: ROUND, FULL: FULL, FAR: FAR, CLUES: CLUES, km: km, way: way, off: off, points: points, grade: grade, stars: stars, dayOf: dayOf, daily: daily, free: free, journey: journey, clean: clean, keep: keep, saw: saw, judge: judge, pack: pack, resume: resume, reached: reached, again: again, nextJourney: nextJourney };
     if (node) module.exports = api; else root.EarthCore = api;
 })(typeof window !== 'undefined' ? window : this);

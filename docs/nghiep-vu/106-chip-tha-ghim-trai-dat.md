@@ -1,6 +1,6 @@
 # 106 · Chip Thả Ghim Trái Đất
 
-Trạng thái (23/12/2026): xong trên nhánh `claude/earth-pin`, **chờ chủ dự án duyệt ảnh và bản đồ (mục 4)**. Có một migration, **chưa áp lên Supabase**.
+Trạng thái (23/12/2026): đã vào main (PR #376). Chủ dự án duyệt ảnh, cách ghi bản đồ và tên Denali, theo tin của phiên điều phối. Migration áp sau khi gộp.
 
 | | |
 | --- | --- |
@@ -49,7 +49,7 @@ Năm nơi là một lượt. Không có đồng hồ, không mất mạng.
 - Một lượt là một `round_start` và một `round_end` với tổng điểm, tối đa 5.000, **cao hơn là tốt hơn**. Bỏ giữa chừng thì không gửi điểm. Chơi hai người thì không gửi `round_end` (`G9K.together(true)`), nên không có XP.
 - Sao: 3 từ 4.000, 2 từ 2.800, 1 từ 1.500.
 
-## 4. Bản đồ và chủ quyền: cần chủ dự án duyệt
+## 4. Bản đồ và chủ quyền
 
 **Đã làm:**
 
@@ -60,7 +60,7 @@ Năm nơi là một lượt. Không có đồng hồ, không mất mạng.
 - Trường Sa là một nơi trong chuyến Việt Nam, ghi "Khánh Hoà, Việt Nam".
 - Không chọn địa danh ở vùng đang tranh chấp khác.
 
-**Nhờ chủ dự án quyết:**
+**Còn cần lưu ý** (chủ dự án đã duyệt như hiện trạng):
 
 1. Cần người am hiểu pháp luật về bản đồ xem trước khi ra mắt. AI không xác nhận được việc này đúng luật.
 2. Chấm đảo là chấm minh hoạ, toạ độ gần đúng, chưa đối chiếu bản đồ chính thức của Việt Nam.
@@ -81,11 +81,20 @@ Năm nơi là một lượt. Không có đồng hồ, không mất mạng.
 
 - Tìm nơi nào thì sổ trong game ghi nơi đó: tranh, tên, điều đáng nhớ. Có 50 mục, thêm 8 mẹo của Chip (`notes.js`), dưới mức 60 mục của [tài liệu 97](97-chip-goi-y-va-so-tay-hoc-tap.md).
 - Mẹo của Chip nói về xích đạo, hai cực, dải khô, núi cao, mùa ngược nhau, đảo xa, bản đồ phẳng.
-- Game đã gọi sẵn `ChipCoach` và `G9K.learn` nếu có. **Hai phần này ở PR #364.** Khi #364 vào `main`: thêm `<script src="../chip-coach.js"></script>` sau `fx.js` trong `index.html`, rồi chạy `node --import tsx tools/learn/build-notes.mts`.
+- Mục gặp được đi vào sổ của game và sổ chung ở `/me/notebook` (`src/data/learn/g9k-earth-pin.json`, sinh bằng `tools/learn/build-notes.mts`).
+- **Chip gợi ý:** khi người chơi chưa thả ghim sau 30 giây, hoặc 7 giây nếu hai nơi trước đều lệch xa. Chip hỏi một câu theo loại nơi, ví dụ "Tháng Bảy mà là mùa đông. Vậy nơi này ở phía bắc hay phía nam xích đạo?". Chip không nói tên nơi. Tab "Chip mách" giữ các mẹo và có nút tắt gợi ý.
 
-## 6. Lưu tiến trình
+## 6. Bản lưu
 
-Một đối tượng JSON dưới 2,5 kB ở khoá `g9k_earth_pin_v1`: `{ v, plays, best, seen, day }`. Chỉ đọc và ghi ở một chỗ trong `game.js` (`kept`, `save`), để nối `G9K.save`/`G9K.load` khi có. `EarthCore.clean` nhận mọi dữ liệu hỏng mà không lỗi.
+Qua `G9K.load()` và `G9K.save()` ([tài liệu 100](100-ban-luu-toan-cuc.md)). Khoá cũ `g9k_earth_pin_v1` được nhận vào một lần.
+
+- **Lưu gì:** sao và điểm cao nhất từng chuyến, các nơi đã tới, điểm đề hôm nay, và lượt đang chơi dở (`now`). Dưới 3 kB.
+- **Mở lại game** là vào đúng nơi đang chơi: đúng manh mối đã xin, hoặc đúng màn đáp án vừa xem. Điểm được tính lại từ toạ độ các ghim bằng chính luật chơi, không tin con số trong bản lưu. Dữ liệu sai thì bỏ phần dở, giữ phần còn lại.
+- Đề hôm nay chơi dở thì phải chơi tiếp, không bắt đầu lại được, để điểm lần đầu là điểm thật. Sang ngày mới thì phần dở của đề cũ bị bỏ.
+- Ván hai người trên một máy không lưu giữa chừng.
+- **`progress`:** tổng số sao × 100 + số nơi đã tới.
+- **Lượt chơi:** mở lại lượt dở thì `round_start` ở thao tác đầu tiên, không phải lúc mở trang.
+- **Chơi lại từ đầu** ở màn chờ: hỏi lại một lần, xoá sao và lượt dở, giữ điểm cao nhất và sổ. Bấm "Mở lại bản trước đó" để lấy lại.
 
 ## 7. Cổng 2: giao diện
 
@@ -116,8 +125,6 @@ Một đối tượng JSON dưới 2,5 kB ở khoá `g9k_earth_pin_v1`: `{ v, pl
 
 ## 9. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và mục 4.
-2. Nối sổ chung và Chip gợi ý khi #364 vào `main`.
-3. Tiến sĩ xem 106b. Một số chi tiết cảnh vật chưa có nguồn, đã ghi trong đó.
-4. Trẻ em thật chơi thử, xem chuyến đầu có quá khó không.
-5. Áp migration sau khi gộp.
+1. Người am hiểu pháp luật về bản đồ xem mục 4.
+2. Tiến sĩ xem 106b. Một số chi tiết cảnh vật chưa có nguồn, đã ghi trong đó.
+3. Trẻ em thật chơi thử, xem chuyến đầu có quá khó không.
