@@ -39,7 +39,7 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: pinning
             page.on('pageerror', (e) => errors.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(BASE)) outside.push(r.url()); });
             await page.exposeFunction('__round', (x) => rounds.push(x));
             await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
-            await page.goto(BASE + '/g/earth-pin/index.html', { waitUntil: 'load' }); await layoutOk(page, 'home'); assert.deepEqual(rounds, []);
+            await page.goto(BASE + '/g/earth-pin/index.html', { waitUntil: 'load' }); await page.waitForFunction(() => window.EarthNow); await layoutOk(page, 'home'); assert.deepEqual(rounds, []);
             await page.locator('.cta').click(); await layoutOk(page, 'first place'); assert.deepEqual(rounds, ['start']); assert.ok(await page.locator('#bGo').isDisabled());
             let [x, y] = await free(page), before = await page.evaluate(() => EarthNow.map.view().x);
             await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x - 60, y, { steps: 6 }); await page.mouse.up();
@@ -62,5 +62,24 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: pinning
             await page.evaluate(() => EarthNow.play('day')); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); assert.ok(await page.evaluate(() => EarthNow.state().pin), 'the keyboard drops a pin'); await page.locator('#bHome').click(); assert.deepEqual(rounds.slice(4), ['start', 'end:undefined']);
             assert.deepEqual(errors, []); assert.deepEqual(outside, []); await ctx.close();
         }));
+    } finally { await browser.close(); }
+});
+
+for (const engine of ENGINES) for (const size of [SIZES[0], SIZES[5]]) test(`${engine}: the round comes back where it was, Chip helps when stuck, and starting over can be undone, on the ${size.name}`, async () => {
+    const browser = await launch(engine);
+    try {
+        const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale: 'vi-VN' }), page = await ctx.newPage(), errors = [], rounds = []; page.on('pageerror', (e) => errors.push(e.message)); await page.exposeFunction('__round', (x) => rounds.push(x));
+        await page.addInitScript(() => { let k; Object.defineProperty(window, 'G9K', { configurable: true, get: () => k, set: (v) => { const a = v.roundStart, b = v.roundEnd; v.roundStart = function () { __round('start'); return a.apply(this, arguments); }; v.roundEnd = function (n) { __round('end:' + n); return b.apply(this, arguments); }; k = v; } }); });
+        const open = async () => { await page.goto(BASE + '/g/earth-pin/index.html', { waitUntil: 'load' }); await page.waitForFunction(() => window.EarthNow); };
+        await open(); await page.evaluate(() => EarthNow.play('journey', 'africa')); for (let i = 0; i < 3; i++) { await page.evaluate(() => EarthNow.drop([60, -120])); await page.locator('#bGo').click(); if (i < 2) await page.locator('#bNext').click(); }
+        const was = await page.evaluate(() => { const s = EarthNow.state(); return [s.i, s.phase, s.total, s.log.length]; }); assert.deepEqual([was[0], was[1], was[3]], [2, 'seen', 3]);
+        rounds.length = 0; await open(); assert.deepEqual(await page.evaluate(() => { const s = EarthNow.state(); return [s.i, s.phase, s.total, s.log.length]; }), was, 'the same answer is on the screen'); assert.deepEqual(rounds, [], 'opening the page is not a round'); await layoutOk(page, 'answer, opened again'); assert.equal(await page.locator('.pin').count(), 2);
+        await page.locator('#bNext').click(); assert.deepEqual(rounds, ['start']); await page.locator('#bClue').click(); await open(); assert.deepEqual(await page.evaluate(() => { const s = EarthNow.state(); return [s.i, s.phase, s.clues]; }), [3, 'look', 2], 'the clue asked for is still there');
+        await page.evaluate(() => EarthNow.coach.step(31)); await page.locator('#coach .g9kh').waitFor(); await layoutOk(page, 'Chip helps'); await page.locator('#coach .g9kh-say').click(); await page.locator('.entry').waitFor(); await layoutOk(page, 'Chip’s tips'); await page.locator('.head .round').click(); assert.equal(await page.evaluate(() => EarthNow.state().i), 3);
+        rounds.length = 0; await page.locator('#bHome').click(); assert.match(await page.locator('.sheet .cta').innerText(), /Chơi tiếp[\s\S]*Châu Phi nắng gió, nơi 4\/5/); await layoutOk(page, 'home, half way'); await page.locator('.sheet .cta').click();
+        for (let i = 0; i < 2; i++) { await page.evaluate(() => { const s = EarthNow.state(); EarthNow.drop(EarthPlaces.PLACES[s.deck[s.i]].at); }); await page.locator('#bGo').click(); await page.locator('#bNext').click(); } assert.deepEqual(rounds, ['start', `end:${was[2] + 1900}`], 'one round, one score');
+        await page.locator('.sheet .plain').last().click(); const stars = await page.evaluate(() => EarthNow.kept().stars.africa || 0); assert.ok(stars > 0); await page.locator('.b-restart').click(); await layoutOk(page, 'start over?'); await page.locator('.x-restart').click();
+        assert.deepEqual(await page.evaluate(() => [EarthNow.kept().stars, Object.keys(EarthNow.kept().seen).length]), [{}, 5]); await layoutOk(page, 'started over'); await page.locator('.b-restore').click(); await page.waitForFunction((n) => EarthNow.kept().stars.africa === n, stars);
+        assert.deepEqual(errors, []); await ctx.close();
     } finally { await browser.close(); }
 });

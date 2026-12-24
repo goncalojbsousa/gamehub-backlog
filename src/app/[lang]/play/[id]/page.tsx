@@ -1,4 +1,4 @@
-import { playPath } from '@/src/data/own-games';
+import { isOwnGame, playPath } from '@/src/data/own-games';
 import { inLocale } from '@/src/data/own-games-en';
 import { gameJsonLd } from '@/src/lib/catalog/jsonld';
 import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
@@ -29,7 +29,7 @@ import { JamAwardBadge } from '@/src/components/jams/award-badge';
 import { KnowledgeBadge } from '@/src/components/expert/knowledge-badge';
 import { GameVoice, GameVoiceStrip } from '@/src/components/game-voice/game-voice';
 import { GameDevlog } from '@/src/components/play/game-devlog';
-import { idsFromPlayParam, playHref } from '@/src/components/play/play-extras';
+import { idsFromPlayParam, OWN_GAME_PLAY, playHref } from '@/src/components/play/play-extras';
 import { bySimilarity } from './similar';
 import { scoreGames } from '@/src/lib/leaderboard/server';
 import { DEFAULT_OG_IMAGE, langParam, pageMeta, pageText } from '@/src/lib/seo/meta';
@@ -172,6 +172,8 @@ export default async function PlayGamePage({ params }: PageProps) {
             />
             <PlayGameFrame
                 game={told}
+                own={isOwnGame(game.id)}
+                ownControls={OWN_GAME_PLAY[game.id]?.controls ?? null}
                 suggestions={suggestions}
                 more={more}
                 credit={credit}

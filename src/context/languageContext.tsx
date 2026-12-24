@@ -126,7 +126,8 @@ export const LanguageProvider: React.FC<{ locale: LocaleCode; children: React.Re
             record?.(key);
             const template = strings[key] ?? viStrings[key];
             if (template === undefined) {
-                missing(key);
+                // An own game's name is not in the page's strings on purpose: gameTitle() shows the game's `title`.
+                if (!key.startsWith('owngame.')) missing(key);
                 return '';
             }
             if (!params) return template;

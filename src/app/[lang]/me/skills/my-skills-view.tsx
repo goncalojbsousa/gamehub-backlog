@@ -15,7 +15,8 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { authHeaders } from '@/src/lib/player/sync';
 import { SKILL_PLAN_TERMS, recentWeeks, type SkillReport, type SkillSeries } from '@/src/lib/player/skillMeta';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
 import { SKILL_START_GAME } from '@/src/data/own-game-picks';
 import type { TranslationKey } from '@/src/constants/translations';
 
@@ -23,11 +24,11 @@ import type { TranslationKey } from '@/src/constants/translations';
  * S13 · One game per skill to start from, so an empty chart is one tap from
  * its first point: Game9K's own games on the shelves (they report every round;
  * retired ones are not offered). Skills with no such game go to the finder's
- * plan for that skill.
+ * plan for that skill. `games` holds them, from the server (ownGameCards).
  */
 const SKILL_GAME = SKILL_START_GAME;
-const startOf = (skill: SkillSeries['skill']) => {
-    const game = ownGames.find((g) => g.id === SKILL_GAME[skill]);
+const startOf = (skill: SkillSeries['skill'], games: readonly OwnGameCard[]) => {
+    const game = games.find((g) => g.id === SKILL_GAME[skill]);
     return game ? { href: playPath(game.id), game: game.title } : { href: `/search?term=${encodeURIComponent(SKILL_PLAN_TERMS[skill])}`, game: null };
 };
 
@@ -47,7 +48,7 @@ const emptyReport = (): SkillReport => {
     };
 };
 
-export function MySkillsView() {
+export function MySkillsView({ games }: { games: readonly OwnGameCard[] }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -97,10 +98,10 @@ export function MySkillsView() {
                 <div className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
                     <p className="text-sm text-color_text">{t('skills.empty')}</p>
                     <Link
-                        href={startOf('MEMORY').href}
+                        href={startOf('MEMORY', games).href}
                         className="mt-3 inline-flex min-h-11 shrink-0 items-center rounded-full bg-color_accent px-5 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent sm:mt-0 dark:text-background"
                     >
-                        ▶ {t('s13.play', { game: startOf('MEMORY').game ?? '' })}
+                        ▶ {t('s13.play', { game: startOf('MEMORY', games).game ?? '' })}
                     </Link>
                 </div>
             ) : null}
@@ -137,7 +138,7 @@ export function MySkillsView() {
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {(report ?? emptyReport()).skills.map((s) => (
                     <li key={s.skill}>
-                        <SkillCard series={s} weeks={(report ?? emptyReport()).weeks} name={skillName(s.skill)} shortDate={shortDate} loading={load.state === 'loading'} />
+                        <SkillCard games={games} series={s} weeks={(report ?? emptyReport()).weeks} name={skillName(s.skill)} shortDate={shortDate} loading={load.state === 'loading'} />
                     </li>
                 ))}
             </ul>
@@ -180,12 +181,14 @@ const H = 120;
 const PAD = { top: 8, right: 8, bottom: 20, left: 26 };
 
 function SkillCard({
+    games,
     series,
     weeks,
     name,
     shortDate,
     loading,
 }: {
+    games: readonly OwnGameCard[];
     series: SkillSeries;
     weeks: string[];
     name: string;
@@ -285,15 +288,15 @@ function SkillCard({
                     </div>
                 ) : null}
             </div>
-            {series.latest == null && !loading ? <SkillStart skill={series.skill} name={name} /> : null}
+            {series.latest == null && !loading ? <SkillStart skill={series.skill} name={name} games={games} /> : null}
         </figure>
     );
 }
 
 /** S13 · Under a chart with no score yet: the game that gives it its first point. */
-function SkillStart({ skill, name }: { skill: SkillSeries['skill']; name: string }) {
+function SkillStart({ skill, name, games }: { skill: SkillSeries['skill']; name: string; games: readonly OwnGameCard[] }) {
     const { t } = useLanguage();
-    const start = startOf(skill);
+    const start = startOf(skill, games);
     return (
         <Link
             href={start.href}
