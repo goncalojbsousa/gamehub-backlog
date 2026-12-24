@@ -24,6 +24,7 @@ Thay vì xếp bốn lần “đi tới, rẽ phải”, bạn viết “lặp 4
 
 Instead of placing “forward, turn right” four times, you write “repeat 4 times: forward, turn right” and the rover drives a square.
 `,
+            infobox: { 'Also called': 'programming loop' },
         },
     },
     gameIds: ['g9k-command-car'],
@@ -31,5 +32,6 @@ Instead of placing “forward, turn right” four times, you write “repeat 4 t
     sources: [
         { title: 'Code.org CS Principles: Vocabulary', url: 'https://curriculum.code.org/csp-19/vocab/', accessed: '2026-12-24' },
     ],
+    commonTitle: ['vi', 'en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

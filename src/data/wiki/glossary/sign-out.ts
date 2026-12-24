@@ -27,5 +27,6 @@ You play on your best friend’s computer. Before going home you press “Sign o
     },
     related: ['glossary/password', 'glossary/cookie', 'glossary/saved-progress'],
     sources: [],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

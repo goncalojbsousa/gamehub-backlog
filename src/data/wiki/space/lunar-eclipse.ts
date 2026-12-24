@@ -93,7 +93,7 @@ Lunar eclipses are listed in [Sky appointments](/events#astro), with a 3D scene 
             },
         },
     },
-    related: ['space/solar-eclipse', 'space/moon', 'space/earth'],
+    related: ['space/solar-eclipse', 'space/moon', 'space/earth', 'glossary/orbit'],
     sources: [
         { title: 'NASA · Eclipses and the Moon', url: 'https://science.nasa.gov/moon/eclipses/', accessed: '2026-12-24' },
         { title: 'NASA · Types of Eclipses', url: 'https://science.nasa.gov/eclipses/types/', accessed: '2026-12-24' },

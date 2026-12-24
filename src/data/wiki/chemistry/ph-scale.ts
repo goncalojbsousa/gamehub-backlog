@@ -112,7 +112,7 @@ Chip Builds Molecules has a pH ruler with everyday things on it. In Chip's Tummy
         },
     },
     gameIds: ['g9k-molecule-lab', 'g9k-meal-journey'],
-    related: ['chemistry/acid-and-base', 'chemistry/water-molecule', 'life/enzyme', 'life/digestive-system'],
+    related: ['chemistry/acid-and-base', 'chemistry/water-molecule', 'life/enzyme', 'life/digestive-system', 'glossary/ph-scale'],
     newsSlugs: ['molecule-lab-guide', 'meal-journey-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e, 14.2 pH and pOH', url: 'https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh', accessed: '2026-12-24' },

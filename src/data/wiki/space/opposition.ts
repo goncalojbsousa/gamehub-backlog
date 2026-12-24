@@ -87,7 +87,7 @@ Oppositions are big events in [Sky appointments](/events#astro). On the [Solar S
             },
         },
     },
-    related: ['space/mars', 'space/planet-parade', 'space/orbit', 'space/jupiter'],
+    related: ['space/mars', 'space/planet-parade', 'space/orbit', 'space/jupiter', 'glossary/opposition'],
     sources: [
         { title: 'NASA NSSDCA · Mars Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html', accessed: '2026-12-24' },
         { title: 'NASA NSSDCA · Jupiter Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html', accessed: '2026-12-24' },
