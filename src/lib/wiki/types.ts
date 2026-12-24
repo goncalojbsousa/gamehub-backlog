@@ -12,6 +12,17 @@ export interface WikiSource {
     accessed: string;
 }
 
+/** One question of the small quiz under a page. Nothing is graded or kept: the reader tries until it is right. */
+export interface WikiQuestion {
+    ask: string;
+    /** Three or four different answers, in the order they are shown. */
+    options: string[];
+    /** Index of the right one in `options`. */
+    answer: number;
+    /** Chip's short reason, shown once the right one is found. */
+    why: string;
+}
+
 export interface WikiText {
     title: string;
     /** One sentence, at most 160 characters: also the meta description. */
@@ -20,6 +31,8 @@ export interface WikiText {
     body: string;
     /** Label shown -> value, both in this text's language. */
     infobox?: Record<string, string>;
+    /** Optional questions about this page, asked under its text when the reader wants them. */
+    quiz?: WikiQuestion[];
 }
 
 export interface WikiPage {

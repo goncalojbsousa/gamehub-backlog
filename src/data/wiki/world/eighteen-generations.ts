@@ -84,6 +84,18 @@ Tên Hán Việt xưa lấy họ nội làm gốc. Nhưng mỗi người đều 
 Bạn có 2 cha mẹ, 4 ông bà, 8 cụ và 16 kị. Lên mỗi đời, số người lại gấp đôi. Chỉ cần nhớ thêm một tên gọi hay nghe thêm một câu chuyện, ta đã hiểu và thương nhà mình thêm một chút.
 `,
             infobox: { 'Chữ Hán': '祖宗十八代 (tổ tông thập bát đại)', 'Cách hiểu phổ biến': '9 đời trên + 9 đời dưới', 'Đời xa nhất phía trên': 'Tị tổ 鼻祖', 'Đời xa nhất phía dưới': 'Nhĩ tôn 耳孫' },
+            quiz: [
+                { ask: 'Cha mẹ của ông bà gọi là gì?', options: ['cháu', 'cụ, hay cố', 'chắt', 'kị, hay sơ'], answer: 1, why: 'Miền Bắc gọi là cụ, miền Nam gọi là ông cố, bà cố.' },
+                { ask: 'Ở miền Nam, ông sơ là ai?', options: ['Cha của ông cố', 'Cha của ông nội', 'Anh của ông nội'], answer: 0, why: 'Ông sơ ở miền Nam chính là kị ở miền Bắc, đời thứ tư phía trên.' },
+                { ask: 'Con của cháu mình gọi là gì?', options: ['chít', 'chút', 'chắt', 'cụ'], answer: 2, why: 'Con, cháu, rồi tới chắt.' },
+                { ask: '"Cao tổ" là tên Hán Việt của đời nào?', options: ['ông, bà', 'cụ, hay cố', 'cha, mẹ', 'kị, hay sơ'], answer: 3, why: 'Cao tổ là đời +4. Cụ (cố) là tằng tổ, đời +3.' },
+                { ask: 'Đời ngay phía trên cao tổ tên là gì?', options: ['thiên tổ', 'tị tổ', 'tằng tổ'], answer: 0, why: 'Thiên tổ là đời +5, cha mẹ của cao tổ.' },
+                { ask: 'Tên nào đứng xa nhất phía trên trong 18 đời?', options: ['viễn tổ', 'thái tổ', 'tị tổ', 'liệt tổ'], answer: 2, why: 'Tị tổ là đời +9. Chữ "tị" nghĩa là cái mũi, và cũng có nghĩa là bắt đầu.' },
+                { ask: 'Huyền tôn là con của ai?', options: ['Con của cháu', 'Con của chắt', 'Con của con'], answer: 1, why: 'Huyền tôn là đời −4. Ngày thường hay gọi là chút, có nơi gọi là chít.' },
+                { ask: 'Tên nào đứng xa nhất phía dưới trong 18 đời?', options: ['vân tôn', 'lai tôn', 'côn tôn', 'nhĩ tôn'], answer: 3, why: 'Danh sách 18 đời xếp nhĩ tôn ở đời −9.' },
+                { ask: 'Theo cách hiểu phổ biến, 18 đời gồm những đời nào?', options: ['18 đời phía dưới mình', '9 đời trên và 9 đời dưới', '8 đời trên, mình và 9 đời dưới'], answer: 1, why: 'Mình đứng giữa và không tính vào 18 đời. Cũng có người hiểu là 18 đời đếm ngược lên.' },
+                { ask: 'Mỗi người có bao nhiêu ông bà, tính cả họ nội và họ ngoại?', options: ['4', '2', '8'], answer: 0, why: 'Hai ông bà nội và hai ông bà ngoại. Bên nào cũng là nhà mình.' },
+            ],
         },
         en: {
             title: 'Eighteen generations',
@@ -163,6 +175,18 @@ The old Sino-Vietnamese names were built around the father's side. But everyone 
 You have 2 parents, 4 grandparents, 8 great-grandparents and 16 great-great-grandparents. Each step up doubles the number. Learn one more name, or listen to one more story, and you know and love your family a little better.
 `,
             infobox: { 'In Chinese characters': '祖宗十八代', 'Common meaning': '9 generations above + 9 below', 'Farthest above': 'tị tổ 鼻祖', 'Farthest below': 'nhĩ tôn 耳孫' },
+            quiz: [
+                { ask: 'What are your grandparents\' parents called in Vietnamese?', options: ['cháu', 'cụ or cố', 'chắt', 'kị or sơ'], answer: 1, why: 'People in the North say cụ. In the South it is ông cố and bà cố.' },
+                { ask: 'In the South, who is ông sơ?', options: ['The father of ông cố', 'The father of your parent', 'Your grandfather\'s brother'], answer: 0, why: 'Ông sơ in the South is kị in the North: four steps above you.' },
+                { ask: 'What is your grandchild\'s child called in Vietnamese?', options: ['chít', 'chút', 'chắt', 'cụ'], answer: 2, why: 'Con, cháu, and then chắt.' },
+                { ask: 'Which generation has the old name "cao tổ"?', options: ['Grandparents', 'Great-grandparents', 'Parents', 'Great-great-grandparents'], answer: 3, why: 'Cao tổ is step +4. Great-grandparents are tằng tổ, step +3.' },
+                { ask: 'What is the generation just above cao tổ called?', options: ['thiên tổ', 'tị tổ', 'tằng tổ'], answer: 0, why: 'Thiên tổ is step +5, the parents of cao tổ.' },
+                { ask: 'Which name is farthest above you among the eighteen?', options: ['viễn tổ', 'thái tổ', 'tị tổ', 'liệt tổ'], answer: 2, why: 'Tị tổ is step +9. The character means "nose", and also "beginning".' },
+                { ask: 'Whose child is a huyền tôn?', options: ['Your grandchild\'s child', 'Your great-grandchild\'s child', 'Your child\'s child'], answer: 1, why: 'Huyền tôn is step −4, a great-great-grandchild. The everyday word is usually chút.' },
+                { ask: 'Which name is farthest below you among the eighteen?', options: ['vân tôn', 'lai tôn', 'côn tôn', 'nhĩ tôn'], answer: 3, why: 'The list of eighteen puts nhĩ tôn at step −9.' },
+                { ask: 'In the common reading, which eighteen generations are meant?', options: ['18 below you', '9 above and 9 below', '8 above, you and 9 below'], answer: 1, why: 'You stand in the middle and are not counted. Some people do count eighteen straight up.' },
+                { ask: 'How many grandparents does everyone have, counting both sides?', options: ['4', '2', '8'], answer: 0, why: 'Two on your father\'s side and two on your mother\'s. Both sides are your family.' },
+            ],
         },
     },
     related: ['glossary/great-great-grandparent', 'glossary/great-great-grandchild', 'glossary/nine-kindreds'],

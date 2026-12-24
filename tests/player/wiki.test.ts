@@ -16,7 +16,7 @@ import type { WikiPage, WikiText } from '../../src/lib/wiki/types';
 const ROOT = path.resolve(__dirname, '../..');
 const DATA = path.join(ROOT, 'src/data/wiki');
 const texts = (p: WikiPage): WikiText[] => [p.text.vi, ...(p.text.en ? [p.text.en] : [])];
-const words = (t: WikiText): string => [t.title, t.summary, t.body, ...Object.entries(t.infobox ?? {}).flat()].join('\n');
+const words = (t: WikiText): string => [t.title, t.summary, t.body, ...Object.entries(t.infobox ?? {}).flat(), ...(t.quiz ?? []).flatMap((q) => [q.ask, ...q.options, q.why])].join('\n');
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 test('every file is a page; its folder and name are its category and slug', () => {
@@ -101,6 +101,25 @@ test('the content rules hold (docs/quy-tac/02)', () => {
             for (const banned of [exact, any, sites]) assert.doesNotMatch(words(t), banned, `${wikiKey(p)} (${t.title})`);
         }
     }
+});
+
+test('"Chip đố bạn": every question has one right answer and a reason; nothing is graded, timed, saved or sent', () => {
+    for (const p of WIKI) {
+        for (const t of texts(p)) {
+            for (const q of t.quiz ?? []) {
+                const at = `${wikiKey(p)}: ${q.ask}`;
+                assert.ok(q.ask.trim() && q.why.trim(), at);
+                assert.ok(q.options.length >= 3 && q.options.length <= 4 && new Set(q.options).size === q.options.length, at);
+                assert.ok(Number.isInteger(q.answer) && q.options[q.answer], at);
+            }
+            // The right one does not always stand in the same place.
+            if (t.quiz && t.quiz.length > 3) assert.ok(new Set(t.quiz.map((q) => q.answer)).size >= 3, wikiKey(p));
+        }
+    }
+    const { vi, en } = findWiki('world', 'eighteen-generations')!.text;
+    assert.equal(vi.quiz?.length, 10);
+    assert.deepEqual(en?.quiz?.map((q) => q.answer), vi.quiz?.map((q) => q.answer), 'the same questions in both languages');
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/components/wiki/wiki-quiz.tsx'), 'utf8'), /fetch\(|\/api\/|localStorage|setTimeout|setInterval|Math\.random|<input/);
 });
 
 test('Markdown: headings, nested lists, tables, quotes and links; HTML and odd schemes stay text', () => {
