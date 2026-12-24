@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.CONNECTOR_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -53,7 +54,7 @@ for (const engine of ENGINES) for (const size of SIZES) {
         await buttons.first().click();
         await page.waitForFunction(() => document.querySelectorAll('[data-testid=connections] li button').length === 2);
         assert.deepEqual(calls, [`DELETE ${grant(1, 0).id}`]);
-        assert.deepEqual(errors, []);
+        assert.deepEqual(uncaught(errors), []);
     });
 
     on('connections: a guest is asked to sign in and comes back; a player sees "Sắp mở"', async (browser) => {
@@ -74,20 +75,21 @@ for (const engine of ENGINES) for (const size of SIZES) {
         assert.equal(await page.getByTestId('connector-consent').count(), 0);
         await fits('again');
         await shot('again');
-        assert.deepEqual(errors, []);
+        assert.deepEqual(uncaught(errors), []);
     });
 
     on('the guide: closed says so, the address is there, 12 languages fit', async (browser) => {
         const { page, errors, fits, shot } = await open(browser, size, null);
         for (const lang of LANGS) {
-            await page.goto(`${BASE}${lang}/connect/claude`, { waitUntil: 'load' });
+            // Let each page finish: WebKit reports a file cut short by the next page as an error of the page.
+            await page.goto(`${BASE}${lang}/connect/claude`, { waitUntil: 'networkidle' });
             await page.getByTestId('connector-state').waitFor();
             assert.match(await page.locator('code').innerText(), /\/api\/mcp$/);
             assert.match(await page.locator('meta[name=robots]').first().getAttribute('content'), /noindex/);
             await fits(lang || 'vi');
             if (!lang || lang === '/ar') await shot(`guide${lang.replace('/', '-')}`);
         }
-        assert.deepEqual(errors, []);
+        assert.deepEqual(uncaught(errors), []);
     });
 }
 
