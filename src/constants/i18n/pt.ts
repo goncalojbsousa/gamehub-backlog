@@ -6780,6 +6780,10 @@ const pt: Catalogue = {
         "Chip, o lançamento espacial",
     "owngame.g9k-time-train.title":
         "O trem do tempo",
+    "nav.wiki":
+        "Wiki do Game9K",
+    "wiki.readOn":
+        "Ler na wiki",
 };
 
 export default pt;

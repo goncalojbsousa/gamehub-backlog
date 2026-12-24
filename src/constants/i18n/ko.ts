@@ -6780,6 +6780,10 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "nav.wiki":
+        "Game9K 위키",
+    "wiki.readOn":
+        "위키에서 읽기",
 };
 
 export default ko;
