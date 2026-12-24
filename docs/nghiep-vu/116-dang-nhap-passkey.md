@@ -1,6 +1,6 @@
 # 116 · Đăng nhập bằng passkey cho cha mẹ và người lớn
 
-Ngày 24/12/2026. Trạng thái: chủ dự án **đã duyệt phương án** (24/12/2026, phiên điều phối chuyển lời). SQL được duyệt riêng; migration **chưa áp** lên Supabase.
+Ngày 24/12/2026. Trạng thái: chủ dự án **đã duyệt phương án** (24/12/2026, phiên điều phối chuyển lời). SQL được duyệt riêng; migration **đã áp** lên Supabase và đã ghi vào `_prisma_migrations`. Passkey **đang chạy trên game9k.com** (theo phiên điều phối, 24/12/2026); chưa ai thử trên iPhone hay Android thật (mục 8).
 
 ## 1. Tóm tắt
 
