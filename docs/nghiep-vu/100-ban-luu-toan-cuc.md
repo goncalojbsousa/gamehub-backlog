@@ -155,6 +155,7 @@ Công sức chỉ tính phần bản lưu: **S** là đổi chỗ ghi và thêm 
 | `river-detective` | màn | sao từng vụ, vụ đang giải dở | tổng sao | **đã xong** (còn Chip gợi ý và sổ học tập) | — |
 | `command-car` | màn | sao từng màn, chương trình đang ghép dở | tổng sao | **đã xong** (cả Chip gợi ý và sổ học tập) | — |
 | `earth-pin` | màn | sao từng chuyến, nơi đã tới, lượt đang dở | sao × 100 + số nơi | **đã xong**, cả Chip gợi ý và sổ | — |
+| `time-train` | màn, đường dài | sao từng ga, kỷ lục, toa đã gặp, chuyến đang dở | sao × 100 + số toa | **đã xong**, cả Chip gợi ý và sổ | — |
 | `leaf-cell` | idle, nhiều lần phân chia | cả tế bào, sổ | lần chia × 100 + sao | localStorage | S |
 | `carbon-chain` | idle, nhiều mẻ | cả mẻ, sổ | mẻ × 100 + sao | localStorage | S |
 | `meal-journey` | nhiều chuyến | chuyến đang đi, sổ | chuyến × 100 + sao | localStorage | S |
