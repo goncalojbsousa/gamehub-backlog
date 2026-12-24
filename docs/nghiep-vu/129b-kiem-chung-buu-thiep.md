@@ -6,7 +6,7 @@ Ngày: 24/12/2026. Đối chiếu mục 2.2 của [tài liệu 129](129-buu-thie
 | --- | --- |
 | Khớp | 26 |
 | Đã sửa cho khớp nguồn | 4 (câu 4c, 6b, 6c, 9c) |
-| **Chưa kiểm chứng** | **2** (câu 8a, 8b) |
+| **Đã đổi câu, còn thiếu nguồn gốc chính thức** | **2** (câu 8a, 8b) |
 
 "Khớp" nghĩa là đã mở văn bản gốc và đọc đúng đoạn nói điều đó. Cột "Nguồn nói gì" là lời diễn đạt lại, không chép nguyên văn.
 
@@ -33,8 +33,8 @@ Ngày: 24/12/2026. Đối chiếu mục 2.2 của [tài liệu 129](129-buu-thie
 | 6c. Hang Sơn Đoòng | **Đã sửa** | UNESCO viết "được cho là" có lối hang lớn nhất thế giới về đường kính và độ liền mạch, không khẳng định | Như trên |
 | 7a. Vòng di cư khoảng 1.000 km | Khớp | Đàn thú đi một vòng dài 1.000 km mỗi năm qua Kenya và Tanzania | [UNESCO, WHC-12/36.COM/8E](https://whc.unesco.org/archive/2012/whc12-36com-8Ee.pdf) |
 | 7b. Tìm cỏ và nước | Khớp | Di cư để tìm đồng cỏ và nước | Như trên |
-| 8a. Khoảng 60% là đá vôi | **Chưa kiểm chứng** | Trang UNESCO đòi xác minh người dùng; trang của công viên không mở được | — |
-| 8b. Hoá thạch san hô, bọ ba thuỳ, huệ biển | **Chưa kiểm chứng** | Như trên | — |
+| 8a. Phần lớn là núi đá vôi | **Đã đổi câu, thiếu nguồn gốc** | Câu cũ ghi 60%. Các kết quả tìm kiếm ghi từ 60% tới trên 90%, nên đổi thành "phần lớn". Chưa mở được trang gốc: UNESCO đòi xác minh người dùng, trang của công viên không mở được. | — |
+| 8b. Nhiều hoá thạch rất cổ | **Đã đổi câu, thiếu nguồn gốc** | Câu cũ nêu san hô, bọ ba thuỳ, huệ biển; bỏ tên loài vì chưa kiểm được. Phiên điều phối đọc được trên báo VietNamNet: nhiều mẫu hoá thạch 400–600 triệu năm tuổi. | [VietNamNet](https://vietnamnet.vn/nhung-cao-nguyen-dep-me-hon-o-viet-nam-357891.html) (báo, không phải nguồn chính thức; phiên này chưa mở) |
 | 8c. Công viên địa chất toàn cầu đầu tiên của Việt Nam | Khớp | Danh sách bốn công viên của Việt Nam, Đồng Văn sớm nhất (2010). "Đầu tiên" là suy ra từ danh sách này. | [Bộ VHTTDL 11/2025](https://bvhttdl.gov.vn/tiem-nang-lon-cho-du-lich-vung-nui-20251105093449557.htm) |
 | 9a. Khoảng 6 triệu năm | Khớp | Sông Colorado định dòng qua hẻm khoảng 6 triệu năm trước; trang hỏi đáp ghi 5–6 triệu năm | [NPS, số liệu](https://www.nps.gov/grca/learn/management/statistics.htm), [NPS, hỏi đáp](https://www.nps.gov/grca/faqs.htm) |
 | 9b. Sâu khoảng 1,6 km | Khớp | Độ sâu trung bình 1 dặm | NPS, số liệu |
@@ -68,7 +68,7 @@ Vịnh Hạ Long – Cát Bà giữ tên Quảng Ninh và Hải Phòng.
 
 ## 4. Việc cho người đọc lại
 
-1. **Mở trang [UNESCO về Đồng Văn](https://www.unesco.org/en/iggp/dong-van-karst-plateau-unesco-global-geopark) bằng trình duyệt** để xác nhận câu 8a và 8b. Nếu không xác nhận được thì thay bằng: "Vùng này nổi tiếng với địa hình đá vôi hùng vĩ." (Bộ VHTTDL 11/2025, nguồn của câu 8c).
+1. **Mở trang [UNESCO về Đồng Văn](https://www.unesco.org/en/iggp/dong-van-karst-plateau-unesco-global-geopark) bằng trình duyệt** để có nguồn chính thức cho câu 8a và 8b. Chủ dự án đã duyệt hai câu hiện tại ngày 25/12/2026 (do phiên điều phối chuyển lại).
 2. Mở [trang UNESCO 951](https://whc.unesco.org/en/list/951/) để xem có dùng được số 220 km cho Phong Nha không.
 3. Tìm số liệu lúa gạo mới hơn cho câu 4c.
 4. Đọc lại câu chữ tiếng Việt và hình vẽ (tài liệu 129, mục 6).
