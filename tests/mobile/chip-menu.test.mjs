@@ -61,9 +61,13 @@ for (const engine of ENGINES) {
                 assert.deepEqual(await items.evaluateAll((els) => els.map((e) => e.getAttribute('data-chip-menu'))), ENTRIES);
                 for (const box of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(box >= 44, `entry ${box}px`);
                 assert.equal(await focused(page), '/chip');
-                // A press outside closes it.
-                await page.mouse.click(700, 600);
+                // A press outside closes it: on the empty margin, never on a game tile, which would leave the page.
+                const [x, y] = [4, 600];
+                const hit = await page.evaluate(([px, py]) => document.elementFromPoint(px, py)?.closest('a, button, input, [role=button], [role=menu]')?.outerHTML.slice(0, 120) ?? null, [x, y]);
+                assert.equal(hit, null, `the press at ${x}, ${y} must land on nothing that can be pressed`);
+                await page.mouse.click(x, y);
                 await menu.waitFor({ state: 'detached' });
+                assert.equal(new URL(page.url()).pathname, '/', 'still on the home page');
 
                 // Keyboard: Enter opens on the first, ↓ ↑ Home End move and wrap, Esc closes back on "Chip".
                 await chip.focus();
