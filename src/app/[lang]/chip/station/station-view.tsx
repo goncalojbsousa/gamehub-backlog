@@ -131,7 +131,8 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
         const timer = setTimeout(() => setWaited(true), WAIT_MS);
         return () => clearTimeout(timer);
     }, [ready]);
-    const stale = !ready && (waited || journeyState === 'error');
+    // An answer that fails can come before this device's own notes are read: until then a mended room would be counted as 0.
+    const stale = !ready && (waited || (journeyState === 'error' && seen !== undefined));
 
     const facts = useMemo<StationFacts>(
         () => ({ ...factsFrom(progress, journey, { [SNOW_PLOW_GAME]: plowRounds }, today), totalXp: progress?.totalXp ?? 0, stageXp: journey?.have ?? 0 }),
