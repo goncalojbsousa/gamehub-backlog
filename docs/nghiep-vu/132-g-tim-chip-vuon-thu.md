@@ -1,4 +1,4 @@
-# 131. Chấm cổng 1: "Tìm Chip trong vườn thú"
+# 132. Chấm cổng 1: "Tìm Chip trong vườn thú"
 
 Lập ngày 24/12/2026. Chỉ chấm điểm, **chưa viết mã game**. Theo skill `game9k-own-game-quality`, cổng 1.
 
