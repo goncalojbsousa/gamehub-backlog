@@ -68,7 +68,7 @@ const APPROVED = new Set(
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
-    webhooks
+    webhooks contact holdings
     notebook coach saves
     wiki`.split(/\s+/).filter(Boolean),
 );
