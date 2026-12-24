@@ -6786,6 +6786,8 @@ const it: Catalogue = {
         "Chip, il lancio spaziale",
     "owngame.g9k-time-train.title":
         "Il treno del tempo",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip trova l’errore",
     "nav.wiki":
         "Wiki di Game9K",
     "wiki.readOn":

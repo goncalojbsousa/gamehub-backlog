@@ -6788,6 +6788,8 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip soi chỗ sai",
     "nav.wiki":
         "Wiki Game9K",
     "wiki.readOn":

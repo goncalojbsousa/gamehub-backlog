@@ -6786,6 +6786,8 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip 找错误",
     "nav.wiki":
         "Game9K 百科",
     "wiki.readOn":
