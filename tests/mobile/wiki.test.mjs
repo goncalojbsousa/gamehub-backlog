@@ -152,7 +152,7 @@ for (const engine of ENGINES) {
 }
 
 test('laptop: the facts stand open in the side column; "Trang ngẫu nhiên" opens a wiki page', async () => {
-    const browser = await launch('chromium');
+    const browser = await launch(ENGINES[0]);
     try {
         const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'vi-VN' });
         const page = await context.newPage();
