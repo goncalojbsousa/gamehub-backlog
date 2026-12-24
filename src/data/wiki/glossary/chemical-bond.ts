@@ -24,7 +24,6 @@ Trong khí oxygen, hai nguyên tử nối với nhau bằng liên kết đôi, v
 
 In oxygen gas, two atoms are joined by a double bond, written O=O.
 `,
-            infobox: { 'Also called': 'bond' },
         },
     },
     gameIds: ['g9k-molecule-lab', 'g9k-carbon-chain'],

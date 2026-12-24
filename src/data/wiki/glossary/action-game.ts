@@ -13,7 +13,6 @@ export default {
 
 Trong Bắn sao trong vòng tròn, bạn vừa lái phi thuyền né vật thể bay tới, vừa ngắm bắn.
 `,
-            infobox: { 'Cách gọi khác': 'hành động' },
         },
         en: {
             title: 'Action game',

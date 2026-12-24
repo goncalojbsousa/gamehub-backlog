@@ -13,7 +13,7 @@ export default {
 
 Chip Taxi Xếp Xe có 40 màn: màn đầu chỉ cần dời vài chiếc xe, màn cuối phải tính trước nhiều nước.
 `,
-            infobox: { 'Cách gọi khác': 'màn chơi, level' },
+            infobox: { 'Cách gọi khác': 'màn chơi' },
         },
         en: {
             title: 'Game level',
@@ -24,7 +24,6 @@ Chip Taxi Xếp Xe có 40 màn: màn đầu chỉ cần dời vài chiếc xe, m
 
 Chip Taxi Puzzle has 40 levels: in the first you move only a few cars, in the last you must plan many moves ahead.
 `,
-            infobox: { 'Also called': 'level, stage' },
         },
     },
     gameIds: ['g9k-chip-taxi-puzzle'],

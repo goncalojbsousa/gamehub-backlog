@@ -13,7 +13,6 @@ export default {
 
 Trong Chip Chăm Ruộng Lúa, bạn chỉnh mực nước và nhìn màu lá để biết cây đang thiếu chất gì.
 `,
-            infobox: { 'Cách gọi khác': 'mô phỏng' },
         },
         en: {
             title: 'Simulation game',
@@ -24,7 +23,6 @@ Trong Chip Chăm Ruộng Lúa, bạn chỉnh mực nước và nhìn màu lá đ
 
 In Chip and the Rice Field, you adjust the water and read the colour of the leaves to learn what the plant is missing.
 `,
-            infobox: { 'Also called': 'simulation' },
         },
     },
     gameIds: ['g9k-rice-field', 'g9k-light-city'],

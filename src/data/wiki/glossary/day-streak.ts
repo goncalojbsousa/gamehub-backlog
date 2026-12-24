@@ -24,7 +24,6 @@ Bạn chơi từ thứ Hai tới thứ Năm, thứ Sáu về quê, thứ Bảy c
 
 You play from Monday to Thursday, visit family on Friday and play again on Saturday. Your streak is still going.
 `,
-            infobox: { 'Also called': 'streak' },
         },
     },
     related: ['glossary/daily-challenge', 'glossary/eye-rest'],

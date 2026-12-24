@@ -13,7 +13,6 @@ export default {
 
 Ống xả ô tô có một bộ phận chứa kim loại quý làm chất xúc tác, giúp biến khí độc thành khí ít hại hơn.
 `,
-            infobox: { 'Cách gọi khác': 'xúc tác' },
         },
         en: {
             title: 'Catalyst',

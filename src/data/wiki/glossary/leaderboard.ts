@@ -23,7 +23,6 @@ Tuần này bạn đứng thứ 3 trong nhóm gia đình ở game Tính nhẩm 6
 
 This week you are third in your family group in 60-Second Mental Math, right behind your dad and your sister.
 `,
-            infobox: { 'Also called': 'ranking' },
         },
     },
     gameIds: ['g9k-tinh-nham'],

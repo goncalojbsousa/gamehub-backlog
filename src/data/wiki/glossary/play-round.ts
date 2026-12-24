@@ -24,7 +24,6 @@ Trong Xây tháp, một lượt bắt đầu khi bạn thả tầng nhà đầu 
 
 In Tower Builder, a round begins when you drop the first floor and ends when three floors have fallen.
 `,
-            infobox: { 'Also called': 'round' },
         },
     },
     gameIds: ['g9k-xay-thap'],

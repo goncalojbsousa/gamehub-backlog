@@ -13,7 +13,6 @@ export default {
 
 Trong Chip Thám Tử Qua Sông, bạn phải nghĩ xem ai lên đò trước để không ai gặp rắc rối ở hai bờ.
 `,
-            infobox: { 'Cách gọi khác': 'giải đố' },
         },
         en: {
             title: 'Puzzle game',
@@ -24,7 +23,6 @@ Trong Chip Thám Tử Qua Sông, bạn phải nghĩ xem ai lên đò trước đ
 
 In Chip the River Detective, you work out who should cross first so that nobody gets into trouble on either bank.
 `,
-            infobox: { 'Also called': 'puzzle' },
         },
     },
     gameIds: ['g9k-river-detective'],

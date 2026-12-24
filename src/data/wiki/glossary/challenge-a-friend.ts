@@ -13,7 +13,6 @@ export default {
 
 Bạn được 2.400 điểm Ghép số 2048, gửi link cho bà. Tối đó bà chơi thử, được 2.650 điểm và gửi lại lời thách.
 `,
-            infobox: { 'Cách gọi khác': 'thách đấu' },
         },
         en: {
             title: 'Challenge a friend',

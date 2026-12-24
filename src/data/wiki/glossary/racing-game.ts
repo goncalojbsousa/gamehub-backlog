@@ -13,7 +13,6 @@ export default {
 
 Trong Chip Giao Hàng, bạn lái xe qua thị trấn kênh đào và giao từng món đúng thứ tự trước khi hết giờ.
 `,
-            infobox: { 'Cách gọi khác': 'đua xe' },
         },
         en: {
             title: 'Racing game',

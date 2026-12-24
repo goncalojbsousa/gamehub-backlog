@@ -13,7 +13,6 @@ export default {
 
 Trong Chip Ra Lệnh, bạn cũng xếp sẵn các khối lệnh “đi tới”, “rẽ”, “lặp” rồi mới cho xe chạy.
 `,
-            infobox: { 'Cách gọi khác': 'robot tự hành' },
         },
         en: {
             title: 'Rover',

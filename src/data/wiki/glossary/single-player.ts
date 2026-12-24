@@ -24,7 +24,6 @@ Bạn mở Sudoku, chọn mức Dễ và tự điền từng số. Đó là ch�
 
 You open Sudoku, choose Easy and fill in the numbers yourself. That is single-player.
 `,
-            infobox: { 'Also called': 'solo' },
         },
     },
     gameIds: ['g9k-sudoku'],

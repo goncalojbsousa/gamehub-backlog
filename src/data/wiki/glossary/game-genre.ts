@@ -13,7 +13,6 @@ export default {
 
 Bạn thích Sudoku và Dò mìn. Cả hai đều là game giải đố, nên hãy thử thêm Chip Tranh Ô Số.
 `,
-            infobox: { 'Cách gọi khác': 'thể loại' },
         },
         en: {
             title: 'Game genre',
@@ -24,7 +23,6 @@ Bạn thích Sudoku và Dò mìn. Cả hai đều là game giải đố, nên h�
 
 You like Sudoku and Minesweeper. Both are puzzle games, so Chip Grid Reveal is worth a try.
 `,
-            infobox: { 'Also called': 'genre' },
         },
     },
     gameIds: ['g9k-grid-reveal'],

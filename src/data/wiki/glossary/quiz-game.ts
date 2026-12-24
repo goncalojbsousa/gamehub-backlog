@@ -13,7 +13,6 @@ export default {
 
 Trong Chip Đoán Con Gì, bạn hỏi “Nó có biết bay không?” để loại bớt nhiều con vật chỉ bằng một câu.
 `,
-            infobox: { 'Cách gọi khác': 'đố vui, trắc nghiệm' },
         },
         en: {
             title: 'Quiz game',
@@ -24,7 +23,6 @@ Trong Chip Đoán Con Gì, bạn hỏi “Nó có biết bay không?” để lo
 
 In Chip’s Animal Guess, you ask “Can it fly?” and rule out many animals with a single question.
 `,
-            infobox: { 'Also called': 'trivia' },
         },
     },
     gameIds: ['g9k-animal-guess'],

@@ -24,7 +24,6 @@ Bạn đủ 100 XP và chuyển từ cấp 1 “Hạt Giống” lên cấp 2 �
 
 You reach 100 XP and move up from rank 1 to rank 2.
 `,
-            infobox: { 'Also called': 'rank' },
         },
     },
     related: ['glossary/experience-points', 'glossary/game-level'],

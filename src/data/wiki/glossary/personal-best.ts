@@ -13,7 +13,6 @@ export default {
 
 Lần trước bạn giải xong bàn Dò mìn trong 95 giây, hôm nay còn 88 giây. 88 giây là kỷ lục cá nhân mới của bạn.
 `,
-            infobox: { 'Cách gọi khác': 'kỷ lục, điểm cao nhất' },
         },
         en: {
             title: 'Personal best',
@@ -24,7 +23,7 @@ Lần trước bạn giải xong bàn Dò mìn trong 95 giây, hôm nay còn 88 
 
 Last time you cleared a Minesweeper board in 95 seconds, and today it took 88. Your new personal best is 88 seconds.
 `,
-            infobox: { 'Also called': 'best score, record' },
+            infobox: { 'Also called': 'best score' },
         },
     },
     gameIds: ['g9k-do-min'],

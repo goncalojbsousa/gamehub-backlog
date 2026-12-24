@@ -24,7 +24,6 @@ export default {
 
 An iron nail left in the rain slowly turns brown with rust. The iron has joined with oxygen and water to form a new substance.
 `,
-            infobox: { 'Also called': 'reaction' },
         },
     },
     gameIds: ['g9k-molecule-lab'],
