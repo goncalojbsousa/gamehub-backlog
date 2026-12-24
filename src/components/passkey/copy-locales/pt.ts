@@ -1,0 +1,38 @@
+import type { PasskeyCopy } from '../copy';
+
+const pt: PasskeyCopy = {
+    signIn: 'Entrar com uma chave de acesso',
+    signInHint: 'Para adultos que já adicionaram uma chave de acesso nas Configurações.',
+    title: 'Chaves de acesso',
+    intro: 'Entre desbloqueando seu dispositivo: impressão digital, rosto ou PIN. Sua impressão digital e seu rosto nunca saem do seu dispositivo; o Game9K não os recebe nem os guarda.',
+    add: 'Adicionar uma chave de acesso para este dispositivo',
+    adding: 'Aguardando seu dispositivo…',
+    added: 'Chave de acesso adicionada. Da próxima vez, escolha “Entrar com uma chave de acesso”.',
+    empty: 'Você ainda não tem chaves de acesso.',
+    lost: 'Perdeu um dispositivo? Entre do jeito que usou na primeira vez (com o Google, por exemplo) e remova aqui a chave de acesso daquele dispositivo.',
+    remove: 'Remover',
+    removeAsk: 'Remover esta chave de acesso? Aquele dispositivo não poderá mais entrar com ela.',
+    removeYes: 'Remover chave de acesso',
+    cancel: 'Cancelar',
+    removed: 'Chave de acesso removida. Você também pode apagá-la do gerenciador de senhas do seu dispositivo.',
+    addedOn: 'Adicionada em {date}',
+    usedOn: 'Último uso: {date}',
+    synced: 'Sincronizada entre seus dispositivos',
+    otherDevice: 'Outro dispositivo',
+    recentText: 'Para adicionar uma chave de acesso, confirme que é você: entre de novo no máximo 10 minutos antes de adicioná-la.',
+    recentPasskey: 'Confirmar com uma chave de acesso',
+    recentAgain: 'Sair e entrar de novo',
+    needsBirthYear: 'Informe primeiro seu ano de nascimento e depois você poderá adicionar uma chave de acesso.',
+    tooMany: 'Esta conta já tem 10 chaves de acesso. Remova uma para adicionar outra.',
+    exists: 'Este dispositivo já tem uma chave de acesso para sua conta.',
+    unsupported: 'Este navegador ainda não consegue usar chaves de acesso. Abra game9k.com no Safari ou no Chrome.',
+    cancelled: 'Não concluído: a janela foi fechada ou este dispositivo ainda não tem uma chave de acesso.',
+    signInFailed: 'Não foi possível entrar com esta chave de acesso. Tente de novo ou escolha outra forma.',
+    failed: 'Não deu certo. Tente de novo.',
+    inviteTitle: 'Entrar mais rápido da próxima vez?',
+    inviteText: 'Adicione uma chave de acesso para entrar desbloqueando seu dispositivo, sem senha.',
+    inviteYes: 'Adicionar chave de acesso',
+    inviteNo: 'Depois',
+};
+
+export default pt;

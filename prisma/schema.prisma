@@ -57,6 +57,7 @@ model User {
 
   // Relationships
   accounts                Account[] // OAuth account connections
+  passkeys                Passkey[] // Passkeys an adult added after signing in (doc 115)
   gameStatus              UserGameStatus[] // User's game status tracking
   reviews                 Review[] // User's game reviews
   reportsReported         Report[]                @relation("ReportReporter") // Reports this user submitted
@@ -148,6 +149,26 @@ model Account {
   // Ensure unique provider-account combinations
   @@unique([provider, providerAccountId])
   @@index([userId], name: "idx_account_user")
+}
+
+// Passkey an adult added to an existing account (docs/nghiep-vu/115-dang-nhap-passkey.md).
+// Public key only: the private key and any fingerprint or face stay on the person's device.
+model Passkey {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String    @db.Uuid
+  credentialId    String    @unique // base64url
+  publicKey       Bytes // COSE
+  counter         BigInt    @default(0) // always 0 for synced passkeys
+  transports      String[]  @default([])
+  device          String    @db.VarChar(10) // iphone | ipad | android | mac | windows | other
+  synced          Boolean   @default(false)
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  lastUsedAt      DateTime? @db.Timestamptz
+  lastChallengeAt DateTime? @db.Timestamptz // issue time of the last accepted sign-in challenge: older or equal ones are refused
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_passkey_user")
 }
 
 // Verification token model - Email verification tokens
