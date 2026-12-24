@@ -1,27 +1,20 @@
 /** Chip Ra Lệnh · screens, running a program on the board, rounds and what is kept (docs/nghiep-vu/109-chip-ra-lenh.md). Game9K's own code. */
-(function () {
+// The player's save comes first: the level opens with the program where they left it.
+G9K.load({ old: 'g9k_command_car_v1', progress: window.CarCore.reached }).then(function (saved) {
     'use strict';
-    var C = window.CarCore, X = window.CarText, A = window.CarArt, B = window.CarBlocks, N = window.GameNotes, KEY = 'g9k_command_car_v1', TAU = Math.PI * 2;
+    var C = window.CarCore, X = window.CarText, A = window.CarArt, B = window.CarBlocks, N = window.GameNotes, TAU = Math.PI * 2;
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function $(id) { return document.getElementById(id); }
     function t(p) { return T(p[0], p[1]); }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; }
     function button(cls, text, fn) { var b = el('button', cls, text); b.onclick = function () { FX.sound('tap'); fn(); }; return b; }
     function ico(d) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; }
-    var I = { home: ico('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), close: ico('<path d="M6 6l12 12M18 6L6 18"/>'), undo: ico('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'), clear: ico('<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'), bulb: ico('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.3 1 2.2h5.2c0-.9.3-1.6 1-2.2A6 6 0 0 0 12 3z"/>'), step: ico('<path d="M6 5v14l9-7zM19 5v14"/>'), run: ico('<path d="M7 4v16l13-8z" fill="currentColor"/>'), stop: ico('<path d="M7 7h10v10H7z" fill="currentColor"/>'), fast: ico('<path d="M4 6v12l8-6zM12 6v12l8-6z"/>') };
+    var I = { home: ico('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), close: ico('<path d="M6 6l12 12M18 6L6 18"/>'), undo: ico('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'), clear: ico('<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'), bulb: ico('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1 1.3 1 2.2h5.2c0-.9.3-1.6 1-2.2A6 6 0 0 0 12 3z"/>'), step: ico('<path d="M6 5v14l9-7zM19 5v14"/>'), run: ico('<path d="M7 4v16l13-8z" fill="currentColor"/>'), stop: ico('<path d="M7 7h10v10H7z" fill="currentColor"/>'), fast: ico('<path d="M4 6v12l8-6zM12 6v12l8-6z"/>'), more: ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>') };
     var GEM = '<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l5 6-10 11L2 10z"/></svg>', STAR = function (on) { return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5l7.6 16 17.4 2.3-12.7 12.1 3.2 17.3L30 44.2 14.5 52.7l3.2-17.3L5 23.3 22.4 21z" fill="' + (on ? '#ffc52e' : '#e7e1f2') + '" stroke="' + (on ? '#b87900' : '#c9c1dc') + '" stroke-width="3" stroke-linejoin="round"/></svg>'; };
 
-    // ─── What is kept: one small object, ready for the account save ───
-    // { v, s: { '0.3': [stars, fewest blocks] }, d: { n: day, s: stars, b: blocks }, p: levels solved, q: fast }
-    var kept = { v: 1, s: {}, d: null, p: 0, q: false };
-    try {
-        var old = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (old && old.v === 1) {
-            C.LEVELS.forEach(function (l, c) { l.forEach(function (_, i) { var q = old.s && old.s[c + '.' + i]; if (Array.isArray(q) && q[0] > 0) kept.s[c + '.' + i] = [Math.min(3, q[0] | 0), Math.max(1, q[1] | 0)]; }); });
-            if (old.d && old.d.n > 0 && old.d.s > 0) kept.d = { n: old.d.n | 0, s: Math.min(3, old.d.s | 0), b: old.d.b | 0 }; kept.p = Math.max(0, old.p | 0); kept.q = !!old.q;
-        }
-    } catch (e) { /* unreadable or refused: start again */ }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* not kept */ } }
+    // ─── What is kept: with the player, by Game9K's page (docs/nghiep-vu/100-ban-luu-toan-cuc.md); CarCore.tidy says what is in it ───
+    var kept = C.tidy(saved), FAST = 'g9k_command_car_fast', fast = false; try { fast = localStorage.getItem(FAST) === '1'; } catch (e) { /* the speed is this machine's own */ }
+    function save(restart) { kept.r = Math.max(kept.r, C.reached(kept)); if (ref && E) { kept.now = { t: E.text(), h: hints }; if (ref.day !== undefined) kept.now.day = ref.day; else { kept.now.c = ref.c; kept.now.i = ref.i; } } else kept.now = null; G9K.save(kept, { restart: restart === true }); }
     function got(c, i) { var q = kept.s[c + '.' + i]; return q ? q[0] : 0; }
     function first(c) { for (var i = 0; i < C.LEVELS[c].length; i++) if (!got(c, i)) return i; return -1; }
     /** The next two after the first unsolved one are open too, so nobody is stuck behind one level. */
@@ -62,12 +55,12 @@
 
     // ─── Running a program ───
     var R = null; // { steps, i, t, end, once, demo }
-    var E = null, ref = null, inRound = false, hints = 0, tries = 0, timer = 0;
+    var E = null, ref = null, inRound = false, back = false, hints = 0, tries = 0, timer = 0;
     var DUR = { F: 440, L: 340, R: 340, loop: 170, 'if': 260, call: 190 };
     function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
     function rest() { clearTimeout(timer); if (!V) return; V.x = V.lv.start.x; V.y = V.lv.start.y; V.a = V.lv.start.d * Math.PI / 2; V.got = 0; V.mood = ''; V.flag = 0; V.lift = V.nod = 0; V.after = null; V.grab = null; V.path = []; V.tg.clearRect(0, 0, W, H); bag(); if (E) { E.mark(null); E.untick(); } }
     function begin(s) { // the first moment of one step
-        s.x0 = V.x; s.y0 = V.y; s.a0 = V.a; s.dur = DUR[s.k] * (kept.q && !R.demo ? 0.45 : 1) * (R.demo ? 1.5 : 1); if (R.demo) return; E.mark(s.n, s.hit ? 'bad' : 'now');
+        s.x0 = V.x; s.y0 = V.y; s.a0 = V.a; s.dur = DUR[s.k] * (fast && !R.demo ? 0.45 : 1) * (R.demo ? 1.5 : 1); if (R.demo) return; E.mark(s.n, s.hit ? 'bad' : 'now');
         if (s.k === 'loop') E.tick(s.n, s.n.t === 'n' ? s.i + '/' + s.n.n : s.i); if (s.k === 'if') E.tick(s.n, s.yes ? '✓' : '✗'); if (s.k === 'F' && !s.hit) FX.sound('tap');
         if (s.hit) { V.mood = 'oops'; FX.sound('bad'); }
     }
@@ -81,7 +74,7 @@
         if (p >= 1) { if (s.k === 'F' && !s.hit) { V.x = s.x; V.y = s.y; var tr = [s.x0, s.y0, s.x, s.y]; V.path = V.path || []; V.path.push(tr); if (V.path.length > 400) V.path.shift(); if (!R.demo) A.track(V.tg, V.cam, tr[0], tr[1], tr[2], tr[3]); } else if (s.k === 'L' || s.k === 'R') V.a = s.d * Math.PI / 2; R.i++; R.t = 0; if (R.once > 0) R.once--; }
     }
     function start(once) {
-        if (!E || !V) return; if (R && !R.demo) { R.once = once ? 1 : -1; buttons(); return; } quiet(); rest(); stopHand(); $('toast').hidden = true; if (coach) coach.still();
+        if (!E || !V) return; awake(); if (R && !R.demo) { R.once = once ? 1 : -1; buttons(); return; } quiet(); rest(); stopHand(); $('toast').hidden = true; if (coach) coach.still();
         var out = C.run(V.lv, E.prog()); if (out.end === 'empty') { toast(X.END.empty); FX.shake($('work')); return; }
         V.way = null; E.lock(true); R = { steps: out.steps, i: 0, t: 0, end: out.end, passed: out.passed, got: out.got, moves: out.moves, once: once ? 1 : -1 }; if (!once) FX.sound('vroom'); buttons();
     }
@@ -94,23 +87,26 @@
     }
     function win() {
         var n = E.count(), lv = V.lv, st = C.stars(lv.par, n, hints), pts = C.points(lv.par, n, hints), r = ref, text = E.prog(); if (inRound) { inRound = false; G9K.roundEnd(pts); }
-        if (r.day !== undefined) { if (!kept.d || kept.d.n !== r.day || kept.d.s < st || (kept.d.s === st && kept.d.b > n)) kept.d = { n: r.day, s: st, b: n }; } else { var k = r.c + '.' + r.i, was = kept.s[k]; kept.s[k] = was ? [Math.max(was[0], st), Math.min(was[1], n)] : [st, n]; learn(['commands-in-order', 'loops', 'conditions', 'functions'][r.c]); if (r.c === 2) learn('mars-delay'); } kept.p++; save(); if (coach) coach.good();
+        if (r.day !== undefined) { if (!kept.d || kept.d.n !== r.day || kept.d.s < st || (kept.d.s === st && kept.d.b > n)) kept.d = { n: r.day, s: st, b: n }; } else { var k = r.c + '.' + r.i, was = kept.s[k]; kept.s[k] = was ? [Math.max(was[0], st), Math.min(was[1], n)] : [st, n]; learn(['commands-in-order', 'loops', 'conditions', 'functions'][r.c]); if (r.c === 2) learn('mars-delay'); } kept.p++; keepWon(); if (coach) coach.good();
         E.mark(null); E.untick(); V.mood = 'happy'; FX.sound('win'); FX.confetti(); var s = 0, a = V.a; V.after = function (dt) { s += dt; V.flag = Math.min(1, s * 2.5); if (still) { V.a = Math.PI; return; } V.lift = s < 1.5 ? Math.abs(Math.sin(s * 6)) * 0.2 * (1 - s / 1.5) : 0; var to = Math.PI + TAU; V.a = s < 1 ? a + (to - a) * ease(s) : Math.PI; };
         lock(); timer = setTimeout(function () { if (ref === r && !R) result(r, n, st, text); }, still ? 500 : 1350);
     }
+    /** Solved: the level is no longer open, so coming back does not play it again. */
+    function keepWon() { var r = ref; ref = null; save(); ref = r; }
     function lock() { ['bUndo', 'bClear', 'bHint', 'bStep', 'bRun'].forEach(function (id) { var b = $(id); if (b) b.disabled = true; }); E.lock(true); }
 
     // ─── Chip helps: words of the game's own, and the shared "stuck" helper when it is on the page ───
     var coach = window.ChipCoach ? window.ChipCoach({ game: 'command-car', notes: merge(N.tips, N.found), slot: $('slot'), quiet: function () { return !inRound || !!R || !$('veil').hidden; }, onShow: function () { $('toast').hidden = true; $('top').classList.add('quiet'); }, onHide: function () { $('top').classList.remove('quiet'); }, onBook: function () { book('tips'); } }) : null;
     function merge(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
     function learn(id) { if (coach) coach.learn(id); else if (window.G9K && G9K.learn) G9K.learn(id); }
+    // Two short lines at most on a phone: a longer bubble would sit on the rover.
     var SAY = {
-        crash: { note: 'first-wrong-command', say: function (n) { return n ? T('Thử nút “Từng lệnh” xem. Lệnh nào làm xe lệch đường đầu tiên?', 'Try the “Step” button. Which command is the first to go wrong?') : T('Trước khối viền đỏ, xe đang nhìn về phía nào nhỉ?', 'Just before the red block, which way was the rover facing?'); } },
-        turn: { note: 'turn-is-not-a-step', say: function () { return T('Ngồi vào ghế của Chip thử xem: tay phải của xe đang ở bên nào?', 'Sit in Chip’s seat for a moment: where is the rover’s right hand?'); } },
-        far: { note: 'count-the-loop', say: function () { return T('Đi hơi quá hoặc hơi thiếu rồi. Đếm lại từng ô từ xe tới chỗ rẽ thử nhé?', 'A bit too far or too short. Shall we count the tiles up to the turn again?'); } },
-        endless: { note: 'a-loop-must-end', say: function () { return T('Sau mỗi vòng, xe có tới gần trạm hơn không? Thử chạy từng lệnh xem.', 'After each turn of the loop, is the rover any closer? Try it step by step.'); } },
-        missing: { note: 'plan-backwards', say: function () { return T('Còn mẫu đá nào chưa ghé? Đi tới đó trước, rồi hãy tính đường về trạm.', 'Which sample is still there? Reach it first, then plan the way to the station.'); } },
-        idle: { note: 'plan-backwards', say: function () { return T('Chưa cần nghĩ hết đâu. Ghép đường tới chỗ rẽ đầu tiên rồi chạy thử xem.', 'No need to plan it all. Build the way to the first corner and try it.'); } },
+        crash: { note: 'first-wrong-command', say: function (n) { return n ? T('Bấm “Từng lệnh”: lệnh nào sai đầu tiên?', 'Press “Step”: which command goes wrong first?') : T('Trước khối viền đỏ, xe đang nhìn về đâu?', 'Before the red block, where did the rover face?'); } },
+        turn: { note: 'turn-is-not-a-step', say: function () { return T('Ngồi vào ghế của Chip: bên phải xe là bên nào?', 'Sit in Chip’s seat: which side is right?'); } },
+        far: { note: 'count-the-loop', say: function () { return T('Đếm lại số ô tới chỗ rẽ xem sao?', 'Shall we count the tiles to the turn again?'); } },
+        endless: { note: 'a-loop-must-end', say: function () { return T('Sau mỗi vòng, xe có gần trạm hơn không?', 'After each turn of the loop, is it any closer?'); } },
+        missing: { note: 'plan-backwards', say: function () { return T('Ghé mẫu đá trước, rồi hãy về trạm nhé?', 'Reach the sample first, then the station?'); } },
+        idle: { note: 'plan-backwards', say: function () { return T('Ghép tới chỗ rẽ đầu tiên rồi chạy thử xem.', 'Build up to the first corner, then try it.'); } },
     };
     function stuck(why, r) {
         if (!coach) return false; var kind = why === 'rock' || why === 'edge' ? (r.moves < 2 || /[LR]/.test((r.steps[r.steps.length - 2] || {}).k || '') ? 'turn' : 'crash') : why === 'short' || why === 'passed' ? 'far' : why; return coach.miss(kind, SAY[kind] || SAY.crash);
@@ -124,7 +120,7 @@
     var fade = 0; function toast(p) { var e = $('toast'); clearTimeout(fade); e.hidden = true; void e.offsetWidth; e.textContent = t(p); e.hidden = false; fade = setTimeout(function () { e.hidden = true; }, 3600); }
     /** First idea: a sentence. Second: the way on the board. The commands stay the player's own. */
     function hint() {
-        if (R || !ref) return; rest(); if (hints < 2) hints++; stopHand(); if (hints === 1) says(ref.day !== undefined ? T('Tìm một đoạn đường lặp lại y hệt nhau, rồi cho đoạn đó vào khối “Lặp”.', 'Find a piece of road that repeats exactly, and put that piece in “Repeat”.') : t(X.IDEAS[ref.c][ref.i]));
+        if (R || !ref) return; awake(); rest(); if (hints < 2) hints++; save(); stopHand(); if (hints === 1) says(ref.day !== undefined ? T('Tìm một đoạn đường lặp lại y hệt nhau, rồi cho đoạn đó vào khối “Lặp”.', 'Find a piece of road that repeats exactly, and put that piece in “Repeat”.') : t(X.IDEAS[ref.c][ref.i]));
         else { var p = [{ x: V.lv.start.x, y: V.lv.start.y }]; C.run(V.lv, C.parse(V.lv.sol)).steps.forEach(function (s) { if (s.k === 'F') p.push({ x: s.x, y: s.y }); }); V.way = p; says(T('Đây là đường Chip đi. Bạn ghép lệnh cho đường này nhé!', 'This is the way Chip would go. The commands are up to you!')); }
         buttons();
     }
@@ -141,21 +137,24 @@
     // ─── Screens ───
     var panel = $('panel');
     function clean(cls) { quiet(); if (coach) { coach.hide(); coach.still(); } stopHand(); clearTimeout(timer); $('toast').hidden = true; if (E) { E.end(); E = null; } R = null; panel.className = cls; panel.textContent = ''; panel.scrollTop = 0; }
-    function leave() { if (inRound) { inRound = false; G9K.roundEnd(); } }
+    /** A level opened from the save becomes a round with the first thing the player does in it. */
+    function awake() { if (back) { back = false; inRound = true; G9K.roundStart(); } }
+    function leave() { back = false; if (inRound) { inRound = false; G9K.roundEnd(); } }
+    function corner(home) { var b = $('bHome'); b.innerHTML = home ? I.more : I.home; b.setAttribute('aria-label', home ? T('Tuỳ chọn', 'Options') : T('Về trang đầu', 'Home')); }
     function bag() { var b = $('bag'); if (!V || !ref) { b.textContent = ''; return; } b.innerHTML = V.lv.samples.map(function (_, k) { return V.got >> k & 1 ? GEM.replace('gem"', 'gem got"') : GEM; }).join(''); b.setAttribute('aria-label', T('Mẫu đá: ', 'Samples: ') + V.lv.samples.length); }
     function tool(id, icon, text, fn) { var b = el('button', 'tool'); b.id = id; b.innerHTML = icon + '<span></span>'; b.lastChild.textContent = text; b.setAttribute('aria-label', text); b.onclick = function () { FX.sound('tap'); fn(); }; return b; }
     function buttons() {
         var run = $('bRun'); if (!run || !E) return; var on = !!R && !R.demo, walk = on && R.once >= 0; run.className = on && !walk ? 'stop' : ''; run.innerHTML = (on && !walk ? I.stop : I.run) + '<span></span>'; run.lastChild.textContent = on && !walk ? T('Dừng', 'Stop') : walk ? T('Tiếp', 'Go on') : T('Chạy', 'Run'); run.disabled = false;
-        $('bUndo').disabled = on || !E.canUndo(); $('bClear').disabled = !on && !E.count(); $('bClear').innerHTML = (on ? I.fast : I.clear) + '<span></span>'; var word = on ? T('Nhanh', 'Fast') : T('Xoá', 'Clear'); $('bClear').lastChild.textContent = word; $('bClear').setAttribute('aria-label', word); if (on) $('bClear').setAttribute('aria-pressed', String(kept.q)); else $('bClear').removeAttribute('aria-pressed'); $('bHint').disabled = on; $('bStep').disabled = on && !walk;
+        $('bUndo').disabled = on || !E.canUndo(); $('bClear').disabled = !on && !E.count(); $('bClear').innerHTML = (on ? I.fast : I.clear) + '<span></span>'; var word = on ? T('Nhanh', 'Fast') : T('Xoá', 'Clear'); $('bClear').lastChild.textContent = word; $('bClear').setAttribute('aria-label', word); if (on) $('bClear').setAttribute('aria-pressed', String(fast)); else $('bClear').removeAttribute('aria-pressed'); $('bHint').disabled = on; $('bStep').disabled = on && !walk;
     }
-    function open(r, text) {
-        leave(); clean(''); document.body.classList.remove('home'); ref = r; hints = 0; tries = 0; var lv = r.day !== undefined ? C.make(r.day) : C.LEVELS[r.c][r.i]; $('name').textContent = nameOf(r);
+    function open(r, text, was) {
+        leave(); clean(''); document.body.classList.remove('home'); corner(false); ref = r; hints = was ? was.h : 0; tries = 0; var lv = r.day !== undefined ? C.make(r.day) : C.LEVELS[r.c][r.i]; $('name').textContent = nameOf(r);
         panel.className = lv.pal.indexOf('A') >= 0 ? 'fnl' : ''; var work = el('div'), tray = el('div'), bar = el('div'); work.id = 'work'; tray.id = 'tray'; bar.id = 'bar'; panel.append(mission(r, lv), work, tray, bar);
         var run = el('button'); run.id = 'bRun'; run.onclick = function () { if (R && R.once < 0) stop(); else start(false); };
-        bar.append(tool('bUndo', I.undo, T('Lùi', 'Undo'), function () { E.undo(); }), tool('bClear', I.clear, T('Xoá', 'Clear'), function () { if (R) { kept.q = !kept.q; save(); buttons(); } else E.clear(); }), tool('bHint', I.bulb, T('Gợi ý', 'Hint'), hint), tool('bStep', I.step, T('Từng lệnh', 'Step'), function () { start(true); }), run);
+        bar.append(tool('bUndo', I.undo, T('Lùi', 'Undo'), function () { E.undo(); }), tool('bClear', I.clear, T('Xoá', 'Clear'), function () { if (R) { fast = !fast; try { localStorage.setItem(FAST, fast ? '1' : '0'); } catch (e) { /* not kept */ } buttons(); } else E.clear(); }), tool('bHint', I.bulb, T('Gợi ý', 'Hint'), hint), tool('bStep', I.step, T('Từng lệnh', 'Step'), function () { start(true); }), run);
         look(lv, placeOf(r), r.day !== undefined ? r.day : r.c * 20 + r.i + 3); V.flag = 0;
-        E = B({ panel: panel, work: work, tray: tray, level: lv, start: text || '', best: lv.par, onFull: function () { toast(X.END.full); FX.shake(work); }, onTouch: function () { quiet(); $('toast').hidden = true; if (V.mood || V.path && V.path.length) rest(); if (coach) { coach.still(); coach.wait('idle', 40, SAY.idle); } }, onChange: function () { buttons(); teach(); } });
-        bag(); buttons(); inRound = true; G9K.roundStart(); if (coach) coach.wait('idle', 40, SAY.idle); var k = newBlock(r); if (k && !text) says(t(X.NEW[k]), 20000); setTimeout(teach, 350);
+        E = B({ panel: panel, work: work, tray: tray, level: lv, start: text || '', best: lv.par, onFull: function () { toast(X.END.full); FX.shake(work); }, onTouch: function () { awake(); quiet(); $('toast').hidden = true; if (V.mood || V.path && V.path.length) rest(); if (coach) { coach.still(); coach.wait('idle', 40, SAY.idle); } }, onChange: function () { save(); buttons(); teach(); } });
+        bag(); buttons(); if (was) back = true; else { inRound = true; G9K.roundStart(); } save(); if (coach) coach.wait('idle', 40, SAY.idle); var k = newBlock(r); if (k && !text) says(t(X.NEW[k]), 20000); setTimeout(teach, 350);
     }
     /** On a wide screen there is room to say what the job is. */
     function mission(r, lv) {
@@ -163,7 +162,7 @@
     }
     function demo() { if (!V || !document.body.classList.contains('home')) return; V.path = []; R = { steps: C.run(V.lv, C.parse('9(3(F)R2(F)R)')).steps, i: 0, t: 0, once: -1, demo: true }; }
     function home() {
-        leave(); clean('home'); document.body.classList.add('home'); ref = null; var n = nextUp(), lv = C.map(['>...', '.##.', '....']); lv.goal = { x: -9, y: -9 }; look(lv, placeOf(n), 4); if (still) { V.x = 1; V.y = 2; V.a = Math.PI * 0.8; } else demo();
+        leave(); clean('home'); document.body.classList.add('home'); corner(true); ref = null; save(); var n = nextUp(), lv = C.map(['>...', '.##.', '....']); lv.goal = { x: -9, y: -9 }; look(lv, placeOf(n), 4); if (still) { V.x = 1; V.y = 2; V.a = Math.PI * 0.8; } else demo();
         var go = button('cta', '', function () { open(n); }), s = el('small', '', nameOf(n)); go.append(document.createTextNode(kept.p ? T('Chơi tiếp', 'Continue') : T('Bắt đầu', 'Start')), s);
         var box = el('div', 'places'); X.PLACES.forEach(function (p, c) { var b = button('place', '', function () { levels(c); }), q = C.LEVELS[c].reduce(function (m, _, i) { return m + got(c, i); }, 0); b.style.backgroundImage = 'url(' + photo(c) + ')'; b.append(el('span', 'got', '★ ' + q + '/' + C.LEVELS[c].length * 3), el('b', '', t(p.name)), el('small', '', t(p.skill))); box.appendChild(b); });
         var two = el('div', 'two'), day = button('plain', T('Việc của ngày', 'Job of the day'), function () { open({ day: today() }); }), d = kept.d && kept.d.n === today(); day.appendChild(el('small', '', d ? '★'.repeat(kept.d.s) + ' · ' + kept.d.b + T(' khối', ' blocks') : T('Mỗi ngày một đường', 'A new road daily'))); var nb = button('plain', T('Sổ lập trình', 'Notebook'), function () { book(); }); nb.appendChild(el('small', '', T('Vì sao xe cần lệnh?', 'Why send commands?'))); two.append(day, nb); panel.append(go, box, two); bag();
@@ -196,15 +195,28 @@
         else { X.BOOK.forEach(function (q) { var f = el('div', 'fact'); f.append(el('h2', '', t(q.head)), el('p', '', t(q.text))); b.appendChild(f); }); b.appendChild(el('p', 'fine', T('Con đường trong game là tưởng tượng. Xe thật đi chậm hơn nhiều và tự tránh đá được.', 'The roads in this game are made up. Real rovers drive much more slowly and can steer around rocks by themselves.'))); }
         v.appendChild(b); b.focus({ preventScroll: true });
     }
+    /** The game has no clock to stop, so what other games keep on the pause page is here. */
+    function options() {
+        var v = $('veil'), b = el('div', 'sheet'); v.textContent = ''; v.hidden = false; b.tabIndex = -1; b.append(head(T('Tuỳ chọn', 'Options'), T('Đang có ', 'You have ') + C.reached(kept) + T(' sao', ' stars') + (kept.r > C.reached(kept) ? T(' · kỷ lục ', ' · record ') + kept.r : ''), shut));
+        if (coach) b.appendChild(coach.toggle('plain')); b.appendChild(button('plain', T('Sổ lập trình', 'Notebook'), function () { book(); }));
+        if (C.reached(kept)) b.appendChild(button('plain b-restart', T('Chơi lại từ đầu', 'Start over'), sure)); if (G9K.canRestore()) b.appendChild(button('plain b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack)); v.appendChild(b); b.focus({ preventScroll: true });
+    }
+    function sure() {
+        var v = $('veil'), b = el('div', 'sheet'); v.textContent = ''; b.tabIndex = -1; b.append(head(T('Chơi lại từ đầu?', 'Start over?'), '', options), el('p', 'fact', T('Sao của mọi màn về 0. Kỷ lục và sổ vẫn còn. Đổi ý thì mở lại bản này được.', 'The stars of every level go back to 0. Your record and notebook stay. You can come back to this save if you change your mind.')),
+            button('cta', T('Giữ nguyên', 'Keep my stars'), shut), button('plain x-restart', T('Chơi lại từ đầu', 'Start over'), function () { kept = C.again(kept); save(true); shut(); home(); })); v.appendChild(b); b.focus({ preventScroll: true });
+    }
+    function goBack() { G9K.restore().then(function (old) { if (!old) return; kept = C.tidy(old); shut(); arrive(); }); }
+    /** Straight back into the level that was open; a job of another day is over. */
+    function arrive() { var q = C.resume(kept.now); if (q && (q.r.day === undefined || q.r.day === today())) open(q.r, q.t, q); else home(); }
     function shut() { var v = $('veil'); v.hidden = true; v.textContent = ''; }
 
     // ─── Start ───
-    $('bHome').innerHTML = I.home; $('bHome').setAttribute('aria-label', T('Về trang đầu', 'Home')); $('bHome').onclick = function () { FX.sound('tap'); home(); }; FX.soundButton($('soundSlot')); $('title').textContent = document.title = t(X.TITLE); $('veil').addEventListener('click', function (e) { if (e.target === this) shut(); });
+    $('bHome').onclick = function () { FX.sound('tap'); if (document.body.classList.contains('home')) options(); else home(); }; FX.soundButton($('soundSlot')); $('title').textContent = document.title = t(X.TITLE); $('veil').addEventListener('click', function (e) { if (e.target === this) shut(); });
     addEventListener('keydown', function (e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return; if (!$('veil').hidden) { if (e.key === 'Escape') shut(); return; } if (!E) return; var k = { ArrowUp: 'F', ArrowLeft: 'L', ArrowRight: 'R' }[e.key], on = document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement.id !== 'bRun';
         if (k) { e.preventDefault(); if (!R) E.add(k); } else if ((e.key === ' ' || e.key === 'Enter') && !on) { e.preventDefault(); $('bRun').click(); } else if (e.key === 'Backspace' || e.key === 'z') { if (!R) E.undo(); } else if (e.key === 's') { if (!$('bStep').disabled) start(true); }
     });
     if (window.ResizeObserver) new ResizeObserver(function () { layout(); if (V) paint(); }).observe(stage); else addEventListener('resize', layout);
-    window.CarNow = { open: open, home: home, ref: function () { return ref; }, running: function () { return !!R && !R.demo; }, count: function () { return E ? E.count() : 0; }, text: function () { return E ? E.text() : ''; }, level: function () { return V && V.lv; } };
-    home(); requestAnimationFrame(frame); G9K.ready();
-})();
+    window.CarNow = { open: open, home: home, ref: function () { return ref; }, running: function () { return !!R && !R.demo; }, count: function () { return E ? E.count() : 0; }, text: function () { return E ? E.text() : ''; }, level: function () { return V && V.lv; }, head: function () { return V.cam.at(V.lv.start.x, V.lv.start.y, 1.3)[1]; } };
+    arrive(); requestAnimationFrame(frame); G9K.ready();
+});

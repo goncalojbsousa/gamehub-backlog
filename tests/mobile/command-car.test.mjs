@@ -66,3 +66,29 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: command
         }));
     } finally { await browser.close(); }
 });
+
+for (const engine of ENGINES) for (const size of [SIZES[0], SIZES[3], SIZES[4]]) test(`${engine}: back to the same program, Chip helps when stuck, start over and change of mind, on the ${size.name}`, async () => {
+    const browser = await launch(engine);
+    try {
+        const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale: 'vi-VN' }), page = await ctx.newPage(), errors = [], rounds = [], learned = [];
+        page.setDefaultTimeout(15000); page.on('pageerror', (e) => errors.push(e.message)); await page.exposeFunction('__round', (x) => rounds.push(x)); await page.exposeFunction('__learn', (x) => learned.push(x));
+        await page.addInitScript(() => { if (!localStorage.getItem('g9k_command_car_v1')) localStorage.setItem('g9k_command_car_v1', JSON.stringify({ v: 1, s: { '0.0': [3, 2], '0.1': [2, 6] }, p: 2 })); addEventListener('DOMContentLoaded', () => { const a = G9K.roundStart, b = G9K.roundEnd, c = G9K.learn; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (s) { __round('end:' + s); return b.apply(this, arguments); }; G9K.learn = function (id) { __learn(id); return c.apply(this, arguments); }; }); });
+        const go = async () => { await page.goto(BASE + '/g/command-car/index.html', { waitUntil: 'load' }); await page.waitForFunction(() => window.CarNow); };
+        await go(); assert.match(await page.locator('.cta').textContent(), /1-3/, 'the stars kept before came along');
+        await open(page, { c: 1, i: 1 }, ''); await page.locator('.pal.n').click(); for (const k of ['F', 'F', 'R', 'L']) await page.locator('.pal.' + k).click(); assert.equal(await text(page), '3(FFRL)');
+        // Stuck: the first time only the short line, the second time Chip, clear of the rover and of the program.
+        const crash = async () => { await page.locator('#bRun').click(); await page.waitForFunction(() => !CarNow.running()); };
+        await crash(); assert.equal(await page.locator('.g9kh').count(), 0); await crash(); await page.locator('.g9kh').waitFor(); assert.deepEqual(learned, ['turn-is-not-a-step']); assert.ok(await page.locator('#toast').isHidden(), 'one voice at a time'); await layoutOk(page, 'Chip speaks');
+        const over = await page.evaluate(() => { const a = document.querySelector('.g9kh').getBoundingClientRect(), b = document.getElementById('panel').getBoundingClientRect(), s = document.getElementById('scene').getBoundingClientRect(); return { panel: a.bottom > b.top && a.right > b.left + 1, rover: a.bottom - s.top > CarNow.head() + 2 }; }); assert.deepEqual(over, { panel: false, rover: false });
+        await page.locator('.g9kh-say').click(); await page.locator('[data-note=turn-is-not-a-step]').waitFor(); await layoutOk(page, 'Chip mách'); await page.locator('#veil .round').click();
+        // Away and back: the same level and program; looking is not a round, the first change is.
+        await page.waitForTimeout(1200); rounds.length = 0; await go(); assert.deepEqual(await page.evaluate(() => [CarNow.text(), CarNow.ref()]), ['3(FFRL)', { c: 1, i: 1 }]); assert.deepEqual(rounds, []); await layoutOk(page, 'back in the level');
+        await page.locator('.blk').first().click(); assert.equal(await text(page), '3(FRL)'); assert.deepEqual(rounds, ['start']);
+        await page.locator('.blk').nth(2).click(); for (const k of ['F', 'L']) await page.locator('.pal.' + k).click(); assert.equal(await text(page), '3(FRFL)'); await page.locator('#bRun').click(); await page.waitForSelector('.stars'); assert.deepEqual(rounds, ['start', 'end:500'], 'one round with its score');
+        // Solved is over: coming back does not open it again.
+        await page.waitForTimeout(1200); await go(); await page.waitForSelector('.place'); assert.equal(await page.evaluate(() => CarNow.ref()), null);
+        await page.locator('#bHome').click(); await layoutOk(page, 'options'); assert.equal(await page.locator('.b-restore').count(), 0); await page.locator('.b-restart').click(); await layoutOk(page, 'start over?'); await page.locator('.x-restart').click();
+        assert.match(await page.locator('.cta').textContent(), /1-1/); await page.locator('#bHome').click(); assert.match(await page.locator('.head p').textContent(), /0 sao · kỷ lục 8/); await layoutOk(page, 'options with a copy aside');
+        await page.locator('.b-restore').click(); await page.waitForFunction(() => /1-3/.test(document.querySelector('.cta')?.textContent)); assert.deepEqual(errors, []); await ctx.close();
+    } finally { await browser.close(); }
+});

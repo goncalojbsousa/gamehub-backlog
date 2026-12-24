@@ -21,7 +21,7 @@
     /** The board as large as it can be inside a box of the screen. */
     Camera.prototype.fit = function (w, h, box, most) {
         this.cx = (w - 1) / 2; this.cy = (h - 1) / 2; this.ox = 0; this.oy = 0; this.S = 1;
-        var l = this.at(-0.62, h - 0.5, 0)[0], r = this.at(w - 0.38, h - 0.5, 0)[0], t = Math.min(this.at(0, -0.5, 0)[1], this.at(0, 0, 0.72)[1]), b = this.at(0, h - 0.42, 0)[1];
+        var l = this.at(-0.62, h - 0.5, 0)[0], r = this.at(w - 0.38, h - 0.5, 0)[0], t = Math.min(this.at(0, -0.5, 0)[1], this.at(0, 0, 1.2)[1]), b = this.at(0, h - 0.42, 0)[1];
         this.S = Math.min((box.r - box.l) / (r - l), (box.b - box.t) / (b - t), most || 104);
         this.ox = (box.l + box.r) / 2; this.oy = (box.t + box.b) / 2 - (t + b) / 2 * this.S + Math.max(0, box.b - box.t - (b - t) * this.S) * 0.14; this.top = this.oy + t * this.S;
     };

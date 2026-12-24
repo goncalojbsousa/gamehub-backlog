@@ -16,10 +16,12 @@ const FILES = ['index.html', 'game.css', 'core.js', 'text.js', 'notes.js', 'art.
 type Block = { t: string; n?: number; c?: string; b?: Block[]; z?: Block[] };
 type Prog = { m: Block[]; a: Block[] };
 type Level = { w: number; h: number; cells: number[]; samples: { x: number; y: number }[]; start: { x: number; y: number; d: number }; goal: { x: number; y: number }; pal: string; conds: string; sol: string; par: number };
+type Save = { v: number; s: Record<string, number[]>; d: { n: number; s: number; b: number } | null; p: number; r: number; now: unknown };
 type Run = { end: string; steps: { k: string; x: number; y: number; d: number; hit?: string }[]; got: number; passed: boolean };
 const require = createRequire(import.meta.url);
 const C = require('../../' + DIR + 'core.js') as {
     LEVELS: Level[][]; MAX_BLOCKS: number; LOOP_MAX: number; map(rows: string[]): Level; parse(t: string): Prog; write(p: Prog): string; count(p: Prog): number; run(l: Level, p: Prog): Run;
+    MOST: number; reached(k: unknown): number; resume(n: unknown): { r: { c?: number; i?: number; day?: number }; t: string; h: number } | null; tidy(k: unknown): Save; again(k: Save): Save;
     points(par: number, n: number, hints: number): number; stars(par: number, n: number, hints: number): number; dayOf(ms: number): number; make(n: number): Level;
 };
 const X = require('../../' + DIR + 'text.js') as { TITLE: string[]; LEVELS: string[][][]; IDEAS: string[][][]; BLOCK: Record<string, string[]>; COND: Record<string, string[]>; BOOK: { text: string[] }[] };
@@ -57,8 +59,8 @@ test('no network, no ads, no camera or microphone, nothing Game9K does not allow
 
 test('one level opened is one round, closed once, with points only at the station', () => {
     const js = read(DIR + 'game.js');
-    assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1); assert.match(js, /G9K\.ready\(\)/);
-    assert.equal(js.match(/localStorage\.setItem/g)?.length, 1, 'one object is kept, so the account save can take it over');
+    assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 2, 'a level opened, or the first thing done in one opened from the save'); assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1); assert.match(js, /G9K\.ready\(\)/);
+    assert.equal(js.match(/localStorage\.setItem/g)?.length, 1, 'only the speed of this machine; progress goes through G9K.save'); assert.match(js, /setItem\(FAST/); assert.match(js, /G9K\.load\(\{ old: 'g9k_command_car_v1'/);
 });
 
 test('the runner: order, turns, loops, conditions, functions, and every way to stop', () => {
@@ -107,4 +109,17 @@ test('every level has a name and an idea in two languages, and the notebook keep
     assert.equal(new Set(X.LEVELS.flat().map((p) => p[0])).size, 28);
     for (const k of 'FLRnuieA') assert.ok(X.BLOCK[k]?.[1]); for (const k of 'oblr') assert.ok(X.COND[k]?.[1]);
     for (const [id, n] of Object.entries({ ...N.tips, ...N.found })) { assert.match(id, /^[a-z0-9-]{1,40}$/); for (const i of [0, 1]) assert.ok(n.title[i].length <= 80 && n.text[i].length <= 500, id); }
+});
+
+test('the save: how far, start over, the open level with its program, and nothing foreign gets in', () => {
+    assert.equal(C.MOST, 84);
+    const old = { v: 1, s: { '0.0': [3, 2], '1.6': [9, 1], '7.7': [3, 3], '0.1': 'x' }, d: { n: 20811, s: 2, b: 9 }, p: 5, q: true, now: { c: 3, i: 6, t: '3(FLAR)A|L3(F)', h: 1 }, x: '<b>' };
+    const k = C.tidy(old); assert.deepEqual(k.s, { '0.0': [3, 2], '1.6': [3, 7] }, 'stars stop at 3, blocks at the fewest there are'); assert.equal(C.reached(k), 6); assert.equal(k.r, 6); assert.deepEqual(k.now, old.now); assert.ok(!('x' in k) && !('q' in k));
+    const fresh = C.again(k); assert.equal(C.reached(fresh), 0); assert.equal(fresh.r, 6, 'the record stays'); assert.equal(fresh.now, null); assert.deepEqual(C.tidy(fresh).r, 6);
+    for (const { lv, at } of flat) { const [c, i] = at.split('-').map((n) => Number(n) - 1); assert.equal(C.resume({ c, i, t: lv.sol, h: 0 })?.t, lv.sol, at); }
+    assert.equal(C.resume({ day: 20811, t: '2(F)', h: 5 })?.h, 2);
+    for (const bad of [null, {}, 7, { c: 9, i: 0, t: '' }, { c: '__proto__', i: 0, t: '' }, { c: 0, i: 0.5, t: '' }, { c: 0, i: 0, t: '3(F)' }, { c: 0, i: 0, t: 'F))' }, { c: 1, i: 0, t: '3' }, { c: 1, i: 0, t: 'F'.repeat(41) }, { c: 2, i: 1, t: 'i.b(R)' }, { c: 3, i: 0, t: 'A|A' }, { day: -1, t: '' }, { day: 'x', t: '' }]) assert.equal(C.resume(bad), null, JSON.stringify(bad));
+    for (const bad of [null, 'x', [], { v: 2, s: { '0.0': [3, 2] } }]) assert.equal(C.reached(C.tidy(bad)), 0);
+    const full = { v: 1, s: Object.fromEntries(flat.map((_, n) => [`${Math.floor(n / 7)}.${n % 7}`, [3, 12]])), d: { n: 20811, s: 3, b: 9 }, p: 999, r: 84, now: { c: 1, i: 0, t: 'F'.repeat(40), h: 2 } };
+    assert.equal(C.reached(C.tidy(full)), 84); assert.ok(JSON.stringify(C.tidy(full)).length < 2000);
 });
