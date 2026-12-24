@@ -1,7 +1,7 @@
 /**
  * Sổ học tập của Chip tìm hiểu Thoát Vị (chuẩn G9K.learn, docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md).
  * found: điều người chơi gặp. tips: câu Chip mách khi kẹt. Mười ngôn ngữ còn lại nằm ở locales/, cùng mã.
- * Nguồn từng câu: docs/nghiep-vu/118b-nguon-thoat-vi.md. Mã (id) đã lên kệ thì không đổi.
+ * Nguồn từng câu: docs/nghiep-vu/120b-nguon-thoat-vi.md. Mã (id) đã lên kệ thì không đổi.
  */
 (function (root) {
     'use strict';

@@ -1,5 +1,5 @@
 /**
- * Luật của Chip tìm hiểu Thoát Vị (docs/nghiep-vu/118-chip-tim-hieu-thoat-vi.md). Chạy được trong Node.
+ * Luật của Chip tìm hiểu Thoát Vị (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md). Chạy được trong Node.
  * MPA: áp lực đo trong đĩa L4–L5 của MỘT người tình nguyện (Wilke và cộng sự, Spine 1999; 24: 755–762).
  * Mọi số khác (nước, giờ, điểm) là số của trò chơi, không phải số đo.
  */

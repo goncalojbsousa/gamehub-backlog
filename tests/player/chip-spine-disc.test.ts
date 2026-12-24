@@ -9,9 +9,9 @@ import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { EDUCATION_GAMES } from '../../src/data/education';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 
-// Chip tìm hiểu Thoát Vị: chăm đĩa đệm L4–L5 qua một ngày. docs/nghiep-vu/118-chip-tim-hieu-thoat-vi.md
+// Chip tìm hiểu Thoát Vị: chăm đĩa đệm L4–L5 qua một ngày. docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md
 const read = (f: string) => readFileSync(f, 'utf8');
-const ID = 'g9k-chip-spine-disc', DIR = 'public/g/chip-spine-disc/', DOC = 'docs/nghiep-vu/118-chip-tim-hieu-thoat-vi.md', SOURCES = 'docs/nghiep-vu/118b-nguon-thoat-vi.md';
+const ID = 'g9k-chip-spine-disc', DIR = 'public/g/chip-spine-disc/', DOC = 'docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md', SOURCES = 'docs/nghiep-vu/120b-nguon-thoat-vi.md';
 const LANGS = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const FILES = [...['index.html', 'game.css', 'core.js', 'art.js', 'notes.js', 'game.js'], ...LANGS.map((l) => `locales/${l}.js`)].map((f) => DIR + f);
 type Case = { who: string; at: string; h: number; kind: 'pose' | 'lift' | 'rest'; opts?: string[]; cells?: number; breaks?: number; night?: boolean };

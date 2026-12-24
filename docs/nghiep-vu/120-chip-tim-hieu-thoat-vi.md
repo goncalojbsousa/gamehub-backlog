@@ -1,4 +1,4 @@
-# 118 · Chip tìm hiểu Thoát Vị (đĩa đệm)
+# 120 · Chip tìm hiểu Thoát Vị (đĩa đệm)
 
 Trạng thái (24/12/2026): xong bản đầu, chờ chủ dự án duyệt. **Kiến thức chưa có bác sĩ hay tiến sĩ nào đọc lại.** Có một migration, chưa áp lên Supabase.
 
@@ -9,7 +9,7 @@ Trạng thái (24/12/2026): xong bản đầu, chờ chủ dự án duyệt. **K
 | Kỹ năng | LOGIC, phụ MEMORY |
 | Ngôn ngữ | Đủ 12 (chữ giao diện, tình huống, sổ tay) ở `locales/`. 10 bản ngoài Việt và Anh chưa có người bản ngữ đọc lại |
 | Mã và hình | Game9K viết và vẽ mới bằng code. Mặt Chip là hình có sẵn. Font Baloo 2, Plus Jakarta Sans (SIL OFL 1.1) |
-| Nguồn khoa học | [118b-nguon-thoat-vi.md](118b-nguon-thoat-vi.md) |
+| Nguồn khoa học | [120b-nguon-thoat-vi.md](120b-nguon-thoat-vi.md) |
 
 Chủ dự án tham khảo ý tưởng của ứng dụng "Giải Mã Đĩa Đệm & Bảo Vệ Cột Sống Thắt Lưng" trên trang GON. Ứng dụng đó không có giấy phép. Phiên này không mở nó, không chép mã, chữ hay hình.
 
@@ -68,7 +68,7 @@ Xong một ngày thì mở ngày sau, dù được mấy sao. **Ôn trước** l
 
 ## 4. Số nào thật, số nào của game
 
-**Thật** (một người tình nguyện, nguồn ở 118b): nằm 20, tựa ra sau 60, ngồi thoải mái 92, đứng 100, đi 118, ngồi cúi hết mức 166, cúi gập 220, ôm thùng sát 220, giữ thùng xa 360, nhấc khuỵu gối 340, nhấc cúi lưng 460.
+**Thật** (một người tình nguyện, nguồn ở 120b): nằm 20, tựa ra sau 60, ngồi thoải mái 92, đứng 100, đi 118, ngồi cúi hết mức 166, cúi gập 220, ôm thùng sát 220, giữ thùng xa 360, nhấc khuỵu gối 340, nhấc cúi lưng 460.
 
 **Của game:**
 
@@ -109,7 +109,7 @@ Chip gợi ý khi chọn cách nặng nhất hai lần cùng kiểu, hoặc đ�
 
 ## 8. Việc còn lại
 
-1. Bác sĩ hoặc tiến sĩ đọc 118b.
+1. Bác sĩ hoặc tiến sĩ đọc 120b.
 2. Người bản ngữ đọc 10 ngôn ngữ, ưu tiên câu an toàn.
 3. So ảnh với game top.
 4. Áp migration sau khi gộp (phiên điều phối làm).

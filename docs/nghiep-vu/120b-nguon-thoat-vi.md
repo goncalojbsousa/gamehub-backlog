@@ -1,4 +1,4 @@
-# 118b · Nguồn của Chip tìm hiểu Thoát Vị
+# 120b · Nguồn của Chip tìm hiểu Thoát Vị
 
 Lập ngày 24/12/2026. **Chờ bác sĩ hoặc tiến sĩ xác nhận toàn bộ.**
 

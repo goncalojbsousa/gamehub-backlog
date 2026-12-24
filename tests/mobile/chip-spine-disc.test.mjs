@@ -1,4 +1,4 @@
-// Chip tìm hiểu Thoát Vị (docs/nghiep-vu/118-chip-tim-hieu-thoat-vi.md) on phones and a laptop: a whole day by taps, sliders and breaks,
+// Chip tìm hiểu Thoát Vị (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md) on phones and a laptop: a whole day by taps, sliders and breaks,
 // one day is one round with one whole score, nothing is cut, every button is thumb-sized, and nothing leaves this site.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
