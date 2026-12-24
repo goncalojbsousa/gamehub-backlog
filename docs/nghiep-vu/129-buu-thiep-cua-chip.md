@@ -1,6 +1,6 @@
-# 129 · Bưu thiếp của Chip (đã duyệt, chờ kiểm chứng dữ kiện)
+# 129 · Bưu thiếp của Chip (đã duyệt, chờ người đọc lại dữ kiện)
 
-Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình, 12 nơi và cả sáu câu ở mục 8** (24/12/2026). **Dữ kiện chưa kiểm chứng**: chữ chưa lên web khi chưa đối chiếu xong với trang gốc. Chưa có mã tính năng, chưa có migration.
+Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình, 12 nơi và cả sáu câu ở mục 8** (24/12/2026). Dữ kiện đã đối chiếu với văn bản gốc, còn 2 câu chưa kiểm chứng ([129b](129b-kiem-chung-buu-thiep.md)); chữ chưa lên web khi chưa có người đọc lại. Chưa có mã tính năng, chưa có migration.
 
 **Ý chính:** Chip đi tới những nơi có thật trên Trái Đất và gửi về một bưu thiếp. Người chơi mở bưu thiếp bằng cách chơi game. Mỗi tấm có một hình Chip ở nơi đó, 2–3 dòng kiến thức có nguồn, và gửi được cho bạn bè, người thân.
 
@@ -48,28 +48,29 @@ Sáu nơi ở Việt Nam, sáu nơi trên thế giới. Mỗi tấm có **đúng
 
 ### 2.2 Dữ kiện và nguồn
 
-> **Chưa đối chiếu trên trang gốc.** Mạng của phiên soạn chặn các trang này. Dữ kiện dưới đây lấy từ **trích đoạn kết quả tìm kiếm** của đúng trang chính thức đã dẫn. Người kiểm chứng phải mở từng trang trước khi chữ lên web.
+> **Đã đối chiếu với văn bản gốc ngày 24/12/2026**, xem từng câu ở [tài liệu 129b](129b-kiem-chung-buu-thiep.md): 26 câu khớp, 4 câu đã sửa, 2 câu (Đồng Văn) **chưa kiểm chứng**. Vẫn cần người đọc lại trước khi chữ lên web.
 
 | Số | Câu cho người chơi (bản nháp) | Nguồn |
 | --- | --- | --- |
-| 1 | Vịnh Hạ Long và quần đảo Cát Bà có 1.133 đảo lớn nhỏ. · Nhiều đảo là những cột đá vôi nhô lên từ mặt biển. · Năm 2023, UNESCO mở rộng khu di sản để gồm cả quần đảo Cát Bà. | [UNESCO 672](https://whc.unesco.org/en/list/672/), [quyết định 45 COM 8B.3](https://whc.unesco.org/en/decisions/8383/) |
-| 2 | Từ thế kỷ 15 tới 19, đây là một thương cảng nhỏ buôn bán với nhiều nước. · Mặt nhà quay ra phố để đón khách, lưng nhà mở ra sông để bốc dỡ hàng. | [UNESCO 948](https://whc.unesco.org/en/list/948/) |
-| 3 | Người Mông dẫn nước suối vào thửa cao nhất rồi cho chảy tràn xuống các thửa thấp. · Bậc thang làm nước chảy chậm lại, nhờ đó đất dốc bớt bị xói mòn. · Nơi đây là di tích quốc gia đặc biệt từ cuối năm 2019. | [Bộ VHTTDL](https://bvhttdl.gov.vn/di-tich-quoc-gia-dac-biet-ruong-bac-thang-mu-cang-chai-net-van-hoa-dac-sac-vung-cao-20251111103405198.htm), [Cổng tỉnh Yên Bái (cũ)](https://www.yenbai.gov.vn/Pages/Di-Tich-Cap-Quoc-Gia.aspx?ItemID=3&l=Ditichquocgiadacbiet), [FAO](https://openknowledge.fao.org/handle/20.500.14283/cc3414en) |
-| 4 | Sông Mê Kông bắt nguồn từ cao nguyên Tây Tạng và đổ ra Biển Đông. · Phù sa sông mang về bồi nên đồng bằng. · Hơn một nửa lượng lúa gạo của Việt Nam đến từ đây. | [Uỷ hội sông Mê Kông](https://www.mrcmekong.org/geography/), [USGS](https://pubs.usgs.gov/wsp/1608r/report.pdf), [Ngân hàng Thế giới](https://documents1.worldbank.org/curated/en/777141562733684045/pdf/Looking-at-Comparable-Deltas-Experiences-from-Mekong.pdf) |
-| 5 | San hô là động vật, không phải cây. · Mỗi con san hô nhỏ tự xây một bộ xương đá vôi, lâu ngày nối lại thành rạn. · Khu này có khoảng 3.000 rạn, trải dài khoảng 2.300 km. | [NOAA](https://oceanservice.noaa.gov/facts/coral.html), [Cơ quan quản lý rạn Great Barrier](https://www.gbrmpa.gov.au/learn/fascinating-facts-about-great-barrier-reef) |
-| 6 | Vùng đá vôi này bắt đầu hình thành từ khoảng 400 triệu năm trước. · Người ta đã khảo sát hơn 220 km hang động và sông ngầm. · Hang Sơn Đoòng có lối hang lớn nhất từng ghi nhận, xét theo đường kính và độ liền mạch. | [UNESCO 951](https://whc.unesco.org/en/list/951/), [quyết định 47 COM 8B.6](https://whc.unesco.org/en/decisions/8942/) |
-| 7 | Mỗi năm, các đàn linh dương đầu bò, linh dương gazelle và ngựa vằn đi một vòng khoảng 1.000 km. · Chúng đi để tìm cỏ và nước. | [UNESCO 156](https://whc.unesco.org/en/list/156/) |
-| 8 | Khoảng 60% vùng này là đá vôi. · Trong đá có hoá thạch san hô, bọ ba thuỳ và huệ biển, dấu vết của biển cổ. · Đây là Công viên địa chất toàn cầu UNESCO đầu tiên của Việt Nam. | [UNESCO](https://www.unesco.org/en/iggp/dong-van-karst-plateau-unesco-global-geopark), [Ban quản lý công viên](http://dongvangeopark.com/Di-san-dia-chat/di-san-dia-chat-tren-cong-vien-dia-chat-toan-cau-unesco-cao-nguyen-da-dong-van-17833) |
-| 9 | Sông Colorado bắt đầu tạo hẻm núi này khoảng 6 triệu năm trước. · Hẻm sâu khoảng 1,6 km. · Đá ở đáy hẻm khoảng 1,8 tỉ năm tuổi. | [NPS, số liệu](https://www.nps.gov/grca/learn/management/statistics.htm), [NPS, hỏi đáp](https://www.nps.gov/grca/faqs.htm) |
-| 10 | Nơi sông Negro gặp sông Solimões có những khu rừng ngập nước. · Hai loài cá heo nước ngọt sống ở đây. | [UNESCO 998](https://whc.unesco.org/en/list/998/) |
-| 11 | Có mười núi lửa trung tâm ở đây, tám ngọn nằm dưới băng. · Núi lửa hoạt động dưới băng có thể gây lũ bất ngờ. | [UNESCO, tin 2019](https://whc.unesco.org/en/news/2002), [đánh giá của IUCN](https://whc.unesco.org/document/176191) |
-| 12 | Đây là vùng bãi cát và bùn thuỷ triều liền một dải lớn nhất thế giới. · Sức hút của Mặt Trăng là nguyên nhân chính của thuỷ triều. · Mỗi năm có 10–12 triệu con chim dừng chân. | [UNESCO 1314](https://whc.unesco.org/en/list/1314/), [NOAA](https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html) |
+| 1 | Vịnh Hạ Long và quần đảo Cát Bà có 1.133 đảo lớn nhỏ. · Nhiều đảo là những cột đá vôi nhô lên từ mặt biển. · Năm 2023, UNESCO mở rộng khu di sản để gồm cả quần đảo Cát Bà. | [UNESCO, kỳ họp 45](https://whc.unesco.org/archive/2023/whc23-45com-19-en.pdf), [Bộ VHTTDL](https://bvhttdl.gov.vn/vinh-ha-long-va-quan-dao-cat-ba-duoc-unesco-cong-nhan-la-di-san-the-gioi-20230916222854897.htm) |
+| 2 | Từ thế kỷ 15 tới 19, đây là một thương cảng nhỏ buôn bán với nhiều nước. · Mặt nhà quay ra phố để đón khách, lưng nhà mở ra sông để bốc dỡ hàng. | [UNESCO 2014](https://whc.unesco.org/archive/2014/whc14-38com-8E-en.pdf) |
+| 3 | Người Mông dẫn nước suối vào thửa cao nhất rồi cho chảy tràn xuống các thửa thấp. · Bậc thang làm nước chảy chậm lại, nhờ đó đất dốc bớt bị xói mòn. · Nơi đây là di tích quốc gia đặc biệt từ cuối năm 2019. | [Bộ VHTTDL](https://bvhttdl.gov.vn/di-tich-quoc-gia-dac-biet-ruong-bac-thang-mu-cang-chai-net-van-hoa-dac-sac-vung-cao-20251111103405198.htm), [xếp hạng, 1/2020](https://bvhttdl.gov.vn/diem-bao-hoat-dong-nganh-van-hoa-the-thao-va-du-lich-ngay-6-1-2020-20200106114132781.htm), [FAO](https://openknowledge.fao.org/handle/20.500.14283/cc3414en) |
+| 4 | Sông Mê Kông bắt nguồn từ cao nguyên Tây Tạng và đổ ra Biển Đông. · Phù sa sông mang về bồi nên đồng bằng. · Khoảng một nửa lượng lúa gạo của Việt Nam đến từ đây. | [Uỷ hội sông Mê Kông](https://www.mrcmekong.org/geography/), [USGS](https://pubs.usgs.gov/wsp/1608r/report.pdf), [Ngân hàng Thế giới](https://documents1.worldbank.org/curated/en/777141562733684045/pdf/Looking-at-Comparable-Deltas-Experiences-from-Mekong.pdf) |
+| 5 | San hô là động vật, không phải cây. · Mỗi con san hô nhỏ tự xây một bộ xương đá vôi, lâu ngày nối lại thành rạn. · Khu này có khoảng 3.000 rạn, trải dài khoảng 2.300 km. | [NOAA](https://oceanservice.noaa.gov/facts/coral.html), [NOAA, Great Barrier](https://oceanservice.noaa.gov/facts/gbrlargeststructure.html) |
+| 6 | Vùng đá vôi này bắt đầu hình thành từ khoảng 400 triệu năm trước. · Nơi đây có hơn 100 km hang động và sông ngầm. · Hang Sơn Đoòng được cho là có lối hang lớn nhất thế giới. | [UNESCO 2015](https://whc.unesco.org/archive/2015/whc15-39com-8B-en.pdf) |
+| 7 | Mỗi năm, các đàn linh dương đầu bò, linh dương gazelle và ngựa vằn đi một vòng khoảng 1.000 km. · Chúng đi để tìm cỏ và nước. | [UNESCO 2012](https://whc.unesco.org/archive/2012/whc12-36com-8Ee.pdf) |
+| 8 | Khoảng 60% vùng này là đá vôi. **(chưa kiểm chứng)** · Trong đá có hoá thạch san hô, bọ ba thuỳ và huệ biển, dấu vết của biển cổ. **(chưa kiểm chứng)** · Đây là Công viên địa chất toàn cầu UNESCO đầu tiên của Việt Nam. | [Bộ VHTTDL](https://bvhttdl.gov.vn/tiem-nang-lon-cho-du-lich-vung-nui-20251105093449557.htm), [UNESCO (chưa mở được)](https://www.unesco.org/en/iggp/dong-van-karst-plateau-unesco-global-geopark) |
+| 9 | Sông Colorado bắt đầu tạo hẻm núi này khoảng 6 triệu năm trước. · Hẻm sâu khoảng 1,6 km. · Đá ở đáy hẻm già khoảng 1,8 tới 2 tỉ năm. | [NPS, số liệu](https://www.nps.gov/grca/learn/management/statistics.htm), [NPS, hỏi đáp](https://www.nps.gov/grca/faqs.htm) |
+| 10 | Nơi sông Negro gặp sông Solimões có những khu rừng ngập nước. · Hai loài cá heo nước ngọt sống ở đây. | [UNESCO 2015](https://whc.unesco.org/archive/2015/whc15-39com-8E-en.pdf) |
+| 11 | Có mười núi lửa trung tâm ở đây, tám ngọn nằm dưới băng. · Núi lửa hoạt động dưới băng có thể gây lũ bất ngờ. | [UNESCO, tin 2019](https://whc.unesco.org/en/news/2002) |
+| 12 | Đây là vùng bãi cát và bùn thuỷ triều liền một dải lớn nhất thế giới. · Sức hút của Mặt Trăng là nguyên nhân chính của thuỷ triều. · Mỗi năm có 10–12 triệu con chim dừng chân. | [UNESCO 2014](https://whc.unesco.org/archive/2014/whc14-38com-16en.pdf), [NOAA](https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html) |
 
-**Số liệu các nguồn ghi khác nhau, cần chọn khi kiểm chứng:**
+**Số liệu các nguồn ghi khác nhau, và cách đã chọn:**
 
 - Hạ Long: 1.133 đảo cho cả khu hiện nay; tài liệu cũ của UNESCO ghi khoảng 1.600.
 - Đồng Văn: UNESCO ghi khoảng 60% đá vôi, một trang của công viên ghi trên 90%.
-- Grand Canyon: tuổi đá 1,8 tỉ năm ở một số trang, "hơn hai tỉ năm" ở trang khác.
+- Grand Canyon: hai trang của NPS ghi 1,8 tỉ và gần 2 tỉ năm, nên câu ghi cả khoảng.
+- Phong Nha: văn bản UNESCO 2015 ghi hơn 104 km hang; số 220 km chưa mở được trang gốc.
 - Chiều dài sông Mê Kông (4.763 tới gần 5.000 km) và diện tích ruộng Mù Cang Chải lệch nhiều, nên **không đưa vào câu**.
 - Đàn thú Serengeti: "hai triệu" là số cũ, nên không ghi số con.
 
@@ -179,8 +180,8 @@ ALTER TABLE "ShareLink" ADD CONSTRAINT "ShareLink_postcard_check"
 
 | Rủi ro | Cách xử lý |
 | --- | --- |
-| **Dữ kiện chưa mở trang gốc** (mục 2.2) | Người có chuyên môn địa lý mở từng nguồn, ghi biên bản như tài liệu 78b. Chưa xong thì chưa lên web. |
-| **Tên tỉnh sau sắp xếp năm 2025** | Bản phác ghi Hội An thuộc Đà Nẵng, Phong Nha thuộc Quảng Trị, Đồng Văn thuộc Tuyên Quang, Mù Cang Chải thuộc Lào Cai. Cần đối chiếu văn bản nhà nước. |
+| **Dữ kiện còn 2 câu chưa kiểm chứng** (Đồng Văn) | Người có chuyên môn địa lý đọc lại theo [129b](129b-kiem-chung-buu-thiep.md), mục 4. Chưa xong thì chưa lên web. |
+| **Tên tỉnh sau sắp xếp năm 2025** | Đã khớp Nghị quyết 202/2025/QH15 (129b, mục 2): Hội An thuộc Đà Nẵng, Phong Nha thuộc Quảng Trị, Đồng Văn thuộc Tuyên Quang, Mù Cang Chải thuộc Lào Cai. |
 | **Hình sai thực tế** | Hình là tranh minh hoạ, trang ghi "Tranh vẽ, không theo tỉ lệ thật". Cần người xem lại: dáng thuyền, nhà Hội An, loài san hô, cá heo sông Amazon, núi lửa bốc khói. |
 | **Chủ quyền** | Không vẽ bản đồ. Nếu sau này có bản đồ Việt Nam thì phải đủ Hoàng Sa, Trường Sa và qua người duyệt. |
 | **Người Mông ở Mù Cang Chải** | Chỉ nói về kỹ thuật làm ruộng. Nhờ người am hiểu đọc lại. Không mặc trang phục dân tộc cho Chip. |
@@ -212,4 +213,4 @@ Cả trang trên điện thoại: các tệp `-390-full.webp`. Khối "Bưu thi�
 | 3 | Dùng mốc 25%, 50%, 75% của chặng Trái Đất, ngoài mốc xong chặng? | **Có.** Nếu chỉ tính xong chặng thì người chơi chờ 25 ngày trở lên mới có tấm từ Hành trình. |
 | 4 | Người chưa mở có đọc được kiến thức không? | **Có, chỉ khoá hình.** Tốt cho việc học và cho Google. Bản phác 2 đã sửa theo. |
 | 5 | Thêm loại link `POSTCARD` (một migration nhỏ)? | **Có.** Migration chỉ đẩy một lần khi cả tính năng xong. Tới lúc đó SQL nháp vẫn nằm ngoài `prisma/migrations/`. |
-| 6 | Ai kiểm chứng dữ kiện địa lý? | Phiên điều phối xin mở mạng tới các trang nguồn, rồi một phiên đối chiếu từng dòng với trang gốc. **Sau đó vẫn cần người đọc lại.** Chưa xong thì chữ chưa lên web. |
+| 6 | Ai kiểm chứng dữ kiện địa lý? | Phiên AI đã đối chiếu từng dòng với văn bản gốc (129b). **Vẫn cần người đọc lại.** Chưa xong thì chữ chưa lên web. |
