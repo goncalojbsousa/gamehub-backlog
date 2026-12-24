@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { gameClock, isShown, until } from './lib/game-clock.mjs';
 
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true },
@@ -30,19 +31,7 @@ async function layoutOk(page, label) {
     });
     assert.deepEqual(r, { sideways: false, small: [], cut: [], outside: [], over: [] }, label);
 }
-/** Counts time as the game does (game.js, frame(): at most 0.05 s a picture), so a machine that draws slowly has a slow clock too. */
-const gameClock = () => { let last = 0; window.__sec = 0; const tick = (ts) => { window.__sec += Math.min(0.05, (ts - last) / 1000 || 0); last = ts; requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
-/** Waits for the game to get somewhere within `sec` seconds of its own clock. A game that no longer draws fails after 10 s. */
-async function until(page, what, ready, sec, arg) {
-    const from = await page.evaluate(() => window.__sec); let at = from, moved = Date.now();
-    for (;;) {
-        const [now, ok] = [await page.evaluate(() => window.__sec), await page.evaluate(ready, arg)]; if (ok) return;
-        if (now !== at) { at = now; moved = Date.now(); }
-        assert.ok(now - from <= sec, `${what}: not within ${sec} s of the game's clock`); assert.ok(Date.now() - moved < 10_000, `${what}: the game stopped drawing`);
-        await page.waitForTimeout(60);
-    }
-}
-const isMode = (mode) => OrbitNow.state().mode === mode, isShown = (q) => !!document.querySelector(q)?.offsetWidth;
+const isMode = (mode) => OrbitNow.state().mode === mode;
 const open = (page, n) => page.evaluate((n) => OrbitNow.open({ type: 'level', n }), n);
 /** Sets Chip's own aim (angles of a burn mission are finer than a finger) and presses the button; holds it when the mission burns. */
 async function flyIt(page) {
