@@ -25,7 +25,7 @@ Nôn, tiêu chảy, thở gấp, khát và đi tiểu nhiều, bồn chồn, run
 
 ## Phòng tránh
 
-Cất kẹo và bánh trong tủ kín, nhất là dịp lễ khi nhà có nhiều hộp quà để trên bàn thấp.
+Cất kẹo và bánh trong tủ kín, nhất là dịp Tết hay Giáng Sinh, khi nhà có nhiều hộp quà để trên bàn thấp.
 `,
             infobox: {
                 'Chất gây hại': 'Theobromine và caffeine (nhóm methylxanthine)',
@@ -56,7 +56,7 @@ Vomiting, diarrhoea, panting, a lot of drinking and urinating, restlessness, tre
 
 ## How to avoid it
 
-Keep sweets and cakes in a closed cupboard, above all at holidays, when gift boxes sit on low tables.
+Keep sweets and cakes in a closed cupboard, above all at Lunar New Year and Christmas, when gift boxes sit on low tables.
 `,
             infobox: {
                 'What does harm': 'Theobromine and caffeine (methylxanthines)',

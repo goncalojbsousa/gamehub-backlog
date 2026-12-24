@@ -27,6 +27,8 @@ test('no doses, no home treatment, no phone numbers', () => {
         assert.doesNotMatch(all, /\d+([.,]\d+)?\s?(mg|g|gram|kg|ml|ounces?|oz|pounds?|lb|thìa|muỗng|teaspoons?)\b/i, `${at}: a dose`);
         assert.doesNotMatch(all, /gây nôn|móc họng|than hoạt|oxy già|induce vomiting|charcoal|peroxide/i, `${at}: home treatment`);
         assert.doesNotMatch(all, /\d{3}[\s.)-]*\d{3}[\s.-]*\d{3,4}/, `${at}: a phone number`);
+        // Name the season (Tết, Giáng Sinh): public pages leave the word "lễ" out (docs/quy-tac/01).
+        assert.doesNotMatch(all, /(?<!\p{L})lễ(?!\p{L})/iu, `${at}: "lễ"`);
     }
 });
 
