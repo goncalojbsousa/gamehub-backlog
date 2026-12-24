@@ -6816,6 +6816,8 @@ const hi: Catalogue = {
         "सूर्य को सीधे न देखें। ISO 12312-2 चश्मा पहनें या बारीक छेद से कागज़ पर पड़ी छवि देखें। धूप का चश्मा सुरक्षित नहीं है।",
     "owngame.g9k-rice-breeder.title":
         "Chip और धान की नई किस्में",
+    "owngame.g9k-tide-maze.title":
+        "Chip और ज्वार",
 };
 
 export default hi;

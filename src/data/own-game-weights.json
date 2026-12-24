@@ -304,5 +304,11 @@
         "webgl": true,
         "fps": 46,
         "slow": 5
+    },
+    "g9k-tide-maze": {
+        "kb": 102,
+        "webgl": false,
+        "fps": 39,
+        "slow": 1
     }
 }
