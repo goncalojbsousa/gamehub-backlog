@@ -1,3 +1,5 @@
+import type { Term } from './terms';
+
 /**
  * The part of Markdown wiki pages use: `##` and `###` headings, paragraphs, `- ` and `1. ` lists (one level inside
  * another), tables, `> ` quotes, **bold**, *italic*, `code` and [links](/wiki/…). Read on the server into plain data,
@@ -5,6 +7,8 @@
  */
 export type Inline =
     | { kind: 'text'; text: string }
+    /** A word of the glossary, found by linkTerms (terms.ts). */
+    | { kind: 'term'; text: string; term: Term }
     | { kind: 'code'; text: string }
     | { kind: 'bold' | 'italic'; children: Inline[] }
     | { kind: 'link'; href: string; external: boolean; children: Inline[] };

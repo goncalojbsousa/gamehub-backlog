@@ -6,9 +6,10 @@ import { test } from 'node:test';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { PAGES } from '../../src/lib/wiki/all.generated';
 import { inline, parseMarkdown, plain } from '../../src/lib/wiki/markdown';
-import { WIKI, WIKI_CATEGORIES, WIKI_GROUPS, findWiki, relatedWiki, wikiIn, wikiKey, wikiOfGame, wikiPath, wikiText, wordOfDay } from '../../src/lib/wiki/pages';
+import { WIKI, WIKI_CATEGORIES, dayPicks, findWiki, readingMinutes, relatedWiki, wikiIn, wikiKey, wikiOfGame, wikiPath, wikiText, wordOfDay } from '../../src/lib/wiki/pages';
 import { foldWiki, searchWiki } from '../../src/lib/wiki/search';
 import { wikiJsonLd, wikiMetadata } from '../../src/lib/wiki/seo';
+import { linkTerms, termsFor } from '../../src/lib/wiki/terms';
 import { sitemapEntries } from '../../src/lib/seo/sitemap-data';
 import type { WikiPage, WikiText } from '../../src/lib/wiki/types';
 
@@ -27,7 +28,6 @@ test('every file is a page; its folder and name are its category and slug', () =
         assert.match(page.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, file);
         assert.match(page.updated, DAY, file);
     }
-    assert.equal(WIKI_GROUPS.length, 6);
     assert.equal(new Set(WIKI_CATEGORIES).size, 8);
 });
 
@@ -120,6 +120,36 @@ test('Markdown: headings, nested lists, tables, quotes and links; HTML and odd s
     // Whatever the text, nothing is written as HTML.
     for (const f of ['src/components/wiki/markdown-body.tsx', 'src/app/[lang]/wiki/[category]/[slug]/page.tsx']) assert.doesNotMatch(readFileSync(path.join(ROOT, f), 'utf8'), /dangerouslySetInnerHTML/);
     assert.match(readFileSync(path.join(ROOT, 'src/components/wiki/markdown-body.tsx'), 'utf8'), /rel="noopener nofollow"/);
+});
+
+test('"Chip giải thích": the first mention of a glossary word, longest name first, never in headings or links', () => {
+    const term = (title: string) => ({ title, summary: `${title} là…`, href: '/wiki/glossary/x' });
+    const found = (md: string, titles: string[], lang: 'vi' | 'en' = 'vi') =>
+        [...JSON.stringify(linkTerms(parseMarkdown(md), titles.map(term), lang)).matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(found('## Tế bào\n\nMỗi **tế bào** có tế bào chất.\n\n- Tế bào', ['Tế bào']), ['tế bào']);
+    // "hoá học" inside the longer name is not a second word.
+    assert.deepEqual(found('Phản ứng hoá học là gì? Phản ứng hoá học!', ['Hoá học', 'Phản ứng hoá học']), ['Phản ứng hoá học']);
+    assert.deepEqual(found('[quỹ đạo](/wiki/a/b) `quỹ đạo` quỹ đạo', ['Quỹ đạo']), ['quỹ đạo']);
+    assert.deepEqual(found('Genetic cells and viruses', ['Gene', 'Cell', 'Virus'], 'en'), ['cells', 'viruses']);
+    for (const p of WIKI) {
+        const terms = termsFor(p, 'vi');
+        assert.ok(terms.every((t) => t.href !== wikiPath(p) && t.title !== p.text.vi.title), wikiKey(p));
+        // The words of the page stay as they were written.
+        const text = (md: ReturnType<typeof parseMarkdown>) => md.map((b) => (b.kind === 'paragraph' ? plain(b.text) : '')).join('|').normalize('NFC');
+        const blocks = parseMarkdown(p.text.vi.body);
+        assert.equal(text(linkTerms(blocks, terms, 'vi')), text(blocks), wikiKey(p));
+    }
+    // No AI and no request behind the card.
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/components/wiki/term-card.tsx'), 'utf8'), /fetch\(|\/api\//);
+});
+
+test('"Chip chọn hôm nay": the same books all day, each from another section; reading time from the length', () => {
+    const picks = dayPicks(new Date('2026-12-24T00:05:00+07:00'), 3);
+    assert.deepEqual(dayPicks(new Date('2026-12-24T23:55:00+07:00'), 3), picks);
+    assert.equal(new Set(picks.map((p) => p.category)).size, picks.length);
+    assert.notDeepEqual(dayPicks(new Date('2026-12-25T12:00:00+07:00'), 3), picks);
+    assert.equal(readingMinutes({ body: 'một hai' }), 1);
+    assert.equal(readingMinutes({ body: 'chữ '.repeat(600) }), 3);
 });
 
 test('"Từ trong ngày" is the same all day in Vietnam and comes from the glossary', () => {

@@ -7,13 +7,15 @@ import { CARD, FOCUS } from '@/src/components/news/news-bits';
 import type { LocaleCode } from '@/src/constants/locales';
 import { jsonLdText } from '@/src/lib/seo/jsonld';
 import { WIKI_COPY } from '@/src/lib/wiki/copy';
-import { WIKI_CATEGORIES, WIKI_GROUPS, wikiIn, wikiPath, wikiText, wikiLang } from '@/src/lib/wiki/pages';
+import { WIKI_CATEGORIES, readingMinutes, wikiIn, wikiLang, wikiPath, wikiText } from '@/src/lib/wiki/pages';
 import type { WikiCategory, WikiPage } from '@/src/lib/wiki/types';
+import { clothOf } from './bookshelf';
 
 export const COLUMNS = 'lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-x-5 xl:grid-cols-[minmax(0,1fr)_24rem] 2xl:grid-cols-[minmax(0,1fr)_26rem]';
 export const PLAIN_BUTTON = `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border_detail bg-color_sec px-4 text-sm font-semibold text-color_text hover:bg-color_hover ${FOCUS}`;
 
-export const iconOf = (category: WikiCategory): string => ({ space: '🔭', life: '🌱', chemistry: '⚗️' })[category as string] ?? WIKI_GROUPS.find((g) => g.categories.includes(category))!.icon;
+const ICONS: Record<WikiCategory, string> = { games: '🎮', space: '🔭', life: '🌱', chemistry: '⚗️', world: '🦊', events: '🎉', studios: '🛠️', glossary: '📖' };
+export const iconOf = (category: WikiCategory): string => ICONS[category];
 
 export function WikiFrame({ jsonLd, children }: { jsonLd: Array<Record<string, unknown>>; children: ReactNode }) {
     return (
@@ -28,15 +30,19 @@ export function WikiFrame({ jsonLd, children }: { jsonLd: Array<Record<string, u
     );
 }
 
-/** A page in a list: its icon, title and one-line summary. */
+/** A page in a list: a strip in its section's colour, title, one-line summary and reading time. */
 export function WikiCard({ page, locale, showCategory = false }: { page: WikiPage; locale: LocaleCode; showCategory?: boolean }) {
     const { lang, text } = wikiText(page, locale);
+    const copy = WIKI_COPY[wikiLang(locale)];
     return (
-        <Link href={wikiPath(page)} className={`${CARD} flex h-full gap-3 p-3.5 transition hover:border-color_accent ${FOCUS}`}>
-            <span aria-hidden="true" className="text-2xl leading-none">{iconOf(page.category)}</span>
-            <span className="min-w-0">
+        <Link href={wikiPath(page)} className={`${CARD} flex h-full overflow-hidden transition hover:border-color_accent ${FOCUS}`}>
+            <span aria-hidden="true" className={`w-2 shrink-0 ${clothOf(page.category)}`} />
+            <span className="min-w-0 p-3.5">
                 <span lang={lang} className="block font-bold leading-snug text-color_text">{text.title}</span>
-                {showCategory ? <span className="block text-xs text-color_text_sec">{WIKI_COPY[wikiLang(locale)].categories[page.category].name}</span> : null}
+                <span className="block text-xs text-color_text_sec">
+                    {showCategory ? `${copy.categories[page.category].name} · ` : ''}
+                    {copy.minutes(readingMinutes(text))}
+                </span>
                 <span lang={lang} className="mt-1 line-clamp-3 text-sm text-color_text_sec">{text.summary}</span>
             </span>
         </Link>

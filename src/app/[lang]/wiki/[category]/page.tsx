@@ -32,7 +32,7 @@ export default async function WikiCategoryPage({ params }: PageProps) {
     const locale = langParam(p);
     const lang = wikiLang(locale);
     const copy = WIKI_COPY[lang];
-    const { name, line } = copy.categories[category];
+    const { section: name, line } = copy.categories[category];
     // In the alphabet of the page's language, as in any reference book.
     const pages = wikiIn(category).sort((a, b) => wikiText(a, locale).text.title.localeCompare(wikiText(b, locale).text.title, lang));
     return (
