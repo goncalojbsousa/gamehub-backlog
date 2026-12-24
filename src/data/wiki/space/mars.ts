@@ -94,7 +94,7 @@ Phobos and Deimos are shaped like potatoes. Phobos is slowly closing in on Mars.
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/earth', 'space/asteroid-belt', 'space/opposition', 'space/seasons'],
+    related: ['space/earth', 'space/asteroid-belt', 'space/opposition', 'space/seasons', 'glossary/planet', 'glossary/rover'],
     sources: [
         { title: 'NASA NSSDCA · Mars Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Mars: Facts', url: 'https://science.nasa.gov/mars/facts/', accessed: '2026-12-24' },

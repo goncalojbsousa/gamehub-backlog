@@ -24,12 +24,13 @@ Bạn bấm nhảy nhưng nhân vật nhảy chậm mất một nhịp. Đó là
 
 You press jump, but the character jumps a beat late. That is high latency, which players often call “lag”.
 `,
-            infobox: { 'Also called': 'lag' },
+            infobox: { 'Also called': 'lag, network latency' },
         },
     },
     related: ['glossary/browser-game'],
     sources: [
         { title: 'MDN Web Docs: Web performance', url: 'https://developer.mozilla.org/en-US/docs/Web/Performance', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

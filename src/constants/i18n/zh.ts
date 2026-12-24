@@ -6806,6 +6806,8 @@ const zh: Catalogue = {
         "Chip 提醒你：不要直视太阳，即使它被遮住了一部分。请使用符合 ISO 12312-2 标准的日食眼镜，或让阳光穿过小孔，在纸上看太阳的影像。墨镜、胶片和熏黑的玻璃都不安全。小朋友请和大人一起看。",
     "astro.eyes.short":
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
+    "owngame.g9k-rice-breeder.title":
+        "Chip 水稻育种记",
 };
 
 export default zh;

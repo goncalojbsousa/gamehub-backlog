@@ -6806,6 +6806,8 @@ const es: Catalogue = {
         "Un consejo de Chip: no mires directamente al Sol, ni siquiera cuando esté cubierto en parte. Usa gafas para eclipses que cumplan la norma ISO 12312-2, o mira su imagen proyectada en un papel a través de un agujerito. Las gafas de sol, la película fotográfica y el vidrio ahumado no son seguros. Los niños, siempre con un adulto.",
     "astro.eyes.short":
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip cruza variedades de arroz",
 };
 
 export default es;

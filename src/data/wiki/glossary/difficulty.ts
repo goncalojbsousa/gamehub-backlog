@@ -30,5 +30,6 @@ In Gomoku you choose a computer opponent on Easy, Medium or Hard. Once you win s
     gameIds: ['g9k-co-caro'],
     related: ['glossary/game-level'],
     sources: [],
+    commonTitle: ['vi', 'en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -96,7 +96,7 @@ The Moon is drifting away from us by about 3.8 cm a year.
         },
     },
     gameIds: ['g9k-orbit-launch', 'g9k-time-train'],
-    related: ['space/earth', 'space/lunar-eclipse', 'space/solar-eclipse', 'space/gravity', 'glossary/gravity'],
+    related: ['space/earth', 'space/lunar-eclipse', 'space/solar-eclipse', 'space/gravity', 'glossary/gravity', 'glossary/orbit'],
     sources: [
         { title: 'NASA NSSDCA · Moon Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Moon Facts', url: 'https://science.nasa.gov/moon/facts/', accessed: '2026-12-24' },
