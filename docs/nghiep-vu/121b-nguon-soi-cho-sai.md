@@ -37,7 +37,7 @@ Mỗi thẻ do Game9K tự viết bằng lời của mình, không chép câu t�
 | --- | --- | --- | --- | --- |
 | `whale-gills` | **Cá voi thở bằng phổi.** Cá voi là thú, không có mang. Nó ngoi lên và thở qua hai lỗ thở trên đỉnh đầu. | [Smithsonian Ocean](https://ocean.si.edu/ocean-life/marine-mammals/whales) | Trích đoạn | Trích đoạn nói về hai lỗ thở và phổi; "không có mang" là suy ra từ việc cá voi là thú. |
 | `whale-tailup` | **Đuôi cá voi nằm ngang.** Cá voi quẫy đuôi lên xuống. Đuôi cá thì dựng đứng và quẫy sang hai bên. | [UC Berkeley, Understanding Evolution](https://evolution.berkeley.edu/what-are-evograms/the-evolution-of-whales/) | Trích đoạn |  |
-| `whale-teeth` | **Cá voi lưng gù không có răng.** Hàm trên của nó có hàng trăm tấm sừng xếp như chiếc lược, để lọc nhuyễn thể và cá nhỏ. | [Alaska Department of Fish and Game](https://www.adfg.alaska.gov/static/education/wns/humpback_whale.pdf) | Trích đoạn | Nguồn ghi 270–400 tấm nhưng không rõ mỗi bên hay cả hai, nên thẻ viết "hàng trăm". |
+| `whale-teeth` | **Cá voi lưng gù không có răng.** Hàm trên của nó có hàng trăm tấm sừng xếp như chiếc lược, để lọc nhuyễn thể và cá nhỏ. | [NOAA Fisheries](https://www.fisheries.noaa.gov/species/humpback-whale) | Trích đoạn | Các nguồn ghi từ 270 tới 440 tấm, không thống nhất là mỗi bên hay cả hai, nên thẻ viết "hàng trăm". |
 
 ## Sao la (*Pseudoryx nghetinhensis*)
 

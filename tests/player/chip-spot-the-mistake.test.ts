@@ -85,7 +85,7 @@ test('twelve languages carry every button, name and card; Chip stays Chip; every
         for (const [a, b] of Object.values(t.cards)) assert.ok(a.length > 3 && a.length < 60 && b.length > 15 && b.length < 190, `${l}: ${a}`);
         if (l !== 'vi') for (const k of keys) if (l !== 'en') assert.ok(t.ui[k] !== X.en.ui[k] || ['source', 'pts'].includes(k), `${l}.${k} is still English`);
     }
-    for (const c of C.CARDS) { const [name, url] = C.SOURCE[c]; assert.ok(name && /^https:\/\//.test(url) && !/wikipedia/i.test(url), c); assert.ok(paper.includes(url) && paper.includes(X.vi.cards[c][1]), `${c}: sentence or source missing in 121b`); }
+    for (const c of C.CARDS) { const [name, url] = C.SOURCE[c]; assert.ok(name && /^https:\/\//.test(url) && !/wikipedia|\.pdf$/i.test(url), `${c}: a web page (Chrome shows no PDF in a tab opened from the game frame)`); assert.ok(paper.includes(url) && paper.includes(X.vi.cards[c][1]), `${c}: sentence or source missing in 121b`); }
     for (const id of C.IDS) assert.ok(paper.includes(C.SPECIES[id].sci));
 });
 
