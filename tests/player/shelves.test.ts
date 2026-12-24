@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ageAllowed, catalogueShelves, SHELF_SIZE, type ShelfGame } from '../../src/lib/shelves/home';
+import { ageAllowed, catalogueLists, catalogueShelves, SHELF_SIZE, type ShelfGame } from '../../src/lib/shelves/home';
 import { ownGames, RETIRED_OWN_GAMES } from '../../src/data/own-games';
 import { DISCOVERY_SLOTS, orderShelf, skillWeights, taste } from '../../src/lib/shelves/taste';
 
@@ -20,7 +20,10 @@ test('catalogue fallback builds need shelves without hidden card games or 18+', 
     assert.ok(ids.includes('quick') && ids.includes('brain'));
     // Only Game9K's own games send scores.
     const friends = data.shelves.find((s) => s.id === 'friends')!;
-    assert.deepEqual(friends.games.map((g) => g.slug).sort(), ownGames.map((g) => g.id).filter((id) => !RETIRED_OWN_GAMES.has(id)).sort());
+    const own = ownGames.map((g) => g.id).filter((id) => !RETIRED_OWN_GAMES.has(id));
+    assert.deepEqual([...catalogueLists('16+').friends!].sort(), [...own].sort(), '"see all" has every one of them');
+    // The home page sends at most two shelves' worth; with the 49th own game (25/12/2026) that is no longer all of them.
+    assert.equal(friends.games.length, Math.min(own.length, SHELF_SIZE * 2)); assert.ok(friends.games.every((g) => own.includes(g.slug)));
     const brain = data.shelves.find((s) => s.id === 'brain')!;
     assert.ok(brain.games.every((g) => ['MEMORY', 'LOGIC', 'MATH'].includes(g.skills[0])));
     assert.ok(data.shelves.every((s) => s.games.every((g) => g.age !== '18+')));

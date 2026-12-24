@@ -44,7 +44,7 @@ export const OWN_GAME_SCIENCE_LINKS: Readonly<Record<string, ReadonlyArray<{ nam
 
 /**
  * Own games where a lower score is better: the score is a time in seconds.
- * GameCuration.scoreOrder holds the same (migration 20261226090000); a lost
+ * GameCuration.scoreOrder holds the same (migrations 20261226090000 and 20270201090000); a lost
  * round of these games is sent without a score.
  */
-export const OWN_GAMES_LOWER_IS_BETTER: ReadonlySet<string> = new Set(['g9k-sudoku', 'g9k-do-min', 'g9k-noi-so']);
+export const OWN_GAMES_LOWER_IS_BETTER: ReadonlySet<string> = new Set(['g9k-sudoku', 'g9k-do-min', 'g9k-noi-so', 'g9k-chip-zoo']);

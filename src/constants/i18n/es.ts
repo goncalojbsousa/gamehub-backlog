@@ -6820,6 +6820,8 @@ const es: Catalogue = {
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "owngame.g9k-chip-zoo.title":
+        "Encuentra a Chip en el zoo",
 };
 
 export default es;

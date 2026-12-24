@@ -6820,6 +6820,8 @@ const fr: Catalogue = {
         "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
     "owngame.g9k-rice-breeder.title":
         "Chip croise les riz",
+    "owngame.g9k-chip-zoo.title":
+        "Trouve Chip au zoo",
 };
 
 export default fr;

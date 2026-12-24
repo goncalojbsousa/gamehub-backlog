@@ -6820,6 +6820,8 @@ const zh: Catalogue = {
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
     "owngame.g9k-rice-breeder.title":
         "Chip 水稻育种记",
+    "owngame.g9k-chip-zoo.title":
+        "在动物园找 Chip",
 };
 
 export default zh;

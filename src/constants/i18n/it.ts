@@ -6820,6 +6820,8 @@ const it: Catalogue = {
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
     "owngame.g9k-rice-breeder.title":
         "Chip incrocia le varietà di riso",
+    "owngame.g9k-chip-zoo.title":
+        "Trova Chip allo zoo",
 };
 
 export default it;

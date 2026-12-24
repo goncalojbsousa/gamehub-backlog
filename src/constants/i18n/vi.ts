@@ -6822,6 +6822,8 @@ const vi = {
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
     "owngame.g9k-rice-breeder.title":
         "Chip Lai Giống Lúa",
+    "owngame.g9k-chip-zoo.title":
+        "Tìm Chip trong vườn thú",
 };
 
 export type TranslationKey = keyof typeof vi;
