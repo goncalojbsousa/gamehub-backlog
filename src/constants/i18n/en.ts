@@ -6776,6 +6776,8 @@ const en: Catalogue = {
         "Chip's Bridge Builder",
     "edu.subject.physics":
         "Physics",
+    "owngame.g9k-orbit-launch.title":
+        "Chip’s Orbit Launch",
 };
 
 export default en;
