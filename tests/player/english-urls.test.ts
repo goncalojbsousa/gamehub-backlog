@@ -49,6 +49,7 @@ const APPROVED = new Set(
     engine
     runner sound
     time train facts
+    family tree generations
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pin coast ground fine places
     pea garden scene
