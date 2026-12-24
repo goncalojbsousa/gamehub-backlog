@@ -108,7 +108,7 @@ export function MyNotebookView({ games, subjects }: Shelf) {
                 </p>
             ) : null}
 
-            {identity ? <UnfinishedGames identity={identity} /> : null}
+            {identity ? <UnfinishedGames identity={identity} games={games} /> : null}
 
             {chapters === null ? (
                 <div aria-hidden className="mt-6 h-40 rounded-2xl border border-border_detail bg-color_sec motion-safe:animate-pulse" />
