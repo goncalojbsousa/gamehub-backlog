@@ -12,7 +12,7 @@ export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECT
 
 /** In the order they are offered. */
 export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = {
-    health: ['g9k-chip-runner', 'g9k-heart-beat', 'g9k-meal-journey', 'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-nerve-path'],
+    health: ['g9k-chip-runner', 'g9k-heart-beat', 'g9k-meal-journey', 'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol', 'g9k-nerve-path', 'g9k-chip-spine-disc'],
     chemistry: ['g9k-molecule-lab', 'g9k-carbon-chain'],
     // Plants, a pond's microbes, how a protein chain folds (HP model), and telling animals apart.
     biology: ['g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi', 'g9k-animal-guess'],

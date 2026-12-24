@@ -6792,6 +6792,8 @@ const fr: Catalogue = {
         "Recevoir des soutiens pour les studios sur Launchpad, via un prestataire de paiement agréé",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus, facultatif : salons plus grands, tournois, décorations. Pas encore de date, et jamais payer pour gagner",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip explore le disque du dos",
 };
 
 export default fr;

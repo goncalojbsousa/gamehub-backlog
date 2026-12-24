@@ -6792,6 +6792,8 @@ const ru: Catalogue = {
         "Приём поддержки для студий в Launchpad через лицензированного платёжного партнёра",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus по желанию: комнаты побольше, турниры, украшения. Даты пока нет, победу купить нельзя",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip изучает диск позвоночника",
 };
 
 export default ru;

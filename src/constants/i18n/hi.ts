@@ -6792,6 +6792,8 @@ const hi: Catalogue = {
         "Launchpad पर लाइसेंस प्राप्त भुगतान सेवा से स्टूडियो के लिए समर्थन राशि लेना",
     "roadmap.item.5.0.0.features.8":
         "वैकल्पिक Game9K Plus: बड़े रूम, टूर्नामेंट, सजावट। अभी तारीख तय नहीं, और पैसे देकर जीत नहीं",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip और रीढ़ की डिस्क",
 };
 
 export default hi;

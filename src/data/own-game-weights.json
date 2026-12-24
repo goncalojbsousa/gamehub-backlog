@@ -286,5 +286,11 @@
         "webgl": false,
         "fps": 59,
         "slow": 0
+    },
+    "g9k-chip-spine-disc": {
+        "kb": 110,
+        "webgl": false,
+        "fps": 40,
+        "slow": 1
     }
 }

@@ -60,6 +60,7 @@ const APPROVED = new Set(
     made
     passkeys registration options
     bridge
+    spine disc
     two players
     fair slice sheet
     hall songs synth

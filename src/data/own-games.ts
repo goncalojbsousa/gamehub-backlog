@@ -64,7 +64,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
- * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
+ * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
+ * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/118-chip-tim-hieu-thoat-vi.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -501,6 +502,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-chip-spine-disc',
+        title: 'Chip tìm hiểu Thoát Vị',
+        url: '/g/chip-spine-disc/index.html',
+        image: '/g/covers/chip-spine-disc.png',
+        description: 'Chăm đĩa đệm thắt lưng qua một ngày: ngồi học, gõ máy, bê thùng, đi ngủ. Chọn tư thế rồi xem đĩa đệm bị ép hay hút nước, ghi điểm khi lưng được nhẹ. Bốn nhân vật, một ngày dài đổi mỗi hôm, có màn ôn trước và sổ tay.',
+        searchEn: 'Human body health simulation: spine, intervertebral disc, posture, back care.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -559,4 +569,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
+    'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
 };

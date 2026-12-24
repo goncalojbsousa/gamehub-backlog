@@ -6792,6 +6792,8 @@ const zh: Catalogue = {
         "在 Launchpad 通过持牌支付机构接受对工作室的支持",
     "roadmap.item.5.0.0.features.8":
         "可选的 Game9K Plus：更大的房间、比赛、装饰。日期未定，不能花钱买胜利",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip 探秘椎间盘",
 };
 
 export default zh;
