@@ -58,7 +58,7 @@ G9K.load({ progress: OrbitCore.reached }).then(function (saved) {
         begin(false); now.round = true; talk(); deck(); idle();
     }
     /** Two people on one device: no XP and no record, play time still counts (owner, 23/12/2026). */
-    function begin(two) { if (G9K.together) G9K.together(two === true); G9K.roundStart(); }
+    function begin(two) { G9K.together(two === true); G9K.roundStart(); }
     function leave() { if (now && now.round) { now.round = false; G9K.roundEnd(); } held = false; S.engine(false); hush(); }
     function name(b) { return tx(X.BODY[b]); }
     function look2() {
