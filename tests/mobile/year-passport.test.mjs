@@ -1,4 +1,4 @@
-// Hộ chiếu Game9K (tài liệu 132) trên điện thoại: vuốt lật trang, nút chạm đủ lớn, không tràn ngang; dưới 18
+// Hộ chiếu Game9K (tài liệu 138) trên điện thoại: vuốt lật trang, nút chạm đủ lớn, không tràn ngang; dưới 18
 // không có nút chia sẻ ra ngoài. API trả lời bằng dữ liệu mẫu, không cần database.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';

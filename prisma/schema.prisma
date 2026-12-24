@@ -2352,7 +2352,7 @@ model GroupMoment {
   @@index([expiresAt], name: "idx_group_moment_expires")
 }
 
-// Hộ chiếu Game9K (docs/nghiep-vu/132-ho-chieu-game9k.md, migration 20270215090000_player_passport): a member
+// Hộ chiếu Game9K (docs/nghiep-vu/138-ho-chieu-game9k.md, migration 20270215090000_player_passport): a member
 // posted the passport of a year into a group. Who, where and which year only: the numbers are worked
 // out again on every read, and the row goes when the member leaves.
 model GroupPassport {

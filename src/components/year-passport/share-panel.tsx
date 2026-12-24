@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Beside the holder's own passport (doc 132): show it outside (the site's share sheet and two pictures)
+ * Beside the holder's own passport (doc 138): show it outside (the site's share sheet and two pictures)
  * and post it in a group. Nothing is sent or posted before a tap. Who may do what is decided on the
  * server; this only says it: under 18, family groups only.
  */

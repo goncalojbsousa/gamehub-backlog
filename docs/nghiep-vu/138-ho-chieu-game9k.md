@@ -1,4 +1,4 @@
-# 132 · Hộ chiếu Game9K
+# 138 · Hộ chiếu Game9K
 
 Ngày: 24/12/2026. Trạng thái: đã có mã, **chờ chủ dự án duyệt giao diện**. Migration chưa áp lên Supabase.
 
@@ -15,7 +15,7 @@ Cảm hứng là trang tổng kết năm dạng cuốn hộ chiếu của Google
 | 1. Bìa | Chip, năm, cấp bậc (9 bậc), nhãn dán hành tinh mới nhất | `XpLedgerEntry`, `chip_loadout` |
 | 2. Game của năm | Game chơi nhiều nhất, kỷ lục của chính mình, hai game kế tiếp, tổng số | `PlayerGameDay` |
 | 3. Hành trình | Mười hành tinh, ngày làm thử thách, chuỗi dài nhất | `JourneyStage`, `PlayerDay` |
-| 4. Bưu thiếp của Chip | **Chỗ để sẵn.** Tài liệu 129 chưa có mã | `postcards: []` |
+| 4. Bưu thiếp của Chip | **Chỗ để sẵn.** Tài liệu 129 mới có bản phác | `postcards: []` |
 | 5. Garage | Chip, tàu xe, đồ trên kệ | `src/lib/chip-items` |
 
 - **Lật trang:** vuốt trên điện thoại, nút, hoặc phím mũi tên. Từ 1024px mở hai trang một lúc. Người chọn giảm chuyển động thì không có hiệu ứng lật.
@@ -76,13 +76,13 @@ Một migration: `20270215090000_player_passport`.
 
 | | Sáng | Tối |
 | --- | --- | --- |
-| Điện thoại, bìa | ![](anh/132/cover-390-light.webp) | ![](anh/132/cover-390-dark.webp) |
-| Điện thoại, trang game | ![](anh/132/games-390-light.webp) | ![](anh/132/games-390-dark.webp) |
-| Máy tính, trang 2–3 | ![](anh/132/spread-1440-light.webp) | ![](anh/132/spread-1440-dark.webp) |
+| Điện thoại, bìa | ![](anh/138/cover-390-light.webp) | ![](anh/138/cover-390-dark.webp) |
+| Điện thoại, trang game | ![](anh/138/games-390-light.webp) | ![](anh/138/games-390-dark.webp) |
+| Máy tính, trang 2–3 | ![](anh/138/spread-1440-light.webp) | ![](anh/138/spread-1440-dark.webp) |
 
 Ảnh chia sẻ 9:16 và 1:1:
 
-![](anh/132/card-story.webp) ![](anh/132/card-square.webp)
+![](anh/138/card-story.webp) ![](anh/138/card-square.webp)
 
 ## 7. Kiểm tra
 

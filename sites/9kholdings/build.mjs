@@ -4,7 +4,7 @@
  *   node sites/9kholdings/build.mjs            ghi mọi trang
  *   node sites/9kholdings/build.mjs --check    báo lỗi nếu trang cũ hơn build.mjs hay copy/
  *
- * Sửa chữ ở copy/<mã>.mjs, không sửa thẳng file .html. Trang không có JavaScript.
+ * Sửa chữ ở copy/<mã>.mjs, không sửa thẳng file .html. JavaScript duy nhất là assets/contact.js (hai form liên hệ); thiếu nó trang vẫn đủ, nút email thay cho form.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +14,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const TODO = '[chủ dự án điền]';
 
 // ── Chủ dự án điền ở đây ────────────────────────────────────────────────────
-/** Email nhận thư. Còn TODO thì Dockerfile từ chối đóng gói, nên ô trống không lên trang thật. */
-const EMAIL = { investors: TODO, reviewers: TODO };
+/** Email chung của trang, hiện khi không có JavaScript hoặc form gửi lỗi. Form tự gửi qua game9k.com (src/lib/holdings-contact/). Không ghi email cá nhân ở đây. */
+const EMAIL = { investors: 'admin@game9k.com', reviewers: 'admin@game9k.com' };
 /** Dòng pháp nhân ở chân trang (tên đầy đủ, bang đăng ký, địa chỉ). Pháp nhân ở Mỹ (chủ dự án, 23/12/2026); chờ tên chính xác. Để trống thì trang không hiện dòng này. */
 const LEGAL = { vi: '', en: '' };
 // ────────────────────────────────────────────────────────────────────────────
@@ -44,7 +44,20 @@ const brand = `<svg viewBox="246 0 212 112" aria-hidden="true">${badge}</svg>`;
 
 const mail = (to, subject, label, cls) => to === TODO
     ? `<a class="btn ${cls}" href="mailto:?subject=${encodeURIComponent(subject)}">${esc(label)}: ${TODO}</a>`
-    : `<a class="btn ${cls}" href="mailto:${esc(to)}?subject=${encodeURIComponent(subject)}">${esc(label)}</a>`;
+    : `<a class="btn ${cls}" href="mailto:${esc(to)}?subject=${encodeURIComponent(subject)}">${esc(label)}: <span dir="ltr">${esc(to)}</span></a>`;
+
+/** Nút email cho lúc không có JavaScript, và form ẩn mà contact.js bật lên. Độ dài khớp HOLDINGS_MAX, ô bẫy khớp HOLDINGS_TRAP (src/lib/holdings-contact/handle.ts). */
+const contact = (topic, to, subject, label, cls, f) => `<p class="btns">${mail(to, subject, label, cls)}</p>
+<form class="contact" data-topic="${topic}" ${['sending', 'done', 'check', 'fail'].map((k) => `data-${k}="${esc(f[k])}"`).join(' ')} aria-label="${esc(label)}" hidden>
+<h3>${esc(label)}</h3>
+<div class="row"><label>${esc(f.name)}<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>${esc(f.email)}<input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
+<label>${esc(f.message)}<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input class="trap" name="g9k_leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">${esc(f.privacy)}</p>
+<button class="btn ${cls}" type="submit">${esc(f.send)}</button>
+<p role="status"></p>
+</form>`;
 
 function page(lang) {
     const t = T[lang];
@@ -89,7 +102,8 @@ ${Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${S
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -130,10 +144,10 @@ ${Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${S
 <section class="band"><h2>${esc(t.riskH)}</h2><p class="lead">${esc(t.riskP)}</p>
 <dl class="risks">${t.risks.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
 <section class="band two check"><h2>${esc(t.ruleH)}</h2><div class="card">${ticks(t.rules)}</div></section>
-<section class="band invest ask"><p class="btns">${mail(EMAIL.investors, t.invSub, t.invBtn, 'white')}</p><p class="small">${esc(t.offer)}</p></section>
+<section class="band invest ask">${contact('investor', EMAIL.investors, t.invSub, t.invBtn, 'white', t.form)}<p class="small">${esc(t.offer)}</p></section>
 <section class="band two"><div><h2>${esc(t.chipH)}</h2><p class="lead">${esc(t.chipP)}</p></div><img class="pic" src="/assets/chip-in-ship.svg" width="400" height="400" alt="Chip, 9KShip" loading="lazy"></section>
 <section class="band two check" id="${st}"><div><h2>${esc(t.stH)}</h2><p class="lead">${esc(t.stP)}</p></div><div class="card">${ticks(t.st)}<p class="btns"><a class="btn blue" href="${game9k}/studio/submit">${esc(t.stBtn)}</a></p></div></section>
-<section class="band two phd" id="${ph}"><div><h2>${esc(t.phH)}</h2><p class="lead">${esc(t.phP)}</p>${ticks(t.ph)}<p class="btns">${mail(EMAIL.reviewers, t.phSub, t.phBtn, 'blue')}</p></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
+<section class="band two phd" id="${ph}"><div><h2>${esc(t.phH)}</h2><p class="lead">${esc(t.phP)}</p>${ticks(t.ph)}${contact('reviewer', EMAIL.reviewers, t.phSub, t.phBtn, 'blue', t.form)}</div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
 </main>
 <footer class="band"><p><strong>${esc(t.foot)}</strong></p>${legal ? `<p>${esc(legal)}</p>` : ''}
 <ul>${t.links.map((l, i) => `<li><a href="${footLinks[i]}">${esc(l)}</a></li>`).join('')}</ul><ul aria-label="${esc(t.langs)}">${langLinks}</ul><p>© 2026 9K Holdings. ${esc(t.footNote)}</p></footer>

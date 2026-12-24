@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const orbit = link?.kind === 'ORBIT' ? await orbitOf(link.score).catch(() => null) : null;
     // Doc 95: an idea of one game, in the team's words ("Game thủ Game9K mong: …").
     const idea = link?.kind === 'IDEA' ? await sharedIdea(link.score) : null;
-    // Hộ chiếu Game9K (doc 132): null once its maker may no longer share it.
+    // Hộ chiếu Game9K (doc 138): null once its maker may no longer share it.
     const passport = link?.kind === 'PASSPORT' ? await passportForShare(code).catch(() => null) : null;
     const copy = shared
         ? recapCopy(shared.recap, shared.nickname)

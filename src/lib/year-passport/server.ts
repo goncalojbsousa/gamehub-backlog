@@ -1,5 +1,5 @@
 /**
- * Hộ chiếu Game9K, server side (docs/nghiep-vu/132-ho-chieu-game9k.md).
+ * Hộ chiếu Game9K, server side (docs/nghiep-vu/138-ho-chieu-game9k.md).
  *
  * No auth imports: routes resolve the player and pass it in. Every number is worked out again from
  * the synced tables and stops at the end of the passport's year (Vietnam time), so an old passport

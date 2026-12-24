@@ -70,6 +70,7 @@ const APPROVED = new Set(
     idea ideas tag tags tap taps note notes
     webhooks
     passport passports groups
+    webhooks contact holdings
     notebook coach saves
     wiki`.split(/\s+/).filter(Boolean),
 );
