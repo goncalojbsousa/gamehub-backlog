@@ -29,5 +29,6 @@ You take a great group photo. Before posting it, you ask everyone in it: “Is i
     sources: [
         { title: 'FTC: Protecting personal information, parents versus kids', url: 'https://consumer.ftc.gov/consumer-alerts/2025/08/parents-versus-kids-challenge-who-knows-more-about-protecting-personal-information', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

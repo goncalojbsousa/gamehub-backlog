@@ -103,7 +103,7 @@ All four are in [Sky appointments](/events#astro). To find out how the tilt make
             },
         },
     },
-    related: ['space/seasons', 'space/earth', 'space/perihelion'],
+    related: ['space/seasons', 'space/earth', 'space/perihelion', 'glossary/orbit'],
     sources: [
         { title: 'NASA · Facts About Earth', url: 'https://science.nasa.gov/earth/facts/', accessed: '2026-12-24' },
         { title: 'NASA NSSDCA · Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html', accessed: '2026-12-24' },

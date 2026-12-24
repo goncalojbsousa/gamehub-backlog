@@ -2046,7 +2046,7 @@ const ko: Catalogue = {
     "quality.trial":
         "시험 중",
     "quality.liked":
-        "GamePix 투표 {n}표 중 {p}%가 좋아했어요.",
+        "투표 {n}표 중 {p}%가 좋아했어요.",
     "quality.likedBody":
         "2만여 개 게임 중 실제 플레이어 투표로 고르고, 제목·설명·표지를 다시 확인했어요. Game9K에서 28일 동안 200회 열리면 Game9K만의 Q 점수도 생겨요.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const ko: Catalogue = {
         "게임 스튜디오용",
     "footer.copyright":
         "저작권 신고",
+    "footer.security":
+        "보안",
+    "seo.security.title":
+        "보안 문제 신고",
+    "seo.security.description":
+        "Game9K에서 취약점을 발견하셨나요? 테스트할 수 있는 범위, 신고 방법, 답변 기간, 신고자 보호 약속과 이름 표기 방식을 확인하세요. 다른 사람에게 말하기 전에 먼저 알려 주세요.",
     "studio.f.image":
         "커버 이미지 링크",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip의 틀린 곳 찾기",
     "nav.wiki":
         "Game9K 위키",
     "wiki.readOn":
@@ -6798,6 +6806,8 @@ const ko: Catalogue = {
         "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
     "owngame.g9k-chip-spine-disc.title":
         "Chip의 척추 디스크 탐구",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip과 배우는 18대 호칭",
     "astro.where.vnPart":
         "보이는 곳: {where}. 베트남에서는 일부 지역에서 부분식만 보입니다.",
     "astro.where.none":
@@ -6806,6 +6816,8 @@ const ko: Catalogue = {
         "Chip의 당부: 일부가 가려졌을 때도 태양을 직접 보지 마세요. ISO 12312-2 기준에 맞는 일식 안경을 쓰거나, 작은 구멍을 통해 종이에 비친 태양의 모습을 보세요. 선글라스, 사진 필름, 그을린 유리는 안전하지 않아요. 어린이는 어른과 함께 보세요.",
     "astro.eyes.short":
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip의 벼 품종 만들기",
 };
 
 export default ko;

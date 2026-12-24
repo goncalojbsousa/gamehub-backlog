@@ -30,5 +30,6 @@ Cut a cake into 8 equal pieces and eat 3 of them: you have eaten 3/8 of the cake
     sources: [
         { title: 'OpenStax Prealgebra 2e: 4.1 Visualize Fractions', url: 'https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

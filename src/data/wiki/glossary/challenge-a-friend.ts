@@ -27,7 +27,8 @@ You score 2,400 in 2048 Number Merge and send the link to your grandmother. That
         },
     },
     gameIds: ['g9k-2048'],
-    related: ['glossary/personal-best', 'glossary/leaderboard', 'glossary/daily-challenge'],
+    related: ['world/friend-challenges', 'glossary/personal-best', 'glossary/leaderboard', 'glossary/daily-challenge'],
     sources: [],
+    commonTitle: ['vi', 'en'],
     updated: '2026-12-24',
 } satisfies WikiPage;

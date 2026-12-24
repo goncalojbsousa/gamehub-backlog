@@ -90,7 +90,7 @@ Charon, the largest moon, is about half as wide as Pluto. The two always keep th
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/neptune', 'space/asteroid-belt', 'space/orbit', 'space/gravity-assist'],
+    related: ['space/neptune', 'space/asteroid-belt', 'space/orbit', 'space/gravity-assist', 'glossary/planet'],
     sources: [
         { title: 'NASA NSSDCA · Pluto Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html', accessed: '2026-12-24' },
         { title: 'NASA · Pluto: Facts', url: 'https://science.nasa.gov/dwarf-planets/pluto/facts/', accessed: '2026-12-24' },

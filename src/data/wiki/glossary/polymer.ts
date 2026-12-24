@@ -27,7 +27,7 @@ Join thousands of ethylene molecules and you get polyethylene (PE), the plastic 
         },
     },
     gameIds: ['g9k-carbon-chain'],
-    related: ['glossary/molecule', 'glossary/protein', 'glossary/chemical-bond'],
+    related: ['chemistry/polymer', 'glossary/molecule', 'glossary/protein', 'glossary/chemical-bond'],
     newsSlugs: ['carbon-chain-guide'],
     sources: [
         { title: 'OpenStax Biology 2e: 3.1 Synthesis of Biological Macromolecules', url: 'https://openstax.org/books/biology-2e/pages/3-1-synthesis-of-biological-macromolecules', accessed: '2026-12-24' },

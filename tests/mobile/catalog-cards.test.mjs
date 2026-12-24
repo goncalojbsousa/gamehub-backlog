@@ -15,7 +15,9 @@ for (const engine of ENGINES) {
         await browser?.close();
     });
 
-    for (const path of ['/', '/games?category=puzzle']) {
+    // match3: every cover comes from a publisher. Our own games come first in their category with covers from this site, which do
+    // load, so a category we make many games for (puzzle: 29 of the 36 on page one, 24/12/2026) has too few pictures to break.
+    for (const path of ['/', '/games?category=match3']) {
         test(`${engine}: ${path} without its pictures shows names, not broken pictures`, async () => {
             const { page, context, errors } = await phonePage(browser, PHONES[1], { serviceWorkers: 'block' });
             // No service worker (as in moments.test.mjs): once it claims the page, WebKit no longer hands requests

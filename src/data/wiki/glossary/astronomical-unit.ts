@@ -27,7 +27,7 @@ Jupiter is about 5.2 AU from the Sun, more than five times as far as Earth.
             infobox: { 'Also called': 'AU' },
         },
     },
-    related: ['glossary/light-year', 'glossary/orbit', 'glossary/perihelion'],
+    related: ['space/astronomical-unit', 'space/sun', 'glossary/light-year', 'glossary/orbit', 'glossary/perihelion'],
     sources: [
         { title: 'NASA: Cosmic Distances', url: 'https://science.nasa.gov/solar-system/cosmic-distances/', accessed: '2026-12-24' },
     ],

@@ -2046,7 +2046,7 @@ const ar: Catalogue = {
     "quality.trial":
         "قيد التجربة",
     "quality.liked":
-        "أعجبت {p}% من اللاعبين، من أصل {n} صوتًا على GamePix.",
+        "أعجبت {p}% من اللاعبين، من أصل {n} صوتًا.",
     "quality.likedBody":
         "اختيرت من أكثر من 20,000 لعبة حسب أصوات اللاعبين الحقيقية، ثم روجع الاسم والوصف والغلاف. بعد 200 جلسة على Game9K خلال 28 يومًا تحصل أيضًا على درجة Q الخاصة بـ Game9K.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const ar: Catalogue = {
         "لاستوديوهات الألعاب",
     "footer.copyright":
         "شكاوى حقوق النشر",
+    "footer.security":
+        "الأمان",
+    "seo.security.title":
+        "الإبلاغ عن مشكلة أمنية",
+    "seo.security.description":
+        "هل وجدت ثغرة في Game9K؟ تعرّف على ما يمكنك اختباره، وطريقة إرسال البلاغ، ومواعيد الرد، وتعهدنا بحماية المبلّغين، وكيف نذكر من ساهموا.",
     "studio.f.image":
         "رابط صورة الغلاف",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip يكتشف الخطأ",
     "nav.wiki":
         "ويكي Game9K",
     "wiki.readOn":
@@ -6798,6 +6806,8 @@ const ar: Catalogue = {
         "Game9K Plus الاختيارية: غرف أكبر وبطولات وزينة. لا موعد بعد، ولا دفع من أجل الفوز",
     "owngame.g9k-chip-spine-disc.title":
         "Chip يستكشف قرص الظهر",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip يتعلّم أسماء 18 جيلًا",
     "astro.where.vnPart":
         "يُرى من: {where}. وفي فيتنام يُرى جزئيًا فقط، حسب المكان.",
     "astro.where.none":
@@ -6806,6 +6816,8 @@ const ar: Catalogue = {
         "نصيحة من Chip: لا تنظر إلى الشمس مباشرة، حتى عندما يُحجب جزء منها. استخدم نظارات كسوف مطابقة لمعيار ISO 12312-2، أو شاهد صورتها الساقطة على ورقة عبر ثقب صغير. النظارات الشمسية وأفلام التصوير والزجاج المدخّن ليست آمنة. وليشاهد الأطفال مع شخص بالغ.",
     "astro.eyes.short":
         "لا تنظر إلى الشمس مباشرة. استخدم نظارات ISO 12312-2 أو شاهد صورتها على ورقة عبر ثقب صغير. النظارات الشمسية ليست آمنة.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip يهجّن أصناف الأرز",
 };
 
 export default ar;

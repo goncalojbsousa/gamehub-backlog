@@ -152,6 +152,41 @@ for (const engine of ENGINES) {
     });
 }
 
+for (const engine of ENGINES) {
+    test(`${engine}: "Chip đố bạn" waits for a tap, lets the reader try again and ends without a grade`, async () => {
+        const browser = await launch(engine);
+        try {
+            const { page, context, errors } = await phonePage(browser, PHONES[0]);
+            await open(page, '/wiki/world/eighteen-generations');
+            const quiz = page.getByTestId('wiki-quiz');
+            assert.equal(await quiz.locator('li').count(), 0, 'nothing asked before the tap');
+            await quiz.getByRole('button', { name: 'Bắt đầu' }).click();
+            const total = 10;
+            for (let n = 1; n <= total; n++) {
+                await quiz.getByText(`Câu ${n} trên ${total}`).waitFor();
+                const next = quiz.getByRole('button', { name: n < total ? 'Câu tiếp theo' : 'Xong' });
+                for (const option of await quiz.locator('li button').all()) {
+                    assert.ok((await option.boundingBox()).height >= 44);
+                    await option.click();
+                    if (await next.count()) break;
+                }
+                assert.match(await quiz.getByRole('status').textContent(), /^Đúng rồi!/);
+                assert.ok((await sideways(page)) <= 1);
+                await next.click();
+            }
+            assert.match(await quiz.textContent(), /Bạn đã đi hết các câu!/);
+            // The first option is right in three of the ten, so seven come back for another look.
+            assert.equal(await quiz.locator('li').count(), 7);
+            await quiz.getByRole('button', { name: 'Chơi lại' }).click();
+            await quiz.getByText(`Câu 1 trên ${total}`).waitFor();
+            assert.deepEqual(real(errors), []);
+            await context.close();
+        } finally {
+            await browser.close();
+        }
+    });
+}
+
 test('laptop: the facts stand open in the side column; "Trang ngẫu nhiên" opens a wiki page', async () => {
     const browser = await launch(ENGINES[0]);
     try {

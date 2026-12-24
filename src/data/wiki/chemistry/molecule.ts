@@ -90,7 +90,7 @@ Chip Builds Molecules lets you put together H₂O, CO₂, CH₄ and more. Chip B
         },
     },
     gameIds: ['g9k-molecule-lab', 'g9k-carbon-chain'],
-    related: ['chemistry/atom', 'chemistry/water-molecule', 'chemistry/carbon-dioxide', 'chemistry/polymer'],
+    related: ['chemistry/atom', 'chemistry/water-molecule', 'chemistry/carbon-dioxide', 'chemistry/polymer', 'glossary/molecule', 'glossary/chemical-bond'],
     newsSlugs: ['molecule-lab-guide', 'carbon-chain-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e, 7.3 Lewis Symbols and Structures', url: 'https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures', accessed: '2026-12-24' },

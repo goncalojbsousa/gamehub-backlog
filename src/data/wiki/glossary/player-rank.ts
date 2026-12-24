@@ -26,7 +26,8 @@ You reach 100 XP and move up from rank 1 to rank 2.
 `,
         },
     },
-    related: ['glossary/experience-points', 'glossary/game-level'],
+    related: ['world/levels', 'glossary/experience-points', 'glossary/game-level'],
     sources: [],
+    commonTitle: ['vi'],
     updated: '2026-12-24',
 } satisfies WikiPage;
