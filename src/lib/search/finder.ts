@@ -3,8 +3,9 @@ import { playComboGames } from '@/src/data/playcombo-games';
 import type { PlayComboCategoryId, PlayComboGame } from '@/src/data/playcombo';
 import { minAge } from '@/src/data/age-ratings';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
-import { TOGETHER_IDS } from '@/src/lib/shelves/lobby';
+import { OWN_TOGETHER_IDS, TOGETHER_IDS } from '@/src/lib/shelves/lobby';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
+import { nearGames, soonFor, subjectGames, subjectOf, type Subject } from '@/src/lib/learn/subjects';
 import { ASK_VALUES, askValues, foldAsk, readAsk, without, type Ask, type AskValue, type Genre, type Skill } from './ask';
 
 /**
@@ -17,7 +18,7 @@ import { ASK_VALUES, askValues, foldAsk, readAsk, without, type Ask, type AskVal
 export const FINDER_PICKS = 8;
 
 /** Why a game is in the answer: an understood value, or the topic words. */
-export type FinderWhy = AskValue | 'topic';
+export type FinderWhy = AskValue | 'topic' | 'near';
 
 export interface FinderPick {
     game: PlayComboGame;
@@ -37,6 +38,15 @@ export interface FinderAnswer {
      * shooting game for this age): the answer says so instead of pretending.
      */
     missing: AskValue[];
+    /** A subject was asked for. `ready`: the picks teach it; otherwise they are the nearest games. */
+    study: FinderStudy | null;
+}
+
+export interface FinderStudy {
+    subject: Subject;
+    ready: boolean;
+    /** Id of the subject's game still being made, or null. */
+    soon: string | null;
 }
 
 /** Chip phrases in every language, so a chip tapped in any language reads back. */
@@ -119,7 +129,7 @@ const KID_FRIENDLY: PlayComboCategoryId[] = ['memory', 'quiz', 'puzzle', 'girls'
 const KID_DEFAULT_AGE = 7;
 
 const words = (title: string) => ` ${foldAsk(title)} `;
-const forTwo = (g: PlayComboGame) => TOGETHER_IDS.includes(g.id) || /\b(2|two)[ -]?players?\b/i.test(g.title);
+const forTwo = (g: PlayComboGame) => OWN_TOGETHER_IDS.includes(g.id) || TOGETHER_IDS.includes(g.id) || /\b(2|two)[ -]?players?\b/i.test(g.title);
 
 /**
  * Picks for a question. Games that meet more of what was asked come first,
@@ -147,8 +157,10 @@ export function answerRead(read: Ask, { hidden = [], ratings = {}, anyway = fals
 
     const topic = read.rest.length >= 2 ? searchArcadeGames(read.rest, Number.MAX_SAFE_INTEGER) : [];
     const topicRank = new Map(topic.map((g, i) => [g.id, i]));
-    const answer: FinderAnswer = { values, age: read.age, rest: read.rest, withoutValue, picks: [], missing: [] };
+    const answer: FinderAnswer = { values, age: read.age, rest: read.rest, withoutValue, picks: [], missing: [], study: null };
     if (!values.length && !(anyway && !read.rest)) return answer;
+    const subject = subjectOf(read);
+    if (subject) return studyAnswer(read, subject, answer, { hidden, ratings, topicRank });
     const genres = read.genres ?? [];
     const notGenres = read.notGenres ?? [];
     // No shooting game fits: the nearest are action games, said as such.
@@ -157,7 +169,7 @@ export function answerRead(read: Ask, { hidden = [], ratings = {}, anyway = fals
     const soloOnly = values.every((v) => v === 'company.solo') && !read.rest;
     const hiddenSet = new Set(hidden);
     const ageCap = read.company === 'kid' ? (read.age ?? KID_DEFAULT_AGE) : 12;
-    const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number; direct: number }> = [];
+    const scored: Array<{ game: PlayComboGame; why: FinderWhy[]; score: number; order: number; direct: number; turn: number }> = [];
 
     playComboGames.forEach((game, order) => {
         if (hiddenSet.has(game.id)) return;
@@ -196,16 +208,60 @@ export function answerRead(read: Ask, { hidden = [], ratings = {}, anyway = fals
         // "Một mình" alone narrows nothing (almost every game plays solo): the
         // selection's own order answers, best first.
         if (!why.length && !soloOnly) return;
-        scored.push({ game, why, score, order, direct });
+        scored.push({ game, why, score, order, direct, turn: 0 });
     });
 
+    // Two on one device: among equal matches, our own games and the publishers' take turns, so both are seen.
+    if (read.company === 'two') {
+        const seen = new Map<string, number>();
+        for (const s of scored) {
+            const key = [s.direct, s.why.length, s.score, OWN_TOGETHER_IDS.includes(s.game.id)].join('|');
+            s.turn = seen.get(key) ?? 0;
+            seen.set(key, s.turn + 1);
+        }
+    }
+
     // A game of the kind asked beats a stand-in (an action game for "bắn súng").
-    scored.sort((a, b) => b.direct - a.direct || b.why.length - a.why.length || b.score - a.score || a.order - b.order);
+    scored.sort((a, b) => b.direct - a.direct || b.why.length - a.why.length || b.score - a.score || a.turn - b.turn || a.order - b.order);
     const chosen = genres.length > 1 ? takeTurns(scored, genres.map(stand)) : scored.slice(0, FINDER_PICKS);
     answer.picks = chosen.map(({ game, why }) => ({ game: { ...game, description: '' }, why }));
     answer.missing = genres
         .filter((g) => !answer.picks.some((p) => p.why.includes(`genre.${g}`)))
         .map((g) => `genre.${g}` as AskValue);
+    return answer;
+}
+
+/** What says "this is about the subject": the chip the player's words became. */
+const subjectValue = (subject: Subject): AskValue => (subject === 'english' ? 'skill.LANGUAGE' : subject === 'math' ? 'skill.MATH' : `subject.${subject}`);
+
+/**
+ * "học anh văn": the games that teach the subject, in the order they were chosen; the other points of the
+ * question (age, time, mood, a topic) only move them. A child's age and two players stay hard rules. When
+ * none fits, the nearest games are shown and called that.
+ */
+function studyAnswer(read: Ask, subject: Subject, answer: FinderAnswer, { hidden, ratings, topicRank }: { hidden: readonly string[]; ratings: Record<string, string>; topicRank: Map<string, number> }): FinderAnswer {
+    const cap = read.age ?? (read.company === 'kid' ? KID_DEFAULT_AGE : 12);
+    const value = subjectValue(subject);
+    const pick = (ids: readonly string[], tag: FinderWhy): FinderPick[] =>
+        ids
+            .flatMap((id, order) => {
+                const game = playComboGames.find((g) => g.id === id);
+                if (!game || hidden.includes(id) || minAge(game, ratings[id]) > cap || (read.company === 'two' && !forTwo(game))) return [];
+                const why: FinderWhy[] = [tag];
+                if (read.company === 'two') why.push('company.two');
+                if (read.company === 'kid') why.push('company.kid');
+                if (read.mood && MOOD[read.mood].includes(game.category)) why.push(`mood.${read.mood}`);
+                if (read.time && TIME[read.time].includes(game.category)) why.push(`time.${read.time}`);
+                if (topicRank.has(id)) why.push('topic');
+                return [{ game: { ...game, description: '' }, why, order }];
+            })
+            .sort((a, b) => b.why.length - a.why.length || a.order - b.order)
+            .slice(0, FINDER_PICKS)
+            .map(({ game, why }) => ({ game, why }));
+    answer.picks = pick(subjectGames(subject), value);
+    const ready = answer.picks.length > 0;
+    if (!ready) answer.picks = pick(nearGames(subject), 'near');
+    answer.study = { subject, ready, soon: soonFor(subject, (id) => playComboGames.some((g) => g.id === id)) };
     return answer;
 }
 

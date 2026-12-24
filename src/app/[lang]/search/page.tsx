@@ -2,6 +2,8 @@ import { searchArcadeGames, PAGE_ARCADE_LIMIT } from "@/src/lib/searchArcade";
 import { isUnverifiedLoreQuery } from "@/src/lib/search/lore";
 import { ageRatings, hiddenSlugs, withoutHidden } from "@/src/lib/shelves/hidden";
 import { answerQuestion, answerRead, PLAN_AXIS, readQuestion } from "@/src/lib/search/finder";
+import { foldAsk } from "@/src/lib/search/ask";
+import { subjectOf } from "@/src/lib/learn/subjects";
 import { clarify } from "@/src/lib/search/clarify";
 import { searchStudioGames } from "@/src/lib/catalog/studio";
 import { buildGamePlan, looksLikeIntent } from "@/src/lib/gamePlan";
@@ -45,7 +47,8 @@ export async function generateMetadata({ searchParams, params: route }: SearchPr
  */
 const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     const params = await searchParams;
-    const term = params.term || params.q || "";
+    // One space between words, none around: "học anh văn " is "học anh văn".
+    const term = (params.term || params.q || "").replace(/\s+/g, ' ').trim();
     // A8: aliens and unverified mysteries find nothing and build no plan; the
     // page offers games to play now instead.
     const lore = term ? isUnverifiedLoreQuery(term) : false;
@@ -54,11 +57,12 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
     // "Lộ trình rèn trí nhớ" asks for a plan even when it is too short to read as
     // a goal: the skill names the plan's axis.
     const read = term ? readQuestion(term) : null;
-    const planText = !term || lore ? null : looksLikeIntent(term) ? term : read?.path && read.skill ? `${term} ${PLAN_AXIS[read.skill]}` : null;
+    const subject = read ? subjectOf(read) : null;
+    const planText = !term || lore ? null : looksLikeIntent(term) || (subject && (read?.study || read?.path)) ? term : read?.path && read.skill ? `${term} ${PLAN_AXIS[read.skill]}` : null;
 
     // E2: studio games (a few rows from the database, cached) lead the hits.
     // The plan is built here because it picks from the whole catalogue.
-    const [arcadeGames, plan, finder] = term
+    const [hits, plan, finder] = term
         ? await Promise.all([
               lore
                   ? []
@@ -67,13 +71,19 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
                         .then((hits) => hits.slice(0, PAGE_ARCADE_LIMIT)),
               planText
                   ? Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => {
-                        const built = buildGamePlan(planText, hidden, ratings);
+                        const built = buildGamePlan(planText, hidden, ratings, read ? { subject, age: read.age } : undefined);
+                        // A subject with no game yet: the finder says so; a plan made of other games would not teach it.
+                        if (subject && !built.subject) return null;
                         return { ...built, intent: { ...built.intent, text: term } };
                     })
                   : null,
               lore ? null : Promise.all([hiddenSlugs(), ageRatings()]).then(([hidden, ratings]) => answerQuestion(term, { hidden, ratings })),
           ])
         : [[], null, null];
+
+    // A subject is answered by its own games; below them only games whose title holds the words typed.
+    const asked = foldAsk(term);
+    const arcadeGames = subject ? hits.filter((g) => foldAsk(g.title).includes(asked)) : hits;
 
     // Doc 38 · a vague question ("chơi gì", "game nhẹ nhàng") gets one or two
     // short questions with ready answers instead of a guessed list.
@@ -85,7 +95,7 @@ const Search: React.FC<SearchProps> = async ({ searchParams }) => {
         ? { ...answerRead(read, { hidden: await hiddenSlugs(), ratings: await ageRatings(), anyway: true }), withoutValue: {} }
         : finder;
     const showFinder = !!answer && (answer.values.length > 0 || (asking?.cards.length ?? 0) > 0 || (skippedVague && answer.picks.length > 0));
-    const fallback = arcadeGames.length === 0 && !skippedVague;
+    const fallback = arcadeGames.length === 0 && !skippedVague && !(subject && finder?.picks.length);
 
     return (
         <SearchPage

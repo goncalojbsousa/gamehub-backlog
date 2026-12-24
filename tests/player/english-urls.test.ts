@@ -49,11 +49,14 @@ const APPROVED = new Set(
     engine
     runner sound
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
+    pin coast ground fine places
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
+    bridge
+    two players
     fair slice sheet
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines

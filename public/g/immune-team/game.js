@@ -159,7 +159,7 @@
 
     // ─── Rounds ───
     function start(mode, organ) {
-        s = P.create(mode, organ, W / H); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; fingers = {}; mouse = null; sendNow = false; closeVeil(); kept.plays++; save(); inRound = true; G9K.roundStart(); dress();
+        s = P.create(mode, organ, W / H); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; fingers = {}; mouse = null; sendNow = false; closeVeil(); kept.plays++; save(); inRound = true; G9K.together(mode !== 'solo'); G9K.roundStart(); dress();
         if (mode === 'duel') toast(T('Phía trên: chạm để thả vi khuẩn. Phía dưới: kéo để bảo vệ.', 'Top: tap to send germs. Bottom: drag to defend.'), 3); else if (kept.plays <= 3) { tip(fine ? 'moveKeys' : 'move', 3.4); setTimeout(function () { if (running && s.score === 0) tip('mark', 3); }, 4200); }
     }
     function dress() {

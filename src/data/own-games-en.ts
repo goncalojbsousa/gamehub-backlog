@@ -19,9 +19,9 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-xay-thap': 'Time the swinging crane to drop each floor of the tower straight. A perfect fit earns a bonus, and three drops off the tower end the round. Your score is the number of floors.',
     'g9k-ban-sao': 'Fly a spaceship, shoot down the stars and round shapes coming from every side, and pick up items that make you stronger level by level.',
     'g9k-sudoku': 'Fill in 1 to 9 so that every row, column and 3×3 box holds all nine numbers. Four levels from Easy to Very hard; the faster you solve it, the better.',
-    'g9k-o-an-quan': 'A Vietnamese folk game: sow your stones around a board of ten small squares and two mandarin squares, and capture as many of the computer’s as you can. Each mandarin is worth 10 points.',
-    'g9k-co-caro': 'Get 5 stones in a row, across, down or diagonally, before the computer does. Three levels: Easy, Medium and Hard; the fewer moves you need to win, the higher your score.',
-    'g9k-co-vua-3d': '3D chess with stone pieces under a starry sky: play the computer at three levels, Easy, Medium and Hard, drag to turn the board, and see captured pieces break into shards. The fewer moves you need to win, the higher your score.',
+    'g9k-o-an-quan': 'A Vietnamese folk game: sow your stones around a board of ten small squares and two mandarin squares, and capture as many as you can. Each mandarin is worth 10 points. Play the computer, or two players on one device.',
+    'g9k-co-caro': 'Get 5 stones in a row, across, down or diagonally, before your opponent does. Play the computer at three levels, or two players on one device. The fewer moves you need to beat the computer, the higher your score.',
+    'g9k-co-vua-3d': '3D chess with stone pieces under a starry sky: play the computer at three levels, or two players on one device. Drag to turn the board, and see captured pieces break into shards. The fewer moves you need to beat the computer, the higher your score.',
     'g9k-co-vua-thang-dau': 'Climb a ladder of 8 chess opponents, from Bé Su at 600 Elo to Ông Đức at 2000 Elo, each with their own style. Win to unlock the next one, with a move list, take-backs and your record against each opponent.',
     'g9k-xep-bi': 'Move balls to empty squares to line up 5 of the same colour and clear them. Every move that clears nothing brings 3 new balls, and a full board ends the round.',
     'g9k-ran-san-moi': 'Swipe to steer the snake: eat to grow longer, and do not hit a wall or bite yourself. The longer the snake, the faster it goes. Your score is its length.',
@@ -52,6 +52,8 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-music-hall': 'Tap in time and play seven Vietnamese folk songs with Chip on the rice drum, bamboo xylophone, bamboo flute, zither, moon lute and one-string gourd. Three levels, playable without sound, an instrument notebook and two players on one song.',
     'g9k-winter-bells': 'Ring a set of handbells on the beat and light up the windows of a snowy town. Six well-known tunes, three levels. Play alone, or two on one device with half of the bells each: the tune only comes out when both ring.',
     'g9k-english-hunt': 'Listen to Chip say an English word, then tap the right thing in the picture: a kitchen, a classroom, a park, a market, a bedroom and a beach. Start with single words, move on to phrases, then short sentences. With a word book and a new picture every day.',
+    'g9k-earth-pin': 'Chip gives clues about a real place: the landscape, the climate, an animal that lives there. Drop your pin on the world map; the closer it is, the more points you get. 10 journeys, 50 places and one shared set of five every day. Play alone or as two on one device.',
+    'g9k-bridge-builder': 'Join wood, steel and cables within a budget so Chip can drive across the river. Pulled bars turn blue and pressed bars turn orange, so you see what to strengthen. 15 levels and a notebook of real bridges.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

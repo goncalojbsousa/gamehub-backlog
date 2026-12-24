@@ -7,7 +7,7 @@ import { getUserId } from '@/src/lib/auth/getUserIdServerAction';
 import { prisma } from '@/src/lib/prisma';
 import { searchArcadeGames } from '@/src/lib/searchArcade';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
-import type { FinderWhy } from '@/src/lib/search/finder';
+import type { FinderStudy, FinderWhy } from '@/src/lib/search/finder';
 import type { AskValue } from '@/src/lib/search/ask';
 
 /**
@@ -26,6 +26,8 @@ export interface FinderReply {
     rest: string;
     /** Claude's line about what it understood, when the model read the message. */
     reply: string | null;
+    /** A school subject was asked for: whether the picks teach it, and what is being made. */
+    study?: FinderStudy | null;
     /** True when the model read the message (the panel says so). */
     ai: boolean;
     /** Picks with their reasons; for a plain title, the title hits (no reasons). */
@@ -70,6 +72,7 @@ export async function GET(request: Request) {
         age: answer.age,
         rest: answer.rest,
         reply: ai?.reply ?? null,
+        study: answer.study,
         ai: Boolean(ai),
         picks: games.slice(0, PICKS).map(({ game, why }) => ({ id: game.id, title: game.title, image: game.image, category: game.category, why })),
     };

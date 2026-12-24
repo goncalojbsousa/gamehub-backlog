@@ -68,7 +68,7 @@ Bước đầu đã vào `main` cùng PR #373: hàm địa chỉ `playPath`, `id
 | `/news/[slug]` | 162,3 | 157,4 | 155,4 | 165 |
 | `/jams/[slug]` | 160,4 | 155,5 | 153,4 | 165 |
 
-**Sau khi gộp #364 và #371** (main `4711da5a`, thêm Sổ tay học tập và bản lưu game): trang chủ 185,0 · `/chip/home` 168,1 · `/play/[id]` 190,5 · `/gamification` 162,8 · `/studio` 199,8 · `/me/time` 157,5 · `/press` 163,4 · `/me/notebook` 160,7 kB. `/me/notebook` cũng nhận danh sách game và môn học từ server qua props. Mọi trần giữ nguyên.
+**Sau khi gộp main `8888d1d0`** (24/12/2026; thêm Sổ tay học tập, bản lưu game, hai game mới của #375 và #376, hướng dẫn học): trang chủ 184,4 · `/chip/home` 163,4 · `/play/[id]` 189,8 · `/search` 176,7 · `/gamification` 157,4 · `/studio` 196,2 · `/me/time` 153,9 · `/press` 159,0 · `/me/notebook` 158,4 kB. `/me/notebook` cũng nhận danh sách game và môn học từ server qua props. Mọi trần giữ nguyên.
 
 **Thêm game có làm tăng không:** với PR này, trang chủ đo được 184,6 kB khi có 39 game và 184,7 kB sau khi gộp main với bốn game mới cùng các thay đổi khác. Dựng thử riêng với PR #374 (thêm một game và môn "Tin học"): trang chủ không đổi. **Môn học mới** vẫn thêm một nhãn ngắn vào trang có hàng lọc môn.
 

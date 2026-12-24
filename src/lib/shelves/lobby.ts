@@ -28,10 +28,28 @@ const MAX_PER_CATEGORY = 2;
 /** The billboard turns through this many of the best games before one comes back. */
 const BILLBOARD_POOL = 60;
 
-/** Two people on one device, as the makers describe their games: a parent and a child, or two friends. */
+/**
+ * Two people on one device, as the makers describe their games: a parent and a child, or two friends.
+ * Checkers Legend and Chess Master 3D: their makers only speak of an AI opponent; the owner keeps them here (23/12/2026).
+ */
 export const TOGETHER_IDS = [
     'ludo-legend', 'checkers-legend', 'snakes-and-ladders', 'master-checkers', 'chess-master-3d',
     'block-vs-block-ii', 'archery-king', 'racing-ball-3d', 'head-soccer-2023', 'j6t3h3sw8', '81lzoewoz', '12-minibattles-two-players',
+];
+
+/** The two above that the owner keeps: /family shows them early, inside the two rows a laptop has room for. */
+export const OWNER_TOGETHER_IDS = ['checkers-legend', 'chess-master-3d'];
+
+/**
+ * Game9K's own games with a real mode for two on one device (docs 97 and 98), best for a family first.
+ * tests/player/two-players.test.ts checks that each one has the mode in its code: add a game here
+ * only once it does. Chip Khám Phá Cơ Thể is last, because small phones hide its two-player button.
+ */
+export const OWN_TOGETHER_IDS = [
+    'g9k-o-an-quan', 'g9k-co-caro', 'g9k-co-vua-3d', 'g9k-tinh-nham',
+    'g9k-fair-slice', 'g9k-animal-guess', 'g9k-dau-phao-tuyet',
+    'g9k-immune-team', 'g9k-organ-tank', 'g9k-cell-patrol',
+    'g9k-music-hall', 'g9k-winter-bells', 'g9k-earth-pin', 'g9k-chip-runner',
 ];
 
 /** The need shelves for the home page: `games` too, because "Vì bạn đã chơi…" picks straight from it. */

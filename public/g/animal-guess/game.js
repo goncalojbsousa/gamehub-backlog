@@ -16,7 +16,7 @@
     var g = null, s = null, inRound = false, busy = false, timer = 0, tiles = [];
     function play(duel, seed) {
         leave(); S.close(); var rnd = P.random(seed || 1 + Math.floor(Math.random() * 1e9)); g = { duel: duel, rnd: rnd, list: P.secrets(rnd, duel ? null : kept.met), i: -1, sum: 0, marks: [], wins: [0, 0], who: 0 };
-        kept.plays++; save(); inRound = true; G9K.roundStart(); $('play').hidden = false; $('play').classList.toggle('duel', duel); next();
+        kept.plays++; save(); inRound = true; G9K.together(duel === true); G9K.roundStart(); $('play').hidden = false; $('play').classList.toggle('duel', duel); next();
     }
     function next() { g.i++; if (duelOver() || g.i >= P.GAMES) return finish(); s = P.create(g.list[g.i], g.rnd); if (g.duel) g.who = g.i % 2; S.close(); busy = false; build(); paint(); say(); }
     function duelOver() { return g.duel && Math.max(g.wins[0], g.wins[1]) >= WIN; }
