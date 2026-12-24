@@ -2708,7 +2708,7 @@ const vi = {
     "finder.title":
         "Hôm nay bạn muốn chơi gì?",
     "finder.lead":
-        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Trợ lý chọn từ kho game tuyển chọn và nói rõ vì sao.",
+        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Chip chọn từ kho game tuyển chọn và nói rõ vì sao.",
     "finder.example1":
         "Mình có 5 phút, muốn chơi gì nhẹ nhàng",
     "finder.example2":
@@ -2770,7 +2770,7 @@ const vi = {
     "finder.you":
         "Bạn",
     "finder.bot":
-        "Trợ lý tìm game",
+        "Chip",
     "finder.understood":
         "Mình hiểu là bạn muốn:",
     "finder.found":
@@ -5859,7 +5859,7 @@ const vi = {
     "snowShow.label":
         "Chip ủi tuyết trên Game9K",
     "search.finderLine":
-        "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
+        "Chip đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
     "guestAge.title":
         "Bạn bao nhiêu tuổi?",
     "guestAge.local":
@@ -6728,6 +6728,30 @@ const vi = {
         "Chip là chú cáo hoa tiêu trên Game9K. Ba mẹ yên tâm:\n• Chip là nhân vật hoạt hình, không phải người thật, không nhắn tin riêng.\n• Dưới 18 tuổi và khách chưa đăng nhập hỏi Chip về game bằng câu hỏi soạn sẵn. Chữ con gõ vào ô tìm game chỉ được đọc trên máy chủ Game9K, không gửi ra ngoài.\n• Không có chat hay tin nhắn riêng giữa người với người.\n• Không game bài, cờ bạc, hộp quà may rủi. Đã khai dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày.\nBài hôm nay: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Bấm là chơi 👉 {link}",
+    "finder.say.subject.physics":
+        "Vật lý",
+    "finder.say.subject.chemistry":
+        "Hoá học",
+    "finder.say.subject.biology":
+        "Sinh học",
+    "finder.say.subject.health":
+        "Cơ thể người",
+    "finder.say.subject.geography":
+        "Địa lý",
+    "finder.say.subject.history":
+        "Lịch sử",
+    "finder.say.subject.coding":
+        "Lập trình",
+    "finder.say.subject.music":
+        "Âm nhạc",
+    "finder.say.subject.astronomy":
+        "Thiên văn",
+    "finder.say.subject.energy":
+        "Năng lượng",
+    "finder.ask.subject":
+        "Bạn muốn học môn nào?",
+    "finder.group.subject":
+        "Môn học",
     "owngame.g9k-fair-slice.title":
         "Chip Chia Phần",
     "owngame.g9k-animal-guess.title":

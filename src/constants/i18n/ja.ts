@@ -2706,7 +2706,7 @@ const ja: Catalogue = {
     "finder.title":
         "今日は何で遊びたい？",
     "finder.lead":
-        "メッセージのように入力してください：何分あるか、誰と遊ぶか、のんびりかスリルか。厳選ライブラリから選び、理由も伝えます。",
+        "メッセージのように入力してください：何分あるか、誰と遊ぶか、のんびりかスリルか。Chip が厳選ライブラリから選び、理由も伝えます。",
     "finder.example1":
         "5分だけ、のんびりしたい",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const ja: Catalogue = {
     "finder.you":
         "あなた",
     "finder.bot":
-        "ゲームさがし",
+        "Chip",
     "finder.understood":
         "こう理解しました：",
     "finder.found":
@@ -5857,7 +5857,7 @@ const ja: Catalogue = {
     "snowShow.label":
         "Game9K で雪かきする Chip",
     "search.finderLine":
-        "下でアシスタントがあなたに合うゲームを選びました。",
+        "下で Chip があなたに合うゲームを選びました。",
     "guestAge.title":
         "何歳ですか？",
     "guestAge.local":
@@ -6726,6 +6726,30 @@ const ja: Catalogue = {
         "Chip は Game9K のキツネの案内役です。保護者の方もご安心ください：\n• Chip はアニメのキャラクターで、本物の人ではなく、個別メッセージも送りません。\n• 18歳未満の方とログインしていないゲストは、用意された質問で Chip にゲームのことを聞きます。ゲーム検索に入力した文字は Game9K のサーバーだけで読み取り、外部には送りません。\n• 人と人のチャットや個別メッセージはありません。\n• カードゲーム、ギャンブル、ガチャはありません。18歳未満と申告した方は、1ゲーム60分まで、1日180分までです。\n今日の記事：{title} – {link}",
     "news.intro.7":
         "「{game}」：{line}タップですぐ遊べます 👉 {link}",
+    "finder.say.subject.physics":
+        "物理",
+    "finder.say.subject.chemistry":
+        "化学",
+    "finder.say.subject.biology":
+        "生物",
+    "finder.say.subject.health":
+        "人体",
+    "finder.say.subject.geography":
+        "地理",
+    "finder.say.subject.history":
+        "歴史",
+    "finder.say.subject.coding":
+        "プログラミング",
+    "finder.say.subject.music":
+        "音楽",
+    "finder.say.subject.astronomy":
+        "天文",
+    "finder.say.subject.energy":
+        "エネルギー",
+    "finder.ask.subject":
+        "どの教科を学びたい？",
+    "finder.group.subject":
+        "教科",
     "owngame.g9k-fair-slice.title":
         "Chip のぴったり切り分け",
     "owngame.g9k-animal-guess.title":
