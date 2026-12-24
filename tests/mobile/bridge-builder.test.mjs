@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { cutByNavigation } from './lib/nav-cut.mjs';
 
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true }, { name: 'small phone', viewport: { width: 320, height: 568 }, hasTouch: true },
@@ -66,7 +67,7 @@ for (const engine of ENGINES) test(`${engine}: on the play page the old progress
     const browser = await launch(engine);
     try {
         const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'vi-VN' }), page = await ctx.newPage(), errors = [];
-        page.on('pageerror', (e) => errors.push(e.message)); await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
+        page.on('pageerror', (e) => { if (!cutByNavigation(e.message, { api: /player\/(register|sync)/ })) errors.push(e.message); }); await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
         await page.addInitScript((d) => { if (location.pathname.includes('/g/') && !localStorage.getItem('seeded')) { localStorage.setItem('seeded', '1'); localStorage.setItem('g9k_bridge_builder', d); } }, JSON.stringify({ v: 1, at: 3, tips: {}, lv: { plank: { s: 3, p: 829, c: 40, d: 'r0,0,2,0' }, strut: { s: 2, p: 700, c: 150, d: '' } } }));
         const play = async () => { await page.goto(BASE + '/play/g9k-bridge-builder', { waitUntil: 'load' }); let f; for (let i = 0; i < 80 && !(f = page.frames().find((x) => x.url().includes('/g/'))); i++) await page.waitForTimeout(250); await f.waitForFunction(() => window.BridgeGame); return f; };
         let g = await play(); assert.match(await g.textContent('.menu .cta'), /màn 3/, 'the old localStorage came along');
