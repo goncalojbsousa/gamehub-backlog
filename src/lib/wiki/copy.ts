@@ -35,7 +35,7 @@ export interface WikiCopy {
     play: string;
     playGame: (title: string) => string;
     onlyVietnamese: string;
-    facts: { genre: string; age: string; skills: string; maker: string; credits: string; allAges: string; fromAge: (age: number) => string };
+    facts: { genre: string; age: string; skills: string; maker: string; allAges: string; fromAge: (age: number) => string };
 }
 
 export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
@@ -91,7 +91,7 @@ export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
         play: 'Chơi ngay',
         playGame: (title) => `Chơi ngay ${title}`,
         onlyVietnamese: '',
-        facts: { genre: 'Thể loại', age: 'Tuổi', skills: 'Kỹ năng', maker: 'Studio', credits: 'Người làm', allAges: 'Mọi lứa tuổi', fromAge: (n) => `Từ ${n} tuổi` },
+        facts: { genre: 'Thể loại', age: 'Tuổi', skills: 'Kỹ năng', maker: 'Studio', allAges: 'Mọi lứa tuổi', fromAge: (n) => `Từ ${n} tuổi` },
     },
     en: {
         name: 'Game9K Wiki',
@@ -145,7 +145,7 @@ export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
         play: 'Play now',
         playGame: (title) => `Play ${title} now`,
         onlyVietnamese: 'This page is only in Vietnamese for now.',
-        facts: { genre: 'Genre', age: 'Age', skills: 'Skills', maker: 'Studio', credits: 'Made by', allAges: 'All ages', fromAge: (n) => `${n}+` },
+        facts: { genre: 'Genre', age: 'Age', skills: 'Skills', maker: 'Studio', allAges: 'All ages', fromAge: (n) => `${n}+` },
     },
 };
 

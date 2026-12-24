@@ -1,6 +1,6 @@
 /** Chip Ra Lệnh · screens, running a program on the board, rounds and what is kept (docs/nghiep-vu/109-chip-ra-lenh.md). Game9K's own code. */
 // The player's save comes first: the level opens with the program where they left it.
-G9K.load({ old: 'g9k_command_car_v1', progress: window.CarCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_command_car_v1', progress: window.CarCore.reached, round: ['now'], show: window.CarCore.label }).then(function (saved) {
     'use strict';
     var C = window.CarCore, X = window.CarText, A = window.CarArt, B = window.CarBlocks, N = window.GameNotes, TAU = Math.PI * 2;
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
