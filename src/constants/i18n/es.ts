@@ -6744,6 +6744,14 @@ const es: Catalogue = {
         "Chip busca en inglés",
     "edu.subject.language":
         "Idiomas",
+    "owngame.g9k-earth-pin.title":
+        "Chip marca el planeta",
+    "edu.subject.geography":
+        "Geografía",
+    "owngame.g9k-bridge-builder.title":
+        "Chip construye puentes",
+    "edu.subject.physics":
+        "Física",
 };
 
 export default es;
