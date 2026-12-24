@@ -16,14 +16,16 @@ import { GameCover } from '@/src/components/play/game-cover';
 import Link from '@/src/components/locale-link';
 import { optional } from '@/src/lib/perf/optional';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { goalRatio, useDaily } from '@/src/components/daily/use-daily';
 import { fetchMyShip } from '@/src/components/journey/hub/my-ship';
 import type { JourneyPayload } from '@/src/components/journey/hub/model';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import { tripAsk } from '@/src/lib/chip/asks';
+import { HOME_EXCLUDED } from '@/src/lib/shelves/home-excluded';
 import type { TranslationKey } from '@/src/constants/translations';
 import { useChipAskCopy, type ChipAskCopy } from './copy';
 
@@ -39,7 +41,9 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
-    const { data } = useDaily();
+    const { data: today } = useDaily();
+    // Rule A2: a dice game an admin scheduled before the rule stays on /daily, not on the home page.
+    const data = where === 'home' && today?.challenge && HOME_EXCLUDED.has(today.challenge.gameSlug) ? null : today;
     const [mine, setMine] = useState<JourneyPayload | null>(null);
     const given = journey !== undefined;
     const viewed = useRef(false);
@@ -97,7 +101,7 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
                     ) : null
                 }
                 action={
-                    <Link href={playPath(game.id)} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props })} className={BUTTON}>
+                    <Link href={`${playPath(game.id)}?daily=1`} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props })} className={BUTTON}>
                         {t('daily.play')}
                     </Link>
                 }
@@ -123,7 +127,7 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
                         action={
                             // A plain <a>: /play/random picks a game on each visit and must not be prefetched.
                             // eslint-disable-next-line @next/next/no-html-link-for-pages -- see above
-                            <a href="/play/random" className={BUTTON}>
+                            <a href={localePath('/play/random', locale)} className={BUTTON}>
                                 {t('daily.play')}
                             </a>
                         }

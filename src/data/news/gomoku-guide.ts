@@ -55,6 +55,10 @@ const article: NewsArticle = {
         who: 'Từ bạn nhỏ mới biết kẻ ô tới người lớn nhớ thời đi học.',
         time: 'Khoảng 2–5 phút một ván. Hợp với lúc nghỉ giữa giờ.',
         dare: 'Chip thắng mức Khó sau 14 nước. Bạn cần mấy nước?',
+        share: {
+            question: 'Máy có ba dấu liền nhau, bạn chặn đầu nào',
+            topic: 'cách nhìn trước nước đi của người khác',
+        },
         note: 'Màn hình rộng thì bàn cờ có 15×15 ô. Trên điện thoại, số ô thay đổi theo màn hình để ô đủ to cho ngón tay.',
     },
     en: {
@@ -88,6 +92,10 @@ const article: NewsArticle = {
         who: 'Everyone from children who have just learned to draw squares to grown-ups who miss their school days.',
         time: 'About 2–5 minutes a round. Good for a short break.',
         dare: 'Chip won on Hard in 14 moves. How many do you need?',
+        share: {
+            question: 'The computer has three in a row: which end do you block',
+            topic: 'how to see the other side’s next move',
+        },
         note: 'On a big screen the board has 15×15 squares. On a phone the number changes with the screen, so the squares stay big enough for a finger.',
     },
     cards: {

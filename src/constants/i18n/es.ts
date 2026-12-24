@@ -1965,6 +1965,8 @@ const es: Catalogue = {
         "Más jugados esta semana",
     "skills.title":
         "Perfil de habilidades",
+    "learn.title":
+        "Cuaderno de estudio",
     "skills.intro":
         "Cada semana tus mejores marcas se comparan con todos los que jugaron los mismos juegos en los últimos 28 días, en una escala de 0 a 100. No hay puntuación total.",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const es: Catalogue = {
     "finder.title":
         "¿Qué te apetece jugar hoy?",
     "finder.lead":
-        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. El buscador elige de la biblioteca seleccionada y dice por qué.",
+        "Escríbelo como un mensaje: cuántos minutos tienes, con quién juegas, tranquilo o intenso. Chip elige de la biblioteca seleccionada y dice por qué.",
     "finder.example1":
         "Tengo 5 minutos, algo relajante",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const es: Catalogue = {
     "finder.you":
         "Tú",
     "finder.bot":
-        "Buscador de juegos",
+        "Chip",
     "finder.understood":
         "Esto es lo que entendí:",
     "finder.found":
@@ -5855,7 +5857,7 @@ const es: Catalogue = {
     "snowShow.label":
         "Chip quita la nieve en Game9K",
     "search.finderLine":
-        "El buscador eligió algunos juegos para ti abajo.",
+        "Chip eligió algunos juegos para ti abajo.",
     "guestAge.title":
         "¿Cuántos años tienes?",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const es: Catalogue = {
         "Chip y el equipo de glóbulos blancos",
     "owngame.g9k-organ-tank.title":
         "Chip y el tanque diminuto",
+    "owngame.g9k-light-city.title":
+        "Chip ilumina la ciudad",
     "owngame.g9k-cell-patrol.title":
         "Chip y la patrulla celular",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const es: Catalogue = {
         "Juegos educativos gratis en el navegador: cuerpo humano, química, biología y matemáticas. Sin instalar nada.",
     "edu.chip":
         "Educativos",
+    "friends.remove.title":
+        "Sacar del grupo",
+    "friends.remove.hint":
+        "Solo puede hacerlo quien dirige el grupo. La persona no recibe ningún aviso.",
+    "friends.remove.button":
+        "Sacar",
+    "friends.remove.aria":
+        "Sacar a {name} del grupo",
+    "friends.remove.ask":
+        "¿Sacar a {name} del grupo?",
+    "friends.remove.text":
+        "{name} ya no verá este grupo y se borrarán los momentos que envió aquí. También se anula el código de invitación actual; crea otro cuando lo necesites. {name} conserva sus puntuaciones y su XP.",
+    "friends.remove.done":
+        "{name} ya no está en el grupo.",
+    "share.introTitle":
+        "Presentaciones listas",
+    "share.introHint":
+        "Elige una, cópiala y pégala en Facebook o Zalo.",
+    "share.introCopy":
+        "Copiar presentación",
+    "share.introCopied":
+        "Presentación copiada. Pégala en tu publicación o mensaje.",
+    "share.introFacebook":
+        "Presentación copiada. Pégala en Facebook.",
+    "share.introZalo":
+        "Presentación copiada. Pégala en Zalo.",
+    "share.introMessenger":
+        "Presentación copiada. Pégala en Messenger.",
+    "news.introName.1":
+        "Chip cuenta",
+    "news.introName.2":
+        "Pregunta a un amigo",
+    "news.introName.3":
+        "Para padres",
+    "news.introName.4":
+        "Para docentes",
+    "news.introName.5":
+        "3 trucos rápidos",
+    "news.introName.6":
+        "Chip y la seguridad infantil",
+    "news.introName.7":
+        "Grupo familiar",
+    "news.introHealth":
+        "El juego ofrece conocimientos generales, no consejos médicos.",
+    "news.intro.1":
+        "Chip cuenta: {hook}\n\n{summary}\nJuega a {game} con Chip, gratis y sin instalar nada: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "Un artículo corto para que tu hijo entienda «{topic}» con el juego {game}. Se lee en 2 minutos, se juega en el navegador, gratis y sin anuncios en el juego: {link}",
+    "news.intro.4":
+        "Una idea de 10 minutos para la clase de «{subject}»: leer “{title}” y luego jugar todos a {game}. Funciona en el navegador, sin cuenta: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip es el zorro navegante de Game9K. Para tranquilidad de los padres:\n• Chip es un personaje de dibujos, no una persona real, y no envía mensajes privados.\n• Los menores de 18 años y los invitados sin sesión preguntan a Chip sobre un juego con preguntas preparadas. Lo que se escribe en el buscador de juegos se lee solo en el servidor de Game9K y no se envía fuera.\n• No hay chat ni mensajes privados entre personas.\n• Sin juegos de cartas, apuestas ni cajas sorpresa. Si se indica una edad menor de 18: máximo 60 minutos por juego y 180 minutos al día.\nArtículo de hoy: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} Toca y juega 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip da las órdenes",
+    "edu.subject.computing":
+        "Informática",
+    "finder.say.subject.physics":
+        "Física",
+    "finder.say.subject.chemistry":
+        "Química",
+    "finder.say.subject.biology":
+        "Biología",
+    "finder.say.subject.health":
+        "Cuerpo humano",
+    "finder.say.subject.geography":
+        "Geografía",
+    "finder.say.subject.history":
+        "Historia",
+    "finder.say.subject.coding":
+        "Programación",
+    "finder.say.subject.music":
+        "Música",
+    "finder.say.subject.astronomy":
+        "Astronomía",
+    "finder.say.subject.energy":
+        "Energía",
+    "finder.ask.subject":
+        "¿Qué quieres aprender?",
+    "finder.group.subject":
+        "Materia",
+    "owngame.g9k-fair-slice.title":
+        "Chip y las porciones justas",
+    "owngame.g9k-animal-guess.title":
+        "Chip adivina el animal",
+    "owngame.g9k-music-hall.title":
+        "El concierto de Chip",
+    "edu.subject.music":
+        "Música",
+    "owngame.g9k-winter-bells.title":
+        "Chip toca las campanas de invierno",
+    "owngame.g9k-english-hunt.title":
+        "Chip busca en inglés",
+    "edu.subject.language":
+        "Idiomas",
+    "owngame.g9k-earth-pin.title":
+        "Chip marca el planeta",
+    "edu.subject.geography":
+        "Geografía",
+    "owngame.g9k-bridge-builder.title":
+        "Chip construye puentes",
+    "edu.subject.physics":
+        "Física",
+    "owngame.g9k-orbit-launch.title":
+        "Chip, el despegue espacial",
 };
 
 export default es;

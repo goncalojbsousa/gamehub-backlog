@@ -8,6 +8,7 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { devices } from 'playwright';
 import { BASE, ENGINES, PHONES, launch, open, phonePage, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const GAME = 'g9k-2048';
 const MIN_TAP = 44;
@@ -16,8 +17,7 @@ const KEY = 'game9k.guestAge.v1';
 /** 390x844: the size the feature was approved at. */
 const PHONE_390 = { name: 'iPhone 13 (390x844)', device: devices['iPhone 13'], ios: true };
 /** WebKit reports a fetch cut short by a page change as an error; not this page's fault. */
-const cutByNavigation = /localhost:\d+\/api\/\S+ due to access control checks/;
-const real = (errors) => errors.filter((m) => !cutByNavigation.test(m));
+const real = (errors) => uncaught(errors);
 /** What would give the band away in a request. */
 const LEAK = /under13|guestAge|D%C6%B0%E1%BB%9Bi%2013|Dưới 13/i;
 

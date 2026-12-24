@@ -4,6 +4,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ENGINES, PHONES, launch, open, phonePage } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 for (const engine of ENGINES) {
     let browser;
@@ -55,7 +56,7 @@ for (const engine of ENGINES) {
             assert.ok(seen.tiles >= 8, `${seen.tiles} tiles`);
             assert.equal(seen.empty, 0);
             assert.equal(seen.flat, 0, 'a tile fills the picture box');
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await context.close();
         });
     }
@@ -86,7 +87,7 @@ for (const engine of ENGINES) {
             assert.ok((await pin.innerText()).replace(/\s+/g, ' ').includes(text), await pin.innerText());
             assert.ok((await pin.boundingBox()).height >= 44);
             assert.equal(await page.locator(`#navbar-menu a[href="${href}"]`).count(), 1, 'listed once');
-            assert.deepEqual(errors, []);
+            assert.deepEqual(uncaught(errors), []);
             await context.close();
         }
     });

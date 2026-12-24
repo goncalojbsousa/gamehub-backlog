@@ -36,11 +36,16 @@ const next = path.join(root, '.next');
  * boards on the server (leaderboard-view.tsx). Measured that day: / 183.6, /play/[id] 188.5,
  * /search 182.3, /leaderboard 154.4, /friends/[id] 207.2, /studio 198.5. CI runs this
  * after the build in .github/workflows/mobile.yml.
+ *
+ * 23/12/2026 (doc 114): the list of own games (own-games.ts) and their Vietnamese names left the
+ * browser (play-path.ts, own-game-rules.ts): every page about 7 kB lighter (/ 191.5 → 184.7). A new own game adds
+ * nothing to these numbers, so "every own game's title" below is no longer a reason to raise one.
  */
 const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
     // Raised 190 → 192 (23/12/2026): the vi/en words include every own game's title (~0.1 kB each);
     // with Chip Và Xe Tăng Tí Hon it measured 189.7 on a local build, and CI can read up to 1 kB more.
+    // 23/12/2026: at 194 for a few hours; back to 192 once play-path.ts kept our games' descriptions out of client code (186.5).
     '/page': 192,
     '/play/[id]/page': 210,
     // The arcade (20/12/2026: 168.7 → 171.0 with the Chip launch shell; its canvas game, ~4.5 kB, loads when the card is in view).
@@ -72,6 +77,8 @@ const BUDGETS = {
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,
     '/me/time/page': 165,
+    // Sổ tay học tập (doc 101): each game's notes load after, only for games the player learnt from.
+    '/me/notebook/page': 172,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".
     '/friends/[id]/page': 220,
     '/friends/[id]/planet/page': 155,

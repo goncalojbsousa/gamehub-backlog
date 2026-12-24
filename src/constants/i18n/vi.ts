@@ -1967,6 +1967,8 @@ const vi = {
         "Nhiều người chơi tuần này",
     "skills.title":
         "Hồ sơ kỹ năng",
+    "learn.title":
+        "Sổ tay học tập",
     "skills.intro":
         "Mỗi tuần, kỷ lục của bạn được so với mọi người chơi cùng game trong 28 ngày, trên thang 0–100. Không có điểm tổng.",
     "skills.thisDevice":
@@ -2706,7 +2708,7 @@ const vi = {
     "finder.title":
         "Hôm nay bạn muốn chơi gì?",
     "finder.lead":
-        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Trợ lý chọn từ kho game tuyển chọn và nói rõ vì sao.",
+        "Gõ như đang nhắn tin: bạn có bao nhiêu phút, chơi với ai, muốn nhẹ nhàng hay kịch tính. Chip chọn từ kho game tuyển chọn và nói rõ vì sao.",
     "finder.example1":
         "Mình có 5 phút, muốn chơi gì nhẹ nhàng",
     "finder.example2":
@@ -2768,7 +2770,7 @@ const vi = {
     "finder.you":
         "Bạn",
     "finder.bot":
-        "Trợ lý tìm game",
+        "Chip",
     "finder.understood":
         "Mình hiểu là bạn muốn:",
     "finder.found":
@@ -5857,7 +5859,7 @@ const vi = {
     "snowShow.label":
         "Chip ủi tuyết trên Game9K",
     "search.finderLine":
-        "Trợ lý đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
+        "Chip đã chọn sẵn vài game hợp ý bạn ở bên dưới.",
     "guestAge.title":
         "Bạn bao nhiêu tuổi?",
     "guestAge.local":
@@ -6572,6 +6574,8 @@ const vi = {
         "Chip Và Đội Bạch Cầu",
     "owngame.g9k-organ-tank.title":
         "Chip Và Xe Tăng Tí Hon",
+    "owngame.g9k-light-city.title":
+        "Chip Thắp Sáng Thành Phố",
     "owngame.g9k-cell-patrol.title":
         "Chip Tuần Tra Tế Bào",
     "nav.chip.news":
@@ -6666,6 +6670,116 @@ const vi = {
         "Game giáo dục chơi miễn phí ngay trên trình duyệt: cơ thể người, hoá học, sinh học và toán. Không cần cài đặt, bấm là chơi.",
     "edu.chip":
         "Giáo dục",
+    "friends.remove.title":
+        "Mời ra khỏi nhóm",
+    "friends.remove.hint":
+        "Chỉ chủ nhóm làm được. Người được mời ra không nhận thông báo.",
+    "friends.remove.button":
+        "Mời ra",
+    "friends.remove.aria":
+        "Mời {name} ra khỏi nhóm",
+    "friends.remove.ask":
+        "Mời {name} ra khỏi nhóm?",
+    "friends.remove.text":
+        "{name} sẽ không xem được nhóm này nữa; khoảnh khắc {name} đã gửi trong nhóm bị xoá. Mã mời hiện tại cũng bị huỷ, bạn tạo mã mới khi cần. Điểm và XP riêng của {name} giữ nguyên.",
+    "friends.remove.done":
+        "{name} đã ra khỏi nhóm.",
+    "share.introTitle":
+        "Lời giới thiệu soạn sẵn",
+    "share.introHint":
+        "Chọn một mẫu, sao chép rồi dán vào Facebook hoặc Zalo.",
+    "share.introCopy":
+        "Sao chép lời giới thiệu",
+    "share.introCopied":
+        "Đã sao chép lời giới thiệu. Dán vào bài đăng hoặc tin nhắn nhé.",
+    "share.introFacebook":
+        "Đã sao chép lời giới thiệu. Dán vào Facebook nhé.",
+    "share.introZalo":
+        "Đã sao chép lời giới thiệu. Dán vào Zalo nhé.",
+    "share.introMessenger":
+        "Đã sao chép lời giới thiệu. Dán vào Messenger nhé.",
+    "news.introName.1":
+        "Chip kể",
+    "news.introName.2":
+        "Hỏi bạn bè",
+    "news.introName.3":
+        "Gửi ba mẹ",
+    "news.introName.4":
+        "Gửi thầy cô",
+    "news.introName.5":
+        "3 mẹo nhanh",
+    "news.introName.6":
+        "Chip và an toàn cho trẻ",
+    "news.introName.7":
+        "Nhóm gia đình",
+    "news.introHealth":
+        "Game là kiến thức phổ thông, không phải lời khuyên y tế.",
+    "news.intro.1":
+        "Chip đang kể: {hook}\n\n{summary}\nChơi {game} cùng Chip, miễn phí, không cần cài: {link}",
+    "news.intro.2":
+        "{question} Mình vừa đọc mẹo của Chip, bạn thử xem sao: {link}",
+    "news.intro.3":
+        "Một bài ngắn giúp con hiểu {topic} qua game {game}. Đọc 2 phút, chơi ngay trên trình duyệt, miễn phí, không quảng cáo trong game: {link}",
+    "news.intro.4":
+        "Gợi ý 10 phút cho giờ {subject}: đọc bài \"{title}\" rồi cho cả lớp chơi {game}. Chạy trên trình duyệt, không cần tài khoản: {link}",
+    "news.intro.5":
+        "3 mẹo chơi {game} từ Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nĐọc đủ: {link}",
+    "news.intro.6":
+        "Chip là chú cáo hoa tiêu trên Game9K. Ba mẹ yên tâm:\n• Chip là nhân vật hoạt hình, không phải người thật, không nhắn tin riêng.\n• Dưới 18 tuổi và khách chưa đăng nhập hỏi Chip về game bằng câu hỏi soạn sẵn. Chữ con gõ vào ô tìm game chỉ được đọc trên máy chủ Game9K, không gửi ra ngoài.\n• Không có chat hay tin nhắn riêng giữa người với người.\n• Không game bài, cờ bạc, hộp quà may rủi. Đã khai dưới 18 tuổi: tối đa 60 phút mỗi game, 180 phút mỗi ngày.\nBài hôm nay: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} Bấm là chơi 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip Ra Lệnh",
+    "edu.subject.computing":
+        "Tin học",
+    "finder.say.subject.physics":
+        "Vật lý",
+    "finder.say.subject.chemistry":
+        "Hoá học",
+    "finder.say.subject.biology":
+        "Sinh học",
+    "finder.say.subject.health":
+        "Cơ thể người",
+    "finder.say.subject.geography":
+        "Địa lý",
+    "finder.say.subject.history":
+        "Lịch sử",
+    "finder.say.subject.coding":
+        "Lập trình",
+    "finder.say.subject.music":
+        "Âm nhạc",
+    "finder.say.subject.astronomy":
+        "Thiên văn",
+    "finder.say.subject.energy":
+        "Năng lượng",
+    "finder.ask.subject":
+        "Bạn muốn học môn nào?",
+    "finder.group.subject":
+        "Môn học",
+    "owngame.g9k-fair-slice.title":
+        "Chip Chia Phần",
+    "owngame.g9k-animal-guess.title":
+        "Chip Đoán Con Gì",
+    "owngame.g9k-music-hall.title":
+        "Chip Hoà Nhạc",
+    "edu.subject.music":
+        "Âm nhạc",
+    "owngame.g9k-winter-bells.title":
+        "Chip Rung Chuông Đêm Đông",
+    "owngame.g9k-english-hunt.title":
+        "Chip Tìm Đồ Bằng Tiếng Anh",
+    "edu.subject.language":
+        "Ngoại ngữ",
+    "owngame.g9k-earth-pin.title":
+        "Chip Thả Ghim Trái Đất",
+    "edu.subject.geography":
+        "Địa lý",
+    "owngame.g9k-bridge-builder.title":
+        "Chip Bắc Cầu",
+    "edu.subject.physics":
+        "Vật lý",
+    "owngame.g9k-orbit-launch.title":
+        "Chip Phóng Tàu",
 };
 
 export type TranslationKey = keyof typeof vi;

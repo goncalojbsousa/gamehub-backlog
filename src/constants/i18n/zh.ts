@@ -1965,6 +1965,8 @@ const zh: Catalogue = {
         "本周最多人玩",
     "skills.title":
         "技能档案",
+    "learn.title":
+        "学习笔记本",
     "skills.intro":
         "每周将你的最佳成绩与过去 28 天玩过同一游戏的所有玩家比较，按 0–100 计分。没有总分。",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const zh: Catalogue = {
     "finder.title":
         "今天想玩点什么？",
     "finder.lead":
-        "像发消息一样输入：有几分钟、和谁一起玩、想轻松还是刺激。助手从精选游戏库中挑选，并说明理由。",
+        "像发消息一样输入：有几分钟、和谁一起玩、想轻松还是刺激。Chip 从精选游戏库中挑选，并说明理由。",
     "finder.example1":
         "我有5分钟，想玩点轻松的",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const zh: Catalogue = {
     "finder.you":
         "你",
     "finder.bot":
-        "找游戏助手",
+        "Chip",
     "finder.understood":
         "我理解你想要：",
     "finder.found":
@@ -5855,7 +5857,7 @@ const zh: Catalogue = {
     "snowShow.label":
         "Chip 在 Game9K 上铲雪",
     "search.finderLine":
-        "助手在下方为你挑了几款游戏。",
+        "Chip 在下方为你挑了几款游戏。",
     "guestAge.title":
         "你多大了？",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const zh: Catalogue = {
         "Chip 与白细胞小队",
     "owngame.g9k-organ-tank.title":
         "Chip 与迷你坦克",
+    "owngame.g9k-light-city.title":
+        "Chip 点亮城市",
     "owngame.g9k-cell-patrol.title":
         "Chip 细胞巡逻队",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const zh: Catalogue = {
         "在浏览器中免费玩的教育游戏：人体、化学、生物和数学。无需安装，点开就玩。",
     "edu.chip":
         "教育",
+    "friends.remove.title":
+        "移出群组",
+    "friends.remove.hint":
+        "只有群主可以操作，对方不会收到通知。",
+    "friends.remove.button":
+        "移出",
+    "friends.remove.aria":
+        "将 {name} 移出群组",
+    "friends.remove.ask":
+        "要将 {name} 移出群组吗？",
+    "friends.remove.text":
+        "{name} 将无法再查看本群组，其在群内发送的瞬间会被删除。当前邀请码也会失效，需要时可生成新的。{name} 自己的分数和 XP 保持不变。",
+    "friends.remove.done":
+        "{name} 已不在群组中。",
+    "share.introTitle":
+        "现成的介绍语",
+    "share.introHint":
+        "选一条，复制后粘贴到 Facebook 或 Zalo。",
+    "share.introCopy":
+        "复制介绍语",
+    "share.introCopied":
+        "介绍语已复制，粘贴到帖子或消息里吧。",
+    "share.introFacebook":
+        "介绍语已复制，粘贴到 Facebook 吧。",
+    "share.introZalo":
+        "介绍语已复制，粘贴到 Zalo 吧。",
+    "share.introMessenger":
+        "介绍语已复制，粘贴到 Messenger 吧。",
+    "news.introName.1":
+        "Chip 讲故事",
+    "news.introName.2":
+        "问问朋友",
+    "news.introName.3":
+        "给爸爸妈妈",
+    "news.introName.4":
+        "给老师",
+    "news.introName.5":
+        "3 个小技巧",
+    "news.introName.6":
+        "Chip 与儿童安全",
+    "news.introName.7":
+        "家庭群",
+    "news.introHealth":
+        "游戏内容是科普知识，不是医疗建议。",
+    "news.intro.1":
+        "Chip 在讲：{hook}\n\n{summary}\n和 Chip 一起玩《{game}》，免费，无需安装：{link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "一篇短文，通过游戏《{game}》帮孩子了解“{topic}”。2 分钟读完，浏览器里直接玩，免费，游戏内无广告：{link}",
+    "news.intro.4":
+        "“{subject}”课的 10 分钟小点子：先读《{title}》，再让全班玩《{game}》。浏览器里就能玩，无需账号：{link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip 是 Game9K 的狐狸领航员。家长可以放心：\n• Chip 是卡通角色，不是真人，也不会发私信。\n• 未满 18 岁的玩家和未登录的访客，只能用现成的问题向 Chip 了解游戏。在找游戏的输入框里打的字只在 Game9K 自己的服务器上读取，不会发送到外部。\n• 人与人之间没有聊天，也没有私信。\n• 没有纸牌、赌博或开箱抽奖。填写未满 18 岁的玩家：每款游戏最多 60 分钟，每天最多 180 分钟。\n今天的文章：{title} – {link}",
+    "news.intro.7":
+        "《{game}》：{line}点一下就能玩 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip 下指令",
+    "edu.subject.computing":
+        "信息科技",
+    "finder.say.subject.physics":
+        "物理",
+    "finder.say.subject.chemistry":
+        "化学",
+    "finder.say.subject.biology":
+        "生物",
+    "finder.say.subject.health":
+        "人体",
+    "finder.say.subject.geography":
+        "地理",
+    "finder.say.subject.history":
+        "历史",
+    "finder.say.subject.coding":
+        "编程",
+    "finder.say.subject.music":
+        "音乐",
+    "finder.say.subject.astronomy":
+        "天文",
+    "finder.say.subject.energy":
+        "能源",
+    "finder.ask.subject":
+        "你想学哪一科？",
+    "finder.group.subject":
+        "科目",
+    "owngame.g9k-fair-slice.title":
+        "Chip 公平切一切",
+    "owngame.g9k-animal-guess.title":
+        "Chip 猜动物",
+    "owngame.g9k-music-hall.title":
+        "Chip 民乐音乐会",
+    "edu.subject.music":
+        "音乐",
+    "owngame.g9k-winter-bells.title":
+        "Chip 冬夜摇铃",
+    "owngame.g9k-english-hunt.title":
+        "Chip 找物学英语",
+    "edu.subject.language":
+        "外语",
+    "owngame.g9k-earth-pin.title":
+        "Chip 地球插针",
+    "edu.subject.geography":
+        "地理",
+    "owngame.g9k-bridge-builder.title":
+        "Chip 造桥记",
+    "edu.subject.physics":
+        "物理",
+    "owngame.g9k-orbit-launch.title":
+        "Chip 引力飞船",
 };
 
 export default zh;

@@ -34,14 +34,20 @@ const playEvent = z
         message: 'PLAY_TIME needs durationMs ≤ 5 minutes',
     });
 
-const propValue = z.union([z.string().max(200), z.number(), z.boolean(), z.null()]);
+/**
+ * Postgres refuses NUL and half an emoji (text cut at 200 characters) in jsonb, and with it the whole
+ * batch, which the device would then send for ever: such characters are dropped, the event is kept.
+ */
+export const storableText = (s: string) => s.replace(/\u0000|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+
+const propValue = z.union([z.string().max(200).transform(storableText), z.number(), z.boolean(), z.null()]);
 
 const trackEvent = z
     .object({
         ...base,
         kind: z.literal('track'),
         name: z.string().regex(/^[a-z][a-z0-9_]{1,39}$/),
-        props: z.record(z.string().max(40), propValue).optional(),
+        props: z.record(z.string().max(40).refine((k) => k === storableText(k)), propValue).optional(),
     })
     .refine((e) => !e.props || JSON.stringify(e.props).length <= 1500, { message: 'props too large' });
 
@@ -51,6 +57,8 @@ export type SyncEvent = z.infer<typeof syncEventSchema>;
 export const syncBodySchema = z.object({
     playerId: uuid,
     events: z.array(z.unknown()).max(MAX_BATCH),
+    /** The device's clock as it sends (skew.ts); older pages do not send it. */
+    sentAt: isoTime.optional().catch(undefined),
 });
 
 export const guestProofSchema = z.object({

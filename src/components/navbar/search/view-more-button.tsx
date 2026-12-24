@@ -13,7 +13,7 @@ export const ViewMoreButton = ({ searchTerm }: ViewMoreButtonProps) => {
     return (
         <div className="p-3 pt-0">
             <Link 
-                href={`/search?term=${searchTerm}`} 
+                href={`/search?term=${encodeURIComponent(searchTerm.trim())}`} 
                 className="w-full items-center text-center flex p-3 rounded-lg hover:bg-color_hover transition duration-200 font-medium text-color_text hover:text-color_text"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" className="mr-2 fill-color_icons w-5 h-5" width="1em" height="1em" viewBox="0 0 24 24">

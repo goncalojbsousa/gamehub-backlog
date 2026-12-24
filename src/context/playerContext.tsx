@@ -86,6 +86,8 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
             if (!keepalive && !result.identityError) {
                 const { syncPendingShares } = await import('@/src/lib/share/client');
                 await syncPendingShares(current).catch(() => undefined);
+                // Doc 100: game saves made offline, and a guest's after sign-in.
+                if (current.kind === 'account') await import('@/src/lib/player/carry').then((m) => m.send(current));
             }
         } catch {
             /* stays in the outbox; next trigger retries */

@@ -1,7 +1,8 @@
 /** Chip Thám Tử Qua Sông · screens, taps and keys, moving things about, rounds (docs/nghiep-vu/92-river-detective.md). Game9K's own code. */
-(function () {
+// The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): back in the very case they were on.
+G9K.load({ old: 'g9k_river_detective_v1', progress: RiverCore.reached, round: ['now'], show: RiverCore.label }).then(function (saved) {
     'use strict';
-    var P = RiverCore, X = RiverText, A = RiverArt, KEY = 'g9k_river_detective_v1', KINDS = ['kg', 'guard', 'lamp'];
+    var P = RiverCore, X = RiverText, A = RiverArt, KINDS = ['kg', 'guard', 'lamp'];
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), SAIL = still ? 60 : 980;
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
@@ -14,13 +15,15 @@
     var HOME = ico('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), CLOSE = ico('<path d="M6 6l12 12M18 6L6 18"/>'), UP = ico('<path d="M12 20V5M5 12l7-7 7 7"/>'), UNDO = ico('<path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>'), AGAIN = ico('<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>'), BULB = ico('<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9z"/>');
     function star(on) { return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5l7.6 16 17.4 2.3-12.7 12.1 3.2 17.3L30 44.2 14.5 52.7l3.2-17.3L5 23.3 22.4 21z" fill="' + (on ? '#ffc52e' : '#e3e6f0') + '" stroke="' + (on ? '#b87900' : '#c3c9da') + '" stroke-width="3.5" stroke-linejoin="round"/></svg>'; }
 
-    // ─── What is kept on this device ───
-    var kept = { stars: { kg: [], guard: [], lamp: [] }, plays: 0, day: {} };
-    try {
-        var old = JSON.parse(localStorage.getItem(KEY) || 'null');
-        if (old) { KINDS.forEach(function (k) { P.LEVELS[k].forEach(function (_, i) { kept.stars[k][i] = Math.max(0, Math.min(3, (old.stars && old.stars[k] && old.stars[k][i]) | 0)); }); }); kept.plays = Math.max(0, old.plays | 0); if (old.day && old.day.n > 0) kept.day = { n: old.day.n | 0, best: old.day.best | 0 }; }
-    } catch (e) { /* unreadable or refused: start again */ }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* not kept */ } }
+    // ─── What is kept ───
+    var kept;
+    /** record: most stars ever held, also after a restart. now: the case on the table, its crossings and hints. */
+    function read(old) {
+        kept = { stars: { kg: [], guard: [], lamp: [] }, plays: 0, day: {}, record: 0, now: null };
+        if (old) { KINDS.forEach(function (k) { P.LEVELS[k].forEach(function (_, i) { kept.stars[k][i] = Math.max(0, Math.min(3, (old.stars && old.stars[k] && old.stars[k][i]) | 0)); }); }); kept.plays = Math.max(0, old.plays | 0); if (old.day && old.day.n > 0) kept.day = { n: old.day.n | 0, best: old.day.best | 0 }; kept.record = Math.max(P.reached(kept), Math.min(P.MOST, old.record | 0)); kept.now = P.resume(old.now) ? old.now : null; }
+    }
+    read(saved);
+    function save(restart) { kept.record = Math.max(kept.record, P.reached(kept)); if (s && !s.done) kept.now = { type: ref.type, n: ref.n, log: s.log.map(function (q) { return q[3]; }), hints: s.hints, rival: rival }; else kept.now = null; G9K.save(kept, { restart: restart === true }); }
     function got(k, i) { return kept.stars[k][i] || 0; }
     function sum(k) { return P.LEVELS[k].reduce(function (n, _, i) { return n + got(k, i); }, 0); }
     function firstOpen(k) { for (var i = 0; i < P.LEVELS[k].length; i++) if (!got(k, i)) return i; return -1; }
@@ -110,7 +113,7 @@
     function tap(i) {
         if (!s || busy || s.done) return; var node = cast[i], lamp = s.p.kind === 'lamp';
         if (!P.toggle(s, i)) { wiggle(node, 'no'); FX.sound('bad'); toast(tx((s.far >> i & 1) !== s.side ? X.NO.away : X.NO.full), true); return; }
-        node.classList.remove('glow', 'sail'); wiggle(node, 'hop'); withBoat(false); FX.sound('tap'); hush(); place();
+        begin(); node.classList.remove('glow', 'sail'); wiggle(node, 'hop'); withBoat(false); FX.sound('tap'); hush(); place();
         var no = P.refuse(s.p, s.far, s.side, s.aboard); if (no && no.why === 'heavy') { [$('front'), $('back')].forEach(function (b) { wiggle(b, 'rocky', 650); }); FX.sound('bad'); if (navigator.vibrate) navigator.vibrate(25); toast(tx(X.NO.heavy), true); }
         else if (!s.trips && s.aboard) chip('row', lamp ? X.TIPS.rowLamp : X.TIPS.row);
     }
@@ -121,20 +124,22 @@
             if (no.why === 'clash') { var a = p.who[no.pair[0]].a, b = p.who[no.pair[1]].a; no.pair.forEach(function (i) { wiggle(cast[i], 'no'); }); toast(fill(A.THINGS[b] ? X.NO.eat : X.NO.scare, { a: T(name(a).toLowerCase(), 'the ' + name(a).toLowerCase()), b: T(name(b).toLowerCase(), (A.THINGS[b] ? '' : 'the ') + name(b).toLowerCase()) }), true); }
             else toast(tx(no.why === 'heavy' ? X.NO.heavy : p.kind === 'lamp' ? X.NO.emptyLamp : X.NO.empty), true); return;
         }
-        busy = true; carry = group; unglow(); hush(); $('toast').hidden = true; FX.sound('drop'); cast.forEach(function (n, i) { n.classList.toggle('sail', i === p.who.length || !!(group >> i & 1)); }); place();
+        begin(); if (!s.done) save(); busy = true; carry = group; unglow(); hush(); $('toast').hidden = true; FX.sound('drop'); cast.forEach(function (n, i) { n.classList.toggle('sail', i === p.who.length || !!(group >> i & 1)); }); place();
         var mine = s; timer = setTimeout(function () {
             if (s !== mine) return; carry = 0; busy = false; cast.forEach(function (n, i) { if (i < p.who.length) n.classList.remove('sail'); if (group >> i & 1) wiggle(n, 'hop'); }); place(); FX.sound('tap');
             if (s.done) finish(); else if (s.trips === 1 && p.kind !== 'guard') chip('back', p.kind === 'lamp' ? X.TIPS.backLamp : X.TIPS.back); else if (s.trips === 1) chip('alone', X.TIPS.alone);
         }, SAIL);
     }
-    function undo() { if (!s || busy || s.done) return; unglow(); withBoat(true); if (P.undo(s)) { FX.sound('drop'); place(); } }
-    function again() { if (!s || busy) return; unglow(); withBoat(true); P.restart(s); FX.sound('drop'); place(); }
-    function hint() { if (!s || busy || s.done) return; var m = P.hint(s); s.aboard = 0; unglow(); cast.forEach(function (n, i) { if (m >> i & 1) n.classList.add('glow'); }); place(); toast(m ? T('Thử những bạn đang sáng xem', 'Try the ones that glow') : T('Lượt này Chip chèo một mình', 'Chip rows alone this time')); }
+    function undo() { if (!s || busy || s.done) return; unglow(); withBoat(true); if (P.undo(s)) { save(); FX.sound('drop'); place(); } }
+    function again() { if (!s || busy) return; unglow(); withBoat(true); P.restart(s); save(); FX.sound('drop'); place(); }
+    function hint() { if (!s || busy || s.done) return; begin(); var m = P.hint(s); save(); s.aboard = 0; unglow(); cast.forEach(function (n, i) { if (m >> i & 1) n.classList.add('glow'); }); place(); toast(m ? T('Thử những bạn đang sáng xem', 'Try the ones that glow') : T('Lượt này Chip chèo một mình', 'Chip rows alone this time')); }
+    /** Back in an unfinished case, the round starts with the first thing done, not with the page. */
+    function begin() { if (!inRound) { inRound = true; G9K.roundStart(); } }
     /** One puzzle opened = one round. Leaving before the end closes it without a score. */
     function leave() { clearTimeout(timer); clearTimeout(chip.t); clearTimeout(toast.t); busy = false; carry = 0; if (inRound) { inRound = false; G9K.roundEnd(); } hush(); $('toast').hidden = true; }
-    function play(r, friend) {
-        var p = P.puzzle(r); if (!p) return home(); leave(); ref = r; rival = friend || 0; s = P.create(p); scene = sceneOf(r); kept.plays++; save(); shut(); $('play').hidden = false; geo = measure(); build(); paint(); snap();
-        inRound = true; G9K.roundStart(); var id = 'kind-' + p.kind, first = P.LEVELS[p.kind].every(function (_, i) { return !got(p.kind, i); });
+    function play(r, friend, back) {
+        var p = P.puzzle(r); if (!p) return home(); leave(); ref = r; rival = friend || 0; s = back || P.create(p); scene = sceneOf(r); if (!back) kept.plays++; save(); shut(); $('play').hidden = false; geo = measure(); build(); paint(); snap();
+        if (!back) begin(); var id = 'kind-' + p.kind, first = P.LEVELS[p.kind].every(function (_, i) { return !got(p.kind, i); });
         if (first && p.kind !== 'kg' && !told[id]) chip(id, X.CHAPTERS[p.kind].say); else if (kept.plays <= 3 && !told.on) chip('on', p.kind === 'lamp' ? X.TIPS.onLamp : X.TIPS.on); else toast(title(r));
         $('hull').focus({ preventScroll: true });
     }
@@ -151,17 +156,26 @@
     function head(b, text, fn) { var h = el('div', 'head'), c = button('round', '', fn); c.innerHTML = CLOSE; c.setAttribute('aria-label', T('Đóng', 'Close')); put(b, put(h, el('h1', '', text), c)); }
     function show(list, wrap) { var d = el(wrap || 'div'); d.innerHTML = list.map(A.svg).join(''); return d; }
     function home() {
-        leave(); s = null; ref = null; $('play').hidden = true; scene = 'morning'; resize(); var b = sheet('home'), n = nextUp();
+        leave(); s = null; ref = null; if (kept.now) save(); $('play').hidden = true; scene = 'morning'; resize(); var b = sheet('home'), n = nextUp();
         var pic = el('div', 'pic'), k = document.createElement('canvas'); pic.appendChild(k); b.appendChild(pic);
         put(b, el('h1', '', tx(X.TITLE)), el('p', 'sub', tx(X.HELLO)));
         var c = button('cta', T('Chơi', 'Play'), function () { play(n); }); if (kept.plays) put(c, el('small', '', title(n))); b.appendChild(c);
         var ch = el('div', 'chaps'), who = { kg: ['mother', 'brother'], guard: ['wolf', 'goat'], lamp: ['rabbit', 'tortoise'] };
         KINDS.forEach(function (kind) { var q = button('chap', '', function () { levels(kind); }), f = el('span'); f.innerHTML = '<span class="star">★</span> ' + sum(kind) + '/' + P.LEVELS[kind].length * 3; ch.appendChild(put(q, show(who[kind]), el('b', '', tx(X.CHAPTERS[kind].name)), f)); }); b.appendChild(ch);
         var done = kept.day.n === today() && kept.day.best; put(b, put(el('div', 'two'), button('plain', tx(X.DAY) + (done ? ' ✓' : ''), function () { play({ type: 'day', n: today() }); }), button('plain', tx(X.FREE), function () { play({ type: 'free', n: Math.floor(Math.random() * P.FREE) }); }), button('plain', tx(X.CODE), enter), button('plain', tx(X.BOOK), book)));
+        if (kept.record > P.reached(kept)) b.appendChild(el('p', 'fine', T('Kỷ lục của bạn: ' + kept.record + ' sao.', 'Your record: ' + kept.record + ' stars.')));
+        if (P.reached(kept)) b.appendChild(button('plain wide b-restart', T('Chơi lại từ đầu', 'Start over'), restart)); if (G9K.canRestore()) b.appendChild(button('plain wide b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack));
         var w = pic.clientWidth, h = pic.clientHeight, dpr = Math.min(2, devicePixelRatio || 1); if (!h) return; k.width = w * dpr; k.height = h * dpr; var g = k.getContext('2d'); g.scale(dpr, dpr); A.land(g, 'morning', w, h, { farTop: h * 0.3, farEdge: h * 0.42, nearEdge: h * 0.97 }, h / 200);
         var bw = Math.min(w * 0.76, h * 1.75), bh = bw * 0.375, x = (w - bw) / 2, y = h * 0.93 - bh, ch2 = bh * 1.02; function box(html, l, t, ww, hh) { var d = el('div'); d.innerHTML = html; d.style.cssText = 'left:' + l + 'px;top:' + t + 'px;width:' + ww + 'px;height:' + hh + 'px'; pic.appendChild(d); }
         box(A.boatBack(), x, y, bw, bh); ['chip', 'goat', 'capybara', 'panda'].forEach(function (a, i) { box(A.svg(a), x + bw * (0.13 + i * 0.185), y + bh * 0.52 - ch2, ch2 / 1.3625, ch2); }); box(A.boatFront(), x, y, bw, bh);
     }
+    function restart() {
+        var b = sheet(); put(b, el('h1', '', T('Chơi lại từ đầu?', 'Start over?')), el('p', 'sub', T('Mọi chương trở về vụ 1. Kỷ lục và bảng xếp hạng vẫn giữ nguyên. Đổi ý thì mở lại được ở bến.', 'Every chapter goes back to case 1. Your record and the leaderboard stay. If you change your mind, you can go back from the pier.')), button('cta', T('Giữ nguyên', 'Keep my cases'), home),
+            button('plain wide x-restart', T('Chơi lại từ đầu', 'Start over'), function () { KINDS.forEach(function (k) { kept.stars[k] = []; }); save(true); home(); }));
+    }
+    function goBack() { G9K.restore().then(function (old) { if (old) read(old); arrive(); }); }
+    /** Where the player was: in the middle of a case, or at the pier. */
+    function arrive() { var n = kept.now, back = P.resume(n); if (back) play({ type: n.type, n: n.n }, n.rival | 0, back); else home(); }
     function levels(kind) {
         var b = sheet('home'); head(b, tx(X.CHAPTERS[kind].name), home); b.appendChild(el('p', 'sub', tx(X.CHAPTERS[kind].say))); var g = el('div', 'levels'), f = firstOpen(kind);
         P.LEVELS[kind].forEach(function (_, i) { var n = got(kind, i), q = button(i === f ? 'next' : '', String(i + 1), function () { play({ type: kind, n: i }); }), m = el('small'); m.innerHTML = '<i>' + '★★★'.slice(0, n) + '</i>' + '★★★'.slice(n); q.appendChild(m); q.disabled = !open(kind, i); q.setAttribute('aria-label', tx(X.CASE) + ' ' + (i + 1) + ', ' + tx(X.CASES[kind][i]) + ', ' + n + T(' sao', ' stars')); g.appendChild(q); }); b.appendChild(g);
@@ -200,5 +214,5 @@
         var n = '123456789'.indexOf(e.key); if (n >= 0 && n < s.p.who.length) tap(n); else if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement !== $('hull'))) { e.preventDefault(); if (!e.repeat) go(); } else if (e.key === 'z' || e.key === 'Backspace') undo(); else if (e.key === 'r') again(); else if (e.key === 'h') hint();
     });
     document.title = tx(X.TITLE); window.RiverNow = { state: function () { return s; }, busy: function () { return busy; }, play: play };
-    home(); G9K.ready();
-})();
+    arrive(); G9K.ready();
+});

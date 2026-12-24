@@ -1965,6 +1965,8 @@ const ja: Catalogue = {
         "今週の人気",
     "skills.title":
         "スキルプロフィール",
+    "learn.title":
+        "まなびノート",
     "skills.intro":
         "毎週、あなたのベスト記録を過去28日間に同じゲームを遊んだ全員と0〜100で比較します。総合スコアはありません。",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const ja: Catalogue = {
     "finder.title":
         "今日は何で遊びたい？",
     "finder.lead":
-        "メッセージのように入力してください：何分あるか、誰と遊ぶか、のんびりかスリルか。厳選ライブラリから選び、理由も伝えます。",
+        "メッセージのように入力してください：何分あるか、誰と遊ぶか、のんびりかスリルか。Chip が厳選ライブラリから選び、理由も伝えます。",
     "finder.example1":
         "5分だけ、のんびりしたい",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const ja: Catalogue = {
     "finder.you":
         "あなた",
     "finder.bot":
-        "ゲームさがし",
+        "Chip",
     "finder.understood":
         "こう理解しました：",
     "finder.found":
@@ -5855,7 +5857,7 @@ const ja: Catalogue = {
     "snowShow.label":
         "Game9K で雪かきする Chip",
     "search.finderLine":
-        "下でアシスタントがあなたに合うゲームを選びました。",
+        "下で Chip があなたに合うゲームを選びました。",
     "guestAge.title":
         "何歳ですか？",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const ja: Catalogue = {
         "Chip と白血球チーム",
     "owngame.g9k-organ-tank.title":
         "Chip とちびっこ戦車",
+    "owngame.g9k-light-city.title":
+        "Chip と街のあかり",
     "owngame.g9k-cell-patrol.title":
         "Chip の細胞パトロール",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const ja: Catalogue = {
         "ブラウザで無料で遊べる学べるゲーム。人体、化学、生物、算数・数学。インストール不要ですぐ遊べます。",
     "edu.chip":
         "学べる",
+    "friends.remove.title":
+        "グループから外す",
+    "friends.remove.hint":
+        "オーナーだけが操作できます。相手に通知は届きません。",
+    "friends.remove.button":
+        "外す",
+    "friends.remove.aria":
+        "{name} さんをグループから外す",
+    "friends.remove.ask":
+        "{name} さんをグループから外しますか？",
+    "friends.remove.text":
+        "{name} さんはこのグループを見られなくなり、ここで送った瞬間は削除されます。今の招待コードも無効になります。必要なときに新しく作れます。{name} さん自身のスコアと XP はそのままです。",
+    "friends.remove.done":
+        "{name} さんはグループから外れました。",
+    "share.introTitle":
+        "用意された紹介文",
+    "share.introHint":
+        "ひとつ選んでコピーし、Facebook や Zalo に貼り付けてください。",
+    "share.introCopy":
+        "紹介文をコピー",
+    "share.introCopied":
+        "紹介文をコピーしました。投稿やメッセージに貼り付けてください。",
+    "share.introFacebook":
+        "紹介文をコピーしました。Facebook に貼り付けてください。",
+    "share.introZalo":
+        "紹介文をコピーしました。Zalo に貼り付けてください。",
+    "share.introMessenger":
+        "紹介文をコピーしました。Messenger に貼り付けてください。",
+    "news.introName.1":
+        "Chip のお話",
+    "news.introName.2":
+        "友だちに聞く",
+    "news.introName.3":
+        "保護者の方へ",
+    "news.introName.4":
+        "先生へ",
+    "news.introName.5":
+        "3つのコツ",
+    "news.introName.6":
+        "Chip と子どもの安全",
+    "news.introName.7":
+        "家族グループ",
+    "news.introHealth":
+        "ゲームの内容は一般的な知識で、医療上の助言ではありません。",
+    "news.intro.1":
+        "Chip のお話：{hook}\n\n{summary}\nChip といっしょに「{game}」で遊ぼう。無料、インストール不要：{link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "ゲーム「{game}」を通して、お子さまが「{topic}」を理解できる短い記事です。読むのは2分、ブラウザですぐ遊べて無料、ゲーム内に広告はありません：{link}",
+    "news.intro.4":
+        "「{subject}」の授業に使える10分のアイデア：“{title}”を読んでから、クラスみんなで「{game}」。ブラウザで動き、アカウントは不要です：{link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip は Game9K のキツネの案内役です。保護者の方もご安心ください：\n• Chip はアニメのキャラクターで、本物の人ではなく、個別メッセージも送りません。\n• 18歳未満の方とログインしていないゲストは、用意された質問で Chip にゲームのことを聞きます。ゲーム検索に入力した文字は Game9K のサーバーだけで読み取り、外部には送りません。\n• 人と人のチャットや個別メッセージはありません。\n• カードゲーム、ギャンブル、ガチャはありません。18歳未満と申告した方は、1ゲーム60分まで、1日180分までです。\n今日の記事：{title} – {link}",
+    "news.intro.7":
+        "「{game}」：{line}タップですぐ遊べます 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip の命令ブロック",
+    "edu.subject.computing":
+        "情報",
+    "finder.say.subject.physics":
+        "物理",
+    "finder.say.subject.chemistry":
+        "化学",
+    "finder.say.subject.biology":
+        "生物",
+    "finder.say.subject.health":
+        "人体",
+    "finder.say.subject.geography":
+        "地理",
+    "finder.say.subject.history":
+        "歴史",
+    "finder.say.subject.coding":
+        "プログラミング",
+    "finder.say.subject.music":
+        "音楽",
+    "finder.say.subject.astronomy":
+        "天文",
+    "finder.say.subject.energy":
+        "エネルギー",
+    "finder.ask.subject":
+        "どの教科を学びたい？",
+    "finder.group.subject":
+        "教科",
+    "owngame.g9k-fair-slice.title":
+        "Chip のぴったり切り分け",
+    "owngame.g9k-animal-guess.title":
+        "Chip のどうぶつ当て",
+    "owngame.g9k-music-hall.title":
+        "Chipの音楽会",
+    "edu.subject.music":
+        "音楽",
+    "owngame.g9k-winter-bells.title":
+        "Chip と冬の夜のベル",
+    "owngame.g9k-english-hunt.title":
+        "Chip の英語さがし",
+    "edu.subject.language":
+        "外国語",
+    "owngame.g9k-earth-pin.title":
+        "Chip の地球ピン",
+    "edu.subject.geography":
+        "地理",
+    "owngame.g9k-bridge-builder.title":
+        "Chip の橋づくり",
+    "edu.subject.physics":
+        "物理",
+    "owngame.g9k-orbit-launch.title":
+        "Chip の宇宙船うちあげ",
 };
 
 export default ja;

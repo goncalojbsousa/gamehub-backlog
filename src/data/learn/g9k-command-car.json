@@ -1,0 +1,125 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "first-wrong-command",
+   "kind": "tip",
+   "title": {
+    "vi": "Tìm lệnh sai đầu tiên",
+    "en": "Find the first wrong command"
+   },
+   "text": {
+    "vi": "Khi chương trình chạy sai, chạy từng lệnh một và dừng ở lệnh đầu tiên không đúng ý mình. Sửa đúng lệnh đó trước, đừng làm lại từ đầu.",
+    "en": "When a program goes wrong, run it one command at a time and stop at the first one that is not what you meant. Fix that one first instead of starting over."
+   }
+  },
+  {
+   "id": "turn-is-not-a-step",
+   "kind": "tip",
+   "title": {
+    "vi": "Rẽ không phải là đi",
+    "en": "Turning is not moving"
+   },
+   "text": {
+    "vi": "Lệnh rẽ chỉ xoay xe tại chỗ một góc vuông. Trái và phải tính theo hướng xe đang nhìn, không tính theo người chơi.",
+    "en": "A turn only rotates the rover on the spot by a right angle. Left and right are the rover’s own, not the player’s."
+   }
+  },
+  {
+   "id": "count-the-loop",
+   "kind": "tip",
+   "title": {
+    "vi": "Đếm số vòng lặp",
+    "en": "Count the turns of a loop"
+   },
+   "text": {
+    "vi": "Số lần lặp là số lần mẫu xuất hiện. Lặp thừa một lần thì xe đi quá, thiếu một lần thì xe dừng sớm. Lỗi lệch một đơn vị này rất hay gặp khi lập trình.",
+    "en": "The count is how many times the pattern appears. One too many and the rover goes too far, one too few and it stops early. Being off by one is a very common bug."
+   }
+  },
+  {
+   "id": "a-loop-must-end",
+   "kind": "tip",
+   "title": {
+    "vi": "Vòng lặp cần có điểm dừng",
+    "en": "A loop needs an end"
+   },
+   "text": {
+    "vi": "“Lặp tới trạm” chỉ dừng khi xe đứng ở trạm. Nếu các lệnh bên trong không đưa xe tới gần hơn, vòng lặp sẽ chạy mãi. Lập trình viên gọi đó là lặp vô hạn.",
+    "en": "“Until station” stops only when the rover is there. If the commands inside bring it no closer, the loop never ends. Programmers call that an infinite loop."
+   }
+  },
+  {
+   "id": "plan-backwards",
+   "kind": "tip",
+   "title": {
+    "vi": "Chia đường thành chặng",
+    "en": "Split the road into parts"
+   },
+   "text": {
+    "vi": "Chia một việc khó thành vài việc nhỏ: đi lấy mẫu đá trước, rồi mới tìm đường về trạm. Mỗi chặng xong thì chạy thử ngay.",
+    "en": "Split a hard job into small ones: reach the sample first, then find the way to the station. Try each part as soon as it is ready."
+   }
+  },
+  {
+   "id": "commands-in-order",
+   "kind": "found",
+   "title": {
+    "vi": "Lệnh chạy theo thứ tự",
+    "en": "Commands run in order"
+   },
+   "text": {
+    "vi": "Chương trình là các lệnh xếp theo thứ tự. Máy làm đúng từng lệnh, nên đổi chỗ hai lệnh là ra kết quả khác.",
+    "en": "A program is a list of commands in order. A machine does each one exactly, so swapping two commands changes the result."
+   }
+  },
+  {
+   "id": "loops",
+   "kind": "found",
+   "title": {
+    "vi": "Vòng lặp",
+    "en": "Loops"
+   },
+   "text": {
+    "vi": "Việc nào lặp lại thì chỉ viết một lần rồi bảo máy làm nhiều lần.",
+    "en": "Write a repeated job once and tell the machine how many times to do it."
+   }
+  },
+  {
+   "id": "conditions",
+   "kind": "found",
+   "title": {
+    "vi": "Điều kiện",
+    "en": "Conditions"
+   },
+   "text": {
+    "vi": "“Nếu… thì…” giúp máy tự chọn việc theo điều nó đo được, nên một chương trình chạy được trên nhiều con đường.",
+    "en": "“If… then…” lets a machine choose by what it senses, so one program can handle many roads."
+   }
+  },
+  {
+   "id": "functions",
+   "kind": "found",
+   "title": {
+    "vi": "Hàm",
+    "en": "Functions"
+   },
+   "text": {
+    "vi": "Hàm là một nhóm lệnh có tên. Đặt tên một lần, gọi bao nhiêu lần cũng được.",
+    "en": "A function is a group of commands with a name. Name it once and call it as often as you like."
+   }
+  },
+  {
+   "id": "mars-delay",
+   "kind": "found",
+   "title": {
+    "vi": "Lệnh đi tới Sao Hoả mất nhiều phút",
+    "en": "Commands take minutes to reach Mars"
+   },
+   "text": {
+    "vi": "Tín hiệu từ Trái Đất tới Sao Hoả mất khoảng 3 đến 22 phút. Không lái trực tiếp được, nên người ta gửi trước cả danh sách lệnh cho xe tự hành.",
+    "en": "A signal takes about 3 to 22 minutes to reach Mars. Rovers cannot be steered live, so people send them a whole list of commands."
+   }
+  }
+ ]
+}

@@ -103,3 +103,17 @@ Cột "Nhanh hơn" theo bài tốc độ phản ứng lớp 8, **chưa tra ngu�
 3. Hình cụm theo công thức của muối, base, oxide, kể cả nhóm sulfate vẽ hai liên kết đôi và hai liên kết đơn.
 4. Màu dung dịch sau phản ứng sắt đẩy đồng: game vẽ xanh lục rất nhạt.
 5. Phản ứng sắt và lưu huỳnh: có nên giữ, vì lưu huỳnh cháy sinh ra SO₂.
+
+## 7. Mẹo của Chip (23/12/2026)
+
+Chữ nằm trong `public/g/molecule-lab/notes.js`, hiện trong tab "Chip mách" của sổ và ở `/me/notebook`. Tên chương OpenStax ghi theo trí nhớ của phiên làm, **chưa mở lại trang để đối chiếu**. **Tiến sĩ hoá học chưa xác nhận dòng nào.**
+
+| Mã | Ý chính | Nguồn |
+| --- | --- | --- |
+| `hands-h`, `hands-o`, `hands-n`, `hands-c`, `hands-cl` | Số electron lớp ngoài cùng (1, 6, 5, 4, 7) và số electron còn thiếu cho biết số liên kết. Câu về N và Cl giới hạn "trong các chất ở phòng thí nghiệm này" vì hoá trị của chúng thay đổi ở chất khác. | OpenStax Chemistry 2e, chương 7 (liên kết cộng hoá trị, công thức Lewis) |
+| `double-bond` | O₂ có liên kết đôi, N₂ có liên kết ba. | như trên |
+| `free-hands` | Nhóm còn electron độc thân rất dễ phản ứng tiếp. | như trên |
+| `not-in-book` | Đã biết hàng triệu chất; sổ chỉ có 8. | CAS Registry; kiến thức nền |
+| `balance` | Chỉ đổi hệ số, không đổi chỉ số; cân trước nguyên tố chỉ có trong một chất ở mỗi bên. | OpenStax Chemistry 2e, chương 4 |
+| `ph-jump` | Chuẩn độ acid mạnh bằng base mạnh: pH đổi nhanh quanh điểm tương đương. | OpenStax Chemistry 2e, chương 14; đường pH trong game tự tính (mục 4) |
+| `reactivity` | Kim loại mạnh hơn sủi bọt nhanh hơn trong cùng acid loãng; kim loại sau hydrogen thì không. | RSC 509 |

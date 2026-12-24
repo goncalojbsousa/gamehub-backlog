@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, PHONES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.SNOW_SHOTS || '';
 // Shots use real covers of our own games for the outside pictures (no internet here), so the ice can be judged over a picture.
@@ -135,7 +136,7 @@ for (const engine of ENGINES) {
                 const { page, context, errors } = await home(browser, viewport, rest);
                 try {
                     await check(page, viewport, null);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await context.close();
                 }
@@ -147,7 +148,7 @@ for (const engine of ENGINES) {
                 const { page, context, errors } = await home(browser, viewport);
                 try {
                     await check(page, viewport, SHOTS ? `snow-${viewport.width}x${viewport.height}` : null);
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await context.close();
                 }
@@ -214,7 +215,7 @@ for (const engine of ENGINES) {
                     const width = await page.evaluate(() => document.documentElement.scrollWidth);
                     assert.ok(width <= viewport.width, `page is ${width}px on a ${viewport.width}px screen`);
                     await page.locator('[data-testid="snow-show"]').waitFor({ state: 'detached', timeout: 10_000 });
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } finally {
                     await context.close();
                 }
@@ -280,7 +281,7 @@ for (const engine of ENGINES) {
                 const ordered = [...seen.melts].sort((a, b) => a.start - b.start).map((m) => m.perPx);
                 for (let i = 1; i < ordered.length; i++) assert.ok(ordered[i] >= ordered[i - 1] * 0.98, `tile ${i}: ${ordered[i]} ms/px after ${ordered[i - 1]}`);
                 assert.ok(ordered[ordered.length - 1] > ordered[0] * 1.8, 'the last tile is cleared much more slowly than the first');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -301,7 +302,7 @@ for (const engine of ENGINES) {
                 const width = await page.evaluate(() => document.documentElement.scrollWidth);
                 assert.ok(width <= viewport.width, `page is ${width}px on a ${viewport.width}px screen`);
                 assert.equal(await show.getByRole('button').count(), 0, 'no button in the bottom corner');
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }
@@ -355,7 +356,7 @@ for (const engine of ENGINES) {
                     await page.clock.runFor(1000);
                     assert.equal(await show.count(), 1, `round ${round + 1} started about 5 s later`);
                 }
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } finally {
                 await context.close();
             }

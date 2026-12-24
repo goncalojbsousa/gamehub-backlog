@@ -28,6 +28,7 @@ import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, readDay, setMeta } from '@/src/lib/player/record';
 import { authHeaders } from '@/src/lib/player/sync';
 import { DAY_LIMIT_MS, GUEST_BREAK_MS, WARN_LEFT_MS, safeAge, timeLeft, type LimitScope } from '@/src/lib/player/age';
+import { vnDay } from '@/src/lib/player/ids';
 import { PLAY_SAMPLE_MS } from '@/src/lib/player/playSession';
 import { bandAge, bandIsMinor, guestAgeForNavigator } from '@/src/lib/player/guest-age';
 import { useGuestAgeBand } from '@/src/components/age/use-guest-age';
@@ -56,7 +57,14 @@ interface Baseline {
     dayLimitMs: number;
     /** session.playedMs() when the baseline was taken. */
     at: number;
+    /** The Vietnam day these minutes belong to (the server's, when it answered). */
+    day: string;
+    /** Do not ask again before this time (ms): the device's clock may run ahead of the server's day. */
+    retryAt: number;
 }
+
+/** After midnight, how often to ask again while the server's day has not turned. */
+const DAY_TURN_RETRY_MS = 60_000;
 
 /** `gameAge`: the age this game asks for, known with the page; the server's own check can only raise it. */
 export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0) {
@@ -66,6 +74,8 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
     const [minor, setMinor] = useState<boolean | null>(null);
     const [state, setState] = useState<GuardState>({ kind: 'checking' });
     const base = useRef<Baseline | null>(null);
+    /** Goes up when a new Vietnam day starts while the page is open: the limits run from 00:00 (spec 02 §0.2). */
+    const [dayTurn, setDayTurn] = useState(0);
     const warned = useRef(false);
     const hitSent = useRef(false);
     const sessionRef = useRef(session);
@@ -122,6 +132,7 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
         }
         let live = true;
         const at = sessionRef.current.playedMs();
+        let dayOf = vnDay();
         void (async () => {
             const day = await readDay(identity.playerId).catch(() => null);
             let gameMs = day?.gameMs?.[gameSlug] ?? 0;
@@ -144,10 +155,11 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
                         cache: 'no-store',
                     });
                     if (res.ok) {
-                        const data = (await res.json()) as { gameMs: number | null; dayMs: number; dayLimitMs?: number; minor: boolean; blockedByAge?: boolean; requiredAge?: number };
+                        const data = (await res.json()) as { gameMs: number | null; dayMs: number; dayLimitMs?: number; today?: { day?: string }; minor: boolean; blockedByAge?: boolean; requiredAge?: number };
                         gameMs = Math.max(gameMs, data.gameMs ?? 0);
                         dayMs = Math.max(dayMs, data.dayMs);
                         dayLimitMs = data.dayLimitMs ?? dayLimitMs;
+                        dayOf = data.today?.day ?? dayOf;
                         if (data.blockedByAge) {
                             ageBlocked = true;
                             age = Math.max(age, data.requiredAge ?? 0);
@@ -158,25 +170,37 @@ export function useTimeGuard(gameSlug: string, session: PlaySession, gameAge = 0
                 }
             }
             if (!live) return;
-            base.current = { gameMs, dayMs, dayLimitMs, at };
+            // A new day: yesterday's warning and stop are over (a stop still due comes back at the next tick).
+            if (base.current && base.current.day !== dayOf) {
+                warned.current = false;
+                hitSent.current = false;
+                sessionRef.current.halt(false);
+            }
+            base.current = { gameMs, dayMs, dayLimitMs, at, day: dayOf, retryAt: Date.now() + DAY_TURN_RETRY_MS };
             if (ageBlocked) {
                 sessionRef.current.halt(true);
                 setState({ kind: 'hit', scope: 'age', age });
                 return;
             }
-            setState({ kind: 'ok' });
+            const over = timeLeft(gameMs, dayMs, dayLimitMs).leftMs <= 0;
+            setState((s) => (over && s.kind === 'hit' ? s : { kind: 'ok' }));
         })();
         return () => {
             live = false;
         };
-        // The baseline is taken once per game and identity.
+        // The baseline is taken once per game, identity and Vietnam day.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [identity?.playerId, minor, gameSlug]);
+    }, [identity?.playerId, minor, gameSlug, dayTurn]);
 
     // Tick: compare with the limits (minor) or the continuous stretch (guest of unknown age).
     useEffect(() => {
         const tick = () => {
             if (minor && base.current) {
+                if (base.current.day !== vnDay() && Date.now() >= base.current.retryAt) {
+                    base.current.retryAt = Date.now() + DAY_TURN_RETRY_MS;
+                    setDayTurn((n) => n + 1);
+                    return;
+                }
                 const played = sessionRef.current.playedMs() - base.current.at;
                 const left = timeLeft(base.current.gameMs + played, base.current.dayMs + played, base.current.dayLimitMs);
                 if (left.leftMs <= 0) {

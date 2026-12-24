@@ -87,6 +87,13 @@ export function ephemeralIdentity(): ActiveIdentity {
     return { kind: 'ephemeral', playerId: crypto.randomUUID(), ephemeral: true };
 }
 
+/**
+ * The study notebook's and the game saves' steps, only on sign-in and sign-out, so no page carries them.
+ * Fetched before the transaction: IndexedDB closes one that waits for a download. When the file cannot be had
+ * their rows stay as they are; the account reads its own back from the server.
+ */
+const carrySteps = () => import('./carry').catch(() => null);
+
 function rekeyedOutbox(row: OutboxEvent, to: string): OutboxEvent {
     return { ...row, playerId: to };
 }
@@ -101,7 +108,8 @@ function rekeyedOutbox(row: OutboxEvent, to: string): OutboxEvent {
  * the server snapshot that follows is the merged truth.
  */
 export async function commitLink(guestPlayerId: string, account: Omit<AccountIdentity, 'key'>): Promise<void> {
-    const stores: StoreName[] = ['identity', 'outbox', 'gameStats', 'days', 'recent', 'plans', 'shares'];
+    const stores: StoreName[] = ['identity', 'outbox', 'gameStats', 'days', 'recent', 'plans', 'shares', 'meta'];
+    const carry = await carrySteps();
     await inTx(stores, 'readwrite', async (tx) => {
         const identity = tx.objectStore('identity');
         const guest = (await req(identity.get('guest'))) as GuestIdentity | undefined;
@@ -127,6 +135,7 @@ export async function commitLink(guestPlayerId: string, account: Omit<AccountIde
                         await req(store.delete([guestPlayerId, row[keyField] as string]));
                     }
                 }
+                await carry?.move(tx, guestPlayerId, to);
                 const recent = tx.objectStore('recent');
                 const fromRecent = (await req(recent.get(guestPlayerId))) as { ids: string[] } | undefined;
                 if (fromRecent) {
@@ -147,10 +156,13 @@ export async function commitLink(guestPlayerId: string, account: Omit<AccountIde
  * outbox is empty, so nothing unsynced is lost; a shared device then shows
  * nothing of the account. Returns the guest to continue as.
  */
-export async function signOutDevice(): Promise<GuestIdentity> {
+export async function signOutDevice(leaving?: ActiveIdentity, fetchImpl?: typeof fetch): Promise<GuestIdentity> {
     const account = await readAccount();
     if (account) {
-        await inTx(['identity', ...PLAYER_SCOPED_STORES, 'recent'], 'readwrite', async (tx) => {
+        const carry = await carrySteps();
+        // Game saves the account still lacks go while the cookie may still be valid.
+        if (leaving) await carry?.send(leaving, fetchImpl);
+        await inTx(['identity', ...PLAYER_SCOPED_STORES, 'recent', 'meta'], 'readwrite', async (tx) => {
             const pending = await getAllByPlayer<OutboxEvent>(tx, 'outbox', account.playerId);
             if (pending.length === 0) {
                 for (const name of ['gameStats', 'days', 'plans', 'shares'] as StoreName[]) {
@@ -160,6 +172,8 @@ export async function signOutDevice(): Promise<GuestIdentity> {
                 }
                 await req(tx.objectStore('recent').delete(account.playerId));
             }
+            // A game save the account does not have yet stays, for the next sign-in here.
+            await carry?.drop(tx, account.playerId, pending.length === 0);
             await req(tx.objectStore('identity').delete('account'));
         });
     }

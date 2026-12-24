@@ -4,6 +4,8 @@ import { ChipTabs } from '@/src/components/chip/chip-tabs';
 import { metadataFor, seoMetadata } from '@/src/lib/seo/meta';
 import dynamic from 'next/dynamic';
 import { ChipPhone } from './chip-phone';
+import { ownGameCards } from '@/src/data/own-game-cards';
+import { CHIP_DAYS } from '@/src/lib/chip/days';
 import { AskEntry } from '@/src/components/chip-ask/ask-entry';
 import { GarageEntry } from '@/src/components/chip/garage-entry';
 
@@ -18,7 +20,7 @@ export default function ChipPage() {
         <main className="relative min-h-screen bg-background pt-20 sm:pt-32 lg:pt-24">
             <Navbar />
             <ChipTabs current="/chip" width="max-w-5xl px-3 sm:px-4 lg:px-8" />
-            <ChipPhone />
+            <ChipPhone games={ownGameCards(CHIP_DAYS.map((d) => d.game))} />
             <AskEntry />
             <GarageEntry />
             <ChipFamily variant="section" />

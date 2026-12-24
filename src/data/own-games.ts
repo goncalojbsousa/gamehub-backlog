@@ -1,5 +1,9 @@
 import type { PlayComboGame } from './playcombo';
 
+export { idFromSlug, playPath, publicPlaySlugs } from './play-path';
+// The other light part (retired games, score order, science links): browser code imports it from own-game-rules.ts.
+export * from './own-game-rules';
+
 /**
  * An own game in the list below. `updatedOn` and `updateNote` (doc 71, kệ "Có bản
  * mới cho bạn") stand in for a studio's live build: set both when a new version
@@ -48,9 +52,18 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-carbon-chain' in 20261222170300_own_game_carbon_chain (docs/nghiep-vu/83-carbon-chain.md),
  * 'g9k-immune-team' in 20261222193000_own_game_immune_team (docs/nghiep-vu/89-bao-ve-co-the.md),
  * 'g9k-organ-tank' in 20261222201500_own_game_organ_tank (docs/nghiep-vu/91-organ-tank.md),
+ * 'g9k-light-city' in 20261223173000_own_game_light_city (docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md),
  * 'g9k-cell-patrol' in 20261222200000_own_game_cell_patrol (docs/nghiep-vu/90-cell-patrol.md),
  * 'g9k-river-detective' in 20261223030000_own_game_river_detective (docs/nghiep-vu/92-river-detective.md),
- * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md).
+ * 'g9k-chip-runner' in 20261223100000_own_game_chip_runner (docs/nghiep-vu/93-chip-runner.md),
+ * 'g9k-command-car' in 20261223170000_own_game_command_car (docs/nghiep-vu/109-chip-ra-lenh.md),
+ * 'g9k-fair-slice' and 'g9k-animal-guess' in 20261223160000_own_games_edu_batch1 (docs/nghiep-vu/99-chia-phan-va-doan-con-gi.md),
+ * 'g9k-music-hall' in 20261223183000_own_game_music_hall (docs/nghiep-vu/107-chip-hoa-nhac.md),
+ * 'g9k-winter-bells' in 20261223150000_own_game_winter_bells (docs/nghiep-vu/105-winter-bells.md),
+ * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
+ * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
+ * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
+ * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -67,7 +80,7 @@ export const ownGames: OwnGame[] = [
         title: 'Tính nhẩm 60 giây',
         url: '/g/mental-math.html',
         image: '/g/covers/mental-math.png',
-        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây.',
+        description: 'Trả lời càng nhiều phép tính càng tốt trong 60 giây. Đúng liên tiếp thì điểm nhân thêm, sai bị trừ 3 giây. Có chế độ 2 người cùng máy, mỗi người chọn một mức riêng.',
         searchEn: 'Mental maths game.',
         category: 'quiz',
     },
@@ -148,7 +161,7 @@ export const ownGames: OwnGame[] = [
         title: 'Ô ăn quan',
         url: '/g/mandarin-square-capturing.html',
         image: '/g/covers/mandarin-square-capturing.png',
-        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân của máy. Mỗi quan tính 10 điểm.',
+        description: 'Trò chơi dân gian: rải quân quanh bàn mười ô dân, hai ô quan và ăn thật nhiều quân. Mỗi quan tính 10 điểm. Đấu máy hai mức hoặc hai người chung máy.',
         searchEn: 'Vietnamese mancala.',
         category: 'puzzle',
     },
@@ -157,8 +170,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ caro',
         url: '/g/gomoku.html',
         image: '/g/covers/gomoku.png',
-        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước máy. Ba mức Dễ, Vừa, Khó; thắng càng ít nước điểm càng cao.',
-        searchEn: 'Gomoku against the computer.',
+        description: 'Xếp 5 quân liền hàng ngang, dọc hoặc chéo trước đối thủ. Đấu máy ba mức Dễ, Vừa, Khó, hoặc hai người chung máy. Thắng máy càng ít nước, điểm càng cao.',
+        searchEn: 'Gomoku, five in a row.',
         category: 'puzzle',
     },
     {
@@ -166,8 +179,8 @@ export const ownGames: OwnGame[] = [
         title: 'Cờ vua 3D',
         url: '/g/chess-3d.html',
         image: '/g/covers/chess-3d.png',
-        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng càng ít nước, điểm càng cao.',
-        searchEn: '3D chess against the computer.',
+        description: 'Cờ vua 3D với quân đá dưới trời sao: đấu máy ba mức Dễ, Vừa, Khó hoặc hai người chung máy, kéo để xoay bàn, quân bị ăn vỡ thành mảnh đá. Thắng máy càng ít nước, điểm càng cao.',
+        searchEn: '3D chess.',
         category: 'puzzle',
     },
     {
@@ -362,6 +375,15 @@ export const ownGames: OwnGame[] = [
         category: 'arcade',
     },
     {
+        id: 'g9k-light-city',
+        title: 'Chip Thắp Sáng Thành Phố',
+        url: '/g/light-city/index.html',
+        image: '/g/covers/light-city.png',
+        description: 'Đặt tấm pin mặt trời, tua-bin gió, đập thuỷ điện và pin trữ, rồi kéo dây tới nhà, trường học, bệnh viện. Xem biểu đồ để biết giờ nào thiếu điện, chạy cả ngày và nhìn thành phố lên đèn. Mười hai thành phố, thêm một thành phố lớn dần mỗi ngày.',
+        searchEn: 'City building strategy: power grid, renewable energy.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-cell-patrol',
         title: 'Chip Tuần Tra Tế Bào',
         url: '/g/cell-patrol/index.html',
@@ -388,63 +410,88 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Side-scrolling platformer, 2 player.',
         category: 'platform',
     },
+    {
+        id: 'g9k-command-car',
+        title: 'Chip Ra Lệnh',
+        url: '/g/command-car/index.html',
+        image: '/g/covers/command-car.png',
+        description: 'Ghép khối lệnh để xe tự hành của Chip lấy mẫu đá và về trạm: đi tới, rẽ, lặp, nếu và hàm. 28 màn từ sân tập tới Mặt Trăng, Sao Hoả, càng ít khối càng nhiều sao. Mỗi ngày một đường mới.',
+        searchEn: 'Block coding robot puzzle for kids.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-fair-slice',
+        title: 'Chip Chia Phần',
+        url: '/g/fair-slice/index.html',
+        image: '/g/covers/fair-slice.png',
+        description: 'Vuốt một nhát để cắt đúng một nửa, một phần ba hay 30% chiếc bánh, rồi chia đều cho cả nhà. Mười món mỗi lượt, đo lệch từng phần trăm. Có mâm của ngày và chế độ hai người một máy.',
+        searchEn: 'Fraction slicing maths game, 2 player.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-animal-guess',
+        title: 'Chip Đoán Con Gì',
+        url: '/g/animal-guess/index.html',
+        image: '/g/covers/animal-guess.png',
+        description: 'Chip nghĩ tới một trong 24 loài vật có thật, từ sao la tới bạch tuộc. Hỏi câu có hoặc không thật khéo để loại dần và gọi đúng tên. Có sổ loài vật và chế độ hai người một máy.',
+        searchEn: 'Animal guessing yes or no questions, 2 player.',
+        category: 'quiz',
+    },
+    {
+        id: 'g9k-music-hall',
+        title: 'Chip Hoà Nhạc',
+        url: '/g/music-hall/index.html',
+        image: '/g/covers/music-hall.png',
+        description: 'Chạm đúng nhịp để cùng Chip chơi bảy bài dân ca trên trống cơm, đàn T’rưng, sáo trúc, đàn tranh, đàn nguyệt và đàn bầu. Ba mức độ khó, chơi được cả khi tắt tiếng, có sổ nhạc cụ và chế độ hai bạn chung một bài.',
+        searchEn: 'Music rhythm tap game, piano, folk instruments, 2 player.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-winter-bells',
+        title: 'Chip Rung Chuông Đêm Đông',
+        url: '/g/winter-bells/index.html',
+        image: '/g/covers/winter-bells.png',
+        description: 'Rung dàn chuông tay đúng nhịp để thắp sáng từng ô cửa trong phố tuyết. Sáu giai điệu quen thuộc, ba mức từ dễ tới khó. Chơi một mình hoặc hai người một máy, mỗi người giữ nửa bộ chuông, cùng rung mới thành bài.',
+        searchEn: 'Music rhythm game with bells, 2 player.',
+        category: 'arcade',
+    },
+    {
+        id: 'g9k-english-hunt',
+        title: 'Chip Tìm Đồ Bằng Tiếng Anh',
+        url: '/g/english-hunt/index.html',
+        image: '/g/covers/english-hunt.png',
+        description: 'Nghe Chip đọc tiếng Anh rồi chạm đúng món đồ trong tranh: căn bếp, lớp học, công viên, chợ quê, phòng ngủ, bãi biển. Đi từ một từ, tới cụm từ, rồi cả câu ngắn. Có sổ từ kèm phiên âm và tranh mới mỗi ngày.',
+        searchEn: 'Hidden object game to learn English words, vocabulary and listening for kids.',
+        category: 'quiz',
+    },
+    {
+        id: 'g9k-earth-pin',
+        title: 'Chip Thả Ghim Trái Đất',
+        url: '/g/earth-pin/index.html',
+        image: '/g/covers/earth-pin.png',
+        description: 'Chip đưa manh mối về một nơi có thật: cảnh vật, khí hậu, con vật chỉ sống ở đó. Bạn thả ghim lên bản đồ thế giới, càng gần càng nhiều điểm. 10 chuyến đi, 50 nơi, mỗi ngày một đề chung cho mọi người. Chơi một mình hoặc hai người trên một máy.',
+        searchEn: 'World map geography quiz, 2 player.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-bridge-builder',
+        title: 'Chip Bắc Cầu',
+        url: '/g/bridge-builder/index.html',
+        image: '/g/covers/bridge-builder.png',
+        description: 'Nối thanh gỗ, thép và dây cáp trong ngân sách để xe của Chip qua sông. Thanh bị kéo màu xanh, thanh bị nén màu cam, nên bạn biết ngay chỗ cần gia cố. 15 màn, từ nhịp gỗ nhỏ tới cầu dây văng, kèm sổ về những cây cầu có thật.',
+        searchEn: 'Bridge building physics puzzle.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-orbit-launch',
+        title: 'Chip Phóng Tàu',
+        url: '/g/orbit-launch/index.html',
+        image: '/g/covers/orbit-launch.png',
+        description: 'Xoay hướng, chọn lực rồi phóng tàu cùng Chip. Lướt qua các hành tinh để mượn lực hút, như Voyager và Cassini từng làm, và tới đích với ít nhiên liệu nhất. 24 chuyến bay, mỗi ngày một bản đồ mới, hai người chơi trên một máy.',
+        searchEn: 'Gravity slingshot space puzzle, planets, astronomy, 2 player.',
+        category: 'puzzle',
+    },
 ];
-
-/**
- * Own games taken off the shelves (17/12/2026): below the UI gate of skill
- * game9k-own-game-quality next to the top games of their genre
- * (docs/research/steel-storm-va-loc-game-tu-lam.md). They leave every list,
- * search, suggestion, daily challenge and the sitemap, but `/play/<id>` still
- * opens them, so old links, personal bests and "Thách bạn" keep working.
- * Taking one out of this set puts it back.
- */
-export const RETIRED_OWN_GAMES: ReadonlySet<string> = new Set([
-    'g9k-lat-the',
-    'g9k-cham-nhanh',
-    'g9k-xep-bi',
-    'g9k-ran-san-moi',
-    'g9k-noi-so',
-]);
-
-/**
- * The address of each own game, in English like every other address. The ids
- * above stay: play history, scores and GameCuration are stored under them.
- * next.config.mjs holds the same pairs (tests/player/addresses.test.ts).
- */
-const PUBLIC_SLUGS: Readonly<Record<string, string>> = {
-    'g9k-lat-the': 'g9k-memory-match',
-    'g9k-tinh-nham': 'g9k-mental-math',
-    'g9k-cham-nhanh': 'g9k-quick-tap',
-    'g9k-xe-ui-tuyet': 'g9k-snow-plow',
-    'g9k-dau-phao-tuyet': 'g9k-snow-duel',
-    'g9k-me-cung-giang-sinh': 'g9k-snow-maze',
-    'g9k-xay-thap': 'g9k-tower-stack',
-    'g9k-ban-sao': 'g9k-star-raid',
-    'g9k-o-an-quan': 'g9k-mandarin-square-capturing',
-    'g9k-co-caro': 'g9k-gomoku',
-    'g9k-co-vua-3d': 'g9k-chess-3d',
-    'g9k-co-vua-thang-dau': 'g9k-chess-ladder',
-    'g9k-xep-bi': 'g9k-five-balls',
-    'g9k-ran-san-moi': 'g9k-snake',
-    'g9k-do-min': 'g9k-minesweeper',
-    'g9k-noi-so': 'g9k-number-order',
-    'g9k-gap-chuoi': 'g9k-chain-fold',
-};
-
-/** The public addresses of own games (tools/catalog/write-play-ids.mjs). */
-export function publicPlaySlugs(): string[] {
-    return Object.values(PUBLIC_SLUGS);
-}
-
-/** `/play/…` address of a game. */
-export function playPath(id: string): string {
-    return `/play/${PUBLIC_SLUGS[id] ?? id}`;
-}
-
-/** The stored id behind an address, for links people paste. */
-export function idFromSlug(slug: string): string {
-    return Object.keys(PUBLIC_SLUGS).find((id) => PUBLIC_SLUGS[id] === slug) ?? slug;
-}
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
 
@@ -488,28 +535,17 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-carbon-chain': ['LOGIC', 'MEMORY'],
     'g9k-immune-team': ['REFLEX', 'LOGIC'],
     'g9k-organ-tank': ['REFLEX', 'LOGIC'],
+    'g9k-light-city': ['LOGIC', 'MATH'],
     'g9k-cell-patrol': ['REFLEX', 'LOGIC'],
     'g9k-river-detective': ['LOGIC', 'MATH'],
     'g9k-chip-runner': ['REFLEX', 'LOGIC'],
+    'g9k-command-car': ['LOGIC', 'MATH'],
+    'g9k-fair-slice': ['MATH', 'REFLEX'],
+    'g9k-animal-guess': ['LOGIC', 'MEMORY'],
+    'g9k-music-hall': ['REFLEX', 'MEMORY'],
+    'g9k-winter-bells': ['REFLEX', 'CREATIVITY'],
+    'g9k-english-hunt': ['LANGUAGE', 'MEMORY'],
+    'g9k-earth-pin': ['MEMORY', 'LOGIC'],
+    'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
+    'g9k-orbit-launch': ['LOGIC', 'MATH'],
 };
-
-/**
- * Real citizen-science games offered under one of our own games (rule "Không nói
- * quá", docs/quy-tac/01-san-pham.md): our game is a simple model and adds nothing
- * to research; these outside games are where players do help real science.
- * Shown on the Game9K page, never inside the game frame.
- */
-export const OWN_GAME_SCIENCE_LINKS: Readonly<Record<string, ReadonlyArray<{ name: string; url: string }>>> = {
-    'g9k-gap-chuoi': [
-        { name: 'Foldit', url: 'https://fold.it/' },
-        { name: 'Eterna', url: 'https://eternagame.org/' },
-        { name: 'Phylo', url: 'https://phylo.cs.mcgill.ca/' },
-    ],
-};
-
-/**
- * Own games where a lower score is better: the score is a time in seconds.
- * GameCuration.scoreOrder holds the same (migration 20261226090000); a lost
- * round of these games is sent without a score.
- */
-export const OWN_GAMES_LOWER_IS_BETTER: ReadonlySet<string> = new Set(['g9k-sudoku', 'g9k-do-min', 'g9k-noi-so']);

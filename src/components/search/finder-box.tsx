@@ -7,6 +7,8 @@ import { SearchIcon } from '@/src/components/svg/search-icon';
 import { useLanguage } from '@/src/context/languageContext';
 import type { TranslationKey } from '@/src/constants/translations';
 import { ASK_VALUES, askValues, readAsk, type AskValue } from '@/src/lib/search/ask';
+import { ChipLine } from '@/src/components/study/chip-line';
+import { useStudyCopy } from '@/src/components/study/copy';
 import { useReducedMotion } from '@/src/components/season/use-season';
 import { ChipFlyButton } from '@/src/components/play/chip-launch/fly-button';
 
@@ -23,10 +25,10 @@ export const sayKey = (value: AskValue) => `finder.say.${value}` as TranslationK
 export const searchHref = (question: string) => `/search?term=${encodeURIComponent(question.trim())}`;
 
 /** A small mark for each kind of value: drawn, so it reads the same on every system. */
-export function ValueDot({ value }: { value: AskValue | 'topic' }) {
+export function ValueDot({ value }: { value: AskValue | 'topic' | 'near' }) {
     const facet = value.split('.')[0];
     const tone =
-        facet === 'mood' ? 'bg-sky-500' : facet === 'time' ? 'bg-amber-500' : facet === 'company' ? 'bg-emerald-500' : facet === 'skill' ? 'bg-rose-500' : 'bg-color_text_sec';
+        facet === 'mood' ? 'bg-sky-500' : facet === 'time' ? 'bg-amber-500' : facet === 'company' ? 'bg-emerald-500' : facet === 'skill' || facet === 'subject' ? 'bg-indigo-500' : 'bg-color_text_sec';
     return <span aria-hidden className={`inline-block h-2 w-2 shrink-0 rounded-full ${tone}`} />;
 }
 
@@ -45,6 +47,7 @@ interface FinderBoxProps {
  */
 export function FinderBox({ term, children, summary }: FinderBoxProps) {
     const { t } = useLanguage();
+    const c = useStudyCopy();
     const router = useRouter();
     const reduced = useReducedMotion();
     const [text, setText] = useState(term);
@@ -69,8 +72,10 @@ export function FinderBox({ term, children, summary }: FinderBoxProps) {
 
     return (
         <div className="frost-chat relative rounded-2xl border border-border_detail bg-color_sec p-5 shadow-lg sm:p-8">
-            <h1 className="text-2xl font-bold text-color_text sm:text-3xl lg:text-4xl">{t('finder.title')}</h1>
-            <p className="mt-2 max-w-2xl text-sm text-color_text_sec sm:text-base">{t('finder.lead')}</p>
+            {/* Chip greets before the first question; after it, Chip answers below, so the box stays short. */}
+            {!term && <ChipLine pose="wave" className="mb-3">{c.hello}</ChipLine>}
+            <h1 className={`${term ? 'text-xl' : 'text-2xl'} font-bold text-color_text sm:text-3xl lg:text-4xl`}>{t('finder.title')}</h1>
+            <p className={`${term ? 'hidden sm:block ' : ''}mt-2 max-w-2xl text-sm text-color_text_sec sm:text-base`}>{t('finder.lead')}</p>
 
             <form
                 onSubmit={(e) => {

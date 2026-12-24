@@ -1965,6 +1965,8 @@ const hi: Catalogue = {
         "इस हफ़्ते सबसे ज़्यादा खेले गए",
     "skills.title":
         "कौशल प्रोफ़ाइल",
+    "learn.title":
+        "पढ़ाई की कॉपी",
     "skills.intro":
         "हर सप्ताह आपके सर्वश्रेष्ठ स्कोर की तुलना पिछले 28 दिनों में वही गेम खेलने वाले सभी खिलाड़ियों से 0–100 पैमाने पर की जाती है। कोई कुल स्कोर नहीं है।",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const hi: Catalogue = {
     "finder.title":
         "आज क्या खेलने का मन है?",
     "finder.lead":
-        "मैसेज की तरह लिखें: कितने मिनट हैं, किसके साथ खेलेंगे, आरामदायक या रोमांचक। सहायक चुनी हुई लाइब्रेरी से गेम चुनता है और वजह बताता है।",
+        "मैसेज की तरह लिखें: कितने मिनट हैं, किसके साथ खेलेंगे, आरामदायक या रोमांचक। Chip चुनी हुई लाइब्रेरी से गेम चुनता है और वजह बताता है।",
     "finder.example1":
         "मेरे पास 5 मिनट हैं, कुछ आरामदायक",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const hi: Catalogue = {
     "finder.you":
         "आप",
     "finder.bot":
-        "गेम खोजक",
+        "Chip",
     "finder.understood":
         "मैंने यह समझा:",
     "finder.found":
@@ -5855,7 +5857,7 @@ const hi: Catalogue = {
     "snowShow.label":
         "Chip Game9K पर बर्फ़ हटाता है",
     "search.finderLine":
-        "सहायक ने नीचे आपके लिए कुछ गेम चुने हैं।",
+        "Chip ने नीचे आपके लिए कुछ गेम चुने हैं।",
     "guestAge.title":
         "आपकी उम्र कितनी है?",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const hi: Catalogue = {
         "Chip और श्वेत कोशिका टीम",
     "owngame.g9k-organ-tank.title":
         "Chip और नन्हा टैंक",
+    "owngame.g9k-light-city.title":
+        "Chip ने शहर रोशन किया",
     "owngame.g9k-cell-patrol.title":
         "Chip और कोशिका गश्ती दल",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const hi: Catalogue = {
         "ब्राउज़र में मुफ़्त शिक्षा वाले गेम: मानव शरीर, रसायन, जीव विज्ञान और गणित। कुछ इंस्टॉल नहीं करना, बस खेलें।",
     "edu.chip":
         "शिक्षा",
+    "friends.remove.title":
+        "समूह से हटाएँ",
+    "friends.remove.hint":
+        "यह केवल समूह का मालिक कर सकता है। उस व्यक्ति को कोई सूचना नहीं जाती।",
+    "friends.remove.button":
+        "हटाएँ",
+    "friends.remove.aria":
+        "{name} को समूह से हटाएँ",
+    "friends.remove.ask":
+        "{name} को समूह से हटाएँ?",
+    "friends.remove.text":
+        "{name} अब यह समूह नहीं देख पाएगा/पाएगी और यहाँ भेजे गए उसके पल हट जाएँगे। मौजूदा आमंत्रण कोड भी रद्द होगा; ज़रूरत पर नया बनाएँ। {name} के अपने स्कोर और XP बने रहेंगे।",
+    "friends.remove.done":
+        "{name} अब समूह में नहीं है।",
+    "share.introTitle":
+        "तैयार परिचय",
+    "share.introHint":
+        "एक चुनें, कॉपी करें, फिर Facebook या Zalo में पेस्ट करें।",
+    "share.introCopy":
+        "परिचय कॉपी करें",
+    "share.introCopied":
+        "परिचय कॉपी हो गया। इसे पोस्ट या संदेश में पेस्ट करें।",
+    "share.introFacebook":
+        "परिचय कॉपी हो गया। इसे Facebook में पेस्ट करें।",
+    "share.introZalo":
+        "परिचय कॉपी हो गया। इसे Zalo में पेस्ट करें।",
+    "share.introMessenger":
+        "परिचय कॉपी हो गया। इसे Messenger में पेस्ट करें।",
+    "news.introName.1":
+        "Chip सुनाता है",
+    "news.introName.2":
+        "दोस्त से पूछें",
+    "news.introName.3":
+        "माता-पिता के लिए",
+    "news.introName.4":
+        "शिक्षकों के लिए",
+    "news.introName.5":
+        "3 छोटी टिप्स",
+    "news.introName.6":
+        "Chip और बच्चों की सुरक्षा",
+    "news.introName.7":
+        "परिवार ग्रुप",
+    "news.introHealth":
+        "गेम में सामान्य जानकारी है, चिकित्सा सलाह नहीं।",
+    "news.intro.1":
+        "Chip सुना रहा है: {hook}\n\n{summary}\nChip के साथ {game} खेलें, मुफ़्त, कुछ इंस्टॉल नहीं करना: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "एक छोटा लेख जो {game} गेम के ज़रिए बच्चे को “{topic}” समझने में मदद करता है। 2 मिनट में पढ़ें, सीधे ब्राउज़र में खेलें, मुफ़्त, गेम में विज्ञापन नहीं: {link}",
+    "news.intro.4":
+        "“{subject}” की कक्षा के लिए 10 मिनट का सुझाव: “{title}” पढ़ें, फिर पूरी कक्षा {game} खेले। ब्राउज़र में चलता है, खाते की ज़रूरत नहीं: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip, Game9K का लोमड़ी नेविगेटर है। माता-पिता निश्चिंत रहें:\n• Chip एक कार्टून पात्र है, असली इंसान नहीं, और निजी संदेश नहीं भेजता।\n• 18 से कम उम्र के खिलाड़ी और बिना लॉगिन वाले मेहमान Chip से गेम के बारे में तैयार सवालों से ही पूछते हैं। गेम खोज में लिखे शब्द केवल Game9K के अपने सर्वर पर पढ़े जाते हैं, बाहर नहीं भेजे जाते।\n• लोगों के बीच कोई चैट या निजी संदेश नहीं है।\n• ताश, जुआ या लूट बॉक्स नहीं। जिन्होंने उम्र 18 से कम बताई है: हर गेम अधिकतम 60 मिनट, दिन में अधिकतम 180 मिनट।\nआज का लेख: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} टैप करें और खेलें 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip का आदेश",
+    "edu.subject.computing":
+        "कंप्यूटर",
+    "finder.say.subject.physics":
+        "भौतिकी",
+    "finder.say.subject.chemistry":
+        "रसायन",
+    "finder.say.subject.biology":
+        "जीव विज्ञान",
+    "finder.say.subject.health":
+        "मानव शरीर",
+    "finder.say.subject.geography":
+        "भूगोल",
+    "finder.say.subject.history":
+        "इतिहास",
+    "finder.say.subject.coding":
+        "कोडिंग",
+    "finder.say.subject.music":
+        "संगीत",
+    "finder.say.subject.astronomy":
+        "खगोल विज्ञान",
+    "finder.say.subject.energy":
+        "ऊर्जा",
+    "finder.ask.subject":
+        "आप कौन-सा विषय सीखना चाहते हैं?",
+    "finder.group.subject":
+        "विषय",
+    "owngame.g9k-fair-slice.title":
+        "Chip का बराबर बँटवारा",
+    "owngame.g9k-animal-guess.title":
+        "Chip की जानवर पहेली",
+    "owngame.g9k-music-hall.title":
+        "Chip का संगीत मंच",
+    "edu.subject.music":
+        "संगीत",
+    "owngame.g9k-winter-bells.title":
+        "Chip की सर्दियों की घंटियाँ",
+    "owngame.g9k-english-hunt.title":
+        "Chip की अंग्रेज़ी खोज",
+    "edu.subject.language":
+        "भाषाएँ",
+    "owngame.g9k-earth-pin.title":
+        "Chip और धरती का नक़्शा",
+    "edu.subject.geography":
+        "भूगोल",
+    "owngame.g9k-bridge-builder.title":
+        "Chip का पुल निर्माण",
+    "edu.subject.physics":
+        "भौतिकी",
+    "owngame.g9k-orbit-launch.title":
+        "Chip का रॉकेट सफ़र",
 };
 
 export default hi;

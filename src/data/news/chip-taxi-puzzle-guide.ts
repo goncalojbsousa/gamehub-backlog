@@ -55,6 +55,10 @@ const article: NewsArticle = {
         who: 'Cả nhà. Vài màn đầu hợp với bạn nhỏ, chặng Sân bay thì bố mẹ cũng phải gãi đầu.',
         time: 'Khoảng 1–3 phút một màn, có 40 màn. Game nhớ sao của bạn trên máy.',
         dare: 'Màn 11, Chip ra cổng trong 12 nước, ít nhất có thể rồi. Bạn thử xem có bằng Chip không?',
+        share: {
+            question: 'Bãi đỗ chật kín, bạn đưa taxi ra cổng trong mấy nước',
+            topic: 'cách nghĩ ngược từ đích',
+        },
     },
     en: {
         title: 'Chip Taxi Puzzle: nudge the cars, clear the way out',
@@ -87,6 +91,10 @@ const article: NewsArticle = {
         who: 'The whole family. The first levels suit young children, the airport ones make parents scratch their heads.',
         time: 'About 1–3 minutes a level, 40 levels. The game remembers your stars on your device.',
         dare: 'I got out of level 11 in 12 moves, the fewest possible. Can you match me?',
+        share: {
+            question: 'The car park is packed: how many moves to get the taxi out',
+            topic: 'how to think backwards from the goal',
+        },
     },
     cards: {
         zh: '停车场挤满了车！滑动车辆，用最少的步数让 Chip 的出租车开出大门。',

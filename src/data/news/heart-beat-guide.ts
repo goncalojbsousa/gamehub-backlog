@@ -57,6 +57,19 @@ const article: NewsArticle = {
         who: 'Các bạn học Khoa học tự nhiên lớp 8, các bạn mê thể thao và cả nhà.',
         time: 'Khoảng 10–15 phút một ngày trong game. Game tự lưu trên máy.',
         dare: 'Tim, phổi và 6 cơ quan đang đợi. Bạn giữ nhịp khi đá bóng được bao lâu?',
+        share: {
+            hook: 'Bạn đặt tay lên ngực xem. Thình thịch! Trong lúc bạn đọc câu này, tim đã làm việc mấy nhịp rồi.',
+            summary: 'Lúc nghỉ, lúc đi nhanh, lúc đá bóng: tim và phổi cần nhịp khác nhau. Chip chỉ cách tìm chỗ nghẽn để cả cơ thể đủ O₂.',
+            question: 'Bạn giữ nhịp tim được bao lâu khi đá bóng',
+            topic: 'nhịp tim và hơi thở',
+            subject: 'Khoa học tự nhiên',
+            tips: [
+                'Kéo Nhịp tim về vùng xanh trước đã, không tốn năng lượng.',
+                'Vá chỗ nghẽn trước, mở mạng mao mạch mới sau.',
+                'Đá bóng khoảng 75 giây thì cho cơ bắp nghỉ chừng 25 giây.',
+            ],
+            oneLiner: 'chỉnh nhịp tim và nhịp thở để cả cơ thể đủ O₂.',
+        },
         note: 'Các nhịp trong game là số ước lượng để chơi, không dùng để tự đo sức khoẻ. Đây là kiến thức phổ thông, không phải lời khuyên y tế.',
     },
     en: {
@@ -91,6 +104,19 @@ const article: NewsArticle = {
         who: 'Students learning about the body, sports fans and the whole family.',
         time: 'About 10–15 minutes for one day in the game. It saves on your device.',
         dare: 'Heart, lungs and 6 organs are waiting. How long can you keep the rhythm at football?',
+        share: {
+            hook: 'Put a hand on your chest. Thump, thump! Your heart has worked several beats while you read this line.',
+            summary: 'Resting, walking, playing football: heart and lungs need a different rhythm each time. Here is how to find the bottleneck and get O₂ to the whole body.',
+            question: 'How long can you keep your heart in rhythm at football',
+            topic: 'heartbeat and breathing',
+            subject: 'science',
+            tips: [
+                'Slide the heart rate into the green first. It costs no energy.',
+                'Fix the bottleneck before you open new capillary networks.',
+                'After about 75 seconds of football, let the muscles rest for about 25.',
+            ],
+            oneLiner: 'set the heartbeat and the breathing so the whole body gets enough O₂.',
+        },
         note: 'The rates in the game are estimates for play. Do not use them to check your health. This is general knowledge, not medical advice.',
     },
     cards: {

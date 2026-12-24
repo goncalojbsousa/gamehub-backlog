@@ -33,6 +33,9 @@ const article: NewsArticle = {
         who: 'Bất cứ ai tò mò. Các bạn nhỏ đọc cùng bố mẹ thì vui hơn.',
         time: 'Mỗi bài đọc vài phút.',
         dare: 'Chip vừa mở chuyên mục Bài Viết từ Chip: mẹo chơi những game khoa học vui. Bạn thử game nào trước?',
+        share: {
+            question: 'Bạn thử game nào của Chip trước',
+        },
         heads: {
             steps: 'Đọc trang này thế nào',
             tips: 'Chưa biết chọn game nào?',
@@ -67,6 +70,9 @@ const article: NewsArticle = {
         who: 'Anyone curious. Younger children will enjoy it more with a parent.',
         time: 'A few minutes per article.',
         dare: 'Chip just opened the News page: tips for fun science games. Which one will you try first?',
+        share: {
+            question: 'Which of Chip’s games will you try first',
+        },
         heads: {
             steps: 'How to use this page',
             tips: 'Not sure which game to pick?',

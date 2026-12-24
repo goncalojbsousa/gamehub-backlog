@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { getMeta, readAllGameStats, setMeta, totalRounds } from '@/src/lib/player/record';
 import { guestAgeAskDue, markAsked, readGuestAge, writeGuestAge } from '@/src/lib/player/guest-age';
-import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
+import { OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-rules';
 import {
     MANUAL_ROUND_AFTER_MS,
     MAX_ERROR_REPORTS,
@@ -28,12 +28,31 @@ import {
     savePromptDue,
     type SavePromptState,
 } from '@/src/lib/player/playSession';
+import { NOTE_LIMITS } from '@/src/lib/learn/standard';
+import type { SaveLink, SaveMessage, SaveSide } from '@/src/lib/saves/link';
+import type { ActiveIdentity } from '@/src/lib/player/types';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
 const REVIEW_PROMPT_META = 'reviewPrompted';
 
+/** Why this visit starts a new round: a friend's challenge (?c=), or the daily card (?daily=1). */
+export type FreshReason = 'challenge' | 'daily';
+export function freshReason(search: string): FreshReason | null {
+    const q = new URLSearchParams(search);
+    return /^[A-Za-z0-9]{8,12}$/.test(q.get('c') ?? '') ? 'challenge' : q.get('daily') === '1' ? 'daily' : null;
+}
+export interface SaveQuestion {
+    here: SaveSide;
+    there: SaveSide;
+    onChoose: (which: 'here' | 'there') => void;
+}
+
 export interface PlaySession {
+    /** Two machines went apart: which one to play on (doc 100 §5). Asked before the game starts. */
+    saveQuestion: SaveQuestion | null;
+    /** A new round is on while an unfinished one stays in the save. */
+    roundKept: FreshReason | null;
     /** Game without SDK: show the small "Round over?" button. */
     manualRoundAvailable: boolean;
     result: RoundResult | null;
@@ -116,6 +135,19 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     const frameAt = useRef(Date.now());
     const readySent = useRef(false);
     const errorsSent = useRef(0);
+    /** Notes this page view has already passed on (docs/nghiep-vu/101). */
+    const learnt = useRef(new Set<string>());
+    const keeper = useRef(player);
+    /** Game saves (docs/nghiep-vu/100) of the current frame, and those waiting to know who plays. */
+    const saves = useRef<Promise<SaveLink> | null>(null);
+    const waiting = useRef<((id: ActiveIdentity) => void)[]>([]);
+    const [saveQuestion, setSaveQuestion] = useState<SaveQuestion | null>(null);
+    const [roundKept, setRoundKept] = useState<FreshReason | null>(null);
+    useEffect(() => {
+        keeper.current = player;
+        const id = player?.identity;
+        if (id) for (const go of waiting.current.splice(0)) go(id);
+    }, [player]);
 
     const track = useCallback<PlaySession['track']>(
         (name, props) => {
@@ -138,14 +170,17 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     );
 
     // Play time: sampled while visible + focused (a click into the game frame
-    // keeps document.hasFocus() true), never while the result card is open.
+    // keeps document.hasFocus() true), not while the result card is read.
     useEffect(() => {
         const c = new PlayClock();
         clock.current = c;
         sdkSeen.current = false;
         setManual(false);
         const timer = window.setInterval(() => {
-            const active = pageActive() && !resultOpen.current && !halted.current;
+            // The light card (doc 49 §3) leaves the game in reach: a game without the SDK says nothing
+            // when the player goes on, so a tap into its frame is what tells play from reading the card.
+            const playingOn = !sdkSeen.current && frameRef.current !== null && document.activeElement === frameRef.current;
+            const active = pageActive() && (!resultOpen.current || playingOn) && !halted.current;
             if (c.sample(Date.now(), active)) writePlayTime(0);
             if (!sdkSeen.current && !resultOpen.current && c.msSinceRound >= MANUAL_ROUND_AFTER_MS) setManual(true);
         }, PLAY_SAMPLE_MS);
@@ -175,7 +210,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void record?.({ kind: 'play', type: 'PLAY_TIME', gameSlug, durationMs: ms });
             }
         };
-    }, [gameSlug, record, writePlayTime]);
+    }, [gameSlug, record, writePlayTime, frameRef]);
 
     const finishRound = useCallback<PlaySession['finishRound']>(
         async (score) => {
@@ -275,6 +310,41 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     useEffect(() => {
         const origin = gameOrigin(gameUrl, window.location.href);
         if (!origin) return;
+        const saveLink = () =>
+            (saves.current ??= import('@/src/lib/saves/link').then((m) =>
+                m.createSaveLink(
+                    gameSlug,
+                    async () => keeper.current?.identity ?? new Promise<ActiveIdentity>((go) => waiting.current.push(go)),
+                    // To this game's own origin only: a frame that went elsewhere does not get the save.
+                    (reply) => frameRef.current?.contentWindow?.postMessage(reply, opaqueFrame ? '*' : origin),
+                    {
+                        fresh: freshReason(window.location.search) !== null,
+                        ask: (here, there) =>
+                            new Promise((choose) => {
+                                const onChoose = (which: 'here' | 'there') => {
+                                    setSaveQuestion(null);
+                                    choose(which);
+                                    frameRef.current?.focus();
+                                };
+                                setSaveQuestion({ here, there, onChoose });
+                            }),
+                    }
+                )
+            ));
+        const onSave = (msg: SaveMessage) => {
+            // A new document in the frame starts a new link; the last one finishes on its own.
+            if (msg.type === 'load') {
+                saves.current = null;
+                setSaveQuestion(null);
+                setRoundKept(null);
+                frameRef.current?.contentWindow?.postMessage({ type: 'g9k:loaded', wait: true }, opaqueFrame ? '*' : origin);
+            }
+            void saveLink().then((link) => link.handle(msg), () => (saves.current = null));
+        };
+        const onLeave = () => void saves.current?.then((link) => link.leave());
+        const onHidden = () => {
+            if (document.visibilityState === 'hidden') onLeave();
+        };
         const onMessage = (event: MessageEvent) => {
             const frameWindow = frameRef.current?.contentWindow;
             if (frameWindow && event.source !== frameWindow) return;
@@ -287,6 +357,17 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void record?.({ kind: 'track', name: 'coop_join', props: { gameSlug, via: msg.via, players: msg.players } });
                 return;
             }
+            if (msg.type === 'learn') {
+                // Study notebook: only notes Game9K has approved for this game are kept (keepNote); nothing shows during play.
+                const { current: p } = keeper;
+                const key = `${gameSlug}/${msg.id}`;
+                if (!p || learnt.current.has(key) || learnt.current.size >= NOTE_LIMITS.notes) return;
+                learnt.current.add(key);
+                void import('@/src/lib/learn/device').then((m) => m.keepNote(p, gameSlug, msg.id)).catch(() => learnt.current.delete(key));
+                return;
+            }
+            if (msg.type === 'load' || msg.type === 'save' || msg.type === 'restore') return onSave(msg);
+            if (msg.type === 'round_kept') return setRoundKept(freshReason(window.location.search));
             if (msg.type === 'loading') {
                 if (!readySent.current) setLoadingPct(msg.pct);
                 return;
@@ -311,13 +392,23 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             sdkSeen.current = true;
             setManual(false);
             if (msg.type === 'round_start') {
+                // Restarted inside the game with the light card still up: this round, its score and its
+                // time (D3 limits) count like any other. The card stays until the next one replaces it.
+                resultOpen.current = false;
                 void record?.({ kind: 'play', type: 'ROUND_START', gameSlug });
             } else {
                 void finishRound(msg.score);
             }
         };
         window.addEventListener('message', onMessage);
-        return () => window.removeEventListener('message', onMessage);
+        document.addEventListener('visibilitychange', onHidden);
+        window.addEventListener('pagehide', onLeave);
+        return () => {
+            window.removeEventListener('message', onMessage);
+            document.removeEventListener('visibilitychange', onHidden);
+            window.removeEventListener('pagehide', onLeave);
+            onLeave();
+        };
     }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame]);
 
     const frameStarted = useCallback(() => {
@@ -393,6 +484,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         playedMs,
         continuousMs,
         resetContinuous,
+        saveQuestion,
+        roundKept,
         halt,
     };
 }

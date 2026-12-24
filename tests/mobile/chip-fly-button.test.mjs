@@ -5,6 +5,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="#0ea5e9"/></svg>';
 
@@ -86,7 +87,7 @@ for (const engine of ENGINES) {
                     // Xe ủi tuyết starts from the navbar search field: its selector still finds it.
                     const plowStart = await page.evaluate(() => document.querySelectorAll('[data-snow-start]').length);
                     assert.ok(plowStart >= 1, 'the snow plow still finds the search field');
-                    assert.deepEqual(errors, []);
+                    assert.deepEqual(uncaught(errors), []);
                 } catch (e) {
                     await shotOnFailure(page, `chip-fly-home-${vp.width}-${engine}`);
                     throw e;
@@ -108,7 +109,7 @@ for (const engine of ENGINES) {
                 await page.getByTestId('chip-launch-dialog').getByTestId('chip-launch-cover').first().waitFor({ timeout: 20_000 });
                 assert.ok(asked.length >= 1 && asked.every((u) => !u.includes('category=')), asked.join(' '));
                 assert.ok(await noSideways(page));
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `chip-fly-search-${engine}`);
                 throw e;

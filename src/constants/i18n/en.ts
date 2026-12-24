@@ -1965,6 +1965,8 @@ const en: Catalogue = {
         "Most played this week",
     "skills.title":
         "Skill profile",
+    "learn.title":
+        "Study notebook",
     "skills.intro":
         "Each week your best scores are compared with everyone who played the same games in the last 28 days, on a 0–100 scale. There is no overall score.",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const en: Catalogue = {
     "finder.title":
         "What do you feel like playing?",
     "finder.lead":
-        "Type it like a message: how many minutes you have, who you're playing with, calm or intense. The finder picks from the hand-picked library and says why.",
+        "Type it like a message: how many minutes you have, who you're playing with, calm or intense. Chip picks from the hand-picked library and says why.",
     "finder.example1":
         "I have 5 minutes, something relaxing",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const en: Catalogue = {
     "finder.you":
         "You",
     "finder.bot":
-        "Game finder",
+        "Chip",
     "finder.understood":
         "Here's what I understood:",
     "finder.found":
@@ -5855,7 +5857,7 @@ const en: Catalogue = {
     "snowShow.label":
         "Chip plows the snow on Game9K",
     "search.finderLine":
-        "The finder picked a few games for you below.",
+        "Chip picked a few games for you below.",
     "guestAge.title":
         "How old are you?",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const en: Catalogue = {
         "Chip and the White Cell Team",
     "owngame.g9k-organ-tank.title":
         "Chip and the Tiny Tank",
+    "owngame.g9k-light-city.title":
+        "Chip Lights Up the City",
     "owngame.g9k-cell-patrol.title":
         "Chip and the Cell Patrol",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const en: Catalogue = {
         "Free educational games in your browser: the human body, chemistry, biology and math. Nothing to install, just play.",
     "edu.chip":
         "Educational",
+    "friends.remove.title":
+        "Remove from the group",
+    "friends.remove.hint":
+        "Only the owner can do this. The person gets no notification.",
+    "friends.remove.button":
+        "Remove",
+    "friends.remove.aria":
+        "Remove {name} from the group",
+    "friends.remove.ask":
+        "Remove {name} from the group?",
+    "friends.remove.text":
+        "{name} will no longer see this group, and the moments {name} sent here are deleted. The current invite code is cancelled too; make a new one when you need it. {name} keeps their own scores and XP.",
+    "friends.remove.done":
+        "{name} is no longer in the group.",
+    "share.introTitle":
+        "Ready-made introductions",
+    "share.introHint":
+        "Pick one, copy it, then paste it into Facebook or Zalo.",
+    "share.introCopy":
+        "Copy introduction",
+    "share.introCopied":
+        "Introduction copied. Paste it into your post or message.",
+    "share.introFacebook":
+        "Introduction copied. Paste it into Facebook.",
+    "share.introZalo":
+        "Introduction copied. Paste it into Zalo.",
+    "share.introMessenger":
+        "Introduction copied. Paste it into Messenger.",
+    "news.introName.1":
+        "Chip’s story",
+    "news.introName.2":
+        "Ask a friend",
+    "news.introName.3":
+        "For parents",
+    "news.introName.4":
+        "For teachers",
+    "news.introName.5":
+        "3 quick tips",
+    "news.introName.6":
+        "Chip and child safety",
+    "news.introName.7":
+        "Family group",
+    "news.introHealth":
+        "The game shares general knowledge, not medical advice.",
+    "news.intro.1":
+        "Chip’s story: {hook}\n\n{summary}\nPlay {game} with Chip, free, nothing to install: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "A short article and a game, {game}, that help your child understand {topic}. A 2-minute read, plays right in the browser, free, no ads in the game: {link}",
+    "news.intro.4":
+        "A 10-minute idea for a {subject} lesson: read “{title}”, then let the class play {game}. Runs in the browser, no account needed: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip is the fox navigator of Game9K. Good to know for parents:\n• Chip is a cartoon character, not a real person, and sends no private messages.\n• Under-18s and guests who are not signed in ask Chip about a game with ready-made questions. Words typed into the game finder are read only on Game9K’s own server and are not sent outside.\n• There is no chat and there are no private messages between people.\n• No card games, gambling or loot boxes. Players who say they are under 18: at most 60 minutes per game and 180 minutes a day.\nToday’s article: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} Tap to play 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip in Command",
+    "edu.subject.computing":
+        "Computing",
+    "finder.say.subject.physics":
+        "Physics",
+    "finder.say.subject.chemistry":
+        "Chemistry",
+    "finder.say.subject.biology":
+        "Biology",
+    "finder.say.subject.health":
+        "Human body",
+    "finder.say.subject.geography":
+        "Geography",
+    "finder.say.subject.history":
+        "History",
+    "finder.say.subject.coding":
+        "Coding",
+    "finder.say.subject.music":
+        "Music",
+    "finder.say.subject.astronomy":
+        "Astronomy",
+    "finder.say.subject.energy":
+        "Renewable energy",
+    "finder.ask.subject":
+        "What would you like to learn?",
+    "finder.group.subject":
+        "Subject",
+    "owngame.g9k-fair-slice.title":
+        "Chip's Fair Slices",
+    "owngame.g9k-animal-guess.title":
+        "Chip's Animal Guess",
+    "owngame.g9k-music-hall.title":
+        "Chip's Music Hall",
+    "edu.subject.music":
+        "Music",
+    "owngame.g9k-winter-bells.title":
+        "Chip Rings the Winter Bells",
+    "owngame.g9k-english-hunt.title":
+        "Chip’s English Hunt",
+    "edu.subject.language":
+        "Languages",
+    "owngame.g9k-earth-pin.title":
+        "Chip Pins the Planet",
+    "edu.subject.geography":
+        "Geography",
+    "owngame.g9k-bridge-builder.title":
+        "Chip's Bridge Builder",
+    "edu.subject.physics":
+        "Physics",
+    "owngame.g9k-orbit-launch.title":
+        "Chip’s Orbit Launch",
 };
 
 export default en;

@@ -12,7 +12,11 @@ import {
 import { recordShare } from '@/src/lib/passport';
 import { cardImageUrl } from '@/src/data/playcombo';
 import { useLanguage } from '@/src/context/languageContext';
-import { playPath } from '@/src/data/own-games';
+import dynamic from 'next/dynamic';
+import { ChipLine } from '@/src/components/study/chip-line';
+import { fill, useStudyCopy } from '@/src/components/study/copy';
+import { planDays } from '@/src/lib/learn/review';
+import { playPath } from '@/src/data/play-path';
 
 interface GamePlanPanelProps {
     /** The raw search term from the URL — already rendered as text only. */
@@ -24,6 +28,10 @@ interface GamePlanPanelProps {
     /** Mùa Giáng Sinh is on: offer its page as a next step. */
     season?: boolean;
 }
+
+/** The notebook's notes on their review days: read from the device after the plan is on screen. */
+const ReviewCard = dynamic(() => import('@/src/components/study/review-card').then((m) => m.ReviewCard), { ssr: false });
+const STEPS = { 1: 'meet', 2: 'practise', 3: 'recall' } as const;
 
 const LINK_CHIP =
     'inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-border_detail bg-color_sec px-4 py-2 text-sm font-medium text-color_text transition duration-200 hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
@@ -41,7 +49,8 @@ const LINK_CHIP =
  * update without a reload. `PlanSync` keeps them for a signed-in player.
  */
 export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, season = false }) => {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
+    const c = useStudyCopy();
     const [copied, setCopied] = useState(false);
     const [progress, setProgress] = useState<PlanProgress | null>(null);
     const rootRef = useRef<HTMLElement>(null);
@@ -67,6 +76,9 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
     const allDone = !!progress && progress.current === 4;
     const activeStage = progress ? progress.current : 1;
     const activeEntry = plan.stages.find((s) => s.stage === activeStage)?.picks[0];
+    /** In a plan about a subject the stages are meet, practise, recall. */
+    const stageName = (stage: 1 | 2 | 3, key: Parameters<typeof t>[0]) => (plan.subject ? c.steps[STEPS[stage]] : t(key));
+    const days = allDone && progress ? planDays(progress.updated).map((ms) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(ms)) : [];
     const doneCount = progress ? progress.done.length : 0;
 
     const handleShare = async () => {
@@ -121,6 +133,10 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
                 )}
             </div>
 
+            <ChipLine pose={allDone ? 'cheer' : 'point'} className="mb-4">
+                {allDone ? c.chip.done : progress ? fill(c.chip.going, { n: activeStage }) : c.chip.start}
+            </ChipLine>
+
             {/* S9 — a shared link may carry one line of context from the person
                 who sent it. Plain text from the URL, rendered inert. */}
             {note && note.trim() && (
@@ -133,6 +149,11 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
             <p className="mb-1 text-sm text-color_text_sec">
                 {t('search.plan.forTerm', { term: plan.intent.text })}
             </p>
+            {plan.goal && (
+                <p data-testid="plan-goal" className="mb-3 mt-3 max-w-3xl rounded-lg border border-color_accent bg-color_main px-4 py-3 text-sm text-color_text sm:text-base">
+                    <span className="font-semibold">{c.goal}:</span> {c.goals[plan.goal]} <span className="text-color_text_sec">{c.selfCheck}</span>
+                </p>
+            )}
             <p className="mb-5 max-w-3xl text-sm text-color_text_sec">
                 {t('search.plan.privacy')}
             </p>
@@ -174,7 +195,7 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
                                 {done ? '✓' : stage.stage}
                             </span>
                             <span className="truncate text-xs font-semibold text-color_text sm:text-sm">
-                                {t(stage.nameKey)}
+                                {stageName(stage.stage, stage.nameKey)}
                             </span>
                             <span className="ml-auto shrink-0 text-xs text-color_text_sec">
                                 {t('search.plan.stageMinutes', { minutes: stage.minutes })}
@@ -201,14 +222,14 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
                             <div className="mb-1 flex flex-wrap items-baseline gap-2">
                                 <h3 className="font-semibold text-color_text">
                                     {done && '✓ '}
-                                    {t(stage.nameKey)}
+                                    {plan.subject ? `${stage.stage}. ` : ''}{stageName(stage.stage, stage.nameKey)}
                                 </h3>
                                 {progress?.together?.includes(stage.stage) && (
                                     <span className="rounded-full border border-color_success px-2 py-0.5 text-xs font-semibold text-color_success">
                                         {t('search.plan.playedTogether')}
                                     </span>
                                 )}
-                                <span className="text-xs text-color_text_sec">{t(stage.descKey)}</span>
+                                <span className="text-xs text-color_text_sec">{plan.subject ? `${t('search.plan.stageMinutes', { minutes: stage.minutes })} · ${c.stepHints[STEPS[stage.stage]]}` : t(stage.descKey)}</span>
                             </div>
                             <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {stage.picks.map((pick) => (
@@ -251,6 +272,15 @@ export const GamePlanPanel: React.FC<GamePlanPanelProps> = ({ term, note, plan, 
                         </div>
                     );
                 })}
+            </div>
+
+            <div className="mt-5 grid gap-3">
+                {days.length > 0 && (
+                    <p data-testid="plan-days" className="rounded-lg border border-border_detail bg-color_main px-4 py-3 text-sm text-color_text">
+                        <span className="font-semibold">{c.review.plan}</span> {days.join(' · ')}
+                    </p>
+                )}
+                <ReviewCard inPlan games={plan.stages.flatMap((s) => s.picks.map((p) => p.game.id))} />
             </div>
 
             {/* S7 — completion: a quiet ✓ and one thing to do with someone,

@@ -14,7 +14,9 @@
 import { prisma } from '@/src/lib/prisma';
 import { findGame, gameLookup } from '@/src/lib/catalog/studio';
 import { minAge } from '@/src/data/age-ratings';
+import { blockedForMinors } from '@/src/lib/catalog/minor-blocked';
 import { isMinor, safeAge } from '@/src/lib/player/age';
+import { HOME_EXCLUDED } from '@/src/lib/shelves/home-excluded';
 import { vnDay } from '@/src/lib/player/ids';
 import { GIFTS_PER_DAY, type GiftNote } from './rules';
 import { FriendsError } from './server';
@@ -207,7 +209,7 @@ async function giftsOf(playerId: string, groupId?: string): Promise<Gift[]> {
 }
 
 export interface FamilyInbox {
-    /** Waiting for me: not played yet, not put away. */
+    /** Waiting for me, for the home page: not played yet, not put away, no dice game (rule A2; the family page lists them all). */
     gifts: Gift[];
     /** Everyone I can send a game to. */
     people: { groupId: string; group: string; playerId: string; nickname: string }[];
@@ -220,7 +222,7 @@ export async function familyInbox(playerId: string): Promise<FamilyInbox> {
     });
     if (!groups.length) return { gifts: [], people: [] };
     return {
-        gifts: (await giftsOf(playerId)).filter((g) => !g.sent && !g.closed && !g.played && g.game),
+        gifts: (await giftsOf(playerId)).filter((g) => !g.sent && !g.closed && !g.played && g.game && !HOME_EXCLUDED.has(g.game.id)),
         people: groups.flatMap((g) => g.members.map((m) => ({ groupId: g.id, group: g.name, ...m }))),
     };
 }
@@ -229,6 +231,8 @@ export async function sendGift(playerId: string, gift: { groupId: string; to: st
     const people = await family(gift.groupId, playerId);
     const to = people.find((p) => p.playerId === gift.to);
     if (!to || to.playerId === playerId) throw new FriendsError('friends.not_member', 404);
+    // Rule A2: a waiting gift shows on the receiver's home page, where dice games are not offered.
+    if (HOME_EXCLUDED.has(gift.gameSlug)) throw new FriendsError('family.dice_game', 403);
     const [game, curation] = await Promise.all([
         findGame(gift.gameSlug),
         prisma.gameCuration.findUnique({ where: { gameSlug: gift.gameSlug }, select: { shelf: true, ageRating: true } }),
@@ -237,6 +241,8 @@ export async function sendGift(playerId: string, gift: { groupId: string; to: st
     // No birth year (a guest): only 18+ games are held back, as on the play page.
     const need = minAge(game, curation?.ageRating);
     if (to.birthYear === null ? need >= 18 : safeAge(to.birthYear) < need) throw new FriendsError('family.too_old', 403);
+    // A host under-18s cannot open here (minor-blocked.ts): the gift would lead to a closed door.
+    if (isMinor(to.birthYear) && blockedForMinors(game.url)) throw new FriendsError('family.too_old', 403);
     await prisma.$transaction(async (tx) => {
         // One sender at a time, so the daily cap holds.
         await tx.$queryRaw`SELECT "id" FROM "Player" WHERE "id" = ${playerId}::uuid FOR UPDATE`;

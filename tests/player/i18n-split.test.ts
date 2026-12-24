@@ -37,7 +37,12 @@ test('a file brings the groups of the keys it names, whole or started', () => {
     assert.ok(used('t(`s12.about.${category}`)').includes('s12.about'));
     assert.ok(used(`t('home.shelf.' + id)`).includes('home.shelf'));
     assert.ok(used(`t('about.reason' + n)`).includes('about'));
-    assert.ok(used('`owngame.${id}.title`').includes('owngame.g9k-2048'));
+    // Own games' names are the exception (doc 114): their Vietnamese name is the game's `title`, so no page carries the list.
+    assert.deepEqual(used('`owngame.${id}.title`'), []);
+    assert.deepEqual(used(`t('owngame.g9k-2048.title')`), ['owngame.g9k-2048']);
+    // A key without a dot, only where t() asks for it (23/12/2026: the "Huỷ" button of the dialogs was blank).
+    assert.deepEqual(used(`t('cancel'); isBusy ? t("working") : x`), ['cancel', 'working']);
+    assert.deepEqual(used(`if (action === 'cancel') act('working')`), []);
     // Words that only look like keys bring nothing.
     assert.deepEqual(used(`import x from './a.b'; const u = 'example.com'; const v = "1.5";`), []);
 });

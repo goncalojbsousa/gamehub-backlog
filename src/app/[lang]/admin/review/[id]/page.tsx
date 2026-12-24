@@ -1,8 +1,9 @@
 'use server'
 
 import { prisma } from '@/src/lib/prisma';
+import { auth } from '@/src/lib/auth/authConfig';
 import { redirect } from 'next/navigation';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 interface Props {
   params: Promise<{ id: string }>
@@ -11,6 +12,11 @@ interface Props {
 
 export default async function AdminReviewRedirect({ params }: Props) {
   const { id } = await params;
+  // Admins only, as every page under /admin: a private review must not tell which game it is about.
+  const session = await auth();
+  if (!session?.user?.id) redirect(`/auth/sign-in?callbackUrl=${encodeURIComponent(`/admin/review/${id}`)}`);
+  const user = await prisma.user.findUnique({ where: { id: session.user.id }, select: { role: true } });
+  if (user?.role !== 'ADMIN') redirect('/');
   const reviewId = Number(id);
   if (!reviewId || Number.isNaN(reviewId)) {
     redirect('/admin');

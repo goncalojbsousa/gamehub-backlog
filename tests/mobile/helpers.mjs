@@ -25,6 +25,9 @@ export const PAGES = [
     '/search?term=game%202%20ng%C6%B0%E1%BB%9Di',
     // Hỏi lại cho rõ (Doc 38): "chơi gì" shows two question cards and a skip button.
     '/search?term=ch%C6%A1i%20g%C3%AC',
+    // Chip as a study guide (doc 100): a subject with a plan, and one with no game yet.
+    '/search?term=h%E1%BB%8Dc%20anh%20v%C4%83n',
+    '/search?term=h%E1%BB%8Dc%20l%E1%BB%8Bch%20s%E1%BB%AD',
     '/events',
     '/events/christmas-season',
     // Phòng thí nghiệm quỹ đạo: canvas, sliders, buttons.
@@ -35,6 +38,8 @@ export const PAGES = [
     '/games/education',
     '/games/education/health',
     '/daily',
+    // Sổ tay học tập (doc 101), empty for a new guest.
+    '/me/notebook',
     // Điện thoại của Chip: chat bubbles, answer buttons, mission card.
     '/chip',
     // Nhà của Chip (doc 45): garden, care buttons, growth card.

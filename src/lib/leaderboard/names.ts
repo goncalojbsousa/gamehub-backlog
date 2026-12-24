@@ -10,6 +10,7 @@
  */
 
 import { createHash } from 'node:crypto';
+import { safeUsername } from '@/src/lib/auth/public-username';
 import { isMinor } from '@/src/lib/player/age';
 import type { NameStatus } from './rules';
 
@@ -29,7 +30,7 @@ export function nameStatus(f: NameFacts, year?: number): NameStatus {
     if (f.birthYear == null) return 'noAge';
     if (isMinor(f.birthYear, year)) return 'minor';
     if (!f.isProfilePublic) return 'private';
-    if (!f.username) return 'noUsername';
+    if (!safeUsername(f.username)) return 'noUsername';
     if (!f.leaderboardName) return 'off';
     return 'shown';
 }

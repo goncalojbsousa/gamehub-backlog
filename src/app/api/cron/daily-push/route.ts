@@ -7,8 +7,8 @@ import { vnDay } from '@/src/lib/player/ids';
 import { isMinor } from '@/src/lib/player/age';
 import { ensureDailyChallenge } from '@/src/lib/daily/server';
 import { findGame } from '@/src/lib/catalog/studio';
-import { MAX_FAILURES, isGone, mayRemind } from '@/src/lib/push/rules';
-import { sendPush, vapid } from '@/src/lib/push/server';
+import { MAX_FAILURES, isGone, mayRemind, secondsToQuiet } from '@/src/lib/push/rules';
+import { PUSH_TTL_S, sendPush, vapid } from '@/src/lib/push/server';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -79,7 +79,7 @@ export async function GET(request: Request) {
                     body: game ? t['push.dailyBody'].replace('{game}', game.title) : t['push.dailyBodyNoGame'],
                     url: '/daily',
                     tag: `daily-${today}`,
-                });
+                }, isMinor(s.birthYear) ? Math.min(PUSH_TTL_S, secondsToQuiet()) : PUSH_TTL_S);
                 if (status >= 200 && status < 300) {
                     sent++;
                     await prisma.pushSubscription.update({ where: { id: s.id }, data: { lastSentOn: new Date(`${today}T00:00:00Z`), failures: 0 } });

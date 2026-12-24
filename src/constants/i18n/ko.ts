@@ -1965,6 +1965,8 @@ const ko: Catalogue = {
         "이번 주 인기",
     "skills.title":
         "기술 프로필",
+    "learn.title":
+        "학습 노트",
     "skills.intro":
         "매주 최고 기록을 최근 28일 동안 같은 게임을 한 모든 사람과 0–100 척도로 비교합니다. 종합 점수는 없습니다.",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const ko: Catalogue = {
     "finder.title":
         "오늘은 뭘 하고 싶어요?",
     "finder.lead":
-        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
+        "메시지처럼 적어 보세요: 몇 분 있는지, 누구와 하는지, 잔잔한지 짜릿한지. Chip이 엄선한 라이브러리에서 고르고 이유도 알려 드려요.",
     "finder.example1":
         "5분 있어요, 잔잔한 거",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const ko: Catalogue = {
     "finder.you":
         "나",
     "finder.bot":
-        "게임 찾기 도우미",
+        "Chip",
     "finder.understood":
         "이렇게 이해했어요:",
     "finder.found":
@@ -5855,7 +5857,7 @@ const ko: Catalogue = {
     "snowShow.label":
         "Chip이 Game9K의 눈을 치워요",
     "search.finderLine":
-        "아래에 도우미가 고른 게임이 있어요.",
+        "아래에 Chip이 고른 게임이 있어요.",
     "guestAge.title":
         "몇 살이에요?",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const ko: Catalogue = {
         "Chip과 백혈구 팀",
     "owngame.g9k-organ-tank.title":
         "Chip과 꼬마 탱크",
+    "owngame.g9k-light-city.title":
+        "Chip, 도시에 불을 밝혀라",
     "owngame.g9k-cell-patrol.title":
         "Chip과 세포 순찰대",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const ko: Catalogue = {
         "브라우저에서 무료로 즐기는 교육 게임: 인체, 화학, 생물, 수학. 설치 없이 바로 플레이하세요.",
     "edu.chip":
         "교육",
+    "friends.remove.title":
+        "그룹에서 내보내기",
+    "friends.remove.hint":
+        "그룹장만 할 수 있습니다. 상대에게 알림이 가지 않습니다.",
+    "friends.remove.button":
+        "내보내기",
+    "friends.remove.aria":
+        "{name} 님을 그룹에서 내보내기",
+    "friends.remove.ask":
+        "{name} 님을 그룹에서 내보낼까요?",
+    "friends.remove.text":
+        "{name} 님은 더 이상 이 그룹을 볼 수 없고, 여기서 보낸 순간은 삭제됩니다. 현재 초대 코드도 취소되며 필요할 때 새로 만들 수 있습니다. {name} 님의 점수와 XP는 그대로입니다.",
+    "friends.remove.done":
+        "{name} 님이 그룹에서 나갔습니다.",
+    "share.introTitle":
+        "준비된 소개 글",
+    "share.introHint":
+        "하나를 골라 복사한 뒤 Facebook이나 Zalo에 붙여 넣으세요.",
+    "share.introCopy":
+        "소개 글 복사",
+    "share.introCopied":
+        "소개 글을 복사했어요. 게시물이나 메시지에 붙여 넣으세요.",
+    "share.introFacebook":
+        "소개 글을 복사했어요. Facebook에 붙여 넣으세요.",
+    "share.introZalo":
+        "소개 글을 복사했어요. Zalo에 붙여 넣으세요.",
+    "share.introMessenger":
+        "소개 글을 복사했어요. Messenger에 붙여 넣으세요.",
+    "news.introName.1":
+        "Chip의 이야기",
+    "news.introName.2":
+        "친구에게 묻기",
+    "news.introName.3":
+        "부모님께",
+    "news.introName.4":
+        "선생님께",
+    "news.introName.5":
+        "빠른 팁 3가지",
+    "news.introName.6":
+        "Chip과 어린이 안전",
+    "news.introName.7":
+        "가족 단톡방",
+    "news.introHealth":
+        "게임 내용은 일반 상식이며 의학적 조언이 아닙니다.",
+    "news.intro.1":
+        "Chip의 이야기: {hook}\n\n{summary}\nChip과 함께 {game} 플레이하기, 무료, 설치 없음: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "{game} 게임으로 아이가 ‘{topic}’ 주제를 이해하도록 돕는 짧은 글이에요. 읽는 데 2분, 브라우저에서 바로 플레이, 무료, 게임 안에 광고 없음: {link}",
+    "news.intro.4":
+        "‘{subject}’ 수업을 위한 10분 아이디어: “{title}” 글을 읽고 반 전체가 {game} 게임을 해 보세요. 브라우저에서 실행되고 계정이 필요 없어요: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip은 Game9K의 여우 길잡이예요. 부모님도 안심하세요:\n• Chip은 만화 캐릭터이고 실제 사람이 아니며, 개인 메시지를 보내지 않아요.\n• 18세 미만과 로그인하지 않은 손님은 준비된 질문으로만 Chip에게 게임에 대해 물어봐요. 게임 찾기에 입력한 글은 Game9K 서버에서만 읽고 외부로 보내지 않아요.\n• 사람들 사이의 채팅이나 개인 메시지는 없어요.\n• 카드 게임, 도박, 확률형 상자가 없어요. 18세 미만이라고 알린 경우 게임당 최대 60분, 하루 최대 180분이에요.\n오늘의 글: {title} – {link}",
+    "news.intro.7":
+        "{game}: {line} 누르면 바로 플레이 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip의 명령 블록",
+    "edu.subject.computing":
+        "정보",
+    "finder.say.subject.physics":
+        "물리",
+    "finder.say.subject.chemistry":
+        "화학",
+    "finder.say.subject.biology":
+        "생물",
+    "finder.say.subject.health":
+        "우리 몸",
+    "finder.say.subject.geography":
+        "지리",
+    "finder.say.subject.history":
+        "역사",
+    "finder.say.subject.coding":
+        "코딩",
+    "finder.say.subject.music":
+        "음악",
+    "finder.say.subject.astronomy":
+        "천문",
+    "finder.say.subject.energy":
+        "에너지",
+    "finder.ask.subject":
+        "어떤 과목을 배우고 싶어요?",
+    "finder.group.subject":
+        "과목",
+    "owngame.g9k-fair-slice.title":
+        "Chip의 똑같이 나누기",
+    "owngame.g9k-animal-guess.title":
+        "Chip의 동물 맞히기",
+    "owngame.g9k-music-hall.title":
+        "Chip의 음악회",
+    "edu.subject.music":
+        "음악",
+    "owngame.g9k-winter-bells.title":
+        "Chip의 겨울밤 종소리",
+    "owngame.g9k-english-hunt.title":
+        "Chip의 영어 찾기",
+    "edu.subject.language":
+        "외국어",
+    "owngame.g9k-earth-pin.title":
+        "Chip의 지구 핀 꽂기",
+    "edu.subject.geography":
+        "지리",
+    "owngame.g9k-bridge-builder.title":
+        "Chip의 다리 만들기",
+    "edu.subject.physics":
+        "물리",
+    "owngame.g9k-orbit-launch.title":
+        "Chip 우주선 발사",
 };
 
 export default ko;

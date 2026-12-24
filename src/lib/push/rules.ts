@@ -53,6 +53,12 @@ export function mayRemind(minor: boolean, now: Date = new Date()): boolean {
     return !(minor && (h >= 22 || h < 6));
 }
 
+/** Seconds left until 22:00 Vietnam time: how long a reminder to an under-18 account may wait for an offline phone. */
+export function secondsToQuiet(now: Date = new Date()): number {
+    const s = ((now.getUTCHours() + 7) % 24) * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
+    return Math.max(0, 22 * 3600 - s);
+}
+
 /** Web Push status codes that mean the subscription is gone for good. */
 export function isGone(statusCode: number | undefined): boolean {
     return statusCode === 404 || statusCode === 410;

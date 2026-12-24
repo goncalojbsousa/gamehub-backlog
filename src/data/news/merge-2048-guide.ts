@@ -57,6 +57,11 @@ const article: NewsArticle = {
         who: 'Bạn thích dọn dẹp, sắp xếp và nghĩ trước vài nước. Chơi một tay cũng được.',
         time: 'Khoảng 5–20 phút một lượt, càng quen càng đi được lâu.',
         dare: 'Chip hay kẹt ở ô 512. Bạn đưa được ô nào vào góc?',
+        share: {
+            question: 'Bạn đưa được ô nào vào góc: 256, 512 hay 1024',
+            topic: 'cách các số gấp đôi lên',
+            subject: 'Toán',
+        },
     },
     en: {
         title: '2048 Merge: keep a corner, tidy a row, go far',
@@ -91,6 +96,11 @@ const article: NewsArticle = {
         who: 'Anyone who likes to tidy, sort and think a few moves ahead. One hand is enough.',
         time: 'About 5–20 minutes a round, longer as you get better.',
         dare: 'I often get stuck at 512. Which tile can you bring to the corner?',
+        share: {
+            question: 'Which tile can you bring to the corner: 256, 512 or 1024',
+            topic: 'how numbers double',
+            subject: 'maths',
+        },
     },
     cards: {
         zh: '滑动合并相同的数字。把最大的方块留在角落，和 Chip 一起走得更远。',

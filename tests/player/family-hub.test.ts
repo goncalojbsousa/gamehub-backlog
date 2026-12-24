@@ -17,7 +17,7 @@ test('every row is full, every game is for everyone, and no game shows twice', (
     assert.deepEqual(rows.map((r) => r.id), [...FAMILY_ROWS]);
     const seen = new Set<string>();
     for (const row of rows) {
-        assert.ok(row.games.length >= 4 && row.games.length <= 12, `${row.id}: ${row.games.length}`);
+        assert.ok(row.games.length >= 4 && row.games.length <= (row.id === 'together' ? 18 : 12), `${row.id}: ${row.games.length}`);
         for (const g of row.games) {
             assert.equal(minAge(g), 0, `${row.id}: ${g.id}`);
             assert.ok(!HOME_EXCLUDED.has(g.id), `${row.id}: dice game ${g.id}`);

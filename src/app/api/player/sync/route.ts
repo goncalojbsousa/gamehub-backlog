@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { readJson } from '@/src/lib/gamification/http';
 import { findGame } from '@/src/lib/catalog/studio';
 import { syncBodySchema, syncEventSchema, type SyncEvent } from '@/src/lib/player/schema';
+import { correctSkew } from '@/src/lib/player/skew';
 import { dbErrorCode, playerError, progressSnapshot, resolveWriter, throttlePlayer } from '@/src/lib/player/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 import { privacySignal, viaFromReferer } from '@/src/lib/studio/via-rules';
@@ -31,7 +32,8 @@ export async function POST(request: Request) {
         return playerError(429, 'player.too_fast', 'Too many syncs; retry shortly');
     }
 
-    const valid: SyncEvent[] = [];
+    const received = Date.now();
+    let valid: SyncEvent[] = [];
     const rejected: { clientEventId: string; reason: string; permanent: boolean }[] = [];
     for (const raw of parsed.data.events) {
         const event = syncEventSchema.safeParse(raw);
@@ -48,6 +50,9 @@ export async function POST(request: Request) {
         }
         valid.push(event.data);
     }
+
+    // Before the lookups above could add to the gap: the time the request came in.
+    valid = correctSkew(valid, parsed.data.sentAt, received);
 
     let accepted: string[] = [];
     if (valid.length) {

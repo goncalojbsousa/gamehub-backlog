@@ -4,6 +4,9 @@
  */
 
 import { prisma } from '@/src/lib/prisma';
+import { shareNickname } from '@/src/lib/auth/public-username';
+import { vnDay } from '@/src/lib/player/ids';
+import { liveStreak } from '@/src/lib/player/streak';
 import { gameLookup } from '@/src/lib/catalog/studio';
 import { addDays, type WeekRecap, type YearRecap, type YearRecapPublic } from '@/src/lib/recap/window';
 
@@ -36,7 +39,7 @@ export async function weekRecap(ids: string[], weekStart: string): Promise<WeekR
             where: { playerId: { in: ids }, weekStart: { in: [asDate(prevWeek), asDate(weekStart)] } },
             select: { skill: true, weekStart: true, score: true, samples: true },
         }),
-        prisma.playerProgress.findMany({ where: { playerId: { in: ids } }, select: { currentStreak: true } }),
+        prisma.playerProgress.findMany({ where: { playerId: { in: ids } }, select: { currentStreak: true, lastActiveDay: true } }),
     ]);
 
     const perGame = new Map<string, number>();
@@ -76,7 +79,7 @@ export async function weekRecap(ids: string[], weekStart: string): Promise<WeekR
         newRecords: count('PERSONAL_BEST'),
         newGames: count('NEW_GAME_TRIED'),
         improvedSkill,
-        streak: Math.max(0, ...progress.map((p) => p.currentStreak)),
+        streak: Math.max(0, ...progress.map((p) => liveStreak(p.currentStreak, p.lastActiveDay, vnDay()))),
     };
 }
 
@@ -145,12 +148,12 @@ export function publicYear(recap: YearRecap): YearRecapPublic {
 export async function recapForShare(code: string): Promise<{ recap: YearRecapPublic; nickname: string | null } | null> {
     const link = await prisma.shareLink.findUnique({
         where: { code },
-        select: { kind: true, score: true, creator: { select: { id: true, userId: true, user: { select: { username: true } } } } },
+        select: { kind: true, score: true, creator: { select: { id: true, userId: true, user: { select: { username: true, name: true, birthYear: true } } } } },
     });
     if (!link || link.kind !== 'RECAP' || link.score === null) return null;
     const year = Number(link.score);
     const ids = link.creator.userId
         ? (await prisma.player.findMany({ where: { userId: link.creator.userId }, select: { id: true } })).map((p) => p.id)
         : [link.creator.id];
-    return { recap: publicYear(await yearRecap(ids, year)), nickname: link.creator.user?.username ?? null };
+    return { recap: publicYear(await yearRecap(ids, year)), nickname: shareNickname(link.creator.user) };
 }

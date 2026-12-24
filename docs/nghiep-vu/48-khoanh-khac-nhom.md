@@ -115,7 +115,7 @@ Nếu chủ dự án muốn lưu ảnh thật cho `SCENE` (câu hỏi Q3): bucke
 - **Ẩn khoảnh khắc của một người** trong một nhóm: không còn thấy khoảnh khắc người đó gửi vào nhóm này. Người kia **không được báo**. Bỏ ẩn trong phần cài đặt nhóm.
 - **Tắt khoảnh khắc của cả nhóm**: một công tắc "Nhận khoảnh khắc trong nhóm này", mặc định bật. Tắt thì không nhận gì từ nhóm đó, vẫn gửi được.
 - **Rời nhóm** (đã có): mọi khoảnh khắc mình gửi trong nhóm bị xoá ngay (khoá ngoại `ON DELETE CASCADE` theo thành viên).
-- **Chủ nhóm, phó nhóm** (`OWNER`, `DEPUTY`): xoá được bất kỳ khoảnh khắc nào trong nhóm, và mời người ra khỏi nhóm như hiện nay.
+- **Chủ nhóm, phó nhóm** (`OWNER`, `DEPUTY`): xoá được bất kỳ khoảnh khắc nào trong nhóm. Mời người ra khỏi nhóm: chỉ chủ nhóm (tài liệu 06).
 - Game9K không có "chặn người dùng" toàn trang; nhóm đã kín (chỉ vào bằng mã mời), nên ẩn + rời nhóm + chủ nhóm mời ra là đủ ở đợt này.
 
 ### 3.7 Báo cáo
@@ -247,7 +247,7 @@ Người gửi **không** thấy ai đã xem, ai chưa xem (K-3). Chỉ thấy t
 Đặt ở schema `app_private`, `SECURITY DEFINER`, `SET search_path = ''`, `REVOKE ALL ... FROM PUBLIC, anon, authenticated`, đúng mẫu `20261217100000_implausible_scores`:
 
 - `app_private.open_moment(p_moment uuid, p_viewer uuid, p_now timestamptz) RETURNS jsonb`: trong một giao dịch, kiểm người xem là thành viên nhóm, không tắt khoảnh khắc, không ẩn người gửi, chưa hết hạn, chưa thu hồi; `INSERT ... ON CONFLICT DO NOTHING` vào `GroupMomentView`; chỉ trả nội dung khi dòng vừa được chèn. Lần hai trả `{"seen": true}`. Hai yêu cầu cùng lúc từ một người cũng chỉ một yêu cầu nhận được nội dung.
-- `app_private.purge_moments(p_now timestamptz) RETURNS jsonb`: xoá `GroupMoment` có `expiresAt <= p_now` (`GroupMomentView` xoá theo cascade); xoá `GroupMomentReport` đã xử lý quá 90 ngày, chưa xử lý quá 180 ngày; trả số dòng đã xoá.
+- `app_private.purge_moments(p_now timestamptz) RETURNS jsonb`: xoá `GroupMoment` có `expiresAt <= p_now` (`GroupMomentView` xoá theo cascade), kể cả khoảnh khắc đã thu hồi: không ai xem được nữa ngay khi thu hồi, nhưng dòng dữ liệu ở lại tới đủ 24 giờ để giới hạn 10 mỗi ngày đếm đúng (migration `20270126090000`); xoá `GroupMomentReport` đã xử lý quá 90 ngày, chưa xử lý quá 180 ngày; trả số dòng đã xoá.
 
 ### 4.3 RLS
 

@@ -98,6 +98,11 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
     'zkljs434g', // Penalty Kick Wiz: withdrawn by GamePix
     'kids-and-snowman-dress-up', // frames an "adult-puzzles.com" ad
     'hunting-frog', // loads an adult ad network with push prompts
+    // Owner 23/12/2026 (audit V-17), migration 20270126090000: luck machines, rules A1 and A2.
+    'crazy-stickman-escape', // "Play the Lucky Wheel to earn free cash"
+    'scrap-arms-neo', // weapon gacha
+    'midway-malarkey', // Prize Wheel
+    'guessthecup', // Guess the Cup: the shell game
 ]);
 
 /**
@@ -106,6 +111,12 @@ export const REMOVED_GAME_IDS: ReadonlySet<string> = new Set([
  * planets"; migration 20270109090000. Their page says why, not the gambling text.
  */
 export const LORE_REMOVED_IDS: ReadonlySet<string> = new Set([
+    // Owner 23/12/2026 (audit V-17), migration 20270126090000: ghosts, ghouls, a necromancer.
+    'dream-kids-monster-blaster',
+    'kinja-run-on-the-wall',
+    'doodle-cats',
+    'unbroken-soul',
+    '3svc928ww',
     '3x2udf8cc',
     '4mysb17o2',
     'alien-blocks',
@@ -219,10 +230,13 @@ export function categoryLabel(
  * The name a player sees for a game. Game9K's own games carry a translated
  * name (owngame.<id>.title); every other game keeps its source title, and so
  * do URLs, metadata and shares, which stay in the catalogue's language.
+ * In Vietnamese an own game's name is its `title`, which came with the game's
+ * data: the build leaves the owngame.* names out of the page's JavaScript
+ * (tools/i18n/vi-split.cjs) and `t` answers '' for them.
  */
 export function gameTitle(game: { id?: string; slug?: string; title: string }, t: (key: TranslationKey) => string): string {
-    const key = `owngame.${game.id ?? game.slug}.title`;
-    return hasViString(key) ? t(key) : game.title;
+    const id = game.id ?? game.slug ?? '';
+    return (id.startsWith('g9k-') && t(`owngame.${id}.title` as TranslationKey)) || game.title;
 }
 
 /** The words a game is searched and compared by: its description, plus an own game's English ones. */

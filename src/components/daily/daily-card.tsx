@@ -6,7 +6,7 @@
  */
 
 import { GameCover } from '@/src/components/play/game-cover';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import Link from '@/src/components/locale-link';
 import { useEffect, useRef } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
@@ -79,6 +79,8 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
     const shown: DailyData = { ...data, progress };
     const done = Boolean(progress?.done);
     const ratio = goalRatio(shown);
+    // A new round, whatever is unfinished (docs/nghiep-vu/100 §5).
+    const play = `${playPath(game.id)}?daily=1`;
     const goalText = t(`daily.goal.${challenge.goal}` as TranslationKey, { target: challenge.target, game: gameTitle(game, t) });
     const label = progressLabel(shown, t);
     const onStart = () =>
@@ -94,7 +96,7 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
                 nothing leaves an empty column under the picture (18/12/2026). */}
             <div className={compact ? 'grid grid-cols-[7rem_minmax(0,1fr)] gap-x-4 gap-y-3 p-4 sm:grid-cols-[8rem_minmax(0,1fr)]' : 'grid gap-6 p-6 sm:grid-cols-[240px_1fr]'}>
                 <Link
-                    href={playPath(game.id)}
+                    href={play}
                     onClick={onStart}
                     className={`relative block shrink-0 overflow-hidden rounded-md bg-zinc-200 dark:bg-zinc-800 ${compact ? 'h-20 w-28 sm:row-span-2 sm:h-24 sm:w-32' : 'aspect-[4/3] w-full'}`}
                     tabIndex={-1}
@@ -143,7 +145,7 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
 
                             <div className="mt-4 flex flex-wrap items-center gap-3">
                                 <Link
-                                    href={playPath(game.id)}
+                                    href={play}
                                     onClick={onStart}
                                     className="inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                                 >
@@ -193,7 +195,7 @@ export function DailyCard({ compact = false, initial = null }: { compact?: boole
 
                         <div className="mt-4 flex flex-wrap items-center gap-3">
                             <Link
-                                href={playPath(game.id)}
+                                href={play}
                                 onClick={onStart}
                                 className="inline-flex items-center rounded-md bg-color_accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                             >

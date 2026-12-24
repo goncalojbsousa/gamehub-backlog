@@ -10,7 +10,7 @@ import type { PlayComboGame } from './playcombo';
  */
 export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-lat-the': 'Flip two matching cards to score, over 3 boards. The fewer wrong flips and the faster you are, the higher your score.',
-    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds.',
+    'g9k-tinh-nham': 'Answer as many sums as you can in 60 seconds. A run of right answers multiplies your points; a wrong one costs 3 seconds. Two people can also play on one device, each at their own level.',
     'g9k-2048': 'Swipe to slide the tiles; two equal tiles merge into one. Think a few moves ahead to go beyond 2048.',
     'g9k-cham-nhanh': 'Tap the green circles fast and avoid the red squares for 45 seconds. The quicker your reactions, the more points you get.',
     'g9k-xe-ui-tuyet': 'Drive a plow on a 3D snow planet: clear as much snow as you can in 3 minutes, throw snowballs to beat the boss and upgrade your plow. Play alone or with up to 4 friends.',
@@ -19,9 +19,9 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-xay-thap': 'Time the swinging crane to drop each floor of the tower straight. A perfect fit earns a bonus, and three drops off the tower end the round. Your score is the number of floors.',
     'g9k-ban-sao': 'Fly a spaceship, shoot down the stars and round shapes coming from every side, and pick up items that make you stronger level by level.',
     'g9k-sudoku': 'Fill in 1 to 9 so that every row, column and 3×3 box holds all nine numbers. Four levels from Easy to Very hard; the faster you solve it, the better.',
-    'g9k-o-an-quan': 'A Vietnamese folk game: sow your stones around a board of ten small squares and two mandarin squares, and capture as many of the computer’s as you can. Each mandarin is worth 10 points.',
-    'g9k-co-caro': 'Get 5 stones in a row, across, down or diagonally, before the computer does. Three levels: Easy, Medium and Hard; the fewer moves you need to win, the higher your score.',
-    'g9k-co-vua-3d': '3D chess with stone pieces under a starry sky: play the computer at three levels, Easy, Medium and Hard, drag to turn the board, and see captured pieces break into shards. The fewer moves you need to win, the higher your score.',
+    'g9k-o-an-quan': 'A Vietnamese folk game: sow your stones around a board of ten small squares and two mandarin squares, and capture as many as you can. Each mandarin is worth 10 points. Play the computer, or two players on one device.',
+    'g9k-co-caro': 'Get 5 stones in a row, across, down or diagonally, before your opponent does. Play the computer at three levels, or two players on one device. The fewer moves you need to beat the computer, the higher your score.',
+    'g9k-co-vua-3d': '3D chess with stone pieces under a starry sky: play the computer at three levels, or two players on one device. Drag to turn the board, and see captured pieces break into shards. The fewer moves you need to beat the computer, the higher your score.',
     'g9k-co-vua-thang-dau': 'Climb a ladder of 8 chess opponents, from Bé Su at 600 Elo to Ông Đức at 2000 Elo, each with their own style. Win to unlock the next one, with a move list, take-backs and your record against each opponent.',
     'g9k-xep-bi': 'Move balls to empty squares to line up 5 of the same colour and clear them. Every move that clears nothing brings 3 new balls, and a full board ends the round.',
     'g9k-ran-san-moi': 'Swipe to steer the snake: eat to grow longer, and do not hit a wall or bite yourself. The longer the snake, the faster it goes. Your score is its length.',
@@ -43,9 +43,19 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-carbon-chain': 'Join carbons and functional groups into 30 real organic compounds, link them into 10 polymers such as PE, nylon and silk, then choose the right material to make everyday things. Organic chemistry for grades 11 and 12.',
     'g9k-immune-team': 'Steer a macrophage to protect the lungs, stomach, kidneys, liver, heart and brain: antibodies tag the bacteria, and you eat them in quick chains. Play alone, as a team of two, or against each other on one device.',
     'g9k-organ-tank': 'Drive an imaginary tank with Chip in the lungs, stomach, kidneys, liver, heart and brain: shoot bacteria, set up shields to block their way and call on each organ’s real defences. Play alone, as a team of two, or against each other on one device.',
+    'g9k-light-city': 'Place solar panels, wind turbines, a hydro dam and batteries, then draw lines to homes, a school and a hospital. The chart shows which hours run short; run the day and watch the city light up. Twelve cities, plus one that grows every day.',
     'g9k-cell-patrol': 'Eat viruses to call the white blood cells, then send T cells or NK cells to clear five clumps of abnormal cells that hide their tags and pull the brakes. Dodge the sleep bubbles, attach antibodies, and play alone or as two on one device.',
     'g9k-river-detective': 'Solve 28 river-crossing cases with Chip, the young detective: who boards first so the boat is not too heavy, where the wolf and the goat sit, and how one lamp crosses the bridge at night. A new puzzle every day, and codes to challenge your friends.',
     'g9k-chip-runner': 'A tiny Chip runs and double-jumps through the lungs, stomach, kidneys, liver, heart and brain, fires antibodies at real bacteria and viruses, blocks bubbles with a shield and calls white blood cells to run along. A big swarm ends each organ. Play alone or as a team of two on one device.',
+    'g9k-command-car': 'Snap command blocks together so that Chip’s rover collects rock samples and stops at the station: forward, turn, repeat, if and functions. 28 levels from the practice yard to the Moon and Mars. Fewer blocks, more stars, and a new road every day.',
+    'g9k-fair-slice': 'Swipe once to cut off exactly a half, a third or 30% of the food, then share it fairly with the family. Ten foods a round, measured to a tenth of a percent. A new table every day, and two players on one device.',
+    'g9k-animal-guess': 'Chip is thinking of one of 24 real animals, from the saola to the octopus. Ask clever yes or no questions, rule animals out and name the right one. With an animal notebook and two players on one device.',
+    'g9k-music-hall': 'Tap in time and play seven Vietnamese folk songs with Chip on the rice drum, bamboo xylophone, bamboo flute, zither, moon lute and one-string gourd. Three levels, playable without sound, an instrument notebook and two players on one song.',
+    'g9k-winter-bells': 'Ring a set of handbells on the beat and light up the windows of a snowy town. Six well-known tunes, three levels. Play alone, or two on one device with half of the bells each: the tune only comes out when both ring.',
+    'g9k-english-hunt': 'Listen to Chip say an English word, then tap the right thing in the picture: a kitchen, a classroom, a park, a market, a bedroom and a beach. Start with single words, move on to phrases, then short sentences. With a word book and a new picture every day.',
+    'g9k-earth-pin': 'Chip gives clues about a real place: the landscape, the climate, an animal that lives there. Drop your pin on the world map; the closer it is, the more points you get. 10 journeys, 50 places and one shared set of five every day. Play alone or as two on one device.',
+    'g9k-bridge-builder': 'Join wood, steel and cables within a budget so Chip can drive across the river. Pulled bars turn blue and pressed bars turn orange, so you see what to strengthen. 15 levels and a notebook of real bridges.',
+    'g9k-orbit-launch': 'Turn the ship, set the power and launch with Chip. Swing past planets to borrow their gravity, as Voyager and Cassini did, and arrive on the least fuel. 24 missions, a new map every day, and a duel for two on one device.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

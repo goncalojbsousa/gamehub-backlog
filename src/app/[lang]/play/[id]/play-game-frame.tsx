@@ -13,9 +13,10 @@ import { Footer } from '@/src/components/footer';
 import { GameRatingStars } from '@/src/components/game-rating-stars';
 import { GameStatusControls } from '@/src/components/game-status-controls';
 import { PlanStageBar } from '@/src/components/play/plan-stage-bar';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
-import { isOwnGame, OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-games';
-import { OWN_GAME_PLAY, aboutKey, canChallengeWith, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
+import { OWN_GAME_SCIENCE_LINKS, OWN_GAMES_LOWER_IS_BETTER } from '@/src/data/own-game-rules';
+import { aboutKey, canChallengeWith, looksVietnamese, manualRoundReady, playHref, startNextRound } from '@/src/components/play/play-extras';
 import type { MinAge } from '@/src/data/age-ratings';
 import type { GameCredit } from '@/src/lib/catalog/studio';
 import { cardImageUrl, categoryLabel, gameTitle, type PlayComboGame } from '@/src/data/playcombo';
@@ -75,6 +76,9 @@ const KidBlocked = dynamic(() => import('@/src/components/play/kid-blocked'), {
     loading: () => <div className="min-h-[420px] w-full rounded-xl bg-color_sec lg:min-h-[480px]" aria-hidden />,
 });
 const ShareSheet = dynamic(() => import('@/src/components/share/share-sheet').then((m) => m.ShareSheet), { ssr: false });
+// Game saves (doc 100 §5): only when two machines went apart, or a new round starts while an unfinished one is kept.
+const SaveChoice = dynamic(() => import('@/src/components/saves/save-panel').then((m) => m.SaveChoice), { ssr: false });
+const FreshRoundNote = dynamic(() => import('@/src/components/saves/save-panel').then((m) => m.FreshRoundNote), { ssr: false });
 // Khoảnh khắc Game9K (doc 48): only after "Gửi khoảnh khắc" is pressed.
 const MomentSheet = dynamic(() => import('@/src/components/moments/moment-sheet'), { ssr: false });
 
@@ -121,7 +125,7 @@ function titleSizeClass(title: string): string {
     return 'text-lg sm:text-xl lg:text-2xl';
 }
 
-export default function PlayGameFrame({ game, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
+export default function PlayGameFrame({ game, own, ownControls = null, suggestions, more = [], credit, age, board = null, notes = null, guide = null, education = null, news = null }: { game: PlayComboGame; /** One of Game9K's own games. */ own: boolean; /** Its controls (OWN_GAME_PLAY): looked up on the server, so the page does not carry the list of every game. */ ownControls?: Control[] | null; suggestions: GameSuggestion[]; more?: GameSuggestion[]; credit?: GameCredit | null; age: MinAge; board?: ScoreOrder | null; /** G7: the studio's devlog, server-rendered, under the summary. */ notes?: React.ReactNode; /** Doc 94: Chip and the link to the game's guide, server-rendered, under the frame. */ guide?: React.ReactNode; /** "Game giáo dục", server-rendered: in the side column on laptops, under "Game giống thế này" on phones. */ education?: React.ReactNode; /** "Bài khác của Chip" with this game's guide first, above the footer. */ news?: React.ReactNode }) {
     const { t, locale } = useLanguage();
     const router = useRouter();
     const player = useOptionalPlayer();
@@ -285,7 +289,6 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
      * the game's own corner (fx.js, Xe ủi tuyết): the page adds none, so there
      * is never a second speaker button out of step with it.
      */
-    const own = isOwnGame(game.id);
     /**
      * Khoảnh khắc Game9K: our own games are on this origin, so the sheet reads the last round's
      * scene straight from the game (G9K.moment(), public/g/g9k.js); checked again on the server.
@@ -336,7 +339,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
     const guard = useTimeGuard(game.id, session, age);
     const stopped = guard.state.kind === 'hit';
     // Our own games list their controls from their code; others are read from the blurb.
-    const controls = OWN_GAME_PLAY[game.id]?.controls ?? controlsFor(game.description);
+    const controls = ownControls ?? controlsFor(game.description);
     const lowerIsBetter = OWN_GAMES_LOWER_IS_BETTER.has(game.id);
     const installer = useInstall();
     // The screen may sleep again during a break or once today's time is up.
@@ -573,8 +576,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </div>
                             <div>
                                 <h3 className="mb-2 font-medium text-color_text">{t('play.sourceLabel')}</h3>
-                                <p className="text-sm text-color_text_sec">{credit?.studio ?? (isOwnGame(game.id) ? 'Game9K' : t('play.sourceArcade'))}</p>
-                                <p className="mt-1 text-xs text-color_text_sec">{t(isOwnGame(game.id) ? 'play.ownNote' : 'play.externalNote')}</p>
+                                <p className="text-sm text-color_text_sec">{credit?.studio ?? (own ? 'Game9K' : t('play.sourceArcade'))}</p>
+                                <p className="mt-1 text-xs text-color_text_sec">{t(own ? 'play.ownNote' : 'play.externalNote')}</p>
                                 {credit?.licence && credit.sourceUrl ? (
                                     <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-flex min-h-11 items-center text-sm text-color_accent underline underline-offset-4">
                                         {credit.licence}
@@ -698,6 +701,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             )}
                         </div>
 
+                        {session.roundKept ? <FreshRoundNote why={session.roundKept} /> : null}
+
                         {/* Title bar under the game, as on CrazyGames: ONE row whatever the screen or the
                             name, so the game keeps the space above it. The title takes what is left
                             and truncates (smaller font for longer names, full name on hover); every
@@ -753,7 +758,7 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
                             </button>
                             {/* A plain link: the address answers with a different game each time, so it must not be prefetched. */}
                             <a
-                                href={`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`}
+                                href={localePath(`/play/random?not=${encodeURIComponent(game.id)}&category=${encodeURIComponent(game.category)}`, locale)}
                                 onClick={() => session.track('random_game', { gameSlug: game.id, where: 'play' })}
                                 aria-label={t('play.randomSame')}
                                 title={t('play.randomSame')}
@@ -911,6 +916,8 @@ export default function PlayGameFrame({ game, suggestions, more = [], credit, ag
             {/* Armed only by ?plan=…&stage=… from a Game Plan link (S6);
                 a direct /play/… visit renders nothing. */}
             <PlanStageBar />
+
+            {session.saveQuestion ? overStage(<SaveChoice {...session.saveQuestion} />) : null}
 
             {session.result ? overStage(
                 <ResultCard

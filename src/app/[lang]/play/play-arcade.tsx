@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from '@/src/components/locale-link';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { Footer } from '@/src/components/footer';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { GameTile } from '@/src/components/play/game-tile';
 import RecentlyPlayed from '@/src/components/play/recently-played';
@@ -95,7 +96,7 @@ function useArcadeList(query: string, category: PlayComboCategoryId | 'all', ena
 }
 
 export default function PlayArcade({ initial, education = [] }: { initial: ArcadeInitial; education?: Array<PlayComboGame & { subject: EduSubject }> }) {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const [active, setActive] = useState<PlayComboCategoryId | 'all'>('all');
 
     const counts = new Map(Object.entries(initial.counts));
@@ -141,7 +142,7 @@ export default function PlayArcade({ initial, education = [] }: { initial: Arcad
                     <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                         {/* A plain link: each visit lands on a different game, so no prefetch. */}
                         <a
-                            href={active === 'all' ? '/play/random' : `/play/random?category=${active}`}
+                            href={localePath(active === 'all' ? '/play/random' : `/play/random?category=${active}`, locale)}
                             className="shrink-0 rounded-lg border border-color_accent px-3 py-2 text-sm font-semibold text-color_accent transition-colors hover:bg-color_accent hover:text-white dark:hover:text-background"
                         >
                             <span aria-hidden>🎲 </span>

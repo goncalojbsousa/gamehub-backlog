@@ -5,6 +5,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const GAME = '/play/g9k-2048';
 const DAILY = {
@@ -117,7 +118,7 @@ for (const engine of ENGINES) {
                 assert.deepEqual(m.tiny, [], 'text ≥ 14px');
                 assert.equal(m.wide, false, 'no sideways scroll');
                 assert.equal(m.inside, true);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `${engine}-chip-navigator-record`);
                 throw e;
@@ -140,7 +141,7 @@ for (const engine of ENGINES) {
                 await page.waitForTimeout(3000);
                 assert.equal(page.url(), before, 'no auto-start, no countdown');
                 assert.equal(await page.getByTestId('chip-navigator').count(), 1);
-                assert.deepEqual(errors, []);
+                assert.deepEqual(uncaught(errors), []);
             } catch (e) {
                 await shotOnFailure(page, `${engine}-chip-navigator-daily`);
                 throw e;

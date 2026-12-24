@@ -1965,6 +1965,8 @@ const ru: Catalogue = {
         "Популярное за неделю",
     "skills.title":
         "Профиль навыков",
+    "learn.title":
+        "Учебная тетрадь",
     "skills.intro":
         "Каждую неделю ваши рекорды сравниваются со всеми, кто играл в те же игры за последние 28 дней, по шкале 0–100. Общего балла нет.",
     "skills.thisDevice":
@@ -2704,7 +2706,7 @@ const ru: Catalogue = {
     "finder.title":
         "Во что хочется поиграть?",
     "finder.lead":
-        "Напишите как сообщение: сколько у вас минут, с кем играете, спокойно или азартно. Помощник выберет из отобранной библиотеки и объяснит почему.",
+        "Напишите как сообщение: сколько у вас минут, с кем играете, спокойно или азартно. Chip выберет из отобранной библиотеки и объяснит почему.",
     "finder.example1":
         "У меня 5 минут, что-нибудь спокойное",
     "finder.example2":
@@ -2766,7 +2768,7 @@ const ru: Catalogue = {
     "finder.you":
         "Вы",
     "finder.bot":
-        "Подбор игр",
+        "Chip",
     "finder.understood":
         "Я понял так:",
     "finder.found":
@@ -5855,7 +5857,7 @@ const ru: Catalogue = {
     "snowShow.label":
         "Chip чистит снег на Game9K",
     "search.finderLine":
-        "Помощник подобрал для тебя несколько игр ниже.",
+        "Chip подобрал для тебя несколько игр ниже.",
     "guestAge.title":
         "Сколько тебе лет?",
     "guestAge.local":
@@ -6570,6 +6572,8 @@ const ru: Catalogue = {
         "Chip и команда белых клеток",
     "owngame.g9k-organ-tank.title":
         "Chip и крошечный танк",
+    "owngame.g9k-light-city.title":
+        "Chip зажигает огни города",
     "owngame.g9k-cell-patrol.title":
         "Chip и клеточный патруль",
     "nav.chip.news":
@@ -6664,6 +6668,116 @@ const ru: Catalogue = {
         "Бесплатные обучающие игры в браузере: тело человека, химия, биология и математика. Без установки.",
     "edu.chip":
         "Обучающие",
+    "friends.remove.title":
+        "Убрать из группы",
+    "friends.remove.hint":
+        "Это может сделать только владелец. Человек не получит уведомления.",
+    "friends.remove.button":
+        "Убрать",
+    "friends.remove.aria":
+        "Убрать {name} из группы",
+    "friends.remove.ask":
+        "Убрать {name} из группы?",
+    "friends.remove.text":
+        "{name} больше не увидит эту группу, а отправленные здесь моменты будут удалены. Текущий код приглашения тоже отменится; создайте новый, когда понадобится. Личные очки и XP у {name} останутся.",
+    "friends.remove.done":
+        "{name} больше не в группе.",
+    "share.introTitle":
+        "Готовые тексты",
+    "share.introHint":
+        "Выберите текст, скопируйте и вставьте в Facebook или Zalo.",
+    "share.introCopy":
+        "Скопировать текст",
+    "share.introCopied":
+        "Текст скопирован. Вставьте его в пост или сообщение.",
+    "share.introFacebook":
+        "Текст скопирован. Вставьте его в Facebook.",
+    "share.introZalo":
+        "Текст скопирован. Вставьте его в Zalo.",
+    "share.introMessenger":
+        "Текст скопирован. Вставьте его в Messenger.",
+    "news.introName.1":
+        "Рассказ Chip",
+    "news.introName.2":
+        "Спросить друга",
+    "news.introName.3":
+        "Для родителей",
+    "news.introName.4":
+        "Для учителей",
+    "news.introName.5":
+        "3 быстрых совета",
+    "news.introName.6":
+        "Chip и безопасность детей",
+    "news.introName.7":
+        "Семейный чат",
+    "news.introHealth":
+        "Игра даёт общие знания и не заменяет совет врача.",
+    "news.intro.1":
+        "Chip рассказывает: {hook}\n\n{summary}\nИграйте в «{game}» вместе с Chip, бесплатно и без установки: {link}",
+    "news.intro.2":
+        "{question} I just read Chip’s tips. Give it a try and see: {link}",
+    "news.intro.3":
+        "Короткая статья, которая поможет ребёнку разобраться в теме «{topic}» через игру «{game}». Чтение на 2 минуты, игра прямо в браузере, бесплатно, без рекламы в игре: {link}",
+    "news.intro.4":
+        "Идея на 10 минут для урока по теме «{subject}»: прочитать “{title}”, а потом всем классом сыграть в «{game}». Работает в браузере, аккаунт не нужен: {link}",
+    "news.intro.5":
+        "3 tips for {game} from Chip:\n1. {tip1}\n2. {tip2}\n3. {tip3}\nRead them all: {link}",
+    "news.intro.6":
+        "Chip — лис-штурман Game9K. Родители могут быть спокойны:\n• Chip — мультяшный персонаж, а не живой человек, и не пишет личных сообщений.\n• Игроки младше 18 лет и гости без входа спрашивают Chip об игре готовыми вопросами. Слова, набранные в поиске игр, читает только сервер Game9K, наружу они не отправляются.\n• Между людьми нет ни чата, ни личных сообщений.\n• Нет карточных и азартных игр и лутбоксов. Если указан возраст младше 18 лет: не более 60 минут на одну игру и 180 минут в день.\nСтатья дня: {title} – {link}",
+    "news.intro.7":
+        "«{game}»: {line} Нажмите и играйте 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip отдаёт команды",
+    "edu.subject.computing":
+        "Информатика",
+    "finder.say.subject.physics":
+        "Физика",
+    "finder.say.subject.chemistry":
+        "Химия",
+    "finder.say.subject.biology":
+        "Биология",
+    "finder.say.subject.health":
+        "Тело человека",
+    "finder.say.subject.geography":
+        "География",
+    "finder.say.subject.history":
+        "История",
+    "finder.say.subject.coding":
+        "Программирование",
+    "finder.say.subject.music":
+        "Музыка",
+    "finder.say.subject.astronomy":
+        "Астрономия",
+    "finder.say.subject.energy":
+        "Энергия",
+    "finder.ask.subject":
+        "Что хочешь изучать?",
+    "finder.group.subject":
+        "Предмет",
+    "owngame.g9k-fair-slice.title":
+        "Chip делит поровну",
+    "owngame.g9k-animal-guess.title":
+        "Chip угадывает зверя",
+    "owngame.g9k-music-hall.title":
+        "Концерт Chip",
+    "edu.subject.music":
+        "Музыка",
+    "owngame.g9k-winter-bells.title":
+        "Chip звонит в зимние колокольчики",
+    "owngame.g9k-english-hunt.title":
+        "Chip ищет по-английски",
+    "edu.subject.language":
+        "Языки",
+    "owngame.g9k-earth-pin.title":
+        "Chip ставит метки на Земле",
+    "edu.subject.geography":
+        "География",
+    "owngame.g9k-bridge-builder.title":
+        "Chip строит мосты",
+    "edu.subject.physics":
+        "Физика",
+    "owngame.g9k-orbit-launch.title":
+        "Chip: космический старт",
 };
 
 export default ru;

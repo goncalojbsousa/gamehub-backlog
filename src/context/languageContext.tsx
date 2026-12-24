@@ -112,7 +112,7 @@ export const LanguageProvider: React.FC<{ locale: LocaleCode; children: React.Re
     // Server only (a no-op in the browser build): record the keys used and write their strings into the HTML.
     const record = useUsedStrings(locale, (key) => strings[key] ?? viStrings[key]);
 
-    const [, setFilled] = useState(0);
+    const [fills, setFilled] = useState(0);
     const filled = useRef(false);
     const missing = useCallback((key: string) => {
         if (typeof window === 'undefined' || filled.current) return;
@@ -126,7 +126,8 @@ export const LanguageProvider: React.FC<{ locale: LocaleCode; children: React.Re
             record?.(key);
             const template = strings[key] ?? viStrings[key];
             if (template === undefined) {
-                missing(key);
+                // An own game's name is not in the page's strings on purpose: gameTitle() shows the game's `title`.
+                if (!key.startsWith('owngame.')) missing(key);
                 return '';
             }
             if (!params) return template;
@@ -135,7 +136,9 @@ export const LanguageProvider: React.FC<{ locale: LocaleCode; children: React.Re
                 Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match
             );
         },
-        [strings, missing, record]
+        // `fills`: the rest of vi.ts goes into the same `viStrings` object, so only a new `t` makes the page draw it.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [strings, missing, record, fills]
     );
 
     const dir = dirOf(locale);

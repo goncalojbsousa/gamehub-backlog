@@ -14,13 +14,125 @@
 .answers button { background: var(--panel); border-radius: 14px; padding: 18px 0; font-size: 28px; font-weight: 700; }
 .answers button.ok { background: var(--ok); color: #064e3b; }
 .answers button.bad { background: var(--bad); color: #4c0519; }
+/* ── Hai người cùng máy (mental-math-duo.js) ── */
+.two .hud { display: none; }
+.two .quiz { visibility: hidden; }
+.hud small { font-size: 14px; }
+.cover h1 { text-wrap: balance; }
+.cover { overflow-y: auto; justify-content: safe center; }
+.cover > * { flex: none; }
+.two .cover .g9kc-hello, .two .cover > p, .two .cover > .score { display: none; }
+.setup { width: min(100%, 560px); display: grid; gap: 12px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: var(--panel); width: min(100%, 360px); margin: 0 auto; }
+.seg button { min-height: 44px; padding: 6px 8px; border-radius: 12px; background: none; font-weight: 700; font-size: 15px; line-height: 1.2; }
+.seg button[aria-checked=true] { background: var(--ink); color: var(--bg); }
+.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.levels section, .card { --me: #7dd3fc; background: var(--panel); border-radius: 16px; padding: 10px; border-top: 4px solid var(--me); }
+.levels section + section, .card.p2 { --me: #fcd34d; }
+.levels h2 { margin: 0 0 8px; font-size: 16px; line-height: 1.25; color: var(--me); }
+.levels h2 small { display: block; font-size: 14px; font-weight: 500; color: var(--soft); }
+.pick { display: grid; gap: 6px; }
+.pick button { min-height: 44px; padding: 4px 6px; border-radius: 12px; background: var(--bg); font-size: 15px; font-weight: 600; line-height: 1.2; }
+.pick button[aria-checked=true] { background: var(--me); color: #1e1b4b; font-weight: 800; }
+.duo { position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column; background: var(--bg); touch-action: none; overflow: hidden; }
+.duo.side { flex-direction: row; }
+.half { --me: #7dd3fc; flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 10px; background: color-mix(in srgb, var(--me) 9%, var(--bg)); }
+.half.p2 { --me: #fcd34d; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+.duo.facing .p1 { transform: rotate(180deg); }
+.duo.facing .p1 { padding-bottom: max(6px, env(safe-area-inset-top)); }
+.duo.side .half { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+.duo.side .p1 { padding-left: max(10px, env(safe-area-inset-left)); }
+.duo.side .p2 { padding-right: max(10px, env(safe-area-inset-right)); }
+/* Tên và điểm: mép ngoài cùng khi ngồi đối diện, hàng đầu khi ngồi cạnh nhau. Góc ✕ của khung toàn màn hình được chừa trống. */
+.who { order: 3; width: 100%; min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 6px; font-weight: 700; color: var(--me); }
+.duo.stack .who { justify-content: flex-start; }
+.duo.facing .p1 .who { padding-right: 60px; min-height: 48px; }
+.duo.side .who { order: 0; justify-content: center; }
+.duo.side .p1 .who { padding-left: 60px; }
+.duo.stack:not(.facing) .p1 .who { order: 0; padding-left: 60px; }
+.who b { font-size: 26px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.who i { font-style: normal; font-size: 15px; padding: 2px 9px; border-radius: 99px; background: var(--panel); color: var(--ink); }
+.ask { order: 1; flex: 1 1 0; min-height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.eq { display: flex; align-items: center; gap: .22em; font-size: 38px; font-weight: 800; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.eq span { min-width: 1.5em; height: 1.28em; padding: 0 .18em; border-radius: 12px; border: 3px solid var(--me); display: inline-flex; align-items: center; justify-content: center; background: var(--panel); }
+.eq.ok span { background: var(--ok); border-color: var(--ok); color: #064e3b; animation: duo-pop .22s ease-out; }
+.eq.bad span { background: var(--bad); border-color: var(--bad); color: #4c0519; animation: duo-shake .3s; }
+.eq.count { font-size: 60px; color: var(--me); }
+.say { min-height: 20px; font-size: 15px; line-height: 20px; color: var(--soft); text-align: center; }
+.keys { order: 2; width: 100%; max-width: 420px; flex: 0 1 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: var(--kh, 48px); gap: 8px; }
+.duo.wide .keys { grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 560px; }
+.keys button { border-radius: 14px; background: var(--panel); font-size: 24px; font-weight: 700; min-width: 44px; padding: 0; touch-action: none; box-shadow: 0 3px 0 rgba(0, 0, 0, .28); }
+.keys button.fn { background: transparent; box-shadow: inset 0 0 0 2px var(--panel); font-size: 16px; line-height: 1.1; color: var(--soft); }
+.keys button.down { transform: translateY(2px); background: var(--me); color: #1e1b4b; box-shadow: none; }
+.keyhelp { order: 4; margin: 0; font-size: 14px; color: var(--soft); text-align: center; display: none; }
+@media (hover: hover) and (pointer: fine) and (min-height: 540px) { .duo.side .keyhelp { display: block; } }
+.mid { flex: 0 0 48px; display: flex; align-items: center; justify-content: center; gap: 18px; background: #15123a; }
+.duo.side .mid { flex-basis: 76px; flex-direction: column; }
+.mid b { min-width: 2ch; font-size: 28px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.mid b.t1 { transform: rotate(180deg); }
+.duo:not(.facing) .mid b.t1 { display: none; }
+.mid button { position: static; width: 44px; height: 44px; border-radius: 50%; background: var(--panel); font-size: 18px; box-shadow: none; }
+.halt { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: rgba(30, 27, 75, .97); }
+.halt h2 { margin: 0; font-size: 26px; }
+.halt .link, .cover .link { min-height: 44px; font-size: 16px; }
+.cards { width: min(100%, 560px); display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cards.facing { grid-template-columns: 1fr; width: min(100%, 360px); }
+.cards.facing .p1 { transform: rotate(180deg); }
+.card { text-align: center; animation: duo-pop .4s ease-out; }
+.card h2 { margin: 0; font-size: 17px; color: var(--me); }
+.card strong { display: block; font-size: 46px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.card div { font-size: 15px; color: var(--soft); }
+.card em { display: block; margin-top: 4px; font-style: normal; font-size: 16px; font-weight: 600; }
+.cards.facing .p1 { animation: none; }
+.foot { font-size: 14px; color: var(--soft); }
+@media (orientation: landscape) and (max-height: 480px) {
+    .cover { gap: 8px; padding: 10px; }
+    .two .setup { width: min(100%, 760px); gap: 8px; }
+    .two .cover h1 { font-size: 20px; }
+    .levels { grid-template-columns: 1fr; gap: 6px; }
+    .levels section { padding: 6px 8px; display: grid; grid-template-columns: 92px 1fr; align-items: center; border-top: 0; border-left: 4px solid var(--me); }
+    .levels h2 { margin: 0; text-align: left; }
+    .pick { grid-template-columns: repeat(5, 1fr); }
+    .pick button { font-size: 14px; }
+    .card strong { font-size: 36px; }
+    .two .go { padding: 11px 34px; }
+}
+@media (orientation: landscape) and (min-width: 860px) and (min-height: 600px) {
+    .duo.side .ask { flex: 0 1 220px; }
+    .duo.side .half { justify-content: center; }
+    .duo.side .who { position: absolute; top: 12px; width: auto; font-size: 20px; }
+    .duo.side .who b { font-size: 36px; }
+    .duo.side .half { position: relative; }
+    .duo.side .p1 .who { padding-left: 6px; }
+    .eq { font-size: 60px; }
+    .say { font-size: 18px; min-height: 26px; line-height: 26px; }
+    .duo.side .mid b { font-size: 38px; }
+    .two .setup, .cards { width: min(100%, 680px); }
+    .two .cover h1 { font-size: 32px; }
+    .card { padding: 18px; }
+    .card strong { font-size: 64px; }
+}
+@media (orientation: landscape) and (max-height: 480px) { .cover .g9kc-hello { display: none; } .cover .score { font-size: 34px; } .cover .go { padding: 10px 34px; } }
+@media (orientation: portrait) and (max-height: 640px) {
+    .two .cover { gap: 7px; padding: 10px 14px; }
+    .two .cover h1 { font-size: 22px; line-height: 1.2; }
+    .two .go { padding: 12px 34px; }
+    .cards { gap: 8px; }
+    .card { padding: 6px 8px; }
+    .card strong { font-size: 34px; }
+    .card em { margin-top: 0; font-size: 15px; line-height: 1.25; }
+}
+@keyframes duo-pop { from { transform: scale(.8); } 60% { transform: scale(1.08); } }
+@keyframes duo-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 </style>
 </head>
 <body>
 <div class="hud"><div><small id="l1"></small><b id="time">60</b></div><div><small id="l2"></small><b id="combo">×1</b></div><div><small id="l3"></small><b id="score">0</b></div></div>
-<div class="stage"><div class="quiz"><p class="sum" id="sum">?</p><div class="note" id="note" role="status"></div><div class="answers" id="answers"></div></div></div>
+<div class="stage"><div class="quiz"><p class="sum" id="sum">&nbsp;</p><div class="note" id="note" role="status"></div><div class="answers" id="answers"></div></div></div>
 <script src="g9k.js"></script>
 <script src="shell.js"></script>
+<script src="fx.js"></script>
+<script src="mental-math-duo.js"></script>
 <script src="mental-math.js"></script>
 </body>
 </html>

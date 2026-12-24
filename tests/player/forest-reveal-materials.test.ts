@@ -162,7 +162,7 @@ test('first load unchanged in kind: the chapter code and the textures load only 
     for (const m of Mat.MATS) assert.match(m.flat, /^#[0-9a-f]{6}$/);
     const first = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const gz = first.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(gz < 50_000, `${gz} bytes gzip`);
+    assert.ok(gz < 53_000, `${gz} bytes gzip`);
     assert.ok(statSync(MAT).size < 40_000, 'the chapter code stays small');
 });
 

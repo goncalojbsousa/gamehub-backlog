@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
+import { canViewProfileOf } from '@/src/lib/auth/profile-visibility';
 import { CATALOGUE_ROWS } from '@/src/lib/gameTarget';
 import { checkRateLimit } from '@/src/utils/rateLimit';
 import { headers } from 'next/headers';
@@ -32,6 +33,11 @@ export async function GET(request: Request) {
         paramsSchema.parse({ userId });
     } catch (error) {
         return NextResponse.json({ message: 'Invalid parameters' }, { status: 400 });
+    }
+
+    // Private and under-18 profiles: same rule as the page and its other APIs (API-2, API-17).
+    if (!(await canViewProfileOf(userId))) {
+        return NextResponse.json({ message: 'Profile not found' }, { status: 404 });
     }
 
     try {

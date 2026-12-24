@@ -10,8 +10,10 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { nextValues, type AskValue } from '@/src/lib/search/ask';
 import type { FinderAnswer as Answer, FinderWhy } from '@/src/lib/search/finder';
 import { withAnswer, type ClarifyFacet, type ClarifyPlan } from '@/src/lib/search/clarify';
+import { Mascot } from '@/src/components/chat/mascot';
+import { fill, useStudyCopy } from '@/src/components/study/copy';
 import { ValueDot, sayKey, searchHref } from './finder-box';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 
 /**
  * The finder's answer, laid out as one turn of a conversation: the question
@@ -33,6 +35,8 @@ export function FinderAnswer({
     via?: 'direct' | 'ask' | 'skip';
 }) {
     const { t } = useLanguage();
+    const c = useStudyCopy();
+    const study = answer.study;
     const player = useOptionalPlayer();
     const cards = asking?.cards ?? [];
     const facets = cards.map((c) => c.facet).join(',');
@@ -45,9 +49,11 @@ export function FinderAnswer({
     const count = (name: string, props: Record<string, string | number>) => void player?.record({ kind: 'track', name, props });
     const label = (v: AskValue) => (v === 'company.kid' && answer.age ? t('finder.kidAge', { age: answer.age }) : t(sayKey(v)));
     const why = (w: FinderWhy) =>
-        w === 'topic' ? t('finder.why.topic', { topic: answer.rest }) : w.startsWith('skill.') ? t(sayKey(w)) : t(`finder.why.${w}` as TranslationKey);
+        w === 'near' ? c.nearWhy : w === 'topic' ? t('finder.why.topic', { topic: answer.rest }) : w.startsWith('skill.') || w.startsWith('subject.') ? t(sayKey(w)) : t(`finder.why.${w}` as TranslationKey);
 
-    const next = nextValues(answer.values);
+    // A subject needs little more: the time and, for a child, about how old. Everything else is left alone.
+    const next = study ? (['time.short', 'time.long'] as AskValue[]).filter(() => !answer.values.some((v) => v.startsWith('time.'))) : nextValues(answer.values);
+    const ages = study && answer.age === null && !answer.values.some((v) => v === 'company.two' || v === 'company.solo') ? AGES : [];
 
     const [lead, ...rest] = answer.picks;
 
@@ -62,15 +68,24 @@ export function FinderAnswer({
             </div>
 
             <div className="flex gap-3">
-                <span aria-hidden className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-color_accent text-xs font-black text-white">
-                    9K
-                </span>
+                <Mascot size={44} className="-mt-1 shrink-0" />
                 <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-border_detail bg-color_sec p-4 shadow-lg sm:p-6">
                     <h2 id="finder-answer-title" className="text-sm font-semibold text-color_text_sec">
                         {t('finder.bot')}
                     </h2>
 
-                    <p className="mt-2 text-color_text">{answer.values.length || answer.rest ? t('finder.understood') : t('finder.ask.unknown')}</p>
+                    {study ? (
+                        <>
+                            <p data-testid="study-line" className="mt-1 text-base font-semibold text-color_text">
+                                {fill(study.ready ? c.found : answer.picks.length ? c.nearest : c.nothing, { subject: c.names[study.subject] })}
+                            </p>
+                            {study.soon && study.subject in c.making ? (
+                                <p data-testid="study-soon" className="mt-1 text-sm text-color_text_sec">
+                                    {fill(c.soon, { game: c.making[study.subject as keyof typeof c.making] })}
+                                </p>
+                            ) : null}
+                        </>
+                    ) : cards[0]?.facet === 'subject' ? null : <p className="mt-2 text-color_text">{answer.values.length || answer.rest ? t('finder.understood') : t('finder.ask.unknown')}</p>}
                     <ul className="mt-2 flex flex-wrap gap-2">
                         {answer.values.map((v) => {
                             const left = answer.withoutValue[v] ?? '';
@@ -83,7 +98,7 @@ export function FinderAnswer({
                                             href={left.trim() ? searchHref(left) : '/search'}
                                             aria-label={t('finder.remove', { label: label(v) })}
                                             title={t('finder.remove', { label: label(v) })}
-                                            className="ml-0.5 flex h-6 w-6 items-center justify-center rounded-full text-color_text_sec transition hover:bg-color_hover hover:text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                            className="ml-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-color_text_sec transition hover:bg-color_hover hover:text-color_text focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
                                         >
                                             ×
                                         </Link>
@@ -97,7 +112,7 @@ export function FinderAnswer({
                             </li>
                         )}
                         {/* What is still open: the part of the picture the cards below fill in. */}
-                        {cards.length > 0 && (
+                        {cards.length > 0 && cards[0].facet !== 'subject' && (
                             <li className="inline-flex flex-wrap items-center gap-1.5 text-sm text-color_text_sec">
                                 <span>{t('finder.ask.open')}</span>
                                 {asking!.missing.map((f) => (
@@ -157,9 +172,9 @@ export function FinderAnswer({
                     <>
                     {lead ? (
                         <>
-                            <p className="mt-4 text-sm text-color_text_sec">
+                            {study ? null : <p className="mt-4 text-sm text-color_text_sec">
                                 {answer.values.length ? t('finder.found', { count: answer.picks.length }) : t('finder.ask.skipped')}
-                            </p>
+                            </p>}
 
                             {/* The best fit, large: one tap from the answer to the game. */}
                             <Link
@@ -216,7 +231,7 @@ export function FinderAnswer({
                                 </ul>
                             )}
                         </>
-                    ) : (
+                    ) : study ? null : (
                         <p className="mt-4 text-color_text">{t('finder.none')}</p>
                     )}
 
@@ -228,15 +243,29 @@ export function FinderAnswer({
                         </p>
                     )}
 
-                    {next.length > 0 && (
+                    {study?.ready && !planShown && !answer.values.includes('path.on') && (
+                        <Link href={searchHref(`${term}, ${t(sayKey('path.on'))}`)} className="mt-4 inline-flex min-h-11 items-center rounded-full border border-border_detail bg-color_sec px-5 text-sm font-semibold text-color_text hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent">
+                            {c.makePlan} →
+                        </Link>
+                    )}
+
+                    {(next.length > 0 || ages.length > 0) && (
                         <div className="mt-5 border-t border-border_detail pt-4">
-                            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-color_text_sec">{t('finder.more')}</p>
+                            <p className={study ? 'mb-2 text-sm text-color_text_sec' : 'mb-2 text-xs font-semibold uppercase tracking-wide text-color_text_sec'}>{study ? c.tellMore : t('finder.more')}</p>
                             <ul className="flex flex-wrap gap-2">
+                                {ages.map(([from, to]) => (
+                                    <li key={from}>
+                                        <Link href={searchHref(`${term}, ${fill(c.ages, { from, to })}`)} className={MORE}>
+                                            <span aria-hidden className="text-color_text_sec">+</span>
+                                            {fill(c.ages, { from, to })}
+                                        </Link>
+                                    </li>
+                                ))}
                                 {next.slice(0, 4).map((v) => (
                                     <li key={v}>
                                         <Link
                                             href={searchHref(`${term}, ${t(sayKey(v))}`)}
-                                            className="inline-flex items-center gap-1.5 rounded-full border border-border_detail bg-color_main px-3 py-1.5 text-sm text-color_text transition hover:border-color_accent hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent"
+                                            className={MORE}
                                         >
                                             <span aria-hidden className="text-color_text_sec">+</span>
                                             {t(sayKey(v))}
@@ -264,9 +293,13 @@ export function FinderAnswer({
     );
 }
 
+const MORE = 'inline-flex items-center gap-1.5 rounded-full border border-border_detail bg-color_main px-3 py-1.5 text-sm text-color_text transition hover:border-color_accent hover:bg-color_hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent';
+/** Broad bands, never an exact age (doc 38). A child's band only hides games above it. */
+const AGES = [[6, 8], [9, 11], [12, 15]] as const;
+
 /** The question each card asks, and the short name of what is still open. */
-const ASK_KEY: Record<ClarifyFacet, TranslationKey> = { company: 'finder.ask.company', mood: 'finder.ask.mood', time: 'finder.ask.time' };
-const GROUP_KEY: Record<ClarifyFacet, TranslationKey> = { company: 'finder.group.company', mood: 'finder.group.mood', time: 'finder.group.time' };
+const ASK_KEY: Record<ClarifyFacet, TranslationKey> = { company: 'finder.ask.company', mood: 'finder.ask.mood', time: 'finder.ask.time', subject: 'finder.ask.subject' };
+const GROUP_KEY: Record<ClarifyFacet, TranslationKey> = { company: 'finder.group.company', mood: 'finder.group.mood', time: 'finder.group.time', subject: 'finder.group.subject' };
 
 function Reasons({ items, small = false }: { items: Array<{ w: FinderWhy; text: string }>; small?: boolean }) {
     return (

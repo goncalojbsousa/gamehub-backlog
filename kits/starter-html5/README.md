@@ -16,6 +16,7 @@ Bộ mẫu khởi đầu để làm game HTML5 cho Game9K. Trong đó có một 
 | --- | --- |
 | `index.html`, `style.css`, `game.js` | Game mẫu. Các dòng gọi SDK trong `game.js` có chữ **G9K**. |
 | `g9k.js` | SDK Game9K, giống hệt `https://game9k.com/g/g9k.js`. |
+| `g9k-notes.json` | Không bắt buộc. Các mục kiến thức game muốn gửi vào Sổ tay học tập của người chơi. |
 | `host.html` | "Game9K giả lập": mở game trong khung và hiện các sự kiện SDK (ready, round_start, round_end, điểm, lỗi). |
 | `CHECKLIST.md` | Danh sách kiểm tra trước khi gửi bài. |
 | `AGENTS.md`, `CLAUDE.md` | Chỉ dẫn cho trợ lý AI (Claude, Cursor, ChatGPT…) khi bạn nhờ AI sửa game. |
@@ -33,6 +34,8 @@ Mở thẳng `index.html` bằng cách bấm đúp cũng chơi được, nhưng 
 
 - Sửa `game.js`: phần vẽ, cách ghi điểm, độ dài lượt. Đổi tên trong `index.html`.
 - **Giữ bốn lệnh gọi SDK**: `G9K.loading(pct)` khi đang tải, `G9K.ready()` khi màn đầu chơi được, `G9K.roundStart()` khi bắt đầu lượt, `G9K.roundEnd(diem)` khi hết lượt. Mỗi lượt đúng một lần bắt đầu và một lần kết thúc; điểm là số nguyên.
+- Game có dạy điều gì thì viết vào `g9k-notes.json` (tiếng Việt và tiếng Anh, có nguồn) rồi gọi `G9K.learn('ma-muc')` lúc người chơi vừa gặp. Kiểm tra tệp ở [game9k.com/playground/test-game#study-notes](https://game9k.com/playground/test-game#study-notes). Chữ hiện cho người chơi sau khi Game9K duyệt. Game không dạy gì thì xoá tệp này và dòng gọi đó.
+- Người chơi quay lại thì vào đúng màn: gọi `G9K.load()` một lần trước khi bắt đầu, và `G9K.save(state, { progress })` khi qua màn, khi tạm dừng, khi trang bị ẩn. `state` là JSON tối đa 32 KB, chỉ game của bạn nhận lại; đừng để tên hay dữ liệu cá nhân trong đó. Game9K giữ bản lưu theo tài khoản và không dùng nó để tính hạng. Có nút "Chơi lại từ đầu" thì gọi `G9K.save(moi, { restart: true })`. Ván dài thì thêm `round: ['board']` vào `load()`: đó là các khoá của ván đang dở, để ván thách luôn bắt đầu mới. Thêm `show: function (s) { return { level: s.level, score: s.score }; }` để game hiện ở mục "Đang chơi dở" kèm màn và điểm.
 - Mọi hình, tiếng, phông chữ đặt trong thư mục game. Không gọi CDN, không quảng cáo, không công cụ theo dõi.
 - Làm theo `CHECKLIST.md`.
 
@@ -54,6 +57,7 @@ A starter kit for making an HTML5 game for Game9K. It holds one small game, **Fr
 | --- | --- |
 | `index.html`, `style.css`, `game.js` | The sample game. SDK calls in `game.js` are marked **G9K**. |
 | `g9k.js` | The Game9K SDK, identical to `https://game9k.com/g/g9k.js`. |
+| `g9k-notes.json` | Optional. The notes your game sends to the player's study notebook. |
 | `host.html` | A "pretend Game9K": opens the game in a frame and lists the SDK events (ready, round_start, round_end, score, errors). |
 | `CHECKLIST.md` | What to check before you submit. |
 | `AGENTS.md`, `CLAUDE.md` | Instructions for AI assistants (Claude, Cursor, ChatGPT…) when you ask one to edit the game. |
@@ -71,6 +75,8 @@ Double-clicking `index.html` also plays the game, without the SDK events.
 
 - Edit `game.js`: drawing, scoring, round length. Rename it in `index.html`.
 - **Keep the four SDK calls**: `G9K.loading(pct)` while loading, `G9K.ready()` when the first screen is playable, `G9K.roundStart()` when a round starts, `G9K.roundEnd(score)` when it ends. Exactly one start and one end per round; the score is a whole number.
+- If your game teaches something, write it in `g9k-notes.json` (Vietnamese and English, with a source) and call `G9K.learn('note-id')` when the player has just met it. Check the file at [game9k.com/en/playground/test-game#study-notes](https://game9k.com/en/playground/test-game#study-notes). Players see the words once Game9K has approved them. If your game teaches nothing, delete the file and that call.
+- Players come back to the level they were on: call `G9K.load()` once before the start, and `G9K.save(state, { progress })` after a level, on a pause and when the page is hidden. `state` is JSON up to 32 KB that only your game gets back; keep names and personal data out of it. Game9K keeps it with the player's account and never ranks by it. For a "Start over" button call `G9K.save(fresh, { restart: true })`. For long rounds add `round: ['board']` to `load()`: the keys of the unfinished round, so a challenge always starts a new one. Add `show: function (s) { return { level: s.level, score: s.score }; }` and the game is listed under "Unfinished games" with its level and score.
 - Keep every picture, sound and font in the game folder. No CDN, no ads, no tracking.
 - Follow `CHECKLIST.md`.
 

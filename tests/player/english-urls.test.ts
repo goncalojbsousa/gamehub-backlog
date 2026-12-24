@@ -36,7 +36,7 @@ const APPROVED = new Set(
     garage items base backpack strap beanie scarf blue boot decal builder hat chute classic paint dish engines filter
     foil frame part goggles headband heat shield helmet hull lamp legs rock nose parka rings shelf sunglasses sunset
     sunshade trophy blossom back build
-    inside lid logbook voyage microscope firsts station car room map beam broken bay clutter lights orrery pennants radio records telescope window workbench
+    inside lid logbook notebook coach voyage microscope firsts station car room map beam broken bay clutter lights orrery pennants radio records telescope window workbench
     moments moment composer open mute mutes reports
     logs reviews stats users has statuses by ids rating status remove initial data delete count ban unban username
     complete current role unlink
@@ -44,16 +44,25 @@ const APPROVED = new Set(
     devlogs notify notices
     courier display text latin vietnamese licenses fonts index
     carbon
+    light city
     taxi head top
     engine
     runner sound
-    river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule forest reveal grid animal shapes word words news page
+    winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
+    pin coast ground fine places
     pea garden scene
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
-    idea ideas tag tags tap taps note notes`.split(/\s+/).filter(Boolean),
+    command car blocks computing
+    bridge
+    two players
+    fair slice sheet
+    hall songs synth
+    english hunt speech voice kitchen classroom market bedroom beach park scenes lines
+    idea ideas tag tags tap taps note notes
+    notebook coach saves`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

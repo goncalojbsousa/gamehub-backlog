@@ -139,7 +139,7 @@
 
     // ─── Rounds ───
     function start(mode, organ) {
-        s = P.create(mode, organ); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; hurt = cheer = nudge = 0; closeVeil(); kept.plays++; save(); inRound = true; G9K.roundStart(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); dress(); tip(touch ? 'move' : 'keys', 4.2);
+        s = P.create(mode, organ); demo = false; running = true; paused = false; told = {}; bits = []; keys = {}; hurt = cheer = nudge = 0; closeVeil(); kept.plays++; save(); inRound = true; G9K.together(mode !== 'solo'); G9K.roundStart(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); dress(); tip(touch ? 'move' : 'keys', 4.2);
     }
     function meet() { Object.keys(s.met).forEach(function (g) { if (X.GERMS[g]) kept.met[g] = 1; }); }
     function organSafe(e) { paused = true; cheer = 1.4; FX.sound('win'); FX.confetti(); meet(); if (s.mode === 'solo') kept.far = Math.max(kept.far, Math.min(LAST, s.organ + 1)); save(); if (s.organ === LAST) { P.next(s); setTimeout(function () { finish(true); }, 1300); } else setTimeout(function () { organCard(e); }, 1000); }

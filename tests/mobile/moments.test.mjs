@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, PHONES, launch } from './helpers.mjs';
+import { uncaught } from './lib/nav-cut.mjs';
 
 const SHOTS = process.env.MOMENT_SHOTS || '';
 const TILE = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#0ea5e9"/></svg>';
@@ -89,13 +90,6 @@ async function setup(browser, viewport, options = {}) {
     return { page, context, errors, posts };
 }
 
-/**
- * WebKit reports a request cut short by page.goto (this test moves between pages) as "… due to
- * access control checks", although the app catches it; mobile.test.mjs filters the same way.
- */
-const cutByNavigation = /localhost:\d+\/api\/\S+ due to access control checks/;
-const uncaught = (errors) => errors.filter((m) => !cutByNavigation.test(m));
-
 /** Sideways overflow and buttons under 24×24 inside one layer. */
 async function fits(page, selector) {
     return page.evaluate((sel) => {
@@ -118,7 +112,8 @@ async function endRound(page) {
         if (!frame) await page.waitForTimeout(250);
     }
     assert.ok(frame, 'the game frame loaded');
-    await frame.waitForFunction(() => window.G9K && window.G9K.scene, null, { timeout: 15_000 });
+    // The whole page of the game, not only g9k.js: merge-2048.js runs after it and registers its own scene over ours.
+    await frame.waitForFunction(() => document.readyState === 'complete' && window.G9K && window.G9K.scene, null, { timeout: 15_000 });
     await frame.evaluate(() => {
         window.G9K.scene(() => ({ g: [2, 4, 8, 16, 0, 32, 64, 128, 0, 0, 256, 512, 2, 0, 1024, 2048] }));
         window.parent.postMessage({ type: 'g9k:round_start' }, '*');

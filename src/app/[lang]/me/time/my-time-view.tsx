@@ -16,7 +16,8 @@ import { vnDay } from '@/src/lib/player/ids';
 import { DAY_LIMIT_MS, GAME_LIMIT_MS, isMinor, pickerYears } from '@/src/lib/player/age';
 import { DayGoal, useDayGoal } from './day-goal';
 import Link from '@/src/components/locale-link';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
 import { QUICK_GAME } from '@/src/data/own-game-picks';
 import { gameTitle } from '@/src/data/playcombo';
 import { safeReturnPath } from '@/src/lib/auth/safeReturnPath';
@@ -38,7 +39,8 @@ function lastDays(n: number): string[] {
     return out;
 }
 
-export function MyTimeView() {
+/** `quick`: QUICK_GAME, from the server (ownGameCards). */
+export function MyTimeView({ quick }: { quick: OwnGameCard | undefined }) {
     const { t, locale } = useLanguage();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -129,7 +131,7 @@ export function MyTimeView() {
                         <p className="mt-4 text-sm text-color_text_sec">{t('time.none')}</p>
                         {/* S13 · A short round to start the day's count. */}
                         <Link href={playPath(QUICK_GAME)} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-color_accent hover:underline">
-                            ▶ {t('s13.play', { game: gameTitle(ownGames.find((g) => g.id === QUICK_GAME) ?? { id: QUICK_GAME, title: '' }, t) })}
+                            ▶ {t('s13.play', { game: gameTitle(quick ?? { id: QUICK_GAME, title: '' }, t) })}
                         </Link>
                     </>
                 ) : null}

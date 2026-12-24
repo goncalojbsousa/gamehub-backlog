@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { playPath } from '@/src/data/own-games';
+import { localePath } from '@/src/lib/i18n/locale-path';
+import { langParam } from '@/src/lib/seo/meta';
 import { pickSome } from '@/src/lib/catalog/random-pool';
 import { loadRandomPool } from '@/src/lib/catalog/random-source';
 
@@ -12,10 +14,11 @@ import { loadRandomPool } from '@/src/lib/catalog/random-source';
  */
 export const dynamic = 'force-dynamic';
 
-export async function GET(request: NextRequest) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ lang: string }> }) {
     const not = request.nextUrl.searchParams.get('not');
     const category = request.nextUrl.searchParams.get('category');
     const [pick] = pickSome(await loadRandomPool({ category, not }), 1);
-    const target = pick ? playPath(pick.id) : '/play';
+    // Stay in the page's language (doc 52).
+    const target = localePath(pick ? playPath(pick.id) : '/play', langParam(await params));
     return NextResponse.redirect(new URL(target, request.url), { status: 307, headers: { 'Cache-Control': 'no-store' } });
 }

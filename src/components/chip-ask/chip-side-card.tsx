@@ -9,6 +9,7 @@
 
 import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
+import { localePath } from '@/src/lib/i18n/locale-path';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { goalRatio, useDaily } from '@/src/components/daily/use-daily';
@@ -18,7 +19,7 @@ import { StageDisc } from '@/src/components/journey/hub/stage-disc';
 import { STAGE_COUNT } from '@/src/lib/journey/stages';
 import { levelProgress, levelTitleKey } from '@/src/lib/gamification/rules';
 import { gameTitle } from '@/src/data/playcombo';
-import { playPath } from '@/src/data/own-games';
+import { playPath } from '@/src/data/play-path';
 import type { TranslationKey } from '@/src/constants/translations';
 import { ChipSideFrame } from './chip-side-frame';
 import { useChipAskCopy } from './copy';
@@ -26,7 +27,7 @@ import { useChipAskCopy } from './copy';
 const FOCUS = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-color_accent';
 
 export function ChipSideCard() {
-    const { t } = useLanguage();
+    const { t, locale } = useLanguage();
     const c = useChipAskCopy();
     const player = useOptionalPlayer();
     const identity = player?.identity ?? null;
@@ -80,14 +81,14 @@ export function ChipSideCard() {
                                 </span>
                             ) : null}
                         </div>
-                        <Link href={playPath(game.id)} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props: { gameSlug: game.id, where: 'games' } })} className={button}>
+                        <Link href={`${playPath(game.id)}?daily=1`} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props: { gameSlug: game.id, where: 'games' } })} className={button}>
                             {t('daily.play')}
                         </Link>
                     </>
                 ) : data || failed ? (
                     // No challenge today, or no answer: still a way into a game. A plain <a>: a new game on each visit, no prefetch.
                     // eslint-disable-next-line @next/next/no-html-link-for-pages -- see above
-                    <a href="/play/random" className={button}>
+                    <a href={localePath('/play/random', locale)} className={button}>
                         <span aria-hidden="true">🎲 </span>
                         {t('play.random')}
                     </a>
