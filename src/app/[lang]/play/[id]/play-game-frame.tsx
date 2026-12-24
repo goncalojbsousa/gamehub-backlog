@@ -331,7 +331,7 @@ export default function PlayGameFrame({ game, own, ownControls = null, suggestio
     }, [game.id, identity]);
     // P0: allow-same-origin only where it cannot reach Game9K's own origin (src/lib/player/sandbox.ts).
     const sandbox = useMemo(() => frameSandbox(game.url, typeof window === 'undefined' ? '' : window.location.origin, own), [game.url, own]);
-    const session = usePlaySession(game.id, game.url, frameRef, sandbox.opaque);
+    const session = usePlaySession(game.id, game.url, frameRef, sandbox.opaque, own);
     const { frameStarted } = session;
     const trackRef = useRef(session.track);
     trackRef.current = session.track;

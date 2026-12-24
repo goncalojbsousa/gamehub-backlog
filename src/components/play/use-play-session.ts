@@ -22,6 +22,7 @@ import {
     PlayClock,
     estimateXp,
     gameOrigin,
+    mayAskChip,
     parseSdkMessage,
     rememberAsked,
     reviewPromptDue,
@@ -31,6 +32,7 @@ import {
 import { NOTE_LIMITS } from '@/src/lib/learn/standard';
 import type { SaveLink, SaveMessage, SaveSide } from '@/src/lib/saves/link';
 import type { ActiveIdentity } from '@/src/lib/player/types';
+import type { ResultStat } from '@/src/lib/player/result-stats';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
@@ -71,7 +73,7 @@ export interface PlaySession {
     loadingPct: number | null;
     /** P0: the game called G9K.ready() in the current frame. */
     gameReady: boolean;
-    finishRound: (score: number | null) => Promise<void>;
+    finishRound: (score: number | null, stats?: ResultStat[]) => Promise<void>;
     closeResult: () => void;
     dismissSavePrompt: () => Promise<void>;
     acceptSavePrompt: () => void;
@@ -111,9 +113,9 @@ function keepProgress() {
 /**
  * `opaqueFrame`: the frame is sandboxed without allow-same-origin, so its
  * messages come from the origin "null"; they are still only taken from our
- * own frame window.
+ * own frame window. `own`: one of Game9K's own games, the only ones that may ask what Chip wears.
  */
-export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false): PlaySession {
+export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false, own = false): PlaySession {
     const player = useOptionalPlayer();
     const record = player?.record;
     const identityKind = player?.identity?.kind ?? null;
@@ -213,7 +215,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     }, [gameSlug, record, writePlayTime, frameRef]);
 
     const finishRound = useCallback<PlaySession['finishRound']>(
-        async (score) => {
+        async (score, stats) => {
             if (!record || resultOpen.current) return;
             resultOpen.current = true;
             setManual(false);
@@ -264,6 +266,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 // A first round of 0 points is no record to cheer (tester report 2026-12).
                 personalBest: score !== null && r.personalBest && !(scoreOrder === 'DESC' && score === 0 && r.previousBest === null),
                 xp,
+                // Shown on this card and nowhere else: `record` above never sees them (doc 138).
+                ...(stats?.length ? { stats } : {}),
             });
             track('result_card_view', { gameSlug, isBest: beatPreviousBest });
 
@@ -366,6 +370,16 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void import('@/src/lib/learn/device').then((m) => m.keepNote(p, gameSlug, msg.id)).catch(() => learnt.current.delete(key));
                 return;
             }
+            if (msg.type === 'chip') {
+                // "Chip của bạn trong game" (doc 138): item ids and colours, read from this device, to our own frame only.
+                const pageOrigin = window.location.origin;
+                if (!frameWindow || !mayAskChip({ own, opaque: opaqueFrame, gameUrl, eventOrigin: event.origin, pageOrigin })) return;
+                void Promise.all([import('@/src/lib/chip-items/for-game'), keeper.current?.identity ?? new Promise<ActiveIdentity>((go) => waiting.current.push(go))])
+                    .then(([m, id]) => m.readChipLook(id.playerId))
+                    .then((look) => frameWindow.postMessage({ type: 'g9k:chip_look', items: look.items, colors: look.colors }, pageOrigin))
+                    .catch(() => undefined); // no answer: the game keeps the default Chip
+                return;
+            }
             if (msg.type === 'load' || msg.type === 'save' || msg.type === 'restore') return onSave(msg);
             if (msg.type === 'round_kept') return setRoundKept(freshReason(window.location.search));
             if (msg.type === 'loading') {
@@ -397,7 +411,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 resultOpen.current = false;
                 void record?.({ kind: 'play', type: 'ROUND_START', gameSlug });
             } else {
-                void finishRound(msg.score);
+                void finishRound(msg.score, msg.stats);
             }
         };
         window.addEventListener('message', onMessage);
@@ -409,7 +423,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             window.removeEventListener('pagehide', onLeave);
             onLeave();
         };
-    }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame]);
+    }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame, own]);
 
     const frameStarted = useCallback(() => {
         frameAt.current = Date.now();

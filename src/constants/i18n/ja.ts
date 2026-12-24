@@ -6816,6 +6816,26 @@ const ja: Catalogue = {
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
     "owngame.g9k-rice-breeder.title":
         "Chip の稲の品種づくり",
+    "result.stat.time":
+        "タイム",
+    "result.stat.steps":
+        "歩数",
+    "result.stat.moves":
+        "手数",
+    "result.stat.cells":
+        "進んだマス",
+    "result.stat.distance":
+        "距離",
+    "result.stat.level":
+        "レベル",
+    "result.stat.combo":
+        "最長コンボ",
+    "result.stat.collected":
+        "集めた数",
+    "result.stat.placed":
+        "置いた数",
+    "result.stat.cleared":
+        "消した数",
 };
 
 export default ja;

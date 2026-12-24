@@ -6816,6 +6816,26 @@ const ru: Catalogue = {
         "Не смотри прямо на Солнце. Нужны очки ISO 12312-2 или изображение на бумаге через маленькое отверстие. Солнечные очки небезопасны.",
     "owngame.g9k-rice-breeder.title":
         "Chip выводит сорта риса",
+    "result.stat.time":
+        "Время",
+    "result.stat.steps":
+        "Шаги",
+    "result.stat.moves":
+        "Ходы",
+    "result.stat.cells":
+        "Пройдено клеток",
+    "result.stat.distance":
+        "Расстояние",
+    "result.stat.level":
+        "Уровень",
+    "result.stat.combo":
+        "Самая длинная серия",
+    "result.stat.collected":
+        "Собрано",
+    "result.stat.placed":
+        "Поставлено",
+    "result.stat.cleared":
+        "Убрано",
 };
 
 export default ru;

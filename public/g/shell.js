@@ -79,6 +79,7 @@
      * round; call round.end(score) once when it is over.
      * round.end(score, { shown, text, heading }) changes the end cover: shown is
      * the score as written (a time such as "1:23"), text the line under it.
+     * stats: see roundEnd() in g9k.js.
      * round.end() with no number ends the round without a score (a lost round
      * of a game where a lower time is better must not become a record).
      * round.end(undefined, { silent: true }) shows the end cover but tells Game9K
@@ -134,7 +135,7 @@
                 var o = opts || {}, has = typeof score === 'number' && isFinite(score);
                 show(o.heading || T('Hết lượt', 'Round over'), has ? (o.shown || num(score)) : null,
                     o.text || (has ? T('Điểm lượt này', 'Your score this round') : T('Lượt này không tính điểm.', 'No score this round.')), T('Chơi lại', 'Play again'));
-                if (!o.silent) { reported = false; G9K.roundEnd(has ? score : undefined); }
+                if (!o.silent) { reported = false; G9K.roundEnd(has ? score : undefined, o.stats && { stats: o.stats }); }
                 if (chip) Chip('hide');
                 if (chip && chip.result !== false && o.chip !== false) {
                     var mine = view;

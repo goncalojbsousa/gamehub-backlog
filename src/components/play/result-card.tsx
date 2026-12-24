@@ -22,6 +22,7 @@ import { useEffect, useRef, useState } from 'react';
 import { isBigResult, resultLine, shownBest, topPercent } from '@/src/components/play/play-extras';
 import { useLanguage } from '@/src/context/languageContext';
 import { earlyStep, type NextStepGame, type TimeFacts } from '@/src/lib/chip/next-step';
+import { statText, type ResultStat } from '@/src/lib/player/result-stats';
 import { PinButton } from '@/src/components/play/pin-button';
 import { GroupContribution } from '@/src/components/group/group-contribution';
 import { GuestAgeAsk } from '@/src/components/age/guest-age-ask';
@@ -53,6 +54,8 @@ export interface RoundResult {
     previousBest: number | null;
     personalBest: boolean;
     xp: number;
+    /** Up to three numbers the game sent with the round (doc 138): shown here, kept nowhere. */
+    stats?: readonly ResultStat[];
 }
 
 interface ResultCardProps {
@@ -145,6 +148,18 @@ export function ResultCard(props: ResultCardProps) {
     // Chip says "N points to the record" itself; the card does not say it twice.
     const shownLine = early?.kind === 'record' && line?.kind === 'toBest' ? null : line;
 
+    // The round in numbers (doc 138): plain facts, never a grade, a colour for good or bad, or a record (P8).
+    const stats = result.stats?.length ? (
+        <dl data-testid="result-stats" className="col-span-2 flex gap-2">
+            {result.stats.map((s) => (
+                <div key={s.key} className="flex min-w-0 flex-1 flex-col-reverse justify-end rounded-xl border border-border_detail px-1 py-1.5 text-center">
+                    <dt className="break-words text-sm leading-tight text-color_text_sec">{t(`result.stat.${s.key}`)}</dt>
+                    <dd className="text-base font-semibold tabular-nums text-color_text">{statText(s, locale)}</dd>
+                </div>
+            ))}
+        </dl>
+    ) : null;
+
     return (
         <>
         <div
@@ -200,6 +215,7 @@ export function ResultCard(props: ResultCardProps) {
                                 {shownBest(result.best, props.lowerIsBetter) !== null ? fmt(result.best as number) : '—'}
                             </p>
                         </div>
+                        {stats}
                         {shownLine ? (
                             <p
                                 data-testid="result-line"
@@ -238,6 +254,7 @@ export function ResultCard(props: ResultCardProps) {
                 ) : (
                     <p className={`${big ? 'mt-5 p-4' : 'mt-3 px-3 py-2'} rounded-xl bg-color_sec text-sm text-color_text_sec`}>{t('result.noScore')}</p>
                 )}
+                {result.score === null && stats ? <div className="mt-2">{stats}</div> : null}
 
                 {props.challengeLine ? (
                     <p

@@ -89,7 +89,7 @@ test('every game reports its rounds through g9k.js', () => {
     assert.deepEqual([...read('public/g/bubble-pop.html').matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]), ['/g/g9k.js']);
     const shell = read('public/g/shell.js');
     assert.match(shell, /G9K\.roundStart\(\);/);
-    assert.match(shell, /G9K\.roundEnd\(has \? score : undefined\);/);
+    assert.match(shell, /G9K\.roundEnd\(has \? score : undefined, o\.stats && \{ stats: o\.stats \}\);/);
 });
 
 test('games scored by time send no score for a lost round', () => {

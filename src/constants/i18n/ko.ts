@@ -6816,6 +6816,26 @@ const ko: Catalogue = {
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
     "owngame.g9k-rice-breeder.title":
         "Chip의 벼 품종 만들기",
+    "result.stat.time":
+        "시간",
+    "result.stat.steps":
+        "걸음 수",
+    "result.stat.moves":
+        "이동 횟수",
+    "result.stat.cells":
+        "지나온 칸",
+    "result.stat.distance":
+        "거리",
+    "result.stat.level":
+        "레벨",
+    "result.stat.combo":
+        "최장 콤보",
+    "result.stat.collected":
+        "모은 개수",
+    "result.stat.placed":
+        "놓은 개수",
+    "result.stat.cleared":
+        "없앤 개수",
 };
 
 export default ko;

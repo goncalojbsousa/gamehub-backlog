@@ -6816,6 +6816,26 @@ const es: Catalogue = {
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
+    "result.stat.time":
+        "Tiempo",
+    "result.stat.steps":
+        "Pasos",
+    "result.stat.moves":
+        "Movimientos",
+    "result.stat.cells":
+        "Casillas recorridas",
+    "result.stat.distance":
+        "Distancia",
+    "result.stat.level":
+        "Nivel",
+    "result.stat.combo":
+        "Cadena más larga",
+    "result.stat.collected":
+        "Recogidos",
+    "result.stat.placed":
+        "Colocados",
+    "result.stat.cleared":
+        "Despejados",
 };
 
 export default es;

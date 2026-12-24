@@ -13,6 +13,7 @@ import { MAX_PLAY_TIME_CHUNK_MS } from './limits';
 import { CONTINUOUS_RESET_MS } from './age';
 import { NOTE_ID_RE } from '@/src/lib/learn/standard';
 import { goodProgress, goodState } from '@/src/lib/saves/rules';
+import { readStats, type ResultStat } from './result-stats';
 
 // ─── Play time ───────────────────────────────────────────────────────────────
 
@@ -98,7 +99,10 @@ export class PlayClock {
 
 export type SdkMessage =
     | { type: 'round_start' }
-    | { type: 'round_end'; score: number | null }
+    /** `stats`: up to three numbers for the result card only (docs/nghiep-vu/138); absent when the game sends none. */
+    | { type: 'round_end'; score: number | null; stats?: ResultStat[] }
+    /** "Chip của bạn trong game": an own game asks what Chip wears. Answered only when mayAskChip() says so. */
+    | { type: 'chip' }
     /** S11 · A co-op room was joined (Xe ủi tuyết): which network path it took, to measure P2P vs Supabase. */
     | { type: 'coop'; via: CoopVia; players: number }
     /** P0 · SDK 3: loading progress, ready to play, and the class name of an uncaught error. */
@@ -148,8 +152,10 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         const raw = (data as { score?: unknown }).score;
         const score =
             typeof raw === 'number' && Number.isSafeInteger(raw) && Math.abs(raw) <= MAX_SCORE ? raw : null;
-        return { type: 'round_end', score };
+        const stats = readStats((data as { stats?: unknown }).stats);
+        return stats.length ? { type: 'round_end', score, stats } : { type: 'round_end', score };
     }
+    if (type === 'g9k:chip') return { type: 'chip' };
     if (type === 'g9k:ready') return { type: 'ready' };
     if (type === 'g9k:loading') {
         const pct = (data as { pct?: unknown }).pct;
@@ -185,6 +191,20 @@ export function parseSdkMessage(data: unknown, origin: string, allowedOrigins: r
         return { type: 'coop', via: via as CoopVia, players: n };
     }
     return null;
+}
+
+/**
+ * Who gets an answer to G9K.chip(): one of Game9K's own games, in a frame that keeps this origin,
+ * served from /g/. A partner's game, and a page of ours an outside game points at, get none.
+ */
+export function mayAskChip(frame: { own: boolean; opaque: boolean; gameUrl: string; eventOrigin: string; pageOrigin: string }): boolean {
+    if (!frame.own || frame.opaque || frame.eventOrigin !== frame.pageOrigin) return false;
+    try {
+        const url = new URL(frame.gameUrl, frame.pageOrigin);
+        return url.origin === frame.pageOrigin && url.pathname.startsWith('/g/');
+    } catch {
+        return false;
+    }
 }
 
 // ─── XP estimate for the result card ─────────────────────────────────────────

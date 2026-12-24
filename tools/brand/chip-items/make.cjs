@@ -281,9 +281,11 @@ function build() {
     if (!base.includes(`viewBox="${CHIP_BOX}"`)) throw new Error(`chip-toan-than.svg no longer uses viewBox ${CHIP_BOX}: re-check the accessory positions`);
     files['chip-base.svg'] = base;
 
+    // The layers say their size: a game draws them on a canvas (docs/nghiep-vu/138 B), and older browsers draw nothing without one.
+    const layer = (inner) => svg(CHIP_BOX, inner).replace('>', ' width="196" height="206">');
     for (const [id, a] of Object.entries(ACC)) {
-        files[`${id}.svg`] = svg(CHIP_BOX, a.layer);
-        if (a.strap) files[`${id}-strap.svg`] = svg(CHIP_BOX, a.strap);
+        files[`${id}.svg`] = layer(a.layer);
+        if (a.strap) files[`${id}-strap.svg`] = layer(a.strap);
         files[`${id}-icon.svg`] = svg(a.icon, [...a.layer, ...(a.strap ?? [])]);
     }
     for (const [id, d] of Object.entries(DECAL)) files[`${id}-icon.svg`] = svg('0 0 100 100', d);
