@@ -3,9 +3,12 @@ import { isOwnGame, OWN_GAME_SKILLS } from '@/src/data/own-games';
 import { minAge } from '@/src/data/age-ratings';
 import { cardImageUrl, categoryLabel, gameTitle } from '@/src/data/playcombo';
 import { playHref } from '@/src/components/play/play-extras';
+import { madeByFact } from '@/src/components/made-by/bits';
+import { MADE_BY_COPY } from '@/src/components/made-by/copy';
 import type { TranslationKey } from '@/src/constants/translations';
-import { gameLookup } from '@/src/lib/catalog/studio';
+import { gameLookup, isStudioSlug } from '@/src/lib/catalog/studio';
 import type { ServerT } from '@/src/lib/i18n/server-t';
+import { madeByOf } from '@/src/lib/made-by/server';
 import { ageRatings, hiddenSlugs } from '@/src/lib/shelves/hidden';
 import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { WIKI_COPY } from './copy';
@@ -21,24 +24,20 @@ export interface WikiGame {
     facts: Record<string, string>;
 }
 
-/**
- * "Người làm / có AI" of a game. Another PR brings this label (doc 117, "Hộp thông tin"); until its data is here
- * there is nothing true to show, so the row stays out.
- */
-const creditsOf = (): string | null => null;
-
 /** Games taken down or hidden by an admin are left out: no button to a game that does not open. */
 export async function wikiGames(page: WikiPage, lang: WikiLang, t: ServerT): Promise<WikiGame[]> {
     if (!page.gameIds?.length) return [];
     const [games, hidden, ratings] = await Promise.all([gameLookup(), hiddenSlugs(), ageRatings()]);
     const words = WIKI_COPY[lang].facts;
+    // Doc 115 · "Ai làm game này", as on the game's own page. Only a game page shows it, for its first game.
+    const first = page.category === 'games' ? page.gameIds[0] : null;
+    const madeBy = first ? madeByFact(await madeByOf(first), MADE_BY_COPY[lang], lang, isOwnGame(first) ? 'own' : isStudioSlug(first) ? 'studio' : null) : null;
     return page.gameIds.flatMap((id) => {
         const game = games.get(id);
         if (!game || hidden.includes(id)) return [];
         const age = minAge(game, ratings[id]);
         const skills = (OWN_GAME_SKILLS[id] ?? CATEGORY_SKILLS[game.category] ?? []).filter((s): s is string => Boolean(s));
         const maker = isOwnGame(id) ? 'Game9K' : game.studio;
-        const credits = creditsOf();
         return [
             {
                 id,
@@ -51,7 +50,7 @@ export async function wikiGames(page: WikiPage, lang: WikiLang, t: ServerT): Pro
                     [words.age]: age ? words.fromAge(age) : words.allAges,
                     ...(skills.length ? { [words.skills]: skills.map((s) => t(`skill.${s}` as TranslationKey)).join(', ') } : {}),
                     ...(maker ? { [words.maker]: maker } : {}),
-                    ...(credits ? { [words.credits]: credits } : {}),
+                    ...(madeBy && id === first ? { [MADE_BY_COPY[lang].title]: madeBy } : {}),
                 },
             },
         ];
