@@ -1,387 +1,468 @@
-# 138 · API chỉ đọc: app ngoài hiện XP và Chip của người chơi
+# 138 · Connector Game9K cho Claude: chỉ đọc XP và Chip của người chơi
 
-Ngày: 24/12/2026. Trạng thái: chủ dự án **đã đồng ý hướng đi** (24/12/2026, phiên điều phối chuyển lời). Bản thiết kế này **chờ duyệt**. Chưa có mã, chưa có migration, chưa đụng Supabase.
+Ngày: 24/12/2026. Chỉ là thiết kế: **chưa có mã, chưa có migration, chưa đụng Supabase**. Tên tệp giữ từ bản đầu, khi việc này còn là một API REST.
 
-**Ý chính:** chủ dự án có một app riêng nằm ngoài Game9K, muốn hiện XP và Chip của người chơi. Người chơi tự tạo một mã liên kết trên Game9K và đưa cho app. Từ đó app chỉ **đọc** được bốn thứ: XP, cấp bậc, huy hiệu, đồ Chip đang mặc. Người chơi ngắt lúc nào cũng được, một chạm.
+**Đã quyết (chủ dự án, 24/12/2026, phiên điều phối chuyển lời)**
 
-Cần chủ dự án trả lời mục 11 trước khi viết mã.
+- Làm đường **chỉ đọc**, người chơi tự đồng ý, không có đường ghi XP từ ngoài.
+- Nguyên văn: "mở connector Game9K cho mọi người chơi từ 18 tuổi". Tức là mọi tài khoản Game9K từ 18 tuổi, không chỉ chủ dự án.
+
+**Chờ duyệt:** cách làm ở dưới, SQL nháp, và các câu ở mục 14.
+
+**Ý chính:** app ngoài là một widget màn hình chính của Claude trên Android, tên "Gom XP Game9K". Widget của Claude đọc dữ liệu riêng của người dùng qua **connector**, nên Game9K cần một **máy chủ MCP từ xa, chỉ đọc**. Người chơi thêm connector vào Claude, đăng nhập Game9K, bấm đồng ý. Từ đó Claude và widget đọc được XP hôm nay, cấp bậc và đồ Chip đang mặc. Ngắt lúc nào cũng được, một chạm.
 
 ## 1. Mục tiêu và ngoài phạm vi
 
 **Mục tiêu**
 
-- Người chơi thấy XP, cấp bậc, huy hiệu và Chip của mình trong app của chủ dự án.
-- Người chơi biết rõ app nào đang đọc gì, và tự ngắt được.
-- App không biết người chơi là ai: không tên, email, ảnh, năm sinh, tên người dùng hay mã người chơi.
+- Widget hiện đúng số thật: thử thách ngày đã xong chưa, đã nhận bao nhiêu lượt XP trong trần của từng loại.
+- Người chơi biết rõ Claude đọc gì và tự ngắt được.
+- Không gửi tên, email, ảnh, năm sinh, tên người dùng hay mã người chơi.
 
-**Ngoài phạm vi, không làm**
+**Không làm**
 
 | Không làm | Vì sao |
 | --- | --- |
-| **API ghi XP từ ngoài** | XP chỉ do máy chủ Game9K tính, từ hoạt động trên Game9K. Mở đường ghi là mở đường gian lận |
-| **MCP cho dữ liệu người chơi** | MCP, nếu có, chỉ để trợ lý AI đọc dữ liệu công khai |
+| **Công cụ ghi XP, hay bất kỳ công cụ ghi nào** | XP chỉ do máy chủ Game9K tính từ hoạt động trên Game9K. Mở đường ghi là mở đường gian lận |
 | **Đưa gì vào game** | Không đụng `public/g/`, `g9k.js` hay khung game |
-| **Đổi luật vật phẩm** | Luật ở [tài liệu 44](44-he-vat-pham-chip.md) mục 2 giữ nguyên: đồ của Chip chỉ để trang trí, không bán, không đổi, không may rủi. App ngoài không tặng, không mở khoá được món nào |
-| Lịch sử chơi, giờ chơi, chuỗi ngày, điểm, nhóm, gia đình, bản lưu | App không cần để hiện XP và Chip. Giờ chơi và lịch sử chơi còn có thể là dữ liệu nhạy cảm ([tài liệu 47](47-luat-du-lieu-ca-nhan-2026.md), K8) |
-| Báo ngay cho app khi XP đổi (webhook) | Để sau, nếu cần |
+| **Đổi luật vật phẩm** | Luật ở [tài liệu 44](44-he-vat-pham-chip.md) mục 2 giữ nguyên: đồ Chip chỉ để trang trí, không bán, không đổi, không may rủi |
+| Lịch sử chơi, tên game đã chơi, giờ chơi, chuỗi ngày, điểm, nhóm, gia đình, bản lưu | Widget không cần. Giờ chơi và lịch sử chơi còn có thể là dữ liệu nhạy cảm ([tài liệu 47](47-luat-du-lieu-ca-nhan-2026.md), K8) |
+| Huy hiệu | Widget không hiện. Thêm sau được, khi đó người chơi phải đồng ý lại |
+| API REST công khai | Không ai cần lúc này, mở thêm chỉ thêm chỗ phải canh (mục 6.5) |
 
-## 2. Đang có gì trong mã (đọc ngày 24/12/2026)
+**Đổi so với hướng ban đầu:** trước đó đã chốt "không MCP cho dữ liệu người chơi". Lời mới của chủ dự án thay phần này, với ba giới hạn: chỉ đọc, chỉ dữ liệu của chính người đăng nhập, chỉ từ 18 tuổi.
+
+## 2. Đang có gì trong mã
 
 | Phần | Hiện trạng | Ảnh hưởng |
 | --- | --- | --- |
-| XP | `PlayerProgress.totalXp`, đọc qua `progressSnapshot()` | Dùng lại |
-| Cấp bậc | 9 bậc, `LEVEL_FLOORS` và `levelProgress()` trong `src/lib/gamification/rules.ts`; tên bậc `level.title.1`–`9` có đủ 12 ngôn ngữ | Dùng lại |
-| Huy hiệu | Tính lại mỗi lần đọc: `badgeStats()` rồi `computeDataBadges()` | Dùng lại, chỉ trả bậc, không trả con số phía sau |
-| Đồ đang mặc | Lưu trong IndexedDB của máy. Mỗi lần đổi, máy gửi một sự kiện `chip_loadout`, nằm ở `TrackEvent`. **Chưa có mã nào đọc nó ở máy chủ** | Phải viết phần đọc (mục 6.3) |
-| Màu Chip | Trên `main` có bốn lớp sơn (`paint-*`), là một ô của bộ đồ. Tô 16 màu theo vùng ở PR #450 (tài liệu 139), chưa gộp | Bản đầu trả lớp sơn; màu tô thêm sau |
-| Xác thực | Khách dùng khoá của máy, tài khoản dùng cookie phiên. **Chưa có token cho bên ngoài** | Phải làm mới. Bảng `ApiToken` có sẵn dùng cho việc khác, không dùng lại |
-| Trang của tôi | Có `/me/skills`, `/me/time`, `/me/notebook`… nhưng không có trang `/me` | Đặt ở `/me/apps`, dẫn từ Cài đặt |
-| Tài liệu API | `/api/docs/openapi.json` trả về `src/lib/swagger.json`. Phần giới thiệu đang ghi "no API keys and no bearer tokens" | Phải sửa câu này (mục 6.6) |
+| XP từng loại | Sổ `XpLedgerEntry`. Hàm `ingest_events` ghi: thử game mới 5 XP (5 lần mỗi ngày), xong ván 2 XP (20 lần), phá kỷ lục 5 XP (5 lần), thử thách ngày 20 XP (1 lần). Khớp `XP_RULES` | Đếm dòng của hôm nay theo loại. Đã có chỉ mục `idx_xp_ledger_player_event_day` |
+| "Hôm nay" | Cột `utcDay` mang **ngày Việt Nam** với bốn loại trên, nhưng mang ngày UTC với sự kiện cũ (đánh giá, đổi trạng thái game) | Chỉ cộng bốn loại trên, không cộng cả ngày |
+| Thử thách ngày | `PlayerDay.challengeDoneAt` | Dùng lại `progressSnapshot()` |
+| Cấp bậc | 9 bậc, `levelProgress()` trong `src/lib/gamification/rules.ts`; tên bậc đủ 12 ngôn ngữ | Dùng lại |
+| Đồ Chip đang mặc | Nằm trong IndexedDB của máy. Mỗi lần đổi, máy gửi sự kiện `chip_loadout` vào `TrackEvent`. **Chưa có mã nào đọc nó ở máy chủ** | Phải viết phần đọc (mục 6.4) |
+| Màu Chip | Trên `main` có bốn lớp sơn (`paint-*`). Tô 16 màu theo vùng ở PR #450 (tài liệu 139), chưa gộp | Bản đầu trả lớp sơn; màu tô thêm sau |
+| Máy chủ OAuth | **Chưa có.** Auth.js giúp người chơi đăng nhập *vào* Game9K, không cấp token cho bên ngoài | Phần việc lớn nhất |
+| Trang của tôi | Có `/me/skills`, `/me/time`… nhưng không có trang `/me` | Đặt ở `/me/connections`, dẫn từ Cài đặt |
 
 Hai điều cần nói thẳng:
 
-- **XP không chỉ đến từ lượt chơi.** Phần lớn đến từ chơi game (thử game mới, xong ván, phá kỷ lục, thử thách ngày, mốc chuỗi). Viết đánh giá và đổi trạng thái game cũng có XP. Điểm chung là máy chủ Game9K tính và có trần.
-- **XP không chống gian lận tuyệt đối.** [Tài liệu 115](115-chong-gian-lan-diem.md) mục 4 ghi rõ người biết lập trình vẫn gửi giả được lượt chơi có vẻ hợp lý. Vì vậy app **không được dùng XP để đổi tiền, quà hay quyền lợi có giá trị**. Điều này cũng theo luật A2 và A3.
+- **XP không chỉ đến từ lượt chơi.** Mốc chuỗi ngày, viết đánh giá và đổi trạng thái game cũng có XP. Tổng XP vì thế có thể tăng nhiều hơn bốn ô trên widget.
+- **XP không chống gian lận tuyệt đối** ([tài liệu 115](115-chong-gian-lan-diem.md) mục 4). Connector không được dùng để đổi XP lấy tiền hay quà, đúng luật A2 và A3.
 
-## 3. Luồng đồng ý
+## 3. Claude yêu cầu gì
 
-### 3.1 Liên kết
+Đọc ngày 24/12/2026. Số trong ngoặc là nguồn ở mục 15.
 
-1. Trong app, người chơi bấm "Liên kết Game9K". App mở `https://game9k.com/me/apps?app=<client id>`.
-2. Người chơi đăng nhập Game9K nếu chưa.
-3. Màn đồng ý hiện: tên app, trang web của app, bốn mục app sẽ đọc, những thứ app **không** thấy, liên kết sống bao lâu, cách ngắt. Mỗi mục có một ô riêng, **không ô nào chọn sẵn**.
-4. Người chơi bấm "Tạo mã". Trang hiện mã dạng `ABCD-EFGH` cùng dòng "Chỉ nhập mã này trong app *tên app*. Đừng gửi cho ai."
-5. Người chơi nhập mã vào app. **Máy chủ** của app gửi mã kèm client id và secret, nhận về một token chỉ đọc.
-6. Trang `/me/apps` hiện app vừa liên kết.
+| Yêu cầu | Chi tiết |
+| --- | --- |
+| Đường kết nối | Streamable HTTP, HTTPS cổng 443. Claude gọi từ máy chủ của Anthropic, **không phải từ điện thoại người dùng** [1][3] |
+| Phiên bản xác thực | Tài liệu của Claude nêu bản 2025-03-26, 2025-06-18 và 2025-11-25 [1] |
+| Khi chưa đăng nhập | Trả `401` kèm `WWW-Authenticate: Bearer resource_metadata="…"`. Trả `200` thì Claude bỏ qua tiêu đề này [2] |
+| Khai báo tài nguyên | Theo RFC 9728. Trường `resource` phải trùng đúng địa chỉ người dùng nhập, kể cả phần đường dẫn. Claude dùng mục đầu tiên trong `authorization_servers` [2] |
+| PKCE | Bắt buộc, `S256`. Metadata phải có `"code_challenge_methods_supported": ["S256"]` [2] |
+| Địa chỉ quay về | Đúng `https://claude.ai/api/mcp/auth_callback` cho web, máy tính và điện thoại [2] |
+| Nhận diện client | Claude chọn **CIMD** (client id là một địa chỉ web) khi metadata có cả `client_id_metadata_document_supported: true` và `none` trong `token_endpoint_auth_methods_supported`. Không có thì chuyển sang đăng ký động (DCR). Người dùng cũng tự nhập client id được [2][3] |
+| Token | Cần refresh token để người dùng không phải đăng nhập lại. Client công khai thì xoay vòng refresh token. Refresh hỏng trả `invalid_grant`. Endpoint token nhận dạng form, trả lời trong 10 giây; refresh trong 30 giây [2] |
+| Tham số `resource` | Claude gửi, theo RFC 8707 [4] |
+| Công cụ | Mỗi công cụ có `title` và `readOnlyHint: true`; tên tối đa 64 ký tự [5] |
+| Gói | Free (một connector tự thêm), Pro, Max, Ultra; Team và Enterprise do chủ tổ chức thêm [3] |
+| Tuổi dùng Claude | Từ 18, hoặc cao hơn nếu luật nơi ở đòi hỏi [7] |
 
-**Mã liên kết**
+**Phía widget** (theo hướng dẫn làm widget Android của Claude, bản đang dùng trong phiên này):
 
-- 8 ký tự từ bảng 32 chữ và số không dễ nhầm, sinh bằng `crypto.randomInt`.
-- Sống **10 phút**, dùng **một lần**. Tạo mã mới thì mã cũ của app đó mất.
-- **Gắn với đúng một app.** App khác nhặt được cũng không đổi được.
-- Không nằm trong URL. Database chỉ giữ SHA-256. Mã chỉ hiện một lần; quên thì tạo mã mới.
+- Một widget dùng được **một** connector, gọi theo **tên người dùng đặt** và tên công cụ. Vì vậy trang hướng dẫn phải ghi rõ: đặt tên đúng là `Game9K`.
+- Mã widget gọi `connector.call("get_xp_today", {…})`. Lệnh `watchTool` là của trang artifact trên web, không phải của widget. Công cụ của Game9K dùng được cho cả hai.
+- Mỗi lần tải tối đa 8 lệnh gọi, mỗi lệnh 15 giây và 256 KB. Vì vậy một công cụ phải trả đủ cả bốn ô.
 
-**Vì sao không làm OAuth đầy đủ ngay:** OAuth tiện hơn (không phải gõ mã) nhưng thêm chuyển hướng, `redirect_uri`, `state`, PKCE, tức thêm chỗ sai. Với một app của chính chủ dự án, mã liên kết là đủ. Bảng ở mục 8 không cản việc thêm OAuth sau.
+**Chưa kiểm chứng được:**
 
-### 3.2 Xem và ngắt
+- Địa chỉ CIMD của claude.ai (tài liệu chỉ ghi địa chỉ của Claude Code). Phải lấy từ lần nối thử đầu tiên.
+- Connector tự thêm có dùng được trong ứng dụng Android và trong widget không. Tài liệu không nói rõ. **Đây là rủi ro lớn nhất, phải thử trước khi làm giao diện** (mục 13).
+- Đặc tả MCP gốc không mở được từ môi trường làm việc này. Theo kết quả tìm kiếm, bản mới 2026-07-28 bỏ phiên làm việc và không khuyến khích DCR nữa; cần đọc lại bản gốc khi viết mã.
 
-Trang `/me/apps`, mỗi app một thẻ:
+## 4. Luồng đồng ý
 
-- tên app, các mục được đọc, ngày liên kết, ngày hết hạn;
-- lần đọc gần nhất và số lần đọc trong 7 ngày;
-- nút **"Ngắt liên kết"**: một chạm, có hiệu lực ngay ở lần đọc kế tiếp. Không hộp hỏi lại, vì liên kết lại rất dễ;
+### 4.1 Nối lần đầu
+
+1. Người chơi thêm connector trong Claude, địa chỉ `https://game9k.com/api/mcp`, rồi bấm kết nối.
+2. Claude mở trang `https://game9k.com/oauth/authorize?…` trong trình duyệt.
+3. Người chơi đăng nhập Game9K nếu chưa.
+4. **Màn đồng ý** hiện:
+   - ai đọc: "Claude, của Anthropic", và tài khoản Game9K đang dùng;
+   - hai mục, mỗi mục một ô, **không ô nào chọn sẵn**;
+   - những thứ không gửi: tên, email, tuổi, game đã chơi, giờ chơi;
+   - "Dữ liệu được gửi tới Anthropic, ở ngoài Việt Nam, và theo điều khoản của tài khoản Claude của bạn";
+   - thời hạn, và cách ngắt.
+5. Bấm **"Đồng ý"** thì quay lại Claude. Bấm "Không" thì Claude nhận `access_denied`.
+6. Claude đổi mã lấy token ở phía máy chủ. Người chơi không phải gõ hay chép mã nào.
+
+Mã OAuth sống **60 giây**, dùng một lần, gắn với đúng client, địa chỉ quay về và PKCE. Phần này thay cho mã liên kết 8 ký tự ở bản đầu: Claude chỉ hỗ trợ OAuth cho việc đăng nhập từng người, và không phải gõ mã thì cũng khó bị lừa đọc mã.
+
+### 4.2 Xem và ngắt
+
+Trang `/me/connections`:
+
+- mỗi kết nối một thẻ: Claude, mục được đọc, ngày nối, ngày hết hạn, lần đọc gần nhất;
+- số lần đọc mỗi ngày trong 7 ngày qua, tính chung cho tài khoản;
+- nút **"Ngắt"**: một chạm, có hiệu lực ngay ở lần đọc kế tiếp;
 - nút "Gia hạn", hiện khi còn dưới 30 ngày.
 
-Liên kết hết hạn sau **180 ngày**, trừ khi người chơi gia hạn. Không tự gia hạn, không thông báo đẩy để nhắc.
+Mỗi tài khoản có tối đa **5 kết nối** sống cùng lúc, ví dụ hai tài khoản Claude. Nối thêm thì kết nối cũ nhất bị ngắt. Kết nối hết hạn sau **180 ngày**, hoặc sau **30 ngày không dùng**. Không thông báo đẩy để nhắc.
 
-Ngắt chỉ chặn các lần đọc sau. Dữ liệu app đã lưu thì app phải tự xoá, nên điều khoản dành cho app buộc xoá (mục 4). Trang ghi rõ điều này, không hứa là Game9K xoá được dữ liệu bên app.
+Gỡ connector trong Claude chưa chắc báo cho Game9K, nên trang hướng dẫn ghi: muốn chắc chắn thì ngắt ở cả hai nơi. Ngắt chỉ chặn các lần đọc sau; thứ đã hiện trong cuộc trò chuyện hay trên widget thì xoá ở phía Claude.
 
-## 4. Đăng ký app
+## 5. Ai được nối
 
-- **Chỉ admin tạo app.** Không có trang đăng ký, không có đơn công khai. Lúc đầu chỉ có app của chủ dự án.
-- Admin nhập tên, trang web `https`, các mục được phép xin. Hệ thống sinh:
-  - `client id`, công khai, dạng `g9k_app_…`;
-  - `client secret`, 32 byte ngẫu nhiên, **hiện một lần**, database chỉ giữ SHA-256.
-- App mới ở trạng thái tắt, admin bật khi đã sẵn sàng. Tắt app là mọi token của app ngừng ngay.
-- Đổi secret: secret cũ còn dùng được 24 giờ để app kịp cập nhật. Khi bị lộ thì chọn "đổi ngay", secret cũ mất liền.
-- Secret chỉ nằm ở **máy chủ của app**, không nằm trong mã web hay gói cài điện thoại. App không có máy chủ thì không dùng được API này.
-
-**App phải cam kết trước khi được bật**
-
-1. Chỉ dùng dữ liệu để hiện cho chính người chơi đó.
-2. Không bán, không chuyển cho bên khác, không dùng cho quảng cáo, không tìm cách biết người chơi là ai.
-3. Không đổi XP, huy hiệu hay đồ của Chip thành tiền, quà, cá cược, crypto hay NFT.
-4. Xoá dữ liệu đã lưu khi token ngừng hoạt động, chậm nhất 7 ngày.
-5. Có chính sách quyền riêng tư công khai.
-
-## 5. Người dưới 18 tuổi
-
-| Người chơi | Liên kết được không |
+| Người chơi | Nối được không |
 | --- | --- |
-| Khách chưa đăng nhập | **Không.** Trang mời đăng nhập |
-| Có tài khoản, chưa khai năm sinh | **Không.** Trang mở ô khai năm sinh sẵn có |
-| Dưới 18 | **Không** (phương án A, đề xuất) |
+| Khách chưa đăng nhập | Không. Trang mời đăng nhập |
+| Có tài khoản, chưa khai năm sinh | Không. Trang mở ô khai năm sinh sẵn có |
+| Dưới 18 | **Không** |
 | Từ 18 | Được |
-| Tài khoản bị khoá | Không, và liên kết đang có ngừng ngay |
+| Tài khoản bị khoá | Không, và kết nối đang có ngừng ngay |
 
-Tuổi theo `isMinor()` hiện có, tính về phía an toàn: người sinh năm 2008 vẫn tính là dưới 18 tới hết năm 2026. Tuổi được kiểm **lúc tạo mã, lúc đổi mã và ở mỗi lần đọc**. Nếu năm sinh được sửa thành dưới 18 thì liên kết ngừng ngay.
+- Tuổi theo `isMinor()` hiện có, tính về phía an toàn: người sinh năm 2008 vẫn tính là dưới 18 tới hết năm 2026.
+- Tuổi được kiểm ở màn đồng ý, lúc đổi mã, lúc làm mới token và **ở mỗi lần đọc**.
+- Người dưới 18 thấy: "Kết nối với Claude dành cho người từ 18 tuổi. XP và Chip của bạn vẫn ở đây." Claude chỉ nhận `access_denied`, không nhận lý do.
+- Phương án "ba mẹ duyệt cho con" **không làm**: người dùng Claude cũng phải từ 18, và cách đồng ý hợp lệ của cha mẹ còn chờ luật sư (tài liệu 47, K1).
 
-**Ba phương án cho người dưới 18**
+**Cần biết:** nối được nghĩa là người đó khai từ 18 tuổi với Game9K. Năm sinh vẫn là tự khai, chưa xác minh (K2).
 
-| | A. Không liên kết (**đề xuất**) | B. Ba mẹ trong nhóm gia đình duyệt | C. 16–17 tuổi tự liên kết |
-| --- | --- | --- | --- |
-| An toàn | Cao nhất, không dữ liệu trẻ em nào ra ngoài | Trung bình | Thấp |
-| Vướng | Trẻ không thấy Chip của mình trong app | Vai "ba mẹ" do chủ nhóm đặt, không chứng minh được là người đại diện theo pháp luật. Cách đồng ý nào của cha mẹ hợp lệ là câu còn chờ luật sư (tài liệu 47, K1 và mục 5 câu 3) | Tuổi chỉ là tự khai (K2). Định nghĩa "trẻ em" cũng còn chờ luật sư |
-| Việc thêm | Không | Thêm bước duyệt, thêm bảng, thêm test | Ít |
+## 6. Máy chủ MCP
 
-**Đề xuất:** làm A ngay. Chỉ làm B sau khi luật sư trả lời K1 và K2. Khi đó cần cả con và ba mẹ cùng bấm, ba mẹ xem và ngắt được, mặc định chỉ xin XP và cấp bậc.
+### 6.1 Đặt ở đâu
 
-Người dưới 18 mở `/me/apps` thấy một câu nhẹ nhàng: "Liên kết app dành cho người từ 18 tuổi. XP và Chip của bạn vẫn ở đây." App không nhận được lý do nào.
-
-**Cần biết:** với phương án A, việc liên kết được đã cho app biết người chơi **khai là từ 18 tuổi**. App chỉ biết chừng đó, không biết năm sinh. Màn đồng ý nên ghi rõ.
-
-## 6. API đề xuất
-
-Mọi đường dẫn bằng tiếng Anh, chữ thường (skill `game9k-english-urls`). Test `tests/player/english-urls.test.ts` cần thêm các từ `external`, `v1`, `apps`, `code`, `link`, `token`, `secret` nếu chưa có.
-
-### 6.1 Các điểm cuối
-
-**Cho máy chủ của app**
-
-| Lệnh | Việc | Xác thực |
+| | `https://game9k.com/api/mcp` (**đề xuất**) | `https://mcp.game9k.com` |
 | --- | --- | --- |
-| `POST /api/external/v1/token` `{ "code": "ABCD-EFGH" }` | Đổi mã lấy token | client id + secret |
-| `GET /api/external/v1/player?lang=vi` | Đọc dữ liệu trong phạm vi đã đồng ý | client id + secret + token |
-| `DELETE /api/external/v1/token` | App tự ngắt, ví dụ khi người dùng xoá tài khoản bên app | client id + secret + token |
+| Được | Không đụng DNS. Dùng chung mã, database, bản deploy. Middleware ngôn ngữ đã bỏ qua `/api` | Tách riêng, dễ chặn riêng ở tường lửa, địa chỉ ngắn |
+| Mất | Lỗi hay quá tải có thể ảnh hưởng trang chính | Thêm DNS và cấu hình Vercel (phải hỏi chủ dự án). Phải chặn để tên miền con không mở ra cả trang web |
+| Đổi về sau | Đổi địa chỉ thì **mọi người phải nối lại**, vì token gắn với địa chỉ này | Như bên trái |
 
-Tiêu đề gửi kèm: `X-Client-Id`, `X-Client-Secret`, `Authorization: Bearer <token>`. Cần **cả secret lẫn token**, nên riêng token bị lộ thì không đọc được gì.
+Chọn `/api/mcp`. Lượng gọi nhỏ, và mục 9 có cách tắt khẩn cấp không cần tách tên miền.
 
-**Cho người chơi, bằng phiên đăng nhập, cùng tên miền**
+### 6.2 Các đường dẫn
 
-| Lệnh | Việc |
+| Đường dẫn | Việc |
 | --- | --- |
-| `GET /api/player/apps` | App được duyệt và các liên kết của tôi |
-| `POST /api/player/apps/{clientId}/code` `{ "scopes": [...] }` | Đồng ý và tạo mã |
-| `PATCH /api/player/apps/{clientId}/link` | Gia hạn 180 ngày |
-| `DELETE /api/player/apps/{clientId}/link` | Ngắt |
+| `POST /api/mcp` | Máy chủ MCP. Không trạng thái, không mở luồng SSE; `GET` trả 405 |
+| `GET /.well-known/oauth-protected-resource/api/mcp` | Khai báo tài nguyên (RFC 9728) |
+| `GET /.well-known/oauth-authorization-server` | Khai báo máy chủ OAuth (RFC 8414) |
+| `/oauth/authorize` | Màn đồng ý, đủ 12 ngôn ngữ, `noindex` |
+| `POST /api/oauth/token` | Đổi mã, làm mới token |
+| `POST /api/oauth/revoke` | Claude tự ngắt (RFC 7009) |
+| `GET`, `PATCH`, `DELETE /api/player/connections` | Người chơi xem, gia hạn, ngắt |
+| `GET`, `PATCH /api/admin/connector` | Admin xem số liệu gộp, bật, tắt |
+| `/connect/claude` | Trang hướng dẫn công khai (mục 10) |
 
-**Cho admin:** `GET`, `POST /api/admin/external-apps`; `PATCH /api/admin/external-apps/{id}` (bật, tắt, sửa); `POST /api/admin/external-apps/{id}/secret` (đổi secret).
+Việc phải để ý trong mã hiện có:
 
-### 6.2 Phạm vi quyền
+- **Middleware ngôn ngữ sẽ chặn nhầm.** `isLocalizablePath()` trả `true` cho `/.well-known/oauth-authorization-server` và `/.well-known/oauth-protected-resource/api/mcp` (đã chạy thử), tức là hai địa chỉ này bị coi là trang có bản ngôn ngữ và ra 404. Phải cho `/.well-known/` đi qua nguyên vẹn, kèm test.
+- `safeReturnPath()` cắt đường quay về dài hơn 512 ký tự. Địa chỉ `/oauth/authorize?…` dễ dài hơn, nên đăng nhập xong sẽ rơi về trang chủ. Cần giữ yêu cầu trong một cookie có chữ ký, sống 10 phút, và chỉ quay về `/oauth/authorize`.
+- `tests/player/english-urls.test.ts` cần thêm các từ `mcp`, `token`, `revoke`, `connect`, `connections`, `connector`, `claude` nếu chưa có.
+- Dùng SDK chính thức `@modelcontextprotocol/server` (2.6.0, Apache-2.0, Node 20 trở lên). Chỉ nằm ở máy chủ, không vào gói tải của trình duyệt.
 
-| Scope | App đọc được | Câu trên màn đồng ý |
+### 6.3 Client nào được nối
+
+- Chỉ nhận client trong **danh sách admin duyệt**, lúc đầu chỉ có Claude. Client id lạ bị từ chối ngay, máy chủ **không tải địa chỉ lạ nào về**, nên không bị lợi dụng để gọi vào mạng trong.
+- Quảng bá CIMD, vì đó là cách Claude chọn trước. Địa chỉ CIMD của Claude và địa chỉ quay về được ghi cứng trong danh sách.
+- **Không mở đăng ký động (DCR):** nó cho bất kỳ ai tạo client và để lại rác trong database.
+- Đường lui, nếu CIMD trục trặc: một client id cố định, không secret, ghi trong trang hướng dẫn để người dùng nhập ở mục "Your own OAuth client".
+- Địa chỉ quay về so **đúng từng ký tự**. Claude Code dùng địa chỉ `localhost`, nên **chưa hỗ trợ** ở bản đầu.
+
+### 6.4 Công cụ
+
+Ba công cụ, đều `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`. Mô tả viết bằng tiếng Anh cho Claude đọc. Mỗi công cụ có `outputSchema`, trả cả `structuredContent` lẫn cùng nội dung đó dạng chữ JSON.
+
+| Công cụ | Scope | Mô tả cho Claude |
 | --- | --- | --- |
-| `progress:read` | Tổng XP, cấp 1–9, tên cấp, phần trăm tới cấp sau | "XP và cấp bậc" |
-| `badges:read` | Huy hiệu đã đạt và bậc của nó | "Huy hiệu" |
-| `chip:read` | Đồ và lớp sơn Chip đang mặc | "Đồ Chip đang mặc" |
+| `get_xp_today` | `xp:read` | "Today's XP progress of the signed-in Game9K player: whether the daily challenge is done, and how many XP awards of each kind were earned out of the daily cap. The day is the calendar day in Vietnam (UTC+7). Call this once to fill an XP widget." |
+| `get_level` | `xp:read` | "Total XP and level (1 to 9) of the signed-in Game9K player." |
+| `get_chip_outfit` | `chip:read` | "What the player's fox mascot Chip is wearing on Game9K, as item ids. No image." |
 
-Quyền thật là phần chung của ba danh sách: app được phép xin, người chơi đã tích, và app còn được phép lúc đọc. Không có scope ghi. Thêm scope mới thì người chơi phải đồng ý lại.
+`tools/list` chỉ hiện công cụ người chơi đã cho phép. Tham số duy nhất là `lang`, một trong 12 mã ngôn ngữ, mặc định `vi`; chỉ có ở `get_level`, vì hai công cụ kia không trả chữ hiển thị. Không công cụ nào nhận mã người chơi: **luôn là người sở hữu token**.
 
-### 6.3 Dữ liệu trả về
+**`get_xp_today`**
 
 ```json
 {
-  "version": "1",
+  "day": "2026-12-24",
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "resetsAt": "2026-12-24T17:00:00Z",
   "asOf": "2026-12-24T09:30:00Z",
-  "linkExpiresAt": "2027-06-22T09:00:00Z",
-  "scopes": ["progress:read", "badges:read", "chip:read"],
-  "progress": {
-    "totalXp": 1480,
-    "level": 4,
-    "maxLevel": 9,
-    "title": "Người Khám Phá",
-    "levelXp": 1225,
-    "nextLevelXp": 2500,
-    "percent": 20
-  },
-  "badges": [
-    { "id": "explorer", "name": "…", "tier": 2, "maxTier": 3 }
-  ],
-  "chip": {
-    "outfit": {
-      "vehicle": "9kship",
-      "head": "beanie",
-      "face": null,
-      "neck": "scarf-blue",
-      "back": null,
-      "paint": "paint-classic",
-      "decal": "decal-star"
-    },
-    "layers": ["chip-base.svg", "beanie.svg"]
+  "dailyChallenge": { "done": true, "xp": 20 },
+  "newGame": { "xpEach": 5, "earned": 2, "cap": 5 },
+  "personalBest": { "xpEach": 5, "earned": 1, "cap": 5 },
+  "roundFinished": { "xpEach": 2, "earned": 9, "cap": 20 },
+  "xpFromThese": 53
+}
+```
+
+- `earned` là số lần **đã được cộng XP**, không phải số ván đã chơi. Quá trần thì đứng ở trần.
+- Gộp hai người chơi (khách đăng nhập) có thể làm số dòng vượt trần, nên phải cắt ở `cap`.
+- `xpFromThese` chỉ cộng bốn loại này. Mức cao nhất mỗi ngày là 20 + 25 + 25 + 40 = 110 XP.
+- Người chơi khi mất mạng chưa gửi lượt lên thì số chưa tính tới. `asOf` cho biết lúc đọc.
+
+**`get_level`**
+
+```json
+{
+  "totalXp": 1480,
+  "level": 4,
+  "maxLevel": 9,
+  "title": "Người Khám Phá",
+  "levelXp": 1225,
+  "nextLevelXp": 2500,
+  "percent": 20
+}
+```
+
+Ở cấp 9, `nextLevelXp` là `null` và `percent` là 100.
+
+**`get_chip_outfit`**
+
+```json
+{
+  "outfit": {
+    "vehicle": "9kship",
+    "head": "beanie",
+    "face": null,
+    "neck": "scarf-blue",
+    "back": null,
+    "paint": "paint-classic",
+    "decal": "decal-star"
   }
 }
 ```
 
-- Scope không được đồng ý thì **không có khoá** đó trong câu trả lời.
-- `lang` nhận 12 mã ngôn ngữ của Game9K, mặc định `vi`. Chỉ đổi `title` và `name`.
-- Ở cấp 9, `nextLevelXp` là `null` và `percent` là 100.
-- Chỉ trả huy hiệu đã đạt. Không trả con số phía sau, vì "30 ngày liên tiếp" hay "đã chơi 57 game" là thói quen chơi.
-- **Không có trong câu trả lời:** mã người chơi, tên, tên người dùng, email, ảnh, tuổi, nhóm, chuỗi ngày, lần chơi cuối, game đã chơi. App đã biết token này thuộc về người dùng nào bên mình, nên không cần mã nào từ Game9K.
+- Lấy sự kiện `chip_loadout` mới nhất, rồi **luôn** đi qua `cleanLoadout(raw, owned)`, với `owned` tính từ số liệu máy chủ. Món chưa có bị bỏ (tài liệu 44 mục 4.4). Chưa có sự kiện nào thì trả bộ mặc định.
+- `owned` cần số chặng Hành trình. `syncPlayerJourney()` hiện nay **vừa đọc vừa ghi**; ở đây phải dùng đường chỉ đọc (`playerJourneyXp()` cộng `viewJourney()`).
+- **Màu tô:** sau khi PR #450 gộp thì thêm khoá `colors`. Màu nằm trong `PlayerGameSave`, mà test của tài liệu 100 chỉ cho `src/lib/saves/` đọc bảng này. Vì vậy hàm đọc riêng mục `chip-paint` phải nằm trong chính thư mục đó, trả mã màu đã qua `cleanPaint`. Không mở bản lưu của game nào.
+- Không trả ảnh. Widget không vẽ được SVG từ địa chỉ web, chỉ nhận JPEG và PNG. Muốn hiện hình Chip thì cần làm thêm ảnh PNG (câu hỏi 2, mục 14).
 
-**Đồ của Chip**
+### 6.5 Có cần API REST không
 
-- Lấy sự kiện `chip_loadout` mới nhất của người chơi, rồi **luôn** đi qua `cleanLoadout(raw, owned)`, với `owned` tính từ số liệu trên máy chủ. Món chưa có bị bỏ, đúng tài liệu 44 mục 4.4. Chưa có sự kiện nào thì trả bộ mặc định.
-- `owned` cần số chặng Hành trình. `syncPlayerJourney()` hiện nay **vừa đọc vừa ghi**; API này phải dùng một hàm chỉ đọc (`playerJourneyXp()` cộng `viewJourney()`). Lượt Xe ủi tuyết lấy từ `PlayerGameStat.rounds`.
-- `layers` là tên tệp theo thứ tự từ sau ra trước, do `chipLayers()` trả về, chỉ vẽ Chip, không vẽ phương tiện. App nên chép bộ SVG về máy chủ của mình, không tải thẳng từ game9k.com, để trình duyệt của người dùng app không gọi sang Game9K.
-- **Màu tô (tài liệu 139):** sau khi PR #450 gộp, thêm khoá `chip.colors`. Màu nằm trong `PlayerGameSave`, mà test của tài liệu 100 chỉ cho `src/lib/saves/` đọc bảng này. Vì vậy phải thêm một hàm đọc riêng mục `chip-paint` trong chính `src/lib/saves/`, trả về mã màu đã qua `cleanPaint`. Không mở bản lưu của game nào.
+Chưa. Ba công cụ gọi chung một thư viện máy chủ, `src/lib/connector/read.ts`. Khi có app thật sự cần REST thì thêm một lớp mỏng `/api/external/v1/` trên thư viện đó, dùng cùng token, đồng ý và giới hạn. Phiên bản khi ấy nằm trong đường dẫn.
 
-### 6.4 Lỗi
+Với MCP: thêm khoá mới vào kết quả thì không cần đổi gì. Xoá, đổi nghĩa một khoá thì tạo công cụ tên mới và giữ công cụ cũ ít nhất 6 tháng, vì widget đã đặt trên máy gọi theo tên.
 
-Dạng lỗi giống API hiện có: `{ "error": "...", "code": "..." }`.
+**OpenAPI:** MCP không mô tả bằng OpenAPI. Trong `src/lib/swagger.json` (nguồn của `/api/docs/openapi.json`) chỉ sửa câu "no API keys and no bearer tokens" thành đúng với API của trang web, và thêm một dòng dẫn tới `/connect/claude`.
 
-| HTTP | `code` | Khi nào |
-| --- | --- | --- |
-| 400 | `external.invalid` | Thiếu hoặc sai định dạng |
-| 400 | `external.bad_code` | Mã sai, hết hạn, đã dùng, của app khác, hoặc người chơi không còn đủ điều kiện |
-| 401 | `external.bad_client` | Client id hoặc secret sai, hoặc app đang tắt |
-| 401 | `external.link_inactive` | Token sai, hết hạn, đã ngắt, tài khoản bị khoá hoặc không đủ tuổi |
-| 429 | `external.too_fast` | Quá giới hạn, kèm `Retry-After` |
+### 6.6 Lỗi
 
-Các lý do khác nhau dùng chung một mã, để app không suy ra tuổi hay tình trạng tài khoản.
-
-### 6.5 Tần suất, CORS, phiên bản
-
-**Giới hạn đề xuất**
-
-| Đối tượng | Mức |
+| Trường hợp | Trả lời |
 | --- | --- |
-| Đọc, mỗi liên kết | 5 lần mỗi phút, 100 lần mỗi ngày |
-| Đọc, mỗi app | 600 lần mỗi phút |
-| Đổi mã sai, mỗi app | 50 lần mỗi ngày; quá thì ngừng nhận mã tới hôm sau và admin thấy cảnh báo |
-| Tạo mã, mỗi người chơi, mỗi app | Mã mới sau ít nhất 30 giây |
+| Không có token, token sai, hết hạn, đã ngắt, tài khoản bị khoá, không đủ tuổi | HTTP 401 kèm `WWW-Authenticate`. **Cùng một câu trả lời** cho mọi lý do |
+| Gọi công cụ chưa được cho phép | HTTP 403, `insufficient_scope` |
+| Quá giới hạn | Kết quả công cụ với `isError: true`: "Too many reads. Try again in N seconds." |
+| Connector đang tắt | HTTP 503 kèm `Retry-After`. Không dùng 401, để Claude không bắt mọi người đăng nhập lại |
+| Database lỗi | HTTP 503. Lỗi thì từ chối, không cho qua |
 
-Mức theo ngày cố ý thấp. App đọc mỗi phút thì suy ra được lúc nào người chơi đang chơi. App nên đọc khi người dùng mở app và giữ kết quả ít nhất 15 phút. Không giới hạn theo IP và **không dùng `checkRateLimit()`**: hàm đó lưu IP và cho qua khi database lỗi. Ở đây lỗi thì từ chối.
+## 7. Giới hạn tần suất và CORS
 
-**CORS:** không mở. Không trả `Access-Control-Allow-Origin` nào, vì trình duyệt không được giữ secret. Mọi câu trả lời có `Cache-Control: private, no-store`. Không đặt cookie, không đọc cookie phiên ở `/api/external/`.
+| Đối tượng | Mức đề xuất |
+| --- | --- |
+| Đọc, mỗi **tài khoản Game9K** (gộp mọi kết nối) | 10 lần mỗi phút, 200 lần mỗi ngày |
+| Kết nối sống, mỗi tài khoản | 5 |
+| `/api/mcp`, `/api/oauth/*` chưa có token hợp lệ | Chặn ở tường lửa Vercel |
 
-**Phiên bản:** nằm trong đường dẫn, `v1`. Thêm khoá mới thì vẫn là `v1`, app phải bỏ qua khoá lạ. Xoá hay đổi nghĩa một khoá thì lên `v2`, `v1` chạy tiếp ít nhất 6 tháng.
+- Widget tải mỗi 30 phút là 48 lần mỗi ngày, nên 200 đủ cho hai máy và vài lần hỏi trong Claude.
+- **Không giới hạn theo IP ở `/api/mcp`:** mọi người dùng Claude đi chung dải IP của Anthropic [6], chặn một IP là chặn tất cả. Khi đặt luật tường lửa cho phần chưa đăng nhập cũng phải tính điều này.
+- Không dùng `checkRateLimit()`: hàm đó đếm theo IP, lưu IP và cho qua khi database lỗi.
+- **CORS:** không mở. Claude gọi từ máy chủ. Yêu cầu có `Origin` lạ bị từ chối. Mọi câu trả lời có `Cache-Control: no-store`. `/api/mcp` không đọc cookie phiên.
 
-### 6.6 Cập nhật tài liệu API
+## 8. Bảo mật và quyền riêng tư
 
-Tệp cần sửa là `src/lib/swagger.json`; route `src/app/api/docs/openapi.json/` chỉ trả tệp này ra.
-
-- Thêm nhóm "External apps" với ba điểm cuối dành cho app, ví dụ và bảng lỗi.
-- Thêm ba cách xác thực vào `securitySchemes`: `externalClientId`, `externalClientSecret` (tiêu đề), `externalPlayerToken` (bearer).
-- Sửa câu "Game9K has no API keys and no bearer tokens": chỉ đúng với API của trang web.
-- Ghi rõ app cần được Game9K duyệt. Không ghi các điểm cuối của admin.
-
-## 7. Bảo mật và quyền riêng tư
-
-- **Token** là chuỗi ngẫu nhiên 32 byte, tiền tố `g9k_ext_` để công cụ quét lộ khoá nhận ra. Không phải JWT, không chứa thông tin gì. Database chỉ giữ SHA-256. Ngắt liên kết thì xoá luôn hàm băm.
-- **So secret** bằng `timingSafeEqual`, như `secretMatches()` hiện có.
-- **Không ghi mã, token, secret** vào log, thông báo lỗi hay công cụ đo.
-- **Nhật ký đồng ý:** ai, app nào, mục nào, lúc nào, phiên bản câu chữ nào, gia hạn và ngắt lúc nào. Tài liệu 47, K7 nêu yêu cầu này.
-- **Nhật ký truy cập:** chỉ số lần đọc mỗi ngày của từng liên kết và giờ đọc gần nhất, giữ 90 ngày. Không IP, không user agent. Người chơi xem được ở `/me/apps`.
-- **Không theo dõi trước khi đồng ý:** app mở `/me/apps?app=…` không tạo dòng nào trong database, không báo gì về app. Dòng đầu tiên chỉ có khi người chơi bấm "Tạo mã". Đổi mã xong app mới biết có liên kết.
-- **Xoá tài khoản** thì mã, liên kết và nhật ký mất theo.
-- **Chính sách quyền riêng tư** phải thêm một mục về app ngoài trước khi bật, đủ 12 ngôn ngữ.
+- **Token** là chuỗi ngẫu nhiên 32 byte, tiền tố `g9k_at_` và `g9k_rt_`, không phải JWT. Database chỉ giữ SHA-256.
+- **Access token sống 1 giờ. Refresh token sống 30 ngày và đổi mỗi lần dùng.** Dùng lại refresh token cũ quá 60 giây sau khi đổi thì ngắt cả kết nối, vì đó là dấu hiệu bị lộ. Trong 60 giây đầu thì cho phép, phòng khi câu trả lời bị mất giữa đường.
+- Token **chỉ dùng cho `https://game9k.com/api/mcp`**. Tham số `resource` khác địa chỉ này thì từ chối. Token này không mở được API nào khác của Game9K, và cookie phiên không mở được `/api/mcp`.
+- **Màn đồng ý:** nút đồng ý là một `POST` cùng tên miền, kiểm `Origin` và mã chống giả mạo. Trang không cho nhúng khung (`X-Frame-Options: DENY`, đã có).
+- **Không ghi** mã, token, `state` hay câu hỏi của người dùng vào log.
+- **Nhật ký đồng ý:** ai, client nào, mục nào, lúc nào, phiên bản câu chữ, lúc gia hạn và lúc ngắt (tài liệu 47, K7).
+- **Nhật ký truy cập:** số lần đọc mỗi ngày của tài khoản và giờ đọc gần nhất, giữ 90 ngày. Không IP, không user agent, không nội dung. Người chơi xem được.
+- **Không theo dõi trước khi đồng ý:** mở `/oauth/authorize` hay `/connect/claude` không ghi dòng nào về người xem. Dòng đầu tiên có khi bấm "Đồng ý".
+- **Xoá tài khoản** thì mọi thứ trên mất theo.
 
 | Rủi ro | Cách chặn | Còn lại |
 | --- | --- | --- |
-| Lộ secret của app | Vẫn cần token của từng người. Đổi secret ngay, tắt app một chạm | App tự giữ an toàn máy chủ của mình |
-| Lộ database Game9K | Chỉ có hàm băm. Token và secret đủ dài để không dò được | Mã liên kết ngắn hơn nên dò được từ hàm băm, nhưng chỉ sống 10 phút, dùng một lần và cần secret |
-| Đoán mã | 32⁸, hơn 1.000 tỉ khả năng; cần secret; 50 lần sai mỗi ngày | Một người cố nhập sai 50 lần sẽ chặn việc liên kết mới tới hôm sau; app phải tự giới hạn số lần nhập của từng người |
-| Lừa người chơi đọc mã cho người khác | Mã gắn một app, có dòng cảnh báo, liên kết mới hiện ngay ở `/me/apps` | Kẻ lừa thấy được XP và Chip, không thấy danh tính |
-| App đọc dày để biết giờ chơi | 100 lần mỗi ngày, không trả lần chơi cuối | Vẫn thấy XP có tăng trong ngày hay không |
-| App ghép XP chính xác với hồ sơ công khai | Cam kết ở mục 4. Hồ sơ Game9K mặc định riêng tư | Người tự mở hồ sơ công khai thì có thể bị đoán ra |
-| Hai lần đổi cùng một mã một lúc | Xoá mã và tạo liên kết trong một transaction | Chỉ một lần thành công |
-| Sửa đồ Chip trên máy để khoe | `cleanLoadout` ở máy chủ | Không |
-| Dữ liệu ra nước ngoài | Hỏi app chạy ở đâu (mục 11). Có thể phải vào hồ sơ K3 của tài liệu 47 | Cần luật sư |
+| Lộ access token | Sống 1 giờ, chỉ đọc được ba công cụ | Người giữ token thấy XP và Chip, không thấy danh tính |
+| Lộ refresh token | Đổi mỗi lần dùng; dùng lại thì ngắt kết nối | Kẻ xấu dùng trước người thật thì đọc được tới lần làm mới sau |
+| Lộ database | Chỉ có hàm băm của chuỗi 256 bit | Không dò ngược được |
+| Trang giả mạo Claude | Danh sách client và địa chỉ quay về cố định | Không |
+| Người chơi bị dụ nối tài khoản của mình vào Claude của người khác | Màn đồng ý chỉ mở khi có yêu cầu từ Claude; ghi rõ "chỉ bấm khi chính bạn vừa bấm Kết nối trong Claude" | Người vẫn bấm thì lộ XP và Chip; ngắt được ở `/me/connections` |
+| Đọc dày để biết lúc nào đang chơi | Giới hạn mỗi ngày; không trả tên game hay giờ chơi | Số lượt tăng cho thấy có chơi. Màn đồng ý phải nói rõ |
+| Chữ do người khác viết lừa Claude | Kết quả chỉ có số, mã món và tên bậc của Game9K. Không có chữ do người dùng gõ | Không |
+| Máy dùng chung | Màn đồng ý hiện tài khoản nào đang đăng nhập và nút đổi tài khoản | Trẻ dùng máy của ba mẹ đang mở sẵn thì chỉ nối được tài khoản của ba mẹ |
+| Dữ liệu ra nước ngoài | Nói rõ khi xin đồng ý | Cần luật sư (mục 11) |
 
-## 8. SQL nháp
+## 9. Tắt khẩn cấp
 
-**Đây là bản nháp trong tài liệu, không phải migration.** Khi làm thật thì gộp thành một migration, theo `CLAUDE.md`.
+Ba nấc, từ nhẹ tới nặng. Không nấc nào cần deploy lại, vì số lần deploy mỗi ngày có hạn.
 
-- Tên bảng kiểu Prisma như toàn bộ database hiện nay.
-- RLS bật, **không policy**, thu mọi quyền của `anon` và `authenticated`: Game9K chỉ đọc ghi qua máy chủ, như bảng `Passkey`.
-- Mọi khoá ngoại có chỉ mục. Chỉ mục một phần cho luật "mỗi người, mỗi app một liên kết đang sống".
+1. **Tạm dừng:** admin bấm "Tạm dừng connector" ở trang admin. Máy chủ đặt `active = false` cho client. Có hiệu lực ngay ở yêu cầu kế tiếp: không nối mới, không đọc, không làm mới token. Bật lại thì mọi người dùng tiếp, trừ người có refresh token đã hết hạn trong lúc dừng.
+2. **Ngắt tất cả:** xoá mọi token, đánh dấu mọi kết nối là `ADMIN`. Dùng khi nghi lộ token. Mọi người phải nối lại. Có hộp hỏi lại.
+3. **Chặn ở tường lửa Vercel** cho `/api/mcp`, `/api/oauth/*`, `/oauth/*`. Dùng khi trang admin hoặc database không vào được.
+
+Trang `/connect/claude` hiện "Connector đang tạm dừng" khi ở nấc 1 hoặc 2. Mỗi lần bật, tắt ghi vào nhật ký admin (`AdminLog`). Trước khi mở phải diễn tập cả ba nấc một lần.
+
+Số cần canh, đều là số gộp: kết nối mới mỗi ngày, lượt đọc, lỗi 401 và 503, số lần refresh token bị dùng lại.
+
+## 10. Trang hướng dẫn công khai
+
+`/connect/claude`, đủ 12 ngôn ngữ, có trong sitemap. Dẫn tới từ Cài đặt, `/me/connections` và chân trang mục trợ giúp. Không đặt ở trang chủ, không hiện khi đang chơi (P2). Không nêu tên cổng game nào khác. Không dùng logo Claude khi chưa có phép; chỉ viết chữ "Claude".
+
+**Nội dung nháp (tiếng Việt)**
+
+> # Xem XP Game9K trong Claude
+>
+> Hỏi Claude "Hôm nay mình còn nhận được bao nhiêu XP?", hoặc đặt widget XP trên màn hình chính điện thoại Android. Claude chỉ **đọc**, không cộng hay trừ được XP.
+>
+> **Bạn cần:** tài khoản Game9K đã khai năm sinh, từ 18 tuổi, và một tài khoản Claude.
+>
+> **Cách nối**
+> 1. Trên máy tính, mở `claude.ai/customize/connectors`.
+> 2. Bấm **Add**, rồi **Add custom connector**.
+> 3. Dán địa chỉ `https://game9k.com/api/mcp`, bấm **Continue**.
+> 4. Đặt tên đúng là **Game9K**, để widget tìm thấy. Bấm **Add**.
+> 5. Bấm kết nối, đăng nhập Game9K, chọn mục cho Claude đọc, bấm **Đồng ý**.
+>
+> Nếu bạn dùng Claude của công ty (gói Team, Enterprise), quản trị viên phải thêm connector trước.
+>
+> **Claude thấy gì:** XP hôm nay, tổng XP, cấp bậc, đồ Chip đang mặc. **Không thấy:** tên, email, tuổi, bạn chơi game nào, chơi bao lâu.
+>
+> **Ngắt:** vào Game9K → Cài đặt → Kết nối → **Ngắt**. Nên gỡ cả connector trong Claude.
+>
+> Claude là sản phẩm của Anthropic. Game9K không thuộc Anthropic và không được Anthropic bảo trợ.
+
+Nút của Claude có thể đổi chữ. Người viết trang phải làm lại từng bước với tài khoản thật rồi mới đăng, và kiểm lại mỗi quý. Phần widget chỉ đăng sau khi thử được trên điện thoại thật; widget cần Android 12 trở lên và gói trả phí của Claude (theo phiên điều phối, chưa tự kiểm chứng).
+
+## 11. Điều khoản và quyền riêng tư
+
+> **Bản nháp chờ luật sư.** Không đăng, không mở connector cho người chơi khi chưa có người có chuyên môn đọc lại.
+
+**Thêm vào Chính sách quyền riêng tư, mục "Kết nối với Claude"**
+
+> Khi bạn tự nối tài khoản Game9K với Claude, Game9K gửi cho Claude những mục bạn đã chọn: XP hôm nay theo từng loại, tổng XP và cấp bậc; đồ Chip đang mặc. Chúng tôi không gửi tên, email, ảnh, năm sinh, tên người dùng, game đã chơi hay thời gian chơi. Vì kết nối chỉ dành cho người từ 18 tuổi, việc nối được cho thấy bạn đã khai từ 18 tuổi.
+>
+> Mỗi lần Claude hoặc widget của bạn hỏi, dữ liệu được gửi tới máy chủ của Anthropic, ở ngoài Việt Nam. Từ đó, Anthropic xử lý dữ liệu theo điều khoản và chính sách riêng của họ, kể cả lựa chọn của bạn về việc dùng dữ liệu để huấn luyện mô hình.
+>
+> Chúng tôi lưu: bạn đồng ý mục nào, lúc nào; số lần đọc mỗi ngày (90 ngày); lúc bạn ngắt. Chúng tôi không lưu câu hỏi của bạn với Claude và không nhận được nội dung đó.
+>
+> Bạn ngắt được bất cứ lúc nào ở Cài đặt → Kết nối. Ngắt có hiệu lực ngay. Dữ liệu đã nằm trong Claude thì bạn xoá ở Claude.
+
+**Thêm vào Điều khoản, mục "Connector"**
+
+> 1. Connector miễn phí, chỉ đọc, dành cho người từ 18 tuổi, cho tài khoản của chính bạn.
+> 2. Không dùng connector để lấy dữ liệu hàng loạt, để vượt giới hạn, hay để đọc tài khoản của người khác.
+> 3. Không đổi XP, cấp bậc hay đồ của Chip thành tiền, quà, cá cược, crypto hay NFT.
+> 4. Số trên widget có thể chậm hơn trên Game9K. Số trên Game9K là số đúng.
+> 5. Chúng tôi có thể tạm dừng hoặc ngừng connector, nhất là khi có sự cố an toàn.
+
+**Câu cho luật sư** (nối vào danh sách ở tài liệu 47, mục 5)
+
+1. Người chơi tự bấm gửi dữ liệu của mình sang tài khoản Claude của chính họ: Game9K có phải lập hồ sơ chuyển dữ liệu ra nước ngoài (K3) không, và Anthropic đóng vai gì?
+2. "Số lượt được cộng XP hôm nay" có phải là dữ liệu theo dõi hành vi (K8) không? Nếu có, câu trên màn đồng ý đã đủ chưa?
+3. Năm sinh tự khai có đủ để chặn người dưới 18 không (K2)?
+4. Giữ nhật ký đồng ý bao lâu? Bản nháp để 24 tháng sau khi ngắt. Xoá tài khoản thì xoá luôn hay giữ bằng chứng ẩn danh?
+
+## 12. SQL nháp
+
+**Đây là bản nháp trong tài liệu, không phải migration.** Khi làm thật thì gộp thành một migration, theo `CLAUDE.md`. RLS bật, không policy, thu mọi quyền của `anon` và `authenticated`: Game9K chỉ đọc ghi qua máy chủ, như bảng `Passkey`. Mọi khoá ngoại có chỉ mục.
 
 ```sql
--- App ngoài được duyệt. Chỉ admin tạo. Secret chỉ giữ SHA-256.
-CREATE TABLE "ExternalApp" (
-    "id"             UUID         NOT NULL DEFAULT gen_random_uuid(),
-    "clientId"       VARCHAR(40)  NOT NULL,
-    "name"           VARCHAR(40)  NOT NULL,
-    "siteUrl"        VARCHAR(200) NOT NULL,
-    "secretHash"     CHAR(64)     NOT NULL,
-    "oldSecretHash"  CHAR(64),
-    "oldSecretUntil" TIMESTAMPTZ,
+-- Client được phép nối, do admin duyệt. Lúc đầu chỉ có Claude. "active" = false là công tắc tắt khẩn cấp.
+CREATE TABLE "ConnectorClient" (
+    "id"           UUID         NOT NULL DEFAULT gen_random_uuid(),
+    "clientId"     VARCHAR(200) NOT NULL,
+    "name"         VARCHAR(40)  NOT NULL,
+    "redirectUris" TEXT[]       NOT NULL,
+    "active"       BOOLEAN      NOT NULL DEFAULT false,
+    "createdAt"    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    "updatedAt"    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    CONSTRAINT "ConnectorClient_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "ConnectorClient_redirect_check" CHECK (cardinality("redirectUris") > 0)
+);
+CREATE UNIQUE INDEX "ConnectorClient_clientId_key" ON "ConnectorClient"("clientId");
+
+-- Mã OAuth sống 60 giây. Đổi mã là xoá dòng, nên không bao giờ dùng được hai lần.
+CREATE TABLE "ConnectorCode" (
+    "codeHash"       CHAR(64)     NOT NULL,
+    "clientRowId"    UUID         NOT NULL,
+    "playerId"       UUID         NOT NULL,
+    "redirectUri"    VARCHAR(300) NOT NULL,
+    "codeChallenge"  CHAR(43)     NOT NULL,
     "scopes"         TEXT[]       NOT NULL,
-    "active"         BOOLEAN      NOT NULL DEFAULT false,
-    "createdById"    UUID,
+    "consentVersion" VARCHAR(20)  NOT NULL,
     "createdAt"      TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    "updatedAt"      TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    CONSTRAINT "ExternalApp_pkey" PRIMARY KEY ("id"),
-    CONSTRAINT "ExternalApp_createdById_fkey" FOREIGN KEY ("createdById") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE,
-    CONSTRAINT "ExternalApp_clientId_check" CHECK ("clientId" ~ '^g9k_app_[a-z0-9]{16,32}$'),
-    CONSTRAINT "ExternalApp_siteUrl_check" CHECK ("siteUrl" ~ '^https://'),
-    CONSTRAINT "ExternalApp_secret_check" CHECK ("secretHash" ~ '^[0-9a-f]{64}$' AND "oldSecretHash" ~ '^[0-9a-f]{64}$'),
-    CONSTRAINT "ExternalApp_old_secret_check" CHECK (("oldSecretHash" IS NULL) = ("oldSecretUntil" IS NULL)),
-    CONSTRAINT "ExternalApp_scopes_check" CHECK (
-        cardinality("scopes") > 0 AND "scopes" <@ ARRAY['progress:read', 'badges:read', 'chip:read'])
+    "expiresAt"      TIMESTAMPTZ  NOT NULL,
+    CONSTRAINT "ConnectorCode_pkey" PRIMARY KEY ("codeHash"),
+    CONSTRAINT "ConnectorCode_client_fkey" FOREIGN KEY ("clientRowId") REFERENCES "ConnectorClient"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "ConnectorCode_player_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "ConnectorCode_hash_check" CHECK ("codeHash" ~ '^[0-9a-f]{64}$'),
+    CONSTRAINT "ConnectorCode_challenge_check" CHECK ("codeChallenge" ~ '^[A-Za-z0-9_-]{43}$'),
+    CONSTRAINT "ConnectorCode_scopes_check" CHECK (cardinality("scopes") > 0 AND "scopes" <@ ARRAY['xp:read', 'chip:read']),
+    CONSTRAINT "ConnectorCode_expiry_check" CHECK ("expiresAt" > "createdAt" AND "expiresAt" <= "createdAt" + interval '60 seconds')
 );
-CREATE UNIQUE INDEX "ExternalApp_clientId_key" ON "ExternalApp"("clientId");
-CREATE INDEX "idx_external_app_created_by" ON "ExternalApp"("createdById");
+CREATE INDEX "idx_connector_code_client" ON "ConnectorCode"("clientRowId");
+CREATE INDEX "idx_connector_code_player" ON "ConnectorCode"("playerId");
 
--- Mã liên kết đang chờ. Mỗi người, mỗi app tối đa một mã; tạo mã mới là ghi đè.
--- Đổi mã là xoá dòng, nên một mã không bao giờ dùng được hai lần.
-CREATE TABLE "ExternalAppCode" (
-    "appId"          UUID        NOT NULL,
-    "playerId"       UUID        NOT NULL,
-    "codeHash"       CHAR(64)    NOT NULL,
-    "scopes"         TEXT[]      NOT NULL,
-    "consentVersion" VARCHAR(20) NOT NULL,
-    "createdAt"      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    "expiresAt"      TIMESTAMPTZ NOT NULL,
-    CONSTRAINT "ExternalAppCode_pkey" PRIMARY KEY ("appId", "playerId"),
-    CONSTRAINT "ExternalAppCode_appId_fkey" FOREIGN KEY ("appId") REFERENCES "ExternalApp"("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "ExternalAppCode_playerId_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "ExternalAppCode_hash_check" CHECK ("codeHash" ~ '^[0-9a-f]{64}$'),
-    CONSTRAINT "ExternalAppCode_scopes_check" CHECK (
-        cardinality("scopes") > 0 AND "scopes" <@ ARRAY['progress:read', 'badges:read', 'chip:read']),
-    CONSTRAINT "ExternalAppCode_expiry_check" CHECK (
-        "expiresAt" > "createdAt" AND "expiresAt" <= "createdAt" + interval '10 minutes')
-);
-CREATE UNIQUE INDEX "ExternalAppCode_codeHash_key" ON "ExternalAppCode"("codeHash");
-CREATE INDEX "idx_external_app_code_player" ON "ExternalAppCode"("playerId");
-
--- Liên kết, đồng thời là nhật ký đồng ý. Ngắt thì xoá hàm băm của token, giữ dòng.
-CREATE TABLE "ExternalAppLink" (
+-- Kết nối, đồng thời là nhật ký đồng ý. Ngắt thì xoá token, giữ dòng này.
+CREATE TABLE "ConnectorGrant" (
     "id"             UUID        NOT NULL DEFAULT gen_random_uuid(),
-    "appId"          UUID        NOT NULL,
+    "clientRowId"    UUID        NOT NULL,
     "playerId"       UUID        NOT NULL,
-    "tokenHash"      CHAR(64),
     "scopes"         TEXT[]      NOT NULL,
     "consentVersion" VARCHAR(20) NOT NULL,
     "consentedAt"    TIMESTAMPTZ NOT NULL,
     "renewedAt"      TIMESTAMPTZ,
     "expiresAt"      TIMESTAMPTZ NOT NULL,
+    "lastReadAt"     TIMESTAMPTZ,
     "revokedAt"      TIMESTAMPTZ,
     "revokedBy"      VARCHAR(8),
-    CONSTRAINT "ExternalAppLink_pkey" PRIMARY KEY ("id"),
-    CONSTRAINT "ExternalAppLink_appId_fkey" FOREIGN KEY ("appId") REFERENCES "ExternalApp"("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "ExternalAppLink_playerId_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT "ExternalAppLink_hash_check" CHECK ("tokenHash" ~ '^[0-9a-f]{64}$'),
-    CONSTRAINT "ExternalAppLink_scopes_check" CHECK (
-        cardinality("scopes") > 0 AND "scopes" <@ ARRAY['progress:read', 'badges:read', 'chip:read']),
-    CONSTRAINT "ExternalAppLink_revoked_check" CHECK (
-        ("revokedAt" IS NULL) = ("tokenHash" IS NOT NULL) AND ("revokedAt" IS NULL) = ("revokedBy" IS NULL)),
-    CONSTRAINT "ExternalAppLink_revokedBy_check" CHECK ("revokedBy" IN ('PLAYER', 'APP', 'ADMIN', 'RELINK', 'EXPIRED'))
+    CONSTRAINT "ConnectorGrant_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "ConnectorGrant_client_fkey" FOREIGN KEY ("clientRowId") REFERENCES "ConnectorClient"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "ConnectorGrant_player_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "ConnectorGrant_scopes_check" CHECK (cardinality("scopes") > 0 AND "scopes" <@ ARRAY['xp:read', 'chip:read']),
+    CONSTRAINT "ConnectorGrant_revoked_check" CHECK (("revokedAt" IS NULL) = ("revokedBy" IS NULL)),
+    CONSTRAINT "ConnectorGrant_revokedBy_check" CHECK ("revokedBy" IN ('PLAYER', 'CLIENT', 'ADMIN', 'LIMIT', 'REUSE', 'EXPIRED'))
 );
-CREATE UNIQUE INDEX "ExternalAppLink_tokenHash_key" ON "ExternalAppLink"("tokenHash");
-CREATE UNIQUE INDEX "ExternalAppLink_one_live" ON "ExternalAppLink"("appId", "playerId") WHERE "revokedAt" IS NULL;
-CREATE INDEX "idx_external_app_link_app" ON "ExternalAppLink"("appId");
-CREATE INDEX "idx_external_app_link_player" ON "ExternalAppLink"("playerId", "consentedAt" DESC);
+CREATE INDEX "idx_connector_grant_client" ON "ConnectorGrant"("clientRowId");
+CREATE INDEX "idx_connector_grant_player" ON "ConnectorGrant"("playerId", "consentedAt" DESC);
+CREATE INDEX "idx_connector_grant_revoked" ON "ConnectorGrant"("revokedAt") WHERE "revokedAt" IS NOT NULL;
 
--- Nhật ký truy cập theo ngày (giờ Việt Nam), kiêm bộ đếm giới hạn. Không IP, không user agent.
-CREATE TABLE "ExternalAppReadDay" (
-    "linkId"      UUID        NOT NULL,
+-- Access token (1 giờ) và refresh token (30 ngày, đổi mỗi lần dùng). Chỉ giữ SHA-256.
+CREATE TABLE "ConnectorToken" (
+    "tokenHash" CHAR(64)    NOT NULL,
+    "grantId"   UUID        NOT NULL,
+    "kind"      VARCHAR(7)  NOT NULL,
+    "expiresAt" TIMESTAMPTZ NOT NULL,
+    "rotatedAt" TIMESTAMPTZ,
+    CONSTRAINT "ConnectorToken_pkey" PRIMARY KEY ("tokenHash"),
+    CONSTRAINT "ConnectorToken_grant_fkey" FOREIGN KEY ("grantId") REFERENCES "ConnectorGrant"("id") ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT "ConnectorToken_hash_check" CHECK ("tokenHash" ~ '^[0-9a-f]{64}$'),
+    CONSTRAINT "ConnectorToken_kind_check" CHECK ("kind" IN ('ACCESS', 'REFRESH')),
+    CONSTRAINT "ConnectorToken_rotated_check" CHECK ("rotatedAt" IS NULL OR "kind" = 'REFRESH')
+);
+CREATE INDEX "idx_connector_token_grant" ON "ConnectorToken"("grantId");
+CREATE INDEX "idx_connector_token_expires" ON "ConnectorToken"("expiresAt");
+
+-- Nhật ký truy cập theo ngày (giờ Việt Nam), kiêm bộ đếm giới hạn của tài khoản. Không IP, không nội dung.
+CREATE TABLE "ConnectorReadDay" (
+    "playerId"    UUID        NOT NULL,
     "day"         DATE        NOT NULL,
     "reads"       INTEGER     NOT NULL DEFAULT 1,
     "minuteStart" TIMESTAMPTZ NOT NULL,
     "minuteReads" SMALLINT    NOT NULL DEFAULT 1,
-    "lastReadAt"  TIMESTAMPTZ NOT NULL,
-    CONSTRAINT "ExternalAppReadDay_pkey" PRIMARY KEY ("linkId", "day"),
-    CONSTRAINT "ExternalAppReadDay_linkId_fkey" FOREIGN KEY ("linkId") REFERENCES "ExternalAppLink"("id") ON DELETE CASCADE ON UPDATE CASCADE
+    CONSTRAINT "ConnectorReadDay_pkey" PRIMARY KEY ("playerId", "day"),
+    CONSTRAINT "ConnectorReadDay_player_fkey" FOREIGN KEY ("playerId") REFERENCES "Player"("id") ON DELETE CASCADE ON UPDATE CASCADE
 );
-CREATE INDEX "idx_external_app_read_day" ON "ExternalAppReadDay"("day");
+CREATE INDEX "idx_connector_read_day" ON "ConnectorReadDay"("day");
 
-CREATE TABLE "ExternalAppDay" (
-    "appId"       UUID        NOT NULL,
-    "day"         DATE        NOT NULL,
-    "reads"       INTEGER     NOT NULL DEFAULT 0,
-    "minuteStart" TIMESTAMPTZ NOT NULL,
-    "minuteReads" INTEGER     NOT NULL DEFAULT 0,
-    "codeFails"   INTEGER     NOT NULL DEFAULT 0,
-    CONSTRAINT "ExternalAppDay_pkey" PRIMARY KEY ("appId", "day"),
-    CONSTRAINT "ExternalAppDay_appId_fkey" FOREIGN KEY ("appId") REFERENCES "ExternalApp"("id") ON DELETE CASCADE ON UPDATE CASCADE
-);
-
--- Đồ Chip đang mặc: sự kiện mới nhất của một người chơi, không phải lướt qua mọi sự kiện khác.
+-- Đồ Chip đang mặc: tìm thẳng sự kiện mới nhất, không lướt qua mọi sự kiện khác của người chơi.
 CREATE INDEX "idx_track_event_chip_loadout" ON "TrackEvent"("playerId", "occurredAt" DESC) WHERE "name" = 'chip_loadout';
 
--- Ai được liên kết: tài khoản không bị khoá, đã khai năm sinh, từ 18 tuổi. Cùng luật với isMinor() trong src/lib/player/age.ts.
-CREATE FUNCTION app_private.external_player_ok(p_player UUID, p_now TIMESTAMPTZ)
+-- Ai được nối: không bị khoá, đã khai năm sinh, từ 18 tuổi. Cùng luật với isMinor() trong src/lib/player/age.ts.
+CREATE FUNCTION app_private.connector_player_ok(p_player UUID, p_now TIMESTAMPTZ)
 RETURNS BOOLEAN LANGUAGE sql STABLE SET search_path = '' AS $$
     SELECT EXISTS (
         SELECT 1 FROM public."Player" p JOIN public."User" u ON u."id" = p."userId"
@@ -389,165 +470,254 @@ RETURNS BOOLEAN LANGUAGE sql STABLE SET search_path = '' AS $$
            AND extract(year FROM p_now AT TIME ZONE 'Asia/Ho_Chi_Minh') - u."birthYear" > 18)
 $$;
 
--- Đổi mã lấy liên kết, một transaction. NULL: mã không dùng được (không nói vì sao).
-CREATE FUNCTION app_private.redeem_external_code(p_app UUID, p_code_hash TEXT, p_token_hash TEXT, p_now TIMESTAMPTZ)
-RETURNS UUID LANGUAGE plpgsql SET search_path = '' AS $$
-DECLARE
-    v_max_fails CONSTANT INTEGER := 50;
-    v_day  DATE := (p_now AT TIME ZONE 'Asia/Ho_Chi_Minh')::date;
-    v_code public."ExternalAppCode"%ROWTYPE;
-    v_link UUID;
-BEGIN
-    PERFORM 1 FROM public."ExternalApp" WHERE "id" = p_app AND "active";
-    IF NOT FOUND THEN RETURN NULL; END IF;
-    PERFORM 1 FROM public."ExternalAppDay" WHERE "appId" = p_app AND "day" = v_day AND "codeFails" >= v_max_fails;
-    IF FOUND THEN RETURN NULL; END IF;
-
-    DELETE FROM public."ExternalAppCode" WHERE "appId" = p_app AND "codeHash" = p_code_hash RETURNING * INTO v_code;
-    IF NOT FOUND OR v_code."expiresAt" <= p_now OR NOT app_private.external_player_ok(v_code."playerId", p_now) THEN
-        INSERT INTO public."ExternalAppDay" AS d ("appId", "day", "minuteStart", "codeFails") VALUES (p_app, v_day, p_now, 1)
-        ON CONFLICT ("appId", "day") DO UPDATE SET "codeFails" = d."codeFails" + 1;
-        RETURN NULL;
-    END IF;
-
-    UPDATE public."ExternalAppLink" SET "revokedAt" = p_now, "revokedBy" = 'RELINK', "tokenHash" = NULL
-     WHERE "appId" = p_app AND "playerId" = v_code."playerId" AND "revokedAt" IS NULL;
-    INSERT INTO public."ExternalAppLink" ("appId", "playerId", "tokenHash", "scopes", "consentVersion", "consentedAt", "expiresAt")
-    VALUES (p_app, v_code."playerId", p_token_hash, v_code."scopes", v_code."consentVersion", v_code."createdAt", p_now + interval '180 days')
-    RETURNING "id" INTO v_link;
-    RETURN v_link;
-END $$;
-
--- Cửa của mọi lần đọc: token còn sống, người chơi còn đủ điều kiện, chưa quá giới hạn; rồi ghi nhật ký.
--- "result": ok | inactive | too_fast. Chỉ "ok" mới có người chơi và scope.
-CREATE FUNCTION app_private.external_app_read(p_app UUID, p_token_hash TEXT, p_now TIMESTAMPTZ)
-RETURNS TABLE ("result" TEXT, "playerId" UUID, "scopes" TEXT[], "expiresAt" TIMESTAMPTZ) LANGUAGE plpgsql SET search_path = '' AS $$
-DECLARE
-    v_link_minute CONSTANT INTEGER := 5;
-    v_link_day    CONSTANT INTEGER := 100;
-    v_app_minute  CONSTANT INTEGER := 600;
-    v_day    DATE := (p_now AT TIME ZONE 'Asia/Ho_Chi_Minh')::date;
-    v_minute TIMESTAMPTZ := date_trunc('minute', p_now);
-    v_link   public."ExternalAppLink"%ROWTYPE;
-    v_scopes TEXT[];
-BEGIN
-    SELECT l.* INTO v_link FROM public."ExternalAppLink" l
-     WHERE l."tokenHash" = p_token_hash AND l."appId" = p_app AND l."revokedAt" IS NULL AND l."expiresAt" > p_now;
-    IF NOT FOUND OR NOT app_private.external_player_ok(v_link."playerId", p_now) THEN
-        RETURN QUERY SELECT 'inactive'::text, NULL::uuid, NULL::text[], NULL::timestamptz; RETURN;
-    END IF;
-    -- App bị bớt quyền hay bị tắt thì có hiệu lực ngay, kể cả với liên kết cũ.
-    SELECT array(SELECT unnest(v_link."scopes") INTERSECT SELECT unnest(a."scopes") ORDER BY 1) INTO v_scopes
-      FROM public."ExternalApp" a WHERE a."id" = p_app AND a."active";
-    IF v_scopes IS NULL OR cardinality(v_scopes) = 0 THEN
-        RETURN QUERY SELECT 'inactive'::text, NULL::uuid, NULL::text[], NULL::timestamptz; RETURN;
-    END IF;
-
-    INSERT INTO public."ExternalAppReadDay" AS d ("linkId", "day", "minuteStart", "lastReadAt") VALUES (v_link."id", v_day, v_minute, p_now)
-    ON CONFLICT ("linkId", "day") DO UPDATE
-       SET "reads" = d."reads" + 1, "lastReadAt" = p_now, "minuteStart" = v_minute,
-           "minuteReads" = CASE WHEN d."minuteStart" = v_minute THEN d."minuteReads" + 1 ELSE 1 END
-     WHERE d."reads" < v_link_day AND (d."minuteStart" <> v_minute OR d."minuteReads" < v_link_minute);
-    IF FOUND THEN
-        INSERT INTO public."ExternalAppDay" AS d ("appId", "day", "reads", "minuteStart", "minuteReads") VALUES (p_app, v_day, 1, v_minute, 1)
-        ON CONFLICT ("appId", "day") DO UPDATE
-           SET "reads" = d."reads" + 1, "minuteStart" = v_minute,
-               "minuteReads" = CASE WHEN d."minuteStart" = v_minute THEN d."minuteReads" + 1 ELSE 1 END
-         WHERE d."minuteStart" <> v_minute OR d."minuteReads" < v_app_minute;
-    END IF;
-    IF NOT FOUND THEN
-        RETURN QUERY SELECT 'too_fast'::text, NULL::uuid, NULL::text[], NULL::timestamptz; RETURN;
-    END IF;
-    RETURN QUERY SELECT 'ok'::text, v_link."playerId", v_scopes, v_link."expiresAt";
-END $$;
-
--- Dọn mỗi đêm, gọi từ /api/cron/nightly.
-CREATE FUNCTION app_private.purge_external_apps(p_now TIMESTAMPTZ)
+CREATE FUNCTION app_private.revoke_connector_grant(p_grant UUID, p_by TEXT, p_now TIMESTAMPTZ)
 RETURNS VOID LANGUAGE plpgsql SET search_path = '' AS $$
 BEGIN
-    DELETE FROM public."ExternalAppCode" WHERE "expiresAt" <= p_now;
-    UPDATE public."ExternalAppLink" SET "revokedAt" = p_now, "revokedBy" = 'EXPIRED', "tokenHash" = NULL
-     WHERE "revokedAt" IS NULL AND "expiresAt" <= p_now;
-    DELETE FROM public."ExternalAppReadDay" WHERE "day" < (p_now AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - 90;
-    DELETE FROM public."ExternalAppDay" WHERE "day" < (p_now AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - 90;
-    DELETE FROM public."ExternalAppLink" WHERE "revokedAt" < p_now - interval '24 months';
+    UPDATE public."ConnectorGrant" SET "revokedAt" = p_now, "revokedBy" = p_by WHERE "id" = p_grant AND "revokedAt" IS NULL;
+    DELETE FROM public."ConnectorToken" WHERE "grantId" = p_grant;
 END $$;
 
-ALTER TABLE "ExternalApp" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "ExternalAppCode" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "ExternalAppLink" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "ExternalAppReadDay" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE "ExternalAppDay" ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON FUNCTION app_private.external_player_ok(UUID, TIMESTAMPTZ) FROM PUBLIC;
-REVOKE ALL ON FUNCTION app_private.redeem_external_code(UUID, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
-REVOKE ALL ON FUNCTION app_private.external_app_read(UUID, TEXT, TIMESTAMPTZ) FROM PUBLIC;
-REVOKE ALL ON FUNCTION app_private.purge_external_apps(TIMESTAMPTZ) FROM PUBLIC;
+CREATE FUNCTION app_private.issue_connector_tokens(p_grant UUID, p_access TEXT, p_refresh TEXT, p_now TIMESTAMPTZ)
+RETURNS VOID LANGUAGE sql SET search_path = '' AS $$
+    INSERT INTO public."ConnectorToken" ("tokenHash", "grantId", "kind", "expiresAt")
+    VALUES (p_access, p_grant, 'ACCESS', p_now + interval '1 hour'), (p_refresh, p_grant, 'REFRESH', p_now + interval '30 days')
+$$;
+
+-- Đổi mã lấy token, một transaction. NULL: invalid_grant (không nói vì sao).
+-- p_challenge do máy chủ tính từ code_verifier. Mã đã đem ra dùng là mất, kể cả khi các phần khác sai.
+CREATE FUNCTION app_private.redeem_connector_code(
+    p_client TEXT, p_code TEXT, p_redirect TEXT, p_challenge TEXT, p_access TEXT, p_refresh TEXT, p_now TIMESTAMPTZ)
+RETURNS UUID LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    v_max_live CONSTANT INTEGER := 5;
+    v_code   public."ConnectorCode"%ROWTYPE;
+    v_client UUID;
+    v_grant  UUID;
+    v_old    UUID;
+BEGIN
+    DELETE FROM public."ConnectorCode" WHERE "codeHash" = p_code RETURNING * INTO v_code;
+    IF NOT FOUND THEN RETURN NULL; END IF;
+    SELECT "id" INTO v_client FROM public."ConnectorClient" WHERE "clientId" = p_client AND "active";
+    IF v_client IS DISTINCT FROM v_code."clientRowId" OR v_code."expiresAt" <= p_now
+       OR v_code."redirectUri" <> p_redirect OR v_code."codeChallenge" <> p_challenge
+       OR NOT app_private.connector_player_ok(v_code."playerId", p_now) THEN
+        RETURN NULL;
+    END IF;
+    -- Hai lần nối cùng lúc của một người thì xếp hàng, để giới hạn số kết nối luôn đúng.
+    PERFORM 1 FROM public."Player" WHERE "id" = v_code."playerId" FOR UPDATE;
+    INSERT INTO public."ConnectorGrant" ("clientRowId", "playerId", "scopes", "consentVersion", "consentedAt", "expiresAt")
+    VALUES (v_client, v_code."playerId", v_code."scopes", v_code."consentVersion", v_code."createdAt", p_now + interval '180 days')
+    RETURNING "id" INTO v_grant;
+    PERFORM app_private.issue_connector_tokens(v_grant, p_access, p_refresh, p_now);
+    FOR v_old IN
+        SELECT g."id" FROM public."ConnectorGrant" g
+         WHERE g."playerId" = v_code."playerId" AND g."revokedAt" IS NULL AND g."id" <> v_grant
+         ORDER BY g."consentedAt" DESC, g."id" OFFSET v_max_live - 1
+    LOOP
+        PERFORM app_private.revoke_connector_grant(v_old, 'LIMIT', p_now);
+    END LOOP;
+    RETURN v_grant;
+END $$;
+
+-- Làm mới token. ok | invalid | off. "invalid" là invalid_grant; "off" là client đang tạm dừng, kết nối vẫn giữ.
+CREATE FUNCTION app_private.refresh_connector_token(p_client TEXT, p_old TEXT, p_access TEXT, p_refresh TEXT, p_now TIMESTAMPTZ)
+RETURNS TEXT LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    v_grace CONSTANT INTERVAL := interval '60 seconds';
+    v_grant public."ConnectorGrant"%ROWTYPE;
+    v_token public."ConnectorToken"%ROWTYPE;
+    v_active BOOLEAN;
+BEGIN
+    SELECT c."active" INTO v_active FROM public."ConnectorClient" c WHERE c."clientId" = p_client;
+    IF v_active IS NULL THEN RETURN 'invalid'; END IF;
+    IF NOT v_active THEN RETURN 'off'; END IF;
+    -- Khoá kết nối trước, token sau: hai lần làm mới cùng lúc thì xếp hàng.
+    SELECT g.* INTO v_grant FROM public."ConnectorGrant" g
+     WHERE g."id" = (SELECT t."grantId" FROM public."ConnectorToken" t WHERE t."tokenHash" = p_old AND t."kind" = 'REFRESH')
+       AND g."clientRowId" = (SELECT c."id" FROM public."ConnectorClient" c WHERE c."clientId" = p_client)
+     FOR UPDATE;
+    IF NOT FOUND OR v_grant."revokedAt" IS NOT NULL OR v_grant."expiresAt" <= p_now THEN RETURN 'invalid'; END IF;
+    SELECT t.* INTO v_token FROM public."ConnectorToken" t WHERE t."tokenHash" = p_old;
+    IF NOT FOUND OR v_token."expiresAt" <= p_now OR NOT app_private.connector_player_ok(v_grant."playerId", p_now) THEN
+        RETURN 'invalid';
+    END IF;
+    IF v_token."rotatedAt" IS NOT NULL AND v_token."rotatedAt" + v_grace < p_now THEN
+        PERFORM app_private.revoke_connector_grant(v_grant."id", 'REUSE', p_now);
+        RETURN 'invalid';
+    END IF;
+    UPDATE public."ConnectorToken" SET "rotatedAt" = coalesce("rotatedAt", p_now) WHERE "tokenHash" = p_old;
+    PERFORM app_private.issue_connector_tokens(v_grant."id", p_access, p_refresh, p_now);
+    RETURN 'ok';
+END $$;
+
+-- Cửa của mọi lệnh gọi công cụ. "result": ok | inactive | off | scope | too_fast. Chỉ "ok" mới có người chơi.
+CREATE FUNCTION app_private.connector_read(p_token TEXT, p_scope TEXT, p_now TIMESTAMPTZ)
+RETURNS TABLE ("result" TEXT, "playerId" UUID) LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    v_per_minute CONSTANT INTEGER := 10;
+    v_per_day    CONSTANT INTEGER := 200;
+    v_day    DATE := (p_now AT TIME ZONE 'Asia/Ho_Chi_Minh')::date;
+    v_minute TIMESTAMPTZ := date_trunc('minute', p_now);
+    v_grant  public."ConnectorGrant"%ROWTYPE;
+BEGIN
+    SELECT g.* INTO v_grant FROM public."ConnectorToken" t JOIN public."ConnectorGrant" g ON g."id" = t."grantId"
+     WHERE t."tokenHash" = p_token AND t."kind" = 'ACCESS' AND t."expiresAt" > p_now AND g."revokedAt" IS NULL AND g."expiresAt" > p_now;
+    IF NOT FOUND THEN RETURN QUERY SELECT 'inactive'::text, NULL::uuid; RETURN; END IF;
+    PERFORM 1 FROM public."ConnectorClient" c WHERE c."id" = v_grant."clientRowId" AND c."active";
+    IF NOT FOUND THEN RETURN QUERY SELECT 'off'::text, NULL::uuid; RETURN; END IF;
+    IF NOT app_private.connector_player_ok(v_grant."playerId", p_now) THEN
+        RETURN QUERY SELECT 'inactive'::text, NULL::uuid; RETURN;
+    END IF;
+    IF NOT (p_scope = ANY (v_grant."scopes")) THEN RETURN QUERY SELECT 'scope'::text, NULL::uuid; RETURN; END IF;
+
+    INSERT INTO public."ConnectorReadDay" AS d ("playerId", "day", "minuteStart") VALUES (v_grant."playerId", v_day, v_minute)
+    ON CONFLICT ON CONSTRAINT "ConnectorReadDay_pkey" DO UPDATE
+       SET "reads" = d."reads" + 1, "minuteStart" = v_minute,
+           "minuteReads" = CASE WHEN d."minuteStart" = v_minute THEN d."minuteReads" + 1 ELSE 1 END
+     WHERE d."reads" < v_per_day AND (d."minuteStart" <> v_minute OR d."minuteReads" < v_per_minute);
+    IF NOT FOUND THEN RETURN QUERY SELECT 'too_fast'::text, NULL::uuid; RETURN; END IF;
+    UPDATE public."ConnectorGrant" SET "lastReadAt" = p_now WHERE "id" = v_grant."id";
+    RETURN QUERY SELECT 'ok'::text, v_grant."playerId";
+END $$;
+
+-- Nấc 2 của tắt khẩn cấp: tắt client và ngắt mọi kết nối.
+CREATE FUNCTION app_private.revoke_all_connectors(p_now TIMESTAMPTZ)
+RETURNS INTEGER LANGUAGE plpgsql SET search_path = '' AS $$
+DECLARE
+    v_rows INTEGER;
+BEGIN
+    UPDATE public."ConnectorClient" SET "active" = false, "updatedAt" = p_now;
+    DELETE FROM public."ConnectorCode";
+    UPDATE public."ConnectorGrant" SET "revokedAt" = p_now, "revokedBy" = 'ADMIN' WHERE "revokedAt" IS NULL;
+    GET DIAGNOSTICS v_rows = ROW_COUNT;
+    DELETE FROM public."ConnectorToken";
+    RETURN v_rows;
+END $$;
+
+-- Dọn mỗi đêm, gọi từ /api/cron/nightly. Kết nối không còn refresh token nào sống (30 ngày không dùng) cũng hết hạn.
+CREATE FUNCTION app_private.purge_connectors(p_now TIMESTAMPTZ)
+RETURNS VOID LANGUAGE plpgsql SET search_path = '' AS $$
+BEGIN
+    DELETE FROM public."ConnectorCode" WHERE "expiresAt" <= p_now;
+    DELETE FROM public."ConnectorToken" WHERE "expiresAt" <= p_now;
+    UPDATE public."ConnectorGrant" g SET "revokedAt" = p_now, "revokedBy" = 'EXPIRED'
+     WHERE g."revokedAt" IS NULL AND (g."expiresAt" <= p_now OR NOT EXISTS (
+           SELECT 1 FROM public."ConnectorToken" t WHERE t."grantId" = g."id" AND t."kind" = 'REFRESH' AND t."rotatedAt" IS NULL));
+    DELETE FROM public."ConnectorToken" t USING public."ConnectorGrant" g WHERE g."id" = t."grantId" AND g."revokedAt" IS NOT NULL;
+    DELETE FROM public."ConnectorReadDay" WHERE "day" < (p_now AT TIME ZONE 'Asia/Ho_Chi_Minh')::date - 90;
+    DELETE FROM public."ConnectorGrant" WHERE "revokedAt" < p_now - interval '24 months';
+END $$;
+
+ALTER TABLE "ConnectorClient" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConnectorCode" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConnectorGrant" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConnectorToken" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE "ConnectorReadDay" ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON FUNCTION app_private.connector_player_ok(UUID, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.revoke_connector_grant(UUID, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.issue_connector_tokens(UUID, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.redeem_connector_code(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.refresh_connector_token(TEXT, TEXT, TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.connector_read(TEXT, TEXT, TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.revoke_all_connectors(TIMESTAMPTZ) FROM PUBLIC;
+REVOKE ALL ON FUNCTION app_private.purge_connectors(TIMESTAMPTZ) FROM PUBLIC;
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
-        EXECUTE 'REVOKE ALL ON "ExternalApp", "ExternalAppCode", "ExternalAppLink", "ExternalAppReadDay", "ExternalAppDay" FROM anon, authenticated';
+        EXECUTE 'REVOKE ALL ON "ConnectorClient", "ConnectorCode", "ConnectorGrant", "ConnectorToken", "ConnectorReadDay" FROM anon, authenticated';
     END IF;
 END $$;
 ```
 
-Ghi chú khi làm thật:
-
+- `active = false` cho client là nấc 1 của mục 9.
 - `CREATE INDEX` trên `TrackEvent` khoá việc ghi bảng này trong lúc tạo. Xem cỡ bảng trước khi áp, chọn giờ vắng.
-- Thời gian giữ nhật ký đồng ý (24 tháng) là đề xuất, cần luật sư xác nhận.
-- Xoá tài khoản cũng xoá nhật ký đồng ý. Có cần giữ bằng chứng ẩn danh hay không là câu cho luật sư.
-- Hai chỉ mục một phần không khai được trong `schema.prisma`; ghi chú trong model, theo file luật 06.
+- Chỉ mục một phần không khai được trong `schema.prisma`; ghi chú trong model, theo file luật 06.
 
-**Đã chạy thử** (24/12/2026): khối SQL trên chạy sạch trong Postgres tạm (PGlite) sau toàn bộ migration trên `main`. 25 trường hợp cho kết quả đúng: đổi mã, mốc 18 tuổi, các giới hạn, tắt app, bớt scope, dọn dẹp, xoá tài khoản. `db_hardening.test.sql` cũng qua. Chưa thử nhiều yêu cầu cùng lúc, vì PGlite chỉ có một kết nối. File thử không nằm trong PR; khi làm thật sẽ viết lại thành test ở mục 9.
+**Đã chạy thử** (24/12/2026): khối SQL trên chạy sạch trong Postgres tạm (PGlite) sau toàn bộ migration trên `main`. 48 kiểm tra đều đúng: mã và PKCE, làm mới và dùng lại token, mốc 18 tuổi, các giới hạn, tạm dừng, ngắt tất cả, dọn dẹp, xoá tài khoản. `db_hardening.test.sql` cũng qua. Chưa thử nhiều yêu cầu cùng lúc, vì PGlite chỉ có một kết nối. File thử không nằm trong PR; khi làm thật sẽ viết lại thành test ở mục 13.2.
 
-## 9. Kế hoạch test
+## 13. Kế hoạch
 
-**PGlite, `tools/db-test/external_apps.test.sql`**
+### 13.1 Thứ tự
 
-- Đổi mã: đúng thì được; lần hai, hết hạn, sai app, app tắt, app đủ 50 lần sai thì không.
-- Người chưa khai năm sinh, dưới 18, bị khoá, khách: không đổi được mã. Đang liên kết mà đổi sang một trong các trạng thái đó thì lần đọc kế tiếp bị từ chối.
-- Mốc 18 tuổi khớp `isMinor()`, kể cả đêm giao thừa giờ Việt Nam.
-- Liên kết lại thì token cũ chết, chỉ còn một liên kết sống.
-- Giới hạn theo phút, theo ngày, theo app; sang phút và sang ngày thì mở lại.
-- App bị bớt scope thì liên kết cũ cũng mất scope đó.
-- Xoá tài khoản thì xoá hết; việc dọn mỗi đêm xoá đúng thứ cần xoá.
+1. **Thử đường nối trước.** Làm OAuth và `get_xp_today` với dữ liệu mẫu trên một bản xem trước, nối từ claude.ai, rồi mở widget trên điện thoại Android thật. Việc này trả lời hai điều chưa kiểm chứng ở mục 3. Không nối được thì dừng, báo chủ dự án, chưa tốn công làm giao diện.
+2. Chủ dự án trả lời mục 14 và duyệt SQL.
+3. Mã đầy đủ, test PGlite, giao diện 12 ngôn ngữ.
+4. Áp migration một lần. Connector vẫn **tắt**.
+5. Luật sư đọc mục 11. Đăng chính sách.
+6. Diễn tập tắt khẩn cấp.
+7. Bật. Vài ngày sau xem lại số gộp.
+
+### 13.2 Test
+
+**PGlite, `tools/db-test/connector.test.sql`**
+
+- Mã: đúng thì được; dùng lần hai, hết hạn, sai client, sai địa chỉ quay về, sai PKCE, client tắt thì không.
+- Chưa khai năm sinh, dưới 18, bị khoá: không đổi mã, không làm mới, không đọc được. Mốc 18 tuổi khớp `isMinor()`, kể cả đêm giao thừa giờ Việt Nam.
+- Refresh token: đổi mỗi lần; dùng lại trong 60 giây thì được, sau đó thì ngắt cả kết nối.
+- Kết nối thứ sáu ngắt cái cũ nhất. Giới hạn theo phút và ngày tính chung mọi kết nối.
+- Tắt rồi bật lại; ngắt tất cả; dọn mỗi đêm; xoá tài khoản.
 - `db_hardening.test.sql` và `npm run test:schema` vẫn xanh.
 
-**`tests/player/external-apps.test.ts`**
+**`tests/player/connector.test.ts`**
 
-- **Danh sách khoá trả về là danh sách đóng.** Test dò cả câu trả lời, không được có mã người chơi, email, tên, năm sinh, chuỗi ngày.
-- Thiếu scope nào thì không có khoá đó.
-- Mọi lý do từ chối cho cùng một câu trả lời.
-- Đồ Chip chưa có bị bỏ; `Math.random` không dùng để sinh mã.
-- `/api/external/` chỉ có `POST` và `DELETE` trên `token`, `GET` trên `player`; không tệp nào ở đó gọi `award_xp`, `ingest_events` hay ghi `XpLedgerEntry`.
-- Không có tiêu đề CORS, không đọc cookie phiên; đọc dữ liệu không ghi vào `JourneyStage`.
-- `banned-writes.test.ts`: thêm nhóm `external` vào danh sách miễn kèm lý do, vì nhóm này không dùng phiên; việc chặn tài khoản bị khoá nằm trong hàm SQL.
-- `english-urls.test.ts`: thêm từ mới. `swagger.json` hợp lệ và có đủ ba điểm cuối.
+- **Khoá trả về là danh sách đóng.** Dò cả câu trả lời: không mã người chơi, email, tên, năm sinh, tên game, chuỗi ngày.
+- Mọi công cụ có `title`, `readOnlyHint: true`, tên không quá 64 ký tự. Danh sách công cụ đúng ba tên; thêm công cụ là test đỏ.
+- Không tệp nào của connector gọi `award_xp`, `ingest_events` hay ghi `XpLedgerEntry`, `JourneyStage`.
+- Số ở `get_xp_today` khớp `XP_RULES` và khớp sổ sau khi chạy `ingest_events`, kể cả khi quá trần và lúc qua nửa đêm giờ Việt Nam.
+- Mọi lý do từ chối cho cùng một câu 401. Đang tắt thì 503.
+- Metadata đủ các trường ở mục 3; hai địa chỉ `/.well-known/` trả JSON, không bị middleware đổi đường.
+- `banned-writes.test.ts`: `mcp` và `oauth` vào danh sách miễn kèm lý do, vì không dùng phiên; việc chặn tài khoản bị khoá nằm trong hàm SQL. Nút đồng ý vẫn gọi `refuseBanned()`.
 
-**Giao diện, `tests/mobile/external-apps.test.mjs`** ở 390×844 và 1440×900: tạo mã, ngắt một chạm, câu cho khách, cho người chưa khai năm sinh, cho người dưới 18.
+**Giao diện, `tests/mobile/connector.test.mjs`** ở 390×844 và 1440×900: màn đồng ý, đăng nhập xong quay lại đúng màn, ngắt một chạm, câu cho người dưới 18 và chưa khai năm sinh.
 
-**Thử thật** một lần với app của chủ dự án trước khi bật.
+**Thử thật:** claude.ai trên web, ứng dụng Claude trên Android, widget "Gom XP Game9K".
 
-## 10. Ước lượng việc
+### 13.3 Ước lượng
 
 | Phần | Cỡ |
 | --- | --- |
-| Migration, `schema.prisma`, test SQL | Vừa (nháp ở mục 8) |
-| Thư viện máy chủ và ba điểm cuối cho app | Vừa |
-| API của người chơi, trang `/me/apps`, chữ 12 ngôn ngữ | Lớn nhất |
-| Phần admin: tạo, bật, tắt, đổi secret | Nhỏ |
-| `swagger.json`, chính sách quyền riêng tư, trang hướng dẫn cho app | Nhỏ |
+| Thử đường nối (bước 1) | Nhỏ |
+| Máy chủ OAuth: metadata, đồng ý, token, ngắt | Lớn |
+| Migration, `schema.prisma`, test SQL | Vừa (nháp ở mục 12) |
+| Ba công cụ MCP và thư viện đọc | Vừa |
+| `/me/connections`, `/connect/claude`, màn đồng ý, chữ 12 ngôn ngữ | Lớn |
+| Admin và tắt khẩn cấp | Nhỏ |
 | Test | Vừa |
 
-Một phiên Claude làm được trong một PR và một migration, ước chừng 30–60 phút máy, kể cả chạy test và build. Đây là ước lượng, chưa đo. Thời gian chờ nằm ở con người: trả lời mục 11, duyệt SQL, xem giao diện, luật sư (chỉ khi chọn phương án B hoặc C), và phía app nối vào.
+Một phiên Claude làm được trong một PR và một migration, ước chừng 1–2 giờ máy kể cả chạy test và build; đây là ước lượng, chưa đo. Phần chờ nằm ở con người: thử trên điện thoại thật, duyệt SQL, xem giao diện, và luật sư.
 
-**Thứ tự:** chủ dự án trả lời mục 11 → mã và test PGlite → duyệt giao diện và SQL → áp migration một lần → tạo app ở trạng thái tắt → thử → bật.
+### 13.4 Để sau: danh bạ connector của Claude
 
-## 11. Câu hỏi cho chủ dự án
+Connector tự thêm không cần ai duyệt. Vào danh bạ thì người dùng tìm thấy và không phải dán địa chỉ, nhưng Anthropic đòi thêm [5][8]:
 
-1. **Tên app và trang web của app là gì?** Hai thứ này hiện trên màn đồng ý.
-2. **App chạy trên web, điện thoại hay cả hai? App có máy chủ riêng không, đặt ở nước nào?** Không có máy chủ thì phải đổi thiết kế; đặt ở nước ngoài thì liên quan hồ sơ chuyển dữ liệu.
-3. **App hiện gì:** chỉ XP và cấp bậc, hay cả huy hiệu và đồ của Chip? Có dùng XP vào việc gì khác trong app không?
-4. **Có cần Chip dạng ảnh không?** Đề xuất bản đầu trả danh sách lớp SVG để app tự ghép. Ảnh PNG vẽ sẵn làm sau nếu app không ghép được SVG. Kèm theo: chủ dự án có cho app đó dùng hình Chip không?
-5. **Người dưới 18 tuổi:** đồng ý phương án A, chưa cho liên kết? App có nhắm tới trẻ em không?
-6. **Liên kết sống 180 ngày rồi người chơi tự gia hạn, và mỗi người đọc tối đa 100 lần mỗi ngày:** hợp với app không?
-7. **Ai đứng tên vận hành app:** cùng đơn vị với Game9K hay đơn vị khác? Câu trả lời quyết định cam kết ở mục 4 và cách viết chính sách quyền riêng tư.
+- chính sách quyền riêng tư, tài liệu hướng dẫn và kênh hỗ trợ công khai;
+- một tài khoản thử có sẵn dữ liệu, và ít nhất ba câu hỏi mẫu chạy được;
+- chứng minh sở hữu tên miền, công cụ có đủ chú thích, cam kết bảo trì;
+- tài khoản nộp đơn phải thuộc gói trả phí.
+
+Khi có nhiều người dùng từ danh bạ, Claude khuyên dùng CIMD thay vì DCR, đúng cách đã chọn. Tên định danh trong danh bạ **không đổi được** sau khi đăng, nên phải chọn kỹ. Đề xuất nộp sau khi connector chạy ổn ít nhất một tháng.
+
+## 14. Câu hỏi cho chủ dự án
+
+Đã trả lời: connector mở cho mọi người chơi từ 18 tuổi.
+
+1. **Widget cần gì ngoài bốn ô XP?** Đề xuất bản đầu làm đủ ba công cụ, widget chỉ dùng `get_xp_today`.
+2. **Có cần hình Chip trên widget không?** Nếu có thì làm thêm ảnh PNG theo đồ đang mặc, là một việc riêng.
+3. **Địa chỉ connector là `https://game9k.com/api/mcp`, đồng ý không?** Chọn xong thì khó đổi, vì đổi là mọi người phải nối lại.
+4. **Mức 200 lần đọc mỗi ngày, kết nối sống 180 ngày:** đồng ý không?
+5. **Có luật sư đọc mục 11 trước khi mở không?** Đề xuất chưa mở cho người chơi khi chưa có. Trong lúc chờ, chủ dự án có thể tự thử bằng tài khoản của mình.
+6. **Người chơi khác lấy widget "Gom XP Game9K" bằng cách nào:** chủ dự án chia sẻ artifact, hay trang hướng dẫn chỉ cách tự tạo? Chưa kiểm chứng widget chia sẻ có chạy với connector của người khác không.
+
+## 15. Nguồn
+
+Đọc ngày 24/12/2026.
+
+1. [Claude: Building connectors](https://claude.com/docs/connectors/building)
+2. [Claude: Connector authentication](https://claude.com/docs/connectors/building/authentication)
+3. [Claude Help: Custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+4. [Claude: Connector troubleshooting](https://claude.com/docs/connectors/building/troubleshooting)
+5. [Claude: Review criteria](https://claude.com/docs/connectors/building/review-criteria) và [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
+6. [Anthropic: IP addresses](https://platform.claude.com/docs/en/api/ip-addresses)
+7. [Anthropic: Consumer Terms](https://www.anthropic.com/legal/consumer-terms)
+8. [Claude: Submission](https://claude.com/docs/connectors/building/submission)
+9. Chưa mở được bản gốc, chỉ thấy qua kết quả tìm kiếm: [MCP Authorization 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization), [MCP 2026-07-28 release candidate](https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/), [MCP Security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
