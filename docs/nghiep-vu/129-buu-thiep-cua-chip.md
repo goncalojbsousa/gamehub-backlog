@@ -1,6 +1,6 @@
-# 129 · Bưu thiếp của Chip (đã duyệt hình và 12 nơi)
+# 129 · Bưu thiếp của Chip (đã duyệt, chờ kiểm chứng dữ kiện)
 
-Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình và danh sách 12 nơi** (24/12/2026). Câu 3–6 ở mục 8 còn chờ quyết; dữ kiện chưa kiểm chứng. Chưa có mã tính năng, chưa có migration.
+Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình, 12 nơi và cả sáu câu ở mục 8** (24/12/2026). **Dữ kiện chưa kiểm chứng**: chữ chưa lên web khi chưa đối chiếu xong với trang gốc. Chưa có mã tính năng, chưa có migration.
 
 **Ý chính:** Chip đi tới những nơi có thật trên Trái Đất và gửi về một bưu thiếp. Người chơi mở bưu thiếp bằng cách chơi game. Mỗi tấm có một hình Chip ở nơi đó, 2–3 dòng kiến thức có nguồn, và gửi được cho bạn bè, người thân.
 
@@ -82,7 +82,7 @@ Sáu nơi ở Việt Nam, sáu nơi trên thế giới. Mỗi tấm có **đúng
 ## 3. Luật cứng
 
 1. Không ngẫu nhiên, không hộp quà, không mua, không tiền ảo, không tấm "hiếm".
-2. Thẻ khoá ghi rõ điều kiện và tiến độ. Không tấm bí mật.
+2. Thẻ khoá ghi rõ điều kiện và tiến độ. Không tấm bí mật. **Chỉ khoá hình; phần chữ kiến thức ai cũng đọc được.**
 3. Không hạn chót, không đếm ngược. Vắng bao lâu cũng không mất gì.
 4. Đã mở thì không khoá lại.
 5. Mở bưu thiếp **không cộng XP**, không huy hiệu, không bảng xếp hạng ai có nhiều hơn.
@@ -95,16 +95,17 @@ Sáu nơi ở Việt Nam, sáu nơi trên thế giới. Mỗi tấm có **đúng
 ### 4.1 Từ khoá tới chia sẻ
 
 ```
-Thẻ khoá: tên nơi, hình xám, một điều kiện, tiến độ ──► [▶ Chơi game cùng Chip]
+Thẻ khoá: hình xám, tên nơi, một điều kiện, tiến độ, 2–3 dòng kiến thức ──► [▶ Chơi game cùng Chip]
      │  tới mốc
      ▼
 Lần sau vào Nhà của Chip: "Chip gửi về một bưu thiếp từ Phố cổ Hội An" ──► [Xem]
      ▼
-Thẻ mở: hình màu, 2–3 dòng kiến thức, link nguồn ──► [Gửi bưu thiếp] [Tải ảnh] [▶ Chơi game]
+Thẻ mở: hình màu, vẫn phần chữ đó và link nguồn ──► [Gửi bưu thiếp] [Tải ảnh] [▶ Chơi game]
      ▼
 Người nhận mở /s/<code>: thấy đủ bưu thiếp đó ──► [▶ Chơi game cùng Chip]
 ```
 
+- **Chữ kiến thức nằm sẵn trong HTML** của `/chip/postcards/<slug>` cho mọi người, để ai cũng học được và Google đọc được. Trạng thái khoá hay mở chỉ đổi hình và khối điều kiện, tính trên máy sau khi trang tải.
 - **Báo tấm mới** chỉ ở Nhà của Chip và trang bưu thiếp. Không popup, không chen vào thẻ kết quả (P15 chỉ cho một bước tiếp theo ở đó).
 - **Người chơi cũ** đủ điều kiện nhiều tấm thì mở hết một lượt, với một dòng: "Chip gửi về 5 bưu thiếp".
 - **Người mới** chưa có tấm nào vẫn thấy tấm đầu dễ đạt nhất và nút vào game.
@@ -202,13 +203,13 @@ Cả trang trên điện thoại: các tệp `-390-full.webp`. Khối "Bưu thi�
 
 ## 8. Quyết định của chủ dự án
 
-> Chủ dự án (nguyên văn, 24/12/2026): "Duyệt hình và 12 nơi". Câu 3–6 chưa có trả lời.
+> Chủ dự án (nguyên văn, 24/12/2026): "Duyệt hình và 12 nơi" (câu 1–2, trả lời trong phiên này). "Duyệt 439 và 440" (câu 3–6, theo đề xuất phiên điều phối gửi kèm, do phiên điều phối chuyển lại).
 
-| # | Câu hỏi | Quyết định hoặc đề xuất |
+| # | Câu hỏi | Quyết định |
 | --- | --- | --- |
 | 1 | Duyệt phong cách hình? | **Đã duyệt.** |
-| 2 | Duyệt 12 nơi? | **Đã duyệt.** Điều kiện mở theo mốc phần trăm còn chờ câu 3. |
-| 3 | Dùng mốc 25%, 50%, 75% của chặng Trái Đất, ngoài mốc xong chặng? | (Chờ quyết) Có. Nếu chỉ tính xong chặng thì người chơi chờ 25 ngày trở lên mới có tấm từ Hành trình. |
-| 4 | Người chưa mở có đọc được kiến thức không? | (Chờ quyết) Bản phác: chưa. Nếu muốn Google tìm thấy từng nơi thì cho đọc chữ, chỉ khoá hình. |
-| 5 | Thêm loại link `POSTCARD` (một migration nhỏ)? | (Chờ quyết) Có, đẩy một lần ở cuối. Nếu không thì chỉ gửi link trang bưu thiếp, không cần SQL. |
-| 6 | Ai kiểm chứng dữ kiện địa lý? | (Chờ quyết) Cần chỉ định một người trước khi viết chữ lên web. |
+| 2 | Duyệt 12 nơi? | **Đã duyệt.** |
+| 3 | Dùng mốc 25%, 50%, 75% của chặng Trái Đất, ngoài mốc xong chặng? | **Có.** Nếu chỉ tính xong chặng thì người chơi chờ 25 ngày trở lên mới có tấm từ Hành trình. |
+| 4 | Người chưa mở có đọc được kiến thức không? | **Có, chỉ khoá hình.** Tốt cho việc học và cho Google. Bản phác 2 đã sửa theo. |
+| 5 | Thêm loại link `POSTCARD` (một migration nhỏ)? | **Có.** Migration chỉ đẩy một lần khi cả tính năng xong. Tới lúc đó SQL nháp vẫn nằm ngoài `prisma/migrations/`. |
+| 6 | Ai kiểm chứng dữ kiện địa lý? | Phiên điều phối xin mở mạng tới các trang nguồn, rồi một phiên đối chiếu từng dòng với trang gốc. **Sau đó vẫn cần người đọc lại.** Chưa xong thì chữ chưa lên web. |
