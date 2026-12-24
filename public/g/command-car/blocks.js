@@ -59,8 +59,7 @@
         function fits(n, list) { return !(inA(list) && has([n], 'A')) && depth(list) + tall(n) <= DEEP; }
         function put(n, list, i) { if (C.count(prog) + C.countList([n]) > C.MAX_BLOCKS) { o.onFull(); return false; } keep(); list.splice(i, 0, n); active = n.b && !n.b.length ? n.b : list; fresh = n; FX.sound('drop'); changed(); return true; }
         function add(k) { if (locked) return; closePick(); o.onTouch(); var n = make(k), list = fits(n, active) ? active : prog.m; put(n, list, list.length); var e = where.get(n); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); }
-        function remove(n, list) { keep(); list.splice(list.indexOf(n), 1); if (n.b && !still(active)) active = list; FX.sound('tap'); closePick(); changed(); }
-        function still(list) { var yes = false; [prog.m, prog.a].forEach(function walk(l) { if (l === list) yes = true; l.forEach(function (b) { if (b.b) walk(b.b); if (b.z) walk(b.z); }); }); return yes; }
+        function remove(n, list) { keep(); list.splice(list.indexOf(n), 1); active = list; /* the next block goes where the last one was taken out */ FX.sound('tap'); closePick(); changed(); }
         function undo() { if (locked || !past.length) return; closePick(); prog = C.parse(past.pop()); active = prog.m; o.onTouch(); changed(); }
         function clear() { if (locked || !C.count(prog)) return; closePick(); keep(); prog = C.parse(''); active = prog.m; o.onTouch(); changed(); }
 

@@ -4,6 +4,7 @@
  */
 import type { ActiveIdentity } from '@/src/lib/player/types';
 import type { SdkMessage } from '@/src/lib/player/playSession';
+import { labelOf, wentApart, type SaveCopy, type SaveLabel } from './rules';
 import { OPEN_WAIT_MS, keepSave, openSave, pushSave, restoreSave, type SaveOptions } from './device';
 
 export type SaveMessage = Extract<SdkMessage, { type: 'load' | 'save' | 'restore' }>;
@@ -13,12 +14,26 @@ export interface LoadedReply {
     kept: boolean;
     state: string | null;
     previous: boolean;
+    /** This visit starts a new round (a challenge, the daily card): the SDK sets the unfinished one aside. */
+    fresh?: boolean;
+    /** Still reading, or the player is choosing: the game goes on waiting. */
+    wait?: true;
+}
+/** One side of "Tiếp tục ở máy này hay máy kia?". */
+export type SaveSide = SaveLabel & { at: string };
+export interface LinkOptions extends SaveOptions {
+    waitMs?: number;
+    fresh?: boolean;
+    ask?: (here: SaveSide, there: SaveSide) => Promise<'here' | 'there'>;
 }
 
 /** While playing, the account's copy is refreshed at most this often; a restart and leaving send at once. */
 export const PUSH_EVERY_MS = 30_000;
+/** The SDK gives up after 6 seconds without a word (ANSWER_MS in public/g/g9k.js). */
+const STILL_HERE_MS = 2_500;
+const side = (c: SaveCopy): SaveSide => ({ ...labelOf(c.state), at: c.savedAt });
 
-export function createSaveLink(game: string, identity: () => Promise<ActiveIdentity>, reply: (message: LoadedReply) => void, options: SaveOptions & { waitMs?: number } = {}) {
+export function createSaveLink(game: string, identity: () => Promise<ActiveIdentity>, reply: (message: LoadedReply) => void, options: LinkOptions = {}) {
     /** rev this frame continues from. */
     let base: string | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -31,11 +46,23 @@ export function createSaveLink(game: string, identity: () => Promise<ActiveIdent
     }
     async function handle(message: SaveMessage) {
         const id = await identity();
-        const say = (row: { state: string; previous: unknown } | null) => reply({ type: 'g9k:loaded', kept: !id.ephemeral, state: row?.state ?? null, previous: Boolean(row?.previous) });
+        const say = (row: { state: string; previous: unknown } | null) => reply({ type: 'g9k:loaded', kept: !id.ephemeral, state: row?.state ?? null, previous: Boolean(row?.previous), ...(options.fresh ? { fresh: true } : {}) });
         if (id.ephemeral) return message.type === 'save' ? undefined : say(null);
         if (message.type === 'load') {
             const old = message.old && { ...message.old, rev: crypto.randomUUID() };
-            const row = await openSave(id, game, old, options);
+            let row = await openSave(id, game, old, options);
+            // Asked before the game starts, once: the answer is a new save on top, so no machine asks again.
+            const here = row && options.ask && !options.fresh ? wentApart(row, row.mine) : null;
+            if (row?.previous && here) {
+                const still = setInterval(() => reply({ type: 'g9k:loaded', kept: true, state: null, previous: false, wait: true }), STILL_HERE_MS);
+                const [mine, other] = here === 'current' ? [row, row.previous] : [row.previous, row];
+                const pick = await options.ask!(side(mine), side(other)).finally(() => clearInterval(still));
+                const now = new Date().toISOString();
+                row = (pick === 'here') === (here === 'current')
+                    ? (await keepSave(id.playerId, game, { rev: crypto.randomUUID(), state: row.state, progress: row.progress, savedAt: now }, row.rev)).row
+                    : await restoreSave(id.playerId, game, now);
+                void send(false);
+            }
             base = row?.rev ?? null;
             return say(row);
         }

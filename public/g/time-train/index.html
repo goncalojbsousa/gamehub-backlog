@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Đoàn Tàu Thời Gian</title>
+<!-- Đoàn Tàu Thời Gian · Game9K's own code and drawings. docs/nghiep-vu/110-doan-tau-thoi-gian.md
+     Fonts Baloo 2 and Plus Jakarta Sans: SIL Open Font License 1.1, see ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main class="field" id="field">
+    <canvas id="land"></canvas>
+    <div id="rails"></div>
+    <div id="mouths" aria-hidden="true"></div>
+    <div id="gaps"></div>
+    <header class="top" id="top" hidden>
+        <button class="round" id="bHome" type="button"></button>
+        <div class="board"><b id="where"></b><span id="dots"></span></div>
+        <div class="score" id="score"></div>
+        <span id="soundSlot"></span>
+    </header>
+    <section class="dock" id="dock" hidden></section>
+    <div id="coach"></div>
+    <div class="home" id="home" hidden></div>
+</main>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="facts.js"></script>
+<script src="notes.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

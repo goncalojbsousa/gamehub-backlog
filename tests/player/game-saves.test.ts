@@ -238,7 +238,10 @@ test('one game never reaches the save of another, whatever it sends', async () =
 test('no ranking, score or public page reads a save', () => {
     const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = path.join(dir, f); return statSync(p).isDirectory() ? files(p) : /\.tsx?$/.test(f) ? [p] : []; });
     const users = files('src').filter((f) => !f.startsWith('src/lib/saves/') && /playerGameSave|PlayerGameSave|save_player_game|lib\/saves/.test(readFileSync(f, 'utf8')));
-    assert.deepEqual(users.sort(), ['src/app/api/player/saves/route.ts', 'src/components/play/use-play-session.ts', 'src/context/playerContext.tsx', 'src/lib/player/identity.ts', 'src/lib/player/link.ts', 'src/lib/player/playSession.ts']);
+    assert.deepEqual(users.sort(), ['src/app/api/player/saves/route.ts', 'src/components/play/use-play-session.ts',
+        // The player's own questions and list (doc 100 §1, §5): labels only.
+        'src/components/saves/brief.ts', 'src/components/saves/save-panel.tsx', 'src/components/saves/unfinished-games.tsx',
+        'src/lib/player/carry.ts', 'src/lib/player/playSession.ts']);
 });
 
 test('the three model games: how far, start over, and a case put back move by move', () => {

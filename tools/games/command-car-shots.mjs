@@ -30,6 +30,8 @@ await Promise.all([['390x844', { width: 390, height: 844 }], ['1440x900', { widt
         run(async (p) => { await open(p, { day: 20810 }, ''); await p.waitForTimeout(500); await shot(p, '7-job-of-the-day'); }),
         run(async (p) => { await open(p, { c: 1, i: 2 }, '3(FFR)'); await p.waitForTimeout(400); await p.click('#bRun'); await p.waitForSelector('.stars', { timeout: 15000 }); await p.locator('summary').click(); await p.waitForTimeout(700); await shot(p, '8-result'); }),
         run(async (p) => { await p.locator('.two .plain').nth(1).click(); await p.waitForTimeout(400); await shot(p, '9-notebook'); }),
+        run(async (p) => { await open(p, { c: 1, i: 1 }, '3(FFRL)'); for (let i = 0; i < 2; i++) { await p.click('#bRun'); await p.waitForFunction(() => !CarNow.running()); } await p.waitForTimeout(700); await shot(p, '10-chip-helps'); await p.click('.g9kh-say'); await p.waitForTimeout(400); await shot(p, '11-tips'); }),
+        run(async (p) => { await p.click('#bHome'); await p.waitForTimeout(400); await shot(p, '12-options'); }),
     ];
 }));
 await browser.close(); server.close(); if (errors.length) { console.error(errors); process.exit(1); } console.log('shots done');

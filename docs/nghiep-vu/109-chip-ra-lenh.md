@@ -59,8 +59,9 @@ Kéo hoặc chạm khối để xếp lệnh, bấm Chạy, xe tự hành của 
 ## 4. Chip, sổ và bản lưu
 
 - Chip ngồi lái xe, quay mặt theo hướng xe.
-- **Chip gợi ý khi kẹt** (tài liệu 97, PR #364): `game.js` đã nối `miss`, `wait`, `good`, tab "Chip mách" và nút tắt; `notes.js` có 5 mẹo và 5 điều tìm ra. Đã thử với tệp của nhánh #364. Khi #364 vào main: thêm một dòng `chip-coach.js` vào `index.html`, chạy `tools/learn/build-notes.mts`.
-- **Bản lưu:** một đối tượng JSON ở khoá `g9k_command_car_v1` (`{ v, s, d, p, q }`), sẵn để nối `G9K.save`.
+- **Chip gợi ý khi kẹt** ([tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md)): sai lần hai cùng kiểu, ba lần liền, hoặc đứng yên 40 giây thì Chip nói một câu ở vùng trời phía trên bàn. Sáu kiểu gợi ý, 5 mẹo và 5 điều tìm ra, vào tab "Chip mách" và sổ chung `/me/notebook`. Sửa `notes.js` xong thì chạy `tools/learn/build-notes.mts`.
+- **Bản lưu** ([tài liệu 100](100-ban-luu-toan-cuc.md)): sao và số khối từng màn, việc của ngày, kỷ lục sao, và **chương trình đang ghép dở**. `progress` là tổng số sao (tối đa 84). Vào lại là thấy đúng chương trình cũ; lượt chỉ bắt đầu ở thao tác đầu tiên. Việc của ngày hôm trước thì không mở lại. Luật kiểm tra nằm ở `tidy()` và `resume()` trong `core.js`.
+- **Nút Tuỳ chọn** ở màn chờ: bật tắt Chip gợi ý, chơi lại từ đầu (có hỏi lại, giữ kỷ lục), mở lại bản trước đó. Tốc độ chạy nhanh là cài đặt của máy, không nằm trong bản lưu.
 
 ## 5. Cổng 2: giao diện
 
@@ -80,7 +81,7 @@ Kéo hoặc chạm khối để xếp lệnh, bấm Chạy, xe tự hành của 
 
 - `core.js` luật và màn · `blocks.js` khối kéo thả · `art.js` hình · `text.js`, `notes.js` chữ · `game.js` màn hình.
 - Kéo không giật: đo trang một lần lúc nhấc khối, sau đó chỉ đổi `transform` của khối bay và vạch chỉ chỗ thả.
-- Độ nặng: tải 120 kB, 60 khung hình/giây khi CPU chậm 6 lần và không GPU (`src/data/own-game-weights.json`). Chưa đo trên điện thoại thật.
+- Độ nặng: tải 130 kB, 60 khung hình/giây khi CPU chậm 6 lần và không GPU (`src/data/own-game-weights.json`). Chưa đo trên điện thoại thật.
 - Bàn phím: ↑ ← → thêm lệnh, Space chạy, S từng lệnh, Z lùi, Delete bỏ khối đang chọn.
 - Chữ trong game có tiếng Việt và tiếng Anh. Tên game và tên môn có 12 ngôn ngữ; mười bản ngoài Việt và Anh chưa có người bản ngữ đọc lại.
 - Test: `tests/player/command-car.test.ts`, `tests/mobile/command-car.test.mjs`, `tools/db-test/own_game_command_car.test.sql`.
@@ -91,7 +92,6 @@ Kéo hoặc chạm khối để xếp lệnh, bấm Chạy, xe tự hành của 
 ## 7. Việc còn lại
 
 1. Chủ dự án duyệt ảnh, tên game và môn Tin học.
-2. Nối `chip-coach.js` sau PR #364, nối `G9K.save` sau PR bản lưu.
-3. Vài trẻ chơi thử, xem kỹ bốn màn đầu và màn đầu của mỗi nơi.
-4. Tiến sĩ xem 109b.
-5. Áp migration sau khi gộp.
+2. Vài trẻ chơi thử, xem kỹ bốn màn đầu và màn đầu của mỗi nơi.
+3. Tiến sĩ xem 109b.
+4. Áp migration sau khi gộp.

@@ -6778,6 +6778,8 @@ const ru: Catalogue = {
         "Физика",
     "owngame.g9k-orbit-launch.title":
         "Chip: космический старт",
+    "owngame.g9k-time-train.title":
+        "Поезд времени",
 };
 
 export default ru;

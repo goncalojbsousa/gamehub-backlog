@@ -6778,6 +6778,8 @@ const hi: Catalogue = {
         "भौतिकी",
     "owngame.g9k-orbit-launch.title":
         "Chip का रॉकेट सफ़र",
+    "owngame.g9k-time-train.title":
+        "समय की रेलगाड़ी",
 };
 
 export default hi;
