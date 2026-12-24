@@ -153,7 +153,9 @@ Dù chọn hướng nào:
 
 **Không may rủi:** ở mỗi chỗ bố mẹ khác nhau, đúng bốn cây con theo mỗi bên. Tám mùa luôn có cùng một bộ thời tiết, chỉ đổi thứ tự. Lai lại cùng một cặp ở cùng thời điểm luôn ra cùng tám cây. Test chặn `Math.random` trong `core.js`; `game.js` chỉ dùng nó để chọn đề mới.
 
-**Ba cách chơi:** Tám mùa (điểm là tổng giạ), Đề hôm nay (mọi người cùng đề, chỉ lần đầu tính điểm), Mùa nối mùa (đi tới khi kho thóc cạn).
+**Ba cách chơi:** Tám mùa, Đề hôm nay (mọi người cùng đề, lần đầu được ghi lại), Mùa nối mùa (đi tới khi kho thóc cạn).
+
+**Một bảng, một loại điểm:** chỉ **Tám mùa** gửi điểm lên bảng kỷ lục. Đây là chế độ nút "Bắt đầu" mở, nên Thách bạn cũng dùng nó, và ván nào cũng có cùng bộ thời tiết. Hai chế độ kia chỉ ghi kỷ lục riêng trong bản lưu của người chơi; đề hôm nay so với bạn bằng nút chép kết quả.
 
 ### Cân bằng
 
@@ -166,7 +168,7 @@ Máy chơi thử, `node tools/games/rice-breeder-sim.mjs`. **Chưa thử với n
 | Lai, chọn bằng mắt | 1.153 | 3.009, 20 mùa |
 | Lai, xem DNA | 1.234, cao nhất 1.355 | 3.907, 24 mùa |
 
-**Điểm yếu:** ở chế độ Mùa nối mùa, điểm một ván phụ thuộc thứ tự thời tiết nhiều hơn hai chế độ kia. Ba chế độ gửi chung một loại điểm nên bảng kỷ lục của game nghiêng về Mùa nối mùa.
+Ở Mùa nối mùa, điểm một ván phụ thuộc thứ tự thời tiết nhiều hơn, thêm một lý do không đưa lên bảng.
 
 ### Học tập
 

@@ -55,9 +55,9 @@ test('no network, no ads, nothing Game9K does not allow, no frightening words', 
     assert.doesNotMatch(read(DIR + 'core.js'), /Math\.random/, 'the rules only follow the seed');
 });
 
-test('one run is one round with one whole score; the day played again sends none', () => {
+test('one run is one round; only eight seasons sends a score, so the table holds one kind', () => {
     const js = read(DIR + 'game.js');
-    assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(g\.total\)/g)?.length, 1); assert.equal(js.match(/G9K\.ready\(\)/g)?.length, 1); assert.match(js, /if \(replay\) G9K\.roundEnd\(\); else G9K\.roundEnd\(g\.total\)/);
+    assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(g\.total\)/g)?.length, 1); assert.equal(js.match(/G9K\.ready\(\)/g)?.length, 1); assert.match(js, /if \(m === 'eight'\) G9K\.roundEnd\(g\.total\); else G9K\.roundEnd\(\);/); assert.match(js, /else play\(\{ mode: 'eight' \}\)/, 'the main button, also after a challenge, opens the mode that counts');
 });
 
 test('eight young plants: four take after each side at every place, and each mix of traits is there equally often', () => {
