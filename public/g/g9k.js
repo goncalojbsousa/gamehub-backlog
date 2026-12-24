@@ -258,7 +258,7 @@
                     }
                     if (!framed || elsewhere()) return local();
                     var text = get(key + ':moved') ? null : former(options), old = parse(text);
-                    ask({ type: 'g9k:load', old: old === null ? null : { state: text, progress: reach(old), at: old.at } }, function (reply) {
+                    ask({ type: 'g9k:load', old: old === null ? null : { state: write(old), progress: reach(old), at: old.at } }, function (reply) {
                         if (!reply || !reply.kept) return local();
                         // Taken in: from now on the player's own copy counts, and this one stays as it was.
                         if (old !== null) put(key + ':moved', '1');

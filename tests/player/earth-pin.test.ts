@@ -124,7 +124,7 @@ test('the save says how far the player is, takes the old one in, and starting ov
     const old = { v: 1, plays: 9, best: { asia: 4100, africa: 1600 }, seen: { fuji: 700, everest: 0 }, day: { n: 20810, first: 3000, best: 3100, marks: [1, 2] } }, s = C.clean(old);
     assert.deepEqual(s.stars, { asia: 3, africa: 1 }); assert.equal(C.reached(old), 402); assert.equal(C.reached(null), 0);
     const f = C.again(s); assert.deepEqual([f.stars, f.best, f.seen, f.day.first, f.now], [{}, old.best, old.seen, 3000, null]); assert.deepEqual(C.clean(JSON.parse(JSON.stringify(f))).stars, {}, 'the stars do not come back from the bests'); assert.equal(C.nextJourney(f).id, 'viet-nam');
-    const js = read(DIR + 'game.js'); assert.match(js, /G9K\.load\(\{ old: 'g9k_earth_pin_v1', progress: EarthCore\.reached \}\)/); assert.doesNotMatch(js, /localStorage|document\.cookie/);
+    const js = read(DIR + 'game.js'); assert.match(js, /G9K\.load\(\{ old: 'g9k_earth_pin_v1', progress: EarthCore\.reached, /); assert.doesNotMatch(js, /localStorage|document\.cookie/);
 });
 
 test('notes fit the study notebook: at most sixty, each place and each tip', () => {

@@ -54,7 +54,7 @@ test('no network, no ads, nothing Game9K does not allow, and no scare words', ()
 test('one city is one round: opened once in the code, closed once with points and once without', () => {
     const js = read(DIR + 'game.js');
     assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(pts\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(\)/g)?.length, 1); assert.match(js, /G9K\.ready\(\)/);
-    assert.doesNotMatch(js, /localStorage/, 'the save goes through G9K only'); assert.match(js, /^G9K\.load\(\{ old: 'g9k_light_city_v1', progress: LightCore\.reached \}\)/m); assert.match(read(FILES[0]), /shell\.js[\s\S]*chip-coach\.js[\s\S]*game\.js/);
+    assert.doesNotMatch(js, /localStorage/, 'the save goes through G9K only'); assert.match(js, /^G9K\.load\(\{ old: 'g9k_light_city_v1', progress: LightCore\.reached, /m); assert.match(read(FILES[0]), /shell\.js[\s\S]*chip-coach\.js[\s\S]*game\.js/);
 });
 
 test('twelve cities, each with a name, room between places and a way to three stars', () => {

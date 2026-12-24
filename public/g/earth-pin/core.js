@@ -60,6 +60,8 @@
     function judge(id, pin, clues, far) { var away = off(id, pin); return { pin: pin, away: away, km: km(D.PLACES[id].at, pin), pts: points(away, clues, far), grade: grade(away, far) }; }
     /** How far the player has come, a number that only grows: stars of the journeys, then places met. */
     function reached(s) { var o = clean(s), n = 0; D.JOURNEYS.forEach(function (j) { n += o.stars[j.id] || 0; }); return n * 100 + Object.keys(o.seen).length; }
+    /** What "Unfinished games" says: the next journey and the stars. Nothing for a player without a journey, or with all of them. */
+    function label(o) { var s = clean(o), all = D.JOURNEYS.length, gone = Object.keys(s.stars).length; return { level: Math.min(all, gone + 1), score: D.JOURNEYS.reduce(function (n, j) { return n + (s.stars[j.id] || 0); }, 0), done: !resume(s.now, dayOf(Date.now())) && (!gone || gone === all) }; }
     /** Start over: the stars go; the best scores, the notebook and today's score stay. */
     function again(s) { var f = clean(s); f.stars = {}; f.now = null; return f; }
     function clean(o) {
@@ -83,6 +85,6 @@
     /** The first journey without a star yet, then the one with the lowest score. */
     function nextJourney(s) { var open = D.JOURNEYS.filter(function (j) { return !s.stars[j.id]; }); return open[0] || D.JOURNEYS.slice().sort(function (a, b) { return (s.best[a.id] || 0) - (s.best[b.id] || 0); })[0]; }
 
-    var api = { ROUND: ROUND, FULL: FULL, FAR: FAR, CLUES: CLUES, km: km, way: way, off: off, points: points, grade: grade, stars: stars, dayOf: dayOf, daily: daily, free: free, journey: journey, clean: clean, keep: keep, saw: saw, judge: judge, pack: pack, resume: resume, reached: reached, again: again, nextJourney: nextJourney };
+    var api = { ROUND: ROUND, FULL: FULL, FAR: FAR, CLUES: CLUES, km: km, way: way, off: off, points: points, grade: grade, stars: stars, dayOf: dayOf, daily: daily, free: free, journey: journey, clean: clean, keep: keep, saw: saw, judge: judge, pack: pack, resume: resume, reached: reached, label: label, again: again, nextJourney: nextJourney };
     if (node) module.exports = api; else root.EarthCore = api;
 })(typeof window !== 'undefined' ? window : this);
