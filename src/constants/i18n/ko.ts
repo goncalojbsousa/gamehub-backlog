@@ -2046,7 +2046,7 @@ const ko: Catalogue = {
     "quality.trial":
         "시험 중",
     "quality.liked":
-        "GamePix 투표 {n}표 중 {p}%가 좋아했어요.",
+        "투표 {n}표 중 {p}%가 좋아했어요.",
     "quality.likedBody":
         "2만여 개 게임 중 실제 플레이어 투표로 고르고, 제목·설명·표지를 다시 확인했어요. Game9K에서 28일 동안 200회 열리면 Game9K만의 Q 점수도 생겨요.",
     "quality.badgeLabel":

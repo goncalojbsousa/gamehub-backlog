@@ -2046,7 +2046,7 @@ const ja: Catalogue = {
     "quality.trial":
         "お試し中",
     "quality.liked":
-        "GamePixの{n}票のうち、{p}%が「好き」と評価。",
+        "{n}票のうち、{p}%が「好き」と評価。",
     "quality.likedBody":
         "2万本以上からプレイヤーの実際の投票で選び、タイトル・説明・カバーを確認しました。Game9Kで28日間に200セッションに達すると、Game9K独自のQスコアも付きます。",
     "quality.badgeLabel":

@@ -2046,7 +2046,7 @@ const fr: Catalogue = {
     "quality.trial":
         "En test",
     "quality.liked":
-        "{p} % des joueurs ont aimé, sur {n} votes sur GamePix.",
+        "{p} % des joueurs ont aimé, sur {n} votes.",
     "quality.likedBody":
         "Choisi parmi plus de 20 000 jeux selon les vrais votes des joueurs, puis revu : titre, description et couverture. Après 200 sessions sur Game9K en 28 jours, il reçoit aussi la note Q de Game9K.",
     "quality.badgeLabel":

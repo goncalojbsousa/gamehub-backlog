@@ -2046,7 +2046,7 @@ const zh: Catalogue = {
     "quality.trial":
         "试用中",
     "quality.liked":
-        "{p}% 的玩家喜欢，来自 GamePix 上的 {n} 次投票。",
+        "{p}% 的玩家喜欢，来自 {n} 次投票。",
     "quality.likedBody":
         "按玩家真实投票从两万多款游戏中选出，再逐一核对名称、简介和封面。28 天内在 Game9K 打开满 200 次后，还会有 Game9K 自己的 Q 分。",
     "quality.badgeLabel":
