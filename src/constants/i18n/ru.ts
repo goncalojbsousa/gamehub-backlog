@@ -6816,6 +6816,8 @@ const ru: Catalogue = {
         "Не смотри прямо на Солнце. Нужны очки ISO 12312-2 или изображение на бумаге через маленькое отверстие. Солнечные очки небезопасны.",
     "owngame.g9k-rice-breeder.title":
         "Chip выводит сорта риса",
+    "owngame.g9k-color-lab.title":
+        "Цветная лаборатория Chip",
 };
 
 export default ru;

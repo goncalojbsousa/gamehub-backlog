@@ -304,5 +304,11 @@
         "webgl": true,
         "fps": 46,
         "slow": 5
+    },
+    "g9k-color-lab": {
+        "kb": 97,
+        "webgl": false,
+        "fps": 57,
+        "slow": 1
     }
 }

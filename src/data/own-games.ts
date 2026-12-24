@@ -67,7 +67,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
  * 'g9k-chip-family-tree-18' in 20270129090000_own_game_chip_family_tree_18 (docs/nghiep-vu/119-chip-family-tree-18.md),
  * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
- * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md).
+ * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
+ * 'g9k-color-lab' in 20270202090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -531,6 +532,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Spot the mistake 3D animal anatomy puzzle, biology.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-color-lab',
+        title: 'Phòng màu của Chip',
+        url: '/g/color-lab/index.html',
+        image: '/g/covers/color-lab.png',
+        description: 'Pha ba ngọn đèn rồi pha ba lọ mực cho khớp màu đích, càng ít lần pha càng nhiều điểm. Thấy vì sao thêm đèn thì sáng lên, thêm mực lại tối đi. Có màu của ngày, mã thách bạn và chế độ đọc màu bằng chữ cho người khó phân biệt màu.',
+        searchEn: 'Color mixing match science puzzle.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -592,4 +602,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-family-tree-18': ['MEMORY', 'LOGIC'],
     'g9k-rice-breeder': ['LOGIC', 'MATH'],
     'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
+    'g9k-color-lab': ['LOGIC', 'CREATIVITY'],
 };

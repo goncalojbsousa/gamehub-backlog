@@ -6816,6 +6816,8 @@ const ja: Catalogue = {
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
     "owngame.g9k-rice-breeder.title":
         "Chip の稲の品種づくり",
+    "owngame.g9k-color-lab.title":
+        "Chip の色の実験室",
 };
 
 export default ja;
