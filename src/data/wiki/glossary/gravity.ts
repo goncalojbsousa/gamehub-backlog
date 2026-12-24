@@ -28,7 +28,7 @@ Gravity on the surface of the Moon is only about one sixth of Earth’s. With th
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['glossary/orbit', 'glossary/gravity-assist', 'glossary/planet'],
+    related: ['space/gravity', 'glossary/orbit', 'glossary/gravity-assist', 'glossary/planet'],
     sources: [
         { title: 'NASA Space Place: What Is Gravity?', url: 'https://spaceplace.nasa.gov/what-is-gravity/en/', accessed: '2026-12-24' },
         { title: 'NASA NSSDCA: Planetary Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/', accessed: '2026-12-24' },

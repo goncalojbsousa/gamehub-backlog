@@ -26,7 +26,7 @@ Your hand touches a hot cup and pulls back, usually before you even feel the pai
         },
     },
     gameIds: ['g9k-nerve-path'],
-    related: ['glossary/neuron', 'glossary/action-game'],
+    related: ['life/neuron', 'glossary/neuron', 'glossary/action-game'],
     newsSlugs: ['nerve-path-guide'],
     sources: [
         { title: 'NCBI Bookshelf NBK544292', url: 'https://www.ncbi.nlm.nih.gov/books/NBK544292/', accessed: '2026-12-24' },

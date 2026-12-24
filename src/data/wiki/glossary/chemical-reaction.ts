@@ -28,7 +28,7 @@ An iron nail left in the rain slowly turns brown with rust. The iron has joined 
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['glossary/molecule', 'glossary/enzyme'],
+    related: ['chemistry/chemical-reaction', 'glossary/molecule', 'glossary/enzyme'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e: 2.3 Chemical Reactions', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/2-3-chemical-reactions', accessed: '2026-12-24' },

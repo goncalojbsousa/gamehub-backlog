@@ -28,7 +28,7 @@ Lemon juice has a pH of about 2, pure water is 7, and water with baking soda is 
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['glossary/chemical-reaction', 'glossary/molecule'],
+    related: ['chemistry/ph-scale', 'glossary/chemical-reaction', 'glossary/molecule'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e: 14.2 pH and pOH', url: 'https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh', accessed: '2026-12-24' },

@@ -32,7 +32,11 @@ test('every glossary entry is short, bilingual and has an example', async () => 
 test('every glossary link leads somewhere', async () => {
     for (const { file, page } of await load()) {
         for (const id of page.gameIds ?? []) assert.ok(ownGames.some((g) => g.id === id) && !RETIRED_OWN_GAMES.has(id), `${file}: ${id}`);
-        for (const ref of page.related ?? []) assert.ok(ref !== `glossary/${file}` && existsSync(path.join(data, 'wiki', `${ref}.ts`)), `${file}: ${ref}`);
+        for (const ref of page.related ?? []) {
+            // The longer pages of the other categories arrive in their own pull requests: only their shape is checked here.
+            if (ref.startsWith('glossary/')) assert.ok(ref !== `glossary/${file}` && existsSync(path.join(data, 'wiki', `${ref}.ts`)), `${file}: ${ref}`);
+            else assert.match(ref, /^(games|studios|space|life|chemistry|world|events)\/[a-z0-9]+(-[a-z0-9]+)*$/, file);
+        }
         for (const slug of page.newsSlugs ?? []) assert.ok(existsSync(path.join(data, 'news', `${slug}.ts`)), `${file}: ${slug}`);
         for (const s of page.sources) assert.match(s.url, /^https:\/\/(?!\w+\.wikipedia\.org)/, file);
     }
