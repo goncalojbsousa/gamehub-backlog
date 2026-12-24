@@ -19,6 +19,7 @@ import { STAGE_IDS } from '@/src/lib/journey/stages';
 import { SolarMap2d } from '@/src/components/journey/solar/solar-map-2d';
 import type { BodyId, BodyState } from '@/src/components/journey/solar/bodies';
 import type { AstroEvent } from '@/src/lib/astro/events';
+import { isSolarEclipse } from '@/src/lib/astro/eclipses';
 import type { AstroEventPage } from '@/src/lib/astro/server';
 import { AlignmentFinder } from './alignment-finder';
 import { Countdown, useNow, vnDayText, vnText, weekText, whenText } from './countdown';
@@ -108,7 +109,9 @@ export function AstroEventView({ event: built }: { event: AstroEvent }) {
                     <p className="mt-2 text-xs text-color_text_sec">
                         {event.kind.startsWith('eclipse') ? t('astro.source.nasa') : event.week ? t('astro.challenge.secret') : event.kind === 'parade' ? t('astro.source.parade', { deg: event.spread ?? 0 }) : t('astro.source.jpl', { min: event.errorMin })}
                     </p>
-                    {event.where ? <p className="mt-1 text-sm text-color_text">{t(event.vietnam ? 'astro.where.vn' : 'astro.where', { where: event.where })}</p> : null}
+                    {event.where ? <p className="mt-1 text-sm text-color_text">{t(event.vietnam === 'part' ? 'astro.where.vnPart' : event.vietnam ? 'astro.where.vn' : 'astro.where', { where: event.where })}</p> : null}
+                    {event.where === null ? <p className="mt-1 text-sm text-color_text">{t('astro.where.none')}</p> : null}
+                    {isSolarEclipse(event) ? <p className="mt-3 rounded-lg border border-color_accent/40 p-3 text-sm text-color_text"><span aria-hidden>🕶️ </span>{t('astro.eyes')}</p> : null}
                     {event.big ? <p className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm text-color_text">⚡ {t('astro.boostRule', { bodies, day: weekText(event, locale) ?? vnDayText(event.at, locale) })}</p> : null}
                 </header>
 
