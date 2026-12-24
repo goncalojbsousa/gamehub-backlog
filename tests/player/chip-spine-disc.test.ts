@@ -54,7 +54,7 @@ test('no network, no camera or microphone, no ads, no countdown, nothing left to
 test('gentle, honest words: no scare, no medical claim, no illness name outside the rules', () => {
     for (const f of [...FILES, 'src/data/own-games.ts']) assert.doesNotMatch(f.startsWith('src') ? ownGames.find((x) => x.id === ID)!.description : read(f), /chuẩn y khoa|ngay lập tức gây|Đã kiểm chứng|ung thư|\bcancer|40 phút|40 minutes|vòng quay|may mắn|\blucky\b|quảng cáo|Chíp|máu|\bblood|đừng bỏ lỡ/iu, f);
     const vi = words('vi').ui.safe, en = words('en').ui.safe;
-    assert.equal(vi, 'Game không thay cho bác sĩ. Nếu đau lưng kèm tê hay yếu chân, hoặc khó đi tiểu, cần đi khám ngay.');
+    assert.equal(vi, 'Game không thay cho bác sĩ. Nếu đau lưng kèm tê hay yếu chân, tê vùng mông hoặc bẹn, hoặc khó đi tiểu, cần đi khám ngay.');
     for (const id of ['herniation', 'see-doctor']) assert.deepEqual(N.found[id].care, [vi, en]);
     const js = read(DIR + 'game.js'); assert.ok((js.match(/'fine safe'/g) ?? []).length >= 3, 'home, pause and result all carry the safety line'); assert.match(js, /free = \{ herniation: 1, 'see-doctor': 1/);
     assert.match(read(SOURCES), /Chờ bác sĩ hoặc tiến sĩ xác nhận/); assert.match(words('vi').ui.about, /một người lớn/);

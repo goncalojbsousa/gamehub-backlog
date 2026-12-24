@@ -69,7 +69,7 @@ const article: NewsArticle = {
             ],
             oneLiner: 'chọn tư thế để đĩa đệm nhẹ nhõm cả ngày.',
         },
-        note: 'Game không thay cho bác sĩ. Nếu đau lưng kèm tê hay yếu chân, hoặc khó đi tiểu, cần đi khám ngay. Số trong game chỉ để so sánh, mỗi người mỗi khác.',
+        note: 'Game không thay cho bác sĩ. Nếu đau lưng kèm tê hay yếu chân, tê vùng mông hoặc bẹn, hoặc khó đi tiểu, cần đi khám ngay. Số trong game chỉ để so sánh, mỗi người mỗi khác.',
     },
     en: {
         title: 'Chip Explores the Spinal Disc: a day in the life of your back',
@@ -115,7 +115,7 @@ const article: NewsArticle = {
             ],
             oneLiner: 'choose positions that give the disc an easy day.',
         },
-        note: 'The game does not replace a doctor. If back pain comes with numb or weak legs, or trouble peeing, get medical help right away. The numbers are only for comparing. Everybody is different.',
+        note: 'The game does not replace a doctor. If back pain comes with numb or weak legs, numbness around the bottom or groin, or trouble peeing, get medical help right away. The numbers are only for comparing. Everybody is different.',
     },
     cards: {
         zh: '上课、打字、搬箱子、睡觉：每种姿势对椎间盘的压力都不同。让腰轻松一整天！',

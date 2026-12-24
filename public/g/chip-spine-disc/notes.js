@@ -5,7 +5,7 @@
  */
 (function (root) {
     'use strict';
-    var CARE = ['Game không thay cho bác sĩ. Nếu đau lưng kèm tê hay yếu chân, hoặc khó đi tiểu, cần đi khám ngay.', 'This game does not replace a doctor. If back pain comes with numb or weak legs, or trouble peeing, get medical help right away.'];
+    var CARE = ['Game không thay cho bác sĩ. Nếu đau lưng kèm tê hay yếu chân, tê vùng mông hoặc bẹn, hoặc khó đi tiểu, cần đi khám ngay.', 'This game does not replace a doctor. If back pain comes with numb or weak legs, numbness around the bottom or groin, or trouble peeing, get medical help right away.'];
     var api = {
         found: {
             'disc-cushion': { title: ['Đĩa đệm là gì', 'What a disc is'], source: 'OpenStax Anatomy & Physiology 7.3', text: ['Giữa hai đốt sống có một lớp đệm gọi là đĩa đệm. Nó giúp lưng uốn được và đỡ sức nặng. Trong game, bạn chăm đĩa nằm giữa đốt L4 và L5, gần cuối thắt lưng.', 'Between two vertebrae lies a cushion called a disc. It lets the back bend and helps carry weight. In this game you look after the disc between L4 and L5, low in the back.'] },

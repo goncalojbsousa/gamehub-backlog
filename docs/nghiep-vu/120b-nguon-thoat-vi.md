@@ -49,6 +49,6 @@ Nachemson (1964–1970) thấy ngồi cao hơn đứng, khoảng 20–40% theo m
 | Có người thoát vị mà không thấy gì; thường đỡ dần; vận động nhẹ giúp ích | [NHS, Slipped disc](https://www.nhs.uk/conditions/slipped-disc/) | Trích đoạn |
 | Dấu hiệu cần đi khám ngay | [NHS, Slipped disc](https://www.nhs.uk/conditions/slipped-disc/): đau lưng kèm đau, tê, yếu hai chân; tê quanh vùng kín; khó đi tiểu | Trích đoạn |
 
-Câu an toàn trong game ngắn hơn danh sách của NHS: **không nhắc tê quanh vùng kín và mất kiểm soát đại tiện**. Người duyệt nên quyết có thêm không.
+Câu an toàn: chủ dự án duyệt thêm "tê vùng mông hoặc bẹn" ngày 24/12/2026, theo dấu hiệu "numbness or tingling around your genitals or buttocks" của [NHS, Slipped disc](https://www.nhs.uk/conditions/slipped-disc/) (đọc trích đoạn). Trong 12 ngôn ngữ, vùng này gọi bằng lời nhẹ: mông, bẹn. Game **chưa nhắc** mất kiểm soát đại tiện, tiểu tiện, cũng là dấu hiệu NHS nêu.
 
 **Không dùng:** "đứng dậy mỗi 40 phút", "đệm lót y khoa", "gây thoát vị ngay lập tức", mọi con số 180% và 300%.
