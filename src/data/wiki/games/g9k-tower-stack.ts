@@ -69,7 +69,7 @@ Anyone, including children who cannot read yet. Rounds are short and easy to sto
     },
     gameIds: ['g9k-xay-thap'],
     newsSlugs: ['tower-stack-guide'],
-    related: ['games/g9k-star-raid'],
+    related: ['games/g9k-star-raid', 'games/g9k-bridge-builder'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

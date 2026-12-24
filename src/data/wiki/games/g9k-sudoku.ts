@@ -83,7 +83,7 @@ Children who know the numbers 1 to 9 can try Easy. Adults who enjoy a quiet thin
     },
     gameIds: ['g9k-sudoku'],
     newsSlugs: ['sudoku-guide'],
-    related: [],
+    related: ['games/g9k-minesweeper', 'games/g9k-grid-reveal'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;
