@@ -20,6 +20,8 @@
  *   G9K.roundStart();
  *   G9K.roundEnd(1250);   // leave the number out if the game has no score
  *
+ *   G9K.together(true);   // before roundStart(): two people on this device, no XP or record
+ *
  * LOADING (optional, recommended):
  *
  *   G9K.loading(40);      // 0–100 while assets load; the page may show it
@@ -68,6 +70,7 @@
     var MAX_ERRORS = 5;
     var framed = window.parent !== window;
     var playing = false;
+    var together = false;
     var lastScore; // set by G9K.score(), used when a round ends by itself
     var sceneOf = null; // set by G9K.scene(): the last round as data for a moment
     var isReady = false;
@@ -131,9 +134,12 @@
         roundEnd: function (score) {
             if (!playing) return warn('roundEnd() without roundStart(), or called twice; ignored.');
             playing = false;
+            if (together) return; // no XP, no record; play time still counts
             var n = whole(score === undefined ? lastScore : score);
             post(n === undefined ? { type: 'g9k:round_end' } : { type: 'g9k:round_end', score: n });
         },
+        /** The coming rounds end unreported. */
+        together: function (on) { together = on === true; },
         learn: function (id) {
             if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
             post({ type: 'g9k:learn', id: id });
