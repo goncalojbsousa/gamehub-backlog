@@ -3,7 +3,7 @@
  * content (docs/nghiep-vu/126-bounty-game9k.md). Server only.
  *
  * SECURITY_REPORT_TO        where reports go; the site's own address when unset.
- * SECURITY_REPORT_FALLBACK  SECRET second address, used when the first cannot be reached.
+ * ADMIN_EMAIL               SECRET second address, used when the first cannot be reached.
  *                           Unset: no second try. Never written in code, tests or docs.
  */
 import { resendGet, resendSend, type ResendMail } from '@/src/lib/mail/resend';
@@ -16,7 +16,7 @@ const COPY_TAG = { kind: 'security-report-copy' } as const;
 
 export const reportTo = (): string => process.env.SECURITY_REPORT_TO?.trim() || DEFAULT_REPORT_TO;
 export function reportFallback(): string | null {
-    const to = process.env.SECURITY_REPORT_FALLBACK?.trim();
+    const to = process.env.ADMIN_EMAIL?.trim();
     return to && to.toLowerCase() !== reportTo().toLowerCase() ? to : null;
 }
 

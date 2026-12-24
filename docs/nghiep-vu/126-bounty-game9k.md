@@ -133,7 +133,7 @@ Mở khi mục 8 đã có câu trả lời.
 Form thay cho bảng `SecurityReport` từng đề xuất ở đây: báo cáo đi thẳng qua email, **không lưu vào database** và không ghi nội dung vào log, nên không cần migration.
 
 - **Ô nhập:** mô tả lỗi (bắt buộc); các bước, địa chỉ trang hoặc API, email, tên ghi công (không bắt buộc). Không cần đăng nhập.
-- **Đường đi:** `POST /api/security-report` gửi qua Resend tới `SECURITY_REPORT_TO` (mặc định `admin@game9k.com`). Lỗi hoặc quá 8 giây thì gửi tới `SECURITY_REPORT_FALLBACK`. Cả hai lỗi thì trang giữ nguyên chữ đã viết và hiện địa chỉ email để người dùng tự gửi.
+- **Đường đi:** `POST /api/security-report` gửi qua Resend tới `SECURITY_REPORT_TO` (mặc định `admin@game9k.com`). Lỗi hoặc quá 8 giây thì gửi tới `ADMIN_EMAIL`. Cả hai lỗi thì trang giữ nguyên chữ đã viết và hiện địa chỉ email để người dùng tự gửi.
 - **Thư bị trả về muộn:** Resend gọi `POST /api/webhooks/resend`. Route kiểm chữ ký trước, rồi đọc lại thư từ Resend và gửi bản sao tới địa chỉ dự phòng. Nhận ba sự kiện: `email.bounced`, `email.failed` và `email.suppressed` (sau một lần bị trả hẳn, Resend ngừng gửi tới địa chỉ đó và chỉ báo `suppressed`).
 - **Chống bot:** ô bẫy ẩn; 5 báo cáo mỗi giờ cho một IP và 40 mỗi giờ cho cả máy chủ. Bộ đếm nằm trong bộ nhớ của từng máy chủ, nên là giới hạn tương đối. Ô bẫy có chữ thì trang báo chưa gửi được và hiện email, không giả vờ đã nhận: trình duyệt từng tự điền ô bẫy của người thật.
 - **Dữ liệu cá nhân:** Resend là bên xử lý nội dung báo cáo và giữ một bản theo chính sách của họ. Form và trang quyền riêng tư (bản Việt và Anh) đều nói rõ.
@@ -142,7 +142,7 @@ Form thay cho bảng `SecurityReport` từng đề xuất ở đây: báo cáo �
 | --- | --- | --- |
 | `RESEND_API_KEY`, `EXPERT_MAIL_FROM` | Có | Form báo chưa gửi được và hiện email |
 | `SECURITY_REPORT_TO` | Không | Dùng `admin@game9k.com` |
-| `SECURITY_REPORT_FALLBACK` (bí mật) | Nên có | Không có lần gửi thứ hai |
+| `ADMIN_EMAIL` (bí mật) | Nên có | Không có lần gửi thứ hai |
 | `RESEND_WEBHOOK_SECRET` (bí mật) | Nên có | Route webhook trả 503 |
 
 Khoá Resend chỉ có quyền gửi thì không đọc lại được thư bị trả: khi đó địa chỉ dự phòng nhận mã thư để mở trong Resend. Không ghi giá trị của biến nào vào repo.

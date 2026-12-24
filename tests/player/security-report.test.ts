@@ -33,7 +33,7 @@ beforeEach(() => {
     answer = () => 200;
     stored = { status: 200, body: { subject: '[Game9K] Báo lỗi bảo mật G9K-1', text: MARK, reply_to: ['finder@example.com'], tags: [{ name: 'kind', value: 'security-report' }] } };
     resetReportLimit();
-    Object.assign(process.env, { RESEND_API_KEY: 'test', EXPERT_MAIL_FROM: 'Game9K <x@example.com>', SECURITY_REPORT_TO: FIRST, SECURITY_REPORT_FALLBACK: SECOND, RESEND_WEBHOOK_SECRET: SECRET });
+    Object.assign(process.env, { RESEND_API_KEY: 'test', EXPERT_MAIL_FROM: 'Game9K <x@example.com>', SECURITY_REPORT_TO: FIRST, ADMIN_EMAIL: SECOND, RESEND_WEBHOOK_SECRET: SECRET });
     for (const k of ['error', 'warn', 'info', 'log'] as const)  console[k] = (...a: unknown[]) => void (logged += a.join(' '));
     globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
         assert.ok(String(url).startsWith('https://api.resend.com/emails'), `unexpected request to ${url}`);
@@ -95,7 +95,7 @@ test('both fail, no second address, or Resend is off: an error the page can show
     assert.deepEqual(await res.json(), { error: 'send' });
     assert.equal(sent.length, 2);
     sent = [];
-    delete process.env.SECURITY_REPORT_FALLBACK;
+    delete process.env.ADMIN_EMAIL;
     assert.equal((await post(good)).status, 502);
     assert.equal(sent.length, 1);
     sent = [];
@@ -185,7 +185,7 @@ test('webhook: other mail, other events, the copy itself, or no second address s
         const res = await hook(body);
         assert.deepEqual([res.status, await res.json()], [200, { result: 'ignored' }], body);
     }
-    delete process.env.SECURITY_REPORT_FALLBACK;
+    delete process.env.ADMIN_EMAIL;
     assert.deepEqual(await (await hook(event())).json(), { result: 'ignored' });
     assert.equal(sent.length, 0);
 });

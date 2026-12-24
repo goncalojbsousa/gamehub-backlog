@@ -6,7 +6,7 @@ const MAX_BYTES = 256 * 1024;
 
 /**
  * POST /api/webhooks/resend: Resend's webhook (email.bounced, email.failed, email.suppressed).
- * A report that could not be delivered is copied to SECURITY_REPORT_FALLBACK. Nothing is read
+ * A report that could not be delivered is copied to ADMIN_EMAIL. Nothing is read
  * before the signature is checked. 502 makes Resend send the event again later.
  */
 export async function POST(request: Request) {
