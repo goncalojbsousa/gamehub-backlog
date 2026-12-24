@@ -6,6 +6,8 @@ import { logAdminAction } from '@/src/utils/adminLogger';
 import { mergeQaGates, needsRules, parseQaGates, reviewSchema, reviewTransition, type QaGates, type SubmissionStatus } from '@/src/lib/studio/rules';
 import { cleanRuleCodes, gatesOfRules } from '@/src/lib/studio/game-rules';
 import { openSourceCredit, readDeclaration } from '@/src/lib/studio/declaration';
+import { parseMadeBy } from '@/src/lib/made-by/rules';
+import { madeByColumn } from '@/src/lib/made-by/server';
 import { clientIp } from '@/src/lib/studio/server';
 import { CATALOG_TAG, TRIAL_DAYS, studioSlugFor } from '@/src/lib/catalog/shared';
 import { CURATION_TAG } from '@/src/lib/shelves/tags';
@@ -76,11 +78,15 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
                     trialEndsAt: new Date(now.getTime() + TRIAL_DAYS * 86_400_000),
                 },
             });
+            const madeBy = madeByColumn(parseMadeBy(sub.madeBy));
             const curation = {
                 shelf: 'TRIAL',
                 ageRating: sub.ageRating,
                 primarySkill: sub.primarySkill,
                 hasResultSdk: sub.usesSdk,
+                // Doc 115: as the studio declared it; an admin confirms it in "Duyệt game".
+                madeBy,
+                madeByConfirmedAt: null,
                 updatedAt: now,
                 updatedById: admin.id,
             };
@@ -96,6 +102,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
                     imageUrl: sub.imageUrl,
                     orientation: sub.orientation,
                     usesSdk: sub.usesSdk,
+                    madeBy,
                     status: 'LIVE',
                     qaGates: gates,
                     submittedById: sub.submittedById,

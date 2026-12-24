@@ -33,6 +33,9 @@ import { TESTED_KEY } from '@/src/lib/playground/inspector';
 import { RightsFields, rightsFrom, toDeclaration } from './rights-fields';
 import { useStudioCopy } from '../copy';
 import { useSubmitCopy } from './copy';
+import { MadeByFields } from '@/src/components/made-by/made-by-fields';
+import { useMadeByCopy } from '@/src/components/made-by/use-copy';
+import { aiUseOf, type MadeByParts } from '@/src/lib/made-by/rules';
 import { isGame9kUrl } from '@/src/lib/studio/fields';
 import { RuleChips } from '@/src/components/studio/rule-chips';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
@@ -58,9 +61,11 @@ interface Draft {
     /** Required in the form; '' until chosen (older submissions have none). */
     stage: Stage | '';
     usesSdk: boolean;
+    /** Doc 115: all five are required in the form; empty until chosen. */
+    madeBy: MadeByParts;
 }
 
-const EMPTY: Draft = { title: '', playUrl: 'https://', imageUrl: 'https://', category: STUDIO_CATEGORIES[0], description: '', ageRating: 'ALL', primarySkill: null, orientation: 'BOTH', stage: '', usesSdk: false };
+const EMPTY: Draft = { title: '', playUrl: 'https://', imageUrl: 'https://', category: STUDIO_CATEGORIES[0], description: '', ageRating: 'ALL', primarySkill: null, orientation: 'BOTH', stage: '', usesSdk: false, madeBy: {} };
 const NO_GATES: Record<Gate, boolean> = { legal: false, safety: false, fair: false, tech: false };
 
 export function SubmitView() {
@@ -304,6 +309,7 @@ function Submit() {
     const errorText = useStudioError();
     const c = useStudioCopy();
     const s = useSubmitCopy();
+    const m = useMadeByCopy();
     const editId = search.get('id');
     const tab: 'new' | 'update' = editId || search.get('tab') === 'update' ? 'update' : 'new';
     const [studioId, setStudioId] = useState(search.get('studio') ?? '');
@@ -364,15 +370,15 @@ function Submit() {
 
     useEffect(() => {
         if (status !== 'authenticated' || !editId) return;
-        void api<Omit<Draft, 'stage'> & { stage: Stage | null; studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; ruleCodes?: string[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
+        void api<Omit<Draft, 'stage' | 'madeBy'> & { stage: Stage | null; madeBy: MadeByParts | null; studioId: string; status: string; reviewerNote: string | null; failedGates: Gate[]; ruleCodes?: string[]; canResubmit: boolean; declaration: Partial<Declaration> | null; error?: string }>(
             `/api/studio/submissions/${encodeURIComponent(editId)}`,
         ).then((r) => {
             if (r.status === 403 && r.data.error === 'age') return setBlocked('age');
             if (!r.ok) return setBlocked('missing');
             if (!r.data.canResubmit) return setBlocked('locked');
-            const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, stage, usesSdk } = r.data;
+            const { title, playUrl, imageUrl, category, description, ageRating, primarySkill, orientation, stage, usesSdk, madeBy } = r.data;
             setStudioId(r.data.studioId);
-            setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, stage: stage ?? '', usesSdk });
+            setDraft({ title, playUrl, imageUrl: imageUrl || 'https://', category, description, ageRating, primarySkill, orientation, stage: stage ?? '', usesSdk, madeBy: madeBy ?? {} });
             setRights(rightsFrom(r.data.declaration));
             setPrevious({ status: r.data.status as 'CHANGES' | 'REJECTED', note: r.data.reviewerNote, failed: r.data.failedGates ?? [], rules: r.data.ruleCodes ?? [] });
         });
@@ -425,7 +431,7 @@ function Submit() {
         if (isGame9kUrl(draft.playUrl, [window.location.hostname])) return setMessage(c.errOwnDomain);
         setBusy(true);
         setMessage(null);
-        const body = { ...draft, gates: { legal: true, safety: true, fair: true, tech: true }, declaration: toDeclaration(rights) };
+        const body = { ...draft, gates: { legal: true, safety: true, fair: true, tech: true }, declaration: toDeclaration({ ...rights, ai: aiUseOf(draft.madeBy) }) };
         const r = editId
             ? await api<{ error?: string }>(`/api/studio/submissions/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify({ ...body, changeNote }) })
             : await api<{ error?: string }>('/api/studio/submissions', { method: 'POST', body: JSON.stringify({ ...body, studioId, ...(jamOpen && enterJam ? { jam: jam.slug } : {}) }) });
@@ -616,7 +622,13 @@ function Submit() {
                     <p className="text-[13px] text-color_text_sec">{t('studio.gatesNote')}</p>
                 </fieldset>
 
-                <RightsFields value={rights} onChange={setRights} />
+                <fieldset className="space-y-3 rounded-xl border border-border_detail bg-color_main p-4 sm:p-5 [&>legend+*]:clear-both">
+                    <legend className="float-left mb-1 w-full text-lg font-semibold text-color_text">{m.formTitle}</legend>
+                    <p className="text-[13px] text-color_text_sec">{m.formLead}</p>
+                    <MadeByFields value={draft.madeBy} onChange={(v) => set('madeBy', v)} field={input} required />
+                </fieldset>
+
+                <RightsFields value={{ ...rights, ai: aiUseOf(draft.madeBy) }} onChange={setRights} />
 
                 {editId && (
                     <label className={label}>

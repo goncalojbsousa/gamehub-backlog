@@ -28,6 +28,7 @@ import { CATEGORY_SKILLS } from '@/src/lib/shelves/shared';
 import { ExpertBadge } from '@/src/components/expert/expert-badge';
 import { JamAwardBadge } from '@/src/components/jams/award-badge';
 import { KnowledgeBadge } from '@/src/components/expert/knowledge-badge';
+import { MadeByLine } from '@/src/components/made-by/made-by-line';
 import { GameVoice, GameVoiceStrip } from '@/src/components/game-voice/game-voice';
 import { GameDevlog } from '@/src/components/play/game-devlog';
 import { idsFromPlayParam, OWN_GAME_PLAY, playHref } from '@/src/components/play/play-extras';
@@ -201,6 +202,8 @@ export default async function PlayGamePage({ params }: PageProps) {
                             <ExpertBadge gameSlug={game.id} />
                             <KnowledgeBadge gameSlug={game.id} />
                         </div>
+                        {/* Doc 115 · people or AI, part by part, as declared. */}
+                        <MadeByLine gameSlug={game.id} own={isOwnGame(game.id)} studio={isStudioSlug(game.id)} locale={locale} />
                         <GameDevlog gameSlug={game.id} />
                         {/* Doc 95 · "Góp ý cùng Chip": tags, the game's ideas and "+1". */}
                         <GameVoice gameSlug={game.id} gameTitle={game.title} locale={locale} />

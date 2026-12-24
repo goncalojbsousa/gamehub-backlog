@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
+import { parseMadeBy } from '@/src/lib/made-by/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
 import { SUBMISSION_STATUSES, parseQaGates, workingDaysBetween } from '@/src/lib/studio/rules';
 import { messageCounts } from '@/src/lib/studio/messages';
@@ -49,6 +50,7 @@ export async function GET(request: Request) {
             orientation: r.orientation,
             stage: r.stage,
             usesSdk: r.usesSdk,
+            madeBy: parseMadeBy(r.madeBy),
             status: r.status,
             reviewerNote: r.reviewerNote,
             ruleCodes: r.ruleCodes,

@@ -2,8 +2,10 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { getAnyPlayComboGame, isSelectedGame } from '@/src/data/playcombo-games';
+import { isOwnGame } from '@/src/data/own-games';
+import { parseMadeBy } from '@/src/lib/made-by/rules';
 import { studioGames } from '@/src/lib/catalog/studio';
-import { trialAdvice } from '@/src/lib/catalog/shared';
+import { isStudioSlug, trialAdvice } from '@/src/lib/catalog/shared';
 import { CURATION_PAGE, SHELVES, matchesQuery, sortQueue, type CurationRow } from '@/src/lib/admin/curation';
 
 /**
@@ -50,6 +52,9 @@ export async function GET(request: Request) {
                 t: s?.t ?? null,
                 sessions: s?.sampleSessions ?? 0,
                 updatedAt: c.updatedAt.toISOString(),
+                maker: isStudioSlug(c.gameSlug) ? 'studio' : isOwnGame(c.gameSlug) ? 'own' : null,
+                madeBy: parseMadeBy(c.madeBy),
+                madeByConfirmed: c.madeByConfirmedAt !== null,
                 outside: !sg && !isSelectedGame(c.gameSlug),
                 studioTrialEndsAt: sg?.trialEndsAt ?? null,
                 advice: sg && c.shelf === 'TRIAL' ? trialAdvice(s?.q ?? null, new Date(sg.trialEndsAt), now) : null,

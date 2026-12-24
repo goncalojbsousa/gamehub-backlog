@@ -128,6 +128,19 @@ for (const engine of ENGINES) for (const size of SIZES) {
         await fits(); await shot('unfinished-four'); assert.deepEqual(errors, []);
     });
 
+    on('orbit-launch: a challenge and the daily card start at the home page, the flight being aimed waits, and the notebook names it', async (browser) => {
+        const { page, errors, shot, play, fits } = await start(browser, size), id = 'g9k-orbit-launch', ready = () => window.OrbitNow && document.querySelector('.start');
+        let g = await play(id, ready); await g.evaluate(() => { OrbitNow.open({ type: 'level', n: 0 }); OrbitNow.kept().best.moon = { used: 20, stars: 2 }; OrbitNow.open({ type: 'level', n: 1 }); });
+        for (let i = 0; i < 60 && JSON.parse((await device(page, id))?.state ?? '{}').now?.n !== 1; i++) await page.waitForTimeout(100);
+        for (const q of ['?c=abcd1234', '?daily=1']) {
+            g = await play(id + q, ready); assert.equal(await g.evaluate(() => OrbitNow.kept().now), null, q); assert.equal(await g.evaluate(() => OrbitNow.kept().best.moon.stars), 2);
+            await page.getByTestId('fresh-round').waitFor(); await fits(); if (q[1] === 'c') await shot('challenge-orbit-launch');
+        }
+        g = await play(id, ready); assert.equal(await g.evaluate(() => OrbitNow.kept().now.n), 1, 'still there');
+        await page.goto(BASE + '/me/notebook', { waitUntil: 'load' }); const box = page.getByTestId('unfinished-games'); await box.waitFor();
+        assert.match(await box.locator(`[data-game="${id}"]`).textContent(), /Màn 2 · 2 điểm/); await fits(); await shot('unfinished-orbit-launch'); assert.deepEqual(errors, []);
+    });
+
     on('/me/notebook: "Đang chơi dở" with the level, the score and a way back; nothing for a game that is done', async (browser) => {
         const save = (label, h) => ({ rev: uuid(h), state: JSON.stringify({ g9k: label }), progress: 1, savedAt: new Date(Date.now() - h * 3_600_000).toISOString(), previous: null });
         const { page, errors, shot, fits } = await start(browser, size, { 'g9k-pond-drop': save({ level: 2, score: 9 }, 5), 'g9k-molecule-lab': save({ level: 3, score: 12 }, 1), [RIVER]: save({ level: 28, done: true }, 2) });
