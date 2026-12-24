@@ -68,7 +68,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-chip-family-tree-18' in 20270129090000_own_game_chip_family_tree_18 (docs/nghiep-vu/119-chip-family-tree-18.md),
  * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
  * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
- * 'g9k-color-lab' in 20270202090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md).
+ * 'g9k-color-lab' in 20270203090000_own_game_color_lab (docs/nghiep-vu/133-phong-mau-cua-chip.md).
  */
 export const ownGames: OwnGame[] = [
     {

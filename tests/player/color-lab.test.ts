@@ -33,7 +33,7 @@ test('the game is in the catalogue with its files, cover, skills, controls and c
     for (const f of [...FILES, DIR + 'chip.svg', DOC, SOURCES, 'public/g/covers/color-lab.png', 'public/g/covers/color-lab.webp', 'public/g/covers/color-lab-320.webp']) assert.ok(existsSync(f), f);
     assert.ok(statSync('public/g/covers/color-lab.png').size < 80_000, 'cover too heavy for a card');
     assert.deepEqual(OWN_GAME_SKILLS[ID], ['LOGIC', 'CREATIVITY']); assert.ok(OWN_GAME_PLAY[ID].controls.includes('touch')); assert.equal(OWN_GAMES_LOWER_IS_BETTER.has(ID), false);
-    assert.match(read('prisma/migrations/20270202090000_own_game_color_lab/migration.sql'), /\('g9k-color-lab', 'SHELF', 'ALL', 'LOGIC', 'CREATIVITY', 'DESC', true\)/);
+    assert.match(read('prisma/migrations/20270203090000_own_game_color_lab/migration.sql'), /\('g9k-color-lab', 'SHELF', 'ALL', 'LOGIC', 'CREATIVITY', 'DESC', true\)/);
 });
 
 test('the SDK loads first; one language, the fonts and everything else stay under 125 kB', () => {

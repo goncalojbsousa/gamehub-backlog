@@ -168,7 +168,7 @@ Giả lập điểm cả lượt: bật chữ được trung bình 684, người
 | Mã game | `g9k-color-lab`, chơi ở `/play/g9k-color-lab`, tệp ở `public/g/color-lab/` |
 | Môn, danh mục, kỹ năng | Vật lý, `puzzle`, LOGIC và phụ CREATIVITY |
 | Ngôn ngữ | Đủ 12, mỗi máy chỉ tải một tệp. 10 bản ngoài Việt và Anh chưa có người bản ngữ đọc lại |
-| Migration | `20270202090000_own_game_color_lab`, một hàng `GameCuration`. **Chưa áp lên Supabase** |
+| Migration | `20270203090000_own_game_color_lab`, một hàng `GameCuration`. **Chưa áp lên Supabase** |
 | Mã và hình | Game9K viết mới. Mặt Chip là hình có sẵn. Font SIL OFL 1.1 |
 
 | Tệp | Việc |
