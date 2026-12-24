@@ -74,24 +74,25 @@ Lọc 2.177 mục trong `playcombo-games.json` theo tên có chữ tháp, xây, 
 
 So với **Pocket Tower** ([CrazyGames](https://www.crazygames.com/game/pocket-tower-rtr), xây và quản lý nhà chọc trời, 8,1 điểm). Tôi đã mở game và chơi khoảng hai phút đầu phần hướng dẫn, chưa chơi sâu hơn (24/12/2026). Ảnh của họ không chép vào kho vì không có quyền.
 
-| Tiêu chí | Pocket Tower | Game này | Nhận xét |
+**Đã nâng hình theo yêu cầu của chủ dự án (24/12/2026)**, sau lần so đầu: thợ xây, xe ben, thang nâng, chim, mây và quạt hầm gió chuyển động; cần cẩu thả từng khối xuống cánh tháp; cửa sổ sáng đèn trên ba cánh; mũi tên chỉ thao tác đầu ở mỗi chặng.
+
+| Tiêu chí | Pocket Tower | Game này, sau khi nâng | Nhận xét |
 | --- | --- | --- | --- |
-| Chi tiết hình | Mỗi tầng là một căn phòng vẽ tay, có đồ đạc và người đi lại | Vẽ phẳng bằng code, tháp nhìn từ xa, chỉ có Chip | **Kém hơn** |
-| Phút đầu | Có mũi tên lớn chỉ đúng nút cần bấm ở từng bước | Một câu nhắc của Chip và một nút lớn, không có mũi tên | **Kém hơn một chút**, rõ nhất ở chặng 3 có nhiều nút |
-| Đa dạng cảnh | Hai phút đầu chỉ có một cảnh toà nhà | Sáu cảnh khác nhau, từ dưới đất lên đỉnh, ngày và đêm | **Hơn**, xét trong phần đã xem |
+| Chi tiết hình | Mỗi tầng là một căn phòng vẽ tay, có đồ đạc và người đi lại | Vẽ phẳng bằng code; có thợ và xe hoạt động ở các cảnh, trừ cảnh cốt thép dưới đất | Đã sống động, nhưng **vẫn ít chi tiết hơn** phòng vẽ tay |
+| Phút đầu | Mũi tên lớn chỉ đúng nút ở từng bước | Mũi tên chỉ thao tác đầu mỗi chặng, kèm một câu của Chip | **Ngang** |
+| Đa dạng cảnh | Hai phút đầu chỉ có một cảnh toà nhà | Sáu cảnh, từ dưới đất lên đỉnh, ngày và đêm | **Hơn**, xét trong phần đã xem |
 | Dùng màn hình máy tính | Một cột hẹp ở giữa, hai bên là nền trống | Cảnh phủ kín khung | **Hơn** |
 | Thao tác | Bấm để thu tiền và nhập hàng | Giữ, cân, kéo, chỉnh; kết quả thấy ngay trên tháp | Khác loại, không so được |
-| Quảng cáo, tiền trong game | Có tiền xu và tiền mặt trong game | Không có | |
 
-**Kết luận: chưa ngang về độ chi tiết và sức sống của hình, hơn về đa dạng cảnh và cách dùng màn hình.** Theo cổng 2 thì chưa thể ghi là đạt trọn. Nếu chủ dự án muốn nâng, hai việc đáng làm nhất là thêm vài chú thợ xây và xe cộ chuyển động trong các cảnh, và thêm mũi tên chỉ thao tác đầu ở mỗi chặng.
+**Kết luận: xét chung là ngang, hai mục hơn và một mục còn kém (chi tiết hình).** Đây là tôi tự chấm; chủ dự án xem ảnh và quyết.
 
 Ảnh: [`anh/chip-tallest-tower/`](anh/chip-tallest-tower/). Chụp lại bằng `node tools/games/chip-tallest-tower-shots.mjs`.
 
 ## 6. Tốc độ
 
-- Tải đầu 126 kB (mục tiêu dưới 1 MB).
-- Máy đo `own-game-weight.mjs` (CPU chậm 6 lần, **không có GPU**): 43 khung hình/giây, không khung nào quá 50 ms. Trung vị các game tự làm khác khoảng 37, Chip Bắc Cầu đo cùng lúc được 35.
-- Đo riêng từng chặng trong cùng điều kiện: 36 tới 49. Chậm nhất là chặng 6 (36) và hai chặng 3, 4 (38). Máy yếu thì game tự giảm độ nét của hình.
+- Tải đầu 129 kB (mục tiêu dưới 1 MB).
+- Máy đo `own-game-weight.mjs` (CPU chậm 6 lần, **không có GPU**), sau khi nâng hình: 43 khung hình/giây. Trung vị các game tự làm khác khoảng 37.
+- Đo riêng từng chặng trong cùng điều kiện: 34 tới 48. Chậm nhất là chặng 1. Máy yếu thì game tự giảm độ nét của hình.
 - **Mục tiêu 60 khung hình/giây chưa được xác nhận trên điện thoại thật.**
 
 ## 7. Chưa kiểm được

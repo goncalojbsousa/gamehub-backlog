@@ -38,7 +38,7 @@ TowerText.load(function () {
         else { var s = veil.firstChild; if (s && !veil.hidden) { if (wide) side = -(s.offsetWidth + W * 0.05); else foot = s.offsetHeight + 8; } }
         var room = Math.min(W - Math.abs(side), wide ? 1000 : W);
         v = { x: side >= 0 ? side + (W - side - room) / 2 : (W + side - room) / 2, y: head, w: room, h: Math.max(90, H - head - foot) }; painted = '';
-        if (screen === 'play' && C.STAGES[step] === 'wind') seats();
+        if (screen === 'play' && C.STAGES[step] === 'wind') seats(); if (ui.aim) aim();
     }
     function paint() {
         var name = screen === 'play' ? C.STAGES[step] : 'site', key = name + (S && S.night ? 'n' : '') + (S && S.rusting ? 'r' : ''); if (name === 'site') key += grow.k.toFixed(2) + screen; if (key === painted) return; painted = key;
@@ -79,7 +79,7 @@ TowerText.load(function () {
         },
         core: {
             open: function () { S = C.core(run.plan); S.shown = [0, 0, 0]; say('coreTip'); ui.queue = el('div', 'queue'); var row = el('div', 'three'); ['a', 'b', 'c'].forEach(function (k, i) { var b = icon(k, 'wingBtn', X('wing' + k.toUpperCase()), function () { put(i); }); b.appendChild(el('span', '', X('wing' + k.toUpperCase()))); row.appendChild(b); }); add(panel, ui.queue, row); queue(); },
-            tick: function (dt) { for (var i = 0; i < 3; i++) S.shown[i] += (S.load[i] - S.shown[i]) * Math.min(1, dt * 9); },
+            tick: function (dt) { if (S.drop && S.drop.k < 1) { S.drop.k = Math.min(1, S.drop.k + dt / 0.42); if (S.drop.k < 1) return; } for (var i = 0; i < 3; i++) S.shown[i] += (S.load[i] - S.shown[i]) * Math.min(1, dt * 9); },
             draw: function () { A.wings(vg, v, S, t, S.shown, S.hot); var r = Math.min(40, v.w * 0.105, v.h * 0.15); A.level(vg, v.x + r + 14, v.y + r + 12, r, C.pull(S.shown)); },
             points: function () { return C.coreScore(S); },
         },
@@ -126,7 +126,7 @@ TowerText.load(function () {
     }
     function queue() { ui.queue.innerHTML = ''; add(ui.queue, el('span', '', X('nextBlock'))); for (var i = 0; i < 4; i++) { var w = S.queue[S.at + i], b = el('b', i ? '' : 'now', w === undefined ? '' : String(w)); if (w) b.style.setProperty('--k', w); if (w === undefined) b.style.visibility = 'hidden'; ui.queue.appendChild(b); } add(ui.queue, el('span', 'end', X('left', { n: S.queue.length - S.at }))); }
     function put(k) {
-        if (S.at >= S.queue.length || screen !== 'play' || shut) return; begin(); C.place(S, k); queue(); FX.sound('drop'); var off = C.lean(S.load[0], S.load[1], S.load[2]);
+        if (S.at >= S.queue.length || screen !== 'play' || shut) return; begin(); C.place(S, k); S.drop = { wing: k, k: 0 }; queue(); FX.sound('drop'); var off = C.lean(S.load[0], S.load[1], S.load[2]);
         if (off > 5.5) { S.miss = (S.miss || 0) + 1; if (S.miss === 2) say('coreHint', null, true); } if (S.at === S.queue.length) later(0.9, end);
     }
     function chart() {
@@ -140,19 +140,30 @@ TowerText.load(function () {
     }
     function facts() { var tr = S.list[Math.min(S.at, C.TRUCKS - 1)]; ui.facts.innerHTML = ''; add(ui.facts, el('b', '', X('truck', { n: Math.min(S.at + 1, C.TRUCKS) })), el('span', '', X('air', { n: S.night ? tr.night : tr.day }) + ' · ' + X('road', { n: tr.road })), el('strong', '', X('noIce', { n: TowerText.fmt(C.warm(tr, S.night, 0), 1) }))); }
 
+    /** Mũi tên chỉ đúng nút cần bấm, ở thao tác đầu của mỗi chặng; làm xong thì biến mất. */
+    var arrow = el('div', 'point'); arrow.innerHTML = '<svg viewBox="0 0 48 60" aria-hidden="true"><path d="M24 57L5 33h11V4h16v29h11z"/></svg>'; arrow.hidden = true; field.appendChild(arrow);
+    function guide() {
+        var k = C.STAGES[step], q1 = function (s) { return panel.querySelector(s); }, e = null;
+        if (k === 'base') e = S.rusting ? (S.on || S.years < 4 ? null : q1('.switch')) : S.at === 0 && !hold ? q1('.hold') : null; else if (k === 'core') e = S.at === 0 ? q1('.wingBtn') : null;
+        else if (k === 'wind') e = S.blow ? null : S.shape === 'square' ? q1('.pick button:last-child') : S.edits === 0 ? over.children[1] : null; else if (k === 'pump') e = S.live ? null : q1('.hold');
+        else if (k === 'heat') e = S.at || S.go ? null : S.ice === 0 ? ui.slide : ui.run; else if (k === 'spire') e = S.live ? null : q1(C.gust(S, 1.5) > 0 ? '#pushl' : '#pushr');
+        if (e === ui.aim) return; ui.aim = e; arrow.hidden = !e; if (e) aim();
+    }
+    function aim() { var e = ui.aim; if (!e || !e.isConnected) return; var r = e.getBoundingClientRect(), f = field.getBoundingClientRect(), seat = e.className === 'seat', x = r.left - f.left + (seat || e === ui.slide || r.width < 170 ? r.width * (e === ui.slide ? 0.05 : 0.5) : r.width * (e.className === 'switch' ? 0.95 : 0.9)); arrow.style.left = Math.round(x) + 'px'; arrow.style.top = Math.round(r.top - f.top + Math.min(18, r.height * 0.3)) + 'px'; }
+
     // ─── Các màn ────────────────────────────────────────────────────────────────────────────────────────────
     var jobs = [];
     /** Việc làm sau vài giây, tính theo giờ của game nên dừng cùng game. */
     function later(sec, fn) { jobs.push({ at: t + sec, fn: fn, of: S }); }
     function sheet(cls) { veil.innerHTML = ''; veil.className = 'veil ' + (cls || ''); veil.hidden = false; var s = el('div', 'sheet'); s.tabIndex = -1; veil.appendChild(s); return s; }
     function open(i) {
-        step = i; screen = 'play'; shut = false; hold = false; push = 0; jobs = []; ui = {}; veil.hidden = true; veil.innerHTML = ''; over.innerHTML = ''; panel.innerHTML = ''; panel.hidden = false; panel.dataset.stage = C.STAGES[i]; $('top').hidden = false; $('name').textContent = X(C.STAGES[i]);
+        step = i; screen = 'play'; shut = false; arrow.hidden = true; hold = false; push = 0; jobs = []; ui = {}; veil.hidden = true; veil.innerHTML = ''; over.innerHTML = ''; panel.innerHTML = ''; panel.hidden = false; panel.dataset.stage = C.STAGES[i]; $('top').hidden = false; $('name').textContent = X(C.STAGES[i]);
         $('dots').innerHTML = ''; for (var k = 0; k < 6; k++) $('dots').appendChild(el('i', k < i ? 'done' : k === i ? 'now' : '')); $('dots').setAttribute('aria-label', X('stage', { n: i + 1 })); $('dots').setAttribute('role', 'img');
         STAGE[C.STAGES[i]].open(); TowerSound.mood(true, i); place(); var b = panel.querySelector('.run:not(:disabled)'); if (b) b.focus({ preventScroll: true });
     }
     function meet(i) { N.forEach(function (p) { if (p.stage === i) { kept.met[p.id] = 1; if (G9K.learn) G9K.learn(p.id); } }); }
     function end() {
-        if (screen !== 'play') return; var pts = STAGE[C.STAGES[step]].points(), done = step === 5, first = run.pts.length === step; if (!first) return; run.pts.push(pts); kept.top[step] = Math.max(kept.top[step], pts); meet(step); hold = false; push = 0; over.innerHTML = ''; panel.hidden = true; tip.hidden = true; $('top').hidden = true; grow = { from: step, to: step + 1, k: 0 }; TowerSound.rise();
+        if (screen !== 'play') return; var pts = STAGE[C.STAGES[step]].points(), done = step === 5, first = run.pts.length === step; if (!first) return; run.pts.push(pts); kept.top[step] = Math.max(kept.top[step], pts); meet(step); hold = false; push = 0; arrow.hidden = true; ui.aim = null; over.innerHTML = ''; panel.hidden = true; tip.hidden = true; $('top').hidden = true; grow = { from: step, to: step + 1, k: 0 }; TowerSound.rise();
         if (done) { lastTotal = C.total(run.pts); var isBest = lastTotal > kept.best; kept.best = Math.max(kept.best, lastTotal); kept.plays++; var over2 = run; run = null; save(); inRound = false; G9K.roundEnd(lastTotal); return finale(over2, isBest); }
         save(); screen = 'card'; var n = C.stars(pts), s = sheet('low'), page = N.filter(function (p) { return p.stage === step; })[step === 0 && S.on ? 1 : 0], next = el('button', 'cta', X('next'), function () { open(step + 1); });
         next.appendChild(el('small', '', X('stage', { n: step + 2 }) + ' · ' + X(C.STAGES[step + 1]))); add(s, starsOf(n, true), el('h1', '', X('r' + n)), el('p', 'score', X('points', { n: pts })), fact(page), next); if (n > 1) FX.sound('win'); else FX.sound('good'); s.focus({ preventScroll: true }); place();
@@ -164,7 +175,7 @@ TowerText.load(function () {
     }
     function fresh() { leave(); run = { plan: kept.plays % C.PLANS, pts: [], sway: null }; kept.run = null; open(0); }
     function home() {
-        leave(); screen = 'home'; shut = false; S = null; jobs = []; panel.hidden = true; tip.hidden = true; $('top').hidden = true; over.innerHTML = ''; grow = { from: 6, to: 6, k: 1 }; TowerSound.mood(false, 0); run = kept.run ? { plan: kept.run.plan, pts: kept.run.pts.slice(), sway: kept.run.sway } : null;
+        leave(); screen = 'home'; shut = false; S = null; jobs = []; arrow.hidden = true; ui.aim = null; panel.hidden = true; tip.hidden = true; $('top').hidden = true; over.innerHTML = ''; grow = { from: 6, to: 6, k: 1 }; TowerSound.mood(false, 0); run = kept.run ? { plan: kept.run.plan, pts: kept.run.pts.slice(), sway: kept.run.sway } : null;
         var s = sheet('home'), hello = el('div', 'hello'), pic = el('img', 'pic'), words = el('div'); pic.src = 'chip.svg'; pic.alt = ''; add(words, el('h1', '', X('title')), el('p', 'sub', X('sub'))); add(hello, pic, words); add(s, hello);
         if (run) { var go = el('button', 'cta', X('resume'), function () { open(run.pts.length); }); go.appendChild(el('small', '', X('stage', { n: run.pts.length + 1 }) + ' · ' + X('points', { n: C.total(run.pts) }))); add(s, go, el('button', 'plain wide1', X('again'), function () { sure(home); })); } else add(s, el('button', 'cta', X('start'), fresh));
         add(s, el('button', 'plain wide1', X('book'), function () { book(home); }), el('p', 'fine', X('best') + ': ' + (kept.best ? X('points', { n: kept.best }) : X('none')))); place();
@@ -186,7 +197,7 @@ TowerText.load(function () {
         var going = screen === 'play' && !shut, st = STAGE[C.STAGES[step]];
         if (going) { t += dt; var now = S; for (var left = dt; left > 1e-6 && S === now && screen === 'play'; left -= 1 / 60) st.tick(Math.min(left, 1 / 60)); for (var i = 0; i < jobs.length; i++) if (t >= jobs[i].at) { var j = jobs.splice(i--, 1)[0]; if (j.of === S && screen === 'play') j.fn(); } } else if (screen !== 'play') t += dt;
         if (screen !== 'play' && grow.k < 1) grow.k = calm ? 1 : Math.min(1, grow.k + dt / 1.3);
-        TowerSound.tick(going && hold ? 1 : 0); paint(); if (shut) return; vg.setTransform(q, 0, 0, q, 0, 0); vg.clearRect(0, 0, W, H); if (screen === 'play') STAGE[C.STAGES[step]].draw(); else if (screen === 'end' && grow.k >= 1 || screen === 'home') A.twinkle(vg, v, calm ? 1 : t);
+        TowerSound.tick(going && hold ? 1 : 0); paint(); if (shut) return; vg.setTransform(q, 0, 0, q, 0, 0); vg.clearRect(0, 0, W, H); if (screen === 'play') STAGE[C.STAGES[step]].draw(); else { if (screen === 'end' && grow.k >= 1 || screen === 'home') A.twinkle(vg, v, calm ? 1 : t); A.crowd(vg, v, calm ? 1 : t, { night: screen === 'end' || grow.to === 5, party: screen === 'end', built: screen === 'card' ? A.GROW[grow.to][0] * Math.min(1, grow.k * 1.2) : 1 }); } if (screen === 'play') guide();
     }
     view.addEventListener('pointerdown', function (e) { if (screen === 'play' && !shut && C.STAGES[step] === 'core') { var r = view.getBoundingClientRect(); put(A.wingAt(v, e.clientX - r.left, e.clientY - r.top)); } });
     addEventListener('keydown', function (e) {
