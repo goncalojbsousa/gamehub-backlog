@@ -6780,6 +6780,10 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "nav.wiki":
+        "Вики Game9K",
+    "wiki.readOn":
+        "Читать в вики",
     "roadmap.datesNote":
         "Даты — это цели, а не обещания. То, чего ещё нет, отмечено «Скоро».",
     "roadmap.lineLive":

@@ -6780,6 +6780,10 @@ const fr: Catalogue = {
         "Chip, décollage spatial",
     "owngame.g9k-time-train.title":
         "Le train du temps",
+    "nav.wiki":
+        "Wiki Game9K",
+    "wiki.readOn":
+        "Lire sur le wiki",
     "roadmap.datesNote":
         "Les dates sont des objectifs, pas des promesses. Ce qui n'existe pas encore porte la mention « Bientôt ».",
     "roadmap.lineLive":

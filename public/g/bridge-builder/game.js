@@ -1,6 +1,6 @@
 /** Chip Bắc Cầu · màn hình, thao tác xây và chạy thử. Luật và mô phỏng ở core.js, hình ở art.js. docs/nghiep-vu/112-chip-bac-cau.md */
 // Bản lưu của người chơi tới trước (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md), rồi game mới mở.
-G9K.load({ old: 'g9k_bridge_builder', progress: Bridge.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_bridge_builder', progress: Bridge.reached, show: function (state) { return Bridge.label(state, BridgeLevels.length); } }).then(function (saved) {
     'use strict';
     var B = Bridge, L = BridgeLevels, X = BridgeText, A = BridgeArt, S = BridgeSound, NOTES = GameNotes;
     var $ = function (id) { return document.getElementById(id); }, tx = function (p) { return T(p[0], p[1]); };
