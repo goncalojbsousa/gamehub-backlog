@@ -42,7 +42,7 @@ Hai form (nhà đầu tư, tiến sĩ) gửi tên, email và lời nhắn sang `
 2. Resend từ chối, hoặc báo `bounced`, `failed`, `suppressed` về webhook `/api/webhooks/resend`: thư được gửi tiếp tới địa chỉ trong biến `ADMIN_EMAIL`.
 3. Cả hai lỗi, hoặc trang không gọi được API: chữ đã viết vẫn còn và nút email hiện lại.
 
-API chỉ nhận từ `https://9kholdings.com` (không nhận `www`), 5 thư mỗi giờ cho một IP, có ô bẫy bot. Lời nhắn không lưu vào database và không ghi vào log; Resend giữ một bản. Biến môi trường đặt trên Vercel, dự án `game9k-com`: `RESEND_API_KEY`, `EXPERT_MAIL_FROM`, `ADMIN_EMAIL`, `RESEND_WEBHOOK_SECRET` ([tài liệu 126](../nghiep-vu/126-bounty-game9k.md)). App Hyperlift không cần biến nào.
+API chỉ nhận từ `https://9kholdings.com`; `nginx.conf` chuyển `www` về bản không `www` nên form ở đó vẫn dùng được, 5 thư mỗi giờ cho một IP, có ô bẫy bot. Lời nhắn không lưu vào database và không ghi vào log; Resend giữ một bản. Biến môi trường đặt trên Vercel, dự án `game9k-com`: `RESEND_API_KEY`, `EXPERT_MAIL_FROM`, `ADMIN_EMAIL`, `RESEND_WEBHOOK_SECRET` ([tài liệu 126](../nghiep-vu/126-bounty-game9k.md)). App Hyperlift không cần biến nào.
 
 ## 3. Tạo app mới trên Hyperlift
 
