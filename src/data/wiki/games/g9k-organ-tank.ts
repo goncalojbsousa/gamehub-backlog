@@ -89,7 +89,7 @@ Anyone who enjoys driving, guarding routes and thinking a few steps ahead. Two p
     newsSlugs: ['organ-tank-guide'],
     sources: [
         { title: 'OpenStax Microbiology, 24.1 Anatomy and Normal Microbiota of the Digestive System', url: 'https://openstax.org/books/microbiology/pages/24-1-anatomy-and-normal-microbiota-of-the-digestive-system', accessed: '2026-12-22' },
-        { title: 'Annual Review of Physiology (2015), airway mucus and cilia', url: 'https://annualreviews.org/content/journals/10.1146/annurev-physiol-021014-071931', accessed: '2026-12-22' },
+        { title: 'Tilley et al. (2015), Cilia Dysfunction in Lung Disease. Annual Review of Physiology', url: 'https://annualreviews.org/content/journals/10.1146/annurev-physiol-021014-071931', accessed: '2026-12-22' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;

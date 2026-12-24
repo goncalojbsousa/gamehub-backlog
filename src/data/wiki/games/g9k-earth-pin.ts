@@ -93,8 +93,8 @@ Players from about age 9, and families who like maps. When two people share one 
     newsSlugs: [],
     sources: [
         { title: 'Natural Earth, public domain map data', url: 'https://www.naturalearthdata.com', accessed: '2026-12-23' },
-        { title: 'Penn State, METEO 3: how temperature falls with height', url: 'https://courses.ems.psu.edu/meteo3/node/1968', accessed: '2026-12-23' },
-        { title: 'VnExpress: băng phủ đỉnh Fansipan', url: 'https://vnexpress.net/bang-bao-phu-dinh-fansipan-4693362.html', accessed: '2026-12-23' },
+        { title: 'Earth as a Temperature Controller: Part II. Penn State, METEO 3', url: 'https://courses.ems.psu.edu/meteo3/node/1968', accessed: '2026-12-23' },
+        { title: 'Băng bao phủ đỉnh Fansipan. VnExpress', url: 'https://vnexpress.net/bang-bao-phu-dinh-fansipan-4693362.html', accessed: '2026-12-23' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;

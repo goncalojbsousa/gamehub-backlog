@@ -26,7 +26,7 @@ Các yêu cầu của một vụ cho tổng cộng 30 sao.
 - **Nuôi phần đang ghi "yếu".** Rễ, thân, lá nối nhau thành chuỗi, phần yếu nhất quyết định tốc độ. Phần nào ghi "Chưa tăng" thì khoan nuôi vội.
 - **Liếc ống nước thường xuyên.** Nước cạn dần. Nằm trong vùng xanh thì cây làm được gấp rưỡi so với lúc lệch.
 - **Lúa chín thì rút nước.** Mỗi giai đoạn cần một mức khác. Lúc làm đòng và trổ bông cần ngập nông, tới lúc chín thì ruộng khô dần.
-- **Nhìn lá rồi mới bón.** Lá già vàng dần là thiếu đạm. Cây lùn, lá xanh sẫm là thiếu lân. Mép lá già cháy nâu là thiếu kali. Bón đạm khi đất đang dư thì cây vươn cao và dễ ngả.
+- **Nhìn lá rồi mới bón.** Lá già vàng dần là thiếu đạm. Cây lùn, lá xanh sẫm là thiếu lân. Mép lá già cháy nâu là thiếu kali. Bón đạm khi đất đang dư thì cây dễ ngả.
 
 ## Học được gì
 
@@ -64,7 +64,7 @@ The tasks of one crop are worth 30 stars in all.
 - **Grow the part marked "weak".** Roots, stem and leaves form a chain, and the weakest sets the pace. If a part says "No gain yet", leave it for now.
 - **Glance at the water tube often.** The field slowly dries. Inside the green zone the plant makes half as much again as outside it.
 - **Drain the field when the rice ripens.** Each stage wants a different level: shallow water at booting and flowering, then a drying field at the end.
-- **Look at the leaves before you feed.** Old leaves turning yellow means too little nitrogen. A short plant with dark green leaves lacks phosphorus. Brown edges on old leaves point to potassium. Extra nitrogen when the soil has plenty makes the plants tall and floppy.
+- **Look at the leaves before you feed.** Old leaves turning yellow means too little nitrogen. A short plant with dark green leaves lacks phosphorus. Brown edges on old leaves point to potassium. Extra nitrogen when the soil has plenty makes the plants fall over more easily.
 
 ## What you can learn
 
@@ -86,7 +86,7 @@ People who like growing things, anyone who grew up near rice fields, and those c
     sources: [
         { title: 'Every drop counts, Rice Today, IRRI', url: 'https://ricetoday.irri.org/every-drop-counts/', accessed: '2026-12-22' },
         { title: 'Nitrogen in plants, Cornell University, Certified Crop Adviser study resources', url: 'https://nrcca.cals.cornell.edu/nutrient/CA1/CA0104.php', accessed: '2026-12-22' },
-        { title: 'Study on heavy nitrogen feeding and rice lodging (PubMed Central)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6937289/', accessed: '2026-12-22' },
+        { title: 'Optimized nitrogen management enhances lodging resistance of rice and its morpho-anatomical, mechanical, and molecular mechanisms. PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6937289/', accessed: '2026-12-22' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;

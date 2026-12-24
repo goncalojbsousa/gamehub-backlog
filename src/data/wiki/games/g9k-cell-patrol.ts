@@ -100,8 +100,8 @@ Players who like dodging and spotting things quickly. Two people can share one d
     gameIds: ['g9k-cell-patrol'],
     newsSlugs: ['cell-patrol-guide'],
     sources: [
-        { title: 'StatPearls (NCBI Bookshelf NBK556022), MHC class I and T cells', url: 'https://ncbi.nlm.nih.gov/books/NBK556022', accessed: '2026-12-22' },
-        { title: 'PubMed Central PMC5537320, NK cells and missing MHC class I', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5537320', accessed: '2026-12-22' },
+        { title: 'Physiology, MHC Class I. StatPearls, NCBI Bookshelf', url: 'https://ncbi.nlm.nih.gov/books/NBK556022', accessed: '2026-12-22' },
+        { title: 'Immune selection during tumor checkpoint inhibition therapy paves way for NK-cell “missing self” recognition (2017). PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5537320', accessed: '2026-12-22' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;

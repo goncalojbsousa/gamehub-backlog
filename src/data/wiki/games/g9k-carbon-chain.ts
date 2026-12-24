@@ -83,7 +83,7 @@ Best for upper secondary students of organic chemistry. Adults who wonder why on
     newsSlugs: ['carbon-chain-guide'],
     sources: [
         { title: 'Foundations of Polymer Science: Hermann Staudinger, American Chemical Society', url: 'https://acs.org/education/whatischemistry/landmarks/staudingerpolymerscience.html', accessed: '2026-12-22' },
-        { title: 'Polysaccharides: starch and cellulose, Colorado State University', url: 'https://vivo.colostate.edu/hbooks/pathphys/digestion/basics/polysac.html', accessed: '2026-12-22' },
+        { title: 'Dietary Polysaccharides. Colorado State University', url: 'https://vivo.colostate.edu/hbooks/pathphys/digestion/basics/polysac.html', accessed: '2026-12-22' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;

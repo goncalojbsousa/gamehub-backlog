@@ -83,7 +83,7 @@ Students meeting cells for the first time, and anyone who enjoys finding the slo
     newsSlugs: ['leaf-cell-guide'],
     sources: [
         { title: 'The Cell Cycle, Biology 2e, OpenStax', url: 'https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle', accessed: '2026-12-22' },
-        { title: 'Graf et al. 2010, study of how Arabidopsis uses its starch at night (PubMed Central)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2889127/', accessed: '2026-12-22' },
+        { title: 'Graf et al. (2010), Circadian control of carbohydrate availability for growth in Arabidopsis plants at night. PNAS', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2889127/', accessed: '2026-12-22' },
     ],
     updated: '2026-12-24',
 } satisfies WikiPage;
