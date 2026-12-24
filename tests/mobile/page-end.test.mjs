@@ -163,7 +163,7 @@ test('"Game giáo dục" on the home and /play: chips choose a subject, only the
         }
         await open(page, '/games/education/health');
         assert.equal(await page.locator('h1').innerText(), 'Game giáo dục: Sức khoẻ');
-        assert.equal(await page.locator('main section ul.grid > li').count(), 7);
+        assert.equal(await page.locator('main section ul.grid > li').count(), readFileSync('src/data/education.ts', 'utf8').match(/health: \[([^\]]+)\]/)[1].split(',').length);
         assert.match(await (await fetch(`${BASE}/games/education/nothing`)).text(), /noindex/);
         assert.deepEqual(real(errors), []);
         await context.close();

@@ -62,7 +62,8 @@ const APPROVED = new Set(
     command car blocks computing
     made
     passkeys registration options
-    bridge
+    bridge tallest
+    spine disc
     two players
     fair slice sheet
     hall songs synth
