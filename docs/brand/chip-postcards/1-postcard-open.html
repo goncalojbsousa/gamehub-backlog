@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản phác · Bưu thiếp đã mở</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.view { display: grid; gap: 16px; }
+@media (min-width: 1024px) { .view { grid-template-columns: minmax(0, 1fr) 26rem; align-items: start; gap: 24px; } }
+.side { display: grid; gap: 14px; min-width: 0; }
+.facts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.facts li { padding-left: 14px; border-left: 3px solid #fbbf24; }
+.src a { color: var(--accent); text-decoration: underline; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acts .main { grid-column: 1 / -1; }
+.cap { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 4px 0; font-size: 13px; color: var(--muted); }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.more .pc { padding: 5px; }
+.more b { display: block; font-size: 13px; padding: 6px 2px 2px; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main class="page">
+<a class="crumb">← Bưu thiếp của Chip</a>
+<div class="view">
+    <figure class="pc big" style="margin:0">
+        <div class="art"><img src="cards/ha-long-bay.svg" alt="Chip vẫy tay trên thuyền gỗ giữa các đảo đá vôi"></div>
+        <figcaption class="cap"><span>Tranh vẽ, không theo tỉ lệ thật</span><span>1/12</span></figcaption>
+    </figure>
+    <div class="side">
+        <div>
+            <h1>Vịnh Hạ Long</h1>
+            <p class="muted">Quảng Ninh và Hải Phòng, Việt Nam</p>
+            <ul class="facts">
+                <li>Vịnh Hạ Long và quần đảo Cát Bà có 1.133 đảo lớn nhỏ.</li>
+                <li>Nhiều đảo là những cột đá vôi nhô lên từ mặt biển.</li>
+                <li>Năm 2023, UNESCO mở rộng khu di sản để gồm cả quần đảo Cát Bà.</li>
+            </ul>
+            <p class="small muted src" style="margin-top:10px">Nguồn: <a>UNESCO · Ha Long Bay – Cat Ba Archipelago</a></p>
+        </div>
+        <div class="acts">
+            <span class="btn main">Gửi bưu thiếp</span>
+            <span class="btn">Tải ảnh</span>
+            <span class="btn">▶ Chơi game</span>
+        </div>
+        <p class="small muted">Đã mở nhờ xong 1 thử thách ngày.</p>
+        <section class="box">
+            <h2>Tấm khác bạn đã có</h2>
+            <div class="more">
+                <div><div class="pc"><div class="art"><img src="cards/hoi-an.svg" alt=""></div></div><b>Phố cổ Hội An</b></div>
+                <div><div class="pc"><div class="art"><img src="cards/mekong-delta.svg" alt=""></div></div><b>Đồng bằng sông Cửu Long</b></div>
+            </div>
+        </section>
+    </div>
+</div>
+</main>
+<script src="data.js"></script>
+</body>
+</html>
