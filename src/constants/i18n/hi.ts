@@ -6786,6 +6786,8 @@ const hi: Catalogue = {
         "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip का बगीचा डिज़ाइन",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ढूँढे गलती",
     "nav.wiki":

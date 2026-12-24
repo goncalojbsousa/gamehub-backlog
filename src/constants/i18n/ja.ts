@@ -6786,6 +6786,8 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip の庭づくり",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip のまちがいさがし",
     "nav.wiki":

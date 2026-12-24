@@ -69,7 +69,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
  * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
  * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md),
- * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md).
+ * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
+ * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -551,6 +552,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Skyscraper building engineering game, physics, wind tunnel.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-chip-garden-design',
+        title: 'Chip thiết kế vườn',
+        url: '/g/chip-garden-design/index.html',
+        image: '/g/covers/chip-garden-design.png',
+        description: 'Xếp 19 loài cây có thật ở Việt Nam lên năm mảnh đất, xem vườn bằng bản vẽ và cảnh 3D, rồi cho mùa mưa, mùa khô, mùa nóng đi qua. Cây đúng chỗ thì xanh, có bóng mát, có ong bướm. Mỗi ngày một mảnh đất chung cho mọi người.',
+        searchEn: 'Garden design sandbox building game, 3D, plants, simulation.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -614,4 +624,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
     'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
     'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
+    'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
 };

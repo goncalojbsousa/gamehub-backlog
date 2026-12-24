@@ -62,6 +62,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-chip-family-tree-18': 'Hang the Vietnamese name of each generation on its lantern and light up the family tree with Chip, nine steps up and nine steps down. Learn how the North and the South say it. Six stages, then one long climb for a record.',
     'g9k-rice-breeder': 'Cross real rice varieties to get through floods, salt and drought in the Mekong Delta. Choose the parents, read the DNA of eight young plants, sow three fields and count the baskets over eight seasons. One shared set of fields every day.',
     'g9k-chip-spot-the-mistake': 'Turn 3D models of ten real species and tap what is wrong: a spider with six legs, a whale with gills, a rooster with teeth. The model fixes itself and Chip tells you why, with a source. New mistakes every round.',
+    'g9k-chip-garden-design': 'Place 19 plant species that grow in Vietnam on five plots, see the garden as a plan and in 3D, then let the rainy, dry and hot seasons pass. Plants in the right spot stay green, give shade and bring bees. A shared plot every day.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */

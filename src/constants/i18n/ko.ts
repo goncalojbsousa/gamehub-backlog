@@ -6786,6 +6786,8 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip의 정원 설계",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip의 틀린 곳 찾기",
     "nav.wiki":

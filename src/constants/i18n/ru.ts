@@ -6786,6 +6786,8 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip создаёт сад",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip ищет ошибку",
     "nav.wiki":

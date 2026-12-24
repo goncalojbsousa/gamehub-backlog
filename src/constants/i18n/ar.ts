@@ -6786,6 +6786,8 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip يصمّم حديقة",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip يكتشف الخطأ",
     "nav.wiki":

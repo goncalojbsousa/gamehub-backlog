@@ -6786,6 +6786,8 @@ const pt: Catalogue = {
         "Chip, o lançamento espacial",
     "owngame.g9k-time-train.title":
         "O trem do tempo",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip planeja um jardim",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip encontra o erro",
     "nav.wiki":

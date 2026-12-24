@@ -92,6 +92,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-time-train': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-chip-family-tree-18': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-rice-breeder': { controls: ['touch', 'mouse', 'arrows'] },
+    'g9k-chip-garden-design': { controls: ['touch', 'mouse', 'arrows', 'space'] },
 };
 
 /**
