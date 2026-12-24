@@ -6778,6 +6778,8 @@ const ar: Catalogue = {
         "الفيزياء",
     "owngame.g9k-orbit-launch.title":
         "Chip يطلق المركبة",
+    "owngame.g9k-time-train.title":
+        "قطار الزمن",
 };
 
 export default ar;

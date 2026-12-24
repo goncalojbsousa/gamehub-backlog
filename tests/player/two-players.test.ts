@@ -26,6 +26,7 @@ const PROOF: Record<string, [string, RegExp]> = {
     'g9k-tinh-nham': ['public/g/mental-math-duo.js', /T\('2 người cùng máy', '2 on one device'\)/],
     'g9k-fair-slice': ['public/g/fair-slice/game.js', /T\('Hai người, một máy', 'Two players, one device'\)/],
     'g9k-animal-guess': ['public/g/animal-guess/game.js', /T\('Hai người, một máy', 'Two players, one device'\)/],
+    'g9k-time-train': ['public/g/time-train/text.js', /TWO: \['Hai người', 'Two players'\]/],
     'g9k-dau-phao-tuyet': ['public/g/snow-duel.js', /T\('2 người', '2 players'\)/],
     'g9k-immune-team': ['public/g/immune-team/game.js', /T\('2 người cùng đội'/],
     'g9k-organ-tank': ['public/g/organ-tank/game.js', /T\('2 người cùng đội'/],

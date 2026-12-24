@@ -63,7 +63,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-english-hunt' in 20261223180000_own_game_english_hunt (docs/nghiep-vu/111-chip-tim-do-tieng-anh.md),
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
- * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md).
+ * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
+ * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -491,6 +492,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Gravity slingshot space puzzle, planets, astronomy, 2 player.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-time-train',
+        title: 'Đoàn Tàu Thời Gian',
+        url: '/g/time-train/index.html',
+        image: '/g/covers/time-train.png',
+        description: 'Xếp 54 toa tàu theo đúng thứ tự thời gian: phát minh, thế giới và lịch sử Việt Nam. Mỗi ngày một chuyến chung đề, hai người chơi được trên một máy.',
+        searchEn: 'History timeline ordering puzzle, 2 player.',
+        category: 'quiz',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -548,4 +558,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-earth-pin': ['MEMORY', 'LOGIC'],
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
+    'g9k-time-train': ['LOGIC', 'MEMORY'],
 };

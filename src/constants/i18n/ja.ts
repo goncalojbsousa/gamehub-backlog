@@ -6778,6 +6778,8 @@ const ja: Catalogue = {
         "物理",
     "owngame.g9k-orbit-launch.title":
         "Chip の宇宙船うちあげ",
+    "owngame.g9k-time-train.title":
+        "時間列車",
 };
 
 export default ja;

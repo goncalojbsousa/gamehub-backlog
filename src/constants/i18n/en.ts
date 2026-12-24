@@ -6778,6 +6778,8 @@ const en: Catalogue = {
         "Physics",
     "owngame.g9k-orbit-launch.title":
         "Chip’s Orbit Launch",
+    "owngame.g9k-time-train.title":
+        "Time Train",
 };
 
 export default en;

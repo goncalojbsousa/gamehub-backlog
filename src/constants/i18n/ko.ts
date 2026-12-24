@@ -6778,6 +6778,8 @@ const ko: Catalogue = {
         "물리",
     "owngame.g9k-orbit-launch.title":
         "Chip 우주선 발사",
+    "owngame.g9k-time-train.title":
+        "시간 열차",
 };
 
 export default ko;

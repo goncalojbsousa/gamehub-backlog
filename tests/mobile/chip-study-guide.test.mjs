@@ -82,7 +82,9 @@ for (const engine of ENGINES) for (const size of SIZES) {
             await search(page, 'học lịch sử');
             // A subject without a game yet gets the nearest ones and no plan. Which subject that is changes as games arrive.
             const none = /chưa có game đúng môn này/.test(await page.getByTestId('study-line').textContent());
-            assert.equal(await page.locator('#game-plan').count(), none ? 0 : 1); await fits(); await shot('search-hoc-lich-su');
+            // The page is drawn once more just after it loads, so a plan is waited for, not counted at one instant.
+            if (none) assert.equal(await page.locator('#game-plan').count(), 0); else await page.locator('#game-plan').waitFor();
+            await fits(); await shot('search-hoc-lich-su');
             await search(page, '', 'chip-line');
             assert.ok((await page.getByTestId('chip-line').boundingBox()).height <= 80, 'Chip is one line');
             await fits(); await shot('search-empty');

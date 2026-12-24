@@ -28,8 +28,8 @@ Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-cho
 
 ## Hàng chơi đôi và bộ lọc
 
-- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 15 game: ba game ở trên, Tính nhẩm 60 giây, Chip Chia Phần, Chip Đoán Con Gì, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Hoà Nhạc, Rung Chuông Đêm Đông, Thả Ghim Trái Đất, Khám Phá Cơ Thể, Phóng Tàu.
-- **Checkers Legend** và **Chess Master 3D** ở lại `TOGETHER_IDS` theo quyết định của chủ dự án (23/12/2026), dù mô tả của nhà phát hành chỉ nói đấu với AI. Hai game đứng ngay sau sáu game đầu của hàng, vì laptop chỉ hiện hai hàng (10 hoặc 12 thẻ); điện thoại vuốt được cả 16 thẻ.
+- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 16 game: ba game ở trên, Tính nhẩm 60 giây, Chip Chia Phần, Chip Đoán Con Gì, Đoàn Tàu Thời Gian, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Hoà Nhạc, Rung Chuông Đêm Đông, Thả Ghim Trái Đất, Khám Phá Cơ Thể, Phóng Tàu.
+- **Checkers Legend** và **Chess Master 3D** ở lại `TOGETHER_IDS` theo quyết định của chủ dự án (23/12/2026), dù mô tả của nhà phát hành chỉ nói đấu với AI. Hai game đứng ngay sau sáu game đầu của hàng, vì laptop chỉ hiện hai hàng (10 hoặc 12 thẻ); điện thoại vuốt được cả 18 thẻ.
 - Game của nhà phát hành còn lại mới được xét theo mô tả của họ, chưa chơi thử từng game.
 
 ## Tệp

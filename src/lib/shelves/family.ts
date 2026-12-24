@@ -29,7 +29,7 @@ export interface FamilyRow {
 
 const ROW_SIZE = 12;
 /** Longer, so a phone can swipe through every own game for two; a laptop shows the first 10 or 12 (GameRail). */
-const TOGETHER_SIZE = 18;
+const TOGETHER_SIZE = OWN_TOGETHER_IDS.length + OWNER_TOGETHER_IDS.length;
 /** Below this a row is not worth a heading (same floor as the home shelves). */
 const ROW_MIN = 4;
 
