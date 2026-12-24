@@ -1,8 +1,8 @@
 /**
  * The nineteen steps of the family tree: nine above, you, nine below.
- * Same names as the wiki page world/eighteen-generations (PR #417), copied here because that page is not on main yet.
- * Change a name in both places; once both are on main they should read one file (docs/nghiep-vu/119-chip-family-tree-18.md).
- * n: step · hv: Sino-Vietnamese · han: characters · short: the old name where a lantern is narrow · day: everyday words · north/south: by region · say: [vi, en] for the notebook.
+ * The one place these names are written: the game reads this file, and so do the tables of the wiki page
+ * world/eighteen-generations (src/lib/wiki/generations.ts). docs/nghiep-vu/119-chip-family-tree-18.md
+ * n: step · hv: Sino-Vietnamese · han: characters (hans: one by one, for two people) · short: the old name where a lantern is narrow · day: everyday words · north/south: by region · say: [vi, en] for the notebook.
  */
 (function (root) {
     'use strict';
@@ -14,8 +14,8 @@
         { n: 5, hv: 'thiên tổ', han: '天祖', say: ['Đời thứ năm phía trên, cha mẹ của cao tổ. Chữ "thiên" nghĩa là trời.', 'Five generations above you, the parents of cao tổ. "Thiên" means sky.'] },
         { n: 4, hv: 'cao tổ', han: '高祖', day: ['kị', 'sơ'], north: 'kị', south: 'ông sơ, bà sơ', say: ['Đời thứ tư phía trên: cha mẹ của cụ. Miền Bắc gọi là kị, miền Nam gọi là ông sơ, bà sơ. Mỗi người có 16 người ở đời này, tính cả họ nội và họ ngoại.', 'Four generations above you: your great-grandparents’ parents. People in the North say kị, in the South ông sơ and bà sơ. Everyone has 16 of them, counting both sides.'] },
         { n: 3, hv: 'tằng tổ', han: '曾祖', day: ['cụ', 'cố'], north: 'cụ', south: 'ông cố, bà cố', say: ['Đời thứ ba phía trên: cha mẹ của ông bà. Miền Bắc gọi là cụ, miền Nam gọi là ông cố, bà cố. Người Nghệ Tĩnh cũng quen dùng chữ "cố".', 'Three generations above you: your grandparents’ parents. People in the North say cụ, in the South ông cố and bà cố.'] },
-        { n: 2, hv: 'tổ phụ, tổ mẫu', short: 'tổ phụ mẫu', han: '祖父母', day: ['ông bà'], say: ['Ông bà, đời thứ hai phía trên. Ai cũng có ông bà nội và ông bà ngoại: bốn người, bên nào cũng là nhà mình.', 'Grandparents, two generations above you. Everyone has four, two on each side of the family.'] },
-        { n: 1, hv: 'phụ, mẫu', han: '父母', day: ['cha mẹ'], say: ['Cha mẹ, đời ngay phía trên bạn. Mỗi vùng có thêm cách gọi thân thương riêng: bố, ba, tía, má, mạ...', 'Parents, one generation above you. Each region has its own loving words for them: bố, ba, tía, má, mạ...'] },
+        { n: 2, hv: 'tổ phụ, tổ mẫu', short: 'tổ phụ mẫu', han: '祖父母', hans: ['祖父', '祖母'], day: ['ông bà'], say: ['Ông bà, đời thứ hai phía trên. Ai cũng có ông bà nội và ông bà ngoại: bốn người, bên nào cũng là nhà mình.', 'Grandparents, two generations above you. Everyone has four, two on each side of the family.'] },
+        { n: 1, hv: 'phụ, mẫu', han: '父母', hans: ['父', '母'], day: ['cha mẹ'], say: ['Cha mẹ, đời ngay phía trên bạn. Mỗi vùng có thêm cách gọi thân thương riêng: bố, ba, tía, má, mạ...', 'Parents, one generation above you. Each region has its own loving words for them: bố, ba, tía, má, mạ...'] },
         { n: 0, hv: '', han: '己', day: [] },
         { n: -1, hv: 'tử', han: '子', day: ['con'], say: ['Con, đời ngay phía dưới.', 'Children, one generation below.'] },
         { n: -2, hv: 'tôn', han: '孫', day: ['cháu'], say: ['Cháu là con của con. Chữ "tôn" có mặt trong tên của mọi đời phía dưới nữa.', 'Grandchildren. The word "tôn" stands in the names of all the generations below this one.'] },
