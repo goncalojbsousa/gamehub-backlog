@@ -2,9 +2,10 @@
  * Chip Thắp Sáng Thành Phố: màn hình, thao tác và lượt chơi (docs/nghiep-vu/113-chip-thap-sang-thanh-pho.md).
  * Một thành phố mở ra là một lượt (round_start); chạy hết ngày, hoặc thành phố lớn dần dừng lại, là hết lượt (round_end có điểm, cao hơn là tốt hơn).
  */
-(function () {
+// Bản lưu của người chơi tới trước (docs/nghiep-vu/100-ban-luu-toan-cuc.md): mở lại là vào đúng thành phố đang xây.
+G9K.load({ old: 'g9k_light_city_v1', progress: LightCore.reached }).then(function (saved) {
     'use strict';
-    var C = LightCore, X = LightText, A = LightArt, N = LightNotes, KEY = 'g9k_light_city_v1', DAY_SEC = 22, NOON = 20; // NOON: bước 20 là 10 giờ sáng
+    var C = LightCore, X = LightText, A = LightArt, N = LightNotes, DAY_SEC = 22, NOON = 20; // NOON: bước 20 là 10 giờ sáng
     var HUE = { sun: '#ffc52e', wind: '#7cc7f2', hydro: '#2f7de0', bat: '#1ea68d', gas: '#a48fd6' };
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
@@ -16,15 +17,16 @@
     function mw(v) { return v.toLocaleString(T('vi-VN', 'en-US'), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' MW'; }
     function pct(v) { return Math.floor(v * 1000) / 10 >= 99.5 ? '100%' : Math.floor(v * 100) + '%'; }
 
-    // ─── Bản lưu: một đối tượng nhỏ, sau này nối thẳng vào G9K.save ───────────
-    var kept = { v: 1, stars: [], best: [], town: { best: 0, days: 0 }, met: {}, plays: 0 };
-    try { var was = JSON.parse(localStorage.getItem(KEY)); if (was && was.v === 1) for (var k in kept) if (was[k] !== undefined) kept[k] = was[k]; } catch (e) { /* bắt đầu mới */ }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* chế độ riêng tư */ } }
+    // ─── Bản lưu ─────────────────────────────────────────────────────────────
+    var kept = C.read(saved);
+    function save(restart) { kept.at = Date.now(); G9K.save(kept, { restart: restart === true }); }
+    /** Việc đang dở được ghi lúc đang sắp đặt; ngày đang chạy thì khi mở lại sẽ chạy từ sáng. */
+    function keep() { kept.now = mode; kept[mode === 'town' ? 'run' : 'city'] = C.pack(s); save(); }
     var fresh = [];
     function meet(id) { if (N.found[id] && !kept.met[id]) { kept.met[id] = 1; fresh.push(id); save(); } if (window.G9K && G9K.learn) G9K.learn(id); }
 
     // ─── Trạng thái ──────────────────────────────────────────────────────────
-    var s = null, mode = 'demo', phase = 'plan', cast = null, peek = NOON, pick = '', drag = null, clk = 0, speed = 1, inRound = false, paused = false, hue = 10, time = 0, last = 0, grown = {}, sparks = [], lit = {}, turn = {}, asked = null, bubble = null, dirty = true, scrubbed = false, hints = 0, teach = null;
+    var s = null, mode = 'demo', phase = 'plan', cast = null, peek = NOON, pick = '', drag = null, clk = 0, speed = 1, inRound = false, waiting = false, paused = false, hue = 10, time = 0, last = 0, grown = {}, sparks = [], lit = {}, turn = {}, asked = null, bubble = null, dirty = true, scrubbed = false, hints = 0, teach = null;
     var V = null, ground = null, view = $('view'), sky = $('sky'), still = $('still'), cg = still.getContext('2d'), g = view.getContext('2d'), sg = sky.getContext('2d'), cars = [];
     function now() { return phase !== 'plan' ? (s.now || cast.list[0]) : cast.list[Math.min(peek, cast.list.length - 1)]; }
     function refresh() { cast = C.forecast(s); dirty = true; }
@@ -201,7 +203,7 @@
         C.link(s, p.id, q.id); meet('power-line'); var b = P(q); spark(b.x, b.y); if (LightArt.night(hue) > 0.5) LightSound.lights(); FX.sound('good'); changed(true); if (coach) coach.good();
     }
     function spark(x, y) { sparks.push({ x: x, y: y, t: 0 }); }
-    function changed(mine) { refresh(); if (!cast.list.some(function (o) { return o.need - o.got > 0.03; }) && mine && s.lines.length) { FX.sound('win'); } tray(); step2(); $('bUndo').disabled = !s.log.length; $('bRun').classList.toggle('call', phase === 'plan' && ready()); watch(); }
+    function changed(mine) { refresh(); if (inRound && mode !== 'demo') { if (mine || back.did) act(); back.did = false; keep(); } if (!cast.list.some(function (o) { return o.need - o.got > 0.03; }) && mine && s.lines.length) { FX.sound('win'); } tray(); step2(); $('bUndo').disabled = !s.log.length; $('bRun').classList.toggle('call', phase === 'plan' && ready()); watch(); }
     function ready() { return s.lines.length > 0 && !cast.list.some(function (o) { return o.need - o.got > 0.03; }); }
     function say(text) { var t = $('toast'); t.hidden = true; t.textContent = text; void t.offsetWidth; t.hidden = false; t.left = 2.6; }
 
@@ -213,10 +215,10 @@
             if (!kind) { a.appendChild(el('b', '', tx(X.USE[p.is]))); a.appendChild(el('p', '', tx(X.WHEN[p.is]))); var n = C.need(p, o.h, s.grow); a.appendChild(el('p', 'num', T('Lúc này: nhận ', 'Right now: gets ') + mw(n * o.ratio[p.id]) + T(' / cần ', ' / needs ') + mw(n))); if (p.is === 'clinic' || p.is === 'home') meet('evening-peak'); return; }
             a.appendChild(el('b', '', tx(X.KIT[kind]) + ' · ' + C.KIT[kind].mw + ' MW')); a.appendChild(el('p', '', tx(X.ABOUT[kind]))); var m = o.make[p.id] || 0;
             a.appendChild(el('p', 'num', kind === 'bat' ? T('Đang trữ: ', 'Stored: ') + (o.store[p.id] || 0).toFixed(0) + ' / ' + C.KIT.bat.mwh + ' MWh' : (kind === 'wind' && o.wind * (p.k || 1) >= 25) ? T('Gió quá mạnh, tua-bin tạm dừng', 'Too windy, the turbine has stopped') : T('Lúc này: ', 'Right now: ') + mw(Math.max(0, m)) + (kind === 'hydro' ? T(', hồ còn ', ', lake ') + Math.round((o.store[p.id] || 0) / C.KIT.hydro.mwh * 100) + '%' : '')));
-            a.appendChild(button('', T('Cất đi', 'Take back'), function () { C.take(s, p.id); closeAbout(); FX.sound('tap'); changed(); }));
+            a.appendChild(button('', T('Cất đi', 'Take back'), function () { C.take(s, p.id); closeAbout(); FX.sound('tap'); back.did = true; changed(); }));
         }, { id: p.id });
     }
-    function aboutLine(w) { var f = Math.abs(now().flow[s.lines.indexOf(w.l)] || 0); about(w.x, w.y, function (a) { a.appendChild(el('b', '', T('Đường dây', 'Power line'))); a.appendChild(el('p', 'num', T('Đang chở ', 'Carrying ') + mw(f) + ' / ' + C.LINE_MW + ' MW')); if (f > C.LINE_MW - 0.02) a.appendChild(el('p', '', T('Dây đã đầy, không chở thêm được.', 'This line is full.'))); a.appendChild(button('', T('Gỡ dây', 'Take the line back'), function () { C.cut(s, w.l.a, w.l.b); closeAbout(); FX.sound('tap'); changed(); })); }, { line: w.l }); }
+    function aboutLine(w) { var f = Math.abs(now().flow[s.lines.indexOf(w.l)] || 0); about(w.x, w.y, function (a) { a.appendChild(el('b', '', T('Đường dây', 'Power line'))); a.appendChild(el('p', 'num', T('Đang chở ', 'Carrying ') + mw(f) + ' / ' + C.LINE_MW + ' MW')); if (f > C.LINE_MW - 0.02) a.appendChild(el('p', '', T('Dây đã đầy, không chở thêm được.', 'This line is full.'))); a.appendChild(button('', T('Gỡ dây', 'Take the line back'), function () { C.cut(s, w.l.a, w.l.b); closeAbout(); FX.sound('tap'); back.did = true; changed(); })); }, { line: w.l }); }
 
     // ─── Chỉ dẫn mấy màn đầu, và Chip gợi ý khi kẹt ──────────────────────────
     function tip(text) { var t = $('tip'); if (!text || (coach && coach.showing())) { t.hidden = true; return; } if (t.lastChild.textContent === text && !t.hidden) return; t.hidden = true; t.lastChild.textContent = text; void t.offsetWidth; t.hidden = false; }
@@ -242,20 +244,24 @@
     // ─── Lượt chơi ───────────────────────────────────────────────────────────
     function open(state, kind) { s = state; mode = kind; phase = 'plan'; past = []; peek = NOON; pick = ''; clk = 0; speed = 1; drag = null; asked = null; lit = {}; grown = {}; hints = 0; fresh = []; paused = false; closeAbout(); $('toast').hidden = true; $('tip').hidden = true; refresh(); }
     function bars(on) { $('top').hidden = $('panel').hidden = !on; }
-    function begin() { leave(); inRound = true; kept.plays++; save(); G9K.roundStart(); }
-    function leave() { if (inRound) { inRound = false; G9K.roundEnd(); } }
-    function city(n, keep) {
-        var was = keep && s && mode === 'city' && s.level.n === n ? s : null; begin(); open(C.create(C.LEVELS[n]), 'city');
+    /** Mở mới thì vào lượt ngay; mở lại việc đang dở thì lượt bắt đầu ở thao tác đầu tiên. */
+    function begin(again) { leave(); inRound = true; waiting = true; if (!again) act(); }
+    function act() { if (!waiting) return; waiting = false; kept.plays++; G9K.roundStart(); }
+    function leave() { if (inRound && !waiting) G9K.roundEnd(); inRound = waiting = false; }
+    function city(n, stay, back) {
+        var was = stay && s && mode === 'city' && s.level.n === n ? s : null; begin(!!back); open(back || C.create(C.LEVELS[n]), 'city');
         if (was) { Object.keys(was.put).forEach(function (id) { C.put(s, was.put[id], id); }); was.lines.forEach(function (l) { C.link(s, l.a, l.b); }); refresh(); }
         teach = n < 3 && !kept.stars[n] ? { n: n } : null; closeVeil(); bars(true); $('name').textContent = (n + 1) + '. ' + tx(X.LEVELS[n]); tray(); layout(); buttons(); changed();
         var w = s.level.weather; if (!teach) say(tx(X.SKY[w.sky]) + ', ' + tx(X.WIND[w.wind])); if (n === 1) meet('evening-peak');
     }
-    function town() { begin(); open(C.startTown(C.dayOf(Date.now())), 'town'); teach = null; closeVeil(); bars(true); tray(); layout(); morning(); }
+    function town(back) { back = back && back.gifts ? back : null; begin(!!back); open(back || C.startTown(C.dayOf(Date.now())), 'town'); teach = null; closeVeil(); bars(true); tray(); layout(); morning(); }
+    /** Trở lại việc đang dở. */
+    function carryOn(which) { var was = C.resume(which === 'town' ? kept.run : kept.city); if (!was) { if (which === 'town') town(); else city(next()); return; } if (which === 'town') town(was); else city(was.level.n, false, was); }
     function morning() { phase = 'plan'; past = []; peek = NOON; clk = 0; refresh(); $('name').textContent = T('Ngày ', 'Day ') + (s.day + 1) + ' · ' + num(s.score) + T(' điểm', ' pts'); buttons(); changed(); var w = s.level.weather; say(tx(X.SKY[w.sky]) + ', ' + tx(X.WIND[w.wind])); }
     function buttons() { var r = $('bRun'); r.textContent = ''; var w = s.level.weather; $('brief').textContent = tx(X.SKY[w.sky]) + ', ' + tx(X.WIND[w.wind]) + '. ' + (mode === 'town' ? T('Thiếu điện thì độ vững của lưới giảm. Lưới còn vững thì thành phố còn lớn.', 'Shortages wear down the grid. While it holds, the city keeps growing.') : T('Ba sao: đủ điện cả ngày, không quá 100 g CO₂ mỗi kWh.', 'Three stars: power all day, at most 100 g CO₂ per kWh.')); if (phase === 'plan') { r.appendChild(icon(ICON.play)); r.lastChild.style.fill = 'currentColor'; r.appendChild(document.createTextNode(T('Chạy ngày', 'Run the day'))); } else r.textContent = speed === 1 ? T('Nhanh hơn', 'Faster') : T('Tốc độ thường', 'Normal speed'); $('bHint').disabled = phase === 'run'; }
     function run() {
         if (!inRound || paused) return; closeAbout(); if (phase === 'run') { speed = speed === 1 ? 3.5 : 1; buttons(); FX.sound('tap'); return; }
-        if (!s.lines.length) { say(tx(X.TEACH.link)); FX.shake($('bRun')); return; } phase = 'run'; C.wake(s); past = []; clk = 0; pick = ''; asked = null; C.step(s); past.push(s.now); refresh(); $('tip').hidden = true; if (coach) { coach.still(); coach.hide(); } $('bRun').classList.remove('call'); buttons(); mark(); FX.sound('tap');
+        if (!s.lines.length) { say(tx(X.TEACH.link)); FX.shake($('bRun')); return; } act(); phase = 'run'; C.wake(s); past = []; clk = 0; pick = ''; asked = null; C.step(s); past.push(s.now); refresh(); $('tip').hidden = true; if (coach) { coach.still(); coach.hide(); } $('bRun').classList.remove('call'); buttons(); mark(); FX.sound('tap');
     }
     function move(dt) {
         if (phase !== 'run') return; clk += dt * speed * C.STEPS / DAY_SEC; while (clk >= 1 && s.step < C.STEPS) { clk -= 1; var before = s.now; C.step(s); past.push(s.now); cast.list.shift(); if (s.now.wind >= 25 && Object.keys(s.put).some(function (id) { return s.put[id] === 'wind'; })) { if (before.wind < 25) say(T('Gió trên 25 m/s: tua-bin tạm dừng cho an toàn', 'Over 25 m/s: turbines stop to stay safe')); meet('storm-stop'); } if (before && before.h < 18.5 && s.now.h >= 18.5 && s.now.got > 0.5) LightSound.lights(); if (s.now.need - s.now.got > 0.05 && before.need - before.got <= 0.05) FX.sound('bad'); }
@@ -264,13 +270,13 @@
     function kinds() { return C.ORDER.filter(function (k) { return s.sum.gen[k] > 0.1; }).length; }
     function finish() {
         phase = 'done'; if (kinds() > 1) meet('power-mix'); if (mode === 'town') { var alive = C.closeDay(s); if (alive) { evening(); return; } }
-        var pts = mode === 'town' ? s.score : C.points(s.sum) + C.thrift(s), stars = C.stars(s.sum), n = s.level.n, days = s.day + 1, best, prev; inRound = false; G9K.roundEnd(pts);
+        var pts = mode === 'town' ? s.score : C.points(s.sum) + C.thrift(s), stars = C.stars(s.sum), n = s.level.n, days = s.day + 1, best, prev; inRound = false; G9K.roundEnd(pts); if (mode === 'town') kept.run = null; else kept.city = null; kept.now = null;
         if (mode === 'town') { prev = kept.town.best; best = Math.max(prev, pts); kept.town = { best: best, days: Math.max(kept.town.days, days) }; } else { prev = kept.best[n] || 0; best = Math.max(prev, pts); kept.best[n] = best; kept.stars[n] = Math.max(kept.stars[n] || 0, stars); } save();
         FX.sound(mode === 'town' || stars > 1 ? 'win' : 'good'); if (stars === 3 || (mode === 'town' && pts > prev)) FX.confetti();
         var show = function () { sheet(function (b) {
             if (mode === 'town') b.appendChild(el('h1', '', T('Thành phố sáng đèn ', 'The city shone for ') + days + T(' ngày', days > 1 ? ' days' : ' day'))); else { var st = el('div', 'big stars'); starRow(st, stars); b.appendChild(st); b.appendChild(el('h1', '', tx(X.END[stars]))); }
             var sc = el('div', 'score', num(pts)); b.appendChild(sc); var g3 = el('div', 'stats'); [[pct(C.steady(s.sum)), T('giờ có điện ổn định', 'of hours fully lit')], [Math.round(C.carbon(s.sum)) + ' g', T('CO₂ mỗi kWh', 'CO₂ per kWh')], mode === 'town' ? [num(best), T('điểm cao nhất', 'best score')] : ['+' + C.thrift(s), T('điểm đồ còn thừa', 'for spare pieces')]].forEach(function (r) { var d = el('div'); d.appendChild(el('b', '', r[0])); d.appendChild(document.createTextNode(r[1])); g3.appendChild(d); }); b.appendChild(g3);
-            var next = mode === 'town' ? button('cta go', T('Xây lại từ đầu', 'Build again'), town) : stars && n < 11 ? button('cta go', T('Màn tiếp: ', 'Next: ') + tx(X.LEVELS[n + 1]), function () { city(n + 1); }) : stars === 3 ? button('cta go', T('Thành phố lớn dần', 'The growing city'), town) : button('cta go', T('Sửa lại lưới điện', 'Improve the grid'), function () { city(n, true); }); b.appendChild(next);
+            var next = mode === 'town' ? button('cta go', T('Xây lại từ đầu', 'Build again'), function () { town(); }) : stars && n < 11 ? button('cta go', T('Màn tiếp: ', 'Next: ') + tx(X.LEVELS[n + 1]), function () { city(n + 1); }) : stars === 3 ? button('cta go', T('Thành phố lớn dần', 'The growing city'), function () { carryOn('town'); }) : button('cta go', T('Sửa lại lưới điện', 'Improve the grid'), function () { city(n, true); }); b.appendChild(next);
             var two = el('div', 'two'); if (mode === 'city' && stars && !(stars === 3 && n === 11)) two.appendChild(button('plain', stars === 3 ? T('Chơi lại màn này', 'Play it again') : T('Sửa cho sáng hơn', 'Improve it'), function () { city(n, stars < 3); })); two.appendChild(button('plain', T('Sổ học tập', 'Notebook'), function () { book(show); })); two.appendChild(button('plain', T('Chọn thành phố', 'Choose a city'), levels)); two.appendChild(button('plain', T('Về đầu', 'Home'), home)); b.appendChild(two);
             var id = fresh[fresh.length - 1]; if (id) { b.appendChild(el('h2', '', T('Vừa ghi vào sổ', 'New in your notebook'))); b.appendChild(fact(id)); }
             Chip(function () { return b.isConnected; }, 'result', { el: b, score: pts, best: prev || null, isRecord: pts > prev, won: mode === 'town' || stars > 0, key: mode === 'town' ? 'town' : 'c' + n, say: mode === 'city' && stars < 3 ? function () { return advice(); } : undefined });
@@ -296,8 +302,8 @@
     function home() {
         demo(); sheet(function (b) {
             var h = el('div', 'hello'), p = el('span', 'pic'), w = el('div'), n = next(); h.appendChild(p); w.appendChild(el('h1', '', tx(X.TITLE))); w.appendChild(el('p', 'sub', T('Đặt nguồn điện, kéo dây, giữ đèn sáng đủ 24 giờ.', 'Place power sources, draw lines, keep the lights on for 24 hours.'))); h.appendChild(w); b.appendChild(h); Chip(function () { return p.isConnected; }, 'loading', p);
-            var c = button('cta', kept.plays ? T('Chơi tiếp', 'Continue') : T('Bắt đầu', 'Start'), function () { city(n); }); c.appendChild(el('small', '', (n + 1) + '. ' + tx(X.LEVELS[n]))); b.appendChild(c);
-            var t = el('div', 'two'); t.appendChild(button('plain', T('Chọn thành phố', 'Choose a city'), levels)); t.appendChild(button('plain', T('Thành phố lớn dần', 'The growing city'), town)); b.appendChild(t); b.appendChild(button('plain wide', T('Sổ học tập', 'Notebook'), function () { book(home); }));
+            var on = kept.now, c = button('cta', kept.plays ? T('Chơi tiếp', 'Continue') : T('Bắt đầu', 'Start'), function () { if (on) carryOn(on); else city(n); }); if (on === 'city') n = kept.city.n; c.appendChild(el('small', '', on === 'town' ? T('Thành phố lớn dần, ngày ', 'The growing city, day ') + (kept.run.gifts.length + 1) : (n + 1) + '. ' + tx(X.LEVELS[n]))); b.appendChild(c);
+            var t = el('div', 'two'); t.appendChild(button('plain', T('Chọn thành phố', 'Choose a city'), levels)); t.appendChild(button('plain', T('Thành phố lớn dần', 'The growing city'), function () { carryOn('town'); })); b.appendChild(t); b.appendChild(button('plain wide', T('Sổ học tập', 'Notebook'), function () { book(home); }));
             if (kept.town.best) b.appendChild(el('p', 'fine', T('Thành phố lớn dần: cao nhất ', 'The growing city: best ') + num(kept.town.best) + T(' điểm, ', ' points, ') + kept.town.days + T(' ngày', ' days')));
         }, 'home');
     }
@@ -311,7 +317,16 @@
         });
     }
     function pause() { if (!inRound || paused || !$('veil').hidden) return; paused = true; pause2(); }
-    function pause2() { sheet(function (b) { b.appendChild(head(T('Tạm dừng', 'Paused'), resume)); b.appendChild(button('cta', T('Chơi tiếp', 'Keep playing'), resume)); var t = el('div', 'two'); if (mode === 'city') t.appendChild(button('plain', T('Làm lại màn này', 'Start this city over'), function () { city(s.level.n); })); t.appendChild(button('plain', T('Sổ học tập', 'Notebook'), function () { book(pause2); })); t.appendChild(button('plain', T('Về đầu', 'Home'), home)); b.appendChild(t); if (coach) b.appendChild(coach.toggle('plain wide')); }); }
+    function pause2() {
+        sheet(function (b) {
+            b.appendChild(head(T('Tạm dừng', 'Paused'), resume)); b.appendChild(button('cta', T('Chơi tiếp', 'Keep playing'), resume)); var t = el('div', 'two');
+            t.appendChild(button('plain', T('Sổ học tập', 'Notebook'), function () { book(pause2); })); t.appendChild(button('plain', T('Về đầu', 'Home'), home)); b.appendChild(t); if (coach) b.appendChild(coach.toggle('plain wide'));
+            b.appendChild(button('plain wide', mode === 'city' ? T('Làm lại màn này', 'Start this city over') : T('Xây lại từ ngày 1', 'Build again from day 1'), function () { if (mode === 'city') city(s.level.n); else town(); }));
+            if (C.reached(kept)) b.appendChild(button('plain wide b-restart', T('Chơi lại từ đầu', 'Start over'), sure)); if (G9K.canRestore()) b.appendChild(button('plain wide b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack));
+        });
+    }
+    function sure() { sheet(function (b) { b.appendChild(head(T('Chơi lại từ đầu?', 'Start over?'), pause2)); b.appendChild(el('p', 'sub', T('Sao và thành phố đang xây sẽ về lúc đầu. Điểm cao nhất và sổ học tập ở lại. Lần chơi này được cất, bạn mở lại được.', 'Stars and cities being built go back to the start. Best scores and the notebook stay. This run is put aside and can be opened again.'))); b.appendChild(button('cta b-yes', T('Chơi lại từ đầu', 'Start over'), function () { leave(); kept = C.again(kept); save(true); home(); })); b.appendChild(button('plain wide', T('Giữ nguyên', 'Keep it as it is'), pause2)); }); }
+    function goBack() { G9K.restore().then(function (old) { if (old) { leave(); kept = C.read(old); } home(); }); }
     function resume() { paused = false; closeVeil(); last = 0; }
 
     // ─── Vòng lặp ────────────────────────────────────────────────────────────
@@ -330,7 +345,7 @@
     var ch = $('chart'); function scrub(e) { var r = ch.getBoundingClientRect(), i = Math.max(0, Math.min(C.STEPS - 1, Math.floor((e.clientX - r.left) / r.width * C.STEPS))); if (phase === 'plan' && i !== peek) { peek = i; dirty = true; closeAbout(); } }
     ch.addEventListener('pointerdown', function (e) { ch.setPointerCapture(e.pointerId); ch.held = true; scrub(e); }); ch.addEventListener('pointermove', function (e) { if (ch.held) scrub(e); }); ch.addEventListener('pointerup', function () { ch.held = false; }); ch.addEventListener('pointercancel', function () { ch.held = false; });
     [['bPause', 'pause', T('Tạm dừng', 'Pause'), pause], ['bUndo', 'undo', T('Lùi một bước', 'Undo'), back], ['bHint', 'hint', T('Gợi ý', 'Hint'), hint]].forEach(function (r) { var b = $(r[0]); b.appendChild(icon(ICON[r[1]])); b.setAttribute('aria-label', r[2]); b.title = r[2]; b.onclick = r[3]; }); $('bRun').onclick = run;
-    function back() { if (!inRound) return; closeAbout(); if (C.undo(s)) { FX.sound('tap'); changed(); } }
+    function back() { if (!inRound) return; closeAbout(); if (C.undo(s)) { FX.sound('tap'); back.did = true; changed(); } }
     addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { if (paused) resume(); else pause(); return; } if (!$('veil').hidden || !inRound || e.ctrlKey || e.metaKey || e.altKey) return; var key = e.key.toLowerCase();
         if (key === ' ') { if (e.target.tagName === 'BUTTON') e.target.blur(); e.preventDefault(); run(); } else if (key === 'z') back(); else if (key === 'h') hint(); else if (key === 'arrowleft' || key === 'arrowright') { if (phase === 'plan') { peek = Math.max(0, Math.min(C.STEPS - 1, peek + (key === 'arrowleft' ? -2 : 2))); dirty = true; e.preventDefault(); } } else if (/^[1-5]$/.test(key)) { var b = $('tray').querySelectorAll('button.item')[key - 1]; if (b) b.click(); }
@@ -338,5 +353,5 @@
     addEventListener('keyup', function (e) { if (e.key === ' ' && $('veil').hidden && inRound) e.preventDefault(); });
     document.title = tx(X.TITLE); FX.soundButton($('soundSlot')); home(); requestAnimationFrame(frame); G9K.ready();
     /** Dùng trong test và khi chụp ảnh. */
-    window.LightNow = { state: function () { return s; }, phase: function () { return phase; }, city: city, town: town, change: changed, book: function () { book(home); }, peek: function (i) { peek = i; dirty = true; }, spot: function (id) { var q = P(C.find(s, id)); return { x: q.x + V.ox, y: q.y + V.oy }; }, skip: function (n) { while (n-- > 0 && s.step < C.STEPS) { C.step(s); past.push(s.now); cast.list.shift(); } dirty = true; }, box: function () { return { u: V.u, sx: V.sx, sy: V.sy }; } };
-})();
+    window.LightNow = { kept: function () { return kept; }, state: function () { return s; }, phase: function () { return phase; }, city: city, town: town, change: changed, book: function () { book(home); }, peek: function (i) { peek = i; dirty = true; }, spot: function (id) { var q = P(C.find(s, id)); return { x: q.x + V.ox, y: q.y + V.oy }; }, skip: function (n) { while (n-- > 0 && s.step < C.STEPS) { C.step(s); past.push(s.now); cast.list.shift(); } dirty = true; }, box: function () { return { u: V.u, sx: V.sx, sy: V.sy }; } };
+});

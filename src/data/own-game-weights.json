@@ -227,6 +227,12 @@
         "fps": 38,
         "slow": 2
     },
+    "g9k-command-car": {
+        "kb": 120,
+        "webgl": false,
+        "fps": 60,
+        "slow": 0
+    },
     "g9k-fair-slice": {
         "kb": 88,
         "webgl": false,
@@ -256,5 +262,17 @@
         "webgl": false,
         "fps": 57,
         "slow": 0
+    },
+    "g9k-earth-pin": {
+        "kb": 589,
+        "webgl": false,
+        "fps": 55,
+        "slow": 1
+    },
+    "g9k-bridge-builder": {
+        "kb": 112,
+        "webgl": false,
+        "fps": 25,
+        "slow": 7
     }
 }

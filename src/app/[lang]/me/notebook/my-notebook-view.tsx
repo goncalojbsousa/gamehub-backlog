@@ -14,17 +14,18 @@ import { EmptyNext } from '@/src/components/ui/empty-next';
 import { GameCover } from '@/src/components/play/game-cover';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
-import { authHeaders } from '@/src/lib/player/sync';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
 import { EDU_SUBJECTS, EDUCATION_GAMES, eduPath, type EduSubject } from '@/src/data/education';
 import { ownGames, playPath } from '@/src/data/own-games';
-import { addToNotebook, readNotebook } from '@/src/lib/learn/device';
+import { addToNotebook, readNotebook, serverBook } from '@/src/lib/learn/device';
 import { gameNotes } from '@/src/lib/learn/catalog';
 import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn/notes';
 import type { NoteText, Words } from '@/src/lib/learn/standard';
 import { fetchArcadeGames } from '@/src/lib/arcadeClient';
 import { useChipAskCopy } from '@/src/components/chip-ask/copy';
-import type { ActiveIdentity } from '@/src/lib/player/types';
+
+/** Looking back on a spaced schedule (doc 100), after the notebook itself. */
+const ReviewCard = dynamic(() => import('@/src/components/study/review-card').then((m) => m.ReviewCard), { ssr: false });
 
 /** Loaded after the page: it waits for the saves anyway, and most visits have none. */
 const UnfinishedGames = dynamic(() => import('@/src/components/saves/unfinished-games').then((m) => m.UnfinishedGames), { ssr: false });
@@ -40,18 +41,6 @@ interface Chapter {
     subject: EduSubject | null;
     tips: NoteText[];
     found: NoteText[];
-}
-
-/** null: the account's part cannot be read now. */
-async function serverBook(identity: ActiveIdentity): Promise<NoteBook | null> {
-    // A device the server has not met has nothing there.
-    if (identity.kind === 'guest' && !identity.registered) return {};
-    try {
-        const r = await fetch('/api/player/notes', { headers: authHeaders(identity), credentials: 'same-origin', cache: 'no-store' });
-        return r.ok ? ((await r.json()) as { notes: NoteBook }).notes : null;
-    } catch {
-        return null;
-    }
 }
 
 async function chaptersOf(book: NoteBook): Promise<Chapter[]> {
@@ -88,7 +77,7 @@ export function MyNotebookView() {
             const first = await chaptersOf(here);
             // What this device knows is shown at once; an empty device waits for the account's answer.
             if (live && first.length) setChapters(first);
-            const there = identity.ephemeral ? {} : await serverBook(identity);
+            const there = identity.ephemeral ? {} : (await serverBook(identity))?.notes ?? null;
             if (!live) return;
             setOffline(there === null);
             const book = mergeBooks(here, there);
@@ -120,6 +109,7 @@ export function MyNotebookView() {
                 <EmptyNext text={c.empty} href={eduPath()} cta={t('edu.seeAll')} />
             ) : (
                 <>
+                    <div className="mt-6"><ReviewCard /></div>
                     <div className="mt-6 grid gap-6">
                         {chapters.map((ch) => (
                             <GameChapter key={ch.game.id} chapter={ch} />

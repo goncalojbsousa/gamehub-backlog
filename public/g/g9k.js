@@ -20,6 +20,8 @@
  *   G9K.roundStart();
  *   G9K.roundEnd(1250);   // leave the number out if the game has no score
  *
+ *   G9K.together(true);   // before roundStart(): two people on this device, no XP or record
+ *
  * LOADING (optional, recommended):
  *
  *   G9K.loading(40);      // 0–100 while assets load; the page may show it
@@ -45,9 +47,8 @@
  *   names or other personal data in it. Check what load() gives you, as with any stored data.
  *   `progress` is a whole number that grows as the player gets further. When two machines were
  *   played apart, the further copy stays; without it, the newer one. The other is kept aside.
- *   Optional, given to load(): round: ['board'] names the keys that are the unfinished round (a challenge
- *   or the daily card starts a new one; the old one stays for the next visit), and show: function (state)
- *   { return { level: 4, score: 1200, done: false }; } is what "Unfinished games" says. Whole numbers only.
+ *   Optional in load(): round: ['board'], the keys of the unfinished round (a challenge or the daily card
+ *   starts a new one and keeps it), and show: fn(state) returning { level: 4, score: 1200, done: false }.
  *   Your game kept its own save in localStorage before? G9K.load({ old: 'my-key', progress: fn })
  *   takes that JSON in, once; fn(state) says how far it is. Kept some other way (a cookie, many
  *   keys)? Give `old` a function that returns the state, or null. Outside Game9K the same calls keep the
@@ -71,6 +72,7 @@
     var MAX_ERRORS = 5;
     var framed = window.parent !== window;
     var playing = false;
+    var together = false;
     var lastScore; // set by G9K.score(), used when a round ends by itself
     var sceneOf = null; // set by G9K.scene(): the last round as data for a moment
     var isReady = false;
@@ -134,9 +136,12 @@
         roundEnd: function (score) {
             if (!playing) return warn('roundEnd() without roundStart(), or called twice; ignored.');
             playing = false;
+            if (together) return; // no XP, no record; play time still counts
             var n = whole(score === undefined ? lastScore : score);
             post(n === undefined ? { type: 'g9k:round_end' } : { type: 'g9k:round_end', score: n });
         },
+        /** The coming rounds end unreported. */
+        together: function (on) { together = on === true; },
         learn: function (id) {
             if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return warn('learn() needs the id of a note, such as "vitamin-c".');
             post({ type: 'g9k:learn', id: id });
@@ -174,29 +179,27 @@
         function parse(text) { if (!text) return null; try { return JSON.parse(text); } catch (e) { return null; } }
         function bytes(text) { return typeof TextEncoder === 'undefined' ? unescape(encodeURIComponent(text)).length : new TextEncoder().encode(text).length; }
         function reach(state) { try { var n = far ? far(state) : NaN; return typeof n === 'number' && n >= 0 && isFinite(n) ? Math.floor(n) : undefined; } catch (e) { return undefined; } }
-        /** The state as text, what the page may show in front (key "g9k"). */
         function write(state) {
             var text = JSON.stringify(state), said = null;
             if (text === undefined || !tell || text.charAt(0) !== '{') return text;
-            try { said = tell(state); } catch (e) { /* nothing to show */ }
+            try { said = tell(state); } catch (e) { }
             return said ? '{"g9k":' + JSON.stringify({ level: said.level, score: said.score, done: said.done === true }) + (text === '{}' ? '}' : ',' + text.slice(1)) : text;
         }
         function open(text) { var state = parse(text); if (state && typeof state === 'object') delete state.g9k; return state; }
-        /** A new round: the unfinished one is taken out, and put back into every save. */
+        /** A new round: the old one goes back into every save. */
         function setAside(state) {
             var found = false, over = false;
-            try { over = !!tell && !!state && tell(state).done === true; } catch (e) { /* the game did not say */ }
-            if (state && typeof state === 'object') roundKeys.forEach(function (k) { if (state[k] !== undefined && state[k] !== null) { found = true; (held = held || {})[k] = state[k]; delete state[k]; } });
-            if (over) held = null; // nothing was going on
-            else if (found) post({ type: 'g9k:round_kept' });
+            if (!state || typeof state !== 'object') return state;
+            try { over = !!tell && tell(state).done === true; } catch (e) { /* not said */ }
+            roundKeys.forEach(function (k) { if (state[k] !== undefined && state[k] !== null) { found = true; (held = held || {})[k] = state[k]; delete state[k]; } });
+            if (over) held = null; else if (found) post({ type: 'g9k:round_kept' });
             return state;
         }
         function withHeld(state) {
             if (!held || !state || typeof state !== 'object') return state;
-            var both = {}, k;
-            for (k in state) if (roundKeys.indexOf(k) === -1) both[k] = state[k];
-            for (k in held) both[k] = held[k];
-            return both;
+            var both = Object.assign({}, state);
+            roundKeys.forEach(function (k) { delete both[k]; });
+            return Object.assign(both, held);
         }
         /** What the game kept by itself: the text under its own key, or what its function gives. */
         function former(options) {

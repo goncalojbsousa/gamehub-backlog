@@ -17,13 +17,13 @@ async function layoutOk(page, label) {
     await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
     const r = await page.evaluate(() => {
         const pages = !document.getElementById('veil').hidden, root = pages ? document.getElementById('veil') : document.getElementById('play'), out = (e) => { const b = e.getBoundingClientRect(); return b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1; };
-        const ask = document.querySelector('.ask').getBoundingClientRect(), bank = document.querySelector('.bank').getBoundingClientRect(), game = HuntNow.game();
+        const ask = document.querySelector('.low').getBoundingClientRect(), bank = document.querySelector('.bank').getBoundingClientRect(), game = HuntNow.game();
         return {
             sideways: document.documentElement.scrollWidth > innerWidth + 1 || [...document.querySelectorAll('.sheet, #veil')].some((s) => s.scrollWidth > s.clientWidth + 1),
             small: [...root.querySelectorAll('button')].filter((b) => b.offsetWidth && (b.offsetWidth < 44 || b.offsetHeight < 44)).map((b) => b.id || b.textContent),
             cut: [...root.querySelectorAll('button, .item b, .word b, .fine, .entry')].filter((b) => b.offsetWidth && b.scrollWidth > b.clientWidth + 1).map((b) => b.className + ' ' + b.textContent),
             tiny: [...root.querySelectorAll('button, p, span, small')].filter((e) => e.offsetWidth && e.childElementCount === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 14).map((e) => e.textContent),
-            outside: pages ? [] : [...root.querySelectorAll('.top button, .bank, .ask, .ask button')].filter(out).map((e) => e.id || e.className),
+            outside: pages ? [] : [...root.querySelectorAll('.top button, .bank, .ask, .ask button, .g9kh')].filter((e) => out(e) || (e.matches('.g9kh') && e.getBoundingClientRect().top < bank.bottom)).map((e) => e.id || e.className),
             // The things asked for stand clear of the card and the score.
             hidden: pages || !game ? [] : Object.values(game.at).filter((id) => { const p = HuntNow.spot(id), inside = (b) => p.x > b.left && p.x < b.right && p.y > b.top && p.y < b.bottom; return inside(ask) || inside(bank) || p.x < 0 || p.x > innerWidth || p.top < -4 || p.bottom > innerHeight + 4; }),
         };
@@ -51,8 +51,8 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: finding
                 HuntNow.show(keep); return bad;
             }); assert.deepEqual(wide, [], 'every text fits its card');
             const first = await target(page); await tap(page, await other(page)); await page.waitForTimeout(120); assert.equal(await page.locator('.tag:not(.yes)').count(), 1, 'a tap beside says what that thing is'); assert.equal(await target(page), first);
-            await tap(page, await other(page)); await page.waitForTimeout(200); await layoutOk(page, 'after two slips Chip has an idea'); assert.equal(await page.evaluate(() => HuntNow.state().tips['listen-again']), 1);
-            await tap(page, first); await page.waitForTimeout(100); assert.equal(await page.locator('.tag.yes').count(), 1); await found(page);
+            await tap(page, await other(page)); await page.waitForTimeout(200); await layoutOk(page, 'after two slips Chip has an idea'); assert.equal(await page.evaluate(() => HuntNow.state().tips['listen-again']), 1); assert.equal(await page.locator('#coach .g9kh').count(), 1, 'Chip speaks at the second slip'); assert.equal(await page.evaluate(() => document.activeElement?.closest('.g9kh') === null || !document.activeElement?.closest('.g9kh')), true, 'and takes no focus');
+            await tap(page, first); await page.waitForTimeout(100); assert.equal(await page.locator('.tag.yes').count(), 1); await found(page); assert.equal(await page.locator('#coach .g9kh').count(), 0, 'found: Chip steps back');
             await page.locator('#bHint').click(); await page.waitForTimeout(350); assert.ok(await page.locator('#mask').isVisible());
             for (let i = 1; i < 8; i++) { await tap(page, await target(page)); await found(page); }
             await page.waitForSelector('.sheet .stars', { timeout: 6000 }); await layoutOk(page, 'result'); assert.equal(rounds.length, 2); const score = Number(rounds[1].slice(4)); assert.ok(Number.isInteger(score) && score >= 600 && score <= 1000, rounds[1]);
@@ -66,7 +66,33 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: finding
             await page.locator('.fx-sound').click(); assert.equal(await page.locator('.word.ears').count(), 0, 'without sound the words are shown');
             const next = await target(page); await page.locator(`[data-id="${next}"]`).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(80); assert.equal(await page.evaluate(() => HuntNow.game().first), 2, 'it can be played with the keyboard');
             await page.setViewportSize({ width: size.viewport.height, height: size.viewport.width }); await layoutOk(page, 'turned round');
+            // Coming back: the stars and the words are there; starting over keeps the words, and the earlier save can be opened again.
+            const kept = await page.evaluate(() => JSON.stringify(HuntNow.state())); await page.setViewportSize(size.viewport); await page.reload({ waitUntil: 'load' }); assert.equal(await page.evaluate(() => JSON.stringify(HuntNow.state())), kept);
+            await page.locator('.b-restart').click(); await layoutOk(page, 'asking before starting over'); await page.locator('.b-sure').click(); await layoutOk(page, 'started over'); assert.deepEqual(await page.evaluate(() => [HuntCore.reached(HuntNow.state()), HuntCore.next(HuntNow.state()).id]), [0, 'kitchen']); assert.equal(await page.evaluate(() => Object.keys(HuntNow.state().met).length), Object.keys(JSON.parse(kept).met).length);
+            await page.locator('.b-restore').click(); await page.waitForTimeout(150); assert.equal(await page.evaluate(() => JSON.stringify(HuntNow.state())), kept);
+            // The longest sentence with Chip's hint above it: the least room there can be.
+            await page.evaluate(() => { HuntNow.play({ id: 'market', stage: 2, seed: 3 }); HuntNow.show(HuntCore.task(HuntScenes.scene('market'), 'lines', 2)); });
+            for (const id of ['tomato', 'banana', 'tomato']) { if (await page.locator('.g9kh').count()) break; await tap(page, id); await page.waitForTimeout(100); } assert.equal(await page.locator('.g9kh').count(), 1); await layoutOk(page, 'the longest sentence with a hint');
             assert.deepEqual(errors, []); assert.deepEqual(outside, []); await ctx.close();
         }));
+    } finally { await browser.close(); }
+});
+
+for (const engine of ENGINES) test(`${engine}: on the real play page the old save comes along, stars come back, and found words reach the study notebook`, async () => {
+    const browser = await launch(engine);
+    try {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'vi-VN', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(20_000);
+        await page.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()); await page.route('**/api/auth/session', (r) => r.fulfill({ contentType: 'application/json', body: 'null' }));
+        // The first version kept its save by itself: twelve of the kitchen's fifteen words, none of the last three.
+        await page.goto(BASE + '/robots.txt'); await page.evaluate(() => localStorage.setItem('g9k_english_hunt_v1', JSON.stringify({ v: 1, stars: { kitchen: [2, 0, 0] }, met: Object.fromEntries('cup bowl plate spoon chopsticks apple egg bread milk cat clock chair'.split(' ').map((w) => [w, 1])) })));
+        const open = async () => { await page.goto(BASE + '/play/g9k-english-hunt', { waitUntil: 'load' }); let f; for (let i = 0; i < 80 && !(f = page.frames().find((x) => x.url().includes('/g/english-hunt'))); i++) await page.waitForTimeout(250); await f.waitForFunction(() => window.HuntNow); return f; };
+        const meta = () => page.evaluate(() => new Promise((done, no) => { const r = indexedDB.open('game9k'); r.onerror = no; r.onsuccess = () => { const q = r.result.transaction('meta').objectStore('meta').getAll(); q.onsuccess = () => { r.result.close(); done(JSON.stringify(q.result)); }; q.onerror = no; }; }));
+        let g = await open(); assert.equal(await g.evaluate(() => HuntCore.reached(HuntNow.state())), 2, 'the old save came along'); await page.waitForTimeout(600);
+        assert.ok((await meta()).includes('words-kitchen-1'), 'half a picture known already is told at once'); assert.ok(!(await meta()).includes('words-kitchen-2'));
+        await g.evaluate(() => HuntNow.play({ id: 'kitchen', stage: 0, seed: 4 }));
+        for (let i = 0; i < 8; i++) { const id = await g.evaluate(() => { const q = HuntNow.game(); return q.tasks[q.i].ok[0]; }); await g.locator(`[data-id="${id}"]`).focus(); await page.keyboard.press('Enter'); await g.waitForFunction((n) => HuntNow.game().over || (HuntNow.game().i > n && !HuntNow.game().busy), i); }
+        await page.waitForTimeout(1500); assert.ok((await meta()).includes('words-kitchen-2'), 'the other half is known now');
+        g = await open(); assert.deepEqual(await g.evaluate(() => [HuntNow.state().stars.kitchen[0], Object.keys(HuntNow.state().met).length, HuntCore.next(HuntNow.state()).stage]), [3, 15, 1]);
+        await ctx.close();
     } finally { await browser.close(); }
 });

@@ -2706,7 +2706,7 @@ const it: Catalogue = {
     "finder.title":
         "A cosa ti va di giocare?",
     "finder.lead":
-        "Scrivilo come un messaggio: quanti minuti hai, con chi giochi, tranquillo o intenso. L'assistente sceglie dalla selezione e spiega perché.",
+        "Scrivilo come un messaggio: quanti minuti hai, con chi giochi, tranquillo o intenso. Chip sceglie dalla selezione e spiega perché.",
     "finder.example1":
         "Ho 5 minuti, qualcosa di rilassante",
     "finder.example2":
@@ -2768,7 +2768,7 @@ const it: Catalogue = {
     "finder.you":
         "Tu",
     "finder.bot":
-        "Trova giochi",
+        "Chip",
     "finder.understood":
         "Ecco cosa ho capito:",
     "finder.found":
@@ -5857,7 +5857,7 @@ const it: Catalogue = {
     "snowShow.label":
         "Chip spala la neve su Game9K",
     "search.finderLine":
-        "L’assistente ha scelto qui sotto alcuni giochi per te.",
+        "Chip ha scelto qui sotto alcuni giochi per te.",
     "guestAge.title":
         "Quanti anni hai?",
     "guestAge.local":
@@ -6726,6 +6726,34 @@ const it: Catalogue = {
         "Chip è la volpe navigatrice di Game9K. Per la tranquillità dei genitori:\n• Chip è un personaggio dei cartoni, non una persona reale, e non invia messaggi privati.\n• I minori di 18 anni e gli ospiti senza accesso chiedono a Chip di un gioco con domande già pronte. Le parole scritte nella ricerca dei giochi vengono lette solo sul server di Game9K e non sono inviate all’esterno.\n• Non ci sono chat né messaggi privati tra persone.\n• Niente giochi di carte, gioco d’azzardo o loot box. Per chi dichiara meno di 18 anni: al massimo 60 minuti per gioco e 180 minuti al giorno.\nL’articolo di oggi: {title} – {link}",
     "news.intro.7":
         "{game}: {line} Tocca e gioca 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip dà i comandi",
+    "edu.subject.computing":
+        "Informatica",
+    "finder.say.subject.physics":
+        "Fisica",
+    "finder.say.subject.chemistry":
+        "Chimica",
+    "finder.say.subject.biology":
+        "Biologia",
+    "finder.say.subject.health":
+        "Corpo umano",
+    "finder.say.subject.geography":
+        "Geografia",
+    "finder.say.subject.history":
+        "Storia",
+    "finder.say.subject.coding":
+        "Programmazione",
+    "finder.say.subject.music":
+        "Musica",
+    "finder.say.subject.astronomy":
+        "Astronomia",
+    "finder.say.subject.energy":
+        "Energia",
+    "finder.ask.subject":
+        "Che cosa vuoi imparare?",
+    "finder.group.subject":
+        "Materia",
     "owngame.g9k-fair-slice.title":
         "Chip e le fette giuste",
     "owngame.g9k-animal-guess.title":
@@ -6740,6 +6768,14 @@ const it: Catalogue = {
         "Chip cerca in inglese",
     "edu.subject.language":
         "Lingue",
+    "owngame.g9k-earth-pin.title":
+        "Chip e gli spilli sul pianeta",
+    "edu.subject.geography":
+        "Geografia",
+    "owngame.g9k-bridge-builder.title":
+        "Chip costruisce ponti",
+    "edu.subject.physics":
+        "Fisica",
 };
 
 export default it;

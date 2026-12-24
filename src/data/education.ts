@@ -5,7 +5,7 @@
  * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
  * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
  */
-export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'math', 'music', 'language'] as const;
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'physics', 'math', 'music', 'language', 'geography', 'computing'] as const;
 export type EduSubject = (typeof EDU_SUBJECTS)[number];
 
 export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
@@ -16,6 +16,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     chemistry: ['g9k-molecule-lab', 'g9k-carbon-chain'],
     // Plants, a pond's microbes, how a protein chain folds (HP model), and telling animals apart.
     biology: ['g9k-leaf-cell', 'g9k-pea-garden', 'g9k-rice-field', 'g9k-pond-drop', 'g9k-gap-chuoi', 'g9k-animal-guess'],
+    // Forces in a bridge, and electric power for a city.
+    physics: ['g9k-bridge-builder', 'g9k-light-city'],
     math: [
         'g9k-fair-slice', 'g9k-tinh-nham', 'g9k-sudoku', 'g9k-2048', 'g9k-o-an-quan',
         'math-battle', 'kobadoo-arithmetic', 'matchstick-math-puzzle', 'math-fight-club', 'kobadoo-numbers', 'daily-sudoku', 'daily-mini-sudoku',
@@ -24,6 +26,10 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     music: ['g9k-music-hall', 'robot-band', 'jump-in-rhythm-to-the-hit-cat-disco'],
     // English words: hearing and finding them, then spelling them.
     language: ['g9k-english-hunt', 'my-100-first-words', 'picturewords', 'bee-english'],
+    // Real places, climates and animals on a world map (doc 106); flags of countries.
+    geography: ['g9k-earth-pin', 'kobadoo-flags', 'flags-maniac'],
+    // Writing programs, and how a computer finds the shortest way (the notebook of the river game).
+    computing: ['g9k-command-car', 'g9k-river-detective'],
 };
 
 /** Astronomy has no game on the shelf yet: its chip opens the orbit lab of the Solar System journey. */

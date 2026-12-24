@@ -11,14 +11,17 @@ import { cardImageUrl, categoryLabel, type PlayComboGame, gameTitle } from '@/sr
 import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
 import type { GamePlan } from '@/src/lib/gamePlanIntent';
 import { PlayNow } from '@/src/components/home/play-now';
-import { GamePlanPanel } from '@/src/components/search/game-plan-panel';
 import { FinderBox } from '@/src/components/search/finder-box';
-import { FinderAnswer } from '@/src/components/search/finder-answer';
+import dynamic from 'next/dynamic';
 import { ErrorIcon } from '@/src/components/svg/alert/error-icon';
 import { playHref } from '@/src/components/play/play-extras';
 import type { FinderAnswer as FinderAnswerData } from '@/src/lib/search/finder';
 import type { ClarifyPlan } from '@/src/lib/search/clarify';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
+
+// Only after a question: still drawn on the server, but an empty /search does not carry their code.
+const FinderAnswer = dynamic(() => import('@/src/components/search/finder-answer').then((m) => m.FinderAnswer));
+const GamePlanPanel = dynamic(() => import('@/src/components/search/game-plan-panel').then((m) => m.GamePlanPanel));
 
 interface SearchPageProps {
     term?: string;
@@ -77,7 +80,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                             term={term ?? ''}
                             summary={
                                 // Asking back is the answer: no "nothing found" line above the questions.
-                                term && !(asking && arcadeCount === 0) ? (
+                                term && !(asking && arcadeCount === 0) && !(finder?.study && arcadeCount === 0) ? (
                                     <p className="mt-4 text-sm text-color_text_sec" role="status">
                                         {arcadeCount > 0
                                             ? t('search.resultsFor', { count: arcadeCount, term })
@@ -167,7 +170,7 @@ export const SearchPage: React.FC<SearchPageProps> = ({ term, note = null, arcad
                     )}
 
                     {/* A goal answered by a plan is not a dead end: no "no results" card under it. */}
-                    {term && arcadeCount === 0 && !plan && !asking ? (
+                    {term && arcadeCount === 0 && !plan && !asking && !finder?.study ? (
                         <div className="flex flex-col items-center justify-center py-10 animate-slide-in-up">
                             <div className="w-full max-w-md rounded-xl border border-border_detail bg-color_sec p-6 text-center shadow-lg sm:p-8">
                                 <ErrorIcon className="fill-color_icons w-16 h-16 mx-auto mb-4" />
