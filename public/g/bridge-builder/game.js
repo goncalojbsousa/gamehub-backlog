@@ -1,5 +1,6 @@
 /** Chip Bắc Cầu · màn hình, thao tác xây và chạy thử. Luật và mô phỏng ở core.js, hình ở art.js. docs/nghiep-vu/112-chip-bac-cau.md */
-(function () {
+// Bản lưu của người chơi tới trước (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md), rồi game mới mở.
+G9K.load({ old: 'g9k_bridge_builder', progress: Bridge.reached }).then(function (saved) {
     'use strict';
     var B = Bridge, L = BridgeLevels, X = BridgeText, A = BridgeArt, S = BridgeSound, NOTES = GameNotes;
     var $ = function (id) { return document.getElementById(id); }, tx = function (p) { return T(p[0], p[1]); };
@@ -8,10 +9,9 @@
     var ICO = { home: 'M4 11l8-7 8 7M6 10v10h12V10', undo: 'M9 7L4 12l5 5M4 12h10a6 6 0 010 8', erase: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5', mirror: 'M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z', plan: 'M4 20V6l5-2 6 2 5-2v14l-5 2-6-2zM9 4v14M15 6v14', play: 'M7 4l13 8-13 8z', stop: 'M6 6h12v12H6z', book: 'M12 6c-3-2-6-2-8-1v14c2-1 5-1 8 1 3-2 6-2 8-1V5c-2-1-5-1-8 1zM12 6v14', close: 'M6 6l12 12M18 6L6 18', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3' };
     var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.6-5.8-3.1-5.8 3.1 1.1-6.6L2.6 9.5l6.5-.9z"/></svg>';
 
-    // ─── Lưu: MỘT đối tượng nhỏ, để sau này nối vào bản lưu theo tài khoản ─────────
-    var KEY = 'g9k_bridge_builder', save = { v: 1, at: 0, lv: {}, tips: {} };
-    try { var old = JSON.parse(localStorage.getItem(KEY) || 'null'); if (old && old.v === 1 && old.lv && typeof old.lv === 'object') { save.at = Math.max(0, Math.min(L.length - 1, old.at | 0)); save.lv = old.lv; save.tips = old.tips || {}; } } catch (e) { /* chế độ riêng tư: chơi không lưu */ }
-    function keep() { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) { /* bỏ qua */ } }
+    // ─── Lưu: MỘT đối tượng nhỏ, theo tài khoản khi đã đăng nhập ─────────────────
+    var save = B.tidy(saved, L.map(function (l) { return l.id; }), Object.keys(NOTES.tips));
+    function keep() { save.at = Date.now(); G9K.save(save, { progress: B.reached(save) }); }
     function rec(i) { var id = L[i].id; return save.lv[id] || (save.lv[id] = { s: 0, p: 0, c: 0, d: '' }); }
     function passed(i) { return !!(save.lv[L[i].id] && save.lv[L[i].id].s); }
     /** Mở sẵn hai màn sau màn chưa qua, để không ai kẹt lại. */
@@ -21,9 +21,15 @@
 
     // ─── Trạng thái ─────────────────────────────────────────────────────────
     var mode = 'home', at = 0, level = L[0], bars = [], past = [], mat = 'road', erase = false, mirror = true, plan = null, helped = false, open = false;
-    var sim = null, slow = 0, ended = 0, flagUp = 0, drag = null, from = null, slips = {}, hand = 0, t = 0, creak = 0, puffs = [];
+    var sim = null, slow = 0, ended = 0, flagUp = 0, drag = null, from = null, hand = 0, t = 0, creak = 0, puffs = [];
     var W = 0, H = 0, dpr = 1, v = { s: 40, ox: 0, oy: 0, pad: 1.3, X: function (x) { return v.ox + x * v.s; }, Y: function (y) { return v.oy - y * v.s; } }, hz = 0, bgSky = $('sky'), bgLand = $('land'), sharp = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 ? 1.5 : 2, dirty = true;
     var chip = new Image(); chip.src = 'chip.svg';
+
+    // ─── Chip gợi ý khi kẹt (chip-coach.js) ─────────────────────────────────
+    var coach = ChipCoach({ game: 'bridge-builder', notes: NOTES.tips, slot: $('coach'), quiet: function () { return mode !== 'build' || !$('veil').hidden || !!drag; }, onShow: function () { $('chipSays').hidden = true; }, onBook: function () { book(2); } });
+    function hint(why) { return { note: why, say: function () { return tx(X.FAIL[why][2]); } }; }
+    /** Đứng yên lâu mà còn chỗ nối chưa ai giữ thì Chip gợi một câu. */
+    function idleHint() { coach.still(); if (mode !== 'build') return; if (!whole()) coach.wait('road-gap', 45, hint('road-gap')); else if (bare()) coach.wait('square-leans', 45, hint('square-leans')); }
 
     // ─── Khung nhìn ─────────────────────────────────────────────────────────
     function fit() {
@@ -49,7 +55,7 @@
     function twin(b) { return level.rise ? null : { m: b.m, x1: level.gap - b.x1, y1: b.y1, x2: level.gap - b.x2, y2: b.y2 }; }
     function find(b) { for (var i = 0; i < bars.length; i++) if (B.same(bars[i], b)) return i; return -1; }
     function snap() { past.push(bars.map(function (b) { return Object.assign({}, b); })); if (past.length > 60) past.shift(); }
-    function changed() { rec(at).d = B.write(bars); keep(); paint(); }
+    function changed() { rec(at).d = B.write(bars); keep(); paint(); idleHint(); }
     function mid(b) { return [v.X((b.x1 + b.x2) / 2), v.Y((b.y1 + b.y2) / 2)]; }
     function client(p) { var r = view.getBoundingClientRect(); return [p[0] + r.left, p[1] + r.top]; }
     function put(b) {
@@ -146,23 +152,23 @@
             b.onclick = function () { mat = m; erase = false; hidePop(); S.play(m); paint(); }; $('mats').appendChild(b);
         });
         $('bUndo').disabled = !past.length; $('bErase').setAttribute('aria-pressed', String(erase)); $('bMirror').hidden = !!level.rise; $('bMirror').setAttribute('aria-pressed', String(mirror)); $('bPlan').setAttribute('aria-pressed', String(!!plan));
-        $('dock').classList.toggle('quiet', mode !== 'build'); $('dock').hidden = mode === 'after'; $('legend').hidden = !run;
+        $('dock').classList.toggle('quiet', mode !== 'build'); $('dock').hidden = mode === 'after'; $('play').classList.toggle('after', mode === 'after'); $('legend').hidden = !run;
         $('bRun').className = 'cta run' + (run ? ' stop' : ''); $('bRun').innerHTML = ico(run ? ICO.stop : ICO.play) + '<span></span>'; $('bRun').lastChild.textContent = run ? T('Dừng', 'Stop') : T('Chạy thử', 'Test');
     }
 
     // ─── Mở màn, chạy thử, kết thúc ─────────────────────────────────────────
     function closeRound() { if (open) { open = false; G9K.roundEnd(); } }
     function start(i, fresh) {
-        closeRound(); at = i; level = L[i]; save.at = i; keep(); mode = 'build'; past = []; plan = null; helped = false; from = null; drag = null; erase = false; sim = null; ended = 0; flagUp = 0; slips = {}; puffs = [];
+        closeRound(); at = i; level = L[i]; mode = 'build'; past = []; plan = null; helped = false; from = null; drag = null; erase = false; sim = null; ended = 0; flagUp = 0; puffs = [];
         var d = fresh ? '' : rec(i).d; bars = B.parse(d).filter(function (b, k, all) { return !B.check(level, all.slice(0, k), b); });
         // từ màn 2, mặt đường được lát sẵn để tay rảnh lo phần khung
         if (!bars.length && i) bars = B.parse(level.plan).filter(function (b) { return b.m === 'road' && b.y1 >= 0 && b.y2 >= 0; });
         mat = i ? level.mats[level.mats.length > 2 ? 2 : 1] : 'road'; if (level.id === 'slim' || level.id === 'grand') mat = 'steel'; hand = i < 3 && !passed(i) ? 0 : -1;
         $('home').hidden = true; $('card').hidden = true; $('play').hidden = false; hidePop(); $('soundSlot').appendChild(sound); say(tx(X.LEVELS[level.id].say)); fit(); paint();
-        open = true; G9K.roundStart();
+        open = true; G9K.roundStart(); coach.good(); coach.hide(); idleHint();
     }
-    function test() { hidePop(); from = null; drag = null; sim = B.Sim(level, bars); mode = 'run'; slow = 0; ended = 0; flagUp = 0; say(''); S.play('horn'); paint(); }
-    function back() { mode = 'build'; S.engine(false); mark(); sim = null; ended = 0; $('card').hidden = true; fit(); paint(); }
+    function test() { hidePop(); from = null; drag = null; sim = B.Sim(level, bars); mode = 'run'; slow = 0; ended = 0; flagUp = 0; say(''); coach.still(); coach.hide(); S.play('horn'); paint(); }
+    function back() { mode = 'build'; S.engine(false); mark(); sim = null; ended = 0; $('card').hidden = true; fit(); paint(); idleHint(); }
     function mark() { if (!sim) return; sim.bars.forEach(function (s) { if (s.i >= 0 && bars[s.i]) { bars[s.i].last = s.peak ? (s.peakF > 0 ? s.peak : -s.peak) : 0; bars[s.i].first = !!(sim.first && sim.first.i === s.i); } }); }
     function whole() { var q = ['0,0'], seen = { '0,0': 1 }, goal = level.gap + ',' + (level.rise || 0); while (q.length) { var n = q.pop(); if (n === goal) return true; bars.forEach(function (b) { if (b.m !== 'road') return; var a = b.x1 + ',' + b.y1, z = b.x2 + ',' + b.y2, o = a === n ? z : z === n ? a : ''; if (o && !seen[o]) { seen[o] = 1; q.push(o); } }); } return false; }
     /** Một chỗ nối trên đường không có gì ngoài đường giữ lại. */
@@ -176,14 +182,14 @@
     function head(title, text) { var h = el('div', 'head', '<img src="chip.svg" alt="" width="62" height="62"><div><h2></h2><p></p></div>'); h.querySelector('h2').textContent = title; h.querySelector('p').textContent = text; return h; }
     function button(cls, text, press) { var b = el('button', cls); b.textContent = text; b.onclick = press; return b; }
     function failed(box) {
-        var why = reason(), F = X.FAIL[why], n = slips[why] = (slips[why] || 0) + 1, m = sim.first ? tx(X.MATS[sim.first.m]).toLowerCase() : '';
-        box.appendChild(head(tx(F[0]), tx(n > 1 ? F[2] : F[1]).replace('{m}', m))); tip(why);
+        var why = reason(), F = X.FAIL[why], m = sim.first ? tx(X.MATS[sim.first.m]).toLowerCase() : '';
+        box.appendChild(head(tx(F[0]), tx(F[1]).replace('{m}', m))); tip(why); coach.miss(why, hint(why));
         var row = el('div', 'row'); if (!plan) row.appendChild(button('plain', T('Xem bản vẽ', 'See a plan'), function () { back(); showPlan(); })); row.appendChild(button('cta', T('Sửa cầu', 'Fix the bridge'), back)); box.appendChild(row);
     }
     function won(box) {
         var cost = B.cost(bars), g = B.grade(level, at + 1, cost, sim, helped), r = rec(at), best = r.p, first = !r.s, note = NOTES.found[X.LEVELS[level.id].note];
         r.s = Math.max(r.s, g.stars); r.p = Math.max(r.p, g.points); r.c = r.c ? Math.min(r.c, cost) : cost; keep(); learn(X.LEVELS[level.id].note); if (open) { open = false; G9K.roundEnd(g.points); }
-        S.play('win'); FX.confetti();
+        coach.good(); S.play('win'); FX.confetti();
         var top = head(g.stars === 3 ? T('Cầu tuyệt đẹp!', 'A beautiful bridge!') : T('Qua sông rồi!', 'Across the river!'), T('Thanh vất vả nhất làm việc ', 'The hardest working bar used ') + Math.round(g.worst * 100) + T('% sức.', '% of its strength.'));
         var pts = el('div', 'score', '<b></b><small></small>'); pts.firstChild.textContent = num(g.points); pts.lastChild.textContent = !first && g.points > best ? T('kỷ lục mới', 'new best') : T('điểm', 'points'); top.appendChild(pts); box.appendChild(top);
         var stars = el('div', 'stars'), ok = [true, !sim.broken, g.stars === 3]; X.STARS.forEach(function (s, i) { var d = el('div', ok[i] ? 'on' : '', STAR + '<span></span>'); d.lastChild.textContent = tx(s).replace('{n}', level.gold) + (i === 2 ? ' (' + T('bạn dùng ', 'you used ') + cost + ')' : ''); d.firstChild.style.animationDelay = 0.25 + i * 0.22 + 's'; stars.appendChild(d); if (ok[i]) setTimeout(function () { S.play('star', i); }, 450 + i * 220); }); box.appendChild(stars);
@@ -196,7 +202,7 @@
     // ─── Màn chờ và sổ ──────────────────────────────────────────────────────
     function demo() { bars = B.parse(level.plan); sim = B.Sim(level, bars); }
     function goHome() {
-        closeRound(); S.engine(false); var next = 0; while (next < L.length - 1 && passed(next)) next++;
+        closeRound(); S.engine(false); coach.still(); coach.hide(); var next = 0; while (next < L.length - 1 && passed(next)) next++;
         mode = 'home'; at = next; level = L[Math.max(3, next)]; plan = null; demo(); $('play').hidden = true; $('card').hidden = true; $('home').hidden = false; hidePop();
         var box = $('home'); box.innerHTML = '<div class="logo"><h1></h1><p></p></div><div class="menu"></div>'; box.querySelector('h1').textContent = tx(X.TITLE); box.querySelector('p').textContent = tx(X.SUB); var menu = box.lastChild;
         var go = el('button', 'cta', ico(ICO.play) + '<span></span>'); go.lastChild.textContent = (next ? T('Chơi tiếp: màn ', 'Continue: level ') : T('Chơi màn ', 'Play level ')) + (next + 1); go.onclick = function () { start(next); }; menu.appendChild(go);
@@ -213,7 +219,7 @@
         var x = el('button', 'round', ico(ICO.close)); x.setAttribute('aria-label', T('Đóng sổ', 'Close')); x.onclick = shut; sheet.firstChild.appendChild(x);
         var tabs = el('div', 'tabs'); [T('Vì sao cầu đứng vững', 'Why bridges stand'), T('Cầu có thật', 'Real bridges'), T('Chip mách', "Chip's tips")].forEach(function (n, i) { var b = button('', n, function () { book(i); }); b.setAttribute('aria-pressed', String(i === tab)); tabs.appendChild(b); }); sheet.appendChild(tabs);
         var list = el('div', 'entries'); sheet.appendChild(list);
-        if (tab === 2) { var ids = Object.keys(save.tips).filter(function (k) { return NOTES.tips[k]; }).sort(function (a, b) { return save.tips[b] - save.tips[a]; }); ids.forEach(function (k) { var e = page('', NOTES.tips[k]); e.classList.add('tip'); e.setAttribute('data-note', k); list.appendChild(e); }); if (!ids.length) { var none = el('p', 'none'); none.textContent = T('Khi một cây cầu chưa vững, điều Chip mách sẽ nằm ở đây.', 'When a bridge gives way, what Chip explains is kept here.'); list.appendChild(none); } }
+        if (tab === 2) { var ids = Object.keys(save.tips).filter(function (k) { return NOTES.tips[k]; }).sort(function (a, b) { return save.tips[b] - save.tips[a]; }); ids.forEach(function (k) { var e = page('', NOTES.tips[k]); e.classList.add('tip'); e.setAttribute('data-note', k); list.appendChild(e); }); if (!ids.length) { var none = el('p', 'none'); none.textContent = T('Khi một cây cầu chưa vững, điều Chip mách sẽ nằm ở đây.', 'When a bridge gives way, what Chip explains is kept here.'); list.appendChild(none); } sheet.appendChild(coach.toggle('plain tipsOff')); }
         else L.forEach(function (l, i) { var id = X.LEVELS[l.id].note; if ((BRIDGES.indexOf(id) >= 0) !== (tab === 1)) return; var ok = passed(i), e = page(id, ok ? NOTES.found[id] : { title: NOTES.found[id].title, text: ['Mở ra khi xe qua được màn ' + (i + 1) + '.', 'Opens when you cross level ' + (i + 1) + '.'] }); if (!ok) e.classList.add('shut'); list.appendChild(e); });
         veil.hidden = false; x.focus({ preventScroll: true });
     }
@@ -292,4 +298,4 @@
     document.title = tx(X.TITLE); goHome(); requestAnimationFrame(function (n) { last = n; G9K.ready(); frame(n); });
     // Cho test tự động: đọc trạng thái, không sửa gì.
     window.BridgeGame = { state: function () { return { mode: mode, at: at, bars: B.write(bars), cost: B.cost(bars), sim: sim && sim.state, helped: helped, open: open }; }, point: function (x, y) { return client([v.X(x), v.Y(y)]); } };
-})();
+});

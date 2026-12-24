@@ -2,11 +2,13 @@
 // a challenge and the daily card start a new round with the old one kept, "Đang chơi dở" in the notebook. SAVE_SHOTS=<dir> saves pictures.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
 import { cutByNavigation } from './lib/nav-cut.mjs';
 
+const require = createRequire(import.meta.url), CITY = require('../../public/g/light-city/core.js'), TRIP = require('../../public/g/earth-pin/places.js').JOURNEYS[0].id;
 const SHOTS = process.env.SAVE_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const SIZES = [{ viewport: { width: 390, height: 844 }, hasTouch: true }, { viewport: { width: 1440, height: 900 }, hasTouch: false }];
@@ -101,6 +103,29 @@ for (const engine of ENGINES) for (const size of SIZES) {
         g = await play(RIVER, () => window.RiverNow && RiverNow.state());
         assert.equal(await g.evaluate(() => RiverNow.state().trips), 1); assert.equal(await page.getByTestId('fresh-round').count(), 0);
         assert.deepEqual(errors, []);
+    });
+
+    on('light-city and earth-pin set the unfinished round aside for a challenge; with music-hall and english-hunt they say their level in the notebook', async (browser) => {
+        const { page, errors, shot, play, fits } = await start(browser, size), city = CITY.pack(CITY.solve(CITY.LEVELS[2]));
+        await page.goto(BASE + '/robots.txt'); await page.evaluate((s) => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, {
+            g9k_light_city_v1: { v: 1, stars: [3, 2], plays: 4, now: 'city', city }, g9k_earth_pin_v1: { v: 1, plays: 2, stars: { [TRIP]: 2 }, best: { [TRIP]: 3000 }, now: { kind: 'journey', id: TRIP, clues: 1, seen: false, pins: [[10, 100, 1]] } },
+            g9k_music_hall_v1: { v: 1, level: 1, best: { drum1: 640 }, stars: { drum1: 2 } }, g9k_english_hunt_v1: { v: 1, stars: { kitchen: [2, 0, 0] } },
+        });
+        const lit = 'g9k-light-city', trip = 'g9k-earth-pin', now = (g) => g.evaluate(() => (window.LightNow ? LightNow.kept().city : EarthNow.kept().now));
+        for (const [game, ready] of [[lit, () => window.LightNow && document.querySelector('.cta')], [trip, () => window.EarthNow]]) {
+            assert.ok(await now(await play(game, ready)), game + ' opens the unfinished round');
+            for (const q of ['?c=abcd1234', '?daily=1']) {
+                const g = await play(game + q, ready); assert.equal(await now(g), null, game + q); await g.locator('.cta').first().waitFor();
+                await page.getByTestId('fresh-round').waitFor(); await fits(); if (q[1] === 'c') await shot(`challenge-${game.slice(4)}`);
+            }
+            assert.ok(await now(await play(game, ready)), game + ': and it is still there');
+        }
+        await play('g9k-music-hall', () => window.HallNow); await play('g9k-english-hunt', () => window.HuntNow);
+        for (let i = 0; i < 60 && !(await device(page, 'g9k-english-hunt')); i++) await page.waitForTimeout(100);
+        await page.goto(BASE + '/me/notebook', { waitUntil: 'load' }); const box = page.getByTestId('unfinished-games'); await box.waitFor();
+        const line = Object.fromEntries(await box.locator('li').evaluateAll((l) => l.map((x) => [x.dataset.game, x.textContent])));
+        for (const [game, words] of [[lit, /Màn 3 · 5 điểm/], [trip, /Màn 2 · 2 điểm/], ['g9k-music-hall', /Màn 2 · 2 điểm/], ['g9k-english-hunt', /Màn 2 · 2 điểm/]]) assert.match(line[game] ?? '', words, game);
+        await fits(); await shot('unfinished-four'); assert.deepEqual(errors, []);
     });
 
     on('/me/notebook: "Đang chơi dở" with the level, the score and a way back; nothing for a game that is done', async (browser) => {

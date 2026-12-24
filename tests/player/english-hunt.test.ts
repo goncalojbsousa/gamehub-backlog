@@ -52,7 +52,7 @@ test('no outside network, no microphone or camera, no ads, nothing Game9K does n
 
 test('one round opens once and closes once; leaving early or starting another sends no score', () => {
     const js = read(DIR + 'game.js'); assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(g\.sum\)/g)?.length, 1); assert.equal(js.match(/if \(g && !g\.over\)[^;]*G9K\.roundEnd\(\)|g\.over = true; G9K\.roundEnd\(\)/g)?.length, 2); assert.match(js, /G9K\.ready\(\)/);
-    assert.doesNotMatch(js, /localStorage/); assert.equal(js.match(/G9K\.save\(/g)?.length, 1, 'one object, saved in one place'); assert.match(js, /^G9K\.load\(\{ old: 'g9k_english_hunt_v1', progress: HuntCore\.reached \}\)/m, 'the first version’s save is taken in');
+    assert.doesNotMatch(js, /localStorage/); assert.equal(js.match(/G9K\.save\(/g)?.length, 1, 'one object, saved in one place'); assert.match(js, /^G9K\.load\(\{ old: 'g9k_english_hunt_v1', progress: HuntCore\.reached, /m, 'the first version’s save is taken in');
 });
 
 test('six pictures; every word has its sounds, its meaning and a drawing, and belongs to one picture', () => {
