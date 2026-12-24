@@ -54,7 +54,7 @@ export interface RoundResult {
     previousBest: number | null;
     personalBest: boolean;
     xp: number;
-    /** Up to three numbers the game sent with the round (doc 138): shown here, kept nowhere. */
+    /** Up to three numbers the game sent with the round (doc 134): shown here, kept nowhere. */
     stats?: readonly ResultStat[];
 }
 
@@ -148,7 +148,7 @@ export function ResultCard(props: ResultCardProps) {
     // Chip says "N points to the record" itself; the card does not say it twice.
     const shownLine = early?.kind === 'record' && line?.kind === 'toBest' ? null : line;
 
-    // The round in numbers (doc 138): plain facts, never a grade, a colour for good or bad, or a record (P8).
+    // The round in numbers (doc 134): plain facts, never a grade, a colour for good or bad, or a record (P8).
     const stats = result.stats?.length ? (
         <dl data-testid="result-stats" className="col-span-2 flex gap-2">
             {result.stats.map((s) => (

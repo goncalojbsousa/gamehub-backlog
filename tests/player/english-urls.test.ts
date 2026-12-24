@@ -20,7 +20,7 @@ const APPROVED = new Set(
     `procedural textures materials allowed coop csp dossier via about empty brand brother dad grandma grandpa law mom nephew niece sister flying fox stage accept admin api arcade astro auth badges birth box briefs builds card cards challenge challenges chapters check checks
     education choices christmas claims contribution copy copyright create cron curation daily deputies docs error event events
     expert experts family feedback finder friends game games gamification gates gifts group growth guess health hearts
-    in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo look
+    in inbox insights invites join journey json lab launch launchpad leaderboard leave light link list locales log logo
     love lunar me members memory messages mine name new nightly oauth openapi orbit parents pins planet planets plans
     picks play player playground presence privacy profile proxy push puzzle quality quiz random rank recap register report
     review roadmap rounds rules run search season security seen seo sharer session settings share shelves ship sign sitemap

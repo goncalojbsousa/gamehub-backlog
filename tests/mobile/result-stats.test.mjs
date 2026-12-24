@@ -1,6 +1,6 @@
-// Docs/nghiep-vu/138 on a 390×844 phone. A: the extra numbers of a round stand under the score, three at most, words from the
-// page; they are not in what the device keeps; a game that sends none shows the card as before. B: the Chip that runs in
-// Chip Khám Phá Cơ Thể wears what the player's Chip wears, asked once when the game opens and never during a round.
+// Docs/nghiep-vu/134 on a 390×844 phone. A: the extra numbers of a round stand under the score, three at most, words from the
+// page; they are not in what the device keeps; a game that sends none shows the card as before. B: Chip on the card wears
+// what the player chose in the Garage, and nothing of it reaches the game.
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch, shotOnFailure } from './helpers.mjs';
@@ -47,7 +47,7 @@ async function solveMaze(frame) {
     await frame.locator('#done .go').click({ timeout: 10_000 });
 }
 
-for (const engine of ENGINES) describe(`${engine}: doc 138 on a phone`, () => {
+for (const engine of ENGINES) describe(`${engine}: doc 134 on a phone`, () => {
     let browser;
     before(async () => { browser = await launch(engine); });
     after(async () => { await browser?.close(); });
@@ -93,33 +93,26 @@ for (const engine of ENGINES) describe(`${engine}: doc 138 on a phone`, () => {
         } catch (e) { await shotOnFailure(page, `${engine}-stats-2048`); throw e; } finally { await context.close(); }
     });
 
-    test('Chip Khám Phá Cơ Thể: my Chip runs; ids and colours only; nothing is fetched during the round', async () => {
-        const got = [];
-        const { context, page, errors, frame } = await open(browser, '/play/g9k-chip-runner', async (p) => {
-            await p.exposeFunction('__got', (x) => got.push(x));
-            await p.addInitScript(() => { if (window !== top) addEventListener('message', (e) => e.data?.type === 'g9k:chip_look' && window.__got(e.data)); });
+    test('Chip on the card wears what the player chose; the game hears nothing of it', async () => {
+        const said = [];
+        const { context, page, errors, frame } = await open(browser, '/play/g9k-2048', async (p) => {
+            await p.exposeFunction('__said', (x) => said.push(x));
+            await p.addInitScript(() => { if (window !== top) addEventListener('message', (e) => window.__said(JSON.stringify(e.data) ?? '')); });
         });
+        const end = async (score) => { await frame().evaluate((s) => parent.postMessage({ type: 'g9k:round_end', score: s }, '*'), score); await page.getByTestId('chip-navigator').waitFor({ timeout: 15_000 }); };
         try {
-            const heard = async (n) => { for (let i = 0; i < 100 && got.length < n; i++) await page.waitForTimeout(100); return got[n - 1]; };
-            const plain = { vehicle: '9kship', head: null, face: null, neck: 'scarf-blue', back: null, paint: 'paint-classic', decal: 'decal-star' };
-            assert.deepEqual(await heard(1), { type: 'g9k:chip_look', items: plain, colors: { hull: '#FFF7ED', trim: '#F97316' } }, 'a new player has the default Chip');
-            // Dressed as the Garage keeps it, with what must never come through beside it.
+            await end(500);
+            await page.waitForTimeout(300);
+            assert.equal(await page.getByTestId('my-chip').count(), 0, 'nothing chosen: Chip as before');
+            await page.getByTestId('result-play-again').click();
             const id = (await store(page, 'identity')).find((x) => x.playerId).playerId;
-            await page.evaluate((id) => new Promise((done, no) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const tx = o.result.transaction('meta', 'readwrite'); tx.objectStore('meta').put({ key: `chipLoadout:${id}`, value: { vehicle: '9kship', head: 'beanie', face: 'goggles', neck: 'scarf-winter', back: 'backpack', paint: 'paint-night', decal: 'decal-star', name: 'Tên Thật' } }); tx.oncomplete = () => { o.result.close(); done(); }; tx.onerror = no; }; }), id);
-            const art = [], asked = [];
-            page.on('request', (r) => { if (r.url().includes('/brand/chip-items/')) art.push(new URL(r.url()).pathname); });
-            await page.reload({ waitUntil: 'load' });
-            const look = await heard(2);
-            assert.deepEqual(look, { type: 'g9k:chip_look', items: { ...plain, head: 'beanie', face: 'goggles', neck: 'scarf-winter', back: 'backpack', paint: 'paint-night' }, colors: { hull: '#1E1B4B', trim: '#FBBF24' } });
-            assert.doesNotMatch(JSON.stringify(look), new RegExp(`${id}|Tên|name`));
-            for (let i = 0; i < 50 && art.length < 4; i++) await page.waitForTimeout(100);
-            assert.deepEqual(art.sort(), ['/brand/chip-items/backpack-strap.svg', '/brand/chip-items/backpack.svg', '/brand/chip-items/beanie.svg', '/brand/chip-items/goggles.svg']);
-            await frame().locator('.cta').first().click();
-            await page.waitForTimeout(1200); // the kit of the first frames may still arrive
-            page.on('request', (r) => r.frame() === frame() && asked.push(r.url()));
-            await page.waitForTimeout(2500);
-            assert.deepEqual(asked, [], 'the game asks the network for nothing while it is played');
-            assert.equal(got.length, 2, 'and Chip only once');
+            await page.evaluate((id) => new Promise((done, no) => { const o = indexedDB.open('game9k'); o.onsuccess = () => { const tx = o.result.transaction('meta', 'readwrite'); tx.objectStore('meta').put({ key: `chipLoadout:${id}`, value: { head: 'beanie', back: 'backpack' } }); tx.oncomplete = () => { o.result.close(); done(); }; tx.onerror = no; }; }), id);
+            await end(100);
+            const mine = page.getByTestId('my-chip').locator('img');
+            await mine.first().waitFor();
+            assert.deepEqual(await mine.evaluateAll((l) => l.map((i) => i.getAttribute('src').split('/').pop())), ['backpack.svg', 'chip-base.svg', 'backpack-strap.svg', 'beanie.svg']);
+            await page.waitForFunction(() => [...document.querySelectorAll('[data-testid=my-chip] img')].every((i) => i.complete && i.naturalWidth > 0));
+            assert.doesNotMatch(said.join(), /beanie|backpack|chip_look/);
             assert.deepEqual(uncaught(errors), []);
         } catch (e) { await shotOnFailure(page, `${engine}-my-chip`); throw e; } finally { await context.close(); }
     });

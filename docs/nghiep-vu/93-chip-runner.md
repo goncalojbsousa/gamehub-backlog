@@ -158,7 +158,3 @@ Chủ dự án đổi tên một lần trong ngày 23/12; mã game và đường
 2. Tiến sĩ xem 93b.
 3. Tự tay chơi thử hai game top để so cảm giác điều khiển.
 4. Áp migration sau khi gộp.
-
-## Bổ sung 24/12/2026: Chip của bạn
-
-Chip trong game mặc đúng đồ người chơi đang mặc ở Garage (mũ, kính, khăn, áo khoác, ba lô), hỏi một lần lúc mở game qua `G9K.chip()`. Chỉ đổi hình vẽ; luật chơi, điểm và bản lưu giữ nguyên. Xem [tài liệu 138](138-so-lieu-phu-va-chip-trong-game.md) phần B.

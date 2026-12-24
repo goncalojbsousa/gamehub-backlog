@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * docs/nghiep-vu/138 at 390×844 and 1440×900: the result card with the extra numbers of a round (Mê cung
- * Giáng Sinh), and Chip Khám Phá Cơ Thể with the player's own Chip (first page and in play). Offline.
+ * docs/nghiep-vu/134 at 390×844 and 1440×900: the result card with the extra numbers of a round (Mê cung
+ * Giáng Sinh), and Chip on the card in the player's own clothes. Offline.
  *
  *   npx next start -p 3005 &
  *   SHOT_BASE=http://localhost:3005 node tools/screens/result-stats-shots.cjs <out-dir> [tag]
  *
- * Writes <tag>-{card,best,home,play}-{390,1440}.png. Run it on a build of main too for the "before".
+ * Writes <tag>-{card,best,chip}-{390,1440}.png. Run it on a build of main too for the "before".
  */
 const { chromium } = require('playwright');
 const path = require('node:path');
@@ -57,21 +57,16 @@ async function size(browser, name, viewport) {
         await shot(p, 'best');
         await context.close();
     };
-    const runner = async () => {
-        const { context, p, frame } = await open(browser, viewport, '/play/g9k-chip-runner');
-        await wear(p);
-        await p.reload({ waitUntil: 'load' });
-        await p.locator('iframe[src*="/g/"]').waitFor();
-        await p.waitForTimeout(3000);
-        await p.locator('iframe[src*="/g/"]').scrollIntoViewIfNeeded();
-        await shot(p, 'home');
-        await frame().locator('.cta').first().click();
-        await p.keyboard.down('d');
+    const chip = async () => {
+        const { context, p, frame } = await open(browser, viewport, '/play/g9k-2048');
+        if (tag !== 'truoc') await wear(p);
+        await frame().evaluate(() => { G9K.roundStart(); G9K.roundEnd(900); });
+        await p.getByTestId('chip-navigator').waitFor();
         await p.waitForTimeout(900);
-        await shot(p, 'play');
+        await shot(p, 'chip');
         await context.close();
     };
-    await Promise.all([maze(), runner()]);
+    await Promise.all([maze(), chip()]);
 }
 (async () => {
     const browser = await chromium.launch();

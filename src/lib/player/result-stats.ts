@@ -1,6 +1,6 @@
 /**
  * Up to three extra numbers a game may send with the end of a round, shown under the score on the
- * result card (docs/nghiep-vu/138 A). The game sends keys of this list, never words: the page
+ * result card (docs/nghiep-vu/134 A). The game sends keys of this list, never words: the page
  * translates them (`result.stat.<key>`). They are shown and forgotten: not in ROUND_END, not in a
  * record, a rank, XP or a link. No key says right or wrong, and nothing here grades (rule P8).
  */

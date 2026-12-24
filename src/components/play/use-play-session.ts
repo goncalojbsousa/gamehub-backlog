@@ -22,7 +22,6 @@ import {
     PlayClock,
     estimateXp,
     gameOrigin,
-    mayAskChip,
     parseSdkMessage,
     rememberAsked,
     reviewPromptDue,
@@ -113,9 +112,9 @@ function keepProgress() {
 /**
  * `opaqueFrame`: the frame is sandboxed without allow-same-origin, so its
  * messages come from the origin "null"; they are still only taken from our
- * own frame window. `own`: one of Game9K's own games, the only ones that may ask what Chip wears.
+ * own frame window.
  */
-export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false, own = false): PlaySession {
+export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefObject<HTMLIFrameElement | null>, opaqueFrame = false): PlaySession {
     const player = useOptionalPlayer();
     const record = player?.record;
     const identityKind = player?.identity?.kind ?? null;
@@ -266,7 +265,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 // A first round of 0 points is no record to cheer (tester report 2026-12).
                 personalBest: score !== null && r.personalBest && !(scoreOrder === 'DESC' && score === 0 && r.previousBest === null),
                 xp,
-                // Shown on this card and nowhere else: `record` above never sees them (doc 138).
+                // Shown on this card and nowhere else: `record` above never sees them (doc 134).
                 ...(stats?.length ? { stats } : {}),
             });
             track('result_card_view', { gameSlug, isBest: beatPreviousBest });
@@ -370,16 +369,6 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 void import('@/src/lib/learn/device').then((m) => m.keepNote(p, gameSlug, msg.id)).catch(() => learnt.current.delete(key));
                 return;
             }
-            if (msg.type === 'chip') {
-                // "Chip của bạn trong game" (doc 138): item ids and colours, read from this device, to our own frame only.
-                const pageOrigin = window.location.origin;
-                if (!frameWindow || !mayAskChip({ own, opaque: opaqueFrame, gameUrl, eventOrigin: event.origin, pageOrigin })) return;
-                void Promise.all([import('@/src/lib/chip-items/for-game'), keeper.current?.identity ?? new Promise<ActiveIdentity>((go) => waiting.current.push(go))])
-                    .then(([m, id]) => m.readChipLook(id.playerId))
-                    .then((look) => frameWindow.postMessage({ type: 'g9k:chip_look', items: look.items, colors: look.colors }, pageOrigin))
-                    .catch(() => undefined); // no answer: the game keeps the default Chip
-                return;
-            }
             if (msg.type === 'load' || msg.type === 'save' || msg.type === 'restore') return onSave(msg);
             if (msg.type === 'round_kept') return setRoundKept(freshReason(window.location.search));
             if (msg.type === 'loading') {
@@ -423,7 +412,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
             window.removeEventListener('pagehide', onLeave);
             onLeave();
         };
-    }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame, own]);
+    }, [gameUrl, gameSlug, frameRef, record, finishRound, opaqueFrame]);
 
     const frameStarted = useCallback(() => {
         frameAt.current = Date.now();

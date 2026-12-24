@@ -1,5 +1,5 @@
 /**
- * The extra numbers of a round (docs/nghiep-vu/138 A): a game that sends none is told apart by
+ * The extra numbers of a round (docs/nghiep-vu/134 A): a game that sends none is told apart by
  * nothing, bad data is dropped entry by entry, words never travel, and the score stays alone in records.
  */
 import { test } from 'node:test';
