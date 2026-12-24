@@ -191,7 +191,19 @@ Sổ tay có năm mục kiến thức, mở dần khi chơi. Nguồn từng mụ
 | ![Phút đầu trên điện thoại](anh/tide-maze/2-first-minute-390x844.webp) | ![Phút đầu trên máy tính](anh/tide-maze/2-first-minute-1440x900.webp) |
 | ![Xem nước sẽ tới đâu](anh/tide-maze/3-where-will-it-flood-390x844.webp) | ![Nước lên cao nhất](anh/tide-maze/4-high-tide-1440x900.webp) |
 
-Chụp lại: `node tools/games/tide-maze-shots.mjs`. **Chưa đặt ảnh cạnh game top** trên Poki và CrazyGames; người duyệt nên tự so (cổng 2).
+Chụp lại: `node tools/games/tide-maze-shots.mjs`. Trang chơi ở nền sáng và nền tối: `8-play-page-light-*`, `8-play-page-dark-*`. Màu trong khung game giống nhau ở cả hai nền.
+
+**So với game top (24/12/2026), mới so được ảnh bìa.** Game của hai cổng không chạy được từ môi trường làm việc vì mạng chặn máy chủ game, nên **chưa so được cảnh chơi**. Ảnh của game khác không đưa vào repo.
+
+| Game | Bìa của họ | So với bìa của mình |
+| --- | --- | --- |
+| [Maze: Path of Light](https://poki.com/en/g/maze-path-of-light) | Mê cung 3D một màu xanh ngọc, có vệt sáng | Họ nhận ra "mê cung" ngay ở cỡ nhỏ. Mình có nhân vật và câu chuyện, họ không có |
+| [Labyrinth Puzzles](https://www.crazygames.com/game/labyrinth-puzzles) | Tường gạch 3D, quả bóng xanh | Họ có khối và ánh sáng thật hơn. Mình nhiều màu và ấm hơn |
+| [Strange Mazes](https://www.crazygames.com/game/strange-mazes) | Đường neon, chữ lớn | Mình chi tiết hơn |
+
+- **Mình hơn:** nhân vật rõ, một bảng màu, cảnh có thật.
+- **Họ hơn:** nhìn thẻ nhỏ là biết ngay game mê cung. Bìa của mình giống game phiêu lưu hơn, và ý "nước đang lên" chưa bật ra.
+- **Cổng 2 chưa coi là đạt** cho tới khi có người so cảnh chơi và chơi thử.
 
 ## 7. Điều gì làm điểm đổi, và nên làm gì thay
 
