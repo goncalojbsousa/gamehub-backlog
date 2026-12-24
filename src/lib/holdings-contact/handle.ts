@@ -4,8 +4,8 @@ import { allowMail } from '@/src/lib/mail/limit';
 import { sendToTeam } from '@/src/lib/mail/two-step';
 import { EMAIL } from '@/src/lib/security-report/rules';
 
-/** The only site whose pages may call the route. */
-export const HOLDINGS_ORIGIN = 'https://9kholdings.com';
+/** The only pages that may call the route: a fixed list, compared whole. The site answers at both addresses. */
+export const HOLDINGS_ORIGINS: readonly string[] = ['https://9kholdings.com', 'https://www.9kholdings.com'];
 /** Hidden field only a bot fills (see TRAP in src/lib/security-report/rules.ts for the odd name). */
 export const HOLDINGS_TRAP = 'g9k_leave_empty';
 export const HOLDINGS_MAX = { name: 100, email: 254, message: 4000 } as const;
@@ -14,14 +14,17 @@ const MAX_BYTES = 32 * 1024;
 /** Which of the page's two forms: investors, or PhDs offering to review science. */
 const TOPICS: Record<string, string> = { investor: 'Nhà đầu tư', reviewer: 'Giám khảo khoa học' };
 
-export const CORS: Record<string, string> = {
-    'Access-Control-Allow-Origin': HOLDINGS_ORIGIN,
-    'Access-Control-Allow-Methods': 'POST',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400',
-    Vary: 'Origin',
-};
-const answer = (status: number, body: object) => NextResponse.json(body, { status, headers: CORS });
+/** Names the caller's origin when it is on the list; any other caller gets no permission. */
+export function corsHeaders(origin: string | null): Record<string, string> {
+    if (!origin || !HOLDINGS_ORIGINS.includes(origin)) return { Vary: 'Origin' };
+    return {
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': 'POST',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '86400',
+        Vary: 'Origin',
+    };
+}
 
 const line = (v: unknown) => (typeof v === 'string' ? v.replace(/\p{Cc}+/gu, ' ').trim() : '');
 const paragraph = (v: unknown) => (typeof v === 'string' ? v.replace(/\r\n?/g, '\n').replace(/[^\P{Cc}\n\t]/gu, '').trim() : '');
@@ -31,7 +34,9 @@ const paragraph = (v: unknown) => (typeof v === 'string' ? v.replace(/\r\n?/g, '
  * leaves by email and is neither stored nor logged. On any refusal the page shows the email address.
  */
 export async function handleHoldings(request: Request): Promise<NextResponse> {
-    if (request.headers.get('origin') !== HOLDINGS_ORIGIN) return answer(403, { error: 'origin' });
+    const origin = request.headers.get('origin');
+    const answer = (status: number, body: object) => NextResponse.json(body, { status, headers: corsHeaders(origin) });
+    if (!origin || !HOLDINGS_ORIGINS.includes(origin)) return answer(403, { error: 'origin' });
     if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) return answer(415, { error: 'type' });
     const text = await request.text().catch(() => '');
     if (Buffer.byteLength(text) > MAX_BYTES) return answer(413, { error: 'input' });

@@ -75,5 +75,4 @@ test('9kholdings.com: both forms, and an address that works without them', () =>
     assert.match(csp, /script-src 'self';/);
     assert.match(csp, /connect-src https:\/\/game9k\.com;/);
     assert.doesNotMatch(csp, /unsafe|\*/);
-    assert.match(fs.readFileSync(path.join(site, 'nginx.conf'), 'utf8'), /server_name www\.9kholdings\.com;[^}]*return 301 https:\/\/9kholdings\.com\$request_uri;/);
 });

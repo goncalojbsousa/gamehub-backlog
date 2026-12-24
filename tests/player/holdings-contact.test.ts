@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, test } from 'node:test';
-import { CORS, HOLDINGS_MAX, HOLDINGS_ORIGIN, HOLDINGS_TRAP, handleHoldings } from '../../src/lib/holdings-contact/handle';
+import { HOLDINGS_MAX, HOLDINGS_ORIGINS, HOLDINGS_TRAP, corsHeaders, handleHoldings } from '../../src/lib/holdings-contact/handle';
 import { PER_ADDRESS, allowMail, resetMailLimit } from '../../src/lib/mail/limit';
 import { copyLostMail } from '../../src/lib/mail/two-step';
 
@@ -37,7 +37,7 @@ afterEach(() => {
 
 const good = { topic: 'investor', name: 'An', email: 'an@example.com', message: MARK, lang: 'ja' };
 const post = (body: unknown, headers: Record<string, string> = {}) =>
-    handleHoldings(new Request('https://game9k.com/api/contact/holdings', { method: 'POST', headers: { origin: HOLDINGS_ORIGIN, 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.1', ...headers }, body: JSON.stringify(body) }));
+    handleHoldings(new Request('https://game9k.com/api/contact/holdings', { method: 'POST', headers: { origin: 'https://9kholdings.com', 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.1', ...headers }, body: JSON.stringify(body) }));
 
 test('a message goes to the site’s mailbox once, with a way to reply', async () => {
     const res = await post(good);
@@ -70,11 +70,23 @@ test('a message returned later is copied to ADMIN_EMAIL, and the copy never agai
     assert.equal(sent.length, 1);
 });
 
-test('only 9kholdings.com may call it, with JSON', async () => {
-    for (const origin of ['https://game9k.com', 'https://9kholdings.com.example.com', 'http://9kholdings.com', 'null', '']) assert.equal((await post(good, { origin })).status, 403, origin);
+test('both addresses of 9kholdings.com may call it, with JSON; nobody else', async () => {
+    assert.deepEqual(HOLDINGS_ORIGINS, ['https://9kholdings.com', 'https://www.9kholdings.com']);
+    for (const origin of HOLDINGS_ORIGINS) {
+        const res = await post(good, { origin });
+        assert.equal(res.status, 201, origin);
+        assert.equal(res.headers.get('access-control-allow-origin'), origin);
+        assert.equal(corsHeaders(origin)['Access-Control-Allow-Origin'], origin);
+        assert.ok(!('Access-Control-Allow-Credentials' in corsHeaders(origin)));
+    }
+    sent = [];
+    for (const origin of ['https://game9k.com', 'https://evil.9kholdings.com', 'https://9kholdings.com.example.com', 'http://9kholdings.com', 'null', '']) {
+        const res = await post(good, { origin });
+        assert.equal(res.status, 403, origin);
+        assert.equal(res.headers.get('access-control-allow-origin'), null, origin);
+        assert.deepEqual(corsHeaders(origin), { Vary: 'Origin' });
+    }
     assert.equal((await post(good, { 'content-type': 'text/plain' })).status, 415);
-    assert.equal(CORS['Access-Control-Allow-Origin'], 'https://9kholdings.com');
-    assert.ok(!('Access-Control-Allow-Credentials' in CORS));
     assert.equal(sent.length, 0);
 });
 
