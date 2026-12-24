@@ -119,6 +119,9 @@
         o.plays = Math.max(0, k.plays | 0); o.record = reached({ best: o.best, record: k.record }); return o;
     }
 
-    var api = { reached: reached, check: check, W: W, H: H, DT: DT, V: V, PUSH: PUSH, STEP_DEG: STEP_DEG, MIN_P: MIN_P, MAX_P: MAX_P, MASS_POW: MASS_POW, SIZE_POW: SIZE_POW, SUN: SUN, REAL: REAL, pull: pull, size: size, pos: pos, ring: ring, home: home, photo: photo, reach: reach, launch: launch, step: step, fly: fly, speed: speed, stars: stars, points: points, snap: snap, dayOf: dayOf };
+    /** What "Unfinished games" says: the next mission and the stars in hand. Nothing before the first aim, or once all 24 are flown. */
+    function label(k) { var o = check(k), ids = Object.keys(o.best), n = ids.length; return { level: Math.min(24, n + 1), score: ids.reduce(function (sum, id) { return sum + o.best[id].stars; }, 0), done: !o.now && (!n || n >= 24) }; }
+
+    var api = { reached: reached, label: label, check: check, W: W, H: H, DT: DT, V: V, PUSH: PUSH, STEP_DEG: STEP_DEG, MIN_P: MIN_P, MAX_P: MAX_P, MASS_POW: MASS_POW, SIZE_POW: SIZE_POW, SUN: SUN, REAL: REAL, pull: pull, size: size, pos: pos, ring: ring, home: home, photo: photo, reach: reach, launch: launch, step: step, fly: fly, speed: speed, stars: stars, points: points, snap: snap, dayOf: dayOf };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.OrbitCore = api;
 })(typeof window !== 'undefined' ? window : globalThis);
