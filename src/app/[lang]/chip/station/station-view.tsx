@@ -29,6 +29,7 @@ import { factsFrom } from '@/src/lib/chip-items/facts';
 import { cleanSeen, leftOf, mendedIds, nextPiece, pinKey, PIECE_IDS, PIECES, ROOM, shareOf, stationKey, type PieceDef, type PieceId, type StationFacts } from '@/src/lib/chip/station';
 import { cleanMemo, followShip, NO_MEMO, sceneArt, sceneShown, windowKey, type WindowMemo } from '@/src/lib/chip/window';
 import type { StageId } from '@/src/lib/journey/stages';
+import { needsEyeCare } from '@/src/lib/astro/eclipses';
 import type { AstroEvent } from '@/src/lib/astro/events';
 import { useStationCopy } from './copy';
 
@@ -50,7 +51,7 @@ const MAIN_BUTTON = `inline-flex min-h-11 w-full items-center justify-center rou
 /** After this long without the player's numbers, show the room as last seen instead of waiting. */
 const WAIT_MS = 8000;
 
-export type SkyEvent = Pick<AstroEvent, 'id' | 'kind' | 'planets' | 'at' | 'week'>;
+export type SkyEvent = Pick<AstroEvent, 'id' | 'kind' | 'planets' | 'at' | 'week' | 'vietnam'>;
 
 const place = ([x, y, w, h]: readonly [number, number, number, number]): CSSProperties => ({
     left: `${(x / ROOM.w) * 100}%`,
@@ -340,6 +341,7 @@ export function StationView({ sky }: { sky: SkyEvent[] }) {
                                         {shown.id === 'telescope' && event ? (
                                             <p className="mt-1 text-sm text-color_text">🔭 {fill(c.sky, { title: eventTitle(t, event), date: weekText(event, locale) ?? vnDayText(event.at, locale) })}</p>
                                         ) : null}
+                                        {shown.id === 'telescope' && event && needsEyeCare(event) ? <p className="mt-1 text-sm text-color_text">{t('astro.eyes.short')}</p> : null}
                                         {mended.has(shown.id) ? (
                                             <Link href={shown.id === 'telescope' && event ? `/events/sky/${event.id}` : shown.href} className={`${MAIN_BUTTON} mt-3`}>
                                                 {c.go}: {doorName(shown)}

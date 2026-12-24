@@ -6798,6 +6798,14 @@ const fr: Catalogue = {
         "Game9K Plus, facultatif : salons plus grands, tournois, décorations. Pas encore de date, et jamais payer pour gagner",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip construit la plus haute tour du monde",
+    "astro.where.vnPart":
+        "Visible depuis : {where}. Au Vietnam, éclipse partielle seulement, selon le lieu.",
+    "astro.where.none":
+        "Imperceptible à l'œil nu : la pénombre de la Terre effleure à peine le bord de la Lune.",
+    "astro.eyes":
+        "Le conseil de Chip : ne regarde jamais le Soleil en face, même en partie caché. Utilise des lunettes d'éclipse conformes à la norme ISO 12312-2, ou regarde son image projetée sur du papier à travers un petit trou. Lunettes de soleil, pellicule photo et verre fumé ne protègent pas. Les enfants regardent avec un adulte.",
+    "astro.eyes.short":
+        "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
 };
 
 export default fr;

@@ -5,6 +5,8 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { PAGES } from '../../src/lib/wiki/all.generated';
+import { madeByFact } from '../../src/components/made-by/bits';
+import { MADE_BY_COPY } from '../../src/components/made-by/copy';
 import { inline, parseMarkdown, plain } from '../../src/lib/wiki/markdown';
 import { WIKI, WIKI_CATEGORIES, dayPicks, findWiki, readingMinutes, relatedWiki, wikiIn, wikiKey, wikiOfGame, wikiPath, wikiText, wordOfDay } from '../../src/lib/wiki/pages';
 import { foldWiki, searchWiki } from '../../src/lib/wiki/search';
@@ -101,6 +103,18 @@ test('the content rules hold (docs/quy-tac/02)', () => {
             for (const banned of [exact, any, sites]) assert.doesNotMatch(words(t), banned, `${wikiKey(p)} (${t.title})`);
         }
     }
+});
+
+test('"Ai làm game này" in the info box: what was declared, nothing before that, and never written by hand', () => {
+    const { vi, en } = MADE_BY_COPY;
+    // Not known (no database) or not declared: no row.
+    assert.equal(madeByFact(null, vi, 'vi', 'own'), null);
+    assert.equal(madeByFact({ state: 'undeclared' }, vi, 'vi', 'own'), null);
+    assert.equal(madeByFact({ state: 'pending' }, vi, 'vi', 'studio'), vi.pending);
+    const view = { state: 'confirmed', madeBy: { art: 'HUMAN', text: 'HUMAN', voice: 'NONE', code: 'ASSISTED' } } as const;
+    assert.equal(madeByFact(view, vi, 'vi', 'own'), 'Người làm: hình ảnh, chữ và lời thoại · Người làm, có AI hỗ trợ: mã · Chưa khai báo: âm thanh và nhạc · Theo lời khai của Game9K.');
+    assert.match(madeByFact(view, en, 'en', 'studio')!, /^Made by people: images, text and dialogue · .*As declared by the studio\.$/);
+    for (const p of WIKI) for (const t of texts(p)) for (const label of [vi.title, en.title]) assert.ok(!(label in (t.infobox ?? {})), `${wikiKey(p)}: "${label}" comes from the declaration`);
 });
 
 test('Markdown: headings, nested lists, tables, quotes and links; HTML and odd schemes stay text', () => {
