@@ -37,7 +37,7 @@ G9K.load({ old: 'g9k_earth_pin_v1', progress: EarthCore.reached }).then(function
     // ─── A round: five places ───
     var s = null, inRound = false, waiting = false, misses = 0, coach = null;
     /** A round opened again counts from the first thing the player does, not from the page. */
-    function begin() { if (waiting) { waiting = false; inRound = true; G9K.roundStart(); } }
+    function begin() { if (waiting) { waiting = false; inRound = true; G9K.together(s.kind === 'two'); G9K.roundStart(); } }
     function leave() { waiting = false; if (inRound) { inRound = false; G9K.roundEnd(); } if (coach) { coach.still(); coach.hide(); } if (window.G9KChip) G9KChip.hide(); }
     function play(kind, id, from) {
         leave(); shut(); var seed = Math.floor(Math.random() * 4294967296); if (from) return back(from); var j = kind === 'journey' ? C.journey(id) : null, day = C.dayOf(Date.now());

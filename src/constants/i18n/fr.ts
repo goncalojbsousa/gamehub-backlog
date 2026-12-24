@@ -6744,6 +6744,10 @@ const fr: Catalogue = {
         "Chip épingle la planète",
     "edu.subject.geography":
         "Géographie",
+    "owngame.g9k-bridge-builder.title":
+        "Chip bâtisseur de ponts",
+    "edu.subject.physics":
+        "Physique",
 };
 
 export default fr;

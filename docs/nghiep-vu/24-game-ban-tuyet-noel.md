@@ -140,7 +140,7 @@ Một lượt G9K là một ván. `round_start` khi bấm Bắt đầu/Chơi l�
 
 Ví dụ: thắng mức Vừa, còn 64 ấm, ném 7 lần: 1000 + 320 + 240 = **1560**. Tối đa: Dễ 1420, Vừa 1920, Khó 2420. Thua luôn dưới 100, hoà 250, thắng thấp nhất 505: thắng luôn hơn thua. Thắng mức Khó luôn hơn thắng mức Dễ. Điểm thưởng cho thắng nhanh, còn ấm nhiều, nên Thách bạn có ý nghĩa.
 
-**Hai người chung máy:** `round_end` **không kèm điểm** (`round.end()` không số, màn kết thúc ghi "Chơi 2 người không tính điểm kỷ lục"). Một điểm của ván hai người không thuộc về riêng ai trong tài khoản đang đăng nhập, nên không tính kỷ lục. Xem §11.
+**Hai người chung máy** (sửa 23/12/2026: nay không gửi `round_end`, nên không có XP): `round_end` **không kèm điểm** (`round.end()` không số, màn kết thúc ghi "Chơi 2 người không tính điểm kỷ lục"). Một điểm của ván hai người không thuộc về riêng ai trong tài khoản đang đăng nhập, nên không tính kỷ lục. Xem §11.
 
 Kỷ lục và Thách bạn tính chung mọi mức và mọi đồi, như Sudoku 4 mức (tài liệu 21 §3).
 

@@ -6744,6 +6744,10 @@ const ar: Catalogue = {
         "Chip يثبّت الدبوس على الأرض",
     "edu.subject.geography":
         "الجغرافيا",
+    "owngame.g9k-bridge-builder.title":
+        "Chip يبني الجسور",
+    "edu.subject.physics":
+        "الفيزياء",
 };
 
 export default ar;

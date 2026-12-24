@@ -6744,6 +6744,10 @@ const ja: Catalogue = {
         "Chip の地球ピン",
     "edu.subject.geography":
         "地理",
+    "owngame.g9k-bridge-builder.title":
+        "Chip の橋づくり",
+    "edu.subject.physics":
+        "物理",
 };
 
 export default ja;

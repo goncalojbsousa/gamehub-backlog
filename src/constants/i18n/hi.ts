@@ -6744,6 +6744,10 @@ const hi: Catalogue = {
         "Chip और धरती का नक़्शा",
     "edu.subject.geography":
         "भूगोल",
+    "owngame.g9k-bridge-builder.title":
+        "Chip का पुल निर्माण",
+    "edu.subject.physics":
+        "भौतिकी",
 };
 
 export default hi;
