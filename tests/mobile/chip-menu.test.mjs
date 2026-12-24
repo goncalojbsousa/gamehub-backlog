@@ -62,8 +62,20 @@ for (const engine of ENGINES) {
                 for (const box of await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) assert.ok(box >= 44, `entry ${box}px`);
                 assert.equal(await focused(page), '/chip');
                 // A press outside closes it.
-                await page.mouse.click(700, 600);
+                // On bare page: a press on a game tile would also open the game, and on a slow machine the page left mid-test.
+                const bare = await page.evaluate(() => {
+                    for (let y = 150; y < innerHeight - 100; y += 10)
+                        for (let x = 4; x < innerWidth; x += 20) {
+                            const el = document.elementFromPoint(x, y);
+                            if (el && !el.closest('a, button, input, select, summary, iframe, [role], [data-testid=nav-chip]')) return [x, y];
+                        }
+                    return null;
+                });
+                assert.ok(bare, 'a bare spot on the home page');
+                await page.mouse.click(...bare);
                 await menu.waitFor({ state: 'detached' });
+                await page.waitForTimeout(300);
+                assert.equal(new URL(page.url()).pathname, '/', 'still on the home page');
 
                 // Keyboard: Enter opens on the first, ↓ ↑ Home End move and wrap, Esc closes back on "Chip".
                 await chip.focus();
