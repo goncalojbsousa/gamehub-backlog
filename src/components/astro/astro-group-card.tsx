@@ -10,6 +10,7 @@ import Link from '@/src/components/locale-link';
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/src/context/languageContext';
 import { shipPlace } from '@/src/lib/journey/ship-position';
+import { needsEyeCare } from '@/src/lib/astro/eclipses';
 import type { AstroGroupView } from '@/src/lib/astro/server';
 import { PlaceChips } from '@/src/components/group/planet-bits';
 import { Countdown, whenText } from './countdown';
@@ -66,6 +67,7 @@ export function AstroGroupCard({ groupId, current, known }: { groupId: string; c
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-semibold text-color_text">{eventTitle(t, e)}</span>
                                     <span className="block text-xs text-color_text_sec">{whenText(e, locale)}</span>
+                                    {needsEyeCare(e) ? <span className="mt-1 block text-xs text-color_text">{t('astro.eyes.short')}</span> : null}
                                 </span>
                                 {e.week ? null : <Countdown at={e.at} className="max-w-[45%] flex-none text-end text-sm font-bold text-color_text" />}
                             </Link>

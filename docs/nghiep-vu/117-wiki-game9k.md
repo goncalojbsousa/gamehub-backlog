@@ -83,7 +83,7 @@ Luật gốc: [02 · Nội dung an toàn](../quy-tac/02-noi-dung-an-toan.md). Ri
 Trang game tự lấy từ kho: Thể loại, Tuổi, Kỹ năng, Studio (bản tiếng Anh: Genre, Age, Skills, Studio). Dòng viết tay trong `infobox` đứng sau; **trùng nhãn thì dòng viết tay thắng**.
 
 - **Độ dài lượt:** kho chưa có số liệu này, nên ai viết trang thì tự ghi vào `infobox` nếu biết chắc.
-- **Nhãn "Người làm / có AI":** đã chừa chỗ ở `creditsOf` (`src/lib/wiki/games.ts`). Chưa có dữ liệu thì không hiện gì.
+- **"Ai làm game này"** ([tài liệu 115](115-nhan-nguoi-lam-hay-ai.md)): trang game tự hiện lời khai giống ở `/play/...`. Lời khai đang chờ xem lại thì ghi "Đã khai báo, Game9K đang xem lại". Game chưa khai thì hộp thông tin không có dòng này. **Không viết tay dòng này trong `infobox`**, test sẽ chặn.
 
 ## 7. Cách trang chạy
 

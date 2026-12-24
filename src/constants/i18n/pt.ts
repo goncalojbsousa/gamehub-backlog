@@ -6796,6 +6796,14 @@ const pt: Catalogue = {
         "Receber apoio para estúdios no Launchpad, por um provedor de pagamento licenciado",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus opcional: salas maiores, torneios, enfeites. Ainda sem data e sem pagar para vencer",
+    "astro.where.vnPart":
+        "Visível de: {where}. No Vietnã, só parcial, dependendo do lugar.",
+    "astro.where.none":
+        "Não dá para notar a olho nu: a penumbra da Terra só toca a borda da Lua.",
+    "astro.eyes":
+        "Dica do Chip: não olhe direto para o Sol, nem quando ele estiver parcialmente coberto. Use óculos para eclipse que atendam à norma ISO 12312-2, ou veja a imagem dele projetada no papel por um furinho. Óculos de sol, filme fotográfico e vidro esfumaçado não são seguros. Crianças devem ver com um adulto.",
+    "astro.eyes.short":
+        "Não olhe direto para o Sol. Use óculos ISO 12312-2 ou a imagem projetada no papel por um furinho. Óculos de sol não são seguros.",
     "owngame.g9k-rice-breeder.title":
         "Chip cruza variedades de arroz",
 };
