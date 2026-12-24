@@ -210,7 +210,7 @@ Studios from Vietnam and abroad can submit games on the [Studio page](/studio). 
         },
     },
     gameIds: ['g9k-xe-ui-tuyet', 'g9k-o-an-quan', 'g9k-time-train', 'g9k-molecule-lab', 'g9k-orbit-launch', 'g9k-music-hall'],
-    related: ['games/time-train', 'world/chip', 'world/friend-challenges', 'events/lunar-new-year-2027-game-jam'],
+    related: ['world/chip', 'world/friend-challenges', 'events/lunar-new-year-2027-game-jam'],
     newsSlugs: ['snow-plow-guide', 'mandarin-square-capturing-guide', 'molecule-lab-guide'],
     sources: [],
     updated: '2026-12-24',
