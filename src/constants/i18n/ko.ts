@@ -2549,6 +2549,12 @@ const ko: Catalogue = {
         "게임 스튜디오용",
     "footer.copyright":
         "저작권 신고",
+    "footer.security":
+        "보안",
+    "seo.security.title":
+        "보안 문제 신고",
+    "seo.security.description":
+        "Game9K에서 취약점을 발견하셨나요? 테스트할 수 있는 범위, 신고 방법, 답변 기간, 신고자 보호 약속과 이름 표기 방식을 확인하세요. 다른 사람에게 말하기 전에 먼저 알려 주세요.",
     "studio.f.image":
         "커버 이미지 링크",
     "studio.f.imageHint":
@@ -6804,6 +6810,8 @@ const ko: Catalogue = {
         "Chip의 당부: 일부가 가려졌을 때도 태양을 직접 보지 마세요. ISO 12312-2 기준에 맞는 일식 안경을 쓰거나, 작은 구멍을 통해 종이에 비친 태양의 모습을 보세요. 선글라스, 사진 필름, 그을린 유리는 안전하지 않아요. 어린이는 어른과 함께 보세요.",
     "astro.eyes.short":
         "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip의 벼 품종 만들기",
 };
 
 export default ko;

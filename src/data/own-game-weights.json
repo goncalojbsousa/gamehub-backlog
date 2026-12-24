@@ -286,5 +286,11 @@
         "webgl": false,
         "fps": 59,
         "slow": 0
+    },
+    "g9k-rice-breeder": {
+        "kb": 128,
+        "webgl": false,
+        "fps": 51,
+        "slow": 3
     }
 }

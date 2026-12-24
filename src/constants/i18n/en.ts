@@ -2549,6 +2549,12 @@ const en: Catalogue = {
         "For game studios",
     "footer.copyright":
         "Copyright claims",
+    "footer.security":
+        "Security",
+    "seo.security.title":
+        "Report a security problem",
+    "seo.security.description":
+        "Found a vulnerability on Game9K? See what you may test, how to send a report, our response times, the safe harbor promise and how reporters are credited.",
     "studio.f.image":
         "Cover image link",
     "studio.f.imageHint":
@@ -6804,6 +6810,8 @@ const en: Catalogue = {
         "A tip from Chip: never look straight at the Sun, even when part of it is covered. Use eclipse glasses that meet ISO 12312-2, or watch its image cast through a pinhole onto paper. Sunglasses, camera film and smoked glass are not safe. Children should watch with an adult.",
     "astro.eyes.short":
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip's Rice Breeders",
 };
 
 export default en;

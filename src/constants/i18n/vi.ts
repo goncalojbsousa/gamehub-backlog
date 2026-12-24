@@ -2551,6 +2551,12 @@ const vi = {
         "Dành cho studio game",
     "footer.copyright":
         "Khiếu nại bản quyền",
+    "footer.security":
+        "Báo lỗi bảo mật",
+    "seo.security.title":
+        "Báo lỗi bảo mật",
+    "seo.security.description":
+        "Tìm thấy lỗ hổng trên Game9K? Xem phạm vi được thử, cách gửi báo cáo, thời gian phản hồi, cam kết bảo vệ người báo lỗi và cách ghi công.",
     "studio.f.image":
         "Link ảnh bìa",
     "studio.f.imageHint":
@@ -6806,6 +6812,8 @@ const vi = {
         "Chip dặn nhé: đừng nhìn thẳng vào Mặt Trời, kể cả khi bị che một phần. Dùng kính xem nhật thực đạt chuẩn ISO 12312-2, hoặc xem bóng qua lỗ kim chiếu lên giấy. Kính râm, phim chụp hay kính hun khói đều không an toàn. Trẻ em xem cùng người lớn.",
     "astro.eyes.short":
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip Lai Giống Lúa",
 };
 
 export type TranslationKey = keyof typeof vi;

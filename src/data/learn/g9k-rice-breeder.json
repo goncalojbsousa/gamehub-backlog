@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "match-sign",
+   "kind": "tip",
+   "title": {
+    "vi": "Nhìn dấu trước khi gieo",
+    "en": "Match the signs first"
+   },
+   "text": {
+    "vi": "Mỗi ruộng báo trước mùa này có gì. Dấu trên ruộng giống dấu trên bao giống nghĩa là giống đó có đoạn DNA giúp cây lúc ấy.",
+    "en": "Each field shows what this season brings. When the sign on the field is the same as the sign on the bag, that line carries the DNA that helps at that time."
+   }
+  },
+  {
+   "id": "cross-back",
+   "kind": "tip",
+   "title": {
+    "vi": "Lai lại với giống nền",
+    "en": "Cross back to the good parent"
+   },
+   "text": {
+    "vi": "Lai một lần thì cây con giữ khoảng một nửa của mỗi bên. Lai cây con đó thêm một lần với giống nền thì phần của giống cho gen lại giảm một nửa, còn đoạn DNA cần giữ thì mình chọn để giữ.",
+    "en": "After one cross a young plant has about half from each side. Cross it to the good parent again and the donor’s part halves once more, while you choose the plants that keep the piece you need."
+   }
+  },
+  {
+   "id": "salt-time",
+   "kind": "tip",
+   "title": {
+    "vi": "Mặn đến lúc nào?",
+    "en": "When does the salt come?"
+   },
+   "text": {
+    "vi": "Mặn lúc cây mạ và mặn lúc lúa trổ là hai chuyện khác nhau. Saltol giúp lúc mạ. Mặn lúc trổ thì gieo sớm để lúa chín trước.",
+    "en": "Salt on seedlings and salt at flowering are two different things. Saltol helps seedlings. For salt at flowering, sow early so the rice is ripe before it comes."
+   }
+  },
+  {
+   "id": "still-tip",
+   "kind": "tip",
+   "title": {
+    "vi": "Nước đọng lâu thì khác",
+    "en": "Water that stays is different"
+   },
+   "text": {
+    "vi": "Nước chìm hẳn rồi rút thì Sub1 giúp. Nước đọng lưng chừng cây nhiều tuần thì Sub1 không giúp. Lúc đó hãy gieo giống không mang Sub1, hoặc cho ruộng nghỉ và thả cá.",
+    "en": "Sub1 helps when water covers the plant and then leaves. It does not help when water stays half way up for weeks. Sow a line without Sub1 then, or rest the field and raise fish."
+   }
+  },
+  {
+   "id": "look-ahead",
+   "kind": "tip",
+   "title": {
+    "vi": "Lai cho mùa sau",
+    "en": "Breed for next season"
+   },
+   "text": {
+    "vi": "Mỗi ruộng có thêm một dấu nhỏ báo mùa sau. Dòng mới chỉ có một bao, đủ gieo một ruộng. Gieo trước một mùa thì sau đó đủ giống cho cả ba ruộng.",
+    "en": "Each field also shows a small sign for next season. A new line has one bag, enough for one field. Sow it a season ahead and there is seed for all three fields."
+   }
+  },
+  {
+   "id": "sub1",
+   "kind": "found",
+   "title": {
+    "vi": "Sub1: nằm im chờ nước rút",
+    "en": "Sub1: wait for the water to go"
+   },
+   "text": {
+    "vi": "Phần lớn giống lúa không sống nổi khi ngập chìm quá một tuần. Giống mang Sub1 chịu được khoảng hai tuần: cây bớt vươn dài, để dành sức rồi mọc lại khi nước rút. Đoạn DNA này nằm trên nhiễm sắc thể số 9.",
+    "en": "Most rice cannot live under water for more than a week. Rice with Sub1 can take about two weeks: it stops stretching, saves its strength and grows again when the water goes. This piece of DNA is on chromosome 9."
+   }
+  },
+  {
+   "id": "two-weeks",
+   "kind": "found",
+   "title": {
+    "vi": "Sub1 cũng có giới hạn",
+    "en": "Sub1 has a limit"
+   },
+   "text": {
+    "vi": "Sub1 giúp cây sống qua khoảng hai tuần ngập chìm. Ngập lâu hơn thì giống mang Sub1 cũng mất nhiều cây.",
+    "en": "Sub1 helps rice live through about two weeks under water. When it lasts longer, even rice with Sub1 loses many plants."
+   }
+  },
+  {
+   "id": "no-cost",
+   "kind": "found",
+   "title": {
+    "vi": "Mang Sub1 có mất gì không?",
+    "en": "Does Sub1 cost anything?"
+   },
+   "text": {
+    "vi": "Các nhà khoa học đã gieo giống có và không có Sub1 trên ruộng không ngập ở Ấn Độ. Họ không thấy giống có Sub1 bị giảm năng suất.",
+    "en": "Scientists in India grew rice with and without Sub1 in fields that did not flood. They saw no loss of yield in the rice with Sub1."
+   }
+  },
+  {
+   "id": "still-water",
+   "kind": "found",
+   "title": {
+    "vi": "Nước đọng lưng chừng cây",
+    "en": "Water half way up"
+   },
+   "text": {
+    "vi": "Nước đọng nhiều tuần cần kiểu chịu đựng khác: cây phải vươn theo mực nước. Trong một thử nghiệm, các dòng tốt mang Sub1 cho ít hơn 49% so với dòng không mang Sub1 khi nước đọng. Vẫn có vài dòng Sub1 chịu được cả hai.",
+    "en": "Water that stays for weeks asks for something else: the plant must grow up with it. In one trial the best lines with Sub1 gave 49% less than lines without it in such water. A few Sub1 lines could take both."
+   }
+  },
+  {
+   "id": "saltol",
+   "kind": "found",
+   "title": {
+    "vi": "Saltol giúp cây mạ",
+    "en": "Saltol helps seedlings"
+   },
+   "text": {
+    "vi": "Saltol là một đoạn trên nhiễm sắc thể số 1, không phải một gen riêng lẻ. Nó giúp cây mạ chịu mặn tốt hơn. Người ta đã đưa Saltol vào nhiều giống lúa bằng cách lai và chọn cây con nhờ chỉ thị DNA.",
+    "en": "Saltol is a stretch of chromosome 1, not one single gene. It helps rice seedlings stand salt. It has been moved into many varieties by crossing and choosing the young plants with DNA markers."
+   }
+  },
+  {
+   "id": "two-ages",
+   "kind": "found",
+   "title": {
+    "vi": "Chịu mặn lúc mạ, chưa chắc lúc trổ",
+    "en": "Salt when young, salt in flower"
+   },
+   "text": {
+    "vi": "Chịu mặn lúc mạ và chịu mặn lúc trổ gần như không đi cùng nhau. FL478 mang Saltol, rất khoẻ khi còn là mạ, nhưng lại nhạy với mặn lúc trổ bông.",
+    "en": "Standing salt as a seedling and standing it in flower hardly go together. FL478 carries Saltol and is strong as a seedling, yet it is sensitive to salt when it flowers."
+   }
+  },
+  {
+   "id": "sow-early",
+   "kind": "found",
+   "title": {
+    "vi": "Gieo sớm để né mặn",
+    "en": "Sow early, miss the salt"
+   },
+   "text": {
+    "vi": "Ở ven biển đồng bằng sông Cửu Long, mặn thường lấn sâu vào mùa khô. Cơ quan nông nghiệp nhiều năm khuyên bà con ven biển gieo lúa Đông Xuân sớm để lúa chín trước khi mặn tới.",
+    "en": "Near the coast of the Mekong Delta, salt water comes far inland in the dry season. In many years the farm service has told coastal farmers to sow the winter–spring rice early, so it ripens before the salt."
+   }
+  },
+  {
+   "id": "dry-12",
+   "kind": "found",
+   "title": {
+    "vi": "Một đoạn giúp lúa khi hạn",
+    "en": "A piece that helps in drought"
+   },
+   "text": {
+    "vi": "Khi hạn đúng lúc lúa làm bông, một đoạn trên nhiễm sắc thể số 12 của giống Way Rarem giúp cây giữ năng suất tốt hơn, nhờ hút thêm được một ít nước. Đội làm game chưa tìm thấy giống lúa Việt Nam nào mang đoạn này.",
+    "en": "When drought comes as rice makes its ears, a piece of chromosome 12 from the variety Way Rarem helps the plant keep more of its yield by taking up a little more water. We have not found a Vietnamese variety that carries it."
+   }
+  },
+  {
+   "id": "rest-fish",
+   "kind": "found",
+   "title": {
+    "vi": "Ruộng nghỉ, cá vào",
+    "en": "The field rests, fish move in"
+   },
+   "text": {
+    "vi": "Mùa nước nổi, nhiều nhà ở miền Tây không trồng lúa mà thả cá trong ruộng. Nước rút thì bắt cá, và phù sa ở lại cho vụ sau.",
+    "en": "In the high-water season many families in the delta raise fish in the fields instead of rice. When the water leaves they catch the fish, and the silt stays for the next crop."
+   }
+  },
+  {
+   "id": "backcross",
+   "kind": "found",
+   "title": {
+    "vi": "Lai trở lại",
+    "en": "Backcrossing"
+   },
+   "text": {
+    "vi": "Lai trở lại là lai cây con với giống nền thêm nhiều đời. Phần DNA của giống cho gen trung bình là một nửa, rồi 25%, rồi 12,5%. Sau vài đời, cây gần giống hệt giống nền nhưng có thêm đoạn cần tìm.",
+    "en": "Backcrossing means crossing the young plants to the good parent again and again. On average the donor’s part of the DNA goes from a half to 25%, then 12.5%. After a few rounds the plant is almost the good parent, plus the piece you wanted."
+   }
+  },
+  {
+   "id": "marker",
+   "kind": "found",
+   "title": {
+    "vi": "Chọn giống nhờ chỉ thị DNA",
+    "en": "Choosing with DNA markers"
+   },
+   "text": {
+    "vi": "Chỉ thị là một dấu nhỏ trên DNA nằm sát đoạn mình cần. Xem dấu ở một mẩu lá là biết cây con có mang đoạn đó không, khỏi chờ tới mùa lũ. Đây vẫn là lai giống, chỉ khác ở cách chọn cây con.",
+    "en": "A marker is a small sign on the DNA right beside the piece you need. A bit of leaf shows whether a young plant carries it, with no need to wait for a flood. It is still crossing plants; only the way of choosing is new."
+   }
+  },
+  {
+   "id": "by-eye",
+   "kind": "found",
+   "title": {
+    "vi": "Chọn bằng mắt",
+    "en": "Choosing by eye"
+   },
+   "text": {
+    "vi": "Từ xưa, nhà nông chọn cây khoẻ, bông to để làm giống. Nhìn cây thì biết cây tốt hay xấu, nhưng không thấy được cây có chịu ngập hay chịu mặn không. Phải gieo qua một mùa như vậy mới biết.",
+    "en": "For ages farmers have kept seed from strong plants with big ears. Looking tells you how well a plant grows, but not whether it can stand floods or salt. For that you have to grow it through such a season."
+   }
+  },
+  {
+   "id": "three-ways",
+   "kind": "found",
+   "title": {
+    "vi": "Ba cách làm ra giống mới",
+    "en": "Three ways to a new variety"
+   },
+   "text": {
+    "vi": "Lai rồi chọn cây tốt bằng mắt. Lai rồi chọn nhờ chỉ thị DNA. Hoặc đưa thẳng một gen vào cây trong phòng thí nghiệm, gọi là chuyển gen. Các giống Sub1 và Saltol trong game ra đời bằng cách thứ hai. Đây là ba việc khác nhau, nên gọi đúng tên từng việc.",
+    "en": "Cross, then choose good plants by eye. Cross, then choose with DNA markers. Or put one gene straight into a plant in the laboratory, called genetic modification. The Sub1 and Saltol lines in this game came from the second way. They are three different things, each with its own name."
+   }
+  },
+  {
+   "id": "as996",
+   "kind": "found",
+   "title": {
+    "vi": "AS996: có họ với lúa hoang",
+    "en": "AS996: a cousin of wild rice"
+   },
+   "text": {
+    "vi": "AS996 ra đời từ phép lai giữa giống IR64 và lúa hoang Oryza rufipogon, được công nhận năm 2002 và trồng nhiều ở miền Nam. Các nhà chọn giống Việt Nam đã dùng AS996 làm giống nền để nhận Sub1 và Saltol.",
+    "en": "AS996 came from a cross between the variety IR64 and the wild rice Oryza rufipogon. It was released in 2002 and is grown widely in southern Vietnam. Vietnamese breeders used it as the good parent to receive Sub1 and Saltol."
+   }
+  },
+  {
+   "id": "om351",
+   "kind": "found",
+   "title": {
+    "vi": "OM351: AS996 mang Sub1",
+    "en": "OM351: AS996 with Sub1"
+   },
+   "text": {
+    "vi": "Bạn vừa đi đúng con đường có thật. Các nhà khoa học lai AS996 với IR64-Sub1, lai trở lại với AS996 rồi chọn nhờ chỉ thị DNA. Giống OM351 ra đời như vậy và đã được trồng thử ở Bạc Liêu.",
+    "en": "You just walked a real road. Scientists crossed AS996 with IR64-Sub1, crossed back to AS996 and chose with DNA markers. That is how OM351 came about; it has been grown in trials in Bạc Liêu."
+   }
+  },
+  {
+   "id": "as996-saltol",
+   "kind": "found",
+   "title": {
+    "vi": "AS996 mang Saltol",
+    "en": "AS996 with Saltol"
+   },
+   "text": {
+    "vi": "Cũng có thật: các nhà khoa học Việt Nam đã lai AS996 với FL478 để đưa Saltol vào. Một dòng mang Saltol tên OM352 đã được trồng thử ở Bạc Liêu.",
+    "en": "This one is real too: Vietnamese scientists crossed AS996 with FL478 to bring in Saltol. A line with Saltol named OM352 has been grown in trials in Bạc Liêu."
+   }
+  },
+  {
+   "id": "pyramid",
+   "kind": "found",
+   "title": {
+    "vi": "Gộp nhiều đặc tính",
+    "en": "Stacking traits"
+   },
+   "text": {
+    "vi": "Lai hai dòng, mỗi dòng mang một đoạn cần tìm, rồi chọn cây con có cả hai. Ở Ấn Độ, người ta đưa Saltol và Sub1 riêng vào giống Aiswarya trước, rồi mới lai các dòng đó để gộp lại.",
+    "en": "Cross two lines that each carry one piece, then choose the young plants with both. In India, Saltol and Sub1 were first brought into the variety Aiswarya separately, and those lines were then crossed to stack them."
+   }
+  }
+ ]
+}

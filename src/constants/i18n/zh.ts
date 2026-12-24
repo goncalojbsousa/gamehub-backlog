@@ -2549,6 +2549,12 @@ const zh: Catalogue = {
         "游戏工作室专区",
     "footer.copyright":
         "版权投诉",
+    "footer.security":
+        "安全问题",
+    "seo.security.title":
+        "报告安全问题",
+    "seo.security.description":
+        "在 Game9K 上发现漏洞？查看可测试的范围、报告方式、回复时间、对报告者的保护承诺以及署名致谢的方式。请先告诉我们，再告诉别人，让我们一起保护玩家的安全。",
     "studio.f.image":
         "封面图片链接",
     "studio.f.imageHint":
@@ -6804,6 +6810,8 @@ const zh: Catalogue = {
         "Chip 提醒你：不要直视太阳，即使它被遮住了一部分。请使用符合 ISO 12312-2 标准的日食眼镜，或让阳光穿过小孔，在纸上看太阳的影像。墨镜、胶片和熏黑的玻璃都不安全。小朋友请和大人一起看。",
     "astro.eyes.short":
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
+    "owngame.g9k-rice-breeder.title":
+        "Chip 水稻育种记",
 };
 
 export default zh;

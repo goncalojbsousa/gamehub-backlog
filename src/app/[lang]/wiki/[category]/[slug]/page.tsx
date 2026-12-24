@@ -4,6 +4,7 @@ import Link from '@/src/components/locale-link';
 import { CARD, FOCUS } from '@/src/components/news/news-bits';
 import { WarmLink } from '@/src/components/play/warm-link';
 import { MarkdownBody } from '@/src/components/wiki/markdown-body';
+import { WikiQuiz } from '@/src/components/wiki/wiki-quiz';
 import { COLUMNS, RandomButton, WikiCard, WikiFrame, iconOf } from '@/src/components/wiki/wiki-bits';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { serverT } from '@/src/lib/i18n/server-t';
@@ -142,6 +143,7 @@ export default async function WikiArticle({ params }: PageProps) {
                             ) : null}
                             <div className="min-w-0 max-w-[46rem]">
                                 <MarkdownBody blocks={linkTerms(blocks, termsFor(page, locale), lang)} lang={lang} />
+                                {text.quiz?.length ? <WikiQuiz questions={text.quiz} copy={inner.quiz} /> : null}
                                 {page.sources.length ? (
                                     <section aria-labelledby="sources" className="mt-8 border-t border-border_detail pt-4">
                                         <h2 id="sources" className="text-lg font-bold text-color_text">{inner.sources}</h2>
