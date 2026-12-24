@@ -168,8 +168,10 @@ for (const engine of ENGINES) {
                         await page.evaluate(() => window.scrollBy(0, 600)); // mobile WebKit has no mouse wheel
                         await page.waitForTimeout(300);
                         await page.setViewportSize({ width, height });
-                        await page.waitForTimeout(500);
-                        assert.ok((await bar()) > 0, 'upright, the bar stays hidden');
+                        // Wait for the bar, not for a fixed time: a busy CI machine can take over 500 ms to turn the page and slide it back.
+                        await page
+                            .waitForFunction(() => document.querySelector('[data-testid="site-bar"]').getBoundingClientRect().bottom > 0, null, { timeout: 5000 })
+                            .catch(() => assert.fail('upright, the bar stays hidden'));
                         assert.deepEqual(uncaught(errors), []);
                     } catch (error) {
                         await shotOnFailure(page, `${engine}-${phone.name}-sideways-bar`);
