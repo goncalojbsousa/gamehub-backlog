@@ -1,6 +1,6 @@
-# 129 · Bưu thiếp của Chip (đề xuất, chờ duyệt bản phác)
+# 129 · Bưu thiếp của Chip (đã duyệt hình và 12 nơi)
 
-Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi**; bản phác và danh sách 12 nơi **chờ duyệt**. Chưa có mã tính năng, chưa có migration.
+Ngày: 24/12/2026. Trạng thái: chủ dự án đã duyệt **hướng đi, phong cách hình và danh sách 12 nơi** (24/12/2026). Câu 3–6 ở mục 8 còn chờ quyết; dữ kiện chưa kiểm chứng. Chưa có mã tính năng, chưa có migration.
 
 **Ý chính:** Chip đi tới những nơi có thật trên Trái Đất và gửi về một bưu thiếp. Người chơi mở bưu thiếp bằng cách chơi game. Mỗi tấm có một hình Chip ở nơi đó, 2–3 dòng kiến thức có nguồn, và gửi được cho bạn bè, người thân.
 
@@ -200,13 +200,15 @@ HTML tĩnh trong [`docs/brand/chip-postcards/`](../brand/chip-postcards/). Chụ
 
 Cả trang trên điện thoại: các tệp `-390-full.webp`. Khối "Bưu thiếp" trong `/chip/home` chưa vẽ.
 
-## 8. Chờ chủ dự án quyết
+## 8. Quyết định của chủ dự án
 
-| # | Câu hỏi | Đề xuất |
+> Chủ dự án (nguyên văn, 24/12/2026): "Duyệt hình và 12 nơi". Câu 3–6 chưa có trả lời.
+
+| # | Câu hỏi | Quyết định hoặc đề xuất |
 | --- | --- | --- |
-| 1 | Duyệt phong cách hình? | Duyệt. |
-| 2 | Duyệt 12 nơi? | Duyệt. Đổi nơi nào thì đổi trước khi kiểm chứng. |
-| 3 | Dùng mốc 25%, 50%, 75% của chặng Trái Đất, ngoài mốc xong chặng? | Có. Nếu chỉ tính xong chặng thì người chơi chờ 25 ngày trở lên mới có tấm từ Hành trình. |
-| 4 | Người chưa mở có đọc được kiến thức không? | Bản phác: chưa. Nếu muốn Google tìm thấy từng nơi thì cho đọc chữ, chỉ khoá hình. |
-| 5 | Thêm loại link `POSTCARD` (một migration nhỏ)? | Có, đẩy một lần ở cuối. Nếu không thì chỉ gửi link trang bưu thiếp, không cần SQL. |
-| 6 | Ai kiểm chứng dữ kiện địa lý? | Cần chỉ định một người trước khi viết chữ lên web. |
+| 1 | Duyệt phong cách hình? | **Đã duyệt.** |
+| 2 | Duyệt 12 nơi? | **Đã duyệt.** Điều kiện mở theo mốc phần trăm còn chờ câu 3. |
+| 3 | Dùng mốc 25%, 50%, 75% của chặng Trái Đất, ngoài mốc xong chặng? | (Chờ quyết) Có. Nếu chỉ tính xong chặng thì người chơi chờ 25 ngày trở lên mới có tấm từ Hành trình. |
+| 4 | Người chưa mở có đọc được kiến thức không? | (Chờ quyết) Bản phác: chưa. Nếu muốn Google tìm thấy từng nơi thì cho đọc chữ, chỉ khoá hình. |
+| 5 | Thêm loại link `POSTCARD` (một migration nhỏ)? | (Chờ quyết) Có, đẩy một lần ở cuối. Nếu không thì chỉ gửi link trang bưu thiếp, không cần SQL. |
+| 6 | Ai kiểm chứng dữ kiện địa lý? | (Chờ quyết) Cần chỉ định một người trước khi viết chữ lên web. |
