@@ -153,6 +153,7 @@ Công sức chỉ tính phần bản lưu: **S** là đổi chỗ ghi và thêm 
 | `molecule-lab` | idle, nhiều buổi | cả bàn thí nghiệm, sổ | buổi × 100 + sao | **đã xong** | — |
 | `pond-drop` | idle, nhiều giọt | cả giọt nước, sổ, bài báo | giọt × 100 + sao | **đã xong** (còn Chip gợi ý và sổ học tập) | — |
 | `river-detective` | màn | sao từng vụ, vụ đang giải dở | tổng sao | **đã xong** (còn Chip gợi ý và sổ học tập) | — |
+| `command-car` | màn | sao từng màn, chương trình đang ghép dở | tổng sao | **đã xong** (cả Chip gợi ý và sổ học tập) | — |
 | `earth-pin` | màn | sao từng chuyến, nơi đã tới, lượt đang dở | sao × 100 + số nơi | **đã xong**, cả Chip gợi ý và sổ | — |
 | `leaf-cell` | idle, nhiều lần phân chia | cả tế bào, sổ | lần chia × 100 + sao | localStorage | S |
 | `carbon-chain` | idle, nhiều mẻ | cả mẻ, sổ | mẻ × 100 + sao | localStorage | S |

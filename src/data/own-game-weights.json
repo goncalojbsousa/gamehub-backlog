@@ -228,7 +228,7 @@
         "slow": 2
     },
     "g9k-command-car": {
-        "kb": 120,
+        "kb": 130,
         "webgl": false,
         "fps": 60,
         "slow": 0
