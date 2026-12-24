@@ -2,6 +2,7 @@
  * The wiki's own words, in the two languages its pages are written in (doc 117); the ten other languages read the
  * English ones with the English pages. Server only: the search box gets its few strings in props.
  */
+import type { WikiQuizCopy } from '@/src/components/wiki/wiki-quiz';
 import type { WikiCategory, WikiLang } from './types';
 
 export interface WikiCopy {
@@ -24,6 +25,7 @@ export interface WikiCopy {
     search: { label: string; placeholder: string; none: string; failed: string; found: string };
     info: string;
     contents: string;
+    quiz: WikiQuizCopy;
     sources: string;
     accessed: (day: string) => string;
     updated: (day: string) => string;
@@ -66,6 +68,20 @@ export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
         search: { label: 'Tìm trong Wiki', placeholder: 'Tìm: Mặt Trăng, quang hợp, Chip…', none: 'Chưa có trang nào khớp. Bạn thử từ ngắn hơn, hoặc xem các tủ sách bên dưới.', failed: 'Chưa tải được danh sách. Bạn gõ lại để thử lần nữa.', found: 'Kết quả tìm kiếm' },
         info: 'Thông tin nhanh',
         contents: 'Trong trang này',
+        quiz: {
+            title: 'Chip đố bạn',
+            invite: 'Đọc xong rồi thì thử nhớ lại nhé. Không chấm điểm, chọn lại bao nhiêu lần cũng được.',
+            start: 'Bắt đầu',
+            step: 'Câu {n} trên {total}',
+            right: 'Đúng rồi!',
+            wrong: 'Chưa phải "{option}". Bạn thử đáp án khác nhé.',
+            next: 'Câu tiếp theo',
+            finish: 'Xong',
+            done: 'Bạn đã đi hết các câu!',
+            review: 'Những câu bạn nên xem lại:',
+            clean: 'Câu nào bạn cũng chọn đúng ngay.',
+            again: 'Chơi lại',
+        },
         sources: 'Nguồn',
         accessed: (d) => `xem ngày ${d}`,
         updated: (d) => `Cập nhật ngày ${d}`,
@@ -106,6 +122,20 @@ export const WIKI_COPY: Record<WikiLang, WikiCopy> = {
         search: { label: 'Search the Wiki', placeholder: 'Try: Moon, photosynthesis, Chip…', none: 'No page matches yet. Try a shorter word, or look through the bookcases below.', failed: 'The list did not load. Type again to retry.', found: 'Search results' },
         info: 'Quick facts',
         contents: 'On this page',
+        quiz: {
+            title: 'Chip asks you',
+            invite: 'Done reading? See what you remember. No grades, and you can try as often as you like.',
+            start: 'Start',
+            step: 'Question {n} of {total}',
+            right: 'That is right!',
+            wrong: 'Not "{option}". Try another one.',
+            next: 'Next question',
+            finish: 'Finish',
+            done: 'You went through every question!',
+            review: 'Worth another look:',
+            clean: 'You got every one at the first try.',
+            again: 'Play again',
+        },
         sources: 'Sources',
         accessed: (d) => `viewed ${d}`,
         updated: (d) => `Updated ${d}`,
