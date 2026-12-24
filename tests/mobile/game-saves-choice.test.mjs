@@ -8,7 +8,7 @@ import path from 'node:path';
 import { BASE, ENGINES, launch } from './helpers.mjs';
 import { cutByNavigation } from './lib/nav-cut.mjs';
 
-const require = createRequire(import.meta.url), CITY = require('../../public/g/light-city/core.js'), TRIP = require('../../public/g/earth-pin/places.js').JOURNEYS[0].id;
+const require = createRequire(import.meta.url), CITY = require('../../public/g/light-city/core.js'), TRIP = require('../../public/g/earth-pin/places.js').JOURNEYS[0].id, BRIDGES = require('../../public/g/bridge-builder/levels.js');
 const SHOTS = process.env.SAVE_SHOTS || '';
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const SIZES = [{ viewport: { width: 390, height: 844 }, hasTouch: true }, { viewport: { width: 1440, height: 900 }, hasTouch: false }];
@@ -139,6 +139,24 @@ for (const engine of ENGINES) for (const size of SIZES) {
         g = await play(id, ready); assert.equal(await g.evaluate(() => OrbitNow.kept().now.n), 1, 'still there');
         await page.goto(BASE + '/me/notebook', { waitUntil: 'load' }); const box = page.getByTestId('unfinished-games'); await box.waitFor();
         assert.match(await box.locator(`[data-game="${id}"]`).textContent(), /Màn 2 · 2 điểm/); await fits(); await shot('unfinished-orbit-launch'); assert.deepEqual(errors, []);
+    });
+
+    on('command-car sets the open level aside for a challenge and the daily card; it and bridge-builder say their level in the notebook', async (browser) => {
+        const { page, errors, shot, play, fits } = await start(browser, size), id = 'g9k-command-car', ready = () => window.CarNow;
+        await page.goto(BASE + '/robots.txt'); await page.evaluate((s) => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, {
+            g9k_command_car_v1: { v: 1, s: { '0.0': [3, 4], '0.1': [2, 5] }, p: 2, r: 5, now: { c: 0, i: 2, t: '', h: 0 } }, g9k_bridge_builder: { v: 1, at: 1, lv: { [BRIDGES[0].id]: { s: 3, p: 900, c: 80, d: '' }, [BRIDGES[1].id]: { s: 1, p: 500, c: 90, d: '' } }, tips: {} },
+        });
+        const ref = (g) => g.evaluate(() => CarNow.ref()), old = { c: 0, i: 2 };
+        assert.deepEqual(await ref(await play(id, ready)), old, 'opens the unfinished level');
+        for (const q of ['?c=abcd1234', '?daily=1']) {
+            const g = await play(id + q, ready); await g.locator('.cta').first().waitFor(); assert.equal(await ref(g), null, q);
+            await page.getByTestId('fresh-round').waitFor(); await fits(); if (q[1] === 'c') await shot('challenge-command-car');
+        }
+        assert.deepEqual(await ref(await play(id, ready)), old, 'still there');
+        await play('g9k-bridge-builder', () => window.BridgeGame); for (let i = 0; i < 60 && !(await device(page, 'g9k-bridge-builder')); i++) await page.waitForTimeout(100);
+        await page.goto(BASE + '/me/notebook', { waitUntil: 'load' }); const box = page.getByTestId('unfinished-games'); await box.waitFor();
+        assert.match(await box.locator(`[data-game="${id}"]`).textContent(), /Màn 3 · 5 điểm/); assert.match(await box.locator('[data-game="g9k-bridge-builder"]').textContent(), /Màn 3 · 4 điểm/);
+        await fits(); await shot('unfinished-two'); assert.deepEqual(errors, []);
     });
 
     on('/me/notebook: "Đang chơi dở" with the level, the score and a way back; nothing for a game that is done', async (browser) => {
