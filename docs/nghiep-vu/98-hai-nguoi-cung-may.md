@@ -22,12 +22,13 @@ Ngày 23/12/2026. Bước 1 của đợt 1 trong tài liệu 97 (`97-ra-soat-cho
 ## Điểm và giờ chơi
 
 - Chủ dự án quyết 23/12/2026 (khi duyệt PR #365): ván 2 người **không cho XP**. Ván kết thúc bằng `round.end(undefined, { silent: true })` của `shell.js`, nên Game9K không nhận `round_end`: không kỷ lục, không bảng xếp hạng, không Thách bạn, không XP, không tính vào thử thách "chơi N lượt". Thử thách "chơi N phút" vẫn tính giờ của ván 2 người.
+- Game không dùng `Round()` của `shell.js` thì gọi `G9K.together(true)` trước `G9K.roundStart()`: SDK tự không gửi `round_end` dù ván xong hay bỏ ngang. `tests/player/two-players-no-xp.test.ts` đỏ nếu một game có chế độ 2 người mà thiếu cả hai cách.
 - Giờ chơi do trang chơi đếm, không phụ thuộc chế độ, nên giới hạn giờ của người dưới 18 vẫn áp dụng.
 - Thẻ Khoảnh khắc của Cờ caro vẽ "bạn đấu với máy", nên ván 2 người không tạo thẻ này.
 
 ## Hàng chơi đôi và bộ lọc
 
-- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 13 game: ba game ở trên, Tính nhẩm 60 giây, Chip Chia Phần, Chip Đoán Con Gì, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Hoà Nhạc, Rung Chuông Đêm Đông, Khám Phá Cơ Thể.
+- `OWN_TOGETHER_IDS` trong `src/lib/shelves/lobby.ts` là danh sách chung cho hàng "Chơi cùng nhau" ở `/family`, bộ tìm của Chip và ô tìm kiếm. Gồm 14 game: ba game ở trên, Tính nhẩm 60 giây, Chip Chia Phần, Chip Đoán Con Gì, Đấu pháo tuyết, Đội Bạch Cầu, Xe Tăng Tí Hon, Tuần Tra Tế Bào, Hoà Nhạc, Rung Chuông Đêm Đông, Thả Ghim Trái Đất, Khám Phá Cơ Thể.
 - **Checkers Legend** và **Chess Master 3D** ở lại `TOGETHER_IDS` theo quyết định của chủ dự án (23/12/2026), dù mô tả của nhà phát hành chỉ nói đấu với AI. Hai game đứng ngay sau sáu game đầu của hàng, vì laptop chỉ hiện hai hàng (10 hoặc 12 thẻ); điện thoại vuốt được cả 16 thẻ.
 - Game của nhà phát hành còn lại mới được xét theo mô tả của họ, chưa chơi thử từng game.
 

@@ -103,7 +103,7 @@
     // ─── The round ───────────────────────────────────────────────────────────
     function start() {
         closeVeil(); two = !!two; chart = P.chart(P.song(kept.song), kept.level, two); round = P.create(chart); playing = true; paused = false; ended = false; stage = 'play'; now = 0; sung = 0; under = 0; clicks = 0; swing = []; bits = []; words = []; rings = []; held = {}; shownScore = -1; shownChain = '-'; kept.seen++; keep();
-        home.hidden = true; $('mid').hidden = false; $('bPause').hidden = false; $('view').setAttribute('aria-label', say(X.SONGS[chart.id].name)); place(); S.hold(false); G9K.roundStart(); hud(); if (Chip) Chip('hide');
+        home.hidden = true; $('mid').hidden = false; $('bPause').hidden = false; $('view').setAttribute('aria-label', say(X.SONGS[chart.id].name)); place(); S.hold(false); G9K.together(two); G9K.roundStart(); hud(); if (Chip) Chip('hide');
         speak(say(two ? X.HOW_TWO : keysShown ? X.HOW_KEYS : X.HOW), kept.seen <= 3 || two ? chart.intro + 2600 : 0); if (kept.seen > 3 && !two) $('chipSays').hidden = true;
     }
     function speak(text, until) { if (!until) return; $('chipText').textContent = text; $('chipSays').hidden = false; sayUntil = until; }
