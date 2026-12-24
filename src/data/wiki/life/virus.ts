@@ -86,7 +86,7 @@ Chip Explores the Body and Chip and the White Cell Team feature influenza and he
         },
     },
     gameIds: ['g9k-chip-runner', 'g9k-immune-team', 'g9k-cell-patrol', 'g9k-pond-drop'],
-    related: ['life/bacteria', 'life/cell', 'life/immune-system', 'life/antibody'],
+    related: ['life/bacteria', 'life/cell', 'life/immune-system', 'life/antibody', 'glossary/virus'],
     newsSlugs: ['chip-runner-guide', 'cell-patrol-guide'],
     sources: [
         { title: 'OpenStax Biology 2e, 21.1 Viral Evolution, Morphology, and Classification', url: 'https://openstax.org/books/biology-2e/pages/21-1-viral-evolution-morphology-and-classification', accessed: '2026-12-24' },

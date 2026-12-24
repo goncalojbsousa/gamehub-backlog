@@ -93,7 +93,7 @@ Both moments are in [Sky appointments](/events#astro). Open the 3D scene to see 
             },
         },
     },
-    related: ['space/seasons', 'space/orbit', 'space/earth', 'space/solstice-equinox'],
+    related: ['space/seasons', 'space/orbit', 'space/earth', 'space/solstice-equinox', 'glossary/perihelion'],
     sources: [
         { title: 'NASA NSSDCA · Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Basics of Spaceflight, chapter 2: Reference Systems', url: 'https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/', accessed: '2026-12-24' },

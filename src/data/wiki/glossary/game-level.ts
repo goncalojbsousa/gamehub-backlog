@@ -29,5 +29,6 @@ Chip Taxi Puzzle has 40 levels: in the first you move only a few cars, in the la
     gameIds: ['g9k-chip-taxi-puzzle'],
     related: ['glossary/difficulty', 'glossary/player-rank'],
     sources: [],
+    commonTitle: ['vi'],
     updated: '2026-12-24',
 } satisfies WikiPage;

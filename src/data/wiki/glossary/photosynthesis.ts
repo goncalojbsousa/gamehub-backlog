@@ -26,7 +26,7 @@ Put a sprig of waterweed in a glass of water in the sun. The little bubbles on i
         },
     },
     gameIds: ['g9k-leaf-cell', 'g9k-rice-field'],
-    related: ['glossary/chloroplast', 'glossary/renewable-energy', 'glossary/chemical-reaction'],
+    related: ['life/photosynthesis', 'glossary/chloroplast', 'glossary/renewable-energy', 'glossary/chemical-reaction'],
     newsSlugs: ['leaf-cell-guide', 'rice-field-guide'],
     sources: [
         { title: 'OpenStax Biology 2e: 8.1 Overview of Photosynthesis', url: 'https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis', accessed: '2026-12-24' },

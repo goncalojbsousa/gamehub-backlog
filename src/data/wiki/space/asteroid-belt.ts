@@ -88,7 +88,7 @@ Chip’s Orbit Launch has a mission about OSIRIS-REx, the spacecraft that brough
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/mars', 'space/jupiter', 'space/pluto', 'space/orbit'],
+    related: ['space/mars', 'space/jupiter', 'space/pluto', 'space/orbit', 'glossary/orbit'],
     sources: [
         { title: 'NASA NSSDCA · Asteroid Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Asteroids: Facts', url: 'https://science.nasa.gov/solar-system/asteroids/facts/', accessed: '2026-12-24' },

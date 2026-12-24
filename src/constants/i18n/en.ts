@@ -2046,7 +2046,7 @@ const en: Catalogue = {
     "quality.trial":
         "On trial",
     "quality.liked":
-        "{p}% of players liked it, out of {n} votes on GamePix.",
+        "{p}% of players liked it, out of {n} votes.",
     "quality.likedBody":
         "Chosen from more than 20,000 games by real player votes, then checked again by title, description and cover. After 200 sessions on Game9K in 28 days it also gets Game9K's own Q score.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const en: Catalogue = {
         "For game studios",
     "footer.copyright":
         "Copyright claims",
+    "footer.security":
+        "Security",
+    "seo.security.title":
+        "Report a security problem",
+    "seo.security.description":
+        "Found a vulnerability on Game9K? See what you may test, how to send a report, our response times, the safe harbor promise and how reporters are credited.",
     "studio.f.image":
         "Cover image link",
     "studio.f.imageHint":
@@ -6782,6 +6788,8 @@ const en: Catalogue = {
         "Time Train",
     "owngame.g9k-chip-garden-design.title":
         "Chip Designs a Garden",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip Spots the Mistake",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":
@@ -6798,6 +6806,12 @@ const en: Catalogue = {
         "Taking support for studios on Launchpad, through a licensed payment provider",
     "roadmap.item.5.0.0.features.8":
         "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip Builds the World’s Tallest Tower",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip Explores the Spinal Disc",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip Names 18 Generations",
     "astro.where.vnPart":
         "Seen from: {where}. In Vietnam only a partial eclipse, in some places.",
     "astro.where.none":
@@ -6806,6 +6820,8 @@ const en: Catalogue = {
         "A tip from Chip: never look straight at the Sun, even when part of it is covered. Use eclipse glasses that meet ISO 12312-2, or watch its image cast through a pinhole onto paper. Sunglasses, camera film and smoked glass are not safe. Children should watch with an adult.",
     "astro.eyes.short":
         "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip's Rice Breeders",
 };
 
 export default en;

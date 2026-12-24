@@ -73,7 +73,9 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-carbon-chain': { controls: ['touch', 'mouse', 'space'] },
     'g9k-immune-team': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
     'g9k-organ-tank': { controls: ['wasd', 'arrows', 'space', 'touch'] },
+    'g9k-chip-spine-disc': { controls: ['touch', 'mouse'] },
     'g9k-light-city': { controls: ['touch', 'mouse', 'space'] },
+    'g9k-chip-tallest-tower': { controls: ['touch', 'mouse', 'arrows', 'space'] },
     'g9k-cell-patrol': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
     'g9k-river-detective': { controls: ['touch', 'mouse', 'space'] },
     'g9k-chip-runner': { controls: ['wasd', 'arrows', 'space', 'touch'] },
@@ -86,7 +88,10 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-earth-pin': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-bridge-builder': { controls: ['touch', 'mouse', 'space'] },
     'g9k-orbit-launch': { controls: ['touch', 'mouse', 'arrows', 'space'] },
+    'g9k-chip-spot-the-mistake': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-time-train': { controls: ['touch', 'mouse', 'arrows'] },
+    'g9k-chip-family-tree-18': { controls: ['touch', 'mouse', 'arrows'] },
+    'g9k-rice-breeder': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-chip-garden-design': { controls: ['touch', 'mouse', 'arrows', 'space'] },
 };
 

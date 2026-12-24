@@ -2046,7 +2046,7 @@ const pt: Catalogue = {
     "quality.trial":
         "Em teste",
     "quality.liked":
-        "{p}% dos jogadores gostaram, em {n} votos no GamePix.",
+        "{p}% dos jogadores gostaram, em {n} votos.",
     "quality.likedBody":
         "Escolhido entre mais de 20 mil jogos pelos votos reais dos jogadores, depois conferido por título, descrição e capa. Com 200 sessões no Game9K em 28 dias, recebe também a nota Q do próprio Game9K.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const pt: Catalogue = {
         "Para estúdios de jogos",
     "footer.copyright":
         "Reclamações de direitos autorais",
+    "footer.security":
+        "Segurança",
+    "seo.security.title":
+        "Relatar um problema de segurança",
+    "seo.security.description":
+        "Encontrou uma vulnerabilidade na Game9K? Veja o que pode testar, como enviar um relato, os prazos de resposta e a proteção para quem relata.",
     "studio.f.image":
         "Link da imagem de capa",
     "studio.f.imageHint":
@@ -6782,6 +6788,8 @@ const pt: Catalogue = {
         "O trem do tempo",
     "owngame.g9k-chip-garden-design.title":
         "Chip planeja um jardim",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip encontra o erro",
     "nav.wiki":
         "Wiki do Game9K",
     "wiki.readOn":
@@ -6798,6 +6806,12 @@ const pt: Catalogue = {
         "Receber apoio para estúdios no Launchpad, por um provedor de pagamento licenciado",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus opcional: salas maiores, torneios, enfeites. Ainda sem data e sem pagar para vencer",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip constrói a torre mais alta do mundo",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip explora o disco da coluna",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip aprende os nomes de 18 gerações",
     "astro.where.vnPart":
         "Visível de: {where}. No Vietnã, só parcial, dependendo do lugar.",
     "astro.where.none":
@@ -6806,6 +6820,8 @@ const pt: Catalogue = {
         "Dica do Chip: não olhe direto para o Sol, nem quando ele estiver parcialmente coberto. Use óculos para eclipse que atendam à norma ISO 12312-2, ou veja a imagem dele projetada no papel por um furinho. Óculos de sol, filme fotográfico e vidro esfumaçado não são seguros. Crianças devem ver com um adulto.",
     "astro.eyes.short":
         "Não olhe direto para o Sol. Use óculos ISO 12312-2 ou a imagem projetada no papel por um furinho. Óculos de sol não são seguros.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip cruza variedades de arroz",
 };
 
 export default pt;
