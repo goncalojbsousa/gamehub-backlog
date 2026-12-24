@@ -6804,6 +6804,8 @@ const ar: Catalogue = {
         "تلقي الدعم للاستوديوهات في Launchpad عبر مزوّد دفع مرخّص",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus الاختيارية: غرف أكبر وبطولات وزينة. لا موعد بعد، ولا دفع من أجل الفوز",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip يتعلّم أسماء 18 جيلًا",
     "astro.where.vnPart":
         "يُرى من: {where}. وفي فيتنام يُرى جزئيًا فقط، حسب المكان.",
     "astro.where.none":

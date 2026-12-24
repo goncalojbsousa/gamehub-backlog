@@ -65,6 +65,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
  * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
+ * 'g9k-chip-family-tree-18' in 20270129090000_own_game_chip_family_tree_18 (docs/nghiep-vu/119-chip-family-tree-18.md),
  * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
  * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md).
  */
@@ -504,6 +505,15 @@ export const ownGames: OwnGame[] = [
         category: 'quiz',
     },
     {
+        id: 'g9k-chip-family-tree-18',
+        title: 'Chip tập gọi tên gia phả 18 đời',
+        url: '/g/chip-family-tree-18/index.html',
+        image: '/g/covers/chip-family-tree-18.png',
+        description: 'Treo tên từng đời lên đúng đèn trên cây gia đình cùng Chip: từ cha mẹ, cụ, kị lên tới tị tổ, từ con, cháu, chắt xuống tới nhĩ tôn. Biết cả cách gọi ở miền Bắc và miền Nam. Sáu chặng, và một chuyến leo đủ 18 đời để lập kỷ lục.',
+        searchEn: 'Vietnamese family tree, kinship words, generations, memory game.',
+        category: 'puzzle',
+    },
+    {
         id: 'g9k-rice-breeder',
         title: 'Chip Lai Giống Lúa',
         url: '/g/rice-breeder/index.html',
@@ -579,6 +589,7 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
+    'g9k-chip-family-tree-18': ['MEMORY', 'LOGIC'],
     'g9k-rice-breeder': ['LOGIC', 'MATH'],
     'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
 };
