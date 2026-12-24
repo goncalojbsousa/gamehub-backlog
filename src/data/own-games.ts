@@ -64,7 +64,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
- * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
+ * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
+ * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -501,6 +502,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-chip-tallest-tower',
+        title: 'Chip chinh phục tháp cao nhất Thế Giới',
+        url: '/g/chip-tallest-tower/index.html',
+        image: '/g/covers/chip-tallest-tower.png',
+        description: 'Cùng Chip và đội kỹ sư xây tháp cao 828 m qua sáu chặng: khoan cọc, cân ba cánh, thử hầm gió, bơm bê tông lên cao, trộn đá lạnh ngày nóng và nâng chóp. Càng khéo thì tháp càng ít lắc, điểm càng cao. Kèm sổ kỹ sư có nguồn.',
+        searchEn: 'Skyscraper building engineering game, physics, wind tunnel.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -559,4 +569,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
+    'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
 };
