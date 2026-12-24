@@ -71,6 +71,7 @@ const APPROVED = new Set(
     idea ideas tag tags tap taps note notes
     webhooks contact holdings
     notebook coach saves
+    mcp token revoke cancel authorize connect connections connector claude authorization server protected resource
     wiki`.split(/\s+/).filter(Boolean),
 );
 
@@ -80,6 +81,7 @@ const EXCEPTIONS: Record<string, string> = {
     '9kship': 'Game9K brand name of the group ship.',
     '9kcar': 'Game9K brand name of the car.',
     g: 'Folder of the own games, public/g/: one letter keeps the game addresses short.',
+    '.well-known': 'Standard folder of RFC 8615, where Claude looks for the OAuth documents.',
     g9k: 'Game9K brand prefix of own games and of public/g/g9k.js.',
     resend: 'Resend, the mail service that calls /api/webhooks/resend; never shown to a visitor.',
     c: 'Short challenge link /c/<code>: one letter keeps the shared link short.',
