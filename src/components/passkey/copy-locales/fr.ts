@@ -1,0 +1,38 @@
+import type { PasskeyCopy } from '../copy';
+
+const fr: PasskeyCopy = {
+    signIn: 'Se connecter avec une clé d’accès',
+    signInHint: 'Pour les adultes qui ont ajouté une clé d’accès dans les Paramètres.',
+    title: 'Clés d’accès',
+    intro: 'Connectez-vous en déverrouillant votre appareil : empreinte, visage ou code PIN. Votre empreinte et votre visage ne quittent jamais votre appareil ; Game9K ne les reçoit pas et ne les conserve pas.',
+    add: 'Ajouter une clé d’accès pour cet appareil',
+    adding: 'En attente de votre appareil…',
+    added: 'Clé d’accès ajoutée. La prochaine fois, choisissez « Se connecter avec une clé d’accès ».',
+    empty: 'Vous n’avez pas encore de clé d’accès.',
+    lost: 'Appareil perdu ? Connectez-vous comme la première fois (avec Google, par exemple), puis retirez ici la clé d’accès de cet appareil.',
+    remove: 'Retirer',
+    removeAsk: 'Retirer cette clé d’accès ? Cet appareil ne pourra plus se connecter avec elle.',
+    removeYes: 'Retirer la clé d’accès',
+    cancel: 'Annuler',
+    removed: 'Clé d’accès retirée. Vous pouvez aussi la supprimer du gestionnaire de mots de passe de votre appareil.',
+    addedOn: 'Ajoutée le {date}',
+    usedOn: 'Dernière utilisation : {date}',
+    synced: 'Synchronisée entre vos appareils',
+    otherDevice: 'Autre appareil',
+    recentText: 'Pour ajouter une clé d’accès, confirmez que c’est bien vous : reconnectez-vous dans les 10 minutes qui précèdent l’ajout.',
+    recentPasskey: 'Confirmer avec une clé d’accès',
+    recentAgain: 'Se déconnecter puis se reconnecter',
+    needsBirthYear: 'Indiquez d’abord votre année de naissance, puis vous pourrez ajouter une clé d’accès.',
+    tooMany: 'Ce compte a déjà 10 clés d’accès. Retirez-en une pour en ajouter une autre.',
+    exists: 'Cet appareil a déjà une clé d’accès pour votre compte.',
+    unsupported: 'Ce navigateur ne prend pas encore en charge les clés d’accès. Ouvrez game9k.com dans Safari ou Chrome.',
+    cancelled: 'Opération non terminée : la fenêtre a été fermée ou cet appareil n’a pas encore de clé d’accès.',
+    signInFailed: 'Connexion impossible avec cette clé d’accès. Réessayez ou choisissez une autre méthode.',
+    failed: 'Cela n’a pas fonctionné. Réessayez.',
+    inviteTitle: 'Se connecter plus vite la prochaine fois ?',
+    inviteText: 'Ajoutez une clé d’accès pour vous connecter en déverrouillant votre appareil, sans mot de passe.',
+    inviteYes: 'Ajouter une clé d’accès',
+    inviteNo: 'Plus tard',
+};
+
+export default fr;
