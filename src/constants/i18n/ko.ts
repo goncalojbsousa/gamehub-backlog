@@ -6792,6 +6792,8 @@ const ko: Catalogue = {
         "인가된 결제 업체를 통한 Launchpad 스튜디오 후원 받기",
     "roadmap.item.5.0.0.features.8":
         "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip의 틀린 곳 찾기",
 };
 
 export default ko;

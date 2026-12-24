@@ -6792,6 +6792,8 @@ const ar: Catalogue = {
         "تلقي الدعم للاستوديوهات في Launchpad عبر مزوّد دفع مرخّص",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus الاختيارية: غرف أكبر وبطولات وزينة. لا موعد بعد، ولا دفع من أجل الفوز",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip يكتشف الخطأ",
 };
 
 export default ar;
