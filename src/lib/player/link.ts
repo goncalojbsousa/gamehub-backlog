@@ -90,8 +90,7 @@ export async function reconcileIdentity(sessionUserId: string | null, fetchImpl:
         // Flush what the account still owes while the cookie may still be valid.
         const accountIdentity: ActiveIdentity = { kind: 'account', playerId: account.playerId, userId: account.userId, ephemeral: false };
         await flushOutbox(accountIdentity, { fetchImpl }).catch(() => undefined);
-        await import('@/src/lib/saves/device').then((m) => m.pushAll(accountIdentity, { fetchImpl })).catch(() => undefined);
-        await signOutDevice();
+        await signOutDevice(accountIdentity, fetchImpl);
         broadcastIdentityChange();
     }
     return { identity: await resolveActiveIdentity(null), merged: false };

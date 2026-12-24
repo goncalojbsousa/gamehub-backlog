@@ -28,6 +28,9 @@ import { useChipAskCopy } from '@/src/components/chip-ask/copy';
 /** Looking back on a spaced schedule (doc 100), after the notebook itself. */
 const ReviewCard = dynamic(() => import('@/src/components/study/review-card').then((m) => m.ReviewCard), { ssr: false });
 
+/** Loaded after the page: it waits for the saves anyway, and most visits have none. */
+const UnfinishedGames = dynamic(() => import('@/src/components/saves/unfinished-games').then((m) => m.UnfinishedGames), { ssr: false });
+
 /** Notes of one kind shown before the list is opened further. */
 const FIRST_PAGE = 6;
 const LINK = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-color_accent';
@@ -104,6 +107,8 @@ export function MyNotebookView({ games, subjects }: Shelf) {
                     {c.offline}
                 </p>
             ) : null}
+
+            {identity ? <UnfinishedGames identity={identity} games={games} /> : null}
 
             {chapters === null ? (
                 <div aria-hidden className="mt-6 h-40 rounded-2xl border border-border_detail bg-color_sec motion-safe:animate-pulse" />

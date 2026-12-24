@@ -47,6 +47,8 @@
  *   names or other personal data in it. Check what load() gives you, as with any stored data.
  *   `progress` is a whole number that grows as the player gets further. When two machines were
  *   played apart, the further copy stays; without it, the newer one. The other is kept aside.
+ *   Optional in load(): round: ['board'], the keys of the unfinished round (a challenge or the daily card
+ *   starts a new one and keeps it), and show: fn(state) returning { level: 4, score: 1200, done: false }.
  *   Your game kept its own save in localStorage before? G9K.load({ old: 'my-key', progress: fn })
  *   takes that JSON in, once; fn(state) says how far it is. Kept some other way (a cookie, many
  *   keys)? Give `old` a function that returns the state, or null. Outside Game9K the same calls keep the
@@ -171,12 +173,34 @@
     // ─── Saves ───────────────────────────────────────────────────────────────
     var saves = (function () {
         var MAX_BYTES = 32768, FIRST_WORD_MS = 2500, ANSWER_MS = 6000, GAP_MS = 1000;
-        var key = '', here = false, opened = null, ready = false, answer = null, waiting = null, sentAt = 0, timer = 0, far = null, leaving = false;
+        var key = '', here = false, opened = null, ready = false, answer = null, waiting = null, sentAt = 0, timer = 0, far = null, tell = null, roundKeys = [], held = null, leaving = false;
         function get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
         function put(k, v) { try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); } catch (e) { /* storage refused: the game plays on */ } }
         function parse(text) { if (!text) return null; try { return JSON.parse(text); } catch (e) { return null; } }
         function bytes(text) { return typeof TextEncoder === 'undefined' ? unescape(encodeURIComponent(text)).length : new TextEncoder().encode(text).length; }
         function reach(state) { try { var n = far ? far(state) : NaN; return typeof n === 'number' && n >= 0 && isFinite(n) ? Math.floor(n) : undefined; } catch (e) { return undefined; } }
+        function write(state) {
+            var text = JSON.stringify(state), said = null;
+            if (text === undefined || !tell || text.charAt(0) !== '{') return text;
+            try { said = tell(state); } catch (e) { }
+            return said ? '{"g9k":' + JSON.stringify({ level: said.level, score: said.score, done: said.done === true }) + (text === '{}' ? '}' : ',' + text.slice(1)) : text;
+        }
+        function open(text) { var state = parse(text); if (state && typeof state === 'object') delete state.g9k; return state; }
+        /** A new round: the old one goes back into every save. */
+        function setAside(state) {
+            var found = false, over = false;
+            if (!state || typeof state !== 'object') return state;
+            try { over = !!tell && tell(state).done === true; } catch (e) { /* not said */ }
+            roundKeys.forEach(function (k) { if (state[k] !== undefined && state[k] !== null) { found = true; (held = held || {})[k] = state[k]; delete state[k]; } });
+            if (over) held = null; else if (found) post({ type: 'g9k:round_kept' });
+            return state;
+        }
+        function withHeld(state) {
+            if (!held || !state || typeof state !== 'object') return state;
+            var both = Object.assign({}, state);
+            roundKeys.forEach(function (k) { delete both[k]; });
+            return Object.assign(both, held);
+        }
         /** What the game kept by itself: the text under its own key, or what its function gives. */
         function former(options) {
             if (typeof options.old !== 'function') return get(key);
@@ -224,11 +248,13 @@
                 if (opened) return opened;
                 key = typeof options.old === 'string' && options.old ? options.old : 'g9k_save:' + (window.location ? location.pathname : '');
                 far = typeof options.progress === 'function' ? options.progress : null;
+                tell = typeof options.show === 'function' ? options.show : null;
+                roundKeys = Array.isArray(options.round) ? options.round : [];
                 opened = new Promise(function (resolve) {
                     function local() {
                         here = true; ready = true;
                         api.previous = get(key + ':before') !== null;
-                        resolve(parse(get(key) === null ? former(options) : get(key)));
+                        resolve(open(get(key) === null ? former(options) : get(key)));
                     }
                     if (!framed || elsewhere()) return local();
                     var text = get(key + ':moved') ? null : former(options), old = parse(text);
@@ -238,7 +264,8 @@
                         if (old !== null) put(key + ':moved', '1');
                         ready = true;
                         api.previous = !!reply.previous;
-                        resolve(parse(reply.state));
+                        var state = open(reply.state);
+                        resolve(reply.fresh ? setAside(state) : state);
                     });
                 });
                 return opened;
@@ -246,7 +273,9 @@
             save: function (state, options) {
                 if (!ready) { warn('save() before load() has answered; ignored, so an older save is not lost.'); return false; }
                 var text;
-                try { text = JSON.stringify(state); } catch (e) { text = undefined; }
+                if (options.restart === true) held = null;
+                state = withHeld(state);
+                try { text = write(state); } catch (e) { text = undefined; }
                 if (text === undefined || state === null) { warn('save() needs plain JSON data.'); return false; }
                 if (bytes(text) > MAX_BYTES) { warn('This save is over 32 KB, so it was not kept.'); return false; }
                 var restart = options.restart === true;
@@ -270,11 +299,11 @@
                     if (parse(back) === null) return Promise.resolve(null);
                     put(key, back);
                     put(key + ':before', now);
-                    return Promise.resolve(parse(back));
+                    return Promise.resolve(open(back));
                 }
                 send();
                 return new Promise(function (resolve) {
-                    ask({ type: 'g9k:restore' }, function (reply) { resolve(reply && reply.kept ? parse(reply.state) : null); });
+                    ask({ type: 'g9k:restore' }, function (reply) { held = null; resolve(reply && reply.kept ? open(reply.state) : null); });
                 });
             },
         };

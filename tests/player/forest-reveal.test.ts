@@ -70,7 +70,8 @@ test('the page loads the SDK first and stays far under 1 MB', () => {
     const files = [PAGE, 'public/g/shell.css', ...scripts.map((s) => `public/g/${s}`)];
     const raw = files.reduce((n, f) => n + statSync(f).size, 0);
     const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
-    assert.ok(raw < 160_000, `${raw} bytes raw`);
+    // 160 → 162 KB on 23/12/2026: `round` and `show` of G9K.load() in g9k.js, shared by every game (doc 100). What travels is the gzip line below.
+    assert.ok(raw < 162_000, `${raw} bytes raw`);
     assert.ok(gz < 53_000, `${gz} bytes gzip`);
 });
 

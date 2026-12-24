@@ -81,7 +81,7 @@ export function ChipSideCard() {
                                 </span>
                             ) : null}
                         </div>
-                        <Link href={playPath(game.id)} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props: { gameSlug: game.id, where: 'games' } })} className={button}>
+                        <Link href={`${playPath(game.id)}?daily=1`} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props: { gameSlug: game.id, where: 'games' } })} className={button}>
                             {t('daily.play')}
                         </Link>
                     </>

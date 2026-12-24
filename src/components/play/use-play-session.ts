@@ -29,14 +29,30 @@ import {
     type SavePromptState,
 } from '@/src/lib/player/playSession';
 import { NOTE_LIMITS } from '@/src/lib/learn/standard';
-import type { SaveLink, SaveMessage } from '@/src/lib/saves/link';
+import type { SaveLink, SaveMessage, SaveSide } from '@/src/lib/saves/link';
 import type { ActiveIdentity } from '@/src/lib/player/types';
 import type { RoundResult } from './result-card';
 
 const SAVE_PROMPT_META = 'savePrompt';
 const REVIEW_PROMPT_META = 'reviewPrompted';
 
+/** Why this visit starts a new round: a friend's challenge (?c=), or the daily card (?daily=1). */
+export type FreshReason = 'challenge' | 'daily';
+export function freshReason(search: string): FreshReason | null {
+    const q = new URLSearchParams(search);
+    return /^[A-Za-z0-9]{8,12}$/.test(q.get('c') ?? '') ? 'challenge' : q.get('daily') === '1' ? 'daily' : null;
+}
+export interface SaveQuestion {
+    here: SaveSide;
+    there: SaveSide;
+    onChoose: (which: 'here' | 'there') => void;
+}
+
 export interface PlaySession {
+    /** Two machines went apart: which one to play on (doc 100 §5). Asked before the game starts. */
+    saveQuestion: SaveQuestion | null;
+    /** A new round is on while an unfinished one stays in the save. */
+    roundKept: FreshReason | null;
     /** Game without SDK: show the small "Round over?" button. */
     manualRoundAvailable: boolean;
     result: RoundResult | null;
@@ -125,6 +141,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
     /** Game saves (docs/nghiep-vu/100) of the current frame, and those waiting to know who plays. */
     const saves = useRef<Promise<SaveLink> | null>(null);
     const waiting = useRef<((id: ActiveIdentity) => void)[]>([]);
+    const [saveQuestion, setSaveQuestion] = useState<SaveQuestion | null>(null);
+    const [roundKept, setRoundKept] = useState<FreshReason | null>(null);
     useEffect(() => {
         keeper.current = player;
         const id = player?.identity;
@@ -298,13 +316,27 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                     gameSlug,
                     async () => keeper.current?.identity ?? new Promise<ActiveIdentity>((go) => waiting.current.push(go)),
                     // To this game's own origin only: a frame that went elsewhere does not get the save.
-                    (reply) => frameRef.current?.contentWindow?.postMessage(reply, opaqueFrame ? '*' : origin)
+                    (reply) => frameRef.current?.contentWindow?.postMessage(reply, opaqueFrame ? '*' : origin),
+                    {
+                        fresh: freshReason(window.location.search) !== null,
+                        ask: (here, there) =>
+                            new Promise((choose) => {
+                                const onChoose = (which: 'here' | 'there') => {
+                                    setSaveQuestion(null);
+                                    choose(which);
+                                    frameRef.current?.focus();
+                                };
+                                setSaveQuestion({ here, there, onChoose });
+                            }),
+                    }
                 )
             ));
         const onSave = (msg: SaveMessage) => {
             // A new document in the frame starts a new link; the last one finishes on its own.
             if (msg.type === 'load') {
                 saves.current = null;
+                setSaveQuestion(null);
+                setRoundKept(null);
                 frameRef.current?.contentWindow?.postMessage({ type: 'g9k:loaded', wait: true }, opaqueFrame ? '*' : origin);
             }
             void saveLink().then((link) => link.handle(msg), () => (saves.current = null));
@@ -335,6 +367,7 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
                 return;
             }
             if (msg.type === 'load' || msg.type === 'save' || msg.type === 'restore') return onSave(msg);
+            if (msg.type === 'round_kept') return setRoundKept(freshReason(window.location.search));
             if (msg.type === 'loading') {
                 if (!readySent.current) setLoadingPct(msg.pct);
                 return;
@@ -451,6 +484,8 @@ export function usePlaySession(gameSlug: string, gameUrl: string, frameRef: RefO
         playedMs,
         continuousMs,
         resetContinuous,
+        saveQuestion,
+        roundKept,
         halt,
     };
 }

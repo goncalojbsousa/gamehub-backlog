@@ -5,11 +5,12 @@ import { findGame } from '@/src/lib/catalog/studio';
 import { readJson } from '@/src/lib/gamification/http';
 import { dbErrorCode, playerError, resolveWriter } from '@/src/lib/player/server';
 import { MAX_PROGRESS, goodState } from '@/src/lib/saves/rules';
-import { readGameSave, writeGameSave } from '@/src/lib/saves/server';
+import { listGameSaves, readGameSave, writeGameSave } from '@/src/lib/saves/server';
 
 /**
  * A signed-in player's save of one game (docs/nghiep-vu/100-ban-luu-toan-cuc.md). A guest's saves stay on the device.
  *   GET  ?game=<slug>                                                      → { save | null }
+ *   GET                                                                    → { saves: [{ game, level, score, done, rev, at }] }: labels, no contents
  *   POST { playerId, gameSlug, rev, state, progress, savedAt, base, keep } → { save }: the copy kept, maybe another machine's
  * `state` is the game's own closed box: only this player gets it back, nothing reads it, and it never counts for a ranking.
  */
@@ -27,13 +28,14 @@ const body = z.object({
 });
 
 export async function GET(request: Request) {
-    const game = slug.safeParse(new URL(request.url).searchParams.get('game'));
-    if (!game.success) return playerError(400, 'player.invalid', 'A game is needed');
+    const asked = new URL(request.url).searchParams.get('game');
+    const game = asked === null ? null : slug.safeParse(asked);
+    if (game && !game.success) return playerError(400, 'player.invalid', 'A game is needed');
     const writer = await resolveWriter(request, null);
     if (writer instanceof NextResponse) return writer;
     if (writer.kind !== 'account') return playerError(403, 'player.sign_in', 'Saves of a guest stay on the device');
     try {
-        return NextResponse.json({ save: await readGameSave(writer.playerId, game.data) }, NO_STORE);
+        return NextResponse.json(game ? { save: await readGameSave(writer.playerId, game.data) } : { saves: await listGameSaves(writer.playerId) }, NO_STORE);
     } catch (error) {
         console.error('[player/saves] read failed', error);
         return playerError(503, 'player.saves_unavailable', 'Saves are unavailable; the device copy is used');

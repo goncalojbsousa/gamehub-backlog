@@ -101,7 +101,7 @@ export function AskCards({ where, journey, className = '' }: { where: 'home' | '
                     ) : null
                 }
                 action={
-                    <Link href={playPath(game.id)} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props })} className={BUTTON}>
+                    <Link href={`${playPath(game.id)}?daily=1`} onClick={() => void player?.record({ kind: 'track', name: 'daily_start', props })} className={BUTTON}>
                         {t('daily.play')}
                     </Link>
                 }

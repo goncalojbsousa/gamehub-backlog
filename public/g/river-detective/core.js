@@ -129,6 +129,8 @@
     /** How far a save is, for G9K.save(): stars held. */
     var MOST = 0; Object.keys(LEVELS).forEach(function (k) { MOST += LEVELS[k].length * 3; });
     function reached(kept) { var n = 0; Object.keys(LEVELS).forEach(function (k) { LEVELS[k].forEach(function (_, i) { n += Math.max(0, Math.min(3, (kept.stars && kept.stars[k] && kept.stars[k][i]) | 0)); }); }); return n; }
+    /** For "Đang chơi dở" on Game9K: the next case to solve. */
+    function label(kept) { var all = 0, got = 0; Object.keys(LEVELS).forEach(function (k) { LEVELS[k].forEach(function (_, i) { all++; if (kept.stars && kept.stars[k] && kept.stars[k][i] > 0) got++; }); }); return { level: Math.min(all, got + 1), done: !kept.now && (!got || got === all) }; }
     /** The saved case with its crossings made again by the rules, or null when anything does not fit. */
     function resume(now) {
         if (!now || typeof now.type !== 'string' || !(now.n >= 0) || !Array.isArray(now.log) || now.log.length > 500) return null;
@@ -137,6 +139,6 @@
         s.hints = Math.max(0, now.hints | 0); return s.done ? null : s;
     }
 
-    var api = { MOST: MOST, reached: reached, resume: resume, SEATS: SEATS, KG: KG, CLASH: CLASH, LEVELS: LEVELS, FREE: FREE, load: load, refuse: refuse, moves: moves, solve: solve, create: create, toggle: toggle, row: row, undo: undo, restart: restart, hint: hint, stars: stars, points: points, make: make, dayOf: dayOf, encode: encode, decode: decode, puzzle: puzzle, guard: guard, lamp: lamp, weigh: function (cap, list) { return kg(cap, many(list)); } };
+    var api = { MOST: MOST, reached: reached, label: label, resume: resume, SEATS: SEATS, KG: KG, CLASH: CLASH, LEVELS: LEVELS, FREE: FREE, load: load, refuse: refuse, moves: moves, solve: solve, create: create, toggle: toggle, row: row, undo: undo, restart: restart, hint: hint, stars: stars, points: points, make: make, dayOf: dayOf, encode: encode, decode: decode, puzzle: puzzle, guard: guard, lamp: lamp, weigh: function (cap, list) { return kg(cap, many(list)); } };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RiverCore = api;
 })(this);

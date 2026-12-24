@@ -1,6 +1,6 @@
 /** Chip Ghép Phân Tử · screens, buttons, saving and rounds (docs/nghiep-vu/81-molecule-lab.md). Game9K's own code. */
 // The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): the bench opens where they left it.
-G9K.load({ old: 'g9k_molecule_lab_v1', progress: LabCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_molecule_lab_v1', progress: LabCore.reached, round: LabCore.SESSION, show: LabCore.label }).then(function (saved) {
     'use strict';
     var L = LabCore, X = LabText, N = GameNotes, still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function $(id) { return document.getElementById(id); }

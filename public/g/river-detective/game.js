@@ -1,6 +1,6 @@
 /** Chip Thám Tử Qua Sông · screens, taps and keys, moving things about, rounds (docs/nghiep-vu/92-river-detective.md). Game9K's own code. */
 // The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): back in the very case they were on.
-G9K.load({ old: 'g9k_river_detective_v1', progress: RiverCore.reached }).then(function (saved) {
+G9K.load({ old: 'g9k_river_detective_v1', progress: RiverCore.reached, round: ['now'], show: RiverCore.label }).then(function (saved) {
     'use strict';
     var P = RiverCore, X = RiverText, A = RiverArt, KINDS = ['kg', 'guard', 'lamp'];
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), SAIL = still ? 60 : 980;

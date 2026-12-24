@@ -1,6 +1,7 @@
 /** A signed-in player's game saves (docs/nghiep-vu/100-ban-luu-toan-cuc.md). Written only by app_private.save_player_game. */
 import { prisma } from '@/src/lib/prisma';
-import type { GameSave, SaveCopy } from './rules';
+import type { SaveListItem } from './device';
+import { labelOf, type GameSave, type SaveCopy } from './rules';
 
 interface Row {
     rev: string;
@@ -26,6 +27,13 @@ const toSave = (r: Row): GameSave => ({
 export async function readGameSave(playerId: string, gameSlug: string): Promise<GameSave | null> {
     const row = await prisma.playerGameSave.findUnique({ where: { playerId_gameSlug: { playerId, gameSlug } } });
     return row ? toSave(row) : null;
+}
+
+/** The newest saves by their labels, for "Đang chơi dở". Contents stay here: up to 32 KB each, so only a few are read. */
+const LISTED = 20;
+export async function listGameSaves(playerId: string): Promise<SaveListItem[]> {
+    const rows = await prisma.playerGameSave.findMany({ where: { playerId }, orderBy: { savedAt: 'desc' }, take: LISTED, select: { gameSlug: true, rev: true, state: true, savedAt: true } });
+    return rows.map((r) => ({ ...labelOf(r.state), game: r.gameSlug, rev: r.rev, at: r.savedAt.toISOString() }));
 }
 
 /** Keeps one copy by the rule of ./rules.ts and returns what is kept: maybe the other machine's. */
