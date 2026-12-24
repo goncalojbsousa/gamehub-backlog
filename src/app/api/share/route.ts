@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     try {
         const result = await createShareLink(writer.playerId, parsed.data);
         if (!result.ok) {
-            const status = result.error === 'share.taken' ? 409 : 422;
+            const status = result.error === 'share.taken' ? 409 : result.error === 'share.too_many' ? 429 : 422;
             return playerError(status, result.error, 'Share link refused');
         }
         return NextResponse.json({ code: parsed.data.code, expiresAt: result.expiresAt }, { status: 201 });

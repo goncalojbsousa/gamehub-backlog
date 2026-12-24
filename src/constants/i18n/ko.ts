@@ -242,7 +242,7 @@ const ko: Catalogue = {
     "roadmap.statusInProgress":
         "진행 중",
     "roadmap.statusPlanned":
-        "예정",
+        "출시 예정",
     "roadmap.categoryMajor":
         "주요",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const ko: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "리뷰와 프로필 신고 시스템",
     "roadmap.item.2.0.0.features.5":
-        "새로운 로그인 방식: Discord, Steam",
+        "새 로그인 방법: Discord",
     "roadmap.item.2.0.0.features.6":
         "소개글과 공개 범위 설정이 있는 프로필",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const ko: Catalogue = {
     "roadmap.item.1.0.0.title":
         "실시간 가격 비교 출시",
     "roadmap.item.1.0.0.description":
-        "실시간 가격 비교와 사용성 개선을 담은 정식 버전입니다.",
+        "실시간 가격 비교와 사용성 개선을 담은 정식 버전. 가격 비교 기능은 이후 종료되었습니다.",
     "roadmap.item.1.0.0.features.1":
         "실시간 가격 비교 시스템",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const ko: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "공유 카드가 있는 주간·연간 결산",
     "roadmap.item.4.0.0.features.7":
-        "Zalo 로그인; 로그인하면 게스트 진행 상황이 유지돼요",
+        "로그인해도 게스트 진행 상황 유지",
     "roadmap.item.4.0.0.features.8":
         "2026 크리스마스 이벤트",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const ko: Catalogue = {
     "roadmap.item.5.0.0.title":
         "2단계 · 게임 스튜디오에 개방",
     "roadmap.item.5.0.0.description":
-        "베트남 스튜디오가 무료로 게임을 제출하고 플레이어 수치를 봅니다. 응원하고 싶은 플레이어를 위한 Plus 요금제.",
+        "베트남과 해외 스튜디오가 무료로 게임을 제출하고 플레이어 수치를 봅니다. 일부는 운영 중이고 일부는 개발 중입니다.",
     "roadmap.item.5.0.0.features.1":
         "스튜디오 포털: 게임 제출 무료, 아직 수익 배분 없음(약관에 명시)",
     "roadmap.item.5.0.0.features.2":
         "스튜디오 대시보드와 진열 전 소프트 테스트",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: 마일스톤별 스튜디오 지원금",
+        "Launchpad: 스튜디오가 버전별 단계 계획을 공개하고 플레이어가 팔로우합니다. 아직 돈은 받지 않습니다",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: 광고 없음, 전체 기록",
-    "roadmap.item.5.0.0.features.5":
         "일일 도전 푸시 알림(선택)",
+    "roadmap.item.5.0.0.features.5":
+        "제설차 게임에서 링크로 친구와 함께 플레이(로그인한 성인)",
     "roadmap.item.5.0.0.improvements.1":
-        "법률 검토 후 링크로 함께 하는 방",
+        "법률 검토 후 더 많은 게임에서 링크로 함께 플레이하는 방",
     "roadmap.item.6.0.0.title":
         "3단계 · 기업용 Game9K",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const ko: Catalogue = {
         "Game9K 위키",
     "wiki.readOn":
         "위키에서 읽기",
+    "roadmap.datesNote":
+        "날짜는 목표이지 약속이 아닙니다. 아직 없는 것에는 ‘출시 예정’이라고 표시합니다.",
+    "roadmap.lineLive":
+        "이용 가능",
+    "roadmap.lineRetired":
+        "종료됨",
+    "roadmap.item.5.0.0.features.6":
+        "Zalo 로그인",
+    "roadmap.item.5.0.0.features.7":
+        "인가된 결제 업체를 통한 Launchpad 스튜디오 후원 받기",
+    "roadmap.item.5.0.0.features.8":
+        "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
 };
 
 export default ko;

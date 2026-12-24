@@ -242,7 +242,7 @@ const ja: Catalogue = {
     "roadmap.statusInProgress":
         "進行中",
     "roadmap.statusPlanned":
-        "予定",
+        "近日公開",
     "roadmap.categoryMajor":
         "メジャー",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const ja: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "レビューとプロフィールの通報機能",
     "roadmap.item.2.0.0.features.5":
-        "新しいログイン方法：Discord と Steam",
+        "新しいログイン方法：Discord",
     "roadmap.item.2.0.0.features.6":
         "自己紹介とプライバシー設定を備えたプロフィール",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const ja: Catalogue = {
     "roadmap.item.1.0.0.title":
         "リアルタイム価格比較のリリース",
     "roadmap.item.1.0.0.description":
-        "リアルタイムの価格比較と使い勝手の大幅な改善を備えた正式版。",
+        "リアルタイム価格比較と使いやすさの改善を含む正式版。価格比較はその後、提供を終了しました。",
     "roadmap.item.1.0.0.features.1":
         "リアルタイム価格比較システム",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const ja: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "シェアできるカード付きの週・年まとめ",
     "roadmap.item.4.0.0.features.7":
-        "Zalo ログイン；ゲストの進行状況はログイン時に引き継ぎ",
+        "ログインしてもゲストの進行状況を引き継ぎ",
     "roadmap.item.4.0.0.features.8":
         "クリスマス2026イベント",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const ja: Catalogue = {
     "roadmap.item.5.0.0.title":
         "フェーズ2 · ゲームスタジオに開放",
     "roadmap.item.5.0.0.description":
-        "ベトナムのスタジオが無料でゲームを提出し、プレイヤーの数字を見られます。応援したいプレイヤー向けに Plus プラン。",
+        "ベトナムや海外のスタジオが無料でゲームを投稿し、プレイヤーの数字を見られます。一部は公開中、一部は開発中です。",
     "roadmap.item.5.0.0.features.1":
         "スタジオポータル：ゲームの提出は無料、収益分配はまだなし（規約に明記）",
     "roadmap.item.5.0.0.features.2":
         "スタジオ用ダッシュボードと棚に並ぶ前のソフトテスト",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad：マイルストーンごとのスタジオ支援",
+        "Launchpad：スタジオがバージョンごとの計画を公開し、プレイヤーがフォロー。お金はまだ受け取りません",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus：広告なし・全履歴",
+        "デイリーチャレンジのプッシュ通知（希望者のみ）",
     "roadmap.item.5.0.0.features.5":
-        "デイリーチャレンジのプッシュ通知（任意）",
+        "除雪車ゲームでリンクから友だちと一緒にプレイ（ログイン済みの大人のみ）",
     "roadmap.item.5.0.0.improvements.1":
-        "法的確認後にリンクで一緒に遊べるルーム",
+        "法務確認のあと、より多くのゲームでリンクから一緒に遊べるルームを用意",
     "roadmap.item.6.0.0.title":
         "フェーズ3 · 企業向け Game9K",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const ja: Catalogue = {
         "Game9K Wiki",
     "wiki.readOn":
         "Wikiで読む",
+    "roadmap.datesNote":
+        "日付は目標であり、約束ではありません。まだないものには「近日公開」と記しています。",
+    "roadmap.lineLive":
+        "公開中",
+    "roadmap.lineRetired":
+        "提供終了",
+    "roadmap.item.5.0.0.features.6":
+        "Zalo でログイン",
+    "roadmap.item.5.0.0.features.7":
+        "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
+    "roadmap.item.5.0.0.features.8":
+        "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
 };
 
 export default ja;

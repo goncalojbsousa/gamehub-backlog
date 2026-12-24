@@ -242,7 +242,7 @@ const ar: Catalogue = {
     "roadmap.statusInProgress":
         "قيد التنفيذ",
     "roadmap.statusPlanned":
-        "مخطط له",
+        "قريبًا",
     "roadmap.categoryMajor":
         "رئيسي",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const ar: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "نظام إبلاغ عن التقييمات والملفات الشخصية",
     "roadmap.item.2.0.0.features.5":
-        "طرق دخول جديدة: Discord وSteam",
+        "طريقة دخول جديدة: Discord",
     "roadmap.item.2.0.0.features.6":
         "ملف شخصي مع نبذة وإعدادات خصوصية",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const ar: Catalogue = {
     "roadmap.item.1.0.0.title":
         "إصدار مقارنة الأسعار الفورية",
     "roadmap.item.1.0.0.description":
-        "الإصدار الرسمي مع مقارنة أسعار فورية وتحسينات واضحة في التجربة.",
+        "الإصدار الرسمي مع مقارنة أسعار فورية وتحسينات في التجربة. أُوقفت مقارنة الأسعار لاحقًا.",
     "roadmap.item.1.0.0.features.1":
         "نظام مقارنة أسعار فورية",
     "roadmap.item.1.0.0.features.2":
@@ -2254,7 +2254,7 @@ const ar: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "ملخصات أسبوعية وسنوية مع بطاقة للمشاركة",
     "roadmap.item.4.0.0.features.7":
-        "تسجيل الدخول عبر Zalo؛ يُحفظ تقدّم الضيف عند الدخول",
+        "يُحفظ تقدّم الضيف عند تسجيل الدخول",
     "roadmap.item.4.0.0.features.8":
         "فعالية عيد الميلاد 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const ar: Catalogue = {
     "roadmap.item.5.0.0.title":
         "المرحلة 2 · الانفتاح على استوديوهات الألعاب",
     "roadmap.item.5.0.0.description":
-        "تُرسل الاستوديوهات الفيتنامية ألعابها مجانًا وترى أرقام لاعبيها؛ وخطة Plus للاعبين الراغبين في الدعم.",
+        "ترسل الاستوديوهات في فيتنام وخارجها ألعابها مجانًا وترى أرقام لاعبيها. جزء من ذلك يعمل الآن، وجزء ما زال قيد الإعداد.",
     "roadmap.item.5.0.0.features.1":
         "بوابة الاستوديوهات: إرسال مجاني للألعاب، ولا تقاسم للإيرادات بعد (كما تنص الشروط)",
     "roadmap.item.5.0.0.features.2":
         "لوحة بيانات للاستوديو واختبار تمهيدي قبل العرض",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: تمويل الاستوديوهات على مراحل",
+        "Launchpad: تنشر الاستوديوهات خطة بمراحل لكل إصدار ويتابعها اللاعبون. لا نتلقى أموالًا بعد",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: بلا إعلانات مع السجل الكامل",
-    "roadmap.item.5.0.0.features.5":
         "تنبيهات للتحدي اليومي (اختيارية)",
+    "roadmap.item.5.0.0.features.5":
+        "اللعب مع صديق عبر رابط في لعبة كاسحة الثلج، للبالغين بعد تسجيل الدخول",
     "roadmap.item.5.0.0.improvements.1":
-        "غرف لعب جماعي برابط بعد المراجعة القانونية",
+        "غرف لعب جماعي برابط في ألعاب أكثر، بعد المراجعة القانونية",
     "roadmap.item.6.0.0.title":
         "المرحلة 3 · Game9K للأعمال",
     "roadmap.item.6.0.0.description":
@@ -6784,6 +6784,18 @@ const ar: Catalogue = {
         "ويكي Game9K",
     "wiki.readOn":
         "اقرأ في الويكي",
+    "roadmap.datesNote":
+        "التواريخ أهداف وليست وعودًا. وما لم يتوفر بعد يحمل علامة «قريبًا».",
+    "roadmap.lineLive":
+        "متاح الآن",
+    "roadmap.lineRetired":
+        "أُوقف",
+    "roadmap.item.5.0.0.features.6":
+        "تسجيل الدخول عبر Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "تلقي الدعم للاستوديوهات في Launchpad عبر مزوّد دفع مرخّص",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus الاختيارية: غرف أكبر وبطولات وزينة. لا موعد بعد، ولا دفع من أجل الفوز",
 };
 
 export default ar;

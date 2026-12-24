@@ -244,7 +244,7 @@ const vi = {
     "roadmap.statusInProgress":
         "Đang thực hiện",
     "roadmap.statusPlanned":
-        "Dự kiến",
+        "Sắp ra mắt",
     "roadmap.categoryMajor":
         "Lớn",
     "roadmap.categoryMinor":
@@ -300,7 +300,7 @@ const vi = {
     "roadmap.item.2.0.0.features.4":
         "Hệ thống báo cáo người dùng và đánh giá",
     "roadmap.item.2.0.0.features.5":
-        "Thêm phương thức đăng nhập Discord và Steam",
+        "Thêm phương thức đăng nhập Discord",
     "roadmap.item.2.0.0.features.6":
         "Trang cá nhân có tiểu sử và cài đặt riêng tư",
     "roadmap.item.2.0.0.features.7":
@@ -342,7 +342,7 @@ const vi = {
     "roadmap.item.1.0.0.title":
         "Ra mắt tính năng so sánh giá thời gian thực",
     "roadmap.item.1.0.0.description":
-        "Bản phát hành chính thức với tính năng so sánh giá thời gian thực và nhiều cải thiện đáng kể về trải nghiệm.",
+        "Bản phát hành chính thức với tính năng so sánh giá thời gian thực và nhiều cải thiện về trải nghiệm. Tính năng so sánh giá nay đã ngừng.",
     "roadmap.item.1.0.0.features.1":
         "Hệ thống so sánh giá thời gian thực",
     "roadmap.item.1.0.0.features.2":
@@ -2256,7 +2256,7 @@ const vi = {
     "roadmap.item.4.0.0.features.6":
         "Tổng kết tuần và năm, có thẻ để chia sẻ",
     "roadmap.item.4.0.0.features.7":
-        "Đăng nhập Zalo; tiến trình chơi khách được giữ khi đăng nhập",
+        "Tiến trình chơi khách được giữ khi đăng nhập",
     "roadmap.item.4.0.0.features.8":
         "Sự kiện Giáng Sinh 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2270,19 +2270,19 @@ const vi = {
     "roadmap.item.5.0.0.title":
         "Giai đoạn 2 · Mở cho studio game",
     "roadmap.item.5.0.0.description":
-        "Studio game Việt nộp game miễn phí và xem số liệu người chơi; gói Plus cho người chơi muốn ủng hộ.",
+        "Studio Việt Nam và quốc tế nộp game miễn phí và xem số liệu người chơi. Một phần đã chạy, một phần còn đang làm.",
     "roadmap.item.5.0.0.features.1":
         "Cổng Studio: nộp game miễn phí, chưa chia doanh thu (điều khoản ghi rõ)",
     "roadmap.item.5.0.0.features.2":
         "Bảng số liệu cho studio và thử nghiệm mềm trước khi lên kệ",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: hỗ trợ studio, giải ngân theo mốc",
+        "Launchpad: studio công bố kế hoạch từng phiên bản theo mốc, người chơi theo dõi. Chưa nhận tiền",
     "roadmap.item.5.0.0.features.4":
-        "Gói Game9K Plus: bỏ quảng cáo và giữ lịch sử đầy đủ",
-    "roadmap.item.5.0.0.features.5":
         "Thông báo đẩy cho thử thách hằng ngày (tự chọn bật)",
+    "roadmap.item.5.0.0.features.5":
+        "Chơi cùng bạn qua link trong game Xe ủi tuyết, cho người lớn đã đăng nhập",
     "roadmap.item.5.0.0.improvements.1":
-        "Phòng chơi chung qua link, sau khi có ý kiến luật sư",
+        "Phòng chơi chung qua link ở nhiều game hơn, sau khi có ý kiến luật sư",
     "roadmap.item.6.0.0.title":
         "Giai đoạn 3 · Game9K cho doanh nghiệp",
     "roadmap.item.6.0.0.description":
@@ -6786,6 +6786,18 @@ const vi = {
         "Wiki Game9K",
     "wiki.readOn":
         "Đọc trên Wiki",
+    "roadmap.datesNote":
+        "Ngày tháng là mục tiêu, không phải lời hứa. Phần nào chưa có thì ghi “Sắp ra mắt”.",
+    "roadmap.lineLive":
+        "Đã có",
+    "roadmap.lineRetired":
+        "Đã ngừng",
+    "roadmap.item.5.0.0.features.6":
+        "Đăng nhập bằng Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
+    "roadmap.item.5.0.0.features.8":
+        "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
 };
 
 export type TranslationKey = keyof typeof vi;
