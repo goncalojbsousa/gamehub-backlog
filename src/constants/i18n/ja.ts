@@ -6796,6 +6796,8 @@ const ja: Catalogue = {
         "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
     "roadmap.item.5.0.0.features.8":
         "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip の庭づくり",
 };
 
 export default ja;

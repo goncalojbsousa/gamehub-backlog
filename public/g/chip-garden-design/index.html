@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip thiết kế vườn</title>
+<!-- Chip thiết kế vườn · Game9K. docs/nghiep-vu/125-chip-thiet-ke-vuon.md
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt
+     three.js r128: MIT, xem ../vendor/three-r128.LICENSE.txt; game.js nạp sau khi bản vẽ 2D đã hiện. -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="app" id="app">
+    <header class="top" id="top" hidden>
+        <button class="round" id="bPause" type="button"></button>
+        <div class="bank"><b id="name"></b><span class="year" id="year"></span></div>
+        <div class="work" id="work" role="status"></div>
+        <span id="soundSlot"></span>
+    </header>
+    <aside class="shop" id="shop" hidden><div class="tabs" id="tabs" role="tablist"></div><div class="items" id="items"></div></aside>
+    <main class="view" id="view">
+        <canvas class="flat" id="flat" tabindex="0"></canvas><canvas class="deep" id="deep" hidden></canvas>
+        <div class="tools" id="tools" hidden></div>
+        <div class="tip" id="tip" role="status" aria-live="polite" hidden><img src="chip.svg" alt=""><span></span></div>
+        <div class="legend" id="legend" hidden></div>
+    </main>
+    <aside class="info" id="info" hidden></aside>
+    <footer class="acts" id="acts" hidden></footer>
+</div>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="notes.js"></script>
+<script src="plan.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

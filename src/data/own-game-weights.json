@@ -286,5 +286,11 @@
         "webgl": false,
         "fps": 59,
         "slow": 0
+    },
+    "g9k-chip-garden-design": {
+        "kb": 450,
+        "webgl": true,
+        "fps": 15,
+        "slow": 51
     }
 }

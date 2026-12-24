@@ -87,6 +87,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-bridge-builder': { controls: ['touch', 'mouse', 'space'] },
     'g9k-orbit-launch': { controls: ['touch', 'mouse', 'arrows', 'space'] },
     'g9k-time-train': { controls: ['touch', 'mouse', 'arrows'] },
+    'g9k-chip-garden-design': { controls: ['touch', 'mouse', 'arrows', 'space'] },
 };
 
 /**

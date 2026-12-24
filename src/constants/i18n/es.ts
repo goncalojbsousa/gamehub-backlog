@@ -6796,6 +6796,8 @@ const es: Catalogue = {
         "Recibir apoyo para estudios en Launchpad, mediante un proveedor de pagos autorizado",
     "roadmap.item.5.0.0.features.8":
         "Game9K Plus opcional: salas más grandes, torneos, adornos. Aún sin fecha y sin pagar para ganar",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip diseña un jardín",
 };
 
 export default es;

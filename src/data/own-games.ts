@@ -64,7 +64,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
- * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
+ * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
+ * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -501,6 +502,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-chip-garden-design',
+        title: 'Chip thiết kế vườn',
+        url: '/g/chip-garden-design/index.html',
+        image: '/g/covers/chip-garden-design.png',
+        description: 'Xếp 19 loài cây có thật ở Việt Nam lên năm mảnh đất, xem vườn bằng bản vẽ và cảnh 3D, rồi cho mùa mưa, mùa khô, mùa nóng đi qua. Cây đúng chỗ thì xanh, có bóng mát, có ong bướm. Mỗi ngày một mảnh đất chung cho mọi người.',
+        searchEn: 'Garden design sandbox building game, 3D, plants, simulation.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -559,4 +569,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
+    'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
 };

@@ -57,6 +57,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-bridge-builder': 'Join wood, steel and cables within a budget so Chip can drive across the river. Pulled bars turn blue and pressed bars turn orange, so you see what to strengthen. 15 levels and a notebook of real bridges.',
     'g9k-orbit-launch': 'Turn the ship, set the power and launch with Chip. Swing past planets to borrow their gravity, as Voyager and Cassini did, and arrive on the least fuel. 24 missions, a new map every day, and a duel for two on one device.',
     'g9k-time-train': 'Chip drives the train and you put its wagons in order of time: 54 real dates from inventions, world history and the history of Viet Nam. One shared trip every day to compare scores, a long haul that gets harder as you go, or two players taking turns on one device.',
+    'g9k-chip-garden-design': 'Place 19 plant species that grow in Vietnam on five plots, see the garden as a plan and in 3D, then let the rainy, dry and hot seasons pass. Plants in the right spot stay green, give shade and bring bees. A shared plot every day.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */
