@@ -7,6 +7,8 @@
  * the server log for local testing; in production without a mailer, sending
  * fails and nobody can sign (the code is never shown on screen).
  */
+import { resendReady, resendSend } from '@/src/lib/mail/resend';
+
 export interface SignCodeMail {
     to: string;
     code: string;
@@ -31,16 +33,7 @@ export function signCodeText(m: SignCodeMail): { subject: string; text: string }
     };
 }
 
-const resendMailer: ExpertMailer = async (m) => {
-    const { subject, text } = signCodeText(m);
-    const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: process.env.EXPERT_MAIL_FROM, to: [m.to], subject, text }),
-        signal: AbortSignal.timeout(8000),
-    });
-    return res.ok;
-};
+const resendMailer: ExpertMailer = (m) => resendSend({ to: m.to, ...signCodeText(m) });
 
 const logMailer: ExpertMailer = async (m) => {
     console.info(`[expert] sign code for ${m.gameTitle} ${m.buildVersion}: ${m.code} (not sent: no mailer configured)`);
@@ -48,7 +41,7 @@ const logMailer: ExpertMailer = async (m) => {
 };
 
 function defaultMailer(): ExpertMailer | null {
-    if (process.env.RESEND_API_KEY && process.env.EXPERT_MAIL_FROM) return resendMailer;
+    if (resendReady()) return resendMailer;
     if (process.env.NODE_ENV !== 'production') return logMailer;
     return null;
 }

@@ -65,6 +65,7 @@ const APPROVED = new Set(
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
+    webhooks
     notebook coach saves
     wiki`.split(/\s+/).filter(Boolean),
 );
@@ -76,6 +77,7 @@ const EXCEPTIONS: Record<string, string> = {
     '9kcar': 'Game9K brand name of the car.',
     g: 'Folder of the own games, public/g/: one letter keeps the game addresses short.',
     g9k: 'Game9K brand prefix of own games and of public/g/g9k.js.',
+    resend: 'Resend, the mail service that calls /api/webhooks/resend; never shown to a visitor.',
     c: 'Short challenge link /c/<code>: one letter keeps the shared link short.',
     s: 'Short share link /s/<code>.',
     v: 'Internal cached list route /games/v/…, reached by a rewrite of /games?…, never shown in the address bar.',

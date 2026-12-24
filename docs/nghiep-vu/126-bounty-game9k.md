@@ -110,11 +110,11 @@ Phần này là **danh sách câu hỏi**, không phải kết luận. Cần ch�
 
 ## 7. Ba giai đoạn
 
-### Giai đoạn 1: báo lỗi bảo mật (PR này)
+### Giai đoạn 1: báo lỗi bảo mật (PR #429)
 
 - `public/.well-known/security.txt` theo [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116): Contact và Policy trỏ về `/security`, `Expires` 01/12/2027, `Preferred-Languages: vi, en`. File không chứa địa chỉ email nào.
 - Trang `/security` bằng 12 ngôn ngữ, link ở chân trang cạnh các trang pháp lý, có trong sitemap. Trang vẽ trên máy chủ, không có form, không gọi API hay dịch vụ ngoài.
-- Kênh nhận: hộp thư chung của trang (`admin@game9k.com`), đang dùng ở `/copyright`, `/about` và `/parents`. Ai không dùng email thì đăng nhập rồi nhắn qua `/feedback`, không ghi chi tiết lỗi.
+- Kênh nhận: hộp thư chung của trang (`admin@game9k.com`), đang dùng ở `/copyright`, `/about` và `/parents`. Ai không dùng email thì dùng form (xem bên dưới).
 - Trang nói rõ người dưới 18 không nhận tiền hay quà. Trang **chưa hứa huy hiệu "Thợ săn lỗi"**, vì huy hiệu chưa có trong hệ thống.
 - Test `tests/player/security-page.test.ts`. Test này sẽ **cố ý báo đỏ khi `security.txt` hết hạn**: đọc lại trang `/security`, rồi dời `Expires` thêm dưới một năm.
 - Mười bản dịch ngoài Việt và Anh do AI viết, **chưa có người bản ngữ đọc lại**.
@@ -127,20 +127,25 @@ Mở khi mục 8 đã có câu trả lời.
 
 - Thử với đọc bản dịch và mời tiến sĩ, theo dõi bằng bảng tính nội bộ, trả từng khoản bằng tay.
 - Huy hiệu "Thợ săn lỗi".
-- Form nhận báo cáo bảo mật, nếu email không còn đủ. **Đề xuất, chưa làm; cần một migration riêng:**
 
-| Bảng `SecurityReport` | Ý nghĩa |
-| --- | --- |
-| `id`, `createdAt` | Mã báo cáo và lúc nhận |
-| `userId` (trống được) | Người gửi, nếu đã đăng nhập |
-| `contact` (trống được) | Cách liên lạc do người gửi tự ghi |
-| `area`, `body` | Chỗ có lỗi; các bước và tác hại |
-| `status` | `NEW`, `CONFIRMED`, `FIXED`, `DUPLICATE`, `REJECTED` |
-| `severity` (trống được) | Mức độ do người duyệt xếp |
-| `creditName` (trống được) | Tên hoặc biệt danh được phép ghi công |
-| `closedAt` | Mốc để tự xoá nội dung sau thời hạn lưu |
+### Form báo lỗi trên `/security` (24/12/2026, chủ dự án duyệt)
 
-RLS bật, không cho đọc từ trình duyệt; chỉ API của admin đọc được. Giới hạn số lần gửi như Góp ý. Không lưu IP. Không có cột số tiền.
+Form thay cho bảng `SecurityReport` từng đề xuất ở đây: báo cáo đi thẳng qua email, **không lưu vào database** và không ghi nội dung vào log, nên không cần migration.
+
+- **Ô nhập:** mô tả lỗi (bắt buộc); các bước, địa chỉ trang hoặc API, email, tên ghi công (không bắt buộc). Không cần đăng nhập.
+- **Đường đi:** `POST /api/security-report` gửi qua Resend tới `SECURITY_REPORT_TO` (mặc định `admin@game9k.com`). Lỗi hoặc quá 8 giây thì gửi tới `SECURITY_REPORT_FALLBACK`. Cả hai lỗi thì trang giữ nguyên chữ đã viết và hiện địa chỉ email để người dùng tự gửi.
+- **Thư bị trả về muộn:** Resend gọi `POST /api/webhooks/resend`. Route kiểm chữ ký trước, rồi đọc lại thư từ Resend và gửi bản sao tới địa chỉ dự phòng. Nhận ba sự kiện: `email.bounced`, `email.failed` và `email.suppressed` (sau một lần bị trả hẳn, Resend ngừng gửi tới địa chỉ đó và chỉ báo `suppressed`).
+- **Chống bot:** ô bẫy ẩn; 5 báo cáo mỗi giờ cho một IP và 40 mỗi giờ cho cả máy chủ. Bộ đếm nằm trong bộ nhớ của từng máy chủ, nên là giới hạn tương đối. Ô bẫy có chữ thì trang báo chưa gửi được và hiện email, không giả vờ đã nhận: trình duyệt từng tự điền ô bẫy của người thật.
+- **Dữ liệu cá nhân:** Resend là bên xử lý nội dung báo cáo và giữ một bản theo chính sách của họ. Form và trang quyền riêng tư (bản Việt và Anh) đều nói rõ.
+
+| Biến môi trường | Bắt buộc | Khi thiếu |
+| --- | --- | --- |
+| `RESEND_API_KEY`, `EXPERT_MAIL_FROM` | Có | Form báo chưa gửi được và hiện email |
+| `SECURITY_REPORT_TO` | Không | Dùng `admin@game9k.com` |
+| `SECURITY_REPORT_FALLBACK` (bí mật) | Nên có | Không có lần gửi thứ hai |
+| `RESEND_WEBHOOK_SECRET` (bí mật) | Nên có | Route webhook trả 503 |
+
+Khoá Resend chỉ có quyền gửi thì không đọc lại được thư bị trả: khi đó địa chỉ dự phòng nhận mã thư để mở trong Resend. Không ghi giá trị của biến nào vào repo.
 
 ### Giai đoạn 3: đặt hàng game
 
@@ -154,12 +159,14 @@ Chỉ mở khi giai đoạn 2 đã trả xong ít nhất một khoản cho mỗi
 
 | # | Câu hỏi | Trả lời |
 | --- | --- | --- |
-| 1 | Kênh liên hệ: giữ `admin@game9k.com`, hay lập hộp thư riêng cho bảo mật? Hộp thư này có người đọc hằng ngày không? | … |
-| 2 | Mốc phản hồi ghi trên trang (5 ngày làm việc, 15 ngày làm việc, mỗi 30 ngày) và hạn công bố 90 ngày: giữ hay đổi? | … |
+| 1 | Kênh liên hệ | Giữ `admin@game9k.com`, đặt chuyển tiếp thư (24/12/2026) |
+| 2 | Mốc phản hồi ghi trên trang (5 ngày làm việc, 15 ngày làm việc, mỗi 30 ngày) và hạn công bố 90 ngày: giữ hay đổi? | Giữ (24/12/2026) |
 | 3 | Mức trần cho một báo cáo bảo mật, và ngân sách cả năm | … |
 | 4 | Mức cho một gói đọc bản dịch, một sổ tay kiểm chứng, một game đặt hàng | … |
 | 5 | Pháp nhân đứng ra trả tiền | … |
 | 6 | Duyệt câu bổ sung cho luật A2 ở mục 3 | … |
-| 7 | Nhờ luật sư đọc phần "Bảo vệ người báo lỗi" ở `/security` | … |
+| 7 | Nhờ luật sư đọc phần "Bảo vệ người báo lỗi" ở `/security` | Có, sau khi trang đã lên |
 
 Ảnh màn hình: [390×844](../design/screens/security-page/security-390x844.png) và [1440×900](../design/screens/security-page/security-1440x900.png).
+
+Ảnh khi có form: [390×844](../design/screens/security-page/security-form-390x844.png) và [1440×900](../design/screens/security-page/security-form-1440x900.png).
