@@ -83,6 +83,7 @@ Anyone who likes lining up a shot and trying again until it lands. Everything ha
     },
     gameIds: ['g9k-dau-phao-tuyet'],
     newsSlugs: ['snow-duel-guide'],
+    related: ['glossary/gravity', 'games/g9k-snow-plow', 'games/g9k-snow-maze'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

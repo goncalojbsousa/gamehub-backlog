@@ -83,6 +83,7 @@ Players from about age 10 who like stories from the past. You do not need to kno
     },
     gameIds: ['g9k-time-train'],
     newsSlugs: [],
+    related: ['games/g9k-earth-pin', 'studios/game9k', 'world/chip'],
     sources: [
         { title: 'March 20, 1800: Volta describes the Electric Battery. APS News', url: 'https://www.aps.org/apsnews/2006/03/this-month-in-physics-history', accessed: '2026-12-23' },
         { title: 'Library of Congress, Alexander Graham Bell Papers', url: 'https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/collection-highlights/', accessed: '2026-12-23' },

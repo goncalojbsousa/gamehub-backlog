@@ -88,6 +88,7 @@ People who like arranging things, trying them out and fixing them. The first cit
         },
     },
     gameIds: ['g9k-light-city'],
+    related: [],
     sources: [
         { title: 'Utility-scale batteries and pumped storage return about 80% of the electricity they store, U.S. EIA', url: 'https://www.eia.gov/todayinenergy/detail.php?id=46756', accessed: '2026-12-23' },
         { title: 'Renewable Power Generation Costs in 2024, IRENA', url: 'https://www.irena.org/Digital-Report/Renewable-Power-Generation-Costs-in-2024', accessed: '2026-12-23' },

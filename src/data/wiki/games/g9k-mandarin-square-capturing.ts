@@ -75,6 +75,7 @@ Children who can count and add, and parents or grandparents who played it when t
     },
     gameIds: ['g9k-o-an-quan'],
     newsSlugs: ['mandarin-square-capturing-guide'],
+    related: ['games/g9k-gomoku', 'games/g9k-chess-3d'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

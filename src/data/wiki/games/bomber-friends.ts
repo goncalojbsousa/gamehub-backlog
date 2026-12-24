@@ -26,7 +26,7 @@ Chìa khoá nằm trong một khối phá được. Phá khối còn rơi ra cá
 
 ## Dành cho ai
 
-Game hợp với người thích mê cung và thích tính trước vài bước. Hình vẽ hoạt hình, không máu me.
+Game hợp với người thích mê cung và thích tính trước vài bước. Hình vẽ hoạt hình, vui mắt.
 
 ## Câu hỏi thường gặp
 
@@ -56,7 +56,7 @@ The key is hidden in one of the breakable blocks. Blocks also drop icons that ma
 
 ## Who is it for?
 
-Players who like mazes and planning a few steps ahead. The style is cartoonish, with no gore.
+Players who like mazes and planning a few steps ahead. The style is bright and cartoonish.
 
 ## Common questions
 

@@ -77,6 +77,7 @@ The whole family, and especially children who are just learning to follow a beat
     },
     gameIds: ['g9k-music-hall'],
     newsSlugs: [],
+    related: ['games/g9k-winter-bells'],
     sources: [
         { title: 'Vietnam Discovery, Trống cơm', url: 'https://vietnamdiscovery.com/culture-arts/trong-com/', accessed: '2026-12-23' },
     ],

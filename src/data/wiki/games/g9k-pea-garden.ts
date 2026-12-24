@@ -81,6 +81,7 @@ Students of genetics, from those who have just met the word "allele" to those re
     },
     gameIds: ['g9k-pea-garden'],
     newsSlugs: ['pea-garden-guide'],
+    related: [],
     sources: [
         { title: 'Mendel 1866, English translation of his paper on plant hybrids (Iowa State University)', url: 'https://www.agron.iastate.edu/madan/files/2023/10/Mendels-Seminal-Paper-in-Plant-Hybridization.pdf', accessed: '2026-12-22' },
         { title: 'Mendel’s Experiments and the Laws of Probability, Biology, OpenStax', url: 'https://openstax.org/books/biology/pages/12-1-mendels-experiments-and-the-laws-of-probability', accessed: '2026-12-22' },

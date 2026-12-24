@@ -87,6 +87,7 @@ Players from about age 9 who enjoy trying again until it works. Two people on on
     },
     gameIds: ['g9k-orbit-launch'],
     newsSlugs: [],
+    related: ['space/moon', 'glossary/gravity'],
     sources: [
         { title: 'NASA, A Gravity Assist Primer', url: 'https://science.nasa.gov/learn/basics-of-space-flight/primer/', accessed: '2026-12-23' },
         { title: 'NASA, Mariner 10', url: 'https://science.nasa.gov/mission/mariner-10/', accessed: '2026-12-23' },

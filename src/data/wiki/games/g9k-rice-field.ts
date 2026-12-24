@@ -83,6 +83,7 @@ People who like growing things, anyone who grew up near rice fields, and those c
     },
     gameIds: ['g9k-rice-field'],
     newsSlugs: ['rice-field-guide'],
+    related: ['life/photosynthesis', 'games/g9k-leaf-cell'],
     sources: [
         { title: 'Every drop counts, Rice Today, IRRI', url: 'https://ricetoday.irri.org/every-drop-counts/', accessed: '2026-12-22' },
         { title: 'Nitrogen in plants, Cornell University, Certified Crop Adviser study resources', url: 'https://nrcca.cals.cornell.edu/nutrient/CA1/CA0104.php', accessed: '2026-12-22' },

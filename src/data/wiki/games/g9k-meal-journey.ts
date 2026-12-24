@@ -79,6 +79,7 @@ Children who ask where food goes, students learning about digestion, and fans of
     },
     gameIds: ['g9k-meal-journey'],
     newsSlugs: ['meal-journey-guide'],
+    related: [],
     sources: [
         { title: 'Your Digestive System & How it Works, NIDDK', url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works', accessed: '2026-12-22' },
         { title: 'Physiology, Bile Acids. StatPearls, NCBI Bookshelf', url: 'https://www.ncbi.nlm.nih.gov/books/NBK549765/', accessed: '2026-12-22' },

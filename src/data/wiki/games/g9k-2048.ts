@@ -71,6 +71,7 @@ People who like tidying things up and thinking a move or two ahead. There is no 
     },
     gameIds: ['g9k-2048'],
     newsSlugs: ['merge-2048-guide'],
+    related: ['games/g9k-mental-math', 'games/g9k-sudoku'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

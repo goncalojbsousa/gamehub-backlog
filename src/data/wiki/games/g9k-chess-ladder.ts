@@ -79,6 +79,7 @@ People who know how the pieces move and want a goal to work toward. If chess is 
     },
     gameIds: ['g9k-co-vua-thang-dau'],
     newsSlugs: ['chess-ladder-guide'],
+    related: ['games/g9k-chess-3d', 'games/g9k-gomoku'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

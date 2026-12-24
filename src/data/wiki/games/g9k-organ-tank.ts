@@ -87,6 +87,7 @@ Anyone who enjoys driving, guarding routes and thinking a few steps ahead. Two p
     },
     gameIds: ['g9k-organ-tank'],
     newsSlugs: ['organ-tank-guide'],
+    related: ['games/g9k-immune-team'],
     sources: [
         { title: 'OpenStax Microbiology, 24.1 Anatomy and Normal Microbiota of the Digestive System', url: 'https://openstax.org/books/microbiology/pages/24-1-anatomy-and-normal-microbiota-of-the-digestive-system', accessed: '2026-12-22' },
         { title: 'Tilley et al. (2015), Cilia Dysfunction in Lung Disease. Annual Review of Physiology', url: 'https://annualreviews.org/content/journals/10.1146/annurev-physiol-021014-071931', accessed: '2026-12-22' },

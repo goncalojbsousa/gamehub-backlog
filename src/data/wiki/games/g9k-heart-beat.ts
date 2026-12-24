@@ -83,6 +83,7 @@ People who like keeping a system running smoothly, and anyone who has wondered w
     },
     gameIds: ['g9k-heart-beat'],
     newsSlugs: ['heart-beat-guide'],
+    related: [],
     sources: [
         { title: 'Homeostatic Regulation of the Vascular System, Anatomy & Physiology 2e, Oregon State University', url: 'https://open.oregonstate.education/anatomy2e/chapter/homeostatic-regulation-vascular-system/', accessed: '2026-12-22' },
         { title: 'Pulse, MedlinePlus', url: 'https://medlineplus.gov/ency/article/003399.htm', accessed: '2026-12-22' },

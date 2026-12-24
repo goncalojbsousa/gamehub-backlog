@@ -81,6 +81,7 @@ Children who are learning to read can try the first levels with a grown-up. Maze
     },
     gameIds: ['g9k-me-cung-giang-sinh'],
     newsSlugs: ['snow-maze-guide'],
+    related: ['events/christmas-2026', 'games/g9k-snow-plow', 'games/g9k-winter-bells'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

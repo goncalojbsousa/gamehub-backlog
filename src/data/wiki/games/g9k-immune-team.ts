@@ -87,6 +87,7 @@ Players who like quick reactions and wonder what goes on inside the body. Two pe
     },
     gameIds: ['g9k-immune-team'],
     newsSlugs: ['immune-team-guide'],
+    related: [],
     sources: [
         { title: 'Brinkmann et al. (2004), Neutrophil extracellular traps kill bacteria. PubMed', url: 'https://pubmed.ncbi.nlm.nih.gov/15001782/', accessed: '2026-12-22' },
         { title: 'Microbiology (Kaiser), 13.2A: Opsonization. LibreTexts', url: 'https://bio.libretexts.org/Bookshelves/Microbiology/Microbiology_(Kaiser)/Unit_6:_Adaptive_Immunity/13:_Humoral_Immunity/13.2:_Ways_That_Antibodies_Help_to_Defend_the_Body/13.2A:_Opsonization', accessed: '2026-12-22' },

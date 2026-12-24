@@ -91,6 +91,7 @@ Players from about age 9, and families who like maps. When two people share one 
     },
     gameIds: ['g9k-earth-pin'],
     newsSlugs: [],
+    related: ['games/g9k-time-train'],
     sources: [
         { title: 'Natural Earth, public domain map data', url: 'https://www.naturalearthdata.com', accessed: '2026-12-23' },
         { title: 'Earth as a Temperature Controller: Part II. Penn State, METEO 3', url: 'https://courses.ems.psu.edu/meteo3/node/1968', accessed: '2026-12-23' },

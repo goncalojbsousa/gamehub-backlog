@@ -81,6 +81,7 @@ Anyone curious about life under a microscope who likes to watch things grow. The
     },
     gameIds: ['g9k-pond-drop'],
     newsSlugs: ['pond-drop-guide'],
+    related: [],
     sources: [
         { title: 'Groups of Protists, Biology 2e, OpenStax', url: 'https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists', accessed: '2026-12-22' },
         { title: 'Mutations are random, Understanding Evolution, UC Berkeley', url: 'https://evolution.berkeley.edu/mutations-are-random', accessed: '2026-12-22' },

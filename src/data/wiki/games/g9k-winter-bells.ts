@@ -75,6 +75,7 @@ With two players on one device, Chip has the left half of the bells and little Ä
     },
     gameIds: ['g9k-winter-bells'],
     newsSlugs: [],
+    related: ['events/christmas-2026', 'games/g9k-music-hall', 'games/g9k-snow-maze'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

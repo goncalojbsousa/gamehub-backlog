@@ -83,6 +83,7 @@ Beginners have the dots and the Easy level to start with. Experienced players ca
     },
     gameIds: ['g9k-co-vua-3d'],
     newsSlugs: ['chess-3d-guide'],
+    related: ['games/g9k-chess-ladder', 'games/g9k-gomoku'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

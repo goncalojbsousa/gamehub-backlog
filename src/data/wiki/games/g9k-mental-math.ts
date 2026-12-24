@@ -79,6 +79,7 @@ Solo play suits anyone who has started on times tables, and adults who want a wa
     },
     gameIds: ['g9k-tinh-nham'],
     newsSlugs: ['mental-math-guide'],
+    related: ['games/g9k-2048', 'games/g9k-sudoku'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

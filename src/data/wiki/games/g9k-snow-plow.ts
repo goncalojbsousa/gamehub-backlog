@@ -83,6 +83,7 @@ Anyone who likes driving and enjoys seeing a messy place turn tidy. Younger play
     },
     gameIds: ['g9k-xe-ui-tuyet'],
     newsSlugs: ['snow-plow-guide'],
+    related: ['world/chip', 'games/g9k-snow-duel', 'games/g9k-snow-maze'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

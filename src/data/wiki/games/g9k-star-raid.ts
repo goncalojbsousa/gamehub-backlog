@@ -73,6 +73,7 @@ People who enjoy quick reactions and bright colours. Shapes burst into light and
     },
     gameIds: ['g9k-ban-sao'],
     newsSlugs: ['star-raid-guide'],
+    related: ['games/g9k-orbit-launch', 'games/g9k-tower-stack'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

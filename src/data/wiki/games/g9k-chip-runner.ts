@@ -87,6 +87,7 @@ Anyone who likes running and jumping, and seeing six different places inside the
     },
     gameIds: ['g9k-chip-runner'],
     newsSlugs: ['chip-runner-guide'],
+    related: ['games/g9k-organ-tank'],
     sources: [
         { title: 'Human Anatomy Lab, 20.4: Small Intestine. LibreTexts', url: 'https://bio.libretexts.org/Bookshelves/Human_Biology/Human_Anatomy_Lab/20:__The_Digestive_System/20.04:_Small_Intestine', accessed: '2026-12-23' },
         { title: 'Human Anatomy (Lange et al.), 16.3: Erythrocytes. LibreTexts', url: 'https://med.libretexts.org/Bookshelves/Anatomy_and_Physiology/Human_Anatomy_(Lange_et_al.)/16%3A_Cardiovascular_System_-_Blood/16.03%3A_Erythrocytes', accessed: '2026-12-23' },

@@ -81,6 +81,7 @@ People who like line puzzles and time to think, since you can draw for as long a
     },
     gameIds: ['g9k-nerve-path'],
     newsSlugs: ['nerve-path-guide'],
+    related: ['games/g9k-heart-beat'],
     sources: [
         { title: 'Physiology, Withdrawal Response. StatPearls, NCBI Bookshelf', url: 'https://www.ncbi.nlm.nih.gov/books/NBK544292/', accessed: '2026-12-22' },
         { title: 'Conduction speed and myelin, Neuroscience, NCBI Bookshelf', url: 'https://www.ncbi.nlm.nih.gov/books/NBK10965', accessed: '2026-12-22' },

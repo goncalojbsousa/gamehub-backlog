@@ -85,6 +85,7 @@ Children who are starting English, from about age 5. A grown-up sitting beside t
     },
     gameIds: ['g9k-english-hunt'],
     newsSlugs: [],
+    related: ['games/g9k-earth-pin'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

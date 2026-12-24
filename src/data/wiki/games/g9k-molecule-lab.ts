@@ -81,6 +81,7 @@ Best for students starting chemistry in middle or secondary school. Adults who h
     },
     gameIds: ['g9k-molecule-lab'],
     newsSlugs: ['molecule-lab-guide'],
+    related: ['chemistry/water-molecule'],
     sources: [
         { title: 'Thermal decomposition of calcium carbonate, Royal Society of Chemistry', url: 'https://edu.rsc.org/experiment/thermal-decomposition-of-calcium-carbonate/704.article', accessed: '2026-12-22' },
         { title: 'pH and Water, U.S. Geological Survey', url: 'https://www.usgs.gov/water-science-school/science/ph-and-water', accessed: '2026-12-22' },

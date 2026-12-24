@@ -81,6 +81,7 @@ Best for upper secondary students of organic chemistry. Adults who wonder why on
     },
     gameIds: ['g9k-carbon-chain'],
     newsSlugs: ['carbon-chain-guide'],
+    related: ['games/g9k-molecule-lab'],
     sources: [
         { title: 'Foundations of Polymer Science: Hermann Staudinger, American Chemical Society', url: 'https://acs.org/education/whatischemistry/landmarks/staudingerpolymerscience.html', accessed: '2026-12-22' },
         { title: 'Dietary Polysaccharides. Colorado State University', url: 'https://vivo.colostate.edu/hbooks/pathphys/digestion/basics/polysac.html', accessed: '2026-12-22' },

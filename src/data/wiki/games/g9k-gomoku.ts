@@ -71,6 +71,7 @@ The rules take a minute, so children and grandparents can play together. Hard is
     },
     gameIds: ['g9k-co-caro'],
     newsSlugs: ['gomoku-guide'],
+    related: ['games/g9k-mandarin-square-capturing', 'games/g9k-chess-3d'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;
