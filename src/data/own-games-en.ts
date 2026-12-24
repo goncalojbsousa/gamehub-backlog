@@ -59,6 +59,7 @@ export const OWN_GAME_DESCRIPTIONS_EN: Readonly<Record<string, string>> = {
     'g9k-time-train': 'Chip drives the train and you put its wagons in order of time: 54 real dates from inventions, world history and the history of Viet Nam. One shared trip every day to compare scores, a long haul that gets harder as you go, or two players taking turns on one device.',
     'g9k-chip-family-tree-18': 'Hang the Vietnamese name of each generation on its lantern and light up the family tree with Chip, nine steps up and nine steps down. Learn how the North and the South say it. Six stages, then one long climb for a record.',
     'g9k-rice-breeder': 'Cross real rice varieties to get through floods, salt and drought in the Mekong Delta. Choose the parents, read the DNA of eight young plants, sow three fields and count the baskets over eight seasons. One shared set of fields every day.',
+    'g9k-chip-spot-the-mistake': 'Turn 3D models of ten real species and tap what is wrong: a spider with six legs, a whale with gills, a rooster with teeth. The model fixes itself and Chip tells you why, with a source. New mistakes every round.',
 };
 
 /** The game as a page in `locale` tells about it: an own game in English on `/en`, every other case as it is. */
