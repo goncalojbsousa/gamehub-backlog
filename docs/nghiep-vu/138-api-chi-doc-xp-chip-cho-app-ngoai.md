@@ -1,6 +1,6 @@
 # 138 · Connector Game9K cho Claude: chỉ đọc XP và Chip của người chơi
 
-Ngày: 24/12/2026. **Đã có mã và migration `20270201090000_mcp_connector`; migration chưa áp lên Supabase.** Tên tệp giữ từ bản đầu, khi việc này còn là một API REST. Các mục 1 tới 14 là bản thiết kế; chỗ nào bản làm thật khác thì [mục 16](#16-bản-đã-làm-và-chỗ-khác-thiết-kế) thắng.
+Ngày: 24/12/2026. **Đã có mã và migration `20270225090000_mcp_connector`; migration chưa áp lên Supabase.** Tên tệp giữ từ bản đầu, khi việc này còn là một API REST. Các mục 1 tới 14 là bản thiết kế; chỗ nào bản làm thật khác thì [mục 16](#16-bản-đã-làm-và-chỗ-khác-thiết-kế) thắng.
 
 **Đã quyết (chủ dự án, 24/12/2026, phiên điều phối chuyển lời)**
 
@@ -10,7 +10,7 @@ Ngày: 24/12/2026. **Đã có mã và migration `20270201090000_mcp_connector`; 
 - Nguyên văn, cùng ngày: "Duyệt làm connector". Địa chỉ `/api/mcp`, kết nối sống 180 ngày, 200 lần đọc mỗi ngày, chưa làm ảnh PNG của Chip.
 - **Chưa mở cho người chơi khác** khi luật sư chưa đọc điều khoản và quyền riêng tư (mục 11). Trong lúc chờ, chỉ tài khoản admin nối được; người khác thấy "Sắp mở".
 
-**Chờ duyệt:** migration ở `prisma/migrations/20270201090000_mcp_connector/migration.sql`.
+**Chờ duyệt:** migration ở `prisma/migrations/20270225090000_mcp_connector/migration.sql`.
 
 **Ý chính:** app ngoài là một widget màn hình chính của Claude trên Android, tên "Gom XP Game9K". Widget của Claude đọc dữ liệu riêng của người dùng qua **connector**, nên Game9K cần một **máy chủ MCP từ xa, chỉ đọc**. Người chơi thêm connector vào Claude, đăng nhập Game9K, bấm đồng ý. Từ đó Claude và widget đọc được XP hôm nay, cấp bậc và đồ Chip đang mặc. Ngắt lúc nào cũng được, một chạm.
 
