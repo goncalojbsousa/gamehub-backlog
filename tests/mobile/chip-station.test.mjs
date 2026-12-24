@@ -436,7 +436,8 @@ for (const engine of ENGINES) {
                 await page.route('**/api/journey', (r) => r.abort());
                 await page.reload({ waitUntil: 'load' });
                 await page.getByRole('button', { name: 'Thử lại' }).waitFor({ timeout: 15_000 });
-                assert.match(await count(page), /^2\/10/);
+                // The button comes with the failed answers; what this device saw mended is read from IndexedDB, maybe a moment later.
+                await page.getByTestId('station-count').filter({ hasText: /^\s*2\/10/ }).waitFor({ timeout: 10_000 });
                 assert.deepEqual(uncaught(errors), []);
             } finally {
                 await page.close();
