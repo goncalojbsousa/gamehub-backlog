@@ -1,6 +1,6 @@
 /** Chip Phóng Tàu · the map on screen, the hands, the pages and the rounds. Rules: core.js. Pictures: art.js. Words: text.js, notes.js. */
 // The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): back to the mission and the aim they left.
-G9K.load({ progress: OrbitCore.reached }).then(function (saved) {
+G9K.load({ progress: OrbitCore.reached, round: ['now'], show: OrbitCore.label }).then(function (saved) {
     'use strict';
     var C = OrbitCore, A = OrbitArt, X = OrbitText, S = OrbitSound, N = GameNotes, L = OrbitLevels, D = OrbitDaily;
     var $ = function (id) { return document.getElementById(id); }, tx = function (p) { return T(p[0], p[1]); }, ui = function (k) { return tx(X.UI[k]); };

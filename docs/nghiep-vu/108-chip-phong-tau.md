@@ -81,7 +81,7 @@ Người chơi đọc được các điểm này trong game: Sổ bay, thẻ "Ga
 
 ## 6. Lưu tiến trình
 
-Theo [tài liệu 100](100-ban-luu-toan-cuc.md): `G9K.load`, `G9K.save`. Một đối tượng JSON dưới 3 KB: `{ v, best: { mã chuyến: { used, stars } }, record, pages, plays, day, now }`. Vào lại là đúng chuyến đang bay dở, đúng góc và lực. `progress` là tổng số sao cao nhất từng có. "Chơi lại từ đầu" ở trang 24 chuyến bay, có hỏi lại, giữ các trang sổ và mở lại được bản trước.
+Theo [tài liệu 100](100-ban-luu-toan-cuc.md): `G9K.load`, `G9K.save`. Một đối tượng JSON dưới 3 KB: `{ v, best: { mã chuyến: { used, stars } }, record, pages, plays, day, now }`. Vào lại là đúng chuyến đang bay dở, đúng góc và lực. `progress` là tổng số sao cao nhất từng có. Vào từ lời thách hoặc thẻ thử thách ngày thì chuyến đang dở (`now`) được cất lại; "Đang chơi dở" ghi chuyến kế tiếp và số sao. "Chơi lại từ đầu" ở trang 24 chuyến bay, có hỏi lại, giữ các trang sổ và mở lại được bản trước.
 
 ## 7. Kỹ thuật
 
