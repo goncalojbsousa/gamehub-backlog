@@ -66,7 +66,8 @@ const APPROVED = new Set(
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
-    notebook coach saves`.split(/\s+/).filter(Boolean),
+    notebook coach saves
+    wiki`.split(/\s+/).filter(Boolean),
 );
 
 /** Words or whole segments that are not plain English, each with why it may stay. */

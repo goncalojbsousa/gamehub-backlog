@@ -6780,6 +6780,10 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "nav.wiki":
+        "Game9K Wiki",
+    "wiki.readOn":
+        "Wikiで読む",
     "roadmap.datesNote":
         "日付は目標であり、約束ではありません。まだないものには「近日公開」と記しています。",
     "roadmap.lineLive":

@@ -6780,6 +6780,10 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "nav.wiki":
+        "ويكي Game9K",
+    "wiki.readOn":
+        "اقرأ في الويكي",
     "roadmap.datesNote":
         "التواريخ أهداف وليست وعودًا. وما لم يتوفر بعد يحمل علامة «قريبًا».",
     "roadmap.lineLive":

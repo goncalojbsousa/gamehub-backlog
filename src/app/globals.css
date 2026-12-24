@@ -742,3 +742,9 @@ img[alt=""][data-broken] {
 html[data-fit='light'] .fit-grid > li:not([data-fit]) {
     order: 1;
 }
+
+/* Wiki: the "Chip giải thích" sheet slides up on a phone (src/components/wiki/term-card.tsx). */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .wiki-term-card { animation: wiki-sheet-up 180ms ease-out; }
+}
+@keyframes wiki-sheet-up { from { transform: translateY(100%); } }
