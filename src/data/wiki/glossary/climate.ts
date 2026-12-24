@@ -30,5 +30,6 @@ Da Lat may be hot today: that is weather. Da Lat is mild all year round: that is
     sources: [
         { title: 'NOAA NCEI: What’s the Difference Between Weather and Climate?', url: 'https://www.ncei.noaa.gov/news/weather-vs-climate', accessed: '2026-12-24' },
     ],
+    commonTitle: ['en'],
     updated: '2026-12-24',
 } satisfies WikiPage;
