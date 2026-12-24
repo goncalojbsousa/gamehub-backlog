@@ -2046,7 +2046,7 @@ const ru: Catalogue = {
     "quality.trial":
         "На пробе",
     "quality.liked":
-        "Понравилась {p}% игроков, голосов на GamePix: {n}.",
+        "Понравилась {p}% игроков, голосов: {n}.",
     "quality.likedBody":
         "Выбрана из более чем 20 000 игр по реальным голосам игроков, затем проверены название, описание и обложка. После 200 сессий на Game9K за 28 дней игра получает и собственную оценку Q от Game9K.",
     "quality.badgeLabel":
@@ -6786,6 +6786,8 @@ const ru: Catalogue = {
         "Chip: космический старт",
     "owngame.g9k-time-train.title":
         "Поезд времени",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip ищет ошибку",
     "nav.wiki":
         "Вики Game9K",
     "wiki.readOn":

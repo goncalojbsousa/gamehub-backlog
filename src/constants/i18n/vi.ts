@@ -2048,7 +2048,7 @@ const vi = {
     "quality.trial":
         "Đang thử",
     "quality.liked":
-        "{p}% người chơi thích, trong {n} lượt chấm trên GamePix.",
+        "{p}% người chơi thích, trong {n} lượt chấm.",
     "quality.likedBody":
         "Game được chọn từ hơn 20.000 game theo lượt chấm thật của người chơi, rồi được xem lại tên, mô tả và bìa. Khi đủ 200 lượt mở trong 28 ngày tại Game9K, game có thêm điểm Q của riêng Game9K.",
     "quality.badgeLabel":
@@ -6788,6 +6788,8 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip soi chỗ sai",
     "nav.wiki":
         "Wiki Game9K",
     "wiki.readOn":

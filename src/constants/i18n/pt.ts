@@ -2046,7 +2046,7 @@ const pt: Catalogue = {
     "quality.trial":
         "Em teste",
     "quality.liked":
-        "{p}% dos jogadores gostaram, em {n} votos no GamePix.",
+        "{p}% dos jogadores gostaram, em {n} votos.",
     "quality.likedBody":
         "Escolhido entre mais de 20 mil jogos pelos votos reais dos jogadores, depois conferido por título, descrição e capa. Com 200 sessões no Game9K em 28 dias, recebe também a nota Q do próprio Game9K.",
     "quality.badgeLabel":
@@ -6786,6 +6786,8 @@ const pt: Catalogue = {
         "Chip, o lançamento espacial",
     "owngame.g9k-time-train.title":
         "O trem do tempo",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip encontra o erro",
     "nav.wiki":
         "Wiki do Game9K",
     "wiki.readOn":

@@ -2046,7 +2046,7 @@ const en: Catalogue = {
     "quality.trial":
         "On trial",
     "quality.liked":
-        "{p}% of players liked it, out of {n} votes on GamePix.",
+        "{p}% of players liked it, out of {n} votes.",
     "quality.likedBody":
         "Chosen from more than 20,000 games by real player votes, then checked again by title, description and cover. After 200 sessions on Game9K in 28 days it also gets Game9K's own Q score.",
     "quality.badgeLabel":
@@ -6786,6 +6786,8 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip Spots the Mistake",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":

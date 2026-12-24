@@ -26,7 +26,7 @@ In early January Earth is closest to the Sun, yet Hanoi is cold, because the nor
 `,
         },
     },
-    related: ['glossary/orbit', 'glossary/astronomical-unit', 'glossary/opposition'],
+    related: ['space/perihelion', 'space/seasons', 'glossary/orbit', 'glossary/astronomical-unit', 'glossary/opposition'],
     sources: [
         { title: 'NASA StarChild: When is Earth closest to the Sun?', url: 'https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question53.html', accessed: '2026-12-24' },
         { title: 'NASA APOD: Welcome to Perihelion', url: 'https://apod.nasa.gov/apod/ap250104.html', accessed: '2026-12-24' },

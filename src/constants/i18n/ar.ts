@@ -2046,7 +2046,7 @@ const ar: Catalogue = {
     "quality.trial":
         "قيد التجربة",
     "quality.liked":
-        "أعجبت {p}% من اللاعبين، من أصل {n} صوتًا على GamePix.",
+        "أعجبت {p}% من اللاعبين، من أصل {n} صوتًا.",
     "quality.likedBody":
         "اختيرت من أكثر من 20,000 لعبة حسب أصوات اللاعبين الحقيقية، ثم روجع الاسم والوصف والغلاف. بعد 200 جلسة على Game9K خلال 28 يومًا تحصل أيضًا على درجة Q الخاصة بـ Game9K.",
     "quality.badgeLabel":
@@ -6786,6 +6786,8 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip يكتشف الخطأ",
     "nav.wiki":
         "ويكي Game9K",
     "wiki.readOn":

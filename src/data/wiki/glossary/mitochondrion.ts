@@ -28,7 +28,7 @@ Heart muscle cells beat day and night and need a lot of energy, so they are pack
         },
     },
     gameIds: ['g9k-leaf-cell'],
-    related: ['glossary/cell', 'glossary/chloroplast', 'glossary/red-blood-cell'],
+    related: ['life/mitochondrion', 'glossary/cell', 'glossary/chloroplast', 'glossary/red-blood-cell'],
     newsSlugs: ['leaf-cell-guide'],
     sources: [
         { title: 'NHGRI Talking Glossary: Mitochondria', url: 'https://www.genome.gov/genetics-glossary/Mitochondria', accessed: '2026-12-24' },
