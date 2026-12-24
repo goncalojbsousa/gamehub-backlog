@@ -5,7 +5,7 @@
  * (own games: their documents; the others: title and publisher's description, read on 23/12/2026).
  * Studio games whose curation says MATH join "math" by themselves (src/lib/shelves/education.ts).
  */
-export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'physics', 'math', 'music', 'language', 'geography'] as const;
+export const EDU_SUBJECTS = ['health', 'chemistry', 'biology', 'physics', 'math', 'music', 'language', 'geography', 'computing'] as const;
 export type EduSubject = (typeof EDU_SUBJECTS)[number];
 
 export const isEduSubject = (value: string): value is EduSubject => (EDU_SUBJECTS as readonly string[]).includes(value);
@@ -28,6 +28,8 @@ export const EDUCATION_GAMES: Readonly<Record<EduSubject, readonly string[]>> = 
     language: ['g9k-english-hunt', 'my-100-first-words', 'picturewords', 'bee-english'],
     // Real places, climates and animals on a world map (doc 106); flags of countries.
     geography: ['g9k-earth-pin', 'kobadoo-flags', 'flags-maniac'],
+    // Writing programs, and how a computer finds the shortest way (the notebook of the river game).
+    computing: ['g9k-command-car', 'g9k-river-detective'],
 };
 
 /** Astronomy has one game so far, and a subject needs two: its chip opens that game, which stands with physics on the shelf (docs/nghiep-vu/108-chip-phong-tau.md). */

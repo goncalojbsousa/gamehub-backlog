@@ -45,7 +45,7 @@
     }
     function stars(first, n) { return first >= n - 1 ? 3 : first >= n * 0.6 ? 2 : 1; }
 
-    /** One small object holds everything, ready for Game9K's save when it comes. */
+    /** One small object holds everything Game9K keeps for the player; whatever comes back is checked here. */
     function clean(raw) {
         var s = { v: 1, stars: {}, met: {}, tips: {}, ears: false, day: 0, dayBest: 0 }, o = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
         D.SCENES.forEach(function (c) { var a = o.stars && o.stars[c.id]; s.stars[c.id] = [0, 1, 2].map(function (i) { var n = Array.isArray(a) ? a[i] : 0; return n === 1 || n === 2 || n === 3 ? n : 0; }); });
@@ -54,6 +54,10 @@
         s.ears = o.ears === true; if (o.day > 0 && isFinite(o.day)) { s.day = Math.floor(o.day); s.dayBest = o.dayBest > 0 && isFinite(o.dayBest) ? Math.floor(o.dayBest) : 0; }
         return s;
     }
+    /** How far the player is, for Game9K's saves: all stars of all pictures. */
+    function reached(raw) { var s = clean(raw); return D.SCENES.reduce(function (n, c) { return n + s.stars[c.id][0] + s.stars[c.id][1] + s.stars[c.id][2]; }, 0); }
+    /** Starting over: the stars go, the word book, the tips and today's best stay. */
+    function again(state) { var s = clean(state); D.SCENES.forEach(function (c) { s.stars[c.id] = [0, 0, 0]; }); return s; }
     function isOpen(state, id, stage) { return stage === 0 || state.stars[id][stage - 1] > 0; }
     /** Where the big button leads: the first stage without a star, picture by picture; all done, the one with fewest stars. */
     function next(state, id) {
@@ -63,6 +67,6 @@
     }
     /** Which half of a picture's words is complete: the pages 'words-kitchen-1', 'words-kitchen-2' of the study notebook. */
     function halves(scene) { var m = Math.ceil(scene.words.length / 2); return [scene.words.slice(0, m), scene.words.slice(m)]; }
-    var api = { TASKS: TASKS, DAILY: DAILY, STAGES: STAGES, random: random, named: named, task: task, wordAt: wordAt, arrange: arrange, round: round, daily: daily, dayOf: dayOf, points: points, stars: stars, clean: clean, isOpen: isOpen, next: next, halves: halves };
+    var api = { TASKS: TASKS, DAILY: DAILY, STAGES: STAGES, random: random, named: named, task: task, wordAt: wordAt, arrange: arrange, round: round, daily: daily, dayOf: dayOf, points: points, stars: stars, clean: clean, reached: reached, again: again, isOpen: isOpen, next: next, halves: halves };
     if (node) module.exports = api; else root.HuntCore = api;
 })(this);

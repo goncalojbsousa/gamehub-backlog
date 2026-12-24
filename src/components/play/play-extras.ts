@@ -77,6 +77,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-cell-patrol': { controls: ['touch', 'mouse', 'wasd', 'arrows', 'space'] },
     'g9k-river-detective': { controls: ['touch', 'mouse', 'space'] },
     'g9k-chip-runner': { controls: ['wasd', 'arrows', 'space', 'touch'] },
+    'g9k-command-car': { controls: ['touch', 'mouse', 'arrows', 'space'] },
     'g9k-fair-slice': { controls: ['touch', 'mouse', 'arrows', 'space'] },
     'g9k-animal-guess': { controls: ['touch', 'mouse'] },
     'g9k-music-hall': { controls: ['touch', 'mouse', 'arrows'] },

@@ -6726,6 +6726,10 @@ const ko: Catalogue = {
         "Chip은 Game9K의 여우 길잡이예요. 부모님도 안심하세요:\n• Chip은 만화 캐릭터이고 실제 사람이 아니며, 개인 메시지를 보내지 않아요.\n• 18세 미만과 로그인하지 않은 손님은 준비된 질문으로만 Chip에게 게임에 대해 물어봐요. 게임 찾기에 입력한 글은 Game9K 서버에서만 읽고 외부로 보내지 않아요.\n• 사람들 사이의 채팅이나 개인 메시지는 없어요.\n• 카드 게임, 도박, 확률형 상자가 없어요. 18세 미만이라고 알린 경우 게임당 최대 60분, 하루 최대 180분이에요.\n오늘의 글: {title} – {link}",
     "news.intro.7":
         "{game}: {line} 누르면 바로 플레이 👉 {link}",
+    "owngame.g9k-command-car.title":
+        "Chip의 명령 블록",
+    "edu.subject.computing":
+        "정보",
     "finder.say.subject.physics":
         "물리",
     "finder.say.subject.chemistry":

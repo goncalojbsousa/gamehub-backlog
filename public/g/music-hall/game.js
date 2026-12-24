@@ -1,8 +1,9 @@
 /** Chip Hoà Nhạc · the stage, the clock, the band and the pages (docs/nghiep-vu/107-chip-hoa-nhac.md). Rules are in core.js, sound in synth.js, pictures in art.js. */
-(function () {
+// The player's save comes first (G9K.load, docs/nghiep-vu/100-ban-luu-toan-cuc.md): their stars and songs, on any machine.
+G9K.load({ old: 'g9k_music_hall_v1', progress: HallCore.reached }).then(function (saved) {
     'use strict';
-    var C = HallCore, S = HallSongs.STAGES, X = HallText, N = GameNotes, A = HallArt, IDS = S.map(function (s) { return s.id; }), KEY = 'g9k_music_hall_v1', snd = new HallSynth.Player();
-    var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches), vi = document.documentElement.lang === 'vi', memory = null;
+    var C = HallCore, S = HallSongs.STAGES, X = HallText, N = GameNotes, A = HallArt, IDS = S.map(function (s) { return s.id; }), LAG = 'g9k_music_hall_lag', snd = new HallSynth.Player();
+    var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches), vi = document.documentElement.lang === 'vi';
     function $(id) { return document.getElementById(id); }
     function tx(p, o) { return T(p[0], p[1]).replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; }
@@ -14,13 +15,17 @@
     var CHIP = picture('chip.svg'), FAMILY = [[picture('../river-detective/sister.svg'), '#8b5cf6'], [picture('../river-detective/brother.svg'), '#14b8a6'], [picture('../river-detective/mother.svg'), '#ef4444'], [picture('../river-detective/father.svg'), '#d97706']];
 
     // ─── What this device remembers: one small object ───
-    var kept = C.load(read(), IDS);
-    function read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return memory; } }
-    function save() { memory = kept; try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* private mode: kept until the page closes */ } }
+    var kept = C.load(saved, IDS), lagSet = readLag();
+    function save() { G9K.save(kept); }
+    /** Measured on this device; a delay kept inside an older save of this same device still counts. */
+    function readLag() { try { var own = localStorage.getItem(LAG); return own !== null ? C.lagFrom(JSON.parse(own)) : C.lagFrom((JSON.parse(localStorage.getItem('g9k_music_hall_v1')) || {}).lag); } catch (e) { return null; } }
+    function keepLag(x) { lagSet = x; try { localStorage.setItem(LAG, JSON.stringify(x)); } catch (e) { /* private mode: until the page closes */ } }
     function learn(id) { if (kept.met.indexOf(id) < 0) { kept.met.push(id); save(); } if (window.G9K && G9K.learn) G9K.learn(id); }
-    var coach = window.ChipCoach ? ChipCoach({ game: 'music-hall', notes: N.tips, slot: null, onBook: function (id) { book(2, id); } }) : null;
+    // Pages opened before Game9K had a shared notebook go there too; it keeps each one once.
+    if (window.G9K && G9K.learn) kept.met.forEach(function (id) { if (N.tips[id] || N.found[id]) G9K.learn(id); });
+    var perch = { game: 'music-hall', notes: N.tips, slot: null, onBook: function (id) { book(2, id); } }, coach = window.ChipCoach ? ChipCoach(perch) : null;
     /** Seconds the sound comes late. Without sound there is nothing to make up for. */
-    function lag() { return FX.soundOn() && snd.on() ? kept.lag === null ? snd.lag() : kept.lag : 0; }
+    function lag() { return FX.soundOn() && snd.on() ? lagSet === null ? snd.lag() : lagSet : 0; }
 
     // ─── Where things are ───
     var field = $('field'), back = $('back'), deck = $('stage'), view = $('view'), c = view.getContext('2d'), G = null, backKey = '', discs = {}, g = null, raf = 0, last = 0, bits = [], scene = -1, pick = 'play', sharp = 1, slow = 0, count = 0, turn = 0;
@@ -87,7 +92,7 @@
 
     // ─── Tapping ───
     function press(lane, at, id) {
-        if (!g || g.phase !== 'run' || g.mode === 'demo') return; var t = at - g.t0 - g.lag, r = C.press(g.r, lane, t); if (g.r.L.any && r && r.note) lane = r.note.lane; g.hit[lane] = 1; if (id !== undefined) g.finger[id] = lane;
+        if (!g || g.phase !== 'run' || g.mode === 'demo') return; var t = at - g.t0 - g.lag, r = C.press(g.r, lane, t, id); if (g.r.L.any && r && r.note) lane = r.note.lane; g.hit[lane] = 1; if (typeof id === 'number') g.finger[id] = lane;
         if (!r) return; var x = laneX(lane), y = G.hit; if (r.wrong) { say(x, y - 54, tx(g.stage.inst === 'drum' ? X.HEAD : X.WRONG), '#ffd9c9', 15); return; }
         strike(r, lane);
     }
@@ -97,19 +102,19 @@
         spark(x, y, A.LANE[lane][0], full ? 13 : 6, full); if (g.mode !== 'demo') { say(x, y - 58, tx(full ? X.FULL : g.level && Math.abs(r.off) > 0.02 ? r.off < 0 ? X.EARLY : X.LATE : X.NEAR), full ? '#ffe58a' : '#fff6e3', full ? 19 : 16); if (navigator.vibrate && !FX.soundOn()) try { navigator.vibrate(12); } catch (e) { /* not allowed */ } }
         hud();
     }
-    function lift(lane, at) { if (!g || !g.r.held[lane] || g.phase !== 'run') return; var r = C.release(g.r, lane, at - g.t0 - g.lag); if (r && r.early) { snd.stop(g.sound[lane], 0.12); say(laneX(lane), G.hit - 58, tx(['Giữ lâu hơn nhé', 'Hold a bit longer']), '#ffd9c9', 15); } hud(); }
+    function lift(lane, at, id) { if (!g || !g.r.held[lane] || g.phase !== 'run') return; var r = C.release(g.r, lane, at - g.t0 - g.lag, id); if (r && r.early) { snd.stop(g.sound[lane], 0.12); say(laneX(lane), G.hit - 58, tx(['Giữ lâu hơn nhé', 'Hold a bit longer']), '#ffd9c9', 15); } hud(); }
     function laneAt(x, y) { var half = G.w / 2; if (y > G.top && y < G.hit) half *= (y - G.far) / (G.hit - G.far); return clamp(Math.floor((x - G.x + half) / (half * 2) * g.ch.lanes), 0, g.ch.lanes - 1); }
     function when(e) { var t = e.timeStamp / 1000, n = now(); return t > n - 0.25 && t <= n ? t : n; }
     field.addEventListener('pointerdown', function (e) { snd.wake(); if (!g || e.button > 0 || e.target.closest('button')) return; e.preventDefault(); var b = field.getBoundingClientRect(); try { field.setPointerCapture(e.pointerId); } catch (x) { /* gone already */ } press(laneAt(e.clientX - b.left, e.clientY - b.top), when(e), e.pointerId); });
-    function up(e) { if (!g || g.finger[e.pointerId] === undefined) return; var l = g.finger[e.pointerId]; delete g.finger[e.pointerId]; lift(l, when(e)); }
+    function up(e) { if (!g || g.finger[e.pointerId] === undefined) return; var l = g.finger[e.pointerId]; delete g.finger[e.pointerId]; lift(l, when(e), e.pointerId); }
     field.addEventListener('pointerup', up); field.addEventListener('pointercancel', up); field.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     var KEYS = { 2: [['KeyF', 'KeyD', 'Digit1', 'ArrowLeft'], ['KeyJ', 'KeyK', 'Digit2', 'ArrowRight']], 3: [['KeyF', 'KeyD', 'Digit1', 'ArrowLeft'], ['KeyJ', 'Space', 'Digit2', 'ArrowDown'], ['KeyK', 'Digit3', 'ArrowRight']], 4: [['KeyD', 'Digit1', 'ArrowLeft'], ['KeyF', 'Digit2', 'ArrowDown'], ['KeyJ', 'Digit3', 'ArrowUp'], ['KeyK', 'Digit4', 'ArrowRight']] }, CAP = { 2: 'FJ', 3: 'FJK', 4: 'DFJK' };
     function laneOf(code) { var list = KEYS[g.ch.lanes]; for (var i = 0; i < list.length; i++) if (list[i].indexOf(code) >= 0) return i; return g.r.L.any && (code === 'Space' || code === 'Enter') ? 0 : -1; }
     addEventListener('keydown', function (e) {
         if (e.code === 'Escape' || e.code === 'KeyP') { if (g && $('veil').hidden) pause(); else if (g && g.phase === 'wait') carryOn(); else if (!g && !$('veil').classList.contains('home')) home(); return; }
-        if (!g || !$('veil').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target && e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return; var l = laneOf(e.code); if (l < 0) return; e.preventDefault(); snd.wake(); g.key[e.code] = l; press(l, when(e));
+        if (!g || !$('veil').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target && e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return; var l = laneOf(e.code); if (l < 0) return; e.preventDefault(); snd.wake(); g.key[e.code] = l; press(l, when(e), e.code);
     });
-    addEventListener('keyup', function (e) { if (g && g.key[e.code] !== undefined) { var l = g.key[e.code]; delete g.key[e.code]; lift(l, when(e)); } });
+    addEventListener('keyup', function (e) { if (g && g.key[e.code] !== undefined) { var l = g.key[e.code]; delete g.key[e.code]; lift(l, when(e), e.code); } });
 
     // ─── Sparks and small words ───
     function spark(x, y, col, n, big) { if (still) return; for (var i = 0; i < n; i++) { var a = -Math.PI * Math.random(), v = 90 + Math.random() * (big ? 260 : 130); bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 1.1, life: 0.4 + Math.random() * 0.35, max: 0.75, col: i % 3 ? col : '#fff0b8', r: 2 + Math.random() * 3.4, star: i % 4 === 0 }); } if (bits.length > 160) bits.splice(0, bits.length - 160); }
@@ -188,7 +193,7 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) { if (g && g.phase === 'run') pause(); snd.sleep(); } else wind(); });
 
     // ─── Pages ───
-    function close() { var v = $('veil'); v.hidden = true; v.textContent = ''; v.className = 'veil'; v.removeAttribute('role'); if (lagTimer) { clearInterval(lagTimer); lagTimer = 0; } }
+    function close() { if (coach) coach.hide(); var v = $('veil'); v.hidden = true; v.textContent = ''; v.className = 'veil'; v.removeAttribute('role'); if (lagTimer) { clearInterval(lagTimer); lagTimer = 0; } }
     function sheet(title, cls) { close(); var v = $('veil'), s = el('div', 'sheet' + (cls ? ' ' + cls : '')); s.tabIndex = -1; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); if (title) { v.setAttribute('aria-label', title); } put(v, s); v.hidden = false; setTimeout(function () { if (s.isConnected) s.focus({ preventScroll: true }); }, 30); return s; }
     function head(s, title, back) { var b = button('round', undefined, back, tx(X.CLOSE)); b.appendChild(icon('close')); put(s, put(el('div', 'head'), el('h1', '', title), b)); }
     function canvas(w, h, paint, cls) { var k = el('canvas', cls), d = Math.min(2, window.devicePixelRatio || 1); k.width = w * d; k.height = h * d; k.setAttribute('aria-hidden', 'true'); var x = k.getContext('2d'); x.scale(d, d); paint(x, w, h); return k; }
@@ -226,10 +231,11 @@
             var nums = el('div', 'nums'); [['full', r.full], ['near', r.near], ['miss', r.miss], ['best', r.best]].forEach(function (p) { put(nums, put(el('div'), el('b', '', String(p[1])), document.createTextNode(tx(X.COUNT[p[0]])))); }); put(s, nums);
         } else { put(s, el('h1', '', tx(X.DUO_DONE, { n: Math.round((r.side[0][0] + r.side[1][0]) / r.ch.notes.length * 100) }))); var two = el('div', 'nums'); two.style.gridTemplateColumns = '1fr 1fr'; [X.DUO1, X.DUO2].forEach(function (w, k) { put(two, put(el('div'), el('b', '', r.side[k][0] + '/' + r.side[k][1]), document.createTextNode(tx(w)))); }); put(s, two); }
         var kind = q.mode === 'play' ? C.advice(r) : '', box = el('div'); put(s, box);
-        if (kind) {
-            var tip = N.TIP[kind], spoke = false; if (coach && coach.on()) { coach.slot = box; var hint = { note: tip, say: function () { return tx(X.SAY[kind]); } }; spoke = coach.miss(kind, hint) || coach.miss(kind, hint); }
-            if (!spoke && !(coach && !coach.on())) { var pic = el('span'); put(box, put(el('div', 'tip'), pic, el('p', '', tx(X.SAY[kind])))); Chip(function () { return pic.isConnected; }, 'loading', pic); } learn(tip);
-        } else if (q.mode === 'play') Chip(function () { return box.isConnected; }, 'result', { el: box, score: q.pts, best: q.before || null, isRecord: q.record, won: q.stars > 0, say: function () { return tx(X.CHEER[q.stars]); } });
+        var spoke = false; if (kind) {
+            // Chip speaks once, after the song, never while playing. Closed by hand or switched off, Chip stays quiet about it.
+            learn(N.TIP[kind]); if (coach) { perch.slot = box; var hint = { note: N.TIP[kind], say: function () { return tx(X.SAY[kind]); } }; spoke = coach.miss(kind, hint) || coach.miss(kind, hint); }
+        } else if (coach) coach.good();
+        if (!spoke && q.mode === 'play') Chip(function () { return box.isConnected; }, 'result', { el: box, score: q.pts, best: q.before || null, isRecord: q.record, won: q.stars > 0, say: function () { return tx(X.CHEER[q.stars]); } });
         var go = after >= 0 ? button('cta', undefined, function () { begin(after, q.mode); }) : button('cta', tx(X.AGAIN), function () { begin(q.i, q.mode); }); if (after >= 0) put(go, put(el('span', '', tx(X.NEXT)), el('small', '', name(after))));
         put(s, go, put(el('div', 'row'), after >= 0 ? button('plain', tx(X.AGAIN), function () { begin(q.i, q.mode); }) : null, button('plain', tx(X.BOOK), function () { book(0, N.OF[st.id][0]); }), button('plain', tx(X.HOME), home)));
         if (FX.soundOn()) for (var k = 0; k < 26; k++) snd.play('coins', [[0, 0.1]], 0.05 + Math.random() * 0.08, snd.now() + 0.1 + Math.random() * 1.5 * (0.5 + k / 40), Math.random() * 1.6 - 0.8); if (q.stars === 3 || q.record) FX.confetti();
@@ -239,15 +245,15 @@
     function sound() {
         snd.wake(); var s = sheet(tx(X.SET)), row = el('div', 'row'), q = el('div', 'box'), said = el('b'); head(s, tx(X.SET), home);
         [[X.VOICE, true], [X.QUIET, false]].forEach(function (p) { var b = button('plain', tx(p[0]), function () { if (FX.soundOn() !== p[1]) speaker.click(); sound(); }); b.setAttribute('aria-pressed', String(FX.soundOn() === p[1])); put(row, b); });
-        said.textContent = kept.lag === null ? tx(X.LAG_AUTO, { n: Math.round(snd.lag() * 1000) }) : tx(X.LAG_SET, { n: Math.round(kept.lag * 1000) });
-        put(q, el('b', '', tx(X.LAG)), el('p', '', tx(X.LAG_HOW)), said, FX.soundOn() ? put(el('div', 'row'), button('plain', tx(X.MEASURE), measureLag), kept.lag === null ? null : button('plain', tx(X.AUTO), function () { kept.lag = null; save(); sound(); })) : el('p', 'sub', tx(X.NEEDSOUND)));
+        said.textContent = lagSet === null ? tx(X.LAG_AUTO, { n: Math.round(snd.lag() * 1000) }) : tx(X.LAG_SET, { n: Math.round(lagSet * 1000) });
+        put(q, el('b', '', tx(X.LAG)), el('p', '', tx(X.LAG_HOW)), said, FX.soundOn() ? put(el('div', 'row'), button('plain', tx(X.MEASURE), measureLag), lagSet === null ? null : button('plain', tx(X.AUTO), function () { keepLag(null); sound(); })) : el('p', 'sub', tx(X.NEEDSOUND)));
         put(s, row, FX.soundOn() ? null : el('p', 'sub', tx(X.QUIET_HOW)), q, FX.soundOn() ? el('p', 'sub', tx(X.QUIET_HOW)) : null);
     }
     function measureLag() {
         snd.wake(); var s = sheet(tx(X.MEASURE)), info = el('p', 'sub', tx(X.TAPNOW)), dots = el('div', 'dots'), taps = [], clicks = [], step = 0.6, start = now() + 0.9, sent = 0, q = 0, face = canvas(168, 168, paint), tap = button('tap', undefined, null, T('Trống', 'Drum')), hits = 10, over = false;
         function paint(x) { x.clearRect(0, 0, 168, 168); A.seat(x, 84, 84, 66, 0, 'drum'); A.pad(x, 84, 84, 66, 0, q, 1, false, false); } put(tap, face); head(s, tx(X.MEASURE), sound); put(s, info, tap, dots); for (var i = 0; i < hits; i++) put(dots, el('i'));
         lagTimer = setInterval(function () { if (!snd.on()) { start = now() + 0.4; return; } var gap = snd.gap(); while (start + sent * step < now() + 0.25 && sent < 40) { var t = start + sent * step; snd.play('rim', [[0, 0.1]], 0.6, t - gap); clicks.push(t); sent++; } if (q > 0) { q = Math.max(0, q - 0.2); paint(face.getContext('2d')); } }, 50);
-        function hit(e) { e.preventDefault(); if (over || !clicks.length) return; q = 1; paint(face.getContext('2d')); var t = when(e), best = null; clicks.forEach(function (k) { var d = t - k; if (d > -0.15 && d < step - 0.15) best = d; }); if (best === null) return; taps.push(best); if (dots.children[taps.length - 1]) dots.children[taps.length - 1].className = 'on'; if (taps.length < hits) return; over = true; clearInterval(lagTimer); lagTimer = 0; var l = C.lagOf(taps.slice(2)); if (l !== null) { kept.lag = l; save(); } info.textContent = l === null ? tx(X.LAG_BAD) : tx(X.LAG_OK, { n: Math.round(l * 1000) }); tap.hidden = true; dots.hidden = true; put(s, button('cta', l === null ? tx(X.MEASURE) : tx(X.CLOSE), l === null ? measureLag : home)); }
+        function hit(e) { e.preventDefault(); if (over || !clicks.length) return; q = 1; paint(face.getContext('2d')); var t = when(e), best = null; clicks.forEach(function (k) { var d = t - k; if (d > -0.15 && d < step - 0.15) best = d; }); if (best === null) return; taps.push(best); if (dots.children[taps.length - 1]) dots.children[taps.length - 1].className = 'on'; if (taps.length < hits) return; over = true; clearInterval(lagTimer); lagTimer = 0; var l = C.lagOf(taps.slice(2)); if (l !== null) { keepLag(l); } info.textContent = l === null ? tx(X.LAG_BAD) : tx(X.LAG_OK, { n: Math.round(l * 1000) }); tap.hidden = true; dots.hidden = true; put(s, button('cta', l === null ? tx(X.MEASURE) : tx(X.CLOSE), l === null ? measureLag : home)); }
         tap.addEventListener('pointerdown', hit); tap.addEventListener('keydown', function (e) { if (e.code === 'Space' || e.code === 'Enter') { if (!e.repeat) hit(e); else e.preventDefault(); } });
     }
     /** tab: 0 instruments, 1 songs, 2 tips. at: the page to show first. */
@@ -257,7 +263,7 @@
             var id = N.OF[st.id][tab], n = N.found[id], met = kept.met.indexOf(id) >= 0, e = el('div', 'entry' + (met ? '' : ' shut')), say = el('div'); e.setAttribute('data-note', id);
             put(e, canvas(96, 76, function (x, w, h) { A.backdrop(x, w, h, h * 0.62, st.place); if (tab) A.instrument(x, st.inst, w / 2, h / 2, 0.36, []); else if (st.id === 'band') ['drum', 'zither', 'moon'].forEach(function (k, j) { A.instrument(x, k, w * (0.24 + j * 0.27), h * (0.7 - (j % 2) * 0.36), 0.3, []); }); else A.instrument(x, st.inst, w / 2 + (st.inst === 'moon' ? 8 : 0), h * 0.5, 0.5, []); }), say);
             put(say, tab ? el('small', '', tx(st.from)) : null, el('b', '', tx(n.title)), el('p', '', met ? tx(n.text) : tx(X.LATER))); if (met && FX.soundOn()) put(say, button('plain', tx(X.HEAR), function () { hear(st, tab); })); put(pages, e);
-        }); else { var ids = Object.keys(N.tips).filter(function (id) { return kept.met.indexOf(id) >= 0 || coach && coach.noted().indexOf(id) >= 0; }); ids.forEach(function (id) { var e = el('div', 'entry text'); e.setAttribute('data-note', id); put(pages, put(e, el('b', '', tx(N.tips[id].title)), el('p', '', tx(N.tips[id].text)))); }); if (!ids.length) put(s, el('p', 'none', tx(X.EMPTY))); }
+        }); else { var ids = Object.keys(N.tips).filter(function (id) { return kept.met.indexOf(id) >= 0; }); ids.forEach(function (id) { var e = el('div', 'entry text'); e.setAttribute('data-note', id); put(pages, put(e, el('b', '', tx(N.tips[id].title)), el('p', '', tx(N.tips[id].text)))); }); if (!ids.length) put(s, el('p', 'none', tx(X.EMPTY))); }
         if (at) { var to = pages.querySelector('[data-note="' + at + '"]'); if (to) requestAnimationFrame(function () { s.scrollTop = Math.max(0, to.offsetTop - s.offsetTop - 130); }); }
     }
     /** A few notes of an instrument, or the opening of a song. */
@@ -271,4 +277,4 @@
     addEventListener('pointerdown', snd.wake, { passive: true }); document.title = tx(X.TITLE); home(); if (document.fonts && document.fonts.ready) document.fonts.load("800 20px 'Baloo 2'", 'Đô').catch(function () {});
     G9K.ready();
     window.HallNow = { state: function () { return g; }, kept: function () { return kept; }, geo: function () { return G; }, begin: begin, home: home, book: book, sound: sound, finish: function () { finish(); }, laneX: laneX, heard: heard };
-})();
+});

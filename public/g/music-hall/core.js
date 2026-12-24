@@ -86,8 +86,9 @@
     // ─── A round ───
     function create(chart, level) { return { ch: chart, L: LEVELS[level], level: level, st: chart.notes.map(function () { return 0; }), at: 0, sum: 0, run: 0, best: 0, full: 0, near: 0, miss: 0, early: 0, late: 0, wrong: 0, stray: 0, short: 0, held: {}, off: 0, hits: 0, side: [[0, 0], [0, 0]] }; }
     function side(g, n) { return n.lane < g.ch.lanes / 2 ? 0 : 1; }
-    /** A finger or key on string `lane` at `t`. → { note, grade: 'full'|'near', off } or { wrong: true } or null (nothing was near). */
-    function press(g, lane, t) {
+    /** `by`: which finger or key. Only the one that holds a long note can let it go.
+     *  A finger or key on string `lane` at `t`. → { note, grade: 'full'|'near', off } or { wrong: true } or null (nothing was near). */
+    function press(g, lane, t, by) {
         var notes = g.ch.notes, pick = null, near = g.L.near, other = false;
         for (var i = g.at; i < notes.length; i++) {
             var n = notes[i]; if (n.t - t > near) break; if (g.st[i] || Math.abs(n.t - t) > near) continue;
@@ -96,13 +97,13 @@
         }
         if (!pick) { if (other) g.wrong++; g.stray++; return other ? { wrong: true } : null; }
         var off = t - pick.t, full = Math.abs(off) <= g.L.full, worth = full ? 1 : 0.6; g.st[pick.i] = pick.hold ? 2 : 1;
-        if (pick.hold) g.held[pick.lane] = { n: pick, worth: worth };
+        if (pick.hold) { if (g.held[pick.lane]) g.st[g.held[pick.lane].n.i] = 1; g.held[pick.lane] = { n: pick, worth: worth, by: by }; } // the note before on this string is over
         g.sum += worth; g[full ? 'full' : 'near']++; if (!full) g[off < 0 ? 'early' : 'late']++; g.off += off; g.hits++; g.run++; g.best = Math.max(g.best, g.run); g.side[side(g, pick)][0]++; g.side[side(g, pick)][1]++;
         return { note: pick, grade: full ? 'full' : 'near', off: off };
     }
     /** The finger leaves the string. Letting go of a long note well before its end keeps most of its worth. */
-    function release(g, lane, t) {
-        var h = g.held[lane]; if (!h) return null; delete g.held[lane]; g.st[h.n.i] = 1; var left = h.n.t + h.n.d - t;
+    function release(g, lane, t, by) {
+        var h = g.held[lane]; if (!h || h.by !== by) return null; delete g.held[lane]; g.st[h.n.i] = 1; var left = h.n.t + h.n.d - t;
         if (left > Math.max(0.2, h.n.d * 0.35)) { g.sum -= h.worth * 0.4; g.short++; return { note: h.n, early: true }; } return { note: h.n, early: false };
     }
     /** Moves on to `t`: → notes that went by and long notes that were held to the end. */
@@ -130,16 +131,20 @@
     }
 
     // ─── What is kept on this device, in one small object ───
-    function fresh() { return { v: 1, best: {}, stars: {}, level: 1, lag: null, plays: 0, met: [] }; }
+    function fresh() { return { v: 1, best: {}, stars: {}, level: 1, plays: 0, met: [] }; }
     function load(raw, ids) {
         var k = fresh(); if (!raw || typeof raw !== 'object') return k;
         ids.forEach(function (id) { [0, 1, 2].forEach(function (l) { var key = id + l, b = raw.best && raw.best[key], s = raw.stars && raw.stars[key]; if (b > 0 && b <= LEVELS[l].cap) k.best[key] = Math.round(b); if (s >= 0 && s <= 3) k.stars[key] = s | 0; }); });
-        if (raw.level === 0 || raw.level === 1 || raw.level === 2) k.level = raw.level; if (typeof raw.lag === 'number' && raw.lag >= 0 && raw.lag <= 0.4) k.lag = raw.lag; k.plays = Math.max(0, raw.plays | 0);
+        if (raw.level === 0 || raw.level === 1 || raw.level === 2) k.level = raw.level; k.plays = Math.max(0, raw.plays | 0);
         if (Array.isArray(raw.met)) k.met = raw.met.filter(function (x) { return typeof x === 'string' && /^[a-z-]{1,40}$/.test(x); }).slice(0, 60); return k;
     }
+    /** How far a player has come, for G9K.save: only ever grows. */
+    function reached(raw) { var n = 0, best = raw && raw.best; if (best && typeof best === 'object') Object.keys(best).forEach(function (k) { if (best[k] > 0 && best[k] <= 1000) n += Math.floor(best[k]); }); return n + (raw && Array.isArray(raw.met) ? Math.min(60, raw.met.length) : 0); }
+    /** The delay of the sound belongs to a device and its headphones, so it is kept apart from the save. null when it makes no sense. */
+    function lagFrom(x) { return typeof x === 'number' && x >= 0 && x <= 0.4 ? x : null; }
     function played(k, id) { return [0, 1, 2].some(function (l) { return k.stars[id + l] !== undefined; }); }
     function starsOf(k, id) { return Math.max(0, k.stars[id + 0] || 0, k.stars[id + 1] || 0, k.stars[id + 2] || 0); }
 
-    var api = { LEVELS: LEVELS, BAR: BAR, SUSTAIN: SUSTAIN, midi: midi, parse: parse, strings: strings, roots: roots, chart: chart, create: create, press: press, release: release, tick: tick, accuracy: accuracy, score: score, stars: stars, advice: advice, lagOf: lagOf, fresh: fresh, load: load, played: played, starsOf: starsOf };
+    var api = { LEVELS: LEVELS, BAR: BAR, SUSTAIN: SUSTAIN, midi: midi, parse: parse, strings: strings, roots: roots, chart: chart, create: create, press: press, release: release, tick: tick, accuracy: accuracy, score: score, stars: stars, advice: advice, lagOf: lagOf, fresh: fresh, load: load, reached: reached, lagFrom: lagFrom, played: played, starsOf: starsOf };
     if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HallCore = api;
 })(typeof self !== 'undefined' ? self : this);

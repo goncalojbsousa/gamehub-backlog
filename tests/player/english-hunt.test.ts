@@ -18,7 +18,7 @@ type Task = { kind: 'words' | 'phrases' | 'lines'; n: number; text: string; vi: 
 type Thing = { id: string; x: number; y: number; w: number; h: number; big: boolean; how?: string; cut: number; z: number };
 type State = { stars: Record<string, number[]>; met: Record<string, number>; tips: Record<string, number>; ears: boolean; day: number; dayBest: number };
 const D = require('../../' + DIR + 'scenes.js') as { WORDS: Record<string, string[]>; SCENES: Scene[]; SIZE: Record<string, number[]>; scene(id: string): Scene };
-const C = require('../../' + DIR + 'core.js') as { TASKS: number; DAILY: number; round(id: string, stage: number, seed: number, met?: object): { at: Record<string, string>; tasks: Task[] }; daily(day: number): { scene: Scene; tasks: Task[] }; dayOf(ms: number): number; task(s: Scene, kind: string, n: number): Task; points(o: { tries: number; hint?: boolean; sec: number; ears?: boolean }): number; stars(first: number, n: number): number; clean(raw: unknown): State; isOpen(s: State, id: string, stage: number): boolean; next(s: State, id?: string): { id: string; stage: number }; halves(s: Scene): string[][] };
+const C = require('../../' + DIR + 'core.js') as { TASKS: number; DAILY: number; round(id: string, stage: number, seed: number, met?: object): { at: Record<string, string>; tasks: Task[] }; daily(day: number): { scene: Scene; tasks: Task[] }; dayOf(ms: number): number; task(s: Scene, kind: string, n: number): Task; points(o: { tries: number; hint?: boolean; sec: number; ears?: boolean }): number; stars(first: number, n: number): number; clean(raw: unknown): State; reached(raw: unknown): number; again(s: State): State; isOpen(s: State, id: string, stage: number): boolean; next(s: State, id?: string): { id: string; stage: number }; halves(s: Scene): string[][] };
 const S = require('../../' + DIR + 'stage.js') as { things(s: Scene, at: Record<string, string>, form: string, extra?: number): Thing[]; hit(l: Thing[], x: number, y: number, pad: number, want?: string[]): Thing | null; svg(s: Scene, at: Record<string, string>, form: string, live?: boolean): string };
 const A = require('../../' + DIR + 'art.js') as { size(id: string): [number, number, (look?: string | number) => string]; one(id: string, look?: string): string };
 const V = require('../../' + DIR + 'voice.js') as Record<string, { words: number[][]; lines: number[][] }>;
@@ -52,7 +52,7 @@ test('no outside network, no microphone or camera, no ads, nothing Game9K does n
 
 test('one round opens once and closes once; leaving early or starting another sends no score', () => {
     const js = read(DIR + 'game.js'); assert.equal(js.match(/G9K\.roundStart\(\)/g)?.length, 1); assert.equal(js.match(/G9K\.roundEnd\(g\.sum\)/g)?.length, 1); assert.equal(js.match(/if \(g && !g\.over\)[^;]*G9K\.roundEnd\(\)|g\.over = true; G9K\.roundEnd\(\)/g)?.length, 2); assert.match(js, /G9K\.ready\(\)/);
-    assert.equal(js.match(/localStorage\.setItem/g)?.length, 1, 'one object, saved in one place');
+    assert.doesNotMatch(js, /localStorage/); assert.equal(js.match(/G9K\.save\(/g)?.length, 1, 'one object, saved in one place'); assert.match(js, /^G9K\.load\(\{ old: 'g9k_english_hunt_v1', progress: HuntCore\.reached \}\)/m, 'the first version’s save is taken in');
 });
 
 test('six pictures; every word has its sounds, its meaning and a drawing, and belongs to one picture', () => {
@@ -124,6 +124,7 @@ test('sooner and by ear is worth more; a hint or a second try is still worth som
 test('what is kept is one small object; a broken one is repaired; stages open one after another', () => {
     for (const bad of [null, 'x', [], { stars: 5, met: { nothing: 1 }, tips: { 'A B': 1 } }, { stars: { kitchen: [9, 'a'] }, day: 'x' }]) { const s = C.clean(bad); assert.deepEqual(s.stars.kitchen, [0, 0, 0]); assert.deepEqual(s.met, {}); assert.deepEqual(s.tips, {}); assert.equal(s.day, 0); }
     const full = C.clean({ stars: Object.fromEntries(D.SCENES.map((s) => [s.id, [3, 3, 3]])), met: Object.fromEntries(Object.keys(D.WORDS).map((w) => [w, 1])), tips: Object.fromEntries(Object.keys(N.tips).map((t) => [t, 1])), day: 20811, dayBest: 1100 }); assert.ok(JSON.stringify(full).length < 2500); assert.deepEqual(C.clean(JSON.parse(JSON.stringify(full))), full);
+    assert.equal(C.reached(full), 54); assert.equal(C.reached('broken'), 0); const over = C.again(full); assert.equal(C.reached(over), 0); assert.deepEqual([over.met, over.tips, over.day, over.dayBest], [full.met, full.tips, full.day, full.dayBest], 'the word book, the tips and today’s best stay');
     const s = C.clean(null); assert.deepEqual(C.next(s), { id: 'kitchen', stage: 0 }); assert.ok(C.isOpen(s, 'beach', 0)); assert.ok(!C.isOpen(s, 'beach', 1)); s.stars.kitchen = [1, 2, 3]; assert.deepEqual(C.next(s), { id: 'classroom', stage: 0 }); assert.deepEqual(C.next(s, 'kitchen'), { id: 'kitchen', stage: 0 });
 });
 
@@ -140,6 +141,12 @@ test('study notebook: every task has a tip that gives nothing away, and all page
     const pages = { ...N.tips, ...N.found }; assert.ok(Object.keys(pages).length <= 60); assert.equal(Object.keys(N.found).length, 12);
     for (const [id, p] of Object.entries(pages)) { assert.match(id, /^[a-z0-9][a-z0-9-]{0,39}$/); for (const i of [0, 1]) { assert.ok(p.title[i].length <= 80, id); assert.ok(p.text[i].length <= 500, `${id}: ${p.text[i].length}`); assert.doesNotMatch(p.title[i] + p.text[i], /[<>]|https?:/); } }
     for (const s of D.SCENES) assert.deepEqual(C.halves(s).flat(), s.words);
+});
+
+test('Game9K’s study notebook has these very pages, and Chip’s hints come from the shared coach', () => {
+    const book = JSON.parse(read('src/data/learn/g9k-english-hunt.json')) as { notes: { id: string; kind: string; text: { vi: string; en: string } }[] };
+    assert.deepEqual(book.notes.map((n) => n.id).sort(), [...Object.keys(N.tips), ...Object.keys(N.found)].sort()); for (const n of book.notes) assert.deepEqual([n.text.vi, n.text.en], (N.tips[n.id] ?? N.found[n.id]).text, `${n.id}: run tools/learn/build-notes.mts`);
+    assert.match(read(FILES[0]), /<script src="\.\.\/chip-coach\.js">/); assert.match(read(DIR + 'game.js'), /ChipCoach\(\{/);
 });
 
 test('the drawings are true where a sentence counts: eight arms, six strings, two wheels', () => {

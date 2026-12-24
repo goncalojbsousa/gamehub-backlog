@@ -1,6 +1,6 @@
 # 107 · Chip Hoà Nhạc
 
-Ngày 23/12/2026. Game số 3 trong mười game giáo dục chủ dự án đã duyệt, theo [nghiên cứu game giáo dục](../research/game-giao-duc-the-gioi-2026-12.md). **Trạng thái: xong trên nhánh `claude/edu-game-music-hall`, chờ chủ dự án duyệt ảnh.** Có một migration, **chưa áp lên Supabase**.
+Ngày 23/12/2026. Game số 3 trong mười game giáo dục chủ dự án đã duyệt, theo [nghiên cứu game giáo dục](../research/game-giao-duc-the-gioi-2026-12.md). **Trạng thái: đã vào main ở PR #377; nối Chip gợi ý, sổ học tập và bản lưu ở PR sau đó.**
 
 | | |
 | --- | --- |
@@ -53,12 +53,14 @@ Nốt nhạc trôi theo dây đàn về phía người chơi. Chạm khi nốt v
 
 - Chơi hết một bài thì mở hai trang: nhạc cụ và bài hát. Có 14 trang và 5 mẹo, có nút nghe tiếng.
 - Đây là game theo nhịp nên Chip không nói lúc đang chơi. Sau bài, nếu một kiểu trượt lặp lại nhiều (sai dây, buông sớm, nhanh, chậm, bỏ lỡ) thì Chip gợi một câu và ghi mẹo vào sổ.
-- `notes.js` viết đúng chuẩn của tài liệu 97. Game tự dùng `ChipCoach` và `G9K.learn` khi có. **PR #364 chưa vào main**, nên hiện sổ chỉ nằm trong game. Khi #364 vào: thêm thẻ `chip-coach.js` vào `index.html` và chạy `tools/learn/build-notes.mts`.
+- Chip nói qua `chip-coach.js`, có nút tắt ở màn tạm dừng (tài liệu 101). Mỗi trang mở ra cũng vào Sổ tay học tập chung bằng `G9K.learn`.
 
 ## 5. Lượt chơi và bản lưu
 
-- Mỗi lượt một `round_start`. Hết bài thì `round_end` kèm điểm. Bỏ giữa chừng hoặc chơi hai bạn thì `round_end` không điểm.
-- Mọi thứ cần nhớ nằm trong một đối tượng dưới 2 kB, khoá `g9k_music_hall_v1`: điểm, sao, mức, độ trễ, các trang đã mở. Sẵn sàng nối vào `G9K.save`. Riêng độ trễ là của từng máy, không nên đồng bộ.
+- Mỗi lượt một `round_start`. Hết bài thì `round_end` kèm điểm. Bỏ giữa chừng thì `round_end` không điểm. Chơi hai bạn thì không gửi `round_end` (`G9K.together(true)`, PR #388), nên không có XP.
+- Điểm, sao, mức và các trang đã mở nằm trong một đối tượng dưới 2 kB, lưu bằng `G9K.save` (tài liệu 100). Mở lại là gợi ý đúng bài tiếp theo, đổi máy vẫn còn. `progress` là tổng điểm cao nhất cộng số trang sổ. Bản cũ ở `g9k_music_hall_v1` được đưa lên một lần.
+- Độ trễ âm thanh là của từng máy, nằm riêng ở `g9k_music_hall_lag`, không theo tài khoản.
+- Không có "chơi lại từ đầu": game chỉ giữ kỷ lục và sổ, không có lần chơi dở để xoá.
 - Chuyển tab thì bài tự dừng. Chơi tiếp thì lùi lại hơn một giây.
 
 ## 6. Cổng 2: giao diện
@@ -88,5 +90,4 @@ Nốt nhạc trôi theo dây đàn về phía người chơi. Chạm khi nốt v
 3. Nhạc sĩ xem mục 3 của 107b.
 4. Thử trên điện thoại thật, nhất là độ trễ với tai nghe không dây và chạm hai tay.
 5. Vài trẻ 6–8 tuổi chơi thử mức Dễ.
-6. Nối `ChipCoach` và `G9K.save` khi hai phần đó vào main.
-7. Chấm theo cổng 5 sau 21 ngày.
+6. Chấm theo cổng 5 sau 21 ngày.

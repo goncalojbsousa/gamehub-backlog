@@ -442,5 +442,36 @@ for (const engine of ENGINES) {
                 await page.close();
             }
         });
+
+        test('when the journey cannot be asked, no number is shown before the pieces kept on this device are read', async () => {
+            const { page, errors } = await open(browser, BASE, '/chip/station', PHONE, false, 0, 0, numbers(120, 1, 0, 60));
+            try {
+                assert.match(await count(page), /^2\/10/);
+                // The room writes down what it has shown; the next visit reads it back.
+                await page.waitForFunction(() => new Promise((done) => { const r = indexedDB.open('game9k'); r.onsuccess = () => { const q = r.result.transaction('meta').objectStore('meta').getAll(); q.onsuccess = () => { r.result.close(); done(q.result.some((m) => m.key.startsWith('chipStation:') && m.value.length === 2)); }; }; }));
+                // Reading takes a while on this visit, as on a busy phone, and every number ever on screen is noted.
+                await page.addInitScript(() => {
+                    const get = IDBObjectStore.prototype.get;
+                    IDBObjectStore.prototype.get = function (key) {
+                        const tx = this.transaction, then = tx.oncomplete;
+                        if (String(key).startsWith('chipStation:') && then) tx.oncomplete = (e) => setTimeout(() => then.call(tx, e), 1500);
+                        return get.call(this, key);
+                    };
+                    window.shown = [];
+                    new MutationObserver(() => { const text = document.querySelector('[data-testid=station-count]')?.textContent; if (text && text !== window.shown.at(-1)) window.shown.push(text); }).observe(document, { childList: true, subtree: true, characterData: true });
+                });
+                await page.route('**/api/player/me', (r) => r.abort());
+                await page.route('**/api/journey', (r) => r.abort());
+                await page.reload({ waitUntil: 'load' });
+                await page.getByRole('button', { name: 'Thử lại' }).waitFor({ timeout: 15_000 });
+                await page.waitForTimeout(2000);
+                const shown = await page.evaluate(() => window.shown);
+                assert.equal(shown.length, 1, `the number changed: ${shown.join(' → ')}`);
+                assert.match(shown[0], /^2\/10/);
+                assert.deepEqual(uncaught(errors), []);
+            } finally {
+                await page.close();
+            }
+        });
     });
 }
