@@ -23,7 +23,8 @@ test('the family page asks to sign in for a family group, not a friend group', (
 });
 
 test('Game9K games are credited to Game9K, not to a publisher server', () => {
-    assert.match(readFileSync('src/app/[lang]/play/[id]/play-game-frame.tsx', 'utf8'), /isOwnGame\(game\.id\) \? 'Game9K'/);
+    assert.match(readFileSync('src/app/[lang]/play/[id]/play-game-frame.tsx', 'utf8'), /own \? 'Game9K'/);
+    assert.match(readFileSync('src/app/[lang]/play/[id]/page.tsx', 'utf8'), /own=\{isOwnGame\(game\.id\)\}/);
 });
 
 test('timed Game9K games keep their device best the right way round, and 0 points is no record', () => {

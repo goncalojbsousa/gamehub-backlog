@@ -1,5 +1,5 @@
 /**
- * Chip Tìm Đồ Bằng Tiếng Anh · pages of the study notebook, [Vietnamese, English] (docs/nghiep-vu/97-chip-goi-y-va-so-tay-hoc-tap.md).
+ * Chip Tìm Đồ Bằng Tiếng Anh · pages of the study notebook, [Vietnamese, English] (docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md).
  * tips: what Chip explains when a player is stuck. found: the words of half a picture, once all of them were found.
  * After a change here or in scenes.js run `node --import tsx tools/learn/build-notes.mts`.
  */

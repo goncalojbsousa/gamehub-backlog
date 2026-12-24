@@ -1,6 +1,6 @@
 # 111 · Chip Tìm Đồ Bằng Tiếng Anh
 
-Ngày 23/12/2026. Game số 8 trong đề xuất ở [nghiên cứu game giáo dục](../research/game-giao-duc-the-gioi-2026-12.md). Chủ dự án quyết cùng ngày: Game9K tự làm cả 10 game. **Trạng thái: xong trên nhánh `claude/g9k-english-hunt`, chờ chủ dự án duyệt ảnh.** Có một migration, **chưa áp lên Supabase**.
+Ngày 23/12/2026. Game số 8 trong đề xuất ở [nghiên cứu game giáo dục](../research/game-giao-duc-the-gioi-2026-12.md). Chủ dự án quyết cùng ngày: Game9K tự làm cả 10 game. **Trạng thái: đã vào main qua PR #380.** Có một migration; phiên điều phối áp lên Supabase.
 
 | | |
 | --- | --- |
@@ -67,14 +67,15 @@ Mỗi lượt gọi `round_start` một lần. Xong lượt thì `round_end` kè
 | `stage.js` | ghép tranh, tính ngón tay chạm vào gì |
 | `core.js` | lượt chơi, điểm, dữ liệu lưu |
 | `speech.js`, `voice.js`, `voice/` | phát đúng đoạn trong tệp giọng đọc |
-| `notes.js` | trang sổ học tập theo chuẩn [tài liệu 97](97-chip-goi-y-va-so-tay-hoc-tap.md) |
+| `notes.js` | trang sổ học tập theo chuẩn [tài liệu 101](101-chip-goi-y-va-so-tay-hoc-tap.md) |
 | `game.js`, `text.js`, `game.css` | màn hình |
 
 - **Hai bố cục** cho mỗi tranh: dọc 800×1000 và ngang 1500×840. Màn điện thoại cao thì tranh dọc giãn thêm tối đa 300 đơn vị. Phông nền luôn kín màn hình.
 - **Tải:** xem số đo ở mục 6. Giọng đọc chỉ tải khi vào tranh, mỗi tranh 220–260 kB.
-- **Lưu:** một đối tượng JSON ở `g9k_english_hunt_v1` (sao, từ đã tìm, mẹo đã gặp, chế độ chỉ nghe, điểm tranh của ngày), dưới 2,5 kB. Khi `G9K.save`/`G9K.load` vào main thì chỉ cần nối vào `read()` và `keep()`.
-- **Sổ học tập:** 6 mẹo và 12 trang từ (mỗi tranh hai trang, ghi khi đã tìm đủ từ của nửa tranh). Chuẩn 97 giới hạn 60 mục một game nên không ghi từng từ một; sổ trong game thì có đủ từng từ.
-- **Khi PR #364 vào main:** thêm `<script src="../chip-coach.js"></script>` sau `shell.js`, chạy `node --import tsx tools/learn/build-notes.mts`. Mã nối với `ChipCoach` và `G9K.learn` đã viết sẵn; chưa có tệp đó thì gợi ý hiện ngay trên thẻ.
+- **Lưu:** `G9K.load`/`G9K.save` ([tài liệu 100](100-ban-luu-toan-cuc.md)), một đối tượng dưới 2,5 kB: sao, từ đã tìm, mẹo đã gặp, chế độ chỉ nghe, điểm tranh của ngày. `progress` là tổng số sao, tối đa 54. Bản cũ ở `g9k_english_hunt_v1` được đưa vào một lần. Mở lại game thì nút lớn dẫn tới màn chưa có sao đầu tiên. Lượt đang chơi dở không lưu, vì một lượt chỉ 1–2 phút.
+- **Chơi lại từ đầu:** cuối màn chờ, có hỏi lại. Sao về 0; sổ từ, mẹo và điểm tranh của ngày còn nguyên. Có nút mở lại bản trước đó.
+- **Sổ học tập:** 6 mẹo và 12 trang từ (mỗi tranh hai trang, ghi khi đã tìm đủ từ của nửa tranh). Chuẩn 101 giới hạn 60 mục một game nên không ghi từng từ một; sổ trong game thì có đủ từng từ.
+- **Chip gợi ý:** `chip-coach.js`, nằm trên thẻ câu hỏi; tranh tự thu lại nên không món nào bị che. Chip nói khi nhầm hai lần cùng kiểu, hoặc sau 20 giây chưa chạm. Có sáu câu gợi mở, không câu nào nói thẳng đáp án.
 - Test: `tests/player/english-hunt.test.ts`, `tests/mobile/english-hunt.test.mjs`, `tools/db-test/own_game_english_hunt.test.sql`. Test đo cả vị trí thật của đồ vật, nên câu "under the table" mà con mèo không nằm dưới bàn thì đỏ.
 - Làm lại giọng đọc: `tools/games/english-hunt-voice.py`. Chụp lại ảnh: `tools/games/english-hunt-shots.mjs`. Ảnh bìa: `tools/images/english-hunt-cover.mjs`.
 
@@ -102,9 +103,8 @@ Mỗi lượt gọi `round_start` một lần. Xong lượt thì `round_end` kè
 
 ## 7. Việc còn lại
 
-1. Chủ dự án duyệt ảnh và đồng ý gộp.
-2. Áp migration lên Supabase, một lần, sau khi được duyệt.
-3. **Người nghe thử toàn bộ 210 đoạn giọng đọc.** Chưa ai nghe. Xem [111b](111b-nguon-tim-do-tieng-anh.md) mục 3.
-4. **Giáo viên tiếng Anh tiểu học đối chiếu danh sách từ** với chương trình. Xem 111b mục 1.
-5. Vài gia đình chơi thử, nhất là trẻ 5–7 tuổi.
-6. Chấm theo cổng 5 sau 21 ngày.
+1. Áp migration lên Supabase (phiên điều phối).
+2. **Người nghe thử toàn bộ 210 đoạn giọng đọc.** Chưa ai nghe. Xem [111b](111b-nguon-tim-do-tieng-anh.md) mục 3.
+3. **Giáo viên tiếng Anh tiểu học đối chiếu danh sách từ** với chương trình. Xem 111b mục 1.
+4. Vài gia đình chơi thử, nhất là trẻ 5–7 tuổi.
+5. Chấm theo cổng 5 sau 21 ngày.

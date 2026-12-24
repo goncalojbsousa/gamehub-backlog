@@ -15,7 +15,7 @@
  */
 
 import { LORE_REMOVED_IDS, REMOVED_GAME_IDS } from '@/src/data/playcombo';
-import { RETIRED_OWN_GAMES } from '@/src/data/own-games';
+import { RETIRED_OWN_GAMES } from '@/src/data/own-game-rules';
 
 /** Under 18: say "nearly enough for today" when this little is left. */
 export const LIMIT_NOTE_MS = 15 * 60_000;

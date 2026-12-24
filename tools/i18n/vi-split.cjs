@@ -34,6 +34,13 @@ const PART = path.join(ROOT, 'src/constants/i18n/vi-part.ts');
 const REGISTRY = path.join(ROOT, 'src/constants/i18n/vi-strings.ts');
 const I18N_DIR = path.join(ROOT, 'src/constants/i18n') + path.sep;
 
+/**
+ * Names of Game9K's own games (`owngame.<id>.title`). A key of them finished at run time brings nothing:
+ * the Vietnamese name is the game's `title`, already in the page's data (gameTitle, src/data/playcombo.ts),
+ * and every new game would otherwise weigh on every page (doc 114). A name spelled out in full still comes.
+ */
+const OWN_GAME_NAMES = 'owngame.';
+
 /** `"key": "value"` pairs of vi.ts (the value may sit on the next line, as add-keys.mjs writes it). */
 function parseCatalogue(source) {
     const body = source.slice(source.indexOf('const vi = {'), source.indexOf('\n};'));
@@ -93,7 +100,7 @@ function partsUsedBy(source, cat = catalogue()) {
         }
         // The start of a key finished at run time: `a.b.${x}`, 'a.b.' + x, 'a.b' + x.
         const isOpen = after.startsWith('${') || text.endsWith('.') || (after.startsWith(m[1]) && /^.\s*\+/.test(after));
-        if (!isOpen) continue;
+        if (!isOpen || text.startsWith(OWN_GAME_NAMES)) continue;
         if (!cat.prefixes.has(text)) cat.prefixes.set(text, [...new Set(cat.keys.filter((k) => k.startsWith(text)).map(groupOf))]);
         for (const g of cat.prefixes.get(text)) open.add(g);
     }
