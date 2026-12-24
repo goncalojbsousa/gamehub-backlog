@@ -2549,6 +2549,12 @@ const en: Catalogue = {
         "For game studios",
     "footer.copyright":
         "Copyright claims",
+    "footer.security":
+        "Security",
+    "seo.security.title":
+        "Report a security problem",
+    "seo.security.description":
+        "Found a vulnerability on Game9K? See what you may test, how to send a report, our response times, the safe harbor promise and how reporters are credited.",
     "studio.f.image":
         "Cover image link",
     "studio.f.imageHint":

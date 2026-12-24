@@ -2549,6 +2549,12 @@ const hi: Catalogue = {
         "गेम स्टूडियो के लिए",
     "footer.copyright":
         "कॉपीराइट शिकायत",
+    "footer.security":
+        "सुरक्षा",
+    "seo.security.title":
+        "सुरक्षा समस्या की रिपोर्ट करें",
+    "seo.security.description":
+        "Game9K पर कोई सुरक्षा खामी मिली? देखें कि क्या जाँच सकते हैं, रिपोर्ट कैसे भेजें, जवाब का समय, रिपोर्ट करने वाले की सुरक्षा और श्रेय कैसे मिलता है।",
     "studio.f.image":
         "कवर इमेज लिंक",
     "studio.f.imageHint":
