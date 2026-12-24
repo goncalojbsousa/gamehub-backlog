@@ -86,7 +86,7 @@ Only **Voyager 2** has ever been there, on 24 January 1986. Every close-up pictu
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/neptune', 'space/saturn', 'space/seasons', 'space/gravity-assist'],
+    related: ['space/neptune', 'space/saturn', 'space/seasons', 'space/gravity-assist', 'glossary/planet'],
     sources: [
         { title: 'NASA NSSDCA · Uranus Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Uranus: Facts', url: 'https://science.nasa.gov/uranus/facts/', accessed: '2026-12-24' },
