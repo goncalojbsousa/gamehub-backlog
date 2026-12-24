@@ -36,6 +36,10 @@ const next = path.join(root, '.next');
  * boards on the server (leaderboard-view.tsx). Measured that day: / 183.6, /play/[id] 188.5,
  * /search 182.3, /leaderboard 154.4, /friends/[id] 207.2, /studio 198.5. CI runs this
  * after the build in .github/workflows/mobile.yml.
+ *
+ * 23/12/2026 (doc 114): the list of own games (own-games.ts) and their Vietnamese names left the
+ * browser (play-path.ts, own-game-rules.ts): every page about 7 kB lighter (/ 191.5 → 184.7). A new own game adds
+ * nothing to these numbers, so "every own game's title" below is no longer a reason to raise one.
  */
 const BUDGETS = {
     // The home also loads its family gifts, group strip and daily card after the page.
