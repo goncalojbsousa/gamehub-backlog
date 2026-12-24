@@ -87,6 +87,9 @@ model User {
   feedbacks               Feedback[] // Góp ý this account sent (set to NULL when the account goes)
   siteUpdates             SiteUpdate[]            @relation("SiteUpdate_author")
   gameIdeaVotes           GameIdeaVote[] // "+1 Mình cũng muốn" on the ideas of a game (deleted with the account)
+  newsComments            NewsComment[]           @relation("NewsComment_author") // Góp ý dưới bài của Chip (deleted with the account)
+  newsCommentsReviewed    NewsComment[]           @relation("NewsComment_reviewer")
+  newsCommentReports      NewsCommentReport[]
   sponsorsApproved        EventSponsor[]          @relation("EventSponsorApprover") // Nhà tài trợ sự kiện admin này đã duyệt
   momentReportsResolved   GroupMomentReport[] // Khoảnh khắc bị báo cáo admin này đã xử lý
 
@@ -2631,4 +2634,48 @@ model SearchConsoleDay {
 
   @@id([day, url, query])
   @@index([slug, day], name: "idx_search_console_day_slug")
+}
+
+/// Tài liệu 140: góp ý dưới một bài /news/*. Câu có sẵn hoặc chữ tự do (chỉ từ 18 tuổi, database kiểm lại);
+/// chỉ APPROVED mới hiện công khai.
+model NewsComment {
+  id           BigInt    @id @default(autoincrement())
+  newsSlug     String    @db.VarChar(80)
+  userId       String    @db.Uuid
+  preset       String?   @db.VarChar(8) // EASY | LEARNED | TRIED | UNCLEAR | MORE
+  topic        String?   @db.VarChar(16) // only with MORE
+  body         String?   @db.VarChar(500)
+  lang         String?   @db.VarChar(5)
+  status       String    @default("PENDING") @db.VarChar(9) // PENDING | APPROVED | REJECTED | WITHDRAWN
+  nickname     String?   @db.VarChar(255) // the nickname an admin approved to show; NULL: "Một bạn chơi"
+  reply        String?   @db.VarChar(1000) // public, signed "Đội Game9K"
+  repliedAt    DateTime? @db.Timestamptz
+  reviewedAt   DateTime? @db.Timestamptz
+  reviewedById String?   @db.Uuid
+  createdAt    DateTime  @default(now()) @db.Timestamptz
+
+  user     User                @relation("NewsComment_author", fields: [userId], references: [id], onDelete: Cascade, map: "NewsComment_user_fkey")
+  reviewer User?               @relation("NewsComment_reviewer", fields: [reviewedById], references: [id], onDelete: SetNull, map: "NewsComment_reviewer_fkey")
+  reports  NewsCommentReport[]
+
+  @@index([newsSlug, status, createdAt(sort: Desc)], name: "idx_news_comment_article")
+  @@index([status, createdAt], name: "idx_news_comment_queue")
+  @@index([userId, createdAt], name: "idx_news_comment_user")
+  @@index([reviewedById], name: "idx_news_comment_reviewer")
+}
+
+/// Báo cáo một góp ý; 3 báo cáo chưa xử lý thì góp ý quay lại hàng chờ.
+model NewsCommentReport {
+  id         BigInt    @id @default(autoincrement())
+  commentId  BigInt
+  reporterId String    @db.Uuid
+  reason     String    @db.VarChar(8) // SPAM | MEAN | PRIVATE | OTHER
+  handledAt  DateTime? @db.Timestamptz
+  createdAt  DateTime  @default(now()) @db.Timestamptz
+
+  comment  NewsComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "NewsCommentReport_comment_fkey")
+  reporter User        @relation(fields: [reporterId], references: [id], onDelete: Cascade, map: "NewsCommentReport_reporter_fkey")
+
+  @@unique([commentId, reporterId], map: "NewsCommentReport_once_key")
+  @@index([reporterId, createdAt], name: "idx_news_comment_report_reporter")
 }

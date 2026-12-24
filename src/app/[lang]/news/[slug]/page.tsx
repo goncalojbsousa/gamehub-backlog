@@ -6,6 +6,7 @@ import { Footer } from '@/src/components/footer';
 import { Navbar } from '@/src/components/navbar/navbar';
 import { CARD, FOCUS, NewsCard, PlayButton } from '@/src/components/news/news-bits';
 import { ShareRow } from '@/src/components/news/share-row';
+import { NewsComments } from '@/src/components/news-comments/news-comments';
 import { serverT } from '@/src/lib/i18n/server-t';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { NEWS, findNews, newsCover, newsPath, newsShots, relatedNews } from '@/src/lib/news/articles';
@@ -223,6 +224,9 @@ export default async function NewsArticlePage({ params }: PageProps) {
                                 <ShareRow target={share} surface="news-end" />
                             </div>
                         </section>
+
+                        {/* Doc 140 · comments, shown once approved. */}
+                        <NewsComments slug={news.slug} locale={locale} t={t} />
 
                         {/* Doc 95 · "Góp ý cùng Chip" is mounted here by its own PR: after the last play button, before the related articles. */}
                     </article>
