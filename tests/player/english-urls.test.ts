@@ -81,6 +81,7 @@ const EXCEPTIONS: Record<string, string> = {
     v: 'Internal cached list route /games/v/…, reached by a rewrite of /games?…, never shown in the address bar.',
     exo: 'Exoplanets folder (public/planets/exo/), the usual short form in astronomy.',
     og: 'Open Graph, a web standard name (og-default.jpg).',
+    'llms.txt': 'The file name of the llmstxt.org format, for AI search.',
     sw: 'Service worker file name, sw.js.',
     wasm: 'WebAssembly, a web standard name (chess-wasm.js and its chess-engine.wasm, tools/chess-wasm).',
     fx: 'Effects helper public/g/fx.js.',
