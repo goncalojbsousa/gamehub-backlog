@@ -1,4 +1,4 @@
-# 118 · Chip chinh phục tháp cao nhất Thế Giới
+# 122 · Chip chinh phục tháp cao nhất Thế Giới
 
 Trạng thái (24/12/2026): làm xong trên nhánh `claude/chip-tallest-tower`, chờ chủ dự án duyệt. Migration `20270129100000_own_game_chip_tallest_tower` **chưa áp** lên Supabase.
 
@@ -10,7 +10,7 @@ Trạng thái (24/12/2026): làm xong trên nhánh `claude/chip-tallest-tower`, 
 | Ngôn ngữ | Đủ 12, chỉ tải tệp của ngôn ngữ đang dùng |
 | Mã và hình | Viết mới, vẽ mới bằng code. Mặt Chip là hình có sẵn. Không thư viện. Font SIL OFL 1.1. Tiếng tự tạo bằng WebAudio |
 
-Chủ dự án gợi ý từ một ứng dụng mô phỏng tháp trên trang GON. Ứng dụng đó không có giấy phép, nên không chép mã, chữ hay hình; phiên này cũng không mở nó. Nguồn số liệu: [118b](118b-nguon-thap-cao-nhat.md).
+Chủ dự án gợi ý từ một ứng dụng mô phỏng tháp trên trang GON. Ứng dụng đó không có giấy phép, nên không chép mã, chữ hay hình; phiên này cũng không mở nó. Nguồn số liệu: [122b](122b-nguon-thap-cao-nhat.md).
 
 ## 1. Cổng 1: Vì sao làm game này
 
@@ -97,4 +97,4 @@ So với **Pocket Tower** ([CrazyGames](https://www.crazygames.com/game/pocket-t
 - Máy thật, trình duyệt trong Zalo. WebKit chỉ chạy ở CI.
 - Trẻ em và người lớn chơi thử: độ khó mới chỉ được đo bằng người máy trong test.
 - Bản dịch 10 ngôn ngữ (trừ tiếng Việt và tiếng Anh) chưa có người bản ngữ đọc.
-- Toàn văn các nguồn (118b).
+- Toàn văn các nguồn (122b).

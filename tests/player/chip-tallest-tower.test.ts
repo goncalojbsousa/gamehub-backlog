@@ -8,9 +8,9 @@ import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { OWN_GAME_PLAY } from '../../src/components/play/play-extras';
 import { wrongChipNames } from '../../tools/i18n/chip-name.mjs';
 
-// Chip chinh phục tháp cao nhất Thế Giới: sáu chặng xây tháp. docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md
+// Chip chinh phục tháp cao nhất Thế Giới: sáu chặng xây tháp. docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md
 const read = (f: string) => readFileSync(f, 'utf8');
-const ID = 'g9k-chip-tallest-tower', DIR = 'public/g/chip-tallest-tower/', DOC = 'docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md', SOURCES = 'docs/nghiep-vu/118b-nguon-thap-cao-nhat.md';
+const ID = 'g9k-chip-tallest-tower', DIR = 'public/g/chip-tallest-tower/', DOC = 'docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md', SOURCES = 'docs/nghiep-vu/122b-nguon-thap-cao-nhat.md';
 const LANGS = ['vi', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it'];
 const FILES = ['index.html', 'game.css', 'data.js', 'core.js', 'text.js', 'notes.js', 'art.js', 'sound.js', 'game.js', ...LANGS.map((l) => `locales/${l}.js`)].map((f) => DIR + f);
 const require = createRequire(import.meta.url), load = (f: string) => require('../../' + DIR + f);

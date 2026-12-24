@@ -1,6 +1,6 @@
 /**
  * Sổ kỹ sư: mỗi trang là một mục của Sổ tay học tập (G9K.learn, docs/nghiep-vu/101-chip-goi-y-va-so-tay-hoc-tap.md).
- * Chữ nằm trong locales/*.js (khoá n1…n8), số nằm trong data.js. Nguồn đầy đủ: docs/nghiep-vu/118b-nguon-thap-cao-nhat.md
+ * Chữ nằm trong locales/*.js (khoá n1…n8), số nằm trong data.js. Nguồn đầy đủ: docs/nghiep-vu/122b-nguon-thap-cao-nhat.md
  * Mã (id) đã lên kệ thì không đổi. stage: chặng mở trang này.
  */
 (function (root) {

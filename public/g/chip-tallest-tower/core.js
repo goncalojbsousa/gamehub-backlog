@@ -1,6 +1,6 @@
 /**
  * Luật của sáu chặng, không đụng tới màn hình nên chạy được trong test (tests/player/chip-tallest-tower.test.ts).
- * Đây là mô hình đơn giản để chơi, không phải phép tính thiết kế. docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md mục 4.
+ * Đây là mô hình đơn giản để chơi, không phải phép tính thiết kế. docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md mục 4.
  * Mỗi chặng tối đa 1.000 điểm, ít nhất 100. Không số ngẫu nhiên: sáu bản vẽ (plan) xoay vòng theo số lượt đã xong.
  */
 (function (root) {

@@ -65,7 +65,7 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
  * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
- * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md).
+ * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md).
  */
 export const ownGames: OwnGame[] = [
     {

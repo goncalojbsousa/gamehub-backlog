@@ -1,4 +1,4 @@
-# 118b · Nguồn của Chip chinh phục tháp cao nhất Thế Giới
+# 122b · Nguồn của Chip chinh phục tháp cao nhất Thế Giới
 
 Tra ngày 24/12/2026. Số nằm ở `public/g/chip-tallest-tower/data.js`, chữ ở `locales/`. **Chưa có tiến sĩ nào ký**, nên game không ghi nhãn kiểm chứng.
 

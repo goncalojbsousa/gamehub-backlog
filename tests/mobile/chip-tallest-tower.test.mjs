@@ -1,4 +1,4 @@
-// Chip chinh phục tháp cao nhất Thế Giới (docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md) on phones and a laptop: the six stages are
+// Chip chinh phục tháp cao nhất Thế Giới (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md) on phones and a laptop: the six stages are
 // played with real presses, one build is one round with one whole score, nothing is cut off in any of the 12 languages, a build is kept.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

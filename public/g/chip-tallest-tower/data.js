@@ -1,5 +1,5 @@
 /**
- * Số liệu có thật dùng trong game Chip chinh phục tháp cao nhất Thế Giới. Nguồn từng số: docs/nghiep-vu/118b-nguon-thap-cao-nhat.md
+ * Số liệu có thật dùng trong game Chip chinh phục tháp cao nhất Thế Giới. Nguồn từng số: docs/nghiep-vu/122b-nguon-thap-cao-nhat.md
  *
  * KHI CÓ THÁP CAO HƠN HOÀN THÀNH: chỉ sửa tệp này (record, next). Mọi câu chữ ở 12 ngôn ngữ lấy số từ đây qua {tên}.
  */

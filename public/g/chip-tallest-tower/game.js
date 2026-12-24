@@ -1,4 +1,4 @@
-/** Chip chinh phục tháp cao nhất Thế Giới · Game9K. Luật ở core.js, hình ở art.js, chữ ở locales/. docs/nghiep-vu/118-chip-chinh-phuc-thap-cao-nhat.md */
+/** Chip chinh phục tháp cao nhất Thế Giới · Game9K. Luật ở core.js, hình ở art.js, chữ ở locales/. docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md */
 TowerText.load(function () {
     'use strict';
     var C = TowerCore, A = TowerArt, X = TowerText.t, N = TowerNotes.PAGES, F = TowerData, $ = function (id) { return document.getElementById(id); };
