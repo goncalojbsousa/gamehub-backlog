@@ -2048,7 +2048,7 @@ const vi = {
     "quality.trial":
         "Đang thử",
     "quality.liked":
-        "{p}% người chơi thích, trong {n} lượt chấm trên GamePix.",
+        "{p}% người chơi thích, trong {n} lượt chấm.",
     "quality.likedBody":
         "Game được chọn từ hơn 20.000 game theo lượt chấm thật của người chơi, rồi được xem lại tên, mô tả và bìa. Khi đủ 200 lượt mở trong 28 ngày tại Game9K, game có thêm điểm Q của riêng Game9K.",
     "quality.badgeLabel":
@@ -2551,6 +2551,12 @@ const vi = {
         "Dành cho studio game",
     "footer.copyright":
         "Khiếu nại bản quyền",
+    "footer.security":
+        "Báo lỗi bảo mật",
+    "seo.security.title":
+        "Báo lỗi bảo mật",
+    "seo.security.description":
+        "Tìm thấy lỗ hổng trên Game9K? Xem phạm vi được thử, cách gửi báo cáo, thời gian phản hồi, cam kết bảo vệ người báo lỗi và cách ghi công.",
     "studio.f.image":
         "Link ảnh bìa",
     "studio.f.imageHint":
@@ -6782,6 +6788,8 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip soi chỗ sai",
     "nav.wiki":
         "Wiki Game9K",
     "wiki.readOn":
@@ -6800,6 +6808,10 @@ const vi = {
         "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip chinh phục tháp cao nhất Thế Giới",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip tìm hiểu Thoát Vị",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip tập gọi tên gia phả 18 đời",
     "astro.where.vnPart":
         "Thấy được ở: {where}. Ở Việt Nam chỉ thấy một phần, tuỳ nơi.",
     "astro.where.none":
@@ -6808,6 +6820,8 @@ const vi = {
         "Chip dặn nhé: đừng nhìn thẳng vào Mặt Trời, kể cả khi bị che một phần. Dùng kính xem nhật thực đạt chuẩn ISO 12312-2, hoặc xem bóng qua lỗ kim chiếu lên giấy. Kính râm, phim chụp hay kính hun khói đều không an toàn. Trẻ em xem cùng người lớn.",
     "astro.eyes.short":
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip Lai Giống Lúa",
 };
 
 export type TranslationKey = keyof typeof vi;

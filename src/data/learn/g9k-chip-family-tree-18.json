@@ -1,0 +1,269 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "count-up",
+   "kind": "tip",
+   "title": {
+    "vi": "Đếm lên từng bậc",
+    "en": "Count up step by step"
+   },
+   "text": {
+    "vi": "Từ ba bậc trở lên có thứ tự: tằng, cao, thiên, liệt, thái, viễn, tị. Bắt đầu từ tên nhớ chắc nhất rồi đếm tiếp.",
+    "en": "From three steps up the order is: tằng, cao, thiên, liệt, thái, viễn, tị. Start from the name you know best and count on."
+   }
+  },
+  {
+   "id": "count-down",
+   "kind": "tip",
+   "title": {
+    "vi": "Đếm xuống từng bậc",
+    "en": "Count down step by step"
+   },
+   "text": {
+    "vi": "Từ ba bậc trở xuống có thứ tự: tằng, huyền, lai, côn, nhưng, vân, nhĩ. Ngày thường ta nói con, cháu, chắt, chút, chít.",
+    "en": "From three steps down the order is: tằng, huyền, lai, côn, nhưng, vân, nhĩ. The everyday words are con, cháu, chắt, chút, chít."
+   }
+  },
+  {
+   "id": "above-or-below",
+   "kind": "tip",
+   "title": {
+    "vi": "Tổ ở trên, tôn ở dưới",
+    "en": "Tổ is above, tôn is below"
+   },
+   "text": {
+    "vi": "Tên có chữ \"tổ\" là đời phía trên. Tên có chữ \"tôn\" là đời phía dưới. Vì vậy tằng tổ và tằng tôn cách bạn bằng nhau, mỗi tên một phía.",
+    "en": "Names with \"tổ\" are above you and names with \"tôn\" are below. So tằng tổ and tằng tôn are equally far from you, one on each side."
+   }
+  },
+  {
+   "id": "walk-the-tree",
+   "kind": "tip",
+   "title": {
+    "vi": "Đi từng bậc trên cây",
+    "en": "Walk along the tree"
+   },
+   "text": {
+    "vi": "\"Cha mẹ của\" là lên một bậc, \"con của\" là xuống một bậc, \"ông bà của\" là lên hai bậc.",
+    "en": "\"Parents of\" is one step up, \"children of\" is one step down, \"grandparents of\" is two steps up."
+   }
+  },
+  {
+   "id": "up-9",
+   "kind": "found",
+   "title": {
+    "vi": "tị tổ 鼻祖, đời +9",
+    "en": "tị tổ 鼻祖, step +9"
+   },
+   "text": {
+    "vi": "Đời thứ chín phía trên, xa nhất trong 18 đời. Chữ \"tị\" nghĩa là cái mũi, và cũng có nghĩa là bắt đầu. Ngày thường, tị tổ còn chỉ người mở đầu một dòng họ hay một nghề.",
+    "en": "Nine generations above you, the farthest of the eighteen. The character means \"nose\", and also \"beginning\". Usually it names the founder of a family or a craft."
+   }
+  },
+  {
+   "id": "up-8",
+   "kind": "found",
+   "title": {
+    "vi": "viễn tổ 遠祖, đời +8",
+    "en": "viễn tổ 遠祖, step +8"
+   },
+   "text": {
+    "vi": "Đời thứ tám phía trên. Chữ \"viễn\" nghĩa là xa.",
+    "en": "Eight generations above you. \"Viễn\" means far."
+   }
+  },
+  {
+   "id": "up-7",
+   "kind": "found",
+   "title": {
+    "vi": "thái tổ 太祖, đời +7",
+    "en": "thái tổ 太祖, step +7"
+   },
+   "text": {
+    "vi": "Đời thứ bảy phía trên. Trong sử sách, \"Thái Tổ\" còn là danh hiệu của một số vị vua mở đầu một triều đại.",
+    "en": "Seven generations above you. In history books \"Thái Tổ\" is also the title of some kings who founded a dynasty."
+   }
+  },
+  {
+   "id": "up-6",
+   "kind": "found",
+   "title": {
+    "vi": "liệt tổ 烈祖, đời +6",
+    "en": "liệt tổ 烈祖, step +6"
+   },
+   "text": {
+    "vi": "Đời thứ sáu phía trên, cha mẹ của thiên tổ.",
+    "en": "Six generations above you, the parents of thiên tổ."
+   }
+  },
+  {
+   "id": "up-5",
+   "kind": "found",
+   "title": {
+    "vi": "thiên tổ 天祖, đời +5",
+    "en": "thiên tổ 天祖, step +5"
+   },
+   "text": {
+    "vi": "Đời thứ năm phía trên, cha mẹ của cao tổ. Chữ \"thiên\" nghĩa là trời.",
+    "en": "Five generations above you, the parents of cao tổ. \"Thiên\" means sky."
+   }
+  },
+  {
+   "id": "up-4",
+   "kind": "found",
+   "title": {
+    "vi": "cao tổ 高祖 (kị, sơ), đời +4",
+    "en": "cao tổ 高祖 (kị, sơ), step +4"
+   },
+   "text": {
+    "vi": "Đời thứ tư phía trên: cha mẹ của cụ. Miền Bắc gọi là kị, miền Nam gọi là ông sơ, bà sơ. Mỗi người có 16 người ở đời này, tính cả họ nội và họ ngoại.",
+    "en": "Four generations above you: your great-grandparents’ parents. People in the North say kị, in the South ông sơ and bà sơ. Everyone has 16 of them, counting both sides."
+   }
+  },
+  {
+   "id": "up-3",
+   "kind": "found",
+   "title": {
+    "vi": "tằng tổ 曾祖 (cụ, cố), đời +3",
+    "en": "tằng tổ 曾祖 (cụ, cố), step +3"
+   },
+   "text": {
+    "vi": "Đời thứ ba phía trên: cha mẹ của ông bà. Miền Bắc gọi là cụ, miền Nam gọi là ông cố, bà cố. Người Nghệ Tĩnh cũng quen dùng chữ \"cố\".",
+    "en": "Three generations above you: your grandparents’ parents. People in the North say cụ, in the South ông cố and bà cố."
+   }
+  },
+  {
+   "id": "up-2",
+   "kind": "found",
+   "title": {
+    "vi": "tổ phụ, tổ mẫu 祖父母 (ông bà), đời +2",
+    "en": "tổ phụ, tổ mẫu 祖父母 (ông bà), step +2"
+   },
+   "text": {
+    "vi": "Ông bà, đời thứ hai phía trên. Ai cũng có ông bà nội và ông bà ngoại: bốn người, bên nào cũng là nhà mình.",
+    "en": "Grandparents, two generations above you. Everyone has four, two on each side of the family."
+   }
+  },
+  {
+   "id": "up-1",
+   "kind": "found",
+   "title": {
+    "vi": "phụ, mẫu 父母 (cha mẹ), đời +1",
+    "en": "phụ, mẫu 父母 (cha mẹ), step +1"
+   },
+   "text": {
+    "vi": "Cha mẹ, đời ngay phía trên bạn. Mỗi vùng có thêm cách gọi thân thương riêng: bố, ba, tía, má, mạ...",
+    "en": "Parents, one generation above you. Each region has its own loving words for them: bố, ba, tía, má, mạ..."
+   }
+  },
+  {
+   "id": "down-1",
+   "kind": "found",
+   "title": {
+    "vi": "tử 子 (con), đời −1",
+    "en": "tử 子 (con), step −1"
+   },
+   "text": {
+    "vi": "Con, đời ngay phía dưới.",
+    "en": "Children, one generation below."
+   }
+  },
+  {
+   "id": "down-2",
+   "kind": "found",
+   "title": {
+    "vi": "tôn 孫 (cháu), đời −2",
+    "en": "tôn 孫 (cháu), step −2"
+   },
+   "text": {
+    "vi": "Cháu là con của con. Chữ \"tôn\" có mặt trong tên của mọi đời phía dưới nữa.",
+    "en": "Grandchildren. The word \"tôn\" stands in the names of all the generations below this one."
+   }
+  },
+  {
+   "id": "down-3",
+   "kind": "found",
+   "title": {
+    "vi": "tằng tôn 曾孫 (chắt), đời −3",
+    "en": "tằng tôn 曾孫 (chắt), step −3"
+   },
+   "text": {
+    "vi": "Chắt là con của cháu. Với chắt, mình là cụ, hay ông cố, bà cố.",
+    "en": "Great-grandchildren. To a chắt, you are a cụ or a cố."
+   }
+  },
+  {
+   "id": "down-4",
+   "kind": "found",
+   "title": {
+    "vi": "huyền tôn 玄孫 (chút), đời −4",
+    "en": "huyền tôn 玄孫 (chút), step −4"
+   },
+   "text": {
+    "vi": "Con của chắt. Ngày nay hay gọi là chút, có nơi và có sách gọi là chít.",
+    "en": "The children of a chắt. The usual word today is chút; some places and some books say chít."
+   }
+  },
+  {
+   "id": "down-5",
+   "kind": "found",
+   "title": {
+    "vi": "lai tôn 來孫 (chít), đời −5",
+    "en": "lai tôn 來孫 (chít), step −5"
+   },
+   "text": {
+    "vi": "Con của huyền tôn. Ngày nay hay gọi là chít, có nơi và có sách gọi khác.",
+    "en": "The children of huyền tôn. The usual word today is chít; some places and some books differ."
+   }
+  },
+  {
+   "id": "down-6",
+   "kind": "found",
+   "title": {
+    "vi": "côn tôn 晜孫, đời −6",
+    "en": "côn tôn 晜孫, step −6"
+   },
+   "text": {
+    "vi": "Đời thứ sáu phía dưới. Tên này chủ yếu gặp trong sách và gia phả.",
+    "en": "Six generations below. You meet this name mostly in books and family records."
+   }
+  },
+  {
+   "id": "down-7",
+   "kind": "found",
+   "title": {
+    "vi": "nhưng tôn 仍孫, đời −7",
+    "en": "nhưng tôn 仍孫, step −7"
+   },
+   "text": {
+    "vi": "Đời thứ bảy phía dưới, con của côn tôn.",
+    "en": "Seven generations below, the children of côn tôn."
+   }
+  },
+  {
+   "id": "down-8",
+   "kind": "found",
+   "title": {
+    "vi": "vân tôn 雲孫, đời −8",
+    "en": "vân tôn 雲孫, step −8"
+   },
+   "text": {
+    "vi": "Đời thứ tám phía dưới. Chữ \"vân\" nghĩa là mây.",
+    "en": "Eight generations below. \"Vân\" means cloud."
+   }
+  },
+  {
+   "id": "down-9",
+   "kind": "found",
+   "title": {
+    "vi": "nhĩ tôn 耳孫, đời −9",
+    "en": "nhĩ tôn 耳孫, step −9"
+   },
+   "text": {
+    "vi": "Đời thứ chín phía dưới, xa nhất trong 18 đời. Chữ \"nhĩ\" nghĩa là tai. Nhiều sách dùng tên này cho con cháu đời xa nói chung.",
+    "en": "Nine generations below, the farthest of the eighteen. \"Nhĩ\" means ear. Many books use it for distant descendants in general."
+   }
+  }
+ ]
+}

@@ -2046,7 +2046,7 @@ const ja: Catalogue = {
     "quality.trial":
         "お試し中",
     "quality.liked":
-        "GamePixの{n}票のうち、{p}%が「好き」と評価。",
+        "{n}票のうち、{p}%が「好き」と評価。",
     "quality.likedBody":
         "2万本以上からプレイヤーの実際の投票で選び、タイトル・説明・カバーを確認しました。Game9Kで28日間に200セッションに達すると、Game9K独自のQスコアも付きます。",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const ja: Catalogue = {
         "ゲームスタジオの方へ",
     "footer.copyright":
         "著作権に関する申し立て",
+    "footer.security":
+        "セキュリティ",
+    "seo.security.title":
+        "セキュリティの問題を報告する",
+    "seo.security.description":
+        "Game9K で脆弱性を見つけた方へ。試してよい範囲、報告の送り方、返信までの期間、報告者を保護する約束、お名前の掲載について説明します。ほかの人に話す前に、まず私たちにお知らせください。",
     "studio.f.image":
         "カバー画像のリンク",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip のまちがいさがし",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":
@@ -6798,6 +6806,10 @@ const ja: Catalogue = {
         "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip、世界一高いタワーをつくる",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip と椎間板のひみつ",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip と18世代の呼び名",
     "astro.where.vnPart":
         "見える地域：{where}。ベトナムでは一部の地域で部分食だけが見えます。",
     "astro.where.none":
@@ -6806,6 +6818,8 @@ const ja: Catalogue = {
         "Chip からのお願い：一部が欠けているときでも、太陽を直接見ないでね。ISO 12312-2 規格に合った日食グラスを使うか、小さな穴を通して紙に映した太陽の像を見よう。サングラス、写真フィルム、すすをつけたガラスは安全ではありません。子どもは大人と一緒に見てね。",
     "astro.eyes.short":
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
+    "owngame.g9k-rice-breeder.title":
+        "Chip の稲の品種づくり",
 };
 
 export default ja;

@@ -2046,7 +2046,7 @@ const fr: Catalogue = {
     "quality.trial":
         "En test",
     "quality.liked":
-        "{p} % des joueurs ont aimé, sur {n} votes sur GamePix.",
+        "{p} % des joueurs ont aimé, sur {n} votes.",
     "quality.likedBody":
         "Choisi parmi plus de 20 000 jeux selon les vrais votes des joueurs, puis revu : titre, description et couverture. Après 200 sessions sur Game9K en 28 jours, il reçoit aussi la note Q de Game9K.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const fr: Catalogue = {
         "Pour les studios de jeux",
     "footer.copyright":
         "Réclamations de droits d’auteur",
+    "footer.security":
+        "Sécurité",
+    "seo.security.title":
+        "Signaler un problème de sécurité",
+    "seo.security.description":
+        "Vous avez trouvé une faille sur Game9K ? Voyez ce que vous pouvez tester, comment la signaler, nos délais de réponse et la protection accordée.",
     "studio.f.image":
         "Lien de l’image de couverture",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const fr: Catalogue = {
         "Chip, décollage spatial",
     "owngame.g9k-time-train.title":
         "Le train du temps",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip cherche l’erreur",
     "nav.wiki":
         "Wiki Game9K",
     "wiki.readOn":
@@ -6798,6 +6806,10 @@ const fr: Catalogue = {
         "Game9K Plus, facultatif : salons plus grands, tournois, décorations. Pas encore de date, et jamais payer pour gagner",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip construit la plus haute tour du monde",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip explore le disque du dos",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip apprend les noms de 18 générations",
     "astro.where.vnPart":
         "Visible depuis : {where}. Au Vietnam, éclipse partielle seulement, selon le lieu.",
     "astro.where.none":
@@ -6806,6 +6818,8 @@ const fr: Catalogue = {
         "Le conseil de Chip : ne regarde jamais le Soleil en face, même en partie caché. Utilise des lunettes d'éclipse conformes à la norme ISO 12312-2, ou regarde son image projetée sur du papier à travers un petit trou. Lunettes de soleil, pellicule photo et verre fumé ne protègent pas. Les enfants regardent avec un adulte.",
     "astro.eyes.short":
         "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip croise les riz",
 };
 
 export default fr;

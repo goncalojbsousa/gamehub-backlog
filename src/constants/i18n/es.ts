@@ -2046,7 +2046,7 @@ const es: Catalogue = {
     "quality.trial":
         "En prueba",
     "quality.liked":
-        "Gustó al {p} % de los jugadores, de {n} votos en GamePix.",
+        "Gustó al {p} % de los jugadores, de {n} votos.",
     "quality.likedBody":
         "Elegido entre más de 20 000 juegos por los votos reales de los jugadores; después se revisaron título, descripción y portada. Con 200 sesiones en Game9K en 28 días recibe también la puntuación Q propia de Game9K.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const es: Catalogue = {
         "Para estudios de juegos",
     "footer.copyright":
         "Reclamaciones de derechos de autor",
+    "footer.security":
+        "Seguridad",
+    "seo.security.title":
+        "Informar de un problema de seguridad",
+    "seo.security.description":
+        "¿Has encontrado una vulnerabilidad en Game9K? Consulta qué puedes probar, cómo enviar un informe, los plazos de respuesta y la protección para quien informa.",
     "studio.f.image":
         "Enlace de la portada",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const es: Catalogue = {
         "Chip, el despegue espacial",
     "owngame.g9k-time-train.title":
         "El tren del tiempo",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip busca el error",
     "nav.wiki":
         "Wiki de Game9K",
     "wiki.readOn":
@@ -6798,6 +6806,10 @@ const es: Catalogue = {
         "Game9K Plus opcional: salas más grandes, torneos, adornos. Aún sin fecha y sin pagar para ganar",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip construye la torre más alta del mundo",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip explora el disco de la espalda",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip aprende los nombres de 18 generaciones",
     "astro.where.vnPart":
         "Visible desde: {where}. En Vietnam solo se ve parcial, según el lugar.",
     "astro.where.none":
@@ -6806,6 +6818,8 @@ const es: Catalogue = {
         "Un consejo de Chip: no mires directamente al Sol, ni siquiera cuando esté cubierto en parte. Usa gafas para eclipses que cumplan la norma ISO 12312-2, o mira su imagen proyectada en un papel a través de un agujerito. Las gafas de sol, la película fotográfica y el vidrio ahumado no son seguros. Los niños, siempre con un adulto.",
     "astro.eyes.short":
         "No mires directamente al Sol. Usa gafas ISO 12312-2 o su imagen proyectada en papel por un agujerito. Las gafas de sol no son seguras.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip cruza variedades de arroz",
 };
 
 export default es;

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản phác · Bộ sưu tập</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.view { display: grid; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+.item { min-width: 0; }
+.item .pc { padding: 6px; }
+.item h3 { font-size: 14px; line-height: 1.3; margin: 8px 2px 0; }
+.item p { font-size: 12.5px; line-height: 1.4; margin: 2px 2px 0; color: var(--muted); }
+.item .bar { height: 5px; margin: 6px 2px 0; }
+.next { display: grid; gap: 10px; }
+.next .row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; }
+.next .pc { padding: 4px; }
+.next .lock { width: 28px; height: 28px; font-size: 13px; }
+.next b { display: block; line-height: 1.3; }
+.next .bar { margin-top: 6px; }
+.next .extra { display: none; }
+.head { padding: 14px 0 12px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+    .view { grid-template-columns: minmax(0, 1fr) 24rem; align-items: start; gap: 24px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+    .side { order: 2; } .next .extra { display: grid; }
+}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<main class="page">
+<div class="head"><h1>Bưu thiếp của Chip</h1><p class="muted" id="sum"></p></div>
+<div class="view">
+    <aside class="side box next" id="next"></aside>
+    <section class="grid" id="grid"></section>
+</div>
+</main>
+<script src="data.js"></script>
+<script>
+const card = (c) => `<div class="pc ${opened(c) ? '' : 'locked'}"><div class="art"><img src="cards/${c.slug}.svg" alt="">${opened(c) ? '' : '<span class="lock">🔒</span>'}</div></div>`;
+document.querySelector('#sum').textContent = `Bạn có ${CARDS.filter(opened).length} trong 12 tấm. Chơi game thì Chip đi tới nơi mới.`;
+document.querySelector('#grid').innerHTML = CARDS.map((c) => {
+    const r = rule(c);
+    return `<article class="item">${card(c)}<h3>${c.name}</h3><p>${opened(c) ? c.where : r.text}</p>${opened(c) ? '' : bar(r.pct)}</article>`;
+}).join('');
+// Ba tấm gần nhất, mỗi loại điều kiện một tấm, theo thứ tự danh sách.
+const kinds = new Set();
+const near = CARDS.filter((c) => !opened(c) && !kinds.has(c.on[0]) && kinds.add(c.on[0])).slice(0, 3);
+document.querySelector('#next').innerHTML = '<h2>Tấm tiếp theo</h2>' + near.map((c, i) => {
+    const r = rule(c);
+    return `<div class="row ${i ? 'extra' : ''}">${card(c)}<div style="min-width:0"><b>${c.name}</b><span class="small muted">${r.text}<br>${r.have}</span>${bar(r.pct)}</div></div>`;
+}).join('') + '<span class="btn main">▶ Chơi game cùng Chip</span>';
+</script>
+</body>
+</html>

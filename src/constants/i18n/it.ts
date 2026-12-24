@@ -2046,7 +2046,7 @@ const it: Catalogue = {
     "quality.trial":
         "In prova",
     "quality.liked":
-        "Piace al {p}% dei giocatori, su {n} voti su GamePix.",
+        "Piace al {p}% dei giocatori, su {n} voti.",
     "quality.likedBody":
         "Scelto tra oltre 20.000 giochi in base ai voti reali dei giocatori, poi ricontrollato per titolo, descrizione e copertina. Dopo 200 sessioni su Game9K in 28 giorni riceve anche il punteggio Q di Game9K.",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const it: Catalogue = {
         "Per gli studi di giochi",
     "footer.copyright":
         "Segnalazioni di copyright",
+    "footer.security":
+        "Sicurezza",
+    "seo.security.title":
+        "Segnalare un problema di sicurezza",
+    "seo.security.description":
+        "Hai trovato una vulnerabilità su Game9K? Scopri che cosa puoi provare, come inviare una segnalazione, i tempi di risposta e la tutela di chi segnala.",
     "studio.f.image":
         "Link dell’immagine di copertina",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const it: Catalogue = {
         "Chip, il lancio spaziale",
     "owngame.g9k-time-train.title":
         "Il treno del tempo",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip trova l’errore",
     "nav.wiki":
         "Wiki di Game9K",
     "wiki.readOn":
@@ -6798,6 +6806,10 @@ const it: Catalogue = {
         "Game9K Plus facoltativo: stanze più grandi, tornei, decorazioni. Ancora senza data e senza pagare per vincere",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip costruisce la torre più alta del mondo",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip esplora il disco della schiena",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip impara i nomi di 18 generazioni",
     "astro.where.vnPart":
         "Visibile da: {where}. In Vietnam solo parziale, a seconda del luogo.",
     "astro.where.none":
@@ -6806,6 +6818,8 @@ const it: Catalogue = {
         "Un consiglio da Chip: non guardare mai direttamente il Sole, neanche quando è in parte coperto. Usa occhiali da eclissi conformi alla norma ISO 12312-2, oppure guarda la sua immagine proiettata su un foglio attraverso un forellino. Occhiali da sole, pellicola fotografica e vetro affumicato non sono sicuri. I bambini guardano insieme a un adulto.",
     "astro.eyes.short":
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip incrocia le varietà di riso",
 };
 
 export default it;

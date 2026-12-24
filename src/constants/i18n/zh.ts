@@ -2046,7 +2046,7 @@ const zh: Catalogue = {
     "quality.trial":
         "试用中",
     "quality.liked":
-        "{p}% 的玩家喜欢，来自 GamePix 上的 {n} 次投票。",
+        "{p}% 的玩家喜欢，来自 {n} 次投票。",
     "quality.likedBody":
         "按玩家真实投票从两万多款游戏中选出，再逐一核对名称、简介和封面。28 天内在 Game9K 打开满 200 次后，还会有 Game9K 自己的 Q 分。",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const zh: Catalogue = {
         "游戏工作室专区",
     "footer.copyright":
         "版权投诉",
+    "footer.security":
+        "安全问题",
+    "seo.security.title":
+        "报告安全问题",
+    "seo.security.description":
+        "在 Game9K 上发现漏洞？查看可测试的范围、报告方式、回复时间、对报告者的保护承诺以及署名致谢的方式。请先告诉我们，再告诉别人，让我们一起保护玩家的安全。",
     "studio.f.image":
         "封面图片链接",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip 找错误",
     "nav.wiki":
         "Game9K 百科",
     "wiki.readOn":
@@ -6798,6 +6806,10 @@ const zh: Catalogue = {
         "可选的 Game9K Plus：更大的房间、比赛、装饰。日期未定，不能花钱买胜利",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip 建造世界最高塔",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip 探秘椎间盘",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip 学叫十八代称谓",
     "astro.where.vnPart":
         "可见地区：{where}。越南只有部分地区能看到偏食。",
     "astro.where.none":
@@ -6806,6 +6818,8 @@ const zh: Catalogue = {
         "Chip 提醒你：不要直视太阳，即使它被遮住了一部分。请使用符合 ISO 12312-2 标准的日食眼镜，或让阳光穿过小孔，在纸上看太阳的影像。墨镜、胶片和熏黑的玻璃都不安全。小朋友请和大人一起看。",
     "astro.eyes.short":
         "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
+    "owngame.g9k-rice-breeder.title":
+        "Chip 水稻育种记",
 };
 
 export default zh;

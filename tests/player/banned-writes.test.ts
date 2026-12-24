@@ -16,6 +16,7 @@ const EXEMPT: Record<string, string> = {
     'auth': 'Auth.js sign-in, sign-out and callbacks: a banned account must still be able to sign out',
     'cron': 'called by Vercel with CRON_SECRET, never by an account',
     'csp-report': 'the browser posts policy reports by itself, without credentials',
+    'webhooks': 'called by an outside service (Resend) with a signature checked first, never by an account',
 };
 
 function routes(dir: string): string[] {
@@ -76,6 +77,7 @@ test('exempt groups really carry no account', () => {
         for (const f of files) {
             const text = readFileSync(f, 'utf8');
             if (group === 'cron') assert.match(text, /CRON_SECRET/, f);
+            if (group === 'webhooks') assert.match(text, /validSignature\(/, f);
         }
     }
 });

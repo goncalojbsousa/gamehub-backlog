@@ -28,7 +28,7 @@ When you run fast, your heart beats faster so that red blood cells go round more
         },
     },
     gameIds: ['g9k-heart-beat'],
-    related: ['glossary/capillary', 'glossary/white-blood-cell', 'glossary/mitochondrion'],
+    related: ['life/red-blood-cell', 'glossary/capillary', 'glossary/white-blood-cell', 'glossary/mitochondrion'],
     newsSlugs: ['heart-beat-guide'],
     sources: [
         { title: 'OpenStax Anatomy and Physiology 2e: 18.3 Erythrocytes', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes', accessed: '2026-12-24' },

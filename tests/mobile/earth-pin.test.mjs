@@ -48,8 +48,9 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: pinning
                 for (let c = 0; c < Math.min(2, i); c++) await page.locator('#bClue').click();
                 await layoutOk(page, `place ${i + 1}, ${Math.min(3, i + 1)} clues`); [x, y] = await free(page); await page.waitForTimeout(350); await page.mouse.click(x, y); assert.ok(await page.evaluate(() => EarthNow.state().pin), 'a tap drops the pin');
                 assert.ok(await page.evaluate(([x, y]) => { const b = document.querySelector('.pin').getBoundingClientRect(); return Math.hypot(b.left - x, b.top - y) < 3; }, [x, y]), 'the point of the pin is under the finger');
-                await page.locator('#bGo').click(); await layoutOk(page, `answer ${i + 1}`); await page.waitForTimeout(700);
-                assert.ok(await page.evaluate(() => [...document.querySelectorAll('.pin')].every((p) => { const b = p.getBoundingClientRect(), q = document.getElementById('panel').getBoundingClientRect(); return b.left > 0 && b.left < innerWidth && b.top > 40 && b.top < innerHeight && !(b.left > q.left && b.left < q.right && b.top > q.top && b.top < q.bottom); })), 'both pins in view');
+                await page.locator('#bGo').click(); await layoutOk(page, `answer ${i + 1}`);
+                // The map glides to show both: on a slow machine that takes longer than any fixed wait.
+                await page.waitForFunction(() => [...document.querySelectorAll('.pin')].every((p) => { const b = p.getBoundingClientRect(), q = document.getElementById('panel').getBoundingClientRect(); return b.left > 0 && b.left < innerWidth && b.top > 40 && b.top < innerHeight && !(b.left > q.left && b.left < q.right && b.top > q.top && b.top < q.bottom); }), null, { timeout: 5000 }).catch(() => assert.fail('both pins in view'));
                 assert.equal(rounds.length, 1); await page.locator('#bNext').click();
             }
             await layoutOk(page, 'result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);

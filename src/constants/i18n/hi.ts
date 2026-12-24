@@ -2046,7 +2046,7 @@ const hi: Catalogue = {
     "quality.trial":
         "परीक्षण में",
     "quality.liked":
-        "GamePix के {n} वोटों में {p}% खिलाड़ियों को पसंद आया।",
+        "{n} वोटों में {p}% खिलाड़ियों को पसंद आया।",
     "quality.likedBody":
         "20,000 से ज़्यादा गेम में से खिलाड़ियों के असली वोटों पर चुना गया, फिर नाम, विवरण और कवर दोबारा जाँचे गए। Game9K पर 28 दिनों में 200 सत्र होने पर इसे Game9K का अपना Q स्कोर भी मिलता है।",
     "quality.badgeLabel":
@@ -2549,6 +2549,12 @@ const hi: Catalogue = {
         "गेम स्टूडियो के लिए",
     "footer.copyright":
         "कॉपीराइट शिकायत",
+    "footer.security":
+        "सुरक्षा",
+    "seo.security.title":
+        "सुरक्षा समस्या की रिपोर्ट करें",
+    "seo.security.description":
+        "Game9K पर कोई सुरक्षा खामी मिली? देखें कि क्या जाँच सकते हैं, रिपोर्ट कैसे भेजें, जवाब का समय, रिपोर्ट करने वाले की सुरक्षा और श्रेय कैसे मिलता है।",
     "studio.f.image":
         "कवर इमेज लिंक",
     "studio.f.imageHint":
@@ -6780,6 +6786,8 @@ const hi: Catalogue = {
         "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip ढूँढे गलती",
     "nav.wiki":
         "Game9K विकी",
     "wiki.readOn":
@@ -6798,6 +6806,10 @@ const hi: Catalogue = {
         "वैकल्पिक Game9K Plus: बड़े रूम, टूर्नामेंट, सजावट। अभी तारीख तय नहीं, और पैसे देकर जीत नहीं",
     "owngame.g9k-chip-tallest-tower.title":
         "Chip बनाए दुनिया की सबसे ऊँची मीनार",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip और रीढ़ की डिस्क",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip सीखे 18 पीढ़ियों के नाम",
     "astro.where.vnPart":
         "कहाँ दिखेगा: {where}। वियतनाम में केवल कुछ जगहों से आंशिक दिखेगा।",
     "astro.where.none":
@@ -6806,6 +6818,8 @@ const hi: Catalogue = {
         "Chip की सलाह: सूर्य को सीधे न देखें, तब भी नहीं जब उसका कुछ हिस्सा ढका हो। ISO 12312-2 मानक वाले ग्रहण चश्मे पहनें, या बारीक छेद से कागज़ पर पड़ती सूर्य की छवि देखें। धूप का चश्मा, फ़ोटो फ़िल्म और धुएँ से काला किया काँच सुरक्षित नहीं हैं। बच्चे किसी बड़े के साथ देखें।",
     "astro.eyes.short":
         "सूर्य को सीधे न देखें। ISO 12312-2 चश्मा पहनें या बारीक छेद से कागज़ पर पड़ी छवि देखें। धूप का चश्मा सुरक्षित नहीं है।",
+    "owngame.g9k-rice-breeder.title":
+        "Chip और धान की नई किस्में",
 };
 
 export default hi;

@@ -25,7 +25,7 @@ const saving = GAMES.filter((g) => /G9K\.load\(/.test(g.js));
 /** Still silent about G9K.ready(), so the page only knows when their frame has loaded. Take a game off once it calls it; no game may be added. */
 const NO_READY = ['g9k-2048', 'g9k-ban-sao', 'g9k-co-caro', 'g9k-dau-phao-tuyet', 'g9k-do-min', 'g9k-o-an-quan', 'g9k-sudoku', 'g9k-tinh-nham', 'g9k-xay-thap', 'g9k-xe-ui-tuyet'];
 /** Keep no half-played round that opens by itself, so a challenge has nothing to set aside. */
-const NOTHING_HALF_WAY = ['g9k-bridge-builder', 'g9k-english-hunt', 'g9k-music-hall'];
+const NOTHING_HALF_WAY = ['g9k-bridge-builder', 'g9k-chip-family-tree-18', 'g9k-chip-spine-disc', 'g9k-english-hunt', 'g9k-music-hall'];
 
 test('every own game loads the SDK, opens a round and closes it', () => {
     for (const g of GAMES) assert.match(scripts(g.html)[0] ?? '', /(^|\/)g9k\.js$/, `${g.id}: g9k.js is the first script`);

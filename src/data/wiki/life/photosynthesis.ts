@@ -82,7 +82,7 @@ Chip Visits a Leaf Cell has day and night, so you have to save starch in time. I
         },
     },
     gameIds: ['g9k-leaf-cell', 'g9k-rice-field', 'g9k-molecule-lab'],
-    related: ['life/cell', 'life/mitochondrion', 'life/rice', 'chemistry/glucose', 'chemistry/carbon-dioxide'],
+    related: ['life/cell', 'life/mitochondrion', 'life/rice', 'chemistry/glucose', 'chemistry/carbon-dioxide', 'glossary/chloroplast'],
     newsSlugs: ['leaf-cell-guide', 'rice-field-guide'],
     sources: [
         { title: 'OpenStax Biology, 8.1 Overview of Photosynthesis', url: 'https://openstax.org/books/biology/pages/8-1-overview-of-photosynthesis', accessed: '2026-12-24' },
