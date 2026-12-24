@@ -26,7 +26,7 @@ A water molecule has two hydrogen atoms and one oxygen atom, so we write it as H
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['chemistry/molecule', 'glossary/atom', 'glossary/chemical-bond', 'glossary/polymer'],
+    related: ['glossary/atom', 'glossary/chemical-bond', 'glossary/polymer'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e: 1.2 Phases and Classification of Matter', url: 'https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter', accessed: '2026-12-24' },

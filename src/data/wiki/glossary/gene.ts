@@ -27,7 +27,7 @@ Gregor Mendel crossed purple-flowered peas with white-flowered ones. The first g
         },
     },
     gameIds: ['g9k-pea-garden'],
-    related: ['life/gene', 'glossary/dna', 'glossary/protein', 'glossary/mutation'],
+    related: ['glossary/dna', 'glossary/protein', 'glossary/mutation'],
     newsSlugs: ['pea-garden-guide'],
     sources: [
         { title: 'NHGRI: A Brief Guide to Genomics', url: 'https://www.genome.gov/about-genomics/fact-sheets/A-Brief-Guide-to-Genomics', accessed: '2026-12-24' },

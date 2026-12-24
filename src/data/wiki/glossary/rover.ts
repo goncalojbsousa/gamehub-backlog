@@ -27,7 +27,7 @@ In Chip in Command, you also line up the blocks “forward”, “turn” and �
         },
     },
     gameIds: ['g9k-command-car'],
-    related: ['space/mars', 'glossary/algorithm', 'glossary/planet'],
+    related: ['glossary/algorithm', 'glossary/planet'],
     sources: [
         { title: 'NASA Space Place: The Mars Rovers', url: 'https://spaceplace.nasa.gov/mars-rovers/en/', accessed: '2026-12-24' },
         { title: 'NASA: Speaking Percy’s Language', url: 'https://science.nasa.gov/blog/speaking-percys-language-how-to-talk-so-perseverance-will-listen/', accessed: '2026-12-24' },

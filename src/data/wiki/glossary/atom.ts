@@ -26,7 +26,7 @@ A ring of pure gold is made only of gold atoms. If you could keep cutting it, th
         },
     },
     gameIds: ['g9k-molecule-lab'],
-    related: ['chemistry/atom', 'glossary/molecule', 'glossary/chemical-bond', 'glossary/valence'],
+    related: ['glossary/molecule', 'glossary/chemical-bond', 'glossary/valence'],
     newsSlugs: ['molecule-lab-guide'],
     sources: [
         { title: 'OpenStax Chemistry 2e: 1.2 Phases and Classification of Matter', url: 'https://openstax.org/books/chemistry-2e/pages/1-2-phases-and-classification-of-matter', accessed: '2026-12-24' },

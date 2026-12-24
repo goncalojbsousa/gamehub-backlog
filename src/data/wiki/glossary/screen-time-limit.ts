@@ -27,7 +27,7 @@ The family agrees on 45 minutes a day, after homework. When the time is up, ever
             infobox: { 'Also called': 'play-time limit' },
         },
     },
-    related: ['world/family-groups', 'glossary/eye-rest', 'glossary/parent-companion', 'glossary/age-rating'],
+    related: ['glossary/eye-rest', 'glossary/parent-companion', 'glossary/age-rating'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

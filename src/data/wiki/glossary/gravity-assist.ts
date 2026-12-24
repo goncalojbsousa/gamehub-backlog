@@ -28,7 +28,7 @@ Voyager 2 used Jupiter, Saturn and Uranus one after another to reach Neptune in 
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/gravity-assist', 'glossary/gravity', 'glossary/orbit', 'glossary/planet'],
+    related: ['glossary/gravity', 'glossary/orbit', 'glossary/planet'],
     sources: [
         { title: 'NASA: A Gravity Assist Primer', url: 'https://science.nasa.gov/learn/basics-of-space-flight/primer/', accessed: '2026-12-24' },
         { title: 'NASA: Voyager, Planetary Voyage', url: 'https://science.nasa.gov/mission/voyager/planetary-voyage/', accessed: '2026-12-24' },

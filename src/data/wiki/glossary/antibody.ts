@@ -26,7 +26,7 @@ In Chip and the White Cell Team, bacteria tagged by antibodies are easier to eat
         },
     },
     gameIds: ['g9k-immune-team'],
-    related: ['life/antibody', 'glossary/white-blood-cell', 'glossary/protein', 'glossary/virus'],
+    related: ['glossary/white-blood-cell', 'glossary/protein', 'glossary/virus'],
     newsSlugs: ['immune-team-guide'],
     sources: [
         { title: 'NHGRI Talking Glossary: Antibody', url: 'https://www.genome.gov/genetics-glossary/Antibody', accessed: '2026-12-24' },

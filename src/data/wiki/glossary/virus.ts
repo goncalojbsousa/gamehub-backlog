@@ -27,7 +27,7 @@ Colds are usually caused by viruses. Washing your hands with soap helps you pass
         },
     },
     gameIds: ['g9k-cell-patrol'],
-    related: ['life/virus', 'glossary/bacteria', 'glossary/antibody', 'glossary/white-blood-cell'],
+    related: ['glossary/bacteria', 'glossary/antibody', 'glossary/white-blood-cell'],
     newsSlugs: ['cell-patrol-guide'],
     sources: [
         { title: 'NHGRI Talking Glossary: Virus', url: 'https://www.genome.gov/genetics-glossary/Virus', accessed: '2026-12-24' },

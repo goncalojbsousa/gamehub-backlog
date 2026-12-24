@@ -27,7 +27,7 @@ You create a group called “Our home” and send the code to your grandparents 
             infobox: { 'Also called': 'invitation code' },
         },
     },
-    related: ['world/family-groups', 'glossary/parent-companion', 'glossary/nickname', 'glossary/privacy'],
+    related: ['glossary/parent-companion', 'glossary/nickname', 'glossary/privacy'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -27,7 +27,7 @@ Today’s challenge is to finish 3 rounds of 2048 Number Merge. Everyone at home
         },
     },
     gameIds: ['g9k-2048'],
-    related: ['world/daily-challenge', 'glossary/experience-points', 'glossary/day-streak'],
+    related: ['glossary/experience-points', 'glossary/day-streak'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

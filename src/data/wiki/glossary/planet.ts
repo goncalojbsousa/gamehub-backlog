@@ -25,7 +25,7 @@ From the inside out they are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranu
 `,
         },
     },
-    related: ['space/earth', 'space/pluto', 'glossary/exoplanets', 'glossary/orbit', 'glossary/gravity'],
+    related: ['glossary/exoplanets', 'glossary/orbit', 'glossary/gravity'],
     sources: [
         { title: 'NASA Space Place: What Is a Planet?', url: 'https://spaceplace.nasa.gov/planet-what-is/en/', accessed: '2026-12-24' },
     ],

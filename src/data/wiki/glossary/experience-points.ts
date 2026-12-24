@@ -27,7 +27,7 @@ You try a game for the first time and finish a round. You get XP for both: tryin
             infobox: { 'Also called': 'XP' },
         },
     },
-    related: ['world/levels', 'glossary/player-rank', 'glossary/daily-challenge'],
+    related: ['glossary/player-rank', 'glossary/daily-challenge'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

@@ -27,7 +27,7 @@ Lactic acid bacteria turn milk into yogurt and give pickled cabbage its sour tas
         },
     },
     gameIds: ['g9k-immune-team', 'g9k-pond-drop'],
-    related: ['life/bacteria', 'glossary/cell', 'glossary/virus', 'glossary/white-blood-cell'],
+    related: ['glossary/cell', 'glossary/virus', 'glossary/white-blood-cell'],
     newsSlugs: ['immune-team-guide', 'pond-drop-guide'],
     sources: [
         { title: 'NHGRI Talking Glossary: Bacteria', url: 'https://www.genome.gov/genetics-glossary/Bacteria', accessed: '2026-12-24' },

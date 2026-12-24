@@ -26,7 +26,7 @@ Earth completes one orbit around the Sun in about 365 days, which is one year.
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/orbit', 'glossary/gravity', 'glossary/planet', 'glossary/perihelion'],
+    related: ['glossary/gravity', 'glossary/planet', 'glossary/perihelion'],
     sources: [
         { title: 'NASA Space Place: What Is an Orbit?', url: 'https://spaceplace.nasa.gov/orbits/en/', accessed: '2026-12-24' },
     ],
