@@ -6,6 +6,8 @@ Lập ngày 24/12/2026. Chỉ thiết kế và chấm điểm, **chưa viết m�
 
 **G = 65,8. Chưa đạt (cần từ 70). Đề nghị chưa làm.**
 
+> **Ngoại lệ (24/12/2026):** sau khi xem điểm này, chủ dự án quyết "Vẫn làm, ghi ngoại lệ". Game được làm dù G dưới 70. Điểm giữ nguyên, không sửa cho đạt. Ngoại lệ chỉ áp dụng cho game này và chỉ cho cổng 1; cổng 2, 3, 4, 5 vẫn áp dụng đủ.
+
 | Mục | Trọng số | Điểm | Góp vào G |
 | --- | --- | --- | --- |
 | Nhu cầu | 0,40 | 62 | 24,8 |
@@ -203,8 +205,7 @@ Giữ nguyên các mục khác, G đạt 70 khi **Nhu cầu từ 73** hoặc **K
 2. **Thử đưa 2 đến 3 game mê cung sẵn có lên kệ.** Ứng viên: Dash Heroes: Labyrinth, Burrow Blitz, Maze Madness Adventure. Phải chơi thử trên điện thoại trước. Rẻ hơn làm game mới, và đúng việc chính của cổng là tuyển chọn (luật P1).
 3. **Chấm lại sau 09/01/2027.** Nếu Mê cung Giáng Sinh bị gỡ, có thể xét "Chip Và Con Nước" như bản **thay thế** chứ không phải game thêm.
 
-## 8. Cần chủ dự án quyết
+## 8. Quyết định của chủ dự án
 
-1. Đồng ý **chưa làm** và chấm lại sau 09/01/2027? Đề nghị: đồng ý.
-2. Nếu vẫn muốn làm dù G dưới 70: cần ghi rõ đây là ngoại lệ của skill, vì ngưỡng G ≥ 70 là luật cổng 1.
-3. Có nới luật ở tài liệu 44 để phụ kiện của Chip hiện trong game không? Câu này dùng chung cho mọi game có Chip, nên quyết được độc lập.
+1. **Làm hay chờ:** vẫn làm, ghi ngoại lệ (24/12/2026).
+2. **Phụ kiện của Chip trong game:** chưa quyết. Luật ở tài liệu 44 còn hiệu lực, nên bản đầu Chip chỉ đeo khăn xanh.
