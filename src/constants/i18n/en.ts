@@ -6804,6 +6804,8 @@ const en: Catalogue = {
         "Taking support for studios on Launchpad, through a licensed payment provider",
     "roadmap.item.5.0.0.features.8":
         "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip Explores the Spinal Disc",
     "owngame.g9k-chip-family-tree-18.title":
         "Chip Names 18 Generations",
     "astro.where.vnPart":

@@ -67,7 +67,8 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
  * 'g9k-chip-family-tree-18' in 20270129090000_own_game_chip_family_tree_18 (docs/nghiep-vu/119-chip-family-tree-18.md),
  * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
- * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md).
+ * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
+ * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -531,6 +532,15 @@ export const ownGames: OwnGame[] = [
         searchEn: 'Spot the mistake 3D animal anatomy puzzle, biology.',
         category: 'puzzle',
     },
+    {
+        id: 'g9k-chip-spine-disc',
+        title: 'Chip tìm hiểu Thoát Vị',
+        url: '/g/chip-spine-disc/index.html',
+        image: '/g/covers/chip-spine-disc.png',
+        description: 'Chăm đĩa đệm thắt lưng qua một ngày: ngồi học, gõ máy, bê thùng, đi ngủ. Chọn tư thế rồi xem đĩa đệm bị ép hay hút nước, ghi điểm khi lưng được nhẹ. Bốn nhân vật, một ngày dài đổi mỗi hôm, có màn ôn trước và sổ tay.',
+        searchEn: 'Human body health simulation: spine, intervertebral disc, posture, back care.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -592,4 +602,5 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-chip-family-tree-18': ['MEMORY', 'LOGIC'],
     'g9k-rice-breeder': ['LOGIC', 'MATH'],
     'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
+    'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
 };
