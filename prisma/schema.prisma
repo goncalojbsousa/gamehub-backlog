@@ -57,7 +57,7 @@ model User {
 
   // Relationships
   accounts                Account[] // OAuth account connections
-  passkeys                Passkey[] // Passkeys an adult added after signing in (doc 115)
+  passkeys                Passkey[] // Passkeys an adult added after signing in (doc 116)
   gameStatus              UserGameStatus[] // User's game status tracking
   reviews                 Review[] // User's game reviews
   reportsReported         Report[]                @relation("ReportReporter") // Reports this user submitted
@@ -151,7 +151,7 @@ model Account {
   @@index([userId], name: "idx_account_user")
 }
 
-// Passkey an adult added to an existing account (docs/nghiep-vu/115-dang-nhap-passkey.md).
+// Passkey an adult added to an existing account (docs/nghiep-vu/116-dang-nhap-passkey.md).
 // Public key only: the private key and any fingerprint or face stay on the person's device.
 model Passkey {
   id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid

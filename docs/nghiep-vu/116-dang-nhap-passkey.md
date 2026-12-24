@@ -1,6 +1,6 @@
-# 115 · Đăng nhập bằng passkey cho cha mẹ và người lớn
+# 116 · Đăng nhập bằng passkey cho cha mẹ và người lớn
 
-Ngày 24/12/2026. Trạng thái: **bản đề xuất**. Code nằm ở nhánh `claude/passkey-login`, chờ chủ dự án duyệt. Migration **chưa áp** lên Supabase.
+Ngày 24/12/2026. Trạng thái: chủ dự án **đã duyệt phương án** (24/12/2026, phiên điều phối chuyển lời). SQL được duyệt riêng; migration **chưa áp** lên Supabase.
 
 ## 1. Tóm tắt
 
@@ -90,7 +90,7 @@ Bảng `Passkey`: mã credential, **khoá công khai**, bộ đếm, kiểu kế
 
 ## 7. Triển khai
 
-1. Chủ dự án duyệt phương án và SQL.
+1. Chủ dự án duyệt SQL (phương án đã duyệt 24/12/2026).
 2. Phiên điều phối áp migration `20270127100000_passkeys`, ghi `_prisma_migrations`.
 3. Gộp PR. Thứ tự 2 và 3 đổi được: khi chưa có bảng, nút và mục cài đặt tự ẩn.
 
@@ -106,6 +106,7 @@ Bảng `Passkey`: mã credential, **khoá công khai**, bộ đếm, kiểu kế
 
 - Test máy chủ `tests/player/passkey.test.ts`: chữ ký thật, từ chối trang khác, câu đố khác, máy chưa mở khoá, khoá tráo, gửi lại.
 - Test SQL `tools/db-test/passkeys.test.sql` và test giao diện `tests/mobile/passkey.test.mjs` (390×844, 1440×900).
+- Mục Passkey trong Cài đặt đủ 12 ngôn ngữ: [390×844](anh/116-passkey-12-ngon-ngu-390.webp), [1440×900](anh/116-passkey-12-ngon-ngu-1440.webp).
 - Chạy tay cả luồng với Postgres tạm, Auth.js thật và máy xác thực ảo của Chromium: thêm, đăng nhập, gửi lại bị chặn, gỡ rồi không vào được nữa.
 - Sửa kèm một lỗi có sẵn trong `src/context/playerContext.tsx`: sau khi đăng nhập, dòng "Đã lưu N lượt chơi vào tài khoản" lúc hiện lúc không. Thẻ mời passkey dựa vào cùng tín hiệu đó.
 

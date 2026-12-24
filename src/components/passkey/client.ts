@@ -1,4 +1,4 @@
-/** Browser side of passkeys (docs/nghiep-vu/115-dang-nhap-passkey.md). SimpleWebAuthn loads only when someone presses a passkey button. */
+/** Browser side of passkeys (docs/nghiep-vu/116-dang-nhap-passkey.md). SimpleWebAuthn loads only when someone presses a passkey button. */
 import { signIn } from 'next-auth/react';
 import type { PasskeyItem } from '@/src/lib/passkey/rules';
 import type { PasskeyCopy } from './copy';

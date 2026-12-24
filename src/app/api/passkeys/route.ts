@@ -9,7 +9,7 @@ import { MAX_RESPONSE_LENGTH, passkeysReady, savePasskey, toItem } from '@/src/l
 
 const NO_STORE = { headers: { 'Cache-Control': 'no-store' } };
 
-/** GET /api/passkeys: the account's own passkeys, and whether it may add one now (docs/nghiep-vu/115). */
+/** GET /api/passkeys: the account's own passkeys, and whether it may add one now (docs/nghiep-vu/116). */
 export async function GET(request: Request) {
     if (!relyingParty(request.headers) || !(await passkeysReady(prisma))) {
         return NextResponse.json({ available: false, refusal: null, items: [] } satisfies PasskeyList, NO_STORE);

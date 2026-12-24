@@ -24,7 +24,7 @@ interface SignInPageProps {
     providers?: AuthProviderAvailability;
     /** Same-origin path to land on after sign-in (from `?callbackUrl=`). */
     callbackUrl?: string;
-    /** Passkeys are switched on (the table exists; docs/nghiep-vu/115). */
+    /** Passkeys are switched on (the table exists; docs/nghiep-vu/116). */
     passkey?: boolean;
 }
 

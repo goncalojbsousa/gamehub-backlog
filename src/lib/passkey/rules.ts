@@ -1,4 +1,4 @@
-/** Passkey rules shared by the server and the settings page (docs/nghiep-vu/115-dang-nhap-passkey.md). No secrets, no database. */
+/** Passkey rules shared by the server and the settings page (docs/nghiep-vu/116-dang-nhap-passkey.md). No secrets, no database. */
 import { isMinor } from '@/src/lib/player/age';
 
 export const MAX_PASSKEYS = 10;

@@ -1,4 +1,4 @@
-// Passkeys (docs/nghiep-vu/115): the real checks against a small authenticator made here with node:crypto
+// Passkeys (docs/nghiep-vu/116): the real checks against a small authenticator made here with node:crypto
 // (ES256, attestation "none"), a table in memory instead of the database.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

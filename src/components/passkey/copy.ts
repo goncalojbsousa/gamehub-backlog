@@ -1,4 +1,4 @@
-/** Wording of passkeys: sign-in page, settings and the one-time card (docs/nghiep-vu/115-dang-nhap-passkey.md). Vietnamese and English are here; the other ten languages are in copy-locales/, loaded when chosen. */
+/** Wording of passkeys: sign-in page, settings and the one-time card (docs/nghiep-vu/116-dang-nhap-passkey.md). Vietnamese and English are here; the other ten languages are in copy-locales/, loaded when chosen. */
 import { useLanguage } from '@/src/context/languageContext';
 import { usePageCopy, type CopyLoaders } from '@/src/lib/i18n/use-page-copy';
 

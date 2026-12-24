@@ -1,4 +1,4 @@
--- Passkeys (docs/nghiep-vu/115): one credential belongs to one account, only sane rows, gone with the account,
+-- Passkeys (docs/nghiep-vu/116): one credential belongs to one account, only sane rows, gone with the account,
 -- no access for the public roles, and a challenge signs in once.
 do $$
 declare

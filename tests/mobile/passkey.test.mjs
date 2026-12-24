@@ -1,4 +1,4 @@
-// Passkeys on the real pages (docs/nghiep-vu/115-dang-nhap-passkey.md): the settings section, the one-time card after a first
+// Passkeys on the real pages (docs/nghiep-vu/116-dang-nhap-passkey.md): the settings section, the one-time card after a first
 // sign-in, and who never sees them. The account and the API are stand-ins (CI has no database); the checks on
 // the server are in tests/player/passkey.test.ts. PASSKEY_SHOTS=<dir> saves pictures.
 import { test } from 'node:test';
@@ -62,7 +62,7 @@ for (const engine of ENGINES) for (const size of SIZES) {
         await page.waitForFunction(() => document.querySelectorAll('[data-testid=passkey-settings] li').length === 1);
         assert.ok(calls.includes(`DELETE ${item(1).id}`));
         await fits();
-        for (const lang of ['ar', 'ru', 'fr']) {
+        for (const lang of ['en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it']) {
             await page.goto(`${BASE}/${lang}/user/settings`, { waitUntil: 'load' });
             await box.waitFor();
             await fits();

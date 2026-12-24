@@ -6,7 +6,7 @@ import { CHALLENGE_COOKIE, challengeCookie, issueChallenge } from '@/src/lib/pas
 import { relyingParty } from '@/src/lib/passkey/relying-party';
 import { passkeysReady, registrationOptions } from '@/src/lib/passkey/server';
 
-/** POST /api/passkeys/registration-options: what the browser needs to make a passkey. Adults who signed in just now only (docs/nghiep-vu/115). */
+/** POST /api/passkeys/registration-options: what the browser needs to make a passkey. Adults who signed in just now only (docs/nghiep-vu/116). */
 export async function POST(request: Request) {
     const banned = await refuseBanned();
     if (banned) return banned;

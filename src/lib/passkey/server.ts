@@ -1,5 +1,5 @@
 /**
- * Server side of passkeys (docs/nghiep-vu/115-dang-nhap-passkey.md): checks what the
+ * Server side of passkeys (docs/nghiep-vu/116-dang-nhap-passkey.md): checks what the
  * browser sends with SimpleWebAuthn and keeps the public key. The database is
  * passed in, so tests/player/passkey.test.ts can run the real checks without one.
  */

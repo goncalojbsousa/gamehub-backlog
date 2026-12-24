@@ -180,7 +180,7 @@ const buildProviders = (req: Request | undefined) => {
         )
     }
 
-    // Passkeys (docs/nghiep-vu/115-dang-nhap-passkey.md): added to an existing account, checked here, no password anywhere.
+    // Passkeys (docs/nghiep-vu/116-dang-nhap-passkey.md): added to an existing account, checked here, no password anywhere.
     providers.push(
         Credentials({
             id: 'passkey',

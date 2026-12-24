@@ -1,6 +1,6 @@
 'use client';
 
-/** Settings → Passkeys: add one for this device, see them all, remove one (docs/nghiep-vu/115-dang-nhap-passkey.md). */
+/** Settings → Passkeys: add one for this device, see them all, remove one (docs/nghiep-vu/116-dang-nhap-passkey.md). */
 
 import { useCallback, useEffect, useState } from 'react';
 import { signOut } from 'next-auth/react';
@@ -36,7 +36,7 @@ export function PasskeySettings() {
     useEffect(() => void load(), [load, birthYear]);
 
     if (!list?.available) return null;
-    // An account under 18 has no passkeys: nothing to show (doc 115).
+    // An account under 18 has no passkeys: nothing to show (doc 116).
     if (list.refusal === 'passkey.minor' && !list.items.length) return null;
 
     const run = async (job: () => Promise<{ bad: boolean; text: string } | null>) => {
