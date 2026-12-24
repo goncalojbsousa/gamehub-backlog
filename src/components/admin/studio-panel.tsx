@@ -23,6 +23,8 @@ import { RuleChips } from '@/src/components/studio/rule-chips';
 import { useRuleText } from '@/src/components/studio/use-rule-text';
 import { SuspendedStudios } from './suspended-studios';
 import { SubmissionThread } from '@/src/components/studio/submission-thread';
+import { MadeBySummary } from '@/src/components/made-by/made-by-fields';
+import type { MadeByParts } from '@/src/lib/made-by/rules';
 import { JamSections } from './jam-section';
 
 interface Invite {
@@ -52,6 +54,7 @@ interface Row {
     orientation: string;
     stage: Stage | null;
     usesSdk: boolean;
+    madeBy: MadeByParts | null;
     status: SubmissionStatus;
     reviewerNote: string | null;
     ruleCodes: string[];
@@ -278,6 +281,9 @@ export function StudioPanel() {
                                         <GameScan url={r.playUrl} title={r.title} />
                                     </div>
                                 )}
+                                <div className="mt-2">
+                                    <MadeBySummary value={r.madeBy} />
+                                </div>
                                 <RightsSummary row={r} />
                                 {r.reviewerNote && (
                                     <p className="mt-2 text-sm text-color_text_sec">

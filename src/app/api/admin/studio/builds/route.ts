@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/src/lib/prisma';
 import { requireAdmin } from '@/src/lib/admin/requireAdmin';
 import { BUILD_STATUSES, FIRST_BUILD_NOTE, OPEN_BUILD, type BuildStatus } from '@/src/lib/studio/builds';
+import { parseMadeBy } from '@/src/lib/made-by/rules';
 import { parseQaGates, workingDaysBetween } from '@/src/lib/studio/rules';
 
 /**
@@ -48,6 +49,7 @@ export async function GET(request: Request) {
                 imageUrl: b.imageUrl,
                 orientation: b.orientation,
                 usesSdk: b.usesSdk,
+                madeBy: parseMadeBy(b.madeBy),
                 status,
                 qaGates: parseQaGates(b.qaGates),
                 ruleCodes: b.ruleCodes,

@@ -6,6 +6,8 @@ import { MAX_WAITING } from '@/src/lib/studio/rules';
 import { OPEN_BUILD, buildSchema, canSendBuild, nextBuildNumber } from '@/src/lib/studio/builds';
 import { buildGame, gameBuilds } from '@/src/lib/studio/builds-server';
 import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, studioRole, waitingForQa } from '@/src/lib/studio/server';
+import { aiUseOf } from '@/src/lib/made-by/rules';
+import { readDeclaration } from '@/src/lib/studio/declaration';
 import { refuseBanned } from '@/src/lib/auth/active-user';
 
 /** GET /api/studio/games/{slug}/builds — G1: the builds of one approved game, for members of its studio. */
@@ -58,6 +60,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
     const declaration = await prisma.submissionDeclaration.findFirst({ where: { submissionId: game.submissionId }, orderBy: { createdAt: 'desc' } });
     if (!declaration) return NextResponse.json({ error: 'declaration_required' }, { status: 409 });
 
+    const ai = aiUseOf(build.madeBy);
     const created = await prisma
         .$transaction(async (tx) => {
             const row = await tx.gameBuild.create({
@@ -70,11 +73,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
                     imageUrl: build.imageUrl,
                     orientation: build.orientation,
                     usesSdk: build.usesSdk || report.rounds === 'g9k',
+                    madeBy: build.madeBy,
                     submittedById: user.id,
                 },
                 select: { id: true, number: true },
             });
-            // The studio confirmed its rights declaration still holds: signed again, for this build's link.
+            // The studio confirmed its rights declaration still holds: signed again, for this build's link,
+            // with this build's own answer about AI (doc 115).
             await tx.submissionDeclaration.create({
                 data: {
                     submissionId: game.submissionId,
@@ -84,7 +89,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
                     playUrl: build.playUrl,
                     termsVersion: declaration.termsVersion,
                     signerName: declaration.signerName,
-                    declaration: declaration.declaration ?? {},
+                    declaration: { ...readDeclaration(declaration.declaration), ai, aiNote: ai === 'NONE' ? '' : build.aiNote },
                 },
             });
             // The feedback thread of the game shows the new build and what changed.
