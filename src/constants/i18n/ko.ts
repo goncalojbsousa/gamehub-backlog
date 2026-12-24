@@ -2549,6 +2549,12 @@ const ko: Catalogue = {
         "게임 스튜디오용",
     "footer.copyright":
         "저작권 신고",
+    "footer.security":
+        "보안",
+    "seo.security.title":
+        "보안 문제 신고",
+    "seo.security.description":
+        "Game9K에서 취약점을 발견하셨나요? 테스트할 수 있는 범위, 신고 방법, 답변 기간, 신고자 보호 약속과 이름 표기 방식을 확인하세요. 다른 사람에게 말하기 전에 먼저 알려 주세요.",
     "studio.f.image":
         "커버 이미지 링크",
     "studio.f.imageHint":

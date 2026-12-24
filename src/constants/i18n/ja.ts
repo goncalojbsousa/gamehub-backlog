@@ -2549,6 +2549,12 @@ const ja: Catalogue = {
         "ゲームスタジオの方へ",
     "footer.copyright":
         "著作権に関する申し立て",
+    "footer.security":
+        "セキュリティ",
+    "seo.security.title":
+        "セキュリティの問題を報告する",
+    "seo.security.description":
+        "Game9K で脆弱性を見つけた方へ。試してよい範囲、報告の送り方、返信までの期間、報告者を保護する約束、お名前の掲載について説明します。ほかの人に話す前に、まず私たちにお知らせください。",
     "studio.f.image":
         "カバー画像のリンク",
     "studio.f.imageHint":

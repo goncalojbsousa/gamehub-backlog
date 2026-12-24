@@ -2549,6 +2549,12 @@ const zh: Catalogue = {
         "游戏工作室专区",
     "footer.copyright":
         "版权投诉",
+    "footer.security":
+        "安全问题",
+    "seo.security.title":
+        "报告安全问题",
+    "seo.security.description":
+        "在 Game9K 上发现漏洞？查看可测试的范围、报告方式、回复时间、对报告者的保护承诺以及署名致谢的方式。请先告诉我们，再告诉别人，让我们一起保护玩家的安全。",
     "studio.f.image":
         "封面图片链接",
     "studio.f.imageHint":

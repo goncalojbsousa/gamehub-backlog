@@ -2549,6 +2549,12 @@ const ar: Catalogue = {
         "لاستوديوهات الألعاب",
     "footer.copyright":
         "شكاوى حقوق النشر",
+    "footer.security":
+        "الأمان",
+    "seo.security.title":
+        "الإبلاغ عن مشكلة أمنية",
+    "seo.security.description":
+        "هل وجدت ثغرة في Game9K؟ تعرّف على ما يمكنك اختباره، وطريقة إرسال البلاغ، ومواعيد الرد، وتعهدنا بحماية المبلّغين، وكيف نذكر من ساهموا.",
     "studio.f.image":
         "رابط صورة الغلاف",
     "studio.f.imageHint":
