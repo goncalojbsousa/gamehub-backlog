@@ -96,7 +96,7 @@ In Chip Builds Carbon Chains you string molecules into 10 kinds of polymer, then
         },
     },
     gameIds: ['g9k-carbon-chain'],
-    related: ['chemistry/molecule', 'chemistry/glucose', 'life/enzyme'],
+    related: ['chemistry/molecule', 'chemistry/glucose', 'life/enzyme', 'glossary/polymer'],
     newsSlugs: ['carbon-chain-guide'],
     sources: [
         { title: 'OpenStax Organic Chemistry, 31.1 Chain-Growth Polymers', url: 'https://openstax.org/books/organic-chemistry/pages/31-1-chain-growth-polymers', accessed: '2026-12-24' },
