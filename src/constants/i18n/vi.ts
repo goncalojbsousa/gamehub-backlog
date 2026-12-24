@@ -6782,6 +6782,10 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "nav.wiki":
+        "Wiki Game9K",
+    "wiki.readOn":
+        "Đọc trên Wiki",
 };
 
 export type TranslationKey = keyof typeof vi;

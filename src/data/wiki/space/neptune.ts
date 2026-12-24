@@ -82,7 +82,7 @@ Triton is Neptune’s largest moon. It travels against the planet’s spin, so i
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/uranus', 'space/pluto', 'space/gravity-assist', 'space/light-year', 'glossary/planet'],
+    related: ['space/uranus', 'space/pluto', 'space/gravity-assist', 'space/light-year'],
     sources: [
         { title: 'NASA NSSDCA · Neptune Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html', accessed: '2026-12-24' },
         { title: 'NASA · Neptune: Facts', url: 'https://science.nasa.gov/neptune/neptune-facts/', accessed: '2026-12-24' },

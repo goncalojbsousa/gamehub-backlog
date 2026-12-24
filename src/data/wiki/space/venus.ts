@@ -82,7 +82,7 @@ Venus has about 82% of Earth’s mass, so its pull is strong. Many spacecraft pa
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/earth', 'space/mercury', 'space/seasons', 'space/gravity-assist', 'glossary/planet'],
+    related: ['space/earth', 'space/mercury', 'space/seasons', 'space/gravity-assist'],
     sources: [
         { title: 'NASA NSSDCA · Venus Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Venus: Facts', url: 'https://science.nasa.gov/venus/venus-facts/', accessed: '2026-12-24' },

@@ -98,7 +98,7 @@ The four points that start the astronomical seasons are all in [Sky appointments
         },
     },
     gameIds: ['g9k-earth-pin'],
-    related: ['space/earth', 'space/solstice-equinox', 'space/perihelion', 'space/uranus', 'glossary/perihelion'],
+    related: ['space/earth', 'space/solstice-equinox', 'space/perihelion', 'space/uranus'],
     sources: [
         { title: 'NASA · Facts About Earth', url: 'https://science.nasa.gov/earth/facts/', accessed: '2026-12-24' },
         { title: 'NASA NSSDCA · Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html', accessed: '2026-12-24' },

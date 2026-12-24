@@ -85,7 +85,7 @@ Not with today’s spacecraft: it would take far too long. NASA works out that a
             },
         },
     },
-    related: ['space/astronomical-unit', 'space/exoplanet', 'space/sun', 'glossary/light-year'],
+    related: ['space/astronomical-unit', 'space/exoplanet', 'space/sun'],
     sources: [
         { title: 'NASA · What Is a Light-year?', url: 'https://science.nasa.gov/exoplanets/what-is-a-light-year/', accessed: '2026-12-24' },
         { title: 'NASA · Cosmic Distances', url: 'https://science.nasa.gov/solar-system/cosmic-distances/', accessed: '2026-12-24' },

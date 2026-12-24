@@ -100,7 +100,7 @@ A year is slightly longer than 365 days, so we usually add 29 February every fou
         },
     },
     gameIds: ['g9k-earth-pin', 'g9k-orbit-launch'],
-    related: ['space/moon', 'space/seasons', 'space/sun', 'space/perihelion', 'space/solstice-equinox', 'glossary/planet'],
+    related: ['space/moon', 'space/seasons', 'space/sun', 'space/perihelion', 'space/solstice-equinox'],
     sources: [
         { title: 'NASA NSSDCA · Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Facts About Earth', url: 'https://science.nasa.gov/earth/facts/', accessed: '2026-12-24' },

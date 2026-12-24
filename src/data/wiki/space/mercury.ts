@@ -90,7 +90,7 @@ It is the closest planet to the Sun, but not the hottest. That is [Venus](/wiki/
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/venus', 'space/sun', 'space/orbit', 'space/gravity-assist', 'glossary/planet'],
+    related: ['space/venus', 'space/sun', 'space/orbit', 'space/gravity-assist'],
     sources: [
         { title: 'NASA NSSDCA · Mercury Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Mercury: Facts', url: 'https://science.nasa.gov/mercury/facts/', accessed: '2026-12-24' },

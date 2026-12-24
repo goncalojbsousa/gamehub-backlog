@@ -97,7 +97,7 @@ Solar eclipses are listed in [Sky appointments](/events#astro). Open the 3D scen
             },
         },
     },
-    related: ['space/lunar-eclipse', 'space/moon', 'space/sun', 'glossary/orbit'],
+    related: ['space/lunar-eclipse', 'space/moon', 'space/sun'],
     sources: [
         { title: 'NASA · Types of Eclipses', url: 'https://science.nasa.gov/eclipses/types/', accessed: '2026-12-24' },
         { title: 'NASA · Eclipse Geometry', url: 'https://science.nasa.gov/eclipses/geometry/', accessed: '2026-12-24' },

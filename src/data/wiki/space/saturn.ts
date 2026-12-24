@@ -84,7 +84,7 @@ Cassini was the first spacecraft to orbit Saturn, from 2004 to 2017. It also too
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/jupiter', 'space/uranus', 'space/gravity-assist', 'space/seasons', 'glossary/planet'],
+    related: ['space/jupiter', 'space/uranus', 'space/gravity-assist', 'space/seasons'],
     sources: [
         { title: 'NASA NSSDCA · Saturn Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Saturn: Facts', url: 'https://science.nasa.gov/saturn/facts/', accessed: '2026-12-24' },

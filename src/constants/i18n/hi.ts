@@ -6780,6 +6780,10 @@ const hi: Catalogue = {
         "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
+    "nav.wiki":
+        "Game9K विकी",
+    "wiki.readOn":
+        "विकी पर पढ़ें",
 };
 
 export default hi;

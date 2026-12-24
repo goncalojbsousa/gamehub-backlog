@@ -84,7 +84,7 @@ Chip’s Orbit Launch teaches exactly this. It has 24 missions, many of them ret
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/gravity', 'space/orbit', 'space/jupiter', 'space/venus', 'glossary/gravity-assist'],
+    related: ['space/gravity', 'space/orbit', 'space/jupiter', 'space/venus'],
     sources: [
         { title: 'NASA · A Gravity Assist Primer', url: 'https://science.nasa.gov/learn/basics-of-space-flight/primer/', accessed: '2026-12-24' },
         { title: 'NASA · Voyager 2', url: 'https://science.nasa.gov/mission/voyager/voyager-2/', accessed: '2026-12-24' },

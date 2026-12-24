@@ -83,7 +83,7 @@ The [Solar System map](/journey/system) gives every position in AU, with the Sun
             },
         },
     },
-    related: ['space/light-year', 'space/sun', 'space/orbit', 'space/perihelion', 'glossary/astronomical-unit'],
+    related: ['space/light-year', 'space/sun', 'space/orbit', 'space/perihelion'],
     sources: [
         { title: 'NASA · Cosmic Distances', url: 'https://science.nasa.gov/solar-system/cosmic-distances/', accessed: '2026-12-24' },
         { title: 'NASA NSSDCA · Planetary Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/', accessed: '2026-12-24' },

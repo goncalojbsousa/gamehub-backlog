@@ -92,7 +92,7 @@ With two bodies, a formula gives the path. Add a third, and no single formula co
         },
     },
     gameIds: ['g9k-orbit-launch', 'g9k-time-train'],
-    related: ['space/gravity', 'space/gravity-assist', 'space/perihelion', 'space/moon', 'glossary/orbit'],
+    related: ['space/gravity', 'space/gravity-assist', 'space/perihelion', 'space/moon'],
     sources: [
         { title: 'NASA · What Is an Orbit?', url: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-an-orbit/', accessed: '2026-12-24' },
         { title: 'NASA · Orbits and Kepler’s Laws', url: 'https://science.nasa.gov/solar-system/orbits-and-keplers-laws/', accessed: '2026-12-24' },

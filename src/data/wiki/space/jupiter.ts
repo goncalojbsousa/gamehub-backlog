@@ -98,7 +98,7 @@ The number of recognised moons is still growing as telescopes pick out smaller o
         },
     },
     gameIds: ['g9k-orbit-launch', 'g9k-time-train'],
-    related: ['space/saturn', 'space/asteroid-belt', 'space/gravity-assist', 'space/opposition', 'glossary/planet'],
+    related: ['space/saturn', 'space/asteroid-belt', 'space/gravity-assist', 'space/opposition'],
     sources: [
         { title: 'NASA NSSDCA · Jupiter Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html', accessed: '2026-12-24' },
         { title: 'NASA · Jupiter: Facts', url: 'https://science.nasa.gov/jupiter/jupiter-facts/', accessed: '2026-12-24' },
