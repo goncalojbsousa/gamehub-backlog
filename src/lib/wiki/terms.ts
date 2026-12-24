@@ -4,7 +4,7 @@
  */
 import type { LocaleCode } from '@/src/constants/locales';
 import type { Block, Inline, ListBlock } from './markdown';
-import { wikiIn, wikiKey, wikiPath, wikiText } from './pages';
+import { wikiIn, wikiPath, wikiText } from './pages';
 import type { WikiPage } from './types';
 
 export interface Term {
@@ -13,12 +13,12 @@ export interface Term {
     href: string;
 }
 
-/** Glossary pages written in the page's own language, except the page itself and one with its very title. */
+/** Glossary pages written in the page's own language, except the one about the page's own subject (same slug or same title). */
 export function termsFor(page: WikiPage, locale: LocaleCode): Term[] {
     const { lang, text } = wikiText(page, locale);
     return wikiIn('glossary').flatMap((g) => {
         const words = g.text[lang];
-        if (!words || wikiKey(g) === wikiKey(page) || words.title.toLowerCase() === text.title.toLowerCase()) return [];
+        if (!words || g.slug === page.slug || words.title.toLowerCase() === text.title.toLowerCase()) return [];
         return [{ title: words.title, summary: words.summary, href: wikiPath(g) }];
     });
 }

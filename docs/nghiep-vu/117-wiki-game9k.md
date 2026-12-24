@@ -102,8 +102,10 @@ Phiên nội dung được thay bằng bản đầy đủ: `games/time-train`, `
 
 ## 9. Ảnh
 
-| Trang | Laptop 1440 | Điện thoại 390 |
+Ảnh thư viện và thẻ "Chip giải thích" chụp từ bản dựng thử ngày 24/12/2026 gom trang của mọi nhánh nội dung (159 trang), để thấy tủ khi đầy sách.
+
+| | Laptop 1440 | Điện thoại 390 |
 | --- | --- | --- |
-| `/wiki` | ![Trang chủ Wiki trên laptop](anh/wiki/home-1440x900.webp) | [Ảnh cả trang](anh/wiki/home-390.webp) |
+| Thư viện | ![Thư viện Wiki trên laptop](anh/wiki/library-1440.webp) | [Ảnh cả trang](anh/wiki/library-390.webp) |
+| Chip giải thích | ![Thẻ cạnh chữ](anh/wiki/chip-explains-1440.webp) | ![Tấm trượt từ dưới lên](anh/wiki/chip-explains-390.webp) |
 | Trang game | ![Trang game trên laptop](anh/wiki/game-1440x900.webp) | [Ảnh cả trang](anh/wiki/game-390.webp) |
-| Trang kiến thức | [Ảnh cả trang](anh/wiki/moon-1440.webp) | |

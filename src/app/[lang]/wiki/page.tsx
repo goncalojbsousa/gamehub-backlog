@@ -58,7 +58,7 @@ export default async function WikiHome({ params }: { params: Promise<{ lang?: st
                     </div>
                 </header>
 
-                <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_24.5rem] xl:grid-cols-[minmax(0,1fr)_24.5rem_minmax(0,1.6fr)]">
+                <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_26.5rem] xl:grid-cols-[minmax(0,1fr)_26.5rem_minmax(0,1.6fr)]">
                     {word && wordText ? (
                         <section aria-labelledby="word" data-testid="wiki-word" className={`${CARD} border-s-4 border-s-color_accent p-4`}>
                             <h2 id="word" className="text-sm font-semibold text-color_accent">{copy.word}</h2>
@@ -100,10 +100,10 @@ export default async function WikiHome({ params }: { params: Promise<{ lang?: st
                                 </div>
                                 {pages.length ? (
                                     <>
-                                        <div className="my-3">
+                                        <div className="my-3 lg:flex-1">
                                             <Shelf pages={pages.slice(0, PER_SECTION)} locale={locale} label={section} rows />
                                         </div>
-                                        <Link href={`/wiki/${c}`} aria-label={`${copy.all}: ${section}`} className={`${PLAIN_BUTTON} mt-auto`}>
+                                        <Link href={`/wiki/${c}`} aria-label={`${copy.all}: ${section}`} className={PLAIN_BUTTON}>
                                             {copy.all}
                                         </Link>
                                     </>

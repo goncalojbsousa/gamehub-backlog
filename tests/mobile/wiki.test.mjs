@@ -88,8 +88,12 @@ for (const engine of ENGINES) {
         const browser = await launch(engine);
         try {
             const { page, context, errors } = await phonePage(browser, PHONES[0]);
-            await open(page, '/wiki/space/moon');
+            // The texts change: the first of these pages that names a word of the glossary will do.
             const word = page.locator('article [data-wiki-term]').first();
+            for (const at of ['/wiki/life/photosynthesis', '/wiki/space/moon', '/wiki/chemistry/water-molecule']) {
+                await open(page, at);
+                if (await word.count()) break;
+            }
             await word.scrollIntoViewIfNeeded();
             await page.waitForTimeout(500);
             const calls = [];

@@ -33,7 +33,7 @@ function Book({ page, locale }: { page: WikiPage; locale: LocaleCode }) {
             href={wikiPath(page)}
             title={text.title}
             data-wiki-book=""
-            className={`${CLOTH[page.category][n % 2]} ${HEIGHTS[(n >> 1) % 4]} flex w-[7.25rem] flex-col rounded-t-md rounded-b-sm border-x border-black/20 bg-gradient-to-r from-black/25 via-white/10 to-black/25 text-center text-white shadow-md transition-transform hover:-translate-y-1.5 motion-reduce:transition-none ${FOCUS}`}
+            className={`${CLOTH[page.category][n % 2]} ${HEIGHTS[(n >>> 1) % 4]} flex w-[7.25rem] flex-col rounded-t-md rounded-b-sm border-x border-black/20 bg-gradient-to-r from-black/25 via-white/10 to-black/25 text-center text-white shadow-md transition-transform hover:-translate-y-1.5 motion-reduce:transition-none ${FOCUS}`}
         >
             <span aria-hidden="true" className="mt-3 h-1.5 border-y border-amber-200/70" />
             <span lang={lang} className="flex min-h-0 flex-1 items-center justify-center px-2">
@@ -55,7 +55,7 @@ export function Shelf({ pages, locale, label, rows = false }: { pages: WikiPage[
             aria-label={label}
             data-testid="wiki-shelf"
             tabIndex={0}
-            className={`flex snap-x gap-x-1.5 overflow-x-auto rounded-md bg-color_hover bg-[repeating-linear-gradient(to_bottom,transparent_0_12.75rem,#a16207_12.75rem_13rem,#713f12_13rem_13.5rem)] px-2.5 ${rows ? 'lg:flex-wrap lg:overflow-visible' : ''} ${FOCUS}`}
+            className={`flex snap-x gap-x-1.5 overflow-x-auto rounded-md bg-color_hover bg-[repeating-linear-gradient(to_bottom,transparent_0_12.75rem,#a16207_12.75rem_13rem,#713f12_13rem_13.5rem)] px-2.5 ${rows ? 'lg:h-full lg:flex-wrap lg:content-start lg:overflow-visible' : ''} ${FOCUS}`}
         >
             {pages.map((p) => (
                 <li key={wikiPath(p)} className="flex h-[13.5rem] shrink-0 snap-start items-end pb-3">
