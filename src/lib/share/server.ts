@@ -15,6 +15,7 @@ import { shareableMoment } from '@/src/lib/astro/server';
 import { shareableChapter } from '@/src/lib/love-season/server';
 import { ideaById } from '@/src/lib/game-voice/db';
 import { shareableRun } from '@/src/lib/astro/orbit-lab-server';
+import { recapStaysPrivate } from '@/src/lib/recap/server';
 import { shareablePassport } from '@/src/lib/year-passport/server';
 
 export const SHARE_KINDS = ['GAME', 'RESULT', 'CHALLENGE', 'RECAP', 'PLAN', 'JOURNEY', 'ASTRO', 'ORBIT', 'SEASON', 'IDEA', 'PASSPORT'] as const;
@@ -31,7 +32,7 @@ export const NEW_VISITOR_MS = 10 * 60_000;
 /** Shown for guests, and for accounts without a self-chosen username (never the real name). */
 export const DEFAULT_NICKNAME = null;
 
-export type ShareError = 'share.taken' | 'share.too_many' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article' | 'share.passport';
+export type ShareError = 'share.taken' | 'share.too_many' | 'share.score_unverified' | 'share.game_required' | 'share.recap_year' | 'share.recap_minor' | 'share.journey_stage' | 'share.astro_moment' | 'share.orbit_run' | 'share.season_chapter' | 'share.game_idea' | 'share.news_article' | 'share.passport';
 
 export interface ShareInput {
     code: string;
@@ -60,6 +61,7 @@ export async function createShareLink(playerId: string, input: ShareInput): Prom
     }
     // B5: a recap link names its year in `score`; the card is built from it.
     if (input.kind === 'RECAP' && (input.score === undefined || !validRecapYear(input.score))) return { ok: false, error: 'share.recap_year' };
+    if (input.kind === 'RECAP' && (await recapStaysPrivate(playerId))) return { ok: false, error: 'share.recap_minor' };
     // H1 · J3: a journey card names a completed stage of a ship the player is on, in `score`.
     if (input.kind === 'JOURNEY' && (input.gameSlug || input.score === undefined || input.score < 1 || !(await shareableStage(playerId, input.score)))) {
         return { ok: false, error: 'share.journey_stage' };

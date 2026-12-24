@@ -194,6 +194,22 @@ test('under 18: family groups only, and never a public link', async () => {
     assert.equal(await S.passportForShare('pspLink0001'), null);
 });
 
+test('/me/recap under 18: no public link, no picture, and an old link shows nothing (owner 25/12/2026)', async () => {
+    const { createShareLink } = await import('../../src/lib/share/server');
+    const { recapForShare, recapStaysPrivate } = await import('../../src/lib/recap/server');
+    const [adult, child] = [await account(1990), await account(2014)];
+    // A link made in the year recap's window; the check of the year itself is in recap.test.ts.
+    const link = (p: Person, c: string) => createShareLink(p.playerId, { code: c, kind: 'RECAP', channel: 'copy', score: 2026 });
+    assert.deepEqual(await link(child, 'rcpChild01'), { ok: false, error: 'share.recap_minor' });
+    assert.equal((await link(adult, 'rcpAduLt01')).ok, true);
+    assert.deepEqual([await recapStaysPrivate(child.playerId), await recapStaysPrivate(adult.playerId)], [true, false]);
+    assert.equal((await recapForShare('rcpAduLt01'))?.recap.year, 2026);
+    await db.query(`insert into "ShareLink"(code, kind, "creatorPlayerId", channel, score) values ('rcpOLd0001', 'RECAP', $1, 'copy', 2026)`, [child.playerId]);
+    assert.equal(await recapForShare('rcpOLd0001'), null);
+    const card = readFileSync('src/app/api/player/recap/card/route.ts', 'utf8');
+    assert.match(card, /recapStaysPrivate\(writer\.playerId\)\) return playerError\(403/);
+});
+
 test('a passport and its picture never say who the holder is', async () => {
     const [hidden, open] = [await account(1990), await account(1990, true)];
     for (const [i, p] of [hidden, open].entries()) {

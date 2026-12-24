@@ -50,7 +50,7 @@ Mỗi năm có cuốn riêng ở địa chỉ riêng. Không đếm ngược, kh
 - **Ngoài nhóm:** mặc định không tên. Tên chỉ hiện khi người chơi tự đặt tên người dùng **và** tự bật hồ sơ công khai.
 - Ảnh và trang công khai không có email, tên thật, năm sinh, mã người chơi, giờ chơi.
 
-Bảng này chặt hơn thẻ tổng kết năm cũ (`/me/recap`): ở đó người dưới 18 vẫn tạo được link, nhưng không kèm tên.
+**Thẻ tổng kết năm ở `/me/recap`** (chủ dự án quyết 25/12/2026): người dưới 18 cũng không tạo được link công khai và ảnh. Trang vẫn cho xem số liệu của mình và chỉ sang hộ chiếu để đăng vào nhóm gia đình. Link cũ do người dưới 18 đã tạo không hiện số liệu nữa. Khách và tài khoản chưa khai năm sinh ở trang này vẫn như trước, vì quyết định chỉ nói về người dưới 18.
 
 ## 4. Đường chia sẻ
 

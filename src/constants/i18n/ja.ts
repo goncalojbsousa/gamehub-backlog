@@ -6816,6 +6816,8 @@ const ja: Catalogue = {
         "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
     "owngame.g9k-rice-breeder.title":
         "Chip の稲の品種づくり",
+    "recap.minorNote":
+        "18 歳未満は、このまとめを見られるのは自分だけだよ。家族に見せたいときは、Game9K パスポートを家族グループにのせてね。",
 };
 
 export default ja;

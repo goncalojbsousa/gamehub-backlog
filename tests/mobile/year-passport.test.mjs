@@ -93,5 +93,34 @@ for (const engine of ENGINES) {
                 await context.close();
             }
         });
+
+        // Chủ dự án 25/12/2026: thẻ tổng kết năm theo cùng luật.
+        for (const minor of [true, false]) {
+            test(`/me/recap, ${minor ? 'under 18: numbers only, no picture asked for' : 'adult: share button and picture as before'}`, async () => {
+                const { page, context } = await open(browser, PHONES[0].device, minor ? 'minor' : null);
+                try {
+                    let cards = 0;
+                    await page.route('**/api/player/recap', (r) =>
+                        r.fulfill({
+                            json: {
+                                minor,
+                                week: { weekStart: '2026-12-14', weekEnd: '2026-12-20', rounds: 0, minutes: 0, daysPlayed: 0, topGame: null, newRecords: 0, newGames: 0, improvedSkill: null, streak: 0 },
+                                year: { year: 2026, rounds: 214, minutes: 900, gamesPlayed: 18, daysPlayed: 21, newRecords: 12, longestStreak: 9, topGames: [], topSkill: null },
+                            },
+                        }),
+                    );
+                    await page.route('**/api/player/recap/card', (r) => (cards++, r.fulfill({ status: 404, json: {} })));
+                    await page.goto(`${BASE}/me/recap`, { waitUntil: 'load', timeout: 45_000 });
+                    const year = page.locator('section[aria-labelledby="recap-year"]');
+                    await year.getByText('214').waitFor({ timeout: 20_000 });
+                    if (minor) await year.getByText('Dưới 18 tuổi, tổng kết này chỉ mình cậu xem.', { exact: false }).waitFor();
+                    await page.waitForTimeout(500);
+                    assert.equal(await year.getByRole('button').count(), minor ? 0 : 1);
+                    assert.equal(cards > 0, !minor);
+                } finally {
+                    await context.close();
+                }
+            });
+        }
     });
 }

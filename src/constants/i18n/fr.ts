@@ -6816,6 +6816,8 @@ const fr: Catalogue = {
         "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
     "owngame.g9k-rice-breeder.title":
         "Chip croise les riz",
+    "recap.minorNote":
+        "Avant 18 ans, ce bilan n'est visible que par toi. Pour le montrer à ta famille, publie ton Passeport Game9K dans un groupe famille.",
 };
 
 export default fr;

@@ -6816,6 +6816,8 @@ const it: Catalogue = {
         "Non guardare direttamente il Sole. Usa occhiali ISO 12312-2 o l'immagine proiettata su carta da un forellino. Gli occhiali da sole non sono sicuri.",
     "owngame.g9k-rice-breeder.title":
         "Chip incrocia le varietà di riso",
+    "recap.minorNote":
+        "Sotto i 18 anni questo riepilogo lo vedi solo tu. Per mostrarlo alla famiglia, pubblica il tuo Passaporto Game9K in un gruppo famiglia.",
 };
 
 export default it;

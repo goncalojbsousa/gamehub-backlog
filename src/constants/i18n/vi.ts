@@ -6818,6 +6818,8 @@ const vi = {
         "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
     "owngame.g9k-rice-breeder.title":
         "Chip Lai Giống Lúa",
+    "recap.minorNote":
+        "Dưới 18 tuổi, tổng kết này chỉ mình cậu xem. Muốn khoe với nhà, hãy đăng Hộ chiếu Game9K vào nhóm gia đình.",
 };
 
 export type TranslationKey = keyof typeof vi;
