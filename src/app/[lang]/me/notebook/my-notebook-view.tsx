@@ -15,8 +15,9 @@ import { GameCover } from '@/src/components/play/game-cover';
 import { useLanguage } from '@/src/context/languageContext';
 import { useOptionalPlayer } from '@/src/context/playerContext';
 import { cardImageUrl, gameTitle } from '@/src/data/playcombo';
-import { EDU_SUBJECTS, EDUCATION_GAMES, eduPath, type EduSubject } from '@/src/data/education';
-import { ownGames, playPath } from '@/src/data/own-games';
+import { eduPath, type EduSubject } from '@/src/data/education';
+import type { OwnGameCard } from '@/src/data/own-game-rules';
+import { playPath } from '@/src/data/play-path';
 import { addToNotebook, readNotebook, serverBook } from '@/src/lib/learn/device';
 import { gameNotes } from '@/src/lib/learn/catalog';
 import { byGame, formulaParts, mergeBooks, type NoteBook } from '@/src/lib/learn/notes';
@@ -40,7 +41,13 @@ interface Chapter {
     found: NoteText[];
 }
 
-async function chaptersOf(book: NoteBook): Promise<Chapter[]> {
+/** From the server, so the browser does not carry the lists of every game (doc 114): own games, and each learning game's subject. */
+interface Shelf {
+    games: readonly OwnGameCard[];
+    subjects: Readonly<Record<string, EduSubject>>;
+}
+
+async function chaptersOf(book: NoteBook, { games: ownGames, subjects }: Shelf): Promise<Chapter[]> {
     const games = byGame(book);
     // Own games are known here; a studio's game is asked for by its slug.
     const others = games.map((g) => g.game).filter((id) => !ownGames.some((o) => o.id === id));
@@ -53,13 +60,13 @@ async function chaptersOf(book: NoteBook): Promise<Chapter[]> {
             const words = await gameNotes(id);
             const mine = notes.flatMap((n) => words.filter((w) => w.id === n));
             if (!mine.length) return null;
-            return { game, studio: !own, subject: EDU_SUBJECTS.find((s) => EDUCATION_GAMES[s].includes(id)) ?? null, tips: mine.filter((n) => n.kind === 'tip'), found: mine.filter((n) => n.kind === 'found') };
+            return { game, studio: !own, subject: subjects[id] ?? null, tips: mine.filter((n) => n.kind === 'tip'), found: mine.filter((n) => n.kind === 'found') };
         })
     );
     return all.filter((c) => c !== null);
 }
 
-export function MyNotebookView() {
+export function MyNotebookView({ games, subjects }: Shelf) {
     const { t } = useLanguage();
     const c = useChipAskCopy().study;
     const identity = useOptionalPlayer()?.identity ?? null;
@@ -71,7 +78,7 @@ export function MyNotebookView() {
         let live = true;
         (async () => {
             const here = identity.ephemeral ? {} : await readNotebook(identity.playerId).catch(() => ({}));
-            const first = await chaptersOf(here);
+            const first = await chaptersOf(here, { games, subjects });
             // What this device knows is shown at once; an empty device waits for the account's answer.
             if (live && first.length) setChapters(first);
             const there = identity.ephemeral ? {} : (await serverBook(identity))?.notes ?? null;
@@ -79,13 +86,13 @@ export function MyNotebookView() {
             setOffline(there === null);
             const book = mergeBooks(here, there);
             if (there && !identity.ephemeral && Object.keys(there).some((k) => !(k in here))) await addToNotebook(identity.playerId, there).catch(() => undefined);
-            const next = await chaptersOf(book);
+            const next = await chaptersOf(book, { games, subjects });
             if (live) setChapters(next);
         })();
         return () => {
             live = false;
         };
-    }, [identity]);
+    }, [identity, games, subjects]);
 
     return (
         <div className="mx-auto w-full max-w-[1680px] px-4 py-6 lg:px-6 2xl:px-8" data-testid="study-notebook">
