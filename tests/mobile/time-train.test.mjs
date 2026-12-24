@@ -102,3 +102,15 @@ for (const engine of ENGINES) for (const size of [SIZES[0], SIZES[1], SIZES[3], 
         await open(); assert.equal(await page.evaluate(() => TrainNow.state()), null); assert.deepEqual(errors, []); await ctx.close();
     } finally { await browser.close(); }
 });
+
+// The letters change the height of the first screen: whenever they come, the wagons there have the size the landscape asks for.
+for (const engine of ENGINES) test(`${engine}: the first screen fits again when its letters arrive late`, async () => {
+    const browser = await launch(engine);
+    try {
+        const ctx = await browser.newContext({ viewport: SIZES[1].viewport, hasTouch: true, locale: 'vi-VN', reducedMotion: 'reduce' }), page = await ctx.newPage(); let free; const gate = new Promise((ok) => { free = ok; });
+        await page.route('**/*.woff2', async (r) => { await gate; await r.continue(); }); await page.goto(BASE + '/g/time-train/index.html', { waitUntil: 'domcontentloaded' }); await page.waitForSelector('.run .car');
+        free(); await page.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load())); }); await page.waitForTimeout(400); await layoutOk(page, 'home, letters late');
+        const r = await page.evaluate(() => { const was = document.querySelector('.run .car').offsetWidth; dispatchEvent(new Event('resize')); return [was, document.querySelector('.run .car').offsetWidth]; }); assert.equal(r[0], r[1]);
+        await ctx.close();
+    } finally { await browser.close(); }
+});

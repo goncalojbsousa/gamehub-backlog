@@ -215,7 +215,7 @@ G9K.load({ old: 'g9k_time_train_v1', progress: TrainCore.reached, round: ['now']
         var opt = button('round', '', options); opt.id = 'bOptions'; opt.innerHTML = MORE; opt.setAttribute('aria-label', T('Tuỳ chọn', 'Options'));
         var routes = el('div', 'routes'); D.ROUTES.forEach(function (r) { var b = button('route r-' + r, '', function () { stations(r); }); b.innerHTML = '<span class="win">' + A.pic({ sci: 'balloon', world: 'great-pyramid', vn: 'thang-long' }[r]) + '</span><b></b><span class="got">' + star(true) + '<i>' + sum(r) + '/' + C.LEVELS[r].length * 3 + '</i></span>'; b.querySelector('b').textContent = tx(X.ROUTES[r]); routes.appendChild(b); });
         var more = el('div', 'more'); [['day', X.DAY, done ? [num(kept.day.score) + ' điểm hôm nay', num(kept.day.score) + ' points today'] : X.DAY_SUB, function () { play({ mode: 'day', n: today() }); }], ['long', X.LONG, kept.long ? ['Xa nhất ' + num(kept.long), 'Best ' + num(kept.long)] : X.LONG_SUB, function () { play({ mode: 'long' }); }], ['two', X.TWO, X.TWO_SUB, function () { play({ mode: 'two' }); }], ['book', X.BOOK, [kept.met.length + '/' + D.IDS.length + ' toa đã gặp', kept.met.length + '/' + D.IDS.length + ' wagons met'], function () { book('sci'); }]].forEach(function (d) { var b = button('plain m-' + d[0], '', d[3]); put(b, el('b', '', tx(d[1])), el('small', '', tx(d[2]))); more.appendChild(b); });
-        put(panel, put(el('div', 'start'), cta, opt), routes, more); put(h, sky, panel); homeSize(); if (kept.plays) cta.focus({ preventScroll: true });
+        put(panel, put(el('div', 'start'), cta, opt), routes, more); put(h, sky, panel); homeSize(); if (watch) { watch.disconnect(); watch.observe(sky); } if (kept.plays) cta.focus({ preventScroll: true });
     }
     /** The game has no clock to stop, so what other games keep on the pause page is here. */
     function options() {
@@ -228,10 +228,12 @@ G9K.load({ old: 'g9k_time_train_v1', progress: TrainCore.reached, round: ['now']
     }
     function goBack() { G9K.restore().then(function (old) { if (old) kept = C.clean(old); home(); }); }
     function homeSize() {
-        var h = $('home'); if (h.hidden || !h.firstChild) return; var sky = h.firstChild, W = field.clientWidth, sh = sky.clientHeight, run = sky.querySelector('.run'), n = sky.clientWidth > 1000 ? 5 : sky.clientWidth > 640 ? 4 : 2; homeGeo = { x: 0, w: sky.clientWidth, h: sh - 26 }; painted = ''; geo = measure(); document.body.classList.toggle('low', geo.low); paint();
-        var w = Math.max(56, Math.min((sh - 26) * (W > 640 ? 0.42 : 0.4), sky.clientWidth / (n + 1.6), 190)); run.textContent = ''; run.style.bottom = '26px'; run.style.gap = w * 0.06 + 'px'; ['great-pyramid', 'thang-long', 'balloon', 'eiffel-tower', 'moon-landing'].slice(-n).forEach(function (id) { var c = wagon(id, w); c.classList.add('roll'); run.appendChild(c); }); var e = html('div', 'car loco roll', '<div class="in">' + A.engine() + '<i class="puff"></i><i class="puff"></i><i class="puff"></i></div>'); sizeOf(e, w); run.appendChild(e); setTimeout(function () { [].forEach.call(run.children, function (c) { c.classList.remove('roll'); }); }, 1700);
+        var h = $('home'); if (h.hidden || !h.firstChild) return; var sky = h.firstChild, W = field.clientWidth, sh = skyH = sky.clientHeight, run = sky.querySelector('.run'), n = sky.clientWidth > 1000 ? 5 : sky.clientWidth > 640 ? 4 : sky.clientWidth > 350 ? 2 : 1; homeGeo = { x: 0, w: sky.clientWidth, h: sh - 26 }; painted = ''; geo = measure(); document.body.classList.toggle('low', geo.low); paint();
+        var w = Math.max(56, Math.min((sh - 26) * (W > 640 ? 0.42 : n > 1 ? 0.4 : 0.47), sky.clientWidth / (n + 1.6), 190)); run.textContent = ''; run.style.bottom = '26px'; run.style.gap = w * 0.06 + 'px'; ['great-pyramid', 'thang-long', 'balloon', 'eiffel-tower', 'moon-landing'].slice(-n).forEach(function (id) { var c = wagon(id, w); c.classList.add('roll'); run.appendChild(c); }); var e = html('div', 'car loco roll', '<div class="in">' + A.engine() + '<i class="puff"></i><i class="puff"></i><i class="puff"></i></div>'); sizeOf(e, w); run.appendChild(e); setTimeout(function () { [].forEach.call(run.children, function (c) { c.classList.remove('roll'); }); }, 1700);
     }
     addEventListener('resize', homeSize);
+    // The letters may arrive after the first measure and change the height of the panel below: the landscape is watched, not measured once.
+    var skyH = 0, watch = window.ResizeObserver ? new ResizeObserver(function (l) { var h = l[l.length - 1].target.clientHeight; if (h && h !== skyH) homeSize(); }) : null;
 
     // ─── Keys: arrows walk along the train, H asks for a hint, Escape goes back ───
     addEventListener('keydown', function (e) {
