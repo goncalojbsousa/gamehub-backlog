@@ -69,6 +69,7 @@ const APPROVED = new Set(
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
     webhooks
+    passport passports groups
     notebook coach saves
     wiki`.split(/\s+/).filter(Boolean),
 );

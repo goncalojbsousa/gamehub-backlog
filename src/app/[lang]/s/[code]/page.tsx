@@ -5,6 +5,8 @@ import { requestBase, shareCopy, shareTarget } from '@/src/lib/share/meta';
 import { ShareLanding } from './share-landing';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapCopy } from '@/src/lib/recap/copy';
+import { passportForShare } from '@/src/lib/year-passport/server';
+import { passportCopy } from '@/src/lib/year-passport/card';
 import { journeyCard } from '@/src/lib/share/journey';
 import { momentOf } from '@/src/lib/astro/server';
 import { momentCopy } from '@/src/lib/astro/copy';
@@ -40,8 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const orbit = link?.kind === 'ORBIT' ? await orbitOf(link.score).catch(() => null) : null;
     // Doc 95: an idea of one game, in the team's words ("Game thủ Game9K mong: …").
     const idea = link?.kind === 'IDEA' ? await sharedIdea(link.score) : null;
+    // Hộ chiếu Game9K (doc 132): null once its maker may no longer share it.
+    const passport = link?.kind === 'PASSPORT' ? await passportForShare(code).catch(() => null) : null;
     const copy = shared
         ? recapCopy(shared.recap, shared.nickname)
+        : passport
+          ? passportCopy(passport.passport, passport.name)
         : journey
           ? journey
           : moment

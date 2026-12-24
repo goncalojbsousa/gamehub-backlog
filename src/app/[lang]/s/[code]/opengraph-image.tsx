@@ -6,6 +6,8 @@ import { loadFont, loadImage } from '@/src/lib/og/assets';
 import { shareCover } from '@/src/lib/og/cover';
 import { recapForShare } from '@/src/lib/recap/server';
 import { recapImage } from '@/src/lib/recap/card';
+import { passportForShare } from '@/src/lib/year-passport/server';
+import { passportImage } from '@/src/lib/year-passport/card';
 import { journeyCard } from '@/src/lib/share/journey';
 import { journeyImage } from './journey-image';
 import { momentOf } from '@/src/lib/astro/server';
@@ -31,6 +33,10 @@ export default async function Image({ params }: { params: Promise<{ code: string
     if (link?.kind === 'RECAP') {
         const shared = await recapForShare(code).catch(() => null);
         if (shared) return recapImage(shared.recap, shared.nickname, 'og');
+    }
+    if (link?.kind === 'PASSPORT') {
+        const shared = await passportForShare(code).catch(() => null);
+        if (shared) return passportImage(shared.passport, shared.name, 'og');
     }
     if (link?.kind === 'JOURNEY') {
         const card = await journeyCard(link.score, link.nickname).catch(() => null);

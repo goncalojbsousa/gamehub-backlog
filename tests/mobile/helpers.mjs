@@ -40,6 +40,8 @@ export const PAGES = [
     '/daily',
     // Sổ tay học tập (doc 101), empty for a new guest.
     '/me/notebook',
+    // Hộ chiếu Game9K (doc 132): signed out, the way into a game; the open book is in year-passport.test.mjs.
+    '/me/passport/2026',
     // Điện thoại của Chip: chat bubbles, answer buttons, mission card.
     '/chip',
     // Nhà của Chip (doc 45): garden, care buttons, growth card.

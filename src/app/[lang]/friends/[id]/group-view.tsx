@@ -53,6 +53,8 @@ import { MomentRow, MomentSettings, useGroupMoments } from '@/src/components/mom
 import { BASE, SignInNeeded, TITLE, api, card, input, primary, secondary, useFriendsError } from '../friends-shared';
 
 const PlanetSettings = dynamic(() => import('@/src/components/group/planet-settings'), { ssr: false });
+// Hộ chiếu Game9K (doc 132): the passports members posted here.
+const GroupPassportRow = dynamic(() => import('@/src/components/year-passport/group-row'), { ssr: false });
 
 interface Invite {
     id: string;
@@ -489,6 +491,9 @@ export function GroupView({ id, kind = 'FRIENDS' }: { id: string; kind?: GroupKi
                             <FamilyPanel family={family} />
                         </div>
                     ) : null}
+                    <div className="order-3 min-w-0">
+                        <GroupPassportRow groupId={id} className="mt-4" />
+                    </div>
                     <div className="order-4 min-w-0">
                         <PlanetLog groupId={id} />
                     </div>

@@ -77,6 +77,10 @@ const BUDGETS = {
     '/leaderboard/page': 165,
     '/games/v/[list]/[sort]/[page]/page': 175,
     '/me/time/page': 165,
+    // Hộ chiếu Game9K (doc 132): the book is text, small pictures and static SVG; the share sheet loads on the button.
+    '/me/passport/[year]/page': 175,
+    '/passport/[code]/page': 175,
+    '/friends/[id]/passport/[post]/page': 175,
     // Sổ tay học tập (doc 101): each game's notes load after, only for games the player learnt from.
     '/me/notebook/page': 172,
     // The group page shows the planet picture; the 3D scene (three.js) loads only on "Xem 3D".

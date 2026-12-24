@@ -7,6 +7,7 @@
  * the card and the link preview carry public numbers only.
  */
 
+import dynamic from 'next/dynamic';
 import { EmptyNext } from '@/src/components/ui/empty-next';
 import Link from '@/src/components/locale-link';
 import { useEffect, useState } from 'react';
@@ -19,6 +20,8 @@ import type { TranslationKey } from '@/src/constants/translations';
 import { vnDay } from '@/src/lib/player/ids';
 import { thisWeek, weekDays, type ThisWeek } from './this-week';
 import { playPath } from '@/src/data/play-path';
+
+const PassportInvite = dynamic(() => import('@/src/components/year-passport/invite'), { ssr: false });
 
 interface Payload {
     week: WeekRecap;
@@ -100,6 +103,7 @@ export function MyRecapView() {
     return (
         <div className="container mx-auto max-w-3xl px-4 py-6">
             <h1 className="text-2xl font-bold text-color_text sm:text-3xl">{t('recap.title')}</h1>
+            <PassportInvite className="mt-4" />
 
             {load.state === 'error' ? (
                 <p role="alert" className="mt-6 rounded-lg border border-border_detail bg-color_sec p-4 text-sm text-color_text">{t('skills.offline')}</p>

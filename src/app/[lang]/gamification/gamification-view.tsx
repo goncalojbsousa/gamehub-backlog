@@ -1,5 +1,6 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { Footer } from '@/src/components/footer';
 import Link from '@/src/components/locale-link';
 import { useCallback, useEffect, useState } from 'react';
@@ -10,6 +11,8 @@ import { useArcadeGames } from '@/src/lib/arcadeClient';
 import { ProgressPanel } from '@/src/components/progress/progress-panel';
 import { BadgesPanel } from '@/src/components/progress/badges-panel';
 import { MyGroupBadges } from './group-badges/badges-view';
+
+const PassportInvite = dynamic(() => import('@/src/components/year-passport/invite'), { ssr: false });
 
 /**
  * /gamification — level, XP, streak, badges (the former /passport) and a
@@ -115,6 +118,7 @@ export default function GamificationView() {
                 </Link>
               ))}
             </nav>
+            <PassportInvite className="mt-4" />
           </header>
 
           <div className="space-y-8">
