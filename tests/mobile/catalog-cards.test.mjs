@@ -15,7 +15,9 @@ for (const engine of ENGINES) {
         await browser?.close();
     });
 
-    for (const path of ['/', '/games?category=puzzle']) {
+    // Sports: a full page of games of other makers, whose pictures come from outside. Our own games stand first in their
+    // categories with pictures from this site, so "puzzle" ran out of outside pictures as we added games.
+    for (const path of ['/', '/games?category=sports']) {
         test(`${engine}: ${path} without its pictures shows names, not broken pictures`, async () => {
             const { page, context, errors } = await phonePage(browser, PHONES[1], { serviceWorkers: 'block' });
             // No service worker (as in moments.test.mjs): once it claims the page, WebKit no longer hands requests
