@@ -98,7 +98,7 @@ Not because gravity is gone. At the height of the International Space Station it
         },
     },
     gameIds: ['g9k-orbit-launch', 'g9k-time-train'],
-    related: ['space/orbit', 'space/gravity-assist', 'space/moon', 'space/jupiter'],
+    related: ['space/orbit', 'space/gravity-assist', 'space/moon', 'space/jupiter', 'glossary/gravity'],
     sources: [
         { title: 'NASA NSSDCA · Planetary Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/', accessed: '2026-12-24' },
         { title: 'NASA · What Is Microgravity?', url: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-2/', accessed: '2026-12-24' },

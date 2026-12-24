@@ -20,7 +20,7 @@ export default {
 
 ## Không phải vì gần hay xa
 
-Nhiều người nghĩ mùa hè là lúc Trái Đất gần Mặt Trời hơn. Thật ra Trái Đất gần Mặt Trời nhất vào đầu tháng 1, đúng lúc miền Bắc Việt Nam đang lạnh. Xem thêm [cận nhật và viễn nhật](/wiki/space/perihelion-aphelion).
+Nhiều người nghĩ mùa hè là lúc Trái Đất gần Mặt Trời hơn. Thật ra Trái Đất gần Mặt Trời nhất vào đầu tháng 1, đúng lúc miền Bắc Việt Nam đang lạnh. Xem thêm [cận nhật và viễn nhật](/wiki/space/perihelion).
 
 ## Ở Việt Nam
 
@@ -66,7 +66,7 @@ That is summer. At the same moment the other half has winter. When it is summer 
 
 ## It is not about being near or far
 
-Many people think summer comes when Earth is closer to the Sun. In fact Earth is closest in early January, just when the north of Viet Nam is cold. See [perihelion and aphelion](/wiki/space/perihelion-aphelion).
+Many people think summer comes when Earth is closer to the Sun. In fact Earth is closest in early January, just when the north of Viet Nam is cold. See [perihelion and aphelion](/wiki/space/perihelion).
 
 ## In Viet Nam
 
@@ -98,7 +98,7 @@ The four points that start the astronomical seasons are all in [Sky appointments
         },
     },
     gameIds: ['g9k-earth-pin'],
-    related: ['space/earth', 'space/solstice-equinox', 'space/perihelion-aphelion', 'space/uranus'],
+    related: ['space/earth', 'space/solstice-equinox', 'space/perihelion', 'space/uranus', 'glossary/perihelion'],
     sources: [
         { title: 'NASA · Facts About Earth', url: 'https://science.nasa.gov/earth/facts/', accessed: '2026-12-24' },
         { title: 'NASA NSSDCA · Earth Fact Sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html', accessed: '2026-12-24' },
