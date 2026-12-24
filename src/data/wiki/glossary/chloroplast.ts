@@ -27,7 +27,7 @@ Roots grow in dark soil and usually have no chloroplasts, so they tend to be whi
         },
     },
     gameIds: ['g9k-leaf-cell'],
-    related: ['life/photosynthesis', 'glossary/photosynthesis', 'glossary/cell', 'glossary/mitochondrion'],
+    related: ['glossary/photosynthesis', 'glossary/cell', 'glossary/mitochondrion'],
     newsSlugs: ['leaf-cell-guide'],
     sources: [
         { title: 'OpenStax Biology 2e: 8.1 Overview of Photosynthesis', url: 'https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis', accessed: '2026-12-24' },

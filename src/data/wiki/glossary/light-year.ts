@@ -26,7 +26,7 @@ A star is 10 light-years away. The light you see tonight set off 10 years ago.
             infobox: { 'Also called': 'light year' },
         },
     },
-    related: ['glossary/exoplanets'],
+    related: ['glossary/astronomical-unit', 'glossary/exoplanet'],
     sources: [
         { title: 'NASA: Cosmic Distances', url: 'https://science.nasa.gov/solar-system/cosmic-distances/', accessed: '2026-12-24' },
         { title: 'NASA: Universe Glossary', url: 'https://science.nasa.gov/universe/glossary/', accessed: '2026-12-24' },

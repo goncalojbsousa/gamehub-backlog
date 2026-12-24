@@ -27,7 +27,7 @@ Chew plain rice for a long time and it starts to taste slightly sweet. That is t
         },
     },
     gameIds: ['g9k-meal-journey'],
-    related: ['glossary/protein', 'glossary/chemical-reaction'],
+    related: ['glossary/protein', 'glossary/catalyst', 'glossary/chemical-reaction'],
     newsSlugs: ['meal-journey-guide'],
     sources: [
         { title: 'NHGRI Talking Glossary: Enzyme', url: 'https://www.genome.gov/genetics-glossary/Enzyme', accessed: '2026-12-24' },

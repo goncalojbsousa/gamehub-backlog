@@ -2,7 +2,7 @@ import type { WikiPage } from '@/src/lib/wiki/types';
 
 export default {
     category: 'glossary',
-    slug: 'exoplanets',
+    slug: 'exoplanet',
     text: {
         vi: {
             title: 'Ngoại hành tinh',
