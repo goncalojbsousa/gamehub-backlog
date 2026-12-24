@@ -64,7 +64,7 @@ const vi = {
         {
             title: 'Điều ba mẹ cần biết thêm',
             lines: [
-                'Phần lớn game chạy từ máy chủ của nhà phát hành như GamePix. Một số game có quảng cáo hoặc hỏi về dữ liệu của riêng họ bên trong khung game.',
+                'Phần lớn game chạy từ máy chủ của nhà phát hành game. Một số game có quảng cáo hoặc hỏi về dữ liệu của riêng họ bên trong khung game.',
                 'Nhãn tuổi ban đầu dựa trên tên, mô tả và thể loại của game. Nếu bạn thấy game nào không hợp với trẻ, hãy báo cho chúng tôi để xem lại.',
             ],
             link: ['mailto:admin@game9k.com?subject=Game%20kh%C3%B4ng%20h%E1%BB%A3p%20v%E1%BB%9Bi%20tr%E1%BA%BB', 'Báo một game'],
@@ -123,7 +123,7 @@ const en: typeof vi = {
         {
             title: 'Also good to know',
             lines: [
-                'Most games run on the servers of publishers such as GamePix. Some show their own ads or data questions inside the game frame.',
+                'Most games run on the servers of their game publishers. Some show their own ads or data questions inside the game frame.',
                 'The first age labels come from each game’s title, description and category. If a game does not suit children, tell us and we will look again.',
             ],
             link: ['mailto:admin@game9k.com?subject=Game%20not%20suitable%20for%20children', 'Report a game'],

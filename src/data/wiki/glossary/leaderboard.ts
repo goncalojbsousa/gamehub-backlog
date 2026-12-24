@@ -26,7 +26,7 @@ This week you are third in your family group in 60-Second Mental Math, right beh
         },
     },
     gameIds: ['g9k-tinh-nham'],
-    related: ['glossary/personal-best', 'glossary/challenge-a-friend', 'glossary/nickname'],
+    related: ['world/leaderboards', 'glossary/personal-best', 'glossary/challenge-a-friend', 'glossary/nickname'],
     sources: [],
     updated: '2026-12-24',
 } satisfies WikiPage;

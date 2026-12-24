@@ -25,7 +25,7 @@ A car’s exhaust has a part with precious metals that act as a catalyst and hel
 `,
         },
     },
-    related: ['glossary/enzyme', 'glossary/chemical-reaction'],
+    related: ['life/enzyme', 'chemistry/chemical-reaction', 'glossary/enzyme', 'glossary/chemical-reaction'],
     sources: [
         { title: 'OpenStax Chemistry 2e: 12.7 Catalysis', url: 'https://openstax.org/books/chemistry-2e/pages/12-7-catalysis', accessed: '2026-12-24' },
     ],

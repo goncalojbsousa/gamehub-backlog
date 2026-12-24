@@ -27,7 +27,7 @@ Every few days a star gets a little dimmer, as regular as a clock. Astronomers s
             infobox: { 'Also called': 'extrasolar planet' },
         },
     },
-    related: ['glossary/planet', 'glossary/light-year', 'glossary/orbit'],
+    related: ['space/exoplanet', 'glossary/planet', 'glossary/light-year', 'glossary/orbit'],
     sources: [
         { title: 'NASA Space Place: What Is an Exoplanet?', url: 'https://spaceplace.nasa.gov/all-about-exoplanets/en/', accessed: '2026-12-24' },
         { title: 'NASA: Exoplanets', url: 'https://science.nasa.gov/exoplanets/', accessed: '2026-12-24' },

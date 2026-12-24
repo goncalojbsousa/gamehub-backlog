@@ -1,0 +1,413 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "tip-turn",
+   "kind": "tip",
+   "title": {
+    "vi": "Xoay ra phía sau",
+    "en": "Look at the back"
+   },
+   "text": {
+    "vi": "Chỗ sai có thể nằm ở phía bên kia. Kéo ngón tay để xoay, kéo lên xuống để nhìn từ trên hoặc từ dưới.",
+    "en": "A mistake may be on the far side. Drag to turn, and drag up or down to look from above or below."
+   }
+  },
+  {
+   "id": "tip-count",
+   "kind": "tip",
+   "title": {
+    "vi": "Đếm thử xem",
+    "en": "Try counting"
+   },
+   "text": {
+    "vi": "Đếm chân, đếm cánh. Côn trùng có sáu chân, nhện có tám chân.",
+    "en": "Count the legs, count the wings. Insects have six legs, spiders have eight."
+   }
+  },
+  {
+   "id": "tip-kin",
+   "kind": "tip",
+   "title": {
+    "vi": "Loài này thuộc nhóm nào?",
+    "en": "Which group is it?"
+   },
+   "text": {
+    "vi": "Thú, chim, bò sát, ếch nhái, cá, cây, nấm: mỗi nhóm có những bộ phận riêng. Phần nào trông như mượn của nhóm khác?",
+    "en": "Mammals, birds, reptiles, frogs, fish, plants and fungi each have their own parts. Which part looks borrowed from another group?"
+   }
+  },
+  {
+   "id": "spider-wings",
+   "kind": "found",
+   "title": {
+    "vi": "Nhện không có cánh",
+    "en": "Spiders have no wings"
+   },
+   "text": {
+    "vi": "Không loài nhện nào có cánh. Nhện thuộc lớp Hình nhện, không phải côn trùng.",
+    "en": "No spider has wings. Spiders are arachnids, not insects."
+   }
+  },
+  {
+   "id": "spider-legs6",
+   "kind": "found",
+   "title": {
+    "vi": "Nhện có tám chân",
+    "en": "Spiders have eight legs"
+   },
+   "text": {
+    "vi": "Bốn đôi chân đi của nhện đều mọc ở phần thân trước. Sáu chân là của côn trùng.",
+    "en": "All four pairs of walking legs grow from the front part of the body. Six legs belong to insects."
+   }
+  },
+  {
+   "id": "spider-antennae",
+   "kind": "found",
+   "title": {
+    "vi": "Nhện không có râu",
+    "en": "Spiders have no antennae"
+   },
+   "text": {
+    "vi": "Côn trùng có râu trên đầu, nhện thì không. Đây là một cách phân biệt hai nhóm.",
+    "en": "Insects have antennae on the head, spiders do not. That is one way to tell the two groups apart."
+   }
+  },
+  {
+   "id": "bee-legs8",
+   "kind": "found",
+   "title": {
+    "vi": "Ong có sáu chân",
+    "en": "Bees have six legs"
+   },
+   "text": {
+    "vi": "Ong là côn trùng: ba đôi chân, đều mọc ở phần ngực. Tám chân là của nhện.",
+    "en": "A bee is an insect: three pairs of legs, all on the thorax. Eight legs belong to spiders."
+   }
+  },
+  {
+   "id": "bee-beak",
+   "kind": "found",
+   "title": {
+    "vi": "Ong hút mật bằng vòi",
+    "en": "Bees drink through a tube"
+   },
+   "text": {
+    "vi": "Vòi của ong giống như ống hút, dùng để uống mật hoa. Mỏ là của chim.",
+    "en": "A bee’s proboscis works like a straw for sipping nectar. Beaks belong to birds."
+   }
+  },
+  {
+   "id": "bee-wings2",
+   "kind": "found",
+   "title": {
+    "vi": "Ong có bốn cánh",
+    "en": "Bees have four wings"
+   },
+   "text": {
+    "vi": "Mỗi bên có một cánh trước và một cánh sau. Khi bay, hàng móc nhỏ nối hai cánh lại với nhau.",
+    "en": "There is a front wing and a hind wing on each side. In flight, a row of tiny hooks joins them."
+   }
+  },
+  {
+   "id": "junglefowl-ears",
+   "kind": "found",
+   "title": {
+    "vi": "Tai chim không có vành",
+    "en": "Birds have no ear flaps"
+   },
+   "text": {
+    "vi": "Chim nghe bằng lỗ tai ở hai bên đầu, có lông che. Vành tai là của thú.",
+    "en": "They hear through openings on the sides of the head, covered by feathers. Ear flaps belong to mammals."
+   }
+  },
+  {
+   "id": "junglefowl-teeth",
+   "kind": "found",
+   "title": {
+    "vi": "Chim không có răng",
+    "en": "Birds have no teeth"
+   },
+   "text": {
+    "vi": "Chim ngày nay có mỏ sừng thay cho răng. Mề, một phần của dạ dày, nghiền thức ăn.",
+    "en": "Living birds have a horny beak instead. The gizzard, a part of the stomach, grinds the food."
+   }
+  },
+  {
+   "id": "junglefowl-webbed",
+   "kind": "found",
+   "title": {
+    "vi": "Chân gà không có màng",
+    "en": "No webbing on these feet"
+   },
+   "text": {
+    "vi": "Các ngón chân gà rời nhau, thường ba ngón trước và một ngón sau. Màng bơi là của chim như vịt.",
+    "en": "The toes are separate, usually three in front and one behind. Webbed feet belong to birds such as ducks."
+   }
+  },
+  {
+   "id": "whale-gills",
+   "kind": "found",
+   "title": {
+    "vi": "Cá voi thở bằng phổi",
+    "en": "Whales breathe with lungs"
+   },
+   "text": {
+    "vi": "Cá voi là thú, không có mang. Nó ngoi lên và thở qua hai lỗ thở trên đỉnh đầu.",
+    "en": "A whale is a mammal and has no gills. It comes up to breathe through two blowholes on top of the head."
+   }
+  },
+  {
+   "id": "whale-tailup",
+   "kind": "found",
+   "title": {
+    "vi": "Đuôi cá voi nằm ngang",
+    "en": "A whale’s tail lies flat"
+   },
+   "text": {
+    "vi": "Cá voi quẫy đuôi lên xuống. Đuôi cá thì dựng đứng và quẫy sang hai bên.",
+    "en": "Whales beat the tail up and down. A fish’s tail stands upright and sweeps from side to side."
+   }
+  },
+  {
+   "id": "whale-teeth",
+   "kind": "found",
+   "title": {
+    "vi": "Cá voi lưng gù không có răng",
+    "en": "Humpbacks have no teeth"
+   },
+   "text": {
+    "vi": "Hàm trên của nó có hàng trăm tấm sừng xếp như chiếc lược, để lọc nhuyễn thể và cá nhỏ.",
+    "en": "Hundreds of baleen plates hang from the upper jaw like a comb and strain krill and small fish from the water."
+   }
+  },
+  {
+   "id": "saola-hump",
+   "kind": "found",
+   "title": {
+    "vi": "Sao la không có bướu",
+    "en": "Saola have no hump"
+   },
+   "text": {
+    "vi": "Bướu chứa mỡ trên lưng là của lạc đà. Lưng sao la không có bướu.",
+    "en": "A hump that stores fat belongs to camels. A saola has none on its back."
+   }
+  },
+  {
+   "id": "saola-antlers",
+   "kind": "found",
+   "title": {
+    "vi": "Sừng sao la không chia nhánh",
+    "en": "Saola horns do not branch"
+   },
+   "text": {
+    "vi": "Con đực và con cái đều có hai sừng dài, gần như song song. Gạc chia nhánh, rụng mỗi năm là của hươu nai.",
+    "en": "Males and females both have two long, nearly parallel horns. Branching antlers that drop off each year belong to deer."
+   }
+  },
+  {
+   "id": "saola-paws",
+   "kind": "found",
+   "title": {
+    "vi": "Sao la đi bằng móng guốc",
+    "en": "Saola walk on hooves"
+   },
+   "text": {
+    "vi": "Sao la thuộc bộ Guốc chẵn, đứng trên hai móng guốc ở mỗi chân. Nó không có bàn chân mang vuốt.",
+    "en": "The saola is an even-toed hoofed mammal and stands on two hooves on each foot. It has no clawed paws."
+   }
+  },
+  {
+   "id": "turtle-toes",
+   "kind": "found",
+   "title": {
+    "vi": "Chân trước là mái chèo",
+    "en": "Front legs are flippers"
+   },
+   "text": {
+    "vi": "Xương ngón của rùa biển dài ra và nằm trong mái chèo để bơi. Chân trụ để đi bộ là của rùa cạn.",
+    "en": "The finger bones are long and lie inside a flipper made for swimming. Sturdy walking legs belong to tortoises."
+   }
+  },
+  {
+   "id": "turtle-gills",
+   "kind": "found",
+   "title": {
+    "vi": "Rùa biển không có mang",
+    "en": "Sea turtles have no gills"
+   },
+   "text": {
+    "vi": "Rùa biển là bò sát, thở bằng phổi. Nó phải ngoi lên mặt nước để thở.",
+    "en": "They are reptiles and breathe with lungs, so they must come to the surface for air."
+   }
+  },
+  {
+   "id": "turtle-teeth",
+   "kind": "found",
+   "title": {
+    "vi": "Rùa biển không có răng",
+    "en": "Sea turtles have no teeth"
+   },
+   "text": {
+    "vi": "Rùa biển có mỏ sừng. Mỏ của rùa xanh có cạnh răng cưa, hợp để ăn cỏ biển và tảo.",
+    "en": "They have a horny beak. The green turtle’s beak has a serrated edge, good for eating seagrass and algae."
+   }
+  },
+  {
+   "id": "frog-tail",
+   "kind": "found",
+   "title": {
+    "vi": "Ếch lớn không có đuôi",
+    "en": "Adult frogs have no tail"
+   },
+   "text": {
+    "vi": "Nòng nọc có đuôi để bơi. Đuôi biến mất khi nó lớn thành ếch.",
+    "en": "Tadpoles swim with a tail. It disappears as they grow into frogs."
+   }
+  },
+  {
+   "id": "frog-ears",
+   "kind": "found",
+   "title": {
+    "vi": "Ếch không có vành tai",
+    "en": "Frogs have no ear flaps"
+   },
+   "text": {
+    "vi": "Miếng tròn sau mắt là màng nhĩ, ếch này nghe nhờ nó. Vành tai là của thú.",
+    "en": "The round patch behind the eye is the eardrum, which this frog hears with. Ear flaps belong to mammals."
+   }
+  },
+  {
+   "id": "frog-whiskers",
+   "kind": "found",
+   "title": {
+    "vi": "Ếch không có ria",
+    "en": "Frogs have no whiskers"
+   },
+   "text": {
+    "vi": "Trong các loài có xương sống ngày nay, chỉ thú mới có lông mao và ria. Da ếch trần, ẩm và giúp nó thở.",
+    "en": "Among living animals with backbones, only mammals have true hair and whiskers. Frog skin is bare and moist, and helps the frog breathe."
+   }
+  },
+  {
+   "id": "clownfish-spout",
+   "kind": "found",
+   "title": {
+    "vi": "Cá hề thở bằng mang",
+    "en": "Clownfish breathe with gills"
+   },
+   "text": {
+    "vi": "Mang nằm dưới nắp mang ở hai bên đầu và lấy oxy trong nước. Lỗ thở trên đầu là của cá voi.",
+    "en": "The gills sit under a cover on each side of the head and take oxygen from the water. Blowholes belong to whales."
+   }
+  },
+  {
+   "id": "clownfish-tailflat",
+   "kind": "found",
+   "title": {
+    "vi": "Đuôi cá dựng đứng",
+    "en": "A fish’s tail stands upright"
+   },
+   "text": {
+    "vi": "Cá hề quẫy đuôi sang hai bên. Đuôi nằm ngang, quẫy lên xuống là của cá voi.",
+    "en": "Clownfish sweep the tail from side to side. A flat tail that beats up and down belongs to whales."
+   }
+  },
+  {
+   "id": "clownfish-feathers",
+   "kind": "found",
+   "title": {
+    "vi": "Cá có vây, không có lông vũ",
+    "en": "Fish have fins, not feathers"
+   },
+   "text": {
+    "vi": "Vây cá được các tia xương đỡ. Trong các loài có xương sống ngày nay, chỉ chim có lông vũ.",
+    "en": "Slender bony rays hold a fin open. Among living animals with backbones, only birds have feathers."
+   }
+  },
+  {
+   "id": "sunflower-cones",
+   "kind": "found",
+   "title": {
+    "vi": "Hướng dương không có nón",
+    "en": "Sunflowers have no cones"
+   },
+   "text": {
+    "vi": "Hướng dương là cây có hoa, hạt nằm trong những quả nhỏ. Nón là của cây như thông.",
+    "en": "A sunflower is a flowering plant and its seeds sit inside small fruits. Cones belong to plants such as pines."
+   }
+  },
+  {
+   "id": "sunflower-rootleaf",
+   "kind": "found",
+   "title": {
+    "vi": "Rễ không mọc lá",
+    "en": "Roots do not grow leaves"
+   },
+   "text": {
+    "vi": "Lá mọc từ các mấu trên thân. Rễ nằm dưới đất, hút nước và giữ cây đứng vững.",
+    "en": "Leaves grow from nodes on the stem. Roots take in water and hold the plant in the soil."
+   }
+  },
+  {
+   "id": "sunflower-thorns",
+   "kind": "found",
+   "title": {
+    "vi": "Thân có lông cứng, không có gai",
+    "en": "Stiff hairs, not prickles"
+   },
+   "text": {
+    "vi": "Thân hướng dương ráp tay vì nhiều lông cứng, chứ không có gai nhọn to như hoa hồng.",
+    "en": "A sunflower stem feels rough because of many stiff hairs. It has no big sharp prickles like a rose."
+   }
+  },
+  {
+   "id": "mushroom-bloom",
+   "kind": "found",
+   "title": {
+    "vi": "Nấm không nở hoa",
+    "en": "Mushrooms do not flower"
+   },
+   "text": {
+    "vi": "Nấm không phải là cây. Nó sinh sản bằng bào tử, những hạt rất nhỏ bay theo gió.",
+    "en": "A mushroom is not a plant. It reproduces with spores, tiny grains carried by the wind."
+   },
+   "care": {
+    "vi": "Đừng hái nấm dại để ăn: nhiều loài độc trông rất giống nấm ăn được.",
+    "en": "Never pick wild mushrooms to eat: many poisonous ones look like edible ones."
+   }
+  },
+  {
+   "id": "mushroom-leaves",
+   "kind": "found",
+   "title": {
+    "vi": "Nấm không có lá",
+    "en": "Mushrooms have no leaves"
+   },
+   "text": {
+    "vi": "Nấm không có diệp lục nên không dùng ánh sáng để làm thức ăn. Nấm rơm lấy thức ăn từ rơm mục qua các sợi nấm.",
+    "en": "Fungi have no chlorophyll and cannot make food from light. The straw mushroom feeds on rotting straw through fine threads."
+   },
+   "care": {
+    "vi": "Đừng hái nấm dại để ăn: nhiều loài độc trông rất giống nấm ăn được.",
+    "en": "Never pick wild mushrooms to eat: many poisonous ones look like edible ones."
+   }
+  },
+  {
+   "id": "mushroom-gillstop",
+   "kind": "found",
+   "title": {
+    "vi": "Phiến nấm nằm dưới mũ",
+    "en": "The gills are under the cap"
+   },
+   "text": {
+    "vi": "Các phiến mỏng nằm ở mặt dưới của mũ nấm. Bào tử hình thành ở đó.",
+    "en": "The thin gills are on the underside of the mushroom’s cap. Spores form there."
+   },
+   "care": {
+    "vi": "Đừng hái nấm dại để ăn: nhiều loài độc trông rất giống nấm ăn được.",
+    "en": "Never pick wild mushrooms to eat: many poisonous ones look like edible ones."
+   }
+  }
+ ]
+}

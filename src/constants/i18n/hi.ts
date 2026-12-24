@@ -2046,7 +2046,7 @@ const hi: Catalogue = {
     "quality.trial":
         "परीक्षण में",
     "quality.liked":
-        "GamePix के {n} वोटों में {p}% खिलाड़ियों को पसंद आया।",
+        "{n} वोटों में {p}% खिलाड़ियों को पसंद आया।",
     "quality.likedBody":
         "20,000 से ज़्यादा गेम में से खिलाड़ियों के असली वोटों पर चुना गया, फिर नाम, विवरण और कवर दोबारा जाँचे गए। Game9K पर 28 दिनों में 200 सत्र होने पर इसे Game9K का अपना Q स्कोर भी मिलता है।",
     "quality.badgeLabel":
@@ -6786,6 +6786,8 @@ const hi: Catalogue = {
         "Chip का रॉकेट सफ़र",
     "owngame.g9k-time-train.title":
         "समय की रेलगाड़ी",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip ढूँढे गलती",
     "nav.wiki":
         "Game9K विकी",
     "wiki.readOn":

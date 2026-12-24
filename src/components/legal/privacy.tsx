@@ -36,6 +36,7 @@ const Privacy = () => {
                     <li>Details of your use of Game9K including, but not limited to: information about your game collection and your preferences</li>
                     <li>Reviews, ratings, and comments you submit about games</li>
                     <li>Copyright claims you send: your name, address, email, phone, ID number (if given) and evidence. Whoever supplied the game receives only your name, work, basis and evidence</li>
+                    <li>Security reports you send: the problem, the steps, the page address, and your email or name to credit if given. They reach the Game9K team by email through the Resend service; the site does not store them in its database</li>
                     <li>Studio rights declarations: legal name, country, signer and time of signing, seen only by the Game9K team</li>
                     <li>Launchpad plans you follow, the amount you say you would give and whether you want to test. The studio sees totals only, never your name. This is not a payment</li>
                     <li>Feedback you send from the Feedback page: its kind, your words, the page you came from (if you leave it ticked), your language and device type (phone, tablet, computer). No name, email or phone is asked. Your IP address is not stored: only a hash that changes every day, to allow at most 5 messages an hour. Only the Game9K team reads it</li>

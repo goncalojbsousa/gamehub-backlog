@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip soi chỗ sai</title>
+<!-- Chip soi chỗ sai · Game9K. docs/nghiep-vu/121-chip-soi-cho-sai.md
+     Mô hình: Game9K tự vẽ bằng code (models.js). three.js r128: MIT, xem ../vendor/three-r128.LICENSE.txt
+     Font Baloo 2 và Plus Jakarta Sans: SIL Open Font License 1.1, xem ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main class="field home" id="field">
+    <div class="scene" id="scene"></div>
+    <header class="top" id="top" hidden>
+        <button class="round" id="bPause" type="button"></button>
+        <div class="bank"><b id="name"></b><i id="sci" lang="la"></i><span class="dots" id="dots"></span></div>
+        <span id="soundSlot"></span>
+    </header>
+    <div class="tools" id="tools" hidden>
+        <button class="round" id="bIn" type="button"></button>
+        <button class="round" id="bOut" type="button"></button>
+    </div>
+    <div class="slot" id="slot"></div>
+    <footer class="foot" id="foot" hidden>
+        <p class="say" id="say" role="status" aria-live="polite"></p>
+        <div class="row"><b class="left" id="left"></b><button class="plain" id="bHint" type="button"></button></div>
+    </footer>
+    <section class="card" id="card" hidden aria-live="polite"></section>
+</main>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="../chip-coach.js"></script>
+<script src="core.js"></script>
+<script src="models.js"></script>
+<script src="view.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

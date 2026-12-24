@@ -86,6 +86,7 @@ export const OWN_GAME_PLAY: Readonly<Record<string, { controls: Control[] }>> = 
     'g9k-earth-pin': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-bridge-builder': { controls: ['touch', 'mouse', 'space'] },
     'g9k-orbit-launch': { controls: ['touch', 'mouse', 'arrows', 'space'] },
+    'g9k-chip-spot-the-mistake': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-time-train': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-chip-family-tree-18': { controls: ['touch', 'mouse', 'arrows'] },
     'g9k-rice-breeder': { controls: ['touch', 'mouse', 'arrows'] },
