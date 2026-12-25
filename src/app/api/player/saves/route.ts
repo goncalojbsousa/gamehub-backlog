@@ -5,6 +5,7 @@ import { findGame } from '@/src/lib/catalog/studio';
 import { readJson } from '@/src/lib/gamification/http';
 import { dbErrorCode, playerError, resolveWriter } from '@/src/lib/player/server';
 import { MAX_PROGRESS, goodState } from '@/src/lib/saves/rules';
+import { PAINT_SAVE, paintOfState, paintState } from '@/src/lib/chip-items/paint';
 import { listGameSaves, readGameSave, writeGameSave } from '@/src/lib/saves/server';
 
 /**
@@ -12,6 +13,7 @@ import { listGameSaves, readGameSave, writeGameSave } from '@/src/lib/saves/serv
  *   GET  ?game=<slug>                                                      → { save | null }
  *   GET                                                                    → { saves: [{ game, level, score, done, rev, at }] }: labels, no contents
  *   POST { playerId, gameSlug, rev, state, progress, savedAt, base, keep } → { save }: the copy kept, maybe another machine's
+ * One name is no game: `chip-paint`, the colours of Chip's items (docs/nghiep-vu/139). Its contents are ours, so they are checked and kept clean.
  * `state` is the game's own closed box: only this player gets it back, nothing reads it, and it never counts for a ranking.
  */
 const NO_STORE = { headers: { 'Cache-Control': 'private, no-store' } };
@@ -51,7 +53,10 @@ export async function POST(request: Request) {
     const writer = await resolveWriter(request, playerId);
     if (writer instanceof NextResponse) return writer;
     if (writer.kind !== 'account') return playerError(403, 'player.sign_in', 'Saves of a guest stay on the device');
-    if (!(await findGame(gameSlug))) return playerError(404, 'player.unknown_game', 'Unknown game');
+    if (gameSlug === PAINT_SAVE) {
+        copy.state = paintState(paintOfState(copy.state));
+        copy.progress = null;
+    } else if (!(await findGame(gameSlug))) return playerError(404, 'player.unknown_game', 'Unknown game');
     try {
         return NextResponse.json({ save: await writeGameSave(writer.playerId, gameSlug, copy, base, keep) }, NO_STORE);
     } catch (error) {
