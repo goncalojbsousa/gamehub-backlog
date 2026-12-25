@@ -12,16 +12,27 @@ import { groupArcadeByCategory } from '@/src/lib/arcadeGroups';
 import type { GamePlan } from '@/src/lib/gamePlanIntent';
 import { PlayNow } from '@/src/components/home/play-now';
 import { FinderBox } from '@/src/components/search/finder-box';
-import dynamic from 'next/dynamic';
 import { ErrorIcon } from '@/src/components/svg/alert/error-icon';
 import { playHref } from '@/src/components/play/play-extras';
 import type { FinderAnswer as FinderAnswerData } from '@/src/lib/search/finder';
 import type { ClarifyPlan } from '@/src/lib/search/clarify';
 import { minorCardAttr } from '@/src/lib/catalog/minor-blocked';
+import { readyLazy } from '@/src/lib/perf/ready-lazy';
 
 // Only after a question: still drawn on the server, but an empty /search does not carry their code.
-const FinderAnswer = dynamic(() => import('@/src/components/search/finder-answer').then((m) => m.FinderAnswer));
-const GamePlanPanel = dynamic(() => import('@/src/components/search/game-plan-panel').then((m) => m.GamePlanPanel));
+// Not next/dynamic: its lazy suspends on the first render in the browser, the page could not finish
+// hydrating, and the first update after mount (theme, session) put loading.tsx back over the answer
+// for a moment (24/12/2026). readyLazy() resolves at once when the file is already there.
+const finderAnswer = readyLazy(() => import('@/src/components/search/finder-answer').then((m) => m.FinderAnswer));
+const gamePlanPanel = readyLazy(() => import('@/src/components/search/game-plan-panel').then((m) => m.GamePlanPanel));
+const FinderAnswer = finderAnswer.Part;
+const GamePlanPanel = gamePlanPanel.Part;
+// A question in the address: fetch both while the page streams in, so they are there when it hydrates.
+// Either may stay unused (a game title has no plan); a later search on this tab has them ready.
+if (typeof window !== 'undefined' && /[?&](?:term|q)=[^&]/.test(window.location.search)) {
+    void finderAnswer.start().catch(() => undefined);
+    void gamePlanPanel.start().catch(() => undefined);
+}
 
 interface SearchPageProps {
     term?: string;
