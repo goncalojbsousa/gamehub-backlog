@@ -9,7 +9,7 @@ BEGIN
     IF n <> 9 THEN RAISE EXCEPTION 'expected 9 batch-2 own games on the shelf, got %', n; END IF;
     SELECT string_agg("gameSlug", ',' ORDER BY "gameSlug") INTO asc_games FROM "GameCuration"
      WHERE "gameSlug" LIKE 'g9k-%' AND "scoreOrder" = 'ASC';
-    IF asc_games IS DISTINCT FROM 'g9k-do-min,g9k-noi-so,g9k-sudoku' THEN
+    IF asc_games IS DISTINCT FROM 'g9k-chip-zoo,g9k-do-min,g9k-noi-so,g9k-sudoku' THEN
         RAISE EXCEPTION 'lower-is-better own games are %', asc_games;
     END IF;
     IF EXISTS (SELECT 1 FROM "GameCuration" WHERE "gameSlug" = 'g9k-dap-bong-bong') THEN

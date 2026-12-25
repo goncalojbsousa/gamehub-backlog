@@ -6834,6 +6834,8 @@ const vi = {
         "Chơi trên web, không cài đặt",
     "home.trust.free":
         "Miễn phí, không cần tài khoản",
+    "owngame.g9k-chip-zoo.title":
+        "Tìm Chip trong vườn thú",
 };
 
 export type TranslationKey = keyof typeof vi;

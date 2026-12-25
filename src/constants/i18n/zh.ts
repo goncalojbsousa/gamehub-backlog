@@ -6832,6 +6832,8 @@ const zh: Catalogue = {
         "网页即玩，无需安装",
     "home.trust.free":
         "免费，无需账号",
+    "owngame.g9k-chip-zoo.title":
+        "在动物园找 Chip",
 };
 
 export default zh;

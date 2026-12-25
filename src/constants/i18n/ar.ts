@@ -6832,6 +6832,8 @@ const ar: Catalogue = {
         "العب على الويب دون تثبيت",
     "home.trust.free":
         "مجاني ودون حساب",
+    "owngame.g9k-chip-zoo.title":
+        "ابحث عن Chip في حديقة الحيوان",
 };
 
 export default ar;

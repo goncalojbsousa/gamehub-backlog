@@ -6832,6 +6832,8 @@ const es: Catalogue = {
         "Se juega en la web, sin instalar",
     "home.trust.free":
         "Gratis, sin necesidad de cuenta",
+    "owngame.g9k-chip-zoo.title":
+        "Encuentra a Chip en el zoo",
 };
 
 export default es;

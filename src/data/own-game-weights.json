@@ -322,5 +322,11 @@
         "webgl": true,
         "fps": 15,
         "slow": 51
+    },
+    "g9k-chip-zoo": {
+        "kb": 122,
+        "webgl": false,
+        "fps": 49,
+        "slow": 0
     }
 }

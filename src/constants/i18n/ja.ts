@@ -6832,6 +6832,8 @@ const ja: Catalogue = {
         "ブラウザで遊べる、インストール不要",
     "home.trust.free":
         "無料、アカウント不要",
+    "owngame.g9k-chip-zoo.title":
+        "動物園で Chip をさがせ",
 };
 
 export default ja;

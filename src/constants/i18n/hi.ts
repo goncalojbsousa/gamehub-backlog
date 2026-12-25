@@ -6832,6 +6832,8 @@ const hi: Catalogue = {
         "वेब पर खेलें, इंस्टॉल नहीं",
     "home.trust.free":
         "मुफ़्त, खाता ज़रूरी नहीं",
+    "owngame.g9k-chip-zoo.title":
+        "चिड़ियाघर में Chip को ढूँढो",
 };
 
 export default hi;

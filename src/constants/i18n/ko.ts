@@ -6832,6 +6832,8 @@ const ko: Catalogue = {
         "웹에서 바로, 설치 불필요",
     "home.trust.free":
         "무료, 계정 불필요",
+    "owngame.g9k-chip-zoo.title":
+        "동물원에서 Chip 찾기",
 };
 
 export default ko;

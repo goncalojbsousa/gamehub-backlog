@@ -6832,6 +6832,8 @@ const ru: Catalogue = {
         "Играйте в браузере без установки",
     "home.trust.free":
         "Бесплатно, без аккаунта",
+    "owngame.g9k-chip-zoo.title":
+        "Найди Chip в зоопарке",
 };
 
 export default ru;
