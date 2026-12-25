@@ -30,6 +30,7 @@ const valid = {
     usesSdk: true,
     gates: { legal: true, safety: true, fair: true, tech: true },
     sameRights: true,
+    madeBy: { art: 'HUMAN', audio: 'HUMAN', text: 'HUMAN', voice: 'NONE', code: 'HUMAN' },
 };
 
 test('a new build carries a version label, a change note, an https link off Game9K, the four commitments and the rights box', () => {

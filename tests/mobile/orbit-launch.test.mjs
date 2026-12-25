@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, ENGINES, launch } from './helpers.mjs';
+import { gameClock, isShown, until } from './lib/game-clock.mjs';
 
 const SIZES = [
     { name: 'phone', viewport: { width: 390, height: 844 }, hasTouch: true },
@@ -30,6 +31,7 @@ async function layoutOk(page, label) {
     });
     assert.deepEqual(r, { sideways: false, small: [], cut: [], outside: [], over: [] }, label);
 }
+const isMode = (mode) => OrbitNow.state().mode === mode;
 const open = (page, n) => page.evaluate((n) => OrbitNow.open({ type: 'level', n }), n);
 /** Sets Chip's own aim (angles of a burn mission are finer than a finger) and presses the button; holds it when the mission burns. */
 async function flyIt(page) {
@@ -43,7 +45,7 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: launchi
             const ctx = await browser.newContext({ viewport: size.viewport, hasTouch: size.hasTouch, locale }), page = await ctx.newPage(), errors = [], rounds = [], outside = [];
             page.on('pageerror', (e) => errors.push(e.message)); page.on('request', (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:')) outside.push(r.url()); });
             await page.exposeFunction('__round', (x) => rounds.push(x));
-            await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
+            await page.addInitScript(gameClock); await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
             await page.goto(BASE + '/g/orbit-launch/index.html', { waitUntil: 'load' }); await layoutOk(page, 'home'); assert.deepEqual(rounds, []);
             await page.locator('.cta').click(); await layoutOk(page, 'first mission'); assert.deepEqual(rounds, ['start']); assert.ok(await page.locator('.say').isVisible(), 'Chip shows how to aim');
             // A finger on the map turns the ship towards it; farther is stronger.
@@ -51,15 +53,15 @@ for (const engine of ENGINES) for (const size of SIZES) test(`${engine}: launchi
             const aim = await page.evaluate(() => OrbitNow.state().aim); assert.ok(aim.deg > 95 && aim.deg < 140, `${aim.deg}`); assert.ok(aim.power > 55 && aim.power <= 100, `${aim.power}`);
             await page.locator('#bLeft').click(); await page.locator('#bLess').click(); const next = await page.evaluate(() => OrbitNow.state().aim); assert.equal(next.deg, aim.deg + 0.5); assert.equal(next.power, aim.power - 1);
             // A miss costs nothing but a try: the aim stays, the last trail stays, the round goes on.
-            await page.locator('#bGo').click(); await page.waitForFunction(() => OrbitNow.state().mode === 'bonk', null, { timeout: 15000 }); await layoutOk(page, 'a miss'); await page.waitForFunction(() => OrbitNow.state().mode === 'aim', null, { timeout: 5000 });
+            await page.locator('#bGo').click(); await until(page, 'a miss', isMode, 15, 'bonk'); await layoutOk(page, 'a miss'); await until(page, 'aiming again', isMode, 5, 'aim');
             assert.deepEqual(await page.evaluate(() => [OrbitNow.state().aim, OrbitNow.state().old.length, OrbitNow.state().tries]), [next, 1, 1]); assert.deepEqual(rounds, ['start']);
-            await flyIt(page); await page.waitForSelector('.sheet .stats', { timeout: 20000 }); await layoutOk(page, 'result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
+            await flyIt(page); await until(page, 'the result', isShown, 20, '.sheet .stats'); await layoutOk(page, 'result'); assert.equal(rounds.length, 2); assert.match(rounds[1], /^end:\d+$/);
             await page.locator('.sheet .two .plain').nth(1).click(); await layoutOk(page, 'home again'); await page.locator('.tile').nth(3).click(); await layoutOk(page, 'logbook'); assert.equal(await page.locator('[data-note="flight-moon"]').count(), 1);
             for (const i of [1, 2]) { await page.locator('.tab').nth(i).click(); await layoutOk(page, `logbook ${i}`); } await page.locator('.head .round').click(); await page.locator('.tile').nth(0).click(); await layoutOk(page, 'missions'); assert.ok(await page.locator('.grid button').nth(10).isDisabled()); await page.locator('.head .round').click();
             for (const n of [3, 8, 11, 17, 21, 23]) { await open(page, n); await layoutOk(page, `mission ${n + 1}`); }
             assert.equal(rounds.filter((r) => r === 'start').length, rounds.filter((r) => r.startsWith('end')).length + 1, 'a mission left early closes its round');
             // The engine: fuel goes down while the button is held, and stops when it is let go.
-            await open(page, 13); await page.evaluate(() => OrbitNow.exact(90, OrbitNow.state().level.max)); await page.locator('#bGo').click(); const used = () => page.evaluate(() => OrbitNow.state().s?.used), before = await used(), at = await page.locator('#bGo').boundingBox(); await page.mouse.move(at.x + 20, at.y + 20); await page.mouse.down(); await page.waitForTimeout(260); await page.mouse.up(); const after = await used(); assert.ok(after > before, `${before} ${after}`); await page.waitForTimeout(150); assert.equal(await used(), after);
+            await open(page, 13); await page.evaluate(() => OrbitNow.exact(90, OrbitNow.state().level.max)); await page.locator('#bGo').click(); const used = () => page.evaluate(() => OrbitNow.state().s?.used), before = await used(), at = await page.locator('#bGo').boundingBox(); await page.mouse.move(at.x + 20, at.y + 20); await page.mouse.down(); await until(page, 'the engine burns', (was) => OrbitNow.state().s?.used > was, 3, before); await page.mouse.up(); const after = await used(); assert.ok(after > before, `${before} ${after}`); await page.waitForTimeout(150); assert.equal(await used(), after);
             await page.locator('#bHome').click(); await page.locator('.tile').nth(1).click(); await layoutOk(page, 'flight of the day'); await page.locator('#bHome').click(); await page.locator('.tile').nth(2).click(); await layoutOk(page, 'two players'); await page.locator('.cta').click(); await layoutOk(page, 'duel');
             await page.evaluate(() => { for (const l of OrbitLevels) { OrbitNow.kept().best[l.id] = { used: l.par, stars: 3 }; if (!OrbitNow.kept().pages.includes(l.id)) OrbitNow.kept().pages.push(l.id); } Object.keys(GameNotes.tips).forEach((id) => OrbitNow.coach().learn(id)); OrbitNow.home(); OrbitNow.book(0, OrbitNow.home); }); await layoutOk(page, 'full logbook'); assert.equal(await page.locator('[data-note]').count(), 24); await page.locator('.tab').nth(1).click(); await layoutOk(page, 'every tip'); assert.equal(await page.locator('[data-note]').count(), 9);
             assert.deepEqual(errors, []); assert.deepEqual(outside, []); await ctx.close();
@@ -71,11 +73,11 @@ test('two players on one device: three launches each, three maps, no score is se
     const browser = await launch(ENGINES[0]);
     try {
         const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: 'vi-VN' }), rounds = [], errors = []; page.on('pageerror', (e) => errors.push(e.message)); await page.exposeFunction('__round', (x) => rounds.push(x));
-        await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
+        await page.addInitScript(gameClock); await page.addInitScript(() => addEventListener('load', () => { const a = G9K.roundStart, b = G9K.roundEnd; G9K.roundStart = function () { __round('start'); return a.apply(this, arguments); }; G9K.roundEnd = function (v) { __round('end:' + v); return b.apply(this, arguments); }; }));
         await page.goto(BASE + '/g/orbit-launch/index.html', { waitUntil: 'load' }); await page.locator('.tile').nth(2).click(); await page.locator('.cta').click();
         for (let map = 0; map < 3; map++) {
-            for (let i = 0; i < 6; i++) { await page.waitForFunction((n) => { const s = OrbitNow.state(); return s && s.duel && s.mode === 'aim' && !s.duel.wait && s.duel.shots[0] + s.duel.shots[1] === n; }, i, { timeout: 20000 }); if (i === 0) await flyIt(page); else { await page.evaluate(() => { OrbitNow.exact(270, 100); }); await page.locator('#bGo').click(); } }
-            await page.waitForSelector('.sides', { timeout: 20000 }); await page.locator('.cta').click();
+            for (let i = 0; i < 6; i++) { await until(page, `launch ${i + 1}`, (n) => { const s = OrbitNow.state(); return s && s.duel && s.mode === 'aim' && !s.duel.wait && s.duel.shots[0] + s.duel.shots[1] === n; }, 20, i); if (i === 0) await flyIt(page); else { await page.evaluate(() => { OrbitNow.exact(270, 100); }); await page.locator('#bGo').click(); } }
+            await until(page, 'the end of a map', isShown, 20, '.sides'); await page.locator('.cta').click();
         }
         assert.deepEqual(rounds.slice(0, 2), ['start', 'end:undefined']); assert.deepEqual(errors, []);
     } finally { await browser.close(); }
@@ -84,9 +86,9 @@ test('two players on one device: three launches each, three maps, no score is se
 test('coming back: the same mission and aim; Chip speaks at the second slip of a kind; starting over can be undone', async () => {
     const browser = await launch(ENGINES[0]);
     try {
-        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'vi-VN' }); let page = await ctx.newPage(); const errors = [], url = BASE + '/g/orbit-launch/index.html', start = async () => { page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(e.message)); await page.goto(url, { waitUntil: 'load' }); await page.locator('.cta').waitFor(); };
-        await start(); await open(page, 0); await flyIt(page); await page.waitForSelector('.sheet .stats', { timeout: 20000 }); await page.locator('.sheet .cta').click();
-        for (let i = 0; i < 2; i++) { await page.waitForFunction(() => OrbitNow.state().mode === 'aim', null, { timeout: 9000 }); await page.evaluate(() => OrbitNow.exact(270, 80)); await page.locator('#bGo').click(); await page.waitForFunction(() => OrbitNow.state().mode === 'bonk', null, { timeout: 15000 }); }
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, locale: 'vi-VN' }); let page = await ctx.newPage(); const errors = [], url = BASE + '/g/orbit-launch/index.html', start = async () => { page = await ctx.newPage(); await page.addInitScript(gameClock); page.on('pageerror', (e) => errors.push(e.message)); await page.goto(url, { waitUntil: 'load' }); await page.locator('.cta').waitFor(); };
+        await start(); await open(page, 0); await flyIt(page); await until(page, 'the result', isShown, 20, '.sheet .stats'); await page.locator('.sheet .cta').click();
+        for (let i = 0; i < 2; i++) { await until(page, 'aiming again', isMode, 9, 'aim'); await page.evaluate(() => OrbitNow.exact(270, 80)); await page.locator('#bGo').click(); await until(page, 'a miss', isMode, 15, 'bonk'); }
         await page.locator('.g9kh').waitFor(); await layoutOk(page, 'Chip helps'); await page.locator('.g9kh-say').click(); assert.equal(await page.locator('.page[data-note]').count(), 1, 'the note is in the logbook'); await layoutOk(page, 'the note'); await page.locator('.head .round').click(); assert.equal(await page.evaluate(() => OrbitNow.state().ref.n), 1, 'back in the mission');
         await page.waitForTimeout(1300); await page.close(); await start(); assert.match(await page.textContent('.cta'), /2\. /); await page.locator('.cta').click(); assert.deepEqual(await page.evaluate(() => [OrbitNow.state().ref.n, OrbitNow.state().aim]), [1, { deg: 270, power: 80 }]);
         await page.locator('#bHome').click(); await page.locator('.tile').nth(0).click(); await page.locator('.b-restart').click(); await layoutOk(page, 'start over?'); await page.locator('.x-restart').click(); assert.deepEqual(await page.evaluate(() => [Object.keys(OrbitNow.kept().best).length, OrbitNow.kept().pages]), [0, ['moon']]);

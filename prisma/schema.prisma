@@ -57,6 +57,7 @@ model User {
 
   // Relationships
   accounts                Account[] // OAuth account connections
+  passkeys                Passkey[] // Passkeys an adult added after signing in (doc 116)
   gameStatus              UserGameStatus[] // User's game status tracking
   reviews                 Review[] // User's game reviews
   reportsReported         Report[]                @relation("ReportReporter") // Reports this user submitted
@@ -148,6 +149,26 @@ model Account {
   // Ensure unique provider-account combinations
   @@unique([provider, providerAccountId])
   @@index([userId], name: "idx_account_user")
+}
+
+// Passkey an adult added to an existing account (docs/nghiep-vu/116-dang-nhap-passkey.md).
+// Public key only: the private key and any fingerprint or face stay on the person's device.
+model Passkey {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId          String    @db.Uuid
+  credentialId    String    @unique // base64url
+  publicKey       Bytes // COSE
+  counter         BigInt    @default(0) // always 0 for synced passkeys
+  transports      String[]  @default([])
+  device          String    @db.VarChar(10) // iphone | ipad | android | mac | windows | other
+  synced          Boolean   @default(false)
+  createdAt       DateTime  @default(now()) @db.Timestamptz
+  lastUsedAt      DateTime? @db.Timestamptz
+  lastChallengeAt DateTime? @db.Timestamptz // issue time of the last accepted sign-in challenge: older or equal ones are refused
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_passkey_user")
 }
 
 // Verification token model - Email verification tokens
@@ -540,6 +561,9 @@ model Player {
   chipChoices       ChipChoice[]
   gameNotes         GameNote[]
   gameSaves         PlayerGameSave[]
+  connectorCodes    ConnectorCode[]
+  connectorGrants   ConnectorGrant[]
+  connectorReadDays ConnectorReadDay[]
   momentViews       GroupMomentView[]
   momentReportsMade GroupMomentReport[]   @relation("MomentReporter")
   momentReportsGot  GroupMomentReport[]   @relation("MomentReported")
@@ -560,17 +584,19 @@ model Player {
 
 // Curation data per arcade game (A2, A5, B2, E3). gameSlug = playcombo-games.json id.
 model GameCuration {
-  gameSlug       String   @id @db.VarChar(64)
-  shelf          String   @default("TRIAL") @db.VarChar(10) // FEATURED | SHELF | TRIAL | REMOVED | HIDDEN
-  ageRating      String   @default("ALL") @db.VarChar(4) // ALL | 12+ | 16+ | 18+
-  primarySkill   String?  @db.VarChar(10) // MEMORY | LOGIC | REFLEX | LANGUAGE | MATH | CREATIVITY
-  secondarySkill String?  @db.VarChar(10)
-  scoreOrder     String   @default("DESC") @db.VarChar(4) // DESC higher is better · ASC lower is better
-  hasResultSdk   Boolean  @default(false)
-  panelScore     Int?     @db.SmallInt
-  hiddenReason   String?  @db.VarChar(200)
-  updatedAt      DateTime @default(now()) @db.Timestamptz
-  updatedById    String?  @db.Uuid
+  gameSlug          String    @id @db.VarChar(64)
+  shelf             String    @default("TRIAL") @db.VarChar(10) // FEATURED | SHELF | TRIAL | REMOVED | HIDDEN
+  ageRating         String    @default("ALL") @db.VarChar(4) // ALL | 12+ | 16+ | 18+
+  primarySkill      String?   @db.VarChar(10) // MEMORY | LOGIC | REFLEX | LANGUAGE | MATH | CREATIVITY
+  secondarySkill    String?   @db.VarChar(10)
+  scoreOrder        String    @default("DESC") @db.VarChar(4) // DESC higher is better · ASC lower is better
+  hasResultSdk      Boolean   @default(false)
+  panelScore        Int?      @db.SmallInt
+  hiddenReason      String?   @db.VarChar(200)
+  madeBy            Json? // doc 115: {art|audio|text|voice|code: HUMAN|ASSISTED|AI|NONE} of the running build; parts may be missing (check "GameCuration_madeBy_check")
+  madeByConfirmedAt DateTime? @db.Timestamptz // doc 115: an admin confirmed it; null = levels not shown yet
+  updatedAt         DateTime  @default(now()) @db.Timestamptz
+  updatedById       String?   @db.Uuid
 
   updatedBy User? @relation("GameCurationEditor", fields: [updatedById], references: [id], onDelete: SetNull)
 
@@ -594,13 +620,22 @@ model GameQualitySnapshot {
   @@id([gameSlug, computedOn])
 }
 
-// Nightly 99.9th percentile per game: a score past it gets PlayEvent.flags & 2.
+// Nightly, per game: twice the 99.9th percentile (ASC: half the 0.1th). A score past it gets PlayEvent.flags & 2 (docs/nghiep-vu/115).
 model GameScoreLimit {
   gameSlug   String   @id @db.VarChar(64)
   scoreOrder String   @db.VarChar(4) // ASC | DESC
   limitScore BigInt
   samples    Int
   computedOn DateTime @db.Date
+}
+
+// Nightly ceiling of points per second per game (docs/nghiep-vu/115): faster, and past minScore, gets flags & 16.
+model GamePaceLimit {
+  gameSlug     String   @id @db.VarChar(64)
+  maxPerSecond Float
+  minScore     BigInt
+  samples      Int
+  computedOn   DateTime @db.Date
 }
 
 // Append-only play events from the device outbox. clientEventId is the idempotency key.
@@ -613,9 +648,11 @@ model PlayEvent {
   gameSlug       String   @db.VarChar(64)
   score          BigInt?
   durationMs     Int?
+  roundMs        Int? // ROUND_END: ROUND_START to ROUND_END, computed by the server (docs/nghiep-vu/115)
   day            DateTime @db.Date // Vietnam calendar day
   occurredAt     DateTime @db.Timestamptz
   receivedAt     DateTime @default(now()) @db.Timestamptz
+  // 1 clock corrected · 2 off every public board · 4 over 24 hours a day; why 2: 8 no start · 16 too fast · 32 too many
   flags          Int      @default(0) @db.SmallInt
 
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
@@ -1030,6 +1067,7 @@ model GameSubmission {
   orientation   String    @default("BOTH") @db.VarChar(10) // PORTRAIT | LANDSCAPE | BOTH
   stage         String?   @db.VarChar(10) // PROTOTYPE | TESTING | FUNDING | RELEASED; null before 21/12/2026 (check "GameSubmission_stage_check")
   usesSdk       Boolean   @default(false)
+  madeBy        Json? // doc 115: what the studio declared, all five parts; null on older rows
   gates         Json      @default("{}")
   status        String    @default("SUBMITTED") @db.VarChar(10) // SUBMITTED | IN_QA | APPROVED | CHANGES | REJECTED | WITHDRAWN
   reviewerNote  String?   @db.VarChar(1000)
@@ -1075,6 +1113,7 @@ model GameBuild {
   imageUrl      String?   @db.VarChar(500)
   orientation   String    @default("BOTH") @db.VarChar(10)
   usesSdk       Boolean   @default(false)
+  madeBy        Json? // doc 115: what the studio declared, all five parts; null on older rows
   status        String    @default("SUBMITTED") @db.VarChar(12)
   qaGates       Json      @default("{}")
   ruleCodes     String[]  @default([]) @db.VarChar(8)
@@ -2595,4 +2634,84 @@ model SearchConsoleDay {
 
   @@id([day, url, query])
   @@index([slug, day], name: "idx_search_console_day_slug")
+}
+
+// Connector MCP chỉ đọc cho Claude (docs/nghiep-vu/138). Đọc, đổi token và ngắt đi qua các hàm app_private.*connector*.
+// Chỉ có một dòng, "claude". active = false là tạm dừng; audience = ADMIN là chưa mở cho người chơi khác.
+model ConnectorClient {
+  id        String   @id @db.VarChar(20)
+  active    Boolean  @default(false)
+  audience  String   @default("ADMIN") @db.VarChar(5) // ADMIN | ALL
+  updatedAt DateTime @default(now()) @db.Timestamptz
+
+  codes  ConnectorCode[]
+  grants ConnectorGrant[]
+}
+
+// Mã OAuth sống 60 giây, dùng một lần. Chỉ giữ SHA-256.
+model ConnectorCode {
+  codeHash       String   @id @db.Char(64)
+  clientId       String   @db.VarChar(20)
+  playerId       String   @db.Uuid
+  redirectUri    String   @db.VarChar(300)
+  codeChallenge  String   @db.Char(43)
+  scopes         String[]
+  consentVersion String   @db.VarChar(20)
+  createdAt      DateTime @default(now()) @db.Timestamptz
+  expiresAt      DateTime @db.Timestamptz
+
+  client ConnectorClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([clientId], map: "idx_connector_code_client")
+  @@index([playerId], map: "idx_connector_code_player")
+}
+
+// Một kết nối, đồng thời là nhật ký đồng ý (giữ 24 tháng sau khi ngắt).
+model ConnectorGrant {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  clientId       String    @db.VarChar(20)
+  playerId       String    @db.Uuid
+  scopes         String[] // xp:read | chip:read
+  consentVersion String    @db.VarChar(20)
+  consentedAt    DateTime  @db.Timestamptz
+  renewedAt      DateTime? @db.Timestamptz
+  expiresAt      DateTime  @db.Timestamptz
+  lastReadAt     DateTime? @db.Timestamptz
+  revokedAt      DateTime? @db.Timestamptz
+  revokedBy      String?   @db.VarChar(8) // PLAYER | CLIENT | ADMIN | LIMIT | REUSE | EXPIRED
+
+  client ConnectorClient  @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  player Player           @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  tokens ConnectorToken[]
+
+  @@index([clientId], map: "idx_connector_grant_client")
+  @@index([playerId, consentedAt(sort: Desc)], map: "idx_connector_grant_player")
+}
+
+model ConnectorToken {
+  tokenHash String    @id @db.Char(64)
+  grantId   String    @db.Uuid
+  kind      String    @db.VarChar(7) // ACCESS | REFRESH
+  expiresAt DateTime  @db.Timestamptz
+  rotatedAt DateTime? @db.Timestamptz
+
+  grant ConnectorGrant @relation(fields: [grantId], references: [id], onDelete: Cascade)
+
+  @@index([grantId], map: "idx_connector_token_grant")
+  @@index([expiresAt], map: "idx_connector_token_expires")
+}
+
+// Số lần đọc mỗi ngày (giờ Việt Nam), kiêm bộ đếm giới hạn. Giữ 90 ngày.
+model ConnectorReadDay {
+  playerId    String   @db.Uuid
+  day         DateTime @db.Date
+  reads       Int      @default(1)
+  minuteStart DateTime @db.Timestamptz
+  minuteReads Int      @default(1) @db.SmallInt
+
+  player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@id([playerId, day])
+  @@index([day], map: "idx_connector_read_day")
 }

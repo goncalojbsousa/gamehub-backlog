@@ -13,10 +13,10 @@ import { defaultLocale, isLocaleCode, type LocaleCode } from '@/src/constants/lo
 
 /**
  * Không bao giờ mang tiền tố ngôn ngữ: API, game tự làm `/g/`, địa chỉ nội bộ
- * của Next, sitemap, manifest, và mọi file tĩnh (đoạn cuối có phần mở rộng:
+ * của Next, sitemap, manifest, địa chỉ chuẩn `/.well-known/` (OAuth của connector, tài liệu 138), và mọi file tĩnh (đoạn cuối có phần mở rộng:
  * `/og-default.jpg`, `/robots.txt`, `/sitemap.xml`). Giữ khớp với middleware.
  */
-const UNLOCALIZED = /^\/(?:api|g|_next|sitemaps|manifest\.webmanifest)(?:\/|$)|\/[^/]+\.[a-z0-9]{2,8}$/i;
+const UNLOCALIZED = /^\/(?:api|g|_next|sitemaps|\.well-known|manifest\.webmanifest)(?:\/|$)|\/[^/]+\.[a-z0-9]{2,8}$/i;
 
 /** Đường dẫn này có bản theo ngôn ngữ không (trang), hay luôn chỉ có một bản (API, file, /g/). */
 export function isLocalizablePath(path: string): boolean {

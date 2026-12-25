@@ -242,7 +242,7 @@ const ko: Catalogue = {
     "roadmap.statusInProgress":
         "진행 중",
     "roadmap.statusPlanned":
-        "예정",
+        "출시 예정",
     "roadmap.categoryMajor":
         "주요",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const ko: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "리뷰와 프로필 신고 시스템",
     "roadmap.item.2.0.0.features.5":
-        "새로운 로그인 방식: Discord, Steam",
+        "새 로그인 방법: Discord",
     "roadmap.item.2.0.0.features.6":
         "소개글과 공개 범위 설정이 있는 프로필",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const ko: Catalogue = {
     "roadmap.item.1.0.0.title":
         "실시간 가격 비교 출시",
     "roadmap.item.1.0.0.description":
-        "실시간 가격 비교와 사용성 개선을 담은 정식 버전입니다.",
+        "실시간 가격 비교와 사용성 개선을 담은 정식 버전. 가격 비교 기능은 이후 종료되었습니다.",
     "roadmap.item.1.0.0.features.1":
         "실시간 가격 비교 시스템",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const ko: Catalogue = {
     "quality.trial":
         "시험 중",
     "quality.liked":
-        "GamePix 투표 {n}표 중 {p}%가 좋아했어요.",
+        "투표 {n}표 중 {p}%가 좋아했어요.",
     "quality.likedBody":
         "2만여 개 게임 중 실제 플레이어 투표로 고르고, 제목·설명·표지를 다시 확인했어요. Game9K에서 28일 동안 200회 열리면 Game9K만의 Q 점수도 생겨요.",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const ko: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "공유 카드가 있는 주간·연간 결산",
     "roadmap.item.4.0.0.features.7":
-        "Zalo 로그인; 로그인하면 게스트 진행 상황이 유지돼요",
+        "로그인해도 게스트 진행 상황 유지",
     "roadmap.item.4.0.0.features.8":
         "2026 크리스마스 이벤트",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const ko: Catalogue = {
     "roadmap.item.5.0.0.title":
         "2단계 · 게임 스튜디오에 개방",
     "roadmap.item.5.0.0.description":
-        "베트남 스튜디오가 무료로 게임을 제출하고 플레이어 수치를 봅니다. 응원하고 싶은 플레이어를 위한 Plus 요금제.",
+        "베트남과 해외 스튜디오가 무료로 게임을 제출하고 플레이어 수치를 봅니다. 일부는 운영 중이고 일부는 개발 중입니다.",
     "roadmap.item.5.0.0.features.1":
         "스튜디오 포털: 게임 제출 무료, 아직 수익 배분 없음(약관에 명시)",
     "roadmap.item.5.0.0.features.2":
         "스튜디오 대시보드와 진열 전 소프트 테스트",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: 마일스톤별 스튜디오 지원금",
+        "Launchpad: 스튜디오가 버전별 단계 계획을 공개하고 플레이어가 팔로우합니다. 아직 돈은 받지 않습니다",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: 광고 없음, 전체 기록",
-    "roadmap.item.5.0.0.features.5":
         "일일 도전 푸시 알림(선택)",
+    "roadmap.item.5.0.0.features.5":
+        "제설차 게임에서 링크로 친구와 함께 플레이(로그인한 성인)",
     "roadmap.item.5.0.0.improvements.1":
-        "법률 검토 후 링크로 함께 하는 방",
+        "법률 검토 후 더 많은 게임에서 링크로 함께 플레이하는 방",
     "roadmap.item.6.0.0.title":
         "3단계 · 기업용 Game9K",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const ko: Catalogue = {
         "게임 스튜디오용",
     "footer.copyright":
         "저작권 신고",
+    "footer.security":
+        "보안",
+    "seo.security.title":
+        "보안 문제 신고",
+    "seo.security.description":
+        "Game9K에서 취약점을 발견하셨나요? 테스트할 수 있는 범위, 신고 방법, 답변 기간, 신고자 보호 약속과 이름 표기 방식을 확인하세요. 다른 사람에게 말하기 전에 먼저 알려 주세요.",
     "studio.f.image":
         "커버 이미지 링크",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const ko: Catalogue = {
         "Chip 우주선 발사",
     "owngame.g9k-time-train.title":
         "시간 열차",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip의 정원 설계",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip의 틀린 곳 찾기",
     "nav.wiki":
         "Game9K 위키",
     "wiki.readOn":
         "위키에서 읽기",
+    "roadmap.datesNote":
+        "날짜는 목표이지 약속이 아닙니다. 아직 없는 것에는 ‘출시 예정’이라고 표시합니다.",
+    "roadmap.lineLive":
+        "이용 가능",
+    "roadmap.lineRetired":
+        "종료됨",
+    "roadmap.item.5.0.0.features.6":
+        "Zalo 로그인",
+    "roadmap.item.5.0.0.features.7":
+        "인가된 결제 업체를 통한 Launchpad 스튜디오 후원 받기",
+    "roadmap.item.5.0.0.features.8":
+        "선택형 Game9K Plus: 더 큰 방, 대회, 꾸미기. 날짜 미정, 돈으로 이기는 요소 없음",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip의 세계에서 가장 높은 탑 짓기",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip의 척추 디스크 탐구",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip과 배우는 18대 호칭",
+    "astro.where.vnPart":
+        "보이는 곳: {where}. 베트남에서는 일부 지역에서 부분식만 보입니다.",
+    "astro.where.none":
+        "맨눈으로는 알아볼 수 없어요: 지구의 반그림자가 달 가장자리에 살짝 닿을 뿐입니다.",
+    "astro.eyes":
+        "Chip의 당부: 일부가 가려졌을 때도 태양을 직접 보지 마세요. ISO 12312-2 기준에 맞는 일식 안경을 쓰거나, 작은 구멍을 통해 종이에 비친 태양의 모습을 보세요. 선글라스, 사진 필름, 그을린 유리는 안전하지 않아요. 어린이는 어른과 함께 보세요.",
+    "astro.eyes.short":
+        "태양을 직접 보지 마세요. ISO 12312-2 안경을 쓰거나 작은 구멍으로 종이에 비친 모습을 보세요. 선글라스는 안전하지 않아요.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip의 벼 품종 만들기",
+    "home.trust.label":
+        "Game9K의 약속",
+    "home.trust.picked":
+        "진열 게임은 하나씩 선정",
+    "home.trust.noGambling":
+        "도박·베팅 없음",
+    "home.trust.noInstall":
+        "웹에서 바로, 설치 불필요",
+    "home.trust.free":
+        "무료, 계정 불필요",
 };
 
 export default ko;

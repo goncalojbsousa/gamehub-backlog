@@ -242,7 +242,7 @@ const en: Catalogue = {
     "roadmap.statusInProgress":
         "In Progress",
     "roadmap.statusPlanned":
-        "Planned",
+        "Coming soon",
     "roadmap.categoryMajor":
         "Major",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const en: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "User reporting system for reviews and profiles",
     "roadmap.item.2.0.0.features.5":
-        "New authentication methods: Discord and Steam integration",
+        "New sign-in method: Discord",
     "roadmap.item.2.0.0.features.6":
         "Enhanced user profile system with biography and privacy settings",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const en: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Real-time Price Comparison Release",
     "roadmap.item.1.0.0.description":
-        "Official release featuring real-time price comparison and significant user experience improvements.",
+        "Official release with real-time price comparison and user experience improvements. Price comparison has since been retired.",
     "roadmap.item.1.0.0.features.1":
         "Real-time price comparison system",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const en: Catalogue = {
     "quality.trial":
         "On trial",
     "quality.liked":
-        "{p}% of players liked it, out of {n} votes on GamePix.",
+        "{p}% of players liked it, out of {n} votes.",
     "quality.likedBody":
         "Chosen from more than 20,000 games by real player votes, then checked again by title, description and cover. After 200 sessions on Game9K in 28 days it also gets Game9K's own Q score.",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const en: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Weekly and yearly recaps with a card to share",
     "roadmap.item.4.0.0.features.7":
-        "Zalo sign-in; guest progress is kept when you sign in",
+        "Guest progress is kept when you sign in",
     "roadmap.item.4.0.0.features.8":
         "Christmas 2026 event",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const en: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Phase 2 · Open to game studios",
     "roadmap.item.5.0.0.description":
-        "Vietnamese studios submit games for free and see their player numbers; a Plus plan for players who want to support.",
+        "Studios in Vietnam and abroad submit games for free and see their player numbers. Part of this is live, part is still being built.",
     "roadmap.item.5.0.0.features.1":
         "Studio portal: free game submission, no revenue share yet (stated in the terms)",
     "roadmap.item.5.0.0.features.2":
         "Studio dashboard and a soft test before going on the shelf",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: studio funding released by milestones",
+        "Launchpad: studios publish a milestone plan for each version and players follow it. No money is taken yet",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: no ads and full history",
-    "roadmap.item.5.0.0.features.5":
         "Push reminders for the daily challenge (opt-in)",
+    "roadmap.item.5.0.0.features.5":
+        "Play with a friend by link in the snow plow game, for signed-in adults",
     "roadmap.item.5.0.0.improvements.1":
-        "Play-together rooms by link, once legal review is done",
+        "Play-together rooms by link in more games, once legal review is done",
     "roadmap.item.6.0.0.title":
         "Phase 3 · Game9K for business",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const en: Catalogue = {
         "For game studios",
     "footer.copyright":
         "Copyright claims",
+    "footer.security":
+        "Security",
+    "seo.security.title":
+        "Report a security problem",
+    "seo.security.description":
+        "Found a vulnerability on Game9K? See what you may test, how to send a report, our response times, the safe harbor promise and how reporters are credited.",
     "studio.f.image":
         "Cover image link",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const en: Catalogue = {
         "Chip’s Orbit Launch",
     "owngame.g9k-time-train.title":
         "Time Train",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip Designs a Garden",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip Spots the Mistake",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":
         "Read on the Wiki",
+    "roadmap.datesNote":
+        "Dates are targets, not promises. Anything that is not here yet is marked “Coming soon”.",
+    "roadmap.lineLive":
+        "Live now",
+    "roadmap.lineRetired":
+        "Retired",
+    "roadmap.item.5.0.0.features.6":
+        "Sign in with Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Taking support for studios on Launchpad, through a licensed payment provider",
+    "roadmap.item.5.0.0.features.8":
+        "Optional Game9K Plus: bigger rooms, tournaments, decorations. No date yet, and no paying to win",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip Builds the World’s Tallest Tower",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip Explores the Spinal Disc",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip Names 18 Generations",
+    "astro.where.vnPart":
+        "Seen from: {where}. In Vietnam only a partial eclipse, in some places.",
+    "astro.where.none":
+        "Too faint to notice: the Earth's outer shadow only touches the very edge of the Moon.",
+    "astro.eyes":
+        "A tip from Chip: never look straight at the Sun, even when part of it is covered. Use eclipse glasses that meet ISO 12312-2, or watch its image cast through a pinhole onto paper. Sunglasses, camera film and smoked glass are not safe. Children should watch with an adult.",
+    "astro.eyes.short":
+        "Never look straight at the Sun. Use ISO 12312-2 glasses or a pinhole image on paper. Sunglasses are not safe.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip's Rice Breeders",
+    "home.trust.label":
+        "What Game9K promises",
+    "home.trust.picked":
+        "Every shelf game is chosen",
+    "home.trust.noGambling":
+        "No gambling, no betting",
+    "home.trust.noInstall":
+        "Plays on the web, no install",
+    "home.trust.free":
+        "Free, no account needed",
 };
 
 export default en;

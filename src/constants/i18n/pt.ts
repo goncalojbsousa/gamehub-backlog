@@ -242,7 +242,7 @@ const pt: Catalogue = {
     "roadmap.statusInProgress":
         "Em andamento",
     "roadmap.statusPlanned":
-        "Planejado",
+        "Em breve",
     "roadmap.categoryMajor":
         "Maior",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const pt: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "Sistema de denúncias de críticas e perfis",
     "roadmap.item.2.0.0.features.5":
-        "Novos métodos de entrada: Discord e Steam",
+        "Novo método de entrada: Discord",
     "roadmap.item.2.0.0.features.6":
         "Perfil com biografia e definições de privacidade",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const pt: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Lançamento da comparação de preços em tempo real",
     "roadmap.item.1.0.0.description":
-        "Versão oficial com comparação de preços em tempo real e melhorias claras na experiência.",
+        "Versão oficial com comparação de preços em tempo real e melhorias na experiência. A comparação de preços já foi descontinuada.",
     "roadmap.item.1.0.0.features.1":
         "Sistema de comparação de preços em tempo real",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const pt: Catalogue = {
     "quality.trial":
         "Em teste",
     "quality.liked":
-        "{p}% dos jogadores gostaram, em {n} votos no GamePix.",
+        "{p}% dos jogadores gostaram, em {n} votos.",
     "quality.likedBody":
         "Escolhido entre mais de 20 mil jogos pelos votos reais dos jogadores, depois conferido por título, descrição e capa. Com 200 sessões no Game9K em 28 dias, recebe também a nota Q do próprio Game9K.",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const pt: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Resumos semanais e anuais com cartão para compartilhar",
     "roadmap.item.4.0.0.features.7":
-        "Login com Zalo; o progresso de convidado é mantido",
+        "O progresso de convidado é mantido ao entrar",
     "roadmap.item.4.0.0.features.8":
         "Evento de Natal 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const pt: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Fase 2 · Aberto para estúdios de jogos",
     "roadmap.item.5.0.0.description":
-        "Estúdios vietnamitas enviam jogos de graça e veem os números dos jogadores; um plano Plus para quem quiser apoiar.",
+        "Estúdios do Vietnã e de outros países enviam jogos de graça e veem os números dos jogadores. Uma parte já funciona, outra ainda está sendo feita.",
     "roadmap.item.5.0.0.features.1":
         "Portal de estúdios: envio grátis, ainda sem divisão de receita (dito nos termos)",
     "roadmap.item.5.0.0.features.2":
         "Painel para estúdios e teste suave antes de ir para a vitrine",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: financiamento de estúdios por marcos",
+        "Launchpad: estúdios publicam um plano por marcos para cada versão e os jogadores acompanham. Ainda não recebemos dinheiro",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: sem anúncios e histórico completo",
-    "roadmap.item.5.0.0.features.5":
         "Lembretes push do desafio diário (opcional)",
+    "roadmap.item.5.0.0.features.5":
+        "Jogar com um amigo por link no jogo do limpa-neve, para adultos com login",
     "roadmap.item.5.0.0.improvements.1":
-        "Salas para jogar junto por link, após análise jurídica",
+        "Salas para jogar junto por link em mais jogos, após análise jurídica",
     "roadmap.item.6.0.0.title":
         "Fase 3 · Game9K para empresas",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const pt: Catalogue = {
         "Para estúdios de jogos",
     "footer.copyright":
         "Reclamações de direitos autorais",
+    "footer.security":
+        "Segurança",
+    "seo.security.title":
+        "Relatar um problema de segurança",
+    "seo.security.description":
+        "Encontrou uma vulnerabilidade na Game9K? Veja o que pode testar, como enviar um relato, os prazos de resposta e a proteção para quem relata.",
     "studio.f.image":
         "Link da imagem de capa",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const pt: Catalogue = {
         "Chip, o lançamento espacial",
     "owngame.g9k-time-train.title":
         "O trem do tempo",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip planeja um jardim",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip encontra o erro",
     "nav.wiki":
         "Wiki do Game9K",
     "wiki.readOn":
         "Ler na wiki",
+    "roadmap.datesNote":
+        "As datas são metas, não promessas. O que ainda não existe aparece como “Em breve”.",
+    "roadmap.lineLive":
+        "Já disponível",
+    "roadmap.lineRetired":
+        "Descontinuado",
+    "roadmap.item.5.0.0.features.6":
+        "Login com Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Receber apoio para estúdios no Launchpad, por um provedor de pagamento licenciado",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus opcional: salas maiores, torneios, enfeites. Ainda sem data e sem pagar para vencer",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip constrói a torre mais alta do mundo",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip explora o disco da coluna",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip aprende os nomes de 18 gerações",
+    "astro.where.vnPart":
+        "Visível de: {where}. No Vietnã, só parcial, dependendo do lugar.",
+    "astro.where.none":
+        "Não dá para notar a olho nu: a penumbra da Terra só toca a borda da Lua.",
+    "astro.eyes":
+        "Dica do Chip: não olhe direto para o Sol, nem quando ele estiver parcialmente coberto. Use óculos para eclipse que atendam à norma ISO 12312-2, ou veja a imagem dele projetada no papel por um furinho. Óculos de sol, filme fotográfico e vidro esfumaçado não são seguros. Crianças devem ver com um adulto.",
+    "astro.eyes.short":
+        "Não olhe direto para o Sol. Use óculos ISO 12312-2 ou a imagem projetada no papel por um furinho. Óculos de sol não são seguros.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip cruza variedades de arroz",
+    "home.trust.label":
+        "Os compromissos do Game9K",
+    "home.trust.picked":
+        "Cada jogo em destaque, escolhido",
+    "home.trust.noGambling":
+        "Sem cassino nem apostas",
+    "home.trust.noInstall":
+        "Joga-se na web, sem instalar",
+    "home.trust.free":
+        "Grátis, sem precisar de conta",
 };
 
 export default pt;

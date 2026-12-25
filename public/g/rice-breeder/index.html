@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chip Lai Giống Lúa</title>
+<!-- Chip Lai Giống Lúa · Game9K's own code and drawings. docs/nghiep-vu/123-chip-lai-giong-lua.md
+     Fonts Baloo 2 and Plus Jakarta Sans: SIL Open Font License 1.1, see ../chip-courier/licenses.txt -->
+<link rel="stylesheet" href="../shell.css">
+<link rel="stylesheet" href="../sheet.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main class="field farm" id="farm">
+    <section class="land"><canvas id="land" aria-hidden="true"></canvas></section>
+    <header class="top" id="top" hidden>
+        <button class="round" id="bHome" type="button"></button>
+        <div class="bank"><b id="total"></b><span id="season"></span></div>
+        <span class="ends"><button class="round" id="bBook" type="button"></button><span id="soundSlot"></span></span>
+    </header>
+    <section class="cards" id="cards" hidden></section>
+    <section class="tray" id="tray" hidden>
+        <div class="talk" id="talk"><p id="say" role="status"></p><div id="coach"></div></div>
+        <div class="shelf" id="shelf"></div>
+        <div class="years" id="hist" hidden></div>
+        <button class="cta" id="bGo" type="button"></button>
+    </section>
+    <section class="home" id="home" hidden></section>
+</main>
+<div class="veil" id="veil" hidden role="dialog" aria-modal="true"></div>
+<script src="../g9k.js"></script>
+<script src="../shell.js"></script>
+<script src="../fx.js"></script>
+<script src="../sheet.js"></script>
+<script src="../chip-coach.js"></script>
+<script src="notes.js"></script>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

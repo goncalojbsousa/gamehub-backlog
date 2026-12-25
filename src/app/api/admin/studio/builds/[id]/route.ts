@@ -36,7 +36,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
             where: { id },
             include: {
                 submission: {
-                    select: { id: true, title: true, status: true, gameSlug: true, studio: { select: { status: true } }, builds: { select: { id: true, number: true, status: true, playUrl: true, imageUrl: true, orientation: true, usesSdk: true } } },
+                    select: { id: true, title: true, status: true, gameSlug: true, studio: { select: { status: true } }, builds: { select: { id: true, number: true, status: true, playUrl: true, imageUrl: true, orientation: true, usesSdk: true, madeBy: true } } },
                 },
             },
         })

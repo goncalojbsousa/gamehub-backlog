@@ -7,6 +7,7 @@ import '@/src/lib/zod-jitless';
 import { z } from 'zod';
 import { SKILLS } from '@/src/lib/player/skillMeta';
 import type { TrialAdvice } from '@/src/lib/catalog/shared';
+import type { MadeByParts } from '@/src/lib/made-by/rules';
 
 export const SHELVES = ['FEATURED', 'SHELF', 'TRIAL', 'HIDDEN', 'REMOVED'] as const;
 export type Shelf = (typeof SHELVES)[number];
@@ -55,12 +56,19 @@ export interface CurationRow {
     advice?: TrialAdvice | null;
     /** A built-in game that is not in the selection: hidden from every list unless FEATURED. */
     outside?: boolean;
+    /** Doc 115: who declares for this game; null when nobody can. */
+    maker?: 'own' | 'studio' | null;
+    madeBy?: MadeByParts | null;
+    madeByConfirmed?: boolean;
 }
 
+/** Doc 115: declared, and an admin has not looked at it yet. */
+const dueMadeBy = (r: CurationRow) => Boolean(r.madeBy && !r.madeByConfirmed);
 const dueTrial = (r: CurationRow) => Boolean(r.advice && r.advice !== 'running');
 
 /**
  * Queue order: studio games whose 14-day trial has ended (a decision is due),
+ * then declarations of who made the game waiting for a look (doc 115),
  * then the most-played games (they have the evidence to judge), then those
  * never scored by the panel, then by title. Games outside the selection come last.
  */
@@ -68,6 +76,7 @@ export function sortQueue(rows: CurationRow[]): CurationRow[] {
     return [...rows].sort(
         (a, b) =>
             Number(dueTrial(b)) - Number(dueTrial(a)) ||
+            Number(dueMadeBy(b)) - Number(dueMadeBy(a)) ||
             Number(Boolean(a.outside)) - Number(Boolean(b.outside)) ||
             b.sessions - a.sessions ||
             Number(a.panelScore !== null) - Number(b.panelScore !== null) ||

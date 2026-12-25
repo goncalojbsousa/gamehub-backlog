@@ -38,6 +38,7 @@ const PrivacyVi = () => (
                 <li>tên người dùng bạn chọn;</li>
                 <li>năm sinh bạn khai sau lần đăng nhập đầu (chỉ năm, không hỏi ngày tháng), dùng để áp giới hạn giờ chơi cho người dưới 18 tuổi;</li>
                 <li>tiến trình chơi trên thiết bị được gộp vào tài khoản của bạn;</li>
+                <li>passkey, nếu người lớn tự thêm trong Cài đặt: khoá công khai, loại máy (iPhone, Android, máy tính…), ngày thêm và lần dùng cuối. Vân tay và khuôn mặt do máy của bạn kiểm tra, không bao giờ gửi cho Game9K. Bạn gỡ được bất cứ lúc nào; passkey bị xoá khi bạn xoá tài khoản;</li>
                 <li>bản lưu của từng game (màn, level, đồ trong game), để bạn đổi máy vẫn chơi tiếp đúng chỗ cũ. Chỉ game đó nhận lại, không dùng để tính hạng, và bị xoá khi bạn xoá tài khoản.</li>
             </UL>
 
@@ -54,6 +55,7 @@ const PrivacyVi = () => (
                     Khiếu nại bản quyền: tên, địa chỉ, email, điện thoại, số giấy tờ (nếu bạn nhập) và chứng cứ. Bên đưa game chỉ nhận tên, tác phẩm, căn cứ và chứng cứ của
                     bạn. Hồ sơ được giữ để giải quyết tranh chấp.
                 </li>
+                <li>Báo lỗi bảo mật bạn gửi ở trang Báo lỗi bảo mật: mô tả lỗi, các bước, địa chỉ trang, và email hoặc tên ghi công nếu bạn điền. Báo cáo được gửi tới đội Game9K qua email bằng dịch vụ Resend; trang không lưu báo cáo trong cơ sở dữ liệu.</li>
                 <li>Bản khai quyền của studio: tên pháp lý, quốc gia, họ tên người ký, thời điểm ký. Chỉ đội Game9K xem.</li>
                 <li>Kế hoạch bạn theo dõi ở Launchpad, mức bạn nói sẽ ủng hộ và việc muốn chơi thử. Studio chỉ thấy tổng số, không thấy tên bạn. Đây không phải khoản thanh toán.</li>
             </UL>

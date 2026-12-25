@@ -1,11 +1,12 @@
 'use client';
 
-/** The rights half of the submission form: who holds the rights, why, what is borrowed, AI, player data, signature. */
+/** The rights half of the submission form: who holds the rights, why, what is borrowed, AI tools (`ai` itself comes from the "Ai làm từng phần" answers, doc 115), player data, signature. */
 
 import Link from '@/src/components/locale-link';
-import { AI_USES, RIGHTS_BASES, SIGNER_KINDS, STUDIO_TERMS_VERSION, isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declaration';
+import { RIGHTS_BASES, SIGNER_KINDS, STUDIO_TERMS_VERSION, isRestrictiveLicence, type Declaration } from '@/src/lib/studio/declaration';
 import { input } from '../studio-shared';
 import { useStudioCopy } from '../copy';
+import { useMadeByCopy } from '@/src/components/made-by/use-copy';
 
 export type RightsDraft = Omit<Declaration, 'noConflict' | 'acceptTerms' | 'termsVersion'> & { noConflict: boolean; acceptTerms: boolean };
 
@@ -50,6 +51,7 @@ const tick = 'flex min-h-11 items-center gap-3 text-[15px] text-color_text';
 
 export function RightsFields({ value, onChange }: { value: RightsDraft; onChange: (next: RightsDraft) => void }) {
     const c = useStudioCopy();
+    const m = useMadeByCopy();
     const set = <K extends keyof RightsDraft>(key: K, v: RightsDraft[K]) => onChange({ ...value, [key]: v });
     const restrictive = value.basis === 'OPEN_SOURCE' && isRestrictiveLicence(value.licence);
 
@@ -87,19 +89,9 @@ export function RightsFields({ value, onChange }: { value: RightsDraft; onChange
                 <textarea className={`${input} mt-1.5 min-h-20`} value={value.thirdParty} onChange={(e) => set('thirdParty', e.target.value)} minLength={2} maxLength={1000} required />
                 <span className={hint}>{c.thirdPartyHint}</span>
             </label>
-            <label className={label}>
-                {c.ai}
-                <select className={`${input} mt-1.5`} value={value.ai} onChange={(e) => set('ai', e.target.value as RightsDraft['ai'])}>
-                    {AI_USES.map((a) => (
-                        <option key={a} value={a}>
-                            {c[a]}
-                        </option>
-                    ))}
-                </select>
-            </label>
             {value.ai !== 'NONE' && (
                 <label className={label}>
-                    {c.aiNote}
+                    {m.aiNote}
                     <textarea className={`${input} mt-1.5 min-h-16`} value={value.aiNote} onChange={(e) => set('aiNote', e.target.value)} minLength={2} maxLength={500} required />
                 </label>
             )}

@@ -4,6 +4,7 @@ import Link from '@/src/components/locale-link';
 import { CARD, FOCUS } from '@/src/components/news/news-bits';
 import { WarmLink } from '@/src/components/play/warm-link';
 import { MarkdownBody } from '@/src/components/wiki/markdown-body';
+import { WikiQuiz } from '@/src/components/wiki/wiki-quiz';
 import { COLUMNS, RandomButton, WikiCard, WikiFrame, iconOf } from '@/src/components/wiki/wiki-bits';
 import { localePath } from '@/src/lib/i18n/locale-path';
 import { serverT } from '@/src/lib/i18n/server-t';
@@ -14,8 +15,9 @@ import { langParam } from '@/src/lib/seo/meta';
 import { WIKI_COPY, wikiDay } from '@/src/lib/wiki/copy';
 import { wikiGames, wikiInfobox, type WikiGame } from '@/src/lib/wiki/games';
 import { parseMarkdown, plain } from '@/src/lib/wiki/markdown';
-import { WIKI, WIKI_LOCALES, findWiki, relatedWiki, wikiLang, wikiPath, wikiText } from '@/src/lib/wiki/pages';
+import { WIKI, WIKI_LOCALES, findWiki, readingMinutes, relatedWiki, wikiLang, wikiPath, wikiText } from '@/src/lib/wiki/pages';
 import { wikiJsonLd, wikiMetadata } from '@/src/lib/wiki/seo';
+import { linkTerms, termsFor } from '@/src/lib/wiki/terms';
 
 /** The game facts follow the catalogue (an admin's age rating, a hidden game), so a built page is drawn again within the hour. */
 export const revalidate = 3600;
@@ -78,7 +80,7 @@ export default async function WikiArticle({ params }: PageProps) {
             <span aria-hidden="true">▶</span> {inner.play}
         </WarmLink>
     );
-    const category = copy.categories[page.category].name;
+    const category = copy.categories[page.category].section;
 
     return (
         <WikiFrame
@@ -108,6 +110,7 @@ export default async function WikiArticle({ params }: PageProps) {
                                 <div className="min-w-0">
                                     <h1 className="text-2xl font-bold leading-tight text-color_text sm:text-4xl">{text.title}</h1>
                                     <p className="mt-2 text-[17px] text-color_text_sec">{text.summary}</p>
+                                    <p className="mt-1.5 text-sm text-color_text_sec">{inner.minutes(readingMinutes(text))}</p>
                                     {page.category === 'games' && games[0] ? <div className="mt-4">{play(games[0], true)}</div> : null}
                                 </div>
                             </div>
@@ -139,7 +142,8 @@ export default async function WikiArticle({ params }: PageProps) {
                                 </nav>
                             ) : null}
                             <div className="min-w-0 max-w-[46rem]">
-                                <MarkdownBody blocks={blocks} />
+                                <MarkdownBody blocks={linkTerms(blocks, termsFor(page, locale), lang)} lang={lang} />
+                                {text.quiz?.length ? <WikiQuiz questions={text.quiz} copy={inner.quiz} /> : null}
                                 {page.sources.length ? (
                                     <section aria-labelledby="sources" className="mt-8 border-t border-border_detail pt-4">
                                         <h2 id="sources" className="text-lg font-bold text-color_text">{inner.sources}</h2>

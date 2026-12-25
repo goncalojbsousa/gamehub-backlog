@@ -7,6 +7,7 @@ import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
 import Link from "@/src/components/locale-link";
 import { useAboutCopy } from "./copy";
+import { REASON_IDS } from "./reason-ids";
 
 const REASONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
@@ -62,7 +63,7 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                             <h2 className="text-2xl sm:text-3xl font-bold text-color_text mb-6">{t('about.reasonsTitle')}</h2>
                             <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {REASONS.map((n) => (
-                                    <li key={n} className="flex gap-4">
+                                    <li key={n} id={(REASON_IDS as Partial<Record<number, string>>)[n]} className="flex scroll-mt-24 gap-4 sm:scroll-mt-36 lg:scroll-mt-24">
                                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-color_reverse_sec font-bold text-color_main">
                                             {n}
                                         </span>

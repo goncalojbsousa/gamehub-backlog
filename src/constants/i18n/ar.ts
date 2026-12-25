@@ -242,7 +242,7 @@ const ar: Catalogue = {
     "roadmap.statusInProgress":
         "قيد التنفيذ",
     "roadmap.statusPlanned":
-        "مخطط له",
+        "قريبًا",
     "roadmap.categoryMajor":
         "رئيسي",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const ar: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "نظام إبلاغ عن التقييمات والملفات الشخصية",
     "roadmap.item.2.0.0.features.5":
-        "طرق دخول جديدة: Discord وSteam",
+        "طريقة دخول جديدة: Discord",
     "roadmap.item.2.0.0.features.6":
         "ملف شخصي مع نبذة وإعدادات خصوصية",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const ar: Catalogue = {
     "roadmap.item.1.0.0.title":
         "إصدار مقارنة الأسعار الفورية",
     "roadmap.item.1.0.0.description":
-        "الإصدار الرسمي مع مقارنة أسعار فورية وتحسينات واضحة في التجربة.",
+        "الإصدار الرسمي مع مقارنة أسعار فورية وتحسينات في التجربة. أُوقفت مقارنة الأسعار لاحقًا.",
     "roadmap.item.1.0.0.features.1":
         "نظام مقارنة أسعار فورية",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const ar: Catalogue = {
     "quality.trial":
         "قيد التجربة",
     "quality.liked":
-        "أعجبت {p}% من اللاعبين، من أصل {n} صوتًا على GamePix.",
+        "أعجبت {p}% من اللاعبين، من أصل {n} صوتًا.",
     "quality.likedBody":
         "اختيرت من أكثر من 20,000 لعبة حسب أصوات اللاعبين الحقيقية، ثم روجع الاسم والوصف والغلاف. بعد 200 جلسة على Game9K خلال 28 يومًا تحصل أيضًا على درجة Q الخاصة بـ Game9K.",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const ar: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "ملخصات أسبوعية وسنوية مع بطاقة للمشاركة",
     "roadmap.item.4.0.0.features.7":
-        "تسجيل الدخول عبر Zalo؛ يُحفظ تقدّم الضيف عند الدخول",
+        "يُحفظ تقدّم الضيف عند تسجيل الدخول",
     "roadmap.item.4.0.0.features.8":
         "فعالية عيد الميلاد 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const ar: Catalogue = {
     "roadmap.item.5.0.0.title":
         "المرحلة 2 · الانفتاح على استوديوهات الألعاب",
     "roadmap.item.5.0.0.description":
-        "تُرسل الاستوديوهات الفيتنامية ألعابها مجانًا وترى أرقام لاعبيها؛ وخطة Plus للاعبين الراغبين في الدعم.",
+        "ترسل الاستوديوهات في فيتنام وخارجها ألعابها مجانًا وترى أرقام لاعبيها. جزء من ذلك يعمل الآن، وجزء ما زال قيد الإعداد.",
     "roadmap.item.5.0.0.features.1":
         "بوابة الاستوديوهات: إرسال مجاني للألعاب، ولا تقاسم للإيرادات بعد (كما تنص الشروط)",
     "roadmap.item.5.0.0.features.2":
         "لوحة بيانات للاستوديو واختبار تمهيدي قبل العرض",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: تمويل الاستوديوهات على مراحل",
+        "Launchpad: تنشر الاستوديوهات خطة بمراحل لكل إصدار ويتابعها اللاعبون. لا نتلقى أموالًا بعد",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus: بلا إعلانات مع السجل الكامل",
-    "roadmap.item.5.0.0.features.5":
         "تنبيهات للتحدي اليومي (اختيارية)",
+    "roadmap.item.5.0.0.features.5":
+        "اللعب مع صديق عبر رابط في لعبة كاسحة الثلج، للبالغين بعد تسجيل الدخول",
     "roadmap.item.5.0.0.improvements.1":
-        "غرف لعب جماعي برابط بعد المراجعة القانونية",
+        "غرف لعب جماعي برابط في ألعاب أكثر، بعد المراجعة القانونية",
     "roadmap.item.6.0.0.title":
         "المرحلة 3 · Game9K للأعمال",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const ar: Catalogue = {
         "لاستوديوهات الألعاب",
     "footer.copyright":
         "شكاوى حقوق النشر",
+    "footer.security":
+        "الأمان",
+    "seo.security.title":
+        "الإبلاغ عن مشكلة أمنية",
+    "seo.security.description":
+        "هل وجدت ثغرة في Game9K؟ تعرّف على ما يمكنك اختباره، وطريقة إرسال البلاغ، ومواعيد الرد، وتعهدنا بحماية المبلّغين، وكيف نذكر من ساهموا.",
     "studio.f.image":
         "رابط صورة الغلاف",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip يصمّم حديقة",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip يكتشف الخطأ",
     "nav.wiki":
         "ويكي Game9K",
     "wiki.readOn":
         "اقرأ في الويكي",
+    "roadmap.datesNote":
+        "التواريخ أهداف وليست وعودًا. وما لم يتوفر بعد يحمل علامة «قريبًا».",
+    "roadmap.lineLive":
+        "متاح الآن",
+    "roadmap.lineRetired":
+        "أُوقف",
+    "roadmap.item.5.0.0.features.6":
+        "تسجيل الدخول عبر Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "تلقي الدعم للاستوديوهات في Launchpad عبر مزوّد دفع مرخّص",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus الاختيارية: غرف أكبر وبطولات وزينة. لا موعد بعد، ولا دفع من أجل الفوز",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip يبني أعلى برج في العالم",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip يستكشف قرص الظهر",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip يتعلّم أسماء 18 جيلًا",
+    "astro.where.vnPart":
+        "يُرى من: {where}. وفي فيتنام يُرى جزئيًا فقط، حسب المكان.",
+    "astro.where.none":
+        "لا يُلاحَظ بالعين المجردة: شبه ظل الأرض يلامس حافة القمر فقط.",
+    "astro.eyes":
+        "نصيحة من Chip: لا تنظر إلى الشمس مباشرة، حتى عندما يُحجب جزء منها. استخدم نظارات كسوف مطابقة لمعيار ISO 12312-2، أو شاهد صورتها الساقطة على ورقة عبر ثقب صغير. النظارات الشمسية وأفلام التصوير والزجاج المدخّن ليست آمنة. وليشاهد الأطفال مع شخص بالغ.",
+    "astro.eyes.short":
+        "لا تنظر إلى الشمس مباشرة. استخدم نظارات ISO 12312-2 أو شاهد صورتها على ورقة عبر ثقب صغير. النظارات الشمسية ليست آمنة.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip يهجّن أصناف الأرز",
+    "home.trust.label":
+        "وعود Game9K",
+    "home.trust.picked":
+        "كل لعبة على الرف مختارة",
+    "home.trust.noGambling":
+        "لا قمار ولا مراهنات",
+    "home.trust.noInstall":
+        "العب على الويب دون تثبيت",
+    "home.trust.free":
+        "مجاني ودون حساب",
 };
 
 export default ar;

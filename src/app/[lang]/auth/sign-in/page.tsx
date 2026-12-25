@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { SignInPage } from "@/src/app/[lang]/auth/sign-in/signin";
 import { checkIsAuthenticated } from "@/src/lib/auth/checkIsAuthenticated";
 import { getProviderAvailability } from "@/src/lib/auth/providerStatus";
+import { passkeysReady } from "@/src/lib/passkey/server";
+import { prisma } from "@/src/lib/prisma";
 import { safeReturnPath } from "@/src/lib/auth/safeReturnPath";
 
 /** In the default language, like every page's metadata (see the root layout). */
@@ -36,7 +38,7 @@ const SignIn: React.FC<SignInProps> = async ({ searchParams, params: route }) =>
         // while a session exists should still land on /gamification).
         redirect(callbackUrl);
     } else {
-        return <SignInPage providers={getProviderAvailability()} callbackUrl={callbackUrl} />;
+        return <SignInPage passkey={await passkeysReady(prisma)} providers={getProviderAvailability()} callbackUrl={callbackUrl} />;
     }
 };
 

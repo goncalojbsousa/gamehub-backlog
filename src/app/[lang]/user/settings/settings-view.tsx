@@ -14,6 +14,8 @@ import type { UsernameValidationResult } from "@/src/utils/validationUtils";
 import { useLanguage } from "@/src/context/languageContext";
 import { localePath } from "@/src/lib/i18n/locale-path";
 import { apiErrorMessage } from "@/src/constants/errorCodes";
+import { PasskeySettings } from "@/src/components/passkey/passkey-settings";
+import { ConnectionsRow } from "@/src/components/connector/connections-view";
 import { ReminderSwitch } from "@/src/components/daily/reminder-switch";
 
 interface ProfileFormData {
@@ -556,6 +558,8 @@ export function ProfileSettings() {
                   </div>
                 </form>
               </div>
+              <PasskeySettings />
+              <ConnectionsRow />
             </div>
           </div>
         </div>

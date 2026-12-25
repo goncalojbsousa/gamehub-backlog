@@ -242,7 +242,7 @@ const zh: Catalogue = {
     "roadmap.statusInProgress":
         "进行中",
     "roadmap.statusPlanned":
-        "计划中",
+        "即将推出",
     "roadmap.categoryMajor":
         "主要",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const zh: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "针对评价与个人资料的举报系统",
     "roadmap.item.2.0.0.features.5":
-        "新增登录方式：Discord 与 Steam",
+        "新增登录方式：Discord",
     "roadmap.item.2.0.0.features.6":
         "个人资料支持简介与隐私设置",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const zh: Catalogue = {
     "roadmap.item.1.0.0.title":
         "实时价格比较发布",
     "roadmap.item.1.0.0.description":
-        "正式版本，带来实时价格比较与显著的体验改进。",
+        "正式版本，带来实时价格比较与体验改进。价格比较功能现已停用。",
     "roadmap.item.1.0.0.features.1":
         "实时价格比较系统",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const zh: Catalogue = {
     "quality.trial":
         "试用中",
     "quality.liked":
-        "{p}% 的玩家喜欢，来自 GamePix 上的 {n} 次投票。",
+        "{p}% 的玩家喜欢，来自 {n} 次投票。",
     "quality.likedBody":
         "按玩家真实投票从两万多款游戏中选出，再逐一核对名称、简介和封面。28 天内在 Game9K 打开满 200 次后，还会有 Game9K 自己的 Q 分。",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const zh: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "每周和年度总结，附可分享卡片",
     "roadmap.item.4.0.0.features.7":
-        "Zalo 登录；登录后保留游客进度",
+        "登录后保留游客进度",
     "roadmap.item.4.0.0.features.8":
         "2026 圣诞活动",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const zh: Catalogue = {
     "roadmap.item.5.0.0.title":
         "第二阶段 · 向游戏工作室开放",
     "roadmap.item.5.0.0.description":
-        "越南游戏工作室免费提交游戏并查看玩家数据；为愿意支持的玩家提供 Plus 方案。",
+        "越南和各国工作室可免费提交游戏并查看玩家数据。部分功能已上线，部分仍在开发。",
     "roadmap.item.5.0.0.features.1":
         "工作室入口：免费提交游戏，暂不分成（条款中已写明）",
     "roadmap.item.5.0.0.features.2":
         "工作室数据面板和上架前的软测试",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad：按里程碑拨款支持工作室",
+        "Launchpad：工作室按里程碑公布每个版本的计划，玩家可以关注。目前不收款",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus：去广告并保留完整历史",
-    "roadmap.item.5.0.0.features.5":
         "每日挑战推送提醒（可选开启）",
+    "roadmap.item.5.0.0.features.5":
+        "在铲雪车游戏中通过链接与朋友同玩，限已登录的成年人",
     "roadmap.item.5.0.0.improvements.1":
-        "法律审核完成后推出链接组队房间",
+        "法律审核完成后，在更多游戏中推出链接组队房间",
     "roadmap.item.6.0.0.title":
         "第三阶段 · 企业版 Game9K",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const zh: Catalogue = {
         "游戏工作室专区",
     "footer.copyright":
         "版权投诉",
+    "footer.security":
+        "安全问题",
+    "seo.security.title":
+        "报告安全问题",
+    "seo.security.description":
+        "在 Game9K 上发现漏洞？查看可测试的范围、报告方式、回复时间、对报告者的保护承诺以及署名致谢的方式。请先告诉我们，再告诉别人，让我们一起保护玩家的安全。",
     "studio.f.image":
         "封面图片链接",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const zh: Catalogue = {
         "Chip 引力飞船",
     "owngame.g9k-time-train.title":
         "时光列车",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip 设计花园",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip 找错误",
     "nav.wiki":
         "Game9K 百科",
     "wiki.readOn":
         "在百科中阅读",
+    "roadmap.datesNote":
+        "日期是目标，不是承诺。尚未上线的内容标为“即将推出”。",
+    "roadmap.lineLive":
+        "已上线",
+    "roadmap.lineRetired":
+        "已停用",
+    "roadmap.item.5.0.0.features.6":
+        "Zalo 登录",
+    "roadmap.item.5.0.0.features.7":
+        "在 Launchpad 通过持牌支付机构接受对工作室的支持",
+    "roadmap.item.5.0.0.features.8":
+        "可选的 Game9K Plus：更大的房间、比赛、装饰。日期未定，不能花钱买胜利",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip 建造世界最高塔",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip 探秘椎间盘",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip 学叫十八代称谓",
+    "astro.where.vnPart":
+        "可见地区：{where}。越南只有部分地区能看到偏食。",
+    "astro.where.none":
+        "肉眼无法察觉：地球的半影只擦过月球的边缘。",
+    "astro.eyes":
+        "Chip 提醒你：不要直视太阳，即使它被遮住了一部分。请使用符合 ISO 12312-2 标准的日食眼镜，或让阳光穿过小孔，在纸上看太阳的影像。墨镜、胶片和熏黑的玻璃都不安全。小朋友请和大人一起看。",
+    "astro.eyes.short":
+        "不要直视太阳。请用 ISO 12312-2 日食眼镜，或看小孔投在纸上的影像。墨镜不安全。",
+    "owngame.g9k-rice-breeder.title":
+        "Chip 水稻育种记",
+    "home.trust.label":
+        "Game9K 的承诺",
+    "home.trust.picked":
+        "上架游戏逐一挑选",
+    "home.trust.noGambling":
+        "无赌博，无投注",
+    "home.trust.noInstall":
+        "网页即玩，无需安装",
+    "home.trust.free":
+        "免费，无需账号",
 };
 
 export default zh;

@@ -49,21 +49,29 @@ const APPROVED = new Set(
     engine
     runner sound
     time train facts
+    family tree generations
+    spot the mistake models view
     winter bells river detective father mother sister brother immune team organ tank friend art life pond drop meal rice field lens leaf cell patrol mitosis molecule duo forest reveal grid animal shapes word words news page
     pin coast ground fine places
-    pea garden scene
+    pea garden scene design plan models sprites
+    breeder
     jam jams entries compute publish votes judges judging preview pairs
     starter kits html5 downloads host style
     nerve path levels
     heart beat music
     command car blocks computing
-    bridge
+    made
+    passkeys registration options
+    bridge tallest
+    spine disc
     two players
     fair slice sheet
     hall songs synth
     english hunt speech voice kitchen classroom market bedroom beach park scenes lines
     idea ideas tag tags tap taps note notes
+    webhooks contact holdings
     notebook coach saves
+    mcp token revoke cancel authorize connect connections connector claude authorization server protected resource
     wiki`.split(/\s+/).filter(Boolean),
 );
 
@@ -73,12 +81,15 @@ const EXCEPTIONS: Record<string, string> = {
     '9kship': 'Game9K brand name of the group ship.',
     '9kcar': 'Game9K brand name of the car.',
     g: 'Folder of the own games, public/g/: one letter keeps the game addresses short.',
+    '.well-known': 'Standard folder of RFC 8615, where Claude looks for the OAuth documents.',
     g9k: 'Game9K brand prefix of own games and of public/g/g9k.js.',
+    resend: 'Resend, the mail service that calls /api/webhooks/resend; never shown to a visitor.',
     c: 'Short challenge link /c/<code>: one letter keeps the shared link short.',
     s: 'Short share link /s/<code>.',
     v: 'Internal cached list route /games/v/…, reached by a rewrite of /games?…, never shown in the address bar.',
     exo: 'Exoplanets folder (public/planets/exo/), the usual short form in astronomy.',
     og: 'Open Graph, a web standard name (og-default.jpg).',
+    'llms.txt': 'The file name of the llmstxt.org format, for AI search.',
     sw: 'Service worker file name, sw.js.',
     wasm: 'WebAssembly, a web standard name (chess-wasm.js and its chess-engine.wasm, tools/chess-wasm).',
     fx: 'Effects helper public/g/fx.js.',

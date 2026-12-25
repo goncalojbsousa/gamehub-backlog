@@ -242,7 +242,7 @@ const ja: Catalogue = {
     "roadmap.statusInProgress":
         "進行中",
     "roadmap.statusPlanned":
-        "予定",
+        "近日公開",
     "roadmap.categoryMajor":
         "メジャー",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const ja: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "レビューとプロフィールの通報機能",
     "roadmap.item.2.0.0.features.5":
-        "新しいログイン方法：Discord と Steam",
+        "新しいログイン方法：Discord",
     "roadmap.item.2.0.0.features.6":
         "自己紹介とプライバシー設定を備えたプロフィール",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const ja: Catalogue = {
     "roadmap.item.1.0.0.title":
         "リアルタイム価格比較のリリース",
     "roadmap.item.1.0.0.description":
-        "リアルタイムの価格比較と使い勝手の大幅な改善を備えた正式版。",
+        "リアルタイム価格比較と使いやすさの改善を含む正式版。価格比較はその後、提供を終了しました。",
     "roadmap.item.1.0.0.features.1":
         "リアルタイム価格比較システム",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const ja: Catalogue = {
     "quality.trial":
         "お試し中",
     "quality.liked":
-        "GamePixの{n}票のうち、{p}%が「好き」と評価。",
+        "{n}票のうち、{p}%が「好き」と評価。",
     "quality.likedBody":
         "2万本以上からプレイヤーの実際の投票で選び、タイトル・説明・カバーを確認しました。Game9Kで28日間に200セッションに達すると、Game9K独自のQスコアも付きます。",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const ja: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "シェアできるカード付きの週・年まとめ",
     "roadmap.item.4.0.0.features.7":
-        "Zalo ログイン；ゲストの進行状況はログイン時に引き継ぎ",
+        "ログインしてもゲストの進行状況を引き継ぎ",
     "roadmap.item.4.0.0.features.8":
         "クリスマス2026イベント",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const ja: Catalogue = {
     "roadmap.item.5.0.0.title":
         "フェーズ2 · ゲームスタジオに開放",
     "roadmap.item.5.0.0.description":
-        "ベトナムのスタジオが無料でゲームを提出し、プレイヤーの数字を見られます。応援したいプレイヤー向けに Plus プラン。",
+        "ベトナムや海外のスタジオが無料でゲームを投稿し、プレイヤーの数字を見られます。一部は公開中、一部は開発中です。",
     "roadmap.item.5.0.0.features.1":
         "スタジオポータル：ゲームの提出は無料、収益分配はまだなし（規約に明記）",
     "roadmap.item.5.0.0.features.2":
         "スタジオ用ダッシュボードと棚に並ぶ前のソフトテスト",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad：マイルストーンごとのスタジオ支援",
+        "Launchpad：スタジオがバージョンごとの計画を公開し、プレイヤーがフォロー。お金はまだ受け取りません",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus：広告なし・全履歴",
+        "デイリーチャレンジのプッシュ通知（希望者のみ）",
     "roadmap.item.5.0.0.features.5":
-        "デイリーチャレンジのプッシュ通知（任意）",
+        "除雪車ゲームでリンクから友だちと一緒にプレイ（ログイン済みの大人のみ）",
     "roadmap.item.5.0.0.improvements.1":
-        "法的確認後にリンクで一緒に遊べるルーム",
+        "法務確認のあと、より多くのゲームでリンクから一緒に遊べるルームを用意",
     "roadmap.item.6.0.0.title":
         "フェーズ3 · 企業向け Game9K",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const ja: Catalogue = {
         "ゲームスタジオの方へ",
     "footer.copyright":
         "著作権に関する申し立て",
+    "footer.security":
+        "セキュリティ",
+    "seo.security.title":
+        "セキュリティの問題を報告する",
+    "seo.security.description":
+        "Game9K で脆弱性を見つけた方へ。試してよい範囲、報告の送り方、返信までの期間、報告者を保護する約束、お名前の掲載について説明します。ほかの人に話す前に、まず私たちにお知らせください。",
     "studio.f.image":
         "カバー画像のリンク",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const ja: Catalogue = {
         "Chip の宇宙船うちあげ",
     "owngame.g9k-time-train.title":
         "時間列車",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip の庭づくり",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip のまちがいさがし",
     "nav.wiki":
         "Game9K Wiki",
     "wiki.readOn":
         "Wikiで読む",
+    "roadmap.datesNote":
+        "日付は目標であり、約束ではありません。まだないものには「近日公開」と記しています。",
+    "roadmap.lineLive":
+        "公開中",
+    "roadmap.lineRetired":
+        "提供終了",
+    "roadmap.item.5.0.0.features.6":
+        "Zalo でログイン",
+    "roadmap.item.5.0.0.features.7":
+        "認可を受けた決済事業者を通じた、Launchpad でのスタジオ支援の受け付け",
+    "roadmap.item.5.0.0.features.8":
+        "任意加入の Game9K Plus：大きなルーム、大会、飾り。日程は未定、お金で勝つ仕組みはなし",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip、世界一高いタワーをつくる",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip と椎間板のひみつ",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip と18世代の呼び名",
+    "astro.where.vnPart":
+        "見える地域：{where}。ベトナムでは一部の地域で部分食だけが見えます。",
+    "astro.where.none":
+        "肉眼では分かりません：地球の半影が月の縁にわずかに触れるだけです。",
+    "astro.eyes":
+        "Chip からのお願い：一部が欠けているときでも、太陽を直接見ないでね。ISO 12312-2 規格に合った日食グラスを使うか、小さな穴を通して紙に映した太陽の像を見よう。サングラス、写真フィルム、すすをつけたガラスは安全ではありません。子どもは大人と一緒に見てね。",
+    "astro.eyes.short":
+        "太陽を直接見ないでね。ISO 12312-2 の日食グラスか、小さな穴で紙に映した像で見よう。サングラスは安全ではありません。",
+    "owngame.g9k-rice-breeder.title":
+        "Chip の稲の品種づくり",
+    "home.trust.label":
+        "Game9Kの約束",
+    "home.trust.picked":
+        "棚のゲームは一本ずつ厳選",
+    "home.trust.noGambling":
+        "ギャンブル・賭けなし",
+    "home.trust.noInstall":
+        "ブラウザで遊べる、インストール不要",
+    "home.trust.free":
+        "無料、アカウント不要",
 };
 
 export default ja;

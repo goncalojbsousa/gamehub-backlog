@@ -1,7 +1,8 @@
 /** Đoàn Tàu Thời Gian · screens, dragging, the moving train, rounds (docs/nghiep-vu/110-doan-tau-thoi-gian.md). Game9K's own code. */
-(function () {
+// The player's save comes first (docs/nghiep-vu/100-ban-luu-toan-cuc.md): opened again, the train stands where they left it.
+G9K.load({ old: 'g9k_time_train_v1', progress: TrainCore.reached, round: ['now'], show: TrainCore.label }).then(function (saved) {
     'use strict';
-    var C = TrainCore, D = TrainFacts, F = D.FACTS, X = TrainText, A = TrainArt, N = GameNotes, KEY = 'g9k_time_train_v1';
+    var C = TrainCore, D = TrainFacts, F = D.FACTS, X = TrainText, A = TrainArt, N = GameNotes;
     var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     function $(id) { return document.getElementById(id); }
     function tx(p) { return T(p[0], p[1]); }
@@ -10,21 +11,15 @@
     function button(cls, text, fn) { var b = el('button', cls, text); b.type = 'button'; b.onclick = function () { FX.sound('tap'); fn(); }; return b; }
     function put(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
     function ico(path) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>'; }
-    var HOME = ico('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), CLOSE = ico('<path d="M6 6l12 12M18 6L6 18"/>'), BULB = ico('<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9z"/>'), NEXT = ico('<path d="M5 12h13M12 5l7 7-7 7"/>'), PLUS = ico('<path d="M12 5v14M5 12h14"/>'), LAMP = '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 7q0-5 4-5t4 5" fill="none" stroke="#ffe6a6" stroke-width="2.4"/><path d="M4 7h16l-2 5H6z" fill="#e5533d"/><rect class="glow" x="6" y="12" width="12" height="13" rx="1"/><path d="M4 25h16v5H4z" fill="#e5533d"/></svg>';
+    var HOME = ico('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'), CLOSE = ico('<path d="M6 6l12 12M18 6L6 18"/>'), BULB = ico('<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0l-1 2H9z"/>'), NEXT = ico('<path d="M5 12h13M12 5l7 7-7 7"/>'), MORE = ico('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'), PLUS = ico('<path d="M12 5v14M5 12h14"/>'), LAMP = '<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M8 7q0-5 4-5t4 5" fill="none" stroke="#ffe6a6" stroke-width="2.4"/><path d="M4 7h16l-2 5H6z" fill="#e5533d"/><rect class="glow" x="6" y="12" width="12" height="13" rx="1"/><path d="M4 25h16v5H4z" fill="#e5533d"/></svg>';
     function star(on) { return '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 5l7.6 16 17.4 2.3-12.7 12.1 3.2 17.3L30 44.2 14.5 52.7l3.2-17.3L5 23.3 22.4 21z" fill="' + (on ? '#f6b73c' : '#e6dcc8') + '" stroke="' + (on ? '#2b2350' : '#c9bda3') + '" stroke-width="3.5" stroke-linejoin="round"/></svg>'; }
     function yearText(f) { var y = f.y < 0 ? -f.y + T(' TCN', ' BC') : String(f.y); return (f.about ? '~' : '') + y; }
 
-    // ─── What is kept on this device: one small object ───
-    var kept = { v: 1, stars: { sci: [], world: [], vn: [] }, day: { n: 0, score: 0, marks: '' }, long: 0, met: [], plays: 0 };
-    /** Takes over a saved state, whatever it holds: only what fits is kept. The one way in, for this device's copy and for G9K.load(). */
-    function adopt(old) {
-        if (!old || typeof old !== 'object') return;
-        D.ROUTES.forEach(function (r) { C.LEVELS[r].forEach(function (_, i) { kept.stars[r][i] = Math.max(0, Math.min(3, (old.stars && old.stars[r] && old.stars[r][i]) | 0)); }); });
-        if (old.day && old.day.n > 0) kept.day = { n: old.day.n | 0, score: old.day.score | 0, marks: String(old.day.marks || '').replace(/[^01]/g, '').slice(0, C.FULL) };
-        kept.long = Math.max(0, old.long | 0); kept.plays = Math.max(0, old.plays | 0); if (Array.isArray(old.met)) kept.met = old.met.filter(function (id, i, all) { return F[id] && all.indexOf(id) === i; });
-    }
-    try { adopt(JSON.parse(localStorage.getItem(KEY) || 'null')); } catch (e) { /* unreadable or refused: start again */ }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) { /* not kept */ } }
+    // ─── What is kept: with the player, by Game9K's page; TrainCore.clean says what is in it ───
+    var kept = C.clean(saved), seen = false;
+    /** Two players on one device are not kept half way: the trip belongs to nobody's account. A trip only looked at does not push out one half done. */
+    function save(restart) { if (g && !over && g.ref.mode !== 'two' && (g.log.length || g.hinted || !(kept.now && (kept.now.log.length || kept.now.hint) && half()))) kept.now = C.pack(g, seen); G9K.save(kept, { restart: restart === true }); }
+    function half() { return C.resume(kept.now, today()); }
     function learn(id) { if (kept.met.indexOf(id) < 0) kept.met.push(id); if (G9K.learn) G9K.learn(id); }
     function got(r, i) { return kept.stars[r][i] || 0; }
     function sum(r) { return C.LEVELS[r].reduce(function (n, _, i) { return n + got(r, i); }, 0); }
@@ -36,7 +31,7 @@
     function title(ref) { return ref.mode === 'level' ? tx(X.STATIONS[ref.route][ref.n]) : tx(X[ref.mode.toUpperCase()]); }
 
     // ─── The table: rows of rail read like lines of text, joined by tunnels ───
-    var g = null, geo = null, cars = {}, engine = null, card = null, busy = false, told = null, inRound = false, drag = null, view = 0, seen = false;
+    var g = null, geo = null, cars = {}, engine = null, card = null, busy = false, told = null, inRound = false, waiting = false, over = false, drag = null, view = 0, shown = false;
     var field = $('field'), rails = $('rails'), dock = $('dock');
     function measure() {
         var W = field.clientWidth || 1, H = field.clientHeight || 1, low = H < 470 && W > H, top = low ? 50 : 56, side = low ? Math.min(270, W * 0.33) : 0, foot = low ? 0 : Math.round(Math.max(142, Math.min(200, H * 0.215))), aw = W - side, ah = H - top - foot, m = Math.max(16, Math.min(46, aw * 0.05)), best = null;
@@ -93,13 +88,13 @@
     // ─── The platform: the waiting wagon, then what it was ───
     function placeDock() { dock.style.cssText = geo.low ? 'top:' + geo.top + 'px;bottom:0;right:0;width:' + geo.side + 'px' : 'left:0;right:0;bottom:0;height:' + geo.foot + 'px'; if (card) sizeOf(card, cardW()); var room = $('coach'); room.style.cssText = geo.low ? 'right:' + (geo.side + 8) + 'px;bottom:8px;left:8px' : 'left:8px;right:8px;bottom:' + (geo.foot + 6) + 'px'; }
     function cardW() { return geo.low ? Math.min(150, (geo.H - geo.top - 120) / 1.14) : (geo.foot - 34) / 1.14; }
-    function ask() {
-        told = null; busy = false; crossed = []; dock.textContent = ''; dock.className = 'dock ask'; card = wagon(g.cur, cardW()); card.classList.add('fresh', 'wait'); card.id = 'fresh';
+    function ask(out) {
+        told = null; busy = false; crossed = out || []; seen = false; save(); dock.textContent = ''; dock.className = 'dock ask'; card = wagon(g.cur, cardW()); card.classList.add('fresh', 'wait'); card.id = 'fresh';
         var side = el('div', 'side'), first = kept.plays <= 2 && !g.marks.length && g.ref.mode !== 'two', line = el('p', 'clue', tx(F[g.cur].clue)), how = el('p', 'how', tx(first ? X.HOW : X.WAYS)), h = button('hint', '', hint); h.id = 'bHint'; h.innerHTML = BULB + '<span>' + T('Gợi ý', 'Hint') + '</span>';
-        if (g.ref.mode === 'two') { how.textContent = tx(X.TURN[g.turn]); how.className = 'how turn t' + g.turn; } put(side, line, how, h); put(dock, card, side); card.addEventListener('pointerdown', lift); showGaps(); hud(); if (first) finger(); waitHint();
+        if (g.ref.mode === 'two') { how.textContent = tx(X.TURN[g.turn]); how.className = 'how turn t' + g.turn; } put(side, line, how, h); put(dock, card, side); h.disabled = g.hinted; card.addEventListener('pointerdown', lift); showGaps(); hud(); if (first) finger(); waitHint();
     }
     /** The very first time a hand shows the drag once; no words to read. */
-    function finger() { if (still || seen) return; seen = true; var h = html('div', 'finger', '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 26V8q0-5 4-5t4 5v12l10 3q5 2 4 8l-2 14H16L6 32q-2-5 3-6z" fill="#fff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/></svg>'), a = card.getBoundingClientRect(), o = field.getBoundingClientRect(), p = gapAt(1), mine = view; field.appendChild(h); var run = h.animate([{ transform: at({ x: a.left - o.left + a.width * 0.5, y: a.top - o.top + a.height * 0.5 }), opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: at({ x: p.x - 10, y: p.y + geo.h * 0.4 }), opacity: 1, offset: 0.8 }, { transform: at({ x: p.x - 10, y: p.y + geo.h * 0.4 }), opacity: 0 }], { duration: 1900, iterations: 2, delay: 500, easing: 'ease-in-out' }); finger.stop = function () { run.cancel(); h.remove(); finger.stop = null; }; run.onfinish = function () { if (mine === view && finger.stop) finger.stop(); }; h.style.opacity = 0; }
+    function finger() { if (still || shown) return; shown = true; var h = html('div', 'finger', '<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 26V8q0-5 4-5t4 5v12l10 3q5 2 4 8l-2 14H16L6 32q-2-5 3-6z" fill="#fff" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/></svg>'), a = card.getBoundingClientRect(), o = field.getBoundingClientRect(), p = gapAt(1), mine = view; field.appendChild(h); var run = h.animate([{ transform: at({ x: a.left - o.left + a.width * 0.5, y: a.top - o.top + a.height * 0.5 }), opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: at({ x: p.x - 10, y: p.y + geo.h * 0.4 }), opacity: 1, offset: 0.8 }, { transform: at({ x: p.x - 10, y: p.y + geo.h * 0.4 }), opacity: 0 }], { duration: 1900, iterations: 2, delay: 500, easing: 'ease-in-out' }); finger.stop = function () { run.cancel(); h.remove(); finger.stop = null; }; run.onfinish = function () { if (mine === view && finger.stop) finger.stop(); }; h.style.opacity = 0; }
     function tell(r) {
         told = r; var f = F[r.id]; dock.textContent = ''; dock.className = 'dock tell ' + (r.ok ? 'ok' : 'miss'); card = null; var box = el('div', 'fact'), head = el('div', 'headline'), go = button('go-on', '', onward); go.innerHTML = NEXT; go.setAttribute('aria-label', T('Tiếp tục', 'Continue')); go.id = 'bNext';
         put(head, el('b', 'when', yearText(f)), el('span', 'verdict', r.ok ? tx(X.GOOD[g.marks.length % X.GOOD.length]) : tx(r.early ? X.EARLY : X.LATE))); put(box, head, el('p', '', tx(f.text))); box.setAttribute('role', 'status'); put(dock, box, go); go.focus({ preventScroll: true }); hud();
@@ -124,7 +119,7 @@
 
     // ─── Playing ───
     function choose(i, dragged) {
-        if (!g || busy || told || !g.cur || crossed.indexOf(i) >= 0) return; busy = true; if (finger.stop) finger.stop(); stopHint(); var id = g.cur, o = field.getBoundingClientRect(), a = card.getBoundingClientRect(), before = g.train.slice(), r = C.place(g, i); $('gaps').textContent = ''; gapNodes = []; part(-1); learn(id);
+        if (!g || busy || told || !g.cur || crossed.indexOf(i) >= 0) return; begin(); busy = true; if (finger.stop) finger.stop(); stopHint(); var id = g.cur, o = field.getBoundingClientRect(), a = card.getBoundingClientRect(), before = g.train.slice(), r = C.place(g, i); $('gaps').textContent = ''; gapNodes = []; part(-1); learn(id); seen = true; save();
         // the wagon on the platform becomes a wagon of the train, from where it is now
         var n = wagon(id, geo.w); n.classList.add('fresh'); rails.appendChild(n); cars[id] = { node: n, at: { x: a.left - o.left + (a.width - geo.w) / 2, y: a.top - o.top + (a.height - geo.h) / 2 } }; card.remove(); card = null; dock.className = 'dock'; dock.textContent = '';
         var mine = view, final = g.train; before.splice(i, 0, id); g.train = before; lay(dragged ? 260 : 420); g.train = final;
@@ -135,13 +130,13 @@
     }
     function later(ms, mine, fn) { setTimeout(function () { if (mine === view) fn(); }, ms); }
     function onward() {
-        if (!told || busy) return; told = null; if (coach) coach.hide(); if (g.done) return finish(); if (!C.full(g)) return ask();
-        busy = true; dock.textContent = ''; dock.className = 'dock'; toast(tx(X.STAYS)); FX.sound('horn'); var mine = view; leaveAll(); later(still ? 200 : 1000, mine, function () { C.depart(g); Object.keys(cars).forEach(function (id) { cars[id].node.remove(); }); cars = {}; if (engine) { engine.node.remove(); engine = null; } lay(0); arrive(); later(still ? 60 : 800, mine, ask); });
+        if (!told || busy) return; begin(); told = null; if (coach) coach.hide(); if (g.done) return finish(); if (!C.full(g)) return ask();
+        busy = true; dock.textContent = ''; dock.className = 'dock'; toast(tx(X.STAYS)); FX.sound('horn'); var mine = view; leaveAll(); later(still ? 200 : 1000, mine, function () { C.depart(g); Object.keys(cars).forEach(function (id) { cars[id].node.remove(); }); cars = {}; if (engine) { engine.node.remove(); engine = null; } lay(0); arrive(); later(still ? 60 : 800, mine, function () { ask(); }); });
     }
     /** The whole train rolls out to the right, row after row; a new one rolls in from the left. */
     function roll(sign, ms) { if (still) return; var all = Object.keys(cars).map(function (id) { return cars[id]; }).concat(engine ? [engine] : []); all.forEach(function (c) { if (!c.node.animate) return; var a = at(c.at), b = at({ x: c.at.x + sign * geo.aw * 1.05, y: c.at.y }); c.node.classList.add('roll'); c.node.animate(sign > 0 ? [{ transform: a }, { transform: b }] : [{ transform: b }, { transform: a }], { duration: ms, easing: sign > 0 ? 'cubic-bezier(.6,0,.9,.6)' : 'cubic-bezier(.1,.5,.3,1)', fill: sign > 0 ? 'forwards' : 'none' }).onfinish = function () { c.node.classList.remove('roll'); }; }); }
     function leaveAll() { roll(1, 950); } function arrive() { roll(-1, 850); }
-    function hint() { if (busy || told || !g || g.hinted) return; crossed = C.hint(g); showGaps(); var b = $('bHint'); if (b) b.disabled = true; FX.sound('drop'); }
+    function hint() { if (busy || told || !g || g.hinted) return; begin(); crossed = C.hint(g); save(); showGaps(); var b = $('bHint'); if (b) b.disabled = true; FX.sound('drop'); }
 
     // ─── Chip helps after slips (../chip-coach.js, when it is there) ───
     var coach = window.ChipCoach ? ChipCoach({ game: 'time-train', notes: N.tips, slot: $('coach'), quiet: function () { return !g || !$('veil').hidden || document.hidden; }, onBook: function () { book('chip', shut); } }) : null;
@@ -153,12 +148,17 @@
     function waitHint() { if (coach && g.train.length < geo.cols * (geo.rows - 1)) coach.wait('sure-first', 30, { note: 'sure-first', say: function () { return tx(X.HINTS['sure-first']); } }); }
 
     /** One trip opened = one round. Leaving on the way closes it without a score. Two players on one device: nothing is reported, so no XP (docs 98). */
-    function leave() { view++; if (finger.stop) finger.stop(); drag = null; busy = false; told = null; crossed = []; if (coach) coach.hide(); if (inRound) { inRound = false; G9K.roundEnd(); } Object.keys(cars).forEach(function (id) { cars[id].node.remove(); }); cars = {}; if (engine) { engine.node.remove(); engine = null; } card = null; dock.textContent = ''; $('gaps').textContent = ''; $('mouths').textContent = ''; painted = ''; $('toast') && $('toast').remove(); }
+    /** A trip opened again from the save becomes a round with the first thing the player does in it, not with the page. */
+    function begin() { if (!waiting) return; waiting = false; if (g.ref.mode !== 'two') { inRound = true; G9K.roundStart(); } }
+    function leave() { view++; waiting = false; if (finger.stop) finger.stop(); drag = null; busy = false; told = null; crossed = []; if (coach) coach.hide(); if (inRound) { inRound = false; G9K.roundEnd(); } Object.keys(cars).forEach(function (id) { cars[id].node.remove(); }); cars = {}; if (engine) { engine.node.remove(); engine = null; } card = null; dock.textContent = ''; $('gaps').textContent = ''; $('mouths').textContent = ''; painted = ''; $('toast') && $('toast').remove(); }
+    function board() { g.replay = g.ref.mode === 'day' && kept.day.n === g.ref.n; over = false; geo = measure(); document.body.classList.toggle('low', geo.low); paint(); lay(0); placeDock(); dock.hidden = false; dock.className = 'dock'; waiting = true; }
     function play(ref, seed) {
-        leave(); shut(); $('home').hidden = true; g = C.create(ref, seed === undefined ? Math.floor(Math.random() * 1e9) : seed); g.replay = ref.mode === 'day' && kept.day.n === ref.n; kept.plays++; g.train.forEach(learn); save(); geo = measure(); document.body.classList.toggle('low', geo.low); paint(); lay(0); placeDock(); dock.hidden = false; dock.className = 'dock'; if (ref.mode !== 'two') { inRound = true; G9K.roundStart(); } hud(); FX.sound('horn'); arrive(); var mine = view; busy = true; later(still ? 30 : 700, mine, ask);
+        leave(); shut(); $('home').hidden = true; g = C.create(ref, seed === undefined ? Math.floor(Math.random() * 1e9) : seed); seen = false; kept.plays++; g.train.forEach(learn); board(); save(); begin(); hud(); FX.sound('horn'); arrive(); var mine = view; busy = true; later(still ? 30 : 700, mine, function () { ask(); });
     }
+    /** The same trip, the same wagon waiting or the same answer on the screen. */
+    function back(r) { leave(); shut(); $('home').hidden = true; g = r.g; board(); if (!r.last) return ask(r.crossed); seen = true; tell(r.last); }
     function finish() {
-        var m = g.ref.mode, st = C.stars(g), record = m === 'long' && g.score > kept.long; inRound = false; busy = true;
+        var m = g.ref.mode, st = C.stars(g), record = m === 'long' && g.score > kept.long; inRound = false; busy = true; over = true; if (m !== 'two') kept.now = null;
         if (m === 'level') kept.stars[g.ref.route][g.ref.n] = Math.max(got(g.ref.route, g.ref.n), st); if (record) kept.long = g.score; if (m === 'day' && !g.replay) kept.day = { n: g.ref.n, score: g.score, marks: g.marks.map(Number).join('') };
         if (g.replay) G9K.roundEnd(); else if (m !== 'two') G9K.roundEnd(g.score); save();
         dock.textContent = ''; dock.className = 'dock'; FX.sound('horn'); if (m === 'level' ? st === 3 : m !== 'long' || record) FX.confetti(); leaveAll(); var mine = view; later(still ? 150 : 950, mine, function () { FX.sound('win'); result(st, record); });
@@ -211,16 +211,29 @@
     }
     function home() {
         leave(); shut(); g = null; dock.hidden = true; $('top').hidden = true; var h = $('home'); h.hidden = false; h.textContent = ''; var nx = nextUp(), sky = el('div', 'sky'), panel = el('div', 'panel'), t = el('div', 'title'), done = kept.day.n === today();
-        put(t, el('h1', '', tx(X.TITLE)), el('p', '', tx(X.SUB))); var run = el('div', 'run'); put(sky, t, run); var cta = button('cta', T('Khởi hành', 'All aboard'), function () { play(nx); }); cta.appendChild(el('small', '', (nx.route ? tx(X.ROUTES[nx.route]) + ' · ' : '') + title(nx)));
+        put(t, el('h1', '', tx(X.TITLE)), el('p', '', tx(X.SUB))); var run = el('div', 'run'); put(sky, t, run); var h2 = half(), to = h2 ? h2.g.ref : nx, cta = button('cta', h2 ? T('Chạy tiếp', 'Keep going') : T('Khởi hành', 'All aboard'), function () { var r = half(); if (r) back(r); else play(nx); }); cta.appendChild(el('small', '', (to.route ? tx(X.ROUTES[to.route]) + ' · ' : '') + title(to) + (h2 ? ' · ' + T('toa ', 'wagon ') + (h2.g.marks.length + (h2.last ? 0 : 1)) + (h2.g.total ? '/' + h2.g.total : '') : '')));
+        var opt = button('round', '', options); opt.id = 'bOptions'; opt.innerHTML = MORE; opt.setAttribute('aria-label', T('Tuỳ chọn', 'Options'));
         var routes = el('div', 'routes'); D.ROUTES.forEach(function (r) { var b = button('route r-' + r, '', function () { stations(r); }); b.innerHTML = '<span class="win">' + A.pic({ sci: 'balloon', world: 'great-pyramid', vn: 'thang-long' }[r]) + '</span><b></b><span class="got">' + star(true) + '<i>' + sum(r) + '/' + C.LEVELS[r].length * 3 + '</i></span>'; b.querySelector('b').textContent = tx(X.ROUTES[r]); routes.appendChild(b); });
         var more = el('div', 'more'); [['day', X.DAY, done ? [num(kept.day.score) + ' điểm hôm nay', num(kept.day.score) + ' points today'] : X.DAY_SUB, function () { play({ mode: 'day', n: today() }); }], ['long', X.LONG, kept.long ? ['Xa nhất ' + num(kept.long), 'Best ' + num(kept.long)] : X.LONG_SUB, function () { play({ mode: 'long' }); }], ['two', X.TWO, X.TWO_SUB, function () { play({ mode: 'two' }); }], ['book', X.BOOK, [kept.met.length + '/' + D.IDS.length + ' toa đã gặp', kept.met.length + '/' + D.IDS.length + ' wagons met'], function () { book('sci'); }]].forEach(function (d) { var b = button('plain m-' + d[0], '', d[3]); put(b, el('b', '', tx(d[1])), el('small', '', tx(d[2]))); more.appendChild(b); });
-        put(panel, cta, routes, more); put(h, sky, panel); homeSize(); if (kept.plays) cta.focus({ preventScroll: true });
+        put(panel, put(el('div', 'start'), cta, opt), routes, more); put(h, sky, panel); homeSize(); if (watch) { watch.disconnect(); watch.observe(sky); } if (kept.plays) cta.focus({ preventScroll: true });
     }
+    /** The game has no clock to stop, so what other games keep on the pause page is here. */
+    function options() {
+        var b = sheet('opts', shut), n = C.starsOf(kept); head(b, T('Tuỳ chọn', 'Options'), shut); b.appendChild(el('p', 'sub', T('Bạn đang có ', 'You have ') + n + T(' sao', ' stars') + (kept.long ? ' · ' + T('tàu xa nhất ', 'longest haul ') + num(kept.long) : '')));
+        if (coach) b.appendChild(coach.toggle('plain')); if (n || kept.now) b.appendChild(button('plain b-restart', T('Chơi lại từ đầu', 'Start over'), sure)); if (G9K.canRestore()) b.appendChild(button('plain b-restore', T('Mở lại bản trước đó', 'Go back to the earlier save'), goBack));
+    }
+    function sure() {
+        var b = sheet('opts', options); head(b, T('Chơi lại từ đầu?', 'Start over?'), options); put(b, el('p', 'sub', T('Sao của các ga về 0. Kỷ lục và sổ thời gian vẫn còn. Đổi ý thì mở lại được bản này.', 'The stars of your stations go back to 0. Your record and your notebook stay. If you change your mind, you can open this save again.')),
+            button('cta', T('Giữ như cũ', 'Keep it as it is'), shut), button('plain x-restart', T('Chơi lại từ đầu', 'Start over'), function () { kept = C.again(kept); save(true); home(); }));
+    }
+    function goBack() { G9K.restore().then(function (old) { if (old) kept = C.clean(old); home(); }); }
     function homeSize() {
-        var h = $('home'); if (h.hidden || !h.firstChild) return; var sky = h.firstChild, W = field.clientWidth, sh = sky.clientHeight, run = sky.querySelector('.run'), n = sky.clientWidth > 1000 ? 5 : sky.clientWidth > 640 ? 4 : 2; homeGeo = { x: 0, w: sky.clientWidth, h: sh - 26 }; painted = ''; geo = measure(); document.body.classList.toggle('low', geo.low); paint();
-        var w = Math.max(56, Math.min((sh - 26) * (W > 640 ? 0.42 : 0.4), sky.clientWidth / (n + 1.6), 190)); run.textContent = ''; run.style.bottom = '26px'; run.style.gap = w * 0.06 + 'px'; ['great-pyramid', 'thang-long', 'balloon', 'eiffel-tower', 'moon-landing'].slice(-n).forEach(function (id) { var c = wagon(id, w); c.classList.add('roll'); run.appendChild(c); }); var e = html('div', 'car loco roll', '<div class="in">' + A.engine() + '<i class="puff"></i><i class="puff"></i><i class="puff"></i></div>'); sizeOf(e, w); run.appendChild(e); setTimeout(function () { [].forEach.call(run.children, function (c) { c.classList.remove('roll'); }); }, 1700);
+        var h = $('home'); if (h.hidden || !h.firstChild) return; var sky = h.firstChild, W = field.clientWidth, sh = skyH = sky.clientHeight, run = sky.querySelector('.run'), n = sky.clientWidth > 1000 ? 5 : sky.clientWidth > 640 ? 4 : sky.clientWidth > 350 ? 2 : 1; homeGeo = { x: 0, w: sky.clientWidth, h: sh - 26 }; painted = ''; geo = measure(); document.body.classList.toggle('low', geo.low); paint();
+        var w = Math.max(56, Math.min((sh - 26) * (W > 640 ? 0.42 : n > 1 ? 0.4 : 0.47), sky.clientWidth / (n + 1.6), 190)); run.textContent = ''; run.style.bottom = '26px'; run.style.gap = w * 0.06 + 'px'; ['great-pyramid', 'thang-long', 'balloon', 'eiffel-tower', 'moon-landing'].slice(-n).forEach(function (id) { var c = wagon(id, w); c.classList.add('roll'); run.appendChild(c); }); var e = html('div', 'car loco roll', '<div class="in">' + A.engine() + '<i class="puff"></i><i class="puff"></i><i class="puff"></i></div>'); sizeOf(e, w); run.appendChild(e); setTimeout(function () { [].forEach.call(run.children, function (c) { c.classList.remove('roll'); }); }, 1700);
     }
     addEventListener('resize', homeSize);
+    // The letters may arrive after the first measure and change the height of the panel below: the landscape is watched, not measured once.
+    var skyH = 0, watch = window.ResizeObserver ? new ResizeObserver(function (l) { var h = l[l.length - 1].target.clientHeight; if (h && h !== skyH) homeSize(); }) : null;
 
     // ─── Keys: arrows walk along the train, H asks for a hint, Escape goes back ───
     addEventListener('keydown', function (e) {
@@ -231,6 +244,6 @@
     document.addEventListener('visibilitychange', function () { document.body.classList.toggle('asleep', document.hidden); if (document.hidden) endDrag(); });
 
     document.title = tx(X.TITLE); $('bHome').innerHTML = HOME; $('bHome').setAttribute('aria-label', T('Về sân ga', 'Home')); $('bHome').onclick = function () { FX.sound('tap'); home(); }; FX.soundButton($('soundSlot'));
-    window.TrainNow = { play: play, home: home, book: book, stations: stations, state: function () { return g; }, busy: function () { return busy; }, told: function () { return !!told; }, geo: function () { return geo; } };
-    home(); G9K.ready();
-})();
+    window.TrainNow = { play: play, home: home, book: book, stations: stations, state: function () { return g; }, busy: function () { return busy; }, told: function () { return !!told; }, kept: function () { return kept; }, coach: coach, geo: function () { return geo; } };
+    var first = half(); if (first) back(first); else home(); G9K.ready();
+});

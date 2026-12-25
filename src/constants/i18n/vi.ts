@@ -244,7 +244,7 @@ const vi = {
     "roadmap.statusInProgress":
         "Đang thực hiện",
     "roadmap.statusPlanned":
-        "Dự kiến",
+        "Sắp ra mắt",
     "roadmap.categoryMajor":
         "Lớn",
     "roadmap.categoryMinor":
@@ -300,7 +300,7 @@ const vi = {
     "roadmap.item.2.0.0.features.4":
         "Hệ thống báo cáo người dùng và đánh giá",
     "roadmap.item.2.0.0.features.5":
-        "Thêm phương thức đăng nhập Discord và Steam",
+        "Thêm phương thức đăng nhập Discord",
     "roadmap.item.2.0.0.features.6":
         "Trang cá nhân có tiểu sử và cài đặt riêng tư",
     "roadmap.item.2.0.0.features.7":
@@ -342,7 +342,7 @@ const vi = {
     "roadmap.item.1.0.0.title":
         "Ra mắt tính năng so sánh giá thời gian thực",
     "roadmap.item.1.0.0.description":
-        "Bản phát hành chính thức với tính năng so sánh giá thời gian thực và nhiều cải thiện đáng kể về trải nghiệm.",
+        "Bản phát hành chính thức với tính năng so sánh giá thời gian thực và nhiều cải thiện về trải nghiệm. Tính năng so sánh giá nay đã ngừng.",
     "roadmap.item.1.0.0.features.1":
         "Hệ thống so sánh giá thời gian thực",
     "roadmap.item.1.0.0.features.2":
@@ -2048,7 +2048,7 @@ const vi = {
     "quality.trial":
         "Đang thử",
     "quality.liked":
-        "{p}% người chơi thích, trong {n} lượt chấm trên GamePix.",
+        "{p}% người chơi thích, trong {n} lượt chấm.",
     "quality.likedBody":
         "Game được chọn từ hơn 20.000 game theo lượt chấm thật của người chơi, rồi được xem lại tên, mô tả và bìa. Khi đủ 200 lượt mở trong 28 ngày tại Game9K, game có thêm điểm Q của riêng Game9K.",
     "quality.badgeLabel":
@@ -2256,7 +2256,7 @@ const vi = {
     "roadmap.item.4.0.0.features.6":
         "Tổng kết tuần và năm, có thẻ để chia sẻ",
     "roadmap.item.4.0.0.features.7":
-        "Đăng nhập Zalo; tiến trình chơi khách được giữ khi đăng nhập",
+        "Tiến trình chơi khách được giữ khi đăng nhập",
     "roadmap.item.4.0.0.features.8":
         "Sự kiện Giáng Sinh 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2270,19 +2270,19 @@ const vi = {
     "roadmap.item.5.0.0.title":
         "Giai đoạn 2 · Mở cho studio game",
     "roadmap.item.5.0.0.description":
-        "Studio game Việt nộp game miễn phí và xem số liệu người chơi; gói Plus cho người chơi muốn ủng hộ.",
+        "Studio Việt Nam và quốc tế nộp game miễn phí và xem số liệu người chơi. Một phần đã chạy, một phần còn đang làm.",
     "roadmap.item.5.0.0.features.1":
         "Cổng Studio: nộp game miễn phí, chưa chia doanh thu (điều khoản ghi rõ)",
     "roadmap.item.5.0.0.features.2":
         "Bảng số liệu cho studio và thử nghiệm mềm trước khi lên kệ",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad: hỗ trợ studio, giải ngân theo mốc",
+        "Launchpad: studio công bố kế hoạch từng phiên bản theo mốc, người chơi theo dõi. Chưa nhận tiền",
     "roadmap.item.5.0.0.features.4":
-        "Gói Game9K Plus: bỏ quảng cáo và giữ lịch sử đầy đủ",
-    "roadmap.item.5.0.0.features.5":
         "Thông báo đẩy cho thử thách hằng ngày (tự chọn bật)",
+    "roadmap.item.5.0.0.features.5":
+        "Chơi cùng bạn qua link trong game Xe ủi tuyết, cho người lớn đã đăng nhập",
     "roadmap.item.5.0.0.improvements.1":
-        "Phòng chơi chung qua link, sau khi có ý kiến luật sư",
+        "Phòng chơi chung qua link ở nhiều game hơn, sau khi có ý kiến luật sư",
     "roadmap.item.6.0.0.title":
         "Giai đoạn 3 · Game9K cho doanh nghiệp",
     "roadmap.item.6.0.0.description":
@@ -2551,6 +2551,12 @@ const vi = {
         "Dành cho studio game",
     "footer.copyright":
         "Khiếu nại bản quyền",
+    "footer.security":
+        "Báo lỗi bảo mật",
+    "seo.security.title":
+        "Báo lỗi bảo mật",
+    "seo.security.description":
+        "Tìm thấy lỗ hổng trên Game9K? Xem phạm vi được thử, cách gửi báo cáo, thời gian phản hồi, cam kết bảo vệ người báo lỗi và cách ghi công.",
     "studio.f.image":
         "Link ảnh bìa",
     "studio.f.imageHint":
@@ -6782,10 +6788,52 @@ const vi = {
         "Chip Phóng Tàu",
     "owngame.g9k-time-train.title":
         "Đoàn Tàu Thời Gian",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip thiết kế vườn",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip soi chỗ sai",
     "nav.wiki":
         "Wiki Game9K",
     "wiki.readOn":
         "Đọc trên Wiki",
+    "roadmap.datesNote":
+        "Ngày tháng là mục tiêu, không phải lời hứa. Phần nào chưa có thì ghi “Sắp ra mắt”.",
+    "roadmap.lineLive":
+        "Đã có",
+    "roadmap.lineRetired":
+        "Đã ngừng",
+    "roadmap.item.5.0.0.features.6":
+        "Đăng nhập bằng Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Nhận tiền ủng hộ cho studio trên Launchpad, qua đơn vị thanh toán được cấp phép",
+    "roadmap.item.5.0.0.features.8":
+        "Gói Game9K Plus tự chọn: phòng chơi lớn hơn, giải đấu, đồ trang trí. Chưa có ngày, không mua để thắng",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip chinh phục tháp cao nhất Thế Giới",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip tìm hiểu Thoát Vị",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip tập gọi tên gia phả 18 đời",
+    "astro.where.vnPart":
+        "Thấy được ở: {where}. Ở Việt Nam chỉ thấy một phần, tuỳ nơi.",
+    "astro.where.none":
+        "Mắt thường không nhận ra: bóng mờ của Trái Đất chỉ chạm sát mép Mặt Trăng.",
+    "astro.eyes":
+        "Chip dặn nhé: đừng nhìn thẳng vào Mặt Trời, kể cả khi bị che một phần. Dùng kính xem nhật thực đạt chuẩn ISO 12312-2, hoặc xem bóng qua lỗ kim chiếu lên giấy. Kính râm, phim chụp hay kính hun khói đều không an toàn. Trẻ em xem cùng người lớn.",
+    "astro.eyes.short":
+        "Đừng nhìn thẳng vào Mặt Trời. Dùng kính ISO 12312-2 hoặc xem bóng chiếu qua lỗ kim lên giấy. Kính râm không an toàn.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip Lai Giống Lúa",
+    "home.trust.label":
+        "Cam kết của Game9K",
+    "home.trust.picked":
+        "Chọn từng game lên kệ",
+    "home.trust.noGambling":
+        "Không cờ bạc, cá cược",
+    "home.trust.noInstall":
+        "Chơi trên web, không cài đặt",
+    "home.trust.free":
+        "Miễn phí, không cần tài khoản",
 };
 
 export type TranslationKey = keyof typeof vi;

@@ -242,7 +242,7 @@ const fr: Catalogue = {
     "roadmap.statusInProgress":
         "En cours",
     "roadmap.statusPlanned":
-        "Prévu",
+        "Bientôt",
     "roadmap.categoryMajor":
         "Majeur",
     "roadmap.categoryMinor":
@@ -298,7 +298,7 @@ const fr: Catalogue = {
     "roadmap.item.2.0.0.features.4":
         "Système de signalement des avis et des profils",
     "roadmap.item.2.0.0.features.5":
-        "Nouveaux moyens de connexion : Discord et Steam",
+        "Nouveau moyen de connexion : Discord",
     "roadmap.item.2.0.0.features.6":
         "Profil avec biographie et réglages de confidentialité",
     "roadmap.item.2.0.0.features.7":
@@ -340,7 +340,7 @@ const fr: Catalogue = {
     "roadmap.item.1.0.0.title":
         "Sortie de la comparaison de prix en temps réel",
     "roadmap.item.1.0.0.description":
-        "Version officielle avec comparaison de prix en temps réel et nettes améliorations de l'expérience.",
+        "Version officielle avec comparaison de prix en temps réel et améliorations de l'expérience. La comparaison de prix a depuis été arrêtée.",
     "roadmap.item.1.0.0.features.1":
         "Comparaison de prix en temps réel",
     "roadmap.item.1.0.0.features.2":
@@ -2046,7 +2046,7 @@ const fr: Catalogue = {
     "quality.trial":
         "En test",
     "quality.liked":
-        "{p} % des joueurs ont aimé, sur {n} votes sur GamePix.",
+        "{p} % des joueurs ont aimé, sur {n} votes.",
     "quality.likedBody":
         "Choisi parmi plus de 20 000 jeux selon les vrais votes des joueurs, puis revu : titre, description et couverture. Après 200 sessions sur Game9K en 28 jours, il reçoit aussi la note Q de Game9K.",
     "quality.badgeLabel":
@@ -2254,7 +2254,7 @@ const fr: Catalogue = {
     "roadmap.item.4.0.0.features.6":
         "Récaps hebdomadaires et annuels avec carte à partager",
     "roadmap.item.4.0.0.features.7":
-        "Connexion Zalo ; la progression invitée est conservée",
+        "La progression invitée est conservée à la connexion",
     "roadmap.item.4.0.0.features.8":
         "Événement de Noël 2026",
     "roadmap.item.4.0.0.improvements.1":
@@ -2268,19 +2268,19 @@ const fr: Catalogue = {
     "roadmap.item.5.0.0.title":
         "Phase 2 · Ouverture aux studios",
     "roadmap.item.5.0.0.description":
-        "Les studios vietnamiens soumettent leurs jeux gratuitement et voient les chiffres de leurs joueurs ; une offre Plus pour qui veut soutenir.",
+        "Les studios du Vietnam et d'ailleurs soumettent leurs jeux gratuitement et voient les chiffres de leurs joueurs. Une partie est en ligne, l'autre est en cours.",
     "roadmap.item.5.0.0.features.1":
         "Portail studio : soumission gratuite, pas encore de partage des revenus (indiqué dans les conditions)",
     "roadmap.item.5.0.0.features.2":
         "Tableau de bord studio et test discret avant la mise en rayon",
     "roadmap.item.5.0.0.features.3":
-        "Launchpad : financement des studios par étapes",
+        "Launchpad : les studios publient un plan par étapes pour chaque version et les joueurs le suivent. Aucun paiement accepté pour l'instant",
     "roadmap.item.5.0.0.features.4":
-        "Game9K Plus : sans pub et historique complet",
-    "roadmap.item.5.0.0.features.5":
         "Rappels push du défi du jour (sur activation)",
+    "roadmap.item.5.0.0.features.5":
+        "Jouer avec un ami par lien dans le jeu de chasse-neige, pour les adultes connectés",
     "roadmap.item.5.0.0.improvements.1":
-        "Salons de jeu par lien, après avis juridique",
+        "Salons de jeu par lien dans davantage de jeux, après avis juridique",
     "roadmap.item.6.0.0.title":
         "Phase 3 · Game9K pour les entreprises",
     "roadmap.item.6.0.0.description":
@@ -2549,6 +2549,12 @@ const fr: Catalogue = {
         "Pour les studios de jeux",
     "footer.copyright":
         "Réclamations de droits d’auteur",
+    "footer.security":
+        "Sécurité",
+    "seo.security.title":
+        "Signaler un problème de sécurité",
+    "seo.security.description":
+        "Vous avez trouvé une faille sur Game9K ? Voyez ce que vous pouvez tester, comment la signaler, nos délais de réponse et la protection accordée.",
     "studio.f.image":
         "Lien de l’image de couverture",
     "studio.f.imageHint":
@@ -6780,10 +6786,52 @@ const fr: Catalogue = {
         "Chip, décollage spatial",
     "owngame.g9k-time-train.title":
         "Le train du temps",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip dessine un jardin",
+    "owngame.g9k-chip-spot-the-mistake.title":
+        "Chip cherche l’erreur",
     "nav.wiki":
         "Wiki Game9K",
     "wiki.readOn":
         "Lire sur le wiki",
+    "roadmap.datesNote":
+        "Les dates sont des objectifs, pas des promesses. Ce qui n'existe pas encore porte la mention « Bientôt ».",
+    "roadmap.lineLive":
+        "Disponible",
+    "roadmap.lineRetired":
+        "Arrêté",
+    "roadmap.item.5.0.0.features.6":
+        "Connexion avec Zalo",
+    "roadmap.item.5.0.0.features.7":
+        "Recevoir des soutiens pour les studios sur Launchpad, via un prestataire de paiement agréé",
+    "roadmap.item.5.0.0.features.8":
+        "Game9K Plus, facultatif : salons plus grands, tournois, décorations. Pas encore de date, et jamais payer pour gagner",
+    "owngame.g9k-chip-tallest-tower.title":
+        "Chip construit la plus haute tour du monde",
+    "owngame.g9k-chip-spine-disc.title":
+        "Chip explore le disque du dos",
+    "owngame.g9k-chip-family-tree-18.title":
+        "Chip apprend les noms de 18 générations",
+    "astro.where.vnPart":
+        "Visible depuis : {where}. Au Vietnam, éclipse partielle seulement, selon le lieu.",
+    "astro.where.none":
+        "Imperceptible à l'œil nu : la pénombre de la Terre effleure à peine le bord de la Lune.",
+    "astro.eyes":
+        "Le conseil de Chip : ne regarde jamais le Soleil en face, même en partie caché. Utilise des lunettes d'éclipse conformes à la norme ISO 12312-2, ou regarde son image projetée sur du papier à travers un petit trou. Lunettes de soleil, pellicule photo et verre fumé ne protègent pas. Les enfants regardent avec un adulte.",
+    "astro.eyes.short":
+        "Ne regarde pas le Soleil en face. Lunettes ISO 12312-2 ou image projetée sur papier par un petit trou. Les lunettes de soleil ne protègent pas.",
+    "owngame.g9k-rice-breeder.title":
+        "Chip croise les riz",
+    "home.trust.label":
+        "Les engagements de Game9K",
+    "home.trust.picked":
+        "Chaque jeu en rayon est choisi",
+    "home.trust.noGambling":
+        "Ni jeux d’argent ni paris",
+    "home.trust.noInstall":
+        "Sur le web, sans installation",
+    "home.trust.free":
+        "Gratuit, sans compte",
 };
 
 export default fr;

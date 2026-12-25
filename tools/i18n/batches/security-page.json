@@ -1,0 +1,44 @@
+{
+ "footer.security": [
+  "Báo lỗi bảo mật",
+  "Security",
+  "安全问题",
+  "Seguridad",
+  "सुरक्षा",
+  "الأمان",
+  "Sécurité",
+  "Segurança",
+  "Безопасность",
+  "セキュリティ",
+  "보안",
+  "Sicurezza"
+ ],
+ "seo.security.title": [
+  "Báo lỗi bảo mật",
+  "Report a security problem",
+  "报告安全问题",
+  "Informar de un problema de seguridad",
+  "सुरक्षा समस्या की रिपोर्ट करें",
+  "الإبلاغ عن مشكلة أمنية",
+  "Signaler un problème de sécurité",
+  "Relatar um problema de segurança",
+  "Сообщить о проблеме безопасности",
+  "セキュリティの問題を報告する",
+  "보안 문제 신고",
+  "Segnalare un problema di sicurezza"
+ ],
+ "seo.security.description": [
+  "Tìm thấy lỗ hổng trên Game9K? Xem phạm vi được thử, cách gửi báo cáo, thời gian phản hồi, cam kết bảo vệ người báo lỗi và cách ghi công.",
+  "Found a vulnerability on Game9K? See what you may test, how to send a report, our response times, the safe harbor promise and how reporters are credited.",
+  "在 Game9K 上发现漏洞？查看可测试的范围、报告方式、回复时间、对报告者的保护承诺以及署名致谢的方式。请先告诉我们，再告诉别人，让我们一起保护玩家的安全。",
+  "¿Has encontrado una vulnerabilidad en Game9K? Consulta qué puedes probar, cómo enviar un informe, los plazos de respuesta y la protección para quien informa.",
+  "Game9K पर कोई सुरक्षा खामी मिली? देखें कि क्या जाँच सकते हैं, रिपोर्ट कैसे भेजें, जवाब का समय, रिपोर्ट करने वाले की सुरक्षा और श्रेय कैसे मिलता है।",
+  "هل وجدت ثغرة في Game9K؟ تعرّف على ما يمكنك اختباره، وطريقة إرسال البلاغ، ومواعيد الرد، وتعهدنا بحماية المبلّغين، وكيف نذكر من ساهموا.",
+  "Vous avez trouvé une faille sur Game9K ? Voyez ce que vous pouvez tester, comment la signaler, nos délais de réponse et la protection accordée.",
+  "Encontrou uma vulnerabilidade na Game9K? Veja o que pode testar, como enviar um relato, os prazos de resposta e a proteção para quem relata.",
+  "Нашли уязвимость на Game9K? Узнайте, что можно проверять, как отправить отчёт, каковы сроки ответа и как мы защищаем и благодарим тех, кто сообщает.",
+  "Game9K で脆弱性を見つけた方へ。試してよい範囲、報告の送り方、返信までの期間、報告者を保護する約束、お名前の掲載について説明します。ほかの人に話す前に、まず私たちにお知らせください。",
+  "Game9K에서 취약점을 발견하셨나요? 테스트할 수 있는 범위, 신고 방법, 답변 기간, 신고자 보호 약속과 이름 표기 방식을 확인하세요. 다른 사람에게 말하기 전에 먼저 알려 주세요.",
+  "Hai trovato una vulnerabilità su Game9K? Scopri che cosa puoi provare, come inviare una segnalazione, i tempi di risposta e la tutela di chi segnala."
+ ]
+}

@@ -20,6 +20,7 @@ Lực hấp dẫn giữ các hành tinh đi quanh Mặt Trời, và giữ [Mặt
 
 Phi hành gia trên trạm vũ trụ lơ lửng không phải vì ở đó hết trọng lực. Trọng lực ở độ cao ấy vẫn bằng khoảng 90% trên mặt đất. Họ lơ lửng vì cả người lẫn trạm cùng rơi tự do quanh Trái Đất.
 `,
+            infobox: { 'Cách gọi khác': 'lực hấp dẫn, lực hút Trái Đất' },
         },
         en: {
             title: 'Gravity',
@@ -37,10 +38,11 @@ Gravity keeps the planets going around the Sun, and [the Moon](/wiki/space/moon)
 
 Astronauts on the space station do not float because gravity is gone. Up there it is still about 90% as strong as on the ground. They float because they and the station are falling freely around Earth together.
 `,
+            infobox: { 'Also called': 'gravitational force, gravitational pull' },
         },
     },
     gameIds: ['g9k-orbit-launch'],
-    related: ['space/moon'],
+    related: ['space/gravity', 'space/moon', 'glossary/orbit'],
     sources: [
         { title: 'NASA Space Place: What Is Gravity?', url: 'https://spaceplace.nasa.gov/what-is-gravity/en/', accessed: '2026-12-24' },
         { title: 'NASA: What Is Microgravity? (Grades 5-8)', url: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/', accessed: '2026-12-24' },

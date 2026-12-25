@@ -6,19 +6,8 @@ import type { LocaleCode } from '@/src/constants/locales';
 import { PAGES } from './all.generated';
 import type { WikiCategory, WikiLang, WikiPage, WikiText } from './types';
 
-export type WikiGroup = 'games' | 'studios' | 'science' | 'world' | 'glossary' | 'events';
-
-/** The six groups of the front page, in order, and the categories (first part of the address) of each. */
-export const WIKI_GROUPS: ReadonlyArray<{ id: WikiGroup; icon: string; categories: readonly WikiCategory[] }> = [
-    { id: 'games', icon: '🎮', categories: ['games'] },
-    { id: 'science', icon: '🔭', categories: ['space', 'life', 'chemistry'] },
-    { id: 'world', icon: '🦊', categories: ['world'] },
-    { id: 'glossary', icon: '📖', categories: ['glossary'] },
-    { id: 'events', icon: '🎉', categories: ['events'] },
-    { id: 'studios', icon: '🛠️', categories: ['studios'] },
-];
-
-export const WIKI_CATEGORIES: readonly WikiCategory[] = WIKI_GROUPS.flatMap((g) => g.categories);
+/** The eight sections of the library ("khoa"), in order: each is a category, the first part of the address. */
+export const WIKI_CATEGORIES: readonly WikiCategory[] = ['games', 'space', 'life', 'chemistry', 'world', 'events', 'studios', 'glossary'];
 export const isWikiCategory = (value: string): value is WikiCategory => (WIKI_CATEGORIES as readonly string[]).includes(value);
 
 /** The languages pages are written in; the ten others read the English one. */
@@ -46,12 +35,30 @@ export function wikiText(page: WikiPage, locale: LocaleCode): { lang: WikiLang; 
 /** The wiki page about one game, for its play page. */
 export const wikiOfGame = (gameId: string): WikiPage | undefined => WIKI.find((p) => p.category === 'games' && p.gameIds?.includes(gameId));
 
+/** Days since 1970 in Vietnam. */
+const dayNumber = (now: Date): number => Math.floor((now.getTime() + 7 * 3_600_000) / 86_400_000);
+
 /** "Từ trong ngày": one glossary page per day in Vietnam, the same for everybody. */
 export function wordOfDay(now: Date): WikiPage | undefined {
     const words = wikiIn('glossary').sort((a, b) => a.slug.localeCompare(b.slug));
-    const day = Math.floor((now.getTime() + 7 * 3_600_000) / 86_400_000);
-    return words[day % words.length];
+    return words[dayNumber(now) % words.length];
 }
+
+/**
+ * "Chip chọn hôm nay": a few books per day, each from another section, the same for everybody. The glossary has its
+ * own word of the day.
+ */
+export function dayPicks(now: Date, count: number): WikiPage[] {
+    const day = dayNumber(now);
+    const sections = WIKI_CATEGORIES.filter((c) => c !== 'glossary').map((c) => wikiIn(c).sort((a, b) => a.slug.localeCompare(b.slug))).filter((s) => s.length);
+    return Array.from({ length: Math.min(count, sections.length) }, (_, i) => {
+        const section = sections[(day + i) % sections.length];
+        return section[day % section.length];
+    });
+}
+
+/** About 200 words a minute, never less than one. */
+export const readingMinutes = (text: Pick<WikiText, 'body'>): number => Math.max(1, Math.round(text.body.split(/\s+/).filter(Boolean).length / 200));
 
 /** What to read next: the pages named by `related`, then others of the same category. */
 export function relatedWiki(page: WikiPage, count: number): WikiPage[] {

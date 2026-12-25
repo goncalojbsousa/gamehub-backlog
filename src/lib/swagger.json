@@ -3,7 +3,7 @@
   "info": {
     "title": "Game9K API",
     "version": "1.0.0",
-    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** Game9K has no API keys and no bearer tokens. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Games.** Every game is addressed by `playComboId`, its slug in the Game9K catalogue.",
+    "description": "Endpoints behind the Game9K website: game backlog, reviews and user profiles.\n\n**Authentication.** The website API has no API keys and no bearer tokens. The only exception is the read-only connector for Claude at `/api/mcp`, which is not described here: see `/connect/claude`. The browser holds an Auth.js session cookie (`authjs.session-token`), which same-origin `fetch()` calls send automatically. Endpoints marked with the padlock require that session; the security scheme is called `sessionCookie` and describes the cookie, not a header you paste in. Endpoints without a padlock are public and can be called by anyone.\n\n**Games.** Every game is addressed by `playComboId`, its slug in the Game9K catalogue.",
     "contact": {
       "name": "Game9K",
       "email": "admin@game9k.com"

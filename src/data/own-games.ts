@@ -64,7 +64,13 @@ export interface OwnGame extends PlayComboGame {
  * 'g9k-earth-pin' in 20270127020000_own_game_earth_pin (docs/nghiep-vu/106-chip-tha-ghim-trai-dat.md),
  * 'g9k-bridge-builder' in 20261223171500_own_game_bridge_builder (docs/nghiep-vu/112-chip-bac-cau.md),
  * 'g9k-orbit-launch' in 20261223153400_own_game_orbit_launch (docs/nghiep-vu/108-chip-phong-tau.md),
- * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md).
+ * 'g9k-time-train' in 20261223172000_own_game_time_train (docs/nghiep-vu/110-doan-tau-thoi-gian.md),
+ * 'g9k-chip-family-tree-18' in 20270129090000_own_game_chip_family_tree_18 (docs/nghiep-vu/119-chip-family-tree-18.md),
+ * 'g9k-rice-breeder' in 20270131090000_own_game_rice_breeder (docs/nghiep-vu/123-chip-lai-giong-lua.md),
+ * 'g9k-chip-spot-the-mistake' in 20270130090000_own_game_chip_spot_the_mistake (docs/nghiep-vu/121-chip-soi-cho-sai.md),
+ * 'g9k-chip-spine-disc' in 20270128100000_own_game_chip_spine_disc (docs/nghiep-vu/120-chip-tim-hieu-thoat-vi.md),
+ * 'g9k-chip-tallest-tower' in 20270129100000_own_game_chip_tallest_tower (docs/nghiep-vu/122-chip-chinh-phuc-thap-cao-nhat.md),
+ * 'g9k-chip-garden-design' in 20270201090000_own_game_chip_garden_design (docs/nghiep-vu/125-chip-thiet-ke-vuon.md).
  */
 export const ownGames: OwnGame[] = [
     {
@@ -501,6 +507,60 @@ export const ownGames: OwnGame[] = [
         searchEn: 'History timeline ordering puzzle, 2 player.',
         category: 'quiz',
     },
+    {
+        id: 'g9k-chip-family-tree-18',
+        title: 'Chip tập gọi tên gia phả 18 đời',
+        url: '/g/chip-family-tree-18/index.html',
+        image: '/g/covers/chip-family-tree-18.png',
+        description: 'Treo tên từng đời lên đúng đèn trên cây gia đình cùng Chip: từ cha mẹ, cụ, kị lên tới tị tổ, từ con, cháu, chắt xuống tới nhĩ tôn. Biết cả cách gọi ở miền Bắc và miền Nam. Sáu chặng, và một chuyến leo đủ 18 đời để lập kỷ lục.',
+        searchEn: 'Vietnamese family tree, kinship words, generations, memory game.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-rice-breeder',
+        title: 'Chip Lai Giống Lúa',
+        url: '/g/rice-breeder/index.html',
+        image: '/g/covers/rice-breeder.png',
+        description: 'Lai những giống lúa có thật để qua mùa ngập, mùa mặn và mùa hạn ở đồng bằng sông Cửu Long: chọn cây bố mẹ, xem DNA của tám cây con, gieo ba ruộng rồi đếm giạ lúa qua tám mùa.',
+        searchEn: 'Rice breeding strategy farm game.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-chip-spot-the-mistake',
+        title: 'Chip soi chỗ sai',
+        url: '/g/chip-spot-the-mistake/index.html',
+        image: '/g/covers/chip-spot-the-mistake.png',
+        description: 'Xoay mô hình 3D của mười loài có thật rồi chạm vào chỗ vẽ sai: nhện sáu chân, cá voi có mang, gà mọc răng. Đúng thì mô hình tự sửa và Chip kể vì sao, có ghi nguồn. Mỗi lượt sai một chỗ khác, mỗi ngày một đề chung.',
+        searchEn: 'Spot the mistake 3D animal anatomy puzzle, biology.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-chip-spine-disc',
+        title: 'Chip tìm hiểu Thoát Vị',
+        url: '/g/chip-spine-disc/index.html',
+        image: '/g/covers/chip-spine-disc.png',
+        description: 'Chăm đĩa đệm thắt lưng qua một ngày: ngồi học, gõ máy, bê thùng, đi ngủ. Chọn tư thế rồi xem đĩa đệm bị ép hay hút nước, ghi điểm khi lưng được nhẹ. Bốn nhân vật, một ngày dài đổi mỗi hôm, có màn ôn trước và sổ tay.',
+        searchEn: 'Human body health simulation: spine, intervertebral disc, posture, back care.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-chip-tallest-tower',
+        title: 'Chip chinh phục tháp cao nhất Thế Giới',
+        url: '/g/chip-tallest-tower/index.html',
+        image: '/g/covers/chip-tallest-tower.png',
+        description: 'Cùng Chip và đội kỹ sư xây tháp cao 828 m qua sáu chặng: khoan cọc, cân ba cánh, thử hầm gió, bơm bê tông lên cao, trộn đá lạnh ngày nóng và nâng chóp. Càng khéo thì tháp càng ít lắc, điểm càng cao. Kèm sổ kỹ sư có nguồn.',
+        searchEn: 'Skyscraper building engineering game, physics, wind tunnel.',
+        category: 'puzzle',
+    },
+    {
+        id: 'g9k-chip-garden-design',
+        title: 'Chip thiết kế vườn',
+        url: '/g/chip-garden-design/index.html',
+        image: '/g/covers/chip-garden-design.png',
+        description: 'Xếp 19 loài cây có thật ở Việt Nam lên năm mảnh đất, xem vườn bằng bản vẽ và cảnh 3D, rồi cho mùa mưa, mùa khô, mùa nóng đi qua. Cây đúng chỗ thì xanh, có bóng mát, có ong bướm. Mỗi ngày một mảnh đất chung cho mọi người.',
+        searchEn: 'Garden design sandbox building game, 3D, plants, simulation.',
+        category: 'puzzle',
+    },
 ];
 
 const OWN_IDS: ReadonlySet<string> = new Set(ownGames.map((g) => g.id));
@@ -559,4 +619,10 @@ export const OWN_GAME_SKILLS: Readonly<Record<string, readonly [string, string?]
     'g9k-bridge-builder': ['LOGIC', 'CREATIVITY'],
     'g9k-orbit-launch': ['LOGIC', 'MATH'],
     'g9k-time-train': ['LOGIC', 'MEMORY'],
+    'g9k-chip-family-tree-18': ['MEMORY', 'LOGIC'],
+    'g9k-rice-breeder': ['LOGIC', 'MATH'],
+    'g9k-chip-spot-the-mistake': ['LOGIC', 'MEMORY'],
+    'g9k-chip-spine-disc': ['LOGIC', 'MEMORY'],
+    'g9k-chip-tallest-tower': ['LOGIC', 'REFLEX'],
+    'g9k-chip-garden-design': ['LOGIC', 'CREATIVITY'],
 };

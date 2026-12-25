@@ -3,6 +3,7 @@ import { prisma } from '@/src/lib/prisma';
 import { checkGame } from '@/src/lib/studio/fetch-game';
 import { blockers } from '@/src/lib/studio/scan';
 import { MAX_WAITING, RESUBMIT_NO_NOTE, canResubmit, failedGates, parseQaGates, resubmitSchema, type SubmissionStatus } from '@/src/lib/studio/rules';
+import { parseMadeBy } from '@/src/lib/made-by/rules';
 import { readDeclaration } from '@/src/lib/studio/declaration';
 import { invalidInput, isOwnDomainUrl, ownHosts, requireStudioUser, signature, studioRole, waitingForQa } from '@/src/lib/studio/server';
 import { refuseBanned } from '@/src/lib/auth/active-user';
@@ -33,6 +34,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
         orientation: row.orientation,
         stage: row.stage,
         usesSdk: row.usesSdk,
+        madeBy: parseMadeBy(row.madeBy),
         status,
         reviewerNote: status === 'CHANGES' || status === 'REJECTED' ? row.reviewerNote : null,
         failedGates: status === 'CHANGES' || status === 'REJECTED' ? failedGates(parseQaGates(row.qaGates)) : [],

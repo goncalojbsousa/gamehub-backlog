@@ -20,6 +20,8 @@ import { Pill } from '@/src/components/studio-ui';
 import { ConfirmDialog } from '@/src/components/confirm-dialog';
 import { BUILD_TONE } from '@/src/components/studio-builds/tone';
 import { fill, useBuildsCopy } from '@/src/components/studio-builds/copy';
+import { MadeBySummary } from '@/src/components/made-by/made-by-fields';
+import type { MadeByParts } from '@/src/lib/made-by/rules';
 import { useStudioCopy } from '@/src/app/[lang]/studio/copy';
 
 const BuildFrame = dynamic(() => import('@/src/components/studio-builds/build-frame').then((m) => m.BuildFrame), { ssr: false });
@@ -33,6 +35,7 @@ interface BuildRow {
     imageUrl: string | null;
     orientation: string;
     usesSdk: boolean;
+    madeBy: MadeByParts | null;
     status: BuildStatus;
     qaGates: QaGates;
     ruleCodes: string[];
@@ -185,6 +188,9 @@ export function BuildsSection() {
                                 {r.liveAt && ` · ${fill(c.liveOn, { date: date(r.liveAt) })}`} · {t(`studio.orient.${r.orientation}` as TranslationKey)} · SDK {r.usesSdk ? '✓' : '—'}
                             </p>
                             <p className="mt-2 whitespace-pre-line break-words text-sm text-color_text">{r.changeNote ?? c.firstBuild}</p>
+                            <div className="mt-2">
+                                <MadeBySummary value={r.madeBy} />
+                            </div>
                             <dl className="mt-2 grid gap-1 text-sm">
                                 <div className="min-w-0">
                                     <dt className="inline font-semibold text-color_text">{c.adminNew}: </dt>

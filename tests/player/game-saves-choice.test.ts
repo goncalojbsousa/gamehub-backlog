@@ -192,6 +192,15 @@ test('light-city, earth-pin, music-hall, english-hunt: what is set aside, and th
     assert.match(page('light-city'), /round: LightCore\.ROUND, show: LightCore\.label/); assert.match(page('earth-pin'), /round: \['now'\], show: EarthCore\.label/); assert.match(page('music-hall'), /show: function/); assert.match(page('english-hunt'), /show: HuntCore\.label/);
 });
 
+test('orbit-launch: the flight being aimed is set aside, the stars stay, and the line says the next mission', () => {
+    const O = createRequire(import.meta.url)('../../public/g/orbit-launch/core.js'), levels: State[] = createRequire(import.meta.url)('../../public/g/orbit-launch/levels.js');
+    const best = Object.fromEntries(levels.slice(0, 2).map((l, i) => [l.id, { used: 20, stars: 3 - i }])), k = { v: 1, best, record: 9, now: { n: 2, deg: 40, power: 50 } };
+    assert.ok(O.check(k).now); assert.deepEqual(O.label(k), { level: 3, score: 5, done: false }, 'the stars in hand, not the record');
+    const { now: _, ...rest } = k; assert.deepEqual([O.check(rest).now, Object.keys(O.check(rest).best).length], [null, 2]);
+    assert.equal(O.label(null).done, true); assert.equal(O.label({ v: 1, now: { n: 0, deg: 40, power: 50 } }).done, false, 'a first flight not landed yet');
+    assert.deepEqual(O.label({ v: 1, best: Object.fromEntries(levels.map((l) => [l.id, { used: 20, stars: 1 }])) }), { level: levels.length, score: levels.length, done: true });
+});
+
 test('two saves within a second: the later one goes when that second is over, not a second after itself', async () => {
     const g = openGame(new IDBFactory()); await g.load();
     const times = () => g.sent.filter((m) => m.type === 'g9k:save').length;

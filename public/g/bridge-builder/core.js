@@ -219,6 +219,12 @@
     /** Đã đi được bao xa, cho G9K.save: tổng số sao. */
     function reached(state) { return Object.keys((state && state.lv) || {}).reduce(function (n, id) { return n + (state.lv[id].s | 0); }, 0); }
 
-    var api = { tidy: tidy, reached: reached, G: G, WHEEL: WHEEL, MATS: MATS, CARS: CARS, cost: costOf, parse: parse, write: write, same: same, over: over, longest: longest, open: open, check: check, Sim: Sim, run: run, grade: grade };
+    /** Dòng "Đang chơi dở": màn kế tiếp và số sao. Chưa đặt thanh nào, hoặc đã qua hết các màn thì thôi. Bản vẽ nằm trong từng màn và chỉ mở khi người chơi chọn màn, nên không có ván nào phải cất khi vào từ lời thách. */
+    function label(state, all) {
+        var lv = (state && state.lv) || {}, ids = Object.keys(lv), won = ids.filter(function (id) { return lv[id].s > 0; }).length;
+        return { level: Math.min(all, won + 1), score: reached(state), done: won === all || !ids.some(function (id) { return lv[id].s > 0 || lv[id].d; }) };
+    }
+
+    var api = { tidy: tidy, reached: reached, label: label, G: G, WHEEL: WHEEL, MATS: MATS, CARS: CARS, cost: costOf, parse: parse, write: write, same: same, over: over, longest: longest, open: open, check: check, Sim: Sim, run: run, grade: grade };
     if (typeof module === 'object' && module.exports) module.exports = api; else root.Bridge = api;
 })(typeof window === 'object' ? window : this);

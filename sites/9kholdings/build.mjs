@@ -4,7 +4,7 @@
  *   node sites/9kholdings/build.mjs            ghi mọi trang
  *   node sites/9kholdings/build.mjs --check    báo lỗi nếu trang cũ hơn build.mjs hay copy/
  *
- * Sửa chữ ở copy/<mã>.mjs, không sửa thẳng file .html. Trang không có JavaScript.
+ * Sửa chữ ở copy/<mã>.mjs, không sửa thẳng file .html. JavaScript duy nhất là assets/contact.js (hai form liên hệ); thiếu nó trang vẫn đủ, nút email thay cho form.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +14,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const TODO = '[chủ dự án điền]';
 
 // ── Chủ dự án điền ở đây ────────────────────────────────────────────────────
-/** Email nhận thư. Còn TODO thì Dockerfile từ chối đóng gói, nên ô trống không lên trang thật. */
-const EMAIL = { investors: TODO, reviewers: TODO };
+/** Email chung của trang, hiện khi không có JavaScript hoặc form gửi lỗi. Form tự gửi qua game9k.com (src/lib/holdings-contact/). Không ghi email cá nhân ở đây. */
+const EMAIL = { investors: 'admin@game9k.com', reviewers: 'admin@game9k.com' };
 /** Dòng pháp nhân ở chân trang (tên đầy đủ, bang đăng ký, địa chỉ). Pháp nhân ở Mỹ (chủ dự án, 23/12/2026); chờ tên chính xác. Để trống thì trang không hiện dòng này. */
 const LEGAL = { vi: '', en: '' };
 // ────────────────────────────────────────────────────────────────────────────
@@ -44,7 +44,20 @@ const brand = `<svg viewBox="246 0 212 112" aria-hidden="true">${badge}</svg>`;
 
 const mail = (to, subject, label, cls) => to === TODO
     ? `<a class="btn ${cls}" href="mailto:?subject=${encodeURIComponent(subject)}">${esc(label)}: ${TODO}</a>`
-    : `<a class="btn ${cls}" href="mailto:${esc(to)}?subject=${encodeURIComponent(subject)}">${esc(label)}</a>`;
+    : `<a class="btn ${cls}" href="mailto:${esc(to)}?subject=${encodeURIComponent(subject)}">${esc(label)}: <span dir="ltr">${esc(to)}</span></a>`;
+
+/** Nút email cho lúc không có JavaScript, và form ẩn mà contact.js bật lên. Độ dài khớp HOLDINGS_MAX, ô bẫy khớp HOLDINGS_TRAP (src/lib/holdings-contact/handle.ts). */
+const contact = (topic, to, subject, label, cls, f) => `<p class="btns">${mail(to, subject, label, cls)}</p>
+<form class="contact" data-topic="${topic}" ${['sending', 'done', 'check', 'fail'].map((k) => `data-${k}="${esc(f[k])}"`).join(' ')} aria-label="${esc(label)}" hidden>
+<h3>${esc(label)}</h3>
+<div class="row"><label>${esc(f.name)}<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>${esc(f.email)}<input name="email" type="email" autocomplete="email" maxlength="254" dir="ltr" required></label></div>
+<label>${esc(f.message)}<textarea name="message" rows="4" maxlength="4000" required></textarea></label>
+<input class="trap" name="g9k_leave_empty" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="small">${esc(f.privacy)}</p>
+<button class="btn ${cls}" type="submit">${esc(f.send)}</button>
+<p role="status"></p>
+</form>`;
 
 function page(lang) {
     const t = T[lang];
@@ -61,6 +74,8 @@ function page(lang) {
     const games = (g, cls) => `<ul class="games ${cls}">${GAMES.map(([k, slug], i) => [k, slug, t.games[i]]).filter((x) => x[0] === g).map(([, slug, name]) =>
         `<li><a href="${game9k}/play/g9k-${slug}"><img src="/assets/games/${slug}.webp" width="480" height="360" alt="" loading="lazy" decoding="async"><span>${esc(name)}</span></a></li>`).join('')}</ul>`;
     const ticks = (a) => `<ul class="ticks">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const cards = (a) => `<div class="state">${a.map(([h, li]) => `<section><h3>${esc(h)}</h3><ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+    const pairs = (a, [l, r]) => `<div class="pairs">${a.map(([p, q]) => `<div><h3><small>${esc(l)}</small>${esc(p)}</h3><p><small>${esc(r)}</small>${esc(q)}</p></div>`).join('')}</div>`;
     const counts = [69, 12, 7, 5];
     return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
@@ -87,7 +102,8 @@ ${Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${S
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script src="/assets/contact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -115,17 +131,23 @@ ${Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${S
 <div class="bar" aria-hidden="true">${counts.map((_, i) => `<i class="c${i + 1} w${i + 1}"></i>`).join('')}</div>
 <ul class="key">${counts.map((n, i) => `<li><i class="c${i + 1}"></i>${esc(t.bar[i])}<b>${n}</b></li>`).join('')}</ul>
 <p class="small">${esc(t.barNote)}</p></figure></section>
-<section class="band"><h2>${esc(t.advH)}</h2><p class="lead">${esc(t.advP)}</p>
+<section class="band invest" id="${inv}"><h2>${esc(t.invH)}</h2><p class="lead">${esc(t.invP)}</p>
+<div class="facts">${t.facts.map(([n, l], i) => [n, l, ...SOURCES[i]]).map(([n, l, s, h]) => `<div><b>${esc(n)}</b><p>${esc(l)}</p><a href="${h}" rel="noopener">${esc(s)}</a></div>`).join('')}</div><p class="small">${esc(t.factsNote)}</p></section>
+<section class="band"><h2>${esc(t.probH)}</h2>${pairs(t.prob, t.probL)}</section>
+<section class="band check"><h2>${esc(t.advH)}</h2><p class="lead">${esc(t.advP)}</p>
 <table><thead><tr>${t.cols.map((c, i) => i ? `<th scope="col"${i === 3 ? ' class="us"' : ''}>${esc(c)}</th>` : '<td></td>').join('')}</tr></thead>
 <tbody>${t.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c, i) => `<td data-l="${esc(t.cols[i + 1])}"${i === 2 ? ' class="us"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <p class="small">${esc(t.advNote)}</p></section>
-<section class="band invest" id="${inv}"><h2>${esc(t.invH)}</h2><p class="lead">${esc(t.invP)}</p>
-<div class="facts">${t.facts.map(([n, l], i) => [n, l, ...SOURCES[i]]).map(([n, l, s, h]) => `<div><b>${esc(n)}</b><p>${esc(l)}</p><a href="${h}" rel="noopener">${esc(s)}</a></div>`).join('')}</div><p class="small">${esc(t.factsNote)}</p>
-<div class="state">${t.state.map(([h, a]) => `<section><h3>${esc(h)}</h3><ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
-<p class="btns">${mail(EMAIL.investors, t.invSub, t.invBtn, 'white')}</p></section>
+<section class="band"><h2>${esc(t.bizH)}</h2><p class="lead">${esc(t.bizP)}</p>${cards(t.biz)}</section>
+<section class="band invest"><h2>${esc(t.mapH)}</h2><p class="lead"><strong>${esc(t.mapP)}</strong></p>${cards(t.state)}
+<p class="btns"><a class="btn ghost" href="${game9k}/roadmap">${esc(t.mapLink)}</a></p></section>
+<section class="band"><h2>${esc(t.riskH)}</h2><p class="lead">${esc(t.riskP)}</p>
+<dl class="risks">${t.risks.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>
+<section class="band two check"><h2>${esc(t.ruleH)}</h2><div class="card">${ticks(t.rules)}</div></section>
+<section class="band invest ask">${contact('investor', EMAIL.investors, t.invSub, t.invBtn, 'white', t.form)}<p class="small">${esc(t.offer)}</p></section>
 <section class="band two"><div><h2>${esc(t.chipH)}</h2><p class="lead">${esc(t.chipP)}</p></div><img class="pic" src="/assets/chip-in-ship.svg" width="400" height="400" alt="Chip, 9KShip" loading="lazy"></section>
 <section class="band two check" id="${st}"><div><h2>${esc(t.stH)}</h2><p class="lead">${esc(t.stP)}</p></div><div class="card">${ticks(t.st)}<p class="btns"><a class="btn blue" href="${game9k}/studio/submit">${esc(t.stBtn)}</a></p></div></section>
-<section class="band two phd" id="${ph}"><div><h2>${esc(t.phH)}</h2><p class="lead">${esc(t.phP)}</p>${ticks(t.ph)}<p class="btns">${mail(EMAIL.reviewers, t.phSub, t.phBtn, 'blue')}</p></div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
+<section class="band two phd" id="${ph}"><div><h2>${esc(t.phH)}</h2><p class="lead">${esc(t.phP)}</p>${ticks(t.ph)}${contact('reviewer', EMAIL.reviewers, t.phSub, t.phBtn, 'blue', t.form)}</div><img class="pic" src="/assets/chip-think.svg" width="400" height="400" alt="" loading="lazy"></section>
 </main>
 <footer class="band"><p><strong>${esc(t.foot)}</strong></p>${legal ? `<p>${esc(legal)}</p>` : ''}
 <ul>${t.links.map((l, i) => `<li><a href="${footLinks[i]}">${esc(l)}</a></li>`).join('')}</ul><ul aria-label="${esc(t.langs)}">${langLinks}</ul><p>© 2026 9K Holdings. ${esc(t.footNote)}</p></footer>

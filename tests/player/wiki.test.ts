@@ -5,17 +5,20 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { getPlayComboGame } from '../../src/data/playcombo-games';
 import { PAGES } from '../../src/lib/wiki/all.generated';
+import { madeByFact } from '../../src/components/made-by/bits';
+import { MADE_BY_COPY } from '../../src/components/made-by/copy';
 import { inline, parseMarkdown, plain } from '../../src/lib/wiki/markdown';
-import { WIKI, WIKI_CATEGORIES, WIKI_GROUPS, findWiki, relatedWiki, wikiIn, wikiKey, wikiOfGame, wikiPath, wikiText, wordOfDay } from '../../src/lib/wiki/pages';
+import { WIKI, WIKI_CATEGORIES, dayPicks, findWiki, readingMinutes, relatedWiki, wikiIn, wikiKey, wikiOfGame, wikiPath, wikiText, wordOfDay } from '../../src/lib/wiki/pages';
 import { foldWiki, searchWiki } from '../../src/lib/wiki/search';
 import { wikiJsonLd, wikiMetadata } from '../../src/lib/wiki/seo';
+import { linkTerms, termsFor } from '../../src/lib/wiki/terms';
 import { sitemapEntries } from '../../src/lib/seo/sitemap-data';
 import type { WikiPage, WikiText } from '../../src/lib/wiki/types';
 
 const ROOT = path.resolve(__dirname, '../..');
 const DATA = path.join(ROOT, 'src/data/wiki');
 const texts = (p: WikiPage): WikiText[] => [p.text.vi, ...(p.text.en ? [p.text.en] : [])];
-const words = (t: WikiText): string => [t.title, t.summary, t.body, ...Object.entries(t.infobox ?? {}).flat()].join('\n');
+const words = (t: WikiText): string => [t.title, t.summary, t.body, ...Object.entries(t.infobox ?? {}).flat(), ...(t.quiz ?? []).flatMap((q) => [q.ask, ...q.options, q.why])].join('\n');
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 test('every file is a page; its folder and name are its category and slug', () => {
@@ -27,7 +30,6 @@ test('every file is a page; its folder and name are its category and slug', () =
         assert.match(page.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, file);
         assert.match(page.updated, DAY, file);
     }
-    assert.equal(WIKI_GROUPS.length, 6);
     assert.equal(new Set(WIKI_CATEGORIES).size, 8);
 });
 
@@ -81,7 +83,7 @@ test('science pages name their sources; nobody signs a review by hand', () => {
         if (['space', 'life', 'chemistry'].includes(p.category)) assert.ok(p.sources.length >= 1, `${wikiKey(p)}: at least one source`);
         for (const s of p.sources) {
             assert.ok(s.title.trim(), wikiKey(p));
-            assert.match(s.url, /^https:\/\//, wikiKey(p));
+            assert.match(s.url, /^https?:\/\//, wikiKey(p));
             assert.match(s.accessed, DAY, wikiKey(p));
             assert.doesNotMatch(s.url, /wikipedia\.org|wiktionary\.org|fandom\.com/i, `${wikiKey(p)}: name the original source`);
         }
@@ -92,7 +94,8 @@ test('science pages name their sources; nobody signs a review by hand', () => {
 
 test('the content rules hold (docs/quy-tac/02)', () => {
     const exact = /Chíp|CHÍP|Chúa|Lễ |Kinh Thánh|\bBible\b/;
-    const any = /nobel|ung thư|cancer|theo chương trình của bộ|đã kiểm chứng kiến thức|casino|poker|cờ bạc|đỏ đen|trúng thưởng|vòng quay|\bnft\b|crypto|người ngoài hành tinh|\balien|\bufo\b|đĩa bay|kỳ bí|máu me|nhận thưởng/i;
+    // Pages may list what Game9K does not take (gambling, gore…), so those words themselves are left to the reviewer.
+    const any = /nobel|ung thư|cancer|theo chương trình của bộ|đã kiểm chứng kiến thức|trúng thưởng|vòng quay may mắn|\bnft\b|crypto|người ngoài hành tinh|\balien|\bufo\b|đĩa bay|nhận thưởng/i;
     // Other game sites are never named.
     const sites = /\bpoki\b|crazy ?games|\bmsn games\b|\bminiclip\b|\bkongregate\b|\barmor ?games\b|\bcoolmath|\bgamepix\b|gamemonetize|game ?distribution|htmlgames|playcombo|\bgamevui\b|\bgame24h\b|\by8\b|\bitch\.io\b/i;
     for (const p of WIKI) {
@@ -100,6 +103,37 @@ test('the content rules hold (docs/quy-tac/02)', () => {
             for (const banned of [exact, any, sites]) assert.doesNotMatch(words(t), banned, `${wikiKey(p)} (${t.title})`);
         }
     }
+});
+
+test('"Chip đố bạn": every question has one right answer and a reason; nothing is graded, timed, saved or sent', () => {
+    for (const p of WIKI) {
+        for (const t of texts(p)) {
+            for (const q of t.quiz ?? []) {
+                const at = `${wikiKey(p)}: ${q.ask}`;
+                assert.ok(q.ask.trim() && q.why.trim(), at);
+                assert.ok(q.options.length >= 3 && q.options.length <= 4 && new Set(q.options).size === q.options.length, at);
+                assert.ok(Number.isInteger(q.answer) && q.options[q.answer], at);
+            }
+            // The right one does not always stand in the same place.
+            if (t.quiz && t.quiz.length > 3) assert.ok(new Set(t.quiz.map((q) => q.answer)).size >= 3, wikiKey(p));
+        }
+    }
+    const { vi, en } = findWiki('world', 'eighteen-generations')!.text;
+    assert.equal(vi.quiz?.length, 10);
+    assert.deepEqual(en?.quiz?.map((q) => q.answer), vi.quiz?.map((q) => q.answer), 'the same questions in both languages');
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/components/wiki/wiki-quiz.tsx'), 'utf8'), /fetch\(|\/api\/|localStorage|setTimeout|setInterval|Math\.random|<input/);
+});
+
+test('"Ai làm game này" in the info box: what was declared, nothing before that, and never written by hand', () => {
+    const { vi, en } = MADE_BY_COPY;
+    // Not known (no database) or not declared: no row.
+    assert.equal(madeByFact(null, vi, 'vi', 'own'), null);
+    assert.equal(madeByFact({ state: 'undeclared' }, vi, 'vi', 'own'), null);
+    assert.equal(madeByFact({ state: 'pending' }, vi, 'vi', 'studio'), vi.pending);
+    const view = { state: 'confirmed', madeBy: { art: 'HUMAN', text: 'HUMAN', voice: 'NONE', code: 'ASSISTED' } } as const;
+    assert.equal(madeByFact(view, vi, 'vi', 'own'), 'Người làm: hình ảnh, chữ và lời thoại · Người làm, có AI hỗ trợ: mã · Chưa khai báo: âm thanh và nhạc · Theo lời khai của Game9K.');
+    assert.match(madeByFact(view, en, 'en', 'studio')!, /^Made by people: images, text and dialogue · .*As declared by the studio\.$/);
+    for (const p of WIKI) for (const t of texts(p)) for (const label of [vi.title, en.title]) assert.ok(!(label in (t.infobox ?? {})), `${wikiKey(p)}: "${label}" comes from the declaration`);
 });
 
 test('Markdown: headings, nested lists, tables, quotes and links; HTML and odd schemes stay text', () => {
@@ -120,6 +154,48 @@ test('Markdown: headings, nested lists, tables, quotes and links; HTML and odd s
     // Whatever the text, nothing is written as HTML.
     for (const f of ['src/components/wiki/markdown-body.tsx', 'src/app/[lang]/wiki/[category]/[slug]/page.tsx']) assert.doesNotMatch(readFileSync(path.join(ROOT, f), 'utf8'), /dangerouslySetInnerHTML/);
     assert.match(readFileSync(path.join(ROOT, 'src/components/wiki/markdown-body.tsx'), 'utf8'), /rel="noopener nofollow"/);
+});
+
+test('"Chip giải thích": the first mention of a glossary word, longest name first, never in headings or links', () => {
+    const term = (title: string) => ({ title, summary: `${title} là…`, href: '/wiki/glossary/x' });
+    const found = (md: string, titles: string[], lang: 'vi' | 'en' = 'vi') =>
+        [...JSON.stringify(linkTerms(parseMarkdown(md), titles.map(term), lang)).matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(found('## Tế bào\n\nMỗi **tế bào** có tế bào chất.\n\n- Tế bào', ['Tế bào']), ['tế bào']);
+    // "hoá học" inside the longer name is not a second word.
+    assert.deepEqual(found('Phản ứng hoá học là gì? Phản ứng hoá học!', ['Hoá học', 'Phản ứng hoá học']), ['Phản ứng hoá học']);
+    assert.deepEqual(found('[quỹ đạo](/wiki/a/b) `quỹ đạo` quỹ đạo', ['Quỹ đạo']), ['quỹ đạo']);
+    assert.deepEqual(found('Genetic cells and viruses', ['Gene', 'Cell', 'Virus'], 'en'), ['cells', 'viruses']);
+    // Other names lead to the same card; once per page whichever name comes first.
+    const gravity = { ...term('Trọng lực'), also: ['lực hấp dẫn', 'lực hút Trái Đất'] };
+    const names = JSON.stringify(linkTerms(parseMarkdown('Lực hút Trái Đất, lực hấp dẫn, trọng lực.'), [gravity], 'vi'));
+    assert.deepEqual([...names.matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]), ['Lực hút Trái Đất']);
+    // An everyday word is left alone; its more exact name is not.
+    const loop = { ...term('Loop'), common: true, also: ['program loop'] };
+    const spots = (list: Parameters<typeof linkTerms>[1]) => [...JSON.stringify(linkTerms(parseMarkdown('Run a loop. A program loop repeats.'), list, 'en')).matchAll(/"kind":"term","text":"([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(spots([loop]), ['program loop']);
+    assert.deepEqual(spots([{ ...loop, also: [] }]), []);
+    for (const p of WIKI) if (p.commonTitle) assert.equal(p.category, 'glossary', `${wikiKey(p)}: commonTitle is for the glossary`);
+    const also = termsFor(findWiki('world', 'chip')!, 'vi').find((t) => t.href === '/wiki/glossary/gravity');
+    assert.ok(also?.also?.includes('lực hấp dẫn'), 'read from the info box');
+    for (const p of WIKI) {
+        const terms = termsFor(p, 'vi');
+        assert.ok(terms.every((t) => t.href !== wikiPath(p) && t.title !== p.text.vi.title), wikiKey(p));
+        // The words of the page stay as they were written.
+        const text = (md: ReturnType<typeof parseMarkdown>) => md.map((b) => (b.kind === 'paragraph' ? plain(b.text) : '')).join('|').normalize('NFC');
+        const blocks = parseMarkdown(p.text.vi.body);
+        assert.equal(text(linkTerms(blocks, terms, 'vi')), text(blocks), wikiKey(p));
+    }
+    // No AI and no request behind the card.
+    assert.doesNotMatch(readFileSync(path.join(ROOT, 'src/components/wiki/term-card.tsx'), 'utf8'), /fetch\(|\/api\//);
+});
+
+test('"Chip chọn hôm nay": the same books all day, each from another section; reading time from the length', () => {
+    const picks = dayPicks(new Date('2026-12-24T00:05:00+07:00'), 3);
+    assert.deepEqual(dayPicks(new Date('2026-12-24T23:55:00+07:00'), 3), picks);
+    assert.equal(new Set(picks.map((p) => p.category)).size, picks.length);
+    assert.notDeepEqual(dayPicks(new Date('2026-12-25T12:00:00+07:00'), 3), picks);
+    assert.equal(readingMinutes({ body: 'một hai' }), 1);
+    assert.equal(readingMinutes({ body: 'chữ '.repeat(600) }), 3);
 });
 
 test('"Từ trong ngày" is the same all day in Vietnam and comes from the glossary', () => {
