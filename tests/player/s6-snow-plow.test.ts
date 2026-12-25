@@ -40,7 +40,7 @@ test('the page loads only files from this site, in order: g9k.js, three.js, the 
     }
 });
 
-test('no server, AI or tracking code came along; the only storage is the nickname', () => {
+test('no server, AI or tracking code came along; the only storage is the nickname and the picture quality step', () => {
     for (const f of FILES) {
         const text = read(f);
         for (const banned of [/WebSocket/, /XMLHttpRequest/, /sendBeacon/, /EventSource/, /sessionStorage/, /gemini|genai/i, /\/src\/qr\.ts/, /mp-modal/i]) {
@@ -49,10 +49,10 @@ test('no server, AI or tracking code came along; the only storage is the nicknam
     }
     const js = read('public/g/snow-plow.js');
     // S11: same-origin reads only: may this player use online rooms (adults, owner 20/12/2026)
-    // and is the player in a friend group? One stored value (their nickname).
+    // and is the player in a friend group? Two stored values: their nickname, and how far the picture quality was lowered on this device.
     assert.deepEqual([...js.matchAll(/\bfetch\s*\(\s*'([^']+)'/g)].map((m) => m[1]), ['/api/coop/allowed', '/api/friends']);
     assert.equal(js.match(/\bfetch\s*\(/g)?.length, 2);
-    assert.deepEqual([...new Set([...js.matchAll(/localStorage\.(?:get|set)Item\((\w+)/g)].map((m) => m[1]))], ['COOP_NAME_KEY']);
+    assert.deepEqual([...new Set([...js.matchAll(/localStorage\.(?:get|set)Item\((\w+)/g)].map((m) => m[1]))], ['COOP_NAME_KEY', 'STEP_KEY']);
 });
 
 test('S11 · playing together loads on demand and talks only to the Supabase project in realtime-config.js', () => {
@@ -112,6 +112,39 @@ test('the game reports each round and its score to Game9K', () => {
     assert.match(js, /const QUALITY = /);
     assert.match(js, /function degradeOnce\(\)/);
     assert.match(js, /webglcontextlost/);
+});
+
+test('phones get their own light tier, no frosted glass, and at most 60 frames a second', () => {
+    const js = read('public/g/snow-plow.js');
+    assert.match(js, /phone: \{ tufts: 45000, tuftSeg: \[6, 4\], flakes: \d+, maxDpr: 1\.25, antialias: false \}/);
+    // The snow texture stays off on phones; the first step down swaps every tuft for one with fewer faces.
+    assert.match(js, /const SNOW_TEX_TIER = QUALITY\.tier === 'high' \|\| QUALITY\.tier === 'mid';/);
+    assert.match(js, /else if \(!snowTuftsReduced\) \{\s*reduceTuftGeometry\(\);/);
+    // Measured from the countdown, remembered for the next visit, never raised again on a phone.
+    assert.match(js, /matchState !== 'PLAYING' && matchState !== 'COUNTDOWN'/);
+    assert.match(js, /fps < \(perf\.step < 2 \? 50 : 40\)/);
+    assert.match(js, /localStorage\.setItem\(STEP_KEY/);
+    assert.match(js, /fps > 57 && !QUALITY\.phone/);
+    // Only the changed part of the snow goes to the graphics card.
+    assert.match(js, /range\.count = snowDirtyHi - snowDirtyLo \+ 1;/);
+    assert.equal([...js.matchAll(/snowHeightAttr\.needsUpdate = true/g)].length, 1, 'only flushSnowHeights uploads');
+    assert.match(js, /if \(orderKey !== leaderboardOrderKey\)/);
+    const css = read('public/g/snow-plow.css');
+    const touch = css.slice(css.indexOf('Máy cảm ứng: bỏ kính mờ'));
+    assert.match(touch, /@media \(pointer: coarse\) \{[\s\S]*\* \{\s*backdrop-filter: none !important;/);
+});
+
+test('the frame cap keeps every frame at 60 Hz and lands near 60 on 90 and 120 Hz screens', () => {
+    const js = read('public/g/snow-plow.js');
+    const m = js.match(/const FRAME_STEP_MS = (1000 \/ \d+);/);
+    const skip = js.match(/if \((now < nextFrameAt - \d+)\) \{\s*scheduleNextFrame\(\);/);
+    const next = js.match(/nextFrameAt = (Math\.max\(nextFrameAt, now - FRAME_STEP_MS\) \+ FRAME_STEP_MS);/);
+    assert.ok(m && skip && next);
+    const run = new Function('hz', `const FRAME_STEP_MS = ${m[1]}; let nextFrameAt = 0, drawn = 0;
+        for (let k = 0; k < hz * 10; k++) { const now = (k * 1000) / hz; if (${skip[1]}) continue; nextFrameAt = ${next[1]}; drawn++; }
+        return drawn / 10;`) as (hz: number) => number;
+    assert.equal(run(60), 60);
+    for (const hz of [90, 120]) assert.ok(run(hz) >= 58 && run(hz) <= 62, `${hz} Hz: ${run(hz)}`);
 });
 
 test('the own-games entry is valid and has skills', () => {

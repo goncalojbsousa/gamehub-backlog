@@ -57,6 +57,8 @@ interface HomePageProps {
   education?: Array<PlayComboGame & { subject: EduSubject }>;
   /** Docs 70, 73 · The game jam card, drawn on the server; nothing when no jam is on. */
   jamCard?: ReactNode;
+  /** Four promises true of every game, drawn on the server (owner, 24/12/2026). */
+  trustRow?: ReactNode;
 }
 
 /**
@@ -73,7 +75,7 @@ interface HomePageProps {
  * The page is prebuilt, so the visitor gets playable cards at once. Anything
  * that fails to load is left out rather than reported.
  */
-export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [], education = [], jamCard = null }: HomePageProps) {
+export default function HomePage({ shelves, lobby, categories, seasonPicks, today, verifiedSlugs = [], verifiedGames = [], education = [], jamCard = null, trustRow = null }: HomePageProps) {
   const { t } = useLanguage();
   // S11 · "Game Noel nổi bật": from the server's day, so the big tile is in the prebuilt HTML.
   const season = seasonFeature(today);
@@ -130,6 +132,8 @@ export default function HomePage({ shelves, lobby, categories, seasonPicks, toda
           {lobby.pick ? <FeaturedMosaic pick={lobby.pick} games={lobby.featured} today={today} season={mosaicSeason} /> : null}
           {/* Chip's snow plow over the tiles above: a tiny starter; the show loads later, when idle, at most once a day. */}
           {lobby.pick ? <SnowPlowLoader /> : null}
+          {/* Under the first games, still on the first screen: no game tile moves down for it. */}
+          {trustRow}
           {/* A tapped game wiggles and the phone buzzes lightly; the game opens at once. */}
           <TapFeel />
           {/* S5 · N1: "Nhóm của bạn", only for a signed-in player with a group;

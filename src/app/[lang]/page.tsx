@@ -14,6 +14,7 @@ import { educationGames } from "@/src/lib/shelves/education";
 import { verifiedRow } from "@/src/lib/shelves/verified";
 import { metadataFor, seoMetadata } from "@/src/lib/seo/meta";
 import { HomeJamCard } from "@/src/components/jams/home-jam-card";
+import { TrustRow } from "@/src/components/home/trust-row";
 import { langParam } from "@/src/lib/seo/meta";
 import { jsonLdText, organizationJsonLd, websiteJsonLd } from "@/src/lib/seo/jsonld";
 
@@ -74,6 +75,7 @@ export default async function Home({ params }: { params: Promise<{ lang?: string
       seasonPicks={seasonPicks}
       today={today}
       jamCard={<HomeJamCard locale={locale} />}
+      trustRow={<TrustRow locale={locale} />}
       verifiedSlugs={verified}
       verifiedGames={verifiedGames}
       education={onHome(education)}

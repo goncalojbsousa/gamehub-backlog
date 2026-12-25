@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "notes": [
+  {
+   "id": "tip-rows",
+   "kind": "tip",
+   "title": {
+    "vi": "Nhìn lần lượt từng lối đi",
+    "en": "Follow one path at a time"
+   },
+   "text": {
+    "vi": "Đi mắt theo từng lối, từ trái sang phải rồi xuống lối dưới. Cách này đỡ sót hơn nhìn khắp nơi cùng lúc.",
+    "en": "Move your eyes along one path, left to right, then drop to the next. You miss less than when you look everywhere at once."
+   }
+  },
+  {
+   "id": "tip-ears",
+   "kind": "tip",
+   "title": {
+    "vi": "Tìm chóp tai nâu",
+    "en": "Look for brown ear tips"
+   },
+   "text": {
+    "vi": "Chip hay hé tai và một nửa mặt sau biển báo, quầy kem hay lưng người khác. Tai Chip màu cam, chóp nâu.",
+    "en": "Chip often shows just the ears and half a face behind a sign, a cart or someone’s back. The ears are orange with brown tips."
+   }
+  },
+  {
+   "id": "tip-orange",
+   "kind": "tip",
+   "title": {
+    "vi": "Màu cam chưa chắc là Chip",
+    "en": "Orange is not always Chip"
+   },
+   "text": {
+    "vi": "Áo mưa, bóng bay và ô cũng màu cam. Nhìn thêm khăn xanh và đuôi trắng ở chóp.",
+    "en": "Raincoats, balloons and sunshades are orange too. Check for the blue scarf and the white tail tip."
+   }
+  },
+  {
+   "id": "giraffe",
+   "kind": "found",
+   "title": {
+    "vi": "Cổ dài mà chỉ có bảy đốt",
+    "en": "A long neck with just seven bones"
+   },
+   "text": {
+    "vi": "Cổ hươu cao cổ có bảy đốt sống, bằng số đốt cổ của bạn. Mỗi đốt của nó dài khoảng 25 cm.",
+    "en": "A giraffe has seven neck bones, the same number as you. Each of its bones is about 25 cm long."
+   }
+  },
+  {
+   "id": "zebra",
+   "kind": "found",
+   "title": {
+    "vi": "Không con nào vằn giống con nào",
+    "en": "No two sets of stripes match"
+   },
+   "text": {
+    "vi": "Mỗi con ngựa vằn có kiểu sọc riêng, như dấu vân tay của người. Nhìn sọc là nhận ra từng con.",
+    "en": "Every zebra has its own stripe pattern, much like a fingerprint. The stripes can be used to tell animals apart."
+   }
+  },
+  {
+   "id": "elephant",
+   "kind": "found",
+   "title": {
+    "vi": "Đôi tai là chiếc quạt",
+    "en": "Ears that work as fans"
+   },
+   "text": {
+    "vi": "Trời nóng, voi phe phẩy tai để máu trong tai nguội bớt. Máu mát chảy về làm dịu cả cơ thể.",
+    "en": "On hot days an elephant flaps its ears to cool the blood inside them. The cooler blood then flows back through the body."
+   }
+  },
+  {
+   "id": "lion",
+   "kind": "found",
+   "title": {
+    "vi": "Mấy chị em ở cùng một đàn",
+    "en": "Sisters who stay together"
+   },
+   "text": {
+    "vi": "Sư tử cái trong đàn thường là họ hàng và phần lớn ở lại đàn của mẹ. Sư tử đực lớn lên thì rời đi.",
+    "en": "The females of a pride are usually related, and most stay in their mother’s pride. Young males leave when they grow up."
+   }
+  },
+  {
+   "id": "hippo",
+   "kind": "found",
+   "title": {
+    "vi": "Ngày ở nước, đêm lên bờ",
+    "en": "Water by day, grass by night"
+   },
+   "text": {
+    "vi": "Hà mã ngâm mình cả ngày để da không bị khô. Trời tối, nó lên bờ gặm cỏ vài tiếng rồi quay về.",
+    "en": "Hippos stay in the water by day so they do not dry out. After dark they walk ashore, graze for hours and come back."
+   }
+  },
+  {
+   "id": "flamingo",
+   "kind": "found",
+   "title": {
+    "vi": "Hồng nhờ thức ăn",
+    "en": "Pink because of dinner"
+   },
+   "text": {
+    "vi": "Hồng hạc con có lông xám. Sắc tố trong tảo và tôm nhỏ nó ăn làm lông hồng dần lên.",
+    "en": "Flamingo chicks are grey. Pigments in the algae and tiny shrimps they eat slowly turn the feathers pink."
+   }
+  },
+  {
+   "id": "panda",
+   "kind": "found",
+   "title": {
+    "vi": "Có thêm một “ngón cái”",
+    "en": "An extra “thumb”"
+   },
+   "text": {
+    "vi": "Một xương cổ tay của gấu trúc to ra, dùng như ngón cái. Nhờ vậy nó cầm chắc thân tre khi ăn.",
+    "en": "One wrist bone of the giant panda is enlarged and works like a thumb. It helps the panda hold bamboo while eating."
+   }
+  },
+  {
+   "id": "tiger",
+   "kind": "found",
+   "title": {
+    "vi": "Mèo lớn thích bơi",
+    "en": "A big cat that likes to swim"
+   },
+   "text": {
+    "vi": "Hổ bơi giỏi và hay xuống nước. Sọc của mỗi con một khác, nên nhà khoa học nhìn sọc để nhận ra từng con.",
+    "en": "Tigers swim well and often go into the water. Each one has different stripes, so scientists can tell them apart."
+   }
+  },
+  {
+   "id": "macaque",
+   "kind": "found",
+   "title": {
+    "vi": "Má có túi đựng đồ ăn",
+    "en": "Cheeks with pockets"
+   },
+   "text": {
+    "vi": "Khỉ vàng nhét thức ăn vào túi má rồi mới đi chỗ khác nhai. Loài này sống ở nhiều nước châu Á, có cả Việt Nam.",
+    "en": "Rhesus macaques stuff food into cheek pouches, then move away to eat it. They live in many Asian countries, including Vietnam."
+   }
+  },
+  {
+   "id": "redpanda",
+   "kind": "found",
+   "title": {
+    "vi": "Không phải gấu, cũng không phải cáo",
+    "en": "Not a bear, not a fox"
+   },
+   "text": {
+    "vi": "Gấu trúc đỏ là loài duy nhất còn lại của họ nhà mình. Trời lạnh, nó quấn chiếc đuôi dày quanh người như khăn.",
+    "en": "The red panda is the only living member of its own family. In the cold it wraps its thick tail around itself like a scarf."
+   }
+  },
+  {
+   "id": "polarbear",
+   "kind": "found",
+   "title": {
+    "vi": "Lông trắng, da đen",
+    "en": "White coat, black skin"
+   },
+   "text": {
+    "vi": "Từng sợi lông của gấu trắng trong suốt, ánh sáng tán xạ nên trông trắng. Dưới lớp lông là da màu đen.",
+    "en": "Each polar bear hair is clear; it looks white because it scatters light. Under the fur, the skin is black."
+   }
+  },
+  {
+   "id": "reindeer",
+   "kind": "found",
+   "title": {
+    "vi": "Con cái cũng có gạc",
+    "en": "Females have antlers too"
+   },
+   "text": {
+    "vi": "Trong họ Hươu nai, chỉ tuần lộc có gạc ở cả con đực lẫn con cái. Gạc con đực to và nhiều nhánh hơn.",
+    "en": "Reindeer are the only deer in which both males and females grow antlers. The male’s are larger, with more branches."
+   }
+  },
+  {
+   "id": "ringedseal",
+   "kind": "found",
+   "title": {
+    "vi": "Giữ lỗ thở bằng móng",
+    "en": "Claws that keep a hole open"
+   },
+   "text": {
+    "vi": "Mùa đông, hải cẩu đeo vòng cào băng bằng móng chân trước để lỗ thở không đóng lại.",
+    "en": "In winter, ringed seals scratch the ice with the claws of their front flippers so their breathing holes stay open."
+   }
+  },
+  {
+   "id": "arcticfox",
+   "kind": "found",
+   "title": {
+    "vi": "Đổi áo theo mùa",
+    "en": "A coat for each season"
+   },
+   "text": {
+    "vi": "Mùa đông, phần lớn cáo Bắc Cực có lông trắng, lẫn vào tuyết. Mùa hè, lông chuyển sang nâu xám như mặt đất.",
+    "en": "In winter most Arctic foxes are white and blend into the snow. In summer the coat turns brown-grey, like the ground."
+   }
+  },
+  {
+   "id": "emperor",
+   "kind": "found",
+   "title": {
+    "vi": "Bố ấp trứng trên bàn chân",
+    "en": "Dad keeps the egg on his feet"
+   },
+   "text": {
+    "vi": "Chim bố giữ trứng trên bàn chân, dưới một nếp da bụng ấm, khoảng hai tháng giữa mùa đông. Suốt lúc đó nó không ăn.",
+    "en": "The father holds the egg on his feet under a warm fold of skin for about two months of winter. He does not eat in that time."
+   }
+  },
+  {
+   "id": "adelie",
+   "kind": "found",
+   "title": {
+    "vi": "Xây tổ bằng đá cuội",
+    "en": "A nest made of pebbles"
+   },
+   "text": {
+    "vi": "Chim cánh cụt Adélie nhặt từng viên đá nhỏ để xếp tổ. Tổ cao giúp trứng không bị nước tuyết tan làm ướt.",
+    "en": "Adélie penguins collect small stones for their nests. A raised nest keeps the eggs away from melting snow."
+   }
+  },
+  {
+   "id": "weddell",
+   "kind": "found",
+   "title": {
+    "vi": "Mài băng bằng răng",
+    "en": "Teeth against the ice"
+   },
+   "text": {
+    "vi": "Hải cẩu Weddell dùng răng cạo lớp băng mới để giữ lỗ thở qua mùa đông. Vì vậy răng nó mòn dần.",
+    "en": "Weddell seals scrape new ice with their teeth to keep breathing holes open all winter. This slowly wears the teeth down."
+   }
+  },
+  {
+   "id": "macaw",
+   "kind": "found",
+   "title": {
+    "vi": "Mỏ mở được hạt cứng",
+    "en": "A beak for the hardest nuts"
+   },
+   "text": {
+    "vi": "Mỏ khoẻ của vẹt đỏ tách được cả những hạt rất cứng. Loài này sống từ nam Mexico tới lưu vực Amazon.",
+    "en": "A scarlet macaw’s powerful beak can open very tough nuts. The species lives from southern Mexico to the Amazon basin."
+   }
+  },
+  {
+   "id": "capybara",
+   "kind": "found",
+   "title": {
+    "vi": "Loài gặm nhấm lớn nhất",
+    "en": "The largest rodent of all"
+   },
+   "text": {
+    "vi": "Chuột lang nước là loài gặm nhấm lớn nhất còn sống. Chân có màng một phần nên nó bơi rất giỏi.",
+    "en": "The capybara is the largest living rodent. Its partly webbed feet make it a strong swimmer."
+   }
+  },
+  {
+   "id": "sloth",
+   "kind": "found",
+   "title": {
+    "vi": "Quay đầu gần hết một vòng",
+    "en": "A head that turns and turns"
+   },
+   "text": {
+    "vi": "Phần lớn loài thú có bảy đốt sống cổ, lười ba ngón có nhiều hơn. Nhờ vậy nó quay đầu được khoảng 270 độ.",
+    "en": "Most mammals have seven neck bones; three-toed sloths have more. That lets them turn their heads about 270 degrees."
+   }
+  },
+  {
+   "id": "jaguar",
+   "kind": "found",
+   "title": {
+    "vi": "Có chấm ở giữa bông hoa",
+    "en": "A dot inside the ring"
+   },
+   "text": {
+    "vi": "Đốm hoa của báo đốm châu Mỹ thường có chấm nhỏ ở giữa, đốm của báo hoa mai thì thường không. Nó cũng bơi rất khoẻ.",
+    "en": "A jaguar’s ring-shaped spots often have small dots inside; a leopard’s usually do not. Jaguars are strong swimmers too."
+   }
+  }
+ ]
+}

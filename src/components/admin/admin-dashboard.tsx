@@ -16,7 +16,7 @@ import { MomentReportsPanel } from './moment-reports-panel';
 import { LinkHealthPanel } from './link-health-panel';
 import { useLinkHealthCopy } from './link-health-copy';
 import { useFeedbackCopy } from '@/src/app/[lang]/feedback/copy';
-import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart } from 'react-icons/fi';
+import { FiUsers, FiFileText, FiFlag, FiBarChart2, FiLock, FiList, FiShare2, FiCheckSquare, FiPackage, FiAward, FiMessageSquare, FiHeart, FiLink } from 'react-icons/fi';
 import Link from '@/src/components/locale-link';
 
 /**
@@ -111,6 +111,7 @@ export const AdminDashboard: React.FC = () => {
           <Link href="/admin/share-seo" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiShare2 /></span><span>{t('adm.tabShareSeo')}</span></Link>
           {/* Doc 36: sponsors that lend their name to a seasonal event (admin tool, Vietnamese). */}
           <Link href="/admin/sponsors" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiHeart /></span><span>Nhà tài trợ</span></Link>
+          <Link href="/admin/connector" className="flex flex-1 items-center justify-center gap-2 whitespace-nowrap px-4 py-4 text-sm font-medium text-color_text_sec transition duration-200 hover:bg-color_hover hover:text-color_text"><span className="text-lg"><FiLink /></span><span>Connector Claude</span></Link>
         </div>
       </div>
 

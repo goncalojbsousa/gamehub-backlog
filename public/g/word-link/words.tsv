@@ -6,7 +6,6 @@ anh em họ	gia-dinh	2	Con của các anh chị em ruột bố mẹ
 anh họ	gia-dinh	2	Con trai của cô, chú, bác, lớn hơn mình
 anh trai	gia-dinh	1	Người con trai sinh ra trước mình
 ăn cơm	gia-dinh	1	Ăn bữa cơm cùng mọi người
-ấm cúng	gia-dinh	1	Ấm áp, dễ chịu, thân mật
 âu yếm	gia-dinh	2	Dịu dàng, đầy yêu thương
 bà con	gia-dinh	2	Họ hàng và người thân quen
 bà cố	gia-dinh	3	Bà của bố hoặc của mẹ mình
@@ -312,12 +311,10 @@ cào cào	con-vat	2	Côn trùng giống châu chấu, đầu nhọn
 cáo con	con-vat	1	Chú cáo còn nhỏ
 chào mào	con-vat	2	Chim nhỏ có chỏm lông trên đầu
 châu chấu	con-vat	1	Côn trùng nhảy xa trên đồng cỏ
-chim bói cá	con-vat	2	Chim nhỏ lao xuống nước bắt cá
 chim cánh cụt	con-vat	1	Chim không bay, sống ở xứ lạnh
 chim chích choè	con-vat	2	Chim nhỏ hót hay, đuôi dài
 chim chóc	con-vat	2	Các loài chim nói chung
 chim công	con-vat	2	Chim có đuôi xoè rất đẹp
-chim cút	con-vat	2	Chim nhỏ, trứng có đốm
 chim én	con-vat	1	Chim báo hiệu mùa xuân về
 chim gáy	con-vat	2	Chim hay kêu gù gù vào mùa lúa chín
 chim hoàng yến	con-vat	2	Chim nhỏ lông vàng, hót hay
@@ -475,7 +472,6 @@ cỏ dại	cay-hoa	2	Cỏ tự mọc không ai trồng
 cỏ may	cay-hoa	2	Cỏ có hạt hay bám vào quần
 cổ thụ	cay-hoa	2	Cây to sống đã rất lâu năm
 dương xỉ	cay-hoa	3	Cây lá xẻ, mọc nơi râm mát
-đâm chồi	cay-hoa	2	Cây mọc ra mầm mới
 đồng cỏ	cay-hoa	1	Cánh đồng rộng mọc toàn cỏ
 gieo hạt	cay-hoa	1	Rắc hạt xuống đất để trồng
 gốc cây	cay-hoa	1	Phần dưới cùng của thân cây
@@ -704,7 +700,6 @@ thịt nướng	mon-an	1	Thịt chín trên lửa than
 thức ăn	mon-an	1	Những gì ta ăn hằng ngày
 tôm nướng	mon-an	1	Tôm chín trên lửa than
 tôm rang	mon-an	2	Tôm đảo khô với mắm
-trứng cút	mon-an	2	Trứng nhỏ của chim cút
 trứng gà	mon-an	1	Trứng do gà mái đẻ
 trứng luộc	mon-an	1	Trứng nấu chín trong nước
 trứng rán	mon-an	1	Trứng chiên trên chảo
@@ -1220,7 +1215,6 @@ làm ruộng	nghe-nghiep	2	Cày cấy trên đồng
 làm vườn	nghe-nghiep	1	Trồng và chăm sóc cây trong vườn
 lao công	nghe-nghiep	2	Người quét dọn đường phố
 lập trình viên	nghe-nghiep	2	Người viết chương trình máy tính
-lính cứu hoả	nghe-nghiep	1	Người dập lửa và cứu người
 luật sư	nghe-nghiep	2	Người giúp mọi người hiểu luật
 nghề giáo	nghe-nghiep	2	Nghề dạy học
 nghề gốm	nghe-nghiep	2	Nghề nặn và nung đồ gốm
@@ -1561,7 +1555,6 @@ làn da	co-the	1	Lớp ngoài bao quanh cơ thể
 lòng bàn chân	co-the	1	Mặt dưới của bàn chân
 lòng bàn tay	co-the	1	Mặt trong của bàn tay
 lỗ mũi	co-the	1	Hai lỗ nhỏ để thở
-lông mày	co-the	1	Hàng lông phía trên mắt
 lông mi	co-the	1	Hàng lông nhỏ ở mí mắt
 má lúm	co-the	2	Vết lõm nhỏ trên má khi cười
 mái tóc	co-the	1	Tóc trên đầu

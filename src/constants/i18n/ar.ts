@@ -2326,7 +2326,7 @@ const ar: Catalogue = {
     "about.reason9Title":
         "ألعاب مختارة مع بيان السبب",
     "about.reason9Text":
-        "أكثر من 1970 لعبة مختارة من أكثر من 20,000؛ ونحو 300 من أفضلها على الرفوف. اضغط على الدرجة لترى كيف تُحسب. لا أعداد مستخدمين وهمية.",
+        "أكثر من {games} لعبة مختارة من أكثر من 20,000؛ وأكثر من {shelf} من أفضلها على الرفوف. اضغط على الدرجة لترى كيف تُحسب. لا أعداد مستخدمين وهمية.",
     "about.reason10Title":
         "استوديوهات من كل بلد تحتفظ بحقوقها",
     "about.reason10Text":
@@ -6786,6 +6786,8 @@ const ar: Catalogue = {
         "Chip يطلق المركبة",
     "owngame.g9k-time-train.title":
         "قطار الزمن",
+    "owngame.g9k-chip-garden-design.title":
+        "Chip يصمّم حديقة",
     "owngame.g9k-chip-spot-the-mistake.title":
         "Chip يكتشف الخطأ",
     "nav.wiki":
@@ -6840,6 +6842,18 @@ const ar: Catalogue = {
         "تم وضعه",
     "result.stat.cleared":
         "تمت إزالته",
+    "home.trust.label":
+        "وعود Game9K",
+    "home.trust.picked":
+        "كل لعبة على الرف مختارة",
+    "home.trust.noGambling":
+        "لا قمار ولا مراهنات",
+    "home.trust.noInstall":
+        "العب على الويب دون تثبيت",
+    "home.trust.free":
+        "مجاني ودون حساب",
+    "owngame.g9k-chip-zoo.title":
+        "ابحث عن Chip في حديقة الحيوان",
 };
 
 export default ar;

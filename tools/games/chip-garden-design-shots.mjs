@@ -1,0 +1,21 @@
+// Ảnh chụp Chip thiết kế vườn ở hai cỡ màn hình, chơi thật từng bước.
+//   BASE=http://localhost:3005 node tools/games/chip-garden-design-shots.mjs <thư mục> [webp]
+import { mkdirSync } from 'node:fs';
+import { chromium } from 'playwright';
+import sharp from 'sharp';
+const BASE = process.env.BASE ?? 'http://localhost:3005', OUT = process.argv[2] ?? 'docs/nghiep-vu/anh/chip-garden-design', URL = `${BASE}/g/chip-garden-design/index.html`; mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), only = process.env.ONLY;
+const GARDEN = { path: ['1,4', '1,3'], mango: ['4,1'], pond: ['5,3'], lotus: ['5,3'], pomelo: ['4,3', '6,2', '6,4'], coconut: ['2,3', '1,5'], nipa: ['3,6', '6,6'], mangrove: ['1,6', '4,6'], cajuput: ['3,4'], jasmine: ['0,3', '5,0'], mulch: ['4,3'] };
+async function run(name, viewport, lang) {
+    const ctx = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: viewport.width < 900, locale: lang }), page = await ctx.newPage(); page.on('pageerror', (e) => console.log('LỖI', name, e.message)); await ctx.addCookies([{ name: 'language', value: lang, url: BASE }]);
+    const shot = async (step) => { await page.waitForTimeout(700); const file = `${OUT}/${step}-${name}`; const png = await page.screenshot({ timeout: 60000 }); await sharp(png).webp({ quality: 62 }).toFile(`${file}.webp`); };
+    await page.goto(URL); await page.waitForFunction(() => window.GardenNow?.deep(), null, { timeout: 45000 }); await shot(`1-home${lang === 'vi' ? '' : '-' + lang}`); if (lang !== 'vi') { await page.evaluate(() => GardenNow.begin('river')); await page.click('.startCard >> nth=1'); await shot(`2-design-${lang}`); return ctx.close(); }
+    await page.click('.plot[data-key=river]'); await page.click('.startCard >> nth=0'); await shot('3-empty');
+    await page.evaluate((plan) => { const g = GardenNow.garden(); g.left = 200; for (const [k, list] of Object.entries(plan)) for (const at of list) { GardenNow.tool(k); GardenNow.tap(at.split(',').map(Number)); } g.left = 6; GardenNow.tool(''); }, GARDEN); await page.waitForTimeout(1500); await shot('4-garden');
+    if (viewport.width < 900) { await page.click('[data-view=split]'); await shot('5-split'); await page.click('[data-view=plan]'); await page.click('[data-do=layer]'); await page.click('[data-do=layer]'); await page.click('[data-do=layer]'); await shot('6-salt-map'); await page.click('[data-view="3d"]'); await page.click('[data-do=layer]'); await page.click('[data-do=layer]'); } else { await page.click('[data-do=layer]'); await page.click('[data-do=layer]'); await page.click('[data-do=layer]'); await shot('6-salt-map'); await page.click('[data-do=layer]'); await page.click('[data-do=layer]'); await page.click('[data-view="3d"]'); await page.click('[data-do=night]'); await page.waitForTimeout(900); await shot('5-night'); await page.click('[data-do=night]'); }
+    await page.evaluate(() => { GardenNow.tap([4, 3]); }); await shot('7-plant'); await page.keyboard.press('Escape');
+    await page.click('[data-do=call]'); await page.click('#start'); await page.waitForTimeout(1700); await shot('9-rain'); await page.waitForSelector('#fix', { timeout: 40000 }); await shot('10-report'); await page.click('#fix');
+    for (const s of [1, 2]) { await page.click('[data-do=call]'); await page.click(`[data-w="${s === 1 ? 0 : 1}"]`); if (s === 2) await shot('11-water'); await page.click('#start'); if (s === 2) { await page.waitForTimeout(1700); await shot('12-hot'); } await page.waitForSelector(s === 1 ? '#fix' : '#again', { timeout: 40000 }); if (s === 1) await page.click('#fix'); } await page.waitForTimeout(1500); await shot('13-year'); await page.click('#other'); await page.click('#book'); await shot('14-notebook'); await ctx.close();
+}
+const jobs = [['390x844', { width: 390, height: 844 }, 'vi'], ['1440x900', { width: 1440, height: 900 }, 'vi'], ['390x844', { width: 390, height: 844 }, 'ar'], ['1440x900', { width: 1440, height: 900 }, 'ja']].filter((j) => !only || only.split(',').includes(j[0] + j[2]));
+await Promise.all(jobs.map((j) => run(...j))); await browser.close(); console.log('xong');

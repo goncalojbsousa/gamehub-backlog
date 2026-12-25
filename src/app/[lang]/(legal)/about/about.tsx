@@ -6,7 +6,9 @@ import { Manifesto } from "@/src/components/manifesto";
 import { useLanguage } from "@/src/context/languageContext";
 import type { TranslationKey } from "@/src/constants/translations";
 import Link from "@/src/components/locale-link";
+import { figure, overFigure } from "@/src/lib/shelves/shelf-figure";
 import { useAboutCopy } from "./copy";
+import { REASON_IDS } from "./reason-ids";
 
 const REASONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
@@ -16,11 +18,13 @@ const REASONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
  * Provides users with details about the application's mission, features, and community
  * Ten reasons for players, ways on for parents and studios, a section for investors, contact details
  * 
+ * `games`: games on the shelves now. `library`: every game that opens, the figure the owner fixed.
  * @returns JSX element representing the complete about page
  */
-export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
+export const AboutPage: React.FC<{ games: number; library: number }> = ({ games, library }) => {
     const { t, locale } = useLanguage();
     const c = useAboutCopy();
+    const figures = { games: figure(library, locale), shelf: figure(overFigure(games), locale) };
 
     // Background styling with gradient overlay and background image
     const mainStyle = {
@@ -62,13 +66,13 @@ export const AboutPage: React.FC<{ games: number }> = ({ games }) => {
                             <h2 className="text-2xl sm:text-3xl font-bold text-color_text mb-6">{t('about.reasonsTitle')}</h2>
                             <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {REASONS.map((n) => (
-                                    <li key={n} className="flex gap-4">
+                                    <li key={n} id={(REASON_IDS as Partial<Record<number, string>>)[n]} className="flex scroll-mt-24 gap-4 sm:scroll-mt-36 lg:scroll-mt-24">
                                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-color_reverse_sec font-bold text-color_main">
                                             {n}
                                         </span>
                                         <div>
                                             <h3 className="text-lg font-semibold text-color_text">{t(`about.reason${n}Title` as TranslationKey)}</h3>
-                                            <p className="mt-1 text-color_text_sec leading-relaxed">{t(`about.reason${n}Text` as TranslationKey)}</p>
+                                            <p className="mt-1 text-color_text_sec leading-relaxed">{t(`about.reason${n}Text` as TranslationKey, figures)}</p>
                                         </div>
                                     </li>
                                 ))}
